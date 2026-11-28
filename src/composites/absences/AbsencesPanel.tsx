@@ -21,7 +21,7 @@ import { useTour } from '@/managers/front-end/TourManager'
 import type { FieldDefinition } from '@/types/forms'
 import type { MemberAbsence } from '@/types/members'
 import { AbsenceStatuses } from '@/utils/constants/workflow'
-import { isFinishedAbsence } from '@/utils/format/absences'
+import { hasStarted, isFinishedAbsence } from '@/utils/format/absences'
 import { toDayKey } from '@/utils/format/calendar'
 import { startOfDay } from '@/utils/format/time/days'
 
@@ -38,7 +38,7 @@ export interface AbsencesPanelProps {
 }
 
 /**
- * Own absences: declared from a calendar on top
+ * Own absences: declared from a calendar on top, listed below
  * @param {AbsencesPanelProps} props - Own requests
  * @return {JSX.Element}
  */
@@ -61,6 +61,8 @@ export const AbsencesPanel = ({ mine, thresholdDays, canCreate }: AbsencesPanelP
   }, [absences])
 
   const visible = showFinished ? absences : current
+  // An absence runs today
+  const isAway = current.some((absence) => hasStarted(absence, startOfDay(new Date()).getTime()))
 
   const pageOptions: PageOption[] =
     finished.length > 0
@@ -131,10 +133,14 @@ export const AbsencesPanel = ({ mine, thresholdDays, canCreate }: AbsencesPanelP
         />
       )}
 
-      {visible.length === 0 && !isDeclaring && (
+      {canCreate && !isDeclaring && (
+        <FloatingAdd offer={ASSISTANT_OFFERS.absence} onClick={openDeclaration} />
+      )}
+
+      {!isDeclaring && (
         <EmptyState
           figure="absences"
-          title={ABSENCE_COPY.emptyTitle}
+          title={isAway ? ABSENCE_COPY.anotherTitle : ABSENCE_COPY.emptyTitle}
           action={
             <span {...beaconProps(TOUR_BEACONS.absencesDeclare)}>
               <Button variant="primary" icon="add" disabled={!canCreate} onClick={openDeclaration}>
@@ -145,18 +151,7 @@ export const AbsencesPanel = ({ mine, thresholdDays, canCreate }: AbsencesPanelP
         />
       )}
 
-      {visible.length > 0 && (
-        <>
-          {!isDeclaring && canCreate && (
-            <FloatingAdd
-              {...beaconProps(TOUR_BEACONS.absencesDeclare)}
-              offer={ASSISTANT_OFFERS.absence}
-              onClick={openDeclaration}
-            />
-          )}
-          <AbsenceList absences={visible} onRemove={setPendingDeletion} />
-        </>
-      )}
+      {visible.length > 0 && <AbsenceList absences={visible} onRemove={setPendingDeletion} />}
 
       <ConfirmDialog
         open={pendingDeletion !== null}
