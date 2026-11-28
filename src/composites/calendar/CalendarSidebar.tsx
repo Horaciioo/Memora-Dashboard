@@ -1,14 +1,15 @@
 'use client'
 
-import { LEFT_SIDEBAR } from '@/declarations/ui/blocks'
 import { Tip } from '@/components/elements/feedback/Tip'
 import { useState, type MouseEvent } from 'react'
 import { Button } from '@/components/elements/actions/Button'
 import { BottomSheet } from '@/components/structures/overlays/BottomSheet'
+import { RailSwitch } from '@/components/elements/actions/RailSwitch'
 import { Avatar } from '@/components/elements/display/Avatar'
 import { CalendarMiniMonth } from '@/composites/calendar/CalendarMiniMonth'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { CALENDAR_KIND_REGISTRY, CALENDAR_LAYER_REGISTRY } from '@/declarations/calendar/registries'
+import { CALENDAR_RAIL_TABS, type CalendarRailTab } from '@/declarations/calendar/switches'
 import { railIcon } from '@/declarations/ui/railIcons'
 import { BOTTOM_SHEET, CALENDAR_SIDEBAR } from '@/declarations/ui/variants'
 import type { FieldOption } from '@/types/forms'
@@ -117,7 +118,7 @@ export const CalendarRailBody = ({
   onIsolateCreator,
 }: CalendarSidebarProps & { withSearch?: boolean; hideMonth?: boolean }) => {
   // What is filtered: the shapes drawn, or the calendars read
-  const [tab, setTab] = useState<'types' | 'calendars'>('types')
+  const [tab, setTab] = useState<CalendarRailTab>('types')
 
   return (
     <>
@@ -136,28 +137,12 @@ export const CalendarRailBody = ({
         />
       )}
 
-      <div
-        className={LEFT_SIDEBAR.viewButtons}
-        role="group"
-        aria-label={CALENDAR_COPY.sidebarToggle}
-      >
-        {(
-          [
-            ['types', CALENDAR_COPY.sidebarTypes],
-            ['calendars', CALENDAR_COPY.sidebarLayers],
-          ] as const
-        ).map(([value, label]) => (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={tab === value}
-            onClick={() => setTab(value)}
-            className={cn(LEFT_SIDEBAR.viewButton, tab === value && LEFT_SIDEBAR.viewButtonActive)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      <RailSwitch
+        options={CALENDAR_RAIL_TABS}
+        value={tab}
+        onChange={setTab}
+        label={CALENDAR_COPY.sidebarToggle}
+      />
 
       {tab === 'types' && (
         <div className={CALENDAR_SIDEBAR.group}>

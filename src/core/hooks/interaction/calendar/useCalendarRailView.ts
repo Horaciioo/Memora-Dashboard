@@ -1,9 +1,8 @@
 'use client'
 
 import { useCallback, useSyncExternalStore } from 'react'
+import type { CalendarRailView } from '@/declarations/calendar/switches'
 import { subscribeTo } from '@/utils/subscribeTo'
-
-export type CalendarRailView = 'calendar' | 'classic'
 
 const STORAGE_KEY = 'memora:calendar-rail-view'
 const listeners = new Set<() => void>()

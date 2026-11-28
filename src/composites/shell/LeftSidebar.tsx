@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { CourseRail } from '@/composites/academy/course/player/CourseRail'
 import { CalendarRailPanel } from '@/composites/calendar/CalendarSidebar'
-import { CalendarRailSwitch } from '@/composites/calendar/CalendarRailSwitch'
+import { RailSwitch } from '@/components/elements/actions/RailSwitch'
 import { SearchLauncher } from '@/composites/search/SearchLauncher'
 import { UpdateButton } from '@/composites/shell/UpdateButton'
 import { CreatorAccountMenu } from '@/composites/shell/creator/CreatorAccountMenu'
@@ -25,6 +25,7 @@ import { useCalendarRailView } from '@/core/hooks/interaction/calendar/useCalend
 import { useRailEntries } from '@/core/hooks/interaction/layout/useRailEntries'
 import { useCourseRail } from '@/core/hooks/interaction/scenes/useCourseRail'
 import { useRailCompact } from '@/core/hooks/interaction/layout/rail/useRailCompact'
+import { CALENDAR_RAIL_VIEWS } from '@/declarations/calendar/switches'
 import { SHELL_DIMENSIONS } from '@/declarations/ui/responsive'
 import { ROUTES } from '@/declarations/navigation'
 import { beaconProps } from '@/declarations/ui/beacons'
@@ -150,7 +151,12 @@ export const LeftSidebar = ({ viewContext }: LeftSidebarProps) => {
       <RailToolbar isCompact={isCompact} onToggle={toggleRailCompact} />
 
       {calendarRail && !courseRail && !isPointing && !isCompact && (
-        <CalendarRailSwitch value={calendarView} onChange={chooseCalendarView} />
+        <RailSwitch
+          options={CALENDAR_RAIL_VIEWS}
+          value={calendarView}
+          onChange={chooseCalendarView}
+          label={NAV_COPY.railViewSwitch}
+        />
       )}
 
       {hasCreators && !isCompact && (
