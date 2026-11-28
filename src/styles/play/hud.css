@@ -13,6 +13,12 @@
   box-shadow: var(--hud-shadow);
 }
 
+/* Phone chat bar: stuck to the bottom edge, only its top corners round, golf stairs dropped */
+.play-chat-dock.play-chat-dock {
+  clip-path: none;
+  border-radius: var(--hud-radius, 0.4rem) var(--hud-radius, 0.4rem) 0 0;
+}
+
 /* Lobby seats lie flat on the skinned box, the viewer's own one lit by the accent */
 .play-hud-block .play-seat,
 .golf-block .play-seat {

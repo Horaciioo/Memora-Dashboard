@@ -198,13 +198,14 @@ export const PLAY_HUB_TABS = {
 
 export const PLAY_GAME_BAR = {
   // Room kept clear of the bar and the gear
-  room: 'pb-[calc(4.5rem+env(safe-area-inset-bottom))]',
+  room: 'pb-[calc(3.75rem+env(safe-area-inset-bottom))]',
   roomKeys: 'pt-14',
   // Lobby page keeps its end clear of the bar
   spacer: 'h-20 shrink-0',
   gear: 'play-glass fixed top-[calc(0.75rem+env(safe-area-inset-top))] right-3 z-50 grid size-11 place-items-center rounded-2xl text-[var(--play-ink)] active:scale-90',
   gearIcon: 'size-5',
-  bar: 'fixed inset-x-2 bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-50 flex items-center gap-1.5 p-1.5',
+  // Docked on the bottom edge, its skin running under the home indicator
+  bar: 'play-chat-dock fixed inset-x-0 bottom-0 z-50 flex items-center gap-1.5 p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]',
   key: 'grid size-11 shrink-0 place-items-center rounded-full bg-[var(--play-chip)] text-[var(--play-ink)] transition-transform active:scale-90',
   keyOff: 'opacity-50',
   keyIcon: 'size-6',
