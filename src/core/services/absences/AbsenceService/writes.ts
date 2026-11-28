@@ -8,7 +8,8 @@ import { ABSENCE_COPY } from '@/declarations/absences/copy'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
 import type { FormValues } from '@/types/forms'
 import type { MemberAbsence } from '@/types/members'
-import { AbsenceStatuses } from '@/utils/constants/workflow'
+import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/workflow'
+import { AbsenceKinds, AbsenceStatuses, AbsenceThemes } from '@/utils/constants/workflow'
 import { countDays } from '@/utils/format/time/dates'
 import {
   ABSENCE_INCLUDE,
@@ -84,6 +85,17 @@ const readSpan = (values: FormValues): { startDate: Date; endDate: Date; dayCoun
 }
 
 /**
+ * Type and theme sent, an unsent one stays as it is
+ * @param {FormValues} values - Parsed body
+ * @return {{ kind?: AbsenceKindName, theme?: AbsenceThemeName }} - Sent choices
+ */
+
+const readChoices = (values: FormValues) => ({
+  kind: Object.values(AbsenceKinds).find((kind) => kind === values.kind),
+  theme: Object.values(AbsenceThemes).find((theme) => theme === values.theme),
+})
+
+/**
  * Refuse a span that crosses an absence still counting
  * @param {string} accountId - Owner of the absence
  * @param {Date} startDate - First day
@@ -139,6 +151,7 @@ export const createAbsence = async (
       startDate,
       endDate,
       dayCount,
+      ...readChoices(values),
       reason: encryptField(readText(values, 'reason')),
       ...(approval
         ? {
@@ -200,6 +213,7 @@ export const updateAbsence = async (
       startDate,
       endDate,
       dayCount,
+      ...readChoices(values),
       // Unsent reason stays
       ...('reason' in values ? { reason: encryptField(readText(values, 'reason')) } : {}),
       // New dates need a new look from the responsables

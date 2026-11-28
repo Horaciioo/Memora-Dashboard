@@ -1,6 +1,11 @@
+import { AbsenceKinds, AbsenceThemes } from '@/utils/constants/workflow'
+import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/workflow'
+
 /**
  * What Memora does on her own to show how an absence is declared
  * @typedef {Object} AbsenceAutopilot
+ * @property {AbsenceKindName} kind - Type picked
+ * @property {AbsenceThemeName} theme - Theme picked
  * @property {string} reason - Reason typed letter by letter
  * @property {number} startInDays - Days from today to the first day
  * @property {number} extraDays - Days beyond the shortest absence that has to be declared
@@ -9,6 +14,8 @@
  */
 
 export interface AbsenceAutopilot {
+  kind: AbsenceKindName
+  theme: AbsenceThemeName
   reason: string
   startInDays: number
   extraDays: number
@@ -22,6 +29,8 @@ export interface AbsenceAutopilot {
  */
 
 export const ABSENCE_DEMO_SCRIPT: AbsenceAutopilot = {
+  kind: AbsenceKinds.Full,
+  theme: AbsenceThemes.Classic,
   reason: 'Je pars en vacances au Portugal, connexion presque impossible.',
   startInDays: 3,
   extraDays: 5,

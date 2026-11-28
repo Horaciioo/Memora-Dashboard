@@ -1,18 +1,23 @@
 'use client'
 
-import { useMemo, useState, type CSSProperties } from 'react'
+import { useMemo, useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
 import { Textarea } from '@/components/elements/forms/inputs/Textarea'
 import { AbsenceCalendar, type AbsenceSpan } from '@/composites/absences/AbsenceCalendar'
+import { AbsenceChoices } from '@/composites/absences/AbsenceChoices'
+import { AbsenceTimeline } from '@/composites/absences/AbsenceTimeline'
 import { useAbsenceAutopilot } from '@/core/hooks/interaction/state/useAbsenceAutopilot'
 import { demoSpan } from '@/core/lib/absences/demo'
+import { ABSENCE_KIND_CHOICES, ABSENCE_THEME_CHOICES } from '@/declarations/absences/choices'
 import { ABSENCE_COPY, ABSENCE_FIELD_COPY } from '@/declarations/absences/copy'
 import type { AbsenceAutopilot } from '@/declarations/absences/demo'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { ICONS } from '@/declarations/ui/icons'
 import { ABSENCE_WIZARD } from '@/declarations/ui/variants'
 import type { FieldIssue, FormValues } from '@/types/forms'
+import { AbsenceThemes } from '@/utils/constants/workflow'
+import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/workflow'
 import { cn } from '@/utils/classnames'
 import { absenceSentence } from '@/utils/format/absences'
 import { countDays } from '@/utils/format/time/dates'
@@ -20,12 +25,11 @@ import { countDays } from '@/utils/format/time/dates'
 // Steps of a declaration
 const STEPS = [
   { number: 1, label: ABSENCE_COPY.stepPeriod, top: 11 },
-  { number: 2, label: ABSENCE_COPY.stepReason, top: 50 },
-  { number: 3, label: ABSENCE_COPY.stepDone, top: 89 },
+  { number: 2, label: ABSENCE_COPY.stepKind, top: 30.5 },
+  { number: 3, label: ABSENCE_COPY.stepTheme, top: 50 },
+  { number: 4, label: ABSENCE_COPY.stepReason, top: 69.5 },
+  { number: 5, label: ABSENCE_COPY.stepDone, top: 89 },
 ] as const
-
-// Half the height of a chip
-const CHIP_REACH = '1.25rem'
 
 export interface AbsenceWizardProps {
   booked: AbsenceSpan[]
@@ -41,8 +45,7 @@ export interface AbsenceWizardProps {
 }
 
 /**
- * Declaring an absence in three steps drawn as a vertical timeline: the period on the calendar,
- * a reason if wanted, then the thanks. The page stays where it is, the last step is closed by hand
+ * Declaring an absence in five steps drawn as a vertical timeline
  * @param {AbsenceWizardProps} props - Absences in the way
  * @return {JSX.Element}
  */
@@ -60,11 +63,13 @@ export const AbsenceWizard = ({
   const [step, setStep] = useState(1)
   const [start, setStart] = useState<string | null>(null)
   const [end, setEnd] = useState<string | null>(null)
+  const [kind, setKind] = useState<AbsenceKindName | null>(null)
+  const [theme, setTheme] = useState<AbsenceThemeName | null>(null)
   const [reason, setReason] = useState('')
   const [sentReason, setSentReason] = useState<string | null>(null)
 
   const Success = ICONS.success
-  const Tick = ICONS.picked
+  const Warning = ICONS.warning
 
   const days = start && end ? countDays(start, end) : 0
   const isShort = Boolean(start && end) && days <= thresholdDays
@@ -74,9 +79,9 @@ export const AbsenceWizard = ({
   const send = async () => {
     if (!start || !end) return
 
-    if (await onSubmit({ dates: [start, end], reason })) {
+    if (await onSubmit({ dates: [start, end], kind, theme, reason })) {
       setSentReason(reason.trim() || null)
-      setStep(3)
+      setStep(STEPS.length)
     }
   }
 
@@ -88,14 +93,17 @@ export const AbsenceWizard = ({
   useAbsenceAutopilot(autopilot, span, {
     pickStart: (day) => setStart(day),
     pickEnd: (day) => setEnd(day),
+    pickKind: setKind,
+    pickTheme: setTheme,
     goTo: setStep,
     write: setReason,
     send: () => {
       if (!autopilot || !span) return
 
-      void onSubmit({ dates: [span.start, span.end], reason: autopilot.reason })
-      setSentReason(autopilot.reason)
-      setStep(3)
+      const { kind, theme, reason } = autopilot
+      void onSubmit({ dates: [span.start, span.end], kind, theme, reason })
+      setSentReason(reason)
+      setStep(STEPS.length)
     },
   })
 
@@ -103,54 +111,7 @@ export const AbsenceWizard = ({
 
   return (
     <section className={ABSENCE_WIZARD.root}>
-      <ol className={ABSENCE_WIZARD.timeline} aria-label={ABSENCE_COPY.timeline}>
-        {STEPS.slice(0, -1).map((item, index) => (
-          <li
-            key={`rail-${item.number}`}
-            role="presentation"
-            aria-hidden="true"
-            className={cn(
-              ABSENCE_WIZARD.rail,
-              (step > item.number || step === 3) && ABSENCE_WIZARD.railDone
-            )}
-            style={{
-              top: `calc(${item.top}% + ${CHIP_REACH})`,
-              height: `calc(${STEPS[index + 1]!.top - item.top}% - ${CHIP_REACH} * 2)`,
-            }}
-          />
-        ))}
-        {STEPS.map((item) => {
-          const isDone = step > item.number || step === 3
-          const isCurrent = step === item.number && step !== 3
-
-          return (
-            <li
-              key={item.number}
-              className={ABSENCE_WIZARD.step}
-              style={{ '--step-top': `${item.top}%` } as CSSProperties}
-              aria-current={isCurrent ? 'step' : undefined}
-            >
-              <span
-                className={cn(
-                  ABSENCE_WIZARD.chip,
-                  isDone
-                    ? ABSENCE_WIZARD.chipDone
-                    : isCurrent
-                      ? ABSENCE_WIZARD.chipCurrent
-                      : ABSENCE_WIZARD.chipTodo
-                )}
-              >
-                {isDone ? (
-                  <Tick className={ABSENCE_WIZARD.chipGlyph} aria-hidden="true" />
-                ) : (
-                  item.number
-                )}
-              </span>
-              <span className="sr-only">{item.label}</span>
-            </li>
-          )
-        })}
-      </ol>
+      <AbsenceTimeline steps={STEPS} step={step} />
 
       <div className={ABSENCE_WIZARD.stageBox}>
         <span
@@ -208,6 +169,59 @@ export const AbsenceWizard = ({
 
           {step === 2 && (
             <>
+              <h2 className={ABSENCE_WIZARD.stageTitle}>{ABSENCE_COPY.stepKind}</h2>
+              <AbsenceChoices
+                label={ABSENCE_COPY.stepKind}
+                choices={ABSENCE_KIND_CHOICES}
+                picked={kind}
+                onPick={(value) => {
+                  onEdit()
+                  setKind(value)
+                }}
+              />
+              <div className={ABSENCE_WIZARD.actions}>
+                <Button variant="primary" disabled={!kind} onClick={() => setStep(3)}>
+                  {ABSENCE_COPY.next}
+                </Button>
+                <Button variant="ghost" onClick={() => setStep(1)}>
+                  {ABSENCE_COPY.back}
+                </Button>
+              </div>
+            </>
+          )}
+
+          {step === 3 && (
+            <>
+              <h2 className={ABSENCE_WIZARD.stageTitle}>{ABSENCE_COPY.stepTheme}</h2>
+              <AbsenceChoices
+                label={ABSENCE_COPY.stepTheme}
+                choices={ABSENCE_THEME_CHOICES}
+                picked={theme}
+                onPick={setTheme}
+              />
+              <p
+                className={cn(
+                  ABSENCE_WIZARD.notice,
+                  theme !== AbsenceThemes.Christmas && ABSENCE_WIZARD.noticeHidden
+                )}
+                aria-live="polite"
+              >
+                <Warning className={ABSENCE_WIZARD.noticeGlyph} aria-hidden="true" />
+                {ABSENCE_COPY.christmasNotice}
+              </p>
+              <div className={ABSENCE_WIZARD.actions}>
+                <Button variant="primary" disabled={!theme} onClick={() => setStep(4)}>
+                  {ABSENCE_COPY.next}
+                </Button>
+                <Button variant="ghost" onClick={() => setStep(2)}>
+                  {ABSENCE_COPY.back}
+                </Button>
+              </div>
+            </>
+          )}
+
+          {step === 4 && (
+            <>
               <h2 className={ABSENCE_WIZARD.stageTitle}>{ABSENCE_COPY.stepReason}</h2>
               <div>
                 <label htmlFor="absence-reason" className="sr-only">
@@ -227,14 +241,14 @@ export const AbsenceWizard = ({
                 <Button variant="primary" isLoading={isSaving} onClick={send}>
                   {ABSENCE_COPY.send}
                 </Button>
-                <Button variant="ghost" disabled={isSaving} onClick={() => setStep(1)}>
+                <Button variant="ghost" disabled={isSaving} onClick={() => setStep(3)}>
                   {ABSENCE_COPY.back}
                 </Button>
               </div>
             </>
           )}
 
-          {step === 3 && (
+          {step === STEPS.length && (
             <div className={ABSENCE_WIZARD.success} aria-live="polite">
               <Success className={ABSENCE_WIZARD.successGlyph} aria-hidden="true" />
               <h2 className={ABSENCE_WIZARD.thanks}>{ABSENCE_COPY.thanks}</h2>

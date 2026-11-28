@@ -7,10 +7,15 @@ export const ABSENCE_COPY = {
   title: 'Absences',
   lead: 'Pose tes absences, ton équipe s’organise.',
   emptyTitle: 'Aucune absence n’est en cours',
+  anotherTitle: 'Une autre absence à prévoir ?',
   declare: 'Déclarer une absence',
   stepPeriod: 'Désigne ta période',
   stepPeriodHint: 'Clique le premier jour, puis le dernier. Les jours rayés sont déjà posés.',
+  stepKind: 'Quel type d’absence ?',
+  stepTheme: 'Choisis un thème',
   stepReason: 'Un motif à mettre ?',
+  christmasNotice:
+    'Lors des fêtes de fin d’année, la totalité des équipes n’est plus appelée à modérer du 23 au 26 décembre, quoi qu’il en coûte.',
   stepDone: 'Confirmation',
   timeline: 'Étapes de la déclaration',
   next: 'Continuer',
@@ -30,6 +35,8 @@ export const ABSENCE_COPY = {
   statusRefused: 'Refusée',
   statusCancelled: 'Annulée',
   reasonTitle: 'Raison communiquée',
+  partialMark: 'partielle',
+  partialHint: 'Présence réduite',
   underThresholdNotice:
     'Si ton absence est inférieure à {threshold} jours, tu n’es pas obligé(e) d’en poser une : profite, fais ce que tu as à faire. Tu peux en revanche décider de notifier tes responsables, ou ton équipe.',
   deleteTitle: 'Retirer cette absence ?',
@@ -60,6 +67,8 @@ export const ABSENCE_COPY = {
 
 export const ABSENCE_FIELD_COPY = {
   dates: 'Dates de l’absence',
+  kind: 'Type d’absence',
+  theme: 'Thème',
   reason: 'Raison communiquée',
   reasonHint: 'Facultatif. Ce que ton équipe doit savoir, jamais un détail médical.',
   member: 'Modérateur',
@@ -74,6 +83,8 @@ export const ABSENCE_FIELD_COPY = {
 
 export const ABSENCE_FIELD_INFO = {
   dates: 'Le premier et le dernier jour où tu ne seras pas disponible.',
+  kind: 'Partielle : tu restes joignable. Totale : tu n’es pas disponible.',
+  theme: 'La présentation de l’absence dans les listes.',
   reason: 'Ce que tes responsables liront à côté de tes dates.',
   reviewNote: 'Un mot que le membre lira avec la réponse.',
 } as const

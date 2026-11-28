@@ -1,6 +1,7 @@
 export {
   absenceDay,
   activeAbsenceFilter,
+  coveringAbsenceFilter,
   toAbsence,
   ABSENCE_FIELDS,
   REVIEW_FIELDS,

@@ -4,7 +4,12 @@ import type {
   MemberRoleName,
   MemberStatusName,
 } from '@/utils/constants/hierarchy'
-import type { AbsenceStatusName, FunctionKindName } from '@/utils/constants/workflow'
+import type {
+  AbsenceKindName,
+  AbsenceStatusName,
+  AbsenceThemeName,
+  FunctionKindName,
+} from '@/utils/constants/workflow'
 
 /**
  * Reference pointed at by a member
@@ -147,6 +152,8 @@ export interface MemberSocial {
  * @property {number} dayCount - Day count
  * @property {string | null} reason - Motive
  * @property {AbsenceStatusName} status - Review outcome
+ * @property {AbsenceKindName} kind - Partial or full
+ * @property {AbsenceThemeName} theme - Look it wears
  * @property {string | null} reviewNote - Review remark
  */
 
@@ -159,6 +166,8 @@ export interface MemberAbsence {
   dayCount: number
   reason: string | null
   status: AbsenceStatusName
+  kind: AbsenceKindName
+  theme: AbsenceThemeName
   reviewNote: string | null
 }
 

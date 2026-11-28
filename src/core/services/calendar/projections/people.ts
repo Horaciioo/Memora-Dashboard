@@ -1,13 +1,19 @@
 import 'server-only'
+import { ABSENCE_COPY } from '@/declarations/absences/copy'
 import { prisma } from '@/core/lib/db'
-import { activeAbsenceFilter } from '@/core/services/absences/AbsenceService'
+import { coveringAbsenceFilter } from '@/core/services/absences/AbsenceService'
 import { endOfDay, startOfDay } from '@/utils/format/time/days'
 import { scopedWhere } from '@/core/services/auth/ScopeService'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { CALENDAR_PROJECTION_COPY } from '@/declarations/calendar/copy'
 import type { CalendarEntry } from '@/types/calendar'
 import { Permissions } from '@/utils/constants/permissions'
-import { AbsenceStatuses, CalendarKinds, CalendarSources } from '@/utils/constants/workflow'
+import {
+  AbsenceKinds,
+  AbsenceStatuses,
+  CalendarKinds,
+  CalendarSources,
+} from '@/utils/constants/workflow'
 import { DAY_MS } from '@/utils/constants/time'
 import {
   FUNCTION_SHAPE,
@@ -36,7 +42,7 @@ export const absenceEntries = async ({
     : [AbsenceStatuses.Approved]
 
   const rows = await prisma.absence.findMany({
-    where: { ...activeAbsenceFilter(from, to), status: { in: statuses } },
+    where: { ...coveringAbsenceFilter(from, to), status: { in: statuses } },
     include: { account: FUNCTION_SHAPE },
     orderBy: { startDate: 'asc' },
   })
@@ -48,7 +54,9 @@ export const absenceEntries = async ({
       title: `${
         row.status === AbsenceStatuses.Pending
           ? CALENDAR_PROJECTION_COPY.pendingAbsence
-          : CALENDAR_PROJECTION_COPY.absence
+          : row.kind === AbsenceKinds.Partial
+            ? ABSENCE_COPY.partialHint
+            : CALENDAR_PROJECTION_COPY.absence
       }, ${row.account.displayName}`,
       startsAt: row.startDate,
       endsAt: row.endDate,

@@ -82,7 +82,7 @@ import type {
   MemberSocial,
 } from '@/types/members'
 import type { PermissionName } from '@/utils/constants/permissions'
-import { absenceReasonText, isFinishedAbsence } from '@/utils/format/absences'
+import { absenceDurationText, absenceReasonText, isFinishedAbsence } from '@/utils/format/absences'
 import { formatDay, formatDayRange } from '@/utils/format/time/dates'
 import { startOfDay } from '@/utils/format/time/days'
 
@@ -751,6 +751,7 @@ export const MemberFileTabs = ({
                     <span className={HOME_STYLES.rowTitle}>
                       {formatDayRange(absence.startDate, absence.endDate)}
                     </span>
+                    <span className={HOME_STYLES.rowMeta}>{absenceDurationText(absence)}</span>
                     <AbsenceReason reason={absenceReasonText(absence)} className="self-start" />
                   </span>
                   <Status label={status.label} accent={status.accent} />
@@ -1104,6 +1105,8 @@ export const MemberFileTabs = ({
           editingAbsence
             ? {
                 dates: [editingAbsence.startDate.slice(0, 10), editingAbsence.endDate.slice(0, 10)],
+                kind: editingAbsence.kind,
+                theme: editingAbsence.theme,
                 reason: editingAbsence.reason ?? '',
               }
             : undefined

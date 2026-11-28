@@ -1,6 +1,7 @@
+import { ABSENCE_COPY } from '@/declarations/absences/copy'
 import { DATE_LOCALE } from '@/declarations/ui/dates'
 import type { MemberAbsence } from '@/types/members'
-import { AbsenceStatuses } from '@/utils/constants/workflow'
+import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/workflow'
 import { parseDay, startOfDay } from '@/utils/format/time/days'
 
 /**
@@ -11,6 +12,21 @@ import { parseDay, startOfDay } from '@/utils/format/time/days'
 
 export const absenceReasonText = (absence: MemberAbsence): string | null =>
   absence.reason?.trim() || null
+
+/**
+ * Length of an absence, a partial one says so
+ * @param {MemberAbsence} absence - Absence row
+ * @return {string} - "10 jours, partielle"
+ */
+
+export const absenceDurationText = (absence: MemberAbsence): string => {
+  const length =
+    absence.dayCount === 1
+      ? ABSENCE_COPY.durationOne
+      : ABSENCE_COPY.duration.replace('{days}', String(absence.dayCount))
+
+  return absence.kind === AbsenceKinds.Partial ? `${length}, ${ABSENCE_COPY.partialMark}` : length
+}
 
 /**
  * Days and month of an absence
@@ -87,3 +103,13 @@ export const isFinishedAbsence = (absence: MemberAbsence, today: number): boolea
   absence.status === AbsenceStatuses.Refused ||
   absence.status === AbsenceStatuses.Cancelled ||
   startOfDay(parseDay(absence.endDate)).getTime() < today
+
+/**
+ * Whether the first day of an absence is reached
+ * @param {MemberAbsence} absence - Absence to read
+ * @param {number} today - Start of today
+ * @return {boolean}
+ */
+
+export const hasStarted = (absence: MemberAbsence, today: number): boolean =>
+  startOfDay(parseDay(absence.startDate)).getTime() <= today

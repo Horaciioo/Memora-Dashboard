@@ -24,6 +24,8 @@ export const ABSENCE_SCENARIO_COPY = {
   periodGiveUp: 'Laisser tomber',
   periodEditThat: 'Modifier celle-là',
   periodNoted: 'C’est noté ! Ça fait {days} jours, {range}.',
+  kindAsk: 'Quel type d’absence ?',
+  themeAsk: 'Et quel thème ?',
   reasonAsk: 'Une raison ?',
   reasonWhich: 'D’accord, laquelle ?',
   reasonHint: 'C’est facultatif, tu n’es pas obligé(e) de te justifier.',

@@ -62,6 +62,12 @@
   --color-sky-800: #2d5580;
   --color-sky-900: #213f61;
 
+  /* Christmas theme of an absence */
+  --color-xmas-red: #c62f35;
+  --color-xmas-green: #23804a;
+  --color-xmas-gold: #e8b320;
+  --color-xmas-trunk: #7a4a24;
+
   /* Status tones, flat and laid down, never neon */
   --color-success: #2e7d4f;
   /* Star grades, red to bright green */

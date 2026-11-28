@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { AbsenceReason } from '@/components/elements/display/AbsenceReason'
+import { ChristmasTree } from '@/components/elements/display/glyphs/ChristmasTree'
 import { Status } from '@/components/elements/display/Status'
 import type { FilterDefinition } from '@/components/structures/data/FilterBar'
 import { FormDrawer } from '@/components/structures/overlays/FormDrawer'
@@ -17,13 +18,13 @@ import { ABSENCE_COPY } from '@/declarations/absences/copy'
 import { MANAGEMENT_BOARD_COPY } from '@/declarations/management/copy'
 import { ABSENCE_STATUS_REGISTRY } from '@/declarations/reference/registries'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
-import { MANAGEMENT_BOARD } from '@/declarations/ui/variants'
+import { ABSENCE_PAGE, MANAGEMENT_BOARD } from '@/declarations/ui/variants'
 import type { FieldDefinition, FieldOption, FormValues } from '@/types/forms'
 import type { ManagedAbsences } from '@/types/management'
 import type { MemberAbsence } from '@/types/members'
-import { AbsenceStatuses } from '@/utils/constants/workflow'
+import { AbsenceStatuses, AbsenceThemes } from '@/utils/constants/workflow'
 import type { AbsenceStatusName } from '@/utils/constants/workflow'
-import { absenceReasonText, isFinishedAbsence } from '@/utils/format/absences'
+import { absenceDurationText, absenceReasonText, isFinishedAbsence } from '@/utils/format/absences'
 import { formatDayRange } from '@/utils/format/time/dates'
 import { startOfDay } from '@/utils/format/time/days'
 
@@ -113,11 +114,10 @@ export const AbsencesBoard = ({ initial, fields, youtubers, canReview }: Absence
           <span className={MANAGEMENT_BOARD.title}>
             {formatDayRange(absence.startDate, absence.endDate)}
           </span>
-          <span className={MANAGEMENT_BOARD.detail}>
-            {absence.dayCount === 1
-              ? ABSENCE_COPY.durationOne
-              : ABSENCE_COPY.duration.replace('{days}', String(absence.dayCount))}
-          </span>
+          <span className={MANAGEMENT_BOARD.detail}>{absenceDurationText(absence)}</span>
+          {absence.theme === AbsenceThemes.Christmas && (
+            <ChristmasTree className={ABSENCE_PAGE.rowTree} />
+          )}
           <AbsenceReason reason={reason} />
         </>
       ),

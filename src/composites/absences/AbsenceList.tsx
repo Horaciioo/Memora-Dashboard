@@ -7,9 +7,10 @@ import { ABSENCE_PAGE } from '@/declarations/ui/variants'
 import { useMenu, type MenuItem } from '@/managers/front-end'
 import type { MemberAbsence } from '@/types/members'
 import { cn } from '@/utils/classnames'
-import { AbsenceStatuses } from '@/utils/constants/workflow'
+import { AbsenceStatuses, AbsenceThemes } from '@/utils/constants/workflow'
+import { ChristmasTree } from '@/components/elements/display/glyphs/ChristmasTree'
 import { AbsenceReason } from '@/components/elements/display/AbsenceReason'
-import { absenceReasonText, absenceSpan } from '@/utils/format/absences'
+import { absenceDurationText, absenceReasonText, absenceSpan } from '@/utils/format/absences'
 import { parseDay, startOfDay } from '@/utils/format/time/days'
 
 export interface AbsenceListProps {
@@ -79,12 +80,13 @@ export const AbsenceList = ({ absences, onRemove }: AbsenceListProps) => {
             className={ABSENCE_PAGE.row}
             onContextMenu={contextMenu(removalMenu(absence))}
           >
-            <span className={ABSENCE_PAGE.rowDates}>{`${days} ${month}`}</span>
-            <span className={ABSENCE_PAGE.rowDuration}>
-              {absence.dayCount === 1
-                ? ABSENCE_COPY.durationOne
-                : ABSENCE_COPY.duration.replace('{days}', String(absence.dayCount))}
+            <span className={ABSENCE_PAGE.rowDates}>
+              {absence.theme === AbsenceThemes.Christmas && (
+                <ChristmasTree className={ABSENCE_PAGE.rowTree} />
+              )}
+              {`${days} ${month}`}
             </span>
+            <span className={ABSENCE_PAGE.rowDuration}>{absenceDurationText(absence)}</span>
             <span className={ABSENCE_PAGE.rowReason}>
               <AbsenceReason reason={reason} />
             </span>

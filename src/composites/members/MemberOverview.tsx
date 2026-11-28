@@ -11,7 +11,7 @@ import { playPresenceLabel } from '@/core/lib/play/presence'
 import type { PlayPresence } from '@/types/play'
 import { cn } from '@/utils/classnames'
 import { absenceReasonText } from '@/utils/format/absences'
-import { AbsenceStatuses } from '@/utils/constants/workflow'
+import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/workflow'
 import { formatDay, formatDayRange } from '@/utils/format/time/dates'
 
 export interface MemberOverviewProps {
@@ -55,7 +55,10 @@ export const MemberOverview = ({
 
   // Away today
   const current = approved.find(
-    (absence) => absence.startDate.slice(0, 10) <= today && absence.endDate.slice(0, 10) >= today
+    (absence) =>
+      absence.kind === AbsenceKinds.Full &&
+      absence.startDate.slice(0, 10) <= today &&
+      absence.endDate.slice(0, 10) >= today
   )
   const upcoming = approved.find((absence) => absence.startDate.slice(0, 10) > today)
 
