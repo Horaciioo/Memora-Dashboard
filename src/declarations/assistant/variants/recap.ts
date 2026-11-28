@@ -4,11 +4,24 @@
  */
 
 export const RECAP_VARIANTS = {
+  // Right after the hello
+  intro: [
+    'Il s’est passé deux ou trois choses pendant que tu n’étais pas là. Tu veux commencer par quoi ?',
+    'J’ai gardé un œil sur tout pour toi. On commence par où ?',
+    'Ça a un peu bougé depuis la dernière fois. Choisis ce que tu veux voir en premier.',
+    'Je te raconte ? Dis-moi juste par quel sujet on attaque.',
+  ],
+  // Nothing moved
+  nothing: [
+    'Rien de neuf depuis la dernière fois, tu peux souffler.',
+    'C’est calme de ton côté, je n’ai rien à te raconter pour le moment.',
+    'Tu n’as rien loupé, promis.',
+  ],
   // Said from her button when the member is not on her page
   waiting: [
-    'Je t’ai gardé ce que tu as manqué dans Memora Intelligence.',
-    'Ton récap t’attend dans Memora Intelligence.',
-    'Passe me voir, j’ai préparé ce que tu as manqué.',
+    'Hey, j’ai des nouvelles pour toi dans Memora Intelligence.',
+    'Coucou ! Passe me voir, il s’est passé des choses.',
+    'Quand tu as une minute, viens, je te raconte.',
   ],
   // What Memora says on a card, by what she can do for the member
   cardTask: [
@@ -30,5 +43,27 @@ export const RECAP_VARIANTS = {
     'Je t’emmène voir ça si tu veux.',
     'Tu veux que je te montre où c’est ?',
     'Je t’y conduis, dis-moi.',
+  ],
+} as const
+/**
+ * Hellos opening the recap, the evening ones from one hour until the morning
+ * @type {{ morningFrom: number, eveningFrom: number, day: readonly string[], evening: readonly string[] }}
+ */
+
+export const RECAP_GREETINGS = {
+  morningFrom: 5,
+  eveningFrom: 18,
+  day: [
+    'Salut {name} !',
+    'Yo {name} !',
+    'Hello {name}, contente de te revoir.',
+    'Coucou {name} !',
+    'Bonjour {name}, j’espère que tu vas bien.',
+  ],
+  evening: [
+    'Bonsoir {name} !',
+    'Salut {name}, bonne soirée à toi.',
+    'Yo {name} !',
+    'Coucou {name}, tu passes en soirée ?',
   ],
 } as const
