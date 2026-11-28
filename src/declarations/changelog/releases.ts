@@ -138,6 +138,30 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         tag: ChangelogTags.Added,
         page: ROUTES.lives,
         permission: Permissions.LiveModerate,
+        text: 'Ajout d’une nouvelle fonctionnalité nommée « Mes raisons » dans les paramètres de la « Vue Modérateur » : tu enregistres tes raisons d’avertissement, d’exclusion et de ban, avec un nom et une description, et tu les ranges par glisser-déposer.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.lives,
+        permission: Permissions.LiveModerate,
+        text: 'Ajout de la possibilité de mettre trois « Raisons » en favori pour les retrouver directement dans la fenêtre de sanction.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.lives,
+        permission: Permissions.LiveModerate,
+        text: 'Ajout de menus « Toutes les raisons » et « Panel » dans la fenêtre de sanction, chaque raison étant marquée « Personnel » ou « Panel ».',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.lives,
+        permission: Permissions.LiveModerate,
+        text: 'Ajout d’un bouton qui reprend la dernière raison envoyée pour un avertissement, une exclusion ou un ban.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.lives,
+        permission: Permissions.LiveModerate,
         text: 'Ajout d’une nouvelle fonctionnalité nommée « Boutons du chat » dans la « Vue Modérateur » : des boutons personnels, au-dessus de la saisie, envoient en un clic une phrase ou une commande comme « !pourcent ».',
       },
       {
