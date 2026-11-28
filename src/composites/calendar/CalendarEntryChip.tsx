@@ -35,6 +35,8 @@ export interface CalendarEntryChipProps {
   line?: boolean
   // Overrides the start time
   timeLabel?: string
+  // Bar across several days, edges it reaches
+  stretch?: { opens: boolean; closes: boolean; titled: boolean }
 }
 
 // Pointer rest before the preview opens
@@ -55,6 +57,7 @@ const HOVER_DELAY = 140
  * @param {boolean} [compact] - Single line
  * @param {boolean} [line] - Bullet line
  * @param {string} [timeLabel] - Shown time
+ * @param {Object} [stretch] - Edges of a bar across days
  * @return {JSX.Element}
  */
 
@@ -72,6 +75,7 @@ export const CalendarEntryChip = ({
   compact,
   line,
   timeLabel,
+  stretch,
 }: CalendarEntryChipProps) => {
   // An entry wears the colour of its creator
   // Annual review slots: grey while nobody took them, pink once someone did
@@ -147,6 +151,9 @@ export const CalendarEntryChip = ({
                   ? cn(CALENDAR_STYLES.entryMuted, opaque, paint.text)
                   : cn(opaque, CALENDAR_STYLES.entryTint),
                 entry.readOnly && 'cursor-pointer',
+                stretch && CALENDAR_STYLES.stretch,
+                stretch && !stretch.opens && CALENDAR_STYLES.stretchRunsIn,
+                stretch && !stretch.closes && CALENDAR_STYLES.stretchRunsOut,
                 selected && CALENDAR_STYLES.entrySelected
               )
             : cn(
@@ -172,12 +179,14 @@ export const CalendarEntryChip = ({
       >
         {line && !band ? (
           <>
-            {!entry.allDay && (
+            {!entry.allDay && (!stretch || stretch.opens) && (
               <span className={CALENDAR_STYLES.lineTime}>
                 {timeLabel ?? timeOf(entry.startsAt)}
               </span>
             )}
-            <span className={CALENDAR_STYLES.lineTitle}>{entry.title}</span>
+            <span className={stretch ? CALENDAR_STYLES.stretchTitle : CALENDAR_STYLES.lineTitle}>
+              {!stretch || stretch.titled ? entry.title : '\u00a0'}
+            </span>
           </>
         ) : (
           <>

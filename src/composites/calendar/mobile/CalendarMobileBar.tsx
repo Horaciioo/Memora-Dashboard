@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { BrandLoader } from '@/components/elements/feedback/BrandLoader'
 import { CalendarSidebar, type CalendarSidebarProps } from '@/composites/calendar/CalendarSidebar'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { ICONS } from '@/declarations/ui/icons'
@@ -16,7 +15,6 @@ export interface CalendarMobileBarProps {
   // Views in the order the list shows them
   units: { value: CalendarUnit; label: string }[]
   onUnit: (unit: CalendarUnit) => void
-  isLoading: boolean
   // Filters sheet, absent on a calendar bound to a session
   railProps?: CalendarSidebarProps
   // Control only some members get, laid before the filters
@@ -34,7 +32,6 @@ export const CalendarMobileBar = ({
   unit,
   units,
   onUnit,
-  isLoading,
   railProps,
   extra,
 }: CalendarMobileBarProps) => {
@@ -92,7 +89,6 @@ export const CalendarMobileBar = ({
           )}
         </div>
 
-        {isLoading && <BrandLoader variant="ink" />}
         {extra}
         {railProps && <CalendarSidebar {...railProps} />}
       </div>

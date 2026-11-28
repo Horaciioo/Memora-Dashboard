@@ -2,10 +2,9 @@
 
 import { LEFT_SIDEBAR } from '@/declarations/ui/blocks'
 import { Tip } from '@/components/elements/feedback/Tip'
-import { useState } from 'react'
+import { useState, type MouseEvent } from 'react'
 import { Button } from '@/components/elements/actions/Button'
 import { BottomSheet } from '@/components/structures/overlays/BottomSheet'
-import { ICONS } from '@/declarations/ui/icons'
 import { Avatar } from '@/components/elements/display/Avatar'
 import { CalendarMiniMonth } from '@/composites/calendar/CalendarMiniMonth'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
@@ -28,12 +27,15 @@ export interface CalendarSidebarProps {
   layers: CalendarLayerName[]
   hiddenLayers: CalendarLayerName[]
   onToggleLayer: (layer: CalendarLayerName) => void
+  onIsolateLayer: (layer: CalendarLayerName) => void
   // Shapes switched off: zones, periods, entries
   hiddenKinds: CalendarKindName[]
   onToggleKind: (kind: CalendarKindName) => void
+  onIsolateKind: (kind: CalendarKindName) => void
   youtubers: FieldOption[]
   hiddenCreators: string[]
   onToggleCreator: (creatorId: string) => void
+  onIsolateCreator: (creatorId: string) => void
 }
 
 /**
@@ -78,6 +80,15 @@ export const CalendarSidebar = (props: CalendarSidebarProps) => {
 // Glyph a selected row shows in place of its own
 const Tick = railIcon('check')
 
+// Double or right click, same gesture
+const isolateGestures = (isolate: () => void) => ({
+  onDoubleClick: isolate,
+  onContextMenu: (event: MouseEvent) => {
+    event.preventDefault()
+    isolate()
+  },
+})
+
 /**
  * Month in miniature then the switches
  * @param {CalendarSidebarProps} props - Cursor
@@ -96,11 +107,14 @@ export const CalendarRailBody = ({
   layers,
   hiddenLayers,
   onToggleLayer,
+  onIsolateLayer,
   hiddenKinds,
   onToggleKind,
+  onIsolateKind,
   youtubers,
   hiddenCreators,
   onToggleCreator,
+  onIsolateCreator,
 }: CalendarSidebarProps & { withSearch?: boolean; hideMonth?: boolean }) => {
   // What is filtered: the shapes drawn, or the calendars read
   const [tab, setTab] = useState<'types' | 'calendars'>('types')
@@ -160,6 +174,7 @@ export const CalendarRailBody = ({
                   role="checkbox"
                   aria-checked={on}
                   onClick={() => onToggleKind(kind)}
+                  {...isolateGestures(() => onIsolateKind(kind))}
                   className={cn(
                     CALENDAR_SIDEBAR.row,
                     on ? CALENDAR_SIDEBAR.rowOn : CALENDAR_SIDEBAR.rowOff
@@ -193,6 +208,7 @@ export const CalendarRailBody = ({
                   role="checkbox"
                   aria-checked={on}
                   onClick={() => onToggleLayer(layer)}
+                  {...isolateGestures(() => onIsolateLayer(layer))}
                   className={cn(
                     CALENDAR_SIDEBAR.row,
                     on ? CALENDAR_SIDEBAR.rowOn : CALENDAR_SIDEBAR.rowOff
@@ -222,6 +238,7 @@ export const CalendarRailBody = ({
                     role="checkbox"
                     aria-checked={on}
                     onClick={() => onToggleCreator(creator.value)}
+                    {...isolateGestures(() => onIsolateCreator(creator.value))}
                     className={cn(
                       CALENDAR_SIDEBAR.row,
                       on ? CALENDAR_SIDEBAR.rowOn : CALENDAR_SIDEBAR.rowOff
@@ -253,35 +270,5 @@ export const CalendarRailPanel = (props: CalendarSidebarProps) => {
     <div className={CALENDAR_SIDEBAR.panel}>
       <CalendarRailBody {...props} />
     </div>
-  )
-}
-
-/**
- * Search bar of the sidebar while the calendar is open
- * @param {Object} props - Field state
- * @param {string} props.value - Typed words
- * @param {(value: string) => void} props.onChange - Change handler
- * @return {JSX.Element}
- */
-
-export const CalendarSearchBar = ({
-  value,
-  onChange,
-}: {
-  value: string
-  onChange: (value: string) => void
-}) => {
-  return (
-    <label className={CALENDAR_SIDEBAR.searchBar}>
-      <ICONS.search className="size-4 shrink-0" aria-hidden="true" />
-      <input
-        type="search"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        placeholder={CALENDAR_COPY.search}
-        aria-label={CALENDAR_COPY.search}
-        className={CALENDAR_SIDEBAR.searchInput}
-      />
-    </label>
   )
 }

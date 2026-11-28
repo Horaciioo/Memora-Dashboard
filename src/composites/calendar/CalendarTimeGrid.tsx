@@ -217,12 +217,16 @@ export const CalendarTimeGrid = ({
     return buckets
   }, [days, entries])
 
-  // A phone opens on the hour that matters: an hour before now, else before the first entry
+  // Opens on the hour that matters: an hour before now, else before the first entry
   const firstDay = days[0]?.key
   useEffect(() => {
-    if (!isMobile) return
+    const mark = openingRef.current
+    if (!mark) return
+    if (isMobile) return mark.scrollIntoView({ block: 'start' })
 
-    openingRef.current?.scrollIntoView({ block: 'start' })
+    // Desktop moves the card alone, never the page
+    const scroller = mark.closest<HTMLElement>('[data-grid-scroller]')
+    if (scroller) scroller.scrollTop = mark.offsetTop
   }, [isMobile, firstDay, days.length])
 
   const startOf = (dayKey: string) => (byDay.get(dayKey) ?? []).map((item) => item.startMinute)

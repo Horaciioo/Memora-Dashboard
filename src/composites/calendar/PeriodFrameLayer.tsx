@@ -45,8 +45,8 @@ export const PeriodFrameLayer = ({ runs, columns, onOpen, className }: PeriodFra
                 CALENDAR_STYLES.periodFrame,
                 paint.soft,
                 paint.border,
-                run.opens ? 'rounded-l-[1.25rem]' : 'rounded-l-none border-l-0',
-                run.closes ? 'rounded-r-[1.25rem]' : 'rounded-r-none border-r-0'
+                !run.opens && 'rounded-l-none border-l-0',
+                !run.closes && 'rounded-r-none border-r-0'
               )}
               aria-hidden="true"
             />

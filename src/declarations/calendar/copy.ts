@@ -1,3 +1,5 @@
+import { DATE_COPY } from '@/declarations/ui/dates'
+
 /**
  * Copy of the calendar surfaces
  * @type {Record<string, string>}
@@ -23,10 +25,11 @@ export const CALENDAR_COPY = {
   threeDays: '3 jours',
   viewsTitle: 'Affichage',
   moreEntries: 'Voir la journée',
-  today: 'Aujourd’hui',
+  periodEventsTitle: 'Pendant la période',
+  periodEventsEmpty: 'Aucun évènement sur cette période',
+  periodEventsFailed: 'Les évènements n’ont pas pu être chargés.',
+  today: DATE_COPY.todayTitle,
   previous: 'Période précédente',
-  previousShort: 'Précédent',
-  nextShort: 'Suivant',
   next: 'Période suivante',
   allDayRow: 'Journée',
   moveHint:

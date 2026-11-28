@@ -19,6 +19,7 @@ import type { CalendarUnit } from '@/utils/format/calendar'
  * @property {(layer: CalendarLayerName) => void} toggleLayer - Flip a calendar
  * @property {(creatorId: string) => void} toggleCreator - Flip a creator
  * @property {(creatorIds: string[]) => void} setHiddenCreators - Replace the switched off creators
+ * @property {(kinds: CalendarKindName[]) => void} setHiddenKinds - Replace the switched off shapes
  */
 
 interface CalendarFiltersStore {
@@ -32,6 +33,7 @@ interface CalendarFiltersStore {
   toggleLayer: (layer: CalendarLayerName) => void
   toggleCreator: (creatorId: string) => void
   setHiddenCreators: (creatorIds: string[]) => void
+  setHiddenKinds: (kinds: CalendarKindName[]) => void
 }
 
 // Adds or drops one entry
@@ -53,6 +55,7 @@ export const useCalendarFiltersStore = create<CalendarFiltersStore>()(
       toggleCreator: (creatorId) =>
         set((state) => ({ hiddenCreators: flip(state.hiddenCreators, creatorId) })),
       setHiddenCreators: (creatorIds) => set({ hiddenCreators: creatorIds }),
+      setHiddenKinds: (kinds) => set({ hiddenKinds: kinds }),
     }),
     // Read after mount, the span always opens on the month
     {

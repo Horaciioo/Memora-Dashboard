@@ -53,6 +53,15 @@ body {
   padding: var(--modview-gap);
 }
 
+/* Calendar page drops the width cap, its foot margin matches the window rim */
+@media (width >= 768px) {
+  .shell-page:has(.calendar-bleed) {
+    max-width: none;
+    padding-inline: 1rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
 /* Live windows: no grey text on grey, every text takes the ink */
 .modview-bleed {
   --color-ink-subtle: var(--color-ink);

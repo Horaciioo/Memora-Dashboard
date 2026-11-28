@@ -7,6 +7,7 @@ import { AnnualSlotAdmin } from '@/composites/calendar/AnnualSlotAdmin'
 import type { AnnualSlotAdminProps } from '@/composites/calendar/AnnualSlotAdmin'
 import { AttendanceAnswer } from '@/composites/calendar/attendance/AttendanceAnswer'
 import { AttendanceRoster } from '@/composites/calendar/attendance/AttendanceRoster'
+import { PeriodEvents } from '@/composites/calendar/PeriodEvents'
 import {
   ANNUAL_REVIEW_COPY,
   AUDIENCE_COPY,
@@ -44,6 +45,10 @@ export interface CalendarDetailProps {
   // Slots a stretch of open slots stands for, and what opens one of them
   slotRange?: CalendarEntry[]
   onPickSlot?: (slot: CalendarEntry) => void
+  // Academy session on screen
+  sessionId?: string
+  // Opens an event listed inside a period
+  onOpenEvent: (event: CalendarEntry) => void
 }
 
 const PersonIcon = ICONS.members
@@ -63,6 +68,8 @@ const IdentifierIcon = ICONS.identifier
  * @param {Omit<AnnualSlotAdminProps, 'entry' | 'pending'>} [slotAdmin] - Responsable tools on a slot
  * @param {CalendarEntry[]} [slotRange] - Slots of a stretch of open slots
  * @param {(slot: CalendarEntry) => void} [onPickSlot] - Open one of them
+ * @param {string} [sessionId] - Academy session on screen
+ * @param {(event: CalendarEntry) => void} onOpenEvent - Open an event of a period
  * @return {JSX.Element}
  */
 
@@ -77,6 +84,8 @@ export const CalendarDetail = ({
   slotAdmin,
   slotRange,
   onPickSlot,
+  sessionId,
+  onOpenEvent,
 }: CalendarDetailProps) => {
   const { isAdmin } = useAuthContext()
   const copy = useCopy(CALENDAR_COPY.linkCopied)
@@ -262,6 +271,30 @@ export const CalendarDetail = ({
           <AttendanceAnswer entry={live} pending={pending} onRespond={onRespond} />
         )}
         {take}
+      </div>
+    )
+  }
+
+  // A period lists its events beside its own facts
+  if (entry.kind === CalendarKinds.Period) {
+    return (
+      <div className={CALENDAR_DETAIL.split}>
+        <div className={CALENDAR_DETAIL.main}>
+          {main}
+          {live.rollCall && (
+            <>
+              <AttendanceAnswer entry={live} pending={pending} onRespond={onRespond} />
+              <AttendanceRoster
+                entry={live}
+                pending={pending}
+                onMove={onMove}
+                onRemind={onRemind}
+              />
+            </>
+          )}
+        </div>
+        <div className={CALENDAR_DETAIL.splitDivider} role="separator" />
+        <PeriodEvents period={live} sessionId={sessionId} onOpen={onOpenEvent} />
       </div>
     )
   }

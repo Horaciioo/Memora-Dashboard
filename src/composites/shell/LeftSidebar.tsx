@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { CourseRail } from '@/composites/academy/course/player/CourseRail'
-import { CalendarRailPanel, CalendarSearchBar } from '@/composites/calendar/CalendarSidebar'
+import { CalendarRailPanel } from '@/composites/calendar/CalendarSidebar'
 import { CalendarRailSwitch } from '@/composites/calendar/CalendarRailSwitch'
 import { SearchLauncher } from '@/composites/search/SearchLauncher'
 import { UpdateButton } from '@/composites/shell/UpdateButton'
@@ -79,7 +79,7 @@ export const LeftSidebar = ({ viewContext }: LeftSidebarProps) => {
   const isCompact = isRailCompact && !courseRail
   const hasPicker = viewContext.creators.length > 1 && !isCompact
 
-  // The calendar menu wears the page's own search, a folded rail keeps the classic glyphs
+  // The calendar menu hides the notices, a folded rail keeps the classic glyphs
   const isCalendarMenu =
     Boolean(calendarRail) && calendarView === 'calendar' && !isPointing && !isCompact
 
@@ -162,11 +162,6 @@ export const LeftSidebar = ({ viewContext }: LeftSidebarProps) => {
         </div>
       )}
 
-      {isCalendarMenu && calendarRail && (
-        <div className={LEFT_SIDEBAR.searchRow}>
-          <CalendarSearchBar value={calendarRail.search} onChange={calendarRail.onSearch} />
-        </div>
-      )}
       {/* No visible bar, kept mounted so the palette shortcut still answers */}
       <div className="hidden">
         <SearchLauncher />
