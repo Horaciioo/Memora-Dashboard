@@ -135,6 +135,87 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
       'Memora Intelligence se limitait à résumer une absence. Elle discute maintenant de tout ce qui fait ton quotidien dans Memora : elle retrouve une information, chiffre une période, raconte le point du jour et fait un geste après ta confirmation.',
     items: [
       {
+        tag: ChangelogTags.Added,
+        page: ROUTES.absences,
+        permission: Permissions.AbsenceCreate,
+        text: 'Ajout du choix entre « Absence partielle » et « Absence totale » quand tu déclares une absence, sur la page comme dans ta discussion avec Memora.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.absences,
+        permission: Permissions.AbsenceCreate,
+        text: 'Ajout d’un thème « Noël » ou « Classique » sur chaque absence, avec un sapin dans la liste et un rappel sur la pause des équipes du 23 au 26 décembre.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        text: 'Amélioration des « Mentions » : un membre en absence partielle est proposé après les autres, avec la mention « Présence réduite ».',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarRead,
+        text: 'Amélioration du « Calendrier » : une absence partielle approuvée s’affiche avec la mention « Présence réduite ».',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.management,
+        audience: ChangelogAudiences.Responsables,
+        permission: Permissions.AbsenceReview,
+        text: 'Amélioration des « Absences » des équipes : chaque ligne signale une absence partielle et montre le sapin du thème « Noël ».',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.absences,
+        permission: Permissions.AbsenceCreate,
+        text: 'Amélioration des « Absences » : le bouton pour déclarer une absence reste affiché sous ta liste.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarRead,
+        text: 'Amélioration du « Calendrier » : sur ordinateur, la grille occupe une grande carte à la hauteur de l’écran, et les heures défilent à l’intérieur.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarRead,
+        text: 'Amélioration du « Calendrier » : un événement sur plusieurs jours s’affiche en une seule barre sur ordinateur.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarRead,
+        text: 'Amélioration du « Calendrier » : la recherche se déplie depuis une loupe, la vue se choisit dans un menu à droite et les flèches encadrent la période à côté de « Aujourd’hui ».',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarRead,
+        text: 'Ajout de la possibilité de voir les événements d’une période en ouvrant celle-ci, rangés jour par jour.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarRead,
+        text: 'Ajout de la possibilité de n’afficher qu’un seul type, calendrier ou créateur avec un double clic ou un clic droit dans le menu de gauche.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarRead,
+        text: 'Amélioration du « Calendrier » : un second clic sur le même jour du petit mois ramène à la vue précédente.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarManage,
+        text: 'Amélioration des vues « Jour », « 3 jours » et « Semaine » : tirer sur une colonne vide crée un événement et tirer à travers des événements les sélectionne, sans changer de mode.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        text: 'Amélioration des boutons principaux : ils passent en rose uni.',
+      },
+      {
         tag: ChangelogTags.Improved,
         page: ROUTES.intelligence,
         permission: Permissions.IntelligenceUse,
