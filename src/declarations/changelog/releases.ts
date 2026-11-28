@@ -198,6 +198,12 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         permission: Permissions.LiveRead,
         text: 'Correction d’un stream qui créait un second live au lieu de reprendre celui déjà prévu par les responsables.',
       },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.lives,
+        permission: Permissions.LiveRead,
+        text: 'Correction des couleurs des sanctions dans la fiche d’un viewer quand les messages et les sanctions sont fusionnés.',
+      },
     ],
   },
   {
