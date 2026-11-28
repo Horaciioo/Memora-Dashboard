@@ -1,6 +1,7 @@
 import type { SanctionMeasureView, SanctionRungView } from '@/types/sanctions'
 import type { Chatter, ModViewIntent } from '@/types/modview'
-import { findChatCommand } from '@/declarations/modview/commands'
+import { findChatCommand, isVoteCommand } from '@/declarations/modview/commands'
+import type { VoteCommandName } from '@/declarations/modview/commands'
 import { MODVIEW_DEFAULTS } from '@/declarations/modview/registries'
 import { SanctionKinds } from '@/utils/constants/moderation'
 import { DAY_SECONDS, HOUR_SECONDS, WEEK_SECONDS } from '@/utils/constants/time'
@@ -56,7 +57,7 @@ export type ChatCommandResult =
   | { kind: 'say'; text: string }
   | { kind: 'intent'; intent: ModViewIntent; target: Chatter | null }
   | { kind: 'open'; target: Chatter }
-  | { kind: 'pollForm' }
+  | { kind: 'vote'; command: VoteCommandName }
   | { kind: 'error'; reason: 'unknownCommand' | 'unknownUser' | 'badDuration' | 'missingUser' }
 
 /**
@@ -78,8 +79,8 @@ export const parseChatCommand = (
   const option = findChatCommand(head)
   if (!option) return { kind: 'error', reason: 'unknownCommand' }
 
-  // The form says the rest
-  if (option.name === 'poll') return { kind: 'pollForm' }
+  // Votes read nothing after the word
+  if (isVoteCommand(option.name)) return { kind: 'vote', command: option.name }
 
   // Channel modes aim at nobody
   if (option.probe?.kind === 'mode') {

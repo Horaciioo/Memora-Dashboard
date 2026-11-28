@@ -23,7 +23,7 @@ const ROOM_TTL_SECONDS = LIVE_SETTINGS.memoryHours * HOUR_SECONDS
 
 export type RoomMemory = Pick<
   ModViewState,
-  'messages' | 'acts' | 'held' | 'pinned' | 'poll' | 'viewers'
+  'messages' | 'acts' | 'held' | 'pinned' | 'poll' | 'prediction' | 'viewers'
 > & {
   seq: number
 }
@@ -77,6 +77,7 @@ const memoryOf = (room: LiveRoom): RoomMemory => ({
   held: room.view.held,
   pinned: room.view.pinned,
   poll: room.view.poll,
+  prediction: room.view.prediction,
   viewers: room.view.viewers,
   seq: room.seq,
 })

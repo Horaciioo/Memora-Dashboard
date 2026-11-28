@@ -11,8 +11,7 @@ import { FocusBanner } from '@/composites/modview/FocusBanner'
 import { InspectWindow } from '@/composites/modview/InspectWindow'
 import type { TeamTools } from '@/composites/modview/memberMenu'
 import { ModActionsWindow } from '@/composites/modview/ModActionsWindow'
-import { PollDeniedDialog } from '@/composites/modview/PollDeniedDialog'
-import { PollDialog } from '@/composites/modview/PollDialog'
+import { VoteDialogs } from '@/composites/modview/VoteDialogs'
 import { MobileModView } from '@/composites/modview/mobile/MobileModView'
 import { ModViewSidebar } from '@/composites/modview/ModViewSidebar'
 import { SanctionsDrawer } from '@/composites/modview/SanctionsDrawer'
@@ -442,13 +441,20 @@ export const ModView = ({
     />
   ) : null
 
+  const voteDialogs = (
+    <VoteDialogs
+      dialog={actions.voteDialog}
+      prediction={state.prediction}
+      gate={gate}
+      onAct={act}
+      onClose={actions.closeVoteDialog}
+    />
+  )
+
   if (isWorkspace && isMobile) {
     return (
       <>
-        {actions.pollForm === 'create' && (
-          <PollDialog onStart={(intent) => act(intent)} onClose={actions.closePollForm} />
-        )}
-        {actions.pollForm === 'denied' && <PollDeniedDialog onClose={actions.closePollForm} />}
+        {voteDialogs}
         <MobileModView
           state={state}
           gate={gate}
@@ -508,10 +514,7 @@ export const ModView = ({
           onClose={() => setSettingsOpen(false)}
         />
       )}
-      {actions.pollForm === 'create' && (
-        <PollDialog onStart={(intent) => act(intent)} onClose={actions.closePollForm} />
-      )}
-      {actions.pollForm === 'denied' && <PollDeniedDialog onClose={actions.closePollForm} />}
+      {voteDialogs}
 
       {isWorkspace && (
         <ModViewSidebar

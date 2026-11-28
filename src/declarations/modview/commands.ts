@@ -73,6 +73,27 @@ export const CHAT_COMMANDS: readonly ChatCommandOption[] = [
     probe: null,
   },
   {
+    name: 'endpoll',
+    aliases: [],
+    usage: '',
+    description: 'Terminer le sondage en cours',
+    probe: { kind: 'pollEnd', pollId: '' },
+  },
+  {
+    name: 'deletepoll',
+    aliases: [],
+    usage: '',
+    description: 'Supprimer le sondage affiché',
+    probe: { kind: 'pollEnd', pollId: '', archive: true },
+  },
+  {
+    name: 'prediction',
+    aliases: ['predi', 'prédiction'],
+    usage: '',
+    description: 'Lancer ou gérer une prédiction',
+    probe: null,
+  },
+  {
     name: 'slow',
     aliases: ['slowmode'],
     usage: `[secondes, ${MODVIEW_DEFAULTS.slowMode} par défaut]`,
@@ -156,6 +177,9 @@ export const COMMAND_CATEGORY: Record<string, string> = {
   ban: 'Modération',
   unban: 'Modération',
   poll: 'Chat',
+  endpoll: 'Chat',
+  deletepoll: 'Chat',
+  prediction: 'Chat',
   slow: 'Chat',
   slowoff: 'Chat',
   emoteonly: 'Chat',
@@ -167,6 +191,14 @@ export const COMMAND_CATEGORY: Record<string, string> = {
   shield: 'Chat',
   shieldoff: 'Chat',
 }
+
+// Commands that run a poll or a prediction
+export const VOTE_COMMANDS = ['poll', 'endpoll', 'deletepoll', 'prediction'] as const
+
+export type VoteCommandName = (typeof VOTE_COMMANDS)[number]
+
+export const isVoteCommand = (name: string): name is VoteCommandName =>
+  (VOTE_COMMANDS as readonly string[]).includes(name)
 
 /**
  * Command a typed word stands for

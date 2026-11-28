@@ -1,7 +1,8 @@
 import 'server-only'
 
 import { pushRoomEvent } from '@/core/lib/lives/room'
-import { forgetLivePoll, syncLivePoll } from '@/core/services/lives/LivePollService'
+import { livePoll } from '@/core/services/lives/LivePollService'
+import { livePrediction } from '@/core/services/lives/LivePredictionService'
 import {
   readCategoryArt,
   readChannelTags,
@@ -63,7 +64,9 @@ export const pollLiveState = async (input: {
     readPin(holder).catch(() => undefined),
     readChannelTags(holder).catch(() => undefined),
   ])
-  void syncLivePoll(input.liveId, input.broadcasterId).catch(() => null)
+  for (const vote of [livePoll, livePrediction]) {
+    void vote.sync(input.liveId, input.broadcasterId).catch(() => null)
+  }
   const told = lastTold.get(input.liveId) ?? {
     viewers: undefined,
     pin: undefined,
@@ -135,5 +138,6 @@ export const pollLiveState = async (input: {
 
 export const forgetLiveState = (liveId: string): void => {
   lastTold.delete(liveId)
-  forgetLivePoll(liveId)
+  livePoll.forget(liveId)
+  livePrediction.forget(liveId)
 }

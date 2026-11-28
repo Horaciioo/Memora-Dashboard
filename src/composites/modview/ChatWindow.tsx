@@ -12,6 +12,7 @@ import { ChatThread } from '@/composites/modview/ChatThread'
 import { ModWindow } from '@/composites/modview/ModWindow'
 import { PinnedBar } from '@/composites/modview/PinnedBar'
 import { PollBar } from '@/composites/modview/PollBar'
+import { PredictionBar } from '@/composites/modview/PredictionBar'
 import { PreferenceChoices } from '@/composites/modview/PreferenceChoices'
 import type { ActRunner, GateCheck } from '@/composites/modview/types'
 import { useLiveEmotes } from '@/core/hooks/data/lives/useLiveEmotes'
@@ -241,6 +242,14 @@ export const ChatWindow = ({
 
       {!isMobile && state.poll && (
         <PollBar key={state.poll.id} poll={state.poll} gate={gate} onAct={onAct} />
+      )}
+      {!isMobile && state.prediction && (
+        <PredictionBar
+          key={state.prediction.id}
+          prediction={state.prediction}
+          gate={gate}
+          onAct={onAct}
+        />
       )}
       {!isMobile && state.pinned && (
         <PinnedBar key={state.pinned.messageId} pin={state.pinned} gate={gate} onAct={onAct} />

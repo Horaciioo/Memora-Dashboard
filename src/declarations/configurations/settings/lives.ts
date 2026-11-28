@@ -487,13 +487,19 @@ export const LIVE_SETTINGS = {
     fallback: 2,
     min: 1,
   }),
-  // Seconds between two reads of a running poll
+  // Submission period picked at opening
+  predictionDefaultSeconds: readInteger(lives.predictionDefaultSeconds, {
+    path: 'system/lives.predictionDefaultSeconds',
+    fallback: 120,
+    min: 30,
+  }),
+  // Seconds between two reads of a running poll or prediction
   pollRefreshSeconds: readInteger(lives.pollRefreshSeconds, {
     path: 'system/lives.pollRefreshSeconds',
     fallback: 3,
     min: 1,
   }),
-  // Seconds poll results stay above the chat
+  // Seconds vote results stay above the chat
   pollResultSeconds: readInteger(lives.pollResultSeconds, {
     path: 'system/lives.pollResultSeconds',
     fallback: 30,

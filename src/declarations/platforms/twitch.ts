@@ -44,6 +44,7 @@ export const HELIX_PATHS = {
   chatSend: '/chat/messages',
   pins: '/chat/pins',
   polls: '/polls',
+  predictions: '/predictions',
   games: '/games',
   banned: '/moderation/banned',
   channels: '/channels',
@@ -56,6 +57,8 @@ export const HELIX_PATHS = {
 
 // Held by the channel owner to run polls
 export const TWITCH_POLL_SCOPE = 'channel:manage:polls'
+// Held by the channel owner to run predictions
+export const TWITCH_PREDICTION_SCOPE = 'channel:manage:predictions'
 
 /**
  * Scopes asked of a moderator
@@ -79,6 +82,7 @@ export const TWITCH_SCOPES: readonly string[] = [
   'moderator:manage:blocked_terms',
   'moderator:manage:unban_requests',
   TWITCH_POLL_SCOPE,
+  TWITCH_PREDICTION_SCOPE,
 ]
 
 /**

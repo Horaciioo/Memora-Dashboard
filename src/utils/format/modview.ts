@@ -114,3 +114,23 @@ export const twitchViewerCardUrl = (embedUrl: string | null, login: string) => {
     ? `${TWITCH_ENDPOINTS.site}/popout/${channel}/viewercard/${encodeURIComponent(login)}`
     : null
 }
+
+/**
+ * Count in words, singular up to one
+ * @param {number} count - Count
+ * @param {string} one - Singular, holding {count}
+ * @param {string} many - Plural, holding {count}
+ * @return {string} - Sentence
+ */
+
+export const countOf = (count: number, one: string, many: string): string =>
+  (count > 1 ? many : one).replace('{count}', count.toLocaleString(DATE_LOCALE))
+
+/**
+ * Return ratio of a prediction outcome
+ * @param {number} ratio - Points paid per point
+ * @return {string} - Two decimals
+ */
+
+export const formatRatio = (ratio: number): string =>
+  ratio.toLocaleString(DATE_LOCALE, { minimumFractionDigits: 2, maximumFractionDigits: 2 })

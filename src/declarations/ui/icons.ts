@@ -348,6 +348,7 @@ export const ICONS = {
   sword: phosphor(Sword),
   modPin: phosphor(PushPin),
   modPoll: phosphor(ChartBar),
+  modPrediction: phosphor(Trophy),
   modFold: phosphor(CaretDown),
   automod: phosphor(ShieldWarning),
   modeShield: phosphor(ShieldCheck),

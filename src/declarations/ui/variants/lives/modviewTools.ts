@@ -459,6 +459,13 @@ export const MODVIEW_POLL = {
   pointsRow: 'flex items-center justify-between gap-3',
   pointsLabel: 'text-sm font-medium',
   denied: 'text-body',
+  // Ten outcomes stay inside the banner
+  outcomes: 'flex max-h-48 flex-col gap-1 overflow-y-auto',
+  choicePick:
+    'w-full text-left ring-[var(--color-brand-600)] ring-inset hover:ring-2 focus-visible:ring-2',
+  actions: 'flex flex-wrap items-center justify-end gap-1.5',
+  confirm: 'flex flex-col gap-1.5 font-medium',
+  hint: 'mr-auto text-xs font-medium',
 } as const
 
 /**

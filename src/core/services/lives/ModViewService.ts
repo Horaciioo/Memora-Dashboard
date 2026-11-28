@@ -31,7 +31,7 @@ import {
 import type { TwitchSeat } from '@/core/lib/platforms/twitch/helix'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { readLive } from '@/core/services/lives/LiveService'
-import { announceLivePoll, syncLivePoll } from '@/core/services/lives/LivePollService'
+import { ownerRunOf } from '@/core/services/lives/liveVoteRuns'
 import { pollLiveState } from '@/core/services/lives/LiveStatePoller'
 import { activeSuspension } from '@/core/services/members/admin/SuspensionService'
 import { logMemoraGesture, settleGesture } from '@/core/services/lives/ModerationLogService'
@@ -380,6 +380,7 @@ export const openModView = async (
       held: room.held,
       pinned: room.pinned === undefined ? state.pinned : room.pinned,
       poll: room.poll,
+      prediction: room.prediction,
       viewers: room.viewers === undefined ? state.viewers : room.viewers,
     }
   }
@@ -448,10 +449,10 @@ export const actOnLive = async (input: {
     throw forbidden()
   }
 
-  // Twitch runs polls on the channel owner's token
-  const isPoll = input.intent.kind === 'poll' || input.intent.kind === 'pollEnd'
-  const owner = isPoll ? await readChannelOwnerSeat(found.seat.broadcasterId) : null
-  if (isPoll && !owner) throw forbidden(MODVIEW_POLL_COPY.noCreator)
+  // Twitch runs votes on the channel owner's token
+  const run = ownerRunOf(input.intent)
+  const owner = run ? await readChannelOwnerSeat(found.seat.broadcasterId, run.scope) : null
+  if (run && !owner) throw forbidden(run.noCreator)
   const seat = owner?.seat ?? found.seat
 
   // A double click lands once
@@ -523,13 +524,8 @@ export const actOnLive = async (input: {
     )
   }
 
-  // The poll shows at once
-  if (input.intent.kind === 'poll') {
-    void announceLivePoll(input.liveId, seat, found.memberLogin).catch(() => null)
-  }
-  if (input.intent.kind === 'pollEnd') {
-    void syncLivePoll(input.liveId, seat.broadcasterId).catch(() => null)
-  }
+  // A vote shows at once
+  void run?.show(input.liveId, seat, found.memberLogin).catch(() => null)
 
   // The pin shows at once
   if (input.intent.kind === 'pin' || input.intent.kind === 'unpin') {

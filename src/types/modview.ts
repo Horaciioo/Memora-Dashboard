@@ -205,6 +205,37 @@ export interface LivePoll {
 }
 
 /**
+ * One outcome of a prediction
+ * @typedef {Object} LivePredictionOutcome
+ */
+
+export interface LivePredictionOutcome {
+  id: string
+  title: string
+  users: number
+  points: number
+}
+
+/**
+ * Prediction shown above the chat
+ * @typedef {Object} LivePrediction
+ * @property {string | null} startedBy - Member who launched it, none from Twitch
+ * @property {string | null} winnerId - Paid outcome
+ */
+
+export interface LivePrediction {
+  id: string
+  title: string
+  outcomes: LivePredictionOutcome[]
+  status: 'active' | 'locked' | 'resolved' | 'canceled'
+  winnerId: string | null
+  startedBy: string | null
+  startedAt: string
+  // Moment submissions close
+  locksAt: string
+}
+
+/**
  * Message pinned at the top of the chat
  * @typedef {Object} PinnedMessage
  * @property {string} messageId - Message identifier
@@ -480,6 +511,8 @@ export interface ModViewState {
   pinned?: PinnedMessage | null
   // Poll above the chat
   poll?: LivePoll | null
+  // Prediction above the chat
+  prediction?: LivePrediction | null
   // Livecon level in force
   liveconLevel: number | null
   // Scene-driven chat menu
@@ -539,7 +572,15 @@ export type ModViewIntent =
   | { kind: 'pin'; messageId: string; seconds?: number }
   | { kind: 'unpin'; messageId: string }
   | { kind: 'poll'; title: string; choices: string[]; seconds: number; points?: number }
-  | { kind: 'pollEnd'; pollId: string }
+  | { kind: 'pollEnd'; pollId: string; archive?: boolean }
+  | { kind: 'prediction'; title: string; outcomes: string[]; seconds: number }
+  | {
+      kind: 'predictionEnd'
+      predictionId: string
+      status: 'LOCKED' | 'RESOLVED' | 'CANCELED'
+      // Paid outcome, of a resolution only
+      winnerId?: string
+    }
 
 /**
  * Window of the Mod View grid

@@ -1,5 +1,7 @@
 'use client'
 
+import { resolveVoteCommand } from '@/core/lib/modview/votes'
+import type { VoteDialog } from '@/core/lib/modview/votes'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import {
@@ -10,15 +12,10 @@ import {
 } from '@/core/lib/modview/commands'
 import type { PanelMemory } from '@/core/lib/modview/commands'
 import { gateIntent } from '@/core/lib/modview/gate'
-import {
-  MODVIEW_COMMAND_COPY,
-  MODVIEW_PANEL_COPY,
-  MODVIEW_POLL_COPY,
-} from '@/declarations/modview/copy'
+import { MODVIEW_COMMAND_COPY, MODVIEW_PANEL_COPY } from '@/declarations/modview/copy'
 import type { ActContext, Chatter, ModViewDriver, ModViewIntent } from '@/types/modview'
 import type { SanctionOffenseCard } from '@/types/sanctions'
 import { SanctionKinds } from '@/utils/constants/moderation'
-import { Permissions } from '@/utils/constants/permissions'
 import type { PermissionName } from '@/utils/constants/permissions'
 
 // Gestures that settle what was suggested about a viewer
@@ -78,7 +75,7 @@ export const useModViewActions = (input: {
   const [draft, setDraft] = useState('')
   const [hint, setHint] = useState<string | null>(null)
   const [pending, setPending] = useState<PendingRung | null>(null)
-  const [pollForm, setPollForm] = useState<'create' | 'denied' | null>(null)
+  const [voteDialog, setVoteDialog] = useState<VoteDialog | null>(null)
   const [memory, setMemory] = useState<PanelMemory>(initialMemory)
   // Viewers sanctioned from here, with the moment
   const [acted, setActed] = useState<Record<string, string>>({})
@@ -219,23 +216,18 @@ export const useModViewActions = (input: {
       return
     }
 
-    if (parsed.kind === 'pollForm') {
-      clearDraft()
-      setPending(null)
-      setHint(null)
-      if (!permissions.includes(Permissions.LivePoll)) {
-        setPollForm('denied')
+    if (parsed.kind === 'vote') {
+      const outcome = resolveVoteCommand(parsed.command, { state, permissions, gate })
+      if ('hint' in outcome) {
+        setHint(outcome.hint)
         return
       }
 
-      const check = gate({ kind: 'pollEnd', pollId: '' })
-      if (!check.allowed) {
-        setHint(MODVIEW_COMMAND_COPY.refused.replace('{reason}', check.reason ?? ''))
-      } else if (state.poll?.status === 'active') {
-        setHint(MODVIEW_POLL_COPY.running)
-      } else {
-        setPollForm('create')
-      }
+      if ('dialog' in outcome) setVoteDialog(outcome.dialog)
+      else act(outcome.intent)
+      clearDraft()
+      setPending(null)
+      setHint(null)
       return
     }
 
@@ -286,8 +278,8 @@ export const useModViewActions = (input: {
   return {
     picked,
     setPicked,
-    pollForm,
-    closePollForm: () => setPollForm(null),
+    voteDialog,
+    closeVoteDialog: () => setVoteDialog(null),
     draft,
     hint,
     memory,

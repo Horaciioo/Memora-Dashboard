@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from 'react'
 
+import { isPredictionOpen } from '@/core/lib/modview/prediction'
 import { MODVIEW_MOBILE_COPY as COPY, MODVIEW_TICKER } from '@/declarations/modview/mobile'
 import { MODVIEW_MOBILE } from '@/declarations/ui/variants'
 import type { ModViewState } from '@/types/modview'
@@ -13,7 +14,7 @@ export interface MobileInfoTickerProps {
 }
 
 /**
- * Thin banner under the suggestions while something is pinned or polled, its message runs right to left
+ * Thin banner under the suggestions while something is pinned or voted on, its message runs right to left
  * @param {MobileInfoTickerProps} props - Banner props
  * @return {JSX.Element | null}
  */
@@ -22,6 +23,9 @@ export const MobileInfoTicker = ({ state, onOpen }: MobileInfoTickerProps) => {
   const lines = [
     state.pinned ? COPY.tickerPinned.replace('{text}', state.pinned.text) : null,
     state.poll?.status === 'active' ? COPY.tickerPoll.replace('{title}', state.poll.title) : null,
+    isPredictionOpen(state.prediction)
+      ? COPY.tickerPrediction.replace('{title}', state.prediction?.title ?? '')
+      : null,
   ].filter((line): line is string => line !== null)
 
   if (lines.length === 0) return null

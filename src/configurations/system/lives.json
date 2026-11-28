@@ -83,6 +83,7 @@
   "startedBubbleMs": 8000,
   "arrivalFreshMinutes": 3,
   "pollDefaultMinutes": 2,
+  "predictionDefaultSeconds": 120,
   "pollRefreshSeconds": 3,
   "pollResultSeconds": 30,
   "hubHistoryLimit": 4,

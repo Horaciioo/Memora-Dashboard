@@ -10,7 +10,7 @@ import { refreshTwitchGrant } from '@/core/lib/platforms/twitch/oauth'
 import { rankOfRole } from '@/core/lib/modview/tier'
 import { attributePlatformGestures } from '@/core/services/lives/ModerationLogService'
 import type { TwitchSeat } from '@/core/lib/platforms/twitch/helix'
-import { isTwitchConfigured, TWITCH_POLL_SCOPE } from '@/declarations/platforms/twitch'
+import { isTwitchConfigured } from '@/declarations/platforms/twitch'
 import { LivePlatforms } from '@/utils/constants/lives'
 import type { LivePlatformName } from '@/utils/constants/lives'
 import { HELD_FUNCTIONS, toMemberFunctions } from '@/core/services/reference/functions'
@@ -32,19 +32,21 @@ export type SeatLookup =
   | { ok: false; reason: 'notLinked' | 'revoked' | 'notConfigured' }
 
 /**
- * Seat of the channel owner, when linked with the poll right
+ * Seat of the channel owner, when linked with the right asked
  * @param {string} broadcasterId - Channel
+ * @param {string} scope - Twitch right needed
  * @return {Promise<{ accountId: string, seat: TwitchSeat } | null>} - Seat
  */
 
 export const readChannelOwnerSeat = async (
-  broadcasterId: string
+  broadcasterId: string,
+  scope: string
 ): Promise<{ accountId: string; seat: TwitchSeat } | null> => {
   const stored = await prisma.platformAccount.findFirst({
     where: { platform: LivePlatforms.Twitch, externalUserId: broadcasterId, revokedAt: null },
     select: { accountId: true, scopes: true },
   })
-  if (!stored?.scopes.includes(TWITCH_POLL_SCOPE)) return null
+  if (!stored?.scopes.includes(scope)) return null
 
   const found = await readTwitchSeat(stored.accountId)
   if (!found.ok) return null
