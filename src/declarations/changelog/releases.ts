@@ -127,12 +127,13 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
-    version: '0.16.1',
-    date: '2026-11-24',
-    title: 'Memora Intelligence arrive !',
-    intro: 'Memora sait désormais te répondre, te faire le point de ta journée et agir à ta place.',
+    version: '0.16.2',
+    date: '2026-11-28',
+    title: 'La Vue Modérateur à ta main',
+    intro:
+      'Tes raisons de sanction, tes boutons de chat et les prédictions arrivent dans la Vue Modérateur, avec un calendrier repensé.',
     description:
-      'Memora Intelligence se limitait à résumer une absence. Elle discute maintenant de tout ce qui fait ton quotidien dans Memora : elle retrouve une information, chiffre une période, raconte le point du jour et fait un geste après ta confirmation.',
+      'Sanctionner ou répondre au chat demandait de retaper les mêmes phrases, et le calendrier se lisait mal. Tu prépares désormais tes raisons et tes boutons, tu suis les prédictions sans quitter le live, et le calendrier tient dans une grande grille claire.',
     items: [
       {
         tag: ChangelogTags.Added,
@@ -219,6 +220,30 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         text: 'Ajout de la photo du créateur ou du membre concerné sur les événements du « Calendrier », leur aperçu et leur fiche, à la place de son nom répété dans la case.',
       },
       {
+        tag: ChangelogTags.Added,
+        page: ROUTES.absences,
+        permission: Permissions.AbsenceCreate,
+        text: 'Ajout du choix entre « Absence partielle » et « Absence totale » quand tu déclares une absence, sur la page comme dans ta discussion avec Memora.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.absences,
+        permission: Permissions.AbsenceCreate,
+        text: 'Ajout d’un thème « Noël » ou « Classique » sur chaque absence, avec un sapin dans la liste et un rappel sur la pause des équipes du 23 au 26 décembre.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarRead,
+        text: 'Ajout de la possibilité de voir les événements d’une période en ouvrant celle-ci, rangés jour par jour.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarRead,
+        text: 'Ajout de la possibilité de n’afficher qu’un seul type, calendrier ou créateur avec un double clic ou un clic droit dans le menu de gauche.',
+      },
+      {
         tag: ChangelogTags.Improved,
         page: ROUTES.calendar,
         permission: Permissions.CalendarRead,
@@ -253,18 +278,6 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         page: ROUTES.lives,
         permission: Permissions.LiveRead,
         text: 'Amélioration du chat de la « Vue Modérateur » : le bouton des emotes se range dans la zone de saisie, et leur menu prend toute la largeur.',
-      },
-      {
-        tag: ChangelogTags.Added,
-        page: ROUTES.absences,
-        permission: Permissions.AbsenceCreate,
-        text: 'Ajout du choix entre « Absence partielle » et « Absence totale » quand tu déclares une absence, sur la page comme dans ta discussion avec Memora.',
-      },
-      {
-        tag: ChangelogTags.Added,
-        page: ROUTES.absences,
-        permission: Permissions.AbsenceCreate,
-        text: 'Ajout d’un thème « Noël » ou « Classique » sur chaque absence, avec un sapin dans la liste et un rappel sur la pause des équipes du 23 au 26 décembre.',
       },
       {
         tag: ChangelogTags.Improved,
@@ -308,18 +321,6 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         text: 'Amélioration du « Calendrier » : la recherche se déplie depuis une loupe, la vue se choisit dans un menu à droite et les flèches encadrent la période à côté de « Aujourd’hui ».',
       },
       {
-        tag: ChangelogTags.Added,
-        page: ROUTES.calendar,
-        permission: Permissions.CalendarRead,
-        text: 'Ajout de la possibilité de voir les événements d’une période en ouvrant celle-ci, rangés jour par jour.',
-      },
-      {
-        tag: ChangelogTags.Added,
-        page: ROUTES.calendar,
-        permission: Permissions.CalendarRead,
-        text: 'Ajout de la possibilité de n’afficher qu’un seul type, calendrier ou créateur avec un double clic ou un clic droit dans le menu de gauche.',
-      },
-      {
         tag: ChangelogTags.Improved,
         page: ROUTES.calendar,
         permission: Permissions.CalendarRead,
@@ -335,6 +336,65 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         tag: ChangelogTags.Improved,
         text: 'Amélioration des boutons principaux : ils passent en rose uni.',
       },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.lives,
+        permission: Permissions.LiveRead,
+        text: 'Amélioration de la « Mod View » : l’historique des sanctions montre la photo de profil de la personne qui a agi, avec son nom au survol ou au toucher.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.intelligence,
+        permission: Permissions.IntelligenceUse,
+        text: 'Amélioration de « Memora Intelligence » : Memora raconte ce qui a bougé à chaque retour sur Memora, même après une courte absence, et le récap affiché se met à jour tout seul.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.intelligence,
+        permission: Permissions.IntelligenceUse,
+        text: 'Amélioration de « Memora Intelligence » : le récap commence par un bonjour adapté à l’heure, avec des phrases plus chaleureuses et variées.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.calendar,
+        audience: ChangelogAudiences.Responsables,
+        permission: Permissions.CalendarManage,
+        text: 'Amélioration de « Memora » : sa bulle n’annonce plus chaque présence déclarée à un live.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.play,
+        permission: Permissions.PlayAccess,
+        text: 'Amélioration du « Ludo » : le message du tour est placé un peu plus bas.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.lives,
+        permission: Permissions.LiveRead,
+        text: 'Correction des couleurs des sanctions dans la fiche d’un viewer quand les messages et les sanctions sont fusionnés.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.lives,
+        permission: Permissions.LiveRead,
+        text: 'Correction des messages traités par l’« AutoMod » qui restaient affichés en attente dans la fiche d’un viewer.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.lives,
+        permission: Permissions.LiveRead,
+        text: 'Correction de l’auteur d’une sanction qui n’apparaissait pas toujours dans la fiche d’un viewer.',
+      },
+    ],
+  },
+  {
+    version: '0.16.1',
+    date: '2026-11-24',
+    title: 'Memora Intelligence arrive !',
+    intro: 'Memora sait désormais te répondre, te faire le point de ta journée et agir à ta place.',
+    description:
+      'Memora Intelligence se limitait à résumer une absence. Elle discute maintenant de tout ce qui fait ton quotidien dans Memora : elle retrouve une information, chiffre une période, raconte le point du jour et fait un geste après ta confirmation.',
+    items: [
       {
         tag: ChangelogTags.Improved,
         page: ROUTES.intelligence,
@@ -398,55 +458,6 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         page: ROUTES.lives,
         permission: Permissions.LiveRead,
         text: 'Correction d’un stream qui créait un second live au lieu de reprendre celui déjà prévu par les responsables.',
-      },
-      {
-        tag: ChangelogTags.Fixed,
-        page: ROUTES.lives,
-        permission: Permissions.LiveRead,
-        text: 'Correction des couleurs des sanctions dans la fiche d’un viewer quand les messages et les sanctions sont fusionnés.',
-      },
-      {
-        tag: ChangelogTags.Fixed,
-        page: ROUTES.lives,
-        permission: Permissions.LiveRead,
-        text: 'Correction des messages traités par l’« AutoMod » qui restaient affichés en attente dans la fiche d’un viewer.',
-      },
-      {
-        tag: ChangelogTags.Improved,
-        page: ROUTES.lives,
-        permission: Permissions.LiveRead,
-        text: 'Amélioration de la « Mod View » : l’historique des sanctions montre la photo de profil de la personne qui a agi, avec son nom au survol ou au toucher.',
-      },
-      {
-        tag: ChangelogTags.Fixed,
-        page: ROUTES.lives,
-        permission: Permissions.LiveRead,
-        text: 'Correction de l’auteur d’une sanction qui n’apparaissait pas toujours dans la fiche d’un viewer.',
-      },
-      {
-        tag: ChangelogTags.Improved,
-        page: ROUTES.intelligence,
-        permission: Permissions.IntelligenceUse,
-        text: 'Amélioration de « Memora Intelligence » : Memora raconte ce qui a bougé à chaque retour sur Memora, même après une courte absence, et le récap affiché se met à jour tout seul.',
-      },
-      {
-        tag: ChangelogTags.Improved,
-        page: ROUTES.intelligence,
-        permission: Permissions.IntelligenceUse,
-        text: 'Amélioration de « Memora Intelligence » : le récap commence par un bonjour adapté à l’heure, avec des phrases plus chaleureuses et variées.',
-      },
-      {
-        tag: ChangelogTags.Improved,
-        page: ROUTES.calendar,
-        audience: ChangelogAudiences.Responsables,
-        permission: Permissions.CalendarManage,
-        text: 'Amélioration de « Memora » : sa bulle n’annonce plus chaque présence déclarée à un live.',
-      },
-      {
-        tag: ChangelogTags.Improved,
-        page: ROUTES.play,
-        permission: Permissions.PlayAccess,
-        text: 'Amélioration du « Ludo » : le message du tour est placé un peu plus bas.',
       },
     ],
   },
