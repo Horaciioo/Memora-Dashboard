@@ -31,6 +31,30 @@
   --grow: 1.35;
 }
 
+/* Phone: white rim round the board, and a die small enough to sit beside a portrait */
+@media (width < 48rem) {
+  .ludo-frame {
+    padding: 0.5rem;
+    border-radius: 0.4rem;
+    background: var(--play-ludo-board);
+  }
+
+  /* Pawns nearly as wide as a square */
+  .ludo-board[data-map='cross'] {
+    --grow: 1.15;
+  }
+}
+
+.ludo-phone-die {
+  --die: 2.75rem;
+}
+
+.ludo-phone-die .ludo-die-stack {
+  --die: 2.1rem;
+  flex-direction: row;
+  gap: 0.35rem;
+}
+
 /* Pawn: placed in cell units, glides square to square */
 .ludo-pawn {
   position: absolute;

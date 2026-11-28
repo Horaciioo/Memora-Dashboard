@@ -12,6 +12,7 @@ import { LudoGrid } from '@/composites/play/ludo/LudoGrid'
 import { LudoDuelRoll } from '@/composites/play/ludo/LudoDuelRoll'
 import { LudoJokerOffer } from '@/composites/play/ludo/LudoJokerOffer'
 import { LudoPawns } from '@/composites/play/ludo/LudoPawns'
+import { LudoGoal, LudoPhoneRow } from '@/composites/play/ludo/LudoPhoneRow'
 import { LudoCornerPlates } from '@/composites/play/ludo/LudoCornerPlates'
 import { LudoPlates } from '@/composites/play/ludo/LudoPlates'
 import type { LudoSeatFace } from '@/composites/play/ludo/LudoPlates'
@@ -21,15 +22,16 @@ import { useLudoMotion } from '@/composites/play/ludo/useLudoMotion'
 import type { LudoMotion } from '@/composites/play/ludo/useLudoMotion'
 import { useLudoBoard } from '@/core/hooks/data/play/useLudoBoard'
 import { usePlayAct } from '@/core/hooks/data/play/usePlayAct'
-import { usePlayStageStore } from '@/core/store/play/playStage'
+import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
 import { useServerNow } from '@/core/hooks/interaction/state/time/useServerNow'
+import { usePlayCrowd } from '@/core/hooks/data/play/usePlayCrowd'
 import { heldStars, mapOf } from '@/core/lib/play/ludo'
 import type { LudoBoardState, LudoBoardView } from '@/core/lib/play/ludo'
 import { LUDO_CORNERS } from '@/declarations/play/ludo/board'
 import { LUDO_BOARD_COPY, LUDO_CHAOS_UI } from '@/declarations/play/ludo/copy'
 import { LUDO_SETTINGS } from '@/declarations/play/ludo/settings'
 import { fillPlayMessage } from '@/declarations/play/copy'
-import { LUDO_BOARD } from '@/declarations/ui/variants'
+import { LUDO_BOARD, LUDO_PHONE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 import { SECOND_MS } from '@/utils/constants/time'
 import { PlayGames } from '@/utils/constants/play'
@@ -154,6 +156,9 @@ export const LudoBoard = ({
   const now = useServerNow(initial.serverTime)
   const motion = useLudoMotion(board, viewerId, sessionId)
   const { act, isSaving } = usePlayAct(sessionId)
+  const isPhone = useIsMobileShell()
+  const seated = useMemo(() => faces.map((face) => ({ ...face, id: face.accountId })), [faces])
+  const { away } = usePlayCrowd(sessionId, seated, [])
   // Revision a move was sent on: the board stays shut until a newer one is pushed
   const [sentRev, setSentRev] = useState<number | null>(null)
   const [call, setCall] = useState({ was: false, count: 0 })
@@ -221,6 +226,11 @@ export const LudoBoard = ({
     />
   )
   const holder = seats.find((seat) => seat.accountId === board.turnId)
+  // The star has no room beside a portrait, its die stays under the board
+  const isDieBeside = isPhone && map.name === 'cross'
+  // Never without a holder, so the table keeps its place
+  const dieId = row.turnId ?? board.turnId
+  const phoneRow = { ...row, turns, away, dieId, die: isDieBeside ? die : null }
 
   return (
     <>
@@ -242,9 +252,17 @@ export const LudoBoard = ({
             lead={LUDO_BOARD_COPY.starting}
           />
         )}
-        <div data-hud="ludo" className={LUDO_BOARD.phoneRow}>
-          <LudoPlates {...row} />
-        </div>
+        {isPhone ? (
+          <LudoPhoneRow
+            {...phoneRow}
+            edge="top"
+            goal={map.name === 'cross' ? board.settings.pawns : undefined}
+          />
+        ) : (
+          <div data-hud="ludo" className={LUDO_BOARD.tabletRow}>
+            <LudoPlates {...row} />
+          </div>
+        )}
 
         <div className={LUDO_BOARD.stage}>
           <LudoCornerPlates {...row} turns={turns} />
@@ -267,6 +285,7 @@ export const LudoBoard = ({
                 lit={heldStars(map, present, motion.pawns, motion.walking)}
                 palette={palette}
                 isChaos={isChaos}
+                isFlat={isPhone}
               />
               <LudoPawns
                 map={map}
@@ -323,7 +342,15 @@ export const LudoBoard = ({
             onAnswer={(use) => void send({ type: 'joker', use })}
           />
         )}
-        <div className={LUDO_BOARD.dieSlot}>{die}</div>
+        {isPhone && <LudoPhoneRow {...phoneRow} edge="bottom" />}
+        {!isDieBeside && (
+          <div className={LUDO_BOARD.dieSlot}>
+            {isPhone && map.name === 'star' && (
+              <LudoGoal count={board.settings.pawns} className={LUDO_PHONE.goalBeside} />
+            )}
+            {die}
+          </div>
+        )}
         <p
           className={cn(LUDO_BOARD.status, board.isMyTurn && LUDO_BOARD.statusCall)}
           aria-live="polite"

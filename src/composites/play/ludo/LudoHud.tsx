@@ -2,6 +2,7 @@
 
 import type { LudoSeatFace } from '@/composites/play/ludo/LudoPlates'
 import { PlayHud } from '@/composites/play/hud/PlayHud'
+import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
 import { isHomeStep } from '@/core/lib/play/ludo/track'
 import type { LudoMap } from '@/core/lib/play/ludo/maps'
 import { LUDO_HUD_COPY } from '@/declarations/play'
@@ -34,6 +35,8 @@ export const LudoHud = ({
   turnId,
   seconds,
 }: LudoHudProps) => {
+  // A phone tells the turn and the pawns home around its board
+  const isPhone = useIsMobileShell()
   const homeOf = (seat: LudoSeatFace) => seat.pawns.filter((step) => isHomeStep(map, step)).length
   const holder = seats.find((seat) => seat.accountId === turnId)
   // The viewer's pawns, the holder's when watching
@@ -70,7 +73,7 @@ export const LudoHud = ({
       game={PlayGames.Ludo}
       sessionId={sessionId}
       isSeated={isSeated}
-      blocks={blocks}
+      blocks={isPhone ? [] : blocks}
       rows={rows}
       hasStrip={false}
       isStart={map.corners > 4}

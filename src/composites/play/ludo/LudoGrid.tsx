@@ -1,4 +1,4 @@
-import { memo, useId } from 'react'
+import { createContext, memo, useContext, useId } from 'react'
 
 import {
   chaosKindOf,
@@ -20,6 +20,8 @@ const TILES = {
   cross: { gap: 0.05, radius: 0.24 },
   star: { gap: LUDO_STAR.tile.gap / 2, radius: LUDO_STAR.tile.radius },
 }
+// Phone cross: square tiles edge to edge
+const FLAT_TILE = { gap: 0, radius: 0 }
 // Action marks shrink on the star, whose tiles are smaller
 const MARK_SCALE = { cross: 1, star: 0.88 }
 // Yard inset and hole size, cell units
@@ -43,6 +45,9 @@ const BOLT = 'M0.08 -0.3L-0.18 0.05H-0.02L-0.08 0.3L0.18 -0.07H0.02Z'
 const ARROW = 'M0.16 0.4H0.52V0.22L0.85 0.5L0.52 0.78V0.6H0.16Z'
 // Same arrow around its own middle, pointing right
 const ARROW_CENTRED = 'M-0.34 -0.1H0.02V-0.28L0.35 0L0.02 0.28V0.1H-0.34Z'
+
+// Square tiles asked by the screen
+const FlatBoard = createContext(false)
 
 /**
  * Five point star around a point
@@ -81,7 +86,8 @@ const CornerArt = ({ corner, shown }: { corner: number; shown: number }) => {
   const size = LUDO_LAYOUT.yard
   const [startRow, startColumn] = LUDO_LAYOUT.quarter[0]
   const middle = LUDO_LAYOUT.size / 2
-  const tile = TILES.cross
+  const isFlat = useContext(FlatBoard)
+  const tile = isFlat ? FLAT_TILE : TILES.cross
 
   return (
     <g transform={`rotate(${corner * 90} ${middle} ${middle})`}>
@@ -157,7 +163,8 @@ const Tile = ({
   board: LudoMap['name']
   fill?: string
 }) => {
-  const { gap, radius } = TILES[board]
+  const isFlat = useContext(FlatBoard)
+  const { gap, radius } = isFlat && board === 'cross' ? FLAT_TILE : TILES[board]
   const side = 1 - gap * 2
 
   return (
@@ -279,7 +286,8 @@ export const LudoBoardDrawing = ({
   const corners = Array.from({ length: map.corners }, (_, corner) => corner)
   // The star's lane leaves from the square just behind the first corner's start
   const [entryY, entryX] = map.track[map.length - 1]
-  const tile = TILES[map.name]
+  const isFlat = useContext(FlatBoard)
+  const tile = isFlat && !isStar ? FLAT_TILE : TILES[map.name]
 
   return (
     <>
@@ -457,24 +465,28 @@ const Grid = ({
   lit,
   palette,
   isChaos,
+  isFlat = false,
 }: {
   board: LudoMap['name']
   turns: number
   lit: number
   palette: string
   isChaos: boolean
+  isFlat?: boolean
 }) => {
   const map = LUDO_MAPS[board]
 
   return (
     <svg viewBox={`0 0 ${map.size} ${map.size}`} className={LUDO_BOARD.grid} aria-hidden="true">
-      <LudoBoardDrawing
-        map={map}
-        turns={turns}
-        lit={lit}
-        palette={palette.split(',').map(Number)}
-        isChaos={isChaos}
-      />
+      <FlatBoard value={isFlat}>
+        <LudoBoardDrawing
+          map={map}
+          turns={turns}
+          lit={lit}
+          palette={palette.split(',').map(Number)}
+          isChaos={isChaos}
+        />
+      </FlatBoard>
     </svg>
   )
 }
