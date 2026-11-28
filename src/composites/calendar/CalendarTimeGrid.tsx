@@ -32,13 +32,6 @@ export interface GridRange {
   endMinute: number
 }
 
-/**
- * What the pointer draws
- * @type {'draw' | 'select'}
- */
-
-export type GridMode = 'draw' | 'select'
-
 export interface CalendarTimeGridProps {
   days: CalendarDay[]
   // Timed events only
@@ -46,7 +39,6 @@ export interface CalendarTimeGridProps {
   // Grid template of the columns
   columns: string
   canManage: boolean
-  mode: GridMode
   selection: string[]
   onDraw: (range: GridRange) => void
   onSelectMany: (ids: string[]) => void
@@ -160,7 +152,6 @@ export const CalendarTimeGrid = ({
   entries,
   columns,
   canManage,
-  mode,
   selection,
   onDraw,
   onSelectMany,
@@ -261,27 +252,31 @@ export const CalendarTimeGrid = ({
       setDrawn({ anchor: drawn.anchor, current: { day: point.day, minute: rowOf(point.minute) } })
   }
 
+  // Editable events under a rectangle
+  const entriesIn = ({ fromDay, toDay, startMinute, endMinute }: GridRange): string[] => {
+    const caught = days
+      .filter((day) => day.key >= fromDay && day.key <= toDay)
+      .flatMap((day) => byDay.get(day.key) ?? [])
+      .filter(
+        (item) =>
+          !item.entry.readOnly && item.startMinute < endMinute && item.endMinute > startMinute
+      )
+      .map((item) => item.entry.id)
+
+    return [...new Set(caught)]
+  }
+
   const commitDrawing = () => {
     if (!drawn || !range) return
 
     setDrawn(null)
 
-    // Selection catches overlaps
-    if (mode === 'select') {
-      const caught = days
-        .filter((day) => day.key >= range.fromDay && day.key <= range.toDay)
-        .flatMap((day) => byDay.get(day.key) ?? [])
-        .filter(
-          (item) =>
-            !item.entry.readOnly &&
-            item.startMinute < range.endMinute &&
-            item.endMinute > range.startMinute
-        )
-        .map((item) => item.entry.id)
+    // A drag across events selects them, a plain click or an empty stretch creates
+    const swept =
+      drawn.anchor.day !== drawn.current.day || drawn.anchor.minute !== drawn.current.minute
+    const caught = swept ? entriesIn(range) : []
 
-      onSelectMany([...new Set(caught)])
-      return
-    }
+    if (caught.length > 0) return onSelectMany(caught)
 
     onDraw(range)
   }
@@ -374,7 +369,7 @@ export const CalendarTimeGrid = ({
                   key={minute}
                   className={cn(CALENDAR_GRID_STYLES.rowLine, CALENDAR_GRID_STYLES.rowHeight)}
                 >
-                  {canManage && mode === 'draw' && (
+                  {canManage && (
                     <button
                       type="button"
                       aria-label={`${CALENDAR_COPY.add}, ${WEEKDAY_LABELS[weekdayOf(day.key)]} ${minuteLabel(minute)}`}

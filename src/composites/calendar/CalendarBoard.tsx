@@ -6,7 +6,6 @@ import { BrandLoader } from '@/components/elements/feedback/BrandLoader'
 import { Button } from '@/components/elements/actions/Button'
 import { FloatingAdd } from '@/composites/search/assistant/FloatingAdd'
 import { ASSISTANT_OFFERS } from '@/declarations/assistant/offers'
-import { SegmentedControl } from '@/components/elements/actions/SegmentedControl'
 import { PageOptions, type PageOption } from '@/components/structures/page/PageOptions'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
 import { Dialog } from '@/components/structures/overlays/Dialog'
@@ -29,7 +28,6 @@ import { MobilePeriodBars } from '@/composites/calendar/mobile/MobilePeriodBars'
 import { MeetingRequest } from '@/composites/calendar/MeetingRequest'
 import type { CalendarSidebarProps } from '@/composites/calendar/CalendarSidebar'
 import { CalendarTimeGrid } from '@/composites/calendar/CalendarTimeGrid'
-import type { GridMode } from '@/composites/calendar/CalendarTimeGrid'
 import { useCalendar } from '@/core/hooks/data/work/useCalendar'
 import { publishCalendarRail } from '@/core/hooks/interaction/calendar/useCalendarRail'
 import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
@@ -121,12 +119,6 @@ const STEPS = [
   { amount: 1, icon: 'forward', title: CALENDAR_COPY.next, short: CALENDAR_COPY.nextShort },
 ] as const
 
-// Pointer modes of the timed views
-const GRID_MODES: { value: GridMode; label: string }[] = [
-  { value: 'draw', label: CALENDAR_COPY.modeDraw },
-  { value: 'select', label: CALENDAR_COPY.modeSelect },
-]
-
 // Day add glyph
 const DayAddIcon = ICONS.add
 
@@ -165,7 +157,6 @@ export const CalendarBoard = ({
 
   // The span left on is remembered
   const [localUnit, setLocalUnit] = useState<CalendarUnit>('month')
-  const [gridMode, setGridMode] = useState<GridMode>('draw')
   const [cursor, setCursor] = useState(anchor)
   const [search, setSearch] = useState('')
   const { can } = useAuthContext()
@@ -622,14 +613,6 @@ export const CalendarBoard = ({
                 <span className={CALENDAR_STYLES.period}>{periodLabel(cursor, unit)}</span>
               </div>
               <div className={CALENDAR_STYLES.toolbarTools}>
-                {canManage && isTimed && (
-                  <SegmentedControl
-                    options={GRID_MODES}
-                    value={gridMode}
-                    onChange={setGridMode}
-                    label={CALENDAR_COPY.gridMode}
-                  />
-                )}
                 {!canManage && <MeetingRequest />}
               </div>
             </div>
@@ -731,7 +714,6 @@ export const CalendarBoard = ({
                       )}
                       columns={columns}
                       canManage={canManage}
-                      mode={gridMode}
                       selection={selection}
                       onDraw={(drawn) =>
                         openForm(null, {

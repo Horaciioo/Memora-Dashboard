@@ -138,7 +138,7 @@ export const TOUR_PAGES: TourPage[] = [
       {
         beacon: GUIDE_BEACONS.calendarAdd,
         title: 'Poser un évènement',
-        body: 'Le bouton + en bas à droite pose un évènement dans le calendrier. Sur ordinateur, avec le mode « Tracer » de la grille à la minute, tu peux aussi tirer sur une colonne pour en créer un.',
+        body: 'Le bouton + en bas à droite pose un évènement dans le calendrier. Sur ordinateur, tu peux aussi tirer sur une colonne vide de la grille à la minute pour en créer un.',
         permission: Permissions.CalendarManage,
       },
     ],

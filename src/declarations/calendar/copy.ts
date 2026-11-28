@@ -23,10 +23,6 @@ export const CALENDAR_COPY = {
   threeDays: '3 jours',
   viewsTitle: 'Affichage',
   moreEntries: 'Voir la journée',
-  // Pointer mode
-  gridMode: 'Geste sur la grille',
-  modeDraw: 'Tracer',
-  modeSelect: 'Sélectionner',
   today: 'Aujourd’hui',
   previous: 'Période précédente',
   previousShort: 'Précédent',
@@ -34,7 +30,7 @@ export const CALENDAR_COPY = {
   next: 'Période suivante',
   allDayRow: 'Journée',
   moveHint:
-    'Glisse un évènement ailleurs, ou tire sur une colonne pour en créer un. Maj + clic pour en sélectionner plusieurs.',
+    'Glisse un évènement ailleurs, tire sur une colonne vide pour en créer un, ou à travers des évènements pour les sélectionner. Maj + clic fonctionne aussi.',
   more: 'de plus',
   edit: 'Modifier l’évènement',
   selected: 'Évènement sélectionné',
