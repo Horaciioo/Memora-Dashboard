@@ -94,7 +94,6 @@ export const HOME_PLAN = {
   chevron:
     'h-4 w-4 shrink-0 text-[var(--color-ink-subtle)] transition-transform group-hover:translate-x-0.5',
   more: 'mt-2 flex items-center justify-center gap-1.5 rounded-[var(--radius-md)] px-3 py-2 text-sm font-bold text-[var(--color-ink-accent)] transition-colors hover:bg-[var(--color-hover)]',
-  awayUntil: 'shrink-0 text-xs text-[var(--color-ink-subtle)]',
   birthdayDate: 'shrink-0 text-sm font-bold',
   birthdayName: 'min-w-0 flex-1 truncate font-semibold',
 } as const
@@ -185,8 +184,6 @@ export const HOME_BOARD = {
   card: 'card-surface grid grid-cols-1 rounded-[var(--radius-xl)] border border-[var(--color-border)] shadow-[var(--shadow-sm)] xl:grid-cols-3',
   // The vertical divider stops short of the top and the bottom edges
   col: 'relative flex min-w-0 flex-col border-t border-[var(--color-border)] px-4 py-6 first:border-t-0 xl:border-t-0 sm:px-5 xl:px-6 xl:py-8 xl:before:absolute xl:before:inset-y-8 xl:before:left-0 xl:before:w-px xl:before:bg-[var(--color-border)] xl:first:before:hidden',
-  // Second box of a column, split from the first by a divider that keeps the column padding
-  split: 'mt-6 flex-1 border-t border-[var(--color-border)] pt-6 xl:mt-8 xl:pt-8',
 } as const
 
 /**
@@ -196,8 +193,6 @@ export const HOME_BOARD = {
 
 export const HOME_PLAY = {
   stack: 'flex flex-col gap-4',
-  openRow: 'flex justify-center',
-  open: 'inline-flex items-center gap-1.5 text-sm font-bold text-[var(--color-ink-accent)] hover:underline',
   more: 'mt-auto inline-flex items-center gap-1.5 pt-3 text-sm font-bold text-[var(--color-ink-accent)] hover:underline',
   moreGlyph: 'h-4 w-4 shrink-0',
   games: 'grid grid-cols-1 gap-4 md:grid-cols-2',

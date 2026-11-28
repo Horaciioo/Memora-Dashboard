@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import type { IconName } from '@/declarations/ui/icons'
 
 /**
- * Absent member shown on the home page
+ * Absent member read by the daily point
  * @typedef {Object} HomeAway
  * @property {string} accountId - Member identifier
  * @property {string} displayName - Member name

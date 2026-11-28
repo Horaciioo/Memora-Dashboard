@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { PageHeader } from '@/components/structures/page/PageHeader'
 import { HomeAssistantWelcome } from '@/composites/personal/HomeAssistantWelcome'
-import { HomeAway } from '@/composites/personal/HomeAway'
 import { HomeBirthdays } from '@/composites/personal/HomeBirthdays'
 import { HomePlanned } from '@/composites/personal/HomePlanned'
 import { HomeFeatures } from '@/composites/personal/HomeFeatures'
@@ -17,7 +16,7 @@ import { readBeacon } from '@/core/services/lives/LiveService'
 import { hasNewSpecialisations } from '@/core/services/academy/training/CurriculumService'
 import { REVIEW_FIELDS, listReviewQueue } from '@/core/services/absences/AbsenceService'
 import { myRollCalls } from '@/core/services/calendar/attendance'
-import { awayToday, upcomingBirthdays } from '@/core/services/personal/HomeService'
+import { upcomingBirthdays } from '@/core/services/personal/HomeService'
 import { upcomingPlans } from '@/core/services/personal/HomePlanService'
 import { myTasks } from '@/core/services/personal/TaskInboxService'
 import { requireUser } from '@/core/wrappers/requireUser'
@@ -43,13 +42,12 @@ export default async function DashboardPage() {
   const canReview = access.can(Permissions.AbsenceReview)
   const canPlay = access.can(Permissions.PlayAccess)
 
-  const [tasks, rollCalls, planned, birthdays, away, requests, beacon, hasUnlock, coordination] =
+  const [tasks, rollCalls, planned, birthdays, requests, beacon, hasUnlock, coordination] =
     await Promise.all([
       myTasks(session, access),
       myRollCalls(session.id),
       upcomingPlans(session, access),
       upcomingBirthdays(perimeter),
-      access.can(Permissions.AbsenceRead) ? awayToday(perimeter) : Promise.resolve([]),
       canReview ? listReviewQueue(session.id, access.isAdmin) : Promise.resolve([]),
       access.can(Permissions.LiveRead)
         ? readBeacon(perimeter, session.id, access.can(Permissions.LiveAnnounce))
@@ -90,14 +88,7 @@ export default async function DashboardPage() {
           <HomePlanned entries={planned} />
         </div>
         <div className={HOME_BOARD.col} {...beaconProps(TOUR_BEACONS.homeBirthdays)}>
-          <div className="flex-1">
-            <HomeBirthdays birthdays={birthdays} />
-          </div>
-          {access.can(Permissions.AbsenceRead) && (
-            <div className={HOME_BOARD.split}>
-              <HomeAway away={away} />
-            </div>
-          )}
+          <HomeBirthdays birthdays={birthdays} />
         </div>
       </div>
     </div>
