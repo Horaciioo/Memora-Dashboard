@@ -173,13 +173,17 @@ const markFirst = (room: LiveRoom, event: SceneEvent): SceneEvent => {
 }
 
 /**
- * Reject a held message nobody handled in time
+ * Reject a held message Twitch never settled
  * @param {string} liveId - Live
  * @param {string} heldId - Held message
  * @return {void}
  */
 
 const scheduleExpiry = (liveId: string, heldId: string): void => {
+  // Twitch's own expiry lands first
+  const wait =
+    LIVE_SETTINGS.heldExpireMinutes * MINUTE_MS + LIVE_SETTINGS.heldExpireGraceSeconds * SECOND_MS
+
   setTimeout(() => {
     // Handled by then, or the live is over
     const held: HeldMessage[] = rooms.get(liveId)?.view.held ?? []
@@ -190,7 +194,7 @@ const scheduleExpiry = (liveId: string, heldId: string): void => {
       by: APP_NAME,
       at: new Date().toISOString(),
     })
-  }, LIVE_SETTINGS.heldExpireMinutes * MINUTE_MS)
+  }, wait)
 }
 
 /**
