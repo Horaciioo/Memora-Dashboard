@@ -461,6 +461,10 @@ export const MODVIEW_USER = {
   // Kind without a tint of its own
   lineSanctionPlain: 'text-[var(--color-ink)]',
   lineHold: 'text-[var(--color-ink-accent)]',
+  // Moderator portrait beside their gesture
+  face: 'align-middle',
+  faceTarget: 'inline-flex rounded-full',
+  lineFace: '-my-1 ml-2',
   lineTag: 'ml-1.5 text-xs font-bold text-[var(--twitch-muted)]',
   more: 'mx-auto my-2 block text-xs font-bold text-[var(--color-ink-accent)] hover:underline',
   note: 'pb-2 text-xs text-[var(--twitch-muted)]',

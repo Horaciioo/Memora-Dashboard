@@ -190,7 +190,6 @@ export const MODVIEW_USER_COPY = {
     DENIED: 'AutoMod, refusé',
   },
   mergeHistory: 'Fusionner les messages et les sanctions dans la fiche',
-  sanctionBy: 'par {name}',
   imported: 'Importé',
   notesEmptyTitle: 'Aucune note sur ce viewer',
   notesEmptyAction: 'Écrire une première note',
@@ -342,7 +341,6 @@ export const MODVIEW_HISTORY_COPY = {
   propose: 'Suite : {offense}, palier {n}',
   fromPanel: 'Panel',
   offPanel: 'Hors panel',
-  by: 'par {name}',
 } as const
 
 /**

@@ -108,6 +108,7 @@ const actOf = (
   kind,
   target: null,
   moderator: text(event.moderator_user_name) || text(event.moderator_user_login),
+  moderatorId: text(event.moderator_user_id) || null,
   at,
   ...extra,
 })

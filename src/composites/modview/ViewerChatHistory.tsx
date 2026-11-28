@@ -4,6 +4,7 @@ import { Fragment } from 'react'
 
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import { ChatText } from '@/composites/modview/ChatText'
+import { ModeratorFace } from '@/composites/modview/ModeratorFace'
 import { useViewerChat } from '@/core/hooks/data/lives/useViewerChat'
 import { MODVIEW_USER_COPY } from '@/declarations/modview/copy'
 import { MODVIEW_FEED, MODVIEW_USER, MODVIEW_VERDICT } from '@/declarations/ui/variants'
@@ -42,7 +43,6 @@ const sanctionSentence = (row: ViewerSanction) =>
   [
     MODERATION_KINDS[row.kind].label,
     row.durationSeconds ? formatDuration(row.durationSeconds) : null,
-    row.actorName ? MODVIEW_USER_COPY.sanctionBy.replace('{name}', row.actorName) : null,
   ]
     .filter(Boolean)
     .join(' ')
@@ -147,6 +147,14 @@ export const ViewerChatHistory = ({
                 />
               ) : (
                 line.text
+              )}
+              {line.sanction?.actorName && (
+                <ModeratorFace
+                  name={line.sanction.actorName}
+                  src={line.sanction.actorAvatar}
+                  platformId={line.sanction.actorPlatformId}
+                  className={MODVIEW_USER.lineFace}
+                />
               )}
               {line.sanction?.reason && (
                 <span className={cn(MODVIEW_FEED.quote, 'block')}>{line.sanction.reason}</span>

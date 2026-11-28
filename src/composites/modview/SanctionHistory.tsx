@@ -10,9 +10,10 @@ import { nextRung } from '@/core/lib/modview/commands'
 import type { PanelMemory } from '@/core/lib/modview/commands'
 import { MODERATION_KINDS } from '@/declarations/lives/moderation'
 import { ActSentence } from '@/composites/modview/ActSentence'
+import { ModeratorFace } from '@/composites/modview/ModeratorFace'
 import { MOD_ACTS } from '@/declarations/modview/registries'
 import { MODVIEW_ACT_COPY, MODVIEW_COPY, MODVIEW_HISTORY_COPY } from '@/declarations/modview/copy'
-import { MODVIEW_HISTORY } from '@/declarations/ui/variants'
+import { MODVIEW_HISTORY, MODVIEW_USER } from '@/declarations/ui/variants'
 import type { ViewerSanction } from '@/types/lives'
 import type { Chatter, ModViewState } from '@/types/modview'
 import type { SanctionOffenseCard, SanctionPanelView } from '@/types/sanctions'
@@ -130,7 +131,6 @@ export const SanctionHistory = ({
                 />
                 {[
                   act.durationSeconds ? formatDuration(act.durationSeconds) : null,
-                  MODVIEW_HISTORY_COPY.by.replace('{name}', act.moderator),
                   act.pending ? MODVIEW_COPY.pending : formatSince(act.at),
                 ]
                   .filter(Boolean)
@@ -140,6 +140,11 @@ export const SanctionHistory = ({
                       {part}
                     </Fragment>
                   ))}
+                <ModeratorFace
+                  name={act.moderator}
+                  platformId={act.moderatorId ?? byName(act.moderator)?.id}
+                  className={MODVIEW_USER.lineFace}
+                />
               </p>
             ))}
 
@@ -180,12 +185,17 @@ export const SanctionHistory = ({
                           MODERATION_KINDS[row.kind].label,
                           row.durationSeconds ? formatDuration(row.durationSeconds) : null,
                           row.reason,
-                          row.actorName
-                            ? MODVIEW_HISTORY_COPY.by.replace('{name}', row.actorName)
-                            : null,
                           formatDayTime(row.occurredAt),
                         ]}
                       />
+                      {row.actorName && (
+                        <ModeratorFace
+                          name={row.actorName}
+                          src={row.actorAvatar}
+                          platformId={row.actorPlatformId}
+                          className={MODVIEW_USER.lineFace}
+                        />
+                      )}
                     </p>
                   ))
                 )}

@@ -35,26 +35,15 @@ const liveInScope = async (liveId: string, scope: AccessScope) => {
  * @param {string} liveId - Live the view opens on
  * @param {string} viewerId - Platform user identifier of the viewer
  * @param {AccessScope} scope - Reader perimeter
- * @param {{ readerId: string, seesAll: boolean }} reader - Who reads, and whether every author shows
  * @return {Promise<ViewerSanction[]>} - Latest first
  */
 
 export const viewerSanctions = async (
   liveId: string,
   viewerId: string,
-  scope: AccessScope,
-  reader: { readerId: string; seesAll: boolean }
+  scope: AccessScope
 ): Promise<ViewerSanction[]> => {
   const live = await liveInScope(liveId, scope)
-
-  // A referent reads the gestures of their own juniors, a Modo only their own
-  const juniors = reader.seesAll
-    ? []
-    : await prisma.academyJunior.findMany({
-        where: { referentId: reader.readerId },
-        select: { accountId: true },
-      })
-  const readable = new Set([reader.readerId, ...juniors.map((junior) => junior.accountId)])
 
   const rows = await prisma.moderationAction.findMany({
     where: {
@@ -70,24 +59,21 @@ export const viewerSanctions = async (
     take: LIVE_SETTINGS.viewerHistorySize,
   })
 
-  return rows.map((row) => {
-    const isVisible = reader.seesAll || (row.actorAccountId && readable.has(row.actorAccountId))
-
-    return {
-      id: row.id,
-      kind: row.kind,
-      durationSeconds: row.durationSeconds,
-      reason: row.reason,
-      messageExcerpt: row.messageExcerpt,
-      actorName: isVisible ? (row.actor?.displayName ?? row.actorLogin ?? '') : null,
-      actorAvatar: isVisible ? (row.actor?.avatarUrl ?? null) : null,
-      liveTitle: row.live.title,
-      fromPanel: row.offenseId !== null,
-      offenseId: row.offenseId,
-      rung: row.rung,
-      occurredAt: row.occurredAt.toISOString(),
-    }
-  })
+  return rows.map((row) => ({
+    id: row.id,
+    kind: row.kind,
+    durationSeconds: row.durationSeconds,
+    reason: row.reason,
+    messageExcerpt: row.messageExcerpt,
+    actorName: row.actor?.displayName ?? row.actorLogin ?? null,
+    actorAvatar: row.actor?.avatarUrl ?? null,
+    actorPlatformId: row.actorPlatformUserId,
+    liveTitle: row.live.title,
+    fromPanel: row.offenseId !== null,
+    offenseId: row.offenseId,
+    rung: row.rung,
+    occurredAt: row.occurredAt.toISOString(),
+  }))
 }
 
 /**

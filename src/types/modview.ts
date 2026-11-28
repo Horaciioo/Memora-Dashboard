@@ -129,6 +129,8 @@ export interface ModAct {
   kind: ModActKind
   target: string | null
   moderator: string
+  // Platform identifier of the moderator
+  moderatorId?: string | null
   at: string
   // Platform identifier of the target
   targetId?: string | null

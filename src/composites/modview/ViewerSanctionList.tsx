@@ -2,8 +2,8 @@
 
 import { useState } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
+import { ModeratorFace } from '@/composites/modview/ModeratorFace'
 import { MODERATION_KINDS } from '@/declarations/lives/moderation'
 import { MODVIEW_USER_COPY } from '@/declarations/modview/copy'
 import { MODVIEW_USER, MODVIEW_VERDICT } from '@/declarations/ui/variants'
@@ -62,7 +62,13 @@ export const ViewerSanctionList = ({ history }: ViewerSanctionListProps) => {
                 <time className={MODVIEW_USER.sanctionDate} dateTime={row.occurredAt}>
                   {`${formatShortDay(row.occurredAt)} ${formatClock(row.occurredAt)}`}
                 </time>
-                {row.actorName && <Avatar name={row.actorName} src={row.actorAvatar} size="xs" />}
+                {row.actorName && (
+                  <ModeratorFace
+                    name={row.actorName}
+                    src={row.actorAvatar}
+                    platformId={row.actorPlatformId}
+                  />
+                )}
               </span>
             </div>
             {row.reason && <p className={MODVIEW_USER.sanctionReason}>{row.reason}</p>}
