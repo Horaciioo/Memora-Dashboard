@@ -321,8 +321,9 @@ export interface LiveFocusView {
  * @property {number | null} durationSeconds - Timeout length
  * @property {string | null} reason - Reason
  * @property {string | null} messageExcerpt - Message it answered
- * @property {string | null} actorName - Who did it, hidden from a Modo for a colleague
- * @property {string | null} actorAvatar - Their picture, hidden with the name
+ * @property {string | null} actorName - Who did it
+ * @property {string | null} actorAvatar - Their picture
+ * @property {string | null} actorPlatformId - Their platform account
  * @property {string} liveTitle - Live it happened on
  * @property {boolean} fromPanel - Applied from the panel
  * @property {string | null} offenseId - Panel offence applied
@@ -338,6 +339,7 @@ export interface ViewerSanction {
   messageExcerpt: string | null
   actorName: string | null
   actorAvatar: string | null
+  actorPlatformId: string | null
   liveTitle: string
   fromPanel: boolean
   offenseId: string | null

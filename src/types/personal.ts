@@ -1,8 +1,9 @@
+import type { CalendarFace } from '@/types/calendar'
 import type { ReactNode } from 'react'
 import type { IconName } from '@/declarations/ui/icons'
 
 /**
- * Absent member shown on the home page
+ * Absent member read by the daily point
  * @typedef {Object} HomeAway
  * @property {string} accountId - Member identifier
  * @property {string} displayName - Member name
@@ -36,7 +37,7 @@ export interface HomeBirthday {
  * @typedef {Object} HomePlanned
  * @property {string} id - Entry identifier
  * @property {string} title - Entry title
- * @property {string | null} emoji - Glyph drawn before the title
+ * @property {CalendarFace | null} face - Portrait drawn before it
  * @property {string} startsAt - ISO start
  * @property {boolean} allDay - Takes the whole day
  * @property {boolean} isDone - Already over
@@ -45,7 +46,7 @@ export interface HomeBirthday {
 export interface HomePlanned {
   id: string
   title: string
-  emoji: string | null
+  face: CalendarFace | null
   startsAt: string
   allDay: boolean
   isDone: boolean

@@ -67,7 +67,7 @@ export const openDueReviews = async (): Promise<void> => {
 
       await prisma.calendarEvent.create({
         data: {
-          title: `${template.name}, ${junior.account.displayName}`,
+          title: `${template.name} - ${junior.account.displayName}`,
           // A period: the week before the end of the junior's period, when the check-in is declared
           kind: CalendarKinds.Period,
           allDay: true,

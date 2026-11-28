@@ -2,7 +2,7 @@
 
 import { createPortal } from 'react-dom'
 
-import { Glyph } from '@/components/elements/display/glyphs/Glyph'
+import { CalendarEntryFace } from '@/composites/calendar/CalendarEntryFace'
 import { CALENDAR_SOURCE_REGISTRY } from '@/declarations/calendar/registries'
 import { ICONS } from '@/declarations/ui/icons'
 import { CALENDAR_STYLES } from '@/declarations/ui/variants'
@@ -50,7 +50,7 @@ export const CalendarEntryPreview = ({ entry, anchor }: CalendarEntryPreviewProp
       style={{ left, top, transform: above ? 'translateY(-100%)' : undefined }}
     >
       <span className={CALENDAR_STYLES.previewHead}>
-        <Glyph value={entry.emoji} size="chip" />
+        {entry.face && <CalendarEntryFace face={entry.face} size="xs" />}
         <span className={CALENDAR_STYLES.previewTitle}>{entry.title}</span>
       </span>
       <span className={CALENDAR_STYLES.previewRule} aria-hidden="true" />

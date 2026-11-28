@@ -40,7 +40,7 @@ export const academySessionEntries = async ({
     projected({
       source: CalendarSources.AcademySession,
       id: row.id,
-      title: `${CALENDAR_PROJECTION_COPY.academySession}, ${row.jobFunction.name}`,
+      title: `${CALENDAR_PROJECTION_COPY.academySession} - ${row.jobFunction.name}`,
       startsAt: row.startsAt,
       endsAt: row.endsAt ?? row.startsAt,
       allDay: true,
@@ -116,7 +116,7 @@ export const academyZoneEntries = async (
         return projected({
           source: ZONE_SOURCES[zone.part],
           id: `${row.id}:${period.key}:${zone.part}`,
-          title: `${label}, ${title}`,
+          title: `${label} - ${title}`,
           startsAt: zone.from,
           endsAt: zone.to ?? row.endsAt ?? to,
           allDay: true,

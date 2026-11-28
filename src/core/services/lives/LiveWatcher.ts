@@ -25,6 +25,7 @@ import {
   recordChatMessage,
 } from '@/core/services/lives/ChatStoreService'
 import { logEntryOf } from '@/core/lib/platforms/twitch/logEntry'
+import { automodStatusOf } from '@/core/lib/platforms/twitch/payload'
 import { forgetSampling, sampleViewers } from '@/core/services/lives/LiveSampler'
 import {
   forgetChatLook,
@@ -191,9 +192,11 @@ const keepChat = (
   // A moderator or the timer settled the held message
   if (type === 'automod.message.update') {
     if (typeof event.message_id === 'string')
-      void settleChatHold(live.youtuberId, event.message_id, event.status === 'Approved').catch(
-        () => null
-      )
+      void settleChatHold(
+        live.youtuberId,
+        event.message_id,
+        automodStatusOf(event) === 'approved'
+      ).catch(() => null)
     return
   }
 

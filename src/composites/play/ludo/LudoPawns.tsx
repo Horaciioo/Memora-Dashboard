@@ -163,8 +163,7 @@ export interface LudoPawnsProps {
   movable: { pawn: number; to: number }[]
   hop: { accountId: string; pawn: number; key: number } | null
   strike: LudoMotion['strike']
-  // The pawn and where it lands, when it has a detour to choose
-  onPick: (pawn: number, to?: number) => void
+  onPick: (pawn: number) => void
   // Chaos: colour drawn per player, phantom pairs, pawns vanishing or pushed back
   looks: Record<string, number>
   ghosts: Record<string, LudoGhostView>
@@ -206,30 +205,23 @@ export const LudoPawns = ({
   const aimed = aim?.scope === scope ? aim.pawn : null
   const setAimed = (pawn: number | null) => setAim(pawn === null ? null : { pawn, scope })
   const mine = players.find((player) => player.accountId === viewerId)
-  const targets = movable.filter((entry) => entry.pawn === aimed)
-  // Landing choices stay drawn, they are the click targets
-  const hasPath = usePlayPref(PlayGames.Ludo, 'path') || targets.length > 1
-  const target = targets[0]
+  const target = movable.find((entry) => entry.pawn === aimed)
+  const hasPath = usePlayPref(PlayGames.Ludo, 'path')
   const glide = { '--glide': `${LUDO_SETTINGS.stepMs}ms` } as CSSProperties
 
   return (
     <>
-      {mine &&
-        !isBlind &&
-        hasPath &&
-        targets.map((entry) => (
-          <LudoPath
-            key={entry.to}
-            map={map}
-            corner={mine.corner}
-            pawn={entry.pawn}
-            from={pawns[viewerId]?.[entry.pawn] ?? YARD_STEP}
-            to={entry.to}
-            turns={turns}
-            avatarUrl={looks[viewerId] === undefined ? mine.avatarUrl : null}
-            onPick={targets.length > 1 ? () => onPick(entry.pawn, entry.to) : undefined}
-          />
-        ))}
+      {mine && !isBlind && hasPath && target && (
+        <LudoPath
+          map={map}
+          corner={mine.corner}
+          pawn={target.pawn}
+          from={pawns[viewerId]?.[target.pawn] ?? YARD_STEP}
+          to={target.to}
+          turns={turns}
+          avatarUrl={looks[viewerId] === undefined ? mine.avatarUrl : null}
+        />
+      )}
 
       {isBlind && mine && target && (
         <span

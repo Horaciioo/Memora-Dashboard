@@ -1,6 +1,6 @@
 {
-  "awayAfterMs": 28800000,
   "heartbeatMs": 300000,
+  "refreshMs": 20000,
   "maxWindowDays": 30,
   "manualWindowDays": 7,
   "maxThreads": 40,

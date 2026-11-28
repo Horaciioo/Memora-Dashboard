@@ -3,12 +3,15 @@
 import { useEffect, useRef } from 'react'
 
 import type { AbsenceAutopilot } from '@/declarations/absences/demo'
+import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/workflow'
 
 /**
  * Gestures the autopilot makes on the declaration
  * @typedef {Object} AutopilotActions
  * @property {(day: string) => void} pickStart - First day
  * @property {(day: string) => void} pickEnd - Last day
+ * @property {(kind: AbsenceKindName) => void} pickKind - Type
+ * @property {(theme: AbsenceThemeName) => void} pickTheme - Theme
  * @property {(step: number) => void} goTo - Open a step
  * @property {(reason: string) => void} write - Reason typed so far
  * @property {() => void} send - Send the declaration
@@ -17,6 +20,8 @@ import type { AbsenceAutopilot } from '@/declarations/absences/demo'
 export interface AutopilotActions {
   pickStart: (day: string) => void
   pickEnd: (day: string) => void
+  pickKind: (kind: AbsenceKindName) => void
+  pickTheme: (theme: AbsenceThemeName) => void
   goTo: (step: number) => void
   write: (reason: string) => void
   send: () => void
@@ -67,6 +72,22 @@ export const useAbsenceAutopilot = (
       await wait(script.pauseMs)
       if (!isLive) return
       latest.current.goTo(2)
+
+      await wait(script.pauseMs)
+      if (!isLive) return
+      latest.current.pickKind(script.kind)
+
+      await wait(script.pauseMs)
+      if (!isLive) return
+      latest.current.goTo(3)
+
+      await wait(script.pauseMs)
+      if (!isLive) return
+      latest.current.pickTheme(script.theme)
+
+      await wait(script.pauseMs)
+      if (!isLive) return
+      latest.current.goTo(4)
 
       // Letter by letter
       for (let length = 1; length <= script.reason.length; length += 1) {

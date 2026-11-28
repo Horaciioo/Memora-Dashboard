@@ -1,8 +1,11 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
+import { coveringAbsenceFilter } from '@/core/services/absences/AbsenceService/shape'
+import { ABSENCE_COPY } from '@/declarations/absences/copy'
 import { NOTIFICATION_SETTINGS } from '@/declarations/configurations/settings'
 import type { MentionOption } from '@/types/mentions'
+import { AbsenceKinds } from '@/utils/constants/workflow'
 
 /**
  * Members a remark can name, the closest names first
@@ -24,7 +27,14 @@ export const searchMentionable = async (
       anonymisedAt: null,
       ...(query ? { displayName: { contains: query, mode: 'insensitive' } } : {}),
     },
-    include: { division: { select: { name: true } } },
+    include: {
+      division: { select: { name: true } },
+      _count: {
+        select: {
+          absences: { where: { ...coveringAbsenceFilter(), kind: AbsenceKinds.Partial } },
+        },
+      },
+    },
     orderBy: { displayName: 'asc' },
     // Room to put the closest names first
     take: NOTIFICATION_SETTINGS.mentionResults * 4,
@@ -34,13 +44,18 @@ export const searchMentionable = async (
   const lower = query.toLowerCase()
   const rank = (name: string) => (name.toLowerCase().startsWith(lower) ? 0 : 1)
 
+  // Partly away comes last, whatever the name
+  const away = (row: (typeof rows)[number]) => (row._count.absences > 0 ? 1 : 0)
+
   return rows
-    .sort((left, right) => rank(left.displayName) - rank(right.displayName))
+    .sort(
+      (left, right) => away(left) - away(right) || rank(left.displayName) - rank(right.displayName)
+    )
     .slice(0, NOTIFICATION_SETTINGS.mentionResults)
     .map((row) => ({
       id: row.id,
       name: row.displayName,
       image: row.avatarUrl,
-      hint: row.division?.name ?? null,
+      hint: away(row) ? ABSENCE_COPY.partialHint : (row.division?.name ?? null),
     }))
 }

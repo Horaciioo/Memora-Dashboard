@@ -32,7 +32,7 @@ export const LIVECON_SETTINGS = {
 
 /**
  * Announced lives and their Mod View
- * @type {{ defaultDurationMinutes: number, endGraceMinutes: number, streamKeepAliveSeconds: number, heartbeatSeconds: number, idleSeconds: number, staleSeconds: number, modSlotMinutes: number, maxOpenLives: number, watchSyncSeconds: number, coverageMinGapSeconds: number, eventsubKeepaliveSeconds: number, feedFlushMs: number, roomMessages: number, roomActs: number, roomHeld: number, heldExpireMinutes: number, feedSlowKilobytes: number, logConcurrency: number, logQueueMax: number, liveconCacheSeconds: number, idempotencyMinutes: number, watchLeadMinutes: number, watchTrailMinutes: number, missedLiveHours: number, reportBucketMinutes: number, logLines: number, pastLives: number, hoursWindowDays: number, memberLives: number, memberLivesPageSize: number, suspensionMaxDays: number, moderatorCacheSeconds: number, emoteCacheSeconds: number, avatarCacheSeconds: number, avatarBatchMax: number, ownedEmoteCacheSeconds: number, memoryHours: number, memoryShareSeconds: number, rateLimitRetrySeconds: number, chatFlushMs: number, chatBatchMax: number, chatBufferMax: number, chatPageSize: number, preferenceSaveMs: number, teamChatPageSize: number, teamChatMaxLength: number, teamChatBubbleSeconds: number, teamChatMentionAccountId: string, mobileStreamPercent: number, mobileFreezeSwipePx: number, mobileSuggestionTags: number, automodPersonalLines: number, automodDecidedSeconds: number, avatarBatchMs: number, mentionSuggestions: number, gestureTextMax: number, suggestionsMax: number, avatarCacheEntries: number, presenceCountCacheEntries: number, modViewCacheEntries: number, seenChattersMax: number, roomQueueFactor: number, echoWindowSeconds: number, timeTicksMax: number, startedBubbleMs: number, arrivalFreshMinutes: number, pollDefaultMinutes: number, pollRefreshSeconds: number, pollResultSeconds: number, hubHistoryLimit: number, teamChatEmojiMax: number }}
+ * @type {{ defaultDurationMinutes: number, endGraceMinutes: number, streamKeepAliveSeconds: number, heartbeatSeconds: number, idleSeconds: number, staleSeconds: number, modSlotMinutes: number, maxOpenLives: number, watchSyncSeconds: number, coverageMinGapSeconds: number, eventsubKeepaliveSeconds: number, feedFlushMs: number, roomMessages: number, roomActs: number, roomHeld: number, heldExpireMinutes: number, heldExpireGraceSeconds: number, heldRefreshSeconds: number, feedSlowKilobytes: number, logConcurrency: number, logQueueMax: number, liveconCacheSeconds: number, idempotencyMinutes: number, watchLeadMinutes: number, watchTrailMinutes: number, missedLiveHours: number, reportBucketMinutes: number, logLines: number, pastLives: number, hoursWindowDays: number, memberLives: number, memberLivesPageSize: number, suspensionMaxDays: number, moderatorCacheSeconds: number, emoteCacheSeconds: number, avatarCacheSeconds: number, avatarBatchMax: number, ownedEmoteCacheSeconds: number, memoryHours: number, memoryShareSeconds: number, rateLimitRetrySeconds: number, chatFlushMs: number, chatBatchMax: number, chatBufferMax: number, chatPageSize: number, preferenceSaveMs: number, chatButtonsMax: number, chatButtonLabelMax: number, chatButtonCooldownMs: number, savedReasonsMax: number, savedReasonNameMax: number, savedReasonFavoritesMax: number, teamChatPageSize: number, teamChatMaxLength: number, teamChatBubbleSeconds: number, teamChatMentionAccountId: string, mobileStreamPercent: number, mobileFreezeSwipePx: number, mobileSuggestionTags: number, automodPersonalLines: number, automodDecidedSeconds: number, avatarBatchMs: number, mentionSuggestions: number, gestureTextMax: number, suggestionsMax: number, avatarCacheEntries: number, presenceCountCacheEntries: number, modViewCacheEntries: number, seenChattersMax: number, roomQueueFactor: number, echoWindowSeconds: number, timeTicksMax: number, startedBubbleMs: number, arrivalFreshMinutes: number, pollDefaultMinutes: number, pollRefreshSeconds: number, pollResultSeconds: number, hubHistoryLimit: number, teamChatEmojiMax: number }}
  */
 
 export const LIVE_SETTINGS = {
@@ -284,8 +284,20 @@ export const LIVE_SETTINGS = {
     min: 20,
     max: 1000,
   }),
+  // Wait left to Twitch before Memora rejects a lapsed message itself
+  heldExpireGraceSeconds: readInteger(lives.heldExpireGraceSeconds, {
+    path: 'system/lives.heldExpireGraceSeconds',
+    fallback: 30,
+    min: 0,
+  }),
   heldExpireMinutes: readInteger(lives.heldExpireMinutes, {
     path: 'system/lives.heldExpireMinutes',
+    fallback: 5,
+    min: 1,
+    max: 55,
+  }),
+  heldRefreshSeconds: readInteger(lives.heldRefreshSeconds, {
+    path: 'system/lives.heldRefreshSeconds',
     fallback: 5,
     min: 1,
     max: 55,
@@ -385,6 +397,42 @@ export const LIVE_SETTINGS = {
     fallback: 8,
     min: 1,
   }),
+  // Chat buttons per list
+  chatButtonsMax: readInteger(lives.chatButtonsMax, {
+    path: 'system/lives.chatButtonsMax',
+    fallback: 20,
+    min: 1,
+  }),
+  // Longest button label
+  chatButtonLabelMax: readInteger(lives.chatButtonLabelMax, {
+    path: 'system/lives.chatButtonLabelMax',
+    fallback: 16,
+    min: 1,
+  }),
+  // Reasons one moderator keeps
+  savedReasonsMax: readInteger(lives.savedReasonsMax, {
+    path: 'system/lives.savedReasonsMax',
+    fallback: 30,
+    min: 1,
+  }),
+  // Longest reason title
+  savedReasonNameMax: readInteger(lives.savedReasonNameMax, {
+    path: 'system/lives.savedReasonNameMax',
+    fallback: 40,
+    min: 1,
+  }),
+  // Reasons pinned at once
+  savedReasonFavoritesMax: readInteger(lives.savedReasonFavoritesMax, {
+    path: 'system/lives.savedReasonFavoritesMax',
+    fallback: 3,
+    min: 1,
+  }),
+  // Pause between two presses
+  chatButtonCooldownMs: readInteger(lives.chatButtonCooldownMs, {
+    path: 'system/lives.chatButtonCooldownMs',
+    fallback: 1000,
+    min: 0,
+  }),
   // Longest text a gesture carries
   gestureTextMax: readInteger(lives.gestureTextMax, {
     path: 'system/lives.gestureTextMax',
@@ -457,13 +505,19 @@ export const LIVE_SETTINGS = {
     fallback: 2,
     min: 1,
   }),
-  // Seconds between two reads of a running poll
+  // Submission period picked at opening
+  predictionDefaultSeconds: readInteger(lives.predictionDefaultSeconds, {
+    path: 'system/lives.predictionDefaultSeconds',
+    fallback: 120,
+    min: 30,
+  }),
+  // Seconds between two reads of a running poll or prediction
   pollRefreshSeconds: readInteger(lives.pollRefreshSeconds, {
     path: 'system/lives.pollRefreshSeconds',
     fallback: 3,
     min: 1,
   }),
-  // Seconds poll results stay above the chat
+  // Seconds vote results stay above the chat
   pollResultSeconds: readInteger(lives.pollResultSeconds, {
     path: 'system/lives.pollResultSeconds',
     fallback: 30,

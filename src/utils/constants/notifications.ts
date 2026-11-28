@@ -56,6 +56,7 @@ export const NOTIFICATION_KINDS = createEnumeration({
   JuniorAbsent: { id: 46, label: 'Absence d’un Junior' },
   CreatorLive: { id: 47, label: 'Créateur en live' },
   ServiceStarting: { id: 48, label: 'Service de modération' },
+  BirthdayToday: { id: 49, label: 'Anniversaire' },
 })
 
 /**

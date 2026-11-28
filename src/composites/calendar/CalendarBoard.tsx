@@ -2,12 +2,12 @@
 
 import Link from '@/components/elements/navigation/AppLink'
 import { Fragment, useEffect, useMemo, useState } from 'react'
-import { BrandLoader } from '@/components/elements/feedback/BrandLoader'
 import { Button } from '@/components/elements/actions/Button'
 import { FloatingAdd } from '@/composites/search/assistant/FloatingAdd'
 import { ASSISTANT_OFFERS } from '@/declarations/assistant/offers'
-import { SegmentedControl } from '@/components/elements/actions/SegmentedControl'
-import { PageOptions, type PageOption } from '@/components/structures/page/PageOptions'
+import { SelectMenu } from '@/components/elements/forms/selects/SelectMenu'
+import { SearchFold } from '@/components/structures/data/SearchFold'
+import { EventBarLayer } from '@/composites/calendar/EventBarLayer'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
 import { Dialog } from '@/components/structures/overlays/Dialog'
 import { FormDrawer } from '@/components/structures/overlays/FormDrawer'
@@ -18,18 +18,19 @@ import { CalendarDaySheet } from '@/composites/calendar/mobile/CalendarDaySheet'
 import { CalendarAgenda } from '@/composites/calendar/CalendarAgenda'
 import { groupOpenSlots } from '@/core/lib/calendar/slotRanges'
 import { PeriodFrameLayer } from '@/composites/calendar/PeriodFrameLayer'
-import { seatRuns } from '@/core/lib/calendar/periodLanes'
-import { periodRuns } from '@/core/lib/calendar/periodRuns'
+import { laneDepth, seatRuns } from '@/core/lib/calendar/periodLanes'
+import { periodRuns, type PeriodRun } from '@/core/lib/calendar/periodRuns'
 import { ZoneTitleLayer } from '@/composites/calendar/ZoneTitleLayer'
 import { chunkDays, zoneTitleSpots } from '@/core/lib/calendar/zoneTitles'
 import { CalendarEntryChip } from '@/composites/calendar/CalendarEntryChip'
+import { CalendarEntryFace } from '@/composites/calendar/CalendarEntryFace'
+import { CalendarSteps } from '@/composites/calendar/CalendarSteps'
 import { CalendarMobileBar } from '@/composites/calendar/mobile/CalendarMobileBar'
 import { MobileDayDots } from '@/composites/calendar/mobile/MobileDayDots'
 import { MobilePeriodBars } from '@/composites/calendar/mobile/MobilePeriodBars'
 import { MeetingRequest } from '@/composites/calendar/MeetingRequest'
 import type { CalendarSidebarProps } from '@/composites/calendar/CalendarSidebar'
 import { CalendarTimeGrid } from '@/composites/calendar/CalendarTimeGrid'
-import type { GridMode } from '@/composites/calendar/CalendarTimeGrid'
 import { useCalendar } from '@/core/hooks/data/work/useCalendar'
 import { publishCalendarRail } from '@/core/hooks/interaction/calendar/useCalendarRail'
 import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
@@ -38,9 +39,11 @@ import { useCalendarShortcuts } from '@/core/hooks/interaction/calendar/useCalen
 import { useDragAndDrop } from '@/core/hooks/interaction/gestures/useDragAndDrop'
 import { useSlotDraft } from '@/core/hooks/interaction/state/recruitment/useSlotDraft'
 import { useCalendarFiltersStore } from '@/core/store/calendarFilters'
+import { isolateChoice } from '@/utils/calendarFilters'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import { CALENDAR_COPY, WEEKDAY_LABELS } from '@/declarations/calendar/copy'
 import {
+  CALENDAR_KIND_REGISTRY,
   CALENDAR_LAYER_REGISTRY,
   CALENDAR_SOURCE_REGISTRY,
   layerOfEntry,
@@ -67,6 +70,7 @@ import {
   moveToDay,
   moveToSlot,
   periodLabel,
+  shortPeriodLabel,
   shiftAnchor,
   slotEnd,
   toDayKey,
@@ -115,17 +119,8 @@ const MOBILE_UNITS: { value: CalendarUnit; label: string }[] = [
   { value: 'month', label: CALENDAR_COPY.month },
 ]
 
-// Buttons stepping the period
-const STEPS = [
-  { amount: -1, icon: 'back', title: CALENDAR_COPY.previous, short: CALENDAR_COPY.previousShort },
-  { amount: 1, icon: 'forward', title: CALENDAR_COPY.next, short: CALENDAR_COPY.nextShort },
-] as const
-
-// Pointer modes of the timed views
-const GRID_MODES: { value: GridMode; label: string }[] = [
-  { value: 'draw', label: CALENDAR_COPY.modeDraw },
-  { value: 'select', label: CALENDAR_COPY.modeSelect },
-]
+// Height of one bar line, matches the layer rows
+const BAR_LANE_REM = 1.625
 
 // Day add glyph
 const DayAddIcon = ICONS.add
@@ -165,9 +160,10 @@ export const CalendarBoard = ({
 
   // The span left on is remembered
   const [localUnit, setLocalUnit] = useState<CalendarUnit>('month')
-  const [gridMode, setGridMode] = useState<GridMode>('draw')
   const [cursor, setCursor] = useState(anchor)
   const [search, setSearch] = useState('')
+  // View the mini month was clicked from
+  const [leftView, setLeftView] = useState<{ unit: CalendarUnit; cursor: string } | null>(null)
   const { can } = useAuthContext()
   const {
     hiddenLayers,
@@ -177,6 +173,8 @@ export const CalendarBoard = ({
     toggleLayer,
     setHiddenLayers,
     toggleCreator,
+    setHiddenCreators,
+    setHiddenKinds,
     unit: storedUnit,
     setUnit: storeUnit,
   } = useCalendarFiltersStore()
@@ -218,6 +216,12 @@ export const CalendarBoard = ({
     setHiddenLayers(shownHidden.filter((hidden) => hidden !== layer))
     setSoloLayer(null)
   }
+
+  // One calendar alone, again for all
+  const isolateLayer = (layer: CalendarLayerName) => {
+    setHiddenLayers(isolateChoice(layers, shownHidden, layer))
+    setSoloLayer(null)
+  }
   const [dialog, setDialog] = useState<'form' | 'detail' | 'bulk' | null>(
     linked ? 'detail' : startWith ? 'form' : null
   )
@@ -240,6 +244,19 @@ export const CalendarBoard = ({
     setUnit('day')
   }
 
+  // Same day twice gives back the view left
+  const toggleDay = (dayKey: string) => {
+    if (unit === 'day' && cursor === dayKey) {
+      setCursor(leftView?.cursor ?? dayKey)
+      setUnit(leftView?.unit ?? 'month')
+
+      return
+    }
+
+    if (unit !== 'day') setLeftView({ unit, cursor })
+    openDay(dayKey)
+  }
+
   // A phone month lists the day in a sheet
   const pickDay = (dayKey: string) => (isMobile ? setPickedDay(dayKey) : openDay(dayKey))
 
@@ -253,18 +270,25 @@ export const CalendarBoard = ({
   const railProps: CalendarSidebarProps = {
     cursor,
     unit,
-    onPick: openDay,
+    onPick: toggleDay,
     onCursor: setCursor,
     search,
     onSearch: setSearch,
     layers,
     hiddenLayers: shownHidden,
     onToggleLayer: flipLayer,
+    onIsolateLayer: isolateLayer,
     hiddenKinds,
     onToggleKind: toggleKind,
+    onIsolateKind: (kind) =>
+      setHiddenKinds(isolateChoice(CALENDAR_KIND_REGISTRY.keys, hiddenKinds, kind)),
     youtubers,
     hiddenCreators,
     onToggleCreator: toggleCreator,
+    onIsolateCreator: (creatorId) => {
+      const creatorIds = youtubers.map((creator) => creator.value)
+      setHiddenCreators(isolateChoice(creatorIds, hiddenCreators, creatorId))
+    },
   }
 
   // The sidebar carries the month and the switches from md up
@@ -274,9 +298,11 @@ export const CalendarBoard = ({
 
   useEffect(() => () => publishCalendarRail(null), [])
 
+  const stepPeriod = (amount: number) => setCursor((current) => shiftAnchor(current, unit, amount))
+
   useCalendarShortcuts({
     onToday: () => setCursor(toDayKey(new Date())),
-    onStep: (amount) => setCursor((current) => shiftAnchor(current, unit, amount)),
+    onStep: stepPeriod,
     onUnit: setUnit,
     onCreate: canManage ? () => openForm(null) : undefined,
   })
@@ -361,6 +387,24 @@ export const CalendarBoard = ({
     (entry) => lastDayKey(entry.startsAt, entry.endsAt)
   )
 
+  // Events of several days run as one bar, hours keep their own seat in timed views
+  const stretchedOn = (dayKey: string) =>
+    (byDay.get(dayKey) ?? []).filter(
+      (entry) =>
+        entry.kind === CalendarKinds.Event &&
+        !isSingleDay(entry) &&
+        (unit === 'month' || entry.allDay)
+    )
+  const stretchedRuns = periodRuns(
+    dayRows.map((row) => row.map((day) => day.key)),
+    stretchedOn,
+    (entry) => toDayKey(entry.startsAt),
+    (entry) => lastDayKey(entry.startsAt, entry.endsAt)
+  )
+  const eventBars = dayRows.map(
+    (_, row) => seatRuns(stretchedRuns.filter((run) => run.row === row)).placed
+  )
+
   const hoveredZones = hoverDay
     ? entriesOf(hoverDay, CalendarKinds.Zone).map((zone) => zone.id)
     : []
@@ -377,8 +421,10 @@ export const CalendarBoard = ({
     }
   }
 
-  const allDayCards = (dayKey: string) =>
-    entriesOf(dayKey, CalendarKinds.Event).filter((entry) => entry.allDay)
+  // A desktop leaves the stretched ones to the bar layer
+  const cardEvents = (dayKey: string) =>
+    entriesOf(dayKey, CalendarKinds.Event).filter((entry) => isMobile || isSingleDay(entry))
+  const allDayCards = (dayKey: string) => cardEvents(dayKey).filter((entry) => entry.allDay)
 
   const { over, itemProps, containerProps } = useDragAndDrop((item, container) => {
     const entry = calendar.entries.find((row) => row.id === item.id)
@@ -407,9 +453,31 @@ export const CalendarBoard = ({
       ),
     })
 
+  const openEntry = (entry: CalendarEntry, additive: boolean) => {
+    // A modifier key gathers a selection
+    if (additive && !entry.readOnly && canManage) {
+      setSelection((current) =>
+        current.includes(entry.id)
+          ? current.filter((id) => id !== entry.id)
+          : [...current, entry.id]
+      )
+      return
+    }
+
+    setOpened(entry)
+    setDialog('detail')
+  }
+
+  // The frame lying on top of a day
+  const periodAt = (dayKey: string) => periodsOn(dayKey).at(-1)
+
   const { covers, slotProps } = useSlotDraft((from, to) => {
     const [fromDay, fromHour] = from.split(SLOT_SEPARATOR)
     const [toDay, toHour] = to.split(SLOT_SEPARATOR)
+
+    // A plain press inside a period opens it, a slide still draws
+    const period = from === to && fromHour === undefined ? periodAt(from) : undefined
+    if (period) return openEntry(period, false)
 
     // A slide across hours makes an event
     const bounds =
@@ -437,21 +505,6 @@ export const CalendarBoard = ({
       endsAt: toFieldValue(bounds.endsAt),
     })
   }, canManage && !isMobile)
-
-  const openEntry = (entry: CalendarEntry, additive: boolean) => {
-    // A modifier key gathers a selection
-    if (additive && !entry.readOnly && canManage) {
-      setSelection((current) =>
-        current.includes(entry.id)
-          ? current.filter((id) => id !== entry.id)
-          : [...current, entry.id]
-      )
-      return
-    }
-
-    setOpened(entry)
-    setDialog('detail')
-  }
 
   // A stretch of open slots stands for each of its slots
   const selected = useMemo(() => {
@@ -576,61 +629,72 @@ export const CalendarBoard = ({
     />
   )
 
-  const pageOptions: PageOption[] = [
-    {
-      id: 'unit',
-      label: PAGE_OPTIONS_COPY.view,
-      value: unit,
-      choices: UNITS,
-      onChange: (value: string) => {
-        const next = UNITS.find((entry) => entry.value === value)
-        if (next) setUnit(next.value)
-      },
-    },
-  ]
+  /**
+   * Draw one bar of an event of several days
+   * @param {PeriodRun} run - Stretch on its row
+   * @return {JSX.Element}
+   */
+
+  const renderStretch = (run: PeriodRun) => {
+    const from = dayRows[run.row][run.from].key
+
+    return (
+      <CalendarEntryChip
+        entry={run.entry}
+        line
+        stretch={{ opens: run.opens, closes: run.closes }}
+        selected={selection.includes(run.entry.id)}
+        draggable={canManage && !run.entry.readOnly}
+        onOpen={openEntry}
+        dragProps={itemProps({ id: run.entry.id, from })}
+      />
+    )
+  }
+
+  // Menu values back to a known view
+  const pickUnit = (value: string) => {
+    const next = UNITS.find((entry) => entry.value === value)
+    if (next) setUnit(next.value)
+  }
 
   return (
     <>
-      <PageOptions options={pageOptions} />
       <Section description={CALENDAR_COPY.moveHint} bare>
         <div className="flex flex-col gap-6">
-          <div className="flex min-w-0 flex-col gap-4">
+          <div
+            className={cn(
+              'flex min-w-0 flex-col gap-4',
+              !sessionId && unit === 'month' && CALENDAR_STYLES.fillMonth,
+              !sessionId && isTimed && CALENDAR_STYLES.fillTimed
+            )}
+          >
             <CalendarMobileBar
-              title={periodLabel(cursor, unit)}
+              title={shortPeriodLabel(cursor, unit)}
               unit={unit}
               units={MOBILE_UNITS}
               onUnit={setUnit}
-              isLoading={calendar.isLoading}
+              onStep={stepPeriod}
               railProps={sessionId ? undefined : railProps}
             />
 
             <div className={CALENDAR_STYLES.toolbar}>
               <div className={CALENDAR_STYLES.toolbarMain}>
-                <Button onClick={() => setCursor(toDayKey(new Date()))}>
+                <Button variant="toolbar" onClick={() => setCursor(toDayKey(new Date()))}>
                   {CALENDAR_COPY.today}
                 </Button>
-                {calendar.isLoading && <BrandLoader variant="ink" />}
-                {STEPS.map(({ amount, title, short }) => (
-                  <Button
-                    key={amount}
-                    title={title}
-                    onClick={() => setCursor(shiftAnchor(cursor, unit, amount))}
-                  >
-                    {short}
-                  </Button>
-                ))}
+                <CalendarSteps onStep={stepPeriod} />
                 <span className={CALENDAR_STYLES.period}>{periodLabel(cursor, unit)}</span>
               </div>
               <div className={CALENDAR_STYLES.toolbarTools}>
-                {canManage && isTimed && (
-                  <SegmentedControl
-                    options={GRID_MODES}
-                    value={gridMode}
-                    onChange={setGridMode}
-                    label={CALENDAR_COPY.gridMode}
-                  />
-                )}
+                <SearchFold label={CALENDAR_COPY.search} value={search} onChange={setSearch} />
                 {!canManage && <MeetingRequest />}
+                <SelectMenu
+                  options={UNITS}
+                  value={unit}
+                  onChange={pickUnit}
+                  label={PAGE_OPTIONS_COPY.view}
+                  className={CALENDAR_STYLES.viewPicker}
+                />
               </div>
             </div>
 
@@ -710,61 +774,77 @@ export const CalendarBoard = ({
                   <>
                     <div className={cn(CALENDAR_STYLES.allDay, columns)}>
                       <span className={CALENDAR_STYLES.allDayLabel}>{CALENDAR_COPY.allDayRow}</span>
-                      {days.map((day) => (
+                      {days.map((day, column) => (
                         <div
                           key={day.key}
                           className={CALENDAR_STYLES.allDayCell}
                           onMouseEnter={() => setHoverDay(day.key)}
                           onMouseLeave={() => setHoverDay(null)}
                         >
+                          {laneDepth(eventBars[0] ?? [], column) > 0 && (
+                            <span
+                              aria-hidden="true"
+                              className={CALENDAR_STYLES.barSpacer}
+                              style={{
+                                height: `${laneDepth(eventBars[0] ?? [], column) * BAR_LANE_REM}rem`,
+                              }}
+                            />
+                          )}
                           {renderZoneLabels(day.key)}
                           {renderBands(day.key)}
                           {allDayCards(day.key).map((entry) => renderCard(entry, day.key, true))}
                         </div>
                       ))}
+                      <EventBarLayer
+                        placed={eventBars[0] ?? []}
+                        columns={days.length}
+                        renderBar={renderStretch}
+                        className={CALENDAR_STYLES.barLayerAllDay}
+                      />
                     </div>
 
-                    <CalendarTimeGrid
-                      days={days}
-                      entries={visible.filter(
-                        (entry) => entry.kind === CalendarKinds.Event && !entry.allDay
-                      )}
-                      columns={columns}
-                      canManage={canManage}
-                      mode={gridMode}
-                      selection={selection}
-                      onDraw={(drawn) =>
-                        openForm(null, {
-                          kind: CalendarKinds.Event,
-                          allDay: false,
-                          startsAt: toFieldValue(atMinute(drawn.fromDay, drawn.startMinute)),
-                          endsAt: toFieldValue(atMinute(drawn.toDay, drawn.endMinute)),
-                        })
-                      }
-                      onSelectMany={setSelection}
-                      onMove={(entry, dayKey, startMinute) =>
-                        void calendar.move(entry.id, atMinute(dayKey, startMinute))
-                      }
-                      onOpen={openEntry}
-                      onHoverDay={setHoverDay}
-                      zoneTitles={
-                        <>
-                          <ZoneTitleLayer
-                            spots={titleSpots}
-                            bands={days.map((day) => renderZones(day.key))}
-                            shownIds={hoveredZones}
-                            columns={days.length}
-                            className="inset-y-0 right-0 left-11 md:left-16"
-                          />
-                          <PeriodFrameLayer
-                            runs={runs}
-                            columns={days.length}
-                            onOpen={(entry) => openEntry(entry, false)}
-                            className="inset-y-0 right-0 left-11 md:left-16"
-                          />
-                        </>
-                      }
-                    />
+                    <div className={CALENDAR_STYLES.scroller} data-grid-scroller>
+                      <CalendarTimeGrid
+                        days={days}
+                        entries={visible.filter(
+                          (entry) => entry.kind === CalendarKinds.Event && !entry.allDay
+                        )}
+                        columns={columns}
+                        canManage={canManage}
+                        selection={selection}
+                        onDraw={(drawn) =>
+                          openForm(null, {
+                            kind: CalendarKinds.Event,
+                            allDay: false,
+                            startsAt: toFieldValue(atMinute(drawn.fromDay, drawn.startMinute)),
+                            endsAt: toFieldValue(atMinute(drawn.toDay, drawn.endMinute)),
+                          })
+                        }
+                        onSelectMany={setSelection}
+                        onMove={(entry, dayKey, startMinute) =>
+                          void calendar.move(entry.id, atMinute(dayKey, startMinute))
+                        }
+                        onOpen={openEntry}
+                        onHoverDay={setHoverDay}
+                        zoneTitles={
+                          <>
+                            <ZoneTitleLayer
+                              spots={titleSpots}
+                              bands={days.map((day) => renderZones(day.key))}
+                              shownIds={hoveredZones}
+                              columns={days.length}
+                              className="inset-y-0 right-0 left-11 md:left-16"
+                            />
+                            <PeriodFrameLayer
+                              runs={runs}
+                              columns={days.length}
+                              onOpen={(entry) => openEntry(entry, false)}
+                              className="inset-y-0 right-0 left-11 md:left-16"
+                            />
+                          </>
+                        }
+                      />
+                    </div>
                   </>
                 ) : (
                   <div className={CALENDAR_STYLES.month} onMouseLeave={() => setHoverDay(null)}>
@@ -772,6 +852,9 @@ export const CalendarBoard = ({
                       const weekRuns = runs.filter((run) => run.row === weekIndex)
                       // A phone writes the periods as bars under the day numbers
                       const seated = seatRuns(weekRuns)
+                      const bars = eventBars[weekIndex] ?? []
+                      // Bars need every number of the week at one height
+                      const hasRoom = week.some((day) => periodsOn(day.key).length > 0)
 
                       return (
                         <div key={week[0]?.key} className={CALENDAR_STYLES.monthWeek}>
@@ -796,17 +879,26 @@ export const CalendarBoard = ({
                             columns={week.length}
                             onOpen={(entry) => openEntry(entry, false)}
                           />
-                          {week.map((day) => {
+                          <EventBarLayer
+                            placed={bars}
+                            columns={week.length}
+                            renderBar={renderStretch}
+                            className={
+                              hasRoom ? CALENDAR_STYLES.barLayerRoom : CALENDAR_STYLES.barLayerMonth
+                            }
+                          />
+                          {week.map((day, column) => {
+                            const depth = laneDepth(bars, column)
                             // Lines of the day
                             const cards = [
                               ...entriesOf(day.key, CalendarKinds.Period).filter(isSingleDay),
-                              ...entriesOf(day.key, CalendarKinds.Event),
+                              ...cardEvents(day.key),
                             ].sort((left, right) => left.startsAt.localeCompare(right.startsAt))
                             const shown = cards.slice(
                               0,
                               isMobile
                                 ? CALENDAR_SETTINGS.maxEntriesPerDayMobile
-                                : CALENDAR_SETTINGS.maxEntriesPerDay
+                                : Math.max(CALENDAR_SETTINGS.maxEntriesPerDay - depth, 0)
                             )
                             const hiddenCount = cards.length - shown.length
 
@@ -817,22 +909,23 @@ export const CalendarBoard = ({
                                   CALENDAR_STYLES.day,
                                   !day.isCurrentMonth && CALENDAR_STYLES.dayOutside,
                                   covers(day.key) && CALENDAR_STYLES.dayDrafted,
-                                  periodsOn(day.key).length > 0 && CALENDAR_STYLES.periodRoom,
+                                  (bars.length > 0 ? hasRoom : periodsOn(day.key).length > 0) &&
+                                    CALENDAR_STYLES.periodRoom,
+                                  !isMobile && periodAt(day.key) && CALENDAR_STYLES.dayInPeriod,
                                   over === day.key && 'is-drop-target'
                                 )}
                                 {...(canManage ? containerProps(day.key) : {})}
                                 {...slotProps(day.key)}
                                 onMouseEnter={() => setHoverDay(day.key)}
-                                onClick={
-                                  isMobile
-                                    ? (event) => {
-                                        // A tap on a chip or label already acts
-                                        if ((event.target as HTMLElement).closest('button, a'))
-                                          return
-                                        pickDay(day.key)
-                                      }
-                                    : undefined
-                                }
+                                onClick={(event) => {
+                                  // A tap on a chip or label already acts
+                                  if ((event.target as HTMLElement).closest('button, a')) return
+                                  if (isMobile) return pickDay(day.key)
+
+                                  // Drafting already opens it for who manages
+                                  const period = canManage ? undefined : periodAt(day.key)
+                                  if (period) openEntry(period, false)
+                                }}
                               >
                                 <button
                                   type="button"
@@ -851,6 +944,13 @@ export const CalendarBoard = ({
                                   className={CALENDAR_MOBILE.laneSpacer}
                                   style={{ height: `${seated.lanes * 1.375}rem` }}
                                 />
+                                {depth > 0 && (
+                                  <span
+                                    aria-hidden="true"
+                                    className={CALENDAR_STYLES.barSpacer}
+                                    style={{ height: `${depth * BAR_LANE_REM}rem` }}
+                                  />
+                                )}
                                 {canManage && !isMobile && (
                                   <button
                                     type="button"
@@ -968,10 +1068,17 @@ export const CalendarBoard = ({
 
       <Dialog
         open={dialog === 'detail' && opened !== null}
-        title={openedEntry ? [openedEntry.emoji, openedEntry.title].filter(Boolean).join(' ') : ''}
+        title={openedEntry?.title ?? ''}
+        lead={openedEntry?.face && <CalendarEntryFace face={openedEntry.face} size="md" />}
         description={opened ? CALENDAR_SOURCE_REGISTRY.get(opened.source).summary : undefined}
         size={
-          opened?.slot === 'range' ? 'xl' : opened?.slot ? 'sm' : opened?.rollCall ? 'xl' : 'md'
+          opened?.slot === 'range'
+            ? 'xl'
+            : opened?.slot
+              ? 'sm'
+              : opened?.rollCall || opened?.kind === CalendarKinds.Period
+                ? 'xl'
+                : 'md'
         }
         onClose={() => setDialog(null)}
         footer={
@@ -1019,6 +1126,8 @@ export const CalendarBoard = ({
               ((opened.values.rangeIds as string[] | undefined) ?? []).includes(slot.id)
             )}
             onPickSlot={(slot) => openEntry(slot, false)}
+            sessionId={sessionId}
+            onOpenEvent={(event) => openEntry(event, false)}
             slotAdmin={
               canManage
                 ? {

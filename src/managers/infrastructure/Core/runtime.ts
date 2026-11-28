@@ -9,6 +9,7 @@ import { LIVE_TOPICS } from '@/declarations/lives/topics'
 import { readPushIds } from '@/core/lib/push'
 import { runServiceStartSweep } from '@/core/services/lives/ServiceStartService'
 import { markRemindersScheduled, runReminderSweep } from '@/core/services/calendar/attendance'
+import { runBirthdayNotices } from '@/core/services/members/BirthdayNoticeService'
 // Satellite on purpose, the push central reaches back into this file
 import { deliverPushes, PushRetryError } from '@/core/services/push/DeliveryService'
 import { recordEvent } from '@/core/services/system/ActivityService'
@@ -170,6 +171,11 @@ const registerJobs = (container: Sharding): void => {
         await runReminderSweep()
         await runServiceStartSweep()
       }),
+  })
+
+  container.queues.register({
+    queueName: 'birthdays',
+    process: () => journalFailure('birthdays', () => runBirthdayNotices()),
   })
 
   container.queues.register({

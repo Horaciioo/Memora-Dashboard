@@ -73,21 +73,19 @@ export const readRecap = async ({
   const empty: Recap = {
     since: (window?.since ?? now).toISOString(),
     until: now.toISOString(),
-    isAway: false,
     isDemo: false,
     demoAvailable: OFFERS_DEMO_RECAP,
     threads: [],
   }
 
-  // Not gone long enough, nothing to welcome back
-  if (!window || (!from && !window.isAway)) return empty
+  // A first visit has nothing behind it
+  if (!window) return empty
 
   const drafts = await readSources({ accountId, access, since: window.since, until: window.until })
   const directory = await readDirectory(drafts)
 
   return {
     ...empty,
-    isAway: window.isAway,
     threads: composeThreads(drafts, directory, {
       threads: RECAP_SETTINGS.maxThreads,
       beats: RECAP_SETTINGS.maxBeats,

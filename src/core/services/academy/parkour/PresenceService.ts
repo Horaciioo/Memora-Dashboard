@@ -8,7 +8,7 @@ import { absenceDay } from '@/core/services/absences/AbsenceService'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
 import type { JuniorLiveView, PresenceTally } from '@/types/academy'
 import { LiveStatuses } from '@/utils/constants/lives'
-import { AbsenceStatuses } from '@/utils/constants/workflow'
+import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/workflow'
 import type { AttendanceStatusName } from '@/utils/constants/workflow'
 
 // Lives of a period: announced or held, never cancelled
@@ -45,6 +45,7 @@ const readSignals = async (accountIds: string[], liveIds: string[], from: Date) 
       where: {
         accountId: { in: accountIds },
         status: AbsenceStatuses.Approved,
+        kind: AbsenceKinds.Full,
         endDate: { gte: absenceDay(from) },
       },
       select: { accountId: true, startDate: true, endDate: true },

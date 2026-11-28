@@ -8,26 +8,29 @@ import type { Recap } from '@/types/recap'
 import { DAY_MS } from '@/utils/constants/time'
 
 /**
- * Ask for the member's own absence, the sheet opens only when something waits, and on every
- * page load of the dev build, which shows the made-up recap
- * @param {boolean} [isArrival] - The page was just loaded, not a return to the tab
+ * Ask what moved while the member was not looking, told each time they come to the dashboard
+ * and something waits. A reload is not a visit. The dev build falls back to the made-up recap
+ * when a visit has nothing to tell
+ * @param {Object} [visit] - How the member got here
+ * @param {boolean} [visit.isArrival] - The page was just loaded, not a return to it
+ * @param {boolean} [visit.isReload] - The page was only refreshed
  * @return {Promise<void>} - Settled
  */
 
-export const checkRecap = async (isArrival = false): Promise<void> => {
+export const checkRecap = async ({ isArrival = false, isReload = false } = {}): Promise<void> => {
   const store = useRecapStore.getState()
   const recap = await apiGet<Recap>(API_ROUTES.recap())
-
   store.offerDemo(recap.demoAvailable)
 
-  if (!recap.isAway) {
-    if (isArrival && recap.demoAvailable) await openRecap(true)
+  if (isReload) {
+    await markPresent()
 
     return
   }
 
-  // Nothing happened, the clock simply restarts
   if (recap.threads.length === 0) {
+    if (isArrival && recap.demoAvailable) await openRecap(true)
+    else await refreshRecap()
     await markPresent()
 
     return
@@ -37,6 +40,22 @@ export const checkRecap = async (isArrival = false): Promise<void> => {
   store.show(recap)
   deferRecap(recap.since)
   await markPresent()
+}
+
+/**
+ * Read the window on screen again, what came in since joins it without Memora speaking up
+ * @return {Promise<void>} - Settled
+ */
+
+export const refreshRecap = async (): Promise<void> => {
+  const current = useRecapStore.getState().recap
+  if (!current || current.isDemo) return
+
+  const again = await apiGet<Recap>(API_ROUTES.recap({ from: current.since }))
+  // Another window opened meanwhile keeps its place
+  if (useRecapStore.getState().recap?.since === current.since) {
+    useRecapStore.getState().refresh(again)
+  }
 }
 
 /**

@@ -11,7 +11,7 @@ import {
   isHomeStep,
   isOnTrack,
   linesSince,
-  mapOf,
+  LUDO_MAP,
   pawnsOf,
   squareOf,
   walkSteps,
@@ -260,7 +260,7 @@ const playLine = async ({
 }): Promise<void> => {
   const { stepMs, rollMs } = LUDO_SETTINGS
   const corner = board.players.find((player) => player.accountId === line.accountId)?.corner ?? 0
-  const map = mapOf(board.settings.rules.chaos)
+  const map = LUDO_MAP
 
   // Chaos lines have their own beats
   const isChaos = await playChaosLine({
@@ -305,7 +305,7 @@ const playLine = async ({
       playLudoSound('exit')
       await wait(stepMs * BEATS.exit)
     } else {
-      const walk = walkSteps(map, corner, from, to)
+      const walk = walkSteps(from, to)
       for (const [index, step] of walk.entries()) {
         place(line.accountId, pawn, step)
         setMotion((current) => ({

@@ -1,27 +1,17 @@
-import { memo, useId } from 'react'
+import { createContext, memo, useContext, useId } from 'react'
 
-import {
-  chaosKindOf,
-  LUDO_MAPS,
-  polarPoint,
-  squareOf,
-  STAR_PARTS,
-  turnPoint,
-} from '@/core/lib/play/ludo'
+import { chaosKindOf, LUDO_MAP, squareOf, turnPoint } from '@/core/lib/play/ludo'
 import type { LudoMap } from '@/core/lib/play/ludo'
-import { LUDO_CORNERS, LUDO_LAYOUT, LUDO_STAR } from '@/declarations/play/ludo/board'
+import { LUDO_CORNERS, LUDO_LAYOUT } from '@/declarations/play/ludo/board'
 import { LUDO_BOARD, LUDO_CHAOS_PIECES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 // Grid stroke, cell units
 const LINE = 0.025
-// Rounded tile of each board: side and corner radius, cell units
-const TILES = {
-  cross: { gap: 0.05, radius: 0.24 },
-  star: { gap: LUDO_STAR.tile.gap / 2, radius: LUDO_STAR.tile.radius },
-}
-// Action marks shrink on the star, whose tiles are smaller
-const MARK_SCALE = { cross: 1, star: 0.88 }
+// Rounded tile: gap and corner radius, cell units
+const TILE = { gap: 0.05, radius: 0.24 }
+// Phone: square tiles edge to edge
+const FLAT_TILE = { gap: 0, radius: 0 }
 // Yard inset and hole size, cell units
 const YARD_INSET = 0.55
 const HOLE = 0.48
@@ -41,8 +31,9 @@ const BOLT = 'M0.08 -0.3L-0.18 0.05H-0.02L-0.08 0.3L0.18 -0.07H0.02Z'
 
 // Arrow into the lane, drawn in its cell
 const ARROW = 'M0.16 0.4H0.52V0.22L0.85 0.5L0.52 0.78V0.6H0.16Z'
-// Same arrow around its own middle, pointing right
-const ARROW_CENTRED = 'M-0.34 -0.1H0.02V-0.28L0.35 0L0.02 0.28V0.1H-0.34Z'
+
+// Square tiles asked by the screen
+const FlatBoard = createContext(false)
 
 /**
  * Five point star around a point
@@ -81,7 +72,8 @@ const CornerArt = ({ corner, shown }: { corner: number; shown: number }) => {
   const size = LUDO_LAYOUT.yard
   const [startRow, startColumn] = LUDO_LAYOUT.quarter[0]
   const middle = LUDO_LAYOUT.size / 2
-  const tile = TILES.cross
+  const isFlat = useContext(FlatBoard)
+  const tile = isFlat ? FLAT_TILE : TILE
 
   return (
     <g transform={`rotate(${corner * 90} ${middle} ${middle})`}>
@@ -137,113 +129,28 @@ const CornerArt = ({ corner, shown }: { corner: number; shown: number }) => {
 }
 
 /**
- * Square tile centred on a point, turned to face along the track
+ * Plain track square centred on a point
  * @param {Object} props - Tile
  * @param {LudoCell} props.at - Centre
- * @param {number} props.angle - Degrees
- * @param {LudoMap['name']} props.board - Board drawn
- * @param {string} [props.fill] - Fill token
  * @return {JSX.Element}
  */
 
-const Tile = ({
-  at: [y, x],
-  angle,
-  board,
-  fill,
-}: {
-  at: readonly [number, number]
-  angle: number
-  board: LudoMap['name']
-  fill?: string
-}) => {
-  const { gap, radius } = TILES[board]
+const Tile = ({ at: [y, x] }: { at: readonly [number, number] }) => {
+  const isFlat = useContext(FlatBoard)
+  const { gap, radius } = isFlat ? FLAT_TILE : TILE
   const side = 1 - gap * 2
 
   return (
     <rect
-      x={-side / 2}
-      y={-side / 2}
+      x={x - side / 2}
+      y={y - side / 2}
       width={side}
       height={side}
       rx={radius}
-      transform={`translate(${x} ${y}) rotate(${angle})`}
-      {...(fill
-        ? { className: LUDO_CHAOS_PIECES.recolor, style: { fill } }
-        : { fill: 'var(--play-ludo-board)', stroke: 'var(--play-ludo-line)', strokeWidth: LINE })}
+      fill="var(--play-ludo-board)"
+      stroke="var(--play-ludo-line)"
+      strokeWidth={LINE}
     />
-  )
-}
-
-/**
- * One arm of the star as the first one draws it, turned into place: yard, start, lane and centre wedge
- * @param {Object} props - Arm
- * @param {number} props.corner - Arm index
- * @param {number} props.shown - Colour drawn there
- * @return {JSX.Element}
- */
-
-const ArmArt = ({ corner, shown }: { corner: number; shown: number }) => {
-  const map = LUDO_MAPS.star
-  const { size, yard, yardGap, wedge } = LUDO_STAR
-  const colour = LUDO_CORNERS[shown]
-  const axis = STAR_PARTS.axisOf(0)
-  const middle = size / 2
-  const [yardY, yardX] = polarPoint(size, STAR_PARTS.apothem + 0.5 + yardGap + yard / 2, axis)
-  // The wedge points where the lane ends, which lies a square off the axis
-  const [laneY, laneX] = map.lane[map.lane.length - 1]
-  const aim = (Math.atan2(laneX - middle, middle - laneY) * 180) / Math.PI
-  const [baseY, baseX] = polarPoint(size, wedge.base, aim)
-  const [sideY, sideX] = polarPoint(size, wedge.half, aim + 90)
-  const [offsetY, offsetX] = [sideY - middle, sideX - middle]
-  const inset = 0.5
-  const fill = tone(colour)
-
-  return (
-    <g transform={`rotate(${corner * (360 / map.corners)} ${middle} ${middle})`}>
-      {/* Yard and its holes */}
-      <g transform={`translate(${yardX} ${yardY}) rotate(${axis})`}>
-        <rect
-          x={-yard / 2}
-          y={-yard / 2}
-          width={yard}
-          height={yard}
-          rx="0.45"
-          className={LUDO_CHAOS_PIECES.recolor}
-          style={{ fill }}
-        />
-        <rect
-          x={-yard / 2 + inset}
-          y={-yard / 2 + inset}
-          width={yard - inset * 2}
-          height={yard - inset * 2}
-          rx="0.3"
-          className={LUDO_CHAOS_PIECES.recolor}
-          style={{ fill: tone(colour, '-deep') }}
-        />
-      </g>
-      {map.yardSpots.map(([y, x]) => (
-        <circle
-          key={`${y}:${x}`}
-          cx={x}
-          cy={y}
-          r={HOLE}
-          className={LUDO_CHAOS_PIECES.recolor}
-          style={{ fill: tone(colour, '-hole') }}
-        />
-      ))}
-
-      {/* Start square, coloured lane and centre wedge */}
-      <Tile at={map.branch!.points[0]!} angle={map.angles[0]} board="star" fill={fill} />
-      {map.lane.map((at) => (
-        <Tile key={`${at[0]}:${at[1]}`} at={at} angle={axis} board="star" fill={fill} />
-      ))}
-      <polygon
-        points={`${middle},${middle} ${baseX + offsetX},${baseY + offsetY} ${baseX - offsetX},${baseY - offsetY}`}
-        className={LUDO_CHAOS_PIECES.recolor}
-        style={{ fill }}
-      />
-    </g>
   )
 }
 
@@ -274,12 +181,7 @@ export const LudoBoardDrawing = ({
   const [entryRow, entryColumn] = LUDO_LAYOUT.entry
   const gold = useId()
   const middle = map.size / 2
-  const turnDegrees = 360 / map.corners
-  const isStar = map.name === 'star'
   const corners = Array.from({ length: map.corners }, (_, corner) => corner)
-  // The star's lane leaves from the square just behind the first corner's start
-  const [entryY, entryX] = map.track[map.length - 1]
-  const tile = TILES[map.name]
 
   return (
     <>
@@ -290,78 +192,28 @@ export const LudoBoardDrawing = ({
           ))}
         </linearGradient>
       </defs>
-      <g transform={`rotate(${turns * turnDegrees} ${middle} ${middle})`}>
-        {/* Soft plate under the star's track, so the white squares read on the white frame */}
-        {isStar && (
-          <polygon
-            points={corners
-              .map((corner) =>
-                polarPoint(
-                  map.size,
-                  (STAR_PARTS.apothem + LUDO_STAR.plate) / Math.cos(Math.PI / map.corners),
-                  corner * turnDegrees
-                )
-                  .toReversed()
-                  .join(',')
-              )
-              .join(' ')}
-            fill="var(--play-ludo-line)"
-            fillOpacity="0.55"
-            stroke="var(--play-ludo-line)"
-            strokeOpacity="0.55"
-            strokeWidth="0.5"
-            strokeLinejoin="round"
-          />
-        )}
-        {/* Detours inside the track */}
-        {map.branch?.points.map((at, square) =>
-          at ? <Tile key={`b${square}`} at={at} angle={map.angles[square]} board="star" /> : null
-        )}
-        {/* Arrow in front of each detour, pointing to its first square */}
-        {map.branch?.forks.map(({ point, angle }, arm) => (
-          <g key={`f${arm}`}>
-            <Tile at={point} angle={angle} board="star" />
-            <path
-              d={ARROW_CENTRED}
-              transform={`translate(${point[1]} ${point[0]}) rotate(${angle}) scale(0.9)`}
-              fill="var(--play-ludo-board)"
-              className={LUDO_CHAOS_PIECES.recolor}
-              style={{ stroke: tone(LUDO_CORNERS[palette[arm]]) }}
-              strokeWidth="0.07"
-              strokeLinejoin="round"
-            />
-          </g>
-        ))}
+      <g transform={`rotate(${turns * 90} ${middle} ${middle})`}>
         {/* Plain track squares */}
         {map.track.map((at, square) => (
-          <Tile key={square} at={at} angle={map.angles[square]} board={map.name} />
+          <Tile key={square} at={at} />
         ))}
-        {corners.map((corner) =>
-          isStar ? (
-            <ArmArt key={corner} corner={corner} shown={palette[corner]} />
-          ) : (
-            <CornerArt key={corner} corner={corner} shown={palette[corner]} />
-          )
-        )}
+        {corners.map((corner) => (
+          <CornerArt key={corner} corner={corner} shown={palette[corner]} />
+        ))}
 
         {/* Arrows into each lane */}
-        {!isStar &&
-          corners.map((corner) => (
-            <path
-              key={corner}
-              d={isStar ? ARROW_CENTRED : ARROW}
-              transform={
-                isStar
-                  ? `rotate(${corner * turnDegrees} ${middle} ${middle}) translate(${entryX} ${entryY}) rotate(${STAR_PARTS.axisOf(0) + 90})`
-                  : `rotate(${corner * turnDegrees} ${middle} ${middle}) translate(${entryColumn} ${entryRow})`
-              }
-              fill="var(--play-ludo-board)"
-              className={LUDO_CHAOS_PIECES.recolor}
-              style={{ stroke: tone(LUDO_CORNERS[palette[corner]]) }}
-              strokeWidth="0.05"
-              strokeLinejoin="round"
-            />
-          ))}
+        {corners.map((corner) => (
+          <path
+            key={corner}
+            d={ARROW}
+            transform={`rotate(${corner * 90} ${middle} ${middle}) translate(${entryColumn} ${entryRow})`}
+            fill="var(--play-ludo-board)"
+            className={LUDO_CHAOS_PIECES.recolor}
+            style={{ stroke: tone(LUDO_CORNERS[palette[corner]]) }}
+            strokeWidth="0.05"
+            strokeLinejoin="round"
+          />
+        ))}
       </g>
 
       {/* Stars stay upright whatever the turn */}
@@ -369,7 +221,7 @@ export const LudoBoardDrawing = ({
         const square = squareOf(map, corner, map.starOffset)
         const [y, x] = turnPoint(map, map.track[square], turns)
         const isLit = Boolean(lit & (1 << corner))
-        const side = isStar ? 1 - tile.gap * 2 : 1 - LINE
+        const side = 1 - LINE
 
         return (
           <g key={corner}>
@@ -379,8 +231,7 @@ export const LudoBoardDrawing = ({
               y={-side / 2}
               width={side}
               height={side}
-              transform={`translate(${x} ${y}) rotate(${isStar ? map.angles[square] + turns * turnDegrees : 0})`}
-              rx={isStar ? tile.radius : 0}
+              transform={`translate(${x} ${y})`}
               fill={`url(#${gold})`}
               className={cn(LUDO_BOARD.starCell, isLit && LUDO_BOARD.starLit)}
             />
@@ -399,21 +250,15 @@ export const LudoBoardDrawing = ({
 
       {/* Action squares stay upright whatever the turn */}
       {isChaos &&
-        [
-          ...map.track.map((at, square) => ({ at, square, kind: chaosKindOf(map, square) })),
-          ...(map.branch?.points ?? []).map((at, square) => ({
-            at,
-            square,
-            kind: at ? chaosKindOf(map, square, true) : null,
-          })),
-        ].map(({ at, kind }, index) => {
-          if (!kind || !at) return null
+        map.track.map((at, square) => {
+          const kind = chaosKindOf(map, square)
+          if (!kind) return null
           const [y, x] = turnPoint(map, at, turns)
 
           return (
             <g
-              key={index}
-              transform={`translate(${x} ${y}) scale(${MARK_SCALE[map.name]})`}
+              key={square}
+              transform={`translate(${x} ${y})`}
               className={cn(
                 LUDO_CHAOS_PIECES.mark,
                 kind === 'bonus' ? 'ludo-mark-bonus' : 'ludo-mark-malus'
@@ -443,7 +288,6 @@ export const LudoBoardDrawing = ({
 /**
  * Board on screen, scaled to its frame
  * @param {Object} props - Board
- * @param {LudoMap['name']} props.board - Board drawn
  * @param {number} props.turns - Corner steps toward the viewer
  * @param {number} props.lit - Stars with a pawn, one bit per corner
  * @param {string} props.palette - Colours per corner, joined
@@ -452,29 +296,31 @@ export const LudoBoardDrawing = ({
  */
 
 const Grid = ({
-  board,
   turns,
   lit,
   palette,
   isChaos,
+  isFlat = false,
 }: {
-  board: LudoMap['name']
   turns: number
   lit: number
   palette: string
   isChaos: boolean
+  isFlat?: boolean
 }) => {
-  const map = LUDO_MAPS[board]
+  const map = LUDO_MAP
 
   return (
     <svg viewBox={`0 0 ${map.size} ${map.size}`} className={LUDO_BOARD.grid} aria-hidden="true">
-      <LudoBoardDrawing
-        map={map}
-        turns={turns}
-        lit={lit}
-        palette={palette.split(',').map(Number)}
-        isChaos={isChaos}
-      />
+      <FlatBoard value={isFlat}>
+        <LudoBoardDrawing
+          map={map}
+          turns={turns}
+          lit={lit}
+          palette={palette.split(',').map(Number)}
+          isChaos={isChaos}
+        />
+      </FlatBoard>
     </svg>
   )
 }

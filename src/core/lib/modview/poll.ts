@@ -1,4 +1,4 @@
-import type { LivePoll, LivePollChoice } from '@/types/modview'
+import type { LivePoll } from '@/types/modview'
 import { MINUTE_SECONDS, SECOND_MS } from '@/utils/constants/time'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 
@@ -59,38 +59,39 @@ export const pollTotal = (poll: LivePoll): number =>
   poll.choices.reduce((sum, choice) => sum + choice.votes, 0)
 
 /**
- * Share of the votes one choice holds
- * @param {LivePollChoice} choice - Choice
- * @param {number} total - Votes of the poll
+ * Share one answer holds
+ * @param {number} count - Votes or points of the answer
+ * @param {number} total - Votes or points of all
  * @return {number} - Whole percent
  */
 
-export const choiceShare = (choice: LivePollChoice, total: number): number =>
-  total === 0 ? 0 : Math.round((choice.votes / total) * 100)
+export const voteShare = (count: number, total: number): number =>
+  total === 0 ? 0 : Math.round((count / total) * 100)
 
 /**
  * Part of the time left
- * @param {LivePoll} poll - Poll
+ * @param {string} startedAt - Opening, ISO
+ * @param {string} endsAt - Closing, ISO
  * @param {number} now - Current time, milliseconds
  * @return {number} - Between 0 and 1
  */
 
-export const pollTimeLeft = (poll: LivePoll, now: number): number => {
-  const start = new Date(poll.startedAt).getTime()
-  const end = new Date(poll.endsAt).getTime()
+export const voteTimeLeft = (startedAt: string, endsAt: string, now: number): number => {
+  const start = new Date(startedAt).getTime()
+  const end = new Date(endsAt).getTime()
 
   return end <= start ? 0 : Math.min(1, Math.max(0, (end - now) / (end - start)))
 }
 
 /**
  * Remaining time as a clock
- * @param {LivePoll} poll - Poll
+ * @param {string} endsAt - Closing, ISO
  * @param {number} now - Current time, milliseconds
  * @return {string} - Minutes and seconds
  */
 
-export const pollClock = (poll: LivePoll, now: number): string => {
-  const left = Math.max(0, Math.ceil((new Date(poll.endsAt).getTime() - now) / SECOND_MS))
+export const voteClock = (endsAt: string, now: number): string => {
+  const left = Math.max(0, Math.ceil((new Date(endsAt).getTime() - now) / SECOND_MS))
 
   return `${Math.floor(left / MINUTE_SECONDS)}:${String(left % MINUTE_SECONDS).padStart(2, '0')}`
 }

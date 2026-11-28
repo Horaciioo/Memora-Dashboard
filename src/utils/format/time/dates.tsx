@@ -96,6 +96,21 @@ export function formatDay(date: Date | string | null | undefined): string {
 }
 
 /**
+ * Format a day without its year
+ * @param {Date | string} date - Date to format
+ * @param {string} [timeZone] - Zone the day is read in, local by default
+ * @return {string} - Day and short month
+ */
+
+export function formatShortDay(date: Date | string, timeZone?: string): string {
+  return new Date(date).toLocaleDateString(DATE_LOCALE, {
+    day: 'numeric',
+    month: 'short',
+    timeZone,
+  })
+}
+
+/**
  * Format a day with its weekday
  * @param {Date | string} date - Date to format
  * @return {string} - Weekday, day and month

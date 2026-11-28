@@ -3,6 +3,7 @@
 import { useState } from 'react'
 
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
+import { moveById } from '@/core/lib/modview/order'
 import {
   MODVIEW_ACTION_KINDS,
   MODVIEW_ACTION_LIMITS,
@@ -45,14 +46,7 @@ export const useActionsDraft = () => {
     change,
     patch: (id: string, values: Partial<ModActionConfig>) =>
       change(draft.map((entry) => (entry.id === id ? { ...entry, ...values } : entry))),
-    move: (from: string, to: string) => {
-      const fromIndex = draft.findIndex((entry) => entry.id === from)
-      const toIndex = draft.findIndex((entry) => entry.id === to)
-      if (fromIndex < 0 || toIndex < 0 || fromIndex === toIndex) return
-      const next = [...draft]
-      next.splice(toIndex, 0, next.splice(fromIndex, 1)[0]!)
-      change(next)
-    },
+    move: (from: string, to: string) => change(moveById(draft, from, to)),
     // Returns the fresh action so it can open at once
     add: (kind: ModActionKind): ModActionConfig => {
       const fresh = newAction(kind)

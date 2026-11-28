@@ -59,7 +59,7 @@ export const interviewerStats = (
     verdicts: Object.fromEntries(
       outcomes.map((outcome) => [
         outcome.id,
-        judged.filter((candidate) => candidate.outcomeId === outcome.id).length,
+        candidates.filter((candidate) => candidate.outcomeId === outcome.id).length,
       ])
     ),
     averageMinutes:

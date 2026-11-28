@@ -45,8 +45,6 @@ export const LUDO_CORNER_COPY: Record<LudoCornerName, string> = {
   red: 'Rouge',
   green: 'Vert',
   yellow: 'Jaune',
-  purple: 'Violet',
-  teal: 'Turquoise',
 }
 
 /**
@@ -124,7 +122,7 @@ export const LUDO_RULE_COPY = {
   },
   chaos: {
     label: 'Chaos Jubilatoire',
-    hint: 'Une grande carte en étoile jusqu’à 6 joueurs, des cases action cachent des bonus et des malus, et parfois tout le monde lance son dé en même temps. Chaque joueur garde un Joker pour éviter un malus.',
+    hint: 'Des cases action cachent des bonus et des malus, et parfois tout le monde lance son dé en même temps. Chaque joueur garde un Joker pour éviter un malus.',
   },
 } as const
 

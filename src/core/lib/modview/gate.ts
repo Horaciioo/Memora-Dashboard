@@ -64,6 +64,9 @@ const requirementOf = (intent: ModViewIntent): { permission: PermissionName; own
     case 'poll':
     case 'pollEnd':
       return { permission: Permissions.LivePoll }
+    case 'prediction':
+    case 'predictionEnd':
+      return { permission: Permissions.LivePrediction }
     default:
       return { permission: Permissions.LiveModerate }
   }
@@ -90,6 +93,8 @@ const exposedOn = (intent: ModViewIntent, platform: LivePlatformName): boolean =
     'unpin',
     'poll',
     'pollEnd',
+    'prediction',
+    'predictionEnd',
   ].includes(intent.kind)
 }
 

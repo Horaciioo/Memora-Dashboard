@@ -32,12 +32,7 @@ export const LudoCornerPlates = ({
     {seats.map((seat) => (
       <div
         key={seat.accountId}
-        className={cn(
-          'absolute z-20',
-          LUDO_CORNER_SLOTS[map.name as keyof typeof LUDO_CORNER_SLOTS][
-            (seat.corner + turns) % map.corners
-          ]
-        )}
+        className={cn('absolute z-20', LUDO_CORNER_SLOTS[(seat.corner + turns) % map.corners])}
       >
         <LudoPlate
           colour={LUDO_CORNERS[looks[seat.accountId] ?? seat.corner]}

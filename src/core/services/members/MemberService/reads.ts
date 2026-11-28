@@ -11,7 +11,7 @@ import { ABSENCE_STATUS_REGISTRY } from '@/declarations/reference/registries'
 import type { MemberAbsence, MemberDetail, MemberSummary } from '@/types/members'
 import { MemberRoles, MemberStatuses } from '@/utils/constants/hierarchy'
 import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import { AbsenceStatuses, FunctionKinds } from '@/utils/constants/workflow'
+import { AbsenceKinds, AbsenceStatuses, FunctionKinds } from '@/utils/constants/workflow'
 import { BELOW_LEAD_ROLES } from '@/core/services/members/MemberService/rules'
 import { SUMMARY_INCLUDE, toSummary } from '@/core/services/members/MemberService/shape'
 
@@ -102,6 +102,7 @@ export const readMember = async (id: string, canReadNotes = false): Promise<Memb
   const isAbsent = row.absences.some(
     (absence) =>
       absence.status === AbsenceStatuses.Approved &&
+      absence.kind === AbsenceKinds.Full &&
       absence.startDate <= now &&
       absence.endDate >= now
   )

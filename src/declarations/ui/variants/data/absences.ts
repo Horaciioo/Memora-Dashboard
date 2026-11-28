@@ -1,4 +1,17 @@
 /**
+ * Colours of the Christmas tree
+ * @type {Record<string, string>}
+ */
+
+export const CHRISTMAS_TREE = {
+  root: 'shrink-0',
+  leaves: 'fill-[var(--color-xmas-green)] stroke-[var(--color-xmas-green)]',
+  trunk: 'fill-[var(--color-xmas-trunk)]',
+  red: 'fill-[var(--color-xmas-red)]',
+  gold: 'fill-[var(--color-xmas-gold)]',
+} as const
+
+/**
  * Own absence page: a composer on top
  * @type {Record<string, string>}
  */
@@ -28,8 +41,9 @@ export const ABSENCE_PAGE = {
     'cursor-pointer rounded-[var(--radius-md)] bg-[var(--color-brand-300)] text-[var(--color-ink)] hover:bg-[var(--color-brand-400)]',
   list: 'flex flex-col',
   listTitle: 'mb-2 text-micro font-bold tracking-wide uppercase',
-  row: 'grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 border-t border-[var(--color-border)] px-1 py-4 md:grid-cols-[13rem_5.5rem_minmax(0,1fr)_11rem]',
-  rowDates: 'text-base font-bold',
+  row: 'grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 border-t border-[var(--color-border)] px-1 py-4 md:grid-cols-[16rem_8.5rem_minmax(0,1fr)_auto]',
+  rowDates: 'flex items-center gap-2 text-base font-bold',
+  rowTree: 'h-6 w-6',
   rowDuration: 'text-sm text-[var(--color-ink-subtle)]',
   rowReason: 'col-span-2 min-w-0 md:col-span-1',
   reply:
@@ -78,6 +92,24 @@ export const ABSENCE_WIZARD = {
   duration: 'mt-1 text-[var(--color-ink-subtle)]',
   warning: 'mt-1 text-sm font-semibold text-[var(--color-warning)]',
   placeholder: 'placeholder:italic placeholder:opacity-70',
+  // One panel, a row per answer
+  choices:
+    'divide-y divide-[var(--color-border)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)]',
+  choice:
+    'flex w-full cursor-pointer items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-[var(--color-hover)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--color-focus)]',
+  choiceGlyph: 'h-10 w-10 shrink-0',
+  choiceBody: 'flex min-w-0 flex-1 flex-col gap-1',
+  choiceLabel: 'text-lg font-bold',
+  choiceText: 'text-sm text-[var(--color-ink-subtle)]',
+  choiceMark: 'flex h-6 w-6 shrink-0 items-center justify-center rounded-full',
+  choiceMarkIdle: 'border-2 border-[var(--color-border-strong)]',
+  choiceMarkPicked: 'bg-[var(--color-brand-600)] text-[var(--color-on-brand)]',
+  choiceCheck: 'h-4 w-4',
+  notice:
+    'mx-auto flex max-w-xl items-start gap-3 text-body font-semibold text-balance text-[var(--color-xmas-red)]',
+  noticeGlyph: 'mt-0.5 h-5 w-5 shrink-0',
+  // Keeps its room, nothing jumps
+  noticeHidden: 'invisible',
   actions: 'flex flex-wrap items-center justify-center gap-3 pt-2',
   success: 'flex flex-col items-center gap-4 py-4 text-center',
   successGlyph: 'course-check h-20 w-20 text-[var(--color-success)]',

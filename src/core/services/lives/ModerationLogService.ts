@@ -50,6 +50,8 @@ export const kindOfIntent = (intent: ModViewIntent): ModerationKind | null => {
     case 'unpin':
     case 'poll':
     case 'pollEnd':
+    case 'prediction':
+    case 'predictionEnd':
       return null
   }
 }

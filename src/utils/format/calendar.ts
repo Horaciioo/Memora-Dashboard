@@ -16,6 +16,7 @@ import {
   startOfWeek,
   timeLabel,
 } from '@/utils/format/time/days'
+import { capitalizeFirstLetter } from '@/utils/format/strings'
 import { isInstantText, shiftToZone, wallToInstant } from '@/utils/format/time/zone'
 
 /**
@@ -49,6 +50,45 @@ export type CalendarUnit = 'day' | 'threeDays' | 'week' | 'month' | 'agenda'
 
 const momentOf = (value: Date | string): Date =>
   isInstantText(value) ? shiftToZone(value) : parseDay(value)
+
+// Between a title and the name it ends on, the second one on older rows
+const NAME_SEPARATORS = [' - ', ', ']
+
+/**
+ * Cut the name a title ends on
+ * @param {string} title - Entry title
+ * @param {string} [name] - Name looked for
+ * @return {string | null} - What stands before it, none when unnamed
+ */
+
+export const titleBeforeName = (title: string, name?: string): string | null => {
+  const separator = NAME_SEPARATORS.find((held) => title.endsWith(`${held}${name}`))
+
+  return name && separator ? title.slice(0, -(separator.length + name.length)) : null
+}
+
+/**
+ * Write the name of a title behind a dash
+ * @param {string} title - Entry title
+ * @param {string} [name] - Name it may end on
+ * @return {string} - Dashed title
+ */
+
+export const dashedTitle = (title: string, name?: string): string => {
+  const before = titleBeforeName(title, name)
+
+  return before === null ? title : `${before} - ${name}`
+}
+
+/**
+ * Drop the name a portrait already says
+ * @param {string} title - Entry title
+ * @param {string} [name] - Name behind the portrait
+ * @return {string} - Shorter title
+ */
+
+export const titleBesideFace = (title: string, name?: string): string =>
+  titleBeforeName(title, name) || title
 
 /**
  * Read the ISO day of a moment
@@ -233,6 +273,22 @@ export const shiftAnchor = (anchor: string, unit: CalendarUnit, amount: number):
 }
 
 /**
+ * First and last day of a spanning view
+ * @param {Date} day - Anchor on screen
+ * @param {'week' | 'threeDays' | 'agenda'} unit - Spanning view
+ * @return {{ start: Date, end: Date }} - Bounds
+ */
+
+const rangeBounds = (day: Date, unit: Exclude<CalendarUnit, 'day' | 'month'>) => {
+  const start = unit === 'week' ? startOfWeek(day) : day
+  const length = { agenda: AGENDA_GRID_DAYS, threeDays: THREE_DAYS_GRID, week: WEEK_GRID_DAYS }[
+    unit
+  ]
+
+  return { start, end: addDays(start, length - 1) }
+}
+
+/**
  * Title of the period on screen
  * @param {string} anchor - ISO day on screen
  * @param {CalendarUnit} unit - Period being browsed
@@ -245,12 +301,28 @@ export const periodLabel = (anchor: string, unit: CalendarUnit): string => {
   if (unit === 'month') return monthLabel(day)
   if (unit === 'day') return dayMonthLabel(day, true)
 
-  const start = unit === 'agenda' || unit === 'threeDays' ? day : startOfWeek(day)
-  const length = { agenda: AGENDA_GRID_DAYS, threeDays: THREE_DAYS_GRID, week: WEEK_GRID_DAYS }[
-    unit
-  ]
+  const { start, end } = rangeBounds(day, unit)
 
-  return `${dayMonthLabel(start)} – ${dayMonthLabel(addDays(start, length - 1), true)}`
+  return `${dayMonthLabel(start)} – ${dayMonthLabel(end, true)}`
+}
+
+/**
+ * Title of the period on a narrow header
+ * @param {string} anchor - ISO day on screen
+ * @param {CalendarUnit} unit - Period being browsed
+ * @return {string} - Short capitalised title
+ */
+
+export const shortPeriodLabel = (anchor: string, unit: CalendarUnit): string => {
+  const day = parseDay(anchor)
+
+  if (unit === 'month') return capitalizeFirstLetter(monthLabel(day, 'short'))
+  if (unit === 'day') return dayMonthLabel(day, true)
+
+  // A range drops its year to fit
+  const { start, end } = rangeBounds(day, unit)
+
+  return `${dayMonthLabel(start)} – ${dayMonthLabel(end)}`
 }
 
 /**

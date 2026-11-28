@@ -2,6 +2,7 @@
 
 import { PinnedBar } from '@/composites/modview/PinnedBar'
 import { PollBar } from '@/composites/modview/PollBar'
+import { PredictionBar } from '@/composites/modview/PredictionBar'
 import type { ActRunner, GateCheck } from '@/composites/modview/types'
 import { MODVIEW_MOBILE_COPY as COPY } from '@/declarations/modview/mobile'
 import { cn } from '@/utils/classnames'
@@ -40,7 +41,16 @@ export const MobileInfoTab = ({ state, gate, onAct }: MobileInfoTabProps) => (
     </section>
     <section className={MODVIEW_MOBILE.box}>
       <h2 className={MODVIEW_MOBILE.boxTitle}>{COPY.predictions}</h2>
-      <p className={MODVIEW_MOBILE.boxEmpty}>{COPY.noPrediction}</p>
+      {state.prediction ? (
+        <PredictionBar
+          key={state.prediction.id}
+          prediction={state.prediction}
+          gate={gate}
+          onAct={onAct}
+        />
+      ) : (
+        <p className={MODVIEW_MOBILE.boxEmpty}>{COPY.noPrediction}</p>
+      )}
     </section>
   </div>
 )

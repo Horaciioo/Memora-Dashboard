@@ -75,7 +75,8 @@ export const PUSH_COPY = {
   enabledToast: 'Notifications activées',
   disabledToast: 'Notifications coupées sur cet appareil',
   categoriesTitle: 'Ce que tu reçois',
-  categoriesLead: 'Une famille coupée reste visible dans la cloche de Memora.',
+  categoriesLead:
+    'Une famille coupée reste visible dans la cloche de Memora, sauf les anniversaires.',
   devicesTitle: 'Appareils abonnés',
   devicesLead: 'Une déconnexion retire l’appareil tout seul.',
   thisDevice: 'Cet appareil',

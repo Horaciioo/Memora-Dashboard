@@ -142,6 +142,7 @@ export const ViewerSanctions = ({
       {dialog}
       {pending && (
         <ReasonDialog
+          kind="timeout"
           description={lead}
           placeholder={MODVIEW_USER_COPY.optionalPlaceholder}
           confirmLabel={MODVIEW_USER_COPY.timeout}
@@ -151,7 +152,7 @@ export const ViewerSanctions = ({
         >
           {pending.seconds === null && (
             <Input
-              autoFocus
+              data-autofocus
               placeholder={MODVIEW_USER_COPY.customDuration}
               aria-label={MODVIEW_USER_COPY.customDuration}
               value={custom}

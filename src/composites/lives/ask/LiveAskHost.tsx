@@ -28,7 +28,6 @@ export const LiveAskHost = () => {
   const gone = (key: string) => seen.includes(key) || sentAway.includes(key)
 
   const ask = payload.asks.find((entry) => !gone(`ask:${entry.eventId}`))
-  const news = payload.declared.find((entry) => !gone(entry.key))
 
   // One wording per live
   const askedId = ask?.eventId
@@ -44,62 +43,34 @@ export const LiveAskHost = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [askedId]
   )
-  const declared = useMemo(
-    () =>
-      news
-        ? varied('live.declared', LIVE_VARIANTS.declared, { name: news.name, title: news.title })
-        : '',
-    [news]
-  )
 
-  if (isChatOpen || isIntelligence || (!ask && !news)) return null
+  if (isChatOpen || isIntelligence || !ask) return null
 
   // Talk handed to the Memora Intelligence page, which continues it
   const enter = () => {
-    const focus: DockFocus = ask
-      ? {
-          scenario: 'live',
-          entry: 'ask',
-          data: {
-            question: asked,
-            eventId: ask.eventId,
-            liveId: ask.liveId,
-            title: ask.title,
-            creator: ask.creator,
-            startsAt: ask.startsAt,
-            endsAt: ask.endsAt ?? '',
-          },
-        }
-      : {
-          scenario: 'live',
-          entry: 'roster',
-          data: {
-            eventId: news?.eventId ?? '',
-            liveId: news?.liveId ?? '',
-            title: news?.title ?? '',
-          },
-        }
+    const focus: DockFocus = {
+      scenario: 'live',
+      entry: 'ask',
+      data: {
+        question: asked,
+        eventId: ask.eventId,
+        liveId: ask.liveId,
+        title: ask.title,
+        creator: ask.creator,
+        startsAt: ask.startsAt,
+        endsAt: ask.endsAt ?? '',
+      },
+    }
 
-    markSeen(ask ? `ask:${ask.eventId}` : (news?.key ?? ''))
+    markSeen(`ask:${ask.eventId}`)
     useAssistantDock.getState().carry(focus)
     router.push(ROUTES.intelligence)
     // The answer is read again so the bubble goes away
-    if (ask) window.setTimeout(reload, ASSISTANT_SETTINGS.bubbleReloadMs)
+    window.setTimeout(reload, ASSISTANT_SETTINGS.bubbleReloadMs)
   }
 
-  const dismiss = () => {
-    const key = ask ? `ask:${ask.eventId}` : (news?.key ?? '')
-    // A news is read once, a question can come back on the next visit
-    if (ask) setSentAway((keys) => [...keys, key])
-    else markSeen(key)
-  }
+  // A question put away can come back on the next visit
+  const dismiss = () => setSentAway((keys) => [...keys, `ask:${ask.eventId}`])
 
-  return (
-    <MemoraBubble
-      key={ask?.eventId ?? news?.key}
-      text={ask ? asked : declared}
-      onEnter={enter}
-      onDismiss={dismiss}
-    />
-  )
+  return <MemoraBubble key={ask.eventId} text={asked} onEnter={enter} onDismiss={dismiss} />
 }

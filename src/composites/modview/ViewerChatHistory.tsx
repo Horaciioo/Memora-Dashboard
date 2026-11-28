@@ -4,9 +4,10 @@ import { Fragment } from 'react'
 
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import { ChatText } from '@/composites/modview/ChatText'
+import { ModeratorFace } from '@/composites/modview/ModeratorFace'
 import { useViewerChat } from '@/core/hooks/data/lives/useViewerChat'
 import { MODVIEW_USER_COPY } from '@/declarations/modview/copy'
-import { MODVIEW_USER } from '@/declarations/ui/variants'
+import { MODVIEW_FEED, MODVIEW_USER, MODVIEW_VERDICT } from '@/declarations/ui/variants'
 import { MODERATION_KINDS } from '@/declarations/lives/moderation'
 import type { ChatHistoryMessage, ViewerSanction } from '@/types/lives'
 import type { ChatMessage } from '@/types/modview'
@@ -42,8 +43,6 @@ const sanctionSentence = (row: ViewerSanction) =>
   [
     MODERATION_KINDS[row.kind].label,
     row.durationSeconds ? formatDuration(row.durationSeconds) : null,
-    row.actorName ? MODVIEW_USER_COPY.sanctionBy.replace('{name}', row.actorName) : null,
-    row.reason,
   ]
     .filter(Boolean)
     .join(' ')
@@ -132,7 +131,14 @@ export const ViewerChatHistory = ({
             </time>
             <span className="min-w-0 flex-1">
               {line.sanction ? (
-                <span className={MODVIEW_USER.lineSanction}>{line.text}</span>
+                <span
+                  className={cn(
+                    MODVIEW_USER.lineSanction,
+                    MODVIEW_VERDICT[line.sanction.kind]?.text ?? MODVIEW_USER.lineSanctionPlain
+                  )}
+                >
+                  {line.text}
+                </span>
               ) : line.message ? (
                 <ChatText
                   text={line.text}
@@ -141,6 +147,17 @@ export const ViewerChatHistory = ({
                 />
               ) : (
                 line.text
+              )}
+              {line.sanction?.actorName && (
+                <ModeratorFace
+                  name={line.sanction.actorName}
+                  src={line.sanction.actorAvatar}
+                  platformId={line.sanction.actorPlatformId}
+                  className={MODVIEW_USER.lineFace}
+                />
+              )}
+              {line.sanction?.reason && (
+                <span className={cn(MODVIEW_FEED.quote, 'block')}>{line.sanction.reason}</span>
               )}
               {line.hold && (
                 <span className={MODVIEW_USER.lineTag}>

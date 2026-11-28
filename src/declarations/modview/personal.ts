@@ -89,4 +89,5 @@ export const REPEAT_OFFENSE: SanctionOffenseCard = {
   examples: [],
   tolerated: [],
   keywords: [],
+  warningExample: null,
 }

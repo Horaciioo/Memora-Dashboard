@@ -1,6 +1,6 @@
 'use client'
 
-import { Glyph } from '@/components/elements/display/glyphs/Glyph'
+import { CalendarEntryFace } from '@/composites/calendar/CalendarEntryFace'
 import { CALENDAR_COPY, WEEKDAY_LABELS } from '@/declarations/calendar/copy'
 import { ICONS } from '@/declarations/ui/icons'
 import { CALENDAR_AGENDA, HOME_PLAN } from '@/declarations/ui/variants'
@@ -87,8 +87,8 @@ export const CalendarAgenda = ({
                   selection.includes(entry.id) && CALENDAR_AGENDA.rowSelected
                 )}
               >
-                {entry.emoji ? (
-                  <Glyph value={entry.emoji} size="row" />
+                {entry.face ? (
+                  <CalendarEntryFace face={entry.face} size="xs" />
                 ) : (
                   <SpotIcon className={HOME_PLAN.glyph} aria-hidden="true" />
                 )}

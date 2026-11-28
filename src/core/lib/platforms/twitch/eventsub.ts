@@ -4,7 +4,7 @@ import { twitchChatter } from '@/core/lib/platforms/twitch/helix'
 import { TWITCH_EVENT_COPY } from '@/declarations/platforms/copy'
 import type { ChatBadge, ChatReply, ModAct, ModActKind } from '@/types/modview'
 import { SECOND_MS } from '@/utils/constants/time'
-import { child } from '@/core/lib/platforms/twitch/payload'
+import { automodStatusOf, child } from '@/core/lib/platforms/twitch/payload'
 
 /**
  * What one notification means for Memora
@@ -108,6 +108,7 @@ const actOf = (
   kind,
   target: null,
   moderator: text(event.moderator_user_name) || text(event.moderator_user_login),
+  moderatorId: text(event.moderator_user_id) || null,
   at,
   ...extra,
 })
@@ -416,23 +417,23 @@ export const translateTwitchEvent = (
       ]
     }
     case 'automod.message.update': {
-      const status = text(event.status)
+      const status = automodStatusOf(event)
       const author = userOf(event, 'user')
       const heldId = text(event.message_id)
 
       // Twitch let it lapse, the room keeps it as rejected
-      if (status === 'Expired')
+      if (status === 'expired')
         return [scene({ kind: 'expire', heldId, by: TWITCH_EVENT_COPY.twitch, at: meta.at })]
 
       return [
         scene({ kind: 'release', heldId }),
-        ...(status === 'Approved' || status === 'Denied'
+        ...(status === 'approved' || status === 'denied'
           ? [
               scene({
                 kind: 'act',
                 act: actOf(
                   meta.id,
-                  status === 'Approved' ? 'automodApprove' : 'automodDeny',
+                  status === 'approved' ? 'automodApprove' : 'automodDeny',
                   event,
                   meta.at,
                   {

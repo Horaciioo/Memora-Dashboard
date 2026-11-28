@@ -31,12 +31,10 @@ export const CALENDAR_AGENDA = {
 export const CALENDAR_MOBILE = {
   bar: 'flex flex-col gap-3 pb-3 md:hidden',
   row: 'flex items-center gap-2',
-  title:
-    'flex min-h-11 w-full min-w-0 items-center gap-1.5 text-left text-xl font-bold tracking-tight first-letter:uppercase sm:text-2xl',
-  caret: 'size-5 shrink-0 text-[var(--color-ink-subtle)] transition-transform',
-  caretOpen: 'rotate-180',
+  steps: 'flex shrink-0 items-center',
+  title: 'min-w-0 flex-1 truncate text-lg font-bold tracking-tight sm:text-2xl',
   views:
-    'absolute top-full left-0 z-40 mt-1 flex w-52 flex-col divide-y divide-[var(--color-border)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] shadow-[var(--shadow-lg)]',
+    'absolute top-full right-0 z-40 mt-1 flex w-52 flex-col divide-y divide-[var(--color-border)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] shadow-[var(--shadow-lg)]',
   view: 'flex min-h-11 items-center px-4 text-left text-sm font-medium transition-colors hover:bg-[var(--color-hover)]',
   viewActive: 'text-[var(--color-ink-accent)] font-bold',
   scrim: 'fixed inset-0 z-30',
@@ -66,7 +64,6 @@ export const CALENDAR_MOBILE = {
 export const CALENDAR_SIDEBAR = {
   // Filters button of the screens without a sidebar
   trigger: 'md:hidden',
-  triggerActive: '!border-[var(--color-brand-600)] !text-[var(--color-ink-accent)]',
   sheetBody: 'flex flex-col gap-6',
   // Sidebar version
   panel: 'flex min-h-0 w-full flex-1 flex-col gap-5 overflow-y-auto px-4 pt-5 pb-4',
@@ -92,7 +89,7 @@ export const CALENDAR_SIDEBAR = {
   group: 'flex flex-col gap-px',
   groupTitle:
     'px-3 pb-2 text-caption font-bold tracking-wide text-[var(--color-ink-subtle)] uppercase',
-  row: 'flex w-full items-center gap-3 rounded-[var(--radius-lg)] px-3 py-2 text-left text-body font-medium transition-colors hover:bg-[var(--color-surface)]',
+  row: 'flex w-full select-none items-center gap-3 rounded-[var(--radius-lg)] px-3 py-2 text-left text-body font-medium transition-colors hover:bg-[var(--color-surface)]',
   rowLabel: 'min-w-0 flex-1 truncate',
   mark: 'flex size-6 shrink-0 items-center justify-center',
   markOff: 'opacity-45 grayscale',
@@ -104,11 +101,6 @@ export const CALENDAR_SIDEBAR = {
   rowGlyph: 'size-5 shrink-0 opacity-70',
   // A selected calendar turns its glyph green
   rowGlyphOn: 'text-[color-mix(in_srgb,var(--color-success)_70%,black)] opacity-100',
-  // Bar standing where the global search stands
-  searchBar:
-    'glass-panel flex w-full items-center gap-2.5 rounded-[var(--radius-lg)] border px-3.5 py-3 text-[var(--color-ink-subtle)] focus-within:text-[var(--color-ink)]',
-  searchInput:
-    'min-w-0 flex-1 bg-transparent text-body text-[var(--color-ink)] outline-none placeholder:text-[var(--color-ink-subtle)]',
   search:
     'w-full rounded-[var(--radius-md)] border border-[var(--color-field-border)] bg-[var(--color-field)] px-3 py-2 text-sm text-[var(--color-on-field)] outline-none placeholder:text-[var(--color-on-field-subtle)] focus:border-[var(--color-field-border-strong)]',
 } as const
@@ -119,6 +111,15 @@ export const CALENDAR_SIDEBAR = {
  */
 
 export const CALENDAR_DETAIL = {
+  // Events held by a period, one block per day
+  periodDays: 'flex flex-col gap-4',
+  periodDay: 'flex flex-col gap-1.5',
+  periodDayTitle: 'text-sm font-bold first-letter:uppercase',
+  periodEvent:
+    'chip-solid flex w-full cursor-pointer items-baseline gap-3 rounded-[var(--radius-md)] px-3 py-2 text-left text-sm transition-[filter] hover:brightness-95',
+  periodEventTime: 'w-16 shrink-0 text-xs font-extrabold tabular-nums',
+  periodEventTitle: 'min-w-0 flex-1 font-medium break-words',
+  periodWait: 'flex justify-center py-4',
   slotPicks: 'grid grid-cols-3 gap-2 sm:grid-cols-4',
   slotPick:
     'cursor-pointer rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] px-3 py-1.5 text-sm font-semibold tabular-nums transition-colors hover:bg-[var(--color-hover)]',
@@ -154,14 +155,22 @@ export const CALENDAR_DETAIL = {
  */
 
 export const CALENDAR_STYLES = {
+  // Screen height left under the banner, page margins off
+  fillMonth: 'md:min-h-[calc(100dvh-var(--banner-h)-3.5rem)]',
+  fillTimed: 'md:h-[calc(100dvh-var(--banner-h)-3.5rem)] md:min-h-[30rem]',
   // A phone lays the grid edge to edge, bare
   frame:
-    '-mx-4 overflow-hidden sm:-mx-6 md:mx-0 md:rounded-[var(--radius-lg)] md:border md:border-[var(--color-border)] md:card-surface',
+    '-mx-4 overflow-hidden sm:-mx-6 md:mx-0 md:flex md:min-h-0 md:flex-1 md:flex-col md:rounded-[var(--radius-lg)] md:border md:border-[var(--color-border)] md:card-surface',
+  // Hours scroll inside the card, columns keep under their heads
+  scroller: 'md:min-h-0 md:flex-1 md:overflow-y-auto md:[scrollbar-width:none]',
+  viewPicker: '!w-auto shrink-0',
   toolbar: 'hidden pb-3 md:flex md:flex-row md:flex-wrap md:items-center md:justify-between',
   toolbarMain: 'flex items-center gap-2',
   toolbarTools: 'flex items-center gap-2',
+  step: 'flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-md)] transition-colors hover:bg-[var(--color-hover)]',
+  stepIcon: 'size-4',
   period:
-    'order-3 min-w-0 flex-1 truncate text-center text-lg font-bold tracking-tight first-letter:uppercase md:order-none md:flex-none md:text-left md:text-2xl',
+    'order-3 min-w-0 flex-1 truncate text-center text-lg font-medium tracking-tight first-letter:uppercase md:order-none md:ml-3 md:flex-none md:text-left md:text-2xl',
   weekdays:
     'border-b border-[var(--color-border)] bg-[var(--color-surface)] text-xs font-semibold tracking-wide text-[var(--color-ink-subtle)] uppercase',
   weekdaysMonth: 'grid grid-cols-7',
@@ -174,11 +183,13 @@ export const CALENDAR_STYLES = {
     'grid-cols-[2.75rem_repeat(7,minmax(0,1fr))] md:grid-cols-[4rem_repeat(7,minmax(0,1fr))]',
   weekday: 'px-0.5 py-2 text-center md:px-2',
   weekdayHead: 'flex flex-col items-center gap-1',
-  month: 'flex flex-col',
+  // Weeks share the height equally
+  month: 'flex flex-col md:grid md:flex-1 md:auto-rows-[1fr]',
   // One week of the month, titles lie over its seven days
-  monthWeek: 'relative grid grid-cols-7',
-  day: 'group relative flex min-h-16 flex-col gap-1 overflow-hidden md:touch-none border-r border-b border-[var(--color-border)] p-0.5 last:border-r-0 sm:min-h-24 sm:p-1.5 md:min-h-28',
+  monthWeek: 'relative grid grid-cols-7 md:last:[&>div]:border-b-0',
+  day: 'group relative flex min-h-16 flex-col gap-1 overflow-hidden md:touch-none border-r border-b border-[var(--color-border)] p-0.5 last:border-r-0 sm:min-h-24 sm:p-1.5 md:min-h-20',
   dayOutside: 'bg-[var(--color-surface)]/50',
+  dayInPeriod: 'cursor-pointer',
   dayDrafted: 'ring-2 ring-[var(--color-pick)] ring-inset',
   dayNumber:
     'relative z-[2] mx-auto flex h-6 w-6 items-center justify-center text-xs font-semibold tabular-nums',
@@ -204,7 +215,7 @@ export const CALENDAR_STYLES = {
   periodLayer: 'pointer-events-none absolute grid',
   periodSlot: 'relative m-px flex min-w-0 items-start justify-center',
   periodFrame:
-    'pointer-events-none absolute inset-0 rounded-[1.25rem] border-2 shadow-[var(--shadow-lg),0_1.25rem_2.5rem_-0.5rem_rgb(0_0_0/0.18)]',
+    'pointer-events-none absolute inset-0 rounded-[var(--radius-md)] border-2 shadow-[var(--shadow-lg),0_1.25rem_2.5rem_-0.5rem_rgb(0_0_0/0.18)]',
   // Title straddling the top edge, wide letters, heavy weight
   periodLegend:
     'pointer-events-auto absolute top-0 left-1/2 z-[3] max-w-[90%] -translate-x-1/2 -translate-y-1/2 cursor-pointer truncate rounded-full bg-[var(--color-surface-raised)] px-5 py-1 text-xs font-black tracking-[0.4em] whitespace-nowrap uppercase shadow-[var(--shadow-md)]',
@@ -229,6 +240,9 @@ export const CALENDAR_STYLES = {
   lineTitle:
     'w-full min-w-0 truncate font-medium sm:flex-1 sm:overflow-visible sm:text-clip sm:break-words sm:whitespace-normal',
   entryTime: 'shrink-0 text-micro leading-none font-extrabold tabular-nums text-[var(--color-ink)]',
+  // Time and portrait side by side
+  entryHead: 'flex shrink-0 items-center gap-1',
+  face: '!size-4 shrink-0 !text-[0.5rem]',
   // Time sits above the title
   entryStacked: 'flex-col gap-0.5',
   // A long title wraps onto the next line rather than losing its end
@@ -247,9 +261,23 @@ export const CALENDAR_STYLES = {
   overflow:
     'relative z-[2] rounded-[var(--radius-sm)] px-1.5 text-left text-xs text-[var(--color-ink-subtle)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-ink)]',
   week: 'grid',
+  // Events of several days, one bar across their columns
+  barLayer: 'pointer-events-none absolute z-[3] hidden auto-rows-[1.625rem] md:grid',
+  // Under the day number, lower when the week holds a period title
+  barLayerMonth: 'inset-x-0 top-[2.125rem]',
+  barLayerRoom: 'inset-x-0 top-[3.25rem]',
+  barLayerAllDay: 'top-1 right-0 left-16',
+  barSeat: 'pointer-events-auto min-w-0',
+  barSeatOpens: 'pl-1.5',
+  barSeatCloses: 'pr-1.5',
+  barSpacer: 'hidden shrink-0 md:block',
+  stretch: '!h-6 !flex-row !items-center !gap-1.5 overflow-hidden',
+  stretchRunsIn: '!rounded-l-none',
+  stretchRunsOut: '!rounded-r-none',
+  stretchTitle: 'min-w-0 flex-1 truncate font-medium',
   hour: 'border-r border-b border-[var(--color-border)] px-2 py-1 text-right text-xs text-[var(--color-ink-subtle)] tabular-nums',
   slot: 'relative flex min-h-12 flex-col md:touch-none gap-1 border-r border-b border-[var(--color-border)] p-1 last:border-r-0',
-  allDay: 'grid border-b border-[var(--color-border)] bg-[var(--color-surface)]/60',
+  allDay: 'relative grid border-b border-[var(--color-border)] bg-[var(--color-surface)]/60',
   allDayLabel:
     'border-r border-[var(--color-border)] px-0.5 py-1 text-center text-micro text-[var(--color-ink-subtle)] md:px-2 md:text-right md:text-xs',
   allDayCell:

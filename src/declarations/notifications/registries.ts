@@ -186,6 +186,15 @@ const NOTIFICATION_KIND_MAP: Record<NotificationKindName, NotificationKindOption
     trail: '',
     addressed: true,
   },
+  BirthdayToday: {
+    label: 'Anniversaire',
+    tone: 'brand',
+    icon: 'birthday',
+    lead: 'C’est l’anniversaire de {subject}, pense à le lui',
+    verb: 'souhaiter',
+    trail: '!',
+    addressed: true,
+  },
   ServiceStarting: {
     label: 'Service',
     tone: 'brand',

@@ -44,9 +44,11 @@ export const useFocusTrap = (
     const container = containerRef.current
     // A finger never gets the keyboard unasked, so a field is not the first thing focused
     const candidates = [...(container?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])]
+    // A marked field wins on a pointer device
+    const marked = candidates.find((element) => element.hasAttribute('data-autofocus'))
     const first = isTouchDevice()
       ? candidates.find((element) => !isTextEntry(element))
-      : candidates[0]
+      : (marked ?? candidates[0])
     first?.focus()
 
     const onKeyDown = (event: KeyboardEvent) => {

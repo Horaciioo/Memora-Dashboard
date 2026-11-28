@@ -90,6 +90,7 @@ export const CHAPTER_OF_TARGET: Record<NotificationTargetName, RecapChapterName>
   identity: 'around',
   playGame: 'around',
   playGroup: 'around',
+  birthday: 'around',
 }
 
 /**
@@ -116,16 +117,16 @@ export const RECAP_CHAPTER_PAGES: Record<RecapChapterName, string> = {
  */
 
 export const RECAP_CHAPTER_GO: Record<RecapChapterName, string> = {
-  tasks: 'En ce qui concerne tes tâches, tu as :',
-  projects: 'En ce qui concerne tes projets, tu as :',
-  meetings: 'En ce qui concerne tes réunions, tu as :',
-  events: 'En ce qui concerne tes événements, tu as :',
-  absences: 'En ce qui concerne les absences, tu as :',
-  pages: 'En ce qui concerne tes pages, tu as :',
-  academy: 'En ce qui concerne la formation, tu as :',
-  recruitment: 'En ce qui concerne le recrutement, tu as :',
-  unban: 'En ce qui concerne les débans, tu as :',
-  around: 'Autour de toi, tu as :',
+  tasks: 'Côté tâches, voilà où on en est :',
+  projects: 'Pour tes projets, il y a du nouveau :',
+  meetings: 'Côté réunions :',
+  events: 'Du côté de tes événements :',
+  absences: 'Pour les absences :',
+  pages: 'Ça a bougé sur tes pages :',
+  academy: 'Côté formation :',
+  recruitment: 'Du nouveau au recrutement :',
+  unban: 'Pour les débans :',
+  around: 'Et autour de toi :',
 }
 
 /**
@@ -134,14 +135,14 @@ export const RECAP_CHAPTER_GO: Record<RecapChapterName, string> = {
  */
 
 export const RECAP_CHAPTER_PREPARING: Record<RecapChapterName, string> = {
-  tasks: 'Je te prépare tes tâches',
-  projects: 'Je te prépare tes projets',
-  meetings: 'Je te prépare tes réunions',
-  events: 'Je te prépare tes événements',
-  absences: 'Je te prépare les absences',
-  pages: 'Je te prépare tes pages',
-  academy: 'Je te prépare la formation',
-  recruitment: 'Je te prépare le recrutement',
-  unban: 'Je te prépare les débans',
-  around: 'Je te prépare ce qui se passe autour de toi',
+  tasks: 'Je regarde tes tâches',
+  projects: 'Je jette un œil à tes projets',
+  meetings: 'Je regarde tes réunions',
+  events: 'Je regarde tes événements',
+  absences: 'Je regarde les absences',
+  pages: 'Je feuillette tes pages',
+  academy: 'Je regarde la formation',
+  recruitment: 'Je regarde le recrutement',
+  unban: 'Je regarde les débans',
+  around: 'Je regarde ce qui se passe autour de toi',
 }

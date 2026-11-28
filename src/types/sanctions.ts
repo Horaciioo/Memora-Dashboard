@@ -54,6 +54,7 @@ export interface SanctionRungView {
  * @property {string[]} examples - Messages it covers
  * @property {string[]} tolerated - Close messages left alone
  * @property {string[]} keywords - Words the suggestion looks for
+ * @property {string | null} warningExample - Reason a moderator can paste
  */
 
 export interface SanctionOffenseCard {
@@ -66,6 +67,7 @@ export interface SanctionOffenseCard {
   examples: string[]
   tolerated: string[]
   keywords: string[]
+  warningExample: string | null
 }
 
 /**

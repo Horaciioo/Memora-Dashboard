@@ -13,6 +13,8 @@ export interface ModalHeaderProps {
   title: ReactNode
   // Glyph beside the title
   icon?: IconName
+  // Drawn above the title in place of a glyph
+  lead?: ReactNode
   onClose: () => void
 }
 
@@ -22,7 +24,7 @@ export interface ModalHeaderProps {
  * @return {JSX.Element}
  */
 
-export const ModalHeader = ({ titleId, title, icon, onClose }: ModalHeaderProps) => {
+export const ModalHeader = ({ titleId, title, icon, lead, onClose }: ModalHeaderProps) => {
   const Glyph = icon ? ICONS[icon] : null
 
   return (
@@ -34,6 +36,7 @@ export const ModalHeader = ({ titleId, title, icon, onClose }: ModalHeaderProps)
         aria-label={ACTION_COPY.close}
         className={MODAL_HEADER.close}
       />
+      {lead}
       {Glyph && (
         <span className={MODAL_HEADER.glyph} aria-hidden="true">
           <Glyph className={MODAL_HEADER.glyphIcon} />

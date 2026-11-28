@@ -9,6 +9,8 @@ import {
 } from '@/core/lib/assistant/scenarios/recap/events'
 import { menu, settle, settleAnswer, todosOf } from '@/core/lib/assistant/scenarios/recap/settle'
 import { chaptersOf } from '@/core/lib/recap/compose'
+import { greetingFor } from '@/core/lib/recap/greeting'
+import { varied } from '@/core/lib/assistant/variants'
 import type { RecapChapter } from '@/core/lib/recap/compose'
 import { useRecapAgenda } from '@/core/store/recapAgenda'
 import { useRecapStore } from '@/core/store/recap'
@@ -20,19 +22,22 @@ import {
 } from '@/declarations/recap/chapters'
 import type { RecapChapterName } from '@/declarations/recap/chapters'
 import { RECAP_TALK_COPY as COPY } from '@/declarations/assistant/scenarios/recapTalk'
+import { RECAP_VARIANTS } from '@/declarations/assistant/variants/recap'
 import type { Recap } from '@/types/recap'
 import type { Scenario, ScenarioLine, ScenarioMove, ScenarioStep } from '@/types/scenario'
 import { DAY_MS } from '@/utils/constants/time'
 import { fillTemplate } from '@/utils/format/strings'
 
-// Recap kept by the store, or the last days when none was loaded
+// Window kept by the store read again, or the last days when none was seen
 const loadRecap = async (): Promise<Recap> => {
   const store = useRecapStore.getState()
-  if (store.recap) return store.recap
+  if (store.recap?.isDemo) return store.recap
 
-  const from = new Date(Date.now() - RECAP_SETTINGS.manualWindowDays * DAY_MS).toISOString()
+  const from =
+    store.lastSince ?? new Date(Date.now() - RECAP_SETTINGS.manualWindowDays * DAY_MS).toISOString()
   const recap = await apiGet<Recap>(API_ROUTES.recap({ from }))
-  store.show(recap, true)
+  if (store.recap) store.refresh(recap)
+  else store.show(recap, true)
 
   return recap
 }
@@ -56,10 +61,13 @@ const chaptersToTell = async (): Promise<RecapChapter[]> => {
 const open: ScenarioStep = async ({ name }) => {
   const chapters = await chaptersToTell()
   useRecapAgenda.getState().set(chapters.map(({ chapter }) => chapter))
-  if (chapters.length === 0) return { say: [COPY.nothing] }
+  const hello = greetingFor(name)
+  if (chapters.length === 0) {
+    return { say: [hello, varied('recap.nothing', RECAP_VARIANTS.nothing)] }
+  }
 
   return {
-    say: [fillTemplate(COPY.hello, { name }), COPY.intro],
+    say: [hello, varied('recap.intro', RECAP_VARIANTS.intro)],
     ask: {
       kind: 'choices',
       choices: chapters.map(({ chapter }) => ({
@@ -81,7 +89,7 @@ const pick: ScenarioStep = async (context, answer) => ({
 // One subject told alone, Memora stays on it until the member closes it
 const alone: ScenarioStep = async ({ data }) => {
   const chosen = (await chaptersToTell()).find(({ chapter }) => chapter === data.chapter)
-  if (!chosen) return { say: [COPY.nothing] }
+  if (!chosen) return { say: [varied('recap.nothing', RECAP_VARIANTS.nothing)] }
 
   useRecapAgenda.getState().focus(chosen.chapter)
   const events = chosen.chapter === 'events' ? answeredEvents(chosen) : []

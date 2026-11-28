@@ -49,7 +49,9 @@ export const AvatarProvider = ({ liveId, children }: { liveId: string; children:
 
 export const useAvatar = (id: string): string | null => {
   const book = useContext(AvatarContext)
-  useEffect(() => book?.ask(id), [book, id])
+  useEffect(() => {
+    if (id) book?.ask(id)
+  }, [book, id])
 
   return useSyncExternalStore(
     (listener) => book?.subscribe(listener) ?? (() => undefined),

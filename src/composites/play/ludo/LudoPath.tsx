@@ -16,8 +16,6 @@ export interface LudoPathProps {
   turns: number
   // Face of the player on the ghost
   avatarUrl?: string | null
-  // The landing can be chosen
-  onPick?: () => void
 }
 
 /**
@@ -26,17 +24,8 @@ export interface LudoPathProps {
  * @return {JSX.Element}
  */
 
-export const LudoPath = ({
-  map,
-  corner,
-  pawn,
-  from,
-  to,
-  turns,
-  avatarUrl,
-  onPick,
-}: LudoPathProps) => {
-  const steps = walkSteps(map, corner, from, to)
+export const LudoPath = ({ map, corner, pawn, from, to, turns, avatarUrl }: LudoPathProps) => {
+  const steps = walkSteps(from, to)
   const colour = LUDO_CORNERS[corner]
 
   return (
@@ -53,13 +42,7 @@ export const LudoPath = ({
 
         return isLast ? (
           <span key={step} className={LUDO_PIECES.ghost} style={place}>
-            {onPick ? (
-              <button type="button" className={LUDO_PIECES.ghostButton} onClick={onPick}>
-                <LudoPawn colour={colour} avatarUrl={avatarUrl} />
-              </button>
-            ) : (
-              <LudoPawn colour={colour} avatarUrl={avatarUrl} />
-            )}
+            <LudoPawn colour={colour} avatarUrl={avatarUrl} />
           </span>
         ) : (
           <span key={step} className={LUDO_PIECES.trail} style={place} />

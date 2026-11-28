@@ -3,8 +3,8 @@
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { CourseRail } from '@/composites/academy/course/player/CourseRail'
-import { CalendarRailPanel, CalendarSearchBar } from '@/composites/calendar/CalendarSidebar'
-import { CalendarRailSwitch } from '@/composites/calendar/CalendarRailSwitch'
+import { CalendarRailPanel } from '@/composites/calendar/CalendarSidebar'
+import { RailSwitch } from '@/components/elements/actions/RailSwitch'
 import { SearchLauncher } from '@/composites/search/SearchLauncher'
 import { UpdateButton } from '@/composites/shell/UpdateButton'
 import { CreatorAccountMenu } from '@/composites/shell/creator/CreatorAccountMenu'
@@ -25,6 +25,7 @@ import { useCalendarRailView } from '@/core/hooks/interaction/calendar/useCalend
 import { useRailEntries } from '@/core/hooks/interaction/layout/useRailEntries'
 import { useCourseRail } from '@/core/hooks/interaction/scenes/useCourseRail'
 import { useRailCompact } from '@/core/hooks/interaction/layout/rail/useRailCompact'
+import { CALENDAR_RAIL_VIEWS } from '@/declarations/calendar/switches'
 import { SHELL_DIMENSIONS } from '@/declarations/ui/responsive'
 import { ROUTES } from '@/declarations/navigation'
 import { beaconProps } from '@/declarations/ui/beacons'
@@ -79,7 +80,7 @@ export const LeftSidebar = ({ viewContext }: LeftSidebarProps) => {
   const isCompact = isRailCompact && !courseRail
   const hasPicker = viewContext.creators.length > 1 && !isCompact
 
-  // The calendar menu wears the page's own search, a folded rail keeps the classic glyphs
+  // The calendar menu hides the notices, a folded rail keeps the classic glyphs
   const isCalendarMenu =
     Boolean(calendarRail) && calendarView === 'calendar' && !isPointing && !isCompact
 
@@ -150,7 +151,12 @@ export const LeftSidebar = ({ viewContext }: LeftSidebarProps) => {
       <RailToolbar isCompact={isCompact} onToggle={toggleRailCompact} />
 
       {calendarRail && !courseRail && !isPointing && !isCompact && (
-        <CalendarRailSwitch value={calendarView} onChange={chooseCalendarView} />
+        <RailSwitch
+          options={CALENDAR_RAIL_VIEWS}
+          value={calendarView}
+          onChange={chooseCalendarView}
+          label={NAV_COPY.railViewSwitch}
+        />
       )}
 
       {hasCreators && !isCompact && (
@@ -162,11 +168,6 @@ export const LeftSidebar = ({ viewContext }: LeftSidebarProps) => {
         </div>
       )}
 
-      {isCalendarMenu && calendarRail && (
-        <div className={LEFT_SIDEBAR.searchRow}>
-          <CalendarSearchBar value={calendarRail.search} onChange={calendarRail.onSearch} />
-        </div>
-      )}
       {/* No visible bar, kept mounted so the palette shortcut still answers */}
       <div className="hidden">
         <SearchLauncher />

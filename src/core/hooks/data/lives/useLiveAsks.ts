@@ -7,7 +7,7 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import type { LiveAsksPayload } from '@/types/liveAsks'
 
-// Declarations the member already saw, kept in their browser only
+// Questions the member already opened, kept in their browser only
 const SEEN_KEY = 'memora.live-asks.seen'
 
 const readSeen = (): string[] => {
@@ -27,12 +27,12 @@ const writeSeen = (keys: string[]) => {
 }
 
 /**
- * Lives that ask the member and news for the ones who run them, looked up while the tab is open
+ * Lives that ask the member, looked up while the tab is open
  * @return {{ payload: LiveAsksPayload, seen: string[], markSeen: (key: string) => void, reload: () => void }} - Lookup and gestures
  */
 
 export const useLiveAsks = () => {
-  const [payload, setPayload] = useState<LiveAsksPayload>({ asks: [], declared: [] })
+  const [payload, setPayload] = useState<LiveAsksPayload>({ asks: [] })
   const [seen, setSeen] = useState<string[]>(() =>
     typeof window === 'undefined' ? [] : readSeen()
   )

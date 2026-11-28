@@ -12,6 +12,7 @@ import { ChatThread } from '@/composites/modview/ChatThread'
 import { ModWindow } from '@/composites/modview/ModWindow'
 import { PinnedBar } from '@/composites/modview/PinnedBar'
 import { PollBar } from '@/composites/modview/PollBar'
+import { PredictionBar } from '@/composites/modview/PredictionBar'
 import { PreferenceChoices } from '@/composites/modview/PreferenceChoices'
 import type { ActRunner, GateCheck } from '@/composites/modview/types'
 import { useLiveEmotes } from '@/core/hooks/data/lives/useLiveEmotes'
@@ -43,7 +44,9 @@ export interface ChatWindowProps {
   // Line being typed
   draft: string
   onDraft: (text: string) => void
-  onSend: (text: string, replyToId?: string) => void
+  onSend: (text: string, replyToId?: string, keepsDraft?: boolean) => void
+  // Signed-in member, null off a live
+  selfName?: string | null
   // Why the last line was not sent
   hint: string | null
   // Terms drawers offered in the modes
@@ -64,7 +67,8 @@ export interface ChatWindowProps {
  * @param {(chatter: Chatter) => void} onWatch - Put a viewer under watch
  * @param {string} draft - Line being typed
  * @param {(text: string) => void} onDraft - Typing handler
- * @param {(text: string, replyToId?: string) => void} onSend - Sending handler, commands included
+ * @param {Function} onSend - Sending handler
+ * @param {string | null} [selfName] - Signed-in member
  * @param {string | null} hint - Why the last line was not sent
  * @param {boolean} [hasTerms] - Terms drawers offered
  * @param {string | null} [liveId] - Real live whose emotes the box offers
@@ -86,6 +90,7 @@ export const ChatWindow = ({
   hasTerms,
   liveId = null,
   onSettings,
+  selfName = null,
 }: ChatWindowProps) => {
   const [menu, setMenu] = useState<'modes' | 'options' | null>(null)
   const [replyTo, setReplyTo] = useState<ChatMessage | null>(null)
@@ -238,6 +243,14 @@ export const ChatWindow = ({
       {!isMobile && state.poll && (
         <PollBar key={state.poll.id} poll={state.poll} gate={gate} onAct={onAct} />
       )}
+      {!isMobile && state.prediction && (
+        <PredictionBar
+          key={state.prediction.id}
+          prediction={state.prediction}
+          gate={gate}
+          onAct={onAct}
+        />
+      )}
       {!isMobile && state.pinned && (
         <PinnedBar key={state.pinned.messageId} pin={state.pinned} gate={gate} onAct={onAct} />
       )}
@@ -271,12 +284,14 @@ export const ChatWindow = ({
         </ul>
       </div>
 
-      {(pause === 'scroll' || pause === 'manual') && (
-        <button type="button" className={MODVIEW_CHAT.resume} onClick={resume}>
-          {pause === 'manual' ? MODVIEW_COPY.frozen : MODVIEW_COPY.resume}
-        </button>
-      )}
-      {pause === 'hover' && <p className={MODVIEW_CHAT.paused}>{MODVIEW_COPY.paused}</p>}
+      <div className={MODVIEW_CHAT.pauseAnchor}>
+        {(pause === 'scroll' || pause === 'manual') && (
+          <button type="button" className={MODVIEW_CHAT.resume} onClick={resume}>
+            {pause === 'manual' ? MODVIEW_COPY.frozen : MODVIEW_COPY.resume}
+          </button>
+        )}
+        {pause === 'hover' && <p className={MODVIEW_CHAT.paused}>{MODVIEW_COPY.paused}</p>}
+      </div>
 
       {threadId && (
         <ChatThread
@@ -300,6 +315,13 @@ export const ChatWindow = ({
         replyTo={replyTo}
         onCancelReply={() => setReplyTo(null)}
         emotes={emotes}
+        modes={state.modes}
+        channel={state.channel.name}
+        selfName={selfName}
+        onQuickSend={(text, replyToId) => {
+          onSend(text, replyToId, true)
+          setReplyTo(null)
+        }}
       />
     </ModWindow>
   )

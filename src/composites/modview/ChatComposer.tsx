@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 
+import { ChatButtonBar } from '@/composites/modview/chatButtons/ChatButtonBar'
 import { EmotePicker } from '@/composites/modview/EmotePicker'
 import type { GateCheck } from '@/composites/modview/types'
 import {
@@ -15,7 +16,7 @@ import { COMMAND_CATEGORY } from '@/declarations/modview/commands'
 import { MODVIEW_COPY } from '@/declarations/modview/copy'
 import { ICONS } from '@/declarations/ui/icons'
 import { MODVIEW_CHAT } from '@/declarations/ui/variants'
-import type { ChatMessage, Chatter, LiveEmotes } from '@/types/modview'
+import type { ChatMessage, ChatModes, Chatter, LiveEmotes } from '@/types/modview'
 import { cn } from '@/utils/classnames'
 
 // One row of the menu above the box
@@ -42,6 +43,12 @@ export interface ChatComposerProps {
   onCancelReply: () => void
   // Twitch emotes, null while loading or off a real live
   emotes: LiveEmotes | null
+  modes: ChatModes
+  channel: string
+  // Signed-in member, null off a live
+  selfName: string | null
+  // A button line, draft kept
+  onQuickSend: (text: string, replyToId?: string) => void
 }
 
 /**
@@ -60,6 +67,10 @@ export const ChatComposer = ({
   replyTo,
   onCancelReply,
   emotes,
+  modes,
+  channel,
+  selfName,
+  onQuickSend,
 }: ChatComposerProps) => {
   const inputRef = useRef<HTMLInputElement>(null)
   const [cursor, setCursor] = useState(0)
@@ -225,6 +236,13 @@ export const ChatComposer = ({
           </button>
         </div>
       )}
+
+      <ChatButtonBar
+        modes={modes}
+        values={{ channel, me: selfName, target: replyTo?.author.name ?? null }}
+        gate={gate}
+        onSend={(line) => onQuickSend(line, line.startsWith('/') ? undefined : replyTo?.id)}
+      />
 
       <div className={MODVIEW_CHAT.composerRow}>
         <input

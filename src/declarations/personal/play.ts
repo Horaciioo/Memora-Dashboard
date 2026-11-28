@@ -8,7 +8,6 @@ import type { PlayGameName } from '@/utils/constants/play'
 
 export const HOME_PLAY_COPY = {
   title: 'Du nouveau sur Memora Play',
-  open: 'Ouvrir Play',
   liveTitle: 'En ce moment',
   liveMore: 'Voir toutes les parties',
   recentTitle: 'Tes dernières parties',

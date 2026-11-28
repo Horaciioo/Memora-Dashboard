@@ -1,6 +1,6 @@
 'use client'
 
-import { MODVIEW_POLL_COPY } from '@/declarations/modview/copy'
+import { MODVIEW_VOTE_COPY } from '@/declarations/modview/copy'
 import { ICONS } from '@/declarations/ui/icons'
 import { MODVIEW_POLL } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
@@ -19,7 +19,7 @@ export interface FoldToggleProps {
 
 export const FoldToggle = ({ isFolded, onToggle }: FoldToggleProps) => {
   const FoldIcon = ICONS.modFold
-  const label = isFolded ? MODVIEW_POLL_COPY.unfold : MODVIEW_POLL_COPY.fold
+  const label = isFolded ? MODVIEW_VOTE_COPY.unfold : MODVIEW_VOTE_COPY.fold
 
   return (
     <button

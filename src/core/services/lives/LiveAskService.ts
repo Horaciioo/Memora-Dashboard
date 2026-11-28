@@ -6,12 +6,9 @@ import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import { activeAbsenceFilter } from '@/core/services/absences/AbsenceService/shape'
 import { readRosterFor } from '@/core/services/calendar/attendance/roster'
-import type { LiveAsk, LiveDeclared, LiveGroups } from '@/types/liveAsks'
+import type { LiveAsk, LiveGroups } from '@/types/liveAsks'
 import { OPEN_LIVE_STATUSES } from '@/utils/constants/lives'
 import { AttendanceStatuses } from '@/utils/constants/workflow'
-
-// How far back a declaration still counts as news
-const NEWS_HOURS = 12
 
 // Live behind a roll-call, with its creator, when it is still to come or running
 const openLive: Prisma.LiveWhereInput = { status: { in: [...OPEN_LIVE_STATUSES] } }
@@ -55,48 +52,6 @@ export const myLiveAsks = async (accountId: string): Promise<LiveAsk[]> => {
     startsAt: row.event.startsAt.toISOString(),
     endsAt: row.event.endsAt?.toISOString() ?? null,
   }))
-}
-
-/**
- * Members who just said they come to a live, for the ones who run it
- * @param {string} viewerId - Responsable or Référent reading
- * @return {Promise<LiveDeclared[]>} - Latest first
- */
-
-export const declaredPresences = async (viewerId: string): Promise<LiveDeclared[]> => {
-  const since = new Date(Date.now() - NEWS_HOURS * 3_600_000)
-  const rows = await prisma.eventAttendance.findMany({
-    where: {
-      status: AttendanceStatuses.Present,
-      accountId: { not: viewerId },
-      respondedAt: { gte: since },
-      event: { rollCall: true, live: { is: openLive } },
-    },
-    include: {
-      account: { select: { displayName: true } },
-      event: {
-        select: { id: true, title: true, live: { select: { id: true } } },
-      },
-    },
-    orderBy: { respondedAt: 'desc' },
-    take: 20,
-  })
-
-  return rows.flatMap((row) =>
-    row.event.live && row.respondedAt
-      ? [
-          {
-            key: `${row.eventId}:${row.accountId}:${row.respondedAt.getTime()}`,
-            eventId: row.event.id,
-            liveId: row.event.live.id,
-            title: row.event.title,
-            name: row.account.displayName,
-            from: row.availableFrom?.toISOString() ?? null,
-            to: row.availableTo?.toISOString() ?? null,
-          },
-        ]
-      : []
-  )
 }
 
 /**

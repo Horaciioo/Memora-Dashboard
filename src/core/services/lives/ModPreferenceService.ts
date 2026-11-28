@@ -3,7 +3,7 @@ import 'server-only'
 import type { Prisma } from '@prisma/client'
 
 import { prisma } from '@/core/lib/db'
-import { sanitizePreferences } from '@/core/lib/modview/preferences'
+import { sanitizePreferences, splitByHome } from '@/core/lib/modview/preferences'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { channelOf } from '@/core/services/lives/ViewerCommentService'
 import type { ModPreferences, StoredPreferences } from '@/types/modview'
@@ -42,6 +42,25 @@ export const readPreferences = async (
   }
 }
 
+// Merge into one row
+const mergeRow = async (
+  accountId: string,
+  key: string,
+  patch: Partial<ModPreferences>
+): Promise<Partial<ModPreferences>> => {
+  const where = { accountId_scope: { accountId, scope: key } }
+  const current = await prisma.modViewPreference.findUnique({ where })
+  const values = { ...sanitizePreferences(current?.values), ...patch }
+  const json = values as unknown as Prisma.InputJsonObject
+  await prisma.modViewPreference.upsert({
+    where,
+    create: { accountId, scope: key, values: json },
+    update: { values: json },
+  })
+
+  return values
+}
+
 /**
  * Save changed preferences
  * @param {string} accountId - Moderator
@@ -58,17 +77,11 @@ export const writePreferences = async (
   patch: unknown
 ): Promise<Partial<ModPreferences>> => {
   const key = await scopeOf(liveId, scope)
-  const where = { accountId_scope: { accountId, scope: key } }
+  const { account, current } = splitByHome(sanitizePreferences(patch), key !== ACCOUNT_SCOPE)
+  const hasAccount = Object.keys(account).length > 0
+  // Account row holds the shared values
+  const shared = hasAccount ? await mergeRow(accountId, ACCOUNT_SCOPE, account) : {}
+  if (hasAccount && Object.keys(current).length === 0) return shared
 
-  // Merge into the row
-  const current = await prisma.modViewPreference.findUnique({ where })
-  const values = { ...sanitizePreferences(current?.values), ...sanitizePreferences(patch) }
-  const json = values as unknown as Prisma.InputJsonObject
-  await prisma.modViewPreference.upsert({
-    where,
-    create: { accountId, scope: key, values: json },
-    update: { values: json },
-  })
-
-  return values
+  return { ...shared, ...(await mergeRow(accountId, key, current)) }
 }

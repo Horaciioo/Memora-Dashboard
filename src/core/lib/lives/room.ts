@@ -23,7 +23,7 @@ const ROOM_TTL_SECONDS = LIVE_SETTINGS.memoryHours * HOUR_SECONDS
 
 export type RoomMemory = Pick<
   ModViewState,
-  'messages' | 'acts' | 'held' | 'pinned' | 'poll' | 'viewers'
+  'messages' | 'acts' | 'held' | 'pinned' | 'poll' | 'prediction' | 'viewers'
 > & {
   seq: number
 }
@@ -77,6 +77,7 @@ const memoryOf = (room: LiveRoom): RoomMemory => ({
   held: room.view.held,
   pinned: room.view.pinned,
   poll: room.view.poll,
+  prediction: room.view.prediction,
   viewers: room.view.viewers,
   seq: room.seq,
 })
@@ -173,13 +174,17 @@ const markFirst = (room: LiveRoom, event: SceneEvent): SceneEvent => {
 }
 
 /**
- * Reject a held message nobody handled in time
+ * Reject a held message Twitch never settled
  * @param {string} liveId - Live
  * @param {string} heldId - Held message
  * @return {void}
  */
 
 const scheduleExpiry = (liveId: string, heldId: string): void => {
+  // Twitch's own expiry lands first
+  const wait =
+    LIVE_SETTINGS.heldExpireMinutes * MINUTE_MS + LIVE_SETTINGS.heldExpireGraceSeconds * SECOND_MS
+
   setTimeout(() => {
     // Handled by then, or the live is over
     const held: HeldMessage[] = rooms.get(liveId)?.view.held ?? []
@@ -190,7 +195,7 @@ const scheduleExpiry = (liveId: string, heldId: string): void => {
       by: APP_NAME,
       at: new Date().toISOString(),
     })
-  }, LIVE_SETTINGS.heldExpireMinutes * MINUTE_MS)
+  }, wait)
 }
 
 /**

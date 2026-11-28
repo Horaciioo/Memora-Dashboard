@@ -1,11 +1,12 @@
 import 'server-only'
 import { decryptField } from '@/core/lib/crypto'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
+import { ABSENCE_KIND_CHOICES, ABSENCE_THEME_CHOICES } from '@/declarations/absences/choices'
 import { ABSENCE_FIELD_COPY, ABSENCE_FIELD_INFO } from '@/declarations/absences/copy'
 import { DEFAULT_ZONE } from '@/declarations/ui/dates'
 import type { FieldDefinition } from '@/types/forms'
 import type { MemberAbsence } from '@/types/members'
-import { AbsenceStatuses } from '@/utils/constants/workflow'
+import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/workflow'
 import { instantToWall } from '@/utils/format/time/zone'
 import type { Prisma } from '@prisma/client'
 
@@ -27,19 +28,31 @@ export const absenceDay = (moment: Date = new Date()): Date =>
   new Date(`${instantToWall(moment, DEFAULT_ZONE).slice(0, 10)}T00:00:00.000Z`)
 
 /**
- * Approved absences over a window
+ * Approved absences over a window, partial ones included
  * @param {Date} [from] - Window start
  * @param {Date} [to] - Window end
  * @return {Prisma.AbsenceWhereInput} - Absence clause
  */
 
-export const activeAbsenceFilter = (
+export const coveringAbsenceFilter = (
   from: Date = new Date(),
   to: Date = from
 ): Prisma.AbsenceWhereInput => ({
   status: AbsenceStatuses.Approved,
   startDate: { lte: absenceDay(to) },
   endDate: { gte: absenceDay(from) },
+})
+
+/**
+ * Absences taking a member off duty, a partial one never does
+ * @param {Date} [from] - Window start
+ * @param {Date} [to] - Window end
+ * @return {Prisma.AbsenceWhereInput} - Absence clause
+ */
+
+export const activeAbsenceFilter = (from?: Date, to?: Date): Prisma.AbsenceWhereInput => ({
+  ...coveringAbsenceFilter(from, to),
+  kind: AbsenceKinds.Full,
 })
 
 /**
@@ -58,6 +71,8 @@ export const toAbsence = (row: Omit<AbsenceRow, 'account'>, memberName: string):
   dayCount: row.dayCount,
   reason: decryptField(row.reason),
   status: row.status,
+  kind: row.kind,
+  theme: row.theme,
   reviewNote: decryptField(row.reviewNote),
 })
 
@@ -74,6 +89,20 @@ export const ABSENCE_FIELDS: FieldDefinition[] = [
     label: ABSENCE_FIELD_COPY.dates,
     info: ABSENCE_FIELD_INFO.dates,
     required: true,
+  },
+  {
+    name: 'kind',
+    kind: 'select',
+    label: ABSENCE_FIELD_COPY.kind,
+    info: ABSENCE_FIELD_INFO.kind,
+    options: ABSENCE_KIND_CHOICES.map(({ value, label }) => ({ value, label })),
+  },
+  {
+    name: 'theme',
+    kind: 'select',
+    label: ABSENCE_FIELD_COPY.theme,
+    info: ABSENCE_FIELD_INFO.theme,
+    options: ABSENCE_THEME_CHOICES.map(({ value, label }) => ({ value, label })),
   },
   // Free text is kept for logistics only
   {

@@ -184,6 +184,18 @@ enum AbsenceStatus {
   CANCELLED
 }
 
+// How far a member steps back
+enum AbsenceKind {
+  PARTIAL
+  FULL
+}
+
+// Look an absence wears
+enum AbsenceTheme {
+  CHRISTMAS
+  CLASSIC
+}
+
 // Whether a function is held as main or secondary
 enum FunctionKind {
   PRIMARY
@@ -1196,6 +1208,8 @@ model Absence {
   reasonCode Int?
   reason     String?
   status     AbsenceStatus @default(PENDING)
+  kind       AbsenceKind   @default(FULL)
+  theme      AbsenceTheme  @default(CLASSIC)
   reviewerId String?
   reviewedAt DateTime?
   reviewNote String?

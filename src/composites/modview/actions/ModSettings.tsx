@@ -7,10 +7,14 @@ import { Toggle } from '@/components/elements/forms/inputs/Toggle'
 import { Dialog } from '@/components/structures/overlays/Dialog'
 import type { PageOption } from '@/components/structures/page/PageOptions'
 import { ActionsPanel } from '@/composites/modview/actions/ActionsPanel'
+import { ChatButtonsPanel } from '@/composites/modview/chatButtons/ChatButtonsPanel'
 import { PreferencesPanel } from '@/composites/modview/actions/PreferencesPanel'
+import { ReasonsPanel } from '@/composites/modview/reasons/ReasonsPanel'
 import { useGlidePill } from '@/core/hooks/interaction/layout/useGlidePill'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
 import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actionCopy'
+import { CHAT_BUTTON_COPY } from '@/declarations/modview/chatButtons'
+import { REASON_COPY } from '@/declarations/modview/reasons'
 import { ICONS } from '@/declarations/ui/icons'
 import type { IconName } from '@/declarations/ui/icons'
 import { MODVIEW_SETTINGS } from '@/declarations/ui/variants'
@@ -18,10 +22,12 @@ import { cn } from '@/utils/classnames'
 
 interface PanelProps {
   options: PageOption[]
+  // Live channel, null off a live
+  channel: string | null
 }
 
 // Window switches and layout gestures
-const WindowsPanel = ({ options }: PanelProps) => (
+const WindowsPanel = ({ options }: Pick<PanelProps, 'options'>) => (
   <ul className={MODVIEW_SETTINGS.list}>
     {options.map((option) => (
       <li key={option.id}>
@@ -55,6 +61,8 @@ const PAGES = {
     Panel: PreferencesPanel,
   },
   actions: { label: MODVIEW_ACTION_COPY.actionsPage, icon: 'modActions', Panel: ActionsPanel },
+  reasons: { label: REASON_COPY.page, icon: 'actWarn', Panel: ReasonsPanel },
+  chatButtons: { label: CHAT_BUTTON_COPY.page, icon: 'chat', Panel: ChatButtonsPanel },
   windows: { label: MODVIEW_ACTION_COPY.windowsPage, icon: 'maximize', Panel: WindowsPanel },
 } as const satisfies Record<
   string,
@@ -69,17 +77,16 @@ const PAGE_NAMES = Object.keys(PAGES) as PageName[]
  * Big settings box with its own sidebar: preferences, then the custom actions
  * @param {Object} props - Box props
  * @param {PageOption[]} props.options - Window switches and gestures
+ * @param {string | null} props.channel - Live channel
  * @param {() => void} props.onClose - Dismiss handler
  * @return {JSX.Element}
  */
 
 export const ModSettings = ({
   options,
+  channel,
   onClose,
-}: {
-  options: PageOption[]
-  onClose: () => void
-}) => {
+}: PanelProps & { onClose: () => void }) => {
   const { commit, discard } = useModPreferences()
   const [page, setPage] = useState<PageName>('preferences')
   const { Panel } = PAGES[page]
@@ -141,7 +148,7 @@ export const ModSettings = ({
           <span ref={pillRef} className={MODVIEW_SETTINGS.pill} aria-hidden="true" />
         </nav>
         <div key={page} className={cn(MODVIEW_SETTINGS.page, MODVIEW_SETTINGS.swap)}>
-          <Panel options={options} />
+          <Panel options={options} channel={channel} />
         </div>
       </div>
     </Dialog>

@@ -11,14 +11,27 @@ import {
   takingDays,
   yesNo,
 } from '@/core/lib/assistant/scenarios/absence/shared'
+import { ABSENCE_KIND_CHOICES, ABSENCE_THEME_CHOICES } from '@/declarations/absences/choices'
+import type { AbsenceChoice } from '@/declarations/absences/choices'
+import { ABSENCE_COPY } from '@/declarations/absences/copy'
 import { ABSENCE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/absence'
 import { SCENARIO_COPY } from '@/declarations/assistant/scenarios/shared'
 import { ABSENCE_SETTINGS, FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { IDEMPOTENCY_HEADER } from '@/declarations/system/security/idempotency'
 import type { ScenarioStep } from '@/types/scenario'
 import type { MemberAbsence } from '@/types/members'
+import { AbsenceKinds, AbsenceThemes } from '@/utils/constants/workflow'
 import { absenceRange } from '@/utils/format/absences'
 import { fillTemplate } from '@/utils/format/strings'
+
+/**
+ * Declared answers as replies to pick
+ * @param {AbsenceChoice[]} choices - Answers of a step
+ * @return {ScenarioChoice[]} - Replies
+ */
+
+const choicesOf = (choices: AbsenceChoice[]) =>
+  choices.map(({ value, label }) => ({ value, label }))
 
 // Why a span cannot be taken, and the absence in the way
 interface Verdict {
@@ -143,10 +156,43 @@ export const periodAnswer: ScenarioStep = async (context, answer) => {
   }
 
   return {
-    say: [noted, COPY.reasonAsk],
+    say: [noted, COPY.kindAsk],
+    ask: { kind: 'choices', choices: choicesOf(ABSENCE_KIND_CHOICES) },
+    next: 'kindAnswer',
+    data: kept,
+  }
+}
+
+/**
+ * The type is picked, Memora asks the theme
+ * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioAnswer | null} answer - Type
+ * @return {Promise<ScenarioMove>} - Move asking the theme
+ */
+
+export const kindAnswer: ScenarioStep = async (context, answer) => ({
+  say: [COPY.themeAsk],
+  ask: { kind: 'choices', choices: choicesOf(ABSENCE_THEME_CHOICES) },
+  next: 'themeAnswer',
+  data: { kind: answer?.value ?? AbsenceKinds.Full },
+})
+
+/**
+ * The theme is picked, Memora asks for a reason
+ * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioAnswer | null} answer - Theme
+ * @return {Promise<ScenarioMove>} - Move asking about a reason
+ */
+
+export const themeAnswer: ScenarioStep = async (context, answer) => {
+  const theme = answer?.value ?? AbsenceThemes.Classic
+  const notice = theme === AbsenceThemes.Christmas ? [ABSENCE_COPY.christmasNotice] : []
+
+  return {
+    say: [...notice, COPY.reasonAsk],
     ask: { kind: 'choices', choices: yesNo() },
     next: 'reasonAnswer',
-    data: kept,
+    data: { theme },
   }
 }
 
@@ -212,12 +258,12 @@ export const reasonText: ScenarioStep = async (context, answer) => {
  */
 
 export const saveCreate: ScenarioStep = async (context) => {
-  const { start, end, reason = '', key } = context.data
+  const { start, end, kind, theme, reason = '', key } = context.data
 
   try {
     await apiPost<MemberAbsence>(
       API_ROUTES.absences,
-      { dates: [start, end], reason },
+      { dates: [start, end], kind, theme, reason },
       { [IDEMPOTENCY_HEADER]: key }
     )
   } catch (error) {

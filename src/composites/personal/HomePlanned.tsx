@@ -1,6 +1,6 @@
 import Link from '@/components/elements/navigation/AppLink'
 
-import { Glyph } from '@/components/elements/display/glyphs/Glyph'
+import { CalendarEntryFace } from '@/composites/calendar/CalendarEntryFace'
 import { Section } from '@/components/structures/page/Section'
 import { HOME_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
@@ -9,11 +9,12 @@ import { ICONS } from '@/declarations/ui/icons'
 import { HOME_PLAN } from '@/declarations/ui/variants'
 import type { HomePlanned as PlannedEntry } from '@/types/personal'
 import { cn } from '@/utils/classnames'
-import { formatClock } from '@/utils/format/time/dates'
+import { formatClock, formatShortDay } from '@/utils/format/time/dates'
+import { startOfDay } from '@/utils/format/time/days'
 
-// Day alone until the pointer asks for the hour
+// Already started entries are ongoing, not dated in the past
 const dayLabel = (iso: string): string =>
-  new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
+  new Date(iso) < startOfDay(new Date()) ? PERSONAL_COPY.plannedOngoing : formatShortDay(iso)
 
 export interface HomePlannedProps {
   entries: PlannedEntry[]
@@ -57,8 +58,8 @@ export const HomePlanned = ({ entries }: HomePlannedProps) => {
                 >
                   {entry.isDone ? (
                     <CheckIcon className={HOME_PLAN.glyph} aria-hidden="true" />
-                  ) : entry.emoji ? (
-                    <Glyph value={entry.emoji} size="row" />
+                  ) : entry.face ? (
+                    <CalendarEntryFace face={entry.face} size="xs" />
                   ) : (
                     <SpotIcon className={HOME_PLAN.glyph} aria-hidden="true" />
                   )}

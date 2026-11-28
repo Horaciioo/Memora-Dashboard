@@ -42,6 +42,7 @@ export const SELECT_MENU_STYLES = {
   optionSelected:
     'bg-linear-to-r from-[var(--color-picker-wash-strong)] via-[var(--color-picker-wash)] to-transparent font-semibold text-[var(--color-ink)] opacity-100',
   optionLabel: 'min-w-0 flex-1 truncate',
+  tag: 'shrink-0 text-micro font-bold tracking-wide uppercase',
   check: 'h-4 w-4 shrink-0 text-[var(--color-success)]',
   // Cell holding the check or the mark
   lead: 'flex shrink-0 items-center justify-center',

@@ -1,4 +1,5 @@
 import 'server-only'
+import { creatorFace } from '@/core/services/calendar/faces'
 import { prisma } from '@/core/lib/db'
 import { invalidInput } from '@/core/lib/errors'
 import { readText } from '@/core/lib/forms/values'
@@ -59,6 +60,7 @@ export const fileLinkedZone = async (
   if (zone.linksTo === 'RECRUITMENT') {
     const session = await prisma.recruitmentSession.findFirst({
       where: { id: sessionId, status: { in: ACTIVE_RECRUITMENTS } },
+      include: { youtuber: { select: { name: true, avatarUrl: true } } },
     })
     if (!session) throw invalidInput([{ field, message: FORM_COPY.notAnOption }])
 
@@ -72,7 +74,7 @@ export const fileLinkedZone = async (
     return projected({
       source: CalendarSources.Recruitment,
       id: `${sessionId}:written`,
-      title: `${zone.name}, ${session.name}`,
+      title: `${zone.name} - ${session.name}`,
       startsAt: base.startsAt,
       endsAt: closesAt,
       allDay: true,
@@ -80,6 +82,7 @@ export const fileLinkedZone = async (
       accent: null,
       description: null,
       subjectName: null,
+      face: creatorFace(session.youtuber),
       href: ROUTES.recruitment(sessionId),
     })
   }
@@ -97,7 +100,7 @@ export const fileLinkedZone = async (
   return projected({
     source: CalendarSources.AcademyPeriod,
     id: `${sessionId}:zone`,
-    title: `${zone.name}, ${session.jobFunction.name}`,
+    title: `${zone.name} - ${session.jobFunction.name}`,
     startsAt: session.startsAt,
     endsAt: session.endsAt,
     allDay: true,

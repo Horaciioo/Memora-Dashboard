@@ -7,6 +7,7 @@ import type { CalendarEntry } from '@/types/calendar'
 import { Permissions } from '@/utils/constants/permissions'
 import { AttendeeKinds, CalendarSources } from '@/utils/constants/workflow'
 import { MINUTE_MS } from '@/utils/constants/time'
+import { creatorFace, memberFace, pickFace } from '@/core/services/calendar/faces'
 import {
   FUNCTION_SHAPE,
   creatorAccent,
@@ -50,7 +51,7 @@ export const meetingEntries = async ({
       },
       topics: { orderBy: [{ position: 'asc' }, { createdAt: 'asc' }] },
       youtubers: {
-        select: { id: true, accent: true },
+        select: { id: true, name: true, accent: true, avatarUrl: true },
         orderBy: { position: 'asc' },
         take: 1,
       },
@@ -79,6 +80,10 @@ export const meetingEntries = async ({
       // A planned meeting shows nothing of its content
       description: null,
       subjectName: lead?.displayName ?? null,
+      face: pickFace(row.title, [
+        creatorFace(row.youtubers[0] ?? lead?.youtubers[0]),
+        memberFace(lead),
+      ]),
       href: ROUTES.meeting(row.id),
       topics: row.topics.map((topic) => ({ emoji: topic.emoji, title: topic.title })),
       minutes: row.minutes,

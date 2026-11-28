@@ -1,10 +1,11 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Button } from '@/components/elements/actions/Button'
 import { Field } from '@/components/elements/forms/Field'
 import { SelectMenu } from '@/components/elements/forms/selects/SelectMenu'
+import { SearchFold } from '@/components/structures/data/SearchFold'
 import { ACTION_COPY } from '@/declarations/ui/copy'
 import { ICONS } from '@/declarations/ui/icons'
 import { FILTER_STYLES } from '@/declarations/ui/variants'
@@ -79,16 +80,7 @@ export const FilterBar = ({
   action,
 }: FilterBarProps) => {
   const [isPanelOpen, setPanelOpen] = useState(false)
-  const [isSearchOpen, setSearchOpen] = useState(false)
-  const searchRef = useRef<HTMLInputElement | null>(null)
-  const SearchIcon = ICONS.search
-
   const tally = filters.filter((filter) => (values[filter.name] ?? '').length > 0).length
-
-  // Opening the field always hands it the keyboard focus
-  useEffect(() => {
-    if (isSearchOpen) searchRef.current?.focus()
-  }, [isSearchOpen])
 
   return (
     <div>
@@ -107,29 +99,7 @@ export const FilterBar = ({
           </button>
         )}
 
-        <div className={FILTER_STYLES.searchGroup}>
-          <button
-            type="button"
-            aria-label={searchLabel}
-            aria-expanded={isSearchOpen}
-            onClick={() => setSearchOpen((open) => !open)}
-            className={cn(
-              FILTER_STYLES.iconButton,
-              search.trim().length > 0 && FILTER_STYLES.iconButtonActive
-            )}
-          >
-            <SearchIcon className={FILTER_STYLES.glyph} />
-          </button>
-          <input
-            ref={searchRef}
-            value={search}
-            tabIndex={isSearchOpen ? 0 : -1}
-            aria-label={searchLabel}
-            placeholder={searchLabel}
-            onChange={(event) => onSearch(event.target.value)}
-            className={cn(FILTER_STYLES.searchInput, isSearchOpen && FILTER_STYLES.searchInputOpen)}
-          />
-        </div>
+        <SearchFold label={searchLabel} value={search} onChange={onSearch} />
 
         {action && <div className={FILTER_STYLES.trailing}>{action}</div>}
       </div>

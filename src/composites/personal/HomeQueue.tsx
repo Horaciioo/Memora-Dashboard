@@ -37,7 +37,7 @@ import type { MemberAbsence } from '@/types/members'
 import type { HomeEntry, HomeTask } from '@/types/personal'
 import { AbsenceStatuses, AttendanceStatuses } from '@/utils/constants/workflow'
 import type { AbsenceStatusName, AttendanceStatusName } from '@/utils/constants/workflow'
-import { absenceReasonText, absenceSpan } from '@/utils/format/absences'
+import { absenceDurationText, absenceReasonText, absenceSpan } from '@/utils/format/absences'
 import { initialHours } from '@/utils/format/time/hours'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import {
@@ -148,7 +148,7 @@ export const HomeQueue = ({
           emoji: null,
           group: 'absence',
           title: PERSONAL_COPY.absenceTitle.replace('{name}', absence.memberName),
-          meta: `${span.days} ${span.month}`,
+          meta: `${span.days} ${span.month}, ${absenceDurationText(absence)}`,
           note: absenceReasonText(absence),
           due: null,
           detail: (

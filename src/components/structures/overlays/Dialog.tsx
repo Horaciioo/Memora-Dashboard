@@ -22,6 +22,8 @@ export interface DialogProps {
   open: boolean
   onClose: () => void
   title: string
+  // Drawn above the title
+  lead?: ReactNode
   description?: string
   size?: DialogSize
   // Line rendered under the title
@@ -35,6 +37,7 @@ export interface DialogProps {
  * @param {boolean} open - Overlay is mounted
  * @param {() => void} onClose - Dismiss handler
  * @param {string} title - Overlay title
+ * @param {ReactNode} [lead] - Drawn above the title
  * @param {string} [description] - Screen reader only
  * @param {DialogSize} [size] - Panel width
  * @param {ReactNode} [subheader] - Line rendered under the title
@@ -47,6 +50,7 @@ export const Dialog = ({
   open,
   onClose,
   title,
+  lead,
   description,
   size = 'md',
   subheader,
@@ -77,7 +81,7 @@ export const Dialog = ({
         aria-describedby={description ? descriptionId : undefined}
         className={cn(DIALOG_STYLES.panel, DIALOG_SIZES[size])}
       >
-        <ModalHeader titleId={titleId} title={title} onClose={onClose} />
+        <ModalHeader titleId={titleId} title={title} lead={lead} onClose={onClose} />
         {description && (
           <p id={descriptionId} className="sr-only">
             {description}

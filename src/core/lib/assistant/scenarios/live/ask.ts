@@ -1,4 +1,4 @@
-import { apiGet, apiPost } from '@/core/lib/api/client'
+import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { failure } from '@/core/lib/assistant/scenarios/failure'
 import { varied } from '@/core/lib/assistant/variants'
@@ -7,7 +7,6 @@ import { LIVE_VARIANTS } from '@/declarations/assistant/variants/live'
 import { SCENARIO_COPY } from '@/declarations/assistant/scenarios/shared'
 import { LIVE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/live'
 import type { AttendanceHours, AttendancePerson } from '@/types/calendar'
-import type { LiveGroups } from '@/types/liveAsks'
 import type { ScenarioGroup, ScenarioStep } from '@/types/scenario'
 import { HOUR_MS } from '@/utils/constants/time'
 import { fillTemplate } from '@/utils/format/strings'
@@ -118,55 +117,6 @@ export const group = (
   title: string,
   items: string[]
 ): ScenarioGroup[] => (items.length > 0 ? [{ tone, title, items }] : [])
-
-// Who runs the live offered the full list
-export const liveRoster: ScenarioStep = async ({ data }) => ({
-  say: [varied('live.fullList', LIVE_VARIANTS.fullList)],
-  topic: data.title,
-  ask: {
-    kind: 'choices',
-    choices: [
-      { value: YES, label: SCENARIO_COPY.yes, tone: 'success' },
-      { value: NO, label: SCENARIO_COPY.no },
-    ],
-  },
-  next: 'liveRosterAnswer',
-})
-
-// The four lists, then the offer to remind who did not answer
-export const liveRosterAnswer: ScenarioStep = async ({ data }, answer) => {
-  if (answer?.value !== YES) return { say: [] }
-
-  try {
-    const groups = await apiGet<LiveGroups>(API_ROUTES.liveAskGroups(data.eventId))
-    const lists: ScenarioGroup[] = [
-      ...group('success', LIVE_VARIANTS.groupPresent, linesOf(groups.present, true)),
-      ...group('danger', LIVE_VARIANTS.groupAbsent, linesOf(groups.absent, false)),
-      ...group('muted', LIVE_VARIANTS.groupPending, linesOf(groups.pending, false)),
-      ...group('plain', LIVE_VARIANTS.groupLeave, linesOf(groups.onLeave, false)),
-    ]
-    const intro = varied('live.listIntro', LIVE_VARIANTS.listIntro, { title: groups.title })
-    const say = [{ text: intro, groups: lists }]
-
-    if (groups.pending.length === 0) {
-      return { say: [...say, varied('live.none', LIVE_VARIANTS.nobodyWaiting)] }
-    }
-
-    return {
-      say: [...say, varied('live.remind', LIVE_VARIANTS.remind)],
-      ask: {
-        kind: 'choices',
-        choices: [
-          { value: YES, label: SCENARIO_COPY.yes, tone: 'success' },
-          { value: NO, label: SCENARIO_COPY.no },
-        ],
-      },
-      next: 'liveRemind',
-    }
-  } catch (error) {
-    return failure(error)
-  }
-}
 
 // The members who did not answer get their push
 export const liveRemind: ScenarioStep = async ({ data }, answer) => {

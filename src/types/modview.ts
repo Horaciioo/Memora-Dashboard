@@ -129,6 +129,8 @@ export interface ModAct {
   kind: ModActKind
   target: string | null
   moderator: string
+  // Platform identifier of the moderator
+  moderatorId?: string | null
   at: string
   // Platform identifier of the target
   targetId?: string | null
@@ -203,6 +205,37 @@ export interface LivePoll {
 }
 
 /**
+ * One outcome of a prediction
+ * @typedef {Object} LivePredictionOutcome
+ */
+
+export interface LivePredictionOutcome {
+  id: string
+  title: string
+  users: number
+  points: number
+}
+
+/**
+ * Prediction shown above the chat
+ * @typedef {Object} LivePrediction
+ * @property {string | null} startedBy - Member who launched it, none from Twitch
+ * @property {string | null} winnerId - Paid outcome
+ */
+
+export interface LivePrediction {
+  id: string
+  title: string
+  outcomes: LivePredictionOutcome[]
+  status: 'active' | 'locked' | 'resolved' | 'canceled'
+  winnerId: string | null
+  startedBy: string | null
+  startedAt: string
+  // Moment submissions close
+  locksAt: string
+}
+
+/**
  * Message pinned at the top of the chat
  * @typedef {Object} PinnedMessage
  * @property {string} messageId - Message identifier
@@ -272,6 +305,10 @@ export interface LiveEmotes {
  * @property {boolean} hideBots - Lines of bots left out
  * @property {'small' | 'normal' | 'large'} textSize - Size of the chat text
  * @property {'compact' | 'normal' | 'airy'} density - Room around each line
+ * @property {ModChatButton[]} chatButtons - Chat buttons shown everywhere
+ * @property {ModChatButton[]} channelChatButtons - Chat buttons of this channel
+ * @property {ModSavedReason[]} savedReasons - Sanction reasons kept
+ * @property {ModLastReasons} lastReasons - Last reason sent per kind
  */
 
 /**
@@ -293,6 +330,10 @@ export interface ModPreferences {
   repeatWords: string[]
   badwords: ModBadword[]
   actions: ModActionConfig[]
+  chatButtons: ModChatButton[]
+  channelChatButtons: ModChatButton[]
+  savedReasons: ModSavedReason[]
+  lastReasons: ModLastReasons
   confirmHarsh: boolean
   hideBots: boolean
   textSize: 'small' | 'normal' | 'large'
@@ -301,6 +342,73 @@ export interface ModPreferences {
   showStream: boolean
   // Pages of the phone Mod View, left to right
   pageOrder: MobilePageKey[]
+}
+
+/**
+ * Sanctions that ask a reason
+ * @typedef {'warn' | 'timeout' | 'ban'} ModReasonKind
+ */
+
+export type ModReasonKind = Extract<ModActionKind, 'warn' | 'timeout' | 'ban'>
+
+/**
+ * One reason kept in advance
+ * @typedef {Object} ModSavedReason
+ * @property {string} id - Stable key
+ * @property {ModReasonKind} kind - Sanction it serves
+ * @property {string} name - Short title
+ * @property {string} text - Reason sent
+ * @property {boolean} isFavorite - One click away
+ */
+
+export interface ModSavedReason {
+  id: string
+  kind: ModReasonKind
+  name: string
+  text: string
+  isFavorite: boolean
+}
+
+export type ModLastReasons = Partial<Record<ModReasonKind, string>>
+
+/**
+ * One reason offered in the sanction box
+ * @typedef {Object} ModReasonChoice
+ * @property {string} id - Stable key
+ * @property {'personal' | 'panel'} source - Where it comes from
+ * @property {string} name - Short title
+ * @property {string} text - Reason sent
+ * @property {boolean} isFavorite - Pinned by the moderator
+ */
+
+export interface ModReasonChoice {
+  id: string
+  source: 'personal' | 'panel'
+  name: string
+  text: string
+  isFavorite: boolean
+}
+
+/**
+ * One button above the chat box
+ * @typedef {Object} ModChatButton
+ * @property {string} id - Stable key
+ * @property {'text' | 'icon'} look - Drawn as
+ * @property {string} label - Button text or icon name
+ * @property {string} icon - Glyph key
+ * @property {string | null} colour - Hexadecimal, null for the ink
+ * @property {string} message - Line sent
+ * @property {'always' | ChatModeName} showWhen - Chat mode that shows it
+ */
+
+export interface ModChatButton {
+  id: string
+  look: 'text' | 'icon'
+  label: string
+  icon: string
+  colour: string | null
+  message: string
+  showWhen: 'always' | ChatModeName
 }
 
 /**
@@ -452,6 +560,8 @@ export interface ModViewState {
   pinned?: PinnedMessage | null
   // Poll above the chat
   poll?: LivePoll | null
+  // Prediction above the chat
+  prediction?: LivePrediction | null
   // Livecon level in force
   liveconLevel: number | null
   // Scene-driven chat menu
@@ -511,7 +621,15 @@ export type ModViewIntent =
   | { kind: 'pin'; messageId: string; seconds?: number }
   | { kind: 'unpin'; messageId: string }
   | { kind: 'poll'; title: string; choices: string[]; seconds: number; points?: number }
-  | { kind: 'pollEnd'; pollId: string }
+  | { kind: 'pollEnd'; pollId: string; archive?: boolean }
+  | { kind: 'prediction'; title: string; outcomes: string[]; seconds: number }
+  | {
+      kind: 'predictionEnd'
+      predictionId: string
+      status: 'LOCKED' | 'RESOLVED' | 'CANCELED'
+      // Paid outcome, of a resolution only
+      winnerId?: string
+    }
 
 /**
  * Window of the Mod View grid

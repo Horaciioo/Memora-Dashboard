@@ -25,7 +25,6 @@ interface SlotResult {
  * @typedef {Object} CalendarCollection
  * @property {CalendarEntry[]} entries - Entries of the current window
  * @property {boolean} isSaving - Mutation in flight
- * @property {boolean} isLoading - Window being pulled
  * @property {FieldIssue[]} issues - Rejections of the last mutation
  * @property {() => void} clearIssues - Forget the rejections
  * @property {(values: FormValues) => Promise<boolean>} create - Post an entry
@@ -48,7 +47,6 @@ interface SlotResult {
 export interface CalendarCollection {
   entries: CalendarEntry[]
   isSaving: boolean
-  isLoading: boolean
   issues: FieldIssue[]
   clearIssues: () => void
   create: (values: FormValues) => Promise<CalendarEntry | null>
@@ -87,7 +85,6 @@ export const useCalendar = (
   const queryClient = useQueryClient()
   const { isSaving, issues, clearIssues, run: runMutation } = useMutation()
   const { notify } = useNotifications()
-  const [isLoading, setLoading] = useState(false)
   // Latest window asked
   const loadTicket = useRef(0)
   // Writes sent so far
@@ -283,7 +280,6 @@ export const useCalendar = (
     async (from: string, to: string) => {
       // A window read never raises a toast
       const ticket = ++loadTicket.current
-      setLoading(true)
       let next: CalendarEntry[] | null
       let writes: number
 
@@ -303,7 +299,6 @@ export const useCalendar = (
         if (ticket !== loadTicket.current) return
       } while (writes !== writeCount.current)
 
-      setLoading(false)
       if (next) setEntries(next)
     },
     [sessionId, queryClient]
@@ -369,7 +364,6 @@ export const useCalendar = (
   return {
     entries,
     isSaving,
-    isLoading,
     issues,
     clearIssues,
     create,

@@ -8,6 +8,7 @@ import { ROUTES } from '@/declarations/navigation'
 import type { CalendarEntry } from '@/types/calendar'
 import { Permissions } from '@/utils/constants/permissions'
 import { CalendarKinds, CalendarSources } from '@/utils/constants/workflow'
+import { creatorFace } from '@/core/services/calendar/faces'
 import { projected } from '@/core/services/calendar/projections/shared'
 import type { ProjectionContext } from '@/core/services/calendar/projections/shared'
 import { WRITTEN_PHASE_DAYS } from '@/core/services/calendar/projections/academy'
@@ -40,7 +41,7 @@ export const recruitmentEntries = async ({
         opensAt: { not: null, lte: to },
         OR: [{ closesAt: { gte: from } }, { closesAt: null, opensAt: { gte: from } }],
       }),
-      include: { youtuber: { select: { accent: true } } },
+      include: { youtuber: { select: { name: true, accent: true, avatarUrl: true } } },
       orderBy: { opensAt: 'asc' },
     }),
     prisma.recruitmentCandidate.findMany({
@@ -50,7 +51,13 @@ export const recruitmentEntries = async ({
         ...(canRead ? { session: scopedWhere('recruitmentSession', scope) } : seated),
       },
       include: {
-        session: { select: { id: true, youtuberId: true, youtuber: { select: { accent: true } } } },
+        session: {
+          select: {
+            id: true,
+            youtuberId: true,
+            youtuber: { select: { name: true, accent: true, avatarUrl: true } },
+          },
+        },
         recruiters: { select: { accountId: true } },
         observers: { select: { accountId: true } },
       },
@@ -67,7 +74,7 @@ export const recruitmentEntries = async ({
       projected({
         source: CalendarSources.Recruitment,
         id: `${row.id}:${key}`,
-        title: `${label}, ${row.name}`,
+        title: `${label} - ${row.name}`,
         startsAt,
         endsAt,
         allDay: true,
@@ -76,6 +83,7 @@ export const recruitmentEntries = async ({
         youtuberId: row.youtuberId,
         description: canRead ? row.summary : null,
         subjectName: null,
+        face: creatorFace(row.youtuber),
         href: canRead ? ROUTES.recruitment(row.id) : undefined,
       })
 
@@ -108,7 +116,7 @@ export const recruitmentEntries = async ({
     return projected({
       source: CalendarSources.RecruitmentInterview,
       id: row.id,
-      title: `${CALENDAR_PROJECTION_COPY.interview}, ${name}`,
+      title: `${CALENDAR_PROJECTION_COPY.interview} - ${name}`,
       startsAt: row.interviewAt as Date,
       endsAt: null,
       allDay: false,
@@ -116,6 +124,7 @@ export const recruitmentEntries = async ({
       youtuberId: row.session.youtuberId,
       description: null,
       subjectName: canRead ? row.displayName : null,
+      face: creatorFace(row.session.youtuber),
       href: ROUTES.candidate(row.session.id, row.id),
       mine: [...row.recruiters, ...row.observers].some((seat) => seat.accountId === viewer.id),
     })

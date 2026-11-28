@@ -96,9 +96,9 @@ export const LUDO_SETTINGS = {
   minPlayers,
   maxPlayers: readInteger(ludo.maxPlayers, {
     path: 'play/ludo.maxPlayers',
-    fallback: 6,
+    fallback: 4,
     min: minPlayers,
-    max: 6,
+    max: 4,
   }),
   countdownSeconds: readInteger(ludo.countdownSeconds, {
     path: 'play/ludo.countdownSeconds',

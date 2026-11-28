@@ -34,3 +34,18 @@ export const seatRuns = (runs: PeriodRun[]): { placed: LanedRun[]; lanes: number
 
   return { placed, lanes: ends.length }
 }
+
+/**
+ * Lines taken over one column
+ * @param {LanedRun[]} placed - Runs of one row with their line
+ * @param {number} column - Day of the row
+ * @return {number} - Lines to leave free
+ */
+
+export const laneDepth = (placed: LanedRun[], column: number): number =>
+  Math.max(
+    0,
+    ...placed
+      .filter(({ run }) => run.from <= column && run.to >= column)
+      .map(({ lane }) => lane + 1)
+  )

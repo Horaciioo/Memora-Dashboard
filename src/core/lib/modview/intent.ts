@@ -1,4 +1,5 @@
 import { POLL_LIMITS } from '@/declarations/modview/polls'
+import { PREDICTION_LIMITS } from '@/declarations/modview/predictions'
 import { CHAT_MODES } from '@/declarations/modview/registries'
 import type { ChatModeName, ModViewIntent } from '@/types/modview'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
@@ -18,6 +19,70 @@ const textOf = (value: unknown, required = true): string | null => {
 }
 
 /**
+ * Read bounded answers of a vote
+ * @param {unknown} value - Raw list
+ * @param {number} length - Longest answer
+ * @return {string[]} - Filled answers
+ */
+
+const answersOf = (value: unknown, length: number): string[] =>
+  Array.isArray(value) ? value.flatMap((entry) => textOf(entry)?.slice(0, length) ?? []) : []
+
+/**
+ * Whether a vote's size and time fit Twitch
+ * @param {number} count - Answers
+ * @param {number} seconds - Time open
+ * @param {Object} bounds - Twitch bounds
+ * @return {boolean} - Fits
+ */
+
+const fitsVote = (
+  count: number,
+  seconds: number,
+  bounds: { min: number; max: number; minSeconds: number; maxSeconds: number }
+): boolean =>
+  count >= bounds.min &&
+  count <= bounds.max &&
+  Number.isInteger(seconds) &&
+  seconds >= bounds.minSeconds &&
+  seconds <= bounds.maxSeconds
+
+/**
+ * Read a prediction sent by the browser
+ * @param {Record<string, unknown>} raw - Body
+ * @return {ModViewIntent | null} - Prediction
+ */
+
+const readPrediction = (raw: Record<string, unknown>): ModViewIntent | null => {
+  const title = textOf(raw.title)?.slice(0, PREDICTION_LIMITS.titleLength)
+  const seconds = Number(raw.seconds)
+  const outcomes = answersOf(raw.outcomes, PREDICTION_LIMITS.outcomeLength)
+  const fits = fitsVote(outcomes.length, seconds, {
+    ...PREDICTION_LIMITS,
+    min: PREDICTION_LIMITS.minOutcomes,
+    max: PREDICTION_LIMITS.maxOutcomes,
+  })
+
+  return title && fits ? { kind: 'prediction', title, outcomes, seconds } : null
+}
+
+/**
+ * Read the end of a prediction
+ * @param {Record<string, unknown>} raw - Body
+ * @return {ModViewIntent | null} - End
+ */
+
+const readPredictionEnd = (raw: Record<string, unknown>): ModViewIntent | null => {
+  const predictionId = textOf(raw.predictionId)
+  const status = (['LOCKED', 'RESOLVED', 'CANCELED'] as const).find((s) => s === raw.status)
+  if (!predictionId || !status) return null
+  if (status !== 'RESOLVED') return { kind: 'predictionEnd', predictionId, status }
+
+  const winnerId = textOf(raw.winnerId)
+  return winnerId ? { kind: 'predictionEnd', predictionId, status, winnerId } : null
+}
+
+/**
  * Read a poll sent by the browser
  * @param {Record<string, unknown>} raw - Body
  * @return {ModViewIntent | null} - Poll
@@ -26,15 +91,12 @@ const textOf = (value: unknown, required = true): string | null => {
 const readPoll = (raw: Record<string, unknown>): ModViewIntent | null => {
   const title = textOf(raw.title)?.slice(0, POLL_LIMITS.titleLength)
   const seconds = Number(raw.seconds)
-  const choices = Array.isArray(raw.choices)
-    ? raw.choices.flatMap((entry) => textOf(entry)?.slice(0, POLL_LIMITS.choiceLength) ?? [])
-    : []
-  const fits =
-    choices.length >= POLL_LIMITS.minChoices &&
-    choices.length <= POLL_LIMITS.maxChoices &&
-    Number.isInteger(seconds) &&
-    seconds >= POLL_LIMITS.minSeconds &&
-    seconds <= POLL_LIMITS.maxSeconds
+  const choices = answersOf(raw.choices, POLL_LIMITS.choiceLength)
+  const fits = fitsVote(choices.length, seconds, {
+    ...POLL_LIMITS,
+    min: POLL_LIMITS.minChoices,
+    max: POLL_LIMITS.maxChoices,
+  })
   if (!title || !fits) return null
 
   const points = Number(raw.points)
@@ -138,8 +200,14 @@ export const readIntent = (raw: Record<string, unknown>): ModViewIntent | null =
       return readPoll(raw)
     case 'pollEnd': {
       const pollId = textOf(raw.pollId)
-      return pollId ? { kind: 'pollEnd', pollId } : null
+      return pollId
+        ? { kind: 'pollEnd', pollId, ...(raw.archive === true ? { archive: true } : {}) }
+        : null
     }
+    case 'prediction':
+      return readPrediction(raw)
+    case 'predictionEnd':
+      return readPredictionEnd(raw)
     default:
       return null
   }

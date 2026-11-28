@@ -6,6 +6,7 @@ import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { channelOf } from '@/core/services/lives/ViewerCommentService'
 import { LIVE_SETTINGS, RETENTION_SETTINGS } from '@/declarations/configurations/settings'
 import type { ViewerChatHistory } from '@/types/lives'
+import { ChatHolds } from '@/utils/constants/lives'
 import { DAY_MS } from '@/utils/constants/time'
 
 /**
@@ -39,6 +40,19 @@ export const viewerChatHistory = async (
     }),
   ])
   const page = rows.slice(0, size)
+
+  // Twitch drops a held message nobody settled, so it ends refused
+  const cutoff = Date.now() - LIVE_SETTINGS.heldExpireMinutes * 60_000
+  const lapsed = page.filter((row) => row.hold === ChatHolds.Held && row.sentAt.getTime() < cutoff)
+  if (lapsed.length > 0) {
+    await prisma.liveChatMessage
+      .updateMany({
+        where: { id: { in: lapsed.map((row) => row.id) }, hold: ChatHolds.Held },
+        data: { hold: ChatHolds.Denied },
+      })
+      .catch(() => null)
+    for (const row of lapsed) row.hold = ChatHolds.Denied
+  }
 
   return {
     messages: page.map((row) => ({

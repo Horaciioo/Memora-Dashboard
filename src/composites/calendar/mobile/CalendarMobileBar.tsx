@@ -2,11 +2,11 @@
 
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { BrandLoader } from '@/components/elements/feedback/BrandLoader'
 import { CalendarSidebar, type CalendarSidebarProps } from '@/composites/calendar/CalendarSidebar'
+import { CalendarSteps } from '@/composites/calendar/CalendarSteps'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { ICONS } from '@/declarations/ui/icons'
-import { CALENDAR_MOBILE } from '@/declarations/ui/variants'
+import { CALENDAR_MOBILE, FILTER_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 import type { CalendarUnit } from '@/utils/format/calendar'
 
@@ -16,15 +16,15 @@ export interface CalendarMobileBarProps {
   // Views in the order the list shows them
   units: { value: CalendarUnit; label: string }[]
   onUnit: (unit: CalendarUnit) => void
-  isLoading: boolean
+  onStep: (amount: number) => void
   // Filters sheet, absent on a calendar bound to a session
   railProps?: CalendarSidebarProps
-  // Control only some members get, laid before the filters
+  // Control only some members get, laid before the tools
   extra?: ReactNode
 }
 
 /**
- * Header of the calendar on a phone: the period with its views and the filters
+ * Header of the calendar on a phone: arrows, period, views and filters
  * @param {CalendarMobileBarProps} props - Header state
  * @return {JSX.Element}
  */
@@ -34,29 +34,32 @@ export const CalendarMobileBar = ({
   unit,
   units,
   onUnit,
-  isLoading,
+  onStep,
   railProps,
   extra,
 }: CalendarMobileBarProps) => {
   const [isOpen, setOpen] = useState(false)
-  const CaretIcon = ICONS.expand
+  const ViewIcon = ICONS.calendarView
 
   return (
     <div className={CALENDAR_MOBILE.bar}>
       <div className={CALENDAR_MOBILE.row}>
-        <div className="relative min-w-0 flex-1">
+        <div className={CALENDAR_MOBILE.steps}>
+          <CalendarSteps onStep={onStep} />
+        </div>
+        <span className={CALENDAR_MOBILE.title}>{title}</span>
+
+        {extra}
+        <div className="relative shrink-0">
           <button
             type="button"
+            aria-haspopup="menu"
             aria-expanded={isOpen}
             aria-label={CALENDAR_COPY.viewsTitle}
             onClick={() => setOpen((open) => !open)}
-            className={CALENDAR_MOBILE.title}
+            className={FILTER_STYLES.iconButton}
           >
-            <span className="truncate">{title}</span>
-            <CaretIcon
-              className={cn(CALENDAR_MOBILE.caret, isOpen && CALENDAR_MOBILE.caretOpen)}
-              aria-hidden="true"
-            />
+            <ViewIcon className={FILTER_STYLES.glyph} aria-hidden="true" />
           </button>
 
           {isOpen && (
@@ -91,9 +94,6 @@ export const CalendarMobileBar = ({
             </>
           )}
         </div>
-
-        {isLoading && <BrandLoader variant="ink" />}
-        {extra}
         {railProps && <CalendarSidebar {...railProps} />}
       </div>
     </div>

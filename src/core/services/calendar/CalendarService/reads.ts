@@ -19,6 +19,7 @@ import {
   recruitmentEntries,
 } from '@/core/services/calendar/projections'
 import type { ProjectedPosts, ProjectionContext } from '@/core/services/calendar/projections'
+import { creatorFace, memberFace, pickFace } from '@/core/services/calendar/faces'
 import { audienceValue } from '@/core/services/calendar/audience'
 import { visibleWhere } from '@/core/services/calendar/visibility'
 import { logger } from '@/core/lib/logger'
@@ -26,6 +27,7 @@ import {
   sweepAnnualReminders,
   syncAnnualProjectStates,
 } from '@/core/services/calendar/AnnualSlotService'
+import { dashedTitle } from '@/utils/format/calendar'
 import { instantToWall } from '@/utils/format/time/zone'
 import { openDueReviews } from '@/core/services/calendar/reviewEntries'
 import { workViewerOf } from '@/core/services/work/visibility'
@@ -54,11 +56,12 @@ export const andAlso = (
 // Everything an entry row needs to become a view
 export const ENTRY_SHAPE = {
   template: true,
-  youtuber: { select: { accent: true } },
-  owner: { select: { displayName: true } },
+  youtuber: { select: { name: true, accent: true, avatarUrl: true } },
+  owner: { select: { displayName: true, avatarUrl: true } },
   subject: {
     select: {
       displayName: true,
+      avatarUrl: true,
       functions: {
         select: {
           jobFunction: { select: { name: true, accent: true, kind: true, position: true } },
@@ -110,9 +113,9 @@ export const toEntry = (
       slotMinutes: number | null
       category: string | null
     } | null
-    youtuber: { accent: string | null } | null
-    owner: { displayName: string } | null
-    subject: ({ displayName: string } & ProjectedPosts) | null
+    youtuber: { name: string; accent: string | null; avatarUrl: string | null } | null
+    owner: { displayName: string; avatarUrl: string | null } | null
+    subject: ({ displayName: string; avatarUrl: string | null } & ProjectedPosts) | null
     attendances: { accountId: string }[]
   },
   roster: AttendanceRoster | null = null
@@ -121,11 +124,17 @@ export const toEntry = (
     ? wholeDays(row.startsAt, row.endsAt)
     : { startsAt: row.startsAt, endsAt: row.endsAt }
 
+  const face = pickFace(row.title, [
+    creatorFace(row.youtuber),
+    memberFace(row.subject),
+    memberFace(row.owner),
+  ])
+
   return {
     id: row.id,
     source: CalendarSources.Entry,
     kind: row.kind,
-    title: row.title,
+    title: dashedTitle(row.title, face?.name),
     emoji: row.emoji,
     description: row.description,
     templateId: row.templateId,
@@ -150,6 +159,7 @@ export const toEntry = (
     allDay: row.allDay,
     ownerName: row.owner?.displayName ?? null,
     subjectName: row.subject?.displayName ?? null,
+    face,
     // A posted entry standing for a meeting still points at the file that owns its content
     href: row.live
       ? ROUTES.live(row.live.id)
@@ -362,6 +372,7 @@ const maskTakenSlot = (
     ...entry,
     title: ANNUAL_REVIEW_COPY.slotTaken,
     subjectName: null,
+    face: null,
     description: null,
     attendance: null,
     href: null,

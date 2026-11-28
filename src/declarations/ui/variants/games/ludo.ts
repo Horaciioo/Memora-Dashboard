@@ -8,32 +8,26 @@ import { setupStyles } from '@/declarations/ui/variants/games/play'
 export const LUDO_BOARD = {
   // One column: players on phones, the board, the die, the sentence
   board:
-    'relative mx-auto my-auto flex w-full flex-col items-center gap-3 px-2 select-none sm:px-0 in-[.play-boxfull]:pt-20',
-  boardStar:
-    'relative mx-auto my-auto flex w-full flex-col items-center gap-3 px-2 select-none sm:px-0 in-[.play-boxfull]:pt-20',
-  // Players on a phone, where the corner card is hidden
-  phoneRow: 'lg:hidden',
+    'relative mx-auto my-auto flex w-full flex-col items-center gap-3 px-2 select-none max-md:gap-2 sm:px-0 md:in-[.play-boxfull]:pt-20 max-md:in-[.play-boxfull]:pt-16',
+  // Players on a tablet, where the corner card is hidden
+  tabletRow: 'lg:hidden',
   // Board and its corner plates, shifted left on wide screens
   stage: 'relative lg:-translate-x-10',
   // Plates around the board only on wide screens
   corners: 'max-lg:hidden',
   // Die under the board, room kept for a double throw
-  dieSlot: 'flex min-h-[4.6rem] items-center justify-center',
+  dieSlot: 'relative flex min-h-[4.6rem] items-center justify-center max-md:w-full',
   figure: 'play-figure text-[11rem] leading-none font-black tabular-nums sm:text-[14rem]',
   // Same size on every turn, so the table never moves
   status:
-    'min-h-7 max-w-full truncate text-center text-lg leading-7 font-extrabold text-[var(--play-ink)]',
+    'min-h-7 max-w-full translate-y-4 truncate text-center text-lg leading-7 font-extrabold text-[var(--play-ink)] max-md:translate-y-2 max-md:text-base',
   // Full screen: the board takes the height left
   frameFull: 'lg:w-[min(64rem,calc(100dvh-16rem),calc(100vw-24rem))]!',
-  // Six players: the board takes the room the card left
-  frameFullStar: 'lg:w-[min(76rem,calc(100dvh-9rem),calc(100vw-24rem))]!',
   // The viewer's turn: blue text, no box
   statusCall: 'text-[var(--play-ludo-call)]',
+  // Sized on the screen: a share of the shrink-wrapped stage would collapse the board
   frame:
-    'ludo-frame max-lg:w-[min(calc(100%+1rem),calc(100dvh-18rem))] lg:w-[min(36rem,calc(100dvh-13rem))]',
-  // The star is larger, so its frame is too
-  frameStar:
-    'ludo-frame max-lg:w-[min(calc(100%+1rem),calc(100dvh-18rem))] lg:w-[min(46rem,calc(100dvh-13rem))]',
+    'ludo-frame max-lg:w-[min(calc(100vw-1rem),calc(100dvh-22.5rem))] lg:w-[min(36rem,calc(100dvh-13rem))]',
   // Call over the board as the turn comes
   banner: 'ludo-banner',
   bannerText: 'ludo-banner-text',
@@ -47,25 +41,15 @@ export const LUDO_BOARD = {
 
 /**
  * Place of each screen corner beside the board, clockwise from the top left
- * @type {Record<string, readonly string[]>}
+ * @type {readonly string[]}
  */
 
-export const LUDO_CORNER_SLOTS = {
-  cross: [
-    'right-full top-0 mr-4',
-    'left-full top-0 ml-4',
-    'left-full bottom-0 ml-4',
-    'right-full bottom-0 mr-4',
-  ],
-  star: [
-    'right-full top-0 mr-4',
-    'left-full top-0 ml-4',
-    'left-full top-1/2 ml-4 -translate-y-1/2',
-    'left-full bottom-0 ml-4',
-    'right-full bottom-0 mr-4',
-    'right-full top-1/2 mr-4 -translate-y-1/2',
-  ],
-} as const
+export const LUDO_CORNER_SLOTS = [
+  'right-full top-0 mr-4',
+  'left-full top-0 ml-4',
+  'left-full bottom-0 ml-4',
+  'right-full bottom-0 mr-4',
+] as const
 
 /**
  * Players in a line
@@ -86,6 +70,56 @@ export const LUDO_PLATE = {
   place:
     'w-max rounded-full bg-[var(--play-ludo-crown)] px-2 py-0.5 text-xs font-black text-[var(--play-ludo-felt)]',
 } as const
+
+/**
+ * Phone table: players above and below the board, the die beside the one on turn
+ * @type {Record<string, string>}
+ */
+
+export const LUDO_PHONE = {
+  // Full width, one side flush with each edge of the board
+  row: 'relative flex w-full max-w-[calc(100vw-1rem)] justify-between gap-1',
+  top: 'items-end',
+  bottom: 'items-start',
+  side: 'flex min-w-0 gap-2',
+  sideRight: 'ludo-plate-right flex-row-reverse',
+  // Name over the portrait on top, under it at the bottom
+  player: 'flex min-w-0 flex-col items-start gap-1 transition-opacity',
+  playerBottom: 'flex-col-reverse',
+  playerRight: 'items-end',
+  off: 'opacity-45 grayscale',
+  name: 'flex h-5 max-w-[7.5rem] items-center gap-1 text-sm font-bold text-white',
+  nameText: 'truncate',
+  dot: 'size-2 shrink-0 rounded-full bg-[var(--play-ludo-online)]',
+  dotAway: 'bg-[var(--play-ludo-away)]',
+  body: 'flex items-center gap-1',
+  bodyRight: 'flex-row-reverse',
+  // Pawn with the number of pawns home
+  token: 'relative grid w-11 shrink-0 place-items-center',
+  tokenPawn: 'w-8',
+  tokenCount:
+    'absolute -left-0.5 top-1/2 grid size-5 -translate-y-1/2 place-items-center rounded-full bg-black/70 text-xs font-black text-white tabular-nums',
+  tokenCountRight: 'right-[-0.125rem] left-auto',
+  // Turn clock, drawn only for the player on turn
+  ring: 'grid size-[3.25rem] shrink-0 place-items-center rounded-full p-[0.2rem]',
+  ringTurn: 'ludo-ring',
+  face: '!size-full text-xs',
+  die: 'ludo-phone-die flex min-w-12 items-center',
+  chips: 'flex h-5 items-center gap-1',
+  place:
+    'rounded-full bg-[var(--play-ludo-crown)] px-2 text-xs font-black text-[var(--play-ludo-felt)]',
+  // Pawns needed to win, between the two top players
+  goal: 'pointer-events-none absolute bottom-2 left-1/2 flex -translate-x-1/2 flex-col items-center gap-0.5',
+  goalCaption: 'text-xs font-black tracking-wide text-[var(--play-ludo-yellow)] uppercase',
+  goalFigure: 'text-xl leading-none font-black text-white tabular-nums',
+} as const
+
+/**
+ * Screen corners of each phone row, left to right
+ * @type {{ top: readonly number[], bottom: readonly number[] }}
+ */
+
+export const LUDO_PHONE_ROWS = { top: [0, 1], bottom: [3, 2] } as const
 
 /**
  * Die and pawn pieces
@@ -109,7 +143,6 @@ export const LUDO_PIECES = {
   rankLeft: 'ludo-rank-left',
   trail: 'ludo-trail',
   ghost: 'ludo-ghost',
-  ghostButton: 'ludo-ghost-button',
   pawnButton:
     'block w-full rounded-full focus-visible:outline-2 focus-visible:outline-[var(--play-ludo-board)]',
 } as const

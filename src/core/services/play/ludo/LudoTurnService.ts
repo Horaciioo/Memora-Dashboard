@@ -17,7 +17,7 @@ import {
   landOnSquare,
   legalMoves,
   ludoSettingsOf,
-  mapOf,
+  LUDO_MAP,
   stepsOf,
   nextTurn,
   pendingOf,
@@ -54,25 +54,13 @@ type JokerOffer = Extract<LudoPending, { type: 'joker' }>
  */
 
 export const openBoard = async (session: EngineSession): Promise<EngineStep> => {
-  const stored = ludoSettingsOf(session.settings)
+  const settings = ludoSettingsOf(session.settings)
   const order = session.players.toSorted(() => Math.random() - 0.5)
-  // More than four colours only fit the star board, so Chaos is switched on
-  const isCrowd = order.length > mapOf(false).corners
-  const settings = isCrowd ? { ...stored, rules: { ...stored.rules, chaos: true } } : stored
-  const map = mapOf(settings.rules.chaos)
-  const corners = map.seating[order.length] ?? map.seating[map.corners]
+  const corners = LUDO_MAP.seating[order.length] ?? LUDO_MAP.seating[LUDO_MAP.corners]
   const startsAt = openingEnd(new Date(), LUDO_SETTINGS.countdownSeconds)
   const turnEndsAt = after(startsAt, settings.turnSeconds)
 
   await prisma.$transaction([
-    ...(isCrowd
-      ? [
-          prisma.playSession.update({
-            where: { id: session.id },
-            data: { settings: settings as unknown as Prisma.InputJsonObject },
-          }),
-        ]
-      : []),
     prisma.ludoPlayer.createMany({
       data: order.map((accountId, index) => ({
         sessionId: session.id,
@@ -909,12 +897,9 @@ export const movePawn = (
     if (dice === null) throw conflict(PLAY_ERRORS.rollFirst)
 
     const pawn = readBodyInteger(raw, 'pawn')
-    // A pawn with a detour to take names where it lands, the track by default
-    const asked = typeof raw.to === 'number' ? raw.to : null
-    const options = legalMoves(boardOf(table), accountId, dice, table.settings).filter(
+    const plan = legalMoves(boardOf(table), accountId, dice, table.settings).find(
       (entry) => entry.pawn === pawn
     )
-    const plan = options.find((entry) => entry.to === asked) ?? options[0]
     if (!plan) throw conflict(PLAY_ERRORS.badPawn)
 
     return playPlan({ table, plan, dice })

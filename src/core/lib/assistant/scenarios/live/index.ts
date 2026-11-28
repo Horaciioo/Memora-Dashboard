@@ -3,8 +3,6 @@ import {
   liveAskAnswer,
   liveAskHours,
   liveRemind,
-  liveRoster,
-  liveRosterAnswer,
 } from '@/core/lib/assistant/scenarios/live/ask'
 import {
   creatorAnswer,
@@ -63,7 +61,6 @@ export const LIVE_SCENARIO: Scenario = {
     create: 'createStart',
     delete: 'deletePick',
     ask: 'liveAsk',
-    roster: 'liveRoster',
   },
   steps: {
     offer,
@@ -71,8 +68,6 @@ export const LIVE_SCENARIO: Scenario = {
     liveAsk,
     liveAskAnswer,
     liveAskHours,
-    liveRoster,
-    liveRosterAnswer,
     liveRemind,
     createStart,
     platformAnswer,

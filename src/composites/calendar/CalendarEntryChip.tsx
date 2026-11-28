@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, MouseEvent } from 'react'
 
+import { CalendarEntryFace } from '@/composites/calendar/CalendarEntryFace'
 import { CalendarEntryPreview } from '@/composites/calendar/CalendarEntryPreview'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { mobileToneOfEntry } from '@/declarations/calendar/registries'
@@ -11,7 +12,7 @@ import { ACCENT_STYLES, accentColour, accentPaint } from '@/declarations/ui/them
 import { CALENDAR_STYLES } from '@/declarations/ui/variants'
 import type { CalendarEntry } from '@/types/calendar'
 import { cn } from '@/utils/classnames'
-import { timeOf } from '@/utils/format/calendar'
+import { timeOf, titleBesideFace } from '@/utils/format/calendar'
 
 export interface CalendarEntryChipProps {
   entry: CalendarEntry
@@ -35,6 +36,8 @@ export interface CalendarEntryChipProps {
   line?: boolean
   // Overrides the start time
   timeLabel?: string
+  // Bar across several days, edges it reaches
+  stretch?: { opens: boolean; closes: boolean }
 }
 
 // Pointer rest before the preview opens
@@ -55,6 +58,7 @@ const HOVER_DELAY = 140
  * @param {boolean} [compact] - Single line
  * @param {boolean} [line] - Bullet line
  * @param {string} [timeLabel] - Shown time
+ * @param {Object} [stretch] - Edges of a bar across days
  * @return {JSX.Element}
  */
 
@@ -72,6 +76,7 @@ export const CalendarEntryChip = ({
   compact,
   line,
   timeLabel,
+  stretch,
 }: CalendarEntryChipProps) => {
   // An entry wears the colour of its creator
   // Annual review slots: grey while nobody took them, pink once someone did
@@ -97,6 +102,7 @@ export const CalendarEntryChip = ({
   // A trailing band segment carries no title
   const showsTitle = !band || opensBand || titled
   const previewable = showsTitle
+  const title = titleBesideFace(entry.title, entry.face?.name)
 
   const openPreview = (element: HTMLElement) => {
     if (!previewable) return
@@ -147,6 +153,9 @@ export const CalendarEntryChip = ({
                   ? cn(CALENDAR_STYLES.entryMuted, opaque, paint.text)
                   : cn(opaque, CALENDAR_STYLES.entryTint),
                 entry.readOnly && 'cursor-pointer',
+                stretch && CALENDAR_STYLES.stretch,
+                stretch && !stretch.opens && CALENDAR_STYLES.stretchRunsIn,
+                stretch && !stretch.closes && CALENDAR_STYLES.stretchRunsOut,
                 selected && CALENDAR_STYLES.entrySelected
               )
             : cn(
@@ -172,18 +181,30 @@ export const CalendarEntryChip = ({
       >
         {line && !band ? (
           <>
-            {!entry.allDay && (
-              <span className={CALENDAR_STYLES.lineTime}>
-                {timeLabel ?? timeOf(entry.startsAt)}
+            {(!entry.allDay || entry.face) && (
+              <span className={cn(CALENDAR_STYLES.entryHead, 'hidden sm:flex')}>
+                {!entry.allDay && (!stretch || stretch.opens) && (
+                  <span className={CALENDAR_STYLES.lineTime}>
+                    {timeLabel ?? timeOf(entry.startsAt)}
+                  </span>
+                )}
+                {entry.face && <CalendarEntryFace face={entry.face} />}
               </span>
             )}
-            <span className={CALENDAR_STYLES.lineTitle}>{entry.title}</span>
+            <span className={stretch ? CALENDAR_STYLES.stretchTitle : CALENDAR_STYLES.lineTitle}>
+              {title}
+            </span>
           </>
         ) : (
           <>
-            {!entry.allDay && (
-              <span className={cn(CALENDAR_STYLES.entryTime, band && 'hidden md:inline')}>
-                {timeLabel ?? timeOf(entry.startsAt)}
+            {(!entry.allDay || (showsTitle && entry.face)) && (
+              <span className={cn(CALENDAR_STYLES.entryHead, band && 'hidden md:flex')}>
+                {!entry.allDay && (
+                  <span className={CALENDAR_STYLES.entryTime}>
+                    {timeLabel ?? timeOf(entry.startsAt)}
+                  </span>
+                )}
+                {showsTitle && entry.face && <CalendarEntryFace face={entry.face} />}
               </span>
             )}
             {previewable && entry.rollCall && (
@@ -197,7 +218,7 @@ export const CalendarEntryChip = ({
               />
             )}
             <span className={band ? CALENDAR_STYLES.barTitle : CALENDAR_STYLES.entryTitle}>
-              {showsTitle ? entry.title : '\u00a0'}
+              {showsTitle ? title : '\u00a0'}
             </span>
           </>
         )}

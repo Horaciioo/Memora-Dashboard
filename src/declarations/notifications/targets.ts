@@ -26,6 +26,7 @@ export type NotificationTargetName =
   | 'playGame'
   | 'playGroup'
   | 'unbanRequest'
+  | 'birthday'
 
 /**
  * Where one notification leads
@@ -68,6 +69,8 @@ const NOTIFICATION_TARGET_MAP: Record<NotificationTargetName, NotificationTarget
   identity: { label: 'l’identifiant', route: () => null },
   playGame: { label: 'la partie', route: (id) => (id ? ROUTES.playSession(id) : ROUTES.play) },
   playGroup: { label: 'le groupe', route: () => ROUTES.play },
+  // Moderators have no page for it
+  birthday: { label: 'l’anniversaire', route: () => null },
   unbanRequest: {
     label: 'la demande de déban',
     route: (id) => (id ? ROUTES.unbanRequest(id) : ROUTES.unban),

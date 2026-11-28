@@ -37,6 +37,7 @@ export const MODVIEW_MOBILE_COPY = {
   unbanChat: 'Chat de {name}',
   tickerPinned: 'Épinglé : {text}',
   tickerPoll: 'Sondage : {title}',
+  tickerPrediction: 'Prédiction : {title}',
   tickerOpen: 'Voir les informations du live',
   pagesSection: 'Emplacement',
   pagesHint: 'Glisse chaque page à l’endroit où tu la veux, de la gauche vers la droite.',

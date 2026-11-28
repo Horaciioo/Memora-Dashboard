@@ -1,6 +1,6 @@
 import type { ModerationKind } from '@prisma/client'
 import { SECOND_MS } from '@/utils/constants/time'
-import { child } from '@/core/lib/platforms/twitch/payload'
+import { automodStatusOf, child } from '@/core/lib/platforms/twitch/payload'
 
 /**
  * One moderation gesture as Twitch reports it
@@ -93,11 +93,11 @@ export const logEntryOf = (
   }
 
   if (type === 'automod.message.update') {
-    const status = text(event.status)
-    if (status !== 'Approved' && status !== 'Denied') return null
+    const status = automodStatusOf(event)
+    if (status !== 'approved' && status !== 'denied') return null
 
     return {
-      kind: status === 'Approved' ? 'AUTOMOD_APPROVE' : 'AUTOMOD_DENY',
+      kind: status === 'approved' ? 'AUTOMOD_APPROVE' : 'AUTOMOD_DENY',
       externalEventId: meta.id,
       ...actor,
       targetPlatformUserId: text(event.user_id),

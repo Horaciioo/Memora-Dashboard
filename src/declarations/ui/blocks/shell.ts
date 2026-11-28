@@ -95,7 +95,6 @@ export const LEFT_SIDEBAR = {
   // Creator switch
   creatorRow: 'flex shrink-0 justify-center px-4 pb-3',
   // Search bar
-  searchRow: 'flex shrink-0 px-4',
   // Search folded to a glyph box, as wide as the shortcuts
   searchGlyph:
     'glass-panel flex h-11 w-full items-center justify-center rounded-[var(--radius-lg)] border text-[var(--color-ink-subtle)] transition-colors hover:text-[var(--color-ink)]',

@@ -24,6 +24,7 @@ export {
   ABSENCE_PAGE,
   ABSENCE_WIZARD,
   ABSENCE_REASON,
+  CHRISTMAS_TREE,
 } from '@/declarations/ui/variants/data/absences'
 export {
   JOURNAL_STYLES,

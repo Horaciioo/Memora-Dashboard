@@ -262,10 +262,10 @@ export const MODVIEW_CHAT = {
   emoteLocked: 'cursor-not-allowed opacity-35 grayscale hover:bg-transparent',
   emoteImage: 'max-h-7 max-w-7 object-contain',
   emoteToggle:
-    'flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] hover:bg-[var(--color-hover)] disabled:cursor-not-allowed disabled:opacity-35',
+    'absolute right-1 flex size-8 items-center justify-center rounded-[var(--radius-sm)] hover:bg-[var(--color-hover)] disabled:cursor-not-allowed disabled:opacity-35',
   emoteNote: 'text-xs text-[var(--color-ink-subtle)]',
-  // Right margin = padding + toggle + gap, to align with the input
-  menu: 'mr-[calc(0.75rem+2.25rem)] ml-3 mb-1 flex max-h-[28rem] flex-col overflow-y-auto rounded-[var(--radius-sm)] border-2 border-[var(--color-border)] bg-[var(--color-surface-raised)] shadow-[var(--shadow-md)]',
+  // Side margins match the composer padding
+  menu: 'mx-3 mb-1 flex max-h-[28rem] flex-col overflow-y-auto rounded-[var(--radius-sm)] border-2 border-[var(--color-border)] bg-[var(--color-surface-raised)] shadow-[var(--shadow-md)]',
   menuTitle:
     'px-3 pt-2 pb-1 text-micro font-bold tracking-wide text-[var(--color-ink-subtle)] uppercase',
   menuItem:
@@ -277,17 +277,20 @@ export const MODVIEW_CHAT = {
   menuItemOn: 'bg-[var(--color-hover)]',
   menuName: 'font-bold',
   menuHint: 'min-w-0 truncate text-xs text-[var(--color-ink-subtle)]',
+  // Pills float above the composer
+  pauseAnchor: 'relative z-10 h-0 shrink-0',
   resume:
-    'absolute bottom-24 left-1/2 -translate-x-1/2 rounded-full bg-[var(--color-ink)] px-3 py-1 text-xs font-bold text-[var(--color-surface-raised)] shadow-[var(--shadow-md)]',
+    'absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full whitespace-nowrap bg-[var(--color-ink)] px-3 py-1 text-xs font-bold text-[var(--color-surface-raised)] shadow-[var(--shadow-md)]',
   // Hover pause, never in the way
   paused:
-    'pointer-events-none absolute bottom-24 left-1/2 -translate-x-1/2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-raised)] px-3 py-1 text-xs font-bold text-[var(--color-ink-subtle)] shadow-[var(--shadow-sm)]',
+    'pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-raised)] px-3 py-1 text-xs font-bold text-[var(--color-ink-subtle)] shadow-[var(--shadow-sm)]',
   quick:
     'flex gap-3 border-t border-[var(--color-border)] px-3 pt-2 text-xs font-bold text-[var(--color-ink-subtle)]',
   composer: 'flex flex-col gap-2 p-3 pt-2',
   input:
-    'min-w-0 flex-1 rounded-[var(--radius-sm)] border-2 border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm outline-none focus:border-[var(--color-ink-subtle)] disabled:cursor-not-allowed disabled:opacity-60',
-  composerRow: 'flex items-center gap-1',
+    'min-w-0 flex-1 rounded-[var(--radius-sm)] border-2 border-[var(--color-border)] bg-[var(--color-surface)] py-2 pr-11 pl-3 text-sm outline-none focus:border-[var(--color-ink-subtle)] disabled:cursor-not-allowed disabled:opacity-60',
+  // The emote toggle sits inside the box
+  composerRow: 'relative flex items-center',
 } as const
 
 /**
@@ -300,6 +303,29 @@ export const MODVIEW_WARN = {
   field: 'min-h-28 w-full',
   quote:
     'rounded-[var(--radius-md)] bg-[var(--color-surface-sunken)] px-3 py-2 text-sm text-[var(--color-ink-subtle)]',
+} as const
+
+/**
+ * Saved reasons of the sanction box: picks left, free text right
+ * @type {Record<string, string>}
+ */
+
+export const MODVIEW_REASONS = {
+  columns: 'flex flex-col gap-4 md:grid md:grid-cols-[17rem_minmax(0,1fr)] md:gap-5',
+  picks: 'flex min-w-0 flex-col gap-2',
+  head: 'text-xs font-bold tracking-wide text-[var(--color-ink-subtle)] uppercase',
+  pick: 'flex min-h-14 w-full min-w-0 flex-col justify-center rounded-[var(--radius-md)] border border-[var(--color-border-strong)] px-3 py-2 text-left transition-colors enabled:hover:bg-[var(--color-hover)] disabled:cursor-not-allowed disabled:opacity-50',
+  pickOn: 'border-[var(--color-ink)] bg-[var(--color-hover)]',
+  pickTitle: 'flex w-full min-w-0 items-center gap-2 text-sm font-bold',
+  pickName: 'min-w-0 truncate',
+  pickText: 'w-full truncate text-caption text-[var(--color-ink-subtle)]',
+  last: 'md:mt-auto',
+  empty: 'text-sm text-[var(--color-ink-subtle)] italic',
+  write: 'flex min-w-0 flex-col gap-3',
+  menus: 'flex flex-col gap-2',
+  // Takes the height left by the picks
+  field: 'min-h-32 w-full md:min-h-48 md:flex-1',
+  star: 'h-5 w-5',
 } as const
 
 /**
@@ -456,9 +482,15 @@ export const MODVIEW_USER = {
   // Hour on the left, aligned with the first row of text
   lineTime:
     'shrink-0 pt-px font-[family-name:var(--font-mono)] text-micro text-[var(--twitch-muted)] tabular-nums',
-  // Sanction among the messages, plain text
-  lineSanction: 'font-bold text-[var(--twitch-muted)]',
+  // Sanction among the messages, tinted by its kind
+  lineSanction: 'font-bold',
+  // Kind without a tint of its own
+  lineSanctionPlain: 'text-[var(--color-ink)]',
   lineHold: 'text-[var(--color-ink-accent)]',
+  // Moderator portrait beside their gesture
+  face: 'align-middle',
+  faceTarget: 'inline-flex rounded-full',
+  lineFace: '-my-1 ml-2',
   lineTag: 'ml-1.5 text-xs font-bold text-[var(--twitch-muted)]',
   more: 'mx-auto my-2 block text-xs font-bold text-[var(--color-ink-accent)] hover:underline',
   note: 'pb-2 text-xs text-[var(--twitch-muted)]',

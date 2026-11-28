@@ -14,6 +14,7 @@ import { PAGE_STYLES } from '@/declarations/ui/variants'
 import { workViewer } from '@/core/services/work/visibility'
 import { Permissions } from '@/utils/constants/permissions'
 import { CalendarKinds } from '@/utils/constants/workflow'
+import { cn } from '@/utils/classnames'
 import { gridRange, monthGrid, toDayKey } from '@/utils/format/calendar'
 
 export const metadata: Metadata = { title: CALENDAR_COPY.title }
@@ -85,7 +86,7 @@ export default async function CalendarPage({
     canAnnounceLive && preset === LIVE_PRESET ? await readLiveTemplateId() : null
 
   return (
-    <div className={PAGE_STYLES.wrapper}>
+    <div className={cn(PAGE_STYLES.wrapper, 'calendar-bleed md:gap-4')}>
       <PageHeader title={CALENDAR_COPY.title} />
       <CalendarBoard
         initialEntries={window}

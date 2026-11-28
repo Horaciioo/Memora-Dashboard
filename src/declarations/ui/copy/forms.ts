@@ -1,3 +1,4 @@
+import { DATE_COPY } from '@/declarations/ui/dates'
 import type { IconName } from '@/declarations/ui/icons'
 import type { NounGender } from '@/utils/format/grammar'
 
@@ -125,7 +126,7 @@ export const PICKER_COPY = {
   pickYear: 'Choisir le mois et l’année',
   previousMonth: 'Mois précédent',
   nextMonth: 'Mois suivant',
-  today: 'Aujourd’hui',
+  today: DATE_COPY.todayTitle,
   clear: 'Effacer',
   time: 'Heure',
   start: 'de début',

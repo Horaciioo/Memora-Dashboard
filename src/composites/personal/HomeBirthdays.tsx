@@ -7,6 +7,7 @@ import { ICONS } from '@/declarations/ui/icons'
 import { HOME_PLAN } from '@/declarations/ui/variants'
 import type { HomeBirthday } from '@/types/personal'
 import { CalendarLayers } from '@/utils/constants/workflow'
+import { formatShortDay } from '@/utils/format/time/dates'
 
 export interface HomeBirthdaysProps {
   birthdays: HomeBirthday[]
@@ -37,12 +38,7 @@ export const HomeBirthdays = ({ birthdays }: HomeBirthdaysProps) => {
               className={HOME_PLAN.row}
             >
               <CakeIcon className={HOME_PLAN.glyph} aria-hidden="true" />
-              <span className={HOME_PLAN.birthdayDate}>
-                {new Date(birthday.day).toLocaleDateString('fr-FR', {
-                  day: 'numeric',
-                  month: 'short',
-                })}
-              </span>
+              <span className={HOME_PLAN.birthdayDate}>{formatShortDay(birthday.day)}</span>
               <span className={HOME_PLAN.birthdayName}>{birthday.displayName}</span>
             </Link>
           ))}

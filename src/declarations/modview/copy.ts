@@ -190,7 +190,6 @@ export const MODVIEW_USER_COPY = {
     DENIED: 'AutoMod, refusé',
   },
   mergeHistory: 'Fusionner les messages et les sanctions dans la fiche',
-  sanctionBy: 'par {name}',
   imported: 'Importé',
   notesEmptyTitle: 'Aucune note sur ce viewer',
   notesEmptyAction: 'Écrire une première note',
@@ -270,6 +269,31 @@ export const MODVIEW_COMMAND_COPY = {
 } as const
 
 /**
+ * Copy shared by polls and predictions
+ * @type {Record<string, string>}
+ */
+
+export const MODVIEW_VOTE_COPY = {
+  startedBy: 'lancé par {name}',
+  startedOnTwitch: 'lancé depuis Twitch',
+  fold: 'Plier',
+  unfold: 'Déplier',
+  left: '{clock} restantes',
+  duration: 'Durée',
+  seconds: '{count} s',
+  minutes: '{count} min',
+  removeChoice: 'Retirer ce choix',
+  cancel: 'Annuler',
+  deniedClose: 'Compris',
+  pollRunning: 'Un sondage est déjà en cours.',
+  noPoll: 'Aucun sondage en cours.',
+  pollNoCreator:
+    'Le créateur doit relier son compte Twitch à Memora pour que l’on puisse lancer un sondage.',
+  predictionNoCreator:
+    'Le créateur doit relier à nouveau son compte Twitch à Memora pour que l’on puisse gérer une prédiction.',
+} as const
+
+/**
  * Copy of polls
  * @type {Record<string, string>}
  */
@@ -277,16 +301,11 @@ export const MODVIEW_COMMAND_COPY = {
 export const MODVIEW_POLL_COPY = {
   title: 'Sondage',
   results: 'Résultats du sondage',
-  startedBy: 'lancé par {name}',
-  startedOnTwitch: 'lancé depuis Twitch',
   end: 'Terminer',
-  fold: 'Plier',
-  unfold: 'Déplier',
   vote: '{count} vote',
   votes: '{count} votes',
   voter: '{count} votant',
   voters: '{count} votants',
-  left: '{clock} restantes',
   finished: 'Terminé',
   createTitle: 'Créer un sondage',
   question: 'Question',
@@ -294,19 +313,49 @@ export const MODVIEW_POLL_COPY = {
   choices: 'Choix',
   choice: 'Choix {rank}',
   addChoice: 'Ajouter un choix',
-  removeChoice: 'Retirer ce choix',
-  duration: 'Durée',
-  minutes: '{count} min',
   points: 'Votes supplémentaires avec les points de chaîne',
   pointsCost: 'Points par vote supplémentaire',
-  cancel: 'Annuler',
   start: 'Lancer le sondage',
   deniedTitle: 'Sondage',
   denied: 'Tu n’as pas la permission d’effectuer un sondage, désolé !',
-  deniedClose: 'Compris',
-  running: 'Un sondage est déjà en cours.',
-  noCreator:
-    'Le créateur doit relier son compte Twitch à Memora pour que l’on puisse lancer un sondage.',
+} as const
+
+/**
+ * Copy of predictions
+ * @type {Record<string, string>}
+ */
+
+export const MODVIEW_PREDICTION_COPY = {
+  title: 'Prédiction',
+  locked: 'Votes fermés',
+  resolved: 'Résultat de la prédiction',
+  canceled: 'Prédiction annulée',
+  createTitle: 'Créer une prédiction',
+  manageTitle: 'Gérer la prédiction',
+  question: 'Titre',
+  questionPlaceholder: 'Que va-t-il se passer ?',
+  outcomes: 'Résultats possibles',
+  outcome: 'Résultat {rank}',
+  addOutcome: 'Ajouter un résultat',
+  duration: 'Durée pour voter',
+  start: 'Lancer la prédiction',
+  voter: '{count} participant',
+  voters: '{count} participants',
+  points: '{count} pts',
+  ratio: '1:{ratio}',
+  waiting: 'En attente du résultat',
+  paid: 'Points distribués',
+  refunded: 'Points remboursés',
+  lock: 'Fermer les votes',
+  pick: 'Choisir le résultat',
+  pickHint: 'Choisis le résultat gagnant',
+  confirmWinner: 'Distribuer les points à « {outcome} » ?',
+  confirm: 'Confirmer',
+  refund: 'Annuler et rembourser',
+  confirmRefund: 'Annuler la prédiction et rembourser les points ?',
+  back: 'Retour',
+  deniedTitle: 'Prédiction',
+  denied: 'Tu n’as pas la permission de gérer une prédiction, désolé !',
 } as const
 
 /**
@@ -342,7 +391,6 @@ export const MODVIEW_HISTORY_COPY = {
   propose: 'Suite : {offense}, palier {n}',
   fromPanel: 'Panel',
   offPanel: 'Hors panel',
-  by: 'par {name}',
 } as const
 
 /**

@@ -60,6 +60,7 @@ export const readPanel = async (
       examples: toLines(row.example),
       tolerated: toLines(row.toleratedExample),
       keywords: toLines(row.keywords),
+      warningExample: row.warningExample,
     }
   })
 

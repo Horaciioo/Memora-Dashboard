@@ -39,6 +39,8 @@ export const Tip = ({ label, className, floating, below, children }: TipProps) =
         className={cn(TIP.wrapper, className)}
         onMouseEnter={(event) => setAnchor(event.currentTarget.getBoundingClientRect())}
         onMouseLeave={() => setAnchor(null)}
+        onFocus={(event) => setAnchor(event.currentTarget.getBoundingClientRect())}
+        onBlur={() => setAnchor(null)}
       >
         {children}
         {anchor && (

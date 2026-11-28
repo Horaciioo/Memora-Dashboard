@@ -1,11 +1,13 @@
 import {
   askPeriod,
+  kindAnswer,
   periodAnswer,
   reasonAnswer,
   reasonText,
   retryAnswer,
   saveCreate,
   startCreate,
+  themeAnswer,
 } from '@/core/lib/assistant/scenarios/absence/create'
 import {
   deleteAnswer,
@@ -68,6 +70,8 @@ export const ABSENCE_SCENARIO: Scenario = {
     askPeriod,
     periodAnswer,
     retryAnswer,
+    kindAnswer,
+    themeAnswer,
     reasonAnswer,
     reasonText,
     saveCreate,

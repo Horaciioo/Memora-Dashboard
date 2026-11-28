@@ -1,4 +1,5 @@
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
+import { playPrediction } from '@/core/lib/modview/predictionScene'
 import type { ChatOptionName } from '@/declarations/modview/registries'
 import { TWITCH_EVENT_COPY } from '@/declarations/platforms/copy'
 import type {
@@ -12,6 +13,7 @@ import type {
   ModViewState,
   ModViewTarget,
   LivePoll,
+  LivePrediction,
   PinnedMessage,
   UnbanRequest,
 } from '@/types/modview'
@@ -49,6 +51,7 @@ export type SceneEvent =
     }
   | { kind: 'pin'; pin: PinnedMessage | null }
   | { kind: 'poll'; poll: LivePoll | null }
+  | { kind: 'prediction'; prediction: LivePrediction | null }
   | { kind: 'chatOption'; option: ChatOptionName; enabled: boolean }
 
 /**
@@ -309,6 +312,8 @@ export const applySceneEvent = (
       return { ...state, view: { ...view, pinned: event.pin } }
     case 'poll':
       return { ...state, view: { ...view, poll: event.poll } }
+    case 'prediction':
+      return { ...state, view: { ...view, prediction: event.prediction } }
     case 'chatMenu':
       return {
         ...state,
@@ -560,7 +565,13 @@ export const applySceneIntent = (
     case 'pollEnd':
       return applySceneEvent(state, {
         kind: 'poll',
-        poll: view.poll ? { ...view.poll, status: 'ended' } : null,
+        poll: view.poll && !intent.archive ? { ...view.poll, status: 'ended' } : null,
+      })
+    case 'prediction':
+    case 'predictionEnd':
+      return applySceneEvent(state, {
+        kind: 'prediction',
+        prediction: playPrediction(view.prediction, intent, actor),
       })
     case 'say':
       return applySceneEvent(state, {

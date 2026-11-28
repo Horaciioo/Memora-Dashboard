@@ -31,27 +31,6 @@ export const LIVE_VARIANTS = {
     'D’accord, je leur dis que ça ne sera pas possible.',
     'Compris, je leur transmets ton absence.',
   ],
-  // For the ones who run the live
-  declared: [
-    '{name} a déclaré être présent ce soir pour {title} !',
-    '{name} sera là pour {title} !',
-    'Bonne nouvelle : {name} confirme sa présence pour {title}.',
-  ],
-  fullList: [
-    'Tu veux la liste complète ?',
-    'Je te donne la liste complète ?',
-    'Tu veux voir où en est toute l’équipe ?',
-  ],
-  listIntro: [
-    'Voilà où en est l’équipe pour {title} :',
-    'Voici le point sur {title} :',
-    'Pour {title}, ça donne ça :',
-  ],
-  remind: [
-    'Est-ce que tu veux qu’on relance les non-réponses ? Cela leur enverra une notification Push !',
-    'Je relance ceux qui n’ont pas répondu ? Ils recevront une notification Push.',
-    'Tu veux que je relance les non-réponses ? Ils auront une notification Push.',
-  ],
   reminded: [
     'C’est parti, je les ai relancés.',
     'Relance envoyée !',
@@ -61,12 +40,4 @@ export const LIVE_VARIANTS = {
     'Ils ont déjà été relancés il y a peu, laissons-leur un peu de temps.',
     'Une relance vient de partir, on attend un peu avant la suivante.',
   ],
-  nobodyWaiting: [
-    'Tout le monde a répondu, rien à relancer.',
-    'Plus personne n’est en attente de réponse.',
-  ],
-  groupPresent: 'Les modos présents',
-  groupAbsent: 'Les modos absents',
-  groupPending: 'Ceux qui n’ont pas répondu présent',
-  groupLeave: 'Ceux sous absence déclarée',
 } as const

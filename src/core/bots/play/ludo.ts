@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { latest, pauseAfter } from '@/core/bots/play/random'
-import { autoMove, legalMoves, mapOf } from '@/core/lib/play/ludo'
+import { autoMove, legalMoves, LUDO_MAP } from '@/core/lib/play/ludo'
 import type { ludoView } from '@/core/services/play/ludo/LudoViewService'
 import { PLAY_BOT_SETTINGS } from '@/declarations/play/bots'
 import type { PlayBotStrategy } from '@/types/play'
@@ -54,12 +54,9 @@ export const LUDO_BOT: PlayBotStrategy = {
           ? { ...player, pawns: player.pawns.slice(0, board.settings.pawns) }
           : player
       )
-    const plan = autoMove(
-      legalMoves(seats, botId, board.dice, board.settings),
-      mapOf(board.settings.rules.chaos)
-    )
+    const plan = autoMove(legalMoves(seats, botId, board.dice, board.settings), LUDO_MAP)
     if (!plan) return null
 
-    return { key: `move:${board.rev}`, raw: { type: 'move', pawn: plan.pawn, to: plan.to }, at }
+    return { key: `move:${board.rev}`, raw: { type: 'move', pawn: plan.pawn }, at }
   },
 }

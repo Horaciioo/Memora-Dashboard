@@ -68,6 +68,30 @@ export const AbsenceStatuses = {
 export type AbsenceStatusName = (typeof AbsenceStatuses)[keyof typeof AbsenceStatuses]
 
 /**
+ * How far a member steps back
+ * @type {Record<string, string>}
+ */
+
+export const AbsenceKinds = {
+  Partial: 'PARTIAL',
+  Full: 'FULL',
+} as const
+
+export type AbsenceKindName = (typeof AbsenceKinds)[keyof typeof AbsenceKinds]
+
+/**
+ * Look an absence wears
+ * @type {Record<string, string>}
+ */
+
+export const AbsenceThemes = {
+  Christmas: 'CHRISTMAS',
+  Classic: 'CLASSIC',
+} as const
+
+export type AbsenceThemeName = (typeof AbsenceThemes)[keyof typeof AbsenceThemes]
+
+/**
  * Where a member stands on a roll-call
  * @type {Record<string, string>}
  */

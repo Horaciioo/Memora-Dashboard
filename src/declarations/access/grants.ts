@@ -160,6 +160,11 @@ export const GRANT_ADDITIONS: readonly GrantAddition[] = [
     roleDenies: { [MemberRoles.Junior]: [Permissions.LivePoll] },
   },
   {
+    key: 'live-prediction',
+    grants: { [MemberRoles.Moderateur]: [Permissions.LivePrediction] },
+    roleDenies: { [MemberRoles.Junior]: [Permissions.LivePrediction] },
+  },
+  {
     key: 'live-shared-words',
     grants: { [MemberRoles.Moderateur]: [Permissions.LiveSharedWords] },
     roleDenies: { [MemberRoles.Junior]: [Permissions.LiveSharedWords] },

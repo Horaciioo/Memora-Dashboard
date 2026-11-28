@@ -6,7 +6,6 @@ import { PlayGameArt } from '@/composites/play/brand/PlayGameArt'
 import { ROUTES } from '@/declarations/navigation'
 import { HOME_PLAY_COPY, HOME_PLAY_NEW } from '@/declarations/personal/play'
 import { PLAY_GAMES, playKeysOf } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
 import { HOME_PLAY as STYLES } from '@/declarations/ui/variants'
 
 /**
@@ -15,8 +14,6 @@ import { HOME_PLAY as STYLES } from '@/declarations/ui/variants'
  */
 
 export const HomePlay = () => {
-  const Next = ICONS.next
-
   return (
     <Section title={HOME_PLAY_COPY.title} bare>
       <div className={STYLES.games}>
@@ -35,12 +32,6 @@ export const HomePlay = () => {
             </span>
           </Link>
         ))}
-      </div>
-      <div className={STYLES.openRow}>
-        <Link href={ROUTES.play} className={STYLES.open}>
-          {HOME_PLAY_COPY.open}
-          <Next className={STYLES.moreGlyph} aria-hidden="true" />
-        </Link>
       </div>
     </Section>
   )

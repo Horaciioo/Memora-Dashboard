@@ -1,6 +1,6 @@
 {
   "minPlayers": 1,
-  "maxPlayers": 6,
+  "maxPlayers": 4,
   "countdownSeconds": 5,
   "pawns": {
     "default": 4,

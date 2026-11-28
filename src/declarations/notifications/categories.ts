@@ -18,6 +18,7 @@ export type PushCategoryName =
   | 'announcements'
   | 'play'
   | 'unban'
+  | 'birthdays'
 
 /**
  * How one push family reads in the settings
@@ -83,6 +84,11 @@ const PUSH_CATEGORY_MAP: Record<PushCategoryName, PushCategoryOption> = {
     label: 'Déban.',
     description: 'Les demandes de déban Discord qui arrivent ou qu’on te confie.',
     icon: 'unlock',
+  },
+  birthdays: {
+    label: 'Anniversaires',
+    description: 'Chaque matin à 6 h. Coupée, rien n’arrive, même dans la cloche.',
+    icon: 'birthday',
   },
   announcements: {
     label: 'Annonces et accès',
@@ -150,4 +156,5 @@ export const PUSH_CATEGORY_OF_KIND: Record<NotificationKindName, PushCategoryNam
   PlayFollowedStarted: 'play',
   UnbanSubmitted: 'unban',
   UnbanAssigned: 'unban',
+  BirthdayToday: 'birthdays',
 }

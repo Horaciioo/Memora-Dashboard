@@ -6,12 +6,11 @@ import { Button } from '@/components/elements/actions/Button'
 import { Input } from '@/components/elements/forms/inputs/Input'
 import { Toggle } from '@/components/elements/forms/inputs/Toggle'
 import { Dialog } from '@/components/structures/overlays/Dialog'
-import { MODVIEW_POLL_COPY } from '@/declarations/modview/copy'
+import { VoteAnswers, VoteDurations } from '@/composites/modview/VoteFields'
+import { MODVIEW_POLL_COPY, MODVIEW_VOTE_COPY } from '@/declarations/modview/copy'
 import { POLL_DURATIONS, POLL_LIMITS } from '@/declarations/modview/polls'
-import { ICONS } from '@/declarations/ui/icons'
 import { MODVIEW_POLL } from '@/declarations/ui/variants'
 import type { ModViewIntent } from '@/types/modview'
-import { cn } from '@/utils/classnames'
 import { MINUTE_SECONDS } from '@/utils/constants/time'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 
@@ -32,10 +31,9 @@ export const PollDialog = ({ onStart, onClose }: PollDialogProps) => {
   const [choices, setChoices] = useState<string[]>(
     Array.from({ length: POLL_LIMITS.minChoices }, () => '')
   )
-  const [minutes, setMinutes] = useState(LIVE_SETTINGS.pollDefaultMinutes)
+  const [seconds, setSeconds] = useState(LIVE_SETTINGS.pollDefaultMinutes * MINUTE_SECONDS)
   const [hasPoints, setHasPoints] = useState(false)
   const [points, setPoints] = useState<number>(POLL_LIMITS.defaultPoints)
-  const CloseIcon = ICONS.close
 
   const filled = choices.map((choice) => choice.trim()).filter(Boolean)
   const canStart = title.trim() !== '' && filled.length >= POLL_LIMITS.minChoices
@@ -46,7 +44,7 @@ export const PollDialog = ({ onStart, onClose }: PollDialogProps) => {
       kind: 'poll',
       title: title.trim(),
       choices: filled,
-      seconds: minutes * MINUTE_SECONDS,
+      seconds,
       ...(hasPoints ? { points } : {}),
     })
     onClose()
@@ -60,7 +58,7 @@ export const PollDialog = ({ onStart, onClose }: PollDialogProps) => {
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            {MODVIEW_POLL_COPY.cancel}
+            {MODVIEW_VOTE_COPY.cancel}
           </Button>
           <Button variant="primary" disabled={!canStart} onClick={start}>
             {MODVIEW_POLL_COPY.start}
@@ -80,62 +78,25 @@ export const PollDialog = ({ onStart, onClose }: PollDialogProps) => {
           />
         </label>
 
-        <div className={MODVIEW_POLL.field}>
-          <span className={MODVIEW_POLL.label}>{MODVIEW_POLL_COPY.choices}</span>
-          {choices.map((choice, index) => (
-            <div key={index} className={MODVIEW_POLL.choiceRow}>
-              <Input
-                value={choice}
-                maxLength={POLL_LIMITS.choiceLength}
-                aria-label={MODVIEW_POLL_COPY.choice.replace('{rank}', String(index + 1))}
-                placeholder={MODVIEW_POLL_COPY.choice.replace('{rank}', String(index + 1))}
-                onChange={(event) =>
-                  setChoices(choices.map((old, at) => (at === index ? event.target.value : old)))
-                }
-              />
-              {choices.length > POLL_LIMITS.minChoices && (
-                <button
-                  type="button"
-                  className={MODVIEW_POLL.fold}
-                  aria-label={MODVIEW_POLL_COPY.removeChoice}
-                  title={MODVIEW_POLL_COPY.removeChoice}
-                  onClick={() => setChoices(choices.filter((_, at) => at !== index))}
-                >
-                  <CloseIcon className={MODVIEW_POLL.foldIcon} aria-hidden="true" />
-                </button>
-              )}
-            </div>
-          ))}
-          {choices.length < POLL_LIMITS.maxChoices && (
-            <button
-              type="button"
-              className={MODVIEW_POLL.addChoice}
-              onClick={() => setChoices([...choices, ''])}
-            >
-              {MODVIEW_POLL_COPY.addChoice}
-            </button>
-          )}
-        </div>
+        <VoteAnswers
+          label={MODVIEW_POLL_COPY.choices}
+          fieldName={MODVIEW_POLL_COPY.choice}
+          addLabel={MODVIEW_POLL_COPY.addChoice}
+          answers={choices}
+          bounds={{
+            min: POLL_LIMITS.minChoices,
+            max: POLL_LIMITS.maxChoices,
+            length: POLL_LIMITS.choiceLength,
+          }}
+          onChange={setChoices}
+        />
 
-        <div className={MODVIEW_POLL.field}>
-          <span className={MODVIEW_POLL.label}>{MODVIEW_POLL_COPY.duration}</span>
-          <div className={MODVIEW_POLL.durations}>
-            {POLL_DURATIONS.map((value) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={value === minutes}
-                className={cn(
-                  MODVIEW_POLL.duration,
-                  value === minutes ? MODVIEW_POLL.durationOn : MODVIEW_POLL.durationOff
-                )}
-                onClick={() => setMinutes(value)}
-              >
-                {MODVIEW_POLL_COPY.minutes.replace('{count}', String(value))}
-              </button>
-            ))}
-          </div>
-        </div>
+        <VoteDurations
+          label={MODVIEW_VOTE_COPY.duration}
+          options={POLL_DURATIONS.map((value) => value * MINUTE_SECONDS)}
+          seconds={seconds}
+          onPick={setSeconds}
+        />
 
         <div className={MODVIEW_POLL.pointsRow}>
           <span className={MODVIEW_POLL.pointsLabel}>{MODVIEW_POLL_COPY.points}</span>

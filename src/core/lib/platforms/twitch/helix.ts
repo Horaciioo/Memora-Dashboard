@@ -1,4 +1,5 @@
 import type { HelixPoll } from '@/core/lib/modview/poll'
+import type { HelixPrediction } from '@/core/lib/modview/prediction'
 import { PlatformError, platformRequest } from '@/core/lib/platforms/http'
 import { helixHeaders, readTwitchAppToken } from '@/core/lib/platforms/twitch/oauth'
 import { HELIX_PATHS, TWITCH_ENDPOINTS, TWITCH_LIMITS } from '@/declarations/platforms/twitch'
@@ -215,7 +216,35 @@ export const helixCallOf = (
         method: 'PATCH',
         path: HELIX_PATHS.polls,
         query: {},
-        body: { broadcaster_id: seat.broadcasterId, id: intent.pollId, status: 'TERMINATED' },
+        body: {
+          broadcaster_id: seat.broadcasterId,
+          id: intent.pollId,
+          status: intent.archive ? 'ARCHIVED' : 'TERMINATED',
+        },
+      }
+    case 'prediction':
+      return {
+        method: 'POST',
+        path: HELIX_PATHS.predictions,
+        query: {},
+        body: {
+          broadcaster_id: seat.broadcasterId,
+          title: intent.title,
+          outcomes: intent.outcomes.map((title) => ({ title })),
+          prediction_window: intent.seconds,
+        },
+      }
+    case 'predictionEnd':
+      return {
+        method: 'PATCH',
+        path: HELIX_PATHS.predictions,
+        query: {},
+        body: {
+          broadcaster_id: seat.broadcasterId,
+          id: intent.predictionId,
+          status: intent.status,
+          ...(intent.winnerId ? { winning_outcome_id: intent.winnerId } : {}),
+        },
       }
   }
 }
@@ -776,6 +805,22 @@ export const readLatestPoll = async (seat: TwitchSeat): Promise<HelixPoll | null
   const answer = await runHelix<{ data: HelixPoll[] }>(seat, {
     method: 'GET',
     path: HELIX_PATHS.polls,
+    query: { broadcaster_id: seat.broadcasterId, first: '1' },
+  })
+
+  return answer?.data[0] ?? null
+}
+
+/**
+ * Latest prediction of the channel, read with its owner's token
+ * @param {TwitchSeat} seat - Channel owner's seat
+ * @return {Promise<HelixPrediction | null>} - Prediction
+ */
+
+export const readLatestPrediction = async (seat: TwitchSeat): Promise<HelixPrediction | null> => {
+  const answer = await runHelix<{ data: HelixPrediction[] }>(seat, {
+    method: 'GET',
+    path: HELIX_PATHS.predictions,
     query: { broadcaster_id: seat.broadcasterId, first: '1' },
   })
 
