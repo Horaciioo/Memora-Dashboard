@@ -5,7 +5,7 @@ import type { LudoGame, LudoPlayer } from '@prisma/client'
 
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
-import { effectsOf, ludoSettingsOf, mapOf } from '@/core/lib/play/ludo'
+import { effectsOf, LUDO_MAP, ludoSettingsOf } from '@/core/lib/play/ludo'
 import type {
   ChaosSeat,
   LudoEffects,
@@ -98,7 +98,7 @@ export const withTable = (
       tx,
       session,
       settings,
-      map: mapOf(settings.rules.chaos),
+      map: LUDO_MAP,
       table,
       rows: read,
       seats: read,

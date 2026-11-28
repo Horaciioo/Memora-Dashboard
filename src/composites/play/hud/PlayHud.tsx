@@ -33,8 +33,6 @@ export interface PlayHudProps {
   isCompact?: boolean
   // Wider info card when the game has room for it
   isWide?: boolean
-  // Info card on the left edge instead of the centre
-  isStart?: boolean
   // Keys stuck to the right edge on a phone
   isFlush?: boolean
   // Block on the left, level with the table
@@ -58,7 +56,6 @@ export const PlayHud = ({
   hasStrip = true,
   isCompact = false,
   isWide = false,
-  isStart = false,
   isFlush = false,
   lead,
   children,
@@ -114,11 +111,9 @@ export const PlayHud = ({
                 ? PLAY_HUD.cardSlim
                 : hasStrip
                   ? PLAY_HUD.card
-                  : isStart
-                    ? PLAY_HUD.cardStart
-                    : isWide
-                      ? PLAY_HUD.cardWide
-                      : PLAY_HUD.cardAlone
+                  : isWide
+                    ? PLAY_HUD.cardWide
+                    : PLAY_HUD.cardAlone
             }
           >
             {shown.map((block, index) => (

@@ -76,7 +76,6 @@ export const LudoHud = ({
       blocks={isPhone ? [] : blocks}
       rows={rows}
       hasStrip={false}
-      isStart={map.corners > 4}
     />
   )
 }

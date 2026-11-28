@@ -1,18 +1,7 @@
-import { mapOf } from '@/core/lib/play/ludo/maps'
+import { LUDO_MAP } from '@/core/lib/play/ludo/maps'
 import type { LudoMap } from '@/core/lib/play/ludo/maps'
 import type { LudoGameSettings } from '@/core/lib/play/ludo/settings'
-import {
-  baseStep,
-  BRANCH_STEP,
-  isBranchSquare,
-  detourKindOf,
-  isBranchStep,
-  isHomeStep,
-  isOnTrack,
-  placeOf,
-  squareOf,
-  YARD_STEP,
-} from '@/core/lib/play/ludo/track'
+import { isHomeStep, isOnTrack, placeOf, squareOf, YARD_STEP } from '@/core/lib/play/ludo/track'
 
 /**
  * Colour in play as the rules read it
@@ -49,19 +38,17 @@ export interface LudoPlan {
   isExit: boolean
   isHome: boolean
   isSafe: boolean
-  // Kind of the detour taken, null on the track
-  detour?: 'bonus' | 'malus' | null
 }
 
 // Weight of each gain when the move is picked for a player
-const AUTO_WEIGHTS = { capture: 100, home: 80, exit: 60, safe: 20, progress: 10, detour: 25 }
+const AUTO_WEIGHTS = { capture: 100, home: 80, exit: 60, safe: 20, progress: 10 }
 
 /**
  * Pawns of the others standing on a place
  * @param {LudoMap} map - Board
  * @param {LudoSeat[]} seats - Board
  * @param {string} moverId - Player moving
- * @param {string} place - Place name, a track square or its detour
+ * @param {string} place - Place name
  * @return {LudoTaken[][]} - Groups by owner
  */
 
@@ -83,7 +70,7 @@ const rivalsOn = (map: LudoMap, seats: LudoSeat[], moverId: string, place: strin
  * @param {LudoSeat[]} input.seats - Board
  * @param {LudoSeat} input.mover - Player moving
  * @param {number} input.pawn - Pawn index
- * @param {number} input.to - Step landed on, flagged when on a detour
+ * @param {number} input.to - Step landed on
  * @param {boolean} input.isExit - Pawn leaves its yard
  * @param {LudoGameSettings} input.settings - Rules
  * @return {LudoPlan | null} - Plan
@@ -104,7 +91,7 @@ const landing = ({
   isExit: boolean
   settings: LudoGameSettings
 }): LudoPlan | null => {
-  const map = mapOf(settings.rules.chaos)
+  const map = LUDO_MAP
   const { safeSquares } = settings.rules
 
   // Who stands on the landing place
@@ -130,22 +117,21 @@ const landing = ({
     isExit,
     isHome: to === map.goal,
     isSafe: safeSquares && isSafe,
-    detour: isBranchStep(to) && !isExit ? detourKindOf(map, squareOf(map, mover.corner, to)) : null,
   }
 }
 
 /**
- * Plans of one pawn: the track, and a detour when the die lands in one's span
+ * Plan of one pawn for a die
  * @param {Object} input - Move
  * @param {LudoSeat[]} input.seats - Board
  * @param {LudoSeat} input.mover - Player moving
  * @param {number} input.pawn - Pawn index
  * @param {number} input.dice - Die face
  * @param {LudoGameSettings} input.settings - Rules
- * @return {LudoPlan[]} - Plans, none when the die forbids it
+ * @return {LudoPlan | null} - Plan, null when the die forbids it
  */
 
-const plansOf = ({
+const planOf = ({
   seats,
   mover,
   pawn,
@@ -157,42 +143,17 @@ const plansOf = ({
   pawn: number
   dice: number
   settings: LudoGameSettings
-}): LudoPlan[] => {
-  const map = mapOf(settings.rules.chaos)
+}): LudoPlan | null => {
   const from = mover.pawns[pawn]
-  if (isHomeStep(map, from)) return []
+  if (isHomeStep(LUDO_MAP, from)) return null
   const isExit = from <= YARD_STEP
-  if (isExit && !settings.exitFaces.includes(dice)) return []
+  if (isExit && !settings.exitFaces.includes(dice)) return null
 
   // Exact count only: past the goal, the pawn stays put
-  const base = isExit ? 0 : baseStep(from) + dice
-  if (base > map.goal) return []
-  const common = { seats, mover, pawn, isExit, settings }
+  const to = isExit ? 0 : from + dice
+  if (to > LUDO_MAP.goal) return null
 
-  // The start square stands on the detour: a pawn leaving its yard lands there
-  if (isExit && map.branch)
-    return [landing({ ...common, to: BRANCH_STEP })].filter(
-      (plan): plan is LudoPlan => plan !== null
-    )
-  const isInSpan = isOnTrack(map, base) && isBranchSquare(map, squareOf(map, mover.corner, base))
-  const isFromBranch = isBranchStep(from)
-
-  // On a detour the pawn stays on it while its span lasts
-  if (isFromBranch && isInSpan)
-    return [landing({ ...common, to: base + BRANCH_STEP })].filter(Boolean) as LudoPlan[]
-
-  // Coming from outside the span, a pawn landing in it picks the track or the detour
-  const fromSquare = squareOf(map, mover.corner, baseStep(from))
-  const wasInSpan =
-    isOnTrack(map, baseStep(from)) &&
-    isBranchSquare(map, fromSquare) &&
-    Math.floor(fromSquare / map.quarter) ===
-      Math.floor(squareOf(map, mover.corner, base) / map.quarter)
-  const tos = isInSpan && !wasInSpan ? [base, base + BRANCH_STEP] : [base]
-
-  return tos
-    .map((to) => landing({ ...common, to }))
-    .filter((plan): plan is LudoPlan => plan !== null)
+  return landing({ seats, mover, pawn, to, isExit, settings })
 }
 
 /**
@@ -213,7 +174,9 @@ export const legalMoves = (
   const mover = seats.find((seat) => seat.accountId === moverId)
   if (!mover) return []
 
-  const plans = mover.pawns.flatMap((_, pawn) => plansOf({ seats, mover, pawn, dice, settings }))
+  const plans = mover.pawns
+    .map((_, pawn) => planOf({ seats, mover, pawn, dice, settings }))
+    .filter((plan): plan is LudoPlan => plan !== null)
   const captures = plans.filter((plan) => plan.captures.length > 0)
 
   return settings.rules.forcedCapture && captures.length ? captures : plans
@@ -225,8 +188,7 @@ export const legalMoves = (
  * @return {number} - Squares
  */
 
-export const stepsOf = (plan: LudoPlan): number =>
-  plan.isExit ? 1 : baseStep(plan.to) - baseStep(plan.from)
+export const stepsOf = (plan: LudoPlan): number => (plan.isExit ? 1 : plan.to - plan.from)
 
 /**
  * Moves leading to the same board count once
@@ -250,12 +212,7 @@ export const autoMove = (plans: LudoPlan[], map: LudoMap): LudoPlan | null => {
     Number(plan.isHome) * AUTO_WEIGHTS.home +
     Number(plan.isExit) * AUTO_WEIGHTS.exit +
     Number(plan.isSafe) * AUTO_WEIGHTS.safe +
-    (baseStep(plan.to) / map.goal) * AUTO_WEIGHTS.progress +
-    (plan.detour === 'bonus'
-      ? AUTO_WEIGHTS.detour
-      : plan.detour === 'malus'
-        ? -AUTO_WEIGHTS.detour
-        : 0)
+    (plan.to / map.goal) * AUTO_WEIGHTS.progress
 
   return plans.toSorted((left, right) => worth(right) - worth(left))[0] ?? null
 }
@@ -278,7 +235,7 @@ export const isAllHome = (map: LudoMap, pawns: number[]): boolean =>
  */
 
 export const progressOf = (map: LudoMap, pawns: number[]): number =>
-  pawns.reduce((total, step) => total + Math.min(baseStep(step), map.goal) + 1, 0)
+  pawns.reduce((total, step) => total + Math.min(step, map.goal) + 1, 0)
 
 /**
  * Next colour clockwise still in the game

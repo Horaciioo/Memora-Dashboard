@@ -3,13 +3,7 @@ import type { ChaosSeat, LudoEffects, LudoLine } from '@/core/lib/play/ludo/effe
 import type { LudoMap } from '@/core/lib/play/ludo/maps'
 import { rollDie } from '@/core/lib/play/ludo/rules'
 import type { LudoPlan } from '@/core/lib/play/ludo/rules'
-import {
-  baseStep,
-  chaosKindOf,
-  isBranchStep,
-  isOnTrack,
-  squareOf,
-} from '@/core/lib/play/ludo/track'
+import { chaosKindOf, isOnTrack, squareOf } from '@/core/lib/play/ludo/track'
 import { LUDO_BONUSES, LUDO_CHAOS, LUDO_MALUSES } from '@/declarations/play/ludo/chaos'
 import type { LudoEffectName } from '@/declarations/play/ludo/chaos'
 
@@ -112,7 +106,7 @@ export const duelRecoil = <T extends ChaosSeat>({
   const best = Math.max(0, ...rolls.map((roll) => roll.dice))
   const winners = rolls.filter((roll) => roll.dice === best)
   const mover = seats.find((seat) => seat.accountId === moverId)!
-  const from = baseStep(mover.pawns[pawn])
+  const from = mover.pawns[pawn]
 
   // A lone winner pushes back
   if (winners.length !== 1 || from < 1) return { seats, lines: [] as LudoLine[] }
@@ -276,9 +270,8 @@ export const landOnSquare = <T extends ChaosSeat>({
 }): ChaosOutcome<T> => {
   const mover = seats.find((seat) => seat.accountId === moverId)
   const none = { seats, lines: [], malus: null }
-  const isBranch = isBranchStep(plan.to)
-  if (!mover || plan.isHome || !(isBranch || isOnTrack(map, plan.to))) return none
-  const kind = chaosKindOf(map, squareOf(map, mover.corner, plan.to), isBranch)
+  if (!mover || plan.isHome || !isOnTrack(map, plan.to)) return none
+  const kind = chaosKindOf(map, squareOf(map, mover.corner, plan.to))
   if (!kind) return none
 
   // Effect drawn from its family

@@ -18,24 +18,9 @@ export interface LudoPhoneRowProps extends Omit<LudoPlatesProps, 'className'> {
   // Die shown beside its holder, null when it lies elsewhere
   die: ReactNode
   dieId: string | null
-  // Pawns needed to win, told between the two players of the cross
+  // Pawns needed to win, told between the two top players
   goal?: number
 }
-
-/**
- * Pawns needed to win
- * @param {Object} props - Goal
- * @param {number} props.count - Pawns
- * @param {string} props.className - Place
- * @return {JSX.Element}
- */
-
-export const LudoGoal = ({ count, className }: { count: number; className: string }) => (
-  <span className={cn(LUDO_PHONE.goal, className)}>
-    <span className={LUDO_PHONE.goalCaption}>{LUDO_HUD_COPY.goal}</span>
-    <span className={LUDO_PHONE.goalFigure}>{count}</span>
-  </span>
-)
 
 /**
  * Players along one edge of the phone board, each on the side of their colour
@@ -59,7 +44,7 @@ export const LudoPhoneRow = ({
   dieId,
   goal,
 }: LudoPhoneRowProps) => {
-  const corners: readonly number[] = LUDO_PHONE_ROWS[map.name][edge]
+  const corners: readonly number[] = LUDO_PHONE_ROWS[edge]
   // Left of the middle first, the rest against the right edge
   const half = Math.ceil(corners.length / 2)
   const seatAt = (screen: number) =>
@@ -90,7 +75,12 @@ export const LudoPhoneRow = ({
   return (
     <div className={cn(LUDO_PHONE.row, LUDO_PHONE[edge])}>
       <div className={LUDO_PHONE.side}>{plates(corners.slice(0, half), false)}</div>
-      {goal !== undefined && <LudoGoal count={goal} className={LUDO_PHONE.goalCentred} />}
+      {goal !== undefined && (
+        <span className={LUDO_PHONE.goal}>
+          <span className={LUDO_PHONE.goalCaption}>{LUDO_HUD_COPY.goal}</span>
+          <span className={LUDO_PHONE.goalFigure}>{goal}</span>
+        </span>
+      )}
       <div className={LUDO_PHONE.side}>{plates(corners.slice(half), true)}</div>
     </div>
   )
