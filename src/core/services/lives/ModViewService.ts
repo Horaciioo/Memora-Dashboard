@@ -4,6 +4,7 @@ import { prisma } from '@/core/lib/db'
 import { conflict, forbidden, notFound, rateLimited, systemFailure } from '@/core/lib/errors'
 import type { AppError } from '@/core/lib/errors'
 import { claimGestureKey, releaseGestureKey } from '@/core/lib/lives/idempotency'
+import { settleChatHold } from '@/core/services/lives/ChatStoreService'
 import { isFollowing } from '@/core/services/lives/FocusService'
 import { readConnection } from '@/core/lib/lives/recent'
 import { TWITCH_LIMITS } from '@/declarations/platforms/twitch'
@@ -517,6 +518,9 @@ export const actOnLive = async (input: {
   // A handled message leaves every queue at once, Twitch's echo files it in the history
   if (input.intent.kind === 'automod') {
     pushRoomEvent(input.liveId, { kind: 'release', heldId: input.intent.heldId })
+    void settleChatHold(live.youtuber.id, input.intent.heldId, input.intent.approve).catch(
+      () => null
+    )
   }
 
   // The poll shows at once

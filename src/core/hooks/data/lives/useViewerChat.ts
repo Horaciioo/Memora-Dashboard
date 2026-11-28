@@ -5,7 +5,10 @@ import { useInfiniteQuery } from '@tanstack/react-query'
 import { apiGet } from '@/core/lib/api/client'
 import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
+import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import type { ChatHistoryMessage, ViewerChatHistory } from '@/types/lives'
+import { ChatHolds } from '@/utils/constants/lives'
+import { SECOND_MS } from '@/utils/constants/time'
 
 /**
  * Chat stored on a viewer, newest first, page after page
@@ -25,6 +28,11 @@ export const useViewerChat = (liveId: string | null, chatterId: string) => {
     initialPageParam: null as string | null,
     getNextPageParam: (last) => last.nextCursor,
     enabled: liveId !== null,
+    // Read again while a held message waits
+    refetchInterval: ({ state }) =>
+      state.data?.pages.some((page) => page.messages.some((row) => row.hold === ChatHolds.Held))
+        ? LIVE_SETTINGS.heldRefreshSeconds * SECOND_MS
+        : false,
   })
   const first = query.data?.pages[0]
 
