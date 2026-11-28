@@ -136,6 +136,36 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
     items: [
       {
         tag: ChangelogTags.Added,
+        page: ROUTES.lives,
+        permission: Permissions.LiveModerate,
+        text: 'Ajout d’une nouvelle fonctionnalité nommée « Boutons du chat » dans la « Vue Modérateur » : des boutons personnels, au-dessus de la saisie, envoient en un clic une phrase ou une commande comme « !pourcent ».',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.lives,
+        permission: Permissions.LiveModerate,
+        text: 'Ajout de la possibilité de composer chaque « Bouton du chat » dans les paramètres : message envoyé, texte ou icône, couleur et ordre par glisser-déposer.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.lives,
+        permission: Permissions.LiveModerate,
+        text: 'Ajout de la possibilité de garder un « Bouton du chat » sur toutes les chaînes ou de le réserver à une seule.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.lives,
+        permission: Permissions.LiveModerate,
+        text: 'Ajout de la possibilité d’insérer dans un « Bouton du chat » le nom de la chaîne, son propre pseudo ou celui de la personne à qui l’on répond.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.lives,
+        permission: Permissions.LiveModerate,
+        text: 'Ajout de la possibilité de montrer un « Bouton du chat » seulement quand un mode de chat est actif, comme le mode lent.',
+      },
+      {
+        tag: ChangelogTags.Added,
         page: ROUTES.absences,
         permission: Permissions.AbsenceCreate,
         text: 'Ajout du choix entre « Absence partielle » et « Absence totale » quand tu déclares une absence, sur la page comme dans ta discussion avec Memora.',
