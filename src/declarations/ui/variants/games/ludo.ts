@@ -20,7 +20,7 @@ export const LUDO_BOARD = {
   figure: 'play-figure text-[11rem] leading-none font-black tabular-nums sm:text-[14rem]',
   // Same size on every turn, so the table never moves
   status:
-    'min-h-7 max-w-full truncate text-center text-lg leading-7 font-extrabold text-[var(--play-ink)] max-md:text-base',
+    'min-h-7 max-w-full translate-y-4 truncate text-center text-lg leading-7 font-extrabold text-[var(--play-ink)] max-md:translate-y-2 max-md:text-base',
   // Full screen: the board takes the height left
   frameFull: 'lg:w-[min(64rem,calc(100dvh-16rem),calc(100vw-24rem))]!',
   // The viewer's turn: blue text, no box
