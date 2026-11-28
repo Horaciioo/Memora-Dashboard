@@ -204,6 +204,12 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         permission: Permissions.LiveRead,
         text: 'Correction des couleurs des sanctions dans la fiche d’un viewer quand les messages et les sanctions sont fusionnés.',
       },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.lives,
+        permission: Permissions.LiveRead,
+        text: 'Correction des messages traités par l’« AutoMod » qui restaient affichés en attente dans la fiche d’un viewer.',
+      },
     ],
   },
   {
