@@ -262,10 +262,10 @@ export const MODVIEW_CHAT = {
   emoteLocked: 'cursor-not-allowed opacity-35 grayscale hover:bg-transparent',
   emoteImage: 'max-h-7 max-w-7 object-contain',
   emoteToggle:
-    'flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] hover:bg-[var(--color-hover)] disabled:cursor-not-allowed disabled:opacity-35',
+    'absolute right-1 flex size-8 items-center justify-center rounded-[var(--radius-sm)] hover:bg-[var(--color-hover)] disabled:cursor-not-allowed disabled:opacity-35',
   emoteNote: 'text-xs text-[var(--color-ink-subtle)]',
-  // Right margin = padding + toggle + gap, to align with the input
-  menu: 'mr-[calc(0.75rem+2.25rem)] ml-3 mb-1 flex max-h-[28rem] flex-col overflow-y-auto rounded-[var(--radius-sm)] border-2 border-[var(--color-border)] bg-[var(--color-surface-raised)] shadow-[var(--shadow-md)]',
+  // Side margins match the composer padding
+  menu: 'mx-3 mb-1 flex max-h-[28rem] flex-col overflow-y-auto rounded-[var(--radius-sm)] border-2 border-[var(--color-border)] bg-[var(--color-surface-raised)] shadow-[var(--shadow-md)]',
   menuTitle:
     'px-3 pt-2 pb-1 text-micro font-bold tracking-wide text-[var(--color-ink-subtle)] uppercase',
   menuItem:
@@ -288,8 +288,9 @@ export const MODVIEW_CHAT = {
     'flex gap-3 border-t border-[var(--color-border)] px-3 pt-2 text-xs font-bold text-[var(--color-ink-subtle)]',
   composer: 'flex flex-col gap-2 p-3 pt-2',
   input:
-    'min-w-0 flex-1 rounded-[var(--radius-sm)] border-2 border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm outline-none focus:border-[var(--color-ink-subtle)] disabled:cursor-not-allowed disabled:opacity-60',
-  composerRow: 'flex items-center gap-1',
+    'min-w-0 flex-1 rounded-[var(--radius-sm)] border-2 border-[var(--color-border)] bg-[var(--color-surface)] py-2 pr-11 pl-3 text-sm outline-none focus:border-[var(--color-ink-subtle)] disabled:cursor-not-allowed disabled:opacity-60',
+  // The emote toggle sits inside the box
+  composerRow: 'relative flex items-center',
 } as const
 
 /**
