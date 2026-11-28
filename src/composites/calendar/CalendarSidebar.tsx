@@ -2,7 +2,6 @@
 
 import { Tip } from '@/components/elements/feedback/Tip'
 import { useState, type MouseEvent } from 'react'
-import { Button } from '@/components/elements/actions/Button'
 import { BottomSheet } from '@/components/structures/overlays/BottomSheet'
 import { RailSwitch } from '@/components/elements/actions/RailSwitch'
 import { Avatar } from '@/components/elements/display/Avatar'
@@ -10,8 +9,9 @@ import { CalendarMiniMonth } from '@/composites/calendar/CalendarMiniMonth'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { CALENDAR_KIND_REGISTRY, CALENDAR_LAYER_REGISTRY } from '@/declarations/calendar/registries'
 import { CALENDAR_RAIL_TABS, type CalendarRailTab } from '@/declarations/calendar/switches'
+import { ICONS } from '@/declarations/ui/icons'
 import { railIcon } from '@/declarations/ui/railIcons'
-import { BOTTOM_SHEET, CALENDAR_SIDEBAR } from '@/declarations/ui/variants'
+import { BOTTOM_SHEET, CALENDAR_SIDEBAR, FILTER_STYLES } from '@/declarations/ui/variants'
 import type { FieldOption } from '@/types/forms'
 import { cn } from '@/utils/classnames'
 import type { CalendarUnit } from '@/utils/format/calendar'
@@ -47,19 +47,19 @@ export interface CalendarSidebarProps {
 
 export const CalendarSidebar = (props: CalendarSidebarProps) => {
   const [isOpen, setOpen] = useState(false)
-  const hiddenTally =
-    props.hiddenLayers.length + props.hiddenCreators.length + props.hiddenKinds.length
 
   return (
     <>
-      <Button
-        icon="filter"
+      <button
+        type="button"
         title={CALENDAR_COPY.sidebarToggle}
         aria-label={CALENDAR_COPY.sidebarToggle}
         aria-expanded={isOpen}
-        className={cn(CALENDAR_SIDEBAR.trigger, hiddenTally > 0 && CALENDAR_SIDEBAR.triggerActive)}
+        className={cn(FILTER_STYLES.iconButton, CALENDAR_SIDEBAR.trigger)}
         onClick={() => setOpen(true)}
-      />
+      >
+        <ICONS.filter className={FILTER_STYLES.glyph} aria-hidden="true" />
+      </button>
       <BottomSheet
         open={isOpen}
         onClose={() => setOpen(false)}

@@ -9,7 +9,6 @@ import type { CalendarEntry } from '@/types/calendar'
  * @property {number} to - Last column
  * @property {boolean} opens - The period starts on the first day of the run
  * @property {boolean} closes - The period ends on the last day of the run
- * @property {boolean} labelled - The run carries the title of the period
  */
 
 export interface PeriodRun {
@@ -19,11 +18,10 @@ export interface PeriodRun {
   to: number
   opens: boolean
   closes: boolean
-  labelled: boolean
 }
 
 /**
- * Cut every period into the runs it makes in each row of the grid, the first run of a period carries its title
+ * Cut every period into the runs it makes in each row of the grid
  * @param {string[][]} rows - Day keys of each row
  * @param {(dayKey: string) => CalendarEntry[]} periodsOn - Periods running under a day
  * @param {(entry: CalendarEntry) => string} firstDay - First ISO day of a period
@@ -38,7 +36,6 @@ export const periodRuns = (
   lastDay: (entry: CalendarEntry) => string
 ): PeriodRun[] => {
   const runs: PeriodRun[] = []
-  const seen = new Set<string>()
 
   rows.forEach((row, rowIndex) => {
     const open = new Map<string, PeriodRun>()
@@ -61,9 +58,7 @@ export const periodRuns = (
           to: column,
           opens: firstDay(entry) === dayKey,
           closes: lastDay(entry) === dayKey,
-          labelled: !seen.has(entry.id),
         }
-        seen.add(entry.id)
         open.set(entry.id, created)
         runs.push(created)
       }

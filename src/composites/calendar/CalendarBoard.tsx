@@ -20,10 +20,11 @@ import { groupOpenSlots } from '@/core/lib/calendar/slotRanges'
 import { PeriodFrameLayer } from '@/composites/calendar/PeriodFrameLayer'
 import { laneDepth, seatRuns } from '@/core/lib/calendar/periodLanes'
 import { periodRuns, type PeriodRun } from '@/core/lib/calendar/periodRuns'
-import { railIcon } from '@/declarations/ui/railIcons'
 import { ZoneTitleLayer } from '@/composites/calendar/ZoneTitleLayer'
 import { chunkDays, zoneTitleSpots } from '@/core/lib/calendar/zoneTitles'
 import { CalendarEntryChip } from '@/composites/calendar/CalendarEntryChip'
+import { CalendarEntryFace } from '@/composites/calendar/CalendarEntryFace'
+import { CalendarSteps } from '@/composites/calendar/CalendarSteps'
 import { CalendarMobileBar } from '@/composites/calendar/mobile/CalendarMobileBar'
 import { MobileDayDots } from '@/composites/calendar/mobile/MobileDayDots'
 import { MobilePeriodBars } from '@/composites/calendar/mobile/MobilePeriodBars'
@@ -69,6 +70,7 @@ import {
   moveToDay,
   moveToSlot,
   periodLabel,
+  shortPeriodLabel,
   shiftAnchor,
   slotEnd,
   toDayKey,
@@ -115,12 +117,6 @@ const MOBILE_UNITS: { value: CalendarUnit; label: string }[] = [
   { value: 'threeDays', label: CALENDAR_COPY.threeDays },
   { value: 'week', label: CALENDAR_COPY.week },
   { value: 'month', label: CALENDAR_COPY.month },
-]
-
-// Buttons stepping the period
-const STEPS = [
-  { amount: -1, title: CALENDAR_COPY.previous, Icon: railIcon('back') },
-  { amount: 1, title: CALENDAR_COPY.next, Icon: railIcon('forward') },
 ]
 
 // Height of one bar line, matches the layer rows
@@ -302,9 +298,11 @@ export const CalendarBoard = ({
 
   useEffect(() => () => publishCalendarRail(null), [])
 
+  const stepPeriod = (amount: number) => setCursor((current) => shiftAnchor(current, unit, amount))
+
   useCalendarShortcuts({
     onToday: () => setCursor(toDayKey(new Date())),
-    onStep: (amount) => setCursor((current) => shiftAnchor(current, unit, amount)),
+    onStep: stepPeriod,
     onUnit: setUnit,
     onCreate: canManage ? () => openForm(null) : undefined,
   })
@@ -644,7 +642,7 @@ export const CalendarBoard = ({
       <CalendarEntryChip
         entry={run.entry}
         line
-        stretch={{ opens: run.opens, closes: run.closes, titled: run.labelled }}
+        stretch={{ opens: run.opens, closes: run.closes }}
         selected={selection.includes(run.entry.id)}
         draggable={canManage && !run.entry.readOnly}
         onOpen={openEntry}
@@ -671,30 +669,20 @@ export const CalendarBoard = ({
             )}
           >
             <CalendarMobileBar
-              title={periodLabel(cursor, unit)}
+              title={shortPeriodLabel(cursor, unit)}
               unit={unit}
               units={MOBILE_UNITS}
               onUnit={setUnit}
+              onStep={stepPeriod}
               railProps={sessionId ? undefined : railProps}
             />
 
             <div className={CALENDAR_STYLES.toolbar}>
               <div className={CALENDAR_STYLES.toolbarMain}>
-                <Button variant="pill" onClick={() => setCursor(toDayKey(new Date()))}>
+                <Button variant="toolbar" onClick={() => setCursor(toDayKey(new Date()))}>
                   {CALENDAR_COPY.today}
                 </Button>
-                {STEPS.map(({ amount, title, Icon }) => (
-                  <button
-                    key={amount}
-                    type="button"
-                    title={title}
-                    aria-label={title}
-                    className={CALENDAR_STYLES.step}
-                    onClick={() => setCursor(shiftAnchor(cursor, unit, amount))}
-                  >
-                    <Icon className={CALENDAR_STYLES.stepIcon} aria-hidden="true" />
-                  </button>
-                ))}
+                <CalendarSteps onStep={stepPeriod} />
                 <span className={CALENDAR_STYLES.period}>{periodLabel(cursor, unit)}</span>
               </div>
               <div className={CALENDAR_STYLES.toolbarTools}>
@@ -1080,7 +1068,8 @@ export const CalendarBoard = ({
 
       <Dialog
         open={dialog === 'detail' && opened !== null}
-        title={openedEntry ? [openedEntry.emoji, openedEntry.title].filter(Boolean).join(' ') : ''}
+        title={openedEntry?.title ?? ''}
+        lead={openedEntry?.face && <CalendarEntryFace face={openedEntry.face} size="md" />}
         description={opened ? CALENDAR_SOURCE_REGISTRY.get(opened.source).summary : undefined}
         size={
           opened?.slot === 'range'

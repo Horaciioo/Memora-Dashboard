@@ -15,6 +15,7 @@ import {
   CalendarSources,
 } from '@/utils/constants/workflow'
 import { DAY_MS } from '@/utils/constants/time'
+import { memberFace } from '@/core/services/calendar/faces'
 import {
   FUNCTION_SHAPE,
   creatorAccent,
@@ -57,7 +58,7 @@ export const absenceEntries = async ({
           : row.kind === AbsenceKinds.Partial
             ? ABSENCE_COPY.partialHint
             : CALENDAR_PROJECTION_COPY.absence
-      }, ${row.account.displayName}`,
+      } - ${row.account.displayName}`,
       startsAt: row.startDate,
       endsAt: row.endDate,
       allDay: true,
@@ -68,6 +69,7 @@ export const absenceEntries = async ({
       youtuberId: creatorId(row.account),
       description: row.reason,
       subjectName: row.account.displayName,
+      face: memberFace(row.account),
     })
   )
 }
@@ -133,7 +135,7 @@ export const birthdaysBetween = async (
 
   const rows = await prisma.account.findMany({
     where: scopedWhere('account', scope, { id: { in: candidates.map((row) => row.id) } }),
-    select: { id: true, birthday: true, avatarUrl: true, ...FUNCTION_SHAPE.select },
+    select: { id: true, birthday: true, ...FUNCTION_SHAPE.select },
   })
 
   const start = startOfDay(new Date(from))
@@ -180,7 +182,7 @@ export const birthdayEntries = async ({
     projected({
       source: CalendarSources.Birthday,
       id: `${occurrence.accountId}:${occurrence.day.getFullYear()}`,
-      title: `${CALENDAR_PROJECTION_COPY.birthday}, ${occurrence.displayName}`,
+      title: `${CALENDAR_PROJECTION_COPY.birthday} - ${occurrence.displayName}`,
       startsAt: occurrence.day,
       endsAt: null,
       allDay: true,
@@ -188,6 +190,7 @@ export const birthdayEntries = async ({
       youtuberId: occurrence.youtuberId,
       description: null,
       subjectName: occurrence.displayName,
+      face: memberFace(occurrence),
     })
   )
 }

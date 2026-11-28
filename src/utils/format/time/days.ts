@@ -175,11 +175,12 @@ export const THREE_DAYS_GRID = 3
 /**
  * Name the month and year of a date
  * @param {Date} date - Date to name
+ * @param {'long' | 'short'} [month] - Month spelling
  * @return {string} - Month and year
  */
 
-export const monthLabel = (date: Date): string =>
-  date.toLocaleDateString(DATE_LOCALE, { month: 'long', year: 'numeric' })
+export const monthLabel = (date: Date, month: 'long' | 'short' = 'long'): string =>
+  date.toLocaleDateString(DATE_LOCALE, { month, year: 'numeric' })
 
 /**
  * Name the day and short month of a date

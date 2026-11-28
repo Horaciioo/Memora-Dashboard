@@ -86,7 +86,7 @@ export default async function CalendarPage({
     canAnnounceLive && preset === LIVE_PRESET ? await readLiveTemplateId() : null
 
   return (
-    <div className={cn(PAGE_STYLES.wrapper, 'calendar-bleed')}>
+    <div className={cn(PAGE_STYLES.wrapper, 'calendar-bleed md:gap-4')}>
       <PageHeader title={CALENDAR_COPY.title} />
       <CalendarBoard
         initialEntries={window}

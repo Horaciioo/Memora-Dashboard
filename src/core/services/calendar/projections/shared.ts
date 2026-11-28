@@ -3,8 +3,9 @@ import type { AccessScope } from '@/core/services/auth/ScopeService'
 import type { WorkViewer } from '@/core/services/work/visibility'
 import { CALENDAR_SOURCE_REGISTRY } from '@/declarations/calendar/registries'
 import type { PermissionHelpers } from '@/types/auth'
-import type { CalendarEntry } from '@/types/calendar'
+import type { CalendarEntry, CalendarFace } from '@/types/calendar'
 import { CalendarKinds, EventVisibilities } from '@/utils/constants/workflow'
+import { dashedTitle } from '@/utils/format/calendar'
 import { byHierarchy } from '@/core/services/reference/functions'
 import type { CalendarKindName, CalendarSourceName } from '@/utils/constants/workflow'
 
@@ -29,10 +30,15 @@ export interface ProjectionContext {
 export const FUNCTION_SHAPE = {
   select: {
     displayName: true,
+    avatarUrl: true,
     functions: {
       select: { jobFunction: { select: { name: true, accent: true, kind: true, position: true } } },
     },
-    youtubers: { select: { id: true, accent: true }, orderBy: { position: 'asc' }, take: 1 },
+    youtubers: {
+      select: { id: true, name: true, accent: true, avatarUrl: true },
+      orderBy: { position: 'asc' },
+      take: 1,
+    },
   },
 } as const
 
@@ -52,12 +58,14 @@ export interface ProjectedPosts {
  * Member a projected entry is about
  * @typedef {Object} ProjectedMember
  * @property {string} displayName - Member name
- * @property {{ id: string, accent: string | null }[]} youtubers - Creator lending the colour
+ * @property {string | null} avatarUrl - Member portrait
+ * @property {{ id: string, name: string, accent: string | null, avatarUrl: string | null }[]} youtubers - Creator lending the colour
  */
 
 export interface ProjectedMember extends ProjectedPosts {
   displayName: string
-  youtubers: { id: string; accent: string | null }[]
+  avatarUrl: string | null
+  youtubers: { id: string; name: string; accent: string | null; avatarUrl: string | null }[]
 }
 
 /**
@@ -108,6 +116,7 @@ export const creatorId = (member: ProjectedMember | null | undefined): string | 
  * @param {string | null} [input.youtuberId] - Creator it belongs to
  * @param {string | null} input.description - Supporting text
  * @param {string | null} input.subjectName - Member it is about
+ * @param {CalendarFace | null} [input.face] - Portrait drawn on it
  * @param {CalendarKindName} [input.kind] - Shape it draws as
  * @param {boolean} [input.muted] - Drawn in retreat
  * @param {string} [input.href] - Page of the record
@@ -129,6 +138,7 @@ export const projected = ({
   youtuberId,
   description,
   subjectName,
+  face,
   kind,
   muted,
   href,
@@ -148,6 +158,7 @@ export const projected = ({
   youtuberId?: string | null
   description: string | null
   subjectName: string | null
+  face?: CalendarFace | null
   kind?: CalendarKindName
   muted?: boolean
   href?: string
@@ -163,7 +174,7 @@ export const projected = ({
     source,
     // Anything spanning whole days reads as a band
     kind: kind ?? (allDay ? CalendarKinds.Period : CalendarKinds.Event),
-    title,
+    title: dashedTitle(title, face?.name),
     emoji: emoji ?? null,
     description,
     templateId: null,
@@ -177,6 +188,7 @@ export const projected = ({
     allDay,
     ownerName: null,
     subjectName,
+    face: face ?? null,
     href: href ?? null,
     body: body ?? null,
     topics,

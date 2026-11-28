@@ -50,15 +50,13 @@ export const PeriodFrameLayer = ({ runs, columns, onOpen, className }: PeriodFra
               )}
               aria-hidden="true"
             />
-            {run.labelled && (
-              <button
-                type="button"
-                className={cn(CALENDAR_STYLES.periodLegend, paint.text)}
-                onClick={() => onOpen(run.entry)}
-              >
-                {run.entry.title}
-              </button>
-            )}
+            <button
+              type="button"
+              className={cn(CALENDAR_STYLES.periodLegend, paint.text)}
+              onClick={() => onOpen(run.entry)}
+            >
+              {run.entry.title}
+            </button>
           </span>
         )
       })}

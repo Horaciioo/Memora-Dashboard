@@ -31,12 +31,10 @@ export const CALENDAR_AGENDA = {
 export const CALENDAR_MOBILE = {
   bar: 'flex flex-col gap-3 pb-3 md:hidden',
   row: 'flex items-center gap-2',
-  title:
-    'flex min-h-11 w-full min-w-0 items-center gap-1.5 text-left text-xl font-bold tracking-tight first-letter:uppercase sm:text-2xl',
-  caret: 'size-5 shrink-0 text-[var(--color-ink-subtle)] transition-transform',
-  caretOpen: 'rotate-180',
+  steps: 'flex shrink-0 items-center',
+  title: 'min-w-0 flex-1 truncate text-lg font-bold tracking-tight sm:text-2xl',
   views:
-    'absolute top-full left-0 z-40 mt-1 flex w-52 flex-col divide-y divide-[var(--color-border)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] shadow-[var(--shadow-lg)]',
+    'absolute top-full right-0 z-40 mt-1 flex w-52 flex-col divide-y divide-[var(--color-border)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] shadow-[var(--shadow-lg)]',
   view: 'flex min-h-11 items-center px-4 text-left text-sm font-medium transition-colors hover:bg-[var(--color-hover)]',
   viewActive: 'text-[var(--color-ink-accent)] font-bold',
   scrim: 'fixed inset-0 z-30',
@@ -66,7 +64,6 @@ export const CALENDAR_MOBILE = {
 export const CALENDAR_SIDEBAR = {
   // Filters button of the screens without a sidebar
   trigger: 'md:hidden',
-  triggerActive: '!border-[var(--color-brand-600)] !text-[var(--color-ink-accent)]',
   sheetBody: 'flex flex-col gap-6',
   // Sidebar version
   panel: 'flex min-h-0 w-full flex-1 flex-col gap-5 overflow-y-auto px-4 pt-5 pb-4',
@@ -158,19 +155,19 @@ export const CALENDAR_DETAIL = {
  */
 
 export const CALENDAR_STYLES = {
-  // Screen height once scrolled to, window rim and margins off
-  fillMonth: 'md:min-h-[calc(100dvh-3rem)]',
-  fillTimed: 'md:h-[calc(100dvh-3rem)]',
+  // Screen height left under the banner, page margins off
+  fillMonth: 'md:min-h-[calc(100dvh-var(--banner-h)-3.5rem)]',
+  fillTimed: 'md:h-[calc(100dvh-var(--banner-h)-3.5rem)] md:min-h-[30rem]',
   // A phone lays the grid edge to edge, bare
   frame:
     '-mx-4 overflow-hidden sm:-mx-6 md:mx-0 md:flex md:min-h-0 md:flex-1 md:flex-col md:rounded-[var(--radius-lg)] md:border md:border-[var(--color-border)] md:card-surface',
   // Hours scroll inside the card, columns keep under their heads
   scroller: 'md:min-h-0 md:flex-1 md:overflow-y-auto md:[scrollbar-width:none]',
-  viewPicker: '!w-30',
+  viewPicker: '!w-auto shrink-0',
   toolbar: 'hidden pb-3 md:flex md:flex-row md:flex-wrap md:items-center md:justify-between',
   toolbarMain: 'flex items-center gap-2',
   toolbarTools: 'flex items-center gap-2',
-  step: 'flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-[var(--color-hover)]',
+  step: 'flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-md)] transition-colors hover:bg-[var(--color-hover)]',
   stepIcon: 'size-4',
   period:
     'order-3 min-w-0 flex-1 truncate text-center text-lg font-medium tracking-tight first-letter:uppercase md:order-none md:ml-3 md:flex-none md:text-left md:text-2xl',
@@ -189,8 +186,8 @@ export const CALENDAR_STYLES = {
   // Weeks share the height equally
   month: 'flex flex-col md:grid md:flex-1 md:auto-rows-[1fr]',
   // One week of the month, titles lie over its seven days
-  monthWeek: 'relative grid grid-cols-7',
-  day: 'group relative flex min-h-16 flex-col gap-1 overflow-hidden md:touch-none border-r border-b border-[var(--color-border)] p-0.5 last:border-r-0 sm:min-h-24 sm:p-1.5 md:min-h-28',
+  monthWeek: 'relative grid grid-cols-7 md:last:[&>div]:border-b-0',
+  day: 'group relative flex min-h-16 flex-col gap-1 overflow-hidden md:touch-none border-r border-b border-[var(--color-border)] p-0.5 last:border-r-0 sm:min-h-24 sm:p-1.5 md:min-h-20',
   dayOutside: 'bg-[var(--color-surface)]/50',
   dayInPeriod: 'cursor-pointer',
   dayDrafted: 'ring-2 ring-[var(--color-pick)] ring-inset',
@@ -243,6 +240,9 @@ export const CALENDAR_STYLES = {
   lineTitle:
     'w-full min-w-0 truncate font-medium sm:flex-1 sm:overflow-visible sm:text-clip sm:break-words sm:whitespace-normal',
   entryTime: 'shrink-0 text-micro leading-none font-extrabold tabular-nums text-[var(--color-ink)]',
+  // Time and portrait side by side
+  entryHead: 'flex shrink-0 items-center gap-1',
+  face: '!size-4 shrink-0 !text-[0.5rem]',
   // Time sits above the title
   entryStacked: 'flex-col gap-0.5',
   // A long title wraps onto the next line rather than losing its end

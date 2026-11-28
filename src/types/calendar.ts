@@ -63,6 +63,18 @@ export interface AttendanceRoster {
 }
 
 /**
+ * Portrait of who an entry concerns
+ * @typedef {Object} CalendarFace
+ * @property {string} name - Display name
+ * @property {string | null} image - Portrait
+ */
+
+export interface CalendarFace {
+  name: string
+  image: string | null
+}
+
+/**
  * Entry shown on the shared calendar
  * @typedef {Object} CalendarEntry
  * @property {string} id - Entry identifier
@@ -83,6 +95,7 @@ export interface AttendanceRoster {
  * @property {boolean} allDay - Spans the whole day
  * @property {string | null} ownerName - Who posted it
  * @property {string | null} subjectName - Member the entry is about
+ * @property {CalendarFace | null} [face] - Creator or member drawn on the entry
  * @property {string | null} href - Page of the record it stands for
  * @property {string | null} body - Markdown content of that record
  * @property {{ emoji: string | null, title: string }[]} [topics] - Meeting subject titles
@@ -117,6 +130,7 @@ export interface CalendarEntry {
   allDay: boolean
   ownerName: string | null
   subjectName: string | null
+  face?: CalendarFace | null
   href: string | null
   body: string | null
   topics?: { emoji: string | null; title: string }[]

@@ -59,7 +59,7 @@ export const upcomingPlans = async (
       .map((entry) => ({
         id: entry.id,
         title: entry.title,
-        emoji: entry.emoji,
+        face: entry.face ?? null,
         startsAt: entry.startsAt,
         allDay: entry.allDay,
         isDone: !entry.allDay && new Date(entry.endsAt ?? entry.startsAt) < now,

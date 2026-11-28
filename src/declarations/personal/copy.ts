@@ -12,6 +12,7 @@ export const PERSONAL_COPY = {
   plannedEmpty: 'Rien de prévu dans le calendrier pour le moment.',
   plannedMore: 'Voir la suite dans le calendrier',
   plannedAllDay: 'Journée',
+  plannedOngoing: 'En cours',
   featuresTitle: 'Les nouveautés',
   newsOpen: 'Lire la note',
   aheadTitle: 'À venir',

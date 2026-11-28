@@ -1,5 +1,6 @@
 'use client'
 
+import { CalendarEntryFace } from '@/composites/calendar/CalendarEntryFace'
 import { BrandLoader } from '@/components/elements/feedback/BrandLoader'
 import { usePeriodEvents } from '@/core/hooks/data/work/usePeriodEvents'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
@@ -65,9 +66,8 @@ export const PeriodEvents = ({ period, sessionId, onOpen }: PeriodEventsProps) =
                     <span className={CALENDAR_DETAIL.periodEventTime}>
                       {event.allDay ? CALENDAR_COPY.allDayRow : timeOf(event.startsAt)}
                     </span>
-                    <span className={CALENDAR_DETAIL.periodEventTitle}>
-                      {[event.emoji, event.title].filter(Boolean).join(' ')}
-                    </span>
+                    {event.face && <CalendarEntryFace face={event.face} />}
+                    <span className={CALENDAR_DETAIL.periodEventTitle}>{event.title}</span>
                   </button>
                 )
               })}

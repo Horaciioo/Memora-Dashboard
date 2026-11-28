@@ -540,6 +540,7 @@ export const ICONS = {
   chain: phosphor(Link),
   identifier: phosphor(Fingerprint),
   filter: phosphor(Funnel),
+  calendarView: phosphor(SquaresFour),
   sort: phosphor(ArrowsDownUp),
   sortAscending: phosphor(SortAscending),
   sortDescending: phosphor(SortDescending),
