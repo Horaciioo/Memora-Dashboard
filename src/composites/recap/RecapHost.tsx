@@ -22,11 +22,11 @@ export const RecapHost = () => {
   useRecapPresence()
   const router = useRouter()
   const pathname = usePathname()
-  const recap = useRecapStore((state) => state.recap)
+  const shownCount = useRecapStore((state) => state.shownCount)
 
   // A recap asked by hand leads to the page, one met on arrival is only told about
   useEffect(() => {
-    if (!recap || pathname === ROUTES.intelligence) return
+    if (shownCount === 0 || pathname === ROUTES.intelligence) return
 
     if (useRecapStore.getState().isManual) {
       router.push(ROUTES.intelligence)
@@ -42,9 +42,9 @@ export const RecapHost = () => {
     )
 
     return () => window.clearTimeout(timer)
-    // Only a new recap speaks, moving about the app does not
+    // Only a new recap speaks, a refresh or moving about the app does not
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [recap])
+  }, [shownCount])
 
   return <RecapGuideHost />
 }

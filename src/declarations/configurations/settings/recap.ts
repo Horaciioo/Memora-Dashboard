@@ -6,14 +6,14 @@ const read = (key: keyof typeof recap, fallback: number, min: number, max?: numb
 
 /**
  * Recap bounds
- * @type {{ awayAfterMs: number, heartbeatMs: number, maxWindowDays: number, manualWindowDays: number, maxThreads: number, maxBeats: number, maxPeople: number, chapterLines: number, sourceTake: number, guideWaitMs: number, warmMs: number, switchOutMs: number, guideFindMs: number, switchMs: number, leaveMs: number, againNudgeMs: number }}
+ * @type {{ heartbeatMs: number, refreshMs: number, maxWindowDays: number, manualWindowDays: number, maxThreads: number, maxBeats: number, maxPeople: number, chapterLines: number, sourceTake: number, guideWaitMs: number, warmMs: number, switchOutMs: number, guideFindMs: number, switchMs: number, leaveMs: number, againNudgeMs: number }}
  */
 
 export const RECAP_SETTINGS = {
-  // Gap since the last sign of life that counts as an absence
-  awayAfterMs: read('awayAfterMs', 28_800_000, 60_000),
   // Quiet time between two signs of life
   heartbeatMs: read('heartbeatMs', 300_000, 10_000),
+  // Time between two readings of the recap on screen
+  refreshMs: read('refreshMs', 20_000, 5_000),
   maxWindowDays: read('maxWindowDays', 30, 1, 365),
   // Window of a recap opened by hand
   manualWindowDays: read('manualWindowDays', 7, 1, 30),

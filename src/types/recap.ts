@@ -107,7 +107,6 @@ export interface RecapThread {
  * @typedef {Object} Recap
  * @property {string} since - ISO start of the window
  * @property {string} until - ISO end of the window
- * @property {boolean} isAway - Gone long enough to be welcomed back
  * @property {boolean} isDemo - Made up, for the dev build
  * @property {boolean} demoAvailable - The dev build can show a made-up one
  * @property {RecapThread[]} threads - Heaviest first
@@ -116,7 +115,6 @@ export interface RecapThread {
 export interface Recap {
   since: string
   until: string
-  isAway: boolean
   isDemo: boolean
   demoAvailable: boolean
   threads: RecapThread[]

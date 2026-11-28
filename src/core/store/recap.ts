@@ -13,6 +13,7 @@ import type { Recap } from '@/types/recap'
  * @property {boolean} isLoading - A recap is being fetched
  * @property {boolean} isDemoOffered - The dev build can show a made-up recap
  * @property {string | null} lastSince - Start of the last window shown, a manual opening goes back to it
+ * @property {number} shownCount - Recaps put forward, a refresh does not count
  */
 
 interface RecapStore {
@@ -22,7 +23,9 @@ interface RecapStore {
   isLoading: boolean
   isDemoOffered: boolean
   lastSince: string | null
+  shownCount: number
   show: (recap: Recap, isManual?: boolean) => void
+  refresh: (recap: Recap) => void
   hide: () => void
   setLoading: (isLoading: boolean) => void
   offerDemo: (isOffered: boolean) => void
@@ -35,7 +38,16 @@ export const useRecapStore = create<RecapStore>((set) => ({
   isLoading: false,
   isDemoOffered: false,
   lastSince: null,
-  show: (recap, isManual = false) => set({ recap, isOpen: true, isManual, lastSince: recap.since }),
+  shownCount: 0,
+  show: (recap, isManual = false) =>
+    set(({ shownCount }) => ({
+      recap,
+      isOpen: true,
+      isManual,
+      lastSince: recap.since,
+      shownCount: shownCount + 1,
+    })),
+  refresh: (recap) => set({ recap }),
   hide: () => set({ isOpen: false }),
   setLoading: (isLoading) => set({ isLoading }),
   offerDemo: (isDemoOffered) => set({ isDemoOffered }),

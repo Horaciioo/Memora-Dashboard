@@ -25,14 +25,16 @@ import type { Scenario, ScenarioLine, ScenarioMove, ScenarioStep } from '@/types
 import { DAY_MS } from '@/utils/constants/time'
 import { fillTemplate } from '@/utils/format/strings'
 
-// Recap kept by the store, or the last days when none was loaded
+// Window kept by the store read again, or the last days when none was seen
 const loadRecap = async (): Promise<Recap> => {
   const store = useRecapStore.getState()
-  if (store.recap) return store.recap
+  if (store.recap?.isDemo) return store.recap
 
-  const from = new Date(Date.now() - RECAP_SETTINGS.manualWindowDays * DAY_MS).toISOString()
+  const from =
+    store.lastSince ?? new Date(Date.now() - RECAP_SETTINGS.manualWindowDays * DAY_MS).toISOString()
   const recap = await apiGet<Recap>(API_ROUTES.recap({ from }))
-  store.show(recap, true)
+  if (store.recap) store.refresh(recap)
+  else store.show(recap, true)
 
   return recap
 }

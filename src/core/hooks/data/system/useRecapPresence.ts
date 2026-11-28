@@ -2,35 +2,53 @@
 
 import { useEffect } from 'react'
 
-import { checkRecap, markPresent } from '@/core/lib/recap/client'
-import { useRecapStore } from '@/core/store/recap'
+import { checkRecap, markPresent, refreshRecap } from '@/core/lib/recap/client'
 import { RECAP_SETTINGS } from '@/declarations/configurations/settings'
 
 /**
- * Welcome the member back on arrival and on return to the tab
+ * Tell the recap each time the member comes back in sight of the dashboard, the absence
+ * counting from the moment it left their screen
  * @return {void}
  */
 
 export const useRecapPresence = (): void => {
   useEffect(() => {
     const isHere = () => document.visibilityState === 'visible'
-    const settle = (isArrival = false) => void checkRecap(isArrival).catch(() => undefined)
+    const stamp = () => void markPresent().catch(() => undefined)
+    const settle = (visit?: Parameters<typeof checkRecap>[0]) =>
+      void checkRecap(visit).catch(() => undefined)
+    const [navigation] = performance.getEntriesByType('navigation')
+    const isReload = (navigation as PerformanceNavigationTiming | undefined)?.type === 'reload'
+    // A page loaded out of sight is visited the first time it is looked at
+    let isUnseen = !isHere()
 
-    // A recap still on screen holds the clock back
     const beat = () => {
-      if (isHere() && !useRecapStore.getState().isOpen) void markPresent().catch(() => undefined)
+      if (isHere()) stamp()
     }
-    const onVisible = () => {
-      if (isHere() && !useRecapStore.getState().isOpen) settle()
+    const refresh = () => {
+      if (isHere()) void refreshRecap().catch(() => undefined)
+    }
+    const onVisibility = () => {
+      if (!isHere()) {
+        // Never seen yet, the absence still runs
+        if (!isUnseen) stamp()
+
+        return
+      }
+
+      settle({ isArrival: isUnseen })
+      isUnseen = false
     }
 
-    settle(true)
+    if (!isUnseen) settle({ isArrival: true, isReload })
+    const fresher = window.setInterval(refresh, RECAP_SETTINGS.refreshMs)
     const timer = window.setInterval(beat, RECAP_SETTINGS.heartbeatMs)
-    document.addEventListener('visibilitychange', onVisible)
+    document.addEventListener('visibilitychange', onVisibility)
 
     return () => {
       window.clearInterval(timer)
-      document.removeEventListener('visibilitychange', onVisible)
+      window.clearInterval(fresher)
+      document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [])
 }

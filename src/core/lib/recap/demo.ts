@@ -28,7 +28,6 @@ export const buildDemoRecap = (now: Date): Recap => {
   return {
     since: since.toISOString(),
     until: now.toISOString(),
-    isAway: true,
     isDemo: true,
     demoAvailable: true,
     threads: composeThreads(drafts, new Map(DEMO_PEOPLE.map((p) => [p.id, p])), {

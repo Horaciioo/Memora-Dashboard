@@ -9,13 +9,11 @@ import { DAY_MS } from '@/utils/constants/time'
  * @typedef {Object} RecapWindow
  * @property {Date} since - Start
  * @property {Date} until - End
- * @property {boolean} isAway - Gone long enough to be welcomed back
  */
 
 export interface RecapWindow {
   since: Date
   until: Date
-  isAway: boolean
 }
 
 // The window never reaches further back than the setting allows
@@ -45,7 +43,7 @@ export const resolveWindow = async (
   from: Date | null,
   now: Date
 ): Promise<RecapWindow | null> => {
-  if (from) return { since: clampSince(from, now), until: now, isAway: false }
+  if (from) return { since: clampSince(from, now), until: now }
 
   const account = await prisma.account.findUnique({
     where: { id: accountId },
@@ -59,9 +57,5 @@ export const resolveWindow = async (
     return null
   }
 
-  return {
-    since: clampSince(account.recapSeenAt, now),
-    until: now,
-    isAway: +now - +account.recapSeenAt >= RECAP_SETTINGS.awayAfterMs,
-  }
+  return { since: clampSince(account.recapSeenAt, now), until: now }
 }
