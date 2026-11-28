@@ -1,4 +1,4 @@
-import { VERDICT_OUTCOMES } from '@/declarations/reference/fixed'
+import { DECISION_OUTCOMES } from '@/declarations/reference/fixed'
 import type { RecruitmentOutcomeView } from '@/types/recruitment'
 import type { MeMetrics, MetricDay, MetricTone } from '@/core/lib/recruitment/meMetrics'
 
@@ -53,11 +53,11 @@ export const DEMO_METRICS: MeMetrics = {
   },
 }
 
-// Counts handed to the verdict outcomes
+// Counts handed to the decision outcomes
 const DEMO_VERDICTS = [9, 6, 3]
 
 /**
- * Invented decisions over the verdict outcomes
+ * Invented decisions over the final outcomes
  * @param {RecruitmentOutcomeView[]} outcomes - Outcomes of the session
  * @return {Record<string, number>} - Count per outcome
  */
@@ -65,6 +65,6 @@ const DEMO_VERDICTS = [9, 6, 3]
 export const demoVerdicts = (outcomes: RecruitmentOutcomeView[]): Record<string, number> =>
   Object.fromEntries(
     outcomes
-      .filter((outcome) => VERDICT_OUTCOMES.includes(outcome.name))
+      .filter((outcome) => DECISION_OUTCOMES.includes(outcome.name))
       .map((outcome, index) => [outcome.id, DEMO_VERDICTS[index] ?? 0])
   )

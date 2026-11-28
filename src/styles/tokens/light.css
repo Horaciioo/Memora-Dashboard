@@ -87,6 +87,7 @@
   --color-ring-success: #4cae7a;
   --color-ring-caution: var(--color-gold-400);
   --color-ring-danger: var(--color-live-400);
+  --color-ring-neutral: #a1a1a6;
   /* Angelic gold, same in both modes, ink stays black */
   --color-gold-100: #fff3c4;
   --color-gold-300: #fbd45a;

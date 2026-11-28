@@ -3,7 +3,7 @@
 import { useState } from 'react'
 
 import { FloatingLayer } from '@/components/structures/overlays/FloatingLayer'
-import { VERDICT_OUTCOMES } from '@/declarations/reference/fixed'
+import { DECISION_OUTCOMES } from '@/declarations/reference/fixed'
 import { MY_STATS_COPY } from '@/declarations/recruitment/copy'
 import { accentColour } from '@/declarations/ui/theme'
 import { MY_DAY, MY_STATS, TIP } from '@/declarations/ui/variants'
@@ -21,11 +21,11 @@ const RING_WIDTH = 2.4
 const FULL = 100
 const START_STAGGER = 16
 
-// Graphic fill of each verdict accent
+// Graphic fill of each decision accent
 const RING_COLOURS: Record<string, string> = {
   success: 'var(--color-ring-success)',
-  caution: 'var(--color-ring-caution)',
   danger: 'var(--color-ring-danger)',
+  neutral: 'var(--color-ring-neutral)',
 }
 
 /**
@@ -36,7 +36,7 @@ const RING_COLOURS: Record<string, string> = {
 
 export const MyDecisions = ({ outcomes, verdicts }: MyDecisionsProps) => {
   const parts = outcomes
-    .filter((outcome) => VERDICT_OUTCOMES.includes(outcome.name))
+    .filter((outcome) => DECISION_OUTCOMES.includes(outcome.name))
     .map((outcome) => ({
       id: outcome.id,
       label: outcome.label,

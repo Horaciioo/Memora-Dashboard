@@ -387,6 +387,17 @@ export const VERDICT_OUTCOMES: readonly string[] = [
 ]
 
 /**
+ * Outcomes settling a candidacy for good
+ * @type {readonly string[]}
+ */
+
+export const DECISION_OUTCOMES: readonly string[] = [
+  OutcomeNames.Accepted,
+  OutcomeNames.Refused,
+  OutcomeNames.Withdrawn,
+]
+
+/**
  * Outcomes reached once the interview is over
  * @type {readonly string[]}
  */
