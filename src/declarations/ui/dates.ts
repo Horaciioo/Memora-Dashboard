@@ -40,6 +40,8 @@ export const MONTH_LABELS = [
 export const DATE_COPY = {
   at: 'à',
   today: 'aujourd’hui',
+  // Opens a label or a button
+  todayTitle: 'Aujourd’hui',
   tomorrow: 'demain',
   yesterday: 'hier',
   inDays: 'dans {count} j',

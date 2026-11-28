@@ -1,3 +1,5 @@
+import { DATE_COPY } from '@/declarations/ui/dates'
+
 /**
  * Copy of the management area
  * @type {Record<string, string>}
@@ -60,7 +62,7 @@ export const MANAGEMENT_BOARD_COPY = {
     groupThisMonth: 'Ce mois-ci',
     groupNextMonth: 'Le mois prochain',
     groupLater: 'Plus tard dans l’année',
-    today: 'Aujourd’hui',
+    today: DATE_COPY.todayTitle,
     tomorrow: 'Demain',
     inDays: 'Dans {days} jours',
   },

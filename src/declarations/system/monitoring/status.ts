@@ -1,3 +1,5 @@
+import { DATE_COPY } from '@/declarations/ui/dates'
+
 /**
  * Link to the status service
  * @type {Record<string, string | number>}
@@ -21,7 +23,7 @@ export const STATUS_COPY = {
   servicesTitle: 'Services',
   version: 'Version',
   ago: 'Il y a 90 jours',
-  today: 'Aujourd’hui',
+  today: DATE_COPY.todayTitle,
   offlineTitle: 'Le service de statut ne répond pas',
   offlineLead: 'Memora fonctionne, mais plus personne ne surveille ses services.',
   health: { up: 'Opérationnel', degraded: 'Dégradé', down: 'Hors service' },

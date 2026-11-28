@@ -1,3 +1,4 @@
+import { DATE_COPY } from '@/declarations/ui/dates'
 import type { WorkflowScopeName } from '@/utils/constants/workflow'
 
 /**
@@ -325,7 +326,7 @@ export const WORK_DISCORD_COPY = {
   preview: 'Aperçu Discord',
   placeholder: 'Envoyer un message dans #annonces',
   author: 'Annonce',
-  today: 'Aujourd’hui',
+  today: DATE_COPY.todayTitle,
   copy: 'Copier mon annonce',
   copied: 'Annonce copiée, prête à coller dans Discord',
   unknownUser: 'utilisateur-inconnu',

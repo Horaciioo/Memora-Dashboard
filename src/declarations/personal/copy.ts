@@ -1,3 +1,5 @@
+import { DATE_COPY } from '@/declarations/ui/dates'
+
 /**
  * Copy of the personal surfaces
  * @type {Record<string, string>}
@@ -46,7 +48,7 @@ export const PERSONAL_COPY = {
   awayEmpty: 'Personne n’est absent aujourd’hui.',
   awayUntil: 'Jusqu’au {day}',
   birthdaysEmpty: 'Aucun anniversaire dans les semaines à venir.',
-  birthdayToday: 'Aujourd’hui',
+  birthdayToday: DATE_COPY.todayTitle,
   meetingsTitle: 'Tes réunions',
   meetingsEmpty: 'Aucune réunion ne t’attend pour le moment.',
 } as const

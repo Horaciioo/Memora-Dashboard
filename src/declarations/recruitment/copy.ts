@@ -1,3 +1,4 @@
+import { DATE_COPY } from '@/declarations/ui/dates'
 import type { CandidateSort } from '@/core/lib/recruitment/candidateList'
 
 /**
@@ -59,7 +60,7 @@ export const RECRUITMENT_COPY = {
   myObservations: 'Mes observations',
   myInterviewsEmpty: 'Pour le moment, tu ne disposes d\aucun entretien dans cette session.',
   myObservationsEmpty: 'Tu n’observes aucun entretien dans cette session.',
-  dayToday: 'Aujourd’hui',
+  dayToday: DATE_COPY.todayTitle,
   dayEmpty: 'Aucun entretien aujourd’hui.',
   openQuestionnaire: 'Ouvrir le questionnaire',
   joinObservation: 'Rejoindre l’observation',

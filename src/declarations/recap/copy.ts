@@ -1,3 +1,5 @@
+import { DATE_COPY } from '@/declarations/ui/dates'
+
 /**
  * Copy of the recap
  * @type {Record<string, string>}
@@ -6,7 +8,7 @@
 export const RECAP_COPY = {
   menuRow: 'Ce que tu as manqué',
   demoRow: 'Récap de démonstration',
-  today: 'Aujourd’hui',
+  today: DATE_COPY.todayTitle,
   yesterday: 'Hier',
   hidden: '+{count} autres',
   others: '{count} autres',
