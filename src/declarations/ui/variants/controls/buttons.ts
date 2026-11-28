@@ -18,9 +18,11 @@ export const COPY_VALUE = {
 export const BUTTON_STYLES = {
   base: 'inline-flex min-h-11 shrink-0 items-center justify-center gap-2 text-sm font-semibold md:min-h-0 transition-[background-color,border-color,color,filter] duration-[var(--motion-duration-fast)] disabled:pointer-events-none disabled:opacity-50',
   primary:
-    'glass-sunset rounded-[var(--radius-md)] md:rounded-full border px-4 py-2 text-[var(--color-on-sunset)] hover:brightness-105 active:brightness-95',
+    'rounded-[var(--radius-md)] md:rounded-full bg-[var(--color-brand-600)] px-4 py-2 text-[var(--color-on-brand)] hover:bg-[var(--color-brand-700)] active:brightness-95',
   secondary:
     'rounded-[var(--radius-md)] md:rounded-full border border-[var(--color-border-strong)] bg-[var(--color-background)] px-3 py-2 hover:bg-[var(--color-surface-sunken)]',
+  // Wide outlined pill, a toolbar's main way back
+  pill: 'rounded-full border border-[var(--color-border-strong)] px-5 py-2 hover:bg-[var(--color-hover)]',
   ghost:
     'rounded-[var(--radius-md)] md:rounded-full px-3 py-2 text-[var(--color-ink-subtle)] hover:bg-[var(--color-hover)] hover:text-[var(--color-ink)]',
   // Hover deepens
