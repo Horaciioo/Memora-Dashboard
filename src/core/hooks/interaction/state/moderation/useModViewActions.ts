@@ -207,7 +207,11 @@ export const useModViewActions = (input: {
     setPending({ chatterId: chatter.id, offenseId: offense.id, rung })
   }
 
-  const send = (text: string, replyToId?: string) => {
+  const send = (text: string, replyToId?: string, keepsDraft = false) => {
+    // A button leaves the typed line
+    const clearDraft = () => {
+      if (!keepsDraft) setDraft('')
+    }
     const parsed = parseChatCommand(text, findChatter)
 
     if (parsed.kind === 'error') {
@@ -216,7 +220,7 @@ export const useModViewActions = (input: {
     }
 
     if (parsed.kind === 'pollForm') {
-      setDraft('')
+      clearDraft()
       setPending(null)
       setHint(null)
       if (!permissions.includes(Permissions.LivePoll)) {
@@ -237,7 +241,7 @@ export const useModViewActions = (input: {
 
     if (parsed.kind === 'open') {
       setPicked(parsed.target)
-      setDraft('')
+      clearDraft()
       setHint(null)
       setPending(null)
       return
@@ -260,7 +264,7 @@ export const useModViewActions = (input: {
       })
     }
 
-    setDraft('')
+    clearDraft()
     setHint(null)
     setPending(null)
   }

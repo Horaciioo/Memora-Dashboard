@@ -397,6 +397,25 @@ export const MODVIEW_ACTION_EDITOR = {
 } as const
 
 /**
+ * Buttons above the chat box
+ * @type {Record<string, string>}
+ */
+
+export const MODVIEW_CHAT_BUTTONS = {
+  bar: 'flex max-h-28 flex-wrap items-center gap-1 overflow-y-auto',
+  button:
+    'flex h-8 min-w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-2 text-sm font-bold whitespace-nowrap text-[color-mix(in_oklab,var(--tone,var(--color-ink))_70%,var(--color-ink))] enabled:hover:bg-[var(--color-hover)] disabled:cursor-not-allowed disabled:opacity-40 max-sm:h-11 max-sm:min-w-11',
+  icon: 'h-4 w-4 shrink-0',
+  // A finger drags, never scrolls
+  grip: 'touch-none',
+  // Scroll stays while rows swap
+  list: '[overflow-anchor:none]',
+  variable:
+    'rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] px-1.5 py-0.5 font-mono text-xs font-bold hover:bg-[var(--color-hover)]',
+  note: 'text-sm text-[var(--color-ink-subtle)]',
+} as const
+
+/**
  * Poll banner and its form
  * @type {Record<string, string>}
  */

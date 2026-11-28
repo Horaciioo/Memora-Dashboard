@@ -1,11 +1,11 @@
 import { MODVIEW_DEFAULT_ACTIONS } from '@/declarations/modview/actions'
 import { MODVIEW_MOBILE_PAGES } from '@/declarations/modview/mobile'
 import { MODVIEW_PERSONAL } from '@/declarations/modview/personal'
-import type { ModActionConfig, ModBadword, ModPreferences } from '@/types/modview'
+import type { ModActionConfig, ModBadword, ModChatButton, ModPreferences } from '@/types/modview'
 
 /**
  * One preference rule
- * @typedef {{ kind: 'toggle', default: boolean } | { kind: 'choice', options: readonly string[], default: string } | { kind: 'actions', default: readonly ModActionConfig[] } | { kind: 'words', max: number, default: readonly string[] } | { kind: 'badwords', max: number, default: readonly ModBadword[] } | { kind: 'order', default: readonly string[] }} PreferenceDefinition
+ * @typedef {{ kind: 'toggle', default: boolean } | { kind: 'choice', options: readonly string[], default: string } | { kind: 'actions', default: readonly ModActionConfig[] } | { kind: 'words', max: number, default: readonly string[] } | { kind: 'badwords', max: number, default: readonly ModBadword[] } | { kind: 'order', default: readonly string[] } | { kind: 'chatButtons', home: 'account' | 'channel', default: readonly ModChatButton[] }} PreferenceDefinition
  */
 
 export type PreferenceDefinition =
@@ -15,6 +15,8 @@ export type PreferenceDefinition =
   | { kind: 'words'; max: number; default: readonly string[] }
   | { kind: 'badwords'; max: number; default: readonly ModBadword[] }
   | { kind: 'order'; default: readonly string[] }
+  // Home pins the saved row
+  | { kind: 'chatButtons'; home: 'account' | 'channel'; default: readonly ModChatButton[] }
 
 /**
  * Every Mod View preference
@@ -33,6 +35,8 @@ export const MODVIEW_PREFERENCES = {
   repeatWords: { kind: 'words', max: MODVIEW_PERSONAL.maxRepeatWords, default: [] },
   badwords: { kind: 'badwords', max: MODVIEW_PERSONAL.maxBadwords, default: [] },
   actions: { kind: 'actions', default: MODVIEW_DEFAULT_ACTIONS },
+  chatButtons: { kind: 'chatButtons', home: 'account', default: [] },
+  channelChatButtons: { kind: 'chatButtons', home: 'channel', default: [] },
   confirmHarsh: { kind: 'toggle', default: true },
   hideBots: { kind: 'toggle', default: false },
   textSize: { kind: 'choice', options: ['small', 'normal', 'large'], default: 'normal' },

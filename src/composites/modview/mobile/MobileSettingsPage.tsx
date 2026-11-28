@@ -6,6 +6,7 @@ import { Avatar } from '@/components/elements/display/Avatar'
 import { Button } from '@/components/elements/actions/Button'
 import { Toggle } from '@/components/elements/forms/inputs/Toggle'
 import type { PageOption } from '@/components/structures/page/PageOptions'
+import { ChatButtonsPanel } from '@/composites/modview/chatButtons/ChatButtonsPanel'
 import { EndLiveButton } from '@/composites/modview/EndLiveButton'
 import { MobileActionsPanel } from '@/composites/modview/mobile/MobileActionsPanel'
 import { PageOrderPanel } from '@/composites/modview/mobile/PageOrderPanel'
@@ -16,6 +17,7 @@ import { useOwnLiveFigures } from '@/core/hooks/data/lives/useOwnLiveFigures'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
 import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actionCopy'
 import { LIVE_HUB_METRICS } from '@/declarations/lives/hub'
+import { CHAT_BUTTON_COPY } from '@/declarations/modview/chatButtons'
 import { ICONS } from '@/declarations/ui/icons'
 import type { IconName } from '@/declarations/ui/icons'
 import { MODVIEW_MOBILE_COPY as COPY } from '@/declarations/modview/mobile'
@@ -26,12 +28,13 @@ import type { ModViewState } from '@/types/modview'
 import { minutesDuration } from '@/utils/format/time/hours'
 import { cn } from '@/utils/classnames'
 
-type SettingsSection = 'preferences' | 'actions' | 'windows' | 'pages' | 'unban'
+type SettingsSection = 'preferences' | 'actions' | 'chatButtons' | 'windows' | 'pages' | 'unban'
 
 // Entries of the home list, same pages as the desktop box
 const SECTIONS: { key: SettingsSection; label: string; icon: IconName }[] = [
   { key: 'preferences', label: MODVIEW_ACTION_COPY.preferences, icon: 'settingsLine' },
   { key: 'actions', label: MODVIEW_ACTION_COPY.actionsPage, icon: 'modActions' },
+  { key: 'chatButtons', label: CHAT_BUTTON_COPY.page, icon: 'chat' },
   { key: 'windows', label: MODVIEW_ACTION_COPY.windowsPage, icon: 'maximize' },
   { key: 'pages', label: COPY.pagesSection, icon: 'drag' },
   { key: 'unban', label: COPY.unbanPage, icon: 'unbanRequest' },
@@ -160,6 +163,9 @@ export const MobileSettingsPage = ({
               </>
             )}
             {section === 'actions' && <MobileActionsPanel />}
+            {section === 'chatButtons' && (
+              <ChatButtonsPanel channel={liveId ? state.channel.name : null} />
+            )}
             {section === 'pages' && <PageOrderPanel />}
             {section === 'unban' && (
               <MobileUnbanDesk

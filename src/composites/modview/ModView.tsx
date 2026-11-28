@@ -338,6 +338,7 @@ export const ModView = ({
             hasTerms={isWorkspace}
             liveId={live?.id ?? null}
             onSettings={() => setSettingsOpen(true)}
+            selfName={live?.members.find((member) => member.id === live.viewerId)?.name}
           />
         )
       case 'community':
@@ -501,7 +502,11 @@ export const ModView = ({
       )}
     >
       {isSettingsOpen && (
-        <ModSettings options={pageOptions} onClose={() => setSettingsOpen(false)} />
+        <ModSettings
+          options={pageOptions}
+          channel={live ? state.channel.name : null}
+          onClose={() => setSettingsOpen(false)}
+        />
       )}
       {actions.pollForm === 'create' && (
         <PollDialog onStart={(intent) => act(intent)} onClose={actions.closePollForm} />

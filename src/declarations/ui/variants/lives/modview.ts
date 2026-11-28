@@ -277,11 +277,13 @@ export const MODVIEW_CHAT = {
   menuItemOn: 'bg-[var(--color-hover)]',
   menuName: 'font-bold',
   menuHint: 'min-w-0 truncate text-xs text-[var(--color-ink-subtle)]',
+  // Pills float above the composer
+  pauseAnchor: 'relative z-10 h-0 shrink-0',
   resume:
-    'absolute bottom-24 left-1/2 -translate-x-1/2 rounded-full bg-[var(--color-ink)] px-3 py-1 text-xs font-bold text-[var(--color-surface-raised)] shadow-[var(--shadow-md)]',
+    'absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full whitespace-nowrap bg-[var(--color-ink)] px-3 py-1 text-xs font-bold text-[var(--color-surface-raised)] shadow-[var(--shadow-md)]',
   // Hover pause, never in the way
   paused:
-    'pointer-events-none absolute bottom-24 left-1/2 -translate-x-1/2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-raised)] px-3 py-1 text-xs font-bold text-[var(--color-ink-subtle)] shadow-[var(--shadow-sm)]',
+    'pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-raised)] px-3 py-1 text-xs font-bold text-[var(--color-ink-subtle)] shadow-[var(--shadow-sm)]',
   quick:
     'flex gap-3 border-t border-[var(--color-border)] px-3 pt-2 text-xs font-bold text-[var(--color-ink-subtle)]',
   composer: 'flex flex-col gap-2 p-3 pt-2',

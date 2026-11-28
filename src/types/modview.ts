@@ -274,6 +274,8 @@ export interface LiveEmotes {
  * @property {boolean} hideBots - Lines of bots left out
  * @property {'small' | 'normal' | 'large'} textSize - Size of the chat text
  * @property {'compact' | 'normal' | 'airy'} density - Room around each line
+ * @property {ModChatButton[]} chatButtons - Chat buttons shown everywhere
+ * @property {ModChatButton[]} channelChatButtons - Chat buttons of this channel
  */
 
 /**
@@ -295,6 +297,8 @@ export interface ModPreferences {
   repeatWords: string[]
   badwords: ModBadword[]
   actions: ModActionConfig[]
+  chatButtons: ModChatButton[]
+  channelChatButtons: ModChatButton[]
   confirmHarsh: boolean
   hideBots: boolean
   textSize: 'small' | 'normal' | 'large'
@@ -303,6 +307,28 @@ export interface ModPreferences {
   showStream: boolean
   // Pages of the phone Mod View, left to right
   pageOrder: MobilePageKey[]
+}
+
+/**
+ * One button above the chat box
+ * @typedef {Object} ModChatButton
+ * @property {string} id - Stable key
+ * @property {'text' | 'icon'} look - Drawn as
+ * @property {string} label - Button text or icon name
+ * @property {string} icon - Glyph key
+ * @property {string | null} colour - Hexadecimal, null for the ink
+ * @property {string} message - Line sent
+ * @property {'always' | ChatModeName} showWhen - Chat mode that shows it
+ */
+
+export interface ModChatButton {
+  id: string
+  look: 'text' | 'icon'
+  label: string
+  icon: string
+  colour: string | null
+  message: string
+  showWhen: 'always' | ChatModeName
 }
 
 /**

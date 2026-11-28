@@ -1,4 +1,5 @@
 import { sanitizeActions } from '@/core/lib/modview/actions'
+import { sanitizeChatButtons } from '@/core/lib/modview/chatButtons'
 import { sanitizeBadwords, sanitizeWords } from '@/core/lib/modview/personal'
 import { MODVIEW_PREFERENCES } from '@/declarations/modview/preferences'
 import type { PreferenceDefinition } from '@/declarations/modview/preferences'
@@ -26,6 +27,7 @@ const readValue = (rule: PreferenceDefinition, value: unknown): unknown => {
   if (rule.kind === 'toggle') return typeof value === 'boolean' ? value : undefined
   if (rule.kind === 'actions') return sanitizeActions(value) ?? undefined
   if (rule.kind === 'words') return sanitizeWords(value, rule.max) ?? undefined
+  if (rule.kind === 'chatButtons') return sanitizeChatButtons(value) ?? undefined
   if (rule.kind === 'order') return readOrder(value, rule.default)
   if (rule.kind === 'badwords') return sanitizeBadwords(value, rule.max) ?? undefined
 
@@ -47,6 +49,32 @@ export const sanitizePreferences = (raw: unknown): Partial<ModPreferences> => {
       .map(([name, rule]) => [name, readValue(rule, source[name])] as const)
       .filter(([, value]) => value !== undefined)
   ) as Partial<ModPreferences>
+}
+
+/**
+ * Sort a patch by the row that keeps it
+ * @param {Partial<ModPreferences>} patch - Valid values
+ * @param {boolean} hasChannel - Live channel known
+ * @return {Object} - Account and current values
+ */
+
+export const splitByHome = (patch: Partial<ModPreferences>, hasChannel: boolean) => {
+  const account: Record<string, unknown> = {}
+  const current: Record<string, unknown> = {}
+
+  for (const [name, value] of Object.entries(patch)) {
+    const rule: PreferenceDefinition = MODVIEW_PREFERENCES[name as keyof ModPreferences]
+    const home = 'home' in rule ? rule.home : null
+    // Channel values need a channel
+    if (home === 'channel' && !hasChannel) continue
+    const target = home === 'account' ? account : current
+    target[name] = value
+  }
+
+  return {
+    account: account as Partial<ModPreferences>,
+    current: current as Partial<ModPreferences>,
+  }
 }
 
 /**
