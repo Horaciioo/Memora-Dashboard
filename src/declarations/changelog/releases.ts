@@ -210,6 +210,18 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         permission: Permissions.LiveRead,
         text: 'Correction des messages traités par l’« AutoMod » qui restaient affichés en attente dans la fiche d’un viewer.',
       },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.lives,
+        permission: Permissions.LiveRead,
+        text: 'Amélioration de la « Mod View » : l’historique des sanctions montre la photo de profil de la personne qui a agi, avec son nom au survol ou au toucher.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.lives,
+        permission: Permissions.LiveRead,
+        text: 'Correction de l’auteur d’une sanction qui n’apparaissait pas toujours dans la fiche d’un viewer.',
+      },
     ],
   },
   {
