@@ -90,6 +90,7 @@ export const CHAPTER_OF_TARGET: Record<NotificationTargetName, RecapChapterName>
   identity: 'around',
   playGame: 'around',
   playGroup: 'around',
+  birthday: 'around',
 }
 
 /**
