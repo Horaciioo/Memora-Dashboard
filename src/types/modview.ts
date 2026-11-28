@@ -307,6 +307,8 @@ export interface LiveEmotes {
  * @property {'compact' | 'normal' | 'airy'} density - Room around each line
  * @property {ModChatButton[]} chatButtons - Chat buttons shown everywhere
  * @property {ModChatButton[]} channelChatButtons - Chat buttons of this channel
+ * @property {ModSavedReason[]} savedReasons - Sanction reasons kept
+ * @property {ModLastReasons} lastReasons - Last reason sent per kind
  */
 
 /**
@@ -330,6 +332,8 @@ export interface ModPreferences {
   actions: ModActionConfig[]
   chatButtons: ModChatButton[]
   channelChatButtons: ModChatButton[]
+  savedReasons: ModSavedReason[]
+  lastReasons: ModLastReasons
   confirmHarsh: boolean
   hideBots: boolean
   textSize: 'small' | 'normal' | 'large'
@@ -338,6 +342,51 @@ export interface ModPreferences {
   showStream: boolean
   // Pages of the phone Mod View, left to right
   pageOrder: MobilePageKey[]
+}
+
+/**
+ * Sanctions that ask a reason
+ * @typedef {'warn' | 'timeout' | 'ban'} ModReasonKind
+ */
+
+export type ModReasonKind = Extract<ModActionKind, 'warn' | 'timeout' | 'ban'>
+
+/**
+ * One reason kept in advance
+ * @typedef {Object} ModSavedReason
+ * @property {string} id - Stable key
+ * @property {ModReasonKind} kind - Sanction it serves
+ * @property {string} name - Short title
+ * @property {string} text - Reason sent
+ * @property {boolean} isFavorite - One click away
+ */
+
+export interface ModSavedReason {
+  id: string
+  kind: ModReasonKind
+  name: string
+  text: string
+  isFavorite: boolean
+}
+
+export type ModLastReasons = Partial<Record<ModReasonKind, string>>
+
+/**
+ * One reason offered in the sanction box
+ * @typedef {Object} ModReasonChoice
+ * @property {string} id - Stable key
+ * @property {'personal' | 'panel'} source - Where it comes from
+ * @property {string} name - Short title
+ * @property {string} text - Reason sent
+ * @property {boolean} isFavorite - Pinned by the moderator
+ */
+
+export interface ModReasonChoice {
+  id: string
+  source: 'personal' | 'panel'
+  name: string
+  text: string
+  isFavorite: boolean
 }
 
 /**

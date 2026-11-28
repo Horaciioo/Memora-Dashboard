@@ -1,6 +1,7 @@
 'use client'
 
 import { ModSettings } from '@/composites/modview/actions/ModSettings'
+import { PanelReasonsProvider } from '@/composites/modview/reasons/PanelReasons'
 import { useEffect, useMemo, useState } from 'react'
 
 import type { PageOption } from '@/components/structures/page/PageOptions'
@@ -453,7 +454,7 @@ export const ModView = ({
 
   if (isWorkspace && isMobile) {
     return (
-      <>
+      <PanelReasonsProvider panel={panel}>
         {voteDialogs}
         <MobileModView
           state={state}
@@ -495,165 +496,167 @@ export const ModView = ({
           endLiveId={live?.canEnd && !watchOnly ? live.id : undefined}
           isWatchOnly={watchOnly || !live}
         />
-      </>
+      </PanelReasonsProvider>
     )
   }
 
   return (
-    <div
-      className={cn(
-        MODVIEW_FRAME.root,
-        isWorkspace ? MODVIEW_FRAME.bleed : MODVIEW_FRAME.embedded,
-        !isWorkspace && state.platform === LivePlatforms.Twitch && 'skin-twitch'
-      )}
-    >
-      {isSettingsOpen && (
-        <ModSettings
-          options={pageOptions}
-          channel={live ? state.channel.name : null}
-          onClose={() => setSettingsOpen(false)}
-        />
-      )}
-      {voteDialogs}
-
-      {isWorkspace && (
-        <ModViewSidebar
-          onSettings={() => setSettingsOpen(true)}
-          team={
-            team && live
-              ? {
-                  liveId: live.id,
-                  tools: team,
-                  focuses: focus.focuses,
-                  coordinatorIds: live.coordinatorIds,
-                  viewerRole: roleOf(
-                    live.members.find((member) => member.id === live.viewerId)?.rank,
-                    live.coordinatorIds.includes(live.viewerId)
-                  ),
-                  canReinforce: !watchOnly && permissions.includes(Permissions.LiveAnnounce),
-                  chat: {
-                    viewerId: live.viewerId,
-                    isLocked: watchOnly,
-                    seats: {
-                      members: live.members,
-                      coordinatorIds: live.coordinatorIds,
-                      designatedId: LIVE_SETTINGS.teamChatMentionAccountId,
-                    },
-                  },
-                }
-              : undefined
-          }
-          leaveLiveId={live?.id}
-          endLiveId={live?.canEnd && !watchOnly ? live.id : undefined}
-          creator={{ name: state.channel.name, avatar: state.channel.avatar }}
-          creators={creators}
-          viewer={live?.members.find((member) => member.id === live.viewerId)}
-          unban={
-            state.platform === LivePlatforms.Twitch
-              ? {
-                  requests: state.unbanRequests,
-                  onClose: () => setUnbanDesk(null),
-                  // The glyph clicked again puts the desk away
-                  onOpen: (requestId) =>
-                    setUnbanDesk((current) =>
-                      requestId === null && current ? null : { initialId: requestId }
-                    ),
-                }
-              : undefined
-          }
-          audience={{ community: state.community, onPick: setPicked }}
-        />
-      )}
-
-      <div className={MODVIEW_FRAME.body}>
-        <div className={MODVIEW_SPOTLIGHT.stage}>
-          {spotlight && <div className={MODVIEW_SPOTLIGHT.veil} aria-hidden="true" />}
-
-          {following && (
-            <FocusBanner
-              name={following.targetName}
-              actInPlace={actInPlace}
-              onActInPlace={setActInPlace}
-            />
-          )}
-
-          {isWorkspace ? (
-            <ModWorkspace model={model} render={windowFor} />
-          ) : (
-            <div className={only ? MODVIEW_FRAME.focus : MODVIEW_FRAME.grid}>
-              <div className={only ? MODVIEW_FRAME.flat : MODVIEW_FRAME.column}>
-                {grid(['stream'])}
-                <div className={only ? MODVIEW_FRAME.flat : MODVIEW_FRAME.pair}>
-                  {grid(['modActions', 'automod'])}
-                </div>
-              </div>
-              <div className={only ? MODVIEW_FRAME.flat : MODVIEW_FRAME.column}>
-                {grid(['chat'])}
-              </div>
-              <div className={only ? MODVIEW_FRAME.flat : MODVIEW_FRAME.column}>
-                {grid(['community'])}
-              </div>
-            </div>
-          )}
-
-          {!isWorkspace && viewerCard}
-
-          {isWorkspace && unbanDesk && (
-            <UnbanDesk
-              requests={state.unbanRequests}
-              initialId={unbanDesk.initialId}
-              liveId={live?.id ?? null}
-              messages={state.messages}
-              gate={gate}
-              onAct={act}
-              onBack={() => setUnbanDesk(null)}
-            />
-          )}
-        </div>
-
-        {isWorkspace && !embedded && (
-          <div className={MODVIEW_WORKSPACE.sideHandle}>
-            <div className={MODVIEW_WORKSPACE.sideHandleGrip}>
-              <SplitHandle
-                orientation="vertical"
-                label={MODVIEW_WORKSPACE_COPY.resizeSide}
-                onMove={side.resize}
-              />
-            </div>
-          </div>
+    <PanelReasonsProvider panel={panel}>
+      <div
+        className={cn(
+          MODVIEW_FRAME.root,
+          isWorkspace ? MODVIEW_FRAME.bleed : MODVIEW_FRAME.embedded,
+          !isWorkspace && state.platform === LivePlatforms.Twitch && 'skin-twitch'
         )}
+      >
+        {isSettingsOpen && (
+          <ModSettings
+            options={pageOptions}
+            channel={live ? state.channel.name : null}
+            onClose={() => setSettingsOpen(false)}
+          />
+        )}
+        {voteDialogs}
 
-        {isWorkspace && viewerCard}
-
-        {!embedded && (
-          <SanctionsDrawer
-            panel={panel}
-            isHidden={isWorkspace && shownCard !== null}
-            width={isWorkspace ? side.width : undefined}
-            levelName={levelName}
-            levelIcon={levelIcon}
-            target={picked}
-            memory={memory}
-            onPrefill={actions.prefill}
-            chatters={candidates}
-            watch={{ watchlist, gate, onAct: act, onPick: setPicked }}
-            suggest={
-              isWorkspace
+        {isWorkspace && (
+          <ModViewSidebar
+            onSettings={() => setSettingsOpen(true)}
+            team={
+              team && live
                 ? {
-                    suggestions,
-                    messages: state.messages,
-                    gate,
-                    onAct: act,
-                    onUse: useSuggestion,
-                    onPick: setPicked,
-                    onWatch: watchlist.watch,
-                    onDismiss: dismiss,
+                    liveId: live.id,
+                    tools: team,
+                    focuses: focus.focuses,
+                    coordinatorIds: live.coordinatorIds,
+                    viewerRole: roleOf(
+                      live.members.find((member) => member.id === live.viewerId)?.rank,
+                      live.coordinatorIds.includes(live.viewerId)
+                    ),
+                    canReinforce: !watchOnly && permissions.includes(Permissions.LiveAnnounce),
+                    chat: {
+                      viewerId: live.viewerId,
+                      isLocked: watchOnly,
+                      seats: {
+                        members: live.members,
+                        coordinatorIds: live.coordinatorIds,
+                        designatedId: LIVE_SETTINGS.teamChatMentionAccountId,
+                      },
+                    },
                   }
                 : undefined
             }
+            leaveLiveId={live?.id}
+            endLiveId={live?.canEnd && !watchOnly ? live.id : undefined}
+            creator={{ name: state.channel.name, avatar: state.channel.avatar }}
+            creators={creators}
+            viewer={live?.members.find((member) => member.id === live.viewerId)}
+            unban={
+              state.platform === LivePlatforms.Twitch
+                ? {
+                    requests: state.unbanRequests,
+                    onClose: () => setUnbanDesk(null),
+                    // The glyph clicked again puts the desk away
+                    onOpen: (requestId) =>
+                      setUnbanDesk((current) =>
+                        requestId === null && current ? null : { initialId: requestId }
+                      ),
+                  }
+                : undefined
+            }
+            audience={{ community: state.community, onPick: setPicked }}
           />
         )}
+
+        <div className={MODVIEW_FRAME.body}>
+          <div className={MODVIEW_SPOTLIGHT.stage}>
+            {spotlight && <div className={MODVIEW_SPOTLIGHT.veil} aria-hidden="true" />}
+
+            {following && (
+              <FocusBanner
+                name={following.targetName}
+                actInPlace={actInPlace}
+                onActInPlace={setActInPlace}
+              />
+            )}
+
+            {isWorkspace ? (
+              <ModWorkspace model={model} render={windowFor} />
+            ) : (
+              <div className={only ? MODVIEW_FRAME.focus : MODVIEW_FRAME.grid}>
+                <div className={only ? MODVIEW_FRAME.flat : MODVIEW_FRAME.column}>
+                  {grid(['stream'])}
+                  <div className={only ? MODVIEW_FRAME.flat : MODVIEW_FRAME.pair}>
+                    {grid(['modActions', 'automod'])}
+                  </div>
+                </div>
+                <div className={only ? MODVIEW_FRAME.flat : MODVIEW_FRAME.column}>
+                  {grid(['chat'])}
+                </div>
+                <div className={only ? MODVIEW_FRAME.flat : MODVIEW_FRAME.column}>
+                  {grid(['community'])}
+                </div>
+              </div>
+            )}
+
+            {!isWorkspace && viewerCard}
+
+            {isWorkspace && unbanDesk && (
+              <UnbanDesk
+                requests={state.unbanRequests}
+                initialId={unbanDesk.initialId}
+                liveId={live?.id ?? null}
+                messages={state.messages}
+                gate={gate}
+                onAct={act}
+                onBack={() => setUnbanDesk(null)}
+              />
+            )}
+          </div>
+
+          {isWorkspace && !embedded && (
+            <div className={MODVIEW_WORKSPACE.sideHandle}>
+              <div className={MODVIEW_WORKSPACE.sideHandleGrip}>
+                <SplitHandle
+                  orientation="vertical"
+                  label={MODVIEW_WORKSPACE_COPY.resizeSide}
+                  onMove={side.resize}
+                />
+              </div>
+            </div>
+          )}
+
+          {isWorkspace && viewerCard}
+
+          {!embedded && (
+            <SanctionsDrawer
+              panel={panel}
+              isHidden={isWorkspace && shownCard !== null}
+              width={isWorkspace ? side.width : undefined}
+              levelName={levelName}
+              levelIcon={levelIcon}
+              target={picked}
+              memory={memory}
+              onPrefill={actions.prefill}
+              chatters={candidates}
+              watch={{ watchlist, gate, onAct: act, onPick: setPicked }}
+              suggest={
+                isWorkspace
+                  ? {
+                      suggestions,
+                      messages: state.messages,
+                      gate,
+                      onAct: act,
+                      onUse: useSuggestion,
+                      onPick: setPicked,
+                      onWatch: watchlist.watch,
+                      onDismiss: dismiss,
+                    }
+                  : undefined
+              }
+            />
+          )}
+        </div>
       </div>
-    </div>
+    </PanelReasonsProvider>
   )
 }

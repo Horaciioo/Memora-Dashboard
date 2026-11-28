@@ -9,10 +9,12 @@ import type { PageOption } from '@/components/structures/page/PageOptions'
 import { ActionsPanel } from '@/composites/modview/actions/ActionsPanel'
 import { ChatButtonsPanel } from '@/composites/modview/chatButtons/ChatButtonsPanel'
 import { PreferencesPanel } from '@/composites/modview/actions/PreferencesPanel'
+import { ReasonsPanel } from '@/composites/modview/reasons/ReasonsPanel'
 import { useGlidePill } from '@/core/hooks/interaction/layout/useGlidePill'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
 import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actionCopy'
 import { CHAT_BUTTON_COPY } from '@/declarations/modview/chatButtons'
+import { REASON_COPY } from '@/declarations/modview/reasons'
 import { ICONS } from '@/declarations/ui/icons'
 import type { IconName } from '@/declarations/ui/icons'
 import { MODVIEW_SETTINGS } from '@/declarations/ui/variants'
@@ -59,6 +61,7 @@ const PAGES = {
     Panel: PreferencesPanel,
   },
   actions: { label: MODVIEW_ACTION_COPY.actionsPage, icon: 'modActions', Panel: ActionsPanel },
+  reasons: { label: REASON_COPY.page, icon: 'actWarn', Panel: ReasonsPanel },
   chatButtons: { label: CHAT_BUTTON_COPY.page, icon: 'chat', Panel: ChatButtonsPanel },
   windows: { label: MODVIEW_ACTION_COPY.windowsPage, icon: 'maximize', Panel: WindowsPanel },
 } as const satisfies Record<

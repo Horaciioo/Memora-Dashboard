@@ -32,7 +32,7 @@ export const LIVECON_SETTINGS = {
 
 /**
  * Announced lives and their Mod View
- * @type {{ defaultDurationMinutes: number, endGraceMinutes: number, streamKeepAliveSeconds: number, heartbeatSeconds: number, idleSeconds: number, staleSeconds: number, modSlotMinutes: number, maxOpenLives: number, watchSyncSeconds: number, coverageMinGapSeconds: number, eventsubKeepaliveSeconds: number, feedFlushMs: number, roomMessages: number, roomActs: number, roomHeld: number, heldExpireMinutes: number, heldExpireGraceSeconds: number, heldRefreshSeconds: number, feedSlowKilobytes: number, logConcurrency: number, logQueueMax: number, liveconCacheSeconds: number, idempotencyMinutes: number, watchLeadMinutes: number, watchTrailMinutes: number, missedLiveHours: number, reportBucketMinutes: number, logLines: number, pastLives: number, hoursWindowDays: number, memberLives: number, memberLivesPageSize: number, suspensionMaxDays: number, moderatorCacheSeconds: number, emoteCacheSeconds: number, avatarCacheSeconds: number, avatarBatchMax: number, ownedEmoteCacheSeconds: number, memoryHours: number, memoryShareSeconds: number, rateLimitRetrySeconds: number, chatFlushMs: number, chatBatchMax: number, chatBufferMax: number, chatPageSize: number, preferenceSaveMs: number, chatButtonsMax: number, chatButtonLabelMax: number, chatButtonCooldownMs: number, teamChatPageSize: number, teamChatMaxLength: number, teamChatBubbleSeconds: number, teamChatMentionAccountId: string, mobileStreamPercent: number, mobileFreezeSwipePx: number, mobileSuggestionTags: number, automodPersonalLines: number, automodDecidedSeconds: number, avatarBatchMs: number, mentionSuggestions: number, gestureTextMax: number, suggestionsMax: number, avatarCacheEntries: number, presenceCountCacheEntries: number, modViewCacheEntries: number, seenChattersMax: number, roomQueueFactor: number, echoWindowSeconds: number, timeTicksMax: number, startedBubbleMs: number, arrivalFreshMinutes: number, pollDefaultMinutes: number, pollRefreshSeconds: number, pollResultSeconds: number, hubHistoryLimit: number, teamChatEmojiMax: number }}
+ * @type {{ defaultDurationMinutes: number, endGraceMinutes: number, streamKeepAliveSeconds: number, heartbeatSeconds: number, idleSeconds: number, staleSeconds: number, modSlotMinutes: number, maxOpenLives: number, watchSyncSeconds: number, coverageMinGapSeconds: number, eventsubKeepaliveSeconds: number, feedFlushMs: number, roomMessages: number, roomActs: number, roomHeld: number, heldExpireMinutes: number, heldExpireGraceSeconds: number, heldRefreshSeconds: number, feedSlowKilobytes: number, logConcurrency: number, logQueueMax: number, liveconCacheSeconds: number, idempotencyMinutes: number, watchLeadMinutes: number, watchTrailMinutes: number, missedLiveHours: number, reportBucketMinutes: number, logLines: number, pastLives: number, hoursWindowDays: number, memberLives: number, memberLivesPageSize: number, suspensionMaxDays: number, moderatorCacheSeconds: number, emoteCacheSeconds: number, avatarCacheSeconds: number, avatarBatchMax: number, ownedEmoteCacheSeconds: number, memoryHours: number, memoryShareSeconds: number, rateLimitRetrySeconds: number, chatFlushMs: number, chatBatchMax: number, chatBufferMax: number, chatPageSize: number, preferenceSaveMs: number, chatButtonsMax: number, chatButtonLabelMax: number, chatButtonCooldownMs: number, savedReasonsMax: number, savedReasonNameMax: number, savedReasonFavoritesMax: number, teamChatPageSize: number, teamChatMaxLength: number, teamChatBubbleSeconds: number, teamChatMentionAccountId: string, mobileStreamPercent: number, mobileFreezeSwipePx: number, mobileSuggestionTags: number, automodPersonalLines: number, automodDecidedSeconds: number, avatarBatchMs: number, mentionSuggestions: number, gestureTextMax: number, suggestionsMax: number, avatarCacheEntries: number, presenceCountCacheEntries: number, modViewCacheEntries: number, seenChattersMax: number, roomQueueFactor: number, echoWindowSeconds: number, timeTicksMax: number, startedBubbleMs: number, arrivalFreshMinutes: number, pollDefaultMinutes: number, pollRefreshSeconds: number, pollResultSeconds: number, hubHistoryLimit: number, teamChatEmojiMax: number }}
  */
 
 export const LIVE_SETTINGS = {
@@ -407,6 +407,24 @@ export const LIVE_SETTINGS = {
   chatButtonLabelMax: readInteger(lives.chatButtonLabelMax, {
     path: 'system/lives.chatButtonLabelMax',
     fallback: 16,
+    min: 1,
+  }),
+  // Reasons one moderator keeps
+  savedReasonsMax: readInteger(lives.savedReasonsMax, {
+    path: 'system/lives.savedReasonsMax',
+    fallback: 30,
+    min: 1,
+  }),
+  // Longest reason title
+  savedReasonNameMax: readInteger(lives.savedReasonNameMax, {
+    path: 'system/lives.savedReasonNameMax',
+    fallback: 40,
+    min: 1,
+  }),
+  // Reasons pinned at once
+  savedReasonFavoritesMax: readInteger(lives.savedReasonFavoritesMax, {
+    path: 'system/lives.savedReasonFavoritesMax',
+    fallback: 3,
     min: 1,
   }),
   // Pause between two presses

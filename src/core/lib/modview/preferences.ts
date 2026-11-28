@@ -1,6 +1,7 @@
 import { sanitizeActions } from '@/core/lib/modview/actions'
 import { sanitizeChatButtons } from '@/core/lib/modview/chatButtons'
 import { sanitizeBadwords, sanitizeWords } from '@/core/lib/modview/personal'
+import { sanitizeLastReasons, sanitizeReasons } from '@/core/lib/modview/reasons'
 import { MODVIEW_PREFERENCES } from '@/declarations/modview/preferences'
 import type { PreferenceDefinition } from '@/declarations/modview/preferences'
 import type { ModPreferences } from '@/types/modview'
@@ -28,6 +29,8 @@ const readValue = (rule: PreferenceDefinition, value: unknown): unknown => {
   if (rule.kind === 'actions') return sanitizeActions(value) ?? undefined
   if (rule.kind === 'words') return sanitizeWords(value, rule.max) ?? undefined
   if (rule.kind === 'chatButtons') return sanitizeChatButtons(value) ?? undefined
+  if (rule.kind === 'reasons') return sanitizeReasons(value) ?? undefined
+  if (rule.kind === 'lastReasons') return sanitizeLastReasons(value) ?? undefined
   if (rule.kind === 'order') return readOrder(value, rule.default)
   if (rule.kind === 'badwords') return sanitizeBadwords(value, rule.max) ?? undefined
 

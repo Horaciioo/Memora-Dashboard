@@ -61,6 +61,18 @@ export type OptionMark =
 export type FieldPreset = 'today' | 'nextWeek' | 'actor' | 'default' | 'sole'
 
 /**
+ * Word trailing an option
+ * @typedef {Object} OptionTag
+ * @property {string} label - Word shown
+ * @property {string} className - Ink of the word
+ */
+
+export interface OptionTag {
+  label: string
+  className: string
+}
+
+/**
  * Choice offered by a select field
  * @typedef {Object} FieldOption
  * @property {string} value - Stored value
@@ -97,6 +109,8 @@ export interface FieldOption {
   // Bars lit by the priority mark, read from the label otherwise
   weight?: number
   prefix?: string
+  // Flat word trailing the label
+  tag?: OptionTag
   group?: string
   // A line is drawn under it
   hasDividerAfter?: boolean

@@ -12,12 +12,14 @@ import { MobileActionsPanel } from '@/composites/modview/mobile/MobileActionsPan
 import { PageOrderPanel } from '@/composites/modview/mobile/PageOrderPanel'
 import { MobileUnbanDesk } from '@/composites/modview/mobile/MobileUnbanDesk'
 import { PreferencesPanel } from '@/composites/modview/actions/PreferencesPanel'
+import { ReasonsPanel } from '@/composites/modview/reasons/ReasonsPanel'
 import type { ActRunner, GateCheck } from '@/composites/modview/types'
 import { useOwnLiveFigures } from '@/core/hooks/data/lives/useOwnLiveFigures'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
 import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actionCopy'
 import { LIVE_HUB_METRICS } from '@/declarations/lives/hub'
 import { CHAT_BUTTON_COPY } from '@/declarations/modview/chatButtons'
+import { REASON_COPY } from '@/declarations/modview/reasons'
 import { ICONS } from '@/declarations/ui/icons'
 import type { IconName } from '@/declarations/ui/icons'
 import { MODVIEW_MOBILE_COPY as COPY } from '@/declarations/modview/mobile'
@@ -28,12 +30,14 @@ import type { ModViewState } from '@/types/modview'
 import { minutesDuration } from '@/utils/format/time/hours'
 import { cn } from '@/utils/classnames'
 
-type SettingsSection = 'preferences' | 'actions' | 'chatButtons' | 'windows' | 'pages' | 'unban'
+type SettingsSection =
+  'preferences' | 'actions' | 'reasons' | 'chatButtons' | 'windows' | 'pages' | 'unban'
 
 // Entries of the home list, same pages as the desktop box
 const SECTIONS: { key: SettingsSection; label: string; icon: IconName }[] = [
   { key: 'preferences', label: MODVIEW_ACTION_COPY.preferences, icon: 'settingsLine' },
   { key: 'actions', label: MODVIEW_ACTION_COPY.actionsPage, icon: 'modActions' },
+  { key: 'reasons', label: REASON_COPY.page, icon: 'actWarn' },
   { key: 'chatButtons', label: CHAT_BUTTON_COPY.page, icon: 'chat' },
   { key: 'windows', label: MODVIEW_ACTION_COPY.windowsPage, icon: 'maximize' },
   { key: 'pages', label: COPY.pagesSection, icon: 'drag' },
@@ -163,6 +167,7 @@ export const MobileSettingsPage = ({
               </>
             )}
             {section === 'actions' && <MobileActionsPanel />}
+            {section === 'reasons' && <ReasonsPanel />}
             {section === 'chatButtons' && (
               <ChatButtonsPanel channel={liveId ? state.channel.name : null} />
             )}

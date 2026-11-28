@@ -1,11 +1,18 @@
 import { MODVIEW_DEFAULT_ACTIONS } from '@/declarations/modview/actions'
 import { MODVIEW_MOBILE_PAGES } from '@/declarations/modview/mobile'
 import { MODVIEW_PERSONAL } from '@/declarations/modview/personal'
-import type { ModActionConfig, ModBadword, ModChatButton, ModPreferences } from '@/types/modview'
+import type {
+  ModActionConfig,
+  ModBadword,
+  ModChatButton,
+  ModLastReasons,
+  ModPreferences,
+  ModSavedReason,
+} from '@/types/modview'
 
 /**
  * One preference rule
- * @typedef {{ kind: 'toggle', default: boolean } | { kind: 'choice', options: readonly string[], default: string } | { kind: 'actions', default: readonly ModActionConfig[] } | { kind: 'words', max: number, default: readonly string[] } | { kind: 'badwords', max: number, default: readonly ModBadword[] } | { kind: 'order', default: readonly string[] } | { kind: 'chatButtons', home: 'account' | 'channel', default: readonly ModChatButton[] }} PreferenceDefinition
+ * @typedef {{ kind: 'toggle', default: boolean } | { kind: 'choice', options: readonly string[], default: string } | { kind: 'actions', default: readonly ModActionConfig[] } | { kind: 'words', max: number, default: readonly string[] } | { kind: 'badwords', max: number, default: readonly ModBadword[] } | { kind: 'order', default: readonly string[] } | { kind: 'chatButtons', home: 'account' | 'channel', default: readonly ModChatButton[] } | { kind: 'reasons', home: 'account', default: readonly ModSavedReason[] } | { kind: 'lastReasons', home: 'account', default: ModLastReasons }} PreferenceDefinition
  */
 
 export type PreferenceDefinition =
@@ -17,6 +24,8 @@ export type PreferenceDefinition =
   | { kind: 'order'; default: readonly string[] }
   // Home pins the saved row
   | { kind: 'chatButtons'; home: 'account' | 'channel'; default: readonly ModChatButton[] }
+  | { kind: 'reasons'; home: 'account'; default: readonly ModSavedReason[] }
+  | { kind: 'lastReasons'; home: 'account'; default: ModLastReasons }
 
 /**
  * Every Mod View preference
@@ -37,6 +46,8 @@ export const MODVIEW_PREFERENCES = {
   actions: { kind: 'actions', default: MODVIEW_DEFAULT_ACTIONS },
   chatButtons: { kind: 'chatButtons', home: 'account', default: [] },
   channelChatButtons: { kind: 'chatButtons', home: 'channel', default: [] },
+  savedReasons: { kind: 'reasons', home: 'account', default: [] },
+  lastReasons: { kind: 'lastReasons', home: 'account', default: {} },
   confirmHarsh: { kind: 'toggle', default: true },
   hideBots: { kind: 'toggle', default: false },
   textSize: { kind: 'choice', options: ['small', 'normal', 'large'], default: 'normal' },

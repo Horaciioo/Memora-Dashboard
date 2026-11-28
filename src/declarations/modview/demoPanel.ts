@@ -28,6 +28,7 @@ export const DEMO_PANEL: SanctionPanelView = {
       examples: ['Messages répétés'],
       tolerated: [],
       keywords: [],
+      warningExample: 'Merci d’éviter les messages répétés.',
     },
   ],
 }
