@@ -222,6 +222,31 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         permission: Permissions.LiveRead,
         text: 'Correction de l’auteur d’une sanction qui n’apparaissait pas toujours dans la fiche d’un viewer.',
       },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.intelligence,
+        permission: Permissions.IntelligenceUse,
+        text: 'Amélioration de « Memora Intelligence » : Memora raconte ce qui a bougé à chaque retour sur Memora, même après une courte absence, et le récap affiché se met à jour tout seul.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.intelligence,
+        permission: Permissions.IntelligenceUse,
+        text: 'Amélioration de « Memora Intelligence » : le récap commence par un bonjour adapté à l’heure, avec des phrases plus chaleureuses et variées.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.calendar,
+        audience: ChangelogAudiences.Responsables,
+        permission: Permissions.CalendarManage,
+        text: 'Amélioration de « Memora » : sa bulle n’annonce plus chaque présence déclarée à un live.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.play,
+        permission: Permissions.PlayAccess,
+        text: 'Amélioration du « Ludo » : le message du tour est placé un peu plus bas.',
+      },
     ],
   },
   {
