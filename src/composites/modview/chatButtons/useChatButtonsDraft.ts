@@ -3,6 +3,7 @@
 import { useState } from 'react'
 
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
+import { moveById } from '@/core/lib/modview/order'
 import { CHAT_BUTTON_LIMITS } from '@/declarations/modview/chatButtons'
 import type { ModChatButton } from '@/types/modview'
 
@@ -38,14 +39,7 @@ export const useChatButtonsDraft = (list: ChatButtonList) => {
     isFull: draft.length >= CHAT_BUTTON_LIMITS.maxPerList,
     patch: (id: string, values: Partial<ModChatButton>) =>
       change(draft.map((entry) => (entry.id === id ? { ...entry, ...values } : entry))),
-    move: (from: string, to: string) => {
-      const fromIndex = draft.findIndex((entry) => entry.id === from)
-      const toIndex = draft.findIndex((entry) => entry.id === to)
-      if (fromIndex < 0 || toIndex < 0 || fromIndex === toIndex) return
-      const next = [...draft]
-      next.splice(toIndex, 0, next.splice(fromIndex, 1)[0]!)
-      change(next)
-    },
+    move: (from: string, to: string) => change(moveById(draft, from, to)),
     // Returns the fresh key
     add: (): string => {
       const fresh = newButton()
