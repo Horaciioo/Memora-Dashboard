@@ -16,6 +16,7 @@
   "course": "randomtown",
   "shotsKeptSeconds": 20,
   "lateShotMs": 1200,
+  "shotLagMs": 800,
   "restToleranceMs": 250,
   "feedSize": 40,
   "clockLowSeconds": 15,

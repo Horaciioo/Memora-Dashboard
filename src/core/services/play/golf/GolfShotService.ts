@@ -13,6 +13,7 @@ import {
   simulateShot,
   spendShot,
   wearBounces,
+  strokeAt,
   strokeBalls,
   strokeCeiling,
 } from '@/core/lib/play/golf'
@@ -207,7 +208,7 @@ const writeCourse = async ({ tx, game, hole, now }: GolfTable, result: GolfShotR
  * Hit the ball
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
- * @param {Record<string, unknown>} raw - Angle and power
+ * @param {Record<string, unknown>} raw - Angle, power and instant
  * @return {Promise<EngineStep>} - Step
  */
 
@@ -226,21 +227,24 @@ export const playShot = (
       throw conflict(PLAY_ERRORS.ballRolling)
     }
 
+    // Played at the screen's instant, so its prediction holds
+    const at = strokeAt(raw.at, table.now.getTime(), shooter.restsAt.getTime())
+    const timed = { ...table, now: new Date(at) }
     const result = simulateShot({
       hole: table.hole,
-      at: table.now.getTime(),
+      at,
       holeStart: table.game.startsAt.getTime(),
       shooterId: accountId,
       angle,
       power,
-      balls: ballsOf(table, shooter),
+      balls: ballsOf(timed, shooter),
       hazards: hazardsOf(table.game.hazards),
       orbs: orbsOf(table.game.orbs),
       collisions: table.settings.collisions,
     })
-    const players = await grantPickups(table, await writeBalls(table, shooter, result), result)
-    await writeMoves(table, shooter, result, players)
-    await writeCourse(table, result)
+    const players = await grantPickups(timed, await writeBalls(timed, shooter, result), result)
+    await writeMoves(timed, shooter, result, players)
+    await writeCourse(timed, result)
 
     const after = { ...table, players }
     return isEveryoneDone(after) ? closeHole(after) : boardStep(table.game.endsAt)

@@ -57,7 +57,7 @@ export const useGolfStroke = ({
         collisions: board.settings.collisions,
       })
       playLocal(motionRef.current, result, at, viewerId)
-      void act({ type: 'shot', angle, power }).then((isDone) => {
+      void act({ type: 'shot', angle, power, at }).then((isDone) => {
         if (!isDone) dropLocal(motionRef.current)
       })
     },

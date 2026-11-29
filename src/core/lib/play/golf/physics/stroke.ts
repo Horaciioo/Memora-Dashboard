@@ -1,4 +1,5 @@
 import type { GolfBallInput, GolfEffect } from '@/core/lib/play/golf/types'
+import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 
 /**
  * Ball as both the server and the screens know it
@@ -45,3 +46,19 @@ export const strokeBalls = (
       effects: ball.effects,
       canPick: ball.hand.length < handRoom,
     }))
+
+/**
+ * Server ms a stroke is played at: the screen's own instant, so both replay the same
+ * moving obstacles, kept within the network delay allowed
+ * @param {unknown} asked - Instant sent by the screen
+ * @param {number} now - Server ms
+ * @param {number} restsAt - Server ms the ball stopped
+ * @return {number} - Server ms
+ */
+
+export const strokeAt = (asked: unknown, now: number, restsAt: number): number => {
+  if (typeof asked !== 'number' || !Number.isFinite(asked)) return now
+  const earliest = Math.max(now - GOLF_SETTINGS.shotLagMs, restsAt)
+
+  return Math.min(now, Math.max(asked, earliest))
+}

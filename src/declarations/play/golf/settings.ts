@@ -95,6 +95,7 @@ export const GOLF_SETTINGS = {
   course: readString(golf.course, { path: 'play/golf.course', fallback: 'randomtown' }),
   shotsKeptSeconds: readSeconds(golf.shotsKeptSeconds, 'shotsKeptSeconds', 20),
   lateShotMs: readSeconds(golf.lateShotMs, 'lateShotMs', 1200),
+  shotLagMs: readSeconds(golf.shotLagMs, 'shotLagMs', 800),
   restToleranceMs: readSeconds(golf.restToleranceMs, 'restToleranceMs', 250),
   feedSize: readInteger(golf.feedSize, { path: 'play/golf.feedSize', fallback: 40, min: 1 }),
   clockLowSeconds: readSeconds(golf.clockLowSeconds, 'clockLowSeconds', 15),
