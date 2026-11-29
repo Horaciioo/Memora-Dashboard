@@ -9,6 +9,7 @@ import {
   clampPitch,
   flatAxes,
 } from '@/composites/play/golf/scene/camera/rig'
+import { isBallGrabbed, screenPower } from '@/composites/play/golf/scene/camera/screenReach'
 import type { GolfRig } from '@/composites/play/golf/scene/camera/rig'
 import { aimOf, isAimHidden, shotVector } from '@/core/lib/play/golf'
 import type { GolfPowerName } from '@/utils/constants/play'
@@ -21,6 +22,11 @@ const { aim, camera, freeCamera, physics } = GOLF_SETTINGS
 
 // Ground faces up
 const UP = new Vector3(0, 1, 0)
+
+// Reused on every pointer move
+const ndc = new Vector2()
+const level = new Plane()
+const hit = new Vector3()
 
 /**
  * What the pointer can do on the course
@@ -80,7 +86,7 @@ interface PointerContext {
 
 const castRay = ({ element, raycaster, view }: PointerContext, event: PointerEvent): void => {
   const box = element.getBoundingClientRect()
-  const ndc = new Vector2(
+  ndc.set(
     ((event.clientX - box.left) / box.width) * 2 - 1,
     -((event.clientY - box.top) / box.height) * 2 + 1
   )
@@ -99,7 +105,7 @@ const pointAtBall = (context: PointerContext, event: PointerEvent) => {
   const ball = myId ? rigRef.current.spots.get(myId) : undefined
   if (!ball) return null
   castRay(context, event)
-  const point = context.raycaster.ray.intersectPlane(new Plane(UP, -ball.y), new Vector3())
+  const point = context.raycaster.ray.intersectPlane(level.set(UP, -ball.y), hit)
 
   return point ? { ball, point } : null
 }
@@ -114,11 +120,12 @@ const pointAtBall = (context: PointerContext, event: PointerEvent) => {
 const pull = (context: PointerContext, event: PointerEvent): void => {
   const found = pointAtBall(context, event)
   if (!found) return
-  const { angle, length } = shotVector(found.ball.x - found.point.x, found.ball.z - found.point.z)
+  const { angle } = shotVector(found.ball.x - found.point.x, found.ball.z - found.point.z)
   const since = context.state.shot?.since ?? performance.now()
   const axis = context.state.shot?.axis ?? context.input.current.rigRef.current.yaw
-  context.state.shot = { angle, power: Math.min(1, length / aim.pullMeters), since, axis }
-  context.state.grip = found.point
+  const power = screenPower(context.view, context.element, found.ball, event)
+  context.state.shot = { angle, power, since, axis }
+  context.state.grip = (context.state.grip ?? new Vector3()).copy(found.point)
   // Blind aim shows no gauge
   const isHidden = isAimHidden(context.input.current.powers())
   useGolfAimStore.getState().setPower(isHidden ? null : context.state.shot.power)
@@ -158,7 +165,7 @@ export const cancelAim = (state: GolfPointerState): void => {
 const onDown = (context: PointerContext, event: PointerEvent): void => {
   context.pointers.set(event.pointerId, new Vector2(event.clientX, event.clientY))
   context.element.setPointerCapture(event.pointerId)
-  context.downAt = new Vector2(event.clientX, event.clientY)
+  context.downAt.set(event.clientX, event.clientY)
   if (context.pointers.size > 1) {
     cancelAim(context.state)
     const [first, second] = [...context.pointers.values()]
@@ -168,7 +175,7 @@ const onDown = (context: PointerContext, event: PointerEvent): void => {
   }
   const { canShoot, isPlacing } = context.input.current
   const found = pointAtBall(context, event)
-  const isGrab = Boolean(found && found.point.distanceTo(found.ball) <= aim.grabRadius)
+  const isGrab = Boolean(found && isBallGrabbed(context.view, context.element, found, event))
   context.mode = canShoot() && !isPlacing && isGrab ? 'aim' : 'turn'
   if (context.mode === 'aim') pull(context, event)
 }
@@ -232,7 +239,7 @@ const onUp = (context: PointerContext, event: PointerEvent): void => {
   context.pointers.delete(event.pointerId)
   const { onShoot, onPlace, isPlacing } = context.input.current
   const { shot, spot } = context.state
-  const moved = context.downAt.distanceTo(new Vector2(event.clientX, event.clientY))
+  const moved = Math.hypot(event.clientX - context.downAt.x, event.clientY - context.downAt.y)
   if (context.mode === 'aim' && shot && shot.power >= physics.minPower)
     onShoot(aimedAngle(shot, context.input.current.powers()), shot.power)
   if (context.mode !== 'aim' && moved < GOLF_SCENE.aim.clickPixels && isPlacing && spot) {

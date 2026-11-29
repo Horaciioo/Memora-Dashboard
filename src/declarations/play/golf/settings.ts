@@ -270,7 +270,8 @@ export const GOLF_SETTINGS = {
   }),
   aim: readNumbers(golf.aim, 'play/golf.aim', {
     grabRadius: 1.1,
-    pullMeters: 2.6,
+    grabPixels: 56,
+    pullScreen: 0.3,
     previewMeters: 3.2,
     wobble: 0.35,
     wobbleHz: 0.8,
