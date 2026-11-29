@@ -40,7 +40,9 @@ export const MODVIEW_ACTION_COPY = {
   look: 'Apparence',
   colour: 'Couleur',
   colourNone: 'Selon le type',
-  looks: { icon: 'Icône', label: 'Texte', both: 'Les deux' },
+  looks: { icon: 'Icône', length: 'Icône et durée', full: 'Icône, nom et durée' },
+  // Full look of a kind without length
+  lookNamed: 'Icône et nom',
   overflow: 'Autres actions',
   full: 'Liste pleine',
   empty: 'Aucune action. Ajoute-en une.',

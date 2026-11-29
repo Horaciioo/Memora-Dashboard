@@ -440,7 +440,7 @@ export type ModActionKind = 'timeout' | 'ban' | 'unban' | 'delete' | 'warn' | 'p
  * @property {number | null} seconds - Timeout length
  * @property {string | null} reason - Reason filled in advance
  * @property {string} icon - Glyph key
- * @property {'icon' | 'label' | 'both'} look - What the button shows
+ * @property {'icon' | 'length' | 'full'} look - What the button shows
  * @property {string | null} colour - Hexadecimal, null for the kind tone
  * @property {boolean} isOn - Shown or set aside
  */
@@ -451,7 +451,7 @@ export interface ModActionConfig {
   seconds: number | null
   reason: string | null
   icon: string
-  look: 'icon' | 'label' | 'both'
+  look: 'icon' | 'length' | 'full'
   colour: string | null
   isOn: boolean
 }

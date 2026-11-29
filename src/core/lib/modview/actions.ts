@@ -4,6 +4,7 @@ import {
   MODVIEW_ACTION_KINDS,
   MODVIEW_ACTION_LIMITS,
   MODVIEW_ACTION_LOOKS,
+  MODVIEW_LEGACY_LOOKS,
 } from '@/declarations/modview/actions'
 import type { ModActionConfig, ModActionKind, ModViewIntent } from '@/types/modview'
 import { normaliseHex } from '@/utils/format/colour'
@@ -45,7 +46,8 @@ const readAction = (raw: unknown): ModActionConfig | null => {
       ? source.reason.trim().slice(0, MODVIEW_ACTION_LIMITS.maxReason)
       : ''
   const icon = typeof source.icon === 'string' ? source.icon : ''
-  const look = MODVIEW_ACTION_LOOKS.find((entry) => entry === source.look)
+  const saved = typeof source.look === 'string' ? source.look : ''
+  const look = MODVIEW_ACTION_LOOKS.find((entry) => entry === saved) ?? MODVIEW_LEGACY_LOOKS[saved]
 
   return {
     id,
@@ -80,6 +82,10 @@ export const sanitizeActions = (raw: unknown): ModActionConfig[] | null => {
     })
 }
 
+// Written length of a timeout
+const actionLength = (action: ModActionConfig): string | null =>
+  action.kind === 'timeout' && action.seconds ? formatDuration(action.seconds) : null
+
 /**
  * Short text of an action
  * @param {ModActionConfig} action - Action
@@ -88,10 +94,21 @@ export const sanitizeActions = (raw: unknown): ModActionConfig[] | null => {
 
 export const actionLabel = (action: ModActionConfig): string => {
   const { short } = MODVIEW_ACTION_KINDS[action.kind]
+  const length = actionLength(action)
 
-  return action.kind === 'timeout' && action.seconds
-    ? `${short} ${formatDuration(action.seconds)}`
-    : short
+  return length ? `${short} ${length}` : short
+}
+
+/**
+ * Text a button wears beside its glyph
+ * @param {ModActionConfig} action - Action
+ * @return {string | null} - Length or full label, null for the glyph alone
+ */
+
+export const actionFace = (action: ModActionConfig): string | null => {
+  if (action.look === 'full') return actionLabel(action)
+
+  return action.look === 'length' ? actionLength(action) : null
 }
 
 /**
