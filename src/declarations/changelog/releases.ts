@@ -127,6 +127,47 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: '0.16.3',
+    date: '2026-11-29',
+    title: 'Un golf plus juste',
+    intro:
+      'Le tir au « Golf » se dose mieux et les boutons d’action de la « Vue Modérateur » gagnent en lisibilité.',
+    description:
+      'Au « Golf », viser changeait selon la caméra et un tir pouvait se terminer autrement qu’à l’écran. La visée est désormais régulière, la partie plus fluide, et chaque bouton d’action se reconnaît à son icône.',
+    items: [
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.lives,
+        permission: Permissions.LiveModerate,
+        text: 'Amélioration visuelle des « Actions » de la « Vue Modérateur » : chaque bouton garde son icône, seule ou accompagnée de la durée, ou de la durée et du nom.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.play,
+        permission: Permissions.PlayAccess,
+        text: 'Amélioration du « Golf » : la force du tir se dose à l’écran, de la même façon quels que soient le zoom et la hauteur de la caméra.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.play,
+        permission: Permissions.PlayAccess,
+        text: 'Amélioration du « Golf » : ta balle s’attrape plus facilement quand la caméra est loin.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.play,
+        permission: Permissions.PlayAccess,
+        text: 'Amélioration de la fluidité du « Golf » : l’image s’allège d’elle-même quand l’appareil peine.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.play,
+        permission: Permissions.PlayAccess,
+        text: 'Correction d’un bug du « Golf » où un tir près d’un obstacle en mouvement pouvait finir ailleurs que ce qui venait de s’afficher.',
+      },
+    ],
+  },
+  {
     version: '0.16.2',
     date: '2026-11-28',
     title: 'La Vue Modérateur à ta main',

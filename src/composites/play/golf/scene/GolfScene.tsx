@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import { Canvas } from '@react-three/fiber'
+import { PerformanceMonitor } from '@react-three/drei'
 import type { Group } from 'three'
 
 import { GolfBalls } from '@/composites/play/golf/scene/ball/GolfBalls'
@@ -93,7 +94,7 @@ export interface GolfSceneProps {
 }
 
 /**
- * The course in 3D: lights, ground, hole, fixtures, balls, gestures and camera
+ * The course in 3D
  * @param {GolfSceneProps} props - Board and handlers
  * @return {JSX.Element}
  */
@@ -131,6 +132,8 @@ const GolfScene = ({
   )
   const { showPlayers, hasMist, hasSpecks, isLight } = useGolfPrefsStore()
   const isLite = isSlow || isLight
+  // Frame rate too low, drawn at fewer pixels
+  const [isStruggling, setStruggling] = useState(false)
   // Bumped to draw a fresh canvas after a lost graphics context
   const [epoch, setEpoch] = useState(0)
   const retries = useRef(0)
@@ -188,11 +191,17 @@ const GolfScene = ({
         }, BLANK_CHECK_MS)
       }}
       className={GOLF_SCENE_UI.canvas}
-      dpr={[1, isLite ? render.liteDpr : render.maxDpr]}
-      shadows={isLite ? false : 'soft'}
+      dpr={[1, isLite || isStruggling ? render.liteDpr : render.maxDpr]}
+      shadows={isLite ? false : 'percentage'}
       gl={{ antialias: !isLite, powerPreference: 'high-performance' }}
       camera={{ fov: camera.fov, near: 0.1, far: fog.far * 2 }}
     >
+      <PerformanceMonitor
+        flipflops={render.adaptFlipflops}
+        onDecline={() => setStruggling(true)}
+        onIncline={() => setStruggling(false)}
+        onFallback={() => setStruggling(true)}
+      />
       <color attach="background" args={[paint.horizon]} />
       <fog attach="fog" args={[paint.horizon, fog.near, fog.far]} />
       <hemisphereLight args={[paint.sky, paint.side, light.hemisphere]} />

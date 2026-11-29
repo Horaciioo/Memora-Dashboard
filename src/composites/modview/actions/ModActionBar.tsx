@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react'
 
 import { actionMenuItems } from '@/composites/modview/actions/actionMenu'
 import type { GateCheck } from '@/composites/modview/types'
-import { actionIntent, actionLabel } from '@/core/lib/modview/actions'
+import { actionFace, actionIntent, actionLabel } from '@/core/lib/modview/actions'
 import type { ActionTarget } from '@/core/lib/modview/actions'
 import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actionCopy'
 import { MODVIEW_ACTION_KINDS, MODVIEW_ACTION_LIMITS } from '@/declarations/modview/actions'
@@ -50,6 +50,7 @@ export const ModActionBar = ({ actions, target, gate, run, isStatic }: ModAction
         const check = intent ? gate(intent) : null
         const Icon = ICONS[action.icon as IconName]
         const label = actionLabel(action)
+        const face = actionFace(action)
 
         return (
           <button
@@ -63,8 +64,8 @@ export const ModActionBar = ({ actions, target, gate, run, isStatic }: ModAction
             aria-label={label}
             onClick={() => !isStatic && run(action)}
           >
-            {action.look !== 'label' && <Icon className={MODVIEW_ACTION.icon} aria-hidden="true" />}
-            {action.look !== 'icon' && <span>{label}</span>}
+            <Icon className={MODVIEW_ACTION.icon} aria-hidden="true" />
+            {face && <span>{face}</span>}
           </button>
         )
       })}

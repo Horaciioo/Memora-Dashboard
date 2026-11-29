@@ -68,6 +68,7 @@ export const GolfEdgeBands = ({ hole, paint }: { hole: GolfHole; paint: GolfPain
             opacity={band.opacity}
             depthWrite={false}
             side={DoubleSide}
+            forceSinglePass
           />
         </mesh>
       ))}

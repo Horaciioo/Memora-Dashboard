@@ -41,6 +41,10 @@ export const ActionRowEditor = ({ action, onChange }: ActionRowEditorProps) => {
   const [length, setLength] = useState(action.seconds ? formatDuration(action.seconds) : '')
   const seconds = parseDuration(length)
   const isLengthValid = seconds !== null && seconds <= MODVIEW_ACTION_LIMITS.maxSeconds
+  const { needsLength } = MODVIEW_ACTION_KINDS[action.kind]
+  // Without a length, that look shows the glyph alone
+  const looks = MODVIEW_ACTION_LOOKS.filter((look) => needsLength || look !== 'length')
+  const shownLook = needsLength || action.look !== 'length' ? action.look : 'icon'
 
   // A new type brings its own glyph and length
   const changeKind = (kind: ModActionKind) => {
@@ -62,7 +66,7 @@ export const ActionRowEditor = ({ action, onChange }: ActionRowEditorProps) => {
         />
       </div>
 
-      {MODVIEW_ACTION_KINDS[action.kind].needsLength && (
+      {needsLength && (
         <div className={MODVIEW_ACTION_EDITOR.field}>
           <span className={MODVIEW_ACTION_EDITOR.label}>{MODVIEW_ACTION_COPY.length}</span>
           <Input
@@ -124,14 +128,16 @@ export const ActionRowEditor = ({ action, onChange }: ActionRowEditorProps) => {
       <div className={MODVIEW_ACTION_EDITOR.field}>
         <span className={MODVIEW_ACTION_EDITOR.label}>{MODVIEW_ACTION_COPY.look}</span>
         <div className={MODVIEW_ACTION_EDITOR.looks}>
-          {MODVIEW_ACTION_LOOKS.map((look) => (
+          {looks.map((look) => (
             <Button
               key={look}
-              variant={action.look === look ? 'primary' : 'secondary'}
-              aria-pressed={action.look === look}
+              variant={shownLook === look ? 'primary' : 'secondary'}
+              aria-pressed={shownLook === look}
               onClick={() => onChange({ look })}
             >
-              {MODVIEW_ACTION_COPY.looks[look]}
+              {look === 'full' && !needsLength
+                ? MODVIEW_ACTION_COPY.lookNamed
+                : MODVIEW_ACTION_COPY.looks[look]}
             </Button>
           ))}
         </div>

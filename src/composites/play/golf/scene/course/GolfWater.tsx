@@ -90,6 +90,7 @@ export const GolfWater = ({ geometry, paint }: { geometry: BufferGeometry; paint
         color={paint.water}
         side={DoubleSide}
         transparent
+        forceSinglePass
         opacity={water.opacity}
         onBeforeCompile={patch}
       />

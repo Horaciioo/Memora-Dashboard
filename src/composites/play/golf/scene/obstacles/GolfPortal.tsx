@@ -95,6 +95,7 @@ const ExitArrow = ({
           transparent
           opacity={portal.arrow.opacity}
           side={DoubleSide}
+          forceSinglePass
         />
       </mesh>
     </group>

@@ -1,7 +1,7 @@
 import { CanvasTexture, RepeatWrapping } from 'three'
 
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
-import { canvasTexture } from '@/composites/play/golf/scene/canvasTexture'
+import { alphaTexture, canvasTexture } from '@/composites/play/golf/scene/canvasTexture'
 
 const { vortex } = GOLF_SCENE
 
@@ -14,7 +14,7 @@ const SIZE = 256
  */
 
 export const bandTexture = (): CanvasTexture =>
-  canvasTexture(4, 64, (context) => {
+  alphaTexture(4, 64, (context) => {
     const fade = context.createLinearGradient(0, 64, 0, 0)
     fade.addColorStop(0, 'white')
     fade.addColorStop(0.35, 'rgb(150 150 150)')

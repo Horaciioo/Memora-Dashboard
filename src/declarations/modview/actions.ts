@@ -110,7 +110,17 @@ export type ModActionIconName = keyof typeof MODVIEW_ACTION_ICONS
 
 export const MODVIEW_ACTION_ICON_NAMES = Object.keys(MODVIEW_ACTION_ICONS) as ModActionIconName[]
 
-export const MODVIEW_ACTION_LOOKS = ['icon', 'label', 'both'] as const
+export const MODVIEW_ACTION_LOOKS = ['icon', 'length', 'full'] as const
+
+/**
+ * Looks saved before, read as today's
+ * @type {Record<string, ModActionConfig['look']>}
+ */
+
+export const MODVIEW_LEGACY_LOOKS: Record<string, ModActionConfig['look']> = {
+  label: 'full',
+  both: 'full',
+}
 
 /**
  * Bounds of the list

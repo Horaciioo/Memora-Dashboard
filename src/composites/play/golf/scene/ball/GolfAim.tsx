@@ -25,6 +25,14 @@ const { arrow } = GOLF_SCENE
 // Lying flat on the ground
 const FLAT: [number, number, number] = [-Math.PI / 2, 0, 0]
 
+// Reused every frame
+const chevronHolder = new Object3D()
+const dotHolder = new Object3D()
+dotHolder.rotation.order = 'YXZ'
+const hidden = new Object3D()
+hidden.scale.setScalar(0)
+hidden.updateMatrix()
+
 /**
  * Chevron, tip toward +z once laid flat
  * @param {number} width - Half width
@@ -75,8 +83,6 @@ const layDots = (
   line: GolfPoint[],
   { pads, floor, skip }: { pads: GolfPad[]; floor: number; skip: number }
 ): void => {
-  const holder = new Object3D()
-  holder.rotation.order = 'YXZ'
   let index = 0
   let carry = skip
   // Climbs ramps from the ball
@@ -93,11 +99,11 @@ const layDots = (
       const x = ax + (bx - ax) * share
       const z = az + (bz - az) * share
       level = groundFrom(pads, x, z, level)
-      holder.position.set(x, level + arrow.lift, z)
-      holder.rotation.set(-Math.PI / 2 - pitchAt(pads, [x, z], heading, level), heading, 0)
-      holder.scale.setScalar(1 - (index / arrow.dots) * arrow.dotFade)
-      holder.updateMatrix()
-      for (const mesh of dots) mesh.setMatrixAt(index, holder.matrix)
+      dotHolder.position.set(x, level + arrow.lift, z)
+      dotHolder.rotation.set(-Math.PI / 2 - pitchAt(pads, [x, z], heading, level), heading, 0)
+      dotHolder.scale.setScalar(1 - (index / arrow.dots) * arrow.dotFade)
+      dotHolder.updateMatrix()
+      for (const mesh of dots) mesh.setMatrixAt(index, dotHolder.matrix)
       index += 1
     }
     carry = along - length
@@ -117,12 +123,9 @@ const layDots = (
 
 const hideFirst = (dots: InstancedMesh[], count: number): void => {
   if (count <= 0) return
-  const holder = new Object3D()
-  holder.scale.setScalar(0)
-  holder.updateMatrix()
   for (const mesh of dots) {
     for (let index = 0; index < Math.min(count, mesh.count); index += 1) {
-      mesh.setMatrixAt(index, holder.matrix)
+      mesh.setMatrixAt(index, hidden.matrix)
     }
     mesh.instanceMatrix.needsUpdate = true
   }
@@ -207,7 +210,6 @@ export const GolfAim = ({
     ahead.current.position.set(ball.x, ground, ball.z)
     ahead.current.rotation.y = angle
     if (chevrons.current) {
-      const holder = new Object3D()
       let level = floor
       for (let index = 0; index < count; index += 1) {
         // Each chevron rests on the ground ahead, ramps included
@@ -218,20 +220,18 @@ export const GolfAim = ({
           ball.z + Math.cos(angle) * reach,
           level
         )
-        holder.position.set(0, level - floor, reach)
+        chevronHolder.position.set(0, level - floor, reach)
         // Lies on the slope ahead, never sunk in it
         const spot: GolfPoint = [ball.x + Math.sin(angle) * reach, ball.z + Math.cos(angle) * reach]
-        holder.rotation.set(-Math.PI / 2 - pitchAt(hole.pads, spot, angle, level), 0, 0)
-        holder.scale.setScalar(1 - (index / arrow.chevrons) * arrow.shrink)
-        holder.updateMatrix()
-        chevrons.current.setMatrixAt(index, holder.matrix)
+        chevronHolder.rotation.set(-Math.PI / 2 - pitchAt(hole.pads, spot, angle, level), 0, 0)
+        chevronHolder.scale.setScalar(1 - (index / arrow.chevrons) * arrow.shrink)
+        chevronHolder.updateMatrix()
+        chevrons.current.setMatrixAt(index, chevronHolder.matrix)
       }
       // Wiped from the ball outward
       const kept = Math.ceil(erased * count)
-      holder.scale.setScalar(0)
-      holder.updateMatrix()
       for (let index = 0; index < kept; index += 1)
-        chevrons.current.setMatrixAt(index, holder.matrix)
+        chevrons.current.setMatrixAt(index, hidden.matrix)
       chevrons.current.count = count
       chevrons.current.instanceMatrix.needsUpdate = true
     }

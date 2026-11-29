@@ -10,6 +10,11 @@ const UP = new Vector3(0, 1, 0)
 // Moves past this are jumps
 const JUMP = 1
 
+// Reused every frame
+const move = new Vector3()
+const axis = new Vector3()
+const turn = new Quaternion()
+
 /**
  * Turn a ball by the ground it covered
  * @param {Mesh} roller - Ball mesh
@@ -30,16 +35,13 @@ export const rollBall = (
     last.current = now.clone()
     return
   }
-  const move = new Vector3(now.x - before.x, 0, now.z - before.z)
+  move.set(now.x - before.x, 0, now.z - before.z)
   before.copy(now)
   const distance = move.length()
   if (distance < 1e-5 || distance > JUMP) return
 
   // Axis across the move
-  const axis = new Vector3().crossVectors(UP, move).normalize()
-  const turn = new Quaternion().setFromAxisAngle(
-    axis,
-    distance / (GOLF_SETTINGS.physics.ballRadius * scale)
-  )
+  axis.crossVectors(UP, move).normalize()
+  turn.setFromAxisAngle(axis, distance / (GOLF_SETTINGS.physics.ballRadius * scale))
   roller.quaternion.premultiply(turn)
 }

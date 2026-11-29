@@ -109,6 +109,7 @@ export const GolfLowMist = ({ hole, paint }: { hole: GolfHole; paint: GolfPaint 
           opacity={low.opacity}
           depthWrite={false}
           side={DoubleSide}
+          forceSinglePass
         />
       </instancedMesh>
     </group>
