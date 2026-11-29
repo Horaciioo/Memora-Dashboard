@@ -103,6 +103,7 @@ export const GolfPropeller = ({
                     transparent
                     opacity={propeller.ghost}
                     side={DoubleSide}
+                    forceSinglePass
                     depthWrite={false}
                   />
                 </mesh>
@@ -116,6 +117,7 @@ export const GolfPropeller = ({
                     transparent
                     opacity={propeller.opacity}
                     side={DoubleSide}
+                    forceSinglePass
                     depthWrite={false}
                   />
                 </mesh>

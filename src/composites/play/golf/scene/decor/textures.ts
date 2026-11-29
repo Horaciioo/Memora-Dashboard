@@ -8,6 +8,7 @@ import {
 import type { Color } from 'three'
 
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
+import { alphaTexture } from '@/composites/play/golf/scene/canvasTexture'
 
 // Ball skin pixels
 const BALL_SKIN = 64
@@ -89,7 +90,7 @@ export const boostTexture = (fill: Color, edge: Color): CanvasTexture =>
  */
 
 export const fadeTexture = (): CanvasTexture => {
-  const texture = decal((context) => {
+  const texture = alphaTexture(DECAL, DECAL, (context) => {
     const cells = 8
     const cell = DECAL / cells
     for (let row = 0; row < cells; row += 1) {

@@ -102,7 +102,7 @@ export const GOLF_SETTINGS = {
   placementGap: readSeconds(golf.placementGap, 'placementGap', 1.2),
   physics: readNumbers(golf.physics, 'play/golf.physics', {
     stepHz: 120,
-    frameEvery: 4,
+    frameEvery: 2,
     maxSeconds: 14,
     ballRadius: 0.1,
     maxSpeed: 9.8,
@@ -286,6 +286,7 @@ export const GOLF_SETTINGS = {
     maxDpr: 1.75,
     liteDpr: 1,
     liteCores: 4,
+    adaptFlipflops: 3,
     floorDepth: 0.6,
     railHeight: 0.2,
     railWidth: 0.12,

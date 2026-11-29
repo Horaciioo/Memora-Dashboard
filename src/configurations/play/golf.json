@@ -22,7 +22,7 @@
   "clockLowSeconds": 15,
   "physics": {
     "stepHz": 120,
-    "frameEvery": 4,
+    "frameEvery": 2,
     "maxSeconds": 14,
     "ballRadius": 0.1,
     "maxSpeed": 9.8,
@@ -167,6 +167,7 @@
     "maxDpr": 1.75,
     "liteDpr": 1,
     "liteCores": 4,
+    "adaptFlipflops": 3,
     "floorDepth": 0.6,
     "railHeight": 0.18,
     "railWidth": 0.14,
