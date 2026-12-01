@@ -7,7 +7,7 @@ import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { groupOpenSlots } from '@/core/lib/calendar/slotRanges'
 import type { CalendarEntry } from '@/types/organisation/calendar'
-import { CalendarKinds } from '@/utils/constants/organisation/workflow'
+import { CalendarKinds } from '@/utils/constants/organisation/calendar'
 import { dayBounds, lastDayKey, toDayKey } from '@/utils/format/domains/calendar'
 
 // Whole days, midnight to midnight

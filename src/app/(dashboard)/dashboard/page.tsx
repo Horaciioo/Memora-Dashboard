@@ -25,7 +25,7 @@ import { TOUR_BEACONS } from '@/declarations/tour/beacons'
 import { beaconProps } from '@/declarations/ui/decor/beacons'
 import { PERSONAL_COPY } from '@/declarations/personal/copy'
 import { HOME_BOARD, HOME_FLOW } from '@/declarations/ui/variants'
-import { AbsenceStatuses } from '@/utils/constants/organisation/workflow'
+import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
 import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: PERSONAL_COPY.title }

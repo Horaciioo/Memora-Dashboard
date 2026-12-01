@@ -2,7 +2,7 @@ import 'server-only'
 
 import { prisma } from '@/core/lib/db'
 import type { PendingSeat } from '@/types/people/identity'
-import { AcademyJuniorStatuses } from '@/utils/constants/access/hierarchy'
+import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
 
 // What the welcome shows of the creator
 export const CREATOR_SHAPE = {

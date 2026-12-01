@@ -4,7 +4,7 @@ import { turnsOf, weaponOf, zoneOf } from '@/core/lib/play/naval/weapons'
 import { NAVAL_BOARD_COPY, NAVAL_WEAPON_COPY } from '@/declarations/play/naval/copy'
 import { NAVAL_ARSENAL } from '@/declarations/ui/variants/games/naval'
 import { cn } from '@/utils/classnames'
-import { NavalShapes } from '@/utils/constants/games/play'
+import { NavalShapes } from '@/utils/constants/games/naval'
 import type { NavalWeaponName } from '@/utils/constants/games/play'
 
 // Squares of the footprint drawn in the card

@@ -3,7 +3,7 @@
 import { usePlayFriends } from '@/core/hooks/data/play/social/usePlayFriends'
 import { PLAY_FRIENDS_COPY } from '@/declarations/play'
 import { PLAY_FRIENDS } from '@/declarations/ui/variants'
-import type { PlayRelation } from '@/types/games/play'
+import type { PlayRelation } from '@/types/games/play/friends'
 
 // Flat keys of the lists
 const FLAT = {

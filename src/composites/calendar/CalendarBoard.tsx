@@ -58,7 +58,7 @@ import type { FieldDefinition, FieldOption, FormValues } from '@/types/content/f
 import { cn } from '@/utils/classnames'
 import { GUIDE_BEACONS } from '@/declarations/academy/guides'
 import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
-import { CalendarKinds } from '@/utils/constants/organisation/workflow'
+import { CalendarKinds } from '@/utils/constants/organisation/calendar'
 import type { CalendarLayerName } from '@/utils/constants/organisation/workflow'
 import type { CalendarUnit } from '@/utils/format/domains/calendar'
 import {

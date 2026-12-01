@@ -5,7 +5,10 @@ import { RecordId } from '@/components/elements/display/RecordId'
 import { Status } from '@/components/elements/display/Status'
 import { CommentThread } from '@/components/structures/data/comments/CommentThread'
 import type { EditableEntry } from '@/components/structures/inline/EditableDetailGrid'
-import { FileOverview, type FileOverviewGroup } from '@/components/structures/page/file/FileOverview'
+import {
+  FileOverview,
+  type FileOverviewGroup,
+} from '@/components/structures/page/file/FileOverview'
 import { SessionDesk } from '@/composites/academy/session/SessionDesk'
 import { useSessionState } from '@/composites/academy/session/SessionFileContext'
 import { useRecordFile } from '@/core/hooks/data/work/useRecordFile'

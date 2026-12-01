@@ -14,7 +14,7 @@ import { MODVIEW_USER_COPY } from '@/declarations/modview/copy'
 import { TIMEOUT_PRESETS } from '@/declarations/modview/registries'
 import { MODVIEW_WATCH_COPY } from '@/declarations/modview/settings/watch'
 import { MODVIEW_USER } from '@/declarations/ui/variants'
-import type { ChatMessage, Chatter } from '@/types/live/modview'
+import type { ChatMessage, Chatter } from '@/types/live/chat'
 import { cn } from '@/utils/classnames'
 import { formatDuration } from '@/utils/format/domains/modview'
 

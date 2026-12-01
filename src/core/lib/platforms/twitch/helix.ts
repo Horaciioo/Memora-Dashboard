@@ -4,16 +4,9 @@ import { PlatformError, platformRequest } from '@/core/lib/platforms/http'
 import { helixHeaders, readTwitchAppToken } from '@/core/lib/platforms/twitch/oauth'
 import { HELIX_PATHS, TWITCH_ENDPOINTS, TWITCH_LIMITS } from '@/declarations/platforms/twitch'
 import { fragmentsOf } from '@/core/lib/platforms/twitch/fragments'
-import type {
-  ChatBadge,
-  ChatModes,
-  BanDetail,
-  Chatter,
-  ModViewIntent,
-  PinnedMessage,
-  TwitchEmote,
-  UnbanRequest,
-} from '@/types/live/modview'
+import type { ChatBadge, ChatModes, Chatter, PinnedMessage, TwitchEmote } from '@/types/live/chat'
+import type { BanDetail, UnbanRequest } from '@/types/live/actions'
+import type { ModViewIntent } from '@/types/live/modview'
 
 /**
  * Who acts

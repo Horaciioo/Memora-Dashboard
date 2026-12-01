@@ -1,7 +1,7 @@
 import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { groupQuestOf } from '@/declarations/play/progress/groupQuests'
-import type { PlayGroupActionView, PlayGroupOverview } from '@/types/games/play'
+import type { PlayGroupActionView, PlayGroupOverview } from '@/types/games/play/group'
 import type { PlayGameName } from '@/utils/constants/games/play'
 import { requireGroup } from '@/core/services/play/GroupService/shared'
 

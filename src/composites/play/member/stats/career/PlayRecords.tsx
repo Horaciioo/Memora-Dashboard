@@ -2,7 +2,7 @@ import { PlayFold } from '@/composites/play/mobile/game/PlayFold'
 import { PlayEmpty } from '@/composites/play/shared/PlayEmpty'
 import { PLAY_PROFILE_COPY } from '@/declarations/play'
 import { PLAY_PROFILE } from '@/declarations/ui/variants'
-import type { PlayRecordView } from '@/types/games/play'
+import type { PlayRecordView } from '@/types/games/play/profile'
 
 /**
  * Best series, best scores and what each game counts

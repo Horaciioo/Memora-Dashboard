@@ -14,7 +14,7 @@ import {
   GONE_MEMBER_STATUSES,
   type MemberRoleName,
 } from '@/utils/constants/access/hierarchy'
-import { FunctionKinds } from '@/utils/constants/organisation/workflow'
+import { FunctionKinds } from '@/utils/constants/access/functions'
 
 // Functions a creator can turn into a team
 const TEAM_FUNCTIONS = { archived: false, category: AccessCategories.Moderation }

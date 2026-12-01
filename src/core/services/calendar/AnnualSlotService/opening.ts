@@ -8,12 +8,9 @@ import { defaultState } from '@/core/services/work/shared'
 import { ANNUAL_REVIEW_COPY } from '@/declarations/calendar/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { ADMIN_ROLES, GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
-import {
-  CalendarKinds,
-  EventVisibilities,
-  MeetingAudiences,
-  WorkflowScopes,
-} from '@/utils/constants/organisation/workflow'
+import { CalendarKinds, EventVisibilities } from '@/utils/constants/organisation/calendar'
+import { MeetingAudiences } from '@/utils/constants/organisation/meetings'
+import { WorkflowScopes } from '@/utils/constants/organisation/workflow'
 import { instantToWall, wallToInstant } from '@/utils/format/time/zone'
 import { MINUTE_MS } from '@/utils/constants/time'
 import {

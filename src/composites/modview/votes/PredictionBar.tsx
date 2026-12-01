@@ -10,7 +10,7 @@ import { VoteBanner } from '@/composites/modview/votes/VoteBanner'
 import { isPredictionOpen } from '@/core/lib/modview/votes/prediction'
 import { MODVIEW_PREDICTION_COPY as COPY } from '@/declarations/modview/copy'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
-import type { LivePrediction } from '@/types/live/modview'
+import type { LivePrediction } from '@/types/live/votes'
 import { countOf } from '@/utils/format/domains/modview'
 
 // Heading and closing words per status

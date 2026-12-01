@@ -5,7 +5,7 @@ import { isEffectActive } from '@/core/lib/play/golf/powers/effects'
 import { gustPush, hazardSpot, isIced, obstaclePull } from '@/core/lib/play/golf/physics/obstacles'
 import type { GolfHazard, GolfHole, GolfPad } from '@/core/lib/play/golf/types'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfPowers } from '@/utils/constants/games/play'
+import { GolfPowers } from '@/utils/constants/games/golf'
 
 const { physics, surfaces } = GOLF_SETTINGS
 

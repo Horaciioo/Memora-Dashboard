@@ -8,10 +8,10 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { HOME_STYLES, TASK_LIST } from '@/declarations/ui/variants'
 import type { MemberAbsence, MemberParticipation as Participation } from '@/types/people/members'
 import { playPresenceLabel } from '@/core/lib/play/room/presence'
-import type { PlayPresence } from '@/types/games/play'
+import type { PlayPresence } from '@/types/games/play/lobby'
 import { cn } from '@/utils/classnames'
 import { absenceReasonText } from '@/utils/format/domains/absences'
-import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/organisation/workflow'
+import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/organisation/absences'
 import { formatDay, formatDayRange } from '@/utils/format/time/dates'
 
 export interface MemberOverviewProps {

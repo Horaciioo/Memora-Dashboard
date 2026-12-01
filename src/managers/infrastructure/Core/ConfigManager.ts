@@ -5,7 +5,10 @@ import type LoggerManager from '@/managers/infrastructure/Core/LoggerManager'
 import { SUBJECT_READERS } from '@/declarations/configurations/infrastructure'
 import { readNode } from '@/declarations/configurations/readers'
 import { CONFIG_SOURCES } from '@/declarations/configurations/sources'
-import { APP_ENVIRONMENT, ENVIRONMENT_MANIFESTS } from '@/declarations/system/infrastructure/environments'
+import {
+  APP_ENVIRONMENT,
+  ENVIRONMENT_MANIFESTS,
+} from '@/declarations/system/infrastructure/environments'
 import { CONFIG_SUBJECTS } from '@/types/system/infrastructure'
 import type {
   ConfigShapes,

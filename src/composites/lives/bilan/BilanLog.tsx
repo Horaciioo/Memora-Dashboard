@@ -14,7 +14,7 @@ import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import { LIVE_REPORT_COPY, MODERATION_KINDS } from '@/declarations/lives/moderation'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { LIVE_REPORT, MODVIEW_VERDICT } from '@/declarations/ui/variants'
-import type { LiveLogLine } from '@/types/live/lives'
+import type { LiveLogLine } from '@/types/live/moderation'
 import { cn } from '@/utils/classnames'
 import { formatClock, formatDuration } from '@/utils/format/domains/modview'
 

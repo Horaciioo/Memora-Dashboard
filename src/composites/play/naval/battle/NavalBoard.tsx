@@ -6,7 +6,7 @@ import { NavalBattle } from '@/composites/play/naval/battle/NavalBattle'
 import { NavalPlacement } from '@/composites/play/naval/setup/NavalPlacement'
 import { useNavalBoard } from '@/core/hooks/data/play/games/useNavalBoard'
 import type { NavalBoardView } from '@/core/lib/play/naval/state'
-import { NavalPhases } from '@/utils/constants/games/play'
+import { NavalPhases } from '@/utils/constants/games/naval'
 
 export interface NavalBoardProps {
   sessionId: string

@@ -32,7 +32,7 @@ import type { GolfHole, GolfMotion, GolfPlayerState } from '@/core/lib/play/golf
 import { useGolfPrefsStore } from '@/core/store/play/games/golfPrefs'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfPowers } from '@/utils/constants/games/play'
+import { GolfPowers } from '@/utils/constants/games/golf'
 
 const { physics } = GOLF_SETTINGS
 const { ball, avatar } = GOLF_SCENE

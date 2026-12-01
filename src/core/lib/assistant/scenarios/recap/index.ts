@@ -24,7 +24,12 @@ import type { RecapChapterName } from '@/declarations/recap/chapters'
 import { RECAP_TALK_COPY as COPY } from '@/declarations/assistant/scenarios/recapTalk'
 import { RECAP_VARIANTS } from '@/declarations/assistant/variants/recap'
 import type { Recap } from '@/types/organisation/recap'
-import type { Scenario, ScenarioLine, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
+import type {
+  Scenario,
+  ScenarioLine,
+  ScenarioMove,
+  ScenarioStep,
+} from '@/types/organisation/scenario'
 import { DAY_MS } from '@/utils/constants/time'
 import { fillTemplate } from '@/utils/format/text/strings'
 

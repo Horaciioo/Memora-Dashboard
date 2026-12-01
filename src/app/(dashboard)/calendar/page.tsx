@@ -13,7 +13,7 @@ import { CALENDAR_LAYER_REGISTRY } from '@/declarations/calendar/registries'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
 import { workViewer } from '@/core/services/work/visibility'
 import { Permissions } from '@/utils/constants/access/permissions'
-import { CalendarKinds } from '@/utils/constants/organisation/workflow'
+import { CalendarKinds } from '@/utils/constants/organisation/calendar'
 import { cn } from '@/utils/classnames'
 import { gridRange, monthGrid, toDayKey } from '@/utils/format/domains/calendar'
 

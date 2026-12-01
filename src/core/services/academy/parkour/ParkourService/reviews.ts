@@ -19,9 +19,13 @@ import {
   AcademySessionStatuses,
   AcademyStages,
   ReviewStatuses,
-} from '@/utils/constants/access/hierarchy'
+} from '@/utils/constants/training/academy'
 import type { AcademyStageName } from '@/utils/constants/access/hierarchy'
-import { CalendarKinds, EventPurposes, EventVisibilities } from '@/utils/constants/organisation/workflow'
+import {
+  CalendarKinds,
+  EventPurposes,
+  EventVisibilities,
+} from '@/utils/constants/organisation/calendar'
 import { addDays, startOfDay } from '@/utils/format/time/days'
 import { loadJunior, responsablesOf } from '@/core/services/academy/parkour/ParkourService/shared'
 import type { ParkourRow } from '@/core/services/academy/parkour/ParkourService/shared'

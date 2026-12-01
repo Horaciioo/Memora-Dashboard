@@ -1,6 +1,10 @@
 import { INCOME_SCALE, TICK_SECONDS } from '@/core/lib/play/concordat/sim/tables'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatEffects, ConcordatPlayerState, ConcordatState } from '@/types/games/concordat'
+import type {
+  ConcordatEffects,
+  ConcordatPlayerState,
+  ConcordatState,
+} from '@/types/games/concordat'
 
 const { sim } = CONCORDAT
 

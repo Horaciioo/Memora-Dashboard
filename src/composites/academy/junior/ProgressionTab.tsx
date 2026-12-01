@@ -10,7 +10,7 @@ import { GUIDE_BEACONS } from '@/declarations/academy/guides'
 import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 import { SECTION_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { TrainingStatuses } from '@/utils/constants/access/hierarchy'
+import { TrainingStatuses } from '@/utils/constants/training/courses'
 import { formatDay } from '@/utils/format/time/dates'
 
 /**

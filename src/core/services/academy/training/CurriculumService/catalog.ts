@@ -12,8 +12,9 @@ import { ROUTES } from '@/declarations/navigation'
 import { tradeOfFunction } from '@/declarations/reference/fixed'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import type { SessionUser } from '@/types/people/auth'
-import type { CourseCard, CourseProgress } from '@/types/training/academy'
-import { AcademyJuniorStatuses, TrainingStatuses } from '@/utils/constants/access/hierarchy'
+import type { CourseCard, CourseProgress } from '@/types/training/courses'
+import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
+import { TrainingStatuses } from '@/utils/constants/training/courses'
 import type { AcademyStageName, TrainingStatusName } from '@/utils/constants/access/hierarchy'
 import {
   PRACTICE_STAGES,

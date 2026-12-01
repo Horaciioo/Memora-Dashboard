@@ -2,9 +2,13 @@
 
 import { OptionTagWord } from '@/components/elements/forms/selects/OptionTagWord'
 import { useReasonChoices } from '@/composites/modview/reasons/useReasonChoices'
-import { REASON_COPY, REASON_LAST_COPY, REASON_SOURCES } from '@/declarations/modview/actions/reasons'
+import {
+  REASON_COPY,
+  REASON_LAST_COPY,
+  REASON_SOURCES,
+} from '@/declarations/modview/actions/reasons'
 import { MODVIEW_REASONS } from '@/declarations/ui/variants'
-import type { ModReasonKind } from '@/types/live/modview'
+import type { ModReasonKind } from '@/types/live/actions'
 import { cn } from '@/utils/classnames'
 
 export interface ReasonShortcutsProps {

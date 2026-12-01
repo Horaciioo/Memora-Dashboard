@@ -3,7 +3,10 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { isEncryptionActive } from '@/core/lib/crypto'
 import { runtime } from '@/managers/infrastructure/Core/runtime'
-import { APP_ENVIRONMENT, ENVIRONMENT_MANIFESTS } from '@/declarations/system/infrastructure/environments'
+import {
+  APP_ENVIRONMENT,
+  ENVIRONMENT_MANIFESTS,
+} from '@/declarations/system/infrastructure/environments'
 import { CONFIG_SUBJECTS } from '@/types/system/infrastructure'
 import type { ConfigSubject, ProbeResult } from '@/types/system/infrastructure'
 import { findOrphanFiles } from '@/core/services/system/files/FileService'

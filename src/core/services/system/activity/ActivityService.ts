@@ -4,8 +4,17 @@ import { prisma } from '@/core/lib/db'
 import { readOrigin } from '@/core/lib/http/requestOrigin'
 import type { ChangeSummary } from '@/core/services/system/activity/changes'
 import { PAGINATION_SETTINGS } from '@/declarations/configurations/settings'
-import { EVENT_LEVELS, EVENT_ORIGINS, EVENT_TYPES, LOG_LEVELS } from '@/utils/constants/organisation/events'
-import type { EventOriginName, EventTypeName, LogLevelName } from '@/utils/constants/organisation/events'
+import {
+  EVENT_LEVELS,
+  EVENT_ORIGINS,
+  EVENT_TYPES,
+  LOG_LEVELS,
+} from '@/utils/constants/organisation/events'
+import type {
+  EventOriginName,
+  EventTypeName,
+  LogLevelName,
+} from '@/utils/constants/organisation/events'
 import type { Prisma } from '@prisma/client'
 
 /**

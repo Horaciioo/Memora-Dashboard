@@ -1,5 +1,5 @@
 import type { SuggestionSource } from '@/core/lib/modview/moderation/suggest'
-import type { ChatMessage } from '@/types/live/modview'
+import type { ChatMessage } from '@/types/live/chat'
 
 /**
  * Chat lines around a message, the message itself marked

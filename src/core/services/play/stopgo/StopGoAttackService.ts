@@ -13,8 +13,8 @@ import {
 } from '@/core/services/play/stopgo/StopGoTable'
 import type { StopGoLockedTable, StopGoMoveInput } from '@/core/services/play/stopgo/StopGoTable'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
-import type { EngineStep } from '@/types/games/play'
-import { StopGoMoveKinds } from '@/utils/constants/games/play'
+import type { EngineStep } from '@/types/games/play/engine'
+import { StopGoMoveKinds } from '@/utils/constants/games/stopgo'
 
 /**
  * Close the window: the malus lands on every target who did not counter, the card is spent

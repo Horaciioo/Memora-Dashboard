@@ -1,5 +1,5 @@
 import type { ModViewScene, SceneStep } from '@/core/lib/modview/view/scene'
-import type { ChatMessage, Chatter } from '@/types/live/modview'
+import type { ChatMessage, Chatter } from '@/types/live/chat'
 import { LivePlatforms } from '@/utils/constants/live/lives'
 import { chatter } from '@/declarations/modview/demo/sceneKit'
 

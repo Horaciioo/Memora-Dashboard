@@ -8,7 +8,7 @@ import { PLAY_INVITE_COPY } from '@/declarations/play/social/invites'
 import { RELEASE_NOTICE } from '@/declarations/ui/blocks'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_INVITE_NOTICE } from '@/declarations/ui/variants'
-import type { PlayNoticeView } from '@/types/games/play'
+import type { PlayNoticeView } from '@/types/games/play/notices'
 import { cn } from '@/utils/classnames'
 
 /**

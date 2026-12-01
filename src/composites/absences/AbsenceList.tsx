@@ -7,10 +7,14 @@ import { ABSENCE_PAGE } from '@/declarations/ui/variants'
 import { useMenu, type MenuItem } from '@/managers/front-end'
 import type { MemberAbsence } from '@/types/people/members'
 import { cn } from '@/utils/classnames'
-import { AbsenceStatuses, AbsenceThemes } from '@/utils/constants/organisation/workflow'
+import { AbsenceStatuses, AbsenceThemes } from '@/utils/constants/organisation/absences'
 import { ChristmasTree } from '@/components/elements/display/glyphs/ChristmasTree'
 import { AbsenceReason } from '@/components/elements/display/AbsenceReason'
-import { absenceDurationText, absenceReasonText, absenceSpan } from '@/utils/format/domains/absences'
+import {
+  absenceDurationText,
+  absenceReasonText,
+  absenceSpan,
+} from '@/utils/format/domains/absences'
 import { parseDay, startOfDay } from '@/utils/format/time/days'
 
 export interface AbsenceListProps {

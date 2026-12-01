@@ -3,7 +3,7 @@ import { PlayPageTitle } from '@/composites/play/hub/PlayPageTitle'
 import { PLAY_BOARD_ADMIN_COPY as COPY } from '@/declarations/play/admin'
 import { PLAY_STAT_CARDS } from '@/declarations/play/progress/statsView'
 import { PLAY_HEALTH } from '@/declarations/ui/variants'
-import type { PlayAdminBoard } from '@/types/games/play'
+import type { PlayAdminBoard } from '@/types/games/play/admin'
 import { formatNumber } from '@/utils/format/numbers'
 
 /**

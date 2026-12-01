@@ -6,7 +6,7 @@ import { AGENDA_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
 import type { PermissionHelpers } from '@/types/people/auth'
 import type { BusySlot, FieldDefinition } from '@/types/content/forms'
-import { CalendarSources } from '@/utils/constants/organisation/workflow'
+import { CalendarSources } from '@/utils/constants/organisation/calendar'
 import { addDays, startOfDay } from '@/utils/format/time/days'
 
 // Sources telling something is happening

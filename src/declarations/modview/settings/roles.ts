@@ -4,7 +4,7 @@ import { ReferentFunctionGlyph } from '@/components/elements/display/glyphs/Bran
 import { CoordinatorGlyph } from '@/components/elements/display/glyphs/LiveGlyphs'
 import { ROLE_EMBLEMS } from '@/declarations/members/profiles'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
-import type { MemoraRank } from '@/types/live/modview'
+import type { MemoraRank } from '@/types/live/chat'
 import { MemberRoles } from '@/utils/constants/access/hierarchy'
 
 type TeamSectionIcon = ComponentType<{ className?: string }>

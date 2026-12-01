@@ -18,7 +18,7 @@ import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import type { MemberAbsence } from '@/types/people/members'
 import { cn } from '@/utils/classnames'
 import { absenceRange } from '@/utils/format/domains/absences'
-import { AbsenceStatuses } from '@/utils/constants/organisation/workflow'
+import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
 
 export interface RecapAbsenceCardProps {
   card: DeckCard

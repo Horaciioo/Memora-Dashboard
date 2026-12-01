@@ -15,8 +15,13 @@ import { CONSENT_COPY } from '@/declarations/ui/copy/privacy'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
 import { afterIntegration } from '@/core/services/academy/parkour/ParkourService'
 import type { FormValues } from '@/types/content/forms'
-import type { IntegrationAdmission, IntegrationClaimView, LiveInvite } from '@/types/people/onboarding'
-import { AcademyJuniorStatuses, MemberRoles, MemberStatuses } from '@/utils/constants/access/hierarchy'
+import type {
+  IntegrationAdmission,
+  IntegrationClaimView,
+  LiveInvite,
+} from '@/types/people/onboarding'
+import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
+import { MemberRoles, MemberStatuses } from '@/utils/constants/access/hierarchy'
 import type { ConstraintKindName } from '@/utils/constants/platform/integration'
 import { CONSTRAINT_FIELDS } from '@/core/services/onboarding/IntegrationService/form'
 import { readClaim, resolveInvite } from '@/core/services/onboarding/IntegrationService/claims'

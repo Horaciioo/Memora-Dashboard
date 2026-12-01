@@ -3,7 +3,7 @@ import { createRegistry } from '@/core/lib/registry'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { ROUTES } from '@/declarations/navigation'
 import type { OverdueFlags } from '@/types/organisation/work'
-import { MeetingAudiences } from '@/utils/constants/organisation/workflow'
+import { MeetingAudiences } from '@/utils/constants/organisation/meetings'
 import type { MeetingAudienceName } from '@/utils/constants/organisation/workflow'
 
 /**

@@ -6,7 +6,7 @@ import { apiDelete, apiPatch, apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { feedbackTitle } from '@/declarations/ui/copy'
-import type { TrainingChapterView } from '@/types/training/academy'
+import type { TrainingChapterView } from '@/types/training/courses'
 import type { FieldIssue, FormValues } from '@/types/content/forms'
 
 /**

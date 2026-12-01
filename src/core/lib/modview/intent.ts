@@ -1,7 +1,8 @@
 import { POLL_LIMITS } from '@/declarations/modview/votes/polls'
 import { PREDICTION_LIMITS } from '@/declarations/modview/votes/predictions'
 import { CHAT_MODES } from '@/declarations/modview/registries'
-import type { ChatModeName, ModViewIntent } from '@/types/live/modview'
+import type { ChatModeName } from '@/types/live/chat'
+import type { ModViewIntent } from '@/types/live/modview'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 
 /**

@@ -11,10 +11,10 @@ import {
   LIVE_OUTSIDE_LABELS,
 } from '@/declarations/lives/registries'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
-import type { LiveModTime, LiveSpan } from '@/types/live/lives'
+import type { LiveModTime, LiveSpan } from '@/types/live/moderation'
 import { LEADERSHIP_ROLES } from '@/utils/constants/access/hierarchy'
 import { LiveStatuses } from '@/utils/constants/live/lives'
-import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import { MINUTE_MS, SECOND_MS } from '@/utils/constants/time'
 
 // Roles that supervise lives

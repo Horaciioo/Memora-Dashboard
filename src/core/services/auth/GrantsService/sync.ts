@@ -4,7 +4,7 @@ import { prisma } from '@/core/lib/db'
 import { GRANT_ADDITIONS } from '@/declarations/access/grants'
 import { MemberRoles } from '@/utils/constants/access/hierarchy'
 import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
-import { PermissionEffects } from '@/utils/constants/organisation/workflow'
+import { PermissionEffects } from '@/utils/constants/access/effects'
 import type { Account } from '@prisma/client'
 
 // Account row carrying the functions it holds

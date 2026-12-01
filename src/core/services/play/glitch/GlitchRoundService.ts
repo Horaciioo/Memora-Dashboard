@@ -16,7 +16,7 @@ import type { GlitchGameSettings } from '@/core/lib/play/glitch'
 import { IDLE_STEP } from '@/core/engines/play/steps'
 import { holdSession } from '@/core/services/play/room/PlaySessionService'
 import { GLITCH_SETTINGS, PLAY_ERRORS } from '@/declarations/play'
-import type { EngineSession, EngineStep } from '@/types/games/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
 import { SECOND_MS } from '@/utils/constants/time'
 
 // Locked table of a game

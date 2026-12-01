@@ -8,10 +8,9 @@ import {
   ObjectiveStatuses,
   ReviewAdvices,
   ReviewStatuses,
-  TrainingStatuses,
-  TrainingBlockKinds,
-  LegacyStatuses,
-} from '@/utils/constants/access/hierarchy'
+} from '@/utils/constants/training/academy'
+import { TrainingStatuses, TrainingBlockKinds } from '@/utils/constants/training/courses'
+import { LegacyStatuses } from '@/utils/constants/training/legacy'
 import type {
   AcademyJuniorStatusName,
   AcademySessionStatusName,
@@ -32,7 +31,7 @@ import type {
 } from '@/declarations/academy/curriculum/types'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 import type { Tone } from '@/declarations/ui/theme'
-import { PresenceOutcomes } from '@/utils/constants/organisation/workflow'
+import { PresenceOutcomes } from '@/utils/constants/organisation/meetings'
 import type { PresenceOutcomeName } from '@/utils/constants/organisation/workflow'
 
 /**

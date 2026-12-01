@@ -2,7 +2,7 @@
 
 import { MODVIEW_MOBILE_COPY as COPY } from '@/declarations/modview/mobile'
 import { MODVIEW_MOBILE } from '@/declarations/ui/variants'
-import type { ViewerSanction } from '@/types/live/lives'
+import type { ViewerSanction } from '@/types/live/viewers'
 import { cn } from '@/utils/classnames'
 import { formatDuration } from '@/utils/format/domains/modview'
 

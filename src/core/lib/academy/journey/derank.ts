@@ -2,7 +2,8 @@ import { fillDeparture } from '@/core/lib/academy/journey/parkour'
 import { DERANK_FUNCTIONS, DERANK_PERIODS, DERANK_WORDS } from '@/declarations/academy/derank'
 import type { DerankPeriodName } from '@/declarations/academy/derank'
 import { DEPARTURE_TEMPLATES, DEPARTURE_VERBS } from '@/declarations/academy/parkour'
-import { AcademyStages, DepartureKinds } from '@/utils/constants/access/hierarchy'
+import { AcademyStages } from '@/utils/constants/training/academy'
+import { DepartureKinds } from '@/utils/constants/access/hierarchy'
 import type { AcademyStageName, DepartureKindName } from '@/utils/constants/access/hierarchy'
 
 /**

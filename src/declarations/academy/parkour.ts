@@ -4,7 +4,8 @@ import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 import type { Tone } from '@/declarations/ui/theme'
 import type { FieldDefinition } from '@/types/content/forms'
-import { AcademyStages, DepartureKinds, ReviewAdvices } from '@/utils/constants/access/hierarchy'
+import { AcademyStages, ReviewAdvices } from '@/utils/constants/training/academy'
+import { DepartureKinds } from '@/utils/constants/access/hierarchy'
 import type {
   AcademyStageName,
   DepartureKindName,

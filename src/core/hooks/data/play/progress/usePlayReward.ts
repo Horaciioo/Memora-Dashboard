@@ -8,7 +8,7 @@ import { apiGet } from '@/core/lib/api/client'
 import { usePlayCelebrationStore } from '@/core/store/play/playCelebration'
 import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import type { PlayProfileView } from '@/types/games/play'
+import type { PlayProfileView } from '@/types/games/play/profile'
 
 // Profile check rate
 const POLL_MS = 5000

@@ -17,7 +17,7 @@ import { iceTexture, skyCube } from '@/composites/play/golf/scene/weather/weathe
 import { padByArea, padHeight } from '@/core/lib/play/golf'
 import type { GolfHazard, GolfHole } from '@/core/lib/play/golf'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
-import { GolfSurfaces } from '@/utils/constants/games/play'
+import { GolfSurfaces } from '@/utils/constants/games/golf'
 import { SECOND_MS } from '@/utils/constants/time'
 
 const { ice } = GOLF_SCENE

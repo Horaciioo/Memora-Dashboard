@@ -11,7 +11,7 @@ import {
   PLAY_SETTINGS,
   PLAY_STROKE_GAMES,
 } from '@/declarations/play'
-import type { PlayRecordView, PlaySheetView } from '@/types/games/play'
+import type { PlayRecordView, PlaySheetView } from '@/types/games/play/profile'
 import { PlayStatuses } from '@/utils/constants/games/play'
 import type { PlayGameName } from '@/utils/constants/games/play'
 

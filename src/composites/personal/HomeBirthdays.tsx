@@ -6,7 +6,7 @@ import { PERSONAL_COPY } from '@/declarations/personal/copy'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { HOME_PLAN } from '@/declarations/ui/variants'
 import type { HomeBirthday } from '@/types/people/personal'
-import { CalendarLayers } from '@/utils/constants/organisation/workflow'
+import { CalendarLayers } from '@/utils/constants/organisation/calendar'
 import { formatShortDay } from '@/utils/format/time/dates'
 
 export interface HomeBirthdaysProps {

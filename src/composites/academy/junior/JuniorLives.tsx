@@ -8,7 +8,7 @@ import { PRESENCE_OUTCOME_REGISTRY } from '@/declarations/academy/registries'
 import { LIVE_PLATFORM_REGISTRY } from '@/declarations/lives/registries'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { ACCOMPANIED_LIVES, LIST_STYLES } from '@/declarations/ui/variants'
-import { PresenceOutcomes } from '@/utils/constants/organisation/workflow'
+import { PresenceOutcomes } from '@/utils/constants/organisation/meetings'
 import { formatDay, formatHourMark } from '@/utils/format/time/dates'
 
 /**

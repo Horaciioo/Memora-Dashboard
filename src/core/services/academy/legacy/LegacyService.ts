@@ -13,8 +13,13 @@ import { LEGACY_TRADES, modulesForTrade } from '@/declarations/academy/legacy'
 import { LEGACY_SETTINGS } from '@/declarations/configurations/settings'
 import { LEGACY_FUNCTION_OF } from '@/declarations/reference/fixed'
 import type { FieldDefinition, FormValues } from '@/types/content/forms'
-import type { LegacyModuleView, LegacyTrackDetail, LegacyTrackSummary } from '@/types/training/legacy'
-import { LegacyStatuses, MemberRoles, MemberStatuses } from '@/utils/constants/access/hierarchy'
+import type {
+  LegacyModuleView,
+  LegacyTrackDetail,
+  LegacyTrackSummary,
+} from '@/types/training/legacy'
+import { LegacyStatuses } from '@/utils/constants/training/legacy'
+import { MemberRoles, MemberStatuses } from '@/utils/constants/access/hierarchy'
 import type { LegacyStatusName } from '@/utils/constants/access/hierarchy'
 import type { Prisma } from '@prisma/client'
 import { WEEK_MS } from '@/utils/constants/time'

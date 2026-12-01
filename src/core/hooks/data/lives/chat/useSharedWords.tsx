@@ -10,8 +10,8 @@ import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { matchBadwords } from '@/core/lib/modview/moderation/personal'
 import { SHARED_TONE } from '@/declarations/modview/settings/personal'
-import type { ModBadword } from '@/types/live/modview'
-import type { SharedWord } from '@/types/live/lives'
+import type { ModBadword } from '@/types/live/preferences'
+import type { SharedWord } from '@/types/live/viewers'
 import { SECOND_MS } from '@/utils/constants/time'
 
 // Gap between two reads, so a word added elsewhere shows up

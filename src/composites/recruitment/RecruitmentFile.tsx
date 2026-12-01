@@ -22,7 +22,11 @@ import { CANDIDATE_TAB_PARAM } from '@/declarations/recruitment/candidateCopy'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { SESSION_FILE_COPY } from '@/declarations/ui/copy'
-import type { RecruitmentDetail, RecruitmentFields, RecruitmentRights } from '@/types/organisation/recruitment'
+import type {
+  RecruitmentDetail,
+  RecruitmentFields,
+  RecruitmentRights,
+} from '@/types/organisation/recruitment'
 
 export interface RecruitmentFileProps {
   detail: RecruitmentDetail

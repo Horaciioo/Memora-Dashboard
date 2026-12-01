@@ -4,7 +4,7 @@ import { prisma } from '@/core/lib/db'
 import { glitchSettingsOf, roundScene, secondsLabel } from '@/core/lib/play/glitch'
 import type { GlitchScene } from '@/core/lib/play/glitch'
 import { GLITCH_SETTINGS } from '@/declarations/play'
-import type { EngineSession } from '@/types/games/play'
+import type { EngineSession } from '@/types/games/play/engine'
 
 // Pictures before the first round opens
 const NO_SCENE: GlitchScene = { theme: '', left: [], right: [], marks: [] }

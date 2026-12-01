@@ -13,7 +13,8 @@ import { MEETING_FIELD_COPY, MEETING_FIELD_INFO } from '@/declarations/work/copy
 import { MEETING_AUDIENCE_REGISTRY } from '@/declarations/work/registries'
 import { toOptions } from '@/core/lib/forms/options'
 import type { FieldDefinition } from '@/types/content/forms'
-import { MeetingAudiences, WorkflowScopes } from '@/utils/constants/organisation/workflow'
+import { MeetingAudiences } from '@/utils/constants/organisation/meetings'
+import { WorkflowScopes } from '@/utils/constants/organisation/workflow'
 
 /**
  * Build the meeting form declarations

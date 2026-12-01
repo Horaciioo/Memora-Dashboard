@@ -19,7 +19,7 @@ import type { PermissionHelpers, SessionUser } from '@/types/people/auth'
 import type { FieldDefinition, FormValues } from '@/types/content/forms'
 import type { MemberNote, MemberSocial } from '@/types/people/members'
 import { Permissions, isPermissionName } from '@/utils/constants/access/permissions'
-import { PermissionEffects } from '@/utils/constants/organisation/workflow'
+import { PermissionEffects } from '@/utils/constants/access/effects'
 
 /**
  * Declarations of the private note form

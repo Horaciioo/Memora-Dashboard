@@ -1,7 +1,7 @@
 import type { CommunicationStatus } from '@prisma/client'
 
 import type { FieldOption } from '@/types/content/forms'
-import type { AnnouncementSource } from '@/types/organisation/work'
+import type { AnnouncementSource } from '@/types/organisation/announcements'
 
 /**
  * Query parameter that opens a file straight on its announcement

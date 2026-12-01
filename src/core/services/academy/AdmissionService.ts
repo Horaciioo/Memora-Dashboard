@@ -4,8 +4,8 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { isAdmissionOpen } from '@/core/lib/recruitment/closure'
 import { JUNIOR_FUNCTION_OF, tradeOfFunction } from '@/declarations/reference/fixed'
+import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
 import {
-  AcademyJuniorStatuses,
   GONE_MEMBER_STATUSES,
   MemberRoles,
   MemberStatuses,

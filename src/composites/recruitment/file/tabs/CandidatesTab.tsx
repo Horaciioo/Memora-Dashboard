@@ -13,7 +13,11 @@ import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import { accentVars } from '@/declarations/ui/theme'
 import { PASTEL_TAG } from '@/declarations/ui/variants'
 import { ACTION_COPY } from '@/declarations/ui/copy'
-import { RowList, type RowListGroup, type RowListItem } from '@/components/structures/data/lists/RowList'
+import {
+  RowList,
+  type RowListGroup,
+  type RowListItem,
+} from '@/components/structures/data/lists/RowList'
 import { Section } from '@/components/structures/page/Section'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
 import { useCandidateView } from '@/core/hooks/interaction/state/recruitment/useCandidateView'

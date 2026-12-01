@@ -30,9 +30,10 @@ import { SESSION_FILE_COPY } from '@/declarations/ui/copy'
 import { ICONS, isIconName } from '@/declarations/ui/glyphs/icons'
 import { accentVars } from '@/declarations/ui/theme'
 import { FILE_HEAD } from '@/declarations/ui/variants'
-import type { PeriodView, PresenceTally, SessionDetail } from '@/types/training/academy'
+import type { PeriodView, PresenceTally } from '@/types/training/parkour'
+import type { SessionDetail } from '@/types/training/academy'
 import type { CommentView } from '@/types/content/comments'
-import { AcademySessionStatuses } from '@/utils/constants/access/hierarchy'
+import { AcademySessionStatuses } from '@/utils/constants/training/academy'
 import { sessionTitle } from '@/utils/format/domains/academy'
 
 /**

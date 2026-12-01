@@ -9,7 +9,7 @@ import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
 import type { AcademyReviewView } from '@/types/training/academy'
 import type { FormValues } from '@/types/content/forms'
-import { AcademyStages, ReviewAdvices, ReviewStatuses } from '@/utils/constants/access/hierarchy'
+import { AcademyStages, ReviewAdvices, ReviewStatuses } from '@/utils/constants/training/academy'
 import type {
   AcademyStageName,
   ReviewAdviceName,

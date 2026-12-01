@@ -6,7 +6,7 @@ import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { EVENT_VISIBILITY_REGISTRY } from '@/declarations/reference/registries'
 import { CALENDAR_KIND_REGISTRY } from '@/declarations/calendar/registries'
 import { REFERENCE_FIELD_COPY } from '@/declarations/reference/copy'
-import { CalendarKinds, EventVisibilities } from '@/utils/constants/organisation/workflow'
+import { CalendarKinds, EventVisibilities } from '@/utils/constants/organisation/calendar'
 import type { CalendarKindName, EventVisibilityName } from '@/utils/constants'
 import {
   accentField,

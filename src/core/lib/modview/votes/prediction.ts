@@ -1,4 +1,4 @@
-import type { LivePrediction, LivePredictionOutcome } from '@/types/live/modview'
+import type { LivePrediction, LivePredictionOutcome } from '@/types/live/votes'
 import { SECOND_MS } from '@/utils/constants/time'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 

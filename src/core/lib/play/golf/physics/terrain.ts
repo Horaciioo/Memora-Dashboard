@@ -1,6 +1,6 @@
 import type { GolfPad, GolfPadLayout } from '@/core/lib/play/golf/types'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfSurfaces } from '@/utils/constants/games/play'
+import { GolfSurfaces } from '@/utils/constants/games/golf'
 
 // Edge tolerance
 const EPSILON = 1e-6

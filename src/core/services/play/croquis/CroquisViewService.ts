@@ -4,7 +4,7 @@ import { prisma } from '@/core/lib/db'
 import { croquisSettingsOf, secondsLabel, shapeOf } from '@/core/lib/play/croquis'
 import type { CroquisStroke } from '@/core/lib/play/croquis'
 import { CROQUIS_SETTINGS } from '@/declarations/play'
-import type { EngineSession } from '@/types/games/play'
+import type { EngineSession } from '@/types/games/play/engine'
 
 /**
  * Everything a reader needs, the word kept back until the reveal

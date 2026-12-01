@@ -12,7 +12,7 @@ import type { ReviewDecisionInput } from '@/core/hooks/data/academy/useJuniorFil
 import { entityFeedback } from '@/declarations/ui/copy'
 import type { AcademyReviewView, JuniorSkillView } from '@/types/training/academy'
 import type { FieldIssue, FormValues } from '@/types/content/forms'
-import { ReviewStatuses } from '@/utils/constants/access/hierarchy'
+import { ReviewStatuses } from '@/utils/constants/training/academy'
 
 /**
  * Everything a check-in is made of

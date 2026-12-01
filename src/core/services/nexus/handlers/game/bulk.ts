@@ -3,7 +3,10 @@ import 'server-only'
 import { invalidInput } from '@/core/lib/errors'
 import { targetArg } from '@/core/services/nexus/handlers/game/player'
 import type { NexusHandler } from '@/core/services/nexus/handlers/types'
-import { adjustEveryonesXp, resetSelectedPlay } from '@/core/services/play/admin/PlayAdminBoardService'
+import {
+  adjustEveryonesXp,
+  resetSelectedPlay,
+} from '@/core/services/play/admin/PlayAdminBoardService'
 import { PLAY_ERRORS } from '@/declarations/play'
 
 // Owner acts as an administrator

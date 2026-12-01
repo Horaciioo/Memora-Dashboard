@@ -8,7 +8,7 @@ import { isCalled } from '@/core/lib/lives/chat/teamChat'
 import type { MentionSeats } from '@/core/lib/lives/chat/teamChat'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import type { TeamChatScope } from '@/declarations/lives/teamChat'
-import type { LiveTeamMessage } from '@/types/live/lives'
+import type { LiveTeamMessage } from '@/types/live/team'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**

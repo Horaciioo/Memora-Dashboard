@@ -2,7 +2,8 @@ import { applySceneEvent } from '@/core/lib/modview/view/scene'
 import type { SceneEvent } from '@/core/lib/modview/view/scene'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import type { LivePlatformName } from '@/utils/constants/live/lives'
-import type { ChatMessage, ModViewState } from '@/types/live/modview'
+import type { ChatMessage } from '@/types/live/chat'
+import type { ModViewState } from '@/types/live/modview'
 
 /**
  * One flush of a live's feed

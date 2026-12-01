@@ -6,9 +6,9 @@ import { notFound } from '@/core/lib/errors'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { absenceDay } from '@/core/services/absences/AbsenceService'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
-import type { JuniorLiveView, PresenceTally } from '@/types/training/academy'
+import type { JuniorLiveView, PresenceTally } from '@/types/training/parkour'
 import { LiveStatuses } from '@/utils/constants/live/lives'
-import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/organisation/workflow'
+import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/organisation/absences'
 import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 
 // Lives of a period: announced or held, never cancelled

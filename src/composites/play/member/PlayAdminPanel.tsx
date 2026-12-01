@@ -18,7 +18,7 @@ import { PLAY_ADMIN_FIELDS, PLAY_MEMBER_COPY } from '@/declarations/play/admin'
 import type { PlayAdminDrawer } from '@/declarations/play/admin'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 import { MEMBER_ADMIN, PLAY_ADMIN, PLAY_MEMBER } from '@/declarations/ui/variants'
-import type { PlayAdminState } from '@/types/games/play'
+import type { PlayAdminState } from '@/types/games/play/admin'
 import type { FormValues } from '@/types/content/forms'
 import { formatDay } from '@/utils/format/time/dates'
 

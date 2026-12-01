@@ -5,15 +5,9 @@ import { LivePlatforms } from '@/utils/constants/live/lives'
 import type { LivePlatformName } from '@/utils/constants/live/lives'
 import { Permissions } from '@/utils/constants/access/permissions'
 import type { PermissionName } from '@/utils/constants/access/permissions'
-import type {
-  ChatModeName,
-  ChatTier,
-  ModActKind,
-  ModActTone,
-  ModViewState,
-  ModViewTarget,
-  ModViewWindow,
-} from '@/types/live/modview'
+import type { ChatModeName, ChatTier } from '@/types/live/chat'
+import type { ModActKind, ModActTone } from '@/types/live/actions'
+import type { ModViewState, ModViewTarget, ModViewWindow } from '@/types/live/modview'
 
 /**
  * One window of the grid

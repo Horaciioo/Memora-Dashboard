@@ -11,7 +11,8 @@ import { useScrollFade } from '@/core/hooks/interaction/state/play/useScrollFade
 import { PLAY_FRIENDS_COPY } from '@/declarations/play'
 import { PLAY_FRIENDS } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { PlayFriendsState, PlayLobbyCard, PlayPresence } from '@/types/games/play'
+import type { PlayFriendsState } from '@/types/games/play/friends'
+import type { PlayLobbyCard, PlayPresence } from '@/types/games/play/lobby'
 
 export interface PlayFriendsListProps {
   state: PlayFriendsState

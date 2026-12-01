@@ -16,7 +16,7 @@ import { COMMAND_CATEGORY } from '@/declarations/modview/actions/commands'
 import { MODVIEW_COPY } from '@/declarations/modview/copy'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_CHAT } from '@/declarations/ui/variants'
-import type { ChatMessage, ChatModes, Chatter, LiveEmotes } from '@/types/live/modview'
+import type { ChatMessage, ChatModes, Chatter, LiveEmotes } from '@/types/live/chat'
 import { cn } from '@/utils/classnames'
 
 // One row of the menu above the box

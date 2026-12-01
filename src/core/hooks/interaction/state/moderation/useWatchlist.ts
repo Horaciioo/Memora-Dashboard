@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-import type { ChatMessage, Chatter } from '@/types/live/modview'
+import type { ChatMessage, Chatter } from '@/types/live/chat'
 
 /**
  * Viewers under watch and the lines they write

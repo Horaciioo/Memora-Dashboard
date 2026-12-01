@@ -4,7 +4,11 @@ import {
   PLAY_SIDE_TEMPLATES,
   PlayQuestKinds,
 } from '@/declarations/play/progress/quests'
-import type { PlayQuestKind, PlayQuestSlot, PlayQuestTemplate } from '@/declarations/play/progress/quests'
+import type {
+  PlayQuestKind,
+  PlayQuestSlot,
+  PlayQuestTemplate,
+} from '@/declarations/play/progress/quests'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**

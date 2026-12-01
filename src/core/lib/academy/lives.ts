@@ -1,6 +1,6 @@
 import { LiveStatuses } from '@/utils/constants/live/lives'
 import type { LiveStatusName } from '@/utils/constants/live/lives'
-import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 
 /**

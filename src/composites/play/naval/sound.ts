@@ -6,7 +6,8 @@ import { playLevelOf } from '@/core/store/play/playSound'
 import { NAVAL_MIX, NAVAL_SOUNDS, NAVAL_TAKES } from '@/declarations/play/naval/sounds'
 import type { NavalSoundName, NavalTakeName } from '@/declarations/play/naval/sounds'
 import { NAVAL_WEAPONS } from '@/declarations/play/naval/weapons'
-import { NavalWeapons, PlayGames } from '@/utils/constants/games/play'
+import { NavalWeapons } from '@/utils/constants/games/naval'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
  * Naval sample at the player's level, later if asked

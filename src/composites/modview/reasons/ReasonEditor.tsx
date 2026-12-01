@@ -10,7 +10,7 @@ import {
   MODVIEW_CHAT_BUTTONS,
   MODVIEW_WARN,
 } from '@/declarations/ui/variants'
-import type { ModReasonKind, ModSavedReason } from '@/types/live/modview'
+import type { ModReasonKind, ModSavedReason } from '@/types/live/actions'
 
 const KIND_OPTIONS = REASON_KINDS.map((kind) => ({
   value: kind,

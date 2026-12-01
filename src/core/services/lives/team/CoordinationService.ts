@@ -8,7 +8,7 @@ import { readAnchors } from '@/core/services/auth/LeadService'
 import { notify } from '@/core/services/system/NotificationService'
 import { LIVE_COORDINATION_COPY } from '@/declarations/lives/copy'
 import { LIVE_CLOCK_ZONE } from '@/declarations/lives/registries'
-import type { CoordinationRequest } from '@/types/live/lives'
+import type { CoordinationRequest } from '@/types/live/coordination'
 import { CoordinationStatuses, OPEN_LIVE_STATUSES } from '@/utils/constants/live/lives'
 import type { LiveStatusName } from '@/utils/constants/live/lives'
 

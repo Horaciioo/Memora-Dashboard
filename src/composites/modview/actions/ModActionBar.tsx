@@ -12,7 +12,7 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_ACTION } from '@/declarations/ui/variants'
 import { useMenu } from '@/managers/front-end'
-import type { ModActionConfig } from '@/types/live/modview'
+import type { ModActionConfig } from '@/types/live/actions'
 
 export interface ModActionBarProps {
   actions: ModActionConfig[]

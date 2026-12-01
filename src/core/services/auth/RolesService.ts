@@ -7,7 +7,7 @@ import { FLOOR_ROLE } from '@/declarations/access/roles'
 import { isIconName } from '@/declarations/ui/glyphs/icons'
 import { GONE_MEMBER_STATUSES } from '@/utils/constants/access/hierarchy'
 import type { AccessCategoryName, MemberRoleName } from '@/utils/constants/access/hierarchy'
-import { FunctionKinds } from '@/utils/constants/organisation/workflow'
+import { FunctionKinds } from '@/utils/constants/access/functions'
 import type { FunctionKindName } from '@/utils/constants/organisation/workflow'
 import type { Prisma } from '@prisma/client'
 

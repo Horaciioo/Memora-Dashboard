@@ -1,7 +1,8 @@
 import { TEAM_MENTIONS, TEAM_MENTION_KINDS } from '@/declarations/lives/teamChat'
 import { TEAM_CHAT_SCOPES, TEAM_CHAT_SCOPE_MENTIONS } from '@/declarations/lives/teamChat'
 import type { TeamChatScope, TeamMentionKind } from '@/declarations/lives/teamChat'
-import type { LivePerson, LiveTeamReaction } from '@/types/live/lives'
+import type { LivePerson } from '@/types/live/lives'
+import type { LiveTeamReaction } from '@/types/live/team'
 
 /**
  * Seats a mention is read against

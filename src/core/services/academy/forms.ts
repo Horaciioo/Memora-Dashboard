@@ -15,7 +15,8 @@ import {
 } from '@/declarations/academy/registries'
 import { ACADEMY_SETTINGS, FORM_SETTINGS } from '@/declarations/configurations/settings'
 import type { FieldDefinition, FieldOption } from '@/types/content/forms'
-import { GONE_MEMBER_STATUSES, AcademyStages } from '@/utils/constants/access/hierarchy'
+import { GONE_MEMBER_STATUSES } from '@/utils/constants/access/hierarchy'
+import { AcademyStages } from '@/utils/constants/training/academy'
 
 // Stages an actual voice check-in is written for
 const REVIEW_STAGES = [

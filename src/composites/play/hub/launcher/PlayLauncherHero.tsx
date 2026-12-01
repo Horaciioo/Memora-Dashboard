@@ -15,10 +15,13 @@ import type { PlayGameLive } from '@/core/lib/play/hub/launcherView'
 import { ROUTES } from '@/declarations/navigation'
 import { fillPlayMessage, PLAY_GAMES, PLAY_HUB_COPY, PLAY_LAUNCHER_COPY } from '@/declarations/play'
 import { PLAY_CONFIG_COPY } from '@/declarations/play/config'
-import { PLAY_LAUNCHER_SLIDE_SECONDS, PLAY_LAUNCHER_SWIPE_PX } from '@/declarations/play/hubs/launcher'
+import {
+  PLAY_LAUNCHER_SLIDE_SECONDS,
+  PLAY_LAUNCHER_SWIPE_PX,
+} from '@/declarations/play/hubs/launcher'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_LAUNCH } from '@/declarations/ui/variants'
-import type { PlayConfigView } from '@/types/games/play'
+import type { PlayConfigView } from '@/types/games/play/admin'
 import { cn } from '@/utils/classnames'
 import type { PlayGameName } from '@/utils/constants/games/play'
 

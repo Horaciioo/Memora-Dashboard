@@ -25,7 +25,7 @@ import { GOLF_COURSES, GOLF_RANDOM_COURSE } from '@/declarations/play/golf/cours
 import { GOLF_VOTE_COPY, GolfVoteSteps } from '@/declarations/play/golf/vote'
 import { GOLF_VOTE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { GolfModes } from '@/utils/constants/games/play'
+import { GolfModes } from '@/utils/constants/games/golf'
 import type { GolfModeName } from '@/utils/constants/games/play'
 
 // Three loaded only while the vote is open

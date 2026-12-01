@@ -12,7 +12,7 @@ import type { LucideIcon } from '@/declarations/ui/glyphs/icons'
 import type { MemberFunction, MemberSummary } from '@/types/people/members'
 import { MemberRoles } from '@/utils/constants/access/hierarchy'
 import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
-import { FunctionKinds } from '@/utils/constants/organisation/workflow'
+import { FunctionKinds } from '@/utils/constants/access/functions'
 
 // Role glyph
 type RoleGlyphComponent = ComponentType<{ className?: string; tone?: FrameTone }>

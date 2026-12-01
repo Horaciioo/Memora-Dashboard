@@ -9,7 +9,7 @@ import type { GateCheck } from '@/composites/modview/types'
 import { useViewerComments } from '@/core/hooks/data/lives/viewer/useViewerComments'
 import { MODVIEW_USER_COPY } from '@/declarations/modview/copy'
 import { MODVIEW_USER } from '@/declarations/ui/variants'
-import type { Chatter } from '@/types/live/modview'
+import type { Chatter } from '@/types/live/chat'
 import { formatDayTime } from '@/utils/format/time/dates'
 
 export interface ViewerNotesProps {

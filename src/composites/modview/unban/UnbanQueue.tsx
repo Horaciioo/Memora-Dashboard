@@ -7,7 +7,7 @@ import type { UnbanOrder } from '@/core/hooks/interaction/state/moderation/useUn
 import { MODVIEW_UNBAN_COPY as COPY } from '@/declarations/modview/copy'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_UNBAN } from '@/declarations/ui/variants'
-import type { UnbanRequest } from '@/types/live/modview'
+import type { UnbanRequest } from '@/types/live/actions'
 import { cn } from '@/utils/classnames'
 import { formatSince } from '@/utils/format/time/dates'
 

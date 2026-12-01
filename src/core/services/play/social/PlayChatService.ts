@@ -10,7 +10,7 @@ import { signalChat } from '@/core/lib/play/visuals/signal'
 import { loadSession } from '@/core/services/play/room/PlaySessionService'
 import { fillPlayMessage, PLAY_ERRORS } from '@/declarations/play'
 import { PLAY_CHAT } from '@/declarations/play/social/chat'
-import type { PlayMessageView } from '@/types/games/play'
+import type { PlayMessageView } from '@/types/games/play/chat'
 import { PlayMessageKinds, PlayStatuses } from '@/utils/constants/games/play'
 import type { PlayMessageKindName } from '@/utils/constants/games/play'
 

@@ -24,7 +24,7 @@ import type { NavalBoardState, NavalShotView, NavalStrikeView } from '@/core/lib
 import { NAVAL_CHOREOGRAPHIES, NAVAL_DIRECTION } from '@/declarations/play/naval/choreographies'
 import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
 import { NAVAL_WEAPONS } from '@/declarations/play/naval/weapons'
-import { NavalQualities, NavalWeapons } from '@/utils/constants/games/play'
+import { NavalQualities, NavalWeapons } from '@/utils/constants/games/naval'
 import { prefersReducedMotion } from '@/utils/motion'
 
 // Callout lifetime, in milliseconds

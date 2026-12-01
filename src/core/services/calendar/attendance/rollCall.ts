@@ -4,7 +4,7 @@ import { conflict, forbidden, notFound } from '@/core/lib/errors'
 import { isOpenLive } from '@/core/lib/lives/rules/permissions'
 import { syncJuniorLives } from '@/core/services/academy/parkour/LiveCountService'
 import type { AttendanceRoster } from '@/types/organisation/calendar'
-import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 import type { LiveStatusName } from '@/utils/constants/live/lives'
 import {

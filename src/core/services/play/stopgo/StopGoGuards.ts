@@ -7,7 +7,7 @@ import type { StopGoLockedTable } from '@/core/services/play/stopgo/StopGoTable'
 import { STOPGO_ERRORS } from '@/declarations/play/stopgo/copy'
 import { StopGoRefusals } from '@/declarations/play/stopgo/refusals'
 import type { StopGoRefusal } from '@/declarations/play/stopgo/refusals'
-import { StopGoPhases } from '@/utils/constants/games/play'
+import { StopGoPhases } from '@/utils/constants/games/stopgo'
 
 /**
  * Refuse a move with the message of a refusal

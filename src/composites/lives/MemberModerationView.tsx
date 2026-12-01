@@ -25,9 +25,14 @@ import {
 import { ROUTES } from '@/declarations/navigation'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { LIVE_REPORT, MEMBER_MODERATION } from '@/declarations/ui/variants'
-import type { MemberModerationView as View } from '@/types/live/lives'
+import type { MemberModerationView as View } from '@/types/live/moderation'
 import { formatDay } from '@/utils/format/time/dates'
-import { formatClock, formatDuration, formatExactSpan, formatSpan } from '@/utils/format/domains/modview'
+import {
+  formatClock,
+  formatDuration,
+  formatExactSpan,
+  formatSpan,
+} from '@/utils/format/domains/modview'
 
 // Words around the time
 const [TIME_BEFORE, TIME_AFTER] = MEMBER_MODERATION_COPY.activeTime.split('{time}')

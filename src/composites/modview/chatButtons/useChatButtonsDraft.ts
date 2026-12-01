@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
 import { moveById } from '@/core/lib/modview/view/order'
 import { CHAT_BUTTON_LIMITS } from '@/declarations/modview/settings/chatButtons'
-import type { ModChatButton } from '@/types/live/modview'
+import type { ModChatButton } from '@/types/live/preferences'
 
 export type ChatButtonList = 'chatButtons' | 'channelChatButtons'
 

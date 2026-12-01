@@ -9,7 +9,7 @@ import { channelOf } from '@/core/services/lives/modview/ViewerCommentService'
 import { MODVIEW_PERSONAL, MODVIEW_PERSONAL_COPY } from '@/declarations/modview/settings/personal'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
 import type { FieldDefinition, FormValues } from '@/types/content/forms'
-import type { SharedWord } from '@/types/live/lives'
+import type { SharedWord } from '@/types/live/viewers'
 
 /**
  * Declarations of the shared word form

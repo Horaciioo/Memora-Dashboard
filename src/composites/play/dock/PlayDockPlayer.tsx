@@ -2,7 +2,7 @@ import { PlayLevelBar } from '@/composites/play/member/stats/levels/PlayLevelBar
 import { levelShare } from '@/core/lib/play'
 import { fillPlayMessage, PLAY_HUB_COPY, tierOf } from '@/declarations/play'
 import { PLAY_DOCK } from '@/declarations/ui/variants'
-import type { PlayTotalsView } from '@/types/games/play'
+import type { PlayTotalsView } from '@/types/games/play/profile'
 
 /**
  * Global level, rank band and XP left

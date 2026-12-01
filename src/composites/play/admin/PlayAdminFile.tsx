@@ -17,7 +17,7 @@ import { ROUTES } from '@/declarations/navigation'
 import { ACTION_COPY } from '@/declarations/ui/copy'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_ADMIN, PLAY_BOX, PLAY_PAGE } from '@/declarations/ui/variants'
-import type { PlayAdminState } from '@/types/games/play'
+import type { PlayAdminState } from '@/types/games/play/admin'
 
 // Scope of the figures: every game together
 const SCOPE_GLOBAL = ''

@@ -21,7 +21,10 @@ import { CloseRecruitmentDialog } from '@/composites/recruitment/CloseRecruitmen
 import type { MenuItem } from '@/managers/front-end'
 import type { FieldDefinition } from '@/types/content/forms'
 import type { RecruitmentSummary } from '@/types/organisation/recruitment'
-import { FINISHED_RECRUITMENT_STATUSES, RecruitmentStatuses } from '@/utils/constants/organisation/recruitment'
+import {
+  FINISHED_RECRUITMENT_STATUSES,
+  RecruitmentStatuses,
+} from '@/utils/constants/organisation/recruitment'
 import { formatDay, formatDayRange } from '@/utils/format/time/dates'
 
 // Display order of the states

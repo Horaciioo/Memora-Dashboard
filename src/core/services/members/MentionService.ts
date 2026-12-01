@@ -5,7 +5,7 @@ import { coveringAbsenceFilter } from '@/core/services/absences/AbsenceService/s
 import { ABSENCE_COPY } from '@/declarations/absences/copy'
 import { NOTIFICATION_SETTINGS } from '@/declarations/configurations/settings'
 import type { MentionOption } from '@/types/people/mentions'
-import { AbsenceKinds } from '@/utils/constants/organisation/workflow'
+import { AbsenceKinds } from '@/utils/constants/organisation/absences'
 
 /**
  * Members a remark can name, the closest names first

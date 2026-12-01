@@ -3,7 +3,11 @@ import { prisma } from '@/core/lib/db'
 import { hasSeenGuide } from '@/core/services/preferences/GuideService'
 import { COURSES } from '@/declarations/academy/curriculum'
 import { GUIDE_KEYS } from '@/declarations/academy/welcome'
-import { AcademyJuniorStatuses, AcademyPeriods, AcademyStages } from '@/utils/constants/access/hierarchy'
+import {
+  AcademyJuniorStatuses,
+  AcademyPeriods,
+  AcademyStages,
+} from '@/utils/constants/training/academy'
 import type { AcademyStageName } from '@/utils/constants/access/hierarchy'
 
 /**

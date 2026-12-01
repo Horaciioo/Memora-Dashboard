@@ -5,7 +5,7 @@ import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { usePlayGroup } from '@/core/hooks/data/play/social/usePlayGroup'
 import { fillPlayMessage, PLAY_GROUP_COPY } from '@/declarations/play'
 import { PLAY_GROUP } from '@/declarations/ui/variants'
-import type { PlayGroupInvitationView } from '@/types/games/play'
+import type { PlayGroupInvitationView } from '@/types/games/play/group'
 
 /**
  * Calls into a group waiting for the viewer

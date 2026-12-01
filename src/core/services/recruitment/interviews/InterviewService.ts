@@ -14,7 +14,11 @@ import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { VERDICT_OUTCOMES } from '@/declarations/reference/fixed'
 import { QUESTION_BANK } from '@/declarations/recruitment/questionnaire'
 import type { FormValues } from '@/types/content/forms'
-import type { AnswerState, InterviewPatch, RecruitmentRights } from '@/types/organisation/recruitment'
+import type {
+  AnswerState,
+  InterviewPatch,
+  RecruitmentRights,
+} from '@/types/organisation/recruitment'
 import { AnswerAppreciations } from '@/utils/constants/organisation/recruitment'
 
 // Stable key of a branch

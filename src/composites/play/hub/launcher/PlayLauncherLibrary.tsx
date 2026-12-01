@@ -9,7 +9,7 @@ import { filterGames } from '@/core/lib/play/hub/launcherView'
 import type { PlayGameLive } from '@/core/lib/play/hub/launcherView'
 import { PLAY_HUB_COPY, PLAY_LAUNCHER_COPY } from '@/declarations/play'
 import { PLAY_LAUNCH } from '@/declarations/ui/variants'
-import type { PlayConfigView } from '@/types/games/play'
+import type { PlayConfigView } from '@/types/games/play/admin'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlayLauncherLibraryProps {

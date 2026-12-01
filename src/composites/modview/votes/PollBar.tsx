@@ -6,7 +6,7 @@ import { pollTotal, voteShare } from '@/core/lib/modview/votes/poll'
 import { MODVIEW_POLL_COPY } from '@/declarations/modview/copy'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_POLL } from '@/declarations/ui/variants'
-import type { LivePoll } from '@/types/live/modview'
+import type { LivePoll } from '@/types/live/votes'
 import { cn } from '@/utils/classnames'
 import { countOf } from '@/utils/format/domains/modview'
 

@@ -3,7 +3,7 @@
 import { usePlayXpFill } from '@/core/hooks/interaction/state/play/usePlayXpFill'
 import { fillPlayMessage, PLAY_XP_COPY, PLAY_XP_TIMING } from '@/declarations/play'
 import { PLAY_XP } from '@/declarations/ui/variants'
-import type { PlayRewardLadder, PlayRewardView } from '@/types/games/play'
+import type { PlayRewardLadder, PlayRewardView } from '@/types/games/play/endgame'
 import { cn } from '@/utils/classnames'
 import { HOUR_MS, MINUTE_MS } from '@/utils/constants/time'
 

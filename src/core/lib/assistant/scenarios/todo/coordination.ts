@@ -4,7 +4,7 @@ import { currentOf, onward, settled, type TalkOf } from '@/core/lib/assistant/sc
 import { failure } from '@/core/lib/assistant/scenarios/failure'
 import { TODO_TALK_COPY as COPY } from '@/declarations/assistant/scenarios/todo'
 import { LIVE_COORDINATION_COPY } from '@/declarations/lives/copy'
-import type { LiveGap } from '@/types/live/lives'
+import type { LiveGap } from '@/types/live/coordination'
 import type { ScenarioContext, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
 import { formatClock, toDateTimeInput } from '@/utils/format/time/dates'
 import { wallToInstant } from '@/utils/format/time/zone'

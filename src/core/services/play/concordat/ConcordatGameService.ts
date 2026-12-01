@@ -37,7 +37,7 @@ import {
 import { CONCORDAT, CONCORDAT_ERRORS, CONCORDAT_REFUSALS } from '@/declarations/play'
 import { PLAY_ERRORS } from '@/declarations/play/copy'
 import { CONCORDAT_SIZE_STYLES } from '@/declarations/play/concordat/settings'
-import type { EngineSession, EngineStep } from '@/types/games/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
 import type { ConcordatMap, ConcordatState } from '@/types/games/concordat'
 import { CONCORDAT_RANDOM_STYLE, ConcordatPhases } from '@/utils/constants/games/concordat'
 import type { ConcordatBotLevelName } from '@/utils/constants/games/concordat'

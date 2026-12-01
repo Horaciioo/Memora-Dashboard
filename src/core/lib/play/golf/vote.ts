@@ -4,7 +4,7 @@ import { GOLF_COURSES, GOLF_RANDOM_COURSE } from '@/declarations/play/golf/cours
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 import { GOLF_VOTE_TIMING, GolfVoteSteps } from '@/declarations/play/golf/vote'
 import type { GolfVoteStep } from '@/declarations/play/golf/vote'
-import { GolfModes } from '@/utils/constants/games/play'
+import { GolfModes } from '@/utils/constants/games/golf'
 import { deckDuration } from '@/core/lib/play/golf/powers/deck'
 import { drawCourse, golfSettingsOf, holeRange } from '@/core/lib/play/golf/settings'
 import type { GolfGameSettings } from '@/core/lib/play/golf/settings'

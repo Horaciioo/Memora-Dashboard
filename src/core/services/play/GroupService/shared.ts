@@ -5,7 +5,7 @@ import { forbidden, invalidInput, notFound } from '@/core/lib/errors'
 import { readBodyText } from '@/core/lib/play'
 import { signalGroups } from '@/core/lib/play/visuals/signal'
 import { PLAY_GROUP_ERRORS, PLAY_SETTINGS } from '@/declarations/play'
-import type { PlayGroupView } from '@/types/games/play'
+import type { PlayGroupView } from '@/types/games/play/group'
 
 export const PERSON = { select: { id: true, displayName: true, avatarUrl: true } } as const
 

@@ -1,6 +1,6 @@
 import { PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_CAREER } from '@/declarations/ui/variants'
-import type { PlayTileTotals } from '@/types/games/play'
+import type { PlayTileTotals } from '@/types/games/play/profile'
 import { cn } from '@/utils/classnames'
 
 // Gauge circle

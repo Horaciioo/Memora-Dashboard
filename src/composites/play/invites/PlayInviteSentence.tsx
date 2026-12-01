@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 import { noticeParts } from '@/core/lib/play/hub/notices'
-import type { PlayNoticeView } from '@/types/games/play'
+import type { PlayNoticeView } from '@/types/games/play/notices'
 
 /**
  * « Name t'invite à jouer au jeu », the name in bold

@@ -1,6 +1,6 @@
 import { holdsWord, plain } from '@/core/lib/modview/moderation/detection'
 import { MODVIEW_PERSONAL, REPEAT_OFFENSE } from '@/declarations/modview/settings/personal'
-import type { ChatMessage } from '@/types/live/modview'
+import type { ChatMessage } from '@/types/live/chat'
 import type { SanctionOffenseCard, SanctionPanelView } from '@/types/live/sanctions'
 
 /**

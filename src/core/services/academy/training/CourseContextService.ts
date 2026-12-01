@@ -6,7 +6,7 @@ import { readPanel } from '@/core/services/sanctions/SanctionService'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import { LIVE_FUNCTIONS } from '@/declarations/lives/registries'
-import type { CourseContext, CourseLiveconLevel } from '@/types/training/academy'
+import type { CourseContext, CourseLiveconLevel } from '@/types/training/courses'
 import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
 import { SanctionPanels } from '@/utils/constants/live/moderation'
 

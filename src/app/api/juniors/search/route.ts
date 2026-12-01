@@ -1,7 +1,7 @@
 import { prisma } from '@/core/lib/db'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { academyScope } from '@/core/services/academy/AcademyScope'
-import { AcademyJuniorStatuses } from '@/utils/constants/access/hierarchy'
+import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
 import { Permissions } from '@/utils/constants/access/permissions'
 
 // Longest search and longest answer

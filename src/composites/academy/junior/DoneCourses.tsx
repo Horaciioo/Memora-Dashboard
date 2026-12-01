@@ -4,7 +4,7 @@ import { ACADEMY_COPY, COURSE_COPY } from '@/declarations/academy/copy'
 import { COURSE_SURFACE_REGISTRY } from '@/declarations/academy/registries'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { ACCOMPANIED_LIVES, DONE_COURSES, LIST_STYLES } from '@/declarations/ui/variants'
-import type { CourseCard } from '@/types/training/academy'
+import type { CourseCard } from '@/types/training/courses'
 
 /**
  * Compact rows of the finished courses

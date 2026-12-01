@@ -9,7 +9,11 @@ import { useModViewScene } from '@/core/hooks/interaction/scenes/useModViewScene
 import { previewPermissions } from '@/core/lib/modview/view/preview'
 import type { PreviewSeat } from '@/core/lib/modview/view/preview'
 import { DEMO_SCENE } from '@/declarations/modview/demo/demo'
-import { MODVIEW_PREVIEW_COPY, PREVIEW_LEVELS, PREVIEW_SEATS } from '@/declarations/modview/demo/preview'
+import {
+  MODVIEW_PREVIEW_COPY,
+  PREVIEW_LEVELS,
+  PREVIEW_SEATS,
+} from '@/declarations/modview/demo/preview'
 import { MODVIEW_PREVIEW } from '@/declarations/ui/variants'
 import type { SanctionPanelView } from '@/types/live/sanctions'
 

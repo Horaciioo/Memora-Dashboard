@@ -3,7 +3,7 @@ import { PlayLevelBar } from '@/composites/play/member/stats/levels/PlayLevelBar
 import { PlayEmpty } from '@/composites/play/shared/PlayEmpty'
 import { fillPlayMessage, PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_DOCK } from '@/declarations/ui/variants'
-import type { PlayProfileView } from '@/types/games/play'
+import type { PlayProfileView } from '@/types/games/play/profile'
 
 // Trophies shown in the bubble
 const SHOWN = 5

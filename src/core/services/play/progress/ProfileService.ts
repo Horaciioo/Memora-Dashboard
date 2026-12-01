@@ -12,7 +12,8 @@ import {
   PLAY_SETTINGS,
 } from '@/declarations/play'
 import type { PlayLeaderMetric } from '@/declarations/play'
-import type { PlayLeader, PlayPresence } from '@/types/games/play'
+import type { PlayLeader } from '@/types/games/play/profile'
+import type { PlayPresence } from '@/types/games/play/lobby'
 import type { Prisma } from '@prisma/client'
 import type { PlayGameName } from '@/utils/constants/games/play'
 

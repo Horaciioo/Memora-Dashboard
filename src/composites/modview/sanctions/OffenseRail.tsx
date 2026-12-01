@@ -9,7 +9,7 @@ import { nextRung, thirdRung, writeRungCommand } from '@/core/lib/modview/chat/c
 import { MODVIEW_PANEL_COPY } from '@/declarations/modview/copy'
 import { measureTag } from '@/declarations/modview/settings/suggestions'
 import { MODVIEW_RAIL, MODVIEW_VERDICT } from '@/declarations/ui/variants'
-import type { Chatter } from '@/types/live/modview'
+import type { Chatter } from '@/types/live/chat'
 import type { SanctionOffenseCard, SanctionRungView } from '@/types/live/sanctions'
 import { cn } from '@/utils/classnames'
 

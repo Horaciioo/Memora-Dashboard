@@ -15,7 +15,7 @@ import {
   TOOLS_POSITIONS,
 } from '@/declarations/modview/registries'
 import { MODVIEW_SETTINGS } from '@/declarations/ui/variants'
-import type { ModPreferences } from '@/types/live/modview'
+import type { ModPreferences } from '@/types/live/preferences'
 
 // Options of a choice menu
 const optionsOf = (registry: {

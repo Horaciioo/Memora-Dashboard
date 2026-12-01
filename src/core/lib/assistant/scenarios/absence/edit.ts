@@ -15,7 +15,7 @@ import { SCENARIO_COPY } from '@/declarations/assistant/scenarios/shared'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import type { ScenarioStep } from '@/types/organisation/scenario'
 import type { MemberAbsence } from '@/types/people/members'
-import { AbsenceStatuses } from '@/utils/constants/organisation/workflow'
+import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
 import { fillTemplate } from '@/utils/format/text/strings'
 
 // Words that empty the reason

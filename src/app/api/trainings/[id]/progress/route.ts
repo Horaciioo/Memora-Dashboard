@@ -4,7 +4,7 @@ import { setMyTraining } from '@/core/services/academy/AcademyService'
 import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
 import { Permissions } from '@/utils/constants/access/permissions'
-import type { MyTrainingAction } from '@/types/training/academy'
+import type { MyTrainingAction } from '@/types/training/courses'
 
 // Moves a junior may apply to their own attendance
 const ACTIONS: MyTrainingAction[] = ['start', 'resume', 'restart', 'abandon', 'complete']

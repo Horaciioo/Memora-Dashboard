@@ -4,7 +4,7 @@ import { currentOf, onward, settled, type TalkOf } from '@/core/lib/assistant/sc
 import { failure } from '@/core/lib/assistant/scenarios/failure'
 import { TODO_TALK_COPY as COPY } from '@/declarations/assistant/scenarios/todo'
 import type { ScenarioContext, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
-import { AbsenceStatuses } from '@/utils/constants/organisation/workflow'
+import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
 
 // Settles the request, the note joined when written
 const settle = async (

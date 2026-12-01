@@ -4,7 +4,7 @@ import { personaOf } from '@/core/bots/play/persona'
 import { latest, pauseAfter, seeded } from '@/core/bots/play/random'
 import type { echoView } from '@/core/services/play/echo/EchoViewService'
 import { PLAY_BOT_SETTINGS } from '@/declarations/play/bots'
-import type { PlayBotStrategy } from '@/types/games/play'
+import type { PlayBotStrategy } from '@/types/games/play/bots'
 import { commonSymbol } from '@/core/lib/play/echo'
 
 type EchoBoardView = Awaited<ReturnType<typeof echoView>>

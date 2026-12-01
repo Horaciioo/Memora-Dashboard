@@ -9,7 +9,7 @@ import {
   toTag,
   YOUTUBERS_INCLUDE,
 } from '@/core/services/work/shared'
-import type { TaskSummary } from '@/types/organisation/work'
+import type { TaskSummary } from '@/types/organisation/tasks'
 import { WorkflowPhases } from '@/utils/constants/organisation/workflow'
 import type { Prisma } from '@prisma/client'
 

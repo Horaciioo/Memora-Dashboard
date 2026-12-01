@@ -3,7 +3,7 @@ import { canPlaceAt } from '@/core/lib/play/golf/rules'
 import type { GolfGameSettings } from '@/core/lib/play/golf/settings'
 import type { GolfHole, GolfHoleLayout, GolfPoint, GolfWall } from '@/core/lib/play/golf/types'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfModes } from '@/utils/constants/games/play'
+import { GolfModes } from '@/utils/constants/games/golf'
 
 // Tries for each extra orb
 const TRIES = 120

@@ -26,7 +26,7 @@ import { STOPGO_HAND_COPY } from '@/declarations/play/stopgo/copy'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { STOPGO_HAND } from '@/declarations/ui/variants/games/play/stopgo'
-import { StopGoPhases } from '@/utils/constants/games/play'
+import { StopGoPhases } from '@/utils/constants/games/stopgo'
 import { cn } from '@/utils/classnames'
 import { SECOND_MS } from '@/utils/constants/time'
 

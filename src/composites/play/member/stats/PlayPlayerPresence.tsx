@@ -9,7 +9,7 @@ import { PlayPlaceStates, readPlayPlace } from '@/core/lib/play/room/presenceSta
 import { ROUTES } from '@/declarations/navigation'
 import { fillPlayMessage, PLAY_MOBILE_COPY, PLAY_PROFILE_COPY } from '@/declarations/play'
 import { PLAY_PROFILE, PLAY_PROFILE_HERO } from '@/declarations/ui/variants'
-import type { PlayPresence } from '@/types/games/play'
+import type { PlayPresence } from '@/types/games/play/lobby'
 import { cn } from '@/utils/classnames'
 import { PlayStatuses } from '@/utils/constants/games/play'
 import { formatSince } from '@/utils/format/time/dates'

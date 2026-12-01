@@ -26,7 +26,8 @@ import {
 } from '@/declarations/play'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_ACTIVITY, PLAY_TOP } from '@/declarations/ui/variants'
-import type { PlayFriendsState, PlayLobbyCard, PlayPresence } from '@/types/games/play'
+import type { PlayFriendsState } from '@/types/games/play/friends'
+import type { PlayLobbyCard, PlayPresence } from '@/types/games/play/lobby'
 
 type Sheet = 'friends' | 'bell' | 'settings'
 

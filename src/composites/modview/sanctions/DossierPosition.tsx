@@ -4,7 +4,7 @@ import { nextRung } from '@/core/lib/modview/chat/commands'
 import { MODVIEW_DOSSIER } from '@/declarations/ui/variants'
 import { MODVIEW_DOSSIER_COPY as COPY } from '@/declarations/modview/settings/watch'
 import type { SanctionOffenseCard } from '@/types/live/sanctions'
-import type { Chatter } from '@/types/live/modview'
+import type { Chatter } from '@/types/live/chat'
 import { cn } from '@/utils/classnames'
 import type { DossierLadder } from './DossierLadders'
 

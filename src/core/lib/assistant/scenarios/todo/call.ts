@@ -5,7 +5,7 @@ import { failure } from '@/core/lib/assistant/scenarios/failure'
 import { TODO_TALK_COPY as COPY } from '@/declarations/assistant/scenarios/todo'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import type { ScenarioContext, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
-import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 import { initialHours, hoursPayload } from '@/utils/format/time/hours'
 

@@ -1,4 +1,4 @@
-import { AbsenceKinds, AbsenceThemes } from '@/utils/constants/organisation/workflow'
+import { AbsenceKinds, AbsenceThemes } from '@/utils/constants/organisation/absences'
 import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/organisation/workflow'
 
 /**

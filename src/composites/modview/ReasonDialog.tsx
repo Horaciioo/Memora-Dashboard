@@ -13,7 +13,7 @@ import { isTouchDevice } from '@/core/lib/ui/touch'
 import { MODVIEW_COPY } from '@/declarations/modview/copy'
 import { ACTION_COPY } from '@/declarations/ui/copy'
 import { MODVIEW_REASONS, MODVIEW_WARN } from '@/declarations/ui/variants'
-import type { ModReasonKind } from '@/types/live/modview'
+import type { ModReasonKind } from '@/types/live/actions'
 
 export interface ReasonDialogProps {
   // Opens the saved reasons of this sanction

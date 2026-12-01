@@ -4,7 +4,7 @@ import { SelectMenu } from '@/components/elements/forms/selects/SelectMenu'
 import { useReasonChoices } from '@/composites/modview/reasons/useReasonChoices'
 import { REASON_COPY, REASON_SOURCES } from '@/declarations/modview/actions/reasons'
 import { MODVIEW_REASONS } from '@/declarations/ui/variants'
-import type { ModReasonChoice, ModReasonKind } from '@/types/live/modview'
+import type { ModReasonChoice, ModReasonKind } from '@/types/live/actions'
 
 export interface ReasonMenusProps {
   kind: ModReasonKind

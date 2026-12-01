@@ -1,14 +1,8 @@
 import { MODVIEW_DEFAULT_ACTIONS } from '@/declarations/modview/actions/actions'
 import { MODVIEW_MOBILE_PAGES } from '@/declarations/modview/mobile'
 import { MODVIEW_PERSONAL } from '@/declarations/modview/settings/personal'
-import type {
-  ModActionConfig,
-  ModBadword,
-  ModChatButton,
-  ModLastReasons,
-  ModPreferences,
-  ModSavedReason,
-} from '@/types/live/modview'
+import type { ModActionConfig, ModLastReasons, ModSavedReason } from '@/types/live/actions'
+import type { ModBadword, ModChatButton, ModPreferences } from '@/types/live/preferences'
 
 /**
  * One preference rule

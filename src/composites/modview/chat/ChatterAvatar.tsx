@@ -3,7 +3,7 @@
 import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { useAvatar } from '@/core/hooks/data/lives/chat/useAvatars'
 import { MODVIEW_CHAT } from '@/declarations/ui/variants'
-import type { Chatter } from '@/types/live/modview'
+import type { Chatter } from '@/types/live/chat'
 
 /**
  * Round portrait of a chatter

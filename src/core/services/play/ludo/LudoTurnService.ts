@@ -43,7 +43,7 @@ import type { LudoRow, LudoTable } from '@/core/services/play/ludo/LudoTable'
 import { LUDO_CHAOS, LUDO_STORM_TAG } from '@/declarations/play/ludo/chaos'
 import { LUDO_SETTINGS } from '@/declarations/play/ludo/settings'
 import { PLAY_ERRORS } from '@/declarations/play/copy'
-import type { EngineSession, EngineStep } from '@/types/games/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
 
 type JokerOffer = Extract<LudoPending, { type: 'joker' }>
 

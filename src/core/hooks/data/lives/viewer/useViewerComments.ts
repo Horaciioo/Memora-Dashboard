@@ -7,7 +7,7 @@ import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { apiGet, apiPost } from '@/core/lib/api/client'
 import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import type { ViewerComment } from '@/types/live/lives'
+import type { ViewerComment } from '@/types/live/viewers'
 
 /**
  * Comments kept on a viewer, and the way to add one

@@ -2,7 +2,12 @@ import { varied } from '@/core/lib/assistant/language/variants'
 import { AGENDA_COPY, AGENDA_VARIANTS } from '@/declarations/assistant/variants/agenda'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import { ROUTES } from '@/declarations/navigation'
-import type { AgendaFacts, AgendaFocus, AgendaPerson, AgendaSpan } from '@/types/organisation/agenda'
+import type {
+  AgendaFacts,
+  AgendaFocus,
+  AgendaPerson,
+  AgendaSpan,
+} from '@/types/organisation/agenda'
 import type { AssistantSayLine } from '@/types/assistant'
 import { formatWeekday, formatWeekdayTime } from '@/utils/format/time/dates'
 

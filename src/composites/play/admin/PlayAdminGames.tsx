@@ -8,7 +8,7 @@ import { fillPlayMessage, PLAY_GAMES } from '@/declarations/play'
 import { PLAY_CONFIG_COPY, PLAY_CONFIG_LIMITS } from '@/declarations/play/config'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_ADMIN } from '@/declarations/ui/variants'
-import type { PlayConfigView } from '@/types/games/play'
+import type { PlayConfigView } from '@/types/games/play/admin'
 import { cn } from '@/utils/classnames'
 import type { PlayGameName } from '@/utils/constants/games/play'
 

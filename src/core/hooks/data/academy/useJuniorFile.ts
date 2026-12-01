@@ -15,7 +15,7 @@ import type {
   JuniorView,
 } from '@/types/training/academy'
 import type { FieldIssue, FormValues } from '@/types/content/forms'
-import { ReviewStatuses } from '@/utils/constants/access/hierarchy'
+import { ReviewStatuses } from '@/utils/constants/training/academy'
 import type { ReviewAdviceName } from '@/utils/constants/access/hierarchy'
 
 /**

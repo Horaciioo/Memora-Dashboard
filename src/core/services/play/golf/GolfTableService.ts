@@ -16,7 +16,7 @@ import { IDLE_STEP } from '@/core/engines/play/steps'
 import { asJson, effectsOf, isEveryoneDone, withGolf } from '@/core/services/play/golf/lookups'
 import type { GolfTable } from '@/core/services/play/golf/lookups'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import type { EngineSession, EngineStep } from '@/types/games/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
 
 /**
  * Step that only moved the board

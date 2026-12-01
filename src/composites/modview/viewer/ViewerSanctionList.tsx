@@ -7,7 +7,7 @@ import { ModeratorFace } from '@/composites/modview/team/ModeratorFace'
 import { MODERATION_KINDS } from '@/declarations/lives/moderation'
 import { MODVIEW_USER_COPY } from '@/declarations/modview/copy'
 import { MODVIEW_USER, MODVIEW_VERDICT } from '@/declarations/ui/variants'
-import type { ViewerSanction } from '@/types/live/lives'
+import type { ViewerSanction } from '@/types/live/viewers'
 import { cn } from '@/utils/classnames'
 import { formatClock, formatDuration, formatShortDay } from '@/utils/format/domains/modview'
 

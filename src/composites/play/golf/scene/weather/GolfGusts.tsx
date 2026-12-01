@@ -11,7 +11,7 @@ import type { GolfPaint } from '@/composites/play/golf/scene/decor/paint'
 import { floorHeight, gustFans, isEffectActive } from '@/core/lib/play/golf'
 import type { GolfHazard, GolfHole } from '@/core/lib/play/golf'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
-import { GolfPowers } from '@/utils/constants/games/play'
+import { GolfPowers } from '@/utils/constants/games/golf'
 import { SECOND_MS } from '@/utils/constants/time'
 
 const { gust, propeller } = GOLF_SCENE

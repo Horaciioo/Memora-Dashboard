@@ -1,7 +1,7 @@
 import { exercisesOf } from '@/declarations/academy/curriculum'
 import type { Course } from '@/declarations/academy/curriculum/types'
 import { LEGACY_SETTINGS } from '@/declarations/configurations/settings'
-import type { CourseProgress } from '@/types/training/academy'
+import type { CourseProgress } from '@/types/training/courses'
 
 /**
  * Points of one module and whether it clears

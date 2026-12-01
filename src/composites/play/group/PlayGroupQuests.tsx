@@ -10,7 +10,7 @@ import {
   PLAY_GROUP_QUESTS,
 } from '@/declarations/play/progress/groupQuests'
 import { PLAY_CREW, PLAY_GROUP_QUEST } from '@/declarations/ui/variants'
-import type { PlayGroupView } from '@/types/games/play'
+import type { PlayGroupView } from '@/types/games/play/group'
 
 /**
  * Quests box: the running quest with each member's feats, or the choice of the next one

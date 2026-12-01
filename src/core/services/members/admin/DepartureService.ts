@@ -12,17 +12,17 @@ import { DEPARTURE_EMOJIS } from '@/declarations/academy/parkour'
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
 import { tradeOfFunction } from '@/declarations/reference/fixed'
 import type { MemberDeparture } from '@/types/people/members'
+import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
 import {
-  AcademyJuniorStatuses,
   DepartureKinds,
   GONE_MEMBER_STATUSES,
-  LegacyStatuses,
   MemberRoles,
   MemberStatuses,
 } from '@/utils/constants/access/hierarchy'
+import { LegacyStatuses } from '@/utils/constants/training/legacy'
 import type { DepartureKindName } from '@/utils/constants/access/hierarchy'
 import { LiveStatuses } from '@/utils/constants/live/lives'
-import { FunctionKinds } from '@/utils/constants/organisation/workflow'
+import { FunctionKinds } from '@/utils/constants/access/functions'
 import type { DepartureNotice } from '@prisma/client'
 
 /**

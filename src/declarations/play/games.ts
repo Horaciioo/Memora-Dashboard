@@ -24,7 +24,8 @@ import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
 import { APP_ENVIRONMENT } from '@/declarations/system/infrastructure/environments'
 import { PLAY_PAPER } from '@/declarations/play/art/paper'
 import { BACCALAUREAT_SETTINGS } from '@/declarations/play/settings'
-import { PlayGames, STOPGO_SLUG } from '@/utils/constants/games/play'
+import { PlayGames } from '@/utils/constants/games/play'
+import { STOPGO_SLUG } from '@/utils/constants/games/stopgo'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**

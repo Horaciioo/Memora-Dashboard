@@ -21,7 +21,7 @@ import { LEGACY_BOARD } from '@/declarations/ui/variants'
 import type { FieldDefinition } from '@/types/content/forms'
 import type { LegacyTrackSummary } from '@/types/training/legacy'
 import { cn } from '@/utils/classnames'
-import { LegacyStatuses } from '@/utils/constants/access/hierarchy'
+import { LegacyStatuses } from '@/utils/constants/training/legacy'
 import { formatDay } from '@/utils/format/time/dates'
 
 export interface LegacyBoardProps {

@@ -10,7 +10,11 @@ import { discordAvatarUrl } from '@/declarations/access/discord'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
 import { IDENTITY_COPY } from '@/declarations/onboarding/welcome'
-import type { IdentityCandidate, IdentityEscalation, IdentityPreview } from '@/types/people/identity'
+import type {
+  IdentityCandidate,
+  IdentityEscalation,
+  IdentityPreview,
+} from '@/types/people/identity'
 import { GLOBAL_ROLES } from '@/utils/constants/access/hierarchy'
 import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 import { IdentityCheckStatuses } from '@/utils/constants/access/identity'

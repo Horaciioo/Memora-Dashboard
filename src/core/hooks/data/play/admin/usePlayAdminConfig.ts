@@ -7,7 +7,7 @@ import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import type { FieldIssue } from '@/types/content/forms'
-import type { PlayConfigView } from '@/types/games/play'
+import type { PlayConfigView } from '@/types/games/play/admin'
 
 /**
  * Gestures on the Play settings

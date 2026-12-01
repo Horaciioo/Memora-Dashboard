@@ -5,7 +5,10 @@ import { create } from 'zustand'
 import { CONCORDAT_ART } from '@/declarations/play/concordat/art'
 import { CONCORDAT_STANDING_DEFAULTS } from '@/core/lib/play/concordat/view/standings'
 import type { ConcordatStandingColumn } from '@/core/lib/play/concordat/view/standings'
-import type { ConcordatBuildingKind, ConcordatLaunchWeapon } from '@/utils/constants/games/concordat'
+import type {
+  ConcordatBuildingKind,
+  ConcordatLaunchWeapon,
+} from '@/utils/constants/games/concordat'
 
 /**
  * Tool armed on the map: a building to set down or a missile to aim

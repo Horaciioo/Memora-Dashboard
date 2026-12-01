@@ -16,11 +16,9 @@ import {
   AcademyJuniorStatuses,
   AcademySessionStatuses,
   AcademyStages,
-  DepartureKinds,
-  MemberRoles,
-  MemberStatuses,
   ReviewStatuses,
-} from '@/utils/constants/access/hierarchy'
+} from '@/utils/constants/training/academy'
+import { DepartureKinds, MemberRoles, MemberStatuses } from '@/utils/constants/access/hierarchy'
 import type {
   AcademyStageName,
   DepartureKindName,

@@ -12,7 +12,7 @@ import { HOUR_MS } from '@/utils/constants/time'
 import { fillTemplate } from '@/utils/format/text/strings'
 import { formatClock } from '@/utils/format/time/dates'
 import { instantToWall, wallToInstant } from '@/utils/format/time/zone'
-import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 
 // Answers of the question
 const YES = 'yes'

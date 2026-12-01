@@ -8,7 +8,7 @@ import { PlayGameSelect } from '@/composites/play/shared/PlayGameSelect'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_GAMES, PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_CAREER } from '@/declarations/ui/variants'
-import type { PlayProfileView } from '@/types/games/play'
+import type { PlayProfileView } from '@/types/games/play/profile'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 type Entry = PlayProfileView['games'][number]

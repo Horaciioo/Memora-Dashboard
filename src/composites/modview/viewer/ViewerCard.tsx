@@ -26,7 +26,7 @@ import { QUERY_KEYS } from '@/core/lib/api/keys'
 import type { PanelMemory } from '@/core/lib/modview/chat/commands'
 import { MODVIEW_USER_COPY } from '@/declarations/modview/copy'
 import { MODVIEW_MOBILE, MODVIEW_USER } from '@/declarations/ui/variants'
-import type { ChatMessage, Chatter } from '@/types/live/modview'
+import type { ChatMessage, Chatter } from '@/types/live/chat'
 import type { SanctionOffenseCard, SanctionPanelView } from '@/types/live/sanctions'
 import { cn } from '@/utils/classnames'
 

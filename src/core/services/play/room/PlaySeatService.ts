@@ -16,7 +16,7 @@ import {
 import { PLAY_ERRORS } from '@/declarations/play'
 import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
 import { PlayInviteRoles, PlayStatuses } from '@/utils/constants/games/play'
-import type { PlayCandidate } from '@/types/games/play'
+import type { PlayCandidate } from '@/types/games/play/chat'
 
 /**
  * Host moves someone between the table and the stands, in the lobby

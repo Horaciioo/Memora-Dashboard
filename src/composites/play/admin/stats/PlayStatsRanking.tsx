@@ -3,7 +3,7 @@ import { PlayEmpty } from '@/composites/play/shared/PlayEmpty'
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { PLAY_BOARD_ADMIN_COPY as COPY } from '@/declarations/play/admin'
 import { PLAY_HEALTH } from '@/declarations/ui/variants'
-import type { PlayAdminLeader } from '@/types/games/play'
+import type { PlayAdminLeader } from '@/types/games/play/admin'
 import { formatNumber } from '@/utils/format/numbers'
 
 /**

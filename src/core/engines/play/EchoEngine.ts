@@ -6,7 +6,7 @@ import { openTable, pickSymbol, settleTable } from '@/core/services/play/echo/Ec
 import { echoStats } from '@/core/services/play/echo/EchoStatsService'
 import { echoBoards, echoView } from '@/core/services/play/echo/EchoViewService'
 import { PLAY_ERRORS } from '@/declarations/play'
-import type { EngineSession, EngineStep, PlayEngine } from '@/types/games/play'
+import type { EngineSession, EngineStep, PlayEngine } from '@/types/games/play/engine'
 
 // Player actions
 const ACTIONS: Record<

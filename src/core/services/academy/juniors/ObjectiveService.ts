@@ -8,7 +8,7 @@ import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { readDate, readText } from '@/core/lib/forms/values'
 import type { JuniorObjectiveView } from '@/types/training/academy'
 import type { FormValues } from '@/types/content/forms'
-import { ObjectiveStatuses } from '@/utils/constants/access/hierarchy'
+import { ObjectiveStatuses } from '@/utils/constants/training/academy'
 import type { ObjectiveStatusName } from '@/utils/constants/access/hierarchy'
 import { juniorInScope, objectiveInScope } from '@/core/services/academy/lookups'
 

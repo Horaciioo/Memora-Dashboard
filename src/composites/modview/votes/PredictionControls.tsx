@@ -6,7 +6,7 @@ import { Button } from '@/components/elements/actions/Button'
 import type { ActRunner } from '@/composites/modview/types'
 import { MODVIEW_PREDICTION_COPY as COPY, MODVIEW_VOTE_COPY } from '@/declarations/modview/copy'
 import { MODVIEW_POLL } from '@/declarations/ui/variants'
-import type { LivePrediction } from '@/types/live/modview'
+import type { LivePrediction } from '@/types/live/votes'
 
 /**
  * Step of the end of a prediction

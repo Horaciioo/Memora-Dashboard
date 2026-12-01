@@ -21,7 +21,7 @@ import {
 import { MODVIEW_TEAM_COPY as COPY } from '@/declarations/modview/settings/watch'
 import { MODVIEW_TEAM } from '@/declarations/ui/variants'
 import type { LiveFocusView, LivePerson } from '@/types/live/lives'
-import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import { cn } from '@/utils/classnames'
 import { MINUTE_MS } from '@/utils/constants/time'
 import { formatHourMark } from '@/utils/format/time/dates'

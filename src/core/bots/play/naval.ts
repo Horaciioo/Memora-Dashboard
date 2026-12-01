@@ -12,8 +12,8 @@ import {
   sunkToward,
 } from '@/core/lib/play/naval/state'
 import { PLAY_BOT_SETTINGS } from '@/declarations/play/bots'
-import type { PlayBotStrategy } from '@/types/games/play'
-import { NavalPhases, NavalWeapons } from '@/utils/constants/games/play'
+import type { PlayBotStrategy } from '@/types/games/play/bots'
+import { NavalPhases, NavalWeapons } from '@/utils/constants/games/naval'
 
 /**
  * What a bot knows about one enemy sea

@@ -6,7 +6,8 @@ import {
 } from '@/declarations/modview/settings/chatButtons'
 import type { ChatButtonVariable } from '@/declarations/modview/settings/chatButtons'
 import { CHAT_MODES } from '@/declarations/modview/registries'
-import type { ChatModes, ModChatButton } from '@/types/live/modview'
+import type { ChatModes } from '@/types/live/chat'
+import type { ModChatButton } from '@/types/live/preferences'
 import { normaliseHex } from '@/utils/format/visual/colour'
 
 // Safe key of a button

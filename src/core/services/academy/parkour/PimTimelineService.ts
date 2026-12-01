@@ -7,7 +7,7 @@ import { prisma } from '@/core/lib/db'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { notFound } from '@/core/lib/errors'
 import { resolveBoth, thresholds } from '@/core/services/academy/parkour/phases'
-import type { PimTimeline } from '@/types/training/academy'
+import type { PimTimeline } from '@/types/training/parkour'
 /**
  * Read the journey of one junior, resolved from where they stand
  * @param {string} juniorId - Junior identifier

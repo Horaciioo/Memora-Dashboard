@@ -4,7 +4,7 @@ import { PlayGameLogo } from '@/composites/play/brand/PlayGameLogo'
 import { levelShare } from '@/core/lib/play'
 import { fillPlayMessage, PLAY_GAMES, PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_CAREER } from '@/declarations/ui/variants'
-import type { PlayProfileView } from '@/types/games/play'
+import type { PlayProfileView } from '@/types/games/play/profile'
 import { cn } from '@/utils/classnames'
 
 /**

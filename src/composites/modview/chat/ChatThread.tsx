@@ -5,7 +5,7 @@ import type { ChatRowProps } from '@/composites/modview/chat/ChatRow'
 import { MODVIEW_COPY } from '@/declarations/modview/copy'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_CHAT } from '@/declarations/ui/variants'
-import type { ChatMessage } from '@/types/live/modview'
+import type { ChatMessage } from '@/types/live/chat'
 
 export interface ChatThreadProps {
   threadId: string

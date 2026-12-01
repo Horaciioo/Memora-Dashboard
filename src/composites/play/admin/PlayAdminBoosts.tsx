@@ -13,7 +13,7 @@ import { fillPlayMessage, PLAY_GAMES } from '@/declarations/play'
 import { PLAY_BOOST_FIELDS, PLAY_CONFIG_COPY } from '@/declarations/play/config'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 import { PLAY_ADMIN } from '@/declarations/ui/variants'
-import type { PlayConfigView } from '@/types/games/play'
+import type { PlayConfigView } from '@/types/games/play/admin'
 import { formatDay } from '@/utils/format/time/dates'
 
 type BoostKind = 'featured' | 'global'

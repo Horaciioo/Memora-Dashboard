@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { listenRealtime } from '@/core/lib/realtime/socket'
 import { PLAY_CHAT } from '@/declarations/play/social/chat'
 import { PLAY_STREAM_EVENTS, PLAY_TOPICS } from '@/declarations/play/progress/topics'
-import type { PlayMessageView } from '@/types/games/play'
+import type { PlayMessageView } from '@/types/games/play/chat'
 
 /**
  * Lines of the page and the pushed ones, once each, oldest first

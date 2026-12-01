@@ -18,9 +18,9 @@ import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { LIST_STYLES } from '@/declarations/ui/variants'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
-import type { ContentChapterView } from '@/types/training/academy'
+import type { ContentChapterView } from '@/types/training/courses'
 import type { FieldDefinition, FormValues } from '@/types/content/forms'
-import { TrainingBlockKinds } from '@/utils/constants/access/hierarchy'
+import { TrainingBlockKinds } from '@/utils/constants/training/courses'
 
 export interface TrainingContentViewerProps {
   trainingId: string | null

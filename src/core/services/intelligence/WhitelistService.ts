@@ -5,7 +5,7 @@ import { conflict, notFound } from '@/core/lib/errors'
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
 import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
 import { Permissions } from '@/utils/constants/access/permissions'
-import { PermissionEffects } from '@/utils/constants/organisation/workflow'
+import { PermissionEffects } from '@/utils/constants/access/effects'
 import type { WhitelistState } from '@/types/people/access'
 
 // Rows a whitelisted member holds

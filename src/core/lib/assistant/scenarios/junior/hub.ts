@@ -9,7 +9,7 @@ import {
 import { JUNIOR_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/junior'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
-import { StepOwners } from '@/utils/constants/access/hierarchy'
+import { StepOwners } from '@/utils/constants/training/academy'
 import { fillTemplate } from '@/utils/format/text/strings'
 
 // One junior found by the search

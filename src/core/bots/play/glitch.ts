@@ -4,12 +4,12 @@ import { personaOf } from '@/core/bots/play/persona'
 import { latest, pauseAfter, seeded } from '@/core/bots/play/random'
 import type { glitchBotView } from '@/core/services/play/glitch/GlitchViewService'
 import { PLAY_BOT_SETTINGS } from '@/declarations/play/bots'
-import type { PlayBotStrategy } from '@/types/games/play'
+import type { PlayBotStrategy } from '@/types/games/play/bots'
 
 type GlitchBotBoard = Awaited<ReturnType<typeof glitchBotView>>
 
 /**
- * Glitch bot, spots the differences one by one in an order of its own, stalling on some
+ * Glitch bot
  * @type {PlayBotStrategy}
  */
 

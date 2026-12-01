@@ -37,7 +37,11 @@ import type { PermissionHelpers } from '@/types/people/auth'
 import type { AttendanceRoster, CalendarEntry } from '@/types/organisation/calendar'
 import type { FieldCondition } from '@/types/content/forms'
 import { Permissions } from '@/utils/constants/access/permissions'
-import { CalendarKinds, CalendarSources, EventVisibilities } from '@/utils/constants/organisation/workflow'
+import {
+  CalendarKinds,
+  CalendarSources,
+  EventVisibilities,
+} from '@/utils/constants/organisation/calendar'
 import type { CalendarKindName, EventVisibilityName } from '@/utils/constants/organisation/workflow'
 import { MINUTE_MS } from '@/utils/constants/time'
 

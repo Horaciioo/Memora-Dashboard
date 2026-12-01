@@ -20,7 +20,11 @@ export {
 } from '@/core/services/pages/content/MediaService'
 export { createPage, listPages, readPage, updatePageMeta } from '@/core/services/pages/PageService'
 export { listPageRegistry } from '@/core/services/pages/access/RegistryService'
-export { listRevisions, readRevision, restoreRevision } from '@/core/services/pages/content/RevisionService'
+export {
+  listRevisions,
+  readRevision,
+  restoreRevision,
+} from '@/core/services/pages/content/RevisionService'
 export { searchPages } from '@/core/services/pages/SearchService'
 export {
   readSharing,
@@ -29,4 +33,9 @@ export {
   upsertShare,
 } from '@/core/services/pages/access/ShareService'
 export { movePage } from '@/core/services/pages/TreeService'
-export { listTrash, purgePage, restorePage, trashPage } from '@/core/services/pages/content/TrashService'
+export {
+  listTrash,
+  purgePage,
+  restorePage,
+  trashPage,
+} from '@/core/services/pages/content/TrashService'

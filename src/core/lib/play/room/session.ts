@@ -1,6 +1,6 @@
 import type { Prisma } from '@prisma/client'
 
-import type { EngineSession } from '@/types/games/play'
+import type { EngineSession } from '@/types/games/play/engine'
 import { PLAY_OPEN_STATUSES } from '@/utils/constants/games/play'
 import type { PlayGameName } from '@/utils/constants/games/play'
 

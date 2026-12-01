@@ -12,7 +12,8 @@ import { PLAY_COLUMNS } from '@/declarations/play/columns'
 import { usePlayPrefsStore } from '@/core/store/play/playPrefs'
 import { PLAY_FRIENDS_COPY, isPlayGameHubPath } from '@/declarations/play'
 import { PLAY_FRIENDS } from '@/declarations/ui/variants'
-import type { PlayFriendsState, PlayLobbyCard, PlayPresence } from '@/types/games/play'
+import type { PlayFriendsState } from '@/types/games/play/friends'
+import type { PlayLobbyCard, PlayPresence } from '@/types/games/play/lobby'
 
 export interface PlayFriendsPanelProps {
   state: PlayFriendsState

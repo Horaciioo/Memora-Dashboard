@@ -6,8 +6,8 @@ import { resolveWindow } from '@/core/services/play/stopgo/StopGoAttackService'
 import { closeRace, passTurn } from '@/core/services/play/stopgo/StopGoFlowService'
 import { racing, saveSeat, seatOf } from '@/core/services/play/stopgo/StopGoTable'
 import type { StopGoLockedTable } from '@/core/services/play/stopgo/StopGoTable'
-import type { EngineStep } from '@/types/games/play'
-import { StopGoMoveKinds, StopGoPhases } from '@/utils/constants/games/play'
+import type { EngineStep } from '@/types/games/play/engine'
+import { StopGoMoveKinds, StopGoPhases } from '@/utils/constants/games/stopgo'
 
 /**
  * Clock ran out on the player's turn

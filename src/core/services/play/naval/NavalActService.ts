@@ -9,8 +9,8 @@ import { checkShot, fireShot } from '@/core/services/play/naval/NavalFireService
 import { captainOf, saveCaptain, withTable } from '@/core/services/play/naval/NavalTable'
 import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
 import { PLAY_ERRORS } from '@/declarations/play/copy'
-import type { EngineSession, EngineStep } from '@/types/games/play'
-import { NavalPhases } from '@/utils/constants/games/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
+import { NavalPhases } from '@/utils/constants/games/naval'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**

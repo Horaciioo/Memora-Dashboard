@@ -1,6 +1,6 @@
 import naval from '@/configurations/play/naval.json'
 import { readInteger, readNode, readNumber } from '@/declarations/configurations/readers'
-import { NavalWeapons } from '@/utils/constants/games/play'
+import { NavalWeapons } from '@/utils/constants/games/naval'
 import type { NavalWeaponName } from '@/utils/constants/games/play'
 
 // Raw nodes

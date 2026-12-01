@@ -7,7 +7,7 @@ import { fillPlayMessage } from '@/declarations/play/copy'
 import { GOLF_RULES_COPY, GOLF_SETUP_COPY } from '@/declarations/play/golf/copy'
 import { GOLF_COURSES, GOLF_RANDOM_COURSE } from '@/declarations/play/golf/courses'
 import { GOLF_POWERS } from '@/declarations/play/golf/powers'
-import { GolfModes } from '@/utils/constants/games/play'
+import { GolfModes } from '@/utils/constants/games/golf'
 
 // Label of each format played on one map
 const MODE_LABELS = {

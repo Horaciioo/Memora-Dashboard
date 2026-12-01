@@ -7,7 +7,7 @@ import type { PersonalLine as PersonalLineData } from '@/core/lib/modview/modera
 import { BADWORD_TONE, MODVIEW_PERSONAL_COPY } from '@/declarations/modview/settings/personal'
 import { MODVIEW_WATCH_COPY } from '@/declarations/modview/settings/watch'
 import { MODVIEW_FEED, MODVIEW_SUGGEST } from '@/declarations/ui/variants'
-import type { Chatter } from '@/types/live/modview'
+import type { Chatter } from '@/types/live/chat'
 import { formatSince } from '@/utils/format/time/dates'
 
 export interface PersonalLineProps {

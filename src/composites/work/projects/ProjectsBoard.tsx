@@ -16,7 +16,7 @@ import { PROJECT_COPY, BOARD_FILTER_COPY, TASK_COPY } from '@/declarations/work/
 import type { BoardColumn } from '@/components/structures/data/lists/KanbanBoard'
 import type { DataTableColumn } from '@/components/structures/data/lists/DataTable'
 import type { FieldDefinition, FieldOption } from '@/types/content/forms'
-import type { ProjectSummary } from '@/types/organisation/work'
+import type { ProjectSummary } from '@/types/organisation/projects'
 import { WorkflowScopes } from '@/utils/constants/organisation/workflow'
 import { formatDay } from '@/utils/format/time/dates'
 

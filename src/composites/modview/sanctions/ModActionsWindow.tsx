@@ -12,7 +12,7 @@ import { MODVIEW_ACT_COPY, MODVIEW_COPY, MODVIEW_INSPECT_COPY } from '@/declarat
 import { MOD_ACTS } from '@/declarations/modview/registries'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_FEED } from '@/declarations/ui/variants'
-import type { ModAct } from '@/types/live/modview'
+import type { ModAct } from '@/types/live/actions'
 import { cn } from '@/utils/classnames'
 import { formatSince } from '@/utils/format/time/dates'
 import { formatDuration } from '@/utils/format/domains/modview'

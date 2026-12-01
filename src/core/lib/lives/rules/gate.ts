@@ -1,4 +1,4 @@
-import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import { HOUR_MS } from '@/utils/constants/time'
 
 /**

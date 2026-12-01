@@ -1,3 +1,17 @@
+import { GolfPowers, GolfModes, GolfPhases, GolfSurfaces } from '@/utils/constants/games/golf'
+import {
+  NavalModes,
+  NavalPhases,
+  NavalResults,
+  NavalWeapons,
+  NavalActors,
+  NavalImpacts,
+  NavalQualities,
+  NavalShapes,
+} from '@/utils/constants/games/naval'
+import { SuspensPhases } from '@/utils/constants/games/suspens'
+import { StopGoPhases, StopGoMoveKinds } from '@/utils/constants/games/stopgo'
+
 /**
  * Games of Memora Play
  * @type {Record<string, string>}
@@ -125,262 +139,32 @@ export const PlayMessageKinds = {
 
 export type PlayMessageKindName = (typeof PlayMessageKinds)[keyof typeof PlayMessageKinds]
 
-/**
- * Golf powers
- * @type {Record<string, string>}
- */
-
-export const GolfPowers = {
-  Tornado: 'tornado',
-  Sticky: 'sticky',
-  Ice: 'ice',
-  Giant: 'giant',
-  Mini: 'mini',
-  AntiCollision: 'antiCollision',
-  Bumper: 'bumper',
-  Ghost: 'ghost',
-  Gust: 'gust',
-  Fart: 'fart',
-  Flash: 'flash',
-  Steady: 'steady',
-  Twist: 'twist',
-  Mirror: 'mirror',
-  Blind: 'blind',
-  Lob: 'lob',
-  BumperMan: 'bumperMan',
-  BoingBoing: 'boingBoing',
-  Teleport: 'teleport',
-} as const
-
 export type GolfPowerName = (typeof GolfPowers)[keyof typeof GolfPowers]
-
-/**
- * Golf formats: one map, a run of maps, or a wild map
- * @type {Record<string, string>}
- */
-
-export const GolfModes = {
-  Casual: 'casual',
-  Tournament: 'tournament',
-  Chaos: 'chaos',
-} as const
 
 export type GolfModeName = (typeof GolfModes)[keyof typeof GolfModes]
 
-/**
- * Stage of a golf hole
- * @type {Record<string, string>}
- */
-
-export const GolfPhases = {
-  Countdown: 'countdown',
-  Playing: 'playing',
-  Closed: 'closed',
-  Over: 'over',
-} as const
-
 export type GolfPhaseName = (typeof GolfPhases)[keyof typeof GolfPhases]
-
-/**
- * Ground under a golf ball
- * @type {Record<string, string>}
- */
-
-export const GolfSurfaces = {
-  Grass: 'grass',
-  Sand: 'sand',
-  Ice: 'ice',
-  Boost: 'boost',
-  Water: 'water',
-} as const
 
 export type GolfSurfaceName = (typeof GolfSurfaces)[keyof typeof GolfSurfaces]
 
-/**
- * Ways to play a naval battle
- * @type {Record<string, string>}
- */
-
-export const NavalModes = {
-  Duel: 'duel',
-  Bracket: 'bracket',
-  Melee: 'melee',
-} as const
-
 export type NavalModeName = (typeof NavalModes)[keyof typeof NavalModes]
-
-/**
- * Stage of a naval battle
- * @type {Record<string, string>}
- */
-
-export const NavalPhases = {
-  Placement: 'PLACEMENT',
-  Battle: 'BATTLE',
-  Over: 'OVER',
-} as const
 
 export type NavalPhaseName = (typeof NavalPhases)[keyof typeof NavalPhases]
 
-/**
- * What a shell did
- * @type {Record<string, string>}
- */
-
-export const NavalResults = {
-  Miss: 'MISS',
-  Hit: 'HIT',
-  Sunk: 'SUNK',
-  Spotted: 'SPOTTED',
-  Clear: 'CLEAR',
-} as const
-
 export type NavalResultName = (typeof NavalResults)[keyof typeof NavalResults]
-
-/**
- * Weapons of a naval battle, in catalogue order
- * @type {Record<string, string>}
- */
-
-export const NavalWeapons = {
-  Cannon: 'cannon',
-  Airstrike: 'airstrike',
-  Broadside: 'broadside',
-  Flare: 'flare',
-  Torpedo: 'torpedo',
-  Pair: 'pair',
-  Volley: 'volley',
-  Grenade: 'grenade',
-  Gunship: 'gunship',
-} as const
 
 export type NavalWeaponName = (typeof NavalWeapons)[keyof typeof NavalWeapons]
 
-/**
- * Painted actors of a strike
- * @type {Record<string, string>}
- */
-
-export const NavalActors = {
-  Muzzle: 'muzzle',
-  Shell: 'shell',
-  Mortar: 'mortar',
-  Plane: 'plane',
-  Bomb: 'bomb',
-  Gunship: 'gunship',
-  Submarine: 'submarine',
-  Missile: 'missile',
-  Flare: 'flare',
-} as const
-
 export type NavalActorName = (typeof NavalActors)[keyof typeof NavalActors]
-
-/**
- * Look of a landing
- * @type {Record<string, string>}
- */
-
-export const NavalImpacts = {
-  Blast: 'blast',
-  Shockwave: 'shockwave',
-  Light: 'light',
-} as const
 
 export type NavalImpactName = (typeof NavalImpacts)[keyof typeof NavalImpacts]
 
-/**
- * Effect tiers of a sea, auto picks one
- * @type {Object}
- */
-
-export const NavalQualities = {
-  Auto: 'auto',
-  Full: 'full',
-  Reduced: 'reduced',
-  Minimal: 'minimal',
-} as const
-
 export type NavalQualityName = (typeof NavalQualities)[keyof typeof NavalQualities]
-
-export type NavalTierName = Exclude<NavalQualityName, typeof NavalQualities.Auto>
-
-/**
- * Footprint of a weapon on the sea
- * @type {Record<string, string>}
- */
-
-export const NavalShapes = {
-  Point: 'point',
-  Line: 'line',
-  Cross: 'cross',
-  Square: 'square',
-  Ray: 'ray',
-} as const
 
 export type NavalShapeName = (typeof NavalShapes)[keyof typeof NavalShapes]
 
-/**
- * Phases of a Suspens round
- * @type {Record<string, string>}
- */
-
-export const SuspensPhases = {
-  Pick: 'PICK',
-  Play: 'PLAY',
-  Reveal: 'REVEAL',
-} as const
-
 export type SuspensPhaseName = (typeof SuspensPhases)[keyof typeof SuspensPhases]
-
-/**
- * Moves of a Suspens guesser
- * @type {Record<string, string>}
- */
-
-export const SuspensMoves = {
-  Letter: 'LETTER',
-  Word: 'WORD',
-  Timeout: 'TIMEOUT',
-} as const
-
-/**
- * Phases of a Stop & Go race
- * @type {Record<string, string>}
- */
-
-export const StopGoPhases = {
-  Playing: 'PLAYING',
-  Over: 'OVER',
-} as const
 
 export type StopGoPhaseName = (typeof StopGoPhases)[keyof typeof StopGoPhases]
 
-/**
- * Moves of a Stop & Go race
- * @type {Record<string, string>}
- */
-
-export const StopGoMoveKinds = {
-  Distance: 'DISTANCE',
-  Green: 'GREEN',
-  Attack: 'ATTACK',
-  Remedy: 'REMEDY',
-  Safety: 'SAFETY',
-  Counter: 'COUNTER',
-  GoodDraw: 'GOOD_DRAW',
-  Mystery: 'MYSTERY',
-  Reveal: 'REVEAL',
-  Discard: 'DISCARD',
-  Timeout: 'TIMEOUT',
-  Shuffle: 'SHUFFLE',
-  Finish: 'FINISH',
-} as const
-
 export type StopGoMoveKindName = (typeof StopGoMoveKinds)[keyof typeof StopGoMoveKinds]
-
-/**
- * Slug of Stop & Go in urls
- * @type {string}
- */
-
-export const STOPGO_SLUG = 'stop-and-go'

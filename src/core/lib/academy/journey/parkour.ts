@@ -4,7 +4,7 @@ import {
   AcademyStages,
   ReviewAdvices,
   ReviewStatuses,
-} from '@/utils/constants/access/hierarchy'
+} from '@/utils/constants/training/academy'
 import type {
   AcademyJuniorStatusName,
   AcademySessionStatusName,

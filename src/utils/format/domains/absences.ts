@@ -1,7 +1,7 @@
 import { ABSENCE_COPY } from '@/declarations/absences/copy'
 import { DATE_LOCALE } from '@/declarations/ui/dates'
 import type { MemberAbsence } from '@/types/people/members'
-import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/organisation/workflow'
+import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/organisation/absences'
 import { parseDay, startOfDay } from '@/utils/format/time/days'
 
 /**

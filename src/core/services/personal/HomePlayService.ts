@@ -2,7 +2,9 @@ import 'server-only'
 
 import { listLobbies, listPlayHistory, readLeaderboards } from '@/core/services/play'
 import { HOME_PLAY_ROWS } from '@/declarations/personal/play'
-import type { PlayHistoryEntry, PlayLeader, PlayLobbyCard } from '@/types/games/play'
+import type { PlayHistoryEntry } from '@/types/games/play/history'
+import type { PlayLeader } from '@/types/games/play/profile'
+import type { PlayLobbyCard } from '@/types/games/play/lobby'
 
 /**
  * What the home shows about Play

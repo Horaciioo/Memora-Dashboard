@@ -6,7 +6,7 @@ import { prisma } from '@/core/lib/db'
 import { sanitizePreferences, splitByHome } from '@/core/lib/modview/view/preferences'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { channelOf } from '@/core/services/lives/modview/ViewerCommentService'
-import type { ModPreferences, StoredPreferences } from '@/types/live/modview'
+import type { ModPreferences, StoredPreferences } from '@/types/live/preferences'
 
 // Row of the account itself
 const ACCOUNT_SCOPE = ''

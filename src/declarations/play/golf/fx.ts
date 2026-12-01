@@ -1,4 +1,4 @@
-import { GolfPowers } from '@/utils/constants/games/play'
+import { GolfPowers } from '@/utils/constants/games/golf'
 import type { GolfPowerName } from '@/utils/constants/games/play'
 
 /**

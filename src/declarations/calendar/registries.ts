@@ -4,12 +4,12 @@ import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { Permissions } from '@/utils/constants/access/permissions'
 import type { CalendarEntry } from '@/types/organisation/calendar'
 import type { PermissionName } from '@/utils/constants/access/permissions'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import {
-  AttendanceStatuses,
   CalendarKinds,
   CalendarLayers,
   CalendarSources,
-} from '@/utils/constants/organisation/workflow'
+} from '@/utils/constants/organisation/calendar'
 import type {
   AttendanceStatusName,
   CalendarKindName,

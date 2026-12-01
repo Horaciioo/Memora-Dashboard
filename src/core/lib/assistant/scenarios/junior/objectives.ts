@@ -6,7 +6,7 @@ import { failure } from '@/core/lib/assistant/scenarios/failure'
 import { readDossier, readObjectives } from '@/core/lib/assistant/scenarios/junior/data'
 import { JUNIOR_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/junior'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
-import { ObjectiveStatuses } from '@/utils/constants/access/hierarchy'
+import { ObjectiveStatuses } from '@/utils/constants/training/academy'
 import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
 import { fillTemplate, foldText } from '@/utils/format/text/strings'
 

@@ -1,5 +1,6 @@
 import type { PermissionHelpers } from '@/types/people/auth'
-import type { MeetingDetail, MeetingSummary, ProjectDetail } from '@/types/organisation/work'
+import type { MeetingDetail, MeetingSummary } from '@/types/organisation/meetings'
+import type { ProjectDetail } from '@/types/organisation/projects'
 import { Permissions } from '@/utils/constants/access/permissions'
 
 /**

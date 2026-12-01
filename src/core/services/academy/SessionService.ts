@@ -21,7 +21,7 @@ import {
   AcademyJuniorStatuses,
   AcademySessionStatuses,
   AcademyStages,
-} from '@/utils/constants/access/hierarchy'
+} from '@/utils/constants/training/academy'
 import type { AcademySessionStatusName } from '@/utils/constants/access/hierarchy'
 import { IntegrationLinkKinds } from '@/utils/constants/platform/integration'
 import { listJuniors } from '@/core/services/academy/juniors/JuniorService'

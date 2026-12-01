@@ -12,7 +12,7 @@ import { GOLF_ENGINE } from '@/core/engines/play/GolfEngine'
 import { JUMBLE_ENGINE } from '@/core/engines/play/JumbleEngine'
 import { LUDO_ENGINE } from '@/core/engines/play/LudoEngine'
 import { NAVAL_ENGINE } from '@/core/engines/play/NavalEngine'
-import type { PlayEngine } from '@/types/games/play'
+import type { PlayEngine } from '@/types/games/play/engine'
 import { PlayGames } from '@/utils/constants/games/play'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
@@ -36,4 +36,4 @@ export const PLAY_ENGINES: Partial<Record<PlayGameName, PlayEngine>> = {
   [PlayGames.Concordat]: CONCORDAT_ENGINE,
 }
 
-export type { EngineSession, EngineStep, PlayEngine } from '@/types/games/play'
+export type { EngineSession, EngineStep, PlayEngine } from '@/types/games/play/engine'

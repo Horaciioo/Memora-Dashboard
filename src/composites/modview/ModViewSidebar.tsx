@@ -23,7 +23,9 @@ import { ROUTES } from '@/declarations/navigation'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_SIDEBAR, MODVIEW_TEAM_CHAT } from '@/declarations/ui/variants'
 import type { LiveFocusView, ModViewCreator } from '@/types/live/lives'
-import type { Chatter, ModViewState, UnbanRequest } from '@/types/live/modview'
+import type { Chatter } from '@/types/live/chat'
+import type { ModViewState } from '@/types/live/modview'
+import type { UnbanRequest } from '@/types/live/actions'
 import { cn } from '@/utils/classnames'
 
 export interface ModViewSidebarProps {

@@ -9,7 +9,7 @@ import { CHAT_BUTTON_COPY } from '@/declarations/modview/settings/chatButtons'
 import { CHAT_MODES } from '@/declarations/modview/registries'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_ACTION_EDITOR, MODVIEW_CHAT_BUTTONS } from '@/declarations/ui/variants'
-import type { ModChatButton } from '@/types/live/modview'
+import type { ModChatButton } from '@/types/live/preferences'
 import { cn } from '@/utils/classnames'
 
 export interface ChatButtonCardProps {

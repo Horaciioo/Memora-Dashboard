@@ -7,7 +7,7 @@ import { SegmentedControl } from '@/components/elements/actions/SegmentedControl
 import { MemberModerationView } from '@/composites/lives/MemberModerationView'
 import { MEMBER_MODERATION_COPY } from '@/declarations/lives/moderation'
 import { MEMBER_MODERATION } from '@/declarations/ui/variants'
-import type { MemberModerationView as MemberModerationViewData } from '@/types/live/lives'
+import type { MemberModerationView as MemberModerationViewData } from '@/types/live/moderation'
 import type { ReactNode } from 'react'
 import { CopyValue } from '@/components/elements/actions/CopyValue'
 import { AbsenceReason } from '@/components/elements/display/AbsenceReason'
@@ -50,7 +50,8 @@ import { MemberRail } from '@/composites/members/MemberRail'
 import { MemberAdminTab } from '@/composites/members/admin/MemberAdminTab'
 import { PlayAdminPanel } from '@/composites/play/member/PlayAdminPanel'
 import { PLAY_MEMBER_COPY } from '@/declarations/play/admin'
-import type { PlayAdminState, PlayPresence } from '@/types/games/play'
+import type { PlayAdminState } from '@/types/games/play/admin'
+import type { PlayPresence } from '@/types/games/play/lobby'
 import { DepartureMessageDialog } from '@/composites/members/admin/DepartureMessageDialog'
 import { SanctionDrawer } from '@/composites/members/admin/SanctionDrawer'
 import type { SanctionInput } from '@/composites/members/admin/SanctionDrawer'
@@ -82,7 +83,11 @@ import type {
   MemberSocial,
 } from '@/types/people/members'
 import type { PermissionName } from '@/utils/constants/access/permissions'
-import { absenceDurationText, absenceReasonText, isFinishedAbsence } from '@/utils/format/domains/absences'
+import {
+  absenceDurationText,
+  absenceReasonText,
+  isFinishedAbsence,
+} from '@/utils/format/domains/absences'
 import { formatDay, formatDayRange } from '@/utils/format/time/dates'
 import { startOfDay } from '@/utils/format/time/days'
 

@@ -7,7 +7,7 @@ import { padHeight, padHolds, padUnder } from '@/core/lib/play/golf/physics/terr
 import type { GolfPad } from '@/core/lib/play/golf/types'
 import type { GolfWorld } from '@/core/lib/play/golf/physics/world'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfSurfaces } from '@/utils/constants/games/play'
+import { GolfSurfaces } from '@/utils/constants/games/golf'
 
 const { physics } = GOLF_SETTINGS
 

@@ -29,7 +29,7 @@ import type { FieldDefinition } from '@/types/content/forms'
 import {
   AcademySessionStatuses,
   FINISHED_ACADEMY_SESSION_STATUSES,
-} from '@/utils/constants/access/hierarchy'
+} from '@/utils/constants/training/academy'
 import { sessionTitle } from '@/utils/format/domains/academy'
 import { formatDay, formatDayRange } from '@/utils/format/time/dates'
 

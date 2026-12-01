@@ -6,7 +6,7 @@ import { PlayFold } from '@/composites/play/mobile/game/PlayFold'
 import { ROUTES } from '@/declarations/navigation'
 import { fillPlayMessage, PLAY_GAMES, PLAY_PROFILE_COPY } from '@/declarations/play'
 import { PLAY_PROFILE } from '@/declarations/ui/variants'
-import type { PlaySheetView } from '@/types/games/play'
+import type { PlaySheetView } from '@/types/games/play/profile'
 
 /**
  * Games a player sat at most, each one opens its own figures

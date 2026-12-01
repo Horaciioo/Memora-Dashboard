@@ -1,5 +1,5 @@
 import { TEAM_CHAT_ENABLED } from '@/declarations/lives/teamChat'
-import type { MobilePageKey } from '@/types/live/modview'
+import type { MobilePageKey } from '@/types/live/preferences'
 
 /**
  * Pages of the phone Mod View in their default order

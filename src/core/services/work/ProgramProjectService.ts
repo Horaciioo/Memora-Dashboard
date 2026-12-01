@@ -6,7 +6,7 @@ import { logger } from '@/core/lib/logger'
 import { defaultState } from '@/core/services/work/shared'
 import { PROGRAM_PROJECT_COPY } from '@/declarations/work/copy'
 import { ROUTES } from '@/declarations/navigation'
-import { AcademySessionStatuses } from '@/utils/constants/access/hierarchy'
+import { AcademySessionStatuses } from '@/utils/constants/training/academy'
 import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/organisation/workflow'
 
 // Priority the project opens with, the team may change it afterwards

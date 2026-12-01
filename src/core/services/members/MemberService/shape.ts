@@ -2,7 +2,7 @@ import 'server-only'
 import { HELD_FUNCTIONS, toMemberFunctions } from '@/core/services/reference/functions'
 import { isRootIdentity } from '@/declarations/access/identity'
 import type { MemberSummary } from '@/types/people/members'
-import { AcademyJuniorStatuses } from '@/utils/constants/access/hierarchy'
+import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
 import type { Prisma } from '@prisma/client'
 
 // Relations every moderator row needs

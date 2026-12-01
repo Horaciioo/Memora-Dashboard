@@ -5,7 +5,8 @@ import { PlayResumeCallout } from '@/composites/play/dock/PlayResumeCallout'
 import { PlayEmpty } from '@/composites/play/shared/PlayEmpty'
 import { PLAY_MOBILE_COPY } from '@/declarations/play'
 import { PLAY_DOCK } from '@/declarations/ui/variants'
-import type { PlayNoticeView, PlayPresence } from '@/types/games/play'
+import type { PlayNoticeView } from '@/types/games/play/notices'
+import type { PlayPresence } from '@/types/games/play/lobby'
 
 /**
  * Feed: the game being played, then the news

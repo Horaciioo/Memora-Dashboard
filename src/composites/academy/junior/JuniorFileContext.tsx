@@ -15,17 +15,19 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { FSI_TABS } from '@/declarations/academy/guides'
 import type {
   AcademyReviewView,
-  CourseCard,
-  JuniorAbsenceView,
-  JuniorLiveView,
   JuniorNoteView,
   JuniorObjectiveView,
   JuniorSkillView,
   JuniorView,
+} from '@/types/training/academy'
+import type { CourseCard } from '@/types/training/courses'
+import type {
+  JuniorAbsenceView,
+  JuniorLiveView,
   ParkourView,
   PeriodView,
   PimTimeline,
-} from '@/types/training/academy'
+} from '@/types/training/parkour'
 import type { CommentView } from '@/types/content/comments'
 import type { FieldDefinition } from '@/types/content/forms'
 

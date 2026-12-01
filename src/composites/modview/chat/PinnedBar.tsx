@@ -8,7 +8,7 @@ import type { ActRunner, GateCheck } from '@/composites/modview/types'
 import { MODVIEW_COPY } from '@/declarations/modview/copy'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_CHAT, MODVIEW_POLL } from '@/declarations/ui/variants'
-import type { PinnedMessage } from '@/types/live/modview'
+import type { PinnedMessage } from '@/types/live/chat'
 
 export interface PinnedBarProps {
   pin: PinnedMessage

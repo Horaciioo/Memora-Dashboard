@@ -9,8 +9,9 @@ import {
   toTag,
   YOUTUBERS_INCLUDE,
 } from '@/core/services/work/shared'
-import type { MeetingSummary, WorkPerson } from '@/types/organisation/work'
-import { AttendeeKinds } from '@/utils/constants/organisation/workflow'
+import type { MeetingSummary } from '@/types/organisation/meetings'
+import type { WorkPerson } from '@/types/organisation/work'
+import { AttendeeKinds } from '@/utils/constants/organisation/meetings'
 import type { AttendeeKindName } from '@/utils/constants/organisation/workflow'
 import type { Prisma } from '@prisma/client'
 

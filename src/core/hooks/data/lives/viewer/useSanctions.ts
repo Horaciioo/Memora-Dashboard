@@ -7,7 +7,11 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { SANCTION_COPY } from '@/declarations/sanctions/copy'
 import type { FormValues } from '@/types/content/forms'
-import type { SanctionOffenseDetail, SanctionPanelView, SanctionRungInput } from '@/types/live/sanctions'
+import type {
+  SanctionOffenseDetail,
+  SanctionPanelView,
+  SanctionRungInput,
+} from '@/types/live/sanctions'
 import type { SanctionGravityName, SanctionPanelName } from '@/utils/constants/live/moderation'
 
 /**

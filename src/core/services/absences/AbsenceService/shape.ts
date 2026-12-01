@@ -6,7 +6,7 @@ import { ABSENCE_FIELD_COPY, ABSENCE_FIELD_INFO } from '@/declarations/absences/
 import { DEFAULT_ZONE } from '@/declarations/ui/dates'
 import type { FieldDefinition } from '@/types/content/forms'
 import type { MemberAbsence } from '@/types/people/members'
-import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/organisation/workflow'
+import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/organisation/absences'
 import { instantToWall } from '@/utils/format/time/zone'
 import type { Prisma } from '@prisma/client'
 

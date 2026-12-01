@@ -10,7 +10,7 @@ import { usePlayNoticeStore } from '@/core/store/play/playNotices'
 import { usePlaySoundStore } from '@/core/store/play/playSound'
 import { PLAY_INVITE_SETTINGS, PLAY_INVITE_SOUND } from '@/declarations/play/social/invites'
 import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
-import type { PlayNoticeView } from '@/types/games/play'
+import type { PlayNoticeView } from '@/types/games/play/notices'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**

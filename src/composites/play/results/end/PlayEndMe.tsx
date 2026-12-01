@@ -19,7 +19,7 @@ import {
   PLAY_XP_TIMING,
 } from '@/declarations/play'
 import { PLAY_END_PAGE, PLAY_XP } from '@/declarations/ui/variants'
-import type { PlayEndCareer, PlayRewardView } from '@/types/games/play'
+import type { PlayEndCareer, PlayRewardView } from '@/types/games/play/endgame'
 import type { PlayGameName } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 

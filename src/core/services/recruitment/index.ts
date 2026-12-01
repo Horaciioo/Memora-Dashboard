@@ -3,7 +3,12 @@ export { candidateSession, reachableSession, stepSession } from './reach'
 export { listSessions, readSession } from './readers/SessionReader'
 export { listAcceptedCandidates } from './candidates/AcceptedService'
 export { closeSession } from './ClosureService'
-export { createSession, removeSession, saveInstructions, updateSession } from './interviews/SessionService'
+export {
+  createSession,
+  removeSession,
+  saveInstructions,
+  updateSession,
+} from './interviews/SessionService'
 export {
   createCandidate,
   findCandidateFile,

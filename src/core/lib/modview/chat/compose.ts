@@ -1,6 +1,6 @@
 import { CHAT_COMMANDS, findChatCommand } from '@/declarations/modview/actions/commands'
 import type { ChatCommandOption } from '@/declarations/modview/actions/commands'
-import type { ChatMessage, Chatter } from '@/types/live/modview'
+import type { ChatMessage, Chatter } from '@/types/live/chat'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 
 /**

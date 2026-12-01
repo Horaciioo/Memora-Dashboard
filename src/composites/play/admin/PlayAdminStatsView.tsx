@@ -10,7 +10,7 @@ import { PlayStatsSummary } from '@/composites/play/admin/stats/PlayStatsSummary
 import { shareByGame } from '@/core/lib/play/hub/adminStats'
 import { PLAY_STAT_RANGES } from '@/declarations/play/progress/statsView'
 import { PLAY_HEALTH } from '@/declarations/ui/variants'
-import type { PlayAdminBoard, PlayAdminStats } from '@/types/games/play'
+import type { PlayAdminBoard, PlayAdminStats } from '@/types/games/play/admin'
 
 export interface PlayAdminStatsViewProps {
   stats: PlayAdminStats

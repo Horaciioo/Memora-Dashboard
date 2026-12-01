@@ -16,7 +16,9 @@ import { beaconProps, PLAY_FEED_BEACON } from '@/declarations/ui/decor/beacons'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { PLAY_DOCK } from '@/declarations/ui/variants'
-import type { PlayNoticeView, PlayPresence, PlayProfileView } from '@/types/games/play'
+import type { PlayNoticeView } from '@/types/games/play/notices'
+import type { PlayPresence } from '@/types/games/play/lobby'
+import type { PlayProfileView } from '@/types/games/play/profile'
 import { cn } from '@/utils/classnames'
 
 // Thought bubbles down to the key, on a slight arc, shrinking

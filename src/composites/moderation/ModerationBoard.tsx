@@ -30,7 +30,11 @@ import { SANCTION_TEMPLATES } from '@/declarations/sanctions/template'
 import { LIVECON_TITLE, SANCTION_PANEL } from '@/declarations/ui/variants'
 import type { FieldDefinition, FieldOption } from '@/types/content/forms'
 import type { LiveconLevelView, LiveconStateView } from '@/types/live/livecon'
-import type { SanctionMeasureView, SanctionOffenseCard, SanctionPanelView } from '@/types/live/sanctions'
+import type {
+  SanctionMeasureView,
+  SanctionOffenseCard,
+  SanctionPanelView,
+} from '@/types/live/sanctions'
 import { SanctionPanels } from '@/utils/constants/live/moderation'
 import type { SanctionPanelName } from '@/utils/constants/live/moderation'
 

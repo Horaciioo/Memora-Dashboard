@@ -3,7 +3,7 @@ import { levelShare } from '@/core/lib/play'
 import { fillPlayMessage, PLAY_GAMES } from '@/declarations/play'
 import { PLAY_ADMIN_TARGETS, PLAY_MEMBER_COPY } from '@/declarations/play/admin'
 import { PLAY_ADMIN } from '@/declarations/ui/variants'
-import type { PlayProfileView, PlayTotalsView } from '@/types/games/play'
+import type { PlayProfileView, PlayTotalsView } from '@/types/games/play/profile'
 import { cn } from '@/utils/classnames'
 
 export interface PlayAdminProgressProps {

@@ -12,7 +12,7 @@ import { notify } from '@/core/services/system/NotificationService'
 import { loadSession } from '@/core/services/play/room/PlaySessionService'
 import { PLAY_ERRORS, PLAY_GAMES } from '@/declarations/play'
 import { PLAY_OPEN_STATUSES, PlayNoticeKinds, PlayStatuses } from '@/utils/constants/games/play'
-import type { PlayNoticeView } from '@/types/games/play'
+import type { PlayNoticeView } from '@/types/games/play/notices'
 
 /**
  * Follow a game or let it go

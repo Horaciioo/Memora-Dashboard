@@ -20,7 +20,7 @@ import { ABSENCE_SETTINGS, FORM_SETTINGS } from '@/declarations/configurations/s
 import { IDEMPOTENCY_HEADER } from '@/declarations/system/security/idempotency'
 import type { ScenarioStep } from '@/types/organisation/scenario'
 import type { MemberAbsence } from '@/types/people/members'
-import { AbsenceKinds, AbsenceThemes } from '@/utils/constants/organisation/workflow'
+import { AbsenceKinds, AbsenceThemes } from '@/utils/constants/organisation/absences'
 import { absenceRange } from '@/utils/format/domains/absences'
 import { fillTemplate } from '@/utils/format/text/strings'
 

@@ -44,7 +44,7 @@ import { golfHudTones } from '@/declarations/play/golf/paint'
 import { GOLF_POWERS, GolfPowerTargets } from '@/declarations/play/golf/powers'
 import { GOLF_POWER_SOUNDS } from '@/declarations/play/golf/sounds'
 import { GOLF_BOARD } from '@/declarations/ui/variants'
-import { GolfPhases, GolfPowers } from '@/utils/constants/games/play'
+import { GolfPhases, GolfPowers } from '@/utils/constants/games/golf'
 import type { GolfPowerName } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 

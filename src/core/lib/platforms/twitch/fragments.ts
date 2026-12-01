@@ -1,4 +1,4 @@
-import type { ChatFragment } from '@/types/live/modview'
+import type { ChatFragment } from '@/types/live/chat'
 
 // Loose payload
 type Payload = Record<string, unknown>

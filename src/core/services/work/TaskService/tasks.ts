@@ -15,7 +15,7 @@ import {
 } from '@/core/services/work/shared'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import type { FormValues } from '@/types/content/forms'
-import type { TaskSummary } from '@/types/organisation/work'
+import type { TaskSummary } from '@/types/organisation/tasks'
 import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/organisation/workflow'
 import { TASK_INCLUDE, toTaskSummary } from '@/core/services/work/TaskService/shape'
 

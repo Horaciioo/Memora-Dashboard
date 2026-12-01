@@ -27,7 +27,7 @@ import type { Course } from '@/declarations/academy/curriculum/types'
 import { COURSE_SURFACE_REGISTRY } from '@/declarations/academy/registries'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_PLAYER } from '@/declarations/ui/variants'
-import type { CourseContext, CourseProgress } from '@/types/training/academy'
+import type { CourseContext, CourseProgress } from '@/types/training/courses'
 
 export interface CoursePlayerProps {
   // Where each exercise is sent

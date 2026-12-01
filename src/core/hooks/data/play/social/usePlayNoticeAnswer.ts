@@ -9,7 +9,7 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { isFollowedNotice } from '@/core/lib/play/hub/notices'
 import { usePlayNoticeStore } from '@/core/store/play/playNotices'
 import { ROUTES } from '@/declarations/navigation'
-import type { PlayNoticeView } from '@/types/games/play'
+import type { PlayNoticeView } from '@/types/games/play/notices'
 
 /**
  * Take the main gesture of a news and go there, or close it

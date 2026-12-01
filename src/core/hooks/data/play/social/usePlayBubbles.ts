@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 import { PLAY_BUBBLES } from '@/declarations/play'
-import type { PlayMessageView } from '@/types/games/play'
+import type { PlayMessageView } from '@/types/games/play/chat'
 import { PlayMessageKinds } from '@/utils/constants/games/play'
 
 /**

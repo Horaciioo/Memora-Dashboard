@@ -1,6 +1,6 @@
 import { fillPlayMessage } from '@/declarations/play/copy'
 import { PLAY_END_COPY } from '@/declarations/play/endgame/end'
-import type { PlayEndStat } from '@/types/games/play'
+import type { PlayEndStat } from '@/types/games/play/endgame'
 import { MINUTE_SECONDS } from '@/utils/constants/time'
 
 /**

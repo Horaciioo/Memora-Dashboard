@@ -14,8 +14,8 @@ import { ROUTES } from '@/declarations/navigation'
 import { TOUR_BEACONS } from '@/declarations/tour/beacons'
 import { beaconProps } from '@/declarations/ui/decor/beacons'
 import { COURSE_CATALOG } from '@/declarations/ui/variants'
-import type { CourseCard } from '@/types/training/academy'
-import { TrainingStatuses } from '@/utils/constants/access/hierarchy'
+import type { CourseCard } from '@/types/training/courses'
+import { TrainingStatuses } from '@/utils/constants/training/courses'
 
 export interface CourseCatalogProps {
   courses: CourseCard[]

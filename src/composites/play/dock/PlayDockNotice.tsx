@@ -6,7 +6,7 @@ import { usePlayNoticeAnswer } from '@/core/hooks/data/play/social/usePlayNotice
 import { noticeLabels, noticeParts } from '@/core/lib/play/hub/notices'
 import { PLAY_GAMES } from '@/declarations/play'
 import { PLAY_DOCK } from '@/declarations/ui/variants'
-import type { PlayNoticeView } from '@/types/games/play'
+import type { PlayNoticeView } from '@/types/games/play/notices'
 
 /**
  * Row of a news: one main gesture and the way out

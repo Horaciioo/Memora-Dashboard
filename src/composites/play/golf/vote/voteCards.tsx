@@ -6,7 +6,7 @@ import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 import { GOLF_MODE_ICONS, GOLF_VOTE_COPY } from '@/declarations/play/golf/vote'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { GOLF_VOTE } from '@/declarations/ui/variants'
-import { GolfModes } from '@/utils/constants/games/play'
+import { GolfModes } from '@/utils/constants/games/golf'
 import type { GolfModeName } from '@/utils/constants/games/play'
 
 // Label of each format

@@ -5,7 +5,7 @@ import type { NavalShip, Rng } from '@/core/lib/play/naval/fleet'
 import type { NavalRamp } from '@/declarations/play/naval/maps'
 import { NAVAL_WEAPONS } from '@/declarations/play/naval/weapons'
 import type { NavalWeapon } from '@/declarations/play/naval/weapons'
-import { NavalResults, NavalShapes, NavalWeapons } from '@/utils/constants/games/play'
+import { NavalResults, NavalShapes, NavalWeapons } from '@/utils/constants/games/naval'
 import type { NavalResultName, NavalWeaponName } from '@/utils/constants/games/play'
 
 /**

@@ -11,7 +11,7 @@ import { useModPreferences } from '@/core/hooks/interaction/state/moderation/use
 import { MODVIEW_ACT_COPY, MODVIEW_COPY } from '@/declarations/modview/copy'
 import { MOD_ACTS } from '@/declarations/modview/registries'
 import { MODVIEW_FEED } from '@/declarations/ui/variants'
-import type { ModAct, ModActKind } from '@/types/live/modview'
+import type { ModAct, ModActKind } from '@/types/live/actions'
 import { formatSince } from '@/utils/format/time/dates'
 
 // Acts that settle a held message

@@ -11,7 +11,7 @@ import { ACCESS_CATEGORY_ORDER, ACCESS_CATEGORY_REGISTRY } from '@/declarations/
 import { ACCESS_CONSOLE } from '@/declarations/ui/blocks'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { accentVars } from '@/declarations/ui/theme'
-import { FunctionKinds } from '@/utils/constants/organisation/workflow'
+import { FunctionKinds } from '@/utils/constants/access/functions'
 import { MemberRoles } from '@/utils/constants/access/hierarchy'
 import type { AccessCategoryName } from '@/utils/constants/access/hierarchy'
 import { cn } from '@/utils/classnames'

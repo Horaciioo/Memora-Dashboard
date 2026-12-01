@@ -6,7 +6,7 @@ import { PlayInviteAnchor } from '@/composites/play/session/invite/PlayInviteAnc
 import { PLAY_HUB_COPY } from '@/declarations/play'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_ROOM } from '@/declarations/ui/variants'
-import type { PlayInviteCandidate } from '@/types/games/play'
+import type { PlayInviteCandidate } from '@/types/games/play/chat'
 
 /**
  * Empty seat card, one tap opens the picker under it

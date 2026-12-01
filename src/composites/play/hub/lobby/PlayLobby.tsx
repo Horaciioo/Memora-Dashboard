@@ -23,7 +23,7 @@ import { usePlayStarting } from '@/core/hooks/data/play/usePlayStarting'
 import { usePlayPeopleMenu } from '@/core/hooks/interaction/state/play/usePlayPeopleMenu'
 import { fillPlayMessage, PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_ROOM } from '@/declarations/ui/variants'
-import type { PlayInviteCandidate } from '@/types/games/play'
+import type { PlayInviteCandidate } from '@/types/games/play/chat'
 import { PLAY_OPEN_STATUSES, PlayStatuses, PlayVisibilities } from '@/utils/constants/games/play'
 import type {
   PlayBotKindName,

@@ -28,7 +28,7 @@ import { REVIEW_CARD } from '@/declarations/ui/variants'
 import { ACTION_COPY } from '@/declarations/ui/copy'
 import { useMenu } from '@/managers/front-end'
 import type { AcademyReviewView } from '@/types/training/academy'
-import { AcademyStages, ReviewAdvices, ReviewStatuses } from '@/utils/constants/access/hierarchy'
+import { AcademyStages, ReviewAdvices, ReviewStatuses } from '@/utils/constants/training/academy'
 import { formatDay } from '@/utils/format/time/dates'
 
 export interface ReviewCardProps {

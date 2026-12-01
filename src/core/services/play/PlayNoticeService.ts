@@ -2,7 +2,7 @@ import 'server-only'
 
 import { listFollowNotices } from '@/core/services/play/social/PlayFollowService'
 import { listInvites } from '@/core/services/play/social/PlayInviteService'
-import type { PlayNoticeView } from '@/types/games/play'
+import type { PlayNoticeView } from '@/types/games/play/notices'
 
 /**
  * Everything waiting for a member in Play

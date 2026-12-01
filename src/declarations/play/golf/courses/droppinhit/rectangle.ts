@@ -1,6 +1,6 @@
 import { boosted, slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
-import { GolfSurfaces } from '@/utils/constants/games/play'
+import { GolfSurfaces } from '@/utils/constants/games/golf'
 
 /**
  * Le Rectangle: a long diagonal over sand, or a plate and a fan that bring it home

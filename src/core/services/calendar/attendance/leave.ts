@@ -3,7 +3,7 @@ import { prisma } from '@/core/lib/db'
 import { absenceDay, activeAbsenceFilter } from '@/core/services/absences/AbsenceService/shape'
 import { syncJuniorLives } from '@/core/services/academy/parkour/LiveCountService'
 import { LIVE_FUNCTIONS } from '@/declarations/lives/registries'
-import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import type { Prisma } from '@prisma/client'
 
 // Far enough to hold every leave, short of the largest date, which the zone shift would overflow

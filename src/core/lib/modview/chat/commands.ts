@@ -1,5 +1,6 @@
 import type { SanctionMeasureView, SanctionRungView } from '@/types/live/sanctions'
-import type { Chatter, ModViewIntent } from '@/types/live/modview'
+import type { Chatter } from '@/types/live/chat'
+import type { ModViewIntent } from '@/types/live/modview'
 import { findChatCommand, isVoteCommand } from '@/declarations/modview/actions/commands'
 import type { VoteCommandName } from '@/declarations/modview/actions/commands'
 import { MODVIEW_DEFAULTS } from '@/declarations/modview/registries'

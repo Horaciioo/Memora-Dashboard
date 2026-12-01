@@ -3,7 +3,7 @@ import AppLink from '@/components/elements/navigation/AppLink'
 import { ROUTES } from '@/declarations/navigation'
 import { fillPlayMessage, PLAY_HISTORY_COPY } from '@/declarations/play'
 import { PLAY_HISTORY } from '@/declarations/ui/variants'
-import type { PlayHistoryEntry } from '@/types/games/play'
+import type { PlayHistoryEntry } from '@/types/games/play/history'
 import { cn } from '@/utils/classnames'
 
 /**

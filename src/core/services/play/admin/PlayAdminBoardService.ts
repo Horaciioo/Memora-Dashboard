@@ -5,10 +5,15 @@ import { forbidden, invalidInput } from '@/core/lib/errors'
 import { levelOf } from '@/core/lib/play'
 import type { AdminActor } from '@/core/services/members/admin'
 import { journalPlay } from '@/core/services/play/PlayJournalService'
-import { integerOf, targetOf, writeBonus, writeXp } from '@/core/services/play/admin/PlayAdminService'
+import {
+  integerOf,
+  targetOf,
+  writeBonus,
+  writeXp,
+} from '@/core/services/play/admin/PlayAdminService'
 import { PLAY_ERRORS, PLAY_JOURNAL, PLAY_SETTINGS } from '@/declarations/play'
 import { PLAY_ADMIN_TARGETS } from '@/declarations/play/admin'
-import type { PlayAdminBoard } from '@/types/games/play'
+import type { PlayAdminBoard } from '@/types/games/play/admin'
 
 // Accounts that can still play
 const PLAYING = ['ACADEMY', 'ACTIVE', 'PAUSED'] as const

@@ -9,8 +9,8 @@ import { PROFILE_FIELD_COPY } from '@/declarations/preferences/copy'
 import { LANGUAGE_OPTIONS, timezoneOptions } from '@/declarations/system/locales'
 import type { FieldDefinition, FormValues } from '@/types/content/forms'
 import type { ProfileDetail } from '@/types/people/preferences'
-import { AcademyJuniorStatuses } from '@/utils/constants/access/hierarchy'
-import { FunctionKinds } from '@/utils/constants/organisation/workflow'
+import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
+import { FunctionKinds } from '@/utils/constants/access/functions'
 import {
   HELD_FUNCTIONS,
   joinFunctionNames,

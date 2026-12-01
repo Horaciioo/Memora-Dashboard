@@ -1,7 +1,7 @@
 import { cellPoint, paintShadow } from '@/composites/play/naval/fx/actors/scene'
 import type { ActorPainter, ActorScene, Point } from '@/composites/play/naval/fx/actors/scene'
 import { NAVAL_WATER } from '@/declarations/play/naval/skins'
-import { NavalActors } from '@/utils/constants/games/play'
+import { NavalActors } from '@/utils/constants/games/naval'
 
 // Wingmen beside the leader, in squares
 const WINGS = [-1, 0, 1]

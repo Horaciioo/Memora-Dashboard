@@ -12,7 +12,7 @@ import { LANGUAGE_OPTIONS, timezoneOptions } from '@/declarations/system/locales
 import type { FieldDefinition } from '@/types/content/forms'
 import { MemberStatuses } from '@/utils/constants/access/hierarchy'
 import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
-import { FunctionKinds } from '@/utils/constants/organisation/workflow'
+import { FunctionKinds } from '@/utils/constants/access/functions'
 import type { FunctionKindName } from '@/utils/constants/organisation/workflow'
 import {
   BELOW_LEAD_ROLES,

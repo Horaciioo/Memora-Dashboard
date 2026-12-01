@@ -11,7 +11,7 @@ import { playKeysOf } from '@/declarations/play/games'
 import { PLAY_INVITE_COPY } from '@/declarations/play/social/invites'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { HOME_PLAY_INVITE } from '@/declarations/ui/variants'
-import type { PlayNoticeView } from '@/types/games/play'
+import type { PlayNoticeView } from '@/types/games/play/notices'
 
 /**
  * The box itself, for one invitation

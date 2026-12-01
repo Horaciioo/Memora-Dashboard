@@ -2,7 +2,7 @@ import { apiGet, apiPatch } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { TASK_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/task'
 import type { FieldDefinition, FieldOption } from '@/types/content/forms'
-import type { TaskSummary } from '@/types/organisation/work'
+import type { TaskSummary } from '@/types/organisation/tasks'
 import { fillTemplate } from '@/utils/format/text/strings'
 
 /**

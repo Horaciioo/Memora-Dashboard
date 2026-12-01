@@ -14,7 +14,7 @@ import { withTable } from '@/core/services/play/naval/NavalTable'
 import { navalBoards, navalView } from '@/core/services/play/naval/NavalViewService'
 import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
 import { PLAY_ERRORS } from '@/declarations/play'
-import type { EngineSession, EngineStep, PlayEngine } from '@/types/games/play'
+import type { EngineSession, EngineStep, PlayEngine } from '@/types/games/play/engine'
 
 // Player actions
 const ACTIONS: Record<

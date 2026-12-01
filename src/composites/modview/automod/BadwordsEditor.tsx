@@ -8,7 +8,7 @@ import { useModPreferences } from '@/core/hooks/interaction/state/moderation/use
 import { sanitizeBadwords } from '@/core/lib/modview/moderation/personal'
 import { MODVIEW_PERSONAL, MODVIEW_PERSONAL_COPY } from '@/declarations/modview/settings/personal'
 import { MODVIEW_TERMS, OFFENSE_SHEET } from '@/declarations/ui/variants'
-import type { ModBadword } from '@/types/live/modview'
+import type { ModBadword } from '@/types/live/preferences'
 
 /**
  * The moderator's own badwords: colour in the queue, optional suggestion

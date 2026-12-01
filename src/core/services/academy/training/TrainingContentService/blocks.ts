@@ -2,9 +2,9 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import { readText } from '@/core/lib/forms/values'
-import type { TrainingChapterView } from '@/types/training/academy'
+import type { TrainingChapterView } from '@/types/training/courses'
 import type { FormValues } from '@/types/content/forms'
-import { TrainingBlockKinds } from '@/utils/constants/access/hierarchy'
+import { TrainingBlockKinds } from '@/utils/constants/training/courses'
 import type { TrainingBlockKindName } from '@/utils/constants/access/hierarchy'
 import {
   chapterInScope,

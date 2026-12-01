@@ -24,7 +24,11 @@ import {
 import { CONCORDAT_TICKS_PER_SECOND } from '@/declarations/play/concordat/rules'
 import { fillPlayMessage } from '@/declarations/play/copy'
 import { CONCORDAT_HOVER } from '@/declarations/ui/variants'
-import { ConcordatPowers, ConcordatShipKinds, ConcordatTerrains } from '@/utils/constants/games/concordat'
+import {
+  ConcordatPowers,
+  ConcordatShipKinds,
+  ConcordatTerrains,
+} from '@/utils/constants/games/concordat'
 
 // Counted buildings, always shown even at zero
 const CONCORDAT_HOVER_BUILDINGS = ['market', 'barracks', 'port', 'silo', 'sam'] as const

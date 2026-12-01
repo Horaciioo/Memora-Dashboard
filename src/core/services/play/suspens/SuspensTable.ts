@@ -9,8 +9,8 @@ import { nextGuesser, phaseOf, setterPoints, suspensSettingsOf } from '@/core/li
 import type { SuspensGameSettings } from '@/core/lib/play/suspens'
 import { holdSession } from '@/core/services/play/room/PlaySessionService'
 import { PLAY_ERRORS, SUSPENS_SETTINGS } from '@/declarations/play'
-import type { EngineSession, EngineStep } from '@/types/games/play'
-import { SuspensPhases } from '@/utils/constants/games/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
+import { SuspensPhases } from '@/utils/constants/games/suspens'
 
 // Locked table of a game
 export interface SuspensTable {

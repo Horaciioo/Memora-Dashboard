@@ -5,7 +5,7 @@ import { BaccalaureatPhases, roundPhase } from '@/core/lib/play/baccalaureat'
 import { after } from '@/core/lib/play/visuals/clock'
 import { BACCALAUREAT_SETTINGS, PLAY_ERRORS } from '@/declarations/play'
 import { IDLE_STEP } from '@/core/engines/play/steps'
-import type { EngineSession, EngineStep, PlayEngine } from '@/types/games/play'
+import type { EngineSession, EngineStep, PlayEngine } from '@/types/games/play/engine'
 import {
   castVote,
   reviewedRoundId,

@@ -9,7 +9,7 @@ import type { LiveInsights } from '@/core/lib/lives/insights'
 import { BILAN_COPY } from '@/declarations/lives/bilan'
 import { LIVE_REPORT_COPY } from '@/declarations/lives/moderation'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
-import type { LiveLogLine } from '@/types/live/lives'
+import type { LiveLogLine } from '@/types/live/moderation'
 
 export interface BilanExportsProps {
   // File name stem

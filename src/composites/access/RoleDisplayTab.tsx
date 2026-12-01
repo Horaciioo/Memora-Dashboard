@@ -19,7 +19,7 @@ import type { AccessCollection } from '@/core/hooks/data/people/useAccess'
 import type { AccessSelection } from '@/composites/access/AccessConsole'
 import { AccessCategories } from '@/utils/constants/access/hierarchy'
 import type { AccessCategoryName } from '@/utils/constants/access/hierarchy'
-import { FunctionKinds } from '@/utils/constants/organisation/workflow'
+import { FunctionKinds } from '@/utils/constants/access/functions'
 import type { FunctionKindName } from '@/utils/constants/organisation/workflow'
 
 export interface RoleDisplayTabProps {

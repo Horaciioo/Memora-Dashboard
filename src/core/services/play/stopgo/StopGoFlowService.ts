@@ -10,8 +10,8 @@ import {
   writeMoves,
 } from '@/core/services/play/stopgo/StopGoTable'
 import type { StopGoLockedTable, StopGoMoveInput } from '@/core/services/play/stopgo/StopGoTable'
-import type { EngineStep } from '@/types/games/play'
-import { StopGoMoveKinds, StopGoPhases } from '@/utils/constants/games/play'
+import type { EngineStep } from '@/types/games/play/engine'
+import { StopGoMoveKinds, StopGoPhases } from '@/utils/constants/games/stopgo'
 
 /**
  * Race over: places, scores and the closing line

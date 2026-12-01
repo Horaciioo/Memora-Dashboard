@@ -13,7 +13,7 @@ import { PARKOUR_COPY } from '@/declarations/academy/parkour'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 import type { JuniorView } from '@/types/training/academy'
 import type { FieldDefinition, FormValues } from '@/types/content/forms'
-import { ReviewStatuses } from '@/utils/constants/access/hierarchy'
+import { ReviewStatuses } from '@/utils/constants/training/academy'
 import { toDayKey } from '@/utils/format/domains/calendar'
 
 export interface ReviewFlowProps {

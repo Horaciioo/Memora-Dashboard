@@ -7,7 +7,8 @@ import {
 } from '@/declarations/play/stopgo/cards'
 import type { StopGoCardKey, StopGoSafety } from '@/declarations/play/stopgo/cards'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
-import { PlayBotKinds, StopGoPhases } from '@/utils/constants/games/play'
+import { PlayBotKinds } from '@/utils/constants/games/play'
+import { StopGoPhases } from '@/utils/constants/games/stopgo'
 import type { PlayBotKindName } from '@/utils/constants/games/play'
 
 import type { Random } from '@/core/lib/play/stopgo/deck'

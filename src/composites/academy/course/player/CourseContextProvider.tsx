@@ -4,7 +4,7 @@ import { createContext, useContext } from 'react'
 import type { ReactNode } from 'react'
 
 import { COURSE_COPY } from '@/declarations/academy/copy'
-import type { CourseContext } from '@/types/training/academy'
+import type { CourseContext } from '@/types/training/courses'
 
 // Context of a course read without the database
 export const EMPTY_COURSE_CONTEXT: CourseContext = {

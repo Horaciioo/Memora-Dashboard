@@ -4,7 +4,7 @@ import {
   AWAITING_RECRUITMENT_OPTION,
 } from '@/declarations/academy/registries'
 import type { SessionSummary } from '@/types/training/academy'
-import { AcademySessionStatuses } from '@/utils/constants/access/hierarchy'
+import { AcademySessionStatuses } from '@/utils/constants/training/academy'
 
 /**
  * Name of a session

@@ -6,7 +6,7 @@ import type { KeyboardEvent } from 'react'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import type { PlayMessageView } from '@/types/games/play'
+import type { PlayMessageView } from '@/types/games/play/chat'
 
 /**
  * Message being typed and its sending

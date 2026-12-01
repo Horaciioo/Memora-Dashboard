@@ -1,6 +1,6 @@
 import { TWITCH_LIMITS } from '@/declarations/platforms/twitch'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
-import type { ModActionConfig, ModActionKind } from '@/types/live/modview'
+import type { ModActionConfig, ModActionKind } from '@/types/live/actions'
 
 /**
  * One kind of action

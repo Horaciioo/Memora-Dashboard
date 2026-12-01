@@ -7,7 +7,7 @@ import { after, countdownEnd, openingEnd } from '@/core/lib/play/visuals/clock'
 import { BaccalaureatPhases, drawLetter, roundPhase } from '@/core/lib/play/baccalaureat'
 import { BACCALAUREAT_SETTINGS, PLAY_ERRORS } from '@/declarations/play'
 import { IDLE_STEP } from '@/core/engines/play/steps'
-import type { EngineSession, EngineStep } from '@/types/games/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
 import { baccalaureatSettingsOf } from '@/core/lib/play/baccalaureat/settings'
 
 /**

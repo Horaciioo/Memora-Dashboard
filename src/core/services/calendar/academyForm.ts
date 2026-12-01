@@ -1,6 +1,10 @@
 import 'server-only'
 
-import { isReviewOpen, REVIEW_PURPOSES, reviewOpensAt } from '@/core/lib/academy/training/reviewTemplates'
+import {
+  isReviewOpen,
+  REVIEW_PURPOSES,
+  reviewOpensAt,
+} from '@/core/lib/academy/training/reviewTemplates'
 import { prisma } from '@/core/lib/db'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { sessionNumbers } from '@/core/services/academy/AcademyService'
@@ -14,9 +18,9 @@ import {
   AcademyJuniorStatuses,
   AcademySessionStatuses,
   AcademyStages,
-} from '@/utils/constants/access/hierarchy'
+} from '@/utils/constants/training/academy'
 import type { AcademyStageName, ReviewStatusName } from '@/utils/constants/access/hierarchy'
-import { EventPurposes } from '@/utils/constants/organisation/workflow'
+import { EventPurposes } from '@/utils/constants/organisation/calendar'
 import type { EventPurposeName } from '@/utils/constants/organisation/workflow'
 import { sessionTitle } from '@/utils/format/domains/academy'
 import { formatDay } from '@/utils/format/time/dates'

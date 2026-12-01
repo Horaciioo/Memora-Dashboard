@@ -4,7 +4,7 @@ import { createContext, useContext, useMemo } from 'react'
 import type { ReactNode } from 'react'
 
 import { panelChoices } from '@/core/lib/modview/moderation/reasons'
-import type { ModReasonChoice } from '@/types/live/modview'
+import type { ModReasonChoice } from '@/types/live/actions'
 import type { SanctionPanelView } from '@/types/live/sanctions'
 
 const PanelReasonsContext = createContext<ModReasonChoice[]>([])

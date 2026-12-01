@@ -2,7 +2,7 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { logger } from '@/core/lib/logger'
 import { notify } from '@/core/services/system/NotificationService'
-import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import { NOTIFY } from '@/core/services/calendar/attendance/shared'
 
 /**

@@ -18,7 +18,7 @@ import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 import { REVIEW_CARD } from '@/declarations/ui/variants'
 import type { AcademyReviewView } from '@/types/training/academy'
 import type { FieldIssue } from '@/types/content/forms'
-import { AcademyStages, ReviewAdvices } from '@/utils/constants/access/hierarchy'
+import { AcademyStages, ReviewAdvices } from '@/utils/constants/training/academy'
 import type { ReviewAdviceName } from '@/utils/constants/access/hierarchy'
 
 // Look of the button giving each outcome

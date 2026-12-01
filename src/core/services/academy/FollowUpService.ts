@@ -8,7 +8,7 @@ import {
   AcademyJuniorStatuses,
   AcademySessionStatuses,
   StepOwners,
-} from '@/utils/constants/access/hierarchy'
+} from '@/utils/constants/training/academy'
 import type { MilestoneView } from '@/core/lib/academy/journey/parkourTimeline'
 
 // Moments a referent carries, alone or with a responsable

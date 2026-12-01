@@ -1,7 +1,8 @@
 import { createRegistry } from '@/core/lib/registry'
 import { NavigationViews } from '@/declarations/navigation'
 import type { NavigationViewName } from '@/declarations/navigation'
-import { MemberRoles, MemberStatuses, AcademyPeriods } from '@/utils/constants/access/hierarchy'
+import { MemberRoles, MemberStatuses } from '@/utils/constants/access/hierarchy'
+import { AcademyPeriods } from '@/utils/constants/training/academy'
 import type {
   AcademyPeriodName,
   MemberRoleName,

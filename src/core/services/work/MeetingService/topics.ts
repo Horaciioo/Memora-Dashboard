@@ -5,7 +5,7 @@ import { readText } from '@/core/lib/forms/values'
 import { EMOJI_SETTINGS, FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { MEETING_FIELD_COPY } from '@/declarations/work/copy'
 import type { FieldDefinition, FormValues } from '@/types/content/forms'
-import type { MeetingTopicEntry } from '@/types/organisation/work'
+import type { MeetingTopicEntry } from '@/types/organisation/meetings'
 import type { Prisma } from '@prisma/client'
 
 /**

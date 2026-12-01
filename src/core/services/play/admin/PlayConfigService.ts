@@ -7,7 +7,7 @@ import { setFeatures } from '@/core/services/features'
 import { FeatureModes, gameFeatureKey } from '@/declarations/features'
 import { PLAY_ERRORS, PLAY_GAMES } from '@/declarations/play'
 import { PLAY_CONFIG_DEFAULTS, PLAY_CONFIG_LIMITS } from '@/declarations/play/config'
-import type { PlayConfigView } from '@/types/games/play'
+import type { PlayConfigView } from '@/types/games/play/admin'
 import type { PlayGameName } from '@/utils/constants/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
 

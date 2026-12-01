@@ -20,7 +20,7 @@ import type { JumbleGameSettings } from '@/core/lib/play/jumble'
 import { IDLE_STEP } from '@/core/engines/play/steps'
 import { holdSession } from '@/core/services/play/room/PlaySessionService'
 import { JUMBLE_SETTINGS, PLAY_ERRORS } from '@/declarations/play'
-import type { EngineSession, EngineStep } from '@/types/games/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
 
 // Locked table of a game
 interface JumbleTable {

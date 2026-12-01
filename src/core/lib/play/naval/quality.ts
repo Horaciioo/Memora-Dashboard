@@ -1,5 +1,5 @@
-import { NavalQualities } from '@/utils/constants/games/play'
-import type { NavalTierName } from '@/utils/constants/games/play'
+import { NavalQualities } from '@/utils/constants/games/naval'
+import type { NavalTierName } from '@/utils/constants/games/naval'
 
 /**
  * What a tier allows

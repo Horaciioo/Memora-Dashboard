@@ -3,7 +3,8 @@
 import { CommunityList } from '@/composites/modview/chat/CommunityList'
 import { ModWindow } from '@/composites/modview/ModWindow'
 import { MODVIEW_COPY } from '@/declarations/modview/copy'
-import type { Chatter, ModViewState, ModViewTarget } from '@/types/live/modview'
+import type { Chatter } from '@/types/live/chat'
+import type { ModViewState, ModViewTarget } from '@/types/live/modview'
 
 export interface CommunityWindowProps {
   community: ModViewState['community']

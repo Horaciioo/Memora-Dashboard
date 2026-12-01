@@ -8,7 +8,7 @@ import type { ActRunner, GateCheck } from '@/composites/modview/types'
 import { VoteDeniedDialog } from '@/composites/modview/votes/VoteDeniedDialog'
 import type { VoteDialog } from '@/core/lib/modview/votes/votes'
 import { MODVIEW_PREDICTION_COPY } from '@/declarations/modview/copy'
-import type { LivePrediction } from '@/types/live/modview'
+import type { LivePrediction } from '@/types/live/votes'
 
 export interface VoteDialogsProps {
   dialog: VoteDialog | null

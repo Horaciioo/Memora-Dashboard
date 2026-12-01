@@ -11,7 +11,7 @@ import { openSessionIds } from '@/core/services/play/room/PlaySessionService'
 import { readPlayPresence, readPlayProfile } from '@/core/services/play/progress/ProfileService'
 import { PLAY_ERRORS, PLAY_GAMES, PLAY_JOURNAL, PLAY_SETTINGS } from '@/declarations/play'
 import { PLAY_ADMIN_TARGETS } from '@/declarations/play/admin'
-import type { PlayAdminState } from '@/types/games/play'
+import type { PlayAdminState } from '@/types/games/play/admin'
 import type { Prisma } from '@prisma/client'
 import type { PlayGameName } from '@/utils/constants/games/play'
 

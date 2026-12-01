@@ -17,7 +17,12 @@ import { useRecruitmentAnnouncement } from '@/core/hooks/data/recruitment/useRec
 import { useDiscordIdentifiers } from '@/core/hooks/data/recruitment/useDiscordIdentifiers'
 import { identifierEntries, waitingRoleToken } from '@/core/lib/discord/identifiers'
 import { genericAnnouncement } from '@/core/lib/recruitment/announcement'
-import { openingRange, planRange, rangeEnd, shiftRange } from '@/core/lib/recruitment/interviews/rangePlanning'
+import {
+  openingRange,
+  planRange,
+  rangeEnd,
+  shiftRange,
+} from '@/core/lib/recruitment/interviews/rangePlanning'
 import { PLANNING_COPY, RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { INTERVIEW_AGENDA, SECTION_STYLES } from '@/declarations/ui/variants'

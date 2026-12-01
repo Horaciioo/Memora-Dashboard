@@ -14,7 +14,7 @@ import {
 } from '@/declarations/play'
 import { PLAY_SHOWCASE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { PlayProfileView } from '@/types/games/play'
+import type { PlayProfileView } from '@/types/games/play/profile'
 
 export interface PlayTrophiesProps {
   games: PlayProfileView['games']

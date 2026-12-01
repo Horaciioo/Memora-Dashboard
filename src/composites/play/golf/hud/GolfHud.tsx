@@ -18,7 +18,7 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { GOLF_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 import { formatCountdown } from '@/utils/format/time/countdown'
-import { GolfPhases } from '@/utils/constants/games/play'
+import { GolfPhases } from '@/utils/constants/games/golf'
 import type { GolfPhaseName } from '@/utils/constants/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
 

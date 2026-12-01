@@ -19,7 +19,8 @@ import {
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_MODES } from '@/declarations/ui/variants'
 import type { FieldOption } from '@/types/content/forms'
-import type { ChatModeName, ModViewState } from '@/types/live/modview'
+import type { ChatModeName } from '@/types/live/chat'
+import type { ModViewState } from '@/types/live/modview'
 import { formatDuration } from '@/utils/format/domains/modview'
 
 export interface ChatModesMenuProps {

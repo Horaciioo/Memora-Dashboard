@@ -11,7 +11,7 @@ import {
 import { lookUpWords } from '@/core/lib/play/baccalaureat/dictionary'
 import { baccalaureatRecap } from '@/core/services/play/baccalaureat/BaccalaureatRecapService'
 import { BACCALAUREAT_CATEGORIES, isBaccalaureatCategory } from '@/declarations/play'
-import type { EngineSession } from '@/types/games/play'
+import type { EngineSession } from '@/types/games/play/engine'
 
 /**
  * Category worth a dictionary hint

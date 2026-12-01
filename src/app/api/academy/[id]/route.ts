@@ -13,7 +13,7 @@ import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { summariseChange } from '@/core/services/system/activity/changes'
 import { JOURNAL_FILES } from '@/core/services/system/files/FileJournal'
 import { sessionTitle } from '@/utils/format/domains/academy'
-import { AcademySessionStatuses } from '@/utils/constants/access/hierarchy'
+import { AcademySessionStatuses } from '@/utils/constants/training/academy'
 import { Permissions } from '@/utils/constants/access/permissions'
 
 export const PATCH = createProtectedRoute({

@@ -12,7 +12,7 @@ import {
 import { suspensStats } from '@/core/services/play/suspens/SuspensStatsService'
 import { suspensBoards, suspensView } from '@/core/services/play/suspens/SuspensViewService'
 import { PLAY_ERRORS } from '@/declarations/play'
-import type { EngineSession, EngineStep, PlayEngine } from '@/types/games/play'
+import type { EngineSession, EngineStep, PlayEngine } from '@/types/games/play/engine'
 
 // Player actions
 const ACTIONS: Record<

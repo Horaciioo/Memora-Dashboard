@@ -19,15 +19,10 @@ import { MODVIEW_WATCH_COPY } from '@/declarations/modview/settings/watch'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_CHAT, MODVIEW_TIER } from '@/declarations/ui/variants'
-import type {
-  ChatBadge,
-  ChatMessage,
-  Chatter,
-  MemoraRank,
-  SeatEmblem,
-  ModActionConfig,
-  ModPreferences,
-} from '@/types/live/modview'
+import type { ChatBadge, ChatMessage, Chatter, MemoraRank } from '@/types/live/chat'
+import type { SeatEmblem } from '@/types/live/modview'
+import type { ModActionConfig } from '@/types/live/actions'
+import type { ModPreferences } from '@/types/live/preferences'
 import { cn } from '@/utils/classnames'
 import { SeatGlyphs } from '@/composites/modview/team/SeatGlyphs'
 import { chatColour } from '@/utils/format/visual/chatColour'

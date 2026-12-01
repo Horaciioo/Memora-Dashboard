@@ -2,7 +2,7 @@ import { apiGet, apiPut } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { applyPreferences, sanitizePreferences } from '@/core/lib/modview/view/preferences'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
-import type { ModPreferences, StoredPreferences } from '@/types/live/modview'
+import type { ModPreferences, StoredPreferences } from '@/types/live/preferences'
 
 // Save of the browser, read once then dropped
 const LEGACY_KEY = 'memora:modview:preferences:v1'

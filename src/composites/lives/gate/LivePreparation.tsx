@@ -17,7 +17,7 @@ import { FORM_SETTINGS, LIVE_SETTINGS } from '@/declarations/configurations/sett
 import { LIVE_COPY, LIVE_PAGE_COPY } from '@/declarations/lives/copy'
 import { LIVE_GATE, LIVE_PREPARATION } from '@/declarations/ui/variants'
 import type { LiveView } from '@/types/live/lives'
-import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 import { initialHours } from '@/utils/format/time/hours'
 

@@ -1,5 +1,9 @@
 import { circle, paintLamp } from '@/composites/play/naval/world/decor/blocks'
-import { paintIslet, paintStone, stoneOutline } from '@/composites/play/naval/world/decor/land/rocks'
+import {
+  paintIslet,
+  paintStone,
+  stoneOutline,
+} from '@/composites/play/naval/world/decor/land/rocks'
 import type { DecorPainter } from '@/composites/play/naval/world/decor/types'
 import { liftOf } from '@/composites/play/naval/world/geometry'
 import { pieceRng } from '@/composites/play/naval/world/noise'

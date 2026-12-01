@@ -10,7 +10,7 @@ import type { ActionTarget } from '@/core/lib/modview/actions'
 import { isReasonKind } from '@/core/lib/modview/moderation/reasons'
 import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actions/actionCopy'
 import { MODVIEW_COPY, MODVIEW_USER_COPY } from '@/declarations/modview/copy'
-import type { ModActionConfig } from '@/types/live/modview'
+import type { ModActionConfig } from '@/types/live/actions'
 
 // Action waiting for its confirmation or its reason
 interface Asked {

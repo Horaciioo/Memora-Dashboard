@@ -5,7 +5,7 @@ import {
   PLAY_NOTICE_FOLLOWED,
   PLAY_NOTICE_SENTENCES,
 } from '@/declarations/play/social/invites'
-import type { PlayNoticeView } from '@/types/games/play'
+import type { PlayNoticeView } from '@/types/games/play/notices'
 import { PlayNoticeKinds } from '@/utils/constants/games/play'
 
 /**

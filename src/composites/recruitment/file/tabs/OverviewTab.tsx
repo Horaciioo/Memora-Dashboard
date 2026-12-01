@@ -7,7 +7,10 @@ import { CommentThread } from '@/components/structures/data/comments/CommentThre
 import { CreatorLabel } from '@/components/elements/display/RecordLabel'
 import { Status } from '@/components/elements/display/Status'
 import type { EditableEntry } from '@/components/structures/inline/EditableDetailGrid'
-import { FileOverview, type FileOverviewGroup } from '@/components/structures/page/file/FileOverview'
+import {
+  FileOverview,
+  type FileOverviewGroup,
+} from '@/components/structures/page/file/FileOverview'
 import { CloseRecruitmentDialog } from '@/composites/recruitment/CloseRecruitmentDialog'
 import { SessionTimelineCard } from '@/composites/recruitment/file/SessionTimelineCard'
 import { useSessionRecord } from '@/composites/recruitment/file/useSessionRecord'

@@ -26,7 +26,8 @@ import { MODVIEW_MOBILE_COPY as COPY } from '@/declarations/modview/mobile'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_MOBILE } from '@/declarations/ui/variants'
 import { useFeatures } from '@/managers/front-end/FeaturesManager'
-import type { MobilePageKey, ModViewState, ModViewWindow } from '@/types/live/modview'
+import type { MobilePageKey } from '@/types/live/preferences'
+import type { ModViewState, ModViewWindow } from '@/types/live/modview'
 
 // Title and glyph of each page
 const PAGE_TITLES: Record<MobilePageKey, string> = {

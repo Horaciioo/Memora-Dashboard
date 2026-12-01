@@ -1,4 +1,4 @@
-import type { PlayAdminDay } from '@/types/games/play'
+import type { PlayAdminDay } from '@/types/games/play/admin'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlayGameShare {

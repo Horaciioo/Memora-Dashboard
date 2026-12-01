@@ -8,7 +8,7 @@ import {
   PLAY_GROUP_QUEST_BOOST,
   PlayGroupQuestKinds,
 } from '@/declarations/play/progress/groupQuests'
-import type { PlayGroupQuestView } from '@/types/games/play'
+import type { PlayGroupQuestView } from '@/types/games/play/group'
 import { HOUR_MS } from '@/utils/constants/time'
 import { requireHostGroup, tellGroup } from '@/core/services/play/GroupService/shared'
 

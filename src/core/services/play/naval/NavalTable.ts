@@ -9,7 +9,7 @@ import { isDamage, navalSea, navalSettingsOf, shipsAfloat } from '@/core/lib/pla
 import type { NavalGameSettings, NavalSea } from '@/core/lib/play/naval'
 import { holdSession } from '@/core/services/play/room/PlaySessionService'
 import { PLAY_ERRORS } from '@/declarations/play/copy'
-import type { EngineSession } from '@/types/games/play'
+import type { EngineSession } from '@/types/games/play/engine'
 
 /**
  * Captain with a typed fleet

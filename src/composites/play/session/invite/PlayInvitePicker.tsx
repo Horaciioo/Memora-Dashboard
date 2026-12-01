@@ -11,7 +11,7 @@ import { groupCandidates, PlayInviteGroups } from '@/core/lib/play/room/inviteGr
 import { PLAY_FRIENDS_COPY, PLAY_HUB_COPY, PLAY_SETTINGS } from '@/declarations/play'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_INVITE } from '@/declarations/ui/variants'
-import type { PlayInviteCandidate } from '@/types/games/play'
+import type { PlayInviteCandidate } from '@/types/games/play/chat'
 import { cn } from '@/utils/classnames'
 import { PLAY_INVITE_SHOWN, PlayInviteRoles } from '@/utils/constants/games/play'
 import { foldText } from '@/utils/format/text/strings'

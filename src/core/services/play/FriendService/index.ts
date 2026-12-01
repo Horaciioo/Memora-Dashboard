@@ -14,7 +14,7 @@ import {
   toPerson,
 } from '@/core/services/play/FriendService/shared'
 import { PLAY_ERRORS, PLAY_FRIENDS_ERRORS, PLAY_SETTINGS } from '@/declarations/play'
-import type { PlayFriendFound, PlayFriendsState } from '@/types/games/play'
+import type { PlayFriendFound, PlayFriendsState } from '@/types/games/play/friends'
 
 // Fields of a friend
 const WITH_PEOPLE = {

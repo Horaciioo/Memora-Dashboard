@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { LegacyStatuses } from '@/utils/constants/access/hierarchy'
+import { LegacyStatuses } from '@/utils/constants/training/legacy'
 
 /**
  * Members released from events at a moment

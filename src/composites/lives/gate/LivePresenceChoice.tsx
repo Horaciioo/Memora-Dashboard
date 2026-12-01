@@ -15,7 +15,7 @@ import type { LiveView } from '@/types/live/lives'
 import { cn } from '@/utils/classnames'
 import { formatHourMark } from '@/utils/format/time/dates'
 import { toDateTimeInput } from '@/utils/format/time/dates'
-import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 
 /**
  * What the member chose at the gate, sent when the Mod View opens

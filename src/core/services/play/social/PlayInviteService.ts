@@ -12,7 +12,8 @@ import { notifyPlayInvite } from '@/core/services/play/social/PlayInviteNotifier
 import { listFriendIds } from '@/core/services/play/FriendService/shared'
 import { loadSession, requireSeat } from '@/core/services/play/room/PlaySessionService'
 import { PLAY_ERRORS, PLAY_SETTINGS } from '@/declarations/play'
-import type { PlayNoticeView, PlayRecentPlayer } from '@/types/games/play'
+import type { PlayNoticeView } from '@/types/games/play/notices'
+import type { PlayRecentPlayer } from '@/types/games/play/lobby'
 import {
   PLAY_OPEN_STATUSES,
   PlayInviteRoles,

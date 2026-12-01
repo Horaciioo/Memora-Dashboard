@@ -6,7 +6,7 @@ import { PlayHistory } from '@/composites/play/mobile/history/PlayHistory'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_PROFILE_COPY } from '@/declarations/play'
 import { PLAY_PROFILE } from '@/declarations/ui/variants'
-import type { PlaySheetView } from '@/types/games/play'
+import type { PlaySheetView } from '@/types/games/play/profile'
 
 /**
  * Most played games, records and last games of a player

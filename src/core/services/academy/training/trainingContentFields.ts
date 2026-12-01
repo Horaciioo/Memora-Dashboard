@@ -3,7 +3,7 @@ import { TRAINING_CONTENT_FIELD_COPY } from '@/declarations/academy/copy'
 import { TRAINING_BLOCK_KIND_REGISTRY } from '@/declarations/academy/registries'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import type { FieldDefinition } from '@/types/content/forms'
-import { TrainingBlockKinds } from '@/utils/constants/access/hierarchy'
+import { TrainingBlockKinds } from '@/utils/constants/training/courses'
 
 /**
  * Build the chapter form declarations

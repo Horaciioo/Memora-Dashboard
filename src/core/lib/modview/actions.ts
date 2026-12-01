@@ -6,7 +6,8 @@ import {
   MODVIEW_ACTION_LOOKS,
   MODVIEW_LEGACY_LOOKS,
 } from '@/declarations/modview/actions/actions'
-import type { ModActionConfig, ModActionKind, ModViewIntent } from '@/types/live/modview'
+import type { ModActionConfig, ModActionKind } from '@/types/live/actions'
+import type { ModViewIntent } from '@/types/live/modview'
 import { normaliseHex } from '@/utils/format/visual/colour'
 
 // Safe key of an action

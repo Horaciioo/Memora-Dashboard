@@ -28,7 +28,10 @@ export {
   readTrophyRarity,
   setPinnedTrophies,
 } from '@/core/services/play/progress/TrophyService'
-export { dismissLevelNotice, readLevelNotice } from '@/core/services/play/progress/LevelNoticeService'
+export {
+  dismissLevelNotice,
+  readLevelNotice,
+} from '@/core/services/play/progress/LevelNoticeService'
 export type { LevelNotice } from '@/core/services/play/progress/LevelNoticeService'
 export type { TrophyNotice } from '@/core/services/play/progress/TrophyService'
 export { readPlaySheet } from '@/core/services/play/progress/SheetService'

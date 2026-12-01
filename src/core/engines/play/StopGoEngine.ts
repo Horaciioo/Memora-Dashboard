@@ -12,7 +12,7 @@ import { discardCard, playCard } from '@/core/services/play/stopgo/StopGoTurnSer
 import { stopGoStats } from '@/core/services/play/stopgo/StopGoStatsService'
 import { stopGoBoards, stopGoView } from '@/core/services/play/stopgo/StopGoViewService'
 import { PLAY_ERRORS } from '@/declarations/play/copy'
-import type { EngineSession, EngineStep, PlayEngine } from '@/types/games/play'
+import type { EngineSession, EngineStep, PlayEngine } from '@/types/games/play/engine'
 
 // Player actions
 const ACTIONS: Record<

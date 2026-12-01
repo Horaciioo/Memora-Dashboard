@@ -6,7 +6,7 @@ import { prisma } from '@/core/lib/db'
 import type { LoadedSession } from '@/core/lib/play/room/session'
 import { readPlayProfile } from '@/core/services/play/progress/ProfileService'
 import { PLAY_XP_TIMING } from '@/declarations/play/progress/xp'
-import type { PlayRewardLadder, PlayRewardView, PlayXpPart } from '@/types/games/play'
+import type { PlayRewardLadder, PlayRewardView, PlayXpPart } from '@/types/games/play/endgame'
 import { PlayStatuses } from '@/utils/constants/games/play'
 
 /**

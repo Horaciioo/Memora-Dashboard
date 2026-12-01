@@ -9,12 +9,12 @@ import {
   toParkourSession,
 } from '@/core/services/academy/parkour/phases'
 import { ROUTES } from '@/declarations/navigation'
-import type { ParkourView } from '@/types/training/academy'
+import type { ParkourView } from '@/types/training/parkour'
 import {
   AcademyJuniorStatuses,
   AcademySessionStatuses,
   AcademyStages,
-} from '@/utils/constants/access/hierarchy'
+} from '@/utils/constants/training/academy'
 import type { AcademyStageName } from '@/utils/constants/access/hierarchy'
 import type { Prisma } from '@prisma/client'
 import {

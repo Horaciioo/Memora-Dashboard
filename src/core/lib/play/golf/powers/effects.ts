@@ -1,7 +1,7 @@
 import { isArmed } from '@/core/lib/play/golf/powers/arming'
 import type { GolfEffect, GolfHazard } from '@/core/lib/play/golf/types'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfPowers } from '@/utils/constants/games/play'
+import { GolfPowers } from '@/utils/constants/games/golf'
 import type { GolfPowerName } from '@/utils/constants/games/play'
 
 /**

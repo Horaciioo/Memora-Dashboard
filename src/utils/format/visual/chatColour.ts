@@ -1,5 +1,5 @@
 import { CHAT_DEFAULT_COLOURS } from '@/declarations/modview/registries'
-import type { Chatter } from '@/types/live/modview'
+import type { Chatter } from '@/types/live/chat'
 import { readableOnTheme } from '@/utils/format/visual/colour'
 
 /**

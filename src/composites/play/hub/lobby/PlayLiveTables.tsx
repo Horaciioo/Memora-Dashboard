@@ -10,7 +10,7 @@ import { PlayEmpty } from '@/composites/play/shared/PlayEmpty'
 import { ROUTES } from '@/declarations/navigation'
 import { fillPlayMessage, PLAY_FOLLOW_COPY, PLAY_GAMES, PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_LIVE } from '@/declarations/ui/variants'
-import type { PlayLobbyCard } from '@/types/games/play'
+import type { PlayLobbyCard } from '@/types/games/play/lobby'
 import { cn } from '@/utils/classnames'
 import { PlayStatuses } from '@/utils/constants/games/play'
 

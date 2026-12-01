@@ -3,7 +3,7 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { conflict, notFound } from '@/core/lib/errors'
 import { PLAY_FRIENDS_ERRORS } from '@/declarations/play'
-import type { PlayPerson, PlayRelation } from '@/types/games/play'
+import type { PlayPerson, PlayRelation } from '@/types/games/play/friends'
 
 // Fields shown of a player
 export const PERSON = { select: { id: true, displayName: true, avatarUrl: true } } as const

@@ -17,7 +17,7 @@ import { MODVIEW_SUGGESTION_COPY } from '@/declarations/modview/settings/suggest
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_SANCTIONS, MODVIEW_SANCTIONS_SPLIT } from '@/declarations/ui/variants'
-import type { Chatter } from '@/types/live/modview'
+import type { Chatter } from '@/types/live/chat'
 import type { SanctionOffenseCard, SanctionPanelView } from '@/types/live/sanctions'
 import { cn } from '@/utils/classnames'
 

@@ -7,7 +7,7 @@ import { useSessionState } from '@/composites/academy/session/SessionFileContext
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { PRESENCE_OUTCOME_REGISTRY } from '@/declarations/academy/registries'
 import { ACCOMPANIED_LIVES, LIST_STYLES } from '@/declarations/ui/variants'
-import { PresenceOutcomes } from '@/utils/constants/organisation/workflow'
+import { PresenceOutcomes } from '@/utils/constants/organisation/meetings'
 
 /**
  * What each junior answered on the lives of their period

@@ -18,7 +18,10 @@ import {
   withTemplatePlatform,
   syncLiveWithEntry,
 } from '@/core/services/lives/LiveService'
-import { assertLiveSlotFree, assertNoLiveClash } from '@/core/services/lives/monitoring/LiveClashService'
+import {
+  assertLiveSlotFree,
+  assertNoLiveClash,
+} from '@/core/services/lives/monitoring/LiveClashService'
 import { audienceYoutuberId } from '@/core/services/calendar/audience'
 import { emojiOrRandom } from '@/core/lib/work'
 import { reshapeSeries } from '@/core/services/calendar/AnnualSlotService'
@@ -30,7 +33,7 @@ import { CALENDAR_SETTINGS } from '@/declarations/configurations/settings'
 import { FORM_COPY } from '@/declarations/ui/copy'
 import type { CalendarEntry } from '@/types/organisation/calendar'
 import type { FormValues } from '@/types/content/forms'
-import { CalendarKinds, EventVisibilities } from '@/utils/constants/organisation/workflow'
+import { CalendarKinds, EventVisibilities } from '@/utils/constants/organisation/calendar'
 import { DAY_MS } from '@/utils/constants/time'
 import { ENTRY_SHAPE, toEntry } from '@/core/services/calendar/CalendarService/reads'
 import { toEntryData } from '@/core/services/calendar/CalendarService/entryData'

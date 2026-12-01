@@ -8,12 +8,8 @@ import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { CALENDAR_PROJECTION_COPY } from '@/declarations/calendar/copy'
 import type { CalendarEntry } from '@/types/organisation/calendar'
 import { Permissions } from '@/utils/constants/access/permissions'
-import {
-  AbsenceKinds,
-  AbsenceStatuses,
-  CalendarKinds,
-  CalendarSources,
-} from '@/utils/constants/organisation/workflow'
+import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/organisation/absences'
+import { CalendarKinds, CalendarSources } from '@/utils/constants/organisation/calendar'
 import { DAY_MS } from '@/utils/constants/time'
 import { memberFace } from '@/core/services/calendar/faces'
 import {

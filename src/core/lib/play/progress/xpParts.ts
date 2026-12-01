@@ -5,7 +5,7 @@ import { outcomeXp } from '@/core/lib/play/progress/levels'
 import { PlayOutcomes } from '@/utils/constants/games/play'
 import type { PlayOutcomeName } from '@/utils/constants/games/play'
 import type { PlayBoost } from '@/core/lib/play/progress/boost'
-import type { PlayXpPart } from '@/types/games/play'
+import type { PlayXpPart } from '@/types/games/play/endgame'
 
 /**
  * Inputs of the XP a player earns from one game

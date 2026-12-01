@@ -18,7 +18,8 @@ import type { LiveReport } from '@/core/lib/lives/reports/report'
 import { BILAN_COPY } from '@/declarations/lives/bilan'
 import { LIVE_REPORT_COPY } from '@/declarations/lives/moderation'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
-import type { LiveLogLine, LiveModTime, LiveNote } from '@/types/live/lives'
+import type { LiveLogLine, LiveModTime } from '@/types/live/moderation'
+import type { LiveNote } from '@/types/live/team'
 import { SECOND_MS } from '@/utils/constants/time'
 
 export interface LiveReportViewProps {

@@ -9,7 +9,7 @@ import { logger } from '@/core/lib/logger'
 import { scopedWhere } from '@/core/services/auth/ScopeService'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
-import type { ModeratorInspect, ViewerSanction } from '@/types/live/lives'
+import type { ModeratorInspect, ViewerSanction } from '@/types/live/viewers'
 import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 import { DAY_MS } from '@/utils/constants/time'
 

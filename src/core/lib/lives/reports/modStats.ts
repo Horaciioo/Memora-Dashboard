@@ -1,6 +1,6 @@
 import type { ModerationKind } from '@prisma/client'
 
-import type { LiveLogLine, LiveModTime } from '@/types/live/lives'
+import type { LiveLogLine, LiveModTime } from '@/types/live/moderation'
 import { HOUR_SECONDS, MINUTE_MS, SECOND_MS } from '@/utils/constants/time'
 
 /**

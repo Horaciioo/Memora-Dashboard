@@ -9,7 +9,7 @@ import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_CARD_COPY, PLAY_FRIENDS_COPY } from '@/declarations/play'
 import { PLAY_CARD } from '@/declarations/ui/variants'
-import type { PlayCardView } from '@/types/games/play'
+import type { PlayCardView } from '@/types/games/play/profile'
 import { Permissions } from '@/utils/constants/access/permissions'
 import { PlayStatuses } from '@/utils/constants/games/play'
 

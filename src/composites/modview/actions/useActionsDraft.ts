@@ -11,7 +11,7 @@ import {
 } from '@/declarations/modview/actions/actions'
 import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actions/actionCopy'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
-import type { ModActionConfig, ModActionKind } from '@/types/live/modview'
+import type { ModActionConfig, ModActionKind } from '@/types/live/actions'
 
 // Fresh action of a kind
 const newAction = (kind: ModActionKind): ModActionConfig => ({

@@ -1,4 +1,4 @@
-import type { PlayInviteCandidate } from '@/types/games/play'
+import type { PlayInviteCandidate } from '@/types/games/play/chat'
 
 export const PlayInviteGroups = {
   Online: 'online',

@@ -6,7 +6,7 @@ import { readPlayRelation } from '@/core/services/play/FriendService'
 import { listPlayHistory } from '@/core/services/play/HistoryService'
 import { readPlayPresence, readPlayProfile } from '@/core/services/play/progress/ProfileService'
 import { PLAY_ERRORS, PLAY_SETTINGS } from '@/declarations/play'
-import type { PlayCardView } from '@/types/games/play'
+import type { PlayCardView } from '@/types/games/play/profile'
 
 /**
  * Card of a player: portrait, level, figures and last games

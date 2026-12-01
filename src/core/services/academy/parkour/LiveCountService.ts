@@ -3,7 +3,7 @@ import 'server-only'
 import { countAccompaniedLives } from '@/core/lib/academy/lives'
 import { prisma } from '@/core/lib/db'
 import { syncStages } from '@/core/services/academy/parkour/ParkourService'
-import { AcademyJuniorStatuses, AcademySessionStatuses } from '@/utils/constants/access/hierarchy'
+import { AcademyJuniorStatuses, AcademySessionStatuses } from '@/utils/constants/training/academy'
 import type { LiveStatusName } from '@/utils/constants/live/lives'
 import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 /**

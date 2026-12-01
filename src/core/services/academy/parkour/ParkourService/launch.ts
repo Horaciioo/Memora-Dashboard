@@ -13,7 +13,7 @@ import {
   AcademyJuniorStatuses,
   AcademySessionStatuses,
   AcademyStages,
-} from '@/utils/constants/access/hierarchy'
+} from '@/utils/constants/training/academy'
 import { startOfDay } from '@/utils/format/time/days'
 import { loadJunior } from '@/core/services/academy/parkour/ParkourService/shared'
 

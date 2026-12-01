@@ -21,8 +21,8 @@ import type {
 } from '@/core/lib/play/golf'
 import { holdSession } from '@/core/services/play/room/PlaySessionService'
 import { PLAY_ERRORS } from '@/declarations/play'
-import type { EngineSession } from '@/types/games/play'
-import { GolfPhases } from '@/utils/constants/games/play'
+import type { EngineSession } from '@/types/games/play/engine'
+import { GolfPhases } from '@/utils/constants/games/golf'
 
 /**
  * Tracks of a stroke as stored

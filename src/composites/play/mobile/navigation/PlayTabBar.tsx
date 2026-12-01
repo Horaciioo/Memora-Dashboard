@@ -6,11 +6,16 @@ import { PlayNote } from '@/composites/play/hub/notices/PlayNote'
 import { usePlayNote } from '@/core/hooks/interaction/state/play/usePlayNote'
 import AppLink from '@/components/elements/navigation/AppLink'
 import { PlayTabGlyph } from '@/composites/play/mobile/navigation/PlayTabGlyphs'
-import { PLAY_PHONE_TABS, PLAY_TAB_LABELS, playTabIndexOf } from '@/composites/play/mobile/navigation/tabs'
+import {
+  PLAY_PHONE_TABS,
+  PLAY_TAB_LABELS,
+  playTabIndexOf,
+} from '@/composites/play/mobile/navigation/tabs'
 import { isPlayGameHubPath, PLAY_MOBILE_COPY } from '@/declarations/play'
 import { PLAY_TABS } from '@/declarations/ui/variants'
 import { ROUTES } from '@/declarations/navigation'
-import type { PlayNoticeView, PlayPresence } from '@/types/games/play'
+import type { PlayNoticeView } from '@/types/games/play/notices'
+import type { PlayPresence } from '@/types/games/play/lobby'
 import { cn } from '@/utils/classnames'
 
 export interface PlayTabBarProps {

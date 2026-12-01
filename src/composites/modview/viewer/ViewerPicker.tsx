@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { matchChatters } from '@/core/lib/modview/chat/compose'
 import { MODVIEW_PANEL_COPY } from '@/declarations/modview/copy'
 import { MODVIEW_PICKER } from '@/declarations/ui/variants'
-import type { Chatter } from '@/types/live/modview'
+import type { Chatter } from '@/types/live/chat'
 
 export interface ViewerPickerProps {
   chatters: Chatter[]

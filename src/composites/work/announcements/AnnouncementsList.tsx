@@ -23,7 +23,7 @@ import {
 } from '@/declarations/work/announcements'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import type { FieldDefinition, FieldOption } from '@/types/content/forms'
-import type { AnnouncementRow } from '@/types/organisation/work'
+import type { AnnouncementRow } from '@/types/organisation/announcements'
 import { formatDay } from '@/utils/format/time/dates'
 
 export interface AnnouncementsListProps {

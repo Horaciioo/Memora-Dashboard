@@ -17,7 +17,10 @@ import {
   openOrphanLiveEntries,
   openUnplannedLives,
 } from '@/core/services/lives/LiveService'
-import { liveconLevelOf, logPlatformGesture } from '@/core/services/lives/modview/ModerationLogService'
+import {
+  liveconLevelOf,
+  logPlatformGesture,
+} from '@/core/services/lives/modview/ModerationLogService'
 import { chatRecordOf } from '@/core/lib/platforms/twitch/chatRecord'
 import {
   markChatDeleted,

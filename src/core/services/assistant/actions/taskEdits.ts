@@ -13,7 +13,7 @@ import type { GestureId } from '@/declarations/assistant/gestures'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import type { AssistantChoice, AssistantProposal } from '@/types/assistant'
 import type { FieldOption } from '@/types/content/forms'
-import type { TaskSummary } from '@/types/organisation/work'
+import type { TaskSummary } from '@/types/organisation/tasks'
 import { formatDay } from '@/utils/format/time/dates'
 import { instantToWall } from '@/utils/format/time/zone'
 

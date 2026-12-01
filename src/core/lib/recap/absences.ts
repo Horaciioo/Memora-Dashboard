@@ -4,7 +4,7 @@ import { varied } from '@/core/lib/assistant/language/variants'
 import { POINT_VARIANTS } from '@/declarations/assistant/variants/points'
 import type { MemberAbsence } from '@/types/people/members'
 import type { RecapThread } from '@/types/organisation/recap'
-import { AbsenceStatuses } from '@/utils/constants/organisation/workflow'
+import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
 import { absenceRange } from '@/utils/format/domains/absences'
 
 /**

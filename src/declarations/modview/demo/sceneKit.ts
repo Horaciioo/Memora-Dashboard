@@ -1,5 +1,7 @@
 import type { ModViewScene, SceneEvent, SceneStep } from '@/core/lib/modview/view/scene'
-import type { ChatMessage, Chatter, ModAct, ModViewState } from '@/types/live/modview'
+import type { ChatMessage, Chatter } from '@/types/live/chat'
+import type { ModAct } from '@/types/live/actions'
+import type { ModViewState } from '@/types/live/modview'
 import { LivePlatforms } from '@/utils/constants/live/lives'
 
 // Fixed clock so a scene reads the same every time

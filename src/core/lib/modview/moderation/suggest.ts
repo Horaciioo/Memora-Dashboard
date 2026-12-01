@@ -2,7 +2,8 @@ import { commandMeasure, nextRung, writeRungCommand } from '@/core/lib/modview/c
 import type { PanelMemory } from '@/core/lib/modview/chat/commands'
 import { repeatOffense } from '@/core/lib/modview/moderation/duplicates'
 import { offenseByKeywords, offenseByText } from '@/core/lib/modview/moderation/detection'
-import type { Chatter, ModAct } from '@/types/live/modview'
+import type { Chatter } from '@/types/live/chat'
+import type { ModAct } from '@/types/live/actions'
 import type {
   SanctionMeasureView,
   SanctionOffenseCard,

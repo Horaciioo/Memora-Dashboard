@@ -9,7 +9,7 @@ import { usePlayGroup } from '@/core/hooks/data/play/social/usePlayGroup'
 import { fillPlayMessage, PLAY_GROUP_COPY, PLAY_GROUP_STACK_MAX } from '@/declarations/play'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_BOX, PLAY_CREW } from '@/declarations/ui/variants'
-import type { PlayGroupView } from '@/types/games/play'
+import type { PlayGroupView } from '@/types/games/play/group'
 import { cn } from '@/utils/classnames'
 
 export interface PlayGroupTeamProps {

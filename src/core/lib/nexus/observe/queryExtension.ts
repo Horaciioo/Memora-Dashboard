@@ -46,14 +46,15 @@ export const nexusQueryExtension = Prisma.defineExtension({
           return await query(args)
         } catch (error) {
           OBSERVABILITY.prisma.add(`${model}.${operation}`, performance.now() - startedAt, true)
-          void import('@/core/services/system/monitoring/ErrorEventService').then(({ recordError }) =>
-            recordError({
-              severity: 'ERROR',
-              source: 'PRISMA',
-              error,
-              route: `${model}.${operation}`,
-              context: { model, operation },
-            })
+          void import('@/core/services/system/monitoring/ErrorEventService').then(
+            ({ recordError }) =>
+              recordError({
+                severity: 'ERROR',
+                source: 'PRISMA',
+                error,
+                route: `${model}.${operation}`,
+                context: { model, operation },
+              })
           )
           throw error
         } finally {

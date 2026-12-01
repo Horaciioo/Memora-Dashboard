@@ -1,4 +1,4 @@
-import type { ChatTier, Chatter, MemoraRank } from '@/types/live/modview'
+import type { ChatTier, Chatter, MemoraRank } from '@/types/live/chat'
 import { MemberRoles } from '@/utils/constants/access/hierarchy'
 import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 

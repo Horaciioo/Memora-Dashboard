@@ -17,8 +17,8 @@ import { effectsOf, hazardsOf, orbsOf } from '@/core/services/play/golf/lookups'
 import type { GolfTrack } from '@/core/services/play/golf/lookups'
 import { GOLF_POWERS } from '@/declarations/play/golf/powers'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import type { EngineSession } from '@/types/games/play'
-import { GolfPowers } from '@/utils/constants/games/play'
+import type { EngineSession } from '@/types/games/play/engine'
+import { GolfPowers } from '@/utils/constants/games/golf'
 import type { GolfPowerName } from '@/utils/constants/games/play'
 
 /**

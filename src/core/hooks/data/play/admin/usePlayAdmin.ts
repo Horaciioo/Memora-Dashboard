@@ -7,7 +7,7 @@ import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { PLAY_ADMIN_TARGETS, PLAY_MEMBER_COPY } from '@/declarations/play/admin'
-import type { PlayAdminState } from '@/types/games/play'
+import type { PlayAdminState } from '@/types/games/play/admin'
 import type { FieldIssue, FormValues } from '@/types/content/forms'
 
 /**

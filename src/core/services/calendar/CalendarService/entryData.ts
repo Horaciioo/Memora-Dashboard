@@ -1,7 +1,7 @@
 import { readDate, readFlag, readList, readText } from '@/core/lib/forms/values'
 import { parseAudience, audienceYoutuberId } from '@/core/services/calendar/audience'
 import type { FormValues } from '@/types/content/forms'
-import { CalendarKinds, EventVisibilities } from '@/utils/constants/organisation/workflow'
+import { CalendarKinds, EventVisibilities } from '@/utils/constants/organisation/calendar'
 import type { CalendarKindName } from '@/utils/constants/organisation/workflow'
 
 /**

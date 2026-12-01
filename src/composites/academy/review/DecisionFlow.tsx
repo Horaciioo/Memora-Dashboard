@@ -15,7 +15,7 @@ import { PARKOUR_COPY } from '@/declarations/academy/parkour'
 import { ACADEMY_STAGE_REGISTRY, REVIEW_ADVICE_REGISTRY } from '@/declarations/academy/registries'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 import type { JuniorView } from '@/types/training/academy'
-import { ReviewStatuses } from '@/utils/constants/access/hierarchy'
+import { ReviewStatuses } from '@/utils/constants/training/academy'
 import { formatDay } from '@/utils/format/time/dates'
 
 export interface DecisionFlowProps {

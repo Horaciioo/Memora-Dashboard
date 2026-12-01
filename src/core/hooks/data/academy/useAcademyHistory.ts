@@ -7,7 +7,7 @@ import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useDebouncedValue } from '@/core/hooks/interaction/state/useDebouncedValue'
 import { SEARCH_SETTINGS } from '@/declarations/configurations/settings'
-import type { AcademyHistoryPage, AcademyHistorySession } from '@/types/training/academy'
+import type { AcademyHistoryPage, AcademyHistorySession } from '@/types/training/history'
 
 /**
  * Filters of the Academy history

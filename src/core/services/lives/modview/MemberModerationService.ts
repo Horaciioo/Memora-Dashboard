@@ -3,7 +3,7 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { readMemberSpans } from '@/core/services/lives/team/ModStintService'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
-import type { MemberLiveSummary, MemberModerationView } from '@/types/live/lives'
+import type { MemberLiveSummary, MemberModerationView } from '@/types/live/moderation'
 import { DAY_MS } from '@/utils/constants/time'
 
 /**

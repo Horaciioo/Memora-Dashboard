@@ -12,7 +12,11 @@ import { projectVisibility } from '@/core/services/work/visibility'
 import type { WorkViewer } from '@/core/services/work/visibility'
 import { MEMBER_COPY } from '@/declarations/members/copy'
 import type { FieldOption } from '@/types/content/forms'
-import { GLOBAL_ROLES, GONE_MEMBER_STATUSES, LEADERSHIP_ROLES } from '@/utils/constants/access/hierarchy'
+import {
+  GLOBAL_ROLES,
+  GONE_MEMBER_STATUSES,
+  LEADERSHIP_ROLES,
+} from '@/utils/constants/access/hierarchy'
 import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 import { WorkflowPhases } from '@/utils/constants/organisation/workflow'
 import type { WorkflowScopeName } from '@/utils/constants/organisation/workflow'

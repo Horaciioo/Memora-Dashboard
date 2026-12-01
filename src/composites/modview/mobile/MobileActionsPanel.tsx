@@ -12,7 +12,10 @@ import { useActionsDraft } from '@/composites/modview/actions/useActionsDraft'
 import { actionLabel } from '@/core/lib/modview/actions'
 import { formatDuration } from '@/core/lib/modview/chat/commands'
 import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actions/actionCopy'
-import { MODVIEW_ACTION_KINDS, MODVIEW_ACTION_KIND_NAMES } from '@/declarations/modview/actions/actions'
+import {
+  MODVIEW_ACTION_KINDS,
+  MODVIEW_ACTION_KIND_NAMES,
+} from '@/declarations/modview/actions/actions'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_ACTION_EDITOR, MODVIEW_MOBILE, OFFENSE_SHEET } from '@/declarations/ui/variants'

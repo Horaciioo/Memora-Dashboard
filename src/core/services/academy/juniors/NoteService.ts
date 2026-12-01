@@ -6,7 +6,7 @@ import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { readText } from '@/core/lib/forms/values'
 import type { JuniorNoteView } from '@/types/training/academy'
 import type { FormValues } from '@/types/content/forms'
-import { AcademyStages, NoteKinds } from '@/utils/constants/access/hierarchy'
+import { AcademyStages, NoteKinds } from '@/utils/constants/training/academy'
 import type { AcademyStageName, NoteKindName } from '@/utils/constants/access/hierarchy'
 import { juniorInScope, noteInScope } from '@/core/services/academy/lookups'
 

@@ -9,7 +9,7 @@ import { notify } from '@/core/services/system/NotificationService'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import { NOTIFICATION_KINDS } from '@/utils/constants/notifications'
 import { OPEN_LIVE_STATUSES } from '@/utils/constants/live/lives'
-import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 
 const MINUTE_MS = 60_000
 

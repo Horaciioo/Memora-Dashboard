@@ -1,4 +1,4 @@
-import { NavalModes, NavalWeapons } from '@/utils/constants/games/play'
+import { NavalModes, NavalWeapons } from '@/utils/constants/games/naval'
 import type { NavalModeName, NavalWeaponName } from '@/utils/constants/games/play'
 
 /**

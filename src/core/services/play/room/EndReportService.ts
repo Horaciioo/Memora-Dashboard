@@ -8,7 +8,7 @@ import { readPlayProfile } from '@/core/services/play/progress/ProfileService'
 import { PLAY_END_LIMITS } from '@/declarations/play/endgame/end'
 import { PLAY_RARITY_LEVELS, PLAY_TROPHIES } from '@/declarations/play/progress/trophies'
 import { PLAY_HISTORY_FACTS } from '@/declarations/play/hubs/history'
-import type { PlayEndAward, PlayEndReport, PlayEndTrophy } from '@/types/games/play'
+import type { PlayEndAward, PlayEndReport, PlayEndTrophy } from '@/types/games/play/endgame'
 import { PlayStatuses } from '@/utils/constants/games/play'
 
 /**

@@ -1,7 +1,8 @@
 import { plain, wordPattern } from '@/core/lib/modview/moderation/detection'
 import { MODVIEW_PERSONAL } from '@/declarations/modview/settings/personal'
 import { EXEMPT_BADGES } from '@/declarations/modview/settings/suggestions'
-import type { ChatMessage, ModBadword } from '@/types/live/modview'
+import type { ChatMessage } from '@/types/live/chat'
+import type { ModBadword } from '@/types/live/preferences'
 import { normaliseHex } from '@/utils/format/visual/colour'
 
 // Word kept whole and short, empty when unusable

@@ -31,7 +31,11 @@ import { MEMBER_FILE } from '@/declarations/ui/blocks'
 import { useMenu } from '@/managers/front-end'
 import { cn } from '@/utils/classnames'
 import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
-import type { RecruitmentDetail, RecruitmentFields, RecruitmentRights } from '@/types/organisation/recruitment'
+import type {
+  RecruitmentDetail,
+  RecruitmentFields,
+  RecruitmentRights,
+} from '@/types/organisation/recruitment'
 
 /**
  * Body of the open candidate: rail, then the tabs

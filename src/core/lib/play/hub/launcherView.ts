@@ -1,7 +1,8 @@
 import { PLAY_GAMES } from '@/declarations/play/games'
 import type { PlayLauncherFilter } from '@/declarations/play/hubs/launcher'
 import type { PlayHubGame } from '@/core/lib/play/hub/hubGames'
-import type { PlayLobbyCard, PlayPerson } from '@/types/games/play'
+import type { PlayLobbyCard } from '@/types/games/play/lobby'
+import type { PlayPerson } from '@/types/games/play/friends'
 import { PlayStatuses } from '@/utils/constants/games/play'
 import type { PlayGameName } from '@/utils/constants/games/play'
 

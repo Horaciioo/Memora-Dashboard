@@ -10,7 +10,7 @@ import { useSyncedState } from '@/core/hooks/interaction/state/saved/useSyncedSt
 import { feedbackTitle } from '@/declarations/ui/copy'
 import { MEETING_TOPIC_ENTITY } from '@/declarations/work/copy'
 import type { FieldIssue, FormValues } from '@/types/content/forms'
-import type { MeetingTopicEntry } from '@/types/organisation/work'
+import type { MeetingTopicEntry } from '@/types/organisation/meetings'
 
 /**
  * Topic state and mutations of one meeting

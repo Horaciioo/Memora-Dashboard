@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
 import { moveById } from '@/core/lib/modview/view/order'
 import { REASON_LIMITS } from '@/declarations/modview/actions/reasons'
-import type { ModReasonKind, ModSavedReason } from '@/types/live/modview'
+import type { ModReasonKind, ModSavedReason } from '@/types/live/actions'
 
 const newReason = (kind: ModReasonKind): ModSavedReason => ({
   id: `r-${crypto.randomUUID().slice(0, 8)}`,

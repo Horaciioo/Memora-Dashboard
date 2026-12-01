@@ -3,7 +3,7 @@ import { PlayCareerHero } from '@/composites/play/member/stats/career/PlayCareer
 import { PlayCareerRecord } from '@/composites/play/member/stats/career/PlayCareerRecord'
 import { PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_HEAD, PLAY_HUB } from '@/declarations/ui/variants'
-import type { PlayTileTotals } from '@/types/games/play'
+import type { PlayTileTotals } from '@/types/games/play/profile'
 
 export interface PlayHubStatsProps {
   totals: PlayTileTotals

@@ -1,6 +1,6 @@
 import { fillPlayMessage, PLAY_GAMES } from '@/declarations/play'
 import { PLAY_MEMBER_COPY } from '@/declarations/play/admin'
-import type { PlayPresence } from '@/types/games/play'
+import type { PlayPresence } from '@/types/games/play/lobby'
 import { PlayStatuses } from '@/utils/constants/games/play'
 
 /**

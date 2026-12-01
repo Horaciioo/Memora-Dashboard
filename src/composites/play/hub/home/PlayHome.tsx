@@ -2,7 +2,8 @@
 
 import { PlayLauncher } from '@/composites/play/hub/launcher/PlayLauncher'
 import type { PlayHubGame } from '@/core/lib/play/hub/hubGames'
-import type { PlayConfigView, PlayLobbyCard } from '@/types/games/play'
+import type { PlayConfigView } from '@/types/games/play/admin'
+import type { PlayLobbyCard } from '@/types/games/play/lobby'
 
 export interface PlayHomeProps {
   games: PlayHubGame[]

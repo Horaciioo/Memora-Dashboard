@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from 'react'
 
 import { PLAY_XP_TIMING } from '@/declarations/play/progress/xp'
-import type { PlayLevelView, PlayRewardLadder } from '@/types/games/play'
+import type { PlayLevelView } from '@/types/games/play/profile'
+import type { PlayRewardLadder } from '@/types/games/play/endgame'
 
 // Delay between two segments, so the empty bar paints first
 const RESET_MS = 60

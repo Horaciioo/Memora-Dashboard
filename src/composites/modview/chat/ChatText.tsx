@@ -3,7 +3,7 @@ import { useSharedWords } from '@/core/hooks/data/lives/chat/useSharedWords'
 import { SHARED_TONE } from '@/declarations/modview/settings/personal'
 import { LinkedText } from '@/composites/modview/chat/LinkedText'
 import { MODVIEW_CHAT } from '@/declarations/ui/variants'
-import type { ChatFragment } from '@/types/live/modview'
+import type { ChatFragment } from '@/types/live/chat'
 import { twitchEmoteUrl } from '@/utils/format/chat/emotes'
 
 export interface ChatTextProps {

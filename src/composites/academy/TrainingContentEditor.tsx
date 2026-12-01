@@ -28,8 +28,8 @@ import type {
   QuizQuestionView,
   TrainingBlockView,
   TrainingChapterView,
-} from '@/types/training/academy'
-import { TrainingBlockKinds } from '@/utils/constants/access/hierarchy'
+} from '@/types/training/courses'
+import { TrainingBlockKinds } from '@/utils/constants/training/courses'
 import { cn } from '@/utils/classnames'
 
 // Single drop container

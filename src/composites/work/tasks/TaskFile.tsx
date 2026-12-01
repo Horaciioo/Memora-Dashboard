@@ -28,7 +28,7 @@ import { cn } from '@/utils/classnames'
 import { TASK_COPY, TASK_FIELD_COPY } from '@/declarations/work/copy'
 import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
 import type { FieldDefinition } from '@/types/content/forms'
-import type { TaskSummary } from '@/types/organisation/work'
+import type { TaskSummary } from '@/types/organisation/tasks'
 import { WorkflowScopes } from '@/utils/constants/organisation/workflow'
 import { formatDay } from '@/utils/format/time/dates'
 

@@ -5,7 +5,7 @@ import type { PimPeriodName } from '@/declarations/academy/timeline'
 import { PERIOD_TIMELINE_COPY } from '@/declarations/ui/copy'
 import type { PeriodTimelineGroup } from '@/components/structures/data/timelines/PeriodTimeline'
 import type { TimelineItem } from '@/components/structures/data/timelines/Timeline'
-import type { PeriodView } from '@/types/training/academy'
+import type { PeriodView } from '@/types/training/parkour'
 import { formatDay, formatDayRange } from '@/utils/format/time/dates'
 
 /**

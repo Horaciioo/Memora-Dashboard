@@ -1,4 +1,4 @@
-import { GolfModes } from '@/utils/constants/games/play'
+import { GolfModes } from '@/utils/constants/games/golf'
 import type { GolfModeName } from '@/utils/constants/games/play'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 

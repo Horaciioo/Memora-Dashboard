@@ -9,7 +9,7 @@ import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { exercisesOf } from '@/declarations/academy/curriculum'
 import type { Course, ExerciseBlock } from '@/declarations/academy/curriculum/types'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
-import type { CourseProgress } from '@/types/training/academy'
+import type { CourseProgress } from '@/types/training/courses'
 
 /**
  * Course being followed

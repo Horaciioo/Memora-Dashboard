@@ -4,7 +4,7 @@ import { sanitizeBadwords, sanitizeWords } from '@/core/lib/modview/moderation/p
 import { sanitizeLastReasons, sanitizeReasons } from '@/core/lib/modview/moderation/reasons'
 import { MODVIEW_PREFERENCES } from '@/declarations/modview/settings/preferences'
 import type { PreferenceDefinition } from '@/declarations/modview/settings/preferences'
-import type { ModPreferences } from '@/types/live/modview'
+import type { ModPreferences } from '@/types/live/preferences'
 
 /**
  * Defaults of every preference

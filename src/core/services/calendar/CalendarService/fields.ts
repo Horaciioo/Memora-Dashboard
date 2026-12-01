@@ -38,13 +38,10 @@ import {
 import { EVENT_VISIBILITY_REGISTRY } from '@/declarations/reference/registries'
 import { FORM_GROUPS } from '@/declarations/ui/copy'
 import type { FieldCondition, FieldDefinition, FieldOption } from '@/types/content/forms'
-import {
-  AcademySessionStatuses,
-  GONE_MEMBER_STATUSES,
-  MemberRoles,
-} from '@/utils/constants/access/hierarchy'
+import { AcademySessionStatuses } from '@/utils/constants/training/academy'
+import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
 import { RecruitmentStatuses } from '@/utils/constants/organisation/recruitment'
-import { CalendarKinds, EventVisibilities } from '@/utils/constants/organisation/workflow'
+import { CalendarKinds, EventVisibilities } from '@/utils/constants/organisation/calendar'
 import { andAlso } from '@/core/services/calendar/CalendarService/reads'
 
 /**

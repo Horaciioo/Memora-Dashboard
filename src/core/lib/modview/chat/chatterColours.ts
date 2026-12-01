@@ -1,4 +1,5 @@
-import type { ChatMessage, Chatter, ModViewState } from '@/types/live/modview'
+import type { ChatMessage, Chatter } from '@/types/live/chat'
+import type { ModViewState } from '@/types/live/modview'
 import { chatColour } from '@/utils/format/visual/chatColour'
 
 /**

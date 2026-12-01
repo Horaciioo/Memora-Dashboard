@@ -8,7 +8,12 @@ import { STORAGE_BUCKETS } from '@/declarations/system/infrastructure/storage'
 import type Sharding from '@/managers/infrastructure/Core/Sharding'
 import type LoggerManager from '@/managers/infrastructure/Core/LoggerManager'
 import type { StorageConfig, StorageDriver } from '@/types/system/infrastructure'
-import type { StorageInfo, StorageLocation, StorageObject, StorageWrite } from '@/types/system/storage'
+import type {
+  StorageInfo,
+  StorageLocation,
+  StorageObject,
+  StorageWrite,
+} from '@/types/system/storage'
 
 /**
  * Cache entry

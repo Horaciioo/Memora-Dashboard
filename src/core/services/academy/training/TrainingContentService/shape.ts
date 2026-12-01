@@ -4,7 +4,7 @@ import type {
   QuizQuestionView,
   TrainingBlockView,
   TrainingChapterView,
-} from '@/types/training/academy'
+} from '@/types/training/courses'
 import type { TrainingBlockKindName } from '@/utils/constants/access/hierarchy'
 
 /**

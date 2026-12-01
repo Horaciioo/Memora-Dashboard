@@ -10,7 +10,8 @@ import { splitPlayGames } from '@/core/lib/play/hub/hubGames'
 import type { PlayHubGame } from '@/core/lib/play/hub/hubGames'
 import { groupGameLive } from '@/core/lib/play/hub/launcherView'
 import { PLAY_LAUNCH } from '@/declarations/ui/variants'
-import type { PlayConfigView, PlayLobbyCard } from '@/types/games/play'
+import type { PlayConfigView } from '@/types/games/play/admin'
+import type { PlayLobbyCard } from '@/types/games/play/lobby'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlayLauncherProps {

@@ -1,6 +1,10 @@
 import { warmRegions } from '@/core/lib/play/concordat/map'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import { CONCORDAT_WEAPONS, ConcordatModes, ConcordatPowers } from '@/utils/constants/games/concordat'
+import {
+  CONCORDAT_WEAPONS,
+  ConcordatModes,
+  ConcordatPowers,
+} from '@/utils/constants/games/concordat'
 import { rebuildDerived } from '@/core/lib/play/concordat/sim/tiles'
 import { emptyArms, emptyEffects, emptyTech } from '@/core/lib/play/concordat/sim/state/fresh'
 import type {

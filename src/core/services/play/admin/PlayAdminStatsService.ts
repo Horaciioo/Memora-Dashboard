@@ -2,7 +2,7 @@ import 'server-only'
 
 import { prisma } from '@/core/lib/db'
 import { PLAY_GAMES } from '@/declarations/play'
-import type { PlayAdminDay, PlayAdminLeader, PlayAdminStats } from '@/types/games/play'
+import type { PlayAdminDay, PlayAdminLeader, PlayAdminStats } from '@/types/games/play/admin'
 import { PlayStatuses } from '@/utils/constants/games/play'
 import { DAY_MS } from '@/utils/constants/time'
 

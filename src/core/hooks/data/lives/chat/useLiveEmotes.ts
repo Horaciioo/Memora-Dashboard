@@ -6,7 +6,7 @@ import { apiGet } from '@/core/lib/api/client'
 import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
-import type { LiveEmotes } from '@/types/live/modview'
+import type { LiveEmotes } from '@/types/live/chat'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**

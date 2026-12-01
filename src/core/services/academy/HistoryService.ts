@@ -6,8 +6,11 @@ import { prisma } from '@/core/lib/db'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { sessionNumbers } from '@/core/services/academy/sessionView'
 import { RECRUITMENT_SETTINGS } from '@/declarations/configurations/recruitment'
-import type { AcademyHistoryPage } from '@/types/training/academy'
-import type { AcademyJuniorStatusName, AcademySessionStatusName } from '@/utils/constants/access/hierarchy'
+import type { AcademyHistoryPage } from '@/types/training/history'
+import type {
+  AcademyJuniorStatusName,
+  AcademySessionStatusName,
+} from '@/utils/constants/access/hierarchy'
 import { sessionTitle } from '@/utils/format/domains/academy'
 
 /**

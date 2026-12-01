@@ -7,7 +7,7 @@ import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { audienceClauses } from '@/core/services/calendar/audience'
 import { EVENT_VISIBILITY_REGISTRY } from '@/declarations/reference/registries'
 import type { PermissionHelpers, SessionUser } from '@/types/people/auth'
-import { EventVisibilities } from '@/utils/constants/organisation/workflow'
+import { EventVisibilities } from '@/utils/constants/organisation/calendar'
 import type { EventVisibilityName } from '@/utils/constants/organisation/workflow'
 import type { Prisma } from '@prisma/client'
 

@@ -2,7 +2,7 @@ import { createRegistry } from '@/core/lib/registry'
 import { fillPlayMessage } from '@/declarations/play/copy'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
-import { GolfPowers } from '@/utils/constants/games/play'
+import { GolfPowers } from '@/utils/constants/games/golf'
 import type { GolfPowerName } from '@/utils/constants/games/play'
 import { formatNumber } from '@/utils/format/numbers'
 

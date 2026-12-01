@@ -11,7 +11,7 @@ import {
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_TEAM_CHAT as STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { LiveTeamMessage } from '@/types/live/lives'
+import type { LiveTeamMessage } from '@/types/live/team'
 
 const AddIcon = ICONS.emoji
 

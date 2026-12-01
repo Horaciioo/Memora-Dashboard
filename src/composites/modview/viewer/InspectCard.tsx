@@ -16,7 +16,7 @@ import { MODVIEW_HISTORY_COPY, MODVIEW_INSPECT_COPY } from '@/declarations/modvi
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_DOSSIER, MODVIEW_INSPECT, MODVIEW_VERDICT } from '@/declarations/ui/variants'
-import type { ModeratorInspect } from '@/types/live/lives'
+import type { ModeratorInspect } from '@/types/live/viewers'
 import { cn } from '@/utils/classnames'
 import { formatClock, formatDuration } from '@/utils/format/domains/modview'
 

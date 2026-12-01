@@ -1,5 +1,9 @@
 import { resolvePhase } from '@/core/lib/academy/journey/parkour'
-import type { ParkourJunior, ParkourPhase, ParkourSession } from '@/core/lib/academy/journey/parkour'
+import type {
+  ParkourJunior,
+  ParkourPhase,
+  ParkourSession,
+} from '@/core/lib/academy/journey/parkour'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
 import type {
   AcademyJuniorStatusName,
@@ -7,7 +11,7 @@ import type {
   AcademyStageName,
   ReviewStatusName,
 } from '@/utils/constants/access/hierarchy'
-import { AcademyJuniorStatuses } from '@/utils/constants/access/hierarchy'
+import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
 
 // Lives thresholds
 export const thresholds = () => ({

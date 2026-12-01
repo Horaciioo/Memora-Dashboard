@@ -49,13 +49,9 @@ import { MODVIEW_LOCK_COPY, MODVIEW_POLL_COPY } from '@/declarations/modview/cop
 import { PLATFORM_ERROR_COPY, PLATFORM_NOTICE_COPY } from '@/declarations/platforms/copy'
 import { formatDay } from '@/utils/format/time/dates'
 import type { LiveView, ModViewCreator } from '@/types/live/lives'
-import type {
-  ActContext,
-  BanDetail,
-  LiveEmotes,
-  ModViewIntent,
-  ModViewState,
-} from '@/types/live/modview'
+import type { ActContext, ModViewIntent, ModViewState } from '@/types/live/modview'
+import type { BanDetail } from '@/types/live/actions'
+import type { LiveEmotes } from '@/types/live/chat'
 import { LivePlatforms, LiveStatuses } from '@/utils/constants/live/lives'
 import type { PermissionName } from '@/utils/constants/access/permissions'
 import { SECOND_MS } from '@/utils/constants/time'

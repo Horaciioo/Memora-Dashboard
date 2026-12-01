@@ -9,7 +9,7 @@ import {
 } from '@/core/services/academy/parkour/ParkourService'
 import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { notify } from '@/core/services/system/NotificationService'
-import { ReviewAdvices, ReviewStatuses } from '@/utils/constants/access/hierarchy'
+import { ReviewAdvices, ReviewStatuses } from '@/utils/constants/training/academy'
 import type { AcademyStageName, ReviewAdviceName } from '@/utils/constants/access/hierarchy'
 import { Permissions } from '@/utils/constants/access/permissions'
 

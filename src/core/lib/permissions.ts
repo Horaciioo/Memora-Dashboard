@@ -1,4 +1,4 @@
-import { PermissionEffects } from '@/utils/constants/organisation/workflow'
+import { PermissionEffects } from '@/utils/constants/access/effects'
 import type { PermissionEffectName } from '@/utils/constants/organisation/workflow'
 import { isPermissionName, prunePermissions } from '@/utils/constants/access/permissions'
 import type { PermissionName } from '@/utils/constants/access/permissions'

@@ -2,7 +2,7 @@ import { toCsv } from '@/core/lib/export/csv'
 import type { LiveInsights } from '@/core/lib/lives/insights'
 import { BILAN_CSV_HEADERS } from '@/declarations/lives/bilan'
 import { MODERATION_KINDS } from '@/declarations/lives/moderation'
-import type { LiveLogLine } from '@/types/live/lives'
+import type { LiveLogLine } from '@/types/live/moderation'
 
 /**
  * Key figures as CSV

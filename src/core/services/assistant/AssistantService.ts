@@ -34,7 +34,11 @@ import {
 } from '@/core/services/assistant/actions/taskEdits'
 import { resolveWhy } from '@/core/services/assistant/access'
 import { resolveWhatsNew } from '@/core/services/assistant/topics/news'
-import { resolveCapabilities, resolveGuide, resolveWhere } from '@/core/services/assistant/topics/help'
+import {
+  resolveCapabilities,
+  resolveGuide,
+  resolveWhere,
+} from '@/core/services/assistant/topics/help'
 import { resolveLive } from '@/core/services/assistant/topics/lives'
 import { resolveLogs } from '@/core/services/assistant/topics/logs'
 import { resolveNavigation } from '@/core/services/assistant/actions/navigation'

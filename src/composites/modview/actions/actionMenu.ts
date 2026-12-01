@@ -3,7 +3,7 @@ import type { ActionTarget } from '@/core/lib/modview/actions'
 import { MODVIEW_ACTION_ICONS } from '@/declarations/modview/actions/actions'
 import type { MenuItem } from '@/managers/front-end'
 import type { GateCheck } from '@/composites/modview/types'
-import type { ModActionConfig } from '@/types/live/modview'
+import type { ModActionConfig } from '@/types/live/actions'
 
 /**
  * Menu entries of some actions, the same list as the buttons

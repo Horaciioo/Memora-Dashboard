@@ -4,7 +4,7 @@ import { CHAT_BUTTON_COPY } from '@/declarations/modview/settings/chatButtons'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_CHAT_BUTTONS } from '@/declarations/ui/variants'
-import type { ModChatButton } from '@/types/live/modview'
+import type { ModChatButton } from '@/types/live/preferences'
 
 /**
  * Name read aloud for a button

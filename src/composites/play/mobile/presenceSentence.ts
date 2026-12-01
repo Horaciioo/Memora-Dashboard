@@ -1,6 +1,6 @@
 import { PlayPlaceStates } from '@/core/lib/play/room/presenceState'
 import { fillPlayMessage, PLAY_GAMES, PLAY_MOBILE_COPY } from '@/declarations/play'
-import type { PlayPlaceState } from '@/types/games/play'
+import type { PlayPlaceState } from '@/types/games/play/lobby'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**

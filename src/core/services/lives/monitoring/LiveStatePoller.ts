@@ -11,7 +11,7 @@ import {
 } from '@/core/lib/platforms/twitch/helix'
 import { syncStreamState } from '@/core/services/lives/LiveService'
 import { readTwitchSeat } from '@/core/services/platforms/PlatformAccountService'
-import type { PinnedMessage } from '@/types/live/modview'
+import type { PinnedMessage } from '@/types/live/chat'
 
 // Stream as Twitch answers it
 export type LiveStream = NonNullable<Awaited<ReturnType<typeof readStream>>>

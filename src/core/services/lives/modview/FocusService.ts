@@ -9,12 +9,13 @@ import { scopedWhere } from '@/core/services/auth/ScopeService'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { FOCUS_OFFLINE_ALLOWED } from '@/declarations/lives/registries'
 import type { LiveFocusView } from '@/types/live/lives'
-import { AcademyJuniorStatuses, LEADERSHIP_ROLES } from '@/utils/constants/access/hierarchy'
+import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
+import { LEADERSHIP_ROLES } from '@/utils/constants/access/hierarchy'
 import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 import type { LivePlatformName, LiveStatusName } from '@/utils/constants/live/lives'
 import { Permissions } from '@/utils/constants/access/permissions'
 import type { PermissionName } from '@/utils/constants/access/permissions'
-import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 
 // Seats that follow anyone and see every Focus
 const OVERSEERS: MemberRoleName[] = LEADERSHIP_ROLES

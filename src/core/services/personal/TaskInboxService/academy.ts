@@ -6,7 +6,7 @@ import { ROUTES } from '@/declarations/navigation'
 import { PERSONAL_TASK_COPY } from '@/declarations/personal/copy'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 import type { HomeTask } from '@/types/people/personal'
-import { AcademyStages } from '@/utils/constants/access/hierarchy'
+import { AcademyStages } from '@/utils/constants/training/academy'
 import { fileTab } from '@/core/services/personal/TaskInboxService/shared'
 
 /**

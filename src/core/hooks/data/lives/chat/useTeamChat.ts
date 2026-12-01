@@ -10,7 +10,7 @@ import { TEAM_CHAT_EVENTS, TEAM_CHAT_SCOPES } from '@/declarations/lives/teamCha
 import type { TeamChatScope, TeamMentionKind } from '@/declarations/lives/teamChat'
 import { LIVE_TOPICS } from '@/declarations/lives/topics'
 import { REALTIME_EVENTS, REALTIME_OPS } from '@/declarations/system/infrastructure/realtime'
-import type { LiveTeamMessage, LiveTeamPage, LiveTeamReaction } from '@/types/live/lives'
+import type { LiveTeamMessage, LiveTeamPage, LiveTeamReaction } from '@/types/live/team'
 import { SECOND_MS } from '@/utils/constants/time'
 
 // A writer fades this long after the last signal

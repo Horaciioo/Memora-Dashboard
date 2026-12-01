@@ -9,7 +9,11 @@ import { FORM_COPY } from '@/declarations/ui/copy/forms'
 import type { FormValues } from '@/types/content/forms'
 import type { MemberAbsence } from '@/types/people/members'
 import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/organisation/workflow'
-import { AbsenceKinds, AbsenceStatuses, AbsenceThemes } from '@/utils/constants/organisation/workflow'
+import {
+  AbsenceKinds,
+  AbsenceStatuses,
+  AbsenceThemes,
+} from '@/utils/constants/organisation/absences'
 import { countDays } from '@/utils/format/time/dates'
 import {
   ABSENCE_INCLUDE,

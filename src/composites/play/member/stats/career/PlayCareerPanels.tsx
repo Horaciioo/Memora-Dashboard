@@ -3,7 +3,7 @@ import { PlayCareerRecord } from '@/composites/play/member/stats/career/PlayCare
 import { PlayPageTitle } from '@/composites/play/hub/PlayPageTitle'
 import { PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_PAGE } from '@/declarations/ui/variants'
-import type { PlayTileTotals } from '@/types/games/play'
+import type { PlayTileTotals } from '@/types/games/play/profile'
 
 /**
  * Figures and record of a player, two panels for a grid

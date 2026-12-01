@@ -1,6 +1,6 @@
-import { AcademyStages, ReviewStatuses } from '@/utils/constants/access/hierarchy'
+import { AcademyStages, ReviewStatuses } from '@/utils/constants/training/academy'
 import type { AcademyStageName, ReviewStatusName } from '@/utils/constants/access/hierarchy'
-import { EventPurposes } from '@/utils/constants/organisation/workflow'
+import { EventPurposes } from '@/utils/constants/organisation/calendar'
 import type { EventPurposeName } from '@/utils/constants/organisation/workflow'
 import { DAY_MS } from '@/utils/constants/time'
 

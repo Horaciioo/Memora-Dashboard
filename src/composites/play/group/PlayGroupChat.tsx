@@ -10,9 +10,12 @@ import { usePlayGroup } from '@/core/hooks/data/play/social/usePlayGroup'
 import { ROUTES } from '@/declarations/navigation'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { fillPlayMessage, PLAY_GAMES, PLAY_GROUP_COPY, PLAY_SETTINGS } from '@/declarations/play'
-import { PLAY_GROUP_QUEST_BOOST, PLAY_GROUP_QUEST_COPY } from '@/declarations/play/progress/groupQuests'
+import {
+  PLAY_GROUP_QUEST_BOOST,
+  PLAY_GROUP_QUEST_COPY,
+} from '@/declarations/play/progress/groupQuests'
 import { BUTTON_STYLES, PLAY_CREW, PLAY_GROUP, PLAY_GROUP_CHEER } from '@/declarations/ui/variants'
-import type { PlayGroupView } from '@/types/games/play'
+import type { PlayGroupView } from '@/types/games/play/group'
 import { cn } from '@/utils/classnames'
 import { MINUTE_MS } from '@/utils/constants/time'
 import { formatClock } from '@/utils/format/domains/modview'

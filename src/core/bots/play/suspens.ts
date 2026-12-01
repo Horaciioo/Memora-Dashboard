@@ -7,9 +7,9 @@ import { foldLetter } from '@/core/lib/play/suspens'
 import type { suspensView } from '@/core/services/play/suspens/SuspensViewService'
 import { SUSPENS_SETTINGS } from '@/declarations/play'
 import { PLAY_BOT_SETTINGS } from '@/declarations/play/bots'
-import type { PlayBotStrategy } from '@/types/games/play'
+import type { PlayBotStrategy } from '@/types/games/play/bots'
 import { SECOND_MS } from '@/utils/constants/time'
-import { SuspensPhases } from '@/utils/constants/games/play'
+import { SuspensPhases } from '@/utils/constants/games/suspens'
 
 type SuspensBotBoard = Awaited<ReturnType<typeof suspensView>>
 

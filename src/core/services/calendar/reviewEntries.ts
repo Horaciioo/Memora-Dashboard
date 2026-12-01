@@ -2,9 +2,9 @@ import 'server-only'
 
 import { DECLARED_DAYS_BEFORE, isReviewOpen } from '@/core/lib/academy/training/reviewTemplates'
 import { prisma } from '@/core/lib/db'
-import { AcademyJuniorStatuses, AcademySessionStatuses } from '@/utils/constants/access/hierarchy'
+import { AcademyJuniorStatuses, AcademySessionStatuses } from '@/utils/constants/training/academy'
 import type { AcademyStageName, ReviewStatusName } from '@/utils/constants/access/hierarchy'
-import { CalendarKinds, EventPurposes } from '@/utils/constants/organisation/workflow'
+import { CalendarKinds, EventPurposes } from '@/utils/constants/organisation/calendar'
 import type { EventPurposeName } from '@/utils/constants/organisation/workflow'
 import { DAY_MS } from '@/utils/constants/time'
 

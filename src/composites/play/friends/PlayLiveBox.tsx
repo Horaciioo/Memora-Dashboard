@@ -12,7 +12,7 @@ import {
 } from '@/declarations/play'
 import { PLAY_FRIENDS } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { PlayLobbyCard, PlayPresence } from '@/types/games/play'
+import type { PlayLobbyCard, PlayPresence } from '@/types/games/play/lobby'
 
 export interface PlayLiveBoxProps {
   tables: PlayLobbyCard[]

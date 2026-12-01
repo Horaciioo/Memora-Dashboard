@@ -1,6 +1,6 @@
 import type { MilestoneState } from '@/core/lib/academy/journey/parkourTimeline'
 import type { PimPeriodName } from '@/declarations/academy/timeline'
-import { AcademyStages, ReviewAdvices, ReviewStatuses } from '@/utils/constants/access/hierarchy'
+import { AcademyStages, ReviewAdvices, ReviewStatuses } from '@/utils/constants/training/academy'
 import type {
   AcademyStageName,
   ReviewAdviceName,

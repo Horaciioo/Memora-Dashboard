@@ -7,9 +7,9 @@ import { absenceDay } from '@/core/services/absences/AbsenceService'
 import { notify } from '@/core/services/system/NotificationService'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
 import { juniorTargetId } from '@/declarations/notifications/targets'
-import type { JuniorAbsenceView } from '@/types/training/academy'
-import { AbsenceStatuses } from '@/utils/constants/organisation/workflow'
-import { AcademyJuniorStatuses } from '@/utils/constants/access/hierarchy'
+import type { JuniorAbsenceView } from '@/types/training/parkour'
+import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
+import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
 
 /**
  * Absences of one junior, without the reason they wrote

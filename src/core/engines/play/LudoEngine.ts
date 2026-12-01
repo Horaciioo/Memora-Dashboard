@@ -15,7 +15,7 @@ import {
 } from '@/core/services/play/ludo/LudoTurnService'
 import { ludoBoards, ludoView } from '@/core/services/play/ludo/LudoViewService'
 import { PLAY_ERRORS } from '@/declarations/play'
-import type { EngineSession, EngineStep, PlayEngine } from '@/types/games/play'
+import type { EngineSession, EngineStep, PlayEngine } from '@/types/games/play/engine'
 
 // Player actions
 const ACTIONS: Record<

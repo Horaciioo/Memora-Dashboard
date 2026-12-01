@@ -10,7 +10,10 @@ import { JournalSignalListener } from '@/composites/system/journal/JournalSignal
 import { JournalPager } from '@/composites/system/journal/JournalPager'
 import { JournalRow } from '@/composites/system/journal/JournalRow'
 import { parseActivityFilters } from '@/core/lib/system/activityFilters'
-import { readActivityPage, readActivityStats } from '@/core/services/system/activity/ActivityQueryService'
+import {
+  readActivityPage,
+  readActivityStats,
+} from '@/core/services/system/activity/ActivityQueryService'
 import { requireSystem } from '@/core/wrappers/requireUser'
 import { ROUTES } from '@/declarations/navigation'
 import { RETENTION_SETTINGS } from '@/declarations/configurations/settings'

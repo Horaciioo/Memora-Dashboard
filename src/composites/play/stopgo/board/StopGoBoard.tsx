@@ -22,7 +22,8 @@ import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
 import type { StopGoCarColor } from '@/declarations/play/stopgo/art'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
 import { STOPGO_TRACK } from '@/declarations/play/stopgo/track'
-import { PlayGames, StopGoPhases } from '@/utils/constants/games/play'
+import { PlayGames } from '@/utils/constants/games/play'
+import { StopGoPhases } from '@/utils/constants/games/stopgo'
 import { usePlayPref } from '@/core/store/play/playPrefs'
 
 export interface StopGoBoardProps {

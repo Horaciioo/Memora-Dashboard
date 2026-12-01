@@ -6,7 +6,11 @@ import { CONCORDAT_ART } from '@/declarations/play/concordat/art'
 import { drawUnit, lengthOf, pixelAt } from '@/composites/play/concordat/board/draw/units/drawBoat'
 import { drawTrain } from '@/composites/play/concordat/board/draw/units/drawTrain'
 import { drawShipBadge } from '@/composites/play/concordat/board/draw/units/drawShipBadge'
-import { ConcordatPhases, ConcordatPowers, ConcordatShipKinds } from '@/utils/constants/games/concordat'
+import {
+  ConcordatPhases,
+  ConcordatPowers,
+  ConcordatShipKinds,
+} from '@/utils/constants/games/concordat'
 
 const { pawn, frame, arrow, ship: look } = CONCORDAT_ART
 

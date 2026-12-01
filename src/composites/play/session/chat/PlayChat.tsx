@@ -19,7 +19,7 @@ import type { PlayPeopleTable } from '@/core/hooks/interaction/state/play/usePla
 import { BAC_SESSION_COPY, PLAY_CHAT, PLAY_HUB_COPY } from '@/declarations/play'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BAC_SESSION, PLAY_CHAT_UI } from '@/declarations/ui/variants'
-import type { PlayInviteCandidate, PlayMessageView } from '@/types/games/play'
+import type { PlayInviteCandidate, PlayMessageView } from '@/types/games/play/chat'
 import { cn } from '@/utils/classnames'
 
 /**

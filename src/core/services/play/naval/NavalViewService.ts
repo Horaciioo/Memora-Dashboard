@@ -12,8 +12,8 @@ import {
 } from '@/core/lib/play/naval'
 import type { NavalShip } from '@/core/lib/play/naval'
 import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
-import type { EngineSession } from '@/types/games/play'
-import { NavalPhases, NavalResults } from '@/utils/constants/games/play'
+import type { EngineSession } from '@/types/games/play/engine'
+import { NavalPhases, NavalResults } from '@/utils/constants/games/naval'
 import { SECOND_MS } from '@/utils/constants/time'
 
 // Result as a number, shots travel as tuples

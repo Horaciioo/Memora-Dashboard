@@ -1,6 +1,7 @@
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 import { TEAM_ROLES } from '@/declarations/modview/settings/roles'
-import type { ChatTier, ModActTone } from '@/types/live/modview'
+import type { ChatTier } from '@/types/live/chat'
+import type { ModActTone } from '@/types/live/actions'
 
 /**
  * Mod View frame

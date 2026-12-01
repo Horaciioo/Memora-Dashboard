@@ -1,4 +1,7 @@
-import { FINISHED_RECRUITMENT_STATUSES, RecruitmentStatuses } from '@/utils/constants/organisation/recruitment'
+import {
+  FINISHED_RECRUITMENT_STATUSES,
+  RecruitmentStatuses,
+} from '@/utils/constants/organisation/recruitment'
 import type { RecruitmentStatusName } from '@/utils/constants/organisation/recruitment'
 
 /**

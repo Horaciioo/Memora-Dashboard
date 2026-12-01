@@ -16,7 +16,7 @@ import { BOARD_FILTER_COPY, MEETING_COPY, TASK_COPY } from '@/declarations/work/
 import type { BoardColumn } from '@/components/structures/data/lists/KanbanBoard'
 import type { DataTableColumn } from '@/components/structures/data/lists/DataTable'
 import type { FieldDefinition, FieldOption } from '@/types/content/forms'
-import type { MeetingSummary } from '@/types/organisation/work'
+import type { MeetingSummary } from '@/types/organisation/meetings'
 import { WorkflowScopes } from '@/utils/constants/organisation/workflow'
 import { formatDayTime } from '@/utils/format/time/dates'
 

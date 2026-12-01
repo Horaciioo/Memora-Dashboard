@@ -12,7 +12,13 @@ import { CALENDAR_GRID_STYLES } from '@/declarations/ui/variants'
 import type { CalendarEntry } from '@/types/organisation/calendar'
 import { cn } from '@/utils/classnames'
 import type { CalendarDay } from '@/utils/format/domains/calendar'
-import { minuteLabel, minutesLabel, spanOnDay, toDayKey, weekdayOf } from '@/utils/format/domains/calendar'
+import {
+  minuteLabel,
+  minutesLabel,
+  spanOnDay,
+  toDayKey,
+  weekdayOf,
+} from '@/utils/format/domains/calendar'
 import { placeInLanes } from '@/utils/lanes'
 import { MINUTE_MS } from '@/utils/constants/time'
 

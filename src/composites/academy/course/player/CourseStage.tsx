@@ -8,8 +8,8 @@ import { COURSE_SURFACE_REGISTRY } from '@/declarations/academy/registries'
 import { ROUTES } from '@/declarations/navigation'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_CATALOG } from '@/declarations/ui/variants'
-import type { CourseCard } from '@/types/training/academy'
-import { TrainingStatuses } from '@/utils/constants/access/hierarchy'
+import type { CourseCard } from '@/types/training/courses'
+import { TrainingStatuses } from '@/utils/constants/training/courses'
 
 export interface CourseStageProps {
   course: CourseCard

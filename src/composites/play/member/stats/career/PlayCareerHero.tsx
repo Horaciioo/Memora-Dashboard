@@ -1,7 +1,7 @@
 import { LevelFrame } from '@/composites/play/skin/LevelFrame'
 import { fillPlayMessage, PLAY_HUB_COPY, tierOf } from '@/declarations/play'
 import { PLAY_CAREER } from '@/declarations/ui/variants'
-import type { PlayTotalsView } from '@/types/games/play'
+import type { PlayTotalsView } from '@/types/games/play/profile'
 
 export interface PlayCareerHeroProps {
   totals: PlayTotalsView

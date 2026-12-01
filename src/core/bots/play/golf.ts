@@ -13,9 +13,9 @@ import type { GolfHole, GolfShotInput } from '@/core/lib/play/golf'
 import type { golfBotView } from '@/core/services/play/golf/GolfViewService'
 import { PLAY_BOT_SETTINGS } from '@/declarations/play/bots'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfPhases, GolfPowers } from '@/utils/constants/games/play'
+import { GolfPhases, GolfPowers } from '@/utils/constants/games/golf'
 import type { PlayBotKindName } from '@/utils/constants/games/play'
-import type { PlayBotStrategy } from '@/types/games/play'
+import type { PlayBotStrategy } from '@/types/games/play/bots'
 
 type GolfBoardView = Awaited<ReturnType<typeof golfBotView>>
 

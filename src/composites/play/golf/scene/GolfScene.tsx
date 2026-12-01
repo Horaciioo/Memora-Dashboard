@@ -45,7 +45,7 @@ import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 import type { GolfThemeName } from '@/declarations/play/golf/themes'
 import { GOLF_SCENE_UI } from '@/declarations/ui/variants'
-import { GolfPowers } from '@/utils/constants/games/play'
+import { GolfPowers } from '@/utils/constants/games/golf'
 
 const { camera, physics, render } = GOLF_SETTINGS
 

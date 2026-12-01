@@ -1,6 +1,6 @@
 import { COURSE_COPY } from '@/declarations/academy/copy'
-import type { CourseCard } from '@/types/training/academy'
-import { TrainingStatuses } from '@/utils/constants/access/hierarchy'
+import type { CourseCard } from '@/types/training/courses'
+import { TrainingStatuses } from '@/utils/constants/training/courses'
 
 /**
  * Courses of one track under their heading

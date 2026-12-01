@@ -16,7 +16,7 @@ import type {
 import { holdSession } from '@/core/services/play/room/PlaySessionService'
 import { PLAY_ERRORS } from '@/declarations/play/copy'
 import type { StopGoHazard, StopGoSafety } from '@/declarations/play/stopgo/cards'
-import type { EngineSession, EngineStep } from '@/types/games/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
 import type { StopGoMoveKindName } from '@/utils/constants/games/play'
 
 /**

@@ -8,7 +8,7 @@ import type { Watchlist } from '@/core/hooks/interaction/state/moderation/useWat
 import { MODVIEW_WATCH_COPY as COPY } from '@/declarations/modview/settings/watch'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_WATCH } from '@/declarations/ui/variants'
-import type { Chatter } from '@/types/live/modview'
+import type { Chatter } from '@/types/live/chat'
 import { formatClock } from '@/utils/format/domains/modview'
 
 export interface WatchPanelProps {

@@ -18,7 +18,7 @@ import {
 } from '@/declarations/modview/actions/actions'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_ACTION_EDITOR } from '@/declarations/ui/variants'
-import type { ModActionConfig, ModActionKind } from '@/types/live/modview'
+import type { ModActionConfig, ModActionKind } from '@/types/live/actions'
 import { cn } from '@/utils/classnames'
 
 const KIND_OPTIONS = MODVIEW_ACTION_KIND_NAMES.map((value) => ({

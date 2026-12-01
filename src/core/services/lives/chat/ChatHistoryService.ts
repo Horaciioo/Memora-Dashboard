@@ -5,7 +5,7 @@ import { prisma } from '@/core/lib/db'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { channelOf } from '@/core/services/lives/modview/ViewerCommentService'
 import { LIVE_SETTINGS, RETENTION_SETTINGS } from '@/declarations/configurations/settings'
-import type { ViewerChatHistory } from '@/types/live/lives'
+import type { ViewerChatHistory } from '@/types/live/viewers'
 import { ChatHolds } from '@/utils/constants/live/lives'
 import { DAY_MS } from '@/utils/constants/time'
 

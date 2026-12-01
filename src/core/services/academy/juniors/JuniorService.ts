@@ -10,7 +10,8 @@ import { countCleared } from '@/core/lib/curriculum/progress'
 import { courseByKey } from '@/declarations/academy/curriculum'
 import type { JuniorTraining, JuniorView, SessionSummary } from '@/types/training/academy'
 import type { FormValues } from '@/types/content/forms'
-import { AcademyJuniorStatuses, TrainingStatuses } from '@/utils/constants/access/hierarchy'
+import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
+import { TrainingStatuses } from '@/utils/constants/training/courses'
 import type {
   AcademyStageName,
   AcademyJuniorStatusName,

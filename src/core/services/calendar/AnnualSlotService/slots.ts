@@ -7,12 +7,9 @@ import { notify } from '@/core/services/system/NotificationService'
 import { defaultState } from '@/core/services/work/shared'
 import { ANNUAL_REVIEW_COPY } from '@/declarations/calendar/copy'
 import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
-import {
-  AttendeeKinds,
-  CalendarKinds,
-  WorkflowPhases,
-  WorkflowScopes,
-} from '@/utils/constants/organisation/workflow'
+import { AttendeeKinds } from '@/utils/constants/organisation/meetings'
+import { CalendarKinds } from '@/utils/constants/organisation/calendar'
+import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/organisation/workflow'
 import { formatDayTime } from '@/utils/format/time/dates'
 import {
   everyResponsable,

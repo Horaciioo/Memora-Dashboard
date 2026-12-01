@@ -12,8 +12,9 @@ import { TEAM_CHAT_EVENTS } from '@/declarations/lives/teamChat'
 import type { TeamChatScope } from '@/declarations/lives/teamChat'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
 import type { SessionUser } from '@/types/people/auth'
-import type { LiveTeamMessage, LiveTeamPage } from '@/types/live/lives'
-import { AcademyJuniorStatuses, LEADERSHIP_ROLES } from '@/utils/constants/access/hierarchy'
+import type { LiveTeamMessage, LiveTeamPage } from '@/types/live/team'
+import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
+import { LEADERSHIP_ROLES } from '@/utils/constants/access/hierarchy'
 import { Permissions } from '@/utils/constants/access/permissions'
 
 // Columns read back

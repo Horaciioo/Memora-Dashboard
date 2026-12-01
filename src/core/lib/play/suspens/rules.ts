@@ -5,7 +5,7 @@ import {
   SUSPENS_PARTS,
   SUSPENS_SETTINGS,
 } from '@/declarations/play'
-import { SuspensPhases } from '@/utils/constants/games/play'
+import { SuspensPhases } from '@/utils/constants/games/suspens'
 import type { SuspensPhaseName } from '@/utils/constants/games/play'
 
 /**

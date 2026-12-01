@@ -14,8 +14,8 @@ import {
   stopGoSettingsOf,
 } from '@/core/lib/play/stopgo'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
-import type { EngineSession, EngineStep } from '@/types/games/play'
-import { StopGoPhases } from '@/utils/constants/games/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
+import { StopGoPhases } from '@/utils/constants/games/stopgo'
 
 /**
  * Open a race: places drawn, deck shuffled, hands dealt

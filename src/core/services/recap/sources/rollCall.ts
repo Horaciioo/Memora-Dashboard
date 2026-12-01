@@ -4,7 +4,7 @@ import { prisma } from '@/core/lib/db'
 import { RECAP_SETTINGS } from '@/declarations/configurations/settings'
 import type { RecapBeatName } from '@/declarations/recap/beats'
 import type { RecapContext, RecapDraft } from '@/types/organisation/recap'
-import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 
 // One beat per answer, so "present" and "absent" are told apart
 const BEAT_OF_STATUS: Record<string, RecapBeatName> = {

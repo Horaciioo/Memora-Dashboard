@@ -18,7 +18,11 @@ import type { PlayBusyGesture } from '@/declarations/play/endgame/loading'
 import { PLAY_FOLLOW_COPY } from '@/declarations/play/social/invites'
 import { GolfVoteActions } from '@/declarations/play/golf/vote'
 import { PlayBotKinds, PlayVisibilities } from '@/utils/constants/games/play'
-import type { PlayBotKindName, PlayGameName, PlayInviteRoleName } from '@/utils/constants/games/play'
+import type {
+  PlayBotKindName,
+  PlayGameName,
+  PlayInviteRoleName,
+} from '@/utils/constants/games/play'
 
 /**
  * Player gestures of the Play pages

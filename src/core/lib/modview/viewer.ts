@@ -1,4 +1,5 @@
-import type { Chatter, ModAct, ModActKind } from '@/types/live/modview'
+import type { Chatter } from '@/types/live/chat'
+import type { ModAct, ModActKind } from '@/types/live/actions'
 
 // Acts that count as a sanction
 const SANCTION_KINDS: ModActKind[] = ['delete', 'warn', 'timeout', 'ban']

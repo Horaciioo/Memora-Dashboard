@@ -6,7 +6,7 @@ import { PLAY_BOARD_ADMIN_COPY as COPY, PLAY_MEMBER_COPY } from '@/declarations/
 import { ACTION_COPY } from '@/declarations/ui/copy'
 import { PLAY_ADMIN } from '@/declarations/ui/variants'
 import { useMenu } from '@/managers/front-end'
-import type { PlayAdminRow } from '@/types/games/play'
+import type { PlayAdminRow } from '@/types/games/play/admin'
 import { cn } from '@/utils/classnames'
 import { formatNumber } from '@/utils/format/numbers'
 

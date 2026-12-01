@@ -31,7 +31,8 @@ import {
   TOOLS_POSITIONS,
 } from '@/declarations/modview/registries'
 import { MODVIEW_CHAT, MODVIEW_MODES } from '@/declarations/ui/variants'
-import type { ChatMessage, Chatter, ModViewState, ModViewTarget } from '@/types/live/modview'
+import type { ChatMessage, Chatter } from '@/types/live/chat'
+import type { ModViewState, ModViewTarget } from '@/types/live/modview'
 import { cn } from '@/utils/classnames'
 
 export interface ChatWindowProps {

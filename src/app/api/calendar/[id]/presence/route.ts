@@ -6,7 +6,7 @@ import { moveOnRollCall, respondToRollCall } from '@/core/services/calendar/atte
 import { assertEntriesReachable, calendarViewer } from '@/core/services/calendar/visibility'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
 import { Permissions } from '@/utils/constants/access/permissions'
-import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 
 // Answers a member may send

@@ -22,9 +22,13 @@ import { ABSENCE_PAGE, MANAGEMENT_BOARD } from '@/declarations/ui/variants'
 import type { FieldDefinition, FieldOption, FormValues } from '@/types/content/forms'
 import type { ManagedAbsences } from '@/types/management'
 import type { MemberAbsence } from '@/types/people/members'
-import { AbsenceStatuses, AbsenceThemes } from '@/utils/constants/organisation/workflow'
+import { AbsenceStatuses, AbsenceThemes } from '@/utils/constants/organisation/absences'
 import type { AbsenceStatusName } from '@/utils/constants/organisation/workflow'
-import { absenceDurationText, absenceReasonText, isFinishedAbsence } from '@/utils/format/domains/absences'
+import {
+  absenceDurationText,
+  absenceReasonText,
+  isFinishedAbsence,
+} from '@/utils/format/domains/absences'
 import { formatDayRange } from '@/utils/format/time/dates'
 import { startOfDay } from '@/utils/format/time/days'
 

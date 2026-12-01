@@ -1,5 +1,5 @@
 import type { FieldDefinition } from '@/types/content/forms'
-import type { PlayConfigView } from '@/types/games/play'
+import type { PlayConfigView } from '@/types/games/play/admin'
 import { PlayGames } from '@/utils/constants/games/play'
 
 /**

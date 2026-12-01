@@ -13,8 +13,8 @@ import { racing, saveCars, seatOf, withTable } from '@/core/services/play/stopgo
 import type { StopGoLockedTable, StopGoMoveInput } from '@/core/services/play/stopgo/StopGoTable'
 import { STOPGO_CARDS, StopGoFamilies } from '@/declarations/play/stopgo/cards'
 import { StopGoRefusals } from '@/declarations/play/stopgo/refusals'
-import type { EngineSession, EngineStep } from '@/types/games/play'
-import { StopGoMoveKinds } from '@/utils/constants/games/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
+import { StopGoMoveKinds } from '@/utils/constants/games/stopgo'
 
 /**
  * Card of the player's hand the move names, after every guard of a turn

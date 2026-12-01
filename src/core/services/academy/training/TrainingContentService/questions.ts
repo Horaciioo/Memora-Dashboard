@@ -2,7 +2,7 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import { readFlag, readText } from '@/core/lib/forms/values'
-import type { TrainingChapterView } from '@/types/training/academy'
+import type { TrainingChapterView } from '@/types/training/courses'
 import type { FormValues } from '@/types/content/forms'
 import {
   blockInScope,

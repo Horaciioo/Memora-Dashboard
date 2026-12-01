@@ -5,7 +5,7 @@ import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBre
 import { PLAY_HUB_COPY } from '@/declarations/play'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_INVITE } from '@/declarations/ui/variants'
-import type { PlayInviteCandidate } from '@/types/games/play'
+import type { PlayInviteCandidate } from '@/types/games/play/chat'
 import { cn } from '@/utils/classnames'
 
 export interface PlayInviteSectionProps {

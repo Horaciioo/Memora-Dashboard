@@ -4,10 +4,17 @@ import { drawArrows, drawPick } from '@/composites/play/concordat/board/draw/uni
 import { drawNationNames } from '@/composites/play/concordat/board/draw/map/drawLabels'
 import { drawRoutes } from '@/composites/play/concordat/board/draw/units/drawRoutes'
 import { drawBuildings } from '@/composites/play/concordat/board/draw/map/drawBuildings'
-import { drawAim, drawStrikes, drawZones } from '@/composites/play/concordat/board/draw/effects/drawStrikes'
+import {
+  drawAim,
+  drawStrikes,
+  drawZones,
+} from '@/composites/play/concordat/board/draw/effects/drawStrikes'
 import { drawPawns, drawStructures } from '@/composites/play/concordat/board/draw/map/drawMarks'
 import { drawAir } from '@/composites/play/concordat/board/draw/units/drawAir'
-import { drawGroundMood, drawSkyMood } from '@/composites/play/concordat/board/draw/effects/drawAtmosphere'
+import {
+  drawGroundMood,
+  drawSkyMood,
+} from '@/composites/play/concordat/board/draw/effects/drawAtmosphere'
 import { drawBlasts, drawScars } from '@/composites/play/concordat/board/draw/effects/drawBlasts'
 import type { ConcordatScene } from '@/composites/play/concordat/board/draw/types'
 import { updateWar } from '@/composites/play/concordat/board/draw/warState'

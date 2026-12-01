@@ -48,13 +48,8 @@ import type { ModViewProfileName } from '@/declarations/modview/settings/profile
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_FRAME, MODVIEW_SPOTLIGHT, MODVIEW_WORKSPACE } from '@/declarations/ui/variants'
 import type { LivePerson, ModViewCreator } from '@/types/live/lives'
-import type {
-  ActContext,
-  ModViewDriver,
-  ModAct,
-  ModViewIntent,
-  ModViewWindow,
-} from '@/types/live/modview'
+import type { ActContext, ModViewDriver, ModViewIntent, ModViewWindow } from '@/types/live/modview'
+import type { ModAct } from '@/types/live/actions'
 import type { SanctionPanelView } from '@/types/live/sanctions'
 import { cn } from '@/utils/classnames'
 import { LivePlatforms } from '@/utils/constants/live/lives'

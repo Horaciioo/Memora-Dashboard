@@ -1,4 +1,5 @@
-import type { LivePrediction, ModViewIntent } from '@/types/live/modview'
+import type { LivePrediction } from '@/types/live/votes'
+import type { ModViewIntent } from '@/types/live/modview'
 import { SECOND_MS } from '@/utils/constants/time'
 
 // Twitch end statuses as shown

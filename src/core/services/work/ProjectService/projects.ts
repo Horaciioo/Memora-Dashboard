@@ -18,7 +18,7 @@ import {
 } from '@/core/services/work/shared'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import type { FormValues } from '@/types/content/forms'
-import type { ProjectDetail, ProjectSummary } from '@/types/organisation/work'
+import type { ProjectDetail, ProjectSummary } from '@/types/organisation/projects'
 import { WorkflowScopes } from '@/utils/constants/organisation/workflow'
 import { PROJECT_INCLUDE, toSummary } from '@/core/services/work/ProjectService/shape'
 import { toCommunication } from '@/core/services/work/ProjectService/communications'

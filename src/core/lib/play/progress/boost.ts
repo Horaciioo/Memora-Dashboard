@@ -1,7 +1,7 @@
 import { PLAY_GROUP_QUEST_BOOST } from '@/declarations/play/progress/groupQuests'
 import { PlayXpParts } from '@/declarations/play/progress/xp'
 import type { PlayXpPartName } from '@/declarations/play/progress/xp'
-import type { PlayConfigView } from '@/types/games/play'
+import type { PlayConfigView } from '@/types/games/play/admin'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**

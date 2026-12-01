@@ -5,7 +5,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiGet, apiPatch } from '@/core/lib/api/client'
 import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import type { PlayActivityView } from '@/types/games/play'
+import type { PlayActivityView } from '@/types/games/play/profile'
 
 // Refresh rate of the bell
 const REFRESH_MS = 30000

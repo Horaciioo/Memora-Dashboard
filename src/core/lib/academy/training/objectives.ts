@@ -1,5 +1,5 @@
 import { ACADEMY_STAGE_REGISTRY } from '@/declarations/academy/registries'
-import { AcademyJuniorStatuses, AcademyStages } from '@/utils/constants/access/hierarchy'
+import { AcademyJuniorStatuses, AcademyStages } from '@/utils/constants/training/academy'
 import type { AcademyJuniorStatusName, AcademyStageName } from '@/utils/constants/access/hierarchy'
 
 /**

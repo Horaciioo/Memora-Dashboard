@@ -10,7 +10,7 @@ import { usePlayMoves } from '@/core/hooks/data/play/usePlayMoves'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_HUB_COPY, PLAY_MOBILE_COPY } from '@/declarations/play'
 import { BUTTON_STYLES, PLAY_DOCK } from '@/declarations/ui/variants'
-import type { PlayPresence } from '@/types/games/play'
+import type { PlayPresence } from '@/types/games/play/lobby'
 import { cn } from '@/utils/classnames'
 
 /**

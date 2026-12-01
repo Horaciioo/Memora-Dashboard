@@ -1,7 +1,10 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { signalCandidate } from '@/core/lib/recruitment/candidates/signal'
 import { readCandidate } from '@/core/services/recruitment/candidates/CandidateService'
-import { readInterviewPatch, saveInterview } from '@/core/services/recruitment/interviews/InterviewService'
+import {
+  readInterviewPatch,
+  saveInterview,
+} from '@/core/services/recruitment/interviews/InterviewService'
 import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/files/FileJournal'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import type { EventTypeName } from '@/utils/constants/organisation/events'

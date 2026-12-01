@@ -7,7 +7,7 @@ import { padHeight } from '@/core/lib/play/golf'
 import type { GolfBlock, GolfHole, GolfPad, GolfPoint, GolfWall } from '@/core/lib/play/golf'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfSurfaces } from '@/utils/constants/games/play'
+import { GolfSurfaces } from '@/utils/constants/games/golf'
 import type { GolfSurfaceName } from '@/utils/constants/games/play'
 
 const { render } = GOLF_SETTINGS

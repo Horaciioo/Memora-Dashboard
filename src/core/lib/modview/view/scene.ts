@@ -8,15 +8,11 @@ import type {
   ChatScript,
   Chatter,
   HeldMessage,
-  ModAct,
-  ModViewIntent,
-  ModViewState,
-  ModViewTarget,
-  LivePoll,
-  LivePrediction,
   PinnedMessage,
-  UnbanRequest,
-} from '@/types/live/modview'
+} from '@/types/live/chat'
+import type { ModAct, UnbanRequest } from '@/types/live/actions'
+import type { ModViewIntent, ModViewState, ModViewTarget } from '@/types/live/modview'
+import type { LivePoll, LivePrediction } from '@/types/live/votes'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**

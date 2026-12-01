@@ -7,7 +7,7 @@ import { SEAT_COPY, TEMPORARY_KINDS, TEMPORARY_SEATS } from '@/declarations/memb
 import type { FieldDefinition, FieldOption } from '@/types/content/forms'
 import { sessionTitle } from '@/utils/format/domains/academy'
 import { FINISHED_RECRUITMENT_STATUSES } from '@/utils/constants/organisation/recruitment'
-import { AcademySessionStatuses } from '@/utils/constants/access/hierarchy'
+import { AcademySessionStatuses } from '@/utils/constants/training/academy'
 
 // Promotions past which nothing moves
 const ARCHIVED_PROMOTIONS: string[] = [

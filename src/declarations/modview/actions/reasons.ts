@@ -1,5 +1,5 @@
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
-import type { ModReasonChoice, ModReasonKind } from '@/types/live/modview'
+import type { ModReasonChoice, ModReasonKind } from '@/types/live/actions'
 
 export const REASON_KINDS = ['warn', 'timeout', 'ban'] as const satisfies readonly ModReasonKind[]
 

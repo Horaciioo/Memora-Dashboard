@@ -26,8 +26,8 @@ import {
 import type { StopGoLockedTable } from '@/core/services/play/stopgo/StopGoTable'
 import { StopGoRefusals } from '@/declarations/play/stopgo/refusals'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
-import type { EngineSession, EngineStep } from '@/types/games/play'
-import { StopGoMoveKinds } from '@/utils/constants/games/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
+import { StopGoMoveKinds } from '@/utils/constants/games/stopgo'
 
 /**
  * Play the Mystery draw: top card sealed on a target

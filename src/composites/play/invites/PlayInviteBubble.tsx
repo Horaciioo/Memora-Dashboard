@@ -12,7 +12,7 @@ import { noticeLabels } from '@/core/lib/play/hub/notices'
 import { playKeysOf } from '@/declarations/play/games'
 import { PLAY_INVITE_COPY, PLAY_INVITE_SETTINGS } from '@/declarations/play/social/invites'
 import { PLAY_INVITE_CALL } from '@/declarations/ui/variants'
-import type { PlayNoticeView } from '@/types/games/play'
+import type { PlayNoticeView } from '@/types/games/play/notices'
 import { cn } from '@/utils/classnames'
 
 /**

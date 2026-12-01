@@ -10,7 +10,8 @@ import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { FORM_SETTINGS, LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import { MODVIEW_USER_COPY } from '@/declarations/modview/copy'
 import type { FieldDefinition, FormValues } from '@/types/content/forms'
-import type { LiveNote, ViewerComment } from '@/types/live/lives'
+import type { LiveNote } from '@/types/live/team'
+import type { ViewerComment } from '@/types/live/viewers'
 import { LivePlatforms } from '@/utils/constants/live/lives'
 
 /**

@@ -13,7 +13,7 @@ import { TONES } from '@/declarations/ui/theme'
 import { LIVE_ROSTER } from '@/declarations/ui/variants'
 import type { LiveRosterPerson } from '@/types/live/lives'
 import { cn } from '@/utils/classnames'
-import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 
 // Column order

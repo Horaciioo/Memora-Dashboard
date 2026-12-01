@@ -1,4 +1,4 @@
-import type { PlayPlaceState } from '@/types/games/play'
+import type { PlayPlaceState } from '@/types/games/play/lobby'
 
 /**
  * How a member stands in Play

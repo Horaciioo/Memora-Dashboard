@@ -8,7 +8,11 @@ import { eventFrame } from '@/core/lib/realtime/server/frames'
 import type { RealtimeConnection, RealtimeRequest } from '@/core/lib/realtime/server/types'
 import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
 import { PRESENCE_COPY } from '@/declarations/system/presence'
-import { REALTIME_EVENTS, REALTIME_OPS, REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
+import {
+  REALTIME_EVENTS,
+  REALTIME_OPS,
+  REALTIME_SETTINGS,
+} from '@/declarations/system/infrastructure/realtime'
 import type { PresenceMember, PresenceSeat, PresenceState } from '@/types/people/presence'
 import { Availabilities } from '@/utils/constants/organisation/availability'
 import type { AvailabilityName } from '@/utils/constants/organisation/availability'

@@ -10,7 +10,7 @@ import { BACCALAUREAT_BOT_LEXICON } from '@/declarations/play/baccalaureat/lexic
 import { BACCALAUREAT_BOT_EXTRA } from '@/declarations/play/baccalaureat/lexiconExtra'
 import { PLAY_BOT_SETTINGS } from '@/declarations/play/bots'
 import type { PlayBotKindName } from '@/utils/constants/games/play'
-import type { PlayBotMove, PlayBotStrategy } from '@/types/games/play'
+import type { PlayBotMove, PlayBotStrategy } from '@/types/games/play/bots'
 
 // Latest writing moment
 const MAX_SHARE = 0.97

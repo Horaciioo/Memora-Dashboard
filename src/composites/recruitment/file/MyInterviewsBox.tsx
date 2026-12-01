@@ -5,11 +5,19 @@ import { useRouter } from 'next/navigation'
 import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
-import { RowList, type RowListGroup, type RowListItem } from '@/components/structures/data/lists/RowList'
+import {
+  RowList,
+  type RowListGroup,
+  type RowListItem,
+} from '@/components/structures/data/lists/RowList'
 import { Section } from '@/components/structures/page/Section'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
 import { useStartInterview } from '@/composites/recruitment/file/useStartInterview'
-import { isQuestionnaireOpen, oldestFirst, type MySeat } from '@/core/lib/recruitment/interviews/mySchedule'
+import {
+  isQuestionnaireOpen,
+  oldestFirst,
+  type MySeat,
+} from '@/core/lib/recruitment/interviews/mySchedule'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import { ROUTES } from '@/declarations/navigation'
 import type { CandidateView } from '@/types/organisation/recruitment'

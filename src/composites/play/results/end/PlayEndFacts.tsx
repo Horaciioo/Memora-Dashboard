@@ -3,7 +3,7 @@
 import type { CSSProperties } from 'react'
 
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
-import type { PlayEndStat, PlayEndTrophy } from '@/types/games/play'
+import type { PlayEndStat, PlayEndTrophy } from '@/types/games/play/endgame'
 import {
   fillPlayMessage,
   lobbySkinOf,
@@ -14,7 +14,7 @@ import {
 } from '@/declarations/play'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_END_PAGE, PLAY_SHOWCASE } from '@/declarations/ui/variants'
-import type { PlayEndAward } from '@/types/games/play'
+import type { PlayEndAward } from '@/types/games/play/endgame'
 import type { PlayGameName } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 

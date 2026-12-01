@@ -2,7 +2,7 @@ import { NAVAL_WEAPONS } from '@/declarations/play/naval/weapons'
 import type { NavalShip } from '@/core/lib/play/naval/fleet'
 import { isHitCode, NavalCodes, shotViewsOf, strikesOf } from '@/core/lib/play/naval/state'
 import type { NavalBoardState, NavalShotView } from '@/core/lib/play/naval/state'
-import { NavalPhases } from '@/utils/constants/games/play'
+import { NavalPhases } from '@/utils/constants/games/naval'
 import type { NavalPhaseName, NavalWeaponName } from '@/utils/constants/games/play'
 
 /**

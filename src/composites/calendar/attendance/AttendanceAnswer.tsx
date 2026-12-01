@@ -14,7 +14,7 @@ import { cn } from '@/utils/classnames'
 import { formatClock } from '@/utils/format/time/dates'
 import { initialHours } from '@/utils/format/time/hours'
 import type { CalendarEntry } from '@/types/organisation/calendar'
-import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 
 export interface AttendanceAnswerProps {

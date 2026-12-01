@@ -6,7 +6,11 @@ import {
 } from '@/declarations/system/monitoring/journal'
 import type { JournalPeriod } from '@/declarations/system/monitoring/journal'
 import { EVENT_ORIGINS, EVENT_TYPES, LOG_LEVELS } from '@/utils/constants/organisation/events'
-import type { EventOriginName, EventTypeName, LogLevelName } from '@/utils/constants/organisation/events'
+import type {
+  EventOriginName,
+  EventTypeName,
+  LogLevelName,
+} from '@/utils/constants/organisation/events'
 
 /**
  * Filters of the journal

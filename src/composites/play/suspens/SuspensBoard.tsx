@@ -17,7 +17,8 @@ import { usePlayAct } from '@/core/hooks/data/play/usePlayAct'
 import { useServerNow } from '@/core/hooks/interaction/state/time/useServerNow'
 import { fillPlayMessage, SUSPENS_BOARD_COPY, SUSPENS_SETTINGS } from '@/declarations/play'
 import { SUSPENS_BOARD } from '@/declarations/ui/variants'
-import { PlayGames, SuspensPhases } from '@/utils/constants/games/play'
+import { PlayGames } from '@/utils/constants/games/play'
+import { SuspensPhases } from '@/utils/constants/games/suspens'
 import { SECOND_MS } from '@/utils/constants/time'
 
 export interface SuspensBoardProps {

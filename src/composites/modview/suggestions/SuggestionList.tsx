@@ -8,9 +8,13 @@ import { WindowEmpty } from '@/composites/modview/ModWindow'
 import { SuggestionThread } from '@/composites/modview/suggestions/SuggestionThread'
 import type { ActRunner, GateCheck } from '@/composites/modview/types'
 import type { Suggestion } from '@/core/lib/modview/moderation/suggest'
-import { MODVIEW_SUGGESTION_COPY as COPY, measureTag } from '@/declarations/modview/settings/suggestions'
+import {
+  MODVIEW_SUGGESTION_COPY as COPY,
+  measureTag,
+} from '@/declarations/modview/settings/suggestions'
 import { MODVIEW_SUGGEST, MODVIEW_VERDICT } from '@/declarations/ui/variants'
-import type { ChatMessage, Chatter, ModViewIntent } from '@/types/live/modview'
+import type { ChatMessage, Chatter } from '@/types/live/chat'
+import type { ModViewIntent } from '@/types/live/modview'
 import { cn } from '@/utils/classnames'
 
 export interface SuggestionListProps {

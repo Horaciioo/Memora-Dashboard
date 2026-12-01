@@ -23,8 +23,8 @@ import { expireTurn } from '@/core/services/play/suspens/SuspensGuessService'
 import { deadlineOf, movedStep, withTable } from '@/core/services/play/suspens/SuspensTable'
 import type { SuspensTable } from '@/core/services/play/suspens/SuspensTable'
 import { PLAY_ERRORS, SUSPENS_SETTINGS } from '@/declarations/play'
-import type { EngineSession, EngineStep } from '@/types/games/play'
-import { SuspensPhases } from '@/utils/constants/games/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
+import { SuspensPhases } from '@/utils/constants/games/suspens'
 
 /**
  * Words already played, capital form

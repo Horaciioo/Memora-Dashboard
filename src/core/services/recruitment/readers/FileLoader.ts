@@ -16,7 +16,11 @@ import { readRecordTreeActivity } from '@/core/services/system/activity/Activity
 import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
 import { JOURNAL_FILES } from '@/core/services/system/files/FileJournal'
 import type { RecruitmentGuard } from '@/core/wrappers/requireRecruitment'
-import type { RecruitmentDetail, RecruitmentFields, RecruitmentRights } from '@/types/organisation/recruitment'
+import type {
+  RecruitmentDetail,
+  RecruitmentFields,
+  RecruitmentRights,
+} from '@/types/organisation/recruitment'
 import { LEADERSHIP_ROLES } from '@/utils/constants/access/hierarchy'
 import { Permissions } from '@/utils/constants/access/permissions'
 

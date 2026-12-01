@@ -3,7 +3,7 @@ import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import { resolveOwnJunior } from '@/core/services/academy/AcademyService'
 import { TRAINING_CONTENT_COPY } from '@/declarations/academy/copy'
-import type { ContentChapterView } from '@/types/training/academy'
+import type { ContentChapterView } from '@/types/training/courses'
 import type { FieldDefinition, FormValues } from '@/types/content/forms'
 
 /**

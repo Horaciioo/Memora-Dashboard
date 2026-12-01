@@ -3,7 +3,7 @@ import 'server-only'
 import { publishLive } from '@/core/lib/lives/chat/bus'
 import type { PlayVoteState } from '@/core/lib/play/room/vote'
 import { PLAY_STREAM_EVENTS, PLAY_TOPICS } from '@/declarations/play/progress/topics'
-import type { PlayMessageView } from '@/types/games/play'
+import type { PlayMessageView } from '@/types/games/play/chat'
 
 /**
  * Tell a game's players to read it again

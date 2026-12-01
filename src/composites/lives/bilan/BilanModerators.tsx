@@ -10,7 +10,7 @@ import { ReinforcementTag } from '@/composites/lives/coordination/ReinforcementT
 import { timeTicks } from '@/core/lib/lives/reports/timeTicks'
 import { LIVE_REPORT_COPY } from '@/declarations/lives/moderation'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
-import type { LiveModTime } from '@/types/live/lives'
+import type { LiveModTime } from '@/types/live/moderation'
 import { cn } from '@/utils/classnames'
 import { formatHourMark } from '@/utils/format/time/dates'
 

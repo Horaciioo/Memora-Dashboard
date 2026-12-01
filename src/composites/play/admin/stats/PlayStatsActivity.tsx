@@ -16,7 +16,7 @@ import {
   PLAY_STAT_RANGES,
 } from '@/declarations/play/progress/statsView'
 import { PLAY_HEALTH } from '@/declarations/ui/variants'
-import type { PlayAdminDay, PlayAdminStats } from '@/types/games/play'
+import type { PlayAdminDay, PlayAdminStats } from '@/types/games/play/admin'
 import { formatNumber } from '@/utils/format/numbers'
 
 const hourText = (hour: number): string => fillPlayMessage(COPY.statsHour, { hour })

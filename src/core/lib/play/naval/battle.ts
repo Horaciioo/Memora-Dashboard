@@ -1,6 +1,6 @@
 import { cellsOf } from '@/core/lib/play/naval/fleet'
 import type { NavalShip } from '@/core/lib/play/naval/fleet'
-import { NavalResults } from '@/utils/constants/games/play'
+import { NavalResults } from '@/utils/constants/games/naval'
 import type { NavalResultName } from '@/utils/constants/games/play'
 
 /**

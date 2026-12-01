@@ -1,6 +1,9 @@
-import type { PresenceTally } from '@/types/training/academy'
-import { AttendanceStatuses, PresenceOutcomes } from '@/utils/constants/organisation/workflow'
-import type { AttendanceStatusName, PresenceOutcomeName } from '@/utils/constants/organisation/workflow'
+import type { PresenceTally } from '@/types/training/parkour'
+import { AttendanceStatuses, PresenceOutcomes } from '@/utils/constants/organisation/meetings'
+import type {
+  AttendanceStatusName,
+  PresenceOutcomeName,
+} from '@/utils/constants/organisation/workflow'
 
 /**
  * What is known of one junior on one live

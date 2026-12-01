@@ -1,4 +1,4 @@
-import { AcademySessionStatuses } from '@/utils/constants/access/hierarchy'
+import { AcademySessionStatuses } from '@/utils/constants/training/academy'
 import type { AcademySessionStatusName } from '@/utils/constants/access/hierarchy'
 import { FINISHED_RECRUITMENT_STATUSES } from '@/utils/constants/organisation/recruitment'
 import type { RecruitmentStatusName } from '@/utils/constants/organisation/recruitment'

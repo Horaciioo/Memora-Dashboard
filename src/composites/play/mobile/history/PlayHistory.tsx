@@ -11,7 +11,7 @@ import {
   PLAY_MOBILE_COPY,
 } from '@/declarations/play'
 import { PLAY_HISTORY } from '@/declarations/ui/variants'
-import type { PlayHistoryEntry } from '@/types/games/play'
+import type { PlayHistoryEntry } from '@/types/games/play/history'
 import { formatDayTime } from '@/utils/format/time/dates'
 import { formatPlayDuration } from '@/utils/format/time/playDuration'
 

@@ -3,7 +3,8 @@ import { Tip } from '@/components/elements/feedback/Tip'
 import { seatNote } from '@/composites/lives/coordination/LiveCoordinator'
 import { LIVE_PAGE_COPY } from '@/declarations/lives/copy'
 import { LIVE_GATE } from '@/declarations/ui/variants'
-import type { LiveCoordinatorSeat, LivePerson, LiveView } from '@/types/live/lives'
+import type { LiveCoordinatorSeat } from '@/types/live/coordination'
+import type { LivePerson, LiveView } from '@/types/live/lives'
 
 type TeamPeople = { person: LivePerson; seat?: LiveCoordinatorSeat }[]
 

@@ -15,10 +15,16 @@ import { recommendedKeys } from '@/core/lib/recruitment/questionnaire'
 import { tradeOfFunction } from '@/declarations/reference/fixed'
 import type { FormValues } from '@/types/content/forms'
 import type { RecruitmentSummary } from '@/types/organisation/recruitment'
-import { AcademySessionStatuses } from '@/utils/constants/access/hierarchy'
+import { AcademySessionStatuses } from '@/utils/constants/training/academy'
 import { sessionTitle } from '@/utils/format/domains/academy'
-import { RecruitmentPlatforms, RecruitmentStatuses } from '@/utils/constants/organisation/recruitment'
-import type { RecruitmentPlatformName, RecruitmentStatusName } from '@/utils/constants/organisation/recruitment'
+import {
+  RecruitmentPlatforms,
+  RecruitmentStatuses,
+} from '@/utils/constants/organisation/recruitment'
+import type {
+  RecruitmentPlatformName,
+  RecruitmentStatusName,
+} from '@/utils/constants/organisation/recruitment'
 import { DAY_MS } from '@/utils/constants/time'
 import { rethrow, SUMMARY_INCLUDE, toSummary } from '@/core/services/recruitment/shape'
 import { reachableSession } from '@/core/services/recruitment/reach'

@@ -5,9 +5,12 @@ import { useEffect, useRef, useState } from 'react'
 import { ChatText } from '@/composites/modview/chat/ChatText'
 import { threadAround } from '@/core/lib/modview/chat/thread'
 import type { SuggestionSource } from '@/core/lib/modview/moderation/suggest'
-import { MODVIEW_SUGGESTION_COPY as COPY, THREAD_CONTEXT } from '@/declarations/modview/settings/suggestions'
+import {
+  MODVIEW_SUGGESTION_COPY as COPY,
+  THREAD_CONTEXT,
+} from '@/declarations/modview/settings/suggestions'
 import { MODVIEW_SUGGEST } from '@/declarations/ui/variants'
-import type { ChatMessage } from '@/types/live/modview'
+import type { ChatMessage } from '@/types/live/chat'
 import { cn } from '@/utils/classnames'
 import { chatColour } from '@/utils/format/visual/chatColour'
 import { formatClock } from '@/utils/format/domains/modview'

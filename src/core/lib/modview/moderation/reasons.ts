@@ -5,7 +5,7 @@ import type {
   ModReasonChoice,
   ModReasonKind,
   ModSavedReason,
-} from '@/types/live/modview'
+} from '@/types/live/actions'
 import type { SanctionOffenseCard } from '@/types/live/sanctions'
 
 // Safe key of a reason

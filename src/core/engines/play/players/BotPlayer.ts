@@ -4,7 +4,8 @@ import { PLAY_BOTS } from '@/core/bots/play'
 import { toEngineSession } from '@/core/lib/play/room/session'
 import type { LoadedSession } from '@/core/lib/play/room/session'
 import { engineOf } from '@/core/services/play/room/PlaySessionService'
-import type { PlayBotMove, PlayPlayer } from '@/types/games/play'
+import type { PlayBotMove } from '@/types/games/play/bots'
+import type { PlayPlayer } from '@/types/games/play/lobby'
 
 /**
  * Board shared by a table's bots

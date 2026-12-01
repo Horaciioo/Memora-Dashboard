@@ -5,7 +5,7 @@ import { NAVAL_MAPS, NAVAL_RANDOM_MAP } from '@/declarations/play/naval/maps'
 import type { NavalRamp } from '@/declarations/play/naval/maps'
 import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
 import type { NavalRuleName, NavalSeats } from '@/declarations/play/naval/settings'
-import { NavalModes } from '@/utils/constants/games/play'
+import { NavalModes } from '@/utils/constants/games/naval'
 import type { NavalModeName } from '@/utils/constants/games/play'
 
 /**

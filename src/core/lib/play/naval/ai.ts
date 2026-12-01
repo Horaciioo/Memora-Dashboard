@@ -1,7 +1,8 @@
 import { indexOf } from '@/core/lib/play/naval/fleet'
 import type { Rng } from '@/core/lib/play/naval/fleet'
 import { turnsOf, weaponOf, zoneOf } from '@/core/lib/play/naval/weapons'
-import { NavalShapes, PlayBotKinds } from '@/utils/constants/games/play'
+import { NavalShapes } from '@/utils/constants/games/naval'
+import { PlayBotKinds } from '@/utils/constants/games/play'
 import type { NavalWeaponName, PlayBotKindName } from '@/utils/constants/games/play'
 
 /**

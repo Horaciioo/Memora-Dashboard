@@ -5,7 +5,7 @@ import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 import { GOLF_COURSES, GOLF_RANDOM_COURSE } from '@/declarations/play/golf/courses'
 import { GOLF_POWERS } from '@/declarations/play/golf/powers'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfModes } from '@/utils/constants/games/play'
+import { GolfModes } from '@/utils/constants/games/golf'
 import type { GolfModeName, GolfPowerName } from '@/utils/constants/games/play'
 
 /**

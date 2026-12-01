@@ -7,7 +7,8 @@ import { MODVIEW_COMMUNITY_GROUPS } from '@/declarations/modview/registries'
 import { MODVIEW_COPY } from '@/declarations/modview/copy'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_COMMUNITY } from '@/declarations/ui/variants'
-import type { Chatter, ModViewState, ModViewTarget } from '@/types/live/modview'
+import type { Chatter } from '@/types/live/chat'
+import type { ModViewState, ModViewTarget } from '@/types/live/modview'
 import { cn } from '@/utils/classnames'
 
 type CommunityGroupName = keyof ModViewState['community']

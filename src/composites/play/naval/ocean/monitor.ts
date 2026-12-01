@@ -1,5 +1,5 @@
 import { frameWindow } from '@/core/lib/play/naval/quality'
-import type { NavalTierName } from '@/utils/constants/games/play'
+import type { NavalTierName } from '@/utils/constants/games/naval'
 
 // Development only, stripped from production builds
 const IS_WATCHED = process.env.NODE_ENV === 'development'

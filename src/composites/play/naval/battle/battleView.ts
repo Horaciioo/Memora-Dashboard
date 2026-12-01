@@ -6,7 +6,7 @@ import { marksOf, shipsDown } from '@/core/lib/play/naval/sea'
 import type { SeaMark } from '@/core/lib/play/naval/sea'
 import { NavalCodes, sunkToward } from '@/core/lib/play/naval/state'
 import type { NavalBoardState, NavalShotView } from '@/core/lib/play/naval/state'
-import { NavalPhases } from '@/utils/constants/games/play'
+import { NavalPhases } from '@/utils/constants/games/naval'
 
 /**
  * Marks of one sea in one match, from the shots shown

@@ -15,7 +15,7 @@ import {
   MODVIEW_CHAT_BUTTONS,
   MODVIEW_REASONS,
 } from '@/declarations/ui/variants'
-import type { ModSavedReason } from '@/types/live/modview'
+import type { ModSavedReason } from '@/types/live/actions'
 import { cn } from '@/utils/classnames'
 
 export interface ReasonCardProps {

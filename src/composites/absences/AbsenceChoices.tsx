@@ -3,7 +3,7 @@ import type { AbsenceChoice } from '@/declarations/absences/choices'
 import { ABSENCE_WIZARD } from '@/declarations/ui/variants'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
-import { AbsenceThemes } from '@/utils/constants/organisation/workflow'
+import { AbsenceThemes } from '@/utils/constants/organisation/absences'
 
 export interface AbsenceChoicesProps<Value extends string> {
   label: string

@@ -1,4 +1,4 @@
-import { FunctionKinds } from '@/utils/constants/organisation/workflow'
+import { FunctionKinds } from '@/utils/constants/access/functions'
 import type { MemberFunction } from '@/types/people/members'
 import type { JobFunction } from '@prisma/client'
 

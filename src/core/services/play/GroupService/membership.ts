@@ -12,7 +12,7 @@ import {
   PLAY_GROUP_ERRORS,
   PLAY_SETTINGS,
 } from '@/declarations/play'
-import type { PlayGroupState } from '@/types/games/play'
+import type { PlayGroupState } from '@/types/games/play/group'
 import {
   GROUP_INCLUDE,
   PERSON,

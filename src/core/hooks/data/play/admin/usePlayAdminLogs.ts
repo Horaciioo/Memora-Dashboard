@@ -5,7 +5,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { apiGet } from '@/core/lib/api/client'
 import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import type { PlayAdminLogPage } from '@/types/games/play'
+import type { PlayAdminLogPage } from '@/types/games/play/admin'
 
 // Journal refreshes now and then
 const STALE_MS = 15000
