@@ -135,6 +135,26 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
       'Les lives d’un junior étaient listés d’un bloc, avec un décompte qui pouvait différer de celui de l’onglet des présences. Ils sont maintenant repliables par période, et le décompte est le même partout.',
     items: [
       {
+        tag: ChangelogTags.Added,
+        page: ROUTES.academy,
+        permission: Permissions.AcademyManage,
+        audience: ChangelogAudiences.Responsables,
+        text: 'Ajout d’un onglet « Admin » dans la session de la « PIM » : forcer la Période 2, passer toute la promotion en bilan, relancer les référents en retard et recompter les lives, avec confirmation avant chaque geste.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.academy,
+        permission: Permissions.AcademyManage,
+        audience: ChangelogAudiences.Responsables,
+        text: 'Ajout de la possibilité de déplacer un junior dans sa timeline en le glissant sur une étape, ou d’un clic sur « Placer ici ».',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.academy,
+        permission: Permissions.AcademyRead,
+        text: 'Amélioration des onglets « Juniors » et « Présences » : une barre de filtres permet de chercher un junior, ou de trier par référent, statut, période, étape ou dispositif.',
+      },
+      {
         tag: ChangelogTags.Improved,
         page: ROUTES.academy,
         permission: Permissions.AcademyRead,
