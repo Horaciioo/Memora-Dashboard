@@ -1,15 +1,17 @@
 'use client'
 
+import { Button } from '@/components/elements/actions/Button'
 import { ScenarioHours } from '@/composites/search/assistant/scenario/ScenarioHours'
 import { ScenarioPercent } from '@/composites/search/assistant/scenario/ScenarioPercent'
 import { ScenarioChecklist } from '@/composites/search/assistant/scenario/ScenarioChecklist'
 import { ScenarioMulti } from '@/composites/search/assistant/scenario/ScenarioMulti'
 import { ScenarioSearch } from '@/composites/search/assistant/scenario/ScenarioSearch'
 import { ScenarioPeriod } from '@/composites/search/assistant/scenario/ScenarioPeriod'
+import { replyTone } from '@/core/lib/assistant/replyTone'
 import type { AssistantChat } from '@/core/hooks/data/system/useAssistantChat'
 import { ASSISTANT_COPY } from '@/declarations/assistant/copy'
-import { ASSISTANT_STYLES, BUTTON_STYLES } from '@/declarations/ui/variants'
-import { cn } from '@/utils/classnames'
+import { REPLY_VARIANTS } from '@/declarations/assistant/replyTones'
+import { ASSISTANT_STYLES } from '@/declarations/ui/variants'
 
 export interface AssistantAnswersProps {
   chat: AssistantChat
@@ -88,34 +90,19 @@ export const AssistantAnswers = ({ chat }: AssistantAnswersProps) => {
   }
 
   if (ask?.kind === 'choices') {
-    // Short answers are links
-    const isPlain = ask.choices.every((choice) => !choice.hint)
-
     return (
-      <div className={isPlain ? ASSISTANT_STYLES.answers : ASSISTANT_STYLES.choices} role="group">
-        {ask.choices.map((choice) =>
-          isPlain ? (
-            <button
-              key={choice.value}
-              type="button"
-              className={ASSISTANT_STYLES.answer}
-              onClick={() => chat.scenario.answer({ value: choice.value, label: choice.label })}
-            >
-              <span aria-hidden="true">-</span>
-              <span className={ASSISTANT_STYLES.answerLabel}>{choice.label}</span>
-            </button>
-          ) : (
-            <button
-              key={choice.value}
-              type="button"
-              onClick={() => chat.scenario.answer({ value: choice.value, label: choice.label })}
-              className={ASSISTANT_STYLES.choice}
-            >
-              <span className="min-w-0 truncate">{choice.label}</span>
-              <span className={ASSISTANT_STYLES.choiceHint}>{choice.hint}</span>
-            </button>
-          )
-        )}
+      <div className={ASSISTANT_STYLES.answers} role="group">
+        {ask.choices.map((choice) => (
+          <Button
+            className={ASSISTANT_STYLES.reply}
+            key={choice.value}
+            variant={REPLY_VARIANTS[replyTone(choice)]}
+            onClick={() => chat.scenario.answer({ value: choice.value, label: choice.label })}
+          >
+            {choice.label}
+            {choice.hint && <span className={ASSISTANT_STYLES.choiceHint}>{choice.hint}</span>}
+          </Button>
+        ))}
       </div>
     )
   }
@@ -124,10 +111,9 @@ export const AssistantAnswers = ({ chat }: AssistantAnswersProps) => {
   if (chat.canUndo) {
     return (
       <div className={ASSISTANT_STYLES.answers} role="group">
-        <button type="button" className={ASSISTANT_STYLES.answer} onClick={chat.undo}>
-          <span aria-hidden="true">-</span>
-          <span className={ASSISTANT_STYLES.answerLabel}>{ASSISTANT_COPY.undo}</span>
-        </button>
+        <Button className={ASSISTANT_STYLES.reply} variant="ghost" onClick={chat.undo}>
+          {ASSISTANT_COPY.undo}
+        </Button>
       </div>
     )
   }
@@ -137,17 +123,17 @@ export const AssistantAnswers = ({ chat }: AssistantAnswersProps) => {
   // Pick one of the offered answers
   if (current.question?.kind === 'choice' && current.question.choices.length > 0) {
     return (
-      <div className={ASSISTANT_STYLES.choices} role="group" aria-label={current.question.label}>
+      <div className={ASSISTANT_STYLES.answers} role="group" aria-label={current.question.label}>
         {current.question.choices.map((choice) => (
-          <button
+          <Button
+            className={ASSISTANT_STYLES.reply}
             key={choice.value}
-            type="button"
+            variant="primary"
             onClick={() => chat.answer(choice.value, choice.label)}
-            className={ASSISTANT_STYLES.choice}
           >
-            <span className="min-w-0 truncate">{choice.label}</span>
+            {choice.label}
             {choice.hint && <span className={ASSISTANT_STYLES.choiceHint}>{choice.hint}</span>}
-          </button>
+          </Button>
         ))}
       </div>
     )
@@ -156,27 +142,25 @@ export const AssistantAnswers = ({ chat }: AssistantAnswersProps) => {
   if (!current.confirm) return null
 
   return (
-    <div className={ASSISTANT_STYLES.actions}>
-      <button
-        type="button"
+    <div className={ASSISTANT_STYLES.answers}>
+      <Button
+        className={ASSISTANT_STYLES.reply}
+        variant={
+          current.action?.kind === 'act' && current.action.risk === 'strong' ? 'danger' : 'success'
+        }
         autoFocus
         disabled={chat.isBusy}
         onClick={chat.confirm}
-        className={cn(BUTTON_STYLES.base, BUTTON_STYLES.primary)}
       >
         {current.action?.kind === 'act' && current.action.risk === 'strong' && !current.action.sure
           ? ASSISTANT_COPY.confirmSure
           : current.action?.kind === 'act'
             ? current.action.confirmLabel
             : ASSISTANT_COPY.answer}
-      </button>
-      <button
-        type="button"
-        onClick={chat.reset}
-        className={cn(BUTTON_STYLES.base, BUTTON_STYLES.ghost)}
-      >
+      </Button>
+      <Button className={ASSISTANT_STYLES.reply} variant="ghost" onClick={chat.reset}>
         {ASSISTANT_COPY.cancel}
-      </button>
+      </Button>
     </div>
   )
 }

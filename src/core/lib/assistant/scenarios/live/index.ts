@@ -37,7 +37,7 @@ const offer: ScenarioStep = async () => ({
     choices: [
       { value: 'create', label: COPY.create },
       { value: 'delete', label: COPY.remove },
-      { value: 'no', label: COPY.leave },
+      { value: 'no', label: COPY.leave, tone: 'quiet' },
     ],
   },
   next: 'offerAnswer',

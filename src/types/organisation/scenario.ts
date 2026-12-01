@@ -1,3 +1,4 @@
+import type { ReplyTone } from '@/types/organisation/replyTone'
 import type { RecapChapter } from '@/core/lib/recap/compose'
 
 /**
@@ -23,14 +24,14 @@ export type ScenarioId =
  * @property {string} value - Stored value
  * @property {string} label - Shown label
  * @property {string} [hint] - Small detail under the label
- * @property {'success' | 'danger'} [tone] - Colour of its button
+ * @property {ReplyTone} [tone] - Nature of its button
  */
 
 export interface ScenarioChoice {
   value: string
   label: string
   hint?: string
-  tone?: 'success' | 'danger'
+  tone?: ReplyTone
 }
 
 /**

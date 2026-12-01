@@ -43,8 +43,8 @@ export const ASSISTANT_STYLES = {
   avatarMark: 'h-8',
   body: 'flex min-w-0 flex-1 flex-col gap-0.5',
   author: 'text-caption font-bold text-[var(--color-ink-accent)]',
-  line: 'text-body leading-relaxed break-words',
-  mine: 'replica-message-in mt-5 ml-auto max-w-[80%] rounded-[var(--radius-lg)] bg-[var(--color-surface-sunken)] px-3.5 py-2 text-body break-words',
+  line: 'text-body leading-relaxed break-words in-data-[reading]:text-base in-data-[reading]:leading-7',
+  mine: 'replica-message-in mt-5 ml-auto max-w-[80%] rounded-[var(--radius-lg)] bg-[var(--color-surface-sunken)] px-3.5 py-2 text-body break-words in-data-[reading]:text-base',
   // Recognised parameters
   slots: 'grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm',
   slotsInline: 'flex flex-wrap gap-x-4 gap-y-0.5 text-xs',
@@ -53,12 +53,8 @@ export const ASSISTANT_STYLES = {
   slotPair: 'flex min-w-0 items-baseline gap-1.5',
   // Control radius not pills
   reply: 'max-w-full md:rounded-[var(--radius-md)]!',
-  // Answers
-  choices: 'flex flex-col gap-1',
-  choice:
-    'flex w-full items-center gap-3 rounded-[var(--radius-md)] px-3 py-2 text-left text-sm transition-colors duration-150 hover:bg-[var(--color-hover)] focus-visible:bg-[var(--color-hover)]',
-  choiceHint: 'ml-auto shrink-0 text-xs text-[var(--color-ink-subtle)]',
-  actions: 'flex flex-wrap gap-2',
+  choiceHint: 'shrink-0 text-xs font-medium opacity-75',
+  suggestions: 'mt-2 flex flex-wrap gap-2',
   // Rows to tick
   checklist: 'surface-enter mt-1 ml-11 flex flex-col gap-0.5',
   checkRow:
@@ -69,7 +65,7 @@ export const ASSISTANT_STYLES = {
   checkBoxOn:
     'border-[var(--color-brand-600)] bg-[var(--color-brand-600)] text-[var(--color-on-brand)]',
   checkGlyph: 'size-3.5',
-  checkGo: 'mt-2 self-start rounded-full',
+  checkGo: 'mt-2 self-start md:rounded-[var(--radius-md)]!',
   // Slider of a percentage
   percent: 'surface-enter mt-1 ml-11 flex items-center gap-3',
   percentRange: 'min-w-0 flex-1 accent-[var(--color-ink-accent)]',
@@ -79,15 +75,10 @@ export const ASSISTANT_STYLES = {
   searchField:
     'min-w-0 flex-1 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm shadow-[var(--shadow-sm)] outline-none placeholder:text-[var(--color-ink-subtle)] focus-visible:border-[var(--color-border-strong)]',
   // Answers sit under Memora's lines
-  answers: 'surface-enter mt-1 ml-11 flex flex-col items-start gap-1.5',
+  answers: 'surface-enter mt-2 ml-11 flex flex-wrap gap-2',
   // Toggles to tick keep their pill
   pills: 'surface-enter mt-1 ml-11 flex flex-wrap gap-2',
-  pill: 'min-w-24 justify-center rounded-full',
-  // Reply written like a link
-  answer:
-    'group flex w-fit cursor-pointer gap-2 text-left text-body font-semibold text-[var(--color-ink-accent)] hover:[&_span]:decoration-2 focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
-  // Dash leads each reply
-  answerLabel: 'underline decoration-1 underline-offset-4',
+  pill: 'min-w-24 justify-center md:rounded-[var(--radius-md)]!',
   link: 'flex w-fit max-w-full cursor-pointer items-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-left text-sm font-semibold shadow-[var(--shadow-sm)] transition-colors duration-150 hover:bg-[var(--color-hover)] focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
   linkGlyph: 'h-4 w-4 shrink-0 text-[var(--color-ink-accent)]',
   // A person drawn under a line
@@ -99,8 +90,6 @@ export const ASSISTANT_STYLES = {
     'replica-message-in flex flex-col gap-3 rounded-[var(--radius-lg)] bg-[var(--color-surface-sunken)] p-3',
   periodHint: 'text-caption text-[var(--color-ink-subtle)]',
   periodPicked: 'text-sm font-semibold',
-  suggestion:
-    'w-fit rounded-[var(--radius-md)] px-2 py-1 text-left text-sm text-[var(--color-ink-accent)] hover:bg-[var(--color-hover)]',
   // Points listed under a line
   items: "flex list-['-_'] flex-col gap-1 pl-4 text-base font-semibold text-[var(--color-ink)]",
   // A listed point

@@ -110,7 +110,7 @@ const resolve: ScenarioStep = async ({ data }) => {
         kind: 'choices',
         choices: [
           { value: COPY_LINK, label: COPY.copy },
-          { value: DONE, label: COPY.done },
+          { value: DONE, label: COPY.done, tone: 'success' },
         ],
       },
       data: { url },

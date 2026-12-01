@@ -3,6 +3,7 @@
 import { Fragment, useState } from 'react'
 import type { ReactNode } from 'react'
 
+import { Button } from '@/components/elements/actions/Button'
 import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { WaveText } from '@/components/elements/display/text/WaveText'
 import { BrainMark } from '@/components/elements/display/marks/BrainMark'
@@ -14,6 +15,7 @@ import { PeopleGroups } from '@/composites/search/assistant/answers/PeopleGroups
 import { WrittenList } from '@/composites/search/assistant/answers/WrittenList'
 import { SlotList } from '@/composites/search/assistant/answers/SlotList'
 import type { AssistantChat } from '@/core/hooks/data/system/useAssistantChat'
+import { useReached } from '@/core/hooks/interaction/scenes/useReached'
 import { useRecapGuide } from '@/core/store/recapGuide'
 import { ASSISTANT_COPY } from '@/declarations/assistant/copy'
 import { RECAP_SCENARIO_COPY } from '@/declarations/assistant/scenarios/recap'
@@ -24,6 +26,8 @@ import { cn } from '@/utils/classnames'
 export interface AssistantThreadProps {
   chat: AssistantChat
   onSuggestion: (text: string) => void
+  // Archived talks take no reply
+  isClosed?: boolean
   // Line before the conversation
   opening?: ReactNode
 }
@@ -33,12 +37,20 @@ export interface AssistantThreadProps {
  * @param {AssistantChat} chat - Conversation state
  * @param {(text: string) => void} onSuggestion - Sends an example
  * @param {ReactNode} [opening] - First line
+ * @param {boolean} [isClosed] - No reply offered
  * @return {JSX.Element}
  */
 
-export const AssistantThread = ({ chat, onSuggestion, opening }: AssistantThreadProps) => {
+export const AssistantThread = ({
+  chat,
+  onSuggestion,
+  opening,
+  isClosed = false,
+}: AssistantThreadProps) => {
   const LinkGlyph = ICONS.forward
   const { status } = chat.scenario
+  // Replies wait for the last word
+  const isWritten = useReached(chat.writtenAt)
   // Conversations the member reopened
   const [reopened, setReopened] = useState<number[]>([])
   const heads = chat.turns.flatMap((turn, index) => (turn.topic ? [index] : []))
@@ -82,6 +94,8 @@ export const AssistantThread = ({ chat, onSuggestion, opening }: AssistantThread
           <Fragment key={turn.id}>
             <MemoraTurn
               text={turn.text}
+              startAt={turn.startAt}
+              isPast={turn.isPast}
               isFollow={chat.turns[index - 1]?.from === 'memora' && !chat.turns[index - 1]?.topic}
             >
               {turn.proposal && <SlotList slots={turn.proposal.slots} />}
@@ -107,17 +121,20 @@ export const AssistantThread = ({ chat, onSuggestion, opening }: AssistantThread
                   <LinkGlyph className={ASSISTANT_STYLES.linkGlyph} aria-hidden="true" />
                 </button>
               )}
-              {index === chat.turns.length - 1 &&
-                turn.proposal?.suggestions.map((suggestion) => (
-                  <button
-                    key={suggestion}
-                    type="button"
-                    onClick={() => onSuggestion(suggestion)}
-                    className={ASSISTANT_STYLES.suggestion}
-                  >
-                    {suggestion}
-                  </button>
-                ))}
+              {index === chat.turns.length - 1 && turn.proposal?.suggestions.length ? (
+                <div className={ASSISTANT_STYLES.suggestions}>
+                  {turn.proposal.suggestions.map((suggestion) => (
+                    <Button
+                      className={ASSISTANT_STYLES.reply}
+                      key={suggestion}
+                      variant="primary"
+                      onClick={() => onSuggestion(suggestion)}
+                    >
+                      {suggestion}
+                    </Button>
+                  ))}
+                </div>
+              ) : null}
             </MemoraTurn>
           </Fragment>
         )
@@ -129,7 +146,7 @@ export const AssistantThread = ({ chat, onSuggestion, opening }: AssistantThread
           {chat.scenario.preparing ?? ASSISTANT_COPY.thinking}
         </p>
       ) : (
-        <AssistantAnswers chat={chat} />
+        isWritten && !isClosed && <AssistantAnswers chat={chat} />
       )}
     </div>
   )

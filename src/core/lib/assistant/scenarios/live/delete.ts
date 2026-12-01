@@ -53,7 +53,7 @@ export const deleteConfirm: ScenarioStep = async (context, answer) => {
       kind: 'choices',
       choices: [
         { value: 'yes', label: COPY.removeYes, tone: 'danger' },
-        { value: 'no', label: COPY.removeKeep },
+        { value: 'no', label: COPY.removeKeep, tone: 'quiet' },
       ],
     },
     next: 'deleteAnswer',

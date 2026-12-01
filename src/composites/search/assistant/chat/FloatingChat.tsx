@@ -7,6 +7,7 @@ import { Button } from '@/components/elements/actions/Button'
 import { MaturityTag } from '@/components/elements/display/MaturityTag'
 import { BrainMark } from '@/components/elements/display/marks/BrainMark'
 import { AssistantThread } from '@/composites/search/assistant/chat/AssistantThread'
+import { useFollowNewest } from '@/core/hooks/interaction/scenes/useFollowNewest'
 import { MemoraIntro } from '@/composites/search/assistant/chat/MemoraIntro'
 import type { ChatPick } from '@/composites/search/assistant/chat/MemoraIntro'
 import { useAssistantChat } from '@/core/hooks/data/system/useAssistantChat'
@@ -65,16 +66,7 @@ export const FloatingChat = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pending])
 
-  // Newest line in sight
-  useEffect(() => {
-    const box = thread.current
-    if (!box) return
-
-    const follow = new MutationObserver(() => box.scrollTo({ top: box.scrollHeight }))
-    follow.observe(box, { childList: true, subtree: true, characterData: true })
-
-    return () => follow.disconnect()
-  }, [])
+  useFollowNewest(thread)
 
   // Memora is writing or thinking
   const isWriting = chat.scenario.status !== 'idle' || chat.isBusy
