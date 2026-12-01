@@ -21,4 +21,6 @@ export const ASSISTANT_ROUTES = {
     return text ? `/api/recap?${text}` : '/api/recap'
   },
   assistant: '/api/assistant',
+  conversations: '/api/intelligence/conversations',
+  conversation: (id: string) => `/api/intelligence/conversations/${encodeURIComponent(id)}`,
 } as const

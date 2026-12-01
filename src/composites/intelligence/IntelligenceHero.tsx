@@ -1,46 +1,48 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import type { CSSProperties } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
 import { BrainMark } from '@/components/elements/display/marks/BrainMark'
 import { RecapAgenda } from '@/composites/intelligence/RecapAgenda'
-import { RecapNotebooks } from '@/composites/recap/RecapNotebooks'
+import { HistoryBar } from '@/composites/intelligence/history/HistoryBar'
+import { IntelligenceComposer } from '@/composites/intelligence/IntelligenceComposer'
+import { IntelligenceStarters } from '@/composites/intelligence/IntelligenceStarters'
 import { AssistantThread } from '@/composites/search/assistant/chat/AssistantThread'
 import { useFitHeight } from '@/core/hooks/interaction/layout/measure/useFitHeight'
+import { useFollowNewest } from '@/core/hooks/interaction/scenes/useFollowNewest'
+import { useConversationHistory } from '@/core/hooks/data/system/useConversationHistory'
 import { useAssistantChat } from '@/core/hooks/data/system/useAssistantChat'
 import { cn } from '@/utils/classnames'
 import { useAssistantDock } from '@/core/store/assistantDock'
-import { INTELLIGENCE_COPY } from '@/declarations/intelligence/copy'
-import { INTELLIGENCE_STYLES } from '@/declarations/ui/variants'
+import { HISTORY_COPY } from '@/declarations/intelligence/history'
+import { ASSISTANT_STYLES, HISTORY_STYLES, INTELLIGENCE_STYLES } from '@/declarations/ui/variants'
 
 export interface IntelligenceHeroProps {
   title: string
+  // No device hears Memora
+  needsApp: boolean
 }
 
 /**
  * Greeting & composer of Memora Intelligence
  * @param {string} title - Greeting of the day
+ * @param {boolean} needsApp - App still missing
  * @return {JSX.Element}
  */
 
-export const IntelligenceHero = ({ title }: IntelligenceHeroProps) => {
+export const IntelligenceHero = ({ title, needsApp }: IntelligenceHeroProps) => {
   const router = useRouter()
   const chat = useAssistantChat((href) => router.push(href))
-  const [term, setTerm] = useState('')
+  const history = useConversationHistory(chat)
   const thread = useRef<HTMLDivElement>(null)
   const hero = useRef<HTMLDivElement>(null)
   const isTalking = chat.turns.length > 0
   // Composer ends at window bottom
   const fitted = useFitHeight(hero, isTalking, true)
-  const tail = chat.turns.at(-1)?.text.length ?? 0
-
-  // Newest line in sight
-  useEffect(() => {
-    thread.current?.scrollTo({ top: thread.current.scrollHeight, behavior: 'smooth' })
-  }, [isTalking, chat.turns.length, chat.scenario.status, tail])
+  useFollowNewest(thread, isTalking)
 
   // Words asked from elsewhere
   const pending = useAssistantDock((state) => state.pending)
@@ -48,6 +50,7 @@ export const IntelligenceHero = ({ title }: IntelligenceHeroProps) => {
     if (!pending) return
 
     useAssistantDock.getState().takePending()
+    if (history.isArchived) history.fresh()
     chat.start(pending)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pending])
@@ -58,16 +61,12 @@ export const IntelligenceHero = ({ title }: IntelligenceHeroProps) => {
     if (!carried) return
 
     const focus = useAssistantDock.getState().takeCarried()
-    if (focus) chat.guide(focus.scenario, focus.entry, focus.data)
+    if (!focus) return
+
+    if (history.isArchived) history.fresh()
+    chat.guide(focus.scenario, focus.entry, focus.data)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [carried])
-
-  const submit = (text: string) => {
-    if (!text.trim()) return
-
-    chat.start(text.trim())
-    setTerm('')
-  }
 
   return (
     <div
@@ -82,7 +81,10 @@ export const IntelligenceHero = ({ title }: IntelligenceHeroProps) => {
           : undefined
       }
       data-talking={isTalking || undefined}
-      className={cn(INTELLIGENCE_STYLES.hero, isTalking && INTELLIGENCE_STYLES.heroChat)}
+      className={cn(
+        INTELLIGENCE_STYLES.hero,
+        isTalking ? INTELLIGENCE_STYLES.heroChat : INTELLIGENCE_STYLES.heroIdle
+      )}
     >
       {!isTalking && (
         <h1 className={INTELLIGENCE_STYLES.title}>
@@ -95,49 +97,30 @@ export const IntelligenceHero = ({ title }: IntelligenceHeroProps) => {
       )}
       {isTalking && (
         <div ref={thread} className={INTELLIGENCE_STYLES.thread}>
-          <div className={INTELLIGENCE_STYLES.column}>
-            <AssistantThread chat={chat} onSuggestion={(text) => chat.start(text)} />
+          <div className={INTELLIGENCE_STYLES.column} data-reading>
+            <AssistantThread
+              key={history.id}
+              chat={chat}
+              isClosed={history.isArchived}
+              onSuggestion={(text) => chat.start(text)}
+            />
           </div>
         </div>
       )}
       <div className={INTELLIGENCE_STYLES.dockWrap}>
-        <p className={INTELLIGENCE_STYLES.notice}>{INTELLIGENCE_COPY.notice}</p>
-        <form
-          className={INTELLIGENCE_STYLES.composer}
-          onSubmit={(event) => {
-            event.preventDefault()
-            submit(term)
-          }}
-        >
-          <textarea
-            rows={1}
-            value={term}
-            onChange={(event) => setTerm(event.target.value)}
-            onKeyDown={(event) => {
-              // Enter sends
-              if (event.key === 'Enter' && !event.shiftKey) {
-                event.preventDefault()
-                submit(term)
-              }
-            }}
-            placeholder={INTELLIGENCE_COPY.placeholder}
-            aria-label={INTELLIGENCE_COPY.placeholder}
-            className={INTELLIGENCE_STYLES.input}
-          />
-          <Button
-            type="submit"
-            variant="primary"
-            icon="forward"
-            disabled={!term.trim()}
-            aria-label={INTELLIGENCE_COPY.send}
-          />
-        </form>
+        {history.isArchived ? (
+          <div className={HISTORY_STYLES.closed} role="status">
+            <p>{HISTORY_COPY.closed}</p>
+            <Button className={ASSISTANT_STYLES.reply} variant="primary" onClick={history.fresh}>
+              {HISTORY_COPY.fresh}
+            </Button>
+          </div>
+        ) : (
+          <IntelligenceComposer onSend={(text) => chat.start(text)} />
+        )}
       </div>
-      {!isTalking && (
-        <div className={INTELLIGENCE_STYLES.notebooks}>
-          <RecapNotebooks tell={chat.guide} />
-        </div>
-      )}
+      {!isTalking && <IntelligenceStarters needsApp={needsApp} tell={chat.guide} />}
+      <HistoryBar history={history} />
     </div>
   )
 }

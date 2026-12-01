@@ -1,4 +1,5 @@
 import { createElement, type ComponentType } from 'react'
+import { ChatNewGlyph } from '@/components/elements/display/marks/ChatNewGlyph'
 import {
   AirplaneTilt,
   Alarm,
@@ -580,6 +581,7 @@ export const ICONS = {
   spark: phosphor(Sparkle),
   emoji: phosphor(Smiley),
   clock: phosphor(Clock),
+  chatNew: ChatNewGlyph,
   deadline: phosphor(Alarm),
   mail: phosphor(EnvelopeSimple),
   communications: phosphor(ChatsCircle),

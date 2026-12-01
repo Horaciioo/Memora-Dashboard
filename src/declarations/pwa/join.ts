@@ -135,6 +135,24 @@ export const JOIN_COPY = {
 } as const
 
 /**
+ * Card inviting to install
+ * @type {{ title: string, lead: string, action: string, promise: string, pushes: readonly { time: string, text: string }[] }}
+ */
+
+export const APP_CARD_COPY = {
+  title: 'Installer l’application',
+  lead: 'Ne rate plus un live : tout arrive directement sur ton téléphone.',
+  action: 'J’installe',
+  promise: '1 minute, promis',
+  // Sample pushes on the mock phone
+  pushes: [
+    { time: '20:00', text: 'Michou est en Live !' },
+    { time: '18:00', text: 'Seras-tu là ce soir ?' },
+    { time: '19:45', text: 'Ton service commence !' },
+  ],
+} as const
+
+/**
  * Home row asking to install
  * @type {{ label: string }}
  */

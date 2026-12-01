@@ -18,8 +18,6 @@ export const RECAP_COPY = {
   openRecord: 'Ouvrir {subject}',
   times: '×{count}',
   deckTitle: 'Ce que tu as manqué',
-  notebookRecap: 'Récap',
-  notebookAbsence: 'Absence',
   deckList: 'Tout voir en liste',
   deckStack: 'Revenir au paquet',
   deckFold: 'Passer tout',

@@ -24,6 +24,7 @@ export const CONFIGURATION_FILES: Record<ConfigurationFolder, string[]> = {
     'cache',
     'calendar',
     'colours',
+    'conversations',
     'emojis',
     'exercises',
     'failures',
