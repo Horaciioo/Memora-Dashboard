@@ -1,3 +1,4 @@
+import { NEST_QUOTE } from '@/declarations/ui/nest'
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 import { COURSE_PANEL } from '@/declarations/ui/variants/courses/course'
 
@@ -46,7 +47,7 @@ export const QUESTION_BODY = {
     'flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-bold tracking-wide text-[var(--color-ink-subtle)] uppercase marker:hidden hover:text-[var(--color-ink)] [&::-webkit-details-marker]:hidden',
   foldChevron: 'h-4 w-4 transition-transform group-open:rotate-90',
   foldBody: 'flex flex-col gap-3 pt-3',
-  say: 'border-l-4 border-[var(--color-info)] pl-4 text-[var(--color-ink)] italic',
+  say: `${NEST_QUOTE} text-[var(--color-ink)] italic`,
   hint: 'text-[var(--color-ink-subtle)]',
   label: PROPERTY_LABEL,
   block: 'flex flex-col gap-2',

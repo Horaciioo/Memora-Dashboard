@@ -1,3 +1,4 @@
+import { NEST_QUOTE } from '@/declarations/ui/nest'
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 
 // Box of the app (frosted card, border, shadow), greyed a little for the words of a course
@@ -198,8 +199,8 @@ export const COURSE_CHAT = {
   modBadge: 'mr-1.5 inline-block size-[18px] align-middle',
   line: 'rounded-[var(--radius-sm)] px-2 py-1.5 text-body leading-snug break-words',
   lineIn: 'chat-line-in',
-  flagged: 'bg-[var(--twitch-flag)] shadow-[inset_3px_0_0_var(--youtube-red)]',
-  flaggedYoutube: 'bg-[var(--youtube-flag)] shadow-[inset_3px_0_0_var(--youtube-red)]',
+  flagged: 'bg-[var(--twitch-flag)]',
+  flaggedYoutube: 'bg-[var(--youtube-flag)]',
   row: 'flex gap-3',
   avatar:
     'flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-[var(--color-on-media)]',
@@ -281,8 +282,7 @@ export const COURSE_EXERCISE = {
   simOptions: 'flex flex-col gap-2',
   feedback: 'flex items-start gap-3 rounded-[var(--radius-md)] px-4 py-3 text-sm leading-relaxed',
   open: 'min-h-28 w-full resize-y rounded-[var(--radius-md)] border-2 border-[var(--color-border)] bg-[var(--color-surface)] p-3 text-sm leading-relaxed focus:border-[var(--color-ink-subtle)] focus:outline-none',
-  expert:
-    'rounded-[var(--radius-md)] border-l-4 border-[var(--color-brand-600)] bg-[var(--color-surface)] p-4 text-sm leading-relaxed',
+  expert: `${NEST_QUOTE} text-sm leading-relaxed`,
   expertLabel: `${PROPERTY_LABEL} mb-1 block text-[var(--color-brand-800)]`,
   command:
     'w-full rounded-[var(--radius-md)] border-2 border-[var(--discord-code-border)] bg-[var(--discord-background)] px-4 py-3 font-[family-name:var(--font-mono)] text-sm text-[var(--discord-text)] placeholder:text-[var(--discord-muted)] focus:border-[var(--discord-blurple)] focus:outline-none',

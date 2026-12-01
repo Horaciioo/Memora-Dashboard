@@ -107,7 +107,7 @@ export const DETECTION_PANEL = {
   entryField: 'min-w-0 flex-1',
   // A chat line
   lines: 'flex flex-col gap-2',
-  line: 'flex items-start justify-between gap-2 border-l-4 bg-[var(--color-surface)] py-1 pl-3 font-[family-name:var(--font-mono)] text-xs break-words',
+  line: 'flex items-start justify-between gap-2 rounded-[var(--radius-md)] border bg-[var(--color-surface)] py-1 pl-3 font-[family-name:var(--font-mono)] text-xs break-words',
   lineText: 'min-w-0 flex-1 py-1.5',
   moderate: 'border-[var(--color-danger)]',
   tolerate: 'border-[var(--color-border-strong)]',

@@ -1,3 +1,4 @@
+import { NEST_QUOTE } from '@/declarations/ui/nest'
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 
 /**
@@ -17,7 +18,7 @@ export const SEAL_BLOCK = {
   lock: 'transition-transform duration-[var(--motion-duration-panel)]',
   body: 'fill-[var(--color-surface-sunken)]',
   trigger:
-    'glyph-danger group inline-flex items-center gap-1.5 text-left text-[var(--color-danger)] transition-opacity hover:opacity-80 disabled:pointer-events-none disabled:opacity-60',
+    'glyph-danger group inline-flex items-center gap-1.5 text-left text-[var(--color-danger)] underline-offset-4 hover:underline disabled:pointer-events-none disabled:opacity-60',
   icon: 'h-4 w-4 shrink-0',
   hint: 'text-sm font-medium',
   value: 'flex flex-wrap items-center gap-2',
@@ -170,8 +171,7 @@ export const CHANGELOG_BOARD = {
   groups: 'divide-y divide-[var(--color-border)]',
   group: 'flex flex-col gap-2.5 py-5 first:pt-0 last:pb-0',
   groupTitle: 'text-xs font-bold tracking-wide text-[var(--color-ink-subtle)] uppercase',
-  comment:
-    'border-l-2 border-[var(--color-border-strong)] pl-3.5 text-sm leading-relaxed text-[var(--color-ink-subtle)] italic',
+  comment: `${NEST_QUOTE} text-sm leading-relaxed text-[var(--color-ink-subtle)] italic`,
   commentLabel: 'sr-only',
   lines: 'flex flex-col gap-1.5',
   line: 'flex gap-3 text-body leading-relaxed',

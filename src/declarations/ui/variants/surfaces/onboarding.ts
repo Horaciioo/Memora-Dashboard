@@ -1,3 +1,5 @@
+import { NEST_QUOTE } from '@/declarations/ui/nest'
+
 /**
  * Sign-in screen styles
  * @type {Record<string, string>}
@@ -93,8 +95,7 @@ export const ONBOARDING_STYLES = {
   identityName: 'text-base font-semibold',
   // The identifier sits under the name
   identityHandle: 'font-[family-name:var(--font-mono)] text-xs text-[var(--color-ink-subtle)]',
-  notice:
-    'flex flex-col gap-1 rounded-[var(--radius-md)] border-l-2 border-[var(--color-brand-600)] bg-[var(--color-brand-soft)] px-4 py-3 text-xs text-[var(--color-ink-subtle)]',
+  notice: `flex flex-col gap-1 ${NEST_QUOTE} text-xs text-[var(--color-ink-subtle)]`,
   noticeTitle: 'text-xs font-semibold text-[var(--color-ink)]',
   lead: 'text-sm text-[var(--color-ink-subtle)]',
   heading: 'font-medium',

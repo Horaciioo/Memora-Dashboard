@@ -1,3 +1,4 @@
+import { NEST_QUOTE } from '@/declarations/ui/nest'
 import { COURSE_PANEL } from '@/declarations/ui/variants/courses/course'
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 
@@ -24,7 +25,7 @@ export const EXERCISE_STYLES = {
   headBody: 'flex min-w-0 flex-1 flex-col gap-2',
   headActions: 'flex shrink-0 items-center gap-1',
   title: 'text-3xl font-bold tracking-tight',
-  say: 'border-l-4 border-[var(--color-info)] pl-4 text-lg text-[var(--color-ink)] italic',
+  say: `${NEST_QUOTE} text-lg text-[var(--color-ink)] italic`,
   hint: 'text-[var(--color-ink-subtle)]',
   brief: `flex flex-col gap-4 ${COURSE_PANEL} p-5`,
   label: PROPERTY_LABEL,

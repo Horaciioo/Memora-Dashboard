@@ -1,3 +1,5 @@
+import { NEST_QUOTE_COMPACT } from '@/declarations/ui/nest'
+
 /**
  * Tabs of the AutoMod window
  * @type {Record<string, string>}
@@ -53,7 +55,7 @@ export const MODVIEW_SUGGEST = {
   who: 'cursor-pointer self-start text-xs font-bold uppercase hover:underline',
   tag: 'shrink-0 text-xs font-bold',
   why: 'min-w-0 font-semibold',
-  quote: 'border-l-2 border-[var(--color-border-strong)] pl-2.5 text-sm leading-snug break-words',
+  quote: `${NEST_QUOTE_COMPACT} text-sm leading-snug break-words`,
   divider: 'h-px bg-[color-mix(in_oklab,var(--color-ink)_22%,transparent)]',
   verdictBlock: 'flex min-w-0 flex-col gap-0.5',
   verdict: 'flex items-baseline gap-2 text-sm leading-tight text-[var(--color-ink)]',
@@ -260,7 +262,7 @@ export const MODVIEW_UNBAN = {
   comment: 'flex flex-col gap-0.5 text-sm',
   commentHead: 'text-xs text-[var(--color-ink-subtle)]',
   footer: 'flex flex-col gap-3 border-t border-[var(--color-border)] p-3',
-  request: 'border-l-2 border-[var(--color-ink-subtle)] pl-3 text-sm break-words',
+  request: `${NEST_QUOTE_COMPACT} text-sm break-words`,
   actions: 'flex flex-wrap gap-2',
 } as const
 

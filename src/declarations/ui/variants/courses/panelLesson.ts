@@ -29,8 +29,7 @@ export const COURSE_PANELSTACK = {
   embed: 'flex flex-col gap-2 border-t border-[var(--color-border)] pt-5',
   offense: 'mb-1 text-lg font-bold tracking-tight',
   tier: 'flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] px-3 py-2 transition-[background-color,box-shadow,translate] duration-[var(--motion-duration-slow)]',
-  tierLit:
-    'translate-x-1 bg-[var(--color-brand-100)] shadow-[inset_3px_0_0_var(--color-brand-600)]',
+  tierLit: 'translate-x-1 bg-[var(--color-brand-100)]',
   tierName: 'text-sm font-bold text-[var(--color-ink-subtle)]',
   measures: 'flex flex-wrap gap-1.5',
   // Hidden: piled behind the window, shown: fanned out around it

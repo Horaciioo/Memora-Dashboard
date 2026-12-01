@@ -1,3 +1,5 @@
+import { NEST_QUOTE_COMPACT } from '@/declarations/ui/nest'
+
 /**
  * Mod View on a phone
  * @type {Record<string, string>}
@@ -106,7 +108,7 @@ export const MODVIEW_MOBILE = {
   unbanNameText: 'truncate',
   unbanChat:
     'flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto rounded-[var(--radius-md)] bg-[var(--twitch-head)] p-3 text-sm',
-  unbanReason: 'shrink-0 border-l-2 border-[var(--color-ink-subtle)] pl-3 text-sm break-words',
+  unbanReason: `shrink-0 ${NEST_QUOTE_COMPACT} text-sm break-words`,
   unbanActions: 'grid shrink-0 grid-cols-2 gap-2',
   sheet:
     'course-pop absolute inset-0 z-20 flex flex-col overflow-hidden bg-[var(--twitch-background)] pt-[env(safe-area-inset-top)]',

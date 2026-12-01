@@ -169,7 +169,7 @@ export const COMPARE_RUNS = {
   picks: 'grid grid-cols-1 gap-3 sm:grid-cols-3',
   pick: 'justify-center',
   feedback:
-    'course-erase-in rounded-[var(--radius-lg)] border-l-4 bg-[var(--color-surface)] px-4 py-3 text-sm',
+    'course-erase-in rounded-[var(--radius-lg)] border-2 bg-[var(--color-surface)] px-4 py-3 text-sm',
   feedbackGood: 'border-[var(--color-apple-green)]',
   feedbackBad: 'border-[var(--color-apple-red)]',
 } as const
@@ -188,7 +188,7 @@ export const BRANCHING = {
   path: 'flex flex-wrap gap-2 text-sm text-[var(--color-ink-subtle)]',
   pathStep: 'rounded-full border border-[var(--color-border)] px-3 py-1',
   ending:
-    'course-erase-in flex flex-col gap-2 rounded-[var(--radius-xl)] border-l-4 bg-[var(--color-surface)] p-5 shadow-[var(--shadow-scene)]',
+    'course-erase-in flex flex-col gap-2 rounded-[var(--radius-xl)] border-2 bg-[var(--color-surface)] p-5 shadow-[var(--shadow-scene)]',
   endingGood: 'border-[var(--color-apple-green)]',
   endingBad: 'border-[var(--color-apple-red)]',
   endingTitle: 'text-lg font-bold',
@@ -202,7 +202,7 @@ export const BRANCHING = {
 export const DISCORD_EXAMPLE = {
   figure: 'flex flex-col gap-2',
   frame:
-    'relative overflow-hidden rounded-[var(--radius-lg)] border-l-4 bg-[var(--discord-background)] py-1 text-body leading-[1.375rem] text-[var(--discord-text)] shadow-[var(--shadow-sm)]',
+    'relative overflow-hidden rounded-[var(--radius-lg)] border-2 bg-[var(--discord-background)] py-1 text-body leading-[1.375rem] text-[var(--discord-text)] shadow-[var(--shadow-sm)]',
   frameGood: 'border-[var(--color-apple-green)]',
   frameBad: 'border-[var(--color-apple-red)]',
   frameNeutral: 'border-[var(--discord-quote)]',
