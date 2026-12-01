@@ -11,7 +11,7 @@ import type { JoinStage } from '@/declarations/pwa/join'
 import type { InstallRoute, PushSupport } from '@/types/system/pwa'
 
 /**
- * Stage the device opens the talk on
+ * Opening stage of device
  * @param {Object} device - What the browser says
  * @return {JoinStage} - First stage
  */
@@ -29,7 +29,7 @@ const startStage = ({
   isSubscribed: boolean
   support: PushSupport | null
 }): JoinStage => {
-  if (route !== 'installed') return isInApp ? 'inApp' : route
+  if (route !== 'installed') return 'offer'
   if (!isSignedIn) return 'signIn'
   if (isSubscribed) return 'done'
   if (support === 'denied') return 'denied'
@@ -88,6 +88,12 @@ export const useJoinTalk = (isSignedIn: boolean, publicKey: string | null) => {
     setChosen(next)
   }
 
+  // Yes leads to the device steps
+  const accept = () => {
+    if (!route || route === 'installed') return
+    move(JOIN_ANSWERS.yes, flags?.[0] === '1' ? 'inApp' : route)
+  }
+
   const installNow = async () => {
     await install()
   }
@@ -110,6 +116,7 @@ export const useJoinTalk = (isSignedIn: boolean, publicKey: string | null) => {
     canPush: isSignedIn && push.support === 'available' && Boolean(publicKey),
     isBusy: push.isBusy,
     move,
+    accept,
     install: installNow,
     notify,
   }

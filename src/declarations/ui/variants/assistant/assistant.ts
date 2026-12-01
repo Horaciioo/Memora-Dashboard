@@ -51,6 +51,8 @@ export const ASSISTANT_STYLES = {
   slotLabel: 'text-micro font-bold tracking-wide text-[var(--color-ink-subtle)] uppercase',
   slotValue: 'min-w-0 truncate',
   slotPair: 'flex min-w-0 items-baseline gap-1.5',
+  // Control radius not pills
+  reply: 'max-w-full md:rounded-[var(--radius-md)]!',
   // Answers
   choices: 'flex flex-col gap-1',
   choice:

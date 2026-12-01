@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { useWritten } from '@/core/hooks/interaction/scenes/useWritten'
@@ -14,6 +15,12 @@ export interface MemoraTurnProps {
   text: string
   // Same speaker no name
   isFollow?: boolean
+  // Time Memora starts writing it
+  startAt?: number
+  // Relative wait before writing
+  delayMs?: number
+  // Already written long ago
+  isPast?: boolean
   children?: ReactNode
 }
 
@@ -21,14 +28,30 @@ export interface MemoraTurnProps {
  * One line from Memora
  * @param {string} text - Line shown
  * @param {boolean} [isFollow] - Continues the previous line
+ * @param {number} [startAt] - Time writing starts
+ * @param {boolean} [isPast] - Shown at once
+ * @param {number} [delayMs] - Wait from mount
  * @param {ReactNode} [children] - Details & answers
  * @return {JSX.Element}
  */
 
-export const MemoraTurn = ({ text, isFollow, children }: MemoraTurnProps) => {
+export const MemoraTurn = ({
+  text,
+  isFollow,
+  startAt,
+  delayMs,
+  isPast,
+  children,
+}: MemoraTurnProps) => {
   const length = mentionLength(text)
-  const written = useWritten(length)
+  // Fixed once when the line mounts
+  const [waitMs] = useState(() => delayMs ?? (startAt ? Math.max(0, startAt - Date.now()) : 0))
+  const typed = useWritten(isPast ? 0 : length, 0, waitMs)
+  const written = isPast ? length : typed
   const isDone = written >= length
+
+  // Queued lines stay unseen
+  if (waitMs > 0 && written === 0) return null
 
   return (
     <div className={cn(ASSISTANT_STYLES.memora, !isFollow && ASSISTANT_STYLES.groupBreak)}>

@@ -3,7 +3,7 @@ import { readInteger } from '@/declarations/configurations/readers'
 
 /**
  * Assistant behaviour
- * @type {{ debounceMs: number, maxChoices: number, idempotencyMinutes: number, nudgeFirstSeconds: number, nudgeEverySeconds: number, nudgeShowSeconds: number, typingMsPerChar: number, typingLeadMs: number, typingMinMs: number, typingMaxMs: number, eraseMsPerChar: number, draftPauseMs: number, handoffSeconds: number, maxPicks: number, paletteAsks: number, pickStaggerMs: number, thinkingMs: number, remindGapMinutes: number, liveAskEverySeconds: number, serviceLeadMinutes: number, bubbleGrowMs: number, bubbleExpandMs: number, liveDefaultHours: number, bubbleOpenMs: number, bubbleStaySeconds: number, bubbleReloadMs: number, closeSeconds: number, undoSeconds: number, pointLines: number, statsMaxDays: number, memoryTurns: number, maxBatch: number }}
+ * @type {{ debounceMs: number, maxChoices: number, idempotencyMinutes: number, nudgeFirstSeconds: number, nudgeEverySeconds: number, nudgeShowSeconds: number, typingMsPerChar: number, typingBurstMin: number, typingBurstMax: number, typingLeadMs: number, typingMinMs: number, typingMaxMs: number, eraseMsPerChar: number, draftPauseMs: number, handoffSeconds: number, maxPicks: number, paletteAsks: number, pickStaggerMs: number, thinkingMs: number, remindGapMinutes: number, liveAskEverySeconds: number, serviceLeadMinutes: number, bubbleGrowMs: number, bubbleExpandMs: number, liveDefaultHours: number, bubbleOpenMs: number, bubbleStaySeconds: number, bubbleReloadMs: number, closeSeconds: number, undoSeconds: number, pointLines: number, statsMaxDays: number, memoryTurns: number, maxBatch: number }}
  */
 
 export const ASSISTANT_SETTINGS = {
@@ -40,8 +40,19 @@ export const ASSISTANT_SETTINGS = {
   }),
   typingMsPerChar: readInteger(assistant.typingMsPerChar, {
     path: 'system/assistant.typingMsPerChar',
-    fallback: 5,
+    fallback: 12,
     min: 0,
+  }),
+  // Letters landing together
+  typingBurstMin: readInteger(assistant.typingBurstMin, {
+    path: 'system/assistant.typingBurstMin',
+    fallback: 2,
+    min: 1,
+  }),
+  typingBurstMax: readInteger(assistant.typingBurstMax, {
+    path: 'system/assistant.typingBurstMax',
+    fallback: 5,
+    min: 1,
   }),
   // Pause on dots before line
   typingLeadMs: readInteger(assistant.typingLeadMs, {

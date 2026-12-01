@@ -4,6 +4,8 @@
  */
 
 export type JoinStage =
+  | 'offer'
+  | 'later'
   | 'inApp'
   | 'apple'
   | 'appleOther'
@@ -23,24 +25,31 @@ export type JoinStage =
  */
 
 export const JOIN_LINES: Record<JoinStage, readonly string[]> = {
+  offer: [
+    'Salut, j’ai constaté que tu n’as pas installé l’App Memora !',
+    'Elle te serait très utile, notamment pour obtenir des notifications push directement sur ton téléphone.',
+    'On l’installe maintenant ? Ceci ne te prend qu’1 minute, promis !',
+  ],
+  later: ['Pas de souci ! Reviens sur ce lien quand tu veux, je serai là.'],
   inApp: [
-    'Salut ! On installe Memora sur ton téléphone ?',
-    'Tu es dans le navigateur d’une autre application, je ne peux pas m’installer d’ici.',
+    'Super ! Petit détail : tu es dans le navigateur d’une autre application, je ne peux pas m’installer d’ici.',
     'Copie le lien, puis colle-le dans Safari sur iPhone ou Chrome sur Android.',
   ],
   apple: [
-    'Salut ! On installe Memora sur ton iPhone ?',
-    'Touche le bouton Partager de Safari, le carré avec une flèche vers le haut.',
-    'Choisis « Sur l’écran d’accueil », puis « Ajouter ».',
+    'Super ! Touche le bouton Partager de Safari, le carré avec la flèche vers le haut.',
+    'Ensuite, choisis « Sur l’écran d’accueil », puis « Ajouter ».',
   ],
   appleOther: [
-    'Salut ! On installe Memora sur ton iPhone ?',
-    'Ça se passe dans Safari : copie le lien et ouvre-le là-bas.',
+    'Super ! Sur iPhone, ça se passe dans Safari.',
+    'Copie le lien et ouvre-le là-bas, je t’y attends.',
   ],
-  prompt: ['Salut ! On installe Memora ?', 'Ton appareil va juste te demander de confirmer.'],
+  prompt: [
+    'Super ! Touche « Installer Memora » juste en dessous.',
+    'Ton appareil te demandera simplement de confirmer.',
+  ],
   manual: [
-    'Salut ! On installe Memora ?',
-    'Ouvre le menu de ton navigateur et choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».',
+    'Super ! Ouvre le menu de ton navigateur.',
+    'Choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».',
   ],
   appleHelp: [
     'Fais défiler la liste du menu Partager, la ligne est parfois tout en bas.',
@@ -70,6 +79,7 @@ export const JOIN_LINES: Record<JoinStage, readonly string[]> = {
  */
 
 export const JOIN_ANSWERS = {
+  yes: 'Oui',
   copy: 'Copier le lien',
   install: 'Installer Memora',
   installed: 'C’est fait',
@@ -93,6 +103,8 @@ export const JOIN_STEPS = ['Installer', 'Se connecter', 'Notifications'] as cons
  */
 
 export const JOIN_STEP_OF: Record<JoinStage, number> = {
+  offer: 0,
+  later: 0,
   inApp: 0,
   apple: 0,
   appleOther: 0,
