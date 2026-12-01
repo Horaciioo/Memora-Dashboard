@@ -1,6 +1,6 @@
 import { fxStage, tickPowers } from '@/composites/play/golf/scene/fx/stage'
 import type { GolfPowerClock } from '@/composites/play/golf/scene/fx/stage'
-import { fxTimingOf } from '@/declarations/play/golf/fx'
+import { fxTimingOf } from '@/declarations/play/golf/look/fx'
 import { GolfPowers } from '@/utils/constants/games/golf'
 import type { GolfPowerName } from '@/utils/constants/games/play'
 

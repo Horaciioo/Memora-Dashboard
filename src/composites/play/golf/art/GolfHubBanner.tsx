@@ -1,5 +1,5 @@
 import { GolfLinks } from '@/composites/play/golf/art/golfLinks'
-import { GOLF_BANNER } from '@/declarations/play/golf/banner'
+import { GOLF_BANNER } from '@/declarations/play/golf/look/banner'
 import { PLAY_HUB } from '@/declarations/ui/variants'
 
 const ID = 'golf-hub'

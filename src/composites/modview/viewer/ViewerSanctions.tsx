@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import { Input } from '@/components/elements/forms/inputs/Input'
 import { useActionRunner } from '@/composites/modview/actions/useActionRunner'
-import { ReasonDialog } from '@/composites/modview/ReasonDialog'
+import { ReasonDialog } from '@/composites/modview/reasons/ReasonDialog'
 import type { ActRunner, GateCheck } from '@/composites/modview/types'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
 import { actionIntent } from '@/core/lib/modview/actions'

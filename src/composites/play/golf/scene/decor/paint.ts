@@ -5,8 +5,8 @@ import {
   GOLF_PAINT_PREFIX,
   GOLF_SHARED_PAINT,
   GOLF_TURF_PAINT,
-} from '@/declarations/play/golf/paint'
-import type { GolfPaintKey } from '@/declarations/play/golf/paint'
+} from '@/declarations/play/golf/look/paint'
+import type { GolfPaintKey } from '@/declarations/play/golf/look/paint'
 
 export type GolfPaint = Record<GolfPaintKey, Color>
 

@@ -1,6 +1,6 @@
 import { fxStage, sizeAt, squashAt } from '@/composites/play/golf/scene/fx/stage'
 import type { GolfPowerClock } from '@/composites/play/golf/scene/fx/stage'
-import { fxTimingOf } from '@/declarations/play/golf/fx'
+import { fxTimingOf } from '@/declarations/play/golf/look/fx'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 import { GolfPowers } from '@/utils/constants/games/golf'

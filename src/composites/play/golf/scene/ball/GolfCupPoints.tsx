@@ -7,7 +7,7 @@ import type { GolfPaint } from '@/composites/play/golf/scene/decor/paint'
 import type { GolfCup } from '@/core/lib/play/golf'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GOLF_WHITE } from '@/declarations/play/golf/palette'
+import { GOLF_WHITE } from '@/declarations/play/golf/look/palette'
 
 const { points } = GOLF_SCENE
 

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 
 import { ChatText } from '@/composites/modview/chat/ChatText'
-import { FoldToggle } from '@/composites/modview/FoldToggle'
+import { FoldToggle } from '@/composites/modview/layout/FoldToggle'
 import type { ActRunner, GateCheck } from '@/composites/modview/types'
 import { MODVIEW_COPY } from '@/declarations/modview/copy'
 import { ICONS } from '@/declarations/ui/glyphs/icons'

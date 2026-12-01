@@ -2,8 +2,8 @@
 
 import { useRef } from 'react'
 
-import { StreamTimers } from '@/composites/modview/StreamTimers'
-import { ModWindow, WindowEmpty } from '@/composites/modview/ModWindow'
+import { StreamTimers } from '@/composites/modview/stream/StreamTimers'
+import { ModWindow, WindowEmpty } from '@/composites/modview/layout/ModWindow'
 import { useWindowChrome } from '@/composites/modview/workspace/WindowChrome'
 import { useTwitchLatency } from '@/core/hooks/interaction/state/moderation/useTwitchLatency'
 import { MODVIEW_COPY } from '@/declarations/modview/copy'

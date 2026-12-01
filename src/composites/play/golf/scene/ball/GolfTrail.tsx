@@ -9,7 +9,7 @@ import type { Group, InstancedMesh } from 'three'
 import { GRID_UNIFORMS, gridCellOf } from '@/composites/play/golf/scene/decor/grid'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GOLF_WHITE } from '@/declarations/play/golf/palette'
+import { GOLF_WHITE } from '@/declarations/play/golf/look/palette'
 
 const { trail } = GOLF_SCENE
 const { physics } = GOLF_SETTINGS

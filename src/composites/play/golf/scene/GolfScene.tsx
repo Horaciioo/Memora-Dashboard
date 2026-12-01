@@ -43,7 +43,7 @@ import type {
 } from '@/core/lib/play/golf'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import type { GolfThemeName } from '@/declarations/play/golf/themes'
+import type { GolfThemeName } from '@/declarations/play/golf/look/themes'
 import { GOLF_SCENE_UI } from '@/declarations/ui/variants'
 import { GolfPowers } from '@/utils/constants/games/golf'
 

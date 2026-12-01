@@ -1,6 +1,6 @@
 import { useId } from 'react'
 
-import { GOLF_TROPHY_STARS } from '@/declarations/play/golf/ornament'
+import { GOLF_TROPHY_STARS } from '@/declarations/play/golf/look/ornament'
 import { GOLF_SCORECARD } from '@/declarations/ui/variants'
 
 const CUP = 'M16 9H48V24C48 34 41 41 32 41C23 41 16 34 16 24Z'

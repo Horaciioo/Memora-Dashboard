@@ -6,7 +6,7 @@ import { SegmentedControl } from '@/components/elements/actions/SegmentedControl
 import { DotMark } from '@/components/elements/display/text/Dotted'
 import { ActSentence } from '@/composites/modview/ActSentence'
 import { FlaggedText } from '@/composites/modview/automod/FlaggedText'
-import { WindowEmpty } from '@/composites/modview/ModWindow'
+import { WindowEmpty } from '@/composites/modview/layout/ModWindow'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
 import { MODVIEW_ACT_COPY, MODVIEW_COPY } from '@/declarations/modview/copy'
 import { MOD_ACTS } from '@/declarations/modview/registries'

@@ -1,6 +1,6 @@
 import { GolfLinks } from '@/composites/play/golf/art/golfLinks'
 import type { GameArtFrame } from '@/declarations/play/art/artFrames'
-import { GOLF_BANNER } from '@/declarations/play/golf/banner'
+import { GOLF_BANNER } from '@/declarations/play/golf/look/banner'
 
 /**
  * Game card of Golf, the links at sunset with the shot traced in the sky

@@ -2,69 +2,75 @@ import type { PermissionMeta } from '@/utils/constants/access/permissions/groups
 import {
   MEMBERS_PERMISSIONS,
   MEMBERS_PERMISSION_LIST,
-} from '@/utils/constants/access/permissions/members'
+} from '@/utils/constants/access/permissions/people/members'
 import {
   PROJECTS_PERMISSIONS,
   PROJECTS_PERMISSION_LIST,
-} from '@/utils/constants/access/permissions/projects'
+} from '@/utils/constants/access/permissions/work/projects'
 import {
   TASKS_PERMISSIONS,
   TASKS_PERMISSION_LIST,
-} from '@/utils/constants/access/permissions/tasks'
+} from '@/utils/constants/access/permissions/work/tasks'
 import {
   MEETINGS_PERMISSIONS,
   MEETINGS_PERMISSION_LIST,
-} from '@/utils/constants/access/permissions/meetings'
+} from '@/utils/constants/access/permissions/work/meetings'
 import {
   ABSENCES_PERMISSIONS,
   ABSENCES_PERMISSION_LIST,
-} from '@/utils/constants/access/permissions/absences'
+} from '@/utils/constants/access/permissions/work/absences'
 import {
   CALENDAR_PERMISSIONS,
   CALENDAR_PERMISSION_LIST,
-} from '@/utils/constants/access/permissions/calendar'
+} from '@/utils/constants/access/permissions/work/calendar'
 import {
   LIVECON_PERMISSIONS,
   LIVECON_PERMISSION_LIST,
-} from '@/utils/constants/access/permissions/livecon'
-import { LIVE_PERMISSIONS, LIVE_PERMISSION_LIST } from '@/utils/constants/access/permissions/live'
+} from '@/utils/constants/access/permissions/lives/livecon'
+import {
+  LIVE_PERMISSIONS,
+  LIVE_PERMISSION_LIST,
+} from '@/utils/constants/access/permissions/lives/live'
 import {
   SANCTIONS_PERMISSIONS,
   SANCTIONS_PERMISSION_LIST,
-} from '@/utils/constants/access/permissions/sanctions'
+} from '@/utils/constants/access/permissions/lives/sanctions'
 import {
   RECRUITMENT_PERMISSIONS,
   RECRUITMENT_PERMISSION_LIST,
-} from '@/utils/constants/access/permissions/recruitment'
+} from '@/utils/constants/access/permissions/programs/recruitment'
 import {
   ACADEMY_PERMISSIONS,
   ACADEMY_PERMISSION_LIST,
-} from '@/utils/constants/access/permissions/academy'
+} from '@/utils/constants/access/permissions/programs/academy'
 import {
   LEGACY_PERMISSIONS,
   LEGACY_PERMISSION_LIST,
-} from '@/utils/constants/access/permissions/legacy'
-import { PLAY_PERMISSIONS, PLAY_PERMISSION_LIST } from '@/utils/constants/access/permissions/play'
+} from '@/utils/constants/access/permissions/programs/legacy'
+import {
+  PLAY_PERMISSIONS,
+  PLAY_PERMISSION_LIST,
+} from '@/utils/constants/access/permissions/apps/play'
 import {
   UNBAN_PERMISSIONS,
   UNBAN_PERMISSION_LIST,
-} from '@/utils/constants/access/permissions/unban'
+} from '@/utils/constants/access/permissions/lives/unban'
 import {
   TEAMS_PERMISSIONS,
   TEAMS_PERMISSION_LIST,
-} from '@/utils/constants/access/permissions/teams'
+} from '@/utils/constants/access/permissions/people/teams'
 import {
   CONFIGURATION_PERMISSIONS,
   CONFIGURATION_PERMISSION_LIST,
-} from '@/utils/constants/access/permissions/configuration'
+} from '@/utils/constants/access/permissions/people/configuration'
 import {
   INTELLIGENCE_PERMISSIONS,
   INTELLIGENCE_PERMISSION_LIST,
-} from '@/utils/constants/access/permissions/intelligence'
+} from '@/utils/constants/access/permissions/apps/intelligence'
 import {
   ACCESS_PERMISSIONS,
   ACCESS_PERMISSION_LIST,
-} from '@/utils/constants/access/permissions/access'
+} from '@/utils/constants/access/permissions/people/access'
 
 // Every permission key, grouped by feature
 export const Permissions = {

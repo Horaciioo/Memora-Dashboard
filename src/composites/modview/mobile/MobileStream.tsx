@@ -2,8 +2,8 @@
 
 import { useState } from 'react'
 
-import { StreamTimers } from '@/composites/modview/StreamTimers'
-import { WindowEmpty } from '@/composites/modview/ModWindow'
+import { StreamTimers } from '@/composites/modview/stream/StreamTimers'
+import { WindowEmpty } from '@/composites/modview/layout/ModWindow'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import { MODVIEW_COPY } from '@/declarations/modview/copy'
 import { MODVIEW_MOBILE_COPY as COPY } from '@/declarations/modview/mobile'

@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react'
 
-import { FoldToggle } from '@/composites/modview/FoldToggle'
+import { FoldToggle } from '@/composites/modview/layout/FoldToggle'
 import { voteClock, voteTimeLeft } from '@/core/lib/modview/votes/poll'
 import { MODVIEW_VOTE_COPY } from '@/declarations/modview/copy'
 import type { LucideIcon } from '@/declarations/ui/glyphs/icons'

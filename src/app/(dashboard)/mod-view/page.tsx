@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 
-import { ModViewPreview } from '@/composites/modview/ModViewPreview'
+import { ModViewPreview } from '@/composites/modview/layout/ModViewPreview'
 import { listOpenLives } from '@/core/services/lives/LiveService'
 import { ROUTES } from '@/declarations/navigation'
 import { MODVIEW_COPY } from '@/declarations/modview/copy'

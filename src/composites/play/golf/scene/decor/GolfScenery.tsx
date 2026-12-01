@@ -9,8 +9,8 @@ import type { GolfPaint } from '@/composites/play/golf/scene/decor/paint'
 import { holeSeed, seededRandom } from '@/composites/play/golf/scene/random'
 import type { GolfHole } from '@/core/lib/play/golf'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
-import { GOLF_THEMES } from '@/declarations/play/golf/themes'
-import type { GolfThemeName } from '@/declarations/play/golf/themes'
+import { GOLF_THEMES } from '@/declarations/play/golf/look/themes'
+import type { GolfThemeName } from '@/declarations/play/golf/look/themes'
 
 const { sky, stars } = GOLF_SCENE
 

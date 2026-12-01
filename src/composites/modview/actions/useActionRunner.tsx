@@ -3,7 +3,7 @@
 import { useCallback, useState } from 'react'
 
 import { Toggle } from '@/components/elements/forms/inputs/Toggle'
-import { ReasonDialog } from '@/composites/modview/ReasonDialog'
+import { ReasonDialog } from '@/composites/modview/reasons/ReasonDialog'
 import type { ActRunner } from '@/composites/modview/types'
 import { actionIntent, actionLabel, isHarsh, needsReason } from '@/core/lib/modview/actions'
 import type { ActionTarget } from '@/core/lib/modview/actions'

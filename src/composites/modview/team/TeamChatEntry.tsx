@@ -1,6 +1,6 @@
 'use client'
 
-import { PanelButton } from '@/composites/modview/SidebarPanelButton'
+import { PanelButton } from '@/composites/modview/layout/SidebarPanelButton'
 import { TeamChatPanel } from '@/composites/modview/team/TeamChatPanel'
 import { useTeamChatAlerts } from '@/core/hooks/data/lives/chat/useTeamChatAlerts'
 import { canSeeScope } from '@/core/lib/lives/chat/teamChat'

@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
 import { FlaggedText } from '@/composites/modview/automod/FlaggedText'
-import { WindowEmpty } from '@/composites/modview/ModWindow'
+import { WindowEmpty } from '@/composites/modview/layout/ModWindow'
 import { SuggestionThread } from '@/composites/modview/suggestions/SuggestionThread'
 import type { ActRunner, GateCheck } from '@/composites/modview/types'
 import type { Suggestion } from '@/core/lib/modview/moderation/suggest'

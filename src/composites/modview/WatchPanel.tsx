@@ -2,7 +2,7 @@
 
 import { ModActionTools } from '@/composites/modview/actions/ModActionTools'
 import { FlaggedText } from '@/composites/modview/automod/FlaggedText'
-import { WindowEmpty } from '@/composites/modview/ModWindow'
+import { WindowEmpty } from '@/composites/modview/layout/ModWindow'
 import type { ActRunner, GateCheck } from '@/composites/modview/types'
 import type { Watchlist } from '@/core/hooks/interaction/state/moderation/useWatchlist'
 import { MODVIEW_WATCH_COPY as COPY } from '@/declarations/modview/settings/watch'

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { forbidden } from 'next/navigation'
-import { ModViewPreview } from '@/composites/modview/ModViewPreview'
+import { ModViewPreview } from '@/composites/modview/layout/ModViewPreview'
 import { readDemoPanel } from '@/core/services/lives/modview/PreviewService'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { MODVIEW_PREVIEW_COPY } from '@/declarations/modview/demo/preview'

@@ -1,6 +1,6 @@
 import { createRegistry } from '@/core/lib/registry'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
-import type { GolfThemeName } from '@/declarations/play/golf/themes'
+import type { GolfThemeName } from '@/declarations/play/golf/look/themes'
 import { BOINGTOWN_HOLES } from '@/declarations/play/golf/courses/boingtown'
 import { CANDY_HOLES } from '@/declarations/play/golf/courses/candy'
 import { DROPPINHIT_HOLES } from '@/declarations/play/golf/courses/droppinhit'

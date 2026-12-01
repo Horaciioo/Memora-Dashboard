@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-import { FloatingRail } from '@/composites/modview/FloatingRail'
+import { FloatingRail } from '@/composites/modview/layout/FloatingRail'
 import { OffenseRail } from '@/composites/modview/sanctions/OffenseRail'
 import { WatchPanel } from '@/composites/modview/WatchPanel'
 import type { WatchPanelProps } from '@/composites/modview/WatchPanel'
