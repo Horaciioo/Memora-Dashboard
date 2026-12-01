@@ -40,7 +40,7 @@ export const RECAP_STYLES = {
   bubbleLine: 'text-body font-semibold',
   bubbleRow: 'flex flex-wrap gap-2',
   bubbleDone:
-    'cursor-pointer rounded-full bg-[var(--color-brand)] px-4 py-2 text-sm font-semibold text-[var(--color-on-accent)] transition-opacity hover:opacity-90',
+    'cursor-pointer rounded-full bg-[var(--color-brand)] px-4 py-2 text-sm font-semibold text-[var(--color-on-accent)] transition-colors hover:bg-[var(--color-brand-700)]',
   bubbleSkip:
     'cursor-pointer rounded-full border border-[var(--color-border)] px-4 py-2 text-sm font-semibold transition-colors hover:bg-[var(--color-hover)]',
 } as const

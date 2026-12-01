@@ -64,7 +64,8 @@ export const ASSISTANT_STYLES = {
   checkMaster: 'mb-1 border-b border-[var(--color-border)] rounded-b-none pb-3 font-bold',
   checkBox:
     'flex size-5 shrink-0 items-center justify-center rounded-[0.4rem] border-2 border-[var(--color-border-strong)] transition-colors duration-150',
-  checkBoxOn: 'border-[var(--color-brand-600)] bg-[var(--color-brand-600)] text-white',
+  checkBoxOn:
+    'border-[var(--color-brand-600)] bg-[var(--color-brand-600)] text-[var(--color-on-brand)]',
   checkGlyph: 'size-3.5',
   checkGo: 'mt-2 self-start rounded-full',
   // Slider of a percentage, under Memora's question
@@ -82,7 +83,7 @@ export const ASSISTANT_STYLES = {
   pill: 'min-w-24 justify-center rounded-full',
   // A reply is written like a link, the member clicks it as they would type it
   answer:
-    'group flex w-fit cursor-pointer gap-2 text-left text-body font-semibold text-[var(--color-ink-accent)] transition-opacity duration-150 hover:opacity-70 focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
+    'group flex w-fit cursor-pointer gap-2 text-left text-body font-semibold text-[var(--color-ink-accent)] hover:[&_span]:decoration-2 focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
   // The dash leads each reply and stays out of the underline
   answerLabel: 'underline decoration-1 underline-offset-4',
   link: 'flex w-fit max-w-full cursor-pointer items-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-left text-sm font-semibold shadow-[var(--shadow-sm)] transition-colors duration-150 hover:bg-[var(--color-hover)] focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
@@ -131,6 +132,6 @@ export const ASSISTANT_BUBBLE_STYLES = {
     'flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-[var(--color-ink-subtle)] transition-colors hover:bg-[var(--color-hover)] focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
   closeGlyph: 'size-4',
   enter:
-    'flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--color-brand)] text-[var(--color-on-accent)] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
+    'flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--color-brand)] text-[var(--color-on-accent)] transition-colors hover:bg-[var(--color-brand-700)] focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
   enterGlyph: 'size-5',
 } as const

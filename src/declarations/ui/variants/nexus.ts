@@ -43,7 +43,7 @@ export const NEXUS_STYLES = {
   action:
     'rounded-[var(--radius-sm)] px-1.5 py-0.5 text-[var(--color-ink-subtle)] hover:bg-[var(--color-hover)] hover:text-[var(--color-ink)]',
   actionFilled:
-    'rounded-[var(--radius-sm)] bg-[var(--color-ink)] px-2 py-0.5 text-[var(--color-page)] hover:opacity-90',
+    'rounded-[var(--radius-sm)] bg-[var(--color-ink)] px-2 py-0.5 text-[var(--color-page)] transition-shadow hover:shadow-[0_0_0_3px_var(--color-focus-halo)]',
   levelInfo: 'text-[var(--color-ink)]',
   levelWarning: 'text-[var(--color-warning)]',
   levelError: 'text-[var(--color-danger)]',
