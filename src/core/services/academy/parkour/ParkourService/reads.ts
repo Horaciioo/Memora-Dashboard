@@ -3,6 +3,7 @@ import { livesBeforeReview, resolvePhase } from '@/core/lib/academy/journey/park
 import type { ParkourPhase } from '@/core/lib/academy/journey/parkour'
 import { prisma } from '@/core/lib/db'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
+import { syncJuniorLives } from '@/core/services/academy/parkour/LiveCountService'
 import {
   thresholds,
   toParkourJunior,
@@ -31,7 +32,17 @@ import {
  */
 
 export const readParkour = async (juniorId: string, scope: AcademyScope): Promise<ParkourView> => {
-  const row = await loadJunior(juniorId, scope)
+  let row = await loadJunior(juniorId, scope)
+
+  // Recount keeps timeline & tab equal
+  if (
+    row.status === AcademyJuniorStatuses.Active &&
+    row.session.status === AcademySessionStatuses.Running
+  ) {
+    if ((await syncJuniorLives([row.accountId])).includes(row.id)) {
+      row = await loadJunior(juniorId, scope)
+    }
+  }
   const phase = phaseOf(row)
   const isPlanned = row.session.status !== AcademySessionStatuses.Running
 
