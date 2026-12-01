@@ -31,7 +31,7 @@ import { loadJunior, responsablesOf } from '@/core/services/academy/parkour/Park
 import type { ParkourRow } from '@/core/services/academy/parkour/ParkourService/shared'
 
 // Column with moment junior entered check-in
-const DUE_COLUMNS = {
+export const DUE_COLUMNS = {
   [AcademyStages.ReviewOne]: 'reviewOneDueAt',
   [AcademyStages.ReviewFinal]: 'reviewFinalDueAt',
 } as const
@@ -49,7 +49,7 @@ const REVIEW_PURPOSES_BY_STAGE = {
  * @return {Promise<void>} - Planned
  */
 
-const planReview = async (row: ParkourRow, stage: AcademyStageName): Promise<void> => {
+export const planReview = async (row: ParkourRow, stage: AcademyStageName): Promise<void> => {
   if (!row.referentId) return
 
   const purpose = REVIEW_PURPOSES_BY_STAGE[stage as keyof typeof REVIEW_PURPOSES_BY_STAGE]

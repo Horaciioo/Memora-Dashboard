@@ -21,3 +21,9 @@ export {
   openDepartures,
   publishDeparture,
 } from '@/core/services/academy/parkour/ParkourService/outcome'
+export {
+  placeJunior,
+  forceReviews,
+  remindReferents,
+  recountStages,
+} from '@/core/services/academy/parkour/ParkourService/steer'

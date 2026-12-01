@@ -7,6 +7,7 @@ import { FileTabs } from '@/components/structures/page/file/FileTabs'
 import { LaunchPimButton } from '@/composites/academy/LaunchPimButton'
 import { DecisionFlow } from '@/composites/academy/review/DecisionFlow'
 import { ReviewFlow } from '@/composites/academy/review/ReviewFlow'
+import { AdminTab } from '@/composites/academy/session/AdminTab'
 import { CalendarTab } from '@/composites/academy/session/CalendarTab'
 import { GlossaryTab } from '@/composites/academy/session/GlossaryTab'
 import { JuniorsTab } from '@/composites/academy/session/JuniorsTab'
@@ -25,6 +26,7 @@ import { CopyInviteLink } from '@/composites/onboarding/CopyInviteLink'
 import { decisionQueue, reviewQueue } from '@/core/lib/academy/queues'
 import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
+import { STEERING_COPY } from '@/declarations/academy/steering'
 import { ROUTES } from '@/declarations/navigation'
 import { SESSION_FILE_COPY } from '@/declarations/ui/copy'
 import { ICONS, isIconName } from '@/declarations/ui/glyphs/icons'
@@ -122,6 +124,13 @@ const SessionBody = ({ activity }: { activity: ActivityEntry[] }) => {
             label: ACADEMY_COPY.tabGlossary,
             icon: 'glossary',
             render: () => <GlossaryTab />,
+          },
+          {
+            value: 'admin',
+            label: STEERING_COPY.tab,
+            icon: 'settings',
+            visible: can.lead,
+            render: () => <AdminTab />,
           },
           {
             value: 'logs',

@@ -38,7 +38,7 @@ export const SKILL_GRID = {
   toggleSpacer: 'size-6 shrink-0',
   toggleGlyph: 'size-4 transition-transform',
   toggleOpen: 'rotate-180',
-  name: 'min-w-32 flex-1 truncate text-sm font-medium',
+  name: 'min-w-32 flex-1 text-sm font-medium break-words',
   bar: 'shrink-0',
   stamp: 'hidden text-xs whitespace-nowrap text-[var(--color-ink-subtle)] md:block',
   description: 'pb-3 pl-9 text-xs leading-relaxed text-[var(--color-ink-subtle)]',

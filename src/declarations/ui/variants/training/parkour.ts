@@ -42,6 +42,9 @@ export const ACCOMPANIED_LIVES = {
   glyph: 'h-5 w-5 shrink-0',
   body: 'flex min-w-0 flex-1 flex-col',
   creator: 'text-sm font-bold',
+  figure: 'font-bold tabular-nums',
+  figureZero: 'font-normal text-[var(--color-ink-subtle)]',
+  tallies: 'flex flex-wrap items-center justify-end gap-x-4 gap-y-1',
   title: 'truncate text-xs text-[var(--color-ink-subtle)]',
   date: 'shrink-0 text-xs text-[var(--color-ink-subtle)]',
 } as const

@@ -61,6 +61,13 @@ export const ACADEMY_ROUTES = {
 
   sessionSecondPeriod: (id: string) => `/api/academy/${id}/period-2`,
   /**
+   * Session steering path
+   * @param id - Entity ID
+   * @return - Route path
+   */
+
+  sessionSteer: (id: string) => `/api/academy/${id}/steer`,
+  /**
    * Junior path
    * @param id - Entity ID
    * @return - Route path

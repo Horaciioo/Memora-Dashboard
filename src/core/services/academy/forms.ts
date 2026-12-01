@@ -6,6 +6,7 @@ import { functionOptions, rowsToOptions, toOptions } from '@/core/lib/forms/opti
 import { teamOptions, withSeated } from '@/core/services/work/shared'
 import { REFERENT_FUNCTION } from '@/declarations/reference/fixed'
 import { ACADEMY_FIELD_COPY } from '@/declarations/academy/copy'
+import { FORM_GROUPS } from '@/declarations/ui/copy'
 import {
   ACADEMY_STAGE_REGISTRY,
   ACADEMY_SESSION_STATUS_REGISTRY,
@@ -177,12 +178,14 @@ export const REVIEW_FIELDS: FieldDefinition[] = [
     name: 'feeling',
     kind: 'textarea',
     label: ACADEMY_FIELD_COPY.feeling,
+    group: FORM_GROUPS.details,
     maxLength: FORM_SETTINGS.noteMaxLength,
   },
   {
     name: 'summary',
     kind: 'markdown',
     label: ACADEMY_FIELD_COPY.reviewSummary,
+    group: FORM_GROUPS.message,
     required: true,
     maxLength: FORM_SETTINGS.markdownMaxLength,
   },
