@@ -39,7 +39,7 @@ export const AssistantDock = ({ viewContext }: AssistantDockProps) => {
   const { shortcuts, groups } = useRailEntries(viewContext)
   const isOpen = greeting !== null
   // Memora Intelligence chat on page
-  const isIntelligence = usePathname() === ROUTES.intelligence
+  const isIntelligence = usePathname().startsWith(ROUTES.intelligence)
   const dockRef = useRef<HTMLDivElement>(null)
   useOutsideDismiss(isOpen, dockRef, close)
   // Creations of pages reached

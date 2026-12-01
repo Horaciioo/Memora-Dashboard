@@ -22,7 +22,7 @@ export const LiveAskHost = () => {
   const { payload, seen, markSeen, reload } = useLiveAsks()
   const isChatOpen = useAssistantDock((state) => state.greeting !== null)
   // Memora Intelligence talk continues
-  const isIntelligence = usePathname() === ROUTES.intelligence
+  const isIntelligence = usePathname().startsWith(ROUTES.intelligence)
   // Sent away by cross for visit
   const [sentAway, setSentAway] = useState<string[]>([])
   const gone = (key: string) => seen.includes(key) || sentAway.includes(key)

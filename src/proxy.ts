@@ -16,6 +16,7 @@ import { WORKER_FILE } from '@/declarations/pwa/worker'
 const PUBLIC_PATHS: string[] = [
   ROUTES.login,
   ROUTES.welcome,
+  ROUTES.app,
   ROUTES.privacy,
   ROUTES.offline,
   ROUTES.status,

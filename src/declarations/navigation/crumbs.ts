@@ -47,6 +47,7 @@ export const SEGMENT_LABELS: Record<string, string> = {
   marsha: 'Marsha Bots',
   unban: 'Débannissement',
   intelligence: 'Memora Intelligence',
+  app: 'Application',
   notifications: 'Notifications',
   administration: 'Console admin',
   maturity: 'Maturité',

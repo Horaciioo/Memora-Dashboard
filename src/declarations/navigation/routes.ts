@@ -15,6 +15,8 @@ export const ROUTES = {
   privacy: '/privacy',
   offline: '/offline',
   integration: (token: string) => `/integration/${token}`,
+  // Install link to share
+  app: '/app',
   welcome: '/welcome',
   welcomeLink: (token: string) => `/welcome/${token}`,
   exercise: (token: string) => `/exercise/${token}`,
@@ -66,6 +68,7 @@ export const ROUTES = {
   unbanRequest: (id: string) => `/moderation/unban/${id}`,
   unbanPublic: (slug: string) => `/${slug}/contest`,
   intelligence: '/intelligence',
+  intelligenceApp: '/intelligence/app',
   notifications: '/notifications',
   administration: '/administration',
   maturity: '/maturity',

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { redirect } from 'next/navigation'
 import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { HomeAssistantWelcome } from '@/composites/personal/HomeAssistantWelcome'
 import { HomeBirthdays } from '@/composites/personal/HomeBirthdays'
@@ -16,6 +17,7 @@ import { readBeacon } from '@/core/services/lives/LiveService'
 import { hasNewSpecialisations } from '@/core/services/academy/training/CurriculumService'
 import { listReviewQueue } from '@/core/services/absences/AbsenceService'
 import { myRollCalls } from '@/core/services/calendar/attendance'
+import { isAppTalkDue } from '@/core/services/push/appTalk'
 import { upcomingBirthdays } from '@/core/services/personal/HomeService'
 import { upcomingPlans } from '@/core/services/personal/HomePlanService'
 import { myTasks } from '@/core/services/personal/TaskInboxService'
@@ -24,6 +26,7 @@ import { isPushConfigured, VAPID_KEYS } from '@/declarations/pwa/vapid'
 import { TOUR_BEACONS } from '@/declarations/tour/beacons'
 import { beaconProps } from '@/declarations/ui/decor/beacons'
 import { PERSONAL_COPY } from '@/declarations/personal/copy'
+import { ROUTES } from '@/declarations/navigation'
 import { HOME_BOARD, HOME_FLOW } from '@/declarations/ui/variants'
 import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
 import { Permissions } from '@/utils/constants/access/permissions'
@@ -37,6 +40,8 @@ export const metadata: Metadata = { title: PERSONAL_COPY.title }
 
 export default async function DashboardPage() {
   const { session, access, scope } = await requireUser()
+  // Unreachable members talk first
+  if (await isAppTalkDue(session)) redirect(ROUTES.intelligenceApp)
   const perimeter = await scope()
 
   const canReview = access.can(Permissions.AbsenceReview)

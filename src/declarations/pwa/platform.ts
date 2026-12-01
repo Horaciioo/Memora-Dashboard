@@ -18,3 +18,6 @@ export const APPLE_MOBILE = { agent: /iPad|iPhone|iPod/, desktopPlatform: 'MacIn
  */
 
 export const APPLE_OTHER_BROWSERS = /CriOS|FxiOS|EdgiOS|OPiOS/
+
+// Browsers hosted inside another app
+export const IN_APP_BROWSERS = /Discord|Instagram|FBAN|FBAV|Snapchat|TikTok|; wv\)/

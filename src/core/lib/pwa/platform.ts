@@ -1,4 +1,9 @@
-import { APPLE_MOBILE, APPLE_OTHER_BROWSERS, STANDALONE_QUERY } from '@/declarations/pwa/platform'
+import {
+  APPLE_MOBILE,
+  APPLE_OTHER_BROWSERS,
+  IN_APP_BROWSERS,
+  STANDALONE_QUERY,
+} from '@/declarations/pwa/platform'
 import type { PushSupport } from '@/types/system/pwa'
 
 /**
@@ -52,3 +57,10 @@ export const decodeKey = (value: string): Uint8Array<ArrayBuffer> => {
 
   return Uint8Array.from(binary, (char) => char.charCodeAt(0))
 }
+
+/**
+ * Page opened inside another application
+ * @return {boolean} - Cannot install from here
+ */
+
+export const isInAppBrowser = (): boolean => IN_APP_BROWSERS.test(navigator.userAgent)

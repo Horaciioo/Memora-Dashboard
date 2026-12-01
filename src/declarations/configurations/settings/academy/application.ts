@@ -4,7 +4,7 @@ import { maxPerPage } from '@/declarations/configurations/settings/forms/paginat
 
 /**
  * Installed application
- * @type {{ installHintVisits: number, updateCheckMs: number, dockSlots: number, pushTtlSeconds: number, pushRecipientsPerJob: number, journalPageSize: number }}
+ * @type {{ installHintVisits: number, appTalkLaterHours: number, updateCheckMs: number, dockSlots: number, pushTtlSeconds: number, pushRecipientsPerJob: number, journalPageSize: number }}
  */
 
 export const APPLICATION_SETTINGS = {
@@ -13,6 +13,13 @@ export const APPLICATION_SETTINGS = {
     path: 'system/application.installHintVisits',
     fallback: 3,
     min: 1,
+  }),
+  // Quiet time after Later
+  appTalkLaterHours: readInteger(application.appTalkLaterHours, {
+    path: 'system/application.appTalkLaterHours',
+    fallback: 12,
+    min: 1,
+    max: 168,
   }),
   // Gap between two update checks
   updateCheckMs: readInteger(application.updateCheckMs, {
