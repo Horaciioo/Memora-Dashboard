@@ -18,6 +18,9 @@ export interface NotificationSentence {
   after: string
 }
 
+// Sentence already punctuated
+const CLOSED = /[.!?…]$/
+
 /**
  * Read a notification as a sentence: "<actor> <lead> <verb> <trail>", or, for a kind addressed
  * to the member, its lead alone with the subject worked in
@@ -32,7 +35,10 @@ export const notificationSentence = (
   actor: string,
   subject: string | null
 ): NotificationSentence => {
-  const after = kind.trail ? ` ${kind.trail}.` : '.'
+  const trail = kind.trail ? ` ${kind.trail}` : ''
+  // Its own punctuation closes it
+  const stop = CLOSED.test(trail || kind.verb) ? '' : '.'
+  const after = `${trail}${stop}`
 
   if (kind.addressed) {
     return { before: `${kind.lead.replace('{subject}', subject ?? '')} `, verb: kind.verb, after }
