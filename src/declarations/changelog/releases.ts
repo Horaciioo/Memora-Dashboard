@@ -146,6 +146,10 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         permission: Permissions.AcademyRead,
         text: 'Amélioration du décompte des lives d’un junior : il est calculé comme dans l’onglet des présences, pour afficher partout les mêmes chiffres.',
       },
+      {
+        tag: ChangelogTags.Fixed,
+        text: 'Correction d’un bug où la barre du haut d’une page défilait avec son contenu au lieu de rester en place.',
+      },
     ],
   },
   {
