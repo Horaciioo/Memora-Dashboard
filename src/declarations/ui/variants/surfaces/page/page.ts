@@ -13,7 +13,7 @@ export const PAGE_STYLES = {
     'relative -mx-4 -mt-6 h-[var(--banner-h)] sm:-mx-6 sm:-mt-8 md:absolute md:inset-x-0 md:top-0 md:m-0 print:hidden',
   // Page colour bar on banner
   bannerBar:
-    'absolute inset-x-0 top-0 z-10 hidden h-11 items-center justify-between gap-3 bg-[var(--color-page)] px-5 text-[var(--color-ink)] sm:px-6 md:flex md:h-14 md:pt-3',
+    'absolute inset-x-0 top-0 z-30 hidden h-11 items-center justify-between gap-3 bg-[var(--color-page)] px-5 text-[var(--color-ink)] sm:px-6 md:fixed md:inset-x-auto md:right-3 md:left-[var(--shell-sidebar-w)] md:flex md:h-14 md:pt-3 md:transition-[left] md:duration-[var(--motion-duration-panel)] motion-reduce:transition-none',
   // Slot for page options
   bannerOptions: 'flex shrink-0 items-center gap-0.5',
   barButton:
