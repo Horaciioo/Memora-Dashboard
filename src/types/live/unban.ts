@@ -1,4 +1,3 @@
-import type { IntegrationCreator } from '@/types/people/onboarding'
 import type { UnbanStatusName } from '@/utils/constants/live/unban'
 import type { UnbanActionName } from '@/core/lib/unban/actions'
 import type { UnbanAnswer, UnbanFormSnapshot } from '@/declarations/unban/form'
