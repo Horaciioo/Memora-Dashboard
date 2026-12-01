@@ -43,6 +43,16 @@
     "floor": 20,
     "margin": 15
   },
+  "mistral": {
+    "endpoint": "https://api.mistral.ai/v1/chat/completions",
+    "model": "mistral-small-latest",
+    "maxTokens": 220,
+    "temperature": 0.4,
+    "timeoutMs": 8000,
+    "pauseMinutes": 15,
+    "maxLines": 4,
+    "lineMaxLength": 280
+  },
   "chat": {
     "phrase": 60,
     "group": 50,

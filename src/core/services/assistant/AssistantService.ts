@@ -43,7 +43,7 @@ import { resolveLive } from '@/core/services/assistant/topics/lives'
 import { resolveLogs } from '@/core/services/assistant/topics/logs'
 import { resolveNavigation } from '@/core/services/assistant/actions/navigation'
 import { resolveRecord } from '@/core/services/assistant/actions/records'
-import { chatReply } from '@/core/services/assistant/chat'
+import { freeReply } from '@/core/services/assistant/free'
 import { askChoice, notUnderstood, refuse } from '@/core/services/assistant/reply'
 import type { Resolver, ResolverContext } from '@/core/services/assistant/reply'
 import { resolveCreateTask } from '@/core/services/assistant/topics/tasks'
@@ -125,7 +125,7 @@ export const interpret = async (
     intent: request.filled.intent,
   })
   // No intent: she chats instead of giving up
-  if (!parsed.intent) return chatReply(request.text, request.pathname, context.session.displayName)
+  if (!parsed.intent) return freeReply(request.text, request.pathname, context.session)
 
   // Two readings too close: the member picks one
   if (parsed.rivals.length > 0) {
