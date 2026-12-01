@@ -1,6 +1,4 @@
-import { OutcomeNames } from '@/declarations/reference/fixed'
-import { AnswerAppreciations, RecruitmentOwners } from '@/utils/constants/organisation/recruitment'
-import type { AnswerAppreciationName } from '@/utils/constants/organisation/recruitment'
+import { RecruitmentOwners } from '@/utils/constants/organisation/recruitment'
 
 /**
  * Last step closed by the form
@@ -13,25 +11,6 @@ export const INTEGRATION_STEP = {
   owner: RecruitmentOwners.Responsable,
   required: true,
 } as const
-
-/**
- * Verdicts closing an interview
- * @type {readonly { outcome: string, label: string, tone: AnswerAppreciationName }[]}
- */
-
-export const DELIBERATION_VERDICTS: readonly {
-  outcome: string
-  label: string
-  tone: AnswerAppreciationName
-}[] = [
-  { outcome: OutcomeNames.Favorable, label: 'Avis favorable', tone: AnswerAppreciations.Like },
-  { outcome: OutcomeNames.Mixed, label: 'Avis mitigé', tone: AnswerAppreciations.Neutral },
-  {
-    outcome: OutcomeNames.Unfavorable,
-    label: 'Avis défavorable',
-    tone: AnswerAppreciations.Dislike,
-  },
-]
 
 /**
  * Headings the issues are sorted under

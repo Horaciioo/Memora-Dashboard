@@ -58,18 +58,3 @@ export const LIVE_TILE = {
   actions:
     'mt-auto grid grid-cols-2 gap-x-2 gap-y-5 *:w-full [&>*:first-child]:relative [&>*:first-child]:col-span-2 [&>*:last-child:nth-child(even)]:col-span-2 [&>*:first-child]:after:absolute [&>*:first-child]:after:inset-x-0 [&>*:first-child]:after:-bottom-2.5 [&>*:first-child]:after:h-px [&>*:first-child]:after:bg-[var(--color-border)] [&>*:not(:first-child)]:border [&>*:not(:first-child)]:border-[var(--color-border)]',
 } as const
-
-/**
- * Live closed within the day
- * @type {Record<string, string>}
- */
-
-export const LIVE_RECENT = {
-  list: 'grid grid-cols-1 gap-4 lg:grid-cols-2',
-  root: 'flex flex-wrap items-center gap-4 rounded-[var(--radius-xl)] border border-[var(--color-border)] card-surface px-4 py-3 shadow-[var(--shadow-sm)]',
-  identity: 'flex min-w-0 flex-1 flex-col',
-  title: 'truncate font-bold tracking-tight',
-  meta: 'text-xs text-[var(--color-ink-subtle)]',
-  hint: 'text-xs text-[var(--color-caution)]',
-  actions: 'flex shrink-0 flex-wrap items-center gap-2',
-} as const
