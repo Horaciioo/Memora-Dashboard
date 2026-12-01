@@ -63,10 +63,11 @@ const chaptersToTell = async (): Promise<RecapChapter[]> => {
 }
 
 // Opens by asking which subject first
-const open: ScenarioStep = async ({ name }) => {
+const open: ScenarioStep = async ({ name, data }) => {
   const chapters = await chaptersToTell()
   useRecapAgenda.getState().set(chapters.map(({ chapter }) => chapter))
-  const hello = greetingFor(name)
+  // Bubble sentence opens the talk
+  const hello = data.question || greetingFor(name)
   if (chapters.length === 0) {
     return { say: [hello, varied('recap.nothing', RECAP_VARIANTS.nothing)] }
   }

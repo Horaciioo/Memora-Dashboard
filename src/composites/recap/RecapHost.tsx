@@ -3,12 +3,16 @@
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 
+import { RecapBubble } from '@/composites/recap/RecapBubble'
+
 import { RecapGuideHost } from '@/composites/recap/RecapGuideHost'
 import { useRecapPresence } from '@/core/hooks/data/system/useRecapPresence'
 import { varied } from '@/core/lib/assistant/language/variants'
 import { useAssistantDock } from '@/core/store/assistantDock'
 import { useRecapStore } from '@/core/store/recap'
 import { RECAP_VARIANTS } from '@/declarations/assistant/variants/recap'
+import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
+import { Permissions } from '@/utils/constants/access/permissions'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import { ROUTES } from '@/declarations/navigation'
 import { SECOND_MS } from '@/utils/constants/time'
@@ -23,6 +27,8 @@ export const RecapHost = () => {
   const router = useRouter()
   const pathname = usePathname()
   const shownCount = useRecapStore((state) => state.shownCount)
+  const { can } = useAuthContext()
+  const hasPage = can(Permissions.IntelligenceUse)
 
   // Recap by hand leads to page
   useEffect(() => {
@@ -33,6 +39,9 @@ export const RecapHost = () => {
 
       return
     }
+
+    // Bubble speaks for them
+    if (hasPage) return
 
     const say = useAssistantDock.getState().say
     say(varied('recap.waiting', RECAP_VARIANTS.waiting))
@@ -45,5 +54,10 @@ export const RecapHost = () => {
     // Only a new recap speaks
   }, [shownCount])
 
-  return <RecapGuideHost />
+  return (
+    <>
+      <RecapGuideHost />
+      <RecapBubble />
+    </>
+  )
 }
