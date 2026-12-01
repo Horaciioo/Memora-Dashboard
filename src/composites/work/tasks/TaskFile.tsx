@@ -5,7 +5,7 @@ import { RecordId } from '@/components/elements/display/RecordId'
 import { OptionMark } from '@/components/elements/forms/selects/OptionMark'
 import { Status } from '@/components/elements/display/Status'
 import { CreatorLabels, ProjectLabel } from '@/components/elements/display/RecordLabel'
-import { pickedOptions } from '@/core/lib/forms/options'
+import { pickedOptions, selectedOption } from '@/core/lib/forms/options'
 import { usePageFocus } from '@/core/hooks/data/system/usePageFocus'
 import { WorkComments } from '@/composites/work/WorkComments'
 import { OverdueMark } from '@/composites/work/tasks/OverdueMark'
@@ -76,13 +76,7 @@ export const TaskFile = ({
   const fieldFor = (name: string): FieldDefinition => fieldByName.get(name)!
 
   // Option backing one select value
-  const optionOf = (name: string) => {
-    const value = file.values[name]
-
-    return typeof value === 'string' && value
-      ? (fieldFor(name).options?.find((option) => option.value === value) ?? null)
-      : null
-  }
+  const optionOf = (name: string) => selectedOption(fieldFor(name), file.values[name])
 
   const titleValue = typeof file.values.title === 'string' ? file.values.title : task.title
   const descriptionValue =

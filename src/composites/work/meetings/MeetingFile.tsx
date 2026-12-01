@@ -5,7 +5,7 @@ import { AvatarStack } from '@/components/elements/display/avatars/Avatar'
 import { RecordId } from '@/components/elements/display/RecordId'
 import { Status } from '@/components/elements/display/Status'
 import { CreatorLabels, ProjectLabel } from '@/components/elements/display/RecordLabel'
-import { pickedOptions } from '@/core/lib/forms/options'
+import { pickedOptions, selectedOption } from '@/core/lib/forms/options'
 import { OverdueMark } from '@/composites/work/tasks/OverdueMark'
 import { Button } from '@/components/elements/actions/Button'
 import { EmojiPicker } from '@/components/elements/forms/pickers/EmojiPicker'
@@ -112,13 +112,7 @@ export const MeetingFile = ({
     topicFields.find((field) => field.name === name)
 
   // Option backing one select value
-  const optionOf = (name: string) => {
-    const value = file.values[name]
-
-    return typeof value === 'string' && value
-      ? (fieldFor(name).options?.find((option) => option.value === value) ?? null)
-      : null
-  }
+  const optionOf = (name: string) => selectedOption(fieldFor(name), file.values[name])
 
   const textOf = (name: string): string | null => {
     const value = file.values[name]
