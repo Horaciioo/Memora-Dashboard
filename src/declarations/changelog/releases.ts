@@ -127,6 +127,175 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: '0.16.4',
+    date: '2026-12-01',
+    title: 'Memora sur ton téléphone',
+    intro:
+      'Installe « Memora » en suivant la discussion pas à pas, et retrouve tes tâches expliquées par elle.',
+    description:
+      'L’installation de l’application se devinait et plusieurs informations du calendrier passaient inaperçues ou restaient fausses. « Memora » guide désormais chaque étape, prévient des changements, reprend les tâches en discussion et les appels de présence suivent la vie des lives.',
+    items: [
+      {
+        tag: ChangelogTags.Added,
+        text: 'Ajout d’une discussion avec « Memora » qui guide l’installation de l’application, avec des écrans adaptés à l’iPhone, au Samsung, à Android et à l’ordinateur.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.dashboard,
+        text: 'Ajout de la tâche « Tu dois installer l’Application » sur l’« Accueil » tant qu’aucun appareil ne reçoit les notifications.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.dashboard,
+        text: 'Possibilité de traiter ses tâches en discussion avec « Memora », une par une.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarRead,
+        text: 'Ajout de notifications du « Calendrier » quand un évènement est posé, déplacé ou annulé.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.intelligence,
+        permission: Permissions.IntelligenceUse,
+        text: 'Ajout d’un historique des conversations dans « Memora Intelligence ».',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.intelligence,
+        permission: Permissions.IntelligenceUse,
+        text: 'Ajout d’une bulle « Récap » qui ouvre la discussion sur les évènements manqués.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        text: 'Amélioration des réponses à « Memora » : des boutons remplacent les liens.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.intelligence,
+        permission: Permissions.IntelligenceUse,
+        text: 'Amélioration de l’accueil de « Memora Intelligence », avec les raccourcis « Récap » et « Absence ».',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarRead,
+        text: 'Amélioration visuelle du « Calendrier » : le titre d’un évènement reste à côté de son horaire quand la place le permet.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarRead,
+        text: 'Amélioration des réponses à un appel de présence : présent et absent se reconnaissent à leur couleur.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        text: 'Amélioration visuelle des espacements, des contrastes, des survols et des menus.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarRead,
+        text: 'Correction d’un bug qui permettait encore de répondre à l’appel de présence d’un live terminé ou annulé.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.dashboard,
+        permission: Permissions.CalendarRead,
+        text: 'Correction d’un bug où l’appel de présence d’un live terminé ou annulé restait à répondre.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.dashboard,
+        permission: Permissions.CalendarRead,
+        text: 'Correction d’un bug où un évènement toujours en cours disparaissait des appels de présence à répondre.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarRead,
+        text: 'Correction d’un bug où un rappel de présence partait après la fin de l’évènement.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarManage,
+        text: 'Correction d’un bug où le rappel d’un évènement déplacé gardait son ancienne date.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarManage,
+        text: 'Correction d’un bug où les membres absents n’étaient pas pris en compte après la modification d’un évènement.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.lives,
+        permission: Permissions.LiveRead,
+        text: 'Correction d’un bug où l’équipe d’un live annoncé n’était pas prévenue quand son évènement était supprimé.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarManage,
+        text: 'Correction d’un bug où un live restait annoncé après le changement de type de son évènement.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarRead,
+        text: 'Correction d’un bug où le live d’un créateur pouvait être visible de tout le monde au lieu de son équipe.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarRead,
+        text: 'Correction d’un bug où le détail d’un évènement ne nommait pas l’équipe du créateur concerné.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.lives,
+        permission: Permissions.LiveRead,
+        text: 'Correction d’un bug où une réunion avec appel de présence pouvait être rattachée à un live.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.lives,
+        permission: Permissions.LiveRead,
+        text: 'Correction d’un bug où un live lancé sans être prévu apparaissait au « Calendrier » sans son type ni son appel de présence.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarRead,
+        text: 'Correction d’un bug où l’aperçu d’un évènement se rouvrait après la fermeture de sa fenêtre.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarManage,
+        text: 'Correction d’un bug où un rappel envoyé trop tôt annonçait à tort qu’un nom était déjà pris.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        text: 'Correction d’un bug où le message « Ce nom est déjà pris » s’affichait pour un autre problème.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        text: 'Correction d’un bug où un même message s’empilait plusieurs fois à l’écran.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        text: 'Correction d’un bug où la ponctuation d’une notification apparaissait en double.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        text: 'Correction d’un bug où la question de disponibilité répétait le mot « live ».',
+      },
+    ],
+  },
+  {
     version: '0.16.3',
     date: '2026-11-29',
     title: 'Un golf plus juste',
