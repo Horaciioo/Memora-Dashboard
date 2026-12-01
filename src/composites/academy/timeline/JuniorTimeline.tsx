@@ -2,6 +2,7 @@
 
 import { Status } from '@/components/elements/display/Status'
 import { PeriodTimeline } from '@/components/structures/data/timelines/PeriodTimeline'
+import { PlaceHere } from '@/composites/academy/timeline/PlaceHere'
 import { JuniorStepActions } from '@/composites/academy/timeline/JuniorStepActions'
 import { toPeriodGroups } from '@/composites/academy/timeline/toPeriodGroups'
 import { useJuniorState } from '@/composites/academy/junior/JuniorFileContext'
@@ -38,7 +39,11 @@ export const JuniorTimeline = () => {
               />
             ),
             children:
-              step.state === 'current' ? <JuniorStepActions stepKey={step.key} /> : undefined,
+              step.state === 'current' ? (
+                <JuniorStepActions stepKey={step.key} />
+              ) : (
+                <PlaceHere stepKey={step.key} />
+              ),
           }),
           periods
         )}

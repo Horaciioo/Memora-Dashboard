@@ -23,6 +23,10 @@ export const STAGE_LIST = {
   stageTitleCurrent: 'text-[var(--color-info)]',
   stageLead: 'text-sm text-[var(--color-ink-subtle)]',
   stageActions: 'flex flex-wrap items-center gap-3',
+  // Drop target outline
+  stageDrop:
+    'rounded-[var(--radius-md)] outline-2 outline-dashed outline-offset-4 outline-[var(--color-border-strong)]',
+  stageDropOver: 'bg-[var(--color-surface-sunken)] outline-[var(--color-info)]',
 } as const
 
 /**

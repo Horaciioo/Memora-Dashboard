@@ -15,4 +15,5 @@ export const REVIEW_CARD = {
   decision:
     'flex flex-col gap-1 rounded-[var(--radius-md)] border border-[var(--color-border)] p-3 text-sm',
   decisionTitle: 'font-semibold',
+  feeling: 'whitespace-pre-line',
 } as const

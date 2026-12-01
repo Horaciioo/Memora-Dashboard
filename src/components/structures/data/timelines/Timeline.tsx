@@ -1,4 +1,4 @@
-import type { MouseEventHandler, ReactNode } from 'react'
+import type { HTMLAttributes, MouseEventHandler, ReactNode } from 'react'
 
 import { ICONS, type IconName } from '@/declarations/ui/glyphs/icons'
 import { STAGE_COMPACT, STAGE_LIST } from '@/declarations/ui/blocks'
@@ -18,6 +18,8 @@ export type TimelineState = 'done' | 'current' | 'late' | 'upcoming'
  * @property {ReactNode} [children] - Content under the lead
  * @property {() => void} [onSelect] - Called when the moment is clicked
  * @property {MouseEventHandler<HTMLLIElement>} [onContextMenu] - Right click handler
+ * @property {HTMLAttributes<HTMLLIElement>} [dropProps] - Drop handlers
+ * @property {'ready' | 'over'} [dropState] - Drop target outline
  */
 
 export interface TimelineItem {
@@ -30,6 +32,8 @@ export interface TimelineItem {
   children?: ReactNode
   onSelect?: () => void
   onContextMenu?: MouseEventHandler<HTMLLIElement>
+  dropProps?: HTMLAttributes<HTMLLIElement>
+  dropState?: 'ready' | 'over'
 }
 
 export interface TimelineProps {
@@ -111,7 +115,10 @@ export const Timeline = ({ items, label, compact, fill, struckDone }: TimelinePr
           key={item.id}
           aria-current={item.state === 'current' ? 'step' : undefined}
           onContextMenu={item.onContextMenu}
+          {...item.dropProps}
           className={cn(
+            item.dropState && STAGE_LIST.stageDrop,
+            item.dropState === 'over' && STAGE_LIST.stageDropOver,
             compact ? STAGE_COMPACT.stage : STAGE_LIST.stage,
             compact && !fill && STAGE_COMPACT.stageSpaced,
             fill && 'flex-1 last:flex-none'

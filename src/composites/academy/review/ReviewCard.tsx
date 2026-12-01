@@ -90,7 +90,9 @@ export const ReviewCard = ({ review }: ReviewCardProps) => {
     {
       label: ACADEMY_FIELD_COPY.feeling,
       field: fieldFor('feeling'),
-      display: text('feeling') || null,
+      display: text('feeling') ? (
+        <span className={REVIEW_CARD.feeling}>{text('feeling')}</span>
+      ) : null,
       wide: true,
     },
     {
