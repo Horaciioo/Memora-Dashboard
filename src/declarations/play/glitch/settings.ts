@@ -5,7 +5,7 @@ import {
   readNode,
   readNumber,
 } from '@/declarations/configurations/readers'
-import { readRange } from '@/declarations/play/settings'
+import { readRange } from '@/declarations/play/shared/range'
 
 // Raw nodes
 const scene = readNode(glitch.scene, 'play/glitch.scene')

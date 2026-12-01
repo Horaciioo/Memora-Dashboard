@@ -5,7 +5,7 @@ import {
   readInteger,
   readNode,
 } from '@/declarations/configurations/readers'
-import { readRange } from '@/declarations/play/settings'
+import { readRange } from '@/declarations/play/shared/range'
 
 // Raw nodes
 const rules = readNode(ludo.rules, 'play/ludo.rules')

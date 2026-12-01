@@ -1,6 +1,6 @@
 import echo from '@/configurations/play/echo.json'
 import { readBounds, readInteger, readNode } from '@/declarations/configurations/readers'
-import { readRange } from '@/declarations/play/settings'
+import { readRange } from '@/declarations/play/shared/range'
 
 // Raw nodes
 const scoring = readNode(echo.scoring, 'play/echo.scoring')

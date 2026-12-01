@@ -6,7 +6,7 @@ import {
   readNode,
   readNumber,
 } from '@/declarations/configurations/readers'
-import { readRange } from '@/declarations/play/settings'
+import { readRange } from '@/declarations/play/shared/range'
 
 // Raw nodes
 const scoring = readNode(jumble.scoring, 'play/jumble.scoring')

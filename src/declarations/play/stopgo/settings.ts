@@ -6,7 +6,7 @@ import {
   readNode,
   readStringList,
 } from '@/declarations/configurations/readers'
-import { readRange } from '@/declarations/play/settings'
+import { readRange } from '@/declarations/play/shared/range'
 import { STOPGO_CARD_KEYS } from '@/declarations/play/stopgo/cards'
 import type { StopGoCardKey } from '@/declarations/play/stopgo/cards'
 

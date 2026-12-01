@@ -1,5 +1,5 @@
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import { readRange } from '@/declarations/play/settings'
+import { readRange } from '@/declarations/play/shared/range'
 import {
   CONCORDAT_RANDOM_STYLE,
   ConcordatDifficulties,

@@ -1,6 +1,15 @@
-import votes from '@/configurations/play/votes.json'
+import bomb from '@/configurations/play/votes/bomb.json'
+import croquis from '@/configurations/play/votes/croquis.json'
+import echo from '@/configurations/play/votes/echo.json'
+import glitch from '@/configurations/play/votes/glitch.json'
+import jumble from '@/configurations/play/votes/jumble.json'
+import stopgo from '@/configurations/play/votes/stopgo.json'
+import suspens from '@/configurations/play/votes/suspens.json'
 import { readInteger, readNode } from '@/declarations/configurations/readers'
-import type { PlayVoteStepSpec } from '@/declarations/play/votes'
+import type { PlayVoteStepSpec } from '@/declarations/play/shared/votes'
+
+// Counts declared per game
+const votes = { bomb, croquis, echo, glitch, jumble, stopgo, suspens }
 
 /**
  * Numbers a launch vote offers, from the votes config

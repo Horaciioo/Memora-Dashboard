@@ -1,6 +1,6 @@
 import croquis from '@/configurations/play/croquis.json'
 import { readInteger, readNode, readNumber } from '@/declarations/configurations/readers'
-import { readRange } from '@/declarations/play/settings'
+import { readRange } from '@/declarations/play/shared/range'
 
 // Raw nodes
 const scoring = readNode(croquis.scoring, 'play/croquis.scoring')

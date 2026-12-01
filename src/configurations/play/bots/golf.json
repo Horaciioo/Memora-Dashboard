@@ -1,0 +1,19 @@
+{
+  "thinkMs": {
+    "min": 1500,
+    "max": 3500
+  },
+  "candidates": 48,
+  "refine": 12,
+  "searchMs": 150,
+  "angleNoise": {
+    "EASY": 0.16,
+    "MEDIUM": 0.07,
+    "HARD": 0.025
+  },
+  "powerNoise": {
+    "EASY": 0.25,
+    "MEDIUM": 0.12,
+    "HARD": 0.05
+  }
+}

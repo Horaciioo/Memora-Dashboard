@@ -1,29 +1,11 @@
 import { PlayGames } from '@/utils/constants/games/play'
 import type { PlayGameName } from '@/utils/constants/games/play'
-
-/**
- * One display switch of a game
- * @typedef {Object} PlayPrefSpec
- * @property {string} key - Switch key
- * @property {string} label - Name
- * @property {string} hint - What it changes
- * @property {boolean} initial - Value before the player chooses
- */
-
-export interface PlayPrefSpec {
-  key: string
-  label: string
-  hint: string
-  initial: boolean
-}
-
-// Time bar, shared by the games that draw one in their HUD
-export const PLAY_CLOCK_PREF: PlayPrefSpec = {
-  key: 'clock',
-  label: 'Barre de temps',
-  hint: 'La barre qui se vide pendant la manche.',
-  initial: true,
-}
+import { PLAY_CLOCK_PREF } from '@/declarations/play/shared/prefs'
+import type { PlayPrefSpec } from '@/declarations/play/shared/prefs'
+import { BACCALAUREAT_PREFS } from '@/declarations/play/baccalaureat/prefs'
+import { BOMB_PREFS } from '@/declarations/play/bomb/prefs'
+import { LUDO_PREFS } from '@/declarations/play/ludo/prefs'
+import { STOPGO_PREFS } from '@/declarations/play/stopgo/prefs'
 
 /**
  * Display switches of each game, in menu order
@@ -31,51 +13,10 @@ export const PLAY_CLOCK_PREF: PlayPrefSpec = {
  */
 
 export const PLAY_PREFS: Partial<Record<PlayGameName, PlayPrefSpec[]>> = {
-  [PlayGames.Baccalaureat]: [
-    PLAY_CLOCK_PREF,
-    {
-      key: 'spellcheck',
-      label: 'Correcteur orthographique',
-      hint: 'Souligne les mots que le navigateur ne connaît pas.',
-      initial: false,
-    },
-  ],
-  [PlayGames.Bomb]: [
-    {
-      key: 'shake',
-      label: 'Secousses et éclats',
-      hint: 'Le choc sur le joueur touché quand la bombe explose.',
-      initial: true,
-    },
-    {
-      key: 'words',
-      label: 'Mots des autres',
-      hint: 'Le mot en cours et le dernier mot sous chaque joueur.',
-      initial: true,
-    },
-  ],
-  [PlayGames.Ludo]: [
-    {
-      key: 'path',
-      label: 'Aperçu du trajet',
-      hint: 'Les pas et le pion fantôme avant de jouer un pion.',
-      initial: true,
-    },
-  ],
-  [PlayGames.StopGo]: [
-    {
-      key: 'follow',
-      label: 'Centrer la caméra sur le joueur actuel',
-      hint: 'Coché, la caméra se place seule sur la voiture dont c’est le tour. Décoché, elle reste où tu l’as laissée.',
-      initial: true,
-    },
-    {
-      key: 'flights',
-      label: 'Effets de course',
-      hint: 'Les bonus et malus qui volent vers les voitures.',
-      initial: true,
-    },
-  ],
+  [PlayGames.Baccalaureat]: BACCALAUREAT_PREFS,
+  [PlayGames.Bomb]: BOMB_PREFS,
+  [PlayGames.Ludo]: LUDO_PREFS,
+  [PlayGames.StopGo]: STOPGO_PREFS,
   [PlayGames.Echo]: [PLAY_CLOCK_PREF],
   [PlayGames.Glitch]: [PLAY_CLOCK_PREF],
   [PlayGames.Jumble]: [PLAY_CLOCK_PREF],

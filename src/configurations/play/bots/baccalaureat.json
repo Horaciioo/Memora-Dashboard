@@ -1,0 +1,35 @@
+{
+  "holeRate": {
+    "EASY": 0.55,
+    "MEDIUM": 0.3,
+    "HARD": 0.1
+  },
+  "writeAt": {
+    "EASY": {
+      "min": 0.75,
+      "max": 0.95
+    },
+    "MEDIUM": {
+      "min": 0.6,
+      "max": 0.85
+    },
+    "HARD": {
+      "min": 0.45,
+      "max": 0.7
+    }
+  },
+  "typoRate": {
+    "EASY": 0.14,
+    "MEDIUM": 0.06,
+    "HARD": 0.02
+  },
+  "blunderRate": {
+    "EASY": 0.06,
+    "MEDIUM": 0.025,
+    "HARD": 0.005
+  },
+  "voteMs": {
+    "min": 400,
+    "max": 1400
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "thinkMs": {
+    "min": 900,
+    "max": 2200
+  },
+  "mistakeRate": {
+    "EASY": 0.5,
+    "MEDIUM": 0.15,
+    "HARD": 0.0
+  }
+}

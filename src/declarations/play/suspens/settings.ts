@@ -5,7 +5,7 @@ import {
   readNode,
   readString,
 } from '@/declarations/configurations/readers'
-import { readRange } from '@/declarations/play/settings'
+import { readRange } from '@/declarations/play/shared/range'
 import { SUSPENS_PARTS } from '@/declarations/play/suspens/parts'
 
 // Raw nodes

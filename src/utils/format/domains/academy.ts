@@ -18,7 +18,7 @@ export const sessionTitle = (session: { function: { name: string }; number: numb
     .replace('{number}', String(session.number))
 
 /**
- * State a promotion reads as: its own, or the wait on its campaign
+ * State a promotion reads as
  * @param {Pick<SessionSummary, 'status' | 'awaitingRecruitment'>} session - Session
  * @return {{ label: string, accent: string }} - State to draw
  */

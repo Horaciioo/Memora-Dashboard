@@ -1,4 +1,4 @@
-import { BACCALAUREAT_SETTINGS } from '@/declarations/play/settings'
+import { BACCALAUREAT_SETTINGS } from '@/declarations/play/baccalaureat/settings'
 import { BACCALAUREAT_SHARING } from '@/declarations/play/baccalaureat/sharing'
 import type { BaccalaureatSharingKey } from '@/declarations/play/baccalaureat/sharing'
 import { normalizeWord } from '@/core/lib/play/baccalaureat/words'

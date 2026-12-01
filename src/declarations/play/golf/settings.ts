@@ -6,7 +6,7 @@ import {
   readNumber,
   readString,
 } from '@/declarations/configurations/readers'
-import { readRange } from '@/declarations/play/settings'
+import { readRange } from '@/declarations/play/shared/range'
 
 /**
  * Read a flat map of positive numbers
