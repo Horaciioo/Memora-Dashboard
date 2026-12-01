@@ -5,13 +5,16 @@ import { useRouter } from 'next/navigation'
 import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
+import { FilterBar } from '@/components/structures/data/lists/FilterBar'
 import { AddRow } from '@/components/structures/inline/AddRow'
 import { RowList, type RowListGroup } from '@/components/structures/data/lists/RowList'
 import { Section } from '@/components/structures/page/Section'
 import { useSessionState } from '@/composites/academy/session/SessionFileContext'
+import { useRosterFilters } from '@/core/hooks/data/academy/useRosterFilters'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { GUIDE_BEACONS } from '@/declarations/academy/guides'
 import { PARKOUR_PHASES } from '@/declarations/academy/parkour'
+import { ROSTER_COPY } from '@/declarations/academy/roster'
 import { ACADEMY_JUNIOR_STATUS_REGISTRY } from '@/declarations/academy/registries'
 import { ROUTES } from '@/declarations/navigation'
 import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
@@ -25,6 +28,7 @@ export const JuniorsTab = () => {
   const router = useRouter()
   const { detail, session, can, hasCandidates, juniorForm, juniorMenu, openJunior } =
     useSessionState()
+  const roster = useRosterFilters(session.juniors, { withStatus: true })
 
   // One heading per outcome
   const groups: RowListGroup[] = ACADEMY_JUNIOR_STATUS_REGISTRY.keys
@@ -32,7 +36,7 @@ export const JuniorsTab = () => {
       id: status,
       label: ACADEMY_JUNIOR_STATUS_REGISTRY.label(status),
       accent: ACADEMY_JUNIOR_STATUS_REGISTRY.get(status).accent,
-      items: session.juniors
+      items: roster.visible
         .filter((junior) => junior.status === status)
         .map((junior) => ({
           id: junior.id,
@@ -46,7 +50,7 @@ export const JuniorsTab = () => {
     .filter((group) => group.items.length > 0)
 
   // Accepted
-  if (detail.awaiting.length > 0) {
+  if (detail.awaiting.length > 0 && !roster.isFiltered) {
     groups.push({
       id: 'awaiting',
       label: ACADEMY_COPY.awaitingTitle,
@@ -97,7 +101,17 @@ export const JuniorsTab = () => {
           />
         ) : (
           <div className="flex flex-col gap-6">
-            <RowList groups={groups} />
+            {session.juniors.length > 0 && <FilterBar {...roster.bar} />}
+            {groups.length === 0 ? (
+              <EmptyState
+                variant="filter"
+                figure="academy"
+                title={ROSTER_COPY.emptyFiltered}
+                compact
+              />
+            ) : (
+              <RowList groups={groups} />
+            )}
             <AddRow
               label={ACADEMY_COPY.juniorAdd}
               disabled={!can.manage || !hasCandidates}
