@@ -3,7 +3,7 @@ import type { Recap } from '@/types/organisation/recap'
 /**
  * Whether Memora has something to say
  * @param {Recap | null} recap - Recap on the sheet
- * @return {boolean} - A fresh movement asks for the member
+ * @return {boolean} - Fresh movement present
  */
 
 export const hasNews = (recap: Recap | null): boolean =>
