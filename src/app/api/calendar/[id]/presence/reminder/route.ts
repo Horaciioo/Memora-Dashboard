@@ -4,6 +4,7 @@ import { createProtectedRoute } from '@/core/lib/http/route'
 import { readRosterFor, remindPending } from '@/core/services/calendar/attendance'
 import { assertEntriesReachable, calendarViewer } from '@/core/services/calendar/visibility'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
+import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
@@ -24,7 +25,7 @@ export const POST = createProtectedRoute({
     const recent = await prisma.calendarEvent.count({
       where: { id: event.id, remindedAt: { gte: new Date(Date.now() - gap) } },
     })
-    if (recent > 0) throw conflict()
+    if (recent > 0) throw conflict(CALENDAR_COPY.reminderTooSoon)
 
     await remindPending(event, session.id)
 

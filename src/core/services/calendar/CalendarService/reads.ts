@@ -5,6 +5,7 @@ import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { wholeDays } from '@/core/lib/calendar/wholeDays'
 import {
   buildRoster,
+  closedRollCalls,
   eventsAskingHours,
   reinforcedByEvent,
   readRosterFor,
@@ -154,6 +155,7 @@ export const toEntry = (
           : 'open',
     accent: row.youtuber?.accent ?? null,
     youtuberId: row.youtuberId,
+    youtuberName: row.youtuber?.name ?? null,
     muted: false,
     // The entry may tighten what its template allows
     visibility: row.visibility ?? row.template?.visibility ?? EventVisibilities.Everyone,
@@ -244,6 +246,8 @@ const rollCallRosters = async (
 
   const reinforced = await reinforcedByEvent(rollCalls.map((row) => row.id))
 
+  const over = await closedRollCalls(rollCalls.map((row) => row.id))
+
   return new Map(
     rollCalls.map((row) => [
       row.id,
@@ -253,6 +257,7 @@ const rollCallRosters = async (
         viewerId,
         canManage,
         asksHours: asking.has(row.id),
+        isOver: over.has(row.id),
       }),
     ])
   )

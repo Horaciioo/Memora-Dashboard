@@ -17,6 +17,7 @@ import { LiveStatuses } from '@/utils/constants/live/lives'
 import type { LiveStatusName } from '@/utils/constants/live/lives'
 import type { PermissionName } from '@/utils/constants/access/permissions'
 import { Permissions } from '@/utils/constants/access/permissions'
+import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 
 // Permissions that see who is connected
@@ -201,7 +202,9 @@ export const answerOwnPresence = async (
 ): Promise<void> => {
   const live = await liveInScope(id, scope)
   // Seats only while the live is open
-  if (!live.calendarEventId || !isOpenLive(live.status as LiveStatusName)) throw conflict()
+  if (!live.calendarEventId || !isOpenLive(live.status as LiveStatusName)) {
+    throw conflict(CALENDAR_COPY.rollCallClosed)
+  }
 
   // A member the live did not convene takes a seat by answering
   await prisma.eventAttendance.upsert({

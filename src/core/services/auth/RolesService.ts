@@ -2,7 +2,7 @@ import { syncFunctionTeams } from '@/core/services/teams/FunctionTeamService'
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { conflict, notFound } from '@/core/lib/errors'
+import { conflict, notFound, nameTaken } from '@/core/lib/errors'
 import { FLOOR_ROLE } from '@/declarations/access/roles'
 import { isIconName } from '@/declarations/ui/glyphs/icons'
 import { GONE_MEMBER_STATUSES } from '@/utils/constants/access/hierarchy'
@@ -145,7 +145,7 @@ export const createJobFunction = async (draft: FunctionDraft): Promise<string> =
     .catch((error: unknown) => {
       // A name already taken by another function
       if (error && typeof error === 'object' && 'code' in error && error.code === 'P2002') {
-        throw conflict()
+        throw nameTaken()
       }
 
       throw error
@@ -178,7 +178,7 @@ export const updateJobFunction = async (
 
   await prisma.jobFunction.update({ where: { id }, data }).catch((error: unknown) => {
     if (error && typeof error === 'object' && 'code' in error && error.code === 'P2002') {
-      throw conflict()
+      throw nameTaken()
     }
 
     throw error

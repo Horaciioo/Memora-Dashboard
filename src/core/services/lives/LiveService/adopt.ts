@@ -24,7 +24,8 @@ export const findPlannedEntry = async ({
   const rows = await prisma.calendarEvent.findMany({
     where: {
       youtuberId,
-      OR: [{ templateId: { in: liveTemplates } }, { rollCall: true }],
+      // A team meeting is never a live
+      OR: [{ templateId: { in: liveTemplates } }, { templateId: null, rollCall: true }],
       startsAt: {
         gte: new Date(now - LIVE_SETTINGS.missedLiveHours * 60 * MINUTE_MS),
         lte: new Date(now + LIVE_SETTINGS.watchLeadMinutes * MINUTE_MS),

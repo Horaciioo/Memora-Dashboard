@@ -1,4 +1,9 @@
-import { ErrorCodes, ERROR_MESSAGES, ERROR_STATUSES } from '@/utils/constants/platform/errors'
+import {
+  ErrorCodes,
+  ERROR_MESSAGES,
+  ERROR_STATUSES,
+  NAME_TAKEN_MESSAGE,
+} from '@/utils/constants/platform/errors'
 import type { ErrorCode } from '@/utils/constants/platform/errors'
 
 /**
@@ -88,6 +93,13 @@ export const conflict = (message?: string): AppError =>
   new AppError(ErrorCodes.ResourceConflict, message)
 
 /**
+ * Unique name already used
+ * @return {AppError} - 409 error
+ */
+
+export const nameTaken = (): AppError => conflict(NAME_TAKEN_MESSAGE)
+
+/**
  * Protected resource
  * @param {string} [message] - Override message
  * @return {AppError} - Error
@@ -154,7 +166,7 @@ export const toAppError = (error: unknown): AppError => {
   // Unique constraint reported by Prisma
   if (typeof error === 'object' && error !== null && 'code' in error) {
     const prismaCode = (error as { code: unknown }).code
-    if (prismaCode === 'P2002') return conflict()
+    if (prismaCode === 'P2002') return nameTaken()
     if (prismaCode === 'P2025') return notFound()
   }
 

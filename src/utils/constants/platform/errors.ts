@@ -27,13 +27,16 @@ export const ERROR_MESSAGES: Record<ErrorCode, string> = {
   [ErrorCodes.RateLimited]: 'Trop d’essais, patiente un instant.',
   [ErrorCodes.ValidationFailed]: 'Certains champs demandent une correction.',
   [ErrorCodes.ResourceNotFound]: 'Cet élément n’existe plus.',
-  [ErrorCodes.ResourceConflict]: 'Ce nom est déjà pris.',
+  [ErrorCodes.ResourceConflict]: 'Ce n’est plus possible, recharge la page.',
   [ErrorCodes.ImmutableResource]: 'Cet élément ne peut pas être modifié.',
   [ErrorCodes.SystemFailure]: 'Quelque chose a cassé de notre côté.',
   [ErrorCodes.TimedOut]: 'Le serveur met trop de temps à répondre, réessaie.',
   [ErrorCodes.Locked]: 'Cette action est verrouillée.',
   [ErrorCodes.Unavailable]: 'Memora est en maintenance, reviens dans un moment.',
 }
+
+// Message of a taken name
+export const NAME_TAKEN_MESSAGE = 'Ce nom est déjà pris.'
 
 /**
  * HTTP status per error code

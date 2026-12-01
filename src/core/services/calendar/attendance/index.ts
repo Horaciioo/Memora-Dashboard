@@ -7,6 +7,7 @@ export {
   eventsAskingHours,
   reinforcedByEvent,
   buildRoster,
+  closedRollCalls,
   readRosterFor,
 } from '@/core/services/calendar/attendance/roster'
 export {

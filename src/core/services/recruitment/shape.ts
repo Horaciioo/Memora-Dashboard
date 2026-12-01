@@ -2,7 +2,7 @@ import 'server-only'
 
 import { decryptField } from '@/core/lib/crypto'
 import { prisma } from '@/core/lib/db'
-import { conflict, invalidInput } from '@/core/lib/errors'
+import { invalidInput, nameTaken } from '@/core/lib/errors'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import type { CommentView } from '@/types/content/comments'
 import type {
@@ -24,7 +24,7 @@ import { PART_BANNER_SLOTS } from '@/declarations/reference/design'
 
 export const rethrow = (error: unknown): never => {
   if (typeof error === 'object' && error !== null && 'code' in error) {
-    if ((error as { code: unknown }).code === 'P2002') throw conflict()
+    if ((error as { code: unknown }).code === 'P2002') throw nameTaken()
   }
 
   throw error

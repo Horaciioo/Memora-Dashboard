@@ -208,3 +208,12 @@ export const audienceClauses = async (
     { ...bound, audienceLeadsOnly: true, audienceSessionId: { in: trainedIds } },
   ]
 }
+
+/**
+ * Audience of a live entry, never wider than the creator's team
+ * @param {EventVisibilityName | null} visibility - Level picked
+ * @return {EventVisibilityName} - Level stored
+ */
+
+export const liveVisibility = (visibility: EventVisibilityName | null): EventVisibilityName =>
+  !visibility || visibility === EventVisibilities.Everyone ? EventVisibilities.Youtuber : visibility

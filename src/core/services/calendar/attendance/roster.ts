@@ -9,6 +9,7 @@ import type { AttendancePerson, AttendanceRoster } from '@/types/organisation/ca
 import { GONE_MEMBER_STATUSES, LEADERSHIP_ROLES } from '@/utils/constants/access/hierarchy'
 import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
+import { OPEN_LIVE_STATUSES } from '@/utils/constants/live/lives'
 import { functionTeamWhere, hoursOf, toPerson } from '@/core/services/calendar/attendance/shared'
 import type { AttendanceRow, RosterAudience } from '@/core/services/calendar/attendance/shared'
 import { settleEventLeave } from '@/core/services/calendar/attendance/leave'
@@ -168,6 +169,23 @@ export const eventsAskingHours = async (eventIds: string[]): Promise<Set<string>
 }
 
 /**
+ * Events whose live is over, their roll-call takes no more answers
+ * @param {string[]} eventIds - Roll-call events
+ * @return {Promise<Set<string>>} - Closed events
+ */
+
+export const closedRollCalls = async (eventIds: string[]): Promise<Set<string>> => {
+  if (eventIds.length === 0) return new Set()
+
+  const lives = await prisma.live.findMany({
+    where: { calendarEventId: { in: eventIds }, status: { notIn: [...OPEN_LIVE_STATUSES] } },
+    select: { calendarEventId: true },
+  })
+
+  return new Set(lives.flatMap((live) => (live.calendarEventId ? [live.calendarEventId] : [])))
+}
+
+/**
  * Members called in as reinforcement on the lives behind some events
  * @param {string[]} eventIds - Roll-call events
  * @return {Promise<Map<string, Set<string>>>} - Reinforcements per event
@@ -197,6 +215,7 @@ export const reinforcedByEvent = async (eventIds: string[]): Promise<Map<string,
  * @param {boolean} input.canManage - Viewer runs the roll-call
  * @param {boolean} input.asksHours - A live asks for hours
  * @param {Set<string>} input.reinforced - Members called in as reinforcement
+ * @param {boolean} input.isOver - Its live is over
  * @return {AttendanceRoster} - Standings
  */
 
@@ -206,12 +225,14 @@ export const buildRoster = ({
   canManage,
   asksHours,
   reinforced,
+  isOver,
 }: {
   rows: AttendanceRow[]
   viewerId: string
   canManage: boolean
   asksHours: boolean
   reinforced: Set<string>
+  isOver: boolean
 }): AttendanceRoster => {
   const mineRow = rows.find((row) => row.accountId === viewerId)
   // Leadership never shows on the roll-call
@@ -239,6 +260,8 @@ export const buildRoster = ({
     myHours: mineRow ? hoursOf(mineRow) : null,
     canManage,
     visible,
+    // The one running it may still correct
+    isClosed: isOver && !canManage,
     counts: {
       present: countOf(AttendanceStatuses.Present),
       absent: countOf(AttendanceStatuses.Absent),
@@ -271,7 +294,16 @@ export const readRosterFor = async (
   const asking = await eventsAskingHours([eventId])
   const reinforced = (await reinforcedByEvent([eventId])).get(eventId) ?? new Set<string>()
 
-  return buildRoster({ rows, viewerId, canManage, asksHours: asking.has(eventId), reinforced })
+  const isOver = (await closedRollCalls([eventId])).has(eventId)
+
+  return buildRoster({
+    rows,
+    viewerId,
+    canManage,
+    asksHours: asking.has(eventId),
+    reinforced,
+    isOver,
+  })
 }
 
 /**

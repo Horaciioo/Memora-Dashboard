@@ -84,20 +84,20 @@ export const CALENDAR_STYLES = {
   entry:
     'relative z-[2] flex w-full cursor-grab items-start gap-1.5 rounded-[var(--radius-sm)] px-1.5 py-1 text-left text-xs transition-[filter] hover:brightness-95 active:cursor-grabbing',
   // Month entry
-  line: 'relative z-[2] flex min-h-4 w-full cursor-grab flex-col items-start gap-0.5 rounded-[var(--radius-sm)] px-1 py-px text-left text-micro leading-tight transition-[filter] hover:brightness-95 active:cursor-grabbing sm:min-h-2 sm:px-1.5 sm:py-0.5 sm:text-xs',
+  line: 'relative z-[2] flex min-h-4 w-full cursor-grab flex-wrap content-start items-center gap-x-1.5 gap-y-0.5 rounded-[var(--radius-sm)] px-1 py-px text-left text-micro leading-tight transition-[filter] hover:brightness-95 active:cursor-grabbing sm:min-h-2 sm:px-1.5 sm:py-0.5 sm:text-xs',
   // A phone shows the title on one line like Google Calendar, no time
   lineTime:
     'hidden shrink-0 text-micro leading-none font-extrabold tabular-nums text-[var(--color-ink)] sm:block',
   lineTitle:
-    'w-full min-w-0 truncate font-medium sm:flex-1 sm:overflow-visible sm:text-clip sm:break-words sm:whitespace-normal',
+    'w-full min-w-0 truncate font-medium sm:w-auto sm:flex-auto sm:overflow-visible sm:text-clip sm:break-words sm:whitespace-normal',
   entryTime: 'shrink-0 text-micro leading-none font-extrabold tabular-nums text-[var(--color-ink)]',
   // Time & portrait side by side
   entryHead: 'flex shrink-0 items-center gap-1',
   face: '!size-4 shrink-0 !text-[0.5rem]',
-  // Time sits above the title
-  entryStacked: 'flex-col gap-0.5',
+  // Title drops only when short
+  entryStacked: 'flex-wrap content-start gap-x-1.5 gap-y-0.5',
   // A long title wraps onto the next line rather than losing its end
-  entryTitle: 'min-w-0 flex-1 font-medium break-words',
+  entryTitle: 'min-w-0 flex-auto font-medium break-words',
   // Soft tint, no edge, a light shadow lifts it
   entryTint: 'text-[var(--color-ink)] shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-md)]',
   // Absences sit behind everything else
@@ -122,7 +122,7 @@ export const CALENDAR_STYLES = {
   barSeatOpens: 'pl-1.5',
   barSeatCloses: 'pr-1.5',
   barSpacer: 'hidden shrink-0 md:block',
-  stretch: '!h-6 !flex-row !items-center !gap-1.5 overflow-hidden',
+  stretch: '!h-6 !flex-row !flex-nowrap !items-center !gap-1.5 overflow-hidden',
   stretchRunsIn: '!rounded-l-none',
   stretchRunsOut: '!rounded-r-none',
   stretchTitle: 'min-w-0 flex-1 truncate font-medium',

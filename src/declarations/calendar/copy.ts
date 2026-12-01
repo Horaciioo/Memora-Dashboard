@@ -85,6 +85,8 @@ export const CALENDAR_COPY = {
   badHours: 'Choisis une heure de fin après l’heure de début.',
   nobody: 'Personne',
   noAnswerYet: 'Tu n’as pas encore répondu.',
+  rollCallClosed: 'Le live est terminé, l’appel de présence est clos.',
+  reminderTooSoon: 'Un rappel vient déjà de partir, patiente un peu.',
   remindPending: 'Relancer les sans-réponse',
   reminderSent: 'Rappel envoyé aux sans-réponse',
 } as const

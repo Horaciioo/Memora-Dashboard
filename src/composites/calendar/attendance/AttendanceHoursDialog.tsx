@@ -56,7 +56,7 @@ export const AttendanceHoursDialog = ({
             </Button>
           )}
           <Button
-            variant="primary"
+            variant="success"
             isLoading={isSaving}
             disabled={!hours.from || !hours.to}
             onClick={() => onConfirm(hoursPayload(hours))}

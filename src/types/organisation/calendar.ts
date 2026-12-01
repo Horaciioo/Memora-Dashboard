@@ -44,6 +44,7 @@ export interface AttendancePerson {
  * @property {AttendanceHours | null} myHours - Hours the viewer gave
  * @property {boolean} canManage - Viewer runs this roll-call
  * @property {boolean} visible - Viewer may see the name lists
+ * @property {boolean} isClosed - Viewer may no longer answer
  * @property {{ present: number, absent: number, pending: number }} counts - Head count per answer
  * @property {AttendancePerson[]} present - Filled only when visible
  * @property {AttendancePerson[]} absent - Filled only when visible
@@ -56,6 +57,7 @@ export interface AttendanceRoster {
   myHours: AttendanceHours | null
   canManage: boolean
   visible: boolean
+  isClosed: boolean
   counts: { present: number; absent: number; pending: number }
   present: AttendancePerson[]
   absent: AttendancePerson[]
@@ -88,6 +90,7 @@ export interface CalendarFace {
  * @property {string | null} [category] - Theme of the template it was started from
  * @property {string | null} accent - Colour of the creator it belongs to
  * @property {string | null} youtuberId - Creator it belongs to
+ * @property {string | null} [youtuberName] - That creator's name
  * @property {boolean} muted - Drawn in retreat
  * @property {EventVisibilityName} visibility - Who the entry is shown to
  * @property {string} startsAt - ISO start
@@ -123,6 +126,7 @@ export interface CalendarEntry {
   category?: string | null
   accent: string | null
   youtuberId: string | null
+  youtuberName?: string | null
   muted: boolean
   visibility: EventVisibilityName
   startsAt: string

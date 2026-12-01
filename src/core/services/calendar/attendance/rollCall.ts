@@ -6,7 +6,9 @@ import { syncJuniorLives } from '@/core/services/academy/parkour/LiveCountServic
 import type { AttendanceRoster } from '@/types/organisation/calendar'
 import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
+import { OPEN_LIVE_STATUSES } from '@/utils/constants/live/lives'
 import type { LiveStatusName } from '@/utils/constants/live/lives'
+import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import {
   eventsAskingHours,
   keepHours,
@@ -48,7 +50,9 @@ export const respondToRollCall = async ({
     where: { calendarEventId: eventId },
     select: { status: true },
   })
-  if (live && !canManage && !isOpenLive(live.status as LiveStatusName)) throw conflict()
+  if (live && !canManage && !isOpenLive(live.status as LiveStatusName)) {
+    throw conflict(CALENDAR_COPY.rollCallClosed)
+  }
 
   // Hours only follow a Present on a live
   const asking = await eventsAskingHours([eventId])
@@ -142,7 +146,12 @@ export const myRollCalls = async (accountId: string): Promise<PendingRollCall[]>
     where: {
       accountId,
       status: AttendanceStatuses.Pending,
-      event: { rollCall: true, startsAt: { gte: start } },
+      event: {
+        rollCall: true,
+        startsAt: { gte: start },
+        // A closed live asks nothing
+        OR: [{ live: { is: null } }, { live: { is: { status: { in: [...OPEN_LIVE_STATUSES] } } } }],
+      },
     },
     include: {
       event: { select: { id: true, title: true, emoji: true, startsAt: true, endsAt: true } },

@@ -22,7 +22,7 @@ import {
   assertLiveSlotFree,
   assertNoLiveClash,
 } from '@/core/services/lives/monitoring/LiveClashService'
-import { audienceYoutuberId } from '@/core/services/calendar/audience'
+import { audienceYoutuberId, liveVisibility } from '@/core/services/calendar/audience'
 import { emojiOrRandom } from '@/core/lib/work'
 import { reshapeSeries } from '@/core/services/calendar/AnnualSlotService'
 import { instantToWall, wallToInstant } from '@/utils/format/time/zone'
@@ -186,7 +186,14 @@ export const createEntry = async (
   const isLive = applied.templateId !== null && liveTemplates.has(applied.templateId)
   const live = isLive ? await readLiveInput(withTemplatePlatform(values, liveTemplates)) : null
   if (live) await assertNoLiveClash({ ...live, startsAt: applied.startsAt, endsAt: applied.endsAt })
-  const data = live ? { ...applied, rollCall: true, youtuberId: live.youtuberId } : applied
+  const data = live
+    ? {
+        ...applied,
+        rollCall: true,
+        youtuberId: live.youtuberId,
+        visibility: liveVisibility(applied.visibility),
+      }
+    : applied
 
   const row = await prisma.calendarEvent.create({
     data: {
@@ -286,7 +293,15 @@ export const updateEntry = async (
   // A live always calls the roll
   const liveTemplates = await readLiveTemplates()
   const isLive = applied.templateId !== null && liveTemplates.has(applied.templateId)
-  const data = isLive ? { ...applied, rollCall: true } : applied
+  const data = isLive
+    ? {
+        ...applied,
+        rollCall: true,
+        // The picked creator beats a stale audience
+        youtuberId: readText(values, 'youtuberId') ?? applied.youtuberId,
+        visibility: liveVisibility(applied.visibility),
+      }
+    : applied
   if (isLive) await assertLiveSlotFree(id, data.startsAt, data.endsAt)
 
   const row = await prisma.calendarEvent.update({

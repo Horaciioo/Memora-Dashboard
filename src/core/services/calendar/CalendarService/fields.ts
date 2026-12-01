@@ -347,6 +347,13 @@ export const calendarFields = async (
   }
   const whenTeamMeeting = { field: 'templateId', oneOf: teamMeetings.map((row) => row.id) }
 
+  // A live is shown to the creator's team
+  const liveAudience = Object.fromEntries(
+    liveTemplateIds.flatMap((id) =>
+      youtubers.map((row) => [`${id}|${row.value}`, youtuberAudienceValue(row.value)])
+    )
+  )
+
   // Models whose audience is given: meetings of everyone or of the administration, the maintenance
   const fixedModels = await prisma.eventTemplate.findMany({
     where: {
@@ -593,7 +600,10 @@ export const calendarFields = async (
         })),
       ],
       valueFrom: [
-        { fields: ['templateId', 'youtuberId'], map: { ...teamAudience, ...fixedAudience } },
+        {
+          fields: ['templateId', 'youtuberId'],
+          map: { ...teamAudience, ...fixedAudience, ...liveAudience },
+        },
         // A series of slots is shown to its team alone
         {
           fields: ['templateId', 'slotTeamId'],

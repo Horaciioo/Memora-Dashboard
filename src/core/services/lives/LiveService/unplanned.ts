@@ -8,7 +8,8 @@ import { convene } from '@/core/services/lives/LiveService/convene'
 import { moveLiveFromPlatform } from '@/core/services/lives/LiveService/lifecycle'
 import { findPlannedEntry } from '@/core/services/lives/LiveService/adopt'
 import { missedBefore } from '@/core/services/lives/LiveService/recovery'
-import { readLiveTemplateId, readLiveTemplates } from '@/core/services/lives/LiveService/forms'
+import { readLiveTemplates } from '@/core/services/lives/LiveService/forms'
+import { fileStreamEntry } from '@/core/services/lives/LiveService/streamEntry'
 import { notify } from '@/core/services/system/NotificationService'
 import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { LIVE_UNPLANNED_TITLE } from '@/declarations/lives/copy'
@@ -46,14 +47,13 @@ const openFromStream = async (
     scope: { isGlobal: true, youtuberIds: [], activeYoutuberId: null },
   })
 
-  const entry = plannedEntryId
-    ? await prisma.calendarEvent.update({
-        where: { id: plannedEntryId },
-        data: { title },
-      })
-    : await prisma.calendarEvent.create({
-        data: { title, templateId, youtuberId: stream.youtuberId, startsAt },
-      })
+  const entry = await fileStreamEntry({
+    title,
+    templateId,
+    youtuberId: stream.youtuberId,
+    startsAt,
+    plannedEntryId,
+  })
 
   // An entry is never left without its live
   const live = await createStreamLive({ entryId: entry.id, stream, title, memberIds }).catch(
@@ -201,8 +201,10 @@ export const openUnplannedLives = async (): Promise<void> => {
     select: { streamExternalId: true },
   })
   const seen = new Set(known.map((live) => live.streamExternalId))
-  const templateId = await readLiveTemplateId()
-  const liveTemplates = [...(await readLiveTemplates()).keys()]
+  const templates = await readLiveTemplates()
+  const liveTemplates = [...templates.keys()]
+  // Only the Twitch model fits
+  const templateId = liveTemplates.find((id) => templates.get(id) === LivePlatforms.Twitch) ?? null
   const to = new Date(Date.now() + LIVE_SETTINGS.watchLeadMinutes * MINUTE_MS)
 
   for (const stream of running) {

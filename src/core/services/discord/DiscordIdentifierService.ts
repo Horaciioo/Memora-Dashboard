@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { conflict, invalidInput } from '@/core/lib/errors'
+import { invalidInput, nameTaken } from '@/core/lib/errors'
 import { DISCORD_ID_COPY, SNOWFLAKE_LENGTH } from '@/declarations/discord/copy'
 import type { DiscordIdentifierView } from '@/types/content/discord'
 import { DiscordIdKinds } from '@/utils/constants/platform/discord'
@@ -36,7 +36,7 @@ export const toIdentifierView = (row: DiscordIdentifier): DiscordIdentifierView 
 
 export const rethrowDuplicate = (error: unknown): never => {
   if (typeof error === 'object' && error !== null && 'code' in error) {
-    if ((error as { code: unknown }).code === 'P2002') throw conflict()
+    if ((error as { code: unknown }).code === 'P2002') throw nameTaken()
   }
 
   throw error

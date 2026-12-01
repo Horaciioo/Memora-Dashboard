@@ -43,7 +43,7 @@ export const AttendanceAnswer = ({ entry, pending, onRespond }: AttendanceAnswer
   // Green once present, red once absent, grey before an answer
   const answerTone = isAnswered ? (isPresent ? 'success' : 'danger') : 'neutral'
   // A live names where to go once they come
-  const hasLiveLink = isPresent && roster.asksHours && entry.href !== null
+  const hasLiveLink = isPresent && roster.asksHours && !roster.isClosed && entry.href !== null
   const answerCopy = isPresent
     ? hasLiveLink
       ? CALENDAR_COPY.answeredLive
@@ -70,7 +70,7 @@ export const AttendanceAnswer = ({ entry, pending, onRespond }: AttendanceAnswer
             className={cn(CALENDAR_DETAIL.tile, isAnswered && !isChanging && 'items-center')}
             style={accentVars(answerTone)}
           >
-            {isAnswered && !isChanging ? (
+            {isAnswered && (!isChanging || roster.isClosed) ? (
               <>
                 <p className={CALENDAR_DETAIL.answered}>
                   <AnswerIcon className={CALENDAR_STYLES.previewIcon} aria-hidden="true" />
@@ -100,14 +100,18 @@ export const AttendanceAnswer = ({ entry, pending, onRespond }: AttendanceAnswer
                     </AppLink>
                   </p>
                 )}
-                <button
-                  type="button"
-                  className={CALENDAR_DETAIL.changeMind}
-                  onClick={() => setIsChanging(true)}
-                >
-                  {CALENDAR_COPY.changeMind}
-                </button>
+                {!roster.isClosed && (
+                  <button
+                    type="button"
+                    className={CALENDAR_DETAIL.changeMind}
+                    onClick={() => setIsChanging(true)}
+                  >
+                    {CALENDAR_COPY.changeMind}
+                  </button>
+                )}
               </>
+            ) : roster.isClosed ? (
+              <p className={CALENDAR_STYLES.detailNote}>{CALENDAR_COPY.rollCallClosed}</p>
             ) : (
               <>
                 {!isAnswered && (
@@ -115,7 +119,7 @@ export const AttendanceAnswer = ({ entry, pending, onRespond }: AttendanceAnswer
                 )}
                 <div className={CALENDAR_DETAIL.answer}>
                   <Button
-                    variant="secondary"
+                    variant="success"
                     disabled={pending}
                     className="flex-1"
                     onClick={sayPresent}
@@ -123,7 +127,7 @@ export const AttendanceAnswer = ({ entry, pending, onRespond }: AttendanceAnswer
                     {CALENDAR_COPY.respondPresent}
                   </Button>
                   <Button
-                    variant="secondary"
+                    variant="danger"
                     disabled={pending}
                     className="flex-1"
                     onClick={() => answer(AttendanceStatuses.Absent)}
@@ -137,7 +141,7 @@ export const AttendanceAnswer = ({ entry, pending, onRespond }: AttendanceAnswer
         </section>
       )}
 
-      {isAskingHours && (
+      {isAskingHours && !roster.isClosed && (
         <AttendanceHoursDialog
           initial={initialHours(roster.myHours, entry.startsAt, LIVE_SETTINGS.presenceSuggestHours)}
           isSaving={pending}

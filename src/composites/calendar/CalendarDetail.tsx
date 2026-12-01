@@ -24,7 +24,11 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { CALENDAR_DETAIL, CALENDAR_STYLES, SECTION_STYLES } from '@/declarations/ui/variants'
 import type { CalendarEntry } from '@/types/organisation/calendar'
 import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
-import { CalendarKinds, CalendarSources } from '@/utils/constants/organisation/calendar'
+import {
+  CalendarKinds,
+  CalendarSources,
+  EventVisibilities,
+} from '@/utils/constants/organisation/calendar'
 import { useCopy } from '@/core/hooks/interaction/state/useCopy'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import { formatClock } from '@/utils/format/time/dates'
@@ -106,6 +110,11 @@ export const CalendarDetail = ({
   // Short address, copied on click
   const shortLink = `${window.location.host}/${entry.id}`
   const isLeadsOnly = entry.values.audienceLeadsOnly === true
+  // The team is named after its creator
+  const creatorTeam =
+    entry.visibility === EventVisibilities.Youtuber && entry.youtuberName
+      ? `${AUDIENCE_COPY.youtuberTeam} ${entry.youtuberName}`
+      : null
 
   const main = (
     <div className={CALENDAR_DETAIL.main}>
@@ -131,7 +140,7 @@ export const CalendarDetail = ({
             </span>
             <span className={CALENDAR_STYLES.previewLine}>
               <VisibilityIcon className={CALENDAR_STYLES.previewIcon} aria-hidden="true" />
-              {isLeadsOnly ? AUDIENCE_COPY.leadsOnlyLabel : visibility.label}
+              {isLeadsOnly ? AUDIENCE_COPY.leadsOnlyLabel : (creatorTeam ?? visibility.label)}
             </span>
             {entry.source === CalendarSources.Entry && entry.slot !== 'range' && (
               <span className={CALENDAR_STYLES.previewLine}>

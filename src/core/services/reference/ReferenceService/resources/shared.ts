@@ -1,6 +1,6 @@
 import 'server-only'
 import { prisma } from '@/core/lib/db'
-import { conflict } from '@/core/lib/errors'
+import { nameTaken } from '@/core/lib/errors'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { REFERENCE_FIELD_COPY } from '@/declarations/reference/copy'
 import type { FieldDefinition, FormValues } from '@/types/content/forms'
@@ -52,7 +52,7 @@ export const accentField: FieldDefinition = {
 
 export const rethrow = (error: unknown): never => {
   if (typeof error === 'object' && error !== null && 'code' in error) {
-    if ((error as { code: unknown }).code === 'P2002') throw conflict()
+    if ((error as { code: unknown }).code === 'P2002') throw nameTaken()
   }
 
   throw error

@@ -69,6 +69,8 @@ export const NotificationProvider = ({ children }: { children: React.ReactNode }
   const [notifications, setNotifications] = useState<Notification[]>([])
   // Timers outside state
   const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>())
+  // Last toast per wording
+  const latest = useRef(new Map<string, string>())
 
   /**
    * Dismiss notification
@@ -94,6 +96,13 @@ export const NotificationProvider = ({ children }: { children: React.ReactNode }
     (notification: Omit<Notification, 'id' | 'durationMs'>) => {
       const id = crypto.randomUUID()
       const durationMs = MOTION_TIMERS.autoDismissMs
+
+      // A repeat replaces its twin
+      const { tone, title, emphasis, description, isOngoing } = notification
+      const wording = JSON.stringify([tone, title, emphasis, description])
+      const twin = latest.current.get(wording)
+      if (twin && !isOngoing) dismiss(twin)
+      latest.current.set(wording, id)
 
       setNotifications((current) => [...current, { ...notification, id, durationMs }])
       // An ongoing one waits for its end
