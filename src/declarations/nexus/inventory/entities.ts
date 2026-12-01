@@ -62,6 +62,13 @@ export const ENTITY_INVENTORY: Record<string, EntityEntry> = {
     display: 'id',
     search: [],
   },
+  intelligenceConversation: {
+    model: 'IntelligenceConversation',
+    exposure: 'excluded',
+    reason: 'Échanges personnels avec Memora',
+    display: 'id',
+    search: [],
+  },
   pushDelivery: {
     model: 'PushDelivery',
     exposure: 'readOnly',

@@ -307,6 +307,7 @@ enum CoordinationStatus {
 // Signed-in member
 model Account {
   id                    String       @id @default(cuid())
+  intelligenceTalks     IntelligenceConversation[]
   discordId             String       @unique
   discordUsername       String?
   discordAvatarHash     String?
@@ -4886,4 +4887,19 @@ model ConcordatEvent {
 
   @@index([sessionId, tick])
   @@map("play_concordat_events")
+}
+
+// Talks held with Memora
+model IntelligenceConversation {
+  id        String   @id
+  accountId String
+  title     String
+  turns     Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([accountId, updatedAt])
+  @@map("intelligence_conversations")
 }
