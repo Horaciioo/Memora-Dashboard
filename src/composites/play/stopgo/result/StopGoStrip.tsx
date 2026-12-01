@@ -7,7 +7,7 @@ export interface StopGoStripProps {
   cars: { id: string; km: number; color: StopGoCarColor }[]
 }
 
-// Drawing box and road band
+// Drawing box & road band
 const WIDTH = 600
 const HEIGHT = 56
 const PAD = 24
@@ -17,7 +17,7 @@ const CAR_SCALE = 0.3
 
 /**
  * Small straight road with every car stopped at its final distance
- * @param {StopGoStripProps} props - Distance and cars
+ * @param {StopGoStripProps} props - Distance & cars
  * @return {JSX.Element}
  */
 

@@ -27,8 +27,8 @@ export interface ErasureReport {
 }
 
 /**
- * Erase a creator and everything that belongs to them, nothing that belongs to another creator:
- * the rows that point at the creator alone go, the ones shared with another creator stay and only
+ * Erase a creator & everything that belongs to them, nothing that belongs to another creator:
+ * the rows that point at the creator alone go, the ones shared with another creator stay & only
  * lose their link to this one, members are never touched
  * @param {string} id - Creator
  * @return {Promise<ErasureReport>} - What went

@@ -1,5 +1,5 @@
 /**
- * Stream window and the title under it
+ * Stream window & the title under it
  * @type {Record<string, string>}
  */
 

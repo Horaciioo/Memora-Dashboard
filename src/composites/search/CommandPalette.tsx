@@ -28,7 +28,7 @@ export interface CommandPaletteProps {
 }
 
 /**
- * Search and Memora in one overlay
+ * Search & Memora in one overlay
  * @param {() => void} onClose - Dismiss handler
  * @return {JSX.Element | null}
  */

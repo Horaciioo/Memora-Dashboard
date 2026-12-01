@@ -66,13 +66,13 @@ export const drawPawns = (context: CanvasRenderingContext2D, scene: ConcordatSce
   }
 }
 
-// Last tile of each ship and when it got there, for the glide
+// Last tile of each ship & when it got there, for the glide
 const voyages = new Map<
   number,
   { tile: number; from: number; at: number; span: number; heading: number }
 >()
 
-// Where a ship is between its previous tile and its tile, and which way it points
+// Where a ship is between its previous tile & its tile, & which way it points
 const voyageOf = (
   id: number,
   tile: number,

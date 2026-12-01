@@ -62,7 +62,7 @@ export const applyCard = (
     })
   }
 
-  // Lay a safety down: it lifts the hazards it stops and keeps them away
+  // Lay a safety down: it lifts the hazards it stops & keeps them away
   if (spec.family === StopGoFamilies.Safety) {
     const stopped: readonly string[] = STOPGO_SAFETIES[key as StopGoSafety]
 

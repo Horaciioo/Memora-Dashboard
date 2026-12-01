@@ -2,7 +2,7 @@ import { track } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * La Spirale carrée: a square spiral, a boost on every exit and cushions in two corners
+ * La Spirale carrée: a square spiral, a boost on every exit & cushions in two corners
  * @return {GolfHoleLayout} - Hole
  */
 

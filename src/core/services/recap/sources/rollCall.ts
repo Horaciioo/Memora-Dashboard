@@ -6,16 +6,16 @@ import type { RecapBeatName } from '@/declarations/recap/beats'
 import type { RecapContext, RecapDraft } from '@/types/organisation/recap'
 import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 
-// One beat per answer, so "present" and "absent" are told apart
+// One beat per answer, so "present" & "absent" are told apart
 const BEAT_OF_STATUS: Record<string, RecapBeatName> = {
   [AttendanceStatuses.Present]: 'rollCallPresent',
   [AttendanceStatuses.Absent]: 'rollCallAbsent',
 }
 
 /**
- * Answers given to the roll-calls the member runs, present and absent apart
- * @param {RecapContext} context - Member and window
- * @return {Promise<RecapDraft[]>} - Beats, one per roll-call and per answer
+ * Answers given to the roll-calls the member runs, present & absent apart
+ * @param {RecapContext} context - Member & window
+ * @return {Promise<RecapDraft[]>} - Beats, one per roll-call & per answer
  */
 
 export const readRollCallBeats = async ({

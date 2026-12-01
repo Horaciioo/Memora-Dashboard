@@ -93,7 +93,7 @@ export const DIRECTION_MARKS: Record<string, ReactNode> = {
       {/* Stand */}
       <path d="M22 61h20l-4-5H26Z" fill="url(#concordat-base)" />
       <rect x="29" y="49" width="6" height="8" rx="1.5" fill="url(#concordat-base)" />
-      {/* Atmosphere and ocean */}
+      {/* Atmosphere & ocean */}
       <circle cx="32" cy="28" r="26" fill="url(#concordat-air)" />
       <circle cx="32" cy="28" r="23" fill="url(#concordat-sea)" />
       <g clipPath="url(#concordat-globe)">
@@ -130,7 +130,7 @@ export const DIRECTION_MARKS: Record<string, ReactNode> = {
       <path d="M10 6l1.2 3 3 1.2-3 1.2L10 14.4l-1.2-3-3-1.2 3-1.2Z" fill="white" opacity="0.9" />
     </>
   ),
-  // Seyès slip with a red circled letter and a written stroke
+  // Seyès slip with a red circled letter & a written stroke
   playBaccalaureat: (
     <>
       <rect x="9" y="6" width="46" height="52" rx="4" {...tint('--bac-paper')} />
@@ -167,7 +167,7 @@ export const DIRECTION_MARKS: Record<string, ReactNode> = {
       />
     </>
   ),
-  // Brass compass rose with a sonar trace and a hull
+  // Brass compass rose with a sonar trace & a hull
   playNaval: (
     <>
       <circle cx="32" cy="32" r="26" {...tint('--play-naval-night')} />
@@ -189,7 +189,7 @@ export const DIRECTION_MARKS: Record<string, ReactNode> = {
       <circle cx="32" cy="32" r="2.4" {...tint('--play-naval-night')} />
     </>
   ),
-  // Sketchbook corner, spiral wire and a pencil mid stroke
+  // Sketchbook corner, spiral wire & a pencil mid stroke
   playCroquis: (
     <>
       <rect x="8" y="10" width="44" height="46" rx="4" {...tint('--croquis-paper')} />
@@ -223,7 +223,7 @@ export const DIRECTION_MARKS: Record<string, ReactNode> = {
       </g>
     </>
   ),
-  // Tube screen, scanlines and a torn band split in two colours
+  // Tube screen, scanlines & a torn band split in two colours
   playGlitch: (
     <>
       <rect x="6" y="10" width="52" height="42" rx="10" {...tint('--play-glitch-deep')} />
@@ -295,7 +295,7 @@ export const DIRECTION_MARKS: Record<string, ReactNode> = {
       </text>
     </>
   ),
-  // Lacquered board corner in isometric and a pawn on it
+  // Lacquered board corner in isometric & a pawn on it
   playLudo: (
     <>
       <path d="M32 14L58 29L32 44L6 29Z" {...tint('--ludo-lacquer')} />

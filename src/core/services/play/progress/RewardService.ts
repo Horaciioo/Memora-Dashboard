@@ -23,7 +23,7 @@ import { PlayStatuses } from '@/utils/constants/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Game long and crowded enough to pay XP
+ * Game long & crowded enough to pay XP
  * @param {LoadedSession} session - Game
  * @param {number} seconds - Duration
  * @return {boolean} - Rewarded
@@ -76,7 +76,7 @@ const winnersOf = async (
 }
 
 /**
- * Write ranks, outcomes, XP and totals of a finished game
+ * Write ranks, outcomes, XP & totals of a finished game
  * @param {Prisma.TransactionClient} tx - Transaction
  * @param {LoadedSession} session - Game
  * @param {Map<string, Record<string, number>>} extra - Game counters
@@ -115,7 +115,7 @@ const writeResults = async (
   const winnerFactor = engineOf(session.game).winnerMultiplier?.(session.settings) ?? 1
   const bots = new Set(seats.filter((seat) => seat.account.botKind).map((seat) => seat.accountId))
   const botRatio = bots.size ? PLAY_SETTINGS.rewards.botXpRatio : 1
-  // Featured and event boosts live at the end of the game
+  // Featured & event boosts live at the end of the game
   const boosts = boostsOf(await readPlayConfig(), session.game)
   // A finished group quest boosts its members everywhere
   const profiles = await tx.playProfile.findMany({
@@ -194,7 +194,7 @@ const writeResults = async (
 }
 
 /**
- * Close a game and pay its players, once
+ * Close a game & pay its players, once
  * @param {string} sessionId - Game
  * @return {Promise<boolean>} - Closed by this call
  */

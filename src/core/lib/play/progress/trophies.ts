@@ -63,7 +63,7 @@ export const trophyCountersOf = (rows: TrophyGameRow[]): Record<string, number> 
  * Trophy with its progress
  * @typedef {PlayTrophy} PlayTrophyProgress
  * @property {number} value - Counter now
- * @property {number} share - Progress between 0 and 1
+ * @property {number} share - Progress between 0 & 1
  * @property {boolean} reached - Target met
  */
 
@@ -76,7 +76,7 @@ export interface PlayTrophyProgress extends PlayTrophy {
 /**
  * Trophies with their progress
  * @param {TrophyGameRow[]} rows - Stats per game
- * @return {PlayTrophyProgress[]} - Trophies, share and reached flag
+ * @return {PlayTrophyProgress[]} - Trophies, share & reached flag
  */
 
 export const trophiesOf = (rows: TrophyGameRow[]): PlayTrophyProgress[] => {

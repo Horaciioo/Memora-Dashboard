@@ -9,7 +9,7 @@ import { FEATURE_HANDLERS } from '@/core/services/nexus/handlers/feature'
 import type { NexusHandler } from '@/core/services/nexus/handlers/types'
 
 /**
- * Every system, configuration and feature handler
+ * Every system, configuration & feature handler
  * @type {Record<string, NexusHandler>}
  */
 

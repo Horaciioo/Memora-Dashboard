@@ -177,7 +177,7 @@ export const buildBoards = (input: StopGoViewInput) => {
   return (viewerId: string) => {
     const seat = seats.find((entry) => entry.accountId === viewerId)
 
-    // Spectators and admins read the public part only
+    // Spectators & admins read the public part only
     return { ...board, you: seat ? privateOf(input, seat) : null }
   }
 }

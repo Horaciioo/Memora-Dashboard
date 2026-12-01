@@ -11,7 +11,7 @@ import { SanctionPanels } from '@/utils/constants/live/moderation'
 /**
  * First real Twitch panel of the perimeter
  * @param {AccessScope} perimeter - Viewer perimeter
- * @return {Promise<{ panel: SanctionPanelView | null, levelNames: Record<string, string> }>} - Panel and level names
+ * @return {Promise<{ panel: SanctionPanelView | null, levelNames: Record<string, string> }>} - Panel & level names
  */
 
 export const readDemoPanel = async (

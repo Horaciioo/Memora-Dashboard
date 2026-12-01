@@ -18,7 +18,7 @@ export interface CandidateBilanTabProps {
 }
 
 /**
- * Bilan, verdict, tally, notes and exercises
+ * Bilan, verdict, tally, notes & exercises
  * @param {CandidateView} candidate - Applicant interviewed
  * @return {JSX.Element}
  */

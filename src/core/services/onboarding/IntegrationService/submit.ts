@@ -337,7 +337,7 @@ const fileIntegration = async ({
       data: { submittedAt: new Date(), accountId: account.id },
     })
 
-    // The academy mode also opens the junior file and its timeline
+    // The academy mode also opens the junior file & its timeline
     if (mode.enrolsAcademy && invite.session && dispositifId) {
       await tx.academyJunior.create({
         data: {

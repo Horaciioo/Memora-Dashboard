@@ -16,7 +16,7 @@ const TABS = [{ value: 'speed', label: ECHO_SETUP_COPY.tabSpeed, icon: 'playCloc
 
 /**
  * Rules picked before an Echo game opens, rounds are voted at launch
- * @param {PlaySetupProps} props - Drawer state and handlers
+ * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */
 

@@ -35,7 +35,7 @@ const picked = (found: { taskId: string; name: string }): ScenarioMove => ({
 
 /**
  * Search the words, one hit goes straight on
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -63,7 +63,7 @@ export const whoAnswer: ScenarioStep = async (context, answer) => {
 
 /**
  * One of the hits, or another search
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Choice
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -82,7 +82,7 @@ export const whoPick: ScenarioStep = async (context, answer) =>
 const propertyChoices = async (id: string): Promise<ScenarioChoice[]> => {
   const file = await readTaskFile(id)
   const { task } = file
-  // A late task needs its date and state, an orphan its owner
+  // A late task needs its date & state, an orphan its owner
   const first = task.isOverdue
     ? ['dueDate', 'stateId']
     : task.owner
@@ -100,7 +100,7 @@ const propertyChoices = async (id: string): Promise<ScenarioChoice[]> => {
 
 /**
  * What can change on the task
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Menu
  */
 
@@ -115,7 +115,7 @@ export const menu: ScenarioStep = async (context) => ({
 
 /**
  * Go to the property picked, or finish
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Property
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -134,7 +134,7 @@ export const fileOffer: ScenarioStep = fileOfferStep(COPY.fileAsk)
 
 /**
  * Oui lists the properties to tick
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Oui or non
  * @return {Promise<ScenarioMove>} - Properties, or a goodbye
  */
@@ -150,7 +150,7 @@ export const fileAnswer: ScenarioStep = async (context, answer) =>
 
 /**
  * The ticked properties become a queue, asked one after the other
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Properties, comma separated
  * @return {Promise<ScenarioMove>} - First of the queue
  */
@@ -159,7 +159,7 @@ export const fileProps: ScenarioStep = filePropsStep(COPY.fileGo)
 
 /**
  * Next property of the queue, or the end
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Its question, or the end
  */
 

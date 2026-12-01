@@ -46,7 +46,7 @@ const TABS: TabItem[] = [
 ]
 
 /**
- * One offence opened in full: profile, ladder and detection in three tabs. A manager rewrites any
+ * One offence opened in full: profile, ladder & detection in three tabs. A manager rewrites any
  * of it by clicking it, nothing carries an edit button
  * @param {OffenseSheetProps} props - Offence
  * @return {JSX.Element}

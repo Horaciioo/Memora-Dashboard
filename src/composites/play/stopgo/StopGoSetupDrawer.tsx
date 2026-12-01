@@ -12,12 +12,12 @@ import { STOPGO_SETUP_COPY } from '@/declarations/play/stopgo/copy'
 import { FIELD_STYLES, STOPGO_SETUP } from '@/declarations/ui/variants'
 import { PlayGames } from '@/utils/constants/games/play'
 
-// Distance and clock are voted at launch
+// Distance & clock are voted at launch
 const TABS = [{ value: 'rules', label: STOPGO_SETUP_COPY.tabRules, icon: 'playRules' as const }]
 
 /**
- * Distance and clock of a turn, picked before a Stop & Go race opens
- * @param {PlaySetupProps} props - Drawer state and handlers
+ * Distance & clock of a turn, picked before a Stop & Go race opens
+ * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */
 

@@ -41,7 +41,7 @@ export interface DemoMove {
 }
 
 /**
- * Movements of the dev recap, one of each weight and each source
+ * Movements of the dev recap, one of each weight & each source
  * @type {DemoMove[]}
  */
 

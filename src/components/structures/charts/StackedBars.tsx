@@ -19,7 +19,7 @@ export interface StackedBarsProps {
   title: string
   // Words after a count
   unit: string
-  // Left and right end of the axis
+  // Left & right end of the axis
   axis: [string, string]
 }
 

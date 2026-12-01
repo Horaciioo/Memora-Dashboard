@@ -51,7 +51,7 @@ export const sealedOf = (raw: unknown): StopGoSealed[] =>
  * @param {number} count - Cards wanted
  * @param {number} maxReshuffles - Reshuffle cap
  * @param {Random} random - Random source
- * @return {{ cards: StopGoCard[], piles: StopGoPiles }} - Cards found and piles
+ * @return {{ cards: StopGoCard[], piles: StopGoPiles }} - Cards found & piles
  */
 
 export const drawCards = (
@@ -88,7 +88,7 @@ export const needsDraw = (handCount: number, sealedCount: number): boolean =>
  * Hand once a card is kept out of two
  * @param {StopGoHandCard[]} hand - Hand with two cards to pick
  * @param {string | undefined} keepId - Kept card, the first when missing
- * @return {{ hand: StopGoHandCard[], dropped: StopGoHandCard | null }} - Hand and thrown card
+ * @return {{ hand: StopGoHandCard[], dropped: StopGoHandCard | null }} - Hand & thrown card
  */
 
 export const keepPicked = (
@@ -125,7 +125,7 @@ export const canReveal = (sealed: StopGoSealed[]): StopGoRefusal | null =>
   sealed.length ? null : StopGoRefusals.NoSealed
 
 /**
- * Hand and sealed cards after a reveal
+ * Hand & sealed cards after a reveal
  * @param {StopGoHandCard[]} hand - Hand
  * @param {StopGoSealed[]} sealed - Sealed cards, one at least
  * @return {{ hand: StopGoHandCard[], sealed: StopGoSealed[] }} - Both after

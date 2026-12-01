@@ -1,7 +1,7 @@
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 
 /**
- * Livecon levels and the panel moving with them
+ * Livecon levels & the panel moving with them
  * @type {Record<string, string>}
  */
 

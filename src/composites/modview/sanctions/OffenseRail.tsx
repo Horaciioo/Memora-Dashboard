@@ -100,7 +100,7 @@ export const OffenseRail = ({
   const copy = useCopy(MODVIEW_PANEL_COPY.copied)
   const aimed = chosen ?? target
 
-  // Writes the line in the box and keeps it on the clipboard
+  // Writes the line in the box & keeps it on the clipboard
   const use = (rung: number) => {
     const step = offense.rungs[rung]
     if (!aimed || !step) return

@@ -16,7 +16,7 @@ export const INTEGRATION_STEP = {
 } as const
 
 /**
- * Verdicts closing an interview, in display order, with their button and tone
+ * Verdicts closing an interview, in display order, with their button & tone
  * @type {readonly { outcome: string, label: string, tone: AnswerAppreciationName }[]}
  */
 

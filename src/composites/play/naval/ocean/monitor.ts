@@ -3,7 +3,7 @@ import type { NavalTierName } from '@/utils/constants/games/naval'
 
 // Development only, stripped from production builds
 const IS_WATCHED = process.env.NODE_ENV === 'development'
-// Frames kept, and how often the summary refreshes
+// Frames kept, & how often the summary refreshes
 const KEPT = 120
 const EVERY = 30
 

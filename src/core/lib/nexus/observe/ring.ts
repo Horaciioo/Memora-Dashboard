@@ -59,7 +59,7 @@ export const createRing = (capacity: number): LogRing => {
  * @param {number} seenThisMinute - Info lines already seen this minute
  * @param {number} floor - Lines always kept per minute
  * @param {number} rate - Share kept past the floor
- * @param {number} roll - Random number between 0 and 1
+ * @param {number} roll - Random number between 0 & 1
  * @return {boolean} - Keep the line
  */
 

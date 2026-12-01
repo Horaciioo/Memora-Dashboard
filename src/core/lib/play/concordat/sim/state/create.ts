@@ -45,7 +45,7 @@ export interface ConcordatGameRequest {
   weapons?: ConcordatWeaponName[]
   // Teams of a team format
   teams?: number
-  // Fill the map with countries and tribes
+  // Fill the map with countries & tribes
   populate?: { size: ConcordatSizeName; difficulty: ConcordatDifficultyName }
 }
 
@@ -173,7 +173,7 @@ export const createGame = (request: ConcordatGameRequest): ConcordatState => {
     state.players.push(newPlayer(index + 1, accountId, starts[index]))
   )
 
-  // Countries and tribes after the seats
+  // Countries & tribes after the seats
   crowd?.powers.forEach((spec, index) =>
     state.players.push(
       newPower(
@@ -254,7 +254,7 @@ export const claimStart = (state: ConcordatState, player: ConcordatPlayerState):
 }
 
 /**
- * Claim every start and open the game
+ * Claim every start & open the game
  * @param {ConcordatState} state - Game
  * @return {void}
  */

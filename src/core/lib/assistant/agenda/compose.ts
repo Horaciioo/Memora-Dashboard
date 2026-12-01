@@ -80,7 +80,7 @@ export interface Agenda {
  * @param {AgendaFacts} facts - Tasks, plans, absences, birthdays
  * @param {string} today - Wall day
  * @param {AgendaSpan} span - Window told
- * @return {Agenda} - Lines and the way on
+ * @return {Agenda} - Lines & the way on
  */
 
 export const composeAgenda = (
@@ -89,7 +89,7 @@ export const composeAgenda = (
   span: AgendaSpan,
   focus: AgendaFocus | null = null
 ): Agenda => {
-  // A focus keeps one kind of fact and every date it has
+  // A focus keeps one kind of fact & every date it has
   const facts: AgendaFacts = focus
     ? {
         tasks:

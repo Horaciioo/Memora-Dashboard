@@ -27,7 +27,7 @@ const RING_RADIUS = 15.9155
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS
 
 /**
- * Ring and checklist telling how well the account is kept
+ * Ring & checklist telling how well the account is kept
  * @param {ProtectionCheck[]} checks - Points checked
  * @return {JSX.Element}
  */

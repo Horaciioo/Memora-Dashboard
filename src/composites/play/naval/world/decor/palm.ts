@@ -26,7 +26,7 @@ export interface PalmStand {
 /**
  * Palm seen from above: shadow, curved trunk, swaying crown
  * @param {DecorScene} scene - Scene
- * @param {PalmStand} palm - Foot and size
+ * @param {PalmStand} palm - Foot & size
  * @return {void}
  */
 

@@ -34,7 +34,7 @@ export interface CommunicationCardProps {
  * Announcement of a project, every property edited in place
  * @param {CommunicationEntry} entry - Announcement resolved server-side
  * @param {FieldDefinition[]} fields - Declarations of the announcement form
- * @param {boolean} canWrite - Member may edit and drop it
+ * @param {boolean} canWrite - Member may edit & drop it
  * @param {() => void} onDelete - Asks to drop the announcement
  * @return {JSX.Element}
  */

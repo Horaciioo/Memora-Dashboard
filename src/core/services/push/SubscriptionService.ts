@@ -112,7 +112,7 @@ export const removePushDevice = async (accountId: string, id: string): Promise<v
 /**
  * Read the push settings of a member
  * @param {string} accountId - Signed-in member
- * @return {Promise<PushSettingsView>} - Silenced families and devices
+ * @return {Promise<PushSettingsView>} - Silenced families & devices
  */
 
 export const readPushSettings = async (accountId: string): Promise<PushSettingsView> => {

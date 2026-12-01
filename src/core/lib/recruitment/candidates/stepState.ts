@@ -6,7 +6,7 @@ import { isOverdue } from '@/utils/format/time/dates'
 export const STEP_ORDER = [{ offset: 'asc' }, { position: 'asc' }] as const
 
 /**
- * Whether a step may change state without skipping one, only the next is cleared and only the last reopens
+ * Whether a step may change state without skipping one, only the next is cleared & only the last reopens
  * @param {{ id: string; doneAt: string | Date | null }[]} steps - Timeline in order
  * @param {string} id - Step moved
  * @param {boolean} done - Wanted state

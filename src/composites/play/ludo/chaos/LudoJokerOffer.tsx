@@ -10,7 +10,7 @@ import { LUDO_CHAOS_COPY, LUDO_CHAOS_UI } from '@/declarations/play/ludo/copy'
 import { LUDO_JOKER } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Spin and vanish length, matches the CSS
+// Spin & vanish length, matches the CSS
 const SPIN_MS = 600
 
 export interface LudoJokerOfferProps {

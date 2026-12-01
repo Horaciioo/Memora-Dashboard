@@ -11,7 +11,7 @@ import { TOUR_DECK } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Someone tries to notify a member in absence on a task, and Memora says no
+ * Someone tries to notify a member in absence on a task, & Memora says no
  * @return {JSX.Element}
  */
 

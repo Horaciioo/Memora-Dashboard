@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PlayAdminPlayerProps): Promis
 }
 
 /**
- * File of one player: rank card, figures, gestures and journal
+ * File of one player: rank card, figures, gestures & journal
  * @param {PlayAdminPlayerProps} props - Route context
  * @return {Promise<JSX.Element>} - File page
  */

@@ -41,7 +41,7 @@ export const moveCaretBlock = (editor: Editor, direction: -1 | 1): boolean => {
 // Colour variable of a caret
 const CARET_TINT = '--caret-tint'
 
-// Keyboard moves and markdown paste
+// Keyboard moves & markdown paste
 const PageKeys = Extension.create({
   name: 'pageKeys',
 
@@ -78,7 +78,7 @@ const caretAnchor = (): HTMLElement => document.createElement('span')
 
 /**
  * Browser extensions of the page editor, bound to its shared document
- * @param {SharedDoc} shared - Document and carets
+ * @param {SharedDoc} shared - Document & carets
  * @param {{ name: string, image: string | null, tint: number }} user - Who types here
  * @return {AnyExtension[]} - Extensions
  */

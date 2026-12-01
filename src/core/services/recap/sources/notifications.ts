@@ -9,8 +9,8 @@ import type { RecapContext, RecapDraft } from '@/types/organisation/recap'
 import { NOTIFICATION_KINDS } from '@/utils/constants/notifications'
 
 /**
- * Alerts raised for the member, one beat per kind and record
- * @param {RecapContext} context - Member and window
+ * Alerts raised for the member, one beat per kind & record
+ * @param {RecapContext} context - Member & window
  * @return {Promise<RecapDraft[]>} - Beats
  */
 

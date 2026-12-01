@@ -55,7 +55,7 @@ const readAll = async (): Promise<OfflineEntry[]> =>
   ((await withTable('readonly', (table) => table.getAll())) as OfflineEntry[] | null) ?? []
 
 /**
- * Drop copies of other accounts and old ones
+ * Drop copies of other accounts & old ones
  * @param {string} accountId - Signed-in account
  * @return {Promise<void>} - Pruned
  */
@@ -118,7 +118,7 @@ export const rememberPage = async (accountId: string, page: PageDetail): Promise
 }
 
 /**
- * Keep the shared state and its readable copy
+ * Keep the shared state & its readable copy
  * @param {string} accountId - Signed-in account
  * @param {PageDetail} page - Page with its current content
  * @param {Object} doc - Shared state

@@ -8,7 +8,7 @@ import type { GolfHole } from '@/core/lib/play/golf'
 
 /**
  * Level blocks as rounded cubes, one mesh per hole
- * @param {Object} props - Hole and colours
+ * @param {Object} props - Hole & colours
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours
  * @return {JSX.Element | null}

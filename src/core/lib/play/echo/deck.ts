@@ -20,7 +20,7 @@ export const buildDeck = (order: number): EchoCard[] => {
     cards.push([0, ...Array.from({ length: order }, (_, column) => spot(line, column))])
   }
 
-  // Remaining cards, one per slope and offset
+  // Remaining cards, one per slope & offset
   for (let slope = 0; slope < order; slope += 1) {
     for (let offset = 0; offset < order; offset += 1) {
       cards.push([

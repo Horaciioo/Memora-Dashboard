@@ -26,7 +26,7 @@ const fitName = (name: string, room: number): string =>
 
 /**
  * Interviews of one minute, drawn as a block
- * @param {PlanningBlockProps} props - Block, box and paint
+ * @param {PlanningBlockProps} props - Block, box & paint
  * @return {JSX.Element}
  */
 

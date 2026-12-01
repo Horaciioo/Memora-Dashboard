@@ -30,14 +30,14 @@ export interface TeamChatAlerts {
 }
 
 /**
- * Internal chat with unread point and mention bubble
+ * Internal chat with unread point & mention bubble
  * @param {Object} input - Chat context
  * @param {string} input.liveId - Live
  * @param {string} input.viewerId - Signed-in member
  * @param {MentionSeats} input.seats - Team of the live
  * @param {boolean} input.isOpen - Panel open
  * @param {TeamChatScope[]} input.scopes - Rooms the member reads
- * @return {TeamChatAlerts} - Chat and alerts
+ * @return {TeamChatAlerts} - Chat & alerts
  */
 
 export const useTeamChatAlerts = ({

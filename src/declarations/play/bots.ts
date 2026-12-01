@@ -36,7 +36,7 @@ export const areBotsAwake = (game: PlayGameName): boolean => !ASLEEP_GAMES.inclu
 const driver = readNode(driverFile, 'play/bots.driver')
 
 /**
- * Bot tuning per game and level
+ * Bot tuning per game & level
  * @type {object}
  */
 

@@ -43,7 +43,7 @@ export const paintFish: ActorPainter<'fish'> = (pen, school, seconds) => {
 }
 
 /**
- * Bubbles reaching the surface: small rings that widen and fade
+ * Bubbles reaching the surface: small rings that widen & fade
  * @type {ActorPainter<'bubbles'>}
  */
 
@@ -65,7 +65,7 @@ export const paintBubbles: ActorPainter<'bubbles'> = (pen, spot, seconds) => {
 }
 
 /**
- * Sun sparkles dancing on the water, each one flaring and fading
+ * Sun sparkles dancing on the water, each one flaring & fading
  * @type {ActorPainter<'glints'>}
  */
 

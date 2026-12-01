@@ -8,19 +8,19 @@ const view = readNode(naval.view, 'play/naval.view')
 const shake = readNode(naval.shake, 'play/naval.shake')
 
 /**
- * Look and gestures of a sea
+ * Look & gestures of a sea
  * @type {Object}
  */
 
 export const NAVAL_VIEW = {
-  // Board tilt in degrees, and the eye distance in pixels
+  // Board tilt in degrees, & the eye distance in pixels
   tilt: readNumber(view.tilt, { path: 'play/naval.view.tilt', fallback: 14, min: 0, max: 40 }),
   perspective: readInteger(view.perspective, {
     path: 'play/naval.view.perspective',
     fallback: 1600,
     min: 400,
   }),
-  // Finger travel that still counts as a tap, and as a swipe
+  // Finger travel that still counts as a tap, & as a swipe
   tapSlopPx: readInteger(view.tapSlopPx, {
     path: 'play/naval.view.tapSlopPx',
     fallback: 10,

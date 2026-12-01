@@ -17,7 +17,7 @@ export interface ThemeCycleProps {
 }
 
 /**
- * Icon button cycling light, dark and system, its glyph follows the choice
+ * Icon button cycling light, dark & system, its glyph follows the choice
  * @param {string} [className] - Button classes
  * @param {string} [iconClassName] - Glyph classes
  * @return {JSX.Element}

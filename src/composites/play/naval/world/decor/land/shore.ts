@@ -10,7 +10,7 @@ const STEP = 0.3
 /**
  * Sand shore along a side band: a bay hollowed around the piece, past the board on the far side
  * @param {DecorScene} scene - Scene
- * @param {Object} bay - Water edge and hollow
+ * @param {Object} bay - Water edge & hollow
  * @return {Outline} - Land footprint
  */
 

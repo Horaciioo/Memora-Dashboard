@@ -25,7 +25,7 @@ import {
 import { readGroupQuest } from '@/core/services/play/GroupService/quests'
 
 /**
- * Groups and invitations of a member
+ * Groups & invitations of a member
  * @param {string} accountId - Member
  * @return {Promise<PlayGroupState>} - State of the group tab
  */
@@ -152,7 +152,7 @@ export const invitePlayGroup = async (
     throw conflict(PLAY_GROUP_ERRORS.full)
   }
 
-  // Real members only, bots and gone accounts are filtered out
+  // Real members only, bots & gone accounts are filtered out
   const people = await prisma.account.findMany({
     where: { id: { in: ids }, leftAt: null, anonymisedAt: null, frozenAt: null },
     select: { id: true },

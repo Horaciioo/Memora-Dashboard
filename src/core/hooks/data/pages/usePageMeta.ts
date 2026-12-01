@@ -11,7 +11,7 @@ import { PAGE_EDITOR_COPY } from '@/declarations/pages/copy'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
 
 /**
- * Title, icon, cover and pictures of a page
+ * Title, icon, cover & pictures of a page
  * @param {string} pageId - Page id
  * @return {Object} - Gestures
  */
@@ -21,7 +21,7 @@ export const usePageMeta = (pageId: string) => {
   const queryClient = useQueryClient()
   const { notifyError } = useNotifications()
 
-  // Rail and banner follow
+  // Rail & banner follow
   const patch = useCallback(
     async (fields: Record<string, unknown>): Promise<boolean> => {
       try {

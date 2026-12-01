@@ -120,7 +120,7 @@ interface Progress {
 const busy = new Set<string>()
 
 /**
- * Parse the text and find its command
+ * Parse the text & find its command
  * @param {DispatchDeps} deps - Pipeline dependencies
  * @param {DispatchRequest} request - Command to run
  * @param {Progress} progress - Step tracker
@@ -157,7 +157,7 @@ const prepare = (deps: DispatchDeps, request: DispatchRequest, progress: Progres
 }
 
 /**
- * Check modes, password freshness and environment
+ * Check modes, password freshness & environment
  * @param {DispatchDeps} deps - Pipeline dependencies
  * @param {NexusCommand} command - Command to run
  * @param {NexusSession | null} nexus - Console session
@@ -263,7 +263,7 @@ const runWithTimeout = async (
  * Build the audit line of a command
  * @param {DispatchRequest} request - Command that ran
  * @param {Progress} progress - Step tracker
- * @param {Partial<AuditEntry>} outcome - Status and details
+ * @param {Partial<AuditEntry>} outcome - Status & details
  * @param {number} startedAt - Start time in ms
  * @return {AuditEntry} - Line to write
  */
@@ -337,10 +337,10 @@ const execute = async (
     // Each statement is bounded too
     await tx.$executeRaw`SELECT set_config('statement_timeout', ${String(timeoutMs)}, true)`
 
-    // A timeout throws here and rolls the whole change back
+    // A timeout throws here & rolls the whole change back
     const result = await runWithTimeout(handler, { ...base, tx, dryRun: false }, timeoutMs)
 
-    // Trace and effect stand or fall together
+    // Trace & effect stand or fall together
     await deps.audit(
       auditLine(request, progress, { status: 'OK', ...auditDetails(command, result) }, startedAt),
       tx
@@ -351,7 +351,7 @@ const execute = async (
 }
 
 /**
- * Describe a change without making it and hand out the token to confirm
+ * Describe a change without making it & hand out the token to confirm
  * @param {DispatchDeps} deps - Pipeline dependencies
  * @param {DispatchRequest} request - Command to run
  * @param {Progress} progress - Step tracker
@@ -494,7 +494,7 @@ export const dispatchCommand = async (
 
     return toResult(command, result, startedAt, request.requestId)
   } catch (error) {
-    // Every refusal and failure leaves a line
+    // Every refusal & failure leaves a line
     const status = progress.step === 'execution' ? 'FAILED' : 'REFUSED'
     await deps
       .audit(auditLine(request, progress, { status, refusal: progress.step }, startedAt))

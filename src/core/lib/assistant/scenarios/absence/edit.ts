@@ -27,7 +27,7 @@ const findEdited = async (accountId: string, id: string): Promise<MemberAbsence 
 
 /**
  * Find which absence to edit
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Move picking it, or saying there is none
  */
 
@@ -62,7 +62,7 @@ export const editPick: ScenarioStep = async (context) => {
 
 /**
  * The absence is picked
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Absence identifier
  * @return {Promise<ScenarioMove>} - Move asking what to change
  */
@@ -93,7 +93,7 @@ export const editWhat: ScenarioStep = async () => ({
 
 /**
  * Dates or reason
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - What to change
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -114,7 +114,7 @@ export const editWhatAnswer: ScenarioStep = async (context, answer) => {
 
 /**
  * The new reason is typed
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Text
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -138,7 +138,7 @@ export const editReasonText: ScenarioStep = async (context, answer) => {
 
 /**
  * Write the change
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Done, or why not
  */
 

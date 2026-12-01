@@ -6,15 +6,15 @@ import type { LivePlatformName } from '@/utils/constants/live/lives'
 import { LiveStatuses } from '@/utils/constants/live/lives'
 
 /**
- * Platforms and creators a live can be planned on
- * @return {Promise<LivePlanning>} - Models and creators
+ * Platforms & creators a live can be planned on
+ * @return {Promise<LivePlanning>} - Models & creators
  */
 
 export const readPlanning = (): Promise<LivePlanning> =>
   apiGet<LivePlanning>(API_ROUTES.livePlanning)
 
 /**
- * Lives announced and not started
+ * Lives announced & not started
  * @return {Promise<LiveView[]>} - Soonest first
  */
 

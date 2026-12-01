@@ -29,7 +29,7 @@ export const PATCH = createProtectedRoute({
     const parsed = parseFormValues(fields, { ...before.values, ...raw }, { fillMissing: true })
     if (!parsed.ok) throw invalidInput(parsed.issues)
 
-    // Owner, state and deadline stay where a manager put them
+    // Owner, state & deadline stay where a manager put them
     const values = access.can(Permissions.TaskManage)
       ? parsed.values
       : lockTaskValues(parsed.values, before.values)

@@ -19,8 +19,8 @@ const HELD = {
 const AUTOMATIC_RANK = ROLE_REGISTRY.get(MemberRoles.Responsable).rank
 
 /**
- * Read the whitelist and the members that could join it
- * @return {Promise<WhitelistState>} - Admitted members and candidates
+ * Read the whitelist & the members that could join it
+ * @return {Promise<WhitelistState>} - Admitted members & candidates
  */
 
 export const readWhitelist = async (): Promise<WhitelistState> => {

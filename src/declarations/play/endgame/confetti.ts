@@ -8,7 +8,7 @@ export const PLAY_CONFETTI = {
   // Piece width in px, its height follows
   size: { min: 6, max: 11 },
   stretch: 1.7,
-  // Fall time and start delay in ms
+  // Fall time & start delay in ms
   fallMs: { min: 2600, max: 4800 },
   delayMs: { min: 0, max: 1100 },
   // Sideways drift in vw, spin in degrees

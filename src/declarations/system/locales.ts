@@ -86,7 +86,7 @@ export const LANGUAGE_COUNTRIES: Record<string, string> = {
 const languageNames = new Intl.DisplayNames([DISPLAY_LOCALE], { type: 'language' })
 
 /**
- * Languages the team speaks most, listed first and in this order
+ * Languages the team speaks most, listed first & in this order
  * @type {{ code: string, label?: string }[]}
  */
 

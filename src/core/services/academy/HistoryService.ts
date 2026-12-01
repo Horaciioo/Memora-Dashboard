@@ -34,7 +34,7 @@ export interface AcademyHistoryQuery {
 /**
  * Read one page of the sessions with the juniors that went through them
  * @param {AcademyScope} scope - Perimeter
- * @param {AcademyHistoryQuery} query - Filters and page
+ * @param {AcademyHistoryQuery} query - Filters & page
  * @return {Promise<AcademyHistoryPage>} - Sessions, with the referents on the first page
  */
 

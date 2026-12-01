@@ -148,7 +148,7 @@ export default class EncryptionManager {
    */
 
   private _checkInitialization(): void {
-    // Verify loaded and keys available
+    // Verify loaded & keys available
     if (!this._isLoaded || !this._key || !this._iv) {
       throw new Error('Encryption manager not initialized, call load() first')
     }
@@ -761,7 +761,7 @@ export default class EncryptionManager {
    */
 
   isReady(): boolean {
-    // Verify loaded and keys
+    // Verify loaded & keys
     return this._isLoaded && !!this._key && !!this._iv
   }
 }

@@ -38,7 +38,7 @@ const roadHalf = (plan: StopGoTrackPlan) =>
   plan.maxOffset + (STOPGO_TRACK.roadWidth * STOPGO_TRACK.kerbRatio) / 2
 
 /**
- * Points of a map that scenery must stay away from, road and signs
+ * Points of a map that scenery must stay away from, road & signs
  * @param {StopGoTrackPlan} plan - Track
  * @param {number} mapIndex - Map
  * @return {Spot[]} - Obstacles

@@ -62,7 +62,7 @@ const picked = (found: { juniorId: string; name: string }): ScenarioMove => ({
 
 /**
  * Search the words, one hit goes straight on
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -99,7 +99,7 @@ export const whoPick: ScenarioStep = async (context, answer) =>
 
 /**
  * On the file of a Junior, Memora offers her help before anything is said
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Oui or non
  */
 
@@ -120,7 +120,7 @@ export const fileAnswer: ScenarioStep = async (context, answer) =>
 
 /**
  * What can be done for the junior, only what their rights allow
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {string} line - What Memora says first
  * @return {Promise<ScenarioMove>} - Choices
  */
@@ -171,7 +171,7 @@ export const hubAnswer: ScenarioStep = async (context, answer) => {
 
 /**
  * The moments still to do for the junior, the member's side first
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Lines, then back to the hub
  */
 

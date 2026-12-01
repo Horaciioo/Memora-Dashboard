@@ -50,7 +50,7 @@ const unitShapes = (): BufferGeometry[] => {
 
 /**
  * Every cube of one shape, one draw call
- * @param {Object} props - Shape and cubes
+ * @param {Object} props - Shape & cubes
  * @param {BufferGeometry} props.geometry - Unit shape
  * @param {GolfDecorCube[]} props.cubes - Cubes of that shape
  * @param {GolfPaint} props.paint - Colours
@@ -99,8 +99,8 @@ const Shape = ({
 }
 
 /**
- * Big rounded building cubes around and under the course
- * @param {Object} props - Hole and colours
+ * Big rounded building cubes around & under the course
+ * @param {Object} props - Hole & colours
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours
  * @param {GolfHole['bounds'][]} props.taken - Other holes around

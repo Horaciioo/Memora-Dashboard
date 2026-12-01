@@ -109,7 +109,7 @@ const WindSquares = ({
     if (!mesh) return
     spots.forEach(([x, floor, z], fan) => {
       for (let index = 0; index < perFan; index += 1) {
-        // Each square leaves the fan, drifts away and thins out
+        // Each square leaves the fan, drifts away & thins out
         const progress = (clock.elapsedTime * speed + index / perFan + fan * 0.137) % 1
         const lateral = (((index * 0.61 + fan * 0.29) % 1) - 0.5) * spread
         holder.position.set(
@@ -139,7 +139,7 @@ const WindSquares = ({
 }
 
 /**
- * Fans of one gust, spinning flat on the course, their squares and the sweeping streaks
+ * Fans of one gust, spinning flat on the course, their squares & the sweeping streaks
  * @param {GustProps} props - Gust
  * @return {JSX.Element}
  */
@@ -176,8 +176,8 @@ const Wind = ({ hazard, hole, paint, serverNow }: GustProps) => {
 }
 
 /**
- * Fans and streaks of every gust blowing
- * @param {Object} props - Hole and gusts
+ * Fans & streaks of every gust blowing
+ * @param {Object} props - Hole & gusts
  * @return {JSX.Element}
  */
 

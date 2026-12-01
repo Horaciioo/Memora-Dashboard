@@ -6,7 +6,7 @@ import type { FieldKind } from '@/types/content/forms'
 import type { UnbanQuestionTypeName, UnbanStatusName } from '@/utils/constants/live/unban'
 
 /**
- * Labelled state with its glyph and colour
+ * Labelled state with its glyph & colour
  * @typedef {Object} UnbanStateOption
  * @property {string} label - Display label
  * @property {IconName} icon - Glyph

@@ -10,7 +10,7 @@ import { useMenu } from '@/managers/front-end'
 import type { MenuItem } from '@/managers/front-end'
 import { cn } from '@/utils/classnames'
 
-// Frame and picture classes of each kind
+// Frame & picture classes of each kind
 const SHAPES = {
   [DesignKinds.Banner]: [CREATOR_FILE.designBanner, CREATOR_FILE.designImage],
   [DesignKinds.Avatar]: [CREATOR_FILE.designAvatar, CREATOR_FILE.designAvatarImage],

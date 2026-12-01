@@ -10,7 +10,7 @@ import { GUIDE_COPY } from '@/declarations/academy/copy'
 import { GUIDE_PARAMS, PIM_DESTINATION_REGISTRY } from '@/declarations/academy/guides'
 import { GUIDE_TOUR } from '@/declarations/ui/variants'
 
-// Room around the control and between the ring and the bubble
+// Room around the control & between the ring & the bubble
 const RING_PADDING = 6
 const BUBBLE_GAP = 12
 
@@ -18,7 +18,7 @@ const BUBBLE_GAP = 12
 const SEARCH_FRAMES = 120
 
 /**
- * Where the ring and the bubble sit
+ * Where the ring & the bubble sit
  * @typedef {Object} TourSpot
  * @property {DOMRect} rect - Control box
  * @property {boolean} above - Bubble goes above the control

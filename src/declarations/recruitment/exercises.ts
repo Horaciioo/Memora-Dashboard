@@ -4,7 +4,7 @@ import type { IconName } from '@/declarations/ui/glyphs/icons'
 /**
  * Exercise of the practical part
  * @typedef {Object} ExerciseOption
- * @property {string} label - Name on the card and in the trail
+ * @property {string} label - Name on the card & in the trail
  * @property {string} lead - What it measures
  * @property {IconName} icon - Glyph on the card
  * @property {boolean} cutsOff - Moves on by itself when time is up

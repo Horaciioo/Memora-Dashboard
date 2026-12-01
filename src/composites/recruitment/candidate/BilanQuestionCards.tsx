@@ -18,7 +18,7 @@ import { AnswerAppreciations } from '@/utils/constants/organisation/recruitment'
 // Prompt longer than this folds
 const LONG_PROMPT = 90
 
-// Glyph and colour of each reaction
+// Glyph & colour of each reaction
 const REACTIONS = {
   [AnswerAppreciations.Like]: { icon: 'like', tone: INTERVIEW.liked },
   [AnswerAppreciations.Neutral]: { icon: 'neutral', tone: INTERVIEW.neutral },

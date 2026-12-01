@@ -97,7 +97,7 @@ export const eraseViewerChat = async (
 }
 
 /**
- * Drop messages past their keeping time: totals and first message stay in the stats
+ * Drop messages past their keeping time: totals & first message stay in the stats
  * @return {Promise<number>} - Messages dropped
  */
 

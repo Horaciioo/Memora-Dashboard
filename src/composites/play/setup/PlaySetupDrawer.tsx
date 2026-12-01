@@ -38,7 +38,7 @@ export interface PlaySetupDrawerProps {
   canSubmit: boolean
   // Words of the last button when a step follows
   submitLabel?: string
-  // Single footer row, save and cancel on every tab
+  // Single footer row, save & cancel on every tab
   isCompact?: boolean
   copy: PlaySetupCopy
   tabs: TabItem[]
@@ -49,8 +49,8 @@ export interface PlaySetupDrawerProps {
 }
 
 /**
- * Sheet of a game's rules: the game's scene on top, one card per setting, then steps and create
- * @param {PlaySetupDrawerProps} props - Sheet state, tabs and body
+ * Sheet of a game's rules: the game's scene on top, one card per setting, then steps & create
+ * @param {PlaySetupDrawerProps} props - Sheet state, tabs & body
  * @return {JSX.Element}
  */
 

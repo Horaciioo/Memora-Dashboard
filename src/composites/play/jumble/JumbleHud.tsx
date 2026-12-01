@@ -19,7 +19,7 @@ export interface JumbleHudProps {
 
 /**
  * Jumble HUD: round, clock, place, players
- * @param {JumbleHudProps} props - Board and table
+ * @param {JumbleHudProps} props - Board & table
  * @return {JSX.Element}
  */
 

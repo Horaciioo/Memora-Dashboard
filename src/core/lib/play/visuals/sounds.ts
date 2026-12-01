@@ -63,7 +63,7 @@ const bufferOf = (context: AudioContext, path: string): Promise<AudioBuffer | nu
  * @param {AudioContext} context - Context
  * @param {AudioBuffer} buffer - Sound
  * @param {number} volume - Zero to one
- * @return {Object} - Source and gain
+ * @return {Object} - Source & gain
  */
 
 const voiceOf = (context: AudioContext, buffer: AudioBuffer, volume: number) => {
@@ -152,7 +152,7 @@ export const playChime = (notes: number[], volume: number): void => {
 
 /**
  * Rising zip, no file
- * @param {Object} sweep - Pitch and length
+ * @param {Object} sweep - Pitch & length
  * @param {number} sweep.from - Start Hz
  * @param {number} sweep.to - End Hz
  * @param {number} sweep.seconds - Length
@@ -183,7 +183,7 @@ export const playSweep = (
 /**
  * Looping sound driven from outside
  * @typedef {Object} SoundLoop
- * @property {(volume: number, rate: number) => void} set - Level and speed
+ * @property {(volume: number, rate: number) => void} set - Level & speed
  * @property {() => void} stop - Cut for good
  */
 

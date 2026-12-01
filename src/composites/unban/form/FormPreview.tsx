@@ -15,7 +15,7 @@ import type { FieldOption, FieldValue, FormValues } from '@/types/content/forms'
 
 export interface FormPreviewProps {
   snapshot: UnbanFormSnapshot
-  // Creator whose banner, portrait and name fill the page
+  // Creator whose banner, portrait & name fill the page
   creator: FieldOption | undefined
 }
 

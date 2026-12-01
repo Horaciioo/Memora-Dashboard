@@ -13,7 +13,7 @@ const STALE_MS = 15000
 /**
  * Card of a player, read when opened
  * @param {string | null} accountId - Player, none keeps it closed
- * @return {{ card: PlayCardView | undefined, isFailed: boolean }} - Card and failure
+ * @return {{ card: PlayCardView | undefined, isFailed: boolean }} - Card & failure
  */
 
 export const usePlayCard = (accountId: string | null) => {

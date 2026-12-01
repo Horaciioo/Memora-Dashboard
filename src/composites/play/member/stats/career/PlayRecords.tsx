@@ -5,7 +5,7 @@ import { PLAY_PROFILE } from '@/declarations/ui/variants'
 import type { PlayRecordView } from '@/types/games/play/profile'
 
 /**
- * Best series, best scores and what each game counts
+ * Best series, best scores & what each game counts
  * @param {Object} props - Records
  * @param {PlayRecordView[]} props.records - Records of the player
  * @return {JSX.Element}

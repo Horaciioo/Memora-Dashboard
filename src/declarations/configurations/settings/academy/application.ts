@@ -3,7 +3,7 @@ import { readInteger } from '@/declarations/configurations/readers'
 import { maxPerPage } from '@/declarations/configurations/settings/forms/pagination'
 
 /**
- * Installed application, pushes and phone dock
+ * Installed application, pushes & phone dock
  * @type {{ installHintVisits: number, updateCheckMs: number, dockSlots: number, pushTtlSeconds: number, pushRecipientsPerJob: number, journalPageSize: number }}
  */
 

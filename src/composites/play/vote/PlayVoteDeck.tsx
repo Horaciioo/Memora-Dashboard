@@ -34,7 +34,7 @@ export interface PlayVoteDeckProps {
 
 /**
  * Row of cards on a dark band, each voter's avatar hopping onto the card picked, the leading card framed
- * @param {PlayVoteDeckProps} props - Cards and picks
+ * @param {PlayVoteDeckProps} props - Cards & picks
  * @return {JSX.Element}
  */
 

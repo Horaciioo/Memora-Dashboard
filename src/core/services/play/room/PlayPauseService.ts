@@ -130,7 +130,7 @@ export const pauseSession = async (
     })
   })
 
-  // Deadlines and bots stop with the clock
+  // Deadlines & bots stop with the clock
   clearSessionTimers(sessionId)
   forgetBots(sessionId)
   forgetIdle(sessionId)

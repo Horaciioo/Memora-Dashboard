@@ -14,7 +14,7 @@ import { TrainingStatuses } from '@/utils/constants/training/courses'
 import { formatDay } from '@/utils/format/time/dates'
 
 /**
- * Progression of the junior: finished courses and absences
+ * Progression of the junior: finished courses & absences
  * @return {JSX.Element}
  */
 

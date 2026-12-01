@@ -8,7 +8,7 @@ import { LUDO_PLATE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Colour with its face and crown
+ * Colour with its face & crown
  * @typedef {Object} LudoSeatFace
  */
 

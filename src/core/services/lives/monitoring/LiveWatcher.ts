@@ -326,7 +326,7 @@ const watch = async (live: {
 }
 
 /**
- * Read the stream of a watched live: room, viewer curve, and the start or end a lost signal missed
+ * Read the stream of a watched live: room, viewer curve, & the start or end a lost signal missed
  * @param {string} liveId - Live
  * @param {Watch} current - Watch
  * @return {Promise<void>} - Followed
@@ -505,7 +505,7 @@ const releaseLease = async (): Promise<void> => {
   }
 
 /**
- * Drop every session and pending end, the watching moved to another instance
+ * Drop every session & pending end, the watching moved to another instance
  * @return {void}
  */
 

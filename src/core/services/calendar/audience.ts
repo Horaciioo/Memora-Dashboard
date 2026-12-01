@@ -34,7 +34,7 @@ interface AudienceColumns {
 }
 
 /**
- * Read the teams and promotions an entry may be shown to
+ * Read the teams & promotions an entry may be shown to
  * @param {AccessScope} [scope] - Creator perimeter
  * @return {Promise<FieldOption[]>} - Select options
  */
@@ -199,7 +199,7 @@ export const audienceClauses = async (
       audienceTeamId: { in: teams.map((team) => team.id) },
     },
     { ...bound, audienceLeadsOnly: true, audienceTeamId: { in: ledTeamIds } },
-    // Juniors and referents of a promotion
+    // Juniors & referents of a promotion
     {
       ...bound,
       audienceLeadsOnly: false,

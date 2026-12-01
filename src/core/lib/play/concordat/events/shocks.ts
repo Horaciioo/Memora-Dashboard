@@ -182,7 +182,7 @@ export const applyShock = (state: ConcordatState, active: ConcordatShock): void 
       until: active.endsAt,
     })
   } else if (active.kind === ConcordatWorldKinds.Tension) {
-    // The leader and its partners lose credit
+    // The leader & its partners lose credit
     adjustTrust(state, active.targets[0], -events.tensionTrust)
     for (const partner of partnersOf(state, active.targets[0])) {
       adjustTrust(state, partner, -events.tensionTrust / 2)

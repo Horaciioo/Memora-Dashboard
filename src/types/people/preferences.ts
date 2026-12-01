@@ -2,7 +2,7 @@ import type { MemberRoleName, MemberStatusName } from '@/utils/constants/access/
 import type { FormValues } from '@/types/content/forms'
 
 /**
- * What a member may read and change about themselves
+ * What a member may read & change about themselves
  * @typedef {Object} ProfileDetail
  * @property {string} id - Memora identifier
  * @property {string} displayName - Display name

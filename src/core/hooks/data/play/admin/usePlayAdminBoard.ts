@@ -25,7 +25,7 @@ export interface PlayAdminBoardActions {
 
 /**
  * Drive the bulk gestures, the page refreshed after each
- * @return {PlayAdminBoardActions} - State and gestures
+ * @return {PlayAdminBoardActions} - State & gestures
  */
 
 export const usePlayAdminBoard = (): PlayAdminBoardActions => {

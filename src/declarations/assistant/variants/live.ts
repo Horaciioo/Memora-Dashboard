@@ -4,7 +4,7 @@
  */
 
 export const LIVE_VARIANTS = {
-  // A live asks for the member's availability, the bubble says it and so does the first line
+  // A live asks for the member's availability, the bubble says it & so does the first line
   bubbleAsk: [
     'Les Responsables ont besoin de connaître tes disponibilités pour le live {title}, tu es disponible ?',
     'Pour le live {title}, les Responsables aimeraient savoir si tu es disponible, tu peux nous dire ?',

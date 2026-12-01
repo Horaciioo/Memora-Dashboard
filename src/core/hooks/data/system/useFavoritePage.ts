@@ -26,7 +26,7 @@ export interface FavoriteState {
  * Favorite star of a page
  * @param {string} path - Page path
  * @param {string} label - Page name
- * @return {FavoriteState} - State and handler
+ * @return {FavoriteState} - State & handler
  */
 
 export const useFavoritePage = (path: string, label: string): FavoriteState => {

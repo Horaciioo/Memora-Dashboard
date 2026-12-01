@@ -8,7 +8,7 @@ import type { PlayAdminStats } from '@/types/games/play/admin'
 import { formatNumber } from '@/utils/format/numbers'
 
 /**
- * Tables open, games running and finished today
+ * Tables open, games running & finished today
  * @param {Object} props - Live figures
  * @param {PlayAdminStats} props.stats - Stats of Play
  * @return {JSX.Element}

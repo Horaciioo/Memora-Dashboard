@@ -11,7 +11,7 @@ export interface CopyValueProps {
 
 /**
  * Value followed by a small copy glyph
- * @param {string} value - Text shown and copied
+ * @param {string} value - Text shown & copied
  * @return {JSX.Element}
  */
 

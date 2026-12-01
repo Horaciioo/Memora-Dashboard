@@ -54,7 +54,7 @@ const withTable = (
     ])
     if (!table) throw notFound(PLAY_ERRORS.roundMissing)
 
-    // Living and still seated
+    // Living & still seated
     const present = new Set(session.players)
     const alive = seats.filter((seat) => seat.lives > 0 && present.has(seat.accountId))
 

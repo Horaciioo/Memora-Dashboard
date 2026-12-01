@@ -89,7 +89,7 @@ export interface StopGoSeatState {
 }
 
 /**
- * Race clock and piles as stored
+ * Race clock & piles as stored
  * @typedef {Object} StopGoGameState
  */
 

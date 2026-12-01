@@ -24,7 +24,7 @@ const TREES = [90, 250, 430, 660, 880, 1090, 1280, 1490].map((x, index) => ({
 
 /**
  * Round speed sign on its post
- * @param {object} props - Place and limit
+ * @param {object} props - Place & limit
  * @return {JSX.Element}
  */
 

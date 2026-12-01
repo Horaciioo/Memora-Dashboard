@@ -76,7 +76,7 @@ export interface ModViewScene {
   maxMessages?: number
 }
 
-// Seconds a platform removal and the gesture behind it may arrive apart
+// Seconds a platform removal & the gesture behind it may arrive apart
 const CORRELATION_SECONDS = 15
 
 // Acts that clear every line of their target

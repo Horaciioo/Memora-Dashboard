@@ -12,7 +12,7 @@ import type { PageCategoryView } from '@/types/content/pages'
 const CATEGORY_SELECT = { id: true, name: true, position: true } as const
 
 /**
- * Category name, trimmed and bounded
+ * Category name, trimmed & bounded
  * @param {unknown} value - Raw name
  * @return {string} - Name
  */

@@ -22,7 +22,7 @@ export interface PageFocus {
 }
 
 /**
- * Tells Memora what the page is about, she opens the talk herself and reads « it » as this record
+ * Tells Memora what the page is about, she opens the talk herself & reads « it » as this record
  * @param {PageFocus | null} focus - Record on screen, null when nothing can be done on it
  * @return {void}
  */

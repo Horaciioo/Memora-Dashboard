@@ -8,7 +8,7 @@ const ROUND =
   'grid size-9 place-items-center rounded-full text-[var(--play-ink)] transition-transform hover:-translate-y-0.5 hover:bg-[var(--play-chip)]'
 
 /**
- * Golf course screen: the 3D stage and the cards laid over it
+ * Golf course screen: the 3D stage & the cards laid over it
  * @type {Record<string, string>}
  */
 
@@ -34,9 +34,9 @@ export const GOLF_BOARD = {
   view: ROUND,
   viewOn: 'text-[var(--play-accent)]',
   viewIcon: 'size-4',
-  // Phone: the gear and the chat bar hold these
+  // Phone: the gear & the chat bar hold these
   viewDesktop: 'max-md:hidden',
-  // Keys and the settings card hanging under them
+  // Keys & the settings card hanging under them
   // Phone: as tall as the hole card beside it
   keys: 'pointer-events-auto relative flex max-md:ml-auto md:order-3',
   settings: `${GLASS} absolute top-full right-0 z-10 mt-2 flex w-64 max-w-[calc(100vw-1.5rem)] flex-col gap-0.5 p-2.5`,
@@ -61,7 +61,7 @@ export const GOLF_BOARD = {
     'absolute -top-1 -right-1 grid size-5 place-items-center bg-[var(--play-golf-bonus)] text-[var(--play-on-art)] ring-2 ring-[var(--play-golf-hud-deep)]',
   playerMarkIcon: 'size-3',
   playerGone: 'opacity-40 grayscale',
-  // Bottom row: power slot, status and gauge, strokes
+  // Bottom row: power slot, status & gauge, strokes
   bottom:
     'golf-block-drop pointer-events-none absolute inset-x-3 bottom-3 flex flex-wrap items-end justify-between gap-3 md:inset-x-5 md:bottom-5 md:gap-3',
   // Hand: rounded cases, bottom right
@@ -87,14 +87,14 @@ export const GOLF_BOARD = {
   activeMalus: 'rounded-full bg-[color-mix(in_srgb,var(--play-golf-malus)_35%,transparent)]',
   // Bonus waiting to act
   armed: 'opacity-55 grayscale-[40%]',
-  // Full hand nudge and its word
+  // Full hand nudge & its word
   handFull: 'golf-hand-full',
   handFullTip: `${GLASS} px-3 py-1 text-xs font-extrabold text-[var(--play-ink)]`,
   slot: 'group/slot pointer-events-auto relative grid size-14 place-items-center md:size-[4.75rem] text-[var(--play-on-art)] transition-transform hover:-translate-y-1 disabled:cursor-not-allowed disabled:opacity-60',
   // Grey cube, nothing to play
   slotEmpty: 'cursor-default opacity-60 hover:translate-y-0',
   slotOrb: 'size-14 md:size-[4.75rem]',
-  // Name and effect, on hover only
+  // Name & effect, on hover only
   slotTip: `${GLASS} pointer-events-none absolute right-0 bottom-full mb-3 flex w-56 flex-col gap-1 p-3 text-left opacity-0 transition-opacity group-hover/slot:opacity-100 group-focus-visible/slot:opacity-100`,
   slotKind:
     'self-start px-1.5 py-0.5 text-[0.65rem] leading-none font-black tracking-wide text-white uppercase',
@@ -141,7 +141,7 @@ export const GOLF_BOARD = {
     'play-figure play-figure-golf text-[11rem] leading-none font-black tabular-nums sm:text-[14rem]',
 } as const
 
-// Tone of a column header and its cells
+// Tone of a column header & its cells
 const CARD_CELL = 'border-l-2 border-[var(--play-golf-card-line)] px-2 py-2.5 text-center'
 
 /**
@@ -181,7 +181,7 @@ export const GOLF_PANEL = {
 } as const
 
 /**
- * Scorecard between two holes and at the end
+ * Scorecard between two holes & at the end
  * @type {Record<string, string>}
  */
 
@@ -189,7 +189,7 @@ export const GOLF_SCORECARD = {
   overlay:
     'absolute inset-0 z-10 grid place-items-center overflow-y-auto bg-[var(--play-night)]/55 p-4 backdrop-blur-md',
   card: `${GLASS} flex w-full max-w-3xl flex-col gap-4 p-5`,
-  // Card with its stray squares and trophy
+  // Card with its stray squares & trophy
   frame: 'relative mt-16 w-full max-w-3xl',
   frameCard: `${GLASS} flex w-full flex-col gap-4 px-5 pt-8 pb-5`,
   edge: 'pointer-events-none absolute inset-0',
@@ -342,7 +342,7 @@ export const GOLF_VOTE = {
     'golf-plate grid min-w-12 place-items-center px-3 py-1 text-2xl leading-none font-black tabular-nums text-[var(--play-golf-gold-light)] sm:min-w-20 sm:px-5 sm:text-4xl',
   timerLow: 'animate-pulse text-white',
   hint: 'golf-plate max-w-xl px-6 py-2 text-center text-sm font-bold text-white/90 sm:text-base',
-  // Hint and keys, close together
+  // Hint & keys, close together
   foot: 'flex flex-col items-center gap-3',
   actions: 'flex items-center justify-center gap-2 sm:gap-3',
   button:

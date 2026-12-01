@@ -57,7 +57,7 @@ export default async function TrainingContentPage({ params }: { params: Promise<
   const training = await readTraining(id)
   if (!training) notFound()
 
-  // Reviews stay with the Administration and the Responsables
+  // Reviews stay with the Administration & the Responsables
   const [chapters, feedback] = await Promise.all([
     readTrainingContent(id),
     access.isResponsable ? readFeedbackSummary(id) : null,

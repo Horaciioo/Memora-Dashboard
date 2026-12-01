@@ -16,7 +16,7 @@ type TeamSectionIcon = ComponentType<{ className?: string }>
 
 export type TeamRole = MemoraRank | 'coordinator'
 
-// Bright tone of each seat, read by the shimmer and the glyph glow
+// Bright tone of each seat, read by the shimmer & the glyph glow
 const SHINE = {
   moderator: '[--shine:var(--color-apple-green)]',
   junior: '[--shine:color-mix(in_srgb,var(--color-apple-green)_65%,var(--color-surface))]',
@@ -35,7 +35,7 @@ const roleTone = (role: TeamRole) => ({
 })
 
 /**
- * Colour and initial glyph of each team role, the one source for the team and the chat
+ * Colour & initial glyph of each team role, the one source for the team & the chat
  * @type {Record<TeamRole, { label: string, icon: IconName, tone: string, glyph: string }>}
  */
 
@@ -66,7 +66,7 @@ export const roleOf = (rank: MemoraRank | undefined, isCoordinator: boolean): Te
 
 export type TeamSection = 'administration' | 'coordination' | 'referents' | 'moderators' | 'juniors'
 
-// Sections in order, each with its heading, glyph and tone
+// Sections in order, each with its heading, glyph & tone
 export const TEAM_SECTIONS: {
   key: TeamSection
   label: string

@@ -15,7 +15,7 @@ import type { ProjectionContext } from '@/core/services/calendar/projections/sha
 
 /**
  * Project the running length of every academy session in the window
- * @param {ProjectionContext} context - Window and permissions
+ * @param {ProjectionContext} context - Window & permissions
  * @return {Promise<CalendarEntry[]>} - Projected sessions
  */
 
@@ -64,8 +64,8 @@ const ZONE_SOURCES = {
 } as const
 
 /**
- * Project the periods, trainings and review windows of running promotions as zones
- * @param {ProjectionContext} context - Window and permissions
+ * Project the periods, trainings & review windows of running promotions as zones
+ * @param {ProjectionContext} context - Window & permissions
  * @param {string} [sessionId] - Promotion the board is bound to
  * @return {Promise<CalendarEntry[]>} - Zones
  */

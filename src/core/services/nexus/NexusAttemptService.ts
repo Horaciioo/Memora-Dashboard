@@ -20,7 +20,7 @@ export interface AttemptActor {
   address: string
 }
 
-// One lockout row per member and address
+// One lockout row per member & address
 const lockKey = ({ accountId, address }: AttemptActor): string => `${accountId}:${address}`
 
 /**
@@ -58,7 +58,7 @@ export const assertAttemptOpen = async (actor: AttemptActor): Promise<void> => {
 }
 
 /**
- * Open a lockout for this member and address
+ * Open a lockout for this member & address
  * @param {AttemptActor} actor - Who failed
  * @param {number} duration - Milliseconds
  * @return {Promise<void>}
@@ -75,7 +75,7 @@ const openLockout = async (actor: AttemptActor, duration: number): Promise<void>
 }
 
 /**
- * Record an attempt and lock when the failures pile up
+ * Record an attempt & lock when the failures pile up
  * @param {AttemptActor} actor - Who tried
  * @param {NexusAttemptKind} kind - Factor tried
  * @param {boolean} succeeded - Attempt outcome
@@ -99,7 +99,7 @@ export const recordAttempt = async (
   const windowStart = new Date(now - NEXUS_ATTEMPTS.windowMinutes * MINUTE_MS)
   const dayStart = new Date(now - DAY_MS)
 
-  // Failures per window and per day
+  // Failures per window & per day
   const [recent, today] = await Promise.all([
     prisma.nexusAttempt.count({
       where: { ...actor, succeeded: false, createdAt: { gt: windowStart } },

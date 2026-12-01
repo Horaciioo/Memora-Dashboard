@@ -51,7 +51,7 @@ export const COURSE_JUDGEMENT = {
   levelName: 'text-3xl font-bold tracking-tight',
   offense: 'text-lg font-bold tracking-tight',
   recommended: 'text-xs font-bold tracking-wide text-[var(--color-danger)] uppercase',
-  // Question, doubt and judgement
+  // Question, doubt & judgement
   decision: `flex flex-col gap-5 ${COURSE_PANEL} mx-auto w-full max-w-4xl p-6 sm:p-8`,
   decisionTitle: 'text-2xl font-bold tracking-tight',
   decisionText: 'text-lg leading-relaxed',

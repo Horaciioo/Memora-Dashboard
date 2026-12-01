@@ -27,7 +27,7 @@ export const activeYoutubers = cache(async (): Promise<Youtuber[]> =>
 
 /**
  * Read encadrement accounts
- * @return {Promise<Account[]>} - Responsables and admins
+ * @return {Promise<Account[]>} - Responsables & admins
  */
 
 export const encadrementAccounts = cache(async (): Promise<Account[]> =>

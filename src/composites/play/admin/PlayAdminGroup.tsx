@@ -17,7 +17,7 @@ export interface PlayAdminGroupProps {
 
 /**
  * Creator box: its players unfold beneath
- * @param {PlayAdminGroupProps} props - Creator, fold state and players
+ * @param {PlayAdminGroupProps} props - Creator, fold state & players
  * @return {JSX.Element}
  */
 

@@ -366,7 +366,7 @@ export const MemberFileTabs = ({
     isFocused ? (adminState?.departure?.body ?? null) : null
   )
 
-  // Departure and its message
+  // Departure & its message
   const depart = async (kind: DepartureKindName) => {
     const departure = await admin.depart(kind)
     if (departure) setDepartureMessage(departure.body)
@@ -873,7 +873,7 @@ export const MemberFileTabs = ({
     </Section>
   )
 
-  // Activity and moderation are two views of the same tab
+  // Activity & moderation are two views of the same tab
   const memberAdminTab = () =>
     adminState && (
       <MemberAdminTab
@@ -952,7 +952,7 @@ export const MemberFileTabs = ({
     </div>
   )
 
-  // Administration and Play are two views of the Admin tab
+  // Administration & Play are two views of the Admin tab
   const adminTab = () => (
     <div className={MEMBER_MODERATION.stack}>
       {adminState && playAdmin && (

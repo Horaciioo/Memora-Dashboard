@@ -2,7 +2,7 @@ import agenda from '@/configurations/system/agenda.json'
 import { readInteger } from '@/declarations/configurations/readers'
 
 /**
- * Busy detection windows and caps
+ * Busy detection windows & caps
  * @type {{ busyHorizonDays: number, busyDefaultMinutes: number, busyListMax: number }}
  */
 

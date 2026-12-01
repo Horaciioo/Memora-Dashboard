@@ -5,7 +5,7 @@ import { cn } from '@/utils/classnames'
 /**
  * Flat word trailing an option
  * @param {Object} props - Tag props
- * @param {OptionTag} props.tag - Word and ink
+ * @param {OptionTag} props.tag - Word & ink
  * @return {JSX.Element}
  */
 

@@ -15,7 +15,7 @@
   --color-selection: #f6bfd2;
   --color-on-selection: #2a1620;
   --color-hover: #f0f0f4;
-  /* Keyboard focus and selection ring, soft and neutral */
+  /* Keyboard focus & selection ring, soft & neutral */
   --color-focus: rgb(29 29 31 / 0.45);
   /* Ring of a picked element, lighter than keyboard focus */
   --color-pick: rgb(29 29 31 / 0.22);
@@ -68,7 +68,7 @@
   --color-xmas-gold: #e8b320;
   --color-xmas-trunk: #7a4a24;
 
-  /* Status tones, flat and laid down, never neon */
+  /* Status tones, flat & laid down, never neon */
   --color-success: #2b764b;
   /* Star grades, red to bright green */
   --color-star-low: #ef4444;
@@ -133,13 +133,13 @@
 
   /* Fixed grounds, identical in both themes */
   --color-scan-ground: #ffffff;
-  /* Over photos, heroes and dark media: fixed in both themes */
+  /* Over photos, heroes & dark media: fixed in both themes */
   --color-on-media: #fafafc;
   --color-media-shade: #14141c;
   --color-track-off: #d1d1d6;
   --color-knob: #ffffff;
 
-  /* Dimmer behind overlays and spotlights */
+  /* Dimmer behind overlays & spotlights */
   --color-scrim: rgb(20 20 28 / 0.4);
 
   /* Authority, reserved to the two Administration roles */

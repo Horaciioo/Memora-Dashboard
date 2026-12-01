@@ -23,7 +23,7 @@ const menuOf = (hasAbsence: boolean): ScenarioChoice[] => [
 
 /**
  * Read out the absences to come
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Lines then the menu
  */
 
@@ -57,7 +57,7 @@ export const listAbsences: ScenarioStep = async (context) => {
 
 /**
  * Where the menu leads
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Menu entry
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -72,7 +72,7 @@ export const menuAnswer: ScenarioStep = async (context, answer) => {
 
 /**
  * Oui to a creation offered after an empty edit
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Oui or non
  * @return {Promise<ScenarioMove>} - Next move
  */

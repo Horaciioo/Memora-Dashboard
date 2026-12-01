@@ -33,7 +33,7 @@ export const NOTIFICATIONS_ROUTES = {
    */
 
   notificationUnread: (id: string) => `/api/notifications/${id}/unread`,
-  // Push and mail
+  // Push & mail
   push: '/api/push',
   /**
    * Push device path
@@ -42,7 +42,7 @@ export const NOTIFICATIONS_ROUTES = {
    */
 
   pushDevice: (id: string) => `/api/push/devices/${id}`,
-  // Push and mail
+  // Push & mail
   pushSubscription: WORKER_SUBSCRIPTION_PATH,
   pushTrial: '/api/push/trial',
   mentionsRead: '/api/mentions/read',

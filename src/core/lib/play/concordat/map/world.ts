@@ -36,7 +36,7 @@ const masterMask = (): Uint8Array => {
 }
 
 /**
- * Tile size and window of a style
+ * Tile size & window of a style
  * @param {number} ppd - World pixels per degree
  * @param {ConcordatStyleName} style - Style
  * @return {{ window: ConcordatWindow, pixels: number, width: number, height: number }} - Frame

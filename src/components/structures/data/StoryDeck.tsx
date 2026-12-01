@@ -30,7 +30,7 @@ export interface StoryDeckProps {
 
 /**
  * Full-screen cards opened one after the other, tapped or swiped
- * @param {StoryDeckProps} props - Position, handlers and the open card
+ * @param {StoryDeckProps} props - Position, handlers & the open card
  * @return {JSX.Element}
  */
 

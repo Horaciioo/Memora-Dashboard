@@ -89,7 +89,7 @@ const SINGLE: Partial<Record<EditorBlockKind, (block: EditorBlock) => PageDocume
 /**
  * List item of a bullet line, task when it starts with a box
  * @param {EditorBlock} block - Bullet line
- * @return {{ list: string, item: PageDocument }} - List kind and item
+ * @return {{ list: string, item: PageDocument }} - List kind & item
  */
 
 const listEntry = (block: EditorBlock): { list: string; item: PageDocument } => {

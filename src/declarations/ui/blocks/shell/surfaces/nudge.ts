@@ -6,7 +6,7 @@
 export const NUDGE = {
   // Centred on the entry
   anchor: 'fixed z-[45] hidden -translate-y-1/2 md:block',
-  // One shadow over bubble and tip
+  // One shadow over bubble & tip
   bubble:
     'nudge-enter relative flex items-center gap-1 rounded-full bg-[var(--color-ink)] py-1 pr-1 pl-4 text-[var(--color-surface)] [filter:drop-shadow(0_0.5rem_1rem_color-mix(in_srgb,var(--color-ink)_20%,transparent))]',
   closing: 'nudge-close',

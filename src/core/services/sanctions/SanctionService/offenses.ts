@@ -191,7 +191,7 @@ export const createOffense = async (
 }
 
 /**
- * Drop one offence with its levels and ladders
+ * Drop one offence with its levels & ladders
  * @param {AccessScope} scope - Creator perimeter
  * @param {string} id - Offence identifier
  * @return {Promise<string>} - Offence name

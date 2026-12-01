@@ -51,7 +51,7 @@ export const drawGroundMood = (context: CanvasRenderingContext2D, scene: Concord
 }
 
 /**
- * Smoke drifting across, ash falling, a dark edge and far flashes, all heavier with tension
+ * Smoke drifting across, ash falling, a dark edge & far flashes, all heavier with tension
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}
@@ -90,7 +90,7 @@ export const drawSkyMood = (context: CanvasRenderingContext2D, scene: ConcordatS
   }
   context.globalAlpha = 1
 
-  // Ash and embers falling
+  // Ash & embers falling
   const embers = Math.floor(air.embers.max * tension)
   for (let index = 0; index < embers; index++) {
     const fall = hashOf(index, 21) * 0.6 + 0.4

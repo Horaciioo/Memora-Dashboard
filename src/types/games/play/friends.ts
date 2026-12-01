@@ -30,7 +30,7 @@ export interface PlayFriendRequestView extends PlayPerson {
 }
 
 /**
- * Friends, requests received and sent
+ * Friends, requests received & sent
  * @typedef {Object} PlayFriendsState
  */
 
@@ -41,7 +41,7 @@ export interface PlayFriendsState {
 }
 
 /**
- * Tie between the viewer and another player
+ * Tie between the viewer & another player
  * @typedef {'self' | 'none' | 'friend' | 'incoming' | 'outgoing'} PlayRelation
  */
 

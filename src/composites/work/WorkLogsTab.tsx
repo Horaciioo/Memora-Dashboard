@@ -15,7 +15,7 @@ export interface WorkLogsTabProps {
 
 /**
  * Journal tab of a work file
- * @param {WorkLogsTabProps} props - Copy and entries
+ * @param {WorkLogsTabProps} props - Copy & entries
  * @return {JSX.Element}
  */
 

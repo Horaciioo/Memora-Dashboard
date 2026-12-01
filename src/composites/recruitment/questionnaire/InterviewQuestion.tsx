@@ -42,7 +42,7 @@ export interface InterviewQuestionProps {
 }
 
 /**
- * One question of the interview, with its reaction, its skip and its comments
+ * One question of the interview, with its reaction, its skip & its comments
  * @param {ResolvedQuestion} question - Question resolved for the session
  * @param {string} candidateId - Applicant interviewed
  * @param {boolean} [isBare] - Drawn inside a fold

@@ -19,7 +19,7 @@ import { HOME_FLOW } from '@/declarations/ui/variants'
 export const HomeNews = () => {
   const { release, isFresh } = useFreshRelease()
 
-  // Server and hydration render nothing
+  // Server & hydration render nothing
   const isClient = useSyncExternalStore(
     () => () => {},
     () => true,

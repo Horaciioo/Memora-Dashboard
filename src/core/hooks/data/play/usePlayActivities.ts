@@ -16,7 +16,7 @@ interface PlayActivities {
 }
 
 /**
- * Personal Play events and the way to read them
+ * Personal Play events & the way to read them
  * @return {{ entries: PlayActivityView[]; unread: number; markRead: () => void }} - Bell state
  */
 

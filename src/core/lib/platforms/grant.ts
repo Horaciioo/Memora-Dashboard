@@ -33,7 +33,7 @@ export interface PlatformIdentity {
 }
 
 /**
- * Post a token form and read the grant
+ * Post a token form & read the grant
  * @param {string} endpoint - Token endpoint
  * @param {Record<string, string>} form - Form fields
  * @return {Promise<PlatformGrant>} - Grant

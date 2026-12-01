@@ -1,4 +1,4 @@
-// Shorthand and full length hexadecimal notations
+// Shorthand & full length hexadecimal notations
 const HEX_PATTERN = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i
 
 /**
@@ -33,7 +33,7 @@ export const normaliseHex = (raw: string): string | null => {
 }
 
 /**
- * Turn a stored colour aside from red and green when a vision mode asks for it
+ * Turn a stored colour aside from red & green when a vision mode asks for it
  * @param {string} hex - Stored colour
  * @return {string} - CSS colour, unchanged while no mode is on
  */
@@ -50,12 +50,12 @@ export const visionSafe = (hex: string): string =>
 export const readableOnTheme = (hex: string): string => {
   const normal = normaliseHex(hex)
 
-  // Perceived lightness held between the floor and the ceiling of the theme
+  // Perceived lightness held between the floor & the ceiling of the theme
   return normal ? `oklch(from ${normal} clamp(var(--chat-l-min), l, var(--chat-l-max)) c h)` : hex
 }
 
 /**
- * Hue, saturation and brightness of a colour, each from 0 to 1 (hue in degrees)
+ * Hue, saturation & brightness of a colour, each from 0 to 1 (hue in degrees)
  * @typedef {Object} Hsv
  */
 
@@ -66,7 +66,7 @@ export interface Hsv {
 }
 
 /**
- * Hexadecimal colour of a hue, saturation and brightness
+ * Hexadecimal colour of a hue, saturation & brightness
  * @param {Hsv} hsv - Wheel position
  * @return {string} - Six digit hexadecimal
  */
@@ -90,7 +90,7 @@ export const hsvToHex = ({ h, s, v }: Hsv): string => {
 /**
  * Wheel position of a hexadecimal colour
  * @param {string} hex - Stored colour
- * @return {Hsv} - Hue, saturation and brightness, white when unreadable
+ * @return {Hsv} - Hue, saturation & brightness, white when unreadable
  */
 
 export const hexToHsv = (hex: string): Hsv => {

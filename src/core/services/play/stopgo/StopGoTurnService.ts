@@ -72,7 +72,7 @@ const lineOf = (card: StopGoHandCard, accountId: string, targets: string[]): Sto
  * Play a card of the hand
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
- * @param {Record<string, unknown>} raw - Body with turnNo and cardId
+ * @param {Record<string, unknown>} raw - Body with turnNo & cardId
  * @return {Promise<EngineStep>} - Step
  */
 
@@ -101,7 +101,7 @@ export const playCard = (
     if (card.key === 'mystery') return sealMystery(table, accountId, card, targets)
     const after = applyCard(card.key, accountId, targets, race)
 
-    // A safety stays on the car and gives another turn
+    // A safety stays on the car & gives another turn
     if (STOPGO_CARDS[card.key].family === StopGoFamilies.Safety) {
       await saveCars(table, race, after)
       await layCard(table, accountId, card)
@@ -126,7 +126,7 @@ export const playCard = (
  * Throw a card away, always allowed on the player's turn
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
- * @param {Record<string, unknown>} raw - Body with turnNo and cardId
+ * @param {Record<string, unknown>} raw - Body with turnNo & cardId
  * @return {Promise<EngineStep>} - Step
  */
 

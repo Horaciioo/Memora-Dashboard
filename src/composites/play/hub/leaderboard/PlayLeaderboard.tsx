@@ -33,7 +33,7 @@ export interface PlayLeaderboardProps {
 
 /**
  * Best players: podium first, then the rest, the reader lit
- * @param {PlayLeaderboardProps} props - Leaders and reader
+ * @param {PlayLeaderboardProps} props - Leaders & reader
  * @return {JSX.Element}
  */
 

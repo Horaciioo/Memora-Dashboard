@@ -14,7 +14,7 @@ export const pushHistory = (entries: string[], entry: string, limit: number): st
 }
 
 /**
- * Move through the history, arrows up and down
+ * Move through the history, arrows up & down
  * @param {string[]} entries - History
  * @param {number} cursor - Position, entries.length means the fresh line
  * @param {1 | -1} direction - Down is 1, up is -1

@@ -1,5 +1,5 @@
 /**
- * Window on the map: pixel offset of the top left tile and pixels per tile
+ * Window on the map: pixel offset of the top left tile & pixels per tile
  * @typedef {Object} ConcordatCamera
  */
 
@@ -10,7 +10,7 @@ export interface ConcordatCamera {
 }
 
 /**
- * Size of the screen and of the map it shows
+ * Size of the screen & of the map it shows
  * @typedef {Object} ConcordatFrame
  */
 

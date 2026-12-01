@@ -34,7 +34,7 @@ export interface SpeechLine {
 }
 
 /**
- * Sub-question with a key that survives edits and reordering
+ * Sub-question with a key that survives edits & reordering
  * @typedef {Object} QuestionAsk
  * @property {string} key - Stable identifier inside its question
  * @property {string} text - What is asked
@@ -100,13 +100,13 @@ export interface QuestionDocument {
  * @property {SpeechLine[]} [speech] - Paragraphs of a speech, no answer expected
  * @property {string} [hint] - Indication for the recruiter
  * @property {QuestionAsk[]} [digs] - Ways to go deeper
- * @property {QuestionBranch[]} [branches] - Answers and their follow-ups
+ * @property {QuestionBranch[]} [branches] - Answers & their follow-ups
  * @property {QuestionStep[]} [steps] - Timed asks of an exercise
  * @property {string} [scenario] - Text read or shared
  * @property {QuestionDocument[]} [documents] - Documents handed out
  * @property {ExerciseKey} [exercise] - Exercise it is played in
  * @property {string} [family] - Questions sharing a turn of phrase
- * @property {'fold'} [display] - Family drawn as folds, one chosen and the others struck
+ * @property {'fold'} [display] - Family drawn as folds, one chosen & the others struck
  * @property {number} [minutes] - Time it takes
  * @property {RecruitmentPlatformName[]} [platforms] - Platforms it fits, both when absent
  */

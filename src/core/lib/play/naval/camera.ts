@@ -36,7 +36,7 @@ export const firstCamera = (size: number, startSpan: number): NavalCamera => ({
 })
 
 /**
- * Camera over a sea and its decor: a few squares more, leaning towards the deeper bands
+ * Camera over a sea & its decor: a few squares more, leaning towards the deeper bands
  * @param {number} size - Sea size
  * @param {Record<'north' | 'east' | 'south' | 'west', number>} band - Decor squares on each side
  * @param {number} margin - Squares added to the view

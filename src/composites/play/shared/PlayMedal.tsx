@@ -20,8 +20,8 @@ export interface PlayMedalProps {
 }
 
 /**
- * Hexagon medal with its number and ribbon tails
- * @param {PlayMedalProps} props - Place and size
+ * Hexagon medal with its number & ribbon tails
+ * @param {PlayMedalProps} props - Place & size
  * @return {JSX.Element}
  */
 

@@ -31,7 +31,7 @@ const FILTER_OPTIONS: { value: FeatureFilter; label: string }[] = [
 ]
 
 /**
- * Every page, game and system with its switch
+ * Every page, game & system with its switch
  * @param {FeatureRow[]} initialRows - Rows read server-side
  * @return {JSX.Element}
  */

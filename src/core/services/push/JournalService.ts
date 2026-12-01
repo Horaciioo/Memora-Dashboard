@@ -9,7 +9,7 @@ import { PUSH_DELIVERY_STATUSES } from '@/utils/constants/platform/push'
 /**
  * Read one page of the push journal, newest first
  * @param {string} [after] - Last line already held
- * @return {Promise<PushJournalPage>} - Lines and the cursor of the next page
+ * @return {Promise<PushJournalPage>} - Lines & the cursor of the next page
  */
 
 export const readPushJournal = async (after?: string): Promise<PushJournalPage> => {

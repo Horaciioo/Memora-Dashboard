@@ -1,5 +1,5 @@
 /**
- * Push device card, shared by the settings and the home
+ * Push device card, shared by the settings & the home
  * @type {Record<string, string>}
  */
 
@@ -18,7 +18,7 @@ export const PUSH_INVITE = {
 } as const
 
 /**
- * Push settings and console
+ * Push settings & console
  * @type {Record<string, string>}
  */
 

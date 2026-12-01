@@ -1,5 +1,5 @@
 /**
- * Quests page: streak and chest in a lit hero, a poster for the main quest, rings for the rest
+ * Quests page: streak & chest in a lit hero, a poster for the main quest, rings for the rest
  * @type {Record<string, string>}
  */
 

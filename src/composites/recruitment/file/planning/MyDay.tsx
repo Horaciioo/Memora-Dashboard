@@ -18,7 +18,7 @@ export interface MyDayProps {
 
 /**
  * Interviews of today in time order
- * @param {MyDayProps} props - Interviews and server time
+ * @param {MyDayProps} props - Interviews & server time
  * @return {JSX.Element}
  */
 

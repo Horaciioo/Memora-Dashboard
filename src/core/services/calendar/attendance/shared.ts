@@ -14,13 +14,13 @@ export type AttendanceRow = Prisma.EventAttendanceGetPayload<{
 }>
 
 /**
- * Who a roll-call convenes besides the teams and members named on the form
+ * Who a roll-call convenes besides the teams & members named on the form
  * @typedef {Object} RosterAudience
  * @property {boolean} [everyone] - Whole perimeter
  * @property {string | null} [youtuberId] - Whole team of a creator
- * @property {boolean} [responsables] - Every Responsable and Administrator
+ * @property {boolean} [responsables] - Every Responsable & Administrator
  * @property {{ youtuberId: string | null, functionName: string } | null} [team] - Team of a creator for a function, with its Responsables
- * @property {boolean} [includeLeadership] - Responsables and Administrators are convened too
+ * @property {boolean} [includeLeadership] - Responsables & Administrators are convened too
  */
 
 export interface RosterAudience {

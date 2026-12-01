@@ -30,7 +30,7 @@ export interface BombTableProps {
 
 /**
  * The bomb in the middle, the players around it, an arrow on whoever must answer
- * @param {BombTableProps} props - Seats and turn
+ * @param {BombTableProps} props - Seats & turn
  * @return {JSX.Element}
  */
 

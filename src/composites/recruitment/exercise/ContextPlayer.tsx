@@ -15,7 +15,7 @@ export interface ContextPlayerProps {
   token: string
   context: WrittenContext
   platform: RecruitmentPlatformName
-  // Brief and lead with the platform words filled in
+  // Brief & lead with the platform words filled in
   brief: string
   lead: string
   playsLeft: number

@@ -44,11 +44,11 @@ interface OceanGestureInput extends OceanHandlers {
 }
 
 /**
- * Square under a screen point, through the tilt and the camera
+ * Square under a screen point, through the tilt & the camera
  * @param {HTMLDivElement} box - Untilted box of the sea
  * @param {NavalPoint} client - Screen point
- * @param {Object} view - Camera, size and tilt
- * @return {{ px: NavalPoint; cell: OceanCell | null }} - Flat pixel and square
+ * @param {Object} view - Camera, size & tilt
+ * @return {{ px: NavalPoint; cell: OceanCell | null }} - Flat pixel & square
  */
 
 export const locate = (
@@ -72,8 +72,8 @@ export const locate = (
 }
 
 /**
- * Pointers on a sea: hover, tap and drag a ship
- * @param {OceanGestureInput} input - Sea and handlers
+ * Pointers on a sea: hover, tap & drag a ship
+ * @param {OceanGestureInput} input - Sea & handlers
  * @return {Object} - Pointer handlers for the box
  */
 

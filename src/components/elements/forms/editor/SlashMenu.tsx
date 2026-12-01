@@ -17,7 +17,7 @@ export interface SlashMenuProps {
 
 /**
  * Block menu above the caret
- * @param {SlashMenuProps} props - Commands and handlers
+ * @param {SlashMenuProps} props - Commands & handlers
  * @return {JSX.Element}
  */
 

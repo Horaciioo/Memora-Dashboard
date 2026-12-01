@@ -16,7 +16,7 @@ export interface NexusTerminalProps {
 }
 
 /**
- * Scrollback and prompt
+ * Scrollback & prompt
  * @param {NexusTerminalProps} props - Terminal props
  * @return {JSX.Element}
  */

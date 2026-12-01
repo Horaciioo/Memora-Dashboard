@@ -22,7 +22,7 @@ export interface PageHistoryProps {
 }
 
 /**
- * Date and author of a version
+ * Date & author of a version
  * @param {PageRevisionSummary} version - Version
  * @return {string} - Line
  */

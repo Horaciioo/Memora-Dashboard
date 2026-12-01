@@ -265,9 +265,9 @@ interface Look {
 }
 
 /**
- * Phosphor icon wearing a fixed weight and colour
+ * Phosphor icon wearing a fixed weight & colour
  * @param {Icon} Base - Phosphor icon
- * @param {Look} [look] - Weight and colour
+ * @param {Look} [look] - Weight & colour
  * @return {LucideIcon}
  */
 

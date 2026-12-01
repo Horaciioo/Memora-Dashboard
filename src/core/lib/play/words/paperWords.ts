@@ -65,7 +65,7 @@ const MISTAKES: ((letters: string[], at: number) => string[])[] = [
 /**
  * Word as a hurried hand might write it
  * @param {string} word - Right spelling
- * @return {string} - Same word, wrong now and then
+ * @return {string} - Same word, wrong now & then
  */
 
 export const misspell = (word: string): string => {
@@ -92,7 +92,7 @@ export const nextNote = (cols: number, rows: number): PaperNote | null => {
   const lastCol = cols - span - 1
   if (lastCol <= marginSquares) return null
 
-  // Squares of the clear middle, columns and rows
+  // Squares of the clear middle, columns & rows
   const clearCols = [(cols * (1 - clear.width)) / 2, (cols * (1 + clear.width)) / 2]
   const clearRows = [(rows * (1 - clear.height)) / 2, (rows * (1 + clear.height)) / 2]
 

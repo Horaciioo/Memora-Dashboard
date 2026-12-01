@@ -20,7 +20,7 @@ const TYPING_TTL_MS = 4 * SECOND_MS
 const TYPING_SEND_MS = 2.5 * SECOND_MS
 
 /**
- * Internal chat of a live and its gestures
+ * Internal chat of a live & its gestures
  * @typedef {Object} TeamChatState
  * @property {LiveTeamMessage[]} messages - Every room, oldest first
  * @property {(scope: TeamChatScope) => boolean} hasOlder - Earlier messages remain in a room
@@ -62,7 +62,7 @@ const NO_WRITERS: Writers = { all: {}, referents: {}, responsables: {} }
  * @param {TeamChatScope[]} scopes - Rooms the member reads
  * @param {string} viewerId - Signed-in member
  * @param {(message: LiveTeamMessage) => void} onHeard - Called per message heard live
- * @return {TeamChatState} - State and gestures
+ * @return {TeamChatState} - State & gestures
  */
 
 export const useTeamChat = (

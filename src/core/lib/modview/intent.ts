@@ -30,7 +30,7 @@ const answersOf = (value: unknown, length: number): string[] =>
   Array.isArray(value) ? value.flatMap((entry) => textOf(entry)?.slice(0, length) ?? []) : []
 
 /**
- * Whether a vote's size and time fit Twitch
+ * Whether a vote's size & time fit Twitch
  * @param {number} count - Answers
  * @param {number} seconds - Time open
  * @param {Object} bounds - Twitch bounds

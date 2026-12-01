@@ -1,7 +1,7 @@
 import { GLITCH_BANNER } from '@/declarations/play/glitch/banner'
 
 /**
- * Tube defs: scanlines, vignette and the two colour plates
+ * Tube defs: scanlines, vignette & the two colour plates
  * @param {object} props - Id prefix
  * @return {JSX.Element}
  */

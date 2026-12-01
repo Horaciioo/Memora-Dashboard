@@ -25,8 +25,8 @@ export interface BombBoardProps {
 }
 
 /**
- * Bomb Party screen: bonus letters on the left, the bomb and its players in the middle, live
- * @param {BombBoardProps} props - Board and table
+ * Bomb Party screen: bonus letters on the left, the bomb & its players in the middle, live
+ * @param {BombBoardProps} props - Board & table
  * @return {JSX.Element}
  */
 

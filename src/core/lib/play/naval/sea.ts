@@ -19,7 +19,7 @@ export type SeaMark = (typeof SeaMarks)[keyof typeof SeaMarks]
 /**
  * Marks of a sea from the shots fired at it
  * @param {number} size - Squares per side
- * @param {Array<[number, number, number]>} shots - Column, row and result code
+ * @param {Array<[number, number, number]>} shots - Column, row & result code
  * @return {SeaMark[]} - One mark per square
  */
 

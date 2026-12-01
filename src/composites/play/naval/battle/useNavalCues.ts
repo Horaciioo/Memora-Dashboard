@@ -6,7 +6,7 @@ import { playNaval, preloadNavalSounds } from '@/composites/play/naval/sound'
 import type { NavalCallout } from '@/composites/play/naval/fx/useNavalDirector'
 
 /**
- * The bell when the turn comes round and when a captain goes down
+ * The bell when the turn comes round & when a captain goes down
  * @param {Object} input - Table
  * @param {boolean} input.isMyTurn - The viewer may fire
  * @param {NavalCallout | null} input.callout - Last strike shown

@@ -20,7 +20,7 @@ export interface LiveCoordinatorsEditorProps {
 }
 
 /**
- * Drawer where the Responsables and above pick the Coordinators of an open live
+ * Drawer where the Responsables & above pick the Coordinators of an open live
  * @param {string} liveId - Live
  * @param {boolean} open - Drawer is mounted
  * @param {() => void} onClose - Dismiss handler

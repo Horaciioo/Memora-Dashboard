@@ -12,13 +12,13 @@ import type { FieldIssue, FormValues } from '@/types/content/forms'
 import type { MemberAbsence, MemberDetail, MemberNote, MemberSocial } from '@/types/people/members'
 
 /**
- * Moderator file state and mutations
+ * Moderator file state & mutations
  * @typedef {Object} MemberFile
  * @property {MemberNote[]} notes - Private remarks
  * @property {MemberSocial[]} socials - Social profiles
  * @property {MemberAbsence[]} absences - Absences
  * @property {(values: FormValues) => Promise<boolean>} addAbsence - Post an absence
- * @property {(id: string, values: FormValues) => Promise<boolean>} updateAbsence - Edit dates and reason
+ * @property {(id: string, values: FormValues) => Promise<boolean>} updateAbsence - Edit dates & reason
  * @property {(id: string) => Promise<void>} removeAbsence - Delete an absence
  * @property {PermissionLayers} overrides - Permission overwrites
  * @property {boolean} isSaving - Mutation in flight
@@ -59,7 +59,7 @@ export interface MemberFile {
  * Drive one moderator file
  * @param {MemberDetail} detail - File resolved server-side
  * @param {PermissionLayers} initialOverrides - Permission overwrites resolved server-side
- * @return {MemberFile} - State and mutations
+ * @return {MemberFile} - State & mutations
  */
 
 export const useMemberFile = (

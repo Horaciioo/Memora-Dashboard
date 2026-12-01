@@ -18,11 +18,11 @@ const periodLives = (from: Date, to: Date) => ({
 })
 
 /**
- * Proof of presence and leave of some members over some lives
+ * Proof of presence & leave of some members over some lives
  * @param {string[]} accountIds - Members
  * @param {string[]} liveIds - Lives
  * @param {Date} from - Start of the window
- * @return {Promise<{ moderated: Set<string>, leave: Map<string, { start: number, end: number }[]> }>} - Gestures and leave
+ * @return {Promise<{ moderated: Set<string>, leave: Map<string, { start: number, end: number }[]> }>} - Gestures & leave
  */
 
 const readSignals = async (accountIds: string[], liveIds: string[], from: Date) => {
@@ -73,8 +73,8 @@ type Signals = Awaited<ReturnType<typeof readSignals>>
 
 /**
  * Outcome of one live for one member
- * @param {Signals} signals - Gestures and leave
- * @param {{ liveId: string, accountId: string, startsAt: Date, attendance: AttendanceStatusName | null }} live - Live and answer
+ * @param {Signals} signals - Gestures & leave
+ * @param {{ liveId: string, accountId: string, startsAt: Date, attendance: AttendanceStatusName | null }} live - Live & answer
  * @return {PresenceOutcomeName} - Outcome
  */
 
@@ -166,7 +166,7 @@ export const juniorLives = async (
 }
 
 /**
- * Present, absent and silent lives of each junior of a session
+ * Present, absent & silent lives of each junior of a session
  * @param {string} sessionId - Session identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<PresenceTally[]>} - One tally per running or finished junior

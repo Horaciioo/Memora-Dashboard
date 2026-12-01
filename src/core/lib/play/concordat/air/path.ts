@@ -96,7 +96,7 @@ const rawPoint = (
 }
 
 /**
- * Where an aircraft is at a tick, the same on the server and on every screen
+ * Where an aircraft is at a tick, the same on the server & on every screen
  * @param {AirFlight} flight - Flight
  * @param {number} tick - Clock, may be fractional
  * @param {number} width - Map width

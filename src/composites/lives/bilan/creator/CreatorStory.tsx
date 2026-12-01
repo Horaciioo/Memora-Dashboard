@@ -21,7 +21,7 @@ interface CardProps {
 }
 
 /**
- * One cell of the story: a kicker, a big line and its hint
+ * One cell of the story: a kicker, a big line & its hint
  * @param {CardProps} props - Card content
  * @return {JSX.Element}
  */
@@ -35,7 +35,7 @@ const Card = ({ title, children }: CardProps) => (
 
 /**
  * What happened during the live, told in four cards instead of a wall of text
- * @param {CreatorStoryProps} props - Report and span of the live
+ * @param {CreatorStoryProps} props - Report & span of the live
  * @return {JSX.Element}
  */
 

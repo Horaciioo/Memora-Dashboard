@@ -25,7 +25,7 @@ export const MEMBER_BLOCK = {
   // Read-only function list
   marks: 'flex flex-wrap items-center gap-x-4 gap-y-2',
   mark: 'inline-flex items-center gap-2',
-  // Stacked rows of marks and the rule between them
+  // Stacked rows of marks & the rule between them
   rows: 'flex flex-col gap-3',
   divider: 'block h-px w-full bg-[var(--color-border)]',
 } as const

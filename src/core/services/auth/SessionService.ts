@@ -75,7 +75,7 @@ export const resolveDiscordAccount = async (identity: DiscordIdentity): Promise<
   const existing = await resolveSignInAccount(identity.id)
   if (!existing) return null
 
-  // Discord owns the handle and the portrait
+  // Discord owns the handle & the portrait
   return prisma.account.update({
     where: { id: existing.id },
     data: {

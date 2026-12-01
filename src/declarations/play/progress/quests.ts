@@ -64,7 +64,7 @@ export const PLAY_SIDE_TEMPLATES: PlayQuestTemplate[] = [
 ]
 
 /**
- * Daily bonus and streak rules
+ * Daily bonus & streak rules
  * @type {Record<string, number>}
  */
 
@@ -111,7 +111,7 @@ export const PLAY_QUEST_COPY = {
 } as const
 
 /**
- * Sentence and hint of each kind, one form for a single count
+ * Sentence & hint of each kind, one form for a single count
  * @type {Record<PlayQuestKind, { one: string; many: string; hint?: string }>}
  */
 

@@ -11,7 +11,7 @@ export interface LiveScheduleProps {
 }
 
 /**
- * Start and end times
+ * Start & end times
  * @param {boolean} isLive - Live runs
  * @param {string} start - Start instant
  * @param {string | null} end - Planned end

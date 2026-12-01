@@ -1,5 +1,5 @@
 /**
- * Hub and room ground of Stop & Go
+ * Hub & room ground of Stop & Go
  * @type {Object}
  */
 

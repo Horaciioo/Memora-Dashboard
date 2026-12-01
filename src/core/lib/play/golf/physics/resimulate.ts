@@ -14,7 +14,7 @@ export interface GolfRunningShot {
 }
 
 /**
- * Spot and speed of a ball on its running track
+ * Spot & speed of a ball on its running track
  * @param {GolfRunningShot} shot - Stroke
  * @param {string} id - Ball
  * @param {number} at - Server ms

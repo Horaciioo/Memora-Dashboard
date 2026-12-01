@@ -47,7 +47,7 @@ const RowIcon = ({ icon }: { icon: string | null }) => {
  * @param {AccessConsole['functions']} functions - Every function
  * @param {string | null} selectedId - Row on screen
  * @param {boolean} canManageEncadrement - Viewer may add to the leader tier
- * @param {AccessCollection} access - Console state and mutations
+ * @param {AccessCollection} access - Console state & mutations
  * @param {(selection: AccessSelection) => void} onPick - Row handler
  * @return {JSX.Element}
  */

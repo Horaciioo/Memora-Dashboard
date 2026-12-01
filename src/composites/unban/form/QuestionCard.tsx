@@ -44,7 +44,7 @@ export interface QuestionCardProps {
 
 /**
  * One question of the form, its settings open on the card in use
- * @param {QuestionCardProps} props - Question and the edits it can ask for
+ * @param {QuestionCardProps} props - Question & the edits it can ask for
  * @return {JSX.Element}
  */
 

@@ -23,7 +23,7 @@ const TEAM_FUNCTIONS = { archived: false, category: AccessCategories.Moderation 
  * Read the teams of one creator
  * @param {string} youtuberId - Creator identifier
  * @param {AccessScope} scope - Creator perimeter
- * @return {Promise<CreatorTeamData>} - Functions and members
+ * @return {Promise<CreatorTeamData>} - Functions & members
  */
 
 export const readCreatorTeams = async (

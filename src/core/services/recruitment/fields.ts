@@ -178,7 +178,7 @@ const seatedOptions = async (sessionId: string): Promise<FieldOption[]> => {
 }
 
 /**
- * Members who may lead an interview of a session: its recruiters and its responsables
+ * Members who may lead an interview of a session: its recruiters & its responsables
  * @param {string} youtuberId - Creator of the session
  * @param {string} [sessionId] - Session whose seated members qualify without belonging to the creator
  * @return {Promise<FieldOption[]>} - Select options

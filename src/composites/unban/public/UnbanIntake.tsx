@@ -24,7 +24,7 @@ const EMPTY_FORM: FormValues = {}
 
 export interface UnbanIntakeProps {
   slug: string
-  // Key of the draft, derived from the link and never the link itself
+  // Key of the draft, derived from the link & never the link itself
   draftKey: string
   pages: UnbanPageGroup[]
   typedFields: FieldDefinition[]

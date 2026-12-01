@@ -12,7 +12,7 @@ import { PLAY_ME_BOX } from '@/declarations/ui/variants'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 
 /**
- * Own player box: framed portrait, level, XP and progress, opens the member menu
+ * Own player box: framed portrait, level, XP & progress, opens the member menu
  * @param {Object} props - Box
  * @param {boolean} [props.isPhone] - Phone header
  * @return {JSX.Element | null}

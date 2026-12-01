@@ -93,7 +93,7 @@ export const mentionPrefix = (body: string, length: number): string => {
  * Collect the members a text names
  * @param {string} body - Written text
  * @param {number} limit - Most entries kept in each list
- * @return {Mentions} - Handles and Discord identifiers
+ * @return {Mentions} - Handles & Discord identifiers
  */
 
 export const readMentions = (body: string, limit: number): Mentions => {

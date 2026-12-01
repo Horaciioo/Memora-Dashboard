@@ -14,7 +14,7 @@ import { LiveStatuses } from '@/utils/constants/live/lives'
 import type { LiveStatusName } from '@/utils/constants/live/lives'
 
 /**
- * Live state and mutations
+ * Live state & mutations
  * @typedef {Object} LiveCollection
  * @property {LiveView[]} lives - Open lives
  * @property {LiveView[]} recent - Lives closed within the day
@@ -39,7 +39,7 @@ export interface LiveCollection {
  * Drive the open lives
  * @param {LiveView[]} initialLives - Lives resolved server-side
  * @param {LiveView[]} initialRecent - Lives closed within the day
- * @return {LiveCollection} - State and mutations
+ * @return {LiveCollection} - State & mutations
  */
 
 export const useLives = (initialLives: LiveView[], initialRecent: LiveView[]): LiveCollection => {

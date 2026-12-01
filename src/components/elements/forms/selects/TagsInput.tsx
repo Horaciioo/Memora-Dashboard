@@ -41,7 +41,7 @@ export const TagsInput = ({
     const entry = draft.trim()
     setDraft('')
 
-    // Duplicates and overflow are dropped silently
+    // Duplicates & overflow are dropped silently
     if (entry.length === 0 || value.includes(entry)) return
     if (maxItems !== undefined && value.length >= maxItems) return
 

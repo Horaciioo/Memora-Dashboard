@@ -10,7 +10,7 @@ import { ANNOUNCEMENT_COPY } from '@/declarations/work/announcements'
 /**
  * Record the announcement of one session
  * @param {string} sessionId - Session identifier
- * @return {{ isSaving: boolean, announce: (text: string) => Promise<boolean> }} - State and mutation
+ * @return {{ isSaving: boolean, announce: (text: string) => Promise<boolean> }} - State & mutation
  */
 
 export const useRecruitmentAnnouncement = (sessionId: string) => {

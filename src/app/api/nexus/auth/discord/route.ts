@@ -34,7 +34,7 @@ export const GET = createRedirectRoute({
 
     await assertDiscordOpen(host.accountId, caller)
 
-    // Proof key and state of this attempt only
+    // Proof key & state of this attempt only
     const handshake = createHandshake()
     cookieStore.set(cookieName('nexusVerifier'), packHandshake(handshake), {
       httpOnly: true,

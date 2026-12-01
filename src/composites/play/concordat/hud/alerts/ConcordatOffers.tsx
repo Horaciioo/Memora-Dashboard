@@ -23,7 +23,7 @@ export interface ConcordatOffersProps {
 }
 
 /**
- * Proposals waiting for me, a card each on the right with accept and refuse
+ * Proposals waiting for me, a card each on the right with accept & refuse
  * @param {ConcordatOffersProps} props - Game
  * @return {JSX.Element | null}
  */

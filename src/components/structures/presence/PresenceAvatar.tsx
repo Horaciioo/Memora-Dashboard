@@ -25,7 +25,7 @@ const statusOf = (member: PresenceMember): string =>
 
 /**
  * One collaborator: portrait, status by shade, position on hover
- * @param {PresenceAvatarProps} props - Member and gestures
+ * @param {PresenceAvatarProps} props - Member & gestures
  * @return {JSX.Element}
  */
 

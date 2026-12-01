@@ -74,7 +74,7 @@ export const withoutSealedWrites = async <T extends object>(data: T): Promise<Pa
   const { isUnsealed } = await readSealState()
   if (isUnsealed) return data
 
-  // A redacted value must never travel back and erase the column it stood in for
+  // A redacted value must never travel back & erase the column it stood in for
   return Object.fromEntries(
     Object.entries(data).filter(([name]) => !isSensitiveField(name))
   ) as Partial<T>

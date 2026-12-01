@@ -26,7 +26,7 @@ export interface GuardedSession {
 
 /**
  * Require a signed-in member
- * @return {Promise<GuardedSession>} - Session and helpers
+ * @return {Promise<GuardedSession>} - Session & helpers
  */
 
 export const requireUser = async (): Promise<GuardedSession> => {
@@ -41,7 +41,7 @@ export const requireUser = async (): Promise<GuardedSession> => {
 /**
  * Require a permission on a server component
  * @param {Permission | Permission[]} permission - Permission needed
- * @return {Promise<GuardedSession>} - Session and helpers
+ * @return {Promise<GuardedSession>} - Session & helpers
  */
 
 export const requirePermission = async (
@@ -59,7 +59,7 @@ export const requirePermission = async (
 
 /**
  * Require the system, held by the admin level alone
- * @return {Promise<GuardedSession>} - Session and helpers
+ * @return {Promise<GuardedSession>} - Session & helpers
  */
 
 export const requireSystem = async (): Promise<GuardedSession> => {
@@ -71,7 +71,7 @@ export const requireSystem = async (): Promise<GuardedSession> => {
 
 /**
  * Require the root administrator alone
- * @return {Promise<GuardedSession>} - Session and helpers
+ * @return {Promise<GuardedSession>} - Session & helpers
  */
 
 export const requireRoot = async (): Promise<GuardedSession> => {
@@ -84,7 +84,7 @@ export const requireRoot = async (): Promise<GuardedSession> => {
 /**
  * Require a membership status on a server component
  * @param {MemberStatusName | MemberStatusName[]} status - Statuses the page is meant for
- * @return {Promise<GuardedSession>} - Session and helpers
+ * @return {Promise<GuardedSession>} - Session & helpers
  */
 
 export const requireStatus = async (

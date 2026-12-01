@@ -12,7 +12,7 @@ import { formatClock, formatDay } from '@/utils/format/time/dates'
 
 /**
  * Live still to come, a compact portrait tile
- * @param {LiveActionsProps} props - Live and its gestures
+ * @param {LiveActionsProps} props - Live & its gestures
  * @return {JSX.Element}
  */
 

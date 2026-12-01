@@ -1,4 +1,4 @@
-// Side column in px: starts as w-72, stretched or narrowed by hand between min and max
+// Side column in px: starts as w-72, stretched or narrowed by hand between min & max
 export const MODVIEW_SIDE_WIDTH = { start: 288, min: 208, max: 640 } as const
 
 /**
@@ -20,7 +20,7 @@ export const MODVIEW_WORKSPACE = {
   root: 'flex min-h-0 min-w-0 flex-1',
   column: 'flex min-h-0 min-w-0 flex-col',
   away: 'hidden',
-  // Handle between the stage and the right column, lent from the gap already there
+  // Handle between the stage & the right column, lent from the gap already there
   sideHandle: 'relative z-10 hidden w-0 -mx-[calc(var(--modview-gap)/2)] lg:block',
   sideHandleGrip: 'absolute inset-y-0 left-1/2 flex -translate-x-1/2',
   row: 'flex min-h-0 min-w-0 gap-[var(--modview-gap)]',

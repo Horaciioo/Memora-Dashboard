@@ -32,7 +32,7 @@ const namesOf = (family: string) =>
 
 /**
  * Rules chosen for a Stop & Go race, read only
- * @param {StopGoRulesDrawerProps} props - Drawer state and rules
+ * @param {StopGoRulesDrawerProps} props - Drawer state & rules
  * @return {JSX.Element}
  */
 

@@ -8,7 +8,7 @@ import type { ModActionConfig } from '@/types/live/actions'
 /**
  * Menu entries of some actions, the same list as the buttons
  * @param {ModActionConfig[]} actions - Actions to list
- * @param {ActionTarget} target - Viewer and line
+ * @param {ActionTarget} target - Viewer & line
  * @param {GateCheck} gate - Permission check
  * @param {(action: ModActionConfig) => void} run - Action runner
  * @return {MenuItem[]} - Entries

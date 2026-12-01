@@ -22,7 +22,7 @@ export interface LookChoicesProps {
 
 /**
  * The look to pick, each option drawn as it will read
- * @param {LookChoicesProps} props - What is picked and the handler
+ * @param {LookChoicesProps} props - What is picked & the handler
  * @return {JSX.Element}
  */
 

@@ -10,7 +10,7 @@ import { HOUR_MS, MINUTE_MS } from '@/utils/constants/time'
 export type LiveAccess = 'open' | 'early' | 'over'
 
 /**
- * Where a live stands for someone who wants in: the planned end is only approximate, so only the start and the status count
+ * Where a live stands for someone who wants in: the planned end is only approximate, so only the start & the status count
  * @param {Object} live - Live coordinates
  * @param {LiveStatusName} live.status - Live status
  * @param {Date} live.plannedStartAt - Planned start

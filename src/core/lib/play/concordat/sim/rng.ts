@@ -15,7 +15,7 @@ export const nextRandom = (state: ConcordatState): number => {
 }
 
 /**
- * Stable pseudo-random value of a tile and tick
+ * Stable pseudo-random value of a tile & tick
  * @param {number} tile - Tile
  * @param {number} tick - Tick
  * @return {number} - Value, 0 to 1

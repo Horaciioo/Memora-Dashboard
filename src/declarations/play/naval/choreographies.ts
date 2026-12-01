@@ -111,7 +111,7 @@ export const NAVAL_CHOREOGRAPHIES = Object.fromEntries(
 ) as Record<NavalWeaponName, NavalChoreography>
 
 /**
- * Variety, camera follow and queue of the strikes
+ * Variety, camera follow & queue of the strikes
  * @type {Object}
  */
 

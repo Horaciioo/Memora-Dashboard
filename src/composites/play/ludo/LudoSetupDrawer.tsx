@@ -24,7 +24,7 @@ const RULES = (Object.keys(LUDO_RULE_COPY) as LudoRuleName[]).filter((name) => n
 
 /**
  * Rules picked before a Ludo game opens
- * @param {PlaySetupProps} props - Drawer state and handlers
+ * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */
 

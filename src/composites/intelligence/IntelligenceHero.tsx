@@ -21,7 +21,7 @@ export interface IntelligenceHeroProps {
 }
 
 /**
- * Greeting and composer of Memora Intelligence
+ * Greeting & composer of Memora Intelligence
  * @param {string} title - Greeting of the day
  * @return {JSX.Element}
  */

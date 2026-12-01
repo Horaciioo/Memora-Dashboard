@@ -5,7 +5,7 @@ import type { PlayGroupOverview, PlayGroupView } from '@/types/games/play/group'
 
 /**
  * Statistics tab: the group's totals, then each member's share
- * @param {Object} props - Group and its overview
+ * @param {Object} props - Group & its overview
  * @param {PlayGroupView} props.group - Group
  * @param {PlayGroupOverview} props.overview - Statistics
  * @return {JSX.Element}

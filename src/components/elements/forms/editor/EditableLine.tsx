@@ -33,7 +33,7 @@ export interface EditableLineProps {
 
 /**
  * One editable block line
- * @param {EditableLineProps} props - Value and handlers
+ * @param {EditableLineProps} props - Value & handlers
  * @return {JSX.Element}
  */
 

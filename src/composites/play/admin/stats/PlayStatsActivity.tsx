@@ -31,7 +31,7 @@ export interface PlayStatsActivityProps {
 
 /**
  * Daily series over the period, then the busy hours
- * @param {PlayStatsActivityProps} props - Stats, days and period switch
+ * @param {PlayStatsActivityProps} props - Stats, days & period switch
  * @return {JSX.Element}
  */
 

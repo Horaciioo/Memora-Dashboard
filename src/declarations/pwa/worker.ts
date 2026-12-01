@@ -1,9 +1,9 @@
 /*
- * Shared by the page and the service worker bundle: nothing here may import the app
+ * Shared by the page & the service worker bundle: nothing here may import the app
  */
 
 /**
- * Script path and scope of the service worker
+ * Script path & scope of the service worker
  * @type {{ script: string, scope: string }}
  */
 
@@ -22,7 +22,7 @@ export const WORKER_PARAMS = {
 } as const
 
 /**
- * Messages between the page and the worker
+ * Messages between the page & the worker
  * @type {Record<string, string>}
  */
 

@@ -6,7 +6,7 @@ import type { PlayLoadingProps } from '@/composites/play/loading/PlayLoadingScre
 
 /**
  * Echo loading: its scene on the shared frame
- * @param {PlayLoadingProps} props - Placement and progress
+ * @param {PlayLoadingProps} props - Placement & progress
  * @return {JSX.Element}
  */
 

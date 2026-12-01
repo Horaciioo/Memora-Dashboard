@@ -31,7 +31,7 @@ export interface SanctionDrawerProps {
 
 /**
  * Sanction form in a page drawer
- * @param {SanctionDrawerProps} props - State and handlers
+ * @param {SanctionDrawerProps} props - State & handlers
  * @return {JSX.Element}
  */
 

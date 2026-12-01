@@ -20,7 +20,7 @@ export interface PageTreeState {
 }
 
 /**
- * Pages of the rail and the index
+ * Pages of the rail & the index
  * @param {boolean} [enabled] - Load at all
  * @return {PageTreeState} - Pages
  */

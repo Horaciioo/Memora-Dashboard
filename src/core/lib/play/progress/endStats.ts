@@ -4,7 +4,7 @@ import type { PlayEndStat } from '@/types/games/play/endgame'
 import { MINUTE_SECONDS } from '@/utils/constants/time'
 
 /**
- * Figures of the page and the place of its reader
+ * Figures of the page & the place of its reader
  * @typedef {Object} PlayEndSummary
  */
 

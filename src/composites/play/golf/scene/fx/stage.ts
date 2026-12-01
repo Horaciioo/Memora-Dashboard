@@ -3,7 +3,7 @@ import type { GolfPowerName } from '@/utils/constants/games/play'
 export type GolfFxStage = 'cast' | 'aura' | 'end' | 'off'
 
 /**
- * Local ms a power came on and went off on one screen
+ * Local ms a power came on & went off on one screen
  * @typedef {Object} GolfPowerTimes
  */
 
@@ -39,11 +39,11 @@ export const tickPowers = (
 }
 
 /**
- * Stage of a power animation and its progress
- * @param {GolfPowerTimes | undefined} times - On and off
+ * Stage of a power animation & its progress
+ * @param {GolfPowerTimes | undefined} times - On & off
  * @param {number} now - Local ms
  * @param {{ castMs: number, endMs: number }} fx - Durations
- * @return {{ stage: GolfFxStage, t: number }} - Stage and share played
+ * @return {{ stage: GolfFxStage, t: number }} - Stage & share played
  */
 
 export const fxStage = (
@@ -83,7 +83,7 @@ export const sizeAt = (from: number, to: number, t: number, steps = 1): number =
 }
 
 /**
- * Squash and stretch of a size change, one when still
+ * Squash & stretch of a size change, one when still
  * @param {number} t - Zero to one
  * @param {number} amount - Strength
  * @return {number} - Height stretch

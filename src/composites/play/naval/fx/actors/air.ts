@@ -9,7 +9,7 @@ const WINGS = [-1, 0, 1]
 const ALTITUDE = 1.2
 
 /**
- * Flight of the planes: heading, and where they are along it at a clock
+ * Flight of the planes: heading, & where they are along it at a clock
  * @param {ActorScene} scene - Scene
  * @return {{ unit: Point; at: (age: number) => Point }} - Path
  */

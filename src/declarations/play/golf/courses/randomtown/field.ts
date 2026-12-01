@@ -7,7 +7,7 @@ const POINTS = [2, 1, 0, 1, 2]
 // Distance from the bin mouth to its hole, the 0 sits deepest
 const REACH = [0.6, 0.9, 1.2, 0.9, 0.6]
 
-// Width and depth of a bin
+// Width & depth of a bin
 const WIDTH = 1.8
 const DEPTH = 1.8
 

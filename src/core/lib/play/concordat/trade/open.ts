@@ -152,7 +152,7 @@ const linkRoutes = (
 }
 
 /**
- * Open the best land route and the best sea route between two nations
+ * Open the best land route & the best sea route between two nations
  * @param {ConcordatState} state - Game
  * @param {number} first - Proposer, pays
  * @param {number} second - Partner

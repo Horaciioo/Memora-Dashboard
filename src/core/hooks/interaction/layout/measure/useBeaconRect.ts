@@ -8,10 +8,10 @@ import { LOADING_SELECTOR } from '@/declarations/ui/decor/beacons'
 import type { TourRect } from '@/types/organisation/tour'
 
 /**
- * Where a beacon is, and whether it is worth waiting for
+ * Where a beacon is, & whether it is worth waiting for
  * @typedef {Object} BeaconRect
  * @property {TourRect | null} rect - Box of the element while it shows
- * @property {boolean} isAbsent - Nothing carries it and the page has stopped loading
+ * @property {boolean} isAbsent - Nothing carries it & the page has stopped loading
  */
 
 export interface BeaconRect {
@@ -51,7 +51,7 @@ const isSameRect = (left: TourRect | null, right: TourRect | null): boolean =>
  * @param {string | null} beacon - Beacon name, none follows nothing
  * @param {boolean} [shouldScroll] - Bring the element to the middle once found
  * @param {() => void} [onAbsent] - Called once when nothing shows it
- * @return {BeaconRect} - Box and absence
+ * @return {BeaconRect} - Box & absence
  */
 
 export const useBeaconRect = (

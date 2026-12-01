@@ -61,8 +61,8 @@ const TypedLine = ({ example }: { example: string }) => {
 
 /**
  * Everything about one command: what it does, how it is written, what each part takes, what
- * it looks like typed, and what to know before using it
- * @param {MarshaDetailProps} props - Command, viewer and the copy handler
+ * it looks like typed, & what to know before using it
+ * @param {MarshaDetailProps} props - Command, viewer & the copy handler
  * @return {JSX.Element}
  */
 

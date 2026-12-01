@@ -38,7 +38,7 @@ export type PlayLoadingProps = Omit<PlayLoadingScreenProps, 'Scene' | 'tips'>
 
 /**
  * Shared frame of a loading screen: squares cover the window
- * @param {PlayLoadingScreenProps} props - Placement, game, dressing and progress
+ * @param {PlayLoadingScreenProps} props - Placement, game, dressing & progress
  * @return {JSX.Element | null}
  */
 

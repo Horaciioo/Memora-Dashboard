@@ -32,7 +32,7 @@ export interface AbsenceCalendarProps {
 }
 
 /**
- * One month to pick the first and the last day of an absence. The first click opens the range
+ * One month to pick the first & the last day of an absence. The first click opens the range
  * @param {string | null} start - First day picked
  * @param {string | null} end - Last day picked
  * @param {AbsenceSpan[]} booked - Absences already declared

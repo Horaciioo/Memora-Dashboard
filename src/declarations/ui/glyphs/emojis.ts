@@ -1,7 +1,7 @@
 import catalogue from './emojis.json'
 
 /**
- * One glyph and the two languages it is searched in
+ * One glyph & the two languages it is searched in
  * @typedef {Object} EmojiEntry
  * @property {string} glyph - Rendered character
  * @property {string} fr - French name

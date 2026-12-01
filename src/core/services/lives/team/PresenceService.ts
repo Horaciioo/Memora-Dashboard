@@ -15,7 +15,7 @@ import type { SessionUser } from '@/types/people/auth'
 import { ADMIN_ROLES, MemberRoles } from '@/utils/constants/access/hierarchy'
 import { SECOND_MS } from '@/utils/constants/time'
 
-// Verdicts per live and member, until when they hold
+// Verdicts per live & member, until when they hold
 const countCache = new Map<string, { allowed: boolean; until: number }>()
 
 // Lives function identifiers, fixed once seeded
@@ -39,7 +39,7 @@ const readLivesFunctionIds = (): Promise<Set<string>> => {
 }
 
 /**
- * Whether a member's time counts on a live: Admins, Responsables Lives, reinforcements and the
+ * Whether a member's time counts on a live: Admins, Responsables Lives, reinforcements & the
  * channel's Twitch moderators. Cheapest checks first, the verdict kept a moment
  * @param {string} liveId - Live
  * @param {SessionUser} member - Member beating

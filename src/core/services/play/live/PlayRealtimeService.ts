@@ -70,7 +70,7 @@ export const PLAY_REALTIME_TOPICS: RealtimeTopic[] = [
   playTopic(
     (topic) => topic === PLAY_TOPICS.lobbies,
     (topic, connection) => {
-      // Signals, and the members standing in Play
+      // Signals, & the members standing in Play
       const stopSignals = forwardTopic(topic, connection)
       const leavePresence = joinPresence(topic, connection)
 

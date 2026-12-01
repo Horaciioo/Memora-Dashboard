@@ -16,7 +16,7 @@ export interface PredictionOutcomesProps {
 }
 
 /**
- * Outcomes with their players, points and return
+ * Outcomes with their players, points & return
  * @param {PredictionOutcomesProps} props - Outcomes
  * @return {JSX.Element}
  */

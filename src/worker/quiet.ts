@@ -8,5 +8,5 @@ import { QUIET_PUSH_AGENTS } from '@/declarations/pwa/worker'
  */
 
 export const staysQuiet = (isFocused: boolean, userAgent: string): boolean =>
-  // Safari and Firefox revoke or throttle subscriptions that push without a notice
+  // Safari & Firefox revoke or throttle subscriptions that push without a notice
   isFocused && QUIET_PUSH_AGENTS.test(userAgent)

@@ -110,7 +110,7 @@ export const BAC_BOARD = {
 } as const
 
 /**
- * Session page of a running game: the table, and a column flush right holding crowd, chat and feed
+ * Session page of a running game: the table, & a column flush right holding crowd, chat & feed
  * @type {Record<string, string>}
  */
 
@@ -129,7 +129,7 @@ export const BAC_SESSION = {
   boxFull: 'play-boxfull flex min-h-0 flex-1 flex-col overflow-y-auto',
   // Same panel as the page so the ink stays readable, content centred as one group, dock margin dropped
   boxFullPad: `${PANEL} ${LIFT} backdrop-blur-none! backdrop-saturate-100! m-4 mt-20 gap-5 p-5 sm:m-6 sm:mt-24 sm:p-6 *:first:mt-auto *:last:mb-auto *:pb-0!`,
-  // Own HUD: the table is the whole page, no panel and no margin
+  // Own HUD: the table is the whole page, no panel & no margin
   boxFullHud: 'size-full overflow-hidden!',
   // Chat laid over a HUD table, last lines in the corner opposite the score card
   hudChat: 'fixed right-3 bottom-3 z-[60] w-72 max-w-[40%] md:right-5 md:bottom-5',
@@ -151,7 +151,7 @@ export const BAC_SESSION = {
     'flex w-full items-center gap-3 rounded-[var(--radius-sm)] px-3 py-2.5 text-left text-sm font-bold text-[var(--play-ink)] transition-colors hover:bg-black/5',
   // Column flush against the right edge, under the shell bar
   side: 'mt-4 flex min-w-0 flex-col gap-3 lg:fixed lg:top-[var(--play-bar-h)] lg:right-0 lg:bottom-0 lg:z-40 lg:mt-0 lg:pb-28',
-  // Full screen: flush right over the table, slides in and out
+  // Full screen: flush right over the table, slides in & out
   sideFull:
     'fixed right-0 z-40 mt-0 w-[min(var(--play-side-open),100vw)]! transition-transform duration-[var(--motion-duration-panel)] ease-[var(--motion-ease-out)] motion-reduce:transition-none',
   // Starts under the keys, same foot as the padded table

@@ -2,7 +2,7 @@ import type { StopGoCardKey } from '@/declarations/play/stopgo/cards'
 import type { StopGoRefusal } from '@/declarations/play/stopgo/refusals'
 
 /**
- * Card names and phrases
+ * Card names & phrases
  * @type {Record<StopGoCardKey, { name: string, hint: string }>}
  */
 
@@ -144,7 +144,7 @@ export const STOPGO_RULES_COPY = {
 } as const
 
 /**
- * Hand, targets and answers
+ * Hand, targets & answers
  * @type {Record<string, string>}
  */
 
@@ -213,7 +213,7 @@ export const STOPGO_HUD_COPY = {
 } as const
 
 /**
- * Feed templates per log kind, the player's name leads and the verb between stars is coloured
+ * Feed templates per log kind, the player's name leads & the verb between stars is coloured
  * @type {Record<string, string>}
  */
 

@@ -11,7 +11,7 @@ import type { GolfHole } from '@/core/lib/play/golf'
 
 /**
  * Columns hanging down the outer walls, fading out, one draw call
- * @param {Object} props - Hole and colours
+ * @param {Object} props - Hole & colours
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours
  * @return {JSX.Element}

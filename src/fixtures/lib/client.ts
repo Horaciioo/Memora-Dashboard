@@ -40,7 +40,7 @@ export const prisma = new PrismaClient({
 // Every fixture row carries this prefix
 export const FIXTURE_PREFIX = 'fx-'
 
-// Discord identifiers of fixture accounts and candidates start here
+// Discord identifiers of fixture accounts & candidates start here
 export const FIXTURE_DISCORD_PREFIX = '9900'
 
 const counters = new Map<string, number>()

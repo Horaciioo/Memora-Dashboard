@@ -41,7 +41,7 @@ export const RailToolbar = ({ isCompact, onToggle }: RailToolbarProps) => {
       onClick: router.forward,
       className: 'rail-fold',
     },
-    // Search, status and fold sit at the far end, centred once the rail is folded
+    // Search, status & fold sit at the far end, centred once the rail is folded
     {
       icon: 'search',
       label: NAV_COPY.searchTitle,

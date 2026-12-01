@@ -20,7 +20,7 @@ export interface ScenarioChecklistProps {
  * @param {ScenarioChoice[]} choices - Rows offered
  * @param {string} allLabel - Words of the row that ticks everything
  * @param {string} goLabel - Words of the validation button
- * @param {(value: string, label: string) => void} onPick - Gets the ticked values and their words
+ * @param {(value: string, label: string) => void} onPick - Gets the ticked values & their words
  * @return {JSX.Element}
  */
 

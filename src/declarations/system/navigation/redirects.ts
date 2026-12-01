@@ -1,5 +1,5 @@
 /**
- * Old French address and its English successor
+ * Old French address & its English successor
  * @typedef {Object} LegacyRedirect
  * @property {string} source - Old path
  * @property {string} destination - New path

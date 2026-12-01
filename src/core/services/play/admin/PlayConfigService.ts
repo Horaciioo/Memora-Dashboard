@@ -102,7 +102,7 @@ const dateOf = (raw: Record<string, unknown>, field: string): Date | null | unde
 }
 
 /**
- * Banner games of a body, known and distinct, five at most
+ * Banner games of a body, known & distinct, five at most
  * @param {Record<string, unknown>} raw - Body
  * @return {PlayGameName[] | undefined}
  */
@@ -165,7 +165,7 @@ export const updatePlayConfig = async (
 
 /**
  * Open or close one game for every player
- * @param {Record<string, unknown>} raw - Body with the game and its state
+ * @param {Record<string, unknown>} raw - Body with the game & its state
  * @param {string} actorId - Admin acting
  * @return {Promise<void>}
  */

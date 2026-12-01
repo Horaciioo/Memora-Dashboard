@@ -31,7 +31,7 @@ export interface PlayAdminBulkProps {
 }
 
 /**
- * XP for several players at once, or for everyone, and wiping the chosen ones
+ * XP for several players at once, or for everyone, & wiping the chosen ones
  * @param {PlayAdminBulkProps} props - Selection
  * @return {JSX.Element}
  */

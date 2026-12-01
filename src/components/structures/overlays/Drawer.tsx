@@ -25,7 +25,7 @@ export interface DrawerProps {
   isFullScreen?: boolean
   // Own head in place of the centred title, given the id the dialog is named by
   hero?: (head: { titleId: string; onClose: () => void }) => ReactNode
-  // Skin of the panel, classes and variables
+  // Skin of the panel, classes & variables
   skin?: { className: string; style?: CSSProperties }
   children: ReactNode
 }
@@ -42,7 +42,7 @@ export interface DrawerProps {
  * @param {boolean} [isWide] - Wider panel from md
  * @param {boolean} [isFullScreen] - Whole screen on a phone
  * @param {Function} [hero] - Own head, replaces the centred title
- * @param {Object} [skin] - Panel classes and variables
+ * @param {Object} [skin] - Panel classes & variables
  * @param {ReactNode} children - Drawer content
  * @return {JSX.Element | null}
  */

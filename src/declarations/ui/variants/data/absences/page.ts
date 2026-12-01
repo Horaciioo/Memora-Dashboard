@@ -53,7 +53,7 @@ export const ABSENCE_PAGE = {
 
 export const ABSENCE_WIZARD = {
   root: 'surface-enter grid grid-cols-1 gap-5 md:grid-cols-[2rem_minmax(0,1fr)] md:gap-7',
-  // Bare chips and dashed runs
+  // Bare chips & dashed runs
   timeline: 'relative flex items-start justify-between gap-2 md:block',
   step: 'relative flex items-center md:absolute md:top-[var(--step-top)] md:left-0 md:-translate-y-1/2',
   // Dashed run between two chips

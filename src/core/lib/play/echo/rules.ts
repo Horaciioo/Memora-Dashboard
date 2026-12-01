@@ -20,7 +20,7 @@ export interface EchoDeal {
 }
 
 /**
- * Deal the center and one card to each player
+ * Deal the center & one card to each player
  * @param {string[]} players - Seated players
  * @param {() => number} [random] - Source in [0, 1)
  * @return {EchoDeal} - Deal

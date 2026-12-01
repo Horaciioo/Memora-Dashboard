@@ -34,7 +34,7 @@ export const assertDivisionAssignable = async (
   if (!division?.leadAssignable) throw forbidden()
 }
 
-// Levels below a Responsable, the only ones a Responsable sees and hands out
+// Levels below a Responsable, the only ones a Responsable sees & hands out
 export const BELOW_LEAD_ROLES: MemberRoleName[] = [MemberRoles.Moderateur, MemberRoles.Junior]
 
 // Functions only an Admin hands out

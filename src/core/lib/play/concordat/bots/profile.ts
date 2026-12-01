@@ -13,7 +13,7 @@ const { bots } = CONCORDAT
 const LEVELS = Object.values(ConcordatBotLevels)
 const PERSONALITIES = Object.values(ConcordatBotPersonalities)
 
-// Stable value of a seed and a nation, 0 to 1
+// Stable value of a seed & a nation, 0 to 1
 const noiseOf = (seed: number, playerId: number, salt: number): number => {
   const mixed = Math.imul(seed ^ Math.imul(playerId + salt, 2654435761), 2246822519)
 
@@ -32,7 +32,7 @@ const levelFor = (roll: number): ConcordatBotLevelName => {
 }
 
 /**
- * Level and personality of a nation, drawn from the map seed so a restart keeps them
+ * Level & personality of a nation, drawn from the map seed so a restart keeps them
  * @param {number} seed - Map seed
  * @param {number} playerId - Nation
  * @param {ConcordatBotLevelName} [asked] - Level of the bot account, drawn when absent

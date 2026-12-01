@@ -27,7 +27,7 @@ export interface SeatActions {
 
 /**
  * Drive the participation gestures, the page reads again once one landed
- * @return {SeatActions} - State and gesture
+ * @return {SeatActions} - State & gesture
  */
 
 export const useSeatActions = (): SeatActions => {

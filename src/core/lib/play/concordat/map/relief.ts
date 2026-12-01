@@ -24,9 +24,9 @@ const segmentDistance = (
 }
 
 /**
- * Relief of the real world, sea is -1 and land is 0 to 1
+ * Relief of the real world, sea is -1 & land is 0 to 1
  * @param {number} seed - Map seed
- * @param {Frame} frame - Window and tile size
+ * @param {Frame} frame - Window & tile size
  * @param {Uint8Array} land - Land mask
  * @param {number} scale - Noise wavelength in tiles
  * @return {Float32Array} - Heights
@@ -85,7 +85,7 @@ export const buildHeights = (
 
 /**
  * Dry (negative) or wet (positive) bias of every tile, -1 to 1
- * @param {Frame} frame - Window and tile size
+ * @param {Frame} frame - Window & tile size
  * @return {Float32Array} - Climate
  */
 

@@ -3,7 +3,7 @@ import { TOPIC_HANDLERS } from '@/core/services/nexus/handlers/client/topics'
 import type { NexusHandler } from '@/core/services/nexus/handlers/types'
 
 /**
- * Every client and realtime handler
+ * Every client & realtime handler
  * @type {Record<string, NexusHandler>}
  */
 

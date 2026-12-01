@@ -6,7 +6,7 @@ import { CONCORDAT } from '@/declarations/play/concordat/rules'
  */
 
 export const CONCORDAT_ART = {
-  // Nation colours, hue steps around the wheel and two lightness rows
+  // Nation colours, hue steps around the wheel & two lightness rows
   nation: { hueStart: 8, hueStep: 137.5, saturation: 0.5, lightness: [0.58, 0.5] },
   // Territory alpha, inside then on its border
   territory: { fill: 0.5, edge: 0.85, edgeShade: 0.72 },
@@ -28,7 +28,7 @@ export const CONCORDAT_ART = {
   },
   // Zoom steps that unlock details
   detail: { buildings: 0.8 },
-  // Boat motion and colours
+  // Boat motion & colours
   boat: {
     bobMs: 520,
     bob: 0.05,
@@ -45,11 +45,11 @@ export const CONCORDAT_ART = {
     glide: 1,
     wakeMs: 1100,
   },
-  // Pixel sprites: smallest pixel on screen and its share of a tile
+  // Pixel sprites: smallest pixel on screen & its share of a tile
   sprite: { minPixel: 2, perScale: 0.3, tradeGrow: 1.7 },
-  // Building token, in pixels, then its ring and level pips
+  // Building token, in pixels, then its ring & level pips
   token: { base: 4.4, min: 24, max: 76, ring: 2, glyph: 0.7, pip: 0.08, badge: 0.27 },
-  // Missiles: trail, reticle and the fallout ground
+  // Missiles: trail, reticle & the fallout ground
   strike: {
     arc: 0.28,
     trail: 0.12,
@@ -68,12 +68,12 @@ export const CONCORDAT_ART = {
       flak: { ms: 800, reach: 1, puffs: 2, sparks: 7, shake: 0, flash: 0 },
       wreck: { ms: 2400, reach: 1, puffs: 5, sparks: 8, shake: 1.5, flash: 0 },
     },
-    // Smallest burst on screen, in pixels, and its size for an air burst
+    // Smallest burst on screen, in pixels, & its size for an air burst
     minBurst: 12,
     flakSize: 20,
     shakeMs: 550,
     fire: { core: [255, 246, 200], mid: [255, 178, 40], edge: [226, 74, 20], smoke: [46, 40, 40] },
-    // Missile on screen: body length and flame in pixels, smoke puffs behind it
+    // Missile on screen: body length & flame in pixels, smoke puffs behind it
     missile: {
       length: 15,
       heavyLength: 22,
@@ -88,9 +88,9 @@ export const CONCORDAT_ART = {
     tracerTicks: 9,
     tracer: [255, 232, 140],
     interceptor: [255, 255, 255],
-    // Scars: sprite pixels, size over the blast radius, burn time in ticks and fire pulse
+    // Scars: sprite pixels, size over the blast radius, burn time in ticks & fire pulse
     scar: { sprite: 96, grow: 1.15, burnTicks: 900, alpha: 0.78, pulseMs: 380 },
-    // Mood: how the tension builds, from the clock, the land taken, scars, shots in the air and fallout
+    // Mood: how the tension builds, from the clock, the land taken, scars, shots in the air & fallout
     mood: {
       rise: 4500,
       fall: 12000,
@@ -114,7 +114,7 @@ export const CONCORDAT_ART = {
       flash: { everyMs: 2600, minTension: 0.2, ms: 420, size: 0.07 },
     },
   },
-  // Nation names, size share of the territory span and pixel bounds
+  // Nation names, size share of the territory span & pixel bounds
   label: {
     share: 0.2,
     min: 11,
@@ -129,11 +129,11 @@ export const CONCORDAT_ART = {
   // Pawn over a capital, in pixels at the current zoom
   pawn: { base: 1.7, min: 8, max: 20, ring: 2.4, aiScale: 4 },
   // Smallest boat on screen, in pixels
-  // Round tag over it: radius and lift from the hull length, white rim
+  // Round tag over it: radius & lift from the hull length, white rim
   ship: { min: 22, badge: { radius: 0.4, lift: 0.85, rim: 1.5 } },
-  // Train: cars, then width and length over the rail width, and the cap in pixels
+  // Train: cars, then width & length over the rail width, & the cap in pixels
   train: { cars: 3, width: 1.7, length: 2.4, gap: 0.35, max: 16 },
-  // Rails: width from zoom, then casing, dashed core, cut and preview colours
+  // Rails: width from zoom, then casing, dashed core, cut & preview colours
   rails: {
     min: 3,
     max: 9,
@@ -147,7 +147,7 @@ export const CONCORDAT_ART = {
     ghostAlpha: 0.55,
     dash: [0.55, 0.45],
   },
-  // Trade lines: width from zoom, arc, casing, cut grey, pulse size and speed
+  // Trade lines: width from zoom, arc, casing, cut grey, pulse size & speed
   routes: {
     min: 1.5,
     max: 5,
@@ -174,7 +174,7 @@ export const CONCORDAT_ART = {
     alarmWidth: 1.5,
     label: 11,
   },
-  // Target ring and emoji bubble, sizes in pixels and seconds
+  // Target ring & emoji bubble, sizes in pixels & seconds
   signal: {
     target: [214, 76, 64],
     radius: 16,
@@ -188,7 +188,7 @@ export const CONCORDAT_ART = {
   // Hover wash over a nation, then the picked ring of a start
   wash: { alpha: 0.28, rgb: [255, 255, 255] },
   pick: { fill: 0.22, line: 2.5, rgb: [255, 255, 255] },
-  // Province lines and names on the paper
+  // Province lines & names on the paper
   paper: { line: [30, 52, 64], alpha: 0.28, ownDark: 0.55, name: [32, 48, 58], nameAlpha: 0.7 },
   // Conquest front: lifetime, spread over a diff, whitening, opacity, smallest zoom, queue cap
   flash: { ms: 700, spread: 260, minSpread: 90, lift: 0.18, alpha: 0.4, minScale: 1.2, cap: 12000 },

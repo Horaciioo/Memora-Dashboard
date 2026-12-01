@@ -85,7 +85,7 @@ const creating = new Map<string, ReturnType<typeof openSession>>()
 /**
  * Open a lobby, its creator hosting
  * @param {string} accountId - Host
- * @param {Record<string, unknown>} raw - Body with game, settings and games
+ * @param {Record<string, unknown>} raw - Body with game, settings & games
  * @param {boolean} [isAdmin] - Host holds the system
  * @return {Promise<{ id: string }>} - New game
  */
@@ -167,7 +167,7 @@ const SWEEP_EVERY_MS = 15_000
 const OPEN_TO_ALL = { visibility: PlayVisibilities.Public } as const
 
 /**
- * Lobbies waiting for players, and the reader's own game
+ * Lobbies waiting for players, & the reader's own game
  * @param {string} accountId - Reader
  * @param {string | null} [game] - Game filter
  * @param {boolean} [canManage] - Play management right, private running golf games listed
@@ -490,7 +490,7 @@ export const cancelSession = async (sessionId: string, hostId: string): Promise<
 }
 
 /**
- * Host ends a started game for everyone, no result and no XP
+ * Host ends a started game for everyone, no result & no XP
  * @param {string} sessionId - Game
  * @param {string} hostId - Host
  * @return {Promise<void>} - Ended
@@ -565,7 +565,7 @@ const tournamentLink = async (
  * Host changes the lobby rules
  * @param {string} sessionId - Game
  * @param {string} hostId - Host
- * @param {Record<string, unknown>} raw - Body with settings and games
+ * @param {Record<string, unknown>} raw - Body with settings & games
  * @return {Promise<void>} - Saved
  */
 

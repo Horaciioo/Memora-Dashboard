@@ -68,7 +68,7 @@ interface MenuRowsProps {
 
 /**
  * Rows of one menu panel
- * @param {MenuRowsProps} props - Items, close and flyout handlers
+ * @param {MenuRowsProps} props - Items, close & flyout handlers
  * @return {JSX.Element}
  */
 

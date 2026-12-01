@@ -220,7 +220,7 @@ body {
   }
 }
 
-/* Floating listbox of the select menu and the date picker */
+/* Floating listbox of the select menu & the date picker */
 .popover-enter {
   animation: popover-enter var(--motion-duration-fast) var(--motion-ease-out);
 }
@@ -248,7 +248,7 @@ body {
     opacity var(--motion-duration-panel) var(--motion-ease-out);
 }
 
-/* Drag and drop feedback — set by useDragAndDrop (src/core/hooks/interaction/useDragAndDrop.ts) */
+/* Drag & drop feedback — set by useDragAndDrop (src/core/hooks/interaction/useDragAndDrop.ts) */
 .is-dragging {
   opacity: 0.45;
   cursor: grabbing;
@@ -260,7 +260,7 @@ body {
   background: var(--color-hover);
 }
 
-/* A board column revealed grows in and the others make room, its content shows once there */
+/* A board column revealed grows in & the others make room, its content shows once there */
 .board-column-grow {
   animation: board-column-grow-down 520ms cubic-bezier(0.32, 0.72, 0, 1) both;
 }
@@ -407,7 +407,7 @@ body {
   }
 }
 
-/* Folded lines of a question glide open and shut */
+/* Folded lines of a question glide open & shut */
 .question-fold {
   interpolate-size: allow-keywords;
 }

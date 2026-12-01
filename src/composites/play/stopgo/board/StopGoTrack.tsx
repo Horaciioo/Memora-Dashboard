@@ -44,7 +44,7 @@ const Arrow = ({
 
 /**
  * Line across every road at one distance
- * @param {object} props - Track and distance
+ * @param {object} props - Track & distance
  * @return {JSX.Element}
  */
 
@@ -56,7 +56,7 @@ const Gate = ({ plan, km, fill }: { plan: StopGoTrackPlan; km: number; fill: str
 }
 
 /**
- * Roads of the maps drawn, start line and finish line
+ * Roads of the maps drawn, start line & finish line
  * @param {StopGoTrackProps} props - Track
  * @return {JSX.Element}
  */

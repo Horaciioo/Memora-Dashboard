@@ -69,7 +69,7 @@ export const checkIdentity = async (
 }
 
 /**
- * Keep the check in a cookie and name the welcome
+ * Keep the check in a cookie & name the welcome
  * @param {string} checkId - Check identifier
  * @return {Promise<string>} - Welcome path
  */

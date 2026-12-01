@@ -133,7 +133,7 @@ export interface LiveInput {
 }
 
 /**
- * Read and check what the Live template needs, before anything is written
+ * Read & check what the Live template needs, before anything is written
  * @param {FormValues} values - Parsed body
  * @return {Promise<LiveInput>} - Live fields
  */
@@ -159,9 +159,9 @@ export const readLiveInput = async (values: FormValues): Promise<LiveInput> => {
 }
 
 /**
- * Platforms and creators a live can be planned on
+ * Platforms & creators a live can be planned on
  * @param {AccessScope} scope - Creator perimeter
- * @return {Promise<LivePlanning>} - Models and creators
+ * @return {Promise<LivePlanning>} - Models & creators
  */
 
 export const readLivePlanning = async (scope: AccessScope): Promise<LivePlanning> => {

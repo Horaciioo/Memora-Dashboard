@@ -23,7 +23,7 @@ interface Asked {
  * Run custom actions, asking first when a reason is missing or the action is harsh
  * @param {ActRunner} onAct - Gesture runner
  * @param {boolean} confirmHarsh - Harsh actions ask first
- * @return {Object} - Runner and the dialog to render
+ * @return {Object} - Runner & the dialog to render
  */
 
 export const useActionRunner = (onAct: ActRunner, confirmHarsh: boolean) => {

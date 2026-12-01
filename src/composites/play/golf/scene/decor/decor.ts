@@ -96,7 +96,7 @@ const isUnder = ({ at: [x, , z], width, depth }: GolfBlock, rect: GolfHole['boun
   Math.abs(z - (rect.z0 + rect.z1) / 2) < (depth + rect.z1 - rect.z0) / 2
 
 /**
- * Clouds and plain blocks around a hole, the same on every screen
+ * Clouds & plain blocks around a hole, the same on every screen
  * @param {GolfHole} hole - Hole
  * @param {GolfHole['bounds'][]} taken - Other holes around, kept clear
  * @return {{ center: Spot, clouds: GolfCloud[], blocks: GolfBlock[] }} - Scenery

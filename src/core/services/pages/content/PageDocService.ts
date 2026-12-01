@@ -42,7 +42,7 @@ export const pageSharedState = async (pageId: string): Promise<Uint8Array> => {
 }
 
 /**
- * Write a shared document back, content derived and checked
+ * Write a shared document back, content derived & checked
  * @param {string} pageId - Page id
  * @param {Y.Doc} doc - Document
  * @param {string[]} editorIds - Members who changed it

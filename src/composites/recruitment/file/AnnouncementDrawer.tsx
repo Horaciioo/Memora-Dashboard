@@ -43,8 +43,8 @@ export interface AnnouncementDrawerProps {
 }
 
 /**
- * Announcement to edit, preview and copy
- * @param {AnnouncementDrawerProps} props - Wording and week
+ * Announcement to edit, preview & copy
+ * @param {AnnouncementDrawerProps} props - Wording & week
  * @return {JSX.Element}
  */
 
@@ -72,7 +72,7 @@ export const AnnouncementDrawer = ({
   const raw = toRaw(text, entries)
   const unknown = unknownTokens(text, entries)
 
-  // A clipboard hands one thing to Discord, so the wording goes first and the picture second
+  // A clipboard hands one thing to Discord, so the wording goes first & the picture second
   const copyImage = async () => {
     try {
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': renderPlanningPng(plan) })])

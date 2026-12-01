@@ -92,7 +92,7 @@ const findIssue = (tree: ProseNode, context: DocumentContext): DocumentIssue | n
     if (issue) return false
     count += 1
 
-    // Size and nesting bounds
+    // Size & nesting bounds
     if (count > PAGE_SETTINGS.documentMaxNodes) issue = 'count'
     else if (tree.resolve(pos).depth >= PAGE_SETTINGS.documentMaxDepth) issue = 'depth'
     // Targets a block may point at
@@ -190,7 +190,7 @@ export const documentText = (tree: ProseNode): string =>
     .trim()
 
 /**
- * Check and normalise an untrusted document
+ * Check & normalise an untrusted document
  * @param {unknown} raw - Document sent by a client
  * @param {DocumentContext} context - Allowed targets
  * @return {DocumentCheck} - Normalised document or the broken rule

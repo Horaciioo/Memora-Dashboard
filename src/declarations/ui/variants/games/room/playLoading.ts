@@ -1,5 +1,5 @@
 /**
- * Game loading screen: logo, caption and progress bar centred
+ * Game loading screen: logo, caption & progress bar centred
  * @type {Record<string, string>}
  */
 

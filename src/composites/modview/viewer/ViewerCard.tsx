@@ -61,7 +61,7 @@ export interface ViewerCardProps {
 }
 
 /**
- * One viewer: their Twitch, two figures, where they stand, what they said and the gestures
+ * One viewer: their Twitch, two figures, where they stand, what they said & the gestures
  * @param {ViewerCardProps} props - Card props
  * @return {JSX.Element}
  */

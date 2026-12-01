@@ -27,7 +27,7 @@ export interface AccountSheetProps {
 }
 
 /**
- * Account sheet rising from the bottom: creator on screen, theme, settings and sign out, all centred
+ * Account sheet rising from the bottom: creator on screen, theme, settings & sign out, all centred
  * @param {boolean} open - Sheet is mounted
  * @param {ViewContext} viewContext - View resolved server-side
  * @param {string} displayName - Member name

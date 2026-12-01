@@ -23,9 +23,9 @@ const WITH_PEOPLE = {
 } as const
 
 /**
- * Friends and requests of a player
+ * Friends & requests of a player
  * @param {string} accountId - Player
- * @return {Promise<PlayFriendsState>} - Friends, requests in and out
+ * @return {Promise<PlayFriendsState>} - Friends, requests in & out
  */
 
 export const readPlayFriends = async (accountId: string): Promise<PlayFriendsState> => {

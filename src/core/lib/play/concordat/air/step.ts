@@ -28,14 +28,14 @@ const tileUnder = (state: ConcordatState, x: number, y: number): number => {
   return row * width + column
 }
 
-// Hit one point of life, the shooter and the shot are noted for the screens
+// Hit one point of life, the shooter & the shot are noted for the screens
 const hurt = (state: ConcordatState, target: ConcordatAircraft, from: number): void => {
   target.shotAt = state.tick
   target.shotFrom = from
   target.hp--
 }
 
-// Ground fire of the batteries and the defense posts on hostile aircraft
+// Ground fire of the batteries & the defense posts on hostile aircraft
 const fireFromGround = (state: ConcordatState, flying: Map<number, [number, number]>): void => {
   const guns = state.buildings.filter(
     (building) =>
@@ -118,7 +118,7 @@ const dogfight = (state: ConcordatState, flying: Map<number, [number, number]>):
   }
 }
 
-// An aircraft that fell: a wreck on the ground and a line in the journal
+// An aircraft that fell: a wreck on the ground & a line in the journal
 const wreck = (
   state: ConcordatState,
   aircraft: ConcordatAircraft,
@@ -171,7 +171,7 @@ export const applyAirGuards = (state: ConcordatState): void => {
 }
 
 /**
- * Air phase of a tick: landings, strafing, ground fire and dogfights
+ * Air phase of a tick: landings, strafing, ground fire & dogfights
  * @param {ConcordatState} state - Game
  * @return {void}
  */

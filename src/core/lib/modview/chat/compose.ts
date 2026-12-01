@@ -26,7 +26,7 @@ export const recentChatters = (messages: ChatMessage[]): Chatter[] => {
 /**
  * Word being typed at the end of the line, when it is a name
  * @param {string} draft - Line typed
- * @return {{ start: number, query: string, isMention: boolean } | null} - Word and where it starts
+ * @return {{ start: number, query: string, isMention: boolean } | null} - Word & where it starts
  */
 
 export const nameBeingTyped = (

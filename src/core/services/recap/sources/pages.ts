@@ -12,8 +12,8 @@ const reachedBy = (accountId: string): Prisma.PageWhereInput => ({
 })
 
 /**
- * Remarks on the member's pages and pages handed to them
- * @param {RecapContext} context - Member and window
+ * Remarks on the member's pages & pages handed to them
+ * @param {RecapContext} context - Member & window
  * @return {Promise<RecapDraft[]>} - Beats
  */
 

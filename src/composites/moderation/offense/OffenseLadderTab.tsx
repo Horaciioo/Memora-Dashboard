@@ -33,7 +33,7 @@ export interface OffenseLadderTabProps {
 
 /**
  * Ladder of the level in force
- * @param {OffenseLadderTabProps} props - Offence and handlers
+ * @param {OffenseLadderTabProps} props - Offence & handlers
  * @return {JSX.Element}
  */
 

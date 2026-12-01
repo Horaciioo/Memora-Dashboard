@@ -35,7 +35,7 @@ export interface PlayLauncherHeroProps {
 
 /**
  * Full-frame banner turning through the featured games
- * @param {PlayLauncherHeroProps} props - Games, activity and actions
+ * @param {PlayLauncherHeroProps} props - Games, activity & actions
  * @return {JSX.Element | null}
  */
 

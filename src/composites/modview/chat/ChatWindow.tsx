@@ -102,7 +102,7 @@ export const ChatWindow = ({
   const { preferences, update } = useModPreferences()
   const isMobile = useMobileMod()
   const swipeStart = useRef<number | null>(null)
-  // A pointer elsewhere folds the menu, its drawers and dialogs excepted
+  // A pointer elsewhere folds the menu, its drawers & dialogs excepted
   const menuBounds = useMemo(() => [menusRef, modesRef, optionsRef], [])
   const foldMenu = useCallback(() => setMenu(null), [])
   useOutsideDismiss(menu !== null, menuBounds, foldMenu, '[role="dialog"], [aria-modal="true"]')

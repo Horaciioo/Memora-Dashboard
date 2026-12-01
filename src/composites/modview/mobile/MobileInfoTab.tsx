@@ -16,7 +16,7 @@ export interface MobileInfoTabProps {
 }
 
 /**
- * What the chat carries apart from its lines: pin, polls and predictions, each in its box
+ * What the chat carries apart from its lines: pin, polls & predictions, each in its box
  * @param {MobileInfoTabProps} props - Tab props
  * @return {JSX.Element}
  */

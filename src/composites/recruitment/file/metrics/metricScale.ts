@@ -33,7 +33,7 @@ export const totalsOf = (days: MetricDay[]): number[] =>
 /**
  * Round top of a scale holding a figure
  * @param {number} tallest - Biggest figure to draw
- * @return {{ step: number, top: number }} - Gap between lines and the scale end
+ * @return {{ step: number, top: number }} - Gap between lines & the scale end
  */
 
 export const scaleOf = (tallest: number): { step: number; top: number } => {

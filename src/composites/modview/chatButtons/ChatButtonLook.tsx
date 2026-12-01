@@ -16,7 +16,7 @@ import { cn } from '@/utils/classnames'
 
 /**
  * Text or icon face of a button
- * @param {ChatButtonEditorProps} props - Button and change handler
+ * @param {ChatButtonEditorProps} props - Button & change handler
  * @return {JSX.Element}
  */
 

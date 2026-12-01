@@ -54,7 +54,7 @@ const platformOf = (functionName: string): RecruitmentPlatformName =>
   PLATFORM_OF_TRADE[tradeOfFunction(functionName)] ?? RecruitmentPlatforms.Discord
 
 /**
- * Opening and closing days of a submitted period
+ * Opening & closing days of a submitted period
  * @param {FormValues} values - Parsed body
  * @return {{ opensAt: Date | null, closesAt: Date | null }} - Days
  */
@@ -66,7 +66,7 @@ const readPeriod = (values: FormValues): { opensAt: Date | null; closesAt: Date 
 }
 
 /**
- * Open a session and lay its declared trame on the timeline
+ * Open a session & lay its declared trame on the timeline
  * @param {FormValues} values - Parsed body
  * @param {AccessScope} scope - Perimeter
  * @return {Promise<RecruitmentSummary>} - Session header
@@ -175,7 +175,7 @@ export const createSession = async (
 }
 
 /**
- * Carry a moved period to the steps and the promotion it feeds
+ * Carry a moved period to the steps & the promotion it feeds
  * @param {Object} before - Session anchors before the edit
  * @param {Date | null} opensAt - New opening day
  * @param {Date | null} closesAt - New closing day
@@ -247,7 +247,7 @@ export const updateSession = async (
   const namedIds = new Set(named.map((seat) => seat.accountId))
   const droppedIds = [...namedIds].filter((accountId) => !observerIds.includes(accountId))
 
-  // The responsable and recruiter seats are replaced wholesale
+  // The responsable & recruiter seats are replaced wholesale
   const [, , , , , , , , row] = await prisma
     .$transaction([
       prisma.recruitmentSession.update({

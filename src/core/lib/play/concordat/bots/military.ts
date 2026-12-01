@@ -53,7 +53,7 @@ const pickRival = (context: ConcordatBotContext): { id: number; ratio: number } 
         ? 0.6
         : 1
     const revenge = attackers.has(id) ? 0.7 : 1
-    // Odds matter less and less as the game ages, a weak rival is still a target
+    // Odds matter less & less as the game ages, a weak rival is still a target
     const patience = 1 - 0.95 * context.pressure
     const need = (profile.needRatio / Math.max(0.3, profile.aggression)) * edge * revenge * patience
     if (ratio >= need && (!best || ratio > best.ratio)) best = { id, ratio }

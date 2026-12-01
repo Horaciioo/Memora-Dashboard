@@ -26,7 +26,7 @@ const isWriting = (target: EventTarget | null): boolean =>
 const isKey = (keys: readonly string[], event: KeyboardEvent): boolean => keys.includes(event.code)
 
 /**
- * Free flight keys: move flat, rise and sink
+ * Free flight keys: move flat, rise & sink
  * @param {GolfRig} rig - Camera rig
  * @param {KeyboardEvent} event - Key event
  * @param {number} sign - One held, zero released
@@ -47,7 +47,7 @@ const flyKey = (rig: GolfRig, event: KeyboardEvent, sign: number): boolean => {
 }
 
 /**
- * Keyboard of the course: turn, zoom, tilt, overview and cancel, never while writing
+ * Keyboard of the course: turn, zoom, tilt, overview & cancel, never while writing
  * @param {RefObject<GolfRig>} rigRef - Camera rig
  * @param {Object} handlers - Gestures
  * @param {() => void} handlers.onOverview - Toggle the overview

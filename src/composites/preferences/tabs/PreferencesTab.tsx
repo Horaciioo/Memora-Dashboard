@@ -22,7 +22,7 @@ export interface PreferencesTabProps {
 
 /**
  * Habits: reading, accessibility, this device, explanations
- * @param {Object} dock - Pages offered and picked for the phone dock
+ * @param {Object} dock - Pages offered & picked for the phone dock
  * @return {JSX.Element}
  */
 

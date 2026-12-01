@@ -33,7 +33,7 @@ const hoveredBlock = (target: EventTarget | null, root: HTMLElement): HTMLElemen
 
 /**
  * Hover handle beside a block: drag to move, click for its menu
- * @param {BlockHandleProps} props - Editor, frame and gestures
+ * @param {BlockHandleProps} props - Editor, frame & gestures
  * @return {JSX.Element | null}
  */
 

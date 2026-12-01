@@ -15,8 +15,8 @@ export interface StreamTimersProps {
 }
 
 /**
- * Twitch stream time and how far behind the live the player is
- * @param {StreamTimersProps} props - Stream start and player delay
+ * Twitch stream time & how far behind the live the player is
+ * @param {StreamTimersProps} props - Stream start & player delay
  * @return {JSX.Element | null}
  */
 

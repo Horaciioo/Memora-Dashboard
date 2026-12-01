@@ -3,7 +3,7 @@ import type { NexusGameCapability } from '@/declarations/nexus/inventory/games'
 export type Row = Record<string, unknown>
 
 /**
- * What the console can read and do on one game
+ * What the console can read & do on one game
  * @typedef {Object} GameAdapter
  * @property {NexusGameCapability[]} capabilities - Powers with a handler
  * @property {(sessionId: string, reveal: boolean) => Promise<Row>} state - Server side state

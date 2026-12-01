@@ -57,8 +57,8 @@ const spotOver = (
 }
 
 /**
- * Windows in columns, stretched by handles, moved by drag and drop
- * @param {ReturnType<typeof useModLayout>} model - Layout and its gestures
+ * Windows in columns, stretched by handles, moved by drag & drop
+ * @param {ReturnType<typeof useModLayout>} model - Layout & its gestures
  * @param {(id: ModViewWindow) => ReactNode} render - Window content
  * @return {JSX.Element}
  */

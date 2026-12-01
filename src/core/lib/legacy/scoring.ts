@@ -4,7 +4,7 @@ import { LEGACY_SETTINGS } from '@/declarations/configurations/settings'
 import type { CourseProgress } from '@/types/training/courses'
 
 /**
- * Points of one module and whether it clears
+ * Points of one module & whether it clears
  * @typedef {Object} ModuleScore
  * @property {number} auto - Points earned by the exercises
  * @property {number} total - Points once the evaluator's note is in
@@ -59,7 +59,7 @@ export const moduleTotal = (auto: number, evaluator: number | null): number => {
  * @param {Course} course - Module
  * @param {CourseProgress} progress - Saved exercises
  * @param {number | null} evaluator - Evaluator's note
- * @return {ModuleScore} - Points and verdict
+ * @return {ModuleScore} - Points & verdict
  */
 
 export const scoreModule = (
@@ -94,7 +94,7 @@ export interface LegacyOutcome {
 }
 
 /**
- * Standing of a track: enough modules cleared AND enough points overall
+ * Standing of a track: enough modules cleared & enough points overall
  * @param {{ total: number, passed: boolean }[]} modules - Result of each module
  * @return {LegacyOutcome} - Standing
  */

@@ -11,7 +11,7 @@ export const PLAY_CELEBRATION_COPY = {
 } as const
 
 /**
- * Timing and shape of the celebrations
+ * Timing & shape of the celebrations
  * @type {Record<string, number>}
  */
 

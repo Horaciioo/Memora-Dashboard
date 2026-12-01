@@ -12,7 +12,7 @@ import { BAC_SESSION } from '@/declarations/ui/variants'
 
 /**
  * Exit key opening the exits card: hub, all games, give up or end
- * @param {Omit<PlayGameActionsProps, 'itemClass' | 'iconClass'>} props - Session, seat and state
+ * @param {Omit<PlayGameActionsProps, 'itemClass' | 'iconClass'>} props - Session, seat & state
  * @return {JSX.Element}
  */
 

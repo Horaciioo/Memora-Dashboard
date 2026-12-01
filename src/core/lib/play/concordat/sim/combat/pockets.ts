@@ -9,7 +9,7 @@ const { sim } = CONCORDAT
 const near = new Int32Array(NEIGHBOR_SLOTS)
 
 /**
- * Land cut off from the rest of its nation and touched by a single other nation falls to it, like OpenFront. The sea is no way out, free land or a third power is
+ * Land cut off from the rest of its nation & touched by a single other nation falls to it, like OpenFront. The sea is no way out, free land or a third power is
  * @param {ConcordatState} state - Game
  * @param {number} attacker - Nation around the piece
  * @param {number} defender - Nation holding the piece

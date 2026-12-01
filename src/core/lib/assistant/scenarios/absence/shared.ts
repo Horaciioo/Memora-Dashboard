@@ -93,7 +93,7 @@ export const rangeOfAbsence = (absence: MemberAbsence): string =>
 export const statusOf = (absence: MemberAbsence): string => STATUS_WORDS[absence.status]
 
 /**
- * Oui and non
+ * Oui & non
  * @return {ScenarioChoice[]} - Both answers
  */
 

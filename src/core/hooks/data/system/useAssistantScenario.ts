@@ -113,8 +113,8 @@ const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(
 
 /**
  * Lead a guided talk step by step
- * @param {ScenarioDeps} deps - Chat writer and page refresh
- * @return {ScenarioRunner} - Talk state and gestures
+ * @param {ScenarioDeps} deps - Chat writer & page refresh
+ * @return {ScenarioRunner} - Talk state & gestures
  */
 
 export const useAssistantScenario = ({ say, begin, refresh }: ScenarioDeps): ScenarioRunner => {

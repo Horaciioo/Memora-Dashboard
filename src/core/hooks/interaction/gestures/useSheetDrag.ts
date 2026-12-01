@@ -9,7 +9,7 @@ const DISMISS_DISTANCE = 96
 /**
  * Pull a sheet down by its grip to close it
  * @param {() => void} onDismiss - Called once the pull is far enough
- * @return {{ offset: number, isDragging: boolean, handlers: object }} - Live offset and grip handlers
+ * @return {{ offset: number, isDragging: boolean, handlers: object }} - Live offset & grip handlers
  */
 
 export const useSheetDrag = (onDismiss: () => void) => {

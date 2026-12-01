@@ -31,10 +31,10 @@ const isReadable = (entry: NotificationEntry): boolean =>
   entry.kind !== null && NOTIFICATION_KIND_REGISTRY.has(entry.kind)
 
 /**
- * Notifications landing during the visit: pushed by the stream the moment they are written, and
+ * Notifications landing during the visit: pushed by the stream the moment they are written, &
  * caught by a slow poll when the stream is down
  * @param {boolean} isArmed - Bubbles allowed
- * @return {NotificationNudges} - Queue and consumer
+ * @return {NotificationNudges} - Queue & consumer
  */
 
 export const useNotificationNudges = (isArmed: boolean): NotificationNudges => {

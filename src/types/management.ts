@@ -19,7 +19,7 @@ export interface ManagedMember {
 }
 
 /**
- * Absences of the perimeter and who they belong to
+ * Absences of the perimeter & who they belong to
  * @typedef {Object} ManagedAbsences
  * @property {MemberAbsence[]} absences - Requests, latest first
  * @property {ManagedMember[]} members - Owners of the requests
@@ -67,7 +67,7 @@ export interface ManagedNetwork {
 }
 
 /**
- * Networks of the perimeter and the profiles on them
+ * Networks of the perimeter & the profiles on them
  * @typedef {Object} ManagedSocials
  * @property {ManagedSocial[]} socials - Profiles
  * @property {ManagedNetwork[]} networks - Declared networks, in display order
@@ -79,7 +79,7 @@ export interface ManagedSocials {
 }
 
 /**
- * Private remark and who it concerns
+ * Private remark & who it concerns
  * @typedef {Object} ManagedNote
  * @property {string} id - Note identifier
  * @property {ManagedMember} member - Whom it concerns
@@ -107,7 +107,7 @@ export interface ManagedNote {
  * @typedef {Object} ManagedBirthday
  * @property {string} id - Account identifier
  * @property {ManagedMember} member - Whose birthday
- * @property {string} birthday - ISO date, only month and day matter
+ * @property {string} birthday - ISO date, only month & day matter
  */
 
 export interface ManagedBirthday {
@@ -153,7 +153,7 @@ export interface ManagedFunction {
 /**
  * Functions of the perimeter
  * @typedef {Object} ManagedFunctions
- * @property {ManagedFunction[]} rows - One per member and function
+ * @property {ManagedFunction[]} rows - One per member & function
  * @property {{ id: string, label: string }[]} functions - Active functions in display order
  */
 

@@ -22,7 +22,7 @@ export const orbReach = (gap: number, radius: number): number => {
 /**
  * Ball sphere touched the orb sphere during its last move
  * @param {GolfBody} body - Body
- * @param {number[]} orb - Orb x, z and floor
+ * @param {number[]} orb - Orb x, z & floor
  * @return {boolean} - Touched
  */
 

@@ -16,9 +16,9 @@ export interface UrlParams {
 }
 
 /**
- * Read and write named query parameters, the page stays mounted
+ * Read & write named query parameters, the page stays mounted
  * @param {readonly string[]} names - Parameters owned
- * @return {UrlParams} - Values and setter
+ * @return {UrlParams} - Values & setter
  */
 
 export const useUrlParams = (names: readonly string[]): UrlParams => {

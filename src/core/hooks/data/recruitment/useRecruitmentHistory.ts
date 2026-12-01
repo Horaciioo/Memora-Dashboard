@@ -58,8 +58,8 @@ const NO_OPTIONS: HistoryOptions = { outcomes: [], recruiters: [] }
 
 /**
  * Read the history of the sessions, page after page
- * @param {HistoryFilters} filters - Search and filters
- * @return {RecruitmentHistory} - Pages and loader
+ * @param {HistoryFilters} filters - Search & filters
+ * @return {RecruitmentHistory} - Pages & loader
  */
 
 export const useRecruitmentHistory = (filters: HistoryFilters): RecruitmentHistory => {

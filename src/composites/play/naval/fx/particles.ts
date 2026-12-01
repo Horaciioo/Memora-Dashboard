@@ -54,7 +54,7 @@ export const createParticles = (capacity: number): ParticlePool => ({
  * Launch speed of a kind, squares per second
  * @param {ParticleKind} kind - Kind
  * @param {number} power - Strength
- * @return {number[]} - Ground and lift speed
+ * @return {number[]} - Ground & lift speed
  */
 
 const speedOf = (kind: ParticleKind, power: number): [number, number] => {
@@ -69,7 +69,7 @@ const speedOf = (kind: ParticleKind, power: number): [number, number] => {
  * Throw particles of one kind from a square point
  * @param {ParticlePool} pool - Pool
  * @param {ParticleKind} kind - Kind
- * @param {{ x: number; y: number; count: number; power?: number }} burst - Where and how many
+ * @param {{ x: number; y: number; count: number; power?: number }} burst - Where & how many
  * @return {void}
  */
 
@@ -128,7 +128,7 @@ export const stepParticles = (pool: ParticlePool, ms: number): void => {
     data[at + 6] += seconds * 1000
     data[at] += data[at + 3] * seconds
     data[at + 1] += data[at + 4] * seconds
-    // Smoke and bubbles float, the rest falls back
+    // Smoke & bubbles float, the rest falls back
     const isFloating = data[at + 9] >= ParticleKinds.Smoke
     data[at + 5] -= isFloating ? 0 : GRAVITY * seconds
     data[at + 2] = Math.max(0, data[at + 2] + data[at + 5] * seconds)

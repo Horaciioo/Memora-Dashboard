@@ -84,7 +84,7 @@ const BASE_TINTS = {
     deepTo: '#352c78',
     cut: '#f6f4ff',
   },
-  // Employee, indigo between the red admin and the orange responsable
+  // Employee, indigo between the red admin & the orange responsable
   EMPLOYE: {
     fillFrom: '#a5b4fc',
     fillTo: '#4f46e5',
@@ -224,7 +224,7 @@ export const lighten = (tint: GlyphTint): GlyphTint => shift(tint, 'white', 55)
 export const deepen = (tint: GlyphTint): GlyphTint => shift(tint, 'black', 16)
 
 /**
- * Colours of the role and function glyphs, moderator pass slightly deeper
+ * Colours of the role & function glyphs, moderator pass slightly deeper
  * @type {Record<string, GlyphTint>}
  */
 

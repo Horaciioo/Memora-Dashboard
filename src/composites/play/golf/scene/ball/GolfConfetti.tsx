@@ -19,8 +19,8 @@ const { confetti } = GOLF_SCENE
 const FLAKE_PAINT = ['flag', 'boost', 'bumper', 'aim-low', 'ice', 'pole'] as const
 
 /**
- * Burst of confetti, a light pillar and a ring over the cup when a ball drops
- * @param {Object} props - Hole and motion
+ * Burst of confetti, a light pillar & a ring over the cup when a ball drops
+ * @param {Object} props - Hole & motion
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours
  * @param {RefObject<GolfMotion>} props.motionRef - Motion, the cup pulse
@@ -74,7 +74,7 @@ export const GolfConfetti = ({
     const firedAt = motionRef.current.pulses.get(CUP_PULSE)
     const age = firedAt === undefined ? Infinity : (performance.now() - firedAt) / SECOND_MS
     mesh.visible = age < confetti.seconds
-    // Pillar rises and thins, ring spreads and fades
+    // Pillar rises & thins, ring spreads & fades
     const pillar = Math.max(0, 1 - age / confetti.beam.seconds)
     const wave = Math.max(0, 1 - age / confetti.ring.seconds)
     if (beam.current) {

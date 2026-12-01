@@ -89,7 +89,7 @@ const readSpan = (values: FormValues): { startDate: Date; endDate: Date; dayCoun
 }
 
 /**
- * Type and theme sent, an unsent one stays as it is
+ * Type & theme sent, an unsent one stays as it is
  * @param {FormValues} values - Parsed body
  * @return {{ kind?: AbsenceKindName, theme?: AbsenceThemeName }} - Sent choices
  */
@@ -174,7 +174,7 @@ export const createAbsence = async (
 }
 
 /**
- * Edit the dates and the reason of a current absence, by its owner or a responsable
+ * Edit the dates & the reason of a current absence, by its owner or a responsable
  * @param {string} id - Absence identifier
  * @param {string} reviewerId - Editing member identifier
  * @param {boolean} isAdmin - Editor holds the admin level

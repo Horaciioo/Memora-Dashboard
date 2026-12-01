@@ -11,12 +11,12 @@ import { GLITCH_SETTINGS, GLITCH_SETUP_COPY, fillPlayMessage } from '@/declarati
 import { GLITCH_SETUP } from '@/declarations/ui/variants'
 import { PlayGames } from '@/utils/constants/games/play'
 
-// Rounds and differences are voted at launch
+// Rounds & differences are voted at launch
 const TABS = [{ value: 'speed', label: GLITCH_SETUP_COPY.tabSpeed, icon: 'playClock' as const }]
 
 /**
- * Rules picked before a Glitch game opens, rounds and differences are voted at launch
- * @param {PlaySetupProps} props - Drawer state and handlers
+ * Rules picked before a Glitch game opens, rounds & differences are voted at launch
+ * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */
 

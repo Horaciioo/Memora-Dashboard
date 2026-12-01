@@ -16,7 +16,7 @@ import { cn } from '@/utils/classnames'
 // Portrait pixels by size, the wreath grows around them
 const FACE_PX: Partial<Record<AvatarSize, number>> = { xs: 24, sm: 32, md: 40, lg: 64, xl: 96 }
 
-// Sizes wearing veins, light and level
+// Sizes wearing veins, light & level
 const RICH_SIZES: AvatarSize[] = ['lg', 'xl']
 
 export interface LevelFrameProps {
@@ -25,13 +25,13 @@ export interface LevelFrameProps {
   src: string | null
   size: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
   className?: string
-  // Keeps the height of the plain portrait, the wreath takes its width and spills only above and below
+  // Keeps the height of the plain portrait, the wreath takes its width & spills only above & below
   bleed?: boolean
 }
 
 /**
  * Portrait inside a laurel that grows with the level
- * @param {LevelFrameProps} props - Portrait and level
+ * @param {LevelFrameProps} props - Portrait & level
  * @return {JSX.Element}
  */
 

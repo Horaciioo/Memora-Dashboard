@@ -106,7 +106,7 @@ export const SetupStepper = ({
 }
 
 /**
- * Letter tiles, on or off, with all and none shortcuts
+ * Letter tiles, on or off, with all & none shortcuts
  * @param {Object} props - Letters
  * @param {PlaySetupStyles} props.styles - Game classes
  * @param {string[]} props.alphabet - Every letter

@@ -96,7 +96,7 @@ const actOnAcademy = async (
  * @param {SeatFamily} family - Family of the session
  * @param {string} sessionId - Session identifier
  * @param {SeatAction} action - Gesture
- * @return {Promise<void>} - Seats rewritten, comments and reviews untouched
+ * @return {Promise<void>} - Seats rewritten, comments & reviews untouched
  */
 
 export const applySeatAction = async (

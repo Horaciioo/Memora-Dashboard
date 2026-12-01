@@ -13,7 +13,7 @@ export interface IntakeIntroProps {
 }
 
 /**
- * First step, the words of the team and the account the request is filed with
+ * First step, the words of the team & the account the request is filed with
  * @param {string} [intro] - Text of the form
  * @param {UnbanIdentityView | null} identity - Account proven by Discord
  * @return {JSX.Element}

@@ -7,7 +7,7 @@ import { FloatingLayer } from '@/components/structures/overlays/FloatingLayer'
 import { TIP } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Space between anchor and bubble
+// Space between anchor & bubble
 const TIP_GAP = 8
 
 export interface TipProps {

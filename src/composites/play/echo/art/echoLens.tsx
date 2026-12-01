@@ -7,8 +7,8 @@ interface Lens {
 }
 
 /**
- * Night ground and glow defs of the Écho art
- * @param {object} props - Id prefix, width and height
+ * Night ground & glow defs of the Écho art
+ * @param {object} props - Id prefix, width & height
  * @return {JSX.Element}
  */
 
@@ -45,7 +45,7 @@ export const EchoGround = ({
 
 /**
  * One frosted lens, its symbols etched, the shared one lit gold
- * @param {object} props - Lens place, index and id prefix
+ * @param {object} props - Lens place, index & id prefix
  * @return {JSX.Element}
  */
 

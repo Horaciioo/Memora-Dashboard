@@ -9,10 +9,10 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import type { PlayMessageView } from '@/types/games/play/chat'
 
 /**
- * Message being typed and its sending
+ * Message being typed & its sending
  * @param {string} sessionId - Game
  * @param {(line: PlayMessageView) => void} add - Local add of the sent line
- * @return {Object} - Draft, setter and Enter handler
+ * @return {Object} - Draft, setter & Enter handler
  */
 
 export const usePlayChatDraft = (sessionId: string, add: (line: PlayMessageView) => void) => {

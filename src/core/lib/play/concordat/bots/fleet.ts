@@ -11,7 +11,7 @@ const { bots, navy } = CONCORDAT
 // Reach of a patrol around a nation's start
 const PATROL_RANGE = 30
 
-// One leg of a patrol: reach and tries
+// One leg of a patrol: reach & tries
 const LEG_RANGE = 14
 const LEG_SAMPLES = 4
 const LEG_SEARCH = 600
@@ -64,7 +64,7 @@ const huntStart = (context: ConcordatBotContext): number => {
 
 export const fleetMoves = (context: ConcordatBotContext): ConcordatIntent[] => {
   const { state, profile, view, isCaretaker, roll } = context
-  // Sea searches are dear, a bot only thinks of its fleet now and then
+  // Sea searches are dear, a bot only thinks of its fleet now & then
   if (isCaretaker || !profile.warships || !CONCORDAT.features.navy) return []
   if (roll(61) > FLEET_CHANCE) return []
 

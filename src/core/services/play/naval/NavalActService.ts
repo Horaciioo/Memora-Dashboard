@@ -42,7 +42,7 @@ export const openBattle = async (session: EngineSession): Promise<EngineStep> =>
 }
 
 /**
- * Validate and lock a fleet
+ * Validate & lock a fleet
  * @param {EngineSession} session - Game
  * @param {string} accountId - Captain
  * @param {Record<string, unknown>} raw - Body with the ships
@@ -90,7 +90,7 @@ export const retractFleet = (session: EngineSession, accountId: string): Promise
  * Fire one shell
  * @param {EngineSession} session - Game
  * @param {string} accountId - Shooter
- * @param {Record<string, unknown>} raw - Body with square and target
+ * @param {Record<string, unknown>} raw - Body with square & target
  * @return {Promise<EngineStep>} - Step
  */
 
@@ -107,7 +107,7 @@ export const fire = (
     )
     if (!match || !captainOf(table, accountId)) throw conflict(PLAY_ERRORS.notYourTurn)
 
-    // Square and target checked
+    // Square & target checked
     const cell = { x: readBodyInteger(raw, 'x') ?? -1, y: readBodyInteger(raw, 'y') ?? -1 }
     const ask = {
       shooterId: accountId,

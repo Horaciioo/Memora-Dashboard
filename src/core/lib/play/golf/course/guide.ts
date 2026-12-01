@@ -57,7 +57,7 @@ const groundProfile = (
  * @param {GolfPoint} from - Start
  * @param {GolfPoint} direction - Unit direction
  * @param {(t: number) => number} groundAt - Ground at a distance
- * @return {{ t: number, wall: GolfWall } | null} - Distance and wall
+ * @return {{ t: number, wall: GolfWall } | null} - Distance & wall
  */
 
 const firstWall = (

@@ -11,7 +11,7 @@ export interface AttendanceHoursFieldsProps {
 }
 
 /**
- * From and to a Modo expects to be available
+ * From & to a Modo expects to be available
  * @param {HoursInput} value - Hours typed
  * @param {(value: HoursInput) => void} onChange - Hours edited
  * @return {JSX.Element}

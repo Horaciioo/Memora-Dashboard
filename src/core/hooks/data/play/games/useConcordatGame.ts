@@ -66,7 +66,7 @@ const offerBoard = (slot: ConcordatSlot, board: ConcordatBoard | null | undefine
  * Live Concordat state: a board first, then every diff of the socket
  * @param {string} sessionId - Game
  * @param {ConcordatBoard | null} initial - Board of the page render
- * @return {{ client: ConcordatClientState | null, version: number, act: (body: Record<string, unknown>) => Promise<boolean> }} - State and commands
+ * @return {{ client: ConcordatClientState | null, version: number, act: (body: Record<string, unknown>) => Promise<boolean> }} - State & commands
  */
 
 export const useConcordatGame = (sessionId: string, initial: ConcordatBoard | null) => {

@@ -22,8 +22,8 @@ export interface AbsenceTimelineProps {
 }
 
 /**
- * Chips and dashed runs of a declaration
- * @param {AbsenceTimelineProps} props - Steps and the current one
+ * Chips & dashed runs of a declaration
+ * @param {AbsenceTimelineProps} props - Steps & the current one
  * @return {JSX.Element}
  */
 

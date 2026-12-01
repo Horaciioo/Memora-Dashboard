@@ -59,7 +59,7 @@ export const StopGoBoard = ({
   const { players, target } = board
   const lanes = players.length
   const plan = useMemo(() => trackOf(target, lanes), [target, lanes])
-  // Same arrays between two boards so the road and the signs are not drawn again
+  // Same arrays between two boards so the road & the signs are not drawn again
   const slotKey = players.map(({ slot }) => slot).join()
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const colors = useMemo(
@@ -74,7 +74,7 @@ export const StopGoBoard = ({
   const holder = players.find(({ accountId }) => accountId === board.turnId) ?? mine
   const focusKm = holder?.km ?? Math.max(...players.map(({ km }) => km))
   const focusMap = Math.min(plan.maps.length - 1, Math.floor(focusKm / STOPGO_SETTINGS.mapKm))
-  // Road and signs are cheap, scenery only near the car
+  // Road & signs are cheap, scenery only near the car
   const allMaps = useMemo(() => plan.maps.map((_, index) => index), [plan])
   const maps = allMaps.filter((index) => Math.abs(index - focusMap) <= NEIGHBOURS)
   const scroller = useRef<HTMLDivElement>(null)

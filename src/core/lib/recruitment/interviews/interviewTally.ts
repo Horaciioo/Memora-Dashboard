@@ -5,7 +5,7 @@ import { AnswerAppreciations } from '@/utils/constants/organisation/recruitment'
 import type { AnswerAppreciationName } from '@/utils/constants/organisation/recruitment'
 
 /**
- * Appreciated questions and sub-questions of an interview, grouped by reaction
+ * Appreciated questions & sub-questions of an interview, grouped by reaction
  * @param {ResolvedQuestion[]} questions - Questions played
  * @param {Record<string, AnswerState>} answers - What was written, by key
  * @return {Record<AnswerAppreciationName, AskEntry[]>} - Questions per reaction

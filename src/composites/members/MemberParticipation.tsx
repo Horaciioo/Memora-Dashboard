@@ -39,7 +39,7 @@ export interface MemberParticipationProps {
   participations: Participation[]
   // Names of the functions the member holds, they decide the tabs
   functions: string[]
-  // Responsable and above take access back or delete archives
+  // Responsable & above take access back or delete archives
   canManageSeats: boolean
   onNavigate: (tab: string) => void
 }
@@ -47,7 +47,7 @@ export interface MemberParticipationProps {
 /**
  * Facts under the title of one line
  * @param {Participation} entry - Session line
- * @return {[string, string][]} - Label and value of each fact
+ * @return {[string, string][]} - Label & value of each fact
  */
 
 const factsOf = (entry: Participation): [string, string][] => {

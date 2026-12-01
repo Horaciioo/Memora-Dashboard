@@ -18,7 +18,7 @@ export const COURSE_TOUR = {
   stopDot: 'h-2 w-2 shrink-0 rounded-full bg-[var(--color-border-strong)] transition-colors',
   stopDotActive: 'bg-[var(--color-brand-600)]',
   stage: `relative min-w-0 lg:self-center ${COURSE_FLOAT}`,
-  // List of parts and the words of the lit one, beside the view
+  // List of parts & the words of the lit one, beside the view
   side: 'flex flex-col gap-4 lg:justify-center',
   // Keeps the room of the note so the list never moves when it shows
   noteSpace: 'hidden min-h-32 lg:block',

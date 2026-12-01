@@ -22,7 +22,7 @@ export const CALENDAR_AGENDA = {
 } as const
 
 /**
- * Mobile calendar header and month styles
+ * Mobile calendar header & month styles
  * @type {Record<string, string>}
  */
 

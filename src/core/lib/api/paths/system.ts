@@ -101,9 +101,9 @@ export const SYSTEM_ROUTES = {
    */
 
   mailSample: (kind: string) => `/api/system/mail/${kind}`,
-  // Access and features
+  // Access & features
   features: '/api/features',
-  // Dashboard and search
+  // Dashboard & search
   board: '/api/dashboard',
   search: '/api/search',
 } as const

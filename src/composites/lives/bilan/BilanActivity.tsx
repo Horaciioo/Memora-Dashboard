@@ -17,7 +17,7 @@ export interface BilanActivityProps {
 }
 
 /**
- * Timeline, running total and audience of the live
+ * Timeline, running total & audience of the live
  * @param {LiveInsights} insights - Insights
  * @param {LiveReport['levels']} levels - Levels in force
  * @param {string} start - Live start

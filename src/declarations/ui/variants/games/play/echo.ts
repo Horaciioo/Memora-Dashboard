@@ -14,7 +14,7 @@ export const ECHO_BOARD = {
   clockTrack: 'h-3 w-full overflow-hidden rounded-full bg-[var(--play-chip)]',
   clock: 'play-echo-clock h-full w-full rounded-full',
   lead: 'text-center text-sm font-bold text-[var(--play-echo-glow)] sm:text-lg',
-  // Center card and own card
+  // Center card & own card
   table:
     'play-echo-stage relative flex w-full flex-col items-center justify-center gap-3 sm:flex-row sm:items-start sm:gap-14',
   slot: 'flex flex-col items-center gap-3',
@@ -24,7 +24,7 @@ export const ECHO_BOARD = {
   caption: 'text-sm font-black tracking-[0.18em] whitespace-nowrap uppercase',
   captionCenter: 'text-[var(--echo-rim-center)]',
   captionMine: 'text-[var(--echo-rim-mine)]',
-  // Playing card and its symbols
+  // Playing card & its symbols
   card: 'play-echo-card relative w-full rounded-[8%/5.7%]',
   cardSmall: 'play-echo-card-small',
   cardCenter: 'play-echo-card-center',

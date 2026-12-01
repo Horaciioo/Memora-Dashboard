@@ -85,7 +85,7 @@ export interface LudoDuelWait {
   // Bonus throw kept for the move
   isBonus: boolean
   steps: number
-  // Players who still have to throw, and the faces thrown
+  // Players who still have to throw, & the faces thrown
   waiting: string[]
   rolls: Record<string, number>
 }

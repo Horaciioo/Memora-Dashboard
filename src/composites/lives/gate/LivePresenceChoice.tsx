@@ -49,7 +49,7 @@ const PASSING: PresenceDecision = {
 
 /**
  * Sentence with its two hours in bold
- * @param {string} template - Wording with {from} and {to}
+ * @param {string} template - Wording with {from} & {to}
  * @param {{ from: string, to: string }} hours - ISO hours
  * @return {JSX.Element}
  */

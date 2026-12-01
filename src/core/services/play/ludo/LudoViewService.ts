@@ -127,7 +127,7 @@ const lineView = <
   const label = labelOf(isJumperReal)
   if (line.kind !== 'SPLIT') return { ...line, pawn: label }
 
-  // A split names the jumper and the pawn left behind
+  // A split names the jumper & the pawn left behind
   return { ...line, pawn: label, value: labelOf(!isJumperReal), dice: tag.pawn }
 }
 

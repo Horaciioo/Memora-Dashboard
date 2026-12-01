@@ -8,7 +8,7 @@ import { cn } from '@/utils/classnames'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Bar and seconds of a clock running down to a deadline
+ * Bar & seconds of a clock running down to a deadline
  * @param {Object} props - Clock
  * @param {number} props.serverTime - Server time of the board
  * @param {number} props.endsAt - Deadline, server milliseconds

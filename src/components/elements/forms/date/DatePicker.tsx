@@ -33,7 +33,7 @@ export interface DatePickerProps {
   dayOnly?: boolean
   // Picks two ordered days
   range?: boolean
-  // Hours a timed range starts and ends on while none is chosen
+  // Hours a timed range starts & ends on while none is chosen
   defaultTimes?: [string, string]
   disabled?: boolean
   invalid?: boolean
@@ -51,7 +51,7 @@ const DEFAULT_TIME = '09:00'
 
 /**
  * Drawn calendar
- * @param {DatePickerProps} props - Value, handler and flags
+ * @param {DatePickerProps} props - Value, handler & flags
  * @return {JSX.Element}
  */
 

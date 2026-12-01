@@ -2,8 +2,8 @@ import { OFFLINE_GEARS } from '@/declarations/pwa/gears'
 import { gearPath, type GearSpec } from '@/utils/pwa/gearPath'
 
 /**
- * One broken gear, missing tooth and crack
- * @param {GearSpec} gear - Shape and place
+ * One broken gear, missing tooth & crack
+ * @param {GearSpec} gear - Shape & place
  * @return {JSX.Element}
  */
 

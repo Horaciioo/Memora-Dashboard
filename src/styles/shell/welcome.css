@@ -1,6 +1,6 @@
-/* Tab of the welcome window: it leaves the window on its left edge and lies over the portrait,
+/* Tab of the welcome window: it leaves the window on its left edge & lies over the portrait,
    carrying the title. The rail spans the window height so the tab sits on its middle, a soft
-   shadow follows the whole shape and is cut at the window edge so it never falls on the page */
+   shadow follows the whole shape & is cut at the window edge so it never falls on the page */
 .welcome-tab-rail {
   --welcome-tab: 3.75rem;
   --welcome-tab-round: 1.25rem;
@@ -64,7 +64,7 @@
   );
 }
 
-/* Mini windows of the theme picker, painted with the page, card and ink of each theme */
+/* Mini windows of the theme picker, painted with the page, card & ink of each theme */
 .tour-theme {
   --pv-page: #f7f7f9;
   --pv-card: #fdfdfe;
@@ -104,7 +104,7 @@
   --pv-line: #3c3c43;
 }
 
-/* Half and half: the device decides */
+/* Half & half: the device decides */
 .tour-theme-system {
   background: linear-gradient(115deg, #f7f7f9 50%, #131315 50%);
 }

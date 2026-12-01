@@ -1,7 +1,7 @@
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 
 /**
- * Opening and closing pages of a course
+ * Opening & closing pages of a course
  * @type {Record<string, string>}
  */
 

@@ -2,7 +2,7 @@ import { GolfPowers } from '@/utils/constants/games/golf'
 import type { GolfPowerName } from '@/utils/constants/games/play'
 
 /**
- * Animation of one power: its three moves, their length, and the pieces drawing them
+ * Animation of one power: its three moves, their length, & the pieces drawing them
  * @typedef {Object} GolfPowerFx
  * @property {string} cast - Coming on
  * @property {string} aura - While it acts

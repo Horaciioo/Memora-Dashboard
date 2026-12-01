@@ -38,7 +38,7 @@ interface PromotionMoment {
 
 /**
  * Journey of the whole promotion cut into periods: the campaign, then each moment of the PIM
- * with the juniors standing on it and the gestures waiting there
+ * with the juniors standing on it & the gestures waiting there
  * @return {JSX.Element}
  */
 

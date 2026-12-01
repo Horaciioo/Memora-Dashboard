@@ -28,8 +28,8 @@ import { findDetectedLive, mergeEntries } from '@/core/services/lives/LiveServic
 import { readLive } from '@/core/services/lives/LiveService/reads'
 
 /**
- * Open the live behind a calendar entry: convene the team and ask the Coordinators
- * @param {Object} input - Entry and live fields
+ * Open the live behind a calendar entry: convene the team & ask the Coordinators
+ * @param {Object} input - Entry & live fields
  * @param {{ id: string, title: string, startsAt: Date, endsAt: Date | null }} input.entry - Calendar entry
  * @param {LiveInput} input.live - Live fields
  * @param {string | null} input.actorId - Who posts it, none when Memora repairs it
@@ -368,7 +368,7 @@ const applyLiveStatus = async (
   if (next === LiveStatuses.Ended) {
     await closeLivePresences(live.id).catch(() => null)
 
-    // The creator's responsables and the coordinator get the report
+    // The creator's responsables & the coordinator get the report
     const anchors = await readAnchors(live.youtuberId)
     await notify({
       kind: 'LiveReportReady',
@@ -505,7 +505,7 @@ export const saveInstructions = async ({
 }
 
 /**
- * Erase a finished live with everything tied to it: gestures, presences, samples, level changes and its calendar entry
+ * Erase a finished live with everything tied to it: gestures, presences, samples, level changes & its calendar entry
  * @param {string} id - Live
  * @return {Promise<void>}
  */

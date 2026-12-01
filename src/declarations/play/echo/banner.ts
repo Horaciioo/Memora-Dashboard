@@ -1,5 +1,5 @@
 /**
- * Glass lenses of the Écho hub, card and tile
+ * Glass lenses of the Écho hub, card & tile
  * Symbols sit in lens units, -1 to 1 from the centre
  * @type {object}
  */
@@ -51,7 +51,7 @@ export const ECHO_BANNER = {
   ripple: {
     // Pixels walked before a new ring
     step: 70,
-    // Ring life, in ms, and rings alive at once
+    // Ring life, in ms, & rings alive at once
     life: 1800,
     max: 14,
   },

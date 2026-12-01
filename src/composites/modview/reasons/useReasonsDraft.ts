@@ -17,7 +17,7 @@ const newReason = (kind: ModReasonKind): ModSavedReason => ({
 
 /**
  * Draft of the saved reasons, kept on save
- * @return {Object} - Draft and gestures
+ * @return {Object} - Draft & gestures
  */
 
 export const useReasonsDraft = () => {

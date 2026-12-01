@@ -84,7 +84,7 @@ export async function login(_previousState: LoginState, formData: FormData): Pro
 }
 
 /**
- * Clear the session and return to the sign-in screen
+ * Clear the session & return to the sign-in screen
  * @return {Promise<never>} - Redirect
  */
 

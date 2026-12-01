@@ -24,7 +24,7 @@ export interface ProfileTabProps {
 
 /**
  * Own file: the sealed details, then the editable fields by category
- * @param {ProfileState} state - File and its mutation
+ * @param {ProfileState} state - File & its mutation
  * @param {FieldDefinition[]} fields - Declarations of the editable fields
  * @param {FormValues} initialValues - Values feeding the form
  * @return {JSX.Element}

@@ -22,7 +22,7 @@ const screenOf = (scene: ConcordatScene, tile: number): [number, number] => {
 }
 
 /**
- * Marked ground: fallout and disasters as dashed tinted discs
+ * Marked ground: fallout & disasters as dashed tinted discs
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}
@@ -49,7 +49,7 @@ export const drawZones = (context: CanvasRenderingContext2D, scene: ConcordatSce
 }
 
 /**
- * Missiles in flight: the arc ahead, a smoke trail, the body with its flame, target ring and countdown
+ * Missiles in flight: the arc ahead, a smoke trail, the body with its flame, target ring & countdown
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}
@@ -112,7 +112,7 @@ export const drawStrikes = (context: CanvasRenderingContext2D, scene: ConcordatS
       context.stroke()
       context.setLineDash([])
 
-      // Smoke trail left behind, hard square puffs that widen and grey with age
+      // Smoke trail left behind, hard square puffs that widen & grey with age
       for (let step = missile.puffs; step >= 1; step--) {
         const back = Math.max(0, progress - step * missile.puffStep * (isGun ? 2 : 1))
         const [x, y] = pointOf(scene, ...strikePoint(row, back, width))

@@ -21,13 +21,13 @@ export interface StopGoCarProps {
   mark?: StopGoMark
 }
 
-// Car and portrait scale
+// Car & portrait scale
 const SCALE = 1.15
 const PORTRAIT = 10
 const RING = 26
 
 /**
- * Car on its road, glides along the track and wears the portrait of its driver
+ * Car on its road, glides along the track & wears the portrait of its driver
  * @param {StopGoCarProps} props - Car
  * @return {JSX.Element}
  */

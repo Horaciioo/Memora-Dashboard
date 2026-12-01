@@ -44,7 +44,7 @@ export interface GlitchMark {
 }
 
 /**
- * Both pictures of a round and where they differ
+ * Both pictures of a round & where they differ
  * @typedef {Object} GlitchScene
  */
 
@@ -57,7 +57,7 @@ export interface GlitchScene {
 
 // Turn added by an angle difference, in degrees
 const TURN = 35
-// Growth and shrink of a size difference
+// Growth & shrink of a size difference
 const GROW = 1.3
 const SHRINK = 0.68
 // Distance an item slides in a shift difference
@@ -266,7 +266,7 @@ const fits = (item: GlitchItem, kind: GlitchKindName, theme: GlitchTheme) => {
  * @param {number} differences - Differences wanted
  * @param {number} round - Round, from one
  * @param {number} rounds - Rounds in the game
- * @return {GlitchScene} - Pictures and differences
+ * @return {GlitchScene} - Pictures & differences
  */
 
 export const buildScene = (
@@ -372,7 +372,7 @@ export const markAt = (marks: GlitchMark[], x: number, y: number): number => {
  * @param {number} seed - Seed of the round
  * @param {number} round - Round, from one
  * @param {{ differences: number; rounds: number }} settings - Game settings
- * @return {GlitchScene} - Pictures and differences
+ * @return {GlitchScene} - Pictures & differences
  */
 
 export const roundScene = (

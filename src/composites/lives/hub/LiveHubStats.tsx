@@ -16,7 +16,7 @@ const say = (figure: LiveHubFigure): string =>
 
 /**
  * Member's figures, then the team's own
- * @param {{ figures: LiveHubFigure[], team: LiveHubFigure[] }} props - Figures of the member and of the team
+ * @param {{ figures: LiveHubFigure[], team: LiveHubFigure[] }} props - Figures of the member & of the team
  * @return {JSX.Element}
  */
 

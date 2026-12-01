@@ -140,7 +140,7 @@ export interface SessionFileProviderProps {
  * @param {PresenceTally[]} presences - Answers of each junior on the lives
  * @param {CommentView[]} comments - Remarks left on the promotion
  * @param {boolean} hasCandidates - A moderator may still be taken in
- * @param {ReactNode} children - Tabs and drawers
+ * @param {ReactNode} children - Tabs & drawers
  * @return {JSX.Element}
  */
 

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 /**
  * Horizontal pages that snap, the open one followed from the scroll
  * @param {number} initial - Page shown first
- * @return {Object} - Scroller ref, open page and a way to reach another
+ * @return {Object} - Scroller ref, open page & a way to reach another
  */
 
 export const useSnapPager = (initial: number) => {

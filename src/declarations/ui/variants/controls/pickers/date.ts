@@ -51,7 +51,7 @@ export const DATE_WHEEL = {
   band: 'pointer-events-none absolute inset-x-3 top-1/2 h-10 -translate-y-1/2 rounded-[var(--radius-md)] bg-[var(--color-picker-wash-strong)]',
   column:
     'h-50 snap-y snap-mandatory overflow-y-scroll [scrollbar-width:none] [mask-image:linear-gradient(transparent,black_30%,black_70%,transparent)]',
-  // Two empty rows centre the first and last entries
+  // Two empty rows centre the first & last entries
   spacer: 'block h-20',
   item: 'flex h-10 snap-center items-center justify-center text-body tabular-nums',
   itemOn: 'font-semibold text-[var(--color-ink)]',

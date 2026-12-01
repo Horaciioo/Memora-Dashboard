@@ -105,7 +105,7 @@ const landing = ({
     !isHomeStep(map, to) && mover.pawns.some((step, index) => index !== pawn && step === to)
   if (isOwnSquare) return null
 
-  // Safe squares protect: a rival sitting there stays and blocks. A pawn leaving the yard eats whoever sits on its start
+  // Safe squares protect: a rival sitting there stays & blocks. A pawn leaving the yard eats whoever sits on its start
   const isShielded = safeSquares && isSafe && !isExit
   if (isShielded && rivals.length) return null
 

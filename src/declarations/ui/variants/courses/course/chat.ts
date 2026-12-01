@@ -1,5 +1,5 @@
 /**
- * Twitch and YouTube chat mocks
+ * Twitch & YouTube chat mocks
  * @type {Record<string, string>}
  */
 

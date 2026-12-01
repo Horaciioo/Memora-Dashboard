@@ -191,7 +191,7 @@ export const seedLivecon = async (reference: Reference, cast: Cast) => {
  * Write the shared calendar: lives, events, recruitment windows, roll calls
  * @param {Reference} reference - Reference rows
  * @param {Cast} cast - People
- * @param {Work} work - Projects and meetings
+ * @param {Work} work - Projects & meetings
  * @return {Promise<{ id: string, attendeeIds: string[] }[]>} - Roll-call events
  */
 
@@ -278,7 +278,7 @@ export const seedCalendar = async (reference: Reference, cast: Cast, work: Work)
     })
   }
 
-  // Responsable check-ins and admin maintenance windows
+  // Responsable check-ins & admin maintenance windows
   const leads = template('Point responsables')
   const maintenance = template('Maintenance Discord')
   for (let offset = -120; offset <= 30; offset += 14) {

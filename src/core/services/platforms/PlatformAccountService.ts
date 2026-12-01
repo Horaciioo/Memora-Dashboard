@@ -237,7 +237,7 @@ export const readTwitchRoster = async (): Promise<Record<string, MemoraRank>> =>
 }
 
 /**
- * Role and functions of the linked Twitch accounts, for the glyphs of the chat
+ * Role & functions of the linked Twitch accounts, for the glyphs of the chat
  * @return {Promise<Record<string, SeatEmblem>>} - Emblem by Twitch user
  */
 

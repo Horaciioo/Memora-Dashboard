@@ -107,7 +107,7 @@ const rearm = (remindAt: Date | null, current: { remindAt: Date | null } | null)
     : { remindAt, remindedAt: null }
 
 /**
- * Apply new days and hours to a series of slots
+ * Apply new days & hours to a series of slots
  * @param {string} periodId - Period of the series
  * @param {FormValues} values - Parsed body
  * @return {Promise<CalendarEntry>} - The period, new slots in `siblings`, dropped ones in `dropped`
@@ -181,7 +181,7 @@ export const createEntry = async (
   // Nobody picked a glyph, one is drawn at random
   applied.emoji = emojiOrRandom(applied.emoji)
 
-  // A live is checked before anything is written, and always calls the roll
+  // A live is checked before anything is written, & always calls the roll
   const liveTemplates = await readLiveTemplates()
   const isLive = applied.templateId !== null && liveTemplates.has(applied.templateId)
   const live = isLive ? await readLiveInput(withTemplatePlatform(values, liveTemplates)) : null
@@ -198,7 +198,7 @@ export const createEntry = async (
   })
 
   if (live) {
-    // The live convenes its team and asks its Coordinators itself, its entry goes with it
+    // The live convenes its team & asks its Coordinators itself, its entry goes with it
     await openLive({
       entry: row,
       live: {
@@ -265,7 +265,7 @@ export const updateEntry = async (
   canManage: boolean,
   academy: AcademyScope
 ): Promise<CalendarEntry> => {
-  // A series of slots is reshaped through its days and hours, the entry itself holds none of the usual fields
+  // A series of slots is reshaped through its days & hours, the entry itself holds none of the usual fields
   const stored = await prisma.calendarEvent.findUnique({ where: { id }, include: ENTRY_SHAPE })
   if (!stored) throw notFound()
   if (stored.template?.slotMinutes && stored.kind === CalendarKinds.Period) {
@@ -420,7 +420,7 @@ export const updateEntries = async (
   values: FormValues,
   { scope, viewerId, canManage, academy }: EntryWriter
 ): Promise<CalendarEntry[]> => {
-  // A live is posted one at a time, it needs its platform and its Coordinators
+  // A live is posted one at a time, it needs its platform & its Coordinators
   if ((await readLiveTemplates()).has(readText(values, 'templateId') ?? '')) {
     throw invalidInput([{ field: 'templateId', message: CALENDAR_FIELD_INFO.liveAlone }])
   }

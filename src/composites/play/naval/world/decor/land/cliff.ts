@@ -42,7 +42,7 @@ const massifOf = ({ board, place }: DecorScene, foot: Outline): Outline => {
 }
 
 /**
- * Wall details between the foot and the lifted rim: strata, then caves at the waterline
+ * Wall details between the foot & the lifted rim: strata, then caves at the waterline
  * @param {DecorScene} scene - Scene
  * @param {Outline} foot - Foot line
  * @param {Lift} lift - Rim shift

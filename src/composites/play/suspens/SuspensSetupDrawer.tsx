@@ -11,12 +11,12 @@ import { fillPlayMessage, SUSPENS_SETTINGS, SUSPENS_SETUP_COPY } from '@/declara
 import { SUSPENS_SETUP } from '@/declarations/ui/variants'
 import { PlayGames } from '@/utils/constants/games/play'
 
-// Laps and errors are voted at launch
+// Laps & errors are voted at launch
 const TABS = [{ value: 'rules', label: SUSPENS_SETUP_COPY.tabRules, icon: 'playRules' as const }]
 
 /**
- * Time of a turn and of the word choice, picked before a Suspens game opens
- * @param {PlaySetupProps} props - Drawer state and handlers
+ * Time of a turn & of the word choice, picked before a Suspens game opens
+ * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */
 

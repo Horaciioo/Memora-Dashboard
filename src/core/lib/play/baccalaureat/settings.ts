@@ -192,7 +192,7 @@ export const readBaccalaureatSettings = (
     : current.letters
   if (letters.length < rounds) refuse('letters', PLAY_ERRORS.letterCount)
 
-  // Flash mode, short and light
+  // Flash mode, short & light
   // Categories picked by the host end flash mode unless it is asked again
   const isPicked = raw.categories !== undefined || raw.customCategories !== undefined
   const flash = typeof raw.flash === 'boolean' ? raw.flash : isPicked ? false : current.flash

@@ -76,7 +76,7 @@ export const isDockPath = (path: string, navigation: NavigationGroup[]): boolean
 /**
  * Dock pages split around Home, the menu closing the right side
  * @param {NavigationItem[]} slots - Pages in slot order
- * @return {{ left: NavigationItem[], right: NavigationItem[] }} - Pages left and right of Home
+ * @return {{ left: NavigationItem[], right: NavigationItem[] }} - Pages left & right of Home
  */
 
 export const splitDock = (

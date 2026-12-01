@@ -34,7 +34,7 @@ export interface GolfPadLayout {
   glass?: string
   // Edges walled with a cushion that kicks the ball back, letters of nesw
   bouncy?: string
-  // Floor and walls unseen
+  // Floor & walls unseen
   hidden?: boolean
 }
 
@@ -241,7 +241,7 @@ export interface GolfBlock {
 }
 
 /**
- * Hole ready for physics and drawing
+ * Hole ready for physics & drawing
  * @typedef {Object} GolfHole
  */
 

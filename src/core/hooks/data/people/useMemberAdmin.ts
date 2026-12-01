@@ -38,7 +38,7 @@ export interface MemberAdmin {
  * Drive the Admin tab of a moderator file
  * @param {string} memberId - Account identifier
  * @param {MemberAdminState} initial - State resolved server-side
- * @return {MemberAdmin} - State and gestures
+ * @return {MemberAdmin} - State & gestures
  */
 
 export const useMemberAdmin = (memberId: string, initial: MemberAdminState): MemberAdmin => {

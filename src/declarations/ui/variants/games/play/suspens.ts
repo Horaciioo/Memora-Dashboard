@@ -44,7 +44,7 @@ export const SUSPENS_BOARD = {
   keyIdle: 'play-suspens-key-idle',
   keyHit: 'play-suspens-key-hit',
   keyMiss: 'play-suspens-key-miss',
-  // Fields: secret word and whole-word guess
+  // Fields: secret word & whole-word guess
   // Phone: the key under the field, full width
   form: 'flex w-full max-w-md flex-col items-stretch gap-2 sm:flex-row sm:items-center',
   input:

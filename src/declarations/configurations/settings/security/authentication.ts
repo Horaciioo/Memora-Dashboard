@@ -2,7 +2,7 @@ import authentication from '@/configurations/system/authentication.json'
 import { readInteger } from '@/declarations/configurations/readers'
 
 /**
- * Sign-in and session bounds
+ * Sign-in & session bounds
  * @type {{ sessionDays: number, stateTtlSeconds: number, avatarSize: number, bannerSize: number, maxConcurrentSessions: number }}
  */
 

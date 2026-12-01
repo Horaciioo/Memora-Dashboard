@@ -15,7 +15,7 @@ export interface RailPointerProps {
 }
 
 /**
- * Lights the next page in the menu and waits for the click
+ * Lights the next page in the menu & waits for the click
  * @param {RailPointerProps} props - Page waiting
  * @return {JSX.Element}
  */

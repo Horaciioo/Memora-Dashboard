@@ -11,14 +11,14 @@ import { STOPGO_BOARD_COPY } from '@/declarations/play/stopgo/track'
 export interface StopGoProgressProps {
   scroller: RefObject<HTMLDivElement | null>
   plan: StopGoTrackPlan
-  // Top of the drawing and its height, in board units
+  // Top of the drawing & its height, in board units
   viewTop: number
   viewHeight: number
   cars: { id: string; km: number; color: StopGoCarColor }[]
 }
 
 /**
- * Thin column of the whole race with every car and the part in view, a touch moves the camera
+ * Thin column of the whole race with every car & the part in view, a touch moves the camera
  * @param {StopGoProgressProps} props - Race
  * @return {JSX.Element}
  */

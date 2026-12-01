@@ -44,7 +44,7 @@ export interface ConcordatBoardPlayer extends ConcordatPlayerRow {
 }
 
 /**
- * Full picture sent on arrival and on reconnection
+ * Full picture sent on arrival & on reconnection
  * @typedef {Object} ConcordatBoard
  */
 
@@ -70,7 +70,7 @@ export interface ConcordatBoard {
   systems: ConcordatSystemsRows
   // Offers of the reader only
   offers: ConcordatOfferRow[]
-  // Territory over time and every journal line, for the timeline
+  // Territory over time & every journal line, for the timeline
   history: ConcordatSample[]
   log: ConcordatEvent[]
 }
@@ -184,7 +184,7 @@ export const boardFor = (
 ): ConcordatBoard => ({ ...shared, me: playerId, offers: offersFor(state, playerId) })
 
 /**
- * What a client keeps and redraws from
+ * What a client keeps & redraws from
  * @typedef {Object} ConcordatClientState
  */
 

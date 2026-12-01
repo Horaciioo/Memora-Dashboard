@@ -115,7 +115,7 @@ export interface NavalFleetColours {
 }
 
 /**
- * One fleet: colours and classes by length
+ * One fleet: colours & classes by length
  * @typedef {Object} NavalFleet
  */
 

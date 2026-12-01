@@ -41,8 +41,8 @@ export interface PlayHubMenuProps {
 }
 
 /**
- * Logo, divider and actions in the middle, the chosen panel in a window over them
- * @param {PlayHubMenuProps} props - Game, panels and identity
+ * Logo, divider & actions in the middle, the chosen panel in a window over them
+ * @param {PlayHubMenuProps} props - Game, panels & identity
  * @return {JSX.Element}
  */
 

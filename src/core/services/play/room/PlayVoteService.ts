@@ -23,7 +23,7 @@ import {
 } from '@/core/services/play/room/PlaySessionService'
 import { PlayStatuses } from '@/utils/constants/games/play'
 
-// Clock slack between a player's screen and the server
+// Clock slack between a player's screen & the server
 const CLOCK_SLACK_MS = 1000
 
 /**
@@ -224,7 +224,7 @@ const armVote = async (sessionId: string): Promise<void> => {
  * Play one action of the vote, for a player or for the server clock
  * @param {string} sessionId - Game
  * @param {string | null} accountId - Player, null for the server clock
- * @param {Record<string, unknown>} raw - Body with action, key and step
+ * @param {Record<string, unknown>} raw - Body with action, key & step
  * @return {Promise<void>} - Done, the game started when the last step closed
  */
 
@@ -278,7 +278,7 @@ const runVote = async (
  * Play one action of the launch vote of a lobby
  * @param {string} sessionId - Game
  * @param {string} accountId - Player
- * @param {Record<string, unknown>} raw - Body with action, key and step
+ * @param {Record<string, unknown>} raw - Body with action, key & step
  * @return {Promise<void>} - Done, the game started when the last step closed
  */
 

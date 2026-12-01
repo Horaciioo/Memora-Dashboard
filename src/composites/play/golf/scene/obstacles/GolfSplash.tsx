@@ -14,8 +14,8 @@ import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 const { splash } = GOLF_SCENE
 
 /**
- * Ring and drops thrown up where a ball falls in water
- * @param {Object} props - Motion and colours
+ * Ring & drops thrown up where a ball falls in water
+ * @param {Object} props - Motion & colours
  * @param {RefObject<GolfMotion>} props.motionRef - Motion, the last splash
  * @param {GolfPaint} props.paint - Colours
  * @return {JSX.Element}

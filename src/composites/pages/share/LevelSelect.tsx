@@ -19,7 +19,7 @@ const REMOVE = 'remove'
 
 /**
  * Level picker of one share, removal at the bottom
- * @param {LevelSelectProps} props - Level, bound and handlers
+ * @param {LevelSelectProps} props - Level, bound & handlers
  * @return {JSX.Element}
  */
 

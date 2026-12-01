@@ -50,7 +50,7 @@ export const GolfCameraRig = ({
   // Map shift still to apply to the view
   const shift = useRef<GolfPoint>([0, 0])
 
-  // Same map: the view keeps its spot and flies to the next hole
+  // Same map: the view keeps its spot & flies to the next hole
   useEffect(() => {
     const last = before.current
     before.current = { map, origin }
@@ -78,7 +78,7 @@ export const GolfCameraRig = ({
       rig.free.position.z -= dz
       shift.current = [0, 0]
     }
-    // Held keys turn and zoom
+    // Held keys turn & zoom
     rig.yaw += rig.turn * camera.turnSpeed * delta
     rig.distance = clampDistance(rig.distance * Math.exp(rig.zoom * camera.keyZoom * delta))
     rig.pitch = clampPitch(rig.pitch + rig.climb * camera.keyPitch * delta)
@@ -97,7 +97,7 @@ export const GolfCameraRig = ({
     )
     const pitch = MathUtils.lerp(rig.pitch, camera.overviewPitch, overviewMix.current)
     if (flyFree(rig, view, delta, { distance, pitch })) return
-    // Turns and drags land on the very frame, only the followed point eases
+    // Turns & drags land on the very frame, only the followed point eases
     cameraSpot(rig.target, rig.yaw, distance, pitch, view.position)
     view.lookAt(rig.target)
   })

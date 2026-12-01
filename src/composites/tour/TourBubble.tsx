@@ -25,7 +25,7 @@ export interface TourBubbleProps {
 
 /**
  * Words of the tour, set beside the part they speak about
- * @param {TourBubbleProps} props - Part, words and buttons
+ * @param {TourBubbleProps} props - Part, words & buttons
  * @return {JSX.Element | null}
  */
 

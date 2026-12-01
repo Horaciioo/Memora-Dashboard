@@ -190,7 +190,7 @@ export const setPinnedTrophies = async (
 }
 
 /**
- * Trophies won and not cheered yet, claimed once so no screen shows them twice
+ * Trophies won & not cheered yet, claimed once so no screen shows them twice
  * @param {string} accountId - Player
  * @return {Promise<PlayTrophy[]>} - Rarest first, capped to what one visit can show
  */

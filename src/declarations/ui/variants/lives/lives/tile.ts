@@ -34,7 +34,7 @@ export const LIVE_TILE = {
   cover: 'relative h-36 shrink-0 overflow-hidden bg-[image:var(--gradient-soft)]',
   coverImage: 'h-full w-full scale-125 object-cover blur-xl saturate-150',
   body: 'flex flex-1 flex-col gap-4 p-4 sm:gap-5 sm:p-6',
-  // Portrait and bubble side by side, straddling the cover edge
+  // Portrait & bubble side by side, straddling the cover edge
   head: 'relative z-10 -mt-28 mb-16 flex items-center gap-4',
   portrait:
     'relative shrink-0 translate-y-12 shadow-[var(--shadow-md)] ring-4 ring-[var(--color-surface)]',

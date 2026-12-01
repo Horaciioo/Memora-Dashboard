@@ -12,7 +12,7 @@ import type { UnbanRequest } from '@prisma/client'
 type Subject = Pick<UnbanRequest, 'discordName' | 'discordId' | 'reference'>
 
 /**
- * Sentence ending naming the person, their identifier and the file
+ * Sentence ending naming the person, their identifier & the file
  * @param {Subject} row - Request
  * @return {string} - Remainder of the sentence
  */

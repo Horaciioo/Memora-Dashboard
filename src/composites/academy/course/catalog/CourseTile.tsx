@@ -20,7 +20,7 @@ export interface CourseTileProps {
 
 /**
  * One course of the carousel, picked to put it on the stage
- * @param {CourseTileProps} props - Course and state
+ * @param {CourseTileProps} props - Course & state
  * @return {JSX.Element}
  */
 

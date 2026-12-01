@@ -80,7 +80,7 @@ export const readCurrentState = async (scope: AccessScope): Promise<LiveconState
  * Read the past switches
  * @param {AccessScope} scope - Creator perimeter
  * @param {number} [take] - Entry count
- * @param {string} [youtuberId] - Narrows to one creator and the team-wide switches
+ * @param {string} [youtuberId] - Narrows to one creator & the team-wide switches
  * @return {Promise<LiveconHistoryEntry[]>} - History entries
  */
 

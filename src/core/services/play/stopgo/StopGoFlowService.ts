@@ -14,7 +14,7 @@ import type { EngineStep } from '@/types/games/play/engine'
 import { StopGoMoveKinds, StopGoPhases } from '@/utils/constants/games/stopgo'
 
 /**
- * Race over: places, scores and the closing line
+ * Race over: places, scores & the closing line
  * @param {StopGoLockedTable} table - Table
  * @param {string | null} winnerId - Player who won, null to rank by distance
  * @param {StopGoMoveInput[]} lines - Lines of the closing move

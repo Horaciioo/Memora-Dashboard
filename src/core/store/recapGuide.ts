@@ -24,7 +24,7 @@ export interface GuideAction {
 }
 
 /**
- * Page Memora takes the member to, and the part of it she lights
+ * Page Memora takes the member to, & the part of it she lights
  * @typedef {Object} Guide
  * @property {string} href - Page opened
  * @property {string | null} key - Route of the record lit on the page
@@ -64,7 +64,7 @@ export const useRecapGuide = create<RecapGuideStore>()((set, get) => ({
 }))
 
 /**
- * Take the member to a page and light what concerns them, until they act on it or skip
+ * Take the member to a page & light what concerns them, until they act on it or skip
  * @param {string} href - Page opened
  * @param {string | null} [key] - Route of the record lit
  * @param {string | null} [label] - Title of the record

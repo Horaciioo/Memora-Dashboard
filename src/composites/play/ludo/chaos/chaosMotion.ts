@@ -264,7 +264,7 @@ const BEATS: Record<string, (play: ChaosPlay) => Promise<void>> = {
 
 /**
  * Play a chaos line, false when the line is not one
- * @param {ChaosPlay} play - Line and screen
+ * @param {ChaosPlay} play - Line & screen
  * @return {Promise<boolean>} - Handled
  */
 

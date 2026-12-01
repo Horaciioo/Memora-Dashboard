@@ -78,7 +78,7 @@ export const PLAY_PROFILE = {
   record: 'play-raised flex flex-col gap-1 p-4',
   recordValue: 'text-2xl font-bold tabular-nums tracking-tight',
   recordLabel: 'text-xs font-bold tracking-wide text-[var(--play-ink-faint)] uppercase',
-  // Presence line and the gestures under the hero, one nested group
+  // Presence line & the gestures under the hero, one nested group
   presenceBox:
     'flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-lg)] bg-play-nest px-5 py-4',
   presence: 'text-sm font-bold text-[var(--play-ink-soft)]',

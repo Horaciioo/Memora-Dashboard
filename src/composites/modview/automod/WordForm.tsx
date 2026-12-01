@@ -15,7 +15,7 @@ export interface WordFormProps {
 
 /**
  * Field adding one word to a personal list
- * @param {WordFormProps} props - Placeholder, fullness and add handler
+ * @param {WordFormProps} props - Placeholder, fullness & add handler
  * @return {JSX.Element}
  */
 

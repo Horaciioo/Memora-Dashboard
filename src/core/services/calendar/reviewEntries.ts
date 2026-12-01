@@ -9,7 +9,7 @@ import type { EventPurposeName } from '@/utils/constants/organisation/workflow'
 import { DAY_MS } from '@/utils/constants/time'
 
 /**
- * Declare the check-ins of the periods about to end, one week ahead, for the referents and responsables
+ * Declare the check-ins of the periods about to end, one week ahead, for the referents & responsables
  * @return {Promise<void>} - Entries created where missing
  */
 

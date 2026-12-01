@@ -4,7 +4,7 @@ import { GLITCH_BOARD_COPY, fillPlayMessage } from '@/declarations/play'
 import { GLITCH_BOARD } from '@/declarations/ui/variants'
 
 /**
- * Round verdict for the viewer: what was found, the place and the gain
+ * Round verdict for the viewer: what was found, the place & the gain
  * @param {Object} props - Banner
  * @param {GlitchFace | undefined} props.me - Seat of the viewer
  * @param {number} props.total - Differences of the round

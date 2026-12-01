@@ -1,5 +1,5 @@
 /**
- * Spiral sketchbook of the Croquis hub, card and tile
+ * Spiral sketchbook of the Croquis hub, card & tile
  * @type {object}
  */
 

@@ -5,7 +5,7 @@ import { COMMON_CAPABILITIES, strip } from '@/core/services/nexus/handlers/game/
 import type { GameAdapter } from '@/core/services/nexus/handlers/game/adapters/types'
 
 /**
- * Naval, fleets and offers are hidden
+ * Naval, fleets & offers are hidden
  * @type {GameAdapter}
  */
 

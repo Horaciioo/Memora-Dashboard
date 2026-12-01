@@ -15,7 +15,7 @@ const LENGTH = 2 * Math.PI * RADIUS
 /**
  * Level of the game inside a ring that fills with the XP, through the level up when there is one
  * @param {Object} props - Standing
- * @param {PlayRewardLadder} props.ladder - Standing before and after
+ * @param {PlayRewardLadder} props.ladder - Standing before & after
  * @param {string} props.caption - Word under the level
  * @return {JSX.Element}
  */

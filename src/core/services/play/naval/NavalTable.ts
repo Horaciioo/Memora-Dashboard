@@ -170,7 +170,7 @@ export const seenAt = (table: NavalTable, matchId: string, targetId: string): Na
   )
 
 /**
- * Write a captain and keep the table in step
+ * Write a captain & keep the table in step
  * @param {NavalTable} table - Table
  * @param {string} accountId - Captain
  * @param {Partial<NavalCaptain>} patch - Changes
@@ -197,7 +197,7 @@ export const saveCaptain = async (
 }
 
 /**
- * Write a match and keep the table in step
+ * Write a match & keep the table in step
  * @param {NavalTable} table - Table
  * @param {NavalMatch} match - Match
  * @param {Partial<NavalMatch>} patch - Changes

@@ -26,7 +26,7 @@ export interface DiscordIdentifierListProps {
 const ALL = 'all'
 
 /**
- * Identifiers searchable, filtered and grouped by family
+ * Identifiers searchable, filtered & grouped by family
  * @param {ReferenceRow[]} rows - Stored identifiers
  * @param {boolean} canManage - Member may write
  * @param {string} addLabel - Label of the add row

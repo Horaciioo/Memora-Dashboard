@@ -6,8 +6,8 @@ import { usePlayMoves } from '@/core/hooks/data/play/usePlayMoves'
 import { golfSettingsOf, golfVoteOf } from '@/core/lib/play/golf'
 
 /**
- * Format and course vote of a golf lobby, drawn for every player while the host's launch is open
- * @param {PlayVoteProps} props - Lobby and its settings
+ * Format & course vote of a golf lobby, drawn for every player while the host's launch is open
+ * @param {PlayVoteProps} props - Lobby & its settings
  * @return {JSX.Element | null}
  */
 

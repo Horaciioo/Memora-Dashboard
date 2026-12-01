@@ -62,7 +62,7 @@ const sweepWalls = (world: GolfWorld, body: GolfBody): number[] => {
 }
 
 /**
- * Rails, cliffs and boxes, sticky walls hold the ball
+ * Rails, cliffs & boxes, sticky walls hold the ball
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Body
  * @return {void}

@@ -154,7 +154,7 @@ const reduce = (body: string, max: number): string => {
   return out.trim()
 }
 
-// Tag head and description split
+// Tag head & description split
 const splitTag = (line: string): { head: string; body: string } | null => {
   const tag = TAG_WITH_DESC.exec(line)
   if (!tag) return null
@@ -347,7 +347,7 @@ const plan = (text: string, ranges: Range[]): Edit[] => {
     const kept = rewriteLines(bodies)
     if (!kept) continue
 
-    // Kept lines rebuilt with their own prefix and indent
+    // Kept lines rebuilt with their own prefix & indent
     const indent = text.slice(text.lastIndexOf('\n', run[0].pos - 1) + 1, run[0].pos)
     const rebuilt = kept.map(
       (body, i) => `${i === 0 ? '' : indent}${prefixes[Math.min(i, prefixes.length - 1)]}${body}`
@@ -400,7 +400,7 @@ const emitted = (name: string, text: string): string =>
     },
   }).outputText
 
-// Code identical before and after
+// Code identical before & after
 const identical = (name: string, before: string, after: string): boolean =>
   skeleton(name, before) === skeleton(name, after) && emitted(name, before) === emitted(name, after)
 

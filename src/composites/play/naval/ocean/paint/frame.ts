@@ -11,7 +11,7 @@ import type { NavalSkin } from '@/declarations/play/naval/skins'
  * @property {number} top - Pixel of row zero
  * @property {number} size - Squares per side
  * @property {number} now - Clock in milliseconds
- * @property {NavalSkin} skin - Ships and shells
+ * @property {NavalSkin} skin - Ships & shells
  * @property {number} ratio - Pixel density
  * @property {number} life - Share of the living sea, zero is still
  */
@@ -31,7 +31,7 @@ export interface OceanFrame {
 
 /**
  * Frame laid over a camera
- * @param {Omit<OceanFrame, 'cell' | 'left' | 'top'>} base - Pen and clock
+ * @param {Omit<OceanFrame, 'cell' | 'left' | 'top'>} base - Pen & clock
  * @param {NavalCamera} camera - Camera
  * @return {OceanFrame} - Frame
  */

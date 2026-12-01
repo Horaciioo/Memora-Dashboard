@@ -15,7 +15,7 @@ export interface CandidateBackProps {
 
 /**
  * Way back, level with the tabs from md, under them on a phone
- * @param {CandidateBackProps} props - Label and target
+ * @param {CandidateBackProps} props - Label & target
  * @return {JSX.Element}
  */
 

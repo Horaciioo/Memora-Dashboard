@@ -21,7 +21,7 @@ const withExtension = (base) => {
 }
 
 /**
- * Resolve @/ aliases and extensionless relative imports inside src
+ * Resolve @/ aliases & extensionless relative imports inside src
  * @param {string} specifier - Imported path
  * @param {object} context - Resolution context
  * @param {Function} next - Default resolver

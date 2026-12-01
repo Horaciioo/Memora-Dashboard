@@ -15,7 +15,7 @@ const PROPS = [
 
 /**
  * Properties of the junior with their value, as the tick list shows them
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Tick list
  */
 
@@ -41,7 +41,7 @@ export const editProps: ScenarioStep = async (context, answer) => ({
 
 /**
  * Next property of the queue, or back to the hub
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Its question, or the hub
  */
 
@@ -54,7 +54,7 @@ export const nextProp: ScenarioStep = async (context) => {
 
 /**
  * Ask a property among the options of the form, a long list is searched
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Choices or search
  */
 
@@ -102,7 +102,7 @@ export const propFind: ScenarioStep = async (context, answer) => {
 
 /**
  * Write the change, the form replaces everything so the rest is sent back as it is
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Option picked
  * @return {Promise<ScenarioMove>} - Done, or why not
  */

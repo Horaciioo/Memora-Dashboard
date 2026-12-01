@@ -9,7 +9,7 @@ import { LUDO_SETTINGS } from '@/declarations/play/ludo/settings'
 import { LUDO_PIECES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Side and cells of the pip grid
+// Side & cells of the pip grid
 const PIP_SIDE = 3
 const PIP_CELLS = Array.from({ length: PIP_SIDE * PIP_SIDE }, (_, index) => index + 1)
 const FACES = Object.keys(LUDO_PIPS).map(Number)
@@ -47,7 +47,7 @@ const useShuffledFace = (isRolling: boolean): number => {
 }
 
 /**
- * Flat white die with pips, jumping and spinning onto the face rolled
+ * Flat white die with pips, jumping & spinning onto the face rolled
  * @param {LudoDieProps} props - Die
  * @return {JSX.Element}
  */

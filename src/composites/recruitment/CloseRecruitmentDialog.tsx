@@ -14,7 +14,7 @@ export interface CloseRecruitmentDialogProps {
 
 /**
  * Guard before closing a session
- * @param {CloseRecruitmentDialogProps} props - Session and callbacks
+ * @param {CloseRecruitmentDialogProps} props - Session & callbacks
  * @return {JSX.Element}
  */
 

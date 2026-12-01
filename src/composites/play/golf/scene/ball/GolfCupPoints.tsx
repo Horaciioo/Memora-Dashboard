@@ -46,7 +46,7 @@ const badgeTexture = (value: number, color: string): CanvasTexture => {
 
 /**
  * Badge floating above a scoring hole
- * @param {Object} props - Hole and colours
+ * @param {Object} props - Hole & colours
  * @param {GolfCup} props.spot - Hole
  * @param {GolfPaint} props.paint - Colours
  * @return {JSX.Element}

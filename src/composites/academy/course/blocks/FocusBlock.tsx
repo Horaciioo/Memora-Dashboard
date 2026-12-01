@@ -17,7 +17,7 @@ export interface FocusBlockProps {
 }
 
 /**
- * Parts of the Mod View one by one: tabs on the left, the picked part floating beside them and
+ * Parts of the Mod View one by one: tabs on the left, the picked part floating beside them &
  * its words under it
  * @param {FocusBlockProps} props - Parts declared in code
  * @return {JSX.Element}

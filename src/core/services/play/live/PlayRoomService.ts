@@ -136,7 +136,7 @@ const openRoom = (sessionId: string): PlayRoom => {
       const frame = signalFrame(topic, payload)
       for (const member of room.members) member.send(frame)
     }
-    // Chat and diffs never redraw the board
+    // Chat & diffs never redraw the board
     if (event !== PLAY_STREAM_EVENTS.chat && event !== PLAY_STREAM_EVENTS.diff) {
       void pushBoards(sessionId, room)
     }
@@ -188,7 +188,7 @@ export const joinPlayRoom = async (
   sessionId: string,
   connection: RealtimeConnection
 ): Promise<() => void> => {
-  // Unknown and private games refuse the socket, admins watch unseen
+  // Unknown & private games refuse the socket, admins watch unseen
   const session = await loadSession(sessionId)
   const isInvited = await mayEnter(prisma, session, connection.session.id)
   const canManage = resolvePermissions(connection.session).can(Permissions.PlayManage)

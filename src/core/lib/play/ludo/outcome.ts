@@ -9,7 +9,7 @@ import type { LudoEndingName } from '@/declarations/play/ludo/settings'
 const PLACE_WEIGHT = 1000
 
 /**
- * Colour as stored, its race and place
+ * Colour as stored, its race & place
  * @typedef {Object} LudoStanding
  */
 

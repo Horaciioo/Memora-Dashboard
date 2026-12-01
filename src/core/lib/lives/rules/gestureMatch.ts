@@ -22,7 +22,7 @@ const BLIND_TARGET_KINDS = new Set([
 ])
 
 /**
- * Whether a Memora line and a platform line are one gesture, whichever came first
+ * Whether a Memora line & a platform line are one gesture, whichever came first
  * @param {GestureKey} memora - Line written from Memora
  * @param {GestureKey} platform - Line the platform reported
  * @param {number} [windowSeconds] - Longest gap

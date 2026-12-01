@@ -14,7 +14,7 @@ export const COURSE_PLAYER = {
   back: 'inline-flex items-center gap-2 self-start text-sm font-semibold text-[var(--color-ink-subtle)] transition-colors hover:text-[var(--color-ink)] lg:hidden',
   // One chapter at a time
   stage: 'flex min-w-0 flex-col gap-10',
-  // Screen and its footer
+  // Screen & its footer
   body: 'flex flex-col gap-16',
   // Screen on display, anchored at the top so writing never moves it
   step: 'flex min-h-[55dvh] shrink-0 flex-col justify-start gap-8',

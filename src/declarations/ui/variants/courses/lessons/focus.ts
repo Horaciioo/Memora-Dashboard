@@ -9,7 +9,7 @@ import { COURSE_FLOAT } from '@/declarations/ui/variants/courses/lessons/float'
 
 export const COURSE_FOCUS = {
   root: 'course-wide py-12',
-  // Intro on top, then tabs beside the visual and its words
+  // Intro on top, then tabs beside the visual & its words
   column: 'mx-auto flex w-full max-w-6xl flex-col gap-10',
   layout: 'grid grid-cols-1 gap-x-6 gap-y-8 lg:grid-cols-[18rem_minmax(0,1fr)]',
   tabs: 'flex flex-col gap-0.5 lg:justify-center',

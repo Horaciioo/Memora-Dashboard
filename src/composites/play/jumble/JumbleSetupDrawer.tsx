@@ -11,12 +11,12 @@ import { JUMBLE_SETTINGS, JUMBLE_SETUP_COPY, fillPlayMessage } from '@/declarati
 import { JUMBLE_SETUP } from '@/declarations/ui/variants'
 import { PlayGames } from '@/utils/constants/games/play'
 
-// Difficulty, rounds and hints are voted at launch
+// Difficulty, rounds & hints are voted at launch
 const TABS = [{ value: 'speed', label: JUMBLE_SETUP_COPY.tabSpeed, icon: 'playClock' as const }]
 
 /**
  * Rules picked before a Jumble game opens, the rest is voted at launch
- * @param {PlaySetupProps} props - Drawer state and handlers
+ * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */
 

@@ -6,7 +6,7 @@ import { PLAY_PAGE } from '@/declarations/ui/variants'
 import type { PlayTileTotals } from '@/types/games/play/profile'
 
 /**
- * Figures and record of a player, two panels for a grid
+ * Figures & record of a player, two panels for a grid
  * @param {Object} props - Totals
  * @param {PlayTileTotals} props.totals - Totals of the player, all games or one
  * @return {JSX.Element}

@@ -27,7 +27,7 @@ export interface UnbanQueueProps {
 }
 
 /**
- * Pending unban requests: count, order, rows and pages, as Twitch lists them
+ * Pending unban requests: count, order, rows & pages, as Twitch lists them
  * @param {UnbanRequest[]} requests - Pending requests
  * @param {string | null} [selectedId] - Request open in the desk
  * @param {(request: UnbanRequest) => void} onSelect - Row handler

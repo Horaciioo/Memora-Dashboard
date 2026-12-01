@@ -45,7 +45,7 @@ export const BLOCK_NODE_TYPES = [
 export const BLOCK_ID_ATTRIBUTE = 'id'
 
 /**
- * Extensions shaping the page schema, browser and server alike
+ * Extensions shaping the page schema, browser & server alike
  * @param {() => string} [generateId] - Block id factory
  * @return {AnyExtension[]} - Schema extensions
  */

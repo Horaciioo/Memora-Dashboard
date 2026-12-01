@@ -82,7 +82,7 @@ const build = (client: ConcordatClientState, previous: Held | null): Held => {
   }
 }
 
-// Box around touched tiles and their ring, so only that part is uploaded
+// Box around touched tiles & their ring, so only that part is uploaded
 const boxOf = (tiles: number[], width: number, height: number) => {
   let left = width
   let right = 0
@@ -147,7 +147,7 @@ export const revealDue = (current: Held, now: number): boolean => {
  * @param {ConcordatClientState | null} client - Game
  * @param {number} version - Redraw counter
  * @param {() => void} invalidate - Redraw request
- * @return {Object} - Held layers and a wash setter
+ * @return {Object} - Held layers & a wash setter
  */
 
 export const useConcordatLayers = (

@@ -27,7 +27,7 @@ export const PLAY_HUD = {
   cardAlone: `${BLOCK} pointer-events-auto flex w-fit max-w-full md:min-w-[26rem] items-center gap-3 px-5 py-2.5 max-md:w-auto max-md:min-w-0 max-md:flex-1 max-md:gap-1.5 max-md:px-2 max-md:py-2.5 md:absolute md:left-1/2 md:-translate-x-1/2`,
   // Wide card centred, leaves room for the keys on both sides
   cardWide: `${BLOCK} pointer-events-auto flex w-[56rem] max-w-[calc(100%-26rem)] items-center gap-6 px-8 py-3.5 max-md:w-auto max-md:max-w-full max-md:flex-1 max-md:gap-1.5 max-md:px-2 max-md:py-2.5 md:absolute md:left-1/2 md:-translate-x-1/2`,
-  // Clock alone, small and centred
+  // Clock alone, small & centred
   cardSlim: `${BLOCK} pointer-events-auto flex items-center px-4 py-1.5 max-md:flex-1 md:absolute md:left-1/2 md:-translate-x-1/2`,
   block:
     'flex min-w-0 flex-auto items-baseline justify-center gap-2 max-md:flex-col max-md:items-center max-md:gap-1',
@@ -35,7 +35,7 @@ export const PLAY_HUD = {
   figure: `${FIGURE} whitespace-nowrap max-md:text-xl`,
   divider: 'w-px self-stretch bg-[var(--play-line)]',
   rule: 'my-1 h-px bg-[var(--play-line)]',
-  // Keys and the settings card hanging under them
+  // Keys & the settings card hanging under them
   // Phone: as tall as the info card beside it
   keys: 'pointer-events-auto relative ml-auto flex md:order-3',
   keyRow: `${BLOCK} flex items-center gap-0.5 p-1`,

@@ -23,7 +23,7 @@ export interface VoteSource<Row extends { id: string }, View> {
 /**
  * Keep a live's room told where one of its votes stands
  * @param {VoteSource} source - Vote followed
- * @return {Object} - Sync, announce and forget
+ * @return {Object} - Sync, announce & forget
  */
 
 export const createVoteFollow = <Row extends { id: string }, View>(

@@ -19,7 +19,7 @@ const readView = (): CalendarRailView => {
 
 /**
  * Menu shown beside the calendar, kept in the browser
- * @return {[CalendarRailView, (view: CalendarRailView) => void]} - View and its setter
+ * @return {[CalendarRailView, (view: CalendarRailView) => void]} - View & its setter
  */
 
 export const useCalendarRailView = (): [CalendarRailView, (view: CalendarRailView) => void] => {

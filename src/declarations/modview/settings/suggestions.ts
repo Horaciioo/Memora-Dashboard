@@ -46,7 +46,7 @@ export const COMMON_WORDS = new Set([
   'and',
 ])
 
-// Letters two words share to count as the same word, so plurals and conjugations match
+// Letters two words share to count as the same word, so plurals & conjugations match
 export const WORD_STEM = 5
 
 // Weight of a word of the offence name against one of its examples
@@ -90,7 +90,7 @@ export const MODVIEW_SUGGESTION_COPY = {
   newerLines: 'Messages suivants',
 } as const
 
-// Lines of chat shown around a message, and added by each press
+// Lines of chat shown around a message, & added by each press
 export const THREAD_CONTEXT = 8
 
 // Short label by measure kind

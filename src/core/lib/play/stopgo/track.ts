@@ -11,7 +11,7 @@ export type StopGoPiece =
   { kind: 'line'; length: number } | { kind: 'arc'; turn: 1 | -1; radius: number }
 
 /**
- * Place and heading on the board, heading in degrees, 0 up, clockwise
+ * Place & heading on the board, heading in degrees, 0 up, clockwise
  * @typedef {Object} StopGoPose
  */
 
@@ -43,7 +43,7 @@ export interface StopGoTrackPlan {
   maps: StopGoPortion[][]
   // Height of one map
   mapHeight: number
-  // Left edge and width of the drawing
+  // Left edge & width of the drawing
   minX: number
   width: number
   // Distance of the outer road from the centre line
@@ -169,7 +169,7 @@ const portionsOf = (pieces: StopGoPiece[]): StopGoPiece[][] => {
  * @param {StopGoFeature[]} features - Features, in order
  * @param {number} radius - Bend radius
  * @param {1 | -1} start - Side the map starts on, RIGHT means moving right first
- * @return {{ portions: StopGoPiece[][], end: 1 | -1 }} - Portions and the side the map ends on
+ * @return {{ portions: StopGoPiece[][], end: 1 | -1 }} - Portions & the side the map ends on
  */
 
 const mapOf = (features: StopGoFeature[], radius: number, start: 1 | -1) => {
@@ -259,7 +259,7 @@ export const trackOf = (target: number, lanes: number): StopGoTrackPlan => {
  * Piece under a distance
  * @param {StopGoTrackPlan} plan - Track
  * @param {number} km - Distance
- * @return {{ start: StopGoPose, piece: StopGoPiece, share: number }} - Piece, its start and the part walked
+ * @return {{ start: StopGoPose, piece: StopGoPiece, share: number }} - Piece, its start & the part walked
  */
 
 export const pieceAt = (plan: StopGoTrackPlan, km: number) => {

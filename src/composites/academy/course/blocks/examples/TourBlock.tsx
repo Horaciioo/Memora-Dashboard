@@ -143,7 +143,7 @@ export const TourBlock = ({ block }: TourBlockProps) => {
 
 /**
  * What the lit part is, written beside the view rather than over it
- * @param {{ label: string, body: string }} props - Part and its words
+ * @param {{ label: string, body: string }} props - Part & its words
  * @return {JSX.Element}
  */
 

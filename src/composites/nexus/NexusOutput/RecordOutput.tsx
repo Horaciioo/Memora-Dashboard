@@ -20,7 +20,7 @@ const flatten = (record: Record<string, unknown>, prefix: string = ''): [string,
   })
 
 /**
- * Key and value pairs
+ * Key & value pairs
  * @param {Object} props - Props
  * @param {unknown} props.value - Object
  * @return {JSX.Element}

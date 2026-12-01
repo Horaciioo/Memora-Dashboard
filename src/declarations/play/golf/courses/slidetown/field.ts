@@ -1,7 +1,7 @@
 import { slab } from '@/declarations/play/golf/courses/build'
 import type { GolfCupLayout, GolfPadLayout } from '@/core/lib/play/golf/types'
 
-// Points of the six holes, west to east: two 3s, two 2s, a 1 and a 0
+// Points of the six holes, west to east: two 3s, two 2s, a 1 & a 0
 const POINTS = [3, 2, 1, 0, 2, 3]
 
 // Width of a pocket

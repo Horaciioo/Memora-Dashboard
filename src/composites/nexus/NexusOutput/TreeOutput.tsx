@@ -8,7 +8,7 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { NEXUS_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Branch that opens and closes
+// Branch that opens & closes
 const Branch = ({ label, value }: { label: string; value: object }) => {
   const [isOpen, setOpen] = useState(true)
   const entries = Object.entries(value)

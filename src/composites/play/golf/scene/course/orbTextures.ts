@@ -2,19 +2,19 @@ import { CanvasTexture } from 'three'
 import type { Color } from 'three'
 import { canvasTexture } from '@/composites/play/golf/scene/canvasTexture'
 
-// Gradient and shade pixels
+// Gradient & shade pixels
 const ORB_PIXELS = 64
 
-// Power card pixels across and down
+// Power card pixels across & down
 const CARD_WIDTH = 96
 const CARD_HEIGHT = 128
-// Rounded corner, white frame and sheen band
+// Rounded corner, white frame & sheen band
 const CARD_CORNER = 14
 const CARD_FRAME = 5
 const CARD_HUES = [0, 40, 70, 140, 200, 260, 310]
 
 /**
- * Rainbow power card: holographic gradient, white frame, a sheen band and a question mark
+ * Rainbow power card: holographic gradient, white frame, a sheen band & a question mark
  * @param {string} font - Font family of the mark
  * @return {CanvasTexture} - Texture
  */

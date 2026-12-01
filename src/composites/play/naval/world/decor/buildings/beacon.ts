@@ -14,7 +14,7 @@ const COURSES = 11
 /**
  * Breakwater from the shore to the tower: blocks on both flanks, a paved walk, a parapet
  * @param {DecorScene} scene - Scene
- * @param {Object} mole - Tip and source
+ * @param {Object} mole - Tip & source
  * @return {void}
  */
 
@@ -71,7 +71,7 @@ const paintMole = (
 /**
  * Old stone tower: courses of warm blocks, a gallery, an amber lantern under a green dome
  * @param {DecorScene} scene - Scene
- * @param {Object} tower - Foot and height
+ * @param {Object} tower - Foot & height
  * @return {void}
  */
 

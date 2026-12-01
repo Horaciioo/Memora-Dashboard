@@ -41,7 +41,7 @@ interface NotificationTargetOption {
 }
 
 /*
- * A notification stores its target as a kind and an identifier
+ * A notification stores its target as a kind & an identifier
  */
 
 const NOTIFICATION_TARGET_MAP: Record<NotificationTargetName, NotificationTargetOption> = {

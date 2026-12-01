@@ -6,7 +6,7 @@ const SENSITIVE_HINT =
   'Sujet sensible : il n’est jamais obligé de répondre et peut passer à autre chose à tout moment.'
 
 /**
- * Questions about the candidate and social networks
+ * Questions about the candidate & social networks
  * @type {readonly QuestionDefinition[]}
  */
 
@@ -258,7 +258,7 @@ export const SOCIAL_QUESTIONS: readonly QuestionDefinition[] = [
 ]
 
 /**
- * Questions about the creator and opportunism
+ * Questions about the creator & opportunism
  * @type {readonly QuestionDefinition[]}
  */
 

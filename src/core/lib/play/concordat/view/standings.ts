@@ -63,7 +63,7 @@ const countOf = (client: ConcordatClientState, owner: number, ...kinds: string[]
   ).length
 
 /**
- * Living countries and seats with their figures, sorted by a column
+ * Living countries & seats with their figures, sorted by a column
  * @param {ConcordatClientState} client - Game
  * @param {number} land - Land tiles of the map
  * @param {ConcordatStandingColumn} sort - Column sorted on

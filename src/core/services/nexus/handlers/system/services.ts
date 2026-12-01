@@ -36,7 +36,7 @@ const services: NexusHandler = async () => {
   }
 }
 
-// Games and lives a restart would meet
+// Games & lives a restart would meet
 const inFlight = async () => ({
   games: await prisma.playSession.count({ where: { status: { in: ['RUNNING', 'PAUSED'] } } }),
   lives: await prisma.live.count({ where: { status: 'LIVE' } }),

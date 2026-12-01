@@ -14,7 +14,7 @@ import type { ViewContext } from '@/types/people/access'
  * Pages beside Home in the dock, split around it
  * @param {ViewContext} viewContext - View on screen
  * @param {readonly string[]} held - Pages held back on a phone
- * @return {{ left: NavigationItem[], right: NavigationItem[] }} - Pages left and right of Home
+ * @return {{ left: NavigationItem[], right: NavigationItem[] }} - Pages left & right of Home
  */
 
 export const useDockEntries = (

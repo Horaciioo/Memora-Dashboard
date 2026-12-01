@@ -18,7 +18,7 @@ const glsl = (value: number): string => value.toFixed(4)
 const VERTEX_HEAD = 'attribute vec4 shore;\nvarying vec4 vShore;\nvarying vec2 vGround;'
 const VERTEX_BODY = 'vShore = shore;\nvGround = position.xz;'
 
-// Time and colours
+// Time & colours
 const FRAGMENT_HEAD = `
 uniform float uTime;
 uniform vec3 uDeep;
@@ -44,8 +44,8 @@ diffuseColor.rgb = tint;
 `
 
 /**
- * Pond: depth tint, crest bands, glints and foam, still toon lit
- * @param {Object} props - Water geometry and colours
+ * Pond: depth tint, crest bands, glints & foam, still toon lit
+ * @param {Object} props - Water geometry & colours
  * @param {BufferGeometry} props.geometry - Water tops
  * @param {GolfPaint} props.paint - Colours
  * @return {JSX.Element}

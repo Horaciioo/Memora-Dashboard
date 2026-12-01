@@ -9,7 +9,7 @@ const integer = (key: keyof typeof realtime, fallback: number, min = 1) =>
   readInteger(realtime[key], { path: at(key), fallback, min })
 
 /**
- * Socket pacing and limits, read by the browser and the server
+ * Socket pacing & limits, read by the browser & the server
  * @type {Record<string, number | string>}
  */
 

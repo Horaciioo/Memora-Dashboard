@@ -73,7 +73,7 @@ const writeSave = (profile: ModViewProfileName, save: SavedWorkspace): void => {
  * Arrangement of the Mod View windows of a seat: placed, sized, folded or hidden, kept in the browser
  * @param {ModViewProfileName} profile - Seat
  * @param {ModViewWindow[]} available - Windows the platform exposes
- * @return {Object} - Layout and its gestures
+ * @return {Object} - Layout & its gestures
  */
 
 export const useModLayout = (profile: ModViewProfileName, available: ModViewWindow[]) => {

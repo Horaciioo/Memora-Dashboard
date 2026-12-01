@@ -1,5 +1,5 @@
 /**
- * Address segment of a creator, lower case, accents and symbols removed
+ * Address segment of a creator, lower case, accents & symbols removed
  * @param {string} name - Creator name
  * @return {string} - Slug such as michou
  */

@@ -14,7 +14,7 @@ import {
 import { RECRUITMENT_TOPICS } from '@/declarations/recruitment/topics'
 
 /**
- * Interview presence and gestures
+ * Interview presence & gestures
  * @typedef {Object} InterviewPresence
  */
 
@@ -24,7 +24,7 @@ export interface InterviewPresence extends PresenceView {
 }
 
 /**
- * Who else sits in this interview, and where
+ * Who else sits in this interview, & where
  * @param {Object} input - Interview
  * @param {string} input.sessionId - Session
  * @param {string} input.candidateId - Candidate interviewed

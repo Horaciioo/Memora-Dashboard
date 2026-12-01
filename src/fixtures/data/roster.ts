@@ -7,7 +7,7 @@ export interface CreatorSeed {
   name: string
   handle: string
   accent: string
-  // Colours of the generated portrait and banner
+  // Colours of the generated portrait & banner
   palette: [string, string]
 }
 

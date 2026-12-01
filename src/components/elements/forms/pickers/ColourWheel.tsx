@@ -16,7 +16,7 @@ export interface ColourWheelProps {
 
 /**
  * Free colour wheel: hue around, saturation from the centre, brightness below
- * @param {ColourWheelProps} props - Stored colour and handler
+ * @param {ColourWheelProps} props - Stored colour & handler
  * @return {JSX.Element}
  */
 
@@ -29,7 +29,7 @@ export const ColourWheel = ({ value, onChange, disabled }: ColourWheelProps) => 
     onChange(hsvToHex(next))
   }
 
-  // Pointer to hue and saturation
+  // Pointer to hue & saturation
   const pick = (event: PointerEvent<HTMLDivElement>) => {
     const box = wheelRef.current?.getBoundingClientRect()
     if (!box || disabled) return

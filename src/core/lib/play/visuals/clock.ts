@@ -24,7 +24,7 @@ export const after = (from: Date, seconds: number): Date =>
 export const countdownEnd = (from: Date, seconds: number): Date =>
   after(from, seconds + COUNTDOWN_LEAD_SECONDS)
 
-// Shortest load and the squares leaving, before the first number
+// Shortest load & the squares leaving, before the first number
 const { curtain } = PLAY_LOADING
 const LOADING_LEAD_SECONDS =
   (PLAY_SESSION_LOAD.minMs + 2 * curtain.waveMs + curtain.popMs + curtain.exitPadMs) / SECOND_MS

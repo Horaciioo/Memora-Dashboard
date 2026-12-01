@@ -1,12 +1,12 @@
 /**
- * Lacquered board of the Ludo hub, card and tile, seen in isometric
+ * Lacquered board of the Ludo hub, card & tile, seen in isometric
  * Board cells go 0 to 15 on both axes
  * @type {object}
  */
 
 export const LUDO_BANNER = {
   size: 15,
-  // Home corner of each colour: first cell and token
+  // Home corner of each colour: first cell & token
   homes: [
     { u: 0, v: 0, token: '--play-ludo-red' },
     { u: 9, v: 0, token: '--play-ludo-blue' },
@@ -31,7 +31,7 @@ export const LUDO_BANNER = {
     { u: 3, v: 11, token: '--play-ludo-green' },
     { u: 8, v: 4, token: '--play-ludo-blue' },
   ],
-  // Seconds of a roll and its walk
+  // Seconds of a roll & its walk
   cycle: 8,
   frames: {
     banner: { x: 1300, y: 200, cell: 36, die: { x: 380, y: 700 } },

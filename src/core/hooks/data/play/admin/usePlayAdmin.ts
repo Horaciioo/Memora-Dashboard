@@ -13,7 +13,7 @@ import type { FieldIssue, FormValues } from '@/types/content/forms'
 /**
  * Play gestures on one moderator
  * @typedef {Object} PlayAdmin
- * @property {PlayAdminState} state - Progression and current game
+ * @property {PlayAdminState} state - Progression & current game
  * @property {boolean} isSaving - Gesture in flight
  * @property {FieldIssue[]} issues - Drawer failures
  */
@@ -36,7 +36,7 @@ export interface PlayAdmin {
  * Drive the Play view of the Admin tab
  * @param {string} memberId - Account identifier
  * @param {PlayAdminState} initial - State resolved server-side
- * @return {PlayAdmin} - State and gestures
+ * @return {PlayAdmin} - State & gestures
  */
 
 export const usePlayAdmin = (memberId: string, initial: PlayAdminState): PlayAdmin => {

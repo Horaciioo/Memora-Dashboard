@@ -19,7 +19,7 @@ export interface PlayInviteSectionProps {
 
 /**
  * Titled list of members, one tap invites
- * @param {PlayInviteSectionProps} props - People and sent invitations
+ * @param {PlayInviteSectionProps} props - People & sent invitations
  * @return {JSX.Element | null}
  */
 

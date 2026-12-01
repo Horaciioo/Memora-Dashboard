@@ -2,9 +2,9 @@ import { ANNUAL_REVIEW_COPY } from '@/declarations/calendar/copy'
 import type { CalendarEntry } from '@/types/organisation/calendar'
 
 /**
- * Fold the open slots of the annual reviews that follow each other into one entry per stretch, so a series of hundreds of quarters stays light to draw and easy to read
+ * Fold the open slots of the annual reviews that follow each other into one entry per stretch, so a series of hundreds of quarters stays light to draw & easy to read
  * @param {CalendarEntry[]} entries - Entries on screen
- * @return {CalendarEntry[]} - Taken slots and everything else untouched, open slots as stretches
+ * @return {CalendarEntry[]} - Taken slots & everything else untouched, open slots as stretches
  */
 
 export const groupOpenSlots = (entries: CalendarEntry[]): CalendarEntry[] => {

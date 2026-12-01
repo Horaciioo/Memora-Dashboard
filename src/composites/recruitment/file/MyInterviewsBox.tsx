@@ -33,7 +33,7 @@ export interface MyInterviewsBoxProps {
 
 /**
  * Interviews of the viewer, by status then by time
- * @param {MyInterviewsBoxProps} props - Seat and interviews
+ * @param {MyInterviewsBoxProps} props - Seat & interviews
  * @return {JSX.Element}
  */
 

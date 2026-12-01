@@ -29,13 +29,13 @@ export const StopGoCarShape = ({ color }: StopGoCarShapeProps) => {
       {/* Wings */}
       <rect x="-19" y="-39" width="38" height="6" rx="2.5" style={{ fill: shade }} />
       <rect x="-17" y="30" width="34" height="7" rx="2.5" style={{ fill: shade }} />
-      {/* Nose and sidepods */}
+      {/* Nose & sidepods */}
       <path d="M-3 -35L3 -35L5 -10L-5 -10z" style={{ fill: body }} />
       <rect x="-11" y="-14" width="22" height="46" rx="9" style={{ fill: body }} />
       <rect x="-11" y="-14" width="22" height="46" rx="9" fill="white" opacity="0.14" />
       {/* Racing stripe */}
       <rect x="-1.6" y="-34" width="3.2" height="62" rx="1.6" fill="white" opacity="0.55" />
-      {/* Cockpit and helmet */}
+      {/* Cockpit & helmet */}
       <ellipse cx="0" cy="3" rx="5.5" ry="8" style={{ fill: tyre }} />
       <circle cx="0" cy="3" r="3.4" fill="white" />
     </g>

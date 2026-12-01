@@ -49,7 +49,7 @@ const HOUR_DIGITS = 1
 
 /**
  * The five metric boxes of the viewer, two to a row
- * @param {MyMetricsProps} props - Figures to draw and the viewer's seat
+ * @param {MyMetricsProps} props - Figures to draw & the viewer's seat
  * @return {JSX.Element}
  */
 

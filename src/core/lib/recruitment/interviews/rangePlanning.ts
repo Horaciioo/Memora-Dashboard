@@ -78,7 +78,7 @@ export const rangeEnd = (from: string, to: string): string =>
 
 /**
  * Move a period by its own length
- * @param {[string, string]} range - First and last ISO day
+ * @param {[string, string]} range - First & last ISO day
  * @param {1 | -1} direction - Forward or back
  * @return {[string, string]} - Neighbouring period
  */

@@ -19,7 +19,7 @@ export interface GlitchHudProps {
 
 /**
  * Glitch HUD: round, clock, own progress, players
- * @param {GlitchHudProps} props - Board and table
+ * @param {GlitchHudProps} props - Board & table
  * @return {JSX.Element}
  */
 

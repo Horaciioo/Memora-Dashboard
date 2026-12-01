@@ -4,7 +4,7 @@ import { workViewer } from '@/core/services/work/visibility'
 import { Permissions } from '@/utils/constants/access/permissions'
 import { foldText } from '@/utils/format/text/strings'
 
-// Longest search and longest answer
+// Longest search & longest answer
 const SEARCH_MAX_LENGTH = 100
 const HITS_MAX = 20
 

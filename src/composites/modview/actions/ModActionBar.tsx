@@ -30,7 +30,7 @@ const styleOf = (action: ModActionConfig): CSSProperties => ({
 
 /**
  * The moderator's own buttons, the same everywhere a viewer is sanctioned
- * @param {ModActionBarProps} props - Actions, target and runner
+ * @param {ModActionBarProps} props - Actions, target & runner
  * @return {JSX.Element | null}
  */
 

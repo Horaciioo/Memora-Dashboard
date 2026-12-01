@@ -4,7 +4,7 @@
  */
 
 export const ASSISTANT_STYLES = {
-  // Field glyph and row glyph
+  // Field glyph & row glyph
   fieldMark: 'h-6 shrink-0',
   rowMark: 'h-7 shrink-0',
   rowBody: 'flex min-w-0 flex-1 flex-col gap-1',
@@ -84,15 +84,15 @@ export const ASSISTANT_STYLES = {
   // A reply is written like a link, the member clicks it as they would type it
   answer:
     'group flex w-fit cursor-pointer gap-2 text-left text-body font-semibold text-[var(--color-ink-accent)] hover:[&_span]:decoration-2 focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
-  // The dash leads each reply and stays out of the underline
+  // The dash leads each reply & stays out of the underline
   answerLabel: 'underline decoration-1 underline-offset-4',
   link: 'flex w-fit max-w-full cursor-pointer items-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-left text-sm font-semibold shadow-[var(--shadow-sm)] transition-colors duration-150 hover:bg-[var(--color-hover)] focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
   linkGlyph: 'h-4 w-4 shrink-0 text-[var(--color-ink-accent)]',
-  // A person drawn under a line, portrait on the left, name and identifier under it
+  // A person drawn under a line, portrait on the left, name & identifier under it
   card: 'flex w-fit max-w-full items-center gap-3 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 shadow-[var(--shadow-sm)]',
   cardName: 'truncate text-sm font-semibold',
   cardId: 'truncate font-[family-name:var(--font-mono)] text-xs text-[var(--color-ink-subtle)]',
-  // Calendar and its validation, inside the chat
+  // Calendar & its validation, inside the chat
   period:
     'replica-message-in flex flex-col gap-3 rounded-[var(--radius-lg)] bg-[var(--color-surface-sunken)] p-3',
   periodHint: 'text-caption text-[var(--color-ink-subtle)]',

@@ -6,7 +6,7 @@ import type { TrainingFeedbackSummary } from '@/types/training/courses'
 /**
  * Reviews of one training
  * @param {string} trainingId - Training identifier
- * @return {Promise<TrainingFeedbackSummary>} - Averages and comments
+ * @return {Promise<TrainingFeedbackSummary>} - Averages & comments
  */
 
 export const readFeedbackSummary = async (trainingId: string): Promise<TrainingFeedbackSummary> => {

@@ -12,7 +12,7 @@ import type { FunctionKindName } from '@/utils/constants/organisation/workflow'
 import type { Prisma } from '@prisma/client'
 
 /**
- * Colour and glyph override of a hierarchy level
+ * Colour & glyph override of a hierarchy level
  * @typedef {Object} RoleAppearanceView
  * @property {string | null} accent - Stored colour
  * @property {string | null} icon - Glyph key
@@ -108,7 +108,7 @@ export const readRoleAppearances = async (): Promise<
 /**
  * Save the appearance override of one hierarchy level
  * @param {MemberRoleName} role - Hierarchy level
- * @param {RoleAppearanceView} patch - New colour and glyph
+ * @param {RoleAppearanceView} patch - New colour & glyph
  * @return {Promise<void>} - Saved
  */
 
@@ -172,7 +172,7 @@ export const updateJobFunction = async (
     summary: patch.summary,
   }
 
-  // Colour and glyph are nullable
+  // Colour & glyph are nullable
   if ('accent' in patch) data.accent = patch.accent
   if ('icon' in patch) data.icon = cleanIcon(patch.icon)
 

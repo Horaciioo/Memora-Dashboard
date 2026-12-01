@@ -15,7 +15,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 export const metadata: Metadata = { title: PLAY_QUEST_COPY.pageTitle }
 
 /**
- * Daily quests: streak and bonus first, then the main quest and four side ones
+ * Daily quests: streak & bonus first, then the main quest & four side ones
  * @return {Promise<JSX.Element>} - Quests page
  */
 

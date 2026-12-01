@@ -24,7 +24,7 @@ export interface LudoPhoneRowProps extends Omit<LudoPlatesProps, 'className'> {
 
 /**
  * Players along one edge of the phone board, each on the side of their colour
- * @param {LudoPhoneRowProps} props - Players and edge
+ * @param {LudoPhoneRowProps} props - Players & edge
  * @return {JSX.Element}
  */
 

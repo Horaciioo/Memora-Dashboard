@@ -13,7 +13,7 @@ import { SECOND_MS } from '@/utils/constants/time'
 const avatarCache = new Map<string, { url: string | null; until: number }>()
 
 /**
- * Profile pictures of chatters, asked in batches and kept a day
+ * Profile pictures of chatters, asked in batches & kept a day
  * @param {string} liveId - Live
  * @param {AccessScope} scope - Viewer's perimeter
  * @param {string} viewerId - Member

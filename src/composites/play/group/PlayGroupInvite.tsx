@@ -20,7 +20,7 @@ export interface PlayGroupPeopleProps {
 
 /**
  * Search field: nobody listed until something is typed, tick several
- * @param {PlayGroupPeopleProps} props - People who can be called and the ticked ones
+ * @param {PlayGroupPeopleProps} props - People who can be called & the ticked ones
  * @return {JSX.Element}
  */
 
@@ -99,7 +99,7 @@ export interface PlayGroupInviteProps {
 
 /**
  * Invite from a group: pick several, one send
- * @param {PlayGroupInviteProps} props - Group and people who can be called
+ * @param {PlayGroupInviteProps} props - Group & people who can be called
  * @return {JSX.Element}
  */
 

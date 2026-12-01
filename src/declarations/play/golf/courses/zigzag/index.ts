@@ -7,7 +7,7 @@ import { worldsHole } from '@/declarations/play/golf/courses/zigzag/worlds'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * ZigZag, six holes of rings and teleports
+ * ZigZag, six holes of rings & teleports
  * @type {GolfHoleLayout[]}
  */
 

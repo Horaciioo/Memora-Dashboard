@@ -167,7 +167,7 @@ export interface PresetContext {
 /**
  * Preset value of one field
  * @param {FieldDefinition} field - Field declaration
- * @param {PresetContext} context - Actor and clock
+ * @param {PresetContext} context - Actor & clock
  * @return {FieldValue | undefined} - Preset or nothing
  */
 
@@ -222,7 +222,7 @@ const presetOf = (field: FieldDefinition, context: PresetContext): FieldValue | 
 /**
  * Blank values with presets
  * @param {FieldDefinition[]} fields - Field declarations
- * @param {PresetContext} context - Actor and clock
+ * @param {PresetContext} context - Actor & clock
  * @param {FormValues} [seed] - Values already known
  * @return {FormValues} - Starting values
  */

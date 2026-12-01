@@ -110,7 +110,7 @@ const BLOCK_KINDS = [
 ]
 
 /**
- * Field with the prefix and network its chosen option hands down
+ * Field with the prefix & network its chosen option hands down
  * @param {FieldDefinition} field - Field declaration
  * @param {Map<string, FieldDefinition>} byName - Visible fields
  * @param {FormValues} values - Current values

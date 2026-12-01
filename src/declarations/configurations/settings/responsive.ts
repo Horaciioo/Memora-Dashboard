@@ -51,7 +51,7 @@ const responsiveToastVisible = readNode(
 )
 
 /**
- * Breakpoint and shell chrome bounds
+ * Breakpoint & shell chrome bounds
  * @type {{ breakpoints: Record<'sm' | 'md' | 'lg' | 'xl' | '2xl', number>, mobileUntil: 'sm' | 'md' | 'lg' | 'xl', topBarHeight: number, dockHeight: number, sidebarWidth: number, sidebarCompactWidth: number, bannerHeight: number, bannerHeightMobile: number, breadcrumbFullChars: number, toastVisibleMobile: number, toastVisibleDesktop: number, touchTargetMin: number, longPressMs: number, drawerWidth: number, drawerHeightShare: number, drawerMinHeight: number, drawerGap: number }}
  */
 

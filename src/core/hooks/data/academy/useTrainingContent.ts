@@ -10,7 +10,7 @@ import type { TrainingChapterView } from '@/types/training/courses'
 import type { FieldIssue, FormValues } from '@/types/content/forms'
 
 /**
- * Training content editor state and mutations
+ * Training content editor state & mutations
  * @typedef {Object} TrainingContentState
  * @property {TrainingChapterView[]} chapters - Chapters in display order
  * @property {boolean} isSaving - Mutation in flight
@@ -45,7 +45,7 @@ export interface TrainingContentState {
  * Drive the chapter
  * @param {string} trainingId - Training identifier
  * @param {TrainingChapterView[]} initialChapters - Chapters resolved server-side
- * @return {TrainingContentState} - State and mutations
+ * @return {TrainingContentState} - State & mutations
  */
 
 export const useTrainingContent = (

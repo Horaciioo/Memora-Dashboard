@@ -12,7 +12,7 @@ import { PLAY_QUESTS } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Side quest: a ring around its game, the sentence, its hint and reward
+ * Side quest: a ring around its game, the sentence, its hint & reward
  * @param {Object} props - Quest
  * @param {QuestState} props.quest - State of the quest
  * @param {number} props.index - Place in the list, from 1

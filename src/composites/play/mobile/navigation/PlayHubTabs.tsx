@@ -28,7 +28,7 @@ export interface PlayHubTabsProps {
 
 /**
  * Game hub on a phone: logo, then a box with Jouer over small sheet buttons
- * @param {PlayHubTabsProps} props - Page body and sheets
+ * @param {PlayHubTabsProps} props - Page body & sheets
  * @return {JSX.Element}
  */
 

@@ -2,7 +2,7 @@ import { PlayHubScenery } from '@/composites/play/hub/scenery/PlayHubScenery'
 import { PLAY_HUB } from '@/declarations/ui/variants'
 
 /**
- * Day circuit behind the hub: grass, a tight bend with a car, bunting and a sign
+ * Day circuit behind the hub: grass, a tight bend with a car, bunting & a sign
  * @return {JSX.Element}
  */
 

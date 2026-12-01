@@ -12,7 +12,7 @@ import { formatClock } from '@/utils/format/domains/modview'
 /**
  * Memora's feed line telling how the table loads, updated at each step
  * @param {Object} props - Loading
- * @param {PlaySessionLoad} props.load - Status and percent
+ * @param {PlaySessionLoad} props.load - Status & percent
  * @return {JSX.Element}
  */
 

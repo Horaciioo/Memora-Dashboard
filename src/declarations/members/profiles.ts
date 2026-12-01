@@ -18,7 +18,7 @@ import { FunctionKinds } from '@/utils/constants/access/functions'
 type RoleGlyphComponent = ComponentType<{ className?: string; tone?: FrameTone }>
 
 /**
- * Glyph and own tint of each role
+ * Glyph & own tint of each role
  * @type {Record<MemberRoleName, { glyph: RoleGlyphComponent, tone: FrameTone, tinted: boolean }>}
  */
 
@@ -63,7 +63,7 @@ const JUNIOR_TONES: Partial<Record<FrameTone, FrameTone>> = {
 
 /**
  * Tint of a member's role glyph
- * @param {{ role: MemberRoleName, functions: Pick<MemberFunction, 'kind' | 'icon'>[] }} member - Role and functions held
+ * @param {{ role: MemberRoleName, functions: Pick<MemberFunction, 'kind' | 'icon'>[] }} member - Role & functions held
  * @return {FrameTone} - Tint to paint
  */
 

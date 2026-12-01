@@ -76,7 +76,7 @@ export const CALENDAR_STYLES = {
   bar: 'relative z-[1] flex h-2 min-h-2 cursor-grab items-center gap-1.5 border-y-2 border-dashed px-0 py-0 text-left text-xs text-[var(--color-ink)] md:h-auto md:min-h-11 md:px-2 md:py-1 transition-[filter] hover:brightness-95 active:cursor-grabbing',
   barStart: 'ml-0 rounded-l-[var(--radius-md)] border-l-2',
   barEnd: 'mr-0 rounded-r-[var(--radius-md)] border-r-2',
-  // Reaches over the border and padding of the cell, no seam between two days
+  // Reaches over the border & padding of the cell, no seam between two days
   barRunsIn: '-ml-0.5 sm:-ml-[calc(0.375rem+1px)]',
   barRunsOut: '-mr-0.5 sm:-mr-[calc(0.375rem+1px)]',
   // A band shows no words on a phone
@@ -91,7 +91,7 @@ export const CALENDAR_STYLES = {
   lineTitle:
     'w-full min-w-0 truncate font-medium sm:flex-1 sm:overflow-visible sm:text-clip sm:break-words sm:whitespace-normal',
   entryTime: 'shrink-0 text-micro leading-none font-extrabold tabular-nums text-[var(--color-ink)]',
-  // Time and portrait side by side
+  // Time & portrait side by side
   entryHead: 'flex shrink-0 items-center gap-1',
   face: '!size-4 shrink-0 !text-[0.5rem]',
   // Time sits above the title
@@ -151,7 +151,7 @@ export const CALENDAR_STYLES = {
   // Roll-call panel inside the detail modal
   chipMark: 'h-3 w-3 shrink-0 opacity-80',
   chipMarkRollCall: 'h-4 w-4 opacity-100',
-  // Roll-call cards are roomier and lifted off the grid
+  // Roll-call cards are roomier & lifted off the grid
   entryRollCall:
     'flex-wrap content-start gap-x-2 gap-y-0.5 px-2.5 py-2 text-sm shadow-[var(--shadow-md)] [&>span:first-child]:font-semibold',
   rollCall:

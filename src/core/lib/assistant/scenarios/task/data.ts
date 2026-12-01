@@ -46,7 +46,7 @@ export interface TaskFile {
 }
 
 /**
- * Fresh task and its fields
+ * Fresh task & its fields
  * @param {string} id - Task identifier
  * @return {Promise<TaskFile>} - File
  */
@@ -56,7 +56,7 @@ export const readTaskFile = (id: string): Promise<TaskFile> =>
 
 /**
  * Properties of the form the viewer may change
- * @param {TaskFile} file - Task and fields
+ * @param {TaskFile} file - Task & fields
  * @return {TaskProp[]} - Editable properties
  */
 
@@ -69,7 +69,7 @@ export const editableProps = (file: TaskFile): TaskProp[] =>
 
 /**
  * Options of one field
- * @param {TaskFile} file - Task and fields
+ * @param {TaskFile} file - Task & fields
  * @param {string} key - Field name
  * @return {FieldOption[]} - Options one may pick
  */

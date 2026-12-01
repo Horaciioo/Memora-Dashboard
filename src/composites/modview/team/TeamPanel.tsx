@@ -47,14 +47,14 @@ interface TeamMemberProps {
   isPresent: boolean
   // Coordinating right now
   isCoordinator: boolean
-  // ISO hour planned, coordinators and Responsables only
+  // ISO hour planned, coordinators & Responsables only
   plannedFrom: string | null
   // ISO arrival in the Mod View, none when not connected
   arrivedAt: string | null
 }
 
 /**
- * One teammate: click or right click for Focus and Inspect Mod
+ * One teammate: click or right click for Focus & Inspect Mod
  * @param {TeamMemberProps} props - Member props
  * @return {JSX.Element}
  */

@@ -24,9 +24,9 @@ const channels = (hex: string): number[] => {
 
 /**
  * Water bed, pixel by pixel: depth swells, lighter towards the coasts, light ripples,
- * worked out every few pixels on a large picture and stretched back
+ * worked out every few pixels on a large picture & stretched back
  * @param {Pen} pen - Pen, no transform
- * @param {Object} view - Board, its fit and the pixel step
+ * @param {Object} view - Board, its fit & the pixel step
  * @return {void}
  */
 
@@ -84,7 +84,7 @@ export const paintBed = (
 /**
  * Wave crests: short bright arcs scattered over the water, a dark trough under each
  * @param {Pen} pen - Pen in squares
- * @param {Object} view - Board, look and seed
+ * @param {Object} view - Board, look & seed
  * @return {void}
  */
 
@@ -122,7 +122,7 @@ export const paintCrests = (
 /**
  * Soft shadows of passing clouds
  * @param {Pen} pen - Pen in squares
- * @param {Object} view - Board, look and seed
+ * @param {Object} view - Board, look & seed
  * @return {void}
  */
 

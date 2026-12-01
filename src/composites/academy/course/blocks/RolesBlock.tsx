@@ -14,7 +14,7 @@ export interface RolesBlockProps {
 const SIDE_CENTRES: Record<RoleSide, number> = { left: 27.5, center: 50, right: 72.5 }
 
 /**
- * One box and the line that leads to it
+ * One box & the line that leads to it
  * @param {Object} props - Row
  * @return {JSX.Element}
  */

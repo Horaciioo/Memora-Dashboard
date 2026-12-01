@@ -74,7 +74,7 @@ const shapeOf = (roll: number): GolfDecorShape => {
 }
 
 /**
- * Rounded cubes around and under a hole, evenly spread, the same on every screen
+ * Rounded cubes around & under a hole, evenly spread, the same on every screen
  * @param {GolfHole} hole - Hole
  * @param {Rect[]} taken - Other holes around, kept clear
  * @return {GolfDecorCube[]} - Cubes

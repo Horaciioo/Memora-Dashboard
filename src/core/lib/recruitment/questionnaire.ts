@@ -141,7 +141,7 @@ export const recommendedKeys = (platform: RecruitmentPlatformName): string[] =>
   ).map((question) => question.key)
 
 /**
- * Keys that exist for a platform, unknown ones dropped and the mandatory ones always kept
+ * Keys that exist for a platform, unknown ones dropped & the mandatory ones always kept
  * @param {string[]} keys - Keys submitted
  * @param {RecruitmentPlatformName} platform - Platform of the session
  * @return {string[]} - Valid keys in bank order
@@ -274,7 +274,7 @@ export const secondaryKeys = (question: {
 ]
 
 /**
- * Every question and sub-question of an interview, flat
+ * Every question & sub-question of an interview, flat
  * @param {ResolvedQuestion[]} questions - Questions played
  * @return {AskEntry[]} - Entries in asking order
  */

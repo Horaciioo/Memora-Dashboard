@@ -38,8 +38,8 @@ export interface PlayGroupRoomProps {
 }
 
 /**
- * Group page: members and quests on the left, the chat beside them
- * @param {PlayGroupRoomProps} props - Group, viewer and people the host can call
+ * Group page: members & quests on the left, the chat beside them
+ * @param {PlayGroupRoomProps} props - Group, viewer & people the host can call
  * @return {JSX.Element}
  */
 

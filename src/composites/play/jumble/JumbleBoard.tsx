@@ -25,8 +25,8 @@ export interface JumbleBoardProps {
 }
 
 /**
- * Jumble screen: the mixed letters, the clock, the field and the scores, live
- * @param {JumbleBoardProps} props - Board and table
+ * Jumble screen: the mixed letters, the clock, the field & the scores, live
+ * @param {JumbleBoardProps} props - Board & table
  * @return {JSX.Element}
  */
 

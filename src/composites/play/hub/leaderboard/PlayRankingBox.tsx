@@ -12,7 +12,7 @@ export interface PlayRankingBoxProps extends PlayLeaderboardProps {
 
 /**
  * Ranking in its box: the game picked in a menu, its name written nowhere else
- * @param {PlayRankingBoxProps} props - Games, current game, leaders and reader
+ * @param {PlayRankingBoxProps} props - Games, current game, leaders & reader
  * @return {JSX.Element}
  */
 

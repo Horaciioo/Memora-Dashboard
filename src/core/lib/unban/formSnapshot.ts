@@ -286,9 +286,9 @@ export interface SnapshotCheck {
 }
 
 /**
- * Check a form and clean it
+ * Check a form & clean it
  * @param {unknown} raw - Raw form
- * @return {SnapshotCheck} - Form and rejections
+ * @return {SnapshotCheck} - Form & rejections
  */
 
 export const checkSnapshot = (raw: unknown): SnapshotCheck => {

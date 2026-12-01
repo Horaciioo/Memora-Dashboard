@@ -55,7 +55,7 @@ export function formatDateToISO(dateString: string): string {
  */
 
 export function formatDate(date: Date | string, utc: boolean = true): ReactNode {
-  // Format date and time
+  // Format date & time
   const parsed = new Date(date)
   const formattedDate = parsed.toLocaleDateString(DATE_LOCALE, {
     day: '2-digit',
@@ -99,7 +99,7 @@ export function formatDay(date: Date | string | null | undefined): string {
  * Format a day without its year
  * @param {Date | string} date - Date to format
  * @param {string} [timeZone] - Zone the day is read in, local by default
- * @return {string} - Day and short month
+ * @return {string} - Day & short month
  */
 
 export function formatShortDay(date: Date | string, timeZone?: string): string {
@@ -113,7 +113,7 @@ export function formatShortDay(date: Date | string, timeZone?: string): string {
 /**
  * Format a day with its weekday
  * @param {Date | string} date - Date to format
- * @return {string} - Weekday, day and month
+ * @return {string} - Weekday, day & month
  */
 
 export function formatWeekday(date: Date | string): string {
@@ -126,9 +126,9 @@ export function formatWeekday(date: Date | string): string {
 }
 
 /**
- * Format a day and its time
+ * Format a day & its time
  * @param {Date | string | null | undefined} date - Date to format
- * @return {string} - Day and time
+ * @return {string} - Day & time
  */
 
 export function formatDayTime(date: Date | string | null | undefined): string {
@@ -144,9 +144,9 @@ export function formatDayTime(date: Date | string | null | undefined): string {
 }
 
 /**
- * Format a weekday, its day and its time
+ * Format a weekday, its day & its time
  * @param {Date | string | null | undefined} date - Date to format
- * @return {string} - Weekday, day, month and time
+ * @return {string} - Weekday, day, month & time
  */
 
 export function formatWeekdayTime(date: Date | string | null | undefined): string {
@@ -164,7 +164,7 @@ export function formatWeekdayTime(date: Date | string | null | undefined): strin
 /**
  * Format a wall clock as written, the zone never moves it
  * @param {string | null | undefined} wall - "YYYY-MM-DDTHH:mm"
- * @return {string} - Day and time
+ * @return {string} - Day & time
  */
 
 export function formatWallDayTime(wall: string | null | undefined): string {
@@ -291,7 +291,7 @@ export function formatSince(date: Date | string): string {
 /**
  * Format a time of day
  * @param {Date | string | null | undefined} date - Date to format
- * @return {string} - Hours and minutes
+ * @return {string} - Hours & minutes
  */
 
 export function formatClock(date: Date | string | null | undefined): string {
@@ -326,7 +326,7 @@ export function formatHourMark(date: Date | string): string {
  * Format the gap between two dates
  * @param {Date | string} start - Start
  * @param {Date | string} end - End
- * @return {string} - Hours and minutes
+ * @return {string} - Hours & minutes
  */
 
 export function formatSpan(start: Date | string, end: Date | string): string {

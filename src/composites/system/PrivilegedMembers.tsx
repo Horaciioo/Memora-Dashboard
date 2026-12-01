@@ -12,7 +12,7 @@ export interface PrivilegedMembersProps {
 }
 
 /**
- * Cards of the Admins and the Employés, each opening its full file
+ * Cards of the Admins & the Employés, each opening its full file
  * @param {MemberSummary[]} members - Accounts to list
  * @return {JSX.Element}
  */

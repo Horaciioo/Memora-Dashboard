@@ -16,7 +16,7 @@ import type { LoadedSession } from '@/core/lib/play/room/session'
 import { PlayOutcomes, PlayStatuses } from '@/utils/constants/games/play'
 
 /**
- * Rank the tournament and pay its players
+ * Rank the tournament & pay its players
  * @param {Prisma.TransactionClient} tx - Transaction
  * @param {LoadedSession} last - Last game
  * @return {Promise<PlayJournalInput[]>} - Journal lines

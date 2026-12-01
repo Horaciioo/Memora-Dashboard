@@ -18,7 +18,7 @@ export interface CourseStageProps {
 }
 
 /**
- * The course in focus, large: its photograph, what it teaches and the way in
+ * The course in focus, large: its photograph, what it teaches & the way in
  * @param {CourseStageProps} props - Selected course
  * @return {JSX.Element}
  */

@@ -37,7 +37,7 @@ export interface HandlerContext {
  * @property {'info' | 'warning' | 'error' | 'success'} [level] - Tone
  * @property {unknown} [data] - Structured companion
  * @property {{ page: number, total: number }} [pagination] - Page position
- * @property {string} [target] - Entity and identifier aimed at
+ * @property {string} [target] - Entity & identifier aimed at
  * @property {unknown} [before] - Value before a change
  * @property {unknown} [after] - Value after a change
  * @property {boolean} [reversible] - Can be undone

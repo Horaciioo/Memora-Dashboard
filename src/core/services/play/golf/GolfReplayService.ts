@@ -103,7 +103,7 @@ const rollingBalls = async (
  * @param {GolfTable} table - Locked course
  * @param {GolfRolling} ball - Replayed ball
  * @param {GolfBallOutcome} outcome - New end
- * @param {Object} timing - Stop and old news
+ * @param {Object} timing - Stop & old news
  * @param {Date} timing.restsAt - Ball stops
  * @param {boolean} timing.fellBefore - Fall told before
  * @return {Promise<void>} - Written
@@ -130,7 +130,7 @@ const writeBallEnd = async (
     },
   })
 
-  // Hole and fall told when it stops
+  // Hole & fall told when it stops
   const landed = { sessionId: session.id, hole: game.hole, createdAt: restsAt }
   const { accountId } = player
   if (outcome.isHoled) {
@@ -142,7 +142,7 @@ const writeBallEnd = async (
 }
 
 /**
- * Write the replayed ends and the replay track
+ * Write the replayed ends & the replay track
  * @param {GolfTable} table - Locked course
  * @param {GolfRolling[]} rolling - Replayed balls
  * @param {GolfShotResult} result - Replay

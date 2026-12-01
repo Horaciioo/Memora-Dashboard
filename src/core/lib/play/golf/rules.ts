@@ -173,7 +173,7 @@ export const teleportReach = (): number =>
   (GOLF_SETTINGS.powers.teleport.cells * GOLF_SETTINGS.grid.cell) / 2
 
 /**
- * Spot a ball may teleport to: in its square, on a slab, clear of blocks and bumpers, walls crossed freely
+ * Spot a ball may teleport to: in its square, on a slab, clear of blocks & bumpers, walls crossed freely
  * @param {GolfHole} hole - Hole
  * @param {{ x: number, z: number }} ball - Ball at rest
  * @param {{ x: number, z: number }} spot - Spot asked
@@ -249,7 +249,7 @@ export const scatterSpot = (
 }
 
 /**
- * Angle and length of a pull, zero angle toward +z
+ * Angle & length of a pull, zero angle toward +z
  * @param {number} dx - Shot x
  * @param {number} dz - Shot z
  * @return {{ angle: number, length: number }} - Direction
@@ -287,7 +287,7 @@ export interface GolfAimGesture {
 }
 
 /**
- * Angle of the arrow, the one the ball leaves on: mirrored gesture, twist and sway
+ * Angle of the arrow, the one the ball leaves on: mirrored gesture, twist & sway
  * @param {GolfAimGesture} gesture - Pull
  * @param {Set<GolfPowerName>} [powers] - Powers on the ball
  * @return {number} - Angle
@@ -297,7 +297,7 @@ export const aimOf = (
   { angle, power, seconds, axis = angle }: GolfAimGesture,
   powers: Set<GolfPowerName> = new Set()
 ): number => {
-  // Mirror swaps left and right around the look
+  // Mirror swaps left & right around the look
   const pulled = powers.has(GolfPowers.Mirror) ? 2 * axis - angle : angle
   const twist = powers.has(GolfPowers.Twist) ? GOLF_SETTINGS.powers.twist.turn * seconds : 0
   // Steady drops the sway, never the twist
@@ -308,7 +308,7 @@ export const aimOf = (
 }
 
 /**
- * Arrow and gauge hidden
+ * Arrow & gauge hidden
  * @param {Set<GolfPowerName>} powers - Powers on the ball
  * @return {boolean} - Blind
  */

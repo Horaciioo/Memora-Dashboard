@@ -34,7 +34,7 @@ export interface DerankPickerProps {
 
 /**
  * Pick several people for one gesture
- * @param {DerankPickerProps} props - Options and handlers
+ * @param {DerankPickerProps} props - Options & handlers
  * @return {JSX.Element}
  */
 

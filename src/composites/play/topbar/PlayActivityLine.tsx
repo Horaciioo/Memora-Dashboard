@@ -9,7 +9,7 @@ import { formatSince } from '@/utils/format/time/dates'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Sentence and glyph of one event
+ * Sentence & glyph of one event
  * @param {PlayActivityView} entry - Event
  * @return {{ icon: IconName; text: string }} - Row content
  */

@@ -11,7 +11,7 @@ import { SETTINGS_GROUP_COPY } from '@/declarations/preferences/settings'
 import { PICKER_CARD, PREFERENCE_STYLES } from '@/declarations/ui/variants'
 
 /**
- * Look of Memora: theme, frame and cards, shapes, colour vision
+ * Look of Memora: theme, frame & cards, shapes, colour vision
  * @return {JSX.Element}
  */
 

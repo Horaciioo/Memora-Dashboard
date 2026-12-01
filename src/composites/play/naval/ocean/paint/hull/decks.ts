@@ -63,7 +63,7 @@ const DECKS: Record<NavalDeck, DeckPainter | null> = {
  * @param {Pen} ctx - Pen
  * @param {NavalSkin} skin - Skin
  * @param {NavalDeck} deck - Texture
- * @param {number[]} size - Length and half beam
+ * @param {number[]} size - Length & half beam
  * @return {void}
  */
 

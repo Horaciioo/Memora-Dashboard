@@ -6,7 +6,7 @@ import { recordError } from '@/core/services/system/monitoring/ErrorEventService
 const globalForWatch = globalThis as unknown as { processErrorsWatched?: boolean }
 
 /**
- * Keep unhandled rejections and uncaught exceptions
+ * Keep unhandled rejections & uncaught exceptions
  * @return {void}
  */
 

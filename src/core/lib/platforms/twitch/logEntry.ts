@@ -78,7 +78,7 @@ const kindOf = (action: string, event: Payload): ModerationKind | null => {
  * Read a log line out of an EventSub notification
  * @param {string} type - Subscription type
  * @param {Payload} event - Event
- * @param {{ id: string, at: string }} meta - Notification identifier and time
+ * @param {{ id: string, at: string }} meta - Notification identifier & time
  * @return {PlatformLogEntry | null} - Entry
  */
 

@@ -18,7 +18,7 @@ const clockOf = (hours: string, minutes = '00'): string | null =>
   Number(hours) < 24 && Number(minutes) < 60 ? `${hours.padStart(2, '0')}:${minutes}` : null
 
 /**
- * Day and hour read in a sentence
+ * Day & hour read in a sentence
  * @param {string} text - Typed words
  * @param {string} today - ISO day
  * @return {{ day: string | null, time: string | null }} - Parts found

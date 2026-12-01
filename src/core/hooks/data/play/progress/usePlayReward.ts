@@ -22,7 +22,7 @@ export interface PlayReward {
 }
 
 /**
- * XP and levels won since the room opened
+ * XP & levels won since the room opened
  * @param {PlayProfileView} profile - Profile at page load
  * @return {PlayReward | null} - Reward on screen
  */

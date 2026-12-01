@@ -12,7 +12,7 @@ import { GOLF_SCORECARD } from '@/declarations/ui/variants'
 
 /**
  * Scorecard laid over the course between two holes
- * @param {GolfScorecardProps & Object} props - Cards and timer
+ * @param {GolfScorecardProps & Object} props - Cards & timer
  * @return {JSX.Element}
  */
 

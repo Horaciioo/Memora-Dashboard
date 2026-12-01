@@ -1,5 +1,5 @@
 /**
- * VHS tube of the Glitch hub, card and tile
+ * VHS tube of the Glitch hub, card & tile
  * @type {object}
  */
 
@@ -15,7 +15,7 @@ export const GLITCH_BANNER = {
   // Seconds of one tape loop
   cycle: 7,
   timecode: 'PLAY ▶  00:13:07',
-  // Twin scenes and the spots that differ, in scene units of 400 by 300
+  // Twin scenes & the spots that differ, in scene units of 400 by 300
   differences: [
     { x: 300, y: 70, r: 34 },
     { x: 92, y: 214, r: 30 },

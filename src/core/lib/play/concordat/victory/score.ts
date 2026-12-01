@@ -31,7 +31,7 @@ const rareHeld = (state: ConcordatState, playerId: number): number => {
   ).length
 }
 
-// Points for what a nation built and kept
+// Points for what a nation built & kept
 const achievementsOf = (state: ConcordatState, playerId: number): number => {
   const mine = state.players[playerId - 1]
   const routes = state.routes.filter((route) => route.a === playerId || route.b === playerId).length

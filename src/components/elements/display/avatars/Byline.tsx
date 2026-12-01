@@ -13,8 +13,8 @@ export interface BylineProps {
 }
 
 /**
- * Portrait beside the author, the moment small and italic under the name
- * @param {BylineProps} props - Author, trailing pieces and moment
+ * Portrait beside the author, the moment small & italic under the name
+ * @param {BylineProps} props - Author, trailing pieces & moment
  * @return {JSX.Element}
  */
 

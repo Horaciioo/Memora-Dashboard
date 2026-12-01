@@ -96,7 +96,7 @@ export const JUMBLE_RULES_COPY = {
 export const JUMBLE_HUB = {
   ground: 'play-jumble',
   letters: ['J', 'U', 'M', 'B', 'L', 'E', 'M', 'O', 'T', 'S', 'Q', 'R', 'A', 'I'],
-  // Seconds of one rise, and the gap between two letters
+  // Seconds of one rise, & the gap between two letters
   rise: 13,
   gap: 1,
 } as const

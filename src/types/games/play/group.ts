@@ -80,7 +80,7 @@ export interface PlayGroupMessageView {
 }
 
 /**
- * What the group did together, and what each member brought
+ * What the group did together, & what each member brought
  * @typedef {Object} PlayGroupStatsView
  */
 
@@ -109,7 +109,7 @@ export interface PlayGroupActionView {
 }
 
 /**
- * Statistics and journal of a group
+ * Statistics & journal of a group
  * @typedef {Object} PlayGroupOverview
  */
 

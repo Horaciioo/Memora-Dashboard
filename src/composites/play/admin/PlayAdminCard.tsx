@@ -21,8 +21,8 @@ export interface PlayAdminCardProps {
 }
 
 /**
- * Player row: portrait, name, level and XP, state
- * @param {PlayAdminCardProps} props - Member, Play figures and gestures
+ * Player row: portrait, name, level & XP, state
+ * @param {PlayAdminCardProps} props - Member, Play figures & gestures
  * @return {JSX.Element}
  */
 

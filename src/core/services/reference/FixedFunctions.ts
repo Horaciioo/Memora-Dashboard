@@ -7,7 +7,7 @@ import { FIXED_FUNCTIONS } from '@/declarations/reference/fixed'
 let written: Promise<void> | null = null
 
 /**
- * Write the functions fixed in code onto their rows, grants and teams then find them
+ * Write the functions fixed in code onto their rows, grants & teams then find them
  * @return {Promise<void>} - Written
  */
 

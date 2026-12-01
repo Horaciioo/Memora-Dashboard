@@ -10,7 +10,7 @@ import { queueRefresh } from '@/core/lib/realtime/refresh'
 
 /**
  * Save the trophies pinned on the profile
- * @return {Object} - Saver and pending flag
+ * @return {Object} - Saver & pending flag
  */
 
 export const usePlayPins = () => {

@@ -11,7 +11,7 @@ export type ConcordatDraw = (now: number) => boolean
 const FRAME_MS = 1000 / CONCORDAT_ART.fps
 
 /**
- * Redraw on request only: a frame runs when asked, and again while a draw says it moves
+ * Redraw on request only: a frame runs when asked, & again while a draw says it moves
  * @param {RefObject<ConcordatDraw>} draw - Latest draw
  * @return {() => void} - Request a frame
  */

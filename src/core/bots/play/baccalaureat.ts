@@ -23,7 +23,7 @@ type BacRound = NonNullable<BacBoardView['round']>
 
 /**
  * Word this bot likes, its own order
- * @param {Object} pick - Category and letter
+ * @param {Object} pick - Category & letter
  * @param {string} pick.botId - Bot
  * @param {BaccalaureatCategoryKey} pick.id - Category
  * @param {string} pick.letter - Round letter
@@ -59,7 +59,7 @@ const wrongWord = (id: BaccalaureatCategoryKey, letter: string): string | undefi
   pickOne(BACCALAUREAT_BOT_LEXICON[id].filter((entry) => !fitsLetter(entry, letter)))
 
 /**
- * Words of a round, holes and slips included
+ * Words of a round, holes & slips included
  * @param {BacBoardView} board - Board
  * @param {Object} turn - Bot
  * @param {string} turn.botId - Bot

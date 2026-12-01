@@ -331,7 +331,7 @@ export const cancelSlot = async (
 
   await freeSlot(eventId)
 
-  // Cancelled: the Moderator is told and has to choose again
+  // Cancelled: the Moderator is told & has to choose again
   await syncSeriesMeeting(eventId)
   await moveTask(slot.projectId, accountId, 'todo')
   await notify({

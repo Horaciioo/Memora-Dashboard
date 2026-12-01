@@ -48,10 +48,10 @@ const blockElementOf = (editor: Editor | null, blockId: string): HTMLElement | n
   ) ?? null
 
 /**
- * Who reads the page and where
+ * Who reads the page & where
  * @param {string} pageId - Page id
  * @param {Editor | null} editor - Editor once ready
- * @return {PagePresence} - Presence and gestures
+ * @return {PagePresence} - Presence & gestures
  */
 
 export const usePagePresence = (pageId: string, editor: Editor | null): PagePresence => {

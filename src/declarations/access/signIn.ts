@@ -42,7 +42,7 @@ const SIGN_IN_ERROR_MAP = {
 } satisfies Record<SignInErrorName, { label: string }>
 
 /**
- * Sign-in failures and what each one tells the member
+ * Sign-in failures & what each one tells the member
  * @type {Registry<SignInErrorName, { label: string }>}
  */
 

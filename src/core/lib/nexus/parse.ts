@@ -6,7 +6,7 @@
 export type ParsedArgs = Record<string, string | string[] | true>
 
 /**
- * Command split into its path and arguments
+ * Command split into its path & arguments
  * @typedef {Object} ParsedCommand
  * @property {string[]} path - Dotted segments
  * @property {ParsedArgs} args - Arguments by name
@@ -61,7 +61,7 @@ const fail = (message: string, column: number): ParseResult => ({
  * Read one double quoted value
  * @param {string} text - Whole command
  * @param {number} start - Index of the opening quote
- * @return {{ value: string, end: number } | null} - Value and index after the closing quote
+ * @return {{ value: string, end: number } | null} - Value & index after the closing quote
  */
 
 const readQuoted = (text: string, start: number): { value: string; end: number } | null => {

@@ -24,7 +24,7 @@ interface PlayStatsPageProps {
 }
 
 /**
- * Own progression, one ribbon and box per topic
+ * Own progression, one ribbon & box per topic
  * @param {PlayStatsPageProps} props - Query with the game slug
  * @return {Promise<JSX.Element>} - Stats page
  */

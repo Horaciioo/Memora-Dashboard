@@ -11,7 +11,7 @@ export const LUDO_BOARD = {
     'relative mx-auto my-auto flex w-full flex-col items-center gap-3 px-2 select-none max-md:gap-2 sm:px-0 md:in-[.play-boxfull]:pt-20 max-md:in-[.play-boxfull]:pt-16',
   // Players on a tablet, where the corner card is hidden
   tabletRow: 'lg:hidden',
-  // Board and its corner plates, shifted left on wide screens
+  // Board & its corner plates, shifted left on wide screens
   stage: 'relative lg:-translate-x-10',
   // Plates around the board only on wide screens
   corners: 'max-lg:hidden',
@@ -72,7 +72,7 @@ export const LUDO_PLATE = {
 } as const
 
 /**
- * Phone table: players above and below the board, the die beside the one on turn
+ * Phone table: players above & below the board, the die beside the one on turn
  * @type {Record<string, string>}
  */
 
@@ -122,7 +122,7 @@ export const LUDO_PHONE = {
 export const LUDO_PHONE_ROWS = { top: [0, 1], bottom: [3, 2] } as const
 
 /**
- * Die and pawn pieces
+ * Die & pawn pieces
  * @type {Record<string, string>}
  */
 

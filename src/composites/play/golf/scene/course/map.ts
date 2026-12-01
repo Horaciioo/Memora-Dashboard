@@ -93,7 +93,7 @@ export const courseMap = (layouts: GolfHoleLayout[]): GolfPoint[] => {
  * Other holes of a map, placed around the played one
  * @param {GolfHoleLayout[]} layouts - Holes of the map
  * @param {number} index - Hole played
- * @return {{ rank: number, hole: GolfHole, at: GolfPoint }[]} - Holes and their offsets
+ * @return {{ rank: number, hole: GolfHole, at: GolfPoint }[]} - Holes & their offsets
  */
 
 export const neighboursOf = (

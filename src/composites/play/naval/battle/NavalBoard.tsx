@@ -16,8 +16,8 @@ export interface NavalBoardProps {
 }
 
 /**
- * Naval table: placement first, then the battle and its result
- * @param {NavalBoardProps} props - Board and table
+ * Naval table: placement first, then the battle & its result
+ * @param {NavalBoardProps} props - Board & table
  * @return {JSX.Element}
  */
 

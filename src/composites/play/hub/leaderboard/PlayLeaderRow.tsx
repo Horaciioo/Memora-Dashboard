@@ -15,7 +15,7 @@ export interface PlayLeaderRowProps {
 
 /**
  * One place under the podium, slides in
- * @param {PlayLeaderRowProps} props - Leader and measure
+ * @param {PlayLeaderRowProps} props - Leader & measure
  * @return {JSX.Element}
  */
 

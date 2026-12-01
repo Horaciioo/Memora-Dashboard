@@ -17,7 +17,7 @@ import type { TaskSummary } from '@/types/organisation/tasks'
 import { formatDay } from '@/utils/format/time/dates'
 import { instantToWall } from '@/utils/format/time/zone'
 
-// Task found and read, or the question that finds it
+// Task found & read, or the question that finds it
 type Located = { task: TaskSummary } | { proposal: AssistantProposal }
 
 // Day typed or already read

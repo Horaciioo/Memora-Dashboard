@@ -33,11 +33,11 @@ const readStored = (key: string): Rect | null => {
 }
 
 /**
- * Movable and resizable window
+ * Movable & resizable window
  * @param {string} storageKey - Where the rectangle is kept
  * @param {Rect} initial - First rectangle
  * @param {Bounds} bounds - Size limits
- * @return {FloatingWindowState} - Rectangle and handles
+ * @return {FloatingWindowState} - Rectangle & handles
  */
 
 export const useFloatingWindow = (

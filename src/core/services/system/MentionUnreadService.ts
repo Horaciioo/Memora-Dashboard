@@ -35,7 +35,7 @@ interface MentioningComment {
 /**
  * Find a remark among the three tables that hold them
  * @param {string} id - Comment identifier
- * @return {Promise<MentioningComment | null>} - Remark and where it sits
+ * @return {Promise<MentioningComment | null>} - Remark & where it sits
  */
 
 const locateComment = async (id: string): Promise<MentioningComment | null> => {
@@ -51,7 +51,7 @@ const locateComment = async (id: string): Promise<MentioningComment | null> => {
       : null
   }
 
-  // Recruitment sessions and applications
+  // Recruitment sessions & applications
   const hiring = await prisma.recruitmentComment.findUnique({
     where: { id },
     include: { session: true, candidate: { include: { session: true } } },
@@ -70,7 +70,7 @@ const locateComment = async (id: string): Promise<MentioningComment | null> => {
     }
   }
 
-  // Promotions and juniors
+  // Promotions & juniors
   const academy = await prisma.academyComment.findUnique({
     where: { id },
     include: { junior: { include: { account: true } }, session: true },

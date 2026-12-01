@@ -23,13 +23,13 @@ export interface DayGridProps {
   onPick: (day: string) => void
   onHover: (day: string) => void
   isAnchored: boolean
-  // Opens the month and year wheels
+  // Opens the month & year wheels
   onTitle: () => void
 }
 
 /**
  * Month grid with its header
- * @param {DayGridProps} props - Month, selection and gestures
+ * @param {DayGridProps} props - Month, selection & gestures
  * @return {JSX.Element}
  */
 

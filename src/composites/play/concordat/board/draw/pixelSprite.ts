@@ -51,7 +51,7 @@ const paintOf = (name: ConcordatSpriteName, color: readonly number[]): HTMLCanva
 }
 
 /**
- * Draw a pixel sprite centred on a point and turned along its heading, edges kept hard
+ * Draw a pixel sprite centred on a point & turned along its heading, edges kept hard
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatSpriteName} name - Sprite
  * @param {readonly number[]} color - Nation colour

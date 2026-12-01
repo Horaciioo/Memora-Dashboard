@@ -5,7 +5,7 @@ import type { StopGoBoardView } from '@/core/lib/play/stopgo'
  * Every move of a Stop & Go player, each one carrying the turn it was meant for
  * @param {string} sessionId - Race
  * @param {StopGoBoardView} board - Board as the reader gets it
- * @return {Object} - Moves and the saving flag
+ * @return {Object} - Moves & the saving flag
  */
 
 export const useStopGoPlay = (sessionId: string, board: StopGoBoardView) => {

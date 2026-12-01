@@ -32,7 +32,7 @@ const idOf = (ids: Map<string, string>, name: string | null): string | null =>
  */
 
 const writeLibrary = async (): Promise<void> => {
-  // Functions fixed in code, a new one opens everywhere and the teams follow the functions held
+  // Functions fixed in code, a new one opens everywhere & the teams follow the functions held
   await ensureFixedFunctions()
   await openNewFunctions()
   await syncFunctionTeams()

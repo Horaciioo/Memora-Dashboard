@@ -69,7 +69,7 @@ const bestLetter = (candidates: string[], free: string[]): string => {
 }
 
 /**
- * Suspens bot, reasons on the dictionary and slips by level
+ * Suspens bot, reasons on the dictionary & slips by level
  * @type {PlayBotStrategy}
  */
 

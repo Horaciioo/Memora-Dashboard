@@ -32,7 +32,7 @@ export interface RequestsTabProps {
 }
 
 /**
- * Filters and the plain list of requests, a row opens the person's page
+ * Filters & the plain list of requests, a row opens the person's page
  * @param {RequestsTabProps} props - Perimeter
  * @return {JSX.Element}
  */

@@ -9,7 +9,7 @@ import { SPLASH_FLAGS, SPLASH_STORAGE_KEY, SPLASH_TIMING } from '@/declarations/
 export type SplashPhase = 'intro' | 'exit' | 'done'
 
 /**
- * Page loaded and quiet
+ * Page loaded & quiet
  * @return {boolean} - True once settled
  */
 
@@ -18,7 +18,7 @@ const usePageSettled = (): boolean => {
   const [isLoaded, setLoaded] = useState(false)
   const [isSettled, setSettled] = useState(false)
 
-  // Document and fonts
+  // Document & fonts
   useEffect(() => {
     const markLoaded = () => void document.fonts.ready.then(() => setLoaded(true))
 
@@ -46,7 +46,7 @@ const readArmed = () => document.documentElement.dataset.splash !== undefined
 
 /**
  * Splash lifecycle
- * @return {{ phase: SplashPhase, skip: () => void }} - State and skip
+ * @return {{ phase: SplashPhase, skip: () => void }} - State & skip
  */
 
 export const useSplash = () => {
@@ -62,7 +62,7 @@ export const useSplash = () => {
   if (!isArmed || isReleased) phase = 'done'
   else if (isDue) phase = 'exit'
 
-  // Minimum and maximum
+  // Minimum & maximum
   useEffect(() => {
     if (phase !== 'intro') return
 

@@ -31,7 +31,7 @@ const leftOf = (entry: GolfActiveEntry, now: number): number | null =>
 
 /**
  * One power acting
- * @param {Object} props - Entry and caster
+ * @param {Object} props - Entry & caster
  * @return {JSX.Element}
  */
 
@@ -98,8 +98,8 @@ const ActiveItem = ({
 }
 
 /**
- * Powers acting on the viewer's ball and on the map, caster photo on each
- * @param {Object} props - Board and players
+ * Powers acting on the viewer's ball & on the map, caster photo on each
+ * @param {Object} props - Board & players
  * @param {GolfBoardState} props.board - Board
  * @param {GolfFace[]} props.faces - Players
  * @param {string} props.viewerId - Own or watched ball

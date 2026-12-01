@@ -23,7 +23,7 @@ export interface PlayLeaveDialogProps {
 
 /**
  * Give up or end question in the arcade look
- * @param {PlayLeaveDialogProps} props - Copy, pending flag and handlers
+ * @param {PlayLeaveDialogProps} props - Copy, pending flag & handlers
  * @return {JSX.Element}
  */
 

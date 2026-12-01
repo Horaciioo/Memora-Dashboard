@@ -56,8 +56,8 @@ interface DecisionStepProps {
 }
 
 /**
- * The submitted check-in of one junior and the buttons deciding it
- * @param {DecisionStepProps} props - Junior and where the queue stands
+ * The submitted check-in of one junior & the buttons deciding it
+ * @param {DecisionStepProps} props - Junior & where the queue stands
  * @return {JSX.Element}
  */
 

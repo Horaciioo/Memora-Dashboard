@@ -134,7 +134,7 @@ export interface PeriodRows {
 
 /**
  * Read a promotion row the way the periods reason about it
- * @param {PeriodRows} rows - Promotion with its juniors and their check-ins
+ * @param {PeriodRows} rows - Promotion with its juniors & their check-ins
  * @return {PeriodInput} - Periods input
  */
 
@@ -154,7 +154,7 @@ export const toPeriodInput = ({ startsAt, secondPeriodAt, juniors }: PeriodRows)
 
 /**
  * Resolve the dated periods of a promotion
- * @param {PeriodInput} input - Promotion and its juniors
+ * @param {PeriodInput} input - Promotion & its juniors
  * @return {PromotionPeriod[]} - Periods that exist, in order
  */
 

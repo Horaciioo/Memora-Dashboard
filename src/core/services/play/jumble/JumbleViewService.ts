@@ -25,7 +25,7 @@ export const jumbleBoards = async (session: EngineSession) => {
   const totalMs = game ? game.endsAt.getTime() - game.startsAt.getTime() : SECOND_MS
   const current = rounds.find((entry) => entry.round === game?.round)
 
-  // Everyone seated, plus whoever scored and left
+  // Everyone seated, plus whoever scored & left
   const accounts = [
     ...new Set([...session.players, ...rounds.flatMap((entry) => entry.solverId ?? [])]),
   ]

@@ -28,7 +28,7 @@ export const ACADEMY_COPY = {
   glossaryEmpty: 'Aucun mot ne correspond.',
   tabGlossary: 'Lexique',
   sessionAdd: 'Ouvrir une session',
-  // {function} and {number} fill in
+  // {function} & {number} fill in
   sessionTitle: 'Mod. {function} #{number}',
   attachedRecruitment: 'Recrutement rattaché',
   emptyTitle: 'Aucune session',

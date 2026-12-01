@@ -56,7 +56,7 @@ export const Sparks = () => (
 )
 
 /**
- * Rays, halo and floor shared by every poster
+ * Rays, halo & floor shared by every poster
  * @param {object} props - Tone token
  * @return {JSX.Element}
  */

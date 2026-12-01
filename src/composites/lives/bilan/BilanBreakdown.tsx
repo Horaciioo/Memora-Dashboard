@@ -11,7 +11,7 @@ import { CHART } from '@/declarations/ui/variants'
 export interface BilanBreakdownProps {
   insights: LiveInsights
   byKind: LiveReport['byKind']
-  // Viewer pseudonyms and reasons stay with the team
+  // Viewer pseudonyms & reasons stay with the team
   withDetail: boolean
 }
 
@@ -19,7 +19,7 @@ export interface BilanBreakdownProps {
  * Where the gestures went: families, origin, reasons, repeat offenders
  * @param {LiveInsights} insights - Insights
  * @param {LiveReport['byKind']} byKind - Gestures per kind
- * @param {boolean} withDetail - Reasons and pseudonyms shown
+ * @param {boolean} withDetail - Reasons & pseudonyms shown
  * @return {JSX.Element}
  */
 

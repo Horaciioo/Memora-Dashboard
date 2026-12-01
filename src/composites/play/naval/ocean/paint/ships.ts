@@ -11,7 +11,7 @@ import { hullOf } from '@/declarations/play/naval/fleets'
 import { NAVAL_WATER } from '@/declarations/play/naval/skins'
 
 /**
- * Ship to paint and its state
+ * Ship to paint & its state
  * @typedef {Object} OceanShip
  * @property {boolean} [isKnown] - Silhouette shown before it sinks
  * @property {number} [sinkFrom] - Clock it starts to sink
@@ -42,7 +42,7 @@ export const sunkOf = ({ isWreck, sinkFrom }: OceanShip, now: number): number =>
 }
 
 /**
- * Pose of a ship: centre and angle
+ * Pose of a ship: centre & angle
  * @param {OceanFrame} frame - Frame
  * @param {NavalShip} ship - Ship
  * @return {{ x: number; y: number; angle: number }} - Pose

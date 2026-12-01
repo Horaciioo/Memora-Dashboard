@@ -9,7 +9,7 @@ import type { ExerciseBlock } from '@/declarations/academy/curriculum/types'
  * @property {ExerciseResult | undefined} result - Last check
  * @property {boolean} isSaving - Check being saved
  * @property {(answer: ExerciseAnswer) => void} onAnswer - Change the answer
- * @property {(answer?: ExerciseAnswer) => void} onCheck - Score and save
+ * @property {(answer?: ExerciseAnswer) => void} onCheck - Score & save
  * @property {() => void} onRetry - Reopen after a miss
  */
 

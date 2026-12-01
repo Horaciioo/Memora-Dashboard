@@ -50,7 +50,7 @@ export const RecapDeck = () => {
 
   const isDone = Boolean(recap) && isShown && cards.length === 0
 
-  // Everything handled, the deck says so then leaves and the kept window goes with it
+  // Everything handled, the deck says so then leaves & the kept window goes with it
   useEffect(() => {
     if (!isDone) return
 

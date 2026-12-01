@@ -10,7 +10,7 @@ export const COURSE_SCENE = {
   context: `mx-auto w-full max-w-6xl ${COURSE_PANEL} p-6 text-lg leading-relaxed sm:p-8`,
   // The whole exercise breaks out, its parts share one centred width
   wide: 'course-wide py-16',
-  // Context, stage and questions, well apart
+  // Context, stage & questions, well apart
   flow: 'flex flex-col gap-14',
   column: 'w-full',
   // Reading width, the stage may go wider

@@ -30,7 +30,7 @@ const RING_COLOURS: Record<string, string> = {
 
 /**
  * Concentric rings of the decisions given
- * @param {MyDecisionsProps} props - Outcomes and their counts
+ * @param {MyDecisionsProps} props - Outcomes & their counts
  * @return {JSX.Element}
  */
 

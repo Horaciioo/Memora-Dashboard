@@ -22,7 +22,7 @@ export const AssigneeFilters = {
  * @property {string} [from] - ISO first day of submission
  * @property {string} [to] - ISO last day of submission
  * @property {string} [discordId] - Exact Discord identifier
- * @property {string} [q] - Text looked for in reference and Discord names
+ * @property {string} [q] - Text looked for in reference & Discord names
  * @property {string} [cursor] - Identifier the page follows
  * @property {number} [limit] - Page size
  */

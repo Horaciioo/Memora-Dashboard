@@ -95,7 +95,7 @@
   animation: play-croquis-pop 460ms var(--motion-ease-out);
 }
 
-/* Time bar drains and reddens */
+/* Time bar drains & reddens */
 .play-croquis-clock {
   position: relative;
   transform-origin: left center;
@@ -151,7 +151,7 @@
   }
 }
 
-/* Found banner and revealed word pop in */
+/* Found banner & revealed word pop in */
 .play-croquis-found,
 .play-croquis-gain {
   animation: play-croquis-pop 520ms var(--motion-ease-out);

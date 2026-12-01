@@ -116,7 +116,7 @@ const deliver = async (input: SendMailInput) => {
 }
 
 /**
- * Send one mail and keep a line of it, never throws
+ * Send one mail & keep a line of it, never throws
  * @param {SendMailInput} input - The send
  * @return {Promise<SendMailResult>} - How it ended
  */

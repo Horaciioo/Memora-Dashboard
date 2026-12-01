@@ -15,7 +15,7 @@ import type { NexusAuditStatus, Prisma } from '@prisma/client'
  * @property {string | null} level - Level of the command
  * @property {NexusAuditStatus} status - Outcome
  * @property {string} [refusal] - Pipeline step that refused
- * @property {string} [target] - Entity and identifier aimed at
+ * @property {string} [target] - Entity & identifier aimed at
  * @property {unknown} [before] - Masked value before
  * @property {unknown} [after] - Masked value after
  * @property {boolean} [reversible] - Can be undone
@@ -85,7 +85,7 @@ export interface AuditFilter {
 /**
  * Read a page of the audit, newest first
  * @param {AuditFilter} filter - Filters
- * @return {Promise<{ rows: object[], total: number }>} - Lines and count
+ * @return {Promise<{ rows: object[], total: number }>} - Lines & count
  */
 
 export const readAudit = async (filter: AuditFilter) => {

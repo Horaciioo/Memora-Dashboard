@@ -115,7 +115,7 @@ export const ASSISTANT_FILLERS = [
 ] as const
 
 /**
- * Articles and joiners
+ * Articles & joiners
  * @type {string[]}
  */
 
@@ -251,7 +251,7 @@ export const ASSISTANT_PERIOD_UNITS: Record<string, number> = {
 }
 
 /**
- * Month names and their short forms
+ * Month names & their short forms
  * @type {Record<string, number>}
  */
 

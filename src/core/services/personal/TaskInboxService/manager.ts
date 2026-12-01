@@ -17,7 +17,7 @@ import { parkourTask } from '@/core/services/personal/TaskInboxService/academy'
 
 /**
  * Read what the PIM journey waits on from a responsable: referents, PIM starts, launches,
- * decisions and the second period
+ * decisions & the second period
  * @param {SessionUser} viewer - Signed-in member
  * @param {PermissionHelpers} access - Permission helpers
  * @return {Promise<HomeTask[]>} - Tasks
@@ -66,7 +66,7 @@ export const managerTasks = async (
     }
   }
 
-  // One launch per promotion where some are ready and the others still on their form
+  // One launch per promotion where some are ready & the others still on their form
   const sessions = new Set(standings.map((standing) => standing.sessionId))
   for (const sessionId of sessions) {
     const seats = standings.filter((standing) => standing.sessionId === sessionId)
@@ -130,7 +130,7 @@ export const managerTasks = async (
 }
 
 /**
- * Candidates the member interviewed and still owes a bilan for
+ * Candidates the member interviewed & still owes a bilan for
  * @param {string} accountId - Recruiter
  * @return {Promise<HomeTask[]>} - One task per bilan missing
  */
@@ -185,7 +185,7 @@ export const reportTasks = async (
   viewer: SessionUser,
   access: PermissionHelpers
 ): Promise<HomeTask[]> => {
-  // A report only leads where the viewer may open it, and parents are not inherited
+  // A report only leads where the viewer may open it, & parents are not inherited
   if (!access.canAll([Permissions.LiveRead, Permissions.LiveLogRead])) return []
 
   const unread = (await unreadReports(viewer.id)).filter((report) => report.targetId)

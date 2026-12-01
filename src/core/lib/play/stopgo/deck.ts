@@ -61,7 +61,7 @@ export const shuffle = <T>(cards: T[], random: Random): T[] => {
 }
 
 /**
- * Pile and discard
+ * Pile & discard
  * @typedef {Object} StopGoPiles
  * @property {StopGoCard[]} pile - Draw pile, top last
  * @property {StopGoCard[]} discard - Discard, top last
@@ -114,7 +114,7 @@ const pickIndex = (pile: StopGoCard[], kmShare: number | undefined, random: Rand
  * @param {number} maxReshuffles - Reshuffle cap
  * @param {Random} random - Random source
  * @param {number} [kmShare] - Share of distance cards among the cards drawn, 0 to 1
- * @return {StopGoDraw} - Card and piles
+ * @return {StopGoDraw} - Card & piles
  */
 
 export const draw = (

@@ -8,14 +8,14 @@ import { OBSERVE_SUCCESS } from '@/declarations/ui/blocks'
 import { cn } from '@/utils/classnames'
 
 export interface ObserveBoxProps {
-  // Seat just taken, the check and the box play their entrance
+  // Seat just taken, the check & the box play their entrance
   justJoined: boolean
   onStop: () => void
   onQuestionnaire: () => void
 }
 
 /**
- * Green card of an observer: stop observing, and below a divider the questionnaire
+ * Green card of an observer: stop observing, & below a divider the questionnaire
  * @param {boolean} justJoined - Plays the entrance
  * @param {() => void} onStop - Asks to leave the seat
  * @param {() => void} onQuestionnaire - Opens the questions

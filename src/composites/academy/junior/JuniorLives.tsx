@@ -12,7 +12,7 @@ import { PresenceOutcomes } from '@/utils/constants/organisation/meetings'
 import { formatDay, formatHourMark } from '@/utils/format/time/dates'
 
 /**
- * Lives the junior was called on since their PIM began, with who came and who did not
+ * Lives the junior was called on since their PIM began, with who came & who did not
  * @return {JSX.Element}
  */
 

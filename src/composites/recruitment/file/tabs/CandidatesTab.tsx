@@ -40,7 +40,7 @@ import type { CandidateView } from '@/types/organisation/recruitment'
 import { formatDayTime } from '@/utils/format/time/dates'
 
 /**
- * Candidates of the session, filtered and sorted
+ * Candidates of the session, filtered & sorted
  * @return {JSX.Element}
  */
 

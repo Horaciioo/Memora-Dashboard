@@ -25,7 +25,7 @@ export const HURDLE_FIELDS: FieldDefinition[] = [
 ]
 
 /**
- * Keep what the member shared as a note of the system on their file and tell their responsables
+ * Keep what the member shared as a note of the system on their file & tell their responsables
  * @param {Object} member - Signed-in member
  * @param {string} member.id - Account identifier
  * @param {string[]} member.youtuberIds - Creators of the member

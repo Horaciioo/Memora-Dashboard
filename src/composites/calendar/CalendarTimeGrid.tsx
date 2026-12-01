@@ -95,7 +95,7 @@ const rowOf = (minute: number): number =>
   )
 
 /**
- * Day and minute under a pointer
+ * Day & minute under a pointer
  * @param {PointerEvent | DragEvent} event - Board event
  * @return {{ day: string, minute: number } | null} - Null off a column
  */
@@ -148,7 +148,7 @@ interface DayItem {
 }
 
 /**
- * Day and week board
+ * Day & week board
  * @param {CalendarTimeGridProps} props - Days
  * @return {JSX.Element}
  */

@@ -16,7 +16,7 @@ export const rankPlayers = (players: ConcordatBoardPlayer[]): ConcordatBoardPlay
   )
 
 /**
- * Seats and the best countries, tribes left out of the lists
+ * Seats & the best countries, tribes left out of the lists
  * @param {ConcordatBoardPlayer[]} players - Nations
  * @param {number} limit - Nations shown at most, seats always
  * @return {ConcordatBoardPlayer[]} - Best first

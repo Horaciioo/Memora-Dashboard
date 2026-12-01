@@ -11,7 +11,7 @@ const { fire } = war
 
 const sprites = new Map<string, HTMLCanvasElement>()
 
-// Crater in hard pixels, a dark core and a ragged scorched rim, painted once per kind
+// Crater in hard pixels, a dark core & a ragged scorched rim, painted once per kind
 const SCAR_PIXELS = 28
 
 const scarSprite = (kind: 'blast' | 'wreck'): HTMLCanvasElement => {
@@ -40,7 +40,7 @@ const scarSprite = (kind: 'blast' | 'wreck'): HTMLCanvasElement => {
 }
 
 /**
- * Scorched ground: craters, wrecks and strafed lines, with embers while they are young
+ * Scorched ground: craters, wrecks & strafed lines, with embers while they are young
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}
@@ -87,7 +87,7 @@ export const drawScars = (context: CanvasRenderingContext2D, scene: ConcordatSce
   }
 }
 
-// One explosion: flash, fireball, shock ring, rising smoke, sparks and a cap for heavy ones
+// One explosion: flash, fireball, shock ring, rising smoke, sparks & a cap for heavy ones
 const drawBurst = (
   context: CanvasRenderingContext2D,
   scene: ConcordatScene,
@@ -139,7 +139,7 @@ const drawBurst = (
     }
   }
 
-  // Smoke puffs rise and spread
+  // Smoke puffs rise & spread
   const smokeLife = Math.max(0, (life - 0.08) / 0.92)
   for (let index = 0; index < spec.puffs; index++) {
     const angle = hashOf(burst.seed, index * 3) * Math.PI * 2
@@ -171,7 +171,7 @@ const drawBurst = (
     )
   }
 
-  // Sparks and debris with a little gravity
+  // Sparks & debris with a little gravity
   if (life < 0.45) {
     const t = life / 0.45
     for (let index = 0; index < spec.sparks; index++) {
@@ -186,7 +186,7 @@ const drawBurst = (
 }
 
 /**
- * Every live explosion and the flash of each launch
+ * Every live explosion & the flash of each launch
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}

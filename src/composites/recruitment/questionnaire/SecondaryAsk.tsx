@@ -23,7 +23,7 @@ export interface SecondaryAskProps {
 }
 
 /**
- * Sub-question shown in the open, with its own reaction and skip
+ * Sub-question shown in the open, with its own reaction & skip
  * @param {string} prompt - What is asked
  * @param {AnswerState | undefined} answer - What was written
  * @param {boolean} [disabled] - Blocks writing

@@ -18,7 +18,7 @@ export const GLITCH_SHAPES = [
 
 export type GlitchShapeName = (typeof GLITCH_SHAPES)[number]
 
-// Figures and capitals used as labels
+// Figures & capitals used as labels
 const DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
 const NUMBERS = ['12', '21', '24', '42', '36', '63', '57', '75', '88', '38', '90', '19']
 const LETTERS = ['A', 'B', 'D', 'E', 'F', 'G', 'H', 'K', 'M', 'N', 'P', 'Q', 'R', 'S', 'X', 'Z']

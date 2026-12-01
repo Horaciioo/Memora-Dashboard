@@ -8,11 +8,11 @@ import { cn } from '@/utils/classnames'
 
 // Grid stroke, cell units
 const LINE = 0.025
-// Rounded tile: gap and corner radius, cell units
+// Rounded tile: gap & corner radius, cell units
 const TILE = { gap: 0.05, radius: 0.24 }
 // Phone: square tiles edge to edge
 const FLAT_TILE = { gap: 0, radius: 0 }
-// Yard inset and hole size, cell units
+// Yard inset & hole size, cell units
 const YARD_INSET = 0.55
 const HOLE = 0.48
 // Star radii, cell units
@@ -77,7 +77,7 @@ const CornerArt = ({ corner, shown }: { corner: number; shown: number }) => {
 
   return (
     <g transform={`rotate(${corner * 90} ${middle} ${middle})`}>
-      {/* Yard and its holes */}
+      {/* Yard & its holes */}
       <rect
         width={size}
         height={size}
@@ -104,7 +104,7 @@ const CornerArt = ({ corner, shown }: { corner: number; shown: number }) => {
         />
       ))}
 
-      {/* Start square and coloured lane */}
+      {/* Start square & coloured lane */}
       {[[startRow, startColumn] as const, ...LUDO_LAYOUT.lane].map(([row, column]) => (
         <rect
           key={`${row}:${column}`}
@@ -155,7 +155,7 @@ const Tile = ({ at: [y, x] }: { at: readonly [number, number] }) => {
 }
 
 /**
- * Board drawn in cell units: yards, track, lanes, centre, arrows and stars
+ * Board drawn in cell units: yards, track, lanes, centre, arrows & stars
  * @param {Object} props - Board
  * @param {LudoMap} props.map - Board drawn
  * @param {number} props.turns - Corner steps toward the viewer
@@ -235,7 +235,7 @@ export const LudoBoardDrawing = ({
               fill={`url(#${gold})`}
               className={cn(LUDO_BOARD.starCell, isLit && LUDO_BOARD.starLit)}
             />
-            {/* Soft rounded star: pale when free, gilded and swollen when held, its points left showing around the pawn */}
+            {/* Soft rounded star: pale when free, gilded & swollen when held, its points left showing around the pawn */}
             <polygon
               points={starPoints(x, y)}
               fill={isLit ? `url(#${gold})` : 'var(--play-ludo-star)'}
@@ -264,7 +264,7 @@ export const LudoBoardDrawing = ({
                 kind === 'bonus' ? 'ludo-mark-bonus' : 'ludo-mark-malus'
               )}
             >
-              {/* Bonus is a round violet disc, malus a red diamond: shape and tone both differ */}
+              {/* Bonus is a round violet disc, malus a red diamond: shape & tone both differ */}
               {kind === 'bonus' ? (
                 <circle r="0.43" />
               ) : (

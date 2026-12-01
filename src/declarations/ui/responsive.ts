@@ -93,7 +93,7 @@ export interface HeldRoutes {
  */
 
 export const heldRoutes = (environment: Environment): HeldRoutes =>
-  // Only the dev branch exposes the trainings on a phone, Play and Lives open everywhere
+  // Only the dev branch exposes the trainings on a phone, Play & Lives open everywhere
   environment === 'dev' ? { phone: [], laptop: [] } : { phone: [ROUTES.trainings], laptop: [] }
 
 /**

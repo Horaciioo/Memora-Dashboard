@@ -17,7 +17,7 @@ export interface BirthdayPickerProps {
 }
 
 /**
- * Day, month and year of a birth date, years going far enough back
+ * Day, month & year of a birth date, years going far enough back
  * @param {BirthdayPickerProps} props - Handler
  * @return {JSX.Element}
  */

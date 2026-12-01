@@ -128,7 +128,7 @@ export const liftBan = async (discordId: string): Promise<BanView> =>
   toBan(await prisma.recruitmentBan.delete({ where: { discordId }, include: BAN_INCLUDE }))
 
 /**
- * Keep the file of a barred candidate to the responsables and above
+ * Keep the file of a barred candidate to the responsables & above
  * @param {string} candidateId - Candidate identifier
  * @param {boolean} canManage - Viewer is a responsable or above
  * @return {Promise<void>} - Resolves when the file may be changed

@@ -78,7 +78,7 @@ export const readAnswerPatch = (raw: Record<string, unknown>): AnswerPatch => {
  * @param {string} questionKey - Question of the bank
  * @param {AnswerPatch} patch - Fields changed
  * @param {AccessScope} scope - Perimeter
- * @return {Promise<{ sessionId: string, created: boolean }>} - Session and whether the row is new
+ * @return {Promise<{ sessionId: string, created: boolean }>} - Session & whether the row is new
  */
 
 export const saveAnswer = async (
@@ -129,7 +129,7 @@ export const readInterviewPatch = (raw: Record<string, unknown>): InterviewPatch
 }
 
 /**
- * Write the register, the start and the verdict of an interview
+ * Write the register, the start & the verdict of an interview
  * @param {string} candidateId - Candidate identifier
  * @param {InterviewPatch} patch - Fields changed
  * @param {AccessScope} scope - Perimeter

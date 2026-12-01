@@ -23,7 +23,7 @@ export interface FeatureClosedProps {
 /**
  * Screen standing in for a page whose feature is switched off
  * @param {string} featureKey - Closed feature
- * @param {ClosedFeatures[string]} verdict - Position and message
+ * @param {ClosedFeatures[string]} verdict - Position & message
  * @return {JSX.Element}
  */
 

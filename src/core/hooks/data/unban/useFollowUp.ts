@@ -10,7 +10,7 @@ import type { PublicRequestView } from '@/types/live/unban'
  * Follow-up kept fresh by reading it again whenever the person comes back to the tab
  * @param {string} slug - Creator segment
  * @param {PublicRequestView} initial - View the server rendered
- * @return {{ view: PublicRequestView, hasFailed: boolean }} - Latest view and whether the last refresh failed
+ * @return {{ view: PublicRequestView, hasFailed: boolean }} - Latest view & whether the last refresh failed
  */
 
 export const useFollowUp = (

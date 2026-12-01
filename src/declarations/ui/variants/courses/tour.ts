@@ -1,10 +1,10 @@
 /**
- * Admission chat, Memora writes and the member answers
+ * Admission chat, Memora writes & the member answers
  * @type {Record<string, string>}
  */
 
 export const TOUR_CHAT = {
-  // The frame ground, the portrait and the window standing on it as the app does
+  // The frame ground, the portrait & the window standing on it as the app does
   root: 'overlay-enter fixed inset-0 z-[55] flex flex-col gap-3 overflow-hidden bg-[image:var(--gradient-page)] p-[var(--tour-inset)] lg:block lg:p-0',
   figure:
     'relative h-36 shrink-0 overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-surface-sunken)] shadow-[var(--shadow-md)] lg:absolute lg:inset-y-[var(--tour-inset)] lg:left-[var(--tour-inset)] lg:h-auto lg:w-[var(--tour-photo)]',
@@ -20,10 +20,10 @@ export const TOUR_CHAT = {
   tab: 'welcome-tab',
   tabLetter:
     'text-[min(1.9rem,3.6dvh)] leading-[0.95] font-bold tracking-wide text-[var(--color-ink)] uppercase',
-  // The conversation fills the window and follows its own course
+  // The conversation fills the window & follows its own course
   scroll: 'min-h-0 flex-1 overflow-y-auto px-5 py-8 sm:px-10 lg:px-14',
   column: 'mx-auto flex w-full max-w-3xl flex-col gap-2',
-  // Discord's way: portrait, then the speaker's name and his messages under it
+  // Discord's way: portrait, then the speaker's name & his messages under it
   group: 'replica-message-in flex w-full gap-3 sm:gap-4',
   groupBreak: 'mt-5',
   avatar: 'flex h-8 w-8 shrink-0 items-start justify-center sm:h-10 sm:w-10',
@@ -92,7 +92,7 @@ export const TOUR_CHAT = {
 } as const
 
 /**
- * Cards of the presentation and the absence demonstration
+ * Cards of the presentation & the absence demonstration
  * @type {Record<string, string>}
  */
 
@@ -127,7 +127,7 @@ export const TOUR_DECK = {
 } as const
 
 /**
- * Dimmed page, lit part and the bubble speaking about it
+ * Dimmed page, lit part & the bubble speaking about it
  * @type {Record<string, string>}
  */
 

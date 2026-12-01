@@ -7,13 +7,13 @@ import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import type { PlayAdminLogPage } from '@/types/games/play/admin'
 
-// Journal refreshes now and then
+// Journal refreshes now & then
 const STALE_MS = 15000
 
 /**
  * One page of the Play journal for the filters chosen, the previous page shown while the next loads
  * @param {Record<string, string>} filters - q, period, type, player, page
- * @return {{ data: PlayAdminLogPage | undefined, isLoading: boolean, isError: boolean }} - Page and state
+ * @return {{ data: PlayAdminLogPage | undefined, isLoading: boolean, isError: boolean }} - Page & state
  */
 
 export const usePlayAdminLogs = (filters: Record<string, string>) => {

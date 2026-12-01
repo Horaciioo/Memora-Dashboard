@@ -75,12 +75,12 @@ export interface ModViewState {
   readOnly?: boolean
   // Memora ranks by Twitch user identifier
   roster?: Record<string, MemoraRank>
-  // Role and functions of the same accounts, for their glyphs
+  // Role & functions of the same accounts, for their glyphs
   emblems?: Record<string, SeatEmblem>
 }
 
 /**
- * Role and held functions of a linked member, what their glyphs are drawn from
+ * Role & held functions of a linked member, what their glyphs are drawn from
  * @typedef {Object} SeatEmblem
  * @property {MemberRoleName} role - Hierarchy level
  * @property {{ kind: FunctionKindName, icon: string | null }[]} functions - Held functions, principal first

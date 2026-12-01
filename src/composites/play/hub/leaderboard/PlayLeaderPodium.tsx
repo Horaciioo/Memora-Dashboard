@@ -24,7 +24,7 @@ export interface PlayLeaderPodiumProps {
 
 /**
  * Top three on animated steps, rising when the ranking shows
- * @param {PlayLeaderPodiumProps} props - Leaders, measure and reader
+ * @param {PlayLeaderPodiumProps} props - Leaders, measure & reader
  * @return {JSX.Element}
  */
 

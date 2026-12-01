@@ -1,7 +1,7 @@
 import type { Pen } from '@/composites/play/naval/world/pen'
 
 /**
- * Plume of smoke: puffs swelling and fading along the wind, lit from below
+ * Plume of smoke: puffs swelling & fading along the wind, lit from below
  * @param {Pen} pen - Pen
  * @param {Object} plume - Plume
  * @param {number} plume.x - Source column

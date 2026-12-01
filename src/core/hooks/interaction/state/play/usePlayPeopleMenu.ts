@@ -38,7 +38,7 @@ export interface PlayPeopleTable {
 
 /**
  * Right-click menu on someone at a table: moves, stats, profile, split by dividers
- * @param {PlayPeopleTable} table - Game and reader
+ * @param {PlayPeopleTable} table - Game & reader
  * @return {(person: PlayPerson) => MenuItem[]} - Menu of a person
  */
 

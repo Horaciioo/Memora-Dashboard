@@ -59,7 +59,7 @@ export type DropSpot = { column: string; index: number } | { newColumnAt: number
 // Smallest share a window or column keeps
 export const MIN_WEIGHT = 0.25
 
-// Step of the grow and shrink gestures
+// Step of the grow & shrink gestures
 export const SCALE_STEP = 1.25
 
 /**
@@ -246,7 +246,7 @@ export const shownColumns = (
  * Take a window out of its column
  * @param {ModLayout} layout - Layout
  * @param {ModViewWindow} id - Window
- * @return {{ layout: ModLayout, taken: LayoutWindow | null }} - Layout and the window
+ * @return {{ layout: ModLayout, taken: LayoutWindow | null }} - Layout & the window
  */
 
 const take = (layout: ModLayout, id: ModViewWindow) => {

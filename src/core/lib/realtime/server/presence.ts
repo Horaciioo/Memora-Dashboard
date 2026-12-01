@@ -41,12 +41,12 @@ const globalForPresence = globalThis as unknown as {
 }
 
 const rooms = (globalForPresence.presenceRooms ??= new Map())
-// Members showing offline, and members already read
+// Members showing offline, & members already read
 const hidden = (globalForPresence.presenceHidden ??= new Set())
 const known = (globalForPresence.presenceKnown ??= new Set())
 
 /**
- * Seats and departures a room shows
+ * Seats & departures a room shows
  * @param {string} topic - Room
  * @param {PresenceRoom} room - Room
  * @return {PresenceMember[]} - Members
@@ -115,7 +115,7 @@ const leave = (topic: string, connection: RealtimeConnection): void => {
 }
 
 /**
- * Drop silent seats and old departures
+ * Drop silent seats & old departures
  * @return {void}
  */
 

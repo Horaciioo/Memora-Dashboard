@@ -54,13 +54,13 @@ export type ChatGate =
   | 'passed'
 
 /**
- * Memora's lines, then what she plays and the question she waits on
+ * Memora's lines, then what she plays & the question she waits on
  * @typedef {Object} ChatTurn
  * @property {ChatStage} stage - Part of the welcome it belongs to
- * @property {string[]} say - Messages sent one after the other, `{name}` is the member and `{creator}` their creator, a line naming a missing creator is left out
+ * @property {string[]} say - Messages sent one after the other, `{name}` is the member & `{creator}` their creator, a line naming a missing creator is left out
  * @property {ChatScene} [scene] - Played in the thread once the messages are sent
  * @property {ChatAsk | null} ask - Question asked afterwards, none goes straight on
- * @property {string} [question] - What the member asks, typed and sent for him when the turn asks 'question'
+ * @property {string} [question] - What the member asks, typed & sent for him when the turn asks 'question'
  * @property {ChatGate} [requires] - Answer the turn only makes sense after
  */
 

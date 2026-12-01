@@ -41,7 +41,7 @@ export interface NexusCaller {
 }
 
 /**
- * Token a cookie carries and the hash stored for it
+ * Token a cookie carries & the hash stored for it
  * @typedef {Object} IssuedToken
  * @property {string} token - Cookie value
  * @property {Date} expiresAt - Expiry
@@ -185,7 +185,7 @@ export const openPendingSession = async (
 }
 
 /**
- * Find a console session and judge it against its caller
+ * Find a console session & judge it against its caller
  * @param {string | undefined} token - Cookie value
  * @param {HostSession} host - Sign-in session
  * @param {NexusCaller} caller - Who is calling

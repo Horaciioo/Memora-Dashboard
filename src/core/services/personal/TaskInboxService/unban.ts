@@ -14,7 +14,7 @@ import { UnbanStatuses } from '@/utils/constants/live/unban'
 const { Pending, InReview } = UnbanStatuses
 
 /**
- * Requests waiting on the member: the free ones of their perimeter, and the ones put in their hands
+ * Requests waiting on the member: the free ones of their perimeter, & the ones put in their hands
  * @param {SessionUser} viewer - Signed-in member
  * @param {PermissionHelpers} access - Permission helpers
  * @return {Promise<HomeTask[]>} - One task per request

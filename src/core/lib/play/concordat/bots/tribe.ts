@@ -24,15 +24,15 @@ export interface ConcordatTribeMemory {
 }
 
 /**
- * Pace and push of the powers, from the temper chosen at the setup
+ * Pace & push of the powers, from the temper chosen at the setup
  * @param {ConcordatState} state - Game
- * @return {{ tempo: number; push: number }} - Delay factor and engagement factor
+ * @return {{ tempo: number; push: number }} - Delay factor & engagement factor
  */
 
 export const temperOf = (state: ConcordatState): { tempo: number; push: number } =>
   tribe.difficulties[state.temper ?? 'normal']
 
-// Value between two bounds, stable for a tribe and a salt
+// Value between two bounds, stable for a tribe & a salt
 const between = (range: readonly number[], playerId: number, salt: number): number =>
   range[0] + (range[1] - range[0]) * tileNoise(playerId * 7919 + salt, 17)
 

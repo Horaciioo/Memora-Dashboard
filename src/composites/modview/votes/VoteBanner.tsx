@@ -27,7 +27,7 @@ export interface VoteBannerProps {
 }
 
 /**
- * Frame of a vote above the chat: time, author, answers and totals
+ * Frame of a vote above the chat: time, author, answers & totals
  * @param {VoteBannerProps} props - Banner
  * @return {JSX.Element}
  */

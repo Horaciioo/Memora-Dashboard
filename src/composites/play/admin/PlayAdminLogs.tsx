@@ -75,7 +75,7 @@ const Row = ({ log }: { log: PlayAdminLog }) => (
 
 /**
  * Play journal: figures, filters, lines opened for their facts, pager, each page fetched
- * @param {PlayAdminLogsProps} props - Figures and players
+ * @param {PlayAdminLogsProps} props - Figures & players
  * @return {JSX.Element}
  */
 

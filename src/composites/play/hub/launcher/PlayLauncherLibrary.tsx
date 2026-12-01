@@ -24,7 +24,7 @@ export interface PlayLauncherLibraryProps {
 
 /**
  * Every game as a tile
- * @param {PlayLauncherLibraryProps} props - Catalogue and actions
+ * @param {PlayLauncherLibraryProps} props - Catalogue & actions
  * @return {JSX.Element}
  */
 

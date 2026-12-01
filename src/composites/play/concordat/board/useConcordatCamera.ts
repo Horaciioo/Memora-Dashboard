@@ -16,7 +16,7 @@ import { CONCORDAT_ART } from '@/declarations/play/concordat/art'
 
 const { zoom, maxDpr } = CONCORDAT_ART
 
-// Pixels a pointer may drift and still tap
+// Pixels a pointer may drift & still tap
 const TAP_SLOP = 6
 // Free margin around the map in pixels
 const SLACK = 48
@@ -46,9 +46,9 @@ export interface ConcordatCameraProps {
 }
 
 /**
- * Camera of the map: size of the canvas, drag, wheel, pinch and arrow keys
- * @param {ConcordatCameraProps} props - Elements and callbacks
- * @return {Object} - Camera and size refs, recentre on a tile
+ * Camera of the map: size of the canvas, drag, wheel, pinch & arrow keys
+ * @param {ConcordatCameraProps} props - Elements & callbacks
+ * @return {Object} - Camera & size refs, recentre on a tile
  */
 
 export const useConcordatCamera = ({
@@ -188,7 +188,7 @@ export const useConcordatCamera = ({
     return () => observer.disconnect()
   }, [wrap, canvas, frameOf, place, focusTile])
 
-  // Wheel, drag, pinch and taps
+  // Wheel, drag, pinch & taps
   useEffect(() => {
     const box = wrap.current
     if (!box) return
@@ -292,7 +292,7 @@ export const useConcordatCamera = ({
     }
   }, [wrap, frameOf, limitsOf, place, stopGlide])
 
-  // Arrow keys pan, plus and minus zoom
+  // Arrow keys pan, plus & minus zoom
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null

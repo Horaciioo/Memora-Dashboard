@@ -20,7 +20,7 @@ export const isFollowedNotice = (notice: PlayNoticeView): boolean =>
 /**
  * Sentence around the name
  * @param {PlayNoticeView} notice - News
- * @return {{ before: string, after: string }} - Text before and after the name
+ * @return {{ before: string, after: string }} - Text before & after the name
  */
 
 export const noticeParts = (notice: PlayNoticeView): { before: string; after: string } => {
@@ -38,7 +38,7 @@ export const noticeParts = (notice: PlayNoticeView): { before: string; after: st
 /**
  * Words of the two buttons of a news
  * @param {PlayNoticeView} notice - News
- * @return {{ accept: string, decline: string }} - Main gesture and the way out
+ * @return {{ accept: string, decline: string }} - Main gesture & the way out
  */
 
 export const noticeLabels = (notice: PlayNoticeView): { accept: string; decline: string } => ({

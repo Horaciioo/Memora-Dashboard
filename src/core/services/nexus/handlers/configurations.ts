@@ -94,7 +94,7 @@ const update: NexusHandler = async (context) => {
   const category = categoryOfContext(context)
   if (!isEditable(category)) throw forbidden(SYSTEM_COPY.notEditable)
 
-  // Key and value
+  // Key & value
   const raw = String(context.args.set)
   const comma = raw.indexOf(',')
   const key = comma === -1 ? raw : raw.slice(0, comma)

@@ -189,7 +189,7 @@ export const setterOf = (order: string[], round: number, seated: string[]): stri
 }
 
 /**
- * Guesser after another, the setter and those who left skipped
+ * Guesser after another, the setter & those who left skipped
  * @param {string[]} order - Players in turn
  * @param {string} setterId - Setter of the round
  * @param {string[]} seated - Players still at the table

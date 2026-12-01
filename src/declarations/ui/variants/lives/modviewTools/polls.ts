@@ -1,5 +1,5 @@
 /**
- * Poll banner and its form
+ * Poll banner & its form
  * @type {Record<string, string>}
  */
 

@@ -9,8 +9,8 @@ import { entityFeedback } from '@/declarations/ui/copy'
 import type { RecruitmentSummary } from '@/types/organisation/recruitment'
 
 /**
- * Close a session and admit its accepted
- * @return {Object} - Saving flag and closer
+ * Close a session & admit its accepted
+ * @return {Object} - Saving flag & closer
  */
 
 export const useCloseRecruitment = () => {

@@ -94,7 +94,7 @@ export const useLiveBoard = <View, State>(
   // Page renders count as reads
   useEffect(() => offerBoard(sessionId, initial, shape), [sessionId, initial, shape])
 
-  // The server pushes the board on joining and after each move
+  // The server pushes the board on joining & after each move
   useEffect(
     () =>
       listenRealtime(PLAY_TOPICS.session(sessionId), (event, data) => {

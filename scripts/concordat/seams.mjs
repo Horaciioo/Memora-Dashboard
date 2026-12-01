@@ -2,7 +2,7 @@
 export const SEAM_SLITS = 100
 
 /**
- * Fill the one-pixel sea slits of every glitched row, land above and below
+ * Fill the one-pixel sea slits of every glitched row, land above & below
  * @param {Uint8Array} mask - Land mask, 1 land
  * @param {number} width - Width
  * @param {number} height - Height

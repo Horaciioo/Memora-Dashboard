@@ -56,7 +56,7 @@ export const SeatNote = ({ seat }: { seat: LiveCoordinatorSeat }) => (
 )
 
 /**
- * Coordinators with their agreed hours, and the hours nobody covers
+ * Coordinators with their agreed hours, & the hours nobody covers
  * @param {LiveCoordinatorSeat[]} seats - Members asked
  * @param {LiveGap[]} gaps - Uncovered stretches
  * @param {boolean} [stacked] - Pile the portraits when several are asked
@@ -91,7 +91,7 @@ export const LiveCoordinator = ({
         )
     : LIVE_COORDINATION_COPY.seatAsked
 
-  // Drawer and its dashed row, only for who may change the seats
+  // Drawer & its dashed row, only for who may change the seats
   const editor = editLiveId && (
     <>
       <AddRow

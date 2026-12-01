@@ -31,7 +31,7 @@ export const ASSISTANT_SCORES = Object.fromEntries(
   ])
 ) as Record<keyof typeof SCORE_FALLBACKS, number>
 
-// Weights of the free chat, and its bars
+// Weights of the free chat, & its bars
 const CHAT_FALLBACKS = {
   phrase: 60,
   group: 50,

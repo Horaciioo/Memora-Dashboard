@@ -165,7 +165,7 @@ export const freeJoinCode = async (client: PlayClient): Promise<string> => {
 }
 
 /**
- * New lobby with the same table and settings
+ * New lobby with the same table & settings
  * @param {Prisma.TransactionClient} tx - Transaction
  * @param {LoadedSession} session - Game replayed
  * @param {Prisma.PlaySessionUncheckedCreateInput} link - Tournament or rematch link

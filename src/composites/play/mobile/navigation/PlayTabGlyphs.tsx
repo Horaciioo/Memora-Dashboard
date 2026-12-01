@@ -27,7 +27,7 @@ export type PlayKeyGlyphName = 'online' | 'live' | 'bell' | 'settings'
 
 interface ChunkProps {
   d: string
-  // Face colour and the darker lip under it
+  // Face colour & the darker lip under it
   face: string
   lip: string
   border?: number

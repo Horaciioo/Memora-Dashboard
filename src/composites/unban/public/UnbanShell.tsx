@@ -17,7 +17,7 @@ export interface UnbanShellProps {
 /**
  * Frame of the public Deban. pages, built like the dashboard pages: photograph with the title over its foot, creator portrait on its lower edge
  * @param {string} title - Page title
- * @param {IntegrationCreator | null} creator - Creator the banner and portrait come from
+ * @param {IntegrationCreator | null} creator - Creator the banner & portrait come from
  * @param {boolean} [isPreview] - Drawn inside the dashboard
  * @param {ReactNode} children - Content under the heading
  * @return {JSX.Element}

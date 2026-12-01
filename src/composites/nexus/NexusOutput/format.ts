@@ -1,6 +1,6 @@
 import { DATE_LOCALE, DEFAULT_ZONE } from '@/declarations/ui/dates'
 
-// ISO date and time
+// ISO date & time
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/
 
 /**

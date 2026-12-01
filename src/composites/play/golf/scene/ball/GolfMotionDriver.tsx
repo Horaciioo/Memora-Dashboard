@@ -25,7 +25,7 @@ const volumeOf = (event: GolfShotEvent): number =>
     : 1
 
 /**
- * Confetti and floating words for any ball holed, the fanfare for the own one
+ * Confetti & floating words for any ball holed, the fanfare for the own one
  * @param {GolfMotion} motion - Motion
  * @param {GolfShotEvent} event - Cup event
  * @param {string} viewerId - Screen owner
@@ -44,7 +44,7 @@ const cheer = (motion: GolfMotion, event: GolfShotEvent, viewerId: string, now: 
 }
 
 /**
- * Sounds and bumper or boost pulses of the tracks, finished tracks dropped once the board caught up
+ * Sounds & bumper or boost pulses of the tracks, finished tracks dropped once the board caught up
  * @param {Object} props - Motion
  * @param {RefObject<GolfMotion>} props.motionRef - Motion
  * @param {GolfPlayerState[]} props.players - Board balls

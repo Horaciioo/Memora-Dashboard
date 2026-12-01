@@ -12,7 +12,7 @@ export interface PlayRulesDrawerProps {
 
 /**
  * Rules chosen for a game, read only
- * @param {PlayRulesDrawerProps} props - Drawer state and rows
+ * @param {PlayRulesDrawerProps} props - Drawer state & rows
  * @return {JSX.Element}
  */
 

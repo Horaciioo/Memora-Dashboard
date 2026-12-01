@@ -12,8 +12,8 @@ const { start: START_WIDTH, min: MIN_WIDTH, max: MAX_WIDTH } = MODVIEW_SIDE_WIDT
 const clamp = (width: number): number => Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, width))
 
 /**
- * Width of the column holding the sanctions panel, stretched by hand and kept in the browser
- * @return {{ width: number, resize: (pixels: number) => void }} - Width and its change
+ * Width of the column holding the sanctions panel, stretched by hand & kept in the browser
+ * @return {{ width: number, resize: (pixels: number) => void }} - Width & its change
  */
 
 export const useSideWidth = () => {

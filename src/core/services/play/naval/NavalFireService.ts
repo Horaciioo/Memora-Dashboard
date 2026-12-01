@@ -261,7 +261,7 @@ export const checkShot = (
   const target = targetId ?? (enemies.length === 1 ? enemies[0] : null)
   if (!target || !enemies.includes(target)) throw conflict(PLAY_ERRORS.badTarget)
 
-  // Weapon drawn and turned a valid way
+  // Weapon drawn & turned a valid way
   const shooter = captainOf(table, shooterId)
   const isTurned =
     Number.isInteger(orientation) && orientation >= 0 && orientation < turnsOf(weaponOf(weapon))

@@ -5,7 +5,7 @@ import { PLAY_OPEN_STATUSES } from '@/utils/constants/games/play'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Game with its seats and players
+ * Game with its seats & players
  * @type {Prisma.PlaySessionInclude}
  */
 
@@ -22,7 +22,7 @@ export const SESSION_INCLUDE = {
       id: true,
       status: true,
       hostId: true,
-      // Who was called and who sat down since
+      // Who was called & who sat down since
       invites: {
         where: { inviteeId: { not: null } },
         select: { id: true, inviteeId: true, answeredAt: true },

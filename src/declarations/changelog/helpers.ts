@@ -42,7 +42,7 @@ export interface ChangelogPageMeta {
 /**
  * Page of a line
  * @param {ChangelogPage} [page] - Concerned page
- * @return {ChangelogPageMeta} - Name and glyph
+ * @return {ChangelogPageMeta} - Name & glyph
  */
 
 export const changelogPage = (page?: ChangelogPage): ChangelogPageMeta => {
@@ -58,7 +58,7 @@ export const changelogPage = (page?: ChangelogPage): ChangelogPageMeta => {
 
 /**
  * Notes a member may read
- * @param {Pick<PermissionHelpers, 'can' | 'isResponsable'>} access - Permission check and level
+ * @param {Pick<PermissionHelpers, 'can' | 'isResponsable'>} access - Permission check & level
  * @return {ChangelogRelease[]} - Filtered notes
  */
 

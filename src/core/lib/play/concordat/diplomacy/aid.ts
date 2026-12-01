@@ -71,7 +71,7 @@ export const sendAid = (state: ConcordatState, intent: Aid): void => {
 }
 
 /**
- * Alliance bonuses: troops grow 30 % faster with an ally, and every line to an ally raises the ceiling
+ * Alliance bonuses: troops grow 30 % faster with an ally, & every line to an ally raises the ceiling
  * @param {ConcordatState} state - Game
  * @return {void}
  */

@@ -49,7 +49,7 @@ export const PLAY_LAUNCH = {
   // Message of the admins above the games
   announce:
     'mx-auto w-full max-w-[84rem] rounded-2xl bg-play-nest px-4 py-3 text-sm font-bold text-[var(--play-ink)] md:px-5',
-  // Shelf and library
+  // Shelf & library
   section: 'flex flex-col gap-3 md:gap-4',
   head: 'flex flex-wrap items-center justify-between gap-3',
   title: 'text-lg font-extrabold tracking-tight text-[var(--play-ink)] md:text-xl',

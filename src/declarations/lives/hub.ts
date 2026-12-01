@@ -1,5 +1,5 @@
 /**
- * Days a figure of the Live hub covers, and how many lives are listed
+ * Days a figure of the Live hub covers, & how many lives are listed
  * @type {{ periodDays: number, recentCount: number }}
  */
 

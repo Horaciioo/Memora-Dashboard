@@ -55,7 +55,7 @@ const drawShot = (
   context.fillRect(Math.round(head[0] - 2), Math.round(head[1] - 2), 4, 4)
 }
 
-// Smoke behind a damaged aircraft, and fire when one hit is left
+// Smoke behind a damaged aircraft, & fire when one hit is left
 const drawDamage = (
   context: CanvasRenderingContext2D,
   scene: ConcordatScene,
@@ -92,7 +92,7 @@ const drawDamage = (
   }
 }
 
-// One aircraft with its shadow, trail and the shots it takes
+// One aircraft with its shadow, trail & the shots it takes
 const drawOne = (
   context: CanvasRenderingContext2D,
   scene: ConcordatScene,
@@ -213,7 +213,7 @@ const drawInterceptors = (context: CanvasRenderingContext2D, scene: ConcordatSce
 }
 
 /**
- * Aircraft in the sky and the interceptors fired at the strikes
+ * Aircraft in the sky & the interceptors fired at the strikes
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}

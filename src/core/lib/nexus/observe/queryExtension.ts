@@ -23,14 +23,14 @@ const report = (model: string, operation: string, elapsed: number): void => {
       source: 'PRISMA',
       message: `Slow query ${model}.${operation}`,
       route: `${model}.${operation}`,
-      // Names and time only, never the values
+      // Names & time only, never the values
       context: { model, operation, durationMs: Math.round(elapsed) },
     })
   )
 }
 
 /**
- * Time each query, flag slow ones and class failures
+ * Time each query, flag slow ones & class failures
  * @type {ReturnType<typeof Prisma.defineExtension>}
  */
 

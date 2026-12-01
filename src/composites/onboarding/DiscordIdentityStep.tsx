@@ -8,7 +8,7 @@ import { INTEGRATION_ERRORS, type IntegrationErrorName } from '@/declarations/on
 import { ONBOARDING_STYLES } from '@/declarations/ui/variants'
 import type { IntegrationClaimView } from '@/types/people/onboarding'
 
-// Heading and body of each refusal
+// Heading & body of each refusal
 const FAILURE_COPY: Record<IntegrationErrorName, { title: string; body: string }> = {
   [INTEGRATION_ERRORS.Refused]: {
     title: ONBOARDING_DISCORD_COPY.failureTitle,
@@ -58,7 +58,7 @@ export const DiscordIdentityStep = ({
     </div>
   )
 
-  // A refused round trip owes the person a reason and a way back in
+  // A refused round trip owes the person a reason & a way back in
   if (failure) {
     const reason = FAILURE_COPY[failure]
 

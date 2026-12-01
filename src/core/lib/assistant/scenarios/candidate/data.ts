@@ -59,7 +59,7 @@ export const saveChange = (
   })
 
 /**
- * A date and hour in words
+ * A date & hour in words
  * @param {string} instant - ISO moment
  * @return {string} - Spoken moment
  */

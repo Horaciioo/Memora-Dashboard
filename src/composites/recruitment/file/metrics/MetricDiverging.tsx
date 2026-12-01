@@ -21,8 +21,8 @@ const valueOf = (day: MetricDay, tone: MetricTone): number =>
   day.parts.find((part) => part.tone === tone)?.value ?? 0
 
 /**
- * Metric split around a baseline, one side up and the other down
- * @param {MetricDivergingProps} props - Days, spoken name and the tone drawn up
+ * Metric split around a baseline, one side up & the other down
+ * @param {MetricDivergingProps} props - Days, spoken name & the tone drawn up
  * @return {JSX.Element}
  */
 

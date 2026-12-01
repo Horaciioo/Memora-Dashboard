@@ -25,7 +25,7 @@ export const ECHO_CARD_RATIO = 5 / 7
 // Card height in half widths
 const HEIGHT = 1 / ECHO_CARD_RATIO
 
-// Edge gap, spacing and tries before the symbols shrink
+// Edge gap, spacing & tries before the symbols shrink
 const EDGE = 0.07
 const GAP = 0.035
 const TRIES = 48

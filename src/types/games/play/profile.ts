@@ -42,7 +42,7 @@ export interface PlayTileTotals extends PlayTotalsView {
 }
 
 /**
- * Levels and stats of a player
+ * Levels & stats of a player
  * @typedef {Object} PlayProfileView
  */
 
@@ -115,7 +115,7 @@ export interface PlayRecordView {
 }
 
 /**
- * What a player sheet shows beyond the level and the figures
+ * What a player sheet shows beyond the level & the figures
  * @typedef {Object} PlaySheetView
  */
 
@@ -130,7 +130,7 @@ export interface PlaySheetView {
 }
 
 /**
- * Player card: portrait, level, figures and last games
+ * Player card: portrait, level, figures & last games
  * @typedef {Object} PlayCardView
  */
 

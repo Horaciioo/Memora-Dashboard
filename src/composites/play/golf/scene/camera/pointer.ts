@@ -47,7 +47,7 @@ export interface GolfPointerInput {
 }
 
 /**
- * Pull and spot shared with the drawing
+ * Pull & spot shared with the drawing
  * @typedef {Object} GolfPointerState
  */
 
@@ -94,10 +94,10 @@ const castRay = ({ element, raycaster, view }: PointerContext, event: PointerEve
 }
 
 /**
- * Own ball and the ground point under the pointer at its height
+ * Own ball & the ground point under the pointer at its height
  * @param {PointerContext} context - Canvas
  * @param {PointerEvent} event - Pointer
- * @return {{ ball: Vector3, point: Vector3 } | null} - Ball and point
+ * @return {{ ball: Vector3, point: Vector3 } | null} - Ball & point
  */
 
 const pointAtBall = (context: PointerContext, event: PointerEvent) => {

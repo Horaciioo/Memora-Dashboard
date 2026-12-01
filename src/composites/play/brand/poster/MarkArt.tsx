@@ -29,7 +29,7 @@ export interface MarkArtProps {
 
 /**
  * Card or tile of a game built from its logo mark on the game gradient
- * @param {MarkArtProps} props - Frame, tone, mark and scale
+ * @param {MarkArtProps} props - Frame, tone, mark & scale
  * @return {JSX.Element}
  */
 

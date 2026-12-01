@@ -27,7 +27,7 @@ const LEAVES = [
 ] as const
 
 /**
- * Broadleaf tree, a trunk under a crown of lobes cut in a lit side and a shaded side
+ * Broadleaf tree, a trunk under a crown of lobes cut in a lit side & a shaded side
  * @param {StopGoDecorItem} item - Piece
  * @return {JSX.Element}
  */
@@ -96,7 +96,7 @@ const Broadleaf = ({ radius }: StopGoDecorItem) => (
 )
 
 /**
- * Pine, stacked layers of a star seen from above, left half lit and right half shaded
+ * Pine, stacked layers of a star seen from above, left half lit & right half shaded
  * @param {StopGoDecorItem} item - Piece
  * @return {JSX.Element}
  */
@@ -215,7 +215,7 @@ const Rock = ({ radius, tilt }: StopGoDecorItem) => (
 )
 
 /**
- * Grandstand with a roof and rows of seats
+ * Grandstand with a roof & rows of seats
  * @param {StopGoDecorItem} item - Piece
  * @return {JSX.Element}
  */

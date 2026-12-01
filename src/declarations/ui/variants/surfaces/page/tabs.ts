@@ -36,7 +36,7 @@ export const TABS_STYLES = {
 } as const
 
 /**
- * Tab strip of Memora Play: same strip and gliding pill, the pill violet
+ * Tab strip of Memora Play: same strip & gliding pill, the pill violet
  * @type {Record<string, string>}
  */
 

@@ -17,7 +17,7 @@ export interface MobileStreamProps {
 }
 
 /**
- * Stream alone on top of the page, a touch brings its title, category and audience
+ * Stream alone on top of the page, a touch brings its title, category & audience
  * @param {MobileStreamProps} props - Stream props
  * @return {JSX.Element}
  */

@@ -36,7 +36,7 @@ export interface PushDeviceState {
 /**
  * Turn pushes on or off for this browser
  * @param {string | null} publicKey - Server key, null when pushes are not set up
- * @return {PushDeviceState} - State and gestures
+ * @return {PushDeviceState} - State & gestures
  */
 
 export const usePushDevice = (publicKey: string | null): PushDeviceState => {

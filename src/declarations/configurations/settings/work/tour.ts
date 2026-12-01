@@ -2,7 +2,7 @@ import tour from '@/configurations/system/tour.json'
 import { readInteger } from '@/declarations/configurations/readers'
 
 /**
- * First visit timings and spotlight sizes
+ * First visit timings & spotlight sizes
  * @type {{ newcomerDays: number, typingMsPerChar: number, typingMinMs: number, typingMaxMs: number, sendPauseMs: number, loadingMs: number, demoStepMs: number, demoBeats: number, stageHoldMs: number, sealMs: number, paneInsetPx: number, photoSharePercent: number, ringPaddingPx: number, bubbleGapPx: number, bubbleWidthPx: number, bubbleHeightPx: number, minAgeYears: number, maxAgeYears: number, graceMs: number }}
  */
 

@@ -1,5 +1,5 @@
 /**
- * Memora Intelligence page, the chat on top and the recap below
+ * Memora Intelligence page, the chat on top & the recap below
  * @type {Record<string, string>}
  */
 
@@ -12,7 +12,7 @@ export const INTELLIGENCE_STYLES = {
   // Talking: the page keeps the window's height, only the thread scrolls, the chat sits in the middle
   heroChat:
     'h-[calc(100dvh-14rem)] items-stretch gap-4 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)_14rem] lg:grid-rows-[minmax(0,1fr)_auto] lg:gap-x-8',
-  // Reading column, same axis for the thread and the composer
+  // Reading column, same axis for the thread & the composer
   column: 'mx-auto flex w-full max-w-3xl md:max-w-4xl flex-col',
   // Under the composer, set apart by a divider
   notebooks:

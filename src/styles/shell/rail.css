@@ -161,7 +161,7 @@
     0 6px 18px -6px color-mix(in srgb, var(--tint-a) 80%, transparent);
 }
 
-/* Profile box and the open page carry the role colour */
+/* Profile box & the open page carry the role colour */
 .rail-ground .rail-footer-box.glass-panel,
 .rail-ground .rail-shortcuts .glass-panel[aria-current='page'] {
   --tint-a: color-mix(in srgb, var(--color-frame-pink) 72%, transparent);
@@ -258,7 +258,7 @@
   }
 }
 
-/* Pages hanging under a destination: trunk and elbows grow, links slide in one after the other */
+/* Pages hanging under a destination: trunk & elbows grow, links slide in one after the other */
 .rail-branch::before,
 .rail-branch::after {
   transform-origin: top;

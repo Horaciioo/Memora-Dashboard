@@ -19,7 +19,7 @@ export interface PersonalLineProps {
 
 /**
  * A line holding the moderator's own badwords, in their colours
- * @param {PersonalLineProps} props - Line and gestures
+ * @param {PersonalLineProps} props - Line & gestures
  * @return {JSX.Element}
  */
 

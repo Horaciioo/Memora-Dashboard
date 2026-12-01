@@ -29,7 +29,7 @@ export interface HouseStand {
 /**
  * One slope of a tiled roof: lit by its facing, its rows of tiles
  * @param {DecorScene} scene - Scene
- * @param {Object} slope - Outline, facing and eave
+ * @param {Object} slope - Outline, facing & eave
  * @return {void}
  */
 
@@ -66,7 +66,7 @@ const paintSlope = (
 /**
  * Hipped roof of terracotta tiles over a lifted box
  * @param {DecorScene} scene - Scene
- * @param {Object} roof - Box, its lift and the ridge rise
+ * @param {Object} roof - Box, its lift & the ridge rise
  * @return {void}
  */
 
@@ -127,7 +127,7 @@ const paintHipRoof = (
 /**
  * Flat white roof terrace: parapet, a blue door to the stairs, a water tank sometimes
  * @param {DecorScene} scene - Scene
- * @param {Object} roof - Box, its lift and source
+ * @param {Object} roof - Box, its lift & source
  * @return {void}
  */
 
@@ -193,9 +193,9 @@ export const paintHouse = (scene: DecorScene, house: HouseStand): void => {
 }
 
 /**
- * Bougainvillea spilling over a wall: leaves, then pink and violet bracts
+ * Bougainvillea spilling over a wall: leaves, then pink & violet bracts
  * @param {DecorScene} scene - Scene
- * @param {Object} bush - Centre, spread and source
+ * @param {Object} bush - Centre, spread & source
  * @return {void}
  */
 

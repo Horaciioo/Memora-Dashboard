@@ -7,7 +7,7 @@ import { COURSE_PANEL } from '@/declarations/ui/variants/courses/course/player'
 
 export const INTERVIEW = {
   // Creator mark top left, part wording over a dark fade at the bottom of the banner
-  // Phones drop the banner, the mark stands alone and centred
+  // Phones drop the banner, the mark stands alone & centred
   mobileMark: 'flex shrink-0 justify-center pt-2 lg:hidden',
   mobileMarkImage: 'h-12 w-auto max-w-[60%] object-contain',
   mobileName: 'text-section font-bold',

@@ -300,7 +300,7 @@ export default class QueueManager {
   }
 
   /**
-   * Get latest runs and next schedule
+   * Get latest runs & next schedule
    * @param {JobName} name - Queue name
    * @param {number} take - Run count
    * @return {Promise<JobOverview>} - Overview

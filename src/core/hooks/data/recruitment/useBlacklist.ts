@@ -34,8 +34,8 @@ export interface Blacklist {
 }
 
 /**
- * Drive the blacklist, the history and the open file follow
- * @return {Blacklist} - State and mutations
+ * Drive the blacklist, the history & the open file follow
+ * @return {Blacklist} - State & mutations
  */
 
 export const useBlacklist = (): Blacklist => {

@@ -12,7 +12,7 @@ import type { TourCreator } from '@/types/organisation/tour'
 // A frame like this one is not dismissed
 const STAY_OPEN = () => undefined
 
-// Geometry of the portrait and of the window, as the page frame does it
+// Geometry of the portrait & of the window, as the page frame does it
 const STAGE_VARS = {
   '--tour-inset': `${TOUR_SETTINGS.paneInsetPx}px`,
   '--tour-photo': `calc((100vw - ${TOUR_SETTINGS.paneInsetPx * 3}px) * ${TOUR_SETTINGS.photoSharePercent / 100})`,

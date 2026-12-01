@@ -11,7 +11,7 @@ import type { MemberAbsence } from '@/types/people/members'
 import type { AbsenceStatusName } from '@/utils/constants/organisation/workflow'
 
 /**
- * Absence state and mutations
+ * Absence state & mutations
  * @typedef {Object} AbsenceCollection
  * @property {MemberAbsence[]} absences - Current requests
  * @property {boolean} isSaving - Mutation in flight
@@ -35,7 +35,7 @@ export interface AbsenceCollection {
 /**
  * Drive the absence requests
  * @param {MemberAbsence[]} initialAbsences - Requests resolved server-side
- * @return {AbsenceCollection} - State and mutations
+ * @return {AbsenceCollection} - State & mutations
  */
 
 export const useAbsences = (initialAbsences: MemberAbsence[]): AbsenceCollection => {

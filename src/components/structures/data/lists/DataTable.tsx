@@ -34,7 +34,7 @@ export interface DataTableProps<T> {
   rows: T[]
   getRowId: (row: T) => string
   isLoading?: boolean
-  // Shown in place of the body once rows is empty and isLoading is false
+  // Shown in place of the body once rows is empty & isLoading is false
   emptyState?: EmptyStateProps
   onRowOpen?: (row: T) => void
   // Entries of the right click menu of a row
@@ -52,7 +52,7 @@ export interface DataTableProps<T> {
  * @param {(row: T) => string} getRowId - Stable key extractor for each row
  * @param {boolean} [isLoading] - Swaps the body for row skeletons when true
  * @param {EmptyStateProps} [emptyState] - Swaps the body for this once rows is empty
- * @param {(row: T) => void} [onRowOpen] - Called on click and on Enter
+ * @param {(row: T) => void} [onRowOpen] - Called on click & on Enter
  * @param {(row: T) => MenuItem[]} [rowMenu] - Entries of the right click menu
  * @param {string} [activeRowId] - Row painted as selected
  * @param {number} [pageSize] - Rows shown per page

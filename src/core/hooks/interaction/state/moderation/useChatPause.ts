@@ -18,7 +18,7 @@ export type ChatPause = 'scroll' | 'hover' | 'manual' | null
  * Chat that stands still under the reader: scrolled up or hovered, lines freeze until resumed
  * @param {ChatMessage[]} messages - Live lines
  * @param {boolean} pauseOnHover - Hover freezes
- * @return {Object} - Lines shown, pause and handlers
+ * @return {Object} - Lines shown, pause & handlers
  */
 
 export const useChatPause = (messages: ChatMessage[], pauseOnHover: boolean) => {
@@ -62,7 +62,7 @@ export const useChatPause = (messages: ChatMessage[], pauseOnHover: boolean) => 
     setHovered(true)
   }
 
-  // Frozen while a key is held, back to the live and its end on release
+  // Frozen while a key is held, back to the live & its end on release
   const hold = (isHeld: boolean) => {
     if (isHeld) {
       if (!pause) setFrozen(messages)

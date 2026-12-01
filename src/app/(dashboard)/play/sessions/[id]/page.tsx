@@ -36,7 +36,7 @@ const STAGE_COPY: Record<string, string> = {
 }
 
 /**
- * One game: logo and stage, divider, then its table
+ * One game: logo & stage, divider, then its table
  * @param {PlaySessionPageProps} props - Game id
  * @return {Promise<JSX.Element>} - Game page
  */
@@ -74,7 +74,7 @@ export default async function PlaySessionPage({ params }: PlaySessionPageProps) 
     },
     invite: canInvite ? { candidates, canSeat: isLobby } : null,
   }
-  // The lobby feed opens with its creator and the way to configure the table
+  // The lobby feed opens with its creator & the way to configure the table
   const hostSeat = game.seats.find((seat) => seat.isHost)
   const lobbyFeed =
     isLobby && hostSeat ? (

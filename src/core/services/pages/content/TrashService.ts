@@ -13,7 +13,7 @@ import { loadChain } from '@/core/services/pages/lookups'
 import type { TrashedPage } from '@/types/content/pages'
 
 /**
- * Page and every page under it
+ * Page & every page under it
  * @param {string} rootId - Top page
  * @return {Promise<string[]>} - Ids, root first
  */
@@ -32,7 +32,7 @@ const subtreeIds = async (rootId: string): Promise<string[]> => {
 }
 
 /**
- * Move a page and its sub pages to the trash
+ * Move a page & its sub pages to the trash
  * @param {string} pageId - Page id
  * @param {PageViewer} viewer - Member removing
  * @return {Promise<{ id: string }>} - Trashed page
@@ -60,7 +60,7 @@ export const trashPage = async (pageId: unknown, viewer: PageViewer): Promise<{ 
 }
 
 /**
- * Bring a page and what left with it back
+ * Bring a page & what left with it back
  * @param {string} pageId - Page id
  * @param {PageViewer} viewer - Member restoring
  * @return {Promise<{ id: string }>} - Restored page
@@ -100,7 +100,7 @@ export const restorePage = async (pageId: unknown, viewer: PageViewer): Promise<
 }
 
 /**
- * Erase a trashed page, its sub pages and pictures
+ * Erase a trashed page, its sub pages & pictures
  * @param {string} pageId - Page id
  * @param {PageViewer} viewer - Member erasing
  * @return {Promise<{ id: string }>} - Erased page

@@ -17,7 +17,7 @@ export const intakeFields = (): FieldDefinition[] =>
   profileFields().filter((field) => INTAKE_FIELD_NAMES.includes(field.name))
 
 /**
- * Write the answers the member gave, and only those
+ * Write the answers the member gave, & only those
  * @param {string} accountId - Account identifier
  * @param {FormValues} values - Parsed body
  * @return {Promise<void>} - Saved

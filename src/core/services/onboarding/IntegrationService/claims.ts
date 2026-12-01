@@ -12,7 +12,7 @@ import type {
   LiveInvite,
 } from '@/types/people/onboarding'
 
-// Everything a live link needs to draw and answer its form
+// Everything a live link needs to draw & answer its form
 const INVITE_SHAPE = {
   youtuber: { select: { id: true, name: true, accent: true, avatarUrl: true, bannerUrl: true } },
   session: { select: { id: true, functionId: true, startsAt: true } },

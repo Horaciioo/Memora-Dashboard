@@ -16,7 +16,7 @@ export interface PresenceMarkersProps {
 
 /**
  * Portraits sitting on the touched elements
- * @param {PresenceMarkersProps} props - Members and route
+ * @param {PresenceMarkersProps} props - Members & route
  * @return {JSX.Element[]}
  */
 

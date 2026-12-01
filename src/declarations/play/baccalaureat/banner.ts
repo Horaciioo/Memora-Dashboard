@@ -1,5 +1,5 @@
 /**
- * Seyès exam sheet of the Baccalauréat hub, card and tile
+ * Seyès exam sheet of the Baccalauréat hub, card & tile
  * @type {object}
  */
 
@@ -18,7 +18,7 @@ export const BAC_BANNER = {
   header: 128,
   columnStart: 230,
   columnStep: 270,
-  // Seconds of one sheet, and the pen speed per word
+  // Seconds of one sheet, & the pen speed per word
   cycle: 22,
   write: 0.9,
   card: {

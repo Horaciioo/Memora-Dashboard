@@ -9,7 +9,7 @@ import { SECURITY_COPY } from '@/declarations/preferences/settings'
 import type { AccountSession } from '@/types/people/preferences'
 
 /**
- * Open sessions and the two ways to close them
+ * Open sessions & the two ways to close them
  * @typedef {Object} SessionsState
  * @property {AccountSession[]} sessions - Sessions still open
  * @property {boolean} isSaving - Mutation in flight
@@ -27,7 +27,7 @@ export interface SessionsState {
 /**
  * Drive the open sessions of the signed-in member
  * @param {AccountSession[]} initial - Sessions resolved server-side
- * @return {SessionsState} - State and mutations
+ * @return {SessionsState} - State & mutations
  */
 
 export const useSessions = (initial: AccountSession[]): SessionsState => {

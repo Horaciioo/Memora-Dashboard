@@ -7,7 +7,7 @@ import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Announcement before the page builds: the title slams in, then the winner is named
- * @param {Object} props - Game and winner
+ * @param {Object} props - Game & winner
  * @param {PlayGameName} props.game - Game that ended
  * @param {PlayEndReport['winner']} props.winner - First of the game, null when nobody won
  * @return {JSX.Element}

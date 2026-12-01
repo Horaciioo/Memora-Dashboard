@@ -1,7 +1,7 @@
 import type { NavalStrikeView } from '@/core/lib/play/naval/state'
 
 /**
- * Strikes to start, to drop and to keep waiting
+ * Strikes to start, to drop & to keep waiting
  * @typedef {Object} NavalPlan
  */
 
@@ -43,7 +43,7 @@ export const isNearStrike = (strike: NavalStrikeView, viewer: number): boolean =
 
 /**
  * Which strikes start now: one per match, a few at once, far ones short when crowded
- * @param {NavalPlanInput} input - Queue and screen
+ * @param {NavalPlanInput} input - Queue & screen
  * @return {NavalPlan} - Plan
  */
 

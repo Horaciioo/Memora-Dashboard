@@ -51,7 +51,7 @@ export interface MemberModerationViewProps {
  * Moderation of one member: time spent, then live by live, the detail on click
  * @param {View | null} view - History
  * @param {boolean} canOpenReports - Report links shown
- * @param {boolean} canDelete - Lives erased and their data corrected
+ * @param {boolean} canDelete - Lives erased & their data corrected
  * @param {string} accountId - Member
  * @return {JSX.Element}
  */

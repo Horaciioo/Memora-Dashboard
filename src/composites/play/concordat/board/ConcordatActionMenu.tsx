@@ -17,7 +17,7 @@ export interface ConcordatActionMenuProps {
 
 /**
  * Floating box of free choices at the click, for a building or a strike
- * @param {ConcordatActionMenuProps} props - Choices and place
+ * @param {ConcordatActionMenuProps} props - Choices & place
  * @return {JSX.Element}
  */
 

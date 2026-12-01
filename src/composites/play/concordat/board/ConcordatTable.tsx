@@ -54,7 +54,7 @@ export interface ConcordatTableProps {
 }
 
 /**
- * The map on its table: canvas, floating tooltip and menu, HUD over it
+ * The map on its table: canvas, floating tooltip & menu, HUD over it
  * @param {ConcordatTableProps} props - Live game
  * @return {JSX.Element}
  */
@@ -197,7 +197,7 @@ export const ConcordatTable = ({
         return
       }
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
-      // T and Y move the engagement, C brings the camera home
+      // T & Y move the engagement, C brings the camera home
       const { percent: current, setPercent, recenter: goHome } = useConcordatViewStore.getState()
       const key = event.key.toLowerCase()
       const { min, max, hotkeyStep } = CONCORDAT_ART.engage

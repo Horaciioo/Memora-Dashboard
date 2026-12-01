@@ -140,7 +140,7 @@
   animation-delay: 0.55s, 1.2s;
 }
 
-/* Ludo: die tumbles in and settles */
+/* Ludo: die tumbles in & settles */
 @keyframes finale-die {
   0% {
     transform: translateY(-60vmin) rotate(0);
@@ -248,7 +248,7 @@
   --w: 1.1s;
 }
 
-/* Jumble: tiles fly in and line up */
+/* Jumble: tiles fly in & line up */
 @keyframes finale-tile {
   from {
     opacity: 0;

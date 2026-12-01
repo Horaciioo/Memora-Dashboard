@@ -56,7 +56,7 @@ const crumble = (state: ConcordatState, holder: number): void => {
 }
 
 /**
- * A nation without capital and without calm splits, the gauge warns first
+ * A nation without capital & without calm splits, the gauge warns first
  * @param {ConcordatState} state - Game
  * @return {void}
  */
@@ -83,7 +83,7 @@ export const runCollapse = (state: ConcordatState): void => {
     }
     if (nation.stability > events.collapseBelow) continue
 
-    // One breakup per nation per cooldown, else a conquering nation without capital shatters again and again
+    // One breakup per nation per cooldown, else a conquering nation without capital shatters again & again
     const last = crumbled.get(state)?.get(nation.id) ?? -Infinity
     if (state.tick - last < ticksOf(events.crumbleCooldownSeconds)) {
       nation.stability = events.collapseBelow + 1

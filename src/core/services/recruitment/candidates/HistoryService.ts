@@ -93,7 +93,7 @@ const candidateFilter = async (
 /**
  * Values the filters offer
  * @param {AccessScope} scope - Perimeter
- * @return {Promise<HistoryOptions>} - Issues and recruiters
+ * @return {Promise<HistoryOptions>} - Issues & recruiters
  */
 
 const readOptions = async (scope: AccessScope): Promise<HistoryOptions> => {
@@ -163,7 +163,7 @@ const readOrphans = async (scope: AccessScope, text: string): Promise<HistoryOrp
 /**
  * Read one page of the sessions with the candidates that went through them
  * @param {AccessScope} scope - Perimeter
- * @param {HistoryQuery} query - Filters and page
+ * @param {HistoryQuery} query - Filters & page
  * @return {Promise<HistoryPage>} - Sessions, with the options on the first page
  */
 

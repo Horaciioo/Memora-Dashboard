@@ -15,7 +15,7 @@ export interface JudgementFileProps {
 }
 
 /**
- * The viewer file: who they are, what they did, and the moderation history that keeps the warning
+ * The viewer file: who they are, what they did, & the moderation history that keeps the warning
  * @param {JudgementFileProps} props - File
  * @return {JSX.Element}
  */

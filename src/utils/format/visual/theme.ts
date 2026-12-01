@@ -85,7 +85,7 @@ export const THEME_SHADOW = {
 } as const
 
 /**
- * Motion durations and easing
+ * Motion durations & easing
  * @type {Record<string, TokenRef>}
  */
 

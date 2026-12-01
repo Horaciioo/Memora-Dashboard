@@ -57,9 +57,9 @@ export interface AcademyFormContext {
 }
 
 /**
- * Read the academy templates and the juniors a member may plan something for
+ * Read the academy templates & the juniors a member may plan something for
  * @param {AcademyScope} scope - Visibility fragment
- * @return {Promise<AcademyFormContext>} - Templates and juniors
+ * @return {Promise<AcademyFormContext>} - Templates & juniors
  */
 
 export const readAcademyForm = async (scope: AcademyScope): Promise<AcademyFormContext> => {
@@ -127,7 +127,7 @@ const isBeforeWindow = (purpose: EventPurposeName, junior: FormJunior): boolean 
 
 /**
  * Whether a template has no junior left to be planned for
- * @param {AcademyFormContext} context - Templates and juniors
+ * @param {AcademyFormContext} context - Templates & juniors
  * @param {string} templateId - Template identifier
  * @return {boolean} - Greyed out
  */
@@ -156,8 +156,8 @@ const closedHint = (purpose: EventPurposeName, junior: FormJunior): string =>
 
 /**
  * Juniors offered by each academy template, greyed when its check-in no longer applies
- * @param {AcademyFormContext} context - Templates and juniors
- * @return {FieldOption[]} - One option per junior and template
+ * @param {AcademyFormContext} context - Templates & juniors
+ * @return {FieldOption[]} - One option per junior & template
  */
 
 const juniorOptions = (context: AcademyFormContext): FieldOption[] =>
@@ -187,7 +187,7 @@ const juniorOptions = (context: AcademyFormContext): FieldOption[] =>
 
 /**
  * Templates standing for a purpose
- * @param {AcademyFormContext} context - Templates and juniors
+ * @param {AcademyFormContext} context - Templates & juniors
  * @param {EventPurposeName[]} purposes - Purposes looked for
  * @return {string[]} - Template identifiers
  */
@@ -197,9 +197,9 @@ const templatesOf = (context: AcademyFormContext, purposes: EventPurposeName[]):
 
 /**
  * Fields the academy templates add to the calendar form
- * @param {AcademyFormContext} context - Templates and juniors
+ * @param {AcademyFormContext} context - Templates & juniors
  * @param {string} actorId - Member filling the form
- * @return {Promise<FieldDefinition[]>} - Junior, referent and responsables
+ * @return {Promise<FieldDefinition[]>} - Junior, referent & responsables
  */
 
 export const academyFields = async (

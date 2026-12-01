@@ -14,7 +14,7 @@ import { SECOND_MS } from '@/utils/constants/time'
  * Chat stored on a viewer, newest first, page after page
  * @param {string | null} liveId - Live, none off a real live
  * @param {string} chatterId - Viewer
- * @return {Object} - Messages, facts about the history and loader
+ * @return {Object} - Messages, facts about the history & loader
  */
 
 export const useViewerChat = (liveId: string | null, chatterId: string) => {

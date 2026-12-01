@@ -12,7 +12,7 @@ import type { MyTrainingAction, MyTrainingView } from '@/types/training/courses'
 import type { FieldIssue, FormValues } from '@/types/content/forms'
 
 /**
- * Session list state and mutations
+ * Session list state & mutations
  * @typedef {Object} SessionCollection
  * @property {SessionSummary[]} sessions - Declared sessions
  * @property {boolean} isSaving - Mutation in flight
@@ -36,7 +36,7 @@ export interface SessionCollection {
 /**
  * Drive the academy session list
  * @param {SessionSummary[]} initialSessions - Sessions resolved server-side
- * @return {SessionCollection} - State and mutations
+ * @return {SessionCollection} - State & mutations
  */
 
 export const useSessions = (initialSessions: SessionSummary[]): SessionCollection => {
@@ -87,7 +87,7 @@ export const useSessions = (initialSessions: SessionSummary[]): SessionCollectio
 }
 
 /**
- * One session state and mutations
+ * One session state & mutations
  * @typedef {Object} SessionState
  * @property {JuniorView[]} juniors - Juniors inside
  * @property {boolean} isSaving - Mutation in flight
@@ -112,7 +112,7 @@ export interface SessionState {
  * Drive one academy session
  * @param {string} sessionId - Session identifier
  * @param {JuniorView[]} initialJuniors - Juniors resolved server-side
- * @return {SessionState} - State and mutations
+ * @return {SessionState} - State & mutations
  */
 
 export const useSession = (sessionId: string, initialJuniors: JuniorView[]): SessionState => {
@@ -173,7 +173,7 @@ export const useSession = (sessionId: string, initialJuniors: JuniorView[]): Ses
 }
 
 /**
- * Junior's own training progression state and mutations
+ * Junior's own training progression state & mutations
  * @typedef {Object} MyTrainingsState
  * @property {MyTrainingView[]} trainings - Trainings open to the junior
  * @property {boolean} isSaving - Mutation in flight
@@ -189,7 +189,7 @@ export interface MyTrainingsState {
 /**
  * Drive a junior's own training progression page
  * @param {MyTrainingView[]} initialTrainings - Trainings resolved server-side
- * @return {MyTrainingsState} - State and mutations
+ * @return {MyTrainingsState} - State & mutations
  */
 
 export const useMyTrainings = (initialTrainings: MyTrainingView[]): MyTrainingsState => {

@@ -26,7 +26,7 @@ import type {
 
 /**
  * Player gestures of the Play pages
- * @return {Object} - Gestures and pending flag
+ * @return {Object} - Gestures & pending flag
  */
 
 export const usePlayMoves = () => {

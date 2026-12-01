@@ -10,7 +10,7 @@ import type { PlayRewardLadder, PlayRewardView, PlayXpPart } from '@/types/games
 import { PlayStatuses } from '@/utils/constants/games/play'
 
 /**
- * Standing before and after a gain
+ * Standing before & after a gain
  * @param {number} after - XP now
  * @param {number} gained - XP just earned
  * @return {PlayRewardLadder} - Ladder

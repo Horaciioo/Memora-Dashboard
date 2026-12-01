@@ -34,7 +34,7 @@ import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 import { SESSION_FILE_COPY } from '@/declarations/ui/copy'
 
 /**
- * Head, tabs and flows of the open junior
+ * Head, tabs & flows of the open junior
  * @param {Object} props - Component props
  * @param {ActivityEntry[]} props.activity - Journal entries
  * @return {JSX.Element}
@@ -155,7 +155,7 @@ export interface JuniorFileProps {
 /**
  * Individual follow-up file of one junior
  * @param {JuniorRows} rows - Rows resolved server-side
- * @param {JuniorSurroundings} surroundings - Promotion, timeline, periods, lives and courses
+ * @param {JuniorSurroundings} surroundings - Promotion, timeline, periods, lives & courses
  * @param {JuniorFields} fields - Declarations of the forms
  * @param {JuniorRights} can - What the viewer may do
  * @param {ActivityEntry[]} activity - Journal entries

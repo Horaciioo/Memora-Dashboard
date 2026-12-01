@@ -29,7 +29,7 @@ export interface ExerciseStepsProps {
 }
 
 /**
- * Questions of an exercise, the live one lit with its clock and the others greyed
+ * Questions of an exercise, the live one lit with its clock & the others greyed
  * @param {ExerciseStepsProps} props - Component props
  * @return {JSX.Element}
  */

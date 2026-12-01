@@ -1,12 +1,12 @@
 /**
- * Shots, panorama and map layout, sizes in metres
+ * Shots, panorama & map layout, sizes in metres
  * @type {Object}
  */
 
 export const GOLF_SCENE_CAMERA = {
   // Course thumbnails: pixels, frames drawn before the grab, jpeg quality
   shot: { width: 480, height: 480, frames: 4, quality: 0.85 },
-  // Hub backdrop: seconds per course, crossfade, pixel ratio, view angles and sway, push-in, fog in multiples of distance
+  // Hub backdrop: seconds per course, crossfade, pixel ratio, view angles & sway, push-in, fog in multiples of distance
   panorama: {
     seconds: 10,
     fadeMs: 1800,
@@ -35,7 +35,7 @@ export const GOLF_SCENE_CAMERA = {
     fly: 1.1,
     hop: 0.35,
     arc: 2.2,
-    // Framing of the balls, spread multiple and floor
+    // Framing of the balls, spread multiple & floor
     reach: 1.8,
     minReach: 6,
     // Course change in a tournament: the view climbs this many times higher

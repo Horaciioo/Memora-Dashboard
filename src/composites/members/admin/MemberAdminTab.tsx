@@ -21,7 +21,7 @@ type Gesture = 'freeze' | 'dismiss' | 'resign' | 'delete'
 
 export interface MemberAdminTabProps {
   admin: MemberAdmin
-  // Departure and its message
+  // Departure & its message
   onDepart: (kind: DepartureKindName) => Promise<boolean>
   onShowMessage: (body: string) => void
   // Open the sanction drawer
@@ -50,7 +50,7 @@ const CONFIRMS: Record<Gesture, { title: string; description: string }> = {
 
 /**
  * Heavy gestures on a moderator: let go, freeze, erase. Each one lands in the base at once
- * @param {MemberAdmin} admin - Gestures and state
+ * @param {MemberAdmin} admin - Gestures & state
  * @param {(kind: DepartureKindName) => Promise<boolean>} onDepart - Let them go
  * @param {(body: string) => void} onShowMessage - Open the departure message
  * @param {() => void} onSanction - Open the sanction drawer

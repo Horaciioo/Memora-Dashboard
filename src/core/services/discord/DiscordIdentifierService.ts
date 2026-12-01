@@ -58,7 +58,7 @@ export const readSnowflake = (value: string): string => {
 }
 
 /**
- * Store every member and candidate identifier already collected
+ * Store every member & candidate identifier already collected
  * @return {Promise<void>} - Stored
  */
 
@@ -85,7 +85,7 @@ export const collectKnownIdentifiers = async (): Promise<void> => {
 /**
  * Identifiers a creator announcement can name
  * @param {string} youtuberId - Creator identifier
- * @return {Promise<DiscordIdentifierView[]>} - Shared ones and the creator's own
+ * @return {Promise<DiscordIdentifierView[]>} - Shared ones & the creator's own
  */
 
 export const identifiersForCreator = async (

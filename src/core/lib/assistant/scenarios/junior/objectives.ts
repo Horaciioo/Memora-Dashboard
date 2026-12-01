@@ -15,7 +15,7 @@ const NONE = new Set(['aucune', 'aucun', 'rien', 'non', 'pas'])
 
 /**
  * Objectives wait for the second period, Memora says it before anything else
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - The reason, or the choices
  */
 
@@ -75,7 +75,7 @@ export const objectiveTitle: ScenarioStep = async (context, answer) => ({
 
 /**
  * Read the date, then write the objective as one in course
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
  * @return {Promise<ScenarioMove>} - Done, or why not
  */
@@ -148,7 +148,7 @@ export const objectiveEditWhat: ScenarioStep = async (context, answer) => {
 
 /**
  * Write the change, the form replaces everything so the rest is sent back as it is
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {Record<string, unknown>} change - Values replaced
  * @return {Promise<ScenarioMove>} - Done, or why not
  */

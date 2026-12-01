@@ -13,7 +13,7 @@ export interface CalendarEntryFaceProps {
 
 /**
  * Small portrait of who an entry concerns
- * @param {CalendarFace} face - Name and portrait
+ * @param {CalendarFace} face - Name & portrait
  * @param {AvatarSize} [size] - Larger portrait
  * @param {string} [className] - Visibility classes
  * @return {JSX.Element}

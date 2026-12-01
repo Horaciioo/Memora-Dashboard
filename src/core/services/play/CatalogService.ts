@@ -14,7 +14,7 @@ import { isFeatureOn, isFeatureOpen } from '@/core/services/features'
 import { gameFeatureKey } from '@/declarations/features'
 
 /**
- * Games and their choices, for the lobby screens, the ones switched off left out
+ * Games & their choices, for the lobby screens, the ones switched off left out
  * @param {boolean} [isAdmin] - Viewer holds the system
  * @return {Promise<object>} - Catalogue
  */

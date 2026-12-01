@@ -84,7 +84,7 @@ const Block = ({
 
 /**
  * Play view of the Admin tab: levels, current game, access, gestures
- * @param {PlayAdminPanelProps} props - Member and resolved state
+ * @param {PlayAdminPanelProps} props - Member & resolved state
  * @return {JSX.Element}
  */
 
@@ -100,7 +100,7 @@ export const PlayAdminPanel = ({ memberId, initial, only, isPlay }: PlayAdminPan
   const cells = isPlay ? PLAY_ADMIN.cells : MEMBER_ADMIN.split
   const emptyClass = isPlay ? PLAY_ADMIN.note : PLAY_MEMBER.empty
 
-  // Gesture behind each drawer and confirmation
+  // Gesture behind each drawer & confirmation
   const submit: Record<PlayAdminDrawer, (values: FormValues) => Promise<boolean>> = {
     xp: play.adjustXp,
     level: play.setLevel,

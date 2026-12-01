@@ -127,7 +127,7 @@ const roll = (world: GolfWorld, body: GolfBody): void => {
 }
 
 /**
- * Ground under a ball after a move: roll, flight, cup and orbs
+ * Ground under a ball after a move: roll, flight, cup & orbs
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Body
  * @param {Object} step - Moment

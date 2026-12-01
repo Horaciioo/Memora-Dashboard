@@ -13,7 +13,7 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import type { LivePrediction } from '@/types/live/votes'
 import { countOf } from '@/utils/format/domains/modview'
 
-// Heading and closing words per status
+// Heading & closing words per status
 const WORDS: Record<LivePrediction['status'], { heading: string; closed: string }> = {
   active: { heading: COPY.title, closed: COPY.waiting },
   locked: { heading: COPY.locked, closed: COPY.waiting },
@@ -28,7 +28,7 @@ export interface PredictionBarProps {
 }
 
 /**
- * Prediction above the chat, closed and resolved from the same banner
+ * Prediction above the chat, closed & resolved from the same banner
  * @param {PredictionBarProps} props - Banner
  * @return {JSX.Element}
  */

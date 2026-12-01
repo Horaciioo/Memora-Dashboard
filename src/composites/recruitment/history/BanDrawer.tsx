@@ -30,7 +30,7 @@ export interface BanDrawerProps {
 
 /**
  * Drawer asking why, or dialog confirming the release
- * @param {BanDrawerProps} props - Identifier and close handler
+ * @param {BanDrawerProps} props - Identifier & close handler
  * @return {JSX.Element}
  */
 

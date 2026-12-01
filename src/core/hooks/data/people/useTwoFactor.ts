@@ -40,14 +40,14 @@ export interface TwoFactorCollection {
   dismiss: () => void
 }
 
-// Shape both the enrolment and the drop routes answer with
+// Shape both the enrolment & the drop routes answer with
 type FactorPayload = TwoFactorState & { seal: SealState }
 
 /**
  * Drive the second factor
  * @param {TwoFactorState} initialState - Enrolment state resolved server-side
  * @param {SealState} initialSeal - Unlock window resolved server-side
- * @return {TwoFactorCollection} - State and mutations
+ * @return {TwoFactorCollection} - State & mutations
  */
 
 export const useTwoFactor = (

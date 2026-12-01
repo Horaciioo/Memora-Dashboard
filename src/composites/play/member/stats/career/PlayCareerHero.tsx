@@ -12,7 +12,7 @@ export interface PlayCareerHeroProps {
 
 /**
  * Rank card: the level frame, the XP left
- * @param {PlayCareerHeroProps} props - Totals, player and game
+ * @param {PlayCareerHeroProps} props - Totals, player & game
  * @return {JSX.Element}
  */
 

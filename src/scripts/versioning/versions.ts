@@ -244,7 +244,7 @@ const PR_TITLE_EMOJIS: Record<string, string> = {
 /**
  * PR changelog from commits
  * @param {string[]} subjects - Commit subjects
- * @return {{ body: string, emoji: string }} - Body and emoji
+ * @return {{ body: string, emoji: string }} - Body & emoji
  */
 
 export const pullRequestChangelog = (subjects: string[]): { body: string; emoji: string } => {

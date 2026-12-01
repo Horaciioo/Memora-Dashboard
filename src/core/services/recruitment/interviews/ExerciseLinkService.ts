@@ -34,7 +34,7 @@ export interface ExerciseLinkContext {
   creator: IntegrationCreator
 }
 
-// Candidate and campaign behind a link
+// Candidate & campaign behind a link
 const LINK_SHAPE = {
   candidate: {
     select: {
@@ -162,7 +162,7 @@ export const expireLink = async (id: string, scope: AccessScope): Promise<Exerci
 /**
  * Load a link still within its validity
  * @param {string} token - Public token
- * @return {Promise<ExerciseLinkContext & { claimToken: string | null }>} - Link and its context
+ * @return {Promise<ExerciseLinkContext & { claimToken: string | null }>} - Link & its context
  */
 
 export const resolveExerciseLink = async (

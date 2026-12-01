@@ -14,7 +14,7 @@ export interface DisplayPreferencesManagerProps {
 }
 
 /**
- * Carry the display preferences between the account and the browser stores
+ * Carry the display preferences between the account & the browser stores
  * @param {DisplayPreferences | null} preferences - Preferences stored on the account
  * @return {null} - No render
  */

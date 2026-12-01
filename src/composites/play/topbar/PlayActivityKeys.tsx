@@ -13,7 +13,7 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_ACTIVITY, PLAY_TOPBAR } from '@/declarations/ui/variants'
 
 /**
- * Right end of the top bar: personal events and personal settings
+ * Right end of the top bar: personal events & personal settings
  * @return {JSX.Element}
  */
 

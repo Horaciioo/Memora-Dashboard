@@ -1,4 +1,4 @@
-// Open and close share one slow spring
+// Open & close share one slow spring
 const EASE = 'duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]'
 
 /**
@@ -99,7 +99,7 @@ export const PLAY_HUB_TABS = {
  */
 
 export const PLAY_GAME_BAR = {
-  // Room kept clear of the bar and the gear
+  // Room kept clear of the bar & the gear
   room: 'pb-[calc(3.75rem+env(safe-area-inset-bottom))]',
   roomKeys: 'pt-14',
   // Lobby page keeps its end clear of the bar

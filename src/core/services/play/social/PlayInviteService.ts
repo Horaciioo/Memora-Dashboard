@@ -103,7 +103,7 @@ export const inviteToSession = async (
 /**
  * Members who shared a game with a player, with the time of the latest one
  * @param {string} accountId - Player
- * @return {Promise<Map<string, number>>} - Former opponents and ms of their latest shared game
+ * @return {Promise<Map<string, number>>} - Former opponents & ms of their latest shared game
  */
 
 const playedWith = async (accountId: string): Promise<Map<string, number>> => {

@@ -69,7 +69,7 @@ const inheritedFrom = (chain: ChainRow[]): ChainRow[] => {
 }
 
 /**
- * Who reaches a page, and through which page
+ * Who reaches a page, & through which page
  * @param {string} pageId - Page id
  * @param {PageViewer} viewer - Member asking
  * @return {Promise<PageSharing>} - Sharing state
@@ -153,7 +153,7 @@ const readTarget = async (
  * Give or change one share
  * @param {string} pageId - Page id
  * @param {PageViewer} viewer - Member sharing
- * @param {Record<string, unknown>} raw - Audience and level
+ * @param {Record<string, unknown>} raw - Audience & level
  * @return {Promise<PageSharing>} - Sharing state
  */
 
@@ -249,7 +249,7 @@ const sharesToKeep = async (chain: ChainRow[], viewerId: string) => {
     select: { ownerId: true },
   })
 
-  // Parent shares, ancestor owners and the cutter stay in
+  // Parent shares, ancestor owners & the cutter stay in
   const candidates = [
     ...sources.flatMap((row) => row.grants),
     ...[...owners.map((row) => row.ownerId), viewerId].map((accountId) => ({

@@ -25,7 +25,7 @@ export const MobileSlotProvider = MobileSlotContext.Provider
 
 /**
  * Header corner of the page in view
- * @return {MobileSlotValue} - Slot and whether the page shows
+ * @return {MobileSlotValue} - Slot & whether the page shows
  */
 
 export const useMobileSlot = (): MobileSlotValue => useContext(MobileSlotContext)

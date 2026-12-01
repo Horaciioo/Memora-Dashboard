@@ -21,7 +21,7 @@ export interface MemoraTurnProps {
  * One line from Memora
  * @param {string} text - Line shown
  * @param {boolean} [isFollow] - Continues the previous line
- * @param {ReactNode} [children] - Details and answers
+ * @param {ReactNode} [children] - Details & answers
  * @return {JSX.Element}
  */
 

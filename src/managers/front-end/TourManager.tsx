@@ -15,20 +15,20 @@ import type { FieldDefinition } from '@/types/content/forms'
 import type { TourCreator, TourState } from '@/types/organisation/tour'
 
 /**
- * First visit state and the gestures that move it
+ * First visit state & the gestures that move it
  * @typedef {Object} TourContextValue
- * @property {boolean} isIntroOpen - Admission and presentation still to play
+ * @property {boolean} isIntroOpen - Admission & presentation still to play
  * @property {TourCreator | null} creator - Creator whose face the welcome shows
  * @property {FieldDefinition[]} socialFields - Social form the welcome asks
  * @property {boolean} isTouring - Pages are being unlocked one by one
  * @property {string | null} next - Page waiting to be explained
  * @property {number} remaining - Pages still to explain
  * @property {(route: string) => boolean} isUnlocked - Page the rail may show
- * @property {() => void} finishIntro - Admission and presentation done
+ * @property {() => void} finishIntro - Admission & presentation done
  * @property {(route: string) => void} finishPage - Page explained
  * @property {() => void} skip - Leave the visit
  * @property {boolean} isCelebrating - The last page is explained, the visit is saluted
- * @property {() => void} finishTour - Last page explained: remembered and saluted
+ * @property {() => void} finishTour - Last page explained: remembered & saluted
  * @property {() => void} endCelebration - Salute closed
  * @property {TourScene | null} scene - What the page plays by itself right now
  * @property {(scene: TourScene | null) => void} playScene - Start or stop it
@@ -170,7 +170,7 @@ export const TourProvider = ({
 
 /**
  * Read the first visit
- * @return {TourContextValue} - Visit state and gestures
+ * @return {TourContextValue} - Visit state & gestures
  */
 
 export const useTour = (): TourContextValue => useContext(TourContext)

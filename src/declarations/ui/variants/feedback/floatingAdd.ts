@@ -4,7 +4,7 @@
  */
 
 export const FLOATING_ADD_STYLES = {
-  // Pinned corner holding the button and its words
+  // Pinned corner holding the button & its words
   dock: 'fixed right-5 bottom-[calc(var(--shell-dock-clearance)+1rem)] z-30 flex flex-col items-end md:right-12 md:bottom-16 print:hidden',
   // Urgent talk: the whole corner turns red, still glass
   alert: 'dock-alert',

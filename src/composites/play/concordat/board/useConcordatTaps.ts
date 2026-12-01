@@ -43,7 +43,7 @@ const siloLevelOf = (tool: { isHeavy: boolean; weapon?: ConcordatLaunchWeapon })
 const TIP_TRAVEL = 18
 // Tiles within which a tap picks an own warship
 const SHIP_PICK = 2
-// Two taps closer than this in time and space make a double tap
+// Two taps closer than this in time & space make a double tap
 const DOUBLE_MS = 380
 const DOUBLE_TRAVEL = 28
 
@@ -67,9 +67,9 @@ export interface ConcordatTapsProps {
 }
 
 /**
- * Hover and tap on the map: tooltip, wash, start picking, expansion and target menu
- * @param {ConcordatTapsProps} props - Game and setters
- * @return {Object} - Hover state and the two handlers
+ * Hover & tap on the map: tooltip, wash, start picking, expansion & target menu
+ * @param {ConcordatTapsProps} props - Game & setters
+ * @return {Object} - Hover state & the two handlers
  */
 
 export const useConcordatTaps = ({

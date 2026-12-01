@@ -19,8 +19,8 @@ const readRaw = () => {
 }
 
 /**
- * Favourite and recent games, kept in the browser
- * @return {Object} - Lists and their setters
+ * Favourite & recent games, kept in the browser
+ * @return {Object} - Lists & their setters
  */
 
 export const usePlayShelf = () => {

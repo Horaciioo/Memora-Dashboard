@@ -61,7 +61,7 @@ export interface RecruitmentsPanelProps {
  * Recruitment sessions
  * @param {RecruitmentSummary[]} initialSessions - Sessions resolved server-side
  * @param {FieldDefinition[]} fields - Declarations of the session form
- * @param {boolean} canManage - Member may open and close sessions
+ * @param {boolean} canManage - Member may open & close sessions
  * @return {JSX.Element}
  */
 

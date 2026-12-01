@@ -26,8 +26,8 @@ export interface ConcordatTargetMenuProps {
 }
 
 /**
- * Gestures on a nation, floating at the click and never a modal
- * @param {ConcordatTargetMenuProps} props - Target and place
+ * Gestures on a nation, floating at the click & never a modal
+ * @param {ConcordatTargetMenuProps} props - Target & place
  * @return {JSX.Element}
  */
 

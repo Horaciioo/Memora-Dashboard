@@ -7,10 +7,10 @@ export interface PlayHubGame {
 }
 
 /**
- * Games of the hub split in featured and the rest, playable first then by name
+ * Games of the hub split in featured & the rest, playable first then by name
  * @param {PlayHubGame[]} games - Catalogue
  * @param {PlayGameName[]} chosen - Games the admins put on the banner
- * @return {{ featured: PlayGameName[], rest: PlayHubGame[] }} - Banner games and cards
+ * @return {{ featured: PlayGameName[], rest: PlayHubGame[] }} - Banner games & cards
  */
 
 export const splitPlayGames = (games: PlayHubGame[], chosen: PlayGameName[]) => {

@@ -138,11 +138,11 @@ const parseField = (field: FieldDefinition, raw: unknown, issues: FieldIssue[]):
 }
 
 /**
- * Validate and normalise raw values
+ * Validate & normalise raw values
  * @param {FieldDefinition[]} fields - Field declarations
  * @param {Record<string, unknown>} raw - Raw values
  * @param {ParseOptions} [options] - Parsing knobs
- * @return {ParseResult} - Values and rejections
+ * @return {ParseResult} - Values & rejections
  */
 
 export const parseFormValues = (

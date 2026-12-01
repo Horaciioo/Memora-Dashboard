@@ -18,7 +18,7 @@ export interface VoteAnswersProps {
 }
 
 /**
- * Answer fields of a poll or prediction, added and removed within bounds
+ * Answer fields of a poll or prediction, added & removed within bounds
  * @param {VoteAnswersProps} props - Fields
  * @return {JSX.Element}
  */

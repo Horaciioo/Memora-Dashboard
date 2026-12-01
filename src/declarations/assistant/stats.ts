@@ -10,7 +10,7 @@ import type { PermissionName } from '@/utils/constants/access/permissions'
  * @property {PermissionName} [permission] - Right of the page that shows it
  * @property {boolean} hasPeriod - Asked over a window, else counted as of today
  * @property {'count' | 'duration'} unit - How the value is told
- * @property {{ zero: string, one: string, many: string }} says - Sentences, {value} and {period}
+ * @property {{ zero: string, one: string, many: string }} says - Sentences, {value} & {period}
  * @property {string} href - Page that shows it
  */
 
@@ -25,7 +25,7 @@ export interface StatMeasureDef {
 }
 
 /**
- * Figures, a new one is a new entry and its reader in the service
+ * Figures, a new one is a new entry & its reader in the service
  * @type {Record<string, StatMeasureDef>}
  */
 

@@ -41,9 +41,9 @@ const isHoverPointer = (): boolean =>
   typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches
 
 /**
- * Weapon, orientation and aim of the viewer, with the keys and the fire
+ * Weapon, orientation & aim of the viewer, with the keys & the fire
  * @param {NavalAimInput} input - Table state
- * @return {Object} - Aim and its handlers
+ * @return {Object} - Aim & its handlers
  */
 
 export const useNavalAim = ({

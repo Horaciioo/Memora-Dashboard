@@ -10,7 +10,7 @@ import { useNotifications } from '@/managers/infrastructure/Network/Notification
 import type { PageCategoryView } from '@/types/content/pages'
 
 /**
- * Categories and their gestures
+ * Categories & their gestures
  * @typedef {Object} PageCategories
  * @property {PageCategoryView[]} categories - Categories in order
  */
@@ -26,7 +26,7 @@ export interface PageCategories {
 /**
  * Categories of the private rail
  * @param {boolean} [enabled] - Load at all
- * @return {PageCategories} - Categories and gestures
+ * @return {PageCategories} - Categories & gestures
  */
 
 export const usePageCategories = (enabled = true): PageCategories => {

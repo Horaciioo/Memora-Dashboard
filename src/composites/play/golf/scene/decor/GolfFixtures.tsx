@@ -34,7 +34,7 @@ interface FixtureProps {
 
 /**
  * Bumper of the course, born only once a ball finds it when hidden
- * @param {Object} props - Bumper and hole
+ * @param {Object} props - Bumper & hole
  * @return {JSX.Element | null}
  */
 
@@ -71,8 +71,8 @@ const GolfFixedBumper = ({
 }
 
 /**
- * Bumpers, bars, orbs and laid powers of a hole
- * @param {FixtureProps & Object} props - Hole and its state
+ * Bumpers, bars, orbs & laid powers of a hole
+ * @param {FixtureProps & Object} props - Hole & its state
  * @return {JSX.Element}
  */
 

@@ -6,7 +6,7 @@ import { JOB_REGISTRY } from '@/declarations/system/infrastructure/jobs'
 import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * Counters and gaps of the inventory
+ * Counters & gaps of the inventory
  * @typedef {Object} InventoryReport
  * @property {Record<string, number>} counts - Items per family
  * @property {string[]} unranged - Items found in the code but not ranged
@@ -21,7 +21,7 @@ export interface InventoryReport {
 
 /**
  * Compare the inventory with the code
- * @return {InventoryReport} - Counters and gaps
+ * @return {InventoryReport} - Counters & gaps
  */
 
 export const buildInventoryReport = (): InventoryReport => {

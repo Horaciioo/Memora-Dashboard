@@ -33,7 +33,7 @@ export const BOMB_TAKES = {
 export type BombTakeName = keyof typeof BOMB_TAKES
 
 /**
- * Sound levels, zero to one, and fuse speeds
+ * Sound levels, zero to one, & fuse speeds
  * @type {Record<string, number>}
  */
 

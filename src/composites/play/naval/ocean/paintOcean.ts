@@ -47,7 +47,7 @@ export interface OceanScene {
 }
 
 /**
- * Pen of one sea and its cached layers
+ * Pen of one sea & its cached layers
  * @typedef {Object} OceanPen
  */
 
@@ -60,7 +60,7 @@ export interface OceanPen {
   // Ship key to the clock it sank
   sinking: Map<string, number>
   isFirst: boolean
-  // Marks last painted in the layer, and their version
+  // Marks last painted in the layer, & their version
   marks: Uint8Array
   marksVersion: number
   stage: StrikeStage
@@ -108,7 +108,7 @@ const withSinking = ({ sinking, isFirst }: OceanPen, ships: OceanShip[], now: nu
   })
 
 /**
- * Version of the marks and wrecks, bumped only when one changed
+ * Version of the marks & wrecks, bumped only when one changed
  * @param {OceanPen} pen - Pen
  * @param {SeaMark[]} marks - Marks
  * @return {number} - Version
@@ -125,7 +125,7 @@ const marksVersionOf = (pen: OceanPen, marks: SeaMark[]): number => {
 }
 
 /**
- * Still water, then misses and wrecks at rest, copied from their layers
+ * Still water, then misses & wrecks at rest, copied from their layers
  * @param {OceanPen} pen - Pen
  * @param {OceanFrame} frame - Frame
  * @param {Object} input - Content
@@ -148,7 +148,7 @@ const paintLayers = (
   pen.ctx.drawImage(water, 0, 0, pen.width, pen.width)
 
   return () => {
-    // Wrecks by place and side, another sea never reuses this layer
+    // Wrecks by place & side, another sea never reuses this layer
     const down = wrecks
       .map(({ ship }) => `${ship.id}:${ship.x}:${ship.y}:${ship.isHorizontal ? 1 : 0}`)
       .join(',')

@@ -18,7 +18,7 @@ export interface StreamWindowProps {
 }
 
 /**
- * Stream player and the live title under it
+ * Stream player & the live title under it
  * @param {ModViewState} state - Mod View state
  * @param {boolean} isLit - Window lit by a scene
  * @param {boolean} isTitleLit - Title lit by a scene

@@ -24,10 +24,10 @@ const ROTOR_MS = 22
 const TRACER_MS = 140
 
 /**
- * Pixel ends of a strike line and its heading
+ * Pixel ends of a strike line & its heading
  * @param {OceanFrame} frame - Frame
  * @param {NavalStrikeView} strike - Strike
- * @return {{ from: Point; to: Point; angle: number }} - Ends and angle
+ * @return {{ from: Point; to: Point; angle: number }} - Ends & angle
  */
 
 const lineOf = (frame: OceanFrame, strike: NavalStrikeView) => {
@@ -51,7 +51,7 @@ export const paintGunship: ActorPainter = ({ frame, strike, age, timeline }) => 
   const first = landings[0]
   const lastAt = landings.at(-1) ?? first
   const run = (age - first) / Math.max(1, lastAt - first)
-  // Enters and leaves the sea a little beyond both ends
+  // Enters & leaves the sea a little beyond both ends
   const along = -0.06 + clamp01((age - first + 600) / (lastAt - first + 1200)) * 1.12
   if (age < first - 600 || run > 1.4) return
   const at = { x: from.x + (to.x - from.x) * along, y: from.y + (to.y - from.y) * along }
@@ -122,7 +122,7 @@ export const paintSubmarine: ActorPainter = ({ frame, strike, age, timeline }) =
   if (surfaced <= 0) return
 
   const big = cell * MACHINE_SCALE.sub
-  // Foam ring, hull, conning tower and periscope
+  // Foam ring, hull, conning tower & periscope
   ctx.globalAlpha = surfaced
   ctx.strokeStyle = NAVAL_WATER.foam
   ctx.lineWidth = big * 0.06

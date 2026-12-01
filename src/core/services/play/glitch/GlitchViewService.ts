@@ -12,7 +12,7 @@ const NO_SCENE: GlitchScene = { theme: '', left: [], right: [], marks: [] }
 /**
  * Everything a reader needs, the differences kept back until the reveal
  * @param {EngineSession} session - Game
- * @return {Promise<Object>} - Shared board and the hidden parts
+ * @return {Promise<Object>} - Shared board & the hidden parts
  */
 
 const readTable = async (session: EngineSession) => {
@@ -28,7 +28,7 @@ const readTable = async (session: EngineSession) => {
   const scene = game ? roundScene(game.seed, round, settings) : NO_SCENE
   const current = rows.filter((entry) => entry.round === round)
 
-  // Everyone seated, plus whoever scored and left
+  // Everyone seated, plus whoever scored & left
   const accounts = [...new Set([...session.players, ...rows.map((entry) => entry.accountId)])]
   const players = accounts.map((accountId) => {
     const mine = current.find((entry) => entry.accountId === accountId)
@@ -118,7 +118,7 @@ export const glitchView = async (session: EngineSession, viewerId: string) =>
   (await glitchBoards(session))(viewerId)
 
 /**
- * Board read by the bots: the pictures and every difference with who found what
+ * Board read by the bots: the pictures & every difference with who found what
  * @param {EngineSession} session - Game
  * @return {Promise<object>} - Board with its secret
  */

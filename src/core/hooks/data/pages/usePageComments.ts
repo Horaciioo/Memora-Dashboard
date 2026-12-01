@@ -10,7 +10,7 @@ import { useNotifications } from '@/managers/infrastructure/Network/Notification
 import type { PageCommentView } from '@/types/content/pages'
 
 /**
- * Comments and gestures
+ * Comments & gestures
  * @typedef {Object} PageCommentsState
  */
 

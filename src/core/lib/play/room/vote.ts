@@ -54,7 +54,7 @@ export interface PlayVoteRules {
     stored: Prisma.JsonValue,
     seated: number
   ) => Record<string, unknown>
-  // Draw shown before the start, settings fixed and its length
+  // Draw shown before the start, settings fixed & its length
   deal?: (settled: Prisma.JsonValue) => { settings: Prisma.InputJsonObject; ms: number } | null
 }
 
@@ -105,7 +105,7 @@ const declaredRules = (game: PlayGameName): PlayVoteRules | null => {
   }
 }
 
-// Golf keeps its own cards and fallbacks
+// Golf keeps its own cards & fallbacks
 const GOLF_RULES: PlayVoteRules = {
   steps: (chosen) => golfVoteSteps(chosen.mode),
   options: (step) => golfVoteOptions(step as GolfVoteStep),

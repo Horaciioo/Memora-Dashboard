@@ -31,8 +31,8 @@ export interface PageViewProps {
 }
 
 /**
- * Page edited together: heading, shared block editor, presence and discussion
- * @param {PageViewProps} props - Page and signed-in member
+ * Page edited together: heading, shared block editor, presence & discussion
+ * @param {PageViewProps} props - Page & signed-in member
  * @return {JSX.Element}
  */
 

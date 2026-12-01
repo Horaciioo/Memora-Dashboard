@@ -66,7 +66,7 @@ export interface OptionMarkProps {
 /**
  * Glyph drawn before an option label
  * @param {OptionMarkKind} mark - Glyph shape to draw
- * @param {FieldOption} option - Option carrying the accent and the portrait
+ * @param {FieldOption} option - Option carrying the accent & the portrait
  * @param {AvatarSize} [size] - Portrait size
  * @return {JSX.Element | null}
  */

@@ -17,8 +17,8 @@ export interface PlayGameLive {
 }
 
 /**
- * Tables and players grouped by game
- * @param {PlayLobbyCard[]} tables - Lobbies and running games
+ * Tables & players grouped by game
+ * @param {PlayLobbyCard[]} tables - Lobbies & running games
  * @return {Partial<Record<PlayGameName, PlayGameLive>>} - Activity per game
  */
 
@@ -47,9 +47,9 @@ export const hasOpenTable = (live?: PlayGameLive) =>
 const flat = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 /**
- * Games matching the search and the filter, favourites first
+ * Games matching the search & the filter, favourites first
  * @param {PlayHubGame[]} games - Catalogue
- * @param {Object} view - Search, filter, favourites and activity
+ * @param {Object} view - Search, filter, favourites & activity
  * @return {PlayHubGame[]} - Visible games
  */
 

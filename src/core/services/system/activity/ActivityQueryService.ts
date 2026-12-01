@@ -77,7 +77,7 @@ export const toWhere = (filters: ActivityFilters): Prisma.ActivityLogWhereInput 
 /**
  * Read one page of the journal
  * @param {ActivityFilters} filters - Journal filters
- * @return {Promise<ActivityPage>} - Page and totals
+ * @return {Promise<ActivityPage>} - Page & totals
  */
 
 export const readActivityPage = async (filters: ActivityFilters): Promise<ActivityPage> => {
@@ -118,7 +118,7 @@ export const readActivityExport = async (filters: ActivityFilters): Promise<Acti
 
 /**
  * Read the figures above the journal
- * @return {Promise<ActivityStats>} - Day figures and actors
+ * @return {Promise<ActivityStats>} - Day figures & actors
  */
 
 export const readActivityStats = async (): Promise<ActivityStats> => {

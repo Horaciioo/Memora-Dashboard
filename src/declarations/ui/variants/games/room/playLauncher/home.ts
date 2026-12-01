@@ -42,7 +42,7 @@ export const PLAY_HOME = {
 
 export const PLAY_ME_BOX = {
   host: 'relative rounded-2xl border border-[var(--play-line)] bg-play-shade p-3',
-  // Phone header, the box stretches between the edge and the keys
+  // Phone header, the box stretches between the edge & the keys
   hostPhone: 'relative min-w-0 flex-1',
   root: 'flex w-full items-center gap-3 rounded-xl p-1 text-left focus-visible:outline-2 focus-visible:outline-[var(--play-key)]',
   text: 'flex min-w-0 flex-1 flex-col gap-1',
@@ -56,7 +56,7 @@ export const PLAY_ME_BOX = {
 } as const
 
 /**
- * Bell and settings keys at the right end of the top bar
+ * Bell & settings keys at the right end of the top bar
  * @type {Record<string, string>}
  */
 

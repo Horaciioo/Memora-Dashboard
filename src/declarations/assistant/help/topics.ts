@@ -3,7 +3,7 @@ import { ROUTES } from '@/declarations/navigation'
 /**
  * What Memora knows about one page
  * @typedef {Object} HelpTopic
- * @property {string} href - Page described, it names the topic and gates the link
+ * @property {string} href - Page described, it names the topic & gates the link
  * @property {string[]} [extra] - Folded words that also name it
  * @property {string[]} lines - What she says, {page} is the name of the page
  * @property {string} [offer] - Sentence that makes her do it for the member

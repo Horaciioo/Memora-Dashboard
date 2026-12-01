@@ -80,7 +80,7 @@ export const lowerTier = (tier: NavalTierName): NavalTierName =>
   LADDER[Math.min(LADDER.length - 1, LADDER.indexOf(tier) + 1)] ?? NavalQualities.Minimal
 
 /**
- * Rolling frame times and their percentiles
+ * Rolling frame times & their percentiles
  * @typedef {Object} FrameWindow
  */
 
@@ -129,13 +129,13 @@ export interface SlowRule {
   slowForMs: number
 }
 
-// Length of one judged spell, in milliseconds, and the share of slow frames that fails it
+// Length of one judged spell, in milliseconds, & the share of slow frames that fails it
 const SPELL_MS = 500
 const SLOW_SHARE = 0.05
 
 /**
  * Watch that asks for a lower tier once the p95 stays slow long enough, judged per half second
- * @param {SlowRule} rule - Threshold and patience
+ * @param {SlowRule} rule - Threshold & patience
  * @return {(ms: number, now: number) => boolean} - Records a frame, true when the tier must drop
  */
 

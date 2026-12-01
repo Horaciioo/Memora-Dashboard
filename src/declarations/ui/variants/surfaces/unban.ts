@@ -1,7 +1,7 @@
 import { NEST_QUOTE } from '@/declarations/ui/nest'
 
 /**
- * Public Deban. screens, confirmation, follow-up and review
+ * Public Deban. screens, confirmation, follow-up & review
  * @type {Record<string, string>}
  */
 
@@ -14,7 +14,7 @@ export const UNBAN_PUBLIC_STYLES = {
   statusIcon: 'size-7 shrink-0',
   meta: 'flex flex-col gap-1 text-sm text-[var(--color-ink-subtle)]',
   reference: 'font-[family-name:var(--font-mono)] text-lg font-semibold tracking-wide',
-  // Decision and answer of the team, set apart
+  // Decision & answer of the team, set apart
   decision: `flex flex-col gap-2 ${NEST_QUOTE}`,
   decisionText: 'text-sm leading-relaxed whitespace-pre-wrap',
   section: 'flex flex-col gap-3',
@@ -65,7 +65,7 @@ export const UNBAN_SHELL_STYLES = {
  */
 
 export const UNBAN_DESK_STYLES = {
-  // List and file side by side from lg, one at a time below
+  // List & file side by side from lg, one at a time below
   split: 'grid items-start gap-6 lg:grid-cols-[minmax(20rem,26rem)_minmax(0,1fr)]',
   list: 'flex min-w-0 flex-col gap-4',
   // Decision buttons under the rail, as wide as it is
@@ -89,7 +89,7 @@ export const UNBAN_DESK_STYLES = {
   answer: 'flex flex-col gap-1',
   note: 'text-sm whitespace-pre-wrap',
   lift: 'flex flex-wrap items-center gap-3 text-sm',
-  // Creator choice and tabs above the board
+  // Creator choice & tabs above the board
   bar: 'flex flex-wrap items-center justify-between gap-3',
   // Form editor
   editor: 'grid items-start gap-6 xl:grid-cols-2',

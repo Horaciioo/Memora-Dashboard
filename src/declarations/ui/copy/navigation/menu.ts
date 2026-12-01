@@ -1,5 +1,5 @@
 /**
- * Shell and navigation copy
+ * Shell & navigation copy
  * @type {Record<string, string>}
  */
 

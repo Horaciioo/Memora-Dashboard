@@ -20,7 +20,7 @@ export interface MeTabProps {
 }
 
 /**
- * Interviews, observations and figures of the viewer
+ * Interviews, observations & figures of the viewer
  * @param {string} serverTime - Server time at load
  * @return {JSX.Element}
  */

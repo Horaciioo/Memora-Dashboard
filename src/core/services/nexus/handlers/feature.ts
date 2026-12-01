@@ -14,7 +14,7 @@ const update: NexusHandler = async (context) => {
   const mode = String(context.args.mode).toUpperCase() as FeatureModeName
   const note = context.args.note ? String(context.args.note) : null
 
-  // Verdict of the whole subtree before and after
+  // Verdict of the whole subtree before & after
   const subtree = subtreeOf(key)
   const rows = await listFeatureRows()
   const before = Object.fromEntries(

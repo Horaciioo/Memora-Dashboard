@@ -24,7 +24,7 @@ export interface CalendarMobileBarProps {
 }
 
 /**
- * Header of the calendar on a phone: arrows, period, views and filters
+ * Header of the calendar on a phone: arrows, period, views & filters
  * @param {CalendarMobileBarProps} props - Header state
  * @return {JSX.Element}
  */

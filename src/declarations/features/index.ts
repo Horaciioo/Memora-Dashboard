@@ -63,7 +63,7 @@ export const ancestorsOf = (key: string): string[] => {
 }
 
 /**
- * A feature and everything under it
+ * A feature & everything under it
  * @param {string} key - Feature key
  * @return {string[]} - Keys
  */

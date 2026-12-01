@@ -2,7 +2,7 @@ import { FEATURE_MAP, FEATURES, FeatureModes } from '@/declarations/features'
 import type { FeatureModeName, FeatureState } from '@/declarations/features'
 
 /**
- * Switch in force on a feature, and the feature holding it
+ * Switch in force on a feature, & the feature holding it
  * @typedef {Object} FeatureVerdict
  * @property {FeatureModeName} mode - Position in force
  * @property {string | null} source - Feature whose switch decides, itself or an ancestor

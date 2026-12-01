@@ -12,7 +12,7 @@ export interface ExerciseBriefProps {
 }
 
 /**
- * What to say and what to dig, always in sight, then the way into the exercise
+ * What to say & what to dig, always in sight, then the way into the exercise
  * @param {ExerciseBriefProps} props - Component props
  * @return {JSX.Element}
  */

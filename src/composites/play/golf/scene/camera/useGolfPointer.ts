@@ -12,8 +12,8 @@ import type {
 
 /**
  * Pointer gestures of the course, handlers always the latest
- * @param {GolfPointerInput} input - Course and handlers
- * @return {RefObject<GolfPointerState>} - Live aim and spot
+ * @param {GolfPointerInput} input - Course & handlers
+ * @return {RefObject<GolfPointerState>} - Live aim & spot
  */
 
 export const useGolfPointer = (input: GolfPointerInput): RefObject<GolfPointerState> => {

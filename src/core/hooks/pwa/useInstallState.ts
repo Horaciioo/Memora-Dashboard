@@ -20,8 +20,8 @@ const readDeviceRoute = (): Exclude<InstallRoute, 'prompt' | null> => {
 }
 
 /**
- * Install route of this device and the gesture that opens the browser dialog
- * @return {{ route: InstallRoute, install: () => Promise<void> }} - Route and gesture
+ * Install route of this device & the gesture that opens the browser dialog
+ * @return {{ route: InstallRoute, install: () => Promise<void> }} - Route & gesture
  */
 
 export const useInstallState = (): { route: InstallRoute; install: () => Promise<void> } => {

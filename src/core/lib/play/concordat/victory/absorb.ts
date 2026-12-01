@@ -74,7 +74,7 @@ export const runAbsorption = (state: ConcordatState): void => {
 
     // A few at a time, the map walk is the dear part
     const absorber = pairs.size < annex.maxPerPass ? absorberOf(state, player.id) : 0
-    // No chains: one nation is never absorber and absorbed in the same pass
+    // No chains: one nation is never absorber & absorbed in the same pass
     if (!absorber || pairs.has(absorber) || [...pairs.values()].includes(player.id)) continue
 
     pairs.set(player.id, absorber)

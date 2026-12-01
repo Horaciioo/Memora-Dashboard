@@ -111,7 +111,7 @@ const drawPlan = (first: string, maps: number, random: () => number): string[] =
 }
 
 /**
- * Settings with a course drawn for a random game, and the maps of a tournament
+ * Settings with a course drawn for a random game, & the maps of a tournament
  * @param {GolfGameSettings} settings - Game settings
  * @param {() => number} [random] - Random source
  * @return {GolfGameSettings} - Settings to play

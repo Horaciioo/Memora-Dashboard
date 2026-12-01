@@ -10,7 +10,7 @@ export interface ActionRowProps {
 
 /**
  * Setting line: words on the left, its action at the end
- * @param {ActionRowProps} props - Words and action
+ * @param {ActionRowProps} props - Words & action
  * @return {JSX.Element}
  */
 

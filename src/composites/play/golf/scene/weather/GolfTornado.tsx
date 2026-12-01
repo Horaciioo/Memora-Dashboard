@@ -60,7 +60,7 @@ const presence = (hazard: GolfHazard, now: number): number => {
 }
 
 /**
- * Tornado laid by a player: turning funnel of wisps, debris thrown round it, dust at its foot and a cloud on top
+ * Tornado laid by a player: turning funnel of wisps, debris thrown round it, dust at its foot & a cloud on top
  * @param {Object} props - Tornado
  * @param {GolfHazard} props.hazard - Laid power
  * @param {GolfHole} props.hole - Hole

@@ -46,7 +46,7 @@ const disconnect: NexusHandler = async (context) => {
 }
 
 /**
- * Topic reads and socket close
+ * Topic reads & socket close
  * @type {Record<string, NexusHandler>}
  */
 

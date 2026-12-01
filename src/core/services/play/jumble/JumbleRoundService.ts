@@ -158,7 +158,7 @@ const closeTable = async ({ tx, session }: JumbleTable): Promise<EngineStep> => 
 /**
  * Round over: its line is written, the answer stays on screen for a while
  * @param {JumbleTable} table - Locked table
- * @param {Prisma.JumbleRoundUncheckedCreateInput} line - Round line without game and round
+ * @param {Prisma.JumbleRoundUncheckedCreateInput} line - Round line without game & round
  * @param {Prisma.JumbleGameUpdateInput} [data] - Extra table changes
  * @return {Promise<EngineStep>} - Step
  */
@@ -281,7 +281,7 @@ export const guessWord = (
     if (now < game.startsAt || game.revealUntil || now >= game.endsAt) return IDLE_STEP
     if (!isSolution(guess, game.answer, await frenchWords())) return IDLE_STEP
 
-    // Speed and streak pay the round
+    // Speed & streak pay the round
     const ms = now.getTime() - game.startsAt.getTime()
     const streak = await streakOf(table, accountId)
     const { points } = pointsOf({

@@ -15,7 +15,7 @@ export interface MobileFeedPageProps {
 }
 
 /**
- * Action thread of the AutoMod and of the moderators
+ * Action thread of the AutoMod & of the moderators
  * @param {MobileFeedPageProps} props - Page props
  * @return {JSX.Element}
  */

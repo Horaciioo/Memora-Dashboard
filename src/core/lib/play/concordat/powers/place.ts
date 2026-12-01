@@ -207,7 +207,7 @@ const tribeNames = (count: number, rng: SeededRng): string[] => {
 }
 
 /**
- * Countries, human starts and tribes for a new game
+ * Countries, human starts & tribes for a new game
  * @param {Object} input - Placement input
  * @param {ConcordatMap} input.map - Map
  * @param {number} input.humans - Seats

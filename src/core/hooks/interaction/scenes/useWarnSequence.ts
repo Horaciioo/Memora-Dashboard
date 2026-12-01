@@ -18,7 +18,7 @@ export type WarnStage = 0 | 1 | 2 | 3 | 4
  * Play a warning: the command is typed fast, sent, the viewer answers, the history keeps it
  * @param {boolean} isActive - Starts when true
  * @param {string} text - What gets typed
- * @return {{ typed: string, stage: WarnStage }} - Typed so far and the beat
+ * @return {{ typed: string, stage: WarnStage }} - Typed so far & the beat
  */
 
 export const useWarnSequence = (isActive: boolean, text: string) => {

@@ -159,7 +159,7 @@ export const readLiveStatus = async (id: string, scope: AccessScope): Promise<Li
 }
 
 /**
- * Read what the rail and the home show
+ * Read what the rail & the home show
  * @param {AccessScope} scope - Creator perimeter
  * @param {string} viewerId - Signed-in member
  * @param {boolean} seesAll - Reads every live of the perimeter

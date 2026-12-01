@@ -15,10 +15,10 @@ const PUFF = 128
 const SKY = 64
 
 /**
- * Canvas and its context, drawn by the caller
+ * Canvas & its context, drawn by the caller
  * @param {number} width - Pixels
  * @param {number} height - Pixels
- * @return {[HTMLCanvasElement, CanvasRenderingContext2D | null]} - Canvas and context
+ * @return {[HTMLCanvasElement, CanvasRenderingContext2D | null]} - Canvas & context
  */
 
 const canvasOf = (
@@ -64,7 +64,7 @@ export const streakTexture = (random: () => number): CanvasTexture => {
 }
 
 /**
- * Round soft blob, white in the middle and clear at the edge
+ * Round soft blob, white in the middle & clear at the edge
  * @return {CanvasTexture} - Texture
  */
 
@@ -90,10 +90,10 @@ export const puffTexture = (): CanvasTexture => {
 }
 
 /**
- * Walk of a crack from a point, forking now and then
+ * Walk of a crack from a point, forking now & then
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {() => number} random - Seeded source
- * @param {{ x: number, y: number, angle: number, steps: number }} start - Origin and heading
+ * @param {{ x: number, y: number, angle: number, steps: number }} start - Origin & heading
  * @return {void}
  */
 

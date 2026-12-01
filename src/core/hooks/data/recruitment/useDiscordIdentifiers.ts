@@ -27,7 +27,7 @@ export interface SessionIdentifiers {
  * Drive the identifiers of one session
  * @param {string} sessionId - Session identifier
  * @param {DiscordIdentifierView[]} initial - Identifiers resolved server-side
- * @return {SessionIdentifiers} - State and mutation
+ * @return {SessionIdentifiers} - State & mutation
  */
 
 export const useDiscordIdentifiers = (

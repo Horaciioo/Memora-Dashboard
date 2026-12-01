@@ -35,9 +35,9 @@ export const daysUntilBirthday = (birthday: string, today: Date): number => {
 }
 
 /**
- * Day and month of a birthday
+ * Day & month of a birthday
  * @param {string} birthday - ISO date
- * @return {string} - Day and month spelled out
+ * @return {string} - Day & month spelled out
  */
 
 export const formatBirthday = (birthday: string): string =>

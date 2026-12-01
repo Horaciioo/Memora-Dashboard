@@ -269,7 +269,7 @@ const launchSession = async (id: string): Promise<void> => {
 }
 
 /**
- * Close and drop a session
+ * Close & drop a session
  * @param {string} id - Session identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<SessionSummary[]>} - Sessions

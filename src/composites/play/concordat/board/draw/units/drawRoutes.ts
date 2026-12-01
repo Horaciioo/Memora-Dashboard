@@ -56,7 +56,7 @@ const drawRail = (
 }
 
 /**
- * Rails from every factory to the markets and ports it serves, right angles over land, and the rail a building armed on the pointer would lay
+ * Rails from every factory to the markets & ports it serves, right angles over land, & the rail a building armed on the pointer would lay
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}
@@ -94,7 +94,7 @@ export const drawRoutes = (context: CanvasRenderingContext2D, scene: ConcordatSc
   context.lineCap = 'butt'
   context.lineJoin = 'miter'
 
-  // Stations a factory may serve: markets and ports that are not at war with it
+  // Stations a factory may serve: markets & ports that are not at war with it
   const stationsOf = (owner: number): number[] =>
     buildings
       .filter(

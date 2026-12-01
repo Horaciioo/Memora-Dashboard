@@ -10,7 +10,7 @@ import type { FieldIssue, FormValues } from '@/types/content/forms'
 import type { LiveconStateView } from '@/types/live/livecon'
 
 /**
- * Livecon state and mutations
+ * Livecon state & mutations
  * @typedef {Object} LiveconCollection
  * @property {LiveconStateView[]} state - Levels in force
  * @property {boolean} isSaving - Mutation in flight
@@ -30,7 +30,7 @@ export interface LiveconCollection {
 /**
  * Drive the livecon switches
  * @param {LiveconStateView[]} initialState - Levels resolved server-side
- * @return {LiveconCollection} - State and mutations
+ * @return {LiveconCollection} - State & mutations
  */
 
 export const useLivecon = (initialState: LiveconStateView[]): LiveconCollection => {

@@ -14,13 +14,13 @@ const IS_CACHING = process.env.NODE_ENV === 'production'
 // This tab asked for the new version
 let isRequested = false
 
-// Where the last automatic swap is noted, and the gap before another one may run
+// Where the last automatic swap is noted, & the gap before another one may run
 const AUTO_KEY = 'memora:auto-update'
 const AUTO_GAP_MS = 30_000
 
 /**
  * Whether a reload may let the new version in by itself, once per gap so a bad deploy never loops
- * @return {boolean} - Allowed, and now noted
+ * @return {boolean} - Allowed, & now noted
  */
 
 const claimAutoUpdate = (): boolean => {
@@ -96,7 +96,7 @@ export const applyUpdate = (): void => {
 }
 
 /**
- * Register the service worker, look for updates on return and reload once the new one leads
+ * Register the service worker, look for updates on return & reload once the new one leads
  * @return {void}
  */
 

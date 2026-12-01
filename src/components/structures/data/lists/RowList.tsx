@@ -46,7 +46,7 @@ export interface RowListProps {
 
 /**
  * Rows under a heading each, no box
- * @param {RowListGroup[]} groups - Headings and their rows
+ * @param {RowListGroup[]} groups - Headings & their rows
  * @param {boolean} [isFoldable] - Headings fold their rows
  * @return {JSX.Element}
  */

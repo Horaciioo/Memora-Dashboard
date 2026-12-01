@@ -20,7 +20,7 @@ const propOf = (key: string) => TASK_PROPS.find((prop) => prop.key === key)!
 
 /**
  * Step after a property, the queue of a file or the menu
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {string} - Step
  */
 
@@ -29,7 +29,7 @@ const back = (context: { data: Record<string, string> }): string =>
 
 /**
  * Write one change, then on to the next property
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {Record<string, unknown>} change - Values replaced
  * @param {string} [next] - Step after, the queue or the menu by default
  * @return {Promise<ScenarioMove>} - Done, or why not
@@ -60,7 +60,7 @@ const apply = async (
 
 /**
  * Ask the property the way its kind needs
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Its question
  */
 
@@ -96,7 +96,7 @@ export const askProp: ScenarioStep = async (context) => {
 
 /**
  * A text typed, the title cannot be emptied
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
  * @return {Promise<ScenarioMove>} - Done, or asked again
  */
@@ -113,7 +113,7 @@ export const propText: ScenarioStep = async (context, answer) => {
 
 /**
  * A day typed in words
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
  * @return {Promise<ScenarioMove>} - Done, or asked again
  */
@@ -132,7 +132,7 @@ export const propDate: ScenarioStep = async (context, answer) => {
 
 /**
  * Look an option up in a long list
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
  * @return {Promise<ScenarioMove>} - Hits to pick, or another try
  */
@@ -168,7 +168,7 @@ export const propPick: ScenarioStep = async (context, answer) =>
 
 /**
  * Creators of the task, to remove or to add to
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Choices
  */
 
@@ -213,7 +213,7 @@ export const multiAnswer: ScenarioStep = async (context, answer) => {
 
 /**
  * Look a creator up among those the member may pick
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
  * @return {Promise<ScenarioMove>} - Hits to pick, or another try
  */

@@ -256,7 +256,7 @@
   gap: 0.5rem;
   padding-top: 0.8rem;
 }
-/* Desktop: more air between cards and around the dock */
+/* Desktop: more air between cards & around the dock */
 @media (min-width: 768px) {
   .stopgo-hand {
     gap: 1.1rem;
@@ -274,7 +274,7 @@
 .stopgo-hand-slot {
   min-width: 0;
 }
-/* Narrow hand: slots shrink and the cards overlap, the one in focus comes forward */
+/* Narrow hand: slots shrink & the cards overlap, the one in focus comes forward */
 .stopgo-hand-slot:hover,
 .stopgo-hand-slot:has(.stopgo-card-chosen) {
   position: relative;
@@ -390,12 +390,12 @@
 .stopgo-fold:not(.stopgo-fold-shut) svg {
   transform: rotate(180deg);
 }
-/* Hand and its fold key, the key stays centred above the cards */
+/* Hand & its fold key, the key stays centred above the cards */
 .stopgo-hand-box {
   position: relative;
   min-width: 0;
 }
-/* The hand shell shrinks to nothing while the hand fades and sinks */
+/* The hand shell shrinks to nothing while the hand fades & sinks */
 .stopgo-dock-mid {
   display: grid;
   grid-template-rows: 1fr;
@@ -420,7 +420,7 @@
 .stopgo-dock-mid[data-folded] > .stopgo-dock-mid-inner {
   overflow: hidden;
 }
-/* Cards stay side by side and flip down one after the other, back up in the same order */
+/* Cards stay side by side & flip down one after the other, back up in the same order */
 .stopgo-dock-mid .stopgo-hand-slot {
   transform-origin: 50% 100%;
   transition:
@@ -465,7 +465,7 @@
 .stopgo-deck-stack:disabled {
   cursor: default;
 }
-/* Each card turned and shifted a little, the top one nearly straight */
+/* Each card turned & shifted a little, the top one nearly straight */
 .stopgo-deck-card {
   position: absolute;
   inset: 0;
@@ -496,7 +496,7 @@
     animation: none;
   }
 }
-/* Light of the own car and the pile count, under the deck */
+/* Light of the own car & the pile count, under the deck */
 .stopgo-deck-info {
   display: grid;
   justify-items: center;
@@ -543,7 +543,7 @@
   }
 }
 @media (max-width: 767px) {
-  /* Phone: deck and light sit together above the dock, the pile of played cards is left out */
+  /* Phone: deck & light sit together above the dock, the pile of played cards is left out */
   .stopgo-deck {
     top: auto;
     right: auto;
@@ -627,7 +627,7 @@
   --lamp: var(--stopgo-gold);
 }
 @media (max-width: 767px) {
-  /* Phone: the rival row and the deck light already say it */
+  /* Phone: the rival row & the deck light already say it */
   .stopgo-roster {
     display: none;
   }
@@ -639,7 +639,7 @@
   }
 }
 
-/* Offers cover the board: Good draw and coup fourré */
+/* Offers cover the board: Good draw & coup fourré */
 .stopgo-offer {
   position: absolute;
   inset: 0;
@@ -748,7 +748,7 @@
   .stopgo-hand-box {
     display: contents;
   }
-  /* Played cards and the race column say too much on a phone */
+  /* Played cards & the race column say too much on a phone */
   .stopgo-piles {
     display: none;
   }
@@ -841,7 +841,7 @@
   }
 }
 
-/* Moments: cards in the air, rings and shakes on the cars, a card slid into the hand */
+/* Moments: cards in the air, rings & shakes on the cars, a card slid into the hand */
 .stopgo-fx-layer {
   position: fixed;
   inset: 0;

@@ -1,7 +1,7 @@
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 
 /**
- * Chart frame, readout, legend and axis
+ * Chart frame, readout, legend & axis
  * @type {Record<string, string>}
  */
 

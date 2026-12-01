@@ -1,7 +1,7 @@
 import { CROQUIS_COLORS, CROQUIS_SETTINGS, CROQUIS_SIZES } from '@/declarations/play'
 
 /**
- * One line of the drawing: pen, nib and the flat list of x, y points
+ * One line of the drawing: pen, nib & the flat list of x, y points
  * @typedef {Object} CroquisStroke
  * @property {number} c - Index of the pen
  * @property {number} w - Index of the nib

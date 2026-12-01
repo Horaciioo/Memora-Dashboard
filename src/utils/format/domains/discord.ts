@@ -219,7 +219,7 @@ export const parseMessage = (source: string): DiscordBlock[] => {
  * Mention read both ways
  * @typedef {Object} MentionEntry
  * @property {string} token - Token Discord reads
- * @property {string} display - What the writer sees and types
+ * @property {string} display - What the writer sees & types
  */
 
 export interface MentionEntry {

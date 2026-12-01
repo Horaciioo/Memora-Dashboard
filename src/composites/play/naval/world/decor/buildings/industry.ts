@@ -8,7 +8,7 @@ import { extrude, shade, sunlit, trace } from '@/composites/play/naval/world/pen
 import type { Outline } from '@/composites/play/naval/world/pen'
 
 /**
- * Coastal plant on a side band: a concrete pad, round tanks, pipes and a smoking stack
+ * Coastal plant on a side band: a concrete pad, round tanks, pipes & a smoking stack
  * @param {DecorScene} scene - Scene
  * @return {void}
  */
@@ -73,7 +73,7 @@ export const paintFactory: DecorPainter = (scene) => {
 }
 
 /**
- * Oil rig in a far corner: legs in the water, a deck, a derrick and a burning flare
+ * Oil rig in a far corner: legs in the water, a deck, a derrick & a burning flare
  * @param {DecorScene} scene - Scene
  * @return {void}
  */

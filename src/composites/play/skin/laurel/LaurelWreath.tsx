@@ -17,8 +17,8 @@ interface PairProps extends LaurelWreathProps {
 }
 
 /**
- * Two leaves, berry and glint of one slot
- * @param {PairProps} props - Slot and paint
+ * Two leaves, berry & glint of one slot
+ * @param {PairProps} props - Slot & paint
  * @return {JSX.Element}
  */
 
@@ -64,7 +64,7 @@ const LaurelPair = ({ pair, stage, id, rich, flat }: PairProps) => {
 
 /**
  * Both branches of the laurel
- * @param {LaurelWreathProps} props - Stage and paint
+ * @param {LaurelWreathProps} props - Stage & paint
  * @return {JSX.Element | null}
  */
 

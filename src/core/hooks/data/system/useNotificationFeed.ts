@@ -10,7 +10,7 @@ import { NOTIFICATION_SETTINGS } from '@/declarations/configurations/settings'
 import type { NotificationEntry, NotificationFeed } from '@/types/content/notifications'
 
 /**
- * Notification state and gestures
+ * Notification state & gestures
  * @typedef {Object} NotificationCollection
  * @property {NotificationEntry[]} entries - Newest first
  * @property {number} unread - Unopened count
@@ -43,7 +43,7 @@ export interface NotificationCollection {
  * Drive the personal notifications, shared by every surface that shows them
  * @param {NotificationFeed} initial - Feed resolved server-side
  * @param {number} [size] - Entry count asked for
- * @return {NotificationCollection} - State and gestures
+ * @return {NotificationCollection} - State & gestures
  */
 
 export const useNotificationFeed = (

@@ -16,7 +16,7 @@ import { COURSE_EXERCISE, DISCORD_MESSAGE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * One situation of a simulation: its scene plays out, then the moves appear, and the pick is
+ * One situation of a simulation: its scene plays out, then the moves appear, & the pick is
  * answered on the spot with the reason
  * @param {Object} props - Step
  * @return {JSX.Element}
@@ -120,7 +120,7 @@ export const SimulationExercise = ({
   const record = asRecord(answer) as Record<string, string>
   const [open, setOpen] = useState(false)
 
-  // Situations opened so far: every answered one and the first not answered
+  // Situations opened so far: every answered one & the first not answered
   const answered = block.steps.filter((step) => record[step.key] !== undefined).length
   const opened = Math.min(answered + 1, block.steps.length)
   const lastDone = answered === block.steps.length

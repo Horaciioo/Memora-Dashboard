@@ -55,7 +55,7 @@ export const assertMigratable = async (
 }
 
 /**
- * Rewrite an identifier and its loose references
+ * Rewrite an identifier & its loose references
  * @param {DbClient} client - Client or transaction
  * @param {EntityHandle} handle - Entity
  * @param {string} oldId - Current identifier

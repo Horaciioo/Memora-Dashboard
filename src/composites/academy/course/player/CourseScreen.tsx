@@ -62,7 +62,7 @@ const WIDE_KINDS = new Set<string>([
 
 /**
  * Exercise view of a block
- * @param {ExerciseViewProps} props - Block and its state
+ * @param {ExerciseViewProps} props - Block & its state
  * @return {JSX.Element}
  */
 
@@ -106,7 +106,7 @@ export interface CourseScreenProps {
 
 /**
  * Blocks of the screen on display
- * @param {CourseScreenProps} props - Screen, the run of the course and the way on
+ * @param {CourseScreenProps} props - Screen, the run of the course & the way on
  * @return {JSX.Element}
  */
 

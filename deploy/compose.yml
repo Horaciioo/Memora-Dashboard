@@ -71,7 +71,7 @@ services:
       - redis-data:/data
     networks: [internal]
 
-  # One compressed dump a day, a week of dailies and a month of weeklies
+  # One compressed dump a day, a week of dailies & a month of weeklies
   backup:
     image: prodrigestivill/postgres-backup-local:18
     restart: unless-stopped
@@ -91,7 +91,7 @@ services:
         condition: service_healthy
     networks: [internal]
 
-  # Own container and file, keeps answering when the app is down
+  # Own container & file, keeps answering when the app is down
   status:
     build:
       context: ..

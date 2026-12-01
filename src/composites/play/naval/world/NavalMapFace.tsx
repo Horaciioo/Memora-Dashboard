@@ -41,7 +41,7 @@ const pictureOf = (id: string): Promise<string> => {
 }
 
 /**
- * Face of a map card: its drawn picture and its size
+ * Face of a map card: its drawn picture & its size
  * @param {Object} props - Map
  * @param {string} props.id - Map key
  * @return {JSX.Element}

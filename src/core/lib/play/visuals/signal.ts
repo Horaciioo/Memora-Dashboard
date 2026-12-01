@@ -108,7 +108,7 @@ export const signalNotices = async (accountIds: string[] | null): Promise<void> 
 
 /**
  * Tell group members their group moved
- * @param {string[]} accountIds - Members and invited
+ * @param {string[]} accountIds - Members & invited
  * @return {Promise<void>} - Sent
  */
 

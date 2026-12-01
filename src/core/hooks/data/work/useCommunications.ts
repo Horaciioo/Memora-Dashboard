@@ -10,7 +10,7 @@ import type { FieldIssue, FormValues } from '@/types/content/forms'
 import type { CommunicationEntry } from '@/types/organisation/work'
 
 /**
- * Announcement state and mutations
+ * Announcement state & mutations
  * @typedef {Object} CommunicationCollection
  * @property {CommunicationEntry[]} entries - Current announcements
  * @property {boolean} isSaving - Mutation in flight
@@ -33,7 +33,7 @@ export interface CommunicationCollection {
  * Drive the announcements of one project
  * @param {string} projectId - Project identifier
  * @param {CommunicationEntry[]} initialEntries - Announcements resolved server-side
- * @return {CommunicationCollection} - State and mutations
+ * @return {CommunicationCollection} - State & mutations
  */
 
 export const useCommunications = (

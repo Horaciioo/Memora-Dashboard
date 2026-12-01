@@ -22,10 +22,10 @@ export const LOOSE_CONTAINER = 'loose'
 export const CATEGORY_ORIGIN = 'categories'
 
 /**
- * Drag pages between categories, and categories among themselves
+ * Drag pages between categories, & categories among themselves
  * @param {PageCategories} categories - Category gestures
  * @param {PageActions['move']} move - Page move
- * @return {DragAndDrop} - Drag state and props
+ * @return {DragAndDrop} - Drag state & props
  */
 
 export const usePageDrop = (

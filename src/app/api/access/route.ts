@@ -42,7 +42,7 @@ export const PUT = createProtectedRoute({
       throw forbidden()
     }
 
-    // An appearance edit carries a colour and a glyph rather than an overwrite list
+    // An appearance edit carries a colour & a glyph rather than an overwrite list
     if (role && ROLE_REGISTRY.has(role) && raw.appearance === true) {
       await saveRoleAppearance(role as MemberRoleName, {
         accent: optionalText(raw.accent),

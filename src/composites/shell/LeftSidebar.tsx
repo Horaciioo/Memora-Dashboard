@@ -58,7 +58,7 @@ export const LeftSidebar = ({ viewContext }: LeftSidebarProps) => {
   const isPointing = isTouring && next !== null && pathname !== next
   // An open course puts its chapters where the destinations stand
   const courseRail = useCourseRail()
-  // The calendar puts its month and switches there too, or steps aside for the classic menu
+  // The calendar puts its month & switches there too, or steps aside for the classic menu
   const calendarRail = useCalendarRail()
   const [calendarView, chooseCalendarView] = useCalendarRailView()
   const [isRailCompact, toggleRailCompact] = useRailCompact()
@@ -84,15 +84,15 @@ export const LeftSidebar = ({ viewContext }: LeftSidebarProps) => {
   const isCalendarMenu =
     Boolean(calendarRail) && calendarView === 'calendar' && !isPointing && !isCompact
 
-  // The visit and a folded rail keep the destinations
+  // The visit & a folded rail keep the destinations
   const isPrivate = section === 'private' && !isCompact && !courseRail && !isTouring
 
-  // Windows and panels read the rail width from the body
+  // Windows & panels read the rail width from the body
   useEffect(() => {
     if (!isCompact) return
 
     const { style } = document.body
-    // Restored, not removed: the layout set it inline and React won't set it again
+    // Restored, not removed: the layout set it inline & React won't set it again
     const previous = style.getPropertyValue('--shell-sidebar-w')
 
     style.setProperty('--shell-sidebar-w', `${SHELL_DIMENSIONS.sidebarCompact}px`)
@@ -123,7 +123,7 @@ export const LeftSidebar = ({ viewContext }: LeftSidebarProps) => {
     />
   )
 
-  // Shortcuts and the live notice, in every menu but a course's
+  // Shortcuts & the live notice, in every menu but a course's
   const topBlock = (
     <>
       <RailShortcuts

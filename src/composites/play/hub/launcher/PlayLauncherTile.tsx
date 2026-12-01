@@ -27,7 +27,7 @@ export interface PlayLauncherTileProps {
 
 /**
  * Library tile: art, live tag, star, a play key on hover, a click opens the details
- * @param {PlayLauncherTileProps} props - Game and actions
+ * @param {PlayLauncherTileProps} props - Game & actions
  * @return {JSX.Element}
  */
 

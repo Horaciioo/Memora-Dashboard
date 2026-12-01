@@ -68,7 +68,7 @@ const targetOf = (hole: GolfHole): [number, number] => {
   return hole.isScoring ? [best.x, best.z] : [hole.cup[0], hole.cup[1]]
 }
 
-// Best aim so far and its cost
+// Best aim so far & its cost
 interface GolfPick {
   aim: GolfAim
   cost: number
@@ -123,7 +123,7 @@ const fineAround = (aim: GolfAim): GolfAim[] => {
 }
 
 /**
- * Keep the cheaper of an aim and the best so far
+ * Keep the cheaper of an aim & the best so far
  * @param {Omit<GolfShotInput, 'angle' | 'power'>} input - Shot without aim
  * @param {GolfPick} best - Best so far
  * @param {GolfAim} aim - Aim tried

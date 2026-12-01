@@ -19,8 +19,8 @@ export interface ReasonShortcutsProps {
 }
 
 /**
- * Favorites and the last reason sent, one click from the field
- * @param {ReasonShortcutsProps} props - Sanction, value and pick handler
+ * Favorites & the last reason sent, one click from the field
+ * @param {ReasonShortcutsProps} props - Sanction, value & pick handler
  * @return {JSX.Element}
  */
 

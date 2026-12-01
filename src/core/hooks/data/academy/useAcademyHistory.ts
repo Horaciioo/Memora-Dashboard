@@ -47,8 +47,8 @@ export interface AcademyHistory {
 
 /**
  * Read the history of the promotions, page after page
- * @param {AcademyHistoryFilters} filters - Search and filters
- * @return {AcademyHistory} - Pages and loader
+ * @param {AcademyHistoryFilters} filters - Search & filters
+ * @return {AcademyHistory} - Pages & loader
  */
 
 export const useAcademyHistory = (filters: AcademyHistoryFilters): AcademyHistory => {

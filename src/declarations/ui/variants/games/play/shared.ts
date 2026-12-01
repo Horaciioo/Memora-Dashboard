@@ -53,7 +53,7 @@ export const SETUP_FIRE =
   'border-[var(--play-bomb)] bg-[var(--play-bomb)] text-[var(--play-on-art)] hover:border-[var(--play-bomb)]'
 
 /**
- * Gold tile of a won trophy, black glyph, relief and glow
+ * Gold tile of a won trophy, black glyph, relief & glow
  * @type {string}
  */
 

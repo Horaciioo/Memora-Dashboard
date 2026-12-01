@@ -2,7 +2,7 @@ import { loadDecor } from '@/composites/play/naval/world/decor'
 import type { DecorPainters } from '@/composites/play/naval/world/decor'
 import { NAVAL_MAPS } from '@/declarations/play/naval/maps'
 
-// Painters fetched once per map and page visit
+// Painters fetched once per map & page visit
 const PAINTERS = new Map<string, Promise<DecorPainters>>()
 
 /**

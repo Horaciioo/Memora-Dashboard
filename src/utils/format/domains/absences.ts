@@ -29,10 +29,10 @@ export const absenceDurationText = (absence: MemberAbsence): string => {
 }
 
 /**
- * Days and month of an absence
+ * Days & month of an absence
  * @param {string} start - First day
  * @param {string} end - Last day
- * @return {{ days: string, month: string }} - Large and small parts of the range
+ * @return {{ days: string, month: string }} - Large & small parts of the range
  */
 
 export const absenceSpan = (start: string, end: string): { days: string; month: string } => {

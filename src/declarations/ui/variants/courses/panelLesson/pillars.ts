@@ -13,7 +13,7 @@ export const COURSE_PILLARS = {
   card: `${LAYER_CARD} flex flex-col gap-3 p-6 md:absolute md:w-[60%]`,
   first: 'md:top-0 md:left-0 md:z-10',
   second: 'md:right-0 md:bottom-0 md:z-20',
-  // Piled in the middle, then apart and slightly askew
+  // Piled in the middle, then apart & slightly askew
   firstHidden: 'md:translate-x-[30%]',
   secondHidden: 'md:-translate-x-[30%]',
   firstShown: 'md:-rotate-1 hover:rotate-0',

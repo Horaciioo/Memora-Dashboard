@@ -160,7 +160,7 @@ export const listTeamMessages = async (
 }
 
 /**
- * Write a message and hand it to the team
+ * Write a message & hand it to the team
  * @param {Object} input - Message
  * @param {string} input.liveId - Live
  * @param {SessionUser} input.session - Author
@@ -260,7 +260,7 @@ export const toggleReaction = async (input: {
   const scope = cleanScope(message.scope)
   await guardScope(liveId, session, scope)
 
-  // One row per member and emoji
+  // One row per member & emoji
   const key = { messageId_accountId_emoji: { messageId: message.id, accountId: session.id, emoji } }
   const existing = await prisma.liveTeamReaction.findUnique({ where: key, select: { id: true } })
   if (existing) await prisma.liveTeamReaction.delete({ where: key })

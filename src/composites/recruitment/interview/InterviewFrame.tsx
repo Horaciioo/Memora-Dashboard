@@ -6,7 +6,7 @@ import { TOUR_SETTINGS } from '@/declarations/configurations/settings'
 import { QUESTIONNAIRE_COPY } from '@/declarations/recruitment/questionnaireCopy'
 import { INTERVIEW, TOUR_CHAT } from '@/declarations/ui/variants'
 
-// Geometry of the portrait and of the window, as the welcome chat does it
+// Geometry of the portrait & of the window, as the welcome chat does it
 const FRAME_VARS = {
   '--tour-inset': `${TOUR_SETTINGS.paneInsetPx}px`,
   '--tour-photo': `calc((100vw - ${TOUR_SETTINGS.paneInsetPx * 3}px) * ${TOUR_SETTINGS.photoSharePercent / 100})`,

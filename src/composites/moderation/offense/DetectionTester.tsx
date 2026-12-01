@@ -17,7 +17,7 @@ export interface DetectionTesterProps {
 
 /**
  * Live test of the suggestion engine
- * @param {DetectionTesterProps} props - Panel and offence
+ * @param {DetectionTesterProps} props - Panel & offence
  * @return {JSX.Element}
  */
 

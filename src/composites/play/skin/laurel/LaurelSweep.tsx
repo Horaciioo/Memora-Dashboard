@@ -8,7 +8,7 @@ export interface LaurelSweepProps {
 
 /**
  * Light passing over the leaves
- * @param {LaurelSweepProps} props - Stage and frame id
+ * @param {LaurelSweepProps} props - Stage & frame id
  * @return {JSX.Element}
  */
 

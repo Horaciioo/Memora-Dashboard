@@ -4,11 +4,11 @@ import { prisma } from '@/core/lib/db'
 import { COMMON_CAPABILITIES, strip } from '@/core/services/nexus/handlers/game/adapters/types'
 import type { GameAdapter } from '@/core/services/nexus/handlers/game/adapters/types'
 
-// Map and snapshot are heavy and shown on a reveal only
+// Map & snapshot are heavy & shown on a reveal only
 const HIDDEN_GAME = ['map', 'snapshot']
 
 /**
- * Concordat, the map and the snapshot are hidden
+ * Concordat, the map & the snapshot are hidden
  * @type {GameAdapter}
  */
 

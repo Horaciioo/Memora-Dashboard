@@ -37,7 +37,7 @@ export interface RequestDetailProps {
   creators: FieldOption[]
 }
 
-// Decisions that ask for a word first, and the action each one runs
+// Decisions that ask for a word first, & the action each one runs
 const DRAWER_ACTIONS: Record<DecisionKind, UnbanActionName> = {
   accept: UnbanActions.Accept,
   refuse: UnbanActions.Refuse,
@@ -78,7 +78,7 @@ const BUTTONS: ActionButton[] = [
 
 /**
  * File of one request: who, what they wrote, what the team did
- * @param {RequestDetailProps} props - Request and perimeter
+ * @param {RequestDetailProps} props - Request & perimeter
  * @return {JSX.Element | null}
  */
 

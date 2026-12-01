@@ -7,7 +7,7 @@ import { zigzagHole } from '@/declarations/play/golf/courses/boingtown/zigzag'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * BoingTown, six holes of ramps, voids and rebounds
+ * BoingTown, six holes of ramps, voids & rebounds
  * @type {GolfHoleLayout[]}
  */
 

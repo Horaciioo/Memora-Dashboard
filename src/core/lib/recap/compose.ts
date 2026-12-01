@@ -157,7 +157,7 @@ const sectionOf = (thread: RecapThread): RecapSectionName | null =>
 const dayOf = (thread: RecapThread): string => formatDayKey(thread.beats[0].at)
 
 /**
- * Threads told chapter by chapter, the chapter holding the heaviest and newest thread first
+ * Threads told chapter by chapter, the chapter holding the heaviest & newest thread first
  * @param {RecapThread[]} threads - Threads, heaviest then newest first
  * @param {number} lines - Threads a chapter shows
  * @return {RecapChapter[]} - Chapters

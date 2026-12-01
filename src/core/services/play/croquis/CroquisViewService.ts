@@ -9,7 +9,7 @@ import type { EngineSession } from '@/types/games/play/engine'
 /**
  * Everything a reader needs, the word kept back until the reveal
  * @param {EngineSession} session - Game
- * @return {Promise<Object>} - Shared board and the hidden word
+ * @return {Promise<Object>} - Shared board & the hidden word
  */
 
 const readTable = async (session: EngineSession) => {
@@ -27,7 +27,7 @@ const readTable = async (session: EngineSession) => {
   const current = guesses.filter((entry) => entry.round === round)
   const closed = rounds.find((entry) => entry.round === round)
 
-  // Everyone seated, plus whoever scored and left
+  // Everyone seated, plus whoever scored & left
   const accounts = [
     ...new Set([
       ...session.players,

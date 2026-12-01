@@ -14,7 +14,7 @@ import type { PermissionName } from '@/utils/constants/access/permissions'
 export type TourScene = 'absence'
 
 /**
- * One lit part of a page and its words
+ * One lit part of a page & its words
  * @typedef {Object} TourStep
  * @property {string} beacon - Part lit
  * @property {string} title - Part name

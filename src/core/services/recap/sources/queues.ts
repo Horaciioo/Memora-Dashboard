@@ -6,7 +6,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * Requests waiting on the member's decision, for the ones holding that right
- * @param {RecapContext} context - Member and rights
+ * @param {RecapContext} context - Member & rights
  * @return {Promise<RecapDraft[]>} - Beats
  */
 

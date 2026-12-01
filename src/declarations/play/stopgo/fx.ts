@@ -19,7 +19,7 @@ export const STOPGO_FLIGHTS = ['toTargets', 'toSelf', 'toDiscard'] as const
 export type StopGoFlightKind = (typeof STOPGO_FLIGHTS)[number]
 
 /**
- * What a moment of the race shows and plays
+ * What a moment of the race shows & plays
  * @typedef {Object} StopGoFxSpec
  */
 

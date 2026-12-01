@@ -82,7 +82,7 @@ const wallGap = (wall: GolfWall, x: number, z: number): number => {
 }
 
 /**
- * Spot free of every wall, block and fixture
+ * Spot free of every wall, block & fixture
  * @param {GolfHole} hole - Hole
  * @param {GolfPoint[]} taken - Orbs already standing
  * @param {GolfPoint} spot - Spot asked
@@ -114,7 +114,7 @@ const isFree = (hole: GolfHole, taken: GolfPoint[], [x, z]: GolfPoint): boolean 
 }
 
 /**
- * Orbs of a hole, the drawn ones and the extras on free spots
+ * Orbs of a hole, the drawn ones & the extras on free spots
  * @param {GolfHole} hole - Hole
  * @return {GolfPoint[]} - Orb spots
  */
@@ -123,7 +123,7 @@ export const chaosOrbs = (hole: GolfHole): GolfPoint[] => {
   const orbs = [...hole.orbs]
   const wanted = hole.orbs.length * GOLF_SETTINGS.chaos.orbs
   const { x0, x1, z0, z1 } = hole.bounds
-  // Same seed for the server and every screen
+  // Same seed for the server & every screen
   const random = seeded(Math.round(hole.cup[0] * 100) * 7919 + Math.round(hole.cup[1] * 100))
 
   while (orbs.length < wanted) {

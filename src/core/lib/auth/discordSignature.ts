@@ -20,13 +20,13 @@ const toKeyObject = (publicKey: string): crypto.KeyObject =>
   })
 
 /**
- * Check that a payload really comes from Discord and is not a replay
+ * Check that a payload really comes from Discord & is not a replay
  * @param {Object} input - Received request
  * @param {string} input.body - Raw body
  * @param {string | null} input.signature - Ed25519 signature header
  * @param {string | null} input.timestamp - Timestamp header
  * @param {string | null} input.publicKey - Application public key
- * @return {boolean} - Payload is authentic and fresh
+ * @return {boolean} - Payload is authentic & fresh
  */
 
 export const isSignedByDiscord = ({

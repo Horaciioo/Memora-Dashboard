@@ -16,7 +16,7 @@ export interface PlayProfileHeroProps {
 }
 
 /**
- * Profile card: portrait, level progress, gestures, and the figures worth showing
+ * Profile card: portrait, level progress, gestures, & the figures worth showing
  * @param {PlayProfileHeroProps} props - Totals, player, presence, gestures
  * @return {JSX.Element}
  */

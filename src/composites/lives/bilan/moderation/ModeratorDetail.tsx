@@ -33,8 +33,8 @@ export interface ModeratorDetailProps {
 const oneDecimal = (value: number): string => String(Math.round(value * 10) / 10)
 
 /**
- * One moderator: their time, their actions of Mod., their reasons and their rhythm
- * @param {ModeratorDetailProps} props - Moderator and figures
+ * One moderator: their time, their actions of Mod., their reasons & their rhythm
+ * @param {ModeratorDetailProps} props - Moderator & figures
  * @return {JSX.Element}
  */
 

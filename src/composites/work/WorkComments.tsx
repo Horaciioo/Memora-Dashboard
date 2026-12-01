@@ -26,7 +26,7 @@ const FIELDS = commentFields()
 
 /**
  * Thread once loaded
- * @param {Object} props - Remarks and their record
+ * @param {Object} props - Remarks & their record
  * @return {JSX.Element}
  */
 

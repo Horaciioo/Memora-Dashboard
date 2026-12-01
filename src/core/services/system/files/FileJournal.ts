@@ -38,7 +38,7 @@ export interface FileEvent {
 }
 
 /**
- * Candidate and session names that make an entry readable
+ * Candidate & session names that make an entry readable
  * @param {JournalFileName} file - File kind
  * @param {string} fileId - File identifier
  * @param {string} [candidateId] - Candidate concerned

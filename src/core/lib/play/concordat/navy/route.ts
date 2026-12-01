@@ -7,7 +7,7 @@ import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 const { navy } = CONCORDAT
 
 /**
- * Sea way of a landing: where it starts, the shore it reaches and the straight distance
+ * Sea way of a landing: where it starts, the shore it reaches & the straight distance
  * @typedef {Object} ConcordatSailRoute
  */
 
@@ -73,7 +73,7 @@ const nearestCoasts = (
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Sender
  * @param {number} tile - Land tile aimed at
- * @return {ConcordatSailRoute | null} - Way, shore to land on and straight distance, null when none
+ * @return {ConcordatSailRoute | null} - Way, shore to land on & straight distance, null when none
  */
 
 export const sailRoute = (

@@ -41,7 +41,7 @@ const easeOut = (t: number): number => 1 - (1 - t) * (1 - t)
  * @param {number} ageMs - Since it was lost
  * @param {GolfSpot} from - Where it was lost
  * @param {GolfSpot} to - Spot it comes back to, on the ground
- * @return {GolfRespawnPose} - Spot and stretch
+ * @return {GolfRespawnPose} - Spot & stretch
  */
 
 export const respawnPose = (ageMs: number, from: GolfSpot, to: GolfSpot): GolfRespawnPose => {
@@ -94,7 +94,7 @@ export const respawnPose = (ageMs: number, from: GolfSpot, to: GolfSpot): GolfRe
 }
 
 /**
- * Loss of a ball on its track: when, where, and its spot to come back to
+ * Loss of a ball on its track: when, where, & its spot to come back to
  * @param {GolfMotionTrack | undefined} track - Track
  * @param {string} id - Ball
  * @param {number} now - Local ms
@@ -133,7 +133,7 @@ export interface GolfLoss {
  * @param {GolfLoss | null} loss - Latest loss
  * @param {number} now - Local ms
  * @param {boolean} isReduced - Reduced motion asked
- * @return {(GolfRespawnPose & { grow: number }) | null} - Pose and size, null once back
+ * @return {(GolfRespawnPose & { grow: number }) | null} - Pose & size, null once back
  */
 
 export const respawnAt = (

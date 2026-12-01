@@ -27,7 +27,7 @@ export interface StopGoBotMove {
 }
 
 /**
- * What a bot reads and who it is
+ * What a bot reads & who it is
  * @typedef {Object} StopGoBotInput
  */
 
@@ -54,7 +54,7 @@ const TUNING = PLAY_BOT_SETTINGS.stopgo
  * Move tied to the board revision
  * @param {StopGoBoardView} board - Board read
  * @param {string} name - Action name
- * @param {Record<string, unknown>} raw - Body without type and turn
+ * @param {Record<string, unknown>} raw - Body without type & turn
  * @return {StopGoBotMove} - Move
  */
 
@@ -69,7 +69,7 @@ const move = (
 
 /**
  * Safety played against the attack aimed at the bot, a coup fourré
- * @param {StopGoBotInput} input - Bot and board
+ * @param {StopGoBotInput} input - Bot & board
  * @return {boolean} - Played
  */
 
@@ -157,8 +157,8 @@ const isReachable = (gap: number, kms: number[]): boolean => {
 
 /**
  * Score of a playable card, the best is played
- * @param {Option} option - Card and targets
- * @param {StopGoBotInput} input - Bot and board
+ * @param {Option} option - Card & targets
+ * @param {StopGoBotInput} input - Bot & board
  * @param {Player} me - Bot
  * @param {You} you - Private part
  * @return {number} - Score
@@ -207,7 +207,7 @@ const scoreOf = (
 
 /**
  * Sealed card revealed before any card
- * @param {StopGoBotInput} input - Bot and board
+ * @param {StopGoBotInput} input - Bot & board
  * @param {Player} me - Bot
  * @param {You} you - Private part
  * @return {StopGoBotMove | null} - Move or null
@@ -224,7 +224,7 @@ const specialMove = (input: StopGoBotInput, me: Player, you: You): StopGoBotMove
 
 /**
  * Card thrown when nothing can be played
- * @param {StopGoBotInput} input - Bot and board
+ * @param {StopGoBotInput} input - Bot & board
  * @param {Player} me - Bot
  * @param {You} you - Private part
  * @return {StopGoBotMove | null} - Move or null
@@ -244,7 +244,7 @@ const discardMove = (input: StopGoBotInput, me: Player, you: You): StopGoBotMove
 
 /**
  * Card kept out of the two a Good draw offers
- * @param {StopGoBotInput} input - Bot and board
+ * @param {StopGoBotInput} input - Bot & board
  * @param {Player} me - Bot
  * @param {You} you - Private part
  * @return {StopGoBotMove} - Move
@@ -264,7 +264,7 @@ const pickMove = (input: StopGoBotInput, me: Player, you: You): StopGoBotMove =>
 
 /**
  * Own turn: reveal, then the best card, else a discard
- * @param {StopGoBotInput} input - Bot and board
+ * @param {StopGoBotInput} input - Bot & board
  * @param {Player} me - Bot
  * @param {You} you - Private part
  * @return {StopGoBotMove | null} - Move or null
@@ -291,7 +291,7 @@ const turnMove = (input: StopGoBotInput, me: Player, you: You): StopGoBotMove | 
 
 /**
  * Move a Stop & Go bot sends from its own board
- * @param {StopGoBotInput} input - Bot and board
+ * @param {StopGoBotInput} input - Bot & board
  * @return {StopGoBotMove | null} - Move, null when nothing is asked of it
  */
 

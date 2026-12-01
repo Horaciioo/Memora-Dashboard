@@ -7,7 +7,7 @@ export interface BilanFiguresProps {
   figures: BilanFigure[]
 }
 
-// Three figures read first, then who watched, then the team and its rhythm
+// Three figures read first, then who watched, then the team & its rhythm
 const HERO: BilanFigureId[] = ['duration', 'actions', 'perHour']
 const AUDIENCE: BilanFigureId[] = ['peak', 'average', 'per1000']
 const TEAM: BilanFigureId[] = ['teamTime', 'gap', 'targets', 'failure']

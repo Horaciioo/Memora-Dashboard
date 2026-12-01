@@ -18,9 +18,9 @@ export const ghostTag = (role: Role, ghost: LudoGhost): string =>
   `ghost:${role}:${ghost.swap}:${ghost.pawn}`
 
 /**
- * Role and pawn read back from a tag
+ * Role & pawn read back from a tag
  * @param {string | null | undefined} tag - Line tag
- * @return {Object | null} - Role, swap and real pawn
+ * @return {Object | null} - Role, swap & real pawn
  */
 
 export const readGhostTag = (tag: string | null | undefined) => {
@@ -54,7 +54,7 @@ export const fadeLine = (accountId: string, ghost: LudoGhost, count: number): Lu
  * @param {string} input.moverId - Owner
  * @param {number} input.pawn - Pawn index
  * @param {() => number} input.random - Random source
- * @return {Object} - Phantom and its split line
+ * @return {Object} - Phantom & its split line
  */
 
 export const spawnGhost = ({
@@ -173,7 +173,7 @@ export const followGhost = ({
  * @param {LudoPlan} input.plan - Move
  * @param {number} input.count - Pawns per colour
  * @param {() => number} [input.random] - Random source
- * @return {Object} - Board, tags and lines around the move
+ * @return {Object} - Board, tags & lines around the move
  */
 
 export const ghostsAfter = <T extends ChaosSeat>({

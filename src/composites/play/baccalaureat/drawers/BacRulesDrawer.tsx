@@ -20,7 +20,7 @@ export interface BacRulesDrawerProps {
 
 /**
  * Rules chosen for the game, read only
- * @param {BacRulesDrawerProps} props - Drawer state and rules
+ * @param {BacRulesDrawerProps} props - Drawer state & rules
  * @return {JSX.Element}
  */
 

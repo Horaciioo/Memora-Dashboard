@@ -12,7 +12,7 @@ import type { PlayGameName } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
 /**
- * Replay of a finished game and who answered it
+ * Replay of a finished game & who answered it
  * @typedef {Object} PlayRematchState
  */
 
@@ -50,7 +50,7 @@ export interface PlayEndActionsProps {
 
 /**
  * End screen actions: replay with the same players, new game, back to the hub
- * @param {PlayEndActionsProps} props - Finished game and its replay
+ * @param {PlayEndActionsProps} props - Finished game & its replay
  * @return {JSX.Element}
  */
 

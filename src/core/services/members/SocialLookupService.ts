@@ -11,7 +11,7 @@ const HANDLE_PATTERN = /^[A-Za-z0-9._-]+$/
 // Only the document head is read
 const HEAD_END = '</head>'
 
-// Title and meta contents of a page head
+// Title & meta contents of a page head
 const HEAD_TEXT = /<title[^>]*>([^<]*)<\/title>|<meta[^>]+content="([^"]*)"/gi
 
 /**
@@ -26,7 +26,7 @@ const isProbeable = (handle: string): boolean =>
   HANDLE_PATTERN.test(handle)
 
 /**
- * Title and meta text of a page
+ * Title & meta text of a page
  * @param {string} html - Page source
  * @return {string} - Lowered head text
  */
@@ -43,7 +43,7 @@ const headText = (html: string): string => {
 const PAGE_TITLE =
   /<meta[^>]+property="og:title"[^>]+content="([^"]*)"|<title[^>]*>([^<]*)<\/title>/i
 
-// Where a title stops naming the profile and starts naming the site
+// Where a title stops naming the profile & starts naming the site
 const TITLE_SEPARATORS = /\s[-|·•]\s/
 
 /**
@@ -66,7 +66,7 @@ const profileLabel = (html: string, handle: string): string => {
  * Probe whether an account exists on a declared network
  * @param {string} networkId - Network identifier
  * @param {string} handle - Typed handle
- * @return {Promise<HandleLookupResult>} - Verdict and the accounts to pick from
+ * @return {Promise<HandleLookupResult>} - Verdict & the accounts to pick from
  */
 
 export const lookupHandle = async (

@@ -9,7 +9,7 @@ export interface NoteStampProps {
 }
 
 /**
- * Who wrote a note and when, a note of the system carries its red tag beside the time
+ * Who wrote a note & when, a note of the system carries its red tag beside the time
  * @param {NoteStampProps} props - Note
  * @return {JSX.Element}
  */

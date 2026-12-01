@@ -24,7 +24,7 @@ export const blankLayer = (): OceanLayer => {
  * Layer brought up to date, repainted only on a new key
  * @param {OceanLayer} layer - Layer
  * @param {string} key - What the content depends on
- * @param {{ width: number; ratio: number }} size - Pixels across and density
+ * @param {{ width: number; ratio: number }} size - Pixels across & density
  * @param {(ctx: CanvasRenderingContext2D) => void} paint - Painter, in CSS pixels
  * @return {HTMLCanvasElement} - Canvas to copy
  */

@@ -38,7 +38,7 @@ export const CREATOR_SWITCH = {
 } as const
 
 /**
- * Creator and account menu classes
+ * Creator & account menu classes
  * @type {Record<string, string>}
  */
 

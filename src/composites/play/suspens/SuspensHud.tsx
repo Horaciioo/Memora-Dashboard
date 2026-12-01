@@ -22,7 +22,7 @@ export interface SuspensHudProps {
 
 /**
  * Suspens HUD: round, clock, setter, place, players
- * @param {SuspensHudProps} props - Board and table
+ * @param {SuspensHudProps} props - Board & table
  * @return {JSX.Element}
  */
 

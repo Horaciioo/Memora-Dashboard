@@ -285,7 +285,7 @@ const moderateSignals = (event: Payload, id: string, at: string): TwitchSignal[]
 }
 
 /**
- * Translate one EventSub notification into what the Mod View and the live need
+ * Translate one EventSub notification into what the Mod View & the live need
  * @param {string} type - Subscription type
  * @param {Payload} event - Event payload
  * @param {Object} meta - Notification metadata

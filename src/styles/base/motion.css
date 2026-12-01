@@ -1,4 +1,4 @@
-/* Reduced motion: every animation and transition collapses to its end state */
+/* Reduced motion: every animation & transition collapses to its end state */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

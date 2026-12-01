@@ -13,7 +13,7 @@ const CLEAR = 1e-3
  * Closest point of a segment
  * @param {GolfBody} body - Ball
  * @param {number[]} segment - ax, az, bx, bz
- * @return {{ x: number, z: number, t: number }} - Point and position along
+ * @return {{ x: number, z: number, t: number }} - Point & position along
  */
 
 const closestOn = (body: GolfBody, [ax, az, bx, bz]: number[]) => {
@@ -27,7 +27,7 @@ const closestOn = (body: GolfBody, [ax, az, bx, bz]: number[]) => {
 }
 
 /**
- * Push a ball out of a point and bounce it
+ * Push a ball out of a point & bounce it
  * @param {GolfBody} body - Ball
  * @param {{ x: number, z: number }} point - Contact
  * @param {number} reach - Contact distance

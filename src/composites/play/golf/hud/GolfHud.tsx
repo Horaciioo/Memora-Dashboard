@@ -38,8 +38,8 @@ export interface GolfHudProps {
 }
 
 /**
- * Top of the course: hole and clock, every player's strokes, view and sound keys
- * @param {GolfHudProps} props - Board and view
+ * Top of the course: hole & clock, every player's strokes, view & sound keys
+ * @param {GolfHudProps} props - Board & view
  * @return {JSX.Element}
  */
 

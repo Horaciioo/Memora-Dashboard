@@ -19,7 +19,7 @@ import type { ProjectionContext } from '@/core/services/calendar/projections/sha
 
 /**
  * Project the meetings of the window that were not already posted by hand
- * @param {ProjectionContext} context - Window and permissions
+ * @param {ProjectionContext} context - Window & permissions
  * @return {Promise<CalendarEntry[]>} - Projected meetings
  */
 

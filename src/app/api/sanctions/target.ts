@@ -5,9 +5,9 @@ import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import type { SanctionPanelName } from '@/utils/constants/live/moderation'
 
 /**
- * Read the creator and the surface a request is about
+ * Read the creator & the surface a request is about
  * @param {URLSearchParams} query - Request query
- * @return {{ youtuberId: string, panel: SanctionPanelName }} - Creator and surface
+ * @return {{ youtuberId: string, panel: SanctionPanelName }} - Creator & surface
  */
 
 export const readTarget = (query: URLSearchParams) => {

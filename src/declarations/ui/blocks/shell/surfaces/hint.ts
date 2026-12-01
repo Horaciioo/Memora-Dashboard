@@ -1,5 +1,5 @@
 /**
- * Floating hint layer and bubble classes
+ * Floating hint layer & bubble classes
  * @type {Record<string, string>}
  */
 

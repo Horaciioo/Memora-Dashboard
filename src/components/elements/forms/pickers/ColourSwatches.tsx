@@ -15,7 +15,7 @@ export interface ColourSwatchesProps {
 
 /**
  * Fixed palette of accents
- * @param {ColourSwatchesProps} props - Stored colour and handler
+ * @param {ColourSwatchesProps} props - Stored colour & handler
  * @return {JSX.Element}
  */
 

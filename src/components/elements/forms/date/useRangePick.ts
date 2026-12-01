@@ -13,8 +13,8 @@ export interface RangePickOptions {
 
 /**
  * Two-click or drag range selection
- * @param {RangePickOptions} options - Panel state and handler
- * @return {Object} - Highlighted span and gestures
+ * @param {RangePickOptions} options - Panel state & handler
+ * @return {Object} - Highlighted span & gestures
  */
 
 export const useRangePick = ({ isOpen, enabled, committed, onCommit }: RangePickOptions) => {

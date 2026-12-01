@@ -18,7 +18,7 @@ const readSeconds = (value: unknown, fallback: number[]): number[] =>
     : fallback
 
 /**
- * Argon2id cost and password bounds
+ * Argon2id cost & password bounds
  * @type {{ memoryKib: number, iterations: number, parallelism: number, minLength: number, maxLength: number }}
  */
 
@@ -56,7 +56,7 @@ export const NEXUS_PASSWORD = {
 }
 
 /**
- * Handshake and reauthentication bounds
+ * Handshake & reauthentication bounds
  * @type {{ pendingSeconds: number, dangerReauthSeconds: number, reauthAlwaysSeconds: number }}
  */
 

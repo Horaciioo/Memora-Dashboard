@@ -18,7 +18,7 @@ export interface PageTrashProps {
 }
 
 /**
- * Trashed pages with restore and erase
+ * Trashed pages with restore & erase
  * @param {TrashedPage[]} initial - Server rendered trash
  * @return {JSX.Element}
  */

@@ -33,7 +33,7 @@ export interface LegacyActions {
 
 /**
  * Drive the Legacy pages
- * @return {LegacyActions} - State and mutations
+ * @return {LegacyActions} - State & mutations
  */
 
 export const useLegacy = (): LegacyActions => {

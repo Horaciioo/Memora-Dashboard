@@ -18,7 +18,7 @@ export interface PlayGroupCreateProps {
 
 /**
  * Creation in three steps: name, people to invite, recap
- * @param {PlayGroupCreateProps} props - People who can be called and close handler
+ * @param {PlayGroupCreateProps} props - People who can be called & close handler
  * @return {JSX.Element}
  */
 

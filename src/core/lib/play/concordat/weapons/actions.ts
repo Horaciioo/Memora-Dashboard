@@ -33,7 +33,7 @@ export const launchStrike = (
   const holder = state.owner[intent.tile]
   const isWar = !holder || tieKindOf(state, me.id, holder) === ConcordatTies.Hostile
 
-  // Pay and use the stock
+  // Pay & use the stock
   if (isGun) {
     me.gold -= kind === 'shell' ? air.battery.shellCost : air.battery.rocketCost
     const cooldown = air.battery.cooldown[Math.min(silo.level, air.battery.cooldown.length) - 1]

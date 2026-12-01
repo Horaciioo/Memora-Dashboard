@@ -46,7 +46,7 @@ export const GOLF_VOTE_TIMING = {
     deal: 560,
     vanish: 420,
     rest: 1400,
-    // Imperfect pile, degrees and card widths
+    // Imperfect pile, degrees & card widths
     maxTilt: 9,
     maxShift: 0.08,
     // Gap between cards, in card widths

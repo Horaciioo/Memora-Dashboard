@@ -25,8 +25,8 @@ export interface GlitchBoardProps {
 }
 
 /**
- * Glitch screen: the two pictures, the clock, the own progress and the scores, live
- * @param {GlitchBoardProps} props - Board and table
+ * Glitch screen: the two pictures, the clock, the own progress & the scores, live
+ * @param {GlitchBoardProps} props - Board & table
  * @return {JSX.Element}
  */
 

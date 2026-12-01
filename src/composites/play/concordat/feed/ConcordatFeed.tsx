@@ -35,7 +35,7 @@ const lineKindOf = (kind: string, actor: number, victim: number): string => {
 
 /**
  * Concordat feed, a line per event the chat can tell, attacks included, offers go to the popup
- * @param {ConcordatFeedProps} props - Game and faces
+ * @param {ConcordatFeedProps} props - Game & faces
  * @return {JSX.Element | null}
  */
 

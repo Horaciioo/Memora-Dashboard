@@ -17,7 +17,7 @@ export interface PollBarProps {
 }
 
 /**
- * Running poll above the chat: time, votes per choice and who launched it
+ * Running poll above the chat: time, votes per choice & who launched it
  * @param {LivePoll} poll - Poll
  * @param {GateCheck} gate - Permission check
  * @param {ActRunner} onAct - Gesture runner

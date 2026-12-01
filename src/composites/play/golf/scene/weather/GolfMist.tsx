@@ -52,8 +52,8 @@ const clearOf = (
 }
 
 /**
- * Lumpy cube clouds around and under the course, never over a slab, one draw call
- * @param {Object} props - Hole and colours
+ * Lumpy cube clouds around & under the course, never over a slab, one draw call
+ * @param {Object} props - Hole & colours
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours
  * @return {JSX.Element}

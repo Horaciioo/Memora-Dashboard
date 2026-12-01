@@ -41,7 +41,7 @@ export interface PlayChatProps {
   table: Omit<PlayPeopleTable, 'sessionId'>
   // Sits in the session column instead of beside the lobby
   isSide?: boolean
-  // Laid over a table: the last lines and the composer, nothing else
+  // Laid over a table: the last lines & the composer, nothing else
   isHud?: boolean
   // Block skin of the game over the side panel
   skin?: string
@@ -49,7 +49,7 @@ export interface PlayChatProps {
   invite: { candidates: PlayInviteCandidate[]; canSeat: boolean } | null
   // Session page folds it away
   onFold?: () => void
-  // Players and spectators drawn under the tabs
+  // Players & spectators drawn under the tabs
   crowd?: { players: PlayFace[]; spectators: PlayFace[] }
   // Game feed, mixed in by the tabs
   feed?: ReactNode
@@ -79,8 +79,8 @@ type PlayChatItem =
   | { id: string; at: number; load: PlaySessionLoad }
 
 /**
- * Discord-like chat of a game, its feed and its crowd in the same box
- * @param {PlayChatProps} props - Game, lines and invite rights
+ * Discord-like chat of a game, its feed & its crowd in the same box
+ * @param {PlayChatProps} props - Game, lines & invite rights
  * @return {JSX.Element}
  */
 
@@ -202,7 +202,7 @@ export const PlayChat = ({
       )}
 
       {crowd && !isHud && <PlayChatPeople {...crowd} />}
-      {/* Feeds hand their lines up and draw nothing */}
+      {/* Feeds hand their lines up & draw nothing */}
       {feed && <PlayFeedBridge.Provider value={publish}>{feed}</PlayFeedBridge.Provider>}
 
       <ul ref={list} className={isHud ? PLAY_CHAT_UI.listHud : PLAY_CHAT_UI.list}>

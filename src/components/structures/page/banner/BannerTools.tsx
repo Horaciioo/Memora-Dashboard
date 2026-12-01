@@ -21,7 +21,7 @@ export interface BannerToolsProps {
 const subscribeNothing = () => () => {}
 
 /**
- * Page options and star: in the banner bar, in the top bar of a phone
+ * Page options & star: in the banner bar, in the top bar of a phone
  * @param {string} title - Page name stand-in for the star
  * @param {boolean} [showPresence] - Shows collaborative portraits
  * @param {ReactNode} [trailingTools] - Extra controls

@@ -3,7 +3,7 @@ import { readInteger } from '@/declarations/configurations/readers'
 import { readNumber } from '@/declarations/configurations/settings/shared'
 
 /**
- * Gesture and scroll tuning
+ * Gesture & scroll tuning
  * @type {Record<string, number>}
  */
 

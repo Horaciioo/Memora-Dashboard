@@ -33,7 +33,7 @@ export interface MarshaGuideProps {
 }
 
 /**
- * Marsha Bot handbook in three columns: the families, the commands of the one open, and the
+ * Marsha Bot handbook in three columns: the families, the commands of the one open, & the
  * detail of the one picked. A search looks across every family, the rules of talking to the bot
  * take the place of the commands under "Bien démarrer"
  * @param {string | null} trainingHref - The Marsha training

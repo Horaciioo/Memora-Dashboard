@@ -35,7 +35,7 @@ export interface ReviewDecisionInput {
 }
 
 /**
- * Individual follow-up file state and mutations
+ * Individual follow-up file state & mutations
  * @typedef {Object} JuniorFileState
  * @property {JuniorView} junior - Junior being followed
  * @property {JuniorSkillView[]} skills - Competency grades
@@ -95,7 +95,7 @@ export interface JuniorFileState {
  * @param {JuniorNoteView[]} initialNotes - Notes resolved server-side
  * @param {JuniorObjectiveView[]} initialObjectives - Objectives resolved server-side
  * @param {AcademyReviewView[]} initialReviews - Check-ins resolved server-side
- * @return {JuniorFileState} - State and mutations
+ * @return {JuniorFileState} - State & mutations
  */
 
 export const useJuniorFile = (

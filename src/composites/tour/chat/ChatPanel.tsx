@@ -31,7 +31,7 @@ export interface ChatPanelProps {
 
 /**
  * One part of the welcome as its own conversation
- * @param {ChatPanelProps} props - Lines, member, scenes and what waits at the end
+ * @param {ChatPanelProps} props - Lines, member, scenes & what waits at the end
  * @return {JSX.Element}
  */
 

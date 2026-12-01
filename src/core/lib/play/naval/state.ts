@@ -132,7 +132,7 @@ export const shotViewsOf = (shots: NavalBoardView['shots']): NavalShotView[] =>
  * @param {Pick<NavalBoardView, 'shots'>} board - Board
  * @param {number} match - Match
  * @param {number} target - Captain fired at
- * @return {Array<[number, number, number]>} - Column, row and result code
+ * @return {Array<[number, number, number]>} - Column, row & result code
  */
 
 export const shotsToward = (

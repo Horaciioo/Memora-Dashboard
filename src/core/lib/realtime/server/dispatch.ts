@@ -133,7 +133,7 @@ const answer = async (
  * Handle one frame from a browser
  * @param {LiveConnection} live - Socket
  * @param {RealtimeFrame} frame - Frame
- * @param {RealtimeRegistry} registry - Reachable topics and requests
+ * @param {RealtimeRegistry} registry - Reachable topics & requests
  * @return {void}
  */
 

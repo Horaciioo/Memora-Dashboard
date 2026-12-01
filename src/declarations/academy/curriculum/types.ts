@@ -77,7 +77,7 @@ export interface DiagramNode {
 }
 
 /**
- * One side of a do and don't comparison
+ * One side of a do & don't comparison
  * @typedef {Object} CompareSide
  * @property {string} title - Heading of the column
  * @property {string[]} items - Short lines
@@ -227,7 +227,7 @@ export interface OrgBubble {
 }
 
 /**
- * One level and its instruction in a table of rules
+ * One level & its instruction in a table of rules
  * @typedef {Object} LiveconRule
  * @property {number} level - Level number
  * @property {string} text - What the moderation does
@@ -284,7 +284,7 @@ export interface ReplicaRun {
  * @property {string} key - Stable key
  * @property {DiscordSceneStep[]} steps - Beats played on reaching it
  * @property {string} [prompt] - Question asked once played
- * @property {{ key: string, label: string, next: string }[]} [options] - Choices and where they lead
+ * @property {{ key: string, label: string, next: string }[]} [options] - Choices & where they lead
  * @property {{ good: boolean, title: string, body: string }} [ending] - Verdict of a leaf
  */
 
@@ -335,12 +335,12 @@ export interface JudgementFact {
  * @property {ChatLine[]} chat - Chat played first, the flagged line is the offence
  * @property {string} viewer - Who it is about, as named in the chat
  * @property {JudgementFact[]} facts - Their file
- * @property {Object} panel - Livecon level and offence as the panel shows them
+ * @property {Object} panel - Livecon level & offence as the panel shows them
  * @property {string} question - Asked once the file is open
  * @property {{ yes: string, no: string }} answers - The two replies
  * @property {{ title: string, text: string }} doubt - Said to whoever answers yes
  * @property {{ title: string, text: string, action: string }} reveal - The human judgement
- * @property {Object} warn - The warning typed, its reply in the chat and its trace
+ * @property {Object} warn - The warning typed, its reply in the chat & its trace
  */
 
 export interface JudgementCase {
@@ -662,7 +662,7 @@ export type ExerciseBlock =
       // Button the game waits for
       startLabel?: string
       guide?: GuideStep[]
-      // Decor and first beats
+      // Decor & first beats
       opening: DiscordScene
       root: string
       nodes: BranchNode[]

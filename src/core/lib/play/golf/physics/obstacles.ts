@@ -11,7 +11,7 @@ import { SECOND_MS } from '@/utils/constants/time'
 const { obstacles, powers } = GOLF_SETTINGS
 
 /**
- * Spot of a laid power, tornados drift and weave since laid
+ * Spot of a laid power, tornados drift & weave since laid
  * @param {GolfHazard} hazard - Laid power
  * @param {number} at - Server ms
  * @return {{ x: number, z: number }} - Spot
@@ -43,7 +43,7 @@ export const isFanBlowing = (fan: GolfFan, seconds: number): boolean =>
   !fan.period || Math.sin((2 * Math.PI * seconds) / fan.period + (fan.phase ?? 0)) > 0
 
 /**
- * Pull of the vortexes and push of the fans
+ * Pull of the vortexes & push of the fans
  * @param {GolfBody} body - Body
  * @param {GolfHole} hole - Hole
  * @param {number} [seconds] - Hole clock
@@ -224,7 +224,7 @@ const swallow = (world: GolfWorld, body: GolfBody): void => {
 }
 
 /**
- * Rings and vortexes under a rolling ball
+ * Rings & vortexes under a rolling ball
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Body
  * @return {void}

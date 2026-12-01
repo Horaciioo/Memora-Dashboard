@@ -28,7 +28,7 @@ import { NAVAL_BOARD } from '@/declarations/ui/variants/games/naval'
 import { NavalModes, NavalPhases, NavalWeapons } from '@/utils/constants/games/naval'
 
 /**
- * Battle screen: foes, the sea aimed at, the arsenal and the viewer's own fleet
+ * Battle screen: foes, the sea aimed at, the arsenal & the viewer's own fleet
  * @param {Object} props - Battle
  * @param {string} props.sessionId - Game
  * @param {NavalBoardState} props.board - Board

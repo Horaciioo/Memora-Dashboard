@@ -25,7 +25,7 @@ import { ENTRY_SHAPE, toEntry } from '@/core/services/calendar/CalendarService/r
 export const applyTemplate = async (data: ReturnType<typeof toEntryData>) => {
   const filled = await fillFromTemplate(data)
 
-  // A whole day starts at midnight and ends at the last minute
+  // A whole day starts at midnight & ends at the last minute
   return filled.allDay ? { ...filled, ...wholeDays(filled.startsAt, filled.endsAt) } : filled
 }
 
@@ -104,7 +104,7 @@ const fillFromTemplate = async (data: ReturnType<typeof toEntryData>) => {
 }
 
 /**
- * Open a series of annual review slots and hand them back with the message to show
+ * Open a series of annual review slots & hand them back with the message to show
  * @param {string} templateId - Annual reviews model
  * @param {FormValues} values - Parsed body
  * @param {string} ownerId - Responsable opening it
@@ -116,7 +116,7 @@ export const openSeries = async (
   values: FormValues,
   ownerId: string
 ): Promise<CalendarEntry> => {
-  // Days and hours come from their own fields
+  // Days & hours come from their own fields
   const [firstDay, lastDay] = readList(values, 'slotDays')
   const from = readText(values, 'slotFrom')
   const to = readText(values, 'slotTo')

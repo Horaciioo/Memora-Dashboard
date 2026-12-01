@@ -162,7 +162,7 @@ export const NAVAL_SETUP_COPY = {
 } as const
 
 /**
- * House rules, label and hint
+ * House rules, label & hint
  * @type {Record<string, { label: string; hint: string }>}
  */
 

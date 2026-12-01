@@ -112,7 +112,7 @@ export const closeLiveStints = async (liveId: string): Promise<void> => {
 
 /**
  * Fold one member's stretches of a live against the hours they gave
- * @param {Object} input - Stretches and hours
+ * @param {Object} input - Stretches & hours
  * @param {StintRow[]} input.rows - Stretches
  * @param {{ from: Date, to: Date } | null} input.declared - Hours given
  * @param {Date} input.cap - End given to a stretch still open
@@ -173,7 +173,7 @@ const declaredHours = (
  * @param {Object} account - Member
  * @param {string} account.role - Role
  * @param {{ jobFunction: { name: string } }[]} account.functions - Functions held
- * @return {string | null} - Label, none for the team and the Responsables
+ * @return {string | null} - Label, none for the team & the Responsables
  */
 
 const outsideLabel = (account: {
@@ -190,7 +190,7 @@ const outsideLabel = (account: {
 }
 
 /**
- * Who moderated a live and for how long, with those who gave hours and never came
+ * Who moderated a live & for how long, with those who gave hours & never came
  * @param {string} liveId - Live
  * @param {Date} cap - End given to a stretch still open
  * @param {boolean} isClosed - The live is over
@@ -341,7 +341,7 @@ export const readMemberSpans = async (
 }
 
 /**
- * Rebuild the stretches a live's gestures draw, Twitch and Memora alike: one slot of
+ * Rebuild the stretches a live's gestures draw, Twitch & Memora alike: one slot of
  * moderation time for every slot holding a gesture of a member
  * @param {string} liveId - Live
  * @return {Promise<void>} - Rebuilt

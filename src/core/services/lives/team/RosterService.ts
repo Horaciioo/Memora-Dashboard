@@ -124,7 +124,7 @@ export const readLiveRoster = async (
       // A member changing trade counts for their PIM too
       isJunior: row.account.role === MemberRoles.Junior || row.account.academyJuniors.length > 0,
       isReinforcement: reinforced.has(row.account.id),
-      // Planned hours stay with coordinators and Responsables
+      // Planned hours stay with coordinators & Responsables
       plannedFrom: permissions.includes(Permissions.LiveRoster)
         ? (row.availableFrom?.toISOString() ?? null)
         : null,

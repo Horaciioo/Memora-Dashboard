@@ -5,7 +5,7 @@ import { create } from 'zustand'
 import type { Recap } from '@/types/organisation/recap'
 
 /**
- * Recap shared by the shell, the bell and the sheet
+ * Recap shared by the shell, the bell & the sheet
  * @typedef {Object} RecapStore
  * @property {Recap | null} recap - Recap on the sheet
  * @property {boolean} isOpen - Deck shown

@@ -1,5 +1,5 @@
 /**
- * Powers, orbs and cheers, sizes in metres
+ * Powers, orbs & cheers, sizes in metres
  * @type {Object}
  */
 
@@ -20,7 +20,7 @@ export const GOLF_SCENE_POWERS = {
     popOvershoot: 1.5,
     handFullMs: 1600,
   },
-  // Tornado: funnel of turning layers, debris, dust at the foot, cloud on top, grow and fade seconds
+  // Tornado: funnel of turning layers, debris, dust at the foot, cloud on top, grow & fade seconds
   tornado: {
     height: 2.7,
     layers: 12,
@@ -61,7 +61,7 @@ export const GOLF_SCENE_POWERS = {
     fade: 0.6,
     wind: { squares: 7, size: 0.045, length: 1.8, speed: 0.9, height: 0.14, spread: 0.3 },
   },
-  // Ice sheet: sparkle count and size, freeze front speed and glow band, melt seconds, texture
+  // Ice sheet: sparkle count & size, freeze front speed & glow band, melt seconds, texture
   ice: {
     front: 7,
     band: 0.5,
@@ -87,11 +87,11 @@ export const GOLF_SCENE_POWERS = {
     spin: 14,
     size: 0.1,
     seconds: 2.6,
-    // Light pillar and ground ring over the cup
+    // Light pillar & ground ring over the cup
     beam: { radius: 0.26, height: 5, seconds: 1.3, opacity: 0.55 },
     ring: { reach: 3, seconds: 0.9, width: 0.18, opacity: 0.9 },
   },
-  // Words floating over the cup: ms, rise above the flag, sway, stack gap, canvas and world sizes
+  // Words floating over the cup: ms, rise above the flag, sway, stack gap, canvas & world sizes
   cupCheer: {
     ms: 2200,
     lift: 0.35,

@@ -85,7 +85,7 @@ export const listSessionComments = async (
 }
 
 /**
- * Remarks of a target after a write, and the promotion they belong to
+ * Remarks of a target after a write, & the promotion they belong to
  * @typedef {Object} CommentResult
  * @property {CommentView[]} comments - Remarks of the target
  * @property {string} sessionId - Promotion identifier

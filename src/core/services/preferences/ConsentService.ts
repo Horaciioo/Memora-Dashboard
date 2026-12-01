@@ -24,7 +24,7 @@ export const needsHistoryConsent = (session: SessionUser): boolean =>
 export const acceptHistoryConsent = async (accountId: string): Promise<void> => {
   const version = HISTORY_CONSENT.version
 
-  // Agreement and its proof together
+  // Agreement & its proof together
   await prisma.$transaction([
     prisma.account.update({
       where: { id: accountId },

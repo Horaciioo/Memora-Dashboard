@@ -33,7 +33,7 @@ export interface WelcomeStageProps {
 
 /**
  * The tour's frame holding a talk with Memora: her lines, the answers under them, the bar
- * @param {WelcomeStageProps} props - Talk, creator, answers and bar
+ * @param {WelcomeStageProps} props - Talk, creator, answers & bar
  * @return {JSX.Element}
  */
 

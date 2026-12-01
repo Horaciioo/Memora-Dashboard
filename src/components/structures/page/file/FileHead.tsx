@@ -10,13 +10,13 @@ export interface FileHeadProps {
   // Glyph or portrait standing before the title
   lead?: ReactNode
   title: ReactNode
-  // Status and dates under the title
+  // Status & dates under the title
   meta?: ReactNode
   actions?: ReactNode
 }
 
 /**
- * Head of a session file: its glyph, its name, where it stands and what can be done, the glyph and the name move into the top bar on a phone
+ * Head of a session file: its glyph, its name, where it stands & what can be done, the glyph & the name move into the top bar on a phone
  * @param {ReactNode} [lead] - Glyph or portrait
  * @param {ReactNode} title - Session name
  * @param {ReactNode} [meta] - Line under the title

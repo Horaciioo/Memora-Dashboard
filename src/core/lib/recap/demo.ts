@@ -5,7 +5,7 @@ import type { Recap, RecapDraft } from '@/types/organisation/recap'
 import { DAY_MS, HOUR_MS } from '@/utils/constants/time'
 
 /**
- * A recap made up of invented members and movements, built through the real composition
+ * A recap made up of invented members & movements, built through the real composition
  * @param {Date} now - Present moment
  * @return {Recap} - Recap flagged as made up
  */

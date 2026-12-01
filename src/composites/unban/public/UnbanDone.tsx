@@ -9,7 +9,7 @@ export interface UnbanDoneProps {
 
 /**
  * Confirmation once the request is filed
- * @param {SubmitOutcome} outcome - Reference and expiry returned by the server
+ * @param {SubmitOutcome} outcome - Reference & expiry returned by the server
  * @return {JSX.Element}
  */
 

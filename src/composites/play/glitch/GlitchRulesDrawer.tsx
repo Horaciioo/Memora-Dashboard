@@ -18,7 +18,7 @@ export interface GlitchRulesDrawerProps {
 
 /**
  * Rules chosen for a Glitch game, read only
- * @param {GlitchRulesDrawerProps} props - Drawer state and rules
+ * @param {GlitchRulesDrawerProps} props - Drawer state & rules
  * @return {JSX.Element}
  */
 

@@ -39,8 +39,8 @@ export interface GolfControlsProps extends GolfPointerInput {
 }
 
 /**
- * Gestures of the course and what they draw: the aim arrow, the placement marker
- * @param {GolfControlsProps} props - Course and handlers
+ * Gestures of the course & what they draw: the aim arrow, the placement marker
+ * @param {GolfControlsProps} props - Course & handlers
  * @return {JSX.Element}
  */
 

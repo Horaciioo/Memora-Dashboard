@@ -195,7 +195,7 @@ const feature: NexusHandler = async ({ args }) => {
 }
 
 /**
- * Handlers of health, metrics and features
+ * Handlers of health, metrics & features
  * @type {Record<string, NexusHandler>}
  */
 

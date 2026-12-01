@@ -51,7 +51,7 @@ export const playCupFanfare = (): void => {
   playChime(CUP_FANFARE, playLevelOf(PlayGames.Golf))
 }
 
-// Boost zip pitch and length
+// Boost zip pitch & length
 const BOOST_SWEEP = { from: 220, to: 1400, seconds: 0.35 }
 
 /**

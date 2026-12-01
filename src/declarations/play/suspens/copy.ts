@@ -104,7 +104,7 @@ export const SUSPENS_RULES_COPY = {
 export const SUSPENS_HUB = {
   ground: 'play-suspens',
   letters: ['S', 'U', 'S', 'P', 'E', 'N', 'S', 'A', 'B', 'C', 'T', 'L', 'M', 'R'],
-  // Seconds of one rise, and the gap between two letters
+  // Seconds of one rise, & the gap between two letters
   rise: 14,
   gap: 1.2,
 } as const

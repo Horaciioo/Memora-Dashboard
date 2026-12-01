@@ -7,7 +7,7 @@ const LIP = 2.8
 const WALL = 2.2
 
 /**
- * Le Half-Pipe: a plunge, a swing up the far wall and back over the six holes
+ * Le Half-Pipe: a plunge, a swing up the far wall & back over the six holes
  * @return {GolfHoleLayout} - Hole
  */
 

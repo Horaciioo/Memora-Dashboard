@@ -22,7 +22,7 @@ export const PATCH = createProtectedRoute({
   partial: true,
   descriptor: { summary: 'Settle or edit an absence', tags: ['absences'] },
   handler: async ({ params, raw, body, session, access }) => {
-    // Without an outcome the request edits dates and reason, the owner's included
+    // Without an outcome the request edits dates & reason, the owner's included
     if (raw.status === undefined) {
       const edited = await updateAbsence(params.id, session.id, access.isAdmin, body)
 

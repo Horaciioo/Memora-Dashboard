@@ -23,7 +23,7 @@ export const CONCORDAT_SPRITE_INK: Record<string, readonly number[]> = {
 }
 
 /**
- * Pixel grids: boats, train, missiles, aircraft and one house per building kind
+ * Pixel grids: boats, train, missiles, aircraft & one house per building kind
  * @type {Record<ConcordatSpriteName, string[]>}
  */
 

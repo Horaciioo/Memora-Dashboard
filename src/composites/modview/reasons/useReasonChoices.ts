@@ -8,7 +8,7 @@ import type { ModReasonKind } from '@/types/live/actions'
 /**
  * Everything a sanction box offers
  * @param {ModReasonKind} kind - Sanction at hand
- * @return {Object} - Choices, last reason sent and its keeper
+ * @return {Object} - Choices, last reason sent & its keeper
  */
 
 export const useReasonChoices = (kind: ModReasonKind) => {

@@ -66,7 +66,7 @@ const toRow = (row: CommunicationWithOrigin): AnnouncementRow => ({
  * @param {WorkViewer} viewer - Who reads
  * @param {PermissionHelpers} access - What the viewer may open
  * @param {AccessScope} scope - Creator perimeter
- * @return {Promise<AnnouncementRow[]>} - Rows, announcements written here and pointers back to their source
+ * @return {Promise<AnnouncementRow[]>} - Rows, announcements written here & pointers back to their source
  */
 
 export const listAnnouncements = async (

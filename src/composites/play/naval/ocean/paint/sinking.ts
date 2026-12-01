@@ -46,7 +46,7 @@ const flood = ({ ctx, cell }: OceanFrame, ship: NavalShip, share: number): void 
 }
 
 /**
- * Patrol boat: rolls over fast and shows its keel
+ * Patrol boat: rolls over fast & shows its keel
  * @type {SinkPainter}
  */
 

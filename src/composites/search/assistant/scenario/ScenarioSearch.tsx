@@ -12,7 +12,7 @@ export interface ScenarioSearchProps {
 }
 
 /**
- * Field and button to search a name
+ * Field & button to search a name
  * @param {string} [placeholder] - Hint in the field
  * @param {(text: string) => void} onSearch - Gets the words typed
  * @return {JSX.Element}

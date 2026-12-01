@@ -36,8 +36,8 @@ export interface OffenseProfileProps {
 }
 
 /**
- * Gravity, description and suggested reason
- * @param {OffenseProfileProps} props - Offence and handlers
+ * Gravity, description & suggested reason
+ * @param {OffenseProfileProps} props - Offence & handlers
  * @return {JSX.Element}
  */
 

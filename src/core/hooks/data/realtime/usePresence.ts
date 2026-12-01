@@ -38,7 +38,7 @@ export interface PresenceView {
 const isClosedOnServer = () => false
 
 /**
- * Seat this tab in a room and read who else is there
+ * Seat this tab in a room & read who else is there
  * @param {string} topic - Room
  * @param {string | null} place - Where this tab is
  * @return {PresenceView} - Room view

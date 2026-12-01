@@ -38,7 +38,7 @@ export interface SlotDrafting {
  * Draw a stretch of the grid with the pointer
  * @param {(from: string, to: string) => void} onDrawn - Handler of the released stretch
  * @param {boolean} enabled - Drafting is allowed
- * @return {SlotDrafting} - Draft state and props
+ * @return {SlotDrafting} - Draft state & props
  */
 
 export const useSlotDraft = (

@@ -1,5 +1,5 @@
 /**
- * What the public welcome adds to the tour's chat: the identity embed and the seal
+ * What the public welcome adds to the tour's chat: the identity embed & the seal
  * @type {Record<string, string>}
  */
 

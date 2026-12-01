@@ -8,7 +8,7 @@
   /* Solid stand-in, what a cut into a rail glyph shows */
   --color-frame: #a047a0;
 
-  /* Dark ink and washes of the rail standing on the frame */
+  /* Dark ink & washes of the rail standing on the frame */
   --color-on-frame: #2a2733;
   --color-on-frame-subtle: rgb(42 39 51 / 0.66);
   --color-on-frame-wash: rgb(42 39 51 / 0.06);
@@ -22,7 +22,7 @@
   --page-wash: 9%;
   --page-base: #f4f2f7;
 
-  /* GTA VI dusk: magenta haze, hot pink, coral, amber sun (unofficial, read off the logo and cover art) */
+  /* GTA VI dusk: magenta haze, hot pink, coral, amber sun (unofficial, read off the logo & cover art) */
   --color-sunset-dusk: #d447c0;
   --color-sunset-pink: #ff3d8b;
   --color-sunset-coral: #ff6f5e;

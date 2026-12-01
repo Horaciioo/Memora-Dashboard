@@ -22,8 +22,8 @@ import { cn } from '@/utils/classnames'
 type Phase = 'watch' | 'inspect' | 'doubt' | 'reveal' | 'warn'
 
 /**
- * Case where the panel says one thing and the person another: the chat plays, the file and the
- * panel open, a second look is asked for, then the human answer is a warning typed and sent
+ * Case where the panel says one thing & the person another: the chat plays, the file & the
+ * panel open, a second look is asked for, then the human answer is a warning typed & sent
  * @param {ExerciseViewProps} props - Block
  * @return {JSX.Element}
  */

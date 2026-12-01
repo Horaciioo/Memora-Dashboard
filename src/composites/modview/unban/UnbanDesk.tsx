@@ -34,7 +34,7 @@ export interface UnbanDeskProps {
 }
 
 /**
- * Unban requests desk filling the stage: the list on the left, the viewer and their request on the right
+ * Unban requests desk filling the stage: the list on the left, the viewer & their request on the right
  * @param {UnbanDeskProps} props - Desk props
  * @return {JSX.Element}
  */

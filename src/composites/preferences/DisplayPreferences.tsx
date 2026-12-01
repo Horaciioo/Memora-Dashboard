@@ -23,7 +23,7 @@ interface PickerProps {
 
 /**
  * Group of pickable cards, titled unless its section already is
- * @param {PickerProps} props - Title and cards
+ * @param {PickerProps} props - Title & cards
  * @return {JSX.Element}
  */
 

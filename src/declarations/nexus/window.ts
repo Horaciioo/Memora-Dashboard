@@ -8,7 +8,7 @@ const size = (key: string, fallback: number, min: number, max: number): number =
   readInteger(window[key], { path: `system/nexus.window.${key}`, fallback, min, max })
 
 /**
- * Window geometry and terminal bounds
+ * Window geometry & terminal bounds
  * @type {Record<string, number | string>}
  */
 

@@ -36,7 +36,7 @@ export interface PlayPodiumEntry {
  * Final ranking: the first three on a podium under confetti, the others listed below
  * @param {Object} props - Ranking
  * @param {PlayPodiumEntry[]} props.ranked - Players, best first
- * @param {boolean} props.hasWinner - Crown and confetti
+ * @param {boolean} props.hasWinner - Crown & confetti
  * @return {JSX.Element}
  */
 

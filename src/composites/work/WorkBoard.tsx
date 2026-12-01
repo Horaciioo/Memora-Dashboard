@@ -60,7 +60,7 @@ export interface BoardCopy {
 }
 
 export interface WorkBoardProps<T extends BoardItem> {
-  // Null for a board living outside the workflows, entity and subject then stand in
+  // Null for a board living outside the workflows, entity & subject then stand in
   scope: WorkflowScopeName | null
   entity?: BoardEntity
   subject?: FormSubject
@@ -87,11 +87,11 @@ export interface WorkBoardProps<T extends BoardItem> {
   canUpdate: boolean
   canDelete: boolean
   tintByColumn?: boolean
-  // Page options drawn after the view and the finished switch
+  // Page options drawn after the view & the finished switch
   extraOptions?: PageOption[]
   // Columns folded away on top of the finished ones
   hiddenColumns?: string[]
-  // Cards the member may edit, move and drop, all by default
+  // Cards the member may edit, move & drop, all by default
   isEditable?: (card: T) => boolean
   isRemovable?: (card: T) => boolean
   // Extra line on the confirmation of a card that takes other things down with it
@@ -128,16 +128,16 @@ const VIEWS = [
  * @param {(card: T, search: string, filters: Record<string, string>) => boolean} matches - Filter predicate
  * @param {(card: T) => FormValues} valuesOf - Values feeding the edit form
  * @param {(card: T) => string} labelOf - Display label of a card
- * @param {(card: T) => void} [onOpen] - Called on click and on Enter
+ * @param {(card: T) => void} [onOpen] - Called on click & on Enter
  * @param {(card: T) => boolean} [hasPage] - Card leads to a page, edit form otherwise
  * @param {(card: T) => MenuItem[]} [extraMenu] - Extra right click entries
  * @param {boolean} canCreate - Member may add a card
  * @param {boolean} canUpdate - Member may edit a card
  * @param {boolean} canDelete - Member may drop a card
  * @param {boolean} [tintByColumn] - Washes the board in the column accents
- * @param {PageOption[]} [extraOptions] - Page options added to the view and finished ones
+ * @param {PageOption[]} [extraOptions] - Page options added to the view & finished ones
  * @param {string[]} [hiddenColumns] - Columns folded away
- * @param {(card: T) => boolean} [isEditable] - Cards the member may edit, move and drop
+ * @param {(card: T) => boolean} [isEditable] - Cards the member may edit, move & drop
  * @param {(card: T) => boolean} [isRemovable] - Cards that may be dropped
  * @param {(card: T) => string | null} [deleteNote] - Warning added to the confirmation of a card
  * @param {Record<string, string>} [initialFilters] - Filters set when the board opens
@@ -216,7 +216,7 @@ export const WorkBoard = <T extends BoardItem>({
           (column) =>
             !hiddenColumns.includes(column.id) && (doneMounted || !doneColumnIds.has(column.id))
         )
-        // A revealed column grows in and a folded one shrinks away rather than popping
+        // A revealed column grows in & a folded one shrinks away rather than popping
         .map((column) =>
           doneColumnIds.has(column.id)
             ? { ...column, entering: showDone, leaving: !showDone }
@@ -368,7 +368,7 @@ export const WorkBoard = <T extends BoardItem>({
       : []),
   ]
 
-  // The drawn figure and the dashed creation rows are alternatives
+  // The drawn figure & the dashed creation rows are alternatives
   const showEmptyState =
     columns.length === 0 || (isFiltered ? visibleCards.length === 0 : !hasContent)
 

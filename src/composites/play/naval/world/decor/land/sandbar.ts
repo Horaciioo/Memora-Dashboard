@@ -61,7 +61,7 @@ const paintShell = (
 }
 
 /**
- * Sandbar: white sand barely out of the water, starfish and shells, sparkles around it
+ * Sandbar: white sand barely out of the water, starfish & shells, sparkles around it
  * @param {DecorScene} scene - Scene
  * @return {void}
  */

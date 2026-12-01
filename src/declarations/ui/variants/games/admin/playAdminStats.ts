@@ -15,7 +15,7 @@ export const PLAY_HEALTH = {
   valueNumber: 'text-4xl leading-none font-bold tracking-tight tabular-nums',
   valueUnit: 'text-sm font-bold text-[var(--play-ink-soft)]',
   caption: 'text-xs font-semibold text-[var(--play-ink-faint)]',
-  // Bars and line
+  // Bars & line
   chart: 'relative h-28 w-full',
   bars: 'flex h-full w-full items-end gap-[3px]',
   barSlot: 'flex h-full min-w-0 flex-1 cursor-crosshair items-end',

@@ -20,7 +20,7 @@ const SPAN = Number(((write / cycle) * 1).toFixed(4))
 
 /**
  * Wipe revealing a word left to right like a pen stroke
- * @param {object} props - Clip id, place and slot
+ * @param {object} props - Clip id, place & slot
  * @return {JSX.Element}
  */
 

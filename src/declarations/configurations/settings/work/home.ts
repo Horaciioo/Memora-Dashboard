@@ -2,7 +2,7 @@ import home from '@/configurations/system/home.json'
 import { readInteger } from '@/declarations/configurations/readers'
 
 /**
- * Home windows and caps
+ * Home windows & caps
  * @type {{ birthdayWindowDays: number, birthdayMax: number }}
  */
 

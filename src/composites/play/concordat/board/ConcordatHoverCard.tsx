@@ -41,8 +41,8 @@ export interface ConcordatHoverCardProps {
 
 /**
  * Nation under the pointer, pinned at the top of the screen: gold, troops against the ceiling,
- * the troops it is sending, how it stands with me and what it has built
- * @param {ConcordatHoverCardProps} props - Tile and holder
+ * the troops it is sending, how it stands with me & what it has built
+ * @param {ConcordatHoverCardProps} props - Tile & holder
  * @return {JSX.Element | null}
  */
 

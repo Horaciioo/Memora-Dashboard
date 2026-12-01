@@ -60,12 +60,12 @@ export const issueConfirmToken = (
 }
 
 /**
- * Check a token and spend it
+ * Check a token & spend it
  * @param {string} secret - Server side secret of the session
  * @param {string} input - Typed command
  * @param {string} token - Token received
  * @param {number} now - Current time in ms
- * @return {boolean} - Token is good and fresh
+ * @return {boolean} - Token is good & fresh
  */
 
 export const spendConfirmToken = (

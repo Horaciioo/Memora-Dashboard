@@ -20,7 +20,7 @@ const MODO = author('modo', { name: 'MODO', glyph: 'shield', colour: '#dfa5ae' }
 const modo = (text: string): DiscordExampleLine[] => [{ author: MODO, text }]
 
 /**
- * Support and ticket handling
+ * Support & ticket handling
  * @type {Course}
  */
 

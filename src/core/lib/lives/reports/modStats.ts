@@ -37,7 +37,7 @@ const REASON_SIZE = 5
 /**
  * Count items by a label, most frequent first
  * @param {string[]} labels - One label per item
- * @return {[string, number][]} - Label and count
+ * @return {[string, number][]} - Label & count
  */
 
 const tally = (labels: string[]): [string, number][] =>

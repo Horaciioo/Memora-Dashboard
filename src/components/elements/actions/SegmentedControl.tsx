@@ -23,7 +23,7 @@ export interface SegmentedControlProps<TValue extends string> {
   isFull?: boolean
   // Dressed for Memora Play
   isPlay?: boolean
-  // Play only: hugs its content and writes glyph and label together
+  // Play only: hugs its content & writes glyph & label together
   isInline?: boolean
 }
 

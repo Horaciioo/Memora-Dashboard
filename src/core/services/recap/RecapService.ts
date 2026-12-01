@@ -27,7 +27,7 @@ export interface RecapRequest {
   demo: boolean
 }
 
-// A source that fails leaves its own movements out and nothing else
+// A source that fails leaves its own movements out & nothing else
 const readSources = async (context: RecapContext): Promise<RecapDraft[]> => {
   const settled = await Promise.allSettled(RECAP_SOURCES.map((source) => source(context)))
 

@@ -12,7 +12,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 export type RecruitmentMode = 'read' | 'observe'
 
 /**
- * Read how a member reaches a session, the one rule of the page and of the socket
+ * Read how a member reaches a session, the one rule of the page & of the socket
  * @param {PermissionHelpers} access - Permission helpers
  * @param {string} accountId - Member
  * @param {string} sessionId - Session identifier

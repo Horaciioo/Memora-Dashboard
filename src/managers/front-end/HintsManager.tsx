@@ -102,7 +102,7 @@ const HintLayer = ({ hints }: { hints: FloatingHint[] }) => (
 
 /**
  * Use hints
- * @return {HintsContextValue} - State and actions
+ * @return {HintsContextValue} - State & actions
  */
 
 export const useHints = (): HintsContextValue => {

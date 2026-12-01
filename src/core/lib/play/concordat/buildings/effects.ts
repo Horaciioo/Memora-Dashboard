@@ -5,7 +5,7 @@ import type { ConcordatState } from '@/types/games/concordat'
 import { ConcordatShipKinds } from '@/utils/constants/games/concordat'
 
 /**
- * Rebuild what the buildings give, their upkeep and the fleets
+ * Rebuild what the buildings give, their upkeep & the fleets
  * @param {ConcordatState} state - Game
  * @return {void}
  */

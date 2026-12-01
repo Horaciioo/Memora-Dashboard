@@ -15,10 +15,10 @@ export const DRAWER_STYLES = {
   // Page of its own on a phone
   fullScreen:
     'max-md:inset-0 max-md:h-dvh max-md:rounded-none max-md:border-0 max-md:pt-[env(safe-area-inset-top)] max-md:pb-[env(safe-area-inset-bottom)]',
-  // Form on the left, live result on the right, same width and height
+  // Form on the left, live result on the right, same width & height
   split:
     'flex min-h-full flex-col gap-6 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-x-8',
-  // Tabs and the result switch share a line
+  // Tabs & the result switch share a line
   subheaderRow: 'flex items-center justify-between gap-3',
   subheaderTabs: 'min-w-0 flex-1',
   asideToggle:
@@ -49,7 +49,7 @@ export const DRAWER_ACTIONS = {
   stepNext: 'ml-auto',
   stepLabel: 'hidden min-w-0 truncate md:block',
   stepIcon: 'h-5 w-5 shrink-0 text-[var(--color-ink-accent)] md:h-4 md:w-4',
-  // Save and cancel side by side on wide screens
+  // Save & cancel side by side on wide screens
   pair: 'contents md:grid md:grid-cols-2 md:gap-2',
   // Filled gestures
   line: 'flex size-11 shrink-0 items-center justify-center gap-2.5 rounded-full text-sm font-bold text-[var(--color-on-brand)] transition-[filter] hover:brightness-90 disabled:pointer-events-none disabled:opacity-60 md:size-auto md:w-full md:rounded-[var(--radius-md)] md:px-4 md:py-3',
@@ -64,7 +64,7 @@ export const DRAWER_ACTIONS = {
   slimLine:
     'flex size-11 shrink-0 items-center justify-center rounded-full text-[var(--color-on-brand)] transition-[filter] hover:brightness-90 disabled:pointer-events-none disabled:opacity-60',
   slimIcon: 'h-5 w-5 shrink-0',
-  // One row at every width: steps, then save and cancel always there
+  // One row at every width: steps, then save & cancel always there
   compactStack: 'flex items-center gap-2 p-1',
   compactSteps: 'flex flex-1 items-center gap-2',
   compactLine:

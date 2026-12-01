@@ -7,7 +7,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
  * Strip the written content of a meeting
  * @param {MeetingSummary} meeting - Meeting card
  * @param {boolean} readsContent - Viewer may read what was written
- * @return {MeetingSummary} - Card without introduction, outro and minutes
+ * @return {MeetingSummary} - Card without introduction, outro & minutes
  */
 
 export const hideMeetingContent = (

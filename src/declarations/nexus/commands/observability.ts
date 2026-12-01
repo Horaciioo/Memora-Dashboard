@@ -20,7 +20,7 @@ const SOURCES = [
 ] as const
 
 /**
- * Commands on health, errors, logs and features
+ * Commands on health, errors, logs & features
  * @type {NexusCommand[]}
  */
 

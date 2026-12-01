@@ -43,7 +43,7 @@ export class ApiClientError extends Error {
 }
 
 /**
- * Send a request and unwrap its envelope
+ * Send a request & unwrap its envelope
  * @param {string} path - API path
  * @param {RequestInit} [init] - Fetch options
  * @return {Promise<T>} - Payload

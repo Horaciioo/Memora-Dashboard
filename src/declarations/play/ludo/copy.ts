@@ -94,7 +94,7 @@ export const LUDO_SETUP_COPY = {
 } as const
 
 /**
- * Name and hint of each house rule
+ * Name & hint of each house rule
  * @type {Record<string, { label: string, hint: string }>}
  */
 
@@ -157,7 +157,7 @@ export const LUDO_FELT = {
     { edge: 'left', at: 64, size: 1.2, colour: 'red', delay: 14 },
     { edge: 'right', at: 76, size: 1.4, colour: 'green', delay: 17.5 },
   ],
-  // Seconds of one peek, out and back
+  // Seconds of one peek, out & back
   cycle: 21,
   // Mark popping over a surprised pawn
   surprise: '!',
@@ -175,7 +175,7 @@ export const ludoPlaceLabel = (place: number): string =>
   place === 1 ? LUDO_BOARD_COPY.firstPlace : LUDO_BOARD_COPY.place.replace('{place}', String(place))
 
 /**
- * Name and rule of each Chaos effect
+ * Name & rule of each Chaos effect
  * @type {Record<LudoEffectName, { name: string, text: string }>}
  */
 
@@ -218,7 +218,7 @@ export const LUDO_CHAOS_COPY: Record<LudoEffectName, { name: string; text: strin
 }
 
 /**
- * Chaos table words: joker, answers and tags
+ * Chaos table words: joker, answers & tags
  * @type {Record<string, string>}
  */
 

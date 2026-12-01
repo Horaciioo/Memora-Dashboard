@@ -106,7 +106,7 @@
   }
 }
 
-/* Key points and diagrams */
+/* Key points & diagrams */
 .course-pop {
   animation: course-rise var(--motion-duration-slow) var(--motion-ease-out)
     calc(var(--i, 0) * var(--motion-stagger)) both;
@@ -323,7 +323,7 @@
   }
 }
 
-/* Ghost of the box in the timeline, swells and melts away */
+/* Ghost of the box in the timeline, swells & melts away */
 @keyframes course-echo {
   from {
     opacity: 0.45;

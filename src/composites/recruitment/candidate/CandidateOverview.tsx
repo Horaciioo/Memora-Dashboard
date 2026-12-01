@@ -22,7 +22,7 @@ export interface CandidateOverviewProps {
 }
 
 /**
- * Interview and remarks of a candidate, each value edited in place
+ * Interview & remarks of a candidate, each value edited in place
  * @param {RecordFile} record - Inline state of their fields
  * @param {ReactNode} comments - Remarks box content
  * @param {ReactNode} timeline - Timeline body

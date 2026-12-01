@@ -67,9 +67,9 @@ const sceneHold = (scene: ChatScene): number =>
 /**
  * Memora writes, then sends, one message at a time, then waits for the answer
  * @param {ChatTurn[]} script - Memora's turns
- * @param {{ name: string, creator: string | null }} who - Member and creator the messages name
+ * @param {{ name: string, creator: string | null }} who - Member & creator the messages name
  * @param {(answers: IntakeAnswers) => void} onDone - Called with the answers when the script ends
- * @return {WelcomeChat} - Thread and gestures
+ * @return {WelcomeChat} - Thread & gestures
  */
 
 export const useWelcomeChat = (

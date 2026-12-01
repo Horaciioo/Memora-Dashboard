@@ -31,7 +31,7 @@ export interface BombDrawingProps {
 
 /**
  * Round iron bomb that glows hotter, the syllable on its belly
- * @param {BombDrawingProps} props - Prompt, heat and blast
+ * @param {BombDrawingProps} props - Prompt, heat & blast
  * @return {JSX.Element}
  */
 

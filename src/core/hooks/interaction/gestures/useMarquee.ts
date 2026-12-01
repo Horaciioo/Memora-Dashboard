@@ -27,7 +27,7 @@ export interface MarqueeRect {
 }
 
 /**
- * Marquee state and handler
+ * Marquee state & handler
  * @typedef {Object} Marquee
  * @property {MarqueeRect | null} rect - Rectangle being drawn
  * @property {(event: ReactPointerEvent<HTMLElement>) => void} onPointerDown - Start a drag
@@ -65,7 +65,7 @@ const caughtBy = (container: HTMLElement, box: MarqueeRect): string[] =>
  * Draw a rectangle over empty space to select the items it touches
  * @param {boolean} enabled - Gesture is available
  * @param {(ids: string[], additive: boolean) => void} onSelect - Called once the drag ends
- * @return {Marquee} - Rectangle and pointer handler
+ * @return {Marquee} - Rectangle & pointer handler
  */
 
 export const useMarquee = (

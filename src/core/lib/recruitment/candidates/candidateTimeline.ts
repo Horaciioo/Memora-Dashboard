@@ -32,7 +32,7 @@ export type CandidateStage = (typeof CANDIDATE_STAGES)[number]
 
 /**
  * Progress of a candidate as the timeline reads it
- * @param {CandidateProgress} candidate - Dates and column of the card
+ * @param {CandidateProgress} candidate - Dates & column of the card
  * @param {Record<string, unknown>} values - Inline values, fresher than the card
  * @return {CandidateProgress}
  */

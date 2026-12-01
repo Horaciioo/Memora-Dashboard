@@ -247,7 +247,7 @@ export interface ConcordatShipRow {
   troops: number
   // Destination coast of a transport
   landing: number
-  // Health in percent and veteran rank
+  // Health in percent & veteran rank
   hp: number
   vet: number
 }
@@ -267,7 +267,7 @@ export interface ConcordatOfferRow {
   expiresAt: number
 }
 
-// Troop ceiling, net income and trade income of every nation
+// Troop ceiling, net income & trade income of every nation
 const figuresOf = (state: ConcordatState): ConcordatFigureRow[] =>
   state.players.map((player) => {
     if (!player.alive) return { maxTroops: 0, income: 0, trade: 0, growth: 0 }

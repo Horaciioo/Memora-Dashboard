@@ -17,7 +17,7 @@ export interface PlayBoost {
 }
 
 /**
- * Boost switched on and not yet ended
+ * Boost switched on & not yet ended
  * @param {boolean} isOn - Switch
  * @param {number} percent - Extra share
  * @param {string | null} until - End, none when open

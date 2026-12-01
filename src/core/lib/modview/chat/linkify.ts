@@ -2,7 +2,7 @@
  * Piece of a text, a link when it carries an address
  * @typedef {Object} LinkPiece
  * @property {string} text - Words as typed
- * @property {string} [href] - Address opened, only http and https
+ * @property {string} [href] - Address opened, only http & https
  */
 
 export interface LinkPiece {

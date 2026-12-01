@@ -52,7 +52,7 @@ export interface NavalArsenalProps {
 }
 
 /**
- * The weapon drawn and the fire key, small enough for the HUD bridge
+ * The weapon drawn & the fire key, small enough for the HUD bridge
  * @param {NavalArsenalProps} props - Arsenal
  * @return {JSX.Element}
  */

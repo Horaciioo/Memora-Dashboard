@@ -22,7 +22,7 @@ export interface CommunityListProps {
 }
 
 /**
- * Search and groups of the chat
+ * Search & groups of the chat
  * @param {CommunityListProps} props - List props
  * @return {JSX.Element}
  */

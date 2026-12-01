@@ -19,7 +19,7 @@ const YES = 'yes'
 const NO = 'no'
 const MAYBE = 'maybe'
 
-// Day and hour spoken in a sentence, in the member's zone
+// Day & hour spoken in a sentence, in the member's zone
 const whenOf = (iso: string): string => {
   const wall = instantToWall(iso)
   const today = instantToWall(new Date()).slice(0, 10)

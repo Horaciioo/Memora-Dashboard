@@ -32,7 +32,7 @@ export const JumbleInput = ({ sessionId, isOpen }: { sessionId: string; isOpen: 
     open.current = isOpen
   }, [isOpen])
 
-  // Ready to type as the round lands, and again after a shake
+  // Ready to type as the round lands, & again after a shake
   useEffect(() => field.current?.focus(), [shakes])
 
   const submit = async (event: FormEvent) => {

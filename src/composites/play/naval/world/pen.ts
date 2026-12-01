@@ -41,7 +41,7 @@ export const shade = (hex: string, amount: number): string =>
   amount >= 0 ? mix(hex, '#ffffff', amount) : mix(hex, '#000000', -amount)
 
 /**
- * Trace an outline, lifted and shifted
+ * Trace an outline, lifted & shifted
  * @param {Pen} pen - Pen
  * @param {Outline} outline - Points
  * @param {number} [dx] - Shift across
@@ -191,7 +191,7 @@ export const part = ([dx, dy]: Lift, share: number): Lift => [dx * share, dy * s
 /**
  * Light falling across a box, bright on the sun side
  * @param {Pen} pen - Pen
- * @param {Object} box - Box and colour
+ * @param {Object} box - Box & colour
  * @return {CanvasGradient} - Fill
  */
 

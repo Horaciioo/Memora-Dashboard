@@ -56,7 +56,7 @@ export interface ConcordatHost {
 }
 
 /**
- * Game kept in memory and ticking
+ * Game kept in memory & ticking
  * @typedef {Object} ConcordatLoop
  */
 
@@ -183,7 +183,7 @@ const saveSnapshot = (loop: ConcordatLoop, now: number): void => {
 }
 
 /**
- * Stop a loop and forget it
+ * Stop a loop & forget it
  * @param {string} sessionId - Game
  * @return {void}
  */

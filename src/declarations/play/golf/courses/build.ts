@@ -186,7 +186,7 @@ const heading = (from: GolfPoint, to: GolfPoint): GolfPoint => [
  * @param {GolfPoint} dir - Direction
  * @param {number} length - Length
  * @param {number} width - Width
- * @param {[number, number]} heights - Heights at the start and at the end
+ * @param {[number, number]} heights - Heights at the start & at the end
  * @param {Partial<GolfPadLayout>} extra - Extra of the slab
  * @return {GolfPadLayout} - Slab
  */
@@ -232,7 +232,7 @@ const leg = (
  * @param {number} width - Corridor width
  * @param {number[]} heights - Floor height at each waypoint
  * @param {TrackOptions} [options] - Boosts, cushions, extras
- * @return {{ pads: GolfPadLayout[], rails: GolfRailLayout[] }} - Slabs and walls
+ * @return {{ pads: GolfPadLayout[], rails: GolfRailLayout[] }} - Slabs & walls
  */
 
 export const track = (

@@ -75,7 +75,7 @@ export const HOME_FLOW = {
 } as const
 
 /**
- * Planned entries and coming birthdays
+ * Planned entries & coming birthdays
  * @type {Record<string, string>}
  */
 
@@ -182,7 +182,7 @@ export const HOME_TASKS = {
 
 export const HOME_BOARD = {
   card: 'card-surface grid grid-cols-1 rounded-[var(--radius-xl)] border border-[var(--color-border)] shadow-[var(--shadow-sm)] xl:grid-cols-3',
-  // The vertical divider stops short of the top and the bottom edges
+  // The vertical divider stops short of the top & the bottom edges
   col: 'relative flex min-w-0 flex-col border-t border-[var(--color-border)] px-4 py-6 first:border-t-0 xl:border-t-0 sm:px-5 xl:px-6 xl:py-8 xl:before:absolute xl:before:inset-y-8 xl:before:left-0 xl:before:w-px xl:before:bg-[var(--color-border)] xl:first:before:hidden',
 } as const
 

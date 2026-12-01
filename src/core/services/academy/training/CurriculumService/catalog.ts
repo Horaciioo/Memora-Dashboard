@@ -86,7 +86,7 @@ export interface CourseSubject {
 }
 
 /**
- * Build the catalogue of one member: the courses of their trade and the shared ones
+ * Build the catalogue of one member: the courses of their trade & the shared ones
  * @param {CourseSubject} subject - Member read
  * @return {Promise<CourseCard[]>} - Courses, without the first visit
  */
@@ -155,7 +155,7 @@ const buildCourses = async (subject: CourseSubject): Promise<CourseCard[]> => {
 }
 
 /**
- * Read the catalogue a member follows: the courses of the trade their session trains for and the shared ones
+ * Read the catalogue a member follows: the courses of the trade their session trains for & the shared ones
  * @param {SessionUser} viewer - Signed-in member
  * @return {Promise<CourseCard[]>} - Courses
  */

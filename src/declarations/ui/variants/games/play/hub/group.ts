@@ -40,7 +40,7 @@ export const PLAY_GROUP = {
     'flex min-h-11 w-full items-center gap-3 rounded-xl px-2 text-left text-sm font-bold transition-colors hover:bg-[var(--play-chip)]',
   pickRowOn: 'bg-[var(--play-chip)] ring-1 ring-[var(--play-key)]',
   footer: 'flex flex-wrap gap-2 pt-2',
-  // Dashed box, same size and gap as a group card
+  // Dashed box, same size & gap as a group card
   addBox:
     'flex min-h-36 w-full flex-col items-center justify-center gap-2 rounded-3xl border-2 border-dashed border-[var(--play-line)] p-5 text-base font-bold text-[var(--play-ink-soft)] transition-colors hover:bg-play-nest hover:text-[var(--play-ink)] focus-visible:outline-2 focus-visible:outline-[var(--play-key)]',
   addIcon: 'size-6',

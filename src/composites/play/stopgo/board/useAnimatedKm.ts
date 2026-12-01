@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { STOPGO_TRACK } from '@/declarations/play/stopgo/track'
 
 /**
- * Distance shown, glides from the shown value to the new one and starts by itself
+ * Distance shown, glides from the shown value to the new one & starts by itself
  * @param {number} km - Distance on the board
  * @return {number} - Distance to draw
  */

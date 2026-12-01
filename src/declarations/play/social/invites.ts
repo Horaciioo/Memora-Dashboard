@@ -7,7 +7,7 @@ import type { PlayGameName, PlayNoticeKindName } from '@/utils/constants/games/p
 const invites = readNode(play.invites, 'play/play.invites')
 
 /**
- * Invitation popups, pacing and placement
+ * Invitation popups, pacing & placement
  * @type {Record<string, number>}
  */
 
@@ -18,7 +18,7 @@ export const PLAY_INVITE_SETTINGS = {
     fallback: 60,
     min: 5,
   }),
-  // Space between the bell and the bubble
+  // Space between the bell & the bubble
   gapPx: readInteger(invites.gapPx, { path: 'play/play.invites.gapPx', fallback: 14, min: 0 }),
   // Space kept from the window edges
   edgePx: readInteger(invites.edgePx, { path: 'play/play.invites.edgePx', fallback: 12, min: 0 }),
@@ -87,7 +87,7 @@ export const PLAY_FOLLOW_COPY = {
 } as const
 
 /**
- * Game name after « jouer » and after « partie »
+ * Game name after « jouer » & after « partie »
  * @type {Record<PlayGameName, { play: string, watch: string }>}
  */
 
@@ -107,7 +107,7 @@ export const PLAY_INVITE_GAMES: Record<PlayGameName, { play: string; watch: stri
 }
 
 /**
- * Invitation chime, any page, kept low and muffled
+ * Invitation chime, any page, kept low & muffled
  * @type {Object}
  */
 

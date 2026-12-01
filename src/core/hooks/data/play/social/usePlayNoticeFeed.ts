@@ -14,7 +14,7 @@ import type { PlayNoticeView } from '@/types/games/play/notices'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Keep the member's invitations fresh: pushed by the socket, a slow poll and a read on focus
+ * Keep the member's invitations fresh: pushed by the socket, a slow poll & a read on focus
  * @return {void}
  */
 

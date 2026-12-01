@@ -26,7 +26,7 @@ export interface PanelStackBlockProps {
 /**
  * The panel as it shows on Discord, its tiers lighting one after the other, with the factors
  * piled behind it that fan out around it once it is reached
- * @param {PanelStackBlockProps} props - Panel and factors declared in code
+ * @param {PanelStackBlockProps} props - Panel & factors declared in code
  * @return {JSX.Element}
  */
 

@@ -29,7 +29,7 @@ export interface InterviewerStats {
  * @param {CandidateView[]} candidates - Interviews led by the viewer
  * @param {number} now - Server milliseconds
  * @param {RecruitmentOutcomeView[]} outcomes - Outcomes of the session
- * @return {InterviewerStats} - Counts and mean
+ * @return {InterviewerStats} - Counts & mean
  */
 
 export const interviewerStats = (

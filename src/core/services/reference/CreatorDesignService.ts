@@ -8,7 +8,7 @@ import type { CreatorDesign } from '@/types/content/design'
 /**
  * Read the pictures of one creator
  * @param {string} youtuberId - Creator identifier
- * @return {Promise<CreatorDesign>} - Banners, avatar and logo
+ * @return {Promise<CreatorDesign>} - Banners, avatar & logo
  */
 
 export const readDesign = async (youtuberId: string): Promise<CreatorDesign> => {
@@ -59,7 +59,7 @@ const syncLeadBanner = async (youtuberId: string): Promise<void> => {
 }
 
 /**
- * Put a picture in place: a banner joins the bank or replaces one, avatar and logo are swapped
+ * Put a picture in place: a banner joins the bank or replaces one, avatar & logo are swapped
  * @param {string} youtuberId - Creator identifier
  * @param {DesignKindName} kind - Picture kind
  * @param {string} url - Stored picture route

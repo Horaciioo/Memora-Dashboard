@@ -4,7 +4,7 @@ import type { GolfBox, GolfGrid } from '@/core/lib/play/golf/colliders/types'
  * Cell span of a box
  * @param {GolfGrid} grid - Grid
  * @param {GolfBox} box - Box
- * @return {number[]} - Columns then rows, first and last
+ * @return {number[]} - Columns then rows, first & last
  */
 
 const spanOf = (grid: GolfGrid, box: GolfBox): number[] => {

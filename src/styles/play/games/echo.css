@@ -120,7 +120,7 @@
   }
 }
 
-/* Time bar drains and reddens */
+/* Time bar drains & reddens */
 .play-echo-clock {
   background: var(--play-echo);
   transform-origin: left;
@@ -175,7 +175,7 @@
   }
 }
 
-/* Invite and arcade keys of the game */
+/* Invite & arcade keys of the game */
 .play-key-teal {
   background: var(--play-echo);
   color: var(--play-on-art);

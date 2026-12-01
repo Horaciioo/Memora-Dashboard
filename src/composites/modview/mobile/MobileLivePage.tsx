@@ -32,7 +32,7 @@ export interface MobileLivePageProps {
 }
 
 /**
- * Stream on top, then the chat and the information as two tabs
+ * Stream on top, then the chat & the information as two tabs
  * @param {MobileLivePageProps} props - Page props
  * @return {JSX.Element}
  */

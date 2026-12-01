@@ -46,7 +46,7 @@ export interface PageActions {
 }
 
 /**
- * Create, move and remove pages
+ * Create, move & remove pages
  * @return {PageActions} - Gestures
  */
 

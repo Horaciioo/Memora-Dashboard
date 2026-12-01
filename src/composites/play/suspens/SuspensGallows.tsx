@@ -17,7 +17,7 @@ const TONES = {
 } as const
 
 /**
- * Gallows and figure, one part more for each error; the gallows stands ready when few errors are allowed
+ * Gallows & figure, one part more for each error; the gallows stands ready when few errors are allowed
  * @param {Object} props - Drawing
  * @param {number} props.errors - Errors made
  * @param {number} props.allowed - Errors before the hanging

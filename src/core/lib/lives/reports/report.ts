@@ -92,7 +92,7 @@ export const buildLiveReport = (input: {
   const kinds = new Map<ModerationKind, number>()
   done.forEach((action) => kinds.set(action.kind, (kinds.get(action.kind) ?? 0) + 1))
 
-  // Moderators: gestures and time
+  // Moderators: gestures & time
   const moderators = new Map<string, LiveReport['moderators'][number]>()
   const seat = (key: string, name: string, isMember: boolean) => {
     const existing = moderators.get(key)

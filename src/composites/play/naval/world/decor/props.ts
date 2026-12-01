@@ -14,7 +14,7 @@ export interface PropSpot {
 /**
  * Soft shadow of a round thing on the ground
  * @param {DecorScene} scene - Scene
- * @param {Object} spot - Centre and size
+ * @param {Object} spot - Centre & size
  * @return {void}
  */
 
@@ -32,7 +32,7 @@ const paintRoundShadow = (
 /**
  * Amphora seen from above: round belly, dark open mouth, a glint on the sun side
  * @param {DecorScene} scene - Scene
- * @param {PropSpot & { size: number; isLying?: boolean }} amphora - Spot and size
+ * @param {PropSpot & { size: number; isLying?: boolean }} amphora - Spot & size
  * @return {void}
  */
 
@@ -73,7 +73,7 @@ export const paintAmphora = (
 /**
  * Wooden barrel: staves, two iron hoops, upright or lying
  * @param {DecorScene} scene - Scene
- * @param {PropSpot & { size: number; isLying?: boolean }} barrel - Spot and size
+ * @param {PropSpot & { size: number; isLying?: boolean }} barrel - Spot & size
  * @return {void}
  */
 
@@ -119,9 +119,9 @@ export const paintBarrel = (
 }
 
 /**
- * Wooden crate: a lifted box, planks and a cross brace
+ * Wooden crate: a lifted box, planks & a cross brace
  * @param {DecorScene} scene - Scene
- * @param {PropSpot & { size: number; turn?: number }} crate - Spot and size
+ * @param {PropSpot & { size: number; turn?: number }} crate - Spot & size
  * @return {void}
  */
 

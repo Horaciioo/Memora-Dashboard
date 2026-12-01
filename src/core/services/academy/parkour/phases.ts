@@ -61,7 +61,7 @@ export const toParkourSession = (session: {
 })
 
 /**
- * Phase of a junior and the one they reached, whatever the outcome
+ * Phase of a junior & the one they reached, whatever the outcome
  * @param {Parameters<typeof toParkourJunior>[0]} junior - Junior row with its reviews
  * @param {{ status: string, secondPeriodAt: Date | null }} session - Promotion row
  * @return {{ phase: ParkourPhase, progress: ParkourPhase }} - Both phases

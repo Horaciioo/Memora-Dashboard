@@ -62,7 +62,7 @@ export const GRANT_ADDITIONS: readonly GrantAddition[] = [
         Permissions.MeetingContentRead,
         Permissions.WorkLogRead,
       ],
-      // Floor role writes announcements and tasks, inside the projects naming them
+      // Floor role writes announcements & tasks, inside the projects naming them
       [MemberRoles.Moderateur]: [Permissions.CommunicationWrite],
     },
   },
@@ -251,7 +251,7 @@ export const GRANT_ADDITIONS: readonly GrantAddition[] = [
   {
     key: 'academy-recruitment-by-function',
     grants: {},
-    // Only referents and recruiters open these pages
+    // Only referents & recruiters open these pages
     functions: {
       [FunctionNames.Referents]: [Permissions.AcademyRead],
       [FunctionNames.Recruiters]: [Permissions.RecruitmentRead],
@@ -295,7 +295,7 @@ export const GRANT_ADDITIONS: readonly GrantAddition[] = [
   {
     key: 'leads-see-youtubers',
     grants: {
-      // They read the creator files and seat their teams, never touch the administration
+      // They read the creator files & seat their teams, never touch the administration
       [MemberRoles.Responsable]: [
         Permissions.ReferenceRead,
         Permissions.TeamRead,

@@ -81,7 +81,7 @@ export interface BacSetup {
 
 /**
  * Rules picked before a Baccalaureat game opens, one tab per theme
- * @param {PlaySetupProps} props - Drawer state and handlers
+ * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */
 

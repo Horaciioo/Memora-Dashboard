@@ -1,7 +1,7 @@
 import { ICONS, type IconName, type LucideIcon } from '@/declarations/ui/glyphs/icons'
 
 /**
- * Plain stand-ins for the drawn glyphs, rail and consoles
+ * Plain stand-ins for the drawn glyphs, rail & consoles
  * @type {Partial<Record<IconName, LucideIcon>>}
  */
 

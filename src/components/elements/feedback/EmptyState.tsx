@@ -17,7 +17,7 @@ export interface EmptyStateProps {
   description?: string
   // Rendered below the description, omitted for passive emptiness
   action?: ReactNode
-  // Shrinks padding and illustration
+  // Shrinks padding & illustration
   compact?: boolean
   className?: string
 }
@@ -29,7 +29,7 @@ export interface EmptyStateProps {
  * @param {string} [title] - Headline
  * @param {string} [description] - Supporting line
  * @param {ReactNode} [action] - Optional way out
- * @param {boolean} [compact] - Smaller frame and illustration
+ * @param {boolean} [compact] - Smaller frame & illustration
  * @param {string} [className] - Extra classes merged onto the frame
  * @return {JSX.Element}
  */

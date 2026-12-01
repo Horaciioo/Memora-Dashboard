@@ -18,10 +18,10 @@ import { SECOND_MS } from '@/utils/constants/time'
 const REFRESH_MS = 15 * SECOND_MS
 
 /**
- * Shared words of a live and their gestures
+ * Shared words of a live & their gestures
  * @typedef {Object} SharedWords
  * @property {SharedWord[]} words - Words, oldest first
- * @property {boolean} canEdit - The member may add and remove
+ * @property {boolean} canEdit - The member may add & remove
  * @property {boolean} isSaving - Change in flight
  * @property {(term: string) => Promise<boolean>} add - Share a word
  * @property {(wordId: string) => Promise<void>} remove - Take a word back
@@ -51,7 +51,7 @@ const SharedWordsContext = createContext<SharedWords>(NO_WORDS)
 /**
  * Words the team shares on one live
  * @param {string} liveId - Live
- * @param {boolean} canEdit - The member may add and remove
+ * @param {boolean} canEdit - The member may add & remove
  * @param {ReactNode} children - Mod View
  * @return {JSX.Element}
  */
@@ -122,7 +122,7 @@ export const SharedWordsProvider = ({
 
 /**
  * Shared words of the live in view, none off a real live
- * @return {SharedWords} - Words and gestures
+ * @return {SharedWords} - Words & gestures
  */
 
 export const useSharedWords = (): SharedWords => useContext(SharedWordsContext)

@@ -147,7 +147,7 @@ export const updateMember = async (
   const current = await prisma.account.findUnique({ where: { id } })
   if (!current) throw notFound()
 
-  // The root administrator is edited by nobody but itself, and keeps its identifier and its level
+  // The root administrator is edited by nobody but itself, & keeps its identifier & its level
   const isRootTarget = isRootIdentity(current.discordId)
   if (isRootTarget && !byRoot) throw immutable(MEMBER_COPY.rootLocked)
 
@@ -205,7 +205,7 @@ export const clearVolunteeredDetails = async (id: string): Promise<void> => {
 }
 
 /**
- * Erase a member and every trace holding their identifier
+ * Erase a member & every trace holding their identifier
  * @param {string} id - Account identifier
  * @return {Promise<void>} - Deleted
  */

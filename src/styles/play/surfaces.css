@@ -1,4 +1,4 @@
-/* Play surfaces: ink mixed into the panel, every skin and theme follows */
+/* Play surfaces: ink mixed into the panel, every skin & theme follows */
 @utility bg-play-nest {
   background-color: color-mix(
     in srgb,
@@ -23,7 +23,7 @@
   );
 }
 
-/* Column and page ground, darker than the room */
+/* Column & page ground, darker than the room */
 @utility bg-play-shade {
   background-color: color-mix(in srgb, var(--play-night) 45%, transparent);
 }

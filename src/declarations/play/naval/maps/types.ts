@@ -28,7 +28,7 @@ export const NavalDecorKinds = {
 export type NavalDecorKind = (typeof NavalDecorKinds)[keyof typeof NavalDecorKinds]
 
 /**
- * Sides and corners of a board
+ * Sides & corners of a board
  * @type {readonly string[]}
  */
 

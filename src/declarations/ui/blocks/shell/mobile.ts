@@ -19,7 +19,7 @@ export const NAV_SHEET = {
 } as const
 
 /**
- * Phone dock, Home in the middle and the menu closing the row
+ * Phone dock, Home in the middle & the menu closing the row
  * @type {Record<string, string>}
  */
 

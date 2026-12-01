@@ -52,7 +52,7 @@ const MAX_REFILL_WAIT_MS = 15000
  * @typedef {Object} PlatformRequest
  * @property {string} url - Absolute URL
  * @property {'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'} [method] - Verb
- * @property {Record<string, string>} headers - Authorization and client headers
+ * @property {Record<string, string>} headers - Authorization & client headers
  * @property {unknown} [body] - JSON body
  * @property {string} bucket - Rate limit key
  */

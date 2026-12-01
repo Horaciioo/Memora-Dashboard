@@ -12,7 +12,7 @@ export const EVENT_ID_PATTERN = /^c[a-z0-9]{24}$/
  * @property {string} title - Card title
  * @property {string} when - One line of when
  * @property {{ month: string, day: string, weekday: string } | null} date - Stub of the ticket
- * @property {string | null} hours - Opening and closing times
+ * @property {string | null} hours - Opening & closing times
  * @property {string} scope - Who the event is for
  */
 

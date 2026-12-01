@@ -1,7 +1,7 @@
 import { readSecret } from '@/declarations/platforms/credentials'
 
 /**
- * Google and YouTube endpoints
+ * Google & YouTube endpoints
  * @type {Record<string, string>}
  */
 

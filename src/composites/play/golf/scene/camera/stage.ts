@@ -33,7 +33,7 @@ export interface GolfStage {
 export const stageLength = (players: number): number =>
   look.prep + look.gather + look.bounce + look.stagger * Math.max(0, players - 1) + look.fly
 
-// Ease in and out
+// Ease in & out
 const ease = (share: number): number => share * share * (3 - 2 * share)
 const clampShare = (share: number): number => Math.min(1, Math.max(0, share))
 
@@ -67,7 +67,7 @@ export const stageBallSpot = (
 }
 
 /**
- * Middle and reach framing a few spots
+ * Middle & reach framing a few spots
  * @param {GolfStageSpot[]} spots - Spots
  * @return {{ x: number, z: number, reach: number }} - Frame
  */

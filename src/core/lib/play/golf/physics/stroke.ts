@@ -2,7 +2,7 @@ import type { GolfBallInput, GolfEffect } from '@/core/lib/play/golf/types'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 
 /**
- * Ball as both the server and the screens know it
+ * Ball as both the server & the screens know it
  * @typedef {Object} GolfStrokeBall
  */
 

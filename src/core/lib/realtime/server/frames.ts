@@ -7,7 +7,7 @@ import { REALTIME_KINDS } from '@/declarations/system/infrastructure/realtime'
 // Fallback event of a signal without type
 const DEFAULT_EVENT = 'changed'
 
-// One text per signal and topic, for every reader
+// One text per signal & topic, for every reader
 const written = new WeakMap<object, Map<string, string>>()
 
 /**

@@ -19,7 +19,7 @@ export type MailedRequest = Pick<
 >
 
 /**
- * Tell the requester where their request stands, never throws and never waits for the provider
+ * Tell the requester where their request stands, never throws & never waits for the provider
  * @param {MailKindName} kind - Mail to send
  * @param {MailedRequest} request - Request concerned
  * @param {string | null} [note] - Message of the team, for a decision

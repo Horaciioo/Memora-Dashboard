@@ -5,10 +5,10 @@ import type { RefObject } from 'react'
 
 import { isKeyboardShift } from '@/core/lib/ui/keyboard'
 
-// Room kept between the panel and the viewport edge
+// Room kept between the panel & the viewport edge
 const EDGE_MARGIN = 8
 
-// Gap between the trigger and its panel
+// Gap between the trigger & its panel
 const PANEL_GAP = 4
 
 /**
@@ -26,11 +26,11 @@ export interface AnchoredPanelOptions {
 }
 
 /**
- * State and refs of an anchored panel
+ * State & refs of an anchored panel
  * @typedef {Object} AnchoredPanel
  * @property {boolean} isOpen - Panel is shown
  * @property {() => void} open - Show the panel
- * @property {() => void} close - Hide it and refocus the trigger
+ * @property {() => void} close - Hide it & refocus the trigger
  * @property {(open: boolean) => void} setOpen - Raw open setter
  * @property {RefObject<HTMLButtonElement | null>} triggerRef - Trigger ref
  * @property {RefObject<HTMLDivElement | null>} panelRef - Panel ref
@@ -48,7 +48,7 @@ export interface AnchoredPanel {
 /**
  * Float a panel under its trigger
  * @param {AnchoredPanelOptions} [options] - Sizing knobs
- * @return {AnchoredPanel} - Panel state and refs
+ * @return {AnchoredPanel} - Panel state & refs
  */
 
 export const useAnchoredPanel = (options: AnchoredPanelOptions = {}): AnchoredPanel => {

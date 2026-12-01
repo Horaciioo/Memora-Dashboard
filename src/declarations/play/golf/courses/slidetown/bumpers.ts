@@ -6,7 +6,7 @@ const SLOPE = 0.4
 const TOP = 14
 
 /**
- * Le Toboggan à bumpers: one long tube, plates, posts and a bumper chicane
+ * Le Toboggan à bumpers: one long tube, plates, posts & a bumper chicane
  * @return {GolfHoleLayout} - Hole
  */
 

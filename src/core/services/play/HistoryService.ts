@@ -17,7 +17,7 @@ interface PlayHistoryQuery {
 /**
  * Games the player finished, newest first, one page at a time
  * @param {string} accountId - Player
- * @param {PlayHistoryQuery} [options] - Game filter, resume point and page size
+ * @param {PlayHistoryQuery} [options] - Game filter, resume point & page size
  * @return {Promise<PlayHistoryPage>} - Page of history
  */
 

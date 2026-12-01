@@ -25,7 +25,7 @@ export interface BacWritingProps {
 
 /**
  * One field per category, drafts saved as they are typed
- * @param {BacWritingProps} props - Round and settings
+ * @param {BacWritingProps} props - Round & settings
  * @return {JSX.Element}
  */
 

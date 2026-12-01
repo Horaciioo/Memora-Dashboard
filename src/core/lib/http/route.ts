@@ -213,7 +213,7 @@ const readBody = async (request: NextRequest): Promise<Record<string, unknown>> 
 
   const contentType = request.headers.get('content-type') ?? ''
 
-  // Multipart and urlencoded arrive as form data
+  // Multipart & urlencoded arrive as form data
   if (contentType.includes('form')) {
     const form = await request.formData()
     return Object.fromEntries(form.entries())
@@ -381,7 +381,7 @@ export const createPublicRoute = <T>(options: PublicRouteOptions<T>): RouteHandl
 }
 
 /**
- * Build a route behind session and permission checks
+ * Build a route behind session & permission checks
  * @param {ProtectedRouteOptions<T>} options - Route options
  * @return {RouteHandler} - Route handler
  */

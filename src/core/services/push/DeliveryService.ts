@@ -72,7 +72,7 @@ interface PushAttempt {
 }
 
 /**
- * Send one push and write its outcome to the journal
+ * Send one push & write its outcome to the journal
  * @param {PushAttempt} attempt - Push to send
  * @return {Promise<PushOutcome>} - Outcome
  */
@@ -147,7 +147,7 @@ const unreadCounts = async (accountIds: string[]): Promise<Map<string, number>> 
 }
 
 /**
- * Read the notifications to push, with their recipients and devices
+ * Read the notifications to push, with their recipients & devices
  * @param {string[]} ids - Notification identifiers
  * @return {Promise<Object[]>} - Rows
  */

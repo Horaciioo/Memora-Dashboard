@@ -81,7 +81,7 @@ export const listComments = async (
  * Leave a comment
  * @param {string} pageId - Page id
  * @param {PageViewer} viewer - Member commenting
- * @param {Record<string, unknown>} raw - Body and block
+ * @param {Record<string, unknown>} raw - Body & block
  * @return {Promise<PageCommentView>} - Comment
  */
 
@@ -150,7 +150,7 @@ const rootOf = async (
 }
 
 /**
- * Mentions and thread replies, readers only
+ * Mentions & thread replies, readers only
  * @param {Object} input - Comment
  * @param {string} input.pageId - Page id
  * @param {string} input.title - Page title

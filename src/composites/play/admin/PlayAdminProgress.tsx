@@ -84,7 +84,7 @@ type PlayProgressGame = PlayProfileView['games'][number]['game']
 
 /**
  * Global then per game progression, each line opening its gestures
- * @param {PlayAdminProgressProps} props - State and handler
+ * @param {PlayAdminProgressProps} props - State & handler
  * @return {JSX.Element}
  */
 

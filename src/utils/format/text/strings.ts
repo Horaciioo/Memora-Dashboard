@@ -5,7 +5,7 @@
  */
 
 export function transformText(text: string): string {
-  // Split and capitalize
+  // Split & capitalize
   const words = text.toLowerCase().split('_')
   const capitalizedWords = words.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
 
@@ -48,7 +48,7 @@ export function extractQueryFromURL(url: string): Record<string, string> {
 }
 
 /**
- * Fold accents and case
+ * Fold accents & case
  * @param {string} text - Raw text
  * @return {string} - Comparable text
  */

@@ -12,7 +12,7 @@ import type { PlayGameName } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
 /**
- * Menu key, sound key, full screen key, and the chat key once the table fills the screen
+ * Menu key, sound key, full screen key, & the chat key once the table fills the screen
  * @param {Object} props - Game
  * @param {PlayGameName} props.game - Game played
  * @param {string} props.sessionId - Session id

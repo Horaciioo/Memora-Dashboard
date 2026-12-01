@@ -1,12 +1,12 @@
 /**
- * Story deck styles: one centred column of progress, card and buttons
+ * Story deck styles: one centred column of progress, card & buttons
  * @type {Record<string, string>}
  */
 
 export const STORY_DECK = {
   root: 'overlay-enter fixed inset-0 z-[55] flex overflow-y-auto bg-[image:var(--gradient-page)] p-4',
   column: 'm-auto flex w-full max-w-lg flex-col gap-4',
-  // Segments and the skip button on one line, right above the card
+  // Segments & the skip button on one line, right above the card
   top: 'flex items-center gap-3',
   progress: 'flex flex-1 gap-1.5',
   segment: 'h-1.5 flex-1 rounded-full',

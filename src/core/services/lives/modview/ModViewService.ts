@@ -151,7 +151,7 @@ const pruneCache = <V>(cache: Map<string, V>, expiry: (value: V) => number): voi
 /**
  * Seat of a member on a channel
  * @typedef {Object} SeatFound
- * @property {TwitchSeat} seat - Token and channel
+ * @property {TwitchSeat} seat - Token & channel
  * @property {string | null} login - Channel login
  * @property {string} memberLogin - Member's login
  */
@@ -540,7 +540,7 @@ const emoteCache = new Map<
   string,
   { until: number; emotes: Awaited<ReturnType<typeof readEmotes>> }
 >()
-// What a member may use, kept per member and channel
+// What a member may use, kept per member & channel
 const ownedCache = new Map<string, { until: number; owned: Set<string> | null }>()
 
 /**
@@ -549,7 +549,7 @@ const ownedCache = new Map<string, { until: number; owned: Set<string> | null }>
  * @param {AccessScope} scope - Viewer's perimeter
  * @param {string} viewerId - Member
  * @param {PermissionName[]} held - Permissions held
- * @return {Promise<LiveEmotes>} - Emotes of Twitch and of the channel
+ * @return {Promise<LiveEmotes>} - Emotes of Twitch & of the channel
  */
 
 export const readLiveEmotes = async (
@@ -586,7 +586,7 @@ export const readLiveEmotes = async (
       ownedCache.set(ownedKey, owned)
     }
 
-    // Without the right to read them, nothing is locked and the panel says so
+    // Without the right to read them, nothing is locked & the panel says so
     const ids = owned.owned
     return {
       global: base.emotes.global,
@@ -602,7 +602,7 @@ export const readLiveEmotes = async (
 }
 
 /**
- * Account and ban of a viewer who asked to be unbanned
+ * Account & ban of a viewer who asked to be unbanned
  * @param {string} liveId - Live
  * @param {AccessScope} scope - Viewer's perimeter
  * @param {string} viewerId - Member

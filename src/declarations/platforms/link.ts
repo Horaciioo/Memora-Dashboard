@@ -56,7 +56,7 @@ const YOUTUBE_CHANNEL_ID = /^UC[\w-]{22}$/
  * Where an account lives on its platform
  * @param {string} platform - Logo key of the platform
  * @param {string} handle - Login or identifier
- * @return {{ href: string, label: string }} - Address and text shown
+ * @return {{ href: string, label: string }} - Address & text shown
  */
 
 export const accountPageOf = (

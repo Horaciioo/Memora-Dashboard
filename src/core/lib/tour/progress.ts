@@ -15,7 +15,7 @@ export const openRoutes = (groups: NavigationGroup[]): string[] => [
 ]
 
 /**
- * Pages of the tour the member can open and holds the function for, in tour order
+ * Pages of the tour the member can open & holds the function for, in tour order
  * @param {string[]} open - Routes the member can open
  * @param {string[]} functions - Names of the functions the member holds
  * @return {string[]} - Routes to walk through

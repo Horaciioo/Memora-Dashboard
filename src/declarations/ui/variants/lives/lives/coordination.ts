@@ -1,7 +1,7 @@
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 
 /**
- * Coordinator requests on the home and seats on a live
+ * Coordinator requests on the home & seats on a live
  * @type {Record<string, string>}
  */
 

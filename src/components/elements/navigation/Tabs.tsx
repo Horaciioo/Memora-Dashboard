@@ -28,7 +28,7 @@ export interface TabsProps {
   centered?: boolean
   // Carried under the banner when the page has one
   inBanner?: boolean
-  // Longer glide and a pulse on arrival
+  // Longer glide & a pulse on arrival
   emphasis?: boolean
   // Dressed for Memora Play, the pill violet
   isPlay?: boolean

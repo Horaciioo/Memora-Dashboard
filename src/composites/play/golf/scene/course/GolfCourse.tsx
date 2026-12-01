@@ -32,7 +32,7 @@ const SURFACE_PAINT: Partial<Record<GolfSurfaceName, keyof GolfPaint>> = {
 
 /**
  * Waving flag of the cup
- * @param {Object} props - Hole and colours
+ * @param {Object} props - Hole & colours
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours
  * @return {JSX.Element}
@@ -95,13 +95,13 @@ export interface GolfCourseProps {
 
 /**
  * Floating course of one hole: lawn, slab sides, rails, tilted boxes, cup
- * @param {GolfCourseProps} props - Hole and colours
+ * @param {GolfCourseProps} props - Hole & colours
  * @return {JSX.Element}
  */
 
 export const GolfCourse = ({ hole, paint, lawnRef, ice, serverNow }: GolfCourseProps) => {
   const geometry = useMemo(() => courseGeometry(hole), [hole])
-  // Everything the rink covers: every dry slab, rail tops and block tops
+  // Everything the rink covers: every dry slab, rail tops & block tops
   const iceTops = useMemo(() => iceSurfaces(geometry), [geometry])
   // Cubic colour patches of the walls
   const patches = useMemo(() => patchTexture(seededRandom(holeSeed(hole))), [hole])
@@ -109,7 +109,7 @@ export const GolfCourse = ({ hole, paint, lawnRef, ice, serverNow }: GolfCourseP
   // Grain of the sand
   const grain = useMemo(() => sandTexture(seededRandom(holeSeed(hole))), [hole])
   useEffect(() => () => grain.dispose(), [grain])
-  // Funnel and wall, the lawn in shade
+  // Funnel & wall, the lawn in shade
   const shades = useMemo(
     () => ({
       funnel: paint.turf.clone().lerp(paint.shade, cup.shade.funnel),

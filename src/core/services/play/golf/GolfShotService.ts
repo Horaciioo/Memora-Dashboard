@@ -133,7 +133,7 @@ const writeBalls = async (table: GolfTable, shooter: GolfPlayer, result: GolfSho
 }
 
 /**
- * Feed lines of a stroke: the track, then holes and falls
+ * Feed lines of a stroke: the track, then holes & falls
  * @param {GolfTable} table - Locked course
  * @param {GolfPlayer} shooter - Ball hit
  * @param {GolfShotResult} result - Played stroke
@@ -156,7 +156,7 @@ const writeMoves = async (
     flashId: result.flashId,
   }
   const base = { sessionId: session.id, hole: game.hole, createdAt: now }
-  // Holes and falls told once the ball stops
+  // Holes & falls told once the ball stops
   const landed = { ...base, createdAt: new Date(now.getTime() + shotDuration(result)) }
   const outcomes = Object.entries(result.outcomes)
 
@@ -208,7 +208,7 @@ const writeCourse = async ({ tx, game, hole, now }: GolfTable, result: GolfShotR
  * Hit the ball
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
- * @param {Record<string, unknown>} raw - Angle, power and instant
+ * @param {Record<string, unknown>} raw - Angle, power & instant
  * @return {Promise<EngineStep>} - Step
  */
 

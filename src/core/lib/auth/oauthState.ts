@@ -38,7 +38,7 @@ export const sameOriginPath = (asked: unknown): string | undefined => {
 
   try {
     const url = new URL(asked, PATH_BASE)
-    // Backslashes and // escape the origin
+    // Backslashes & // escape the origin
     return url.origin === PATH_BASE ? `${url.pathname}${url.search}${url.hash}` : undefined
   } catch {
     return undefined

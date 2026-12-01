@@ -56,7 +56,7 @@ const restOf = (pose: GolfDeckPose): CSSProperties => ({
 })
 
 /**
- * Play a timeline of poses on a card and its flip, joined at the time already spent
+ * Play a timeline of poses on a card & its flip, joined at the time already spent
  * @param {HTMLElement} card - Card
  * @param {GolfDeckPose[]} poses - Timeline
  * @param {number} total - Ms of the draw
@@ -137,7 +137,7 @@ const DeckFaces = ({ course, shot }: { course: string; shot?: string }) => {
  * Tournament draw: the course cards gather in a crooked deck, the deck slides top left,
  * deals one card per course of the plan in play order, then fades. Synced on the server clock,
  * a late player or reduced motion sees the dealt plan at once
- * @param {GolfTournamentDeckProps} props - Plan and clock
+ * @param {GolfTournamentDeckProps} props - Plan & clock
  * @return {JSX.Element}
  */
 

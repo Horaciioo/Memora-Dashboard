@@ -57,7 +57,7 @@ const { light, fog } = GOLF_SCENE
 // Hole outside any map
 const ORIGIN: GolfPoint = [0, 0]
 
-// Wait before a canvas with no frame is redrawn, and how many times
+// Wait before a canvas with no frame is redrawn, & how many times
 const BLANK_CHECK_MS = 2500
 const BLANK_RETRIES = 3
 
@@ -88,14 +88,14 @@ export interface GolfSceneProps {
   onPlace: (x: number, z: number) => void
   onCancel: () => void
   onOverview: () => void
-  // Admin free view: hitboxes and the ground spot looked at
+  // Admin free view: hitboxes & the ground spot looked at
   isInspecting?: boolean
   onProbe?: (spot: [number, number] | null) => void
 }
 
 /**
  * The course in 3D
- * @param {GolfSceneProps} props - Board and handlers
+ * @param {GolfSceneProps} props - Board & handlers
  * @return {JSX.Element}
  */
 
@@ -165,7 +165,7 @@ const GolfScene = ({
   const myColor = useMemo(() => seatColor(seatOf(viewerId)), [seatOf, viewerId])
   const myPowers = () => activePowers(me?.effects ?? [], serverNow())
   const myId = me ? viewerId : null
-  // Hole open and the own ball at rest
+  // Hole open & the own ball at rest
   const canShootNow = () =>
     canShoot &&
     Boolean(me) &&

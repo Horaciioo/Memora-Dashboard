@@ -12,7 +12,7 @@ export type GolfBounceKind = 'bumper' | 'boing'
  * Bumper ball effect running
  * @param {GolfEffect[]} effects - Effects
  * @param {number} at - Server ms
- * @return {Pick<GolfBody, 'bounce' | 'bounceLeft'>} - Kind and hits left
+ * @return {Pick<GolfBody, 'bounce' | 'bounceLeft'>} - Kind & hits left
  */
 
 const bounceOf = (effects: GolfEffect[], at: number): Pick<GolfBody, 'bounce' | 'bounceLeft'> => {

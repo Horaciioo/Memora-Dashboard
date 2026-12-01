@@ -7,7 +7,7 @@ import { NEST_QUOTE } from '@/declarations/ui/nest'
 
 export const CHANGELOG_BOARD = {
   page: 'max-w-4xl',
-  // Version and day, read under the banner title
+  // Version & day, read under the banner title
   meta: 'flex flex-wrap items-baseline gap-x-3',
   version: 'text-xs font-bold tracking-wide uppercase tabular-nums',
   date: 'text-xs font-semibold',

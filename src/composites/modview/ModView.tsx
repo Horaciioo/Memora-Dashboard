@@ -58,7 +58,7 @@ import { twitchViewerCardUrl } from '@/utils/format/domains/modview'
 import { Permissions } from '@/utils/constants/access/permissions'
 import type { PermissionName } from '@/utils/constants/access/permissions'
 
-// Room the viewer card takes in the right column, wide enough for its tabs and its messages
+// Room the viewer card takes in the right column, wide enough for its tabs & its messages
 const CARD_MIN_WIDTH = 384
 
 // Time the card takes to grow or shrink, as its width transition
@@ -207,7 +207,7 @@ export const ModView = ({
     )
   }
 
-  // Windows this platform and seat can open
+  // Windows this platform & seat can open
   const seat = profile ?? profileOfPermissions(permissions)
   const canInspect = permissions.includes(Permissions.LiveInspect)
   const canFocus = permissions.includes(Permissions.LiveFocus)
@@ -361,7 +361,7 @@ export const ModView = ({
     }
   }
 
-  // The card grows from the column it replaces and shrinks back, so the chat never jumps
+  // The card grows from the column it replaces & shrinks back, so the chat never jumps
   const [shownCard, setShownCard] = useState(picked)
   const [isCardGrown, setCardGrown] = useState(false)
   useEffect(() => {
@@ -402,7 +402,7 @@ export const ModView = ({
     ...(onReread ? [{ id: 'reread', label: LIVE_PAGE_COPY.reread, onSelect: onReread }] : []),
   ]
 
-  // Legacy grid of the courses and showcases
+  // Legacy grid of the courses & showcases
   const shows = (id: ModViewWindow) =>
     windowsOf(state.platform).includes(id) && (!only || only.includes(id))
 

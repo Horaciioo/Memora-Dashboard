@@ -10,7 +10,7 @@ import { prefersReducedMotion } from '@/utils/motion'
  * @typedef {Object} ChatReplay
  * @property {number} shown - Lines on screen
  * @property {boolean} playing - Replay running
- * @property {() => void} replay - Empties the chat and fills it line by line
+ * @property {() => void} replay - Empties the chat & fills it line by line
  */
 
 export interface ChatReplay {

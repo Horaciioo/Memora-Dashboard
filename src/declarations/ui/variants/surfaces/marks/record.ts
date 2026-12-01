@@ -1,5 +1,5 @@
 /**
- * Creator and project labels
+ * Creator & project labels
  * @type {Record<string, string>}
  */
 

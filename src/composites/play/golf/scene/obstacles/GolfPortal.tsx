@@ -150,7 +150,7 @@ const Sparks = ({
 
 /**
  * Two rings of one colour, sparks from one to the other, exit arrow when the exit sets the heading
- * @param {Object} props - Pair and colour
+ * @param {Object} props - Pair & colour
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPortalEntry} props.entry - Pair
  * @param {Color} props.color - Pair colour

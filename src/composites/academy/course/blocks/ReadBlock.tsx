@@ -36,7 +36,7 @@ import {
 } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Glyph and tint of each callout
+// Glyph & tint of each callout
 const CALLOUTS: Record<
   Extract<ReadBlockData, { kind: 'callout' }>['tone'],
   { icon: IconName; text: string }
@@ -50,14 +50,14 @@ export interface ReadBlockProps {
   block: ReadBlockData
   // What sits inside the panel of a titled text
   aside?: ReactNode
-  // Smaller and darker, inside another panel
+  // Smaller & darker, inside another panel
   isNested?: boolean
 }
 
 /**
- * A block of a chapter that is only read: text, callout, steps, and the chat or Discord
+ * A block of a chapter that is only read: text, callout, steps, & the chat or Discord
  * illustrations
- * @param {ReadBlockProps} props - Block, its note and whether it sits inside a panel
+ * @param {ReadBlockProps} props - Block, its note & whether it sits inside a panel
  * @return {JSX.Element}
  */
 

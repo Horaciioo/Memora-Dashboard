@@ -25,7 +25,7 @@ const datesOf = (period: PeriodView | undefined): string | null => {
 }
 
 /**
- * Cut moments into the periods they belong to, each with its dates and standing
+ * Cut moments into the periods they belong to, each with its dates & standing
  * @param {T[]} moments - Moments in running order
  * @param {(moment: T) => TimelineItem} toItem - How one moment is drawn
  * @param {PeriodView[]} periods - Dated periods of the promotion

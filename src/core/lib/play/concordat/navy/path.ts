@@ -223,7 +223,7 @@ export const seaPath = (
     const tileX = tile % width
     const tileY = (tile - tileX) / width
 
-    // Eight directions, a diagonal costs more and never cuts a land corner
+    // Eight directions, a diagonal costs more & never cuts a land corner
     for (let slot = 0; slot < STEPS.length; slot++) {
       const [moveX, moveY] = STEPS[slot]
       const nextX = tileX + moveX

@@ -104,7 +104,7 @@ const landingRefusal = (
   return isTileBlocked(state, move.tile, 'blocksSea') ? 'storm' : sailRefusal(state, move)
 }
 
-// Corps an order joins: same target, and the same spot when it names one, else any push there
+// Corps an order joins: same target, & the same spot when it names one, else any push there
 const corpsFor = (
   state: ConcordatState,
   intent: Extract<ConcordatIntent, { kind: 'engage' }>
@@ -248,7 +248,7 @@ const engage = (
   }
 }
 
-// Buildings, navy, diplomacy and trade
+// Buildings, navy, diplomacy & trade
 const systemRefusal = (state: ConcordatState, intent: ConcordatIntent): string | null => {
   switch (intent.kind) {
     case 'build':

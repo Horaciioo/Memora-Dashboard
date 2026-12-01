@@ -27,8 +27,8 @@ export interface CroquisBoardProps {
 }
 
 /**
- * Croquis screen: the word line, the paper with its tools, the answer field and the scores, live
- * @param {CroquisBoardProps} props - Board and table
+ * Croquis screen: the word line, the paper with its tools, the answer field & the scores, live
+ * @param {CroquisBoardProps} props - Board & table
  * @return {JSX.Element}
  */
 

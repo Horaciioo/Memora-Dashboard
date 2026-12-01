@@ -61,7 +61,7 @@ export const expandRoster = async (
       })
     : null
 
-  // Every Responsable and Administrator
+  // Every Responsable & Administrator
   const fromLeadership = responsables
     ? await prisma.account.findMany({
         where: { role: { in: LEADERSHIP_ROLES } },
@@ -81,7 +81,7 @@ export const expandRoster = async (
   ]
   if (candidates.length === 0 && !everyone) return []
 
-  // Keep only members still around and inside the perimeter
+  // Keep only members still around & inside the perimeter
   const accounts = await prisma.account.findMany({
     where: {
       ...(everyone ? { frozenAt: null } : { id: { in: candidates } }),
@@ -217,7 +217,7 @@ export const buildRoster = ({
   // Leadership never shows on the roll-call
   const listed = rows.filter((row) => !LEADERSHIP_ROLES.includes(row.account.role))
   const mine = (mineRow?.status as AttendanceStatusName | undefined) ?? null
-  // Only the Responsables and above read who answered what
+  // Only the Responsables & above read who answered what
   const visible = canManage
 
   const bucket = (status: AttendanceStatusName): AttendancePerson[] =>

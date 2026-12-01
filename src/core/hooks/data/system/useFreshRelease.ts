@@ -29,7 +29,7 @@ export interface FreshRelease {
 
 /**
  * Latest unread note
- * @return {FreshRelease} - Note and handler
+ * @return {FreshRelease} - Note & handler
  */
 
 export const useFreshRelease = (): FreshRelease => {

@@ -19,12 +19,12 @@ import type { PermissionName } from '@/utils/constants/access/permissions'
 import { HOUR_MS, MINUTE_MS } from '@/utils/constants/time'
 
 /**
- * Report of a live and its log
+ * Report of a live & its log
  * @typedef {Object} LiveReportDetail
  * @property {LiveView} live - Live
  * @property {LiveReport} report - Figures
  * @property {LiveLogLine[]} log - Latest lines
- * @property {LiveModTime[]} team - Who moderated and for how long
+ * @property {LiveModTime[]} team - Who moderated & for how long
  * @property {LiveNote[]} notes - Notes left on viewers during the live
  * @property {LiveInsights} insights - Chart data
  * @property {LiveBaseline | null} baseline - Average of earlier lives

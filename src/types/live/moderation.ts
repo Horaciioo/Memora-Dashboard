@@ -29,7 +29,7 @@ export interface LiveLogLine {
  * @property {string} from - ISO first start, the hours given when never there
  * @property {string} to - ISO last end, the hours given when never there
  * @property {{ from: string, to: string } | null} declared - Hours given on the roll-call
- * @property {boolean} isAbsent - Gave hours and was never there during them
+ * @property {boolean} isAbsent - Gave hours & was never there during them
  * @property {number} extraSeconds - Time moderated outside the hours given
  */
 
@@ -49,7 +49,7 @@ export interface LiveSpan {
  * @property {string} name - Display name
  * @property {string | null} avatar - Avatar address
  * @property {string | null} outside - Where they come from when not the Live team
- * @property {{ requestedBy: string | null } | null} reinforcement - Called in on the day, and by whom
+ * @property {{ requestedBy: string | null } | null} reinforcement - Called in on the day, & by whom
  */
 
 export interface LiveModTime extends LiveSpan {

@@ -94,7 +94,7 @@
   opacity: 0.7;
 }
 
-/* Mist strips, one plate wide each, doubled and slid by exactly one plate */
+/* Mist strips, one plate wide each, doubled & slid by exactly one plate */
 .play-scene-mist {
   position: absolute;
   inset-block: 0;

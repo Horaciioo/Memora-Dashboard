@@ -33,7 +33,7 @@ const percentile = (sorted: number[], share: number): number =>
  * @param {Sample[]} samples - Samples, oldest first
  * @param {number} windowMs - Window length
  * @param {number} now - Current time in ms
- * @return {WindowFigures} - Count, errors and percentiles
+ * @return {WindowFigures} - Count, errors & percentiles
  */
 
 export const figuresOf = (samples: Sample[], windowMs: number, now: number): WindowFigures => {
@@ -62,7 +62,7 @@ export interface MetricSeries {
 }
 
 /**
- * Series bounded in time and in keys
+ * Series bounded in time & in keys
  * @param {number} keepMs - Longest age kept
  * @param {number} keysMax - Most keys kept
  * @param {() => number} [clock] - Time source
@@ -110,7 +110,7 @@ const ROW_SEGMENT = /^(c[a-z0-9]{24}|[0-9a-f]{8}-[0-9a-f-]{27}|\d+)$/i
 
 /**
  * Route with its row identifiers folded
- * @param {string} route - Method and path
+ * @param {string} route - Method & path
  * @return {string} - Stable key
  */
 

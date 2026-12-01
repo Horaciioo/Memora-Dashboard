@@ -131,7 +131,7 @@ const buildMove = (context: ConcordatBotContext): ConcordatIntent | null => {
     : Math.min(bots.rich.maxExtra, Math.floor(view.me.gold / bots.rich.step))
   const isRich = extra > 0
 
-  // The rich alternate between raising and upgrading, the others fill their roster first
+  // The rich alternate between raising & upgrading, the others fill their roster first
   if (isRich && roll(3) < bots.rich.upgradeChance) {
     const upgrade = upgradeMove(context)
     if (upgrade) return upgrade

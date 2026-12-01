@@ -10,7 +10,7 @@ import type { Outline } from '@/composites/play/naval/world/pen'
  * Canopy clumps, round crowns shaded by the sun
  * @param {DecorScene} scene - Scene
  * @param {Outline} green - Vegetation footprint, already lifted
- * @param {Object} box - Centre and radii
+ * @param {Object} box - Centre & radii
  * @return {void}
  */
 

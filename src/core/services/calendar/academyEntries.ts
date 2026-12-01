@@ -40,7 +40,7 @@ export interface AcademyPatch {
 const NONE: AcademyPatch = { juniorId: null, referentId: null, memberIds: null }
 
 /**
- * Settle what an academy template fixes on an entry: the junior, their referent and who is convened
+ * Settle what an academy template fixes on an entry: the junior, their referent & who is convened
  * @param {string | null} templateId - Template the entry starts from
  * @param {FormValues} values - Parsed body
  * @param {string} actorId - Member posting it, the referent by default
@@ -101,7 +101,7 @@ export const resolveAcademyEntry = async (
     throw invalidInput([{ field: 'juniorId', message: FORM_COPY.notAnOption }])
   }
 
-  // An interview convenes the junior, their referent and, with responsables, the leads of the creator's teams
+  // An interview convenes the junior, their referent &, with responsables, the leads of the creator's teams
   const referentId = readText(values, 'referentId') ?? actorId
   const responsableIds =
     template.purpose === EventPurposes.PanelInterview ? await sessionResponsables(sessionId) : []

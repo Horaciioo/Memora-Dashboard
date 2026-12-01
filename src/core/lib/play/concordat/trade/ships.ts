@@ -127,7 +127,7 @@ export const settleCargo = (state: ConcordatState, ship: ConcordatShip): boolean
   state.isSystemsDirty = true
   if (!port) return true
 
-  // A foe warship takes the ship and sails it to its own port, the loser gets nothing
+  // A foe warship takes the ship & sails it to its own port, the loser gets nothing
   const gold = cargoGold(state, ship, port.owner)
   if (pirate) {
     if (seize(state, ship, pirate)) return false
@@ -209,7 +209,7 @@ const launch = (
 }
 
 /**
- * Ports send cargo ships to their own other ports and to allied ports
+ * Ports send cargo ships to their own other ports & to allied ports
  * @param {ConcordatState} state - Game
  * @return {void}
  */

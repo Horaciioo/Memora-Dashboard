@@ -12,7 +12,7 @@ const FOCUSABLE =
 const opened: symbol[] = []
 
 /**
- * Keep focus inside an overlay and give it back on close
+ * Keep focus inside an overlay & give it back on close
  * @param {boolean} active - Trap is on
  * @param {() => void} onDismiss - Escape handler
  * @return {RefObject<HTMLDivElement | null>} - Ref of the trapped container

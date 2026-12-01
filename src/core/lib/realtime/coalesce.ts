@@ -2,7 +2,7 @@
  * Run at once, then at most once more per window
  * @param {() => void} run - Work to do
  * @param {number} waitMs - Window
- * @return {{ request: () => void, cancel: () => void }} - Trigger and stop
+ * @return {{ request: () => void, cancel: () => void }} - Trigger & stop
  */
 
 export const coalesce = (run: () => void, waitMs: number) => {

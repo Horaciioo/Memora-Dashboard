@@ -30,7 +30,7 @@ export interface PlaySeatCardProps {
 
 /**
  * One player card: avatar, name, then ready or not yet
- * @param {PlaySeatCardProps} props - Seat and gestures
+ * @param {PlaySeatCardProps} props - Seat & gestures
  * @return {JSX.Element}
  */
 

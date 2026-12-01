@@ -69,7 +69,7 @@ const pitchAt = (pads: GolfPad[], [x, z]: GolfPoint, heading: number, level: num
 
 /**
  * Dots laid along a polyline, each on the ground under it
- * @param {InstancedMesh[]} dots - Frame and core of each mark
+ * @param {InstancedMesh[]} dots - Frame & core of each mark
  * @param {GolfPoint[]} line - Polyline
  * @param {Object} place - Placement
  * @param {GolfPad[]} place.pads - Slabs
@@ -116,7 +116,7 @@ const layDots = (
 
 /**
  * Hides the first dots of a guide, wiped by the pencil
- * @param {InstancedMesh[]} dots - Frame and core of each mark
+ * @param {InstancedMesh[]} dots - Frame & core of each mark
  * @param {number} count - Dots hidden
  * @return {void}
  */

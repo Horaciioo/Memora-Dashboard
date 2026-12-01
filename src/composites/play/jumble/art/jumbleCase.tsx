@@ -23,7 +23,7 @@ export const JumbleDefs = ({ id }: { id: string }) => (
 
 /**
  * Wooden type case: rows of compartments, loose sorts in some
- * @param {object} props - Id prefix, size and sort size
+ * @param {object} props - Id prefix, size & sort size
  * @return {JSX.Element}
  */
 
@@ -90,7 +90,7 @@ export const JumbleCase = ({
 
 /**
  * Lead sort seen from its face: metal body, nick, raised letter
- * @param {object} props - Id prefix, letter and size
+ * @param {object} props - Id prefix, letter & size
  * @return {JSX.Element}
  */
 

@@ -1,7 +1,7 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { readRecap, stampPresence } from '@/core/services/recap'
 
-// Start of the window picked by hand, and the made-up recap of the dev build
+// Start of the window picked by hand, & the made-up recap of the dev build
 const FROM_PARAM = 'depuis'
 const DEMO_PARAM = 'demo'
 

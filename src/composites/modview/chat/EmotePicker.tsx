@@ -19,8 +19,8 @@ export interface EmotePickerProps {
 }
 
 /**
- * Panel of Twitch emotes and emojis above the chat box
- * @param {LiveEmotes | null} emotes - Emotes of Twitch and of the channel
+ * Panel of Twitch emotes & emojis above the chat box
+ * @param {LiveEmotes | null} emotes - Emotes of Twitch & of the channel
  * @param {(text: string) => void} onPick - Choice handler
  * @return {JSX.Element}
  */

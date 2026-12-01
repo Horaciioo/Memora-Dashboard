@@ -32,7 +32,7 @@
   box-shadow: 0 0 0 0.16rem var(--hud-value);
 }
 
-/* Golf lobby: the pixel slab would clip the invitation picker, so it keeps square corners and a hard drop */
+/* Golf lobby: the pixel slab would clip the invitation picker, so it keeps square corners & a hard drop */
 .golf-block.play-lobby-skin {
   --play-panel-strong: var(--play-golf-hud-deep);
   clip-path: none;
@@ -108,7 +108,7 @@
   transition: width 0.12s linear;
 }
 
-/* Glitch: scrambled CRT, scanlines, neon text, split pink and cyan drop */
+/* Glitch: scrambled CRT, scanlines, neon text, split pink & cyan drop */
 [data-hud='glitch'] {
   --hud-bg: linear-gradient(180deg, var(--play-glitch-night), var(--play-glitch-dusk));
   --hud-deco: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 4px);
@@ -372,7 +372,7 @@
   animation: play-end-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-/* Step grows from the floor, then its face, name and points settle on it */
+/* Step grows from the floor, then its face, name & points settle on it */
 .play-podium-block {
   transform-origin: bottom;
   animation: play-podium-rise 0.8s cubic-bezier(0.2, 0.85, 0.25, 1) var(--at, 0ms) both;

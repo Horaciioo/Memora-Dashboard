@@ -65,7 +65,7 @@ export const PlayDeskBar = ({ invites, presence, groupCalls }: PlayDeskBarProps)
     return () => observer.disconnect()
   }, [])
 
-  // Games and their hubs fill the room
+  // Games & their hubs fill the room
   if (path.startsWith(ROUTES.playSession('')) || isPlayGameHubPath(path)) return null
 
   const hasCall: Partial<Record<string, boolean>> = {

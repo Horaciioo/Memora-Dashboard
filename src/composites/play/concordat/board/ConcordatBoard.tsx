@@ -16,7 +16,7 @@ export interface ConcordatBoardProps {
 
 /**
  * Concordat screen
- * @param {ConcordatBoardProps} props - Game and readers
+ * @param {ConcordatBoardProps} props - Game & readers
  * @return {JSX.Element}
  */
 

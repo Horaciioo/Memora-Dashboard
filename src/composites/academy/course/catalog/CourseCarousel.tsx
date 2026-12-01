@@ -21,7 +21,7 @@ export interface CourseCarouselProps {
 
 /**
  * Row of course cards to pick from, paged by two arrows
- * @param {CourseCarouselProps} props - Courses and selection
+ * @param {CourseCarouselProps} props - Courses & selection
  * @return {JSX.Element}
  */
 

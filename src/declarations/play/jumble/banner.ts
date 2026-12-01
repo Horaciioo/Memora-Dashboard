@@ -1,5 +1,5 @@
 /**
- * Printer's type case of the Jumble hub, card and tile
+ * Printer's type case of the Jumble hub, card & tile
  * @type {object}
  */
 

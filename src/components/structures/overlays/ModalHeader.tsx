@@ -20,7 +20,7 @@ export interface ModalHeaderProps {
 
 /**
  * Centred title of a modal, glyph above it
- * @param {ModalHeaderProps} props - Title and close handler
+ * @param {ModalHeaderProps} props - Title & close handler
  * @return {JSX.Element}
  */
 

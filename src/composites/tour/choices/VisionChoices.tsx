@@ -12,7 +12,7 @@ export interface VisionChoicesProps {
 }
 
 /**
- * What Memora offers for colour vision, each mode named and explained, and the way out
+ * What Memora offers for colour vision, each mode named & explained, & the way out
  * @param {VisionChoicesProps} props - Handler
  * @return {JSX.Element}
  */

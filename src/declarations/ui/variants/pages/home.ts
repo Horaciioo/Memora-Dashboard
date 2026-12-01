@@ -1,7 +1,7 @@
 import { FIELD } from '@/declarations/ui/variants/pages/shared'
 
 /**
- * Private space index and trash
+ * Private space index & trash
  * @type {Record<string, string>}
  */
 

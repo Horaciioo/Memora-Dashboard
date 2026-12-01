@@ -34,7 +34,7 @@ const ASSET_CACHE = `${WORKER_CACHES.assets}${version}`
 const ASSET_PATTERN = new RegExp(`${WORKER_ASSET_PREFIX}[^"'\\s)]+`, 'g')
 
 /**
- * Keep the fallback page and the files it needs
+ * Keep the fallback page & the files it needs
  * @return {Promise<void>} - Stored
  */
 
@@ -47,7 +47,7 @@ const storeShell = async (): Promise<void> => {
 
   await shell.put(offlineUrl, page.clone())
 
-  // Its styles and scripts
+  // Its styles & scripts
   if (!isCaching) return
   const assets = [...new Set((await page.text()).match(ASSET_PATTERN) ?? [])]
   const store = await caches.open(ASSET_CACHE)

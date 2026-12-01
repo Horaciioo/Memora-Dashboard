@@ -10,7 +10,7 @@ const REACH = 0.3
 
 /**
  * Obstacle unseen until a ball touches or passes close to it
- * @param {RefObject<GolfMotion>} motionRef - Ball tracks and hit pulses
+ * @param {RefObject<GolfMotion>} motionRef - Ball tracks & hit pulses
  * @param {{ x0: number, x1: number, z0: number, z1: number }} zone - Obstacle footprint
  * @param {string} [id] - Bumper id, also woken by its hit pulse
  * @return {boolean} - Revealed, for good once true

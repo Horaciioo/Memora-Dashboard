@@ -72,7 +72,7 @@ export const GLITCH_RULES_COPY = {
 } as const
 
 /**
- * Shapes and figures rising up the hub like bubbles
+ * Shapes & figures rising up the hub like bubbles
  * @type {Object}
  */
 

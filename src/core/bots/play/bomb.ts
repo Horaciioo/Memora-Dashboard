@@ -55,7 +55,7 @@ export const BOMB_BOT: PlayBotStrategy = {
     if (seeded(`${botId}:${turn}`) < PLAY_BOT_SETTINGS.bomb.failRate[level] * persona.sloppy)
       return null
 
-    // Words on screen and the refused one
+    // Words on screen & the refused one
     const used = new Set(board.feed.map((line) => line.values.word).filter(Boolean))
     if (board.miss) used.add(board.miss.word)
     const word = await wordFor(board.prompt, used, persona.taste)

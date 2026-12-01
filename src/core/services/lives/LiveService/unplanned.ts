@@ -20,7 +20,7 @@ import { TWITCH_LIMITS } from '@/declarations/platforms/twitch'
 
 /**
  * Open the live of a running stream nobody planned: calendar entry titled after the stream,
- * no Coordinator, the creator's team convened and told
+ * no Coordinator, the creator's team convened & told
  * @param {Object} stream - Running stream
  * @param {string} stream.youtuberId - Creator
  * @param {string} stream.id - Platform stream
@@ -86,7 +86,7 @@ const openFromStream = async (
 }
 
 /**
- * Write the roll and the running live of an opened entry
+ * Write the roll & the running live of an opened entry
  * @param {Object} input - Live to write
  * @param {string} input.entryId - Calendar entry
  * @param {{ youtuberId: string, id: string, startedAt: string }} input.stream - Running stream

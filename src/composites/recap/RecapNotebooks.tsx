@@ -11,7 +11,7 @@ export interface RecapNotebooksProps {
 }
 
 /**
- * Recap and Absence notebooks, a click makes Memora lead their talk in the chat
+ * Recap & Absence notebooks, a click makes Memora lead their talk in the chat
  * @param {(id: ScenarioId, entry: string, data?: Record<string, string>) => void} tell - Memora leads a talk
  * @return {JSX.Element}
  */

@@ -19,7 +19,7 @@ export interface SanctionsScreenProps {
 }
 
 /**
- * Livecon and sanction panel of the creator the member works for, on Twitch or on Discord
+ * Livecon & sanction panel of the creator the member works for, on Twitch or on Discord
  * @param {boolean} [discord] - Discord panel in place of the live platforms
  * @param {string} [youtuberId] - Creator asked for
  * @return {Promise<JSX.Element>} - Moderation screen

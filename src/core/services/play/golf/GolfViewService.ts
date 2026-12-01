@@ -22,7 +22,7 @@ import { GolfPowers } from '@/utils/constants/games/golf'
 import type { GolfPowerName } from '@/utils/constants/games/play'
 
 /**
- * Feed line kind, aces and teleports told apart
+ * Feed line kind, aces & teleports told apart
  * @param {{ kind: string, strokes: number | null, power: string | null }} move - Move
  * @return {string} - Kind
  */
@@ -34,7 +34,7 @@ const feedKindOf = (move: { kind: string; strokes: number | null; power: string 
 }
 
 /**
- * Course and balls of a game
+ * Course & balls of a game
  * @param {EngineSession} session - Game
  * @param {Date} now - Clock
  * @return {Promise<object>} - Course board

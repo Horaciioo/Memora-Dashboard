@@ -12,7 +12,7 @@ import type { ConfigurationFolder } from '@/declarations/nexus/inventory/configu
 /**
  * Category of a configuration file
  * @typedef {Object} ConfigCategory
- * @property {string} id - Folder and file joined by a hyphen
+ * @property {string} id - Folder & file joined by a hyphen
  * @property {ConfigurationFolder} folder - Folder
  * @property {string} file - File name
  * @property {string} category - Folder/file, the reader path prefix

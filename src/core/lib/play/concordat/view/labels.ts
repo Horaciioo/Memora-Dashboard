@@ -4,7 +4,7 @@
  */
 
 export interface ConcordatPlace {
-  // Mean tile column and row
+  // Mean tile column & row
   x: number
   y: number
   tiles: number
@@ -13,7 +13,7 @@ export interface ConcordatPlace {
 }
 
 /**
- * Centre and size of every nation in one pass
+ * Centre & size of every nation in one pass
  * @param {Uint8Array} owner - Owner layer
  * @param {number} width - Map width
  * @param {number} count - Nation count

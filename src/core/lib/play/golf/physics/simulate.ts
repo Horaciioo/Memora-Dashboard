@@ -139,7 +139,7 @@ const carryOn = (world: GolfWorld): void => {
 /**
  * Play one stroke to the end
  * @param {GolfShotInput} input - Shot
- * @return {GolfShotResult} - Tracks and outcomes
+ * @return {GolfShotResult} - Tracks & outcomes
  */
 
 export const simulateShot = (input: GolfShotInput): GolfShotResult => {

@@ -51,7 +51,7 @@ export interface BacFeedEntry {
 /**
  * Feed of a game, read from its rounds, newest first
  * @param {object[]} rounds - Rounds with their dates
- * @param {object[]} totals - Answers per round and player
+ * @param {object[]} totals - Answers per round & player
  * @param {number} categories - Fields to fill
  * @return {BacFeedEntry[]} - Lines
  */

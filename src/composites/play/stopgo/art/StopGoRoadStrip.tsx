@@ -8,8 +8,8 @@ export interface StopGoRoadStripProps {
 }
 
 /**
- * Road strip with coloured and white kerbs and a dashed centre line
- * @param {StopGoRoadStripProps} props - Centre line and width
+ * Road strip with coloured & white kerbs & a dashed centre line
+ * @param {StopGoRoadStripProps} props - Centre line & width
  * @return {JSX.Element}
  */
 

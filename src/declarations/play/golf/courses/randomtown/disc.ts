@@ -59,7 +59,7 @@ const strips = (): GolfPadLayout[] =>
   })
 
 /**
- * Round wall down to the bins, and the island walls
+ * Round wall down to the bins, & the island walls
  * @return {GolfRailLayout[]} - Rails
  */
 

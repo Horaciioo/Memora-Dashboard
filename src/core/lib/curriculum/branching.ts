@@ -18,7 +18,7 @@ export interface BranchWalk {
  * Follow the picks of a choice game from its root
  * @param {BranchingBlock} block - Choice game
  * @param {Record<string, unknown>} picks - Option picked per node
- * @return {BranchWalk} - Path and ending
+ * @return {BranchWalk} - Path & ending
  */
 
 export const walkBranches = (block: BranchingBlock, picks: Record<string, unknown>): BranchWalk => {

@@ -30,7 +30,7 @@ export interface SceneControls {
  * @param {Object} options - Playback options
  * @param {string} options.actorName - Name the learner acts under
  * @param {boolean} [options.autoplay] - Starts on mount
- * @return {{ driver: ModViewDriver, controls: SceneControls }} - Driver and controls
+ * @return {{ driver: ModViewDriver, controls: SceneControls }} - Driver & controls
  */
 
 export const useModViewScene = (

@@ -45,7 +45,7 @@ export const GlitchMarkArt = ({ shape, label }: { shape: string; label: string }
   )
 
 /**
- * Element of a picture, placed, turned and sized
+ * Element of a picture, placed, turned & sized
  * @param {Object} props - Element
  * @param {GlitchItem} props.item - Element
  * @return {JSX.Element}

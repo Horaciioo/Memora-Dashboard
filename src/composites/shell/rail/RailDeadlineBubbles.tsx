@@ -10,7 +10,7 @@ import { findVisibleBeacon } from '@/core/lib/beacons'
 import { routeBeacon } from '@/declarations/ui/decor/beacons'
 import { DEADLINE_BUBBLE } from '@/declarations/ui/variants'
 
-// Room between the entry and the bubble
+// Room between the entry & the bubble
 const BUBBLE_GAP = 12
 
 // Time before the pill leaves
@@ -82,7 +82,7 @@ export interface RailDeadlineBubblesProps {
 
 /**
  * Pills beside the rail entries warning of late items, stacked apart
- * @param {RailDeadlineBubble[]} bubbles - Entry and words of each pill
+ * @param {RailDeadlineBubble[]} bubbles - Entry & words of each pill
  * @return {JSX.Element | null}
  */
 
@@ -142,7 +142,7 @@ interface PillProps extends RailDeadlineBubble {
 
 /**
  * One pill, leaving after its lifetime or a hover
- * @param {PillProps} props - Words, place and exit
+ * @param {PillProps} props - Words, place & exit
  * @return {JSX.Element}
  */
 

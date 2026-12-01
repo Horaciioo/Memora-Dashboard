@@ -1,5 +1,5 @@
 /**
- * Rows, notes and previews inside a settings group
+ * Rows, notes & previews inside a settings group
  * @type {Record<string, string>}
  */
 

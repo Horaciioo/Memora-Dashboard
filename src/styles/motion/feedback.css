@@ -12,7 +12,7 @@
   animation: skeleton-shimmer-sweep var(--motion-duration-moderate) linear infinite;
 }
 
-/* Loader mark: the lobes stretch away from the centre and fold back, a wave of light runs left to right */
+/* Loader mark: the lobes stretch away from the centre & fold back, a wave of light runs left to right */
 .brain-mark {
   position: relative;
   display: inline-block;
@@ -364,7 +364,7 @@
   }
 }
 
-/* Live card: a halo breathing around the logo and a band of light crossing the card */
+/* Live card: a halo breathing around the logo & a band of light crossing the card */
 .live-halo {
   animation: live-halo 2.4s ease-out infinite;
 }
@@ -642,7 +642,7 @@
   }
 }
 
-/* Push invite: rings leave the bell, the bell rings now and then */
+/* Push invite: rings leave the bell, the bell rings now & then */
 .push-orb-ring {
   animation: push-orb-ring 2.4s ease-out infinite;
 }

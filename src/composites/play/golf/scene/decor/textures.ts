@@ -65,7 +65,7 @@ const decal = (paint: (context: CanvasRenderingContext2D) => void): CanvasTextur
 }
 
 /**
- * Boost plate: card and rim, the chevrons scroll over it
+ * Boost plate: card & rim, the chevrons scroll over it
  * @param {Color} fill - Card colour
  * @param {Color} edge - Rim
  * @return {CanvasTexture} - Texture
@@ -112,7 +112,7 @@ export const fadeTexture = (): CanvasTexture => {
 }
 
 /**
- * Cubic patches of lighter and darker wall, tiled
+ * Cubic patches of lighter & darker wall, tiled
  * @param {() => number} random - Seeded source
  * @return {CanvasTexture} - Texture
  */
@@ -153,7 +153,7 @@ export const patchTexture = (random: () => number): CanvasTexture => {
 }
 
 /**
- * Sand grain: speckles and soft dune bands, tiled
+ * Sand grain: speckles & soft dune bands, tiled
  * @param {() => number} random - Seeded source
  * @return {CanvasTexture} - Texture
  */

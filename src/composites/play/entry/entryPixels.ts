@@ -10,7 +10,7 @@ const WORD_GAP = 2
 
 /**
  * Squares of the Memora brain with the word under it
- * @return {{ pixels: EntryPixel[], cols: number, rows: number }} - Squares and grid size
+ * @return {{ pixels: EntryPixel[], cols: number, rows: number }} - Squares & grid size
  */
 
 export const buildEntryPixels = () => {
@@ -44,7 +44,7 @@ export const buildEntryPixels = () => {
 }
 
 /**
- * Delays and flight of one square, scattered from its place
+ * Delays & flight of one square, scattered from its place
  * @param {number} x - Column
  * @param {number} y - Row
  * @return {Record<string, number | string>} - Custom properties of the square

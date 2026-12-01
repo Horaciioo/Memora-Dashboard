@@ -7,7 +7,7 @@ import type { GolfPhaseName } from '@/utils/constants/games/play'
 
 /**
  * Line under the course for the viewer
- * @param {Object} input - Viewer and hole
+ * @param {Object} input - Viewer & hole
  * @param {GolfPlayerState | undefined} input.me - Own ball, none when watching
  * @param {GolfPhaseName} input.phase - Stage
  * @return {string} - Status, empty when there is nothing to say

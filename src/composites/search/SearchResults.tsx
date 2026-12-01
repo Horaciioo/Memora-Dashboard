@@ -26,7 +26,7 @@ export interface SearchResultsProps {
 
 /**
  * Search part of the palette
- * @param {SearchResultsProps} props - Results and cursor
+ * @param {SearchResultsProps} props - Results & cursor
  * @return {JSX.Element}
  */
 

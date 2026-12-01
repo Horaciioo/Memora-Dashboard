@@ -1,7 +1,7 @@
 import type { FeatureDefinition } from '@/declarations/features/types'
 
 /**
- * Pages of the rail and their sub-pages
+ * Pages of the rail & their sub-pages
  * @type {FeatureDefinition[]}
  */
 

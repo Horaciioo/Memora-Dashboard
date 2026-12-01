@@ -71,7 +71,7 @@ export const dropGroupProposal = async (
 }
 
 /**
- * Open a private table for the group, call everyone in and post it in the chat
+ * Open a private table for the group, call everyone in & post it in the chat
  * @param {string} accountId - Member
  * @param {string} groupId - Group
  * @param {Record<string, unknown>} raw - Body with the game

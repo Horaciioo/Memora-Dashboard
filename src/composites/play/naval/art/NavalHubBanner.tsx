@@ -10,7 +10,7 @@ const SWEEP = NAVAL_BANNER.sweep
 const TRAIL = 0.9
 
 /**
- * Hub ground of Bataille navale: a brass night chart, a sonar beam turning and ships pinging as it passes
+ * Hub ground of Bataille navale: a brass night chart, a sonar beam turning & ships pinging as it passes
  * @return {JSX.Element}
  */
 
@@ -54,7 +54,7 @@ export const NavalHubBanner = () => (
     <rect width="1600" height="900" fill={`url(#${ID}-swell)`} />
     <NavalRose {...CHART} />
 
-    {/* Beam and its fading trace */}
+    {/* Beam & its fading trace */}
     <g>
       <animateTransform
         attributeName="transform"

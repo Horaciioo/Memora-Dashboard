@@ -46,7 +46,7 @@ export interface PlayGameArtProps {
 
 /**
  * Banner illustration of a game
- * @param {PlayGameArtProps} props - Game, secrecy and frame
+ * @param {PlayGameArtProps} props - Game, secrecy & frame
  * @return {JSX.Element}
  */
 

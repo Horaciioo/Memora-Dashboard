@@ -42,7 +42,7 @@ export const PLAY_TAB_LABELS: Record<PlayTabGlyphName, string> = {
 }
 
 /**
- * Tab index a page belongs to, stats and history sharing one tab
+ * Tab index a page belongs to, stats & history sharing one tab
  * @param {string} path - Current path
  * @param {PlayTab[]} [order] - Tabs to search
  * @return {number} - Index in the order, -1 off the tabs

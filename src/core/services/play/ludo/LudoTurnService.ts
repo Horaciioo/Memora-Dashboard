@@ -89,7 +89,7 @@ const isOver = ({ session, settings }: LudoTable, seats: LudoRow[]): boolean =>
   isBoardOver({ seats, players: session.players, ending: settings.ending })
 
 /**
- * Places and scores written on the seats
+ * Places & scores written on the seats
  * @param {LudoTable} table - Locked board
  * @param {LudoRow[]} seats - Seats afterwards
  * @return {Promise<EngineStep>} - Finished step
@@ -126,7 +126,7 @@ const merged = (all: LudoRow[], changed: LudoRow[]): LudoRow[] =>
  * @param {LudoRow[]} input.seats - Every seat
  * @param {LudoRow | undefined} input.current - Colour that played
  * @param {string} input.fallback - Player kept when nobody else races
- * @return {Object} - Next player, seats and stall lines
+ * @return {Object} - Next player, seats & stall lines
  */
 
 const upcomingOf = ({
@@ -223,7 +223,7 @@ const passTurn = async ({
   const stalls = lines.filter((line) => line.kind === 'STALL').length
   const turnEndsAt = clockAfter(table, steps, extraMs + stalls * LUDO_CHAOS.effectMs)
 
-  // Now and then every colour throws its die together before the turn begins
+  // Now & then every colour throws its die together before the turn begins
   const isStorm =
     !keeps &&
     isStormAllowed &&
@@ -428,7 +428,7 @@ const throwDuel = async (
  * @param {string} input.moverId - Player moving
  * @param {LudoPlan} input.plan - Move
  * @param {number} input.dice - Die face
- * @return {Object} - Seats afterwards, the lines and what the landing gives
+ * @return {Object} - Seats afterwards, the lines & what the landing gives
  */
 
 const applyMove = ({
@@ -819,7 +819,7 @@ const rollFor = async (table: LudoTable, { isAuto = false } = {}): Promise<Engin
   const me = table.seats.find((seat) => seat.accountId === accountId)!
   const { effects } = me
 
-  // Boost and double are spent by this throw
+  // Boost & double are spent by this throw
   const spent = {
     ...table,
     seats: table.seats.map((seat) =>

@@ -29,7 +29,7 @@ export interface PlayHudProps {
   rows: PlayHudRow[]
   // Players strip on top, off when the table already shows them
   hasStrip?: boolean
-  // Clock alone on top and no score card, the game folds the rest away
+  // Clock alone on top & no score card, the game folds the rest away
   isCompact?: boolean
   // Wider info card when the game has room for it
   isWide?: boolean
@@ -42,8 +42,8 @@ export interface PlayHudProps {
 }
 
 /**
- * Screen HUD: players, info card, keys and score card, skinned by the game
- * @param {PlayHudProps} props - Game and figures
+ * Screen HUD: players, info card, keys & score card, skinned by the game
+ * @param {PlayHudProps} props - Game & figures
  * @return {JSX.Element}
  */
 

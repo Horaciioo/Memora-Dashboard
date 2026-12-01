@@ -22,7 +22,7 @@ export interface RailPageNodeProps {
 
 /**
  * One page row of the rail
- * @param {RailPageNodeProps} props - Page and drag
+ * @param {RailPageNodeProps} props - Page & drag
  * @return {JSX.Element}
  */
 

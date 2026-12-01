@@ -456,7 +456,7 @@ export const readUnbanRequests = async (seat: TwitchSeat): Promise<UnbanRequest[
 }
 
 /**
- * Account and ban of one viewer, as the unban desk shows them
+ * Account & ban of one viewer, as the unban desk shows them
  * @param {TwitchSeat} seat - Seat
  * @param {string} userId - Viewer
  * @return {Promise<BanDetail>} - Detail, empty fields when Twitch has none
@@ -601,7 +601,7 @@ export const readCommunity = async (
 }
 
 /**
- * Title and category of the stream
+ * Title & category of the stream
  * @param {TwitchSeat} seat - Seat
  * @return {Promise<{ title: string, category: string | null, startedAt: string } | null>} - Stream
  */
@@ -673,7 +673,7 @@ export const readRunningStreams = async (
 }
 
 /**
- * Emotes of Twitch and of the channel, none locked yet
+ * Emotes of Twitch & of the channel, none locked yet
  * @param {TwitchSeat} seat - Seat
  * @return {Promise<{ global: TwitchEmote[], channel: TwitchEmote[] }>} - Emotes, the channel's empty when Twitch refuses them
  */

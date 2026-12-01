@@ -62,7 +62,7 @@ export interface PlayTableInput {
 }
 
 /**
- * Board and feed of a running game
+ * Board & feed of a running game
  * @typedef {Object} PlayTable
  */
 

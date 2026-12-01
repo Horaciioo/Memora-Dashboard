@@ -20,7 +20,7 @@ import { latestRound } from '@/core/services/play/baccalaureat/BaccalaureatRound
  * Judge someone else's word
  * @param {EngineSession} session - Game
  * @param {string} accountId - Voter
- * @param {Record<string, unknown>} raw - Body with answerId and accepted
+ * @param {Record<string, unknown>} raw - Body with answerId & accepted
  * @return {Promise<EngineStep>} - Step
  */
 

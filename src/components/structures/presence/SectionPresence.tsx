@@ -19,7 +19,7 @@ export interface SectionRoomProps {
 
 /**
  * Seat in one section room
- * @param {SectionRoomProps} props - Section and route
+ * @param {SectionRoomProps} props - Section & route
  * @return {JSX.Element | null}
  */
 

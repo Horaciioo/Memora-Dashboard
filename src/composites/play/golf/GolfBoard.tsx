@@ -61,7 +61,7 @@ export interface GolfBoardProps {
   faces: GolfFace[]
   viewerId: string
   isSeated: boolean
-  // Hitboxes and ground spots in the free view
+  // Hitboxes & ground spots in the free view
   canInspect?: boolean
 }
 
@@ -89,7 +89,7 @@ const useSettledBall = (board: GolfBoardState): GolfBoardState => {
 
 /**
  * Golf course screen: the 3D hole with its cards, the scorecard between holes, the podium at the end
- * @param {GolfBoardProps} props - Board and table
+ * @param {GolfBoardProps} props - Board & table
  * @return {JSX.Element}
  */
 

@@ -10,7 +10,7 @@ export const PLAY_LEADER_PODIUM = {
     'relative isolate overflow-hidden rounded-3xl px-2 pt-6 sm:px-8 before:absolute before:inset-0 before:-z-10 before:bg-[radial-gradient(ellipse_at_50%_100%,color-mix(in_srgb,var(--play-gold)_30%,transparent),transparent_70%)]',
   filters: 'flex flex-col items-stretch gap-3 sm:flex-row sm:items-stretch sm:justify-center',
   game: 'w-full sm:w-60',
-  // Same height and fill as the measure switch
+  // Same height & fill as the measure switch
   gameField: 'h-full min-h-12 bg-play-nest px-4',
   row: 'flex items-end justify-center gap-2 sm:gap-4',
   place: 'play-podium-place flex min-w-0 max-w-48 flex-1 basis-0 flex-col items-center gap-1',
@@ -23,7 +23,7 @@ export const PLAY_LEADER_PODIUM = {
   block:
     'play-podium-block flex w-full items-start justify-center rounded-t-2xl pt-3 shadow-[inset_0_0.25rem_0_rgb(255_255_255/0.35)]',
   me: 'ring-2 ring-[var(--play-gold)]',
-  // Rank four and below: lifted rows in one box
+  // Rank four & below: lifted rows in one box
   rest: 'flex flex-col gap-2 rounded-3xl bg-play-nest p-3 ring-1 ring-[var(--play-line)]',
   restRow:
     'play-end-rise flex min-h-14 items-center gap-3 rounded-2xl bg-play-lift px-3 transition-colors hover:bg-play-chip',

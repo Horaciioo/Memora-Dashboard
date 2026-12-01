@@ -87,7 +87,7 @@ const tallyOf = (table: NavalTable, accountId: string) => {
 }
 
 /**
- * End the battle, places and scores written
+ * End the battle, places & scores written
  * @param {NavalTable} table - Table
  * @param {string | null} winnerId - Last captain afloat
  * @return {Promise<void>} - Written

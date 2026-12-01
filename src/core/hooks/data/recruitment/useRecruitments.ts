@@ -10,7 +10,7 @@ import type { FieldIssue, FormValues } from '@/types/content/forms'
 import type { RecruitmentSummary } from '@/types/organisation/recruitment'
 
 /**
- * Recruitment session list state and mutations
+ * Recruitment session list state & mutations
  * @typedef {Object} RecruitmentCollection
  * @property {RecruitmentSummary[]} sessions - Declared sessions
  * @property {boolean} isSaving - Mutation in flight
@@ -36,7 +36,7 @@ export interface RecruitmentCollection {
 /**
  * Drive the recruitment session list
  * @param {RecruitmentSummary[]} initialSessions - Sessions resolved server-side
- * @return {RecruitmentCollection} - State and mutations
+ * @return {RecruitmentCollection} - State & mutations
  */
 
 export const useRecruitments = (initialSessions: RecruitmentSummary[]): RecruitmentCollection => {

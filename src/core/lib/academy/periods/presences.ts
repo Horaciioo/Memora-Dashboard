@@ -40,7 +40,7 @@ export const presenceOutcome = (signal: PresenceSignal): PresenceOutcomeName => 
  * Count what a junior said about the lives of their period
  * @param {string} juniorId - Junior seat
  * @param {PresenceOutcomeName[]} outcomes - One per live of the period
- * @return {PresenceTally} - Present, absent, silent and excused lives
+ * @return {PresenceTally} - Present, absent, silent & excused lives
  */
 
 export const tallyPresences = (

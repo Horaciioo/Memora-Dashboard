@@ -94,7 +94,7 @@ export const decideBot = (
   ].slice(0, bots.maxIntents + context.state.offers.length)
 }
 
-// One tribe, light and slow
+// One tribe, light & slow
 const driveTribe = (
   state: ConcordatState,
   queue: ConcordatQueue,
@@ -120,7 +120,7 @@ const driveTribe = (
 }
 
 /**
- * Let every bot, and every human away, play its turn of thought
+ * Let every bot, & every human away, play its turn of thought
  * @param {ConcordatState} state - Game
  * @param {ConcordatQueue} queue - Queue shared with the humans
  * @param {number} now - Clock in ms
@@ -150,7 +150,7 @@ export const driveBots = (
     const memory = memoryOf(state, player.id)
     if (state.tick < memory.nextAt) continue
 
-    // Same queue and same checks as a human, no side door
+    // Same queue & same checks as a human, no side door
     const asked = seated.get(player.id) ?? player.level
     const [min, max] =
       bots.levels[botProfileOf(state.map.seed, player.id, asked).level].thinkSeconds

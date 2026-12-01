@@ -2,7 +2,7 @@ import { boosted, slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Le Pont brisé: three planks hopped one after the other over voids of 2, 3 and 4 metres
+ * Le Pont brisé: three planks hopped one after the other over voids of 2, 3 & 4 metres
  * @return {GolfHoleLayout} - Hole
  */
 

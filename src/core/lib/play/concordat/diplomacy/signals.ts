@@ -27,7 +27,7 @@ export const targetRefusal = (
 }
 
 /**
- * Mark a nation as the target of the marker and its allies for a few seconds
+ * Mark a nation as the target of the marker & its allies for a few seconds
  * @param {ConcordatState} state - Game
  * @param {Extract<ConcordatIntent, { kind: 'target' }>} intent - Order
  * @return {void}
@@ -89,7 +89,7 @@ export const sendEmoji = (
 }
 
 /**
- * Drop the marks and emojis that ran out
+ * Drop the marks & emojis that ran out
  * @param {ConcordatState} state - Game
  * @return {void}
  */

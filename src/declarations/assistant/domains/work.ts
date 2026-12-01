@@ -9,7 +9,7 @@ const QUESTION_BOOST = 30
 const LIST_BOOST = 60
 
 /**
- * Projects, meetings, announcements and requests waiting
+ * Projects, meetings, announcements & requests waiting
  * @type {DomainDef}
  */
 

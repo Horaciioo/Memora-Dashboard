@@ -45,7 +45,7 @@ const toMyTraining = (
 })
 
 /**
- * Read the trainings open to a junior's own function and dispositif
+ * Read the trainings open to a junior's own function & dispositif
  * @param {string} accountId - Signed-in member identifier
  * @param {string} functionId - Function identifier
  * @param {string | null} dispositifId - Dispositif identifier

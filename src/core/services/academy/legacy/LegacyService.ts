@@ -65,7 +65,7 @@ const toModules = (row: TrackRow): LegacyModuleView[] =>
 /**
  * Shape one track
  * @param {TrackRow} row - Track row
- * @return {LegacyTrackDetail} - Track and its modules
+ * @return {LegacyTrackDetail} - Track & its modules
  */
 
 const toDetail = (row: TrackRow): LegacyTrackDetail => {
@@ -196,7 +196,7 @@ export const readTrack = async (id: string): Promise<LegacyTrackDetail> => {
 }
 
 /**
- * Open a track: a moderator, the trade they will lead, and the period they are released from
+ * Open a track: a moderator, the trade they will lead, & the period they are released from
  * their events
  * @param {FormValues} values - Parsed body
  * @param {string} actorId - Who opens it
@@ -370,7 +370,7 @@ const readTrackRow = async (id: string): Promise<TrackRow> => {
 }
 
 /**
- * Decide a running track. A success needs both thresholds and makes the member a Responsable
+ * Decide a running track. A success needs both thresholds & makes the member a Responsable
  * @param {string} trackId - Track identifier
  * @param {LegacyStatusName} decision - Passed
  * @param {string} actorId - Administrator who decides

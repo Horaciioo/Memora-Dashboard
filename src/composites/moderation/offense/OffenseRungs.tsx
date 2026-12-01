@@ -95,8 +95,8 @@ const toSteps = (rungs: SanctionRungView[]): SanctionRungInput[] =>
   rungs.map((rung) => ({ condition: rung.condition, measureIds: rung.measures.map((m) => m.id) }))
 
 /**
- * One step of the staircase, read as is and edited where it stands
- * @param {Object} props - Step, its place and editing handlers
+ * One step of the staircase, read as is & edited where it stands
+ * @param {Object} props - Step, its place & editing handlers
  * @return {JSX.Element}
  */
 
@@ -161,7 +161,7 @@ const Rung = ({
 
 /**
  * The ladder of one level as a staircase
- * @param {Object} props - Steps, their offence and, when editable, the handlers
+ * @param {Object} props - Steps, their offence &, when editable, the handlers
  * @return {JSX.Element}
  */
 

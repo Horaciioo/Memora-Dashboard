@@ -8,7 +8,7 @@ import { APP_ENVIRONMENT } from '@/declarations/system/infrastructure/environmen
 // Tests only, never on staging or production
 export const SKIPS_DISCORD = APP_ENVIRONMENT === 'dev'
 
-// Smallest 18 digit identifier and the span above it
+// Smallest 18 digit identifier & the span above it
 const FAKE_ID_FLOOR = BigInt(10) ** BigInt(17)
 const FAKE_ID_SPAN = BigInt(9) * FAKE_ID_FLOOR
 

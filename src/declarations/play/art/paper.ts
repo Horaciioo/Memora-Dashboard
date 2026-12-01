@@ -1,5 +1,5 @@
 /**
- * Notebook hub: its class and the words written on its lines
+ * Notebook hub: its class & the words written on its lines
  * @type {Object}
  */
 
@@ -7,7 +7,7 @@ export const PLAY_PAPER = {
   ground: 'play-paper',
   // Squares kept clear on the left of the margin line
   marginSquares: 4,
-  // Middle of the page kept clear for the menu, share of its width and height
+  // Middle of the page kept clear for the menu, share of its width & height
   clear: { width: 0.54, height: 0.64 },
   // Squares a letter takes
   squaresPerLetter: 0.55,

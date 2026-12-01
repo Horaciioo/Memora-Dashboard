@@ -1,7 +1,7 @@
 import { RETENTION_POLICIES, inDays } from '@/declarations/system/security/privacy'
 
 /**
- * Copy of the history and the blacklist
+ * Copy of the history & the blacklist
  * @type {Record<string, string | ((value: string) => string)>}
  */
 

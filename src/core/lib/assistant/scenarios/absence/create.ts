@@ -33,7 +33,7 @@ import { fillTemplate } from '@/utils/format/text/strings'
 const choicesOf = (choices: AbsenceChoice[]) =>
   choices.map(({ value, label }) => ({ value, label }))
 
-// Why a span cannot be taken, and the absence in the way
+// Why a span cannot be taken, & the absence in the way
 interface Verdict {
   reason: string
   clash?: MemberAbsence
@@ -58,7 +58,7 @@ export const startCreate: ScenarioStep = async () => ({
 
 /**
  * Ask for the days, under a fresh write key
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Move asking the period
  */
 
@@ -122,7 +122,7 @@ const judge = (
 
 /**
  * The days come in, Memora checks them
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - "start/end"
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -165,7 +165,7 @@ export const periodAnswer: ScenarioStep = async (context, answer) => {
 
 /**
  * The type is picked, Memora asks the theme
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Type
  * @return {Promise<ScenarioMove>} - Move asking the theme
  */
@@ -179,7 +179,7 @@ export const kindAnswer: ScenarioStep = async (context, answer) => ({
 
 /**
  * The theme is picked, Memora asks for a reason
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Theme
  * @return {Promise<ScenarioMove>} - Move asking about a reason
  */
@@ -198,7 +198,7 @@ export const themeAnswer: ScenarioStep = async (context, answer) => {
 
 /**
  * Another try, the clashing absence, or a stop
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Choice
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -215,7 +215,7 @@ export const retryAnswer: ScenarioStep = async (context, answer) => {
 
 /**
  * The member says if there is a reason
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Oui or non
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -231,7 +231,7 @@ export const reasonAnswer: ScenarioStep = async (context, answer) =>
 
 /**
  * The reason is typed
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Text
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -253,7 +253,7 @@ export const reasonText: ScenarioStep = async (context, answer) => {
 
 /**
  * Declare the absence
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Done, or why not
  */
 

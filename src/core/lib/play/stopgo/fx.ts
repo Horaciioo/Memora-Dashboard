@@ -2,7 +2,7 @@ import type { StopGoCardKey } from '@/declarations/play/stopgo/cards'
 import { StopGoMoveKinds } from '@/utils/constants/games/stopgo'
 
 /**
- * Moment of a race worth an animation and a sound
+ * Moment of a race worth an animation & a sound
  * @typedef {Object} StopGoFx
  */
 
@@ -75,7 +75,7 @@ export const snapshotOf = (board: StopGoFxBoard): StopGoFxSnapshot => ({
 })
 
 /**
- * Moments between a snapshot and a newer board, nothing for a board already seen or the first one
+ * Moments between a snapshot & a newer board, nothing for a board already seen or the first one
  * @param {StopGoFxSnapshot | null} previous - Snapshot held
  * @param {StopGoFxBoard} board - Board read
  * @return {StopGoFx[]} - Moments in the order they happened

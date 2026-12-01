@@ -45,7 +45,7 @@ export const resolveLogs: Resolver = async ({ parsed, session }) => {
   const params = new URLSearchParams()
   const slots: AssistantSlot[] = []
 
-  // Level and window
+  // Level & window
   if (parsed.level) {
     params.set(JOURNAL_PARAMS.level, parsed.level)
     slots.push(slot('level', LOG_LEVELS.label(LOG_LEVELS.ids[parsed.level])))

@@ -171,7 +171,7 @@ export const runMaintenance = async (): Promise<MaintenanceReport> => {
     purgeDecidedRequests().catch(() => 0),
   ])
 
-  // The console keeps its own window and stays out of the report
+  // The console keeps its own window & stays out of the report
   await purgeNexusTraces().catch(() => undefined)
   await purgeErrorEvents().catch(() => undefined)
 

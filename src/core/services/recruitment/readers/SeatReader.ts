@@ -7,8 +7,8 @@ import type { RecruitmentStatusName } from '@/utils/constants/organisation/recru
 /**
  * What a member holds in one recruitment session
  * @typedef {Object} SeatState
- * @property {boolean} recruiting - Leads interviews and keeps the page
- * @property {boolean} observing - Sits in on interviews and keeps the page
+ * @property {boolean} recruiting - Leads interviews & keeps the page
+ * @property {boolean} observing - Sits in on interviews & keeps the page
  * @property {boolean} archived - Took part in an interview of a finished session, read only
  * @property {boolean} hidden - Archives deleted, nothing is held anymore
  */

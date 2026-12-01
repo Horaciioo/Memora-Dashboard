@@ -33,7 +33,7 @@ const OUTCOMES: Partial<Record<UnbanActionName, string>> = {
 }
 
 /**
- * One request with its journal and the things that can be done to it
+ * One request with its journal & the things that can be done to it
  * @typedef {Object} UnbanRequestFile
  * @property {UnbanRequestDetail | undefined} detail - File once read
  * @property {ActivityEntry[]} history - Journal, newest first
@@ -59,9 +59,9 @@ export interface UnbanRequestFile {
 }
 
 /**
- * Drive one request, a lost write reads the file again and keeps what was typed
+ * Drive one request, a lost write reads the file again & keeps what was typed
  * @param {string | null} id - Request identifier, null for none
- * @return {UnbanRequestFile} - State and writes
+ * @return {UnbanRequestFile} - State & writes
  */
 
 export const useUnbanRequest = (id: string | null): UnbanRequestFile => {

@@ -131,7 +131,7 @@ const DayAddIcon = ICONS.add
  * @param {FieldOption[]} youtubers - Creators in perimeter
  * @param {FieldDefinition[]} fields - Declarations of the entry form
  * @param {string} anchor - ISO day the grid opens on
- * @param {boolean} canManage - Member may post and move entries
+ * @param {boolean} canManage - Member may post & move entries
  * @param {string} [sessionId] - Bounds the board to one academy session
  * @param {string} [focusEntryId] - Entry the board opens straight onto
  * @param {CalendarLayerName} [onlyLayer] - Calendar left on alone when the board opens
@@ -291,7 +291,7 @@ export const CalendarBoard = ({
     },
   }
 
-  // The sidebar carries the month and the switches from md up
+  // The sidebar carries the month & the switches from md up
   useEffect(() => {
     if (!sessionId) publishCalendarRail(railProps)
   })
@@ -351,7 +351,7 @@ export const CalendarBoard = ({
     return buckets
   }, [days, visible])
 
-  // Opens and closes on the same day
+  // Opens & closes on the same day
   const isSingleDay = (entry: CalendarEntry) =>
     toDayKey(entry.startsAt) === lastDayKey(entry.startsAt, entry.endsAt)
 

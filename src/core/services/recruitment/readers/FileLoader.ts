@@ -43,7 +43,7 @@ export interface LoadedRecruitment {
 }
 
 /**
- * Load a recruitment file with its forms and rights
+ * Load a recruitment file with its forms & rights
  * @param {string} id - Session identifier
  * @param {RecruitmentGuard} guard - Guarded viewer
  * @return {Promise<LoadedRecruitment | null>} - File, or null when out of reach
@@ -64,13 +64,13 @@ export const loadRecruitment = async (
   // An observer never writes nor reads the journal
   const allowed = (permission: Parameters<typeof access.can>[0]) =>
     !observing && access.can(permission)
-  // Responsables and above only
+  // Responsables & above only
   const canReadLogs =
     allowed(Permissions.WorkLogRead) && (session.isRoot || LEADERSHIP_ROLES.includes(session.role))
 
   const seated = await isObserver(id, session.id)
 
-  // Anyone already seated stays valid and shown, whatever their function now
+  // Anyone already seated stays valid & shown, whatever their function now
   const keptObservers = [
     ...(detail.summary.values.observerIds as string[]),
     ...detail.candidates.flatMap((candidate) => candidate.observers.map((seat) => seat.id)),

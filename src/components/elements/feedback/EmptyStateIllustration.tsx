@@ -34,8 +34,8 @@ const SPARK = 'M0-1C.16-.36.36-.16 1 0C.36.16.16.36 0 1C-.16.36-.36.16-1 0C-.36-
 const LINE = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
 /**
- * Canvas of every figure: a ground shadow and the pastel ramp
- * @param {Object} props - Sizing class and the drawing
+ * Canvas of every figure: a ground shadow & the pastel ramp
+ * @param {Object} props - Sizing class & the drawing
  * @param {string} [props.className] - Classes merged onto the svg
  * @param {(paints: ScenePaints) => ReactNode} props.render - Drawing
  * @return {JSX.Element}
@@ -99,7 +99,7 @@ export const Scene = ({
 
 /**
  * Scattered sparks around a figure
- * @param {Object} props - Paint and the spark positions
+ * @param {Object} props - Paint & the spark positions
  * @return {JSX.Element}
  */
 
@@ -402,13 +402,13 @@ export const ChatIllustration: FC<EmptyStateIllustrationProps> = ({ className })
   />
 )
 
-// Columns and rows of the calendar days
+// Columns & rows of the calendar days
 const DAY_COLUMNS = [58, 80, 102, 124] as const
 const DAY_ROWS = [84, 106, 128] as const
 
 /**
- * Calendar page with its binder rings and day cells
- * @param {Object} props - Paints and the picked cell
+ * Calendar page with its binder rings & day cells
+ * @param {Object} props - Paints & the picked cell
  * @return {JSX.Element}
  */
 

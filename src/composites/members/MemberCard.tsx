@@ -24,7 +24,7 @@ export interface MemberCardProps {
  * @param {MemberSummary} member - Row to show
  * @param {boolean} showNotesBubble - Reveal the notes indicator
  * @param {boolean} canDelete - Member may drop this moderator
- * @param {() => void} onOpen - Called on click and on Enter
+ * @param {() => void} onOpen - Called on click & on Enter
  * @param {() => void} onDelete - Called from the right click menu
  * @return {JSX.Element}
  */

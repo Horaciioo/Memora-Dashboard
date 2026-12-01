@@ -3,7 +3,7 @@ let state = 20260928
 
 /**
  * Next pseudo-random number
- * @return {number} - Between 0 and 1
+ * @return {number} - Between 0 & 1
  */
 
 export const random = (): number => {
@@ -62,7 +62,7 @@ export const sample = <TItem>(items: readonly TItem[], count: number): TItem[] =
 /**
  * One entry picked by weight
  * @template TItem - Entry type
- * @param {Array<[TItem, number]>} entries - Candidates and their weight
+ * @param {Array<[TItem, number]>} entries - Candidates & their weight
  * @return {TItem} - Picked entry
  */
 

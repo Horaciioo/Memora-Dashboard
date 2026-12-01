@@ -81,7 +81,7 @@ export interface ChatMessage {
   author: Chatter
   text: string
   sentAt: string
-  // Text cut into words, emotes and mentions
+  // Text cut into words, emotes & mentions
   fragments?: ChatFragment[]
   // Line this one answers
   reply?: ChatReply

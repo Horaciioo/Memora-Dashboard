@@ -36,7 +36,7 @@ export interface NexusGuard {
 }
 
 /**
- * Owner and sign-in, the console never exists for anyone else
+ * Owner & sign-in, the console never exists for anyone else
  * @param {SessionUser | null} session - Signed-in member
  * @param {NextRequest} request - Incoming request
  * @return {Promise<{ host: HostSession, caller: NexusCaller }>} - Host session

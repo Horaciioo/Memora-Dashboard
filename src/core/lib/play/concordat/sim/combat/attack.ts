@@ -117,7 +117,7 @@ const lossScale = (state: ConcordatState, corps: ConcordatCorps): number => {
   const tribe = CONCORDAT.powers.tribe
   let scale = 1 - (1 - front.giantLoss) * giantShare(attacker.tiles)
 
-  // Wild land and wild tribes are cheap to take, wild tribes are cheap to fight
+  // Wild land & wild tribes are cheap to take, wild tribes are cheap to fight
   if (!target && attacker.kind === ConcordatPowers.Tribe) scale *= tribe.freeLoss
   // A seat claims free land cheaply so a small start still spreads
   if (!target && attacker.kind === ConcordatPowers.Human) scale *= sim.humanFreeLoss
@@ -171,7 +171,7 @@ const capture = (
   defender.troops = Math.max(0, defender.troops - (bleed - guarded))
   attacker.stability = Math.max(0, attacker.stability - sim.stabilityConquest)
 
-  // Spoils of war: a share of the purse per tile and a part of the blood spilled comes back
+  // Spoils of war: a share of the purse per tile & a part of the blood spilled comes back
   const loot = (defender.gold / (defender.tiles + 1)) * sim.plunderGold
   defender.gold -= loot
   attacker.gold += loot
@@ -250,13 +250,13 @@ const push = (state: ConcordatState, corps: ConcordatCorps): void => {
   corps.progress +=
     reach(state, corps, contact.tiles.length) * rate * pace * fade * shame * lead * seconds
 
-  // Not enough progress for a tile and no hole to fill: skip the ranking sort
+  // Not enough progress for a tile & no hole to fill: skip the ranking sort
   if (corps.progress < 1 && !contact.own.some((mine) => mine >= sim.enclaveNeighbors)) return
 
   const scale = lossScale(state, corps)
   const factor = attackFactor(state, corps.owner, corps.target)
 
-  // Take tiles while budget and troops allow
+  // Take tiles while budget & troops allow
   let taken = 0
   let blocked = 0
   const sealed: number[] = []

@@ -1,5 +1,5 @@
 /**
- * Stats sections and history rows
+ * Stats sections & history rows
  * @type {Record<string, string>}
  */
 

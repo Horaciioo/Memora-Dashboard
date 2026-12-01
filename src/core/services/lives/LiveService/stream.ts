@@ -4,7 +4,7 @@ import { prisma } from '@/core/lib/db'
 import { LiveStatuses } from '@/utils/constants/live/lives'
 
 /**
- * Keep a running live on what Twitch shows: title and category
+ * Keep a running live on what Twitch shows: title & category
  * @param {Object} input - Stream read
  * @param {string} input.liveId - Live
  * @param {string} input.title - Title on Twitch

@@ -17,7 +17,7 @@ const globalForIdle = globalThis as unknown as {
 // Last action per running game
 const lastActions = (globalForIdle.playActions ??= new Map())
 
-// Database touch and sweep spacing
+// Database touch & sweep spacing
 const TOUCH_MS = MINUTE_MS
 
 /**

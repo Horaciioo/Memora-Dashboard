@@ -7,7 +7,7 @@ import { CONCORDAT_HUB } from '@/declarations/play/concordat/hub'
 import { PLAY_HUB } from '@/declarations/ui/variants'
 
 /**
- * The world map in 2D behind the Concordat hub, oceans and land
+ * The world map in 2D behind the Concordat hub, oceans & land
  * @return {JSX.Element}
  */
 

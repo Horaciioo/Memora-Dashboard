@@ -8,7 +8,7 @@ export interface ConcordatCoinProps {
 
 /**
  * Gold coin glyph
- * @param {ConcordatCoinProps} props - Size and label
+ * @param {ConcordatCoinProps} props - Size & label
  * @return {JSX.Element}
  */
 

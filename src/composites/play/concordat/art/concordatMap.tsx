@@ -7,8 +7,8 @@ interface Frame {
 }
 
 /**
- * Engraved plate: grid, edge labels and the contour lines of each massif
- * @param {object} props - Id prefix, size and frame
+ * Engraved plate: grid, edge labels & the contour lines of each massif
+ * @param {object} props - Id prefix, size & frame
  * @return {JSX.Element}
  */
 
@@ -95,7 +95,7 @@ export const ConcordatPlate = ({
 
 /**
  * Capital: a brass star in a ring
- * @param {object} props - Place, faction colour and size
+ * @param {object} props - Place, faction colour & size
  * @return {JSX.Element}
  */
 

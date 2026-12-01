@@ -3,7 +3,7 @@ import { GolfSurfaces } from '@/utils/constants/games/golf'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Les Deux mondes: a lane and a hidden alcove lead by rings to a platform two metres up
+ * Les Deux mondes: a lane & a hidden alcove lead by rings to a platform two metres up
  * @return {GolfHoleLayout} - Hole
  */
 

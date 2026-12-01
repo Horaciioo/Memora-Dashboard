@@ -23,7 +23,7 @@ import type {
   UptimeConfig,
 } from '@/types/system/infrastructure'
 
-// Retry shapes shared by redis and queues
+// Retry shapes shared by redis & queues
 const RETRY_STRATEGIES = ['fixed', 'exponential'] as const
 
 // Persistence backends storage can target

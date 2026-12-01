@@ -3,7 +3,7 @@ import type { ConcordatMap } from '@/types/games/concordat'
 import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 /**
- * Colours and steps of a painted map
+ * Colours & steps of a painted map
  * @typedef {Object} ConcordatTerrainLook
  */
 

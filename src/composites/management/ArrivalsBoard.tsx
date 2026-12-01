@@ -22,7 +22,7 @@ const COPY = MANAGEMENT_BOARD_COPY.arrivals
 
 const DAY_MS = 86_400_000
 
-// Days in a month and in a year, for the wording only
+// Days in a month & in a year, for the wording only
 const MONTH_DAYS = 30
 const YEAR_DAYS = 365
 

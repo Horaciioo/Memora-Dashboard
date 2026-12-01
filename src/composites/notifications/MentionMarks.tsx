@@ -15,7 +15,7 @@ export interface MentionMarksProps {
 }
 
 /**
- * Take the mentions of the open record and hand them to its threads
+ * Take the mentions of the open record & hand them to its threads
  * @param {NotificationTargetName} target - Kind of record
  * @param {string} targetId - Record identifier
  * @return {null}

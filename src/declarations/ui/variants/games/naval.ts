@@ -17,7 +17,7 @@ export const NAVAL_BOARD = {
   root: 'relative flex size-full items-center justify-center overflow-y-auto px-3 pt-28 pb-3 text-[var(--play-naval-ink)] select-none lg:overflow-hidden lg:px-[22rem] lg:pt-24',
   // Phones stack, wide screens set the sea beside a slim rail
   battle: 'flex max-h-full flex-col items-center gap-4',
-  // Bar, sea and weapon share the width of the sea, as large as the screen allows
+  // Bar, sea & weapon share the width of the sea, as large as the screen allows
   stage:
     'mx-auto flex w-[min(calc(100dvh-7rem),calc(100vw-1.5rem))] min-w-[19rem] flex-col gap-2.5 lg:w-[min(calc(100dvh-7rem),calc(100vw-44rem))]',
   rail: 'flex w-full max-w-[34rem] flex-col gap-3 empty:hidden lg:absolute lg:top-24 lg:left-7 lg:max-h-[calc(100dvh-8rem)] lg:w-[19rem] lg:overflow-y-auto',
@@ -178,7 +178,7 @@ export const NAVAL_OCEAN = {
 } as const
 
 /**
- * Weapon drawn and action key
+ * Weapon drawn & action key
  * @type {Record<string, string>}
  */
 

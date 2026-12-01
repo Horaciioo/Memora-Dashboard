@@ -9,7 +9,7 @@ const { aim } = GOLF_SETTINGS
 const projected = new Vector3()
 
 /**
- * Screen pixels between a spot of the course and the pointer
+ * Screen pixels between a spot of the course & the pointer
  * @param {Camera} view - Camera
  * @param {DOMRect} box - Canvas bounds
  * @param {Vector3} spot - Course spot
@@ -50,7 +50,7 @@ export const screenPower = (
  * Ball caught: near on the ground, or under the finger however far the camera stands
  * @param {Camera} view - Camera
  * @param {HTMLElement} element - Canvas
- * @param {{ ball: Vector3, point: Vector3 }} found - Own ball and ground point pressed
+ * @param {{ ball: Vector3, point: Vector3 }} found - Own ball & ground point pressed
  * @param {PointerEvent} event - Pointer
  * @return {boolean} - Caught
  */

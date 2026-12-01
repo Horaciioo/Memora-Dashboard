@@ -43,7 +43,7 @@ const Card = ({
   )
 
 /**
- * Level bar and its caption
+ * Level bar & its caption
  * @param {Object} props - Totals
  * @param {PlayTotalsView} props.totals - Totals
  * @return {JSX.Element}
@@ -68,7 +68,7 @@ const LevelBar = ({ totals }: { totals: PlayTotalsView }) => {
 }
 
 /**
- * Win rate and streak line
+ * Win rate & streak line
  * @param {Object} props - Totals
  * @param {PlayTotalsView} props.totals - Totals
  * @return {JSX.Element | null}
@@ -90,7 +90,7 @@ const Facts = ({ totals }: { totals: PlayTotalsView }) =>
 
 /**
  * Global then per game progression, each card opening its gestures
- * @param {PlayProgressCardsProps} props - State and handler
+ * @param {PlayProgressCardsProps} props - State & handler
  * @return {JSX.Element}
  */
 

@@ -66,7 +66,7 @@ export const wireRealtime = (): void => {
 export const realtimeSocketCount = (): number => globalForHub.memoraRealtime?.count() ?? 0
 
 /**
- * Sockets and topics of this process
+ * Sockets & topics of this process
  * @return {HubSnapshot} - Read only picture
  */
 

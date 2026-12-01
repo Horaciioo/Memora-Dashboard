@@ -55,7 +55,7 @@ export interface AgendaPerson {
 }
 
 /**
- * What a point is made of, read once and told without another query
+ * What a point is made of, read once & told without another query
  * @typedef {Object} AgendaFacts
  * @property {AgendaTask[]} tasks - What waits for the member
  * @property {AgendaPlan[]} plans - What the calendar plans

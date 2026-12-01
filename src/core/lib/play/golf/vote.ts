@@ -135,7 +135,7 @@ export const golfVoteSettings = (
 /**
  * Tournament plan drawn when the vote ends, shown as a deck before the start
  * @param {Prisma.JsonValue} settled - Settings the vote ended on
- * @return {{ settings: Prisma.InputJsonObject, ms: number } | null} - Dealt settings and draw length, none outside a tournament
+ * @return {{ settings: Prisma.InputJsonObject, ms: number } | null} - Dealt settings & draw length, none outside a tournament
  */
 
 export const golfDeal = (

@@ -32,7 +32,7 @@
   --discord-skeleton-sweep: #4a4c53;
 }
 
-/* Twitch and YouTube chats of the lessons, drawn the way each site shows them in both themes */
+/* Twitch & YouTube chats of the lessons, drawn the way each site shows them in both themes */
 :root {
   --twitch-background: #18181b;
   --twitch-line: #1f1f23;
@@ -80,7 +80,7 @@
   --twitch-flag: rgb(235 4 40 / 0.14);
 }
 
-/* The Mod View of a Twitch lesson wears Twitch's dark panels and purple in both themes */
+/* The Mod View of a Twitch lesson wears Twitch's dark panels & purple in both themes */
 .skin-twitch {
   --color-surface-raised: var(--twitch-background);
   --color-surface: var(--twitch-ground);

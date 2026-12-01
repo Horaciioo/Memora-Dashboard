@@ -15,7 +15,7 @@ const RISE_MS = 320
 
 /**
  * Block that pops out of the unseen floor once a ball comes close
- * @param {Object} props - Block and colours
+ * @param {Object} props - Block & colours
  * @param {GolfBlock} props.block - Hidden block
  * @param {GolfPaint} props.paint - Colours
  * @param {RefObject<GolfMotion>} props.motionRef - Ball tracks
@@ -58,7 +58,7 @@ const GolfHiddenBlock = ({
 
 /**
  * Hidden blocks of a hole
- * @param {Object} props - Hole and ball tracks
+ * @param {Object} props - Hole & ball tracks
  * @param {GolfBlock[]} props.blocks - Blocks of the hole
  * @param {GolfPaint} props.paint - Colours
  * @param {RefObject<GolfMotion>} props.motionRef - Ball tracks

@@ -269,7 +269,7 @@ export const MODVIEW_COMMAND_COPY = {
 } as const
 
 /**
- * Copy shared by polls and predictions
+ * Copy shared by polls & predictions
  * @type {Record<string, string>}
  */
 
@@ -394,7 +394,7 @@ export const MODVIEW_HISTORY_COPY = {
 } as const
 
 /**
- * Copy of Inspect Mod and Focus mode
+ * Copy of Inspect Mod & Focus mode
  * @type {Record<string, string>}
  */
 

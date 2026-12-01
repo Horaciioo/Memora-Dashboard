@@ -35,7 +35,7 @@ export const planningSize = (plan: RangePlan): { width: number; height: number }
 
 /**
  * Period of interviews, drawn as a picture
- * @param {RangePlanningProps} props - Plan, paint, candidate links and size
+ * @param {RangePlanningProps} props - Plan, paint, candidate links & size
  * @return {JSX.Element}
  */
 

@@ -17,7 +17,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 import type { PermissionName } from '@/utils/constants/access/permissions'
 import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 
-// Seats that follow anyone and see every Focus
+// Seats that follow anyone & see every Focus
 const OVERSEERS: MemberRoleName[] = LEADERSHIP_ROLES
 
 /**
@@ -178,7 +178,7 @@ export const startFocus = async ({
     if (!junior) throw forbidden()
   }
 
-  // One Focus at a time per follower and live
+  // One Focus at a time per follower & live
   await prisma.$transaction([
     prisma.modViewFocus.updateMany({
       where: { liveId, watcherId: viewerId, endedAt: null },

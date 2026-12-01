@@ -78,14 +78,14 @@ export interface LudoMotion extends LudoChaosMotion {
 /**
  * Last roll on the table
  * @param {LudoLineView[]} lines - Lines, newest first
- * @return {Object} - Faces and thrower
+ * @return {Object} - Faces & thrower
  */
 
 const lastRoll = (lines: LudoLineView[]) => {
   const roll = lines.find((line) => line.kind === 'ROLL')
   if (!roll) return { dice: null, rollerId: null, dice2: null, kept: null }
 
-  // A double throw adds a second die and a kept one
+  // A double throw adds a second die & a kept one
   const newer = lines.filter((line) => line.rev > roll.rev && line.accountId === roll.accountId)
   const pick = newer.find((line) => line.kind === 'PICK')
 

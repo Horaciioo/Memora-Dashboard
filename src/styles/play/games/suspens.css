@@ -152,7 +152,7 @@
   animation: play-suspens-pop 460ms var(--motion-ease-out);
 }
 
-/* Time bar drains and reddens */
+/* Time bar drains & reddens */
 .play-suspens-clock {
   position: relative;
   transform-origin: left center;
@@ -188,7 +188,7 @@
   }
 }
 
-/* Revealed word and banner pop in */
+/* Revealed word & banner pop in */
 .play-suspens-secret,
 .play-suspens-gain {
   animation: play-suspens-pop 520ms var(--motion-ease-out);

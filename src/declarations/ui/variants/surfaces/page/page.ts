@@ -20,7 +20,7 @@ export const PAGE_STYLES = {
     'inline-flex size-8 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] transition-colors hover:bg-[var(--color-hover)] disabled:cursor-not-allowed',
   barStar: 'size-5',
   barStarDim: 'opacity-40',
-  // Title and note laid over the foot of the photograph
+  // Title & note laid over the foot of the photograph
   bannerFoot:
     'absolute inset-x-0 bottom-0 flex flex-col gap-1.5 px-5 pb-3 text-[var(--color-on-media)] sm:px-8 sm:pb-7',
   bannerTitleRow: 'flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 md:flex-nowrap',
@@ -44,7 +44,7 @@ export const PAGE_STYLES = {
   eyebrow:
     'font-[family-name:var(--font-mono)] text-xs tracking-wide text-[var(--color-ink-accent)] uppercase',
   title: 'text-2xl font-bold tracking-tight sm:text-3xl',
-  // Title and its glyph sharing one line
+  // Title & its glyph sharing one line
   heading: 'flex min-w-0 items-center gap-2',
   headingTitle: 'min-w-0 flex-1',
   titleEditable:
@@ -86,7 +86,7 @@ export const PAGE_OPTIONS = {
   contentTitle: 'text-micro font-bold tracking-wide text-[var(--color-ink-subtle)] uppercase',
   // Read-only line on every screen
   note: 'flex flex-col gap-1 px-2.5 py-2 text-caption leading-snug text-[var(--color-ink-subtle)]',
-  // Person with avatar and small lines
+  // Person with avatar & small lines
   profile: 'flex items-center gap-2.5 px-2.5 py-2',
   profileText: 'flex min-w-0 flex-col text-xs text-[var(--color-ink-subtle)] italic',
   profileName: 'text-sm font-semibold text-[var(--color-ink)] not-italic',
@@ -95,7 +95,7 @@ export const PAGE_OPTIONS = {
     'flex items-center gap-2.5 rounded-[var(--radius-md)] px-2.5 py-2 text-left font-medium transition-colors hover:bg-[var(--color-hover)]',
   actionDanger: 'text-[var(--color-danger)] hover:bg-[var(--color-danger-soft)]',
   actionIcon: 'size-4 shrink-0 opacity-70',
-  // Group heading and the rule above it
+  // Group heading & the rule above it
   heading:
     'px-2.5 pt-1 pb-0.5 text-micro font-bold tracking-wide text-[var(--color-ink-subtle)] uppercase',
   divider: 'mx-1 my-1 border-0 border-t border-[var(--color-border)]',

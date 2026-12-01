@@ -19,7 +19,7 @@ export interface ModViewDockProps {
 
 /**
  * Glass button floating bottom right, Memora's slot on the Lives page
- * @param {ModViewDockProps} props - Creator shown and the open lives
+ * @param {ModViewDockProps} props - Creator shown & the open lives
  * @return {JSX.Element}
  */
 

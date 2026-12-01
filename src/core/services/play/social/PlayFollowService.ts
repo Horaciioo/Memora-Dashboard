@@ -34,7 +34,7 @@ export const setFollow = async (
     return
   }
 
-  // Open and visible games only
+  // Open & visible games only
   const session = await loadSession(sessionId)
   if (!PLAY_OPEN_STATUSES.includes(session.status)) throw conflict(PLAY_ERRORS.sessionClosed)
   if (!(await mayEnter(prisma, session, accountId))) throw notFound(PLAY_ERRORS.privateGame)

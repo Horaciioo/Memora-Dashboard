@@ -10,7 +10,7 @@ import { PLAY_GROUP } from '@/declarations/ui/variants'
 import type { PlayGroupView } from '@/types/games/play/group'
 
 /**
- * Group card: name, faces and who is online, opens its own page
+ * Group card: name, faces & who is online, opens its own page
  * @param {Object} props - Group
  * @param {PlayGroupView} props.group - Group
  * @return {JSX.Element}

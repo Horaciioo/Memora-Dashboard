@@ -6,8 +6,8 @@ import { NEST_TINT } from '@/declarations/ui/nest'
  */
 
 export const NESTED_BOX = {
-  // Outer panel padding and gap between groups
+  // Outer panel padding & gap between groups
   frame: 'flex flex-col gap-2.5 p-2.5',
-  // Panel colour tinted by ink, so it reads on any palette and in rail context
+  // Panel colour tinted by ink, so it reads on any palette & in rail context
   group: `glide-host nest-rows flex flex-col gap-0.5 rounded-[var(--radius-lg)] ${NEST_TINT} p-1`,
 } as const

@@ -52,8 +52,8 @@ const puffTexture = (): CanvasTexture => {
 }
 
 /**
- * Low mist layers under the slabs and at the foot of the walls, slowly drifting
- * @param {Object} props - Hole and colours
+ * Low mist layers under the slabs & at the foot of the walls, slowly drifting
+ * @param {Object} props - Hole & colours
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours
  * @return {JSX.Element}

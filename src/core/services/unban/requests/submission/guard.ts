@@ -33,7 +33,7 @@ export interface VersionedWrite {
 }
 
 /**
- * Request and the counter the client last saw
+ * Request & the counter the client last saw
  * @typedef {Object} ReviewTarget
  * @property {string} id - Request identifier
  * @property {number} version - Counter quoted by the client
@@ -97,7 +97,7 @@ const staleError = async (id: string, takeRace: boolean, caller: UnbanCaller): P
 
 /**
  * Request of the perimeter as the client saw it, any other one does not exist for the caller
- * @param {ReviewTarget} target - Request and counter
+ * @param {ReviewTarget} target - Request & counter
  * @param {UnbanCaller} caller - Who acts
  * @param {boolean} [takeRace] - A lost race reads as already taken
  * @return {Promise<UnbanRequest>} - Stored request

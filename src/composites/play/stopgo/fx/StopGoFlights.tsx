@@ -48,7 +48,7 @@ const originOf = ({ kind, fromId }: StopGoFlight, viewerId: string) => {
 }
 
 /**
- * One card in flight, leaves, lands, and goes
+ * One card in flight, leaves, lands, & goes
  * @param {Object} props - Flight
  * @return {JSX.Element}
  */

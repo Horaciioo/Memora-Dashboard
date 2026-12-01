@@ -21,7 +21,7 @@ export interface SocialsReplyProps {
 
 /**
  * The networks asked as the file asks them, each one added lands on the member's file
- * @param {SocialsReplyProps} props - Social form and handler
+ * @param {SocialsReplyProps} props - Social form & handler
  * @return {JSX.Element}
  */
 

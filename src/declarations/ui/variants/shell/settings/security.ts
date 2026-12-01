@@ -1,5 +1,5 @@
 /**
- * Protection score and its checklist
+ * Protection score & its checklist
  * @type {Record<string, string>}
  */
 

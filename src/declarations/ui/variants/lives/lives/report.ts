@@ -42,7 +42,7 @@ export const CREATOR_BILAN = {
 
 export const LIVE_REPORT = {
   wrapper: 'mx-auto flex w-full max-w-7xl flex-col gap-10',
-  // Title of the bilan, the creator and the day
+  // Title of the bilan, the creator & the day
   heading: 'text-3xl leading-tight font-bold tracking-tight md:text-4xl',
   toolbar: 'flex flex-wrap items-center justify-center gap-3 print:hidden',
   notice: 'rounded-[var(--radius-lg)] bg-[var(--color-caution-soft)] px-4 py-3 text-sm',
@@ -111,7 +111,7 @@ export const LIVE_REPORT = {
   noteItem: 'flex flex-col gap-0.5',
   noteOn: 'text-xs font-bold text-[var(--color-ink-subtle)] tabular-nums',
   noteBody: 'text-sm',
-  // Moderator picker and the page of one moderator
+  // Moderator picker & the page of one moderator
   picker: 'flex flex-wrap items-center justify-center gap-2',
   pick: 'inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] card-surface px-3 py-1.5 text-sm font-semibold transition-colors hover:bg-[var(--color-hover)] focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
   pickOn:
@@ -121,8 +121,8 @@ export const LIVE_REPORT = {
   detailName: 'flex flex-wrap items-center gap-3 text-3xl font-bold tracking-tight',
   detailColumns: 'grid grid-cols-1 gap-6 lg:grid-cols-2',
   tabs: 'flex justify-center',
-  // Who moderated and for how long
-  // One line per moderator: who and time on the left, their stretch on the live on the right
+  // Who moderated & for how long
+  // One line per moderator: who & time on the left, their stretch on the live on the right
   team: 'flex flex-col divide-y divide-[var(--color-border)]',
   teamRow:
     'grid grid-cols-1 items-center gap-x-8 gap-y-3 py-5 first:pt-0 last:pb-0 md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]',
@@ -171,7 +171,7 @@ export const LIVE_REPORT = {
   rowTrack: 'h-2.5 overflow-hidden rounded-full bg-[var(--color-border)]',
   rowFill: 'block h-full rounded-full bg-[var(--color-brand-600)]',
   rowValue: 'text-right text-sm tabular-nums',
-  // Sentence of a moderator: colours and bold on the figures
+  // Sentence of a moderator: colours & bold on the figures
   rowSentence: 'text-base leading-relaxed',
   sentenceActive: 'font-bold',
   sentenceScreen: 'font-bold',

@@ -27,7 +27,7 @@ const totalXpOf = async (tx: Prisma.TransactionClient, accountId: string): Promi
 }
 
 /**
- * Note XP just paid, and the level it opened if any
+ * Note XP just paid, & the level it opened if any
  * @param {Prisma.TransactionClient} tx - Transaction, the XP already written
  * @param {string} accountId - Player
  * @param {Object} gain - What was paid

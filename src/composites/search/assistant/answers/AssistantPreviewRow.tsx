@@ -17,7 +17,7 @@ export interface AssistantPreviewRowProps {
 
 /**
  * Memora's reading of a command
- * @param {AssistantPreviewRowProps} props - Proposal and row state
+ * @param {AssistantPreviewRowProps} props - Proposal & row state
  * @return {JSX.Element}
  */
 

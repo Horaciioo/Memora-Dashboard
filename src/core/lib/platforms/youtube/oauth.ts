@@ -40,7 +40,7 @@ export const buildYoutubeAuthorizeUrl = (state: string): string => {
     state,
     // Offline access hands over the renewal token
     access_type: 'offline',
-    // The member picks the account each time and Google always sends the renewal token
+    // The member picks the account each time & Google always sends the renewal token
     prompt: 'consent select_account',
   }).toString()
 

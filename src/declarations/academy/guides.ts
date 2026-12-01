@@ -36,7 +36,7 @@ export const GUIDE_BEACONS = {
  * @typedef {Object} GuideMark
  * @property {string} beacon - Control pointed at
  * @property {string} title - What to do
- * @property {string} body - How and why
+ * @property {string} body - How & why
  */
 
 export interface GuideMark {
@@ -219,7 +219,7 @@ export const PIM_DESTINATION_REGISTRY = createRegistry<PimDestinationName, PimDe
 /**
  * Build the address a walkthrough opens on
  * @param {PimDestinationName} name - Destination
- * @param {{ sessionId: string, juniorId: string | null }} target - Promotion and junior
+ * @param {{ sessionId: string, juniorId: string | null }} target - Promotion & junior
  * @return {string} - Path with its query
  */
 

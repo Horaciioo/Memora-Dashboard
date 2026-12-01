@@ -4,7 +4,7 @@ import type { NotificationEntry, NotificationFeed } from '@/types/content/notifi
  * Put a notification at the head of the feed, once
  * @param {NotificationFeed} feed - Feed held
  * @param {NotificationEntry} entry - Notification received
- * @return {NotificationFeed} - Feed with the entry first and the badge raised if unread
+ * @return {NotificationFeed} - Feed with the entry first & the badge raised if unread
  */
 
 export const receiveEntry = (

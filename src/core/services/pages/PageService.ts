@@ -113,7 +113,7 @@ export const createPage = async (
 }
 
 /**
- * Open a page with its trail and children
+ * Open a page with its trail & children
  * @param {string} pageId - Page id
  * @param {PageViewer} viewer - Member reading
  * @return {Promise<PageDetail>} - Page

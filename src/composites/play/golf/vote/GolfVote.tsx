@@ -55,7 +55,7 @@ export interface GolfVoteProps {
 /**
  * Full screen vote of the lobby: the format, the tournament length, then the course over a map from above.
  * Every player picks within the time, the card most picked wins, the host may close a step early
- * @param {GolfVoteProps} props - Vote and gestures
+ * @param {GolfVoteProps} props - Vote & gestures
  * @return {JSX.Element | null}
  */
 
@@ -87,7 +87,7 @@ export const GolfVote = ({
   )
   const maps = Number(vote.chosen.rounds ?? settings.maps)
 
-  // Words and cards of the step on screen
+  // Words & cards of the step on screen
   const screens = {
     [GolfVoteSteps.Mode]: () => ({
       title: GOLF_VOTE_COPY.modeTitle,

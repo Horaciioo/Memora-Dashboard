@@ -8,7 +8,7 @@ export interface ReleaseDeckProps {
 }
 
 /**
- * Version and day, under the banner title
+ * Version & day, under the banner title
  * @param {ReleaseDeckProps} props - Note
  * @return {JSX.Element}
  */

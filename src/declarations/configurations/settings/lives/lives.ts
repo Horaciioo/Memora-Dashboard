@@ -2,7 +2,7 @@ import lives from '@/configurations/system/lives.json'
 import { readInteger } from '@/declarations/configurations/readers'
 
 /**
- * Announced lives and their Mod View
+ * Announced lives & their Mod View
  * @type {{ defaultDurationMinutes: number, endGraceMinutes: number, streamKeepAliveSeconds: number, heartbeatSeconds: number, idleSeconds: number, staleSeconds: number, modSlotMinutes: number, maxOpenLives: number, watchSyncSeconds: number, coverageMinGapSeconds: number, eventsubKeepaliveSeconds: number, feedFlushMs: number, roomMessages: number, roomActs: number, roomHeld: number, heldExpireMinutes: number, heldExpireGraceSeconds: number, heldRefreshSeconds: number, feedSlowKilobytes: number, logConcurrency: number, logQueueMax: number, liveconCacheSeconds: number, idempotencyMinutes: number, watchLeadMinutes: number, watchTrailMinutes: number, missedLiveHours: number, reportBucketMinutes: number, logLines: number, pastLives: number, hoursWindowDays: number, memberLives: number, memberLivesPageSize: number, suspensionMaxDays: number, moderatorCacheSeconds: number, emoteCacheSeconds: number, avatarCacheSeconds: number, avatarBatchMax: number, ownedEmoteCacheSeconds: number, memoryHours: number, memoryShareSeconds: number, rateLimitRetrySeconds: number, chatFlushMs: number, chatBatchMax: number, chatBufferMax: number, chatPageSize: number, preferenceSaveMs: number, chatButtonsMax: number, chatButtonLabelMax: number, chatButtonCooldownMs: number, savedReasonsMax: number, savedReasonNameMax: number, savedReasonFavoritesMax: number, teamChatPageSize: number, teamChatMaxLength: number, teamChatBubbleSeconds: number, teamChatMentionAccountId: string, mobileStreamPercent: number, mobileFreezeSwipePx: number, mobileSuggestionTags: number, automodPersonalLines: number, automodDecidedSeconds: number, avatarBatchMs: number, mentionSuggestions: number, gestureTextMax: number, suggestionsMax: number, avatarCacheEntries: number, presenceCountCacheEntries: number, modViewCacheEntries: number, seenChattersMax: number, roomQueueFactor: number, echoWindowSeconds: number, timeTicksMax: number, startedBubbleMs: number, arrivalFreshMinutes: number, pollDefaultMinutes: number, pollRefreshSeconds: number, pollResultSeconds: number, hubHistoryLimit: number, teamChatEmojiMax: number }}
  */
 
@@ -446,7 +446,7 @@ export const LIVE_SETTINGS = {
     fallback: 4,
     min: 1,
   }),
-  // Seconds a Memora gesture and its platform echo may arrive apart
+  // Seconds a Memora gesture & its platform echo may arrive apart
   echoWindowSeconds: readInteger(lives.echoWindowSeconds, {
     path: 'system/lives.echoWindowSeconds',
     fallback: 90,

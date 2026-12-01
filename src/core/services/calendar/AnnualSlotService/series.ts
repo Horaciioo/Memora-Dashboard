@@ -95,7 +95,7 @@ export const sweepAnnualReminders = async (): Promise<void> => {
 }
 
 /**
- * Once every Moderator of the team holds a slot and said they come, the slots nobody took go
+ * Once every Moderator of the team holds a slot & said they come, the slots nobody took go
  * @param {string} eventId - Any entry of the series
  * @return {Promise<string[]>} - Slots removed
  */
@@ -177,14 +177,14 @@ export const removeOpenSlots = async (eventId: string): Promise<string[]> => {
 }
 
 /**
- * Change the days and hours of a series: slots nobody took move with them, the ones taken stay where they are
+ * Change the days & hours of a series: slots nobody took move with them, the ones taken stay where they are
  * @param {string} periodId - Period of the series
- * @param {Object} input - New days and hours
+ * @param {Object} input - New days & hours
  * @param {string} input.firstDay - First ISO day
  * @param {string} input.lastDay - Last ISO day
  * @param {string} input.from - Opening wall clock
  * @param {string} input.to - Closing wall clock
- * @return {Promise<{ created: string[], removed: string[] }>} - Slots made and slots dropped
+ * @return {Promise<{ created: string[], removed: string[] }>} - Slots made & slots dropped
  */
 
 export const reshapeSeries = async (
@@ -215,7 +215,7 @@ export const reshapeSeries = async (
   })
   const heldKeys = new Set(existing.map((slot) => slot.startsAt.getTime()))
 
-  // Free slots outside the new days and hours go, taken ones are never moved under someone
+  // Free slots outside the new days & hours go, taken ones are never moved under someone
   const removed = existing
     .filter((slot) => !slot.accountId && !wantedKeys.has(slot.startsAt.getTime()))
     .map((slot) => slot.id)

@@ -38,7 +38,7 @@ export const INSTALL_ROUTE_COPY: Record<Exclude<InstallRoute, null>, string> = {
 }
 
 /**
- * Copy of updates and lost connection
+ * Copy of updates & lost connection
  * @type {Record<string, string>}
  */
 

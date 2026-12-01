@@ -247,7 +247,7 @@
   }
 }
 
-/* Pawns home: a tiny pawn and the number */
+/* Pawns home: a tiny pawn & the number */
 .ludo-home-count {
   display: inline-flex;
   align-items: center;
@@ -448,7 +448,7 @@
   }
 }
 
-/* Effects over the board: all sizes follow the board, so phones and desktops match */
+/* Effects over the board: all sizes follow the board, so phones & desktops match */
 .ludo-fx {
   --u: calc(100cqi / var(--cells));
   --fx-tone: var(--play-ludo-bonus);
@@ -769,7 +769,7 @@
   }
 }
 
-/* Double throw: two dice cross the board and clash on the pawn's square */
+/* Double throw: two dice cross the board & clash on the pawn's square */
 .ludo-fx-fly-die {
   position: absolute;
   width: calc(var(--u) * 1.3);
@@ -1038,7 +1038,7 @@
   }
 }
 
-/* Faulty die: it glitches, cracks, splits in two and drops sparks */
+/* Faulty die: it glitches, cracks, splits in two & drops sparks */
 .ludo-fx-broken {
   position: absolute;
   width: calc(var(--u) * 1.8);
@@ -1199,7 +1199,7 @@
   }
 }
 
-/* Dead die: the board greys out, the die tips over, smoke and Zs rise */
+/* Dead die: the board greys out, the die tips over, smoke & Zs rise */
 .ludo-fx-dim {
   position: absolute;
   width: calc(var(--u) * 30);
@@ -1378,7 +1378,7 @@
   }
 }
 
-/* Joker: gold shield bursts and the malus shatters against it */
+/* Joker: gold shield bursts & the malus shatters against it */
 .ludo-fx-shield {
   position: absolute;
   width: calc(var(--u) * 2);

@@ -15,7 +15,7 @@ export interface ScenarioMultiProps {
 /**
  * Answers to tick, validated by one button
  * @param {ScenarioChoice[]} choices - Answers offered
- * @param {(value: string, label: string) => void} onPick - Gets the ticked values and their words
+ * @param {(value: string, label: string) => void} onPick - Gets the ticked values & their words
  * @return {JSX.Element}
  */
 

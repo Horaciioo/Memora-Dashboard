@@ -62,7 +62,7 @@ export interface PlaySessionRoomProps {
 
 /**
  * Running game: the table fills the page, chat laid over it, a column flush right for the games without a HUD
- * @param {PlaySessionRoomProps} props - Game, crowd and chat
+ * @param {PlaySessionRoomProps} props - Game, crowd & chat
  * @return {JSX.Element}
  */
 
@@ -81,7 +81,7 @@ export const PlaySessionRoom = ({
 }: PlaySessionRoomProps) => {
   const isMobile = useIsMobileShell()
   const load = usePlaySessionLoad()
-  // Screen covers the table until it is loaded, or has failed and the feed says why
+  // Screen covers the table until it is loaded, or has failed & the feed says why
   const [isCovered, setCovered] = useState(true)
   const setCover = usePlaySessionLoadStore((state) => state.setCover)
   // Boards hold their countdown until the screen has left
@@ -101,7 +101,7 @@ export const PlaySessionRoom = ({
   usePlayFullscreen()
   // Every game opens on the whole page
   useEffect(() => usePlayStageStore.getState().enter(), [])
-  // These games keep their keys and chat in their own HUD
+  // These games keep their keys & chat in their own HUD
   const isHud = PLAY_HUD_GAMES.has(game)
   const hasKeys = !isHud
   const { ground, tone } = PLAY_GAMES.get(game)

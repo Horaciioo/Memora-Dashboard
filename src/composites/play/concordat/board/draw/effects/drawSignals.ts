@@ -8,7 +8,7 @@ import { ConcordatTies } from '@/utils/constants/games/concordat'
 const { signal } = CONCORDAT_ART
 
 /**
- * Target rings and emoji bubbles over the nations
+ * Target rings & emoji bubbles over the nations
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {boolean} - Something still shows
@@ -19,7 +19,7 @@ export const drawSignals = (context: CanvasRenderingContext2D, scene: ConcordatS
   const { targets, emojis, ties } = client.systems
   let isLive = false
 
-  // A mark shows to the marker and to its allies
+  // A mark shows to the marker & to its allies
   for (const mark of targets) {
     if (mark.until <= client.tick) continue
     const isSeen =

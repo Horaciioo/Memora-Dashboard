@@ -23,7 +23,7 @@ export interface CreatorBilanProps {
 }
 
 /**
- * Creator bilan: poster, giant numbers, lede, charts and downloads, without viewer names or messages
+ * Creator bilan: poster, giant numbers, lede, charts & downloads, without viewer names or messages
  * @param {CreatorBilanProps} props - Bilan data
  * @return {JSX.Element}
  */

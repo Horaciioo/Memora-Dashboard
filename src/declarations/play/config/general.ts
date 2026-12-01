@@ -31,7 +31,7 @@ export const PLAY_CONFIG_DEFAULTS: PlayConfigView = {
 }
 
 /**
- * Copy of the admin pages for games, boosts and settings
+ * Copy of the admin pages for games, boosts & settings
  * @type {Record<string, string>}
  */
 

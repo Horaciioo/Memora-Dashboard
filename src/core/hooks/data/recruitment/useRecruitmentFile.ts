@@ -89,7 +89,7 @@ export interface RecruitmentFile {
 /**
  * Drive one recruitment session file
  * @param {RecruitmentDetail} detail - File resolved server-side
- * @return {RecruitmentFile} - State and mutations
+ * @return {RecruitmentFile} - State & mutations
  */
 
 export const useRecruitmentFile = (detail: RecruitmentDetail): RecruitmentFile => {

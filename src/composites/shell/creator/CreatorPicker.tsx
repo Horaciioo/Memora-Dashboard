@@ -17,7 +17,7 @@ export interface CreatorPickerProps {
   labelled?: boolean
   // Sits beside the heading
   labelSlot?: ReactNode
-  // Heading and portraits on the middle axis
+  // Heading & portraits on the middle axis
   isCentered?: boolean
   onPicked?: () => void
 }
@@ -28,7 +28,7 @@ export interface CreatorPickerProps {
  * @param {string | null} activeYoutuberId - Creator the view is narrowed to
  * @param {boolean} [labelled] - Renders the heading above the portraits
  * @param {ReactNode} [labelSlot] - Node placed next to the heading
- * @param {boolean} [isCentered] - Heading and portraits on the middle axis
+ * @param {boolean} [isCentered] - Heading & portraits on the middle axis
  * @param {() => void} [onPicked] - Called once a choice is made
  * @return {JSX.Element}
  */

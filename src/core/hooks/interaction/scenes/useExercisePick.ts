@@ -40,7 +40,7 @@ export interface ExercisePick {
 /**
  * Drive the choice of an exercise among those on offer
  * @param {ExerciseKey[]} offered - Exercises on offer
- * @return {ExercisePick} - State and gestures
+ * @return {ExercisePick} - State & gestures
  */
 
 export const useExercisePick = (offered: ExerciseKey[]): ExercisePick => {

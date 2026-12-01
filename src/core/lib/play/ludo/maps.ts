@@ -11,21 +11,21 @@ export interface LudoMap {
   corners: number
   // Cells per side of the drawing
   size: number
-  // Squares of one corner's quarter, and around the board
+  // Squares of one corner's quarter, & around the board
   quarter: number
   length: number
-  // Steps on the track before the lane, and the step of a pawn at home
+  // Steps on the track before the lane, & the step of a pawn at home
   lap: number
   goal: number
   // Star square after each start
   starOffset: number
   // Track square centres
   track: readonly LudoCell[]
-  // First corner's lane, yard spots and home pile, cell units
+  // First corner's lane, yard spots & home pile, cell units
   lane: readonly LudoCell[]
   yardSpots: readonly LudoCell[]
   goalSpot: LudoCell
-  // Corners dealt for each table size, and the one the viewer is turned to
+  // Corners dealt for each table size, & the one the viewer is turned to
   seating: Record<number, readonly number[]>
   viewerCorner: number
   // Squares nobody is taken on
@@ -48,7 +48,7 @@ const turnCell = ([row, column]: LudoCell, quarters: number): LudoCell => {
 }
 
 /**
- * Squares nobody is taken on, starts and stars
+ * Squares nobody is taken on, starts & stars
  * @param {number} corners - Colours
  * @param {number} quarter - Squares per quarter
  * @param {number} starOffset - Star square after a start

@@ -9,7 +9,7 @@ import { INTELLIGENCE_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 export interface RecapAgendaProps {
-  // Memora talks about the subject picked, and only that one
+  // Memora talks about the subject picked, & only that one
   onPick: (chapter: RecapChapterName) => void
 }
 

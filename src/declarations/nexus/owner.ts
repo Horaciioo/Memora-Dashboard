@@ -32,7 +32,7 @@ export const NEXUS_OWNER = {
 
 /**
  * Check the console is wired
- * @return {boolean} - Owner and hash both present
+ * @return {boolean} - Owner & hash both present
  */
 
 export const isNexusConfigured = (): boolean =>

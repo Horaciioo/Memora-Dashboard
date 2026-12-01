@@ -17,7 +17,7 @@ import type { CroquisTool } from '@/declarations/play'
 import { CROQUIS_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Pens and nibs offered, the paper itself is the eraser
+// Pens & nibs offered, the paper itself is the eraser
 const PENS = CROQUIS_COLORS.map((color, index) => ({ ...color, index })).slice(CROQUIS_FIRST_PEN)
 
 // Every colour, the paper included, for a background change

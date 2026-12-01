@@ -12,8 +12,8 @@ export interface WelcomeTimelineProps {
 }
 
 /**
- * The parts of the conversation in a row, the one under way lit, the done ones ticked and reachable
- * @param {WelcomeTimelineProps} props - Part under way, part on screen and the way back
+ * The parts of the conversation in a row, the one under way lit, the done ones ticked & reachable
+ * @param {WelcomeTimelineProps} props - Part under way, part on screen & the way back
  * @return {JSX.Element}
  */
 

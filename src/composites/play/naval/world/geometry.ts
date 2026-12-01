@@ -7,7 +7,7 @@ const EYE = 0.85
 const TOWARDS_VIEWER = 0.32
 
 /**
- * Whole board in squares: the grid and its decor band
+ * Whole board in squares: the grid & its decor band
  * @typedef {Object} WorldBoard
  * @property {number} width - Squares across
  * @property {number} height - Squares down
@@ -58,7 +58,7 @@ export const boardOf = ({ band }: NavalMapLook, size: number): WorldBoard => ({
 })
 
 /**
- * Centre of a piece, along its side and across its band
+ * Centre of a piece, along its side & across its band
  * @param {WorldBoard} board - Board
  * @param {NavalMapLook} look - Look
  * @param {NavalDecor} piece - Piece
@@ -106,7 +106,7 @@ export const placeOf = (
 }
 
 /**
- * Pixels per square and offset of a square picture: a span of squares around the board centre,
+ * Pixels per square & offset of a square picture: a span of squares around the board centre,
  * pulled towards the first decor piece, the open sea beyond the board drawn too
  * @param {WorldBoard} board - Board
  * @param {NavalMapLook} look - Look
@@ -126,7 +126,7 @@ export const frameOf = (board: WorldBoard, look: NavalMapLook, pixels: number) =
 }
 
 /**
- * Shift of a solid's top: away from the board centre, as seen from above, and a little north
+ * Shift of a solid's top: away from the board centre, as seen from above, & a little north
  * @param {WorldBoard} board - Board
  * @param {number} x - Column of the solid
  * @param {number} y - Row of the solid

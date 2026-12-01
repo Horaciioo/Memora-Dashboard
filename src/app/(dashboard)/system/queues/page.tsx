@@ -15,7 +15,7 @@ import { PAGE_STYLES } from '@/declarations/ui/variants'
 export const metadata: Metadata = { title: SYSTEM_COPY.queuesTitle }
 
 /**
- * Background jobs, their runs and failures
+ * Background jobs, their runs & failures
  * @return {Promise<JSX.Element>} - Queues page
  */
 

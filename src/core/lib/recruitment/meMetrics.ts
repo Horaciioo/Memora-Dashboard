@@ -18,7 +18,7 @@ const CHART_DAYS = 7
  * One day of a chart, a column cut in coloured parts
  * @typedef {Object} MetricDay
  * @property {string} key - Local day key
- * @property {string} label - Day and month, short
+ * @property {string} label - Day & month, short
  * @property {{ value: number, tone: string }[]} parts - Stacked values
  */
 
@@ -54,7 +54,7 @@ export interface FavoriteDuo {
  * @property {MetricDay[]} hourDays - Hours per day
  * @property {number} accepted - Candidates accepted
  * @property {number} refused - Candidates refused
- * @property {MetricDay[]} decisionDays - Accepted and refused per day
+ * @property {MetricDay[]} decisionDays - Accepted & refused per day
  * @property {FavoriteDuo | null} duo - Favourite pair
  */
 
@@ -72,7 +72,7 @@ export interface MeMetrics {
 }
 
 /**
- * Short day and month of a day key
+ * Short day & month of a day key
  * @param {string} key - Local day key, year-month-day
  * @return {string} - Like 25 oct.
  */
@@ -162,7 +162,7 @@ const favoriteDuo = (seats: CandidateView[], viewerId: string): FavoriteDuo | nu
  * @param {CandidateView[]} watched - Interviews observed
  * @param {RecruitmentOutcomeView[]} outcomes - Outcomes of the session
  * @param {string} viewerId - Member identifier
- * @return {MeMetrics} - Counts and charts
+ * @return {MeMetrics} - Counts & charts
  */
 
 export const meMetrics = (

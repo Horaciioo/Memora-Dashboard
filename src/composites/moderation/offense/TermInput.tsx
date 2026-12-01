@@ -15,7 +15,7 @@ export interface TermInputProps {
 
 /**
  * Field adding terms
- * @param {TermInputProps} props - Placeholder and handler
+ * @param {TermInputProps} props - Placeholder & handler
  * @return {JSX.Element}
  */
 

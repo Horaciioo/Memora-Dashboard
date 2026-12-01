@@ -43,7 +43,7 @@ const block = (ctx: Pen, [x, y, width, height]: number[], [fill, edge]: string[]
 /**
  * Filled disc with its outline
  * @param {Pen} ctx - Pen
- * @param {number[]} at - Centre and radius
+ * @param {number[]} at - Centre & radius
  * @param {string[]} colours - Fill then edge
  * @param {number} line - Outline width
  * @return {void}

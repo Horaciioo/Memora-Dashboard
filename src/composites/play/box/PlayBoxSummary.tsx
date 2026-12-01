@@ -15,7 +15,7 @@ export interface PlayBoxSummaryProps {
 
 /**
  * Folded box: the whole box opens it
- * @param {PlayBoxSummaryProps} props - Title, note, aside and opener
+ * @param {PlayBoxSummaryProps} props - Title, note, aside & opener
  * @return {JSX.Element}
  */
 

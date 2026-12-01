@@ -24,7 +24,7 @@ export interface IntentMatch {
 }
 
 /**
- * Best intent and those too close to call
+ * Best intent & those too close to call
  * @typedef {Object} IntentReading
  * @property {IntentMatch} best - Highest score
  * @property {IntentMatch[]} rivals - Within the margin of the best
@@ -78,7 +78,7 @@ export const findRun = (tokens: AssistantToken[], phrase: string): number[] | nu
 /**
  * Find a named page
  * @param {AssistantToken[]} tokens - Sentence words
- * @return {{ page: AssistantPage, indices: number[] } | null} - Page and words
+ * @return {{ page: AssistantPage, indices: number[] } | null} - Page & words
  */
 
 export const findPage = (
@@ -102,7 +102,7 @@ export const findPage = (
  * @param {AssistantToken[]} tokens - Sentence words
  * @param {IntentDef} rule - Intent rule
  * @param {string} pathname - Page on screen
- * @return {{ score: number, indices: number[] } | null} - Points and keywords, or no match
+ * @return {{ score: number, indices: number[] } | null} - Points & keywords, or no match
  */
 
 const scoreRule = (

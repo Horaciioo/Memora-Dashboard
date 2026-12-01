@@ -38,7 +38,7 @@ const pinKey = (pin: PinnedMessage | null): string | null =>
   pin ? `${pin.messageId}:${pin.endsAt ?? ''}` : null
 
 /**
- * Tell a live's room what Twitch shows beyond the chat: spectators and the pinned message
+ * Tell a live's room what Twitch shows beyond the chat: spectators & the pinned message
  * @param {Object} input - Live coordinates
  * @param {string} input.liveId - Live
  * @param {string} input.holderId - Member whose token reads
@@ -104,7 +104,7 @@ export const pollLiveState = async (input: {
     })
   }
 
-  // Title and categories stay on what Twitch shows
+  // Title & categories stay on what Twitch shows
   if (stream && (category !== told.category || stream.title !== told.title)) {
     void syncStreamState({
       liveId: input.liveId,

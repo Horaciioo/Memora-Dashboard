@@ -46,7 +46,7 @@ export const hitboxLines = (
     [wall.ax, wall.fa + lift, wall.az],
     [wall.bx, wall.fb + lift, wall.bz],
   ])
-  // Round shapes and the spinner reach
+  // Round shapes & the spinner reach
   const bumpers = [
     ...hole.bumpers,
     ...hazards

@@ -18,7 +18,7 @@ export const drawBuildings = (context: CanvasRenderingContext2D, scene: Concorda
   const size = Math.min(token.max, Math.max(token.min, camera.scale * token.base))
   const radius = size / 2
 
-  // A stack shows once, its best level and its count
+  // A stack shows once, its best level & its count
   const stacks = new Map<
     string,
     { building: (typeof client.systems.buildings)[number]; count: number }

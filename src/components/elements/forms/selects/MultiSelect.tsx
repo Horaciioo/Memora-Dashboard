@@ -46,7 +46,7 @@ const SEARCH_THRESHOLD = 8
  * @param {string[]} value - Selected values
  * @param {(value: string[]) => void} onChange - Selection handler
  * @param {string} label - Accessible name of the control
- * @param {string} emptyLabel - Placeholder and empty-options text
+ * @param {string} emptyLabel - Placeholder & empty-options text
  * @param {OptionMarkKind} [mark] - Glyph drawn beside every option
  * @param {number} [maxItems] - Most entries allowed
  * @param {boolean} [disabled] - Blocks the control

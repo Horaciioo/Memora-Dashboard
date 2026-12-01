@@ -12,7 +12,7 @@ import { SanctionPanels } from '@/utils/constants/live/moderation'
 
 /**
  * Names standing on each rung of the decision ladder
- * @return {Promise<CourseContext['ladder']>} - Admins and live responsables
+ * @return {Promise<CourseContext['ladder']>} - Admins & live responsables
  */
 
 const readLadder = async (): Promise<CourseContext['ladder']> => {

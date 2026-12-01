@@ -81,7 +81,7 @@ export const DISCORD_REPLICA = {
     secondary: 'bg-[var(--discord-button-secondary)]',
     success: 'bg-[var(--discord-button-success)]',
   },
-  // Typing line and composer
+  // Typing line & composer
   typing: 'flex h-6 items-center gap-1.5 px-4 text-xs text-[var(--discord-heading)]',
   typingDots: 'flex items-center gap-0.5',
   typingDot: 'replica-typing-dot h-1.5 w-1.5 rounded-full bg-[var(--discord-heading)]',

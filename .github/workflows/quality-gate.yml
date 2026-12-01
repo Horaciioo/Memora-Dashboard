@@ -64,7 +64,7 @@ jobs:
       - name: Validate Prisma schema
         run: yarn db:validate
 
-      # Type-check and build need the client
+      # Type-check & build need the client
       - name: Generate Prisma Client
         run: yarn db:generate
 

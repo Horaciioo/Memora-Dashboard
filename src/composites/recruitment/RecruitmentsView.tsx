@@ -10,7 +10,7 @@ import { HISTORY_COPY } from '@/declarations/recruitment/historyCopy'
 
 /**
  * Recruitment page: the sessions, then the history for those who manage
- * @param {RecruitmentsPanelProps} props - Sessions, forms and rights
+ * @param {RecruitmentsPanelProps} props - Sessions, forms & rights
  * @return {JSX.Element}
  */
 

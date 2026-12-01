@@ -1,5 +1,5 @@
 /**
- * Centred title of every dialog and drawer
+ * Centred title of every dialog & drawer
  * @type {Record<string, string>}
  */
 

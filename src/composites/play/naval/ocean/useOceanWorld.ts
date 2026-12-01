@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import { loadWorldPainters } from '@/composites/play/naval/world/load'
 import type { StageWorld } from '@/composites/play/naval/world/stage'
 
-// Worlds fetched once per map and page visit
+// Worlds fetched once per map & page visit
 const WORLDS = new Map<string, Promise<StageWorld | null>>()
 
 /**

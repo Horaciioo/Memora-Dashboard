@@ -13,7 +13,7 @@ export interface BrandLoaderProps {
 }
 
 /**
- * Memora brain whose membranes stretch and fold back, shown while something loads. The tile sits beside a title
+ * Memora brain whose membranes stretch & fold back, shown while something loads. The tile sits beside a title
  * @param {BrandLoaderVariant} [variant] - Where it is drawn
  * @param {string} [caption] - Line under the mark
  * @param {string} [className] - Extra classes merged onto the wrapper

@@ -32,7 +32,7 @@ const openLiveInScope = async (liveId: string, scope: AccessScope) => {
 }
 
 /**
- * Members a live may be coordinated by, and who is asked now
+ * Members a live may be coordinated by, & who is asked now
  * @param {string} liveId - Live
  * @param {AccessScope} scope - Viewer perimeter
  * @return {Promise<{ options: FieldOption[], selected: string[] }>} - Choices
@@ -88,7 +88,7 @@ export const setLiveCoordinators = async ({
     skipDuplicates: true,
   })
 
-  // A new Coordinator joins the roll-call and is asked
+  // A new Coordinator joins the roll-call & is asked
   await prisma.liveMember.createMany({
     data: added.map((accountId) => ({ liveId, accountId })),
     skipDuplicates: true,

@@ -9,7 +9,7 @@ import type { PushDeliveryStatusName } from '@/utils/constants/platform/push'
 export const PUSH_SERVICE_HOSTS: readonly string[] = [
   // Chrome, Edge on Android, Opera
   'fcm.googleapis.com',
-  // Safari on iOS, iPadOS and macOS
+  // Safari on iOS, iPadOS & macOS
   'push.apple.com',
   // Firefox
   'push.services.mozilla.com',

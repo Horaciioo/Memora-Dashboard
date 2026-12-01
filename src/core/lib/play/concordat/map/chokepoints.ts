@@ -45,7 +45,7 @@ const scanRuns = (
 }
 
 /**
- * Straits, isthmuses and passes of a map
+ * Straits, isthmuses & passes of a map
  * @param {Uint8Array} terrain - Terrain ids
  * @param {number} width - Width
  * @param {number} height - Height

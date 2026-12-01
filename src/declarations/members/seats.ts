@@ -22,7 +22,7 @@ export type SeatAction = 'revoke' | 'restore' | 'forget'
 export type SeatFamily = 'recruitment' | 'academy'
 
 /**
- * Function and form field of each temporary seat
+ * Function & form field of each temporary seat
  * @type {Record<TemporaryKind, { functionName: string, field: string, family: SeatFamily }>}
  */
 

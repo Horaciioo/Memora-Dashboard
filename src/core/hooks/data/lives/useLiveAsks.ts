@@ -28,7 +28,7 @@ const writeSeen = (keys: string[]) => {
 
 /**
  * Lives that ask the member, looked up while the tab is open
- * @return {{ payload: LiveAsksPayload, seen: string[], markSeen: (key: string) => void, reload: () => void }} - Lookup and gestures
+ * @return {{ payload: LiveAsksPayload, seen: string[], markSeen: (key: string) => void, reload: () => void }} - Lookup & gestures
  */
 
 export const useLiveAsks = () => {

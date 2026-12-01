@@ -14,7 +14,7 @@ export const PLAY_STAT_RANGES = [
 export const PLAY_STAT_HOUR_AXIS = [0, 12, 23] as const
 
 /**
- * Glyph and colour token of each figure card
+ * Glyph & colour token of each figure card
  * @type {Record<string, { icon: IconName; tone: string }>}
  */
 

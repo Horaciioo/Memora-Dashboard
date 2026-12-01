@@ -33,7 +33,7 @@ export interface PlayTabBarProps {
 export const PlayTabBar = ({ invites, presence, groupCalls }: PlayTabBarProps) => {
   const path = usePathname()
   const { note } = usePlayNote()
-  // Games and their hubs fill the screen
+  // Games & their hubs fill the screen
   if (path.startsWith(ROUTES.playSession('')) || isPlayGameHubPath(path)) return null
 
   const current = playTabIndexOf(path, PLAY_PHONE_TABS)

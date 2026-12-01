@@ -11,7 +11,7 @@ import type { FieldIssue, FormValues } from '@/types/content/forms'
 import type { ProfileDetail } from '@/types/people/preferences'
 
 /**
- * Own file state and its single mutation
+ * Own file state & its single mutation
  * @typedef {Object} ProfileState
  * @property {ProfileDetail} profile - File on screen
  * @property {boolean} isSaving - Mutation in flight
@@ -31,7 +31,7 @@ export interface ProfileState {
 /**
  * Drive the fields a member owns on their own file
  * @param {ProfileDetail} initialProfile - File resolved server-side
- * @return {ProfileState} - State and mutation
+ * @return {ProfileState} - State & mutation
  */
 
 export const useProfile = (initialProfile: ProfileDetail): ProfileState => {

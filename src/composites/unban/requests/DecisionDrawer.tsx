@@ -8,7 +8,7 @@ import type { FieldIssue, FormValues } from '@/types/content/forms'
 
 export type DecisionKind = 'accept' | 'refuse' | 'reopen'
 
-// Words only, the counter and the outcome are added by the caller
+// Words only, the counter & the outcome are added by the caller
 const DECISION_FIELDS = UNBAN_DECISION_FIELDS.filter((field) => field.name === 'reviewNote')
 const REOPEN_FIELDS = UNBAN_REOPEN_FIELDS.filter((field) => field.name === 'reason')
 
@@ -28,7 +28,7 @@ export interface DecisionDrawerProps {
 
 /**
  * Drawer asking for the answer to the requester or the reason of a reopening
- * @param {DecisionDrawerProps} props - Decision asked for and its handlers
+ * @param {DecisionDrawerProps} props - Decision asked for & its handlers
  * @return {JSX.Element}
  */
 

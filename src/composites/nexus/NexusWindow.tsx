@@ -19,7 +19,7 @@ export interface NexusWindowProps {
   onClose: () => void
 }
 
-// Label and colour of a stage
+// Label & colour of a stage
 const STAGES: Record<NexusStage, { label: string; style: string }> = {
   loading: { label: '', style: NEXUS_STYLES.state },
   locked: { label: NEXUS_TERMINAL_COPY.stateLocked, style: NEXUS_STYLES.state },

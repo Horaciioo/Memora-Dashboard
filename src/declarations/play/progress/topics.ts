@@ -7,9 +7,9 @@ const SESSION_PREFIX = 'play:partie:'
  */
 
 export const PLAY_TOPICS = {
-  // Lobbies opening and filling
+  // Lobbies opening & filling
   lobbies: 'play:lobbies',
-  // Invitations and followed games
+  // Invitations & followed games
   notices: 'play:notices',
   // Groups moving: members, invitations, proposals
   groups: 'play:groups',

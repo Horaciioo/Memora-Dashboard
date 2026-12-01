@@ -22,7 +22,7 @@ const GLUED = [
   [/apr[eè]s[- ]demain/gi, 'apresdemain'],
 ] as const
 
-// Letters, digits and slashes
+// Letters, digits & slashes
 const WORD = /@?[\p{L}\p{N}]+(?:\/[\p{N}]+)*/gu
 
 /**

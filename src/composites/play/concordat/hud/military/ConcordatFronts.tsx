@@ -16,7 +16,7 @@ export interface ConcordatFrontsProps {
 }
 
 /**
- * My pushes in progress, one chip each with the troops left and a cancel
+ * My pushes in progress, one chip each with the troops left & a cancel
  * @param {ConcordatFrontsProps} props - Game
  * @return {JSX.Element | null}
  */

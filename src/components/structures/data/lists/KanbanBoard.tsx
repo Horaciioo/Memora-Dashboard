@@ -26,8 +26,8 @@ import { cn } from '@/utils/classnames'
  * @property {string | null} accent - Colour token
  * @property {number} [count] - Cards held, drawn after the label
  * @property {WorkflowPhaseName} [phase] - Lifecycle bucket
- * @property {boolean} [entering] - Just revealed, grows in and pushes the others
- * @property {boolean} [leaving] - Being folded away, shrinks and lets the others spread
+ * @property {boolean} [entering] - Just revealed, grows in & pushes the others
+ * @property {boolean} [leaving] - Being folded away, shrinks & lets the others spread
  */
 
 export interface BoardColumn {
@@ -65,7 +65,7 @@ export interface KanbanBoardProps<T extends BoardItem> {
   canMove: boolean
   // Narrows which cards may be dragged
   canMoveItem?: (item: T) => boolean
-  // Washes each column and its cards in the column accent
+  // Washes each column & its cards in the column accent
   tintByColumn?: boolean
   // Ids of the selected cards
   selection?: string[]
@@ -82,14 +82,14 @@ export interface KanbanBoardProps<T extends BoardItem> {
  * @param {T[]} items - Cards
  * @param {(item: T) => ReactNode} renderCard - Card renderer
  * @param {(itemId: string, columnId: string, index: number) => void} onMove - Drop handler
- * @param {(item: T) => void} [onOpen] - Called on click and on Enter
+ * @param {(item: T) => void} [onOpen] - Called on click & on Enter
  * @param {(item: T) => MenuItem[]} [cardMenu] - Entries of the right click menu
  * @param {string} addLabel - Label of the creation row
  * @param {boolean} canCreate - Member may add a card
  * @param {(columnId: string) => void} onCreate - Called with the column the row sits under
  * @param {boolean} canMove - Member may drag cards
  * @param {(item: T) => boolean} [canMoveItem] - Narrows which cards may be dragged
- * @param {boolean} [tintByColumn] - Washes columns and cards in the column accent
+ * @param {boolean} [tintByColumn] - Washes columns & cards in the column accent
  * @param {string[]} [selection] - Ids of the selected cards
  * @param {(item: T) => boolean} [canSelectItem] - Cards that may join a selection
  * @param {(item: T) => void} [onToggle] - Adds or drops one card from the selection

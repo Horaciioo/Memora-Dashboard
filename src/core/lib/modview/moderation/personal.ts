@@ -5,7 +5,7 @@ import type { ChatMessage } from '@/types/live/chat'
 import type { ModBadword } from '@/types/live/preferences'
 import { normaliseHex } from '@/utils/format/visual/colour'
 
-// Word kept whole and short, empty when unusable
+// Word kept whole & short, empty when unusable
 const cleanTerm = (raw: unknown): string =>
   typeof raw === 'string' ? raw.trim().slice(0, MODVIEW_PERSONAL.maxWordLength) : ''
 
@@ -62,7 +62,7 @@ export const sanitizeBadwords = (raw: unknown, max: number): ModBadword[] | null
 }
 
 /**
- * Whether a line is worth a moderator's eye: kept, and not from the team or a bot
+ * Whether a line is worth a moderator's eye: kept, & not from the team or a bot
  * @param {ChatMessage} message - Line
  * @return {boolean} - Worth reading
  */

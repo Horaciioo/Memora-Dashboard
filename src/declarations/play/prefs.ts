@@ -25,7 +25,7 @@ export const PLAY_PREFS: Partial<Record<PlayGameName, PlayPrefSpec[]>> = {
 }
 
 /**
- * Copy of the HUD switch and the game switches
+ * Copy of the HUD switch & the game switches
  * @type {Record<string, string>}
  */
 

@@ -30,7 +30,7 @@ export const PLAY_ADMIN = {
   total: `${CARD} flex min-w-0 flex-col gap-1 px-4 py-3`,
   totalValue: 'truncate text-2xl leading-none font-bold tabular-nums',
   totalLabel: LABEL,
-  // Search and the two menus
+  // Search & the two menus
   toolbar: 'grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]',
   toolbarAction: 'flex justify-end',
   skeleton: `${CARD} h-16 w-full animate-pulse motion-reduce:animate-none`,

@@ -48,7 +48,7 @@ const EFFECT_TURNS: Partial<Record<LudoEffectName, number>> = {
 export interface LudoChaosFxProps {
   map: LudoMap
   cue: LudoCue
-  // Colour of the player who triggered it, and name
+  // Colour of the player who triggered it, & name
   corner: number
   name: string
   // View turn
@@ -202,7 +202,7 @@ const JokerScene = ({ effect }: { effect: LudoEffectName }) => (
 )
 
 /**
- * Chaos effect played over the board: its own scene on the pawn's square or the middle, and a card telling what it does
+ * Chaos effect played over the board: its own scene on the pawn's square or the middle, & a card telling what it does
  * @param {LudoChaosFxProps} props - Effect
  * @return {JSX.Element}
  */

@@ -17,7 +17,7 @@ import type { MemberLiveSummary } from '@/types/live/moderation'
  * @property {boolean} [isReinforcement] - Called in on the day
  * @property {MemoraRank} [rank] - Memora rank, none for a Junior
  * @property {boolean} [isReferent] - Holds the referent seat of an active Junior
- * @property {SeatEmblem} [emblem] - Role and functions, for the glyphs
+ * @property {SeatEmblem} [emblem] - Role & functions, for the glyphs
  */
 
 export interface LivePerson {
@@ -65,7 +65,7 @@ export interface LiveView {
   myAttendance: AttendanceStatusName | null
   // Hours the viewer gave with their Present, none when not given
   myHours: { from: string; to: string } | null
-  // Responsables and Admins convened on it
+  // Responsables & Admins convened on it
   responsables: LivePerson[]
   members: LivePerson[]
   liveconLevel: { level: number; name: string; icon: IconName | null; accent: string | null } | null
@@ -74,7 +74,7 @@ export interface LiveView {
 }
 
 /**
- * Live state the rail and the home read
+ * Live state the rail & the home read
  * @typedef {Object} LiveBeacon
  * @property {LiveStatusName} status - Most advanced open status
  * @property {{ id: string, creator: string, status: LiveStatusName, plannedStartAt: string }[]} lives - Open lives
@@ -105,7 +105,7 @@ export interface LiveBeacon {
  * @property {string | null} avatar - Avatar address
  * @property {AttendanceStatusName} status - Answer in force
  * @property {boolean} isJunior - Counted for a PIM
- * @property {string | null} plannedFrom - ISO hour they said they would be there, for coordinators and Responsables
+ * @property {string | null} plannedFrom - ISO hour they said they would be there, for coordinators & Responsables
  * @property {boolean} isReinforcement - Called in on the day
  */
 

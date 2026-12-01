@@ -9,13 +9,13 @@ import { GolfPhases } from '@/utils/constants/games/golf'
 import type { GolfPhaseName, GolfPowerName } from '@/utils/constants/games/play'
 
 /**
- * Screen state of a golf table: replays, camera, view and placement, reset at each hole
+ * Screen state of a golf table: replays, camera, view & placement, reset at each hole
  * @param {Object} input - Table
  * @param {GolfBoardState} input.board - Board
  * @param {GolfHole} input.hole - Hole
  * @param {GolfPhaseName} input.phase - Stage
  * @param {string} input.viewerId - Screen owner
- * @return {Object} - Motion, rig and view state
+ * @return {Object} - Motion, rig & view state
  */
 
 export const useGolfTable = ({
@@ -39,7 +39,7 @@ export const useGolfTable = ({
   const [isStatsOpen, setStatsOpen] = useState(false)
   const [isFree, setFreeState] = useState(false)
 
-  // A new hole drops the view and the placement
+  // A new hole drops the view & the placement
   if (shownHole !== hole) {
     setShownHole(hole)
     setOverview(false)

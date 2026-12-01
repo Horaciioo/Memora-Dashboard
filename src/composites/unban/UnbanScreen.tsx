@@ -12,7 +12,7 @@ export interface UnbanScreenProps {
 }
 
 /**
- * Déban. page of the moderators: requests and form
+ * Déban. page of the moderators: requests & form
  * @param {string} [requestId] - Request opened first
  * @return {Promise<JSX.Element>} - Screen
  */

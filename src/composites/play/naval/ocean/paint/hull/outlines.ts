@@ -88,7 +88,7 @@ const INSETS: Record<NavalOutline, Inset> = {
 }
 
 /**
- * Hull and deck paths of a class
+ * Hull & deck paths of a class
  * @typedef {Object} HullPaths
  */
 
@@ -104,7 +104,7 @@ const paths = new Map<string, HullPaths>()
  * Paths of a class at a length, cached
  * @param {NavalHull} hull - Class
  * @param {number} length - Squares, stern to bow
- * @return {HullPaths} - Rim and deck
+ * @return {HullPaths} - Rim & deck
  */
 
 export const hullPathsOf = ({ outline, beam }: NavalHull, length: number): HullPaths => {

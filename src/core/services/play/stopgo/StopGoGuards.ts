@@ -20,7 +20,7 @@ export const refuse = (refusal: StopGoRefusal): never => {
 }
 
 /**
- * Guards of any move: race running and turn seen
+ * Guards of any move: race running & turn seen
  * @param {StopGoLockedTable} table - Table
  * @param {Record<string, unknown>} raw - Body
  * @return {void}

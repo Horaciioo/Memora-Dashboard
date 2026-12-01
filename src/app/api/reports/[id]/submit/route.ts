@@ -11,7 +11,7 @@ export const POST = createProtectedRoute({
   permission: Permissions.AcademyReviewWrite,
   descriptor: { summary: 'Submit a check-in for decision', tags: ['academy'] },
   handler: async ({ params, session, access }) => {
-    // Account written and every competency graded first
+    // Account written & every competency graded first
     await assertReviewComplete(params.id)
     const reviews = await submitReview(params.id, academyScope(session, access))
     await afterReviewSubmitted(params.id, session.id)

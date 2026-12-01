@@ -88,7 +88,7 @@ export const toCampaign = (row: CampaignRow | null): SessionRecruitment | null =
 /**
  * Shape one session row
  * @param {Map<string, number>} numbers - Session ranks
- * @param {object} row - Session row with its referents and counts
+ * @param {object} row - Session row with its referents & counts
  * @return {SessionSummary} - Session summary
  */
 

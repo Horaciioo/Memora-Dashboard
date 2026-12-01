@@ -4,7 +4,7 @@ import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 
 const { pop, reappear, drop } = GOLF_SCENE
 
-// Contact kinds and their gain
+// Contact kinds & their gain
 const POP_GAINS: Partial<Record<GolfEventKind, number>> = {
   wall: pop.wall,
   ball: pop.hit,
@@ -22,7 +22,7 @@ const REAPPEAR_KINDS: GolfEventKind[] = ['portal', 'vortex']
  * @param {GolfMotionTrack} track - Track
  * @param {string} id - Ball
  * @param {number} now - Local ms
- * @return {ReturnType<typeof recentEvent>} - Event and age
+ * @return {ReturnType<typeof recentEvent>} - Event & age
  */
 
 const recentContact = (track: GolfMotionTrack, id: string, now: number) =>

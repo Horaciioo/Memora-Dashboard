@@ -10,7 +10,7 @@ import { PUSH_COPY } from '@/declarations/pwa/copy'
 import type { PushDeviceView, PushSettingsView } from '@/types/system/push'
 
 /**
- * Push families and devices of the member
+ * Push families & devices of the member
  * @typedef {Object} PushSettingsState
  * @property {PushCategoryName[]} muted - Silenced families
  * @property {PushDeviceView[]} devices - Subscribed browsers
@@ -34,7 +34,7 @@ export interface PushSettingsState {
 /**
  * Drive the push settings, each gesture settling on screen first
  * @param {PushSettingsView} initial - Settings resolved server-side
- * @return {PushSettingsState} - State and gestures
+ * @return {PushSettingsState} - State & gestures
  */
 
 export const usePushSettings = (initial: PushSettingsView): PushSettingsState => {

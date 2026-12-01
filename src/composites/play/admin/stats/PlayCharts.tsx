@@ -17,8 +17,8 @@ const WIDTH = 100
 const HEIGHT = 40
 
 /**
- * Column chart, the pointer lights one column and dims the others
- * @param {PlayChartProps} props - Values and scrubbing
+ * Column chart, the pointer lights one column & dims the others
+ * @param {PlayChartProps} props - Values & scrubbing
  * @return {JSX.Element}
  */
 
@@ -51,7 +51,7 @@ export const PlayBars = ({ values, active, onActive, labels }: PlayChartProps) =
 
 /**
  * Area line chart, a dot follows the pointer
- * @param {PlayChartProps} props - Values and scrubbing
+ * @param {PlayChartProps} props - Values & scrubbing
  * @return {JSX.Element}
  */
 

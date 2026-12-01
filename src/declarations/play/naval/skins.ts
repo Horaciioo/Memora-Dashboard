@@ -23,7 +23,7 @@ export interface NavalSkin extends NavalFleetColours {
 }
 
 /**
- * Colours of the water and its marks
+ * Colours of the water & its marks
  * @type {Object}
  */
 

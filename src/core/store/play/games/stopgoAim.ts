@@ -3,7 +3,7 @@
 import { create } from 'zustand'
 
 /**
- * Stop and Go aim store, rivals a card may hit and the ones already picked
+ * Stop & Go aim store, rivals a card may hit & the ones already picked
  * @typedef {Object} StopGoAimStore
  * @property {string[]} aimable - Rivals in reach
  * @property {string[]} picked - Rivals marked

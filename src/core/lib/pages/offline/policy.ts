@@ -4,7 +4,7 @@ import { DAY_MS } from '@/utils/constants/time'
 /**
  * Page kept on this device
  * @typedef {Object} OfflineEntry
- * @property {string} key - Account and page
+ * @property {string} key - Account & page
  * @property {string} accountId - Owner of the copy
  * @property {PageDetail} page - Last read copy
  * @property {string} savedAt - When it was kept

@@ -103,7 +103,7 @@ export const notify = async (input: NotificationInput): Promise<void> => {
 }
 
 /**
- * Hand fresh rows to open pages and devices, a lost push never fails the write that raised it
+ * Hand fresh rows to open pages & devices, a lost push never fails the write that raised it
  * @param {Prisma.NotificationGetPayload<object>[]} rows - Rows just written
  * @param {string | null} actorId - Who caused them
  * @return {Promise<void>} - Pushed
@@ -129,7 +129,7 @@ const pushNotifications = async (
     )
   )
 
-  // Phones and closed tabs hear it through their push service
+  // Phones & closed tabs hear it through their push service
   await queuePushes(rows.map((row) => row.id)).catch((error: unknown) =>
     logger.warn('[push] queueing failed', error)
   )
@@ -183,11 +183,11 @@ export const countUnread = (accountId: string): Promise<number> =>
   prisma.notification.count({ where: { recipientId: accountId, ...stillUnread() } })
 
 /**
- * Read one page of notifications and its badge in a single round trip
+ * Read one page of notifications & its badge in a single round trip
  * @param {string} accountId - Account identifier
  * @param {number} [take] - Entry count
  * @param {string} [before] - Identifier of the last entry already held, the page follows it
- * @return {Promise<NotificationFeed>} - Entries, unopened count and whether more wait
+ * @return {Promise<NotificationFeed>} - Entries, unopened count & whether more wait
  */
 
 export const readNotifications = async (

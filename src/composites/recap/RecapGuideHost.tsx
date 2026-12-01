@@ -42,7 +42,7 @@ const FALLBACK_RIGHT_PX = 376
 // Height reserved for the bubble when it sits above the part
 const BUBBLE_H_PX = 150
 
-// Room between the part and the bubble
+// Room between the part & the bubble
 const BUBBLE_GAP_PX = 12
 
 // Where the bubble stands: under the lit part, above when there is no room, in the corner with none
@@ -58,7 +58,7 @@ const place = (box: ReturnType<typeof toBox> | null) => {
 
 /**
  * Takes the member to the page Memora speaks about, switching with a short animation,
- * rings what concerns them and ends the stop a few seconds after they act on it
+ * rings what concerns them & ends the stop a few seconds after they act on it
  * @return {JSX.Element | null}
  */
 
@@ -133,7 +133,7 @@ export const RecapGuideHost = () => {
           return
         }
 
-        // Nothing to ring, the page is shown and Memora waits for the member
+        // Nothing to ring, the page is shown & Memora waits for the member
         arrive()
         return
       }

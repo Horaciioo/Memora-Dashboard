@@ -46,7 +46,7 @@ const toWhere = (params: URLSearchParams): Prisma.ActivityLogWhereInput => {
 /**
  * One page of the Play journal, newest first
  * @param {URLSearchParams} params - Query string: q, period, type, player, page
- * @return {Promise<PlayAdminLogPage>} - Lines and page count
+ * @return {Promise<PlayAdminLogPage>} - Lines & page count
  */
 
 export const readPlayAdminLogPage = async (params: URLSearchParams): Promise<PlayAdminLogPage> => {
@@ -83,7 +83,7 @@ export const readPlayAdminLogPage = async (params: URLSearchParams): Promise<Pla
 
 /**
  * Figures above the Play journal
- * @return {Promise<PlayAdminLogStats>} - Day and week counts
+ * @return {Promise<PlayAdminLogStats>} - Day & week counts
  */
 
 export const readPlayAdminLogStats = async (): Promise<PlayAdminLogStats> => {

@@ -40,7 +40,7 @@ export interface RecruitmentLiveHandlers {
 }
 
 /**
- * Follow a session over the socket, what other tabs and members do lands without a reload
+ * Follow a session over the socket, what other tabs & members do lands without a reload
  * @param {string} sessionId - Session
  * @param {RecruitmentLiveHandlers} handlers - Reactions
  * @return {void}

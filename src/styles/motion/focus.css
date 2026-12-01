@@ -106,7 +106,7 @@
   animation: gold-sweep 3.5s linear infinite;
 }
 
-/* Team name: its own bright tone, a band of light and a soft halo */
+/* Team name: its own bright tone, a band of light & a soft halo */
 .team-shimmer {
   background: linear-gradient(
     100deg,

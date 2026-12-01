@@ -22,7 +22,7 @@ import { SECOND_MS } from '@/utils/constants/time'
 
 const { ice } = GOLF_SCENE
 
-// Shader hooks: the sheet grows from the caster and glows at its front
+// Shader hooks: the sheet grows from the caster & glows at its front
 const FRONT_VERTEX = {
   head: '#include <common>\nvarying vec3 vIcePos;',
   body: '#include <begin_vertex>\nvIcePos = (modelMatrix * vec4(transformed, 1.0)).xyz;',
@@ -125,7 +125,7 @@ export const GolfIce = ({
     [map, env]
   )
 
-  // Front and glow wired into the standard shader
+  // Front & glow wired into the standard shader
   const hook = (shader: WebGLProgramParametersWithUniforms) => {
     Object.assign(shader.uniforms, uniforms)
     shader.vertexShader = shader.vertexShader

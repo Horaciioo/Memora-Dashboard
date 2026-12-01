@@ -21,7 +21,7 @@ export const DERANK_FUNCTIONS: Readonly<Record<string, string>> = {
 }
 
 /**
- * Wording of the derank announcement, singular and plural
+ * Wording of the derank announcement, singular & plural
  * @type {Record<string, string>}
  */
 

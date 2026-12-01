@@ -38,7 +38,7 @@ export interface GolfFreeBox {
 }
 
 /**
- * Camera and ball spots shared inside the canvas
+ * Camera & ball spots shared inside the canvas
  * @typedef {Object} GolfRig
  */
 
@@ -49,7 +49,7 @@ export interface GolfRig {
   // Height angle above the ground
   pitch: number
   isOverview: boolean
-  // Held keys, turn and zoom
+  // Held keys, turn & zoom
   turn: number
   zoom: number
   // Held keys, climb
@@ -144,7 +144,7 @@ export const clampFreeSpeed = (speed: number): number =>
   Math.min(freeCamera.maxSpeed, Math.max(freeCamera.minSpeed, speed))
 
 /**
- * Ahead and right of a yaw, flat on the ground
+ * Ahead & right of a yaw, flat on the ground
  * @param {number} yaw - Look direction
  * @return {{ ahead: [number, number], right: [number, number] }} - Unit x z
  */
@@ -155,7 +155,7 @@ export const flatAxes = (yaw: number): { ahead: [number, number]; right: [number
 })
 
 /**
- * Centre and reach of the whole hole
+ * Centre & reach of the whole hole
  * @param {GolfHole} hole - Hole
  * @return {{ center: Vector3, reach: number }} - Overview frame
  */
@@ -202,7 +202,7 @@ export const clampDistance = (distance: number): number =>
   Math.min(camera.maxDistance, Math.max(camera.minDistance, distance))
 
 /**
- * Height angle kept above the ground and below the zenith
+ * Height angle kept above the ground & below the zenith
  * @param {number} pitch - Asked angle
  * @return {number} - Bounded angle
  */

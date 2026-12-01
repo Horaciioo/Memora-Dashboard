@@ -1,4 +1,4 @@
-/* First visit: the lobes of a brain fly in from afar and lock together, the membranes keep stretching while the app loads, then they burst outward and an iris opens on the app */
+/* First visit: the lobes of a brain fly in from afar & lock together, the membranes keep stretching while the app loads, then they burst outward & an iris opens on the app */
 /* Armed by the head script, hidden otherwise */
 .splash {
   position: fixed;
@@ -73,7 +73,7 @@ html[data-splash] .splash {
   }
 }
 
-/* An iris opens from the centre of the brain and uncovers the app */
+/* An iris opens from the centre of the brain & uncovers the app */
 @property --iris {
   syntax: '<percentage>';
   inherits: false;
@@ -147,7 +147,7 @@ html[data-splash] .splash {
   }
 }
 
-/* Each lobe flies in from afar with a spin, overshoots, locks, then its membrane keeps stretching and folding back */
+/* Each lobe flies in from afar with a spin, overshoots, locks, then its membrane keeps stretching & folding back */
 .splash-piece {
   animation:
     splash-piece-in 1300ms cubic-bezier(0.22, 1.25, 0.4, 1) calc(250ms + var(--o) * 650ms) both,
@@ -189,7 +189,7 @@ html[data-splash] .splash {
   }
 }
 
-/* The membranes burst outward from the centre, left to right, and dissolve */
+/* The membranes burst outward from the centre, left to right, & dissolve */
 .splash[data-phase='exit'] .splash-piece {
   animation: splash-burst 1400ms cubic-bezier(0.5, 0, 0.7, 0.4) calc(var(--o) * 280ms) forwards;
 }

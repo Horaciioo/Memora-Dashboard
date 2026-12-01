@@ -19,7 +19,7 @@ export interface CroquisHudProps {
 
 /**
  * Croquis HUD: round, clock, drawer, place, players
- * @param {CroquisHudProps} props - Board and table
+ * @param {CroquisHudProps} props - Board & table
  * @return {JSX.Element}
  */
 

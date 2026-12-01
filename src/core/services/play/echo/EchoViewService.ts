@@ -26,7 +26,7 @@ export const echoBoards = async (session: EngineSession) => {
   const round = game?.round ?? 1
   const current = finds.filter((entry) => entry.round === round)
 
-  // Everyone seated, plus whoever scored and left
+  // Everyone seated, plus whoever scored & left
   const accounts = [...new Set([...session.players, ...finds.map((entry) => entry.accountId)])]
   const players = accounts.map((accountId) => {
     const mine = finds.filter((entry) => entry.accountId === accountId)

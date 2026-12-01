@@ -11,7 +11,7 @@ import { SECOND_MS } from '@/utils/constants/time'
 /**
  * Refuse when the row moved since its preview
  * @param {HandlerContext} context - Handler context
- * @param {string} target - Entity and identifier
+ * @param {string} target - Entity & identifier
  * @param {Record<string, unknown>} current - Row now, plain
  * @return {Promise<void>} - Throws when changed
  */

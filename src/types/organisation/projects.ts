@@ -25,7 +25,7 @@ import type { MeetingSummary } from '@/types/organisation/meetings'
  * @property {string | null} deadline - ISO deadline
  * @property {boolean} isOverdue - Deadline gone by, work not done
  * @property {number} position - Order inside its column
- * @property {boolean} isSystem - Opened by the system for a recruitment and its academy
+ * @property {boolean} isSystem - Opened by the system for a recruitment & its academy
  * @property {boolean} isSeries - Opened for a series of annual reviews, deleted with everything it made
  * @property {number} communicationCount - Announcements written
  * @property {number} taskCount - Tasks attached

@@ -9,13 +9,13 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { entityFeedback } from '@/declarations/ui/copy'
 
 /**
- * Live state and mutations
+ * Live state & mutations
  * @typedef {Object} LiveRemoval
  * @property {string | null} target - Live awaiting confirmation
  * @property {boolean} isSaving - Erasure in flight
  * @property {(id: string) => void} ask - Opens the confirmation
  * @property {() => void} cancel - Closes it
- * @property {() => Promise<void>} confirm - Erases the live and all its data
+ * @property {() => Promise<void>} confirm - Erases the live & all its data
  */
 
 export interface LiveRemoval {
@@ -28,7 +28,7 @@ export interface LiveRemoval {
 
 /**
  * Erasure of a finished live, shared by every list showing one
- * @return {LiveRemoval} - State and handlers
+ * @return {LiveRemoval} - State & handlers
  */
 
 export const useLiveRemoval = (): LiveRemoval => {

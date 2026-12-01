@@ -79,7 +79,7 @@ const GolfBoost = ({ hole, pad, index, plate, chevrons, tint, motionRef }: GolfB
 
 /**
  * Boost plate decal on each boost slab
- * @param {Object} props - Hole and colours
+ * @param {Object} props - Hole & colours
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours
  * @param {RefObject<GolfMotion>} props.motionRef - Motion

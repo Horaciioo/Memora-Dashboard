@@ -21,8 +21,8 @@ export interface SanctionBoxProps {
 
 /**
  * The sanctions box of the panel for one offence: the Livecon laid over the table falls level by
- * level, slowly, and the table hardens under it. Clicking the Livecon moves it on by hand
- * @param {SanctionBoxProps} props - Offence and its levels declared in code
+ * level, slowly, & the table hardens under it. Clicking the Livecon moves it on by hand
+ * @param {SanctionBoxProps} props - Offence & its levels declared in code
  * @return {JSX.Element}
  */
 

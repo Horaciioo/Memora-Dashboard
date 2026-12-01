@@ -37,7 +37,7 @@ export const ACTION_COPY = {
 } as const
 
 /**
- * Shared table and list headers
+ * Shared table & list headers
  * @type {Record<string, string>}
  */
 

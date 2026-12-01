@@ -20,7 +20,7 @@ interface Reading {
   frames: number
 }
 
-// Counts frames and ticks, one state change per second, nothing while closed
+// Counts frames & ticks, one state change per second, nothing while closed
 const Readout = ({ client }: { client: ConcordatClientState }) => {
   const [reading, setReading] = useState<Reading | null>(null)
   const latest = useRef(client)
@@ -82,7 +82,7 @@ const Readout = ({ client }: { client: ConcordatClientState }) => {
 }
 
 /**
- * Speed readout: ticks and frames per second, measured only while open
+ * Speed readout: ticks & frames per second, measured only while open
  * @param {Object} props - Game
  * @param {ConcordatClientState} props.client - Live game
  * @return {JSX.Element | null}

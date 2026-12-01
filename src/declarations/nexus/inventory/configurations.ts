@@ -96,7 +96,7 @@ export const CONFIGURATION_FILES: Record<ConfigurationFolder, string[]> = {
 }
 
 /**
- * Files an overlay may change, security and infrastructure ones stay out
+ * Files an overlay may change, security & infrastructure ones stay out
  * @type {string[]}
  */
 

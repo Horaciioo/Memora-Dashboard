@@ -25,7 +25,7 @@ const TABS = { requests: 'requests', form: 'form' } as const
 
 /**
  * Tabs of the Déban. page, the open one lives in the address
- * @param {UnbanBoardProps} props - Perimeter, rights and the switch of the public side
+ * @param {UnbanBoardProps} props - Perimeter, rights & the switch of the public side
  * @return {JSX.Element}
  */
 

@@ -10,11 +10,11 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import type { ViewerComment } from '@/types/live/viewers'
 
 /**
- * Comments kept on a viewer, and the way to add one
+ * Comments kept on a viewer, & the way to add one
  * @param {string | null} liveId - Live, none off a real live
  * @param {string} chatterId - Viewer
  * @param {string} login - Viewer login
- * @return {Object} - Comments, saving state and add
+ * @return {Object} - Comments, saving state & add
  */
 
 export const useViewerComments = (liveId: string | null, chatterId: string, login: string) => {

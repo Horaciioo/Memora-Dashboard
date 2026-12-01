@@ -657,7 +657,7 @@ model DiscordToken {
   @@map("discord_tokens")
 }
 
-// Per-account override on top of role and function grants
+// Per-account override on top of role & function grants
 model AccountPermission {
   id         String           @id @default(cuid())
   accountId  String
@@ -697,7 +697,7 @@ model GrantMigration {
   @@map("grant_migrations")
 }
 
-// Colour and glyph override of a hierarchy level, edited from the access console
+// Colour & glyph override of a hierarchy level, edited from the access console
 model RoleAppearance {
   role   MemberRole @id
   accent String?
@@ -707,7 +707,7 @@ model RoleAppearance {
 }
 
 // Extra permissions carried by a moderation function
-// Function held by an account, as many primary and secondary ones as it carries
+// Function held by an account, as many primary & secondary ones as it carries
 model AccountFunction {
   id         String   @id @default(cuid())
   accountId  String
@@ -748,7 +748,7 @@ model Youtuber {
   logoUrl       String?
   // First banner of the bank, kept for the readers of a single banner
   bannerUrl     String?
-  // Faded banner of the moderators and live views
+  // Faded banner of the moderators & live views
   fadeBannerUrl String?
   position      Int      @default(0)
   archived      Boolean  @default(false)
@@ -929,7 +929,7 @@ model WorkflowState {
   @@map("workflow_states")
 }
 
-// Urgency level shared by projects and tasks
+// Urgency level shared by projects & tasks
 model Priority {
   id        String   @id @default(cuid())
   name      String   @unique
@@ -1010,7 +1010,7 @@ model Project {
   updatedById          String?
   position             Int       @default(0)
   archived             Boolean   @default(false)
-  // Set on the project the system opens for a recruitment and the academy it feeds
+  // Set on the project the system opens for a recruitment & the academy it feeds
   systemKey            String?   @unique
   recruitmentSessionId String?   @unique
   academySessionId     String?   @unique
@@ -1107,7 +1107,7 @@ model Task {
   updatedById String?
   position    Int       @default(0)
   archived    Boolean   @default(false)
-  // Set on tasks the system opens and closes by itself, with the page they lead to
+  // Set on tasks the system opens & closes by itself, with the page they lead to
   systemKey   String?   @unique
   href        String?
   createdAt   DateTime  @default(now())
@@ -1283,7 +1283,7 @@ model SocialNetwork {
   @@map("social_networks")
 }
 
-// Health or private constraint a member volunteers, encrypted at rest and theirs to erase
+// Health or private constraint a member volunteers, encrypted at rest & theirs to erase
 model AccountConstraint {
   id        String         @id @default(cuid())
   accountId String
@@ -1329,7 +1329,7 @@ model SkillCategory {
   @@map("skill_categories")
 }
 
-// One competency a junior is graded on, scoped by function and dispositif
+// One competency a junior is graded on, scoped by function & dispositif
 model Skill {
   id           String   @id @default(cuid())
   name         String
@@ -1475,7 +1475,7 @@ model TrainingRecord {
   abandonedAt DateTime?
   juniorId    String?
   note        String?
-  // Answer and score of each exercise of an interactive course
+  // Answer & score of each exercise of an interactive course
   progress    Json?
   createdAt   DateTime       @default(now())
   updatedAt   DateTime       @updatedAt
@@ -1490,7 +1490,7 @@ model TrainingRecord {
   @@map("training_records")
 }
 
-// What a learner thought of a course, read by the administration and the responsables only
+// What a learner thought of a course, read by the administration & the responsables only
 model TrainingFeedback {
   id         String   @id @default(cuid())
   trainingId String
@@ -1764,7 +1764,7 @@ model AcademyComment {
   @@map("academy_comments")
 }
 
-// Written trace of one voice check-in held with a junior, and the support of the decision
+// Written trace of one voice check-in held with a junior, & the support of the decision
 // that authorises the following stage
 model AcademyReview {
   id              String        @id @default(cuid())
@@ -1829,7 +1829,7 @@ model EventTemplate {
   platform        LivePlatform?
   // Function whose team a team meeting convenes
   functionName    String?
-  // Weekday (1 = Monday) and wall clock a model proposes
+  // Weekday (1 = Monday) & wall clock a model proposes
   weekday         Int?
   startTime       String?
   position        Int              @default(0)
@@ -1965,7 +1965,7 @@ model LiveconEntry {
   @@map("livecon_entries")
 }
 
-// Discord identifier Memora knows, typed and named, collected or entered by hand
+// Discord identifier Memora knows, typed & named, collected or entered by hand
 model DiscordIdentifier {
   id         String        @id @default(cuid())
   discordId  String        @unique
@@ -2101,7 +2101,7 @@ model ModerationAction {
   // Livecon level in force at the time
   liveconLevel         Int?
   messageExcerpt       String?
-  // Panel offence and rung the gesture applied, none when made by hand
+  // Panel offence & rung the gesture applied, none when made by hand
   offenseId            String?
   rung                 Int?
   // Member followed in Focus mode, the gesture made in their place
@@ -2228,7 +2228,7 @@ model ViewerComment {
   @@map("viewer_comments")
 }
 
-// Watch word the team shares on a channel, shown on the live and sanctioning nothing
+// Watch word the team shares on a channel, shown on the live & sanctioning nothing
 model ModSharedWord {
   id         String   @id @default(cuid())
   youtuberId String
@@ -2340,7 +2340,7 @@ model ViewerChatStat {
   @@map("viewer_chat_stats")
 }
 
-// Mod View choices of a moderator, one row for the account and one per channel
+// Mod View choices of a moderator, one row for the account & one per channel
 model ModViewPreference {
   accountId String
   // Empty for the account, the creator identifier for a channel
@@ -2493,7 +2493,7 @@ enum SanctionKind {
   REPORT
 }
 
-// Surface a panel moderates, each with its own tools and commands
+// Surface a panel moderates, each with its own tools & commands
 enum SanctionPanel {
   TWITCH
   YOUTUBE
@@ -2632,7 +2632,7 @@ enum RecruitmentOwner {
   BOTH
 }
 
-// Campaign opened for one creator and one function, announced outside then held on Discord
+// Campaign opened for one creator & one function, announced outside then held on Discord
 model RecruitmentSession {
   id                  String              @id @default(cuid())
   youtuberId          String
@@ -2727,7 +2727,7 @@ model RecruitmentObserver {
   @@map("recruitment_observers")
 }
 
-// Applicant of one campaign, held by their Discord identifier and never given an account
+// Applicant of one campaign, held by their Discord identifier & never given an account
 model RecruitmentCandidate {
   id                 String    @id @default(cuid())
   sessionId          String
@@ -2956,7 +2956,7 @@ model UnbanRequest {
   votes       UnbanVote[]
   mails       MailDelivery[]
 
-  // One open request per person and server, a partial unique index written by hand in the migration: (youtuberId, discordId) WHERE status IN (PENDING, IN_REVIEW)
+  // One open request per person & server, a partial unique index written by hand in the migration: (youtuberId, discordId) WHERE status IN (PENDING, IN_REVIEW)
   @@index([youtuberId, status, submittedAt])
   @@index([discordId])
   @@index([assigneeId, status])
@@ -3010,7 +3010,7 @@ model UnbanVote {
   request UnbanRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
   voter   Account      @relation(fields: [voterId], references: [id], onDelete: Cascade)
 
-  // One opinion per moderator and request
+  // One opinion per moderator & request
   @@unique([requestId, voterId])
   @@map("unban_votes")
 }
@@ -3059,7 +3059,7 @@ model RecruitmentOutcome {
   @@map("recruitment_outcomes")
 }
 
-// Question of the interview script, narrowed to the creators and functions it fits
+// Question of the interview script, narrowed to the creators & functions it fits
 model RecruitmentQuestion {
   id         String   @id @default(cuid())
   prompt     String
@@ -3262,7 +3262,7 @@ model PlaySession {
   tournamentIndex Int?
   // Game this one replays with the same table
   rematchOfId     String?           @unique
-  // Private games hide from the lists and open with a code
+  // Private games hide from the lists & open with a code
   visibility      PlayVisibility    @default(PUBLIC)
   joinCode        String?           @unique
   // Choices of the host, shaped by the game
@@ -3408,7 +3408,7 @@ enum PlayNoticeKind {
   FINISHED
 }
 
-// A member following a game, told when it starts and ends
+// A member following a game, told when it starts & ends
 model PlayFollow {
   id        String   @id @default(cuid())
   accountId String
@@ -3639,7 +3639,7 @@ model BaccalaureatVote {
   @@map("play_baccalaureat_votes")
 }
 
-// Bomb Party table: the bomb, its prompt and whose turn it is
+// Bomb Party table: the bomb, its prompt & whose turn it is
 model BombGame {
   sessionId  String    @id
   prompt     String
@@ -3664,7 +3664,7 @@ model BombGame {
   @@map("play_bomb_games")
 }
 
-// A player around the bomb, lives and bonus letters
+// A player around the bomb, lives & bonus letters
 model BombPlayer {
   id           String    @id @default(cuid())
   sessionId    String
@@ -3708,7 +3708,7 @@ model BombMove {
   @@map("play_bomb_moves")
 }
 
-// Golf table: the hole in play, its clock and what lies on the course
+// Golf table: the hole in play, its clock & what lies on the course
 model GolfGame {
   sessionId String    @id
   hole      Int       @default(0)
@@ -3719,7 +3719,7 @@ model GolfGame {
   closedAt  DateTime?
   // Server ms each orb comes back
   orbs      Json      @default("[]")
-  // Bumpers and tornados laid by players
+  // Bumpers & tornados laid by players
   hazards   Json      @default("[]")
   // Bumped on every move, the newest board wins
   rev       Int       @default(0)
@@ -3730,7 +3730,7 @@ model GolfGame {
   @@map("play_golf_games")
 }
 
-// A ball on the course, its card and its powers
+// A ball on the course, its card & its powers
 model GolfPlayer {
   id        String    @id @default(cuid())
   sessionId String
@@ -3762,7 +3762,7 @@ enum GolfMoveKind {
   FALL
 }
 
-// A stroke and its tracks, a ball holed, a power played or a fall
+// A stroke & its tracks, a ball holed, a power played or a fall
 model GolfMove {
   id        String       @id @default(cuid())
   sessionId String
@@ -3784,7 +3784,7 @@ model GolfMove {
   @@map("play_golf_moves")
 }
 
-// Ludo table: whose turn, the die on the table and the turn clock
+// Ludo table: whose turn, the die on the table & the turn clock
 model LudoGame {
   sessionId  String   @id
   turnId     String
@@ -3805,7 +3805,7 @@ model LudoGame {
   @@map("play_ludo_games")
 }
 
-// A colour at the table and its pawns
+// A colour at the table & its pawns
 model LudoPlayer {
   id         String    @id @default(cuid())
   sessionId  String
@@ -3901,7 +3901,7 @@ enum NavalShotResult {
   CLEAR
 }
 
-// Naval table: stage, clocks and the revision of the newest change
+// Naval table: stage, clocks & the revision of the newest change
 model NavalGame {
   sessionId   String     @id
   phase       NavalPhase @default(PLACEMENT)
@@ -3916,7 +3916,7 @@ model NavalGame {
   @@map("play_naval_games")
 }
 
-// A captain, their secret fleet and their standing
+// A captain, their secret fleet & their standing
 model NavalPlayer {
   id           String    @id @default(cuid())
   sessionId    String
@@ -3997,7 +3997,7 @@ enum PageShareScope {
   ACCOUNT
 }
 
-// Private page of the block editor, readable by its owner and its shares only
+// Private page of the block editor, readable by its owner & its shares only
 model Page {
   // Random v4, never guessable from another id
   id            String    @id @default(uuid())
@@ -4245,7 +4245,7 @@ model PlayGroupMessage {
 model PlayGroupQuest {
   id          String    @id @default(cuid())
   groupId     String
-  // Template key, target and XP are read from code
+  // Template key, target & XP are read from code
   key         String
   startedAt   DateTime  @default(now())
   // Set once, when the reward is paid to the members present at the start
@@ -4328,7 +4328,7 @@ model NexusAttempt {
   @@map("nexus_attempts")
 }
 
-// Pause after too many failures, one row per account and address
+// Pause after too many failures, one row per account & address
 model NexusLockout {
   key       String   @id
   until     DateTime
@@ -4359,7 +4359,7 @@ model NexusAudit {
   status         NexusAuditStatus
   // Pipeline step that refused
   refusal        String?
-  // Entity and identifier aimed at
+  // Entity & identifier aimed at
   target         String?
   before         Json?
   after          Json?
@@ -4397,7 +4397,7 @@ enum ErrorSource {
 // Errors grouped by fingerprint, read by the console only
 model ErrorEvent {
   id          String        @id @default(cuid())
-  // Route, normalised message and first frame
+  // Route, normalised message & first frame
   fingerprint String        @unique
   occurrences Int           @default(1)
   firstAt     DateTime      @default(now())
@@ -4413,9 +4413,9 @@ model ErrorEvent {
   traceId     String?
   message     String
   stack       String?
-  // Cause chain and database code
+  // Cause chain & database code
   rootCause   String?
-  // Masked and bounded
+  // Masked & bounded
   context     Json?
   resolvedAt  DateTime?
 
@@ -4430,7 +4430,7 @@ model ErrorEvent {
 // Setting the owner changed from the console, applied at the next start
 model ConfigOverride {
   id          String    @id @default(cuid())
-  // Folder and file, such as system/realtime
+  // Folder & file, such as system/realtime
   category    String
   // Dotted key inside the file
   path        String
@@ -4457,7 +4457,7 @@ model SystemFlag {
   @@map("system_flags")
 }
 
-// Jumble table: the scrambled word of the round and its clock
+// Jumble table: the scrambled word of the round & its clock
 model JumbleGame {
   sessionId   String    @id
   // Round in play, from one
@@ -4506,12 +4506,12 @@ model JumbleRound {
   @@map("play_jumble_rounds")
 }
 
-// Echo table: the deal of the round and its clock
+// Echo table: the deal of the round & its clock
 model EchoGame {
   sessionId   String    @id
   // Round in play, from one
   round       Int
-  // Center card, a card per player and the layout seed
+  // Center card, a card per player & the layout seed
   deal        Json
   // Moment each player may try again after a miss
   locks       Json      @default("{}")
@@ -4549,12 +4549,12 @@ model EchoFind {
   @@map("play_echo_finds")
 }
 
-// Glitch table: the seed of the two pictures and the clock of the round
+// Glitch table: the seed of the two pictures & the clock of the round
 model GlitchGame {
   sessionId   String    @id
   // Round in play, from one
   round       Int
-  // Draws both pictures and their differences, never sent as is
+  // Draws both pictures & their differences, never sent as is
   seed        Int
   startsAt    DateTime
   endsAt      DateTime
@@ -4594,17 +4594,17 @@ model GlitchProgress {
   @@map("play_glitch_progress")
 }
 
-// Croquis table: the word being drawn, the strokes so far and the clock
+// Croquis table: the word being drawn, the strokes so far & the clock
 model CroquisGame {
   sessionId   String    @id
   // Round in play, from one
   round       Int
-  // Rounds of the whole game, one per drawer and per lap
+  // Rounds of the whole game, one per drawer & per lap
   rounds      Int
   // Drawers in turn, drawn at the start
   order       Json
   drawerId    String
-  // Comparable word and its written form, kept back until the reveal
+  // Comparable word & its written form, kept back until the reveal
   word        String
   display     String
   // Strokes drawn so far, shared with every reader
@@ -4663,22 +4663,22 @@ model CroquisGuess {
   @@map("play_croquis_guesses")
 }
 
-// Suspens table: the secret word, the letters tried and the clocks of the round
+// Suspens table: the secret word, the letters tried & the clocks of the round
 model SuspensGame {
   sessionId   String    @id
   // Round in play, from one
   round       Int
-  // Rounds of the whole game, one per setter and per lap
+  // Rounds of the whole game, one per setter & per lap
   rounds      Int
   // Setters in turn, drawn at the start, also the order of the guessers
   order       Json
   setterId    String
-  // Comparable word and its written form, empty while the setter chooses, kept back until the reveal
+  // Comparable word & its written form, empty while the setter chooses, kept back until the reveal
   word        String?
   display     String?
   // Letters tried so far, capitals
   tried       String[]
-  // Wrong letters, wrong words and missed turns
+  // Wrong letters, wrong words & missed turns
   errors      Int       @default(0)
   // Moves played on the round, tells two turns apart
   turnNo      Int       @default(0)
@@ -4744,7 +4744,7 @@ model SuspensMove {
   @@map("play_suspens_moves")
 }
 
-// Stop & Go table: the secret pile, the discard and the turn clock
+// Stop & Go table: the secret pile, the discard & the turn clock
 model StopGoGame {
   sessionId     String    @id
   // PLAYING or OVER

@@ -78,7 +78,7 @@ const settle = async (key: string, entry: Entry | null): Promise<void> => {
  * Run a write once per key
  * @param {Object} input - Request facts
  * @param {Headers} input.headers - Request headers
- * @param {string} input.scope - Actor and path
+ * @param {string} input.scope - Actor & path
  * @param {() => Promise<T>} input.run - Write to guard
  * @return {Promise<T>} - First answer, replayed
  */

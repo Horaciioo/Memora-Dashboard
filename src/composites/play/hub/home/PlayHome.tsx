@@ -14,7 +14,7 @@ export interface PlayHomeProps {
 
 /**
  * Launcher home
- * @param {PlayHomeProps} props - Catalogue and tables
+ * @param {PlayHomeProps} props - Catalogue & tables
  * @return {JSX.Element}
  */
 

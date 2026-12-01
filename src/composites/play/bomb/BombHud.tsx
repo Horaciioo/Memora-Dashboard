@@ -18,8 +18,8 @@ export interface BombHudProps {
 }
 
 /**
- * Bomb HUD: turn, syllable, fuse, players and bonus letters
- * @param {BombHudProps} props - Board and table
+ * Bomb HUD: turn, syllable, fuse, players & bonus letters
+ * @param {BombHudProps} props - Board & table
  * @return {JSX.Element}
  */
 

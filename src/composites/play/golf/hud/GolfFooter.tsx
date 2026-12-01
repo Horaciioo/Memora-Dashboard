@@ -23,7 +23,7 @@ export interface GolfFooterProps {
 
 /**
  * Bottom of the course: score card, aim gauge or status, power hand
- * @param {GolfFooterProps} props - Player and gestures
+ * @param {GolfFooterProps} props - Player & gestures
  * @return {JSX.Element}
  */
 

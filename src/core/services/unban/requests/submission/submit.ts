@@ -33,7 +33,7 @@ import type { Prisma } from '@prisma/client'
  * What a person sends when they file
  * @typedef {Object} SubmitInput
  * @property {string} slug - Creator segment from the address
- * @property {Record<string, unknown>} body - Answers and reserved fields
+ * @property {Record<string, unknown>} body - Answers & reserved fields
  * @property {UnbanTicket | null} ticket - Ticket of the browser
  */
 
@@ -113,8 +113,8 @@ const freeReference = async (tx: Prisma.TransactionClient): Promise<string> => {
  * Write the request, under a lock on the creator so two sends cannot both open
  * @param {IntegrationCreator} creator - Creator being filed
  * @param {UnbanIdentity} identity - Account filing
- * @param {{ formVersionId: string, answers: UnbanAnswer[], email: string }} filing - Version, answers and address
- * @return {Promise<{ outcome: SubmitOutcome, created: { id: string, youtuberId: string, discordName: string } | null }>} - Outcome and the request when new
+ * @param {{ formVersionId: string, answers: UnbanAnswer[], email: string }} filing - Version, answers & address
+ * @return {Promise<{ outcome: SubmitOutcome, created: { id: string, youtuberId: string, discordName: string } | null }>} - Outcome & the request when new
  */
 
 const fileRequest = (
@@ -125,7 +125,7 @@ const fileRequest = (
   prisma.$transaction(async (tx) => {
     // The second of two simultaneous sends waits here, then finds the first one's request
     await tx.$queryRaw`SELECT id FROM youtubers WHERE id = ${creator.id} FOR UPDATE`
-    // A send that left before the switch was cut and landed after it
+    // A send that left before the switch was cut & landed after it
     if (!(await isFeatureOn(UNBAN_INTAKE_FEATURE))) throw forbidden(UNBAN_ERRORS.intakeClosed)
 
     const open = await tx.unbanRequest.findFirst({
@@ -155,7 +155,7 @@ const fileRequest = (
   })
 
 /**
- * Answer a robot as if it had succeeded, and say so in the journal
+ * Answer a robot as if it had succeeded, & say so in the journal
  * @param {IntegrationCreator} creator - Creator being filed
  * @return {Promise<SubmitOutcome>} - Decoy outcome
  */

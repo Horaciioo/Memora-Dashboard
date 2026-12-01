@@ -20,7 +20,7 @@ export interface BacAnswerCardProps {
 
 /**
  * One cell of the table: the word tinted by its verdict, then ballots or points
- * @param {BacAnswerCardProps} props - Word and state
+ * @param {BacAnswerCardProps} props - Word & state
  * @return {JSX.Element}
  */
 

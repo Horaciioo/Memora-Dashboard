@@ -17,7 +17,7 @@ export interface TourCreator {
 /**
  * Where a member stands in the first visit
  * @typedef {Object} TourState
- * @property {boolean} isIntroSeen - Admission and presentation done
+ * @property {boolean} isIntroSeen - Admission & presentation done
  * @property {string[]} routes - Pages the member is walked through, in order
  * @property {string[]} seen - Pages already explained
  * @property {TourCreator | null} creator - Creator of the member's team

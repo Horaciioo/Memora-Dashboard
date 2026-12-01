@@ -107,7 +107,7 @@ const syncFixedReferences = async (prisma: PrismaClient): Promise<void> => {
 }
 
 /**
- * Write the root administrator and the collections fixed in code
+ * Write the root administrator & the collections fixed in code
  * @return {Promise<void>} - Seeded
  */
 

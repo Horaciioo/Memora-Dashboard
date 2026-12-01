@@ -26,8 +26,8 @@ const boostTimeLeft = (until: string): string => {
 }
 
 /**
- * One XP ladder: level chips on both ends and a bar that fills on its own
- * @param {PlayXpBarProps} props - Title, standing before and after, XP gained
+ * One XP ladder: level chips on both ends & a bar that fills on its own
+ * @param {PlayXpBarProps} props - Title, standing before & after, XP gained
  * @return {JSX.Element}
  */
 

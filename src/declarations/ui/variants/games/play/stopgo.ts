@@ -9,7 +9,7 @@ import { SETUP_ROAD } from '@/declarations/ui/variants/games/play/shared'
 export const STOPGO_SETUP = setupStyles(SETUP_ROAD)
 
 /**
- * Card face and its states
+ * Card face & its states
  * @type {Record<string, string>}
  */
 
@@ -34,7 +34,7 @@ export const STOPGO_CARD = {
 } as const
 
 /**
- * Hand, tray, panels and invites
+ * Hand, tray, panels & invites
  * @type {Record<string, string>}
  */
 
@@ -112,7 +112,7 @@ export const STOPGO_FX_ANCHORS = {
 } as const
 
 /**
- * Result screen: podium, then the race strip and the sealed cards
+ * Result screen: podium, then the race strip & the sealed cards
  * @type {Record<string, string>}
  */
 

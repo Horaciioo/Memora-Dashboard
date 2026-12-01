@@ -32,7 +32,7 @@ export interface ViewerSanctionsProps {
 
 /**
  * Sanctions at hand, grouped by kind
- * @param {ViewerSanctionsProps} props - Viewer, gate and runner
+ * @param {ViewerSanctionsProps} props - Viewer, gate & runner
  * @return {JSX.Element}
  */
 

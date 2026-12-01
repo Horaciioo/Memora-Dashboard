@@ -34,7 +34,7 @@ const STAMP_INTERVAL_MS = DAY_MS
 
 /**
  * Map an account row to its session shape
- * @param {SessionAccount} account - Account row with its creators and functions
+ * @param {SessionAccount} account - Account row with its creators & functions
  * @return {Promise<SessionUser>} - Session user
  */
 

@@ -21,7 +21,7 @@ const dummy = new Object3D()
 
 /**
  * Air rushing up while a ball drops back, dust ring on impact, one draw call
- * @param {Object} props - Pose and colours
+ * @param {Object} props - Pose & colours
  * @param {RefObject<GolfRespawnPose | null>} props.poseRef - Ball coming back
  * @param {GolfPaint} props.paint - Colours
  * @return {JSX.Element}

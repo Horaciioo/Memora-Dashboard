@@ -28,7 +28,7 @@ export interface NotificationEntry {
 }
 
 /**
- * One page of notifications and the badge that goes with it
+ * One page of notifications & the badge that goes with it
  * @typedef {Object} NotificationFeed
  * @property {NotificationEntry[]} entries - Newest first
  * @property {number} unread - Unopened count

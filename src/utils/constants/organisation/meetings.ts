@@ -35,7 +35,7 @@ export const AttendanceStatuses = {
 } as const
 
 /**
- * What a live comes to for a member once gestures and leave are read
+ * What a live comes to for a member once gestures & leave are read
  * @type {Record<string, string>}
  */
 

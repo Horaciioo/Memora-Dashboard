@@ -27,7 +27,7 @@ export interface Inbound {
 }
 
 /**
- * Missiles on their way to my land, one per sender and kind with the nearest impact
+ * Missiles on their way to my land, one per sender & kind with the nearest impact
  * @param {ConcordatClientState} client - Live game
  * @return {Inbound[]}
  */
@@ -53,7 +53,7 @@ export interface ConcordatAlertsProps {
 }
 
 /**
- * Attacks against me: red edges and a flash, the cards live above the pill
+ * Attacks against me: red edges & a flash, the cards live above the pill
  * @param {ConcordatAlertsProps} props - Game
  * @return {JSX.Element | null}
  */

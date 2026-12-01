@@ -23,13 +23,13 @@ export interface PlayTrophiesProps {
   // Percent of players who won each trophy
   rarity?: Record<string, number>
   pins: string[]
-  // The reader owns this showcase and can pin
+  // The reader owns this showcase & can pin
   canPin?: boolean
 }
 
 /**
- * Collection: platinum over the trophies, then one shelf per theme and per game
- * @param {PlayTrophiesProps} props - Stats, days, rarity and pins
+ * Collection: platinum over the trophies, then one shelf per theme & per game
+ * @param {PlayTrophiesProps} props - Stats, days, rarity & pins
  * @return {JSX.Element}
  */
 

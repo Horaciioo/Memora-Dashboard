@@ -16,7 +16,7 @@ export interface InterviewPartProps {
 }
 
 /**
- * Questions of one part, speeches and fold families included
+ * Questions of one part, speeches & fold families included
  * @param {ResolvedQuestion[]} questions - Questions of the part
  * @param {CandidateView} candidate - Applicant interviewed
  * @param {boolean} [disabled] - Blocks writing

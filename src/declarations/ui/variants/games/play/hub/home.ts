@@ -3,7 +3,7 @@ import { PANEL } from '@/declarations/ui/variants/games/play/shared'
 export const PLAY_SHELL = {
   room: 'play-room fixed inset-0 z-40 flex flex-col overflow-hidden',
   floor: 'play-floor',
-  // Page and friends side by side, each its own box on the ground
+  // Page & friends side by side, each its own box on the ground
   body: 'relative z-10 flex min-h-0 w-full flex-1 md:gap-3 md:px-3 md:pb-3',
   // Hub page, the profile card floats at the bottom
   withAside: 'flex min-h-full flex-col',
@@ -24,7 +24,7 @@ export const PLAY_SCENE_BANNER = {
 } as const
 
 /**
- * Logos and banners of the games
+ * Logos & banners of the games
  * @type {Record<string, string>}
  */
 
@@ -57,7 +57,7 @@ export const PLAY_HUB = {
   games: 'grid gap-5 sm:grid-cols-2 2xl:grid-cols-4',
   skeleton:
     'min-h-64 animate-pulse rounded-3xl bg-[var(--play-panel-strong)] motion-reduce:animate-none',
-  // Game hub, centred and fitted to the room: logo | divider | actions, never scrolling
+  // Game hub, centred & fitted to the room: logo | divider | actions, never scrolling
   page: 'play-game-hub relative flex min-h-0 flex-1 flex-col',
   hub: 'relative flex min-h-0 flex-1 items-center justify-center max-sm:overflow-y-auto',
   hubSplit: 'flex flex-col items-center gap-8 lg:flex-row lg:gap-14 xl:gap-20',

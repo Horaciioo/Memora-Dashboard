@@ -36,7 +36,7 @@ export const VIEWER_COMMENT_FIELDS: FieldDefinition[] = [
 ]
 
 /**
- * Creator and platform of a live in the perimeter
+ * Creator & platform of a live in the perimeter
  * @param {string} liveId - Live
  * @param {AccessScope} scope - Reader perimeter
  * @return {Promise<{ youtuberId: string, platform: 'TWITCH' | 'YOUTUBE' }>} - Channel
@@ -52,7 +52,7 @@ export const channelOf = async (liveId: string, scope: AccessScope) => {
   return live
 }
 
-// Comment row and its author
+// Comment row & its author
 const toComment = (row: {
   id: string
   body: string
@@ -132,7 +132,7 @@ export const addViewerComment = async (input: {
 
 /**
  * Notes left on the creator's viewers while a live ran
- * @param {Object} live - Channel and span of the live
+ * @param {Object} live - Channel & span of the live
  * @param {string} live.youtuberId - Creator
  * @param {'TWITCH' | 'YOUTUBE'} live.platform - Platform
  * @param {Date} live.start - Live start

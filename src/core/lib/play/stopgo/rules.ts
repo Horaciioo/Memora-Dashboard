@@ -25,7 +25,7 @@ type Verdict = StopGoRefusal | null
 /**
  * Car can gain distance
  * @param {StopGoCar} car - Car
- * @return {boolean} - Green (or siren) and unblocked
+ * @return {boolean} - Green (or siren) & unblocked
  */
 
 export const isMoving = (car: StopGoCar): boolean =>

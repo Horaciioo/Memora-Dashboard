@@ -264,7 +264,7 @@ export const decodeDiff = (bytes: Uint8Array): ConcordatDiff => {
     corps.push({ owner: reader.byte(), target: reader.byte(), troops: reader.varint() })
   }
 
-  // Ships and slow parts
+  // Ships & slow parts
   const ships = readShips(reader)
   const systems = reader.byte() ? readSystems(reader) : null
 

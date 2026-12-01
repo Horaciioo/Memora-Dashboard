@@ -38,7 +38,7 @@ const painted = (): Promise<void> =>
 
 /**
  * Real loading of a table in this browser: page mounted, socket open, fonts, images, first painted frame, then heavy parts
- * @return {PlaySessionLoad} - Status, percent and start
+ * @return {PlaySessionLoad} - Status, percent & start
  */
 
 export const usePlaySessionLoad = (): PlaySessionLoad => {

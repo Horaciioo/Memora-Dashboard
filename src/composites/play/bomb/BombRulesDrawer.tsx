@@ -14,7 +14,7 @@ export interface BombRulesDrawerProps {
 
 /**
  * Rules chosen for a Bomb Party game, read only
- * @param {BombRulesDrawerProps} props - Drawer state and rules
+ * @param {BombRulesDrawerProps} props - Drawer state & rules
  * @return {JSX.Element}
  */
 

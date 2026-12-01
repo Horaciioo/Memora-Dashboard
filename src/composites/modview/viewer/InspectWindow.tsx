@@ -29,7 +29,7 @@ export interface InspectWindowProps {
 type InspectTab = 'team' | 'sanctions'
 
 /**
- * Window of Inspect Mod: the moderators online and what they do, the sanctions of the live
+ * Window of Inspect Mod: the moderators online & what they do, the sanctions of the live
  * @param {InspectWindowProps} props - Window props
  * @return {JSX.Element}
  */

@@ -11,7 +11,7 @@ import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Gestures of the group tab
- * @return {Object} - Gestures and pending flag
+ * @return {Object} - Gestures & pending flag
  */
 
 export const usePlayGroup = () => {

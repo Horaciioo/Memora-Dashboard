@@ -19,12 +19,12 @@ export interface Questionnaire {
 }
 
 /**
- * Resolve the bank and the pick of a session
+ * Resolve the bank & the pick of a session
  * @param {RecruitmentPlatformName} platform - Platform of the session
  * @param {string} creator - Creator recruited for
  * @param {string[]} keys - Keys picked
  * @param {boolean} [formal] - Read with « vous »
- * @return {Questionnaire} - Bank and pick
+ * @return {Questionnaire} - Bank & pick
  */
 
 export const useQuestionnaire = (

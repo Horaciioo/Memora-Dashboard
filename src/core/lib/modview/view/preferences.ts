@@ -58,7 +58,7 @@ export const sanitizePreferences = (raw: unknown): Partial<ModPreferences> => {
  * Sort a patch by the row that keeps it
  * @param {Partial<ModPreferences>} patch - Valid values
  * @param {boolean} hasChannel - Live channel known
- * @return {Object} - Account and current values
+ * @return {Object} - Account & current values
  */
 
 export const splitByHome = (patch: Partial<ModPreferences>, hasChannel: boolean) => {

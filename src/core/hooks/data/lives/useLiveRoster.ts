@@ -13,7 +13,7 @@ import type { AttendanceStatusName } from '@/utils/constants/organisation/workfl
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Roll-call state and its one move
+ * Roll-call state & its one move
  * @typedef {Object} LiveRosterState
  * @property {LiveRoster | null} roster - Roll-call
  * @property {boolean} isSaving - Move in flight
@@ -30,7 +30,7 @@ export interface LiveRosterState {
  * Drive the roll-call of one live
  * @param {string} liveId - Live identifier
  * @param {boolean} [isLive] - Poll who is connected
- * @return {LiveRosterState} - State and move
+ * @return {LiveRosterState} - State & move
  */
 
 export const useLiveRoster = (liveId: string, isLive = false): LiveRosterState => {

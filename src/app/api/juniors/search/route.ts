@@ -4,7 +4,7 @@ import { academyScope } from '@/core/services/academy/AcademyScope'
 import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
 import { Permissions } from '@/utils/constants/access/permissions'
 
-// Longest search and longest answer
+// Longest search & longest answer
 const SEARCH_MAX_LENGTH = 100
 const HITS_MAX = 20
 

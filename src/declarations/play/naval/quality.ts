@@ -48,7 +48,7 @@ const deviceRule = (key: keyof NavalDeviceRules): number =>
   readNumber(device[key], { path: `play/naval.quality.device.${key}`, fallback: 0, min: 0 })
 
 /**
- * Effect tiers, auto pick and slow-frame rule
+ * Effect tiers, auto pick & slow-frame rule
  * @type {Object}
  */
 

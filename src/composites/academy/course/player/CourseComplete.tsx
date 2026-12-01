@@ -13,7 +13,7 @@ export interface CourseCompleteProps {
 }
 
 /**
- * Closing of a course: a check pops in front of its name and a line strikes it, the congratulation
+ * Closing of a course: a check pops in front of its name & a line strikes it, the congratulation
  * rises, then a bubble points to the next course
  * @param {CourseCompleteProps} props - Course name
  * @return {JSX.Element}

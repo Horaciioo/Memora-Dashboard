@@ -23,7 +23,7 @@ export const POST = createProtectedRoute({
     tags: ['members'],
   },
   handler: async ({ raw, session, access, scope }) => {
-    // Responsables and above only
+    // Responsables & above only
     if (!access.isResponsable) throw forbidden()
 
     const { accountId, family, sessionId, action } = raw as Record<string, string>

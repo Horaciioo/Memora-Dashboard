@@ -81,15 +81,15 @@ export const PLAY_END_TIMING = {
   // Cards of the side columns, one after the other
   card: INTRO_MS + 400,
   cardStep: 260,
-  // Awards and table figures of a card, one after the other
+  // Awards & table figures of a card, one after the other
   awardStep: 380,
   tileStep: 140,
-  // Ranks 4 and after, then the buttons
+  // Ranks 4 & after, then the buttons
   rest: INTRO_MS + 1700,
   actions: INTRO_MS + 2000,
   // Confetti falls once the winner stands
   confetti: INTRO_MS + 1600,
-  // Count of the XP and fill of its bars
+  // Count of the XP & fill of its bars
   count: INTRO_MS + 900,
   // Time the count of the XP takes
   countMs: 1200,

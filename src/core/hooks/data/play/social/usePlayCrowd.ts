@@ -46,7 +46,7 @@ export const usePlayCrowd = (
   const [isSilent, setSilent] = useState(false)
   const [confirmed, setConfirmed] = useState('')
 
-  // Missing seats, bots and this tab aside
+  // Missing seats, bots & this tab aside
   const absentKey = useMemo(() => {
     if (!isReady) return ''
     const online = new Set(
@@ -85,7 +85,7 @@ export const usePlayCrowd = (
     return () => window.clearTimeout(timer)
   }, [absentKey])
 
-  // Absent now and confirmed
+  // Absent now & confirmed
   const away = useMemo(() => {
     const settled = new Set(confirmed.split(','))
 

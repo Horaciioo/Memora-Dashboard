@@ -39,7 +39,7 @@ export interface GolfWorld {
   orbs: number[]
   // Ground height under each orb
   orbFloors: number[]
-  // Ball and orb pairs a full hand already met
+  // Ball & orb pairs a full hand already met
   fullHands: Set<string>
   // Lost below this height
   voidFloor: number
@@ -84,7 +84,7 @@ const overlapping = (bodies: GolfBody[]): Set<string> => {
 }
 
 /**
- * Fixed and laid bumpers
+ * Fixed & laid bumpers
  * @param {GolfShotInput} input - Shot
  * @param {GolfHazard[]} hazards - Laid powers
  * @return {GolfBumper[]} - Bumpers

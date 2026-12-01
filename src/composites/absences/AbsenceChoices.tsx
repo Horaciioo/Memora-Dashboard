@@ -14,7 +14,7 @@ export interface AbsenceChoicesProps<Value extends string> {
 
 /**
  * Rows answering one step of a declaration
- * @param {AbsenceChoicesProps} props - Answers and the one held
+ * @param {AbsenceChoicesProps} props - Answers & the one held
  * @return {JSX.Element}
  */
 

@@ -68,10 +68,10 @@ const flightsOf = (batch: StopGoFx[], batchNo: number): StopGoFlight[] =>
   })
 
 /**
- * Animations and sounds of a race, drawn from the difference between two boards so a board seen twice plays nothing
+ * Animations & sounds of a race, drawn from the difference between two boards so a board seen twice plays nothing
  * @param {StopGoBoardView} board - Newest board
  * @param {boolean} [isFlying] - Flights are shown, none is kept otherwise so none piles up
- * @return {Object} - Flights, marks per car and the landing of a flight
+ * @return {Object} - Flights, marks per car & the landing of a flight
  */
 
 export const useStopGoFx = (board: StopGoBoardView, isFlying = true) => {

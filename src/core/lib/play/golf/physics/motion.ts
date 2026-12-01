@@ -147,7 +147,7 @@ export const reachedEvent = (
  * Tracks of a stroke for every ball it moved
  * @param {GolfMotion} motion - Motion
  * @param {Pick<GolfShotResult, 'paths' | 'frameMs' | 'frames' | 'events' | 'flashId'>} track - Stroke
- * @param {Object} timing - Start and ball hit
+ * @param {Object} timing - Start & ball hit
  * @return {void}
  */
 
@@ -292,7 +292,7 @@ export const syncShots = (
  * @param {GolfEventKind[]} kinds - Kinds sought
  * @param {number} now - Local ms
  * @param {number} windowMs - Look-back
- * @return {{ event: GolfShotEvent, ageMs: number } | undefined} - Event and age
+ * @return {{ event: GolfShotEvent, ageMs: number } | undefined} - Event & age
  */
 
 export const recentEvent = (

@@ -28,8 +28,8 @@ export interface PlayFriendRowProps {
 }
 
 /**
- * Friend: what they do now, and the key that brings you together
- * @param {PlayFriendRowProps} props - Friend and tables
+ * Friend: what they do now, & the key that brings you together
+ * @param {PlayFriendRowProps} props - Friend & tables
  * @return {JSX.Element}
  */
 

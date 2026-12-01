@@ -24,7 +24,7 @@ import type { PlayGameName } from '@/utils/constants/games/play'
 const DAY_MS = 86_400_000
 
 /**
- * A quest with its progress and reward
+ * A quest with its progress & reward
  * @typedef {Object} QuestState
  */
 
@@ -101,7 +101,7 @@ const readFinished = async (accountId: string, now: Date): Promise<FinishedSeat[
 }
 
 /**
- * Quests of today for a player, with streak and bonus
+ * Quests of today for a player, with streak & bonus
  * @param {string} accountId - Player
  * @param {Date} [now] - Moment
  * @return {Promise<QuestBoard>} - Board

@@ -10,15 +10,15 @@ import { pieceRng } from '@/composites/play/naval/world/noise'
 import { extrude, shade, sunlit } from '@/composites/play/naval/world/pen'
 import type { Lift } from '@/composites/play/naval/world/pen'
 
-// Squares of one terrace of the hill, and its rise
+// Squares of one terrace of the hill, & its rise
 const TERRACE_DEPTH = 1.9
 const TERRACE_RISE = 0.42
 const TERRACES = 5
 
 /**
- * One terrace: its retaining wall and dry garden ground
+ * One terrace: its retaining wall & dry garden ground
  * @param {DecorScene} scene - Scene
- * @param {Object} terrace - Front row and height
+ * @param {Object} terrace - Front row & height
  * @return {Lift} - Lift of its ground
  */
 
@@ -44,9 +44,9 @@ const paintTerraceGround = (
 }
 
 /**
- * Small white chapel: a box, a terracotta dome and its bell tower
+ * Small white chapel: a box, a terracotta dome & its bell tower
  * @param {DecorScene} scene - Scene
- * @param {Object} chapel - Corner and base
+ * @param {Object} chapel - Corner & base
  * @return {void}
  */
 
@@ -94,9 +94,9 @@ const paintChapel = (
 }
 
 /**
- * Houses along one terrace, lanes between them, a tree or bush now and then
+ * Houses along one terrace, lanes between them, a tree or bush now & then
  * @param {DecorScene} scene - Scene
- * @param {Object} row - Front row, base, rank and source
+ * @param {Object} row - Front row, base, rank & source
  * @return {void}
  */
 

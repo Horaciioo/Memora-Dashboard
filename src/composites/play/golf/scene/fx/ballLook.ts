@@ -9,7 +9,7 @@ import type { GolfPowerName } from '@/utils/constants/games/play'
 const { powers } = GOLF_SETTINGS
 const { ball, ballFx } = GOLF_SCENE
 
-// Powers changing the ball size, their factor and growth steps
+// Powers changing the ball size, their factor & growth steps
 const SIZES: Partial<Record<GolfPowerName, { scale: number; steps: number }>> = {
   [GolfPowers.Giant]: { scale: powers.giant.scale, steps: ballFx.giantSteps },
   [GolfPowers.Mini]: { scale: powers.mini.scale, steps: 1 },
@@ -30,7 +30,7 @@ export interface GolfBallLook {
   // Turn while shrinking, radians
   spin: number
   opacity: number
-  // Anti-collision bubble size and opacity, zero hidden
+  // Anti-collision bubble size & opacity, zero hidden
   bubble: number
   bubbleOpacity: number
 }
@@ -40,7 +40,7 @@ export interface GolfBallLook {
  * @param {GolfPowerClock} clock - Power times
  * @param {number} now - Local ms
  * @param {boolean} isReduced - Reduced motion asked
- * @return {{ size: number, stretch: number, spin: number }} - Size and motion
+ * @return {{ size: number, stretch: number, spin: number }} - Size & motion
  */
 
 const sizeOf = (clock: GolfPowerClock, now: number, isReduced: boolean) => {
@@ -68,7 +68,7 @@ const sizeOf = (clock: GolfPowerClock, now: number, isReduced: boolean) => {
 }
 
 /**
- * Ghost fade, in and out
+ * Ghost fade, in & out
  * @param {GolfPowerClock} clock - Power times
  * @param {number} now - Local ms
  * @param {boolean} isReduced - Reduced motion asked
@@ -93,7 +93,7 @@ const opacityOf = (clock: GolfPowerClock, now: number, isReduced: boolean): numb
  * @param {GolfPowerClock} clock - Power times
  * @param {number} now - Local ms
  * @param {boolean} isReduced - Reduced motion asked
- * @return {{ bubble: number, bubbleOpacity: number }} - Size and opacity
+ * @return {{ bubble: number, bubbleOpacity: number }} - Size & opacity
  */
 
 const bubbleOf = (clock: GolfPowerClock, now: number, isReduced: boolean) => {

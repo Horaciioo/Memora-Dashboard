@@ -245,7 +245,7 @@ export const tradeOfFunction = (name: string): string =>
   )?.[0] ?? name
 
 /**
- * Urgency level shared by projects and tasks
+ * Urgency level shared by projects & tasks
  * @typedef {Object} FixedPriority
  * @property {string} name - Display name
  * @property {number} weight - Unique weight

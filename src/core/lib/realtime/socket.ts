@@ -106,7 +106,7 @@ const onMessage = (message: MessageEvent<string>): void => {
 }
 
 /**
- * Next wait before reconnecting, doubled and spread
+ * Next wait before reconnecting, doubled & spread
  * @return {number} - Milliseconds
  */
 
@@ -250,7 +250,7 @@ export const listenRealtime = (topic: string, handler: RealtimeHandler): (() => 
 export const isRealtimeOpen = (): boolean => state.isOpen
 
 /**
- * Watch the socket open and close
+ * Watch the socket open & close
  * @param {() => void} watcher - Called on change
  * @return {() => void} - Stop watching
  */

@@ -212,7 +212,7 @@ const endRound = async ({
 }
 
 /**
- * Next drawer and next word on the table
+ * Next drawer & next word on the table
  * @param {CroquisTable} table - Locked table
  * @return {Promise<EngineStep>} - Step
  */
@@ -266,7 +266,7 @@ export const settleTable = (session: EngineSession): Promise<EngineStep> =>
     return { changed: true, finished: false, deadline: deadlineOf(updated, settings) }
   })
 
-// Round open to guesses and strokes
+// Round open to guesses & strokes
 const isOpen = ({ game, now }: Pick<CroquisTable, 'game' | 'now'>): boolean =>
   now >= game.startsAt && !game.revealUntil && now < game.endsAt
 
@@ -290,7 +290,7 @@ export const guessWord = (
 
   return withTable(session, async (table) => {
     const { tx, game, settings, now } = table
-    // Late guesses, the drawer's and wrong words fall silently
+    // Late guesses, the drawer's & wrong words fall silently
     if (!isOpen(table) || accountId === game.drawerId || !isMatch(typed, game.word)) {
       return IDLE_STEP
     }

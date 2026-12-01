@@ -33,7 +33,7 @@ export const SEGMENTED_PLAY = {
 } as const
 
 /**
- * Checkbox and switch styles
+ * Checkbox & switch styles
  * @type {Record<string, string>}
  */
 

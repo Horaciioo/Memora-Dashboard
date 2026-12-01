@@ -7,7 +7,7 @@ import { setupStyles } from '@/declarations/ui/variants/games/play/setupStyles'
  */
 
 /**
- * Row of lives shared by the games: hearts that pop when won and empty when lost
+ * Row of lives shared by the games: hearts that pop when won & empty when lost
  * @type {Record<string, string>}
  */
 
@@ -42,7 +42,7 @@ export const BOMB_BOARD = {
   letter:
     'grid size-6 place-items-center rounded-md bg-[var(--play-chip)] text-xs font-extrabold transition-opacity duration-[var(--motion-duration-fast)]',
   letterFree: 'text-[var(--play-ink)]',
-  // Used: struck through and faded
+  // Used: struck through & faded
   letterUsed:
     'text-[var(--play-ink-faint)] line-through decoration-2 decoration-[var(--play-bomb)] opacity-45',
   // Clear of the dock at the bottom
@@ -90,7 +90,7 @@ const LEVEL_CHIP =
 
 /**
  * Setup chip of a Bomb Party difficulty
- * @param {string} colour - Fill and ink classes
+ * @param {string} colour - Fill & ink classes
  * @param {string} raised - Shadow of the picked chip
  * @return {{ idle: string, on: string }} - Classes
  */

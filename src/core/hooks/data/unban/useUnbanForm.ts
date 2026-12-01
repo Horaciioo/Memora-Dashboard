@@ -53,7 +53,7 @@ export interface UnbanFormEditor {
 
 /**
  * Drive the form tab, every change is saved as the draft after a quiet moment
- * @return {UnbanFormEditor} - State and writes
+ * @return {UnbanFormEditor} - State & writes
  */
 
 export const useUnbanForm = (): UnbanFormEditor => {

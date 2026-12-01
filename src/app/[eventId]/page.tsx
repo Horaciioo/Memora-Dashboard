@@ -18,7 +18,7 @@ const destinationOf = (eventId: string): string =>
   eventId === DEMO_EVENT_ID ? ROUTES.calendar : ROUTES.calendarEvent(eventId)
 
 /**
- * Card Discord and other robots draw for the address
+ * Card Discord & other robots draw for the address
  * @param {ShareProps} props - Route props
  * @return {Promise<Metadata>} - Open Graph description of the event
  */

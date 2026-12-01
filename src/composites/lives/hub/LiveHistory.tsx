@@ -31,7 +31,7 @@ export interface LiveHistoryProps {
 
 /**
  * Finished lives of a creator, newest first, with the member's figures
- * @param {LiveHistoryProps} props - Past lives and the ones the member moderated
+ * @param {LiveHistoryProps} props - Past lives & the ones the member moderated
  * @return {JSX.Element}
  */
 

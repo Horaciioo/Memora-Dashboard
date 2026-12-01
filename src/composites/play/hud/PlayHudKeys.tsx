@@ -31,7 +31,7 @@ export interface PlayHudKeysProps {
 }
 
 /**
- * Score, settings, full screen, chat and exit keys
+ * Score, settings, full screen, chat & exit keys
  * @param {PlayHudKeysProps} props - Session
  * @return {JSX.Element}
  */

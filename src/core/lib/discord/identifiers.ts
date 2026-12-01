@@ -18,7 +18,7 @@ const displayOf = (identifier: DiscordIdentifierView): string =>
 /**
  * Mentions the stored identifiers answer to
  * @param {DiscordIdentifierView[]} identifiers - Stored identifiers
- * @return {MentionEntry[]} - Token and name pairs
+ * @return {MentionEntry[]} - Token & name pairs
  */
 
 export const identifierEntries = (identifiers: DiscordIdentifierView[]): MentionEntry[] =>

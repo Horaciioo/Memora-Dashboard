@@ -35,14 +35,14 @@ export const ANNOUNCEMENT_COPY = {
 } as const
 
 /**
- * Singular label and gender of an announcement
+ * Singular label & gender of an announcement
  * @type {{ label: string, gender: 'feminine' }}
  */
 
 export const ANNOUNCEMENT_ENTITY = { label: 'Annonce', gender: 'feminine' } as const
 
 /**
- * Filter and page option copy
+ * Filter & page option copy
  * @type {Record<string, string>}
  */
 
@@ -65,7 +65,7 @@ export const ANNOUNCEMENT_FILTER_COPY = {
 } as const
 
 /**
- * Group heading and glyph of each source
+ * Group heading & glyph of each source
  * @type {Record<AnnouncementSource, { label: string, singular: string, icon: string }>}
  */
 
@@ -80,7 +80,7 @@ export const ANNOUNCEMENT_SOURCES: Record<
 }
 
 /**
- * Label and colour of each announcement status, in board order
+ * Label & colour of each announcement status, in board order
  * @type {Record<CommunicationStatus, { label: string, accent: string }>}
  */
 
@@ -105,7 +105,7 @@ export const COMMUNICATION_STATUS_ORDER = Object.keys(
 ) as CommunicationStatus[]
 
 /**
- * Status choices of the announcement form and filter
+ * Status choices of the announcement form & filter
  * @type {FieldOption[]}
  */
 

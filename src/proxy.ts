@@ -23,7 +23,7 @@ const PUBLIC_PATHS: string[] = [
   MANIFEST_PATH,
 ]
 
-// Short address of an event and its card picture
+// Short address of an event & its card picture
 const SHARE_PATH = new RegExp(
   `^/(opengraph-image.*|(${DEMO_EVENT_ID}|${EVENT_ID_PATTERN.source.slice(1, -1)})(/opengraph-image.*)?)$`
 )
@@ -32,8 +32,8 @@ const SHARE_PATH = new RegExp(
 const PUBLIC_PREFIXES: string[] = ['/integration', '/exercise', '/unban', ROUTES.welcome]
 
 /**
- * Build the per-request nonce and the policy carrying it
- * @return {{ nonce: string, policy: string }} - Request nonce and policy
+ * Build the per-request nonce & the policy carrying it
+ * @return {{ nonce: string, policy: string }} - Request nonce & policy
  */
 
 const buildPolicy = (): { nonce: string; policy: string } => {
@@ -46,7 +46,7 @@ const buildPolicy = (): { nonce: string; policy: string } => {
 }
 
 /**
- * Continue routing with the policy attached to both request and response
+ * Continue routing with the policy attached to both request & response
  * @param {NextRequest} request - Incoming request
  * @return {NextResponse} - Response carrying the policy
  */

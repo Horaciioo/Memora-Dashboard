@@ -15,8 +15,8 @@ const ASSIGNEE_FIELD = 'assigneeId'
 const HOLDER_INCLUDE = { youtubers: { select: { id: true } }, functions: true } as const
 
 /**
- * Whether a member reaches a creator and may handle its requests
- * @param {HolderAccount & { youtubers: { id: string }[] }} account - Member with creators and functions
+ * Whether a member reaches a creator & may handle its requests
+ * @param {HolderAccount & { youtubers: { id: string }[] }} account - Member with creators & functions
  * @param {string} youtuberId - Creator the request belongs to
  * @return {Promise<boolean>} - Can handle it
  */

@@ -24,7 +24,7 @@ export interface ChatButtonFaceProps {
 
 /**
  * One chat button as the bar draws it
- * @param {ChatButtonFaceProps} props - Button and press handler
+ * @param {ChatButtonFaceProps} props - Button & press handler
  * @return {JSX.Element}
  */
 

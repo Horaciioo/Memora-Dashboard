@@ -1,10 +1,10 @@
 /**
- * Floating console window and terminal
+ * Floating console window & terminal
  * @type {Record<string, string>}
  */
 
 export const NEXUS_STYLES = {
-  // Window, above menus and toasts
+  // Window, above menus & toasts
   window:
     'nexus-enter fixed z-[90] flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] font-mono text-xs text-[var(--color-ink)] shadow-[var(--shadow-lg)] max-sm:!inset-0 max-sm:!h-dvh max-sm:!w-screen max-sm:rounded-none',
   windowFolded: 'h-auto',

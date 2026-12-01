@@ -22,7 +22,7 @@ interface PlaceProps {
 
 /**
  * Where a player is: a seat is the surest sign, the room tells the rest
- * @param {PlaceProps} props - Player and seat
+ * @param {PlaceProps} props - Player & seat
  * @return {Object}
  */
 
@@ -39,7 +39,7 @@ const usePlayerPlace = ({ playerId, seat }: PlaceProps) => {
 }
 
 /**
- * Presence line of the hero: online and where, or last seen
+ * Presence line of the hero: online & where, or last seen
  * @param {PlaceProps & {lastSeenAt: string | null}} props - Player, seat, last visit
  * @return {JSX.Element}
  */

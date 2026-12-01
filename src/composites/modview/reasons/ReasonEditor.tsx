@@ -24,7 +24,7 @@ export interface ReasonEditorProps {
 
 /**
  * Fields of one reason: sanction, name, description
- * @param {ReasonEditorProps} props - Reason and change handler
+ * @param {ReasonEditorProps} props - Reason & change handler
  * @return {JSX.Element}
  */
 

@@ -22,7 +22,7 @@ export interface RolePermissionsTabProps {
 /**
  * Permissions tab — the page-by-page switch board of the selected role or function
  * @param {AccessSelection} selection - Role or function on screen
- * @param {AccessCollection} access - Console state and mutations
+ * @param {AccessCollection} access - Console state & mutations
  * @param {boolean} sealed - The second factor still has to be opened before writing
  * @param {() => void} onSealed - Asks for the code rather than attempting the write
  * @return {JSX.Element}

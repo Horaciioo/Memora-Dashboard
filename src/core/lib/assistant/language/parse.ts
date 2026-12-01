@@ -266,7 +266,7 @@ export interface ParseOptions {
  * Read a sentence
  * @param {string} text - Raw sentence
  * @param {string} today - ISO day
- * @param {ParseOptions} [options] - Page and picked intent
+ * @param {ParseOptions} [options] - Page & picked intent
  * @return {ParsedCommand} - Parts found
  */
 

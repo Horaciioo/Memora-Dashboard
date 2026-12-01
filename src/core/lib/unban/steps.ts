@@ -13,7 +13,7 @@ const isShort = (field: FieldDefinition): boolean =>
   (field.kind === 'select' && field.presentation === 'menu')
 
 /**
- * Questions cut into steps, quick ones together and long ones alone
+ * Questions cut into steps, quick ones together & long ones alone
  * @param {FieldDefinition[]} fields - Questions in order
  * @return {FieldDefinition[][]} - One list per step
  */

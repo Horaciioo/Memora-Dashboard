@@ -6,7 +6,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 const WINDOW_BOOST = 20
 
 /**
- * Points on the day and the week
+ * Points on the day & the week
  * @type {DomainDef}
  */
 

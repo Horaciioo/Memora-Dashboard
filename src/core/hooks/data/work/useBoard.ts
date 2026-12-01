@@ -38,7 +38,7 @@ export interface BoardEntity {
 }
 
 /**
- * Board state and mutations
+ * Board state & mutations
  * @typedef {Object} BoardCollection
  * @property {T[]} cards - Current cards
  * @property {boolean} isSaving - Mutation in flight
@@ -77,7 +77,7 @@ export interface BoardCollection<T extends BoardItem> {
  * @param {T[]} initialCards - Cards resolved server-side
  * @param {(card: T) => string} labelOf - Display label of a card
  * @param {BoardEntity} [entityOverride] - Toast label, defaults to the scope one
- * @return {BoardCollection<T>} - State and mutations
+ * @return {BoardCollection<T>} - State & mutations
  */
 
 export const useBoard = <T extends BoardItem>(

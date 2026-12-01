@@ -13,7 +13,7 @@ import { APP_COMPANY, APP_DESCRIPTION, APP_FONTS, APP_NAME } from '@/declaration
 import { DRAWER_DIMENSIONS, SHELL_DIMENSIONS } from '@/declarations/ui/responsive'
 
 /**
- * Title, description and the card a pasted address turns into
+ * Title, description & the card a pasted address turns into
  * @return {Promise<Metadata>} - Site metadata
  */
 

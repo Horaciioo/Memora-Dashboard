@@ -79,7 +79,7 @@ export const MODVIEW_MOBILE = {
   settings: 'flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3 pb-4',
   profile:
     'role-tint-box relative flex shrink-0 items-center justify-center rounded-t-[var(--radius-xl)] border px-4 py-4',
-  // Box and figures band stuck together
+  // Box & figures band stuck together
   profileGroup: 'flex shrink-0 flex-col',
   profileStats:
     'grid grid-cols-3 divide-x divide-[color-mix(in_srgb,var(--color-ink)_16%,transparent)] rounded-b-[var(--radius-xl)] border border-t-0 border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-ink)_6%,transparent)] py-3',

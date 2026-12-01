@@ -18,7 +18,7 @@ export interface GolfActiveEntry {
   state: GolfActiveState
   // Server ms it was played, newest first
   at: number
-  // Server ms it wears off, or shots and lives left
+  // Server ms it wears off, or shots & lives left
   until?: number
   shots?: number
   lives?: number
@@ -39,7 +39,7 @@ const stateOf = (effect: GolfEffect | GolfHazard, now: number): GolfActiveState 
 }
 
 /**
- * Powers acting on a viewer's ball and on the map, newest first, one per power and caster
+ * Powers acting on a viewer's ball & on the map, newest first, one per power & caster
  * @param {Object} view - Board
  * @param {{ accountId: string, effects: GolfEffect[] }[]} view.players - Balls
  * @param {GolfHazard[]} view.hazards - Map powers

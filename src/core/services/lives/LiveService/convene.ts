@@ -31,14 +31,14 @@ const absentOver = async (accountIds: string[], startsAt: Date, endsAt: Date) =>
 }
 
 /**
- * Members a live convenes, and the ones kept off it by their leave
+ * Members a live convenes, & the ones kept off it by their leave
  * @param {Object} input - Roster context
  * @param {string} input.youtuberId - Creator
  * @param {string[]} input.picked - Members named on top of the live team
  * @param {Date} input.startsAt - Planned start
  * @param {Date} input.endsAt - Planned end
  * @param {AccessScope} input.scope - Creator perimeter
- * @return {Promise<{ convened: string[], onLeave: string[] }>} - Convened accounts and members on leave
+ * @return {Promise<{ convened: string[], onLeave: string[] }>} - Convened accounts & members on leave
  */
 
 export const conveneWithLeave = async ({

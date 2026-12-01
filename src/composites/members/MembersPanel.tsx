@@ -114,7 +114,7 @@ const formerParts = (list: MemberSummary[]) =>
  * @param {AcceptedCandidate[]} accepted - Candidates accepted
  * @param {FieldDefinition[]} fields - Field declarations of the moderator form
  * @param {FieldOption[]} divisions - Division filter options
- * @param {FieldOption[]} youtubers - YouTuber filter options and group order
+ * @param {FieldOption[]} youtubers - YouTuber filter options & group order
  * @param {FieldOption[]} functions - Function filter options
  * @param {string | null} creatorId - Creator the page is narrowed to
  * @param {boolean} canCreate - Member may add a moderator
@@ -144,7 +144,7 @@ export const MembersPanel = ({
   const [isCreating, setCreating] = useState(false)
   const [createYoutuberId, setCreateYoutuberId] = useState<string | undefined>(undefined)
   const [pendingDeletion, setPendingDeletion] = useState<MemberSummary | null>(null)
-  // Groups flipped from their default, role groups open and creators folded
+  // Groups flipped from their default, role groups open & creators folded
   const [flipped, setFlipped] = useState<Set<string>>(new Set())
   const [showFormer, setShowFormer] = useState(false)
   const [isDeranking, setDeranking] = useState(false)
@@ -170,7 +170,7 @@ export const MembersPanel = ({
       // Those who left stay hidden until asked, or until a status filter names them
       if (isFormer(member) && !showFormer && !filters.status) return false
 
-      // Free text runs on the name and on the Discord identifier
+      // Free text runs on the name & on the Discord identifier
       if (
         term.length > 0 &&
         !foldText(member.displayName).includes(term) &&
@@ -404,7 +404,7 @@ export const MembersPanel = ({
                 </div>
               )
 
-              // A creator box splits into the Administration and the moderators
+              // A creator box splits into the Administration & the moderators
               const { administration, moderators } = arrangeMembers(
                 group.members.filter((member) => !isFormer(member))
               )

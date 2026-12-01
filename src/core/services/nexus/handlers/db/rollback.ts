@@ -83,7 +83,7 @@ const assertStill = (current: Row | null, expected: Row): Row => {
 }
 
 /**
- * Describe and optionally undo one audit line
+ * Describe & optionally undo one audit line
  * @param {HandlerContext} context - Handler context
  * @param {boolean} apply - Write the undo
  * @param {string} [auditId] - Line to undo

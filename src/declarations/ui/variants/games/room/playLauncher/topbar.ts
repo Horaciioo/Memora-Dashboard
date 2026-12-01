@@ -9,7 +9,7 @@ export const PLAY_TOPBAR = {
     'flex h-10 items-center gap-1.5 rounded-xl px-2 text-[var(--play-ink)] transition-colors hover:bg-play-nest focus-visible:outline-2 focus-visible:outline-[var(--play-key)]',
   brandMark: 'h-8 w-auto shrink-0',
   brandName: 'h-2.5 w-auto shrink-0',
-  // Left end of the bar: logo and the app switch
+  // Left end of the bar: logo & the app switch
   apps: 'relative shrink-0',
   appsMenu: '',
   chevron: 'size-4 text-[var(--play-ink-faint)]',

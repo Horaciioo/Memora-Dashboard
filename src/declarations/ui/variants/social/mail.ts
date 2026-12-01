@@ -1,5 +1,5 @@
 /**
- * Mail console: catalogue cards and previews
+ * Mail console: catalogue cards & previews
  * @type {Record<string, string>}
  */
 

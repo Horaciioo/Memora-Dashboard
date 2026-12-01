@@ -23,7 +23,7 @@ export interface HomePlay {
 /**
  * Latest happenings on Play for the home
  * @param {string} accountId - Reader
- * @return {Promise<HomePlay>} - Tables, games and leaders
+ * @return {Promise<HomePlay>} - Tables, games & leaders
  */
 
 export const readHomePlay = async (accountId: string): Promise<HomePlay> => {

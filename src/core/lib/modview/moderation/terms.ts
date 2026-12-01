@@ -1,6 +1,6 @@
 import { plain } from '@/core/lib/modview/moderation/detection'
 
-// Detection words split on lines, commas and semicolons
+// Detection words split on lines, commas & semicolons
 export const KEYWORD_SEPARATOR = /[\n,;]+/
 
 // Messages split on lines only

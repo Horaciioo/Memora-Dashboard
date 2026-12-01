@@ -86,7 +86,7 @@ export const holedTop = (pad: GolfPad, centre: GolfPoint): number[] => {
 }
 
 /**
- * Funnel, wall and floor of the pit under the cup
+ * Funnel, wall & floor of the pit under the cup
  * @param {GolfPad} pad - Slab
  * @param {GolfPoint} centre - Cup
  * @return {{ funnel: number[], wall: number[], floor: number[] }} - Triangle positions

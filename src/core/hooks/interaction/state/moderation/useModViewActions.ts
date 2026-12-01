@@ -53,14 +53,14 @@ const undoActed = (
 }
 
 /**
- * Gestures of a Mod View: permission gate, acting, the chat line and the sanctions panel
+ * Gestures of a Mod View: permission gate, acting, the chat line & the sanctions panel
  * @param {Object} input - Sources
  * @param {ModViewDriver} input.driver - Data source
  * @param {PermissionName[]} input.permissions - Held on this live
  * @param {PanelMemory} input.initialMemory - Rungs already applied
  * @param {string | null} input.onBehalfOfId - Member the gestures are made for
  * @param {boolean} [input.quiet] - Locks say nothing
- * @return {Object} - State and gestures
+ * @return {Object} - State & gestures
  */
 
 export const useModViewActions = (input: {

@@ -17,7 +17,7 @@ const outOfTen = (value: number | null): string | null =>
 
 /**
  * Training reviews
- * @param {TrainingFeedbackSummary} summary - Averages and comments
+ * @param {TrainingFeedbackSummary} summary - Averages & comments
  * @return {JSX.Element}
  */
 

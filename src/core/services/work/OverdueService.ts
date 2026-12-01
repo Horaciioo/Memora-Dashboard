@@ -10,7 +10,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
  * Pages holding a late item of a member
  * @param {string} accountId - Account identifier
  * @param {PermissionHelpers} access - Permission helpers
- * @return {Promise<OverdueFlags>} - Late projects, tasks and meetings
+ * @return {Promise<OverdueFlags>} - Late projects, tasks & meetings
  */
 
 export const readOverdueFlags = async (

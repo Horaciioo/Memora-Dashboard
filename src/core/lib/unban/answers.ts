@@ -54,7 +54,7 @@ export interface SubmissionCheck {
  * Validate a submission against the form it was served
  * @param {UnbanFormSnapshot} snapshot - Form served
  * @param {Record<string, unknown>} body - Raw answers by question
- * @return {SubmissionCheck} - Answers and rejections
+ * @return {SubmissionCheck} - Answers & rejections
  */
 
 export const checkSubmission = (

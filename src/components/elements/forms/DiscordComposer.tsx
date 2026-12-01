@@ -16,7 +16,7 @@ import { toDisplay, toRaw } from '@/utils/format/domains/discord'
 import { caretSpot } from '@/utils/format/chat/caret'
 import { foldText } from '@/utils/format/text/strings'
 
-// Menu footprint, width and the room it needs
+// Menu footprint, width & the room it needs
 const MENU_WIDTH = 288
 const MENU_ROOM = 232
 const MENU_GAP = 10
@@ -27,7 +27,7 @@ const ARROW_EDGE = 20
 // Longest name a mention query may run over
 const QUERY_MAX = 32
 
-// A sigil and the name typed after it
+// A sigil & the name typed after it
 const QUERY_PATTERN = new RegExp(`(^|\\s)([@#])([^\\n@#]{0,${QUERY_MAX}})$`, 'u')
 
 /**

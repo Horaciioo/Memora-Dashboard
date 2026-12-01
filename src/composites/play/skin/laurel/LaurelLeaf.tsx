@@ -8,7 +8,7 @@ export interface LaurelLeafProps {
   length: number
   // Gradient url painting the blade
   fill: string
-  // Veins and reflections
+  // Veins & reflections
   rich: boolean
   // Plain white silhouette for masks
   flat?: boolean
@@ -18,7 +18,7 @@ export interface LaurelLeafProps {
 
 /**
  * One laurel leaf
- * @param {LaurelLeafProps} props - Placement and paint
+ * @param {LaurelLeafProps} props - Placement & paint
  * @return {JSX.Element}
  */
 

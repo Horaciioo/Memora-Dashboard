@@ -220,7 +220,7 @@ export const toCandidate = (
 ): CandidateView => {
   const member = members.get(row.discordId) ?? null
 
-  // Deleted archives lose their name and portrait everywhere in the session
+  // Deleted archives lose their name & portrait everywhere in the session
   const person = (account: { id: string; displayName: string; avatarUrl: string | null }) =>
     hidden.has(account.id)
       ? { id: '', label: hidden.get(account.id) as string, accent: null, image: null }

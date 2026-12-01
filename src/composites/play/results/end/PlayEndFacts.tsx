@@ -27,7 +27,7 @@ export interface PlayEndFactsProps {
 
 /**
  * Right column: titles won on the counters of the game, then the figures of the table
- * @param {PlayEndFactsProps} props - Game, figures and titles
+ * @param {PlayEndFactsProps} props - Game, figures & titles
  * @return {JSX.Element | null}
  */
 

@@ -31,13 +31,13 @@ const PLAY_STATES = [
 
 export interface PlayAdminPlayersProps {
   board: PlayAdminBoard
-  // The admin level chooses and wipes several players
+  // The admin level chooses & wipes several players
   canBulk: boolean
 }
 
 /**
- * Player list of the Play admin: figures, search and menus, one box per creator, sections inside
- * @param {PlayAdminPlayersProps} props - Board and reach
+ * Player list of the Play admin: figures, search & menus, one box per creator, sections inside
+ * @param {PlayAdminPlayersProps} props - Board & reach
  * @return {JSX.Element}
  */
 

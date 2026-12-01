@@ -97,7 +97,7 @@ const mapFor = (session: EngineSession): { map: ConcordatMap; seed: number } => 
 }
 
 /**
- * Build the game, write it and start ticking
+ * Build the game, write it & start ticking
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */

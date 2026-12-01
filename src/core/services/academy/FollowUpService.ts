@@ -24,7 +24,7 @@ const LIVE_SESSIONS = [AcademySessionStatuses.Open, AcademySessionStatuses.Runni
  * @property {string} sessionId - Promotion identifier
  * @property {string} name - Junior name
  * @property {string} current - Moment of the journey in course
- * @property {MilestoneView[]} todo - Referent moments not done yet, late and current first
+ * @property {MilestoneView[]} todo - Referent moments not done yet, late & current first
  * @property {number} referentDone - Referent moments done
  * @property {number} referentTotal - Referent moments of the journey
  * @property {number} liveCount - Lives covered

@@ -8,7 +8,7 @@ export interface PixelArtProps {
 
 /**
  * Square-block art in the current colour
- * @param {PixelArtProps} props - Rows of X and dots
+ * @param {PixelArtProps} props - Rows of X & dots
  * @return {JSX.Element}
  */
 

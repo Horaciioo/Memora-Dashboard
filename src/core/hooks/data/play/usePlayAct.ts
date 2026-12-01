@@ -24,7 +24,7 @@ const sendMove = async (sessionId: string, body: Record<string, unknown>): Promi
 /**
  * Send one game move
  * @param {string} sessionId - Game
- * @return {Object} - act and pending flag
+ * @return {Object} - act & pending flag
  */
 
 export const usePlayAct = (sessionId: string) => {

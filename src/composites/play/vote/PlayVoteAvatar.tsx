@@ -17,7 +17,7 @@ export interface PlayVoter {
 
 /**
  * Avatar of a voter, arcing from its old card to the new one
- * @param {Object} props - Voter and distance
+ * @param {Object} props - Voter & distance
  * @param {PlayVoter} props.voter - Who voted
  * @param {number} props.hops - Cards crossed, signed
  * @param {VoteLook} [props.look] - Screen classes

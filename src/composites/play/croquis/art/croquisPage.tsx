@@ -7,8 +7,8 @@ interface Place {
 }
 
 /**
- * Sketchbook page: warm paper, graphite smudges and the spiral wire on top
- * @param {object} props - Id prefix and size
+ * Sketchbook page: warm paper, graphite smudges & the spiral wire on top
+ * @param {object} props - Id prefix & size
  * @return {JSX.Element}
  */
 
@@ -63,7 +63,7 @@ export const CroquisPage = ({
 
 /**
  * Doodle traced twice, the second pass slightly off like a real pencil
- * @param {object} props - Path, place and weight
+ * @param {object} props - Path, place & weight
  * @return {JSX.Element}
  */
 

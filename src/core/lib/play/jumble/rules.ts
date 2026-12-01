@@ -165,7 +165,7 @@ export const isSolution = (guess: string, answer: string, known: Set<string>): b
  * @param {number} input.totalMs - Time of the round
  * @param {number} input.streak - Rounds won in a row, this one included
  * @param {number} input.length - Letters of the word
- * @return {{ points: number, isFlash: boolean }} - Points and the flash mark
+ * @return {{ points: number, isFlash: boolean }} - Points & the flash mark
  */
 
 export const pointsOf = ({

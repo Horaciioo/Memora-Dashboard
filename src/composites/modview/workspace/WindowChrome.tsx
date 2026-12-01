@@ -6,7 +6,7 @@ import type { DragEventHandler } from 'react'
 import type { ModViewWindow } from '@/types/live/modview'
 
 /**
- * What the workspace hands each window to move and size itself
+ * What the workspace hands each window to move & size itself
  * @typedef {Object} WindowChrome
  * @property {ModViewWindow} id - Window
  * @property {boolean} isFolded - Reduced to its heading

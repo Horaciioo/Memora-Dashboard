@@ -4,7 +4,7 @@ import { CONCORDAT } from '@/declarations/play/concordat/rules'
 import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 /**
- * Terrain of every tile from relief and the land mask
+ * Terrain of every tile from relief & the land mask
  * @param {Object} input - Relief
  * @param {number} input.seed - Map seed
  * @param {number} input.width - Width

@@ -41,7 +41,7 @@ const Track = ({ squares, isCrossing }: { squares: number; isCrossing: boolean }
 )
 
 /**
- * Pictures of the Ludo cards: dice that free a pawn with a pawn hopping out, and as many pawns as asked
+ * Pictures of the Ludo cards: dice that free a pawn with a pawn hopping out, & as many pawns as asked
  * @type {PlayVoteFace}
  */
 

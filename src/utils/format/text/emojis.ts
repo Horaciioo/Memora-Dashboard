@@ -9,8 +9,8 @@ const TAG_HOLDS = 2
 /**
  * One glyph folded once
  * @typedef {Object} EmojiSearchRow
- * @property {EmojiEntry} entry - Glyph and its names
- * @property {string[]} names - Folded French and English names
+ * @property {EmojiEntry} entry - Glyph & its names
+ * @property {string[]} names - Folded French & English names
  * @property {string} tags - Folded keywords of both languages
  */
 

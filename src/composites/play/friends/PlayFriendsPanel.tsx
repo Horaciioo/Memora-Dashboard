@@ -24,7 +24,7 @@ export interface PlayFriendsPanelProps {
 
 /**
  * Friends column: own box, games going on, friends
- * @param {PlayFriendsPanelProps} props - Friends and tables
+ * @param {PlayFriendsPanelProps} props - Friends & tables
  * @return {JSX.Element | null}
  */
 
@@ -32,7 +32,7 @@ export const PlayFriendsPanel = ({ state, tables, presence, isLocked }: PlayFrie
   const path = usePathname()
   const width = usePlayPrefsStore((store) => store.friendsWidth)
   const setWidth = usePlayPrefsStore((store) => store.setFriendsWidth)
-  // Games and their hubs fill the room
+  // Games & their hubs fill the room
   if (path.startsWith(ROUTES.playSession('')) || isPlayGameHubPath(path)) return null
 
   return (

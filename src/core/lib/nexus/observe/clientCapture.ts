@@ -37,7 +37,7 @@ const report = (message: string, stack: string): void => {
 }
 
 /**
- * Catch script errors and unhandled rejections, no form content
+ * Catch script errors & unhandled rejections, no form content
  * @return {void}
  */
 

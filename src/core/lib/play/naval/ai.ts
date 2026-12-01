@@ -26,7 +26,7 @@ export interface NavalKnowledge {
 }
 
 /**
- * Weapon and heading a captain picks
+ * Weapon & heading a captain picks
  * @typedef {Object} NavalArmsChoice
  */
 
@@ -63,7 +63,7 @@ const freeSquares = ({ size, fired }: NavalKnowledge): number[] =>
 
 const densityOf = ({ size, fired, wounds, remaining }: NavalKnowledge): Float64Array => {
   const density = new Float64Array(size * size)
-  // Known water and sunk ships block, wounds attract
+  // Known water & sunk ships block, wounds attract
   const wall = new Uint8Array(size * size)
   const wound = new Uint8Array(size * size)
   for (const cell of fired) if (!wounds.has(cell)) wall[cell] = 1
@@ -182,7 +182,7 @@ export const chooseSquare = ({
  * Heading a captain gives the weapon drawn for it
  * @param {NavalWeaponName} weapon - Weapon drawn
  * @param {Rng} [rng] - Random source
- * @return {NavalArmsChoice} - Weapon and orientation
+ * @return {NavalArmsChoice} - Weapon & orientation
  */
 
 export const chooseHeading = (
@@ -196,7 +196,7 @@ export const chooseHeading = (
 /**
  * Whether a weapon aimed at a square still has something to strike
  * @param {NavalKnowledge} knowledge - What is known
- * @param {NavalArmsChoice} arms - Weapon and heading
+ * @param {NavalArmsChoice} arms - Weapon & heading
  * @param {number} square - Square aimed at
  * @return {boolean} - Something new inside the zone
  */
@@ -214,7 +214,7 @@ const hasTarget = (knowledge: NavalKnowledge, arms: NavalArmsChoice, square: num
 }
 
 /**
- * Heading and square a captain gives the weapon drawn, never a strike that hits nothing new
+ * Heading & square a captain gives the weapon drawn, never a strike that hits nothing new
  * @param {Object} input - Choice
  * @param {NavalKnowledge} input.knowledge - What is known
  * @param {PlayBotKindName} input.level - Skill

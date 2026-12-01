@@ -36,7 +36,7 @@ export const GET = createRedirectRoute({
       maxAge: AUTH_SETTINGS.stateTtlSeconds,
     }
 
-    // Tests skip Discord and play as the candidate the link was made for
+    // Tests skip Discord & play as the candidate the link was made for
     if (SKIPS_DISCORD) {
       const claimToken = await claimExerciseLink(token, devIdentity(link.discordId))
       cookieStore.set(EXERCISE_TICKET_COOKIE, packTicket({ token, claimId: claimToken }), {

@@ -20,7 +20,7 @@ export interface InterviewTallyProps {
   comments: CommentView[]
 }
 
-// Order, wording, glyph, colour and wash of each reaction
+// Order, wording, glyph, colour & wash of each reaction
 const GROUPS = [
   {
     appreciation: AnswerAppreciations.Like,

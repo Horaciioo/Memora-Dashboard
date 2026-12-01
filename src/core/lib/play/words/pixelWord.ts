@@ -3,7 +3,7 @@ import { PIXEL_LETTERS } from '@/declarations/play/art/pixelArt'
 /**
  * Pixel rows of a word, one blank column between letters
  * @param {string} text - Uppercase word
- * @return {string[]} - Five rows of X and dots
+ * @return {string[]} - Five rows of X & dots
  */
 
 export const pixelWordRows = (text: string): string[] =>

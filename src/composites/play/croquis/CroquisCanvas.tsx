@@ -29,8 +29,8 @@ const pointsIn = (strokes: CroquisStroke[]): number =>
   strokes.reduce((sum, entry) => sum + entry.p.length / 2, 0)
 
 /**
- * Paper of the table: shows the strokes and, with a pen, takes new ones
- * @param {CroquisCanvasProps} props - Drawing and pen
+ * Paper of the table: shows the strokes &, with a pen, takes new ones
+ * @param {CroquisCanvasProps} props - Drawing & pen
  * @return {JSX.Element}
  */
 

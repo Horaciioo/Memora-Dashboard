@@ -18,7 +18,7 @@ export interface PlayAvatarProps {
 
 /**
  * Portrait of a player in the frame of their level, plain for a bot
- * @param {PlayAvatarProps} props - Player and size
+ * @param {PlayAvatarProps} props - Player & size
  * @return {JSX.Element}
  */
 

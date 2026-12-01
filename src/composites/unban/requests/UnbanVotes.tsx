@@ -18,7 +18,7 @@ export interface UnbanVotesProps {
 
 /**
  * Pour / Contre of the moderators, the one who decides only sees how many voted
- * @param {UnbanVotesProps} props - Votes and the vote writer
+ * @param {UnbanVotesProps} props - Votes & the vote writer
  * @return {JSX.Element | null}
  */
 

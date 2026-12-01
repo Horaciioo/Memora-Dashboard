@@ -41,7 +41,7 @@ export const suspensBoards = async (session: EngineSession) => {
   const tried = game?.tried ?? []
   const closed = rounds.find((entry) => entry.round === round)
 
-  // Everyone seated, plus whoever scored and left
+  // Everyone seated, plus whoever scored & left
   const accounts = [
     ...new Set([
       ...session.players,

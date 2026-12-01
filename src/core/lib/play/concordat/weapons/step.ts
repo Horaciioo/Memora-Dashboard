@@ -22,7 +22,7 @@ const interceptChance = (state: ConcordatState, strike: ConcordatStrike): number
   const holder = state.owner[strike.tile]
   if (!holder || strike.kind === 'shell' || strike.kind === 'mirv') return 0
 
-  // Fortresses stop no strike, only research and SAM batteries do
+  // Fortresses stop no strike, only research & SAM batteries do
   return Math.min(weapons.interceptCap, state.effects[holder - 1].intercept)
 }
 

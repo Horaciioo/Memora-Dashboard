@@ -75,7 +75,7 @@ const assertValid = (commands: NexusCommand[], handlers: string[]): void => {
   commands.forEach((command, index) => {
     if (!handlers.includes(command.handler)) throw new Error(`${command.id}: no handler`)
 
-    // A change always leaves a full trace and asks twice
+    // A change always leaves a full trace & asks twice
     const changes = command.level === 'write' || command.level === 'dangerous'
     if (changes && (command.audit !== 'full' || command.confirm === 'none')) {
       throw new Error(`${command.id}: a change needs a full audit and a confirmation`)

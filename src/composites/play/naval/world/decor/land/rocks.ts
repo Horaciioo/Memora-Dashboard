@@ -121,7 +121,7 @@ export const paintRocks: DecorPainter = (scene) => {
 }
 
 /**
- * Black rock islet: a wide low slab, a crest and a few stones
+ * Black rock islet: a wide low slab, a crest & a few stones
  * @param {DecorScene} scene - Scene
  * @return {void}
  */

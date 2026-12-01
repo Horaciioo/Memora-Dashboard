@@ -16,7 +16,7 @@ const RUNS_SHOWN = 8
  * @property {string} label - Display name
  * @property {string | null} schedule - Cron pattern
  * @property {JobStats | null} stats - Queue counters
- * @property {JobOverview} overview - Runs and next schedule
+ * @property {JobOverview} overview - Runs & next schedule
  */
 
 export interface JobReport {
@@ -40,7 +40,7 @@ export interface QueueReport {
 }
 
 /**
- * Read every job and its runs
+ * Read every job & its runs
  * @return {Promise<QueueReport>} - Queue report
  */
 

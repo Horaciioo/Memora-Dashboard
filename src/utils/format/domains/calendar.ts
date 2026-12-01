@@ -51,7 +51,7 @@ export type CalendarUnit = 'day' | 'threeDays' | 'week' | 'month' | 'agenda'
 const momentOf = (value: Date | string): Date =>
   isInstantText(value) ? shiftToZone(value) : parseDay(value)
 
-// Between a title and the name it ends on, the second one on older rows
+// Between a title & the name it ends on, the second one on older rows
 const NAME_SEPARATORS = [' - ', ', ']
 
 /**
@@ -273,7 +273,7 @@ export const shiftAnchor = (anchor: string, unit: CalendarUnit, amount: number):
 }
 
 /**
- * First and last day of a spanning view
+ * First & last day of a spanning view
  * @param {Date} day - Anchor on screen
  * @param {'week' | 'threeDays' | 'agenda'} unit - Spanning view
  * @return {{ start: Date, end: Date }} - Bounds
@@ -339,7 +339,7 @@ export const moveToDay = (startsAt: string, dayKey: string): Date => {
 }
 
 /**
- * Move a moment onto another day and hour
+ * Move a moment onto another day & hour
  * @param {string} dayKey - ISO day it lands on
  * @param {number} hour - Hour it lands on
  * @return {Date} - New moment
@@ -358,7 +358,7 @@ export const hourOf = (date: string): number => momentOf(date).getHours()
 /**
  * Read the time of a moment
  * @param {string} date - ISO moment
- * @return {string} - Hours and minutes
+ * @return {string} - Hours & minutes
  */
 
 export const timeOf = (date: string): string => timeLabel(momentOf(date))

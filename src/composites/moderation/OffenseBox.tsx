@@ -22,7 +22,7 @@ export interface OffenseBoxProps {
 }
 
 /**
- * First step of the ladder and a quiet note when nothing detects the offence
+ * First step of the ladder & a quiet note when nothing detects the offence
  * @param {Object} props - Offence
  * @param {SanctionOffenseCard} props.offense - Offence
  * @return {JSX.Element}

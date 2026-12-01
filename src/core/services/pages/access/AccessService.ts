@@ -80,7 +80,7 @@ export const requirePage = async (
   const level = levelOnChain(chain, viewer)
   const isTrashed = chain.some((row) => row.trashedAt !== null)
 
-  // Unknown and closed pages look the same
+  // Unknown & closed pages look the same
   if (!levelAllows(level, 'read')) {
     await journalDenial(viewer, page.id)
     throw notFound()

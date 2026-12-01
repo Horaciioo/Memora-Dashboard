@@ -1,5 +1,5 @@
 /**
- * Balls, aim and trails, sizes in metres
+ * Balls, aim & trails, sizes in metres
  * @type {Object}
  */
 
@@ -13,7 +13,7 @@ export const GOLF_SCENE_BALL = {
     ghost: 0.4,
     shield: 1.9,
   },
-  // Power looks: giant growth steps, squash, breathing, mini spin, ghost vapour, bubble wave and burst
+  // Power looks: giant growth steps, squash, breathing, mini spin, ghost vapour, bubble wave & burst
   ballFx: {
     giantSteps: 3,
     squash: 0.25,
@@ -27,7 +27,7 @@ export const GOLF_SCENE_BALL = {
     waveMs: 120,
     burst: 0.6,
   },
-  // Burst of squares on a ball a power lands on, and the puff when it wears off
+  // Burst of squares on a ball a power lands on, & the puff when it wears off
   castBurst: {
     count: 16,
     size: 0.05,
@@ -57,7 +57,7 @@ export const GOLF_SCENE_BALL = {
     ring: 0.15,
     ringHole: 0.085,
     dots: 40,
-    // Guide marks: outer half side, hole of the frame and core, shares of it
+    // Guide marks: outer half side, hole of the frame & core, shares of it
     dot: 0.026,
     frameHole: 0.72,
     core: 0.46,
@@ -96,7 +96,7 @@ export const GOLF_SCENE_BALL = {
     lift: 0.04,
     twinkle: 0.35,
     twinkleSpeed: 18,
-    // Tail shrink, height squash and wobble ratio of the loops
+    // Tail shrink, height squash & wobble ratio of the loops
     shrink: 0.6,
     flatten: 0.8,
     wave: 1.3,
@@ -107,7 +107,7 @@ export const GOLF_SCENE_BALL = {
   pop: { ms: 240, wall: 0.12, bumper: 0.3, land: 0.1, hit: 0.15 },
   // Reappear after a portal or vortex
   reappear: { ms: 280 },
-  // Lost ball back on its spot: travel, hang, drop and bounce ms, hang height, bounce share, squash, fade when motion is reduced
+  // Lost ball back on its spot: travel, hang, drop & bounce ms, hang height, bounce share, squash, fade when motion is reduced
   respawn: {
     travelMs: 260,
     hangMs: 60,
@@ -123,6 +123,6 @@ export const GOLF_SCENE_BALL = {
   },
   // New hole: balls fall on the tee
   drop: { height: 2.4, ms: 900 },
-  // Avatar above the ball, canvas pixels and ring, metres
+  // Avatar above the ball, canvas pixels & ring, metres
   avatar: { lift: 0.4, size: 0.2, pixels: 96, ring: 8 },
 } as const

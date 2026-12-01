@@ -17,7 +17,7 @@ const sectionsOf = (lines: AssistantSayLine[]): RecapChapterName[] => [
   ...new Set(lines.flatMap((line) => (line.section ? [line.section] : []))),
 ]
 
-// What is said before the first subject, and after the last
+// What is said before the first subject, & after the last
 const frameOf = (lines: AssistantSayLine[]) => {
   const first = lines.findIndex((line) => line.section)
   const last = lines.findLastIndex((line) => line.section)

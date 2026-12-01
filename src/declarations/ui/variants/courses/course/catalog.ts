@@ -1,7 +1,7 @@
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 
 /**
- * Catalogue of interactive courses: a stage for the course in focus and a carousel to pick from
+ * Catalogue of interactive courses: a stage for the course in focus & a carousel to pick from
  * @type {Record<string, string>}
  */
 
@@ -9,7 +9,7 @@ export const COURSE_CATALOG = {
   page: 'mx-auto flex w-full max-w-6xl flex-col gap-10',
   group: 'flex flex-col gap-6',
   title: 'text-2xl font-bold tracking-tight sm:text-3xl',
-  // Stage of the selected course: photo alone on top, words and progress below
+  // Stage of the selected course: photo alone on top, words & progress below
   stage:
     'relative isolate flex flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] card-surface shadow-[var(--shadow-md)]',
   stagePhoto: 'size-full object-cover',
@@ -120,7 +120,7 @@ export const COURSE_RAIL = {
     'relative grid size-6 shrink-0 place-items-center rounded-[var(--radius-sm)] text-caption font-bold tabular-nums',
   indexDone: 'text-[var(--color-ink-subtle)]',
   indexNow: 'text-[var(--color-ink)]',
-  // Box of the screen being read, swells and fades away
+  // Box of the screen being read, swells & fades away
   ping: 'course-echo absolute inset-0 rounded-[var(--radius-sm)] bg-[var(--color-ink)]',
   indexNext: 'text-[var(--color-ink-subtle)]',
   title: 'min-w-0 leading-snug',

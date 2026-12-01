@@ -23,7 +23,7 @@ export interface GolfGridGlowProps {
 
 /**
  * Feeds resting balls to the ground grid, cells light up round them
- * @param {GolfGridGlowProps} props - Balls and rig
+ * @param {GolfGridGlowProps} props - Balls & rig
  * @return {null}
  */
 

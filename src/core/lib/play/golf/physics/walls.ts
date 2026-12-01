@@ -14,7 +14,7 @@ type Span = [number, number]
  */
 
 interface PadSide {
-  // Fixed coordinate, x for e and w, z for n and s
+  // Fixed coordinate, x for e & w, z for n & s
   line: number
   span: Span
   // Point of the side at a position along it
@@ -151,7 +151,7 @@ const sideWalls = (
 }
 
 /**
- * Every rail and cliff of a hole
+ * Every rail & cliff of a hole
  * @param {GolfPadLayout[]} layouts - Drawn slabs
  * @param {GolfPad[]} pads - Compiled slabs
  * @return {GolfWall[]} - Walls

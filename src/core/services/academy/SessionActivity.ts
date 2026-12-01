@@ -8,7 +8,7 @@ import { JOURNAL_FILES } from '@/core/services/system/files/FileJournal'
 const JUNIOR_TARGET = 'junior'
 
 /**
- * Read the journal of a session and of the juniors inside it
+ * Read the journal of a session & of the juniors inside it
  * @param {string} sessionId - Session identifier
  * @param {{ id: string }[]} juniors - Juniors of the session
  * @return {Promise<ActivityEntry[]>} - Journal entries, newest first

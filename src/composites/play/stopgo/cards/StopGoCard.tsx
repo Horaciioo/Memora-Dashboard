@@ -11,7 +11,7 @@ export interface StopGoCardProps {
   cardKey: StopGoCardKey
   isPlayable?: boolean
   isChosen?: boolean
-  // Why the card cannot be played, read on hover and long touch
+  // Why the card cannot be played, read on hover & long touch
   reason?: string
   index?: number
   onChoose?: () => void
@@ -20,7 +20,7 @@ export interface StopGoCardProps {
 }
 
 /**
- * Card face: family head, picture, name and one short phrase
+ * Card face: family head, picture, name & one short phrase
  * @param {StopGoCardProps} props - Card
  * @return {JSX.Element}
  */

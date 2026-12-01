@@ -27,7 +27,7 @@ export const seaMoves = (context: ConcordatBotContext): ConcordatIntent[] => {
   const { state, profile, view, isCaretaker, pressure } = context
   if (isCaretaker || !profile.sails) return []
   // Late in the game a landing is tried even with land left to push on
-  // A search over the water is dear, tried now and then
+  // A search over the water is dear, tried now & then
   if (context.roll(79) > SEA_CHANCE) return []
 
   const isBusy = view.freeContact || view.neighbours.length > 0

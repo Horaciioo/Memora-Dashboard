@@ -9,7 +9,7 @@ import { ACTION_COPY } from '@/declarations/ui/copy'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 
 /**
- * Drawers and confirmations of a junior file
+ * Drawers & confirmations of a junior file
  * @return {JSX.Element}
  */
 

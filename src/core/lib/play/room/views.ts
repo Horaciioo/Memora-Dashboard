@@ -83,7 +83,7 @@ export const toSessionView = (session: LoadedSession, viewerId: string, board: u
         xp: entry.xp,
         isHost: entry.accountId === session.hostId,
         botKind: entry.account.botKind,
-        // Bots and the host never wait
+        // Bots & the host never wait
         isReady:
           Boolean(entry.readyAt) ||
           Boolean(entry.account.botKind) ||

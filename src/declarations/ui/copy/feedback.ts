@@ -67,7 +67,7 @@ const FEEDBACK_VERBS: Record<
  * @param {FeedbackGender} gender - Entity gender
  * @param {string} [name] - Record name
  * @param {boolean} [plural] - Entity stands for several records
- * @return {FeedbackTitle} - Sentence and its emphasis
+ * @return {FeedbackTitle} - Sentence & its emphasis
  */
 
 export const feedbackTitle = (
@@ -133,7 +133,7 @@ export type FeedbackEntityName = keyof typeof FEEDBACK_ENTITIES
  * @param {FeedbackVerb} verb - Mutation kind
  * @param {string} [name] - Record name
  * @param {boolean} [plural] - Several records
- * @return {FeedbackTitle} - Sentence and its emphasis
+ * @return {FeedbackTitle} - Sentence & its emphasis
  */
 
 export const entityFeedback = (

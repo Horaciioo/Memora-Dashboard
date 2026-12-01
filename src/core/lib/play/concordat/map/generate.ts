@@ -34,7 +34,7 @@ export const generateMap = (request: ConcordatMapRequest): ConcordatMap => {
   const { ppd, provinces: wanted } = CONCORDAT.sizes[size]
   const rng = seededRng(`concordat:${seed}`)
 
-  // Real land, then relief and climate on top
+  // Real land, then relief & climate on top
   const frame = frameOf(ppd, style)
   const { width, height } = frame
   const sampled = sampleLand(ppd, style)

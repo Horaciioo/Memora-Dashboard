@@ -170,11 +170,11 @@ export interface JuniorFileProviderProps {
 /**
  * Hold the state of a junior file for its tabs
  * @param {JuniorRows} rows - Rows resolved server-side
- * @param {JuniorSurroundings} surroundings - Promotion, timeline, periods, lives and courses
+ * @param {JuniorSurroundings} surroundings - Promotion, timeline, periods, lives & courses
  * @param {JuniorFields} fields - Declarations of the forms
  * @param {JuniorRights} can - What the viewer may do
  * @param {string} [initialTab] - Tab a walkthrough opens on
- * @param {ReactNode} children - Tabs and drawers
+ * @param {ReactNode} children - Tabs & drawers
  * @return {JSX.Element}
  */
 

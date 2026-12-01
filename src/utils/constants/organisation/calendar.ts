@@ -53,7 +53,7 @@ export const CalendarSources = {
 } as const
 
 /**
- * Calendars a viewer can switch on and off
+ * Calendars a viewer can switch on & off
  * @type {Record<string, string>}
  */
 

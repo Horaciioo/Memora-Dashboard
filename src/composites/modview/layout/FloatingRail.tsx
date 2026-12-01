@@ -15,7 +15,7 @@ export interface FloatingRailProps {
 // Rail as wide as the side column
 const RAIL_WIDTH = MODVIEW_SIDE_WIDTH.start
 
-// Gap between anchor and rail
+// Gap between anchor & rail
 const RAIL_GAP = 8
 
 // Where the anchor stands

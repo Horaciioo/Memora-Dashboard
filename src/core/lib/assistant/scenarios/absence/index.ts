@@ -42,7 +42,7 @@ const offer: ScenarioStep = async () => ({
 
 /**
  * Oui starts the talk, non lets go
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Oui or non
  * @return {Promise<ScenarioMove>} - Next move
  */

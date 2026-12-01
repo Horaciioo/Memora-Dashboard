@@ -17,7 +17,7 @@ export interface UnbanIdentity {
 }
 
 /**
- * What the cookie carries between the link and the server
+ * What the cookie carries between the link & the server
  * @typedef {Object} UnbanTicket
  * @property {string} creator - Creator slug the ticket belongs to
  * @property {UnbanIdentity} [identity] - Account proven, absent while the round trip is open

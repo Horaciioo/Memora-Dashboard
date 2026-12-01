@@ -22,7 +22,7 @@ export const nexusCallbackUri = (): string | undefined =>
     : undefined
 
 /**
- * Check a password and count the attempt
+ * Check a password & count the attempt
  * @param {string} accountId - Owner
  * @param {NexusCaller} caller - Who is calling
  * @param {unknown} password - Submitted value

@@ -27,8 +27,8 @@ export interface NavalHudProps {
 }
 
 /**
- * Naval HUD: three quiet glass pills on the top edge, captains, call and clock, keys
- * @param {NavalHudProps} props - Board and turn
+ * Naval HUD: three quiet glass pills on the top edge, captains, call & clock, keys
+ * @param {NavalHudProps} props - Board & turn
  * @return {JSX.Element}
  */
 

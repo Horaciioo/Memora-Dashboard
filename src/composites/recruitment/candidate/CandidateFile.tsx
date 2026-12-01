@@ -173,7 +173,7 @@ export const CandidateFile = ({
   const candidate = detail.candidates.find((entry) => entry.id === candidateId)
   const isLocked = !can.manage && detail.bannedIds.includes(candidate?.discordId ?? '')
 
-  // A barred file is changed by the responsables and above alone
+  // A barred file is changed by the responsables & above alone
   const rights = isLocked ? { ...can, writeCandidates: false, canObserve: false } : can
 
   return (

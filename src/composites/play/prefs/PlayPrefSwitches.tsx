@@ -18,7 +18,7 @@ export interface PlayPrefSwitchesProps {
 
 /**
  * HUD switch then the switches of one game
- * @param {PlayPrefSwitchesProps} props - Game and layout
+ * @param {PlayPrefSwitchesProps} props - Game & layout
  * @return {JSX.Element}
  */
 

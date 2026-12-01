@@ -18,7 +18,7 @@ export interface SecretCipher {
 const ENCRYPTED_PREFIX = 'enc:'
 const PLAIN_PREFIX = 'plain:'
 
-// Shared across bundles, the startup hook and the routes load this file apart
+// Shared across bundles, the startup hook & the routes load this file apart
 const globalForCipher = globalThis as unknown as { secretCipher?: SecretCipher | null }
 
 const currentCipher = (): SecretCipher | null => globalForCipher.secretCipher ?? null

@@ -3,7 +3,7 @@ const seedOf = (value: string): number =>
   [...value].reduce((seed, char) => (seed * 31 + char.charCodeAt(0)) >>> 0, 7)
 
 /**
- * Shuffle the same way on the server and in the browser
+ * Shuffle the same way on the server & in the browser
  * @param {T[]} items - Items in the right order
  * @param {string} salt - Text seeding the shuffle
  * @return {T[]} - Items shuffled

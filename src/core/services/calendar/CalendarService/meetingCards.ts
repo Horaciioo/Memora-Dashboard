@@ -6,7 +6,7 @@ import { ROOT_IDENTITY } from '@/declarations/access/identity'
 import { MINUTE_MS } from '@/utils/constants/time'
 
 /**
- * File a meeting model on the Réunions page and link the entry to it
+ * File a meeting model on the Réunions page & link the entry to it
  * @param {{ id: string, title: string, emoji: string | null, startsAt: Date, endsAt: Date | null, templateId: string | null, youtuberId: string | null }} row - Entry just created
  * @param {string} ownerId - Who planned it
  * @param {string[]} memberIds - Members convened

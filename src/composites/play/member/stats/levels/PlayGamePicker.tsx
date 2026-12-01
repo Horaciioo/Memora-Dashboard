@@ -20,7 +20,7 @@ const FILTERS: Record<string, { label: string; icon: string; score: (entry: Entr
 }
 
 /**
- * Game menu and a second menu of filters
+ * Game menu & a second menu of filters
  * @param {Object} props - Picker
  * @param {PlayGameName | null} props.current - Chosen game
  * @param {Entry[]} props.games - Own per-game figures

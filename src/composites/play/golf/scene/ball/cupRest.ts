@@ -25,7 +25,7 @@ const stackSpot = (seat: number): [number, number, number] => {
 
 /**
  * Places a holed ball at its stacked resting spot, popping it away once free
- * @param {Object} args - Ball refs and timing
+ * @param {Object} args - Ball refs & timing
  * @return {void}
  */
 

@@ -17,8 +17,8 @@ import type { PlayInviteRoleName } from '@/utils/constants/games/play'
 export type PlayInviteTarget = { everyone: true } | { accountIds: string[] }
 
 /**
- * Send and answer Play invitations
- * @return {Object} - Gestures and pending flag
+ * Send & answer Play invitations
+ * @return {Object} - Gestures & pending flag
  */
 
 export const usePlayInvites = () => {

@@ -55,7 +55,7 @@ const classFor = ({ classes }: NavalFleet, length: number, rank: number): NavalH
   return hulls[rank % hulls.length]
 }
 
-// Skins already built, by map and side
+// Skins already built, by map & side
 const skins = new Map<string, NavalSkin>()
 
 /**

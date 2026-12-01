@@ -25,7 +25,7 @@ export interface NetworksBoardProps {
 
 /**
  * Profiles of the whole team, one box per network
- * @param {ManagedSocials} data - Profiles and networks read server-side
+ * @param {ManagedSocials} data - Profiles & networks read server-side
  * @param {FieldOption[]} youtubers - Creator filter options
  * @return {JSX.Element}
  */

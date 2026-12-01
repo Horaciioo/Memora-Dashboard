@@ -18,7 +18,7 @@ import type { ModReasonKind } from '@/types/live/actions'
 export interface ReasonDialogProps {
   // Opens the saved reasons of this sanction
   kind?: ModReasonKind
-  // Says who is sanctioned and how
+  // Says who is sanctioned & how
   description: string
   placeholder: string
   confirmLabel: string

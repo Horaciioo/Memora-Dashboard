@@ -70,7 +70,7 @@ type SidebarPanel = 'team' | 'chat' | 'community' | 'unban'
 const HIDDEN_GROUPS: (keyof ModViewState['community'])[] = ['broadcaster', 'moderators']
 
 /**
- * Icons on the left of the Mod View: the way out, the team, and the settings
+ * Icons on the left of the Mod View: the way out, the team, & the settings
  * @param {ModViewSidebarProps} props - Sidebar props
  * @return {JSX.Element}
  */

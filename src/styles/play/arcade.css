@@ -1,4 +1,4 @@
-/* Play corners, tight like a desktop launcher: every rounded-* in the room, and its portaled modals, reads these */
+/* Play corners, tight like a desktop launcher: every rounded-* in the room, & its portaled modals, reads these */
 :root:has(.play-room, .play-sky),
 .play-room,
 .play-sky {
@@ -143,7 +143,7 @@
   box-shadow: 0 0.05rem 0 color-mix(in srgb, var(--color-danger) 62%, black);
 }
 
-/* Game card lifts and its art drifts */
+/* Game card lifts & its art drifts */
 .play-card {
   transition:
     transform var(--motion-duration-panel) var(--motion-ease-out),
@@ -238,7 +238,7 @@
 }
 
 @layer components {
-  /* Golf HUD takes the tones of the map: the stage sets hud, shadow and accent */
+  /* Golf HUD takes the tones of the map: the stage sets hud, shadow & accent */
   .golf-hud-theme {
     --play-golf-hud-light: color-mix(in srgb, var(--play-golf-hud) 70%, white);
     --play-golf-hud-deep: color-mix(in srgb, var(--play-golf-hud) 70%, black);
@@ -396,7 +396,7 @@
   }
 }
 
-/* Vote: cards pop in one by one, leave on a pick, the band and titles wipe in */
+/* Vote: cards pop in one by one, leave on a pick, the band & titles wipe in */
 .golf-vote-card {
   animation: golf-vote-in 460ms cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--i, 0) * 70ms) backwards;
 }
@@ -648,7 +648,7 @@
   }
 }
 
-/* Side chat slides in from the right edge, and back out when folded */
+/* Side chat slides in from the right edge, & back out when folded */
 .play-side-in {
   animation: play-side-in 300ms var(--motion-ease-out) backwards;
 }
@@ -721,7 +721,7 @@
   --play-key: var(--play-baccalaureat);
 }
 
-/* Each new number drops in and settles */
+/* Each new number drops in & settles */
 .play-tick {
   animation: play-tick 700ms var(--motion-ease-out) backwards;
 }
@@ -749,7 +749,7 @@
   }
 }
 
-/* XP won drifts up slowly, sways a little and fades the higher it goes */
+/* XP won drifts up slowly, sways a little & fades the higher it goes */
 .play-xp {
   animation:
     play-xp 5600ms cubic-bezier(0.25, 0.6, 0.3, 1) backwards,
@@ -794,7 +794,7 @@
   }
 }
 
-/* Power icon spins up and fades out */
+/* Power icon spins up & fades out */
 .golf-cue {
   animation: golf-cue 1600ms var(--motion-ease-out) backwards;
 }
@@ -869,7 +869,7 @@
   }
 }
 
-/* Confetti pieces fall once, each with its own drift and spin */
+/* Confetti pieces fall once, each with its own drift & spin */
 .play-confetti {
   left: var(--x);
   width: var(--w);
@@ -1005,7 +1005,7 @@
   filter: drop-shadow(0 0 0.5rem var(--play-bomb));
 }
 
-/* The bomb breathes, faster and wider as it heats */
+/* The bomb breathes, faster & wider as it heats */
 .play-bomb {
   animation: play-bomb-breathe calc(1.6s - 1.15s * var(--heat, 0)) ease-in-out infinite;
 }
@@ -1065,7 +1065,7 @@
   }
 }
 
-/* Blast: a flash ring and a kick */
+/* Blast: a flash ring & a kick */
 .play-bomb-blast {
   animation: play-bomb-kick 520ms var(--motion-ease-out);
 }
@@ -1107,7 +1107,7 @@
   }
 }
 
-/* Shockwave ring and flying sparks */
+/* Shockwave ring & flying sparks */
 .play-bomb-shockwave,
 .play-bomb-shockwave::after {
   content: '';
@@ -1183,7 +1183,7 @@
   }
 }
 
-/* Heart won: pop, ring and a floating tag */
+/* Heart won: pop, ring & a floating tag */
 .play-heart-gain {
   animation: play-heart-pop 900ms var(--motion-ease-out);
 }
@@ -1478,7 +1478,7 @@
   animation: none !important;
 }
 
-/* Hub scenery: rays turn slowly, set pieces bob and sway */
+/* Hub scenery: rays turn slowly, set pieces bob & sway */
 .play-scenery-rays {
   animation: play-scenery-turn 160s linear infinite;
 }
@@ -1523,7 +1523,7 @@
   }
 }
 
-/* Server busy: the brain hops and leans */
+/* Server busy: the brain hops & leans */
 .play-busy-in {
   animation: play-busy-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
 }

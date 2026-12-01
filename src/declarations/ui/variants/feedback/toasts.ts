@@ -90,7 +90,7 @@ export const NOTIFICATION_STYLES = {
   remove:
     'absolute top-2 right-2 z-20 flex h-6 w-6 items-center justify-center rounded-full text-[var(--color-ink-subtle)] opacity-0 transition-[opacity,background-color] group-hover/row:opacity-100 hover:bg-[var(--color-hover)] hover:text-[var(--color-ink)] focus-visible:opacity-100',
   removeIcon: 'h-3.5 w-3.5',
-  // Board toolbar and its older-entries button
+  // Board toolbar & its older-entries button
   tools: 'flex flex-wrap items-center justify-between gap-3 pb-3',
   filters: 'flex items-center gap-1',
   more: 'flex justify-center pt-4',

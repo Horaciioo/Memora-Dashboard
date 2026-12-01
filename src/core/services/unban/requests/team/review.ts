@@ -63,7 +63,7 @@ const boundedText = (
 
 /**
  * Take a waiting request in charge, a free one becomes the caller's
- * @param {ReviewTarget} target - Request and counter
+ * @param {ReviewTarget} target - Request & counter
  * @param {UnbanCaller} caller - Who acts
  * @return {Promise<UnbanRequestDetail>} - Request as it stands now
  */
@@ -96,7 +96,7 @@ export const takeRequest = async (
 
 /**
  * Hand a request back to the waiting line
- * @param {ReviewTarget} target - Request and counter
+ * @param {ReviewTarget} target - Request & counter
  * @param {UnbanCaller} caller - Who acts
  * @return {Promise<UnbanRequestDetail>} - Request as it stands now
  */
@@ -165,7 +165,7 @@ const assertCanAssign = async (
 
 /**
  * Put a member in charge of a request, or nobody
- * @param {ReviewTarget} target - Request and counter
+ * @param {ReviewTarget} target - Request & counter
  * @param {string | null} assigneeId - Member wanted, null for nobody
  * @param {UnbanCaller} caller - Who acts
  * @return {Promise<UnbanRequestDetail>} - Request as it stands now
@@ -217,8 +217,8 @@ export const assignRequest = async (
 
 /**
  * Decide a request in review
- * @param {ReviewTarget} target - Request and counter
- * @param {Decision} decision - Outcome and answer to the requester
+ * @param {ReviewTarget} target - Request & counter
+ * @param {Decision} decision - Outcome & answer to the requester
  * @param {UnbanCaller} caller - Who acts
  * @return {Promise<UnbanRequestDetail>} - Request as it stands now
  */
@@ -267,7 +267,7 @@ export const decideRequest = async (
 
 /**
  * Reopen a decided request, the reason stays in the journal
- * @param {ReviewTarget} target - Request and counter
+ * @param {ReviewTarget} target - Request & counter
  * @param {string} reason - Why it is reopened
  * @param {UnbanCaller} caller - Who acts
  * @return {Promise<UnbanRequestDetail>} - Request as it stands now
@@ -318,7 +318,7 @@ export const reopenRequest = async (
 
 /**
  * Confirm the ban was lifted on Discord, a second call changes nothing
- * @param {ReviewTarget} target - Request and counter
+ * @param {ReviewTarget} target - Request & counter
  * @param {UnbanCaller} caller - Who acts
  * @return {Promise<UnbanRequestDetail>} - Request as it stands now
  */

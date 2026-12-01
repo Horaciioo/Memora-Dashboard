@@ -77,7 +77,7 @@ export const AuthProvider = ({ children, initialSession }: AuthProviderProps) =>
 
 /**
  * Use auth context
- * @return {AuthContextValue} - Auth state and mutations
+ * @return {AuthContextValue} - Auth state & mutations
  */
 
 export const useAuthContext = (): AuthContextValue => {

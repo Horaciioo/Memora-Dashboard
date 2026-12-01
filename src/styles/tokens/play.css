@@ -179,7 +179,7 @@
   --play-golf-hud-shadow: #5fd3e3;
   --play-golf-bonus: #46a758;
   --play-golf-malus: #e5484d;
-  /* One colour per power orb, cool for bonus and warm for malus */
+  /* One colour per power orb, cool for bonus & warm for malus */
   --play-power-antiCollision: #3d8bff;
   --play-power-bumper: #14b8a6;
   --play-power-ghost: #8f9dfa;
@@ -231,7 +231,7 @@
   --play-suspens-glow: #f5e1c4;
   --play-suspens-night: #1a0f06;
   --play-suspens-dusk: #3b2410;
-  /* Suspens gallows, rope and keys */
+  /* Suspens gallows, rope & keys */
   --suspens-wood: #b98650;
   --suspens-rope: #e9d3a3;
   --suspens-chalk: #fff6e3;
@@ -241,7 +241,7 @@
   --suspens-miss: #e5483f;
   --suspens-key: #f3e4c9;
   --suspens-key-ink: #3a2410;
-  /* Cabaret wall and neon tubes */
+  /* Cabaret wall & neon tubes */
   --suspens-brick: #2a1810;
   --suspens-mortar: #120a06;
   --suspens-neon: #ffb35c;
@@ -292,7 +292,7 @@
   --play-stopgo-glow: #ffd9d2;
   --play-stopgo-night: #163a1a;
   --play-stopgo-dusk: #2c6e2f;
-  /* Stop & Go circuit: warm asphalt, red and white kerbs, bright grass, day sky */
+  /* Stop & Go circuit: warm asphalt, red & white kerbs, bright grass, day sky */
   --stopgo-asphalt: #4a4541;
   --stopgo-asphalt-lit: #625c56;
   --stopgo-asphalt-deep: #2b2825;
@@ -326,7 +326,7 @@
   --play-croquis-glow: #ffe9b0;
   --play-croquis-night: #1f1604;
   --play-croquis-dusk: #46300a;
-  /* Croquis pens and paper */
+  /* Croquis pens & paper */
   --croquis-paper: #fffdf6;
   --croquis-black: #26222e;
   --croquis-red: #e5483f;
@@ -363,7 +363,7 @@
   --echo-card: #fffaf0;
   --echo-card-edge: #cfe3e6;
   --echo-card-shade: #efe2c8;
-  /* Rim of the center card (gold) and of the own card (pink) */
+  /* Rim of the center card (gold) & of the own card (pink) */
   --echo-rim-center: #f7c85a;
   --echo-rim-center-deep: #d98a2b;
   --echo-rim-mine: #ff8cc0;
@@ -389,7 +389,7 @@
   --play-jumble-tile: #fff4d6;
   --play-jumble-tile-deep: #d9b45a;
   --play-jumble-tile-ink: #2a1466;
-  /* Printer's type case and lead sorts */
+  /* Printer's type case & lead sorts */
   --jumble-wood: #3b2a1f;
   --jumble-wood-lit: #5b4230;
   --jumble-wood-deep: #22180f;
@@ -405,11 +405,11 @@
   --glitch-paper: #fff8f1;
   --glitch-edge: #f3c4de;
   --glitch-ink: #2b1432;
-  /* VHS tube: scanlines and colour split */
+  /* VHS tube: scanlines & colour split */
   --glitch-red: #ff3b5c;
   --glitch-cyan: #36e3f0;
   --glitch-screen: #12060e;
-  /* Palette of the shapes and figures */
+  /* Palette of the shapes & figures */
   --glitch-c0: #e5484d;
   --glitch-c1: #ff8a2b;
   --glitch-c2: #f5c518;
@@ -430,7 +430,7 @@
   /* Ember night of the bomb hub */
   --play-ember-night: #160906;
   --play-ember-dusk: #3a1206;
-  /* Naval battle: steel sea at dusk, fire and smoke */
+  /* Naval battle: steel sea at dusk, fire & smoke */
   --play-naval: #1f7aa8;
   --play-naval-deep: #07253d;
   --play-naval-glow: #8fd8ff;
@@ -531,7 +531,7 @@
   --play-seat-13: #f2a1c6;
   --play-seat-14: #7ce2fe;
   --play-seat-15: #bdee63;
-  /* Arcade room, the same in light and dark */
+  /* Arcade room, the same in light & dark */
   /* Fixed glow of the room, whatever the tone of the view */
   --play-aurora: #c9708f;
   --play-night: #141518;
@@ -558,14 +558,14 @@
   /* Unread dot */
   --play-alert: #f0384a;
   --play-gold-deep: #b37a00;
-  /* Gold and blue as text */
+  /* Gold & blue as text */
   --play-gold-ink: var(--play-gold);
   --play-blue-ink: #8fb4ff;
   --play-accent: var(--play-gold-ink);
   /* Squared notebook */
   --play-paper: #ffffff;
   --play-paper-line: #d6e1f5;
-  /* Session side column, open and folded; bar height above it */
+  /* Session side column, open & folded; bar height above it */
   --play-side-open: 22rem;
   --play-lobby-top: 3.5rem;
   --play-lobby-h: calc(100dvh - 5rem);
@@ -589,10 +589,10 @@
   --play-medal-third: #d08a52;
   /* Live tables */
   --play-live: #ff4f7b;
-  /* Hard drop under keys and cards, and the gloss above them */
+  /* Hard drop under keys & cards, & the gloss above them */
   --play-drop: rgb(0 0 0 / 0.3);
   --play-gloss: rgb(255 255 255 / 0.4);
-  /* Pieces of the tab glyphs: navy outline, ivory, rose and gold faces over their lips */
+  /* Pieces of the tab glyphs: navy outline, ivory, rose & gold faces over their lips */
   --play-glyph-ink: #14213d;
   --play-glyph-ivory: #f7f2e8;
   --play-glyph-ivory-lip: #c8bca7;

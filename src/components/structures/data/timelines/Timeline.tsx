@@ -35,11 +35,11 @@ export interface TimelineItem {
 export interface TimelineProps {
   items: TimelineItem[]
   label: string
-  // Small and quiet, for a corner
+  // Small & quiet, for a corner
   compact?: boolean
   // Moments spread over the height given
   fill?: boolean
-  // A cleared moment is struck and greyed
+  // A cleared moment is struck & greyed
   struckDone?: boolean
 }
 
@@ -91,7 +91,7 @@ const Pick = ({
  * @param {string} label - Accessible name
  * @param {boolean} [compact] - Corner size
  * @param {boolean} [fill] - Spread over the height
- * @param {boolean} [struckDone] - Cleared moments struck and greyed
+ * @param {boolean} [struckDone] - Cleared moments struck & greyed
  * @return {JSX.Element}
  */
 

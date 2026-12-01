@@ -105,7 +105,7 @@ export const resolvePick = async (
  * Choose the card to keep
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player on turn
- * @param {Record<string, unknown>} raw - Body with turnNo and cardId
+ * @param {Record<string, unknown>} raw - Body with turnNo & cardId
  * @return {Promise<EngineStep>} - Step
  */
 
@@ -148,7 +148,7 @@ export const takeCard = (
     }
     const found = drawFor(game.drawPile, game.discard, game.reshuffles, secureRandom)
 
-    // Pile and discard both spent: the race ends on distance
+    // Pile & discard both spent: the race ends on distance
     if (!found.card) return closeRace(table, null)
     const isShuffled = found.piles.reshuffles > game.reshuffles
     game.drawPile = found.piles.pile

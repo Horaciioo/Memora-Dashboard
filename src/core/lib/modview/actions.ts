@@ -115,7 +115,7 @@ export const actionFace = (action: ModActionConfig): string | null => {
 /**
  * Gesture of an action
  * @param {ModActionConfig} action - Action
- * @param {ActionTarget} target - Viewer and line
+ * @param {ActionTarget} target - Viewer & line
  * @param {boolean} [deleteMessage] - A warning also removes the line
  * @return {ModViewIntent | null} - Gesture, null when the target lacks a line
  */

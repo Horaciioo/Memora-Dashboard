@@ -1,7 +1,7 @@
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 
 /**
- * Bare rows of the academy and the recruitments
+ * Bare rows of the academy & the recruitments
  * @type {Record<string, string>}
  */
 

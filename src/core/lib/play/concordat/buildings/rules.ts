@@ -60,7 +60,7 @@ export const buildingById = (state: ConcordatState, id: number): ConcordatBuildi
  * Does the building work now
  * @param {ConcordatBuilding} building - Building
  * @param {number} tick - Clock
- * @return {boolean} - Built and repaired
+ * @return {boolean} - Built & repaired
  */
 
 export const isWorking = (building: ConcordatBuilding, tick: number): boolean =>

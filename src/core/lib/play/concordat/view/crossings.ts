@@ -1,7 +1,7 @@
 import type { ConcordatMap } from '@/types/games/concordat'
 import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
-// Widest water a boat marks, and the spacing of two boats, in tiles
+// Widest water a boat marks, & the spacing of two boats, in tiles
 const CROSSING_WIDTH = 3
 const CROSSING_GAP = 14
 

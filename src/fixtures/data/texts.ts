@@ -294,7 +294,7 @@ export const DISPOSITIFS: [string, string, string][] = [
   ['PULSE', 'Parcours accéléré pour les profils déjà expérimentés.', '#0ea5e9'],
 ]
 
-// Skill categories and their skills
+// Skill categories & their skills
 export const SKILLS: [string, string, string[]][] = [
   ['Savoir-être', '#16a34a', ['Calme sous pression', 'Communication avec l’équipe', 'Ponctualité']],
   ['Technique', '#2563eb', ['Maîtrise des commandes', 'Lecture du chat', 'Gestion d’un raid']],

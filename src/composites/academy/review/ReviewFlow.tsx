@@ -59,7 +59,7 @@ interface ReviewStepProps {
 
 /**
  * The check-in of one junior, its competencies beside the form
- * @param {ReviewStepProps} props - Junior and where the queue stands
+ * @param {ReviewStepProps} props - Junior & where the queue stands
  * @return {JSX.Element | null}
  */
 

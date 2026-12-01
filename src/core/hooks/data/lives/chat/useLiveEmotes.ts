@@ -10,7 +10,7 @@ import type { LiveEmotes } from '@/types/live/chat'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Emotes of Twitch and of the live's channel
+ * Emotes of Twitch & of the live's channel
  * @param {string | null} liveId - Live, none off a real live
  * @return {{ emotes: LiveEmotes | null }} - Emotes, null while loading or unavailable
  */

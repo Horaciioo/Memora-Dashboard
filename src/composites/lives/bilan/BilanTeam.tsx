@@ -10,7 +10,7 @@ export interface BilanTeamProps {
 }
 
 /**
- * Moderators of the live: gestures and time
+ * Moderators of the live: gestures & time
  * @param {LiveReport} report - Report
  * @return {JSX.Element}
  */

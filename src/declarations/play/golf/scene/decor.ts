@@ -20,7 +20,7 @@ export const GOLF_SCENE_DECOR = {
     drift: 0.05,
     // Golden angle spreads the puffs evenly
     turn: 2.39996,
-    // Low layers under the slabs and at the foot of the walls, top always under the lawn
+    // Low layers under the slabs & at the foot of the walls, top always under the lawn
     low: {
       layers: 9,
       top: 0.35,
@@ -32,7 +32,7 @@ export const GOLF_SCENE_DECOR = {
       drift: 0.35,
     },
   },
-  // Rounded cubes around and under the course, sizes in grid cells
+  // Rounded cubes around & under the course, sizes in grid cells
   decorCubes: {
     count: 22,
     tries: 260,
@@ -50,10 +50,10 @@ export const GOLF_SCENE_DECOR = {
     margin: 3,
     // Minimum gap between two cubes, cells
     spacing: 2,
-    // Default camera wedge kept clear, radians and metres
+    // Default camera wedge kept clear, radians & metres
     wedge: 0.75,
     wedgeReach: 16,
-    // Chip and frame of the shapes, share of the side
+    // Chip & frame of the shapes, share of the side
     chip: 0.32,
     hole: 0.42,
     tones: 3,
@@ -73,7 +73,7 @@ export const GOLF_SCENE_DECOR = {
     maxSize: 1.2,
     drift: 0.012,
   },
-  // One huge plain block butted against a course edge, now and then
+  // One huge plain block butted against a course edge, now & then
   blocks: {
     // Share of holes that get a block at all
     chance: 0.4,

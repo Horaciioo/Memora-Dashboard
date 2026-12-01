@@ -49,7 +49,7 @@ export const isReviewOpen = (purpose: EventPurposeName, junior: ReviewTemplateJu
   if (purpose === EventPurposes.ReviewOne) return !isDeposited(junior, AcademyStages.ReviewOne)
   if (purpose !== EventPurposes.ReviewFinal) return true
 
-  // The second check-in waits for the first, and closes once deposited
+  // The second check-in waits for the first, & closes once deposited
   return (
     isDeposited(junior, AcademyStages.ReviewOne) && !isDeposited(junior, finalStageOf(junior.stage))
   )

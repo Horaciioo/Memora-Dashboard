@@ -9,7 +9,7 @@ import { SETUP_INDIGO } from '@/declarations/ui/variants/games/play/shared'
 export const CONCORDAT_SETUP = setupStyles(SETUP_INDIGO)
 
 /**
- * Pictures of the setup tiles: region silhouette and size dots
+ * Pictures of the setup tiles: region silhouette & size dots
  * @type {Record<string, string>}
  */
 
@@ -31,7 +31,7 @@ const BUTTON =
 const ON_BRASS = 'text-[var(--concordat-plate)]'
 
 /**
- * Concordat map layer: table, canvas, tooltip and target menu
+ * Concordat map layer: table, canvas, tooltip & target menu
  * @type {Record<string, string>}
  */
 
@@ -60,7 +60,7 @@ export const CONCORDAT_BOARD = {
  */
 
 export const CONCORDAT_HUD = {
-  // Bottom centre: one pill with figures, engagement and corps
+  // Bottom centre: one pill with figures, engagement & corps
   dock: 'pointer-events-none absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2 max-md:bottom-1.5',
   pill: `${BLOCK} pointer-events-auto relative flex w-[min(56rem,calc(100vw-1rem))] flex-col gap-3 px-5 py-3.5 opacity-90 max-md:gap-1.5 max-md:px-2.5 max-md:py-2 transition-opacity hover:opacity-100`,
   troopRow: 'flex items-stretch gap-2',

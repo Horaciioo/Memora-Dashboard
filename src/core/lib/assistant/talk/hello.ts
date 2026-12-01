@@ -15,7 +15,7 @@ export interface HourBound {
  * Line fitting the hour, one drawn among them
  * @param {readonly T[]} lines - Candidates
  * @param {number} hour - Hour of the day, 0 to 23
- * @param {number} [roll] - Draw between 0 and 1
+ * @param {number} [roll] - Draw between 0 & 1
  * @return {T} - Line drawn
  */
 
@@ -39,7 +39,7 @@ export const pickForHour = <T extends HourBound>(
 /**
  * Welcome fitting the hour
  * @param {number} hour - Hour of the day, 0 to 23
- * @param {number} [roll] - Draw between 0 and 1
+ * @param {number} [roll] - Draw between 0 & 1
  * @return {AssistantHello} - Welcome
  */
 

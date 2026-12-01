@@ -18,7 +18,7 @@ export interface ShareInviteProps {
 
 /**
  * Search field adding a person or a whole role
- * @param {ShareInviteProps} props - Excluded accounts and pick handler
+ * @param {ShareInviteProps} props - Excluded accounts & pick handler
  * @return {JSX.Element}
  */
 

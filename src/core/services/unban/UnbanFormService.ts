@@ -205,7 +205,7 @@ const freezeDraft = async (
 }
 
 /**
- * Publish the draft and journal what changed
+ * Publish the draft & journal what changed
  * @param {PermissionHelpers} access - Caller rights
  * @param {string} actorId - Who publishes
  * @return {Promise<UnbanFormVersionView>} - New active version

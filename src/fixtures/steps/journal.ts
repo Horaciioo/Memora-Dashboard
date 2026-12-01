@@ -46,7 +46,7 @@ interface NoticeLine {
 }
 
 /**
- * Journal and notifications of everything the fixtures wrote
+ * Journal & notifications of everything the fixtures wrote
  * @param {Cast} cast - People
  * @return {Promise<{ logs: number, notifications: number }>} - Counts
  */
@@ -573,7 +573,7 @@ export const seedJournal = async (cast: Cast) => {
     origin: 'System',
   })
 
-  // Loose mentions and access changes
+  // Loose mentions & access changes
   for (let count = 0; count < 30; count += 1) {
     const recipient = count % 2 === 0 ? cast.root : pick(cast.everyone)
     notices.push(

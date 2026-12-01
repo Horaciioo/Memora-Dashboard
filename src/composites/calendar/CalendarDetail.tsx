@@ -42,7 +42,7 @@ export interface CalendarDetailProps {
   onTakeSlot?: () => void
   // What a Responsable does with a slot of the annual reviews
   slotAdmin?: Omit<AnnualSlotAdminProps, 'entry' | 'pending'>
-  // Slots a stretch of open slots stands for, and what opens one of them
+  // Slots a stretch of open slots stands for, & what opens one of them
   slotRange?: CalendarEntry[]
   onPickSlot?: (slot: CalendarEntry) => void
   // Academy session on screen
@@ -57,7 +57,7 @@ const LinkIcon = ICONS.chain
 const IdentifierIcon = ICONS.identifier
 
 /**
- * Body of the entry detail modal, when and what first, then content, then the roll-call
+ * Body of the entry detail modal, when & what first, then content, then the roll-call
  * @param {CalendarEntry} entry - Opened entry
  * @param {CalendarEntry} live - Opened entry with its fresh roster
  * @param {boolean} pending - A mutation is in flight

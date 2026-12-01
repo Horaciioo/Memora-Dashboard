@@ -17,7 +17,7 @@ export const PLAY_ROOM = {
   watchAway: 'opacity-40 grayscale',
   lost: 'fixed top-3 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[var(--play-panel-strong)] px-4 py-1.5 text-xs font-bold text-[var(--play-ink-soft)] shadow-lg',
   back: 'inline-flex shrink-0 items-center gap-1.5 text-xs font-extrabold tracking-wider text-[var(--play-ink-soft)] uppercase hover:text-[var(--play-ink)]',
-  // Players and gestures, centred
+  // Players & gestures, centred
   middle:
     'mx-auto flex w-full max-w-2xl flex-col items-center gap-4 sm:gap-6 lg:h-full lg:min-h-0 lg:gap-4',
   // Title block: label, waiting line, one sentence
@@ -25,7 +25,7 @@ export const PLAY_ROOM = {
   lobbyTitle:
     'text-2xl font-extrabold tracking-tight text-balance text-[var(--play-ink)] sm:text-4xl',
   lobbySub: 'text-sm font-semibold text-balance text-[var(--play-ink-soft)] sm:text-base',
-  // Line under the title: access and rules
+  // Line under the title: access & rules
   summary:
     'flex w-full items-center justify-between gap-2 text-sm font-bold text-[var(--play-ink-soft)]',
   summaryLink:
@@ -67,7 +67,7 @@ export const PLAY_ROOM = {
   shareLabel: 'text-micro font-extrabold tracking-widest text-[var(--play-ink-faint)] uppercase',
   shareCode: 'text-3xl font-extrabold tracking-[0.35em] text-[var(--play-ink)] sm:text-4xl',
   box: `${PANEL} ${LIFT} flex w-full flex-col items-center gap-4 rounded-3xl p-4 sm:gap-5 sm:p-8 lg:gap-4 lg:p-6`,
-  // Same boxes in the game's own skin: the block class brings fill, radius and shadow
+  // Same boxes in the game's own skin: the block class brings fill, radius & shadow
   boxSkinned:
     'play-lobby-skin flex w-full flex-col items-center gap-4 p-4 sm:gap-5 sm:p-8 lg:gap-4 lg:p-6',
   shareSkinned:

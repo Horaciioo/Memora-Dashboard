@@ -17,7 +17,7 @@ import { ASSISTANT_STYLES, FLOATING_ADD_STYLES } from '@/declarations/ui/variant
 /**
  * Creation of another page, with its page icon
  * @typedef {Object} ChatPick
- * @property {AssistantOffer} offer - Question and page
+ * @property {AssistantOffer} offer - Question & page
  * @property {IconName} icon - Page icon
  */
 
@@ -42,7 +42,7 @@ export interface MemoraIntroProps {
 
 /**
  * Memora types her welcome, then drops her questions
- * @param {MemoraIntroProps} props - Member, welcome, greeting, page creation and other questions
+ * @param {MemoraIntroProps} props - Member, welcome, greeting, page creation & other questions
  * @return {JSX.Element}
  */
 

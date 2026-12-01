@@ -25,7 +25,7 @@ export interface PaletteEntries {
 }
 
 /**
- * Creations and shortcuts the member reaches
+ * Creations & shortcuts the member reaches
  * @return {PaletteEntries} - Entries of the empty palette
  */
 

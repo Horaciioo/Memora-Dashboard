@@ -9,14 +9,14 @@ export const STOPGO_TRACK = {
   roadWidth: 64,
   // Tightest bend radius, kept on the inner road
   innerRadius: 44,
-  // Straight run before and after a bend
+  // Straight run before & after a bend
   lead: 100,
   run: 100,
   // Length added to each long straight of a map
   stretch: 500,
   // Grass kept beside the outer kerb
   pad: 120,
-  // Grass above the finish and below the start
+  // Grass above the finish & below the start
   capHeight: 260,
   // Kerb width over the road width
   kerbRatio: 1.3,
@@ -28,12 +28,12 @@ export const STOPGO_TRACK = {
   move: { perKm: 24, minMs: 1500, maxMs: 5500 },
   // Screen pixels per board unit at most, the track never grows past it
   zoom: 1.9,
-  // Camera glide, key steps and page share
+  // Camera glide, key steps & page share
   camera: { glideMs: 3000, step: 120, pageShare: 0.8, focusShare: 0.5, phoneFocusShare: 0.5 },
 } as const
 
 /**
- * Road features, an esse crosses the road, a kink goes out and back, a snake is two tight esses
+ * Road features, an esse crosses the road, a kink goes out & back, a snake is two tight esses
  * @type {readonly string[]}
  */
 
@@ -109,7 +109,7 @@ export const STOPGO_DECOR_KINDS = ['tree', 'bush', 'rock', 'stand', 'pit', 'lake
 export type StopGoDecorKind = (typeof STOPGO_DECOR_KINDS)[number]
 
 /**
- * Scenery recipe, scattered pieces and one-off landmarks
+ * Scenery recipe, scattered pieces & one-off landmarks
  * @type {Object}
  */
 
@@ -136,7 +136,7 @@ export const STOPGO_DECOR = {
 }
 
 /**
- * Meadow drawn under the road: tufts, flowers and darker patches, per map
+ * Meadow drawn under the road: tufts, flowers & darker patches, per map
  * @type {Object}
  */
 

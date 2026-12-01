@@ -1,10 +1,10 @@
 /**
- * Ground, cup and light of the 3D course, sizes in metres
+ * Ground, cup & light of the 3D course, sizes in metres
  * @type {Object}
  */
 
 export const GOLF_SCENE_COURSE = {
-  // Pit drawn from the physics cup: points, darkening of funnel and wall
+  // Pit drawn from the physics cup: points, darkening of funnel & wall
   cup: { segments: 28, shade: { funnel: 0.3, wall: 0.65 } },
   // Balls resting in the cup, stacked while the hole waits on the rest
   stack: { gap: 0.09, jitter: 0.035, popMs: 320 },
@@ -26,7 +26,7 @@ export const GOLF_SCENE_COURSE = {
   contour: { step: 0.08, line: 0.14, shade: 0.9 },
   // Boost slab lit by a ball: pulse ms, wait between the two chevrons, size gain, lift
   boost: { pulseMs: 600, waitMs: 130, pop: 0.14, rise: 0.03 },
-  // Sink and opacity, wave scale and speed, crest cut, deep and foam widths, glints per metre
+  // Sink & opacity, wave scale & speed, crest cut, deep & foam widths, glints per metre
   water: {
     sink: 0.04,
     opacity: 0.86,

@@ -32,7 +32,7 @@ export interface ExerciseLinks {
  * Drive the links of one candidate, status refreshed while the page is open
  * @param {string} candidateId - Candidate identifier
  * @param {boolean} [isEnabled] - Reads the links, false for an observer
- * @return {ExerciseLinks} - State and mutations
+ * @return {ExerciseLinks} - State & mutations
  */
 
 export const useExerciseLinks = (candidateId: string, isEnabled = true): ExerciseLinks => {

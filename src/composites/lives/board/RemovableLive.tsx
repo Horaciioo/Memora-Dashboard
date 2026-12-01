@@ -9,7 +9,7 @@ import { LIVE_REPORT_COPY } from '@/declarations/lives/moderation'
 
 /**
  * Row of a finished live, erased from its right click menu
- * @param {Object} props - Live, erasure state and content
+ * @param {Object} props - Live, erasure state & content
  * @return {JSX.Element}
  */
 

@@ -32,7 +32,7 @@ export const deletePick: ScenarioStep = async () => {
 
 /**
  * A removal is never silent
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Live identifier
  * @return {Promise<ScenarioMove>} - Move asking to confirm
  */
@@ -68,7 +68,7 @@ export const deleteAnswer: ScenarioStep = async (context, answer) =>
 
 /**
  * Remove the calendar entry, its live goes with it
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Done, or why not
  */
 

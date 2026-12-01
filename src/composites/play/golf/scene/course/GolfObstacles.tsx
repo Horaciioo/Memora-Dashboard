@@ -25,8 +25,8 @@ interface ObstacleProps {
 }
 
 /**
- * Rail caps, ground bands, rounded blocks, portals, black holes, fans and totems of a hole
- * @param {ObstacleProps} props - Hole and clock
+ * Rail caps, ground bands, rounded blocks, portals, black holes, fans & totems of a hole
+ * @param {ObstacleProps} props - Hole & clock
  * @return {JSX.Element}
  */
 

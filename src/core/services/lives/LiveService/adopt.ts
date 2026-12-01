@@ -77,7 +77,7 @@ export const findDetectedLive = async ({
 }
 
 /**
- * Fold a detected entry into the planned one: the live and its stats move onto the entry holding the plan, answers of the detected roll win where given
+ * Fold a detected entry into the planned one: the live & its stats move onto the entry holding the plan, answers of the detected roll win where given
  * @param {Object} input - Merge
  * @param {string} input.liveId - Live holding the stats
  * @param {string} input.keepId - Entry kept

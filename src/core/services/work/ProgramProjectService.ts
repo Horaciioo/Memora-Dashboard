@@ -22,7 +22,7 @@ interface ProgramTask {
 }
 
 /**
- * Keep the project of a recruitment and the academy it feeds, and the tasks of their timeline,
+ * Keep the project of a recruitment & the academy it feeds, & the tasks of their timeline,
  * in line with what both now say. Nothing here waits on a gesture from anyone
  * @param {string} recruitmentSessionId - Recruitment campaign
  * @return {Promise<void>} - Synced
@@ -179,7 +179,7 @@ export const syncProgramProject = async (recruitmentSessionId: string): Promise<
       },
     })
   } catch (error) {
-    // The recruitment and the academy never fail on their project
+    // The recruitment & the academy never fail on their project
     logger.error('[program-project]', error)
   }
 }

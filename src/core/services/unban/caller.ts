@@ -8,7 +8,7 @@ import type { UnbanCaller } from '@/core/services/unban/requests/submission/call
 /**
  * Caller behind a protected route, with the perimeter resolved
  * @param {Pick<ProtectedRouteContext, 'session' | 'access' | 'scope'>} context - Route context
- * @return {Promise<UnbanCaller>} - Rights, perimeter and member
+ * @return {Promise<UnbanCaller>} - Rights, perimeter & member
  */
 
 export const unbanCaller = async ({
@@ -22,7 +22,7 @@ export const unbanCaller = async ({
 })
 
 /**
- * Request and counter a review route acts on
+ * Request & counter a review route acts on
  * @param {Pick<RouteContext, 'params' | 'body'>} context - Route context
  * @return {ReviewTarget} - Target
  */

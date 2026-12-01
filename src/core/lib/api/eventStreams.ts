@@ -12,7 +12,7 @@ interface SharedStream {
 const streams = new Map<string, SharedStream>()
 
 /**
- * Listen to a stream event, the connection shared and closed with its last listener
+ * Listen to a stream event, the connection shared & closed with its last listener
  * @param {string} url - Stream route
  * @param {string} event - Event name, open included
  * @param {() => void} handler - Listener

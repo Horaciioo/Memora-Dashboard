@@ -26,7 +26,7 @@ export const FILE_HEAD = {
 export const FILE_BOX = {
   stack: 'flex flex-col gap-8',
   box: 'rounded-[var(--radius-lg)] border border-[var(--color-border)] card-surface p-4 sm:p-5',
-  // Heading, box and the panel beside it
+  // Heading, box & the panel beside it
   row: 'grid grid-cols-1 gap-x-6 gap-y-3 lg:grid-cols-[minmax(0,1fr)_16rem]',
   rowTitle: 'lg:col-start-1',
   rowBox: 'min-w-0 lg:col-start-1',

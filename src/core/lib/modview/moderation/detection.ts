@@ -131,7 +131,7 @@ export const offenseByKeywords = (
 }
 
 /**
- * Offence of the panel the message reads like, from the names and examples written in it, for offences without detection words
+ * Offence of the panel the message reads like, from the names & examples written in it, for offences without detection words
  * A word only one offence uses weighs more than one they share
  * @param {SanctionPanelView | null} panel - Panel at the level in force
  * @param {DetectionInput} source - Message read
@@ -184,7 +184,7 @@ export const offenseByText = (
  * Offence a message reads as, with the reason
  * @param {SanctionPanelView | null} panel - Panel at the level in force
  * @param {DetectionInput} source - Message read
- * @return {DetectionResult} - Offence and why
+ * @return {DetectionResult} - Offence & why
  */
 
 export const explainDetection = (

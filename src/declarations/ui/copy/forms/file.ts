@@ -1,5 +1,5 @@
 /**
- * File field labels and rejections
+ * File field labels & rejections
  * @type {Record<string, string>}
  */
 

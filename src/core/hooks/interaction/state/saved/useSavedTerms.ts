@@ -8,7 +8,7 @@ import { writeTerms } from '@/core/lib/modview/moderation/terms'
  * Term list saved as it changes
  * @param {string[]} initial - Stored terms
  * @param {(text: string) => Promise<boolean>} save - Writes the field
- * @return {[string[], (next: string[]) => void]} - Terms and setter
+ * @return {[string[], (next: string[]) => void]} - Terms & setter
  */
 
 export const useSavedTerms = (

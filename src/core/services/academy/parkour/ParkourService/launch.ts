@@ -18,7 +18,7 @@ import { startOfDay } from '@/utils/format/time/days'
 import { loadJunior } from '@/core/services/academy/parkour/ParkourService/shared'
 
 /**
- * Tell the juniors and their referents a promotion is running
+ * Tell the juniors & their referents a promotion is running
  * @param {string} sessionId - Promotion
  * @param {string | null} actorId - Who launched it
  * @return {Promise<void>} - Told

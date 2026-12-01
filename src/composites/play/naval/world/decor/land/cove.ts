@@ -23,7 +23,7 @@ const HOLLOW = 1.1
 const BEACH = 2.6
 
 /**
- * Point of the cove, counted from the grid edge outwards and along the side
+ * Point of the cove, counted from the grid edge outwards & along the side
  * @param {DecorScene} scene - Scene
  * @param {number} away - Squares off the grid
  * @param {number} along - Squares along, from the piece
@@ -38,7 +38,7 @@ const spotOf = ({ board, place }: DecorScene, away: number, along: number) =>
 /**
  * Patched canvas tent, its guy ropes pegged in the sand
  * @param {DecorScene} scene - Scene
- * @param {Object} tent - Corner and sand lift
+ * @param {Object} tent - Corner & sand lift
  * @return {void}
  */
 
@@ -113,7 +113,7 @@ const paintFire = (scene: DecorScene, { x, y }: { x: number; y: number }): void 
 /**
  * Lantern on its post, lit at the end of the day
  * @param {DecorScene} scene - Scene
- * @param {Object} post - Foot and lift
+ * @param {Object} post - Foot & lift
  * @return {void}
  */
 
@@ -179,7 +179,7 @@ const paintJungle = (scene: DecorScene): void => {
 }
 
 /**
- * Pirate cove: sandy bay, jungle, palms flying black flags, camp with tent, fire, lanterns and loot
+ * Pirate cove: sandy bay, jungle, palms flying black flags, camp with tent, fire, lanterns & loot
  * @param {DecorScene} scene - Scene
  * @return {void}
  */

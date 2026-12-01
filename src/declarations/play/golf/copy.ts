@@ -68,7 +68,7 @@ export const GOLF_BOARD_COPY = {
   onYou: 'Sur toi',
   armedRest: "Armé, agit à l'arrêt",
   armedHole: 'Agit au prochain trou',
-  // Active column: states and tooltip
+  // Active column: states & tooltip
   activeArmed: "À l'arrêt",
   activeQueued: 'Prochain trou',
   activeBy: '{power}, lancé par {name}',

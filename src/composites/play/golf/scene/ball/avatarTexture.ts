@@ -3,7 +3,7 @@ import type { Color } from 'three'
 
 /**
  * Round avatar with a seat ring
- * @param {Object} input - Player and look
+ * @param {Object} input - Player & look
  * @param {string} input.name - Player name
  * @param {string | null} input.url - Avatar picture
  * @param {Color} input.color - Seat colour

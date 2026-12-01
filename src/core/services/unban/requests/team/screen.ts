@@ -48,7 +48,7 @@ const toIdentityView = (identity: UnbanIdentity | null): UnbanIdentityView | nul
     : null
 
 /**
- * What the public page shows for a creator and a browser
+ * What the public page shows for a creator & a browser
  * @param {string} slug - Creator segment from the address
  * @param {UnbanTicket | null} ticket - Ticket of the browser
  * @return {Promise<UnbanScreen>} - Screen

@@ -20,7 +20,7 @@ export type RecapBeatName =
  * How one kind of movement reads
  * @typedef {Object} RecapBeatOption
  * @property {RecapTierName} tier - Weight, an alert takes the one of its notification kind
- * @property {string} one - Line for a single actor, {who} stands for the names and **words** read first
+ * @property {string} one - Line for a single actor, {who} stands for the names & **words** read first
  * @property {string} many - Line for several actors
  * @property {RecapSectionName} [section] - Part of its chapter it is told in
  * @property {boolean} [alone] - Always a line of its own, even beside others on the same record

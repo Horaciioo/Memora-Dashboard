@@ -16,7 +16,7 @@ const subscribe = subscribeTo(listeners)
 
 /**
  * Last searches, kept in the browser per account
- * @return {{ recents: string[], remember: (term: string) => void }} - Terms and recorder
+ * @return {{ recents: string[], remember: (term: string) => void }} - Terms & recorder
  */
 
 export const useRecentSearches = () => {

@@ -107,7 +107,7 @@ export const HistoryPanel = () => {
       ...(name === 'blacklist' ? { bannedOnly: value === BANNED } : {}),
     }))
 
-  // Barring and freeing share one menu entry
+  // Barring & freeing share one menu entry
   const banMenu = (
     entry: Pick<HistoryCandidate, 'discordId' | 'ban'>,
     passage?: { sessionId: string; candidateId: string }

@@ -18,7 +18,7 @@ import { fillTemplate, foldText } from '@/utils/format/text/strings'
 // Words that empty a property
 const CLEARS = new Set(['aucun', 'aucune', 'rien', 'vide', 'non', 'personne'])
 
-// Property of the form each text step writes, and its name in words
+// Property of the form each text step writes, & its name in words
 const TEXT_PROPS: Record<string, string> = {
   displayName: COPY.displayName,
   formId: COPY.formId,
@@ -27,7 +27,7 @@ const TEXT_PROPS: Record<string, string> = {
 
 /**
  * Step after a property
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {string} - Queue or menu
  */
 
@@ -36,7 +36,7 @@ const back = (context: { data: Record<string, string> }): string =>
 
 /**
  * Write one change, then back to the menu
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {Record<string, unknown>} change - Values replaced
  * @param {string} [next] - Step after, the menu by default
  * @return {Promise<ScenarioMove>} - Done, or why not
@@ -77,8 +77,8 @@ export const askInterview: ScenarioStep = async () => ({
 })
 
 /**
- * Read day and hour, ask the missing hour
- * @param {ScenarioContext} context - Member and data
+ * Read day & hour, ask the missing hour
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -105,7 +105,7 @@ export const interviewAnswer: ScenarioStep = async (context, answer) => {
 
 /**
  * The hour alone, the day is kept
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Hour typed
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -141,7 +141,7 @@ export const attendedAnswer: ScenarioStep = async (context, answer) =>
 
 /**
  * Ask the column among those of the board
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Choices
  */
 
@@ -166,7 +166,7 @@ export const outcomeAnswer: ScenarioStep = async (context, answer) =>
 
 /**
  * Ask a text property, the identifier cannot be emptied
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Question
  */
 
@@ -188,7 +188,7 @@ export const textAnswer: ScenarioStep = async (context, answer) => {
 
 /**
  * Members of a list, to remove or to add to
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Choices
  */
 
@@ -218,7 +218,7 @@ export const seatsMenu: ScenarioStep = async (context) => {
 }
 
 /**
- * Seats of the other list and of this one, as ids
+ * Seats of the other list & of this one, as ids
  * @param {CandidateView} candidate - Candidate
  * @param {SeatKind} kind - List edited
  * @param {string[]} ids - New ids of that list
@@ -253,7 +253,7 @@ export const seatsAnswer: ScenarioStep = async (context, answer) => {
 
 /**
  * Look the member up among the options of the form
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
  * @return {Promise<ScenarioMove>} - Hits to pick, or another try
  */

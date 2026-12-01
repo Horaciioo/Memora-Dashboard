@@ -26,9 +26,9 @@ export const PLAY_TIERS: PlayTier[] = [
 ]
 
 /**
- * Band of a level and the next one
+ * Band of a level & the next one
  * @param {number} level - Level
- * @return {{ tier: PlayTier, next: PlayTier | null }} - Current and next band
+ * @return {{ tier: PlayTier, next: PlayTier | null }} - Current & next band
  */
 
 export const tierOf = (level: number): { tier: PlayTier; next: PlayTier | null } => {

@@ -40,7 +40,7 @@ const REACTIONS: {
 ]
 
 /**
- * Green, grey and red glyphs on an answer, a second press takes it back
+ * Green, grey & red glyphs on an answer, a second press takes it back
  * @param {AnswerState['appreciation']} value - Reaction in force
  * @param {boolean} [disabled] - Blocks the glyphs
  * @param {(next: AnswerState['appreciation']) => void} onChange - Called with the new reaction

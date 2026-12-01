@@ -29,7 +29,7 @@ export interface PlayAdminFileProps {
 
 /**
  * File of one player: rank card, figures, progression, gestures, journal, all in Play colours
- * @param {PlayAdminFileProps} props - Player and Play state
+ * @param {PlayAdminFileProps} props - Player & Play state
  * @return {JSX.Element}
  */
 

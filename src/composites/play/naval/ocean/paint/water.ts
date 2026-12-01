@@ -4,7 +4,7 @@ import type { StageWorld } from '@/composites/play/naval/world/stage'
 import { NAVAL_WATER } from '@/declarations/play/naval/skins'
 import { SECOND_MS } from '@/utils/constants/time'
 
-// Swell lines per square, and their drift speed in squares per second
+// Swell lines per square, & their drift speed in squares per second
 const LINES_PER_SQUARE = 0.5
 const DRIFT = 0.18
 // Swell layers: row offset in gaps, opacity

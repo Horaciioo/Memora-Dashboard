@@ -362,7 +362,7 @@ export const attributePlatformGestures = async (
 }
 
 /**
- * Drop log lines and presences past their keeping time: viewer names and excerpts are personal data
+ * Drop log lines & presences past their keeping time: viewer names & excerpts are personal data
  * @return {Promise<number>} - Rows dropped
  */
 

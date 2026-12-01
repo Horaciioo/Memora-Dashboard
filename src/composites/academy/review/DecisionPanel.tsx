@@ -40,7 +40,7 @@ export interface DecisionPanelProps {
 
 /**
  * Buttons keeping an outcome on a submitted check-in, each behind its confirmation
- * @param {DecisionPanelProps} props - Check-in and the way to decide it
+ * @param {DecisionPanelProps} props - Check-in & the way to decide it
  * @return {JSX.Element}
  */
 

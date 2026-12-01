@@ -28,8 +28,8 @@ export interface BacHudProps {
 }
 
 /**
- * Baccalaureat HUD: round, letter, clock, who is ready, and the running totals
- * @param {BacHudProps} props - Round and table
+ * Baccalaureat HUD: round, letter, clock, who is ready, & the running totals
+ * @param {BacHudProps} props - Round & table
  * @return {JSX.Element}
  */
 

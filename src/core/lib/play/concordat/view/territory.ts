@@ -22,7 +22,7 @@ const ringOf = new Int32Array(NEIGHBOR_SLOTS)
  * @param {Uint8Array} owner - Owners
  * @param {number} tile - Tile
  * @param {[number, number, number][]} colors - Colour per nation, index is the id
- * @param {ConcordatTerritoryLook} look - Alpha and shade
+ * @param {ConcordatTerritoryLook} look - Alpha & shade
  * @return {void}
  */
 
@@ -54,12 +54,12 @@ export const paintOwnerTile = (
 }
 
 /**
- * Repaint tiles and the ring around them, where borders may have moved
+ * Repaint tiles & the ring around them, where borders may have moved
  * @param {ImageData} image - Owner layer
  * @param {Uint8Array} owner - Owners
  * @param {number[] | null} tiles - Changed tiles, all of them when null
  * @param {[number, number, number][]} colors - Colour per nation
- * @param {ConcordatTerritoryLook} look - Alpha and shade
+ * @param {ConcordatTerritoryLook} look - Alpha & shade
  * @return {void}
  */
 

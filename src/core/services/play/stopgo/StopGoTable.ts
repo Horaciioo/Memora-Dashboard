@@ -94,7 +94,7 @@ export const withTable = <T>(
     }
     const result = await work(table)
 
-    // One write of the clock and the piles
+    // One write of the clock & the piles
     if (table.isDirty) {
       const { phase, turnId, turnNo, turnEndsAt, drawPile, discard, reshuffles } = table.game
       const { pending, pendingEndsAt } = table.game
@@ -129,7 +129,7 @@ export const seatOf = (table: StopGoLockedTable, accountId: string): StopGoSeatS
   table.seats.find((seat) => seat.accountId === accountId)
 
 /**
- * Seats still on the road: present and not arrived
+ * Seats still on the road: present & not arrived
  * @param {StopGoLockedTable} table - Table
  * @return {StopGoSeatState[]} - Seats in turn order
  */
@@ -138,7 +138,7 @@ export const racing = (table: StopGoLockedTable): StopGoSeatState[] =>
   table.seats.filter((seat) => table.session.players.includes(seat.accountId) && !seat.finishedAt)
 
 /**
- * Write a seat and keep the table in step
+ * Write a seat & keep the table in step
  * @param {StopGoLockedTable} table - Table
  * @param {string} accountId - Player
  * @param {Partial<StopGoSeatState>} patch - Changes

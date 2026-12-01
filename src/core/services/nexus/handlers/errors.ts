@@ -174,7 +174,7 @@ const trace: NexusHandler = async ({ args }) => {
 }
 
 /**
- * Handlers of the error journal and logs
+ * Handlers of the error journal & logs
  * @type {Record<string, NexusHandler>}
  */
 

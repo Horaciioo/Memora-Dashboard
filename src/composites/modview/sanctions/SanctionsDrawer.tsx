@@ -41,7 +41,7 @@ export interface SanctionsDrawerProps {
 }
 
 /**
- * Sanctions panel at hand: the level in force, a search, three glyph tabs and the offences as
+ * Sanctions panel at hand: the level in force, a search, three glyph tabs & the offences as
  * text boxes, the rungs already applied to the picked viewer struck through
  * @param {SanctionsDrawerProps} props - Drawer props
  * @return {JSX.Element}

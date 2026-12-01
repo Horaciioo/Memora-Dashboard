@@ -36,7 +36,7 @@ for (const [, name, look] of source.matchAll(/phosphor\((\w+)(?:,\s*([^)]*))?\)/
 /**
  * Shapes of one drawn weight
  * @param {{ props: { children: unknown } }} drawing - Weight fragment
- * @return {Array<[string, Record<string, unknown>]>} - Tag and attributes
+ * @return {Array<[string, Record<string, unknown>]>} - Tag & attributes
  */
 
 const shapesOf = (drawing) =>

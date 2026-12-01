@@ -8,7 +8,7 @@ import { extrude, shade, sunlit, trace } from '@/composites/play/naval/world/pen
 import type { Lift, Outline } from '@/composites/play/naval/world/pen'
 
 /**
- * Quay line and piers: land from the quay to past the board edge, piers reaching towards the grid
+ * Quay line & piers: land from the quay to past the board edge, piers reaching towards the grid
  * @param {DecorScene} scene - Scene
  * @return {{ land: Outline; quay: number; piers: number[] }} - Footprint, quay row, pier columns
  */
@@ -45,7 +45,7 @@ const layoutOf = ({ board, place }: DecorScene) => {
 /**
  * Container stacks in rows, colours mixed
  * @param {DecorScene} scene - Scene
- * @param {Object} yard - Area and base
+ * @param {Object} yard - Area & base
  * @return {void}
  */
 
@@ -78,7 +78,7 @@ const paintContainers = (
 /**
  * Gantry crane on the quay, its boom reaching over the water
  * @param {DecorScene} scene - Scene
- * @param {Object} crane - Foot and base
+ * @param {Object} crane - Foot & base
  * @return {void}
  */
 
@@ -117,7 +117,7 @@ const paintCrane = (
 }
 
 /**
- * Grey warship moored beside a pier: wake shadow, hull, deck and bridge
+ * Grey warship moored beside a pier: wake shadow, hull, deck & bridge
  * @param {DecorScene} scene - Scene
  * @param {Object} berth - Centre
  * @return {void}
@@ -143,7 +143,7 @@ const paintMoored = (scene: DecorScene, { x, y }: { x: number; y: number }): voi
 }
 
 /**
- * Military harbour on the south band: concrete quays and piers, warehouses, containers, cranes, lamps
+ * Military harbour on the south band: concrete quays & piers, warehouses, containers, cranes, lamps
  * @param {DecorScene} scene - Scene
  * @return {void}
  */

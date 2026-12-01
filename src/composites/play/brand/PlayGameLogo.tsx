@@ -98,7 +98,7 @@ export interface PlayGameLogoProps {
 
 /**
  * Logo tile of a game
- * @param {PlayGameLogoProps} props - Game, secrecy and size
+ * @param {PlayGameLogoProps} props - Game, secrecy & size
  * @return {JSX.Element}
  */
 

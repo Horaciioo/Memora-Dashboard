@@ -11,7 +11,7 @@ const subscribe = subscribeTo(listeners)
 /**
  * Step of an interview, kept in the browser per candidate
  * @param {string} candidateId - Applicant interviewed
- * @return {[number, (step: number) => void]} - Step and setter
+ * @return {[number, (step: number) => void]} - Step & setter
  */
 
 export const useInterviewStep = (candidateId: string): [number, (step: number) => void] => {

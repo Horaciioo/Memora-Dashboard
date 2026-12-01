@@ -15,7 +15,7 @@ export interface AskBlockProps {
 
 /**
  * Question closing a welcome screen: one answer goes on, the other leaves to the home page
- * @param {AskBlockProps} props - Question and what the yes does
+ * @param {AskBlockProps} props - Question & what the yes does
  * @return {JSX.Element}
  */
 

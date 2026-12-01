@@ -122,7 +122,7 @@ export const cleanScope = (value: unknown): TeamChatScope =>
 
 /**
  * Reaction rows gathered per emoji, in order of first use
- * @param {{ emoji: string, accountId: string }[]} rows - One row per member and emoji
+ * @param {{ emoji: string, accountId: string }[]} rows - One row per member & emoji
  * @return {LiveTeamReaction[]} - One entry per emoji
  */
 

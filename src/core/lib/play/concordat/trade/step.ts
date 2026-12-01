@@ -17,7 +17,7 @@ const { trade, navy } = CONCORDAT
 // One path tile in this many is checked for a blockade
 const PATH_STEP = 4
 
-// Both ends still stand and still belong to the parties
+// Both ends still stand & still belong to the parties
 const isStanding = (state: ConcordatState, route: ConcordatRoute): boolean => {
   const first = buildingById(state, route.buildingA)
   const second = buildingById(state, route.buildingB)
@@ -69,7 +69,7 @@ const isCut = (state: ConcordatState, route: ConcordatRoute): boolean =>
   isBlockaded(state, route)
 
 /**
- * Trade phase of a tick: routes checked now and then, income handed out
+ * Trade phase of a tick: routes checked now & then, income handed out
  * @param {ConcordatState} state - Game
  * @return {void}
  */

@@ -17,7 +17,7 @@ export interface TermBoxProps {
 
 /**
  * One word in its own box, a cross to remove it
- * @param {TermBoxProps} props - Word, remove handler, hint and settings
+ * @param {TermBoxProps} props - Word, remove handler, hint & settings
  * @return {JSX.Element}
  */
 

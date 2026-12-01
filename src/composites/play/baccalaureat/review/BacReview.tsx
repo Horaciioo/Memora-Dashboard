@@ -26,7 +26,7 @@ export interface BacReviewProps {
 
 /**
  * Words by category as cards, voted with a check or a cross, locked once cast
- * @param {BacReviewProps} props - Round and players
+ * @param {BacReviewProps} props - Round & players
  * @return {JSX.Element}
  */
 

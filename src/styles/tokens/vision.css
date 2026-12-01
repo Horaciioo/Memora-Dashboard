@@ -4,7 +4,7 @@
   --vision-shift-red: 0;
 }
 
-/* Colour vision modes: a hand-written palette, not a filter. Red and green leave the status tones, which keep apart by hue (Okabe-Ito axis) and by lightness, checked under both simulations */
+/* Colour vision modes: a hand-written palette, not a filter. Red & green leave the status tones, which keep apart by hue (Okabe-Ito axis) & by lightness, checked under both simulations */
 
 html[data-color-vision='protanopia'],
 html[data-color-vision='deuteranopia'],
@@ -113,7 +113,7 @@ html[data-color-vision='deuteranopia'] .app-tone[data-tone='admin'] {
   --color-frame: #b45a8e;
 }
 
-/* Blue leaves the info tone and the frame ramp */
+/* Blue leaves the info tone & the frame ramp */
 html[data-color-vision='tritanopia'],
 [data-vision-preview='tritanopia'] {
   --color-info: #8e4354;

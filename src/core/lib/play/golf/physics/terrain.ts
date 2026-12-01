@@ -48,7 +48,7 @@ export const padHeight = (pad: GolfPad, x: number, z: number): number =>
   pad.h + pad.gx * (x - pad.x0) + pad.gz * (z - pad.z0)
 
 /**
- * Event and pulse key of a boost slab
+ * Event & pulse key of a boost slab
  * @param {number} index - Slab index
  * @return {string} - Key
  */

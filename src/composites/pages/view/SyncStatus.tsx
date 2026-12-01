@@ -14,7 +14,7 @@ export interface SyncStatusProps {
   onRetry: () => void
 }
 
-// Glyph and wording per state
+// Glyph & wording per state
 const STATES: Record<SyncStatusName, { icon: IconName; label: string; isAlert?: boolean }> = {
   saved: { icon: 'synced', label: PAGE_SYNC_COPY.saved },
   pending: { icon: 'syncing', label: PAGE_SYNC_COPY.pending },
@@ -25,7 +25,7 @@ const STATES: Record<SyncStatusName, { icon: IconName; label: string; isAlert?: 
 
 /**
  * Quiet save state, the last edit time once saved
- * @param {SyncStatusProps} props - State and retry
+ * @param {SyncStatusProps} props - State & retry
  * @return {JSX.Element}
  */
 

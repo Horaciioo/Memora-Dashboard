@@ -54,7 +54,7 @@ export const mirvPrice = (launched: number): number =>
   weapons.mirv.cost + weapons.mirv.extraPerLaunch * launched
 
 /**
- * Seconds a missile flies, longer for a far target and for a heavy one
+ * Seconds a missile flies, longer for a far target & for a heavy one
  * @param {ConcordatState} state - Game
  * @param {ConcordatStrikeKind} kind - Kind
  * @param {number} distance - Tiles from the source
@@ -66,7 +66,7 @@ export const flightTicks = (
   kind: ConcordatStrikeKind,
   distance: number
 ): number => {
-  // Guns are quick and flat
+  // Guns are quick & flat
   if (kind === 'shell' || kind === 'rocket') {
     const base = kind === 'shell' ? air.battery.shellFlight : air.battery.rocketFlight
 

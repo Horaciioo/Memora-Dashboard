@@ -75,7 +75,7 @@ export const orderActors = (actors: DecorActor[]): DecorActor[] =>
 /**
  * Moving things of a frame, fewer fish when the sea is calmed
  * @param {CanvasRenderingContext2D} pen - Pen in squares
- * @param {Object} beat - Things, clock and share of life
+ * @param {Object} beat - Things, clock & share of life
  * @return {void}
  */
 

@@ -23,7 +23,7 @@ export interface PlayLauncherProps {
 
 /**
  * Launcher home: hero, library, game sheet
- * @param {PlayLauncherProps} props - Catalogue and tables
+ * @param {PlayLauncherProps} props - Catalogue & tables
  * @return {JSX.Element}
  */
 

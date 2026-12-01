@@ -23,7 +23,7 @@ export interface PageSectionProps {
 }
 
 /**
- * One page of the questionnaire, its title, its questions and the way to add one
+ * One page of the questionnaire, its title, its questions & the way to add one
  * @param {PageSectionProps} props - Component props
  * @return {JSX.Element}
  */

@@ -40,7 +40,7 @@ const wireRateLimiter = (container: Sharding): void => {
   bindRateLimitStore({
     hit: async (key, windowSeconds) => {
       const namespaced = namespace ? `${namespace}:${key}` : key
-      // Count and lifetime together
+      // Count & lifetime together
       const replies = await cache
         .multi()
         .incr(namespaced)

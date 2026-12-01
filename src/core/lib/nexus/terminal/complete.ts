@@ -76,8 +76,8 @@ const matchPath = (view: RegistryView, words: string[]): CommandProjection | und
 /**
  * Complete the text up to the cursor at its end
  * @param {string} input - Typed text
- * @param {RegistryView} view - Known commands and values
- * @return {Completion} - Filled text and choices
+ * @param {RegistryView} view - Known commands & values
+ * @return {Completion} - Filled text & choices
  */
 
 export const completeInput = (input: string, view: RegistryView): Completion => {

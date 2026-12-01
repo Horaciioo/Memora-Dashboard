@@ -34,7 +34,7 @@ const shareHint = (share: PageShare): string | null =>
 
 /**
  * Share popover: invite, general access, who has access
- * @param {SharePanelProps} props - Page and close handler
+ * @param {SharePanelProps} props - Page & close handler
  * @return {JSX.Element}
  */
 

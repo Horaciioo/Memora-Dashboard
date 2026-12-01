@@ -7,7 +7,7 @@ import type {
 } from '@/declarations/features/types'
 
 /**
- * Copy of the features console and of a closed feature
+ * Copy of the features console & of a closed feature
  * @type {Record<string, string>}
  */
 

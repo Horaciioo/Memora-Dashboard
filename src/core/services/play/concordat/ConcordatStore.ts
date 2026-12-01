@@ -208,7 +208,7 @@ export const saveEventRows = async (sessionId: string, events: ConcordatEvent[])
 }
 
 /**
- * Final ranks and scores of a game
+ * Final ranks & scores of a game
  * @param {string} sessionId - Game
  * @param {{ accountId: string; rank: number; score: number }[]} results - Results
  * @return {Promise<void>} - Written

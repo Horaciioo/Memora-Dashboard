@@ -48,7 +48,7 @@ export const PlayChatLine = ({
   // Compact HUD chat: one line per message
   isHud?: boolean
 }) => {
-  // Table event: who, and what happened
+  // Table event: who, & what happened
   if (message.kind !== PlayMessageKinds.Text) {
     return (
       <div className={cn(PLAY_CHAT_UI.event, isHud && PLAY_CHAT_UI.lineHud)} onContextMenu={onMenu}>

@@ -15,7 +15,7 @@ import {
 import type { NotificationEntry, NotificationFeed } from '@/types/content/notifications'
 
 /**
- * Notifications shared by the bell, the full page and the bubbles
+ * Notifications shared by the bell, the full page & the bubbles
  * @typedef {Object} NotificationsStore
  * @property {NotificationFeed} feed - Entries newest first, badge, whether older ones wait
  * @property {NotificationEntry[]} nudges - Arrived during the visit, waiting for their bubble

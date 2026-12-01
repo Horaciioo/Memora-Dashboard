@@ -48,7 +48,7 @@ export const paintFlag: ActorPainter<'flag'> = (pen, flag, seconds) => {
 }
 
 /**
- * Waterfall: a pale sheet, streaks running down it and foam breathing at its foot
+ * Waterfall: a pale sheet, streaks running down it & foam breathing at its foot
  * @type {ActorPainter<'fall'>}
  */
 

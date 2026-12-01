@@ -149,7 +149,7 @@ export const isCaretAt = (line: HTMLElement, edge: 'start' | 'end'): boolean => 
  * Line cut at the caret
  * @param {HTMLElement} line - Editable line
  * @param {boolean} isRich - Keeps marks
- * @return {[string, string]} - Before and after
+ * @return {[string, string]} - Before & after
  */
 
 export const splitAtCaret = (line: HTMLElement, isRich: boolean): [string, string] => {

@@ -99,7 +99,7 @@ const clip = (text: string): string => {
 
 /**
  * Fill a sentence template
- * @param {string} template - Template holding {noun}, {value} and {context}
+ * @param {string} template - Template holding {noun}, {value} & {context}
  * @param {Object} parts - Replacements
  * @param {string} [parts.noun] - Field noun
  * @param {string} [parts.value] - Readable value

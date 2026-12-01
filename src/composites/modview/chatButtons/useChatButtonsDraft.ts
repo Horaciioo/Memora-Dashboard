@@ -22,7 +22,7 @@ const newButton = (): ModChatButton => ({
 /**
  * Draft of one list, shown live above the chat until saved
  * @param {ChatButtonList} list - Preference name
- * @return {Object} - Draft and gestures
+ * @return {Object} - Draft & gestures
  */
 
 export const useChatButtonsDraft = (list: ChatButtonList) => {

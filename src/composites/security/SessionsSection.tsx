@@ -15,7 +15,7 @@ export interface SessionsSectionProps {
 
 /**
  * Devices signed in to the account, each one closable
- * @param {SessionsState} state - Sessions and their mutations
+ * @param {SessionsState} state - Sessions & their mutations
  * @return {JSX.Element}
  */
 

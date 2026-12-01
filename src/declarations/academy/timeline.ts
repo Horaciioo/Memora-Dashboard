@@ -14,7 +14,7 @@ import type { StepOwnerName } from '@/utils/constants/access/hierarchy'
 export type PimPeriodName = 'preparation' | 'periodOne' | 'periodTwo' | 'periodThree' | 'official'
 
 /**
- * How one period reads on a timeline and on the calendar
+ * How one period reads on a timeline & on the calendar
  * @typedef {Object} PimPeriodOption
  * @property {string} label - Period name
  * @property {string} lead - What the period is for

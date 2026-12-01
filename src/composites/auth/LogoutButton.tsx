@@ -18,7 +18,7 @@ export interface LogoutButtonProps {
  * @param {ButtonVariant} [variant] - Visual weight
  * @param {string} [className] - Extra classes merged onto the button
  * @param {boolean} [iconOnly] - Renders a borderless glyph instead of the labelled button
- * @return {JSX.Element} - Form and sign-out button
+ * @return {JSX.Element} - Form & sign-out button
  */
 
 export const LogoutButton = ({ variant = 'danger', className, iconOnly }: LogoutButtonProps) => (

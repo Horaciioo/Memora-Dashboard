@@ -25,7 +25,7 @@ const { skin } = bumper
 const FLAT: [number, number, number] = [-Math.PI / 2, 0, 0]
 
 /**
- * Turned profile, points as radius and height factors
+ * Turned profile, points as radius & height factors
  * @param {readonly (readonly [number, number])[]} points - Profile
  * @param {number} radius - Bumper radius
  * @param {number} height - Bumper height
@@ -46,11 +46,11 @@ const riseOf = (progress: number): number => {
 }
 
 /**
- * Lowest and highest floor under a bumper
+ * Lowest & highest floor under a bumper
  * @param {GolfHole} hole - Hole
  * @param {{ x: number, z: number }} spot - Centre
  * @param {number} radius - Bumper radius
- * @return {{ low: number, rise: number }} - Foot height and slope rise
+ * @return {{ low: number, rise: number }} - Foot height & slope rise
  */
 
 const footing = (hole: GolfHole, spot: { x: number; z: number }, radius: number) => {

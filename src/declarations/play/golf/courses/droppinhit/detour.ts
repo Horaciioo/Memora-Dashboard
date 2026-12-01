@@ -3,7 +3,7 @@ import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 import { GolfSurfaces } from '@/utils/constants/games/golf'
 
 /**
- * Le Contournement: a U round a void, sand and a headwind on the short side, a plate on the long one
+ * Le Contournement: a U round a void, sand & a headwind on the short side, a plate on the long one
  * @return {GolfHoleLayout} - Hole
  */
 

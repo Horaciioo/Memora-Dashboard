@@ -13,7 +13,7 @@ export interface PushPreferencesProps {
 }
 
 /**
- * Notifications tab: this device, families and subscribed browsers
+ * Notifications tab: this device, families & subscribed browsers
  * @param {string | null} publicKey - Server push key, null when not set up
  * @param {PushSettingsView} initial - Settings resolved server-side
  * @return {JSX.Element}

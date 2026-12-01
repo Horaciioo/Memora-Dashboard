@@ -23,7 +23,7 @@ export interface ShareTarget {
 }
 
 /**
- * Sharing state and gestures
+ * Sharing state & gestures
  * @typedef {Object} PageSharingState
  */
 
@@ -36,7 +36,7 @@ export interface PageSharingState {
 }
 
 /**
- * Who reaches a page, and the gestures to change it
+ * Who reaches a page, & the gestures to change it
  * @param {string} pageId - Page id
  * @param {boolean} enabled - Panel open
  * @return {PageSharingState} - Sharing

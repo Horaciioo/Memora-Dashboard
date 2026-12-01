@@ -28,7 +28,7 @@ export const mayEnter = async (
 }
 
 /**
- * Running golf game an admin may watch without an invite, unseen and read only
+ * Running golf game an admin may watch without an invite, unseen & read only
  * @param {{ game: string, status: string }} session - Game
  * @param {boolean} canManage - Holds the Play management right
  * @return {boolean} - Oversight allowed

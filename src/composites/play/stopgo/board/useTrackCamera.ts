@@ -14,7 +14,7 @@ export interface TrackCameraOptions {
   // Changes when another car takes the turn, the camera follows at once
   turnKey: number
   isActive: boolean
-  // Off: no automatic move, only the keys and the HUD key
+  // Off: no automatic move, only the keys & the HUD key
   isFollowing?: boolean
 }
 
@@ -22,7 +22,7 @@ const TYPING = /^(INPUT|TEXTAREA|SELECT)$/
 
 /**
  * Vertical camera, glides to the car, follows it until the reader scrolls, keys move it
- * @param {TrackCameraOptions} options - Scroller and focus
+ * @param {TrackCameraOptions} options - Scroller & focus
  * @return {void}
  */
 
@@ -71,7 +71,7 @@ export const useTrackCamera = ({
     [scroller]
   )
 
-  // Reader takes the camera, the glide stops and the follow waits
+  // Reader takes the camera, the glide stops & the follow waits
   useEffect(() => {
     const box = scroller.current
     if (!box) return

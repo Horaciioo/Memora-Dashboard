@@ -40,7 +40,7 @@ export const shortDay = (date: string): string =>
 
 /**
  * Health style card over a daily series: the figure of the period at rest, the day under the pointer while scrubbing
- * @param {PlayMetricCardProps} props - Series and look
+ * @param {PlayMetricCardProps} props - Series & look
  * @return {JSX.Element}
  */
 

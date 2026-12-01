@@ -6,7 +6,7 @@ import { NavalPhases } from '@/utils/constants/games/naval'
 import type { NavalPhaseName, NavalWeaponName } from '@/utils/constants/games/play'
 
 /**
- * Thing that happened between two boards, captains and matches by index
+ * Thing that happened between two boards, captains & matches by index
  * @typedef {Object} NavalEvent
  */
 

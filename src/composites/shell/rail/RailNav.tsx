@@ -41,7 +41,7 @@ export interface RailNavProps {
 }
 
 /**
- * Destinations of the rail, grouped and foldable
+ * Destinations of the rail, grouped & foldable
  * @param {ReturnType<typeof visibleNavGroups>} groups - Groups to draw
  * @param {boolean} isCompact - Rail is folded to its glyphs
  * @param {boolean} isTouring - First visit tour is running

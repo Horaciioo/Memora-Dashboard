@@ -52,7 +52,7 @@ export const SELECT_MENU_STYLES = {
   leadPortrait: 'h-6 w-6',
   leadPortraitLarge: 'h-8 w-8',
   empty: 'px-3 py-4 text-center text-xs text-[var(--color-ink-subtle)]',
-  // Inset rule between the clearing entry and the real options
+  // Inset rule between the clearing entry & the real options
   divider: 'mx-1 my-1 h-px shrink-0 bg-[var(--color-border)]',
   // Pinned link above the options
   action:
@@ -64,7 +64,7 @@ export const SELECT_MENU_STYLES = {
 } as const
 
 /**
- * Trigger and option classes per select size
+ * Trigger & option classes per select size
  * @type {Record<SelectMenuSize, { trigger: string, option: string }>}
  */
 

@@ -65,7 +65,7 @@ export const CREATOR_GROUP = {
   chevron:
     'size-5 shrink-0 transition-transform duration-[var(--motion-duration-slow)] ease-[var(--motion-ease-out)]',
   chevronOpen: 'rotate-180',
-  // Rows slide, the content fades and settles a beat later
+  // Rows slide, the content fades & settles a beat later
   fold: 'grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
   foldOpen:
     'grid grid-rows-[1fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',

@@ -4,7 +4,7 @@ import { CROQUIS_BOARD_COPY, fillPlayMessage } from '@/declarations/play'
 import { CROQUIS_BOARD } from '@/declarations/ui/variants'
 
 /**
- * What the drawing was and what it paid the drawer
+ * What the drawing was & what it paid the drawer
  * @param {Object} props - Banner
  * @param {NonNullable<CroquisBoardView['reveal']>} props.reveal - Round result
  * @param {CroquisFace | undefined} props.drawer - Face of the drawer

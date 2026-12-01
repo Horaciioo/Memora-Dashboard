@@ -8,7 +8,7 @@ import type { PermissionName } from '@/utils/constants/access/permissions'
 // Permission identifier
 export type Permission = PermissionName
 
-// Real level and creators behind a view
+// Real level & creators behind a view
 export interface ActualIdentity {
   role: MemberRoleName
   isRoot: boolean
@@ -63,7 +63,7 @@ export interface SessionUser {
 }
 
 /**
- * Display preferences a member set once and carries to every browser
+ * Display preferences a member set once & carries to every browser
  * @typedef {Object} DisplayPreferences
  * @property {ThemePreference | null} theme - Light
  * @property {ColorVisionMode | null} colorVision - Colour vision correction
@@ -83,7 +83,7 @@ export interface DisplayPreferences {
  * @property {(permissions: Permission[]) => boolean} canAny - Holds any permission
  * @property {(permissions: Permission[]) => boolean} canAll - Holds every permission
  * @property {boolean} isAdmin - Sits at the admin level
- * @property {boolean} isGlobal - Reaches every creator, the admin and employee levels
+ * @property {boolean} isGlobal - Reaches every creator, the admin & employee levels
  * @property {boolean} isSystem - Holds the system, the admin level only
  * @property {boolean} isResponsable - Sits at responsable level or above
  * @property {boolean} isRoot - Root administrator

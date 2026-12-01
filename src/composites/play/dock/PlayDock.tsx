@@ -31,7 +31,7 @@ const TRAIL = [
 // Keys whose arc is mirrored
 const MIRRORED: string[] = ['feed']
 
-// Gap kept between a bubble and the screen side
+// Gap kept between a bubble & the screen side
 const SCREEN_EDGE = 16
 
 // Delay between two bubbles popping
@@ -60,7 +60,7 @@ interface DockEntry {
 
 /**
  * Bottom dock: trophies, stats, the player, the feed, then the way back
- * @param {PlayDockProps} props - Profile, player and invitations
+ * @param {PlayDockProps} props - Profile, player & invitations
  * @return {JSX.Element}
  */
 

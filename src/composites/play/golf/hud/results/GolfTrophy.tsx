@@ -44,7 +44,7 @@ export const GolfTrophy = ({ className = GOLF_SCORECARD.trophy }: { className?: 
         <path d={HANDLE_LEFT} />
         <path d={HANDLE_RIGHT} />
       </g>
-      {/* Stem and base */}
+      {/* Stem & base */}
       <g fill={`url(#${body})`}>
         <rect x="28" y="40" width="8" height="9" />
         <rect x="22" y="48" width="20" height="6" rx="1" />

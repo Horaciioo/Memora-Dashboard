@@ -24,9 +24,9 @@ export const stageOf = (session: NexusSessionView | null, now: number): NexusSta
 }
 
 /**
- * Console session, read once open and then on a slow beat
+ * Console session, read once open & then on a slow beat
  * @param {boolean} isOpen - Window is open
- * @return {{ session: NexusSessionView | null, stage: NexusStage, refresh: () => Promise<NexusSessionView> }} - Session and refresh
+ * @return {{ session: NexusSessionView | null, stage: NexusStage, refresh: () => Promise<NexusSessionView> }} - Session & refresh
  */
 
 export const useNexusSession = (isOpen: boolean) => {

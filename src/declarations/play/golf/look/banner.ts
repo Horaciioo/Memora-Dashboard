@@ -1,5 +1,5 @@
 /**
- * Sunset links of the Golf hub, card and tile
+ * Sunset links of the Golf hub, card & tile
  * Drawn on a 1600 by 900 stage, cropped per frame
  * @type {object}
  */

@@ -26,7 +26,7 @@ export interface SanctionLevelSeed {
 }
 
 /**
- * One offence of a reference panel. {creator} and {CREATOR} name the creator it is cloned for
+ * One offence of a reference panel. {creator} & {CREATOR} name the creator it is cloned for
  * @typedef {Object} SanctionOffenseSeed
  * @property {string} name - Display name
  * @property {string} summary - What the offence covers

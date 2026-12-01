@@ -14,7 +14,7 @@ export interface PlayHistoryEntry {
   score: number
   players: number
   finishedAt: string
-  // Seconds between start and end, null when never started
+  // Seconds between start & end, null when never started
   durationSeconds: number | null
   // Everyone at the table, best rank first
   table: PlayHistorySeat[]

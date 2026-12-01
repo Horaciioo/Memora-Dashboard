@@ -32,7 +32,7 @@ const flankAt = (
 /**
  * Lava streams: a glowing wide stroke
  * @param {DecorScene} scene - Scene
- * @param {Object} cone - Radius and height
+ * @param {Object} cone - Radius & height
  * @return {void}
  */
 
@@ -75,9 +75,9 @@ const paintLava = (
 }
 
 /**
- * Crater: dark rim, molten heart, glow and embers
+ * Crater: dark rim, molten heart, glow & embers
  * @param {DecorScene} scene - Scene
- * @param {Object} crater - Top and size
+ * @param {Object} crater - Top & size
  * @return {void}
  */
 

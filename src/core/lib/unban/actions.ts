@@ -22,7 +22,7 @@ export const UnbanActions = {
 export type UnbanActionName = (typeof UnbanActions)[keyof typeof UnbanActions]
 
 /**
- * What a rule needs to know of a request and of who acts
+ * What a rule needs to know of a request & of who acts
  * @typedef {Object} ActionContext
  * @property {UnbanStatusName} status - Status of the request
  * @property {string | null} assigneeId - Member it is assigned to
@@ -42,7 +42,7 @@ const { Status, Decision } = TransitionGates
 
 /**
  * An assigned request answers to its assignee, a manager can step in
- * @param {ActionContext} context - Request and caller
+ * @param {ActionContext} context - Request & caller
  * @return {boolean} - Allowed
  */
 
@@ -69,7 +69,7 @@ const RULES: Record<UnbanActionName, (context: ActionContext) => boolean> = {
 /**
  * Whether the member may do something to the request
  * @param {UnbanActionName} action - Thing to do
- * @param {ActionContext} context - Request and caller
+ * @param {ActionContext} context - Request & caller
  * @return {boolean} - Allowed
  */
 
@@ -78,7 +78,7 @@ export const canAct = (action: UnbanActionName, context: ActionContext): boolean
 
 /**
  * Everything the member may do to the request, in display order
- * @param {ActionContext} context - Request and caller
+ * @param {ActionContext} context - Request & caller
  * @return {UnbanActionName[]} - Allowed actions
  */
 

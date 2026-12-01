@@ -17,7 +17,7 @@ export interface FormBarProps {
 }
 
 /**
- * Version served, state of the draft, and the two ways out of it
+ * Version served, state of the draft, & the two ways out of it
  * @param {UnbanFormEditor} editor - Form being edited
  * @return {JSX.Element | null}
  */

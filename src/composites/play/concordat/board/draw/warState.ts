@@ -30,7 +30,7 @@ export interface ConcordatBurst {
 }
 
 /**
- * Everything the war shows that the rows alone do not give: bursts, mood and the clock
+ * Everything the war shows that the rows alone do not give: bursts, mood & the clock
  * @typedef {Object} ConcordatWarFx
  */
 
@@ -52,7 +52,7 @@ export interface ConcordatWarFx {
 const held = new WeakMap<object, ConcordatWarFx>()
 
 /**
- * War state of a map, created on first use and kept for the whole game
+ * War state of a map, created on first use & kept for the whole game
  * @param {ConcordatClientState} client - Game
  * @param {number} land - Land tiles of the map
  * @return {ConcordatWarFx} - State
@@ -82,7 +82,7 @@ export const warOf = (client: ConcordatClientState, land: number): ConcordatWarF
 }
 
 /**
- * Stable value between zero and one from two numbers
+ * Stable value between zero & one from two numbers
  * @param {number} first - Seed
  * @param {number} second - Seed
  * @return {number} - Value
@@ -188,7 +188,7 @@ const endStrike = (
   )
 }
 
-// Share of the map that burns: the clock, the land taken, scars, shots in the air and fallout
+// Share of the map that burns: the clock, the land taken, scars, shots in the air & fallout
 const tensionOf = (client: ConcordatClientState, land: number): number => {
   const { mood } = war
   const minutes = Math.max(0, client.tick - client.pickEnd) / (CONCORDAT_TICKS_PER_SECOND * 60)
@@ -210,7 +210,7 @@ const tensionOf = (client: ConcordatClientState, land: number): number => {
 }
 
 /**
- * Follow the rows of the game and turn their changes into bursts, flashes and mood
+ * Follow the rows of the game & turn their changes into bursts, flashes & mood
  * @param {ConcordatWarFx} fx - State
  * @param {ConcordatScene} scene - Frame data
  * @return {boolean} - Something still moves
@@ -264,7 +264,7 @@ export const updateWar = (fx: ConcordatWarFx, scene: ConcordatScene): boolean =>
   fx.aircraft = flying
   fx.isReady = true
 
-  // Mood climbs fast and falls slowly
+  // Mood climbs fast & falls slowly
   const dt = Math.min(250, Math.max(0, now - fx.lastNow))
   fx.lastNow = now
   const target = tensionOf(client, fx.land)

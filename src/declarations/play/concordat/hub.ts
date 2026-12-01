@@ -7,7 +7,7 @@ import { ConcordatSizes, ConcordatStyles } from '@/utils/constants/games/concord
 
 export const CONCORDAT_HUB = {
   ground: 'concordat-map',
-  // Fixed world, two big continents and islands, same at each visit
+  // Fixed world, two big continents & islands, same at each visit
   map: { seed: 8, size: ConcordatSizes.Small, style: ConcordatStyles.World, actors: 12 },
   // Pixels per tile once painted
   pixel: 4,
@@ -30,7 +30,7 @@ export const CONCORDAT_HUB = {
   ],
   // RGB of the sea
   sea: [74, 118, 164],
-  // One flat water colour, the steps all match, then reach in tiles and how far they wander
+  // One flat water colour, the steps all match, then reach in tiles & how far they wander
   depths: [
     [74, 118, 164],
     [74, 118, 164],

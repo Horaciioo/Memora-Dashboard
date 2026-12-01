@@ -154,7 +154,7 @@ export const assertWritable = (handle: EntityHandle, force: boolean): void => {
 }
 
 /**
- * Row as the screen and the audit may see it
+ * Row as the screen & the audit may see it
  * @param {Row} row - Raw row
  * @return {Row} - Bigint as text, dates as ISO
  */

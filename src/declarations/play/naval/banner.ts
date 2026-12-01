@@ -1,14 +1,14 @@
 /**
- * Night sea chart of the Bataille navale hub, card and tile
+ * Night sea chart of the Bataille navale hub, card & tile
  * @type {object}
  */
 
 export const NAVAL_BANNER = {
-  // Rhumb lines out of the rose, and grid cells
+  // Rhumb lines out of the rose, & grid cells
   rhumbs: 32,
   cell: 90,
   columns: 'ABCDEFGHIJKLMNOPQR',
-  // Seconds of one sonar turn, and the swell drift
+  // Seconds of one sonar turn, & the swell drift
   sweep: 7,
   swell: 9,
   // Depth soundings scattered on the chart

@@ -15,7 +15,7 @@ export interface Rect {
 }
 
 /**
- * Size limits and margin
+ * Size limits & margin
  * @typedef {Object} Bounds
  */
 
@@ -41,7 +41,7 @@ const clamp = (value: number, min: number, max: number): number =>
   Math.min(Math.max(value, min), Math.max(min, max))
 
 /**
- * Keep a rectangle inside the viewport and the size limits
+ * Keep a rectangle inside the viewport & the size limits
  * @param {Rect} rect - Wanted rectangle
  * @param {Viewport} viewport - Browser window
  * @param {Bounds} bounds - Size limits

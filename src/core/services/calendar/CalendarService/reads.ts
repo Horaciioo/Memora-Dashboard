@@ -182,7 +182,7 @@ export const toEntry = (
       kind: row.kind,
       templateId: row.templateId,
       accountId: row.accountId,
-      // The days, hours and team a series of slots was opened with
+      // The days, hours & team a series of slots was opened with
       ...(row.template?.slotMinutes && row.kind === CalendarKinds.Period
         ? {
             slotDays: [
@@ -209,7 +209,7 @@ export const toEntry = (
       sessionId: row.sessionId,
       juniorId: row.juniorId,
       referentId: row.referentId,
-      // Whoever is convened beside the junior and their referent
+      // Whoever is convened beside the junior & their referent
       responsableIds: row.juniorId
         ? row.attendances
             .map((seat) => seat.accountId)
@@ -334,7 +334,7 @@ export const listEntries = async ({
     viewer: workViewerOf(viewerId, access),
   }
 
-  // A session board only ever shows its own rows and its own zones
+  // A session board only ever shows its own rows & its own zones
   const projections = sessionId
     ? await academyZoneEntries(context, sessionId)
     : (

@@ -40,8 +40,8 @@ import { PLAY_SHELL } from '@/declarations/ui/variants'
  * @param {PlayDockProps} props.dock - Bottom dock data
  * @param {TrophyNotice | null} props.trophyNotice - Trophy back payment to read
  * @param {LevelNotice | null} props.levelNotice - Level ladder change to read
- * @param {PlayFriendsState} props.friends - Friends and requests
- * @param {PlayLobbyCard[]} props.tables - Open and running tables
+ * @param {PlayFriendsState} props.friends - Friends & requests
+ * @param {PlayLobbyCard[]} props.tables - Open & running tables
  * @return {JSX.Element}
  */
 

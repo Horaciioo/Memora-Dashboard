@@ -15,7 +15,7 @@ export const CROQUIS_BOARD = {
   clockTrack: 'h-3 w-full overflow-hidden rounded-full bg-[var(--play-chip)]',
   clock: 'play-croquis-clock h-full w-full rounded-full',
   lead: 'text-center text-sm text-[var(--play-ink-soft)]',
-  // Word line, slots for the guessers and the word itself for the drawer
+  // Word line, slots for the guessers & the word itself for the drawer
   word: 'flex min-h-16 w-full max-w-3xl flex-col items-center justify-center gap-1',
   wordKicker: 'text-xs font-extrabold tracking-widest text-[var(--play-ink-soft)] uppercase',
   wordBig:
@@ -24,7 +24,7 @@ export const CROQUIS_BOARD = {
   slotGroup: 'flex items-end gap-1.5',
   slot: 'play-croquis-slot w-[clamp(1.3rem,4.2vw,2.2rem)] text-[clamp(1rem,3vw,1.6rem)] leading-tight',
   slotHint: 'play-croquis-slot-hint',
-  // Paper and its tools
+  // Paper & its tools
   // Paper sized on the window height, tools beside it
   stage: 'relative w-[min(100%,48rem,calc((100dvh-23rem)*4/3))]',
   paper: 'play-croquis-paper relative w-full overflow-hidden rounded-2xl',

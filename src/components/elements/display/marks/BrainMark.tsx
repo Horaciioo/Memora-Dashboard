@@ -12,7 +12,7 @@ export type BrainMotion = 'loop' | 'idle'
 
 export interface BrainMarkProps {
   className?: string
-  // Stretches nonstop or now and then
+  // Stretches nonstop or now & then
   motion?: BrainMotion
 }
 

@@ -12,14 +12,14 @@ const RESET_MS = 60
 /**
  * Share of a level already climbed
  * @param {PlayLevelView} level - Standing
- * @return {number} - Between 0 and 1
+ * @return {number} - Between 0 & 1
  */
 
 const shareOf = ({ into, needed }: PlayLevelView): number => (needed ? into / needed : 1)
 
 /**
  * Bar filling from the old standing to the new one, through the level up when there is one
- * @param {PlayRewardLadder} ladder - Standing before and after
+ * @param {PlayRewardLadder} ladder - Standing before & after
  * @return {{ level: number, share: number, isFilling: boolean, hasLeveled: boolean }} - Bar state
  */
 

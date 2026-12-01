@@ -112,6 +112,6 @@ export const LUDO_CROWDS: Record<number, readonly LudoCell[]> = {
 
 // Pawn size when sharing a square
 export const LUDO_CROWD_SCALE = 0.72
-// Pawn size at home, and the rise of each pawn in the pile, cell units
+// Pawn size at home, & the rise of each pawn in the pile, cell units
 export const LUDO_GOAL_SCALE = 0.62
 export const LUDO_PILE_RISE = 0.2

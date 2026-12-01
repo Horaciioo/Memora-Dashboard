@@ -92,7 +92,7 @@ const tornadoPull = (body: GolfBody, hazards: GolfHazard[], at: number): [number
 }
 
 /**
- * One step of slopes, boosts, winds, vortexes, funnel and friction
+ * One step of slopes, boosts, winds, vortexes, funnel & friction
  * @param {GolfBody} body - Body
  * @param {Object} context - Course state
  * @param {GolfHazard[]} context.hazards - Laid powers

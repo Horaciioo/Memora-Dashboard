@@ -73,7 +73,7 @@ export const voteShare = (count: number, total: number): number =>
  * @param {string} startedAt - Opening, ISO
  * @param {string} endsAt - Closing, ISO
  * @param {number} now - Current time, milliseconds
- * @return {number} - Between 0 and 1
+ * @return {number} - Between 0 & 1
  */
 
 export const voteTimeLeft = (startedAt: string, endsAt: string, now: number): number => {
@@ -87,7 +87,7 @@ export const voteTimeLeft = (startedAt: string, endsAt: string, now: number): nu
  * Remaining time as a clock
  * @param {string} endsAt - Closing, ISO
  * @param {number} now - Current time, milliseconds
- * @return {string} - Minutes and seconds
+ * @return {string} - Minutes & seconds
  */
 
 export const voteClock = (endsAt: string, now: number): string => {

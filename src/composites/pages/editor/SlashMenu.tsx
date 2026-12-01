@@ -18,7 +18,7 @@ export interface SlashMenuProps {
 
 /**
  * Filterable block menu under the caret
- * @param {SlashMenuProps} props - Query, lit row and handlers
+ * @param {SlashMenuProps} props - Query, lit row & handlers
  * @return {JSX.Element}
  */
 

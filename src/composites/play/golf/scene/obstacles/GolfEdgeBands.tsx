@@ -18,7 +18,7 @@ const { edge } = GOLF_SCENE
 
 /**
  * Ground bands: shade at cliff feet, dark lip on open edges, firm rim round sand
- * @param {Object} props - Hole and colours
+ * @param {Object} props - Hole & colours
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours
  * @return {JSX.Element}

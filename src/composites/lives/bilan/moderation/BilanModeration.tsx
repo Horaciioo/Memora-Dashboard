@@ -27,7 +27,7 @@ export interface BilanModerationProps {
 
 /**
  * Moderation side of the bilan: the whole team, or one moderator picked on top
- * @param {BilanModerationProps} props - Team, report and log
+ * @param {BilanModerationProps} props - Team, report & log
  * @return {JSX.Element}
  */
 

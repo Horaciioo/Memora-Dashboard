@@ -16,7 +16,7 @@ export interface KeywordFieldProps {
 
 /**
  * Detection words as removable chips
- * @param {KeywordFieldProps} props - Words and handler
+ * @param {KeywordFieldProps} props - Words & handler
  * @return {JSX.Element}
  */
 

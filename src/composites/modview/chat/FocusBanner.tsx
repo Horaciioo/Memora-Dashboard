@@ -14,7 +14,7 @@ export interface FocusBannerProps {
 }
 
 /**
- * Flame around the page and the small Focus box of a moderator followed
+ * Flame around the page & the small Focus box of a moderator followed
  * @param {string} name - Moderator followed
  * @param {boolean} actInPlace - Gestures noted in their place
  * @param {(value: boolean) => void} onActInPlace - Switch handler
@@ -22,7 +22,7 @@ export interface FocusBannerProps {
  */
 
 export const FocusBanner = ({ name, actInPlace, onActInPlace }: FocusBannerProps) => {
-  // The box is taken and moved anywhere on the page
+  // The box is taken & moved anywhere on the page
   const [offset, setOffset] = useState({ x: 0, y: 0 })
   const grab = useRef<{ x: number; y: number } | null>(null)
 
@@ -59,7 +59,7 @@ export const FocusBanner = ({ name, actInPlace, onActInPlace }: FocusBannerProps
               <stop offset="1" stopColor="var(--focus-tone)" />
             </linearGradient>
           </defs>
-          {/* Both halves leave the top centre and meet at the bottom centre */}
+          {/* Both halves leave the top centre & meet at the bottom centre */}
           <path className="focus-line" pathLength={100} d="M50 0H100V100H50" />
           <path className="focus-line" pathLength={100} d="M50 0H0V100H50" />
         </svg>

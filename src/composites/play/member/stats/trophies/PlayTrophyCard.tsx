@@ -21,7 +21,7 @@ const TIER_NAMES = {
   legendary: PLAY_HEAD_COPY.rarityLegendary,
 } as const
 
-// Short French day, fixed zone so the server and the browser agree
+// Short French day, fixed zone so the server & the browser agree
 const dayOf = (iso: string): string =>
   new Date(iso).toLocaleDateString('fr-FR', {
     day: 'numeric',
@@ -30,8 +30,8 @@ const dayOf = (iso: string): string =>
   })
 
 /**
- * One trophy: glyph, name, goal, then the day and rarity once won, or progress while locked
- * @param {PlayTrophyCardProps} props - Trophy, rarity, day and pin controls
+ * One trophy: glyph, name, goal, then the day & rarity once won, or progress while locked
+ * @param {PlayTrophyCardProps} props - Trophy, rarity, day & pin controls
  * @return {JSX.Element}
  */
 

@@ -18,7 +18,7 @@ export interface AccountActionsProps {
 }
 
 /**
- * View switch, then settings, theme and sign out on one row
+ * View switch, then settings, theme & sign out on one row
  * @param {ViewContext} viewContext - View resolved server-side
  * @param {() => void} onNavigate - Close on leave
  * @return {JSX.Element}

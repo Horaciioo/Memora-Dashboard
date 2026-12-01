@@ -19,7 +19,7 @@ export interface DraggedItem {
 }
 
 /**
- * Handlers wiring one board to drag and drop
+ * Handlers wiring one board to drag & drop
  * @typedef {Object} DragAndDrop
  * @property {DraggedItem | null} dragged - Item being moved
  * @property {string | null} over - Container under the pointer
@@ -43,9 +43,9 @@ export interface DragAndDrop {
 }
 
 /**
- * Wire drag and drop between containers
+ * Wire drag & drop between containers
  * @param {(item: DraggedItem, container: string, index: number) => void} onMove - Drop handler
- * @return {DragAndDrop} - Drag state and props
+ * @return {DragAndDrop} - Drag state & props
  */
 
 export const useDragAndDrop = (

@@ -60,7 +60,7 @@ export interface LudoBoardProps {
 }
 
 /**
- * Sentence between the top plates and the board
+ * Sentence between the top plates & the board
  * @param {LudoBoardState} board - Board
  * @param {string} name - Player on turn
  * @return {string} - Status
@@ -141,7 +141,7 @@ const seatsOf = (
 
 /**
  * Ludo screen: the classic cross board, a plate at each corner, the die beside the player on turn
- * @param {LudoBoardProps} props - Board and table
+ * @param {LudoBoardProps} props - Board & table
  * @return {JSX.Element}
  */
 

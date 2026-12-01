@@ -13,7 +13,7 @@ export type DueColumn = 'deadline' | 'dueDate' | 'scheduledAt'
  * Check a work item left behind its deadline
  * @param {Date | null} due - Day it is due
  * @param {WorkflowPhaseName | null} [phase] - Lifecycle bucket of its state
- * @return {boolean} - Late and not done
+ * @return {boolean} - Late & not done
  */
 
 export const isBehindDeadline = (due: Date | null, phase?: WorkflowPhaseName | null): boolean =>

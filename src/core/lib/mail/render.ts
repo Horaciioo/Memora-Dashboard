@@ -85,7 +85,7 @@ const noteBlock = (title: string, note: string): string =>
  * Render one mail
  * @param {MailKindName} kind - Mail wanted
  * @param {MailVariables} variables - Words to put in
- * @return {RenderedMail} - Subject, markup and plain text
+ * @return {RenderedMail} - Subject, markup & plain text
  */
 
 export const renderMail = (kind: MailKindName, variables: MailVariables): RenderedMail => {

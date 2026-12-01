@@ -135,7 +135,7 @@ export const GOLF_SETTINGS = {
     groundBounce: 0.3,
     gridCell: 0.6,
   }),
-  // Cup: funnel edge, funnel width and drop, pit depth, lip rebound
+  // Cup: funnel edge, funnel width & drop, pit depth, lip rebound
   cup: readNumbers(golf.physics.cup, 'play/golf.physics.cup', {
     radius: 0.24,
     funnel: 0.1,
@@ -213,9 +213,9 @@ export const GOLF_SETTINGS = {
     }),
     teleport: readNumbers(powers.teleport, 'play/golf.powers.teleport', { cells: 50 }),
   },
-  // Ground squares, shared by the lawn grid and the teleporter reach
+  // Ground squares, shared by the lawn grid & the teleporter reach
   grid: readNumbers(golf.grid, 'play/golf.grid', { cell: 0.2 }),
-  // Chaos format, orbs and malus multipliers, powers held
+  // Chaos format, orbs & malus multipliers, powers held
   chaos: readNumbers(golf.chaos, 'play/golf.chaos', { orbs: 4, malus: 2, hand: 5 }),
   // Powers held at once
   hand: readInteger(golf.hand, { path: 'play/golf.hand', fallback: 3, min: 1 }),
@@ -254,7 +254,7 @@ export const GOLF_SETTINGS = {
     keyZoom: 1.4,
     fov: 50,
   }),
-  // Free flight of spectators and admins
+  // Free flight of spectators & admins
   freeCamera: readNumbers(golf.freeCamera, 'play/golf.freeCamera', {
     speed: 6,
     minSpeed: 1.5,

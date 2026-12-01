@@ -56,7 +56,7 @@ const medianGap = (done: InsightAction[]): number | null => {
 }
 
 /**
- * Gestures and time per Livecon level
+ * Gestures & time per Livecon level
  * @param {InsightAction[]} done - Gestures done
  * @param {InsightLevel[]} levels - Levels in force
  * @param {Date} start - Live start

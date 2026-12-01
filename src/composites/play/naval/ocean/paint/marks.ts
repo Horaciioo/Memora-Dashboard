@@ -5,7 +5,7 @@ import type { SeaMark } from '@/core/lib/play/naval/sea'
 import { haloSprite } from '@/composites/play/naval/ocean/sprites'
 import { NAVAL_WATER } from '@/declarations/play/naval/skins'
 
-// Smoke puffs over a burning square, and their climb time in milliseconds
+// Smoke puffs over a burning square, & their climb time in milliseconds
 const PUFFS = 3
 const PUFF_MS = 2600
 
@@ -31,7 +31,7 @@ const paintMiss = ({ ctx, cell }: OceanFrame, at: { x: number; y: number }): voi
 }
 
 /**
- * Fire and the smoke that stays on a hit square
+ * Fire & the smoke that stays on a hit square
  * @param {OceanFrame} frame - Frame
  * @param {{ x: number; y: number }} at - Pixel centre
  * @param {number} seed - Square seed

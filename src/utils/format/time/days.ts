@@ -173,20 +173,20 @@ export const AGENDA_GRID_DAYS = 28
 export const THREE_DAYS_GRID = 3
 
 /**
- * Name the month and year of a date
+ * Name the month & year of a date
  * @param {Date} date - Date to name
  * @param {'long' | 'short'} [month] - Month spelling
- * @return {string} - Month and year
+ * @return {string} - Month & year
  */
 
 export const monthLabel = (date: Date, month: 'long' | 'short' = 'long'): string =>
   date.toLocaleDateString(DATE_LOCALE, { month, year: 'numeric' })
 
 /**
- * Name the day and short month of a date
+ * Name the day & short month of a date
  * @param {Date} date - Date to name
  * @param {boolean} [withYear] - Append the year
- * @return {string} - Day and month
+ * @return {string} - Day & month
  */
 
 export const dayMonthLabel = (date: Date, withYear = false): string =>
@@ -199,7 +199,7 @@ export const dayMonthLabel = (date: Date, withYear = false): string =>
 /**
  * Read the time of a moment
  * @param {Date} date - Moment to read
- * @return {string} - Hours and minutes
+ * @return {string} - Hours & minutes
  */
 
 export const timeLabel = (date: Date): string => `${pad(date.getHours())}:${pad(date.getMinutes())}`

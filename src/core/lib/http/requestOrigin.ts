@@ -17,7 +17,7 @@ import { runInRequestZone } from '@/core/lib/http/requestZone'
 /**
  * Where a request came from
  * @typedef {Object} RequestOrigin
- * @property {string | null} route - Method and path
+ * @property {string | null} route - Method & path
  * @property {string | null} ip - Client address
  * @property {string | null} userAgent - Client software
  * @property {string | null} tab - Browser tab that wrote
@@ -99,7 +99,7 @@ export const runWithOrigin = <T>(request: NextRequest, run: () => Promise<T>): P
 }
 
 /**
- * Run work under its own request identifier, sockets and jobs
+ * Run work under its own request identifier, sockets & jobs
  * @param {string} route - What runs
  * @param {() => Promise<T>} run - Work
  * @param {string} [requestId] - Identifier carried from elsewhere
@@ -129,7 +129,7 @@ export const readOrigin = async (): Promise<RequestOrigin> => {
   const stored = storage.getStore()
   if (stored) return stored
 
-  // Server actions and pages carry headers only
+  // Server actions & pages carry headers only
   try {
     // Loaded late, scripts run without Next
     const { headers } = await import('next/headers')

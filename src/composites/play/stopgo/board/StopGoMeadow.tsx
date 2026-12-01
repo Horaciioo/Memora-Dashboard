@@ -74,8 +74,8 @@ const Piece = ({ kind, x, y, size, tilt }: StopGoMeadowItem) => {
 }
 
 /**
- * Hand-drawn meadow of one map: grass patches, tufts and little flowers
- * @param {StopGoMeadowProps} props - Track, seed and map
+ * Hand-drawn meadow of one map: grass patches, tufts & little flowers
+ * @param {StopGoMeadowProps} props - Track, seed & map
  * @return {JSX.Element}
  */
 

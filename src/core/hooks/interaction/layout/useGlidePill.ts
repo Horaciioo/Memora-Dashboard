@@ -15,7 +15,7 @@ interface Box {
  * Pill gliding behind the open item of a strip, in both directions
  * @param {string} value - Open item key
  * @param {string} [layout] - Changes when the items move
- * @return {Object} - Refs for the strip, its items and the pill
+ * @return {Object} - Refs for the strip, its items & the pill
  */
 
 export const useGlidePill = (value: string, layout = '') => {

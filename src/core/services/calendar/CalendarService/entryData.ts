@@ -20,7 +20,7 @@ export const toEntryData = (values: FormValues) => ({
   ...parseAudience(values),
   startsAt: readDate(values, 'startsAt') ?? new Date(),
   endsAt: readDate(values, 'endsAt'),
-  // Zones and periods span whole days
+  // Zones & periods span whole days
   allDay:
     readFlag(values, 'allDay') ||
     [CalendarKinds.Zone, CalendarKinds.Period].some((kind) => kind === readText(values, 'kind')),

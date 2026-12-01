@@ -1,5 +1,5 @@
 /**
- * Part of the figure and its gallows
+ * Part of the figure & its gallows
  * @typedef {Object} SuspensPart
  * @property {string} key - Name of the part
  * @property {string} d - Path on the drawing grid

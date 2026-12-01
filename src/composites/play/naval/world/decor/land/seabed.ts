@@ -13,7 +13,7 @@ const SCHOOLS = 3
 
 /**
  * Coral floor of the whole board, the grid included: mounds scattered by noise, veiled deeper under
- * the grid so squares, marks and ships stay readable, light rippling over it all
+ * the grid so squares, marks & ships stay readable, light rippling over it all
  * @param {DecorScene} scene - Scene
  * @return {void}
  */

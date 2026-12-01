@@ -32,9 +32,9 @@ export interface RankedLoad {
  * Health report
  * @typedef {Object} HealthReport
  * @property {string} takenAt - ISO moment of the measure
- * @property {Object} memory - Memory of the process and of the server
- * @property {Object} processor - Processor and event loop
- * @property {Object} database - Database size, connections and cache
+ * @property {Object} memory - Memory of the process & of the server
+ * @property {Object} processor - Processor & event loop
+ * @property {Object} database - Database size, connections & cache
  * @property {Object} now - What is open at this instant
  * @property {{ heap: RankedLoad[], tables: RankedLoad[], buckets: RankedLoad[] }} heaviest - Rankings
  */

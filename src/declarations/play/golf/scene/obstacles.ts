@@ -13,7 +13,7 @@ export const GOLF_SCENE_OBSTACLES = {
     bounces: 2.5,
     glow: 1.1,
     roughness: 0.35,
-    // Profiles as radius then height factors: white plate, straight puck with a bevel and a sunk tray
+    // Profiles as radius then height factors: white plate, straight puck with a bevel & a sunk tray
     skin: {
       plate: [
         [0, 0],
@@ -42,11 +42,11 @@ export const GOLF_SCENE_OBSTACLES = {
         [0.3, 0.98],
         [0, 1],
       ],
-      // Bounce band round the side, tray rim and avatar disc
+      // Bounce band round the side, tray rim & avatar disc
       ring: { across: 1, up: 0.5, tube: 0.05 },
       tray: { inner: 0.8, outer: 0.88, up: 0.87, avatar: 0.78, lift: 0.005 },
     },
-    // Rise out of the ground: ms and overshoot
+    // Rise out of the ground: ms & overshoot
     riseMs: 380,
     riseOvershoot: 1.4,
     // Hearts under it, pixels below the foot
@@ -56,7 +56,7 @@ export const GOLF_SCENE_OBSTACLES = {
   },
   // Rail: rounded cap tone toward the cloud, points per round
   rail: { cap: 0.35, segments: 12 },
-  // Dark band at a cliff foot and along an open edge, light rim around sand: width, tone, opacity
+  // Dark band at a cliff foot & along an open edge, light rim around sand: width, tone, opacity
   edge: {
     lift: 0.006,
     step: 0.05,
@@ -66,7 +66,7 @@ export const GOLF_SCENE_OBSTACLES = {
   },
   // Block edge rounding, tilted blocks keep sharp edges
   block: { radius: 0.05, segments: 3 },
-  // Bar, its pivot inside the bar width and the ground ring of its reach
+  // Bar, its pivot inside the bar width & the ground ring of its reach
   spinner: {
     height: 0.24,
     stripe: 0.04,
@@ -112,7 +112,7 @@ export const GOLF_SCENE_OBSTACLES = {
       spread: 0.85,
     },
   },
-  // Post: rise, height, segments, taper, lowest scale, ground shadow lead share and opacities
+  // Post: rise, height, segments, taper, lowest scale, ground shadow lead share & opacities
   totem: {
     rise: 3,
     height: 1.7,

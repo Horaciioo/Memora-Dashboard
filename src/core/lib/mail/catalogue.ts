@@ -10,7 +10,7 @@ import type { MailVariables, RenderedMail } from './render'
  * @property {MailKindName} kind - Mail
  * @property {string} label - Name in the console
  * @property {string} when - Moment it leaves
- * @property {RenderedMail} mail - Subject and bodies
+ * @property {RenderedMail} mail - Subject & bodies
  */
 
 export interface MailCatalogueEntry {

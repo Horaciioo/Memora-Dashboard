@@ -30,7 +30,7 @@ import { CONCORDAT_HUD } from '@/declarations/ui/variants'
 import { ConcordatPhases, ConcordatTerrains } from '@/utils/constants/games/concordat'
 import { PlayGames } from '@/utils/constants/games/play'
 
-// Smallest jump shown as a gain, and how long it stays
+// Smallest jump shown as a gain, & how long it stays
 const GAIN_FLOOR = 800
 const GAIN_MS = 2000
 

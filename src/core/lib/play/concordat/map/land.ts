@@ -2,7 +2,7 @@ import { labelComponents } from '@/core/lib/play/concordat/map/grid'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
 
 /**
- * Land mask without tiny islets and lakes
+ * Land mask without tiny islets & lakes
  * @param {Float32Array} heights - Heights
  * @param {number} seaLevel - Sea level
  * @param {number} width - Width

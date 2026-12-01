@@ -41,7 +41,7 @@ export const ShieldLockFigure: FC<EmptyStateIllustrationProps> = ({ className })
 )
 
 /**
- * Laptop and phone side by side
+ * Laptop & phone side by side
  * @param {string} [className] - Classes merged onto the svg
  * @return {JSX.Element}
  */

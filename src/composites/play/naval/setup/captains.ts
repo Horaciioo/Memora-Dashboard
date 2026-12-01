@@ -13,7 +13,7 @@ export interface NavalFace {
 }
 
 /**
- * Captain at the table, rule data and face together
+ * Captain at the table, rule data & face together
  * @typedef {Object} NavalCaptainView
  */
 

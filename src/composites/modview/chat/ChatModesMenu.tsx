@@ -68,7 +68,7 @@ const isOn = (modes: ModViewState['modes'], mode: ChatModeName): boolean =>
   mode === 'slow' ? modes.slowSeconds !== null : modes[mode]
 
 /**
- * Chat modes and term boxes
+ * Chat modes & term boxes
  * @param {ModViewState} state - Mod View state
  * @param {GateCheck} gate - Permission check
  * @param {ActRunner} onAct - Gesture runner

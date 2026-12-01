@@ -25,7 +25,7 @@ export const ORG_NODE_SIZE = { width: 36, height: 11 }
 export const ORG_TURN_RADIUS = 5
 
 /**
- * Room left between an arrow and the part at either end of it
+ * Room left between an arrow & the part at either end of it
  * @type {number}
  */
 
@@ -101,7 +101,7 @@ const stopShort = (points: OrgPoint[], gap: number): OrgPoint[] => {
 
 /**
  * Points an arrow goes through between two parts, stopping short of both: straight when they line
- * up, otherwise it leaves upright and turns into the side of the target
+ * up, otherwise it leaves upright & turns into the side of the target
  * @param {OrgNode} from - Part it leaves
  * @param {OrgNode} to - Part it reaches
  * @param {boolean} [turns] - Leaves upright, then turns

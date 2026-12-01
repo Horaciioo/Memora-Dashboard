@@ -40,7 +40,7 @@ const chosen = (referent: { id: string; name: string }): ScenarioMove => ({
 
 /**
  * Search the words, one hit goes straight on
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -72,8 +72,8 @@ export const referentPick: ScenarioStep = async (context, answer) =>
 
 /**
  * From a Junior's file, the referent who follows them
- * @param {ScenarioContext} context - Member and data
- * @return {Promise<ScenarioMove>} - Report on that referent and that Junior
+ * @param {ScenarioContext} context - Member & data
+ * @return {Promise<ScenarioMove>} - Report on that referent & that Junior
  */
 
 export const referentOfJunior: ScenarioStep = async (context) => {
@@ -114,7 +114,7 @@ const summary = (follow: JuniorFollow): string => {
 
 /**
  * Where the referent stands with their Juniors, or with one of them
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Report, then back to the hub when it came from a file
  */
 

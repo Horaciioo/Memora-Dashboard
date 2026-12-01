@@ -58,7 +58,7 @@ const foldGroup = (granted: Set<PermissionName>, group: PermissionGroup): void =
 
 /**
  * Resolve what a member effectively holds
- * @param {Iterable<PermissionName>} base - Union of the role and function grants
+ * @param {Iterable<PermissionName>} base - Union of the role & function grants
  * @param {PermissionGroup[]} steps - Overwrite steps
  * @return {PermissionName[]} - Effective permissions
  */

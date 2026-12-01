@@ -14,7 +14,7 @@ export interface RevealMarkProps {
 /**
  * Glyph whose words unfold on hover
  * @param {IconName} icon - Glyph key
- * @param {Tone} tone - Colour of glyph and words
+ * @param {Tone} tone - Colour of glyph & words
  * @param {string} label - Words revealed
  * @return {JSX.Element}
  */

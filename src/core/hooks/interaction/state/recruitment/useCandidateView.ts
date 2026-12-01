@@ -25,7 +25,7 @@ const readRaw = () => {
 }
 
 /**
- * Candidate filters and sort, kept in the browser
+ * Candidate filters & sort, kept in the browser
  * @return {[CandidateViewState, (name: keyof CandidateViewState, value: string) => void, () => void]} - View, setter, reset
  */
 

@@ -13,7 +13,7 @@ export const GET = createProtectedRoute({
     await assertTaskVisible(params.id, viewer)
 
     return {
-      // Owner, state and deadline are a manager's to move
+      // Owner, state & deadline are a manager's to move
       fields: access.can(Permissions.TaskManage) ? fields : lockTaskFields(fields),
       task: await readTask(params.id),
     }

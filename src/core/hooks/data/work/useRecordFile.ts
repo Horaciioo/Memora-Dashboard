@@ -23,7 +23,7 @@ export interface EntityCopy {
 }
 
 /**
- * File state and inline mutations of one work record
+ * File state & inline mutations of one work record
  * @typedef {Object} RecordFile
  * @property {FormValues} values - Current field values
  * @property {boolean} isSaving - Mutation in flight
@@ -49,7 +49,7 @@ export interface RecordFile {
  * @param {WorkflowScopeName} [input.scope] - Board scope
  * @param {EntityCopy} [input.entity] - Toast wording when there is no board scope
  * @param {FormValues} input.initialValues - Values resolved server-side
- * @return {RecordFile} - State and mutations
+ * @return {RecordFile} - State & mutations
  */
 
 export const useRecordFile = ({

@@ -11,12 +11,12 @@ export interface PlayOnlyProps {
   children: ReactNode
 }
 
-// Nothing to subscribe to: only the server and hydration answer differently
+// Nothing to subscribe to: only the server & hydration answer differently
 const noSubscription = () => () => undefined
 
 /**
  * Content for one screen kind: both sit in the first paint, hidden by CSS, then the other one leaves the DOM
- * @param {PlayOnlyProps} props - Screen and content
+ * @param {PlayOnlyProps} props - Screen & content
  * @return {JSX.Element | null}
  */
 

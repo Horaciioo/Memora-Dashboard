@@ -1,7 +1,7 @@
 import type { ConversationRole, CourseTone } from '@/declarations/academy/curriculum/types'
 
 /**
- * Name and colour of each speaker
+ * Name & colour of each speaker
  * @type {Record<ConversationRole, { label: string, tone: CourseTone }>}
  */
 

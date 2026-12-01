@@ -44,7 +44,7 @@ export interface PeriodTimelineProps {
   label: string
 }
 
-// Wording and tone of each state
+// Wording & tone of each state
 const STATE_STATUS: Record<TimelineState, { label: string; tone: Tone }> = {
   done: { label: PERIOD_TIMELINE_COPY.done, tone: 'success' },
   current: { label: PERIOD_TIMELINE_COPY.current, tone: 'info' },
@@ -53,7 +53,7 @@ const STATE_STATUS: Record<TimelineState, { label: string; tone: Tone }> = {
 }
 
 /**
- * Timeline cut into periods, the one in course open and lit, the ones behind folded
+ * Timeline cut into periods, the one in course open & lit, the ones behind folded
  * @param {PeriodTimelineGroup[]} groups - Periods in running order
  * @param {string} label - Accessible name
  * @return {JSX.Element}

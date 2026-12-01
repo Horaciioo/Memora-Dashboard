@@ -143,7 +143,7 @@ export const listFeatureRows = async (): Promise<FeatureRow[]> => {
 }
 
 /**
- * Move switches, a feature and everything under it when asked
+ * Move switches, a feature & everything under it when asked
  * @param {Object} change - Change
  * @param {string[]} change.keys - Features to move
  * @param {FeatureModeName} change.mode - New position
@@ -166,7 +166,7 @@ export const setFeatures = async (
   const keys = [...new Set(requested)].filter((key) => FEATURE_MAP.has(key))
   if (keys.length === 0) throw invalidInput([{ field: 'keys', message: FEATURE_COPY.unknown }])
 
-  // Locked and sleeping features never move
+  // Locked & sleeping features never move
   const movable = keys.filter((key) => !FEATURE_MAP.get(key)?.locked && !isPausedFeature(key))
   const note = change.note?.trim().slice(0, NOTE_MAX) || null
 

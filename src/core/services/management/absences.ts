@@ -14,7 +14,7 @@ import type { ManagedAbsences } from '@/types/management'
  * Read the absences of the perimeter
  * @param {AccessScope} scope - Perimeter
  * @param {boolean} isAdmin - Viewer sits at admin level
- * @return {Promise<ManagedAbsences>} - Requests and their owners
+ * @return {Promise<ManagedAbsences>} - Requests & their owners
  */
 
 export const listManagedAbsences = async (

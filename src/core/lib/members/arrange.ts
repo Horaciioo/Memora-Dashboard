@@ -53,7 +53,7 @@ const byFunctions = (left: MemberFunction[], right: MemberFunction[]): number =>
 }
 
 /**
- * Split a box into Administration and moderators, each in reading order
+ * Split a box into Administration & moderators, each in reading order
  * @param {MemberSummary[]} members - Members of one creator
  * @return {ArrangedMembers} - Both sections
  */

@@ -15,7 +15,7 @@ const weekday = (day: string): string =>
   new Date(`${day}T12:00:00Z`).toLocaleDateString('fr-FR', { weekday: 'narrow', timeZone: 'UTC' })
 
 /**
- * Streak with its week track and the chest of the day, first thing on the page
+ * Streak with its week track & the chest of the day, first thing on the page
  * @param {Object} props - Board
  * @param {QuestBoard} props.board - Quests of the day
  * @return {JSX.Element}

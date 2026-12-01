@@ -20,7 +20,7 @@ const SWITCHES: { key: keyof GolfPrefs; label: string }[] = [
 ]
 
 /**
- * Settings card: sound and display switches
+ * Settings card: sound & display switches
  * @return {JSX.Element}
  */
 

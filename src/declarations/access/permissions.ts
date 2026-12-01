@@ -45,7 +45,7 @@ const PERMISSION_GROUP_MAP: Record<PermissionGroup, PermissionGroupOption> = {
 export const PERMISSION_GROUP_REGISTRY = createRegistry(PERMISSION_GROUP_MAP)
 
 /**
- * Page permission and its refinements
+ * Page permission & its refinements
  * @typedef {Object} PermissionRoot
  * @property {PermissionMeta} meta - Page permission
  * @property {PermissionMeta[]} children - Refinements nested under it

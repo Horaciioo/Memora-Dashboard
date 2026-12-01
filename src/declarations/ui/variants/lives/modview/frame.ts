@@ -5,7 +5,7 @@
 
 export const MODVIEW_FRAME = {
   root: 'flex min-h-0 w-full flex-col',
-  // Hook read by the page shell to drop banner room and width cap
+  // Hook read by the page shell to drop banner room & width cap
   bleed: 'modview-bleed flex-1 flex-row gap-[var(--modview-gap)]',
   embedded: 'h-[clamp(26rem,64dvh,44rem)] min-h-0 gap-3',
   bar: 'flex flex-wrap items-center gap-3 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] px-3 py-2 shadow-[var(--shadow-sm)]',

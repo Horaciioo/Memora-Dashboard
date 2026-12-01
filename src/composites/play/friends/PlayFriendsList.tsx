@@ -24,7 +24,7 @@ export interface PlayFriendsListProps {
 
 /**
  * Friends box: search, requests, who is here, who is away
- * @param {PlayFriendsListProps} props - Friends and tables
+ * @param {PlayFriendsListProps} props - Friends & tables
  * @return {JSX.Element}
  */
 

@@ -9,7 +9,7 @@ const client = (input: Omit<CommandInput, 'category' | 'level'>): NexusCommand =
   defineCommand({ category: 'client', level: 'diagnostic', args: [USER_ARG], ...input })
 
 /**
- * Client and realtime commands
+ * Client & realtime commands
  * @type {NexusCommand[]}
  */
 

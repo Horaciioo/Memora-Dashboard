@@ -61,9 +61,9 @@ export const cardsOf = (recap: Recap | null, done: string[], skipped: string[]):
 }
 
 /**
- * Where the guide takes the member for a card, and which record it lights
+ * Where the guide takes the member for a card, & which record it lights
  * @param {DeckCard} card - Card
- * @return {{ href: string, record: string | null }} - Page and record route
+ * @return {{ href: string, record: string | null }} - Page & record route
  */
 
 export const guideOf = (card: DeckCard): { href: string; record: string | null } => {

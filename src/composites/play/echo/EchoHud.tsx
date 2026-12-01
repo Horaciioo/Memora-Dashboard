@@ -19,7 +19,7 @@ export interface EchoHudProps {
 
 /**
  * Echo HUD: round, clock, place, players
- * @param {EchoHudProps} props - Board and table
+ * @param {EchoHudProps} props - Board & table
  * @return {JSX.Element}
  */
 

@@ -38,7 +38,7 @@ export interface SubjectState {
  * @property {boolean} strict - Boot fails on a missing subject
  * @property {boolean} started - The container actually loaded
  * @property {boolean} encrypted - Secrets are protected at rest
- * @property {SubjectState[]} subjects - Every subject and its probe
+ * @property {SubjectState[]} subjects - Every subject & its probe
  */
 
 export interface RuntimeReport {
@@ -155,7 +155,7 @@ export const readDataReport = async (scope: AccessScope): Promise<DataReport> =>
 }
 
 /**
- * One bucket and what it holds
+ * One bucket & what it holds
  * @typedef {Object} BucketUsage
  * @property {string} bucket - Bucket key as stored
  * @property {number} entries - Objects kept

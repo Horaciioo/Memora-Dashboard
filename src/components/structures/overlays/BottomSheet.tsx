@@ -27,7 +27,7 @@ export interface BottomSheetProps {
  * @param {boolean} open - Sheet is mounted
  * @param {() => void} onClose - Dismiss handler
  * @param {string} title - Accessible name
- * @param {ReactNode} [figure] - Title and line floating above the panel
+ * @param {ReactNode} [figure] - Title & line floating above the panel
  * @param {string} [hud] - Game HUD skin name
  * @param {ReactNode} children - Sheet content
  * @return {JSX.Element | null}

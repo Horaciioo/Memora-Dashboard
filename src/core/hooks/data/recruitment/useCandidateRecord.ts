@@ -13,7 +13,7 @@ const CANDIDATE_ENTITY = { label: 'Candidat', gender: 'masculine' } as const
 /**
  * Inline record of a candidate
  * @param {CandidateView} candidate - Applicant followed
- * @return {RecordFile} - State and mutations
+ * @return {RecordFile} - State & mutations
  */
 
 export const useCandidateRecord = (candidate: CandidateView): RecordFile => {

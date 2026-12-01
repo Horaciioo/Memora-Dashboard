@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 /**
  * Horizontal scroll track with paging arrows
- * @return {{ track: RefObject<HTMLDivElement | null>, canPrevious: boolean, canNext: boolean, page: (direction: -1 | 1) => void }} - Track ref, arrow states and pager
+ * @return {{ track: RefObject<HTMLDivElement | null>, canPrevious: boolean, canNext: boolean, page: (direction: -1 | 1) => void }} - Track ref, arrow states & pager
  */
 
 export const useCarousel = () => {

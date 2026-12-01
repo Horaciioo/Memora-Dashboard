@@ -17,7 +17,7 @@ import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/organisation/w
 const systemKeyOf = (accountId: string, key: string): string => `${accountId}:${key}`
 
 /**
- * Open, refresh and close the tasks the timeline asks of a member, with no gesture from anyone.
+ * Open, refresh & close the tasks the timeline asks of a member, with no gesture from anyone.
  * The ones ticked done by hand are returned so the home leaves them out
  * @param {string} accountId - Owner
  * @param {HomeTask[]} tasks - What the timeline asks right now

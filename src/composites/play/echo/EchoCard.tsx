@@ -23,8 +23,8 @@ export interface EchoCardProps {
 }
 
 /**
- * Playing card with its symbols at their own size and tilt
- * @param {EchoCardProps} props - Card and handlers
+ * Playing card with its symbols at their own size & tilt
+ * @param {EchoCardProps} props - Card & handlers
  * @return {JSX.Element}
  */
 

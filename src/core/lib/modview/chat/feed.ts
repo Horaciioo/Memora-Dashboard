@@ -109,7 +109,7 @@ export const applySceneBatch = (
  * Events of the batches past a flush
  * @param {FeedBatch[]} batches - Batches received
  * @param {number} afterSeq - Last flush applied
- * @return {{ events: SceneEvent[], seq: number }} - Events and flush reached
+ * @return {{ events: SceneEvent[], seq: number }} - Events & flush reached
  */
 
 export const freshEvents = (

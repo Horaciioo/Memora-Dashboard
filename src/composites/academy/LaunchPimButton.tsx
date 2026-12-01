@@ -31,7 +31,7 @@ export const LaunchPimButton = ({ sessionId, awaitingRecruitment }: LaunchPimBut
   const [confirming, setConfirming] = useState(false)
   const { isSaving, run } = useMutation()
 
-  // Greyed, and says why
+  // Greyed, & says why
   if (awaitingRecruitment) {
     return (
       <Tip label={ACADEMY_COPY.launchAwaitingRecruitment}>

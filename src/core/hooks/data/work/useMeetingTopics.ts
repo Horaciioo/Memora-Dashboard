@@ -13,7 +13,7 @@ import type { FieldIssue, FormValues } from '@/types/content/forms'
 import type { MeetingTopicEntry } from '@/types/organisation/meetings'
 
 /**
- * Topic state and mutations of one meeting
+ * Topic state & mutations of one meeting
  * @typedef {Object} MeetingTopicCollection
  * @property {MeetingTopicEntry[]} entries - Current topics
  * @property {boolean} isSaving - Mutation in flight
@@ -38,7 +38,7 @@ export interface MeetingTopicCollection {
  * Drive the topics of one meeting
  * @param {string} meetingId - Meeting identifier
  * @param {MeetingTopicEntry[]} initialEntries - Topics resolved server-side
- * @return {MeetingTopicCollection} - State and mutations
+ * @return {MeetingTopicCollection} - State & mutations
  */
 
 export const useMeetingTopics = (

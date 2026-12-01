@@ -54,7 +54,7 @@ const lineTexture = (text: string, paint: GolfPaint): CanvasTexture => {
 
 /**
  * One line rising over the flag, swaying, then fading up
- * @param {Object} props - Cheer and place
+ * @param {Object} props - Cheer & place
  * @return {JSX.Element}
  */
 
@@ -99,7 +99,7 @@ const CheerLine = ({
 
 /**
  * Words floating over the cup for every ball holed, same line on every screen
- * @param {Object} props - Course and players
+ * @param {Object} props - Course & players
  * @param {GolfHole} props.hole - Hole
  * @param {GolfFace[]} props.faces - Players
  * @param {GolfPaint} props.paint - Colours

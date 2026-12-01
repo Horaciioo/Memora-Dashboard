@@ -25,7 +25,7 @@ export interface RoleMembersTabProps {
 /**
  * Members tab — the accounts carrying the selected role or function
  * @param {AccessSelection} selection - Role or function on screen
- * @param {AccessCollection} access - Console state and mutations
+ * @param {AccessCollection} access - Console state & mutations
  * @return {JSX.Element}
  */
 

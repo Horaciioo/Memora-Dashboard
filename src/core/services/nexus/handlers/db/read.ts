@@ -57,7 +57,7 @@ const list: NexusHandler = async (context) => {
   const take = takeOf(context.args.take, NEXUS_COMMANDS.maxRows)
   const columns = readableColumns(handle)
 
-  // Filter and order
+  // Filter & order
   const filter = context.args.where ? buildWhere(String(context.args.where), columns) : null
   if (filter && 'error' in filter) throw invalidInput([{ field: 'where', message: filter.error }])
   const order = context.args.order ? buildOrder(String(context.args.order), handle.readable) : null

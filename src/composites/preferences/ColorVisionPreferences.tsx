@@ -16,7 +16,7 @@ const VISION_TONES = [
 ]
 
 /**
- * Colour vision modes with their palette and background
+ * Colour vision modes with their palette & background
  * @return {JSX.Element}
  */
 

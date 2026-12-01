@@ -5,7 +5,7 @@
 
 export const MEMBER_ADMIN = {
   stack: 'flex flex-col gap-6',
-  // State lines and their button
+  // State lines & their button
   state: 'flex flex-col gap-3',
   stateLine: 'flex items-center gap-2 text-sm',
   stateGlyph: 'h-5 w-5 shrink-0',

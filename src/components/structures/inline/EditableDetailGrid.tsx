@@ -206,7 +206,7 @@ export const EditableDetailGrid = ({
           }
         }
 
-        // Pickers keep the read rendering in place and carry their panel from a ghost control
+        // Pickers keep the read rendering in place & carry their panel from a ghost control
         const isGhost = isEditing && OPEN_KINDS.includes(field.kind)
         const readClass = cn(
           display ? DETAIL_BLOCK.value : DETAIL_BLOCK.empty,

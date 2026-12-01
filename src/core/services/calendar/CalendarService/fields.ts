@@ -83,8 +83,8 @@ const subjectOptions = async (scope?: AccessScope): Promise<FieldOption[]> => {
 
 /**
  * Read the templates a new entry may start from
- * @param {AcademyFormContext} academy - Academy templates and juniors
- * @param {{ templateIds: string[], allowed: boolean }} live - Live templates and whether the viewer may announce
+ * @param {AcademyFormContext} academy - Academy templates & juniors
+ * @param {{ templateIds: string[], allowed: boolean }} live - Live templates & whether the viewer may announce
  * @param {boolean} isLead - Viewer sits at responsable level
  * @param {Record<string, boolean>} running - Whether a recruitment or an academy session runs
  * @return {Promise<FieldOption[]>} - Select options
@@ -138,7 +138,7 @@ const templateOptions = async (
           Boolean(row.linksTo && !running[row.linksTo]) ||
           isTemplateGreyed(academy, row.id) ||
           (live.templateIds.includes(row.id) && !live.allowed) ||
-          // A referent plans interviews and check-ins only
+          // A referent plans interviews & check-ins only
           (!isLead && !academy.purposes.has(row.id)),
         group: theme === '' ? undefined : theme,
       }))
@@ -286,7 +286,7 @@ export const calendarFields = async (
       canAnnounceLive ? liveFormFields(scope, liveTemplateIds) : Promise.resolve([]),
     ])
 
-  // Models that open a series of slots ask days and hours, nothing of the plain entry
+  // Models that open a series of slots ask days & hours, nothing of the plain entry
   const slotTemplateIds = (
     await prisma.eventTemplate.findMany({
       where: { slotMinutes: { not: null }, archived: false },
@@ -746,12 +746,12 @@ export const calendarFields = async (
     },
   ]
 
-  // The Live model and the slot models replace the plain entry fields with their own
+  // The Live model & the slot models replace the plain entry fields with their own
   const notLive = { field: 'templateId', oneOf: liveTemplateIds, negate: true }
   const notSlots = { field: 'templateId', oneOf: slotTemplateIds, negate: true }
   const fixedIds = fixedModels.map((model) => model.id)
   const hidings = [
-    // Fixed models and team meetings have no use for the creator's teams, a project or whole days
+    // Fixed models & team meetings have no use for the creator's teams, a project or whole days
     {
       when: {
         field: 'templateId',

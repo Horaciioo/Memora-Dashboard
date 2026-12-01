@@ -28,7 +28,7 @@ export interface LiveActionsProps {
 }
 
 /**
- * Buttons of one live, ending and cancelling ask twice
+ * Buttons of one live, ending & cancelling ask twice
  * @param {LiveView} live - Live
  * @param {boolean} canMove - Viewer may start
  * @param {boolean} isSaving - Mutation in flight

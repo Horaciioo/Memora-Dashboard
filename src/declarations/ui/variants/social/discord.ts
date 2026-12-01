@@ -24,7 +24,7 @@ export const DISCORD_MESSAGE = {
   // Small copy control in the top right corner of the announcement
   copyCorner:
     'absolute top-0 right-0 z-10 flex size-10 items-center justify-center rounded-none rounded-tr-[var(--radius-lg)] rounded-bl-[var(--radius-lg)] bg-white/10 text-[var(--discord-muted)] transition-[opacity,scale] duration-[var(--motion-duration-panel)] ease-out hover:bg-white/20 hover:text-[var(--discord-heading)] motion-reduce:transition-none',
-  // Fades and shrinks away while the message is written
+  // Fades & shrinks away while the message is written
   copyCornerHidden: 'pointer-events-none scale-75 opacity-0',
   message: 'flex gap-4 px-4 py-3 text-body leading-[1.375rem] text-[var(--discord-text)]',
   avatar: 'h-10 w-10 shrink-0 rounded-full bg-[var(--discord-blurple)]',
@@ -50,7 +50,7 @@ export const DISCORD_MESSAGE = {
     'rounded-[3px] bg-[var(--discord-mention)] px-0.5 font-medium text-[var(--discord-mention-text)] transition-colors hover:bg-[var(--discord-mention-hover)] hover:text-white',
   spoiler: 'cursor-pointer rounded-[3px] bg-[var(--discord-spoiler)] text-transparent',
   spoilerOpen: 'rounded-[3px] bg-[var(--discord-quote)]/40',
-  // Message bar and preview share one height
+  // Message bar & preview share one height
   pane: 'min-h-[22rem] flex-1',
   // Composer
   composer: 'relative flex min-h-0 flex-1 flex-col p-4',
@@ -66,7 +66,7 @@ export const DISCORD_MESSAGE = {
   menuArrowBelow: '-bottom-1.5 border-r border-b',
   popover:
     'relative max-h-52 overflow-y-auto rounded-[var(--radius-md)] border border-[var(--discord-code-border)] bg-[var(--discord-popover)] p-2 shadow-[var(--shadow-lg)]',
-  // Bar laid over the message it edits, no frame and no tint
+  // Bar laid over the message it edits, no frame & no tint
   inlineInput:
     'block w-full field-sizing-content resize-none bg-transparent p-0 text-body leading-[1.375rem] text-[var(--discord-text)] outline-none placeholder:text-[var(--discord-muted)]',
   popoverGroup:

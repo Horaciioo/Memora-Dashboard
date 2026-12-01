@@ -13,7 +13,7 @@ export interface SearchFoldProps {
 
 /**
  * Search glyph unfolding its field
- * @param {string} label - Accessible label and placeholder
+ * @param {string} label - Accessible label & placeholder
  * @param {string} value - Typed words
  * @param {(value: string) => void} onChange - Change handler
  * @return {JSX.Element}

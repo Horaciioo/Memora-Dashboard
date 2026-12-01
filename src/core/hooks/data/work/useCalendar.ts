@@ -21,7 +21,7 @@ interface SlotResult {
 }
 
 /**
- * Calendar state and mutations
+ * Calendar state & mutations
  * @typedef {Object} CalendarCollection
  * @property {CalendarEntry[]} entries - Entries of the current window
  * @property {boolean} isSaving - Mutation in flight
@@ -74,7 +74,7 @@ export interface CalendarCollection {
  * Drive the shared calendar
  * @param {CalendarEntry[]} initialEntries - Entries resolved server-side
  * @param {string} [sessionId] - Bounds every window read to one academy session
- * @return {CalendarCollection} - State and mutations
+ * @return {CalendarCollection} - State & mutations
  */
 
 export const useCalendar = (
@@ -127,7 +127,7 @@ export const useCalendar = (
     [notify, replace, run]
   )
 
-  // Entries a slot gesture changed, and the open slots it made useless
+  // Entries a slot gesture changed, & the open slots it made useless
   const applySlots = useCallback(
     (result: SlotResult | null) => {
       if (!result) return
@@ -193,7 +193,7 @@ export const useCalendar = (
 
       if (entry) {
         replace(entry)
-        // Reshaping a series makes and drops slots with it
+        // Reshaping a series makes & drops slots with it
         entry.siblings?.forEach(replace)
         if (entry.dropped?.length) {
           setEntries((current) => current.filter((row) => !entry.dropped?.includes(row.id)))

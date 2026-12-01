@@ -31,8 +31,8 @@ export interface PlayVoteInput {
 
 /**
  * Vote of the lobby: own pick shown at once, card most picked, gestures with their sounds
- * @param {PlayVoteInput} input - Vote and sender
- * @return {Object} - Picks, leading card and gestures
+ * @param {PlayVoteInput} input - Vote & sender
+ * @return {Object} - Picks, leading card & gestures
  */
 
 export const usePlayVote = ({
@@ -78,7 +78,7 @@ export const usePlayVote = ({
     [vote.step, onSend]
   )
 
-  // The clock ran out, quiet and only for seated players
+  // The clock ran out, quiet & only for seated players
   const expire = () => {
     if (isSeated) void onSend({ action: GolfVoteActions.Close, step: vote.step }, true)
   }

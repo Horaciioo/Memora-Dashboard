@@ -25,7 +25,7 @@ export const assertCanRead = ({ access }: UnbanCaller): void => {
 }
 
 /**
- * Page size asked for, held between one and the maximum
+ * Page size asked for, held between one & the maximum
  * @param {number | undefined} limit - Size asked for
  * @return {number} - Size used
  */
@@ -85,7 +85,7 @@ export const readRequest = async (id: string, caller: UnbanCaller): Promise<Unba
 }
 
 /**
- * Journal of a request and of its link, newest first
+ * Journal of a request & of its link, newest first
  * @param {string} id - Request identifier
  * @param {UnbanCaller} caller - Who acts
  * @return {Promise<ActivityEntry[]>} - Entries

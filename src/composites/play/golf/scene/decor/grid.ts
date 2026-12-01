@@ -16,7 +16,7 @@ export const GRID_BALLS = GOLF_SETTINGS.maxPlayers
  * @param {number} x - Map x
  * @param {number} z - Map z
  * @param {number} cell - Cell side
- * @return {[number, number]} - Cell column and row
+ * @return {[number, number]} - Cell column & row
  */
 
 export const gridCellOf = (x: number, z: number, cell: number = CELL): [number, number] => [
@@ -62,7 +62,7 @@ float gridHash(vec2 cell) {
 }
 `
 
-// Faint joints and tint per cell, whole cells lit white round resting balls
+// Faint joints & tint per cell, whole cells lit white round resting balls
 const FRAGMENT_BODY = `
 vec2 gridAt = (vGridWorld + uGridOrigin) / ${glsl(CELL)};
 vec2 gridCell = floor(gridAt);
@@ -87,7 +87,7 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0), gridLit);
 `
 
 /**
- * Hooks level lines, the cell grid and the resting glow into a ground material
+ * Hooks level lines, the cell grid & the resting glow into a ground material
  * @param {WebGLProgramParametersWithUniforms} shader - Shader
  * @return {void}
  */

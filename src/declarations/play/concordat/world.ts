@@ -31,7 +31,7 @@ export const CONCORDAT_WINDOWS: Record<ConcordatStyleName, ConcordatWindow> = {
 }
 
 /**
- * Mountain chain, points in lon/lat, reach and height in 0 to 1
+ * Mountain chain, points in lon/lat, reach & height in 0 to 1
  * @typedef {Object} ConcordatRange
  */
 

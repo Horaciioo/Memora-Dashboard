@@ -32,7 +32,7 @@ export interface CalendarEntryChipProps {
   fill?: boolean
   // One line
   compact?: boolean
-  // Bullet and words on one line
+  // Bullet & words on one line
   line?: boolean
   // Overrides the start time
   timeLabel?: string

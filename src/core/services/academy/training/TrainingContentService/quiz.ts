@@ -7,7 +7,7 @@ import type { ContentChapterView } from '@/types/training/courses'
 import type { FieldDefinition, FormValues } from '@/types/content/forms'
 
 /**
- * Refuse access to a training outside a junior's own function and dispositif
+ * Refuse access to a training outside a junior's own function & dispositif
  * @param {string} trainingId - Training identifier
  * @param {string} accountId - Signed-in member identifier
  * @return {Promise<void>} - Throws when the junior has no active FSI or is out of scope
@@ -28,7 +28,7 @@ const assertTrainingOpenToJunior = async (trainingId: string, accountId: string)
 }
 
 /**
- * Refuse access to a quiz block outside a junior's own function and dispositif
+ * Refuse access to a quiz block outside a junior's own function & dispositif
  * @param {string} blockId - Block identifier
  * @param {string} accountId - Signed-in member identifier
  * @return {Promise<void>} - Throws when the block
@@ -121,7 +121,7 @@ const readChoiceIds = (values: FormValues, questionId: string): string[] => {
 }
 
 /**
- * Score and store a junior's own answers to one quiz block
+ * Score & store a junior's own answers to one quiz block
  * @param {string} blockId - Block identifier
  * @param {string} accountId - Signed-in member identifier
  * @param {FormValues} values - Parsed body

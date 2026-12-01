@@ -52,7 +52,7 @@ export interface ChatComposerProps {
 }
 
 /**
- * Chat box: the line, the commands and the names offered as it is typed, the reply it answers
+ * Chat box: the line, the commands & the names offered as it is typed, the reply it answers
  * @param {ChatComposerProps} props - Composer props
  * @return {JSX.Element}
  */

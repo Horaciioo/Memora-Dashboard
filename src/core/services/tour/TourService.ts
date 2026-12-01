@@ -79,7 +79,7 @@ export const readTourState = async (
   // Everything explained
   if (isIntroSeen && !nextRoute(routes, seen)) return null
 
-  // Only newcomers are welcomed, every account in development and staging
+  // Only newcomers are welcomed, every account in development & staging
   const isWelcome =
     WELCOMES_EVERY_ACCOUNT || isNewcomer(account.joinedAt, new Date(), TOUR_SETTINGS.newcomerDays)
   if (!isIntroSeen && !isWelcome) return null

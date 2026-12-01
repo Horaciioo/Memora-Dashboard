@@ -11,7 +11,7 @@ export interface PageBannerProps {
   title: string
   // The page already carries its own h1
   isLabel?: boolean
-  // Photograph and trail only, the page edits its own title
+  // Photograph & trail only, the page edits its own title
   isBare?: boolean
   // Two to six words under the title, the area's own when absent
   heroDescription?: string
@@ -28,7 +28,7 @@ export interface PageBannerProps {
 
 /**
  * Banner across the top of a page: the photograph of its area, the title laid over its foot
- * and the tab strip right under it
+ * & the tab strip right under it
  * @param {string} title - Title over the photograph
  * @param {boolean} [isLabel] - The title names the area
  * @param {boolean} [isBare] - Trail only, no title nor line

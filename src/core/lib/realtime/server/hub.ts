@@ -51,7 +51,7 @@ export interface SocketSnapshot {
 }
 
 /**
- * Sockets and topics of this process
+ * Sockets & topics of this process
  * @typedef {Object} HubSnapshot
  */
 
@@ -113,7 +113,7 @@ const readFrame = (raw: RawData): RealtimeFrame | null => {
  * Wire one accepted socket
  * @param {HeldSocket} held - Socket
  * @param {Set<HeldSocket>} sockets - Open sockets
- * @param {RealtimeRegistry} registry - Reachable topics and requests
+ * @param {RealtimeRegistry} registry - Reachable topics & requests
  * @return {void}
  */
 
@@ -155,7 +155,7 @@ const wireSocket = (
 
 /**
  * Socket hub of this process
- * @param {RealtimeRegistry} registry - Reachable topics and requests
+ * @param {RealtimeRegistry} registry - Reachable topics & requests
  * @return {RealtimeHub} - Hub
  */
 

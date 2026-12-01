@@ -32,7 +32,7 @@ export const matchChoice = (text: string, choices: ScenarioChoice[]): ScenarioCh
   const folded = foldText(text).trim()
   if (!folded) return null
 
-  // Oui and non first, when offered
+  // Oui & non first, when offered
   const yesNo = readYesNo(text)
   const byWord = yesNo && choices.find((choice) => choice.value === yesNo)
   if (byWord) return byWord

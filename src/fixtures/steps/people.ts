@@ -62,7 +62,7 @@ const slug = (name: string): string =>
     .toLowerCase()
 
 /**
- * Division rank a status and seniority lead to
+ * Division rank a status & seniority lead to
  * @param {Status} status - Membership status
  * @return {number | null} - Division rank
  */
@@ -161,7 +161,7 @@ const principalFunctions = (): FunctionKey[] =>
 /**
  * Write every fixture person
  * @param {Reference} reference - Reference rows
- * @return {Promise<Cast>} - People and teams
+ * @return {Promise<Cast>} - People & teams
  */
 
 export const seedPeople = async (reference: Reference): Promise<Cast> => {

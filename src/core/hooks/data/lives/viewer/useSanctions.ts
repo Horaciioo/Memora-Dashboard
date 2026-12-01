@@ -15,7 +15,7 @@ import type {
 import type { SanctionGravityName, SanctionPanelName } from '@/utils/constants/live/moderation'
 
 /**
- * Sanction panel state and mutations
+ * Sanction panel state & mutations
  * @typedef {Object} SanctionCollection
  * @property {SanctionPanelView} panel - Tiles of the panel on screen
  * @property {SanctionOffenseDetail | null} open - Offence opened in the sheet
@@ -29,7 +29,7 @@ import type { SanctionGravityName, SanctionPanelName } from '@/utils/constants/l
  * @property {(id: string, values: FormValues, quiet?: boolean) => Promise<boolean>} saveOffense - Edit the wording
  * @property {(id: string, levelId: string, gravity: SanctionGravityName, steps: SanctionRungInput[]) => Promise<boolean>} saveLadder - Replace a ladder
  * @property {(replace: boolean) => Promise<void>} generate - Clone the reference panel
- * @property {(name: string) => Promise<boolean>} createOffense - Add a blank offence and open it
+ * @property {(name: string) => Promise<boolean>} createOffense - Add a blank offence & open it
  * @property {(id: string) => Promise<boolean>} removeOffense - Drop an offence
  */
 
@@ -58,7 +58,7 @@ export interface SanctionCollection {
 /**
  * Drive the sanction panel of one creator
  * @param {SanctionPanelView} initialPanel - Panel resolved server-side
- * @return {SanctionCollection} - State and mutations
+ * @return {SanctionCollection} - State & mutations
  */
 
 export const useSanctions = (initialPanel: SanctionPanelView): SanctionCollection => {

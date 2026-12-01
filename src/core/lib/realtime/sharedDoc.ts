@@ -2,7 +2,7 @@ import * as Y from 'yjs'
 import { Awareness } from 'y-protocols/awareness'
 
 /**
- * Shared document and its carets
+ * Shared document & its carets
  * @typedef {Object} SharedDoc
  */
 
@@ -14,7 +14,7 @@ export interface SharedDoc {
 }
 
 /**
- * Carets and the first sync, as Tiptap expects a provider
+ * Carets & the first sync, as Tiptap expects a provider
  * @typedef {Object} SharedProvider
  */
 

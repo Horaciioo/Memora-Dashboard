@@ -7,7 +7,7 @@
   box-shadow: var(--glass-shadow);
 }
 
-/* Frosted soft grey over a blurred backdrop, the navbar and Play floats */
+/* Frosted soft grey over a blurred backdrop, the navbar & Play floats */
 .mist {
   background: var(--mist-fill);
   -webkit-backdrop-filter: blur(var(--mist-blur)) saturate(var(--mist-saturate));
@@ -16,7 +16,7 @@
   box-shadow: var(--mist-shadow);
 }
 
-/* Phone dock, clear glass: the page shows through, blurred and richer in colour */
+/* Phone dock, clear glass: the page shows through, blurred & richer in colour */
 .dock-glass {
   background: color-mix(in srgb, var(--color-surface-raised) 66%, transparent);
   -webkit-backdrop-filter: blur(36px) saturate(2);
@@ -55,7 +55,7 @@
   }
 }
 
-/* Card utilities resolve to the lit rim and glass shadow, the content inside keeps the page ones */
+/* Card utilities resolve to the lit rim & glass shadow, the content inside keeps the page ones */
 .card-surface {
   --color-border: var(--glass-thick-line);
   --shadow-sm: var(--glass-thick-shadow);
@@ -154,7 +154,7 @@
   }
 }
 
-/* Urgent talk: the sunset turns red and the bubble becomes red glass */
+/* Urgent talk: the sunset turns red & the bubble becomes red glass */
 .dock-alert {
   --color-sunset-dusk: var(--color-danger);
   --color-sunset-pink: var(--color-danger);
@@ -235,7 +235,7 @@
   background: var(--color-surface);
 }
 
-/* Soft green and rose glow in the corners of a hero card */
+/* Soft green & rose glow in the corners of a hero card */
 .card-glow {
   position: relative;
   isolation: isolate;

@@ -18,7 +18,7 @@ const openLive: Prisma.LiveWhereInput = { status: { in: [...OPEN_LIVE_STATUSES] 
 
 /**
  * Tell every member who said they come that their service is about to begin
- * @return {Promise<void>} - Pinged, once per member and live
+ * @return {Promise<void>} - Pinged, once per member & live
  */
 
 export const runServiceStartSweep = async (): Promise<void> => {
@@ -46,7 +46,7 @@ export const runServiceStartSweep = async (): Promise<void> => {
     })
     if (due.length === 0) return
 
-    // One push per member and live, whatever the number of sweeps
+    // One push per member & live, whatever the number of sweeps
     const told = await prisma.notification.findMany({
       where: {
         kind: NOTIFICATION_KINDS.ids.ServiceStarting,

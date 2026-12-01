@@ -19,7 +19,7 @@ const browserOrigin = () => window.location.origin
 const serverOrigin = () => ''
 
 /**
- * Permanent public link of the creator in view, written out in full and copied in one tap
+ * Permanent public link of the creator in view, written out in full & copied in one tap
  * @param {string} creatorName - Creator named by the link
  * @return {JSX.Element | null}
  */

@@ -78,7 +78,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     )
   }
 
-  // The visit covers what the member's role and functions open, whatever the view on screen
+  // The visit covers what the member's role & functions open, whatever the view on screen
   const closed = await readClosedFeatures(access.isSystem)
   const open = openRoutes(
     visibleNavGroups(NavigationViews.Moderation, session, access.can, (path) =>

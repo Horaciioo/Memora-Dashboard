@@ -11,7 +11,7 @@ export interface LiveGateStepperProps {
 }
 
 /**
- * Numbered timeline, current step outlined and past ones struck
+ * Numbered timeline, current step outlined & past ones struck
  * @param {readonly string[]} steps - Step names
  * @param {number} current - Index of the current step
  * @param {string} label - Accessible name

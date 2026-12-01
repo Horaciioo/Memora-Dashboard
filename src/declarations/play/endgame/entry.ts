@@ -8,7 +8,7 @@ export const PLAY_ENTRY_TIMING = {
   reducedMs: 400,
 } as const
 
-// Staggers of a square, in milliseconds: column step, jitter step and range of each, out step
+// Staggers of a square, in milliseconds: column step, jitter step & range of each, out step
 export const PLAY_ENTRY_STAGGER = {
   column: 34,
   inJitter: 38,

@@ -14,7 +14,7 @@ import { cn } from '@/utils/classnames'
 import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * View, settings and exit keys opening a card under them
+ * View, settings & exit keys opening a card under them
  * @param {Object} props - View
  * @param {boolean} props.isOverview - Whole hole shown
  * @param {() => void} props.onOverview - Switch view

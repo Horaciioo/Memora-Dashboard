@@ -24,8 +24,8 @@ export interface ChatBarProps {
 }
 
 /**
- * The member's chat bar, the theme switch on its left and the countdown to the next part on its right: it writes his questions for him, and opens to his own words when Memora asks for them
- * @param {ChatBarProps} props - Text written so far, the wait and the question
+ * The member's chat bar, the theme switch on its left & the countdown to the next part on its right: it writes his questions for him, & opens to his own words when Memora asks for them
+ * @param {ChatBarProps} props - Text written so far, the wait & the question
  * @return {JSX.Element}
  */
 

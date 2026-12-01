@@ -6,7 +6,7 @@ import type { PermissionHelpers, SessionUser } from '@/types/people/auth'
 import type { Prisma } from '@prisma/client'
 
 /**
- * Promotions and juniors a member is allowed to see
+ * Promotions & juniors a member is allowed to see
  * @typedef {Object} AcademyScope
  * @property {Prisma.AcademySessionWhereInput} session - Promotions in reach
  * @property {Prisma.AcademyJuniorWhereInput} juniors - Juniors in reach inside them
@@ -25,7 +25,7 @@ export interface AcademyScope {
 export const OPEN_SCOPE: AcademyScope = { session: {}, juniors: {} }
 
 /**
- * Sessions and juniors a member is allowed to see
+ * Sessions & juniors a member is allowed to see
  * @param {SessionUser} viewer - Signed-in member
  * @param {PermissionHelpers} access - Permission helpers
  * @return {AcademyScope} - Where clauses

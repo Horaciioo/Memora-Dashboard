@@ -20,7 +20,7 @@ export interface StepsTourProps {
 
 /**
  * Lights the parts of a page one after the other, skipping those the member does not have
- * @param {StepsTourProps} props - Page and exits
+ * @param {StepsTourProps} props - Page & exits
  * @return {JSX.Element | null}
  */
 

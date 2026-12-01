@@ -29,7 +29,7 @@ export interface NexusField {
  * @typedef {Object} NexusModel
  * @property {string} name - Model name
  * @property {string} key - camelCase key
- * @property {NexusField[]} fields - Columns and relations
+ * @property {NexusField[]} fields - Columns & relations
  */
 
 export interface NexusModel {
@@ -67,7 +67,7 @@ export const readModels = (): NexusModel[] =>
 let details: DataModel[] | null = null
 
 /**
- * Models with keys, uniques and relations
+ * Models with keys, uniques & relations
  * @return {DataModel[]} - Parsed schema file
  */
 
@@ -89,7 +89,7 @@ export const detailsOf = (key: string): DataModel | undefined =>
 /**
  * Columns of a model, relations left out
  * @param {DataModel} model - Parsed model
- * @return {DataField[]} - Scalar and enum fields
+ * @return {DataField[]} - Scalar & enum fields
  */
 
 export const columnsOfModel = (model: DataModel): DataField[] => {

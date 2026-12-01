@@ -8,7 +8,7 @@ import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
  * @property {string} id - Team identifier
  * @property {string} name - Team name
  * @property {string | null} summary - Team description
- * @property {WorkPerson[]} leads - Responsables and admins
+ * @property {WorkPerson[]} leads - Responsables & admins
  * @property {WorkTag | null} youtuber - YouTuber the team covers
  * @property {WorkPerson[]} members - Members
  * @property {boolean} archived - Kept for history

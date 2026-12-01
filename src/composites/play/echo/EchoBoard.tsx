@@ -27,8 +27,8 @@ export interface EchoBoardProps {
 }
 
 /**
- * Echo screen: the center card, the own card, the other hands and the scores, live
- * @param {EchoBoardProps} props - Board and table
+ * Echo screen: the center card, the own card, the other hands & the scores, live
+ * @param {EchoBoardProps} props - Board & table
  * @return {JSX.Element}
  */
 

@@ -22,7 +22,7 @@ export const ScrollCard = ({ title, children }: ScrollCardProps) => {
   const area = useRef<HTMLDivElement>(null)
   const [hasMore, setHasMore] = useState(false)
 
-  // Watch the scroll position and the size
+  // Watch the scroll position & the size
   useEffect(() => {
     const node = area.current
     if (!node) return

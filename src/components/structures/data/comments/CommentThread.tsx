@@ -25,13 +25,13 @@ export interface CommentThreadProps {
   fields: FieldDefinition[]
   issues: FieldIssue[]
   isSaving: boolean
-  // Member may write and drop remarks
+  // Member may write & drop remarks
   canWrite: boolean
   // Name shown in the context menu
   label: string
   // No heading, for a thread under a field
   isCompact?: boolean
-  // Drawn figure and first-comment button while the thread is empty
+  // Drawn figure & first-comment button while the thread is empty
   empty?: { title: string; description?: string; action: string }
   onOpen: () => void
   onAdd: (values: FormValues) => Promise<boolean>
@@ -41,8 +41,8 @@ export interface CommentThreadProps {
 }
 
 /**
- * Remarks left on a record, written in a plain area opened in place and removed with a right click
- * @param {CommentThreadProps} props - Remarks and their mutations
+ * Remarks left on a record, written in a plain area opened in place & removed with a right click
+ * @param {CommentThreadProps} props - Remarks & their mutations
  * @return {JSX.Element}
  */
 

@@ -33,7 +33,7 @@ interface TrailStore {
 
 /**
  * Ground cells lit under a rolling ball, fading out behind it
- * @param {Object} props - Ball and colour
+ * @param {Object} props - Ball & colour
  * @param {RefObject<Group | null>} props.target - Ball group
  * @param {Color} props.color - Player colour
  * @param {Color | null} props.frozen - Ink over a rink, none otherwise

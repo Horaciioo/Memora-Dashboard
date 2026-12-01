@@ -31,8 +31,8 @@ export interface PlayEndMeProps {
 }
 
 /**
- * The reader's own result: place, level ring and XP counting up, global ladder, tickets of the XP, career
- * @param {PlayEndMeProps} props - Game, XP, place and career
+ * The reader's own result: place, level ring & XP counting up, global ladder, tickets of the XP, career
+ * @param {PlayEndMeProps} props - Game, XP, place & career
  * @return {JSX.Element | null}
  */
 

@@ -6,7 +6,7 @@ import { scopedWhere } from '@/core/services/auth/ScopeService'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 
 /**
- * Narrow a session query to the creators in perimeter, and to the seats held
+ * Narrow a session query to the creators in perimeter, & to the seats held
  * @param {AccessScope} scope - Perimeter
  * @return {object} - Where clause
  */

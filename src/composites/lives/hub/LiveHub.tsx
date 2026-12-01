@@ -51,7 +51,7 @@ export const LiveHub = ({
 
   return (
     <div className={LIVE_HUB_STYLES.wrapper}>
-      {/* Banner and body replay their entrance when the creator changes */}
+      {/* Banner & body replay their entrance when the creator changes */}
       <div key={creator.id} className={LIVE_HUB_STYLES.fade}>
         <PageBanner
           isBare

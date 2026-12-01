@@ -20,7 +20,7 @@ const anyDelegate = (modelName: string): Delegate | null =>
 /**
  * Rows a deletion would touch
  * @typedef {Object} Dependent
- * @property {string} relation - Model and key column
+ * @property {string} relation - Model & key column
  * @property {string} action - Cascade, SetNull or Restrict
  * @property {number} rows - Rows concerned
  */

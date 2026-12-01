@@ -139,7 +139,7 @@ const TRAINING_STATUS_MAP: Record<TrainingStatusName, AcademyOption> = {
 
 export const TRAINING_STATUS_REGISTRY = createRegistry(TRAINING_STATUS_MAP)
 
-// Label, colour and glyph of a block
+// Label, colour & glyph of a block
 interface BlockKindOption {
   label: string
   accent: string

@@ -10,7 +10,7 @@ import { fillTemplate } from '@/utils/format/text/strings'
 
 /**
  * Notes of the junior: put one down, or change one
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Choices, a note to add goes straight on when none exist
  */
 
@@ -54,7 +54,7 @@ export const noteAdd: ScenarioStep = async () => ({ say: [], next: 'noteStart' }
 
 /**
  * Ask the kind of a new note
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Kinds
  */
 
@@ -81,7 +81,7 @@ export const noteKind: ScenarioStep = async (context, answer) => ({
 
 /**
  * Write the note on the file, at the stage the junior stands in
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
  * @return {Promise<ScenarioMove>} - Done, or why not
  */
@@ -146,7 +146,7 @@ export const noteEditWhat: ScenarioStep = async (context, answer) => {
 
 /**
  * Write the change, the form replaces the three values so the others are sent back as they are
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {Record<string, string>} change - Value replaced
  * @return {Promise<ScenarioMove>} - Done, or why not
  */

@@ -14,7 +14,7 @@ const { totem } = GOLF_SCENE
 const { shadow } = totem
 
 /**
- * Segmented post rising and sinking on the hole clock, its shadow darkening before it rises
+ * Segmented post rising & sinking on the hole clock, its shadow darkening before it rises
  * @param {Object} props - Totem
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours

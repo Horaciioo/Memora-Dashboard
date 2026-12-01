@@ -13,7 +13,7 @@ interface Person {
 }
 
 /**
- * Everyone affiliated to a session: its responsables, its recruiters, its observers, and those who sat in an interview
+ * Everyone affiliated to a session: its responsables, its recruiters, its observers, & those who sat in an interview
  * @param {string} sessionId - Session identifier
  * @return {Promise<SessionParticipant[]>} - One line per member, archives deleted shown unidentified
  */

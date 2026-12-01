@@ -14,7 +14,7 @@ const CENTRE = new Vector2(0, 0)
 
 /**
  * Course spot under the screen centre, in course file units, for admins
- * @param {Object} props - Lawn and callback
+ * @param {Object} props - Lawn & callback
  * @param {RefObject<Group | null>} props.lawn - Lawn group
  * @param {(spot: [number, number] | null) => void} props.onProbe - Spot read
  * @return {null}

@@ -10,7 +10,7 @@ import type { PlayInviteCandidate } from '@/types/games/play/chat'
 
 /**
  * Empty seat card, one tap opens the picker under it
- * @param {Object} props - Game and candidates
+ * @param {Object} props - Game & candidates
  * @param {string} props.sessionId - Game
  * @param {PlayInviteCandidate[]} props.candidates - Members to call
  * @param {ReactNode} [props.extras] - Lobby tools in the panel

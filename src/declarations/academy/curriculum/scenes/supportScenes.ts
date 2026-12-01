@@ -11,7 +11,7 @@ import {
 import type { Beat } from '@/declarations/replicas/discordKit'
 import type { DiscordAuthor, DiscordScene, DiscordSceneStep } from '@/types/system/replicas'
 
-// Pink of the ticket embeds and of the on-duty role
+// Pink of the ticket embeds & of the on-duty role
 const TICKET_PINK = '#f47fb0'
 
 // Cast of the support simulations

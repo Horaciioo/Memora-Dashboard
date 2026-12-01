@@ -40,7 +40,7 @@ const windowFor = (table: StopGoLockedTable, accountId: string): StopGoWindow =>
 }
 
 /**
- * Record an answer, the window closes at once only when a safety was played and nobody is left
+ * Record an answer, the window closes at once only when a safety was played & nobody is left
  * @param {StopGoLockedTable} table - Table
  * @param {StopGoWindow} window - Window answered
  * @param {string} accountId - Target
@@ -88,7 +88,7 @@ export const useCounter = (
     const safety = counterOf(seat.hand, hazardOf(window.card))
     if (!safety) refuse(StopGoRefusals.NoCounter)
 
-    // The safety lifts what it stops and stays on the car
+    // The safety lifts what it stops & stays on the car
     const race = raceOf(racing(table), table.settings.target)
     await saveCars(table, race, applyCard(safety!.key, accountId, [], race))
 

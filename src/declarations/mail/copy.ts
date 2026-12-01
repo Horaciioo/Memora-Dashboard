@@ -102,7 +102,7 @@ export const MAIL_SHARED_COPY = {
 } as const
 
 /**
- * Words of the mail console and its errors
+ * Words of the mail console & its errors
  * @type {Record<string, string>}
  */
 

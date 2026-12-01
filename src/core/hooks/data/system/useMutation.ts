@@ -26,7 +26,7 @@ export interface MutationState {
 
 /**
  * Wrap a mutation with its loading
- * @return {MutationState} - Mutation state and runner
+ * @return {MutationState} - Mutation state & runner
  */
 
 export const useMutation = (): MutationState => {

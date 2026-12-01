@@ -11,7 +11,7 @@ import type { PageRegistryRow } from '@/types/content/pages'
 
 export const listPageRegistry = async (): Promise<PageRegistryRow[]> => {
   const rows = await prisma.page.findMany({
-    // Content and search text never leave
+    // Content & search text never leave
     select: {
       id: true,
       title: true,

@@ -35,7 +35,7 @@ const place = (moment: string, from: number, span: number): number =>
   Math.min(100, Math.max(0, ((Date.parse(moment) - from) / span) * 100))
 
 /**
- * Who moderated: each line has the person, their time, and their stretch coloured over the live
+ * Who moderated: each line has the person, their time, & their stretch coloured over the live
  * @param {LiveModTime[]} team - Who moderated
  * @param {string} start - Live start
  * @param {string} end - Live end

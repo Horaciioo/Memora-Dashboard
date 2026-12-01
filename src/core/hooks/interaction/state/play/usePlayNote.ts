@@ -7,7 +7,7 @@ const NOTE_MS = 3000
 
 /**
  * Short floating note, gone by itself
- * @return {{ note: string | null, show: (text: string) => void }} - Text and opener
+ * @return {{ note: string | null, show: (text: string) => void }} - Text & opener
  */
 
 export const usePlayNote = () => {

@@ -8,7 +8,7 @@ const shortAnswerMaxLength = readInteger(unban.shortAnswerMaxLength, {
 })
 
 /**
- * Unban requests and form bounds
+ * Unban requests & form bounds
  * @type {{ requireDiscordIdentity: boolean, minFillSeconds: number, maxQuestions: number, maxPages: number, maxOptions: number, answerMaxLength: number, shortAnswerMaxLength: number, reviewNoteMaxLength: number, ticketMinutes: number, statsRecentDays: number, statsMonthDays: number, notifyMax: number }}
  */
 
@@ -49,7 +49,7 @@ export const UNBAN_SETTINGS = {
     fallback: 2000,
     min: 1,
   }),
-  // How long a verified identity and a served form stay valid
+  // How long a verified identity & a served form stay valid
   ticketMinutes: readInteger(unban.ticketMinutes, {
     path: 'system/unban.ticketMinutes',
     fallback: 120,

@@ -26,7 +26,7 @@
   --grow: 1;
 }
 
-/* Phone: white rim round the board, and a die small enough to sit beside a portrait */
+/* Phone: white rim round the board, & a die small enough to sit beside a portrait */
 @media (width < 48rem) {
   .ludo-frame {
     padding: 0.5rem;
@@ -96,7 +96,7 @@
   }
 }
 
-/* Pawn struck where it stood: it flashes and shakes, then spins home over the board */
+/* Pawn struck where it stood: it flashes & shakes, then spins home over the board */
 .ludo-pawn-hit {
   z-index: 50;
 }
@@ -259,7 +259,7 @@
   margin: 0 0.08rem 0 0;
 }
 
-/* Pawns the player may move bounce and glow */
+/* Pawns the player may move bounce & glow */
 .ludo-pawn-pick {
   cursor: pointer;
   z-index: 40;
@@ -372,7 +372,7 @@
   background: var(--play-ludo-pip);
 }
 
-/* The die is thrown in: high and spinning, it lands, bounces twice and settles */
+/* The die is thrown in: high & spinning, it lands, bounces twice & settles */
 .ludo-die-rolling {
   animation: ludo-toss var(--roll) cubic-bezier(0.25, 0.7, 0.35, 1) both;
 }

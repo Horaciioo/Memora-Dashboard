@@ -16,7 +16,7 @@ export interface EraseYoutuberDialogProps {
 }
 
 /**
- * Last guard before a creator and all their data go: their name has to be typed
+ * Last guard before a creator & all their data go: their name has to be typed
  * @param {string} name - Creator
  * @param {boolean} isPending - Erasure running
  * @param {() => void} onConfirm - Confirm handler

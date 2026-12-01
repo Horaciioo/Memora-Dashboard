@@ -16,7 +16,7 @@ const pause = (state: ConcordatState): number =>
   ticksOf((events.minMinutes + nextRandom(state) * (events.maxMinutes - events.minMinutes)) * 60)
 
 /**
- * Income factors and marked ground of this tick, added to the effects
+ * Income factors & marked ground of this tick, added to the effects
  * @param {ConcordatState} state - Game
  * @return {void}
  */

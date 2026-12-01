@@ -20,7 +20,7 @@ export interface DetectionTabProps {
 
 /**
  * Everything the suggestion reads of an offence
- * @param {DetectionTabProps} props - Offence and handlers
+ * @param {DetectionTabProps} props - Offence & handlers
  * @return {JSX.Element}
  */
 

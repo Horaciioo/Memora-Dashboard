@@ -17,7 +17,7 @@ export interface MaturityTagProps {
 }
 
 /**
- * Lifecycle tag: a solid box of the stage's colour, its word in white and a star on the right
+ * Lifecycle tag: a solid box of the stage's colour, its word in white & a star on the right
  * @param {MaturityName} maturity - Lifecycle stage of the feature
  * @param {boolean} [interactive] - Links to the explainer page
  * @param {boolean} [compact] - Rail size

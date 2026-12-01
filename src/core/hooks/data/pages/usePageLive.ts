@@ -22,7 +22,7 @@ interface PageSignal {
 }
 
 /**
- * Follow a page: titles, discussion and save times land without a reload
+ * Follow a page: titles, discussion & save times land without a reload
  * @param {string} pageId - Page id
  * @param {(contentAt: string) => void} onSaved - Content written
  * @return {void}

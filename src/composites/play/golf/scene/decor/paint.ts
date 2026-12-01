@@ -33,7 +33,7 @@ export const readPaint = (coursePaint: string): GolfPaint => {
     ...GOLF_SHARED_PAINT.map((key) => [key, colorOf(style, `${GOLF_PAINT_PREFIX}-${key}`)]),
   ]) as GolfPaint
 
-  // Obstacles and bumpers wear the turf
+  // Obstacles & bumpers wear the turf
   for (const [key, { toward, amount }] of Object.entries(GOLF_TURF_PAINT))
     paint[key as keyof typeof GOLF_TURF_PAINT] = paint.turf.clone().lerp(paint[toward], amount)
 

@@ -11,7 +11,7 @@ export interface BacBookProps {
 
 /**
  * Open book: the phase's content spread over two pages, a cover frame around them
- * @param {BacBookProps} props - Cover lines and pages
+ * @param {BacBookProps} props - Cover lines & pages
  * @return {JSX.Element}
  */
 

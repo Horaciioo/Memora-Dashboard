@@ -13,10 +13,10 @@ export interface ScenarioHoursProps {
 }
 
 /**
- * Two date and time fields, validated by one button
+ * Two date & time fields, validated by one button
  * @param {string} from - Wall clock the window starts from
  * @param {string} to - Wall clock the window ends at
- * @param {(value: string, label: string) => void} onPick - Gets "from/to" and a readable label
+ * @param {(value: string, label: string) => void} onPick - Gets "from/to" & a readable label
  * @return {JSX.Element}
  */
 

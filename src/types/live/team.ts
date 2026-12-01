@@ -43,7 +43,7 @@ export interface LiveTeamMessage {
 }
 
 /**
- * One emoji and who left it
+ * One emoji & who left it
  * @typedef {Object} LiveTeamReaction
  * @property {string} emoji - Emoji
  * @property {string[]} accountIds - Members who left it

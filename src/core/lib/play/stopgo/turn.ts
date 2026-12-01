@@ -102,7 +102,7 @@ export interface StopGoDeal {
  * @param {StopGoCard[]} pile - Shuffled pile, top last
  * @param {string[]} ids - Players in turn order
  * @param {number} size - Cards each
- * @return {StopGoDeal} - Hands and pile
+ * @return {StopGoDeal} - Hands & pile
  */
 
 export const deal = (pile: StopGoCard[], ids: string[], size: number): StopGoDeal => {
@@ -134,7 +134,7 @@ export const turnSecondsOf = (strikes: number, turnSeconds: number): number =>
 /**
  * Hand after the clock ran out, the drawn card goes to the discard
  * @param {StopGoHandCard[]} hand - Hand with the drawn card last
- * @return {{ hand: StopGoHandCard[], dropped: StopGoHandCard | null }} - Hand and dropped card
+ * @return {{ hand: StopGoHandCard[], dropped: StopGoHandCard | null }} - Hand & dropped card
  */
 
 export const dropDrawn = (
@@ -151,7 +151,7 @@ export const dropDrawn = (
  * @param {StopGoCard[]} discard - Discard
  * @param {number} reshuffles - Reshuffles done
  * @param {Random} random - Random source
- * @return {ReturnType<typeof draw>} - Card and piles
+ * @return {ReturnType<typeof draw>} - Card & piles
  */
 
 export const drawFor = (

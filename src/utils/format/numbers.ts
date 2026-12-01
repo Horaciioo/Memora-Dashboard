@@ -60,7 +60,7 @@ const BYTE_STEP = 1000
 /**
  * Format a byte count
  * @param {number} bytes - Byte count
- * @return {string} - Count and its unit
+ * @return {string} - Count & its unit
  */
 
 export function formatBytes(bytes: number): string {

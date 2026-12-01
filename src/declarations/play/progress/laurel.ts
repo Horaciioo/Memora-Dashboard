@@ -1,5 +1,5 @@
 /**
- * Laurel wreath geometry and unlock stages, drawn on a 120 square
+ * Laurel wreath geometry & unlock stages, drawn on a 120 square
  * @type {Record<string, unknown>}
  */
 
@@ -8,13 +8,13 @@ export const LAUREL = {
   centre: 52,
   // Portrait radius in drawing units
   face: 33,
-  // Stem radius and arc, degrees clockwise from the east
+  // Stem radius & arc, degrees clockwise from the east
   radius: 39.5,
   arc: { from: 112, to: 224 },
   slots: 15,
   // Last stage index, one stage every ten levels over eight metals
   lastStage: 39,
-  // Leaf angle off the stem, outer and inner length ratio
+  // Leaf angle off the stem, outer & inner length ratio
   spread: 22,
   innerRatio: 0.82,
   // Length at full growth, stage where leaves stop growing
@@ -41,20 +41,20 @@ export const LAUREL = {
     { from: 30, level: 2 },
     { from: 20, level: 1 },
   ],
-  // Stem overshoot and tip leaf offset in degrees
+  // Stem overshoot & tip leaf offset in degrees
   stem: { before: 6, after: 8 },
   tip: { turn: 7, lean: 4 },
-  // Berry and glint offsets from a leaf
+  // Berry & glint offsets from a leaf
   berry: { radius: 2.7 },
   glint: { radius: 7, turn: 4, size: 3, every: [3, 2] },
-  // Orbit radius and first angle
+  // Orbit radius & first angle
   orbit: { radius: 50.4, start: -70, size: 1.8 },
   // Orbiting sparkles, count by first stage
   orbits: [
     { from: 35, count: 3 },
     { from: 30, count: 2 },
   ],
-  // Rising embers, x and y then delay in seconds
+  // Rising embers, x & y then delay in seconds
   embers: [
     [6, 96, 0],
     [98, 94, 1.1],
@@ -63,7 +63,7 @@ export const LAUREL = {
     [12, 100, 1.7],
     [92, 100, 2.7],
   ],
-  // Corner stars, x and y
+  // Corner stars, x & y
   stars: [
     [9, 11],
     [95, 11],

@@ -123,7 +123,7 @@ const paintStaghorn = (pen: Pen, { x, y, size, colour, turn, seed }: CoralHead):
 }
 
 /**
- * Table coral: a raised plate, its shadow on the sand, rays and a pale rim
+ * Table coral: a raised plate, its shadow on the sand, rays & a pale rim
  * @param {Pen} pen - Pen
  * @param {CoralHead} head - Head
  * @return {void}
@@ -156,7 +156,7 @@ const paintTable = (pen: Pen, head: CoralHead): void => {
 }
 
 /**
- * Sea fan: a lacy fan, veins and cross mesh
+ * Sea fan: a lacy fan, veins & cross mesh
  * @param {Pen} pen - Pen
  * @param {CoralHead} head - Head
  * @return {void}

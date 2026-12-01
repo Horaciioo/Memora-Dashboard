@@ -5,7 +5,7 @@ import type { NotificationEntry } from '@/types/content/notifications'
 import type { PushPayload } from '@/declarations/pwa/worker'
 import { notificationHref, notificationText } from '@/utils/format/domains/notifications'
 
-// Between kind and subject
+// Between kind & subject
 const TITLE_JOINT = ' · '
 
 /**

@@ -5,7 +5,7 @@ import { usePlayPrefsStore } from '@/core/store/play/playPrefs'
 import { PLAY_HUB_COPY } from '@/declarations/play'
 
 /**
- * Invitation bubbles and count sounds
+ * Invitation bubbles & count sounds
  * @return {JSX.Element}
  */
 

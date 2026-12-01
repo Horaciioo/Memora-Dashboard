@@ -11,7 +11,7 @@ import { RecruitmentStatuses } from '@/utils/constants/organisation/recruitment'
 
 /**
  * Launch, or start the questions over
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Lancer or changer
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -23,7 +23,7 @@ export const recapAnswer: ScenarioStep = async (context, answer) =>
 
 /**
  * Open the recruitment, as a draft
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Done, or why not
  */
 

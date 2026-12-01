@@ -15,7 +15,7 @@ interface TeamGroupProps {
 }
 
 /**
- * Portraits piled, name and hours on hover
+ * Portraits piled, name & hours on hover
  * @param {TeamPeople} people - Members
  * @return {JSX.Element}
  */
@@ -39,7 +39,7 @@ const Portraits = ({ people }: { people: TeamPeople }) => (
 )
 
 /**
- * One inner box, portraits piled, name and hours on hover
+ * One inner box, portraits piled, name & hours on hover
  * @param {string} label - Group title
  * @param {{ person: LivePerson, seat?: LiveCoordinatorSeat }[]} people - Members
  * @return {JSX.Element}

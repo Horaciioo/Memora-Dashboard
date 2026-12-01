@@ -47,7 +47,7 @@ export interface ConcordatScene {
   aim: { radius: number; isGuard: boolean } | null
   // Clicks still echoing
   marks: ConcordatMark[]
-  // War state: bursts, mood and the smoothed clock
+  // War state: bursts, mood & the smoothed clock
   war: ConcordatWarFx
   // Tick of the frame, fractional so that flights glide
   tick: number

@@ -23,7 +23,7 @@ export interface GlitchPictureProps {
 }
 
 /**
- * One of the two pictures: its elements, the rings and the clicks
+ * One of the two pictures: its elements, the rings & the clicks
  * @param {GlitchPictureProps} props - Picture
  * @return {JSX.Element}
  */

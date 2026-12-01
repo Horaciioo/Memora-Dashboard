@@ -20,7 +20,7 @@ export interface PlayFoldProps {
 
 /**
  * Stats section: a panel of the page, foldable on a phone only
- * @param {PlayFoldProps} props - Heading, body, width and start state
+ * @param {PlayFoldProps} props - Heading, body, width & start state
  * @return {JSX.Element}
  */
 

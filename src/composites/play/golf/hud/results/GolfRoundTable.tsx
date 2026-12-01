@@ -21,7 +21,7 @@ export interface GolfRoundTableProps {
 
 /**
  * Strokes of every player on the hole being played
- * @param {GolfRoundTableProps} props - Players and view
+ * @param {GolfRoundTableProps} props - Players & view
  * @return {JSX.Element}
  */
 

@@ -29,7 +29,7 @@ export interface RecruitmentGuard extends GuardedSession {
 /**
  * Open one recruitment session as a reader or as an observer
  * @param {string} sessionId - Session identifier
- * @return {Promise<RecruitmentGuard>} - Session, helpers and perimeter
+ * @return {Promise<RecruitmentGuard>} - Session, helpers & perimeter
  */
 
 export const requireRecruitment = async (sessionId: string): Promise<RecruitmentGuard> => {

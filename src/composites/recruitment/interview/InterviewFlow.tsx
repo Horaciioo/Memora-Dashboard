@@ -90,7 +90,7 @@ const InterviewBody = ({
   // Zero is the introduction, then one step per part
   const [storedStep, setStep] = useInterviewStep(candidateId)
   const step = Math.min(Math.max(storedStep, 0), parts.length)
-  // Contexts picked and not started yet
+  // Contexts picked & not started yet
   const [isHeld, setHeld] = useState(false)
   const group = parts[step - 1]
   const offered = group?.part === 'situation' ? offeredExercises(group.questions) : []
@@ -101,7 +101,7 @@ const InterviewBody = ({
   }
   const leave = () => router.push(ROUTES.candidate(detail.summary.id, candidate.id))
   const isLast = step === parts.length
-  // The bilan and the verdict live on the candidate file
+  // The bilan & the verdict live on the candidate file
   const finish = async () => {
     if (can.writeCandidates && !isLocked) await file.setInterview(candidate.id, { ended: true })
     router.push(ROUTES.candidateBilan(detail.summary.id, candidate.id))

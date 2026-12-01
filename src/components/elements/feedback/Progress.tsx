@@ -8,7 +8,7 @@ export interface ProgressProps {
   max?: number
   tone?: Tone
   label?: string
-  // Halves the track height and drops the caption row
+  // Halves the track height & drops the caption row
   compact?: boolean
   className?: string
 }

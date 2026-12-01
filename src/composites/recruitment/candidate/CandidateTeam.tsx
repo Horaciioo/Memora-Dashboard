@@ -28,7 +28,7 @@ export interface CandidateTeamProps {
 }
 
 /**
- * Recruiters and observers, with the way to sit in
+ * Recruiters & observers, with the way to sit in
  * @param {CandidateView} candidate - Applicant followed
  * @param {RecordFile} record - Inline state of their fields
  * @return {JSX.Element}

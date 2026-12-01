@@ -45,12 +45,12 @@ const FLIP_STEP_MS = 70
 // Keys do nothing while the hand is folded
 const noop = () => undefined
 
-// Share of a clock left, between 0 and 1
+// Share of a clock left, between 0 & 1
 const shareLeft = (endsAt: Date | string | null, now: number, seconds: number): number =>
   endsAt ? Math.max(0, Math.min(1, (new Date(endsAt).getTime() - now) / (seconds * SECOND_MS))) : 0
 
 /**
- * Bottom of the screen: my car, my hand, the piles, and the choices that cover the board
+ * Bottom of the screen: my car, my hand, the piles, & the choices that cover the board
  * @param {StopGoDockProps} props - Dock
  * @return {JSX.Element | null} - Nothing for a spectator
  */

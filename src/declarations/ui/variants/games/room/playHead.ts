@@ -17,7 +17,7 @@ export const PLAY_PAGE = {
 } as const
 
 /**
- * Page title and showcase panels of Play
+ * Page title & showcase panels of Play
  * @type {Record<string, string>}
  */
 
@@ -46,7 +46,7 @@ export const PLAY_HEAD = {
 } as const
 
 /**
- * Trophy showcase, rarity and platinum
+ * Trophy showcase, rarity & platinum
  * @type {Record<string, string>}
  */
 
@@ -86,7 +86,7 @@ export const PLAY_SHOWCASE = {
   name: 'line-clamp-2 text-sm leading-snug font-bold text-[var(--play-ink)]',
   goal: 'line-clamp-2 text-xs leading-snug text-[var(--play-ink-soft)]',
   // Rarity line: tier then the share of players
-  // Rarity sets --rarity for the section, card and pin
+  // Rarity sets --rarity for the section, card & pin
   common: '[--rarity:var(--play-rarity-common)]',
   rare: '[--rarity:var(--play-rarity-rare)]',
   legendary: '[--rarity:var(--play-rarity-legendary)]',

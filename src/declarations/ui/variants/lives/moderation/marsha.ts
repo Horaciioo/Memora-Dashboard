@@ -6,7 +6,7 @@ import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
  */
 
 export const MARSHA_GUIDE = {
-  // Families, list and detail side by side from xl, the detail under the list before
+  // Families, list & detail side by side from xl, the detail under the list before
   page: 'mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start xl:grid-cols-[15rem_20.5rem_minmax(0,1fr)]',
   nav: 'flex flex-col gap-5 lg:row-span-2 xl:row-span-1',
   // Scrolled to when a command is picked below xl

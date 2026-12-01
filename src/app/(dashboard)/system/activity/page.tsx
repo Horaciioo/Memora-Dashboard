@@ -14,7 +14,7 @@ import { DAILY_BARS_STYLES, PAGE_STYLES } from '@/declarations/ui/variants'
 export const metadata: Metadata = { title: SYSTEM_COPY.analyticsTitle }
 
 /**
- * Who uses Memora, from its own journal and sessions
+ * Who uses Memora, from its own journal & sessions
  * @return {Promise<JSX.Element>} - Activity page
  */
 

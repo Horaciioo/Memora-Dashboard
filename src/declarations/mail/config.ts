@@ -42,7 +42,7 @@ export const MAIL_CONFIG: MailConfig = {
 
 /**
  * Whether mails can leave the server
- * @return {boolean} - Key and sender are set
+ * @return {boolean} - Key & sender are set
  */
 
 export const isMailConfigured = (): boolean => Boolean(MAIL_CONFIG.apiKey && MAIL_CONFIG.from)

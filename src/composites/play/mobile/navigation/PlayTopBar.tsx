@@ -40,7 +40,7 @@ export interface PlayTopBarProps {
 
 /**
  * Phone header of Play: own box (or the way back from a hub), friends, bell, settings
- * @param {PlayTopBarProps} props - Friends and tables
+ * @param {PlayTopBarProps} props - Friends & tables
  * @return {JSX.Element | null}
  */
 

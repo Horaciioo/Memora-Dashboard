@@ -17,7 +17,7 @@ import type { WorkAuthorship, WorkTag, WorkPerson } from '@/types/organisation/w
  * @property {string | null} dueDate - ISO due date
  * @property {boolean} isOverdue - Date gone by, work not done
  * @property {boolean} isDone - Ticked off
- * @property {boolean} isSystem - Opened and kept by the system
+ * @property {boolean} isSystem - Opened & kept by the system
  * @property {string | null} href - Page a system task leads to
  * @property {number} position - Order inside its column
  * @property {FormValues} values - Values feeding the edit form

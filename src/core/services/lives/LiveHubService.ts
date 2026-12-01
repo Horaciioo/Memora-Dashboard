@@ -67,7 +67,7 @@ const figuresOver = async (accountId: string | null, youtuberId: string, from: D
 }
 
 /**
- * Personal Live hub: for each creator of the perimeter, the member's figures, latest lives and next live
+ * Personal Live hub: for each creator of the perimeter, the member's figures, latest lives & next live
  * @param {AccessScope} scope - Creator perimeter
  * @param {string} accountId - Signed-in member
  * @return {Promise<LiveHubCreator[]>} - One entry per creator

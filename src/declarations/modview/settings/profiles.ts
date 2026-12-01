@@ -38,10 +38,10 @@ interface ModViewProfileOption {
 
 const FLOOR: ModViewWindow[] = ['stream', 'chat', 'automod', 'modActions', 'community']
 
-// The stream and the chat get the room first
+// The stream & the chat get the room first
 const SIZES: Partial<Record<ModViewWindow, number>> = { stream: 1.6 }
 
-// The audience is a sidebar glyph, the actions and the queue share a row under the stream
+// The audience is a sidebar glyph, the actions & the queue share a row under the stream
 const FLOOR_COLUMNS: ColumnSpec[] = [['stream', ['modActions', 'automod']], ['chat']]
 
 const PROFILE_MAP: Record<ModViewProfileName, ModViewProfileOption> = {

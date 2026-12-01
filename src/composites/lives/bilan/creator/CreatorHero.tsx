@@ -10,7 +10,7 @@ export interface CreatorHeroProps {
 
 /**
  * Poster of the creator bilan: their face, their name, the day of the live
- * @param {CreatorHeroProps} props - Creator and live start
+ * @param {CreatorHeroProps} props - Creator & live start
  * @return {JSX.Element}
  */
 

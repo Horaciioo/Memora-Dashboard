@@ -26,8 +26,8 @@ const EMBER_S = 3.2
  * Map drawn around the sea of a game
  * @typedef {Object} StageWorld
  * @property {string} key - Changes when the picture does
- * @property {(frame: OceanFrame) => void} paintStill - Water and decor, into the still layer
- * @property {(frame: OceanFrame) => void} paintLife - Moving things, lights and birds, every frame
+ * @property {(frame: OceanFrame) => void} paintStill - Water & decor, into the still layer
+ * @property {(frame: OceanFrame) => void} paintLife - Moving things, lights & birds, every frame
  */
 
 export interface StageWorld {
@@ -87,10 +87,10 @@ const strengthOf = ({ beat }: DecorLight, seconds: number, index: number): numbe
 }
 
 /**
- * Embers rising from a crater and fading
+ * Embers rising from a crater & fading
  * @param {CanvasRenderingContext2D} pen - Pen in squares
  * @param {DecorLight} crater - Crater light
- * @param {Object} beat - Clock and share of life
+ * @param {Object} beat - Clock & share of life
  * @return {void}
  */
 
@@ -120,7 +120,7 @@ const paintEmbers = (
 /**
  * Birds gliding in rings over the decor, wings beating
  * @param {CanvasRenderingContext2D} pen - Pen in squares
- * @param {Object} view - Board, map and clock
+ * @param {Object} view - Board, map & clock
  * @return {void}
  */
 
@@ -215,7 +215,7 @@ export const stageWorld = (id: string, painters: DecorPainters): StageWorld => {
     const seconds = now / SECOND_MS
     ctx.save()
     ctx.transform(cell, 0, 0, cell, left - board.left * cell, top - board.top * cell)
-    // Fish swim under the grid, under ships and marks
+    // Fish swim under the grid, under ships & marks
     paintActors(ctx, { actors: deep, seconds, life })
     ctx.beginPath()
     ctx.rect(-board.width, -board.height, board.width * 3, board.height * 3)

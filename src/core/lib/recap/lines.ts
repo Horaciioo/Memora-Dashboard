@@ -21,12 +21,12 @@ export interface RecapLinePart {
   who?: boolean
 }
 
-// People marker and **strong** words
+// People marker & **strong** words
 const TOKENS = /(\{who\}|\*\*[^*]+\*\*)/
 
 /**
  * Cut a template into the pieces a line is drawn from
- * @param {string} template - Words with {who} and **strong** marks
+ * @param {string} template - Words with {who} & **strong** marks
  * @return {RecapLinePart[]} - Pieces
  */
 
@@ -87,7 +87,7 @@ export const beatLine = (beat: RecapBeat, subject: string | null): RecapLinePart
 }
 
 /**
- * Title of a day, near ones by name and the others by weekday and date
+ * Title of a day, near ones by name & the others by weekday & date
  * @param {string} day - Day key
  * @return {string} - Title
  */

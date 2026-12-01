@@ -31,7 +31,7 @@ export const Stroke = ({
 
 /**
  * Skip
- * @param {GlyphProps} props - Sizing and colour class
+ * @param {GlyphProps} props - Sizing & colour class
  * @return {JSX.Element}
  */
 
@@ -43,7 +43,7 @@ export const SkipGlyph = ({ className }: GlyphProps) => (
 
 /**
  * Flame
- * @param {GlyphProps} props - Sizing and colour class
+ * @param {GlyphProps} props - Sizing & colour class
  * @return {JSX.Element}
  */
 
@@ -55,7 +55,7 @@ export const FlameGlyph = ({ className }: GlyphProps) => (
 
 /**
  * Crown
- * @param {GlyphProps} props - Sizing and colour class
+ * @param {GlyphProps} props - Sizing & colour class
  * @return {JSX.Element}
  */
 
@@ -68,7 +68,7 @@ export const CrownGlyph = ({ className }: GlyphProps) => (
 
 /**
  * Briefcase line glyph
- * @param {GlyphProps} props - Sizing and colour class
+ * @param {GlyphProps} props - Sizing & colour class
  * @return {JSX.Element}
  */
 
@@ -82,7 +82,7 @@ export const BriefcaseGlyph = ({ className }: GlyphProps) => (
 
 /**
  * Rising line glyph
- * @param {GlyphProps} props - Sizing and colour class
+ * @param {GlyphProps} props - Sizing & colour class
  * @return {JSX.Element}
  */
 
@@ -95,7 +95,7 @@ export const ClimbGlyph = ({ className }: GlyphProps) => (
 
 /**
  * Falling line glyph with a rebound
- * @param {GlyphProps} props - Sizing and colour class
+ * @param {GlyphProps} props - Sizing & colour class
  * @return {JSX.Element}
  */
 

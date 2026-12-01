@@ -9,7 +9,7 @@ import { PLAY_ERRORS, PLAY_SETTINGS } from '@/declarations/play'
 import type { PlayCardView } from '@/types/games/play/profile'
 
 /**
- * Card of a player: portrait, level, figures and last games
+ * Card of a player: portrait, level, figures & last games
  * @param {string} accountId - Player
  * @param {string} viewerId - Viewer
  * @return {Promise<PlayCardView>} - Card

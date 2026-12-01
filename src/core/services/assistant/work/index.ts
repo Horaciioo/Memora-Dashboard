@@ -94,7 +94,7 @@ export const resolveLateProjects: Resolver = async ({ session, access, scope, pa
 }
 
 /**
- * Where a project stands: state, leads, load and deadline
+ * Where a project stands: state, leads, load & deadline
  * @type {Resolver}
  */
 

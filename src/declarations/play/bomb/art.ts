@@ -1,5 +1,5 @@
 /**
- * Screen-print poster of Bomb Party: hub banner and game card
+ * Screen-print poster of Bomb Party: hub banner & game card
  * @type {object}
  */
 

@@ -28,7 +28,7 @@ export interface PlayGameChatBarProps {
 
 /**
  * Phone chat bar: bubbles above, hide key left, feed key right
- * @param {PlayGameChatBarProps} props - Chat, crowd, feed and game
+ * @param {PlayGameChatBarProps} props - Chat, crowd, feed & game
  * @return {JSX.Element}
  */
 
@@ -40,7 +40,7 @@ export const PlayGameChatBar = ({ chat, crowd, feed, game }: PlayGameChatBarProp
   const [isSheetOpen, setSheetOpen] = useState(false)
   const BubblesIcon = isShown ? ICONS.playChat : ICONS.hidden
   const FeedIcon = ICONS.playFeed
-  // The bar and its bubbles wear the game's HUD skin
+  // The bar & its bubbles wear the game's HUD skin
   const skin = PLAY_HUD_SKINS.get(game)
   const hud = game.toLowerCase()
 

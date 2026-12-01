@@ -20,7 +20,7 @@ export const CONCORDAT_RESYNC = 'resync'
 const whole = (value: unknown, max: number): number | null =>
   typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= max ? value : null
 
-// Entity ids and tiles stay inside a 32 bit index
+// Entity ids & tiles stay inside a 32 bit index
 const ID_MAX = 2_000_000_000
 
 // Command of the systems: buildings, navy, diplomacy, trade
@@ -93,7 +93,7 @@ const systemIntent = (playerId: number, raw: Record<string, unknown>): Concordat
   return diplomacyIntent(playerId, raw)
 }
 
-// Diplomacy and trade commands
+// Diplomacy & trade commands
 const diplomacyIntent = (
   playerId: number,
   raw: Record<string, unknown>

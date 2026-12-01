@@ -1,5 +1,5 @@
 /**
- * Ways Memora opens and closes the recap, drawn so it never opens the same way twice
+ * Ways Memora opens & closes the recap, drawn so it never opens the same way twice
  * @type {Record<string, readonly string[]>}
  */
 

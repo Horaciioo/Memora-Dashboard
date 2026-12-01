@@ -152,7 +152,7 @@ export const confirmCheck = async (
 }
 
 /**
- * Take a link a responsable handed out and match it with the identity Discord proved
+ * Take a link a responsable handed out & match it with the identity Discord proved
  * @param {string} token - Link token
  * @param {DiscordIdentity} identity - Identity returned by Discord
  * @return {Promise<string>} - Check identifier

@@ -48,7 +48,7 @@ export interface GolfBallProps {
   serverNow: () => number
   // Order it fell in, for its resting spot in the cup
   seat: number
-  // False once every player has holed and the cup can empty
+  // False once every player has holed & the cup can empty
   isWaiting: boolean
   // Drawn at all, hidden others stay out of sight
   isShown: boolean
@@ -60,7 +60,7 @@ export interface GolfBallProps {
 
 /**
  * One ball, on its track while it rolls, sinking in the cup or the void
- * @param {GolfBallProps} props - Ball and course
+ * @param {GolfBallProps} props - Ball & course
  * @return {JSX.Element}
  */
 
@@ -266,7 +266,7 @@ const GolfBall = ({
 
 /**
  * Every ball of the table
- * @param {Omit<GolfBallProps, 'player' | 'face' | 'isMine'> & Object} props - Balls and course
+ * @param {Omit<GolfBallProps, 'player' | 'face' | 'isMine'> & Object} props - Balls & course
  * @return {JSX.Element}
  */
 

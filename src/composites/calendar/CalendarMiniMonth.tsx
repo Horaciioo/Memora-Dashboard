@@ -23,7 +23,7 @@ export interface CalendarMiniMonthProps {
  * The month of the cursor in miniature
  * @param {string} cursor - ISO day the grid is anchored on
  * @param {CalendarUnit} unit - Span on screen
- * @param {(dayKey: string) => void} onPick - Called with the chosen day, its Day view flips on and off
+ * @param {(dayKey: string) => void} onPick - Called with the chosen day, its Day view flips on & off
  * @param {(dayKey: string) => void} onCursor - Called with the day a month step lands on
  * @return {JSX.Element}
  */

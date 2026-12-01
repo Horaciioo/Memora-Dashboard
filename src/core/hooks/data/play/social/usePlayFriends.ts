@@ -11,7 +11,7 @@ import { PLAY_FRIENDS_COPY } from '@/declarations/play'
 
 /**
  * Gestures of the friends
- * @return {Object} - Gestures and pending flag
+ * @return {Object} - Gestures & pending flag
  */
 
 export const usePlayFriends = () => {
@@ -19,7 +19,7 @@ export const usePlayFriends = () => {
   const client = useQueryClient()
   const { isSaving, run } = useMutation()
 
-  // Page and cards read again
+  // Page & cards read again
   const again = async <T>(action: () => Promise<T>, done?: string): Promise<boolean> => {
     const result = await run(action, done)
     if (result === null) return false

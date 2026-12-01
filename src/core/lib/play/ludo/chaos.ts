@@ -87,7 +87,7 @@ export const otherFaceOf = (
  * @param {string} input.moverId - Player who triggered it
  * @param {number} input.pawn - Pawn on the square
  * @param {{ accountId: string; dice: number }[]} input.rolls - Faces thrown by the others
- * @return {Object} - Lines and seats
+ * @return {Object} - Lines & seats
  */
 
 export const duelRecoil = <T extends ChaosSeat>({
@@ -155,7 +155,7 @@ const MALUS_PATCH: Partial<Record<LudoEffectName, () => Partial<LudoEffects>>> =
  * Malus at work
  * @param {LudoEffectName} malus - Malus
  * @param {ChaosContext} context - Context
- * @return {Object} - Lines and seats
+ * @return {Object} - Lines & seats
  */
 
 export const applyMalus = <T extends ChaosSeat>(
@@ -204,7 +204,7 @@ const colourFor = (
  * Bonus at work
  * @param {LudoEffectName} bonus - Bonus
  * @param {ChaosContext} context - Context
- * @return {Object} - Lines, seats and the rev the phantom starts on
+ * @return {Object} - Lines, seats & the rev the phantom starts on
  */
 
 export const applyBonus = <T extends ChaosSeat>(
@@ -307,7 +307,7 @@ export const landOnSquare = <T extends ChaosSeat>({
  * Turn over: every timed effect loses a turn
  * @param {ChaosSeat} seat - Colour whose turn ended
  * @param {number} count - Pawns per colour
- * @return {Object} - Effects left and the lines of those ended
+ * @return {Object} - Effects left & the lines of those ended
  */
 
 export const tickEffects = (seat: ChaosSeat, count: number) => {

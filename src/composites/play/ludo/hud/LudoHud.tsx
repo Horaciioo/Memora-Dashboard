@@ -21,7 +21,7 @@ export interface LudoHudProps {
 }
 
 /**
- * Ludo HUD: whose turn, the viewer's pawns home, clock, and the ranking by pawns home
+ * Ludo HUD: whose turn, the viewer's pawns home, clock, & the ranking by pawns home
  * @param {LudoHudProps} props - Table
  * @return {JSX.Element}
  */
@@ -35,7 +35,7 @@ export const LudoHud = ({
   turnId,
   seconds,
 }: LudoHudProps) => {
-  // A phone tells the turn and the pawns home around its board
+  // A phone tells the turn & the pawns home around its board
   const isPhone = useIsMobileShell()
   const homeOf = (seat: LudoSeatFace) => seat.pawns.filter((step) => isHomeStep(map, step)).length
   const holder = seats.find((seat) => seat.accountId === turnId)

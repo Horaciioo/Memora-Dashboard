@@ -21,7 +21,7 @@ interface WheelColumnProps {
 
 /**
  * One scrolling column that snaps its centre row
- * @param {WheelColumnProps} props - Rows and selection
+ * @param {WheelColumnProps} props - Rows & selection
  * @return {JSX.Element}
  */
 
@@ -79,13 +79,13 @@ export interface DateWheelProps {
   // ISO day
   value: string
   onChange: (day: string) => void
-  // Month and year only
+  // Month & year only
   period?: boolean
 }
 
 /**
- * iOS-style day, month and year wheels
- * @param {DateWheelProps} props - ISO day and handler
+ * iOS-style day, month & year wheels
+ * @param {DateWheelProps} props - ISO day & handler
  * @return {JSX.Element}
  */
 

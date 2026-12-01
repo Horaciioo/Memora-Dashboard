@@ -9,8 +9,8 @@ interface Place {
 }
 
 /**
- * Brick wall and the neon glow filter
- * @param {object} props - Id prefix and size
+ * Brick wall & the neon glow filter
+ * @param {object} props - Id prefix & size
  * @return {JSX.Element}
  */
 
@@ -91,7 +91,7 @@ export const SuspensWall = ({
 
 /**
  * Neon tube: dark glass under a bright core
- * @param {object} props - Path, colour, width, filter id and extra children
+ * @param {object} props - Path, colour, width, filter id & extra children
  * @return {JSX.Element}
  */
 
@@ -124,8 +124,8 @@ export const SuspensTube = ({
 )
 
 /**
- * Word sign: lit letters and dark blanks
- * @param {object} props - Place, id prefix and letter children
+ * Word sign: lit letters & dark blanks
+ * @param {object} props - Place, id prefix & letter children
  * @return {JSX.Element}
  */
 
@@ -181,7 +181,7 @@ export const SuspensWord = ({
 
 /**
  * Gallows group placed on the wall
- * @param {object} props - Place and content
+ * @param {object} props - Place & content
  * @return {JSX.Element}
  */
 

@@ -5,7 +5,7 @@ import type { ConcordatState } from '@/types/games/concordat'
 const { victory } = CONCORDAT
 
 /**
- * How far the game has aged toward its end, 0 before the ramp starts and 1 at the end
+ * How far the game has aged toward its end, 0 before the ramp starts & 1 at the end
  * @param {ConcordatState} state - Game
  * @return {number} - Progress, 0 to 1
  */

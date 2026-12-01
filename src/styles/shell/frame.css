@@ -39,12 +39,12 @@ body {
   }
 }
 
-/* One gap everywhere: between windows, around them and beside the sidebar */
+/* One gap everywhere: between windows, around them & beside the sidebar */
 :root {
   --modview-gap: 0.5rem;
 }
 
-/* Mod View page drops the banner room and the width cap, it fits the screen and never scrolls */
+/* Mod View page drops the banner room & the width cap, it fits the screen & never scrolls */
 .shell-page:has(.modview-bleed) {
   min-width: 0;
   max-width: none;
@@ -53,7 +53,7 @@ body {
   padding: var(--modview-gap);
 }
 
-/* Calendar page drops the width cap and tightens its margins, the grid fits under the banner */
+/* Calendar page drops the width cap & tightens its margins, the grid fits under the banner */
 @media (width >= 768px) {
   .shell-page:has(.calendar-bleed) {
     max-width: none;

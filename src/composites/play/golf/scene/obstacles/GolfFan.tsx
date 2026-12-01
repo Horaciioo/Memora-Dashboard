@@ -44,7 +44,7 @@ export const GolfFan = ({
   const depth = entry.z1 - entry.z0
   const cx = (entry.x0 + entry.x1) / 2
   const cz = (entry.z0 + entry.z1) / 2
-  // Zone length and span along the wind
+  // Zone length & span along the wind
   const reach = Math.abs(px) * width + Math.abs(pz) * depth
   const span = Math.abs(pz) * width + Math.abs(px) * depth
   const floor = floorHeight(hole, cx, cz) ?? 0

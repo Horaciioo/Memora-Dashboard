@@ -11,8 +11,8 @@ export interface PlayVoteProgressProps {
 }
 
 /**
- * Session progress of a launch vote: a bar of segments and the step count
- * @param {PlayVoteProgressProps} props - Steps and current step
+ * Session progress of a launch vote: a bar of segments & the step count
+ * @param {PlayVoteProgressProps} props - Steps & current step
  * @return {JSX.Element | null}
  */
 

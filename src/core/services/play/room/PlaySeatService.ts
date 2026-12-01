@@ -19,10 +19,10 @@ import { PlayInviteRoles, PlayStatuses } from '@/utils/constants/games/play'
 import type { PlayCandidate } from '@/types/games/play/chat'
 
 /**
- * Host moves someone between the table and the stands, in the lobby
+ * Host moves someone between the table & the stands, in the lobby
  * @param {string} sessionId - Game
  * @param {string} hostId - Host
- * @param {Record<string, unknown>} raw - accountId and role
+ * @param {Record<string, unknown>} raw - accountId & role
  * @return {Promise<void>} - Moved
  */
 

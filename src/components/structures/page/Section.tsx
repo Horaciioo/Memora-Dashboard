@@ -12,7 +12,7 @@ export interface SectionProps {
   action?: ReactNode
   // Lifecycle tag drawn beside the title
   maturity?: MaturityName
-  // Drops the framed panel and renders children bare
+  // Drops the framed panel & renders children bare
   bare?: boolean
   padded?: boolean
   // Padded box with a shadow

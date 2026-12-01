@@ -12,9 +12,9 @@ export interface ToggleProps {
   onChange: (checked: boolean) => void
   label: string
   disabled?: boolean
-  // Drops the framed row and the visible label
+  // Drops the framed row & the visible label
   bare?: boolean
-  // Track paints green/red and the knob carries a check/cross
+  // Track paints green/red & the knob carries a check/cross
   binary?: boolean
 }
 
@@ -87,7 +87,7 @@ export interface CheckboxProps {
 }
 
 /**
- * Checkbox row used inside permission and selection lists
+ * Checkbox row used inside permission & selection lists
  * @param {string} [id] - Identifier of the control
  * @param {boolean} checked - Current state
  * @param {(checked: boolean) => void} onChange - State handler

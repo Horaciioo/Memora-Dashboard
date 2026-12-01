@@ -22,7 +22,7 @@ import type { CourseProgress } from '@/types/training/courses'
  * @property {boolean} finished - Every exercise cleared
  * @property {boolean} isSaving - Check being saved
  * @property {(key: string, answer: ExerciseAnswer) => void} answer - Change an answer
- * @property {(block: ExerciseBlock, answer?: ExerciseAnswer) => Promise<void>} check - Score and save
+ * @property {(block: ExerciseBlock, answer?: ExerciseAnswer) => Promise<void>} check - Score & save
  * @property {(key: string) => void} retry - Reopen a checked exercise
  */
 
@@ -45,7 +45,7 @@ export interface CourseRun {
  * @param {string} submitPath - Address an exercise is sent to
  * @param {Course} course - Course followed
  * @param {CourseProgress} initial - Progress resolved server-side
- * @return {CourseRun} - State and gestures
+ * @return {CourseRun} - State & gestures
  */
 
 export const useCourse = (
@@ -57,7 +57,7 @@ export const useCourse = (
   const [progress, setProgress] = useState(initial)
   const exercises = exercisesOf(course)
 
-  // A cleared exercise reopens showing its saved answer and its marks
+  // A cleared exercise reopens showing its saved answer & its marks
   const [answers, setAnswers] = useState<Record<string, ExerciseAnswer>>(() =>
     Object.fromEntries(
       exercises.flatMap((block) => {

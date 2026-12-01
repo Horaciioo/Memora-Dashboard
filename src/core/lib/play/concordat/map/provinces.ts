@@ -5,7 +5,7 @@ import type { ConcordatProvince } from '@/types/games/concordat'
 import { ConcordatResources, ConcordatTerrains } from '@/utils/constants/games/concordat'
 import type { ConcordatResourceName, ConcordatTerrainId } from '@/utils/constants/games/concordat'
 
-// Seed tiles, one per jittered cell and one per island
+// Seed tiles, one per jittered cell & one per island
 const pickSeeds = (
   land: Uint8Array,
   width: number,
@@ -80,7 +80,7 @@ const nameOf = (terrain: ConcordatTerrainId, used: Set<string>, rng: SeededRng):
 }
 
 /**
- * Province per land tile and their descriptions
+ * Province per land tile & their descriptions
  * @param {Object} input - Map layers
  * @param {Uint8Array} input.land - Land mask
  * @param {Uint8Array} input.terrain - Terrain ids

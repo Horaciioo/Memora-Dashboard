@@ -16,7 +16,7 @@ const subscribe = subscribeTo(listeners)
 
 /**
  * Last pages opened, kept in the browser per account
- * @return {{ visited: string[], remember: (path: string) => void }} - Paths, newest first, and recorder
+ * @return {{ visited: string[], remember: (path: string) => void }} - Paths, newest first, & recorder
  */
 
 export const useVisitedPaths = () => {

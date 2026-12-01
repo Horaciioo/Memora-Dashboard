@@ -26,7 +26,7 @@ export interface WelcomeChatProps {
 
 /**
  * Welcome as one conversation: the creator's portrait on the left, Memora talking on the right, every question asked in the thread
- * @param {WelcomeChatProps} props - Member, creator and exit
+ * @param {WelcomeChatProps} props - Member, creator & exit
  * @return {JSX.Element}
  */
 

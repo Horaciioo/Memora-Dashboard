@@ -55,7 +55,7 @@ export interface PlayInvitePickerProps {
 
 /**
  * Search then one tap invites a member, online ones first
- * @param {PlayInvitePickerProps} props - Game and candidates
+ * @param {PlayInvitePickerProps} props - Game & candidates
  * @return {JSX.Element}
  */
 

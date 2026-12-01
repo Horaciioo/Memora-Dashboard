@@ -124,7 +124,7 @@ export const memberOptions = async (scope?: AccessScope): Promise<FieldOption[]>
  * @param {MemberRoleName} [filter.role] - Role held
  * @param {string} [filter.functionName] - Function held
  * @param {string} [filter.youtuberId] - Creator whose team narrows the list, else each option names its creators
- * @param {boolean} [filter.withGlobal] - Employees and administrators qualify too, whatever their creators
+ * @param {boolean} [filter.withGlobal] - Employees & administrators qualify too, whatever their creators
  * @return {Promise<FieldOption[]>} - Select options
  */
 

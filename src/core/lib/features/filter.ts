@@ -15,7 +15,7 @@ import type { FeatureRow } from '@/types/content/features'
 export type FeatureFilter = 'all' | FeatureModeName
 
 /**
- * A feature or anything under it matches the search and the filter
+ * A feature or anything under it matches the search & the filter
  * @param {string} key - Feature key
  * @param {ReadonlyMap<string, FeatureRow>} rows - Rows by key
  * @param {string} term - Lowercased search term

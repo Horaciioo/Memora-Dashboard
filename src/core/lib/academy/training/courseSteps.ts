@@ -82,8 +82,8 @@ const markedSteps = (chapter: CourseChapter): CourseStep[] => {
 }
 
 /**
- * Cut a chapter into screens, unless the author marked them: one per block, a short lead of plain text and
- * callouts riding along with it and a long one reading first
+ * Cut a chapter into screens, unless the author marked them: one per block, a short lead of plain text &
+ * callouts riding along with it & a long one reading first
  * @param {CourseChapter} chapter - Chapter
  * @return {CourseStep[]} - Screens in order
  */

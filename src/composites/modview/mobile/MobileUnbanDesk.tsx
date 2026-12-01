@@ -37,7 +37,7 @@ interface StackProps {
   children: (request: UnbanRequest) => ReactNode
 }
 
-// The request in view and the one leaving, turning around the same cell
+// The request in view & the one leaving, turning around the same cell
 const Stack = ({ className, current, leaving, way, children }: StackProps) => (
   <div className={className}>
     {leaving && (
@@ -83,7 +83,7 @@ export const MobileUnbanDesk = ({ requests, messages, gate, onAct }: MobileUnban
   if (!request) return <p className={MODVIEW_UNBAN.empty}>{UNBAN_COPY.empty}</p>
 
   const at = requests.indexOf(request)
-  // Everyone reads, the gate lets the Responsables and above decide
+  // Everyone reads, the gate lets the Responsables & above decide
   const decision = gate({ kind: 'unbanRequest', requestId: request.id, approve: true })
 
   // The old request turns away while the new one comes

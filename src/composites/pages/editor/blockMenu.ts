@@ -64,7 +64,7 @@ const focusBlock = (editor: Editor, blockId: string): void => {
 
 /**
  * Entries of the block handle menu
- * @param {BlockMenuInput} input - Block and gestures
+ * @param {BlockMenuInput} input - Block & gestures
  * @return {MenuItem[]} - Menu entries
  */
 
@@ -133,7 +133,7 @@ const DIVIDER_ENTRIES = new Set(['duplicate', 'up', 'down', 'remove'])
 
 /**
  * Entries of the divider menu
- * @param {BlockMenuInput} input - Block and gestures
+ * @param {BlockMenuInput} input - Block & gestures
  * @return {MenuItem[]} - Menu entries
  */
 

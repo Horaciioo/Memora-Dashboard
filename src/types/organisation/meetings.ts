@@ -15,7 +15,7 @@ import type { WorkAuthorship, WorkTag, WorkPerson } from '@/types/organisation/w
  * @property {WorkTag | null} state - Workflow state
  * @property {WorkTag[]} youtubers - YouTubers concerned
  * @property {WorkTag | null} project - Project it belongs to
- * @property {string | null} scheduledAt - ISO date and time, none while undecided
+ * @property {string | null} scheduledAt - ISO date & time, none while undecided
  * @property {boolean} isOverdue - Day gone by, meeting not done
  * @property {number | null} durationMin - Length in minutes
  * @property {MeetingAudienceName} audience - Who is expected

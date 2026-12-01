@@ -56,7 +56,7 @@ export interface MobileSettingsPageProps {
 }
 
 /**
- * What can be tuned from a phone: chat display, stream and the page gestures
+ * What can be tuned from a phone: chat display, stream & the page gestures
  * @param {MobileSettingsPageProps} props - Page props
  * @return {JSX.Element}
  */

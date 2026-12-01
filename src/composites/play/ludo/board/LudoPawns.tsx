@@ -159,7 +159,7 @@ export interface LudoPawnsProps {
   pawns: Record<string, number[]>
   turns: number
   viewerId: string
-  // Pawns the viewer may move, and where they land
+  // Pawns the viewer may move, & where they land
   movable: { pawn: number; to: number }[]
   hop: { accountId: string; pawn: number; key: number } | null
   strike: LudoMotion['strike']

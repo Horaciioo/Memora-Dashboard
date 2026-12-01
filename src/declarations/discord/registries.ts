@@ -85,7 +85,7 @@ export const kindOfToken = (token: string): DiscordIdKindName => {
  * Kind families the console groups rows by
  * @typedef {Object} DiscordIdGroup
  * @property {string} key - Group key
- * @property {string} label - Heading and filter label
+ * @property {string} label - Heading & filter label
  * @property {readonly DiscordIdKindName[]} kinds - Kinds gathered
  */
 

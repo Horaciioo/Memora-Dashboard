@@ -20,7 +20,7 @@ import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 const SETTLING_ACTS: ModActKind[] = ['delete', 'warn', 'timeout', 'ban']
 
 /**
- * Commands ready to paste for what the AutoMod holds and the chat flags
+ * Commands ready to paste for what the AutoMod holds & the chat flags
  * @param {ModViewState} state - Mod View state
  * @param {SanctionPanelView | null} panel - Panel at the level in force
  * @param {PanelMemory} memory - Rungs already applied

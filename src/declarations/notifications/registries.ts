@@ -7,9 +7,9 @@ import type { NotificationKindName } from '@/utils/constants/notifications'
  * How one notification reads on screen
  * @typedef {Object} NotificationKindOption
  * @property {string} label - Tag drawn on the full listing
- * @property {Tone} tone - Colour of the tag and the glyph
+ * @property {Tone} tone - Colour of the tag & the glyph
  * @property {IconName} icon - Glyph drawn on the portrait
- * @property {string} lead - Words between the actor and the verb
+ * @property {string} lead - Words between the actor & the verb
  * @property {string} verb - Past participle
  * @property {string} trail - What the act landed on
  * @property {boolean} [addressed] - Reads to the member alone, no actor, the subject filling {subject}

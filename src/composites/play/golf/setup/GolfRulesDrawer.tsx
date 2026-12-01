@@ -24,7 +24,7 @@ export interface GolfRulesDrawerProps {
 
 /**
  * Rules chosen for a golf game, read only
- * @param {GolfRulesDrawerProps} props - Drawer state and rules
+ * @param {GolfRulesDrawerProps} props - Drawer state & rules
  * @return {JSX.Element}
  */
 

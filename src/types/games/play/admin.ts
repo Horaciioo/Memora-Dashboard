@@ -30,7 +30,7 @@ export interface PlayAdminRow {
 }
 
 /**
- * Play admin board: every moderator and the totals above them
+ * Play admin board: every moderator & the totals above them
  * @typedef {Object} PlayAdminBoard
  */
 

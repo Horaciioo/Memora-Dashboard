@@ -64,7 +64,7 @@ export const DELETE = createProtectedRoute({
   handler: async ({ params, session, access }) => {
     const key = readSection(params)
 
-    // A creator goes with everything of theirs, and only an Admin may do it
+    // A creator goes with everything of theirs, & only an Admin may do it
     if (key === 'youtubeurs') {
       if (!access.isAdmin) throw forbidden()
       const report = await eraseYoutuber(params.id)

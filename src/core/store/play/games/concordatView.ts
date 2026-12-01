@@ -22,7 +22,7 @@ export type ConcordatTool =
   | { kind: 'fleet' }
 
 /**
- * Click echo on the map: a ripple, and for an expansion the tile it heads for
+ * Click echo on the map: a ripple, & for an expansion the tile it heads for
  * @typedef {Object} ConcordatMark
  */
 
@@ -33,7 +33,7 @@ export interface ConcordatMark {
 }
 
 /**
- * Concordat screen state shared by the board and its HUD
+ * Concordat screen state shared by the board & its HUD
  * @typedef {Object} ConcordatViewStore
  * @property {number} percent - Share of troops engaged
  * @property {number} recenterTick - Counter bumped on each ask

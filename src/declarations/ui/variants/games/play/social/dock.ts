@@ -10,7 +10,7 @@ export const PLAY_DOCK = {
   bar: `${BUBBLE} pointer-events-auto relative flex items-center gap-2 rounded-full px-3 py-2 sm:gap-4 sm:px-5`,
   button:
     'group relative grid size-11 place-items-center rounded-full text-[var(--play-ink-soft)] transition-colors hover:bg-[var(--play-chip)] hover:text-[var(--play-ink)]',
-  // Open key: the glyph grows, the box and its neighbours stay put
+  // Open key: the glyph grows, the box & its neighbours stay put
   buttonOn: 'bg-transparent! text-[var(--play-ink)] [&_svg]:scale-[1.4]',
   // Page title above a hovered key
   tip: 'play-glass pointer-events-none absolute bottom-full left-1/2 z-10 mb-3 -translate-x-1/2 rounded-full px-3 py-1 text-xs font-extrabold whitespace-nowrap text-[var(--play-ink)] opacity-0 transition-opacity group-hover:opacity-100 group-aria-expanded:hidden',

@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react'
 /**
  * Tell while a key is held down: pressed, then released, or the window left
  * @param {string} key - Key name, as KeyboardEvent.key
- * @param {(isHeld: boolean) => void} onChange - Called on the press and on the release
+ * @param {(isHeld: boolean) => void} onChange - Called on the press & on the release
  * @param {boolean} [isActive] - Listens
  * @return {void}
  */

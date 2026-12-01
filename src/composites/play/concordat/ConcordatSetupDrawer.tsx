@@ -68,8 +68,8 @@ const LIMITS = [
 ]
 
 /**
- * Map, clock and weapons, picked before a Concordat game opens
- * @param {PlaySetupProps} props - Drawer state and handlers
+ * Map, clock & weapons, picked before a Concordat game opens
+ * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */
 

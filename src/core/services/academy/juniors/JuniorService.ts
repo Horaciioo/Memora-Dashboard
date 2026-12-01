@@ -310,7 +310,7 @@ export const setTrainingRecord = async (
  * Read one junior on their own
  * @param {string} id - Junior identifier
  * @param {AcademyScope} scope - Visibility fragment
- * @return {Promise<{ junior: JuniorView, session: SessionSummary }>} - Junior and its session
+ * @return {Promise<{ junior: JuniorView, session: SessionSummary }>} - Junior & its session
  */
 
 export const readJunior = async (

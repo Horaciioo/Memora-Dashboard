@@ -10,7 +10,7 @@ import { DATE_LOCALE } from '@/declarations/ui/dates'
 export const findPoints = (): number => GLITCH_SETTINGS.scoring.perFind
 
 /**
- * Bonus of closing the picture, paying the first most and the quick more
+ * Bonus of closing the picture, paying the first most & the quick more
  * @param {Object} input - Finish
  * @param {number} input.elapsedMs - Time since the round opened
  * @param {number} input.totalMs - Time of the round

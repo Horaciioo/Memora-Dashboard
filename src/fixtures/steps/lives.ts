@@ -67,7 +67,7 @@ interface LiveSeed {
 }
 
 /**
- * Write one finished live with its roll-call, time spent and gestures
+ * Write one finished live with its roll-call, time spent & gestures
  * @param {Reference} reference - Reference rows
  * @param {Cast} cast - People
  * @param {Person} owner - Responsable who announced it
@@ -309,7 +309,7 @@ interface OpenLiveSeed {
   plannedEnd: Date
   startedAt: Date | null
   endedAt: Date | null
-  // Roll-call and presence of the team
+  // Roll-call & presence of the team
   members: {
     who: Who
     answer: 'PRESENT' | 'ABSENT' | 'PENDING'
@@ -322,7 +322,7 @@ interface OpenLiveSeed {
 }
 
 /**
- * Write a live still to come or running, with who is asked and who is in the Mod View
+ * Write a live still to come or running, with who is asked & who is in the Mod View
  * @param {Reference} reference - Reference rows
  * @param {Person} owner - Responsable who announced it
  * @param {OpenLiveSeed} seed - State of the live
@@ -431,7 +431,7 @@ const evening = (hours: number): Date => plusMinutes(day(-2, 0), Math.round(hour
 
 /**
  * A long live with seventeen moderators: shifts, a coordinator, Focus, levels, absences,
- * reinforcements and a lot of gestures, the one that shows every block of the Bilan
+ * reinforcements & a lot of gestures, the one that shows every block of the Bilan
  * @param {Reference} reference - Reference rows
  * @param {Cast} cast - People
  * @param {Person} owner - Responsable who announced it
@@ -476,7 +476,7 @@ const writeBigLive = async (
         stints: [[evening(19.9), evening(25.3)]],
       }
     }
-    // One said no, one said yes and never came, one never answered
+    // One said no, one said yes & never came, one never answered
     if (index === 6) {
       return { who, declared: null, answer: 'ABSENT', reinforcedBy: null, gestures: 0, stints: [] }
     }
@@ -557,7 +557,7 @@ const writeBigLive = async (
 }
 
 /**
- * Write finished lives that show every case of the bilan and of the moderation logs
+ * Write finished lives that show every case of the bilan & of the moderation logs
  * @param {Reference} reference - Reference rows
  * @param {Cast} cast - People
  * @return {Promise<number>} - Lives written
@@ -713,7 +713,7 @@ export const seedLives = async (reference: Reference, cast: Cast): Promise<numbe
     ],
   })
 
-  // Real administrators of this database, so the home and the lives page show something to them
+  // Real administrators of this database, so the home & the lives page show something to them
   const admins: Who[] = await prisma.account
     .findMany({
       where: { role: 'ADMIN', NOT: { id: { startsWith: 'fx-' } } },

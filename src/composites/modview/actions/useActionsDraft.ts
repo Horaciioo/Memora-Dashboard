@@ -27,7 +27,7 @@ const newAction = (kind: ModActionKind): ModActionConfig => ({
 
 /**
  * Draft of the custom actions, every edit shown live in the chat until saved
- * @return {Object} - Draft and the gestures that change it
+ * @return {Object} - Draft & the gestures that change it
  */
 
 export const useActionsDraft = () => {

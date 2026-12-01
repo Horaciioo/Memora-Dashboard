@@ -29,7 +29,7 @@ const readSeen = (): string | null => {
 export const useUpdateOffer = () => {
   const waiting = usePwaStore((state) => state.waiting)
   const [isDone, setDone] = useState(false)
-  // Storage and display mode only exist in the browser
+  // Storage & display mode only exist in the browser
   const isPending = useSyncExternalStore(
     ...browserSnapshot(() => isStandalone() && readSeen() !== ICON_REVISION)
   )

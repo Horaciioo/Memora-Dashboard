@@ -8,7 +8,7 @@ import { PLAY_TOPBAR } from '@/declarations/ui/variants'
 const WORD = pixelWordRows(PLAY_HOME_COPY.brand.toUpperCase())
 
 /**
- * Memora Play brand: pixel brain and pixel wordmark
+ * Memora Play brand: pixel brain & pixel wordmark
  * @return {JSX.Element}
  */
 

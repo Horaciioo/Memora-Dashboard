@@ -20,7 +20,7 @@ export interface UnbanOption {
 }
 
 /**
- * Bounds and captions of a scale
+ * Bounds & captions of a scale
  * @typedef {Object} UnbanScale
  * @property {number} min - Lowest step
  * @property {number} max - Highest step

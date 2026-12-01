@@ -26,7 +26,7 @@ interface PanelProps {
   channel: string | null
 }
 
-// Window switches and layout gestures
+// Window switches & layout gestures
 const WindowsPanel = ({ options }: Pick<PanelProps, 'options'>) => (
   <ul className={MODVIEW_SETTINGS.list}>
     {options.map((option) => (
@@ -76,7 +76,7 @@ const PAGE_NAMES = Object.keys(PAGES) as PageName[]
 /**
  * Big settings box with its own sidebar: preferences, then the custom actions
  * @param {Object} props - Box props
- * @param {PageOption[]} props.options - Window switches and gestures
+ * @param {PageOption[]} props.options - Window switches & gestures
  * @param {string | null} props.channel - Live channel
  * @param {() => void} props.onClose - Dismiss handler
  * @return {JSX.Element}

@@ -43,7 +43,7 @@ interface PersonRow {
 export const toPerson = (row: PersonRow | null | undefined): WorkPerson | null =>
   row ? { id: row.id, name: row.displayName, src: row.avatarUrl } : null
 
-// Relations naming who opened a work record and who touched it last
+// Relations naming who opened a work record & who touched it last
 export const AUTHORSHIP_INCLUDE = { createdBy: true, updatedBy: true } as const
 
 /**
@@ -64,8 +64,8 @@ interface AuthoredRow {
 
 /**
  * Map the authorship of a work row
- * @param {AuthoredRow} row - Row with its author and its editor
- * @return {WorkAuthorship} - Who touched it and when
+ * @param {AuthoredRow} row - Row with its author & its editor
+ * @return {WorkAuthorship} - Who touched it & when
  */
 
 export const toAuthorship = (row: AuthoredRow): WorkAuthorship => ({

@@ -14,7 +14,7 @@ import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 const openLive: Prisma.LiveWhereInput = { status: { in: [...OPEN_LIVE_STATUSES] } }
 
 /**
- * Roll-calls waiting on a member, lives and other events, unanswered
+ * Roll-calls waiting on a member, lives & other events, unanswered
  * @param {string} accountId - Member
  * @return {Promise<LiveAsk[]>} - One per event, soonest first
  */

@@ -14,7 +14,7 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Chat stuck to the right edge, a bubble that opens and closes, same height as the box in the middle
+ * Chat stuck to the right edge, a bubble that opens & closes, same height as the box in the middle
  * @param {Object} props - Bubble
  * @param {Object} props.chat - Chat props, fold gesture added here
  * @param {ReactNode} props.above - Link centred right above the chat box

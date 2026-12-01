@@ -21,7 +21,7 @@ const SUBMERGED_ALPHA = 0.5
 type Pen = CanvasRenderingContext2D
 
 /**
- * Rim and deck shaded across the beam
+ * Rim & deck shaded across the beam
  * @param {Pen} ctx - Pen
  * @param {Path2D} path - Shape
  * @param {string[]} colours - Lit then shaded
@@ -38,7 +38,7 @@ const shade = (ctx: Pen, path: Path2D, [lit, shaded]: string[], half: number): v
 }
 
 /**
- * Livery stripes and the side band
+ * Livery stripes & the side band
  * @param {Pen} ctx - Pen
  * @param {NavalSkin} skin - Skin
  * @param {NavalHull} hull - Class
@@ -59,7 +59,7 @@ const paintBands = (ctx: Pen, skin: NavalSkin, hull: NavalHull, length: number):
  * @param {Pen} ctx - Pen
  * @param {NavalSkin} skin - Skin
  * @param {NavalHull} hull - Class
- * @param {number[]} size - Length and outline width
+ * @param {number[]} size - Length & outline width
  * @return {void}
  */
 
@@ -67,7 +67,7 @@ const paintBody = (ctx: Pen, skin: NavalSkin, hull: NavalHull, [length, line]: n
   const half = hull.beam / 2
   const { rim, deck } = hullPathsOf(hull, length)
 
-  // Rim and its bands
+  // Rim & its bands
   shade(ctx, rim, [skin.rim, skin.rimDark], half)
   ctx.save()
   ctx.clip(rim)
@@ -77,7 +77,7 @@ const paintBody = (ctx: Pen, skin: NavalSkin, hull: NavalHull, [length, line]: n
   ctx.lineWidth = line
   ctx.stroke(rim)
 
-  // Deck and its texture
+  // Deck & its texture
   shade(ctx, deck, [skin.deck, skin.deckDark], half)
   ctx.save()
   ctx.clip(deck)

@@ -16,7 +16,7 @@ import {
 import { cn } from '@/utils/classnames'
 
 /**
- * One list of buttons and its add box
+ * One list of buttons & its add box
  * @param {Object} props - List props
  * @param {ChatButtonList} props.list - Preference name
  * @param {string} props.title - Section title

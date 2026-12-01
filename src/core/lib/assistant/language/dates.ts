@@ -100,7 +100,7 @@ export const readAt = (tokens: AssistantToken[], index: number, today: string): 
   const word = tokens[index].folded
   const next = tokens[index + 1]?.folded
 
-  // Named offsets and weekdays
+  // Named offsets & weekdays
   if (word in ASSISTANT_DAY_OFFSETS) {
     return { value: addDays(today, ASSISTANT_DAY_OFFSETS[word]), indices: [index] }
   }

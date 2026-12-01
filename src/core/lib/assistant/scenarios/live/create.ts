@@ -47,7 +47,7 @@ export const createStart: ScenarioStep = async () => {
 
 /**
  * Platform picked, ask the creator unless there is only one
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Template identifier
  * @return {Promise<ScenarioMove>} - Creators, or straight on
  */
@@ -91,8 +91,8 @@ export const creatorAnswer: ScenarioStep = async (context, answer): Promise<Scen
 }
 
 /**
- * Read day and hour, ask the missing hour
- * @param {ScenarioContext} context - Member and data
+ * Read day & hour, ask the missing hour
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -131,8 +131,8 @@ export const lengthAnswer: ScenarioStep = async (context, answer) => ({
 
 /**
  * Sum up before writing on the calendar
- * @param {ScenarioContext} context - Member and data
- * @return {Promise<ScenarioMove>} - Recap and its two answers
+ * @param {ScenarioContext} context - Member & data
+ * @return {Promise<ScenarioMove>} - Recap & its two answers
  */
 
 export const recap: ScenarioStep = async ({ data }) => ({
@@ -162,7 +162,7 @@ export const recapAnswer: ScenarioStep = async (context, answer) =>
 
 /**
  * Post the live on the calendar
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Done with its link, or why not
  */
 

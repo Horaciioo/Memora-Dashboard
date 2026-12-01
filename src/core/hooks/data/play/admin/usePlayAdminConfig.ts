@@ -26,9 +26,9 @@ export interface PlayAdminConfig {
 }
 
 /**
- * Drive the boosts, the banner and the settings pages
+ * Drive the boosts, the banner & the settings pages
  * @param {PlayConfigView} initial - Settings resolved server-side
- * @return {PlayAdminConfig} - State and gestures
+ * @return {PlayAdminConfig} - State & gestures
  */
 
 export const usePlayAdminConfig = (initial: PlayConfigView): PlayAdminConfig => {

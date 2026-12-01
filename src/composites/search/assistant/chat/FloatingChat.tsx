@@ -31,7 +31,7 @@ export interface FloatingChatProps {
 
 /**
  * Chat opened by the Memora button, forgotten on close
- * @param {FloatingChatProps} props - Member, welcome, greeting, creations and close
+ * @param {FloatingChatProps} props - Member, welcome, greeting, creations & close
  * @return {JSX.Element}
  */
 
@@ -167,7 +167,7 @@ export const FloatingChat = ({
           value={term}
           onChange={(event) => setTerm(event.target.value)}
           onKeyDown={(event) => {
-            // Enter sends, Shift and Enter writes a new line
+            // Enter sends, Shift & Enter writes a new line
             if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return
 
             event.preventDefault()

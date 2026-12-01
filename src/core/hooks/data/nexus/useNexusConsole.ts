@@ -71,7 +71,7 @@ const waitForUnlock = async (read: () => Promise<NexusSessionView>): Promise<boo
 }
 
 /**
- * State and actions of the console
+ * State & actions of the console
  * @param {boolean} isOpen - Window is open
  * @return {Object} - Console state
  */

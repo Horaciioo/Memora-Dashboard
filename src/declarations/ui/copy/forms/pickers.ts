@@ -1,7 +1,7 @@
 import { DATE_COPY } from '@/declarations/ui/dates'
 
 /**
- * Labels of the drawn select menu and date picker
+ * Labels of the drawn select menu & date picker
  * @type {Record<string, string>}
  */
 

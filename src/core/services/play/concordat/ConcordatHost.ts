@@ -40,7 +40,7 @@ const nationsOf = (sessionId: string, state: ConcordatState) =>
     }))
 
 /**
- * Outside world of one game, backed by the database and the bus
+ * Outside world of one game, backed by the database & the bus
  * @param {string} sessionId - Game
  * @param {() => ConcordatState} stateOf - Live state
  * @return {ConcordatHost} - Host
@@ -72,7 +72,7 @@ export const databaseHost = (sessionId: string, stateOf: () => ConcordatState): 
     return connectedAccountIds(sessionId)
   },
   finish: async (state) => {
-    // Ranks written, then the Play side pays and closes
+    // Ranks written, then the Play side pays & closes
     const results = standingsOf(state).map((standing) => ({
       accountId: state.players[standing.playerId - 1].accountId ?? '',
       rank: standing.rank,

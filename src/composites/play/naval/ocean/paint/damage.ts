@@ -42,7 +42,7 @@ export const joltOf = (since: number, cell: number): number =>
   since < 0 || since > JOLT_MS ? 0 : Math.sin(since / 30) * (1 - since / JOLT_MS) * cell * 0.06
 
 /**
- * Scorched holes, a darker hull and floating debris, ctx at the ship centre
+ * Scorched holes, a darker hull & floating debris, ctx at the ship centre
  * @param {OceanFrame} frame - Frame
  * @param {NavalShip} ship - Ship
  * @param {number[]} holes - Hit squares along the hull

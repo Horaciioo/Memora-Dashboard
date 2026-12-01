@@ -37,7 +37,7 @@ import { AcademySessionStatuses } from '@/utils/constants/training/academy'
 import { sessionTitle } from '@/utils/format/domains/academy'
 
 /**
- * Head, tabs and flows of the open session
+ * Head, tabs & flows of the open session
  * @param {Object} props - Component props
  * @param {ActivityEntry[]} props.activity - Journal entries
  * @return {JSX.Element}

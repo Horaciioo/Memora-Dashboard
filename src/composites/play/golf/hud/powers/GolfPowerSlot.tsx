@@ -25,7 +25,7 @@ export interface GolfPowerSlotProps {
 
 /**
  * One case of the hand, empty or holding a power
- * @param {Object} props - Power, slot and gesture
+ * @param {Object} props - Power, slot & gesture
  * @return {JSX.Element}
  */
 
@@ -76,7 +76,7 @@ const GolfHandCase = ({
 
 /**
  * Hand of cases, effects worn
- * @param {GolfPowerSlotProps} props - Player and gesture
+ * @param {GolfPowerSlotProps} props - Player & gesture
  * @return {JSX.Element}
  */
 

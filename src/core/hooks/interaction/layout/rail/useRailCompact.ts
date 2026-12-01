@@ -13,7 +13,7 @@ const readCompact = () => readStoredFlag(STORAGE_KEY)
 
 /**
  * Compact state of the rail, kept in the browser
- * @return {[boolean, () => void]} - Compact flag and its toggle
+ * @return {[boolean, () => void]} - Compact flag & its toggle
  */
 
 export const useRailCompact = (): [boolean, () => void] => {

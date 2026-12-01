@@ -101,7 +101,7 @@ export interface PersonRow {
 }
 
 /**
- * People options sorted and headed by role
+ * People options sorted & headed by role
  * @param {TRow[]} rows - Account rows
  * @param {(row: TRow) => Partial<FieldOption>} [extra] - Per-row additions
  * @return {FieldOption[]} - Select options

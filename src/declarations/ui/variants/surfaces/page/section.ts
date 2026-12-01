@@ -1,5 +1,5 @@
 /**
- * Section and panel styles
+ * Section & panel styles
  * @type {Record<string, string>}
  */
 

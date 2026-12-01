@@ -15,7 +15,7 @@ import { GLOBAL_ROLES } from '@/utils/constants/access/hierarchy'
 export const metadata: Metadata = { title: SYSTEM_COPY.privilegedTitle }
 
 /**
- * Admins and Employés, listed apart from the moderators and editable in full
+ * Admins & Employés, listed apart from the moderators & editable in full
  * @return {Promise<JSX.Element>} - Privileged accounts page
  */
 

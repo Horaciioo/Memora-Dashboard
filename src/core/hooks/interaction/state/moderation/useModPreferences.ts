@@ -14,8 +14,8 @@ import {
 import { MODVIEW_DEFAULTS } from '@/core/lib/modview/view/preferences'
 
 /**
- * Moderator preferences, shared by every window and kept on the server
- * @return {Object} - Applied values and their three gestures
+ * Moderator preferences, shared by every window & kept on the server
+ * @return {Object} - Applied values & their three gestures
  */
 
 export const useModPreferences = () => ({

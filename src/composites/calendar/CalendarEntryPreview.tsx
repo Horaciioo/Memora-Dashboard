@@ -17,7 +17,7 @@ export interface CalendarEntryPreviewProps {
 // Width of the card
 const CARD_WIDTH = 288
 
-// Gap between the chip and the card
+// Gap between the chip & the card
 const OFFSET = 14
 
 /**

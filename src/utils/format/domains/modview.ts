@@ -26,7 +26,7 @@ export const formatDuration = (seconds: number): string => {
 }
 
 /**
- * Hour and minute of a chat line
+ * Hour & minute of a chat line
  * @param {string} iso - Moment
  * @return {string} - Clock reading
  */
@@ -75,7 +75,7 @@ export const formatExactSpan = (seconds: number): string => {
 }
 
 /**
- * Say a time spent in hours and minutes
+ * Say a time spent in hours & minutes
  * @param {number} seconds - Length
  * @return {string} - Spoken length
  */
@@ -92,7 +92,7 @@ export const formatSpent = (seconds: number): string => {
 }
 
 /**
- * Day and month of a moment, as 2/10
+ * Day & month of a moment, as 2/10
  * @param {string} iso - Moment
  * @return {string} - Short day
  */

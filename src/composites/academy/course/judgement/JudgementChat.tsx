@@ -11,7 +11,7 @@ export interface JudgementChatProps {
   shown: number
   // Line the viewer answers with once warned
   reply: ChatLine | null
-  // What the mod has typed, and the notice left once sent
+  // What the mod has typed, & the notice left once sent
   typed: string
   notice: string | null
   // The offending line is lit

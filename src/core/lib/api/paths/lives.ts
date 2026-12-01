@@ -241,7 +241,7 @@ export const LIVES_ROUTES = {
    */
 
   sanctionLadder: (id: string) => `/api/sanctions/${id}/ladder`,
-  // Lives that ask the member, and who answered
+  // Lives that ask the member, & who answered
   liveAsks: '/api/live-asks',
   /**
    * Who answered what on a live

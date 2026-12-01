@@ -21,7 +21,7 @@ const isOverFloor = (pads: GolfPad[], x: number, z: number): boolean =>
  * Ends of a rail allowed to stretch past their point, never into a floor
  * @param {GolfWall} wall - Rail
  * @param {GolfPad[]} pads - Slabs
- * @return {{ a: boolean, b: boolean }} - Stretch at the start and at the end
+ * @return {{ a: boolean, b: boolean }} - Stretch at the start & at the end
  */
 
 export const railEnds = (wall: GolfWall, pads: GolfPad[]): { a: boolean; b: boolean } => {
@@ -29,7 +29,7 @@ export const railEnds = (wall: GolfWall, pads: GolfPad[]): { a: boolean; b: bool
   const ux = (wall.bx - wall.ax) / length
   const uz = (wall.bz - wall.az) / length
   const reach = GOLF_SETTINGS.render.railWidth
-  // Stretched tip and its outer corner
+  // Stretched tip & its outer corner
   const clear = (x: number, z: number, side: 1 | -1): boolean =>
     !isOverFloor(pads, x + side * ux * reach, z + side * uz * reach) &&
     !isOverFloor(

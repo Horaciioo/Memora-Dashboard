@@ -5,7 +5,7 @@ import { BAC_BOARD_COPY, fillPlayMessage } from '@/declarations/play'
 
 /**
  * Final ranking as a podium under confetti, the other places listed below
- * @param {Object} props - Board and players
+ * @param {Object} props - Board & players
  * @param {BacBoardView['history']} props.history - Rounds
  * @param {BacPlayer[]} props.players - Table
  * @return {JSX.Element}

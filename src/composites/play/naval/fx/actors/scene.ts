@@ -60,7 +60,7 @@ export const launchPoint = ({ origin, heading, frame }: ActorScene, index: numbe
  * @param {Point} to - End
  * @param {number} step - Zero to one
  * @param {number} lift - Height share
- * @return {{ x: number; ground: number; height: number }} - Ground and height
+ * @return {{ x: number; ground: number; height: number }} - Ground & height
  */
 
 export const arcPoint = (from: Point, to: Point, step: number, lift: number) => ({

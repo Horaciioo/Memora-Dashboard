@@ -28,7 +28,7 @@ const popScale = (progress: number): number => {
 /**
  * Orb textures, dropped with the paint
  * @param {GolfPaint} paint - Colours
- * @return {Object} - Card and shade
+ * @return {Object} - Card & shade
  */
 
 const useOrbTextures = (paint: GolfPaint) => {
@@ -113,7 +113,7 @@ export const GolfOrb = ({
     body.current.scale.setScalar(grow)
     body.current.position.y = floor + render.orbHover + sway * BOB
     sphere.current?.rotation.set(0, Math.sin(time * orb.spin + index) * orb.card.swing, 0)
-    // Shade shrinks and fades as the orb rises
+    // Shade shrinks & fades as the orb rises
     const lift = (sway + 1) / 2
     shade.current.scale.setScalar(grow * (1 - lift * orb.shade.shrink))
     if (shadeMaterial.current) {

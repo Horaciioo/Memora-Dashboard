@@ -9,7 +9,7 @@ import { useScrollLock } from '@/core/hooks/interaction/layout/overlay/useScroll
 import { DIALOG_SIZES, DIALOG_STYLES, type DialogSize } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// False while the server renders and during hydration, true once mounted
+// False while the server renders & during hydration, true once mounted
 const subscribeNothing = () => () => {}
 const useIsMounted = () =>
   useSyncExternalStore(

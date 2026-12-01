@@ -43,7 +43,7 @@ export const TOP_BAR = {
   // Where the page trail lands
   crumbsHost: 'flex min-w-0 flex-1 items-center',
   crumbs: 'flex min-w-0 flex-1 items-center gap-1 text-sm font-medium',
-  // Page options and star, at the right of the bar
+  // Page options & star, at the right of the bar
   toolsHost: 'flex shrink-0 items-center',
   // Memora button
   assistant:

@@ -14,7 +14,7 @@ export const MODVIEW_MOBILE_PAGES: readonly MobilePageKey[] = ['settings', 'team
  */
 
 export const MODVIEW_TICKER = {
-  // Slowest and per-character pace of the scrolling message, in seconds
+  // Slowest & per-character pace of the scrolling message, in seconds
   minSeconds: 10,
   secondsPerChar: 0.18,
 } as const

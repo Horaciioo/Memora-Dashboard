@@ -1,6 +1,6 @@
 import type { DurationFormat } from '@/declarations/sanctions/registries'
 
-// Minutes in one hour and one day
+// Minutes in one hour & one day
 const HOUR_MINUTES = 60
 const DAY_MINUTES = 1440
 

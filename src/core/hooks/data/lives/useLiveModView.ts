@@ -66,7 +66,7 @@ export const useLiveModView = (live: LiveView): ModViewDriver => {
   )
   const reload = useLiveFeed(live.id, setState, shape)
 
-  // Level name and panel come from the page, reread once the level moved, once per level
+  // Level name & panel come from the page, reread once the level moved, once per level
   const router = useRouter()
   const reread = useRef<number | null | undefined>(undefined)
   const shown = live.liveconLevel?.level ?? null

@@ -24,7 +24,7 @@ interface SearchResult {
 /**
  * Query the global search
  * @param {string} term - Raw search term
- * @return {SearchResult} - Results and loading state
+ * @return {SearchResult} - Results & loading state
  */
 
 export const useSearch = (term: string): SearchResult => {

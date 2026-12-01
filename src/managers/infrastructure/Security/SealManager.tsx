@@ -10,7 +10,7 @@ import type { SealState, TwoFactorState } from '@/types/system/security'
 /**
  * Seal context
  * @typedef {Object} SealContextValue
- * @property {TwoFactorCollection} factor - Second factor state and mutations
+ * @property {TwoFactorCollection} factor - Second factor state & mutations
  * @property {boolean} isPrompting - Unlock prompt is on screen
  * @property {() => void} promptUnlock - Ask for a code
  * @property {() => void} dismissPrompt - Close the prompt
@@ -58,7 +58,7 @@ export const SealProvider = ({ initialState, initialSeal, children }: SealProvid
 
 /**
  * Use seal context
- * @return {SealContextValue} - Seal state and prompt
+ * @return {SealContextValue} - Seal state & prompt
  */
 
 export const useSeal = (): SealContextValue => {

@@ -33,7 +33,7 @@ export interface ActionRowEditorProps {
 
 /**
  * Settings of one action: type, length, reason, glyph, look, colour
- * @param {ActionRowEditorProps} props - Action and change handler
+ * @param {ActionRowEditorProps} props - Action & change handler
  * @return {JSX.Element}
  */
 
@@ -46,7 +46,7 @@ export const ActionRowEditor = ({ action, onChange }: ActionRowEditorProps) => {
   const looks = MODVIEW_ACTION_LOOKS.filter((look) => needsLength || look !== 'length')
   const shownLook = needsLength || action.look !== 'length' ? action.look : 'icon'
 
-  // A new type brings its own glyph and length
+  // A new type brings its own glyph & length
   const changeKind = (kind: ModActionKind) => {
     const nextSeconds =
       kind === 'timeout' ? (action.seconds ?? MODVIEW_ACTION_LIMITS.newSeconds) : null

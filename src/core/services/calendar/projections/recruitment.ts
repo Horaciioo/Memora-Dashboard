@@ -15,8 +15,8 @@ import { WRITTEN_PHASE_DAYS } from '@/core/services/calendar/projections/academy
 
 /**
  * Project the recruitment campaigns open in the window
- * @param {ProjectionContext} context - Window and permissions
- * @return {Promise<CalendarEntry[]>} - Projected sessions and interviews
+ * @param {ProjectionContext} context - Window & permissions
+ * @return {Promise<CalendarEntry[]>} - Projected sessions & interviews
  */
 
 export const recruitmentEntries = async ({

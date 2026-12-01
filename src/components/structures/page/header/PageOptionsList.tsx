@@ -98,7 +98,7 @@ const OptionRow = ({ option, onDone }: { option: PageOption; onDone: () => void 
 
 /**
  * Rows of a page options panel, grouped under their headings
- * @param {PageOption[]} options - Switches, choices, blocks and gestures
+ * @param {PageOption[]} options - Switches, choices, blocks & gestures
  * @param {() => void} onDone - Called after a gesture
  * @return {JSX.Element}
  */

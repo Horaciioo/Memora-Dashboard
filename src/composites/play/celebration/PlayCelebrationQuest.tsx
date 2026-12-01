@@ -9,7 +9,7 @@ const RINGS = [0, 1]
 const FULL_TURN = 360
 
 /**
- * Quest done: a gold seal stamps in, rings and sparks leave it
+ * Quest done: a gold seal stamps in, rings & sparks leave it
  * @param {Object} props - Quest
  * @param {number} props.xp - XP paid
  * @return {JSX.Element}

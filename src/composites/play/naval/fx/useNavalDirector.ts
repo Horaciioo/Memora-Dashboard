@@ -59,7 +59,7 @@ export interface NavalPlayback {
 }
 
 /**
- * Ship sent down by a strike and whether its whole fleet is gone
+ * Ship sent down by a strike & whether its whole fleet is gone
  * @param {NavalBoardState} board - Board
  * @param {NavalStrikeView} strike - Strike
  * @return {Omit<NavalCallout, 'id' | 'strike'>} - Outcome

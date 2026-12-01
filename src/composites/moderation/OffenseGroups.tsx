@@ -25,7 +25,7 @@ export interface OffenseGroupsProps {
 
 /**
  * Offences as boxes under their gravity
- * @param {OffenseGroupsProps} props - Groups and handlers
+ * @param {OffenseGroupsProps} props - Groups & handlers
  * @return {JSX.Element}
  */
 

@@ -34,7 +34,7 @@ const holderWhere = (youtuberId?: string): Prisma.AccountWhereInput => ({
 })
 
 /**
- * Who may coordinate a live: the Coordinators, the Responsables of the creator and every Admin
+ * Who may coordinate a live: the Coordinators, the Responsables of the creator & every Admin
  * @param {string} [youtuberId] - Creator the live is for, every creator when absent
  * @return {Prisma.AccountWhereInput} - Account filter
  */

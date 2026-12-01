@@ -15,7 +15,7 @@ export interface LanedRun {
 /**
  * Seat the runs of one row on lines so none covers another
  * @param {PeriodRun[]} runs - Runs of one row
- * @return {{ placed: LanedRun[], lanes: number }} - Runs with their line and the lines used
+ * @return {{ placed: LanedRun[], lanes: number }} - Runs with their line & the lines used
  */
 
 export const seatRuns = (runs: PeriodRun[]): { placed: LanedRun[]; lanes: number } => {

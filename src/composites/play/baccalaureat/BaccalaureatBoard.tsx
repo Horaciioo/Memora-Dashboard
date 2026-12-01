@@ -36,7 +36,7 @@ export interface BaccalaureatBoardProps {
 
 /**
  * Baccalaureat screen on the notebook sheet: countdown, writing, review table, final ranking
- * @param {BaccalaureatBoardProps} props - Board and table
+ * @param {BaccalaureatBoardProps} props - Board & table
  * @return {JSX.Element | null}
  */
 

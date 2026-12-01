@@ -12,7 +12,7 @@ import type { AccessCategoryName, MemberRoleName } from '@/utils/constants/acces
 import type { FunctionKindName } from '@/utils/constants/organisation/workflow'
 
 /**
- * Colour and glyph of a role or function
+ * Colour & glyph of a role or function
  * @typedef {Object} AppearancePatch
  * @property {string | null} accent - Stored colour
  * @property {string | null} icon - Glyph key
@@ -44,7 +44,7 @@ export interface FunctionInput {
 }
 
 /**
- * Access console state and mutations
+ * Access console state & mutations
  * @typedef {Object} AccessCollection
  * @property {AccessConsole} console - Roles
  * @property {boolean} isSaving - Mutation in flight
@@ -119,7 +119,7 @@ export interface AccessCollection {
 /**
  * Drive the access console
  * @param {AccessConsole} initial - Console resolved server-side
- * @return {AccessCollection} - State and mutations
+ * @return {AccessCollection} - State & mutations
  */
 
 export const useAccess = (initial: AccessConsole): AccessCollection => {

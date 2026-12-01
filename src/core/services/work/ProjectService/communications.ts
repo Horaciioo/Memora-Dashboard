@@ -196,7 +196,7 @@ export const updateCommunication = async (
 }
 
 /**
- * Read who wrote an announcement and where
+ * Read who wrote an announcement & where
  * @param {string} id - Announcement identifier
  * @return {Promise<{ projectId: string | null, authorId: string | null }>} - Ownership
  */

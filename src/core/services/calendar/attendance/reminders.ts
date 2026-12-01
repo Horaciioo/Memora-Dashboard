@@ -49,7 +49,7 @@ export const notifyPending = async (
 }
 
 /**
- * Ping the members still owing an answer and mark the reminder as fired
+ * Ping the members still owing an answer & mark the reminder as fired
  * @param {Object} event - Roll-call event
  * @param {string} event.id - Event identifier
  * @param {string} event.title - Event title

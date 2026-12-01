@@ -9,7 +9,7 @@ import { DAY_MS } from '@/utils/constants/time'
 
 /**
  * Ask what moved while the member was not looking, told each time they come to the dashboard
- * and something waits. A reload is not a visit. The dev build falls back to the made-up recap
+ * & something waits. A reload is not a visit. The dev build falls back to the made-up recap
  * when a visit has nothing to tell
  * @param {Object} [visit] - How the member got here
  * @param {boolean} [visit.isArrival] - The page was just loaded, not a return to it

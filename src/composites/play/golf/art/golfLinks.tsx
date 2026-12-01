@@ -3,8 +3,8 @@ import type { ReactNode } from 'react'
 import { GOLF_BANNER } from '@/declarations/play/golf/look/banner'
 
 /**
- * Sunset links: sky, sun, haze and dune ridges, the flag on the near green
- * @param {object} props - Id prefix and the tracer layer
+ * Sunset links: sky, sun, haze & dune ridges, the flag on the near green
+ * @param {object} props - Id prefix & the tracer layer
  * @return {JSX.Element}
  */
 

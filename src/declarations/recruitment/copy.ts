@@ -235,7 +235,7 @@ export const RECRUITMENT_ENTITY = { label: 'Session', gender: 'feminine' } as co
 export const WAITING_ROLE_PLACEHOLDER = '{waitingRole}'
 
 /**
- * Copy and layout of the weekly interview planning
+ * Copy & layout of the weekly interview planning
  * @type {Record<string, string>}
  */
 
@@ -327,7 +327,7 @@ export const MY_STATS_COPY = {
 } as const
 
 /**
- * Sentence of a metric, plain words and emphasised figures
+ * Sentence of a metric, plain words & emphasised figures
  * @typedef {(string | { figure: string | number, tone?: 'success' | 'danger' } | { person: { label: string, image?: string | null } })[]} MetricSentence
  */
 

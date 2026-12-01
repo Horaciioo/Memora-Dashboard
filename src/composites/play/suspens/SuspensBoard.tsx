@@ -32,7 +32,7 @@ export interface SuspensBoardProps {
 
 /**
  * Suspens screen: the gallows beside the word, the keys or the setter's field, live
- * @param {SuspensBoardProps} props - Board and table
+ * @param {SuspensBoardProps} props - Board & table
  * @return {JSX.Element}
  */
 

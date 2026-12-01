@@ -7,7 +7,7 @@ import { ACADEMY_HISTORY_COPY } from '@/declarations/academy/historyCopy'
 
 /**
  * Academy page: the sessions, then the history for those who manage
- * @param {SessionsPanelProps} props - Sessions, form and rights
+ * @param {SessionsPanelProps} props - Sessions, form & rights
  * @return {JSX.Element}
  */
 

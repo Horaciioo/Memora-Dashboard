@@ -16,6 +16,6 @@ export const CONCORDAT_META: PlayGameMeta = {
   minPlayers: CONCORDAT_SETTINGS.minPlayers,
   maxPlayers: CONCORDAT_SETTINGS.maxPlayers,
   soloBots: true,
-  // Dev and staging until the final audit
+  // Dev & staging until the final audit
   playable: APP_ENVIRONMENT === 'dev' || APP_ENVIRONMENT === 'staging',
 }

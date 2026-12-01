@@ -21,7 +21,7 @@ export interface BoardSelection {
 /**
  * Track the cards picked on a board
  * @param {{ id: string }[]} cards - Cards on screen
- * @return {BoardSelection} - Selection and its gestures
+ * @return {BoardSelection} - Selection & its gestures
  */
 
 export const useBoardSelection = (cards: { id: string }[]): BoardSelection => {

@@ -108,7 +108,7 @@ export interface CreatorPerimeterView {
  * @property {RoleGrantsView[]} roles - Hierarchy levels
  * @property {FunctionGrantsView[]} functions - Functions
  * @property {AccessMemberView[]} roster - Active accounts
- * @property {CreatorPerimeterView[]} perimeter - Creators and the functions they open
+ * @property {CreatorPerimeterView[]} perimeter - Creators & the functions they open
  * @property {string | null} youtuberId - Creator the open overwrite layer belongs to
  */
 

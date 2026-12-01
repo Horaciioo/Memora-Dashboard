@@ -29,7 +29,7 @@ export interface GolfStageTransitionProps {
 
 /**
  * End of a hole: ready sound, framing on the balls, a hop each, then the flight to the next tee
- * @param {GolfStageTransitionProps} props - Clock and balls
+ * @param {GolfStageTransitionProps} props - Clock & balls
  * @return {null}
  */
 

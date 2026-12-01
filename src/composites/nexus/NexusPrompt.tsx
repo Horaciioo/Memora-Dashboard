@@ -28,7 +28,7 @@ const PLACEHOLDERS: Record<NexusPromptMode, string> = {
 }
 
 /**
- * Command line with history and completion
+ * Command line with history & completion
  * @param {NexusPromptProps} props - Prompt props
  * @return {JSX.Element}
  */
@@ -51,7 +51,7 @@ export const NexusPrompt = ({
   const field = useRef<HTMLInputElement>(null)
   const isSecret = mode === 'password' || mode === 'reauth'
 
-  // Focus on open and after each step
+  // Focus on open & after each step
   useEffect(() => {
     field.current?.focus()
   }, [mode, isBusy])

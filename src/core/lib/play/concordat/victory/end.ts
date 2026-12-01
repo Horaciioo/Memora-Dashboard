@@ -54,7 +54,7 @@ export const landShare = (state: ConcordatState, side: number): number => {
 
 // Strongest side or alliance bloc over the needed share, with its first nation for the journal
 const dominantSide = (state: ConcordatState): { side: number; first: number } | null => {
-  // One pass: land and first nation of every living side
+  // One pass: land & first nation of every living side
   const held = new Map<number, { tiles: number; first: number }>()
   for (const player of state.players) {
     if (!player.alive) continue
@@ -127,7 +127,7 @@ export const dominantWinner = (state: ConcordatState): number =>
     ? state.domination.side
     : 0
 
-// One seat left, or none for a solo game, while countries and tribes play on
+// One seat left, or none for a solo game, while countries & tribes play on
 const isSeatsOver = (state: ConcordatState): boolean => {
   const seats = state.players.filter((player) => player.kind === ConcordatPowers.Human)
   const sides = new Set(
@@ -151,7 +151,7 @@ export const endReason = (state: ConcordatState): ConcordatEndName | null => {
 }
 
 /**
- * Sides that won by domination: the leading side and, outside the team modes, its allies
+ * Sides that won by domination: the leading side &, outside the team modes, its allies
  * @param {ConcordatState} state - Game
  * @return {Set<number>} - Side keys, empty when none
  */

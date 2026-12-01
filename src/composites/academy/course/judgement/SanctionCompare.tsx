@@ -15,7 +15,7 @@ export interface SanctionCompareProps {
 
 /**
  * One offence of the panel side by side at every level: the sanctions harden as the Livecon falls
- * @param {SanctionCompareProps} props - Offence and its levels declared in code
+ * @param {SanctionCompareProps} props - Offence & its levels declared in code
  * @return {JSX.Element}
  */
 

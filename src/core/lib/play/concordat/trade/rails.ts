@@ -2,7 +2,7 @@ import { distanceBetween } from '@/core/lib/play/concordat/map'
 import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 /**
- * One rail: the station it reaches and the tiles walked to it, the start left out
+ * One rail: the station it reaches & the tiles walked to it, the start left out
  * @typedef {Object} ConcordatRail
  */
 

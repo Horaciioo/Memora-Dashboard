@@ -8,7 +8,7 @@ import { AcademySessionStatuses } from '@/utils/constants/training/academy'
 
 /**
  * Name of a session
- * @param {{ function: { name: string }, number: number }} session - Function and rank
+ * @param {{ function: { name: string }, number: number }} session - Function & rank
  * @return {string} - Mod. Discord #8
  */
 

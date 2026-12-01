@@ -22,14 +22,14 @@ import {
 import type { OpenedSlots } from '@/core/services/calendar/AnnualSlotService/shared'
 
 /**
- * Open a series of annual review slots: empty entries on the calendar, their project and the tasks that follow
+ * Open a series of annual review slots: empty entries on the calendar, their project & the tasks that follow
  * @param {Object} input - Series
  * @param {string} input.templateId - Annual reviews model
  * @param {string} input.teamId - Team whose Moderators are concerned
  * @param {Date} input.startsAt - First day, at the opening hour
  * @param {Date | null} input.endsAt - Last day, at the closing hour
  * @param {string} actorId - Responsable opening it
- * @return {Promise<OpenedSlots>} - Project and first day
+ * @return {Promise<OpenedSlots>} - Project & first day
  */
 
 export const openAnnualSlots = async (

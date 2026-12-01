@@ -41,7 +41,7 @@ export const PLANNING_TOKENS = {
 
 export type PlanningPalette = Record<keyof typeof PLANNING_TOKENS, string>
 
-// Face shared by screen and picture
+// Face shared by screen & picture
 export const PLANNING_FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif'
 
 // Tags of the picture

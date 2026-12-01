@@ -5,7 +5,7 @@ import type { PublicRequestView } from '@/types/live/unban'
 import type { UnbanStatusName } from '@/utils/constants/live/unban'
 
 /**
- * Columns of a request the public view reads, and no others
+ * Columns of a request the public view reads, & no others
  * @typedef {Object} PublicRequestSource
  */
 

@@ -94,7 +94,7 @@ export interface RecruitmentFileProviderProps {
  * @param {RecruitmentDetail} detail - File resolved server-side
  * @param {RecruitmentFields} fields - Declarations of the forms
  * @param {RecruitmentRights} can - What the viewer may do
- * @param {ReactNode} children - Tabs and drawers
+ * @param {ReactNode} children - Tabs & drawers
  * @return {JSX.Element}
  */
 
@@ -170,7 +170,7 @@ export const RecruitmentFileProvider = ({
       disabled: candidate.memberId === null,
       onSelect: () => router.push(ROUTES.member(candidate.memberId!)),
     },
-    // Responsables and above only
+    // Responsables & above only
     ...(can.manage
       ? [
           {

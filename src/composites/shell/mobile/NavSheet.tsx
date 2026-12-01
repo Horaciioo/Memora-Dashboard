@@ -28,7 +28,7 @@ export interface NavSheetProps {
 }
 
 /**
- * The rail's pages in a sheet rising from the bottom: account, the shortcuts and every group
+ * The rail's pages in a sheet rising from the bottom: account, the shortcuts & every group
  * @param {boolean} open - Sheet is mounted
  * @param {ViewContext} viewContext - View resolved server-side
  * @param {number} unreadCount - Unopened notifications resolved server-side

@@ -18,7 +18,7 @@ export interface MetricRowsProps {
 
 /**
  * Metric as one capsule per day laid flat, the length is the value
- * @param {MetricRowsProps} props - Days, spoken name and the way a value is said
+ * @param {MetricRowsProps} props - Days, spoken name & the way a value is said
  * @return {JSX.Element}
  */
 

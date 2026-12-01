@@ -43,7 +43,7 @@ interface Span {
 }
 
 /**
- * Settle the ends and merge the stretches that overlap, so a moment counts once
+ * Settle the ends & merge the stretches that overlap, so a moment counts once
  * @param {StintRow[]} rows - Stretches
  * @param {Date} cap - End given to a stretch still open
  * @return {Span[]} - Disjoint stretches, earliest first
@@ -89,7 +89,7 @@ export const foldStints = (rows: StintRow[], cap: Date): StintTotal[] =>
     .sort((left, right) => +left.from - +right.from)
 
 /**
- * Time moderated inside and outside the hours given
+ * Time moderated inside & outside the hours given
  * @param {StintRow[]} rows - Stretches of one member
  * @param {Date} cap - End given to a stretch still open
  * @param {{ from: Date, to: Date }} hours - Hours given
@@ -117,7 +117,7 @@ export const windowFit = (
  * Stretches a member moderated, read from the moments of their gestures: every slot holding a
  * gesture counts whole, neighbouring slots join
  * @param {Date[]} moments - Moments of the gestures of one member
- * @param {{ start: Date, end: Date, slotMs: number }} live - Live start, end and slot length
+ * @param {{ start: Date, end: Date, slotMs: number }} live - Live start, end & slot length
  * @return {{ startedAt: Date, stoppedAt: Date }[]} - Stretches, earliest first, none past the end
  */
 

@@ -57,7 +57,7 @@ const placeOf = (row: CommentRow): Place | null => {
 
 /**
  * Remarks left by others on what the member is close to
- * @param {RecapContext} context - Member and window
+ * @param {RecapContext} context - Member & window
  * @return {Promise<RecapDraft[]>} - Beats, one per record
  */
 

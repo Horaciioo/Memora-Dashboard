@@ -33,7 +33,7 @@ type PlayAsk = 'leave' | 'end' | 'settings' | null
 
 /**
  * Game menu: hub, all games, settings, then give up or end, only what fits the moment
- * @param {PlayGameActionsProps} props - Session, seat, state and look
+ * @param {PlayGameActionsProps} props - Session, seat, state & look
  * @return {JSX.Element}
  */
 

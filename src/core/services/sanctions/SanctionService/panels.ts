@@ -68,7 +68,7 @@ export const readPanel = async (
 }
 
 /**
- * Replace the ladder and the gravity of one offence inside one level
+ * Replace the ladder & the gravity of one offence inside one level
  * @param {AccessScope} scope - Creator perimeter
  * @param {string} id - Offence identifier
  * @param {string} levelId - Level the ladder belongs to

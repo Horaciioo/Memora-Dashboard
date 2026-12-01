@@ -7,7 +7,7 @@ import { ConcordatShipKinds } from '@/utils/constants/games/concordat'
 const { navy } = CONCORDAT
 
 /**
- * Buy a warship: it leaves the nearest own coast and sails to the aimed sea tile
+ * Buy a warship: it leaves the nearest own coast & sails to the aimed sea tile
  * @param {ConcordatState} state - Game
  * @param {Extract<ConcordatIntent, { kind: 'buildShip' }>} intent - Order
  * @return {void}
@@ -59,7 +59,7 @@ export const moveShip = (
 }
 
 /**
- * Load troops on a transport and let it sail
+ * Load troops on a transport & let it sail
  * @param {ConcordatState} state - Game
  * @param {Extract<ConcordatIntent, { kind: 'sail' }>} intent - Order
  * @return {void}

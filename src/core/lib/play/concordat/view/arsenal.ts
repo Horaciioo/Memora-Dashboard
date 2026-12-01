@@ -77,7 +77,7 @@ export const weaponsOpenAt = (client: ConcordatClientState): number =>
   client.pickEnd + ticksOf(weapons.unlockMinutes * 60)
 
 /**
- * Stock of my nation and the ceiling my silos hold
+ * Stock of my nation & the ceiling my silos hold
  * @param {ConcordatClientState} client - Game
  * @return {{ missiles: number; heavy: number; cap: number }} - Stock
  */
@@ -131,7 +131,7 @@ export const siloFor = (
 }
 
 /**
- * Tick from which batteries and aircraft may work
+ * Tick from which batteries & aircraft may work
  * @param {ConcordatClientState} client - Game
  * @return {number} - Tick
  */
@@ -140,7 +140,7 @@ export const airOpenAt = (client: ConcordatClientState): number =>
   client.pickEnd + ticksOf(air.unlockMinutes * 60)
 
 /**
- * Nearest battery of mine that is loaded and reaches a tile
+ * Nearest battery of mine that is loaded & reaches a tile
  * @param {ConcordatClientState} client - Game
  * @param {number} tile - Target
  * @return {ConcordatBuildingRow | null} - Battery

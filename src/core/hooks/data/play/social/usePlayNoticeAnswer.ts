@@ -12,9 +12,9 @@ import { ROUTES } from '@/declarations/navigation'
 import type { PlayNoticeView } from '@/types/games/play/notices'
 
 /**
- * Take the main gesture of a news and go there, or close it
+ * Take the main gesture of a news & go there, or close it
  * @param {PlayNoticeView} notice - News
- * @return {Object} - Gestures and pending flag
+ * @return {Object} - Gestures & pending flag
  */
 
 export const usePlayNoticeAnswer = (notice: PlayNoticeView) => {

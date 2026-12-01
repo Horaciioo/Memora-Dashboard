@@ -1,5 +1,5 @@
 /**
- * Celebrations of a quest, a trophy and a level: one overlay, three scenes
+ * Celebrations of a quest, a trophy & a level: one overlay, three scenes
  * @type {Record<string, string>}
  */
 
@@ -12,7 +12,7 @@ export const PLAY_CELEBRATION_UI = {
   name: 'play-cele-text text-[clamp(1.5rem,5dvh,2.5rem)] leading-none font-black text-[var(--play-ink)] [text-shadow:0_0.15rem_0_var(--play-drop)]',
   sub: 'play-cele-text max-w-[min(24rem,80vw)] text-[clamp(0.85rem,2dvh,1.05rem)] leading-snug font-bold text-[var(--play-ink-soft)]',
   stage: 'relative grid size-[clamp(9rem,26dvh,15rem)] place-items-center',
-  // Quest: round gold seal with a check, rings and sparks
+  // Quest: round gold seal with a check, rings & sparks
   seal: 'play-cele-seal relative grid size-[62%] place-items-center rounded-full bg-[var(--play-gold)] text-[var(--play-night)] shadow-[inset_0_-0.5rem_0_rgb(0_0_0/0.16)]',
   sealGlyph: 'size-[55%]',
   ring: 'play-cele-ring absolute inset-[19%] rounded-full border-4 border-[var(--play-gold)]',
@@ -26,7 +26,7 @@ export const PLAY_CELEBRATION_UI = {
   medalGlyph: 'size-[58%]',
   shine:
     'play-cele-shine absolute inset-y-0 -left-1/2 w-1/3 [background:linear-gradient(90deg,transparent,rgb(255_255_255/0.5),transparent)]',
-  // Level: shockwaves and a number that lands
+  // Level: shockwaves & a number that lands
   wave: 'play-cele-wave absolute inset-[22%] rounded-full border-[0.35rem] border-[var(--play-key)]',
   number:
     'play-cele-number relative text-[clamp(6rem,30dvh,13rem)] leading-none font-black text-[var(--play-ink)] tabular-nums [text-shadow:0_0.4rem_0_var(--play-drop)]',

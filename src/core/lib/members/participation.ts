@@ -15,7 +15,7 @@ export interface CreatorMark {
 /**
  * Creator fields of a line
  * @param {CreatorMark | null} creator - Creator, none when unknown
- * @return {Pick<MemberParticipation, 'youtuberName' | 'youtuberAvatar'>} - Name and portrait
+ * @return {Pick<MemberParticipation, 'youtuberName' | 'youtuberAvatar'>} - Name & portrait
  */
 
 const creatorOf = (
@@ -113,7 +113,7 @@ const recruitmentRoles = (row: RecruitmentParticipationRow): ParticipationRole[]
 }
 
 /**
- * Whether the seats of a session are temporary, and whether their access was taken back
+ * Whether the seats of a session are temporary, & whether their access was taken back
  * @param {SeatFlags[]} seats - Session-level seats of the member
  * @return {Pick<MemberParticipation, 'isTemporary' | 'isRevoked'>} - Flags of the line
  */

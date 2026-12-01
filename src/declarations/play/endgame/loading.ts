@@ -8,7 +8,7 @@ export const PLAY_LOADING = {
   hint: 'Ça peut prendre un moment.',
   // Rotation of the tips at the bottom
   tipMs: 4500,
-  // Cover and reveal of the squares
+  // Cover & reveal of the squares
   // Two salves of squares, each spreading over waveMs, then popMs for the last square
   curtain: { columns: 12, rows: 8, waveMs: 900, popMs: 260, exitPadMs: 150 },
   brand: 'Memora Play',

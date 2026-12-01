@@ -20,7 +20,7 @@ export interface PlayInviteAnchorProps extends Omit<PlayInvitePickerProps, 'onDo
 
 /**
  * Any trigger opening the invite picker under it
- * @param {PlayInviteAnchorProps} props - Trigger and picker props
+ * @param {PlayInviteAnchorProps} props - Trigger & picker props
  * @return {JSX.Element}
  */
 

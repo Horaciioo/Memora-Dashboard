@@ -39,7 +39,7 @@ const BLADES = Array.from({ length: propeller.blades }, (_, index) => ({
  * @param {number} [props.heading] - Wind angle, zero toward +z
  * @param {number} [props.size] - Radius gain
  * @param {number} [props.direction] - Turn sign
- * @param {() => number} [props.presence] - Zero to one, grows and fades
+ * @param {() => number} [props.presence] - Zero to one, grows & fades
  * @return {JSX.Element}
  */
 
@@ -74,7 +74,7 @@ export const GolfPropeller = ({
   return (
     <group ref={root} position={position} scale={size}>
       <group rotation={[0, heading, 0]}>
-        {/* Foot and post */}
+        {/* Foot & post */}
         <mesh position={[0, propeller.foot / 2, 0]}>
           <cylinderGeometry
             args={[propeller.radius * 0.32, propeller.radius * 0.4, propeller.foot, 20]}

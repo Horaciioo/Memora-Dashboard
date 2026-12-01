@@ -1,5 +1,5 @@
 /**
- * Ground grid and the glow round resting balls, sizes in metres
+ * Ground grid & the glow round resting balls, sizes in metres
  * @type {Object}
  */
 
@@ -18,10 +18,10 @@ export const GOLF_SCENE_GROUND = {
       radius: 0.95,
       amplitude: 0.3,
       period: 2.4,
-      // Strength of the own ball and of the others
+      // Strength of the own ball & of the others
       mine: 0.85,
       other: 0.45,
-      // Seconds to light up and to fade when the ball rolls
+      // Seconds to light up & to fade when the ball rolls
       lightUp: 0.5,
       fadeOut: 0.12,
       // Soft edge, in cells

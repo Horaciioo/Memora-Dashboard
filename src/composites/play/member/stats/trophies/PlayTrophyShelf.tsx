@@ -16,7 +16,7 @@ export interface PlayTrophyShelfProps {
 
 /**
  * One shelf of the collection, closed on a phone until touched
- * @param {PlayTrophyShelfProps} props - Head and trophies
+ * @param {PlayTrophyShelfProps} props - Head & trophies
  * @return {JSX.Element}
  */
 

@@ -46,7 +46,7 @@ const RiseKey = ({ sign, onRise }: { sign: 1 | -1; onRise: (sign: number) => voi
 
 /**
  * Spectator picks the followed ball, or flies freely
- * @param {GolfWatchPickerProps} props - Players and gestures
+ * @param {GolfWatchPickerProps} props - Players & gestures
  * @return {JSX.Element}
  */
 

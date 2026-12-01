@@ -13,7 +13,7 @@ import { cn } from '@/utils/classnames'
 
 // Grid the chart is drawn on
 const GRID = { width: 160, height: 100 }
-// Room between a part and the bubble beside it
+// Room between a part & the bubble beside it
 const BUBBLE_GAP = 4
 
 export interface OrgChartProps {

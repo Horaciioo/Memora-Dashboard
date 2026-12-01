@@ -202,7 +202,7 @@ const unloadIfAlone = (room: DocRoom, topic: string): void => {
 }
 
 /**
- * Seat removal, document written and freed once alone
+ * Seat removal, document written & freed once alone
  * @param {string} topic - Room topic
  * @param {RealtimeConnection} connection - Socket
  * @return {Promise<void>} - Left

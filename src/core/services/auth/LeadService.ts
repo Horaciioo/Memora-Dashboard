@@ -37,7 +37,7 @@ export const readAnchors = async (youtuberId: string): Promise<LeadAnchor[]> => 
 }
 
 /**
- * Administration of one creator: every Admin and Responsable attached to it or anchored on it
+ * Administration of one creator: every Admin & Responsable attached to it or anchored on it
  * @param {string} youtuberId - Creator identifier
  * @return {Promise<LeadAnchor[]>} - Admins first, then responsables
  */

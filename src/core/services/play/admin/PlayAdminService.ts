@@ -68,7 +68,7 @@ export const integerOf = (
 /**
  * Play state of a member, for the Admin tab
  * @param {string} accountId - Member
- * @return {Promise<PlayAdminState>} - Profile and current game
+ * @return {Promise<PlayAdminState>} - Profile & current game
  */
 
 export const readPlayAdmin = async (accountId: string): Promise<PlayAdminState> => {
@@ -146,7 +146,7 @@ export const writeBonus = async (
  * Give or take XP on a game or on the global line
  * @param {AdminActor} actor - Lead acting
  * @param {string} accountId - Member
- * @param {Record<string, unknown>} raw - Body with game and amount
+ * @param {Record<string, unknown>} raw - Body with game & amount
  * @return {Promise<object>} - Play state afterwards
  */
 
@@ -179,7 +179,7 @@ export const adjustPlayXp = async (
  * Put a member at a level on a game
  * @param {AdminActor} actor - Lead acting
  * @param {string} accountId - Member
- * @param {Record<string, unknown>} raw - Body with game and level
+ * @param {Record<string, unknown>} raw - Body with game & level
  * @return {Promise<object>} - Play state afterwards
  */
 
@@ -284,7 +284,7 @@ export const removeFromPlay = async (actor: AdminActor, accountId: string) => {
  * Correct the record of a game
  * @param {AdminActor} actor - Lead acting
  * @param {string} accountId - Member
- * @param {Record<string, unknown>} raw - Body with game and counters
+ * @param {Record<string, unknown>} raw - Body with game & counters
  * @return {Promise<object>} - Play state afterwards
  */
 

@@ -55,7 +55,7 @@ export interface ReviewDesk {
 /**
  * Drive the check-in of one junior inside a flow
  * @param {string} juniorId - Junior identifier
- * @return {ReviewDesk} - Rows and mutations
+ * @return {ReviewDesk} - Rows & mutations
  */
 
 export const useReviewDesk = (juniorId: string): ReviewDesk => {

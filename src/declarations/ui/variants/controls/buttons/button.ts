@@ -21,7 +21,7 @@ export const BUTTON_STYLES = {
     'rounded-[var(--radius-md)] md:rounded-full bg-[var(--color-brand-600)] px-4 py-2 text-[var(--color-on-brand)] hover:bg-[var(--color-brand-700)] active:brightness-95',
   secondary:
     'rounded-[var(--radius-md)] md:rounded-full border border-[var(--color-border-strong)] bg-[var(--color-background)] px-3 py-2 hover:bg-[var(--color-surface-sunken)]',
-  // Same box as the toolbar's icon buttons and menus
+  // Same box as the toolbar's icon buttons & menus
   toolbar:
     'h-9 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] px-3 hover:border-[var(--color-border-strong)]',
   ghost:

@@ -17,7 +17,7 @@ import { PlayMessageKinds, PlayStatuses } from '@/utils/constants/games/play'
 import type { PlayBotKindName } from '@/utils/constants/games/play'
 
 /**
- * Bot account of a level and callsign, made once
+ * Bot account of a level & callsign, made once
  * @param {Prisma.TransactionClient} tx - Transaction
  * @param {PlayBotKindName} level - Level
  * @param {number} index - Callsign index

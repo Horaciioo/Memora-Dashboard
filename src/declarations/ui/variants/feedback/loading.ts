@@ -41,7 +41,7 @@ export const BRAND_LOADER = {
 
 export const PAGE_SKELETON = {
   page: 'flex flex-col gap-8',
-  // Banner stand-in and its title
+  // Banner stand-in & its title
   bannerFill: 'absolute inset-0',
   bannerTitle: 'h-8 w-56 max-w-full',
   stack: 'flex flex-col gap-3',

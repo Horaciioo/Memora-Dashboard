@@ -9,7 +9,7 @@ export interface InlineTextProps {
   value: string
   disabled?: boolean
   maxLength?: number
-  // Shared by the text and its input
+  // Shared by the text & its input
   className?: string
   // Shown greyed while the value is empty
   placeholder?: string
@@ -22,7 +22,7 @@ export interface InlineTextProps {
  * @param {string} value - Current text
  * @param {boolean} [disabled] - Blocks editing
  * @param {number} [maxLength] - Longest accepted text
- * @param {string} [className] - Classes shared by the text and the input
+ * @param {string} [className] - Classes shared by the text & the input
  * @param {string} [placeholder] - Greyed text while empty
  * @param {(value: string) => Promise<boolean>} onCommit - Persists the new text
  * @return {JSX.Element}

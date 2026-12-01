@@ -31,7 +31,7 @@ const HINT_OPTIONS = [
 
 /**
  * Rules picked before a Croquis game opens
- * @param {PlaySetupProps} props - Drawer state and handlers
+ * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */
 

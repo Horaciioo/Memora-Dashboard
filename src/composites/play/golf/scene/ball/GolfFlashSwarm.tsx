@@ -22,7 +22,7 @@ interface Waypoint {
 
 /**
  * Rainbow cubes streaming behind a flashed ball for the whole stroke
- * @param {Object} props - Ball and motion
+ * @param {Object} props - Ball & motion
  * @param {RefObject<Group | null>} props.target - Ball group
  * @param {RefObject<GolfMotion>} props.motionRef - Motion
  * @param {string} props.id - Ball account

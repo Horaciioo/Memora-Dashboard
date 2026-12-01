@@ -36,7 +36,7 @@ export const CandidateTimelineBody = ({ states, onToggle }: CandidateTimelinePro
 
 /**
  * Timeline in its own box, under the identity rail
- * @param {CandidateTimelineProps} props - States and handlers
+ * @param {CandidateTimelineProps} props - States & handlers
  * @return {JSX.Element}
  */
 

@@ -16,7 +16,7 @@ export interface CandidateManagementTabProps {
 }
 
 /**
- * Form identifier and blacklist of a candidate
+ * Form identifier & blacklist of a candidate
  * @param {CandidateView} candidate - Applicant followed
  * @param {RecordFile} record - Inline state of their fields
  * @return {JSX.Element}
@@ -33,7 +33,7 @@ export const CandidateManagementTab = ({ candidate, record }: CandidateManagemen
       field: fields.candidate.find((field) => field.name === 'formId')!,
       display: typeof formId === 'string' && formId !== '' ? formId : null,
     },
-    // Responsables and above only
+    // Responsables & above only
     ...(can.manage
       ? [
           {

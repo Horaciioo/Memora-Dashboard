@@ -26,7 +26,7 @@ export const writePlayPlace = (state: PlayPlaceState['state'], sessionId: string
 /**
  * Read a place reported in the Play room
  * @param {string | null} place - Reported place
- * @return {PlayPlaceState | null} - State and game, null when in the hub
+ * @return {PlayPlaceState | null} - State & game, null when in the hub
  */
 
 export const readPlayPlace = (place: string | null): PlayPlaceState | null => {

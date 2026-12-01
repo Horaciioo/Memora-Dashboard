@@ -1,6 +1,6 @@
 /**
- * Cabaret neon of the Suspens hub, card and tile
- * Gallows and figure drawn around the gallows foot at 0 0
+ * Cabaret neon of the Suspens hub, card & tile
+ * Gallows & figure drawn around the gallows foot at 0 0
  * @type {object}
  */
 

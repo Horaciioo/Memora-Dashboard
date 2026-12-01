@@ -241,7 +241,7 @@ export const mobileToneOfEntry = (
 export const layerOfEntry = (
   entry: Pick<CalendarEntry, 'source' | 'slot' | 'category'>
 ): CalendarLayerName => {
-  // The slots and the period of the annual reviews are a calendar of their own
+  // The slots & the period of the annual reviews are a calendar of their own
   if (entry.slot) return CalendarLayers.Annual
   if (entry.source === CalendarSources.Entry && entry.category === 'Lives') {
     return CalendarLayers.Lives

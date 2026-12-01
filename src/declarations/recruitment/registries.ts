@@ -64,7 +64,7 @@ export const PLATFORM_OF_TRADE: Readonly<Record<string, RecruitmentPlatformName>
 }
 
 /**
- * Hours a recruitment opens and closes at, on its first and last day
+ * Hours a recruitment opens & closes at, on its first & last day
  * @type {readonly [string, string]}
  */
 

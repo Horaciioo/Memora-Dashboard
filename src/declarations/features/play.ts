@@ -25,7 +25,7 @@ const GAME_FEATURES: FeatureDefinition[] = PLAY_GAMES.list.map((game) => ({
 }))
 
 /**
- * Memora Play: the hub, its games, sub-pages and systems
+ * Memora Play: the hub, its games, sub-pages & systems
  * @type {FeatureDefinition[]}
  */
 

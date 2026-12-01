@@ -43,7 +43,7 @@ const changeOf = (clock: GolfPowerClock, now: number) => {
 
 /**
  * Squares bursting out of a ball a power lands on, a smaller puff when it wears off, tinted bonus or malus
- * @param {Object} props - Ball and colours
+ * @param {Object} props - Ball & colours
  * @param {RefObject<Group | null>} props.target - Ball drawn
  * @param {RefObject<GolfPowerClock>} props.clockRef - Power times of the ball
  * @param {GolfPaint} props.paint - Colours

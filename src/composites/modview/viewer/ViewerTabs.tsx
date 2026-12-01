@@ -14,7 +14,7 @@ export interface ViewerTabsProps<Key extends string> {
 
 /**
  * Tab strip of the viewer card, a box gliding under the open one
- * @param {ViewerTabsProps<Key>} props - Tabs, open tab and change handler
+ * @param {ViewerTabsProps<Key>} props - Tabs, open tab & change handler
  * @return {JSX.Element}
  */
 

@@ -29,7 +29,7 @@ import { useFeatures } from '@/managers/front-end/FeaturesManager'
 import type { MobilePageKey } from '@/types/live/preferences'
 import type { ModViewState, ModViewWindow } from '@/types/live/modview'
 
-// Title and glyph of each page
+// Title & glyph of each page
 const PAGE_TITLES: Record<MobilePageKey, string> = {
   settings: COPY.pageSettings,
   team: COPY.pageTeam,
@@ -49,7 +49,7 @@ export interface MobileModViewProps {
   state: ModViewState
   gate: GateCheck
   onAct: ActRunner
-  // Windows this platform and seat can open
+  // Windows this platform & seat can open
   windows: ModViewWindow[]
   render: (id: ModViewWindow) => ReactNode
   suggest: SuggestionListProps
@@ -64,7 +64,7 @@ export interface MobileModViewProps {
 }
 
 /**
- * Mod View of a phone: one page at a time, slid left and right around the live chat
+ * Mod View of a phone: one page at a time, slid left & right around the live chat
  * @param {MobileModViewProps} props - Mod View props
  * @return {JSX.Element | null}
  */

@@ -10,7 +10,7 @@ import type { CommentView } from '@/types/content/comments'
 import type { FieldIssue, FormValues } from '@/types/content/forms'
 
 /**
- * Remarks of one record and their mutations
+ * Remarks of one record & their mutations
  * @typedef {Object} CommentsState
  * @property {CommentView[]} comments - Remarks, newest last
  * @property {boolean} isSaving - Mutation in flight
@@ -37,7 +37,7 @@ export interface CommentsState {
  * @param {string} addPath - Route a remark is posted to
  * @param {(id: string) => string} removePath - Route a remark is dropped from
  * @param {boolean} [canPin] - The record keeps pinned remarks, the same route takes the pin
- * @return {CommentsState} - State and mutations
+ * @return {CommentsState} - State & mutations
  */
 
 export const useComments = (

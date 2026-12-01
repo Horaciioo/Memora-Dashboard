@@ -6,7 +6,7 @@
 export const MODVIEW_USER = {
   panel:
     'course-pop absolute inset-y-0 right-0 z-40 flex w-full max-w-sm flex-col overflow-hidden rounded-[var(--radius-sm)] bg-[var(--twitch-background)] shadow-[var(--shadow-md)]',
-  // Takes the column of the sanctions and the watch list, never the chat
+  // Takes the column of the sanctions & the watch list, never the chat
   docked:
     'relative flex min-h-0 shrink-0 flex-col overflow-hidden rounded-[var(--radius-sm)] bg-[var(--twitch-background)] transition-[width] duration-300 ease-out motion-reduce:transition-none',
   close: 'absolute top-2 right-2',
@@ -69,9 +69,9 @@ export const MODVIEW_USER = {
     'col-span-2 bg-[color-mix(in_oklab,var(--color-info)_40%,var(--twitch-head))] text-[var(--color-ink)] hover:brightness-110',
   actionWide: 'col-span-2',
   lock: 'text-xs text-[var(--twitch-muted)]',
-  // Situation: figures and gestures scroll above, the lists take the rest
+  // Situation: figures & gestures scroll above, the lists take the rest
   situation: 'flex flex-1 flex-col',
-  // Metrics and open tab scroll together
+  // Metrics & open tab scroll together
   scroll: 'flex min-h-0 flex-1 flex-col overflow-y-auto',
   gestures: 'flex flex-col gap-8 px-4 pb-8',
   statRow: 'flex items-center justify-center gap-1.5',
@@ -134,7 +134,7 @@ export const MODVIEW_HISTORY = {
 } as const
 
 /**
- * Inspect Mod card and Focus banner
+ * Inspect Mod card & Focus banner
  * @type {Record<string, string>}
  */
 

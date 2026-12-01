@@ -48,7 +48,7 @@ const DECK = Object.fromEntries(
 ) as Record<StopGoCardKey, number>
 
 /**
- * Stop and Go settings
+ * Stop & Go settings
  * @type {Object}
  */
 

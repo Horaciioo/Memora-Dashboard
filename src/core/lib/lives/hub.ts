@@ -13,7 +13,7 @@ export interface Trend {
  * Way a figure moved against the period before
  * @param {number} value - Latest period
  * @param {number} previous - Period before
- * @return {Trend} - Direction and share
+ * @return {Trend} - Direction & share
  */
 
 export const trendOf = (value: number, previous: number): Trend => {

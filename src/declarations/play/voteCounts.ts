@@ -37,7 +37,7 @@ export const voteCountsOf = (game: string, key: string, fallback: number[]): num
 export interface CountCopy {
   title: string
   lead: string
-  // Card name and line for a number
+  // Card name & line for a number
   label: (count: number) => string
   hint: (count: number) => string
 }

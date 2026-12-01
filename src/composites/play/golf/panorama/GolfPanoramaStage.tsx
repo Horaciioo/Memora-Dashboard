@@ -18,7 +18,7 @@ const { panorama, light, sun } = GOLF_SCENE
 const clock = (): number => performance.now() / SECOND_MS
 
 /**
- * Camera high over the whole map, swaying and pushing in slowly unless still
+ * Camera high over the whole map, swaying & pushing in slowly unless still
  * @param {Object} props - Framing
  * @param {Vector3} props.center - Middle of the map
  * @param {number} props.distance - Closest distance from the middle
@@ -60,7 +60,7 @@ const PanoramaCamera = ({
 }
 
 /**
- * Every hole of a course laid out side by side, lit and framed from above
+ * Every hole of a course laid out side by side, lit & framed from above
  * @param {Object} props - Course
  * @param {string} props.course - Course key
  * @param {boolean} [props.isStill] - Fixed view

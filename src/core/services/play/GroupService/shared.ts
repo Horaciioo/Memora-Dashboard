@@ -74,7 +74,7 @@ export const tellGroup = (group: LoadedGroup, extra: string[] = []): Promise<voi
   ])
 
 /**
- * Name as typed, trimmed and bounded
+ * Name as typed, trimmed & bounded
  * @param {Record<string, unknown>} raw - Body
  * @return {string} - Name
  */

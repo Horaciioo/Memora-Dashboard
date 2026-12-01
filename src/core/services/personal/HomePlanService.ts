@@ -19,7 +19,7 @@ const LEFT_OUT: CalendarSourceName[] = [CalendarSources.Birthday, CalendarSource
  * whether a continuation exists
  * @param {SessionUser} session - Signed-in member
  * @param {PermissionHelpers} access - Permission helpers
- * @param {{ days?: number, limit?: number }} [window] - Days looked at and entries kept, the home's own by default
+ * @param {{ days?: number, limit?: number }} [window] - Days looked at & entries kept, the home's own by default
  * @return {Promise<HomePlanned[]>} - Coming entries, soonest first
  */
 

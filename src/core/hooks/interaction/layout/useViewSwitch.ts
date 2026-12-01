@@ -12,7 +12,7 @@ import { useNotifications } from '@/managers/infrastructure/Network/Notification
  * Change of view with its toast: the view shown at once, the server following
  * @param {NavigationViewName} view - View in force
  * @param {Record<NavigationViewName, MemberRoleName>} roles - Role standing for each view
- * @return {{ shown: NavigationViewName, isSwitching: boolean, switchTo: (next: NavigationViewName) => void }} - State and trigger
+ * @return {{ shown: NavigationViewName, isSwitching: boolean, switchTo: (next: NavigationViewName) => void }} - State & trigger
  */
 
 export const useViewSwitch = (

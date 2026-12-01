@@ -62,7 +62,7 @@ export const askCreator: ScenarioStep = async () => {
 
 /**
  * Keep the creator picked
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Creator
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -75,7 +75,7 @@ export const creatorAnswer: ScenarioStep = async (context, answer) => ({
 
 /**
  * Ask the post, among those the creator holds
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Question, or why not
  */
 
@@ -92,7 +92,7 @@ export const askJob: ScenarioStep = async (context) => {
 
 /**
  * Keep the post picked
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Post
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -105,7 +105,7 @@ export const jobAnswer: ScenarioStep = async (context, answer) => ({
 
 /**
  * Ask the days of the campaign
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Calendar
  */
 
@@ -117,7 +117,7 @@ export const askPeriod: ScenarioStep = async (context) => ({
 
 /**
  * Check the days, then recap
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - "start/end"
  * @return {Promise<ScenarioMove>} - Recap, or another try
  */

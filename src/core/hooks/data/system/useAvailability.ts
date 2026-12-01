@@ -11,7 +11,7 @@ import type { AvailabilityName } from '@/utils/constants/organisation/availabili
 
 /**
  * Pick online, offline or do not disturb, the session read again
- * @return {{ isSaving: boolean, choose: (value: AvailabilityName) => Promise<void> }} - State and pick
+ * @return {{ isSaving: boolean, choose: (value: AvailabilityName) => Promise<void> }} - State & pick
  */
 
 export const useAvailability = () => {

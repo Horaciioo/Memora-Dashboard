@@ -10,7 +10,7 @@ import { pickedOptions } from '@/core/lib/forms/options'
 import { RECRUITMENT_ENTITY } from '@/declarations/recruitment/copy'
 
 /**
- * Inline record of the open session and the entries built on it
+ * Inline record of the open session & the entries built on it
  * @typedef {Object} SessionRecord
  * @property {RecordFile} record - Inline state of the session fields
  * @property {(name: string) => ReturnType<typeof useRecruitmentState>['fields']['session'][number]} fieldFor - Declaration of a field
@@ -31,7 +31,7 @@ const portraits = (list: { id: string; name: string; src?: string | null }[]) =>
 
 /**
  * Record of the session, shared by the tabs editing it
- * @return {SessionRecord} - Record and entry builders
+ * @return {SessionRecord} - Record & entry builders
  */
 
 export const useSessionRecord = (): SessionRecord => {

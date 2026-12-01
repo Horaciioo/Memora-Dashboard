@@ -39,7 +39,7 @@ export const AGENDA_VARIANTS = {
   endWeek: ['C’est tout pour cette semaine.', 'Voilà pour ta semaine.'],
   calmDay: ['Rien de pressé aujourd’hui, ta journée est calme.', 'Rien ne t’attend aujourd’hui.'],
   calmWeek: ['Rien de pressé cette semaine, elle est calme.', 'Rien ne t’attend cette semaine.'],
-  // One kind of fact asked for alone, and nothing to say
+  // One kind of fact asked for alone, & nothing to say
   calmFocus: {
     tasks: ['Rien ne t’attend pour l’instant.', 'Ta liste est vide, bravo.'],
     late: ['Rien n’est en retard, tout est à jour.', 'Aucun retard de ton côté.'],

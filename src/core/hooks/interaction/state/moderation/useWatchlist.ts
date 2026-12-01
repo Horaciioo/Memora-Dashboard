@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ChatMessage, Chatter } from '@/types/live/chat'
 
 /**
- * Viewers under watch and the lines they write
+ * Viewers under watch & the lines they write
  * @typedef {Object} Watchlist
  * @property {Chatter[]} watched - Viewers followed
  * @property {ChatMessage[]} lines - Their lines, oldest first

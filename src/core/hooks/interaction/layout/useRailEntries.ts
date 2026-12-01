@@ -8,7 +8,7 @@ import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import type { ViewContext } from '@/types/people/access'
 
 /**
- * Shortcuts and groups the rail and the phone sheet both draw
+ * Shortcuts & groups the rail & the phone sheet both draw
  * @param {ViewContext} viewContext - View resolved server-side
  * @return {{ shortcuts: ShortcutEntry[], groups: ReturnType<typeof visibleNavGroups> }} - Entries on screen
  */

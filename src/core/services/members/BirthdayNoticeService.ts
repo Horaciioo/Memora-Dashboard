@@ -17,7 +17,7 @@ const PRESENT = {
 } satisfies Prisma.AccountWhereInput
 
 /**
- * Responsables and moderators sharing a creator
+ * Responsables & moderators sharing a creator
  * @param {string[]} youtuberIds - Creators of the celebrated member
  * @return {Promise<string[]>} - Account identifiers
  */
@@ -96,7 +96,7 @@ export const runBirthdayNotices = async (now: Date = new Date()): Promise<void> 
       alreadyTold(member.id, now),
     ])
 
-    // As actor, the member lends their portrait and is never a recipient
+    // As actor, the member lends their portrait & is never a recipient
     await notify({
       kind: 'BirthdayToday',
       recipients: audience.filter((id) => !told.has(id)),

@@ -5,7 +5,7 @@ import { PLAY_HUB } from '@/declarations/ui/variants'
 const ID = 'bomb-hub'
 const { bomb, fuse, cycle, rays, stamps } = BOMB_PRINT.banner
 const DUR = `${cycle}s`
-// Burn, shake, blast and rebirth along one cycle
+// Burn, shake, blast & rebirth along one cycle
 const TIMES = { burnt: 0.84, shake: [0.82, 0.88], blast: [0.88, 0.95], back: 0.97 }
 const STAR = 'M0 -26L6 -6L26 0L6 6L0 26L-6 6L-26 0L-6 -6Z'
 

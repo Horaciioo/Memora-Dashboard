@@ -64,7 +64,7 @@ h4,
   border-radius: var(--radius-sm);
 }
 
-/* Fields: a darker edge and a faint halo, no outline */
+/* Fields: a darker edge & a faint halo, no outline */
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {

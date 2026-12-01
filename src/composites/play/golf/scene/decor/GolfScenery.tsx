@@ -26,7 +26,7 @@ const skyDome = (paint: GolfPaint): SphereGeometry => {
   const shade = new Color()
   const colors: number[] = []
   for (let index = 0; index < positions.count; index += 1) {
-    // Horizon on the equator, sky above and below
+    // Horizon on the equator, sky above & below
     const share = Math.abs(positions.getY(index) / sky.radius)
     shade.lerpColors(paint.horizon, paint.sky, Math.sqrt(share))
     colors.push(shade.r, shade.g, shade.b)
@@ -97,8 +97,8 @@ const Stars = ({ hole }: { hole: GolfHole }) => {
 }
 
 /**
- * Sky and floating islets around the course
- * @param {Object} props - Hole and colours
+ * Sky & floating islets around the course
+ * @param {Object} props - Hole & colours
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours
  * @param {GolfThemeName} props.theme - Map theme

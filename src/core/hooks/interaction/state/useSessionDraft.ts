@@ -56,7 +56,7 @@ const parse = <T>(text: string | null): T | null => {
  * Value kept in the tab's session storage so a reload loses nothing
  * @param {string} key - Storage key
  * @param {T} initial - Value when nothing is kept, a stable reference
- * @return {[T, (next: T | ((current: T) => T)) => void, () => void]} - Value, setter and eraser
+ * @return {[T, (next: T | ((current: T) => T)) => void, () => void]} - Value, setter & eraser
  */
 
 export const useSessionDraft = <T extends object>(

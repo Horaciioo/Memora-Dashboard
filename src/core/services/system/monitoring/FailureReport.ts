@@ -17,7 +17,7 @@ const lastKept = new Map<string, number>()
 
 /**
  * Check a failure was kept lately
- * @param {string} key - Route and message
+ * @param {string} key - Route & message
  * @return {boolean} - Already in the journal
  */
 

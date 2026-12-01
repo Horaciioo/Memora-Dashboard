@@ -23,7 +23,7 @@ import { useMenu } from '@/managers/front-end'
 import { cn } from '@/utils/classnames'
 
 /**
- * Actions of a moderator on a phone: rows to toggle and drag, a sheet to edit one
+ * Actions of a moderator on a phone: rows to toggle & drag, a sheet to edit one
  * @return {JSX.Element}
  */
 

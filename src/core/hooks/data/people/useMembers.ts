@@ -10,7 +10,7 @@ import type { FieldIssue, FormValues } from '@/types/content/forms'
 import type { MemberSummary } from '@/types/people/members'
 
 /**
- * Moderator list state and mutations
+ * Moderator list state & mutations
  * @typedef {Object} MembersCollection
  * @property {MemberSummary[]} members - Current rows
  * @property {boolean} isSaving - Mutation in flight
@@ -34,7 +34,7 @@ export interface MembersCollection {
 /**
  * Drive the moderator list
  * @param {MemberSummary[]} initialMembers - Rows resolved server-side
- * @return {MembersCollection} - State and mutations
+ * @return {MembersCollection} - State & mutations
  */
 
 export const useMembers = (initialMembers: MemberSummary[]): MembersCollection => {

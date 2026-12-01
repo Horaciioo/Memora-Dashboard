@@ -1,7 +1,7 @@
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 
 /**
- * Session tiles of the academy and the recruitments
+ * Session tiles of the academy & the recruitments
  * @type {Record<string, string>}
  */
 

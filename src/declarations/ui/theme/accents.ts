@@ -44,7 +44,7 @@ export const accentVars = (
 ): CSSProperties => ({ '--accent': accentColour(accent, fallback) }) as CSSProperties
 
 /**
- * Class set and custom property drawing one stored accent
+ * Class set & custom property drawing one stored accent
  * @typedef {Object} AccentPaint
  * @property {string} text - Foreground class
  * @property {string} soft - Tinted background class
@@ -61,7 +61,7 @@ export interface AccentPaint extends ToneStyles {
  * Paint a stored accent
  * @param {string | null | undefined} accent - Stored accent
  * @param {Tone} [fallback] - Tone used when no colour is stored
- * @return {AccentPaint} - Classes and custom property
+ * @return {AccentPaint} - Classes & custom property
  */
 
 export const accentPaint = (

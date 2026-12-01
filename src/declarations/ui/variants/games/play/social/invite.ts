@@ -26,7 +26,7 @@ export const PLAY_INVITE = {
   level:
     'rounded-lg bg-[var(--play-chip)] px-2.5 py-1 text-xs font-extrabold text-[var(--play-ink)] hover:bg-[var(--play-line)] disabled:opacity-50',
   foot: 'flex flex-col gap-2 border-t border-[var(--play-line)] pt-3',
-  // Everyone and spectator, side by side
+  // Everyone & spectator, side by side
   options: 'grid grid-cols-2 gap-2',
   option:
     'flex min-w-0 items-center justify-center gap-2 rounded-xl bg-[var(--play-chip)] px-3 py-2 text-xs font-extrabold text-[var(--play-ink-soft)] hover:text-[var(--play-ink)] disabled:opacity-50 aria-pressed:bg-[var(--play-key)] aria-pressed:text-[var(--play-key-ink)] md:text-sm',

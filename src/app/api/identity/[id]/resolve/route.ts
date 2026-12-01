@@ -4,7 +4,7 @@ import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import type { FieldDefinition } from '@/types/content/forms'
 import { Permissions } from '@/utils/constants/access/permissions'
 
-// Identifier and application the responsable confirmed
+// Identifier & application the responsable confirmed
 const RESOLVE_FIELDS: FieldDefinition[] = [
   {
     name: 'discordId',

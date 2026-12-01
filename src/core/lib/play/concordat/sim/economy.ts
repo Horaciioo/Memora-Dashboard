@@ -36,7 +36,7 @@ export const upkeepOf = (player: ConcordatPlayerState, cut = 0): number =>
   sim.upkeepPerTile * player.tiles * (1 + player.tiles / sim.upkeepScale) * (1 - Math.min(1, cut))
 
 /**
- * Gold per second from a flat base and the land, before buildings and trade
+ * Gold per second from a flat base & the land, before buildings & trade
  * @param {ConcordatPlayerState} player - Nation
  * @return {number} - Gold per second
  */

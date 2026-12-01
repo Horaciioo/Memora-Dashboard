@@ -37,7 +37,7 @@ export interface WorkPerson {
 }
 
 /**
- * Who touched a record and when
+ * Who touched a record & when
  * @typedef {Object} WorkAuthorship
  * @property {WorkPerson | null} createdBy - Who opened it
  * @property {string} createdAt - ISO creation

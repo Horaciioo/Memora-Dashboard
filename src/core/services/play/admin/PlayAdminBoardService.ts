@@ -22,7 +22,7 @@ const BATCH = 20
 
 /**
  * Every moderator with their global Play XP, richest first
- * @return {Promise<PlayAdminBoard>} - Rows and totals
+ * @return {Promise<PlayAdminBoard>} - Rows & totals
  */
 
 export const readPlayAdminBoard = async (): Promise<PlayAdminBoard> => {
@@ -124,7 +124,7 @@ const targetsOf = async (raw: unknown): Promise<string[]> => {
 /**
  * Give or take XP from some moderators, or all of them, on a game or the global line
  * @param {AdminActor} actor - Admin acting
- * @param {Record<string, unknown>} raw - Body with game, amount and the chosen accounts
+ * @param {Record<string, unknown>} raw - Body with game, amount & the chosen accounts
  * @return {Promise<number>} - Moderators touched
  */
 
@@ -168,7 +168,7 @@ export const adjustEveryonesXp = async (
 /**
  * Wipe the progression of some moderators: a game, the global bonus, or everything
  * @param {AdminActor} actor - Admin acting
- * @param {Record<string, unknown>} raw - Body with game and the chosen accounts
+ * @param {Record<string, unknown>} raw - Body with game & the chosen accounts
  * @return {Promise<number>} - Moderators touched
  */
 

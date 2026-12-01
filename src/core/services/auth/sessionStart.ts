@@ -11,7 +11,7 @@ import { ROUTES } from '@/declarations/navigation'
 import { AUTH_COPY } from '@/declarations/ui/copy/auth'
 
 /**
- * Open a session and hand its cookie to the browser
+ * Open a session & hand its cookie to the browser
  * @param {string} accountId - Account signing in
  * @param {NextRequest} request - Request carrying the origin
  * @return {Promise<void>} - Signed in

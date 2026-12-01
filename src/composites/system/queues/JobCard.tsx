@@ -20,7 +20,7 @@ const RUN_TONES: Record<'completed' | 'failed' | 'active', Tone> = {
 }
 
 /**
- * One job with its counters and latest runs
+ * One job with its counters & latest runs
  * @param {JobReport} job - Job report
  * @param {boolean} canRetry - Viewer may relaunch failures
  * @return {JSX.Element}

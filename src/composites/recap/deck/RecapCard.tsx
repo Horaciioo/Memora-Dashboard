@@ -32,7 +32,7 @@ const voiceOf = (target: string | null, hasActions: boolean): string => {
 }
 
 /**
- * One point of the recap, with Memora's line and the gestures she can do for the member
+ * One point of the recap, with Memora's line & the gestures she can do for the member
  * @param {DeckCard} card - Point
  * @return {JSX.Element}
  */

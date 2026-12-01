@@ -34,7 +34,7 @@ export const encodeMap = (map: ConcordatMap): Uint8Array => {
   const head = new TextEncoder().encode(JSON.stringify(meta))
   const body: number[] = []
 
-  // Runs of the same terrain and province
+  // Runs of the same terrain & province
   let run = 1
   for (let tile = 1; tile <= map.terrain.length; tile++) {
     const isSame =
@@ -89,7 +89,7 @@ export const decodeMap = (bytes: Uint8Array): ConcordatMap => {
     tile += size
   }
 
-  // Rebuild province sizes and centres
+  // Rebuild province sizes & centres
   const provinces: ConcordatProvince[] = meta.names.map((name, index) => ({
     id: index + 1,
     name,

@@ -19,7 +19,7 @@ export interface HandleLookupProps {
   onPick: (handle: string) => void
 }
 
-// Glyph and tone per verdict
+// Glyph & tone per verdict
 const VERDICT_LOOK = {
   found: { icon: ICONS.success, tone: HANDLE_LOOKUP_STYLES.found },
   missing: { icon: ICONS.failure, tone: HANDLE_LOOKUP_STYLES.missing },

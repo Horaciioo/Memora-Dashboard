@@ -31,7 +31,7 @@ export interface RoleDisplayTabProps {
 /**
  * Display tab — name
  * @param {AccessSelection} selection - Role or function on screen
- * @param {AccessCollection} access - Console state and mutations
+ * @param {AccessCollection} access - Console state & mutations
  * @param {() => void} onDeleted - Called once a function is removed
  * @return {JSX.Element}
  */

@@ -8,7 +8,7 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import type { BanDetail } from '@/types/live/actions'
 
 /**
- * Account and ban of a viewer who asked to be unbanned
+ * Account & ban of a viewer who asked to be unbanned
  * @param {string | null} liveId - Live, none off a real live
  * @param {string | null} chatterId - Viewer, none while nobody is picked
  * @return {{ detail: BanDetail | null }} - Detail, null while loading

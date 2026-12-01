@@ -35,7 +35,7 @@ export const overlayValue = (path: string): unknown => store().values.get(path)
 
 /**
  * Replace the loaded overlay
- * @param {[string, unknown][]} entries - Path and value pairs
+ * @param {[string, unknown][]} entries - Path & value pairs
  * @return {void} - Stored
  */
 

@@ -6,7 +6,7 @@ const SLOPE = 0.4
 const TOP = 11
 
 /**
- * Le Serré: a tube barely wider than a ball and a half, a plate in the middle, a scrum
+ * Le Serré: a tube barely wider than a ball & a half, a plate in the middle, a scrum
  * @return {GolfHoleLayout} - Hole
  */
 

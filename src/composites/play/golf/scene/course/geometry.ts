@@ -20,7 +20,7 @@ type Corner = [number, number]
 const QUAD = 18
 
 /**
- * Faces of a four sided column, top and sides apart
+ * Faces of a four sided column, top & sides apart
  * @param {Corner[]} corners - Four corners in order
  * @param {number[]} tops - Top height per corner
  * @param {number[]} bottoms - Bottom height per corner
@@ -83,7 +83,7 @@ const shoreOf = (pad: GolfPad, positions: number[]): number[] =>
   }).flat()
 
 /**
- * Lawn geometry with ground coordinates, and the water edge when given
+ * Lawn geometry with ground coordinates, & the water edge when given
  * @param {number[]} positions - Triangle positions
  * @param {number[]} [shore] - Distances to the slab sides
  * @return {BufferGeometry} - Geometry
@@ -191,7 +191,7 @@ export const isFlatBlock = (block: GolfBlock): boolean =>
   block.corners.every((corner) => Math.abs(corner - block.corners[0]) < 1e-4)
 
 /**
- * Meshes of a hole: lawn per surface, slab sides, rails and boxes
+ * Meshes of a hole: lawn per surface, slab sides, rails & boxes
  * @param {GolfHole} hole - Hole
  * @return {Object} - Geometries
  */
@@ -226,7 +226,7 @@ export const courseGeometry = (hole: GolfHole) => {
     sides.push(...faces.sides)
   }
 
-  // Rails and boxes
+  // Rails & boxes
   // Rail faces drop straight down with the wall, no ledge
   const seenRails = hole.walls.filter((wall) => wall.kind === 'rail' && !wall.isHidden)
   const rails = seenRails

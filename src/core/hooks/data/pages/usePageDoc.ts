@@ -22,7 +22,7 @@ const DEVICE = 'device'
  * @param {PageDetail} page - Page opened
  * @param {string} accountId - Signed-in account
  * @param {boolean} canWrite - Sends its changes
- * @return {{ shared: SharedDoc, status: DocLinkStatus }} - Document and save state
+ * @return {{ shared: SharedDoc, status: DocLinkStatus }} - Document & save state
  */
 
 export const usePageDoc = (page: PageDetail, accountId: string, canWrite: boolean) => {

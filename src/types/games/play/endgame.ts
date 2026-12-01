@@ -16,7 +16,7 @@ export interface PlayXpPart {
 }
 
 /**
- * Level standing before and after a game
+ * Level standing before & after a game
  * @typedef {Object} PlayRewardLadder
  */
 

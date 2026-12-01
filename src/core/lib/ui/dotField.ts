@@ -51,7 +51,7 @@ export const mixRgb = (from: Rgb, to: Rgb, amount: number): Rgb => [
 ]
 
 /**
- * Dot matrix whose dots light up toward the thumb and flicker on and off
+ * Dot matrix whose dots light up toward the thumb & flicker on & off
  * @param {Object} input - Frame
  * @param {CanvasRenderingContext2D} input.context - Drawing context, scaled to CSS pixels
  * @param {number} input.width - Field width
@@ -104,7 +104,7 @@ export const drawDotField = ({
       const spill = x > reach ? 0.75 * Math.exp(-(x - reach) / 60) : 0
       const ramp = Math.max(progress * progress * (3 - 2 * progress), spill)
 
-      // Each dot fades in and out at its own pace, a few stay dim
+      // Each dot fades in & out at its own pace, a few stay dim
       const pace = 2.6 + noise(column, row, 1) * 4.4
       const wave = 0.5 + 0.5 * Math.sin(time * pace + noise(column, row, 2) * 6.283)
       const breath = wave * wave

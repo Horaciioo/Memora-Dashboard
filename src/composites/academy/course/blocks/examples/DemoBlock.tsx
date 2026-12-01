@@ -48,8 +48,8 @@ const tagOf = (step: DemoStep): ReactNode => {
 }
 
 /**
- * Guided tour of the moderator view: the chat, the toolbar and a coach who says what to do at each
- * step. A step lights the line it is about, plays the gesture on it and may drop a new line in
+ * Guided tour of the moderator view: the chat, the toolbar & a coach who says what to do at each
+ * step. A step lights the line it is about, plays the gesture on it & may drop a new line in
  * @param {Object} props - Block
  * @return {JSX.Element}
  */

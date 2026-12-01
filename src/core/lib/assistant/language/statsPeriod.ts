@@ -6,7 +6,7 @@ import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import type { PeriodMatch } from '@/core/lib/assistant/language/period'
 
 /**
- * Window a figure is told over, and the one before it
+ * Window a figure is told over, & the one before it
  * @typedef {Object} StatsWindow
  * @property {string} start - First ISO day
  * @property {string} end - Last ISO day
@@ -64,7 +64,7 @@ const readLastDays = (tokens: AssistantToken[]): number | null => {
  * Read the window a figure is asked over, this month when nothing is said
  * @param {AssistantToken[]} tokens - Sentence words
  * @param {string} today - ISO day
- * @return {StatsWindow} - Window and the one before it
+ * @return {StatsWindow} - Window & the one before it
  */
 
 export const readStatsWindow = (tokens: AssistantToken[], today: string): StatsWindow => {

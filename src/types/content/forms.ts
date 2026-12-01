@@ -11,7 +11,7 @@ import type { StorageBucket } from '@/types/system/storage'
 export type FieldValue = string | number | boolean | string[] | null
 
 /**
- * Input shapes the form engine renders and validates
+ * Input shapes the form engine renders & validates
  * @type {string}
  */
 
@@ -175,7 +175,7 @@ export interface FieldAction {
  * @property {string} [includes] - Match a list holding this value
  * @property {boolean} [truthy] - Match on filled
  * @property {boolean} [negate] - Invert the match
- * @property {FieldCondition} [and] - Second rule that must hold too
+ * @property {FieldCondition} [&] - Second rule that must hold too
  */
 
 export interface FieldCondition {
@@ -259,7 +259,7 @@ export interface FieldNeed {
 }
 
 /**
- * Single declaration driving validation and rendering
+ * Single declaration driving validation & rendering
  * @typedef {Object} FieldDefinition
  * @property {string} name - Value key
  * @property {FieldKind} kind - Input shape
@@ -293,15 +293,15 @@ export interface FieldNeed {
  * @property {string} [notBefore] - Name of a date field this one can never precede
  * @property {FrozenRule[]} [frozen] - Rules under which the field is greyed with an explanation, it keeps the value it was handed
  * @property {ValueFrom | ValueFrom[]} [valueFrom] - Value the field takes from two others, one rule per pair
- * @property {FieldNeed} [needs] - Another field that must be filled first, this one is greyed and explains why until then
+ * @property {FieldNeed} [needs] - Another field that must be filled first, this one is greyed & explains why until then
  * @property {string} [slotFor] - Date field an option's slot fills, its end follows after the option's length
- * @property {FieldCondition} [lockedOnWhen] - Toggle forced on and frozen while this rule holds
+ * @property {FieldCondition} [lockedOnWhen] - Toggle forced on & frozen while this rule holds
  * @property {string} [hoursOffWhen] - Toggle that, once on, drops the hour of this date field
  * @property {FollowRule} [follows] - Date field this one trails by a delay until edited
  * @property {string} [ownerField] - Field whose picks narrow the owned options
  * @property {boolean} [withTime] - A date or day range starts with the hour of each end, the picker can drop it
  * @property {boolean} [dayOnly] - The picker never offers an hour
- * @property {[string, string]} [defaultTimes] - Hours a timed range starts and ends on
+ * @property {[string, string]} [defaultTimes] - Hours a timed range starts & ends on
  * @property {string} [alsoOwnedBy] - Second field whose pick narrows the owned options too
  * @property {Record<string, string[]>} [defaultPicks] - Options picked once an owner is chosen, by owner value
  * @property {boolean} [excludeOwned] - Options belonging to the picked owners are left out instead of kept
@@ -310,7 +310,7 @@ export interface FieldNeed {
  * @property {'menu' | 'list'} [presentation] - Choices as a menu or as a visible list
  * @property {[string, string]} [scaleLabels] - Captions of the two ends of a scale
  * @property {BusySlot[]} [busy] - Events a date field warns about
- * @property {boolean} [rich] - Label and hint written in markdown
+ * @property {boolean} [rich] - Label & hint written in markdown
  */
 
 export interface FieldDefinition {
@@ -319,7 +319,7 @@ export interface FieldDefinition {
   label: string
   placeholder?: string
   hint?: string
-  // Label and hint written in markdown
+  // Label & hint written in markdown
   rich?: boolean
   info?: string
   preset?: FieldPreset

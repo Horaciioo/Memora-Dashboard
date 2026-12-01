@@ -22,7 +22,7 @@ import type { ProjectionContext } from '@/core/services/calendar/projections/sha
 
 /**
  * Project the absences overlapping the window
- * @param {ProjectionContext} context - Window and permissions
+ * @param {ProjectionContext} context - Window & permissions
  * @return {Promise<CalendarEntry[]>} - Projected absences
  */
 
@@ -160,7 +160,7 @@ export const birthdaysBetween = async (
 
 /**
  * Project the birthdays falling inside the window
- * @param {ProjectionContext} context - Window and permissions
+ * @param {ProjectionContext} context - Window & permissions
  * @return {Promise<CalendarEntry[]>} - Projected birthdays
  */
 

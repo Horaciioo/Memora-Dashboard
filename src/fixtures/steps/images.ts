@@ -5,7 +5,7 @@ import { prisma, fx } from '../lib/client.ts'
 const FILE_ROUTE = '/api/files/'
 
 /**
- * Store one generated picture and return the URL the app serves it from
+ * Store one generated picture & return the URL the app serves it from
  * @param {string} bucket - Storage bucket
  * @param {string} svg - Picture source
  * @return {Promise<string>} - Served URL

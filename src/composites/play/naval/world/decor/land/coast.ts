@@ -14,7 +14,7 @@ import type { Outline } from '@/composites/play/naval/world/pen'
 const BANDS = 6
 
 /**
- * Lighthouse on its rock: striped tower, lantern and a soft beam out to sea
+ * Lighthouse on its rock: striped tower, lantern & a soft beam out to sea
  * @param {DecorScene} scene - Scene
  * @return {void}
  */
@@ -91,7 +91,7 @@ export const hullOf = (x: number, y: number, length: number, angle: number): Out
 }
 
 /**
- * Wreck half sunk: dark shape under the water, a rusted broken hull above, a mast stub and foam
+ * Wreck half sunk: dark shape under the water, a rusted broken hull above, a mast stub & foam
  * @param {DecorScene} scene - Scene
  * @return {void}
  */

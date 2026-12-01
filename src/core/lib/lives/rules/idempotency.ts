@@ -9,7 +9,7 @@ const globalForKeys = globalThis as unknown as { liveActKeys?: Map<string, numbe
 
 const keys = (globalForKeys.liveActKeys ??= new Map())
 
-// Shared store and its key
+// Shared store & its key
 const sharedKey = (key: string) => {
   const container = runtime()
   const cache = container?.redis.isReady() ? container.redis.cache : null

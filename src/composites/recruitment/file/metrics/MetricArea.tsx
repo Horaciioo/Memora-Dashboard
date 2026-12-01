@@ -36,7 +36,7 @@ const curve = (points: { x: number; y: number }[]): string =>
 
 /**
  * Metric as a soft area under a line, one dot per day
- * @param {MetricAreaProps} props - Days and spoken name
+ * @param {MetricAreaProps} props - Days & spoken name
  * @return {JSX.Element}
  */
 

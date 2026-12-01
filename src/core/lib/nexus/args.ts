@@ -297,7 +297,7 @@ export const validateArgs = (
       continue
     }
 
-    // Path variables count as entities for fields and pairs
+    // Path variables count as entities for fields & pairs
     const checked = checkOne(spec, raw, { ...params, ...values }, context)
     if ('error' in checked) errors[spec.name] = checked.error
     else values[spec.name] = checked.value

@@ -118,7 +118,7 @@ const startWord = async (table: SuspensTable, entry: SuspensWord): Promise<Engin
 }
 
 /**
- * Next setter and a table waiting for a word
+ * Next setter & a table waiting for a word
  * @param {SuspensTable} table - Locked table
  * @return {Promise<EngineStep>} - Step
  */

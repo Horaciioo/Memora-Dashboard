@@ -11,7 +11,7 @@ import { fillTemplate } from '@/utils/format/text/strings'
 import { formatClock, formatDay } from '@/utils/format/time/dates'
 
 /**
- * Title, day and hours of a dated thing, in one sentence
+ * Title, day & hours of a dated thing, in one sentence
  * @param {{ title: string, startsAt: string, endsAt: string | null }} event - Dated thing
  * @return {string} - Sentence
  */
@@ -103,7 +103,7 @@ const guideLines = (guide: string): string[] =>
     .map((line) => line.replace(/^[\s#>*-]+|\*\*|`/g, '').trim())
     .filter(Boolean)
 
-// A task is done on its page: Memora explains it and points there
+// A task is done on its page: Memora explains it & points there
 const taskMove = (task: TalkOf<'task'>, isLast: boolean): ScenarioMove => {
   const say: ScenarioLine[] = [
     task.title,
@@ -131,7 +131,7 @@ const taskMove = (task: TalkOf<'task'>, isLast: boolean): ScenarioMove => {
  * How Memora brings one thing up
  * @param {HomeTalk} item - Thing
  * @param {{ isLast: boolean, canMerge: boolean }} place - Where it stands in the walk
- * @return {ScenarioMove} - Her lines and the answers
+ * @return {ScenarioMove} - Her lines & the answers
  */
 
 export const bringUp = (

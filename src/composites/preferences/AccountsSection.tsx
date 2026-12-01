@@ -93,7 +93,7 @@ export const AccountsSection = ({ discord, links, available, returned }: Account
           ? label
           : PLATFORM_ACCOUNT_COPY.unconfigured.replace('{platform}', label),
         disabled: !available[platform],
-        // The flow leaves for the platform and comes back
+        // The flow leaves for the platform & comes back
         onSelect: () => window.location.assign(LINK_ROUTES[platform]),
       }
     })

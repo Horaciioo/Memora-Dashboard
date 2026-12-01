@@ -24,7 +24,7 @@ export interface RungMeasuresProps {
 
 /**
  * Measures of one step, chips kept in place while their panel opens from the same box
- * @param {RungMeasuresProps} props - Measures, choices and handlers
+ * @param {RungMeasuresProps} props - Measures, choices & handlers
  * @return {JSX.Element}
  */
 

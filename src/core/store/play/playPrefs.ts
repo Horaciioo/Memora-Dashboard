@@ -12,7 +12,7 @@ import type { PlayGameName } from '@/utils/constants/games/play'
  * @typedef {Object} PlayPrefsStore
  * @property {boolean} isHudHidden - HUD blocks hidden, keys stay
  * @property {boolean} isInviteHidden - Invitation bubbles hidden
- * @property {boolean} isCountdownOff - Count tick and start sound cut
+ * @property {boolean} isCountdownOff - Count tick & start sound cut
  * @property {number} friendsWidth - Friends column width, px
  * @property {Record<string, boolean>} flags - Game switches the player changed
  * @property {() => void} toggleHud - Show or hide the HUD

@@ -30,7 +30,7 @@ export interface ChatComposerProps {
  * One answer a click sends
  * @typedef {Object} Choice
  * @property {string} key - Identifier
- * @property {string} label - Button and reply
+ * @property {string} label - Button & reply
  * @property {IntakeAnswers} [patch] - Answers it records
  * @property {() => void} [apply] - Effect on the app
  * @property {ButtonVariant} [variant] - Tone of its button
@@ -48,7 +48,7 @@ interface Choice {
 
 /**
  * Where Memora is answered, in the thread: the control matching her question, then send
- * @param {ChatComposerProps} props - Question, social form, lock and handler
+ * @param {ChatComposerProps} props - Question, social form, lock & handler
  * @return {JSX.Element}
  */
 
@@ -96,7 +96,7 @@ export const ChatComposer = ({
         wayOut: true,
       },
     ],
-    // The member can see examples first, and stay silent at any moment
+    // The member can see examples first, & stay silent at any moment
     hurdleNote: [
       {
         key: 'examples',

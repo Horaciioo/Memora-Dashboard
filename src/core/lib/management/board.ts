@@ -29,7 +29,7 @@ export const memberFacets = (member: ManagedMember): Record<string, string[]> =>
 })
 
 /**
- * Tell whether a row survives the search and the filters
+ * Tell whether a row survives the search & the filters
  * @param {BoardMatchable} row - Row under test
  * @param {string} search - Free text typed
  * @param {Record<string, string>} values - Selected value per filter, empty for none

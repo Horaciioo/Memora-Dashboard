@@ -18,7 +18,7 @@ const seedOf = (id: string): number =>
   [...id].reduce((sum, char) => sum * 31 + char.charCodeAt(0), 7) | 0
 
 /**
- * Grid lines over the playable water and its frame
+ * Grid lines over the playable water & its frame
  * @param {Pen} pen - Pen in squares
  * @param {WorldBoard} board - Board
  * @param {NavalMapLook} look - Look
@@ -78,7 +78,7 @@ const paintMist = (pen: Pen, board: WorldBoard, look: NavalMapLook, seed: number
 }
 
 /**
- * Light of the hour and a soft vignette over the whole picture
+ * Light of the hour & a soft vignette over the whole picture
  * @param {Pen} pen - Pen, no transform
  * @param {NavalMapLook} look - Look
  * @return {void}
@@ -112,7 +112,7 @@ const paintAir = (pen: Pen, look: NavalMapLook): void => {
 }
 
 /**
- * Pixels per square and offset of the board on a pen without transform
+ * Pixels per square & offset of the board on a pen without transform
  * @typedef {Object} WorldFit
  */
 
@@ -126,7 +126,7 @@ export interface WorldFit {
  * How a map is painted
  * @typedef {Object} WorldPaint
  * @property {DecorPainters} painters - Painters of its pieces, a missing one is left out
- * @property {boolean} [isGame] - Inside a game: the grid is the game's and no piece covers it
+ * @property {boolean} [isGame] - Inside a game: the grid is the game's & no piece covers it
  * @property {number} [step] - Pixels per worked out pixel of the bed
  * @property {(light: DecorLight) => void} [light] - Keeps the living lights
  * @property {(actor: DecorActor) => void} [live] - Keeps the moving things
@@ -145,7 +145,7 @@ export interface WorldPaint {
 /**
  * Pieces of the decor, the farthest first, kept off the sea in a game
  * @param {Pen} pen - Pen in squares
- * @param {Object} view - Board, map and how it is painted
+ * @param {Object} view - Board, map & how it is painted
  * @return {void}
  */
 
@@ -193,7 +193,7 @@ const paintPieces = (
 /**
  * Whole map drawn on a pen without transform: water, decor, grid, light
  * @param {Pen} pen - Pen, sized already
- * @param {WorldPaint} paint - Map and how
+ * @param {WorldPaint} paint - Map & how
  * @return {void}
  */
 

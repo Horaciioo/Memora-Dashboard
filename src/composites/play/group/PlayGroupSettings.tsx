@@ -11,7 +11,7 @@ import { cn } from '@/utils/classnames'
 
 /**
  * Settings of the group: leave it, hand it over or dissolve it for the host
- * @param {Object} props - Group and viewer
+ * @param {Object} props - Group & viewer
  * @param {PlayGroupView} props.group - Group
  * @param {string} props.viewerId - Viewer
  * @return {JSX.Element}

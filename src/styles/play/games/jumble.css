@@ -30,7 +30,7 @@
   --play-key: var(--play-jumble);
 }
 
-/* Invite and arcade keys of the game */
+/* Invite & arcade keys of the game */
 .play-key-violet {
   background: var(--play-jumble);
   color: var(--play-on-art);
@@ -145,7 +145,7 @@
   }
 }
 
-/* Clock bar drains over the time left, red and nervous at the end */
+/* Clock bar drains over the time left, red & nervous at the end */
 .play-jumble-clock {
   position: relative;
   transform-origin: left center;

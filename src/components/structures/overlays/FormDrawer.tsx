@@ -59,7 +59,7 @@ export interface FormDrawerProps {
 }
 
 /**
- * Actor and clock a blank form presets from
+ * Actor & clock a blank form presets from
  * @param {string | null} actorId - Signed-in member
  * @return {PresetContext} - Preset context
  */

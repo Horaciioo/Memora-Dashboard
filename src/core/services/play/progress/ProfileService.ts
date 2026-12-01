@@ -33,16 +33,16 @@ const TOTAL_FIELDS = [
 /**
  * Win share of some totals
  * @param {{ wins: number, played: number }} totals - Totals
- * @return {number} - Share between 0 and 1
+ * @return {number} - Share between 0 & 1
  */
 
 const winRate = ({ wins, played }: { wins: number; played: number }): number =>
   played ? wins / played : 0
 
 /**
- * Play tab of a member, read once per request for the layout and its page
+ * Play tab of a member, read once per request for the layout & its page
  * @param {string} accountId - Member
- * @return {Promise<object>} - Global and per game stats
+ * @return {Promise<object>} - Global & per game stats
  */
 
 export const readPlayProfile = cache(async (accountId: string) => {
@@ -56,11 +56,11 @@ export const readPlayProfile = cache(async (accountId: string) => {
   ])
   const byGame = new Map(stats.map((stat) => [stat.game, stat]))
 
-  // Global line, sums and best streak
+  // Global line, sums & best streak
   const totals = Object.fromEntries(
     TOTAL_FIELDS.map((field) => [field, stats.reduce((sum, stat) => sum + stat[field], 0)])
   ) as Record<(typeof TOTAL_FIELDS)[number], number>
-  // Global XP also holds its own bonus and the trophies
+  // Global XP also holds its own bonus & the trophies
   const bonusXp = profile?.bonusXp ?? 0
   totals.xp = Math.max(0, totals.xp + bonusXp + trophyWins.reduce((sum, win) => sum + win.xp, 0))
 
@@ -224,7 +224,7 @@ export const readLeaderboards = async (
  * Latest game a member sits in right now
  * @param {string} accountId - Member
  * @param {PlayGameName} [game] - Only this game
- * @return {Promise<PlayPresence | null>} - Game and its stage
+ * @return {Promise<PlayPresence | null>} - Game & its stage
  */
 
 export const readPlayPresence = async (
@@ -259,9 +259,9 @@ export const isPlayBanned = async (
   )
 
 /**
- * Another player's name and stats
+ * Another player's name & stats
  * @param {string} accountId - Player
- * @return {Promise<object | null>} - Player and profile, null when gone
+ * @return {Promise<object | null>} - Player & profile, null when gone
  */
 
 export const readPlayPlayer = async (accountId: string) => {

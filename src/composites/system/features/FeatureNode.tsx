@@ -33,10 +33,10 @@ export interface FeatureNodeProps {
 }
 
 /**
- * One feature with its switch, and everything under it
+ * One feature with its switch, & everything under it
  * @param {string} featureKey - Feature key
  * @param {ReadonlyMap<string, FeatureRow>} rows - Rows by key
- * @param {(key: string) => boolean} isShown - Passes the search and the filter
+ * @param {(key: string) => boolean} isShown - Passes the search & the filter
  * @param {boolean} isSearching - A search or filter is active, branches stay open
  * @param {boolean} isBusy - A change is on its way
  * @param {(key: string, mode: FeatureModeName, note?: string) => void} onChange - Switch handler

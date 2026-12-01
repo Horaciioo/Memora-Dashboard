@@ -28,7 +28,7 @@ export const assertSameOrigin = (request: NextRequest): void => {
 /**
  * Describe who is calling
  * @param {NextRequest} request - Incoming request
- * @return {NexusCaller} - Address and software
+ * @return {NexusCaller} - Address & software
  */
 
 export const readCaller = (request: NextRequest): NexusCaller => ({

@@ -10,7 +10,7 @@ const { centre, view } = LAUREL
 
 /**
  * Aura behind the wreath
- * @param {LaurelFxProps} props - Stage and frame id
+ * @param {LaurelFxProps} props - Stage & frame id
  * @return {JSX.Element | null}
  */
 
@@ -26,8 +26,8 @@ export const LaurelAura = ({ stage, id }: LaurelFxProps) =>
   )
 
 /**
- * Gem, halo, orbit and embers over the wreath
- * @param {LaurelFxProps} props - Stage and frame id
+ * Gem, halo, orbit & embers over the wreath
+ * @param {LaurelFxProps} props - Stage & frame id
  * @return {JSX.Element}
  */
 

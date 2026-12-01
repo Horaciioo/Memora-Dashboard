@@ -39,7 +39,7 @@ export interface Resolver {
 }
 
 /**
- * Applications a responsable carries, accepted and not yet confirmed
+ * Applications a responsable carries, accepted & not yet confirmed
  * @param {Resolver} actor - Member asking
  * @return {Prisma.RecruitmentCandidateWhereInput} - Filter
  */
@@ -94,7 +94,7 @@ export const readEscalation = async (id: string, actor: Resolver): Promise<Ident
  * @param {string} id - Check identifier
  * @param {string} discordId - Identifier typed
  * @param {Resolver} actor - Member asking
- * @return {Promise<IdentityPreview>} - Name and portrait to show
+ * @return {Promise<IdentityPreview>} - Name & portrait to show
  */
 
 export const previewIdentity = async (
@@ -121,9 +121,9 @@ export const previewIdentity = async (
 }
 
 /**
- * Put the right identifier on the application and hand out the one link that accepts it
+ * Put the right identifier on the application & hand out the one link that accepts it
  * @param {string} id - Check identifier
- * @param {{ discordId: string, candidateId: string }} input - Identifier and application
+ * @param {{ discordId: string, candidateId: string }} input - Identifier & application
  * @param {Resolver} actor - Member asking
  * @return {Promise<string>} - Path of the single-use link
  */

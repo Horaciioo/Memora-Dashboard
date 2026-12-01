@@ -8,14 +8,14 @@ import type { ChatModeName } from '@/types/live/chat'
  * @property {boolean} badges - Badges before each name
  * @property {boolean} deleted - Text of removed lines kept
  * @property {boolean} firstMessages - First lines framed
- * @property {boolean} mergeHistory - Messages and sanctions in one list
+ * @property {boolean} mergeHistory - Messages & sanctions in one list
  * @property {boolean} colouredNames - Names in their own colour
  * @property {'hover' | 'alt'} pauseMode - What stands the chat still
  * @property {'left' | 'hover' | 'right' | 'card'} toolsPosition - Where the gestures of a line show
  * @property {string[]} repeatWords - Words whose repeated lines are counted
  * @property {ModBadword[]} badwords - Personal words caught in the queue
  * @property {ModActionConfig[]} actions - Sanction buttons, in order
- * @property {boolean} confirmHarsh - Ban and long timeouts ask first
+ * @property {boolean} confirmHarsh - Ban & long timeouts ask first
  * @property {boolean} hideBots - Lines of bots left out
  * @property {'small' | 'normal' | 'large'} textSize - Size of the chat text
  * @property {'compact' | 'normal' | 'airy'} density - Room around each line

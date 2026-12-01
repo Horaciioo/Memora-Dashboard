@@ -12,7 +12,7 @@ export const LIVE_BOARD = {
   groupTitle: `${PROPERTY_LABEL} px-1`,
   tiles: 'grid grid-cols-1 gap-6',
   dotPulse: 'live-pulse h-3 w-3',
-  // Coordinator and times on one line
+  // Coordinator & times on one line
   facts: 'flex flex-wrap items-center gap-x-6 gap-y-4 border-y border-[var(--color-border)] py-4',
   fact: 'flex min-w-0 flex-col gap-0.5',
   factDivider: 'hidden h-10 w-px bg-[var(--color-border)] sm:block',

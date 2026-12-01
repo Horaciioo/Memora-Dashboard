@@ -19,7 +19,7 @@ import { prefersReducedMotion } from '@/utils/motion'
 export type { OceanScene } from '@/composites/play/naval/ocean/paintOcean'
 
 /**
- * Latest scene and whether it still has to be painted
+ * Latest scene & whether it still has to be painted
  * @typedef {Object} OceanFeed
  */
 
@@ -64,7 +64,7 @@ const shakeOf = ({ playing }: OceanScene, share: number, tierShake: number): str
  * @param {HTMLCanvasElement} element - Canvas
  * @param {CanvasRenderingContext2D} ctx - Pen
  * @param {OceanFeed} feed - Scene feed
- * @return {() => void} - Stops and frees the layers
+ * @return {() => void} - Stops & frees the layers
  */
 
 const startOcean = (element: HTMLCanvasElement, ctx: CanvasRenderingContext2D, feed: OceanFeed) => {
@@ -74,7 +74,7 @@ const startOcean = (element: HTMLCanvasElement, ctx: CanvasRenderingContext2D, f
   let busyAt: number | null = null
   const tick = (now: number) => {
     const { name, tier: picked } = currentTier()
-    // Reduced motion: still sea, flash and mark only
+    // Reduced motion: still sea, flash & mark only
     const tier = isCalm ? { ...picked, life: 0, follow: false, shake: 0 } : picked
     const scene = feed.scene.current
     const fps = name === NavalQualities.Minimal ? NAVAL_QUALITY.ecoFps : NAVAL_VIEW.idleFps

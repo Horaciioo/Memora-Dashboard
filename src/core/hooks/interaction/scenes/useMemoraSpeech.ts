@@ -32,7 +32,7 @@ const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(
 
 /**
  * Memora writing line by line after her typing dots
- * @return {MemoraSpeech} - Thread and gestures
+ * @return {MemoraSpeech} - Thread & gestures
  */
 
 export const useMemoraSpeech = (): MemoraSpeech => {
