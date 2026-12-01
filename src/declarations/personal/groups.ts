@@ -6,10 +6,8 @@ import type { HomeTaskKind } from '@/types/personal'
  * @typedef {Object} TaskGroupOption
  * @property {string} one - Sentence for a single task
  * @property {string} other - Sentence for several, {n} stands for the count
- * @property {string} title - Title of the window walking them
+ * @property {string} title - Title of the talk walking them
  * @property {IconName} icon - Glyph
- * @property {boolean} [pim] - A step of the PIM: its context reads as a list of facts
- * @property {boolean} [solo] - Walked alone: no counter, no timeline, no previous or next
  */
 
 export interface TaskGroupOption {
@@ -17,16 +15,7 @@ export interface TaskGroupOption {
   other: string
   title: string
   icon: IconName
-  pim?: boolean
-  solo?: boolean
 }
-
-/**
- * Glyph of each fact of a PIM context, in the order it is written: person, promotion, creator
- * @type {IconName[]}
- */
-
-export const PIM_FACT_ICONS: IconName[] = ['members', 'academy', 'youtuber']
 
 /**
  * Separator between the facts of a task context
@@ -34,13 +23,6 @@ export const PIM_FACT_ICONS: IconName[] = ['members', 'academy', 'youtuber']
  */
 
 export const CONTEXT_SEPARATOR = ', '
-
-/**
- * Steps of the timeline drawn at once, the others scroll in as the walk moves
- * @type {number}
- */
-
-export const STEPPER_VISIBLE_STEPS = 7
 
 /**
  * Gathered task kinds, by the group key of their entries
@@ -53,7 +35,6 @@ export const TASK_GROUPS: Record<string, TaskGroupOption> = {
     other: 'On te propose de coordonner {n} lives',
     title: 'Coordination de lives',
     icon: 'coordinator',
-    solo: true,
   },
   absence: {
     one: 'Tu as {n} absence à voir',
@@ -72,21 +53,18 @@ export const TASK_GROUPS: Record<string, TaskGroupOption> = {
     other: 'Tu as {n} étapes de PIM à valider',
     title: 'Étapes de PIM',
     icon: 'clock',
-    pim: true,
   },
   assignReferent: {
     one: 'Tu dois attribuer {n} Référent',
     other: 'Tu dois attribuer {n} Référents',
     title: 'Référents à attribuer',
     icon: 'tasks',
-    pim: true,
   },
   launchPim: {
     one: 'Tu peux lancer {n} PIM',
     other: 'Tu peux lancer {n} PIM',
     title: 'PIM à lancer',
     icon: 'tasks',
-    pim: true,
   },
   training: {
     one: 'Tu as {n} formation à suivre',
@@ -99,21 +77,18 @@ export const TASK_GROUPS: Record<string, TaskGroupOption> = {
     other: 'Tu as {n} bilans de PIM à faire',
     title: 'Bilans de PIM',
     icon: 'tasks',
-    pim: true,
   },
   pimDecision: {
     one: 'Tu as {n} bilan à trancher',
     other: 'Tu as {n} bilans à trancher',
     title: 'Bilans à trancher',
     icon: 'tasks',
-    pim: true,
   },
   secondPeriod: {
     one: 'Tu peux lancer {n} période 2',
     other: 'Tu peux lancer {n} périodes 2',
     title: 'Périodes 2 à lancer',
     icon: 'tasks',
-    pim: true,
   },
   candidateReview: {
     one: 'Tu as {n} bilan candidat à remplir',

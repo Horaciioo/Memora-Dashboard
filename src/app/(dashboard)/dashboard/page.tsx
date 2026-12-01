@@ -14,7 +14,7 @@ import { HomePlayInvite } from '@/composites/play/invites/HomePlayInvite'
 import { myCoordinationRequests } from '@/core/services/lives/CoordinationService'
 import { readBeacon } from '@/core/services/lives/LiveService'
 import { hasNewSpecialisations } from '@/core/services/academy/training/CurriculumService'
-import { REVIEW_FIELDS, listReviewQueue } from '@/core/services/absences/AbsenceService'
+import { listReviewQueue } from '@/core/services/absences/AbsenceService'
 import { myRollCalls } from '@/core/services/calendar/attendance'
 import { upcomingBirthdays } from '@/core/services/personal/HomeService'
 import { upcomingPlans } from '@/core/services/personal/HomePlanService'
@@ -78,7 +78,6 @@ export default async function DashboardPage() {
         <div className={HOME_BOARD.col} {...beaconProps(TOUR_BEACONS.homeQueue)}>
           <HomeQueue
             absences={pending}
-            reviewFields={REVIEW_FIELDS}
             tasks={tasks}
             rollCalls={rollCalls}
             coordination={coordination}

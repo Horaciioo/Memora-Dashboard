@@ -105,9 +105,11 @@ const hourNow = () => Number(instantToWall(new Date()).slice(11, 13))
 
 export const URGENT_SCENARIO: ScenarioId = 'identity'
 
-// Focus left behind once an urgent talk is over
+// Focus left behind once an urgent talk or a task walk is over
 const leaveAlert = (focus: DockFocus | null): DockFocus | null =>
-  focus?.scenario === URGENT_SCENARIO || (focus?.scenario === 'live' && focus.entry !== 'offer')
+  focus?.scenario === URGENT_SCENARIO ||
+  focus?.scenario === 'todo' ||
+  (focus?.scenario === 'live' && focus.entry !== 'offer')
     ? null
     : focus
 

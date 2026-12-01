@@ -1,5 +1,4 @@
 import type { CalendarFace } from '@/types/calendar'
-import type { ReactNode } from 'react'
 import type { IconName } from '@/declarations/ui/icons'
 
 /**
@@ -103,54 +102,52 @@ export interface HomeTask {
 }
 
 /**
+ * What Memora needs to talk about one waiting thing, as plain text
+ * @type {{ kind: 'absence', id: string, name: string, span: string, reason: string | null } | { kind: 'call', id: string, title: string, startsAt: string, endsAt: string | null, asksHours: boolean } | { kind: 'coordination', id: string, creator: string, title: string, startsAt: string, endsAt: string | null } | { kind: 'departure', id: string, name: string, body: string, mergeable: boolean } | { kind: 'task', title: string, context: string, description: string | null, guide: string | null, href: string, destination: string | null, dueAt: string | null }}
+ */
+
+export type HomeTalk =
+  | { kind: 'absence'; id: string; name: string; span: string; reason: string | null }
+  | {
+      kind: 'call'
+      id: string
+      title: string
+      startsAt: string
+      endsAt: string | null
+      asksHours: boolean
+    }
+  | {
+      kind: 'coordination'
+      id: string
+      creator: string
+      title: string
+      startsAt: string
+      endsAt: string | null
+    }
+  | { kind: 'departure'; id: string; name: string; body: string; mergeable: boolean }
+  | {
+      kind: 'task'
+      title: string
+      context: string
+      description: string | null
+      guide: string | null
+      href: string
+      destination: string | null
+      dueAt: string | null
+    }
+
+/**
  * One line of the home queue
  * @typedef {Object} HomeEntry
  * @property {string} key - Stable identifier
- * @property {IconName | null} icon - Glyph when no emoji
- * @property {string | null} emoji - Emoji standing for the entry
- * @property {string} title - What is asked
- * @property {string | null} meta - Who or what it concerns
  * @property {string} group - Kind of task it belongs to
- * @property {string | null} note - Words the requester left
- * @property {string | null} due - Relative wording of its day
- * @property {HomeAction[]} actions - What the member can do
- * @property {ReactNode} [detail] - Extra reading in the stepper
- * @property {ReactNode} [heroTitle] - Line of the stepper card standing in for the title and the meta
- * @property {{ title: string, backdrop: string | null, avatar: string | null, name: string }} [hero] - Stepper card standing in for the title
+ * @property {string | null} href - Page that settles it alone, none when Memora handles it
+ * @property {HomeTalk} talk - What Memora says about it
  */
 
 export interface HomeEntry {
   key: string
-  icon: IconName | null
-  emoji: string | null
-  title: string
-  meta: string | null
   group: string
-  note: string | null
-  due: string | null
-  actions: HomeAction[]
-  detail?: ReactNode
-  heroTitle?: ReactNode
-  hero?: { title: string; backdrop: string | null; avatar: string | null; name: string }
-}
-
-/**
- * Button of a home entry
- * @typedef {Object} HomeAction
- * @property {string} id - Stable identifier
- * @property {string} label - Button text
- * @property {'primary' | 'secondary' | 'danger'} variant - Visual weight
- * @property {'save' | 'cancel' | 'neutral'} [line] - Full footer line, green, red or grey
- * @property {string} [href] - Destination when it navigates
- * @property {() => void} [onSelect] - Handler when it acts in place
- */
-
-export interface HomeAction {
-  id: string
-  label: string
-  variant: 'primary' | 'secondary' | 'danger'
-  // Drawn as a full line of the form drawer footer
-  line?: 'save' | 'cancel' | 'neutral'
-  href?: string
-  onSelect?: () => void
+  href: string | null
+  talk: HomeTalk
 }

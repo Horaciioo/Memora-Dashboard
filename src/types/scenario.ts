@@ -2,7 +2,7 @@ import type { RecapChapter } from '@/core/lib/recap/compose'
 
 /**
  * Guided talks Memora can lead
- * @type {'absence' | 'recruitment' | 'candidate' | 'task' | 'junior' | 'identity' | 'live' | 'recap' | 'point'}
+ * @type {'absence' | 'recruitment' | 'candidate' | 'task' | 'junior' | 'identity' | 'live' | 'recap' | 'point' | 'todo'}
  */
 
 export type ScenarioId =
@@ -15,6 +15,7 @@ export type ScenarioId =
   | 'live'
   | 'recap'
   | 'point'
+  | 'todo'
 
 /**
  * One answer Memora offers

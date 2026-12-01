@@ -11,6 +11,7 @@ import { LIVE_SCENARIO } from '@/core/lib/assistant/scenarios/live'
 import { POINT_SCENARIO } from '@/core/lib/assistant/scenarios/point'
 import { RECAP_SCENARIO } from '@/core/lib/assistant/scenarios/recap'
 import { TASK_SCENARIO } from '@/core/lib/assistant/scenarios/task'
+import { TODO_SCENARIO } from '@/core/lib/assistant/scenarios/todo'
 import { RECRUITMENT_SCENARIO } from '@/core/lib/assistant/scenarios/recruitment'
 import { isStop, matchChoice } from '@/core/lib/assistant/scenarios/answers'
 import { failureOf } from '@/core/lib/assistant/scenarios/failure'
@@ -48,6 +49,7 @@ const SCENARIOS: Record<ScenarioId, Scenario> = {
   live: LIVE_SCENARIO,
   recap: RECAP_SCENARIO,
   point: POINT_SCENARIO,
+  todo: TODO_SCENARIO,
 }
 
 export type { ScenarioId }
