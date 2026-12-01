@@ -77,25 +77,6 @@ export const ACCESS_CATEGORY_ORDER: AccessCategoryName[] = ACCESS_CATEGORY_REGIS
   )
 
 /**
- * Category a level sits under
- * @param {MemberRoleName} role - Hierarchy level
- * @return {AccessCategoryName} - Category holding it
- */
-
-export const categoryOfRole = (role: MemberRoleName): AccessCategoryName =>
-  ACCESS_CATEGORY_ORDER.find((entry) => ACCESS_CATEGORY_REGISTRY.get(entry).role === role) ??
-  AccessCategories.Moderation
-
-/**
- * Hierarchy level of a category
- * @param {AccessCategoryName} category - Category key
- * @return {MemberRoleName} - Hierarchy level
- */
-
-export const tierOfCategory = (category: AccessCategoryName): MemberRoleName =>
-  ACCESS_CATEGORY_REGISTRY.get(category).tier
-
-/**
  * Fallback category for unknown value
  * @param {string} value - Raw category
  * @return {AccessCategoryName} - Known category

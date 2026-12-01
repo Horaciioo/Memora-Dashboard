@@ -1,5 +1,5 @@
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
-import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
+import type { PlayFace } from '@/types/games/play/face'
 import { PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_ROOM } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'

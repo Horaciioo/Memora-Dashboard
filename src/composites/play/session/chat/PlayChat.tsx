@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
-import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
+import type { PlayFace } from '@/types/games/play/face'
 import { PlayInviteAnchor } from '@/composites/play/session/invite/PlayInviteAnchor'
 import { PlayFeedRow } from '@/composites/play/session/chat/PlaySessionFeed'
 import { PlayFeedBridge } from '@/composites/play/session/chat/feedBridge'

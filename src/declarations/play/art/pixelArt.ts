@@ -41,22 +41,6 @@ export const PIXEL_BRAIN = [
 ]
 
 /**
- * Memora Play pad
- * @type {string[]}
- */
-
-export const PIXEL_PAD = [
-  '..XXXXXXXXX..',
-  '.XXXXXXXXXXX.',
-  'XXX.XXXXXX.XX',
-  'XX...XXXX.X.X',
-  'XXX.XXXXXX.XX',
-  'XXXXXXXXXXXXX',
-  'XXXXX...XXXXX',
-  '.XXX.....XXX.',
-]
-
-/**
  * Pixel letters
  * @type {Record<string, string[]>}
  */

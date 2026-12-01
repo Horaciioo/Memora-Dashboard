@@ -116,21 +116,3 @@ export const parseMarkdown = (source: string): BlockNode[] => {
 
   return blocks
 }
-
-/**
- * Strip markdown down to plain text
- * @param {string} source - Raw markdown
- * @param {number} [limit] - Longest result
- * @return {string} - Plain text
- */
-
-export const markdownToText = (source: string, limit?: number): string => {
-  const text = source
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/[*_~`>#|]/g, '')
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-    .replace(/\s+/g, ' ')
-    .trim()
-
-  return limit !== undefined && text.length > limit ? `${text.slice(0, limit)}…` : text
-}

@@ -57,13 +57,3 @@ export const ERROR_STATUSES: Record<ErrorCode, number> = {
   [ErrorCodes.Locked]: 423,
   [ErrorCodes.Unavailable]: 503,
 }
-
-/**
- * Resolve error message
- * @param {string} code - Error code
- * @param {string} fallback - Fallback message
- * @return {string} - Display message
- */
-
-export const resolveErrorMessage = (code: string, fallback: string): string =>
-  code in ERROR_MESSAGES ? ERROR_MESSAGES[code as ErrorCode] : fallback

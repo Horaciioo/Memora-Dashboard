@@ -8,7 +8,6 @@ import { readScope } from '@/core/services/auth/ScopeService'
 import { ROUTES } from '@/declarations/navigation'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import type { PermissionHelpers, Permission, SessionUser } from '@/types/people/auth'
-import type { MemberStatusName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Session paired with its permission helpers
@@ -77,23 +76,6 @@ export const requireSystem = async (): Promise<GuardedSession> => {
 export const requireRoot = async (): Promise<GuardedSession> => {
   const guarded = await requireUser()
   if (!guarded.session.isRoot) forbidden()
-
-  return guarded
-}
-
-/**
- * Require membership status on server
- * @param {MemberStatusName | MemberStatusName[]} status - Statuses the page is meant for
- * @return {Promise<GuardedSession>} - Session & helpers
- */
-
-export const requireStatus = async (
-  status: MemberStatusName | MemberStatusName[]
-): Promise<GuardedSession> => {
-  const guarded = await requireUser()
-  const allowed = Array.isArray(status) ? status : [status]
-
-  if (!allowed.includes(guarded.session.status)) forbidden()
 
   return guarded
 }

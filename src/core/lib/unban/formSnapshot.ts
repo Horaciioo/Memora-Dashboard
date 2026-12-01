@@ -1,5 +1,3 @@
-import { randomUUID } from 'node:crypto'
-
 import { FORM_SETTINGS, UNBAN_SETTINGS } from '@/declarations/configurations/settings'
 import { UNBAN_FORM_COPY } from '@/declarations/unban/copy'
 import { UNBAN_QUESTION_TYPE_REGISTRY } from '@/declarations/unban/registries'
@@ -39,13 +37,6 @@ const isRecord = (value: unknown): value is Raw =>
 
 const cleanText = (value: unknown): string | undefined =>
   typeof value === 'string' && value.trim().length > 0 ? value.trim() : undefined
-
-/**
- * Fresh id for question or option
- * @return {string} - Identifier
- */
-
-export const newQuestionId = (): string => randomUUID()
 
 /**
  * Keep address a choice leads to

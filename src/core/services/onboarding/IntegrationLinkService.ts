@@ -45,20 +45,6 @@ export const toLinkView = (row: {
 })
 
 /**
- * Read campaign link
- * @param {string} recruitmentSessionId - Campaign identifier
- * @return {Promise<IntegrationLinkView | null>} - Emitted link
- */
-
-export const readLink = async (
-  recruitmentSessionId: string
-): Promise<IntegrationLinkView | null> => {
-  const row = await prisma.integrationInvite.findUnique({ where: { recruitmentSessionId } })
-
-  return row ? toLinkView(row) : null
-}
-
-/**
  * Emission form declarations
  * @return {FieldDefinition[]} - Field declarations
  */

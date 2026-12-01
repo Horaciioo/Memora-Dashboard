@@ -66,15 +66,6 @@ export const readOverrides = async (): Promise<Overrides> => {
 }
 
 /**
- * Features closed to a viewer
- * @param {boolean} isAdmin - Viewer holds the system
- * @return {Promise<string[]>} - Closed keys
- */
-
-export const readClosedKeys = async (isAdmin: boolean): Promise<string[]> =>
-  closedKeys(await readOverrides(), isAdmin)
-
-/**
  * Closed features with words read
  * @param {boolean} isAdmin - Viewer holds the system
  * @return {Promise<ClosedFeatures>} - Closed features by key

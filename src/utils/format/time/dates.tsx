@@ -1,51 +1,9 @@
-import React, { ReactNode } from 'react'
+import { ReactNode } from 'react'
 
-import { DATE_COPY, DATE_LOCALE, MONTH_LABELS } from '@/declarations/ui/dates'
+import { DATE_COPY, DATE_LOCALE } from '@/declarations/ui/dates'
 import { timeLabel } from '@/utils/format/time/days'
 import { getActiveZone, instantToWall, shiftToZone } from '@/utils/format/time/zone'
 import { DAY_MS, HOUR_MS, MINUTE_MS } from '@/utils/constants/time'
-
-/**
- * Format custom date
- * @param {string} dateString - Date string
- * @return {string} - Formatted date
- */
-
-export function formatDateToCustomFormat(dateString: string): string {
-  // Parse date
-  const date = new Date(dateString)
-
-  // Check if current year
-  const currentYear = new Date().getFullYear()
-  const year = date.getFullYear()
-  const month = MONTH_LABELS[date.getMonth()]
-  const day = date.getDate().toString()
-
-  // Format based on year
-  return year === currentYear ? `${day} ${month}` : `${day} ${month} ${year}`
-}
-
-/**
- * Format ISO date
- * @param {string} dateString - Date string
- * @return {string} - ISO string
- */
-
-export function formatDateToISO(dateString: string): string {
-  // Parse date
-  const date = new Date(dateString)
-
-  // Extract date parts
-  const year = date.getFullYear()
-  const month = (date.getMonth() + 1).toString().padStart(2, '0')
-  const day = date.getDate().toString().padStart(2, '0')
-  const hours = date.getHours().toString().padStart(2, '0')
-  const minutes = date.getMinutes().toString().padStart(2, '0')
-  const seconds = date.getSeconds().toString().padStart(2, '0')
-
-  // Build ISO string
-  return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`
-}
 
 /**
  * Format date with timezone
@@ -241,18 +199,6 @@ export function isOverdue(date: Date | string | null | undefined): boolean {
   if (!date) return false
 
   return new Date(date).setHours(0, 0, 0, 0) < new Date().setHours(0, 0, 0, 0)
-}
-
-/**
- * Day format for date input
- * @param {Date | string | null | undefined} date - Date to format
- * @return {string} - ISO day
- */
-
-export function toDateInput(date: Date | string | null | undefined): string {
-  if (!date) return ''
-
-  return new Date(date).toISOString().slice(0, 10)
 }
 
 /**

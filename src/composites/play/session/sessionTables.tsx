@@ -29,7 +29,7 @@ import { NavalFeed } from '@/composites/play/naval/battle/NavalFeed'
 import type { LudoBoardView } from '@/core/lib/play/ludo/state'
 import type { NavalBoardView } from '@/core/lib/play/naval/state'
 import type { GolfBoardView } from '@/core/lib/play/golf'
-import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
+import type { PlayFace } from '@/types/games/play/face'
 import { PlainLiveFeed } from '@/composites/play/session/live/PlainLiveFeed'
 import {
   BAC_FEED_COPY,

@@ -2,39 +2,6 @@ import { NEST_QUOTE } from '@/declarations/ui/nest'
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 
 /**
- * Questionnaire planner of a recruitment session
- * @type {Record<string, string>}
- */
-
-export const QUESTION_PLAN = {
-  root: 'flex flex-col gap-12',
-  part: 'flex flex-col gap-5',
-  partHead: 'flex max-w-3xl flex-col gap-2',
-  partNumber: 'font-mono text-xs tracking-wide text-[var(--color-ink-accent)] uppercase',
-  partTitle: 'text-3xl font-bold tracking-tight',
-  partLead: 'text-sm leading-relaxed text-[var(--color-ink-subtle)]',
-  section: 'flex flex-col',
-  sectionTitle: `${PROPERTY_LABEL} pb-2`,
-  // One question
-  row: 'group flex w-full cursor-pointer items-start gap-4 border-b border-[var(--color-border)] py-4 text-left transition-colors first:border-t hover:bg-[var(--color-hover)] focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
-  rowLocked: 'cursor-default hover:bg-transparent',
-  // Bare check
-  pick: 'mt-0.5 flex size-6 shrink-0 cursor-pointer items-center justify-center text-[var(--color-border-strong)] transition-colors disabled:cursor-default',
-  pickOn: 'text-[var(--color-ink-accent)]',
-  body: 'flex min-w-0 flex-1 flex-col gap-1',
-  prompt: 'font-semibold',
-  promptOff: 'font-medium text-[var(--color-ink-subtle)]',
-  hint: 'text-sm text-[var(--color-ink-subtle)]',
-  meta: 'flex shrink-0 flex-col items-end gap-1 text-xs text-[var(--color-ink-subtle)]',
-  mandatory: 'font-bold text-[var(--color-danger)]',
-  choice: 'font-medium',
-  more: 'self-start cursor-pointer text-xs font-semibold text-[var(--color-ink-subtle)] underline-offset-4 hover:underline',
-  detail: 'mt-3',
-  toolbar: 'flex flex-wrap items-center justify-between gap-3',
-  duration: 'text-sm text-[var(--color-ink-subtle)]',
-} as const
-
-/**
  * Question body with guidance
  * @type {Record<string, string>}
  */

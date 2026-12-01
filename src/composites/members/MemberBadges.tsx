@@ -1,6 +1,6 @@
 import { Tip } from '@/components/elements/feedback/Tip'
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
-import { ROLE_EMBLEMS, functionGlyph, roleTone } from '@/declarations/members/profiles'
+import { ROLE_EMBLEMS, functionGlyph } from '@/declarations/members/profiles'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import type { MemberSummary } from '@/types/people/members'
 import { MemberRoles } from '@/utils/constants/access/hierarchy'
@@ -42,30 +42,6 @@ export const RoleGlyph = ({
       />
       <span className="sr-only">{role.label}</span>
       {isRoot && <RootIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
-    </Tip>
-  )
-}
-
-export interface RoleEmblemProps {
-  member: MemberSummary
-  className?: string
-}
-
-/**
- * Large glyph of a member's role
- * @param {MemberSummary} member - Member to describe
- * @param {string} [className] - Sizing classes
- * @return {JSX.Element}
- */
-
-export const RoleEmblem = ({ member, className }: RoleEmblemProps) => {
-  const Glyph = ROLE_EMBLEMS[member.role].glyph
-  const label = ROLE_REGISTRY.label(member.role)
-
-  return (
-    <Tip label={label} className={className}>
-      <Glyph className="h-full w-full" tone={roleTone(member)} />
-      <span className="sr-only">{label}</span>
     </Tip>
   )
 }

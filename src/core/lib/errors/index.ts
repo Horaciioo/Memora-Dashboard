@@ -119,15 +119,6 @@ export const invalidInput = (issues: AppErrorIssue[], message?: string): AppErro
   new AppError(ErrorCodes.ValidationFailed, message, issues)
 
 /**
- * Disabled account
- * @param {string} [message] - Override message
- * @return {AppError} - Error
- */
-
-export const accountDisabled = (message?: string): AppError =>
-  new AppError(ErrorCodes.AccountDisabled, message)
-
-/**
  * Exhausted rate limit
  * @param {number} retryAfterSeconds - Wait before retrying
  * @param {string} [message] - Override message

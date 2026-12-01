@@ -28,13 +28,3 @@ export const MATURITY_STYLES = {
   rule: 'h-px w-full bg-[var(--color-border)]',
   actions: 'flex flex-col gap-4',
 } as const
-
-/**
- * Change mark styles
- * @type {Record<string, string>}
- */
-
-export const DELTA_MARK = {
-  wrap: 'inline-flex items-center gap-0.5 text-xs font-semibold tabular-nums',
-  glyph: 'h-3.5 w-3.5',
-} as const

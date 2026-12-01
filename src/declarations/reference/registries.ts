@@ -1,13 +1,11 @@
 import { createRegistry } from '@/core/lib/registry'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
-import { AttendeeKinds } from '@/utils/constants/organisation/meetings'
 import { EventVisibilities } from '@/utils/constants/organisation/calendar'
 import { FunctionKinds } from '@/utils/constants/access/functions'
 import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/organisation/workflow'
 import type {
   AbsenceStatusName,
-  AttendeeKindName,
   EventVisibilityName,
   FunctionKindName,
   WorkflowPhaseName,
@@ -59,14 +57,6 @@ const FUNCTION_KIND_MAP: Record<FunctionKindName, LabelledOption & { plural: str
 }
 
 export const FUNCTION_KIND_REGISTRY = createRegistry(FUNCTION_KIND_MAP)
-
-const ATTENDEE_KIND_MAP: Record<AttendeeKindName, LabelledOption> = {
-  [AttendeeKinds.Lead]: { label: 'Auditeur principal', accent: 'brand' },
-  [AttendeeKinds.Assistant]: { label: 'Assistant', accent: 'info' },
-  [AttendeeKinds.Participant]: { label: 'Modérateur participant', accent: 'neutral' },
-}
-
-export const ATTENDEE_KIND_REGISTRY = createRegistry(ATTENDEE_KIND_MAP)
 
 const ABSENCE_STATUS_MAP: Record<AbsenceStatusName, LabelledOption> = {
   [AbsenceStatuses.Pending]: { label: 'En attente', accent: 'warning' },

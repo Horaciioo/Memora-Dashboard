@@ -80,20 +80,6 @@ export const REFERENCE_FIELD_COPY = {
 } as const
 
 /**
- * Copy of a creator file
- * @type {Record<string, string>}
- */
-
-export const YOUTUBER_COPY = {
-  teamsTitle: 'Équipes',
-  teamsLead: 'Les équipes qui interviennent pour ce créateur.',
-  moderators: 'modérateurs',
-  projects: 'projets',
-  teams: 'équipes',
-  noHandle: 'Aucune chaîne renseignée',
-} as const
-
-/**
  * Copy of the admin console
  * @type {Record<string, string>}
  */
@@ -114,16 +100,4 @@ export const REFERENCE_COPY = {
   eraseType: 'Écris « {name} » pour confirmer',
   eraseConfirm: 'Tout supprimer',
   reordered: 'Nouvel ordre enregistré.',
-} as const
-
-/**
- * Copy of the workflow states editor
- * @type {Record<string, string>}
- */
-
-export const WORKFLOW_STATE_COPY = {
-  add: 'Ajouter un état',
-  defaultMark: 'Par défaut',
-  moveHint: 'Glisse un état d’une colonne à l’autre pour changer sa catégorie.',
-  emptyColumn: 'Aucun état ici.',
 } as const

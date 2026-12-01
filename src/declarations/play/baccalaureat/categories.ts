@@ -72,14 +72,3 @@ export type BaccalaureatCategoryKey = keyof typeof BACCALAUREAT_CATEGORIES
 
 export const isBaccalaureatCategory = (key: string): key is BaccalaureatCategoryKey =>
   Object.hasOwn(BACCALAUREAT_CATEGORIES, key)
-
-/**
- * Catalogue keys of a family
- * @param {BaccalaureatCategoryKind} kind - Family
- * @return {BaccalaureatCategoryKey[]} - Keys
- */
-
-export const categoriesOfKind = (kind: BaccalaureatCategoryKind): BaccalaureatCategoryKey[] =>
-  (Object.keys(BACCALAUREAT_CATEGORIES) as BaccalaureatCategoryKey[]).filter(
-    (key) => BACCALAUREAT_CATEGORIES[key].kind === kind
-  )

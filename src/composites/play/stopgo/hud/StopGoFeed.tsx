@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
+import type { PlayFace } from '@/types/games/play/face'
 import { PlaySessionFeed } from '@/composites/play/session/chat/PlaySessionFeed'
 import type { PlayFeedLine } from '@/composites/play/session/chat/PlaySessionFeed'
 import { usePlainBoard } from '@/core/hooks/data/play/games/usePlainBoard'

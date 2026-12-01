@@ -1,6 +1,6 @@
 'use client'
 
-import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
+import type { PlayFace } from '@/types/games/play/face'
 import { PlaySessionFeed } from '@/composites/play/session/chat/PlaySessionFeed'
 import { useLudoBoard } from '@/core/hooks/data/play/games/useLudoBoard'
 import type { LudoBoardView } from '@/core/lib/play/ludo/state'

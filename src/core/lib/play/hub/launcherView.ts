@@ -3,7 +3,6 @@ import type { PlayLauncherFilter } from '@/declarations/play/hubs/launcher'
 import type { PlayHubGame } from '@/core/lib/play/hub/hubGames'
 import type { PlayLobbyCard } from '@/types/games/play/lobby'
 import type { PlayPerson } from '@/types/games/play/friends'
-import { PlayStatuses } from '@/utils/constants/games/play'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
@@ -33,15 +32,6 @@ export const groupGameLive = (tables: PlayLobbyCard[]) => {
 
   return live
 }
-
-/**
- * Whether game has joinable table
- * @param {PlayGameLive | undefined} live - Activity
- * @return {boolean}
- */
-
-export const hasOpenTable = (live?: PlayGameLive) =>
-  Boolean(live?.tables.some((table) => table.status === PlayStatuses.Lobby))
 
 // Lower case without accents
 const flat = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()

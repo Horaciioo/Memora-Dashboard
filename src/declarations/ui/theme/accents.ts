@@ -1,5 +1,4 @@
 import type { CSSProperties } from 'react'
-import { COLOUR_SETTINGS } from '@/declarations/configurations/settings'
 import { isHexColour, visionSafe } from '@/utils/format/visual/colour'
 import type { Tone } from '@/declarations/ui/theme/shared'
 import { TONE_VARS, toTone, TONES } from '@/declarations/ui/theme/tones'
@@ -71,10 +70,3 @@ export const accentPaint = (
   isHexColour(accent)
     ? { ...ACCENT_STYLES, style: accentVars(accent, fallback) }
     : TONES[toTone(accent, fallback)]
-
-/**
- * Colour a new row starts on
- * @type {string}
- */
-
-export const DEFAULT_ACCENT = COLOUR_SETTINGS.defaultAccent

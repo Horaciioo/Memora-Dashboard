@@ -1,7 +1,7 @@
 import 'server-only'
 import { discordIdentifiers } from '@/core/services/reference/discordIdentifiers'
 import { notFound } from '@/core/lib/errors'
-import { readDate, readList } from '@/core/lib/forms/values'
+import { readList } from '@/core/lib/forms/values'
 import type { ReferenceKey } from '@/declarations/reference/sections'
 import type { FormValues } from '@/types/content/forms'
 import type { ReferenceResource } from '@/core/services/reference/ReferenceService/resources/shared'
@@ -67,13 +67,3 @@ export const referenceResource = (key: ReferenceKey): ReferenceResource => {
  */
 
 export const readOrder = (values: FormValues): string[] => readList(values, 'ids')
-
-/**
- * Date value of reference form
- * @param {FormValues} values - Parsed body
- * @param {string} name - Field name
- * @return {Date | null} - Date or null
- */
-
-export const readReferenceDate = (values: FormValues, name: string): Date | null =>
-  readDate(values, name)

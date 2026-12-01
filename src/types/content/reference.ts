@@ -1,5 +1,4 @@
-import type { FieldDefinition, FormValues } from '@/types/content/forms'
-import type { ReferenceKey } from '@/declarations/reference/sections'
+import type { FormValues } from '@/types/content/forms'
 
 /**
  * Row of a reference collection
@@ -25,18 +24,4 @@ export interface ReferenceRow {
   position: number
   usage: number
   values: FormValues
-}
-
-/**
- * Everything a reference page needs
- * @typedef {Object} ReferencePayload
- * @property {ReferenceKey} key - Collection key
- * @property {FieldDefinition[]} fields - Form declarations
- * @property {ReferenceRow[]} rows - Existing rows
- */
-
-export interface ReferencePayload {
-  key: ReferenceKey
-  fields: FieldDefinition[]
-  rows: ReferenceRow[]
 }

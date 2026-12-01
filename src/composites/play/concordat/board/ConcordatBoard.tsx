@@ -1,7 +1,7 @@
 'use client'
 
 import { ConcordatTable } from '@/composites/play/concordat/board/ConcordatTable'
-import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
+import type { PlayFace } from '@/types/games/play/face'
 import { useConcordatGame } from '@/core/hooks/data/play/games/useConcordatGame'
 import type { ConcordatBoard as ConcordatBoardView } from '@/core/lib/play/concordat'
 import { CONCORDAT_HUD_COPY } from '@/declarations/play/concordat/hudCopy'

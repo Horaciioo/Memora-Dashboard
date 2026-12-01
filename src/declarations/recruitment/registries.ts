@@ -47,13 +47,6 @@ const OWNER_MAP: Record<RecruitmentOwnerName, RecruitmentOption> = {
 
 export const RECRUITMENT_OWNER_REGISTRY = createRegistry(OWNER_MAP)
 
-const PLATFORM_MAP: Record<RecruitmentPlatformName, RecruitmentOption> = {
-  [RecruitmentPlatforms.Discord]: { label: 'Discord', accent: 'info', icon: 'discord' },
-  [RecruitmentPlatforms.Twitch]: { label: 'Twitch', accent: 'brand', icon: 'twitch' },
-}
-
-export const RECRUITMENT_PLATFORM_REGISTRY = createRegistry(PLATFORM_MAP)
-
 /**
  * Platform a trade is recruited on
  * @type {Readonly<Record<string, RecruitmentPlatformName>>}

@@ -1,7 +1,7 @@
 'use client'
 
 import { PlayHud } from '@/composites/play/hud/PlayHud'
-import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
+import type { PlayFace } from '@/types/games/play/face'
 import { useServerNow } from '@/core/hooks/interaction/state/time/useServerNow'
 import type { StopGoBoardView } from '@/core/lib/play/stopgo'
 import { fillPlayMessage } from '@/declarations/play/copy'

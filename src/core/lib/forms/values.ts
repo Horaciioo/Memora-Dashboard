@@ -21,38 +21,6 @@ export const emptyValues = (fields: FieldDefinition[]): FormValues =>
   )
 
 /**
- * Overlay stored values onto blanks
- * @param {FieldDefinition[]} fields - Field declarations
- * @param {Record<string, unknown>} source - Stored record
- * @return {FormValues} - Form values
- */
-
-export const valuesFrom = (
-  fields: FieldDefinition[],
-  source: Record<string, unknown>
-): FormValues => {
-  const values = emptyValues(fields)
-
-  for (const field of fields) {
-    if (!(field.name in source)) continue
-
-    const raw = source[field.name]
-    if (raw === null || raw === undefined) continue
-
-    // Dates come as Date objects
-    if (raw instanceof Date) {
-      values[field.name] =
-        field.kind === 'datetime' ? raw.toISOString() : raw.toISOString().slice(0, 10)
-      continue
-    }
-
-    values[field.name] = raw as FieldValue
-  }
-
-  return values
-}
-
-/**
  * Read a text value
  * @param {FormValues} values - Form values
  * @param {string} name - Field name

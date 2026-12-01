@@ -1,6 +1,6 @@
 'use client'
 
-import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
+import type { PlayFace } from '@/types/games/play/face'
 import { PlaySessionFeed } from '@/composites/play/session/chat/PlaySessionFeed'
 import { useGolfBoard } from '@/core/hooks/data/play/games/useGolfBoard'
 import { useServerAlarm } from '@/core/hooks/interaction/state/time/useServerAlarm'

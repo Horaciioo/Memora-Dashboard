@@ -20,38 +20,6 @@ export function formatPercent(ratio: number): string {
   return ratio.toLocaleString(DATE_LOCALE, { style: 'percent', maximumFractionDigits: 0 })
 }
 
-/**
- * Format with K
- * @param {number} num - Number
- * @return {string} - Number with units
- */
-
-export function formatNumberWithUnits(num: number): string {
-  if (num < 1000) {
-    return num.toString()
-  }
-
-  if (num < 1000000) {
-    return (num / 1000).toFixed(1).replace(/\.0$/, '') + 'K'
-  }
-
-  if (num < 1000000000) {
-    return (num / 1000000).toFixed(1).replace(/\.0$/, '') + 'M'
-  }
-
-  return (num / 1000000000).toFixed(1).replace(/\.0$/, '') + 'B'
-}
-
-/**
- * Format number readable
- * @param {number} num - Number
- * @return {string} - Formatted number
- */
-
-export function formatNumberReadable(num: number): string {
-  return formatNumber(num)
-}
-
 // Byte unit ladder
 const BYTE_UNITS = ['o', 'ko', 'Mo', 'Go', 'To']
 

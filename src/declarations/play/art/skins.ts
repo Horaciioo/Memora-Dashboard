@@ -33,9 +33,3 @@ export const LEVEL_FRAME = {
   span: 50,
   step: 10,
 } as const
-
-// Skin copy
-export const LEVEL_SKIN_COPY = {
-  badge: 'Niv. {level}',
-  title: 'Niveau {level}, {skin}',
-} as const

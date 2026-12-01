@@ -12,7 +12,7 @@ import type { LiveFocusView } from '@/types/live/lives'
 import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
 import { LEADERSHIP_ROLES } from '@/utils/constants/access/hierarchy'
 import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
-import type { LivePlatformName, LiveStatusName } from '@/utils/constants/live/lives'
+import type { LiveStatusName } from '@/utils/constants/live/lives'
 import { Permissions } from '@/utils/constants/access/permissions'
 import type { PermissionName } from '@/utils/constants/access/permissions'
 import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
@@ -200,25 +200,6 @@ export const stopFocus = async (liveId: string, viewerId: string): Promise<void>
     where: { liveId, watcherId: viewerId, endedAt: null },
     data: { endedAt: new Date() },
   })
-}
-
-/**
- * Platform login of a member
- * @param {string} accountId - Member
- * @param {LivePlatformName} platform - Platform
- * @return {Promise<string | null>} - Login
- */
-
-export const platformLoginOf = async (
-  accountId: string,
-  platform: LivePlatformName
-): Promise<string | null> => {
-  const row = await prisma.platformAccount.findUnique({
-    where: { accountId_platform: { accountId, platform } },
-    select: { login: true },
-  })
-
-  return row?.login ?? null
 }
 
 /**

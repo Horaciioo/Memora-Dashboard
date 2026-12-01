@@ -102,23 +102,6 @@ export const TONE_ICON: Record<Tone, IconName> = {
 }
 
 /**
- * Border color per notification tone
- * @type {Record<Tone, string>}
- */
-
-export const TONE_BORDER: Record<Tone, string> = {
-  brand: TONES.brand.border,
-  success: TONES.success.border,
-  caution: TONES.caution.border,
-  warning: TONES.warning.border,
-  danger: TONES.danger.border,
-  info: TONES.info.border,
-  neutral: TONES.neutral.border,
-  authorityAdmin: TONES.authorityAdmin.border,
-  authorityLead: TONES.authorityLead.border,
-}
-
-/**
  * Stored accent to tone
  * @param {string | null | undefined} accent - Stored accent key
  * @param {Tone} [fallback] - Tone used when unknown

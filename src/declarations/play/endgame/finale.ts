@@ -32,6 +32,3 @@ export const PLAY_FINALES: Record<PlayGameName, PlayFinale> = {
   [PlayGames.StopGo]: { word: 'Arrivée !', bits: 2 },
   [PlayGames.Concordat]: { word: 'Victoire', bits: 3 },
 }
-
-// Fallback word without scene
-export const PLAY_FINALE_DEFAULT = 'Terminé'

@@ -51,18 +51,6 @@ export const childrenOf = (key: string): FeatureDefinition[] =>
   FEATURES.filter((feature) => feature.parent === key)
 
 /**
- * Parent chain of a feature
- * @param {string} key - Feature key
- * @return {string[]} - Ancestor keys
- */
-
-export const ancestorsOf = (key: string): string[] => {
-  const parent = FEATURE_MAP.get(key)?.parent
-
-  return parent ? [parent, ...ancestorsOf(parent)] : []
-}
-
-/**
  * A feature & everything under it
  * @param {string} key - Feature key
  * @return {string[]} - Keys
