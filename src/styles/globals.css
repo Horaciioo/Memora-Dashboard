@@ -3,6 +3,7 @@
 @import './tokens/light.css';
 @import './tokens/dark.css';
 @import './tokens/scale.css';
+@import './tokens/calendar.css';
 @import './tokens/gradients.css';
 @import './tokens/external.css';
 @import './tokens/vision.css';

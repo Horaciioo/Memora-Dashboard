@@ -1,0 +1,8 @@
+/* Calendar lane heights */
+
+:root {
+  /* Bar line of the grid */
+  --calendar-bar-lane: 1.625rem;
+  /* Phone period line */
+  --calendar-period-lane: 1.375rem;
+}
