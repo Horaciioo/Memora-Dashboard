@@ -1,6 +1,6 @@
 'use client'
 
-import { JumbleClock } from '@/composites/play/jumble/JumbleClock'
+import { PlayClock } from '@/composites/play/shared/PlayClock'
 import type { JumbleBoardView, JumbleFace } from '@/composites/play/jumble/types'
 import { PlayHud } from '@/composites/play/hud/PlayHud'
 import { JUMBLE_HUD_COPY } from '@/declarations/play'
@@ -48,7 +48,9 @@ export const JumbleHud = ({
             <span className={JUMBLE_BOARD.clockTrack} />
           ) : (
             // New round
-            <JumbleClock
+            <PlayClock
+              track={JUMBLE_BOARD.clockTrack}
+              bar={JUMBLE_BOARD.clock}
               key={board.round}
               startsAt={board.startsAt}
               endsAt={board.endsAt}

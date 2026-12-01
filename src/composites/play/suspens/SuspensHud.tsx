@@ -1,7 +1,7 @@
 'use client'
 
 import { PlayHud } from '@/composites/play/hud/PlayHud'
-import { SuspensClock } from '@/composites/play/suspens/SuspensClock'
+import { PlayClock } from '@/composites/play/shared/PlayClock'
 import type { SuspensFace } from '@/composites/play/suspens/types'
 import { SUSPENS_HUD_COPY } from '@/declarations/play'
 import { SUSPENS_BOARD } from '@/declarations/ui/variants'
@@ -54,7 +54,9 @@ export const SuspensHud = ({
             <span className={SUSPENS_BOARD.clockTrack} />
           ) : (
             // New turn
-            <SuspensClock
+            <PlayClock
+              track={SUSPENS_BOARD.clockTrack}
+              bar={SUSPENS_BOARD.clock}
               key={clock.key}
               startsAt={clock.startsAt}
               endsAt={clock.endsAt}

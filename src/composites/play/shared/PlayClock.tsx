@@ -3,25 +3,29 @@
 import { useState } from 'react'
 import type { CSSProperties } from 'react'
 
-import { SUSPENS_BOARD } from '@/declarations/ui/variants'
-
 /**
- * Bar draining over a turn
+ * Bar draining over a round
  * @param {Object} props - Clock
- * @param {Date | string} props.startsAt - Opening
- * @param {Date | string} props.endsAt - End
+ * @param {Date | string} props.startsAt - Round opening
+ * @param {Date | string} props.endsAt - Round end
  * @param {number} props.now - Server now at the mount
+ * @param {string} props.track - Track classes
+ * @param {string} props.bar - Bar classes
  * @return {JSX.Element}
  */
 
-export const SuspensClock = ({
+export const PlayClock = ({
   startsAt,
   endsAt,
   now,
+  track,
+  bar,
 }: {
   startsAt: Date | string
   endsAt: Date | string
   now: number
+  track: string
+  bar: string
 }) => {
   const [style] = useState(() => {
     const start = new Date(startsAt).getTime()
@@ -36,8 +40,8 @@ export const SuspensClock = ({
   })
 
   return (
-    <div className={SUSPENS_BOARD.clockTrack} role="presentation">
-      <div className={SUSPENS_BOARD.clock} style={style} />
+    <div className={track} role="presentation">
+      <div className={bar} style={style} />
     </div>
   )
 }

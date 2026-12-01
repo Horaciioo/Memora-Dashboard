@@ -1,6 +1,6 @@
 'use client'
 
-import { EchoClock } from '@/composites/play/echo/EchoClock'
+import { PlayClock } from '@/composites/play/shared/PlayClock'
 import type { EchoBoardView, EchoFace } from '@/composites/play/echo/types'
 import { PlayHud } from '@/composites/play/hud/PlayHud'
 import { ECHO_HUD_COPY } from '@/declarations/play'
@@ -48,7 +48,9 @@ export const EchoHud = ({
             <span className={ECHO_BOARD.clockTrack} />
           ) : (
             // New round
-            <EchoClock
+            <PlayClock
+              track={ECHO_BOARD.clockTrack}
+              bar={ECHO_BOARD.clock}
               key={board.round}
               startsAt={board.startsAt}
               endsAt={board.endsAt}

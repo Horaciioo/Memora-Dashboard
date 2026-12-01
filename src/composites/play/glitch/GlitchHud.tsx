@@ -1,6 +1,6 @@
 'use client'
 
-import { GlitchClock } from '@/composites/play/glitch/GlitchClock'
+import { PlayClock } from '@/composites/play/shared/PlayClock'
 import type { GlitchBoardView, GlitchFace } from '@/composites/play/glitch/types'
 import { PlayHud } from '@/composites/play/hud/PlayHud'
 import { GLITCH_HUD_COPY } from '@/declarations/play'
@@ -45,7 +45,9 @@ export const GlitchHud = ({
             <span className={GLITCH_BOARD.clockTrack} />
           ) : (
             // New round
-            <GlitchClock
+            <PlayClock
+              track={GLITCH_BOARD.clockTrack}
+              bar={GLITCH_BOARD.clock}
               key={board.round}
               startsAt={board.startsAt}
               endsAt={board.endsAt}

@@ -1,6 +1,6 @@
 'use client'
 
-import { CroquisClock } from '@/composites/play/croquis/CroquisClock'
+import { PlayClock } from '@/composites/play/shared/PlayClock'
 import type { CroquisBoardView, CroquisFace } from '@/composites/play/croquis/types'
 import { PlayHud } from '@/composites/play/hud/PlayHud'
 import { CROQUIS_HUD_COPY } from '@/declarations/play'
@@ -49,7 +49,9 @@ export const CroquisHud = ({
             <span className={CROQUIS_BOARD.clockTrack} />
           ) : (
             // New round
-            <CroquisClock
+            <PlayClock
+              track={CROQUIS_BOARD.clockTrack}
+              bar={CROQUIS_BOARD.clock}
               key={board.round}
               startsAt={board.startsAt}
               endsAt={board.endsAt}
