@@ -127,6 +127,53 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: '0.16.5',
+    date: '2026-12-01',
+    title: 'Les Responsables hors des listes',
+    intro: 'Les listes de présence ne montrent plus que les modérateurs.',
+    description:
+      'Les Responsables apparaissaient dans les listes de présence d’un live et recevaient des demandes de présence qui ne les concernent pas. Ils restent visibles dans la « Mod View », et « Memora » continue de suivre leur activité comme celle des autres modérateurs.',
+    items: [
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.calendar,
+        permission: Permissions.IntelligenceUse,
+        text: 'Possibilité de répondre à « Memora » quand tu as oublié un appel de présence : elle te demande si tu étais là et combien de temps.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarRead,
+        text: 'Amélioration des appels de présence du « Calendrier » : tu peux y répondre pendant plusieurs jours après leur début, au lieu de t’arrêter à la fin du live.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        permission: Permissions.IntelligenceUse,
+        text: 'Correction d’un bug où la bulle de « Memora » proposant le récap apparaissait alors qu’elle n’avait rien de nouveau à raconter.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.lives,
+        permission: Permissions.LiveRead,
+        text: 'Correction d’un bug où les Responsables apparaissaient dans la liste de présence d’un live, en dehors de la « Mod View ».',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.lives,
+        permission: Permissions.LiveRead,
+        audience: ChangelogAudiences.Responsables,
+        text: 'Correction d’un bug où l’étape « Présence » et les boutons de présence d’un live étaient demandés aux Responsables.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.calendar,
+        permission: Permissions.CalendarRead,
+        audience: ChangelogAudiences.Responsables,
+        text: 'Correction d’un bug où un appel de présence du « Calendrier » et ses rappels étaient envoyés aux Responsables.',
+      },
+    ],
+  },
+  {
     version: '0.16.4',
     date: '2026-12-01',
     title: 'Memora sur ton téléphone',
