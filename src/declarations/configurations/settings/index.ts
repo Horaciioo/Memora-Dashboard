@@ -26,13 +26,16 @@ export {
   SCOPE_SETTINGS,
   AUTH_SETTINGS,
   TWO_FACTOR_SETTINGS,
-  readRateLimitWindow,
   RETENTION_SETTINGS,
   TIMEOUT_SETTINGS,
   CACHE_SETTINGS,
   FAILURE_SETTINGS,
 } from '@/declarations/configurations/settings/security'
-export type { RateLimitWindow } from '@/declarations/configurations/settings/security'
+export {
+  RATE_LIMIT_FILES,
+  readRateLimitWindow,
+} from '@/declarations/configurations/settings/rateLimits'
+export type { RateLimitWindow } from '@/declarations/configurations/settings/rateLimits'
 export {
   ACADEMY_SETTINGS,
   LEGACY_SETTINGS,

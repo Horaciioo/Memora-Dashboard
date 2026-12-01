@@ -1,0 +1,12 @@
+{
+  "name": "Live YouTube",
+  "kind": "EVENT",
+  "summary": "Live programmé du créateur sur YouTube.",
+  "accent": "#e5484d",
+  "visibility": "EVERYONE",
+  "defaultMinutes": 180,
+  "allDay": false,
+  "icon": "youtube",
+  "platform": "YOUTUBE",
+  "category": "Lives"
+}

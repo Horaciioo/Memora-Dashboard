@@ -4,9 +4,8 @@ import cache from '@/configurations/system/cache.json'
 import timeouts from '@/configurations/system/timeouts.json'
 import retention from '@/configurations/system/retention.json'
 import failures from '@/configurations/system/failures.json'
-import rateLimits from '@/configurations/system/rate-limits.json'
 import perimeter from '@/configurations/system/perimeter.json'
-import { readBoolean, readInteger, readNode } from '@/declarations/configurations/readers'
+import { readBoolean, readInteger } from '@/declarations/configurations/readers'
 
 /**
  * Creator perimeter settings
@@ -125,39 +124,6 @@ export const TWO_FACTOR_SETTINGS = {
     min: 1,
     max: 60,
   }),
-}
-
-/**
- * One rate limit window
- * @typedef {Object} RateLimitWindow
- * @property {number} windowSeconds - Window length
- * @property {number} max - Attempts allowed
- */
-
-export interface RateLimitWindow {
-  windowSeconds: number
-  max: number
-}
-
-/**
- * Read one rate limit window
- * @param {string} name - Policy name
- * @param {RateLimitWindow} fallback - Default window
- * @return {RateLimitWindow} - Bounded window
- */
-
-export const readRateLimitWindow = (name: string, fallback: RateLimitWindow): RateLimitWindow => {
-  const path = `system/rate-limits.${name}`
-  const node = readNode((rateLimits as Record<string, unknown>)[name], path)
-
-  return {
-    windowSeconds: readInteger(node.windowSeconds, {
-      path: `${path}.windowSeconds`,
-      fallback: fallback.windowSeconds,
-      min: 1,
-    }),
-    max: readInteger(node.max, { path: `${path}.max`, fallback: fallback.max, min: 1 }),
-  }
 }
 
 /**

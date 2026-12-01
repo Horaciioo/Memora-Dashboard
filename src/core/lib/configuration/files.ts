@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import {
@@ -70,6 +70,25 @@ export const flattenLeaves = (value: unknown, prefix = ''): Record<string, unkno
 }
 
 /**
+ * Parsed JSON of a file, or of a folder keyed by entry
+ * @param {string} path - Path without extension
+ * @return {unknown} - Parsed content
+ */
+
+const readShipped = (path: string): unknown => {
+  if (existsSync(`${path}.json`)) return JSON.parse(readFileSync(`${path}.json`, 'utf8'))
+
+  return Object.fromEntries(
+    readdirSync(path)
+      .sort()
+      .map((entry) => [
+        entry.replace(/\.json$/, ''),
+        readShipped(join(path, entry.replace(/\.json$/, ''))),
+      ])
+  )
+}
+
+/**
  * Leaves of a file as shipped
  * @param {ConfigCategory} category - Category
  * @return {Record<string, unknown>} - Leaves by dotted key
@@ -77,10 +96,5 @@ export const flattenLeaves = (value: unknown, prefix = ''): Record<string, unkno
 
 export const readFileLeaves = (category: ConfigCategory): Record<string, unknown> =>
   flattenLeaves(
-    JSON.parse(
-      readFileSync(
-        join(process.cwd(), 'src', 'configurations', category.folder, `${category.file}.json`),
-        'utf8'
-      )
-    )
+    readShipped(join(process.cwd(), 'src', 'configurations', category.folder, category.file))
   )

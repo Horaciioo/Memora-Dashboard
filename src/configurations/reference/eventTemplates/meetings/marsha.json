@@ -1,0 +1,13 @@
+{
+  "name": "Réunion Marsha",
+  "kind": "EVENT",
+  "summary": "Réunion de tout Memora, présence obligatoire.",
+  "accent": "#d98ba6",
+  "visibility": "EVERYONE",
+  "defaultMinutes": 60,
+  "allDay": false,
+  "icon": "crown",
+  "rollCall": true,
+  "category": "Réunions",
+  "meetingAudience": "EVERYONE"
+}

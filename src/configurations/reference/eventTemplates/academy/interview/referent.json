@@ -1,0 +1,13 @@
+{
+  "name": "Entrevue Junior <> Référents",
+  "purpose": "REFERENT_INTERVIEW",
+  "kind": "EVENT",
+  "summary": "Point entre un Junior et un Référent.",
+  "accent": "#6a9bd1",
+  "visibility": "RESPONSABLES",
+  "defaultMinutes": 30,
+  "allDay": false,
+  "icon": "functionReferent",
+  "category": "Academy",
+  "linksTo": "ACADEMY"
+}

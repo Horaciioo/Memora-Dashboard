@@ -1,5 +1,5 @@
 import dispositifs from '@/configurations/reference/schemes.json'
-import eventTemplates from '@/configurations/reference/eventTemplates.json'
+import { EVENT_TEMPLATE_FILES } from '@/declarations/reference/eventTemplates'
 import networks from '@/configurations/reference/networks.json'
 import platforms from '@/configurations/reference/platforms.json'
 import skills from '@/configurations/reference/skills.json'
@@ -171,7 +171,7 @@ export const LIBRARY_PLATFORMS = platforms as readonly LibraryPlatform[]
  * @type {readonly LibraryEventTemplate[]}
  */
 
-export const LIBRARY_EVENT_TEMPLATES = eventTemplates as readonly LibraryEventTemplate[]
+export const LIBRARY_EVENT_TEMPLATES = EVENT_TEMPLATE_FILES as readonly LibraryEventTemplate[]
 
 /**
  * Models the library no longer carries, archived on the next sync
