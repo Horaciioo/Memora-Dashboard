@@ -36,7 +36,7 @@ export interface NoticeRow {
 }
 
 /**
- * Accounts a team or promotion audience holds
+ * Accounts held by an audience
  * @param {NoticeRow} row - Entry
  * @return {Prisma.AccountWhereInput} - Account clause
  */

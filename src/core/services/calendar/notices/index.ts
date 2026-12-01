@@ -41,7 +41,7 @@ const tell = async (kind: NotificationKindName, id: string, actorId: string): Pr
 }
 
 /**
- * Tell an audience about a new entry
+ * Tell audience about new entry
  * @param {string} id - Entry identifier
  * @param {string} actorId - Who posted it
  * @return {Promise<void>} - Told
@@ -51,7 +51,7 @@ export const tellPosted = (id: string, actorId: string): Promise<void> =>
   tell('EventPosted', id, actorId)
 
 /**
- * Tell an audience the start moved
+ * Tell audience start moved
  * @param {string} id - Entry identifier
  * @param {string} actorId - Who moved it
  * @return {Promise<void>} - Told
@@ -61,7 +61,7 @@ export const tellMoved = (id: string, actorId: string): Promise<void> =>
   tell('EventMoved', id, actorId)
 
 /**
- * Tell an audience before an entry goes
+ * Warn audience before removal
  * @param {string[]} ids - Entry identifiers
  * @param {string} actorId - Who drops them
  * @return {Promise<void>} - Told

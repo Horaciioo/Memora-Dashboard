@@ -169,27 +169,27 @@ export const ASSISTANT_SETTINGS = {
     path: 'system/assistant.closeSeconds',
     fallback: 10,
     min: 1,
-  }), // A gesture can be taken back for this long
+  }), // Gesture taken back window
   undoSeconds: readInteger(assistant.undoSeconds, {
     path: 'system/assistant.undoSeconds',
     fallback: 10,
     min: 1,
-  }), // A point names this many items of a kind, the rest is counted
+  }), // Point names items per kind
   pointLines: readInteger(assistant.pointLines, {
     path: 'system/assistant.pointLines',
     fallback: 6,
     min: 1,
-  }), // A figure is never read over more days than this
+  }), // Figure days read cap
   statsMaxDays: readInteger(assistant.statsMaxDays, {
     path: 'system/assistant.statsMaxDays',
     fallback: 366,
     min: 7,
-  }), // A reference is forgotten after this many of the member's sentences
+  }), // Forgotten after member sentences
   memoryTurns: readInteger(assistant.memoryTurns, {
     path: 'system/assistant.memoryTurns',
     fallback: 3,
     min: 1,
-  }), // A series never runs more gestures than this
+  }), // Series gesture cap
   maxBatch: readInteger(assistant.maxBatch, {
     path: 'system/assistant.maxBatch',
     fallback: 20,

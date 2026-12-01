@@ -1,6 +1,4 @@
-/* Tab of the welcome window: it leaves the window on its left edge & lies over the portrait,
-   carrying the title. The rail spans the window height so the tab sits on its middle, a soft
-   shadow follows the whole shape & is cut at the window edge so it never falls on the page */
+/* Welcome tab over portrait */
 .welcome-tab-rail {
   --welcome-tab: 3.75rem;
   --welcome-tab-round: 1.25rem;

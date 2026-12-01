@@ -5,7 +5,7 @@ import type { JoinTalkProps } from '@/composites/pwa/join/JoinTalk'
 import { useInstallOffer, useServiceWorker } from '@/core/hooks/pwa'
 
 /**
- * Install talk outside the dashboard, which brings its own worker
+ * Public talk bringing its worker
  * @param {JoinTalkProps} props - Talk props
  * @return {JSX.Element}
  */
