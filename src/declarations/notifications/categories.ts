@@ -50,7 +50,8 @@ const PUSH_CATEGORY_MAP: Record<PushCategoryName, PushCategoryOption> = {
   },
   meetings: {
     label: 'Réunions et rendez-vous',
-    description: 'Invitations, demandes de rendez-vous et bilans annuels.',
+    description:
+      'Invitations, rendez-vous, bilans annuels et évènements posés, déplacés ou annulés.',
     icon: 'meetings',
   },
   absences: {
@@ -60,7 +61,7 @@ const PUSH_CATEGORY_MAP: Record<PushCategoryName, PushCategoryOption> = {
   },
   lives: {
     label: 'Lives',
-    description: 'Convocations, lancements, coordination et bilans de live.',
+    description: 'Appels de présence, lancements, coordination et bilans de live.',
     icon: 'stream',
     urgent: true,
   },
@@ -71,7 +72,7 @@ const PUSH_CATEGORY_MAP: Record<PushCategoryName, PushCategoryOption> = {
   },
   academy: {
     label: 'Formations et Academy',
-    description: 'Formations, compétences, parcours Legacy, PIM et appels de présence.',
+    description: 'Formations, compétences, parcours Legacy et PIM.',
     icon: 'academy',
   },
   play: {
@@ -123,6 +124,9 @@ export const PUSH_CATEGORY_OF_KIND: Record<NotificationKindName, PushCategoryNam
   LiveAnnounced: 'lives',
   LiveStarted: 'lives',
   ServiceStarting: 'lives',
+  EventPosted: 'meetings',
+  EventMoved: 'meetings',
+  EventCancelled: 'meetings',
   CreatorLive: 'lives',
   LiveCancelled: 'lives',
   LiveReportReady: 'lives',
@@ -137,7 +141,7 @@ export const PUSH_CATEGORY_OF_KIND: Record<NotificationKindName, PushCategoryNam
   StepValidated: 'academy',
   TrainingValidated: 'academy',
   TrainingFinished: 'academy',
-  AttendanceRequested: 'academy',
+  AttendanceRequested: 'lives',
   LegacyOpened: 'academy',
   LegacyDecided: 'academy',
   PimReviewDue: 'academy',

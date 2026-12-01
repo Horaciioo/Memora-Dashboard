@@ -26,6 +26,7 @@ import {
 } from '@/core/services/lives/monitoring/LiveClashService'
 import { audienceYoutuberId, liveVisibility } from '@/core/services/calendar/audience'
 import { emojiOrRandom } from '@/core/lib/work'
+import { tellCancelled, tellMoved, tellPosted } from '@/core/services/calendar/notices'
 import { reshapeSeries } from '@/core/services/calendar/AnnualSlotService'
 import { instantToWall, wallToInstant } from '@/utils/format/time/zone'
 import { CALENDAR_FIELD_INFO } from '@/declarations/calendar/copy'
@@ -248,7 +249,11 @@ export const createEntry = async (
     return toEntry(fresh ?? row, await readRosterFor(row.id, ownerId, true))
   }
 
-  if (!data.rollCall) return toEntry(row)
+  if (!data.rollCall) {
+    await tellPosted(row.id, ownerId)
+
+    return toEntry(row)
+  }
 
   // Fan roll-call to convened members
   const memberIds = await expandRoster(
@@ -342,6 +347,8 @@ export const updateEntry = async (
   }
   await syncLiveWithEntry(id, withTemplatePlatform(values, liveTemplates), viewerId)
 
+  if (row.startsAt.getTime() !== stored.startsAt.getTime()) await tellMoved(id, viewerId)
+
   // Réunions card follows its entry
   await syncMeetingCard(row)
 
@@ -388,10 +395,15 @@ export const updateEntry = async (
  * Move an entry to another moment
  * @param {string} id - Entry identifier
  * @param {Date} startsAt - New start
+ * @param {string} actorId - Who moves it
  * @return {Promise<CalendarEntry>} - Moved entry
  */
 
-export const moveEntry = async (id: string, startsAt: Date): Promise<CalendarEntry> => {
+export const moveEntry = async (
+  id: string,
+  startsAt: Date,
+  actorId: string
+): Promise<CalendarEntry> => {
   const current = await prisma.calendarEvent.findUnique({ where: { id } })
   if (!current) throw notFound()
 
@@ -410,6 +422,8 @@ export const moveEntry = async (id: string, startsAt: Date): Promise<CalendarEnt
   await syncMeetingCard(row)
   // A new day may meet leave
   if (row.rollCall) await settleEventLeave(id)
+
+  if (shift !== 0) await tellMoved(id, actorId)
 
   return toEntry(row)
 }
@@ -449,6 +463,7 @@ export const resizeEntry = async (id: string, endsAt: Date): Promise<CalendarEnt
 
 export const removeEntry = async (id: string, actorId: string): Promise<void> => {
   await cancelLivesOfEntries([id], actorId)
+  await tellCancelled([id], actorId)
   await dropMeetingCards([id])
   await prisma.calendarEvent.delete({ where: { id } })
 }
@@ -489,6 +504,7 @@ export const updateEntries = async (
 
 export const removeEntries = async (ids: string[], actorId: string): Promise<void> => {
   await cancelLivesOfEntries(ids, actorId)
+  await tellCancelled(ids, actorId)
   await dropMeetingCards(ids)
   await prisma.calendarEvent.deleteMany({ where: { id: { in: ids } } })
 }

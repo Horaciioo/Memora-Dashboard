@@ -57,6 +57,9 @@ export const NOTIFICATION_KINDS = createEnumeration({
   CreatorLive: { id: 47, label: 'Créateur en live' },
   ServiceStarting: { id: 48, label: 'Service de modération' },
   BirthdayToday: { id: 49, label: 'Anniversaire' },
+  EventPosted: { id: 50, label: 'Évènement posé' },
+  EventMoved: { id: 51, label: 'Évènement déplacé' },
+  EventCancelled: { id: 52, label: 'Évènement annulé' },
 })
 
 /**

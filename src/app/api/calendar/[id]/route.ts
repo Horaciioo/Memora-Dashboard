@@ -34,7 +34,7 @@ export const PATCH = createProtectedRoute({
         throw invalidInput([{ field: 'startsAt', message: FORM_COPY.notADate }])
       }
 
-      return moveEntry(params.id, startsAt)
+      return moveEntry(params.id, startsAt, session.id)
     }
 
     // A lone end only stretches it
