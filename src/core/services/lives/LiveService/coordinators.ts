@@ -14,7 +14,7 @@ import { GLOBAL_ROLES, GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constan
 import type { Prisma } from '@prisma/client'
 
 /**
- * Holders of the Coordinator function
+ * Discord Coordinators & no live trade
  * @param {string} [youtuberId] - Creator the live is for
  * @return {Prisma.AccountWhereInput} - Account filter
  */
