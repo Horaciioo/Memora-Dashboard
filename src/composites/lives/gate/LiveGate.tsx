@@ -93,11 +93,7 @@ export const LiveGate = ({ live, canEdit, children }: LiveGateProps) => {
       onClose={() => router.push(ROUTES.lives)}
     >
       <div className={LIVE_GATE.body}>
-        <LiveGateStepper
-          steps={steps}
-          current={step}
-          label={LIVE_PAGE_COPY.recapTitle}
-        />
+        <LiveGateStepper steps={steps} current={step} label={LIVE_PAGE_COPY.recapTitle} />
 
         {step === 0 && (
           <section className={LIVE_GATE.instructions}>
