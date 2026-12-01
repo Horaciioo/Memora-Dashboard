@@ -1,5 +1,6 @@
 'use client'
 
+import { selectedOption } from '@/core/lib/forms/options'
 import { useState } from 'react'
 
 import { WorkComments } from '@/composites/work/WorkComments'
@@ -19,7 +20,7 @@ import { COMMUNICATION_HEAD, DISCORD_MESSAGE, LIST_STYLES } from '@/declarations
 import { ANNOUNCEMENT_ENTITY } from '@/declarations/work/announcements'
 import { PROJECT_FIELD_COPY, WORK_DISCORD_COPY } from '@/declarations/work/copy'
 import { useMenu } from '@/managers/front-end'
-import type { FieldDefinition, FieldOption } from '@/types/content/forms'
+import type { FieldDefinition } from '@/types/content/forms'
 import type { CommunicationEntry } from '@/types/organisation/work'
 import { formatDay } from '@/utils/format/time/dates'
 
@@ -58,13 +59,7 @@ export const CommunicationCard = ({
   const fieldFor = (name: string): FieldDefinition => fields.find((field) => field.name === name)!
 
   // Option backing one select value
-  const optionOf = (name: string): FieldOption | null => {
-    const value = file.values[name]
-
-    return typeof value === 'string' && value
-      ? (fieldFor(name).options?.find((option) => option.value === value) ?? null)
-      : null
-  }
+  const optionOf = (name: string) => selectedOption(fieldFor(name), file.values[name])
 
   const title = typeof file.values.title === 'string' ? file.values.title : entry.title
   const body = typeof file.values.body === 'string' ? file.values.body : entry.body

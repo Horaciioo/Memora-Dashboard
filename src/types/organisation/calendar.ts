@@ -149,15 +149,3 @@ export interface CalendarEntry {
   siblings?: CalendarEntry[]
   dropped?: string[]
 }
-
-/**
- * Window the calendar is showing
- * @typedef {Object} CalendarRange
- * @property {string} from - ISO first day shown
- * @property {string} to - ISO last day shown
- */
-
-export interface CalendarRange {
-  from: string
-  to: string
-}

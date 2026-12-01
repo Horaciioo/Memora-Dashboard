@@ -53,3 +53,7 @@ vitest.config.mts
 
 # service worker bundle, built by yarn worker:build
 /public/sw.js
+
+# lint runner & debt lists, name private code
+/src/scripts/lint/frozen/
+/src/scripts/lint/budgets.mjs

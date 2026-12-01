@@ -15,6 +15,7 @@ export {
   moveOnRollCall,
   myRollCalls,
 } from '@/core/services/calendar/attendance/rollCall'
+export { missedRollCalls } from '@/core/services/calendar/attendance/missed'
 export type { PendingRollCall } from '@/core/services/calendar/attendance/rollCall'
 export {
   notifyPending,

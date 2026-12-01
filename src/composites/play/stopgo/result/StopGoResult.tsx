@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 
 import { PlayPodium } from '@/composites/play/results/PlayPodium'
-import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
+import type { PlayFace } from '@/types/games/play/face'
 import { StopGoCardGlyph } from '@/composites/play/stopgo/art/StopGoCardGlyph'
 import { StopGoStrip } from '@/composites/play/stopgo/result/StopGoStrip'
 import { playStopGoSound } from '@/composites/play/stopgo/sound'

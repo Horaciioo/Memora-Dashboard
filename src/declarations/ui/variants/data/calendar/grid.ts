@@ -113,7 +113,8 @@ export const CALENDAR_STYLES = {
     'relative z-[2] rounded-[var(--radius-sm)] px-1.5 text-left text-xs text-[var(--color-ink-subtle)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-ink)]',
   week: 'grid',
   // Events of several days
-  barLayer: 'pointer-events-none absolute z-[3] hidden auto-rows-[1.625rem] md:grid',
+  barLayer:
+    'pointer-events-none absolute z-[3] hidden auto-rows-[var(--calendar-bar-lane)] md:grid',
   // Under the day number
   barLayerMonth: 'inset-x-0 top-[2.125rem]',
   barLayerRoom: 'inset-x-0 top-[3.25rem]',
@@ -187,6 +188,20 @@ export const CALENDAR_STYLES = {
   previewIcon: 'mt-0.5 h-4 w-4 shrink-0',
   previewTitle: 'min-w-0 break-words',
   previewMeta: 'flex flex-col gap-2 text-sm text-[var(--color-ink-subtle)]',
+  // Board column & toolbar spacing
+  board: 'flex flex-col gap-6',
+  boardColumn: 'flex min-w-0 flex-col gap-4',
+  selectionClear: 'ml-auto',
+  // Phone & desktop visibility
+  phoneOnly: 'md:hidden',
+  desktopInline: 'hidden md:inline',
+  desktopContents: 'hidden md:contents',
+  smInline: 'hidden sm:inline',
+  // Frame & title layers
+  layerTimed: 'inset-y-0 right-0 left-11 md:left-16',
+  layerWeek: 'inset-0',
+  dayAddGlyph: 'h-3.5 w-3.5',
+  editButton: 'text-white!',
 } as const
 
 /**

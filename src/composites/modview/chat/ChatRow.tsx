@@ -115,20 +115,19 @@ const ChatLineBody = ({
   const ReplyIcon = ICONS.reply
   const isInCard = toolsPosition === 'card'
 
-  // A removed line keeps its sanctions
+  // Reply greyed once removed
   const toolsNode = (
     <span className={MODVIEW_CHAT[TOOLS_CLASS[toolsPosition]]}>
-      {!isDeleted && (
-        <button
-          type="button"
-          className={MODVIEW_CHAT.tool}
-          title={MODVIEW_COPY.reply}
-          aria-label={MODVIEW_COPY.reply}
-          onClick={() => onReply(message)}
-        >
-          <ReplyIcon className={MODVIEW_CHAT.toolIcon} aria-hidden="true" />
-        </button>
-      )}
+      <button
+        type="button"
+        className={MODVIEW_CHAT.tool}
+        title={MODVIEW_COPY.reply}
+        aria-label={MODVIEW_COPY.reply}
+        disabled={isDeleted}
+        onClick={() => onReply(message)}
+      >
+        <ReplyIcon className={MODVIEW_CHAT.toolIcon} aria-hidden="true" />
+      </button>
       {!isInCard && <ModActionBar actions={actions} target={target} gate={gate} run={runAction} />}
     </span>
   )

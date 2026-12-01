@@ -26,22 +26,6 @@ export const GLOSSARY_STYLES = {
 } as const
 
 /**
- * Candidate file body
- * @type {Record<string, string>}
- */
-
-export const CANDIDATE_FILE = {
-  layout: 'grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_15rem]',
-  body: 'flex min-w-0 flex-col gap-8',
-  corner: 'lg:sticky lg:top-6 lg:order-last lg:self-start',
-  observe:
-    'inline-flex cursor-pointer items-center gap-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50',
-  observeOn: 'text-[var(--color-ink-accent)]',
-  observeOff: 'text-[var(--color-ink-subtle)]',
-  observeGlyph: 'size-5',
-} as const
-
-/**
  * Compact identity rail of a candidate
  * @type {Record<string, string>}
  */

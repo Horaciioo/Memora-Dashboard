@@ -5,7 +5,7 @@ import type { CSSProperties, ReactNode } from 'react'
 
 import { PlayGameChatBar } from '@/composites/play/mobile/game/PlayGameChatBar'
 import { PlayGameMenu } from '@/composites/play/mobile/game/PlayGameMenu'
-import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
+import type { PlayFace } from '@/types/games/play/face'
 import { PlaySpectatorBar } from '@/composites/play/session/PlaySpectatorBar'
 import { PlayStageKeys } from '@/composites/play/session/PlayStageKeys'
 import { PlayLoading } from '@/composites/play/loading/PlayLoading'

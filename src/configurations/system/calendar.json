@@ -5,6 +5,7 @@
   "maxEntriesPerDayMobile": 6,
   "rollCallReminderLeadDays": 1,
   "rollCallReminderHour": 18,
+  "rollCallAnswerDays": 5,
   "rollCallResponsesShared": false,
   "stepMinutes": 15,
   "rowMinutes": 60,

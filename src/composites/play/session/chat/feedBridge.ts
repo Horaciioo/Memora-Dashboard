@@ -2,7 +2,7 @@
 
 import { createContext } from 'react'
 
-import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
+import type { PlayFace } from '@/types/games/play/face'
 import type { PlayFeedLine } from '@/composites/play/session/chat/PlaySessionFeed'
 
 /**

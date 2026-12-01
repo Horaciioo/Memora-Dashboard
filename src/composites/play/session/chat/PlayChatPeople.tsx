@@ -1,6 +1,6 @@
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { Tip } from '@/components/elements/feedback/Tip'
-import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
+import type { PlayFace } from '@/types/games/play/face'
 import { BAC_SESSION_COPY, fillPlayMessage, PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_CHAT_UI } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'

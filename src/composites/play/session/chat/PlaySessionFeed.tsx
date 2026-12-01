@@ -4,7 +4,7 @@ import { useContext, useEffect } from 'react'
 import type { ReactNode } from 'react'
 
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
-import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
+import type { PlayFace } from '@/types/games/play/face'
 import { PlayFeedBridge } from '@/composites/play/session/chat/feedBridge'
 import { BAC_SESSION_COPY, fillPlayMessage } from '@/declarations/play'
 import { ICONS } from '@/declarations/ui/glyphs/icons'

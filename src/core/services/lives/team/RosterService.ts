@@ -12,7 +12,7 @@ import { scopedWhere } from '@/core/services/auth/ScopeService'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import type { LiveRoster } from '@/types/live/lives'
 import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
-import { MemberRoles } from '@/utils/constants/access/hierarchy'
+import { LEADERSHIP_ROLES, MemberRoles } from '@/utils/constants/access/hierarchy'
 import { LiveStatuses } from '@/utils/constants/live/lives'
 import type { LiveStatusName } from '@/utils/constants/live/lives'
 import type { PermissionName } from '@/utils/constants/access/permissions'
@@ -50,6 +50,7 @@ const liveInScope = async (id: string, scope: AccessScope) => {
  * @param {AccessScope} scope - Viewer perimeter
  * @param {string} viewerId - Signed-in member
  * @param {PermissionName[]} held - Permissions held
+ * @param {boolean} [withLeadership] - Mod View lists Responsables too
  * @return {Promise<LiveRoster>} - Roll-call
  */
 
@@ -57,7 +58,8 @@ export const readLiveRoster = async (
   id: string,
   scope: AccessScope,
   viewerId: string,
-  held: PermissionName[]
+  held: PermissionName[],
+  withLeadership = false
 ): Promise<LiveRoster> => {
   const live = await liveInScope(id, scope)
   const permissions = livePermissions(
@@ -75,7 +77,11 @@ export const readLiveRoster = async (
 
   const rows = live.calendarEventId
     ? await prisma.eventAttendance.findMany({
-        where: { eventId: live.calendarEventId },
+        where: {
+          eventId: live.calendarEventId,
+          // Only the Mod View lists Responsables
+          ...(withLeadership ? {} : { account: { role: { notIn: LEADERSHIP_ROLES } } }),
+        },
         select: {
           status: true,
           availableFrom: true,
@@ -160,7 +166,7 @@ export const moveOnRoster = async ({
   viewerId: string
   held: PermissionName[]
 }): Promise<LiveRoster> => {
-  const roster = await readLiveRoster(id, scope, viewerId, held)
+  const roster = await readLiveRoster(id, scope, viewerId, held, true)
   if (!roster.canManage) throw forbidden()
 
   const live = await liveInScope(id, scope)
@@ -180,7 +186,7 @@ export const moveOnRoster = async ({
 
   await syncJuniorLives([accountId])
 
-  return readLiveRoster(id, scope, viewerId, held)
+  return readLiveRoster(id, scope, viewerId, held, true)
 }
 
 /**
@@ -203,7 +209,7 @@ export const answerOwnPresence = async (
   const live = await liveInScope(id, scope)
   // Seats only while live open
   if (!live.calendarEventId || !isOpenLive(live.status as LiveStatusName)) {
-    throw conflict(CALENDAR_COPY.rollCallClosed)
+    throw conflict(CALENDAR_COPY.liveOver)
   }
 
   // Unconvened member takes seat by answer

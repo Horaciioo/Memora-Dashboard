@@ -78,6 +78,15 @@ export const MEMBER_FILE = {
     'flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-[var(--color-surface-sunken)]',
   socialsGrid: 'grid grid-cols-1 auto-rows-[4.5rem] gap-3 sm:grid-cols-2',
   socialAdd: 'h-full',
+  // Own mark & link glyph sizes
+  socialNetwork: 'h-6 w-6',
+  socialLink: 'h-5 w-5',
+  // Edited by click
+  clickable: 'cursor-pointer',
+  // Birthday & its mark
+  birthday: 'flex flex-wrap items-center gap-3',
+  roleValue: 'inline-flex items-center gap-2',
+  reasonTag: 'self-start',
   more: 'self-start text-sm font-semibold text-[var(--color-brand-800)] underline-offset-4 hover:underline',
 } as const
 

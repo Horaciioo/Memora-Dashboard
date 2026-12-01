@@ -23,6 +23,7 @@ export const QUERY_KEYS = {
   blockQuiz: (blockId: string) => ['academy', 'quiz', blockId] as const,
   liveOwnFigures: ['lives', 'own-figures'] as const,
   liveRoster: (liveId: string) => ['lives', 'roster', liveId] as const,
+  liveRosterWithLeadership: (liveId: string) => ['lives', 'roster', liveId, 'leadership'] as const,
   liveEmotes: (liveId: string) => ['lives', 'emotes', liveId] as const,
   liveInspect: (liveId: string, accountId: string) =>
     ['lives', 'inspect', liveId, accountId] as const,

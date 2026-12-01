@@ -161,27 +161,6 @@ export const readBounds = (value: unknown, context: BoundsContext): Bounds => {
 }
 
 /**
- * Read optional bounds
- * @param {unknown} value - Value
- * @param {string} path - Path
- * @return {Bounds | undefined}
- */
-
-export const readOptionalBounds = (value: unknown, path: string): Bounds | undefined => {
-  if (value === undefined || value === null) return undefined
-  if (typeof value !== 'object') {
-    console.warn(`[config] ${path} is not an object (got ${JSON.stringify(value)}), ignoring`)
-    return undefined
-  }
-  const candidate = value as Record<string, unknown>
-  if (typeof candidate.min !== 'number' || typeof candidate.max !== 'number') {
-    console.warn(`[config] ${path} is missing min/max, ignoring`)
-    return undefined
-  }
-  return { min: candidate.min, max: candidate.max }
-}
-
-/**
  * Read configuration node
  * @param {unknown} value - Value
  * @param {string} path - Path

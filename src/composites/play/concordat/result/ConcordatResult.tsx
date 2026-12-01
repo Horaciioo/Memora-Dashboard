@@ -1,7 +1,7 @@
 'use client'
 
 import { PlayPodium } from '@/composites/play/results/PlayPodium'
-import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
+import type { PlayFace } from '@/types/games/play/face'
 import type { ConcordatClientState } from '@/core/lib/play/concordat'
 import { featuredPlayers, landShareText, landTilesOf } from '@/core/lib/play/concordat'
 import { CONCORDAT_RESULT_COPY } from '@/declarations/play/concordat/hudCopy'

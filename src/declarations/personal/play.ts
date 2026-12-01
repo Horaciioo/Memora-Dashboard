@@ -23,10 +23,3 @@ export const HOME_PLAY_COPY = {
  */
 
 export const HOME_PLAY_NEW: PlayGameName[] = [PlayGames.Concordat, PlayGames.StopGo]
-
-/**
- * Rows listed in each Play block
- * @type {Record<string, number>}
- */
-
-export const HOME_PLAY_ROWS = { tables: 3, recent: 3, leaders: 3 } as const

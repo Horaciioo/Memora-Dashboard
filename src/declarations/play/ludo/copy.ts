@@ -1,4 +1,3 @@
-import type { LudoCornerName } from '@/declarations/play/ludo/board'
 import type { LudoEffectName } from '@/declarations/play/ludo/chaos'
 
 /**
@@ -34,18 +33,6 @@ export const LUDO_BOARD_COPY = {
   seconds: '{seconds} s',
   winner: 'Victoire',
 } as const
-
-/**
- * Name of each colour
- * @type {Record<LudoCornerName, string>}
- */
-
-export const LUDO_CORNER_COPY: Record<LudoCornerName, string> = {
-  blue: 'Bleu',
-  red: 'Rouge',
-  green: 'Vert',
-  yellow: 'Jaune',
-}
 
 /**
  * Feed lines of a Ludo game

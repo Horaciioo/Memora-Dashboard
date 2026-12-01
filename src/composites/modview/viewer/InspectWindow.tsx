@@ -43,7 +43,7 @@ export const InspectWindow = ({
   history,
 }: InspectWindowProps) => {
   const [tab, setTab] = useState<InspectTab>('team')
-  const { roster } = useLiveRoster(liveId, true)
+  const { roster } = useLiveRoster(liveId, true, true)
   const online = new Set(roster?.connectedIds ?? [])
   const people = members.filter((member) => member.id !== viewerId && online.has(member.id))
   const NextIcon = ICONS.next

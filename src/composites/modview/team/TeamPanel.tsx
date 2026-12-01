@@ -132,7 +132,7 @@ export const TeamPanel = ({
   canReinforce,
   onReinforce,
 }: TeamPanelProps) => {
-  const { roster } = useLiveRoster(liveId, true)
+  const { roster } = useLiveRoster(liveId, true, true)
   const online = new Set(roster?.connectedIds ?? [])
   const present = new Set(
     (roster?.people ?? [])

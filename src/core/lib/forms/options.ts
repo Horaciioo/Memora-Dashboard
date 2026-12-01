@@ -139,3 +139,18 @@ export const pickedOptions = (
 
   return field.options?.filter((option) => picked.includes(option.value)) ?? []
 }
+
+/**
+ * Option matching a stored value
+ * @param {FieldDefinition | undefined} field - Select field
+ * @param {unknown} value - Stored value
+ * @return {FieldOption | null} - Matching option
+ */
+
+export const selectedOption = (
+  field: FieldDefinition | undefined,
+  value: unknown
+): FieldOption | null =>
+  typeof value === 'string' && value
+    ? (field?.options?.find((option) => option.value === value) ?? null)
+    : null

@@ -18,7 +18,7 @@ import type { ConcordatStrike } from '@/composites/play/concordat/board/useConco
 import type { ConcordatDraw } from '@/composites/play/concordat/board/useConcordatFrame'
 import { revealDue, useConcordatLayers } from '@/composites/play/concordat/board/useConcordatLayers'
 import { useConcordatTaps } from '@/composites/play/concordat/board/useConcordatTaps'
-import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
+import type { PlayFace } from '@/types/games/play/face'
 import type { ConcordatClientState } from '@/core/lib/play/concordat'
 import { bodyFor, nationNamesOf, playerRgb, tieOfRows } from '@/core/lib/play/concordat'
 import type { ConcordatTool } from '@/core/store/play/games/concordatView'

@@ -169,20 +169,6 @@ export const LUDO_SETUP = setupStyles(
 )
 
 /**
- * Ludo hub ground
- * @type {Record<string, string>}
- */
-
-export const LUDO_HUB = {
-  field: 'pointer-events-none fixed inset-0 z-0 overflow-hidden',
-  walker: 'ludo-walker',
-  surprise: 'ludo-surprise',
-  shadow: 'ludo-walker-shadow',
-  hopper: 'ludo-hopper block',
-  pawn: 'w-full',
-} as const
-
-/**
  * Launch vote faces hopping
  * @type {Record<string, string>}
  */

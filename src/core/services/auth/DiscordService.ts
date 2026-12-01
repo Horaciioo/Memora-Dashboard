@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { decryptSecret, encryptSecret } from '@/core/lib/crypto'
+import { encryptSecret } from '@/core/lib/crypto'
 import { notAuthenticated } from '@/core/lib/errors'
 import { deriveChallenge } from '@/core/lib/auth/oauthState'
 import { isDiscordId } from '@/core/lib/auth/session'
@@ -175,30 +175,6 @@ export const exchangeCode = async (
 }
 
 /**
- * Renew an expiring grant
- * @param {string} refreshToken - Renewal token
- * @return {Promise<DiscordGrant>} - Grant
- */
-
-export const refreshGrant = async (refreshToken: string): Promise<DiscordGrant> => {
-  const { clientId, clientSecret } = requireCredentials()
-
-  const response = await fetch(DISCORD_ENDPOINTS.token, {
-    method: 'POST',
-    signal: AbortSignal.timeout(TIMEOUT_SETTINGS.externalMs),
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      client_id: clientId,
-      client_secret: clientSecret,
-      grant_type: 'refresh_token',
-      refresh_token: refreshToken,
-    }),
-  })
-
-  return readGrant(response)
-}
-
-/**
  * Read who the grant belongs to
  * @param {string} accessToken - Bearer token
  * @return {Promise<DiscordIdentity>} - Identity
@@ -247,26 +223,4 @@ export const storeGrant = async (accountId: string, grant: DiscordGrant): Promis
     update: payload,
     create: { accountId, ...payload },
   })
-}
-
-/**
- * Read a usable bearer token
- * @param {string} accountId - Account identifier
- * @return {Promise<string | null>} - Bearer token
- */
-
-export const readAccessToken = async (accountId: string): Promise<string | null> => {
-  const stored = await prisma.discordToken.findUnique({ where: { accountId } })
-  if (!stored) return null
-
-  // Live token handed back as is
-  if (stored.expiresAt > new Date()) return decryptSecret(stored.accessToken)
-
-  const refreshToken = decryptSecret(stored.refreshToken)
-  if (!refreshToken) return null
-
-  const renewed = await refreshGrant(refreshToken)
-  await storeGrant(accountId, renewed)
-
-  return renewed.accessToken
 }

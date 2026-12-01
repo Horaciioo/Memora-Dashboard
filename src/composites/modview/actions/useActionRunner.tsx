@@ -5,7 +5,13 @@ import { useCallback, useState } from 'react'
 import { Toggle } from '@/components/elements/forms/inputs/Toggle'
 import { ReasonDialog } from '@/composites/modview/reasons/ReasonDialog'
 import type { ActRunner } from '@/composites/modview/types'
-import { actionIntent, actionLabel, isHarsh, needsReason } from '@/core/lib/modview/actions'
+import {
+  actionIntent,
+  actionLabel,
+  asksReason,
+  isHarsh,
+  needsReason,
+} from '@/core/lib/modview/actions'
 import type { ActionTarget } from '@/core/lib/modview/actions'
 import { isReasonKind } from '@/core/lib/modview/moderation/reasons'
 import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actions/actionCopy'
@@ -34,7 +40,7 @@ export const useActionRunner = (onAct: ActRunner, confirmHarsh: boolean) => {
     (action: ModActionConfig, target: ActionTarget, name: string) => {
       const intent = actionIntent(action, target)
       if (!intent) return
-      if (needsReason(action) || (confirmHarsh && isHarsh(action))) {
+      if (asksReason(action) || (confirmHarsh && isHarsh(action))) {
         setAlsoDelete(false)
         setAsked({ action, target, name })
       } else onAct(intent)

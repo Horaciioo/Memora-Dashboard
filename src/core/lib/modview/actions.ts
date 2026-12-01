@@ -6,6 +6,7 @@ import {
   MODVIEW_ACTION_LOOKS,
   MODVIEW_LEGACY_LOOKS,
 } from '@/declarations/modview/actions/actions'
+import { isReasonKind } from '@/core/lib/modview/moderation/reasons'
 import type { ModActionConfig, ModActionKind } from '@/types/live/actions'
 import type { ModViewIntent } from '@/types/live/modview'
 import { normaliseHex } from '@/utils/format/visual/colour'
@@ -154,6 +155,15 @@ export const actionIntent = (
       }
   }
 }
+
+/**
+ * Whether sanction opens the reason box
+ * @param {ModActionConfig} action - Action
+ * @return {boolean} - Always for timeout & ban
+ */
+
+export const asksReason = (action: ModActionConfig): boolean =>
+  isReasonKind(action.kind) && (action.kind !== 'warn' || !action.reason)
 
 /**
  * Whether warning needs its reason

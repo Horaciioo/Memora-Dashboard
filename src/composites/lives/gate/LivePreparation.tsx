@@ -72,6 +72,7 @@ export const LivePreparation = ({ live, canEdit }: LivePreparationProps) => {
 
         <section className={LIVE_PREPARATION.card}>
           <LiveRosterBoard liveId={live.id} />
+          {live.asksPresence && (
           <div className={LIVE_GATE.presence}>
             <h3 className={LIVE_GATE.label}>{LIVE_PAGE_COPY.presenceTitle}</h3>
             <div className={LIVE_GATE.choices}>
@@ -105,6 +106,7 @@ export const LivePreparation = ({ live, canEdit }: LivePreparationProps) => {
               />
             )}
           </div>
+          )}
         </section>
 
         <section className={LIVE_PREPARATION.card}>

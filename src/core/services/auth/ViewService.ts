@@ -7,7 +7,7 @@ import { ROLE_REGISTRY, isEncadrement } from '@/declarations/access/roles'
 import { VIEW_ROLES } from '@/declarations/access/views'
 import { NAVIGATION_VIEW_ORDER, NavigationViews, viewDepth } from '@/declarations/navigation'
 import type { NavigationViewName } from '@/declarations/navigation'
-import { ADMIN_ROLES, MemberRoles } from '@/utils/constants/access/hierarchy'
+import { MemberRoles } from '@/utils/constants/access/hierarchy'
 import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 import { MENTION_PAGES } from '@/declarations/notifications/targets'
 import type { CreatorLead, MentionBubble, ViewContext } from '@/types/people/access'
@@ -192,11 +192,3 @@ const mentionBubbles = (mentions: NotificationEntry[]): MentionBubble[] => {
 
   return [...bubbles.values()]
 }
-
-/**
- * Check the admin level
- * @param {MemberRoleName} role - Hierarchy level
- * @return {boolean} - Sits at admin level
- */
-
-export const isAdminRole = (role: MemberRoleName): boolean => ADMIN_ROLES.includes(role)

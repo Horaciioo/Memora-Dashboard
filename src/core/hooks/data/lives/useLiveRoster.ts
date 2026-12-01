@@ -30,15 +30,25 @@ export interface LiveRosterState {
  * Drive the roll-call of one live
  * @param {string} liveId - Live identifier
  * @param {boolean} [isLive] - Poll who is connected
+ * @param {boolean} [withLeadership] - Mod View lists Responsables too
  * @return {LiveRosterState} - State & move
  */
 
-export const useLiveRoster = (liveId: string, isLive = false): LiveRosterState => {
+export const useLiveRoster = (
+  liveId: string,
+  isLive = false,
+  withLeadership = false
+): LiveRosterState => {
   const client = useQueryClient()
-  const key = QUERY_KEYS.liveRoster(liveId)
+  const key = withLeadership
+    ? QUERY_KEYS.liveRosterWithLeadership(liveId)
+    : QUERY_KEYS.liveRoster(liveId)
+  const path = withLeadership
+    ? API_ROUTES.liveRosterWithLeadership(liveId)
+    : API_ROUTES.liveRoster(liveId)
   const { data } = useQuery({
     queryKey: key,
-    queryFn: ({ signal }) => apiGet<LiveRoster>(API_ROUTES.liveRoster(liveId), signal),
+    queryFn: ({ signal }) => apiGet<LiveRoster>(path, signal),
     refetchInterval: isLive ? LIVE_SETTINGS.focusPollSeconds * SECOND_MS : false,
   })
   const { isSaving, run } = useMutation()
@@ -57,13 +67,13 @@ export const useLiveRoster = (liveId: string, isLive = false): LiveRosterState =
       }
 
       const next = await run(() =>
-        apiPatch<LiveRoster>(API_ROUTES.liveRoster(liveId), { accountId, status })
+        apiPatch<LiveRoster>(path, { accountId, status })
       )
       client.setQueryData<LiveRoster | undefined>(key, next ?? previous)
 
       return next !== null
     },
-    [client, key, liveId, run]
+    [client, key, path, run]
   )
 
   return { roster: data ?? null, isSaving, move }

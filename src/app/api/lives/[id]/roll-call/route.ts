@@ -16,8 +16,15 @@ import type { AttendanceStatusName } from '@/utils/constants/organisation/workfl
 export const GET = createProtectedRoute({
   permission: Permissions.LiveRead,
   descriptor: { summary: 'Read the roll-call of a live', tags: ['lives'] },
-  handler: async ({ params, session, scope }) =>
-    readLiveRoster(params.id, await scope(), session.id, session.permissions),
+  handler: async ({ params, query, session, scope }) =>
+    readLiveRoster(
+      params.id,
+      await scope(),
+      session.id,
+      session.permissions,
+      // Mod View asks for Responsables too
+      query.get('leadership') === '1'
+    ),
 })
 
 export const PATCH = createProtectedRoute({

@@ -348,14 +348,6 @@ export const moveToDay = (startsAt: string, dayKey: string): Date => {
 export const moveToSlot = (dayKey: string, hour: number): Date => atTime(parseDay(dayKey), hour)
 
 /**
- * Read the hour of a moment
- * @param {string} date - ISO moment
- * @return {number} - Hour of the day
- */
-
-export const hourOf = (date: string): number => momentOf(date).getHours()
-
-/**
  * Read the time of a moment
  * @param {string} date - ISO moment
  * @return {string} - Hours & minutes

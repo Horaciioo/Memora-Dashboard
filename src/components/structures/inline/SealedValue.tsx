@@ -1,6 +1,5 @@
 'use client'
 
-import type { ReactNode } from 'react'
 import { TWO_FACTOR_COPY } from '@/declarations/access/copy'
 import { SENSITIVE_FIELD_REGISTRY } from '@/declarations/access/sensitive'
 import type { SensitiveFieldName } from '@/declarations/access/sensitive'
@@ -35,17 +34,3 @@ export const SealedValue = ({ field }: SealedValueProps) => {
     </button>
   )
 }
-
-/**
- * Pick A2F mark or content
- * @param {SensitiveFieldName} field - Value key
- * @param {ReactNode} value - Content
- * @param {boolean} isUnsealed - Window still open
- * @return {ReactNode} - A2F mark or content
- */
-
-export const sealedDisplay = (
-  field: SensitiveFieldName,
-  value: ReactNode,
-  isUnsealed: boolean
-): ReactNode => (isUnsealed ? value : <SealedValue field={field} />)

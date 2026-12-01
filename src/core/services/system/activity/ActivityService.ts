@@ -334,22 +334,3 @@ export const readRecordTreeActivity = (
       { targetType: childType, targetId: { in: childIds } },
     ],
   })
-
-/**
- * Read the latest journal entries
- * @param {number} [take] - Entry count
- * @return {Promise<ActivityEntry[]>} - Journal entries
- */
-
-export const readRecentActivity = async (
-  take: number = PAGINATION_SETTINGS.defaultPerPage
-): Promise<ActivityEntry[]> => {
-  const rows = await prisma.activityLog.findMany({
-    where: NOT_MOD_ACTION,
-    include: { actor: { select: { displayName: true, avatarUrl: true } } },
-    orderBy: { createdAt: 'desc' },
-    take,
-  })
-
-  return rows.map(toEntry)
-}

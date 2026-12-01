@@ -7,6 +7,12 @@ import {
   eventRoll,
   withoutRollCalls,
 } from '@/core/lib/assistant/scenarios/recap/events'
+import {
+  missedAnswer,
+  missedAsk,
+  missedHours,
+  readMissed,
+} from '@/core/lib/assistant/scenarios/recap/missed'
 import { menu, settle, settleAnswer, todosOf } from '@/core/lib/assistant/scenarios/recap/settle'
 import { chaptersOf } from '@/core/lib/recap/compose'
 import { greetingFor } from '@/core/lib/recap/greeting'
@@ -62,18 +68,24 @@ const chaptersToTell = async (): Promise<RecapChapter[]> => {
   )
 }
 
-// Opens by asking which subject first
-const open: ScenarioStep = async ({ name, data }) => {
+// Hello then forgotten answers
+const open: ScenarioStep = async ({ name, data: context }) => {
+  // Bubble sentence opens the talk
+  const hello = context.question || greetingFor(name)
+  const missed = await readMissed().catch(() => '[]')
+  const data: Record<string, string> = missed === '[]' ? {} : { missed, missedIndex: '0' }
+
+  return { say: [hello], data, next: missed === '[]' ? 'overview' : 'missedAsk' }
+}
+
+// Asks which subject first
+const overview: ScenarioStep = async () => {
   const chapters = await chaptersToTell()
   useRecapAgenda.getState().set(chapters.map(({ chapter }) => chapter))
-  // Bubble sentence opens the talk
-  const hello = data.question || greetingFor(name)
-  if (chapters.length === 0) {
-    return { say: [hello, varied('recap.nothing', RECAP_VARIANTS.nothing)] }
-  }
+  if (chapters.length === 0) return { say: [varied('recap.nothing', RECAP_VARIANTS.nothing)] }
 
   return {
-    say: [hello, varied('recap.intro', RECAP_VARIANTS.intro)],
+    say: [varied('recap.intro', RECAP_VARIANTS.intro)],
     ask: {
       kind: 'choices',
       choices: chapters.map(({ chapter }) => ({
@@ -135,7 +147,21 @@ const eventsOpening = (chosen: RecapChapter, events: string[]): ScenarioMove => 
 
 export const RECAP_SCENARIO: Scenario = {
   entries: { recap: 'open', chapter: 'alone' },
-  steps: { open, pick, alone, settle, settleAnswer, menu, eventRoll, eventRemind, eventNext },
+  steps: {
+    open,
+    overview,
+    missedAsk,
+    missedAnswer,
+    missedHours,
+    pick,
+    alone,
+    settle,
+    settleAnswer,
+    menu,
+    eventRoll,
+    eventRemind,
+    eventNext,
+  },
   preparing: (step, data) =>
     step === 'open'
       ? COPY.preparing

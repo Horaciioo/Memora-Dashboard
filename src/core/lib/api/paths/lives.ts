@@ -107,6 +107,7 @@ export const LIVES_ROUTES = {
    */
 
   liveRoster: (id: string) => `/api/lives/${id}/roll-call`,
+  liveRosterWithLeadership: (id: string) => `/api/lives/${id}/roll-call?leadership=1`,
   /**
    * Live coordination path
    * @param id - Entity ID
@@ -242,6 +243,7 @@ export const LIVES_ROUTES = {
   sanctionLadder: (id: string) => `/api/sanctions/${id}/ladder`,
   // Lives that ask the member
   liveAsks: '/api/live-asks',
+  liveAsksMissed: '/api/live-asks/missed',
   /**
    * Who answered what on a live
    * @param eventId - Roll-call event

@@ -8,7 +8,7 @@ import { RecordId } from '@/components/elements/display/RecordId'
 import { Status } from '@/components/elements/display/Status'
 import { OptionMark } from '@/components/elements/forms/selects/OptionMark'
 import { CreatorLabels } from '@/components/elements/display/RecordLabel'
-import { pickedOptions } from '@/core/lib/forms/options'
+import { pickedOptions, selectedOption } from '@/core/lib/forms/options'
 import { OverdueMark } from '@/composites/work/tasks/OverdueMark'
 import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
@@ -138,13 +138,7 @@ export const ProjectFileTabs = ({
   const fieldFor = (name: string): FieldDefinition => fieldByName.get(name)!
 
   // Option backing one select value
-  const optionOf = (name: string) => {
-    const value = file.values[name]
-
-    return typeof value === 'string' && value
-      ? (fieldFor(name).options?.find((option) => option.value === value) ?? null)
-      : null
-  }
+  const optionOf = (name: string) => selectedOption(fieldFor(name), file.values[name])
 
   const openWorkItem = (kind: 'task' | 'meeting') => {
     workItem.clearIssues()

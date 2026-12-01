@@ -9,7 +9,8 @@ import type { AttendancePerson, AttendanceRoster } from '@/types/organisation/ca
 import { GONE_MEMBER_STATUSES, LEADERSHIP_ROLES } from '@/utils/constants/access/hierarchy'
 import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
-import { OPEN_LIVE_STATUSES } from '@/utils/constants/live/lives'
+import { CALENDAR_SETTINGS } from '@/declarations/configurations/settings'
+import { DAY_MS } from '@/utils/constants/time'
 import { functionTeamWhere, hoursOf, toPerson } from '@/core/services/calendar/attendance/shared'
 import type { AttendanceRow, RosterAudience } from '@/core/services/calendar/attendance/shared'
 import { settleEventLeave } from '@/core/services/calendar/attendance/leave'
@@ -169,7 +170,7 @@ export const eventsAskingHours = async (eventIds: string[]): Promise<Set<string>
 }
 
 /**
- * Events whose live is over
+ * Events past their answer window
  * @param {string[]} eventIds - Roll-call events
  * @return {Promise<Set<string>>} - Closed events
  */
@@ -177,12 +178,14 @@ export const eventsAskingHours = async (eventIds: string[]): Promise<Set<string>
 export const closedRollCalls = async (eventIds: string[]): Promise<Set<string>> => {
   if (eventIds.length === 0) return new Set()
 
-  const lives = await prisma.live.findMany({
-    where: { calendarEventId: { in: eventIds }, status: { notIn: [...OPEN_LIVE_STATUSES] } },
-    select: { calendarEventId: true },
+  // Window opens at the first date
+  const limit = new Date(Date.now() - CALENDAR_SETTINGS.rollCallAnswerDays * DAY_MS)
+  const events = await prisma.calendarEvent.findMany({
+    where: { id: { in: eventIds }, startsAt: { lt: limit } },
+    select: { id: true },
   })
 
-  return new Set(lives.flatMap((live) => (live.calendarEventId ? [live.calendarEventId] : [])))
+  return new Set(events.map((event) => event.id))
 }
 
 /**
@@ -237,7 +240,9 @@ export const buildRoster = ({
   const mineRow = rows.find((row) => row.accountId === viewerId)
   // Leadership never shows on the roll-call
   const listed = rows.filter((row) => !LEADERSHIP_ROLES.includes(row.account.role))
-  const mine = (mineRow?.status as AttendanceStatusName | undefined) ?? null
+  // Leadership owes no answer
+  const isLeader = mineRow ? LEADERSHIP_ROLES.includes(mineRow.account.role) : false
+  const mine = isLeader ? null : ((mineRow?.status as AttendanceStatusName | undefined) ?? null)
   // Only Responsables & above read answers
   const visible = canManage
 
@@ -257,7 +262,7 @@ export const buildRoster = ({
   return {
     mine,
     asksHours,
-    myHours: mineRow ? hoursOf(mineRow) : null,
+    myHours: mineRow && !isLeader ? hoursOf(mineRow) : null,
     canManage,
     visible,
     // Running one may still correct

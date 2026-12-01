@@ -8,6 +8,7 @@ import { activeAbsenceFilter } from '@/core/services/absences/AbsenceService/sha
 import { readRosterFor } from '@/core/services/calendar/attendance/roster'
 import type { LiveAsk, LiveGroups } from '@/types/live/liveAsks'
 import { OPEN_LIVE_STATUSES } from '@/utils/constants/live/lives'
+import { LEADERSHIP_ROLES } from '@/utils/constants/access/hierarchy'
 import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 
 // Live behind a roll-call
@@ -24,6 +25,8 @@ export const myLiveAsks = async (accountId: string): Promise<LiveAsk[]> => {
     where: {
       accountId,
       status: AttendanceStatuses.Pending,
+      // Leadership is never asked
+      account: { role: { notIn: LEADERSHIP_ROLES } },
       event: {
         rollCall: true,
         // Live is open by its status

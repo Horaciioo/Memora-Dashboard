@@ -12,14 +12,6 @@ import { RECRUITMENT_ROUTES } from '@/core/lib/api/paths/recruitment'
 import { UNBAN_ROUTES } from '@/core/lib/api/paths/unban'
 import { NOTIFICATIONS_ROUTES } from '@/core/lib/api/paths/notifications'
 import { ASSISTANT_ROUTES } from '@/core/lib/api/paths/assistant'
-import { SYSTEM_CACHE_KEYS } from '@/core/lib/api/cacheKeys/system'
-import { MEMBERS_CACHE_KEYS } from '@/core/lib/api/cacheKeys/members'
-import { WORK_CACHE_KEYS } from '@/core/lib/api/cacheKeys/work'
-import { CALENDAR_CACHE_KEYS } from '@/core/lib/api/cacheKeys/calendar'
-import { LIVES_CACHE_KEYS } from '@/core/lib/api/cacheKeys/lives'
-import { RECRUITMENT_CACHE_KEYS } from '@/core/lib/api/cacheKeys/recruitment'
-import { ACADEMY_CACHE_KEYS } from '@/core/lib/api/cacheKeys/academy'
-import { NOTIFICATIONS_CACHE_KEYS } from '@/core/lib/api/cacheKeys/notifications'
 
 /**
  * Single source of every API path
@@ -41,20 +33,4 @@ export const API_ROUTES = {
   ...UNBAN_ROUTES,
   ...NOTIFICATIONS_ROUTES,
   ...ASSISTANT_ROUTES,
-} as const
-
-/**
- * Single source of client cache keys
- * @type {Record<string, (...parts: string[]) => string>}
- */
-
-export const CACHE_KEYS = {
-  ...SYSTEM_CACHE_KEYS,
-  ...MEMBERS_CACHE_KEYS,
-  ...WORK_CACHE_KEYS,
-  ...CALENDAR_CACHE_KEYS,
-  ...LIVES_CACHE_KEYS,
-  ...RECRUITMENT_CACHE_KEYS,
-  ...ACADEMY_CACHE_KEYS,
-  ...NOTIFICATIONS_CACHE_KEYS,
 } as const

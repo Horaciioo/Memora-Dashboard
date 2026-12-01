@@ -81,10 +81,16 @@ const toPerson = (
  * @param {LiveRow} row - Live row
  * @param {string} viewerId - Signed-in member
  * @param {PermissionName[]} held - Permissions held
+ * @param {boolean} [asks] - Viewer owes a presence
  * @return {LiveView} - Live view
  */
 
-export const toView = (row: LiveRow, viewerId: string, held: PermissionName[]): LiveView => {
+export const toView = (
+  row: LiveRow,
+  viewerId: string,
+  held: PermissionName[],
+  asks = true
+): LiveView => {
   const entry = row.liveconEntries[0]
   const coordinatorIds = activeCoordinatorIds(
     row.coordinations,
@@ -136,6 +142,7 @@ export const toView = (row: LiveRow, viewerId: string, held: PermissionName[]): 
     })),
     isCoordinating: coordinatorIds.includes(viewerId),
     instructions: row.instructions,
+    asksPresence: asks,
     myAttendance: (mySeat?.status as AttendanceStatusName | undefined) ?? null,
     myHours:
       mySeat?.availableFrom && mySeat.availableTo

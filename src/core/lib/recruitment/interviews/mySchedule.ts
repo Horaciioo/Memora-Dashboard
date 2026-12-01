@@ -39,37 +39,6 @@ export const isQuestionnaireOpen = (
   now >= new Date(interviewAt).getTime() - RECRUITMENT_SETTINGS.questionnaireLeadMinutes * MINUTE_MS
 
 /**
- * One day of interviews
- * @typedef {Object} InterviewDay
- * @property {string | null} key - Local day key
- * @property {CandidateView[]} items - Interviews in time order
- */
-
-export interface InterviewDay {
-  key: string | null
-  items: CandidateView[]
-}
-
-/**
- * Interviews grouped by day
- * @param {CandidateView[]} candidates - Interviews to range
- * @return {InterviewDay[]} - Days in order
- */
-
-export const groupByDay = (candidates: CandidateView[]): InterviewDay[] => {
-  const planned = candidates
-    .filter((candidate) => candidate.interviewAt !== null)
-    .sort((a, b) => a.interviewAt!.localeCompare(b.interviewAt!))
-  const days = [...Map.groupBy(planned, (candidate) => formatDayKey(candidate.interviewAt!))]
-  const unplanned = candidates.filter((candidate) => candidate.interviewAt === null)
-
-  return [
-    ...days.map(([key, items]) => ({ key, items })),
-    ...(unplanned.length > 0 ? [{ key: null, items: unplanned }] : []),
-  ]
-}
-
-/**
  * Interviews oldest to latest
  * @param {CandidateView[]} candidates - Interviews to range
  * @return {CandidateView[]} - Oldest first
@@ -122,20 +91,3 @@ export const upcomingInterviews = (
       (first.interviewAt as string).localeCompare(second.interviewAt as string)
     )
     .slice(0, limit)
-
-/**
- * Interviews counted per day
- * @param {CandidateView[]} candidates - Interviews to count
- * @return {{ key: string; label: string; count: number }[]} - Days in order
- */
-
-export const dailyCounts = (
-  candidates: CandidateView[]
-): { key: string; label: string; count: number }[] =>
-  groupByDay(candidates)
-    .filter((day): day is InterviewDay & { key: string } => day.key !== null)
-    .map((day) => ({
-      key: day.key,
-      label: String(Number(day.key.slice(-2))),
-      count: day.items.length,
-    }))
