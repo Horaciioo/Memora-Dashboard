@@ -47,7 +47,7 @@ export const TASK_STEPPER = {
   detail:
     'text-center [&_*]:text-center [&_div]:items-center [&_dl]:grid-cols-1 [&_dl>div]:col-span-1',
   timeline: 'mt-auto flex items-center justify-center gap-2.5',
-  step: 'size-2.5 shrink-0 rounded-full border border-[var(--color-border-strong)] transition-all hover:border-[var(--color-ink)] focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
+  step: 'size-2.5 shrink-0 rounded-full border border-[var(--color-border-strong)] transition-[width,scale,background-color,border-color] hover:border-[var(--color-ink)] focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
   stepDone: 'border-transparent bg-[var(--color-ink-subtle)]',
   stepActive: 'w-9 border-transparent bg-[var(--color-ink)]',
   stepEdge: 'scale-60',

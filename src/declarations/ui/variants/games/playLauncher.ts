@@ -138,7 +138,7 @@ export const PLAY_HOME = {
     'grid size-8 place-items-center rounded-full text-[var(--play-ink-soft)] transition-colors hover:bg-play-lift hover:text-[var(--play-ink)] focus-visible:outline-2 focus-visible:outline-[var(--play-key)] disabled:pointer-events-none disabled:opacity-30',
   arrowIcon: 'size-4',
   dots: 'flex items-center justify-center gap-3 @5xl:hidden',
-  dot: 'size-2 rounded-full bg-play-press transition-all hover:bg-[var(--play-ink-faint)]',
+  dot: 'size-2 rounded-full bg-play-press transition-[width,background-color] hover:bg-[var(--play-ink-faint)]',
   dotOn: 'w-6 bg-[var(--play-key)] hover:bg-[var(--play-key)]',
   // Game tile, art edge to edge with its name over it
   card: 'group relative isolate aspect-video min-w-0 overflow-hidden rounded-2xl bg-play-shade ring-1 ring-[var(--play-line)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-[0_1.2rem_2.4rem_var(--play-drop)] hover:ring-[var(--play-on-art)]/30',

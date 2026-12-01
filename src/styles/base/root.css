@@ -32,6 +32,13 @@ html {
   }
 }
 
+/* No lone word ending a paragraph */
+p,
+li,
+blockquote {
+  text-wrap: pretty;
+}
+
 body {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;

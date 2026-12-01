@@ -16,7 +16,7 @@ export const SECTION_STYLES = {
   // Visible box
   panelRaised: 'p-4 shadow-[var(--shadow-sm)] sm:p-6',
   // Greyer well inside a box
-  well: 'rounded-[var(--radius-md)] bg-[var(--color-surface-sunken)] p-4',
+  well: 'rounded-[var(--radius-lg)] bg-[var(--color-surface-sunken)] p-4',
   wellTitle: 'mt-6 mb-2 text-xs font-bold tracking-wide text-[var(--color-ink-subtle)] uppercase',
 } as const
 
@@ -26,7 +26,7 @@ export const SECTION_STYLES = {
  */
 
 export const PAGE_STYLES = {
-  wrapper: 'mx-auto flex w-full flex-col gap-8',
+  wrapper: 'mx-auto flex w-full flex-col gap-10',
   header: 'flex flex-col gap-4',
   // Banner across the top of the page: in the flow on a phone
   banner:

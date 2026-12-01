@@ -53,7 +53,7 @@ export const FIELD_STYLES = {
   label: PROPERTY_LABEL,
   labelRow: 'flex flex-wrap items-center gap-1.5',
   control:
-    'min-h-11 w-full rounded-[var(--radius-md)] border border-[var(--color-field-border)] bg-[var(--color-field)] px-3.5 py-2 text-sm text-[var(--color-on-field)] transition-colors placeholder:text-[var(--color-on-field-subtle)] hover:border-[var(--color-field-border-strong)] disabled:opacity-60',
+    'min-h-11 w-full rounded-[var(--radius-md)] border border-[var(--color-field-border)] bg-[var(--color-field)] px-3.5 py-2 text-sm text-[var(--color-on-field)] caret-[var(--color-ink-accent)] transition-colors placeholder:text-[var(--color-on-field-subtle)] hover:border-[var(--color-field-border-strong)] disabled:opacity-60',
   invalid: 'border-[var(--color-danger)]',
   hint: 'text-xs text-[var(--color-ink-subtle)]',
   error: 'flex items-center gap-1 text-xs text-[var(--color-danger)]',
@@ -147,7 +147,7 @@ export const OPTION_MARK_STYLES = {
 export const SCALE_INPUT = {
   wrap: 'flex flex-col gap-1.5',
   track: 'flex w-full items-center justify-between gap-1',
-  step: 'size-7 shrink-0 rounded-full border transition-all duration-[var(--motion-duration-base)] disabled:cursor-not-allowed disabled:opacity-60',
+  step: 'size-7 shrink-0 rounded-full border transition-[background-color,border-color,scale,translate,box-shadow] duration-[var(--motion-duration-base)] disabled:cursor-not-allowed disabled:opacity-60',
   stepIdle: 'border-[var(--color-field-border)] bg-[var(--color-field)]',
   stepFilled: 'border-[var(--color-brand-300)] bg-[var(--color-brand-soft)]',
   stepActive:
