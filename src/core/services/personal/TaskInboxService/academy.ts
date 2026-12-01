@@ -1,12 +1,12 @@
 import 'server-only'
 import { myTrainings, resolveOwnJunior } from '@/core/services/academy/AcademyService'
 import { parkourStandings } from '@/core/services/academy/parkour/ParkourService'
-import { REVIEW_DUE_PHASES, reviewStageOf } from '@/core/lib/academy/parkour'
+import { REVIEW_DUE_PHASES, reviewStageOf } from '@/core/lib/academy/journey/parkour'
 import { ROUTES } from '@/declarations/navigation'
 import { PERSONAL_TASK_COPY } from '@/declarations/personal/copy'
-import type { IconName } from '@/declarations/ui/icons'
-import type { HomeTask } from '@/types/personal'
-import { AcademyStages } from '@/utils/constants/hierarchy'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { HomeTask } from '@/types/people/personal'
+import { AcademyStages } from '@/utils/constants/access/hierarchy'
 import { fileTab } from '@/core/services/personal/TaskInboxService/shared'
 
 /**

@@ -1,10 +1,10 @@
-import { disband } from '@/core/lib/play/concordat/sim/attack'
+import { disband } from '@/core/lib/play/concordat/sim/combat/attack'
 import { emit } from '@/core/lib/play/concordat/sim/emit'
 import { nextRandom } from '@/core/lib/play/concordat/sim/rng'
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { hasTeams, modeRules } from '@/core/lib/play/concordat/modes/rules'
-import type { ConcordatState } from '@/types/concordat'
-import { ConcordatPowers } from '@/utils/constants/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
+import { ConcordatPowers } from '@/utils/constants/games/concordat'
 
 /**
  * Share the living nations out in teams, uneven sizes differ by one

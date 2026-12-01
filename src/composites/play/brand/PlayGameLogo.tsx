@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { DIRECTION_MARKS } from '@/composites/play/brand/logo/directionMarks'
 import { PLAY_GAMES } from '@/declarations/play/games'
 import { PLAY_BRAND } from '@/declarations/ui/variants'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
 /**

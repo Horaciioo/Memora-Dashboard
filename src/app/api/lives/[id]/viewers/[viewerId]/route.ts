@@ -1,7 +1,7 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { viewerSanctions } from '@/core/services/lives/LiveInsightService'
+import { viewerSanctions } from '@/core/services/lives/monitoring/LiveInsightService'
 import { readLive } from '@/core/services/lives/LiveService'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.LiveRead,

@@ -2,7 +2,7 @@ import { alliesOf } from '@/core/lib/play/concordat/diplomacy/ties'
 import { sideOf } from '@/core/lib/play/concordat/modes/rules'
 import { grossOf } from '@/core/lib/play/concordat/sim/economy'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
 
 const { victory, sim } = CONCORDAT
 

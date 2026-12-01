@@ -1,6 +1,6 @@
 'use client'
 
-import { PlayCountdown } from '@/composites/play/baccalaureat/PlayCountdown'
+import { PlayCountdown } from '@/composites/play/baccalaureat/hud/PlayCountdown'
 import { secondsTo } from '@/composites/play/baccalaureat/types'
 import { BombInput } from '@/composites/play/bomb/BombInput'
 import { BombHud } from '@/composites/play/bomb/BombHud'
@@ -8,12 +8,12 @@ import { BombResult } from '@/composites/play/bomb/BombResult'
 import { BombTable } from '@/composites/play/bomb/BombTable'
 import type { BombBoardView, BombFace } from '@/composites/play/bomb/types'
 import { blastOf, useBombSounds } from '@/composites/play/bomb/useBombSounds'
-import { usePlainBoard } from '@/core/hooks/data/play/usePlainBoard'
+import { usePlainBoard } from '@/core/hooks/data/play/games/usePlainBoard'
 import { useServerNow } from '@/core/hooks/interaction/state/time/useServerNow'
 import { bombHeat } from '@/core/lib/play/bomb/table'
 import { BOMB_SETTINGS } from '@/declarations/play'
 import { BOMB_BOARD } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 export interface BombBoardProps {
   sessionId: string

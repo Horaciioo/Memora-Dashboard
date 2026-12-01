@@ -1,6 +1,6 @@
-import type { AccessCategoryName } from '@/utils/constants/hierarchy'
-import type { RecruitmentOwnerName } from '@/utils/constants/recruitment'
-import type { FunctionKindName } from '@/utils/constants/workflow'
+import type { AccessCategoryName } from '@/utils/constants/access/hierarchy'
+import type { RecruitmentOwnerName } from '@/utils/constants/organisation/recruitment'
+import type { FunctionKindName } from '@/utils/constants/organisation/workflow'
 
 // Read by the seed on plain node
 

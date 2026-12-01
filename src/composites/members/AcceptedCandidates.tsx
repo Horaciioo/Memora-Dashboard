@@ -2,12 +2,12 @@
 
 import { useRouter } from 'next/navigation'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { MEMBER_COPY } from '@/declarations/members/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { CREATOR_GROUP } from '@/declarations/ui/blocks'
 import { LIST_STYLES } from '@/declarations/ui/variants'
-import type { AcceptedCandidate } from '@/types/members'
+import type { AcceptedCandidate } from '@/types/people/members'
 import { cn } from '@/utils/classnames'
 
 export interface AcceptedCandidatesProps {

@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { RecruitmentsView } from '@/composites/recruitment/RecruitmentsView'
 import { listSessions, sessionFields } from '@/core/services/recruitment'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: RECRUITMENT_COPY.title }
 

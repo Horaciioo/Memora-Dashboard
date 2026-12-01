@@ -3,7 +3,7 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { ENCADREMENT_ROLES } from '@/declarations/access/roles'
 import { tradeOfFunction } from '@/declarations/reference/fixed'
-import { AccessCategories, GONE_MEMBER_STATUSES } from '@/utils/constants/hierarchy'
+import { AccessCategories, GONE_MEMBER_STATUSES } from '@/utils/constants/access/hierarchy'
 
 // Functions that make a team at a creator, the juniors sit in the team of their trade
 const TEAM_FUNCTIONS = { archived: false, category: AccessCategories.Moderation }

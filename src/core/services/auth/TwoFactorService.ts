@@ -17,7 +17,7 @@ import {
 import { APP_NAME } from '@/declarations/app'
 import { TWO_FACTOR_SETTINGS } from '@/declarations/configurations/settings'
 import { TWO_FACTOR_COPY } from '@/declarations/access/copy'
-import type { TwoFactorEnrolment, TwoFactorState } from '@/types/security'
+import type { TwoFactorEnrolment, TwoFactorState } from '@/types/system/security'
 import { MINUTE_MS } from '@/utils/constants/time'
 
 /**

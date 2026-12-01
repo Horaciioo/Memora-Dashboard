@@ -1,6 +1,6 @@
 'use client'
 
-import type { FilterDefinition } from '@/components/structures/data/FilterBar'
+import type { FilterDefinition } from '@/components/structures/data/lists/FilterBar'
 import {
   ManagementBoard,
   type BoardGroup,
@@ -8,9 +8,9 @@ import {
 } from '@/composites/management/ManagementBoard'
 import { memberFacets } from '@/core/lib/management/board'
 import { MANAGEMENT_BOARD_COPY } from '@/declarations/management/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MANAGEMENT_BOARD } from '@/declarations/ui/variants'
-import type { FieldOption } from '@/types/forms'
+import type { FieldOption } from '@/types/content/forms'
 import type { ManagedSocials } from '@/types/management'
 
 const COPY = MANAGEMENT_BOARD_COPY.networks

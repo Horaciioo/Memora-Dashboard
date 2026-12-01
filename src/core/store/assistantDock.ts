@@ -2,13 +2,13 @@
 
 import { create } from 'zustand'
 
-import { pickHello } from '@/core/lib/assistant/hello'
+import { pickHello } from '@/core/lib/assistant/talk/hello'
 import { ASSISTANT_GREETINGS } from '@/declarations/assistant/copy'
 import type { AssistantHello } from '@/declarations/assistant/copy'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import { instantToWall } from '@/utils/format/time/zone'
 import type { AssistantElement } from '@/types/assistant'
-import type { ScenarioId } from '@/types/scenario'
+import type { ScenarioId } from '@/types/organisation/scenario'
 import type { AssistantOffer } from '@/declarations/assistant/offers'
 import { SECOND_MS } from '@/utils/constants/time'
 

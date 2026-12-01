@@ -15,7 +15,7 @@ import {
 import type { BannerSlotName, DesignKindName } from '@/declarations/reference/design'
 import { CREATOR_FILE } from '@/declarations/ui/blocks'
 import type { MenuItem } from '@/managers/front-end'
-import type { CreatorDesign, DesignBanner } from '@/types/design'
+import type { CreatorDesign, DesignBanner } from '@/types/content/design'
 
 export interface CreatorDesignPanelProps {
   youtuberId: string

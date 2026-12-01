@@ -11,7 +11,7 @@ import { dispatchCommand } from '@/core/services/nexus/NexusDispatcher'
 import type { DispatchDeps, DispatchRequest } from '@/core/services/nexus/NexusDispatcher'
 import { NEXUS_HANDLERS } from '@/core/services/nexus/handlers'
 import { NEXUS_COMMAND_LIST } from '@/declarations/nexus/commands'
-import { APP_ENVIRONMENT } from '@/declarations/system/environments'
+import { APP_ENVIRONMENT } from '@/declarations/system/infrastructure/environments'
 
 /**
  * Commands loaded once, a broken declaration stops here

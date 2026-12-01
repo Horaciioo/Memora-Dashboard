@@ -1,4 +1,4 @@
-import type { ScenarioLink } from '@/types/scenario'
+import type { ScenarioLink } from '@/types/organisation/scenario'
 
 /**
  * One subject Memora can chat about without any data

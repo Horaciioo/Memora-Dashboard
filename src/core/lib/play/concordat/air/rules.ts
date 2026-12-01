@@ -5,13 +5,13 @@ import { reachOf } from '@/core/lib/play/concordat/sim/area'
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { weaponsOn } from '@/core/lib/play/concordat/weapons/rules'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent, ConcordatState } from '@/types/concordat'
+import type { ConcordatIntent, ConcordatState } from '@/types/games/concordat'
 import {
   ConcordatAirKinds,
   ConcordatBuildingKinds,
   ConcordatTerrains,
   ConcordatTies,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 const { air } = CONCORDAT
 

@@ -1,7 +1,7 @@
 import { neighborsOf, NEIGHBOR_SLOTS } from '@/core/lib/play/concordat/map/grid'
 import { fractalNoise } from '@/core/lib/play/concordat/map/noise'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 /**
  * Terrain of every tile from relief and the land mask

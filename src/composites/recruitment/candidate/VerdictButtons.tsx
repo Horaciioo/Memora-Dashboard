@@ -3,7 +3,7 @@
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
 import { DELIBERATION_VERDICTS } from '@/declarations/recruitment/outcomes'
 import { INTERVIEW } from '@/declarations/ui/variants'
-import type { CandidateView } from '@/types/recruitment'
+import type { CandidateView } from '@/types/organisation/recruitment'
 import { cn } from '@/utils/classnames'
 
 export interface VerdictButtonsProps {

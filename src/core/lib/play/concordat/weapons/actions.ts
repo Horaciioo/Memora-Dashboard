@@ -7,8 +7,8 @@ import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { emit } from '@/core/lib/play/concordat/sim/emit'
 import { flightTicks, isBomb, mirvPrice } from '@/core/lib/play/concordat/weapons/rules'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent, ConcordatState } from '@/types/concordat'
-import { ConcordatTies } from '@/utils/constants/concordat'
+import type { ConcordatIntent, ConcordatState } from '@/types/games/concordat'
+import { ConcordatTies } from '@/utils/constants/games/concordat'
 
 const { weapons, air } = CONCORDAT
 

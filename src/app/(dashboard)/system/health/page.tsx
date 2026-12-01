@@ -1,15 +1,15 @@
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { Section } from '@/components/structures/page/Section'
 import { ConsoleMetrics } from '@/composites/system/ConsoleMetrics'
 import { HealthRefresh } from '@/composites/system/health/HealthRefresh'
 import { RankedLoads } from '@/composites/system/health/RankedLoads'
-import { readHealthReport } from '@/core/services/system/HealthService'
+import { readHealthReport } from '@/core/services/system/monitoring/HealthService'
 import { requireSystem } from '@/core/wrappers/requireUser'
 import { SYSTEM_COPY } from '@/declarations/system/copy'
 import { HEALTH_COPY } from '@/declarations/system/monitoring/health'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import { formatSpan } from '@/utils/format/modview'
+import { formatSpan } from '@/utils/format/domains/modview'
 import { formatBytes, formatNumber, formatPercent } from '@/utils/format/numbers'
 
 export const metadata: Metadata = { title: SYSTEM_COPY.healthTitle }

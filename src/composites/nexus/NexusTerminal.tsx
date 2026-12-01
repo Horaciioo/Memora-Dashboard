@@ -6,7 +6,7 @@ import { NexusBlockView } from '@/composites/nexus/NexusBlockView'
 import { NexusPrompt } from '@/composites/nexus/NexusPrompt'
 import { NexusSigil } from '@/composites/nexus/NexusSigil'
 import type { useNexusConsole } from '@/core/hooks/data/nexus/useNexusConsole'
-import type { NexusPreset } from '@/types/nexus'
+import type { NexusPreset } from '@/types/system/nexus'
 import { NEXUS_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

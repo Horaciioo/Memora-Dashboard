@@ -1,8 +1,8 @@
 import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
-import type { BoardColumn } from '@/components/structures/data/KanbanBoard'
-import type { WorkflowScopeName } from '@/utils/constants/workflow'
+import type { BoardColumn } from '@/components/structures/data/lists/KanbanBoard'
+import type { WorkflowScopeName } from '@/utils/constants/organisation/workflow'
 
 /**
  * Read the columns of one board

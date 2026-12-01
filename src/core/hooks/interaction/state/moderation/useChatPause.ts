@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-import type { ChatMessage } from '@/types/modview'
+import type { ChatMessage } from '@/types/live/modview'
 
 // Pixels from the bottom still read as following
 const FOLLOW_SLACK = 48

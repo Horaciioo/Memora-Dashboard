@@ -3,7 +3,7 @@ import { createProtectedRoute } from '@/core/lib/http/route'
 import { samplePushPayload } from '@/core/lib/push'
 import { sendTestPush } from '@/core/services/push'
 import { NOTIFICATION_KIND_REGISTRY } from '@/declarations/notifications/registries'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.AccessManage,

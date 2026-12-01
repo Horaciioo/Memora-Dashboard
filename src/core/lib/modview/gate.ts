@@ -1,10 +1,10 @@
 import { CHAT_MODES, MODVIEW_WINDOWS, PERMISSION_OWNERS } from '@/declarations/modview/registries'
 import { MODVIEW_LOCK_COPY } from '@/declarations/modview/copy'
-import { LivePlatforms } from '@/utils/constants/lives'
-import type { LivePlatformName } from '@/utils/constants/lives'
-import { Permissions } from '@/utils/constants/permissions'
-import type { PermissionName } from '@/utils/constants/permissions'
-import type { ModViewIntent, ModViewWindow } from '@/types/modview'
+import { LivePlatforms } from '@/utils/constants/live/lives'
+import type { LivePlatformName } from '@/utils/constants/live/lives'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
+import type { ModViewIntent, ModViewWindow } from '@/types/live/modview'
 
 // Livecon level at which only the admin talks
 const CRISIS_LEVEL = 1

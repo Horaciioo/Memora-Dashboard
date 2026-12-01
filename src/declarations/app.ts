@@ -1,6 +1,6 @@
 import { CHANGELOG_COPY } from '@/declarations/changelog/copy'
-import { baseVersion, parseVersion } from '@/utils/format/version'
-import type { ReleaseStage } from '@/utils/format/version'
+import { baseVersion, parseVersion } from '@/utils/format/domains/version'
+import type { ReleaseStage } from '@/utils/format/domains/version'
 
 /**
  * Application name

@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import { PlayRelationKey } from '@/composites/play/friends/PlayRelationKey'
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
-import { usePlayFriendSearch } from '@/core/hooks/data/play/usePlayFriendSearch'
+import { usePlayFriendSearch } from '@/core/hooks/data/play/social/usePlayFriendSearch'
 import { PLAY_FRIENDS_COPY } from '@/declarations/play'
 import { PLAY_FRIENDS } from '@/declarations/ui/variants'
 

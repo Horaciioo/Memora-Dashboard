@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from '@/components/elements/navigation/AppLink'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
-import { PageBanner } from '@/components/structures/page/PageBanner'
+import { PageBanner } from '@/components/structures/page/banner/PageBanner'
 import { PageView } from '@/composites/pages/view/PageView'
 import { readPage, viewerOf } from '@/core/services/pages'
 import { optionalUser, requireUser } from '@/core/wrappers/requireUser'

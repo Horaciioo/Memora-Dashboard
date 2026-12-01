@@ -1,4 +1,4 @@
-import type { ConcordatBombName, ConcordatBuildingKind } from '@/utils/constants/concordat'
+import type { ConcordatBombName, ConcordatBuildingKind } from '@/utils/constants/games/concordat'
 
 /**
  * Weapons and aircraft with a pictogram of their own

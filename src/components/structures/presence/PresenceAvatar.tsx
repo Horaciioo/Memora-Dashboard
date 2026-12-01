@@ -1,10 +1,10 @@
 'use client'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Tip } from '@/components/elements/feedback/Tip'
 import { PRESENCE_COPY, PRESENCE_STATUS_COPY } from '@/declarations/system/presence'
 import { PRESENCE_STYLES } from '@/declarations/ui/variants'
-import type { PresenceMember } from '@/types/presence'
+import type { PresenceMember } from '@/types/people/presence'
 import { cn } from '@/utils/classnames'
 import { MINUTE_MS } from '@/utils/constants/time'
 import { formatSince } from '@/utils/format/time/dates'

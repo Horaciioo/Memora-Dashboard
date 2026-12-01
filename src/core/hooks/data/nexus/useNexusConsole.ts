@@ -12,8 +12,8 @@ import { NEXUS_PATHS } from '@/declarations/nexus/paths'
 import { NEXUS_TERMINAL_COPY } from '@/declarations/nexus/terminal'
 import { NEXUS_UNLOCK_COMMAND } from '@/declarations/nexus/unlock'
 import { NEXUS_WINDOW } from '@/declarations/nexus/window'
-import type { NexusBlock, NexusPromptMode, NexusReply, NexusSessionView } from '@/types/nexus'
-import { ErrorCodes } from '@/utils/constants/errors'
+import type { NexusBlock, NexusPromptMode, NexusReply, NexusSessionView } from '@/types/system/nexus'
+import { ErrorCodes } from '@/utils/constants/platform/errors'
 
 // Message of a failed call
 const messageOf = (error: unknown): string =>

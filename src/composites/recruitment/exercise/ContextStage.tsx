@@ -8,8 +8,8 @@ import { useDiscordScene } from '@/core/hooks/interaction/scenes/useDiscordScene
 import { discordScene, twitchLines } from '@/core/lib/recruitment/contextScene'
 import type { WrittenContext } from '@/declarations/recruitment/questionnaire'
 import { EXERCISE_PUBLIC_COPY } from '@/declarations/recruitment/exerciseCopy'
-import { RecruitmentPlatforms } from '@/utils/constants/recruitment'
-import type { RecruitmentPlatformName } from '@/utils/constants/recruitment'
+import { RecruitmentPlatforms } from '@/utils/constants/organisation/recruitment'
+import type { RecruitmentPlatformName } from '@/utils/constants/organisation/recruitment'
 
 export interface ContextStageProps {
   context: WrittenContext

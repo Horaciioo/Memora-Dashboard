@@ -1,11 +1,11 @@
 import { apiGet } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import { spanDays } from '@/core/lib/assistant/period'
+import { spanDays } from '@/core/lib/assistant/language/period'
 import { RECRUITMENT_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/recruitment'
-import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/scenario'
-import type { FieldDefinition, FieldOption } from '@/types/forms'
-import { absenceRange } from '@/utils/format/absences'
-import { fillTemplate } from '@/utils/format/strings'
+import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
+import type { FieldDefinition, FieldOption } from '@/types/content/forms'
+import { absenceRange } from '@/utils/format/domains/absences'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 /**
  * Options of one field of the session form

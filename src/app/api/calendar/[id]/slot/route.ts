@@ -10,7 +10,7 @@ import {
 import { getEntries } from '@/core/services/calendar/CalendarService'
 import { readCalendarScope } from '@/core/services/calendar/visibility'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.CalendarManage,

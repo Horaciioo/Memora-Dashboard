@@ -6,10 +6,10 @@ import AppLink from '@/components/elements/navigation/AppLink'
 import { PlayGameLogo } from '@/composites/play/brand/PlayGameLogo'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_GAMES, PLAY_LAUNCHER_COPY } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_FRIENDS } from '@/declarations/ui/variants'
 import { useMenu } from '@/managers/front-end'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlayRecentRowProps {
   game: PlayGameName

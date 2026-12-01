@@ -1,6 +1,6 @@
 import { defineDomain } from '@/declarations/assistant/domains/types'
 import { ROUTES } from '@/declarations/navigation'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 // Words naming a live
 const LIVE_NOUNS = ['live', 'lives', 'stream', 'streams', 'direct'] as const

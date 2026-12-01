@@ -5,7 +5,7 @@ import { PushDeviceSection } from '@/composites/preferences/push/PushDeviceSecti
 import { PushDevicesSection } from '@/composites/preferences/push/PushDevicesSection'
 import { usePushDevice, usePushSettings } from '@/core/hooks/pwa'
 import { PREFERENCE_STYLES } from '@/declarations/ui/variants'
-import type { PushSettingsView } from '@/types/push'
+import type { PushSettingsView } from '@/types/system/push'
 
 export interface PushPreferencesProps {
   publicKey: string | null

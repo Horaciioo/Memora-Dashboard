@@ -1,4 +1,4 @@
-import type { ConcordatIntent } from '@/types/concordat'
+import type { ConcordatIntent } from '@/types/games/concordat'
 import {
   CONCORDAT_BOMBS,
   CONCORDAT_BUILDING_ORDER,
@@ -6,12 +6,12 @@ import {
   CONCORDAT_TECH_ORDER,
   ConcordatIntents,
   ConcordatOfferKinds,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 import type {
   ConcordatBuildingKind,
   ConcordatLaunchWeapon,
   ConcordatOfferKind,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 // Ask for a new board
 export const CONCORDAT_RESYNC = 'resync'

@@ -1,8 +1,8 @@
-import type { SceneEvent } from '@/core/lib/modview/scene'
+import type { SceneEvent } from '@/core/lib/modview/view/scene'
 import { fragmentsOf } from '@/core/lib/platforms/twitch/fragments'
 import { twitchChatter } from '@/core/lib/platforms/twitch/helix'
 import { TWITCH_EVENT_COPY } from '@/declarations/platforms/copy'
-import type { ChatBadge, ChatReply, ModAct, ModActKind } from '@/types/modview'
+import type { ChatBadge, ChatReply, ModAct, ModActKind } from '@/types/live/modview'
 import { SECOND_MS } from '@/utils/constants/time'
 import { automodStatusOf, child } from '@/core/lib/platforms/twitch/payload'
 

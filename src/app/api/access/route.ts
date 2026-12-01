@@ -8,13 +8,13 @@ import {
   replaceRoleGrants,
 } from '@/core/services/auth/GrantsService'
 import { saveRoleAppearance } from '@/core/services/auth/RolesService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { ACCESS_EDITABLE } from '@/declarations/access/editing'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
 import { ENCADREMENT_ROLES, ROLE_REGISTRY } from '@/declarations/access/roles'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
-import { optionalText } from '@/utils/format/strings'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { optionalText } from '@/utils/format/text/strings'
 
 export const GET = createProtectedRoute({
   permission: Permissions.AccessManage,

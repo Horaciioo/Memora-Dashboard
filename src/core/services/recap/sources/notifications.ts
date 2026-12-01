@@ -5,7 +5,7 @@ import { RECAP_SKIPPED } from '@/declarations/recap/tiers'
 import { RECAP_SETTINGS } from '@/declarations/configurations/settings'
 import { NOTIFICATION_TARGETS } from '@/declarations/notifications/targets'
 import type { NotificationTargetName } from '@/declarations/notifications/targets'
-import type { RecapContext, RecapDraft } from '@/types/recap'
+import type { RecapContext, RecapDraft } from '@/types/organisation/recap'
 import { NOTIFICATION_KINDS } from '@/utils/constants/notifications'
 
 /**

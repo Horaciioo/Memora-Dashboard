@@ -2,8 +2,8 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import { readText } from '@/core/lib/forms/values'
-import type { TrainingChapterView } from '@/types/academy'
-import type { FormValues } from '@/types/forms'
+import type { TrainingChapterView } from '@/types/training/academy'
+import type { FormValues } from '@/types/content/forms'
 import {
   CONTENT_SHAPE,
   toChapter,

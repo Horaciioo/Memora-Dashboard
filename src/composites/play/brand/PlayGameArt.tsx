@@ -1,7 +1,7 @@
 import { GAME_ARTS } from '@/composites/play/brand/gameArts'
 import { PLAY_GAMES } from '@/declarations/play'
 import { PLAY_BRAND } from '@/declarations/ui/variants'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
 // Question marks scattered over a secret game

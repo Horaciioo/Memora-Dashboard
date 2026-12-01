@@ -1,4 +1,4 @@
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { RECORD_LABEL } from '@/declarations/ui/variants'
 import type { AvatarSize } from '@/declarations/ui/variants/surfaces'
 

@@ -1,12 +1,12 @@
 import { UNBAN_QUESTION_TYPE_REGISTRY } from '@/declarations/unban/registries'
-import { UnbanQuestionTypes } from '@/utils/constants/unban'
+import { UnbanQuestionTypes } from '@/utils/constants/live/unban'
 import type {
   UnbanFormSnapshot,
   UnbanOption,
   UnbanPage,
   UnbanQuestion,
 } from '@/declarations/unban/form'
-import type { UnbanQuestionTypeName } from '@/utils/constants/unban'
+import type { UnbanQuestionTypeName } from '@/utils/constants/live/unban'
 
 // Bounds a new scale starts with
 const DEFAULT_SCALE = { min: 1, max: 5 } as const

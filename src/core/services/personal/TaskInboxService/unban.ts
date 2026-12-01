@@ -5,11 +5,11 @@ import { readScope, scopedWhere } from '@/core/services/auth/ScopeService'
 import { ROUTES } from '@/declarations/navigation'
 import { PERSONAL_TASK_COPY } from '@/declarations/personal/copy'
 import { UNBAN_COPY } from '@/declarations/unban/copy'
-import type { PermissionHelpers, SessionUser } from '@/types/auth'
-import type { HomeTask } from '@/types/personal'
+import type { PermissionHelpers, SessionUser } from '@/types/people/auth'
+import type { HomeTask } from '@/types/people/personal'
 import { CONTEXT_SEPARATOR } from '@/declarations/personal/groups'
-import { Permissions } from '@/utils/constants/permissions'
-import { UnbanStatuses } from '@/utils/constants/unban'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { UnbanStatuses } from '@/utils/constants/live/unban'
 
 const { Pending, InReview } = UnbanStatuses
 

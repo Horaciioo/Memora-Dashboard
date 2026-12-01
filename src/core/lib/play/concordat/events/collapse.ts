@@ -2,7 +2,7 @@ import { emit } from '@/core/lib/play/concordat/sim/emit'
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { transferTile } from '@/core/lib/play/concordat/sim/tiles'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
 
 const { events } = CONCORDAT
 

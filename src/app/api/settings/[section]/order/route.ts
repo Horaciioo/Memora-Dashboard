@@ -2,7 +2,7 @@ import { forbidden, notFound } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { referenceResource } from '@/core/services/reference/ReferenceService'
 import { isFixedReference, isReferenceKey } from '@/declarations/reference/sections'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const PATCH = createProtectedRoute({
   permission: Permissions.ReferenceManage,

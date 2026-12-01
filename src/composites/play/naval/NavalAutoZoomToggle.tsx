@@ -1,7 +1,7 @@
 'use client'
 
 import { PlayPrefRow } from '@/composites/play/prefs/PlayPrefRow'
-import { useNavalPrefsStore } from '@/core/store/play/navalPrefs'
+import { useNavalPrefsStore } from '@/core/store/play/games/navalPrefs'
 import { NAVAL_PREFS_COPY } from '@/declarations/play/naval/copy'
 
 /**

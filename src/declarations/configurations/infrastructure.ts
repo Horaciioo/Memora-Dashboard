@@ -8,7 +8,7 @@ import {
   readString,
   readStringList,
 } from '@/declarations/configurations/readers'
-import { LOG_LEVELS } from '@/types/infrastructure'
+import { LOG_LEVELS } from '@/types/system/infrastructure'
 import type {
   ConfigShapes,
   ConfigSubject,
@@ -21,7 +21,7 @@ import type {
   StorageConfig,
   TelemetryConfig,
   UptimeConfig,
-} from '@/types/infrastructure'
+} from '@/types/system/infrastructure'
 
 // Retry shapes shared by redis and queues
 const RETRY_STRATEGIES = ['fixed', 'exponential'] as const

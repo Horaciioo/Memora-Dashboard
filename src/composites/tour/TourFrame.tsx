@@ -7,7 +7,7 @@ import { useFocusTrap } from '@/core/hooks/interaction/layout/overlay/useFocusTr
 import { useScrollLock } from '@/core/hooks/interaction/layout/overlay/useScrollLock'
 import { TOUR_SETTINGS } from '@/declarations/configurations/settings'
 import { TOUR_CHAT } from '@/declarations/ui/variants'
-import type { TourCreator } from '@/types/tour'
+import type { TourCreator } from '@/types/organisation/tour'
 
 // A frame like this one is not dismissed
 const STAY_OPEN = () => undefined

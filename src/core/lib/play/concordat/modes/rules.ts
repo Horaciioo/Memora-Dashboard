@@ -1,7 +1,7 @@
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
-import { ConcordatModes } from '@/utils/constants/concordat'
-import type { ConcordatModeName } from '@/utils/constants/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
+import { ConcordatModes } from '@/utils/constants/games/concordat'
+import type { ConcordatModeName } from '@/utils/constants/games/concordat'
 
 /**
  * Rules of a format

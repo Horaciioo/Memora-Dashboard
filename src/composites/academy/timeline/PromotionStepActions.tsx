@@ -8,7 +8,7 @@ import type { SessionFileState } from '@/composites/academy/session/SessionFileC
 import { reviewQueue } from '@/core/lib/academy/queues'
 import { PARKOUR_COPY } from '@/declarations/academy/parkour'
 import { PARKOUR_STEP } from '@/declarations/ui/variants'
-import { AcademySessionStatuses } from '@/utils/constants/hierarchy'
+import { AcademySessionStatuses } from '@/utils/constants/access/hierarchy'
 
 /**
  * Gesture of a moment, given the juniors standing on it

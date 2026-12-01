@@ -1,5 +1,5 @@
 import type { AbsenceAutopilot } from '@/declarations/absences/demo'
-import { toDayKey } from '@/utils/format/calendar'
+import { toDayKey } from '@/utils/format/domains/calendar'
 import { addDays } from '@/utils/format/time/days'
 
 /**

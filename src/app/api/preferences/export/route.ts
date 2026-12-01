@@ -1,7 +1,7 @@
 import { ACTIVITY_COPY } from '@/declarations/activity/copy'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import { buildPersonalExport } from '@/core/services/system/PortabilityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import { buildPersonalExport } from '@/core/services/system/files/PortabilityService'
 
 export const GET = createProtectedRoute({
   rateLimit: 'export',

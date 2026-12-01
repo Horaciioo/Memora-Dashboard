@@ -1,10 +1,10 @@
 import type { CSSProperties } from 'react'
 
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
-import { PlayConfetti } from '@/composites/play/baccalaureat/PlayConfetti'
+import { PlayConfetti } from '@/composites/play/baccalaureat/review/PlayConfetti'
 import { PlayMedal } from '@/composites/play/shared/PlayMedal'
-import { PLAY_END_TIMING } from '@/declarations/play/end'
-import { ICONS } from '@/declarations/ui/icons'
+import { PLAY_END_TIMING } from '@/declarations/play/endgame/end'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BAC_BOARD, PLAY_PODIUM, PLAY_PODIUM_BLOCKS } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

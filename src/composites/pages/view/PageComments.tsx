@@ -2,14 +2,14 @@
 
 import { useMemo, useState } from 'react'
 
-import { CommentComposer } from '@/components/structures/data/CommentComposer'
+import { CommentComposer } from '@/components/structures/data/comments/CommentComposer'
 import { PageCommentThread } from '@/composites/pages/view/PageCommentThread'
 import { usePageComments } from '@/core/hooks/data/pages'
 import { threadsOf } from '@/core/lib/pages/threads'
 import { usePageCommentsShown } from '@/core/hooks/interaction/state/saved/usePageCommentsShown'
 import { PAGE_SETTINGS } from '@/declarations/configurations/pages'
 import { PAGE_COMMENT_COPY } from '@/declarations/pages/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PAGE_VIEW_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

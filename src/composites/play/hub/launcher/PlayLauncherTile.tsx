@@ -4,14 +4,14 @@ import AppLink from '@/components/elements/navigation/AppLink'
 import { PlayGameArt } from '@/composites/play/brand/PlayGameArt'
 import { PlayFaces } from '@/composites/play/hub/PlayFaces'
 import { PlayLinkLabel } from '@/composites/play/loading/PlayLoadingLabel'
-import type { PlayGameLive } from '@/core/lib/play/launcherView'
+import type { PlayGameLive } from '@/core/lib/play/hub/launcherView'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_CONFIG_COPY } from '@/declarations/play/config'
 import { fillPlayMessage, PLAY_GAMES, PLAY_HUB_COPY, PLAY_LAUNCHER_COPY } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_LAUNCH } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlayLauncherTileProps {
   game: PlayGameName

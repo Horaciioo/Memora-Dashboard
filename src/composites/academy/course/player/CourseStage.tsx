@@ -6,10 +6,10 @@ import { CourseSteps } from '@/composites/academy/course/player/CourseSteps'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import { COURSE_SURFACE_REGISTRY } from '@/declarations/academy/registries'
 import { ROUTES } from '@/declarations/navigation'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_CATALOG } from '@/declarations/ui/variants'
-import type { CourseCard } from '@/types/academy'
-import { TrainingStatuses } from '@/utils/constants/hierarchy'
+import type { CourseCard } from '@/types/training/academy'
+import { TrainingStatuses } from '@/utils/constants/access/hierarchy'
 
 export interface CourseStageProps {
   course: CourseCard

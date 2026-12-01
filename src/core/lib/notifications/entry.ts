@@ -1,6 +1,6 @@
 import { isExpired } from '@/core/lib/notifications/expiry'
 import { NOTIFICATION_TARGETS } from '@/declarations/notifications/targets'
-import type { NotificationEntry } from '@/types/notifications'
+import type { NotificationEntry } from '@/types/content/notifications'
 import { NOTIFICATION_KINDS } from '@/utils/constants/notifications'
 import type { Prisma } from '@prisma/client'
 

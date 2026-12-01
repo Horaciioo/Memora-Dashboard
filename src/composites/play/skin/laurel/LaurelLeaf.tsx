@@ -1,4 +1,4 @@
-import { leafPaths } from '@/core/lib/play/laurel'
+import { leafPaths } from '@/core/lib/play/progress/laurel'
 import { cn } from '@/utils/classnames'
 
 export interface LaurelLeafProps {

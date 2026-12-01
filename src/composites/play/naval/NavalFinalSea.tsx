@@ -9,7 +9,7 @@ import { shotViewsOf } from '@/core/lib/play/naval/state'
 import type { NavalBoardState } from '@/core/lib/play/naval/state'
 import { fillPlayMessage } from '@/declarations/play/copy'
 import { NAVAL_BOARD_COPY } from '@/declarations/play/naval/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { NAVAL_RESULT } from '@/declarations/ui/variants/games/naval'
 
 /**

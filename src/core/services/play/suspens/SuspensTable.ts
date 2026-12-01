@@ -4,13 +4,13 @@ import type { Prisma, SuspensGame } from '@prisma/client'
 
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
-import { after } from '@/core/lib/play/clock'
+import { after } from '@/core/lib/play/visuals/clock'
 import { nextGuesser, phaseOf, setterPoints, suspensSettingsOf } from '@/core/lib/play/suspens'
 import type { SuspensGameSettings } from '@/core/lib/play/suspens'
-import { holdSession } from '@/core/services/play/PlaySessionService'
+import { holdSession } from '@/core/services/play/room/PlaySessionService'
 import { PLAY_ERRORS, SUSPENS_SETTINGS } from '@/declarations/play'
-import type { EngineSession, EngineStep } from '@/types/play'
-import { SuspensPhases } from '@/utils/constants/play'
+import type { EngineSession, EngineStep } from '@/types/games/play'
+import { SuspensPhases } from '@/utils/constants/games/play'
 
 // Locked table of a game
 export interface SuspensTable {

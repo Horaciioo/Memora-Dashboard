@@ -1,5 +1,5 @@
 import { DISCORD_PANEL } from '@/declarations/sanctions/discordPanel'
-import type { SanctionGravityName, SanctionPanelName } from '@/utils/constants/moderation'
+import type { SanctionGravityName, SanctionPanelName } from '@/utils/constants/live/moderation'
 
 /**
  * One step of a ladder

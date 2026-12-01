@@ -2,14 +2,14 @@ import type { Metadata } from 'next'
 
 import { PlayPageTitle } from '@/composites/play/hub/PlayPageTitle'
 import { PlaySignal } from '@/composites/play/hub/notices/PlaySignal'
-import { PlayTrophies } from '@/composites/play/member/stats/PlayTrophies'
+import { PlayTrophies } from '@/composites/play/member/stats/trophies/PlayTrophies'
 import { trophiesOf } from '@/core/lib/play'
 import { readPlayProfile, readTrophyRarity } from '@/core/services/play'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { fillPlayMessage, PLAY_HEAD_COPY, PLAY_HUB_COPY } from '@/declarations/play'
-import { PLAY_TOPICS } from '@/declarations/play/topics'
+import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
 import { PLAY_HEAD, PLAY_PAGE } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: PLAY_HUB_COPY.trophiesTitle }
 

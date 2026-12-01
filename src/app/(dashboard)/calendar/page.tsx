@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { academyScope } from '@/core/services/academy/AcademyScope'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { CalendarBoard } from '@/composites/calendar/CalendarBoard'
 import { calendarFields, getEntry, listEntries } from '@/core/services/calendar/CalendarService'
 import { readCalendarScope } from '@/core/services/calendar/visibility'
@@ -12,10 +12,10 @@ import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { CALENDAR_LAYER_REGISTRY } from '@/declarations/calendar/registries'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
 import { workViewer } from '@/core/services/work/visibility'
-import { Permissions } from '@/utils/constants/permissions'
-import { CalendarKinds } from '@/utils/constants/workflow'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { CalendarKinds } from '@/utils/constants/organisation/workflow'
 import { cn } from '@/utils/classnames'
-import { gridRange, monthGrid, toDayKey } from '@/utils/format/calendar'
+import { gridRange, monthGrid, toDayKey } from '@/utils/format/domains/calendar'
 
 export const metadata: Metadata = { title: CALENDAR_COPY.title }
 

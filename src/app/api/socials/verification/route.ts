@@ -2,7 +2,7 @@ import { invalidInput } from '@/core/lib/errors'
 import { createPublicRoute } from '@/core/lib/http/route'
 import { lookupHandle } from '@/core/services/members/SocialLookupService'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import type { HandleLookupResult } from '@/types/social'
+import type { HandleLookupResult } from '@/types/content/social'
 
 export const GET = createPublicRoute({
   rateLimit: 'lookup',

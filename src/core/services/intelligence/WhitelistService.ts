@@ -3,10 +3,10 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { conflict, notFound } from '@/core/lib/errors'
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
-import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
-import { PermissionEffects } from '@/utils/constants/workflow'
-import type { WhitelistState } from '@/types/access'
+import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { PermissionEffects } from '@/utils/constants/organisation/workflow'
+import type { WhitelistState } from '@/types/people/access'
 
 // Rows a whitelisted member holds
 const HELD = {

@@ -9,7 +9,7 @@ import { GOLF_SETUP_COPY } from '@/declarations/play/golf/copy'
 import { GOLF_POWER_KINDS, GOLF_POWERS } from '@/declarations/play/golf/powers'
 import { GOLF_SETUP } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { GolfPowerName } from '@/utils/constants/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 /**
  * Powers of one kind

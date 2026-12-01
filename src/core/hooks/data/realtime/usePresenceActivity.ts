@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react'
 
-import { REALTIME_SETTINGS } from '@/declarations/system/realtime'
-import type { PresenceActivity } from '@/types/presence'
+import { REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
+import type { PresenceActivity } from '@/types/people/presence'
 import { SECOND_MS } from '@/utils/constants/time'
 
 // Gestures that prove someone is there

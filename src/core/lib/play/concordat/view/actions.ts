@@ -5,8 +5,8 @@ import {
   ConcordatOfferKinds,
   ConcordatTargetActions,
   ConcordatTies,
-} from '@/utils/constants/concordat'
-import type { ConcordatTargetAction, ConcordatTieKind } from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
+import type { ConcordatTargetAction, ConcordatTieKind } from '@/utils/constants/games/concordat'
 
 /**
  * Tie between two nations, hostile when none is written

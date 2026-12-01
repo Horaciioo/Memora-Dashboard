@@ -2,7 +2,7 @@ import 'server-only'
 
 import { isActualGlobal } from '@/core/lib/auth/simulation'
 import { readLedCreators } from '@/core/services/auth/LeadService'
-import type { ActualIdentity } from '@/types/auth'
+import type { ActualIdentity } from '@/types/people/auth'
 
 /**
  * Creators a simulated level reaches

@@ -14,10 +14,10 @@ import { actInSession } from '@/core/services/play/GameService'
 import { joinPlayRoom } from '@/core/services/play/live/PlayRoomService'
 import { VIEW_COPY } from '@/declarations/access/copy'
 import { PLAY_ERRORS } from '@/declarations/play'
-import { PLAY_TOPICS } from '@/declarations/play/topics'
-import { REALTIME_OPS } from '@/declarations/system/realtime'
-import type { SessionUser } from '@/types/auth'
-import { Permissions } from '@/utils/constants/permissions'
+import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
+import { REALTIME_OPS } from '@/declarations/system/infrastructure/realtime'
+import type { SessionUser } from '@/types/people/auth'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * Refuse a member without Play

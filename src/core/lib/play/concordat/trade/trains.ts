@@ -6,12 +6,12 @@ import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { railsOf } from '@/core/lib/play/concordat/trade/rails'
 import { canShip } from '@/core/lib/play/concordat/trade/ships'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatBuilding, ConcordatShip, ConcordatState } from '@/types/concordat'
+import type { ConcordatBuilding, ConcordatShip, ConcordatState } from '@/types/games/concordat'
 import {
   ConcordatBuildingKinds,
   ConcordatShipKinds,
   ConcordatTies,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 const { trains } = CONCORDAT.trade
 

@@ -6,11 +6,11 @@ import { Button } from '@/components/elements/actions/Button'
 import { Toggle } from '@/components/elements/forms/inputs/Toggle'
 import { FormDrawer } from '@/components/structures/overlays/FormDrawer'
 import { PlayPageTitle } from '@/composites/play/hub/PlayPageTitle'
-import { usePlayAdminConfig } from '@/core/hooks/data/play/usePlayAdminConfig'
+import { usePlayAdminConfig } from '@/core/hooks/data/play/admin/usePlayAdminConfig'
 import { PLAY_ANNOUNCEMENT_FIELDS, PLAY_CONFIG_COPY } from '@/declarations/play/config'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 import { PLAY_ADMIN } from '@/declarations/ui/variants'
-import type { PlayConfigView } from '@/types/play'
+import type { PlayConfigView } from '@/types/games/play'
 
 /**
  * Room controls: pause the new tables, the message above the hub

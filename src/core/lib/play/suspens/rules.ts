@@ -5,8 +5,8 @@ import {
   SUSPENS_PARTS,
   SUSPENS_SETTINGS,
 } from '@/declarations/play'
-import { SuspensPhases } from '@/utils/constants/play'
-import type { SuspensPhaseName } from '@/utils/constants/play'
+import { SuspensPhases } from '@/utils/constants/games/play'
+import type { SuspensPhaseName } from '@/utils/constants/games/play'
 
 /**
  * Word ready to be played

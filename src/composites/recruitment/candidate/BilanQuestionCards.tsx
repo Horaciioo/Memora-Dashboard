@@ -1,19 +1,19 @@
 'use client'
 
-import { Byline } from '@/components/elements/display/Byline'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Byline } from '@/components/elements/display/avatars/Byline'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
 import { useQuestionnaire } from '@/core/hooks/data/recruitment/useQuestionnaire'
 import { groupByPart } from '@/core/lib/recruitment/questionnaire'
 import { CANDIDATE_COPY } from '@/declarations/recruitment/candidateCopy'
 import { QUESTION_PARTS } from '@/declarations/recruitment/questionnaire'
-import { ICONS } from '@/declarations/ui/icons'
-import { ILLUSTRATIONS } from '@/declarations/ui/illustrations'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import { ILLUSTRATIONS } from '@/declarations/ui/decor/illustrations'
 import { BILAN, INTERVIEW } from '@/declarations/ui/variants'
-import type { CandidateView } from '@/types/recruitment'
+import type { CandidateView } from '@/types/organisation/recruitment'
 import { cn } from '@/utils/classnames'
 import { formatDayTime } from '@/utils/format/time/dates'
-import { AnswerAppreciations } from '@/utils/constants/recruitment'
+import { AnswerAppreciations } from '@/utils/constants/organisation/recruitment'
 
 // Prompt longer than this folds
 const LONG_PROMPT = 90

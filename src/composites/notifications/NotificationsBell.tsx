@@ -8,9 +8,9 @@ import { useNotificationFeed } from '@/core/hooks/data/system/useNotificationFee
 import { useNotificationsStore } from '@/core/store/notifications'
 import { NOTIFICATION_SETTINGS } from '@/declarations/configurations/settings'
 import { NOTIFICATION_COPY } from '@/declarations/notifications/copy'
-import { beaconProps, NOTIFICATIONS_BEACON } from '@/declarations/ui/beacons'
+import { beaconProps, NOTIFICATIONS_BEACON } from '@/declarations/ui/decor/beacons'
 import { RAIL_POPOVER } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BUTTON_STYLES, NOTIFICATION_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

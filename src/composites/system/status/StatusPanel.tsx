@@ -1,6 +1,6 @@
 import { Status } from '@/components/elements/display/Status'
 import { StatusBars } from '@/composites/system/status/StatusBars'
-import type { StatusReport } from '@/core/services/system/StatusService'
+import type { StatusReport } from '@/core/services/system/monitoring/StatusService'
 import { STATUS_COPY } from '@/declarations/system/monitoring/status'
 import { STATUS_HISTORY_STYLES } from '@/declarations/ui/variants'
 import type { Tone } from '@/declarations/ui/theme'

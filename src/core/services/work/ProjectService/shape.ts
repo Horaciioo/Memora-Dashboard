@@ -9,7 +9,7 @@ import {
   YOUTUBERS_INCLUDE,
 } from '@/core/services/work/shared'
 import { PROJECT_COPY } from '@/declarations/work/copy'
-import type { ProjectSummary } from '@/types/work'
+import type { ProjectSummary } from '@/types/organisation/work'
 import type { Prisma } from '@prisma/client'
 
 // Relations every project card needs

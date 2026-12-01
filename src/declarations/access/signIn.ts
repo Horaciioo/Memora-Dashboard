@@ -1,11 +1,11 @@
 import { createRegistry } from '@/core/lib/registry'
 import { isDiscordConfigured } from '@/declarations/access/discord'
-import { APP_ENVIRONMENT } from '@/declarations/system/environments'
+import { APP_ENVIRONMENT } from '@/declarations/system/infrastructure/environments'
 import { ROUTES } from '@/declarations/navigation'
 import { AUTH_COPY } from '@/declarations/ui/copy/auth'
-import { ErrorCodes } from '@/utils/constants/errors'
+import { ErrorCodes } from '@/utils/constants/platform/errors'
 import type { AppError } from '@/core/lib/errors'
-import type { Environment } from '@/types/infrastructure'
+import type { Environment } from '@/types/system/infrastructure'
 
 /**
  * Query key carrying why a sign-in attempt failed

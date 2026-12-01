@@ -3,7 +3,7 @@ import { parseFormValues } from '@/core/lib/forms'
 import { readText } from '@/core/lib/forms/values'
 import { isHandClosure } from '@/core/lib/recruitment/closure'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { signalSession } from '@/core/lib/recruitment/signal'
+import { signalSession } from '@/core/lib/recruitment/candidates/signal'
 import {
   readSession,
   removeSession,
@@ -11,11 +11,11 @@ import {
   updateSession,
 } from '@/core/services/recruitment'
 import { afterRecruitmentClosed } from '@/core/services/academy/parkour/ParkourService'
-import { summariseChange } from '@/core/services/system/changes'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import { JOURNAL_FILES } from '@/core/services/system/FileJournal'
+import { summariseChange } from '@/core/services/system/activity/changes'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import { JOURNAL_FILES } from '@/core/services/system/files/FileJournal'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const PATCH = createProtectedRoute({
   permission: Permissions.RecruitmentManage,

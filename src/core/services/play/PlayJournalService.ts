@@ -1,10 +1,10 @@
 import 'server-only'
 
-import { readActivityWhere, recordEvent } from '@/core/services/system/ActivityService'
-import type { ActivityEntry } from '@/core/services/system/ActivityService'
+import { readActivityWhere, recordEvent } from '@/core/services/system/activity/ActivityService'
+import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
 import { fillPlayMessage, PLAY_GAMES, PLAY_GLOBAL_LABEL, PLAY_TARGET } from '@/declarations/play'
-import type { EventTypeName } from '@/utils/constants/events'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { EventTypeName } from '@/utils/constants/organisation/events'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * One Play line of a member's journal

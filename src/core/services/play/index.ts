@@ -5,8 +5,8 @@ export {
   settleSession,
   startSession,
 } from '@/core/services/play/GameService'
-export { touchPlaySeen } from '@/core/services/play/SeenService'
-export { voteInLobby } from '@/core/services/play/PlayVoteService'
+export { touchPlaySeen } from '@/core/services/play/progress/SeenService'
+export { voteInLobby } from '@/core/services/play/room/PlayVoteService'
 export {
   cancelSession,
   createSession,
@@ -19,7 +19,7 @@ export {
   rematchSession,
   setVisibility,
   updateSettings,
-} from '@/core/services/play/LobbyService'
+} from '@/core/services/play/room/LobbyService'
 export {
   claimTrophies,
   claimTrophyCheers,
@@ -27,12 +27,12 @@ export {
   readTrophyNotice,
   readTrophyRarity,
   setPinnedTrophies,
-} from '@/core/services/play/TrophyService'
-export { dismissLevelNotice, readLevelNotice } from '@/core/services/play/LevelNoticeService'
-export type { LevelNotice } from '@/core/services/play/LevelNoticeService'
-export type { TrophyNotice } from '@/core/services/play/TrophyService'
-export { readPlaySheet } from '@/core/services/play/SheetService'
-export { readPlayCard } from '@/core/services/play/CardService'
+} from '@/core/services/play/progress/TrophyService'
+export { dismissLevelNotice, readLevelNotice } from '@/core/services/play/progress/LevelNoticeService'
+export type { LevelNotice } from '@/core/services/play/progress/LevelNoticeService'
+export type { TrophyNotice } from '@/core/services/play/progress/TrophyService'
+export { readPlaySheet } from '@/core/services/play/progress/SheetService'
+export { readPlayCard } from '@/core/services/play/progress/CardService'
 export {
   answerPlayFriend,
   readPlayFriends,
@@ -47,25 +47,25 @@ export {
   readPlayLevels,
   readPlayPresence,
   readPlayProfile,
-} from '@/core/services/play/ProfileService'
+} from '@/core/services/play/progress/ProfileService'
 export {
   currentSessionId,
   loadSession,
   openSessionIds,
   requireSeat,
-} from '@/core/services/play/PlaySessionService'
+} from '@/core/services/play/room/PlaySessionService'
 export {
   adjustEveryonesXp,
   readPlayAdminBoard,
   readPlayAdminPlayer,
   resetSelectedPlay,
-} from '@/core/services/play/PlayAdminBoardService'
+} from '@/core/services/play/admin/PlayAdminBoardService'
 export {
   readPlayAdminLogPage,
   readPlayAdminLogs,
   readPlayAdminLogStats,
-} from '@/core/services/play/PlayAdminLogService'
-export { readPlayAdminStats } from '@/core/services/play/PlayAdminStatsService'
+} from '@/core/services/play/admin/PlayAdminLogService'
+export { readPlayAdminStats } from '@/core/services/play/admin/PlayAdminStatsService'
 export {
   adjustPlayXp,
   correctPlayStats,
@@ -74,7 +74,7 @@ export {
   resetPlayGame,
   setPlayBan,
   setPlayLevel,
-} from '@/core/services/play/PlayAdminService'
+} from '@/core/services/play/admin/PlayAdminService'
 export {
   markPlayActivitiesRead,
   readPlayActivities,
@@ -85,19 +85,19 @@ export {
   listMessages,
   postMessage,
   readMessages,
-} from '@/core/services/play/PlayChatService'
+} from '@/core/services/play/social/PlayChatService'
 export {
   answerInvite,
   inviteCandidates,
   inviteToSession,
   listRecentPlayers,
-} from '@/core/services/play/PlayInviteService'
-export { closeNotice, setFollow } from '@/core/services/play/PlayFollowService'
+} from '@/core/services/play/social/PlayInviteService'
+export { closeNotice, setFollow } from '@/core/services/play/social/PlayFollowService'
 export { listNotices } from '@/core/services/play/PlayNoticeService'
-export { listSpectators, setReady, setSeatRole } from '@/core/services/play/PlaySeatService'
+export { listSpectators, setReady, setSeatRole } from '@/core/services/play/room/PlaySeatService'
 export { listPlayHistory } from '@/core/services/play/HistoryService'
 export { addBots } from '@/core/services/play/bots/BotSeatService'
-export { sendGroupMessage } from '@/core/services/play/GroupChatService'
+export { sendGroupMessage } from '@/core/services/play/social/GroupChatService'
 export {
   answerGroupInvite,
   createPlayGroup,
@@ -119,6 +119,6 @@ export {
   readPlayConfig,
   setGameOpen,
   updatePlayConfig,
-} from '@/core/services/play/PlayConfigService'
-export { claimQuest, readQuestBoard } from '@/core/services/play/QuestService'
-export type { QuestBoard, QuestState } from '@/core/services/play/QuestService'
+} from '@/core/services/play/admin/PlayConfigService'
+export { claimQuest, readQuestBoard } from '@/core/services/play/progress/QuestService'
+export type { QuestBoard, QuestState } from '@/core/services/play/progress/QuestService'

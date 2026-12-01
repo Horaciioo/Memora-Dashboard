@@ -4,9 +4,9 @@ import { CourseLockedTile } from '@/composites/academy/course/catalog/CourseLock
 import { CourseTile } from '@/composites/academy/course/catalog/CourseTile'
 import { useCarousel } from '@/core/hooks/interaction/gestures/useCarousel'
 import { COURSE_COPY } from '@/declarations/academy/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_CATALOG } from '@/declarations/ui/variants'
-import type { CourseCard } from '@/types/academy'
+import type { CourseCard } from '@/types/training/academy'
 
 export interface CourseCarouselProps {
   title: string

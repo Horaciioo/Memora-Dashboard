@@ -1,7 +1,7 @@
 import { toOptions } from '@/core/lib/forms/options'
 import { PLAY_GAMES } from '@/declarations/play/games'
 import { PLAY_SETTINGS } from '@/declarations/play/settings'
-import type { FieldDefinition } from '@/types/forms'
+import type { FieldDefinition } from '@/types/content/forms'
 
 /**
  * Play copy of a moderator file

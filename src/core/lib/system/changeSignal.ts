@@ -2,7 +2,7 @@ import 'server-only'
 
 import { Prisma } from '@prisma/client'
 
-import { publishLive } from '@/core/lib/lives/bus'
+import { publishLive } from '@/core/lib/lives/chat/bus'
 import { CHANGE_SIGNALS } from '@/declarations/system/signals'
 import type { ChangeSignal } from '@/declarations/system/signals'
 

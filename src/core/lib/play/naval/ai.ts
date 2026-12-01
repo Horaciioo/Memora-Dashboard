@@ -1,8 +1,8 @@
 import { indexOf } from '@/core/lib/play/naval/fleet'
 import type { Rng } from '@/core/lib/play/naval/fleet'
 import { turnsOf, weaponOf, zoneOf } from '@/core/lib/play/naval/weapons'
-import { NavalShapes, PlayBotKinds } from '@/utils/constants/play'
-import type { NavalWeaponName, PlayBotKindName } from '@/utils/constants/play'
+import { NavalShapes, PlayBotKinds } from '@/utils/constants/games/play'
+import type { NavalWeaponName, PlayBotKindName } from '@/utils/constants/games/play'
 
 /**
  * What a captain knows of one sea

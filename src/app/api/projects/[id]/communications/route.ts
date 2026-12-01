@@ -6,10 +6,10 @@ import {
   communicationFields,
   projectTeam,
 } from '@/core/services/work/ProjectService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { notify, notifyMentions } from '@/core/services/system/NotificationService'
 import { assertProjectVisible, workViewer } from '@/core/services/work/visibility'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.CommunicationWrite,

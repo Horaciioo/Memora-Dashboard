@@ -1,6 +1,6 @@
 'use client'
 
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { useInView } from '@/core/hooks/interaction/layout/measure/useInView'
 import type { ReadBlock, RoleRule, RoleSide } from '@/declarations/academy/curriculum/types'
 import { COURSE_READ, COURSE_RULES, COURSE_TONES } from '@/declarations/ui/variants'

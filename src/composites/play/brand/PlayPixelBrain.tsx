@@ -1,4 +1,4 @@
-import { PIXEL_BRAIN } from '@/declarations/play/pixelArt'
+import { PIXEL_BRAIN } from '@/declarations/play/art/pixelArt'
 
 // Colour steps, top to bottom
 const BANDS = ['--color-brand-300', '--color-brand-400', '--color-brand-500', '--color-brand-600']

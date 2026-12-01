@@ -1,11 +1,11 @@
 'use client'
 
 import { TermInput } from '@/composites/moderation/offense/TermInput'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { SANCTION_DETECTION_COPY } from '@/declarations/sanctions/detection'
 import { DETECTION_PANEL } from '@/declarations/ui/variants'
-import { KEYWORD_SEPARATOR, addTerms } from '@/core/lib/modview/terms'
+import { KEYWORD_SEPARATOR, addTerms } from '@/core/lib/modview/moderation/terms'
 import { cn } from '@/utils/classnames'
 
 export interface KeywordFieldProps {

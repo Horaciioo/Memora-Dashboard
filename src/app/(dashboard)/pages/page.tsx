@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { PagesHome } from '@/composites/pages/home/PagesHome'
 import { requireUser } from '@/core/wrappers/requireUser'
 import { PAGES_COPY } from '@/declarations/pages/copy'

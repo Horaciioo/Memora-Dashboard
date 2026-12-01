@@ -1,6 +1,6 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { readPreferences, writePreferences } from '@/core/services/lives/ModPreferenceService'
-import { Permissions } from '@/utils/constants/permissions'
+import { readPreferences, writePreferences } from '@/core/services/lives/modview/ModPreferenceService'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.LiveRead,

@@ -1,5 +1,5 @@
 import type { MaturityName } from '@/declarations/maturity/registries'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
  * One interface setting kept in this browser

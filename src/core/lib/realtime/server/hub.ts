@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto'
 
 import { logger } from '@/core/lib/logger'
 import { noteSocketEvent } from '@/core/lib/realtime/server/journal'
-import { recordError } from '@/core/services/system/ErrorEventService'
+import { recordError } from '@/core/services/system/monitoring/ErrorEventService'
 import { NEXUS_REALTIME } from '@/declarations/nexus/modulesSettings'
 import { dispatchFrame, spendFrame, unfollow } from '@/core/lib/realtime/server/dispatch'
 import type {
@@ -16,8 +16,8 @@ import type {
   RealtimeRegistry,
 } from '@/core/lib/realtime/server/dispatch'
 import { redeemTicket } from '@/core/lib/realtime/server/tickets'
-import { REALTIME_CLOSE, REALTIME_SETTINGS } from '@/declarations/system/realtime'
-import type { RealtimeFrame } from '@/declarations/system/realtime'
+import { REALTIME_CLOSE, REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
+import type { RealtimeFrame } from '@/declarations/system/infrastructure/realtime'
 import { MINUTE_MS, SECOND_MS } from '@/utils/constants/time'
 
 /**

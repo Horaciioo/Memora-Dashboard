@@ -8,7 +8,7 @@ import {
   resetPlayGame,
   setPlayBan,
   setPlayLevel,
-} from '@/core/services/play/PlayAdminService'
+} from '@/core/services/play/admin/PlayAdminService'
 import { PLAY_ADMIN_TARGETS } from '@/declarations/play/admin'
 import type { NexusHandler } from '@/core/services/nexus/handlers/types'
 

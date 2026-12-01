@@ -4,9 +4,9 @@ import { Button } from '@/components/elements/actions/Button'
 import { SettingsGroup } from '@/composites/preferences/SettingsGroup'
 import type { SessionsState } from '@/core/hooks/data/people/useSessions'
 import { SECURITY_COPY } from '@/declarations/preferences/settings'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { SESSION_LIST } from '@/declarations/ui/variants'
-import { deviceLabel, readDevice } from '@/utils/format/device'
+import { deviceLabel, readDevice } from '@/utils/format/visual/device'
 import { formatSince } from '@/utils/format/time/dates'
 
 export interface SessionsSectionProps {

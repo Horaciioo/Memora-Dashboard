@@ -5,7 +5,7 @@ import type { ReactNode } from 'react'
 
 import { useTwoFactor } from '@/core/hooks/data/people/useTwoFactor'
 import type { TwoFactorCollection } from '@/core/hooks/data/people/useTwoFactor'
-import type { SealState, TwoFactorState } from '@/types/security'
+import type { SealState, TwoFactorState } from '@/types/system/security'
 
 /**
  * Seal context

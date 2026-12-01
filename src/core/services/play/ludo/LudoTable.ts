@@ -13,10 +13,10 @@ import type {
   LudoLine,
   LudoMap,
 } from '@/core/lib/play/ludo'
-import { holdSession } from '@/core/services/play/PlaySessionService'
+import { holdSession } from '@/core/services/play/room/PlaySessionService'
 import { LUDO_SETTINGS } from '@/declarations/play/ludo/settings'
 import { PLAY_ERRORS } from '@/declarations/play/copy'
-import type { EngineSession, EngineStep } from '@/types/play'
+import type { EngineSession, EngineStep } from '@/types/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**

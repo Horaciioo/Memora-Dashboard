@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 
 import { GlidingHighlight } from '@/components/elements/navigation/GlidingHighlight'
 import { MENU_COPY } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { NESTED_BOX } from '@/declarations/ui/blocks'
 import { MENU_STYLES } from '@/declarations/ui/variants'
 import type { MenuItem } from '@/managers/front-end/MenuManager'

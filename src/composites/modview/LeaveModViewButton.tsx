@@ -10,7 +10,7 @@ import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { MODVIEW_COPY } from '@/declarations/modview/copy'
 import { ROUTES } from '@/declarations/navigation'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_SIDEBAR } from '@/declarations/ui/variants'
 
 export interface LeaveModViewButtonProps {

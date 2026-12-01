@@ -7,13 +7,13 @@ import { JumbleReveal } from '@/composites/play/jumble/JumbleReveal'
 import { JumbleSlots, JumbleTiles } from '@/composites/play/jumble/JumbleTiles'
 import type { JumbleBoardView, JumbleFace } from '@/composites/play/jumble/types'
 import { useJumbleSounds } from '@/composites/play/jumble/useJumbleSounds'
-import { PlayCountdown } from '@/composites/play/baccalaureat/PlayCountdown'
+import { PlayCountdown } from '@/composites/play/baccalaureat/hud/PlayCountdown'
 import { secondsTo } from '@/composites/play/baccalaureat/types'
-import { usePlainBoard } from '@/core/hooks/data/play/usePlainBoard'
+import { usePlainBoard } from '@/core/hooks/data/play/games/usePlainBoard'
 import { useServerNow } from '@/core/hooks/interaction/state/time/useServerNow'
 import { JUMBLE_BOARD_COPY, JUMBLE_SETTINGS } from '@/declarations/play'
 import { JUMBLE_BOARD } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 export interface JumbleBoardProps {
   sessionId: string

@@ -2,12 +2,12 @@ import 'server-only'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import type { WorkViewer } from '@/core/services/work/visibility'
 import { CALENDAR_SOURCE_REGISTRY } from '@/declarations/calendar/registries'
-import type { PermissionHelpers } from '@/types/auth'
-import type { CalendarEntry, CalendarFace } from '@/types/calendar'
-import { CalendarKinds, EventVisibilities } from '@/utils/constants/workflow'
-import { dashedTitle } from '@/utils/format/calendar'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { CalendarEntry, CalendarFace } from '@/types/organisation/calendar'
+import { CalendarKinds, EventVisibilities } from '@/utils/constants/organisation/workflow'
+import { dashedTitle } from '@/utils/format/domains/calendar'
 import { byHierarchy } from '@/core/services/reference/functions'
-import type { CalendarKindName, CalendarSourceName } from '@/utils/constants/workflow'
+import type { CalendarKindName, CalendarSourceName } from '@/utils/constants/organisation/workflow'
 
 /**
  * Window a projection is read for

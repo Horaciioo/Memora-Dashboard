@@ -1,14 +1,14 @@
 import { isCondemned } from '@/core/lib/play/concordat/diplomacy'
 import { alliesOf } from '@/core/lib/play/concordat/diplomacy/ties'
 import { troopCap } from '@/core/lib/play/concordat/sim/economy'
-import { intentRefusal } from '@/core/lib/play/concordat/sim/intents'
+import { intentRefusal } from '@/core/lib/play/concordat/sim/combat/intents'
 import { isOpenTarget } from '@/core/lib/play/concordat/bots/view'
 import { isPushing, zoneTileOf } from '@/core/lib/play/concordat/bots/zone'
 import type { ConcordatBotContext } from '@/core/lib/play/concordat/bots/view'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent, ConcordatState } from '@/types/concordat'
+import type { ConcordatIntent, ConcordatState } from '@/types/games/concordat'
 import { hegemonOf } from '@/core/lib/play/concordat/victory/hegemony'
-import { ConcordatBotLevels } from '@/utils/constants/concordat'
+import { ConcordatBotLevels } from '@/utils/constants/games/concordat'
 
 const { bots } = CONCORDAT
 

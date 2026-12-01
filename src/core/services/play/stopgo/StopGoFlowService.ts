@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { nextRacer, placesOf, raceOf, scoreOf, turnSecondsOf } from '@/core/lib/play/stopgo'
-import { after } from '@/core/lib/play/clock'
+import { after } from '@/core/lib/play/visuals/clock'
 import {
   movedStep,
   racing,
@@ -10,8 +10,8 @@ import {
   writeMoves,
 } from '@/core/services/play/stopgo/StopGoTable'
 import type { StopGoLockedTable, StopGoMoveInput } from '@/core/services/play/stopgo/StopGoTable'
-import type { EngineStep } from '@/types/play'
-import { StopGoMoveKinds, StopGoPhases } from '@/utils/constants/play'
+import type { EngineStep } from '@/types/games/play'
+import { StopGoMoveKinds, StopGoPhases } from '@/utils/constants/games/play'
 
 /**
  * Race over: places, scores and the closing line

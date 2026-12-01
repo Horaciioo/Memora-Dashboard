@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 
 import { findVisibleBeacon } from '@/core/lib/beacons'
 import { TOUR_SETTINGS } from '@/declarations/configurations/settings'
-import { LOADING_SELECTOR } from '@/declarations/ui/beacons'
-import type { TourRect } from '@/types/tour'
+import { LOADING_SELECTOR } from '@/declarations/ui/decor/beacons'
+import type { TourRect } from '@/types/organisation/tour'
 
 /**
  * Where a beacon is, and whether it is worth waiting for

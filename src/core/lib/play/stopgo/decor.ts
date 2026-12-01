@@ -1,5 +1,5 @@
-import { seededRng } from '@/core/lib/play/seeded'
-import type { SeededRng } from '@/core/lib/play/seeded'
+import { seededRng } from '@/core/lib/play/room/seeded'
+import type { SeededRng } from '@/core/lib/play/room/seeded'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
 import {
   STOPGO_DECOR,

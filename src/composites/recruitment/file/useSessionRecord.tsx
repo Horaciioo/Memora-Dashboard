@@ -1,6 +1,6 @@
 'use client'
 
-import { AvatarStack } from '@/components/elements/display/Avatar'
+import { AvatarStack } from '@/components/elements/display/avatars/Avatar'
 import type { EditableEntry } from '@/components/structures/inline/EditableDetailGrid'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
 import { useRecordFile } from '@/core/hooks/data/work/useRecordFile'

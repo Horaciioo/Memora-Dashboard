@@ -7,7 +7,7 @@ import { usePlayOnline } from '@/composites/play/mobile/PlayOnline'
 import { ROUTES } from '@/declarations/navigation'
 import { fillPlayMessage, PLAY_GROUP_COPY } from '@/declarations/play'
 import { PLAY_GROUP } from '@/declarations/ui/variants'
-import type { PlayGroupView } from '@/types/play'
+import type { PlayGroupView } from '@/types/games/play'
 
 /**
  * Group card: name, faces and who is online, opens its own page

@@ -12,10 +12,10 @@ import {
   FEATURE_KIND_COPY,
   FEATURE_MODE_COPY,
 } from '@/declarations/features/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { FEATURE_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { FeatureRow } from '@/types/features'
+import type { FeatureRow } from '@/types/content/features'
 
 // Segments of the switch, in the order a member loses access
 const MODE_OPTIONS = (Object.keys(FEATURE_MODE_COPY) as FeatureModeName[]).map((value) => ({

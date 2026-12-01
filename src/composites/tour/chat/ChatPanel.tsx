@@ -2,7 +2,7 @@
 
 import type { ReactNode, Ref } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { MemoraMark } from '@/components/elements/display/marks/MemoraMark'
 import { NotifyDemo } from '@/composites/tour/NotifyDemo'
 import { PrivacyNote } from '@/composites/tour/choices/PrivacyNote'

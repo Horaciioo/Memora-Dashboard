@@ -8,14 +8,14 @@ import { CourseCarousel } from '@/composites/academy/course/catalog/CourseCarous
 import { CourseCeremony } from '@/composites/academy/course/player/CourseCeremony'
 import { CourseStage } from '@/composites/academy/course/player/CourseStage'
 import { CourseUnlockBubble } from '@/composites/academy/course/catalog/CourseUnlockBubble'
-import { groupCourses } from '@/core/lib/academy/courseGroups'
+import { groupCourses } from '@/core/lib/academy/training/courseGroups'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { TOUR_BEACONS } from '@/declarations/tour/beacons'
-import { beaconProps } from '@/declarations/ui/beacons'
+import { beaconProps } from '@/declarations/ui/decor/beacons'
 import { COURSE_CATALOG } from '@/declarations/ui/variants'
-import type { CourseCard } from '@/types/academy'
-import { TrainingStatuses } from '@/utils/constants/hierarchy'
+import type { CourseCard } from '@/types/training/academy'
+import { TrainingStatuses } from '@/utils/constants/access/hierarchy'
 
 export interface CourseCatalogProps {
   courses: CourseCard[]

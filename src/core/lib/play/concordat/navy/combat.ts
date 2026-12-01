@@ -4,12 +4,12 @@ import { seaAround, seaPath } from '@/core/lib/play/concordat/navy/path'
 import { emit } from '@/core/lib/play/concordat/sim/emit'
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { CONCORDAT, CONCORDAT_TICKS_PER_SECOND } from '@/declarations/play/concordat/rules'
-import type { ConcordatShip, ConcordatState } from '@/types/concordat'
+import type { ConcordatShip, ConcordatState } from '@/types/games/concordat'
 import {
   ConcordatBuildingKinds,
   ConcordatShipKinds,
   ConcordatTies,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 const { navy } = CONCORDAT
 

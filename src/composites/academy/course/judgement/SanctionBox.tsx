@@ -9,7 +9,7 @@ import { useInView } from '@/core/hooks/interaction/layout/measure/useInView'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import type { ReadBlock } from '@/declarations/academy/curriculum/types'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_CHAT, COURSE_SANCTIONBOX } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

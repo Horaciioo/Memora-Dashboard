@@ -1,7 +1,7 @@
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { RECRUITMENT_FIELD_COPY } from '@/declarations/recruitment/copy'
 import { HISTORY_COPY } from '@/declarations/recruitment/historyCopy'
-import type { FieldDefinition } from '@/types/forms'
+import type { FieldDefinition } from '@/types/content/forms'
 
 /**
  * Blacklist form, the identifiers travel with the reason

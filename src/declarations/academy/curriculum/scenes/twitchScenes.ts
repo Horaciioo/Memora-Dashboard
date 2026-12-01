@@ -1,5 +1,5 @@
-import type { ModViewScene, SceneStep } from '@/core/lib/modview/scene'
-import { act, beats, chatter, line, scene, twitchStage } from '@/declarations/modview/sceneKit'
+import type { ModViewScene, SceneStep } from '@/core/lib/modview/view/scene'
+import { act, beats, chatter, line, scene, twitchStage } from '@/declarations/modview/demo/sceneKit'
 
 // Cast of every scene of the Twitch course
 const CAST = {

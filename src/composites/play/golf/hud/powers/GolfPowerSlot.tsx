@@ -1,7 +1,7 @@
 'use client'
 
 import { GolfEmptyOrb, GolfPowerOrb } from '@/composites/play/golf/GolfPowerOrb'
-import { useGolfHandStore } from '@/core/store/play/golfHand'
+import { useGolfHandStore } from '@/core/store/play/games/golfHand'
 import { canCastPower, handSize } from '@/core/lib/play/golf'
 import type { GolfGameSettings } from '@/core/lib/play/golf/settings'
 import type { GolfPlayerState } from '@/core/lib/play/golf'
@@ -9,7 +9,7 @@ import { GOLF_BOARD_COPY } from '@/declarations/play/golf/copy'
 import { GOLF_POWER_KINDS, GOLF_POWERS } from '@/declarations/play/golf/powers'
 import { GOLF_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { GolfPowerName } from '@/utils/constants/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 export interface GolfPowerSlotProps {
   me: GolfPlayerState

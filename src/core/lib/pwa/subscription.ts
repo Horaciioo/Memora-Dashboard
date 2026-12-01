@@ -1,4 +1,4 @@
-import type { PushSubscriptionInput } from '@/types/push'
+import type { PushSubscriptionInput } from '@/types/system/push'
 
 /**
  * Body the server expects from a browser subscription

@@ -1,6 +1,6 @@
 import { exercisesOf } from '@/declarations/academy/curriculum'
 import type { Course } from '@/declarations/academy/curriculum/types'
-import type { CourseProgress } from '@/types/academy'
+import type { CourseProgress } from '@/types/training/academy'
 
 /**
  * Read saved progress

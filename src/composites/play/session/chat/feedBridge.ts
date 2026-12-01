@@ -3,7 +3,7 @@
 import { createContext } from 'react'
 
 import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
-import type { PlayFeedLine } from '@/composites/play/session/PlaySessionFeed'
+import type { PlayFeedLine } from '@/composites/play/session/chat/PlaySessionFeed'
 
 /**
  * What a game feed hands to the chat box

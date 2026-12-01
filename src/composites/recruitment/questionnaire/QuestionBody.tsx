@@ -1,4 +1,4 @@
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { QuestionFold } from '@/composites/recruitment/questionnaire/QuestionFold'
 import { SecondaryAsk } from '@/composites/recruitment/questionnaire/SecondaryAsk'
 import { branchKey, digKey } from '@/core/lib/recruitment/questionnaire'
@@ -6,7 +6,7 @@ import type { QuestionAsk } from '@/declarations/recruitment/questionnaire'
 import type { ResolvedQuestion } from '@/core/lib/recruitment/questionnaire'
 import { QUESTIONNAIRE_COPY } from '@/declarations/recruitment/questionnaireCopy'
 import { INTERVIEW, QUESTION_BODY } from '@/declarations/ui/variants'
-import type { AnswerState } from '@/types/recruitment'
+import type { AnswerState } from '@/types/organisation/recruitment'
 
 export interface QuestionBodyProps {
   question: ResolvedQuestion

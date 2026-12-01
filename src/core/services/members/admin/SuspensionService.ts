@@ -6,7 +6,7 @@ import { loadTarget } from '@/core/services/members/admin/guards'
 import type { AdminActor } from '@/core/services/members/admin/guards'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import { MEMBER_ADMIN_COPY } from '@/declarations/members/admin'
-import type { MemberSuspension } from '@/types/members'
+import type { MemberSuspension } from '@/types/people/members'
 import { addDays, startOfDay } from '@/utils/format/time/days'
 
 /**

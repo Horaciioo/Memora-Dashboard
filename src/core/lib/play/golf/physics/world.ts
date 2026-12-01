@@ -10,7 +10,7 @@ import type {
   GolfShotResult,
 } from '@/core/lib/play/golf/types'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfPowers } from '@/utils/constants/play'
+import { GolfPowers } from '@/utils/constants/games/play'
 
 // Frames between two same sounds
 const EVENT_GAP = 2

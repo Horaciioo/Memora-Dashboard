@@ -1,7 +1,7 @@
 import { alliesOf, hasTreaty } from '@/core/lib/play/concordat/diplomacy'
 import { neighborsOf, NEIGHBOR_SLOTS } from '@/core/lib/play/concordat/map'
-import type { ConcordatBotProfile, ConcordatPlayerState, ConcordatState } from '@/types/concordat'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import type { ConcordatBotProfile, ConcordatPlayerState, ConcordatState } from '@/types/games/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 const near = new Int32Array(NEIGHBOR_SLOTS)
 

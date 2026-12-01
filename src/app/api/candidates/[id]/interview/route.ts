@@ -1,12 +1,12 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { signalCandidate } from '@/core/lib/recruitment/signal'
-import { readCandidate } from '@/core/services/recruitment/CandidateService'
-import { readInterviewPatch, saveInterview } from '@/core/services/recruitment/InterviewService'
-import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/FileJournal'
+import { signalCandidate } from '@/core/lib/recruitment/candidates/signal'
+import { readCandidate } from '@/core/services/recruitment/candidates/CandidateService'
+import { readInterviewPatch, saveInterview } from '@/core/services/recruitment/interviews/InterviewService'
+import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/files/FileJournal'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
-import type { EventTypeName } from '@/utils/constants/events'
-import { Permissions } from '@/utils/constants/permissions'
-import { assertFileOpen } from '@/core/services/recruitment/BanService'
+import type { EventTypeName } from '@/utils/constants/organisation/events'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { assertFileOpen } from '@/core/services/recruitment/candidates/BanService'
 
 export const PUT = createProtectedRoute({
   permission: Permissions.RecruitmentCandidateWrite,

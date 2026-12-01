@@ -1,8 +1,8 @@
 import { sectionHoldsSwitch } from '@/core/lib/features/filter'
 import { FEATURE_COPY, FEATURE_SECTIONS } from '@/declarations/features/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { FEATURE_STYLES } from '@/declarations/ui/variants'
-import type { FeatureRow } from '@/types/features'
+import type { FeatureRow } from '@/types/content/features'
 
 /**
  * Anchor of a console section

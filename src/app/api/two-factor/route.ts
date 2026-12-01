@@ -6,7 +6,7 @@ import {
   readTwoFactorState,
   startEnrolment,
 } from '@/core/services/auth/TwoFactorService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { TWO_FACTOR_COPY } from '@/declarations/access/copy'
 import { codeField } from '@/declarations/access/permissions'
 import { readText } from '@/core/lib/forms/values'

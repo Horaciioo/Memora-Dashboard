@@ -2,8 +2,8 @@ import 'server-only'
 
 import { randomBytes } from 'node:crypto'
 
-import { REALTIME_SETTINGS } from '@/declarations/system/realtime'
-import type { SessionUser } from '@/types/auth'
+import { REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
+import type { SessionUser } from '@/types/people/auth'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**

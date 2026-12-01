@@ -4,7 +4,7 @@ import { Button } from '@/components/elements/actions/Button'
 import { useCopy } from '@/core/hooks/interaction/state/useCopy'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_HUB_COPY } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_ROOM } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

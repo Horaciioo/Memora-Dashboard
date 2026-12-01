@@ -8,18 +8,18 @@ import { useRecruitmentLive } from '@/core/hooks/data/recruitment/useRecruitment
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { ACCOUNT_ACTIVATION_COPY } from '@/declarations/onboarding/copy'
 import { entityFeedback } from '@/declarations/ui/copy'
-import type { CommentView } from '@/types/comments'
-import type { FieldIssue, FormValues } from '@/types/forms'
+import type { CommentView } from '@/types/content/comments'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
 import type {
   AnswerState,
   CandidateView,
   RecruitmentDetail,
   RecruitmentStepView,
-} from '@/types/recruitment'
-import { marksAt } from '@/core/lib/recruitment/candidateTimeline'
-import type { CandidateStage } from '@/core/lib/recruitment/candidateTimeline'
+} from '@/types/organisation/recruitment'
+import { marksAt } from '@/core/lib/recruitment/candidates/candidateTimeline'
+import type { CandidateStage } from '@/core/lib/recruitment/candidates/candidateTimeline'
 import { BLANK_ANSWER } from '@/core/lib/recruitment/questionnaire'
-import type { AccountActivationView, InterviewPatch } from '@/types/recruitment'
+import type { AccountActivationView, InterviewPatch } from '@/types/organisation/recruitment'
 
 /**
  * One recruitment session file

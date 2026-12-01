@@ -4,8 +4,8 @@ import {
 } from '@/composites/recruitment/questionnaire/AppreciationButtons'
 import { BLANK_ANSWER } from '@/core/lib/recruitment/questionnaire'
 import { INTERVIEW } from '@/declarations/ui/variants'
-import type { AnswerState } from '@/types/recruitment'
-import { AnswerAppreciations } from '@/utils/constants/recruitment'
+import type { AnswerState } from '@/types/organisation/recruitment'
+import { AnswerAppreciations } from '@/utils/constants/organisation/recruitment'
 import { cn } from '@/utils/classnames'
 
 // Wash of the row per reaction

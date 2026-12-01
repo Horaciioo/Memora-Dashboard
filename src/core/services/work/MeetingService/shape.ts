@@ -9,9 +9,9 @@ import {
   toTag,
   YOUTUBERS_INCLUDE,
 } from '@/core/services/work/shared'
-import type { MeetingSummary, WorkPerson } from '@/types/work'
-import { AttendeeKinds } from '@/utils/constants/workflow'
-import type { AttendeeKindName } from '@/utils/constants/workflow'
+import type { MeetingSummary, WorkPerson } from '@/types/organisation/work'
+import { AttendeeKinds } from '@/utils/constants/organisation/workflow'
+import type { AttendeeKindName } from '@/utils/constants/organisation/workflow'
 import type { Prisma } from '@prisma/client'
 
 // Relations every meeting card needs

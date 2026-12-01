@@ -1,12 +1,12 @@
-import type { ParsedCommand } from '@/core/lib/assistant/parse'
-import type { PageContext } from '@/core/lib/assistant/context'
+import type { ParsedCommand } from '@/core/lib/assistant/language/parse'
+import type { PageContext } from '@/core/lib/assistant/talk/context'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { ASSISTANT_COPY, ASSISTANT_SLOT_LABELS } from '@/declarations/assistant/copy'
 import type { AssistantSlotKey } from '@/declarations/assistant/copy'
 import { examplesFor } from '@/declarations/assistant/domains'
 import type { AssistantIntentName } from '@/declarations/assistant/domains'
-import type { PermissionHelpers, SessionUser } from '@/types/auth'
-import { fillTemplate } from '@/utils/format/strings'
+import type { PermissionHelpers, SessionUser } from '@/types/people/auth'
+import { fillTemplate } from '@/utils/format/text/strings'
 import type {
   AssistantChoice,
   AssistantProposal,

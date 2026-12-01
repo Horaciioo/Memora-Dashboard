@@ -1,4 +1,4 @@
-import { EVENT_TYPES, type EventTypeName } from '@/utils/constants/events'
+import { EVENT_TYPES, type EventTypeName } from '@/utils/constants/organisation/events'
 import { NOTIFICATION_KINDS, type NotificationKindName } from '@/utils/constants/notifications'
 import { prisma, fx, FIXTURE_PREFIX } from '../lib/client.ts'
 import { day, plusMinutes } from '../lib/dates.ts'

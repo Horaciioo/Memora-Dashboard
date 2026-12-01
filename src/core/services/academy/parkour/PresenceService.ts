@@ -1,15 +1,15 @@
 import 'server-only'
 
-import { presenceOutcome, tallyPresences } from '@/core/lib/academy/presences'
+import { presenceOutcome, tallyPresences } from '@/core/lib/academy/periods/presences'
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { absenceDay } from '@/core/services/absences/AbsenceService'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
-import type { JuniorLiveView, PresenceTally } from '@/types/academy'
-import { LiveStatuses } from '@/utils/constants/lives'
-import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/workflow'
-import type { AttendanceStatusName } from '@/utils/constants/workflow'
+import type { JuniorLiveView, PresenceTally } from '@/types/training/academy'
+import { LiveStatuses } from '@/utils/constants/live/lives'
+import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/organisation/workflow'
+import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 
 // Lives of a period: announced or held, never cancelled
 const periodLives = (from: Date, to: Date) => ({

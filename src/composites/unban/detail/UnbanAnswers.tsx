@@ -1,4 +1,4 @@
-import { InlineMarkdown } from '@/components/elements/display/Markdown'
+import { InlineMarkdown } from '@/components/elements/display/text/Markdown'
 import { answerText } from '@/core/lib/unban/answers'
 import { UNBAN_COPY } from '@/declarations/unban/copy'
 import { DETAIL_BLOCK } from '@/declarations/ui/blocks'

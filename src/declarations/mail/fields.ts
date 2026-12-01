@@ -1,6 +1,6 @@
 import { MAIL_CONSOLE_COPY } from '@/declarations/mail/copy'
-import { MAIL_LIMITS } from '@/utils/constants/mail'
-import type { FieldDefinition } from '@/types/forms'
+import { MAIL_LIMITS } from '@/utils/constants/platform/mail'
+import type { FieldDefinition } from '@/types/content/forms'
 
 /**
  * Field of a trial send

@@ -6,8 +6,8 @@ import { nextRandom } from '@/core/lib/play/concordat/sim/rng'
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { applyZoneMalus, pruneZones } from '@/core/lib/play/concordat/zones'
 import { CONCORDAT, CONCORDAT_TICKS_PER_SECOND } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
-import { CONCORDAT_WORLD_ORDER, ConcordatWorldKinds } from '@/utils/constants/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
+import { CONCORDAT_WORLD_ORDER, ConcordatWorldKinds } from '@/utils/constants/games/concordat'
 
 const { events } = CONCORDAT
 

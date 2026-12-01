@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { chaosIdle, playChaosLine } from '@/composites/play/ludo/chaosMotion'
-import type { LudoChaosMotion } from '@/composites/play/ludo/chaosMotion'
+import { chaosIdle, playChaosLine } from '@/composites/play/ludo/chaos/chaosMotion'
+import type { LudoChaosMotion } from '@/composites/play/ludo/chaos/chaosMotion'
 import { playLudoSound, playLudoTake, preloadLudoSounds } from '@/composites/play/ludo/sound'
 import {
   arrivalStep,
@@ -18,7 +18,7 @@ import {
   YARD_STEP,
 } from '@/core/lib/play/ludo'
 import type { LudoBoardState, LudoLineView } from '@/core/lib/play/ludo'
-import { useLudoPlayedStore } from '@/core/store/play/ludoPlayed'
+import { useLudoPlayedStore } from '@/core/store/play/games/ludoPlayed'
 import { LUDO_SETTINGS } from '@/declarations/play/ludo/settings'
 import { LUDO_MIX } from '@/declarations/play/ludo/sounds'
 

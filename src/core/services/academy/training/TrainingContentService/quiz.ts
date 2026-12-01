@@ -3,8 +3,8 @@ import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import { resolveOwnJunior } from '@/core/services/academy/AcademyService'
 import { TRAINING_CONTENT_COPY } from '@/declarations/academy/copy'
-import type { ContentChapterView } from '@/types/academy'
-import type { FieldDefinition, FormValues } from '@/types/forms'
+import type { ContentChapterView } from '@/types/training/academy'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
 
 /**
  * Refuse access to a training outside a junior's own function and dispositif

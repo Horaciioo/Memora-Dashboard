@@ -4,7 +4,7 @@ import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import { takeOf } from '@/core/services/nexus/bounds'
 import type { NexusHandler } from '@/core/services/nexus/handlers/types'
-import { tournamentStandings } from '@/core/services/play/TournamentService'
+import { tournamentStandings } from '@/core/services/play/progress/TournamentService'
 import { GAME_COPY } from '@/declarations/nexus/modulesCopy'
 
 const tournaments: NexusHandler = async (context) => {

@@ -3,7 +3,7 @@
 import { usePlayXpFill } from '@/core/hooks/interaction/state/play/usePlayXpFill'
 import { PLAY_XP_TIMING } from '@/declarations/play'
 import { PLAY_END_PAGE } from '@/declarations/ui/variants'
-import type { PlayRewardLadder } from '@/types/play'
+import type { PlayRewardLadder } from '@/types/games/play'
 import { cn } from '@/utils/classnames'
 
 // Ring geometry in its own box

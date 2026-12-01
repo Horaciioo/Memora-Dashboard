@@ -2,7 +2,7 @@ import { TAB_HEADER, TAB_ID } from '@/core/lib/api/tab'
 import type { ApiEnvelope } from '@/core/lib/http/response'
 import { TIMEOUT_SETTINGS } from '@/declarations/configurations/settings'
 import { FEEDBACK_COPY } from '@/declarations/ui/copy/feedback'
-import { ERROR_MESSAGES, ErrorCodes } from '@/utils/constants/errors'
+import { ERROR_MESSAGES, ErrorCodes } from '@/utils/constants/platform/errors'
 
 /**
  * Event fired on window once a change is saved

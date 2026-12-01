@@ -5,9 +5,9 @@ import { closeSeriesIfComplete } from '@/core/services/calendar/AnnualSlotServic
 import { moveOnRollCall, respondToRollCall } from '@/core/services/calendar/attendance'
 import { assertEntriesReachable, calendarViewer } from '@/core/services/calendar/visibility'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import { Permissions } from '@/utils/constants/permissions'
-import { AttendanceStatuses } from '@/utils/constants/workflow'
-import type { AttendanceStatusName } from '@/utils/constants/workflow'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 
 // Answers a member may send
 const ANSWERS: AttendanceStatusName[] = [AttendanceStatuses.Present, AttendanceStatuses.Absent]

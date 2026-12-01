@@ -1,6 +1,6 @@
 'use client'
 
-import { ICONS, type IconName } from '@/declarations/ui/icons'
+import { ICONS, type IconName } from '@/declarations/ui/glyphs/icons'
 import { SEGMENTED_PLAY, SEGMENTED_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

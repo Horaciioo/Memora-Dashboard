@@ -7,7 +7,7 @@ import type { OceanZone } from '@/composites/play/naval/ocean/paint/zone'
 import type { OceanCell } from '@/composites/play/naval/ocean/useOceanGestures'
 import { usePlayAct } from '@/core/hooks/data/play/usePlayAct'
 import { turnsOf, weaponOf, zoneOf } from '@/core/lib/play/naval/weapons'
-import type { NavalWeaponName } from '@/utils/constants/play'
+import type { NavalWeaponName } from '@/utils/constants/games/play'
 
 // Longest wait for the board pushed after a strike, in milliseconds
 const PUSH_WAIT_MS = 3000

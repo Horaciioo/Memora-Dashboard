@@ -1,4 +1,4 @@
-import { PageSkeleton } from '@/components/structures/page/PageSkeleton'
+import { PageSkeleton } from '@/components/structures/page/states/PageSkeleton'
 
 export default function Loading() {
   return <PageSkeleton layout="file" />

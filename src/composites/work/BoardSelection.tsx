@@ -8,7 +8,7 @@ import { bulkFieldsOf } from '@/core/lib/forms'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 import { SELECTION_COPY } from '@/declarations/work/copy'
 import type { MenuItem } from '@/managers/front-end'
-import type { FieldDefinition, FieldIssue, FormValues } from '@/types/forms'
+import type { FieldDefinition, FieldIssue, FormValues } from '@/types/content/forms'
 
 export interface BoardSelectionProps {
   count: number

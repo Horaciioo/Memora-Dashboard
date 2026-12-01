@@ -4,7 +4,7 @@ import Link from '@/components/elements/navigation/AppLink'
 
 import type { CourseRailState } from '@/core/hooks/interaction/scenes/useCourseRail'
 import { COURSE_COPY } from '@/declarations/academy/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_RAIL } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

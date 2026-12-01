@@ -9,11 +9,11 @@ import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { UnbanActions } from '@/core/lib/unban/actions'
 import type { UnbanActionName } from '@/core/lib/unban/actions'
-import type { ActivityEntry } from '@/core/services/system/ActivityService'
+import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
 import { UNBAN_COPY } from '@/declarations/unban/copy'
-import type { FieldIssue } from '@/types/forms'
-import type { UnbanRequestDetail } from '@/types/unban'
-import { ErrorCodes } from '@/utils/constants/errors'
+import type { FieldIssue } from '@/types/content/forms'
+import type { UnbanRequestDetail } from '@/types/live/unban'
+import { ErrorCodes } from '@/utils/constants/platform/errors'
 
 // Route segment each action writes to
 const ACTION_ROUTES: Record<UnbanActionName, string> = {

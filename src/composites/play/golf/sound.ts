@@ -1,8 +1,8 @@
-import { playChime, playSound, playSweep } from '@/core/lib/play/sounds'
+import { playChime, playSound, playSweep } from '@/core/lib/play/visuals/sounds'
 import { playLevelOf } from '@/core/store/play/playSound'
 import { GOLF_SOUNDS } from '@/declarations/play/golf/sounds'
 import type { GolfSoundName } from '@/declarations/play/golf/sounds'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
  * Golf sound at the player's level

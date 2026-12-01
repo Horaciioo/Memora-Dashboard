@@ -1,5 +1,5 @@
 import 'server-only'
-import { readyToLaunch } from '@/core/lib/academy/parkour'
+import { readyToLaunch } from '@/core/lib/academy/journey/parkour'
 import { prisma } from '@/core/lib/db'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { toParkourJunior, toParkourSession } from '@/core/services/academy/parkour/phases'
@@ -13,7 +13,7 @@ import {
   AcademyJuniorStatuses,
   AcademySessionStatuses,
   AcademyStages,
-} from '@/utils/constants/hierarchy'
+} from '@/utils/constants/access/hierarchy'
 import { startOfDay } from '@/utils/format/time/days'
 import { loadJunior } from '@/core/services/academy/parkour/ParkourService/shared'
 

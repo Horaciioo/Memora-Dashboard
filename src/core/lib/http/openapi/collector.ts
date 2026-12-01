@@ -4,7 +4,7 @@ import { SESSION_COOKIE } from '@/core/lib/auth/session'
 import { fieldsSchema, isMultipart } from '@/core/lib/http/openapi/schema'
 import type { JsonSchema } from '@/core/lib/http/openapi/schema'
 import type { RouteHandler } from '@/core/lib/http/route'
-import { OPENAPI_DEFAULT_TAG, OPENAPI_INFO, OPENAPI_RESPONSES } from '@/declarations/system/openapi'
+import { OPENAPI_DEFAULT_TAG, OPENAPI_INFO, OPENAPI_RESPONSES } from '@/declarations/system/infrastructure/openapi'
 import { OPENAPI_MANIFEST } from '@/generated/openapi/manifest'
 
 // Shared envelopes

@@ -3,11 +3,11 @@
 import { useCallback, useRef, useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
-import { PlayGameActions } from '@/composites/play/mobile/PlayGameActions'
-import type { PlayGameActionsProps } from '@/composites/play/mobile/PlayGameActions'
+import { PlayGameActions } from '@/composites/play/mobile/game/PlayGameActions'
+import type { PlayGameActionsProps } from '@/composites/play/mobile/game/PlayGameActions'
 import { useOutsideDismiss } from '@/core/hooks/interaction/layout/overlay/useOutsideDismiss'
 import { PLAY_HUD_COPY } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BAC_SESSION } from '@/declarations/ui/variants'
 
 /**

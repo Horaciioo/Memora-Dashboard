@@ -1,7 +1,7 @@
 'use client'
 
 import { THEME_REGISTRY } from '@/declarations/access/preferences'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { useThemeStore } from '@/core/store/appearance/theme'
 
 // Plain icon per choice

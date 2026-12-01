@@ -8,8 +8,8 @@ import { apiDelete, apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { HISTORY_COPY } from '@/declarations/recruitment/historyCopy'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import type { BanView } from '@/types/recruitment'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import type { BanView } from '@/types/organisation/recruitment'
 import { QUERY_KEYS } from '@/core/lib/api/keys'
 
 /**

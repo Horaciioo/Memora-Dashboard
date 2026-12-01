@@ -1,8 +1,8 @@
 import { forbidden } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { editGesture, removeGesture } from '@/core/services/lives/LiveDataService'
+import { editGesture, removeGesture } from '@/core/services/lives/monitoring/LiveDataService'
 import { readLive } from '@/core/services/lives/LiveService'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const PATCH = createProtectedRoute({
   permission: Permissions.LiveLogRead,

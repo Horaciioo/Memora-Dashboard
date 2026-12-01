@@ -8,8 +8,8 @@ import { ROUTES } from '@/declarations/navigation'
 import { ACCOUNT_SHEET } from '@/declarations/ui/blocks'
 import { NAV_COPY } from '@/declarations/ui/copy/navigation'
 import { AUTH_COPY } from '@/declarations/ui/copy/auth'
-import { ICONS } from '@/declarations/ui/icons'
-import type { ViewContext } from '@/types/access'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { ViewContext } from '@/types/people/access'
 import { cn } from '@/utils/classnames'
 
 export interface AccountActionsProps {

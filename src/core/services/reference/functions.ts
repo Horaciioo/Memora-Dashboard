@@ -1,5 +1,5 @@
-import { FunctionKinds } from '@/utils/constants/workflow'
-import type { MemberFunction } from '@/types/members'
+import { FunctionKinds } from '@/utils/constants/organisation/workflow'
+import type { MemberFunction } from '@/types/people/members'
 import type { JobFunction } from '@prisma/client'
 
 // Held functions with their reference row

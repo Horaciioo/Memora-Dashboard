@@ -2,7 +2,7 @@
 
 import { PAGE_CAPABILITY_LABELS, PAGE_LEVELS, PageCapabilities } from '@/declarations/pages/access'
 import { PAGE_SHARE_COPY } from '@/declarations/pages/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { SHARE_PANEL_STYLES } from '@/declarations/ui/variants'
 
 /**

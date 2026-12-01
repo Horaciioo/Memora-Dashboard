@@ -1,6 +1,6 @@
 import { createRegistry } from '@/core/lib/registry'
-import { AccessCategories, MemberRoles } from '@/utils/constants/hierarchy'
-import type { AccessCategoryName, MemberRoleName } from '@/utils/constants/hierarchy'
+import { AccessCategories, MemberRoles } from '@/utils/constants/access/hierarchy'
+import type { AccessCategoryName, MemberRoleName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Access console category metadata

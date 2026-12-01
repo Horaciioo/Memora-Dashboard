@@ -1,5 +1,5 @@
 import { followOf } from '@/composites/play/naval/fx/follow'
-import { useNavalPrefsStore } from '@/core/store/play/navalPrefs'
+import { useNavalPrefsStore } from '@/core/store/play/games/navalPrefs'
 import { paintStrikes } from '@/composites/play/naval/fx/paintStrikes'
 import type { OceanStrike, StrikeStage } from '@/composites/play/naval/fx/paintStrikes'
 import {

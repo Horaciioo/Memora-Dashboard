@@ -1,4 +1,4 @@
-import type { StorageBucket } from '@/types/storage'
+import type { StorageBucket } from '@/types/system/storage'
 
 /**
  * Picture kinds of a creator

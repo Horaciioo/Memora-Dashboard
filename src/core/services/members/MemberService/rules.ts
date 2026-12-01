@@ -4,9 +4,9 @@ import { conflict, forbidden } from '@/core/lib/errors'
 import { readList, readText } from '@/core/lib/forms/values'
 import { MEMBER_COPY } from '@/declarations/members/copy'
 import { LEGACY_FUNCTION_OF } from '@/declarations/reference/fixed'
-import type { FormValues } from '@/types/forms'
-import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/hierarchy'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
+import type { FormValues } from '@/types/content/forms'
+import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Reject a division move the viewer is not allowed to make

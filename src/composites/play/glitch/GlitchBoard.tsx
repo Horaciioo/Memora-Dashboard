@@ -1,6 +1,6 @@
 'use client'
 
-import { PlayCountdown } from '@/composites/play/baccalaureat/PlayCountdown'
+import { PlayCountdown } from '@/composites/play/baccalaureat/hud/PlayCountdown'
 import { secondsTo } from '@/composites/play/baccalaureat/types'
 import { GlitchHud } from '@/composites/play/glitch/GlitchHud'
 import { GlitchPicture } from '@/composites/play/glitch/GlitchPicture'
@@ -8,12 +8,12 @@ import { GlitchResult } from '@/composites/play/glitch/GlitchResult'
 import { GlitchReveal } from '@/composites/play/glitch/GlitchReveal'
 import type { GlitchBoardView, GlitchFace } from '@/composites/play/glitch/types'
 import { useGlitchSounds } from '@/composites/play/glitch/useGlitchSounds'
-import { usePlainBoard } from '@/core/hooks/data/play/usePlainBoard'
+import { usePlainBoard } from '@/core/hooks/data/play/games/usePlainBoard'
 import { usePlayAct } from '@/core/hooks/data/play/usePlayAct'
 import { useServerNow } from '@/core/hooks/interaction/state/time/useServerNow'
 import { GLITCH_BOARD_COPY, GLITCH_SETTINGS } from '@/declarations/play'
 import { GLITCH_BOARD } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 export interface GlitchBoardProps {
   sessionId: string

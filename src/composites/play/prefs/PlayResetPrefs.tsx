@@ -2,13 +2,13 @@
 
 import { useState } from 'react'
 
-import { useGolfPrefsStore } from '@/core/store/play/golfPrefs'
-import { useNavalPrefsStore } from '@/core/store/play/navalPrefs'
+import { useGolfPrefsStore } from '@/core/store/play/games/golfPrefs'
+import { useNavalPrefsStore } from '@/core/store/play/games/navalPrefs'
 import { usePlayMotionStore } from '@/core/store/play/playMotion'
 import { usePlayPrefsStore } from '@/core/store/play/playPrefs'
 import { usePlaySoundStore } from '@/core/store/play/playSound'
 import { PLAY_HUB_COPY } from '@/declarations/play'
-import { PLAY_VOLUME } from '@/declarations/play/sounds'
+import { PLAY_VOLUME } from '@/declarations/play/art/sounds'
 import { PLAY_PREF, PLAY_SETTINGS } from '@/declarations/ui/variants'
 
 // How long the confirmation stays, ms

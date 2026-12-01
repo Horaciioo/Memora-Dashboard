@@ -1,6 +1,6 @@
 'use client'
 
-import { DotMark } from '@/components/elements/display/Dotted'
+import { DotMark } from '@/components/elements/display/text/Dotted'
 import { useId, useState } from 'react'
 
 import { linePath, niceCeiling } from '@/core/lib/ui/chartScale'

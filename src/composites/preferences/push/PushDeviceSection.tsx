@@ -4,7 +4,7 @@ import { Section } from '@/components/structures/page/Section'
 import { PushDeviceCard } from '@/composites/preferences/push/PushDeviceCard'
 import { PUSH_COPY } from '@/declarations/pwa/copy'
 import type { PushDeviceState } from '@/core/hooks/pwa'
-import type { PushSupport } from '@/types/pwa'
+import type { PushSupport } from '@/types/system/pwa'
 
 export interface PushDeviceSectionProps {
   device: PushDeviceState

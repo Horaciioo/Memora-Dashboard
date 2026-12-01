@@ -11,11 +11,11 @@ import { PlaySoloButton } from '@/composites/play/hub/lobby/PlaySoloButton'
 import { PlayJoinCode } from '@/composites/play/hub/lobby/PlayJoinCode'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_HUB_COPY } from '@/declarations/play'
-import { PLAY_CONCEPT_COPY } from '@/declarations/play/concept'
-import { ICONS } from '@/declarations/ui/icons'
+import { PLAY_CONCEPT_COPY } from '@/declarations/play/art/concept'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BUTTON_STYLES, PLAY_HUB } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 // Panels the menu opens: games first, then the player's side
 const GAME_VIEWS = [{ key: 'concept', label: PLAY_CONCEPT_COPY.menu }] as const

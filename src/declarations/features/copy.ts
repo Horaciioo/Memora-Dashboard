@@ -1,4 +1,4 @@
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import type {
   FeatureGroup,
   FeatureKind,

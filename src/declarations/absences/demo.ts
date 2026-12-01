@@ -1,5 +1,5 @@
-import { AbsenceKinds, AbsenceThemes } from '@/utils/constants/workflow'
-import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/workflow'
+import { AbsenceKinds, AbsenceThemes } from '@/utils/constants/organisation/workflow'
+import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/organisation/workflow'
 
 /**
  * What Memora does on her own to show how an absence is declared

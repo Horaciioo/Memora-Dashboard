@@ -2,7 +2,7 @@ import { PlayLeaderboard } from '@/composites/play/hub/leaderboard/PlayLeaderboa
 import type { PlayLeaderboardProps } from '@/composites/play/hub/leaderboard/PlayLeaderboard'
 import { PlayGameSelect } from '@/composites/play/shared/PlayGameSelect'
 import { PLAY_BOX, PLAY_LEADER_PODIUM } from '@/declarations/ui/variants'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlayRankingBoxProps extends PlayLeaderboardProps {
   games: PlayGameName[]

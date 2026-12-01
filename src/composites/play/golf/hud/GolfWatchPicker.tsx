@@ -5,7 +5,7 @@ import type { GolfFace } from '@/composites/play/golf/types'
 import type { GolfWatch } from '@/core/hooks/interaction/golf/useGolfWatch'
 import { fillPlayMessage } from '@/declarations/play/copy'
 import { GOLF_BOARD_COPY } from '@/declarations/play/golf/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { GOLF_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

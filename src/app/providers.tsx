@@ -19,7 +19,7 @@ import {
   SanctionColoursManager,
   ThemeManager,
 } from '@/managers/front-end'
-import type { SessionUser } from '@/types/auth'
+import type { SessionUser } from '@/types/people/auth'
 
 // Overlay
 const NotificationsToaster = dynamic(

@@ -16,9 +16,9 @@ import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { WORK_COMMENT_KINDS } from '@/declarations/work/comments'
 import type { WorkCommentKind } from '@/declarations/work/comments'
 import type { NotificationTargetName } from '@/declarations/notifications/targets'
-import type { PermissionHelpers } from '@/types/auth'
-import type { CommentView } from '@/types/comments'
-import type { FormValues } from '@/types/forms'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { CommentView } from '@/types/content/comments'
+import type { FormValues } from '@/types/content/forms'
 
 /**
  * Kind named by a route, once the viewer may read it

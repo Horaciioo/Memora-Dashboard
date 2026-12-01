@@ -2,12 +2,12 @@
 
 import { MaturityTag } from '@/components/elements/display/MaturityTag'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
-import { KanbanBoard, type BoardColumn } from '@/components/structures/data/KanbanBoard'
+import { KanbanBoard, type BoardColumn } from '@/components/structures/data/lists/KanbanBoard'
 import { Section } from '@/components/structures/page/Section'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import { CANDIDATE_CARD } from '@/declarations/ui/variants'
-import type { CandidateView } from '@/types/recruitment'
+import type { CandidateView } from '@/types/organisation/recruitment'
 
 /**
  * One candidate in the results board: a name, a hint while unscheduled

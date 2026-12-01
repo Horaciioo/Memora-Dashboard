@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useMemo, useState } from 'react'
 
 import { FLOATING_HINT } from '@/declarations/ui/blocks'
-import type { LucideIcon } from '@/declarations/ui/icons'
+import type { LucideIcon } from '@/declarations/ui/glyphs/icons'
 import { MOTION_TIMERS } from '@/declarations/ui/motion'
 import { cn } from '@/utils/classnames'
 

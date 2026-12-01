@@ -13,8 +13,8 @@ import { WELCOME_CHAT } from '@/declarations/tour/chat'
 import type { ChatStage } from '@/declarations/tour/chat'
 import { TOUR_COPY, TOUR_STAGES } from '@/declarations/tour/copy'
 import { TOUR_CHAT } from '@/declarations/ui/variants'
-import type { FieldDefinition } from '@/types/forms'
-import type { TourCreator } from '@/types/tour'
+import type { FieldDefinition } from '@/types/content/forms'
+import type { TourCreator } from '@/types/organisation/tour'
 
 export interface WelcomeChatProps {
   name: string

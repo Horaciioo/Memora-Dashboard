@@ -6,7 +6,7 @@ import { createPortal } from 'react-dom'
 import { ModalHeader } from '@/components/structures/overlays/ModalHeader'
 import { useFocusTrap } from '@/core/hooks/interaction/layout/overlay/useFocusTrap'
 import { useScrollLock } from '@/core/hooks/interaction/layout/overlay/useScrollLock'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { DRAWER_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

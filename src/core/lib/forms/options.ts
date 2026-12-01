@@ -2,9 +2,9 @@ import type { Registry } from '@/core/lib/registry'
 import { ACCESS_CATEGORY_REGISTRY } from '@/declarations/access/categories'
 import { ROLE_REGISTRY, byRoleRank } from '@/declarations/access/roles'
 import { FUNCTION_KIND_REGISTRY } from '@/declarations/reference/registries'
-import type { AccessCategoryName, MemberRoleName } from '@/utils/constants/hierarchy'
-import type { FunctionKindName } from '@/utils/constants/workflow'
-import type { FieldDefinition, FieldOption, FieldValue } from '@/types/forms'
+import type { AccessCategoryName, MemberRoleName } from '@/utils/constants/access/hierarchy'
+import type { FunctionKindName } from '@/utils/constants/organisation/workflow'
+import type { FieldDefinition, FieldOption, FieldValue } from '@/types/content/forms'
 
 /**
  * Turn a registry into select options

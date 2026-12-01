@@ -3,7 +3,7 @@ import { activePowers, ballScale, isEffectActive } from '@/core/lib/play/golf/po
 import { padHeight, padUnder } from '@/core/lib/play/golf/physics/terrain'
 import type { GolfBallInput, GolfEffect, GolfPad, GolfShotInput } from '@/core/lib/play/golf/types'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfPowers } from '@/utils/constants/play'
+import { GolfPowers } from '@/utils/constants/games/play'
 
 // Strong kick or a jump
 export type GolfBounceKind = 'bumper' | 'boing'

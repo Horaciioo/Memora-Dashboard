@@ -6,7 +6,7 @@ import {
 } from '@/declarations/assistant/lexicon/shared'
 import { defineDomain } from '@/declarations/assistant/domains/types'
 import { ROUTES } from '@/declarations/navigation'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * Tasks

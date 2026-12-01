@@ -11,8 +11,8 @@ import { UNBAN_DESK_STYLES } from '@/declarations/ui/variants'
 import { UNBAN_QUESTION_TYPE_REGISTRY } from '@/declarations/unban/registries'
 import { UNBAN_SCREEN_COPY } from '@/declarations/unban/screen'
 import type { UnbanQuestion } from '@/declarations/unban/form'
-import { UnbanQuestionTypes } from '@/utils/constants/unban'
-import type { UnbanQuestionTypeName } from '@/utils/constants/unban'
+import { UnbanQuestionTypes } from '@/utils/constants/live/unban'
+import type { UnbanQuestionTypeName } from '@/utils/constants/live/unban'
 
 // Kinds of question, as a menu
 const TYPE_OPTIONS = UNBAN_QUESTION_TYPE_REGISTRY.keys.map((value) => ({

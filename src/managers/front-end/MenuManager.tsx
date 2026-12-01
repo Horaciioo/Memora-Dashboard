@@ -6,7 +6,7 @@ import type { MouseEvent, ReactNode } from 'react'
 import { MenuLayer } from '@/managers/front-end/MenuLayer'
 import { useLongPress } from '@/core/hooks/interaction/gestures/useLongPress'
 import { isKeyboardShift } from '@/core/lib/ui/keyboard'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
  * Entry of a floating menu

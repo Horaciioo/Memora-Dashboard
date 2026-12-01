@@ -1,5 +1,5 @@
 import 'server-only'
-import type { SanctionMeasureView, SanctionRungView } from '@/types/sanctions'
+import type { SanctionMeasureView, SanctionRungView } from '@/types/live/sanctions'
 import type { Prisma } from '@prisma/client'
 
 // A measure row with the fields every view reads

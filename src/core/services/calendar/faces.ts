@@ -1,6 +1,6 @@
 import 'server-only'
-import type { CalendarFace } from '@/types/calendar'
-import { titleBeforeName } from '@/utils/format/calendar'
+import type { CalendarFace } from '@/types/organisation/calendar'
+import { titleBeforeName } from '@/utils/format/domains/calendar'
 
 /**
  * Read the face of a member

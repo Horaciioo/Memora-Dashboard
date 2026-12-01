@@ -5,7 +5,7 @@ import { switchView } from '@/app/(dashboard)/actions'
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
 import { VIEW_COPY } from '@/declarations/access/copy'
 import type { NavigationViewName } from '@/declarations/navigation'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
 
 /**

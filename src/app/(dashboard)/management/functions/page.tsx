@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { FunctionsBoard } from '@/composites/management/FunctionsBoard'
 import { rowsToOptions } from '@/core/lib/forms/options'
 import { listManagedFunctions } from '@/core/services/management'

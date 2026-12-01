@@ -1,4 +1,4 @@
-import type { FieldDefinition, FormValues } from '@/types/forms'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
 
 /**
  * Lock restricted fields

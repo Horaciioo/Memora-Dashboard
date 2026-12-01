@@ -6,8 +6,8 @@ import { Button } from '@/components/elements/actions/Button'
 import { ColourField } from '@/components/elements/forms/pickers/ColourField'
 import { Input } from '@/components/elements/forms/inputs/Input'
 import { SelectMenu } from '@/components/elements/forms/selects/SelectMenu'
-import { formatDuration, parseDuration } from '@/core/lib/modview/commands'
-import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actionCopy'
+import { formatDuration, parseDuration } from '@/core/lib/modview/chat/commands'
+import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actions/actionCopy'
 import {
   MODVIEW_ACTION_ICONS,
   MODVIEW_ACTION_ICON_NAMES,
@@ -15,10 +15,10 @@ import {
   MODVIEW_ACTION_KIND_NAMES,
   MODVIEW_ACTION_LIMITS,
   MODVIEW_ACTION_LOOKS,
-} from '@/declarations/modview/actions'
-import { ICONS } from '@/declarations/ui/icons'
+} from '@/declarations/modview/actions/actions'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_ACTION_EDITOR } from '@/declarations/ui/variants'
-import type { ModActionConfig, ModActionKind } from '@/types/modview'
+import type { ModActionConfig, ModActionKind } from '@/types/live/modview'
 import { cn } from '@/utils/classnames'
 
 const KIND_OPTIONS = MODVIEW_ACTION_KIND_NAMES.map((value) => ({

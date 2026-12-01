@@ -1,5 +1,5 @@
 import type { ArgSpec } from '@/core/lib/nexus/args'
-import type { Environment } from '@/types/infrastructure'
+import type { Environment } from '@/types/system/infrastructure'
 
 /**
  * Families of commands

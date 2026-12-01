@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 
-import { LudoPawn } from '@/composites/play/ludo/LudoPawn'
+import { LudoPawn } from '@/composites/play/ludo/board/LudoPawn'
 import type { PlayVoteFace } from '@/composites/play/vote/PlayStartVote'
 import { LUDO_CORNERS } from '@/declarations/play/ludo/board'
 import { LUDO_SETTINGS } from '@/declarations/play/ludo/settings'

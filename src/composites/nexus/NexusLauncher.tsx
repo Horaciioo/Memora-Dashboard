@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 
 import { matchesShortcut, parseShortcut } from '@/core/lib/nexus/terminal/shortcut'
 import { NEXUS_OPEN_EVENT } from '@/declarations/nexus/unlock'
-import type { NexusPreset } from '@/types/nexus'
+import type { NexusPreset } from '@/types/system/nexus'
 import { NEXUS_WINDOW } from '@/declarations/nexus/window'
 
 // Not a byte of it loads before the first use

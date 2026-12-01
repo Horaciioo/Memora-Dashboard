@@ -3,11 +3,11 @@
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
-import { CommentThread } from '@/components/structures/data/CommentThread'
+import { CommentThread } from '@/components/structures/data/comments/CommentThread'
 import { CreatorLabel } from '@/components/elements/display/RecordLabel'
 import { Status } from '@/components/elements/display/Status'
 import type { EditableEntry } from '@/components/structures/inline/EditableDetailGrid'
-import { FileOverview, type FileOverviewGroup } from '@/components/structures/page/FileOverview'
+import { FileOverview, type FileOverviewGroup } from '@/components/structures/page/file/FileOverview'
 import { CloseRecruitmentDialog } from '@/composites/recruitment/CloseRecruitmentDialog'
 import { SessionTimelineCard } from '@/composites/recruitment/file/SessionTimelineCard'
 import { useSessionRecord } from '@/composites/recruitment/file/useSessionRecord'
@@ -15,8 +15,8 @@ import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFi
 import { RECRUITMENT_STATUS_REGISTRY } from '@/declarations/recruitment/registries'
 import { SESSION_FILE_COPY } from '@/declarations/ui/copy'
 import { FILE_BOX } from '@/declarations/ui/variants'
-import { ICONS, isIconName } from '@/declarations/ui/icons'
-import { RecruitmentStatuses } from '@/utils/constants/recruitment'
+import { ICONS, isIconName } from '@/declarations/ui/glyphs/icons'
+import { RecruitmentStatuses } from '@/utils/constants/organisation/recruitment'
 import { formatDayTime } from '@/utils/format/time/dates'
 
 /**

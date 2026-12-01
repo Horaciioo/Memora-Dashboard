@@ -5,8 +5,8 @@ import { useMemo } from 'react'
 import { useRecordFile } from '@/core/hooks/data/work/useRecordFile'
 import type { RecordFile } from '@/core/hooks/data/work/useRecordFile'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import { candidateRecordValues } from '@/core/lib/recruitment/candidateRecord'
-import type { CandidateView } from '@/types/recruitment'
+import { candidateRecordValues } from '@/core/lib/recruitment/candidates/candidateRecord'
+import type { CandidateView } from '@/types/organisation/recruitment'
 
 const CANDIDATE_ENTITY = { label: 'Candidat', gender: 'masculine' } as const
 

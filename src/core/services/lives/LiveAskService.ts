@@ -6,9 +6,9 @@ import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import { activeAbsenceFilter } from '@/core/services/absences/AbsenceService/shape'
 import { readRosterFor } from '@/core/services/calendar/attendance/roster'
-import type { LiveAsk, LiveGroups } from '@/types/liveAsks'
-import { OPEN_LIVE_STATUSES } from '@/utils/constants/lives'
-import { AttendanceStatuses } from '@/utils/constants/workflow'
+import type { LiveAsk, LiveGroups } from '@/types/live/liveAsks'
+import { OPEN_LIVE_STATUSES } from '@/utils/constants/live/lives'
+import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
 
 // Live behind a roll-call, with its creator, when it is still to come or running
 const openLive: Prisma.LiveWhereInput = { status: { in: [...OPEN_LIVE_STATUSES] } }

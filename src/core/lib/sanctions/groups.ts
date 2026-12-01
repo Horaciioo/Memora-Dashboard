@@ -1,7 +1,7 @@
 import { SANCTION_GRAVITY_REGISTRY } from '@/declarations/sanctions/registries'
-import type { SanctionOffenseCard } from '@/types/sanctions'
-import type { SanctionGravityName } from '@/utils/constants/moderation'
-import { foldText } from '@/utils/format/strings'
+import type { SanctionOffenseCard } from '@/types/live/sanctions'
+import type { SanctionGravityName } from '@/utils/constants/live/moderation'
+import { foldText } from '@/utils/format/text/strings'
 
 /**
  * Offences of one gravity

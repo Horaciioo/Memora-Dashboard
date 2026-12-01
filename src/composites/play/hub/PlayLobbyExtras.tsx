@@ -9,8 +9,8 @@ import {
   PLAY_BOT_LEVEL_LABELS,
 } from '@/declarations/play/bots'
 import { PLAY_INVITE } from '@/declarations/ui/variants'
-import { PlayBotKinds } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import { PlayBotKinds } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Host seats bots from the seat picker, hidden while bots sleep

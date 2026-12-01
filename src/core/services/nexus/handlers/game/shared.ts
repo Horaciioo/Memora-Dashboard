@@ -6,7 +6,7 @@ import { GAME_ADAPTERS } from '@/core/services/nexus/handlers/game/adapters'
 import type { GameAdapter } from '@/core/services/nexus/handlers/game/adapters/types'
 import { GAME_COPY } from '@/declarations/nexus/modulesCopy'
 import type { NexusGameCapability } from '@/declarations/nexus/inventory/games'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Game row the commands lean on

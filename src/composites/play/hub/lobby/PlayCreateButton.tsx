@@ -9,8 +9,8 @@ import { PLAY_SETUP_DRAWERS } from '@/composites/play/registry'
 import { usePlayMoves } from '@/core/hooks/data/play/usePlayMoves'
 import { PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_HUB } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlayCreateButtonProps {
   game: PlayGameName

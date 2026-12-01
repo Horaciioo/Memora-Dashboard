@@ -10,7 +10,7 @@ import {
   questionElementOf,
   questionKeyOf,
   readPlace,
-} from '@/core/lib/recruitment/interviewPlace'
+} from '@/core/lib/recruitment/interviews/interviewPlace'
 import { RECRUITMENT_TOPICS } from '@/declarations/recruitment/topics'
 
 /**

@@ -1,5 +1,5 @@
 import { ROUTES } from '@/declarations/navigation'
-import { APP_ENVIRONMENT } from '@/declarations/system/environments'
+import { APP_ENVIRONMENT } from '@/declarations/system/infrastructure/environments'
 
 // Dev wears a black and white logo, told apart from the real app
 const ICONS_DIR = APP_ENVIRONMENT === 'dev' ? '/icons/dev' : '/icons'

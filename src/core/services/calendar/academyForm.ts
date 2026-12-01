@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { isReviewOpen, REVIEW_PURPOSES, reviewOpensAt } from '@/core/lib/academy/reviewTemplates'
+import { isReviewOpen, REVIEW_PURPOSES, reviewOpensAt } from '@/core/lib/academy/training/reviewTemplates'
 import { prisma } from '@/core/lib/db'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { sessionNumbers } from '@/core/services/academy/AcademyService'
@@ -9,16 +9,16 @@ import { ACADEMY_EVENT_COPY, CALENDAR_FIELD_COPY } from '@/declarations/calendar
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
 import { REFERENT_FUNCTION } from '@/declarations/reference/fixed'
 import { FORM_GROUPS } from '@/declarations/ui/copy'
-import type { FieldDefinition, FieldOption } from '@/types/forms'
+import type { FieldDefinition, FieldOption } from '@/types/content/forms'
 import {
   AcademyJuniorStatuses,
   AcademySessionStatuses,
   AcademyStages,
-} from '@/utils/constants/hierarchy'
-import type { AcademyStageName, ReviewStatusName } from '@/utils/constants/hierarchy'
-import { EventPurposes } from '@/utils/constants/workflow'
-import type { EventPurposeName } from '@/utils/constants/workflow'
-import { sessionTitle } from '@/utils/format/academy'
+} from '@/utils/constants/access/hierarchy'
+import type { AcademyStageName, ReviewStatusName } from '@/utils/constants/access/hierarchy'
+import { EventPurposes } from '@/utils/constants/organisation/workflow'
+import type { EventPurposeName } from '@/utils/constants/organisation/workflow'
+import { sessionTitle } from '@/utils/format/domains/academy'
 import { formatDay } from '@/utils/format/time/dates'
 
 /**

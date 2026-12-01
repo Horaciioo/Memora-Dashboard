@@ -12,12 +12,12 @@ import { groupQuestions } from '@/core/lib/unban/steps'
 import { UNBAN_PUBLIC_COPY } from '@/declarations/unban/copy'
 import { CONTACT_FIELDS } from '@/declarations/unban/form'
 import { UNBAN_PUBLIC_STYLES } from '@/declarations/ui/variants'
-import { UNBAN_FORM_FIELDS } from '@/utils/constants/unban'
+import { UNBAN_FORM_FIELDS } from '@/utils/constants/live/unban'
 import { IntakeIntro, IntakeReview } from './IntakeSteps'
 import { UnbanDone } from './UnbanDone'
 import type { UnbanPageGroup } from '@/declarations/unban/form'
-import type { FieldDefinition, FieldValue, FormValues } from '@/types/forms'
-import type { SubmitOutcome, UnbanIdentityView } from '@/types/unban'
+import type { FieldDefinition, FieldValue, FormValues } from '@/types/content/forms'
+import type { SubmitOutcome, UnbanIdentityView } from '@/types/live/unban'
 
 // Stable reference, an empty form
 const EMPTY_FORM: FormValues = {}

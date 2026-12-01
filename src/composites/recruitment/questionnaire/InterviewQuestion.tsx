@@ -10,13 +10,13 @@ import {
 import { QuestionComments } from '@/composites/recruitment/questionnaire/QuestionComments'
 import { QuestionBody } from '@/composites/recruitment/questionnaire/QuestionBody'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
-import { questionMark } from '@/core/lib/recruitment/interviewPlace'
+import { questionMark } from '@/core/lib/recruitment/interviews/interviewPlace'
 import { BLANK_ANSWER, isHandled } from '@/core/lib/recruitment/questionnaire'
 import type { ResolvedQuestion } from '@/core/lib/recruitment/questionnaire'
 import { QUESTIONNAIRE_COPY } from '@/declarations/recruitment/questionnaireCopy'
 import { INTERVIEW } from '@/declarations/ui/variants'
-import type { AnswerState } from '@/types/recruitment'
-import { AnswerAppreciations } from '@/utils/constants/recruitment'
+import type { AnswerState } from '@/types/organisation/recruitment'
+import { AnswerAppreciations } from '@/utils/constants/organisation/recruitment'
 import { cn } from '@/utils/classnames'
 
 // Wash of the card per reaction

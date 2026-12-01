@@ -1,4 +1,4 @@
-import type { SanctionKindName, SanctionPanelName } from '@/utils/constants/moderation'
+import type { SanctionKindName, SanctionPanelName } from '@/utils/constants/live/moderation'
 
 /**
  * One measure of the graduated ladder

@@ -3,7 +3,7 @@
 import { useCallback, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 
-import { orderKeys } from '@/utils/format/calendar'
+import { orderKeys } from '@/utils/format/domains/calendar'
 
 /**
  * Stretch of the grid the pointer is drawing

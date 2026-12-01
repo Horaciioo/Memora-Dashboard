@@ -5,8 +5,8 @@ import { useRouter } from 'next/navigation'
 
 import { queueRefresh } from '@/core/lib/realtime/refresh'
 import { listenRealtime } from '@/core/lib/realtime/socket'
-import { PLAY_STREAM_EVENTS } from '@/declarations/play/topics'
-import { REALTIME_EVENTS } from '@/declarations/system/realtime'
+import { PLAY_STREAM_EVENTS } from '@/declarations/play/progress/topics'
+import { REALTIME_EVENTS } from '@/declarations/system/infrastructure/realtime'
 
 // Events that move more than the board
 const PAGE_EVENTS: string[] = [PLAY_STREAM_EVENTS.changed, REALTIME_EVENTS.resync]

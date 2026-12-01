@@ -1,6 +1,6 @@
 import { TOUR_SETTINGS } from '@/declarations/configurations/settings'
 import { TOUR_SPOTLIGHT } from '@/declarations/ui/variants'
-import type { TourRect } from '@/types/tour'
+import type { TourRect } from '@/types/organisation/tour'
 
 export interface TourSpotlightProps {
   // Lit part, none dims the whole screen

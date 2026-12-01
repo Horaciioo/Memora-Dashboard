@@ -3,8 +3,8 @@ import { parseFormValues } from '@/core/lib/forms/parse'
 import { UNBAN_FORM_COPY } from '@/declarations/unban/copy'
 import { toFieldDefinitions } from '@/declarations/unban/form'
 import { formatDay } from '@/utils/format/time/dates'
-import { UnbanQuestionTypes } from '@/utils/constants/unban'
-import type { FieldIssue, FieldValue } from '@/types/forms'
+import { UnbanQuestionTypes } from '@/utils/constants/live/unban'
+import type { FieldIssue, FieldValue } from '@/types/content/forms'
 import type { UnbanAnswer, UnbanFormSnapshot, UnbanQuestion } from '@/declarations/unban/form'
 
 /**

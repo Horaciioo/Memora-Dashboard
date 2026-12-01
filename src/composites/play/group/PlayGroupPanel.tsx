@@ -7,7 +7,7 @@ import { PlayGroupBox } from '@/composites/play/group/PlayGroupBox'
 import { PlayGroupCreate } from '@/composites/play/group/PlayGroupCreate'
 import { PlayGroupInvitations } from '@/composites/play/group/PlayGroupInvitations'
 import { PLAY_BOX, PLAY_GROUP } from '@/declarations/ui/variants'
-import type { PlayGroupState } from '@/types/play'
+import type { PlayGroupState } from '@/types/games/play'
 
 export interface PlayGroupPanelProps {
   state: PlayGroupState

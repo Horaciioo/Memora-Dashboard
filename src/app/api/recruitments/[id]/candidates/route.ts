@@ -1,11 +1,11 @@
 import { invalidInput } from '@/core/lib/errors'
 import { parseFormValues } from '@/core/lib/forms'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { signalCandidate } from '@/core/lib/recruitment/signal'
+import { signalCandidate } from '@/core/lib/recruitment/candidates/signal'
 import { candidateFields, createCandidate } from '@/core/services/recruitment'
-import { applyFirstSlot } from '@/core/services/recruitment/SlotRules'
-import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/FileJournal'
-import { Permissions } from '@/utils/constants/permissions'
+import { applyFirstSlot } from '@/core/services/recruitment/interviews/SlotRules'
+import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/files/FileJournal'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.RecruitmentCandidateWrite,

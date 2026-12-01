@@ -1,5 +1,5 @@
-import { Availabilities } from '@/utils/constants/availability'
-import type { AvailabilityName } from '@/utils/constants/availability'
+import { Availabilities } from '@/utils/constants/organisation/availability'
+import type { AvailabilityName } from '@/utils/constants/organisation/availability'
 
 /**
  * Choices of availability

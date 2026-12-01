@@ -1,4 +1,4 @@
-import { UnbanQuestionTypes } from '@/utils/constants/unban'
+import { UnbanQuestionTypes } from '@/utils/constants/live/unban'
 import type { UnbanFormSnapshot } from '@/declarations/unban/form'
 
 /**

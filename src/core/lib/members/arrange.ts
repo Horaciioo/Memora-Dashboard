@@ -1,7 +1,7 @@
 import { ADMINISTRATION_ROLES } from '@/declarations/access/roles'
-import { MemberRoles } from '@/utils/constants/hierarchy'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import type { MemberFunction, MemberSummary } from '@/types/members'
+import { MemberRoles } from '@/utils/constants/access/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
+import type { MemberFunction, MemberSummary } from '@/types/people/members'
 
 /**
  * Members laid out inside one creator box

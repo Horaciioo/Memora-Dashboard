@@ -5,7 +5,7 @@ import { NodeSelection } from '@tiptap/pm/state'
 
 import { PAGE_FORMAT_MARKS } from '@/declarations/pages/editor'
 import { PAGE_EDITOR_COPY } from '@/declarations/pages/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BLOCK_EDITOR, PAGE_EDITOR_UI } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

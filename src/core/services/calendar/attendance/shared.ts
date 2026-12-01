@@ -1,5 +1,5 @@
 import 'server-only'
-import type { AttendanceHours, AttendancePerson } from '@/types/calendar'
+import type { AttendanceHours, AttendancePerson } from '@/types/organisation/calendar'
 import type { Prisma } from '@prisma/client'
 
 // Roll-call notification always points back at the calendar

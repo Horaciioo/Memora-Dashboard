@@ -1,4 +1,4 @@
-import type { BilanFigure, BilanFigureId } from '@/core/lib/lives/bilanFigures'
+import type { BilanFigure, BilanFigureId } from '@/core/lib/lives/reports/bilanFigures'
 import { CREATOR_BILAN } from '@/declarations/ui/variants'
 
 export interface CreatorNumbersProps {

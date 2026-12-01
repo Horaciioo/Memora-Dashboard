@@ -7,7 +7,7 @@ import { apiDelete, apiPatch, apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import type { PushCategoryName } from '@/declarations/notifications/categories'
 import { PUSH_COPY } from '@/declarations/pwa/copy'
-import type { PushDeviceView, PushSettingsView } from '@/types/push'
+import type { PushDeviceView, PushSettingsView } from '@/types/system/push'
 
 /**
  * Push families and devices of the member

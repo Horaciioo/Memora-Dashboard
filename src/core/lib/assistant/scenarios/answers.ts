@@ -1,7 +1,7 @@
-import { isSimilar, tokenize } from '@/core/lib/assistant/normalize'
+import { isSimilar, tokenize } from '@/core/lib/assistant/language/normalize'
 import { ASSISTANT_ANSWERS } from '@/declarations/assistant/lexicon'
-import type { ScenarioChoice } from '@/types/scenario'
-import { foldText } from '@/utils/format/strings'
+import type { ScenarioChoice } from '@/types/organisation/scenario'
+import { foldText } from '@/utils/format/text/strings'
 
 // Longest sentence still read as a stop
 const STOP_WORDS_MAX = 3

@@ -9,13 +9,13 @@ import { tileNoise } from '@/core/lib/play/concordat/sim/rng'
 import { levelOf, researchCost, researchRefusal, tiersOf } from '@/core/lib/play/concordat/tech'
 import type { ConcordatBotContext } from '@/core/lib/play/concordat/bots/view'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent, ConcordatState } from '@/types/concordat'
+import type { ConcordatIntent, ConcordatState } from '@/types/games/concordat'
 import {
   CONCORDAT_TECH_ORDER,
   ConcordatBuildingKinds,
   ConcordatTerrains,
-} from '@/utils/constants/concordat'
-import type { ConcordatBuildingKind } from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
+import type { ConcordatBuildingKind } from '@/utils/constants/games/concordat'
 
 const { bots } = CONCORDAT
 

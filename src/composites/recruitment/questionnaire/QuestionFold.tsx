@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { INTERVIEW, QUESTION_BODY } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

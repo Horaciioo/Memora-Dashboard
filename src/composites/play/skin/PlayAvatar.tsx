@@ -1,8 +1,8 @@
 'use client'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { LevelFrame } from '@/composites/play/skin/LevelFrame'
-import { usePlayLevels } from '@/core/hooks/data/play/usePlayLevels'
+import { usePlayLevels } from '@/core/hooks/data/play/progress/usePlayLevels'
 import type { AvatarSize } from '@/declarations/ui/variants/surfaces'
 
 export interface PlayAvatarProps {

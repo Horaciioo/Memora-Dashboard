@@ -12,7 +12,7 @@ import {
   TRAININGS_WELCOME,
   TRAININGS_WELCOME_COPY,
 } from '@/declarations/academy/welcome'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { ABSENCE_WIZARD, TRAININGS_WELCOME_STYLES } from '@/declarations/ui/variants'
 import { useTour } from '@/managers/front-end/TourManager'
 

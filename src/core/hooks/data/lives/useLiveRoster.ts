@@ -8,8 +8,8 @@ import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
-import type { LiveRoster } from '@/types/lives'
-import type { AttendanceStatusName } from '@/utils/constants/workflow'
+import type { LiveRoster } from '@/types/live/lives'
+import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**

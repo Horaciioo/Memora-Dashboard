@@ -4,16 +4,16 @@ import { decryptField } from '@/core/lib/crypto'
 import { prisma } from '@/core/lib/db'
 import { conflict, invalidInput } from '@/core/lib/errors'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
-import type { CommentView } from '@/types/comments'
+import type { CommentView } from '@/types/content/comments'
 import type {
   AnswerState,
   CandidateView,
   RecruitmentRef,
   RecruitmentStepView,
   RecruitmentSummary,
-} from '@/types/recruitment'
-import { sessionTitle } from '@/utils/format/academy'
-import type { RecruitmentOwnerName } from '@/utils/constants/recruitment'
+} from '@/types/organisation/recruitment'
+import { sessionTitle } from '@/utils/format/domains/academy'
+import type { RecruitmentOwnerName } from '@/utils/constants/organisation/recruitment'
 import { PART_BANNER_SLOTS } from '@/declarations/reference/design'
 
 /**

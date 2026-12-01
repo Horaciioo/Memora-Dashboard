@@ -1,6 +1,6 @@
 import 'server-only'
-import { livesBeforeReview, resolvePhase } from '@/core/lib/academy/parkour'
-import type { ParkourPhase } from '@/core/lib/academy/parkour'
+import { livesBeforeReview, resolvePhase } from '@/core/lib/academy/journey/parkour'
+import type { ParkourPhase } from '@/core/lib/academy/journey/parkour'
 import { prisma } from '@/core/lib/db'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import {
@@ -9,13 +9,13 @@ import {
   toParkourSession,
 } from '@/core/services/academy/parkour/phases'
 import { ROUTES } from '@/declarations/navigation'
-import type { ParkourView } from '@/types/academy'
+import type { ParkourView } from '@/types/training/academy'
 import {
   AcademyJuniorStatuses,
   AcademySessionStatuses,
   AcademyStages,
-} from '@/utils/constants/hierarchy'
-import type { AcademyStageName } from '@/utils/constants/hierarchy'
+} from '@/utils/constants/access/hierarchy'
+import type { AcademyStageName } from '@/utils/constants/access/hierarchy'
 import type { Prisma } from '@prisma/client'
 import {
   PARKOUR_SHAPE,

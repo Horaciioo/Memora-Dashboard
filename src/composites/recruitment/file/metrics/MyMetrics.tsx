@@ -1,6 +1,6 @@
 'use client'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { MetricArea } from '@/composites/recruitment/file/metrics/MetricArea'
 import { MetricBars } from '@/composites/recruitment/file/metrics/MetricBars'
 import { MetricDiverging } from '@/composites/recruitment/file/metrics/MetricDiverging'

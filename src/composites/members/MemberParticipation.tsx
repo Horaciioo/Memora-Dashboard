@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import Link from '@/components/elements/navigation/AppLink'
 import { Tabs } from '@/components/elements/navigation/Tabs'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
@@ -20,10 +20,10 @@ import { ROUTES } from '@/declarations/navigation'
 import { MEMBER_FILE, PARTICIPATION_BOX } from '@/declarations/ui/blocks'
 import { EMPTY_VALUE } from '@/declarations/ui/variants'
 import type { MenuItem } from '@/managers/front-end'
-import type { MemberParticipation as Participation } from '@/types/members'
+import type { MemberParticipation as Participation } from '@/types/people/members'
 import { cn } from '@/utils/classnames'
 import { formatDay, formatDayRange } from '@/utils/format/time/dates'
-import { formatSpent } from '@/utils/format/modview'
+import { formatSpent } from '@/utils/format/domains/modview'
 
 // Sessions previewed before sending to the path tab
 const PREVIEW_PARTICIPATION = 3

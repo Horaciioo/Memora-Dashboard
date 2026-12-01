@@ -4,7 +4,7 @@ import { BreadcrumbLabel } from '@/components/tools/BreadcrumbLabel'
 import { InterviewFlow } from '@/composites/recruitment/interview/InterviewFlow'
 import { loadRecruitment } from '@/core/services/recruitment/readers/FileLoader'
 import { requireRecruitment } from '@/core/wrappers/requireRecruitment'
-import { APP_ENVIRONMENT } from '@/declarations/system/environments'
+import { APP_ENVIRONMENT } from '@/declarations/system/infrastructure/environments'
 import { CANDIDATE_COPY } from '@/declarations/recruitment/candidateCopy'
 
 export const metadata: Metadata = { title: CANDIDATE_COPY.interview }

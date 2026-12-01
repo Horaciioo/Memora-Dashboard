@@ -5,10 +5,10 @@ import { createContext, useContext } from 'react'
 import type { ReactNode } from 'react'
 
 import { usePresence } from '@/core/hooks/data/realtime'
-import { PlayPlaceStates, writePlayPlace } from '@/core/lib/play/presenceState'
-import { matchPlaySessionPath } from '@/core/lib/play/sessionPath'
-import { PLAY_TOPICS } from '@/declarations/play/topics'
-import type { PresenceMember } from '@/types/presence'
+import { PlayPlaceStates, writePlayPlace } from '@/core/lib/play/room/presenceState'
+import { matchPlaySessionPath } from '@/core/lib/play/room/sessionPath'
+import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
+import type { PresenceMember } from '@/types/people/presence'
 
 const PlayOnlineContext = createContext<PresenceMember[]>([])
 

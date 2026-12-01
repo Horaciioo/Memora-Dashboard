@@ -1,5 +1,5 @@
 import { TOUR_COPY, TOUR_STAGES } from '@/declarations/tour/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { TOUR_TIMELINE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

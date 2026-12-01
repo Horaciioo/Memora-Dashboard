@@ -5,11 +5,11 @@ import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import { readText } from '@/core/lib/forms/values'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
-import type { FormValues } from '@/types/forms'
-import type { CandidateView } from '@/types/recruitment'
+import type { FormValues } from '@/types/content/forms'
+import type { CandidateView } from '@/types/organisation/recruitment'
 import { sessionScope, reachableCandidate } from '@/core/services/recruitment/reach'
-import { readCandidate } from '@/core/services/recruitment/CandidateService'
-import { QUESTION_KEYS } from '@/core/services/recruitment/InterviewService'
+import { readCandidate } from '@/core/services/recruitment/candidates/CandidateService'
+import { QUESTION_KEYS } from '@/core/services/recruitment/interviews/InterviewService'
 
 /**
  * Leave a remark on a candidate

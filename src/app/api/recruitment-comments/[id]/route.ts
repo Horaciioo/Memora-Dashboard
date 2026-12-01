@@ -1,10 +1,10 @@
 import { notFound } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { signalCandidate, signalSession } from '@/core/lib/recruitment/signal'
+import { signalCandidate, signalSession } from '@/core/lib/recruitment/candidates/signal'
 import { commentSubject, pinComment, removeComment } from '@/core/services/recruitment'
 import { commentSessionId } from '@/core/services/recruitment/comments/CommentService'
 import { removeSessionComment } from '@/core/services/recruitment/comments/SessionCommentService'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const PATCH = createProtectedRoute({
   permission: Permissions.RecruitmentCandidateWrite,

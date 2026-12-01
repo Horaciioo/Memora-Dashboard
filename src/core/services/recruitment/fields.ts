@@ -21,9 +21,9 @@ import {
   RECRUITMENT_OWNER_REGISTRY,
   RECRUITMENT_STATUS_REGISTRY,
 } from '@/declarations/recruitment/registries'
-import type { FieldDefinition, FieldOption } from '@/types/forms'
-import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/hierarchy'
-import { RecruitmentStatuses } from '@/utils/constants/recruitment'
+import type { FieldDefinition, FieldOption } from '@/types/content/forms'
+import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
+import { RecruitmentStatuses } from '@/utils/constants/organisation/recruitment'
 
 const { shortTextMaxLength, longTextMaxLength, markdownMaxLength, noteMaxLength } = FORM_SETTINGS
 

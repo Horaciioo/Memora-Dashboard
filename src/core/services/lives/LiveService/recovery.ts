@@ -1,13 +1,13 @@
 import 'server-only'
 import { prisma } from '@/core/lib/db'
-import { publishLive } from '@/core/lib/lives/bus'
+import { publishLive } from '@/core/lib/lives/chat/bus'
 import { logger } from '@/core/lib/logger'
 import { syncJuniorLives } from '@/core/services/academy/parkour/LiveCountService'
 import { readLiveTemplates } from '@/core/services/lives/LiveService/forms'
 import { openLive } from '@/core/services/lives/LiveService/lifecycle'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import { LIVE_TOPICS } from '@/declarations/lives/topics'
-import { LiveStatuses } from '@/utils/constants/lives'
+import { LiveStatuses } from '@/utils/constants/live/lives'
 import { HOUR_MS, SECOND_MS } from '@/utils/constants/time'
 
 // Whole perimeter, the platform acts

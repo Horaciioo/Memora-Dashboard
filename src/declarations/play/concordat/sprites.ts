@@ -1,4 +1,4 @@
-import type { ConcordatBuildingKind } from '@/utils/constants/concordat'
+import type { ConcordatBuildingKind } from '@/utils/constants/games/concordat'
 
 /**
  * Pixel sprites of the moving units, facing right: '.' is empty, 'h' the nation colour, 'd' its shade, 'l' its light

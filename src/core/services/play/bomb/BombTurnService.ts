@@ -17,12 +17,12 @@ import {
 import type { BombGameSettings } from '@/core/lib/play/bomb'
 import { drawPrompt } from '@/core/lib/play/bomb/prompts'
 import { normalizeWord } from '@/core/lib/play/baccalaureat/words'
-import { after, openingEnd } from '@/core/lib/play/clock'
-import { frenchWords } from '@/core/lib/play/dictionary'
+import { after, openingEnd } from '@/core/lib/play/visuals/clock'
+import { frenchWords } from '@/core/lib/play/words/dictionary'
 import { IDLE_STEP } from '@/core/engines/play/steps'
-import { holdSession } from '@/core/services/play/PlaySessionService'
+import { holdSession } from '@/core/services/play/room/PlaySessionService'
 import { BOMB_SETTINGS, PLAY_ERRORS } from '@/declarations/play'
-import type { EngineSession, EngineStep } from '@/types/play'
+import type { EngineSession, EngineStep } from '@/types/games/play'
 
 // Locked table of a game
 interface BombTable {

@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { isReviewOpen, REVIEW_PURPOSES, reviewOpensAt } from '@/core/lib/academy/reviewTemplates'
+import { isReviewOpen, REVIEW_PURPOSES, reviewOpensAt } from '@/core/lib/academy/training/reviewTemplates'
 import { prisma } from '@/core/lib/db'
 import { conflict, forbidden, invalidInput } from '@/core/lib/errors'
 import { readText } from '@/core/lib/forms/values'
@@ -8,9 +8,9 @@ import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { ACADEMY_EVENT_COPY } from '@/declarations/calendar/copy'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import type { FormValues } from '@/types/forms'
-import type { AcademyStageName, ReviewStatusName } from '@/utils/constants/hierarchy'
-import { EventPurposes } from '@/utils/constants/workflow'
+import type { FormValues } from '@/types/content/forms'
+import type { AcademyStageName, ReviewStatusName } from '@/utils/constants/access/hierarchy'
+import { EventPurposes } from '@/utils/constants/organisation/workflow'
 
 /**
  * What an academy template fixes on an entry

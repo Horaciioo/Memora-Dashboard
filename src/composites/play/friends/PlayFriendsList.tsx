@@ -6,12 +6,12 @@ import { PlayFriendAdd } from '@/composites/play/friends/PlayFriendAdd'
 import { PlayFriendRequests } from '@/composites/play/friends/PlayFriendRequests'
 import { PlayFriendRow } from '@/composites/play/friends/PlayFriendRow'
 import { usePlayOnline } from '@/composites/play/mobile/PlayOnline'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { useScrollFade } from '@/core/hooks/interaction/state/play/useScrollFade'
 import { PLAY_FRIENDS_COPY } from '@/declarations/play'
 import { PLAY_FRIENDS } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { PlayFriendsState, PlayLobbyCard, PlayPresence } from '@/types/play'
+import type { PlayFriendsState, PlayLobbyCard, PlayPresence } from '@/types/games/play'
 
 export interface PlayFriendsListProps {
   state: PlayFriendsState

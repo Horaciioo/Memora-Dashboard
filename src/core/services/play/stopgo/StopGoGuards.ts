@@ -1,13 +1,13 @@
 import 'server-only'
 
 import { conflict } from '@/core/lib/errors'
-import { readBodyInteger } from '@/core/lib/play/parse'
+import { readBodyInteger } from '@/core/lib/play/words/parse'
 import { isStale } from '@/core/lib/play/stopgo'
 import type { StopGoLockedTable } from '@/core/services/play/stopgo/StopGoTable'
 import { STOPGO_ERRORS } from '@/declarations/play/stopgo/copy'
 import { StopGoRefusals } from '@/declarations/play/stopgo/refusals'
 import type { StopGoRefusal } from '@/declarations/play/stopgo/refusals'
-import { StopGoPhases } from '@/utils/constants/play'
+import { StopGoPhases } from '@/utils/constants/games/play'
 
 /**
  * Refuse a move with the message of a refusal

@@ -1,7 +1,7 @@
 import { TODO_TALK_COPY as COPY } from '@/declarations/assistant/scenarios/todo'
 import { useRecapAgenda } from '@/core/store/recapAgenda'
-import type { HomeTalk } from '@/types/personal'
-import type { ScenarioChoice, ScenarioMove } from '@/types/scenario'
+import type { HomeTalk } from '@/types/people/personal'
+import type { ScenarioChoice, ScenarioMove } from '@/types/organisation/scenario'
 
 /**
  * Thing of one kind

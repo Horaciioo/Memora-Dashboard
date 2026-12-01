@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 
 import { isRealtimeOpen, watchRealtime } from '@/core/lib/realtime/socket'
 import { usePlaySessionLoadStore } from '@/core/store/play/playSessionLoad'
-import { PLAY_SESSION_LOAD } from '@/declarations/play/loading'
+import { PLAY_SESSION_LOAD } from '@/declarations/play/endgame/loading'
 
 /**
  * Where a table stands while it loads

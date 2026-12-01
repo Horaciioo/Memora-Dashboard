@@ -1,11 +1,11 @@
 import { FunctionNames } from '@/declarations/reference/fixed'
 import { createRegistry } from '@/core/lib/registry'
 import { DEFAULT_ZONE } from '@/declarations/ui/dates'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import type { Tone } from '@/declarations/ui/theme'
-import { LivePlatforms, LiveStatuses } from '@/utils/constants/lives'
-import type { LivePlatformName, LiveStatusName } from '@/utils/constants/lives'
-import { Permissions } from '@/utils/constants/permissions'
+import { LivePlatforms, LiveStatuses } from '@/utils/constants/live/lives'
+import type { LivePlatformName, LiveStatusName } from '@/utils/constants/live/lives'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * How a platform reads on screen

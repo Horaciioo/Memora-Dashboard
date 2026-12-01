@@ -4,7 +4,7 @@ import { COLOUR_SETTINGS } from '@/declarations/configurations/settings'
 import { COLOUR_COPY, PICKER_COPY } from '@/declarations/ui/copy'
 import { COLOUR_SWATCH_STYLES, FIELD_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { normaliseHex } from '@/utils/format/colour'
+import { normaliseHex } from '@/utils/format/visual/colour'
 
 export interface ColourSwatchesProps {
   id: string

@@ -5,8 +5,8 @@ import type { PointerEvent } from 'react'
 
 import { COLOUR_COPY } from '@/declarations/ui/copy'
 import { COLOUR_WHEEL_STYLES } from '@/declarations/ui/variants'
-import { hexToHsv, hsvToHex, isHexColour } from '@/utils/format/colour'
-import type { Hsv } from '@/utils/format/colour'
+import { hexToHsv, hsvToHex, isHexColour } from '@/utils/format/visual/colour'
+import type { Hsv } from '@/utils/format/visual/colour'
 
 export interface ColourWheelProps {
   value: string

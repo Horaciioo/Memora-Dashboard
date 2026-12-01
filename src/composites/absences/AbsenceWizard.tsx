@@ -13,13 +13,13 @@ import { ABSENCE_KIND_CHOICES, ABSENCE_THEME_CHOICES } from '@/declarations/abse
 import { ABSENCE_COPY, ABSENCE_FIELD_COPY } from '@/declarations/absences/copy'
 import type { AbsenceAutopilot } from '@/declarations/absences/demo'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { ABSENCE_WIZARD } from '@/declarations/ui/variants'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import { AbsenceThemes } from '@/utils/constants/workflow'
-import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/workflow'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import { AbsenceThemes } from '@/utils/constants/organisation/workflow'
+import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/organisation/workflow'
 import { cn } from '@/utils/classnames'
-import { absenceSentence } from '@/utils/format/absences'
+import { absenceSentence } from '@/utils/format/domains/absences'
 import { countDays } from '@/utils/format/time/dates'
 
 // Steps of a declaration

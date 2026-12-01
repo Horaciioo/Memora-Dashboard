@@ -1,5 +1,5 @@
 import { createRegistry } from '@/core/lib/registry'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import {
   AbsenceStatuses,
   AttendeeKinds,
@@ -7,7 +7,7 @@ import {
   FunctionKinds,
   WorkflowPhases,
   WorkflowScopes,
-} from '@/utils/constants/workflow'
+} from '@/utils/constants/organisation/workflow'
 import type {
   AbsenceStatusName,
   AttendeeKindName,
@@ -15,7 +15,7 @@ import type {
   FunctionKindName,
   WorkflowPhaseName,
   WorkflowScopeName,
-} from '@/utils/constants/workflow'
+} from '@/utils/constants/organisation/workflow'
 
 /**
  * Labelled option

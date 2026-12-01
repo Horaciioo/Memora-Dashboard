@@ -1,15 +1,15 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { useDebouncedValue } from '@/core/hooks/interaction/state/useDebouncedValue'
 import { apiGet } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { SEARCH_SETTINGS } from '@/declarations/configurations/settings'
 import { HANDLE_LOOKUP_COPY } from '@/declarations/members/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { HANDLE_LOOKUP_STYLES } from '@/declarations/ui/variants'
-import type { HandleLookupResult } from '@/types/social'
+import type { HandleLookupResult } from '@/types/content/social'
 import { cn } from '@/utils/classnames'
 
 export interface HandleLookupProps {

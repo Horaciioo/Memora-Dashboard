@@ -9,8 +9,8 @@ import type { FeatureModeName, FeatureState } from '@/declarations/features'
 import { FEATURE_COPY } from '@/declarations/features/copy'
 import { DISABLED_FEATURES } from '@/declarations/configurations/settings/features'
 import { areBotsAwake } from '@/declarations/play/bots'
-import { PlayGames } from '@/utils/constants/play'
-import type { ClosedFeatures, FeatureRow } from '@/types/features'
+import { PlayGames } from '@/utils/constants/games/play'
+import type { ClosedFeatures, FeatureRow } from '@/types/content/features'
 import { SECOND_MS } from '@/utils/constants/time'
 
 // Rows stay read this long before the database is asked again

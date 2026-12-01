@@ -1,4 +1,4 @@
-import type { FieldCondition, FieldDefinition, FormValues } from '@/types/forms'
+import type { FieldCondition, FieldDefinition, FormValues } from '@/types/content/forms'
 
 /**
  * Check one display rule

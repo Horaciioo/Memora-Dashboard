@@ -1,6 +1,6 @@
 'use client'
 
-import type { PlayReward as Reward } from '@/core/hooks/data/play/usePlayReward'
+import type { PlayReward as Reward } from '@/core/hooks/data/play/progress/usePlayReward'
 import { PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_REWARD } from '@/declarations/ui/variants'
 

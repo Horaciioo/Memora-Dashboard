@@ -1,5 +1,5 @@
-import { FINISHED_RECRUITMENT_STATUSES, RecruitmentStatuses } from '@/utils/constants/recruitment'
-import type { RecruitmentStatusName } from '@/utils/constants/recruitment'
+import { FINISHED_RECRUITMENT_STATUSES, RecruitmentStatuses } from '@/utils/constants/organisation/recruitment'
+import type { RecruitmentStatusName } from '@/utils/constants/organisation/recruitment'
 
 /**
  * Whether accepted candidates may be admitted

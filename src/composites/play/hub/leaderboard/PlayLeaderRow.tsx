@@ -2,7 +2,7 @@ import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { fillPlayMessage, PLAY_LEADER_METRICS } from '@/declarations/play'
 import type { PlayLeaderMetric } from '@/declarations/play'
 import { PLAY_BOARD, PLAY_LEADER_PODIUM } from '@/declarations/ui/variants'
-import type { PlayLeader } from '@/types/play'
+import type { PlayLeader } from '@/types/games/play'
 import { cn } from '@/utils/classnames'
 
 export interface PlayLeaderRowProps {

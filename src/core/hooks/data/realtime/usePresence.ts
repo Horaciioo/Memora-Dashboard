@@ -10,8 +10,8 @@ import {
   requestRealtime,
   watchRealtime,
 } from '@/core/lib/realtime/socket'
-import { REALTIME_EVENTS, REALTIME_OPS, REALTIME_SETTINGS } from '@/declarations/system/realtime'
-import type { PresenceMember } from '@/types/presence'
+import { REALTIME_EVENTS, REALTIME_OPS, REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
+import type { PresenceMember } from '@/types/people/presence'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**

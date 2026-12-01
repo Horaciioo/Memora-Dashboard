@@ -2,7 +2,7 @@ import 'server-only'
 
 import { sampleVariables } from '@/core/lib/mail/catalogue'
 import { MAIL_CONFIG } from '@/declarations/mail/config'
-import type { MailKindName } from '@/utils/constants/mail'
+import type { MailKindName } from '@/utils/constants/platform/mail'
 import { sendMail } from './MailService'
 import type { SendMailResult } from './MailService'
 

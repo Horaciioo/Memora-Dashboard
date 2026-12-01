@@ -2,9 +2,9 @@ import { Button } from '@/components/elements/actions/Button'
 import { Section } from '@/components/structures/page/Section'
 import { MEMBER_COPY } from '@/declarations/members/copy'
 import { STAGE_LIST } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
-import type { MemberSummary } from '@/types/members'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { MemberSummary } from '@/types/people/members'
 import { cn } from '@/utils/classnames'
 
 export interface MemberJourneyProps {

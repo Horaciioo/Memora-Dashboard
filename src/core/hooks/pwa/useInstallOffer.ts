@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 
 import { useInstallHintStore, usePwaStore } from '@/core/store/pwa'
-import type { BeforeInstallPromptEvent } from '@/types/pwa'
+import type { BeforeInstallPromptEvent } from '@/types/system/pwa'
 
 /**
  * Hold the browser install offer for a button to use later, count the visit

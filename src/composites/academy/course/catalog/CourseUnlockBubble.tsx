@@ -10,7 +10,7 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import { GUIDE_KEYS } from '@/declarations/academy/welcome'
 import { ROUTES } from '@/declarations/navigation'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_UNLOCK } from '@/declarations/ui/variants'
 
 export interface CourseUnlockBubbleProps {

@@ -1,5 +1,5 @@
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { accentPaint } from '@/declarations/ui/theme'
 import type { Tone } from '@/declarations/ui/theme'
 import { STATUS_STYLES } from '@/declarations/ui/variants'

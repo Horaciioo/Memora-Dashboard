@@ -3,8 +3,8 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-import { PLAY_VOLUME } from '@/declarations/play/sounds'
-import type { PlayGameName } from '@/utils/constants/play'
+import { PLAY_VOLUME } from '@/declarations/play/art/sounds'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Play sound store

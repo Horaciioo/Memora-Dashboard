@@ -1,13 +1,13 @@
 'use client'
 
-import { PinnedBar } from '@/composites/modview/PinnedBar'
-import { PollBar } from '@/composites/modview/PollBar'
-import { PredictionBar } from '@/composites/modview/PredictionBar'
+import { PinnedBar } from '@/composites/modview/chat/PinnedBar'
+import { PollBar } from '@/composites/modview/votes/PollBar'
+import { PredictionBar } from '@/composites/modview/votes/PredictionBar'
 import type { ActRunner, GateCheck } from '@/composites/modview/types'
 import { MODVIEW_MOBILE_COPY as COPY } from '@/declarations/modview/mobile'
 import { cn } from '@/utils/classnames'
 import { MODVIEW_MOBILE } from '@/declarations/ui/variants'
-import type { ModViewState } from '@/types/modview'
+import type { ModViewState } from '@/types/live/modview'
 
 export interface MobileInfoTabProps {
   state: ModViewState

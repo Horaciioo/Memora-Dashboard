@@ -8,10 +8,10 @@ import type { BacBoardView, BacRoundView } from '@/composites/play/baccalaureat/
 import { usePlayAct } from '@/core/hooks/data/play/usePlayAct'
 import { BAC_BOARD_COPY, BACCALAUREAT_SETTINGS, fillPlayMessage } from '@/declarations/play'
 import { usePlayPref } from '@/core/store/play/playPrefs'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BAC_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 // Pause before a draft is saved
 const SAVE_DELAY_MS = 250

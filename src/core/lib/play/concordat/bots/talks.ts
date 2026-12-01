@@ -9,9 +9,9 @@ import { troopCap } from '@/core/lib/play/concordat/sim/economy'
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import type { ConcordatBotContext } from '@/core/lib/play/concordat/bots/view'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent, ConcordatOffer } from '@/types/concordat'
-import { ConcordatOfferKinds, ConcordatTies } from '@/utils/constants/concordat'
-import type { ConcordatOfferKind } from '@/utils/constants/concordat'
+import type { ConcordatIntent, ConcordatOffer } from '@/types/games/concordat'
+import { ConcordatOfferKinds, ConcordatTies } from '@/utils/constants/games/concordat'
+import type { ConcordatOfferKind } from '@/utils/constants/games/concordat'
 
 const { bots, diplomacy } = CONCORDAT
 

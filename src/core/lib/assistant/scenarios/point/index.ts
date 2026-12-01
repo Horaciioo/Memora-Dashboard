@@ -2,7 +2,7 @@ import { POINT_TALK_COPY as COPY } from '@/declarations/assistant/scenarios/poin
 import { useRecapAgenda } from '@/core/store/recapAgenda'
 import type { RecapChapterName } from '@/declarations/recap/chapters'
 import type { AssistantSayLine } from '@/types/assistant'
-import type { Scenario, ScenarioLine, ScenarioStep } from '@/types/scenario'
+import type { Scenario, ScenarioLine, ScenarioStep } from '@/types/organisation/scenario'
 
 // Lines kept between steps
 const linesOf = (data: Record<string, string>): AssistantSayLine[] =>

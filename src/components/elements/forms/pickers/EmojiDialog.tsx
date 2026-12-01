@@ -9,9 +9,9 @@ import { Dialog } from '@/components/structures/overlays/Dialog'
 import { EMOJI_SETTINGS } from '@/declarations/configurations/settings'
 import { EMOJI_COPY } from '@/declarations/ui/copy'
 import { EMOJI_DIALOG_STYLES } from '@/declarations/ui/variants'
-import type { EmojiEntry, EmojiGroup } from '@/declarations/ui/emojis'
+import type { EmojiEntry, EmojiGroup } from '@/declarations/ui/glyphs/emojis'
 import { cn } from '@/utils/classnames'
-import { buildEmojiIndex, findEmoji, searchEmojis } from '@/utils/format/emojis'
+import { buildEmojiIndex, findEmoji, searchEmojis } from '@/utils/format/text/emojis'
 
 export interface EmojiDialogProps {
   open: boolean
@@ -66,7 +66,7 @@ export const EmojiDialog = ({ open, value, onSelect, onClose }: EmojiDialogProps
 
     let mounted = true
 
-    void import('@/declarations/ui/emojis').then((module) => {
+    void import('@/declarations/ui/glyphs/emojis').then((module) => {
       if (mounted) setCatalogue(module.EMOJI_GROUPS)
     })
 

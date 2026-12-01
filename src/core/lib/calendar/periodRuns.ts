@@ -1,4 +1,4 @@
-import type { CalendarEntry } from '@/types/calendar'
+import type { CalendarEntry } from '@/types/organisation/calendar'
 
 /**
  * Stretch of a period inside one row of the grid

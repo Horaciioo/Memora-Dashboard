@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { SelectMenu } from '@/components/elements/forms/selects/SelectMenu'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_GAMES, PLAY_MOBILE_COPY } from '@/declarations/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 // Page of one game for each filtered page, no slug for all of them
 const PAGES = {

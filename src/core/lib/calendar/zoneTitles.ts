@@ -1,4 +1,4 @@
-import type { CalendarEntry } from '@/types/calendar'
+import type { CalendarEntry } from '@/types/organisation/calendar'
 
 /**
  * Where a zone title is drawn

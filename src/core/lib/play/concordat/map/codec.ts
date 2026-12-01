@@ -1,6 +1,6 @@
 import { readerOf, writeVarint } from '@/core/lib/play/concordat/bytes'
-import type { ConcordatMap, ConcordatProvince } from '@/types/concordat'
-import type { ConcordatResourceName, ConcordatStyleName } from '@/utils/constants/concordat'
+import type { ConcordatMap, ConcordatProvince } from '@/types/games/concordat'
+import type { ConcordatResourceName, ConcordatStyleName } from '@/utils/constants/games/concordat'
 
 // Format version in the first byte
 const MAP_VERSION = 1

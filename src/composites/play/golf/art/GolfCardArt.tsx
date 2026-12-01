@@ -1,5 +1,5 @@
 import { GolfLinks } from '@/composites/play/golf/art/golfLinks'
-import type { GameArtFrame } from '@/declarations/play/artFrames'
+import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 import { GOLF_BANNER } from '@/declarations/play/golf/banner'
 
 /**

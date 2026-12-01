@@ -11,7 +11,7 @@ import { RECAP_FIGURES } from '@/declarations/recap/beats'
 import { RECAP_COPY } from '@/declarations/recap/copy'
 import { TONES } from '@/declarations/ui/theme'
 import { RECAP_STYLES } from '@/declarations/ui/variants'
-import type { RecapThread } from '@/types/recap'
+import type { RecapThread } from '@/types/organisation/recap'
 import { cn } from '@/utils/classnames'
 import { formatRelativeDay } from '@/utils/format/time/dates'
 

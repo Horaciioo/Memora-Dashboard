@@ -11,7 +11,7 @@ import { DISCORD_ID_COPY } from '@/declarations/discord/copy'
 import { DISCORD_ID_GROUPS } from '@/declarations/discord/registries'
 import { LIST_STYLES } from '@/declarations/ui/variants'
 import { useMenu, type MenuItem } from '@/managers/front-end'
-import type { ReferenceRow } from '@/types/reference'
+import type { ReferenceRow } from '@/types/content/reference'
 
 export interface DiscordIdentifierListProps {
   rows: ReferenceRow[]

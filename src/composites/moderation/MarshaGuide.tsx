@@ -4,7 +4,7 @@ import Link from '@/components/elements/navigation/AppLink'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { Input } from '@/components/elements/forms/inputs/Input'
 import { MarshaDetail, type MarshaViewer } from '@/composites/moderation/MarshaDetail'
 import { useMediaQuery } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
@@ -18,11 +18,11 @@ import {
 import { MEDIA } from '@/declarations/ui/responsive'
 import { MARSHA_COPY } from '@/declarations/marsha/copy'
 import { TOUR_BEACONS } from '@/declarations/tour/beacons'
-import { beaconProps } from '@/declarations/ui/beacons'
-import { ICONS } from '@/declarations/ui/icons'
+import { beaconProps } from '@/declarations/ui/decor/beacons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MARSHA_GUIDE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { foldText } from '@/utils/format/strings'
+import { foldText } from '@/utils/format/text/strings'
 
 // Section holding the rules of talking to the bot
 const START = 'start'

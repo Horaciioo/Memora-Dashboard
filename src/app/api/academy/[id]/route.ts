@@ -9,12 +9,12 @@ import {
   updateSession,
 } from '@/core/services/academy/AcademyService'
 import { announceLaunch } from '@/core/services/academy/parkour/ParkourService'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import { summariseChange } from '@/core/services/system/changes'
-import { JOURNAL_FILES } from '@/core/services/system/FileJournal'
-import { sessionTitle } from '@/utils/format/academy'
-import { AcademySessionStatuses } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import { summariseChange } from '@/core/services/system/activity/changes'
+import { JOURNAL_FILES } from '@/core/services/system/files/FileJournal'
+import { sessionTitle } from '@/utils/format/domains/academy'
+import { AcademySessionStatuses } from '@/utils/constants/access/hierarchy'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const PATCH = createProtectedRoute({
   permission: Permissions.AcademyManage,

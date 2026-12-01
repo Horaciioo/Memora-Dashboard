@@ -9,8 +9,8 @@ import {
   toTag,
   YOUTUBERS_INCLUDE,
 } from '@/core/services/work/shared'
-import type { TaskSummary } from '@/types/work'
-import { WorkflowPhases } from '@/utils/constants/workflow'
+import type { TaskSummary } from '@/types/organisation/work'
+import { WorkflowPhases } from '@/utils/constants/organisation/workflow'
 import type { Prisma } from '@prisma/client'
 
 // Relations every task card needs

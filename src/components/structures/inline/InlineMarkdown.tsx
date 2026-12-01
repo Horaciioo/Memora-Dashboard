@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react'
 import type { FocusEvent, KeyboardEvent } from 'react'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { MarkdownEditor } from '@/components/elements/forms/MarkdownEditor'
 import { presenceAnchor } from '@/core/lib/realtime/anchors'
 import { INLINE_EDIT_STYLES } from '@/declarations/ui/variants'

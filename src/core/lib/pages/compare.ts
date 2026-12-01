@@ -1,4 +1,4 @@
-import type { PageDocument } from '@/types/pages'
+import type { PageDocument } from '@/types/content/pages'
 
 /**
  * How a version differs from today

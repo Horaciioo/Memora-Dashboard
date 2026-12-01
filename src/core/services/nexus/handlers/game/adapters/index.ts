@@ -11,8 +11,8 @@ import { jumbleAdapter } from '@/core/services/nexus/handlers/game/adapters/jumb
 import { ludoAdapter } from '@/core/services/nexus/handlers/game/adapters/ludo'
 import { navalAdapter } from '@/core/services/nexus/handlers/game/adapters/naval'
 import type { GameAdapter } from '@/core/services/nexus/handlers/game/adapters/types'
-import { PlayGames } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * One adapter per game

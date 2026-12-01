@@ -1,4 +1,4 @@
-import type { PageCommentView } from '@/types/pages'
+import type { PageCommentView } from '@/types/content/pages'
 
 /**
  * Roots in order, each with its replies

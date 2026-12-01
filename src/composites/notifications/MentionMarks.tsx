@@ -7,7 +7,7 @@ import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMentionMarksStore } from '@/core/store/mentionMarks'
 import type { NotificationTargetName } from '@/declarations/notifications/targets'
-import type { MentionMark } from '@/types/mentions'
+import type { MentionMark } from '@/types/people/mentions'
 
 export interface MentionMarksProps {
   target: NotificationTargetName

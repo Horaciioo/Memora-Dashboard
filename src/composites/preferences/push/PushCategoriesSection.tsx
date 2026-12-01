@@ -5,7 +5,7 @@ import { Section } from '@/components/structures/page/Section'
 import { PUSH_CATEGORY_REGISTRY } from '@/declarations/notifications/categories'
 import type { PushCategoryName } from '@/declarations/notifications/categories'
 import { PUSH_COPY } from '@/declarations/pwa/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PREFERENCE_STYLES, PUSH_STYLES } from '@/declarations/ui/variants'
 
 export interface PushCategoriesSectionProps {

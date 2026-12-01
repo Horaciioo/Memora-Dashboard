@@ -12,7 +12,7 @@ import type { GolfPaint } from '@/composites/play/golf/scene/decor/paint'
 import { GOLF_POWER_FX } from '@/declarations/play/golf/fx'
 import { GOLF_POWERS } from '@/declarations/play/golf/powers'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
-import type { GolfPowerName } from '@/utils/constants/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 const { castBurst } = GOLF_SCENE
 

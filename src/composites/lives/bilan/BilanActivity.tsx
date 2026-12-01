@@ -3,11 +3,11 @@ import { StackedBars } from '@/components/structures/charts/StackedBars'
 import { Section } from '@/components/structures/page/Section'
 import { LevelFrise } from '@/composites/lives/bilan/LevelFrise'
 import type { LiveInsights } from '@/core/lib/lives/insights'
-import type { LiveReport } from '@/core/lib/lives/report'
+import type { LiveReport } from '@/core/lib/lives/reports/report'
 import { BILAN_COPY } from '@/declarations/lives/bilan'
 import { REPORT_GROUPS, REPORT_GROUP_META } from '@/declarations/lives/reportGroups'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
-import { formatClock } from '@/utils/format/modview'
+import { formatClock } from '@/utils/format/domains/modview'
 
 export interface BilanActivityProps {
   insights: LiveInsights

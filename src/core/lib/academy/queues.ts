@@ -1,5 +1,5 @@
-import { DECISION_PHASES, REVIEW_DUE_PHASES } from '@/core/lib/academy/parkour'
-import type { ParkourPhase } from '@/core/lib/academy/parkour'
+import { DECISION_PHASES, REVIEW_DUE_PHASES } from '@/core/lib/academy/journey/parkour'
+import type { ParkourPhase } from '@/core/lib/academy/journey/parkour'
 import { PARKOUR_COPY } from '@/declarations/academy/parkour'
 
 /**

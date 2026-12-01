@@ -11,7 +11,7 @@ import QueueManager from '@/managers/infrastructure/Network/QueueManager'
 import RedisManager from '@/managers/infrastructure/Network/RedisManager'
 import StorageManager from '@/managers/infrastructure/Network/StorageManager'
 import EncryptionManager from '@/managers/infrastructure/Security/EncryptionManager'
-import type { ConfigSubject, Environment } from '@/types/infrastructure'
+import type { ConfigSubject, Environment } from '@/types/system/infrastructure'
 
 // Root infrastructure container
 export default class Sharding {

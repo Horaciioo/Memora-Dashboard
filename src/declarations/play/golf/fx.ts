@@ -1,5 +1,5 @@
-import { GolfPowers } from '@/utils/constants/play'
-import type { GolfPowerName } from '@/utils/constants/play'
+import { GolfPowers } from '@/utils/constants/games/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 /**
  * Animation of one power: its three moves, their length, and the pieces drawing them

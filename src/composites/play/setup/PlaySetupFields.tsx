@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react'
 
 import { InfoHint } from '@/components/elements/feedback/InfoHint'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { FIELD_STYLES, PLAY_SETUP } from '@/declarations/ui/variants'
 import type { PlaySetupStyles } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'

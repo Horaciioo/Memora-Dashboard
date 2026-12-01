@@ -3,8 +3,8 @@
 import type { ComponentType } from 'react'
 import type { Prisma } from '@prisma/client'
 
-import { BacRulesDrawer } from '@/composites/play/baccalaureat/BacRulesDrawer'
-import { BacSetupDrawer } from '@/composites/play/baccalaureat/BacSetupDrawer'
+import { BacRulesDrawer } from '@/composites/play/baccalaureat/drawers/BacRulesDrawer'
+import { BacSetupDrawer } from '@/composites/play/baccalaureat/drawers/BacSetupDrawer'
 import { BombRulesDrawer } from '@/composites/play/bomb/BombRulesDrawer'
 import { BombSetupDrawer } from '@/composites/play/bomb/BombSetupDrawer'
 import { ConcordatRulesDrawer } from '@/composites/play/concordat/ConcordatRulesDrawer'
@@ -43,8 +43,8 @@ import { golfSettingsOf } from '@/core/lib/play/golf/settings'
 import { jumbleSettingsOf } from '@/core/lib/play/jumble/settings'
 import { ludoSettingsOf } from '@/core/lib/play/ludo/settings'
 import { navalSettingsOf } from '@/core/lib/play/naval/settings'
-import { PlayGames } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Rules of a lobby

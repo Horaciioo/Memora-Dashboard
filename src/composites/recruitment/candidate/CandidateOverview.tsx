@@ -2,7 +2,7 @@
 
 import { Status } from '@/components/elements/display/Status'
 import type { EditableEntry } from '@/components/structures/inline/EditableDetailGrid'
-import { FileOverview } from '@/components/structures/page/FileOverview'
+import { FileOverview } from '@/components/structures/page/file/FileOverview'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
 import type { RecordFile } from '@/core/hooks/data/work/useRecordFile'
 import { CANDIDATE_COPY } from '@/declarations/recruitment/candidateCopy'

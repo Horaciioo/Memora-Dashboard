@@ -1,6 +1,6 @@
-import { pixelWordRows } from '@/core/lib/play/pixelWord'
-import { PLAY_ENTRY_STAGGER as STAGGER, PLAY_ENTRY_WORD } from '@/declarations/play/entry'
-import { PIXEL_BRAIN } from '@/declarations/play/pixelArt'
+import { pixelWordRows } from '@/core/lib/play/words/pixelWord'
+import { PLAY_ENTRY_STAGGER as STAGGER, PLAY_ENTRY_WORD } from '@/declarations/play/endgame/entry'
+import { PIXEL_BRAIN } from '@/declarations/play/art/pixelArt'
 
 // One square of the logo
 export type EntryPixel = { x: number; y: number; tone: 'brain' | 'word'; shade: number }

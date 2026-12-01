@@ -6,8 +6,8 @@ import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { entityFeedback } from '@/declarations/ui/copy'
-import type { DiscordIdentifierView } from '@/types/discord'
-import type { FormValues } from '@/types/forms'
+import type { DiscordIdentifierView } from '@/types/content/discord'
+import type { FormValues } from '@/types/content/forms'
 
 /**
  * Identifiers a session announcement names

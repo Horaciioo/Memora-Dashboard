@@ -9,7 +9,7 @@ import { useJuniorState } from '@/composites/academy/junior/JuniorFileContext'
 import type { JuniorFileContextState } from '@/composites/academy/junior/JuniorFileContext'
 import { PARKOUR_COPY } from '@/declarations/academy/parkour'
 import { GUIDE_BEACONS } from '@/declarations/academy/guides'
-import { BEACON_ATTRIBUTE } from '@/declarations/ui/beacons'
+import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 import { PARKOUR_STEP } from '@/declarations/ui/variants'
 
 type Gestures = (state: JuniorFileContextState) => ReactNode

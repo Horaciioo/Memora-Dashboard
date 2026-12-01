@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import type { TrainingFeedbackSummary } from '@/types/academy'
+import type { TrainingFeedbackSummary } from '@/types/training/academy'
 
 /**
  * Reviews of one training

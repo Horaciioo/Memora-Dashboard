@@ -4,9 +4,9 @@ import { group, linesOf, liveRemind } from '@/core/lib/assistant/scenarios/live/
 import type { RecapChapter } from '@/core/lib/recap/compose'
 import { RECAP_TALK_COPY as COPY } from '@/declarations/assistant/scenarios/recapTalk'
 import { SCENARIO_COPY } from '@/declarations/assistant/scenarios/shared'
-import type { LiveGroups } from '@/types/liveAsks'
-import type { ScenarioMove, ScenarioStep } from '@/types/scenario'
-import { fillTemplate } from '@/utils/format/strings'
+import type { LiveGroups } from '@/types/live/liveAsks'
+import type { ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 // Answers of the reminder question
 const YES = 'yes'

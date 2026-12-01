@@ -17,8 +17,8 @@ import type { GolfPaint } from '@/composites/play/golf/scene/decor/paint'
 import type { GolfCup as GolfCupSpot, GolfHazard, GolfHole } from '@/core/lib/play/golf'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfSurfaces } from '@/utils/constants/play'
-import type { GolfSurfaceName } from '@/utils/constants/play'
+import { GolfSurfaces } from '@/utils/constants/games/play'
+import type { GolfSurfaceName } from '@/utils/constants/games/play'
 
 const { render } = GOLF_SETTINGS
 const { cup, pole, flag, glass } = GOLF_SCENE

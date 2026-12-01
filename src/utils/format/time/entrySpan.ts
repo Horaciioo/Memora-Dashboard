@@ -1,4 +1,4 @@
-import { timeOf, toDayKey } from '@/utils/format/calendar'
+import { timeOf, toDayKey } from '@/utils/format/domains/calendar'
 import { formatDay, formatDayRange } from '@/utils/format/time/dates'
 
 /**

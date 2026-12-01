@@ -4,7 +4,7 @@ import { PlayGameLogo } from '@/composites/play/brand/PlayGameLogo'
 import { PlayEmpty } from '@/composites/play/shared/PlayEmpty'
 import { fillPlayMessage, PLAY_CARD_COPY, PLAY_GAMES, PLAY_MOBILE_COPY } from '@/declarations/play'
 import { PLAY_CARD } from '@/declarations/ui/variants'
-import type { PlayCardView } from '@/types/play'
+import type { PlayCardView } from '@/types/games/play'
 import { formatSince } from '@/utils/format/time/dates'
 
 // Colour of each outcome

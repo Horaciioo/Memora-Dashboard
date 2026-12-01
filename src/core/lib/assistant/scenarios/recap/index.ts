@@ -10,7 +10,7 @@ import {
 import { menu, settle, settleAnswer, todosOf } from '@/core/lib/assistant/scenarios/recap/settle'
 import { chaptersOf } from '@/core/lib/recap/compose'
 import { greetingFor } from '@/core/lib/recap/greeting'
-import { varied } from '@/core/lib/assistant/variants'
+import { varied } from '@/core/lib/assistant/language/variants'
 import type { RecapChapter } from '@/core/lib/recap/compose'
 import { useRecapAgenda } from '@/core/store/recapAgenda'
 import { useRecapStore } from '@/core/store/recap'
@@ -23,10 +23,10 @@ import {
 import type { RecapChapterName } from '@/declarations/recap/chapters'
 import { RECAP_TALK_COPY as COPY } from '@/declarations/assistant/scenarios/recapTalk'
 import { RECAP_VARIANTS } from '@/declarations/assistant/variants/recap'
-import type { Recap } from '@/types/recap'
-import type { Scenario, ScenarioLine, ScenarioMove, ScenarioStep } from '@/types/scenario'
+import type { Recap } from '@/types/organisation/recap'
+import type { Scenario, ScenarioLine, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
 import { DAY_MS } from '@/utils/constants/time'
-import { fillTemplate } from '@/utils/format/strings'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 // Window kept by the store read again, or the last days when none was seen
 const loadRecap = async (): Promise<Recap> => {

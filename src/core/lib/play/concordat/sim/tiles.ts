@@ -2,8 +2,8 @@ import { settleBuildingOnCapture } from '@/core/lib/play/concordat/buildings/cap
 import { neighborsOf, NEIGHBOR_SLOTS } from '@/core/lib/play/concordat/map'
 import { TERRAIN_INCOME } from '@/core/lib/play/concordat/sim/tables'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 const near = new Int32Array(NEIGHBOR_SLOTS)
 const ring = new Int32Array(NEIGHBOR_SLOTS)

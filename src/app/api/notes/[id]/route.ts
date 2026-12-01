@@ -1,6 +1,6 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { noteWriter, pinNote, removeNote } from '@/core/services/members/MemberFileService'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const PATCH = createProtectedRoute({
   permission: Permissions.MemberNoteWrite,

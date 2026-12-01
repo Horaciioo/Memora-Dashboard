@@ -4,8 +4,8 @@ import { prisma } from '@/core/lib/db'
 import { coveringAbsenceFilter } from '@/core/services/absences/AbsenceService/shape'
 import { ABSENCE_COPY } from '@/declarations/absences/copy'
 import { NOTIFICATION_SETTINGS } from '@/declarations/configurations/settings'
-import type { MentionOption } from '@/types/mentions'
-import { AbsenceKinds } from '@/utils/constants/workflow'
+import type { MentionOption } from '@/types/people/mentions'
+import { AbsenceKinds } from '@/utils/constants/organisation/workflow'
 
 /**
  * Members a remark can name, the closest names first

@@ -1,7 +1,7 @@
 'use client'
 
-import { resolveVoteCommand } from '@/core/lib/modview/votes'
-import type { VoteDialog } from '@/core/lib/modview/votes'
+import { resolveVoteCommand } from '@/core/lib/modview/votes/votes'
+import type { VoteDialog } from '@/core/lib/modview/votes/votes'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import {
@@ -9,14 +9,14 @@ import {
   parseChatCommand,
   rememberRung,
   writeRungCommand,
-} from '@/core/lib/modview/commands'
-import type { PanelMemory } from '@/core/lib/modview/commands'
+} from '@/core/lib/modview/chat/commands'
+import type { PanelMemory } from '@/core/lib/modview/chat/commands'
 import { gateIntent } from '@/core/lib/modview/gate'
 import { MODVIEW_COMMAND_COPY, MODVIEW_PANEL_COPY } from '@/declarations/modview/copy'
-import type { ActContext, Chatter, ModViewDriver, ModViewIntent } from '@/types/modview'
-import type { SanctionOffenseCard } from '@/types/sanctions'
-import { SanctionKinds } from '@/utils/constants/moderation'
-import type { PermissionName } from '@/utils/constants/permissions'
+import type { ActContext, Chatter, ModViewDriver, ModViewIntent } from '@/types/live/modview'
+import type { SanctionOffenseCard } from '@/types/live/sanctions'
+import { SanctionKinds } from '@/utils/constants/live/moderation'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 // Gestures that settle what was suggested about a viewer
 const SETTLING_KINDS: ModViewIntent['kind'][] = ['delete', 'warn', 'timeout', 'ban']

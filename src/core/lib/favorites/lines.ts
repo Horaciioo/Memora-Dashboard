@@ -1,7 +1,7 @@
 import { NAVIGATION } from '@/declarations/navigation'
 import { PAGES_COPY } from '@/declarations/pages/copy'
-import type { IconName } from '@/declarations/ui/icons'
-import type { PageSummary } from '@/types/pages'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { PageSummary } from '@/types/content/pages'
 
 /**
  * Line of the home favorites box

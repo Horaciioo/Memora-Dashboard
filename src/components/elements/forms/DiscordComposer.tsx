@@ -4,17 +4,17 @@ import { useMemo, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { BROADCAST_MENTIONS } from '@/declarations/discord/registries'
 import { accentPaint } from '@/declarations/ui/theme'
 import { DISCORD_MESSAGE } from '@/declarations/ui/variants'
 import { WORK_DISCORD_COPY } from '@/declarations/work/copy'
-import type { FieldOption } from '@/types/forms'
+import type { FieldOption } from '@/types/content/forms'
 import { cn } from '@/utils/classnames'
-import type { MentionEntry } from '@/utils/format/discord'
-import { toDisplay, toRaw } from '@/utils/format/discord'
+import type { MentionEntry } from '@/utils/format/domains/discord'
+import { toDisplay, toRaw } from '@/utils/format/domains/discord'
 import { caretSpot } from '@/utils/format/chat/caret'
-import { foldText } from '@/utils/format/strings'
+import { foldText } from '@/utils/format/text/strings'
 
 // Menu footprint, width and the room it needs
 const MENU_WIDTH = 288

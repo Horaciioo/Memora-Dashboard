@@ -1,11 +1,11 @@
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
-import { InlineMarkdown, Markdown } from '@/components/elements/display/Markdown'
+import { InlineMarkdown, Markdown } from '@/components/elements/display/text/Markdown'
 import { Toggle } from '@/components/elements/forms/inputs/Toggle'
 import { UNBAN_COPY, UNBAN_PUBLIC_COPY } from '@/declarations/unban/copy'
 import { ONBOARDING_STYLES, UNBAN_PUBLIC_STYLES, UNBAN_SHELL_STYLES } from '@/declarations/ui/variants'
-import type { FieldDefinition, FieldValue, FormValues } from '@/types/forms'
-import type { UnbanIdentityView } from '@/types/unban'
+import type { FieldDefinition, FieldValue, FormValues } from '@/types/content/forms'
+import type { UnbanIdentityView } from '@/types/live/unban'
 
 export interface IntakeIntroProps {
   intro?: string

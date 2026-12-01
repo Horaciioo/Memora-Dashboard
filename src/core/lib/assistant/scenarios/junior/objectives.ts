@@ -1,14 +1,14 @@
 import { apiPatch, apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import { extractDue } from '@/core/lib/assistant/dates'
-import { tokenize } from '@/core/lib/assistant/normalize'
+import { extractDue } from '@/core/lib/assistant/language/dates'
+import { tokenize } from '@/core/lib/assistant/language/normalize'
 import { failure } from '@/core/lib/assistant/scenarios/failure'
 import { readDossier, readObjectives } from '@/core/lib/assistant/scenarios/junior/data'
 import { JUNIOR_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/junior'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
-import { ObjectiveStatuses } from '@/utils/constants/hierarchy'
-import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/scenario'
-import { fillTemplate, foldText } from '@/utils/format/strings'
+import { ObjectiveStatuses } from '@/utils/constants/access/hierarchy'
+import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate, foldText } from '@/utils/format/text/strings'
 
 // Words that leave the date empty
 const NONE = new Set(['aucune', 'aucun', 'rien', 'non', 'pas'])

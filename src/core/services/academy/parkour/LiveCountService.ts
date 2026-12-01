@@ -3,9 +3,9 @@ import 'server-only'
 import { countAccompaniedLives } from '@/core/lib/academy/lives'
 import { prisma } from '@/core/lib/db'
 import { syncStages } from '@/core/services/academy/parkour/ParkourService'
-import { AcademyJuniorStatuses, AcademySessionStatuses } from '@/utils/constants/hierarchy'
-import type { LiveStatusName } from '@/utils/constants/lives'
-import type { AttendanceStatusName } from '@/utils/constants/workflow'
+import { AcademyJuniorStatuses, AcademySessionStatuses } from '@/utils/constants/access/hierarchy'
+import type { LiveStatusName } from '@/utils/constants/live/lives'
+import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 /**
  * Recount the lives of every running junior among some accounts
  * @param {string[]} accountIds - Accounts whose count may have moved

@@ -11,7 +11,7 @@ import {
   standing,
 } from '@/core/services/play/naval/NavalTable'
 import type { NavalTable } from '@/core/services/play/naval/NavalTable'
-import { NavalModes, NavalPhases, NavalResults } from '@/utils/constants/play'
+import { NavalModes, NavalPhases, NavalResults } from '@/utils/constants/games/play'
 
 /**
  * Rounds of the bracket in play

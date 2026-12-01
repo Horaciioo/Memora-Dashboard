@@ -6,7 +6,7 @@ import { PlayEndRing } from '@/composites/play/results/end/PlayEndRing'
 import { PlayXpBar } from '@/composites/play/results/xp/PlayXpBar'
 import { PlayMedal } from '@/composites/play/shared/PlayMedal'
 import { usePlayCountUp } from '@/core/hooks/interaction/state/play/usePlayCountUp'
-import type { PlayEndSummary } from '@/core/lib/play/endStats'
+import type { PlayEndSummary } from '@/core/lib/play/progress/endStats'
 import {
   fillPlayMessage,
   lobbySkinOf,
@@ -19,8 +19,8 @@ import {
   PLAY_XP_TIMING,
 } from '@/declarations/play'
 import { PLAY_END_PAGE, PLAY_XP } from '@/declarations/ui/variants'
-import type { PlayEndCareer, PlayRewardView } from '@/types/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayEndCareer, PlayRewardView } from '@/types/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
 export interface PlayEndMeProps {

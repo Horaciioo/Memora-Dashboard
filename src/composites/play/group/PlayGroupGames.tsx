@@ -1,10 +1,10 @@
 'use client'
 
 import { PlayGameArt } from '@/composites/play/brand/PlayGameArt'
-import { usePlayGroup } from '@/core/hooks/data/play/usePlayGroup'
+import { usePlayGroup } from '@/core/hooks/data/play/social/usePlayGroup'
 import { PLAY_GAMES } from '@/declarations/play'
 import { PLAY_CREW, PLAY_GROUP } from '@/declarations/ui/variants'
-import type { PlayGroupView } from '@/types/play'
+import type { PlayGroupView } from '@/types/games/play'
 
 /**
  * Tray of games above the composer, one tap opens a table for the group

@@ -17,7 +17,7 @@ const report = (model: string, operation: string, elapsed: number): void => {
     `[prisma] slow ${model}.${operation} ${Math.round(elapsed)}ms request=${requestId ?? '-'}`
   )
 
-  void import('@/core/services/system/ErrorEventService').then(({ recordError }) =>
+  void import('@/core/services/system/monitoring/ErrorEventService').then(({ recordError }) =>
     recordError({
       severity: 'WARNING',
       source: 'PRISMA',
@@ -46,7 +46,7 @@ export const nexusQueryExtension = Prisma.defineExtension({
           return await query(args)
         } catch (error) {
           OBSERVABILITY.prisma.add(`${model}.${operation}`, performance.now() - startedAt, true)
-          void import('@/core/services/system/ErrorEventService').then(({ recordError }) =>
+          void import('@/core/services/system/monitoring/ErrorEventService').then(({ recordError }) =>
             recordError({
               severity: 'ERROR',
               source: 'PRISMA',

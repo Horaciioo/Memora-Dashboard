@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { readOrigin } from '@/core/lib/http/requestOrigin'
-import { publishLive } from '@/core/lib/lives/bus'
+import { publishLive } from '@/core/lib/lives/chat/bus'
 import { PAGE_TOPICS } from '@/declarations/pages/topics'
 import type { PageStreamEvent } from '@/declarations/pages/topics'
 

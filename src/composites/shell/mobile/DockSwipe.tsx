@@ -9,7 +9,7 @@ import { useDockEntries } from '@/core/hooks/pwa'
 import { isInField, isInScroller } from '@/core/lib/gestures/scroller'
 import { ROUTES } from '@/declarations/navigation'
 import { DOCK_HOME_PATH } from '@/declarations/pwa/dock'
-import type { ViewContext } from '@/types/access'
+import type { ViewContext } from '@/types/people/access'
 
 // Unbounded travel
 const FAR = 10000

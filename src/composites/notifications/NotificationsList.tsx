@@ -1,7 +1,7 @@
 import { NotificationItem } from '@/composites/notifications/NotificationItem'
 import { NOTIFICATION_SETTINGS } from '@/declarations/configurations/settings'
 import { NOTIFICATION_STYLES } from '@/declarations/ui/variants'
-import type { NotificationEntry } from '@/types/notifications'
+import type { NotificationEntry } from '@/types/content/notifications'
 
 export interface NotificationsListProps {
   entries: NotificationEntry[]

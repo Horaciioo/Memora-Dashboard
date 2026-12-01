@@ -6,7 +6,7 @@ import { apiPut } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { TEAM_COPY } from '@/declarations/teams/copy'
-import type { CreatorTeamData } from '@/types/teams'
+import type { CreatorTeamData } from '@/types/people/teams'
 
 /**
  * Functions of a creator and their mutations

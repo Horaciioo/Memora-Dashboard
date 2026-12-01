@@ -4,8 +4,8 @@ import { failure } from '@/core/lib/assistant/scenarios/failure'
 import { announcedLives, platformName, whenOf } from '@/core/lib/assistant/scenarios/live/shared'
 import { LIVE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/live'
 import { SCENARIO_COPY } from '@/declarations/assistant/scenarios/shared'
-import type { ScenarioStep } from '@/types/scenario'
-import { capitalizeFirstLetter, fillTemplate } from '@/utils/format/strings'
+import type { ScenarioStep } from '@/types/organisation/scenario'
+import { capitalizeFirstLetter, fillTemplate } from '@/utils/format/text/strings'
 
 /**
  * Find which live to remove

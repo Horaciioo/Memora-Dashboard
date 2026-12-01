@@ -1,12 +1,12 @@
 'use client'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { ONBOARDING_DISCORD_COPY } from '@/declarations/onboarding/copy'
 import { INTEGRATION_ERRORS, type IntegrationErrorName } from '@/declarations/onboarding/failures'
 import { ONBOARDING_STYLES } from '@/declarations/ui/variants'
-import type { IntegrationClaimView } from '@/types/onboarding'
+import type { IntegrationClaimView } from '@/types/people/onboarding'
 
 // Heading and body of each refusal
 const FAILURE_COPY: Record<IntegrationErrorName, { title: string; body: string }> = {

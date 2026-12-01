@@ -9,7 +9,7 @@ import {
   GONE_MEMBER_STATUSES,
   MemberRoles,
   MemberStatuses,
-} from '@/utils/constants/hierarchy'
+} from '@/utils/constants/access/hierarchy'
 
 /**
  * Read the junior function a trade trains through

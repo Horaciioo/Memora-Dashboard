@@ -37,9 +37,9 @@ import type { GolfTable } from '@/core/services/play/golf/lookups'
 import { PLAY_ERRORS } from '@/declarations/play'
 import { GOLF_POWERS, GolfPowerTargets } from '@/declarations/play/golf/powers'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import type { EngineSession, EngineStep } from '@/types/play'
-import { GolfPowers } from '@/utils/constants/play'
-import type { GolfPowerName } from '@/utils/constants/play'
+import type { EngineSession, EngineStep } from '@/types/games/play'
+import { GolfPowers } from '@/utils/constants/games/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**

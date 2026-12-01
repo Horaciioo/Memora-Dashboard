@@ -1,15 +1,15 @@
 import { createRegistry } from '@/core/lib/registry'
 import { NavigationViews } from '@/declarations/navigation'
 import type { NavigationViewName } from '@/declarations/navigation'
-import { MemberRoles, MemberStatuses, AcademyPeriods } from '@/utils/constants/hierarchy'
+import { MemberRoles, MemberStatuses, AcademyPeriods } from '@/utils/constants/access/hierarchy'
 import type {
   AcademyPeriodName,
   MemberRoleName,
   MemberStatusName,
-} from '@/utils/constants/hierarchy'
-import { Permissions, PermissionsList } from '@/utils/constants/permissions'
-import type { PermissionName } from '@/utils/constants/permissions'
-import type { IconName } from '@/declarations/ui/icons'
+} from '@/utils/constants/access/hierarchy'
+import { Permissions, PermissionsList } from '@/utils/constants/access/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
  * Hierarchy level metadata

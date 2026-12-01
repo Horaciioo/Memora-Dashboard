@@ -4,7 +4,7 @@ import { composeAgenda } from '@/core/lib/assistant/agenda/compose'
 import { readAgendaFacts } from '@/core/services/assistant/point/sources'
 import { speak } from '@/core/services/assistant/reply'
 import type { Resolver } from '@/core/services/assistant/reply'
-import type { AgendaFocus, AgendaSpan } from '@/types/agenda'
+import type { AgendaFocus, AgendaSpan } from '@/types/organisation/agenda'
 import { instantToWall } from '@/utils/format/time/zone'
 
 /**

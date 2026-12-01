@@ -7,9 +7,9 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { feedbackTitle } from '@/declarations/ui/copy'
 import { BOARD_ENTITY_COPY, SELECTION_ENTITY } from '@/declarations/work/copy'
-import type { BoardItem } from '@/components/structures/data/KanbanBoard'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import type { WorkflowScopeName } from '@/utils/constants/workflow'
+import type { BoardItem } from '@/components/structures/data/lists/KanbanBoard'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import type { WorkflowScopeName } from '@/utils/constants/organisation/workflow'
 
 /**
  * Endpoints backing one board

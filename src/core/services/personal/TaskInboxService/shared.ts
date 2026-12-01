@@ -7,7 +7,7 @@ import {
 } from '@/declarations/academy/guides'
 import type { PimDestinationName } from '@/declarations/academy/guides'
 import { ROUTES } from '@/declarations/navigation'
-import type { HomeTask } from '@/types/personal'
+import type { HomeTask } from '@/types/people/personal'
 
 /**
  * Build a task pointing at a declared destination

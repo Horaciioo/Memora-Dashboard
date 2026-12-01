@@ -1,5 +1,5 @@
-import { MailKinds } from '@/utils/constants/mail'
-import type { MailKindName } from '@/utils/constants/mail'
+import { MailKinds } from '@/utils/constants/platform/mail'
+import type { MailKindName } from '@/utils/constants/platform/mail'
 
 /**
  * Words of one mail, {name} {creator} {reference} are filled at render

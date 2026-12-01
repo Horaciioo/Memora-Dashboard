@@ -1,6 +1,6 @@
 import { boosted, slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
-import { GolfSurfaces } from '@/utils/constants/play'
+import { GolfSurfaces } from '@/utils/constants/games/play'
 
 // Gulf between the lip and the island of the hole
 const GULF = 6

@@ -1,5 +1,5 @@
 import type { StopGoCardKey } from '@/declarations/play/stopgo/cards'
-import { StopGoMoveKinds } from '@/utils/constants/play'
+import { StopGoMoveKinds } from '@/utils/constants/games/play'
 
 /**
  * Moment of a race worth an animation and a sound

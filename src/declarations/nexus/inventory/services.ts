@@ -1,4 +1,4 @@
-import type { ConfigSubject } from '@/types/infrastructure'
+import type { ConfigSubject } from '@/types/system/infrastructure'
 
 /**
  * Decision taken on one infrastructure subject

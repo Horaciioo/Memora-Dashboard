@@ -6,7 +6,7 @@ import { useFreshRelease } from '@/core/hooks/data/system/useFreshRelease'
 import { CHANGELOG_COPY } from '@/declarations/changelog/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { RELEASE_NOTICE } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
 
 export interface ReleaseNoticeProps {

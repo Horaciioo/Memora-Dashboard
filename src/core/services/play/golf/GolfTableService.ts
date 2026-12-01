@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { after, openingEnd } from '@/core/lib/play/clock'
+import { after, openingEnd } from '@/core/lib/play/visuals/clock'
 import {
   cardTotal,
   drawCourse,
@@ -16,7 +16,7 @@ import { IDLE_STEP } from '@/core/engines/play/steps'
 import { asJson, effectsOf, isEveryoneDone, withGolf } from '@/core/services/play/golf/lookups'
 import type { GolfTable } from '@/core/services/play/golf/lookups'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import type { EngineSession, EngineStep } from '@/types/play'
+import type { EngineSession, EngineStep } from '@/types/games/play'
 
 /**
  * Step that only moved the board

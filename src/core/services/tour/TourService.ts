@@ -6,9 +6,9 @@ import { socialFormFields } from '@/core/services/members/MemberFileService'
 import { isEncadrement } from '@/declarations/access/roles'
 import { GUIDE_KEYS, tourPageKey } from '@/declarations/academy/welcome'
 import { TOUR_SETTINGS } from '@/declarations/configurations/settings'
-import { WELCOMES_EVERY_ACCOUNT } from '@/declarations/system/environments'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import type { TourCreator, TourState } from '@/types/tour'
+import { WELCOMES_EVERY_ACCOUNT } from '@/declarations/system/infrastructure/environments'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
+import type { TourCreator, TourState } from '@/types/organisation/tour'
 
 // Fields the visit reads on a creator
 const CREATOR_SELECT = { name: true, avatarUrl: true, bannerUrl: true } as const

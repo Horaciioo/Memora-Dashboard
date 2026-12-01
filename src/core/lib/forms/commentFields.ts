@@ -1,6 +1,6 @@
 import { COMMENT_COPY } from '@/declarations/ui/copy/comments'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
-import type { FieldDefinition } from '@/types/forms'
+import type { FieldDefinition } from '@/types/content/forms'
 
 /**
  * Declarations of the remark form

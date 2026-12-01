@@ -9,7 +9,7 @@ import type { GolfDeckPose } from '@/core/lib/play/golf'
 import { fillPlayMessage } from '@/declarations/play/copy'
 import { GOLF_COURSES } from '@/declarations/play/golf/courses'
 import { GOLF_VOTE_COPY, GOLF_VOTE_TIMING } from '@/declarations/play/golf/vote'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { GOLF_DECK } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

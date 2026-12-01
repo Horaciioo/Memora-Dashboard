@@ -4,11 +4,11 @@ import { useMemo, useState } from 'react'
 
 import { Status } from '@/components/elements/display/Status'
 import { Input } from '@/components/elements/forms/inputs/Input'
-import { explainDetection } from '@/core/lib/modview/detection'
+import { explainDetection } from '@/core/lib/modview/moderation/detection'
 import { SANCTION_COPY } from '@/declarations/sanctions/copy'
 import { SANCTION_DETECTION_COPY } from '@/declarations/sanctions/detection'
 import { DETECTION_PANEL, OFFENSE_SHEET } from '@/declarations/ui/variants'
-import type { SanctionPanelView } from '@/types/sanctions'
+import type { SanctionPanelView } from '@/types/live/sanctions'
 
 export interface DetectionTesterProps {
   panel: SanctionPanelView

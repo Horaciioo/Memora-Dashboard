@@ -7,8 +7,8 @@ import { ROUTES } from '@/declarations/navigation'
 import { PLAY_HUB_COPY } from '@/declarations/play'
 import { useMenu } from '@/managers/front-end'
 import type { MenuItem } from '@/managers/front-end'
-import { PlayInviteRoles, PlayStatuses } from '@/utils/constants/play'
-import type { PlayStatusName } from '@/utils/constants/play'
+import { PlayInviteRoles, PlayStatuses } from '@/utils/constants/games/play'
+import type { PlayStatusName } from '@/utils/constants/games/play'
 
 /**
  * Someone a menu opens on

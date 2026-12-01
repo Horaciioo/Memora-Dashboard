@@ -1,6 +1,6 @@
 import type { PlayCelebrationItem } from '@/core/store/play/playCelebration'
 import { PLAY_CELEBRATION_COPY } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_CELEBRATION_UI, PLAY_SHOWCASE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

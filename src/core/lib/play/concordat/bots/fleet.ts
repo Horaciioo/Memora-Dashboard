@@ -1,10 +1,10 @@
 import { fleetOf, seaPath } from '@/core/lib/play/concordat/navy'
-import { intentRefusal } from '@/core/lib/play/concordat/sim/intents'
+import { intentRefusal } from '@/core/lib/play/concordat/sim/combat/intents'
 import { isOpenTarget } from '@/core/lib/play/concordat/bots/view'
 import type { ConcordatBotContext } from '@/core/lib/play/concordat/bots/view'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent, ConcordatState } from '@/types/concordat'
-import { ConcordatShipKinds, ConcordatTerrains } from '@/utils/constants/concordat'
+import type { ConcordatIntent, ConcordatState } from '@/types/games/concordat'
+import { ConcordatShipKinds, ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 const { bots, navy } = CONCORDAT
 

@@ -8,8 +8,8 @@ import {
   readProfile,
   updateProfile,
 } from '@/core/services/preferences/ProfileService'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import { summariseChange } from '@/core/services/system/changes'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import { summariseChange } from '@/core/services/system/activity/changes'
 import { PREFERENCES_COPY } from '@/declarations/preferences/copy'
 
 export const GET = createProtectedRoute({

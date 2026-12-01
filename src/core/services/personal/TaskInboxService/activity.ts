@@ -1,13 +1,13 @@
 import 'server-only'
 import { ROUTES } from '@/declarations/navigation'
 import { PERSONAL_TASK_COPY } from '@/declarations/personal/copy'
-import type { PermissionHelpers } from '@/types/auth'
-import type { HomeTask } from '@/types/personal'
-import { Permissions } from '@/utils/constants/permissions'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { HomeTask } from '@/types/people/personal'
+import { Permissions } from '@/utils/constants/access/permissions'
 import { unreadMentions } from '@/core/services/system/NotificationService'
 import { prisma } from '@/core/lib/db'
-import { WorkflowPhases } from '@/utils/constants/workflow'
-import { PlayGames } from '@/utils/constants/play'
+import { WorkflowPhases } from '@/utils/constants/organisation/workflow'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
  * Comments of a recruitment session that named the member

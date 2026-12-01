@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
 import { BOMB_BOARD_COPY } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { PLAY_HEARTS } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

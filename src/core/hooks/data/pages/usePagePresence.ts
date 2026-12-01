@@ -9,7 +9,7 @@ import { BLOCK_ID_ATTRIBUTE } from '@/core/lib/pages/schema/extensions'
 import { revealElement } from '@/core/lib/realtime/reveal'
 import { PAGE_TOPICS } from '@/declarations/pages/topics'
 import { PRESENCE_COPY } from '@/declarations/system/presence'
-import { REALTIME_SETTINGS } from '@/declarations/system/realtime'
+import { REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
 
 /**
  * Page presence with block positions

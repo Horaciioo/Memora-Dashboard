@@ -7,8 +7,8 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { PREFERENCES_COPY } from '@/declarations/preferences/copy'
 import { entityFeedback } from '@/declarations/ui/copy'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import type { ProfileDetail } from '@/types/preferences'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import type { ProfileDetail } from '@/types/people/preferences'
 
 /**
  * Own file state and its single mutation

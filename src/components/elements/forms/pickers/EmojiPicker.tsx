@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { EmojiDialog } from '@/components/elements/forms/pickers/EmojiDialog'
 import { EMOJI_COPY } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { EMOJI_PICKER_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

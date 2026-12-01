@@ -1,7 +1,7 @@
 import { MAIL_THEME } from '@/declarations/mail/config'
 import { MAIL_SHARED_COPY, MAIL_TEMPLATES } from '@/declarations/mail/copy'
 import { APP_NAME } from '@/declarations/app'
-import type { MailKindName } from '@/utils/constants/mail'
+import type { MailKindName } from '@/utils/constants/platform/mail'
 
 /**
  * Words that fill a mail

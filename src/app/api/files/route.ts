@@ -1,9 +1,9 @@
 import { forbidden, invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { storeFile } from '@/core/services/system/FileService'
+import { storeFile } from '@/core/services/system/files/FileService'
 import { FILE_COPY } from '@/declarations/ui/copy'
-import { STORAGE_BUCKETS } from '@/declarations/system/storage'
-import type { StorageBucket } from '@/types/storage'
+import { STORAGE_BUCKETS } from '@/declarations/system/infrastructure/storage'
+import type { StorageBucket } from '@/types/system/storage'
 
 export const POST = createProtectedRoute({
   status: 201,

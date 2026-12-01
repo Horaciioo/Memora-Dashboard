@@ -1,7 +1,7 @@
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { CALENDAR_STYLES } from '@/declarations/ui/variants'
 import type { AvatarSize } from '@/declarations/ui/variants/surfaces'
-import type { CalendarFace } from '@/types/calendar'
+import type { CalendarFace } from '@/types/organisation/calendar'
 import { cn } from '@/utils/classnames'
 
 export interface CalendarEntryFaceProps {

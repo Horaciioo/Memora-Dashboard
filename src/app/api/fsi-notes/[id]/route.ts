@@ -5,7 +5,7 @@ import {
   removeJuniorNote,
   updateJuniorNote,
 } from '@/core/services/academy/AcademyService'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const PATCH = createProtectedRoute({
   permission: Permissions.AcademyNoteWrite,

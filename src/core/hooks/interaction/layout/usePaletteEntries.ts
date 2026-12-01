@@ -13,7 +13,7 @@ import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import { SEARCH_SETTINGS } from '@/declarations/configurations/settings'
 import { NavigationViews, visibleNavGroups } from '@/declarations/navigation'
 import type { NavigationItem } from '@/declarations/navigation'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 import { useFeatures } from '@/managers/front-end/FeaturesManager'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 

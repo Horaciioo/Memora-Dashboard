@@ -1,13 +1,13 @@
 'use client'
 
 import { useCallback, useRef, useState } from 'react'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { CreatorPicker } from '@/composites/shell/creator/CreatorPicker'
 import { useOutsideDismiss } from '@/core/hooks/interaction/layout/overlay/useOutsideDismiss'
 import { VIEW_COPY } from '@/declarations/access/copy'
 import { CREATOR_SWITCH } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
-import type { CreatorLead } from '@/types/access'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { CreatorLead } from '@/types/people/access'
 import { cn } from '@/utils/classnames'
 
 export interface CreatorSwitchProps {

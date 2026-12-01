@@ -5,12 +5,12 @@ import { useMemo, useState } from 'react'
 import { Button } from '@/components/elements/actions/Button'
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { usePlayOnline } from '@/composites/play/mobile/PlayOnline'
-import { usePlayGroup } from '@/core/hooks/data/play/usePlayGroup'
+import { usePlayGroup } from '@/core/hooks/data/play/social/usePlayGroup'
 import { fillPlayMessage, PLAY_GROUP_COPY } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_BOX, PLAY_GROUP } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { foldText } from '@/utils/format/strings'
+import { foldText } from '@/utils/format/text/strings'
 
 export interface PlayGroupPeopleProps {
   candidates: { id: string; displayName: string; avatarUrl: string | null }[]

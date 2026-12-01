@@ -1,7 +1,7 @@
-import { AcademySessionStatuses } from '@/utils/constants/hierarchy'
-import type { AcademySessionStatusName } from '@/utils/constants/hierarchy'
-import { FINISHED_RECRUITMENT_STATUSES } from '@/utils/constants/recruitment'
-import type { RecruitmentStatusName } from '@/utils/constants/recruitment'
+import { AcademySessionStatuses } from '@/utils/constants/access/hierarchy'
+import type { AcademySessionStatusName } from '@/utils/constants/access/hierarchy'
+import { FINISHED_RECRUITMENT_STATUSES } from '@/utils/constants/organisation/recruitment'
+import type { RecruitmentStatusName } from '@/utils/constants/organisation/recruitment'
 
 // States a promotion may still be launched from
 const LAUNCHABLE_STATUSES: AcademySessionStatusName[] = [

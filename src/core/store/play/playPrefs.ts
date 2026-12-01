@@ -5,7 +5,7 @@ import { persist } from 'zustand/middleware'
 
 import { PLAY_COLUMNS } from '@/declarations/play/columns'
 import { playPrefId, playPrefInitial } from '@/declarations/play/prefs'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Play display switches, kept on the device

@@ -1,5 +1,5 @@
 import type { ExerciseKey } from '@/declarations/recruitment/questionnaire/types'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
  * Exercise of the practical part

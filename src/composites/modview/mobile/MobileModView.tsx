@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 
-import type { PageOption } from '@/components/structures/page/PageOptions'
+import type { PageOption } from '@/components/structures/page/header/PageOptions'
 import { MobileModProvider, MobileSlotProvider } from '@/composites/modview/mobile/MobileContext'
 import { MobileFeedPage } from '@/composites/modview/mobile/MobileFeedPage'
 import { MobileHeader } from '@/composites/modview/mobile/MobileHeader'
@@ -18,15 +18,15 @@ import {
 } from '@/composites/modview/mobile/MobileTeamPage'
 import type { MobileTeamPageProps } from '@/composites/modview/mobile/MobileTeamPage'
 import { useSnapPager } from '@/composites/modview/mobile/useSnapPager'
-import type { SuggestionListProps } from '@/composites/modview/SuggestionList'
+import type { SuggestionListProps } from '@/composites/modview/suggestions/SuggestionList'
 import type { ActRunner, GateCheck } from '@/composites/modview/types'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
-import { roleOf, TEAM_ROLES } from '@/declarations/modview/roles'
+import { roleOf, TEAM_ROLES } from '@/declarations/modview/settings/roles'
 import { MODVIEW_MOBILE_COPY as COPY } from '@/declarations/modview/mobile'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_MOBILE } from '@/declarations/ui/variants'
 import { useFeatures } from '@/managers/front-end/FeaturesManager'
-import type { MobilePageKey, ModViewState, ModViewWindow } from '@/types/modview'
+import type { MobilePageKey, ModViewState, ModViewWindow } from '@/types/live/modview'
 
 // Title and glyph of each page
 const PAGE_TITLES: Record<MobilePageKey, string> = {

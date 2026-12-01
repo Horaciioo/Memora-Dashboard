@@ -3,9 +3,9 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { UNBAN_COPY } from '@/declarations/unban/copy'
 import { UNBAN_STATUS_REGISTRY } from '@/declarations/unban/registries'
-import type { ChangeLine, ChangeSummary } from '@/core/services/system/changes'
-import type { EventInput } from '@/core/services/system/ActivityService'
-import type { UnbanStatusName } from '@/utils/constants/unban'
+import type { ChangeLine, ChangeSummary } from '@/core/services/system/activity/changes'
+import type { EventInput } from '@/core/services/system/activity/ActivityService'
+import type { UnbanStatusName } from '@/utils/constants/live/unban'
 import type { UnbanRequest } from '@prisma/client'
 
 // What a journal line needs of a request

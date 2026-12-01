@@ -16,12 +16,12 @@ import type {
   ConcordatStandingColumn,
   ConcordatStandingRow,
 } from '@/core/lib/play/concordat'
-import { useConcordatViewStore } from '@/core/store/play/concordatView'
+import { useConcordatViewStore } from '@/core/store/play/games/concordatView'
 import { CONCORDAT_ART } from '@/declarations/play/concordat/art'
 import { CONCORDAT_STANDINGS_COPY } from '@/declarations/play/concordat/hudCopy'
 import { CONCORDAT_TICKS_PER_SECOND } from '@/declarations/play/concordat/rules'
 import { fillPlayMessage } from '@/declarations/play/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { CONCORDAT_HUD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

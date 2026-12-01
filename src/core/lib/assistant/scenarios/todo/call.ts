@@ -4,9 +4,9 @@ import { currentOf, onward, settled, type TalkOf } from '@/core/lib/assistant/sc
 import { failure } from '@/core/lib/assistant/scenarios/failure'
 import { TODO_TALK_COPY as COPY } from '@/declarations/assistant/scenarios/todo'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
-import type { ScenarioContext, ScenarioMove, ScenarioStep } from '@/types/scenario'
-import { AttendanceStatuses } from '@/utils/constants/workflow'
-import type { AttendanceStatusName } from '@/utils/constants/workflow'
+import type { ScenarioContext, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
+import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 import { initialHours, hoursPayload } from '@/utils/format/time/hours'
 
 // Sends the roll-call answer, hours included when given

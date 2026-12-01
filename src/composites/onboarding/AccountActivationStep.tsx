@@ -7,9 +7,9 @@ import { Status } from '@/components/elements/display/Status'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
 import { ACCOUNT_ACTIVATION_COPY } from '@/declarations/onboarding/copy'
 import { INTEGRATION_STEP_STYLES } from '@/declarations/ui/variants'
-import type { AccountActivationView } from '@/types/recruitment'
+import type { AccountActivationView } from '@/types/organisation/recruitment'
 import { formatDay } from '@/utils/format/time/dates'
-import { fillTemplate } from '@/utils/format/strings'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 export interface AccountActivationStepProps {
   activation: AccountActivationView

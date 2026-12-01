@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { AccessConsole } from '@/composites/access/AccessConsole'
 import { readAccessConsole } from '@/core/services/auth/AccessConsoleService'
 import { readActiveCreator } from '@/core/lib/auth/activeCreator'
@@ -8,7 +8,7 @@ import { requirePermission } from '@/core/wrappers/requireUser'
 import { ACCESS_COPY } from '@/declarations/access/copy'
 import { ACCESS_EDITABLE } from '@/declarations/access/editing'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: ACCESS_COPY.title }
 

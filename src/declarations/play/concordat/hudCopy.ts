@@ -1,9 +1,9 @@
-import { ConcordatTargetActions, ConcordatTies } from '@/utils/constants/concordat'
+import { ConcordatTargetActions, ConcordatTies } from '@/utils/constants/games/concordat'
 import type {
   ConcordatBuildingKind,
   ConcordatTargetAction,
   ConcordatTieKind,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 /**
  * Concordat screen words

@@ -5,13 +5,13 @@ import {
   answerOwnPresence,
   moveOnRoster,
   readLiveRoster,
-} from '@/core/services/lives/RosterService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+} from '@/core/services/lives/team/RosterService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { ATTENDANCE_STATUS_REGISTRY } from '@/declarations/calendar/registries'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import { Permissions } from '@/utils/constants/permissions'
-import { AttendanceStatuses } from '@/utils/constants/workflow'
-import type { AttendanceStatusName } from '@/utils/constants/workflow'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 
 export const GET = createProtectedRoute({
   permission: Permissions.LiveRead,

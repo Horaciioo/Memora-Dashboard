@@ -1,9 +1,9 @@
 import type { PendingRollCall } from '@/core/services/calendar/attendance'
-import type { CoordinationRequest } from '@/types/lives'
-import type { MemberAbsence } from '@/types/members'
-import type { HomeEntry, HomeTask } from '@/types/personal'
-import { AbsenceStatuses } from '@/utils/constants/workflow'
-import { absenceDurationText, absenceReasonText, absenceSpan } from '@/utils/format/absences'
+import type { CoordinationRequest } from '@/types/live/lives'
+import type { MemberAbsence } from '@/types/people/members'
+import type { HomeEntry, HomeTask } from '@/types/people/personal'
+import { AbsenceStatuses } from '@/utils/constants/organisation/workflow'
+import { absenceDurationText, absenceReasonText, absenceSpan } from '@/utils/format/domains/absences'
 
 /**
  * Everything waiting on the member

@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { composeDeparture, periodOfStage } from '@/core/lib/academy/derank'
+import { composeDeparture, periodOfStage } from '@/core/lib/academy/journey/derank'
 import { prisma } from '@/core/lib/db'
 import { conflict } from '@/core/lib/errors'
 import { endParkour } from '@/core/services/academy/parkour/ParkourService'
@@ -11,7 +11,7 @@ import { notify } from '@/core/services/system/NotificationService'
 import { DEPARTURE_EMOJIS } from '@/declarations/academy/parkour'
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
 import { tradeOfFunction } from '@/declarations/reference/fixed'
-import type { MemberDeparture } from '@/types/members'
+import type { MemberDeparture } from '@/types/people/members'
 import {
   AcademyJuniorStatuses,
   DepartureKinds,
@@ -19,10 +19,10 @@ import {
   LegacyStatuses,
   MemberRoles,
   MemberStatuses,
-} from '@/utils/constants/hierarchy'
-import type { DepartureKindName } from '@/utils/constants/hierarchy'
-import { LiveStatuses } from '@/utils/constants/lives'
-import { FunctionKinds } from '@/utils/constants/workflow'
+} from '@/utils/constants/access/hierarchy'
+import type { DepartureKindName } from '@/utils/constants/access/hierarchy'
+import { LiveStatuses } from '@/utils/constants/live/lives'
+import { FunctionKinds } from '@/utils/constants/organisation/workflow'
 import type { DepartureNotice } from '@prisma/client'
 
 /**

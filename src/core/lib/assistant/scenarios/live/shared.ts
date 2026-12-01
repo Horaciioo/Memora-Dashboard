@@ -1,9 +1,9 @@
 import { apiGet } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { LIVE_PLATFORM_REGISTRY } from '@/declarations/lives/registries'
-import type { LivePlanning, LiveView } from '@/types/lives'
-import type { LivePlatformName } from '@/utils/constants/lives'
-import { LiveStatuses } from '@/utils/constants/lives'
+import type { LivePlanning, LiveView } from '@/types/live/lives'
+import type { LivePlatformName } from '@/utils/constants/live/lives'
+import { LiveStatuses } from '@/utils/constants/live/lives'
 
 /**
  * Platforms and creators a live can be planned on

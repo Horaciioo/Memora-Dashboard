@@ -1,5 +1,5 @@
 import 'server-only'
-import { readyForSecondPeriod, stageForLives } from '@/core/lib/academy/parkour'
+import { readyForSecondPeriod, stageForLives } from '@/core/lib/academy/journey/parkour'
 import { prisma } from '@/core/lib/db'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import {
@@ -19,9 +19,9 @@ import {
   AcademySessionStatuses,
   AcademyStages,
   ReviewStatuses,
-} from '@/utils/constants/hierarchy'
-import type { AcademyStageName } from '@/utils/constants/hierarchy'
-import { CalendarKinds, EventPurposes, EventVisibilities } from '@/utils/constants/workflow'
+} from '@/utils/constants/access/hierarchy'
+import type { AcademyStageName } from '@/utils/constants/access/hierarchy'
+import { CalendarKinds, EventPurposes, EventVisibilities } from '@/utils/constants/organisation/workflow'
 import { addDays, startOfDay } from '@/utils/format/time/days'
 import { loadJunior, responsablesOf } from '@/core/services/academy/parkour/ParkourService/shared'
 import type { ParkourRow } from '@/core/services/academy/parkour/ParkourService/shared'

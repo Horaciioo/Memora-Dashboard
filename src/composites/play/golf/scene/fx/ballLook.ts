@@ -3,8 +3,8 @@ import type { GolfPowerClock } from '@/composites/play/golf/scene/fx/stage'
 import { fxTimingOf } from '@/declarations/play/golf/fx'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfPowers } from '@/utils/constants/play'
-import type { GolfPowerName } from '@/utils/constants/play'
+import { GolfPowers } from '@/utils/constants/games/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 const { powers } = GOLF_SETTINGS
 const { ball, ballFx } = GOLF_SCENE

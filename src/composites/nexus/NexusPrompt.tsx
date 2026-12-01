@@ -7,7 +7,7 @@ import { completeInput } from '@/core/lib/nexus/terminal/complete'
 import { searchHistory, stepHistory } from '@/core/lib/nexus/terminal/history'
 import { NEXUS_TERMINAL_COPY } from '@/declarations/nexus/terminal'
 import { NEXUS_STYLES } from '@/declarations/ui/variants'
-import type { NexusPromptMode, RegistryView } from '@/types/nexus'
+import type { NexusPromptMode, RegistryView } from '@/types/system/nexus'
 
 export interface NexusPromptProps {
   mode: NexusPromptMode

@@ -1,4 +1,4 @@
-import { baseVersion } from '../../utils/format/version.ts'
+import { baseVersion } from '../../utils/format/domains/version.ts'
 import {
   changelogHasVersion,
   compareVersions,

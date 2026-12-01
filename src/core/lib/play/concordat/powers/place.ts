@@ -8,14 +8,14 @@ import { CONCORDAT } from '@/declarations/play/concordat/rules'
 import { startTerritory } from '@/core/lib/play/concordat/map/starts'
 import { createGaps } from '@/core/lib/play/concordat/powers/gaps'
 import type { ConcordatGaps } from '@/core/lib/play/concordat/powers/gaps'
-import type { SeededRng } from '@/core/lib/play/seeded'
-import type { ConcordatMap } from '@/types/concordat'
-import { ConcordatPowers, ConcordatTerrains } from '@/utils/constants/concordat'
+import type { SeededRng } from '@/core/lib/play/room/seeded'
+import type { ConcordatMap } from '@/types/games/concordat'
+import { ConcordatPowers, ConcordatTerrains } from '@/utils/constants/games/concordat'
 import type {
   ConcordatDifficultyName,
   ConcordatPowerName,
   ConcordatSizeName,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 const { powers, map: mapRules } = CONCORDAT
 

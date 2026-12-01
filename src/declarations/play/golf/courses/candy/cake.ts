@@ -1,6 +1,6 @@
 import { slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
-import { GolfSurfaces } from '@/utils/constants/play'
+import { GolfSurfaces } from '@/utils/constants/games/play'
 
 /**
  * Le Gâteau à étages: three tiers joined by side ramps, each with its own treat, the cup on the cherry

@@ -3,13 +3,13 @@ import 'server-only'
 import { conflict, notFound } from '@/core/lib/errors'
 import { prisma } from '@/core/lib/db'
 import type { NexusHandler } from '@/core/services/nexus/handlers/types'
-import { readRuntimeReport } from '@/core/services/system/ConsoleService'
+import { readRuntimeReport } from '@/core/services/system/monitoring/ConsoleService'
 import { SERVICE_INVENTORY } from '@/declarations/nexus/inventory'
 import { SYSTEM_COPY } from '@/declarations/nexus/modulesCopy'
 import { NEXUS_SYSTEM } from '@/declarations/nexus/modulesSettings'
 import { runtime } from '@/managers/infrastructure/Core/runtime'
-import { CONFIG_SUBJECTS } from '@/types/infrastructure'
-import type { ConfigSubject } from '@/types/infrastructure'
+import { CONFIG_SUBJECTS } from '@/types/system/infrastructure'
+import type { ConfigSubject } from '@/types/system/infrastructure'
 
 // Subject named in the path
 const subjectOf = (name: string): ConfigSubject => {

@@ -6,7 +6,7 @@ import { apiDelete } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { SECURITY_COPY } from '@/declarations/preferences/settings'
-import type { AccountSession } from '@/types/preferences'
+import type { AccountSession } from '@/types/people/preferences'
 
 /**
  * Open sessions and the two ways to close them

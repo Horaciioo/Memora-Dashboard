@@ -1,6 +1,6 @@
 import { createRegistry } from '@/core/lib/registry'
-import { DiscordIdKinds } from '@/utils/constants/discord'
-import type { DiscordIdKindName } from '@/utils/constants/discord'
+import { DiscordIdKinds } from '@/utils/constants/platform/discord'
+import type { DiscordIdKindName } from '@/utils/constants/platform/discord'
 
 /**
  * Member mention Discord reads

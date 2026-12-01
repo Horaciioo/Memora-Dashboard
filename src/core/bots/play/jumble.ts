@@ -6,7 +6,7 @@ import { wordOfLetters } from '@/core/lib/play/jumble'
 import type { jumbleView } from '@/core/services/play/jumble/JumbleViewService'
 import { JUMBLE_SETTINGS } from '@/declarations/play'
 import { PLAY_BOT_SETTINGS } from '@/declarations/play/bots'
-import type { PlayBotStrategy } from '@/types/play'
+import type { PlayBotStrategy } from '@/types/games/play'
 
 type JumbleBoardView = Awaited<ReturnType<typeof jumbleView>>
 

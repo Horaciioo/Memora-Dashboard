@@ -5,7 +5,7 @@ import { TWO_FACTOR_COPY } from '@/declarations/access/copy'
 import { SENSITIVE_FIELD_REGISTRY } from '@/declarations/access/sensitive'
 import type { SensitiveFieldName } from '@/declarations/access/sensitive'
 import { SEAL_BLOCK } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { useSeal } from '@/managers/infrastructure/Security/SealManager'
 
 export interface SealedValueProps {

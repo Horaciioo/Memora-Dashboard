@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation'
 
 import { Button } from '@/components/elements/actions/Button'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import type { ReadBlock } from '@/declarations/academy/curriculum/types'
 import { ROUTES } from '@/declarations/navigation'
 import { COURSE_READ } from '@/declarations/ui/variants'

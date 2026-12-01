@@ -4,8 +4,8 @@ import type { ReactNode } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
 import { ACTION_COPY } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODAL_HEADER } from '@/declarations/ui/variants'
 
 export interface ModalHeaderProps {

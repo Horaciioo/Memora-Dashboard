@@ -2,10 +2,10 @@ import { invalidInput } from '@/core/lib/errors'
 import { parseFormValues } from '@/core/lib/forms'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { createProject, listProjects, projectFields } from '@/core/services/work/ProjectService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { notify } from '@/core/services/system/NotificationService'
 import { workViewer } from '@/core/services/work/visibility'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.ProjectRead,

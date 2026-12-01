@@ -17,9 +17,9 @@ import {
   readCreatorIds,
 } from '@/core/services/work/shared'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
-import type { FormValues } from '@/types/forms'
-import type { ProjectDetail, ProjectSummary } from '@/types/work'
-import { WorkflowScopes } from '@/utils/constants/workflow'
+import type { FormValues } from '@/types/content/forms'
+import type { ProjectDetail, ProjectSummary } from '@/types/organisation/work'
+import { WorkflowScopes } from '@/utils/constants/organisation/workflow'
 import { PROJECT_INCLUDE, toSummary } from '@/core/services/work/ProjectService/shape'
 import { toCommunication } from '@/core/services/work/ProjectService/communications'
 

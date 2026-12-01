@@ -1,5 +1,5 @@
 import Link from '@/components/elements/navigation/AppLink'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { ROUTES } from '@/declarations/navigation'
 import { MANAGEMENT_BOARD } from '@/declarations/ui/variants'
 import type { ManagedMember } from '@/types/management'

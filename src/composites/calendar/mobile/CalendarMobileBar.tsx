@@ -5,10 +5,10 @@ import type { ReactNode } from 'react'
 import { CalendarSidebar, type CalendarSidebarProps } from '@/composites/calendar/CalendarSidebar'
 import { CalendarSteps } from '@/composites/calendar/CalendarSteps'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { CALENDAR_MOBILE, FILTER_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { CalendarUnit } from '@/utils/format/calendar'
+import type { CalendarUnit } from '@/utils/format/domains/calendar'
 
 export interface CalendarMobileBarProps {
   title: string

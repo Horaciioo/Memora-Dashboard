@@ -4,10 +4,10 @@ import type { Prisma } from '@prisma/client'
 
 import { prisma } from '@/core/lib/db'
 import { isAwaitingRecruitment } from '@/core/lib/academy/recruitmentGate'
-import type { ParkourPhase } from '@/core/lib/academy/parkour'
+import type { ParkourPhase } from '@/core/lib/academy/journey/parkour'
 import { toPerson } from '@/core/services/work/shared'
-import type { SessionRecruitment, SessionSummary } from '@/types/academy'
-import type { AcademySessionStatusName } from '@/utils/constants/hierarchy'
+import type { SessionRecruitment, SessionSummary } from '@/types/training/academy'
+import type { AcademySessionStatusName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Rank of each session among those of its function

@@ -1,7 +1,7 @@
 import { prisma } from '@/core/lib/db'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { candidateFields, candidateSession, observerIdsOf } from '@/core/services/recruitment'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.RecruitmentCandidateWrite,

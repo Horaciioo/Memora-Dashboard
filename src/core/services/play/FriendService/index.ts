@@ -3,7 +3,7 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { conflict, notFound } from '@/core/lib/errors'
 import { readBodyText } from '@/core/lib/play'
-import { signalNotices } from '@/core/lib/play/signal'
+import { signalNotices } from '@/core/lib/play/visuals/signal'
 import {
   findTie,
   PERSON,
@@ -14,7 +14,7 @@ import {
   toPerson,
 } from '@/core/services/play/FriendService/shared'
 import { PLAY_ERRORS, PLAY_FRIENDS_ERRORS, PLAY_SETTINGS } from '@/declarations/play'
-import type { PlayFriendFound, PlayFriendsState } from '@/types/play'
+import type { PlayFriendFound, PlayFriendsState } from '@/types/games/play'
 
 // Fields of a friend
 const WITH_PEOPLE = {

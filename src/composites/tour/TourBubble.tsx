@@ -7,9 +7,9 @@ import { useViewportSize } from '@/core/hooks/interaction/layout/measure/useView
 import { placeBubble } from '@/core/lib/tour/placement'
 import { TOUR_SETTINGS } from '@/declarations/configurations/settings'
 import { TOUR_COPY } from '@/declarations/tour/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { TOUR_SPOTLIGHT } from '@/declarations/ui/variants'
-import type { TourRect } from '@/types/tour'
+import type { TourRect } from '@/types/organisation/tour'
 import { cn } from '@/utils/classnames'
 
 export interface TourBubbleProps {

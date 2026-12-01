@@ -1,5 +1,5 @@
 import { AUTH_SETTINGS } from '@/declarations/configurations/settings'
-import { optionalText } from '@/utils/format/strings'
+import { optionalText } from '@/utils/format/text/strings'
 
 /**
  * Discord endpoints the sign-in flow talks to

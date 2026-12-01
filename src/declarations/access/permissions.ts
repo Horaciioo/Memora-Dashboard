@@ -1,9 +1,9 @@
 import { createRegistry } from '@/core/lib/registry'
 import { TWO_FACTOR_COPY } from '@/declarations/access/copy'
 import { TWO_FACTOR_SETTINGS } from '@/declarations/configurations/settings'
-import type { FieldDefinition } from '@/types/forms'
-import { PermissionGroups, PermissionsList } from '@/utils/constants/permissions'
-import type { PermissionGroup, PermissionMeta } from '@/utils/constants/permissions'
+import type { FieldDefinition } from '@/types/content/forms'
+import { PermissionGroups, PermissionsList } from '@/utils/constants/access/permissions'
+import type { PermissionGroup, PermissionMeta } from '@/utils/constants/access/permissions'
 
 // A fallback code is the longest thing the field ever takes
 const RECOVERY_CODE_LENGTH = TWO_FACTOR_SETTINGS.recoveryCodeBytes * 2

@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 
-import { pickForHour } from '@/core/lib/assistant/hello'
+import { pickForHour } from '@/core/lib/assistant/talk/hello'
 import { useAssistantDock } from '@/core/store/assistantDock'
 import { ASSISTANT_WELCOMES } from '@/declarations/assistant/copy'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'

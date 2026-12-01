@@ -1,9 +1,9 @@
 import { createStreamRoute } from '@/core/lib/http/route'
-import { liveStreamOf } from '@/core/lib/lives/stream'
+import { liveStreamOf } from '@/core/lib/lives/chat/stream'
 import { readLive } from '@/core/services/lives/LiveService'
-import { requireChannelModerator } from '@/core/services/lives/ModViewService'
+import { requireChannelModerator } from '@/core/services/lives/modview/ModViewService'
 import { LIVE_TOPICS } from '@/declarations/lives/topics'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 // Each signal names its kind
 const openStream = liveStreamOf((payload) => {

@@ -7,8 +7,8 @@ import { readText } from '@/core/lib/forms/values'
 import { COMMENT_SHAPE, toComment } from '@/core/services/academy/juniors/CommentService'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { reachableSession } from '@/core/services/recruitment'
-import type { CommentView } from '@/types/comments'
-import type { FormValues } from '@/types/forms'
+import type { CommentView } from '@/types/content/comments'
+import type { FormValues } from '@/types/content/forms'
 
 /**
  * Read the remarks of a session, newest last

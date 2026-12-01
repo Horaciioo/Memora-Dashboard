@@ -5,7 +5,7 @@ import { useCallback, useState, useSyncExternalStore } from 'react'
 import { browserSnapshot } from '@/core/lib/pwa/browserSnapshot'
 import { isAppleMobile, isAppleOtherBrowser, isStandalone } from '@/core/lib/pwa/platform'
 import { usePwaStore } from '@/core/store/pwa'
-import type { InstallRoute } from '@/types/pwa'
+import type { InstallRoute } from '@/types/system/pwa'
 
 /**
  * How this device installs without a browser offer

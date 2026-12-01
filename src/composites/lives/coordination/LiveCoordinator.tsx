@@ -1,15 +1,15 @@
 import { useState } from 'react'
 
-import { Avatar, AvatarStack } from '@/components/elements/display/Avatar'
+import { Avatar, AvatarStack } from '@/components/elements/display/avatars/Avatar'
 import { AddRow } from '@/components/structures/inline/AddRow'
 import { LiveCoordinatorsEditor } from '@/composites/lives/coordination/LiveCoordinatorsEditor'
 import { LIVE_COPY, LIVE_COORDINATION_COPY } from '@/declarations/lives/copy'
 import { LIVE_COORDINATOR } from '@/declarations/lives/registries'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { LIVE_BOARD, LIVE_COORDINATION } from '@/declarations/ui/variants'
-import type { LiveCoordinatorSeat, LiveGap } from '@/types/lives'
+import type { LiveCoordinatorSeat, LiveGap } from '@/types/live/lives'
 import { cn } from '@/utils/classnames'
-import { CoordinationStatuses } from '@/utils/constants/lives'
+import { CoordinationStatuses } from '@/utils/constants/live/lives'
 import { formatClock } from '@/utils/format/time/dates'
 
 export interface LiveCoordinatorProps {

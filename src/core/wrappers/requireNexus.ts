@@ -15,8 +15,8 @@ import type { HostSession, NexusCaller } from '@/core/services/nexus/NexusSessio
 import { NEXUS_COPY } from '@/declarations/nexus/copy'
 import { NEXUS_PATHS } from '@/declarations/nexus/paths'
 import { isNexusConfigured } from '@/declarations/nexus/owner'
-import type { SessionUser } from '@/types/auth'
-import { cookieName } from '@/utils/constants/cookies'
+import type { SessionUser } from '@/types/people/auth'
+import { cookieName } from '@/utils/constants/access/cookies'
 import type { NexusSession } from '@prisma/client'
 
 /**

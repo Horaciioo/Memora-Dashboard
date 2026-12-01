@@ -1,7 +1,7 @@
 import { isHitCode, NavalCodes, strikesOf } from '@/core/lib/play/naval/state'
 import type { NavalShotView } from '@/core/lib/play/naval/state'
 import { NAVAL_WEAPONS } from '@/declarations/play/naval/weapons'
-import type { NavalWeaponName } from '@/utils/constants/play'
+import type { NavalWeaponName } from '@/utils/constants/games/play'
 
 /**
  * Figures of one captain

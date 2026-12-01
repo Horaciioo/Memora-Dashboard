@@ -5,8 +5,8 @@ import { usePathname } from 'next/navigation'
 import { useAssistantDock } from '@/core/store/assistantDock'
 import { ASSISTANT_COPY } from '@/declarations/assistant/copy'
 import { onPageExamples } from '@/declarations/assistant/domains'
-import { fillTemplate } from '@/utils/format/strings'
-import { Permissions } from '@/utils/constants/permissions'
+import { fillTemplate } from '@/utils/format/text/strings'
+import { Permissions } from '@/utils/constants/access/permissions'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 
 /**

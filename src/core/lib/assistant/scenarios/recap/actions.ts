@@ -3,7 +3,7 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import type { GuideAction } from '@/core/store/recapGuide'
 import { RECAP_ACTION_COPY as COPY } from '@/declarations/assistant/scenarios/recapActions'
 import type { NotificationTargetName } from '@/declarations/notifications/targets'
-import { AttendanceStatuses } from '@/utils/constants/workflow'
+import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
 
 /**
  * What Memora offers to do in the member's place for one record

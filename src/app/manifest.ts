@@ -5,7 +5,7 @@ import { APP_DESCRIPTION } from '@/declarations/app'
 import { ROUTES, SEGMENT_LABELS } from '@/declarations/navigation'
 import { INSTALL_COPY } from '@/declarations/pwa/copy'
 import { DOCK_HOME_PATH } from '@/declarations/pwa/dock'
-import { APP_ENVIRONMENT } from '@/declarations/system/environments'
+import { APP_ENVIRONMENT } from '@/declarations/system/infrastructure/environments'
 import { PWA_ICONS, PWA_ICON_SIZES, PWA_SHORTCUTS } from '@/declarations/pwa/manifest'
 
 const IS_DEV = APP_ENVIRONMENT === 'dev'

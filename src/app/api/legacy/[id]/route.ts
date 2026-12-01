@@ -2,9 +2,9 @@ import { forbidden, invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { decideTrack, readTrack } from '@/core/services/academy/legacy/LegacyService'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import { LegacyStatuses } from '@/utils/constants/hierarchy'
-import type { LegacyStatusName } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
+import { LegacyStatuses } from '@/utils/constants/access/hierarchy'
+import type { LegacyStatusName } from '@/utils/constants/access/hierarchy'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 // Outcomes a running track can be closed on
 const DECISIONS: LegacyStatusName[] = [

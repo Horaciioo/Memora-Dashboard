@@ -14,7 +14,7 @@ import type { ResolvedQuestion } from '@/core/lib/recruitment/questionnaire'
 import { EXERCISE_COPY } from '@/declarations/recruitment/exerciseCopy'
 import type { ContextLevel } from '@/declarations/recruitment/questionnaire'
 import { EXERCISE_STYLES } from '@/declarations/ui/variants'
-import type { AnswerState } from '@/types/recruitment'
+import type { AnswerState } from '@/types/organisation/recruitment'
 
 export interface WrittenExerciseProps {
   question: ResolvedQuestion

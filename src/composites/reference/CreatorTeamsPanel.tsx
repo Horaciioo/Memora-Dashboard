@@ -9,8 +9,8 @@ import { CreatorMemberBox } from '@/composites/reference/CreatorMemberBox'
 import { useCreatorTeams } from '@/core/hooks/data/people/useCreatorTeams'
 import { TEAM_COPY } from '@/declarations/teams/copy'
 import { CREATOR_FILE } from '@/declarations/ui/blocks'
-import type { FieldOption } from '@/types/forms'
-import type { CreatorTeamData } from '@/types/teams'
+import type { FieldOption } from '@/types/content/forms'
+import type { CreatorTeamData } from '@/types/people/teams'
 
 export interface CreatorTeamsPanelProps {
   youtuberId: string

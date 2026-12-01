@@ -11,8 +11,8 @@ import {
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { FORM_GROUPS } from '@/declarations/ui/copy'
 import { TASK_FIELD_COPY, TASK_FIELD_INFO } from '@/declarations/work/copy'
-import type { FieldDefinition, FormValues } from '@/types/forms'
-import { WorkflowScopes } from '@/utils/constants/workflow'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
+import { WorkflowScopes } from '@/utils/constants/organisation/workflow'
 
 /**
  * Build the task form declarations

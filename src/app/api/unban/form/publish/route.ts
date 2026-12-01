@@ -1,6 +1,6 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { publishDraft } from '@/core/services/unban/UnbanFormService'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.UnbanManage,

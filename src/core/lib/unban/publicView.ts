@@ -1,8 +1,8 @@
 import { decryptField } from '@/core/lib/crypto'
 import { answerText, readAnswers } from '@/core/lib/unban/answers'
 import { UNBAN_STATUS_REGISTRY } from '@/declarations/unban/registries'
-import type { PublicRequestView } from '@/types/unban'
-import type { UnbanStatusName } from '@/utils/constants/unban'
+import type { PublicRequestView } from '@/types/live/unban'
+import type { UnbanStatusName } from '@/utils/constants/live/unban'
 
 /**
  * Columns of a request the public view reads, and no others

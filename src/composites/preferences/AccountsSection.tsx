@@ -15,14 +15,14 @@ import { LINK_RESULT, accountPageOf } from '@/declarations/platforms/link'
 import { ACCOUNT_NAME_COPY, PLATFORM_ACCOUNT_COPY } from '@/declarations/platforms/copy'
 import { platformLogoOf } from '@/declarations/platforms/logos'
 import { SECURITY_LIST } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BUTTON_STYLES } from '@/declarations/ui/variants'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
 import type { MenuItem } from '@/managers/front-end'
-import type { PlatformLinkView } from '@/types/platforms'
+import type { PlatformLinkView } from '@/types/content/platforms'
 import { cn } from '@/utils/classnames'
-import { LivePlatforms } from '@/utils/constants/lives'
-import type { LivePlatformName } from '@/utils/constants/lives'
+import { LivePlatforms } from '@/utils/constants/live/lives'
+import type { LivePlatformName } from '@/utils/constants/live/lives'
 
 // Where each platform starts its link
 const LINK_ROUTES: Record<LivePlatformName, string> = {

@@ -2,8 +2,8 @@ import { PlayEndFinale } from '@/composites/play/results/end/PlayEndFinale'
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { PLAY_END_COPY } from '@/declarations/play'
 import { PLAY_END_PAGE } from '@/declarations/ui/variants'
-import type { PlayEndReport } from '@/types/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayEndReport } from '@/types/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Announcement before the page builds: the title slams in, then the winner is named

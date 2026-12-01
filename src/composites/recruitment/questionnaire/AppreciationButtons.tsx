@@ -1,9 +1,9 @@
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { QUESTIONNAIRE_COPY } from '@/declarations/recruitment/questionnaireCopy'
 import { INTERVIEW } from '@/declarations/ui/variants'
-import type { AnswerState } from '@/types/recruitment'
-import { AnswerAppreciations } from '@/utils/constants/recruitment'
+import type { AnswerState } from '@/types/organisation/recruitment'
+import { AnswerAppreciations } from '@/utils/constants/organisation/recruitment'
 import { cn } from '@/utils/classnames'
 
 export interface AppreciationButtonsProps {

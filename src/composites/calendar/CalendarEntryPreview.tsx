@@ -4,9 +4,9 @@ import { createPortal } from 'react-dom'
 
 import { CalendarEntryFace } from '@/composites/calendar/CalendarEntryFace'
 import { CALENDAR_SOURCE_REGISTRY } from '@/declarations/calendar/registries'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { CALENDAR_STYLES } from '@/declarations/ui/variants'
-import type { CalendarEntry } from '@/types/calendar'
+import type { CalendarEntry } from '@/types/organisation/calendar'
 import { entrySpan } from '@/utils/format/time/entrySpan'
 
 export interface CalendarEntryPreviewProps {

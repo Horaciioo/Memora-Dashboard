@@ -1,6 +1,6 @@
 import { measureSeed } from '@/declarations/sanctions/measures'
 import type { SanctionOffenseSeed, SanctionRungSeed } from '@/declarations/sanctions/template'
-import type { SanctionGravityName } from '@/utils/constants/moderation'
+import type { SanctionGravityName } from '@/utils/constants/live/moderation'
 
 // Where the offence is committed
 const SCOPES = {

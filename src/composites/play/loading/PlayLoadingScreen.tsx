@@ -10,7 +10,7 @@ import { usePlayLoadingProgress } from '@/core/hooks/interaction/state/play/useP
 import { APP_ASSETS } from '@/declarations/app'
 import { PLAY_GAMES, PLAY_LOADING, PLAY_LOADING_TIPS_DEFAULT } from '@/declarations/play'
 import { PLAY_LOADING_STYLES } from '@/declarations/ui/variants'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
 export interface PlayLoadingScreenProps {

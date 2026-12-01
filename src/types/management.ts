@@ -1,6 +1,6 @@
-import type { MemberAbsence, MemberTag } from '@/types/members'
-import type { MemberRoleName, MemberStatusName } from '@/utils/constants/hierarchy'
-import type { FunctionKindName } from '@/utils/constants/workflow'
+import type { MemberAbsence, MemberTag } from '@/types/people/members'
+import type { MemberRoleName, MemberStatusName } from '@/utils/constants/access/hierarchy'
+import type { FunctionKindName } from '@/utils/constants/organisation/workflow'
 
 /**
  * Member a management row speaks about

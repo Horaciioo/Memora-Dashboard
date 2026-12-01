@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { applyDiscordEvent } from '@/core/lib/replicas/discordScene'
 import type { SceneControls } from '@/core/hooks/interaction/scenes/useModViewScene'
-import type { DiscordReplicaState, DiscordSceneStep } from '@/types/replicas'
+import type { DiscordReplicaState, DiscordSceneStep } from '@/types/system/replicas'
 
 /**
  * Play a Discord scene

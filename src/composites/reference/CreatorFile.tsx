@@ -1,7 +1,7 @@
 'use client'
 
-import { Avatar } from '@/components/elements/display/Avatar'
-import { FileTabs } from '@/components/structures/page/FileTabs'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
+import { FileTabs } from '@/components/structures/page/file/FileTabs'
 import { Section } from '@/components/structures/page/Section'
 import { CreatorDesignPanel } from '@/composites/reference/CreatorDesignPanel'
 import { CreatorChannelsPanel } from '@/composites/reference/CreatorChannelsPanel'
@@ -13,10 +13,10 @@ import { REFERENCE_FIELD_COPY } from '@/declarations/reference/copy'
 import { TEAM_COPY } from '@/declarations/teams/copy'
 import { CREATOR_FILE, MEMBER_FILE } from '@/declarations/ui/blocks'
 import { LIVE_STAGE } from '@/declarations/ui/variants'
-import type { LeadAnchor } from '@/types/access'
-import type { CreatorDesign } from '@/types/design'
-import type { CreatorChannelView } from '@/types/platforms'
-import type { CreatorTeamData } from '@/types/teams'
+import type { LeadAnchor } from '@/types/people/access'
+import type { CreatorDesign } from '@/types/content/design'
+import type { CreatorChannelView } from '@/types/content/platforms'
+import type { CreatorTeamData } from '@/types/people/teams'
 
 export interface CreatorFileProps {
   youtuberId: string

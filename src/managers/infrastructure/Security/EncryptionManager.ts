@@ -4,7 +4,7 @@ import crypto from 'crypto'
 
 import type Sharding from '@/managers/infrastructure/Core/Sharding'
 import type LoggerManager from '@/managers/infrastructure/Core/LoggerManager'
-import type { EncryptionConfig, LegacyEncryptionKey } from '@/types/infrastructure'
+import type { EncryptionConfig, LegacyEncryptionKey } from '@/types/system/infrastructure'
 
 // Packed into the first two bits of the vector
 const FORMAT_VERSION = 0x02

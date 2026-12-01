@@ -1,5 +1,5 @@
 import type { GolfPadLayout, GolfPoint, GolfRailLayout } from '@/core/lib/play/golf/types'
-import { GolfSurfaces } from '@/utils/constants/play'
+import { GolfSurfaces } from '@/utils/constants/games/play'
 
 /**
  * Slab running along z

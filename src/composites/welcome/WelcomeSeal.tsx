@@ -1,6 +1,6 @@
 import { WELCOME_COPY } from '@/declarations/onboarding/welcome'
 import { WELCOME_STYLES } from '@/declarations/ui/variants'
-import { fillTemplate } from '@/utils/format/strings'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 export interface WelcomeSealProps {
   sessionName: string

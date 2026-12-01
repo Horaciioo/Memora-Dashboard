@@ -1,6 +1,6 @@
 import type { ConcordatCamera, ConcordatPlace } from '@/core/lib/play/concordat'
 import type { ConcordatClientState } from '@/core/lib/play/concordat'
-import type { ConcordatMark } from '@/core/store/play/concordatView'
+import type { ConcordatMark } from '@/core/store/play/games/concordatView'
 import type { ConcordatWarFx } from '@/composites/play/concordat/board/draw/warState'
 
 /**

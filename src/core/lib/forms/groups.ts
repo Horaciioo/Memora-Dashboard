@@ -1,7 +1,7 @@
 import { visibleFields } from '@/core/lib/forms/visibility'
 import { FORM_GROUPS } from '@/declarations/ui/copy'
-import type { IconName } from '@/declarations/ui/icons'
-import type { FieldDefinition, FormValues } from '@/types/forms'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
 
 /**
  * Icon of each form category

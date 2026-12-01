@@ -6,9 +6,9 @@ import { prisma } from '@/core/lib/db'
 import { forbidden } from '@/core/lib/errors'
 import { ADMINISTRATION_ROLES } from '@/declarations/access/roles'
 import { isRootIdentity } from '@/declarations/access/identity'
-import { GONE_MEMBER_STATUSES } from '@/utils/constants/hierarchy'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import type { CreatorLead, LeadAnchor } from '@/types/access'
+import { GONE_MEMBER_STATUSES } from '@/utils/constants/access/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
+import type { CreatorLead, LeadAnchor } from '@/types/people/access'
 
 /**
  * Anchors of one creator

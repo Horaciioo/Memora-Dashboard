@@ -7,7 +7,7 @@ import { featuredPlayers, landShareText, landTilesOf } from '@/core/lib/play/con
 import { CONCORDAT_RESULT_COPY } from '@/declarations/play/concordat/hudCopy'
 import { fillPlayMessage } from '@/declarations/play/copy'
 import { CONCORDAT_RESULT } from '@/declarations/ui/variants'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 // Nations on the podium, tribes never
 const PODIUM_SIZE = 10

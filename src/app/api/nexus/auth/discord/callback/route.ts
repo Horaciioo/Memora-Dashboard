@@ -21,8 +21,8 @@ import { NEXUS_COPY } from '@/declarations/nexus/copy'
 import { NEXUS_OWNER } from '@/declarations/nexus/owner'
 import { NEXUS_PATHS } from '@/declarations/nexus/paths'
 import { ROUTES } from '@/declarations/navigation'
-import { cookieName } from '@/utils/constants/cookies'
-import { ErrorCodes } from '@/utils/constants/errors'
+import { cookieName } from '@/utils/constants/access/cookies'
+import { ErrorCodes } from '@/utils/constants/platform/errors'
 
 export const GET = createRedirectRoute({
   rateLimit: 'signIn',

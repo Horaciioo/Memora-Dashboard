@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 // Each sticky note leans its own way
 const TILTS = [-8, 5, -3, 9, -6, 4, -10]

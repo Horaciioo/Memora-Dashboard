@@ -3,7 +3,7 @@
 import { useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { ChoiceQuestion, picksOf } from '@/composites/academy/course/exercises/ChoiceExercises'
 import { ExerciseFrame } from '@/composites/academy/course/exercises/ExerciseFrame'
 import { SceneStage } from '@/composites/academy/course/player/SceneStage'

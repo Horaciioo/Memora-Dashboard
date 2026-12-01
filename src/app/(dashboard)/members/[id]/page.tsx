@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { forbidden, notFound } from 'next/navigation'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { MemberFileTabs } from '@/composites/members/MemberFileTabs'
-import { readMemberModeration } from '@/core/services/lives/MemberModerationService'
+import { readMemberModeration } from '@/core/services/lives/modview/MemberModerationService'
 import {
   NOTE_FIELDS,
   socialFormFields,
@@ -18,15 +18,15 @@ import { BELOW_LEAD_ROLES, memberFields, readMember } from '@/core/services/memb
 import { readMemberParticipation } from '@/core/services/members/ParticipationService'
 import { readAdminState } from '@/core/services/members/admin'
 import { findCandidateFile } from '@/core/services/recruitment'
-import { readMemberActivity } from '@/core/services/system/ActivityService'
+import { readMemberActivity } from '@/core/services/system/activity/ActivityService'
 import { readPlayActivity, readPlayAdmin, readPlayPresence } from '@/core/services/play'
 import { PLAY_TARGET } from '@/declarations/play'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { MEMBER_COPY } from '@/declarations/members/copy'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import type { MemberTag } from '@/types/members'
-import { Permissions } from '@/utils/constants/permissions'
-import type { PermissionName } from '@/utils/constants/permissions'
+import type { MemberTag } from '@/types/people/members'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
  * Name the browser tab after the moderator

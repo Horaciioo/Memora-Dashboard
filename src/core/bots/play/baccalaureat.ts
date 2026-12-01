@@ -9,8 +9,8 @@ import type { BaccalaureatCategoryKey } from '@/declarations/play/baccalaureat/c
 import { BACCALAUREAT_BOT_LEXICON } from '@/declarations/play/baccalaureat/lexicon'
 import { BACCALAUREAT_BOT_EXTRA } from '@/declarations/play/baccalaureat/lexiconExtra'
 import { PLAY_BOT_SETTINGS } from '@/declarations/play/bots'
-import type { PlayBotKindName } from '@/utils/constants/play'
-import type { PlayBotMove, PlayBotStrategy } from '@/types/play'
+import type { PlayBotKindName } from '@/utils/constants/games/play'
+import type { PlayBotMove, PlayBotStrategy } from '@/types/games/play'
 
 // Latest writing moment
 const MAX_SHARE = 0.97

@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 import { mobileToneOfEntry } from '@/declarations/calendar/registries'
 import { accentColour } from '@/declarations/ui/theme'
 import { CALENDAR_MOBILE } from '@/declarations/ui/variants'
-import type { CalendarEntry } from '@/types/calendar'
+import type { CalendarEntry } from '@/types/organisation/calendar'
 
 export interface MobileDayDotsProps {
   entries: CalendarEntry[]

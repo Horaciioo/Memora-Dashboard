@@ -1,6 +1,6 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { readHistory } from '@/core/services/recruitment/HistoryService'
-import { Permissions } from '@/utils/constants/permissions'
+import { readHistory } from '@/core/services/recruitment/candidates/HistoryService'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 const SEARCH_MAX_LENGTH = 100
 

@@ -11,7 +11,7 @@ import type { ThreadIdentity } from '@/composites/welcome/WelcomeIdentity'
 import type { MemoraSpeech } from '@/core/hooks/interaction/scenes/useMemoraSpeech'
 import { WELCOME_COPY } from '@/declarations/onboarding/welcome'
 import { TOUR_CHAT } from '@/declarations/ui/variants'
-import type { TourCreator } from '@/types/tour'
+import type { TourCreator } from '@/types/organisation/tour'
 
 // Nothing to wait for here
 const NOTHING = () => undefined

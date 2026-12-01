@@ -13,10 +13,10 @@ import {
 import { ABSENCE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/absence'
 import { SCENARIO_COPY } from '@/declarations/assistant/scenarios/shared'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
-import type { ScenarioStep } from '@/types/scenario'
-import type { MemberAbsence } from '@/types/members'
-import { AbsenceStatuses } from '@/utils/constants/workflow'
-import { fillTemplate } from '@/utils/format/strings'
+import type { ScenarioStep } from '@/types/organisation/scenario'
+import type { MemberAbsence } from '@/types/people/members'
+import { AbsenceStatuses } from '@/utils/constants/organisation/workflow'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 // Words that empty the reason
 const NO_REASON = ['aucune', 'aucun', 'rien', 'non', 'supprime', 'enleve']

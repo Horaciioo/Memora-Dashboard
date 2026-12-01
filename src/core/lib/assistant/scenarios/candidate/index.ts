@@ -24,7 +24,7 @@ import {
   whoAnswer,
   whoPick,
 } from '@/core/lib/assistant/scenarios/candidate/find'
-import type { Scenario } from '@/types/scenario'
+import type { Scenario } from '@/types/organisation/scenario'
 
 /**
  * Everything Memora does to update a candidate

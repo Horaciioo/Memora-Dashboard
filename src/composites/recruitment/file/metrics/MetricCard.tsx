@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { MY_STATS } from '@/declarations/ui/variants'
 import type { MetricSentence } from '@/declarations/recruitment/copy'
 

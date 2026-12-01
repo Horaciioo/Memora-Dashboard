@@ -3,10 +3,10 @@
 import { useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
-import { usePlayGroup } from '@/core/hooks/data/play/usePlayGroup'
+import { usePlayGroup } from '@/core/hooks/data/play/social/usePlayGroup'
 import { fillPlayMessage, PLAY_GROUP_COPY } from '@/declarations/play'
 import { PLAY_CREW } from '@/declarations/ui/variants'
-import type { PlayGroupView } from '@/types/play'
+import type { PlayGroupView } from '@/types/games/play'
 import { cn } from '@/utils/classnames'
 
 /**

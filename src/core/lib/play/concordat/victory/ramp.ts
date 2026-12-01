@@ -1,6 +1,6 @@
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
 
 const { victory } = CONCORDAT
 

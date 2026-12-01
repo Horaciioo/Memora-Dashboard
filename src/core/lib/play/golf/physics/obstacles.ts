@@ -5,7 +5,7 @@ import { padByArea, padHeight, padUnder } from '@/core/lib/play/golf/physics/ter
 import type { GolfFan, GolfHazard, GolfHole, GolfPoint } from '@/core/lib/play/golf/types'
 import type { GolfWorld } from '@/core/lib/play/golf/physics/world'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfPowers, GolfSurfaces } from '@/utils/constants/play'
+import { GolfPowers, GolfSurfaces } from '@/utils/constants/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
 
 const { obstacles, powers } = GOLF_SETTINGS

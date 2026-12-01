@@ -3,8 +3,8 @@
 import type { ReactNode } from 'react'
 
 import { Tip } from '@/components/elements/feedback/Tip'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_SIDEBAR, MODVIEW_TEAM_CHAT } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

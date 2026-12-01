@@ -1,6 +1,6 @@
-import type { PermissionHelpers } from '@/types/auth'
-import type { MeetingDetail, MeetingSummary, ProjectDetail } from '@/types/work'
-import { Permissions } from '@/utils/constants/permissions'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { MeetingDetail, MeetingSummary, ProjectDetail } from '@/types/organisation/work'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * Strip the written content of a meeting

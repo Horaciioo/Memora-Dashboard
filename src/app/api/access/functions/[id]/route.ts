@@ -3,12 +3,12 @@ import { createProtectedRoute } from '@/core/lib/http/route'
 import { readAccessConsole } from '@/core/services/auth/AccessConsoleService'
 import { readLayer } from '@/core/services/auth/AccessGuard'
 import { deleteJobFunction, readKind, updateJobFunction } from '@/core/services/auth/RolesService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { ACCESS_EDITABLE } from '@/declarations/access/editing'
 import { ACCESS_CATEGORY_REGISTRY, readCategory } from '@/declarations/access/categories'
-import { MemberRoles } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
-import { optionalText } from '@/utils/format/strings'
+import { MemberRoles } from '@/utils/constants/access/hierarchy'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { optionalText } from '@/utils/format/text/strings'
 
 export const PUT = createProtectedRoute({
   permission: Permissions.AccessManage,

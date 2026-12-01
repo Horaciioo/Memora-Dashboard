@@ -1,5 +1,5 @@
 import { MY_STATS_COPY } from '@/declarations/recruitment/copy'
-import { ILLUSTRATIONS } from '@/declarations/ui/illustrations'
+import { ILLUSTRATIONS } from '@/declarations/ui/decor/illustrations'
 import { MY_STATS } from '@/declarations/ui/variants'
 
 /**

@@ -1,6 +1,6 @@
 import { OutcomeNames } from '@/declarations/reference/fixed'
-import { AnswerAppreciations, RecruitmentOwners } from '@/utils/constants/recruitment'
-import type { AnswerAppreciationName } from '@/utils/constants/recruitment'
+import { AnswerAppreciations, RecruitmentOwners } from '@/utils/constants/organisation/recruitment'
+import type { AnswerAppreciationName } from '@/utils/constants/organisation/recruitment'
 
 /**
  * Step every campaign closes on — the moment the integration form is handed out.

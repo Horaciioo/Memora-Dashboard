@@ -9,7 +9,7 @@ import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { useMentionMarksStore } from '@/core/store/mentionMarks'
 import { NOTIFICATION_SETTINGS } from '@/declarations/configurations/settings'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
-import type { CommentView } from '@/types/comments'
+import type { CommentView } from '@/types/content/comments'
 import { readMentions } from '@/utils/format/chat/mentions'
 
 /**

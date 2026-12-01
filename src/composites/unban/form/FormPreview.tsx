@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { FormRenderer } from '@/components/structures/data/FormRenderer'
 import { UnbanShell } from '@/composites/unban/public/UnbanShell'
 import { fillCreator } from '@/core/lib/academy/creator'
@@ -11,7 +11,7 @@ import { UNBAN_PUBLIC_COPY } from '@/declarations/unban/copy'
 import { UNBAN_SCREEN_COPY } from '@/declarations/unban/screen'
 import { UNBAN_SHELL_STYLES } from '@/declarations/ui/variants'
 import type { UnbanFormSnapshot } from '@/declarations/unban/form'
-import type { FieldOption, FieldValue, FormValues } from '@/types/forms'
+import type { FieldOption, FieldValue, FormValues } from '@/types/content/forms'
 
 export interface FormPreviewProps {
   snapshot: UnbanFormSnapshot

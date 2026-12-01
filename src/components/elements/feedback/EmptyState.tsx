@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { EmptyAsk } from '@/components/elements/feedback/EmptyAsk'
-import { ILLUSTRATIONS, type IllustrationName } from '@/declarations/ui/illustrations'
+import { ILLUSTRATIONS, type IllustrationName } from '@/declarations/ui/decor/illustrations'
 import { EMPTY_STATE_STYLES } from '@/declarations/ui/variants'
 import { EMPTY_COPY } from '@/declarations/ui/copy/empty'
 import { cn } from '@/utils/classnames'

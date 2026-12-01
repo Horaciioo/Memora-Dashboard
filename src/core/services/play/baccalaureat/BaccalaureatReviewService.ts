@@ -13,7 +13,7 @@ import {
   scoreAnswers,
 } from '@/core/lib/play/baccalaureat'
 import { BACCALAUREAT_SETTINGS, PLAY_ERRORS } from '@/declarations/play'
-import type { EngineSession, EngineStep } from '@/types/play'
+import type { EngineSession, EngineStep } from '@/types/games/play'
 import { latestRound } from '@/core/services/play/baccalaureat/BaccalaureatRoundService'
 
 /**

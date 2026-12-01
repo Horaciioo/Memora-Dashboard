@@ -7,11 +7,11 @@ import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { LIVE_FIELD_COPY } from '@/declarations/lives/copy'
 import { LIVE_PLATFORMS_SOON } from '@/declarations/lives/registries'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import type { FieldDefinition, FormValues } from '@/types/forms'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
 import { youtuberOptions } from '@/core/services/work/shared'
-import type { LivePlanning } from '@/types/lives'
-import { LivePlatforms } from '@/utils/constants/lives'
-import type { LivePlatformName } from '@/utils/constants/lives'
+import type { LivePlanning } from '@/types/live/lives'
+import { LivePlatforms } from '@/utils/constants/live/lives'
+import type { LivePlatformName } from '@/utils/constants/live/lives'
 import {
   assertCoordinators,
   coordinatorOptions,

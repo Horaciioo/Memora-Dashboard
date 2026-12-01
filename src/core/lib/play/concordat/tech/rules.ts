@@ -1,7 +1,7 @@
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
-import { CONCORDAT_TECH_ORDER } from '@/utils/constants/concordat'
-import type { ConcordatTechPath } from '@/utils/constants/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
+import { CONCORDAT_TECH_ORDER } from '@/utils/constants/games/concordat'
+import type { ConcordatTechPath } from '@/utils/constants/games/concordat'
 
 const { tech } = CONCORDAT
 

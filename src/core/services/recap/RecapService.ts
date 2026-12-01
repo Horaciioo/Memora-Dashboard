@@ -7,9 +7,9 @@ import { buildDemoRecap } from '@/core/lib/recap/demo'
 import { RECAP_SOURCES } from '@/core/services/recap/sources'
 import { resolveWindow } from '@/core/services/recap/window'
 import { RECAP_SETTINGS } from '@/declarations/configurations/settings'
-import { OFFERS_DEMO_RECAP } from '@/declarations/system/environments'
-import type { PermissionHelpers } from '@/types/auth'
-import type { Recap, RecapContext, RecapDraft, RecapPerson } from '@/types/recap'
+import { OFFERS_DEMO_RECAP } from '@/declarations/system/infrastructure/environments'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { Recap, RecapContext, RecapDraft, RecapPerson } from '@/types/organisation/recap'
 
 /**
  * What a recap is asked for

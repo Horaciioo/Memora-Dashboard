@@ -16,9 +16,9 @@ import {
 import { searchPages, viewerOf } from '@/core/services/pages'
 import { PAGES_COPY } from '@/declarations/pages/copy'
 import { formatDay } from '@/utils/format/time/dates'
-import type { SessionUser } from '@/types/auth'
-import type { SearchHit, SearchSection } from '@/types/search'
-import { Permissions } from '@/utils/constants/permissions'
+import type { SessionUser } from '@/types/people/auth'
+import type { SearchHit, SearchSection } from '@/types/content/search'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * Run the global search

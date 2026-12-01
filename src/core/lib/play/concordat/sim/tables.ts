@@ -1,5 +1,5 @@
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import { CONCORDAT_TERRAIN_KEYS } from '@/utils/constants/concordat'
+import { CONCORDAT_TERRAIN_KEYS } from '@/utils/constants/games/concordat'
 
 /**
  * Defense factor by terrain id

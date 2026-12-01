@@ -14,7 +14,7 @@ import { assertLiveAccess } from '@/core/services/lives/LiveService'
 import { assertEntriesReachable, calendarViewer } from '@/core/services/calendar/visibility'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
 import { workViewer } from '@/core/services/work/visibility'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const PATCH = createProtectedRoute({
   descriptor: { summary: 'Edit or move a calendar entry', tags: ['calendar'] },

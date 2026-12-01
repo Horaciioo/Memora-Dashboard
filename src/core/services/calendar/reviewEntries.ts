@@ -1,11 +1,11 @@
 import 'server-only'
 
-import { DECLARED_DAYS_BEFORE, isReviewOpen } from '@/core/lib/academy/reviewTemplates'
+import { DECLARED_DAYS_BEFORE, isReviewOpen } from '@/core/lib/academy/training/reviewTemplates'
 import { prisma } from '@/core/lib/db'
-import { AcademyJuniorStatuses, AcademySessionStatuses } from '@/utils/constants/hierarchy'
-import type { AcademyStageName, ReviewStatusName } from '@/utils/constants/hierarchy'
-import { CalendarKinds, EventPurposes } from '@/utils/constants/workflow'
-import type { EventPurposeName } from '@/utils/constants/workflow'
+import { AcademyJuniorStatuses, AcademySessionStatuses } from '@/utils/constants/access/hierarchy'
+import type { AcademyStageName, ReviewStatusName } from '@/utils/constants/access/hierarchy'
+import { CalendarKinds, EventPurposes } from '@/utils/constants/organisation/workflow'
+import type { EventPurposeName } from '@/utils/constants/organisation/workflow'
 import { DAY_MS } from '@/utils/constants/time'
 
 /**

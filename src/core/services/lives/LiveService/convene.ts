@@ -5,7 +5,7 @@ import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { peopleInScope } from '@/core/services/work/shared'
 import { LIVE_FUNCTIONS } from '@/declarations/lives/registries'
 import { activeAbsenceFilter } from '@/core/services/absences/AbsenceService'
-import { GONE_MEMBER_STATUSES } from '@/utils/constants/hierarchy'
+import { GONE_MEMBER_STATUSES } from '@/utils/constants/access/hierarchy'
 import type { Prisma } from '@prisma/client'
 
 /**

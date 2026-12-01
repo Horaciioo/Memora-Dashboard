@@ -12,8 +12,8 @@ import {
   readNode,
   readNumber,
 } from '@/declarations/configurations/readers'
-import { NavalActors, NavalImpacts, NavalWeapons } from '@/utils/constants/play'
-import type { NavalActorName, NavalImpactName, NavalWeaponName } from '@/utils/constants/play'
+import { NavalActors, NavalImpacts, NavalWeapons } from '@/utils/constants/games/play'
+import type { NavalActorName, NavalImpactName, NavalWeaponName } from '@/utils/constants/games/play'
 
 // Raw nodes
 const ROOT = 'play/naval/choreographies'

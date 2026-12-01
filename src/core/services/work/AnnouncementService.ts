@@ -18,11 +18,11 @@ import { ROUTES } from '@/declarations/navigation'
 import { FORM_GROUPS } from '@/declarations/ui/copy'
 import { ANNOUNCEMENT_COPY, ANNOUNCEMENT_PARAM } from '@/declarations/work/announcements'
 import { PROJECT_FIELD_COPY } from '@/declarations/work/copy'
-import type { PermissionHelpers } from '@/types/auth'
-import type { FieldDefinition, FieldOption, FormValues } from '@/types/forms'
-import type { AnnouncementRow } from '@/types/work'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { FieldDefinition, FieldOption, FormValues } from '@/types/content/forms'
+import type { AnnouncementRow } from '@/types/organisation/work'
 import type { CommunicationStatus, Prisma } from '@prisma/client'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 const COMMUNICATION_INCLUDE = { author: true, project: true } as const
 

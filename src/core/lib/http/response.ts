@@ -1,7 +1,7 @@
 import { AppError, toAppError } from '@/core/lib/errors'
 import type { AppErrorIssue } from '@/core/lib/errors'
 import { logger } from '@/core/lib/logger'
-import { ErrorCodes } from '@/utils/constants/errors'
+import { ErrorCodes } from '@/utils/constants/platform/errors'
 
 /**
  * Successful envelope

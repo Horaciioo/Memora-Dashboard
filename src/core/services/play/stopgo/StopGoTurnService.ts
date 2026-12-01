@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { readBodyList } from '@/core/lib/play/parse'
+import { readBodyList } from '@/core/lib/play/words/parse'
 import { applyCard, canPlay, isOpenCard, needsDraw, raceOf, sealedOf } from '@/core/lib/play/stopgo'
 import type { StopGoHandCard } from '@/core/lib/play/stopgo'
 import { closeRace, giveTurn, passTurn } from '@/core/services/play/stopgo/StopGoFlowService'
@@ -13,8 +13,8 @@ import { racing, saveCars, seatOf, withTable } from '@/core/services/play/stopgo
 import type { StopGoLockedTable, StopGoMoveInput } from '@/core/services/play/stopgo/StopGoTable'
 import { STOPGO_CARDS, StopGoFamilies } from '@/declarations/play/stopgo/cards'
 import { StopGoRefusals } from '@/declarations/play/stopgo/refusals'
-import type { EngineSession, EngineStep } from '@/types/play'
-import { StopGoMoveKinds } from '@/utils/constants/play'
+import type { EngineSession, EngineStep } from '@/types/games/play'
+import { StopGoMoveKinds } from '@/utils/constants/games/play'
 
 /**
  * Card of the player's hand the move names, after every guard of a turn

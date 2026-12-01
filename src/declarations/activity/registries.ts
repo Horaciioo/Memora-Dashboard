@@ -1,7 +1,7 @@
 import { createRegistry } from '@/core/lib/registry'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import type { Tone } from '@/declarations/ui/theme'
-import type { EventTypeName } from '@/utils/constants/events'
+import type { EventTypeName } from '@/utils/constants/organisation/events'
 
 /**
  * How one journal event reads on screen

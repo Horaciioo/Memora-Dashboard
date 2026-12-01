@@ -1,5 +1,5 @@
 import { FigureGrid } from '@/composites/lives/bilan/FigureGrid'
-import type { BilanFigure, BilanFigureId } from '@/core/lib/lives/bilanFigures'
+import type { BilanFigure, BilanFigureId } from '@/core/lib/lives/reports/bilanFigures'
 import { BILAN_COPY } from '@/declarations/lives/bilan'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
 

@@ -1,5 +1,5 @@
-import { GONE_MEMBER_STATUSES } from '@/utils/constants/hierarchy'
-import type { MemberStatusName } from '@/utils/constants/hierarchy'
+import { GONE_MEMBER_STATUSES } from '@/utils/constants/access/hierarchy'
+import type { MemberStatusName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Account no longer opens a session

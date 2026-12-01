@@ -11,8 +11,8 @@ import { TOUR_COPY, TOUR_REQUIRED_NETWORK } from '@/declarations/tour/copy'
 import { TOUR_CHAT } from '@/declarations/ui/variants'
 import type { IntakeAnswers } from '@/core/lib/tour/chat'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
-import type { FieldDefinition, FieldValue, FormValues } from '@/types/forms'
-import type { MemberSocial } from '@/types/members'
+import type { FieldDefinition, FieldValue, FormValues } from '@/types/content/forms'
+import type { MemberSocial } from '@/types/people/members'
 
 export interface SocialsReplyProps {
   fields: FieldDefinition[]

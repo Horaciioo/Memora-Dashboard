@@ -5,9 +5,9 @@ import { DERANK_COPY } from '@/declarations/academy/derank'
 import { TODO_TALK_COPY as COPY } from '@/declarations/assistant/scenarios/todo'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { LIVE_COORDINATION_COPY } from '@/declarations/lives/copy'
-import type { HomeTalk } from '@/types/personal'
-import type { ScenarioChoice, ScenarioLine, ScenarioMove } from '@/types/scenario'
-import { fillTemplate } from '@/utils/format/strings'
+import type { HomeTalk } from '@/types/people/personal'
+import type { ScenarioChoice, ScenarioLine, ScenarioMove } from '@/types/organisation/scenario'
+import { fillTemplate } from '@/utils/format/text/strings'
 import { formatClock, formatDay } from '@/utils/format/time/dates'
 
 /**

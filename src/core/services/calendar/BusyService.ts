@@ -4,9 +4,9 @@ import { listEntries } from '@/core/services/calendar/CalendarService'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { AGENDA_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
-import type { PermissionHelpers } from '@/types/auth'
-import type { BusySlot, FieldDefinition } from '@/types/forms'
-import { CalendarSources } from '@/utils/constants/workflow'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { BusySlot, FieldDefinition } from '@/types/content/forms'
+import { CalendarSources } from '@/utils/constants/organisation/workflow'
 import { addDays, startOfDay } from '@/utils/format/time/days'
 
 // Sources telling something is happening

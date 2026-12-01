@@ -6,8 +6,8 @@ import { spawnTrains } from '@/core/lib/play/concordat/trade/trains'
 import { spawnCargo } from '@/core/lib/play/concordat/trade/ships'
 import { tradeIncomesOf } from '@/core/lib/play/concordat/trade/income'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatRoute, ConcordatState } from '@/types/concordat'
-import { ConcordatRouteKinds, ConcordatShipKinds, ConcordatTies } from '@/utils/constants/concordat'
+import type { ConcordatRoute, ConcordatState } from '@/types/games/concordat'
+import { ConcordatRouteKinds, ConcordatShipKinds, ConcordatTies } from '@/utils/constants/games/concordat'
 
 const { trade, navy } = CONCORDAT
 // One path tile in this many is checked for a blockade

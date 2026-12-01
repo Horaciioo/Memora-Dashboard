@@ -1,6 +1,6 @@
 'use client'
 
-import type { FilterDefinition } from '@/components/structures/data/FilterBar'
+import type { FilterDefinition } from '@/components/structures/data/lists/FilterBar'
 import {
   ManagementBoard,
   type BoardGroup,
@@ -11,7 +11,7 @@ import { memberFacets } from '@/core/lib/management/board'
 import { MANAGEMENT_BOARD_COPY } from '@/declarations/management/copy'
 import { FUNCTION_KIND_REGISTRY } from '@/declarations/reference/registries'
 import { MANAGEMENT_BOARD } from '@/declarations/ui/variants'
-import type { FieldOption } from '@/types/forms'
+import type { FieldOption } from '@/types/content/forms'
 import type { ManagedFunctions } from '@/types/management'
 
 const COPY = MANAGEMENT_BOARD_COPY.functions

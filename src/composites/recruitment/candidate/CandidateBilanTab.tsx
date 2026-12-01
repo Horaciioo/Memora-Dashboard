@@ -11,7 +11,7 @@ import { CANDIDATE_COPY } from '@/declarations/recruitment/candidateCopy'
 import { QUESTIONNAIRE_COPY } from '@/declarations/recruitment/questionnaireCopy'
 import { BILAN, FILE_BOX } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { CandidateView } from '@/types/recruitment'
+import type { CandidateView } from '@/types/organisation/recruitment'
 
 export interface CandidateBilanTabProps {
   candidate: CandidateView

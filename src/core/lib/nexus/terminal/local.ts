@@ -1,6 +1,6 @@
 import type { RegistryView } from '@/core/lib/nexus/terminal/complete'
 import { NEXUS_TERMINAL_COPY } from '@/declarations/nexus/terminal'
-import type { NexusReply } from '@/types/nexus'
+import type { NexusReply } from '@/types/system/nexus'
 
 /**
  * Commands answered by the screen itself

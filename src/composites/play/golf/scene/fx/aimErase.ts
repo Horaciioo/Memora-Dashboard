@@ -1,8 +1,8 @@
 import { fxStage, tickPowers } from '@/composites/play/golf/scene/fx/stage'
 import type { GolfPowerClock } from '@/composites/play/golf/scene/fx/stage'
 import { fxTimingOf } from '@/declarations/play/golf/fx'
-import { GolfPowers } from '@/utils/constants/play'
-import type { GolfPowerName } from '@/utils/constants/play'
+import { GolfPowers } from '@/utils/constants/games/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 /**
  * Share of the aim wiped by the blind pencil, drawn back once it wears off

@@ -3,7 +3,7 @@ import { inflateSync } from 'node:zlib'
 import world from '@/configurations/play/concordatWorld.json'
 import { CONCORDAT_WINDOWS } from '@/declarations/play/concordat/world'
 import type { ConcordatWindow } from '@/declarations/play/concordat/world'
-import type { ConcordatStyleName } from '@/utils/constants/concordat'
+import type { ConcordatStyleName } from '@/utils/constants/games/concordat'
 
 let master: Uint8Array | null = null
 

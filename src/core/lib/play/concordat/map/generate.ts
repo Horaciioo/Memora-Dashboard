@@ -1,14 +1,14 @@
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 import { buildLand } from '@/core/lib/play/concordat/map/land'
 import { buildProvinces } from '@/core/lib/play/concordat/map/provinces'
 import { buildClimate, buildHeights } from '@/core/lib/play/concordat/map/relief'
 import { pickStarts } from '@/core/lib/play/concordat/map/starts'
 import { classifyTerrain } from '@/core/lib/play/concordat/map/terrain'
 import { frameOf, sampleLand } from '@/core/lib/play/concordat/map/world'
-import { seededRng } from '@/core/lib/play/seeded'
+import { seededRng } from '@/core/lib/play/room/seeded'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatMap } from '@/types/concordat'
-import type { ConcordatSizeName, ConcordatStyleName } from '@/utils/constants/concordat'
+import type { ConcordatMap } from '@/types/games/concordat'
+import type { ConcordatSizeName, ConcordatStyleName } from '@/utils/constants/games/concordat'
 
 /**
  * Map request

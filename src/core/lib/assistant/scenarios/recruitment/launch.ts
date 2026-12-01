@@ -5,9 +5,9 @@ import { RECRUITMENT_SCENARIO_COPY as COPY } from '@/declarations/assistant/scen
 import { RECRUITMENT_PERIOD_TIMES } from '@/declarations/recruitment/registries'
 import { ROUTES } from '@/declarations/navigation'
 import { IDEMPOTENCY_HEADER } from '@/declarations/system/security/idempotency'
-import type { ScenarioStep } from '@/types/scenario'
-import type { RecruitmentSummary } from '@/types/recruitment'
-import { RecruitmentStatuses } from '@/utils/constants/recruitment'
+import type { ScenarioStep } from '@/types/organisation/scenario'
+import type { RecruitmentSummary } from '@/types/organisation/recruitment'
+import { RecruitmentStatuses } from '@/utils/constants/organisation/recruitment'
 
 /**
  * Launch, or start the questions over

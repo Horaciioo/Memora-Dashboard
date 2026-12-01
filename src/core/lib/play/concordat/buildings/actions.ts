@@ -6,8 +6,8 @@ import {
 } from '@/core/lib/play/concordat/buildings/rules'
 import { emit } from '@/core/lib/play/concordat/sim/emit'
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
-import type { ConcordatState } from '@/types/concordat'
-import type { ConcordatBuildingKind } from '@/utils/constants/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
+import type { ConcordatBuildingKind } from '@/utils/constants/games/concordat'
 
 /**
  * Raise a building, paid at once, working after its delay

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { Section } from '@/components/structures/page/Section'
 import { PushCatalogue } from '@/composites/system/push/PushCatalogue'
 import { PushJournal } from '@/composites/system/push/PushJournal'

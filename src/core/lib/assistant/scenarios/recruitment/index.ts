@@ -9,7 +9,7 @@ import {
 import { launch, recapAnswer } from '@/core/lib/assistant/scenarios/recruitment/launch'
 import { RECRUITMENT_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/recruitment'
 import { SCENARIO_COPY } from '@/declarations/assistant/scenarios/shared'
-import type { Scenario, ScenarioStep } from '@/types/scenario'
+import type { Scenario, ScenarioStep } from '@/types/organisation/scenario'
 
 /**
  * The offer from a button: Memora asks before she starts

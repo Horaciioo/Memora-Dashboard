@@ -14,11 +14,11 @@ import {
   takeIntents,
 } from '@/core/lib/play/concordat'
 import type { ConcordatQueue, ConcordatSnapshot } from '@/core/lib/play/concordat'
-import { clearDeadline, hasDeadline, scheduleDeadline, timerKey } from '@/core/lib/play/timers'
+import { clearDeadline, hasDeadline, scheduleDeadline, timerKey } from '@/core/lib/play/room/timers'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatEvent, ConcordatIntent, ConcordatState } from '@/types/concordat'
-import { ConcordatPhases } from '@/utils/constants/concordat'
-import type { ConcordatBotLevelName } from '@/utils/constants/concordat'
+import type { ConcordatEvent, ConcordatIntent, ConcordatState } from '@/types/games/concordat'
+import { ConcordatPhases } from '@/utils/constants/games/concordat'
+import type { ConcordatBotLevelName } from '@/utils/constants/games/concordat'
 
 // Ticks between two diffs
 const DIFF_EVERY = Math.max(1, Math.round(CONCORDAT.diffMs / CONCORDAT.tickMs))

@@ -1,6 +1,6 @@
 import * as Sentry from '@sentry/nextjs'
 
-import { APP_ENVIRONMENT } from '@/declarations/system/environments'
+import { APP_ENVIRONMENT } from '@/declarations/system/infrastructure/environments'
 import { SENTRY_SETTINGS, SCRUBBED_KEYS } from '@/declarations/system/monitoring/reporting'
 
 /**

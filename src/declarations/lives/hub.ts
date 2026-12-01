@@ -58,4 +58,4 @@ export const LIVE_HUB_COPY = {
   historyEmpty: 'Aucun live terminé pour l’instant.',
   reinforcement: 'Renfort',
 } as const
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'

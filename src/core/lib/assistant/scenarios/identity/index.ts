@@ -2,9 +2,9 @@ import { apiGet, apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { failure } from '@/core/lib/assistant/scenarios/failure'
 import { IDENTITY_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/identity'
-import type { IdentityEscalation, IdentityPreview } from '@/types/identity'
-import type { Scenario, ScenarioStep } from '@/types/scenario'
-import { fillTemplate } from '@/utils/format/strings'
+import type { IdentityEscalation, IdentityPreview } from '@/types/people/identity'
+import type { Scenario, ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 // Answers of the confirmation
 const YES = 'yes'

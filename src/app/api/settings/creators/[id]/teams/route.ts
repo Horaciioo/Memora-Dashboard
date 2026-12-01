@@ -1,6 +1,6 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { readCreatorTeams, setCreatorFunctions } from '@/core/services/teams/CreatorTeamService'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * Read submitted identifiers

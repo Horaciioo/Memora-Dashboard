@@ -1,17 +1,17 @@
 import { prisma } from '@/core/lib/db'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { decisionEffect } from '@/core/lib/academy/parkour'
+import { decisionEffect } from '@/core/lib/academy/journey/parkour'
 import { decideReview } from '@/core/services/academy/AcademyService'
 import { academyScope } from '@/core/services/academy/AcademyScope'
 import {
   applyDecision,
   readThirdPeriodDeadline,
 } from '@/core/services/academy/parkour/ParkourService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { notify } from '@/core/services/system/NotificationService'
-import { ReviewAdvices, ReviewStatuses } from '@/utils/constants/hierarchy'
-import type { AcademyStageName, ReviewAdviceName } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
+import { ReviewAdvices, ReviewStatuses } from '@/utils/constants/access/hierarchy'
+import type { AcademyStageName, ReviewAdviceName } from '@/utils/constants/access/hierarchy'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.AcademyReviewValidate,

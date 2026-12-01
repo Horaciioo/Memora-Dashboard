@@ -3,11 +3,11 @@
 import { useMemo, useState } from 'react'
 
 import { WEEKDAY_LABELS } from '@/declarations/calendar/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PICKER_COPY } from '@/declarations/ui/copy'
 import { ABSENCE_PAGE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { monthGrid, toDayKey } from '@/utils/format/calendar'
+import { monthGrid, toDayKey } from '@/utils/format/domains/calendar'
 import { addMonths, monthLabel, parseDay, startOfMonth } from '@/utils/format/time/days'
 
 // Days of a week

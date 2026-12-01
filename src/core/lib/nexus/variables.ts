@@ -4,7 +4,7 @@ import { CONFIG_CATEGORIES, categoryOf } from '@/core/lib/configuration/files'
 import { NEXUS_ARG_CONTEXT } from '@/core/lib/nexus/context'
 import type { VariableCheckers } from '@/core/lib/nexus/registry'
 import { FEATURE_MAP } from '@/declarations/features'
-import { CONFIG_SUBJECTS } from '@/types/infrastructure'
+import { CONFIG_SUBJECTS } from '@/types/system/infrastructure'
 
 /**
  * Checks of the variable path segments

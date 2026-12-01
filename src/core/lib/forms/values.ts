@@ -1,5 +1,5 @@
 import { DEFAULT_ZONE } from '@/declarations/ui/dates'
-import type { FieldDefinition, FieldValue, FormValues } from '@/types/forms'
+import type { FieldDefinition, FieldValue, FormValues } from '@/types/content/forms'
 import { instantToWall, isInstantText, isWallClock, wallToInstant } from '@/utils/format/time/zone'
 
 /**

@@ -2,9 +2,9 @@ import { ensureFixedFunctions } from '@/core/services/reference/FixedFunctions'
 import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { GRANT_ADDITIONS } from '@/declarations/access/grants'
-import { MemberRoles } from '@/utils/constants/hierarchy'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import { PermissionEffects } from '@/utils/constants/workflow'
+import { MemberRoles } from '@/utils/constants/access/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
+import { PermissionEffects } from '@/utils/constants/organisation/workflow'
 import type { Account } from '@prisma/client'
 
 // Account row carrying the functions it holds

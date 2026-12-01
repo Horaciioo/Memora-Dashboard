@@ -1,6 +1,6 @@
 import { JUMBLE_BOARD_COPY, fillPlayMessage } from '@/declarations/play'
 import { JUMBLE_BOARD } from '@/declarations/ui/variants'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { secondsLabel } from '@/core/lib/play/jumble'

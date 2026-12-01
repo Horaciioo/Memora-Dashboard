@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { PageBanner } from '@/components/structures/page/PageBanner'
+import { PageBanner } from '@/components/structures/page/banner/PageBanner'
 import { BreadcrumbLabel } from '@/components/tools/BreadcrumbLabel'
-import { MeetingCalendar } from '@/composites/work/MeetingCalendar'
-import { MeetingFile } from '@/composites/work/MeetingFile'
-import { readRecordActivity } from '@/core/services/system/ActivityService'
+import { MeetingCalendar } from '@/composites/work/meetings/MeetingCalendar'
+import { MeetingFile } from '@/composites/work/meetings/MeetingFile'
+import { readRecordActivity } from '@/core/services/system/activity/ActivityService'
 import {
   meetingFields,
   readMeeting,
@@ -17,7 +17,7 @@ import { MentionMarks } from '@/composites/notifications/MentionMarks'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
 import { MEETING_COPY } from '@/declarations/work/copy'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 import { workFileMetadata } from '@/core/wrappers/workFileMetadata'
 
 /**

@@ -4,7 +4,7 @@ import { createProtectedRoute } from '@/core/lib/http/route'
 import { readRosterFor, remindPending } from '@/core/services/calendar/attendance'
 import { assertEntriesReachable, calendarViewer } from '@/core/services/calendar/visibility'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.CalendarManage,

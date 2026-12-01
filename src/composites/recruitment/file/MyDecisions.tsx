@@ -7,7 +7,7 @@ import { DECISION_OUTCOMES } from '@/declarations/reference/fixed'
 import { MY_STATS_COPY } from '@/declarations/recruitment/copy'
 import { accentColour } from '@/declarations/ui/theme'
 import { MY_DAY, MY_STATS, TIP } from '@/declarations/ui/variants'
-import type { RecruitmentOutcomeView } from '@/types/recruitment'
+import type { RecruitmentOutcomeView } from '@/types/organisation/recruitment'
 
 export interface MyDecisionsProps {
   outcomes: RecruitmentOutcomeView[]

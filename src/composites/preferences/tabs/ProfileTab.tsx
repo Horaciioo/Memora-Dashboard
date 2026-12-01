@@ -14,7 +14,7 @@ import { ACTION_COPY } from '@/declarations/ui/copy'
 import { DETAIL_BLOCK } from '@/declarations/ui/blocks'
 import { PREFERENCE_STYLES } from '@/declarations/ui/variants'
 import { useSeal } from '@/managers/infrastructure/Security/SealManager'
-import type { FieldDefinition, FieldValue, FormValues } from '@/types/forms'
+import type { FieldDefinition, FieldValue, FormValues } from '@/types/content/forms'
 
 export interface ProfileTabProps {
   state: ProfileState

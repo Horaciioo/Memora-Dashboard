@@ -13,8 +13,8 @@ import {
 } from '@/core/services/auth/RolesService'
 import { ACCESS_CATEGORY_ORDER, ACCESS_CATEGORY_REGISTRY } from '@/declarations/access/categories'
 import { ENCADREMENT_ROLES, FLOOR_ROLE, ROLE_REGISTRY } from '@/declarations/access/roles'
-import type { AccessConsole, RoleGrantsView } from '@/types/access'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
+import type { AccessConsole, RoleGrantsView } from '@/types/people/access'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Build everything the access console renders

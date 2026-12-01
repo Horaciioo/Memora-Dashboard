@@ -1,8 +1,8 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import type { PendingSeat } from '@/types/identity'
-import { AcademyJuniorStatuses } from '@/utils/constants/hierarchy'
+import type { PendingSeat } from '@/types/people/identity'
+import { AcademyJuniorStatuses } from '@/utils/constants/access/hierarchy'
 
 // What the welcome shows of the creator
 export const CREATOR_SHAPE = {

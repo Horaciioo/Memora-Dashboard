@@ -7,8 +7,8 @@ import { resolvePermissions } from '@/core/services/auth/PermissionsService'
 import { readScope } from '@/core/services/auth/ScopeService'
 import { ROUTES } from '@/declarations/navigation'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
-import type { PermissionHelpers, Permission, SessionUser } from '@/types/auth'
-import type { MemberStatusName } from '@/utils/constants/hierarchy'
+import type { PermissionHelpers, Permission, SessionUser } from '@/types/people/auth'
+import type { MemberStatusName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Session paired with its permission helpers

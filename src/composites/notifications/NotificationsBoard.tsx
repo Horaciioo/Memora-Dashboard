@@ -14,7 +14,7 @@ import { useNotificationFeed } from '@/core/hooks/data/system/useNotificationFee
 import { NOTIFICATION_SETTINGS } from '@/declarations/configurations/settings'
 import { NOTIFICATION_COPY } from '@/declarations/notifications/copy'
 import { NOTIFICATION_STYLES } from '@/declarations/ui/variants'
-import type { NotificationFeed } from '@/types/notifications'
+import type { NotificationFeed } from '@/types/content/notifications'
 
 export interface NotificationsBoardProps {
   feed: NotificationFeed

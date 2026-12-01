@@ -36,7 +36,7 @@ export const register = async (): Promise<void> => {
   }
 
   // Nothing escapes unseen
-  const { watchProcessErrors } = await import('@/core/services/system/processErrors')
+  const { watchProcessErrors } = await import('@/core/services/system/monitoring/processErrors')
   watchProcessErrors()
 
   // Sockets work without Redis, signals then stay in this process
@@ -59,7 +59,7 @@ export const onRequestError: Instrumentation.onRequestError = async (error, requ
 
   // Rendering failures reach the console too
   if (process.env.NEXT_RUNTIME === 'nodejs') {
-    const { recordError } = await import('@/core/services/system/ErrorEventService')
+    const { recordError } = await import('@/core/services/system/monitoring/ErrorEventService')
     await recordError({
       severity: 'ERROR',
       source: 'SERVER',

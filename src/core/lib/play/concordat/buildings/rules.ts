@@ -3,9 +3,9 @@ import { neighborsOf, NEIGHBOR_SLOTS } from '@/core/lib/play/concordat/map'
 import { seaAround } from '@/core/lib/play/concordat/navy/path'
 import { isTileBlocked } from '@/core/lib/play/concordat/zones/rules'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatBuilding, ConcordatState } from '@/types/concordat'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
-import type { ConcordatBuildingKind } from '@/utils/constants/concordat'
+import type { ConcordatBuilding, ConcordatState } from '@/types/games/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
+import type { ConcordatBuildingKind } from '@/utils/constants/games/concordat'
 
 const { buildings } = CONCORDAT
 const near = new Int32Array(NEIGHBOR_SLOTS)

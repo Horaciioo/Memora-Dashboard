@@ -13,7 +13,7 @@ import { BOMB_BOARD_COPY, BOMB_MISS_COPY, fillPlayMessage } from '@/declarations
 import type { BombMissReason } from '@/declarations/play'
 import { BOMB_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 export interface BombTableProps {
   seats: BombFace[]

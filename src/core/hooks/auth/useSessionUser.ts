@@ -1,6 +1,6 @@
 'use client'
 
-import type { SessionUser } from '@/types/auth'
+import type { SessionUser } from '@/types/people/auth'
 
 /**
  * Session user result

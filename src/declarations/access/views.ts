@@ -1,9 +1,9 @@
 import { createRegistry } from '@/core/lib/registry'
 import { NavigationViews } from '@/declarations/navigation'
 import type { NavigationViewName } from '@/declarations/navigation'
-import type { IconName } from '@/declarations/ui/icons'
-import { MemberRoles } from '@/utils/constants/hierarchy'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import { MemberRoles } from '@/utils/constants/access/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 import type { Tone } from '@/declarations/ui/theme'
 
 /**

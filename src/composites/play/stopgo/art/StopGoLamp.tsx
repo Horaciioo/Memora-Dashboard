@@ -1,4 +1,4 @@
-import type { StopGoLight } from '@/composites/play/stopgo/cards/lights'
+import type { StopGoLight } from '@/composites/play/stopgo/cards/cues/lights'
 
 // Lit row per light
 const ROWS = { red: 0, broken: 1, green: 2 } as const

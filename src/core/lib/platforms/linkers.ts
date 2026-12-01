@@ -13,8 +13,8 @@ import {
 } from '@/core/lib/platforms/youtube/oauth'
 import { isTwitchConfigured } from '@/declarations/platforms/twitch'
 import { isYoutubeConfigured } from '@/declarations/platforms/youtube'
-import { LivePlatforms } from '@/utils/constants/lives'
-import type { LivePlatformName } from '@/utils/constants/lives'
+import { LivePlatforms } from '@/utils/constants/live/lives'
+import type { LivePlatformName } from '@/utils/constants/live/lives'
 
 /**
  * What linking a member's account to one platform takes

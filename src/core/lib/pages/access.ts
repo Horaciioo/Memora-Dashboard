@@ -5,7 +5,7 @@ import type {
   PageLevelName,
   PageShareScopeName,
 } from '@/declarations/pages/access'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Member asking for a page

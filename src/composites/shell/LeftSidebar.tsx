@@ -28,14 +28,14 @@ import { useRailCompact } from '@/core/hooks/interaction/layout/rail/useRailComp
 import { CALENDAR_RAIL_VIEWS } from '@/declarations/calendar/switches'
 import { SHELL_DIMENSIONS } from '@/declarations/ui/responsive'
 import { ROUTES } from '@/declarations/navigation'
-import { beaconProps } from '@/declarations/ui/beacons'
+import { beaconProps } from '@/declarations/ui/decor/beacons'
 import { TOUR_BEACONS } from '@/declarations/tour/beacons'
 import { LEFT_SIDEBAR } from '@/declarations/ui/blocks'
 import { NAV_COPY } from '@/declarations/ui/copy/navigation'
 import { MENTION_NUDGE_COPY, MENTION_NUDGE_SOMEONE } from '@/declarations/work/copy'
 import { useTour } from '@/managers/front-end/TourManager'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
-import type { ViewContext } from '@/types/access'
+import type { ViewContext } from '@/types/people/access'
 
 export interface LeftSidebarProps {
   viewContext: ViewContext

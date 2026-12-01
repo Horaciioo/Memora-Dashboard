@@ -1,8 +1,8 @@
 import { isWorking, kindOf } from '@/core/lib/play/concordat/buildings/rules'
 import { applyPactEffects } from '@/core/lib/play/concordat/diplomacy/aid'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
-import { ConcordatShipKinds } from '@/utils/constants/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
+import { ConcordatShipKinds } from '@/utils/constants/games/concordat'
 
 /**
  * Rebuild what the buildings give, their upkeep and the fleets

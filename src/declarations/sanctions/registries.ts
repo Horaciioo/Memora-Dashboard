@@ -1,13 +1,13 @@
-import type { FieldOption } from '@/types/forms'
+import type { FieldOption } from '@/types/content/forms'
 import { FunctionNames } from '@/declarations/reference/fixed'
 import { createRegistry } from '@/core/lib/registry'
-import type { IconName } from '@/declarations/ui/icons'
-import { SanctionGravities, SanctionKinds, SanctionPanels } from '@/utils/constants/moderation'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import { SanctionGravities, SanctionKinds, SanctionPanels } from '@/utils/constants/live/moderation'
 import type {
   SanctionGravityName,
   SanctionKindName,
   SanctionPanelName,
-} from '@/utils/constants/moderation'
+} from '@/utils/constants/live/moderation'
 
 /**
  * Sanction nature metadata

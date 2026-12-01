@@ -6,8 +6,8 @@ import {
   readStringList,
 } from '@/declarations/configurations/readers'
 import type { Bounds } from '@/declarations/configurations/readers'
-import { PlayBotKinds, PlayGames } from '@/utils/constants/play'
-import type { PlayBotKindName, PlayGameName } from '@/utils/constants/play'
+import { PlayBotKinds, PlayGames } from '@/utils/constants/games/play'
+import type { PlayBotKindName, PlayGameName } from '@/utils/constants/games/play'
 
 // Games whose bots sleep, read from the config
 const ASLEEP_GAMES: readonly string[] = readStringList(bots.asleep, {

@@ -1,8 +1,8 @@
 import 'server-only'
 
-import { readActivityWhere } from '@/core/services/system/ActivityService'
-import type { ActivityEntry } from '@/core/services/system/ActivityService'
-import { JOURNAL_FILES } from '@/core/services/system/FileJournal'
+import { readActivityWhere } from '@/core/services/system/activity/ActivityService'
+import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
+import { JOURNAL_FILES } from '@/core/services/system/files/FileJournal'
 
 // Target kind the junior routes record under
 const JUNIOR_TARGET = 'junior'

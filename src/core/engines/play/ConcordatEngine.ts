@@ -9,7 +9,7 @@ import {
   settleGame,
 } from '@/core/services/play/concordat/ConcordatGameService'
 import { concordatStats } from '@/core/services/play/concordat/ConcordatStatsService'
-import type { PlayEngine } from '@/types/play'
+import type { PlayEngine } from '@/types/games/play'
 
 /**
  * Concordat rules

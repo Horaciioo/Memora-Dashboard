@@ -5,8 +5,8 @@ import type { NavalShip, Rng } from '@/core/lib/play/naval/fleet'
 import type { NavalRamp } from '@/declarations/play/naval/maps'
 import { NAVAL_WEAPONS } from '@/declarations/play/naval/weapons'
 import type { NavalWeapon } from '@/declarations/play/naval/weapons'
-import { NavalResults, NavalShapes, NavalWeapons } from '@/utils/constants/play'
-import type { NavalResultName, NavalWeaponName } from '@/utils/constants/play'
+import { NavalResults, NavalShapes, NavalWeapons } from '@/utils/constants/games/play'
+import type { NavalResultName, NavalWeaponName } from '@/utils/constants/games/play'
 
 /**
  * Square a strike touched

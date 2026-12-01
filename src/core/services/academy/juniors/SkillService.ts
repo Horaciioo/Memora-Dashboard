@@ -4,7 +4,7 @@ import { prisma } from '@/core/lib/db'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
 import { LIBRARY_SKILL_NAMES } from '@/declarations/reference/library'
-import type { JuniorSkillView } from '@/types/academy'
+import type { JuniorSkillView } from '@/types/training/academy'
 import { juniorInScope } from '@/core/services/academy/lookups'
 
 /**

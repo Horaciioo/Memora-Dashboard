@@ -1,5 +1,5 @@
 import { LIVE_HUB } from '@/declarations/lives/hub'
-import type { MemberLiveSummary } from '@/types/lives'
+import type { MemberLiveSummary } from '@/types/live/lives'
 
 export type TrendDirection = 'up' | 'down' | 'flat'
 

@@ -9,10 +9,10 @@ import {
   StepTimeline,
   type StepState,
   type TimelineStep,
-} from '@/components/structures/data/StepTimeline'
+} from '@/components/structures/data/timelines/StepTimeline'
 import { collectMissingRequired } from '@/core/lib/forms'
 import { WIZARD_STYLES } from '@/declarations/ui/variants'
-import type { FieldDefinition, FieldIssue, FieldValue, FormValues } from '@/types/forms'
+import type { FieldDefinition, FieldIssue, FieldValue, FormValues } from '@/types/content/forms'
 
 /**
  * One stop of a wizard

@@ -1,6 +1,6 @@
 import { EchoGround, EchoLens } from '@/composites/play/echo/art/echoLens'
-import { GAME_ART_FRAMES } from '@/declarations/play/artFrames'
-import type { GameArtFrame } from '@/declarations/play/artFrames'
+import { GAME_ART_FRAMES } from '@/declarations/play/art/artFrames'
+import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 import { ECHO_BANNER } from '@/declarations/play/echo/banner'
 
 /**

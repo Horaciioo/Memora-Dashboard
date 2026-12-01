@@ -2,7 +2,7 @@ import { offlineKey, staleEntries } from '@/core/lib/pages/offline/policy'
 import type { OfflineEntry } from '@/core/lib/pages/offline/policy'
 import { PAGE_SETTINGS } from '@/declarations/configurations/pages'
 import { PAGE_OFFLINE_STORE } from '@/declarations/pages/offline'
-import type { PageDetail } from '@/types/pages'
+import type { PageDetail } from '@/types/content/pages'
 
 /**
  * Open the device store, null where IndexedDB is missing

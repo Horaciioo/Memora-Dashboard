@@ -1,4 +1,4 @@
-import type { EngineStep } from '@/types/play'
+import type { EngineStep } from '@/types/games/play'
 
 /**
  * Step with nothing to do

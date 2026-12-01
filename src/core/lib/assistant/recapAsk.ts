@@ -1,4 +1,4 @@
-import { foldText } from '@/utils/format/strings'
+import { foldText } from '@/utils/format/text/strings'
 
 // Words that ask for the recap of an absence
 const RECAP_ASK = /\b(recap|resume|ce que j.?ai (loupe|manque|rate)|pendant mon absence)\b/

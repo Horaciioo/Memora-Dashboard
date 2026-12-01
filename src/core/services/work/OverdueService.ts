@@ -2,9 +2,9 @@ import 'server-only'
 
 import { prisma } from '@/core/lib/db'
 import { behindDeadlineWhere } from '@/core/lib/work'
-import type { PermissionHelpers } from '@/types/auth'
-import type { OverdueFlags } from '@/types/work'
-import { Permissions } from '@/utils/constants/permissions'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { OverdueFlags } from '@/types/organisation/work'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * Pages holding a late item of a member

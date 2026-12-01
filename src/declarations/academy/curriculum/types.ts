@@ -1,10 +1,10 @@
 import type { MaturityName } from '@/declarations/maturity/registries'
 // Read by the seed on plain node
-import type { ModViewScene, SceneStep } from '@/core/lib/modview/scene'
-import type { IconName } from '@/declarations/ui/icons'
-import type { ModViewTarget, ModViewWindow } from '@/types/modview'
-import type { SanctionGravityName } from '@/utils/constants/moderation'
-import type { DiscordAuthor, DiscordScene, DiscordSceneStep } from '@/types/replicas'
+import type { ModViewScene, SceneStep } from '@/core/lib/modview/view/scene'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { ModViewTarget, ModViewWindow } from '@/types/live/modview'
+import type { SanctionGravityName } from '@/utils/constants/live/moderation'
+import type { DiscordAuthor, DiscordScene, DiscordSceneStep } from '@/types/system/replicas'
 
 /**
  * Track a course belongs to: indispensable during the first period, secondary from the second,

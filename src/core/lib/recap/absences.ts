@@ -1,11 +1,11 @@
 import { apiGet } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import { varied } from '@/core/lib/assistant/variants'
+import { varied } from '@/core/lib/assistant/language/variants'
 import { POINT_VARIANTS } from '@/declarations/assistant/variants/points'
-import type { MemberAbsence } from '@/types/members'
-import type { RecapThread } from '@/types/recap'
-import { AbsenceStatuses } from '@/utils/constants/workflow'
-import { absenceRange } from '@/utils/format/absences'
+import type { MemberAbsence } from '@/types/people/members'
+import type { RecapThread } from '@/types/organisation/recap'
+import { AbsenceStatuses } from '@/utils/constants/organisation/workflow'
+import { absenceRange } from '@/utils/format/domains/absences'
 
 /**
  * Whether a thread is the absences waiting for the member's word

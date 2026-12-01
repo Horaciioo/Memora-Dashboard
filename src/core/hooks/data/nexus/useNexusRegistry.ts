@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 
 import { apiGet } from '@/core/lib/api/client'
 import { NEXUS_PATHS } from '@/declarations/nexus/paths'
-import type { RegistryView } from '@/types/nexus'
+import type { RegistryView } from '@/types/system/nexus'
 
 // Nothing known while locked
 const EMPTY: RegistryView = { commands: [], values: {} }

@@ -1,7 +1,7 @@
 'use client'
 
 import { OriginMark } from '@/composites/lives/bilan/OriginMark'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { BILAN_COPY } from '@/declarations/lives/bilan'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'

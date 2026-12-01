@@ -14,7 +14,7 @@ import { fromBase64, toBase64 } from '@/core/lib/realtime/codec'
 import { eventFrame } from '@/core/lib/realtime/server/frames'
 import type { RealtimeConnection, RealtimeRequest } from '@/core/lib/realtime/server/types'
 import { PRESENCE_COPY } from '@/declarations/system/presence'
-import { REALTIME_EVENTS, REALTIME_OPS, REALTIME_SETTINGS } from '@/declarations/system/realtime'
+import { REALTIME_EVENTS, REALTIME_OPS, REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
 
 /**
  * Where a shared document lives

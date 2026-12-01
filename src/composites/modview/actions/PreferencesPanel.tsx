@@ -5,7 +5,7 @@ import { Fragment } from 'react'
 import { Toggle } from '@/components/elements/forms/inputs/Toggle'
 import { SelectMenu } from '@/components/elements/forms/selects/SelectMenu'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
-import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actionCopy'
+import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actions/actionCopy'
 import { MODVIEW_COPY, MODVIEW_USER_COPY } from '@/declarations/modview/copy'
 import {
   CHAT_OPTIONS,
@@ -15,7 +15,7 @@ import {
   TOOLS_POSITIONS,
 } from '@/declarations/modview/registries'
 import { MODVIEW_SETTINGS } from '@/declarations/ui/variants'
-import type { ModPreferences } from '@/types/modview'
+import type { ModPreferences } from '@/types/live/modview'
 
 // Options of a choice menu
 const optionsOf = (registry: {

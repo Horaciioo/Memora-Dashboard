@@ -1,13 +1,13 @@
 'use client'
 
-import { PlayVolume } from '@/composites/play/session/PlayVolume'
+import { PlayVolume } from '@/composites/play/session/sound/PlayVolume'
 import { usePlayPrefsStore } from '@/core/store/play/playPrefs'
 import { PLAY_PREFS_COPY } from '@/declarations/play/prefs'
-import { useGolfPrefsStore } from '@/core/store/play/golfPrefs'
-import type { GolfPrefs } from '@/core/store/play/golfPrefs'
+import { useGolfPrefsStore } from '@/core/store/play/games/golfPrefs'
+import type { GolfPrefs } from '@/core/store/play/games/golfPrefs'
 import { GOLF_BOARD_COPY } from '@/declarations/play/golf/copy'
 import { GOLF_BOARD, GOLF_PANEL } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
 // Display switches, in card order

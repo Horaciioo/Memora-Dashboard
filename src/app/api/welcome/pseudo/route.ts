@@ -6,7 +6,7 @@ import { createPublicRoute } from '@/core/lib/http/route'
 import { submitPseudo } from '@/core/services/identity'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { WELCOME_COPY } from '@/declarations/onboarding/welcome'
-import type { FieldDefinition } from '@/types/forms'
+import type { FieldDefinition } from '@/types/content/forms'
 
 // The one answer of this route
 const PSEUDO_FIELDS: FieldDefinition[] = [

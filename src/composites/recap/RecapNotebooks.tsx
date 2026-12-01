@@ -2,7 +2,7 @@
 
 import { RECAP_COPY } from '@/declarations/recap/copy'
 import { RECAP_NOTEBOOKS } from '@/declarations/ui/variants'
-import type { ScenarioId } from '@/types/scenario'
+import type { ScenarioId } from '@/types/organisation/scenario'
 import { cn } from '@/utils/classnames'
 
 export interface RecapNotebooksProps {

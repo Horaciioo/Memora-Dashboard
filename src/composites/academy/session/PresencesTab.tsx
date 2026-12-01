@@ -1,13 +1,13 @@
 'use client'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import { Section } from '@/components/structures/page/Section'
 import { useSessionState } from '@/composites/academy/session/SessionFileContext'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { PRESENCE_OUTCOME_REGISTRY } from '@/declarations/academy/registries'
 import { ACCOMPANIED_LIVES, LIST_STYLES } from '@/declarations/ui/variants'
-import { PresenceOutcomes } from '@/utils/constants/workflow'
+import { PresenceOutcomes } from '@/utils/constants/organisation/workflow'
 
 /**
  * What each junior answered on the lives of their period

@@ -6,11 +6,11 @@ import RedisClient from 'ioredis'
 import type { Redis } from 'ioredis'
 
 import { OBSERVABILITY } from '@/core/lib/nexus/observe/registry'
-import { recordError } from '@/core/services/system/ErrorEventService'
+import { recordError } from '@/core/services/system/monitoring/ErrorEventService'
 import type Sharding from '@/managers/infrastructure/Core/Sharding'
 import type LoggerManager from '@/managers/infrastructure/Core/LoggerManager'
-import { JOB_REGISTRY } from '@/declarations/system/jobs'
-import type { QueuesConfig } from '@/types/infrastructure'
+import { JOB_REGISTRY } from '@/declarations/system/infrastructure/jobs'
+import type { QueuesConfig } from '@/types/system/infrastructure'
 import type {
   EnqueueJobOptions,
   JobHandler,
@@ -18,7 +18,7 @@ import type {
   JobOverview,
   JobRun,
   JobStats,
-} from '@/types/jobs'
+} from '@/types/system/jobs'
 
 /**
  * Queue manager

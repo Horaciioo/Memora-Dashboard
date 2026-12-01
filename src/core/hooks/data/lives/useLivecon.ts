@@ -6,8 +6,8 @@ import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { entityFeedback } from '@/declarations/ui/copy'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import type { LiveconStateView } from '@/types/livecon'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import type { LiveconStateView } from '@/types/live/livecon'
 
 /**
  * Livecon state and mutations

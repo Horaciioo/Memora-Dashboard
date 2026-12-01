@@ -1,4 +1,4 @@
-import type { PageDetail } from '@/types/pages'
+import type { PageDetail } from '@/types/content/pages'
 import { DAY_MS } from '@/utils/constants/time'
 
 /**

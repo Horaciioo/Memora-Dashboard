@@ -5,7 +5,7 @@ import Link from '@/components/elements/navigation/AppLink'
 import { Button } from '@/components/elements/actions/Button'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import { ROUTES } from '@/declarations/navigation'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_COMPLETE } from '@/declarations/ui/variants'
 
 export interface CourseCompleteProps {

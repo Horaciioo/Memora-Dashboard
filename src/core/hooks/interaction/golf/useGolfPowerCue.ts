@@ -6,7 +6,7 @@ import { useServerNow } from '@/core/hooks/interaction/state/time/useServerNow'
 import { activePowers } from '@/core/lib/play/golf'
 import type { GolfPlayerState } from '@/core/lib/play/golf'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
-import type { GolfPowerName } from '@/utils/constants/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 export type GolfCueKind = 'gained' | 'used' | 'ended'
 

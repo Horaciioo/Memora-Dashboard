@@ -2,7 +2,7 @@ import { Status } from '@/components/elements/display/Status'
 import { VIEW_COPY } from '@/declarations/access/copy'
 import { PROBE_STATUS_REGISTRY } from '@/declarations/system/subjects'
 import { CONSOLE_BLOCK } from '@/declarations/ui/blocks'
-import type { SubjectState } from '@/core/services/system/ConsoleService'
+import type { SubjectState } from '@/core/services/system/monitoring/ConsoleService'
 
 export interface SubjectBadgesProps {
   state: SubjectState

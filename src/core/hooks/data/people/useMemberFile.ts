@@ -8,8 +8,8 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { entityFeedback } from '@/declarations/ui/copy'
 import type { PermissionLayers, PermissionOverwrite } from '@/core/lib/permissions'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import type { MemberAbsence, MemberDetail, MemberNote, MemberSocial } from '@/types/members'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import type { MemberAbsence, MemberDetail, MemberNote, MemberSocial } from '@/types/people/members'
 
 /**
  * Moderator file state and mutations

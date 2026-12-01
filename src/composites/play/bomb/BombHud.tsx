@@ -5,7 +5,7 @@ import type { BombBoardView, BombFace } from '@/composites/play/bomb/types'
 import { PlayHud } from '@/composites/play/hud/PlayHud'
 import { BOMB_HUD_COPY } from '@/declarations/play'
 import { BOMB_BOARD } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 export interface BombHudProps {
   sessionId: string

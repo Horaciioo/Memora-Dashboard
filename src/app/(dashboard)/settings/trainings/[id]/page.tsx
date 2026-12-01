@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Status } from '@/components/elements/display/Status'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { TrainingContentEditor } from '@/composites/academy/TrainingContentEditor'
 import { TrainingFeedbackPanel } from '@/composites/academy/TrainingFeedbackPanel'
 import { prisma } from '@/core/lib/db'
@@ -11,7 +11,7 @@ import { requirePermission } from '@/core/wrappers/requireUser'
 import { ACADEMY_PERIOD_REGISTRY } from '@/declarations/access/roles'
 import { TRAINING_CONTENT_COPY } from '@/declarations/academy/copy'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * Read the training a chapter list belongs to

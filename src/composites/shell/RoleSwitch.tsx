@@ -7,7 +7,7 @@ import { VIEW_TINTS } from '@/declarations/access/views'
 import { ROLE_EMBLEMS } from '@/declarations/members/profiles'
 import type { NavigationViewName } from '@/declarations/navigation'
 import { NAV_COPY } from '@/declarations/ui/copy/navigation'
-import type { ViewContext } from '@/types/access'
+import type { ViewContext } from '@/types/people/access'
 
 export interface RoleSwitchProps {
   viewContext: ViewContext

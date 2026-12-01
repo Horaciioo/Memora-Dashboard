@@ -1,7 +1,7 @@
 import type { AssistantIntentName } from '@/declarations/assistant/domains'
 import type { GestureId } from '@/declarations/assistant/gestures'
 import type { RecapChapterName } from '@/declarations/recap/chapters'
-import type { ScenarioLink } from '@/types/scenario'
+import type { ScenarioLink } from '@/types/organisation/scenario'
 
 /**
  * Resource the assistant can point at

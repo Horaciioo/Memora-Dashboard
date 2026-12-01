@@ -11,8 +11,8 @@ import { linkDoc } from '@/core/lib/realtime/docLink'
 import { createSharedDoc, holdSharedDoc } from '@/core/lib/realtime/sharedDoc'
 import type { DocLinkStatus } from '@/core/lib/realtime/docLink'
 import { PAGE_TOPICS } from '@/declarations/pages/topics'
-import { REALTIME_SETTINGS } from '@/declarations/system/realtime'
-import type { PageDetail, PageDocument } from '@/types/pages'
+import { REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
+import type { PageDetail, PageDocument } from '@/types/content/pages'
 
 // Origin of the device copy
 const DEVICE = 'device'

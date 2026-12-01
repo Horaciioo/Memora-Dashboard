@@ -6,8 +6,8 @@ import { LIVE_HUB } from '@/declarations/lives/hub'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { LIVE_COPY } from '@/declarations/lives/copy'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import { LiveStatuses } from '@/utils/constants/lives'
-import { Permissions } from '@/utils/constants/permissions'
+import { LiveStatuses } from '@/utils/constants/live/lives'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: LIVE_COPY.title }
 

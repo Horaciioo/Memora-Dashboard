@@ -1,13 +1,13 @@
-import { resolvePhase } from '@/core/lib/academy/parkour'
-import type { ParkourJunior, ParkourPhase, ParkourSession } from '@/core/lib/academy/parkour'
+import { resolvePhase } from '@/core/lib/academy/journey/parkour'
+import type { ParkourJunior, ParkourPhase, ParkourSession } from '@/core/lib/academy/journey/parkour'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
 import type {
   AcademyJuniorStatusName,
   AcademySessionStatusName,
   AcademyStageName,
   ReviewStatusName,
-} from '@/utils/constants/hierarchy'
-import { AcademyJuniorStatuses } from '@/utils/constants/hierarchy'
+} from '@/utils/constants/access/hierarchy'
+import { AcademyJuniorStatuses } from '@/utils/constants/access/hierarchy'
 
 // Lives thresholds
 export const thresholds = () => ({

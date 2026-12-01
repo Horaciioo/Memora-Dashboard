@@ -7,29 +7,29 @@ import { FloatingAdd } from '@/composites/search/assistant/FloatingAdd'
 import { ASSISTANT_OFFERS, WORK_OFFERS } from '@/declarations/assistant/offers'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
-import { DataTable, type DataTableColumn } from '@/components/structures/data/DataTable'
-import { FilterBar, type FilterDefinition } from '@/components/structures/data/FilterBar'
+import { DataTable, type DataTableColumn } from '@/components/structures/data/lists/DataTable'
+import { FilterBar, type FilterDefinition } from '@/components/structures/data/lists/FilterBar'
 import { FormDrawer } from '@/components/structures/overlays/FormDrawer'
 import { WORK_SUBJECTS } from '@/declarations/ui/subjects'
 import {
   KanbanBoard,
   type BoardColumn,
   type BoardItem,
-} from '@/components/structures/data/KanbanBoard'
+} from '@/components/structures/data/lists/KanbanBoard'
 import { BoardSelection } from '@/composites/work/BoardSelection'
-import { PageOptions, type PageOption } from '@/components/structures/page/PageOptions'
+import { PageOptions, type PageOption } from '@/components/structures/page/header/PageOptions'
 import { Section } from '@/components/structures/page/Section'
 import { useBoard, type BoardEndpoints, type BoardEntity } from '@/core/hooks/data/work/useBoard'
 import { filledValues } from '@/core/lib/forms'
 import { useBoardSelection } from '@/core/hooks/interaction/state/useBoardSelection'
 import { BOARD_FILTER_COPY, SELECTION_COPY } from '@/declarations/work/copy'
 import { ACTION_COPY, PAGE_OPTIONS_COPY } from '@/declarations/ui/copy'
-import type { IllustrationName } from '@/declarations/ui/illustrations'
+import type { IllustrationName } from '@/declarations/ui/decor/illustrations'
 import type { MenuItem } from '@/managers/front-end'
-import type { FieldDefinition, FormValues } from '@/types/forms'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
 import type { FormSubject } from '@/declarations/ui/copy/forms'
-import { WorkflowPhases } from '@/utils/constants/workflow'
-import type { WorkflowScopeName } from '@/utils/constants/workflow'
+import { WorkflowPhases } from '@/utils/constants/organisation/workflow'
+import type { WorkflowScopeName } from '@/utils/constants/organisation/workflow'
 
 /**
  * Copy of one board surface

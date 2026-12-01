@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
 import { usePlayMoves } from '@/core/hooks/data/play/usePlayMoves'
-import { cleanJoinCode } from '@/core/lib/play/joinCode'
+import { cleanJoinCode } from '@/core/lib/play/room/joinCode'
 import { PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_INVITE } from '@/declarations/ui/variants'
 

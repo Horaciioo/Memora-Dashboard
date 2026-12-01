@@ -1,6 +1,6 @@
 'use client'
 
-import { Dotted, DotMark } from '@/components/elements/display/Dotted'
+import { Dotted, DotMark } from '@/components/elements/display/text/Dotted'
 import { useState } from 'react'
 
 import { ChartLegend } from '@/components/structures/charts/ChartLegend'

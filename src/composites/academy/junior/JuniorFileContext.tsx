@@ -25,9 +25,9 @@ import type {
   ParkourView,
   PeriodView,
   PimTimeline,
-} from '@/types/academy'
-import type { CommentView } from '@/types/comments'
-import type { FieldDefinition } from '@/types/forms'
+} from '@/types/training/academy'
+import type { CommentView } from '@/types/content/comments'
+import type { FieldDefinition } from '@/types/content/forms'
 
 /**
  * Declarations of the forms of a junior file

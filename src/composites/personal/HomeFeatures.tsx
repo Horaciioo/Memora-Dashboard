@@ -4,9 +4,9 @@ import Link from '@/components/elements/navigation/AppLink'
 import { Section } from '@/components/structures/page/Section'
 import { HOME_FEATURES } from '@/declarations/personal/shortcuts'
 import { PERSONAL_COPY } from '@/declarations/personal/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { HOME_CARDS as STYLES } from '@/declarations/ui/variants'
-import type { PermissionName } from '@/utils/constants/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 export interface HomeFeaturesProps {
   can: (permission: PermissionName) => boolean

@@ -4,11 +4,11 @@ import { useEffect, useRef } from 'react'
 
 import { playBombSound, playBombTake, preloadBombSounds } from '@/composites/play/bomb/sound'
 import type { BombBoardView } from '@/composites/play/bomb/types'
-import { loopSound } from '@/core/lib/play/sounds'
-import type { SoundLoop } from '@/core/lib/play/sounds'
+import { loopSound } from '@/core/lib/play/visuals/sounds'
+import type { SoundLoop } from '@/core/lib/play/visuals/sounds'
 import { usePlaySoundStore, volumeOf } from '@/core/store/play/playSound'
 import { BOMB_MIX, BOMB_SOUNDS } from '@/declarations/play/bomb/sounds'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
  * Time of the latest blast

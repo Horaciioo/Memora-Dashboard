@@ -7,8 +7,8 @@ import { useMobileMod, useMobileSlot } from '@/composites/modview/mobile/MobileC
 import { WindowControls, windowMenu } from '@/composites/modview/workspace/WindowControls'
 import { useWindowChrome } from '@/composites/modview/workspace/WindowChrome'
 import { useMenu } from '@/managers/front-end'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_MOBILE, MODVIEW_WINDOW } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

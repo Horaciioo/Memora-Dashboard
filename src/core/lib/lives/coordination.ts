@@ -1,5 +1,5 @@
-import { CoordinationStatuses, LiveStatuses } from '@/utils/constants/lives'
-import type { CoordinationStatusName, LiveStatusName } from '@/utils/constants/lives'
+import { CoordinationStatuses, LiveStatuses } from '@/utils/constants/live/lives'
+import type { CoordinationStatusName, LiveStatusName } from '@/utils/constants/live/lives'
 
 /**
  * One member's place in the coordination of a live

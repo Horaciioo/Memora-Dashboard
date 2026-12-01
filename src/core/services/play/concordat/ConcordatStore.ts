@@ -5,11 +5,11 @@ import { promisify } from 'node:util'
 
 import { prisma } from '@/core/lib/db'
 import type { ConcordatSnapshot } from '@/core/lib/play/concordat'
-import type { ConcordatEvent } from '@/types/concordat'
-import { ConcordatBotLevels } from '@/utils/constants/concordat'
-import type { ConcordatBotLevelName } from '@/utils/constants/concordat'
-import { PlayBotKinds, PlayStatuses } from '@/utils/constants/play'
-import type { PlayBotKindName } from '@/utils/constants/play'
+import type { ConcordatEvent } from '@/types/games/concordat'
+import { ConcordatBotLevels } from '@/utils/constants/games/concordat'
+import type { ConcordatBotLevelName } from '@/utils/constants/games/concordat'
+import { PlayBotKinds, PlayStatuses } from '@/utils/constants/games/play'
+import type { PlayBotKindName } from '@/utils/constants/games/play'
 
 // Sharpness of a bot by its account level
 const LEVEL_OF_KIND: Record<PlayBotKindName, ConcordatBotLevelName> = {

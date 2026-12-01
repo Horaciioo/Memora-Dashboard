@@ -1,6 +1,6 @@
 import { createRegistry } from '@/core/lib/registry'
 import type { Tone } from '@/declarations/ui/theme'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import type { NotificationKindName } from '@/utils/constants/notifications'
 
 /**

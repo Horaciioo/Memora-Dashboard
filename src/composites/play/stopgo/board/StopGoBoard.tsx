@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useRef } from 'react'
 
-import { StopGoDock } from '@/composites/play/stopgo/cards/StopGoDock'
+import { StopGoDock } from '@/composites/play/stopgo/cards/hand/StopGoDock'
 import { StopGoFlights } from '@/composites/play/stopgo/fx/StopGoFlights'
 import { useStopGoFx } from '@/composites/play/stopgo/fx/useStopGoFx'
 import { StopGoResult } from '@/composites/play/stopgo/result/StopGoResult'
@@ -15,14 +15,14 @@ import { StopGoProgress } from '@/composites/play/stopgo/board/StopGoProgress'
 import { StopGoTrack } from '@/composites/play/stopgo/board/StopGoTrack'
 import { useTrackCamera } from '@/composites/play/stopgo/board/useTrackCamera'
 import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
-import { usePlainBoard } from '@/core/hooks/data/play/usePlainBoard'
+import { usePlainBoard } from '@/core/hooks/data/play/games/usePlainBoard'
 import { pointAt, trackOf } from '@/core/lib/play/stopgo'
 import type { StopGoBoardView } from '@/core/lib/play/stopgo'
 import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
 import type { StopGoCarColor } from '@/declarations/play/stopgo/art'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
 import { STOPGO_TRACK } from '@/declarations/play/stopgo/track'
-import { PlayGames, StopGoPhases } from '@/utils/constants/play'
+import { PlayGames, StopGoPhases } from '@/utils/constants/games/play'
 import { usePlayPref } from '@/core/store/play/playPrefs'
 
 export interface StopGoBoardProps {

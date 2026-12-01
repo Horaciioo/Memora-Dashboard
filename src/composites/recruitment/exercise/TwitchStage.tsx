@@ -1,4 +1,4 @@
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { ChatFeed } from '@/composites/academy/course/player/ChatFeed'
 import type { ChatLine } from '@/declarations/academy/curriculum/types'
 import { EXERCISE_PUBLIC_COPY } from '@/declarations/recruitment/exerciseCopy'

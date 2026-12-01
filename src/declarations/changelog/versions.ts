@@ -1,7 +1,7 @@
 import { APP_VERSION } from '@/declarations/app'
 import type { ChangelogRelease } from '@/declarations/changelog/releases'
 import { ROUTES } from '@/declarations/navigation'
-import { baseVersion, parseVersion } from '@/utils/format/version'
+import { baseVersion, parseVersion } from '@/utils/format/domains/version'
 
 /**
  * What a member marks as read: the shown version while its note is being built, so each

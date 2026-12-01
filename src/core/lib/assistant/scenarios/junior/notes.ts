@@ -5,8 +5,8 @@ import { excerpt, readDossier, readNotes } from '@/core/lib/assistant/scenarios/
 import { JUNIOR_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/junior'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
-import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/scenario'
-import { fillTemplate } from '@/utils/format/strings'
+import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 /**
  * Notes of the junior: put one down, or change one

@@ -1,6 +1,6 @@
 import { availabilityOf } from '@/declarations/system/availability'
-import type { AvailabilityName } from '@/utils/constants/availability'
-import { Availabilities } from '@/utils/constants/availability'
+import type { AvailabilityName } from '@/utils/constants/organisation/availability'
+import { Availabilities } from '@/utils/constants/organisation/availability'
 
 /**
  * Shape of an availability: full, empty or barred

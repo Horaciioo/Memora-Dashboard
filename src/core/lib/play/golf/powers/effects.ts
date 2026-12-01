@@ -1,8 +1,8 @@
 import { isArmed } from '@/core/lib/play/golf/powers/arming'
 import type { GolfEffect, GolfHazard } from '@/core/lib/play/golf/types'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfPowers } from '@/utils/constants/play'
-import type { GolfPowerName } from '@/utils/constants/play'
+import { GolfPowers } from '@/utils/constants/games/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 /**
  * Effect running, not armed nor worn off

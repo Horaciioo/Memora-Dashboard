@@ -1,7 +1,7 @@
 import { useId } from 'react'
 
 import { GRADIENT_STOPS, platformLogoOf } from '@/declarations/platforms/logos'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
 
 export interface NetworkLogoProps {

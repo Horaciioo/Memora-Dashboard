@@ -18,7 +18,7 @@ import {
 } from '@/core/services/calendar/visibility'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
 import { workViewer } from '@/core/services/work/visibility'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 // Template named by a parsed form
 const templateOf = (values: Record<string, unknown>): string | null =>

@@ -3,8 +3,8 @@ import { adjustTrust } from '@/core/lib/play/concordat/diplomacy/trust'
 import { troopCap } from '@/core/lib/play/concordat/sim/economy'
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent, ConcordatRelation, ConcordatState } from '@/types/concordat'
-import { ConcordatTies } from '@/utils/constants/concordat'
+import type { ConcordatIntent, ConcordatRelation, ConcordatState } from '@/types/games/concordat'
+import { ConcordatTies } from '@/utils/constants/games/concordat'
 
 const { pact } = CONCORDAT.trade
 

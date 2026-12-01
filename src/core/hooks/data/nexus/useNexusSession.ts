@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { apiGet } from '@/core/lib/api/client'
 import { NEXUS_PATHS } from '@/declarations/nexus/paths'
 import { NEXUS_WINDOW } from '@/declarations/nexus/window'
-import type { NexusSessionView, NexusStage } from '@/types/nexus'
+import type { NexusSessionView, NexusStage } from '@/types/system/nexus'
 
 /**
  * Stage of a session at a given time

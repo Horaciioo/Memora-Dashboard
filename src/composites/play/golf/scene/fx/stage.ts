@@ -1,4 +1,4 @@
-import type { GolfPowerName } from '@/utils/constants/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 export type GolfFxStage = 'cast' | 'aura' | 'end' | 'off'
 

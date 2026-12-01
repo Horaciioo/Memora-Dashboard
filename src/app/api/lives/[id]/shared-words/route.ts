@@ -3,8 +3,8 @@ import {
   SHARED_WORD_FIELDS,
   addSharedWord,
   listSharedWords,
-} from '@/core/services/lives/SharedWordService'
-import { Permissions } from '@/utils/constants/permissions'
+} from '@/core/services/lives/team/SharedWordService'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.LiveRead,

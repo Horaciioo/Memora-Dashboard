@@ -1,5 +1,5 @@
 import { SELECT_MENU_STYLES } from '@/declarations/ui/variants'
-import type { OptionTag } from '@/types/forms'
+import type { OptionTag } from '@/types/content/forms'
 import { cn } from '@/utils/classnames'
 
 /**

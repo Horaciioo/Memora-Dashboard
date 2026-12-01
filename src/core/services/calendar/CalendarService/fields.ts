@@ -37,14 +37,14 @@ import {
 } from '@/declarations/configurations/settings'
 import { EVENT_VISIBILITY_REGISTRY } from '@/declarations/reference/registries'
 import { FORM_GROUPS } from '@/declarations/ui/copy'
-import type { FieldCondition, FieldDefinition, FieldOption } from '@/types/forms'
+import type { FieldCondition, FieldDefinition, FieldOption } from '@/types/content/forms'
 import {
   AcademySessionStatuses,
   GONE_MEMBER_STATUSES,
   MemberRoles,
-} from '@/utils/constants/hierarchy'
-import { RecruitmentStatuses } from '@/utils/constants/recruitment'
-import { CalendarKinds, EventVisibilities } from '@/utils/constants/workflow'
+} from '@/utils/constants/access/hierarchy'
+import { RecruitmentStatuses } from '@/utils/constants/organisation/recruitment'
+import { CalendarKinds, EventVisibilities } from '@/utils/constants/organisation/workflow'
 import { andAlso } from '@/core/services/calendar/CalendarService/reads'
 
 /**

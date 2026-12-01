@@ -5,7 +5,7 @@ import type { Editor } from '@tiptap/core'
 
 import { startBlockDrag } from '@/composites/pages/editor/blockMenu'
 import { PAGE_EDITOR_COPY } from '@/declarations/pages/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PAGE_EDITOR_UI } from '@/declarations/ui/variants'
 
 export interface BlockHandleProps {

@@ -6,7 +6,7 @@ import { cookies } from 'next/headers'
 import { AUTH_SETTINGS } from '@/declarations/configurations/settings'
 import { isNavigationView } from '@/declarations/navigation'
 import type { NavigationViewName } from '@/declarations/navigation'
-import { cookieName } from '@/utils/constants/cookies'
+import { cookieName } from '@/utils/constants/access/cookies'
 import { DAY_SECONDS } from '@/utils/constants/time'
 
 /**

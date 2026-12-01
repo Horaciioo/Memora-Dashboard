@@ -8,8 +8,8 @@ import { reachableSession } from '@/core/services/recruitment/reach'
 import { readSession } from '@/core/services/recruitment/readers/SessionReader'
 import { syncProgramProject } from '@/core/services/work/ProgramProjectService'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
-import type { RecruitmentSummary } from '@/types/recruitment'
-import { RecruitmentStatuses } from '@/utils/constants/recruitment'
+import type { RecruitmentSummary } from '@/types/organisation/recruitment'
+import { RecruitmentStatuses } from '@/utils/constants/organisation/recruitment'
 
 /**
  * Close a session, then admit its accepted

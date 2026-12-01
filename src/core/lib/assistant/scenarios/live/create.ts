@@ -1,6 +1,6 @@
 import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import { readMoment, readTime } from '@/core/lib/assistant/moment'
+import { readMoment, readTime } from '@/core/lib/assistant/language/moment'
 import { failure } from '@/core/lib/assistant/scenarios/failure'
 import {
   lengthOf,
@@ -11,9 +11,9 @@ import {
 import { LIVE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/live'
 import { ROUTES } from '@/declarations/navigation'
 import { IDEMPOTENCY_HEADER } from '@/declarations/system/security/idempotency'
-import type { ScenarioMove, ScenarioStep } from '@/types/scenario'
+import type { ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
 import { MINUTE_MS } from '@/utils/constants/time'
-import { fillTemplate } from '@/utils/format/strings'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 // Lengths offered, in minutes
 const LENGTHS = [60, 120, 180, 240]

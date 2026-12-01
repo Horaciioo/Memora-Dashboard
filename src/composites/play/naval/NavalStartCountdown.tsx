@@ -1,12 +1,12 @@
 'use client'
 
-import { PlayCountdown } from '@/composites/play/baccalaureat/PlayCountdown'
+import { PlayCountdown } from '@/composites/play/baccalaureat/hud/PlayCountdown'
 import { secondsTo } from '@/composites/play/baccalaureat/types'
 import { useServerNow } from '@/core/hooks/interaction/state/time/useServerNow'
 import { NAVAL_BOARD_COPY } from '@/declarations/play/naval/copy'
 import { navalMapTitle } from '@/declarations/play/naval/maps'
 import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
  * Count before the first shot of a match, nothing once it has begun

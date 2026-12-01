@@ -7,7 +7,7 @@ import { findNexusSession, matchesCsrf } from '@/core/services/nexus/NexusSessio
 import { requireOwner } from '@/core/wrappers/requireNexus'
 import { NEXUS_COPY } from '@/declarations/nexus/copy'
 import { NEXUS_PATHS } from '@/declarations/nexus/paths'
-import { cookieName } from '@/utils/constants/cookies'
+import { cookieName } from '@/utils/constants/access/cookies'
 
 export const POST = createProtectedRoute({
   rateLimit: 'nexus',

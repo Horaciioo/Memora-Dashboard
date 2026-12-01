@@ -3,13 +3,13 @@ import type { Metadata } from 'next'
 import { PlayCallouts } from '@/composites/play/hub/notices/PlayCallouts'
 import { PlayLauncher } from '@/composites/play/hub/launcher/PlayLauncher'
 import { PlaySignal } from '@/composites/play/hub/notices/PlaySignal'
-import { PLAY_TOPICS } from '@/declarations/play/topics'
+import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
 import { listLobbies, readCatalog, readPlayConfig, readPlayProfile } from '@/core/services/play'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_CONFIG_COPY } from '@/declarations/play/config'
 import { PLAY_LAUNCH } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: PLAY_HUB_COPY.pageTitle }
 

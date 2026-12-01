@@ -12,13 +12,13 @@ import { useRecapDeck } from '@/core/store/recapDeck'
 import { RECAP_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/recap'
 import { RECAP_CHAPTERS } from '@/declarations/recap/chapters'
 import { RECAP_COPY } from '@/declarations/recap/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { ASSISTANT_STYLES, RECAP_DECK } from '@/declarations/ui/variants'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
-import type { MemberAbsence } from '@/types/members'
+import type { MemberAbsence } from '@/types/people/members'
 import { cn } from '@/utils/classnames'
-import { absenceRange } from '@/utils/format/absences'
-import { AbsenceStatuses } from '@/utils/constants/workflow'
+import { absenceRange } from '@/utils/format/domains/absences'
+import { AbsenceStatuses } from '@/utils/constants/organisation/workflow'
 
 export interface RecapAbsenceCardProps {
   card: DeckCard

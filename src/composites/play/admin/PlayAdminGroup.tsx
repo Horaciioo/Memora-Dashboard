@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { PLAY_ADMIN } from '@/declarations/ui/variants'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
 
 export interface PlayAdminGroupProps {

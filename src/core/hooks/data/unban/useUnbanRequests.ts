@@ -5,7 +5,7 @@ import { useInfiniteQuery } from '@tanstack/react-query'
 import { apiGet } from '@/core/lib/api/client'
 import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import type { UnbanRequestItem, UnbanRequestPage } from '@/types/unban'
+import type { UnbanRequestItem, UnbanRequestPage } from '@/types/live/unban'
 
 /**
  * Requests read page after page

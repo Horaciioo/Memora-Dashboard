@@ -2,13 +2,13 @@ import type { Metadata } from 'next'
 
 import { PlayPageTitle } from '@/composites/play/hub/PlayPageTitle'
 import { PlaySignal } from '@/composites/play/hub/notices/PlaySignal'
-import { PlayHistory } from '@/composites/play/mobile/PlayHistory'
+import { PlayHistory } from '@/composites/play/mobile/history/PlayHistory'
 import { listPlayHistory } from '@/core/services/play'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { PLAY_MOBILE_COPY, PLAY_SETTINGS } from '@/declarations/play'
-import { PLAY_TOPICS } from '@/declarations/play/topics'
+import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
 import { PLAY_PAGE } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: PLAY_MOBILE_COPY.tabFeed }
 

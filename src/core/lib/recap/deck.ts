@@ -5,7 +5,7 @@ import type { RecapChapterName } from '@/declarations/recap/chapters'
 import { RECAP_TIER_ORDER } from '@/declarations/recap/tiers'
 import { NOTIFICATION_TARGETS } from '@/declarations/notifications/targets'
 import { ROUTES } from '@/declarations/navigation'
-import type { Recap, RecapThread } from '@/types/recap'
+import type { Recap, RecapThread } from '@/types/organisation/recap'
 
 /**
  * One card of the deck

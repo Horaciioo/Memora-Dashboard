@@ -1,8 +1,8 @@
 import { alliesOf, tieKindOf } from '@/core/lib/play/concordat/diplomacy/ties'
 import { tradeRefusal } from '@/core/lib/play/concordat/trade/open'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent, ConcordatState } from '@/types/concordat'
-import { ConcordatOfferKinds, ConcordatTies } from '@/utils/constants/concordat'
+import type { ConcordatIntent, ConcordatState } from '@/types/games/concordat'
+import { ConcordatOfferKinds, ConcordatTies } from '@/utils/constants/games/concordat'
 
 const { diplomacy } = CONCORDAT
 

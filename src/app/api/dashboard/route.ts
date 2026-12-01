@@ -10,8 +10,8 @@ import {
   workViewer,
 } from '@/core/services/work/visibility'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import { WorkflowScopes } from '@/utils/constants/workflow'
-import { Permissions } from '@/utils/constants/permissions'
+import { WorkflowScopes } from '@/utils/constants/organisation/workflow'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const PATCH = createProtectedRoute({
   permission: [Permissions.ProjectUpdate, Permissions.TaskUpdate, Permissions.MeetingUpdate],

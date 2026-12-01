@@ -2,8 +2,8 @@ import { hasTreaty } from '@/core/lib/play/concordat/diplomacy/ties'
 import { seaPath } from '@/core/lib/play/concordat/navy/path'
 import { sailRoute, warRoute } from '@/core/lib/play/concordat/navy/route'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent, ConcordatState } from '@/types/concordat'
-import { ConcordatShipKinds, ConcordatTerrains } from '@/utils/constants/concordat'
+import type { ConcordatIntent, ConcordatState } from '@/types/games/concordat'
+import { ConcordatShipKinds, ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 const { navy, sim } = CONCORDAT
 

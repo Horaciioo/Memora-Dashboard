@@ -1,6 +1,6 @@
 import { createRegistry } from '@/core/lib/registry'
 import { PAGE_ACCESS_COPY } from '@/declarations/pages/copy'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
  * Gesture a level may perform on a page

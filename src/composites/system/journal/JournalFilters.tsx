@@ -15,7 +15,7 @@ import {
   JOURNAL_PERIODS,
 } from '@/declarations/system/monitoring/journal'
 import { JOURNAL_TABLE_STYLES } from '@/declarations/ui/variants'
-import { EVENT_ORIGINS, EVENT_TYPES, LOG_LEVELS } from '@/utils/constants/events'
+import { EVENT_ORIGINS, EVENT_TYPES, LOG_LEVELS } from '@/utils/constants/organisation/events'
 
 export interface JournalFiltersProps {
   actors: { id: string; name: string }[]

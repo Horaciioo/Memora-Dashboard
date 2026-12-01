@@ -9,8 +9,8 @@ import {
 import type { JuniorFollow } from '@/core/services/academy/FollowUpService'
 import { JUNIOR_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/junior'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
-import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/scenario'
-import { fillTemplate } from '@/utils/format/strings'
+import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 // One referent found by the search
 interface Found {

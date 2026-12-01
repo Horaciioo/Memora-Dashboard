@@ -6,7 +6,7 @@ import {
   quizFields,
   submitQuiz,
 } from '@/core/services/academy/training/TrainingContentService'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.AcademyTrainingComplete,

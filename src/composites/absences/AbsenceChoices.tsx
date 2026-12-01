@@ -1,9 +1,9 @@
 import { ChristmasTree } from '@/components/elements/display/glyphs/ChristmasTree'
 import type { AbsenceChoice } from '@/declarations/absences/choices'
 import { ABSENCE_WIZARD } from '@/declarations/ui/variants'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
-import { AbsenceThemes } from '@/utils/constants/workflow'
+import { AbsenceThemes } from '@/utils/constants/organisation/workflow'
 
 export interface AbsenceChoicesProps<Value extends string> {
   label: string

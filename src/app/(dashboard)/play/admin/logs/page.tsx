@@ -7,7 +7,7 @@ import { readPlayAdminBoard, readPlayAdminLogStats } from '@/core/services/play'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { PLAY_BOARD_ADMIN_COPY } from '@/declarations/play/admin'
 import { PLAY_PAGE } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: PLAY_BOARD_ADMIN_COPY.titleLogs }
 

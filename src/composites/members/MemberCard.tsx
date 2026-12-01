@@ -1,14 +1,14 @@
 'use client'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { FunctionEmblems, RoleGlyph } from '@/composites/members/MemberBadges'
 import { MEMBER_COPY } from '@/declarations/members/copy'
 import { ACTION_COPY } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { LIST_STYLES } from '@/declarations/ui/variants'
-import { LEADERSHIP_ROLES } from '@/utils/constants/hierarchy'
+import { LEADERSHIP_ROLES } from '@/utils/constants/access/hierarchy'
 import { useMenu } from '@/managers/front-end'
-import type { MemberSummary } from '@/types/members'
+import type { MemberSummary } from '@/types/people/members'
 import { cn } from '@/utils/classnames'
 
 export interface MemberCardProps {

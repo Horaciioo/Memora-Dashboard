@@ -13,9 +13,9 @@ import { ROUTES } from '@/declarations/navigation'
 import { ACCOUNT_SHEET, NESTED_BOX } from '@/declarations/ui/blocks'
 import { AUTH_COPY } from '@/declarations/ui/copy/auth'
 import { NAV_COPY } from '@/declarations/ui/copy/navigation'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BOTTOM_SHEET } from '@/declarations/ui/variants'
-import type { ViewContext } from '@/types/access'
+import type { ViewContext } from '@/types/people/access'
 import { cn } from '@/utils/classnames'
 
 export interface AccountSheetProps {

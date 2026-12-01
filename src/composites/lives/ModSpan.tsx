@@ -1,9 +1,9 @@
 import { LIVE_REPORT_COPY } from '@/declarations/lives/moderation'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
-import type { LiveSpan } from '@/types/lives'
+import type { LiveSpan } from '@/types/live/lives'
 import { formatHourMark } from '@/utils/format/time/dates'
-import { formatSpan } from '@/utils/format/modview'
+import { formatSpan } from '@/utils/format/domains/modview'
 
 export interface ModSpanProps {
   span: LiveSpan

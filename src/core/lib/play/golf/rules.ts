@@ -1,8 +1,8 @@
 import { padUnder } from '@/core/lib/play/golf/physics/terrain'
 import type { GolfCup, GolfHole } from '@/core/lib/play/golf/types'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfPhases, GolfPowers, GolfSurfaces } from '@/utils/constants/play'
-import type { GolfPhaseName, GolfPowerName } from '@/utils/constants/play'
+import { GolfPhases, GolfPowers, GolfSurfaces } from '@/utils/constants/games/play'
+import type { GolfPhaseName, GolfPowerName } from '@/utils/constants/games/play'
 
 // Moment as stored, sent or counted
 type GolfMoment = Date | string | number

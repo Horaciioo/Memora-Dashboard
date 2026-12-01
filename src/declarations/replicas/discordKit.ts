@@ -4,7 +4,7 @@ import type {
   DiscordReplicaState,
   DiscordSceneEvent,
   DiscordSceneStep,
-} from '@/types/replicas'
+} from '@/types/system/replicas'
 
 // Typing speed of the composer
 const DRAFT_MS_PER_CHAR = 32

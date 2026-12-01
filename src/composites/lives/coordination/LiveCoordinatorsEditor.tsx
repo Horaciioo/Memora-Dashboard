@@ -10,7 +10,7 @@ import { apiGet, apiPut } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { LIVE_FIELD_COPY, LIVE_COORDINATION_COPY } from '@/declarations/lives/copy'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
-import type { FieldDefinition, FieldOption, FormValues } from '@/types/forms'
+import type { FieldDefinition, FieldOption, FormValues } from '@/types/content/forms'
 import { QUERY_KEYS } from '@/core/lib/api/keys'
 
 export interface LiveCoordinatorsEditorProps {

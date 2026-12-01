@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { Section } from '@/components/structures/page/Section'
 import { ConsoleRow } from '@/composites/system/ConsoleRow'
 import { requirePermission } from '@/core/wrappers/requireUser'
@@ -12,7 +12,7 @@ import {
 } from '@/declarations/reference/sections'
 import { GROUP_STYLES, HOME_STYLES, PAGE_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: REFERENCE_COPY.title }
 

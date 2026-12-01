@@ -7,10 +7,10 @@ import { readDate, readFlag, readList, readText } from '@/core/lib/forms/values'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { PROFILE_FIELD_COPY } from '@/declarations/preferences/copy'
 import { LANGUAGE_OPTIONS, timezoneOptions } from '@/declarations/system/locales'
-import type { FieldDefinition, FormValues } from '@/types/forms'
-import type { ProfileDetail } from '@/types/preferences'
-import { AcademyJuniorStatuses } from '@/utils/constants/hierarchy'
-import { FunctionKinds } from '@/utils/constants/workflow'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
+import type { ProfileDetail } from '@/types/people/preferences'
+import { AcademyJuniorStatuses } from '@/utils/constants/access/hierarchy'
+import { FunctionKinds } from '@/utils/constants/organisation/workflow'
 import {
   HELD_FUNCTIONS,
   joinFunctionNames,

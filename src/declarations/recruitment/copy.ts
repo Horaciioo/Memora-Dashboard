@@ -1,5 +1,5 @@
 import { DATE_COPY } from '@/declarations/ui/dates'
-import type { CandidateSort } from '@/core/lib/recruitment/candidateList'
+import type { CandidateSort } from '@/core/lib/recruitment/candidates/candidateList'
 
 /**
  * Copy of the recruitment space

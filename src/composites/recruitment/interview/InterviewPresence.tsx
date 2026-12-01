@@ -6,7 +6,7 @@ import { PresenceStack } from '@/components/structures/presence/PresenceStack'
 import { useInterviewPresence } from '@/core/hooks/data/recruitment/useInterviewPresence'
 import type { ResolvedQuestion } from '@/core/lib/recruitment/questionnaire'
 import { QUESTIONNAIRE_COPY } from '@/declarations/recruitment/questionnaireCopy'
-import { REALTIME_SETTINGS } from '@/declarations/system/realtime'
+import { REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
 
 export interface InterviewPresenceProps {
   sessionId: string

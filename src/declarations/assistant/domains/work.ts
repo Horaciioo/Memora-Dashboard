@@ -1,6 +1,6 @@
 import { defineDomain } from '@/declarations/assistant/domains/types'
 import { ROUTES } from '@/declarations/navigation'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 // A question outranks the plain nouns it quotes
 const QUESTION_BOOST = 30

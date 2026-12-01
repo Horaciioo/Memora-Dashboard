@@ -3,8 +3,8 @@
 import { useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
-import { FilterBar } from '@/components/structures/data/FilterBar'
-import { FileTabs } from '@/components/structures/page/FileTabs'
+import { FilterBar } from '@/components/structures/data/lists/FilterBar'
+import { FileTabs } from '@/components/structures/page/file/FileTabs'
 import { AccessSimulationDialog } from '@/composites/access/AccessSimulationDialog'
 import { RoleDisplayTab } from '@/composites/access/RoleDisplayTab'
 import { RoleList } from '@/composites/access/RoleList'
@@ -16,16 +16,16 @@ import { useSeal } from '@/managers/infrastructure/Security/SealManager'
 import { ACCESS_COPY } from '@/declarations/access/copy'
 import { FUNCTION_KIND_REGISTRY } from '@/declarations/reference/registries'
 import { ACCESS_CONSOLE } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { accentVars } from '@/declarations/ui/theme'
 import { cn } from '@/utils/classnames'
-import type { AccessSimulation } from '@/types/access'
+import type { AccessSimulation } from '@/types/people/access'
 import type {
   AccessConsole as AccessConsoleData,
   FunctionGrantsView,
   RoleGrantsView,
-} from '@/types/access'
-import type { FunctionKindName } from '@/utils/constants/workflow'
+} from '@/types/people/access'
+import type { FunctionKindName } from '@/utils/constants/organisation/workflow'
 
 /**
  * Role or function currently open

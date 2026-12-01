@@ -4,9 +4,9 @@ import { CourseTileInfo } from '@/composites/academy/course/catalog/CourseTileIn
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import { COURSE_SURFACE_REGISTRY } from '@/declarations/academy/registries'
 import { COURSE_CATALOG, COURSE_STAMP } from '@/declarations/ui/variants'
-import type { CourseCard } from '@/types/academy'
+import type { CourseCard } from '@/types/training/academy'
 import { cn } from '@/utils/classnames'
-import { TrainingStatuses } from '@/utils/constants/hierarchy'
+import { TrainingStatuses } from '@/utils/constants/access/hierarchy'
 
 export interface CourseTileProps {
   course: CourseCard

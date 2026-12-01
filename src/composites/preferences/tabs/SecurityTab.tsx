@@ -9,8 +9,8 @@ import { useSessions } from '@/core/hooks/data/people/useSessions'
 import { SECURITY_COPY } from '@/declarations/preferences/settings'
 import { PREFERENCE_STYLES } from '@/declarations/ui/variants'
 import { useSeal } from '@/managers/infrastructure/Security/SealManager'
-import type { AccountSession } from '@/types/preferences'
-import type { PlatformLinkView } from '@/types/platforms'
+import type { AccountSession } from '@/types/people/preferences'
+import type { PlatformLinkView } from '@/types/content/platforms'
 
 export interface SecurityTabProps {
   sessions: AccountSession[]

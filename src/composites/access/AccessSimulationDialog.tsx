@@ -5,7 +5,7 @@ import { Dialog } from '@/components/structures/overlays/Dialog'
 import { ACCESS_COPY } from '@/declarations/access/copy'
 import { PERMISSION_SECTIONS } from '@/declarations/access/permissions'
 import { ACCESS_CONSOLE } from '@/declarations/ui/blocks'
-import type { AccessSimulation } from '@/types/access'
+import type { AccessSimulation } from '@/types/people/access'
 
 export interface AccessSimulationDialogProps {
   simulation: AccessSimulation | null

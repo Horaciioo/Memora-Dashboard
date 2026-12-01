@@ -10,8 +10,8 @@ import { decodeKey, readPushSupport } from '@/core/lib/pwa/platform'
 import { restoreSubscription, writePushOptOut } from '@/core/lib/pwa/restoreSubscription'
 import { readSubscriptionBody } from '@/core/lib/pwa/subscription'
 import { PUSH_COPY } from '@/declarations/pwa/copy'
-import type { PushDeviceView } from '@/types/push'
-import type { PushSupport } from '@/types/pwa'
+import type { PushDeviceView } from '@/types/system/push'
+import type { PushSupport } from '@/types/system/pwa'
 
 /**
  * This browser as a push device

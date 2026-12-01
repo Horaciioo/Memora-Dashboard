@@ -7,7 +7,7 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { useAppearanceStore } from '@/core/store/appearance/appearance'
 import { useColorVisionStore } from '@/core/store/appearance/colorVision'
 import { useThemeStore } from '@/core/store/appearance/theme'
-import type { DisplayPreferences } from '@/types/auth'
+import type { DisplayPreferences } from '@/types/people/auth'
 
 export interface DisplayPreferencesManagerProps {
   preferences: DisplayPreferences | null

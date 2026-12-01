@@ -1,4 +1,4 @@
-import type { RecruitmentPlatformName } from '@/utils/constants/recruitment'
+import type { RecruitmentPlatformName } from '@/utils/constants/organisation/recruitment'
 
 /**
  * Part of the interview

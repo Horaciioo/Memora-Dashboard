@@ -9,8 +9,8 @@ import {
 } from '@/core/lib/assistant/scenarios/absence/shared'
 import { ABSENCE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/absence'
 import { SCENARIO_COPY } from '@/declarations/assistant/scenarios/shared'
-import type { ScenarioStep } from '@/types/scenario'
-import { fillTemplate } from '@/utils/format/strings'
+import type { ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 /**
  * Find which absence to remove

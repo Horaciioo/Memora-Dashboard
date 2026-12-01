@@ -3,7 +3,7 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { BannerSlots, DesignKinds } from '@/declarations/reference/design'
 import type { BannerSlotName, DesignKindName } from '@/declarations/reference/design'
-import type { CreatorDesign } from '@/types/design'
+import type { CreatorDesign } from '@/types/content/design'
 
 /**
  * Read the pictures of one creator

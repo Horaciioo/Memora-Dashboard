@@ -5,7 +5,7 @@ import type { GlitchBoardView, GlitchFace } from '@/composites/play/glitch/types
 import { PlayHud } from '@/composites/play/hud/PlayHud'
 import { GLITCH_HUD_COPY } from '@/declarations/play'
 import { GLITCH_BOARD } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 export interface GlitchHudProps {
   sessionId: string

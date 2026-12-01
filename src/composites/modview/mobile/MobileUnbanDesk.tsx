@@ -3,17 +3,17 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
-import { ChatText } from '@/composites/modview/ChatText'
+import { ChatText } from '@/composites/modview/chat/ChatText'
 import type { ActRunner, GateCheck } from '@/composites/modview/types'
 import { MODVIEW_UNBAN_COPY as UNBAN_COPY } from '@/declarations/modview/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_MOBILE_COPY as COPY } from '@/declarations/modview/mobile'
 import { MODVIEW_MOBILE, MODVIEW_UNBAN } from '@/declarations/ui/variants'
-import type { ChatMessage, UnbanRequest } from '@/types/modview'
+import type { ChatMessage, UnbanRequest } from '@/types/live/modview'
 import { cn } from '@/utils/classnames'
-import { formatClock } from '@/utils/format/modview'
+import { formatClock } from '@/utils/format/domains/modview'
 
 export interface MobileUnbanDeskProps {
   requests: UnbanRequest[]

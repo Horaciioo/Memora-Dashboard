@@ -2,13 +2,13 @@ import { readTwitchBanners } from '@/core/services/platforms/TwitchBannerService
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { foldStints } from '@/core/lib/lives/stints'
-import { readMemberModeration } from '@/core/services/lives/MemberModerationService'
+import { foldStints } from '@/core/lib/lives/reports/stints'
+import { readMemberModeration } from '@/core/services/lives/modview/MemberModerationService'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import { LIVE_HUB } from '@/declarations/lives/hub'
-import type { LiveHubCreator, LiveHubFigure } from '@/types/lives'
-import { LiveStatuses } from '@/utils/constants/lives'
+import type { LiveHubCreator, LiveHubFigure } from '@/types/live/lives'
+import { LiveStatuses } from '@/utils/constants/live/lives'
 import { DAY_MS, MINUTE_MS } from '@/utils/constants/time'
 
 // Gestures counted as infractions handled

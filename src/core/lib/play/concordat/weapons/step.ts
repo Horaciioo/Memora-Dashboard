@@ -7,13 +7,13 @@ import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { addZone } from '@/core/lib/play/concordat/zones'
 import { silosOf, stockCap, weaponsOn } from '@/core/lib/play/concordat/weapons/rules'
 import { CONCORDAT, CONCORDAT_TICKS_PER_SECOND } from '@/declarations/play/concordat/rules'
-import type { ConcordatBuilding, ConcordatState, ConcordatStrike } from '@/types/concordat'
+import type { ConcordatBuilding, ConcordatState, ConcordatStrike } from '@/types/games/concordat'
 import {
   ConcordatBuildingKinds,
   ConcordatScarKinds,
   ConcordatTerrains,
   ConcordatZoneKinds,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 const { weapons, air } = CONCORDAT
 

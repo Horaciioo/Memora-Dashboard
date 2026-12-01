@@ -1,6 +1,6 @@
 import { labelComponents } from '@/core/lib/play/concordat/map/grid'
-import type { ConcordatMap } from '@/types/concordat'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import type { ConcordatMap } from '@/types/games/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 // Labels per map and side, dropped with the map
 const cache = new WeakMap<ConcordatMap, { land?: Int32Array; sea?: Int32Array }>()

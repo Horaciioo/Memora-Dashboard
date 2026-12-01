@@ -5,8 +5,8 @@ import type { Prisma } from '@prisma/client'
 import { prisma } from '@/core/lib/db'
 import type { AccessNode, PageViewer } from '@/core/lib/pages'
 import { PAGE_SETTINGS } from '@/declarations/configurations/pages'
-import type { SessionUser } from '@/types/auth'
-import type { PageCrumb, PageSummary } from '@/types/pages'
+import type { SessionUser } from '@/types/people/auth'
+import type { PageCrumb, PageSummary } from '@/types/content/pages'
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 

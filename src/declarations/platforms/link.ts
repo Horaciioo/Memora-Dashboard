@@ -1,5 +1,5 @@
 import { ROUTES } from '@/declarations/navigation'
-import type { LivePlatformName } from '@/utils/constants/lives'
+import type { LivePlatformName } from '@/utils/constants/live/lives'
 
 /**
  * Outcome of a platform link

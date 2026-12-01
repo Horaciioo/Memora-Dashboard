@@ -4,8 +4,8 @@ import type {
   QuizQuestionView,
   TrainingBlockView,
   TrainingChapterView,
-} from '@/types/academy'
-import type { TrainingBlockKindName } from '@/utils/constants/hierarchy'
+} from '@/types/training/academy'
+import type { TrainingBlockKindName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Shape one quiz choice

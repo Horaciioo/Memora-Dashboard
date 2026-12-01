@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from 'react'
 import { createRig, teeYaw } from '@/composites/play/golf/scene/camera/rig'
 import { createMotion, syncShots } from '@/core/lib/play/golf'
 import type { GolfBoardState, GolfHole } from '@/core/lib/play/golf'
-import { GolfPhases } from '@/utils/constants/play'
-import type { GolfPhaseName, GolfPowerName } from '@/utils/constants/play'
+import { GolfPhases } from '@/utils/constants/games/play'
+import type { GolfPhaseName, GolfPowerName } from '@/utils/constants/games/play'
 
 /**
  * Screen state of a golf table: replays, camera, view and placement, reset at each hole

@@ -1,8 +1,8 @@
 import { distanceBetween, neighborsOf, NEIGHBOR_SLOTS } from '@/core/lib/play/concordat/map/grid'
 import { tileNoise } from '@/core/lib/play/concordat/sim/rng'
-import type { SeededRng } from '@/core/lib/play/seeded'
+import type { SeededRng } from '@/core/lib/play/room/seeded'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 /**
  * Land tiles a start claims, a round disc around the origin

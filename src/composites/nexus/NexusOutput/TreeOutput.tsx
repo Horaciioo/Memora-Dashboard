@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import { Cell } from '@/composites/nexus/NexusOutput/Cell'
 import { NEXUS_TERMINAL_COPY } from '@/declarations/nexus/terminal'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { NEXUS_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

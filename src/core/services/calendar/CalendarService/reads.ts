@@ -27,18 +27,18 @@ import {
   sweepAnnualReminders,
   syncAnnualProjectStates,
 } from '@/core/services/calendar/AnnualSlotService'
-import { dashedTitle } from '@/utils/format/calendar'
+import { dashedTitle } from '@/utils/format/domains/calendar'
 import { instantToWall } from '@/utils/format/time/zone'
 import { openDueReviews } from '@/core/services/calendar/reviewEntries'
 import { workViewerOf } from '@/core/services/work/visibility'
 import { ANNUAL_REVIEW_COPY } from '@/declarations/calendar/copy'
 import { ROUTES } from '@/declarations/navigation'
-import type { PermissionHelpers } from '@/types/auth'
-import type { AttendanceRoster, CalendarEntry } from '@/types/calendar'
-import type { FieldCondition } from '@/types/forms'
-import { Permissions } from '@/utils/constants/permissions'
-import { CalendarKinds, CalendarSources, EventVisibilities } from '@/utils/constants/workflow'
-import type { CalendarKindName, EventVisibilityName } from '@/utils/constants/workflow'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { AttendanceRoster, CalendarEntry } from '@/types/organisation/calendar'
+import type { FieldCondition } from '@/types/content/forms'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { CalendarKinds, CalendarSources, EventVisibilities } from '@/utils/constants/organisation/workflow'
+import type { CalendarKindName, EventVisibilityName } from '@/utils/constants/organisation/workflow'
 import { MINUTE_MS } from '@/utils/constants/time'
 
 /**

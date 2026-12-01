@@ -5,7 +5,7 @@ import type { NavalTimeline } from '@/core/lib/play/naval/choreography'
 import { isHitCode, NavalCodes } from '@/core/lib/play/naval/state'
 import type { NavalShotView } from '@/core/lib/play/naval/state'
 import { NAVAL_WATER } from '@/declarations/play/naval/skins'
-import { NavalImpacts } from '@/utils/constants/play'
+import { NavalImpacts } from '@/utils/constants/games/play'
 
 // Foam rings of a splash, their delays
 const RINGS = [0, 0.25]

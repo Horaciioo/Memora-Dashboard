@@ -4,15 +4,15 @@ import { notFound, toAppError } from '@/core/lib/errors'
 import { runWithRequestId } from '@/core/lib/http/requestOrigin'
 import { logger } from '@/core/lib/logger'
 import { OBSERVABILITY } from '@/core/lib/nexus/observe/registry'
-import { recordError } from '@/core/services/system/ErrorEventService'
+import { recordError } from '@/core/services/system/monitoring/ErrorEventService'
 import type {
   RealtimeConnection,
   RealtimeRequest,
   RealtimeTopic,
 } from '@/core/lib/realtime/server/types'
-import { REALTIME_KINDS, REALTIME_SETTINGS } from '@/declarations/system/realtime'
-import type { RealtimeFrame } from '@/declarations/system/realtime'
-import { ErrorCodes } from '@/utils/constants/errors'
+import { REALTIME_KINDS, REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
+import type { RealtimeFrame } from '@/declarations/system/infrastructure/realtime'
+import { ErrorCodes } from '@/utils/constants/platform/errors'
 import { SECOND_MS } from '@/utils/constants/time'
 
 // Longest topic name accepted

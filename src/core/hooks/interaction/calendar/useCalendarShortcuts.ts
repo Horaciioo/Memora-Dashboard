@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 
-import type { CalendarUnit } from '@/utils/format/calendar'
+import type { CalendarUnit } from '@/utils/format/domains/calendar'
 
 export interface CalendarShortcutHandlers {
   onToday: () => void

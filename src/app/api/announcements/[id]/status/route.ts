@@ -3,7 +3,7 @@ import { createProtectedRoute } from '@/core/lib/http/route'
 import { assertWritable, moveAnnouncement } from '@/core/services/work/AnnouncementService'
 import { workViewer } from '@/core/services/work/visibility'
 import { COMMUNICATION_STATUSES } from '@/declarations/work/announcements'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 import type { CommunicationStatus } from '@prisma/client'
 
 export const PATCH = createProtectedRoute({

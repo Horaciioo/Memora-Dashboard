@@ -1,7 +1,7 @@
 import { PlayGameLogo } from '@/composites/play/brand/PlayGameLogo'
 import { PLAY_END_COPY, PLAY_END_TIMING, PLAY_GAMES } from '@/declarations/play'
 import { PLAY_END_PAGE } from '@/declarations/ui/variants'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Banner of the end page: the game logo, then the title

@@ -22,8 +22,8 @@ import {
 } from '@/core/services/play/naval/NavalTable'
 import type { NavalTable } from '@/core/services/play/naval/NavalTable'
 import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
-import type { EngineStep } from '@/types/play'
-import { NavalModes, NavalPhases } from '@/utils/constants/play'
+import type { EngineStep } from '@/types/games/play'
+import { NavalModes, NavalPhases } from '@/utils/constants/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
 
 // Passes before the table is left as it is

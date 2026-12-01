@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { after } from '@/core/lib/play/clock'
+import { after } from '@/core/lib/play/visuals/clock'
 import {
   drawCards,
   drawFor,
@@ -25,8 +25,8 @@ import {
 import type { StopGoLockedTable, StopGoMoveInput } from '@/core/services/play/stopgo/StopGoTable'
 import { StopGoRefusals } from '@/declarations/play/stopgo/refusals'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
-import type { EngineSession, EngineStep } from '@/types/play'
-import { StopGoMoveKinds } from '@/utils/constants/play'
+import type { EngineSession, EngineStep } from '@/types/games/play'
+import { StopGoMoveKinds } from '@/utils/constants/games/play'
 
 /**
  * Play the Good draw: two cards drawn, one to keep

@@ -69,7 +69,7 @@ import {
   planTime,
   planWhen,
 } from '@/core/lib/assistant/scenarios/junior/plan'
-import type { Scenario } from '@/types/scenario'
+import type { Scenario } from '@/types/organisation/scenario'
 
 /**
  * Everything Memora does to follow a Junior

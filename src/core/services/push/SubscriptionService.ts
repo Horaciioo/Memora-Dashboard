@@ -8,7 +8,7 @@ import { SESSION_COOKIE } from '@/core/lib/auth/session'
 import { digestSessionToken } from '@/core/lib/auth/sessionDigest'
 import { PUSH_CATEGORY_REGISTRY } from '@/declarations/notifications/categories'
 import type { PushCategoryName } from '@/declarations/notifications/categories'
-import type { PushDeviceView, PushSettingsView, PushSubscriptionInput } from '@/types/push'
+import type { PushDeviceView, PushSettingsView, PushSubscriptionInput } from '@/types/system/push'
 
 // Columns a device shows
 const DEVICE_SELECT = {

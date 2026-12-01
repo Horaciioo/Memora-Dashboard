@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
-import { InlineMarkdown, Markdown } from '@/components/elements/display/Markdown'
+import { InlineMarkdown, Markdown } from '@/components/elements/display/text/Markdown'
 import { MaturityTag } from '@/components/elements/display/MaturityTag'
 import { InfoHint } from '@/components/elements/feedback/InfoHint'
 import type { MaturityName } from '@/declarations/maturity/registries'
 import { FIELD_STYLES } from '@/declarations/ui/variants'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
 
 export interface FieldProps {

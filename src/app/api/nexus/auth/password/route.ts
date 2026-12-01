@@ -6,7 +6,7 @@ import { checkOwnerPassword } from '@/core/services/nexus/NexusAuthService'
 import { openPendingSession } from '@/core/services/nexus/NexusSessionService'
 import { NEXUS_PATHS } from '@/declarations/nexus/paths'
 import { NEXUS_SESSION } from '@/declarations/nexus/settings'
-import { cookieName } from '@/utils/constants/cookies'
+import { cookieName } from '@/utils/constants/access/cookies'
 
 export const POST = createProtectedRoute({
   rateLimit: 'signIn',

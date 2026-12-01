@@ -1,7 +1,7 @@
 import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { PriorityNames } from '@/declarations/reference/fixed'
-import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/hierarchy'
+import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
 
 // Priority and platform every project of the annual reviews starts with
 export const PROJECT_PRIORITY = PriorityNames.Normal

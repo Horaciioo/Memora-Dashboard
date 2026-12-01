@@ -4,7 +4,7 @@ import { prisma } from '@/core/lib/db'
 import { platformRequest } from '@/core/lib/platforms/http'
 import { helixHeaders, readTwitchAppToken } from '@/core/lib/platforms/twitch/oauth'
 import { HELIX_PATHS, TWITCH_ENDPOINTS, isTwitchConfigured } from '@/declarations/platforms/twitch'
-import { LivePlatforms } from '@/utils/constants/lives'
+import { LivePlatforms } from '@/utils/constants/live/lives'
 import { HOUR_MS } from '@/utils/constants/time'
 
 // Helix answers a hundred accounts at most

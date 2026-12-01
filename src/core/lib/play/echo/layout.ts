@@ -1,4 +1,4 @@
-import { seededRng } from '@/core/lib/play/seeded'
+import { seededRng } from '@/core/lib/play/room/seeded'
 import { ECHO_SETTINGS } from '@/declarations/play'
 
 /**

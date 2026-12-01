@@ -1,6 +1,6 @@
-import { APP_ENVIRONMENT } from '@/declarations/system/environments'
+import { APP_ENVIRONMENT } from '@/declarations/system/infrastructure/environments'
 import { COLOR_VISION_REGISTRY } from '@/declarations/access/preferences'
-import { SPLASH_FLAGS, SPLASH_STORAGE_KEY } from '@/declarations/ui/splash'
+import { SPLASH_FLAGS, SPLASH_STORAGE_KEY } from '@/declarations/ui/decor/splash'
 
 // Dev replays the splash on every refresh
 const SPLASH_GATE =

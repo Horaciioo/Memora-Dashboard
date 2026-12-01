@@ -1,6 +1,6 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { readLiveEmotes } from '@/core/services/lives/ModViewService'
-import { Permissions } from '@/utils/constants/permissions'
+import { readLiveEmotes } from '@/core/services/lives/modview/ModViewService'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.LiveRead,

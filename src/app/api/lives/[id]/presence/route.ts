@@ -1,8 +1,8 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { readLiveStatus } from '@/core/services/lives/LiveService'
-import { beatPresence, mayCountTime } from '@/core/services/lives/PresenceService'
-import { LiveStatuses } from '@/utils/constants/lives'
-import { Permissions } from '@/utils/constants/permissions'
+import { beatPresence, mayCountTime } from '@/core/services/lives/team/PresenceService'
+import { LiveStatuses } from '@/utils/constants/live/lives'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.LiveRead,

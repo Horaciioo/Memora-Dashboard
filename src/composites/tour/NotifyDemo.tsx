@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { MemoraMark } from '@/components/elements/display/marks/MemoraMark'
 import { TOUR_SETTINGS } from '@/declarations/configurations/settings'
 import { NOTIFY_DEMO } from '@/declarations/tour/deck'

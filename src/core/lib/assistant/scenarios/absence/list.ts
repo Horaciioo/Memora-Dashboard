@@ -6,8 +6,8 @@ import {
 } from '@/core/lib/assistant/scenarios/absence/shared'
 import { ABSENCE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/absence'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
-import type { ScenarioChoice, ScenarioStep } from '@/types/scenario'
-import { capitalizeFirstLetter, fillTemplate } from '@/utils/format/strings'
+import type { ScenarioChoice, ScenarioStep } from '@/types/organisation/scenario'
+import { capitalizeFirstLetter, fillTemplate } from '@/utils/format/text/strings'
 
 // Next gestures, the ones that need an absence only when there is one
 const menuOf = (hasAbsence: boolean): ScenarioChoice[] => [

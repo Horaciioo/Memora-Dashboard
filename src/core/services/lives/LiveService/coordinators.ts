@@ -8,9 +8,9 @@ import { peopleInScope } from '@/core/services/work/shared'
 import { LIVE_FIELD_COPY } from '@/declarations/lives/copy'
 import { DISCORD_FUNCTIONS, LIVE_FUNCTIONS } from '@/declarations/lives/registries'
 import { COORDINATOR_FUNCTION } from '@/declarations/reference/fixed'
-import type { FieldOption } from '@/types/forms'
+import type { FieldOption } from '@/types/content/forms'
 import { activeAbsenceFilter } from '@/core/services/absences/AbsenceService'
-import { GLOBAL_ROLES, GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/hierarchy'
+import { GLOBAL_ROLES, GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
 import type { Prisma } from '@prisma/client'
 
 /**

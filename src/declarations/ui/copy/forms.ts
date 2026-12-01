@@ -1,6 +1,6 @@
 import { DATE_COPY } from '@/declarations/ui/dates'
-import type { IconName } from '@/declarations/ui/icons'
-import type { NounGender } from '@/utils/format/grammar'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { NounGender } from '@/utils/format/text/grammar'
 
 /**
  * Field validation messages

@@ -4,7 +4,7 @@ import type { GlitchGame, Prisma } from '@prisma/client'
 
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
-import { after, openingEnd } from '@/core/lib/play/clock'
+import { after, openingEnd } from '@/core/lib/play/visuals/clock'
 import {
   finishPoints,
   findPoints,
@@ -14,9 +14,9 @@ import {
 } from '@/core/lib/play/glitch'
 import type { GlitchGameSettings } from '@/core/lib/play/glitch'
 import { IDLE_STEP } from '@/core/engines/play/steps'
-import { holdSession } from '@/core/services/play/PlaySessionService'
+import { holdSession } from '@/core/services/play/room/PlaySessionService'
 import { GLITCH_SETTINGS, PLAY_ERRORS } from '@/declarations/play'
-import type { EngineSession, EngineStep } from '@/types/play'
+import type { EngineSession, EngineStep } from '@/types/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
 
 // Locked table of a game

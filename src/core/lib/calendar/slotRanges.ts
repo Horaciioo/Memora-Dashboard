@@ -1,5 +1,5 @@
 import { ANNUAL_REVIEW_COPY } from '@/declarations/calendar/copy'
-import type { CalendarEntry } from '@/types/calendar'
+import type { CalendarEntry } from '@/types/organisation/calendar'
 
 /**
  * Fold the open slots of the annual reviews that follow each other into one entry per stretch, so a series of hundreds of quarters stays light to draw and easy to read

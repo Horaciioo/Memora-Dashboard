@@ -7,7 +7,7 @@ import { apiDelete, apiGet, apiPatch, apiPost, messageOf } from '@/core/lib/api/
 import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
-import type { PageCategoryView } from '@/types/pages'
+import type { PageCategoryView } from '@/types/content/pages'
 
 /**
  * Categories and their gestures

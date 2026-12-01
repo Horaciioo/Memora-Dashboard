@@ -1,12 +1,12 @@
 import { botViewOf } from '@/core/lib/play/concordat/bots/view'
-import { eliminate } from '@/core/lib/play/concordat/sim/fall'
+import { eliminate } from '@/core/lib/play/concordat/sim/combat/fall'
 import { transferTile } from '@/core/lib/play/concordat/sim/tiles'
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { rampOf } from '@/core/lib/play/concordat/victory/ramp'
 import { landOf } from '@/core/lib/play/concordat/victory/land'
 import { CONCORDAT, CONCORDAT_TICKS_PER_SECOND } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
-import { ConcordatPowers } from '@/utils/constants/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
+import { ConcordatPowers } from '@/utils/constants/games/concordat'
 
 const { annex } = CONCORDAT.victory
 

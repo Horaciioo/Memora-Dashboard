@@ -1,7 +1,7 @@
 import { composeThreads } from '@/core/lib/recap/compose'
 import { RECAP_SETTINGS } from '@/declarations/configurations/settings'
 import { DEMO_MOVES, DEMO_PEOPLE } from '@/declarations/recap/demo'
-import type { Recap, RecapDraft } from '@/types/recap'
+import type { Recap, RecapDraft } from '@/types/organisation/recap'
 import { DAY_MS, HOUR_MS } from '@/utils/constants/time'
 
 /**

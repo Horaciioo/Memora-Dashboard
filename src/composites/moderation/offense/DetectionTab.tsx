@@ -4,12 +4,12 @@ import { DetectionTester } from '@/composites/moderation/offense/DetectionTester
 import { KeywordField } from '@/composites/moderation/offense/KeywordField'
 import { PhraseList } from '@/composites/moderation/offense/PhraseList'
 import { useSavedTerms } from '@/core/hooks/interaction/state/saved/useSavedTerms'
-import { termsOf } from '@/core/lib/modview/terms'
+import { termsOf } from '@/core/lib/modview/moderation/terms'
 import { SANCTION_COPY } from '@/declarations/sanctions/copy'
 import { SANCTION_DETECTION_COPY } from '@/declarations/sanctions/detection'
 import { DETECTION_PANEL, OFFENSE_SHEET } from '@/declarations/ui/variants'
-import type { FormValues } from '@/types/forms'
-import type { SanctionOffenseDetail, SanctionPanelView } from '@/types/sanctions'
+import type { FormValues } from '@/types/content/forms'
+import type { SanctionOffenseDetail, SanctionPanelView } from '@/types/live/sanctions'
 
 export interface DetectionTabProps {
   offense: SanctionOffenseDetail

@@ -3,12 +3,12 @@ import 'server-only'
 import { conflict } from '@/core/lib/errors'
 import { redactRecord } from '@/core/lib/nexus/redact'
 import type { NexusHandler } from '@/core/services/nexus/handlers/types'
-import { readQueueReport, retryFailedJobs } from '@/core/services/system/QueueReportService'
+import { readQueueReport, retryFailedJobs } from '@/core/services/system/monitoring/QueueReportService'
 import { SYSTEM_COPY } from '@/declarations/nexus/modulesCopy'
 import { NEXUS_SYSTEM } from '@/declarations/nexus/modulesSettings'
-import { JOB_REGISTRY } from '@/declarations/system/jobs'
+import { JOB_REGISTRY } from '@/declarations/system/infrastructure/jobs'
 import { runtime } from '@/managers/infrastructure/Core/runtime'
-import type { JobName } from '@/types/jobs'
+import type { JobName } from '@/types/system/jobs'
 
 // Queue named by an argument
 const queueOf = (raw: unknown): JobName => {

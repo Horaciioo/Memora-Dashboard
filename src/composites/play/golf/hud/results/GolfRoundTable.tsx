@@ -5,7 +5,7 @@ import { seatPaint } from '@/composites/play/golf/types'
 import type { GolfPlayerState } from '@/core/lib/play/golf'
 import { GOLF_BOARD_COPY } from '@/declarations/play/golf/copy'
 import { GOLF_PANEL_ROWS } from '@/declarations/play/golf/scene'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { GOLF_PANEL } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

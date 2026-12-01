@@ -5,8 +5,8 @@ import { discordAvatarUrl } from '@/declarations/access/discord'
 import { INTEGRATION_LINK_KIND_REGISTRY } from '@/declarations/onboarding/registries'
 import { findAdmission } from '@/core/services/academy/AdmissionService'
 import type { DiscordIdentity } from '@/core/services/auth/DiscordService'
-import type { FormValues } from '@/types/forms'
-import type { IntegrationAdmission, IntegrationClaimView, LiveInvite } from '@/types/onboarding'
+import type { FormValues } from '@/types/content/forms'
+import type { IntegrationAdmission, IntegrationClaimView, LiveInvite } from '@/types/people/onboarding'
 
 // Everything a live link needs to draw and answer its form
 const INVITE_SHAPE = {

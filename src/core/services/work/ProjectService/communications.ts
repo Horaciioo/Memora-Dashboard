@@ -10,8 +10,8 @@ import {
   COMMUNICATION_STATUSES,
 } from '@/declarations/work/announcements'
 import { PROJECT_FIELD_COPY } from '@/declarations/work/copy'
-import type { FieldDefinition, FieldOption, FormValues } from '@/types/forms'
-import type { CommunicationEntry } from '@/types/work'
+import type { FieldDefinition, FieldOption, FormValues } from '@/types/content/forms'
+import type { CommunicationEntry } from '@/types/organisation/work'
 import type { CommunicationStatus, Prisma } from '@prisma/client'
 
 /**

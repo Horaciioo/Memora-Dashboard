@@ -5,8 +5,8 @@ import {
   readInteger,
   readNode,
 } from '@/declarations/configurations/readers'
-import { NavalShapes, NavalWeapons } from '@/utils/constants/play'
-import type { NavalShapeName, NavalWeaponName } from '@/utils/constants/play'
+import { NavalShapes, NavalWeapons } from '@/utils/constants/games/play'
+import type { NavalShapeName, NavalWeaponName } from '@/utils/constants/games/play'
 
 // Raw node
 const weapons = readNode(naval.weapons, 'play/naval.weapons')

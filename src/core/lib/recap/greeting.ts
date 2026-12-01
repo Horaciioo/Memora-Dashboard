@@ -1,4 +1,4 @@
-import { varied } from '@/core/lib/assistant/variants'
+import { varied } from '@/core/lib/assistant/language/variants'
 import { RECAP_GREETINGS } from '@/declarations/assistant/variants/recap'
 
 /**

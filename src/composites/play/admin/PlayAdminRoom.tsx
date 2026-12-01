@@ -8,7 +8,7 @@ import { adminPageOfPath, PLAY_ADMIN_PAGES } from '@/composites/play/topbar/topI
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_SECTION_COPY } from '@/declarations/play'
 import { PLAY_CONFIG_COPY } from '@/declarations/play/config'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_ADMIN } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

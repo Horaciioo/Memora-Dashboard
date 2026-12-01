@@ -1,5 +1,5 @@
 import { PLAY_GAMES, PLAY_HUB_COPY } from '@/declarations/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * "You are in a game of" line, the game name in its own colour

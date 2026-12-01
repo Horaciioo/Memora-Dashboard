@@ -5,7 +5,7 @@ import { useState } from 'react'
 
 import { GOLF_BOARD_COPY } from '@/declarations/play/golf/copy'
 import { GOLF_COURSES } from '@/declarations/play/golf/courses'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { GOLF_FLY } from '@/declarations/ui/variants'
 
 // Three loaded only when a flight opens

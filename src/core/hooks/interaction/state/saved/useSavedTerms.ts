@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-import { writeTerms } from '@/core/lib/modview/terms'
+import { writeTerms } from '@/core/lib/modview/moderation/terms'
 
 /**
  * Term list saved as it changes

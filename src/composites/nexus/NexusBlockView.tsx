@@ -6,9 +6,9 @@ import { NexusOutput } from '@/composites/nexus/NexusOutput'
 import { NexusTrace } from '@/composites/nexus/NexusTrace'
 import { copyText } from '@/composites/nexus/NexusOutput/format'
 import { NEXUS_TERMINAL_COPY } from '@/declarations/nexus/terminal'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { NEXUS_STYLES } from '@/declarations/ui/variants'
-import type { NexusBlock, NexusTone } from '@/types/nexus'
+import type { NexusBlock, NexusTone } from '@/types/system/nexus'
 import { cn } from '@/utils/classnames'
 
 // Glyph and colour of a level

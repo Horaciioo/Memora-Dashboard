@@ -6,9 +6,9 @@ import { readPanel } from '@/core/services/sanctions/SanctionService'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import { LIVE_FUNCTIONS } from '@/declarations/lives/registries'
-import type { CourseContext, CourseLiveconLevel } from '@/types/academy'
-import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/hierarchy'
-import { SanctionPanels } from '@/utils/constants/moderation'
+import type { CourseContext, CourseLiveconLevel } from '@/types/training/academy'
+import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
+import { SanctionPanels } from '@/utils/constants/live/moderation'
 
 /**
  * Names standing on each rung of the decision ladder

@@ -1,11 +1,11 @@
 import { invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { signalCandidate } from '@/core/lib/recruitment/signal'
+import { signalCandidate } from '@/core/lib/recruitment/candidates/signal'
 import { candidateSession, moveCandidate } from '@/core/services/recruitment'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import { Permissions } from '@/utils/constants/permissions'
-import { assertFileOpen } from '@/core/services/recruitment/BanService'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { assertFileOpen } from '@/core/services/recruitment/candidates/BanService'
 
 // Where the card was dropped
 const OUTCOME_FIELD = 'outcomeId'

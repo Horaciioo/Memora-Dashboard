@@ -3,10 +3,10 @@
 import { BrandLoader } from '@/components/elements/feedback/BrandLoader'
 import { SearchSuggestions } from '@/composites/search/SearchSuggestions'
 import { NAV_COPY } from '@/declarations/ui/copy/navigation'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PALETTE_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { SearchHit, SearchSection } from '@/types/search'
+import type { SearchHit, SearchSection } from '@/types/content/search'
 
 export interface SearchResultsProps {
   sections: SearchSection[]

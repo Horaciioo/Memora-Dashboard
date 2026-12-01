@@ -3,41 +3,41 @@ import 'server-only'
 import { PlayNoticeKind } from '@prisma/client'
 
 import { prisma } from '@/core/lib/db'
-import { readEndReport } from '@/core/services/play/EndReportService'
-import { readReward } from '@/core/services/play/RewardViewService'
-import { seatBoundsOf } from '@/core/lib/play/seats'
+import { readEndReport } from '@/core/services/play/room/EndReportService'
+import { readReward } from '@/core/services/play/progress/RewardViewService'
+import { seatBoundsOf } from '@/core/lib/play/room/seats'
 import { conflict, notFound, toAppError } from '@/core/lib/errors'
-import { mayEnter, mayOversee } from '@/core/lib/play/access'
-import { signalFailed, signalPlay, signalStarted } from '@/core/lib/play/signal'
+import { mayEnter, mayOversee } from '@/core/lib/play/room/access'
+import { signalFailed, signalPlay, signalStarted } from '@/core/lib/play/visuals/signal'
 import {
   clearSessionTimers,
   isSettled,
   markSettled,
   scheduleDeadline,
-} from '@/core/lib/play/timers'
+} from '@/core/lib/play/room/timers'
 import { PLAY_ERRORS } from '@/declarations/play'
 import { areBotsAwake } from '@/declarations/play/bots'
 import type { EngineStep } from '@/core/engines/play'
 import { driveBots, forgetBots, isDriven } from '@/core/engines/play/players/BotDriver'
 import { logger } from '@/core/lib/logger'
-import { forgetIdle, noteAction } from '@/core/services/play/PlayIdleService'
-import { tellFollowers } from '@/core/services/play/PlayFollowService'
-import { finishSession } from '@/core/services/play/RewardService'
-import { tournamentStandings } from '@/core/services/play/TournamentService'
+import { forgetIdle, noteAction } from '@/core/services/play/room/PlayIdleService'
+import { tellFollowers } from '@/core/services/play/social/PlayFollowService'
+import { finishSession } from '@/core/services/play/progress/RewardService'
+import { tournamentStandings } from '@/core/services/play/progress/TournamentService'
 import {
   engineOf,
   loadSession,
   lockSession,
   requireHost,
   requireSeat,
-} from '@/core/services/play/PlaySessionService'
-import { isPresent, toEngineSession } from '@/core/lib/play/session'
-import type { LoadedSession } from '@/core/lib/play/session'
-import { toSessionView } from '@/core/lib/play/views'
-import { recordError } from '@/core/services/system/ErrorEventService'
-import { ErrorCodes } from '@/utils/constants/errors'
-import { PlayStatuses } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+} from '@/core/services/play/room/PlaySessionService'
+import { isPresent, toEngineSession } from '@/core/lib/play/room/session'
+import type { LoadedSession } from '@/core/lib/play/room/session'
+import { toSessionView } from '@/core/lib/play/room/views'
+import { recordError } from '@/core/services/system/monitoring/ErrorEventService'
+import { ErrorCodes } from '@/utils/constants/platform/errors'
+import { PlayStatuses } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Follow up an engine move

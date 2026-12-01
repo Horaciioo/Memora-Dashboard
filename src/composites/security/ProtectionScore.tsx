@@ -1,6 +1,6 @@
 import { SettingsGroup } from '@/composites/preferences/SettingsGroup'
 import { SECURITY_COPY } from '@/declarations/preferences/settings'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { SECURITY_SCORE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

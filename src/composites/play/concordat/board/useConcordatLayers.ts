@@ -16,7 +16,7 @@ import {
 import type { ConcordatClientState, ConcordatPlace } from '@/core/lib/play/concordat'
 import { CONCORDAT_ART } from '@/declarations/play/concordat/art'
 import { CONCORDAT_HUB } from '@/declarations/play/concordat/hub'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 const { nation, territory, wash, repaintShare, labelMs, flash } = CONCORDAT_ART
 

@@ -13,7 +13,7 @@ import {
   type RecruitmentFile,
 } from '@/core/hooks/data/recruitment/useRecruitmentFile'
 import type { BanTarget } from '@/composites/recruitment/history/BanDrawer'
-import { canMoveStep } from '@/core/lib/recruitment/stepState'
+import { canMoveStep } from '@/core/lib/recruitment/candidates/stepState'
 import { ROUTES } from '@/declarations/navigation'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import { HISTORY_COPY } from '@/declarations/recruitment/historyCopy'
@@ -26,7 +26,7 @@ import type {
   RecruitmentFields,
   RecruitmentRights,
   RecruitmentStepView,
-} from '@/types/recruitment'
+} from '@/types/organisation/recruitment'
 
 /**
  * Form or dialog standing open

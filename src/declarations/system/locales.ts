@@ -1,5 +1,5 @@
-import type { FieldOption } from '@/types/forms'
-import { capitalizeFirstLetter } from '@/utils/format/strings'
+import type { FieldOption } from '@/types/content/forms'
+import { capitalizeFirstLetter } from '@/utils/format/text/strings'
 
 // Locale every label is drawn in
 const DISPLAY_LOCALE = 'fr'

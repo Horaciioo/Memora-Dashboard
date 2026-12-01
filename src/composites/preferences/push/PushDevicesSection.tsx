@@ -4,11 +4,11 @@ import { Button } from '@/components/elements/actions/Button'
 import { Section } from '@/components/structures/page/Section'
 import { PREFERENCES_COPY } from '@/declarations/preferences/copy'
 import { PUSH_COPY } from '@/declarations/pwa/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PREFERENCE_STYLES, PUSH_STYLES } from '@/declarations/ui/variants'
-import type { PushDeviceView } from '@/types/push'
+import type { PushDeviceView } from '@/types/system/push'
 import { formatDay } from '@/utils/format/time/dates'
-import { deviceLabel, readDevice } from '@/utils/format/device'
+import { deviceLabel, readDevice } from '@/utils/format/visual/device'
 
 export interface PushDevicesSectionProps {
   devices: PushDeviceView[]

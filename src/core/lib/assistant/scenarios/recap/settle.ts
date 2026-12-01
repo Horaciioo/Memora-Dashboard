@@ -6,8 +6,8 @@ import { RECAP_TALK_COPY as COPY } from '@/declarations/assistant/scenarios/reca
 import { RECAP_CHAPTERS } from '@/declarations/recap/chapters'
 import type { RecapChapterName } from '@/declarations/recap/chapters'
 import type { NotificationTargetName } from '@/declarations/notifications/targets'
-import type { ScenarioStep } from '@/types/scenario'
-import { fillTemplate } from '@/utils/format/strings'
+import type { ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 // One record Memora can settle for the member
 interface Todo {

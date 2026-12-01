@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes } from 'react'
 import { BrandLoader } from '@/components/elements/feedback/BrandLoader'
 import { BUTTON_STYLES, isArcadeVariant, type ButtonVariant } from '@/declarations/ui/variants'
-import { ICONS, type IconName } from '@/declarations/ui/icons'
+import { ICONS, type IconName } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

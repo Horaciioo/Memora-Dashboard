@@ -1,8 +1,8 @@
 import { firstTier, lowerTier, slowWatch } from '@/core/lib/play/naval/quality'
 import type { NavalDevice, NavalTier } from '@/core/lib/play/naval/quality'
 import { NAVAL_QUALITY } from '@/declarations/play/naval/quality'
-import { NavalQualities } from '@/utils/constants/play'
-import type { NavalQualityName, NavalTierName } from '@/utils/constants/play'
+import { NavalQualities } from '@/utils/constants/games/play'
+import type { NavalQualityName, NavalTierName } from '@/utils/constants/games/play'
 
 // Shared by every sea of the page: one drop lowers them all, never back up
 let picked: NavalTierName | null = null

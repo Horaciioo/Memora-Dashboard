@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FocusEvent, KeyboardEvent } from 'react'
 
-import { DiscordMessage } from '@/components/elements/display/DiscordMessage'
+import { DiscordMessage } from '@/components/elements/display/text/DiscordMessage'
 import { DiscordComposer, mentionChoices } from '@/components/elements/forms/DiscordComposer'
-import type { FieldOption } from '@/types/forms'
+import type { FieldOption } from '@/types/content/forms'
 import { cn } from '@/utils/classnames'
 
 export interface InlineAnnouncementProps {

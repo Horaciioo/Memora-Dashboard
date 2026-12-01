@@ -1,8 +1,8 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { resolveCheck } from '@/core/services/identity'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
-import type { FieldDefinition } from '@/types/forms'
-import { Permissions } from '@/utils/constants/permissions'
+import type { FieldDefinition } from '@/types/content/forms'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 // Identifier and application the responsable confirmed
 const RESOLVE_FIELDS: FieldDefinition[] = [

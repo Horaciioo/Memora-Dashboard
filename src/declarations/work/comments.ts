@@ -1,4 +1,4 @@
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * Records a remark sits on

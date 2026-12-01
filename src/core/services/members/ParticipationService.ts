@@ -3,11 +3,11 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { mergeParticipation } from '@/core/lib/members/participation'
 import { sessionNumbers } from '@/core/services/academy/sessionView'
-import { CoordinationStatuses } from '@/utils/constants/lives'
-import type { PermissionHelpers } from '@/types/auth'
-import type { MemberParticipation } from '@/types/members'
-import { sessionTitle } from '@/utils/format/academy'
-import { Permissions } from '@/utils/constants/permissions'
+import { CoordinationStatuses } from '@/utils/constants/live/lives'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { MemberParticipation } from '@/types/people/members'
+import { sessionTitle } from '@/utils/format/domains/academy'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * Sessions a member took part in, whatever their roles

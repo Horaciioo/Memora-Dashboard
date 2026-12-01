@@ -4,8 +4,8 @@ import { useMemo } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
 import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
-import { PlaySessionFeed } from '@/composites/play/session/PlaySessionFeed'
-import type { PlayFeedLine } from '@/composites/play/session/PlaySessionFeed'
+import { PlaySessionFeed } from '@/composites/play/session/chat/PlaySessionFeed'
+import type { PlayFeedLine } from '@/composites/play/session/chat/PlaySessionFeed'
 import { usePlayLobbyStore } from '@/core/store/play/playLobby'
 import { PLAY_HUB_COPY } from '@/declarations/play'
 

@@ -4,7 +4,7 @@ import { prisma } from '@/core/lib/db'
 import { readText } from '@/core/lib/forms/values'
 import { TEMPORARY_KINDS, TEMPORARY_SEATS } from '@/declarations/members/seats'
 import type { TemporaryKind } from '@/declarations/members/seats'
-import type { FormValues } from '@/types/forms'
+import type { FormValues } from '@/types/content/forms'
 
 // Seat rows a member holds in a session, whatever the kind
 const LIVE_SEAT = { revokedAt: null, forgottenAt: null }

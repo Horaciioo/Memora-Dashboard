@@ -1,13 +1,13 @@
 import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import { readMoment, readTime } from '@/core/lib/assistant/moment'
+import { readMoment, readTime } from '@/core/lib/assistant/language/moment'
 import { failure } from '@/core/lib/assistant/scenarios/failure'
 import { readDossier } from '@/core/lib/assistant/scenarios/junior/data'
 import { JUNIOR_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/junior'
 import { ROUTES } from '@/declarations/navigation'
 import { IDEMPOTENCY_HEADER } from '@/declarations/system/security/idempotency'
-import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/scenario'
-import { fillTemplate } from '@/utils/format/strings'
+import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate } from '@/utils/format/text/strings'
 import { MINUTE_MS } from '@/utils/constants/time'
 
 // Lengths offered when the model has no usual one

@@ -2,16 +2,16 @@
 
 import { useState } from 'react'
 
-import { tallyAppreciations } from '@/core/lib/recruitment/interviewTally'
+import { tallyAppreciations } from '@/core/lib/recruitment/interviews/interviewTally'
 import type { ResolvedQuestion } from '@/core/lib/recruitment/questionnaire'
 import { QUESTIONNAIRE_COPY } from '@/declarations/recruitment/questionnaireCopy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { INTERVIEW } from '@/declarations/ui/variants'
-import type { CommentView } from '@/types/comments'
-import type { AnswerState } from '@/types/recruitment'
+import type { CommentView } from '@/types/content/comments'
+import type { AnswerState } from '@/types/organisation/recruitment'
 import { cn } from '@/utils/classnames'
-import { AnswerAppreciations } from '@/utils/constants/recruitment'
-import type { AnswerAppreciationName } from '@/utils/constants/recruitment'
+import { AnswerAppreciations } from '@/utils/constants/organisation/recruitment'
+import type { AnswerAppreciationName } from '@/utils/constants/organisation/recruitment'
 
 export interface InterviewTallyProps {
   questions: ResolvedQuestion[]

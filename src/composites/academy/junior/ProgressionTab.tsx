@@ -7,10 +7,10 @@ import { JuniorAbsences } from '@/composites/academy/junior/JuniorAbsences'
 import { useJuniorState } from '@/composites/academy/junior/JuniorFileContext'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { GUIDE_BEACONS } from '@/declarations/academy/guides'
-import { BEACON_ATTRIBUTE } from '@/declarations/ui/beacons'
+import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 import { SECTION_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { TrainingStatuses } from '@/utils/constants/hierarchy'
+import { TrainingStatuses } from '@/utils/constants/access/hierarchy'
 import { formatDay } from '@/utils/format/time/dates'
 
 /**

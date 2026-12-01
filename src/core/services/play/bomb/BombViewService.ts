@@ -4,7 +4,7 @@ import { prisma } from '@/core/lib/db'
 import { bombSettingsOf, isTableOver } from '@/core/lib/play/bomb'
 import { BOMB_SETTINGS } from '@/declarations/play'
 import type { BombMissReason } from '@/declarations/play'
-import type { EngineSession } from '@/types/play'
+import type { EngineSession } from '@/types/games/play'
 
 /**
  * Boards of a Bomb Party game read once, the fuse kept secret

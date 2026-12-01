@@ -3,7 +3,7 @@ import { parseFormValues } from '@/core/lib/forms'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { createChapter } from '@/core/services/academy/training/TrainingContentService'
 import { chapterFields } from '@/core/services/academy/training/trainingContentFields'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.ReferenceManage,

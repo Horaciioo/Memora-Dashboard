@@ -14,7 +14,7 @@ import { useRecapStore } from '@/core/store/recap'
 import { RECAP_COPY } from '@/declarations/recap/copy'
 import { RECAP_DECK } from '@/declarations/ui/variants'
 import { useFeatures } from '@/managers/front-end/FeaturesManager'
-import { fillTemplate } from '@/utils/format/strings'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 // Cards a list shows at once, the rest comes on demand
 const LIST_STEP = 6

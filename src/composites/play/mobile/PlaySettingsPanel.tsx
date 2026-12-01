@@ -3,10 +3,10 @@
 import { NavalAutoZoomToggle } from '@/composites/play/naval/NavalAutoZoomToggle'
 import { PlayMotionToggle } from '@/composites/play/prefs/PlayMotionToggle'
 import { PlayPrefSwitches } from '@/composites/play/prefs/PlayPrefSwitches'
-import { PlayVolume } from '@/composites/play/session/PlayVolume'
+import { PlayVolume } from '@/composites/play/session/sound/PlayVolume'
 import { PLAY_GAMES, PLAY_MOBILE_COPY, playGameOfSlug } from '@/declarations/play'
 import { PLAY_PREF } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
  * Play settings: sound and heavy animations, then the game's own switches

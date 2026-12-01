@@ -2,8 +2,8 @@ import 'server-only'
 
 import type { Prisma } from '@prisma/client'
 
-import { recordEvent } from '@/core/services/system/ActivityService'
-import type { EventTypeName } from '@/utils/constants/events'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import type { EventTypeName } from '@/utils/constants/organisation/events'
 
 /**
  * Target type of page events

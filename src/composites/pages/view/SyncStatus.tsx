@@ -2,8 +2,8 @@
 
 import type { DocLinkStatus as SyncStatusName } from '@/core/lib/realtime/docLink'
 import { PAGE_SYNC_COPY, PAGES_COPY } from '@/declarations/pages/copy'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { PAGE_VIEW_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 import { formatSince } from '@/utils/format/time/dates'

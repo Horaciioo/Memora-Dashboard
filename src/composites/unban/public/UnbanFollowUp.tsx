@@ -1,15 +1,15 @@
 'use client'
 
 import { Status } from '@/components/elements/display/Status'
-import { StepTimeline } from '@/components/structures/data/StepTimeline'
-import type { StepState, TimelineStep } from '@/components/structures/data/StepTimeline'
+import { StepTimeline } from '@/components/structures/data/timelines/StepTimeline'
+import type { StepState, TimelineStep } from '@/components/structures/data/timelines/StepTimeline'
 import { useFollowUp } from '@/core/hooks/data/unban/useFollowUp'
 import { UNBAN_COPY, UNBAN_PUBLIC_COPY } from '@/declarations/unban/copy'
 import { UNBAN_STATUS_REGISTRY } from '@/declarations/unban/registries'
 import { ONBOARDING_STYLES, UNBAN_PUBLIC_STYLES } from '@/declarations/ui/variants'
-import { UnbanStatuses } from '@/utils/constants/unban'
+import { UnbanStatuses } from '@/utils/constants/live/unban'
 import { formatDayTime } from '@/utils/format/time/dates'
-import type { PublicRequestView } from '@/types/unban'
+import type { PublicRequestView } from '@/types/live/unban'
 
 // Where each step stands for each status
 const STEP_STATES: Record<PublicRequestView['status'], [StepState, StepState, StepState]> = {

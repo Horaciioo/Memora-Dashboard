@@ -1,12 +1,12 @@
 import 'server-only'
-import { resolvePhase } from '@/core/lib/academy/parkour'
-import type { ParkourPhase } from '@/core/lib/academy/parkour'
+import { resolvePhase } from '@/core/lib/academy/journey/parkour'
+import type { ParkourPhase } from '@/core/lib/academy/journey/parkour'
 import { prisma } from '@/core/lib/db'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { toParkourJunior, toParkourSession } from '@/core/services/academy/parkour/phases'
 import { notFound } from '@/core/lib/errors'
 import { readAnchors } from '@/core/services/auth/LeadService'
-import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/hierarchy'
+import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
 import type { Prisma } from '@prisma/client'
 
 // Everything the parkour reads on a junior

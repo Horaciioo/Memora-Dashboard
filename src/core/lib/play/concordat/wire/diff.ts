@@ -8,9 +8,9 @@ import {
   writeSystems,
 } from '@/core/lib/play/concordat/wire/systems'
 import type { ConcordatShipRow, ConcordatSystemsRows } from '@/core/lib/play/concordat/wire/systems'
-import type { ConcordatEvent, ConcordatState } from '@/types/concordat'
-import { ConcordatEventKinds, ConcordatPhases } from '@/utils/constants/concordat'
-import type { ConcordatPhaseName } from '@/utils/constants/concordat'
+import type { ConcordatEvent, ConcordatState } from '@/types/games/concordat'
+import { ConcordatEventKinds, ConcordatPhases } from '@/utils/constants/games/concordat'
+import type { ConcordatPhaseName } from '@/utils/constants/games/concordat'
 
 // Protocol version, first byte of a diff
 export const DIFF_VERSION = 3

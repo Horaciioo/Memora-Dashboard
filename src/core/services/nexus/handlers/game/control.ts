@@ -2,17 +2,17 @@ import 'server-only'
 
 import { prisma } from '@/core/lib/db'
 import { conflict } from '@/core/lib/errors'
-import { clearSessionTimers } from '@/core/lib/play/timers'
-import { signalPlay } from '@/core/lib/play/signal'
+import { clearSessionTimers } from '@/core/lib/play/room/timers'
+import { signalPlay } from '@/core/lib/play/visuals/signal'
 import { assertCapable, gameOf } from '@/core/services/nexus/handlers/game/shared'
 import { dependentsOf } from '@/core/services/nexus/handlers/db/links'
 import type { NexusHandler } from '@/core/services/nexus/handlers/types'
 import { startSession } from '@/core/services/play/GameService'
-import { createSession } from '@/core/services/play/LobbyService'
-import { finishSession } from '@/core/services/play/RewardService'
-import { pauseSession, resumeSession } from '@/core/services/play/PlayPauseService'
+import { createSession } from '@/core/services/play/room/LobbyService'
+import { finishSession } from '@/core/services/play/progress/RewardService'
+import { pauseSession, resumeSession } from '@/core/services/play/room/PlayPauseService'
 import { GAME_COPY } from '@/declarations/nexus/modulesCopy'
-import { PlayStatuses } from '@/utils/constants/play'
+import { PlayStatuses } from '@/utils/constants/games/play'
 
 const create: NexusHandler = async (context) => {
   const type = String(context.args.type).toUpperCase()

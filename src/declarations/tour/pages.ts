@@ -3,8 +3,8 @@ import { GUIDE_BEACONS } from '@/declarations/academy/guides'
 import { ROUTES } from '@/declarations/navigation'
 import { TOUR_BEACONS } from '@/declarations/tour/beacons'
 import { NAV_COPY } from '@/declarations/ui/copy/navigation'
-import { Permissions } from '@/utils/constants/permissions'
-import type { PermissionName } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
  * Something a page plays by itself while a step is on, in place of its usual content

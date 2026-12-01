@@ -13,7 +13,7 @@ import type {
 import { PLAY_ERRORS } from '@/declarations/play/copy'
 import type { StopGoCardKey, StopGoHazard, StopGoSafety } from '@/declarations/play/stopgo/cards'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
-import type { EngineSession } from '@/types/play'
+import type { EngineSession } from '@/types/games/play'
 
 /**
  * One read of a race, then the board of each reader

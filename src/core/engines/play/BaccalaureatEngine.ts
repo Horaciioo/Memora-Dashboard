@@ -2,10 +2,10 @@ import 'server-only'
 
 import { conflict, forbidden } from '@/core/lib/errors'
 import { BaccalaureatPhases, roundPhase } from '@/core/lib/play/baccalaureat'
-import { after } from '@/core/lib/play/clock'
+import { after } from '@/core/lib/play/visuals/clock'
 import { BACCALAUREAT_SETTINGS, PLAY_ERRORS } from '@/declarations/play'
 import { IDLE_STEP } from '@/core/engines/play/steps'
-import type { EngineSession, EngineStep, PlayEngine } from '@/types/play'
+import type { EngineSession, EngineStep, PlayEngine } from '@/types/games/play'
 import {
   castVote,
   reviewedRoundId,

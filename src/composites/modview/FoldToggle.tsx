@@ -1,7 +1,7 @@
 'use client'
 
 import { MODVIEW_VOTE_COPY } from '@/declarations/modview/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_POLL } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

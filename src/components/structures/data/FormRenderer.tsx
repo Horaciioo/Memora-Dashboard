@@ -12,7 +12,7 @@ import { Toggle } from '@/components/elements/forms/inputs/Toggle'
 import { toWallText } from '@/core/lib/forms/values'
 import { busyNotice, holds, isLockedOn, narrowOptions, visibleFields } from '@/core/lib/forms'
 import { FIELD_STYLES, FORM_GRID, FORM_ROWS } from '@/declarations/ui/variants'
-import type { FieldDefinition, FieldIssue, FieldValue, FormValues } from '@/types/forms'
+import type { FieldDefinition, FieldIssue, FieldValue, FormValues } from '@/types/content/forms'
 import { cn } from '@/utils/classnames'
 
 /**

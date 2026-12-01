@@ -2,23 +2,23 @@
 
 import Link from '@/components/elements/navigation/AppLink'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Status } from '@/components/elements/display/Status'
-import { PeriodTimeline } from '@/components/structures/data/PeriodTimeline'
+import { PeriodTimeline } from '@/components/structures/data/timelines/PeriodTimeline'
 import { PromotionStepActions } from '@/composites/academy/timeline/PromotionStepActions'
 import { toPeriodGroups } from '@/composites/academy/timeline/toPeriodGroups'
 import { useSessionState } from '@/composites/academy/session/SessionFileContext'
-import type { MilestoneState } from '@/core/lib/academy/parkourTimeline'
-import { resolvePromotion } from '@/core/lib/academy/promotionTimeline'
+import type { MilestoneState } from '@/core/lib/academy/journey/parkourTimeline'
+import { resolvePromotion } from '@/core/lib/academy/journey/promotionTimeline'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { STEP_OWNER_REGISTRY } from '@/declarations/academy/registries'
 import { TIMELINE_COPY } from '@/declarations/academy/timeline'
 import type { PimPeriodName } from '@/declarations/academy/timeline'
 import { ROUTES } from '@/declarations/navigation'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { RECORD_LABEL } from '@/declarations/ui/variants'
-import type { StepOwnerName } from '@/utils/constants/hierarchy'
-import { FINISHED_RECRUITMENT_STATUSES } from '@/utils/constants/recruitment'
+import type { StepOwnerName } from '@/utils/constants/access/hierarchy'
+import { FINISHED_RECRUITMENT_STATUSES } from '@/utils/constants/organisation/recruitment'
 
 /**
  * Moment of the promotion, with the juniors standing on it

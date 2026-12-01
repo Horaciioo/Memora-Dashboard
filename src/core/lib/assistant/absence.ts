@@ -1,5 +1,5 @@
-import { isSimilar } from '@/core/lib/assistant/normalize'
-import type { AssistantToken } from '@/core/lib/assistant/normalize'
+import { isSimilar } from '@/core/lib/assistant/language/normalize'
+import type { AssistantToken } from '@/core/lib/assistant/language/normalize'
 import { ASSISTANT_ABSENCE_MODES } from '@/declarations/assistant/lexicon'
 import type { AssistantAbsenceMode } from '@/types/assistant'
 

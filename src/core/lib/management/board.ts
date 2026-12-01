@@ -1,5 +1,5 @@
 import type { ManagedMember } from '@/types/management'
-import { foldText } from '@/utils/format/strings'
+import { foldText } from '@/utils/format/text/strings'
 
 // Filter every board shares, creators a member works for
 export const YOUTUBER_FILTER = 'youtuber'

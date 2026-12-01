@@ -1,6 +1,6 @@
-import { isPresent } from '@/core/lib/play/session'
-import type { LoadedSession } from '@/core/lib/play/session'
-import type { PlayPlayer } from '@/types/play'
+import { isPresent } from '@/core/lib/play/room/session'
+import type { LoadedSession } from '@/core/lib/play/room/session'
+import type { PlayPlayer } from '@/types/games/play'
 
 /**
  * Seated players, bots marked

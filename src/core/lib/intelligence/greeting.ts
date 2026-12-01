@@ -1,6 +1,6 @@
 import { INTELLIGENCE_COPY } from '@/declarations/intelligence/copy'
 import { DAY_MS } from '@/utils/constants/time'
-import { fillTemplate } from '@/utils/format/strings'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 const NIGHT_END = 5
 const EARLY_END = 8

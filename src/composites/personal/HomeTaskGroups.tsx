@@ -4,9 +4,9 @@ import { HOME_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
 import { PERSONAL_COPY } from '@/declarations/personal/copy'
 import { BOARD_TASK_KINDS, TASK_GROUPS } from '@/declarations/personal/groups'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { HOME_TASKS } from '@/declarations/ui/variants'
-import type { HomeEntry } from '@/types/personal'
+import type { HomeEntry } from '@/types/people/personal'
 
 export interface HomeTaskGroupsProps {
   entries: HomeEntry[]

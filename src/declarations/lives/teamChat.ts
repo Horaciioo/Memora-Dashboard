@@ -2,8 +2,8 @@ import type { ComponentType } from 'react'
 
 import { ReferentFunctionGlyph } from '@/components/elements/display/glyphs/BrandGlyphs'
 import { ROLE_EMBLEMS } from '@/declarations/members/profiles'
-import { ICONS } from '@/declarations/ui/icons'
-import { MemberRoles } from '@/utils/constants/hierarchy'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import { MemberRoles } from '@/utils/constants/access/hierarchy'
 
 /**
  * Internal chat shown to the team, off by the responsables' call

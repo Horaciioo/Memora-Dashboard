@@ -2,7 +2,7 @@ import { CourseTileInfo } from '@/composites/academy/course/catalog/CourseTileIn
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import { COURSE_PERIODS } from '@/declarations/academy/registries'
 import type { CourseTrack } from '@/declarations/academy/curriculum/types'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_CATALOG } from '@/declarations/ui/variants'
 
 // Question marks on the banner

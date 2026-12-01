@@ -1,5 +1,5 @@
 import { APPLE_MOBILE, APPLE_OTHER_BROWSERS, STANDALONE_QUERY } from '@/declarations/pwa/platform'
-import type { PushSupport } from '@/types/pwa'
+import type { PushSupport } from '@/types/system/pwa'
 
 /**
  * Whether Memora runs as an installed application

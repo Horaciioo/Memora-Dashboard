@@ -2,7 +2,7 @@
 
 import { create } from 'zustand'
 
-import type { MentionMark } from '@/types/mentions'
+import type { MentionMark } from '@/types/people/mentions'
 
 /**
  * Mentions found on the open record, and the remarks lit or calmed since

@@ -3,9 +3,9 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-import { CalendarLayers } from '@/utils/constants/workflow'
-import type { CalendarKindName, CalendarLayerName } from '@/utils/constants/workflow'
-import type { CalendarUnit } from '@/utils/format/calendar'
+import { CalendarLayers } from '@/utils/constants/organisation/workflow'
+import type { CalendarKindName, CalendarLayerName } from '@/utils/constants/organisation/workflow'
+import type { CalendarUnit } from '@/utils/format/domains/calendar'
 
 /**
  * Calendar filter store

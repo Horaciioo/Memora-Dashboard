@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { applySceneEvent, applySceneIntent } from '@/core/lib/modview/scene'
-import type { ModViewScene, SceneState } from '@/core/lib/modview/scene'
-import type { ModViewDriver, ModViewIntent } from '@/types/modview'
+import { applySceneEvent, applySceneIntent } from '@/core/lib/modview/view/scene'
+import type { ModViewScene, SceneState } from '@/core/lib/modview/view/scene'
+import type { ModViewDriver, ModViewIntent } from '@/types/live/modview'
 
 /**
  * Playback of a scene

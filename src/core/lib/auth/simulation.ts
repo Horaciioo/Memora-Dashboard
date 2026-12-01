@@ -1,9 +1,9 @@
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
 import { VIEW_ROLES } from '@/declarations/access/views'
 import type { NavigationViewName } from '@/declarations/navigation'
-import type { ActualIdentity, SessionUser } from '@/types/auth'
-import { GLOBAL_ROLES, MemberRoles } from '@/utils/constants/hierarchy'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
+import type { ActualIdentity, SessionUser } from '@/types/people/auth'
+import { GLOBAL_ROLES, MemberRoles } from '@/utils/constants/access/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Rank of a level

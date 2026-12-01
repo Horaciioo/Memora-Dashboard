@@ -2,13 +2,13 @@ import { fortressBonus } from '@/core/lib/play/concordat/buildings/effects'
 import { alliesOf, hasTreaty } from '@/core/lib/play/concordat/diplomacy/ties'
 import { noteAttack } from '@/core/lib/play/concordat/diplomacy/actions'
 import { neighborsOf, NEIGHBOR_SLOTS } from '@/core/lib/play/concordat/map'
-import { defenseDensity } from '@/core/lib/play/concordat/sim/defense'
+import { defenseDensity } from '@/core/lib/play/concordat/sim/combat/defense'
 import { emit } from '@/core/lib/play/concordat/sim/emit'
 import { TERRAIN_DEFENSE } from '@/core/lib/play/concordat/sim/tables'
 import { transferTile } from '@/core/lib/play/concordat/sim/tiles'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatShip, ConcordatState } from '@/types/concordat'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import type { ConcordatShip, ConcordatState } from '@/types/games/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 const { navy, sim } = CONCORDAT
 const near = new Int32Array(NEIGHBOR_SLOTS)

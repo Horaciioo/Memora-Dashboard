@@ -3,7 +3,7 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import { FORM_SETTINGS, TIMEOUT_SETTINGS } from '@/declarations/configurations/settings'
-import type { HandleLookupResult } from '@/types/social'
+import type { HandleLookupResult } from '@/types/content/social'
 
 // Characters a handle may hold
 const HANDLE_PATTERN = /^[A-Za-z0-9._-]+$/

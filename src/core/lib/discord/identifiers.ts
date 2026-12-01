@@ -1,7 +1,7 @@
 import { DISCORD_ID_KIND_REGISTRY, identifierToken } from '@/declarations/discord/registries'
-import type { DiscordIdentifierView } from '@/types/discord'
-import { DiscordIdKinds } from '@/utils/constants/discord'
-import type { MentionEntry } from '@/utils/format/discord'
+import type { DiscordIdentifierView } from '@/types/content/discord'
+import { DiscordIdKinds } from '@/utils/constants/platform/discord'
+import type { MentionEntry } from '@/utils/format/domains/discord'
 
 // Any token Discord turns into a name
 const TOKEN_PATTERN = /<@&\d+>|<@!?\d+>|<#\d+>/g

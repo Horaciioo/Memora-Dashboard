@@ -1,4 +1,4 @@
-import type { GolfPowerName, GolfSurfaceName } from '@/utils/constants/play'
+import type { GolfPowerName, GolfSurfaceName } from '@/utils/constants/games/play'
 
 // Point on the course, x then z
 export type GolfPoint = readonly [number, number]

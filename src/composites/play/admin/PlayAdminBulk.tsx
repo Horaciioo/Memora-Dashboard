@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { Button } from '@/components/elements/actions/Button'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
 import { FormDrawer } from '@/components/structures/overlays/FormDrawer'
-import { usePlayAdminBoard } from '@/core/hooks/data/play/usePlayAdminBoard'
+import { usePlayAdminBoard } from '@/core/hooks/data/play/admin/usePlayAdminBoard'
 import { fillPlayMessage } from '@/declarations/play'
 import {
   PLAY_ADMIN_FIELDS,
@@ -16,7 +16,7 @@ import {
 import { PLAY_GAMES } from '@/declarations/play/games'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 import { PLAY_ADMIN } from '@/declarations/ui/variants'
-import type { FormValues } from '@/types/forms'
+import type { FormValues } from '@/types/content/forms'
 
 export type BulkMode = 'give' | 'reset'
 

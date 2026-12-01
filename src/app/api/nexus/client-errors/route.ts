@@ -1,7 +1,7 @@
 import { invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { readClientErrors } from '@/core/lib/nexus/observe/clientErrors'
-import { recordError } from '@/core/services/system/ErrorEventService'
+import { recordError } from '@/core/services/system/monitoring/ErrorEventService'
 
 export const POST = createProtectedRoute({
   rateLimit: 'clientErrors',

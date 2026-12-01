@@ -3,9 +3,9 @@ import 'server-only'
 import { presenceOf } from '@/core/lib/realtime/server/presence'
 import { takeOf } from '@/core/services/nexus/bounds'
 import type { NexusHandler } from '@/core/services/nexus/handlers/types'
-import { readPlayAdminLogs } from '@/core/services/play/PlayAdminLogService'
-import { readPlayAdminStats } from '@/core/services/play/PlayAdminStatsService'
-import { PLAY_TOPICS } from '@/declarations/play/topics'
+import { readPlayAdminLogs } from '@/core/services/play/admin/PlayAdminLogService'
+import { readPlayAdminStats } from '@/core/services/play/admin/PlayAdminStatsService'
+import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
 
 const logs: NexusHandler = async (context) => {
   const player = context.args.player ? String(context.args.player) : null

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { ExerciseFrame } from '@/composites/academy/course/exercises/ExerciseFrame'
 import { asList, asRecord } from '@/composites/academy/course/types'
 import type { ExerciseViewProps } from '@/composites/academy/course/types'

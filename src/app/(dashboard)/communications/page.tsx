@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
-import { AnnouncementsList } from '@/composites/work/AnnouncementsList'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
+import { AnnouncementsList } from '@/composites/work/announcements/AnnouncementsList'
 import { mentionOptions } from '@/core/services/work/DiscordDirectory'
 import { announcementFields, listAnnouncements } from '@/core/services/work/AnnouncementService'
 import { platformOptions, projectOptions } from '@/core/services/work/shared'
@@ -8,7 +8,7 @@ import { workViewer } from '@/core/services/work/visibility'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
 import { ANNOUNCEMENT_COPY } from '@/declarations/work/announcements'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: ANNOUNCEMENT_COPY.title }
 

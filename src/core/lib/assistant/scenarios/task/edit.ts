@@ -1,5 +1,5 @@
-import { extractDue } from '@/core/lib/assistant/dates'
-import { tokenize } from '@/core/lib/assistant/normalize'
+import { extractDue } from '@/core/lib/assistant/language/dates'
+import { tokenize } from '@/core/lib/assistant/language/normalize'
 import { failure } from '@/core/lib/assistant/scenarios/failure'
 import {
   optionsOf,
@@ -10,8 +10,8 @@ import {
 } from '@/core/lib/assistant/scenarios/task/data'
 import { TASK_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/task'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
-import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/scenario'
-import { fillTemplate, foldText } from '@/utils/format/strings'
+import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate, foldText } from '@/utils/format/text/strings'
 
 // Words that empty a property
 const CLEARS = new Set(['aucun', 'aucune', 'rien', 'vide', 'non', 'personne'])

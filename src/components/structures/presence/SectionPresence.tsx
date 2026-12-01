@@ -9,8 +9,8 @@ import { useAnchorPlace } from '@/core/hooks/data/realtime/useAnchorPlace'
 import { anchorOfPlace, elementOfAnchor } from '@/core/lib/realtime/anchors'
 import { revealElement } from '@/core/lib/realtime/reveal'
 import { PRESENCE_COPY } from '@/declarations/system/presence'
-import { REALTIME_SETTINGS } from '@/declarations/system/realtime'
-import { SECTION_TOPICS, sectionOfPath } from '@/declarations/system/sections'
+import { REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
+import { SECTION_TOPICS, sectionOfPath } from '@/declarations/system/navigation/sections'
 
 export interface SectionRoomProps {
   sectionId: string

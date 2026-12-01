@@ -22,10 +22,10 @@ import { useNavalCues } from '@/composites/play/naval/battle/useNavalCues'
 import { useNavalDirector } from '@/composites/play/naval/fx/useNavalDirector'
 import { NavalCodes } from '@/core/lib/play/naval/state'
 import type { NavalBoardState } from '@/core/lib/play/naval/state'
-import { useNavalPlayedStore } from '@/core/store/play/navalPlayed'
+import { useNavalPlayedStore } from '@/core/store/play/games/navalPlayed'
 import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
 import { NAVAL_BOARD } from '@/declarations/ui/variants/games/naval'
-import { NavalModes, NavalPhases, NavalWeapons } from '@/utils/constants/play'
+import { NavalModes, NavalPhases, NavalWeapons } from '@/utils/constants/games/play'
 
 /**
  * Battle screen: foes, the sea aimed at, the arsenal and the viewer's own fleet

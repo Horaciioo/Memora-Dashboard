@@ -7,10 +7,10 @@ import { PlayQuestMain } from '@/composites/play/quests/PlayQuestMain'
 import { PlayQuestSide } from '@/composites/play/quests/PlayQuestSide'
 import { readQuestBoard } from '@/core/services/play'
 import { requirePermission } from '@/core/wrappers/requireUser'
-import { PLAY_QUEST_COPY } from '@/declarations/play/quests'
-import { PLAY_TOPICS } from '@/declarations/play/topics'
+import { PLAY_QUEST_COPY } from '@/declarations/play/progress/quests'
+import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
 import { PLAY_PAGE, PLAY_QUESTS } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: PLAY_QUEST_COPY.pageTitle }
 

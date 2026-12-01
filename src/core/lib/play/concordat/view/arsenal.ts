@@ -4,8 +4,8 @@ import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import type { ConcordatClientState } from '@/core/lib/play/concordat/wire/board'
 import type { ConcordatBuildingRow } from '@/core/lib/play/concordat/wire/systems'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import { ConcordatBuildingKinds } from '@/utils/constants/concordat'
-import type { ConcordatBuildingKind } from '@/utils/constants/concordat'
+import { ConcordatBuildingKinds } from '@/utils/constants/games/concordat'
+import type { ConcordatBuildingKind } from '@/utils/constants/games/concordat'
 
 const { buildings, weapons, air } = CONCORDAT
 

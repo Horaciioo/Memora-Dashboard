@@ -6,13 +6,13 @@ import { assertInScope } from '@/core/services/auth/ScopeService'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { SANCTION_FIELD_COPY } from '@/declarations/sanctions/copy'
-import type { FieldDefinition, FormValues } from '@/types/forms'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
 import type {
   SanctionMeasureView,
   SanctionOffenseDetail,
   SanctionRungView,
-} from '@/types/sanctions'
-import type { SanctionPanelName } from '@/utils/constants/moderation'
+} from '@/types/live/sanctions'
+import type { SanctionPanelName } from '@/utils/constants/live/moderation'
 import {
   TIER_INCLUDE,
   toLines,

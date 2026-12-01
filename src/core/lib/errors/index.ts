@@ -1,5 +1,5 @@
-import { ErrorCodes, ERROR_MESSAGES, ERROR_STATUSES } from '@/utils/constants/errors'
-import type { ErrorCode } from '@/utils/constants/errors'
+import { ErrorCodes, ERROR_MESSAGES, ERROR_STATUSES } from '@/utils/constants/platform/errors'
+import type { ErrorCode } from '@/utils/constants/platform/errors'
 
 /**
  * Field level failure

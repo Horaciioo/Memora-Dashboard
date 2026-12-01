@@ -18,7 +18,7 @@ import type { LudoEffects } from '@/core/lib/play/ludo'
 import { HIDDEN_STEP, YARD_STEP } from '@/core/lib/play/ludo/track'
 import { LUDO_CHAOS_COPY, ludoPlaceLabel } from '@/declarations/play/ludo/copy'
 import { LUDO_SETTINGS } from '@/declarations/play/ludo/settings'
-import type { EngineSession } from '@/types/play'
+import type { EngineSession } from '@/types/games/play'
 
 // Lines shown in the feed
 const FEED_KINDS = ['CAPTURE', 'HOME', 'SKIP', 'PENALTY', 'FINISH', 'EFFECT', 'JOKER'] as const

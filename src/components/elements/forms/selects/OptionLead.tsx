@@ -1,8 +1,8 @@
 import { OptionMark } from '@/components/elements/forms/selects/OptionMark'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { SELECT_MENU_STYLES } from '@/declarations/ui/variants'
 import type { AvatarSize } from '@/declarations/ui/variants'
-import type { FieldOption, OptionMark as OptionMarkKind } from '@/types/forms'
+import type { FieldOption, OptionMark as OptionMarkKind } from '@/types/content/forms'
 import { cn } from '@/utils/classnames'
 
 export interface OptionLeadProps {

@@ -12,7 +12,7 @@ import { currentTier, reportFrame } from '@/composites/play/naval/ocean/tier'
 import { NAVAL_QUALITY } from '@/declarations/play/naval/quality'
 import { NAVAL_SHAKE, NAVAL_VIEW } from '@/declarations/play/naval/view'
 import { NAVAL_WEAPONS } from '@/declarations/play/naval/weapons'
-import { NavalQualities } from '@/utils/constants/play'
+import { NavalQualities } from '@/utils/constants/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
 import { prefersReducedMotion } from '@/utils/motion'
 

@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { after } from '@/core/lib/play/clock'
+import { after } from '@/core/lib/play/visuals/clock'
 import { applyCard, hitBy, raceOf, respondersOf } from '@/core/lib/play/stopgo'
 import type { StopGoHandCard, StopGoWindow } from '@/core/lib/play/stopgo'
 import { giveTurn, passTurn } from '@/core/services/play/stopgo/StopGoFlowService'
@@ -13,8 +13,8 @@ import {
 } from '@/core/services/play/stopgo/StopGoTable'
 import type { StopGoLockedTable, StopGoMoveInput } from '@/core/services/play/stopgo/StopGoTable'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
-import type { EngineStep } from '@/types/play'
-import { StopGoMoveKinds } from '@/utils/constants/play'
+import type { EngineStep } from '@/types/games/play'
+import { StopGoMoveKinds } from '@/utils/constants/games/play'
 
 /**
  * Close the window: the malus lands on every target who did not counter, the card is spent

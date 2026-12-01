@@ -3,11 +3,11 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { conflict, forbidden, notFound } from '@/core/lib/errors'
 import { readBodyMap } from '@/core/lib/play'
-import { after, countdownEnd, openingEnd } from '@/core/lib/play/clock'
+import { after, countdownEnd, openingEnd } from '@/core/lib/play/visuals/clock'
 import { BaccalaureatPhases, drawLetter, roundPhase } from '@/core/lib/play/baccalaureat'
 import { BACCALAUREAT_SETTINGS, PLAY_ERRORS } from '@/declarations/play'
 import { IDLE_STEP } from '@/core/engines/play/steps'
-import type { EngineSession, EngineStep } from '@/types/play'
+import type { EngineSession, EngineStep } from '@/types/games/play'
 import { baccalaureatSettingsOf } from '@/core/lib/play/baccalaureat/settings'
 
 /**

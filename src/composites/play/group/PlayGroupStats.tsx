@@ -1,7 +1,7 @@
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { fillPlayMessage, PLAY_GAMES, PLAY_GROUP_COPY } from '@/declarations/play'
 import { PLAY_CREW } from '@/declarations/ui/variants'
-import type { PlayGroupOverview, PlayGroupView } from '@/types/play'
+import type { PlayGroupOverview, PlayGroupView } from '@/types/games/play'
 
 /**
  * Statistics tab: the group's totals, then each member's share

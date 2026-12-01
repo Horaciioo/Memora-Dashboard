@@ -1,5 +1,5 @@
 import type { Tone } from '@/declarations/ui/theme'
-import type { PushDeliveryStatusName } from '@/utils/constants/push'
+import type { PushDeliveryStatusName } from '@/utils/constants/platform/push'
 
 /**
  * Hosts a browser subscription may point at, anything else is refused

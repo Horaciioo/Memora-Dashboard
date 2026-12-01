@@ -4,11 +4,11 @@ import { ModViewPreview } from '@/composites/modview/ModViewPreview'
 import { listOpenLives } from '@/core/services/lives/LiveService'
 import { ROUTES } from '@/declarations/navigation'
 import { MODVIEW_COPY } from '@/declarations/modview/copy'
-import { DEMO_PANEL } from '@/declarations/modview/demoPanel'
+import { DEMO_PANEL } from '@/declarations/modview/demo/demoPanel'
 import { MODVIEW_PAGE } from '@/declarations/ui/variants'
 import { requirePermission } from '@/core/wrappers/requireUser'
-import { LiveStatuses } from '@/utils/constants/lives'
-import { Permissions } from '@/utils/constants/permissions'
+import { LiveStatuses } from '@/utils/constants/live/lives'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata = { title: MODVIEW_COPY.title }
 

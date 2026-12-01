@@ -13,9 +13,9 @@ import type {
   ChangelogTag,
 } from '@/declarations/changelog/releases'
 import { NAVIGATION, SEGMENT_LABELS } from '@/declarations/navigation'
-import type { IconName } from '@/declarations/ui/icons'
-import type { PermissionHelpers } from '@/types/auth'
-import type { PermissionName } from '@/utils/constants/permissions'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 export { changelogPath, isVersionSeen, releaseSeenKey } from '@/declarations/changelog/versions'
 

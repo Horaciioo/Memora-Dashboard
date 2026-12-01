@@ -21,7 +21,7 @@ import {
 import { useQuestionnaire } from '@/core/hooks/data/recruitment/useQuestionnaire'
 import { useInterviewStep } from '@/core/hooks/interaction/state/recruitment/useInterviewStep'
 import { useExercisePick } from '@/core/hooks/interaction/scenes/useExercisePick'
-import { isInterviewLocked } from '@/core/lib/recruitment/interviewLock'
+import { isInterviewLocked } from '@/core/lib/recruitment/interviews/interviewLock'
 import { offeredExercises } from '@/core/lib/recruitment/exercises'
 import { groupByPart } from '@/core/lib/recruitment/questionnaire'
 import { ROUTES } from '@/declarations/navigation'
@@ -32,7 +32,7 @@ import { PART_BANNER_SLOTS } from '@/declarations/reference/design'
 import { QUESTIONNAIRE_COPY } from '@/declarations/recruitment/questionnaireCopy'
 import { cn } from '@/utils/classnames'
 import { INTERVIEW, QUESTION_BODY, TOUR_CHAT } from '@/declarations/ui/variants'
-import type { RecruitmentDetail, RecruitmentFields, RecruitmentRights } from '@/types/recruitment'
+import type { RecruitmentDetail, RecruitmentFields, RecruitmentRights } from '@/types/organisation/recruitment'
 
 /**
  * The interview as pages: an introduction, then one page per part, then the deliberation

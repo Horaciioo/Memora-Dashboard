@@ -1,4 +1,4 @@
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { WELCOME_STYLES } from '@/declarations/ui/variants'
 
 /**

@@ -10,7 +10,7 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { hasChanged } from '@/core/lib/unban/formDiff'
 import { UNBAN_COPY } from '@/declarations/unban/copy'
 import type { UnbanFormSnapshot } from '@/declarations/unban/form'
-import type { UnbanFormVersionView } from '@/types/unban'
+import type { UnbanFormVersionView } from '@/types/live/unban'
 import { SECOND_MS } from '@/utils/constants/time'
 
 // Quiet time before a change is saved

@@ -25,8 +25,8 @@ import { GOLF_COURSES, GOLF_RANDOM_COURSE } from '@/declarations/play/golf/cours
 import { GOLF_VOTE_COPY, GolfVoteSteps } from '@/declarations/play/golf/vote'
 import { GOLF_VOTE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { GolfModes } from '@/utils/constants/play'
-import type { GolfModeName } from '@/utils/constants/play'
+import { GolfModes } from '@/utils/constants/games/play'
+import type { GolfModeName } from '@/utils/constants/games/play'
 
 // Three loaded only while the vote is open
 const GolfCourseShots = dynamic(() => import('@/composites/play/golf/panorama/GolfCourseShots'), {

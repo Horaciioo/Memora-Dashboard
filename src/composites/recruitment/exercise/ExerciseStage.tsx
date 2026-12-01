@@ -8,7 +8,7 @@ import type { ResolvedQuestion } from '@/core/lib/recruitment/questionnaire'
 import { EXERCISES } from '@/declarations/recruitment/exercises'
 import type { ExerciseKey } from '@/declarations/recruitment/questionnaire'
 import { EXERCISE_STYLES } from '@/declarations/ui/variants'
-import type { AnswerState } from '@/types/recruitment'
+import type { AnswerState } from '@/types/organisation/recruitment'
 
 export interface ExerciseStageProps {
   exercise: ExerciseKey

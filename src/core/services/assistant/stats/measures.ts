@@ -1,10 +1,10 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { addDays } from '@/core/lib/assistant/dates'
+import { addDays } from '@/core/lib/assistant/language/dates'
 import type { StatMeasureId } from '@/declarations/assistant/stats'
-import type { PeriodMatch } from '@/core/lib/assistant/period'
-import { WorkflowPhases } from '@/utils/constants/workflow'
+import type { PeriodMatch } from '@/core/lib/assistant/language/period'
+import { WorkflowPhases } from '@/utils/constants/organisation/workflow'
 import { wallToInstant } from '@/utils/format/time/zone'
 
 /**

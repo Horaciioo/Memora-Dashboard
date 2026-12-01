@@ -1,8 +1,8 @@
 import 'server-only'
 
 import { notFound } from '@/core/lib/errors'
-import { Permissions } from '@/utils/constants/permissions'
-import type { PermissionHelpers, SessionUser } from '@/types/auth'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { PermissionHelpers, SessionUser } from '@/types/people/auth'
 import type { Prisma } from '@prisma/client'
 
 /**

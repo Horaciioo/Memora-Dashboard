@@ -11,7 +11,7 @@ import {
   TrainingStatuses,
   TrainingBlockKinds,
   LegacyStatuses,
-} from '@/utils/constants/hierarchy'
+} from '@/utils/constants/access/hierarchy'
 import type {
   AcademyJuniorStatusName,
   AcademySessionStatusName,
@@ -24,16 +24,16 @@ import type {
   TrainingStatusName,
   TrainingBlockKindName,
   LegacyStatusName,
-} from '@/utils/constants/hierarchy'
+} from '@/utils/constants/access/hierarchy'
 import type {
   CourseSurface,
   CourseTrack,
   ExerciseBlock,
 } from '@/declarations/academy/curriculum/types'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import type { Tone } from '@/declarations/ui/theme'
-import { PresenceOutcomes } from '@/utils/constants/workflow'
-import type { PresenceOutcomeName } from '@/utils/constants/workflow'
+import { PresenceOutcomes } from '@/utils/constants/organisation/workflow'
+import type { PresenceOutcomeName } from '@/utils/constants/organisation/workflow'
 
 /**
  * Labelled option carrying a colour token

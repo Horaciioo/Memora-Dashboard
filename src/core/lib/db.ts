@@ -4,7 +4,7 @@ import { PrismaPg } from '@prisma/adapter-pg'
 import { PrismaClient } from '@prisma/client'
 
 import { nexusQueryExtension } from '@/core/lib/nexus/observe/queryExtension'
-import { botFilterExtension } from '@/core/lib/play/botFilter'
+import { botFilterExtension } from '@/core/lib/play/hub/botFilter'
 import { changeSignalExtension } from '@/core/lib/system/changeSignal'
 
 // Same as the driver's default

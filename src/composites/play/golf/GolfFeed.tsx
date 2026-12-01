@@ -1,8 +1,8 @@
 'use client'
 
 import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
-import { PlaySessionFeed } from '@/composites/play/session/PlaySessionFeed'
-import { useGolfBoard } from '@/core/hooks/data/play/useGolfBoard'
+import { PlaySessionFeed } from '@/composites/play/session/chat/PlaySessionFeed'
+import { useGolfBoard } from '@/core/hooks/data/play/games/useGolfBoard'
 import { useServerAlarm } from '@/core/hooks/interaction/state/time/useServerAlarm'
 import type { GolfBoardView } from '@/core/lib/play/golf'
 import { GOLF_FEED_COPY } from '@/declarations/play/golf/copy'

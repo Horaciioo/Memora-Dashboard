@@ -11,8 +11,8 @@ import type {
   QuestionStep,
   SpeechLine,
 } from '@/declarations/recruitment/questionnaire'
-import type { AnswerState } from '@/types/recruitment'
-import type { RecruitmentPlatformName } from '@/utils/constants/recruitment'
+import type { AnswerState } from '@/types/organisation/recruitment'
+import type { RecruitmentPlatformName } from '@/utils/constants/organisation/recruitment'
 
 /**
  * Question with its words resolved for one session

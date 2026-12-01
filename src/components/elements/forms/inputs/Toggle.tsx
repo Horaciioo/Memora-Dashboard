@@ -2,7 +2,7 @@
 
 import { TOGGLE_STYLES, TRI_TOGGLE_STYLES } from '@/declarations/ui/variants'
 import { ACCESS_COPY } from '@/declarations/access/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
 import type { PermissionState } from '@/core/lib/permissions'
 

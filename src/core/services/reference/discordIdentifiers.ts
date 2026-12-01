@@ -13,10 +13,10 @@ import type { ReferenceResource } from '@/core/services/reference/ReferenceServi
 import { DISCORD_ID_COPY } from '@/declarations/discord/copy'
 import { DISCORD_ID_KIND_REGISTRY } from '@/declarations/discord/registries'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
-import { DiscordIdKinds } from '@/utils/constants/discord'
-import type { DiscordIdKindName } from '@/utils/constants/discord'
-import type { FormValues } from '@/types/forms'
-import type { ReferenceRow } from '@/types/reference'
+import { DiscordIdKinds } from '@/utils/constants/platform/discord'
+import type { DiscordIdKindName } from '@/utils/constants/platform/discord'
+import type { FormValues } from '@/types/content/forms'
+import type { ReferenceRow } from '@/types/content/reference'
 import type { DiscordIdentifier, Youtuber } from '@prisma/client'
 
 /**

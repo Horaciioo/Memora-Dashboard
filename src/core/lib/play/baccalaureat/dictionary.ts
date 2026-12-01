@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { frenchWords } from '@/core/lib/play/dictionary'
+import { frenchWords } from '@/core/lib/play/words/dictionary'
 import { normalizeWord } from '@/core/lib/play/baccalaureat/words'
 
 /**

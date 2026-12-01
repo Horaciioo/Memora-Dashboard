@@ -1,6 +1,6 @@
 import { buildOpenApiDocument } from '@/core/lib/http/openapi/collector'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.AccessManage,

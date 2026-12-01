@@ -1,6 +1,6 @@
 import { PixelArt } from '@/components/elements/display/PixelArt'
 import { PlayPixelBrain } from '@/composites/play/brand/PlayPixelBrain'
-import { pixelWordRows } from '@/core/lib/play/pixelWord'
+import { pixelWordRows } from '@/core/lib/play/words/pixelWord'
 import { PLAY_HOME_COPY } from '@/declarations/play'
 import { PLAY_TOPBAR } from '@/declarations/ui/variants'
 

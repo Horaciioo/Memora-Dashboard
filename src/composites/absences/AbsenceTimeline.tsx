@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 
 import { ABSENCE_COPY } from '@/declarations/absences/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { ABSENCE_WIZARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

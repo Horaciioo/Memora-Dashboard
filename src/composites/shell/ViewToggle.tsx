@@ -6,7 +6,7 @@ import { ROLE_EMBLEMS } from '@/declarations/members/profiles'
 import { nextNavigationView } from '@/declarations/navigation'
 import { TONE_VARS } from '@/declarations/ui/theme'
 import { BUTTON_STYLES } from '@/declarations/ui/variants'
-import type { ViewContext } from '@/types/access'
+import type { ViewContext } from '@/types/people/access'
 import { cn } from '@/utils/classnames'
 
 export interface ViewToggleProps {

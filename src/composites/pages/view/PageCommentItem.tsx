@@ -1,10 +1,10 @@
 'use client'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { PAGE_COMMENT_COPY } from '@/declarations/pages/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PAGE_VIEW_STYLES } from '@/declarations/ui/variants'
-import type { PageCommentView } from '@/types/pages'
+import type { PageCommentView } from '@/types/content/pages'
 import { cn } from '@/utils/classnames'
 import { formatDayTime } from '@/utils/format/time/dates'
 

@@ -1,9 +1,9 @@
 import { NOTIFICATION_KIND_REGISTRY } from '@/declarations/notifications/registries'
 import { ROUTES } from '@/declarations/navigation'
 import { PWA_ICONS } from '@/declarations/pwa/manifest'
-import type { NotificationEntry } from '@/types/notifications'
+import type { NotificationEntry } from '@/types/content/notifications'
 import type { PushPayload } from '@/declarations/pwa/worker'
-import { notificationHref, notificationText } from '@/utils/format/notifications'
+import { notificationHref, notificationText } from '@/utils/format/domains/notifications'
 
 // Between kind and subject
 const TITLE_JOINT = ' · '

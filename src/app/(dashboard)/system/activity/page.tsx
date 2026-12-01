@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { Section } from '@/components/structures/page/Section'
 import { DailyBars } from '@/composites/system/audience/DailyBars'
 import { ShareList } from '@/composites/system/audience/ShareList'

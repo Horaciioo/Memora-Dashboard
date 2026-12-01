@@ -6,7 +6,7 @@ import { INTEGRATION_TICKET_COOKIE, unpackTicket } from '@/core/lib/auth/integra
 import type { AppError } from '@/core/lib/errors'
 import { ROUTES } from '@/declarations/navigation'
 import { INTEGRATION_ERROR_PARAM, INTEGRATION_ERRORS } from '@/declarations/onboarding/failures'
-import { ErrorCodes } from '@/utils/constants/errors'
+import { ErrorCodes } from '@/utils/constants/platform/errors'
 
 /**
  * Build the destination of a refused identity check

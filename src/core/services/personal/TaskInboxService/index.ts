@@ -1,7 +1,7 @@
 import 'server-only'
-import type { PermissionHelpers, SessionUser } from '@/types/auth'
-import type { HomeTask } from '@/types/personal'
-import { Permissions } from '@/utils/constants/permissions'
+import type { PermissionHelpers, SessionUser } from '@/types/people/auth'
+import type { HomeTask } from '@/types/people/personal'
+import { Permissions } from '@/utils/constants/access/permissions'
 import { syncSystemTasks } from '@/core/services/personal/SystemTaskService'
 import {
   candidateReviewTasks,

@@ -15,8 +15,8 @@ import {
 } from '@/declarations/onboarding/copy'
 import type { IntegrationErrorName } from '@/declarations/onboarding/failures'
 import { ONBOARDING_STYLES } from '@/declarations/ui/variants'
-import type { FieldDefinition, FieldValue, FormValues } from '@/types/forms'
-import type { IntegrationClaimView } from '@/types/onboarding'
+import type { FieldDefinition, FieldValue, FormValues } from '@/types/content/forms'
+import type { IntegrationClaimView } from '@/types/people/onboarding'
 
 export interface OnboardingWizardProps {
   token: string

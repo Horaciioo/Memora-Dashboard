@@ -7,8 +7,8 @@ import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
 import { REFERENCE_FIELD_COPY } from '@/declarations/reference/copy'
 import { RECRUITMENT_FIELD_COPY, RECRUITMENT_FILTER_COPY } from '@/declarations/recruitment/copy'
 import { RECRUITMENT_OWNER_REGISTRY } from '@/declarations/recruitment/registries'
-import { RecruitmentOwners } from '@/utils/constants/recruitment'
-import type { RecruitmentOwnerName } from '@/utils/constants/recruitment'
+import { RecruitmentOwners } from '@/utils/constants/organisation/recruitment'
+import type { RecruitmentOwnerName } from '@/utils/constants/organisation/recruitment'
 import {
   applyOrder,
   longTextMaxLength,

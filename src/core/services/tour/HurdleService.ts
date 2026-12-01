@@ -7,7 +7,7 @@ import { responsablesOf } from '@/core/services/calendar/MeetingRequestService'
 import { notify } from '@/core/services/system/NotificationService'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { TOUR_COPY } from '@/declarations/tour/copy'
-import type { FieldDefinition, FormValues } from '@/types/forms'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
 
 /**
  * Declaration of the hurdle form

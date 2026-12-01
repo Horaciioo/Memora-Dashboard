@@ -3,7 +3,7 @@ import { CHAPTER_OF_TARGET, SECTION_OF_TARGET } from '@/declarations/recap/chapt
 import type { RecapChapterName, RecapSectionName } from '@/declarations/recap/chapters'
 import { RECAP_TIER_ORDER, tierOfKind } from '@/declarations/recap/tiers'
 import type { RecapTierName } from '@/declarations/recap/tiers'
-import type { RecapBeat, RecapDraft, RecapPerson, RecapThread } from '@/types/recap'
+import type { RecapBeat, RecapDraft, RecapPerson, RecapThread } from '@/types/organisation/recap'
 import { formatDayKey } from '@/utils/format/time/days'
 
 /**

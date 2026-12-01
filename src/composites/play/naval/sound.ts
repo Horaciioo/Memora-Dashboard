@@ -1,4 +1,4 @@
-import { playSound, preloadSounds } from '@/core/lib/play/sounds'
+import { playSound, preloadSounds } from '@/core/lib/play/visuals/sounds'
 import type { NavalTimeline } from '@/core/lib/play/naval/choreography'
 import { isFlareCode, isHitCode, NavalCodes } from '@/core/lib/play/naval/state'
 import type { NavalStrikeView } from '@/core/lib/play/naval/state'
@@ -6,7 +6,7 @@ import { playLevelOf } from '@/core/store/play/playSound'
 import { NAVAL_MIX, NAVAL_SOUNDS, NAVAL_TAKES } from '@/declarations/play/naval/sounds'
 import type { NavalSoundName, NavalTakeName } from '@/declarations/play/naval/sounds'
 import { NAVAL_WEAPONS } from '@/declarations/play/naval/weapons'
-import { NavalWeapons, PlayGames } from '@/utils/constants/play'
+import { NavalWeapons, PlayGames } from '@/utils/constants/games/play'
 
 /**
  * Naval sample at the player's level, later if asked

@@ -1,4 +1,4 @@
-import { visionSafe } from '@/utils/format/colour'
+import { visionSafe } from '@/utils/format/visual/colour'
 
 export interface RampStopsProps {
   colours: (string | undefined)[]

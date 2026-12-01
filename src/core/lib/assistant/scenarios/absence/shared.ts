@@ -3,12 +3,12 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { ABSENCE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/absence'
 import { SCENARIO_COPY } from '@/declarations/assistant/scenarios/shared'
 import { ROUTES } from '@/declarations/navigation'
-import type { ScenarioChoice, ScenarioLine, ScenarioSpan } from '@/types/scenario'
-import type { MemberAbsence } from '@/types/members'
-import { AbsenceStatuses } from '@/utils/constants/workflow'
-import type { AbsenceStatusName } from '@/utils/constants/workflow'
-import { absenceRange } from '@/utils/format/absences'
-import { capitalizeFirstLetter } from '@/utils/format/strings'
+import type { ScenarioChoice, ScenarioLine, ScenarioSpan } from '@/types/organisation/scenario'
+import type { MemberAbsence } from '@/types/people/members'
+import { AbsenceStatuses } from '@/utils/constants/organisation/workflow'
+import type { AbsenceStatusName } from '@/utils/constants/organisation/workflow'
+import { absenceRange } from '@/utils/format/domains/absences'
+import { capitalizeFirstLetter } from '@/utils/format/text/strings'
 
 // Statuses of an absence that still counts
 const COUNTING: AbsenceStatusName[] = [AbsenceStatuses.Pending, AbsenceStatuses.Approved]

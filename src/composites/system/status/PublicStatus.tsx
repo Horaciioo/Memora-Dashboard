@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { Status } from '@/components/elements/display/Status'
 import { StatusBars } from '@/composites/system/status/StatusBars'
-import type { StatusReport } from '@/core/services/system/StatusService'
+import type { StatusReport } from '@/core/services/system/monitoring/StatusService'
 import { APP_ASSETS, APP_VERSION_LABEL } from '@/declarations/app'
 import { STATUS_COPY } from '@/declarations/system/monitoring/status'
 import {

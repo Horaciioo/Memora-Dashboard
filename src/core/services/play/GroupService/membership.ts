@@ -4,7 +4,7 @@ import { prisma } from '@/core/lib/db'
 import { conflict, forbidden, notFound } from '@/core/lib/errors'
 import { readBodyList, readBodyText } from '@/core/lib/play'
 import { logger } from '@/core/lib/logger'
-import { signalGroups } from '@/core/lib/play/signal'
+import { signalGroups } from '@/core/lib/play/visuals/signal'
 import { notify } from '@/core/services/system/NotificationService'
 import {
   fillPlayMessage,
@@ -12,7 +12,7 @@ import {
   PLAY_GROUP_ERRORS,
   PLAY_SETTINGS,
 } from '@/declarations/play'
-import type { PlayGroupState } from '@/types/play'
+import type { PlayGroupState } from '@/types/games/play'
 import {
   GROUP_INCLUDE,
   PERSON,

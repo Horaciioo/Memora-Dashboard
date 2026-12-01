@@ -1,6 +1,6 @@
 import { FunctionNames } from '@/declarations/reference/fixed'
 import { RECRUITMENT_FIELD_COPY } from '@/declarations/recruitment/copy'
-import type { ParticipationRole } from '@/types/members'
+import type { ParticipationRole } from '@/types/people/members'
 
 /**
  * Copy of the moderator surfaces

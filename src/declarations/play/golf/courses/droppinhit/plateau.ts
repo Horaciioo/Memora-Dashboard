@@ -1,6 +1,6 @@
 import { slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
-import { GolfSurfaces } from '@/utils/constants/play'
+import { GolfSurfaces } from '@/utils/constants/games/play'
 
 /**
  * La Pente et le plateau: up a long ramp, across a sand pit, then down to the hole

@@ -5,9 +5,9 @@ import { useState } from 'react'
 import { PlayRelationKey } from '@/composites/play/friends/PlayRelationKey'
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { PLAY_FRIENDS_COPY } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_FRIENDS } from '@/declarations/ui/variants'
-import type { PlayFriendsState } from '@/types/play'
+import type { PlayFriendsState } from '@/types/games/play'
 import { cn } from '@/utils/classnames'
 
 // Keys of a request card

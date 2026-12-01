@@ -1,5 +1,5 @@
 import { DECISION_OUTCOMES } from '@/declarations/reference/fixed'
-import type { RecruitmentOutcomeView } from '@/types/recruitment'
+import type { RecruitmentOutcomeView } from '@/types/organisation/recruitment'
 import type { MeMetrics, MetricDay, MetricTone } from '@/core/lib/recruitment/meMetrics'
 
 // Dev preview only, shown with ?demo on the Me tab

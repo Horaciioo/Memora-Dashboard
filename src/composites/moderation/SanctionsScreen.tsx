@@ -1,6 +1,6 @@
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import { Status } from '@/components/elements/display/Status'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { ModerationBoard } from '@/composites/moderation/ModerationBoard'
 import { liveconFields, listLevels, readCurrentState } from '@/core/services/livecon/LiveconService'
 import { listMeasures, panelsFor, readPanel } from '@/core/services/sanctions/SanctionService'
@@ -9,8 +9,8 @@ import { requirePermission } from '@/core/wrappers/requireUser'
 import { levelOfCreator } from '@/declarations/livecon/levels'
 import { SANCTION_COPY } from '@/declarations/sanctions/copy'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import { SanctionPanels } from '@/utils/constants/moderation'
-import { Permissions } from '@/utils/constants/permissions'
+import { SanctionPanels } from '@/utils/constants/live/moderation'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export interface SanctionsScreenProps {
   discord?: boolean

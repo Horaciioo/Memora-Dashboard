@@ -4,7 +4,7 @@ import { createContext, useContext, useMemo } from 'react'
 import type { ReactNode } from 'react'
 
 import { isPathOpenIn } from '@/declarations/features'
-import type { ClosedFeatures } from '@/types/features'
+import type { ClosedFeatures } from '@/types/content/features'
 
 /**
  * Features context

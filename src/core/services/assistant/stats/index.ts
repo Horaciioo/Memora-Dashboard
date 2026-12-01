@@ -1,8 +1,8 @@
 import 'server-only'
 
-import { tokenize } from '@/core/lib/assistant/normalize'
-import { readStatsWindow } from '@/core/lib/assistant/statsPeriod'
-import { rankNamed } from '@/core/lib/assistant/topics'
+import { tokenize } from '@/core/lib/assistant/language/normalize'
+import { readStatsWindow } from '@/core/lib/assistant/language/statsPeriod'
+import { rankNamed } from '@/core/lib/assistant/language/topics'
 import { READERS } from '@/core/services/assistant/stats/measures'
 import { askChoice, fill, refuse, speak } from '@/core/services/assistant/reply'
 import type { Resolver } from '@/core/services/assistant/reply'

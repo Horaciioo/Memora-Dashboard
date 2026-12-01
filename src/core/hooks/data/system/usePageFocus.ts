@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 
 import { useAssistantDock } from '@/core/store/assistantDock'
-import type { ScenarioId } from '@/types/scenario'
+import type { ScenarioId } from '@/types/organisation/scenario'
 
 /**
  * Record a page is about

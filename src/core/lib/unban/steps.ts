@@ -1,5 +1,5 @@
-import { UNBAN_STEP } from '@/utils/constants/unban'
-import type { FieldDefinition } from '@/types/forms'
+import { UNBAN_STEP } from '@/utils/constants/live/unban'
+import type { FieldDefinition } from '@/types/content/forms'
 
 /**
  * Whether a question is quick to answer

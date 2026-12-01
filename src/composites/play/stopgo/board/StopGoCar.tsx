@@ -1,12 +1,12 @@
 import { StopGoCarShape } from '@/composites/play/stopgo/art/StopGoCarShape'
 import { useAnimatedKm } from '@/composites/play/stopgo/board/useAnimatedKm'
 import type { StopGoMark } from '@/composites/play/stopgo/fx/useStopGoFx'
-import { useStopGoAimStore } from '@/core/store/play/stopgoAim'
+import { useStopGoAimStore } from '@/core/store/play/games/stopgoAim'
 import { pointAt } from '@/core/lib/play/stopgo'
 import type { StopGoTrackPlan } from '@/core/lib/play/stopgo'
 import type { StopGoCarColor } from '@/declarations/play/stopgo/art'
 import { STOPGO_BOARD_COPY } from '@/declarations/play/stopgo/track'
-import { initialsOf } from '@/utils/format/initials'
+import { initialsOf } from '@/utils/format/text/initials'
 
 export interface StopGoCarProps {
   accountId: string

@@ -5,9 +5,9 @@ import { readSkills } from '@/core/lib/assistant/scenarios/junior/data'
 import { JUNIOR_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/junior'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
-import type { JuniorSkillView } from '@/types/academy'
-import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/scenario'
-import { fillTemplate } from '@/utils/format/strings'
+import type { JuniorSkillView } from '@/types/training/academy'
+import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 const asChoice = (skill: JuniorSkillView): ScenarioChoice => ({
   value: skill.skillId,

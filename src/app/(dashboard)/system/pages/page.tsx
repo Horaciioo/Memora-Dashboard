@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { PageRegistry } from '@/composites/system/pages/PageRegistry'
 import { listPageRegistry } from '@/core/services/pages'
 import { requireSystem } from '@/core/wrappers/requireUser'

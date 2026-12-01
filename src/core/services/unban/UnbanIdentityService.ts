@@ -11,9 +11,9 @@ import type { DiscordIdentity } from '@/core/services/auth/DiscordService'
 import { isFeatureOn } from '@/core/services/features/FeatureService'
 import { ROUTES } from '@/declarations/navigation'
 import { UNBAN_FAILURE_PARAM, UNBAN_FAILURES } from '@/declarations/unban/failures'
-import { ErrorCodes } from '@/utils/constants/errors'
-import { UNBAN_INTAKE_FEATURE } from '@/utils/constants/unban'
-import type { IntegrationCreator } from '@/types/onboarding'
+import { ErrorCodes } from '@/utils/constants/platform/errors'
+import { UNBAN_INTAKE_FEATURE } from '@/utils/constants/live/unban'
+import type { IntegrationCreator } from '@/types/people/onboarding'
 import type { UnbanIdentity } from '@/core/lib/unban/ticket'
 
 /**

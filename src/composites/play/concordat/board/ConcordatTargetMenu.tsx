@@ -8,7 +8,7 @@ import {
   CONCORDAT_TIE_LABELS,
 } from '@/declarations/play/concordat/hudCopy'
 import { CONCORDAT_BOARD } from '@/declarations/ui/variants'
-import type { ConcordatTargetAction, ConcordatTieKind } from '@/utils/constants/concordat'
+import type { ConcordatTargetAction, ConcordatTieKind } from '@/utils/constants/games/concordat'
 
 const { menu } = CONCORDAT_ART
 

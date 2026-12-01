@@ -4,7 +4,7 @@ import { useMemo } from 'react'
 
 import { bankFor } from '@/core/lib/recruitment/questionnaire'
 import type { ResolvedQuestion } from '@/core/lib/recruitment/questionnaire'
-import type { RecruitmentPlatformName } from '@/utils/constants/recruitment'
+import type { RecruitmentPlatformName } from '@/utils/constants/organisation/recruitment'
 
 /**
  * Questions of a session

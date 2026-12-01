@@ -1,5 +1,5 @@
-import { AbsenceKinds, AbsenceThemes } from '@/utils/constants/workflow'
-import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/workflow'
+import { AbsenceKinds, AbsenceThemes } from '@/utils/constants/organisation/workflow'
+import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/organisation/workflow'
 
 /**
  * One answer of a declaration step

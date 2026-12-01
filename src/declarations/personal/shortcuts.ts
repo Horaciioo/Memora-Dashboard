@@ -1,7 +1,7 @@
 import { ROUTES } from '@/declarations/navigation'
-import type { IconName } from '@/declarations/ui/icons'
-import { Permissions } from '@/utils/constants/permissions'
-import type { PermissionName } from '@/utils/constants/permissions'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
  * Big card of the home leading to one new feature

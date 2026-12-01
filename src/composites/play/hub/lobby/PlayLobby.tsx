@@ -14,23 +14,23 @@ import { PlayLobbyExtras } from '@/composites/play/hub/PlayLobbyExtras'
 import { PlayLobbyLink } from '@/composites/play/hub/lobby/PlayLobbyLink'
 import { PlaySeatCard } from '@/composites/play/hub/lobby/PlaySeatCard'
 import { PlayLoading } from '@/composites/play/loading/PlayLoading'
-import { PlayInviteSlot } from '@/composites/play/session/PlayInviteSlot'
+import { PlayInviteSlot } from '@/composites/play/session/invite/PlayInviteSlot'
 import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
 import { usePlayMoves } from '@/core/hooks/data/play/usePlayMoves'
 import { usePlayLobbyStore } from '@/core/store/play/playLobby'
-import { usePlayLiveVote } from '@/core/hooks/data/play/usePlayLiveVote'
+import { usePlayLiveVote } from '@/core/hooks/data/play/social/usePlayLiveVote'
 import { usePlayStarting } from '@/core/hooks/data/play/usePlayStarting'
 import { usePlayPeopleMenu } from '@/core/hooks/interaction/state/play/usePlayPeopleMenu'
 import { fillPlayMessage, PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_ROOM } from '@/declarations/ui/variants'
-import type { PlayInviteCandidate } from '@/types/play'
-import { PLAY_OPEN_STATUSES, PlayStatuses, PlayVisibilities } from '@/utils/constants/play'
+import type { PlayInviteCandidate } from '@/types/games/play'
+import { PLAY_OPEN_STATUSES, PlayStatuses, PlayVisibilities } from '@/utils/constants/games/play'
 import type {
   PlayBotKindName,
   PlayGameName,
   PlayStatusName,
   PlayVisibilityName,
-} from '@/utils/constants/play'
+} from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
 // Empty seats drawn at most

@@ -5,9 +5,9 @@ import {
   assertNoteSubject,
   noteWriter,
 } from '@/core/services/members/MemberFileService'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import { EVENT_TYPES } from '@/utils/constants/events'
-import { Permissions } from '@/utils/constants/permissions'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import { EVENT_TYPES } from '@/utils/constants/organisation/events'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.MemberNoteWrite,

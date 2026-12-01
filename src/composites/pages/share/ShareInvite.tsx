@@ -2,12 +2,12 @@
 
 import { useState } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import type { ShareTarget } from '@/core/hooks/data/pages'
 import { useMentionable } from '@/core/hooks/data/system/useMentionable'
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
 import { PAGE_SHARE_COPY } from '@/declarations/pages/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { SHARE_PANEL_STYLES } from '@/declarations/ui/variants'
 
 export interface ShareInviteProps {

@@ -1,5 +1,5 @@
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent } from '@/types/concordat'
+import type { ConcordatIntent } from '@/types/games/concordat'
 
 const { sim } = CONCORDAT
 

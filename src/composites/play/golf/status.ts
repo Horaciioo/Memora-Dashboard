@@ -2,8 +2,8 @@ import { fillPlayMessage } from '@/declarations/play/copy'
 import { parName } from '@/core/lib/play/golf'
 import type { GolfPlayerState } from '@/core/lib/play/golf'
 import { GOLF_BOARD_COPY } from '@/declarations/play/golf/copy'
-import { GolfPhases } from '@/utils/constants/play'
-import type { GolfPhaseName } from '@/utils/constants/play'
+import { GolfPhases } from '@/utils/constants/games/play'
+import type { GolfPhaseName } from '@/utils/constants/games/play'
 
 /**
  * Line under the course for the viewer

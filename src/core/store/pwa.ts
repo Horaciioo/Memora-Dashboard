@@ -3,7 +3,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-import type { BeforeInstallPromptEvent } from '@/types/pwa'
+import type { BeforeInstallPromptEvent } from '@/types/system/pwa'
 
 /**
  * Installed application state of this tab

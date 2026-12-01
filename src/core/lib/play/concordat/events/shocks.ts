@@ -6,14 +6,14 @@ import { transferTile } from '@/core/lib/play/concordat/sim/tiles'
 import { largest, richest } from '@/core/lib/play/concordat/events/rules'
 import { addZone } from '@/core/lib/play/concordat/zones'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatShock, ConcordatState } from '@/types/concordat'
+import type { ConcordatShock, ConcordatState } from '@/types/games/concordat'
 import {
   CONCORDAT_WORLD_ORDER,
   ConcordatTies,
   ConcordatWorldKinds,
   ConcordatZoneKinds,
-} from '@/utils/constants/concordat'
-import type { ConcordatWorldKind, ConcordatZoneKind } from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
+import type { ConcordatWorldKind, ConcordatZoneKind } from '@/utils/constants/games/concordat'
 
 const { events } = CONCORDAT
 const DISASTERS: ConcordatZoneKind[] = [

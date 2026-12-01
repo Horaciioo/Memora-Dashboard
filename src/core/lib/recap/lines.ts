@@ -2,9 +2,9 @@ import { RECAP_ALERT_LEAD, RECAP_BEATS, RECAP_FIGURES } from '@/declarations/rec
 import { RECAP_COPY } from '@/declarations/recap/copy'
 import { NOTIFICATION_KIND_REGISTRY } from '@/declarations/notifications/registries'
 import type { RecapChapter } from '@/core/lib/recap/compose'
-import type { RecapBeat, RecapThread } from '@/types/recap'
+import type { RecapBeat, RecapThread } from '@/types/organisation/recap'
 import { DATE_LOCALE } from '@/declarations/ui/dates'
-import { notificationSentence } from '@/utils/format/notifications'
+import { notificationSentence } from '@/utils/format/domains/notifications'
 import { addDays, isSameDay, parseDay } from '@/utils/format/time/days'
 
 /**

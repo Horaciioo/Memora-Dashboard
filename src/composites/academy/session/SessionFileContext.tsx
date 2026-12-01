@@ -15,10 +15,10 @@ import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { ACTION_COPY } from '@/declarations/ui/copy'
 import type { MenuItem } from '@/managers/front-end'
-import type { JuniorView, PeriodView, PresenceTally, SessionDetail } from '@/types/academy'
-import type { CalendarEntry } from '@/types/calendar'
-import type { CommentView } from '@/types/comments'
-import type { FieldDefinition } from '@/types/forms'
+import type { JuniorView, PeriodView, PresenceTally, SessionDetail } from '@/types/training/academy'
+import type { CalendarEntry } from '@/types/organisation/calendar'
+import type { CommentView } from '@/types/content/comments'
+import type { FieldDefinition } from '@/types/content/forms'
 
 /**
  * Declarations of the forms of a session file

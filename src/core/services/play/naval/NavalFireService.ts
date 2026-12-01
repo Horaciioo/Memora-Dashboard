@@ -31,8 +31,8 @@ import type { NavalTable } from '@/core/services/play/naval/NavalTable'
 import { NAVAL_CHOREOGRAPHIES, NAVAL_DIRECTION } from '@/declarations/play/naval/choreographies'
 import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
 import { PLAY_ERRORS } from '@/declarations/play/copy'
-import { NavalModes, NavalResults, NavalWeapons, PlayBotKinds } from '@/utils/constants/play'
-import type { NavalWeaponName } from '@/utils/constants/play'
+import { NavalModes, NavalResults, NavalWeapons, PlayBotKinds } from '@/utils/constants/games/play'
+import type { NavalWeaponName } from '@/utils/constants/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**

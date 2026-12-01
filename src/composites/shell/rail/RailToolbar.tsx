@@ -6,8 +6,8 @@ import { useState } from 'react'
 import { ROUTES } from '@/declarations/navigation'
 import { LEFT_SIDEBAR } from '@/declarations/ui/blocks'
 import { NAV_COPY } from '@/declarations/ui/copy/navigation'
-import type { IconName } from '@/declarations/ui/icons'
-import { railIcon } from '@/declarations/ui/railIcons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import { railIcon } from '@/declarations/ui/glyphs/railIcons'
 import { cn } from '@/utils/classnames'
 
 // Loaded on first search

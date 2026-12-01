@@ -1,6 +1,6 @@
 import { neighborsOf, NEIGHBOR_SLOTS } from '@/core/lib/play/concordat/map/grid'
-import type { ConcordatMap } from '@/types/concordat'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import type { ConcordatMap } from '@/types/games/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 /**
  * Colours and steps of a painted map

@@ -21,11 +21,11 @@ import { LUDO_FELT } from '@/declarations/play/ludo/copy'
 import { LUDO_SETTINGS } from '@/declarations/play/ludo/settings'
 import { NAVAL_SEA } from '@/declarations/play/naval/copy'
 import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
-import { APP_ENVIRONMENT } from '@/declarations/system/environments'
-import { PLAY_PAPER } from '@/declarations/play/paper'
+import { APP_ENVIRONMENT } from '@/declarations/system/infrastructure/environments'
+import { PLAY_PAPER } from '@/declarations/play/art/paper'
 import { BACCALAUREAT_SETTINGS } from '@/declarations/play/settings'
-import { PlayGames, STOPGO_SLUG } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import { PlayGames, STOPGO_SLUG } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Identity of one game

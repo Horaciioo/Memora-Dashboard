@@ -1,13 +1,13 @@
 import { forbidden, invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { renameLive } from '@/core/services/lives/LiveDataService'
+import { renameLive } from '@/core/services/lives/monitoring/LiveDataService'
 import { deleteLive, moveLive, readLive } from '@/core/services/lives/LiveService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { LIVE_STATUS_REGISTRY } from '@/declarations/lives/registries'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import { Permissions } from '@/utils/constants/permissions'
-import { LiveStatuses } from '@/utils/constants/lives'
-import type { LiveStatusName } from '@/utils/constants/lives'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { LiveStatuses } from '@/utils/constants/live/lives'
+import type { LiveStatusName } from '@/utils/constants/live/lives'
 
 export const GET = createProtectedRoute({
   permission: Permissions.LiveRead,

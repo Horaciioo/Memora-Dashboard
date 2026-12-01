@@ -9,12 +9,12 @@ import type {
   SanctionOffenseDetail,
   SanctionPanelView,
   SanctionRungInput,
-} from '@/types/sanctions'
-import { SanctionGravities } from '@/utils/constants/moderation'
-import type { SanctionGravityName, SanctionPanelName } from '@/utils/constants/moderation'
+} from '@/types/live/sanctions'
+import { SanctionGravities } from '@/utils/constants/live/moderation'
+import type { SanctionGravityName, SanctionPanelName } from '@/utils/constants/live/moderation'
 import { tradeOfFunction } from '@/declarations/reference/fixed'
 import { SANCTION_PANEL_REGISTRY } from '@/declarations/sanctions/registries'
-import type { SessionUser } from '@/types/auth'
+import type { SessionUser } from '@/types/people/auth'
 import { TIER_INCLUDE, toLines, toRung } from '@/core/services/sanctions/SanctionService/shape'
 import type { TierRow } from '@/core/services/sanctions/SanctionService/shape'
 import { readOffense, seedMeasures } from '@/core/services/sanctions/SanctionService/offenses'

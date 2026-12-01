@@ -1,6 +1,6 @@
 import type { NotificationTargetName } from '@/declarations/notifications/targets'
 import type { RecapBeatName } from '@/declarations/recap/beats'
-import type { RecapFigure, RecapPerson } from '@/types/recap'
+import type { RecapFigure, RecapPerson } from '@/types/organisation/recap'
 import type { NotificationKindName } from '@/utils/constants/notifications'
 
 /**

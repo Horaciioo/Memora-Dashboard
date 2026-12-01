@@ -1,7 +1,7 @@
 import { cellsOf } from '@/core/lib/play/naval/fleet'
 import type { NavalShip } from '@/core/lib/play/naval/fleet'
-import { NavalResults } from '@/utils/constants/play'
-import type { NavalResultName } from '@/utils/constants/play'
+import { NavalResults } from '@/utils/constants/games/play'
+import type { NavalResultName } from '@/utils/constants/games/play'
 
 /**
  * Square fired at

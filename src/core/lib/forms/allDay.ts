@@ -1,5 +1,5 @@
 import { holds } from '@/core/lib/forms/visibility'
-import type { FieldDefinition, FormValues } from '@/types/forms'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
 import { instantToWall, isInstantText, wallToInstant } from '@/utils/format/time/zone'
 
 // Hours a day gets back once the flag drops

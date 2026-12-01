@@ -3,17 +3,17 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import type { PlanOption } from '@/core/services/calendar/academyForm'
 import type { JuniorFollow } from '@/core/services/academy/FollowUpService'
 import { JUNIOR_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/junior'
-import type { MilestoneView } from '@/core/lib/academy/parkourTimeline'
-import type { FieldDefinition, FieldOption } from '@/types/forms'
+import type { MilestoneView } from '@/core/lib/academy/journey/parkourTimeline'
+import type { FieldDefinition, FieldOption } from '@/types/content/forms'
 import type {
   JuniorNoteView,
   JuniorObjectiveView,
   JuniorSkillView,
   JuniorView,
-} from '@/types/academy'
-import type { ScenarioLine } from '@/types/scenario'
+} from '@/types/training/academy'
+import type { ScenarioLine } from '@/types/organisation/scenario'
 import { ROUTES } from '@/declarations/navigation'
-import { fillTemplate } from '@/utils/format/strings'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 /**
  * A junior with what the member may do on them

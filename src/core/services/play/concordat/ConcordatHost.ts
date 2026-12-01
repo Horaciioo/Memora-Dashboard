@@ -2,9 +2,9 @@ import 'server-only'
 
 import { randomUUID } from 'node:crypto'
 
-import { publishLive } from '@/core/lib/lives/bus'
+import { publishLive } from '@/core/lib/lives/chat/bus'
 import { standingsOf } from '@/core/lib/play/concordat'
-import { signalPlay } from '@/core/lib/play/signal'
+import { signalPlay } from '@/core/lib/play/visuals/signal'
 import { toBase64 } from '@/core/lib/realtime/codec'
 import { loopOf } from '@/core/services/play/concordat/ConcordatLoop'
 import type { ConcordatHost } from '@/core/services/play/concordat/ConcordatLoop'
@@ -15,8 +15,8 @@ import {
   saveResultRows,
   saveSnapshotRow,
 } from '@/core/services/play/concordat/ConcordatStore'
-import { PLAY_STREAM_EVENTS, PLAY_TOPICS } from '@/declarations/play/topics'
-import type { ConcordatState } from '@/types/concordat'
+import { PLAY_STREAM_EVENTS, PLAY_TOPICS } from '@/declarations/play/progress/topics'
+import type { ConcordatState } from '@/types/games/concordat'
 
 // One identity per process, kept over hot reloads
 const globalForOwner = globalThis as unknown as { concordatOwner?: string }

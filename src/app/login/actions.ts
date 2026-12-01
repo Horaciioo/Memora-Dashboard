@@ -10,7 +10,7 @@ import {
   openSession,
   resolveSignInAccount,
 } from '@/core/services/auth/SessionService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { isIdentifierSignInAllowed } from '@/declarations/access/signIn'
 import { ROUTES } from '@/declarations/navigation'
 import { AUTH_COPY } from '@/declarations/ui/copy/auth'

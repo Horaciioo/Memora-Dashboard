@@ -14,8 +14,8 @@ import {
   requestRealtime,
   watchRealtime,
 } from '@/core/lib/realtime/socket'
-import { REALTIME_EVENTS, REALTIME_OPS, REALTIME_SETTINGS } from '@/declarations/system/realtime'
-import { ErrorCodes } from '@/utils/constants/errors'
+import { REALTIME_EVENTS, REALTIME_OPS, REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
+import { ErrorCodes } from '@/utils/constants/platform/errors'
 
 /**
  * Where local changes stand

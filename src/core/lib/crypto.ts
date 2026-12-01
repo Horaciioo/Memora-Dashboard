@@ -1,6 +1,6 @@
 import { systemFailure } from '@/core/lib/errors'
 import { logger } from '@/core/lib/logger'
-import { arePlainSecretsAllowed } from '@/declarations/system/environments'
+import { arePlainSecretsAllowed } from '@/declarations/system/infrastructure/environments'
 
 /**
  * Cipher the application encrypts secrets with

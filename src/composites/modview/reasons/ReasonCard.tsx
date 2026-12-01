@@ -5,17 +5,17 @@ import type { CSSProperties, PointerEvent, Ref } from 'react'
 import { Button } from '@/components/elements/actions/Button'
 import { FavoriteStar } from '@/components/elements/display/FavoriteStar'
 import { ReasonEditor } from '@/composites/modview/reasons/ReasonEditor'
-import { MODVIEW_ACTION_KINDS } from '@/declarations/modview/actions'
-import { REASON_COPY, REASON_LIMITS } from '@/declarations/modview/reasons'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { MODVIEW_ACTION_KINDS } from '@/declarations/modview/actions/actions'
+import { REASON_COPY, REASON_LIMITS } from '@/declarations/modview/actions/reasons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import {
   BUTTON_STYLES,
   MODVIEW_ACTION_EDITOR,
   MODVIEW_CHAT_BUTTONS,
   MODVIEW_REASONS,
 } from '@/declarations/ui/variants'
-import type { ModSavedReason } from '@/types/modview'
+import type { ModSavedReason } from '@/types/live/modview'
 import { cn } from '@/utils/classnames'
 
 export interface ReasonCardProps {

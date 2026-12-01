@@ -3,8 +3,8 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { HISTORY_CONSENT } from '@/declarations/system/security/privacy'
 import { CONSENT_COPY } from '@/declarations/ui/copy/privacy'
-import type { SessionUser } from '@/types/auth'
-import { EVENT_ORIGINS, EVENT_TYPES } from '@/utils/constants/events'
+import type { SessionUser } from '@/types/people/auth'
+import { EVENT_ORIGINS, EVENT_TYPES } from '@/utils/constants/organisation/events'
 
 /**
  * Whether a member still owes the current agreement

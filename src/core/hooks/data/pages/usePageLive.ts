@@ -9,7 +9,7 @@ import { TAB_ID } from '@/core/lib/api/tab'
 import { queueRefresh } from '@/core/lib/realtime/refresh'
 import { listenRealtime } from '@/core/lib/realtime/socket'
 import { PAGE_STREAM_EVENTS, PAGE_TOPICS } from '@/declarations/pages/topics'
-import { REALTIME_EVENTS } from '@/declarations/system/realtime'
+import { REALTIME_EVENTS } from '@/declarations/system/infrastructure/realtime'
 
 /**
  * What a page signal carries

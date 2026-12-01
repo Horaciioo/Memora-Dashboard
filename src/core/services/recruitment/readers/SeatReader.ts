@@ -1,8 +1,8 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { FINISHED_RECRUITMENT_STATUSES } from '@/utils/constants/recruitment'
-import type { RecruitmentStatusName } from '@/utils/constants/recruitment'
+import { FINISHED_RECRUITMENT_STATUSES } from '@/utils/constants/organisation/recruitment'
+import type { RecruitmentStatusName } from '@/utils/constants/organisation/recruitment'
 
 /**
  * What a member holds in one recruitment session

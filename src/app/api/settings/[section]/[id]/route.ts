@@ -5,14 +5,14 @@ import { stripRestricted } from '@/core/lib/forms/restrictions'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { referenceResource } from '@/core/services/reference/ReferenceService'
 import { eraseYoutuber } from '@/core/services/reference/YoutuberErasure'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { REFERENCE_COPY } from '@/declarations/reference/copy'
 import {
   isFixedReference,
   isReferenceKey,
   referenceSection,
 } from '@/declarations/reference/sections'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * Read the writable section named by the route

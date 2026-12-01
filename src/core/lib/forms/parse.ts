@@ -8,7 +8,7 @@ import type {
   FormValues,
   ParseOptions,
   ParseResult,
-} from '@/types/forms'
+} from '@/types/content/forms'
 
 // Digits only
 const DISCORD_PATTERN = /^\d{15,25}$/

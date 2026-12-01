@@ -4,7 +4,7 @@ import { EXERCISE_SETTINGS } from '@/declarations/configurations/settings'
 import { author, discordStage, message, say, timeline } from '@/declarations/replicas/discordKit'
 import type { Beat } from '@/declarations/replicas/discordKit'
 import type { ContextLine, WrittenContext } from '@/declarations/recruitment/questionnaire'
-import type { DiscordAuthor, DiscordReplicaState, DiscordSceneStep } from '@/types/replicas'
+import type { DiscordAuthor, DiscordReplicaState, DiscordSceneStep } from '@/types/system/replicas'
 
 // Share of a line spent typing
 const TYPING_SHARE = 0.6

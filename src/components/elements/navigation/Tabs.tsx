@@ -3,9 +3,9 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useBannerHost } from '@/core/hooks/interaction/layout/useBannerHost'
-import { PAGE_TABS_HOST_ID } from '@/declarations/ui/banners'
+import { PAGE_TABS_HOST_ID } from '@/declarations/ui/decor/banners'
 import { TABS_PLAY, TABS_STYLES } from '@/declarations/ui/variants'
-import { ICONS, type IconName } from '@/declarations/ui/icons'
+import { ICONS, type IconName } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
 import { glideDurationMs, prefersReducedMotion } from '@/utils/motion'
 

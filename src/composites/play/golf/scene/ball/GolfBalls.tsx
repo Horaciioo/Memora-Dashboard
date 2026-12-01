@@ -29,10 +29,10 @@ import type { GolfRig } from '@/composites/play/golf/scene/camera/rig'
 import type { GolfFace } from '@/composites/play/golf/types'
 import { activePowers, floorHeight, trackSpot } from '@/core/lib/play/golf'
 import type { GolfHole, GolfMotion, GolfPlayerState } from '@/core/lib/play/golf'
-import { useGolfPrefsStore } from '@/core/store/play/golfPrefs'
+import { useGolfPrefsStore } from '@/core/store/play/games/golfPrefs'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfPowers } from '@/utils/constants/play'
+import { GolfPowers } from '@/utils/constants/games/play'
 
 const { physics } = GOLF_SETTINGS
 const { ball, avatar } = GOLF_SCENE

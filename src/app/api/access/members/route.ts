@@ -7,12 +7,12 @@ import {
   assignRoleMembers,
   removeAccessMember,
 } from '@/core/services/auth/RolesService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
 import { ACCESS_EDITABLE } from '@/declarations/access/editing'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const PUT = createProtectedRoute({
   permission: [Permissions.AccessManage, Permissions.MemberUpdate],

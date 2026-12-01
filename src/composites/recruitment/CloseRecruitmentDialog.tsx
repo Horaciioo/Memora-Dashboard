@@ -3,7 +3,7 @@
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
 import { useCloseRecruitment } from '@/core/hooks/data/recruitment/useCloseRecruitment'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
-import type { RecruitmentSummary } from '@/types/recruitment'
+import type { RecruitmentSummary } from '@/types/organisation/recruitment'
 
 export interface CloseRecruitmentDialogProps {
   // Session being closed, null keeps it shut

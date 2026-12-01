@@ -7,10 +7,10 @@ import { ReasonDialog } from '@/composites/modview/ReasonDialog'
 import type { ActRunner } from '@/composites/modview/types'
 import { actionIntent, actionLabel, isHarsh, needsReason } from '@/core/lib/modview/actions'
 import type { ActionTarget } from '@/core/lib/modview/actions'
-import { isReasonKind } from '@/core/lib/modview/reasons'
-import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actionCopy'
+import { isReasonKind } from '@/core/lib/modview/moderation/reasons'
+import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actions/actionCopy'
 import { MODVIEW_COPY, MODVIEW_USER_COPY } from '@/declarations/modview/copy'
-import type { ModActionConfig } from '@/types/modview'
+import type { ModActionConfig } from '@/types/live/modview'
 
 // Action waiting for its confirmation or its reason
 interface Asked {

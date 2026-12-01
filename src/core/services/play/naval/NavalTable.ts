@@ -7,9 +7,9 @@ import { notFound } from '@/core/lib/errors'
 import type { NavalShip } from '@/core/lib/play/naval'
 import { isDamage, navalSea, navalSettingsOf, shipsAfloat } from '@/core/lib/play/naval'
 import type { NavalGameSettings, NavalSea } from '@/core/lib/play/naval'
-import { holdSession } from '@/core/services/play/PlaySessionService'
+import { holdSession } from '@/core/services/play/room/PlaySessionService'
 import { PLAY_ERRORS } from '@/declarations/play/copy'
-import type { EngineSession } from '@/types/play'
+import type { EngineSession } from '@/types/games/play'
 
 /**
  * Captain with a typed fleet

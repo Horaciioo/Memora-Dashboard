@@ -1,9 +1,9 @@
 import { invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { listFocuses, startFocus, stopFocus } from '@/core/services/lives/FocusService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { listFocuses, startFocus, stopFocus } from '@/core/services/lives/modview/FocusService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.LiveRead,

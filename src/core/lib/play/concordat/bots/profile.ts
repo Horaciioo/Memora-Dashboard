@@ -1,12 +1,12 @@
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatBotProfile } from '@/types/concordat'
-import { ConcordatBotLevels, ConcordatBotPersonalities } from '@/utils/constants/concordat'
+import type { ConcordatBotProfile } from '@/types/games/concordat'
+import { ConcordatBotLevels, ConcordatBotPersonalities } from '@/utils/constants/games/concordat'
 import type {
   ConcordatBotLevelName,
   ConcordatBotPersonalityName,
   ConcordatBuildingKind,
   ConcordatTechPath,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 const { bots } = CONCORDAT
 

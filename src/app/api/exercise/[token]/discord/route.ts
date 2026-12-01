@@ -7,11 +7,11 @@ import { OAUTH_STATE_COOKIE } from '@/core/lib/auth/session'
 import { createRedirectRoute } from '@/core/lib/http/route'
 import { buildAuthorizationUrl } from '@/core/services/auth/DiscordService'
 import { devIdentity, SKIPS_DISCORD } from '@/core/services/auth/devIdentity'
-import { exerciseFailure } from '@/core/services/recruitment/exerciseRedirects'
+import { exerciseFailure } from '@/core/services/recruitment/interviews/exerciseRedirects'
 import {
   claimExerciseLink,
   resolveExerciseLink,
-} from '@/core/services/recruitment/ExerciseLinkService'
+} from '@/core/services/recruitment/interviews/ExerciseLinkService'
 import { AUTH_SETTINGS, EXERCISE_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
 

@@ -2,8 +2,8 @@ import { neighborsOf, NEIGHBOR_SLOTS, watersOf } from '@/core/lib/play/concordat
 import { popTile, pushTile } from '@/core/lib/play/concordat/navy/heap'
 import type { TileHeap } from '@/core/lib/play/concordat/navy/heap'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatMap } from '@/types/concordat'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import type { ConcordatMap } from '@/types/games/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 const { navy } = CONCORDAT
 const near = new Int32Array(NEIGHBOR_SLOTS)

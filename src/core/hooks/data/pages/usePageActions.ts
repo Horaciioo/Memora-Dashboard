@@ -11,7 +11,7 @@ import { ROUTES } from '@/declarations/navigation'
 import { PAGE_MENU_COPY } from '@/declarations/pages/copy'
 import type { PageTemplateName } from '@/declarations/pages/templates'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
-import type { PageSummary } from '@/types/pages'
+import type { PageSummary } from '@/types/content/pages'
 
 /**
  * Where a page lands

@@ -8,7 +8,7 @@ import { useChatReplay } from '@/core/hooks/interaction/scenes/useChatReplay'
 import { CHAT_ROLE_BADGES, nameColour } from '@/declarations/academy/chat'
 import type { ChatLine } from '@/declarations/academy/curriculum/types'
 import { COURSE_COPY } from '@/declarations/academy/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_CHAT, COURSE_DEMO } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

@@ -1,8 +1,8 @@
 import { distanceBetween } from '@/core/lib/play/concordat/map'
 import { seaAround, seaPath, shoresNear } from '@/core/lib/play/concordat/navy/path'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 const { navy } = CONCORDAT
 

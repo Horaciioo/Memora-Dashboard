@@ -5,7 +5,7 @@ import {
   readDraft,
   saveDraft,
 } from '@/core/services/unban/UnbanFormService'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.UnbanManage,

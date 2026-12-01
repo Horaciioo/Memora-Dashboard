@@ -22,9 +22,9 @@ import {
 } from '@/declarations/play/concordat/copy'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
 import { CROQUIS_SETTINGS } from '@/declarations/play/croquis/settings'
-import type { IconName } from '@/declarations/ui/icons'
-import { NavalModes, PlayGames } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import { NavalModes, PlayGames } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 import { formatNumber } from '@/utils/format/numbers'
 
 /**

@@ -2,7 +2,7 @@ import { GAME_ARTS } from '@/composites/play/brand/gameArts'
 import { HERO, MYSTERY_SCENE, Stage } from '@/composites/play/brand/poster/stage'
 import { PLAY_GAMES } from '@/declarations/play'
 import { PLAY_BRAND } from '@/declarations/ui/variants'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
 export interface PlayPosterArtProps {

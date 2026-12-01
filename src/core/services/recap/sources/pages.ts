@@ -2,7 +2,7 @@ import 'server-only'
 
 import { prisma } from '@/core/lib/db'
 import { RECAP_SETTINGS } from '@/declarations/configurations/settings'
-import type { RecapContext, RecapDraft } from '@/types/recap'
+import type { RecapContext, RecapDraft } from '@/types/organisation/recap'
 import type { Prisma } from '@prisma/client'
 
 // Pages the member owns or was given

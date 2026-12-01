@@ -2,8 +2,8 @@ import 'server-only'
 
 import { readModels } from '@/core/lib/nexus/schema'
 import { ENTITY_INVENTORY, GAME_INVENTORY, SERVICE_INVENTORY } from '@/declarations/nexus/inventory'
-import { JOB_REGISTRY } from '@/declarations/system/jobs'
-import { PlayGames } from '@/utils/constants/play'
+import { JOB_REGISTRY } from '@/declarations/system/infrastructure/jobs'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
  * Counters and gaps of the inventory

@@ -1,8 +1,8 @@
 import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
-import { AttendanceStatuses } from '@/utils/constants/workflow'
-import type { LivePlatformName } from '@/utils/constants/lives'
+import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import type { LivePlatformName } from '@/utils/constants/live/lives'
 import { HOUR_MS, MINUTE_MS } from '@/utils/constants/time'
 
 /**

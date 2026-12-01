@@ -5,9 +5,9 @@ import type { Prisma } from '@prisma/client'
 import { prisma } from '@/core/lib/db'
 import { conflict, invalidInput } from '@/core/lib/errors'
 import { readBodyText } from '@/core/lib/play'
-import { after, openingEnd } from '@/core/lib/play/clock'
+import { after, openingEnd } from '@/core/lib/play/visuals/clock'
 import { shuffle } from '@/core/lib/play/croquis'
-import { frenchWords } from '@/core/lib/play/dictionary'
+import { frenchWords } from '@/core/lib/play/words/dictionary'
 import {
   checkWord,
   drawWord,
@@ -23,8 +23,8 @@ import { expireTurn } from '@/core/services/play/suspens/SuspensGuessService'
 import { deadlineOf, movedStep, withTable } from '@/core/services/play/suspens/SuspensTable'
 import type { SuspensTable } from '@/core/services/play/suspens/SuspensTable'
 import { PLAY_ERRORS, SUSPENS_SETTINGS } from '@/declarations/play'
-import type { EngineSession, EngineStep } from '@/types/play'
-import { SuspensPhases } from '@/utils/constants/play'
+import type { EngineSession, EngineStep } from '@/types/games/play'
+import { SuspensPhases } from '@/utils/constants/games/play'
 
 /**
  * Words already played, capital form

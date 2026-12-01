@@ -1,8 +1,8 @@
-import { Dotted } from '@/components/elements/display/Dotted'
+import { Dotted } from '@/components/elements/display/text/Dotted'
 import { HEALTH_COPY } from '@/declarations/system/monitoring/health'
 import { CONSOLE_BLOCK } from '@/declarations/ui/blocks'
 import { formatBytes, formatNumber, formatPercent } from '@/utils/format/numbers'
-import type { RankedLoad } from '@/core/services/system/HealthService'
+import type { RankedLoad } from '@/core/services/system/monitoring/HealthService'
 
 export interface RankedLoadsProps {
   loads: RankedLoad[]

@@ -7,13 +7,13 @@ import {
   reviewAbsence,
   updateAbsence,
 } from '@/core/services/absences/AbsenceService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { notify } from '@/core/services/system/NotificationService'
 import { ABSENCE_STATUS_REGISTRY } from '@/declarations/reference/registries'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import { Permissions } from '@/utils/constants/permissions'
-import { AbsenceStatuses, type AbsenceStatusName } from '@/utils/constants/workflow'
-import { absenceSentence } from '@/utils/format/absences'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { AbsenceStatuses, type AbsenceStatusName } from '@/utils/constants/organisation/workflow'
+import { absenceSentence } from '@/utils/format/domains/absences'
 import { formatDayRange } from '@/utils/format/time/dates'
 
 export const PATCH = createProtectedRoute({

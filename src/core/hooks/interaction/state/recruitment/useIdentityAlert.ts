@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 import { apiPatch } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useAssistantDock } from '@/core/store/assistantDock'
-import type { NotificationEntry } from '@/types/notifications'
+import type { NotificationEntry } from '@/types/content/notifications'
 
 /**
  * Whether a notification is the call of Memora to a Responsable

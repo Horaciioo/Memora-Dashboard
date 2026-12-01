@@ -1,5 +1,5 @@
 import { chapterLength } from '@/core/lib/recap/lines'
-import type { ScenarioLine } from '@/types/scenario'
+import type { ScenarioLine } from '@/types/organisation/scenario'
 
 /**
  * Letters Memora writes for one line, what hangs under it included

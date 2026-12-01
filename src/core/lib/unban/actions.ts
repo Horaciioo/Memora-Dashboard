@@ -1,8 +1,8 @@
 import { canTransition, TransitionGates } from '@/core/lib/unban/transitions'
-import { Permissions } from '@/utils/constants/permissions'
-import { UnbanStatuses } from '@/utils/constants/unban'
-import type { PermissionHelpers } from '@/types/auth'
-import type { UnbanStatusName } from '@/utils/constants/unban'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { UnbanStatuses } from '@/utils/constants/live/unban'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { UnbanStatusName } from '@/utils/constants/live/unban'
 
 /**
  * Things a member can do to a request

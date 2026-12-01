@@ -7,7 +7,7 @@ import type { Redis, RedisOptions } from 'ioredis'
 
 import type Sharding from '@/managers/infrastructure/Core/Sharding'
 import type LoggerManager from '@/managers/infrastructure/Core/LoggerManager'
-import type { RedisConfig } from '@/types/infrastructure'
+import type { RedisConfig } from '@/types/system/infrastructure'
 
 /**
  * Scan options

@@ -4,7 +4,7 @@ import { Prisma } from '@prisma/client'
 
 import { prisma } from '@/core/lib/db'
 import { conflict } from '@/core/lib/errors'
-import { after, openingEnd } from '@/core/lib/play/clock'
+import { after, openingEnd } from '@/core/lib/play/visuals/clock'
 import {
   applyMalus,
   autoMove,
@@ -28,7 +28,7 @@ import {
   YARD_STEP,
 } from '@/core/lib/play/ludo'
 import type { LudoFrenzyWait, LudoLine, LudoPending, LudoPlan } from '@/core/lib/play/ludo'
-import { readBodyInteger } from '@/core/lib/play/parse'
+import { readBodyInteger } from '@/core/lib/play/words/parse'
 import { IDLE_STEP } from '@/core/engines/play/steps'
 import {
   boardOf,
@@ -43,7 +43,7 @@ import type { LudoRow, LudoTable } from '@/core/services/play/ludo/LudoTable'
 import { LUDO_CHAOS, LUDO_STORM_TAG } from '@/declarations/play/ludo/chaos'
 import { LUDO_SETTINGS } from '@/declarations/play/ludo/settings'
 import { PLAY_ERRORS } from '@/declarations/play/copy'
-import type { EngineSession, EngineStep } from '@/types/play'
+import type { EngineSession, EngineStep } from '@/types/games/play'
 
 type JokerOffer = Extract<LudoPending, { type: 'joker' }>
 

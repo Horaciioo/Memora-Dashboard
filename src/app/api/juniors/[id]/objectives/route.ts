@@ -7,7 +7,7 @@ import {
   juniorAccount,
   listJuniorObjectives,
 } from '@/core/services/academy/AcademyService'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 // A junior never reads the objectives set for them
 export const GET = createProtectedRoute({

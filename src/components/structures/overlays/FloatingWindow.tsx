@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 
 import { useFloatingWindow } from '@/core/hooks/interaction/layout/useFloatingWindow'
 import type { Bounds, Grip, Rect } from '@/core/lib/nexus/terminal/geometry'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { NEXUS_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

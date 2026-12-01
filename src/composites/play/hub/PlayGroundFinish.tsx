@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 
-import { GROUND_FINISH } from '@/declarations/play/groundFinish'
+import { GROUND_FINISH } from '@/declarations/play/endgame/groundFinish'
 import { PLAY_HUB } from '@/declarations/ui/variants'
 
 /**

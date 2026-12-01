@@ -9,10 +9,10 @@ import {
   updateTask,
 } from '@/core/services/work/TaskService'
 import { assertTaskVisible, workViewer } from '@/core/services/work/visibility'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import { summariseChange } from '@/core/services/system/changes'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import { summariseChange } from '@/core/services/system/activity/changes'
 import { notify } from '@/core/services/system/NotificationService'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const PATCH = createProtectedRoute({
   permission: Permissions.TaskUpdate,

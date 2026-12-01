@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { StopGoMoveKinds } from '@/utils/constants/play'
+import { StopGoMoveKinds } from '@/utils/constants/games/play'
 
 // Counters of one player
 const EMPTY = {

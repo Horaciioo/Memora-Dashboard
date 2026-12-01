@@ -1,6 +1,6 @@
 'use client'
 
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { ADD_ROW_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

@@ -1,6 +1,6 @@
 import { useLevelLook } from '@/composites/academy/course/useLevelLook'
 import type { ReadBlock } from '@/declarations/academy/curriculum/types'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_READ, COURSE_RULES } from '@/declarations/ui/variants'
 
 export interface RulesBlockProps {

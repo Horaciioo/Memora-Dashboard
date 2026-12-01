@@ -3,9 +3,9 @@
 import { useState } from 'react'
 
 import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
-import { PlaySessionFeed } from '@/composites/play/session/PlaySessionFeed'
-import type { PlayFeedLine } from '@/composites/play/session/PlaySessionFeed'
-import { usePlainBoard } from '@/core/hooks/data/play/usePlainBoard'
+import { PlaySessionFeed } from '@/composites/play/session/chat/PlaySessionFeed'
+import type { PlayFeedLine } from '@/composites/play/session/chat/PlaySessionFeed'
+import { usePlainBoard } from '@/core/hooks/data/play/games/usePlainBoard'
 import type { StopGoBoardView } from '@/core/lib/play/stopgo'
 import { STOPGO_CARD_COPY, STOPGO_FEED_COPY } from '@/declarations/play/stopgo/copy'
 

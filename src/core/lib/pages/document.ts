@@ -4,7 +4,7 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { isSafeHref } from '@/core/lib/pages/links'
 import { BLOCK_ID_ATTRIBUTE, BLOCK_NODE_TYPES, PAGE_SCHEMA } from '@/core/lib/pages/schema'
 import { PAGE_SETTINGS } from '@/declarations/configurations/pages'
-import type { PageDocument } from '@/types/pages'
+import type { PageDocument } from '@/types/content/pages'
 
 /**
  * Why a document was refused

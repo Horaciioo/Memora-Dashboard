@@ -2,11 +2,11 @@
 
 import { useRouter } from 'next/navigation'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import { AddRow } from '@/components/structures/inline/AddRow'
-import { RowList, type RowListGroup } from '@/components/structures/data/RowList'
+import { RowList, type RowListGroup } from '@/components/structures/data/lists/RowList'
 import { Section } from '@/components/structures/page/Section'
 import { useSessionState } from '@/composites/academy/session/SessionFileContext'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
@@ -14,7 +14,7 @@ import { GUIDE_BEACONS } from '@/declarations/academy/guides'
 import { PARKOUR_PHASES } from '@/declarations/academy/parkour'
 import { ACADEMY_JUNIOR_STATUS_REGISTRY } from '@/declarations/academy/registries'
 import { ROUTES } from '@/declarations/navigation'
-import { BEACON_ATTRIBUTE } from '@/declarations/ui/beacons'
+import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 
 /**
  * Juniors of the session, under the outcome each one reached

@@ -6,7 +6,7 @@ import { useServerNow } from '@/core/hooks/interaction/state/time/useServerNow'
 import type { StopGoBoardView } from '@/core/lib/play/stopgo'
 import { fillPlayMessage } from '@/declarations/play/copy'
 import { STOPGO_HUD_COPY } from '@/declarations/play/stopgo/copy'
-import { PlayGames, StopGoPhases } from '@/utils/constants/play'
+import { PlayGames, StopGoPhases } from '@/utils/constants/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
 
 export interface StopGoHudProps {

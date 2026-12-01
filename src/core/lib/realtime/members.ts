@@ -1,4 +1,4 @@
-import type { PresenceMember, PresenceSeat, PresenceStatus } from '@/types/presence'
+import type { PresenceMember, PresenceSeat, PresenceStatus } from '@/types/people/presence'
 
 // Display order of statuses
 const STATUS_RANK: Record<PresenceStatus, number> = { active: 0, idle: 1, left: 2 }

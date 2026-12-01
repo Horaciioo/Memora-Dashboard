@@ -2,18 +2,18 @@
 
 import { useState } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
 import { FloatingAdd } from '@/composites/search/assistant/FloatingAdd'
 import { ASSISTANT_OFFERS } from '@/declarations/assistant/offers'
 import { Status } from '@/components/elements/display/Status'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
-import { FilterBar, type FilterDefinition } from '@/components/structures/data/FilterBar'
+import { FilterBar, type FilterDefinition } from '@/components/structures/data/lists/FilterBar'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import { accentVars } from '@/declarations/ui/theme'
 import { PASTEL_TAG } from '@/declarations/ui/variants'
 import { ACTION_COPY } from '@/declarations/ui/copy'
-import { RowList, type RowListGroup, type RowListItem } from '@/components/structures/data/RowList'
+import { RowList, type RowListGroup, type RowListItem } from '@/components/structures/data/lists/RowList'
 import { Section } from '@/components/structures/page/Section'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
 import { useCandidateView } from '@/core/hooks/interaction/state/recruitment/useCandidateView'
@@ -24,7 +24,7 @@ import {
   filterCandidates,
   isCandidateSort,
   sortCandidates,
-} from '@/core/lib/recruitment/candidateList'
+} from '@/core/lib/recruitment/candidates/candidateList'
 import {
   CANDIDATE_SORT_COPY,
   CANDIDATE_SORT_ICONS,
@@ -32,7 +32,7 @@ import {
   RECRUITMENT_FILTER_COPY,
 } from '@/declarations/recruitment/copy'
 import { HISTORY_COPY } from '@/declarations/recruitment/historyCopy'
-import type { CandidateView } from '@/types/recruitment'
+import type { CandidateView } from '@/types/organisation/recruitment'
 import { formatDayTime } from '@/utils/format/time/dates'
 
 /**

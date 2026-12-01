@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 
 import { fillPlayMessage, PLAY_CELEBRATION, PLAY_CELEBRATION_COPY } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_CELEBRATION_UI } from '@/declarations/ui/variants'
 
 const SPARKS = Array.from({ length: PLAY_CELEBRATION.sparks }, (_, index) => index)

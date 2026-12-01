@@ -8,7 +8,7 @@ import { useNexusConsole } from '@/core/hooks/data/nexus/useNexusConsole'
 import { NEXUS_TERMINAL_COPY } from '@/declarations/nexus/terminal'
 import { NEXUS_WINDOW } from '@/declarations/nexus/window'
 import { NEXUS_STYLES } from '@/declarations/ui/variants'
-import type { NexusPreset, NexusStage } from '@/types/nexus'
+import type { NexusPreset, NexusStage } from '@/types/system/nexus'
 import { cn } from '@/utils/classnames'
 
 export interface NexusWindowProps {

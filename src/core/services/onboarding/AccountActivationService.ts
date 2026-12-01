@@ -7,7 +7,7 @@ import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { reachableSession } from '@/core/services/recruitment'
 import { ACCOUNT_ACTIVATION_COPY } from '@/declarations/onboarding/copy'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
-import type { AccountActivationView } from '@/types/recruitment'
+import type { AccountActivationView } from '@/types/organisation/recruitment'
 
 /**
  * Where the accounts of a campaign stand

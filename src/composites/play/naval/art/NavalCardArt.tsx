@@ -1,6 +1,6 @@
 import { NavalHull, NavalRose, NavalSea } from '@/composites/play/naval/art/navalChart'
-import { GAME_ART_FRAMES } from '@/declarations/play/artFrames'
-import type { GameArtFrame } from '@/declarations/play/artFrames'
+import { GAME_ART_FRAMES } from '@/declarations/play/art/artFrames'
+import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 import { NAVAL_BANNER } from '@/declarations/play/naval/banner'
 
 /**

@@ -1,5 +1,5 @@
-import { WorkflowPhases } from '@/utils/constants/workflow'
-import type { WorkflowPhaseName } from '@/utils/constants/workflow'
+import { WorkflowPhases } from '@/utils/constants/organisation/workflow'
+import type { WorkflowPhaseName } from '@/utils/constants/organisation/workflow'
 import { isOverdue } from '@/utils/format/time/dates'
 
 /**

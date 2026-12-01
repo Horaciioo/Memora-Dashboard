@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { ExerciseBrief } from '@/composites/recruitment/exercise/ExerciseBrief'
 import { ExerciseSteps } from '@/composites/recruitment/exercise/ExerciseSteps'
 import { AppreciationButtons } from '@/composites/recruitment/questionnaire/AppreciationButtons'
@@ -12,7 +12,7 @@ import type { ResolvedQuestion } from '@/core/lib/recruitment/questionnaire'
 import { EXERCISES } from '@/declarations/recruitment/exercises'
 import { EXERCISE_COPY } from '@/declarations/recruitment/exerciseCopy'
 import { EXERCISE_STYLES } from '@/declarations/ui/variants'
-import type { AnswerState } from '@/types/recruitment'
+import type { AnswerState } from '@/types/organisation/recruitment'
 
 // Where the recruiter stands in the exercise
 type Phase = 'brief' | 'shown' | 'running' | 'done'

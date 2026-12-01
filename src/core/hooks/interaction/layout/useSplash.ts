@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import { useIsFetching } from '@tanstack/react-query'
 
-import { SPLASH_FLAGS, SPLASH_STORAGE_KEY, SPLASH_TIMING } from '@/declarations/ui/splash'
+import { SPLASH_FLAGS, SPLASH_STORAGE_KEY, SPLASH_TIMING } from '@/declarations/ui/decor/splash'
 
 // SplashPhase
 export type SplashPhase = 'intro' | 'exit' | 'done'

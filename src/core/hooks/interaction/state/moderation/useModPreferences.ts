@@ -10,8 +10,8 @@ import {
   selectProfile,
   subscribePreferences,
   updatePreferences,
-} from '@/core/lib/modview/preferenceStore'
-import { MODVIEW_DEFAULTS } from '@/core/lib/modview/preferences'
+} from '@/core/lib/modview/view/preferenceStore'
+import { MODVIEW_DEFAULTS } from '@/core/lib/modview/view/preferences'
 
 /**
  * Moderator preferences, shared by every window and kept on the server

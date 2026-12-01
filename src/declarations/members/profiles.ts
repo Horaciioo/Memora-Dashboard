@@ -7,12 +7,12 @@ import {
   ResponsableGlyph,
   type FrameTone,
 } from '@/components/elements/display/glyphs/BrandGlyphs'
-import { ICONS, isIconName } from '@/declarations/ui/icons'
-import type { LucideIcon } from '@/declarations/ui/icons'
-import type { MemberFunction, MemberSummary } from '@/types/members'
-import { MemberRoles } from '@/utils/constants/hierarchy'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import { FunctionKinds } from '@/utils/constants/workflow'
+import { ICONS, isIconName } from '@/declarations/ui/glyphs/icons'
+import type { LucideIcon } from '@/declarations/ui/glyphs/icons'
+import type { MemberFunction, MemberSummary } from '@/types/people/members'
+import { MemberRoles } from '@/utils/constants/access/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
+import { FunctionKinds } from '@/utils/constants/organisation/workflow'
 
 // Role glyph
 type RoleGlyphComponent = ComponentType<{ className?: string; tone?: FrameTone }>

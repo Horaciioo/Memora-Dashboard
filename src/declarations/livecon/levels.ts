@@ -1,4 +1,4 @@
-import type { LiveconStateView } from '@/types/livecon'
+import type { LiveconStateView } from '@/types/live/livecon'
 
 /**
  * Read the level in force for one creator

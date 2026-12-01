@@ -1,7 +1,7 @@
 import type { ResolvedQuestion } from '@/core/lib/recruitment/questionnaire'
 import type { QuestionPartKey } from '@/declarations/recruitment/questionnaire'
 import { QUESTIONNAIRE_COPY } from '@/declarations/recruitment/questionnaireCopy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { INTERVIEW } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

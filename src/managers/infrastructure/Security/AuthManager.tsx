@@ -5,7 +5,7 @@ import { createContext, useContext, useMemo } from 'react'
 import { useAuth } from '@/core/hooks/auth/useAuth'
 import { useSessionUser } from '@/core/hooks/auth/useSessionUser'
 import { resolvePermissions } from '@/core/services/auth/PermissionsService'
-import type { PermissionHelpers, SessionUser } from '@/types/auth'
+import type { PermissionHelpers, SessionUser } from '@/types/people/auth'
 import { setActiveZone } from '@/utils/format/time/zone'
 
 /**

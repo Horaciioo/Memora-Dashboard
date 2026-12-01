@@ -1,5 +1,5 @@
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
-import { railIcon } from '@/declarations/ui/railIcons'
+import { railIcon } from '@/declarations/ui/glyphs/railIcons'
 import { CALENDAR_STYLES } from '@/declarations/ui/variants'
 
 // Buttons stepping the period

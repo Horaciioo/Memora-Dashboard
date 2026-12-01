@@ -1,8 +1,8 @@
 import { forEachInDisc } from '@/core/lib/play/concordat/sim/area'
 import { INCOME_SCALE, TERRAIN_INCOME } from '@/core/lib/play/concordat/sim/tables'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
-import type { ConcordatZoneKind } from '@/utils/constants/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
+import type { ConcordatZoneKind } from '@/utils/constants/games/concordat'
 
 /**
  * Mark ground for a while

@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 
-import { ICONS, type IconName } from '@/declarations/ui/icons'
+import { ICONS, type IconName } from '@/declarations/ui/glyphs/icons'
 import { PLAY_HEALTH } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

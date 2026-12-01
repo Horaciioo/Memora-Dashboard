@@ -2,11 +2,11 @@
 
 import { useTransition, type ReactNode } from 'react'
 import { pickCreator } from '@/app/(dashboard)/actions'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { VIEW_COPY } from '@/declarations/access/copy'
 import { CREATOR_VIEW } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
-import type { ViewContext } from '@/types/access'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { ViewContext } from '@/types/people/access'
 import { cn } from '@/utils/classnames'
 
 export interface CreatorPickerButtonProps {

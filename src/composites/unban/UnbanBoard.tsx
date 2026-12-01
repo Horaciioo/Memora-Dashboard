@@ -10,7 +10,7 @@ import { useUnbanSignal } from '@/core/hooks/data/unban/useUnbanSignal'
 import { useUrlParams } from '@/core/hooks/interaction/state/useUrlParams'
 import { UNBAN_COPY } from '@/declarations/unban/copy'
 import { UNBAN_SCREEN_COPY } from '@/declarations/unban/screen'
-import type { FieldOption } from '@/types/forms'
+import type { FieldOption } from '@/types/content/forms'
 
 export interface UnbanBoardProps {
   creators: FieldOption[]

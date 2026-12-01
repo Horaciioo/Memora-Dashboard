@@ -1,6 +1,6 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { removeSharedWord } from '@/core/services/lives/SharedWordService'
-import { Permissions } from '@/utils/constants/permissions'
+import { removeSharedWord } from '@/core/services/lives/team/SharedWordService'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const DELETE = createProtectedRoute({
   permission: Permissions.LiveSharedWords,

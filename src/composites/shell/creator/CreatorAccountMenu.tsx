@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { AvailabilityMark } from '@/composites/shell/account/AvailabilityMark'
 import { AvailabilityMenu } from '@/composites/shell/account/AvailabilityMenu'
 import { AccountBadges } from '@/composites/shell/account/AccountBadges'
@@ -15,12 +15,12 @@ import {
   NESTED_BOX,
   RAIL_POPOVER,
 } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { useNotificationsStore } from '@/core/store/notifications'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
-import type { ViewContext } from '@/types/access'
+import type { ViewContext } from '@/types/people/access'
 import { cn } from '@/utils/classnames'
-import { Availabilities } from '@/utils/constants/availability'
+import { Availabilities } from '@/utils/constants/organisation/availability'
 
 export interface CreatorAccountMenuProps {
   viewContext: ViewContext

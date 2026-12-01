@@ -1,9 +1,9 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { signalSession } from '@/core/lib/recruitment/signal'
+import { signalSession } from '@/core/lib/recruitment/candidates/signal'
 import { activateAccounts } from '@/core/services/onboarding/AccountActivationService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { ACCOUNT_ACTIVATION_COPY } from '@/declarations/onboarding/copy'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.IntegrationManage,

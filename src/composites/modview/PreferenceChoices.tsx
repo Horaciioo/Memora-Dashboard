@@ -1,4 +1,4 @@
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_MODES } from '@/declarations/ui/variants'
 
 /**

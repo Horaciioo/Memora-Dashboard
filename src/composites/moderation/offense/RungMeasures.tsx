@@ -7,7 +7,7 @@ import { SANCTION_COPY } from '@/declarations/sanctions/copy'
 import { accentPaint } from '@/declarations/ui/theme'
 import { DETAIL_BLOCK } from '@/declarations/ui/blocks'
 import { OFFENSE_SHEET } from '@/declarations/ui/variants'
-import type { SanctionMeasureView } from '@/types/sanctions'
+import type { SanctionMeasureView } from '@/types/live/sanctions'
 import { cn } from '@/utils/classnames'
 
 export interface RungMeasuresProps {

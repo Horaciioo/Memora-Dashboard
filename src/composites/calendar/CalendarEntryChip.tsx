@@ -7,12 +7,12 @@ import { CalendarEntryFace } from '@/composites/calendar/CalendarEntryFace'
 import { CalendarEntryPreview } from '@/composites/calendar/CalendarEntryPreview'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { mobileToneOfEntry } from '@/declarations/calendar/registries'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { ACCENT_STYLES, accentColour, accentPaint } from '@/declarations/ui/theme'
 import { CALENDAR_STYLES } from '@/declarations/ui/variants'
-import type { CalendarEntry } from '@/types/calendar'
+import type { CalendarEntry } from '@/types/organisation/calendar'
 import { cn } from '@/utils/classnames'
-import { timeOf, titleBesideFace } from '@/utils/format/calendar'
+import { timeOf, titleBesideFace } from '@/utils/format/domains/calendar'
 
 export interface CalendarEntryChipProps {
   entry: CalendarEntry

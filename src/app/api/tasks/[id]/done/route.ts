@@ -2,7 +2,7 @@ import { forbidden } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { readTask, setTaskDone } from '@/core/services/work/TaskService'
 import { assertTaskVisible, workViewer } from '@/core/services/work/visibility'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const PATCH = createProtectedRoute({
   permission: Permissions.TaskRead,

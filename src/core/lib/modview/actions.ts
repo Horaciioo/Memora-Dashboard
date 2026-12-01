@@ -1,13 +1,13 @@
-import { formatDuration } from '@/core/lib/modview/commands'
+import { formatDuration } from '@/core/lib/modview/chat/commands'
 import {
   MODVIEW_ACTION_ICONS,
   MODVIEW_ACTION_KINDS,
   MODVIEW_ACTION_LIMITS,
   MODVIEW_ACTION_LOOKS,
   MODVIEW_LEGACY_LOOKS,
-} from '@/declarations/modview/actions'
-import type { ModActionConfig, ModActionKind, ModViewIntent } from '@/types/modview'
-import { normaliseHex } from '@/utils/format/colour'
+} from '@/declarations/modview/actions/actions'
+import type { ModActionConfig, ModActionKind, ModViewIntent } from '@/types/live/modview'
+import { normaliseHex } from '@/utils/format/visual/colour'
 
 // Safe key of an action
 const ID_PATTERN = /^[\w-]+$/

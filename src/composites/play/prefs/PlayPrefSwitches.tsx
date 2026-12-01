@@ -5,7 +5,7 @@ import { PlayPrefRow } from '@/composites/play/prefs/PlayPrefRow'
 import { usePlayPrefsStore } from '@/core/store/play/playPrefs'
 import { PLAY_PREFS, PLAY_PREFS_COPY, playPrefId, playPrefInitial } from '@/declarations/play/prefs'
 import { PLAY_HUD } from '@/declarations/ui/variants'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlayPrefSwitchesProps {
   // None: the HUD switch alone

@@ -7,9 +7,9 @@ import { readText } from '@/core/lib/forms/values'
 import { sessionNumbers } from '@/core/services/academy/sessionView'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { juniorInScope, sessionInScope } from '@/core/services/academy/lookups'
-import type { CommentView } from '@/types/comments'
-import type { FormValues } from '@/types/forms'
-import { sessionTitle } from '@/utils/format/academy'
+import type { CommentView } from '@/types/content/comments'
+import type { FormValues } from '@/types/content/forms'
+import { sessionTitle } from '@/utils/format/domains/academy'
 import type { Prisma } from '@prisma/client'
 
 // Author name the view reads

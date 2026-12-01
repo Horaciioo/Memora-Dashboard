@@ -1,4 +1,4 @@
-import { displayVersion } from '../../utils/format/version.ts'
+import { displayVersion } from '../../utils/format/domains/version.ts'
 import {
   SETTINGS,
   commitSubjects,

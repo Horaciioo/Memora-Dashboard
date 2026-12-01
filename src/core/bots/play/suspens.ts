@@ -2,14 +2,14 @@ import 'server-only'
 
 import { personaOf } from '@/core/bots/play/persona'
 import { latest, pauseAfter, seeded } from '@/core/bots/play/random'
-import { frenchWords } from '@/core/lib/play/dictionary'
+import { frenchWords } from '@/core/lib/play/words/dictionary'
 import { foldLetter } from '@/core/lib/play/suspens'
 import type { suspensView } from '@/core/services/play/suspens/SuspensViewService'
 import { SUSPENS_SETTINGS } from '@/declarations/play'
 import { PLAY_BOT_SETTINGS } from '@/declarations/play/bots'
-import type { PlayBotStrategy } from '@/types/play'
+import type { PlayBotStrategy } from '@/types/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
-import { SuspensPhases } from '@/utils/constants/play'
+import { SuspensPhases } from '@/utils/constants/games/play'
 
 type SuspensBotBoard = Awaited<ReturnType<typeof suspensView>>
 

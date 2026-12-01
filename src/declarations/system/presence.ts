@@ -1,4 +1,4 @@
-import type { PresenceStatus } from '@/types/presence'
+import type { PresenceStatus } from '@/types/people/presence'
 
 // Element a member can stand on
 export const PRESENCE_ANCHOR_ATTRIBUTE = 'data-presence-anchor'

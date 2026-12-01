@@ -3,14 +3,14 @@
 import { Input } from '@/components/elements/forms/inputs/Input'
 import { Textarea } from '@/components/elements/forms/inputs/Textarea'
 import { SelectMenu } from '@/components/elements/forms/selects/SelectMenu'
-import { MODVIEW_ACTION_KINDS, MODVIEW_ACTION_LIMITS } from '@/declarations/modview/actions'
-import { REASON_COPY, REASON_KINDS, REASON_LIMITS } from '@/declarations/modview/reasons'
+import { MODVIEW_ACTION_KINDS, MODVIEW_ACTION_LIMITS } from '@/declarations/modview/actions/actions'
+import { REASON_COPY, REASON_KINDS, REASON_LIMITS } from '@/declarations/modview/actions/reasons'
 import {
   MODVIEW_ACTION_EDITOR,
   MODVIEW_CHAT_BUTTONS,
   MODVIEW_WARN,
 } from '@/declarations/ui/variants'
-import type { ModReasonKind, ModSavedReason } from '@/types/modview'
+import type { ModReasonKind, ModSavedReason } from '@/types/live/modview'
 
 const KIND_OPTIONS = REASON_KINDS.map((kind) => ({
   value: kind,

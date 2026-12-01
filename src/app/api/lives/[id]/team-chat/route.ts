@@ -1,6 +1,6 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { listTeamMessages } from '@/core/services/lives/TeamChatService'
-import { Permissions } from '@/utils/constants/permissions'
+import { listTeamMessages } from '@/core/services/lives/team/TeamChatService'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.LiveRead,

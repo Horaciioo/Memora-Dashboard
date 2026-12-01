@@ -6,8 +6,8 @@ import { CalendarAgenda } from '@/composites/calendar/CalendarAgenda'
 import { MeetingRequest } from '@/composites/calendar/MeetingRequest'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { CALENDAR_MOBILE } from '@/declarations/ui/variants'
-import type { CalendarEntry } from '@/types/calendar'
-import { coversDay, periodLabel, unitGrid } from '@/utils/format/calendar'
+import type { CalendarEntry } from '@/types/organisation/calendar'
+import { coversDay, periodLabel, unitGrid } from '@/utils/format/domains/calendar'
 
 export interface CalendarDaySheetProps {
   // ISO day opened, null when closed

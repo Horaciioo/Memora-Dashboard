@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { Status } from '@/components/elements/display/Status'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { Button } from '@/components/elements/actions/Button'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import { AddRow } from '@/components/structures/inline/AddRow'
@@ -28,8 +28,8 @@ import type {
   QuizQuestionView,
   TrainingBlockView,
   TrainingChapterView,
-} from '@/types/academy'
-import { TrainingBlockKinds } from '@/utils/constants/hierarchy'
+} from '@/types/training/academy'
+import { TrainingBlockKinds } from '@/utils/constants/access/hierarchy'
 import { cn } from '@/utils/classnames'
 
 // Single drop container

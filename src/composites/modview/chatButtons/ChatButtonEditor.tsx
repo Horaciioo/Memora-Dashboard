@@ -9,10 +9,10 @@ import {
   CHAT_BUTTON_COPY,
   CHAT_BUTTON_LIMITS,
   CHAT_BUTTON_VARIABLES,
-} from '@/declarations/modview/chatButtons'
+} from '@/declarations/modview/settings/chatButtons'
 import { CHAT_MODES } from '@/declarations/modview/registries'
 import { MODVIEW_ACTION_EDITOR, MODVIEW_CHAT_BUTTONS } from '@/declarations/ui/variants'
-import type { ModChatButton } from '@/types/modview'
+import type { ModChatButton } from '@/types/live/modview'
 
 const WHEN_OPTIONS = [
   { value: 'always', label: CHAT_BUTTON_COPY.always },

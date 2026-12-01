@@ -1,7 +1,7 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { lockTaskFields, readTask, taskFields } from '@/core/services/work/TaskService'
 import { assertTaskVisible, workViewer } from '@/core/services/work/visibility'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.TaskUpdate,

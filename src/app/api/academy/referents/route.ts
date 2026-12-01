@@ -1,7 +1,7 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { academyScope } from '@/core/services/academy/AcademyScope'
 import { listReferents } from '@/core/services/academy/FollowUpService'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 // Longest search
 const SEARCH_MAX_LENGTH = 100

@@ -3,7 +3,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-import type { PlayNoticeView } from '@/types/play'
+import type { PlayNoticeView } from '@/types/games/play'
 
 /**
  * Invitations waiting on this screen

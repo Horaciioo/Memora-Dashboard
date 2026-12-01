@@ -1,5 +1,5 @@
 import config from '@/configurations/system/platforms.json'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
  * Logo of a platform

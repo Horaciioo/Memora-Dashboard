@@ -5,7 +5,7 @@ import {
   afterReviewSubmitted,
   assertReviewComplete,
 } from '@/core/services/academy/parkour/ParkourService'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.AcademyReviewWrite,

@@ -1,6 +1,6 @@
-import type { PermissionHelpers, SessionUser } from '@/types/auth'
-import { ADMIN_ROLES, GLOBAL_ROLES, MemberRoles } from '@/utils/constants/hierarchy'
-import { Permissions, hasEveryPermission, hasPermission } from '@/utils/constants/permissions'
+import type { PermissionHelpers, SessionUser } from '@/types/people/auth'
+import { ADMIN_ROLES, GLOBAL_ROLES, MemberRoles } from '@/utils/constants/access/hierarchy'
+import { Permissions, hasEveryPermission, hasPermission } from '@/utils/constants/access/permissions'
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
 
 // Closed to every role below Responsable

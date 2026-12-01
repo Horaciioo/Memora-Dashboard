@@ -5,7 +5,7 @@ import { PlayAdminFile } from '@/composites/play/admin/PlayAdminFile'
 import { readPlayAdmin, readPlayAdminPlayer } from '@/core/services/play'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { PLAY_BOARD_ADMIN_COPY } from '@/declarations/play/admin'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 interface PlayAdminPlayerProps {
   params: Promise<{ id: string }>

@@ -1,10 +1,10 @@
-import type { ParkourPhase } from '@/core/lib/academy/parkour'
+import type { ParkourPhase } from '@/core/lib/academy/journey/parkour'
 import { createRegistry } from '@/core/lib/registry'
 import type { PimDestinationName } from '@/declarations/academy/guides'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import type { Tone } from '@/declarations/ui/theme'
-import { StepOwners } from '@/utils/constants/hierarchy'
-import type { StepOwnerName } from '@/utils/constants/hierarchy'
+import { StepOwners } from '@/utils/constants/access/hierarchy'
+import type { StepOwnerName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Stretch of the PIM a moment belongs to

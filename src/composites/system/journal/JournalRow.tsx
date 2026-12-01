@@ -1,9 +1,9 @@
 import { Status } from '@/components/elements/display/Status'
-import { ActivityDetail } from '@/components/structures/data/ActivityDetail'
-import type { ActivityEntry } from '@/core/services/system/ActivityService'
+import { ActivityDetail } from '@/components/structures/data/timelines/ActivityDetail'
+import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
 import { JOURNAL_COPY, JOURNAL_LEVEL_TONES } from '@/declarations/system/monitoring/journal'
 import { JOURNAL_TABLE_STYLES } from '@/declarations/ui/variants'
-import { EVENT_TYPES, LOG_LEVELS } from '@/utils/constants/events'
+import { EVENT_TYPES, LOG_LEVELS } from '@/utils/constants/organisation/events'
 import { formatDayTime } from '@/utils/format/time/dates'
 
 export interface JournalRowProps {

@@ -1,12 +1,12 @@
 import type { Prisma } from '@prisma/client'
 
-import { clampToRange, readBodyInteger } from '@/core/lib/play/parse'
+import { clampToRange, readBodyInteger } from '@/core/lib/play/words/parse'
 import { NAVAL_MAPS, NAVAL_RANDOM_MAP } from '@/declarations/play/naval/maps'
 import type { NavalRamp } from '@/declarations/play/naval/maps'
 import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
 import type { NavalRuleName, NavalSeats } from '@/declarations/play/naval/settings'
-import { NavalModes } from '@/utils/constants/play'
-import type { NavalModeName } from '@/utils/constants/play'
+import { NavalModes } from '@/utils/constants/games/play'
+import type { NavalModeName } from '@/utils/constants/games/play'
 
 /**
  * Host choices of a naval battle

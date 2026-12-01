@@ -11,8 +11,8 @@ import { LIVECON_COPY } from '@/declarations/livecon/copy'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 import { accentVars } from '@/declarations/ui/theme'
 import { LIVECON_TITLE } from '@/declarations/ui/variants'
-import type { FieldDefinition } from '@/types/forms'
-import type { LiveconLevelView, LiveconStateView } from '@/types/livecon'
+import type { FieldDefinition } from '@/types/content/forms'
+import type { LiveconLevelView, LiveconStateView } from '@/types/live/livecon'
 import { cn } from '@/utils/classnames'
 
 export interface LiveconTitleProps {

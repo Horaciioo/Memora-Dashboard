@@ -3,11 +3,11 @@ import 'server-only'
 import { forbidden } from '@/core/lib/errors'
 import { readSealState } from '@/core/services/auth/SealService'
 import { ACCESS_COPY } from '@/declarations/access/copy'
-import { PermissionEffects } from '@/utils/constants/workflow'
+import { PermissionEffects } from '@/utils/constants/organisation/workflow'
 import type { PermissionOverwrite } from '@/core/lib/permissions'
-import type { PermissionHelpers } from '@/types/auth'
-import { isPermissionName } from '@/utils/constants/permissions'
-import type { PermissionName } from '@/utils/constants/permissions'
+import type { PermissionHelpers } from '@/types/people/auth'
+import { isPermissionName } from '@/utils/constants/access/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
  * Refuse a permission write the second factor has not opened

@@ -5,10 +5,10 @@ import { useState } from 'react'
 import { ReasonCard } from '@/composites/modview/reasons/ReasonCard'
 import { useReasonsDraft } from '@/composites/modview/reasons/useReasonsDraft'
 import { usePointerSort } from '@/composites/modview/chatButtons/usePointerSort'
-import { MODVIEW_ACTION_KINDS } from '@/declarations/modview/actions'
-import { REASON_COPY, REASON_KINDS } from '@/declarations/modview/reasons'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { MODVIEW_ACTION_KINDS } from '@/declarations/modview/actions/actions'
+import { REASON_COPY, REASON_KINDS } from '@/declarations/modview/actions/reasons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import {
   MODVIEW_ACTION_EDITOR,
   MODVIEW_CHAT_BUTTONS,

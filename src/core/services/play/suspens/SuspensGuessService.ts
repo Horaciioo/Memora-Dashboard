@@ -6,8 +6,8 @@ import { cellsOf, findPoints, foldLetter, hiddenCells, wordOf } from '@/core/lib
 import { endRound, passTurn, withTable } from '@/core/services/play/suspens/SuspensTable'
 import type { SuspensTable } from '@/core/services/play/suspens/SuspensTable'
 import { fillPlayMessage, PLAY_ERRORS, SUSPENS_SETTINGS } from '@/declarations/play'
-import type { EngineSession, EngineStep } from '@/types/play'
-import { SuspensMoves } from '@/utils/constants/play'
+import type { EngineSession, EngineStep } from '@/types/games/play'
+import { SuspensMoves } from '@/utils/constants/games/play'
 
 // Characters read from a typed word, longer text is cut
 const TYPED_MAX = 40

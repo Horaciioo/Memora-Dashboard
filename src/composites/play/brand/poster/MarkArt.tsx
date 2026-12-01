@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 
 import { HERO, Sparks, Stage, tint } from '@/composites/play/brand/poster/stage'
-import type { GameArtFrame } from '@/declarations/play/artFrames'
-import { GAME_ART_FRAMES } from '@/declarations/play/artFrames'
+import type { GameArtFrame } from '@/declarations/play/art/artFrames'
+import { GAME_ART_FRAMES } from '@/declarations/play/art/artFrames'
 
 // Centre of the hero on the wide tile
 const CENTER = { x: 470, y: 160 }

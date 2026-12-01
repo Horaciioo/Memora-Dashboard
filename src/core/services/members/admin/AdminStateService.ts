@@ -4,8 +4,8 @@ import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import { readDeparture } from '@/core/services/members/admin/DepartureService'
 import { activeSuspension } from '@/core/services/members/admin/SuspensionService'
-import type { MemberAdminState } from '@/types/members'
-import { GONE_MEMBER_STATUSES } from '@/utils/constants/hierarchy'
+import type { MemberAdminState } from '@/types/people/members'
+import { GONE_MEMBER_STATUSES } from '@/utils/constants/access/hierarchy'
 
 /**
  * Everything the Admin tab of a file shows

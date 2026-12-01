@@ -13,11 +13,11 @@ import type {
   StopGoHandCard,
   StopGoSeatState,
 } from '@/core/lib/play/stopgo'
-import { holdSession } from '@/core/services/play/PlaySessionService'
+import { holdSession } from '@/core/services/play/room/PlaySessionService'
 import { PLAY_ERRORS } from '@/declarations/play/copy'
 import type { StopGoHazard, StopGoSafety } from '@/declarations/play/stopgo/cards'
-import type { EngineSession, EngineStep } from '@/types/play'
-import type { StopGoMoveKindName } from '@/utils/constants/play'
+import type { EngineSession, EngineStep } from '@/types/games/play'
+import type { StopGoMoveKindName } from '@/utils/constants/games/play'
 
 /**
  * Locked table of a race

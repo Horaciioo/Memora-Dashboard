@@ -9,9 +9,9 @@ import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_CARD_COPY, PLAY_FRIENDS_COPY } from '@/declarations/play'
 import { PLAY_CARD } from '@/declarations/ui/variants'
-import type { PlayCardView } from '@/types/play'
-import { Permissions } from '@/utils/constants/permissions'
-import { PlayStatuses } from '@/utils/constants/play'
+import type { PlayCardView } from '@/types/games/play'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { PlayStatuses } from '@/utils/constants/games/play'
 
 // Keys of the card, the main one filled
 const KEYS = { base: PLAY_CARD.keyGhost, main: PLAY_CARD.key }

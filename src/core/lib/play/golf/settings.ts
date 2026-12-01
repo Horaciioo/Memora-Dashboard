@@ -1,12 +1,12 @@
 import type { Prisma } from '@prisma/client'
 
-import { clampToRange, readBodyInteger, readBodyList } from '@/core/lib/play/parse'
+import { clampToRange, readBodyInteger, readBodyList } from '@/core/lib/play/words/parse'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 import { GOLF_COURSES, GOLF_RANDOM_COURSE } from '@/declarations/play/golf/courses'
 import { GOLF_POWERS } from '@/declarations/play/golf/powers'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfModes } from '@/utils/constants/play'
-import type { GolfModeName, GolfPowerName } from '@/utils/constants/play'
+import { GolfModes } from '@/utils/constants/games/play'
+import type { GolfModeName, GolfPowerName } from '@/utils/constants/games/play'
 
 /**
  * Host choices of a golf game

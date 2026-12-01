@@ -1,5 +1,5 @@
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatBuildingKind } from '@/utils/constants/concordat'
+import type { ConcordatBuildingKind } from '@/utils/constants/games/concordat'
 
 const { buildings } = CONCORDAT
 

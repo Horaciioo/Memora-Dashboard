@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { frenchWords } from '@/core/lib/play/dictionary'
+import { frenchWords } from '@/core/lib/play/words/dictionary'
 import { BOMB_SETTINGS } from '@/declarations/play'
 
 // Survives dev hot reloads

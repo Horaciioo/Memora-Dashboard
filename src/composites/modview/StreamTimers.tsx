@@ -2,7 +2,7 @@
 
 import { useClock } from '@/core/hooks/interaction/state/time/useClock'
 import { MODVIEW_COPY } from '@/declarations/modview/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_STREAM } from '@/declarations/ui/variants'
 import { SECOND_MS } from '@/utils/constants/time'
 import { cn } from '@/utils/classnames'

@@ -1,8 +1,8 @@
 'use client'
 
-import { CommentThread } from '@/components/structures/data/CommentThread'
+import { CommentThread } from '@/components/structures/data/comments/CommentThread'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
-import type { CandidateView } from '@/types/recruitment'
+import type { CandidateView } from '@/types/organisation/recruitment'
 
 export interface CandidateCommentsProps {
   candidate: CandidateView

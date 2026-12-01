@@ -8,8 +8,8 @@ import { PRESENCE_REALTIME_REQUESTS } from '@/core/lib/realtime/server/presence'
 import {
   TEAM_CHAT_REALTIME_REQUESTS,
   TEAM_CHAT_REALTIME_TOPICS,
-} from '@/core/services/lives/TeamChatRealtimeService'
-import { PAGE_REALTIME_TOPICS } from '@/core/services/pages/PageRealtimeService'
+} from '@/core/services/lives/team/TeamChatRealtimeService'
+import { PAGE_REALTIME_TOPICS } from '@/core/services/pages/content/PageRealtimeService'
 import {
   PLAY_REALTIME_REQUESTS,
   PLAY_REALTIME_TOPICS,

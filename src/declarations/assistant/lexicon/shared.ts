@@ -1,6 +1,6 @@
 import { PriorityNames } from '@/declarations/reference/fixed'
 import type { JournalPeriod } from '@/declarations/system/monitoring/journal'
-import type { LogLevelName } from '@/utils/constants/events'
+import type { LogLevelName } from '@/utils/constants/organisation/events'
 
 // Verbs that make something
 export const CREATE_VERBS = [

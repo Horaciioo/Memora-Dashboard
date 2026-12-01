@@ -9,7 +9,7 @@ import { usePlayActivities } from '@/core/hooks/data/play/usePlayActivities'
 import { useOutsideDismiss } from '@/core/hooks/interaction/layout/overlay/useOutsideDismiss'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_ACTIVITY_COPY, PLAY_HOME_COPY } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_ACTIVITY, PLAY_TOPBAR } from '@/declarations/ui/variants'
 
 /**

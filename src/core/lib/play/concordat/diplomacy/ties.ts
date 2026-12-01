@@ -1,7 +1,7 @@
 import { areTeamMates } from '@/core/lib/play/concordat/modes/rules'
-import type { ConcordatRelation, ConcordatState } from '@/types/concordat'
-import { ConcordatTies } from '@/utils/constants/concordat'
-import type { ConcordatTieKind } from '@/utils/constants/concordat'
+import type { ConcordatRelation, ConcordatState } from '@/types/games/concordat'
+import { ConcordatTies } from '@/utils/constants/games/concordat'
+import type { ConcordatTieKind } from '@/utils/constants/games/concordat'
 
 /**
  * Tie between two nations

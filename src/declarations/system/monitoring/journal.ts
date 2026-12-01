@@ -1,5 +1,5 @@
 import type { Tone } from '@/declarations/ui/theme'
-import type { LogLevelName } from '@/utils/constants/events'
+import type { LogLevelName } from '@/utils/constants/organisation/events'
 
 /**
  * Period filter choices

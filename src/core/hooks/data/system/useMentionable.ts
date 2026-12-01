@@ -7,7 +7,7 @@ import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useDebouncedValue } from '@/core/hooks/interaction/state/useDebouncedValue'
 import { SEARCH_SETTINGS } from '@/declarations/configurations/settings'
-import type { MentionOption } from '@/types/mentions'
+import type { MentionOption } from '@/types/people/mentions'
 
 /**
  * Members a remark can name

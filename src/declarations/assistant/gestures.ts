@@ -1,7 +1,7 @@
 import { API_ROUTES } from '@/core/lib/api/routes'
-import { Permissions } from '@/utils/constants/permissions'
-import type { PermissionName } from '@/utils/constants/permissions'
-import { AbsenceStatuses } from '@/utils/constants/workflow'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
+import { AbsenceStatuses } from '@/utils/constants/organisation/workflow'
 import type { AssistantCall, AssistantEntityKind, AssistantRisk } from '@/types/assistant'
 
 /**

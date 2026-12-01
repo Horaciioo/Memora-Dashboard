@@ -1,5 +1,5 @@
-import type { IconName } from '@/declarations/ui/icons'
-import { ICONS } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_EMPTY } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

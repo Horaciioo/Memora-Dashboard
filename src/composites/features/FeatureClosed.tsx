@@ -13,7 +13,7 @@ import { FEATURE_COPY } from '@/declarations/features/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
 import { useFeatures } from '@/managers/front-end/FeaturesManager'
-import type { ClosedFeatures } from '@/types/features'
+import type { ClosedFeatures } from '@/types/content/features'
 
 export interface FeatureClosedProps {
   featureKey: string

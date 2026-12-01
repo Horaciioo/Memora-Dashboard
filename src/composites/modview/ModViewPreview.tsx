@@ -6,12 +6,12 @@ import { Button } from '@/components/elements/actions/Button'
 import { SegmentedControl } from '@/components/elements/actions/SegmentedControl'
 import { ModView } from '@/composites/modview/ModView'
 import { useModViewScene } from '@/core/hooks/interaction/scenes/useModViewScene'
-import { previewPermissions } from '@/core/lib/modview/preview'
-import type { PreviewSeat } from '@/core/lib/modview/preview'
-import { DEMO_SCENE } from '@/declarations/modview/demo'
-import { MODVIEW_PREVIEW_COPY, PREVIEW_LEVELS, PREVIEW_SEATS } from '@/declarations/modview/preview'
+import { previewPermissions } from '@/core/lib/modview/view/preview'
+import type { PreviewSeat } from '@/core/lib/modview/view/preview'
+import { DEMO_SCENE } from '@/declarations/modview/demo/demo'
+import { MODVIEW_PREVIEW_COPY, PREVIEW_LEVELS, PREVIEW_SEATS } from '@/declarations/modview/demo/preview'
 import { MODVIEW_PREVIEW } from '@/declarations/ui/variants'
-import type { SanctionPanelView } from '@/types/sanctions'
+import type { SanctionPanelView } from '@/types/live/sanctions'
 
 export interface ModViewPreviewProps {
   panel: SanctionPanelView | null

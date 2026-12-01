@@ -12,7 +12,7 @@ import type { NavalBoardState } from '@/core/lib/play/naval/state'
 import { NAVAL_HUD_COPY } from '@/declarations/play'
 import { NAVAL_HUD } from '@/declarations/ui/variants/games/naval'
 import { cn } from '@/utils/classnames'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 export interface NavalHudProps {
   sessionId: string

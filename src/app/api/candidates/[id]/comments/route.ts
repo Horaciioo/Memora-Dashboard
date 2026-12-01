@@ -1,13 +1,13 @@
 import { invalidInput } from '@/core/lib/errors'
 import { commentFields, parseFormValues } from '@/core/lib/forms'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { signalCandidate } from '@/core/lib/recruitment/signal'
+import { signalCandidate } from '@/core/lib/recruitment/candidates/signal'
 import { addComment, candidateSession } from '@/core/services/recruitment'
 import { notifyMentions } from '@/core/services/system/NotificationService'
-import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/FileJournal'
+import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/files/FileJournal'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
-import { Permissions } from '@/utils/constants/permissions'
-import { assertFileOpen } from '@/core/services/recruitment/BanService'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { assertFileOpen } from '@/core/services/recruitment/candidates/BanService'
 
 export const POST = createProtectedRoute({
   permission: Permissions.RecruitmentCandidateWrite,

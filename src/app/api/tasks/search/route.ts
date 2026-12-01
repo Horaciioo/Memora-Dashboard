@@ -1,8 +1,8 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { listTasks } from '@/core/services/work/TaskService'
 import { workViewer } from '@/core/services/work/visibility'
-import { Permissions } from '@/utils/constants/permissions'
-import { foldText } from '@/utils/format/strings'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { foldText } from '@/utils/format/text/strings'
 
 // Longest search and longest answer
 const SEARCH_MAX_LENGTH = 100

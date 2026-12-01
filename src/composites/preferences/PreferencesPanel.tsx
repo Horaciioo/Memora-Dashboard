@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-import { FileTabs } from '@/components/structures/page/FileTabs'
+import { FileTabs } from '@/components/structures/page/file/FileTabs'
 import { ProfileCard } from '@/composites/preferences/ProfileCard'
 import type { AccountsSectionProps } from '@/composites/preferences/AccountsSection'
 import { AppearanceTab } from '@/composites/preferences/tabs/AppearanceTab'
@@ -18,9 +18,9 @@ import { PREFERENCES_COPY } from '@/declarations/preferences/copy'
 import { SETTINGS_TABS } from '@/declarations/preferences/settings'
 import type { SettingsTabName } from '@/declarations/preferences/settings'
 import { TABS_STYLES, PREFERENCE_STYLES } from '@/declarations/ui/variants'
-import type { FieldDefinition } from '@/types/forms'
-import type { ProfileDetail, AccountSession } from '@/types/preferences'
-import type { PushSettingsView } from '@/types/push'
+import type { FieldDefinition } from '@/types/content/forms'
+import type { ProfileDetail, AccountSession } from '@/types/people/preferences'
+import type { PushSettingsView } from '@/types/system/push'
 
 export interface PreferencesPanelProps extends Omit<AccountsSectionProps, 'discord'> {
   initialProfile: ProfileDetail

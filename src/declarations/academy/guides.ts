@@ -1,6 +1,6 @@
 import { createRegistry } from '@/core/lib/registry'
 import { ROUTES } from '@/declarations/navigation'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
  * Query keys a guided walkthrough travels on

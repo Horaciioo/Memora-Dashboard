@@ -1,10 +1,10 @@
 'use client'
 
 import { ScrollCard } from '@/components/structures/data/ScrollCard'
-import { Timeline, type TimelineItem } from '@/components/structures/data/Timeline'
+import { Timeline, type TimelineItem } from '@/components/structures/data/timelines/Timeline'
 import { AccountActivationStep } from '@/composites/onboarding/AccountActivationStep'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
-import { stepState } from '@/core/lib/recruitment/stepState'
+import { stepState } from '@/core/lib/recruitment/candidates/stepState'
 import { ACCOUNT_ACTIVATION_COPY } from '@/declarations/onboarding/copy'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import { useMenu } from '@/managers/front-end'

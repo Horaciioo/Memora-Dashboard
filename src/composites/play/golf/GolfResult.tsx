@@ -7,7 +7,7 @@ import { fillPlayMessage } from '@/declarations/play/copy'
 import { GOLF_BOARD_COPY } from '@/declarations/play/golf/copy'
 import { BOMB_BOARD, GOLF_SCORECARD } from '@/declarations/ui/variants'
 import { PLAY_GAMES } from '@/declarations/play'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
  * End of the course: fewest strokes on the podium, the full scorecard below, full screen key kept

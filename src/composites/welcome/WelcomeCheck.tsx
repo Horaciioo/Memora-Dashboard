@@ -14,9 +14,9 @@ import { TOUR_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
 import { WELCOME_COPY } from '@/declarations/onboarding/welcome'
 import { TOUR_CHAT } from '@/declarations/ui/variants'
-import type { IdentityCheckView } from '@/types/identity'
-import { IdentityCheckStatuses } from '@/utils/constants/identity'
-import { fillTemplate } from '@/utils/format/strings'
+import type { IdentityCheckView } from '@/types/people/identity'
+import { IdentityCheckStatuses } from '@/utils/constants/access/identity'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 type Phase = 'talking' | 'confirm' | 'pseudo' | 'done' | 'sealed'
 

@@ -9,9 +9,9 @@ import { toTag, youtuberOptions } from '@/core/services/work/shared'
 import { FORM_SETTINGS, PAGINATION_SETTINGS } from '@/declarations/configurations/settings'
 import { LIVECON_COPY, LIVECON_FIELD_COPY } from '@/declarations/livecon/copy'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import type { FieldDefinition, FormValues } from '@/types/forms'
-import type { LiveconHistoryEntry, LiveconLevelView, LiveconStateView } from '@/types/livecon'
-import { isIconName } from '@/declarations/ui/icons'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
+import type { LiveconHistoryEntry, LiveconLevelView, LiveconStateView } from '@/types/live/livecon'
+import { isIconName } from '@/declarations/ui/glyphs/icons'
 import type { Prisma } from '@prisma/client'
 
 type LevelRow = Prisma.LiveconLevelGetPayload<{

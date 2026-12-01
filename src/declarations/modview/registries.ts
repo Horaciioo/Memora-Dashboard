@@ -1,10 +1,10 @@
 import { createRegistry } from '@/core/lib/registry'
-import { TEAM_ROLES } from '@/declarations/modview/roles'
-import type { IconName } from '@/declarations/ui/icons'
-import { LivePlatforms } from '@/utils/constants/lives'
-import type { LivePlatformName } from '@/utils/constants/lives'
-import { Permissions } from '@/utils/constants/permissions'
-import type { PermissionName } from '@/utils/constants/permissions'
+import { TEAM_ROLES } from '@/declarations/modview/settings/roles'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import { LivePlatforms } from '@/utils/constants/live/lives'
+import type { LivePlatformName } from '@/utils/constants/live/lives'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 import type {
   ChatModeName,
   ChatTier,
@@ -13,7 +13,7 @@ import type {
   ModViewState,
   ModViewTarget,
   ModViewWindow,
-} from '@/types/modview'
+} from '@/types/live/modview'
 
 /**
  * One window of the grid

@@ -4,7 +4,7 @@ import { personaOf } from '@/core/bots/play/persona'
 import { latest, pauseAfter, seeded } from '@/core/bots/play/random'
 import type { croquisBotView } from '@/core/services/play/croquis/CroquisViewService'
 import { PLAY_BOT_SETTINGS } from '@/declarations/play/bots'
-import type { PlayBotStrategy } from '@/types/play'
+import type { PlayBotStrategy } from '@/types/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
 
 type CroquisBotBoard = Awaited<ReturnType<typeof croquisBotView>>

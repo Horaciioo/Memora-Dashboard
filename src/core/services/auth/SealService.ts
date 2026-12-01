@@ -6,8 +6,8 @@ import { cookies } from 'next/headers'
 import { SESSION_COOKIE } from '@/core/lib/auth/session'
 import { readUnlockWindow } from '@/core/services/auth/TwoFactorService'
 import { isSensitiveField } from '@/declarations/access/sensitive'
-import type { FieldDefinition, FormValues } from '@/types/forms'
-import type { SealState } from '@/types/security'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
+import type { SealState } from '@/types/system/security'
 
 /**
  * Read the session token

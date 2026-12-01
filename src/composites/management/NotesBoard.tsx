@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import type { FilterDefinition } from '@/components/structures/data/FilterBar'
+import type { FilterDefinition } from '@/components/structures/data/lists/FilterBar'
 import {
   ManagementBoard,
   type BoardGroup,
@@ -11,7 +11,7 @@ import { memberFacets } from '@/core/lib/management/board'
 import { MANAGEMENT_SETTINGS } from '@/declarations/configurations/settings'
 import { MANAGEMENT_BOARD_COPY } from '@/declarations/management/copy'
 import { MANAGEMENT_BOARD } from '@/declarations/ui/variants'
-import type { FieldOption } from '@/types/forms'
+import type { FieldOption } from '@/types/content/forms'
 import type { ManagedNote } from '@/types/management'
 import { formatDay } from '@/utils/format/time/dates'
 

@@ -5,7 +5,7 @@ import type { CSSProperties } from 'react'
 import type { Editor } from '@tiptap/core'
 import type { Awareness } from 'y-protocols/awareness'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { peerCaretsOf } from '@/core/lib/pages/peerCarets'
 import type { PeerCaret } from '@/core/lib/pages/peerCarets'
 import { tintColor } from '@/core/lib/realtime/tint'

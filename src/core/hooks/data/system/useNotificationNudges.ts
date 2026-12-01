@@ -11,8 +11,8 @@ import { NOTIFICATION_SETTINGS, NUDGE_SETTINGS } from '@/declarations/configurat
 import { NOTIFICATION_KIND_REGISTRY } from '@/declarations/notifications/registries'
 import { NOTIFICATION_STREAM_EVENTS } from '@/declarations/notifications/topics'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
-import { Availabilities } from '@/utils/constants/availability'
-import type { NotificationEntry, NotificationFeed } from '@/types/notifications'
+import { Availabilities } from '@/utils/constants/organisation/availability'
+import type { NotificationEntry, NotificationFeed } from '@/types/content/notifications'
 
 /**
  * Nudge queue

@@ -2,9 +2,9 @@ import 'server-only'
 
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
-import type { JuniorTraining, MyTrainingAction, MyTrainingView } from '@/types/academy'
-import { TrainingStatuses } from '@/utils/constants/hierarchy'
-import type { TrainingStatusName } from '@/utils/constants/hierarchy'
+import type { JuniorTraining, MyTrainingAction, MyTrainingView } from '@/types/training/academy'
+import { TrainingStatuses } from '@/utils/constants/access/hierarchy'
+import type { TrainingStatusName } from '@/utils/constants/access/hierarchy'
 import { resolveOwnJunior } from '@/core/services/academy/juniors/JuniorService'
 import { sessionTrainings } from '@/core/services/academy/lookups'
 

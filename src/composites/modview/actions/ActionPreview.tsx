@@ -1,9 +1,9 @@
 'use client'
 
 import { ModActionBar } from '@/composites/modview/actions/ModActionBar'
-import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actionCopy'
+import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actions/actionCopy'
 import { MODVIEW_ACTION_EDITOR, MODVIEW_CHAT } from '@/declarations/ui/variants'
-import type { ModActionConfig } from '@/types/modview'
+import type { ModActionConfig } from '@/types/live/modview'
 
 // Nothing is refused in the preview
 const OPEN_GATE = () => ({ allowed: true, reason: null })

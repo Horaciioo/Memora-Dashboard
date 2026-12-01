@@ -1,4 +1,4 @@
-import type { MemberParticipation, ParticipationRole } from '@/types/members'
+import type { MemberParticipation, ParticipationRole } from '@/types/people/members'
 
 /**
  * Creator a session belongs to

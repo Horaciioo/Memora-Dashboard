@@ -3,11 +3,11 @@
 import { useEffect, useRef } from 'react'
 
 import type { SuspensBoardView } from '@/composites/play/suspens/types'
-import { playSound, preloadSounds } from '@/core/lib/play/sounds'
+import { playSound, preloadSounds } from '@/core/lib/play/visuals/sounds'
 import { playLevelOf } from '@/core/store/play/playSound'
 import { SUSPENS_SOUNDS } from '@/declarations/play'
 import type { SuspensSoundName } from '@/declarations/play'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
  * Sound of what changed between two boards of the same round

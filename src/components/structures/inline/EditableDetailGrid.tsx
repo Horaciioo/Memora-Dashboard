@@ -8,7 +8,7 @@ import { isSameValue } from '@/core/lib/forms/compare'
 import { presenceAnchor } from '@/core/lib/realtime/anchors'
 import { DETAIL_BLOCK } from '@/declarations/ui/blocks'
 import { DATE_COPY } from '@/declarations/ui/dates'
-import type { FieldDefinition, FieldIssue, FieldValue, FormValues } from '@/types/forms'
+import type { FieldDefinition, FieldIssue, FieldValue, FormValues } from '@/types/content/forms'
 import { cn } from '@/utils/classnames'
 
 // Kinds running edge to edge

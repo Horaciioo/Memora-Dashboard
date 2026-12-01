@@ -1,9 +1,9 @@
 import { createRegistry } from '@/core/lib/registry'
-import { UnbanQuestionTypes, UnbanStatuses } from '@/utils/constants/unban'
-import type { IconName } from '@/declarations/ui/icons'
+import { UnbanQuestionTypes, UnbanStatuses } from '@/utils/constants/live/unban'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import type { Tone } from '@/declarations/ui/theme'
-import type { FieldKind } from '@/types/forms'
-import type { UnbanQuestionTypeName, UnbanStatusName } from '@/utils/constants/unban'
+import type { FieldKind } from '@/types/content/forms'
+import type { UnbanQuestionTypeName, UnbanStatusName } from '@/utils/constants/live/unban'
 
 /**
  * Labelled state with its glyph and colour

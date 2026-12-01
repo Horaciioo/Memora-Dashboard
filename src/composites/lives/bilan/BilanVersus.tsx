@@ -4,7 +4,7 @@ import type { BaselineRow, LiveBaseline, LiveInsights } from '@/core/lib/lives/i
 import { BILAN_COPY } from '@/declarations/lives/bilan'
 import { CHART, LIVE_REPORT } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { formatSpan } from '@/utils/format/modview'
+import { formatSpan } from '@/utils/format/domains/modview'
 
 export interface BilanVersusProps {
   insights: LiveInsights

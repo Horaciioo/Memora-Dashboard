@@ -1,6 +1,6 @@
 import { DAY_MS } from '@/utils/constants/time'
-import { UnbanStatuses } from '@/utils/constants/unban'
-import type { UnbanStatusName } from '@/utils/constants/unban'
+import { UnbanStatuses } from '@/utils/constants/live/unban'
+import type { UnbanStatusName } from '@/utils/constants/live/unban'
 import type { Prisma } from '@prisma/client'
 
 /**

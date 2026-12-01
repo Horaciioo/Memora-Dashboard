@@ -1,7 +1,7 @@
 import { PlayGameArt } from '@/composites/play/brand/PlayGameArt'
 import { fillPlayMessage, PLAY_CARD_COPY, PLAY_GAMES } from '@/declarations/play'
 import { PLAY_CARD } from '@/declarations/ui/variants'
-import type { PlayCardView } from '@/types/play'
+import type { PlayCardView } from '@/types/games/play'
 
 /**
  * Games the player plays most

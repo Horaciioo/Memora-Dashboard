@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react'
 import type { RefObject } from 'react'
 
-import { useStopGoCameraStore } from '@/core/store/play/stopgoCamera'
+import { useStopGoCameraStore } from '@/core/store/play/games/stopgoCamera'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
 import { STOPGO_TRACK } from '@/declarations/play/stopgo/track'
 

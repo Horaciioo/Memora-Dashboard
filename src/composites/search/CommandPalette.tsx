@@ -5,8 +5,8 @@ import { useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 import { BrainMark } from '@/components/elements/display/marks/BrainMark'
-import { AssistantPreviewRow } from '@/composites/search/assistant/AssistantPreviewRow'
-import { AssistantThread } from '@/composites/search/assistant/AssistantThread'
+import { AssistantPreviewRow } from '@/composites/search/assistant/answers/AssistantPreviewRow'
+import { AssistantThread } from '@/composites/search/assistant/chat/AssistantThread'
 import { SearchResults } from '@/composites/search/SearchResults'
 import { useAssistantChat } from '@/core/hooks/data/system/useAssistantChat'
 import { useAssistantPreview } from '@/core/hooks/data/system/useAssistantPreview'
@@ -21,7 +21,7 @@ import { SEARCH_SETTINGS } from '@/declarations/configurations/settings'
 import { NAV_COPY } from '@/declarations/ui/copy/navigation'
 import { PALETTE_STYLES } from '@/declarations/ui/variants'
 import { useNexusHandoff, useNexusReady } from '@/managers/front-end/NexusManager'
-import type { SearchHit } from '@/types/search'
+import type { SearchHit } from '@/types/content/search'
 
 export interface CommandPaletteProps {
   onClose: () => void

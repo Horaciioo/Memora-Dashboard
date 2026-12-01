@@ -14,7 +14,7 @@ import type { ResolvedQuestion } from '@/core/lib/recruitment/questionnaire'
 import { EXERCISE_SETTINGS } from '@/declarations/configurations/settings'
 import { EXERCISE_COPY } from '@/declarations/recruitment/exerciseCopy'
 import { EXERCISE_STYLES } from '@/declarations/ui/variants'
-import type { AnswerState } from '@/types/recruitment'
+import type { AnswerState } from '@/types/organisation/recruitment'
 import { cn } from '@/utils/classnames'
 
 export interface ExerciseStepsProps {

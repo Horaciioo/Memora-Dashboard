@@ -15,7 +15,7 @@ import {
 import { PlayEmpty } from '@/composites/play/shared/PlayEmpty'
 import type { PlayLeaderMetric } from '@/declarations/play'
 import { PLAY_BOARD, PLAY_LEADER_PODIUM } from '@/declarations/ui/variants'
-import type { PlayLeader } from '@/types/play'
+import type { PlayLeader } from '@/types/games/play'
 
 // Places on the podium
 const PODIUM_SIZE = 3

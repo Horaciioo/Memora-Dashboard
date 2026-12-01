@@ -14,9 +14,9 @@ import type { ConcordatTribeMemory } from '@/core/lib/play/concordat/bots/tribe'
 import { botViewOf } from '@/core/lib/play/concordat/bots/view'
 import type { ConcordatBotContext } from '@/core/lib/play/concordat/bots/view'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent, ConcordatState } from '@/types/concordat'
-import { ConcordatPhases, ConcordatPowers } from '@/utils/constants/concordat'
-import type { ConcordatBotLevelName } from '@/utils/constants/concordat'
+import type { ConcordatIntent, ConcordatState } from '@/types/games/concordat'
+import { ConcordatPhases, ConcordatPowers } from '@/utils/constants/games/concordat'
+import type { ConcordatBotLevelName } from '@/utils/constants/games/concordat'
 
 const { bots } = CONCORDAT
 

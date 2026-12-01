@@ -1,9 +1,9 @@
 import { FunctionNames } from '@/declarations/reference/fixed'
 import { ROLE_PRESETS } from '@/declarations/access/roles'
-import { MemberRoles } from '@/utils/constants/hierarchy'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
-import type { PermissionName } from '@/utils/constants/permissions'
+import { MemberRoles } from '@/utils/constants/access/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 const UNBAN_HANDLING: PermissionName[] = [
   Permissions.UnbanRead,

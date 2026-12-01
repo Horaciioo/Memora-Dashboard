@@ -1,5 +1,5 @@
-import { seededRng } from '@/core/lib/play/seeded'
-import type { NavalActorName, NavalImpactName } from '@/utils/constants/play'
+import { seededRng } from '@/core/lib/play/room/seeded'
+import type { NavalActorName, NavalImpactName } from '@/utils/constants/games/play'
 
 /**
  * Landing rhythm of a strike

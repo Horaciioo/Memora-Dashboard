@@ -1,6 +1,6 @@
 import type { Prisma } from '@prisma/client'
 
-import { clampToRange, readBodyInteger } from '@/core/lib/play/parse'
+import { clampToRange, readBodyInteger } from '@/core/lib/play/words/parse'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
 
 /**

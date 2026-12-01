@@ -10,8 +10,8 @@ import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFi
 import { useServerNow } from '@/core/hooks/interaction/state/time/useServerNow'
 import { DEMO_METRICS, demoVerdicts } from '@/core/lib/recruitment/demoMetrics'
 import { meMetrics } from '@/core/lib/recruitment/meMetrics'
-import { myInterviews } from '@/core/lib/recruitment/mySchedule'
-import { interviewerStats } from '@/core/lib/recruitment/interviewerStats'
+import { myInterviews } from '@/core/lib/recruitment/interviews/mySchedule'
+import { interviewerStats } from '@/core/lib/recruitment/interviews/interviewerStats'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import { MY_DAY } from '@/declarations/ui/variants'
 

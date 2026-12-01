@@ -3,7 +3,7 @@ import { discordIdentifiers } from '@/core/services/reference/discordIdentifiers
 import { notFound } from '@/core/lib/errors'
 import { readDate, readList } from '@/core/lib/forms/values'
 import type { ReferenceKey } from '@/declarations/reference/sections'
-import type { FormValues } from '@/types/forms'
+import type { FormValues } from '@/types/content/forms'
 import type { ReferenceResource } from '@/core/services/reference/ReferenceService/resources/shared'
 import { youtubers } from '@/core/services/reference/ReferenceService/resources/youtubers'
 import { divisions } from '@/core/services/reference/ReferenceService/resources/divisions'

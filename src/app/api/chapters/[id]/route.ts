@@ -6,7 +6,7 @@ import {
   updateChapter,
 } from '@/core/services/academy/training/TrainingContentService'
 import { chapterFields } from '@/core/services/academy/training/trainingContentFields'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const PATCH = createProtectedRoute({
   permission: Permissions.ReferenceManage,

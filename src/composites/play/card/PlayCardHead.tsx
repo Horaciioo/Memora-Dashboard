@@ -3,10 +3,10 @@
 import { usePlayOnline } from '@/composites/play/mobile/PlayOnline'
 import { presenceSentence } from '@/composites/play/mobile/presenceSentence'
 import { LevelFrame } from '@/composites/play/skin/LevelFrame'
-import { PlayPlaceStates, readPlayPlace } from '@/core/lib/play/presenceState'
+import { PlayPlaceStates, readPlayPlace } from '@/core/lib/play/room/presenceState'
 import { fillPlayMessage, PLAY_CARD_COPY, PLAY_PROFILE_COPY, tierOf } from '@/declarations/play'
 import { PLAY_CARD } from '@/declarations/ui/variants'
-import type { PlayCardView } from '@/types/play'
+import type { PlayCardView } from '@/types/games/play'
 import { cn } from '@/utils/classnames'
 import { formatSince } from '@/utils/format/time/dates'
 

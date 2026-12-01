@@ -5,7 +5,7 @@ import type { CroquisGame, Prisma } from '@prisma/client'
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import { readBodyInteger, readBodyText } from '@/core/lib/play'
-import { after, openingEnd } from '@/core/lib/play/clock'
+import { after, openingEnd } from '@/core/lib/play/visuals/clock'
 import {
   comparable,
   croquisSettingsOf,
@@ -19,9 +19,9 @@ import {
 } from '@/core/lib/play/croquis'
 import type { CroquisGameSettings, CroquisStroke } from '@/core/lib/play/croquis'
 import { IDLE_STEP } from '@/core/engines/play/steps'
-import { holdSession } from '@/core/services/play/PlaySessionService'
+import { holdSession } from '@/core/services/play/room/PlaySessionService'
 import { CROQUIS_SETTINGS, PLAY_ERRORS } from '@/declarations/play'
-import type { EngineSession, EngineStep } from '@/types/play'
+import type { EngineSession, EngineStep } from '@/types/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
 
 // Locked table of a game

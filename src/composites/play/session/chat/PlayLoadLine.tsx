@@ -7,7 +7,7 @@ import { APP_ASSETS } from '@/declarations/app'
 import { fillPlayMessage, PLAY_SESSION_LOAD } from '@/declarations/play'
 import { BAC_SESSION } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { formatClock } from '@/utils/format/modview'
+import { formatClock } from '@/utils/format/domains/modview'
 
 /**
  * Memora's feed line telling how the table loads, updated at each step

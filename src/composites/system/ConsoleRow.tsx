@@ -1,7 +1,7 @@
 import Link from '@/components/elements/navigation/AppLink'
-import { ICONS } from '@/declarations/ui/icons'
-import { RAIL_ICONS } from '@/declarations/ui/railIcons'
-import type { IconName } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import { RAIL_ICONS } from '@/declarations/ui/glyphs/railIcons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { HOME_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

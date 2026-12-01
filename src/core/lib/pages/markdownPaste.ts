@@ -1,5 +1,5 @@
 import { isSafeHref } from '@/core/lib/pages/links'
-import type { PageDocument } from '@/types/pages'
+import type { PageDocument } from '@/types/content/pages'
 import { parseBlocks } from '@/utils/editor/markdownBlocks'
 import type { EditorBlock, EditorBlockKind } from '@/utils/editor/markdownBlocks'
 

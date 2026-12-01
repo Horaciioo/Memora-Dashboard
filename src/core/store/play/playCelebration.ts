@@ -2,8 +2,8 @@
 
 import { create } from 'zustand'
 
-import type { PlayTrophyRarity } from '@/declarations/play/trophies'
-import type { IconName } from '@/declarations/ui/icons'
+import type { PlayTrophyRarity } from '@/declarations/play/progress/trophies'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
  * What a celebration announces

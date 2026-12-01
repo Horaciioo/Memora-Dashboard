@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
-import { WipNotice } from '@/components/structures/page/WipNotice'
+import { WipNotice } from '@/components/structures/page/states/WipNotice'
 import { CoursePlayer } from '@/composites/academy/course/player/CoursePlayer'
 import { listCourses, readCourse } from '@/core/services/academy/training/CurriculumService'
 import { readCourseContext } from '@/core/services/academy/training/CourseContextService'
@@ -10,7 +10,7 @@ import { ACADEMY_COPY, COURSE_COPY } from '@/declarations/academy/copy'
 import { isEncadrement } from '@/declarations/access/roles'
 import { ROUTES } from '@/declarations/navigation'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import { MemberStatuses } from '@/utils/constants/hierarchy'
+import { MemberStatuses } from '@/utils/constants/access/hierarchy'
 
 interface CoursePageProps {
   params: Promise<{ id: string }>

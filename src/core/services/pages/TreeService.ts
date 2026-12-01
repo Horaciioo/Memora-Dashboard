@@ -3,12 +3,12 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { forbidden, invalidInput } from '@/core/lib/errors'
 import type { PageViewer } from '@/core/lib/pages'
-import { requirePage } from '@/core/services/pages/AccessService'
-import { requireCategory } from '@/core/services/pages/CategoryService'
+import { requirePage } from '@/core/services/pages/access/AccessService'
+import { requireCategory } from '@/core/services/pages/access/CategoryService'
 import { journalPage } from '@/core/services/pages/journal'
 import { SUMMARY_SELECT, loadChain, toSummary } from '@/core/services/pages/lookups'
 import { PAGE_DOCUMENT_COPY } from '@/declarations/pages/copy'
-import type { PageSummary } from '@/types/pages'
+import type { PageSummary } from '@/types/content/pages'
 
 /**
  * Move a page under another, or to the root, at a position

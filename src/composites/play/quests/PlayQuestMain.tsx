@@ -5,8 +5,8 @@ import { QUEST_KIND_ICONS, questWords } from '@/composites/play/quests/questKind
 import type { QuestState } from '@/core/services/play'
 import { fillPlayMessage } from '@/declarations/play/copy'
 import { PLAY_GAMES } from '@/declarations/play/games'
-import { PLAY_QUEST_COPY } from '@/declarations/play/quests'
-import { ICONS } from '@/declarations/ui/icons'
+import { PLAY_QUEST_COPY } from '@/declarations/play/progress/quests'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_QUESTS } from '@/declarations/ui/variants'
 
 // Poster ground: the colours of its game, or the Play pair when none

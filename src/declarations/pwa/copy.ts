@@ -1,4 +1,4 @@
-import type { InstallRoute } from '@/types/pwa'
+import type { InstallRoute } from '@/types/system/pwa'
 
 /**
  * Copy of the installed application

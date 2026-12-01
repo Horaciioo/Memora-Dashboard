@@ -1,8 +1,8 @@
-import { Permissions } from '@/utils/constants/permissions'
-import { UnbanStatuses } from '@/utils/constants/unban'
-import type { PermissionHelpers } from '@/types/auth'
-import type { PermissionName } from '@/utils/constants/permissions'
-import type { UnbanStatusName } from '@/utils/constants/unban'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { UnbanStatuses } from '@/utils/constants/live/unban'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { PermissionName } from '@/utils/constants/access/permissions'
+import type { UnbanStatusName } from '@/utils/constants/live/unban'
 
 /**
  * Door a transition goes through, a decision has its own

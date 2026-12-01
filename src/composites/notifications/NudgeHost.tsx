@@ -14,10 +14,10 @@ import { apiPatch } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { NUDGE_SETTINGS } from '@/declarations/configurations/settings'
 import { NOTIFICATION_COPY } from '@/declarations/notifications/copy'
-import { notificationHref, notificationText } from '@/utils/format/notifications'
-import { beaconOf } from '@/declarations/ui/beacons'
+import { notificationHref, notificationText } from '@/utils/format/domains/notifications'
+import { beaconOf } from '@/declarations/ui/decor/beacons'
 import { NUDGE } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 
 /**
  * Live notification bubbles

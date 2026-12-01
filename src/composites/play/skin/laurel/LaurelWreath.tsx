@@ -1,8 +1,8 @@
 import { LaurelLeaf } from '@/composites/play/skin/laurel/LaurelLeaf'
 import { shadeUrl } from '@/composites/play/skin/laurel/LaurelDefs'
-import { sparklePath, wreathOf } from '@/core/lib/play/laurel'
-import type { LeafPair } from '@/core/lib/play/laurel'
-import { LAUREL } from '@/declarations/play/laurel'
+import { sparklePath, wreathOf } from '@/core/lib/play/progress/laurel'
+import type { LeafPair } from '@/core/lib/play/progress/laurel'
+import { LAUREL } from '@/declarations/play/progress/laurel'
 
 export interface LaurelWreathProps {
   stage: number

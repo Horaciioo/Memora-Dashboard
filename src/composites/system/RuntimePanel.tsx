@@ -4,8 +4,8 @@ import { SubjectBadges } from '@/composites/system/SubjectBadges'
 import { VIEW_COPY } from '@/declarations/access/copy'
 import { SUBJECT_REGISTRY } from '@/declarations/system/subjects'
 import { CONSOLE_BLOCK } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
-import type { RuntimeReport } from '@/core/services/system/ConsoleService'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { RuntimeReport } from '@/core/services/system/monitoring/ConsoleService'
 
 export interface RuntimePanelProps {
   report: RuntimeReport

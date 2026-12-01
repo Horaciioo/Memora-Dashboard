@@ -1,5 +1,5 @@
 import type { ConcordatClientState } from '@/core/lib/play/concordat/wire/board'
-import { ConcordatBuildingKinds, ConcordatPowers, ConcordatTies } from '@/utils/constants/concordat'
+import { ConcordatBuildingKinds, ConcordatPowers, ConcordatTies } from '@/utils/constants/games/concordat'
 
 /**
  * Columns of the standings table, in display order

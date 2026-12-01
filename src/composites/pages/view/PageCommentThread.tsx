@@ -2,13 +2,13 @@
 
 import { useState } from 'react'
 
-import { CommentComposer } from '@/components/structures/data/CommentComposer'
+import { CommentComposer } from '@/components/structures/data/comments/CommentComposer'
 import { PageCommentItem } from '@/composites/pages/view/PageCommentItem'
 import type { PageCommentsState } from '@/core/hooks/data/pages/usePageComments'
 import { PAGE_SETTINGS } from '@/declarations/configurations/pages'
 import { PAGE_COMMENT_COPY } from '@/declarations/pages/copy'
 import { PAGE_VIEW_STYLES } from '@/declarations/ui/variants'
-import type { PageCommentView } from '@/types/pages'
+import type { PageCommentView } from '@/types/content/pages'
 
 export interface PageCommentThreadProps {
   root: PageCommentView

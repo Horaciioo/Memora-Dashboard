@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { publishLive } from '@/core/lib/lives/bus'
+import { publishLive } from '@/core/lib/lives/chat/bus'
 import { logger } from '@/core/lib/logger'
 import { queuePushes } from '@/core/services/push'
 import { NOTIFICATION_TOPICS } from '@/declarations/notifications/topics'
@@ -12,9 +12,9 @@ import { LEAVE_PROOF_KINDS, NOTIFICATION_KINDS } from '@/utils/constants/notific
 import type { NotificationKindName } from '@/utils/constants/notifications'
 import { toEntry } from '@/core/lib/notifications/entry'
 import { stillUnread } from '@/core/lib/notifications/expiry'
-import type { NotificationEntry, NotificationFeed } from '@/types/notifications'
+import type { NotificationEntry, NotificationFeed } from '@/types/content/notifications'
 import type { Prisma } from '@prisma/client'
-import type { MentionMark } from '@/types/mentions'
+import type { MentionMark } from '@/types/people/mentions'
 import { readMentions } from '@/utils/format/chat/mentions'
 
 /**

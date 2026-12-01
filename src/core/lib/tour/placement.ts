@@ -1,4 +1,4 @@
-import type { TourRect } from '@/types/tour'
+import type { TourRect } from '@/types/organisation/tour'
 
 /**
  * Size of an area

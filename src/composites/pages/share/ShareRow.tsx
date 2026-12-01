@@ -2,9 +2,9 @@
 
 import type { ReactNode } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { SHARE_PANEL_STYLES } from '@/declarations/ui/variants'
 
 export interface ShareRowProps {

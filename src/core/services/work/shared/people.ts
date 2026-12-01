@@ -1,7 +1,7 @@
 import 'server-only'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
-import type { WorkAuthorship, WorkPerson } from '@/types/work'
-import { LEADERSHIP_ROLES } from '@/utils/constants/hierarchy'
+import type { WorkAuthorship, WorkPerson } from '@/types/organisation/work'
+import { LEADERSHIP_ROLES } from '@/utils/constants/access/hierarchy'
 import type { Prisma } from '@prisma/client'
 
 /**

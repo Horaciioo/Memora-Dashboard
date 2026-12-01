@@ -1,4 +1,4 @@
-import type { CandidateStage } from '@/core/lib/recruitment/candidateTimeline'
+import type { CandidateStage } from '@/core/lib/recruitment/candidates/candidateTimeline'
 
 // Search parameter naming the tab to open
 export const CANDIDATE_TAB_PARAM = 'tab'

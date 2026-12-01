@@ -17,16 +17,16 @@ import {
 } from '@/core/services/work/shared'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { MEETING_AUDIENCE_REGISTRY } from '@/declarations/work/registries'
-import type { FormValues } from '@/types/forms'
-import type { MeetingCalendarView, MeetingDetail, MeetingSummary } from '@/types/work'
+import type { FormValues } from '@/types/content/forms'
+import type { MeetingCalendarView, MeetingDetail, MeetingSummary } from '@/types/organisation/work'
 import {
   AttendeeKinds,
   CalendarKinds,
   MeetingAudiences,
   WorkflowScopes,
-} from '@/utils/constants/workflow'
+} from '@/utils/constants/organisation/workflow'
 import { instantToWall } from '@/utils/format/time/zone'
-import type { MeetingAudienceName } from '@/utils/constants/workflow'
+import type { MeetingAudienceName } from '@/utils/constants/organisation/workflow'
 import { MINUTE_MS } from '@/utils/constants/time'
 import { MEETING_INCLUDE, toMeetingSummary } from '@/core/services/work/MeetingService/shape'
 import { toTopic } from '@/core/services/work/MeetingService/topics'

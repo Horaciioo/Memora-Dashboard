@@ -5,8 +5,8 @@ import { settleTrain } from '@/core/lib/play/concordat/trade/trains'
 import { emit } from '@/core/lib/play/concordat/sim/emit'
 import { TICK_SECONDS } from '@/core/lib/play/concordat/sim/tables'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatShip, ConcordatState } from '@/types/concordat'
-import { ConcordatShipKinds } from '@/utils/constants/concordat'
+import type { ConcordatShip, ConcordatState } from '@/types/games/concordat'
+import { ConcordatShipKinds } from '@/utils/constants/games/concordat'
 
 const { navy } = CONCORDAT
 

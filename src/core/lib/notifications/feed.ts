@@ -1,4 +1,4 @@
-import type { NotificationEntry, NotificationFeed } from '@/types/notifications'
+import type { NotificationEntry, NotificationFeed } from '@/types/content/notifications'
 
 /**
  * Put a notification at the head of the feed, once

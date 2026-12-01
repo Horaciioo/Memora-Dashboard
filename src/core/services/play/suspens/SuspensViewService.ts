@@ -3,8 +3,8 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { maskOf, phaseOf, suspensSettingsOf, wrongLetters } from '@/core/lib/play/suspens'
 import { SUSPENS_SETTINGS } from '@/declarations/play'
-import type { EngineSession } from '@/types/play'
-import { SuspensMoves, SuspensPhases } from '@/utils/constants/play'
+import type { EngineSession } from '@/types/games/play'
+import { SuspensMoves, SuspensPhases } from '@/utils/constants/games/play'
 
 /**
  * Feed kind of a move

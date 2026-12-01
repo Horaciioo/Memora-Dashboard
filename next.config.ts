@@ -9,8 +9,8 @@ import {
 } from './src/declarations/system/security/securityHeaders'
 import { NEXUS_PATHS } from './src/declarations/nexus/paths'
 import { WORKER_FILE } from './src/declarations/pwa/worker'
-import { LEGACY_REDIRECTS } from './src/declarations/system/redirects'
-import { displayVersion } from './src/utils/format/version'
+import { LEGACY_REDIRECTS } from './src/declarations/system/navigation/redirects'
+import { displayVersion } from './src/utils/format/domains/version'
 
 // Single version source
 const { version } = JSON.parse(

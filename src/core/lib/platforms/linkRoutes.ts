@@ -14,12 +14,12 @@ import { createRedirectRoute } from '@/core/lib/http/route'
 import type { RouteHandler } from '@/core/lib/http/route'
 import { PLATFORM_LINKERS } from '@/core/lib/platforms/linkers'
 import { storePlatformGrant } from '@/core/services/platforms/PlatformAccountService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { AUTH_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
 import { LINK_RESULT, linkDestination } from '@/declarations/platforms/link'
 import { platformLogoOf } from '@/declarations/platforms/logos'
-import type { LivePlatformName } from '@/utils/constants/lives'
+import type { LivePlatformName } from '@/utils/constants/live/lives'
 
 /**
  * Route sending a member to a platform to grant access

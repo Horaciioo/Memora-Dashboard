@@ -7,7 +7,7 @@ import type { ExerciseResult } from '@/core/lib/curriculum/scoring'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import { COURSE_KIND_REGISTRY } from '@/declarations/academy/registries'
 import type { ExerciseBlock } from '@/declarations/academy/curriculum/types'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_EXERCISE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

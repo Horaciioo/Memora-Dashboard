@@ -1,5 +1,5 @@
 import { PUSH_INPUT_LIMITS, PUSH_KEY_PATTERN, PUSH_SERVICE_HOSTS } from '@/declarations/pwa/push'
-import type { PushSubscriptionInput } from '@/types/push'
+import type { PushSubscriptionInput } from '@/types/system/push'
 
 /**
  * Whether an address belongs to a known push service

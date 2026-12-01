@@ -1,7 +1,7 @@
 import 'server-only'
-import { composeDeparture, periodOfStage } from '@/core/lib/academy/derank'
-import type { DerankEntry } from '@/core/lib/academy/derank'
-import { decisionEffect } from '@/core/lib/academy/parkour'
+import { composeDeparture, periodOfStage } from '@/core/lib/academy/journey/derank'
+import type { DerankEntry } from '@/core/lib/academy/journey/derank'
+import { decisionEffect } from '@/core/lib/academy/journey/parkour'
 import { prisma } from '@/core/lib/db'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { conflict, immutable, notFound } from '@/core/lib/errors'
@@ -20,13 +20,13 @@ import {
   MemberRoles,
   MemberStatuses,
   ReviewStatuses,
-} from '@/utils/constants/hierarchy'
+} from '@/utils/constants/access/hierarchy'
 import type {
   AcademyStageName,
   DepartureKindName,
   ReviewAdviceName,
-} from '@/utils/constants/hierarchy'
-import { LiveStatuses } from '@/utils/constants/lives'
+} from '@/utils/constants/access/hierarchy'
+import { LiveStatuses } from '@/utils/constants/live/lives'
 import { loadJunior, responsablesOf } from '@/core/services/academy/parkour/ParkourService/shared'
 import type { ParkourRow } from '@/core/services/academy/parkour/ParkourService/shared'
 import {

@@ -2,10 +2,10 @@ import 'server-only'
 
 import { personaOf } from '@/core/bots/play/persona'
 import { latest, pauseAfter, pickOne, seeded } from '@/core/bots/play/random'
-import { frenchWords } from '@/core/lib/play/dictionary'
+import { frenchWords } from '@/core/lib/play/words/dictionary'
 import type { bombView } from '@/core/services/play/bomb/BombViewService'
 import { PLAY_BOT_SETTINGS } from '@/declarations/play/bots'
-import type { PlayBotStrategy } from '@/types/play'
+import type { PlayBotStrategy } from '@/types/games/play'
 
 // Bots below this like short words
 const PICKY = 0.4

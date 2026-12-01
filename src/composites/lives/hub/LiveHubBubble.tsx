@@ -1,9 +1,9 @@
 import { LIVE_COPY } from '@/declarations/lives/copy'
 import { LIVE_HUB_COPY } from '@/declarations/lives/hub'
 import { LIVE_PLATFORM_REGISTRY } from '@/declarations/lives/registries'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { LIVE_HUB_STYLES } from '@/declarations/ui/variants'
-import type { LiveHubCreator } from '@/types/lives'
+import type { LiveHubCreator } from '@/types/live/lives'
 import { formatClock, formatDay } from '@/utils/format/time/dates'
 
 /**

@@ -3,7 +3,7 @@
 import { filterBlocks, PAGE_BLOCKS } from '@/declarations/pages/blocks'
 import type { PageBlockKind } from '@/declarations/pages/blocks'
 import { PAGE_EDITOR_COPY } from '@/declarations/pages/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BLOCK_EDITOR } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

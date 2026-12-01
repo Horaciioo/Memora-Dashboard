@@ -1,21 +1,21 @@
 import { createRegistry } from '@/core/lib/registry'
 import type { Tone } from '@/declarations/ui/theme'
-import type { IconName } from '@/declarations/ui/icons'
-import { Permissions } from '@/utils/constants/permissions'
-import type { CalendarEntry } from '@/types/calendar'
-import type { PermissionName } from '@/utils/constants/permissions'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { CalendarEntry } from '@/types/organisation/calendar'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 import {
   AttendanceStatuses,
   CalendarKinds,
   CalendarLayers,
   CalendarSources,
-} from '@/utils/constants/workflow'
+} from '@/utils/constants/organisation/workflow'
 import type {
   AttendanceStatusName,
   CalendarKindName,
   CalendarLayerName,
   CalendarSourceName,
-} from '@/utils/constants/workflow'
+} from '@/utils/constants/organisation/workflow'
 
 /**
  * Legend entry of the calendar

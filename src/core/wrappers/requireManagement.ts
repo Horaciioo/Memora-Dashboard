@@ -1,7 +1,7 @@
 import 'server-only'
 import { forbidden } from 'next/navigation'
 import { requirePermission } from '@/core/wrappers/requireUser'
-import type { PermissionName } from '@/utils/constants/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
  * Guard a management page, kept to the Administration

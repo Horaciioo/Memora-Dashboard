@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import type { GuideStep } from '@/declarations/academy/curriculum/types'
 import { DISCORD_REPLICA_COPY } from '@/declarations/replicas/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { SUPPORT_GUIDE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

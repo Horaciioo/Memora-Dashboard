@@ -8,8 +8,8 @@ import {
 } from '@/core/lib/assistant/scenarios/candidate/data'
 import { CANDIDATE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/candidate'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
-import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/scenario'
-import { fillTemplate } from '@/utils/format/strings'
+import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate } from '@/utils/format/text/strings'
 import { fileOfferStep, filePropsStep } from '@/core/lib/assistant/scenarios/fileSteps'
 
 // One candidate found by the search

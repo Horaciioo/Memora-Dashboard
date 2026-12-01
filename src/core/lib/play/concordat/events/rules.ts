@@ -1,7 +1,7 @@
 import { grossOf } from '@/core/lib/play/concordat/sim/economy'
 import { modeRules } from '@/core/lib/play/concordat/modes/rules'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatPlayerState, ConcordatState } from '@/types/concordat'
+import type { ConcordatPlayerState, ConcordatState } from '@/types/games/concordat'
 
 /**
  * Shocks may strike this game

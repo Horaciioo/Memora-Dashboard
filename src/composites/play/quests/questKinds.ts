@@ -1,10 +1,10 @@
-import { PlayQuestKinds } from '@/declarations/play/quests'
-import type { PlayQuestKind } from '@/declarations/play/quests'
-import { PLAY_QUEST_RULES, PLAY_QUEST_TEXTS } from '@/declarations/play/quests'
+import { PlayQuestKinds } from '@/declarations/play/progress/quests'
+import type { PlayQuestKind } from '@/declarations/play/progress/quests'
+import { PLAY_QUEST_RULES, PLAY_QUEST_TEXTS } from '@/declarations/play/progress/quests'
 import { fillPlayMessage } from '@/declarations/play/copy'
 import { PLAY_GAMES } from '@/declarations/play/games'
-import type { IconName } from '@/declarations/ui/icons'
-import type { DailyQuest } from '@/core/lib/play/quests'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { DailyQuest } from '@/core/lib/play/progress/quests'
 
 // Glyph of each kind, shown when no game carries the quest
 export const QUEST_KIND_ICONS: Record<PlayQuestKind, IconName> = {

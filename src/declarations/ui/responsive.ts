@@ -1,6 +1,6 @@
 import { RESPONSIVE_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
-import type { Environment } from '@/types/infrastructure'
+import type { Environment } from '@/types/system/infrastructure'
 
 /**
  * Named breakpoints

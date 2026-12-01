@@ -9,7 +9,7 @@ import type {
   EventPurposeName,
   EventVisibilityName,
   WorkflowPhaseName,
-} from '@/utils/constants/workflow'
+} from '@/utils/constants/organisation/workflow'
 
 /**
  * Status a project

@@ -1,11 +1,11 @@
-import { groupByPeriod } from '@/core/lib/academy/periodGroups'
-import type { MilestoneState } from '@/core/lib/academy/parkourTimeline'
+import { groupByPeriod } from '@/core/lib/academy/periods/periodGroups'
+import type { MilestoneState } from '@/core/lib/academy/journey/parkourTimeline'
 import { PIM_PERIOD_REGISTRY } from '@/declarations/academy/timeline'
 import type { PimPeriodName } from '@/declarations/academy/timeline'
 import { PERIOD_TIMELINE_COPY } from '@/declarations/ui/copy'
-import type { PeriodTimelineGroup } from '@/components/structures/data/PeriodTimeline'
-import type { TimelineItem } from '@/components/structures/data/Timeline'
-import type { PeriodView } from '@/types/academy'
+import type { PeriodTimelineGroup } from '@/components/structures/data/timelines/PeriodTimeline'
+import type { TimelineItem } from '@/components/structures/data/timelines/Timeline'
+import type { PeriodView } from '@/types/training/academy'
 import { formatDay, formatDayRange } from '@/utils/format/time/dates'
 
 /**

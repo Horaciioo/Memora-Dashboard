@@ -1,7 +1,7 @@
 import 'server-only'
 
-import { composeDerank } from '@/core/lib/academy/derank'
-import type { DerankEntry } from '@/core/lib/academy/derank'
+import { composeDerank } from '@/core/lib/academy/journey/derank'
+import type { DerankEntry } from '@/core/lib/academy/journey/derank'
 import { prisma } from '@/core/lib/db'
 import { conflict } from '@/core/lib/errors'
 import { departMember } from '@/core/services/members/admin/DepartureService'
@@ -9,8 +9,8 @@ import { loadTarget } from '@/core/services/members/admin/guards'
 import type { AdminActor } from '@/core/services/members/admin/guards'
 import { DEPARTURE_EMOJIS } from '@/declarations/academy/parkour'
 import type { DerankPeriodName } from '@/declarations/academy/derank'
-import type { MemberDeparture } from '@/types/members'
-import { DepartureKinds, GONE_MEMBER_STATUSES } from '@/utils/constants/hierarchy'
+import type { MemberDeparture } from '@/types/people/members'
+import { DepartureKinds, GONE_MEMBER_STATUSES } from '@/utils/constants/access/hierarchy'
 
 // Several trades read as "Lives et Discord"
 const TRADE_JOINER = ' et '

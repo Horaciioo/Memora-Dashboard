@@ -2,7 +2,7 @@
 
 import { create } from 'zustand'
 
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Game the next loading screen dresses up as

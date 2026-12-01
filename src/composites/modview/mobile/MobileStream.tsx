@@ -7,10 +7,10 @@ import { WindowEmpty } from '@/composites/modview/ModWindow'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import { MODVIEW_COPY } from '@/declarations/modview/copy'
 import { MODVIEW_MOBILE_COPY as COPY } from '@/declarations/modview/mobile'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_MOBILE } from '@/declarations/ui/variants'
-import type { ModViewState } from '@/types/modview'
-import { fillTemplate } from '@/utils/format/strings'
+import type { ModViewState } from '@/types/live/modview'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 export interface MobileStreamProps {
   state: ModViewState

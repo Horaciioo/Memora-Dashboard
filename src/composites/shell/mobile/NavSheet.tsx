@@ -3,7 +3,7 @@
 import Link from '@/components/elements/navigation/AppLink'
 import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { BottomSheet } from '@/components/structures/overlays/BottomSheet'
 import { RailNav } from '@/composites/shell/rail/RailNav'
 import { RailShortcuts } from '@/composites/shell/rail/RailShortcuts'
@@ -11,11 +11,11 @@ import { useRailEntries } from '@/core/hooks/interaction/layout/useRailEntries'
 import { ROUTES } from '@/declarations/navigation'
 import { NAV_SHEET } from '@/declarations/ui/blocks'
 import { NAV_COPY } from '@/declarations/ui/copy/navigation'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BOTTOM_SHEET } from '@/declarations/ui/variants'
 import { useTour } from '@/managers/front-end/TourManager'
-import type { ViewContext } from '@/types/access'
-import type { SessionUser } from '@/types/auth'
+import type { ViewContext } from '@/types/people/access'
+import type { SessionUser } from '@/types/people/auth'
 
 export interface NavSheetProps {
   open: boolean

@@ -3,11 +3,11 @@
 import { useEffect, useRef } from 'react'
 
 import type { EchoBoardView } from '@/composites/play/echo/types'
-import { playSound, preloadSounds } from '@/core/lib/play/sounds'
+import { playSound, preloadSounds } from '@/core/lib/play/visuals/sounds'
 import { playLevelOf } from '@/core/store/play/playSound'
 import { ECHO_SOUNDS } from '@/declarations/play'
 import type { EchoSoundName } from '@/declarations/play'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
  * Sound of what changed between two boards

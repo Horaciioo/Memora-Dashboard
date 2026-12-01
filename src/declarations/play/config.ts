@@ -1,6 +1,6 @@
-import type { FieldDefinition } from '@/types/forms'
-import type { PlayConfigView } from '@/types/play'
-import { PlayGames } from '@/utils/constants/play'
+import type { FieldDefinition } from '@/types/content/forms'
+import type { PlayConfigView } from '@/types/games/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
  * Bounds of the settings the admins steer

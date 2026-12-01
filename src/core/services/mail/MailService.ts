@@ -5,8 +5,8 @@ import { renderMail } from '@/core/lib/mail/render'
 import type { MailVariables } from '@/core/lib/mail/render'
 import { isMailConfigured, MAIL_CONFIG, MAIL_ENDPOINT } from '@/declarations/mail/config'
 import { MAIL_CONSOLE_COPY } from '@/declarations/mail/copy'
-import { MAIL_LIMITS, MailStatuses } from '@/utils/constants/mail'
-import type { MailKindName, MailStatusName } from '@/utils/constants/mail'
+import { MAIL_LIMITS, MailStatuses } from '@/utils/constants/platform/mail'
+import type { MailKindName, MailStatusName } from '@/utils/constants/platform/mail'
 
 /**
  * What it takes to send one mail

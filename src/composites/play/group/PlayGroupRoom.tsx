@@ -15,9 +15,9 @@ import { PlayGroupTeam } from '@/composites/play/group/PlayGroupTeam'
 import { usePlayOnline } from '@/composites/play/mobile/PlayOnline'
 import { ROUTES } from '@/declarations/navigation'
 import { fillPlayMessage, PLAY_GROUP_COPY } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BUTTON_STYLES, PLAY_CREW } from '@/declarations/ui/variants'
-import type { PlayGroupOverview, PlayGroupView } from '@/types/play'
+import type { PlayGroupOverview, PlayGroupView } from '@/types/games/play'
 import { cn } from '@/utils/classnames'
 
 type Panel = 'settings' | null

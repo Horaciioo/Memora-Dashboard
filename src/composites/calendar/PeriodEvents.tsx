@@ -6,9 +6,9 @@ import { usePeriodEvents } from '@/core/hooks/data/work/usePeriodEvents'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { accentPaint } from '@/declarations/ui/theme'
 import { CALENDAR_DETAIL, SECTION_STYLES } from '@/declarations/ui/variants'
-import type { CalendarEntry } from '@/types/calendar'
+import type { CalendarEntry } from '@/types/organisation/calendar'
 import { cn } from '@/utils/classnames'
-import { periodLabel, timeOf, toDayKey } from '@/utils/format/calendar'
+import { periodLabel, timeOf, toDayKey } from '@/utils/format/domains/calendar'
 
 export interface PeriodEventsProps {
   period: CalendarEntry

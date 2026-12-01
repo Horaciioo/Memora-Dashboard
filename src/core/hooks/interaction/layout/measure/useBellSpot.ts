@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react'
 
 import { findVisibleBeacon } from '@/core/lib/beacons'
-import { PLAY_INVITE_SETTINGS } from '@/declarations/play/invites'
-import { NOTIFICATIONS_BEACON } from '@/declarations/ui/beacons'
+import { PLAY_INVITE_SETTINGS } from '@/declarations/play/social/invites'
+import { NOTIFICATIONS_BEACON } from '@/declarations/ui/decor/beacons'
 
 /**
  * Where a bubble points at the bell

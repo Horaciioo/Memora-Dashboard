@@ -3,12 +3,12 @@
 import { useState } from 'react'
 
 import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
-import { PlaySessionFeed } from '@/composites/play/session/PlaySessionFeed'
-import type { PlayFeedLine } from '@/composites/play/session/PlaySessionFeed'
-import { useNavalBoard } from '@/core/hooks/data/play/useNavalBoard'
+import { PlaySessionFeed } from '@/composites/play/session/chat/PlaySessionFeed'
+import type { PlayFeedLine } from '@/composites/play/session/chat/PlaySessionFeed'
+import { useNavalBoard } from '@/core/hooks/data/play/games/useNavalBoard'
 import { NavalCodes, strikesOf } from '@/core/lib/play/naval/state'
 import type { NavalBoardView } from '@/core/lib/play/naval/state'
-import { useNavalPlayedStore } from '@/core/store/play/navalPlayed'
+import { useNavalPlayedStore } from '@/core/store/play/games/navalPlayed'
 import { NAVAL_FEED_COPY } from '@/declarations/play/naval/copy'
 import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
 

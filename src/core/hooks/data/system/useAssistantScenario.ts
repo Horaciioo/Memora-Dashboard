@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react'
 
-import { readPeriod } from '@/core/lib/assistant/period'
+import { readPeriod } from '@/core/lib/assistant/language/period'
 import { ABSENCE_SCENARIO } from '@/core/lib/assistant/scenarios/absence'
 import { CANDIDATE_SCENARIO } from '@/core/lib/assistant/scenarios/candidate'
 import { IDENTITY_SCENARIO } from '@/core/lib/assistant/scenarios/identity'
@@ -30,7 +30,7 @@ import type {
   ScenarioGroup,
   ScenarioLine,
   ScenarioLink,
-} from '@/types/scenario'
+} from '@/types/organisation/scenario'
 import { prefersReducedMotion } from '@/utils/motion'
 import { instantToWall } from '@/utils/format/time/zone'
 

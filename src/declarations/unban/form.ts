@@ -1,9 +1,9 @@
 import { UNBAN_SETTINGS } from '@/declarations/configurations/settings'
 import { UNBAN_PUBLIC_COPY } from '@/declarations/unban/copy'
 import { UNBAN_QUESTION_TYPE_REGISTRY } from '@/declarations/unban/registries'
-import type { FieldDefinition, FieldValue } from '@/types/forms'
-import { UNBAN_FORM_FIELDS } from '@/utils/constants/unban'
-import type { UnbanQuestionTypeName } from '@/utils/constants/unban'
+import type { FieldDefinition, FieldValue } from '@/types/content/forms'
+import { UNBAN_FORM_FIELDS } from '@/utils/constants/live/unban'
+import type { UnbanQuestionTypeName } from '@/utils/constants/live/unban'
 
 /**
  * Choice of a question

@@ -10,7 +10,7 @@ import { useUnbanForm } from '@/core/hooks/data/unban/useUnbanForm'
 import { ROUTES } from '@/declarations/navigation'
 import { UNBAN_DESK_STYLES } from '@/declarations/ui/variants'
 import { UNBAN_SCREEN_COPY } from '@/declarations/unban/screen'
-import type { FieldOption } from '@/types/forms'
+import type { FieldOption } from '@/types/content/forms'
 
 // Longest intro or outro, as the server holds it
 const TEXT_MAX_LENGTH = 2000

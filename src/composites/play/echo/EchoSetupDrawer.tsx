@@ -9,7 +9,7 @@ import { echoSettingsOf } from '@/core/lib/play/echo/settings'
 import type { EchoGameSettings } from '@/core/lib/play/echo/settings'
 import { ECHO_SETTINGS, ECHO_SETUP_COPY, fillPlayMessage } from '@/declarations/play'
 import { ECHO_SETUP } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 // Rounds are voted at launch
 const TABS = [{ value: 'speed', label: ECHO_SETUP_COPY.tabSpeed, icon: 'playClock' as const }]

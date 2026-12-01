@@ -1,7 +1,7 @@
 'use client'
 
 import { PlayRulesDrawer } from '@/composites/play/rules/PlayRulesDrawer'
-import { CONCORDAT_WEAPONS } from '@/utils/constants/concordat'
+import { CONCORDAT_WEAPONS } from '@/utils/constants/games/concordat'
 import type { ConcordatGameSettings } from '@/core/lib/play/concordat/settings'
 import { fillPlayMessage } from '@/declarations/play/copy'
 import {

@@ -15,7 +15,7 @@ import { seatColor } from '@/composites/play/golf/scene/decor/paint'
 import { isEffectActive } from '@/core/lib/play/golf'
 import type { GolfHazard, GolfHole, GolfMotion } from '@/core/lib/play/golf'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfPowers } from '@/utils/constants/play'
+import { GolfPowers } from '@/utils/constants/games/play'
 
 const { powers } = GOLF_SETTINGS
 

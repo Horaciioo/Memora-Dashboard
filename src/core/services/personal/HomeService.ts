@@ -6,7 +6,7 @@ import { activeAbsenceFilter } from '@/core/services/absences/AbsenceService/sha
 import { scopedWhere } from '@/core/services/auth/ScopeService'
 import { birthdaysBetween } from '@/core/services/calendar/projections'
 import { HOME_SETTINGS } from '@/declarations/configurations/settings'
-import type { HomeAway, HomeBirthday } from '@/types/personal'
+import type { HomeAway, HomeBirthday } from '@/types/people/personal'
 import { addDays, startOfDay } from '@/utils/format/time/days'
 
 /**

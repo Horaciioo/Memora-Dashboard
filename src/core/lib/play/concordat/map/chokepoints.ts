@@ -1,7 +1,7 @@
 import { labelComponents } from '@/core/lib/play/concordat/map/grid'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatChokepoints } from '@/types/concordat'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import type { ConcordatChokepoints } from '@/types/games/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 type Kind = keyof ConcordatChokepoints
 

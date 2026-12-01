@@ -1,7 +1,7 @@
 import { PLANNING_LAYOUT } from '@/declarations/recruitment/planning'
 import type { PlanningPalette } from '@/declarations/recruitment/planning'
-import type { PlannedBlock } from '@/core/lib/recruitment/rangePlanning'
-import { minuteLabel } from '@/utils/format/calendar'
+import type { PlannedBlock } from '@/core/lib/recruitment/interviews/rangePlanning'
+import { minuteLabel } from '@/utils/format/domains/calendar'
 
 export interface PlanningBlockProps {
   block: PlannedBlock

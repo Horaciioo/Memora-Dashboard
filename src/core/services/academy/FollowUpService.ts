@@ -8,8 +8,8 @@ import {
   AcademyJuniorStatuses,
   AcademySessionStatuses,
   StepOwners,
-} from '@/utils/constants/hierarchy'
-import type { MilestoneView } from '@/core/lib/academy/parkourTimeline'
+} from '@/utils/constants/access/hierarchy'
+import type { MilestoneView } from '@/core/lib/academy/journey/parkourTimeline'
 
 // Moments a referent carries, alone or with a responsable
 const REFERENT_OWNERS: string[] = [StepOwners.Referents, StepOwners.Both]

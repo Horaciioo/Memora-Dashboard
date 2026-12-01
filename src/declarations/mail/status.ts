@@ -1,6 +1,6 @@
 import { MAIL_CONSOLE_COPY } from '@/declarations/mail/copy'
 import type { Tone } from '@/declarations/ui/theme'
-import type { MailStatusName } from '@/utils/constants/mail'
+import type { MailStatusName } from '@/utils/constants/platform/mail'
 
 /**
  * Look of one send outcome

@@ -1,4 +1,4 @@
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_GROUP_COPY } from '@/declarations/play'
 import { PLAY_GROUP } from '@/declarations/ui/variants'
 

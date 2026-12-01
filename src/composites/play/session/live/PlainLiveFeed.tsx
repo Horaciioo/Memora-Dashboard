@@ -1,9 +1,9 @@
 'use client'
 
 import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
-import { PlaySessionFeed } from '@/composites/play/session/PlaySessionFeed'
-import type { PlayFeedLine } from '@/composites/play/session/PlaySessionFeed'
-import { usePlainBoard } from '@/core/hooks/data/play/usePlainBoard'
+import { PlaySessionFeed } from '@/composites/play/session/chat/PlaySessionFeed'
+import type { PlayFeedLine } from '@/composites/play/session/chat/PlaySessionFeed'
+import { usePlainBoard } from '@/core/hooks/data/play/games/usePlainBoard'
 
 /**
  * Feed of a game drawn straight from its view, moved with each pushed board

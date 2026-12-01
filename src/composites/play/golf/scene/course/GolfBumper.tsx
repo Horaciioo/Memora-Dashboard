@@ -15,7 +15,7 @@ import { floorHeight } from '@/core/lib/play/golf'
 import type { GolfHole, GolfMotion } from '@/core/lib/play/golf'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 const { render } = GOLF_SETTINGS
 const { bumper, avatar } = GOLF_SCENE

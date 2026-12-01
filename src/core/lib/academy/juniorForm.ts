@@ -1,4 +1,4 @@
-import type { FieldDefinition } from '@/types/forms'
+import type { FieldDefinition } from '@/types/content/forms'
 
 /**
  * Fields of a held seat

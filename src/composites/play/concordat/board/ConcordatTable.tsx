@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-import { drawFlash } from '@/composites/play/concordat/board/draw/drawFlash'
-import { drawSignals } from '@/composites/play/concordat/board/draw/drawSignals'
+import { drawFlash } from '@/composites/play/concordat/board/draw/effects/drawFlash'
+import { drawSignals } from '@/composites/play/concordat/board/draw/effects/drawSignals'
 import { drawBoard } from '@/composites/play/concordat/board/draw/drawBoard'
 import { warOf } from '@/composites/play/concordat/board/draw/warState'
 import { ConcordatToolGhost } from '@/composites/play/concordat/hud/ConcordatToolGhost'
@@ -21,16 +21,16 @@ import { useConcordatTaps } from '@/composites/play/concordat/board/useConcordat
 import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
 import type { ConcordatClientState } from '@/core/lib/play/concordat'
 import { bodyFor, nationNamesOf, playerRgb, tieOfRows } from '@/core/lib/play/concordat'
-import type { ConcordatTool } from '@/core/store/play/concordatView'
-import { useConcordatViewStore } from '@/core/store/play/concordatView'
+import type { ConcordatTool } from '@/core/store/play/games/concordatView'
+import { useConcordatViewStore } from '@/core/store/play/games/concordatView'
 import { fillPlayMessage } from '@/declarations/play/copy'
 import { CONCORDAT_ART } from '@/declarations/play/concordat/art'
 import { CONCORDAT_HUD_COPY } from '@/declarations/play/concordat/hudCopy'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
 import { CONCORDAT_BOARD } from '@/declarations/ui/variants'
-import { ConcordatIntents, ConcordatPhases } from '@/utils/constants/concordat'
-import { ConcordatTargetActions } from '@/utils/constants/concordat'
-import type { ConcordatTargetAction } from '@/utils/constants/concordat'
+import { ConcordatIntents, ConcordatPhases } from '@/utils/constants/games/concordat'
+import { ConcordatTargetActions } from '@/utils/constants/games/concordat'
+import type { ConcordatTargetAction } from '@/utils/constants/games/concordat'
 
 // Zone a tool covers on the map, in tiles
 const aimOf = (tool: ConcordatTool | null): { radius: number; isGuard: boolean } | null => {

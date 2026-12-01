@@ -11,7 +11,7 @@ import { TOAST_STYLES } from '@/declarations/ui/variants'
 import { TOAST_VISIBLE } from '@/declarations/ui/responsive'
 import { ACTION_COPY } from '@/declarations/ui/copy'
 import { APP_ASSETS } from '@/declarations/app'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
 
 // Horizontal drag past this many pixels dismisses the toast instead of snapping back

@@ -2,9 +2,9 @@ import 'server-only'
 
 import { prisma } from '@/core/lib/db'
 import { APPLICATION_SETTINGS } from '@/declarations/configurations/settings'
-import type { PushJournalPage } from '@/types/push'
+import type { PushJournalPage } from '@/types/system/push'
 import { NOTIFICATION_KINDS } from '@/utils/constants/notifications'
-import { PUSH_DELIVERY_STATUSES } from '@/utils/constants/push'
+import { PUSH_DELIVERY_STATUSES } from '@/utils/constants/platform/push'
 
 /**
  * Read one page of the push journal, newest first

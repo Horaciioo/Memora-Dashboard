@@ -1,8 +1,8 @@
 import { prisma } from '@/core/lib/db'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { academyScope } from '@/core/services/academy/AcademyScope'
-import { AcademyJuniorStatuses } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
+import { AcademyJuniorStatuses } from '@/utils/constants/access/hierarchy'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 // Longest search and longest answer
 const SEARCH_MAX_LENGTH = 100

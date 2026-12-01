@@ -2,8 +2,8 @@
 
 import { usePanelReasons } from '@/composites/modview/reasons/PanelReasons'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
-import { personalChoices } from '@/core/lib/modview/reasons'
-import type { ModReasonKind } from '@/types/modview'
+import { personalChoices } from '@/core/lib/modview/moderation/reasons'
+import type { ModReasonKind } from '@/types/live/modview'
 
 /**
  * Everything a sanction box offers

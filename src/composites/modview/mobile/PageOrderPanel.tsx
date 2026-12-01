@@ -7,7 +7,7 @@ import { Button } from '@/components/elements/actions/Button'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
 import { MODVIEW_MOBILE_COPY as COPY, MODVIEW_MOBILE_PAGES } from '@/declarations/modview/mobile'
 import { MODVIEW_MOBILE } from '@/declarations/ui/variants'
-import type { MobilePageKey } from '@/types/modview'
+import type { MobilePageKey } from '@/types/live/modview'
 import { cn } from '@/utils/classnames'
 
 // Name of each page

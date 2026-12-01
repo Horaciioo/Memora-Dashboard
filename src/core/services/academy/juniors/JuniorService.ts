@@ -8,14 +8,14 @@ import { resolveBoth } from '@/core/services/academy/parkour/phases'
 import { toPerson } from '@/core/services/work/shared'
 import { countCleared } from '@/core/lib/curriculum/progress'
 import { courseByKey } from '@/declarations/academy/curriculum'
-import type { JuniorTraining, JuniorView, SessionSummary } from '@/types/academy'
-import type { FormValues } from '@/types/forms'
-import { AcademyJuniorStatuses, TrainingStatuses } from '@/utils/constants/hierarchy'
+import type { JuniorTraining, JuniorView, SessionSummary } from '@/types/training/academy'
+import type { FormValues } from '@/types/content/forms'
+import { AcademyJuniorStatuses, TrainingStatuses } from '@/utils/constants/access/hierarchy'
 import type {
   AcademyStageName,
   AcademyJuniorStatusName,
   ReviewStatusName,
-} from '@/utils/constants/hierarchy'
+} from '@/utils/constants/access/hierarchy'
 import { holdTrainingFunction } from '@/core/services/academy/AdmissionService'
 import { handOverJunior } from '@/core/services/academy/juniors/referentHandover'
 import { juniorInScope, sessionInScope, sessionTrainings } from '@/core/services/academy/lookups'

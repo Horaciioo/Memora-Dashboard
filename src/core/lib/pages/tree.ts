@@ -1,4 +1,4 @@
-import type { PageSummary } from '@/types/pages'
+import type { PageSummary } from '@/types/content/pages'
 
 /**
  * Page with its children

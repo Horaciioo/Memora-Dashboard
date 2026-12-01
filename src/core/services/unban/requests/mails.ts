@@ -5,7 +5,7 @@ import { prisma } from '@/core/lib/db'
 import { contestPath } from '@/core/lib/unban/slug'
 import { noteSkippedMail, sendMail } from '@/core/services/mail/MailService'
 import { MAIL_CONFIG } from '@/declarations/mail/config'
-import type { MailKindName } from '@/utils/constants/mail'
+import type { MailKindName } from '@/utils/constants/platform/mail'
 import type { UnbanRequest } from '@prisma/client'
 
 /**

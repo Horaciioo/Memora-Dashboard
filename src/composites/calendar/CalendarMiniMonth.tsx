@@ -1,9 +1,9 @@
 import { CALENDAR_COPY, WEEKDAY_LABELS } from '@/declarations/calendar/copy'
-import { railIcon } from '@/declarations/ui/railIcons'
+import { railIcon } from '@/declarations/ui/glyphs/railIcons'
 import { CALENDAR_SIDEBAR } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { periodLabel, shiftAnchor, unitGrid } from '@/utils/format/calendar'
-import type { CalendarUnit } from '@/utils/format/calendar'
+import { periodLabel, shiftAnchor, unitGrid } from '@/utils/format/domains/calendar'
+import type { CalendarUnit } from '@/utils/format/domains/calendar'
 
 // Bare arrows either side of the month
 const STEPS = [

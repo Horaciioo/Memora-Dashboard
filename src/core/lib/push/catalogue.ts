@@ -2,7 +2,7 @@ import { buildPushPayload } from '@/core/lib/push/payload'
 import { PUSH_CATEGORY_OF_KIND } from '@/declarations/notifications/categories'
 import { PUSH_CONSOLE_COPY } from '@/declarations/pwa/copy'
 import type { PushPayload } from '@/declarations/pwa/worker'
-import type { PushCatalogueEntry } from '@/types/push'
+import type { PushCatalogueEntry } from '@/types/system/push'
 import { NOTIFICATION_KINDS } from '@/utils/constants/notifications'
 import type { NotificationKindName } from '@/utils/constants/notifications'
 

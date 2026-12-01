@@ -1,12 +1,12 @@
 import { useId } from 'react'
 import type { ReactNode } from 'react'
 import { RampStops } from '@/components/elements/display/glyphs/RampStops'
-import { visionSafe } from '@/utils/format/colour'
+import { visionSafe } from '@/utils/format/visual/colour'
 import { DIVISION_TIERS } from '@/declarations/members/divisions'
 import type { DivisionTier } from '@/declarations/members/divisions'
 import { GLYPH_TINTS, JUNIOR_TINTS } from '@/declarations/members/tints'
 import type { GlyphTint } from '@/declarations/members/tints'
-import { BRAND_RAMP } from '@/declarations/ui/ramps'
+import { BRAND_RAMP } from '@/declarations/ui/decor/ramps'
 
 // GlyphProps
 export interface GlyphProps {

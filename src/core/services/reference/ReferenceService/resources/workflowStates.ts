@@ -7,7 +7,7 @@ import {
   WORKFLOW_SCOPE_REGISTRY,
 } from '@/declarations/reference/registries'
 import { REFERENCE_FIELD_COPY } from '@/declarations/reference/copy'
-import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/workflow'
+import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/organisation/workflow'
 import type { WorkflowPhaseName, WorkflowScopeName } from '@/utils/constants'
 import {
   accentField,

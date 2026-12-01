@@ -9,7 +9,7 @@ import { OptionMark } from '@/components/elements/forms/selects/OptionMark'
 import { OptionTagWord } from '@/components/elements/forms/selects/OptionTagWord'
 import { useAnchoredPanel } from '@/core/hooks/interaction/layout/overlay/useAnchoredPanel'
 import { PICKER_COPY } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import {
   SELECT_MENU_MARK_SIZES,
   SELECT_MENU_SIZES,
@@ -17,7 +17,7 @@ import {
 } from '@/declarations/ui/variants'
 import type { SelectMenuSize } from '@/declarations/ui/variants'
 import { useHints } from '@/managers/front-end'
-import type { FieldAction, FieldOption, OptionMark as OptionMarkKind } from '@/types/forms'
+import type { FieldAction, FieldOption, OptionMark as OptionMarkKind } from '@/types/content/forms'
 import { cn } from '@/utils/classnames'
 import { isTouchDevice } from '@/core/lib/ui/touch'
 

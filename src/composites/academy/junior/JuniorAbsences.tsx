@@ -1,6 +1,6 @@
 'use client'
 
-import { DotMark } from '@/components/elements/display/Dotted'
+import { DotMark } from '@/components/elements/display/text/Dotted'
 import { Status } from '@/components/elements/display/Status'
 import { useJuniorState } from '@/composites/academy/junior/JuniorFileContext'
 import { ABSENCE_COPY } from '@/declarations/absences/copy'

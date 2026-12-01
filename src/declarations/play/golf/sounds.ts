@@ -1,5 +1,5 @@
 import type { GolfEventKind } from '@/core/lib/play/golf/types'
-import type { GolfPowerName } from '@/utils/constants/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 // Sound folders, credits in CREDITS.md
 const EFFECTS = '/play/sons/effets'

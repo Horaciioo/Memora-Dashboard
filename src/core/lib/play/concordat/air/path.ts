@@ -1,5 +1,5 @@
 import { CONCORDAT, CONCORDAT_TICKS_PER_SECOND } from '@/declarations/play/concordat/rules'
-import type { ConcordatAirKind } from '@/utils/constants/concordat'
+import type { ConcordatAirKind } from '@/utils/constants/games/concordat'
 
 const { air } = CONCORDAT
 

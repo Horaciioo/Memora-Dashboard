@@ -7,9 +7,9 @@ import { apiPatch, apiPost, apiPut } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { LEGACY_COPY } from '@/declarations/academy/legacy/copy'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import type { LegacyTrackDetail } from '@/types/legacy'
-import type { LegacyStatusName } from '@/utils/constants/hierarchy'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import type { LegacyTrackDetail } from '@/types/training/legacy'
+import type { LegacyStatusName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Mutations of the Legacy pages

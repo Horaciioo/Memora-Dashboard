@@ -7,8 +7,8 @@ import { apiPatch } from '@/core/lib/api/client'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { feedbackTitle } from '@/declarations/ui/copy'
 import { BOARD_ENTITY_COPY } from '@/declarations/work/copy'
-import type { FieldIssue, FieldValue, FormValues } from '@/types/forms'
-import type { WorkflowScopeName } from '@/utils/constants/workflow'
+import type { FieldIssue, FieldValue, FormValues } from '@/types/content/forms'
+import type { WorkflowScopeName } from '@/utils/constants/organisation/workflow'
 
 /**
  * Wording of the toast naming a record

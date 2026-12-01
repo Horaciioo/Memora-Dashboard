@@ -3,9 +3,9 @@
 import { useState } from 'react'
 
 import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
-import { PlaySessionFeed } from '@/composites/play/session/PlaySessionFeed'
-import type { PlayFeedLine } from '@/composites/play/session/PlaySessionFeed'
-import { useConcordatGame } from '@/core/hooks/data/play/useConcordatGame'
+import { PlaySessionFeed } from '@/composites/play/session/chat/PlaySessionFeed'
+import type { PlayFeedLine } from '@/composites/play/session/chat/PlaySessionFeed'
+import { useConcordatGame } from '@/core/hooks/data/play/games/useConcordatGame'
 import type { ConcordatBoard } from '@/core/lib/play/concordat'
 import { CONCORDAT_FEED_COPY } from '@/declarations/play/concordat/hudCopy'
 

@@ -2,13 +2,13 @@
 
 import { Button } from '@/components/elements/actions/Button'
 import AppLink from '@/components/elements/navigation/AppLink'
-import { usePlayInvites } from '@/core/hooks/data/play/usePlayInvites'
+import { usePlayInvites } from '@/core/hooks/data/play/social/usePlayInvites'
 import { usePlayMoves } from '@/core/hooks/data/play/usePlayMoves'
 import { usePlayNoticeStore } from '@/core/store/play/playNotices'
 import { ROUTES } from '@/declarations/navigation'
 import { fillPlayMessage, PLAY_HUB_COPY } from '@/declarations/play'
 import { BUTTON_STYLES, PLAY_END } from '@/declarations/ui/variants'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
 /**

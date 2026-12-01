@@ -6,7 +6,7 @@ import { apiGet } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { clearPendingRecap, pendingRecap } from '@/core/lib/recap/client'
 import { useRecapStore } from '@/core/store/recap'
-import type { Recap } from '@/types/recap'
+import type { Recap } from '@/types/organisation/recap'
 
 /**
  * Keeps the window of a recap put off, Memora tells it in her chat

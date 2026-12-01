@@ -14,9 +14,9 @@ import {
   readCreatorIds,
 } from '@/core/services/work/shared'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
-import type { FormValues } from '@/types/forms'
-import type { TaskSummary } from '@/types/work'
-import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/workflow'
+import type { FormValues } from '@/types/content/forms'
+import type { TaskSummary } from '@/types/organisation/work'
+import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/organisation/workflow'
 import { TASK_INCLUDE, toTaskSummary } from '@/core/services/work/TaskService/shape'
 
 /**

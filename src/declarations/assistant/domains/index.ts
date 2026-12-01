@@ -11,7 +11,7 @@ import { STATS } from '@/declarations/assistant/domains/stats'
 import { WORK } from '@/declarations/assistant/domains/work'
 import { TASKS } from '@/declarations/assistant/domains/tasks'
 import type { DomainDef, IntentDef } from '@/declarations/assistant/domains/types'
-import type { PermissionName } from '@/utils/constants/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
  * Domains, in the order examples are offered

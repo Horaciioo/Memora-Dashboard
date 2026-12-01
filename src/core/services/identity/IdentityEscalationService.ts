@@ -6,8 +6,8 @@ import { readCheck } from '@/core/services/identity/IdentityCheckService'
 import { notify } from '@/core/services/system/NotificationService'
 import { AUTH_SETTINGS, FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { IDENTITY_COPY } from '@/declarations/onboarding/welcome'
-import { MemberRoles, MemberStatuses } from '@/utils/constants/hierarchy'
-import { IdentityCheckStatuses } from '@/utils/constants/identity'
+import { MemberRoles, MemberStatuses } from '@/utils/constants/access/hierarchy'
+import { IdentityCheckStatuses } from '@/utils/constants/access/identity'
 
 // Separates the pseudonyms typed one after the other
 const NAME_SEPARATOR = ' / '

@@ -7,7 +7,7 @@ import { useActionMenu } from '@/core/hooks/interaction/layout/overlay/useAction
 import { useLiveData } from '@/core/hooks/data/lives/useLiveData'
 import { LIVE_REPORT_COPY, MODERATION_KINDS } from '@/declarations/lives/moderation'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
-import type { LiveLogLine } from '@/types/lives'
+import type { LiveLogLine } from '@/types/live/lives'
 
 /**
  * Line of a gesture, corrected from its right click menu

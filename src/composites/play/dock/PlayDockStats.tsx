@@ -1,9 +1,9 @@
 import { PlayGameLogo } from '@/composites/play/brand/PlayGameLogo'
-import { PlayLevelBar } from '@/composites/play/member/stats/PlayLevelBar'
+import { PlayLevelBar } from '@/composites/play/member/stats/levels/PlayLevelBar'
 import { levelShare } from '@/core/lib/play'
 import { fillPlayMessage, PLAY_GAMES, PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_DOCK } from '@/declarations/ui/variants'
-import type { PlayProfileView } from '@/types/play'
+import type { PlayProfileView } from '@/types/games/play'
 
 /**
  * Level of each game out, its bar to the next one

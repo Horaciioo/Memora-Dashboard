@@ -1,6 +1,6 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { readLiveAvatars } from '@/core/services/lives/AvatarService'
-import { Permissions } from '@/utils/constants/permissions'
+import { readLiveAvatars } from '@/core/services/lives/chat/AvatarService'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.LiveRead,

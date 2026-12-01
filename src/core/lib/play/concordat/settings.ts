@@ -1,6 +1,6 @@
 import type { Prisma } from '@prisma/client'
 
-import { clampToRange, readBodyInteger } from '@/core/lib/play/parse'
+import { clampToRange, readBodyInteger } from '@/core/lib/play/words/parse'
 import {
   CONCORDAT_PROTECTION,
   CONCORDAT_SETTINGS,
@@ -8,7 +8,7 @@ import {
   CONCORDAT_TEAMS,
   concordatStyleChoicesOf,
 } from '@/declarations/play/concordat/settings'
-import { CONCORDAT_RANDOM_STYLE, CONCORDAT_WEAPONS } from '@/utils/constants/concordat'
+import { CONCORDAT_RANDOM_STYLE, CONCORDAT_WEAPONS } from '@/utils/constants/games/concordat'
 import type {
   ConcordatDifficultyName,
   ConcordatModeName,
@@ -16,7 +16,7 @@ import type {
   ConcordatSpeedName,
   ConcordatStyleChoice,
   ConcordatWeaponName,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 /**
  * Host choices of a Concordat game

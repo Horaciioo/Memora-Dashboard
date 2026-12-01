@@ -8,13 +8,13 @@ import { TEAM_COPY } from '@/declarations/teams/copy'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { toPerson } from '@/core/services/work/shared'
 import { ENCADREMENT_ROLES } from '@/declarations/access/roles'
-import type { CreatorTeamData } from '@/types/teams'
+import type { CreatorTeamData } from '@/types/people/teams'
 import {
   AccessCategories,
   GONE_MEMBER_STATUSES,
   type MemberRoleName,
-} from '@/utils/constants/hierarchy'
-import { FunctionKinds } from '@/utils/constants/workflow'
+} from '@/utils/constants/access/hierarchy'
+import { FunctionKinds } from '@/utils/constants/organisation/workflow'
 
 // Functions a creator can turn into a team
 const TEAM_FUNCTIONS = { archived: false, category: AccessCategories.Moderation }

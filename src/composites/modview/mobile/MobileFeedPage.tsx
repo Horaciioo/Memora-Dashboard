@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 
-import { ViewerTabs } from '@/composites/modview/ViewerTabs'
+import { ViewerTabs } from '@/composites/modview/viewer/ViewerTabs'
 import { MODVIEW_MOBILE_COPY as COPY } from '@/declarations/modview/mobile'
 import { MODVIEW_MOBILE } from '@/declarations/ui/variants'
 

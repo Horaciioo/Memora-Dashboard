@@ -5,9 +5,9 @@ import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { landOf } from '@/core/lib/play/concordat/victory/land'
 import { dominationHold, dominationNeed } from '@/core/lib/play/concordat/victory/ramp'
 import { CONCORDAT, CONCORDAT_TICKS_PER_SECOND } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
-import { ConcordatEnds, ConcordatPowers } from '@/utils/constants/concordat'
-import type { ConcordatEndName } from '@/utils/constants/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
+import { ConcordatEnds, ConcordatPowers } from '@/utils/constants/games/concordat'
+import type { ConcordatEndName } from '@/utils/constants/games/concordat'
 
 /**
  * A nation with every nation its alliances reach, living ones only

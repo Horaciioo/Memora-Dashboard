@@ -3,7 +3,7 @@ import 'server-only'
 import type { Prisma } from '@prisma/client'
 
 import { prisma } from '@/core/lib/db'
-import { after, openingEnd } from '@/core/lib/play/clock'
+import { after, openingEnd } from '@/core/lib/play/visuals/clock'
 import {
   buildDeck,
   deal,
@@ -14,8 +14,8 @@ import {
   stopGoSettingsOf,
 } from '@/core/lib/play/stopgo'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
-import type { EngineSession, EngineStep } from '@/types/play'
-import { StopGoPhases } from '@/utils/constants/play'
+import type { EngineSession, EngineStep } from '@/types/games/play'
+import { StopGoPhases } from '@/utils/constants/games/play'
 
 /**
  * Open a race: places drawn, deck shuffled, hands dealt

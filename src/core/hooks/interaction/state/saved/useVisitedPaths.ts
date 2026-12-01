@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useSyncExternalStore } from 'react'
 
-import { HOME_FAVORITES } from '@/declarations/ui/favorites'
+import { HOME_FAVORITES } from '@/declarations/ui/glyphs/favorites'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import { subscribeTo } from '@/utils/subscribeTo'
 import { parseStringList } from '@/utils/format/arrays'

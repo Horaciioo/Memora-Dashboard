@@ -1,4 +1,4 @@
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { LIVE_REPORT_COPY } from '@/declarations/lives/moderation'
 import { CREATOR_BILAN } from '@/declarations/ui/variants'
 import { formatDay } from '@/utils/format/time/dates'

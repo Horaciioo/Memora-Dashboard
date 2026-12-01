@@ -1,4 +1,4 @@
-import { cookieName } from '@/utils/constants/cookies'
+import { cookieName } from '@/utils/constants/access/cookies'
 
 /**
  * Exercise ticket cookie name

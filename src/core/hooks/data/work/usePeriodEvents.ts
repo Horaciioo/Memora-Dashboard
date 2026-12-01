@@ -6,9 +6,9 @@ import { apiGet } from '@/core/lib/api/client'
 import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { groupOpenSlots } from '@/core/lib/calendar/slotRanges'
-import type { CalendarEntry } from '@/types/calendar'
-import { CalendarKinds } from '@/utils/constants/workflow'
-import { dayBounds, lastDayKey, toDayKey } from '@/utils/format/calendar'
+import type { CalendarEntry } from '@/types/organisation/calendar'
+import { CalendarKinds } from '@/utils/constants/organisation/workflow'
+import { dayBounds, lastDayKey, toDayKey } from '@/utils/format/domains/calendar'
 
 // Whole days, midnight to midnight
 const FIRST_HOUR = 0

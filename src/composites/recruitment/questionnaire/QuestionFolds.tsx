@@ -4,7 +4,7 @@ import { InterviewQuestion } from '@/composites/recruitment/questionnaire/Interv
 import { QuestionFold } from '@/composites/recruitment/questionnaire/QuestionFold'
 import type { ResolvedQuestion } from '@/core/lib/recruitment/questionnaire'
 import { INTERVIEW } from '@/declarations/ui/variants'
-import type { AnswerState } from '@/types/recruitment'
+import type { AnswerState } from '@/types/organisation/recruitment'
 
 export interface QuestionFoldsProps {
   // Questions of one family drawn as folds

@@ -12,7 +12,7 @@ import type {
   HistoryOrphan,
   HistoryPage,
   HistorySession,
-} from '@/types/recruitment'
+} from '@/types/organisation/recruitment'
 
 /**
  * Filters of the history

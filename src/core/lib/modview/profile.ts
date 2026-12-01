@@ -1,7 +1,7 @@
-import { ModViewProfiles } from '@/declarations/modview/profiles'
-import type { ModViewProfileName } from '@/declarations/modview/profiles'
-import { Permissions } from '@/utils/constants/permissions'
-import type { PermissionName } from '@/utils/constants/permissions'
+import { ModViewProfiles } from '@/declarations/modview/settings/profiles'
+import type { ModViewProfileName } from '@/declarations/modview/settings/profiles'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
  * Seat a member holds on a live, read from the permissions

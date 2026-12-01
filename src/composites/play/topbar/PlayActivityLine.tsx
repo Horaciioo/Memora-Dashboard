@@ -1,12 +1,12 @@
 import { fillPlayMessage, PLAY_ACTIVITY_COPY, PLAY_GAMES, PLAY_TROPHIES } from '@/declarations/play'
-import { PLAY_QUEST_BONUS_KEY } from '@/declarations/play/quests'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { PLAY_QUEST_BONUS_KEY } from '@/declarations/play/progress/quests'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { PLAY_ACTIVITY } from '@/declarations/ui/variants'
-import type { PlayActivityView } from '@/types/play'
+import type { PlayActivityView } from '@/types/games/play'
 import { cn } from '@/utils/classnames'
 import { formatSince } from '@/utils/format/time/dates'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Sentence and glyph of one event

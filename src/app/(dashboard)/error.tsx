@@ -1,6 +1,6 @@
 'use client'
 
-import { ErrorBoundaryScreen } from '@/components/structures/page/ErrorBoundaryScreen'
+import { ErrorBoundaryScreen } from '@/components/structures/page/states/ErrorBoundaryScreen'
 
 /**
  * Fallback of the dashboard

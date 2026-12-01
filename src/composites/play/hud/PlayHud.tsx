@@ -11,7 +11,7 @@ import { usePlayPref, usePlayPrefsStore } from '@/core/store/play/playPrefs'
 import { PLAY_HUD_PHONE_HIDDEN } from '@/declarations/play/hud'
 import { PLAY_HUD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlayHudBlock {
   key: string

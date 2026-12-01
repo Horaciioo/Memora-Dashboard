@@ -10,7 +10,7 @@ import { VIEW_COPY } from '@/declarations/access/copy'
 import { NAVIGATION_VIEW_REGISTRY, VIEW_TINTS } from '@/declarations/access/views'
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
 import { SIMULATION_BLOCK } from '@/declarations/ui/blocks'
-import type { ViewContext } from '@/types/access'
+import type { ViewContext } from '@/types/people/access'
 
 export interface SimulationBannerProps {
   viewContext: ViewContext

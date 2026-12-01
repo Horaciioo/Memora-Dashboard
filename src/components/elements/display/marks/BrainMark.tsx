@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 
-import { BRAIN_PIECES, BRAIN_REACH } from '@/declarations/ui/brain'
+import { BRAIN_PIECES, BRAIN_REACH } from '@/declarations/ui/decor/brain'
 import { cn } from '@/utils/classnames'
 
 /**

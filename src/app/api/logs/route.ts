@@ -1,9 +1,9 @@
 import { ACTIVITY_COPY } from '@/declarations/activity/copy'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { parseActivityFilters } from '@/core/lib/system/activityFilters'
-import { readActivityExport } from '@/core/services/system/ActivityQueryService'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import { Permissions } from '@/utils/constants/permissions'
+import { readActivityExport } from '@/core/services/system/activity/ActivityQueryService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.AccessManage,

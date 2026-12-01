@@ -13,7 +13,7 @@ import { holdCheck } from '@/core/services/identity/signIn'
 import { AUTH_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
 import { WELCOME_REFUSED_QUERY } from '@/declarations/onboarding/welcome'
-import { IdentityCheckStatuses } from '@/utils/constants/identity'
+import { IdentityCheckStatuses } from '@/utils/constants/access/identity'
 
 export const GET = createRedirectRoute({
   rateLimit: 'signIn',

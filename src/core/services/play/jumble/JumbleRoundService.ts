@@ -6,8 +6,8 @@ import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import { readBodyText } from '@/core/lib/play'
 import { normalizeWord } from '@/core/lib/play/baccalaureat/words'
-import { after, openingEnd } from '@/core/lib/play/clock'
-import { frenchWords } from '@/core/lib/play/dictionary'
+import { after, openingEnd } from '@/core/lib/play/visuals/clock'
+import { frenchWords } from '@/core/lib/play/words/dictionary'
 import {
   drawWord,
   isSolution,
@@ -18,9 +18,9 @@ import {
 } from '@/core/lib/play/jumble'
 import type { JumbleGameSettings } from '@/core/lib/play/jumble'
 import { IDLE_STEP } from '@/core/engines/play/steps'
-import { holdSession } from '@/core/services/play/PlaySessionService'
+import { holdSession } from '@/core/services/play/room/PlaySessionService'
 import { JUMBLE_SETTINGS, PLAY_ERRORS } from '@/declarations/play'
-import type { EngineSession, EngineStep } from '@/types/play'
+import type { EngineSession, EngineStep } from '@/types/games/play'
 
 // Locked table of a game
 interface JumbleTable {

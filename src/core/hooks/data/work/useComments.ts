@@ -6,8 +6,8 @@ import { apiDelete, apiPatch, apiPost } from '@/core/lib/api/client'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { useSyncedState } from '@/core/hooks/interaction/state/saved/useSyncedState'
 import { entityFeedback } from '@/declarations/ui/copy'
-import type { CommentView } from '@/types/comments'
-import type { FieldIssue, FormValues } from '@/types/forms'
+import type { CommentView } from '@/types/content/comments'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
 
 /**
  * Remarks of one record and their mutations

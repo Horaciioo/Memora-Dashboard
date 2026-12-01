@@ -10,9 +10,9 @@ import { readSeatSessionIds } from '@/core/services/recruitment/readers/SeatRead
 import { SCOPE_SETTINGS } from '@/declarations/configurations/settings'
 import { SCOPE_TARGETS } from '@/declarations/access/scope'
 import type { ScopeTarget } from '@/declarations/access/scope'
-import type { PermissionHelpers, SessionUser } from '@/types/auth'
-import { OPEN_LIVE_STATUSES } from '@/utils/constants/lives'
-import { Permissions } from '@/utils/constants/permissions'
+import type { PermissionHelpers, SessionUser } from '@/types/people/auth'
+import { OPEN_LIVE_STATUSES } from '@/utils/constants/live/lives'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * Creators a member is allowed to reach

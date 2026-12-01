@@ -4,7 +4,7 @@ import Image from 'next/image'
 import type { CSSProperties } from 'react'
 
 import { useSplash } from '@/core/hooks/interaction/layout/useSplash'
-import { BRAIN_PIECES, BRAIN_RATIO, BRAIN_REACH } from '@/declarations/ui/brain'
+import { BRAIN_PIECES, BRAIN_RATIO, BRAIN_REACH } from '@/declarations/ui/decor/brain'
 import { SPLASH } from '@/declarations/ui/blocks'
 
 /**

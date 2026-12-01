@@ -2,7 +2,7 @@ import { SanctionChip } from '@/composites/academy/course/judgement/SanctionChip
 import { useLevelLook } from '@/composites/academy/course/useLevelLook'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import type { JudgementCase } from '@/declarations/academy/curriculum/types'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { accentVars } from '@/declarations/ui/theme'
 import { COURSE_JUDGEMENT, COURSE_PANELSTACK } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'

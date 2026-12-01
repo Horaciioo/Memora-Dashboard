@@ -1,7 +1,7 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { readProfile } from '@/core/services/preferences/ProfileService'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import { summariseChange } from '@/core/services/system/changes'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import { summariseChange } from '@/core/services/system/activity/changes'
 import { intakeFields, saveIntake } from '@/core/services/tour/IntakeService'
 
 const FIELDS = intakeFields()

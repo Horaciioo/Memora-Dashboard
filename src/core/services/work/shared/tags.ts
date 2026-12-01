@@ -1,9 +1,9 @@
 import 'server-only'
 import { readList } from '@/core/lib/forms/values'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
-import type { FormValues } from '@/types/forms'
-import type { WorkTag } from '@/types/work'
-import type { WorkflowPhaseName } from '@/utils/constants/workflow'
+import type { FormValues } from '@/types/content/forms'
+import type { WorkTag } from '@/types/organisation/work'
+import type { WorkflowPhaseName } from '@/utils/constants/organisation/workflow'
 
 /**
  * Reference row shaped like a tag

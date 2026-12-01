@@ -3,7 +3,7 @@
 import type { PeriodRun } from '@/core/lib/calendar/periodRuns'
 import { accentPaint } from '@/declarations/ui/theme'
 import { CALENDAR_STYLES } from '@/declarations/ui/variants'
-import type { CalendarEntry } from '@/types/calendar'
+import type { CalendarEntry } from '@/types/organisation/calendar'
 import { cn } from '@/utils/classnames'
 
 export interface PeriodFrameLayerProps {

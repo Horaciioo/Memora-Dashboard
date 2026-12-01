@@ -2,7 +2,7 @@
 
 import { create } from 'zustand'
 
-import type { Recap } from '@/types/recap'
+import type { Recap } from '@/types/organisation/recap'
 
 /**
  * Recap shared by the shell, the bell and the sheet

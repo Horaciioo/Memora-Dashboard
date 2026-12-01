@@ -1,6 +1,6 @@
 import { forbidden } from '@/core/lib/errors'
 import { createStreamRoute } from '@/core/lib/http/route'
-import { liveStreamOf } from '@/core/lib/lives/stream'
+import { liveStreamOf } from '@/core/lib/lives/chat/stream'
 import { JOURNAL_SIGNAL } from '@/declarations/system/signals'
 
 // Event alone, nothing from the journal crosses it

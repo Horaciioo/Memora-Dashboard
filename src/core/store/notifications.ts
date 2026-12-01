@@ -12,7 +12,7 @@ import {
   settleEntry,
   unsettleEntry,
 } from '@/core/lib/notifications/feed'
-import type { NotificationEntry, NotificationFeed } from '@/types/notifications'
+import type { NotificationEntry, NotificationFeed } from '@/types/content/notifications'
 
 /**
  * Notifications shared by the bell, the full page and the bubbles

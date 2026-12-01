@@ -1,20 +1,20 @@
 import 'server-only'
 
-import { decisionEffect, decisionsFor, reviewStageOf } from '@/core/lib/academy/parkour'
+import { decisionEffect, decisionsFor, reviewStageOf } from '@/core/lib/academy/journey/parkour'
 import { prisma } from '@/core/lib/db'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { conflict, invalidInput } from '@/core/lib/errors'
 import { readDate, readNumberValue, readText } from '@/core/lib/forms/values'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import type { AcademyReviewView } from '@/types/academy'
-import type { FormValues } from '@/types/forms'
-import { AcademyStages, ReviewAdvices, ReviewStatuses } from '@/utils/constants/hierarchy'
+import type { AcademyReviewView } from '@/types/training/academy'
+import type { FormValues } from '@/types/content/forms'
+import { AcademyStages, ReviewAdvices, ReviewStatuses } from '@/utils/constants/access/hierarchy'
 import type {
   AcademyStageName,
   ReviewAdviceName,
   ReviewStatusName,
-} from '@/utils/constants/hierarchy'
+} from '@/utils/constants/access/hierarchy'
 import { juniorInScope, reviewInScope, sessionTrainings } from '@/core/services/academy/lookups'
 
 /**

@@ -30,13 +30,13 @@ import {
   concordatStyleChoicesOf,
 } from '@/declarations/play/concordat/settings'
 import { CONCORDAT_SETUP } from '@/declarations/ui/variants'
-import { CONCORDAT_RANDOM_STYLE } from '@/utils/constants/concordat'
-import type { ConcordatSizeName } from '@/utils/constants/concordat'
-import { CONCORDAT_WEAPONS } from '@/utils/constants/concordat'
+import { CONCORDAT_RANDOM_STYLE } from '@/utils/constants/games/concordat'
+import type { ConcordatSizeName } from '@/utils/constants/games/concordat'
+import { CONCORDAT_WEAPONS } from '@/utils/constants/games/concordat'
 
 import { hasTeams } from '@/core/lib/play/concordat/modes/rules'
 import { DATE_LOCALE } from '@/declarations/ui/dates'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 const TABS = [
   { value: 'game', label: CONCORDAT_SETUP_COPY.tabGame, icon: 'playPlayers' as const },

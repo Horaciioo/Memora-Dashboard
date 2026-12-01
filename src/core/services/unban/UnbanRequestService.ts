@@ -1,9 +1,9 @@
-export { submitRequest } from './requests/submit'
-export { ownRequestView, readFollowUp } from './requests/follow'
+export { submitRequest } from './requests/submission/submit'
+export { ownRequestView, readFollowUp } from './requests/submission/follow'
 export { purgeDecidedRequests } from './requests/purge'
-export type { UnbanCaller } from './requests/caller'
+export type { UnbanCaller } from './requests/submission/caller'
 export { listRequests, readHistory, readRequest } from './requests/query'
-export { voteOnRequest } from './requests/votes'
+export { voteOnRequest } from './requests/team/votes'
 export {
   assignRequest,
   decideRequest,
@@ -11,7 +11,7 @@ export {
   releaseRequest,
   reopenRequest,
   takeRequest,
-} from './requests/review'
-export type { SubmitInput } from './requests/submit'
-export type { ReviewTarget } from './requests/guard'
-export type { Decision } from './requests/review'
+} from './requests/team/review'
+export type { SubmitInput } from './requests/submission/submit'
+export type { ReviewTarget } from './requests/submission/guard'
+export type { Decision } from './requests/team/review'

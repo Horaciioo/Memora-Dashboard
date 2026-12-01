@@ -2,8 +2,8 @@ import 'server-only'
 
 import { prisma } from '@/core/lib/db'
 import { SEAT_COPY } from '@/declarations/members/seats'
-import type { ParticipationRole } from '@/types/members'
-import type { SessionParticipant } from '@/types/recruitment'
+import type { ParticipationRole } from '@/types/people/members'
+import type { SessionParticipant } from '@/types/organisation/recruitment'
 
 // Person a seat names
 interface Person {

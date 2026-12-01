@@ -14,8 +14,8 @@ import type {
   SanctionOffenseDetail,
   SanctionRungInput,
   SanctionRungView,
-} from '@/types/sanctions'
-import { fillCommand, writeDuration } from '@/utils/format/sanctions'
+} from '@/types/live/sanctions'
+import { fillCommand, writeDuration } from '@/utils/format/domains/sanctions'
 
 /**
  * Commands of one step on the surface of its panel

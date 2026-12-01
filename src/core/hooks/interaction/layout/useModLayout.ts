@@ -14,11 +14,11 @@ import {
   scaleWindow,
   toggleFold,
   toggleMaximize,
-} from '@/core/lib/modview/layout'
-import type { DropSpot, ModLayout } from '@/core/lib/modview/layout'
-import { MODVIEW_PROFILES } from '@/declarations/modview/profiles'
-import type { ModViewProfileName } from '@/declarations/modview/profiles'
-import type { ModViewWindow } from '@/types/modview'
+} from '@/core/lib/modview/view/layout'
+import type { DropSpot, ModLayout } from '@/core/lib/modview/view/layout'
+import { MODVIEW_PROFILES } from '@/declarations/modview/settings/profiles'
+import type { ModViewProfileName } from '@/declarations/modview/settings/profiles'
+import type { ModViewWindow } from '@/types/live/modview'
 
 // One save per seat, kept in this browser
 const storageKey = (profile: ModViewProfileName) => `memora:modview:layout:v4:${profile}`

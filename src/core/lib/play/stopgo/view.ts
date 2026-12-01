@@ -1,7 +1,7 @@
 import { STOPGO_CARDS, StopGoTargets } from '@/declarations/play/stopgo/cards'
 import type { StopGoCardKey } from '@/declarations/play/stopgo/cards'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
-import { StopGoPhases } from '@/utils/constants/play'
+import { StopGoPhases } from '@/utils/constants/games/play'
 
 import { hazardOf, windowOf } from '@/core/lib/play/stopgo/attack'
 import { aimableOf, canPlay, counterOf, isMoving } from '@/core/lib/play/stopgo/rules'

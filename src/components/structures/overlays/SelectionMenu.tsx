@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 
 import { GlidingHighlight } from '@/components/elements/navigation/GlidingHighlight'
 import { FloatingLayer } from '@/components/structures/overlays/FloatingLayer'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { NESTED_BOX } from '@/declarations/ui/blocks'
 import { SELECTION_MENU_STYLES } from '@/declarations/ui/variants'
 import { SELECTION_COPY } from '@/declarations/work/copy'

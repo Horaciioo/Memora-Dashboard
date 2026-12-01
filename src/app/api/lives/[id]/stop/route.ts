@@ -1,7 +1,7 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { readLive } from '@/core/services/lives/LiveService'
-import { stopStint } from '@/core/services/lives/ModStintService'
-import { Permissions } from '@/utils/constants/permissions'
+import { stopStint } from '@/core/services/lives/team/ModStintService'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.LiveRead,

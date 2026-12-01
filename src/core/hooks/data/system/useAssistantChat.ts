@@ -21,7 +21,7 @@ import {
 } from '@/declarations/system/security/origin'
 import type { RecapChapter } from '@/core/lib/recap/compose'
 import type { AssistantCall, AssistantProposal } from '@/types/assistant'
-import type { ScenarioCard, ScenarioGroup, ScenarioLink } from '@/types/scenario'
+import type { ScenarioCard, ScenarioGroup, ScenarioLink } from '@/types/organisation/scenario'
 
 /**
  * One line of the conversation

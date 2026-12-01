@@ -2,7 +2,7 @@ import { notFound } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { readLeaderboards } from '@/core/services/play'
 import { PLAY_ERRORS, PLAY_GAMES } from '@/declarations/play'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.PlayAccess,

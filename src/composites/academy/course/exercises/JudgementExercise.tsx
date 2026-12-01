@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { ExerciseFrame } from '@/composites/academy/course/exercises/ExerciseFrame'
 import { JudgementChat } from '@/composites/academy/course/judgement/JudgementChat'
 import { JudgementFile } from '@/composites/academy/course/judgement/JudgementFile'

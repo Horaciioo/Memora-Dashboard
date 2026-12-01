@@ -1,6 +1,6 @@
 import { createRegistry } from '@/core/lib/registry'
-import { IntegrationLinkKinds } from '@/utils/constants/integration'
-import type { IntegrationLinkKindName } from '@/utils/constants/integration'
+import { IntegrationLinkKinds } from '@/utils/constants/platform/integration'
+import type { IntegrationLinkKindName } from '@/utils/constants/platform/integration'
 
 /**
  * What one link kind does once its form is submitted

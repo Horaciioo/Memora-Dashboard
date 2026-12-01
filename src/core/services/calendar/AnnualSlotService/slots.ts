@@ -6,13 +6,13 @@ import { syncRoster } from '@/core/services/calendar/attendance'
 import { notify } from '@/core/services/system/NotificationService'
 import { defaultState } from '@/core/services/work/shared'
 import { ANNUAL_REVIEW_COPY } from '@/declarations/calendar/copy'
-import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/hierarchy'
+import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
 import {
   AttendeeKinds,
   CalendarKinds,
   WorkflowPhases,
   WorkflowScopes,
-} from '@/utils/constants/workflow'
+} from '@/utils/constants/organisation/workflow'
 import { formatDayTime } from '@/utils/format/time/dates'
 import {
   everyResponsable,

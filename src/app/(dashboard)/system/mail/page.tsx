@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { Section } from '@/components/structures/page/Section'
 import { MailCatalogue } from '@/composites/system/mail/MailCatalogue'
 import { MailJournal } from '@/composites/system/mail/MailJournal'

@@ -1,14 +1,14 @@
 'use client'
 
 import { PlayInviteSentence } from '@/composites/play/invites/PlayInviteSentence'
-import { usePlayNoticeAnswer } from '@/core/hooks/data/play/usePlayNoticeAnswer'
-import { noticeLabels } from '@/core/lib/play/notices'
+import { usePlayNoticeAnswer } from '@/core/hooks/data/play/social/usePlayNoticeAnswer'
+import { noticeLabels } from '@/core/lib/play/hub/notices'
 import { usePendingNotice } from '@/core/store/play/playNotices'
-import { PLAY_INVITE_COPY } from '@/declarations/play/invites'
+import { PLAY_INVITE_COPY } from '@/declarations/play/social/invites'
 import { RELEASE_NOTICE } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_INVITE_NOTICE } from '@/declarations/ui/variants'
-import type { PlayNoticeView } from '@/types/play'
+import type { PlayNoticeView } from '@/types/games/play'
 import { cn } from '@/utils/classnames'
 
 /**

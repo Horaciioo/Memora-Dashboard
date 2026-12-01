@@ -11,9 +11,9 @@ import { Drawer } from '@/components/structures/overlays/Drawer'
 import { PlayGameArt } from '@/composites/play/brand/PlayGameArt'
 import { PlayGameLogo } from '@/composites/play/brand/PlayGameLogo'
 import { PLAY_GAMES, PLAY_HUB_COPY, playKeysOf } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { DRAWER_STYLES, PLAY_SETUP } from '@/declarations/ui/variants'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Words of a setup drawer

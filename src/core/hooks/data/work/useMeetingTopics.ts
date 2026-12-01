@@ -9,8 +9,8 @@ import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { useSyncedState } from '@/core/hooks/interaction/state/saved/useSyncedState'
 import { feedbackTitle } from '@/declarations/ui/copy'
 import { MEETING_TOPIC_ENTITY } from '@/declarations/work/copy'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import type { MeetingTopicEntry } from '@/types/work'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import type { MeetingTopicEntry } from '@/types/organisation/work'
 
 /**
  * Topic state and mutations of one meeting

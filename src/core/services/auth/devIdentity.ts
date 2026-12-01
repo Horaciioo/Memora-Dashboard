@@ -3,7 +3,7 @@ import 'server-only'
 import crypto from 'crypto'
 
 import type { DiscordIdentity } from '@/core/services/auth/DiscordService'
-import { APP_ENVIRONMENT } from '@/declarations/system/environments'
+import { APP_ENVIRONMENT } from '@/declarations/system/infrastructure/environments'
 
 // Tests only, never on staging or production
 export const SKIPS_DISCORD = APP_ENVIRONMENT === 'dev'

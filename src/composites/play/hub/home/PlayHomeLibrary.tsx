@@ -4,11 +4,11 @@ import { PlayJoinCode } from '@/composites/play/hub/lobby/PlayJoinCode'
 import { PlayGameTile } from '@/composites/play/hub/home/PlayGameTile'
 import { PlayNote } from '@/composites/play/hub/notices/PlayNote'
 import { usePlayNote } from '@/core/hooks/interaction/state/play/usePlayNote'
-import type { PlayHubGame } from '@/core/lib/play/hubGames'
+import type { PlayHubGame } from '@/core/lib/play/hub/hubGames'
 import { PLAY_HOME_COPY, PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_HOME } from '@/declarations/ui/variants'
-import type { PlayPerson } from '@/types/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayPerson } from '@/types/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Every game as a tile, an upcoming one kept secret

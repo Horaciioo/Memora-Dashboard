@@ -6,7 +6,7 @@ import { readDate, readRequiredText } from '@/core/lib/forms/values'
 import { notify } from '@/core/services/system/NotificationService'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { formatDay } from '@/utils/format/time/dates'
-import type { FormValues } from '@/types/forms'
+import type { FormValues } from '@/types/content/forms'
 
 /**
  * Responsables anchored on the creators of a member

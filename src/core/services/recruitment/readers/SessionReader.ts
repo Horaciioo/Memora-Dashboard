@@ -6,9 +6,9 @@ import { sessionNumbers } from '@/core/services/academy/AcademyService'
 import { notFound } from '@/core/lib/errors'
 import { logger } from '@/core/lib/logger'
 import { VERDICT_OUTCOMES } from '@/declarations/reference/fixed'
-import { STEP_ORDER } from '@/core/lib/recruitment/stepState'
+import { STEP_ORDER } from '@/core/lib/recruitment/candidates/stepState'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
-import { readPortraits } from '@/core/services/recruitment/CandidatePortraits'
+import { readPortraits } from '@/core/services/recruitment/candidates/CandidatePortraits'
 import { readActivation } from '@/core/services/onboarding/AccountActivationService'
 import { recommendedKeys } from '@/core/lib/recruitment/questionnaire'
 import type {
@@ -16,12 +16,12 @@ import type {
   RecruitmentOutcomeView,
   RecruitmentStepView,
   RecruitmentSummary,
-} from '@/types/recruitment'
+} from '@/types/organisation/recruitment'
 import { COMMENT_SHAPE, toComment } from '@/core/services/academy/juniors/CommentService'
 import { SUMMARY_INCLUDE, toSummary, toCandidate } from '@/core/services/recruitment/shape'
 import { sessionScope } from '@/core/services/recruitment/reach'
 import { readParticipants } from '@/core/services/recruitment/readers/ParticipantReader'
-import { hiddenLabels } from '@/core/services/recruitment/SeatLabels'
+import { hiddenLabels } from '@/core/services/recruitment/interviews/SeatLabels'
 
 /**
  * Read every session in perimeter

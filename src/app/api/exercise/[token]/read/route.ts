@@ -4,7 +4,7 @@ import { unpackTicket } from '@/core/lib/auth/integrationTicket'
 import { EXERCISE_TICKET_COOKIE } from '@/core/lib/auth/exerciseTicket'
 import { forbidden } from '@/core/lib/errors'
 import { createPublicRoute } from '@/core/lib/http/route'
-import { recordPlay } from '@/core/services/recruitment/ExerciseLinkService'
+import { recordPlay } from '@/core/services/recruitment/interviews/ExerciseLinkService'
 import { EXERCISE_SETTINGS } from '@/declarations/configurations/settings'
 
 export const POST = createPublicRoute({

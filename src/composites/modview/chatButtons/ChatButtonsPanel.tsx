@@ -3,7 +3,7 @@
 import { ChatButtonFace } from '@/composites/modview/chatButtons/ChatButtonFace'
 import { ChatButtonListEditor } from '@/composites/modview/chatButtons/ChatButtonListEditor'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
-import { CHAT_BUTTON_COPY } from '@/declarations/modview/chatButtons'
+import { CHAT_BUTTON_COPY } from '@/declarations/modview/settings/chatButtons'
 import {
   MODVIEW_ACTION_EDITOR,
   MODVIEW_CHAT_BUTTONS,

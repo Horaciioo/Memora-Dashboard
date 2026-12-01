@@ -1,10 +1,10 @@
 import 'server-only'
 
 import { PLAY_BOTS } from '@/core/bots/play'
-import { toEngineSession } from '@/core/lib/play/session'
-import type { LoadedSession } from '@/core/lib/play/session'
-import { engineOf } from '@/core/services/play/PlaySessionService'
-import type { PlayBotMove, PlayPlayer } from '@/types/play'
+import { toEngineSession } from '@/core/lib/play/room/session'
+import type { LoadedSession } from '@/core/lib/play/room/session'
+import { engineOf } from '@/core/services/play/room/PlaySessionService'
+import type { PlayBotMove, PlayPlayer } from '@/types/games/play'
 
 /**
  * Board shared by a table's bots

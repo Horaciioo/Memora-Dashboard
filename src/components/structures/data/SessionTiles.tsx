@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react'
 
-import { AvatarStack } from '@/components/elements/display/Avatar'
+import { AvatarStack } from '@/components/elements/display/avatars/Avatar'
 import { accentVars } from '@/declarations/ui/theme'
 import { SESSION_TILE } from '@/declarations/ui/variants'
 import { useMenu } from '@/managers/front-end'

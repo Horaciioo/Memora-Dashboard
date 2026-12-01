@@ -1,6 +1,6 @@
-import { GolfModes } from '@/utils/constants/play'
-import type { GolfModeName } from '@/utils/constants/play'
-import type { IconName } from '@/declarations/ui/icons'
+import { GolfModes } from '@/utils/constants/games/play'
+import type { GolfModeName } from '@/utils/constants/games/play'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
  * Steps of the vote after the rules

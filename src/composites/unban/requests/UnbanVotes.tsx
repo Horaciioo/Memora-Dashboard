@@ -6,7 +6,7 @@ import { Section } from '@/components/structures/page/Section'
 import { Button } from '@/components/elements/actions/Button'
 import { UNBAN_DESK_STYLES } from '@/declarations/ui/variants'
 import { UNBAN_COPY } from '@/declarations/unban/copy'
-import type { UnbanVoteSummary } from '@/types/unban'
+import type { UnbanVoteSummary } from '@/types/live/unban'
 
 export interface UnbanVotesProps {
   votes: UnbanVoteSummary

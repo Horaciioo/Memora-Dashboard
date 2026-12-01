@@ -11,8 +11,8 @@ import { nextRoute, unlockedRoutes } from '@/core/lib/tour/progress'
 import { GUIDE_KEYS, tourPageKey } from '@/declarations/academy/welcome'
 import type { GuideKey } from '@/declarations/academy/welcome'
 import type { TourScene } from '@/declarations/tour/pages'
-import type { FieldDefinition } from '@/types/forms'
-import type { TourCreator, TourState } from '@/types/tour'
+import type { FieldDefinition } from '@/types/content/forms'
+import type { TourCreator, TourState } from '@/types/organisation/tour'
 
 /**
  * First visit state and the gestures that move it

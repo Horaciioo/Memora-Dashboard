@@ -8,12 +8,12 @@ import { nextRandom } from '@/core/lib/play/concordat/sim/rng'
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { weaponsOn } from '@/core/lib/play/concordat/weapons/rules'
 import { CONCORDAT, CONCORDAT_TICKS_PER_SECOND } from '@/declarations/play/concordat/rules'
-import type { ConcordatAircraft, ConcordatState } from '@/types/concordat'
+import type { ConcordatAircraft, ConcordatState } from '@/types/games/concordat'
 import {
   ConcordatBuildingKinds,
   ConcordatScarKinds,
   ConcordatTerrains,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 const { air, weapons } = CONCORDAT
 

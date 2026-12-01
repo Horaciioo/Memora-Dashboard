@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { FeatureConsole } from '@/composites/system/features/FeatureConsole'
 import { listFeatureRows } from '@/core/services/features'
 import { requireRoot } from '@/core/wrappers/requireUser'

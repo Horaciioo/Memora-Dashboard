@@ -1,6 +1,6 @@
 import { fillPlayMessage, PLAY_CARD_COPY } from '@/declarations/play'
 import { PLAY_CARD } from '@/declarations/ui/variants'
-import type { PlayCardView } from '@/types/play'
+import type { PlayCardView } from '@/types/games/play'
 
 /**
  * Three figures in one group, wins carry the win rate

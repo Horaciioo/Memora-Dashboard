@@ -2,7 +2,7 @@
 
 import { usePwaStore } from '@/core/store/pwa'
 import { LIFECYCLE_COPY } from '@/declarations/pwa/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PWA_STYLES } from '@/declarations/ui/variants'
 
 /**

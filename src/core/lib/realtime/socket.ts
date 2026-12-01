@@ -5,9 +5,9 @@ import {
   REALTIME_EVENTS,
   REALTIME_KINDS,
   REALTIME_SETTINGS,
-} from '@/declarations/system/realtime'
-import type { RealtimeFrame, RealtimeOp } from '@/declarations/system/realtime'
-import { ERROR_MESSAGES, ErrorCodes } from '@/utils/constants/errors'
+} from '@/declarations/system/infrastructure/realtime'
+import type { RealtimeFrame, RealtimeOp } from '@/declarations/system/infrastructure/realtime'
+import { ERROR_MESSAGES, ErrorCodes } from '@/utils/constants/platform/errors'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**

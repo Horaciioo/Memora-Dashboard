@@ -1,9 +1,9 @@
 import { OriginMark } from '@/composites/lives/bilan/OriginMark'
 import { Section } from '@/components/structures/page/Section'
-import type { LiveReport } from '@/core/lib/lives/report'
+import type { LiveReport } from '@/core/lib/lives/reports/report'
 import { LIVE_REPORT_COPY } from '@/declarations/lives/moderation'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
-import { formatSpan } from '@/utils/format/modview'
+import { formatSpan } from '@/utils/format/domains/modview'
 
 export interface BilanTeamProps {
   report: LiveReport

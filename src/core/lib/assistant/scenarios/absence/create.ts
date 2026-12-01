@@ -1,7 +1,7 @@
 import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { failure } from '@/core/lib/assistant/scenarios/failure'
-import { spanDays } from '@/core/lib/assistant/period'
+import { spanDays } from '@/core/lib/assistant/language/period'
 import {
   absenceLine,
   bookedOf,
@@ -18,11 +18,11 @@ import { ABSENCE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenario
 import { SCENARIO_COPY } from '@/declarations/assistant/scenarios/shared'
 import { ABSENCE_SETTINGS, FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { IDEMPOTENCY_HEADER } from '@/declarations/system/security/idempotency'
-import type { ScenarioStep } from '@/types/scenario'
-import type { MemberAbsence } from '@/types/members'
-import { AbsenceKinds, AbsenceThemes } from '@/utils/constants/workflow'
-import { absenceRange } from '@/utils/format/absences'
-import { fillTemplate } from '@/utils/format/strings'
+import type { ScenarioStep } from '@/types/organisation/scenario'
+import type { MemberAbsence } from '@/types/people/members'
+import { AbsenceKinds, AbsenceThemes } from '@/utils/constants/organisation/workflow'
+import { absenceRange } from '@/utils/format/domains/absences'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 /**
  * Declared answers as replies to pick

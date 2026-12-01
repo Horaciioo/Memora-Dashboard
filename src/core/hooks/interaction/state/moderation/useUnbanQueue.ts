@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 
-import type { UnbanRequest } from '@/types/modview'
+import type { UnbanRequest } from '@/types/live/modview'
 
 // Requests per page, as Twitch lists them
 export const UNBAN_PAGE_SIZE = 25

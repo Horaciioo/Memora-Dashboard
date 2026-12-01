@@ -1,8 +1,8 @@
 import 'server-only'
 
-import { subscribeLive } from '@/core/lib/lives/bus'
+import { subscribeLive } from '@/core/lib/lives/chat/bus'
 import type { RealtimeConnection } from '@/core/lib/realtime/server/types'
-import { REALTIME_KINDS } from '@/declarations/system/realtime'
+import { REALTIME_KINDS } from '@/declarations/system/infrastructure/realtime'
 
 // Fallback event of a signal without type
 const DEFAULT_EVENT = 'changed'

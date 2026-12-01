@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { after } from '@/core/lib/play/clock'
+import { after } from '@/core/lib/play/visuals/clock'
 import {
   activePowers,
   cardTotal,
@@ -17,9 +17,9 @@ import { effectsOf, hazardsOf, orbsOf } from '@/core/services/play/golf/lookups'
 import type { GolfTrack } from '@/core/services/play/golf/lookups'
 import { GOLF_POWERS } from '@/declarations/play/golf/powers'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import type { EngineSession } from '@/types/play'
-import { GolfPowers } from '@/utils/constants/play'
-import type { GolfPowerName } from '@/utils/constants/play'
+import type { EngineSession } from '@/types/games/play'
+import { GolfPowers } from '@/utils/constants/games/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 /**
  * Feed line kind, aces and teleports told apart

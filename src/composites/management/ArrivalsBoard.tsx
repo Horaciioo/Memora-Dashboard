@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { Status } from '@/components/elements/display/Status'
-import type { FilterDefinition } from '@/components/structures/data/FilterBar'
+import type { FilterDefinition } from '@/components/structures/data/lists/FilterBar'
 import {
   ManagementBoard,
   type BoardGroup,
@@ -14,7 +14,7 @@ import { MEMBER_STATUS_REGISTRY, ROLE_REGISTRY } from '@/declarations/access/rol
 import { MANAGEMENT_SETTINGS } from '@/declarations/configurations/settings'
 import { MANAGEMENT_BOARD_COPY } from '@/declarations/management/copy'
 import { MANAGEMENT_BOARD } from '@/declarations/ui/variants'
-import type { FieldOption } from '@/types/forms'
+import type { FieldOption } from '@/types/content/forms'
 import type { ManagedArrival } from '@/types/management'
 import { formatDay } from '@/utils/format/time/dates'
 

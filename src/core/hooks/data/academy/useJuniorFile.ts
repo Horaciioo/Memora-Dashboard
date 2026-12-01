@@ -13,10 +13,10 @@ import type {
   JuniorObjectiveView,
   JuniorSkillView,
   JuniorView,
-} from '@/types/academy'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import { ReviewStatuses } from '@/utils/constants/hierarchy'
-import type { ReviewAdviceName } from '@/utils/constants/hierarchy'
+} from '@/types/training/academy'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import { ReviewStatuses } from '@/utils/constants/access/hierarchy'
+import type { ReviewAdviceName } from '@/utils/constants/access/hierarchy'
 
 /**
  * What a responsable sends on a check-in

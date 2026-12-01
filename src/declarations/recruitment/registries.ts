@@ -3,13 +3,13 @@ import {
   RecruitmentOwners,
   RecruitmentPlatforms,
   RecruitmentStatuses,
-} from '@/utils/constants/recruitment'
-import type { IconName } from '@/declarations/ui/icons'
+} from '@/utils/constants/organisation/recruitment'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import type {
   RecruitmentOwnerName,
   RecruitmentPlatformName,
   RecruitmentStatusName,
-} from '@/utils/constants/recruitment'
+} from '@/utils/constants/organisation/recruitment'
 
 /**
  * Labelled option carrying a colour token

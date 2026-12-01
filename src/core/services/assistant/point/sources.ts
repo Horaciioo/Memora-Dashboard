@@ -5,8 +5,8 @@ import { upcomingPlans } from '@/core/services/personal/HomePlanService'
 import { myTasks } from '@/core/services/personal/TaskInboxService'
 import { AGENDA_DAYS } from '@/core/lib/assistant/agenda/compose'
 import type { ResolverContext } from '@/core/services/assistant/reply'
-import type { AgendaFacts, AgendaSpan } from '@/types/agenda'
-import { Permissions } from '@/utils/constants/permissions'
+import type { AgendaFacts, AgendaSpan } from '@/types/organisation/agenda'
+import { Permissions } from '@/utils/constants/access/permissions'
 import { instantToWall } from '@/utils/format/time/zone'
 
 // Wall day of a moment

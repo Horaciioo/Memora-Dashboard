@@ -4,7 +4,7 @@ import { apiGet, apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useRecapStore } from '@/core/store/recap'
 import { RECAP_SETTINGS } from '@/declarations/configurations/settings'
-import type { Recap } from '@/types/recap'
+import type { Recap } from '@/types/organisation/recap'
 import { DAY_MS } from '@/utils/constants/time'
 
 /**

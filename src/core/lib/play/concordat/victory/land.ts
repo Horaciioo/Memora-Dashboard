@@ -1,5 +1,5 @@
-import type { ConcordatState } from '@/types/concordat'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 // Land tiles of a map, counted once
 const landTotals = new WeakMap<ConcordatState['map'], number>()

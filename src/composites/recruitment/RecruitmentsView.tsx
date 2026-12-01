@@ -1,6 +1,6 @@
 'use client'
 
-import { FileTabs } from '@/components/structures/page/FileTabs'
+import { FileTabs } from '@/components/structures/page/file/FileTabs'
 import { HistoryPanel } from '@/composites/recruitment/history/HistoryPanel'
 import {
   RecruitmentsPanel,

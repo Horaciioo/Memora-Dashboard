@@ -1,7 +1,7 @@
 import 'server-only'
 
-import { resolveReference } from '@/core/lib/assistant/context'
-import { lookupName } from '@/core/lib/assistant/matching'
+import { resolveReference } from '@/core/lib/assistant/talk/context'
+import { lookupName } from '@/core/lib/assistant/language/matching'
 import { askChoice, fill, missing, speak } from '@/core/services/assistant/reply'
 import type { Resolver } from '@/core/services/assistant/reply'
 import { listReviewQueue } from '@/core/services/absences/AbsenceService'
@@ -16,7 +16,7 @@ import { WORK_COPY } from '@/declarations/assistant/variants/work'
 import { ROUTES } from '@/declarations/navigation'
 import type { AssistantSayLine } from '@/types/assistant'
 import { DAY_MS } from '@/utils/constants/time'
-import { UnbanStatuses } from '@/utils/constants/unban'
+import { UnbanStatuses } from '@/utils/constants/live/unban'
 import { formatWeekday, formatWeekdayTime } from '@/utils/format/time/dates'
 
 // What a list says at most, the rest is counted

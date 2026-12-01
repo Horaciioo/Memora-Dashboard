@@ -7,10 +7,10 @@ import { SESSION_COOKIE } from '@/core/lib/auth/session'
 import { revokeOtherSessions } from '@/core/services/auth/SessionService'
 import { unlinkPlatform } from '@/core/services/platforms/PlatformAccountService'
 import { resetGuides } from '@/core/services/preferences/GuideService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { requireUser } from '@/core/wrappers/requireUser'
 import { PREFERENCES_COPY } from '@/declarations/preferences/copy'
-import { LivePlatforms } from '@/utils/constants/lives'
+import { LivePlatforms } from '@/utils/constants/live/lives'
 
 /**
  * Close every session of the signed-in member but the one in use

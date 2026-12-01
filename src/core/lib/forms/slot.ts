@@ -1,4 +1,4 @@
-import type { FieldDefinition, FormValues } from '@/types/forms'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
 import { instantToWall, wallToInstant } from '@/utils/format/time/zone'
 import { MINUTE_MS } from '@/utils/constants/time'
 

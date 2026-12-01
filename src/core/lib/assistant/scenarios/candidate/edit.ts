@@ -1,5 +1,5 @@
 import { failure } from '@/core/lib/assistant/scenarios/failure'
-import { readMoment, readTime } from '@/core/lib/assistant/moment'
+import { readMoment, readTime } from '@/core/lib/assistant/language/moment'
 import {
   optionsOf,
   readCandidate,
@@ -11,9 +11,9 @@ import type { SeatKind } from '@/core/lib/assistant/scenarios/candidate/data'
 import { CANDIDATE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/candidate'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import { SCENARIO_COPY } from '@/declarations/assistant/scenarios/shared'
-import type { CandidateView } from '@/types/recruitment'
-import type { ScenarioMove, ScenarioStep } from '@/types/scenario'
-import { fillTemplate, foldText } from '@/utils/format/strings'
+import type { CandidateView } from '@/types/organisation/recruitment'
+import type { ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate, foldText } from '@/utils/format/text/strings'
 
 // Words that empty a property
 const CLEARS = new Set(['aucun', 'aucune', 'rien', 'vide', 'non', 'personne'])

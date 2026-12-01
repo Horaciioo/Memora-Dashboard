@@ -6,7 +6,7 @@ import type { NextRequest } from 'next/server'
 import { SESSION_COOKIE } from '@/core/lib/auth/session'
 import { readAddress } from '@/core/lib/http/rateLimit'
 import { openSession } from '@/core/services/auth/SessionService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { ROUTES } from '@/declarations/navigation'
 import { AUTH_COPY } from '@/declarations/ui/copy/auth'
 

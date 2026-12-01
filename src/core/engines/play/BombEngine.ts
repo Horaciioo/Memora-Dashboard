@@ -3,7 +3,7 @@ import 'server-only'
 import { conflict } from '@/core/lib/errors'
 import { bombDefaults, readBombSettings } from '@/core/lib/play/bomb'
 import { PLAY_ERRORS } from '@/declarations/play'
-import type { EngineSession, EngineStep, PlayEngine } from '@/types/play'
+import type { EngineSession, EngineStep, PlayEngine } from '@/types/games/play'
 import { bombStats } from '@/core/services/play/bomb/BombStatsService'
 import {
   openTable,

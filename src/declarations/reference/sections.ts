@@ -1,9 +1,9 @@
 import { WHITELIST_COPY } from '@/declarations/intelligence/whitelist'
 import { ROUTES } from '@/declarations/navigation'
-import { Permissions } from '@/utils/constants/permissions'
-import type { IconName } from '@/declarations/ui/icons'
-import type { IllustrationName } from '@/declarations/ui/illustrations'
-import type { PermissionName } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { IllustrationName } from '@/declarations/ui/decor/illustrations'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
  * Every reference collection managed from the admin console

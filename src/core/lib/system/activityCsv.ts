@@ -1,6 +1,6 @@
-import type { ActivityEntry } from '@/core/services/system/ActivityService'
+import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
 import { JOURNAL_COPY } from '@/declarations/system/monitoring/journal'
-import { EVENT_TYPES, LOG_LEVELS } from '@/utils/constants/events'
+import { EVENT_TYPES, LOG_LEVELS } from '@/utils/constants/organisation/events'
 
 // Leading characters a spreadsheet reads as a formula
 const FORMULA_START = /^[=+\-@\t\r]/

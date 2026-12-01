@@ -1,5 +1,5 @@
-import { ConcordatTerrains } from '@/utils/constants/concordat'
-import type { ConcordatTerrainId } from '@/utils/constants/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
+import type { ConcordatTerrainId } from '@/utils/constants/games/concordat'
 
 /**
  * Province nouns by dominant terrain

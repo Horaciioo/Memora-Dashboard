@@ -8,7 +8,7 @@ import {
   PLAY_SETTINGS,
   playGameOfSlug,
 } from '@/declarations/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 import { PLAY_ENGINES } from '@/core/engines/play'
 import { isFeatureOn, isFeatureOpen } from '@/core/services/features'
 import { gameFeatureKey } from '@/declarations/features'

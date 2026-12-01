@@ -2,7 +2,7 @@ import 'server-only'
 
 import { prisma } from '@/core/lib/db'
 import { creatorSlug } from '@/core/lib/unban/slug'
-import type { IntegrationCreator } from '@/types/onboarding'
+import type { IntegrationCreator } from '@/types/people/onboarding'
 
 // What the public pages may learn about a creator
 const PUBLIC_SELECT = {

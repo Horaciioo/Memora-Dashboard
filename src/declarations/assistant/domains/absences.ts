@@ -5,7 +5,7 @@ import {
   CREATE_VERBS,
 } from '@/declarations/assistant/lexicon/shared'
 import { ROUTES } from '@/declarations/navigation'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 // Verbs that start an absence
 const ABSENCE_VERBS = [

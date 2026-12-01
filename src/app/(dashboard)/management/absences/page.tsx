@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { AbsencesBoard } from '@/composites/management/AbsencesBoard'
 import { rowsToOptions } from '@/core/lib/forms/options'
 import { REVIEW_FIELDS } from '@/core/services/absences/AbsenceService'
@@ -9,7 +9,7 @@ import { requireManagement } from '@/core/wrappers/requireManagement'
 import { MANAGEMENT_BOARD_COPY } from '@/declarations/management/copy'
 import { ManagementPages, managementPage } from '@/declarations/management/pages'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 const PAGE = managementPage(ManagementPages.Absences)
 

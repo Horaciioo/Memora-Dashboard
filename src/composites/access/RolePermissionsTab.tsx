@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
-import { PermissionBoard } from '@/components/structures/data/PermissionBoard'
+import { PermissionBoard } from '@/components/structures/data/lists/PermissionBoard'
 import { countChanges, fromDraft, toDraft } from '@/core/lib/permissions'
 import { ACCESS_COPY } from '@/declarations/access/copy'
 import { ACTION_COPY } from '@/declarations/ui/copy'

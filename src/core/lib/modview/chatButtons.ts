@@ -3,11 +3,11 @@ import {
   CHAT_BUTTON_LIMITS,
   CHAT_BUTTON_LOOKS,
   CHAT_BUTTON_VARIABLES,
-} from '@/declarations/modview/chatButtons'
-import type { ChatButtonVariable } from '@/declarations/modview/chatButtons'
+} from '@/declarations/modview/settings/chatButtons'
+import type { ChatButtonVariable } from '@/declarations/modview/settings/chatButtons'
 import { CHAT_MODES } from '@/declarations/modview/registries'
-import type { ChatModes, ModChatButton } from '@/types/modview'
-import { normaliseHex } from '@/utils/format/colour'
+import type { ChatModes, ModChatButton } from '@/types/live/modview'
+import { normaliseHex } from '@/utils/format/visual/colour'
 
 // Safe key of a button
 const ID_PATTERN = /^[\w-]+$/

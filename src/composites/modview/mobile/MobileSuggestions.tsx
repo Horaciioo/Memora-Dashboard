@@ -3,11 +3,11 @@
 import { useState } from 'react'
 
 import { BottomSheet } from '@/components/structures/overlays/BottomSheet'
-import { SuggestionList } from '@/composites/modview/SuggestionList'
-import type { SuggestionListProps } from '@/composites/modview/SuggestionList'
+import { SuggestionList } from '@/composites/modview/suggestions/SuggestionList'
+import type { SuggestionListProps } from '@/composites/modview/suggestions/SuggestionList'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import { MODVIEW_MOBILE_COPY as COPY } from '@/declarations/modview/mobile'
-import { measureTag } from '@/declarations/modview/suggestions'
+import { measureTag } from '@/declarations/modview/settings/suggestions'
 import { MODVIEW_MOBILE, MODVIEW_VERDICT } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

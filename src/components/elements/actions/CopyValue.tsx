@@ -2,7 +2,7 @@
 
 import { useCopy } from '@/core/hooks/interaction/state/useCopy'
 import { ACTION_COPY } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COPY_VALUE } from '@/declarations/ui/variants'
 
 export interface CopyValueProps {

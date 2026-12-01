@@ -32,7 +32,7 @@ import { readPaint, seatColor } from '@/composites/play/golf/scene/decor/paint'
 import type { GolfRig } from '@/composites/play/golf/scene/camera/rig'
 import type { GolfFace } from '@/composites/play/golf/types'
 import { activePowers, courseAt, floorHeight } from '@/core/lib/play/golf'
-import { useGolfPrefsStore } from '@/core/store/play/golfPrefs'
+import { useGolfPrefsStore } from '@/core/store/play/games/golfPrefs'
 import type {
   GolfBoardState,
   GolfHazard,
@@ -45,7 +45,7 @@ import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 import type { GolfThemeName } from '@/declarations/play/golf/themes'
 import { GOLF_SCENE_UI } from '@/declarations/ui/variants'
-import { GolfPowers } from '@/utils/constants/play'
+import { GolfPowers } from '@/utils/constants/games/play'
 
 const { camera, physics, render } = GOLF_SETTINGS
 

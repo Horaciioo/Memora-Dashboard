@@ -1,5 +1,5 @@
 import { holds } from '@/core/lib/forms/visibility'
-import type { FieldDefinition, FormValues } from '@/types/forms'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
 import { MINUTE_MS } from '@/utils/constants/time'
 
 /**

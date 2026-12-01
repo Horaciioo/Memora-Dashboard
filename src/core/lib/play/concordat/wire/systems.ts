@@ -8,7 +8,7 @@ import {
   upkeepOf,
 } from '@/core/lib/play/concordat/sim/economy'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
 import {
   CONCORDAT_BUILDING_ORDER,
   CONCORDAT_TIE_ORDER,
@@ -18,7 +18,7 @@ import {
   ConcordatAirKinds,
   ConcordatScarKinds,
   ConcordatZoneKinds,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 import type {
   ConcordatBuildingKind,
   ConcordatRouteKind,
@@ -28,7 +28,7 @@ import type {
   ConcordatZoneKind,
   ConcordatShipKind,
   ConcordatTieKind,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 /**
  * Building as drawn

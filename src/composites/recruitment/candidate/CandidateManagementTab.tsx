@@ -2,13 +2,13 @@
 
 import { Button } from '@/components/elements/actions/Button'
 import type { EditableEntry } from '@/components/structures/inline/EditableDetailGrid'
-import { FileOverview } from '@/components/structures/page/FileOverview'
+import { FileOverview } from '@/components/structures/page/file/FileOverview'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
 import type { RecordFile } from '@/core/hooks/data/work/useRecordFile'
 import { CANDIDATE_COPY } from '@/declarations/recruitment/candidateCopy'
 import { RECRUITMENT_FIELD_COPY } from '@/declarations/recruitment/copy'
 import { HISTORY_COPY } from '@/declarations/recruitment/historyCopy'
-import type { CandidateView } from '@/types/recruitment'
+import type { CandidateView } from '@/types/organisation/recruitment'
 
 export interface CandidateManagementTabProps {
   candidate: CandidateView

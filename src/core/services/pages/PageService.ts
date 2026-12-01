@@ -11,8 +11,8 @@ import { emptyDocument, mediaIdOf, validateDocument } from '@/core/lib/pages/doc
 import { toBase64 } from '@/core/lib/realtime/codec'
 import { canOwnPages, reachesOthers } from '@/core/lib/pages'
 import type { PageViewer } from '@/core/lib/pages'
-import { requireCategory } from '@/core/services/pages/CategoryService'
-import { reachablePageIds, requirePage } from '@/core/services/pages/AccessService'
+import { requireCategory } from '@/core/services/pages/access/CategoryService'
+import { reachablePageIds, requirePage } from '@/core/services/pages/access/AccessService'
 import { journalPage } from '@/core/services/pages/journal'
 import {
   SUMMARY_SELECT,
@@ -21,14 +21,14 @@ import {
   toCrumb,
   toSummary,
 } from '@/core/services/pages/lookups'
-import { pageSharedState } from '@/core/services/pages/PageDocService'
+import { pageSharedState } from '@/core/services/pages/content/PageDocService'
 import { signalPage } from '@/core/services/pages/signal'
 import { PAGE_SETTINGS } from '@/declarations/configurations/pages'
 import { PAGE_DOCUMENT_COPY } from '@/declarations/pages/copy'
 import { PAGE_STREAM_EVENTS } from '@/declarations/pages/topics'
 import { PAGE_TEMPLATES, templateDocument } from '@/declarations/pages/templates'
 import type { PageTemplateName } from '@/declarations/pages/templates'
-import type { PageDetail, PageDocument, PageSummary } from '@/types/pages'
+import type { PageDetail, PageDocument, PageSummary } from '@/types/content/pages'
 
 /**
  * Every page a member may open, for the rail

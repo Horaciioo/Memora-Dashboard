@@ -3,7 +3,7 @@ import { isCondemned } from '@/core/lib/play/concordat/diplomacy/trust'
 import { grossOf } from '@/core/lib/play/concordat/sim/economy'
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatRoute, ConcordatState } from '@/types/concordat'
+import type { ConcordatRoute, ConcordatState } from '@/types/games/concordat'
 
 const { trade } = CONCORDAT
 

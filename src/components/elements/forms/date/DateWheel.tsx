@@ -5,7 +5,7 @@ import { PICKER_COPY } from '@/declarations/ui/copy'
 import { DATE_LOCALE } from '@/declarations/ui/dates'
 import { DATE_WHEEL } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { toDayKey } from '@/utils/format/calendar'
+import { toDayKey } from '@/utils/format/domains/calendar'
 
 interface WheelItem {
   value: number

@@ -14,8 +14,8 @@ import { useRecapAgenda } from '@/core/store/recapAgenda'
 import { DERANK_COPY } from '@/declarations/academy/derank'
 import { DEPARTURE_COPY } from '@/declarations/academy/parkour'
 import { TODO_TALK_COPY as COPY } from '@/declarations/assistant/scenarios/todo'
-import type { HomeTalk } from '@/types/personal'
-import type { ScenarioMove, ScenarioStep } from '@/types/scenario'
+import type { HomeTalk } from '@/types/people/personal'
+import type { ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
 
 // Departures that may share one message
 const mergeablesOf = (data: Record<string, string>): TalkOf<'departure'>[] =>

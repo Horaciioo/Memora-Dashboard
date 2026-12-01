@@ -1,5 +1,5 @@
-import { findTopic, isQuestion, isShort } from '@/core/lib/assistant/chat'
-import { varied } from '@/core/lib/assistant/variants'
+import { findTopic, isQuestion, isShort } from '@/core/lib/assistant/talk/chat'
+import { varied } from '@/core/lib/assistant/language/variants'
 import { propose, speak } from '@/core/services/assistant/reply'
 import { CHAT_FALLBACK } from '@/declarations/assistant/chat'
 import { examplesFor } from '@/declarations/assistant/domains'

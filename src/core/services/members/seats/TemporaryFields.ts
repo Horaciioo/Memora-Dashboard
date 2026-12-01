@@ -4,10 +4,10 @@ import { prisma } from '@/core/lib/db'
 import { sessionNumbers } from '@/core/services/academy/sessionView'
 import { FORM_GROUPS } from '@/declarations/ui/copy'
 import { SEAT_COPY, TEMPORARY_KINDS, TEMPORARY_SEATS } from '@/declarations/members/seats'
-import type { FieldDefinition, FieldOption } from '@/types/forms'
-import { sessionTitle } from '@/utils/format/academy'
-import { FINISHED_RECRUITMENT_STATUSES } from '@/utils/constants/recruitment'
-import { AcademySessionStatuses } from '@/utils/constants/hierarchy'
+import type { FieldDefinition, FieldOption } from '@/types/content/forms'
+import { sessionTitle } from '@/utils/format/domains/academy'
+import { FINISHED_RECRUITMENT_STATUSES } from '@/utils/constants/organisation/recruitment'
+import { AcademySessionStatuses } from '@/utils/constants/access/hierarchy'
 
 // Promotions past which nothing moves
 const ARCHIVED_PROMOTIONS: string[] = [

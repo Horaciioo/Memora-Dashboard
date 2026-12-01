@@ -3,7 +3,7 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { jumbleSettingsOf, secondsLabel } from '@/core/lib/play/jumble'
 import { JUMBLE_SETTINGS } from '@/declarations/play'
-import type { EngineSession } from '@/types/play'
+import type { EngineSession } from '@/types/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**

@@ -7,9 +7,9 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { feedbackTitle } from '@/declarations/ui/copy'
 import type { PermissionOverwrite } from '@/core/lib/permissions'
-import type { AccessConsole, AccessSimulation } from '@/types/access'
-import type { AccessCategoryName, MemberRoleName } from '@/utils/constants/hierarchy'
-import type { FunctionKindName } from '@/utils/constants/workflow'
+import type { AccessConsole, AccessSimulation } from '@/types/people/access'
+import type { AccessCategoryName, MemberRoleName } from '@/utils/constants/access/hierarchy'
+import type { FunctionKindName } from '@/utils/constants/organisation/workflow'
 
 /**
  * Colour and glyph of a role or function

@@ -1,7 +1,7 @@
 'use client'
 
 import { Button } from '@/components/elements/actions/Button'
-import { DiscordMessage } from '@/components/elements/display/DiscordMessage'
+import { DiscordMessage } from '@/components/elements/display/text/DiscordMessage'
 import { Dialog } from '@/components/structures/overlays/Dialog'
 import { useCopy } from '@/core/hooks/interaction/state/useCopy'
 import { MEMBER_ADMIN_COPY } from '@/declarations/members/admin'

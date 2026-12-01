@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { apiGet } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
-import type { LiveAsksPayload } from '@/types/liveAsks'
+import type { LiveAsksPayload } from '@/types/live/liveAsks'
 
 // Questions the member already opened, kept in their browser only
 const SEEN_KEY = 'memora.live-asks.seen'

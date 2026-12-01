@@ -5,7 +5,7 @@ import { useQuery } from '@tanstack/react-query'
 import { apiGet } from '@/core/lib/api/client'
 import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import type { PlayCardView } from '@/types/play'
+import type { PlayCardView } from '@/types/games/play'
 
 // Card stays fresh a short while
 const STALE_MS = 15000

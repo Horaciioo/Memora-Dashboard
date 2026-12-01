@@ -1,10 +1,10 @@
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { APP_ASSETS, APP_COMPANY, APP_NAME } from '@/declarations/app'
 import { PAGE_BANNER, PAGE_STYLES, UNBAN_SHELL_STYLES } from '@/declarations/ui/variants'
-import type { IntegrationCreator } from '@/types/onboarding'
+import type { IntegrationCreator } from '@/types/people/onboarding'
 
 export interface UnbanShellProps {
   title: string

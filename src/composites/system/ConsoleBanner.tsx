@@ -1,7 +1,7 @@
 import { NAVIGATION_VIEW_REGISTRY } from '@/declarations/access/views'
 import type { NavigationViewName } from '@/declarations/navigation'
 import { CONSOLE_BLOCK } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { TONE_VARS } from '@/declarations/ui/theme'
 import type { CSSProperties, ReactNode } from 'react'
 

@@ -3,8 +3,8 @@ import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 
 // Registry read, data written
-const REGISTRY = 'src/declarations/ui/icons.ts'
-const OUTPUT = 'src/declarations/ui/phosphor.ts'
+const REGISTRY = 'src/declarations/ui/glyphs/icons.ts'
+const OUTPUT = 'src/declarations/ui/glyphs/phosphor.ts'
 const DEFS = 'node_modules/@phosphor-icons/react/dist/defs'
 const DEFAULT_WEIGHT = 'regular'
 

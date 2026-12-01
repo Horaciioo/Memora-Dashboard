@@ -1,11 +1,11 @@
 'use client'
 
 import { visibleNavGroups } from '@/declarations/navigation'
-import { FAVORITE_COPY } from '@/declarations/ui/favorites'
+import { FAVORITE_COPY } from '@/declarations/ui/glyphs/favorites'
 import { useFeatures } from '@/managers/front-end/FeaturesManager'
 import { useTour } from '@/managers/front-end/TourManager'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
-import type { ViewContext } from '@/types/access'
+import type { ViewContext } from '@/types/people/access'
 
 /**
  * Shortcuts and groups the rail and the phone sheet both draw

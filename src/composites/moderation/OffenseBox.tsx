@@ -7,10 +7,10 @@ import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { SANCTION_COPY } from '@/declarations/sanctions/copy'
 import { SANCTION_DETECTION_COPY } from '@/declarations/sanctions/detection'
 import { SANCTION_GRAVITY_REGISTRY } from '@/declarations/sanctions/registries'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { accentPaint, accentVars } from '@/declarations/ui/theme'
 import { SANCTION_PANEL } from '@/declarations/ui/variants'
-import type { SanctionOffenseCard } from '@/types/sanctions'
+import type { SanctionOffenseCard } from '@/types/live/sanctions'
 import { cn } from '@/utils/classnames'
 
 export interface OffenseBoxProps {

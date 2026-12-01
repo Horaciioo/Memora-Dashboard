@@ -3,8 +3,8 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { editableProps, hintOf, readTaskFile } from '@/core/lib/assistant/scenarios/task/data'
 import { TASK_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/task'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
-import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/scenario'
-import { fillTemplate } from '@/utils/format/strings'
+import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate } from '@/utils/format/text/strings'
 import { fileOfferStep, filePropsStep } from '@/core/lib/assistant/scenarios/fileSteps'
 
 // One task found by the search

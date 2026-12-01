@@ -1,5 +1,5 @@
-import type { HelixPoll } from '@/core/lib/modview/poll'
-import type { HelixPrediction } from '@/core/lib/modview/prediction'
+import type { HelixPoll } from '@/core/lib/modview/votes/poll'
+import type { HelixPrediction } from '@/core/lib/modview/votes/prediction'
 import { PlatformError, platformRequest } from '@/core/lib/platforms/http'
 import { helixHeaders, readTwitchAppToken } from '@/core/lib/platforms/twitch/oauth'
 import { HELIX_PATHS, TWITCH_ENDPOINTS, TWITCH_LIMITS } from '@/declarations/platforms/twitch'
@@ -13,7 +13,7 @@ import type {
   PinnedMessage,
   TwitchEmote,
   UnbanRequest,
-} from '@/types/modview'
+} from '@/types/live/modview'
 
 /**
  * Who acts

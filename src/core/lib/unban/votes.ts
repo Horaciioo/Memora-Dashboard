@@ -1,8 +1,8 @@
-import { Permissions } from '@/utils/constants/permissions'
-import { UnbanStatuses } from '@/utils/constants/unban'
-import type { UnbanCaller } from '@/core/services/unban/requests/caller'
-import type { UnbanVoteSummary } from '@/types/unban'
-import type { UnbanStatusName } from '@/utils/constants/unban'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { UnbanStatuses } from '@/utils/constants/live/unban'
+import type { UnbanCaller } from '@/core/services/unban/requests/submission/caller'
+import type { UnbanVoteSummary } from '@/types/live/unban'
+import type { UnbanStatusName } from '@/utils/constants/live/unban'
 
 // Sides a moderator can take
 export const UNBAN_VOTE_CHOICES = ['FOR', 'AGAINST'] as const

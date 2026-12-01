@@ -1,6 +1,6 @@
 import type { ReferenceSection } from '@/declarations/reference/sections'
 import type { FormSubject } from '@/declarations/ui/copy/forms'
-import type { WorkflowScopeName } from '@/utils/constants/workflow'
+import type { WorkflowScopeName } from '@/utils/constants/organisation/workflow'
 
 /**
  * Record each drawer form writes

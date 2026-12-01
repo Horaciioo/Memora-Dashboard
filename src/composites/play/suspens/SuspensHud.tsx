@@ -5,7 +5,7 @@ import { SuspensClock } from '@/composites/play/suspens/SuspensClock'
 import type { SuspensFace } from '@/composites/play/suspens/types'
 import { SUSPENS_HUD_COPY } from '@/declarations/play'
 import { SUSPENS_BOARD } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 export interface SuspensHudProps {
   sessionId: string

@@ -3,15 +3,15 @@
 import { useState } from 'react'
 
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
-import { moveById } from '@/core/lib/modview/order'
+import { moveById } from '@/core/lib/modview/view/order'
 import {
   MODVIEW_ACTION_KINDS,
   MODVIEW_ACTION_LIMITS,
   MODVIEW_DEFAULT_ACTIONS,
-} from '@/declarations/modview/actions'
-import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actionCopy'
+} from '@/declarations/modview/actions/actions'
+import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actions/actionCopy'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
-import type { ModActionConfig, ModActionKind } from '@/types/modview'
+import type { ModActionConfig, ModActionKind } from '@/types/live/modview'
 
 // Fresh action of a kind
 const newAction = (kind: ModActionKind): ModActionConfig => ({

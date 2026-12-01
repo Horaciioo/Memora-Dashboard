@@ -3,7 +3,7 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { RETENTION_POLICIES } from '@/declarations/system/security/privacy'
 import { DAY_MS } from '@/utils/constants/time'
-import { UnbanStatuses } from '@/utils/constants/unban'
+import { UnbanStatuses } from '@/utils/constants/live/unban'
 
 /**
  * Drop the requests decided long ago, with their comments

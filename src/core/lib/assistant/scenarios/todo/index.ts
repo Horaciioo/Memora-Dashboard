@@ -13,9 +13,9 @@ import {
 import { useRecapAgenda } from '@/core/store/recapAgenda'
 import { TODO_TALK_COPY as COPY } from '@/declarations/assistant/scenarios/todo'
 import { TASK_GROUPS } from '@/declarations/personal/groups'
-import type { HomeTalk } from '@/types/personal'
-import type { Scenario, ScenarioStep } from '@/types/scenario'
-import { fillTemplate } from '@/utils/format/strings'
+import type { HomeTalk } from '@/types/people/personal'
+import type { Scenario, ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 const ANSWERS: Record<Exclude<HomeTalk['kind'], 'task'>, ScenarioStep> = {
   call: answerCall,

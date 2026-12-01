@@ -12,13 +12,13 @@ import type { AssistantOffer } from '@/declarations/assistant/offers'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import { ROUTES } from '@/declarations/navigation'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
-import type { ViewContext } from '@/types/access'
+import type { ViewContext } from '@/types/people/access'
 import { FLOATING_ADD_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 // Loaded when the chat opens
 const FloatingChat = dynamic(
-  () => import('@/composites/search/assistant/FloatingChat').then((module) => module.FloatingChat),
+  () => import('@/composites/search/assistant/chat/FloatingChat').then((module) => module.FloatingChat),
   { ssr: false }
 )
 

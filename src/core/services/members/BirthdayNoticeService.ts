@@ -4,7 +4,7 @@ import { prisma } from '@/core/lib/db'
 import { birthdaysBetween } from '@/core/services/calendar/projections/people'
 import { notify } from '@/core/services/system/NotificationService'
 import type { Prisma } from '@prisma/client'
-import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/hierarchy'
+import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
 import { NOTIFICATION_KINDS } from '@/utils/constants/notifications'
 import { endOfDay, startOfDay } from '@/utils/format/time/days'
 

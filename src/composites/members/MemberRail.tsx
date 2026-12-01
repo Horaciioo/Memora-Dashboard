@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { InlineText } from '@/components/structures/inline/InlineText'
 import { FunctionEmblems, RoleGlyph } from '@/composites/members/MemberBadges'
 import { MEMBER_STATUS_REGISTRY } from '@/declarations/access/roles'
@@ -9,9 +9,9 @@ import { MEMBER_ADMIN_COPY } from '@/declarations/members/admin'
 import { MEMBER_COPY } from '@/declarations/members/copy'
 import { MEMBER_BLOCK, MEMBER_FILE } from '@/declarations/ui/blocks'
 import { ACTION_COPY } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
-import type { MemberSummary } from '@/types/members'
-import { MemberStatuses } from '@/utils/constants/hierarchy'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { MemberSummary } from '@/types/people/members'
+import { MemberStatuses } from '@/utils/constants/access/hierarchy'
 
 // Ends of a PIM
 const ERASED_STATUSES: string[] = [MemberStatuses.Dismissed, MemberStatuses.Resigned]

@@ -1,9 +1,9 @@
 import { apiGet, apiPatch } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { TASK_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/task'
-import type { FieldDefinition, FieldOption } from '@/types/forms'
-import type { TaskSummary } from '@/types/work'
-import { fillTemplate } from '@/utils/format/strings'
+import type { FieldDefinition, FieldOption } from '@/types/content/forms'
+import type { TaskSummary } from '@/types/organisation/work'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 /**
  * Way a property is asked

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 
 import type { AbsenceAutopilot } from '@/declarations/absences/demo'
-import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/workflow'
+import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/organisation/workflow'
 
 /**
  * Gestures the autopilot makes on the declaration

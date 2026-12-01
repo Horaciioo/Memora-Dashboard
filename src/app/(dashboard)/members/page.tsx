@@ -1,6 +1,6 @@
 import { forbidden } from 'next/navigation'
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { isListedRole } from '@/core/lib/members/arrange'
 import { MembersPanel } from '@/composites/members/MembersPanel'
 import { rowsToOptions } from '@/core/lib/forms/options'
@@ -12,8 +12,8 @@ import { withTwitchBanners } from '@/core/services/platforms/TwitchBannerService
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { MEMBER_COPY } from '@/declarations/members/copy'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import { GONE_MEMBER_STATUSES } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
+import { GONE_MEMBER_STATUSES } from '@/utils/constants/access/hierarchy'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: MEMBER_COPY.title }
 

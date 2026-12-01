@@ -4,8 +4,8 @@ import {
   THEME_REGISTRY,
 } from '@/declarations/access/preferences'
 import type { ColorVisionMode, FontScale, ThemePreference } from '@/declarations/access/preferences'
-import type { DisplayPreferences } from '@/types/auth'
-import type { FieldDefinition } from '@/types/forms'
+import type { DisplayPreferences } from '@/types/people/auth'
+import type { FieldDefinition } from '@/types/content/forms'
 import { ONBOARDING_FIELD_COPY } from '@/declarations/onboarding/copy'
 import { toOptions } from '@/core/lib/forms/options'
 

@@ -1,5 +1,5 @@
 import { SETTINGS_TIPS } from '@/declarations/ui/variants'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 
 export interface TipListProps {
   items: readonly string[]

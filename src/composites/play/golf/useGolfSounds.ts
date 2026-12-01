@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 
 import { playGolfSound, playPowerChime } from '@/composites/play/golf/sound'
 import type { GolfCue, GolfCueKind } from '@/core/hooks/interaction/golf/useGolfPowerCue'
-import { preloadSounds } from '@/core/lib/play/sounds'
+import { preloadSounds } from '@/core/lib/play/visuals/sounds'
 import type { GolfBoardState } from '@/core/lib/play/golf'
 import { GOLF_POWER_SOUNDS, GOLF_SOUNDS } from '@/declarations/play/golf/sounds'
 import type { GolfSoundName } from '@/declarations/play/golf/sounds'

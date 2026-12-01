@@ -6,7 +6,7 @@ import { useMutation as useQueryMutation } from '@tanstack/react-query'
 import { ApiClientError, messageOf } from '@/core/lib/api/client'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
 import type { FeedbackTitle } from '@/declarations/ui/copy'
-import type { FieldIssue } from '@/types/forms'
+import type { FieldIssue } from '@/types/content/forms'
 
 /**
  * Shared mutation state of every domain hook

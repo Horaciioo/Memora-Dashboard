@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 
 import { findVisibleBeacon } from '@/core/lib/beacons'
 import { NUDGE_SETTINGS } from '@/declarations/configurations/settings'
-import { HOME_BEACON, HOP_ATTRIBUTE } from '@/declarations/ui/beacons'
+import { HOME_BEACON, HOP_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 
 /**
  * Point beside an entry

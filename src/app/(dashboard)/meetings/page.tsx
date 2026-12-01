@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
-import { MeetingsBoard } from '@/composites/work/MeetingsBoard'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
+import { MeetingsBoard } from '@/composites/work/meetings/MeetingsBoard'
 import { busySlots, withBusy } from '@/core/services/calendar/BusyService'
 import { listMeetings, meetingFields } from '@/core/services/work/MeetingService'
 import { boardColumns, projectOptions, youtuberOptions } from '@/core/services/work/shared'
@@ -8,8 +8,8 @@ import { workViewer } from '@/core/services/work/visibility'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
 import { MEETING_COPY } from '@/declarations/work/copy'
-import { Permissions } from '@/utils/constants/permissions'
-import { WorkflowScopes } from '@/utils/constants/workflow'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { WorkflowScopes } from '@/utils/constants/organisation/workflow'
 
 export const metadata: Metadata = { title: MEETING_COPY.title }
 

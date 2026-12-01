@@ -3,13 +3,13 @@
 import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
 import { ReinforcementTag } from '@/composites/lives/coordination/ReinforcementTag'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { useDragAndDrop } from '@/core/hooks/interaction/gestures/useDragAndDrop'
 import { ATTENDANCE_STATUS_REGISTRY } from '@/declarations/calendar/registries'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { accentVars } from '@/declarations/ui/theme'
 import {
   BOARD_STYLES,
@@ -19,9 +19,9 @@ import {
 } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 import { formatClock } from '@/utils/format/time/dates'
-import type { AttendancePerson, CalendarEntry } from '@/types/calendar'
-import { AttendanceStatuses } from '@/utils/constants/workflow'
-import type { AttendanceStatusName } from '@/utils/constants/workflow'
+import type { AttendancePerson, CalendarEntry } from '@/types/organisation/calendar'
+import { AttendanceStatuses } from '@/utils/constants/organisation/workflow'
+import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 
 export interface AttendanceRosterProps {
   entry: CalendarEntry

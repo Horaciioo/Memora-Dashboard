@@ -3,11 +3,11 @@ import type { MouseEvent } from 'react'
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { PLAY_CHAT_EVENTS } from '@/declarations/play'
 import { PLAY_CHAT_UI, PLAY_CHAT_VERBS } from '@/declarations/ui/variants'
-import type { PlayMessageView } from '@/types/play'
+import type { PlayMessageView } from '@/types/games/play'
 import { cn } from '@/utils/classnames'
-import { PlayMessageKinds } from '@/utils/constants/play'
+import { PlayMessageKinds } from '@/utils/constants/games/play'
 import { MINUTE_MS } from '@/utils/constants/time'
-import { formatClock } from '@/utils/format/modview'
+import { formatClock } from '@/utils/format/domains/modview'
 
 // Lines from one author within this gap share a header
 const GROUP_GAP_MS = 5 * MINUTE_MS

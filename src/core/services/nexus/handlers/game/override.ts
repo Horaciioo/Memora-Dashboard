@@ -2,11 +2,11 @@ import 'server-only'
 
 import { prisma } from '@/core/lib/db'
 import { conflict } from '@/core/lib/errors'
-import { signalPlay } from '@/core/lib/play/signal'
+import { signalPlay } from '@/core/lib/play/visuals/signal'
 import { undo } from '@/core/services/nexus/handlers/db/rollback'
 import { assertCapable, gameOf } from '@/core/services/nexus/handlers/game/shared'
 import type { NexusHandler } from '@/core/services/nexus/handlers/types'
-import { kickPlayer } from '@/core/services/play/LobbyService'
+import { kickPlayer } from '@/core/services/play/room/LobbyService'
 import { GAME_COPY } from '@/declarations/nexus/modulesCopy'
 
 // Seat of a player at a game

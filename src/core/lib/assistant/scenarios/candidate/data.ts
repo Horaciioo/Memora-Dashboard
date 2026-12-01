@@ -1,9 +1,9 @@
 import { apiGet, apiPatch } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { CANDIDATE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/candidate'
-import type { CandidateView } from '@/types/recruitment'
-import type { FieldDefinition, FieldOption } from '@/types/forms'
-import { fillTemplate } from '@/utils/format/strings'
+import type { CandidateView } from '@/types/organisation/recruitment'
+import type { FieldDefinition, FieldOption } from '@/types/content/forms'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 // Properties asked as a list of members
 export type SeatKind = 'recruiters' | 'observers'

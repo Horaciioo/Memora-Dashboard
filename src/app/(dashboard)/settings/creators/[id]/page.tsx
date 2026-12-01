@@ -2,7 +2,7 @@ import { withTwitchBanners } from '@/core/services/platforms/TwitchBannerService
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Status } from '@/components/elements/display/Status'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { CreatorFile } from '@/composites/reference/CreatorFile'
 import { prisma } from '@/core/lib/db'
 import { readAdministration } from '@/core/services/auth/LeadService'
@@ -13,7 +13,7 @@ import { requirePermission } from '@/core/wrappers/requireUser'
 import { REFERENCE_COPY, REFERENCE_FIELD_COPY } from '@/declarations/reference/copy'
 
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * Read one creator

@@ -4,7 +4,7 @@ import { prisma } from '@/core/lib/db'
 import { ECHO_DECK, answerOf, echoSettingsOf } from '@/core/lib/play/echo'
 import type { EchoDeal } from '@/core/lib/play/echo'
 import { ECHO_SETTINGS, ECHO_SYMBOLS } from '@/declarations/play'
-import type { EngineSession } from '@/types/play'
+import type { EngineSession } from '@/types/games/play'
 
 /**
  * Board of an Echo game, cards are public so every reader sees the same

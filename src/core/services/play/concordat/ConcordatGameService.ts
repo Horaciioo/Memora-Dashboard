@@ -19,7 +19,7 @@ import {
   sharedBoardOf,
 } from '@/core/lib/play/concordat'
 import type { ConcordatBoard } from '@/core/lib/play/concordat'
-import { signalPlay } from '@/core/lib/play/signal'
+import { signalPlay } from '@/core/lib/play/visuals/signal'
 import { databaseHost, PROCESS_OWNER } from '@/core/services/play/concordat/ConcordatHost'
 import {
   loopOf,
@@ -37,10 +37,10 @@ import {
 import { CONCORDAT, CONCORDAT_ERRORS, CONCORDAT_REFUSALS } from '@/declarations/play'
 import { PLAY_ERRORS } from '@/declarations/play/copy'
 import { CONCORDAT_SIZE_STYLES } from '@/declarations/play/concordat/settings'
-import type { EngineSession, EngineStep } from '@/types/play'
-import type { ConcordatMap, ConcordatState } from '@/types/concordat'
-import { CONCORDAT_RANDOM_STYLE, ConcordatPhases } from '@/utils/constants/concordat'
-import type { ConcordatBotLevelName } from '@/utils/constants/concordat'
+import type { EngineSession, EngineStep } from '@/types/games/play'
+import type { ConcordatMap, ConcordatState } from '@/types/games/concordat'
+import { CONCORDAT_RANDOM_STYLE, ConcordatPhases } from '@/utils/constants/games/concordat'
+import type { ConcordatBotLevelName } from '@/utils/constants/games/concordat'
 import { SECOND_MS } from '@/utils/constants/time'
 
 // Revisions jump when a game is restored, readers start over

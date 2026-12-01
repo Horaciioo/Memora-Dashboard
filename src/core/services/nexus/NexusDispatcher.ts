@@ -31,8 +31,8 @@ import type {
 import type { NexusCommand, NexusOutputForm } from '@/declarations/nexus/commands/types'
 import { NEXUS_COPY } from '@/declarations/nexus/copy'
 import { NEXUS_COMMANDS, NEXUS_SESSION } from '@/declarations/nexus/settings'
-import type { Environment } from '@/types/infrastructure'
-import { ErrorCodes } from '@/utils/constants/errors'
+import type { Environment } from '@/types/system/infrastructure'
+import { ErrorCodes } from '@/utils/constants/platform/errors'
 import type { NexusSession, Prisma } from '@prisma/client'
 
 /**

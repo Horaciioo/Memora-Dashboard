@@ -2,8 +2,8 @@ import { decryptField } from '@/core/lib/crypto'
 import { allowedActions } from '@/core/lib/unban/actions'
 import { summarizeVotes } from '@/core/lib/unban/votes'
 import { readAnswers } from '@/core/lib/unban/answers'
-import type { UnbanCaller } from '@/core/services/unban/requests/caller'
-import type { UnbanPerson, UnbanRequestDetail, UnbanRequestItem } from '@/types/unban'
+import type { UnbanCaller } from '@/core/services/unban/requests/submission/caller'
+import type { UnbanPerson, UnbanRequestDetail, UnbanRequestItem } from '@/types/live/unban'
 import type { Prisma } from '@prisma/client'
 
 // Member columns shown beside a request

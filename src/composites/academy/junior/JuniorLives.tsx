@@ -1,14 +1,14 @@
 'use client'
 
-import { DotMark } from '@/components/elements/display/Dotted'
+import { DotMark } from '@/components/elements/display/text/Dotted'
 import { Status } from '@/components/elements/display/Status'
 import { useJuniorState } from '@/composites/academy/junior/JuniorFileContext'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { PRESENCE_OUTCOME_REGISTRY } from '@/declarations/academy/registries'
 import { LIVE_PLATFORM_REGISTRY } from '@/declarations/lives/registries'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { ACCOMPANIED_LIVES, LIST_STYLES } from '@/declarations/ui/variants'
-import { PresenceOutcomes } from '@/utils/constants/workflow'
+import { PresenceOutcomes } from '@/utils/constants/organisation/workflow'
 import { formatDay, formatHourMark } from '@/utils/format/time/dates'
 
 /**

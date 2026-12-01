@@ -17,7 +17,7 @@ import { FeatureModes, rootsOfSection } from '@/declarations/features'
 import type { FeatureModeName } from '@/declarations/features'
 import { FEATURE_COPY, FEATURE_SECTIONS } from '@/declarations/features/copy'
 import { FEATURE_STYLES } from '@/declarations/ui/variants'
-import type { FeatureRow } from '@/types/features'
+import type { FeatureRow } from '@/types/content/features'
 
 export interface FeatureConsoleProps {
   initialRows: FeatureRow[]

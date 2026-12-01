@@ -9,7 +9,7 @@ import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { EXERCISE_SETTINGS } from '@/declarations/configurations/settings'
 import { EXERCISE_COPY } from '@/declarations/recruitment/exerciseCopy'
-import type { ExerciseLinkView } from '@/types/recruitment'
+import type { ExerciseLinkView } from '@/types/organisation/recruitment'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**

@@ -3,11 +3,11 @@
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
-import { FilterBar, type FilterDefinition } from '@/components/structures/data/FilterBar'
-import { RowList, type RowListGroup } from '@/components/structures/data/RowList'
+import { FilterBar, type FilterDefinition } from '@/components/structures/data/lists/FilterBar'
+import { RowList, type RowListGroup } from '@/components/structures/data/lists/RowList'
 import {
   useAcademyHistory,
   type AcademyHistoryFilters,

@@ -1,8 +1,8 @@
 import 'server-only'
 
-import { promotionPeriods, toPeriodInput } from '@/core/lib/academy/periods'
+import { promotionPeriods, toPeriodInput } from '@/core/lib/academy/periods/periods'
 import { prisma } from '@/core/lib/db'
-import type { PeriodView } from '@/types/academy'
+import type { PeriodView } from '@/types/training/academy'
 
 /**
  * Read the dated periods of a promotion

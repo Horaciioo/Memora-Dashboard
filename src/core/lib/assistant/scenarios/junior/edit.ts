@@ -4,8 +4,8 @@ import { failure } from '@/core/lib/assistant/scenarios/failure'
 import { optionsOf, readDossier } from '@/core/lib/assistant/scenarios/junior/data'
 import { JUNIOR_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/junior'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
-import type { ScenarioChoice, ScenarioStep } from '@/types/scenario'
-import { fillTemplate, foldText } from '@/utils/format/strings'
+import type { ScenarioChoice, ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate, foldText } from '@/utils/format/text/strings'
 
 // What a referent or a responsable may change on the file, the status is a human's decision
 const PROPS = [

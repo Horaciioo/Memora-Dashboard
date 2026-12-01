@@ -8,9 +8,9 @@ import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { REFERENCE_COPY } from '@/declarations/reference/copy'
 import { referenceSection } from '@/declarations/reference/sections'
 import { feedbackTitle } from '@/declarations/ui/copy'
-import type { FieldIssue, FormValues } from '@/types/forms'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
 import type { ReferenceKey } from '@/declarations/reference/sections'
-import type { ReferenceRow } from '@/types/reference'
+import type { ReferenceRow } from '@/types/content/reference'
 
 /**
  * Reference collection state and mutations

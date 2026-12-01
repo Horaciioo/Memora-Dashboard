@@ -4,9 +4,9 @@ import { PlayMedal } from '@/composites/play/shared/PlayMedal'
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { fillPlayMessage, PLAY_LEADER_METRICS } from '@/declarations/play'
 import type { PlayLeaderMetric } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_LEADER_BLOCKS, PLAY_LEADER_PODIUM } from '@/declarations/ui/variants'
-import type { PlayLeader } from '@/types/play'
+import type { PlayLeader } from '@/types/games/play'
 import { cn } from '@/utils/classnames'
 
 // Places left to right, the winner in the middle

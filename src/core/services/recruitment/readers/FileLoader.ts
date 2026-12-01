@@ -2,7 +2,7 @@ import 'server-only'
 
 import { commentFields } from '@/core/lib/forms/commentFields'
 
-import { bannedIdentifiers } from '@/core/services/recruitment/BanService'
+import { bannedIdentifiers } from '@/core/services/recruitment/candidates/BanService'
 import { isObserver } from '@/core/services/recruitment/observers/ObserverReader'
 import { maskForObserver } from '@/core/services/recruitment/observers/ObserverMask'
 import {
@@ -12,13 +12,13 @@ import {
   sessionFields,
   stepFields,
 } from '@/core/services/recruitment'
-import { readRecordTreeActivity } from '@/core/services/system/ActivityService'
-import type { ActivityEntry } from '@/core/services/system/ActivityService'
-import { JOURNAL_FILES } from '@/core/services/system/FileJournal'
+import { readRecordTreeActivity } from '@/core/services/system/activity/ActivityService'
+import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
+import { JOURNAL_FILES } from '@/core/services/system/files/FileJournal'
 import type { RecruitmentGuard } from '@/core/wrappers/requireRecruitment'
-import type { RecruitmentDetail, RecruitmentFields, RecruitmentRights } from '@/types/recruitment'
-import { LEADERSHIP_ROLES } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
+import type { RecruitmentDetail, RecruitmentFields, RecruitmentRights } from '@/types/organisation/recruitment'
+import { LEADERSHIP_ROLES } from '@/utils/constants/access/hierarchy'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * One recruitment file as a page renders it

@@ -3,8 +3,8 @@ import 'server-only'
 import type { Prisma } from '@prisma/client'
 
 import { prisma } from '@/core/lib/db'
-import { levelOf } from '@/core/lib/play/levels'
-import type { PlayActivityView } from '@/types/play'
+import { levelOf } from '@/core/lib/play/progress/levels'
+import type { PlayActivityView } from '@/types/games/play'
 
 // Lines the bell keeps in view
 const ACTIVITY_SIZE = 30

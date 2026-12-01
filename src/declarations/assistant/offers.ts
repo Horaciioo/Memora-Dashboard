@@ -1,7 +1,7 @@
 import { ROUTES } from '@/declarations/navigation'
-import type { ScenarioId } from '@/types/scenario'
-import { WorkflowScopes } from '@/utils/constants/workflow'
-import type { WorkflowScopeName } from '@/utils/constants/workflow'
+import type { ScenarioId } from '@/types/organisation/scenario'
+import { WorkflowScopes } from '@/utils/constants/organisation/workflow'
+import type { WorkflowScopeName } from '@/utils/constants/organisation/workflow'
 
 /**
  * What Memora offers on a page

@@ -1,15 +1,15 @@
-import { disband } from '@/core/lib/play/concordat/sim/attack'
+import { disband } from '@/core/lib/play/concordat/sim/combat/attack'
 import { alliesOf, clearTie, setTie, tieKindOf } from '@/core/lib/play/concordat/diplomacy/ties'
 import { emit } from '@/core/lib/play/concordat/sim/emit'
 import { openTradeRoutes } from '@/core/lib/play/concordat/trade/open'
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent, ConcordatOffer, ConcordatState } from '@/types/concordat'
+import type { ConcordatIntent, ConcordatOffer, ConcordatState } from '@/types/games/concordat'
 import {
   CONCORDAT_OFFER_ORDER,
   ConcordatOfferKinds,
   ConcordatTies,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 const { diplomacy } = CONCORDAT
 

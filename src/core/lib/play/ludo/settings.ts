@@ -1,6 +1,6 @@
 import type { Prisma } from '@prisma/client'
 
-import { clampToRange, readBodyInteger } from '@/core/lib/play/parse'
+import { clampToRange, readBodyInteger } from '@/core/lib/play/words/parse'
 import { LUDO_SETTINGS, LudoEndings } from '@/declarations/play/ludo/settings'
 import type { LudoEndingName, LudoExitRule, LudoRuleName } from '@/declarations/play/ludo/settings'
 

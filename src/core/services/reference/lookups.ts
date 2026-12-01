@@ -4,7 +4,7 @@ import { cache } from 'react'
 
 import { prisma } from '@/core/lib/db'
 import { ADMINISTRATION_ROLES } from '@/declarations/access/roles'
-import { GONE_MEMBER_STATUSES } from '@/utils/constants/hierarchy'
+import { GONE_MEMBER_STATUSES } from '@/utils/constants/access/hierarchy'
 import type { Account, Division, JobFunction, Priority, Youtuber } from '@prisma/client'
 
 /**

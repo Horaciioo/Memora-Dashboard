@@ -1,6 +1,6 @@
-import { MODVIEW_TEAM_COPY } from '@/declarations/modview/watch'
+import { MODVIEW_TEAM_COPY } from '@/declarations/modview/settings/watch'
 import type { MenuItem } from '@/managers/front-end'
-import type { LivePerson } from '@/types/lives'
+import type { LivePerson } from '@/types/live/lives'
 
 /**
  * What the Mod View may do with one teammate

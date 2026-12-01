@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import type { FC, ReactNode } from 'react'
 import { RampStops } from '@/components/elements/display/glyphs/RampStops'
-import { SCENE_RAMP } from '@/declarations/ui/ramps'
+import { SCENE_RAMP } from '@/declarations/ui/decor/ramps'
 
 export interface EmptyStateIllustrationProps {
   className?: string

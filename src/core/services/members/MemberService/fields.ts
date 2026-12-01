@@ -9,11 +9,11 @@ import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { FORM_GROUPS } from '@/declarations/ui/copy'
 import { MEMBER_FIELD_COPY, MEMBER_FIELD_INFO } from '@/declarations/members/copy'
 import { LANGUAGE_OPTIONS, timezoneOptions } from '@/declarations/system/locales'
-import type { FieldDefinition } from '@/types/forms'
-import { MemberStatuses } from '@/utils/constants/hierarchy'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import { FunctionKinds } from '@/utils/constants/workflow'
-import type { FunctionKindName } from '@/utils/constants/workflow'
+import type { FieldDefinition } from '@/types/content/forms'
+import { MemberStatuses } from '@/utils/constants/access/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
+import { FunctionKinds } from '@/utils/constants/organisation/workflow'
+import type { FunctionKindName } from '@/utils/constants/organisation/workflow'
 import {
   BELOW_LEAD_ROLES,
   LEGACY_FUNCTION_NAMES,

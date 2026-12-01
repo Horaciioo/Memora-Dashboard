@@ -7,9 +7,9 @@ import { ModWindow, WindowEmpty } from '@/composites/modview/ModWindow'
 import { useWindowChrome } from '@/composites/modview/workspace/WindowChrome'
 import { useTwitchLatency } from '@/core/hooks/interaction/state/moderation/useTwitchLatency'
 import { MODVIEW_COPY } from '@/declarations/modview/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_STREAM } from '@/declarations/ui/variants'
-import type { ModViewState } from '@/types/modview'
+import type { ModViewState } from '@/types/live/modview'
 
 export interface StreamWindowProps {
   state: ModViewState

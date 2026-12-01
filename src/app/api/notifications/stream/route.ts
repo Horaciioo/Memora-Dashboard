@@ -1,5 +1,5 @@
 import { createStreamRoute } from '@/core/lib/http/route'
-import { liveStreamOf } from '@/core/lib/lives/stream'
+import { liveStreamOf } from '@/core/lib/lives/chat/stream'
 import {
   NOTIFICATION_STREAM_EVENTS,
   NOTIFICATION_TOPICS,

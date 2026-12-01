@@ -3,11 +3,11 @@
 import { useState } from 'react'
 
 import { SegmentedControl } from '@/components/elements/actions/SegmentedControl'
-import { DataTable } from '@/components/structures/data/DataTable'
+import { DataTable } from '@/components/structures/data/lists/DataTable'
 import { REGISTRY_COLUMNS } from '@/composites/system/pages/registryColumns'
 import { PAGE_REGISTRY_COPY } from '@/declarations/pages/copy'
 import { PAGE_REGISTRY_STYLES } from '@/declarations/ui/variants'
-import type { PageRegistryRow } from '@/types/pages'
+import type { PageRegistryRow } from '@/types/content/pages'
 
 export interface PageRegistryProps {
   rows: PageRegistryRow[]

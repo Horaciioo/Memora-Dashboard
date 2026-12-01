@@ -8,8 +8,8 @@ import { TOUR_SETTINGS } from '@/declarations/configurations/settings'
 import { PICKER_COPY } from '@/declarations/ui/copy'
 import { DATE_LOCALE } from '@/declarations/ui/dates'
 import { TOUR_CHAT } from '@/declarations/ui/variants'
-import type { FieldOption } from '@/types/forms'
-import { capitalizeFirstLetter } from '@/utils/format/strings'
+import type { FieldOption } from '@/types/content/forms'
+import { capitalizeFirstLetter } from '@/utils/format/text/strings'
 
 export interface BirthdayPickerProps {
   // ISO day once the three parts are chosen, else ''

@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 
 import { PlayMeMenu } from '@/composites/play/mobile/PlayMeMenu'
 import { LevelFrame } from '@/composites/play/skin/LevelFrame'
-import { usePlayProfile } from '@/core/hooks/data/play/usePlayProfile'
+import { usePlayProfile } from '@/core/hooks/data/play/progress/usePlayProfile'
 import { useOutsideDismiss } from '@/core/hooks/interaction/layout/overlay/useOutsideDismiss'
 import { levelShare } from '@/core/lib/play'
 import { fillPlayMessage, PLAY_CARD_COPY, PLAY_HOME_COPY } from '@/declarations/play'

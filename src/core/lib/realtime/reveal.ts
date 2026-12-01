@@ -1,4 +1,4 @@
-import { REALTIME_SETTINGS } from '@/declarations/system/realtime'
+import { REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
 import { PRESENCE_STYLES } from '@/declarations/ui/variants'
 
 /**

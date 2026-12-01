@@ -1,9 +1,9 @@
 export { candidateFields, proseFields, sessionFields, stepFields } from './fields'
 export { candidateSession, reachableSession, stepSession } from './reach'
 export { listSessions, readSession } from './readers/SessionReader'
-export { listAcceptedCandidates } from './AcceptedService'
+export { listAcceptedCandidates } from './candidates/AcceptedService'
 export { closeSession } from './ClosureService'
-export { createSession, removeSession, saveInstructions, updateSession } from './SessionService'
+export { createSession, removeSession, saveInstructions, updateSession } from './interviews/SessionService'
 export {
   createCandidate,
   findCandidateFile,
@@ -13,6 +13,6 @@ export {
   removeCandidate,
   saveReview,
   updateCandidate,
-} from './CandidateService'
+} from './candidates/CandidateService'
 export { addComment, commentSubject, pinComment, removeComment } from './comments/CommentService'
-export { createStep, removeStep, setStepDone, updateStep } from './StepService'
+export { createStep, removeStep, setStepDone, updateStep } from './interviews/StepService'

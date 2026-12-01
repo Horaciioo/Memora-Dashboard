@@ -13,8 +13,8 @@ import { TRAINING_STATUS_REGISTRY } from '@/declarations/academy/registries'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
 
 import { LIST_STYLES } from '@/declarations/ui/variants'
-import type { MyTrainingView } from '@/types/academy'
-import { TrainingStatuses } from '@/utils/constants/hierarchy'
+import type { MyTrainingView } from '@/types/training/academy'
+import { TrainingStatuses } from '@/utils/constants/access/hierarchy'
 
 export interface TrainingsPanelProps {
   initialTrainings: MyTrainingView[]

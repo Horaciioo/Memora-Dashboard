@@ -6,7 +6,7 @@ import { Button } from '@/components/elements/actions/Button'
 import { FloatingAdd } from '@/composites/search/assistant/FloatingAdd'
 import { ASSISTANT_OFFERS } from '@/declarations/assistant/offers'
 import { SelectMenu } from '@/components/elements/forms/selects/SelectMenu'
-import { SearchFold } from '@/components/structures/data/SearchFold'
+import { SearchFold } from '@/components/structures/data/lists/SearchFold'
 import { EventBarLayer } from '@/composites/calendar/EventBarLayer'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
 import { Dialog } from '@/components/structures/overlays/Dialog'
@@ -50,17 +50,17 @@ import {
 } from '@/declarations/calendar/registries'
 import { CALENDAR_SETTINGS } from '@/declarations/configurations/settings'
 import { ACTION_COPY, PAGE_OPTIONS_COPY } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { accentPaint, accentVars } from '@/declarations/ui/theme'
 import { CALENDAR_MOBILE, CALENDAR_STYLES } from '@/declarations/ui/variants'
-import type { CalendarEntry } from '@/types/calendar'
-import type { FieldDefinition, FieldOption, FormValues } from '@/types/forms'
+import type { CalendarEntry } from '@/types/organisation/calendar'
+import type { FieldDefinition, FieldOption, FormValues } from '@/types/content/forms'
 import { cn } from '@/utils/classnames'
 import { GUIDE_BEACONS } from '@/declarations/academy/guides'
-import { BEACON_ATTRIBUTE } from '@/declarations/ui/beacons'
-import { CalendarKinds } from '@/utils/constants/workflow'
-import type { CalendarLayerName } from '@/utils/constants/workflow'
-import type { CalendarUnit } from '@/utils/format/calendar'
+import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
+import { CalendarKinds } from '@/utils/constants/organisation/workflow'
+import type { CalendarLayerName } from '@/utils/constants/organisation/workflow'
+import type { CalendarUnit } from '@/utils/format/domains/calendar'
 import {
   atMinute,
   coversDay,
@@ -77,7 +77,7 @@ import {
   toFieldValue,
   unitGrid,
   weekdayOf,
-} from '@/utils/format/calendar'
+} from '@/utils/format/domains/calendar'
 
 export interface CalendarBoardProps {
   // Form opened on arrival, with these values

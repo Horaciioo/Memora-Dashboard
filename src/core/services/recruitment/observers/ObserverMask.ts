@@ -1,5 +1,5 @@
 import { CANDIDATE_COPY } from '@/declarations/recruitment/candidateCopy'
-import type { CandidateView } from '@/types/recruitment'
+import type { CandidateView } from '@/types/organisation/recruitment'
 
 /**
  * Hide who a candidate is, and what the team wrote, from an observer

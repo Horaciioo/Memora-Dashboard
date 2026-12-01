@@ -1,10 +1,10 @@
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { FormPreviewPage } from '@/composites/unban/form/FormPreviewPage'
 import { youtuberOptions } from '@/core/services/work/shared'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
 import { UNBAN_SCREEN_COPY } from '@/declarations/unban/screen'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export interface UnbanEditScreenProps {
   // Creator the preview is drawn for, the first one otherwise

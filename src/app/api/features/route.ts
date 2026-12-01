@@ -4,7 +4,7 @@ import { listFeatureRows, resetFeatures, setFeatures } from '@/core/services/fea
 import { FeatureModes } from '@/declarations/features'
 import type { FeatureModeName } from '@/declarations/features'
 import { FEATURE_COPY } from '@/declarations/features/copy'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 // Positions a switch accepts
 const MODES: string[] = Object.values(FeatureModes)

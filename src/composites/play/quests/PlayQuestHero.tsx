@@ -1,8 +1,8 @@
 import { PlayQuestClaim } from '@/composites/play/quests/PlayQuestClaim'
 import type { QuestBoard } from '@/core/services/play'
 import { fillPlayMessage } from '@/declarations/play/copy'
-import { PLAY_QUEST_BONUS_KEY, PLAY_QUEST_COPY, PLAY_QUEST_RULES } from '@/declarations/play/quests'
-import { ICONS } from '@/declarations/ui/icons'
+import { PLAY_QUEST_BONUS_KEY, PLAY_QUEST_COPY, PLAY_QUEST_RULES } from '@/declarations/play/progress/quests'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_QUESTS } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

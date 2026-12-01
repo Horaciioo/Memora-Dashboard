@@ -4,7 +4,7 @@ import { useRecapAgenda } from '@/core/store/recapAgenda'
 import { RECAP_CHAPTERS } from '@/declarations/recap/chapters'
 import type { RecapChapterName } from '@/declarations/recap/chapters'
 import { INTELLIGENCE_COPY } from '@/declarations/intelligence/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { INTELLIGENCE_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

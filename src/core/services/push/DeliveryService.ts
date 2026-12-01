@@ -17,10 +17,10 @@ import {
 } from '@/declarations/notifications/categories'
 import { isPushConfigured } from '@/declarations/pwa/vapid'
 import type { PushPayload } from '@/declarations/pwa/worker'
-import { Availabilities } from '@/utils/constants/availability'
+import { Availabilities } from '@/utils/constants/organisation/availability'
 import type { NotificationKindName } from '@/utils/constants/notifications'
 import { NOTIFICATION_KINDS } from '@/utils/constants/notifications'
-import { PUSH_DELIVERY_STATUSES } from '@/utils/constants/push'
+import { PUSH_DELIVERY_STATUSES } from '@/utils/constants/platform/push'
 
 // Outcomes that close a delivery for good
 const SETTLED = [PUSH_DELIVERY_STATUSES.ids.Sent, PUSH_DELIVERY_STATUSES.ids.Expired]

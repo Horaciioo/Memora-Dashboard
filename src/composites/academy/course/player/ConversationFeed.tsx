@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { CONVERSATION_ROLES } from '@/declarations/academy/conversation'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import type { ConversationLine } from '@/declarations/academy/curriculum/types'

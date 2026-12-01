@@ -4,7 +4,7 @@ import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { isRealtimeOpen, requestRealtime } from '@/core/lib/realtime/socket'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
-import { REALTIME_OPS } from '@/declarations/system/realtime'
+import { REALTIME_OPS } from '@/declarations/system/infrastructure/realtime'
 
 /**
  * Send one move, through the socket when open, the board then pushed back

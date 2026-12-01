@@ -8,7 +8,7 @@ import { FILE_COPY } from '@/declarations/ui/copy'
 import { FILE_SETTINGS } from '@/declarations/configurations/settings'
 import { FILE_INPUT_STYLES } from '@/declarations/ui/variants'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
-import type { StorageBucket } from '@/types/storage'
+import type { StorageBucket } from '@/types/system/storage'
 import { cn } from '@/utils/classnames'
 
 export interface FileInputProps {

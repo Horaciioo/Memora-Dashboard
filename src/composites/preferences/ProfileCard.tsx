@@ -1,4 +1,4 @@
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { RoleGlyph } from '@/composites/members/MemberBadges'
 import { MEMBER_COPY } from '@/declarations/members/copy'
 import { MEMBER_BLOCK } from '@/declarations/ui/blocks'
@@ -6,9 +6,9 @@ import { PREFERENCES_COPY } from '@/declarations/preferences/copy'
 import { FIELD_COPY } from '@/declarations/ui/copy'
 import { DATE_COPY } from '@/declarations/ui/dates'
 import { PROFILE_CARD } from '@/declarations/ui/variants'
-import type { ProfileDetail } from '@/types/preferences'
+import type { ProfileDetail } from '@/types/people/preferences'
 import { cn } from '@/utils/classnames'
-import { MemberRoles } from '@/utils/constants/hierarchy'
+import { MemberRoles } from '@/utils/constants/access/hierarchy'
 import { formatDay, formatSince } from '@/utils/format/time/dates'
 
 export interface ProfileCardProps {

@@ -6,7 +6,7 @@ import { Button } from '@/components/elements/actions/Button'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
 import { FormDrawer } from '@/components/structures/overlays/FormDrawer'
 import type { ReviewDecisionInput } from '@/core/hooks/data/academy/useJuniorFile'
-import { decisionsFor } from '@/core/lib/academy/parkour'
+import { decisionsFor } from '@/core/lib/academy/journey/parkour'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import {
   PARKOUR_COPY,
@@ -16,10 +16,10 @@ import {
 } from '@/declarations/academy/parkour'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 import { REVIEW_CARD } from '@/declarations/ui/variants'
-import type { AcademyReviewView } from '@/types/academy'
-import type { FieldIssue } from '@/types/forms'
-import { AcademyStages, ReviewAdvices } from '@/utils/constants/hierarchy'
-import type { ReviewAdviceName } from '@/utils/constants/hierarchy'
+import type { AcademyReviewView } from '@/types/training/academy'
+import type { FieldIssue } from '@/types/content/forms'
+import { AcademyStages, ReviewAdvices } from '@/utils/constants/access/hierarchy'
+import type { ReviewAdviceName } from '@/utils/constants/access/hierarchy'
 
 // Look of the button giving each outcome
 const decisionVariant = (decision: ReviewAdviceName) =>

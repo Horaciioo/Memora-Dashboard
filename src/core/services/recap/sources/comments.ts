@@ -3,7 +3,7 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { RECAP_SETTINGS } from '@/declarations/configurations/settings'
 import type { NotificationTargetName } from '@/declarations/notifications/targets'
-import type { RecapContext, RecapDraft } from '@/types/recap'
+import type { RecapContext, RecapDraft } from '@/types/organisation/recap'
 import type { Prisma } from '@prisma/client'
 
 // Records the member is close to, each reached the way its page reaches it

@@ -1,4 +1,4 @@
-import type { PermissionName } from '@/utils/constants/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
  * What an intent does once understood

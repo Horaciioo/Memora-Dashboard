@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 // Scrambled order of the word, each tile leans its own way
 const TILTS = [-9, 6, -4, 10, -7, 5]

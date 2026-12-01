@@ -2,8 +2,8 @@ import { NAVAL_WEAPONS } from '@/declarations/play/naval/weapons'
 import type { NavalShip } from '@/core/lib/play/naval/fleet'
 import { isHitCode, NavalCodes, shotViewsOf, strikesOf } from '@/core/lib/play/naval/state'
 import type { NavalBoardState, NavalShotView } from '@/core/lib/play/naval/state'
-import { NavalPhases } from '@/utils/constants/play'
-import type { NavalPhaseName, NavalWeaponName } from '@/utils/constants/play'
+import { NavalPhases } from '@/utils/constants/games/play'
+import type { NavalPhaseName, NavalWeaponName } from '@/utils/constants/games/play'
 
 /**
  * Thing that happened between two boards, captains and matches by index

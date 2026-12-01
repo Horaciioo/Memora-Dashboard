@@ -10,9 +10,9 @@ import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
 import { ANNUAL_REVIEW_COPY, CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { entityFeedback } from '@/declarations/ui/copy'
-import type { AttendanceRoster, CalendarEntry } from '@/types/calendar'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import type { AttendanceStatusName } from '@/utils/constants/workflow'
+import type { AttendanceRoster, CalendarEntry } from '@/types/organisation/calendar'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 
 // What a slot gesture hands back: entries changed, open slots that went
 interface SlotResult {

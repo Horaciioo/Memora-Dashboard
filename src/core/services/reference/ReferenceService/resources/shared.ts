@@ -3,8 +3,8 @@ import { prisma } from '@/core/lib/db'
 import { conflict } from '@/core/lib/errors'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { REFERENCE_FIELD_COPY } from '@/declarations/reference/copy'
-import type { FieldDefinition, FormValues } from '@/types/forms'
-import type { ReferenceRow } from '@/types/reference'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
+import type { ReferenceRow } from '@/types/content/reference'
 
 /**
  * Operations backing one reference collection

@@ -1,4 +1,4 @@
-import { ConcordatSizes, ConcordatStyles } from '@/utils/constants/concordat'
+import { ConcordatSizes, ConcordatStyles } from '@/utils/constants/games/concordat'
 
 /**
  * Concordat hub: the world map painted behind the menu

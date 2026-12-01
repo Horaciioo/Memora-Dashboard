@@ -19,7 +19,7 @@ import { SceneExercise } from '@/composites/academy/course/exercises/SceneExerci
 import { SimulationExercise } from '@/composites/academy/course/exercises/SimulationExercise'
 import type { ExerciseViewProps } from '@/composites/academy/course/types'
 import type { CourseRun } from '@/core/hooks/data/academy/useCourse'
-import type { CourseStep } from '@/core/lib/academy/courseSteps'
+import type { CourseStep } from '@/core/lib/academy/training/courseSteps'
 import { isExercise } from '@/declarations/academy/curriculum'
 import type {
   ExerciseBlock,

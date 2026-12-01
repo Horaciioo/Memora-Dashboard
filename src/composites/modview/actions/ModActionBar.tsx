@@ -6,13 +6,13 @@ import { actionMenuItems } from '@/composites/modview/actions/actionMenu'
 import type { GateCheck } from '@/composites/modview/types'
 import { actionFace, actionIntent, actionLabel } from '@/core/lib/modview/actions'
 import type { ActionTarget } from '@/core/lib/modview/actions'
-import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actionCopy'
-import { MODVIEW_ACTION_KINDS, MODVIEW_ACTION_LIMITS } from '@/declarations/modview/actions'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actions/actionCopy'
+import { MODVIEW_ACTION_KINDS, MODVIEW_ACTION_LIMITS } from '@/declarations/modview/actions/actions'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_ACTION } from '@/declarations/ui/variants'
 import { useMenu } from '@/managers/front-end'
-import type { ModActionConfig } from '@/types/modview'
+import type { ModActionConfig } from '@/types/live/modview'
 
 export interface ModActionBarProps {
   actions: ModActionConfig[]

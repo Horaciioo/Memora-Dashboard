@@ -18,13 +18,13 @@ import type {
   ConcordatMap,
   ConcordatSample,
   ConcordatState,
-} from '@/types/concordat'
-import { CONCORDAT_WEAPONS } from '@/utils/constants/concordat'
+} from '@/types/games/concordat'
+import { CONCORDAT_WEAPONS } from '@/utils/constants/games/concordat'
 import type {
   ConcordatPhaseName,
   ConcordatPowerName,
   ConcordatWeaponName,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 // Protocol version of a board
 export const BOARD_VERSION = 3

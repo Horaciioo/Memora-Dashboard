@@ -7,8 +7,8 @@ import { apiDelete, apiGet, apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { MEMBER_ADMIN_COPY } from '@/declarations/members/admin'
-import type { MemberAdminState, MemberDeparture } from '@/types/members'
-import type { DepartureKindName } from '@/utils/constants/hierarchy'
+import type { MemberAdminState, MemberDeparture } from '@/types/people/members'
+import type { DepartureKindName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Heavy gestures of one moderator file

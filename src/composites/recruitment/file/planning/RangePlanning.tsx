@@ -6,8 +6,8 @@ import {
 } from '@/declarations/recruitment/planning'
 import type { PlanningPalette } from '@/declarations/recruitment/planning'
 import { WEEKDAY_LABELS } from '@/declarations/calendar/copy'
-import type { RangePlan } from '@/core/lib/recruitment/rangePlanning'
-import { minuteLabel, weekdayOf } from '@/utils/format/calendar'
+import type { RangePlan } from '@/core/lib/recruitment/interviews/rangePlanning'
+import { minuteLabel, weekdayOf } from '@/utils/format/domains/calendar'
 import { placeInLanes } from '@/utils/lanes'
 
 export interface RangePlanningProps {

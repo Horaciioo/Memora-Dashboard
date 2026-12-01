@@ -5,7 +5,7 @@ import { useState, useTransition } from 'react'
 
 import { claimQuestAction } from '@/app/(dashboard)/play/actions'
 import { usePlayCelebrationStore } from '@/core/store/play/playCelebration'
-import { PLAY_QUEST_COPY } from '@/declarations/play/quests'
+import { PLAY_QUEST_COPY } from '@/declarations/play/progress/quests'
 import { PLAY_QUESTS } from '@/declarations/ui/variants'
 
 /**

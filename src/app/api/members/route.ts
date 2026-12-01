@@ -8,8 +8,8 @@ import {
   listMembers,
   memberFields,
 } from '@/core/services/members/MemberService'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import { Permissions } from '@/utils/constants/permissions'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.MemberRead,

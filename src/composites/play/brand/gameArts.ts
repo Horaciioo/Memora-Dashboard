@@ -12,9 +12,9 @@ import { JumbleCardArt } from '@/composites/play/jumble/art/JumbleCardArt'
 import { LudoCardArt } from '@/composites/play/ludo/art/LudoCardArt'
 import { StopGoCardArt } from '@/composites/play/stopgo/art/StopGoCardArt'
 import { SuspensCardArt } from '@/composites/play/suspens/art/SuspensCardArt'
-import type { GameArtFrame } from '@/declarations/play/artFrames'
-import { PlayGames } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { GameArtFrame } from '@/declarations/play/art/artFrames'
+import { PlayGames } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Games drawn in their own direction, cut to a card or a tile

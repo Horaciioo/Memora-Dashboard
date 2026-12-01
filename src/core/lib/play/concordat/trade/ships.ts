@@ -8,12 +8,12 @@ import { seaAround, seaPath } from '@/core/lib/play/concordat/navy/path'
 import { nextRandom } from '@/core/lib/play/concordat/sim/rng'
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatBuilding, ConcordatShip, ConcordatState } from '@/types/concordat'
+import type { ConcordatBuilding, ConcordatShip, ConcordatState } from '@/types/games/concordat'
 import {
   ConcordatBuildingKinds,
   ConcordatShipKinds,
   ConcordatTies,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 const { ships: cargo } = CONCORDAT.trade
 

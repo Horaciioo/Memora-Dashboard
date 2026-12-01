@@ -2,32 +2,32 @@
 
 import type { ReactNode } from 'react'
 
-import { DiscordMessage } from '@/components/elements/display/DiscordMessage'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { DiscordMessage } from '@/components/elements/display/text/DiscordMessage'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { ChatFeed } from '@/composites/academy/course/player/ChatFeed'
-import { DemoBlock } from '@/composites/academy/course/blocks/DemoBlock'
-import { DiscordExampleBlock } from '@/composites/academy/course/blocks/DiscordExampleBlock'
+import { DemoBlock } from '@/composites/academy/course/blocks/examples/DemoBlock'
+import { DiscordExampleBlock } from '@/composites/academy/course/blocks/examples/DiscordExampleBlock'
 import { FocusBlock } from '@/composites/academy/course/blocks/FocusBlock'
-import { LadderBlock } from '@/composites/academy/course/blocks/LadderBlock'
-import { LiveconBlock } from '@/composites/academy/course/blocks/LiveconBlock'
-import { PanelStackBlock } from '@/composites/academy/course/blocks/PanelStackBlock'
-import { PillarsBlock } from '@/composites/academy/course/blocks/PillarsBlock'
-import { SeverityBlock } from '@/composites/academy/course/blocks/SeverityBlock'
-import { OrgChart } from '@/composites/academy/course/blocks/OrgChart'
+import { LadderBlock } from '@/composites/academy/course/blocks/diagrams/LadderBlock'
+import { LiveconBlock } from '@/composites/academy/course/blocks/diagrams/LiveconBlock'
+import { PanelStackBlock } from '@/composites/academy/course/blocks/diagrams/PanelStackBlock'
+import { PillarsBlock } from '@/composites/academy/course/blocks/diagrams/PillarsBlock'
+import { SeverityBlock } from '@/composites/academy/course/blocks/diagrams/SeverityBlock'
+import { OrgChart } from '@/composites/academy/course/blocks/diagrams/OrgChart'
 import { RolesBlock } from '@/composites/academy/course/blocks/RolesBlock'
 import { RulesBlock } from '@/composites/academy/course/blocks/RulesBlock'
 import { SanctionBox } from '@/composites/academy/course/judgement/SanctionBox'
 import { SanctionCompare } from '@/composites/academy/course/judgement/SanctionCompare'
-import { VoiceBlock } from '@/composites/academy/course/blocks/VoiceBlock'
-import { TourBlock } from '@/composites/academy/course/blocks/TourBlock'
+import { VoiceBlock } from '@/composites/academy/course/blocks/examples/VoiceBlock'
+import { TourBlock } from '@/composites/academy/course/blocks/examples/TourBlock'
 import {
   CompareBlock,
   DiagramBlock,
   KeyPointsBlock,
-} from '@/composites/academy/course/blocks/FigureBlocks'
+} from '@/composites/academy/course/blocks/diagrams/FigureBlocks'
 import type { ReadBlock as ReadBlockData } from '@/declarations/academy/curriculum/types'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import {
   COURSE_READ,
   COURSE_STRONG_TONES,

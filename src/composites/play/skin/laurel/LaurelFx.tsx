@@ -1,5 +1,5 @@
-import { orbitCountOf, polar, sparklePath } from '@/core/lib/play/laurel'
-import { LAUREL } from '@/declarations/play/laurel'
+import { orbitCountOf, polar, sparklePath } from '@/core/lib/play/progress/laurel'
+import { LAUREL } from '@/declarations/play/progress/laurel'
 
 export interface LaurelFxProps {
   stage: number

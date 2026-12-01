@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 import { isSafeHref } from '@/core/lib/pages'
 import { PAGE_EDITOR_COPY, PAGES_COPY } from '@/declarations/pages/copy'
-import type { PageDocument } from '@/types/pages'
+import type { PageDocument } from '@/types/content/pages'
 
 // Mark to wrapping tag
 const MARK_TAGS: Record<string, string> = {

@@ -6,8 +6,8 @@ import {
   readNode,
   readNumber,
 } from '@/declarations/configurations/readers'
-import { NavalQualities } from '@/utils/constants/play'
-import type { NavalTierName } from '@/utils/constants/play'
+import { NavalQualities } from '@/utils/constants/games/play'
+import type { NavalTierName } from '@/utils/constants/games/play'
 
 // Raw nodes
 const quality = readNode(naval.quality, 'play/naval.quality')

@@ -3,7 +3,7 @@ import 'server-only'
 import type { Logtail } from '@logtail/node'
 
 import type Sharding from '@/managers/infrastructure/Core/Sharding'
-import type { LogLevel, TelemetryConfig } from '@/types/infrastructure'
+import type { LogLevel, TelemetryConfig } from '@/types/system/infrastructure'
 
 /**
  * Telemetry manager

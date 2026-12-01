@@ -8,9 +8,9 @@ import {
 } from '@/core/lib/assistant/scenarios/junior/data'
 import { JUNIOR_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/junior'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
-import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/scenario'
-import { StepOwners } from '@/utils/constants/hierarchy'
-import { fillTemplate } from '@/utils/format/strings'
+import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
+import { StepOwners } from '@/utils/constants/access/hierarchy'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 // One junior found by the search
 interface Found {

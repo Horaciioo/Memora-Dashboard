@@ -6,13 +6,13 @@ import { notify } from '@/core/services/system/NotificationService'
 import { defaultState } from '@/core/services/work/shared'
 import { ANNUAL_REVIEW_COPY } from '@/declarations/calendar/copy'
 import { ROUTES } from '@/declarations/navigation'
-import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/hierarchy'
+import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
 import {
   AttendanceStatuses,
   CalendarKinds,
   WorkflowPhases,
   WorkflowScopes,
-} from '@/utils/constants/workflow'
+} from '@/utils/constants/organisation/workflow'
 import { wallToInstant } from '@/utils/format/time/zone'
 import { DAY_MS, MINUTE_MS } from '@/utils/constants/time'
 import { PROJECT_KEY } from '@/core/services/calendar/AnnualSlotService/shared'

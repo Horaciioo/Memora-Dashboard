@@ -1,8 +1,8 @@
-import type { LiveReport } from '@/core/lib/lives/report'
-import { Dotted } from '@/components/elements/display/Dotted'
+import type { LiveReport } from '@/core/lib/lives/reports/report'
+import { Dotted } from '@/components/elements/display/text/Dotted'
 import { LIVECON_FRISE_COLOURS, LIVE_REPORT_COPY } from '@/declarations/lives/moderation'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
-import { formatClock } from '@/utils/format/modview'
+import { formatClock } from '@/utils/format/domains/modview'
 
 export interface LevelFriseProps {
   levels: LiveReport['levels']

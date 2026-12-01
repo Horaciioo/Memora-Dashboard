@@ -2,7 +2,7 @@ import 'server-only'
 
 import adminIdentity from '@/configurations/system/admin-identity.json'
 import { readBoolean, readString } from '@/declarations/configurations/readers'
-import { MemberRoles, type MemberRoleName } from '@/utils/constants/hierarchy'
+import { MemberRoles, type MemberRoleName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Root administrator profile

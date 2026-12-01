@@ -1,6 +1,6 @@
 import { UnbanShell } from '@/composites/unban/public/UnbanShell'
 import { ONBOARDING_STYLES } from '@/declarations/ui/variants'
-import type { IntegrationCreator } from '@/types/onboarding'
+import type { IntegrationCreator } from '@/types/people/onboarding'
 
 export interface UnbanNoticeProps {
   title: string

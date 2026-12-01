@@ -1,8 +1,8 @@
 import { UNBAN_SETTINGS } from '@/declarations/configurations/settings'
 import { UNBAN_COPY } from '@/declarations/unban/copy'
-import { UnbanStatuses } from '@/utils/constants/unban'
+import { UnbanStatuses } from '@/utils/constants/live/unban'
 import { UNBAN_STATUS_REGISTRY } from '@/declarations/unban/registries'
-import type { FieldDefinition } from '@/types/forms'
+import type { FieldDefinition } from '@/types/content/forms'
 
 // Counter every write quotes
 export const UNBAN_VERSION_FIELD: FieldDefinition = {

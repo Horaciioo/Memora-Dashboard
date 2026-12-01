@@ -1,15 +1,15 @@
-import type { ParkourPhase } from '@/core/lib/academy/parkour'
+import type { ParkourPhase } from '@/core/lib/academy/journey/parkour'
 import { ACADEMY_FIELD_COPY } from '@/declarations/academy/copy'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import type { Tone } from '@/declarations/ui/theme'
-import type { FieldDefinition } from '@/types/forms'
-import { AcademyStages, DepartureKinds, ReviewAdvices } from '@/utils/constants/hierarchy'
+import type { FieldDefinition } from '@/types/content/forms'
+import { AcademyStages, DepartureKinds, ReviewAdvices } from '@/utils/constants/access/hierarchy'
 import type {
   AcademyStageName,
   DepartureKindName,
   ReviewAdviceName,
-} from '@/utils/constants/hierarchy'
+} from '@/utils/constants/access/hierarchy'
 
 /**
  * Name of the PIM automation

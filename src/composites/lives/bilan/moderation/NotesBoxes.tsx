@@ -1,9 +1,9 @@
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Section } from '@/components/structures/page/Section'
 import type { ModeratorOption } from '@/composites/lives/bilan/moderation/ModeratorPicker'
 import { BILAN_COPY } from '@/declarations/lives/bilan'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
-import type { LiveNote } from '@/types/lives'
+import type { LiveNote } from '@/types/live/lives'
 import { formatHourMark } from '@/utils/format/time/dates'
 
 export interface NotesBoxesProps {

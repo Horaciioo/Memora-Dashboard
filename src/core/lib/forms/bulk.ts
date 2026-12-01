@@ -1,4 +1,4 @@
-import type { FieldDefinition, FieldKind, FormValues } from '@/types/forms'
+import type { FieldDefinition, FieldKind, FormValues } from '@/types/content/forms'
 
 // Inputs that can rewrite a whole selection
 const BULK_KINDS: FieldKind[] = ['select', 'multiselect', 'date', 'datetime']

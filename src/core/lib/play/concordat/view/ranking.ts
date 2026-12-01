@@ -1,5 +1,5 @@
 import type { ConcordatBoardPlayer } from '@/core/lib/play/concordat/wire/board'
-import { ConcordatPowers } from '@/utils/constants/concordat'
+import { ConcordatPowers } from '@/utils/constants/games/concordat'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
 import { DATE_LOCALE } from '@/declarations/ui/dates'
 

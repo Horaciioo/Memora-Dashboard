@@ -1,7 +1,7 @@
 import { startTransition } from 'react'
 
 import { coalesce } from '@/core/lib/realtime/coalesce'
-import { REALTIME_SETTINGS } from '@/declarations/system/realtime'
+import { REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
 
 // Latest page read handed in
 let latest: () => void = () => undefined

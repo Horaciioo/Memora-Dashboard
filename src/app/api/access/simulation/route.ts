@@ -4,9 +4,9 @@ import { simulateFunctionGrants, simulateRoleGrants } from '@/core/services/auth
 import { readCategory } from '@/declarations/access/categories'
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
 import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import type { AccessSimulation } from '@/types/access'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
+import type { AccessSimulation } from '@/types/people/access'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.AccessManage,

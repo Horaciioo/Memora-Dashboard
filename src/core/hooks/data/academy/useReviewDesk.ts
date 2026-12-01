@@ -10,9 +10,9 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import type { ReviewDecisionInput } from '@/core/hooks/data/academy/useJuniorFile'
 import { entityFeedback } from '@/declarations/ui/copy'
-import type { AcademyReviewView, JuniorSkillView } from '@/types/academy'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import { ReviewStatuses } from '@/utils/constants/hierarchy'
+import type { AcademyReviewView, JuniorSkillView } from '@/types/training/academy'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import { ReviewStatuses } from '@/utils/constants/access/hierarchy'
 
 /**
  * Everything a check-in is made of

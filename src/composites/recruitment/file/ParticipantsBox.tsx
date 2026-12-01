@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
 import { Section } from '@/components/structures/page/Section'
 import { useSeatActions } from '@/core/hooks/data/people/useSeatActions'
@@ -13,7 +13,7 @@ import type { SeatAction } from '@/declarations/members/seats'
 import { PARTICIPATION_BOX } from '@/declarations/ui/blocks'
 import { EMPTY_VALUE } from '@/declarations/ui/variants'
 import type { MenuItem } from '@/managers/front-end'
-import type { SessionParticipant } from '@/types/recruitment'
+import type { SessionParticipant } from '@/types/organisation/recruitment'
 import { cn } from '@/utils/classnames'
 
 export interface ParticipantsBoxProps {

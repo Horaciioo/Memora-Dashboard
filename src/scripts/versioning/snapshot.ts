@@ -1,5 +1,5 @@
-import { baseVersion, formatVersion } from '../../utils/format/version.ts'
-import type { VersionParts } from '../../utils/format/version.ts'
+import { baseVersion, formatVersion } from '../../utils/format/domains/version.ts'
+import type { VersionParts } from '../../utils/format/domains/version.ts'
 import {
   SETTINGS,
   assertCleanWorkBranch,

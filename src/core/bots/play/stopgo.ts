@@ -4,7 +4,7 @@ import { latest, pauseAfter } from '@/core/bots/play/random'
 import { decideStopGo } from '@/core/lib/play/stopgo'
 import type { StopGoBoardView } from '@/core/lib/play/stopgo'
 import { PLAY_BOT_SETTINGS } from '@/declarations/play/bots'
-import type { PlayBotStrategy } from '@/types/play'
+import type { PlayBotStrategy } from '@/types/games/play'
 
 /**
  * Stop & Go bot, reads its own board only

@@ -5,7 +5,7 @@ import type {
   FeatureModeName,
   FeatureSection,
 } from '@/declarations/features'
-import type { FeatureRow } from '@/types/features'
+import type { FeatureRow } from '@/types/content/features'
 
 /**
  * Console filter

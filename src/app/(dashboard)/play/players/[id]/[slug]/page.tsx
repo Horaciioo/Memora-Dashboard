@@ -3,14 +3,14 @@ import { notFound } from 'next/navigation'
 
 import { PlayPageTitle } from '@/composites/play/hub/PlayPageTitle'
 import { PlaySignal } from '@/composites/play/hub/notices/PlaySignal'
-import { PlayCareerHero } from '@/composites/play/member/stats/PlayCareerHero'
-import { PlayCareerPanels } from '@/composites/play/member/stats/PlayCareerPanels'
+import { PlayCareerHero } from '@/composites/play/member/stats/career/PlayCareerHero'
+import { PlayCareerPanels } from '@/composites/play/member/stats/career/PlayCareerPanels'
 import { openGameOfSlug, readPlayPlayer } from '@/core/services/play'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { PLAY_GAMES, PLAY_HUB_COPY } from '@/declarations/play'
-import { PLAY_TOPICS } from '@/declarations/play/topics'
+import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
 import { PLAY_PAGE } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: PLAY_HUB_COPY.pageTitle }
 

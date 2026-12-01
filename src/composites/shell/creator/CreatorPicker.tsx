@@ -1,13 +1,13 @@
 'use client'
 
 import { useTransition, type ReactNode } from 'react'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { pickCreator } from '@/app/(dashboard)/actions'
 import { VIEW_COPY } from '@/declarations/access/copy'
 import { CREATOR_PICKER } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { accentVars } from '@/declarations/ui/theme'
-import type { CreatorLead } from '@/types/access'
+import type { CreatorLead } from '@/types/people/access'
 import { cn } from '@/utils/classnames'
 
 export interface CreatorPickerProps {

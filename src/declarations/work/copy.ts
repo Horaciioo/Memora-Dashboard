@@ -1,5 +1,5 @@
 import { DATE_COPY } from '@/declarations/ui/dates'
-import type { WorkflowScopeName } from '@/utils/constants/workflow'
+import type { WorkflowScopeName } from '@/utils/constants/organisation/workflow'
 
 /**
  * Wording of the project opened for a recruitment and its academy

@@ -1,4 +1,4 @@
-import type { FieldDefinition, FieldKind } from '@/types/forms'
+import type { FieldDefinition, FieldKind } from '@/types/content/forms'
 
 /**
  * JSON Schema node

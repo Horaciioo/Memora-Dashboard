@@ -8,17 +8,17 @@ import { tieOfRows } from '@/core/lib/play/concordat'
 import type { ConcordatClientState } from '@/core/lib/play/concordat'
 import { reachOf } from '@/core/lib/play/concordat/sim/area'
 import { baseFor, batteryFor } from '@/core/lib/play/concordat/view/arsenal'
-import { useConcordatViewStore } from '@/core/store/play/concordatView'
+import { useConcordatViewStore } from '@/core/store/play/games/concordatView'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import { ConcordatBuildingKinds } from '@/utils/constants/concordat'
-import type { ConcordatBombName, ConcordatLaunchWeapon } from '@/utils/constants/concordat'
+import { ConcordatBuildingKinds } from '@/utils/constants/games/concordat'
+import type { ConcordatBombName, ConcordatLaunchWeapon } from '@/utils/constants/games/concordat'
 import {
   ConcordatIntents,
   ConcordatShipKinds,
   ConcordatPhases,
   ConcordatTerrains,
   ConcordatTies,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 export interface ConcordatStrike {
   tile: number

@@ -8,7 +8,7 @@ import { AvailabilityPicker } from '@/composites/shell/account/AvailabilityPicke
 import { useOutsideDismiss } from '@/core/hooks/interaction/layout/overlay/useOutsideDismiss'
 import { availabilityOf } from '@/declarations/system/availability'
 import { AVAILABILITY_PICKER as STYLES } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import { cn } from '@/utils/classnames'
 import { FLYOUT_WIDTH, flyoutPosition } from '@/utils/flyout'

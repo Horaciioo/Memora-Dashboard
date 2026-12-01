@@ -1,6 +1,6 @@
 import { CHANGELOG_COPY } from '@/declarations/changelog/copy'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
-import type { FieldDefinition } from '@/types/forms'
+import type { FieldDefinition } from '@/types/content/forms'
 
 /**
  * Read note payload

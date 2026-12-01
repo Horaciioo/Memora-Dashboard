@@ -12,10 +12,10 @@ import { INTEGRATION_LINK_KIND_REGISTRY } from '@/declarations/onboarding/regist
 import { ACADEMY_FIELD_COPY } from '@/declarations/academy/copy'
 import { HISTORY_CONSENT } from '@/declarations/system/security/privacy'
 import { LANGUAGE_OPTIONS } from '@/declarations/system/locales'
-import type { FieldDefinition } from '@/types/forms'
-import type { LiveInvite } from '@/types/onboarding'
-import { ConstraintKinds } from '@/utils/constants/integration'
-import type { ConstraintKindName } from '@/utils/constants/integration'
+import type { FieldDefinition } from '@/types/content/forms'
+import type { LiveInvite } from '@/types/people/onboarding'
+import { ConstraintKinds } from '@/utils/constants/platform/integration'
+import type { ConstraintKindName } from '@/utils/constants/platform/integration'
 
 /**
  * Constraint field per stored kind

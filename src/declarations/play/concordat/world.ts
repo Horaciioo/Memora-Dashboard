@@ -1,5 +1,5 @@
-import { ConcordatSizes, ConcordatStyles } from '@/utils/constants/concordat'
-import type { ConcordatSizeName, ConcordatStyleName } from '@/utils/constants/concordat'
+import { ConcordatSizes, ConcordatStyles } from '@/utils/constants/games/concordat'
+import type { ConcordatSizeName, ConcordatStyleName } from '@/utils/constants/games/concordat'
 
 /**
  * View window on the world, in degrees

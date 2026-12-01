@@ -3,15 +3,15 @@
 import { useCallback, useState } from 'react'
 import { useRouter } from 'next/navigation'
 
-import { isOpenLive } from '@/core/lib/lives/permissions'
+import { isOpenLive } from '@/core/lib/lives/rules/permissions'
 import { apiPatch, apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { entityFeedback } from '@/declarations/ui/copy'
-import type { LiveView } from '@/types/lives'
+import type { LiveView } from '@/types/live/lives'
 import { LIVE_COPY } from '@/declarations/lives/copy'
-import { LiveStatuses } from '@/utils/constants/lives'
-import type { LiveStatusName } from '@/utils/constants/lives'
+import { LiveStatuses } from '@/utils/constants/live/lives'
+import type { LiveStatusName } from '@/utils/constants/live/lives'
 
 /**
  * Live state and mutations

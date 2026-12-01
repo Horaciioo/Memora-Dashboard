@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import { PlayBars, PlayLine } from '@/composites/play/admin/stats/PlayCharts'
 import { PlayStatCard } from '@/composites/play/admin/stats/PlayStatCard'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { PLAY_HEALTH } from '@/declarations/ui/variants'
 import { formatNumber } from '@/utils/format/numbers'
 import { DATE_LOCALE } from '@/declarations/ui/dates'

@@ -3,14 +3,14 @@
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-import { useLiveFeed } from '@/core/hooks/data/lives/useLiveFeed'
+import { useLiveFeed } from '@/core/hooks/data/lives/chat/useLiveFeed'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import { blankModView } from '@/core/lib/modview/feed'
+import { blankModView } from '@/core/lib/modview/chat/feed'
 import { TWITCH_ENDPOINTS } from '@/declarations/platforms/twitch'
-import type { LiveView } from '@/types/lives'
-import type { ActContext, ModViewDriver, ModViewIntent, ModViewState } from '@/types/modview'
+import type { LiveView } from '@/types/live/lives'
+import type { ActContext, ModViewDriver, ModViewIntent, ModViewState } from '@/types/live/modview'
 
 /**
  * Empty Mod View shown until the snapshot lands

@@ -1,5 +1,5 @@
 import { LaurelWreath } from '@/composites/play/skin/laurel/LaurelWreath'
-import { LAUREL } from '@/declarations/play/laurel'
+import { LAUREL } from '@/declarations/play/progress/laurel'
 
 export interface LaurelSweepProps {
   stage: number

@@ -1,10 +1,10 @@
 'use client'
 
 import { Section } from '@/components/structures/page/Section'
-import { Timeline } from '@/components/structures/data/Timeline'
-import type { TimelineState } from '@/components/structures/data/Timeline'
-import { CANDIDATE_STAGES } from '@/core/lib/recruitment/candidateTimeline'
-import type { CandidateStage } from '@/core/lib/recruitment/candidateTimeline'
+import { Timeline } from '@/components/structures/data/timelines/Timeline'
+import type { TimelineState } from '@/components/structures/data/timelines/Timeline'
+import { CANDIDATE_STAGES } from '@/core/lib/recruitment/candidates/candidateTimeline'
+import type { CandidateStage } from '@/core/lib/recruitment/candidates/candidateTimeline'
 import { CANDIDATE_COPY, CANDIDATE_STAGE_COPY } from '@/declarations/recruitment/candidateCopy'
 import { MEMBER_FILE } from '@/declarations/ui/blocks'
 

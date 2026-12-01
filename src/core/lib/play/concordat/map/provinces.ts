@@ -1,9 +1,9 @@
 import { labelComponents, neighborsOf, NEIGHBOR_SLOTS } from '@/core/lib/play/concordat/map/grid'
-import type { SeededRng } from '@/core/lib/play/seeded'
+import type { SeededRng } from '@/core/lib/play/room/seeded'
 import { CONCORDAT_PLACE_NAMES, CONCORDAT_PLACE_NOUNS } from '@/declarations/play/concordat/places'
-import type { ConcordatProvince } from '@/types/concordat'
-import { ConcordatResources, ConcordatTerrains } from '@/utils/constants/concordat'
-import type { ConcordatResourceName, ConcordatTerrainId } from '@/utils/constants/concordat'
+import type { ConcordatProvince } from '@/types/games/concordat'
+import { ConcordatResources, ConcordatTerrains } from '@/utils/constants/games/concordat'
+import type { ConcordatResourceName, ConcordatTerrainId } from '@/utils/constants/games/concordat'
 
 // Seed tiles, one per jittered cell and one per island
 const pickSeeds = (

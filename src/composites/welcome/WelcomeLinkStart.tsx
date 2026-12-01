@@ -9,7 +9,7 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { ROUTES } from '@/declarations/navigation'
 import { WELCOME_COPY } from '@/declarations/onboarding/welcome'
 import { TOUR_CHAT } from '@/declarations/ui/variants'
-import type { TourCreator } from '@/types/tour'
+import type { TourCreator } from '@/types/organisation/tour'
 
 /**
  * What the link leads to

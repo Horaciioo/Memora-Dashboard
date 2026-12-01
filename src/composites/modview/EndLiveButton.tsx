@@ -11,11 +11,11 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { LIVE_COPY } from '@/declarations/lives/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { entityFeedback } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
 import { MODVIEW_SIDEBAR } from '@/declarations/ui/variants'
-import type { LiveView } from '@/types/lives'
-import { LiveStatuses } from '@/utils/constants/lives'
+import type { LiveView } from '@/types/live/lives'
+import { LiveStatuses } from '@/utils/constants/live/lives'
 
 export interface EndLiveButtonProps {
   liveId: string

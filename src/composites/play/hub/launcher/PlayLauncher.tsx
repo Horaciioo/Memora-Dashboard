@@ -6,12 +6,12 @@ import { PlayLauncherDetail } from '@/composites/play/hub/launcher/PlayLauncherD
 import { PlayLauncherHero } from '@/composites/play/hub/launcher/PlayLauncherHero'
 import { PlayLauncherLibrary } from '@/composites/play/hub/launcher/PlayLauncherLibrary'
 import { usePlayShelf } from '@/core/hooks/interaction/state/play/usePlayShelf'
-import { splitPlayGames } from '@/core/lib/play/hubGames'
-import type { PlayHubGame } from '@/core/lib/play/hubGames'
-import { groupGameLive } from '@/core/lib/play/launcherView'
+import { splitPlayGames } from '@/core/lib/play/hub/hubGames'
+import type { PlayHubGame } from '@/core/lib/play/hub/hubGames'
+import { groupGameLive } from '@/core/lib/play/hub/launcherView'
 import { PLAY_LAUNCH } from '@/declarations/ui/variants'
-import type { PlayConfigView, PlayLobbyCard } from '@/types/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayConfigView, PlayLobbyCard } from '@/types/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlayLauncherProps {
   games: PlayHubGame[]

@@ -1,6 +1,6 @@
 'use client'
 
-import { PlayCountdown } from '@/composites/play/baccalaureat/PlayCountdown'
+import { PlayCountdown } from '@/composites/play/baccalaureat/hud/PlayCountdown'
 import { secondsTo } from '@/composites/play/baccalaureat/types'
 import { EchoCard } from '@/composites/play/echo/EchoCard'
 import { EchoHands } from '@/composites/play/echo/EchoHands'
@@ -9,13 +9,13 @@ import { EchoReveal } from '@/composites/play/echo/EchoReveal'
 import { EchoHud } from '@/composites/play/echo/EchoHud'
 import type { EchoBoardView, EchoFace } from '@/composites/play/echo/types'
 import { useEchoSounds } from '@/composites/play/echo/useEchoSounds'
-import { usePlainBoard } from '@/core/hooks/data/play/usePlainBoard'
+import { usePlainBoard } from '@/core/hooks/data/play/games/usePlainBoard'
 import { usePlayAct } from '@/core/hooks/data/play/usePlayAct'
 import { useServerNow } from '@/core/hooks/interaction/state/time/useServerNow'
 import { ECHO_BOARD_COPY, ECHO_SETTINGS } from '@/declarations/play'
 import { ECHO_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 export interface EchoBoardProps {
   sessionId: string

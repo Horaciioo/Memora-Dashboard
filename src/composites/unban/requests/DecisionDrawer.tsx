@@ -4,7 +4,7 @@ import { FormDrawer } from '@/components/structures/overlays/FormDrawer'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 import { UNBAN_DECISION_FIELDS, UNBAN_REOPEN_FIELDS } from '@/declarations/unban/fields'
 import { UNBAN_SCREEN_COPY } from '@/declarations/unban/screen'
-import type { FieldIssue, FormValues } from '@/types/forms'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
 
 export type DecisionKind = 'accept' | 'refuse' | 'reopen'
 

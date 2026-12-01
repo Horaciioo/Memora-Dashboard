@@ -15,7 +15,7 @@ import type { GolfPointerState } from '@/composites/play/golf/scene/camera/point
 import type { GolfRig } from '@/composites/play/golf/scene/camera/rig'
 import { aimGuide, groundFrom } from '@/core/lib/play/golf'
 import type { GolfHole, GolfPad, GolfPoint } from '@/core/lib/play/golf'
-import type { GolfPowerName } from '@/utils/constants/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 

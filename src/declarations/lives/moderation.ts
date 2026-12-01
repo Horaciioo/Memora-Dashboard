@@ -1,6 +1,6 @@
 import type { ModerationKind } from '@prisma/client'
 
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
  * How each gesture of the log reads

@@ -1,4 +1,4 @@
-import type { ConcordatState } from '@/types/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
 
 /**
  * Next random number of the game, 0 to 1

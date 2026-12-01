@@ -1,8 +1,8 @@
 import 'server-only'
 
 import { readSeatStates } from '@/core/services/recruitment/readers/SeatReader'
-import type { PermissionHelpers } from '@/types/auth'
-import { Permissions } from '@/utils/constants/permissions'
+import type { PermissionHelpers } from '@/types/people/auth'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * How a member reaches a session

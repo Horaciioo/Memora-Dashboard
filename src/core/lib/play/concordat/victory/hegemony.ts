@@ -1,8 +1,8 @@
 import { landOf } from '@/core/lib/play/concordat/victory/land'
 import { rampOf } from '@/core/lib/play/concordat/victory/ramp'
 import { CONCORDAT, CONCORDAT_TICKS_PER_SECOND } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
-import { ConcordatPowers } from '@/utils/constants/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
+import { ConcordatPowers } from '@/utils/constants/games/concordat'
 
 const { hegemon } = CONCORDAT.victory
 

@@ -10,7 +10,7 @@ import {
   resolveInvite,
   submitIntegration,
 } from '@/core/services/onboarding/IntegrationService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 
 export const POST = createPublicRoute({
   status: 201,

@@ -1,5 +1,5 @@
-import type { ConcordatEvent, ConcordatState } from '@/types/concordat'
-import { ConcordatPowers } from '@/utils/constants/concordat'
+import type { ConcordatEvent, ConcordatState } from '@/types/games/concordat'
+import { ConcordatPowers } from '@/utils/constants/games/concordat'
 
 // Lines nobody reads when only countries and tribes are in them
 const AI_NOISE: readonly ConcordatEvent['kind'][] = [

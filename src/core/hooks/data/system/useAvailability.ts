@@ -7,7 +7,7 @@ import { apiPatch } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { AVAILABILITY_COPY } from '@/declarations/system/availability'
-import type { AvailabilityName } from '@/utils/constants/availability'
+import type { AvailabilityName } from '@/utils/constants/organisation/availability'
 
 /**
  * Pick online, offline or do not disturb, the session read again

@@ -1,7 +1,7 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { readAssistantRequest } from '@/core/lib/assistant/request'
+import { readAssistantRequest } from '@/core/lib/assistant/talk/request'
 import { interpret } from '@/core/services/assistant/AssistantService'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.IntelligenceUse,

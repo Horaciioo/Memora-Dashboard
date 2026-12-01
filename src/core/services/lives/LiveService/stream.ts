@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { LiveStatuses } from '@/utils/constants/lives'
+import { LiveStatuses } from '@/utils/constants/live/lives'
 
 /**
  * Keep a running live on what Twitch shows: title and category

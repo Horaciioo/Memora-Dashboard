@@ -3,9 +3,9 @@
 import { usePathname, useRouter } from 'next/navigation'
 import { useMemo, useState } from 'react'
 
-import { MemoraBubble } from '@/composites/search/assistant/MemoraBubble'
+import { MemoraBubble } from '@/composites/search/assistant/chat/MemoraBubble'
 import { useLiveAsks } from '@/core/hooks/data/lives/useLiveAsks'
-import { varied } from '@/core/lib/assistant/variants'
+import { varied } from '@/core/lib/assistant/language/variants'
 import { useAssistantDock } from '@/core/store/assistantDock'
 import type { DockFocus } from '@/core/store/assistantDock'
 import { LIVE_VARIANTS } from '@/declarations/assistant/variants/live'

@@ -6,10 +6,10 @@ import {
 } from '@/composites/replicas/discord/DiscordReplicaMessage'
 import { useTypewriter } from '@/core/hooks/interaction/scenes/useTypewriter'
 import { DISCORD_REPLICA_COPY } from '@/declarations/replicas/copy'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { DISCORD_REPLICA } from '@/declarations/ui/variants'
-import type { DiscordChannel, DiscordReplicaState } from '@/types/replicas'
+import type { DiscordChannel, DiscordReplicaState } from '@/types/system/replicas'
 import { cn } from '@/utils/classnames'
 
 export interface DiscordReplicaProps {

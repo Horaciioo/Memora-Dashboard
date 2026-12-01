@@ -5,7 +5,7 @@ import type { CroquisBoardView, CroquisFace } from '@/composites/play/croquis/ty
 import { PlayHud } from '@/composites/play/hud/PlayHud'
 import { CROQUIS_HUD_COPY } from '@/declarations/play'
 import { CROQUIS_BOARD } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 export interface CroquisHudProps {
   sessionId: string

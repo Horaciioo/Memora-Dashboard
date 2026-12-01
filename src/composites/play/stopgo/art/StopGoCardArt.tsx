@@ -3,7 +3,7 @@ import { tint } from '@/composites/play/brand/poster/stage'
 import { StopGoCarShape } from '@/composites/play/stopgo/art/StopGoCarShape'
 import { STOPGO_MARK } from '@/composites/play/stopgo/art/StopGoMark'
 import { StopGoRoadStrip } from '@/composites/play/stopgo/art/StopGoRoadStrip'
-import type { GameArtFrame } from '@/declarations/play/artFrames'
+import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 
 // Wide tile, a car on a bend between two lawns
 const ROAD_TILE = (

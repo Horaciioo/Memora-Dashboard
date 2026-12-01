@@ -1,8 +1,8 @@
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { TEAM_COPY } from '@/declarations/teams/copy'
 import { CREATOR_FILE } from '@/declarations/ui/blocks'
-import type { FieldOption } from '@/types/forms'
-import type { CreatorTeamMember } from '@/types/teams'
+import type { FieldOption } from '@/types/content/forms'
+import type { CreatorTeamMember } from '@/types/people/teams'
 
 export interface CreatorMemberBoxProps {
   member: CreatorTeamMember

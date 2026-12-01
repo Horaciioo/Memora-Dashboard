@@ -1,5 +1,5 @@
-import type { IconName } from '@/declarations/ui/icons'
-import type { HomeTaskKind } from '@/types/personal'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { HomeTaskKind } from '@/types/people/personal'
 
 /**
  * How a kind of home task reads once gathered

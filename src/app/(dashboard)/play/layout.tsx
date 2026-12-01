@@ -13,7 +13,7 @@ import {
   readTrophyNotice,
 } from '@/core/services/play'
 import { requirePermission } from '@/core/wrappers/requireUser'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * Memora Play wears its own room, the dock at its foot

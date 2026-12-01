@@ -23,7 +23,7 @@ import {
   deleteRun,
 } from '@/core/lib/assistant/scenarios/live/delete'
 import { LIVE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/live'
-import type { Scenario, ScenarioStep } from '@/types/scenario'
+import type { Scenario, ScenarioStep } from '@/types/organisation/scenario'
 
 /**
  * The offer from a button: plan, remove or leave

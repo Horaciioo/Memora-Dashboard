@@ -1,7 +1,7 @@
 import { ApiClientError } from '@/core/lib/api/client'
 import { SCENARIO_COPY } from '@/declarations/assistant/scenarios/shared'
-import type { ScenarioMove } from '@/types/scenario'
-import { fillTemplate } from '@/utils/format/strings'
+import type { ScenarioMove } from '@/types/organisation/scenario'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 /**
  * Words of a failed save

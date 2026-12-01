@@ -10,8 +10,8 @@ import { coalesce } from '@/core/lib/realtime/coalesce'
 import { queueRefresh } from '@/core/lib/realtime/refresh'
 import { listenRealtime } from '@/core/lib/realtime/socket'
 import { RECRUITMENT_STREAM_EVENTS, RECRUITMENT_TOPICS } from '@/declarations/recruitment/topics'
-import { REALTIME_EVENTS, REALTIME_SETTINGS } from '@/declarations/system/realtime'
-import type { AnswerState, CandidateView } from '@/types/recruitment'
+import { REALTIME_EVENTS, REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
+import type { AnswerState, CandidateView } from '@/types/organisation/recruitment'
 
 /**
  * What a recruitment signal carries

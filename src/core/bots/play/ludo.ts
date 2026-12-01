@@ -4,7 +4,7 @@ import { latest, pauseAfter } from '@/core/bots/play/random'
 import { autoMove, legalMoves, LUDO_MAP } from '@/core/lib/play/ludo'
 import type { ludoView } from '@/core/services/play/ludo/LudoViewService'
 import { PLAY_BOT_SETTINGS } from '@/declarations/play/bots'
-import type { PlayBotStrategy } from '@/types/play'
+import type { PlayBotStrategy } from '@/types/games/play'
 
 type LudoBoardView = Awaited<ReturnType<typeof ludoView>>
 

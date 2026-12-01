@@ -1,6 +1,6 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { academyScope, assertJuniorViewer } from '@/core/services/academy/AcademyScope'
-import { objectivesUnlocked } from '@/core/lib/academy/objectives'
+import { objectivesUnlocked } from '@/core/lib/academy/training/objectives'
 import {
   NOTE_FIELDS,
   OBJECTIVE_FIELDS,
@@ -9,7 +9,7 @@ import {
 } from '@/core/services/academy/AcademyService'
 import { readTimeline } from '@/core/services/academy/parkour/PimTimelineService'
 import { planOptionsFor } from '@/core/services/calendar/academyForm'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.AcademyRead,

@@ -26,7 +26,7 @@ import {
 } from '@/core/lib/assistant/scenarios/absence/edit'
 import { listAbsences, menuAnswer, noneOffer } from '@/core/lib/assistant/scenarios/absence/list'
 import { ABSENCE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/absence'
-import type { Scenario, ScenarioStep } from '@/types/scenario'
+import type { Scenario, ScenarioStep } from '@/types/organisation/scenario'
 import { yesNo } from '@/core/lib/assistant/scenarios/absence/shared'
 
 /**

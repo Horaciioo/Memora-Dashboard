@@ -1,6 +1,6 @@
 import { walkBranches } from '@/core/lib/curriculum/branching'
 import type { ExerciseBlock } from '@/declarations/academy/curriculum/types'
-import { foldText } from '@/utils/format/strings'
+import { foldText } from '@/utils/format/text/strings'
 
 /**
  * What a learner sent for one exercise

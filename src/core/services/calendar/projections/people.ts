@@ -6,14 +6,14 @@ import { endOfDay, startOfDay } from '@/utils/format/time/days'
 import { scopedWhere } from '@/core/services/auth/ScopeService'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { CALENDAR_PROJECTION_COPY } from '@/declarations/calendar/copy'
-import type { CalendarEntry } from '@/types/calendar'
-import { Permissions } from '@/utils/constants/permissions'
+import type { CalendarEntry } from '@/types/organisation/calendar'
+import { Permissions } from '@/utils/constants/access/permissions'
 import {
   AbsenceKinds,
   AbsenceStatuses,
   CalendarKinds,
   CalendarSources,
-} from '@/utils/constants/workflow'
+} from '@/utils/constants/organisation/workflow'
 import { DAY_MS } from '@/utils/constants/time'
 import { memberFace } from '@/core/services/calendar/faces'
 import {

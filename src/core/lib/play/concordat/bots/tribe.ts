@@ -1,10 +1,10 @@
-import { intentRefusal } from '@/core/lib/play/concordat/sim/intents'
+import { intentRefusal } from '@/core/lib/play/concordat/sim/combat/intents'
 import { troopCap } from '@/core/lib/play/concordat/sim/economy'
 import { tileNoise } from '@/core/lib/play/concordat/sim/rng'
 import { botViewOf, isOpenTarget } from '@/core/lib/play/concordat/bots/view'
 import { isPushing, zoneTileOf } from '@/core/lib/play/concordat/bots/zone'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent, ConcordatPlayerState, ConcordatState } from '@/types/concordat'
+import type { ConcordatIntent, ConcordatPlayerState, ConcordatState } from '@/types/games/concordat'
 
 const { tribe: tribeRules, difficulties } = CONCORDAT.powers
 const tribe = { ...tribeRules, difficulties }

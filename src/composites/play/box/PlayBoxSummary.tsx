@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_BOX } from '@/declarations/ui/variants'
 
 export interface PlayBoxSummaryProps {

@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { nothing, proposeGesture } from '@/core/services/assistant/gestures'
+import { nothing, proposeGesture } from '@/core/services/assistant/actions/gestures'
 import { fill, propose } from '@/core/services/assistant/reply'
 import type { Resolver, ResolverContext } from '@/core/services/assistant/reply'
 import { listReviewQueue } from '@/core/services/absences/AbsenceService'

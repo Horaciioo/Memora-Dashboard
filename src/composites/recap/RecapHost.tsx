@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 
 import { RecapGuideHost } from '@/composites/recap/RecapGuideHost'
 import { useRecapPresence } from '@/core/hooks/data/system/useRecapPresence'
-import { varied } from '@/core/lib/assistant/variants'
+import { varied } from '@/core/lib/assistant/language/variants'
 import { useAssistantDock } from '@/core/store/assistantDock'
 import { useRecapStore } from '@/core/store/recap'
 import { RECAP_VARIANTS } from '@/declarations/assistant/variants/recap'

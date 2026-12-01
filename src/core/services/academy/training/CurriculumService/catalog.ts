@@ -11,10 +11,10 @@ import { GUIDE_KEYS, TOUR_COURSE_ID } from '@/declarations/academy/welcome'
 import { ROUTES } from '@/declarations/navigation'
 import { tradeOfFunction } from '@/declarations/reference/fixed'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
-import type { SessionUser } from '@/types/auth'
-import type { CourseCard, CourseProgress } from '@/types/academy'
-import { AcademyJuniorStatuses, TrainingStatuses } from '@/utils/constants/hierarchy'
-import type { AcademyStageName, TrainingStatusName } from '@/utils/constants/hierarchy'
+import type { SessionUser } from '@/types/people/auth'
+import type { CourseCard, CourseProgress } from '@/types/training/academy'
+import { AcademyJuniorStatuses, TrainingStatuses } from '@/utils/constants/access/hierarchy'
+import type { AcademyStageName, TrainingStatusName } from '@/utils/constants/access/hierarchy'
 import {
   PRACTICE_STAGES,
   syncCurriculum,

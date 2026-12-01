@@ -2,11 +2,11 @@ import 'server-only'
 
 import { prisma } from '@/core/lib/db'
 import type { PageViewer } from '@/core/lib/pages'
-import { reachablePageIds } from '@/core/services/pages/AccessService'
+import { reachablePageIds } from '@/core/services/pages/access/AccessService'
 import { PAGE_SETTINGS } from '@/declarations/configurations/pages'
 import { SEARCH_SETTINGS } from '@/declarations/configurations/settings'
 import { PAGES_COPY } from '@/declarations/pages/copy'
-import type { PageSearchHit } from '@/types/pages'
+import type { PageSearchHit } from '@/types/content/pages'
 
 // Characters around a match
 const EXCERPT_RADIUS = 60

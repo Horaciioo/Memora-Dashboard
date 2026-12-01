@@ -1,6 +1,6 @@
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { PLAY_FEATURE } from '@/declarations/ui/variants'
-import type { PlayPerson } from '@/types/play'
+import type { PlayPerson } from '@/types/games/play'
 
 // Faces drawn before the rest
 const SHOWN = 4

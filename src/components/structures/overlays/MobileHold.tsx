@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation'
 import type { ReactNode } from 'react'
 import type { HeldRoutes } from '@/declarations/ui/responsive'
-import { WipNotice } from '@/components/structures/page/WipNotice'
+import { WipNotice } from '@/components/structures/page/states/WipNotice'
 
 export interface MobileHoldProps {
   routes: HeldRoutes

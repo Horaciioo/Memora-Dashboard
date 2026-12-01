@@ -3,7 +3,7 @@
 import { SanctionChip } from '@/composites/academy/course/judgement/SanctionChip'
 import { useLevelLook } from '@/composites/academy/course/useLevelLook'
 import type { ReadBlock } from '@/declarations/academy/curriculum/types'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_COMPARE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

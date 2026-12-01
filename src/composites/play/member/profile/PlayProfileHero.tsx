@@ -4,7 +4,7 @@ import { LevelFrame } from '@/composites/play/skin/LevelFrame'
 import { playTime } from '@/composites/play/member/stats/playTime'
 import { fillPlayMessage, PLAY_HUB_COPY, PLAY_PROFILE_COPY, tierOf } from '@/declarations/play'
 import { PLAY_PROFILE_HERO } from '@/declarations/ui/variants'
-import type { PlayTileTotals } from '@/types/play'
+import type { PlayTileTotals } from '@/types/games/play'
 
 export interface PlayProfileHeroProps {
   totals: PlayTileTotals

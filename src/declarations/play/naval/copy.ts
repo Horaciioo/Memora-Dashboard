@@ -1,5 +1,5 @@
-import { NavalModes, NavalWeapons } from '@/utils/constants/play'
-import type { NavalModeName, NavalWeaponName } from '@/utils/constants/play'
+import { NavalModes, NavalWeapons } from '@/utils/constants/games/play'
+import type { NavalModeName, NavalWeaponName } from '@/utils/constants/games/play'
 
 /**
  * Hub ground of the naval battle

@@ -7,7 +7,7 @@ import type {
 } from '@/core/lib/play/concordat/wire/systems'
 import { CONCORDAT_ART } from '@/declarations/play/concordat/art'
 import { CONCORDAT, CONCORDAT_TICKS_PER_SECOND } from '@/declarations/play/concordat/rules'
-import { ConcordatZoneKinds } from '@/utils/constants/concordat'
+import { ConcordatZoneKinds } from '@/utils/constants/games/concordat'
 
 const { war, strike } = CONCORDAT_ART
 const { weapons } = CONCORDAT

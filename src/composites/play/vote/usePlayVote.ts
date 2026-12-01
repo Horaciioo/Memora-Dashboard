@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 
 import { playGolfSound } from '@/composites/play/golf/sound'
-import type { PlayVoteState } from '@/core/lib/play/vote'
-import { preloadSounds } from '@/core/lib/play/sounds'
+import type { PlayVoteState } from '@/core/lib/play/room/vote'
+import { preloadSounds } from '@/core/lib/play/visuals/sounds'
 import { GOLF_SOUNDS } from '@/declarations/play/golf/sounds'
 import { GOLF_VOTE_TIMING, GolfVoteActions } from '@/declarations/play/golf/vote'
 

@@ -28,7 +28,7 @@ import loggerMain from '@/configurations/environments/main/logger.main.json'
 import storageMain from '@/configurations/environments/main/storage.main.json'
 import uptimeMain from '@/configurations/environments/main/uptime.main.json'
 
-import type { ConfigSubject, Environment } from '@/types/infrastructure'
+import type { ConfigSubject, Environment } from '@/types/system/infrastructure'
 
 /**
  * Configuration layer

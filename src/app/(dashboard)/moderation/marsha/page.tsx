@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { MarshaGuide } from '@/composites/moderation/MarshaGuide'
 import { courseHrefFor } from '@/core/services/academy/training/CurriculumService'
 import { requireUser } from '@/core/wrappers/requireUser'

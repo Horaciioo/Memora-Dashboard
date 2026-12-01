@@ -19,10 +19,10 @@ import type {
   GolfHole,
   GolfShotResult,
 } from '@/core/lib/play/golf'
-import { holdSession } from '@/core/services/play/PlaySessionService'
+import { holdSession } from '@/core/services/play/room/PlaySessionService'
 import { PLAY_ERRORS } from '@/declarations/play'
-import type { EngineSession } from '@/types/play'
-import { GolfPhases } from '@/utils/constants/play'
+import type { EngineSession } from '@/types/games/play'
+import { GolfPhases } from '@/utils/constants/games/play'
 
 /**
  * Tracks of a stroke as stored

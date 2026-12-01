@@ -8,9 +8,9 @@ import { findTwitchUser } from '@/core/lib/platforms/twitch/oauth'
 import { CHANNEL_LINK_PREFIX } from '@/declarations/platforms/channels'
 import { CHANNEL_COPY } from '@/declarations/platforms/copy'
 import { isTwitchConfigured } from '@/declarations/platforms/twitch'
-import type { CreatorChannelView } from '@/types/platforms'
-import { LivePlatforms } from '@/utils/constants/lives'
-import type { LivePlatformName } from '@/utils/constants/lives'
+import type { CreatorChannelView } from '@/types/content/platforms'
+import { LivePlatforms } from '@/utils/constants/live/lives'
+import type { LivePlatformName } from '@/utils/constants/live/lives'
 import { Prisma } from '@prisma/client'
 
 // Twitch page of a login

@@ -4,8 +4,8 @@ import { prisma } from '@/core/lib/db'
 import { logger } from '@/core/lib/logger'
 import { defaultState } from '@/core/services/work/shared'
 import { SYSTEM_TASK_KINDS } from '@/declarations/personal/groups'
-import type { HomeTask } from '@/types/personal'
-import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/workflow'
+import type { HomeTask } from '@/types/people/personal'
+import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/organisation/workflow'
 
 /**
  * Identifier a mirrored task is stored under
