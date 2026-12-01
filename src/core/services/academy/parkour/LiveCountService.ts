@@ -1,11 +1,9 @@
 import 'server-only'
 
-import { countAccompaniedLives } from '@/core/lib/academy/lives'
 import { prisma } from '@/core/lib/db'
 import { syncStages } from '@/core/services/academy/parkour/ParkourService'
+import { tallyJuniors } from '@/core/services/academy/parkour/PresenceService'
 import { AcademyJuniorStatuses, AcademySessionStatuses } from '@/utils/constants/training/academy'
-import type { LiveStatusName } from '@/utils/constants/live/lives'
-import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 /**
  * Recount running junior lives
  * @param {string[]} accountIds - Accounts whose count may have moved
@@ -21,34 +19,15 @@ export const syncJuniorLives = async (accountIds: string[]): Promise<string[]> =
       status: AcademyJuniorStatuses.Active,
       session: { status: AcademySessionStatuses.Running },
     },
-    select: { id: true, accountId: true, startedAt: true, liveCount: true },
-  })
-  if (juniors.length === 0) return []
-
-  // Every live juniors were called on
-  const answers = await prisma.eventAttendance.findMany({
-    where: {
-      accountId: { in: juniors.map((junior) => junior.accountId) },
-      event: { live: { isNot: null } },
-    },
-    select: {
-      accountId: true,
-      status: true,
-      event: { select: { live: { select: { status: true, startedAt: true } } } },
-    },
+    select: { id: true, accountId: true, startedAt: true, leftAt: true, liveCount: true },
   })
 
+  // Same tally as presences tab
+  const tallies = await tallyJuniors(juniors)
   const changed: string[] = []
 
   for (const junior of juniors) {
-    const lives = answers
-      .filter((answer) => answer.accountId === junior.accountId && answer.event.live)
-      .map((answer) => ({
-        status: answer.event.live?.status as LiveStatusName,
-        startedAt: answer.event.live?.startedAt ?? null,
-        attendance: answer.status as AttendanceStatusName,
-      }))
-    const count = countAccompaniedLives(lives, junior.startedAt)
+    const count = tallies.find((tally) => tally.juniorId === junior.id)?.present ?? 0
     if (count === junior.liveCount) continue
 
     await prisma.academyJunior.update({ where: { id: junior.id }, data: { liveCount: count } })
