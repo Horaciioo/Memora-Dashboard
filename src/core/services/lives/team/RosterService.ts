@@ -209,7 +209,7 @@ export const answerOwnPresence = async (
   const live = await liveInScope(id, scope)
   // Seats only while live open
   if (!live.calendarEventId || !isOpenLive(live.status as LiveStatusName)) {
-    throw conflict(CALENDAR_COPY.rollCallClosed)
+    throw conflict(CALENDAR_COPY.liveOver)
   }
 
   // Unconvened member takes seat by answer

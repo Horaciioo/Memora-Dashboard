@@ -1,16 +1,15 @@
 import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { conflict, forbidden, notFound } from '@/core/lib/errors'
-import { isOpenLive } from '@/core/lib/lives/rules/permissions'
 import { syncJuniorLives } from '@/core/services/academy/parkour/LiveCountService'
 import type { AttendanceRoster } from '@/types/organisation/calendar'
 import { LEADERSHIP_ROLES } from '@/utils/constants/access/hierarchy'
 import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 import { OPEN_LIVE_STATUSES } from '@/utils/constants/live/lives'
-import type { LiveStatusName } from '@/utils/constants/live/lives'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import {
+  closedRollCalls,
   eventsAskingHours,
   keepHours,
   readRosterFor,
@@ -49,12 +48,8 @@ export const respondToRollCall = async ({
   // Leadership answers nothing
   if (LEADERSHIP_ROLES.includes(row.account.role)) throw forbidden()
 
-  // A closed live keeps its answers
-  const live = await prisma.live.findUnique({
-    where: { calendarEventId: eventId },
-    select: { status: true },
-  })
-  if (live && !canManage && !isOpenLive(live.status as LiveStatusName)) {
+  // Answers close after the window
+  if (!canManage && (await closedRollCalls([eventId])).has(eventId)) {
     throw conflict(CALENDAR_COPY.rollCallClosed)
   }
 

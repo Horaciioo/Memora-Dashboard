@@ -10,7 +10,7 @@ const dayEndHour = readInteger(calendar.dayEndHour, {
 
 /**
  * Calendar bounds
- * @type {{ dayStartHour: number, dayEndHour: number, maxEntriesPerDay: number, rollCallReminderLeadDays: number, rollCallReminderHour: number, rollCallResponsesShared: boolean }}
+ * @type {{ dayStartHour: number, dayEndHour: number, maxEntriesPerDay: number, rollCallReminderLeadDays: number, rollCallReminderHour: number, rollCallAnswerDays: number, rollCallResponsesShared: boolean }}
  */
 
 export const CALENDAR_SETTINGS = {
@@ -41,6 +41,12 @@ export const CALENDAR_SETTINGS = {
     fallback: 18,
     min: 0,
     max: 23,
+  }),
+  // Days a member may still answer
+  rollCallAnswerDays: readInteger(calendar.rollCallAnswerDays, {
+    path: 'system/calendar.rollCallAnswerDays',
+    fallback: 5,
+    min: 1,
   }),
   rollCallResponsesShared: readBoolean(calendar.rollCallResponsesShared, {
     path: 'system/calendar.rollCallResponsesShared',
