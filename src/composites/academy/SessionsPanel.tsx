@@ -18,7 +18,7 @@ import {
   AWAITING_RECRUITMENT_OPTION,
 } from '@/declarations/academy/registries'
 import { ICONS, isIconName } from '@/declarations/ui/glyphs/icons'
-import { accentVars } from '@/declarations/ui/theme'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import { ROUTES } from '@/declarations/navigation'
 import { ACTION_COPY, PAGE_OPTIONS_COPY } from '@/declarations/ui/copy'
 

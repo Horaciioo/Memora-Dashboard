@@ -1,4 +1,4 @@
-import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls/fields'
+import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls/fields/property'
 
 /**
  * Personal Live hub

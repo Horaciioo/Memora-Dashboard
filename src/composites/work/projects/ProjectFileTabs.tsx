@@ -39,7 +39,7 @@ import { useRecordFile } from '@/core/hooks/data/work/useRecordFile'
 import { ROUTES } from '@/declarations/navigation'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import { FIELD_COPY, feedbackTitle } from '@/declarations/ui/copy'
-import { accentVars } from '@/declarations/ui/theme'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import { LIST_STYLES, SECTION_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

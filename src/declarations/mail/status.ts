@@ -1,5 +1,5 @@
 import { MAIL_CONSOLE_COPY } from '@/declarations/mail/copy'
-import type { Tone } from '@/declarations/ui/theme'
+import type { Tone } from '@/declarations/ui/theme/shared'
 import type { MailStatusName } from '@/utils/constants/platform/mail'
 
 /**

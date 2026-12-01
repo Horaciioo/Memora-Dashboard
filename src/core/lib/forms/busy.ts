@@ -1,5 +1,5 @@
 import { AGENDA_SETTINGS } from '@/declarations/configurations/settings'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import type { BusySlot, FieldKind, FieldValue } from '@/types/content/forms'
 import { addDays, startOfDay } from '@/utils/format/time/days'
 import { MINUTE_MS } from '@/utils/constants/time'

@@ -3,7 +3,7 @@ import { createProtectedRoute } from '@/core/lib/http/route'
 import { signalCandidate } from '@/core/lib/recruitment/candidates/signal'
 import { candidateSession, moveCandidate } from '@/core/services/recruitment'
 import { recordEvent } from '@/core/services/system/activity/ActivityService'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import { Permissions } from '@/utils/constants/access/permissions'
 import { assertFileOpen } from '@/core/services/recruitment/candidates/BanService'
 

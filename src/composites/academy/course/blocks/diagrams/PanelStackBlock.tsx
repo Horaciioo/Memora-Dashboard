@@ -10,7 +10,7 @@ import type { ReadBlock } from '@/declarations/academy/curriculum/types'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
 import { SANCTION_GRAVITY_REGISTRY } from '@/declarations/sanctions/registries'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
-import { accentVars } from '@/declarations/ui/theme'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import {
   COURSE_PANELSTACK,
   COURSE_READ,

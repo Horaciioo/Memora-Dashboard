@@ -11,7 +11,7 @@ import { useDragAndDrop } from '@/core/hooks/interaction/gestures/useDragAndDrop
 import { SELECTABLE_ATTRIBUTE, useMarquee } from '@/core/hooks/interaction/gestures/useMarquee'
 import { ACTION_COPY } from '@/declarations/ui/copy'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
-import { accentVars } from '@/declarations/ui/theme'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import { BOARD_STYLES } from '@/declarations/ui/variants'
 import { useMenu, type MenuItem } from '@/managers/front-end'
 import { COARSE_POINTER_QUERY } from '@/declarations/ui/responsive'

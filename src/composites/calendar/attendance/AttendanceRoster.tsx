@@ -10,7 +10,7 @@ import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { useDragAndDrop } from '@/core/hooks/interaction/gestures/useDragAndDrop'
 import { ATTENDANCE_STATUS_REGISTRY } from '@/declarations/calendar/registries'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
-import { accentVars } from '@/declarations/ui/theme'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import {
   BOARD_STYLES,
   CALENDAR_DETAIL,

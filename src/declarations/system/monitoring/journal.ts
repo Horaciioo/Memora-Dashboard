@@ -1,4 +1,4 @@
-import type { Tone } from '@/declarations/ui/theme'
+import type { Tone } from '@/declarations/ui/theme/shared'
 import type { LogLevelName } from '@/utils/constants/organisation/events'
 
 /**

@@ -18,7 +18,7 @@ import { useScrollLock } from '@/core/hooks/interaction/layout/overlay/useScroll
 import { useAssistantStore } from '@/core/store/assistant'
 import { ASSISTANT_COPY } from '@/declarations/assistant/copy'
 import { SEARCH_SETTINGS } from '@/declarations/configurations/settings'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { PALETTE_STYLES } from '@/declarations/ui/variants'
 import { useNexusHandoff, useNexusReady } from '@/managers/front-end/NexusManager'
 import type { SearchHit } from '@/types/content/search'

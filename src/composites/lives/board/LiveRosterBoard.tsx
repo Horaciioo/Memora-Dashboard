@@ -9,7 +9,7 @@ import { useDragAndDrop } from '@/core/hooks/interaction/gestures/useDragAndDrop
 import { ATTENDANCE_STATUS_REGISTRY } from '@/declarations/calendar/registries'
 import { LIVE_ROSTER_COPY } from '@/declarations/lives/copy'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
-import { TONES } from '@/declarations/ui/theme'
+import { TONES } from '@/declarations/ui/theme/tones'
 import { LIVE_ROSTER } from '@/declarations/ui/variants'
 import type { LiveRosterPerson } from '@/types/live/lives'
 import { cn } from '@/utils/classnames'

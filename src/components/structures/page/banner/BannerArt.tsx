@@ -3,7 +3,7 @@
 
 import { usePathname } from 'next/navigation'
 
-import { bannerFor } from '@/declarations/ui/decor/banners'
+import { bannerFor } from '@/declarations/ui/decor/banners/scenes'
 import { PAGE_BANNER } from '@/declarations/ui/variants'
 
 export interface BannerArtProps {

@@ -4,7 +4,7 @@ import { groupByPage } from '@/declarations/changelog/helpers'
 import type { ChangelogCategory as CategoryLines } from '@/declarations/changelog/helpers'
 import { CHANGELOG_TAGS } from '@/declarations/changelog/releases'
 import { CHANGELOG_BOARD } from '@/declarations/ui/blocks'
-import { TONES } from '@/declarations/ui/theme'
+import { TONES } from '@/declarations/ui/theme/tones'
 import { cn } from '@/utils/classnames'
 
 /**

@@ -10,7 +10,7 @@ import { ASSISTANT_COPY } from '@/declarations/assistant/copy'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import type { AssistantIntentName } from '@/declarations/assistant/domains'
 import { ROUTES } from '@/declarations/navigation'
-import type { SearchGroup } from '@/declarations/ui/copy/navigation'
+import type { SearchGroup } from '@/declarations/ui/copy/navigation/search'
 import type { AssistantEntityKind, AssistantProposal } from '@/types/assistant'
 import type { SearchHit } from '@/types/content/search'
 

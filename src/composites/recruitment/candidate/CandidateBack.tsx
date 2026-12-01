@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import { createPortal } from 'react-dom'
 
 import { useBannerHost } from '@/core/hooks/interaction/layout/useBannerHost'
-import { PAGE_TABS_HOST_ID } from '@/declarations/ui/decor/banners'
+import { PAGE_TABS_HOST_ID } from '@/declarations/ui/decor/banners/hosts'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { CANDIDATE_RAIL } from '@/declarations/ui/variants'
 

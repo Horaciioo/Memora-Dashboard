@@ -1,7 +1,7 @@
 'use client'
 
 import { SCALE_INPUT, SCALE_NUMERAL_TONES } from '@/declarations/ui/variants'
-import { TONES } from '@/declarations/ui/theme'
+import { TONES } from '@/declarations/ui/theme/tones'
 import { cn } from '@/utils/classnames'
 
 export interface ScaleInputProps {

@@ -6,7 +6,7 @@ import {
   FAVORITE_LABEL_MAX,
   FAVORITE_PATH,
 } from '@/declarations/ui/glyphs/favorites'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 
 export const POST = createProtectedRoute({
   descriptor: { summary: 'Star or unstar a page', tags: ['preferences'] },

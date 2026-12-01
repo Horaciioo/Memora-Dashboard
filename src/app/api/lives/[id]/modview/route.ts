@@ -2,7 +2,7 @@ import { invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { readIntent } from '@/core/lib/modview/intent'
 import { actOnLive, openModView } from '@/core/services/lives/modview/ModViewService'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({

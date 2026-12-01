@@ -1,5 +1,5 @@
 import { MANAGEMENT_PAGES, managementHref } from '@/declarations/management/pages'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { Permissions } from '@/utils/constants/access/permissions'
 import type { NavigationGroup } from '@/declarations/navigation/types'
 import { NavigationViews } from '@/declarations/navigation/views'

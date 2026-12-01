@@ -10,7 +10,7 @@ import {
 import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { notify } from '@/core/services/system/NotificationService'
 import { ABSENCE_STATUS_REGISTRY } from '@/declarations/reference/registries'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import { Permissions } from '@/utils/constants/access/permissions'
 import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
 import { type AbsenceStatusName } from '@/utils/constants/organisation/workflow'

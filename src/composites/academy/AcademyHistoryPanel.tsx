@@ -18,7 +18,7 @@ import {
   ACADEMY_SESSION_STATUS_REGISTRY,
 } from '@/declarations/academy/registries'
 import { ROUTES } from '@/declarations/navigation'
-import { accentVars } from '@/declarations/ui/theme'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import { PASTEL_TAG } from '@/declarations/ui/variants'
 import { formatDay } from '@/utils/format/time/dates'
 

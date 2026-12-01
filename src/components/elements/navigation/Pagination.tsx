@@ -1,7 +1,7 @@
 'use client'
 
 import { Button } from '@/components/elements/actions/Button'
-import { PAGINATION_COPY } from '@/declarations/ui/copy/navigation'
+import { PAGINATION_COPY } from '@/declarations/ui/copy/navigation/pagination'
 import { PAGINATION_STYLES } from '@/declarations/ui/variants'
 
 export interface PaginationProps {

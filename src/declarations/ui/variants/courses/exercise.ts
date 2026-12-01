@@ -1,5 +1,5 @@
 import { NEST_QUOTE } from '@/declarations/ui/nest'
-import { COURSE_PANEL } from '@/declarations/ui/variants/courses/course'
+import { COURSE_PANEL } from '@/declarations/ui/variants/courses/course/player'
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 
 /**

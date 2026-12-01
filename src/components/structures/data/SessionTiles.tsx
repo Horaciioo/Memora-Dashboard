@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react'
 
 import { AvatarStack } from '@/components/elements/display/avatars/Avatar'
-import { accentVars } from '@/declarations/ui/theme'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import { SESSION_TILE } from '@/declarations/ui/variants'
 import { useMenu } from '@/managers/front-end'
 import type { MenuItem } from '@/managers/front-end'

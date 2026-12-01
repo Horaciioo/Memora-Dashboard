@@ -1,6 +1,6 @@
 import { createRegistry } from '@/core/lib/registry'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
-import type { Tone } from '@/declarations/ui/theme'
+import type { Tone } from '@/declarations/ui/theme/shared'
 import type { EventTypeName } from '@/utils/constants/organisation/events'
 
 /**

@@ -51,7 +51,7 @@ import {
 import { CALENDAR_SETTINGS } from '@/declarations/configurations/settings'
 import { ACTION_COPY, PAGE_OPTIONS_COPY } from '@/declarations/ui/copy'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
-import { accentPaint, accentVars } from '@/declarations/ui/theme'
+import { accentPaint, accentVars } from '@/declarations/ui/theme/accents'
 import { CALENDAR_MOBILE, CALENDAR_STYLES } from '@/declarations/ui/variants'
 import type { CalendarEntry } from '@/types/organisation/calendar'
 import type { FieldDefinition, FieldOption, FormValues } from '@/types/content/forms'

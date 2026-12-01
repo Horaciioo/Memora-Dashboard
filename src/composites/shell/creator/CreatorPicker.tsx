@@ -6,7 +6,7 @@ import { pickCreator } from '@/app/(dashboard)/actions'
 import { VIEW_COPY } from '@/declarations/access/copy'
 import { CREATOR_PICKER } from '@/declarations/ui/blocks'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
-import { accentVars } from '@/declarations/ui/theme'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import type { CreatorLead } from '@/types/people/access'
 import { cn } from '@/utils/classnames'
 

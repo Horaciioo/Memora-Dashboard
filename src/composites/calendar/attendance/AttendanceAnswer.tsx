@@ -8,7 +8,7 @@ import { AttendanceHoursDialog } from '@/composites/calendar/attendance/Attendan
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
-import { accentVars } from '@/declarations/ui/theme'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import { CALENDAR_DETAIL, CALENDAR_STYLES, SECTION_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 import { formatClock } from '@/utils/format/time/dates'

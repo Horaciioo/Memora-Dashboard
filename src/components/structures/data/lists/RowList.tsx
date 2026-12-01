@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { ICONS, isIconName } from '@/declarations/ui/glyphs/icons'
-import { accentVars } from '@/declarations/ui/theme'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import { ROW_LIST } from '@/declarations/ui/variants'
 import { useMenu } from '@/managers/front-end'
 import type { MenuItem } from '@/managers/front-end'

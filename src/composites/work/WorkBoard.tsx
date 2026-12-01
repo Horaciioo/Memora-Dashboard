@@ -27,7 +27,7 @@ import { ACTION_COPY, PAGE_OPTIONS_COPY } from '@/declarations/ui/copy'
 import type { IllustrationName } from '@/declarations/ui/decor/illustrations'
 import type { MenuItem } from '@/managers/front-end'
 import type { FieldDefinition, FormValues } from '@/types/content/forms'
-import type { FormSubject } from '@/declarations/ui/copy/forms'
+import type { FormSubject } from '@/declarations/ui/copy/forms/form'
 import { WorkflowPhases } from '@/utils/constants/organisation/workflow'
 import type { WorkflowScopeName } from '@/utils/constants/organisation/workflow'
 

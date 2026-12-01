@@ -12,7 +12,7 @@ import {
 import { INTEGRATION_LINK_KIND_REGISTRY } from '@/declarations/onboarding/registries'
 import { HISTORY_CONSENT } from '@/declarations/system/security/privacy'
 import { CONSENT_COPY } from '@/declarations/ui/copy/privacy'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import { afterIntegration } from '@/core/services/academy/parkour/ParkourService'
 import type { FormValues } from '@/types/content/forms'
 import type {

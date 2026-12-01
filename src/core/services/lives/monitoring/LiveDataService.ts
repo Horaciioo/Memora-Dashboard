@@ -5,7 +5,7 @@ import type { ModerationKind } from '@prisma/client'
 import { prisma } from '@/core/lib/db'
 import { conflict, invalidInput, notFound } from '@/core/lib/errors'
 import { MODERATION_KINDS } from '@/declarations/lives/moderation'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 
 /**
  * Fields of a gesture a responsable corrects

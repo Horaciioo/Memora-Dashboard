@@ -1,7 +1,7 @@
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
-import { accentPaint } from '@/declarations/ui/theme'
-import type { Tone } from '@/declarations/ui/theme'
+import { accentPaint } from '@/declarations/ui/theme/accents'
+import type { Tone } from '@/declarations/ui/theme/shared'
 import { STATUS_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

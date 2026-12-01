@@ -1,7 +1,7 @@
 import { invalidInput } from '@/core/lib/errors'
 import { SANCTION_PARAMS } from '@/declarations/sanctions/params'
 import { SANCTION_PANEL_REGISTRY } from '@/declarations/sanctions/registries'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import type { SanctionPanelName } from '@/utils/constants/live/moderation'
 
 /**

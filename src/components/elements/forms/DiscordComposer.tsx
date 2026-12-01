@@ -6,7 +6,7 @@ import { createPortal } from 'react-dom'
 
 import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { BROADCAST_MENTIONS } from '@/declarations/discord/registries'
-import { accentPaint } from '@/declarations/ui/theme'
+import { accentPaint } from '@/declarations/ui/theme/accents'
 import { DISCORD_MESSAGE } from '@/declarations/ui/variants'
 import { WORK_DISCORD_COPY } from '@/declarations/work/copy'
 import type { FieldOption } from '@/types/content/forms'

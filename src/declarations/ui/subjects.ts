@@ -1,5 +1,5 @@
 import type { ReferenceSection } from '@/declarations/reference/sections'
-import type { FormSubject } from '@/declarations/ui/copy/forms'
+import type { FormSubject } from '@/declarations/ui/copy/forms/form'
 import type { WorkflowScopeName } from '@/utils/constants/organisation/workflow'
 
 /**

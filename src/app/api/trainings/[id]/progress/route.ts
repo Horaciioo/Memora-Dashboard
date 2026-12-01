@@ -2,7 +2,7 @@ import { invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { setMyTraining } from '@/core/services/academy/AcademyService'
 import { recordEvent } from '@/core/services/system/activity/ActivityService'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import { Permissions } from '@/utils/constants/access/permissions'
 import type { MyTrainingAction } from '@/types/training/courses'
 

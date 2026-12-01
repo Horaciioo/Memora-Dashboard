@@ -5,7 +5,7 @@ import { releaseCategories } from '@/declarations/changelog/helpers'
 import { CHANGELOG_TAGS } from '@/declarations/changelog/releases'
 import type { ChangelogRelease } from '@/declarations/changelog/releases'
 import { CHANGELOG_BOARD } from '@/declarations/ui/blocks'
-import { TONES } from '@/declarations/ui/theme'
+import { TONES } from '@/declarations/ui/theme/tones'
 import { cn } from '@/utils/classnames'
 
 export interface ReleaseDescriptionProps {

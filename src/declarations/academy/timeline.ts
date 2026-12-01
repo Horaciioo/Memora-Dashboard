@@ -2,7 +2,7 @@ import type { ParkourPhase } from '@/core/lib/academy/journey/parkour'
 import { createRegistry } from '@/core/lib/registry'
 import type { PimDestinationName } from '@/declarations/academy/guides'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
-import type { Tone } from '@/declarations/ui/theme'
+import type { Tone } from '@/declarations/ui/theme/shared'
 import { StepOwners } from '@/utils/constants/training/academy'
 import type { StepOwnerName } from '@/utils/constants/access/hierarchy'
 

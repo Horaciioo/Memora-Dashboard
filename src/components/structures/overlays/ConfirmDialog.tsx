@@ -4,7 +4,7 @@ import { Button } from '@/components/elements/actions/Button'
 import type { ButtonVariant } from '@/declarations/ui/variants'
 import { Dialog } from '@/components/structures/overlays/Dialog'
 import { ACTION_COPY } from '@/declarations/ui/copy'
-import type { Tone } from '@/declarations/ui/theme'
+import type { Tone } from '@/declarations/ui/theme/shared'
 
 export interface ConfirmDialogProps {
   open: boolean

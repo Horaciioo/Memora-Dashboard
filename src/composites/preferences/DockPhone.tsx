@@ -4,7 +4,7 @@ import { MOBILE_DOCK } from '@/declarations/ui/blocks'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import type { LucideIcon } from '@/declarations/ui/glyphs/icons'
 import { railIcon } from '@/declarations/ui/glyphs/railIcons'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { DOCK_PHONE, SKELETON_BASE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

@@ -2,7 +2,7 @@ import { invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { readSubscriptionInput } from '@/core/lib/push'
 import { removePushSubscription, savePushSubscription } from '@/core/services/push'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 
 export const POST = createProtectedRoute({
   status: 201,

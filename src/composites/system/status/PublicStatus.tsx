@@ -9,7 +9,7 @@ import {
   PUBLIC_STATUS_STYLES,
   STATUS_HISTORY_STYLES,
 } from '@/declarations/ui/variants'
-import type { Tone } from '@/declarations/ui/theme'
+import type { Tone } from '@/declarations/ui/theme/shared'
 import { cn } from '@/utils/classnames'
 import { formatDayTime } from '@/utils/format/time/dates'
 

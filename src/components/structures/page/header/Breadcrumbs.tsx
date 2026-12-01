@@ -5,11 +5,11 @@ import { usePathname } from 'next/navigation'
 import { useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { MobileCrumbs } from '@/components/structures/page/header/MobileCrumbs'
-import { TOP_BAR_CRUMBS_HOST_ID } from '@/declarations/ui/decor/banners'
+import { TOP_BAR_CRUMBS_HOST_ID } from '@/declarations/ui/decor/banners/hosts'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { APP_SHELL } from '@/declarations/ui/blocks'
 import { RECORD_LABELS, SEGMENT_LABELS, groupLabelOfPath } from '@/declarations/navigation'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { useBreadcrumbOverrides, useBreadcrumbTabs } from '@/managers/front-end'
 
 export interface BreadcrumbsProps {

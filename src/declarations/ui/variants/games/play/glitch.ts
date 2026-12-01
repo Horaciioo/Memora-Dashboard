@@ -1,4 +1,4 @@
-import { setupStyles } from '@/declarations/ui/variants/games/play/boards'
+import { setupStyles } from '@/declarations/ui/variants/games/play/setupStyles'
 import { RESULT, SETUP_PINK } from '@/declarations/ui/variants/games/play/shared'
 
 /**

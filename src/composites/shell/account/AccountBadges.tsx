@@ -3,7 +3,7 @@
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
 import { ROLE_EMBLEMS, functionGlyph, roleTone } from '@/declarations/members/profiles'
 import { MENU_SHELF } from '@/declarations/ui/blocks'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 
 /**

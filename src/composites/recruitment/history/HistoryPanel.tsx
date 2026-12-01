@@ -5,7 +5,7 @@ import { useState } from 'react'
 
 import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Status } from '@/components/elements/display/Status'
-import { accentVars } from '@/declarations/ui/theme'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import { PASTEL_TAG } from '@/declarations/ui/variants'
 import { Button } from '@/components/elements/actions/Button'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'

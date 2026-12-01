@@ -16,7 +16,7 @@ import {
   calendarViewer,
   readCalendarScope,
 } from '@/core/services/calendar/visibility'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import { workViewer } from '@/core/services/work/visibility'
 import { Permissions } from '@/utils/constants/access/permissions'
 

@@ -3,7 +3,7 @@ import { StatusBars } from '@/composites/system/status/StatusBars'
 import type { StatusReport } from '@/core/services/system/monitoring/StatusService'
 import { STATUS_COPY } from '@/declarations/system/monitoring/status'
 import { STATUS_HISTORY_STYLES } from '@/declarations/ui/variants'
-import type { Tone } from '@/declarations/ui/theme'
+import type { Tone } from '@/declarations/ui/theme/shared'
 import { formatDayTime } from '@/utils/format/time/dates'
 
 export interface StatusPanelProps {

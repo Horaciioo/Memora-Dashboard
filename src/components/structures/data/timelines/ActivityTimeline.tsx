@@ -13,7 +13,7 @@ import {
   ACTIVITY_KIND_ICON,
 } from '@/declarations/activity/registries'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
-import { TONES } from '@/declarations/ui/theme'
+import { TONES } from '@/declarations/ui/theme/tones'
 import { JOURNAL_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 import { formatDayTime } from '@/utils/format/time/dates'

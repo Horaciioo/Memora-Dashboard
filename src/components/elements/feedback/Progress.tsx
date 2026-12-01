@@ -1,5 +1,6 @@
 import { PROGRESS_STYLES } from '@/declarations/ui/variants'
-import { TONES, type Tone } from '@/declarations/ui/theme'
+import { TONES } from '@/declarations/ui/theme/tones'
+import { type Tone } from '@/declarations/ui/theme/shared'
 import { cn } from '@/utils/classnames'
 
 export interface ProgressProps {

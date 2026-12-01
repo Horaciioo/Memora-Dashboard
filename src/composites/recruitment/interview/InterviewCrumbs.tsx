@@ -1,7 +1,7 @@
 import Link from '@/components/elements/navigation/AppLink'
 
 import { INTERVIEW } from '@/declarations/ui/variants'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 
 /**
  * One step of the trail

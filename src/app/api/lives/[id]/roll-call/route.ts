@@ -8,7 +8,7 @@ import {
 } from '@/core/services/lives/team/RosterService'
 import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { ATTENDANCE_STATUS_REGISTRY } from '@/declarations/calendar/registries'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import { Permissions } from '@/utils/constants/access/permissions'
 import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'

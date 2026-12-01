@@ -1,5 +1,5 @@
 import { createRegistry } from '@/core/lib/registry'
-import type { Tone } from '@/declarations/ui/theme'
+import type { Tone } from '@/declarations/ui/theme/shared'
 
 /**
  * How far along a feature is in its lifecycle

@@ -1,5 +1,5 @@
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import { isFieldVisible } from '@/core/lib/forms/visibility'
 import type {
   FieldDefinition,

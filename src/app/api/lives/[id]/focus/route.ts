@@ -2,7 +2,7 @@ import { invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { listFocuses, startFocus, stopFocus } from '@/core/services/lives/modview/FocusService'
 import { recordEvent } from '@/core/services/system/activity/ActivityService'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({

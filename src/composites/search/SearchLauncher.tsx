@@ -7,7 +7,7 @@ import { useAssistantDock } from '@/core/store/assistantDock'
 import { ASSISTANT_COPY } from '@/declarations/assistant/copy'
 import { ASSISTANT_KEYS } from '@/declarations/assistant/settings'
 import { SEARCH_LAUNCHER } from '@/declarations/ui/blocks'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { BUTTON_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

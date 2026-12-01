@@ -1,4 +1,4 @@
-import { setupStyles } from '@/declarations/ui/variants/games/play/boards'
+import { setupStyles } from '@/declarations/ui/variants/games/play/setupStyles'
 import { NOTE, RESULT, SETUP_WOOD } from '@/declarations/ui/variants/games/play/shared'
 
 /**

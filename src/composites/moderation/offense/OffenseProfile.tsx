@@ -12,7 +12,7 @@ import {
   SANCTION_GRAVITY_OPTIONS,
   SANCTION_GRAVITY_REGISTRY,
 } from '@/declarations/sanctions/registries'
-import { accentPaint } from '@/declarations/ui/theme'
+import { accentPaint } from '@/declarations/ui/theme/accents'
 import { OFFENSE_SHEET } from '@/declarations/ui/variants'
 import type { LiveconLevelView } from '@/types/live/livecon'
 import type { SanctionOffenseDetail, SanctionRungInput } from '@/types/live/sanctions'

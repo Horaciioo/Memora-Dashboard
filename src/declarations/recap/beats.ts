@@ -1,6 +1,6 @@
 import type { RecapSectionName } from '@/declarations/recap/chapters'
 import type { RecapTierName } from '@/declarations/recap/tiers'
-import type { Tone } from '@/declarations/ui/theme'
+import type { Tone } from '@/declarations/ui/theme/shared'
 
 /**
  * Kind of movement a recap reports

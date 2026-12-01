@@ -1,5 +1,5 @@
 import { createRegistry } from '@/core/lib/registry'
-import type { Tone } from '@/declarations/ui/theme'
+import type { Tone } from '@/declarations/ui/theme/shared'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { Permissions } from '@/utils/constants/access/permissions'
 import type { CalendarEntry } from '@/types/organisation/calendar'

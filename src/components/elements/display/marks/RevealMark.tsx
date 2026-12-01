@@ -1,7 +1,7 @@
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
-import { TONES } from '@/declarations/ui/theme'
-import type { Tone } from '@/declarations/ui/theme'
+import { TONES } from '@/declarations/ui/theme/tones'
+import type { Tone } from '@/declarations/ui/theme/shared'
 import { REVEAL_MARK } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

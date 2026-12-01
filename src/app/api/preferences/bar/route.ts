@@ -4,7 +4,7 @@ import { createProtectedRoute } from '@/core/lib/http/route'
 import { isDockPath } from '@/core/lib/pwa/dock'
 import { APPLICATION_SETTINGS } from '@/declarations/configurations/settings'
 import { NAVIGATION } from '@/declarations/navigation'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 
 export const PATCH = createProtectedRoute({
   descriptor: { summary: 'Pick the pages of my phone dock', tags: ['preferences'] },

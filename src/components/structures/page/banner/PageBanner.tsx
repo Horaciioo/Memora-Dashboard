@@ -4,7 +4,7 @@ import { BannerTools } from '@/components/structures/page/banner/BannerTools'
 import { RouteMaturity } from '@/components/structures/page/states/RouteMaturity'
 import { BannerHero } from '@/components/structures/page/banner/BannerHero'
 import { BannerArt } from '@/components/structures/page/banner/BannerArt'
-import { PAGE_TABS_HOST_ID } from '@/declarations/ui/decor/banners'
+import { PAGE_TABS_HOST_ID } from '@/declarations/ui/decor/banners/hosts'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
 
 export interface PageBannerProps {

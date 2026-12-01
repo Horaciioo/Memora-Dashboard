@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { FloatingLayer } from '@/components/structures/overlays/FloatingLayer'
 import { DECISION_OUTCOMES } from '@/declarations/reference/fixed'
 import { MY_STATS_COPY } from '@/declarations/recruitment/copy'
-import { accentColour } from '@/declarations/ui/theme'
+import { accentColour } from '@/declarations/ui/theme/accents'
 import { MY_DAY, MY_STATS, TIP } from '@/declarations/ui/variants'
 import type { RecruitmentOutcomeView } from '@/types/organisation/recruitment'
 

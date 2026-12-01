@@ -1,5 +1,8 @@
 import { SearchLauncher } from '@/composites/search/SearchLauncher'
-import { TOP_BAR_CRUMBS_HOST_ID, TOP_BAR_TOOLS_HOST_ID } from '@/declarations/ui/decor/banners'
+import {
+  TOP_BAR_CRUMBS_HOST_ID,
+  TOP_BAR_TOOLS_HOST_ID,
+} from '@/declarations/ui/decor/banners/hosts'
 import { TOP_BAR } from '@/declarations/ui/blocks'
 
 /**

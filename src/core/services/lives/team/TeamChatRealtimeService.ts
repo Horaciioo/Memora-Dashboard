@@ -14,7 +14,7 @@ import {
 import { VIEW_COPY } from '@/declarations/access/copy'
 import { TEAM_CHAT_SCOPES } from '@/declarations/lives/teamChat'
 import { LIVE_TOPICS } from '@/declarations/lives/topics'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import { REALTIME_OPS } from '@/declarations/system/infrastructure/realtime'
 
 /**

@@ -8,8 +8,8 @@ import type { TimelineItem, TimelineState } from '@/components/structures/data/t
 import { PERIOD_TIMELINE_COPY } from '@/declarations/ui/copy'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
-import { TONES } from '@/declarations/ui/theme'
-import type { Tone } from '@/declarations/ui/theme'
+import { TONES } from '@/declarations/ui/theme/tones'
+import type { Tone } from '@/declarations/ui/theme/shared'
 import { PERIOD_TIMELINE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

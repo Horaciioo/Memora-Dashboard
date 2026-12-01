@@ -17,7 +17,7 @@ import { ACCESS_COPY } from '@/declarations/access/copy'
 import { FUNCTION_KIND_REGISTRY } from '@/declarations/reference/registries'
 import { ACCESS_CONSOLE } from '@/declarations/ui/blocks'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
-import { accentVars } from '@/declarations/ui/theme'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import { cn } from '@/utils/classnames'
 import type { AccessSimulation } from '@/types/people/access'
 import type {

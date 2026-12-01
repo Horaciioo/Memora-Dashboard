@@ -6,7 +6,7 @@ import { createPortal } from 'react-dom'
 import { SectionPresence } from '@/components/structures/presence/SectionPresence'
 import { FavoriteToggle } from '@/components/structures/page/header/FavoriteToggle'
 import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
-import { PAGE_OPTIONS_HOST_ID, TOP_BAR_TOOLS_HOST_ID } from '@/declarations/ui/decor/banners'
+import { PAGE_OPTIONS_HOST_ID, TOP_BAR_TOOLS_HOST_ID } from '@/declarations/ui/decor/banners/hosts'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
 
 export interface BannerToolsProps {

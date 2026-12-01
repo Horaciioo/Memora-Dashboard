@@ -10,7 +10,7 @@ import { Status } from '@/components/elements/display/Status'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import { FilterBar, type FilterDefinition } from '@/components/structures/data/lists/FilterBar'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
-import { accentVars } from '@/declarations/ui/theme'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import { PASTEL_TAG } from '@/declarations/ui/variants'
 import { ACTION_COPY } from '@/declarations/ui/copy'
 import {

@@ -5,7 +5,7 @@ import {
   type SegmentedOption,
 } from '@/components/elements/actions/SegmentedControl'
 import { FONT_SCALE_REGISTRY, type FontScale } from '@/declarations/access/preferences'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { useAppearanceStore } from '@/core/store/appearance/appearance'
 
 // Compact captions

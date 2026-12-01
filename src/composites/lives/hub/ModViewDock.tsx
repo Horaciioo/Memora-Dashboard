@@ -3,7 +3,7 @@ import { LIVE_HUB_COPY } from '@/declarations/lives/hub'
 import { ROUTES } from '@/declarations/navigation'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { LIVE_HUB_STYLES } from '@/declarations/ui/variants'
-import { accentVars } from '@/declarations/ui/theme'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import type { LiveView } from '@/types/live/lives'
 import { LiveStatuses } from '@/utils/constants/live/lives'
 

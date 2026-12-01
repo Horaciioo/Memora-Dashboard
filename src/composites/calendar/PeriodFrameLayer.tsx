@@ -1,7 +1,7 @@
 'use client'
 
 import type { PeriodRun } from '@/core/lib/calendar/periodRuns'
-import { accentPaint } from '@/declarations/ui/theme'
+import { accentPaint } from '@/declarations/ui/theme/accents'
 import { CALENDAR_STYLES } from '@/declarations/ui/variants'
 import type { CalendarEntry } from '@/types/organisation/calendar'
 import { cn } from '@/utils/classnames'

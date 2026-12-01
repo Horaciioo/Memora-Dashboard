@@ -10,7 +10,7 @@ import {
 import { saveRoleAppearance } from '@/core/services/auth/RolesService'
 import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { ACCESS_EDITABLE } from '@/declarations/access/editing'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import { ENCADREMENT_ROLES, ROLE_REGISTRY } from '@/declarations/access/roles'
 import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 import { Permissions } from '@/utils/constants/access/permissions'

@@ -1,7 +1,7 @@
 import { forbidden, invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { decideTrack, readTrack } from '@/core/services/academy/legacy/LegacyService'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import { LegacyStatuses } from '@/utils/constants/training/legacy'
 import type { LegacyStatusName } from '@/utils/constants/access/hierarchy'
 import { Permissions } from '@/utils/constants/access/permissions'

@@ -2,7 +2,7 @@
 
 import { BrandLoader } from '@/components/elements/feedback/BrandLoader'
 import { SearchSuggestions } from '@/composites/search/SearchSuggestions'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PALETTE_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'

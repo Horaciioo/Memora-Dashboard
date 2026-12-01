@@ -8,7 +8,7 @@ import { CalendarEntryPreview } from '@/composites/calendar/CalendarEntryPreview
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { mobileToneOfEntry } from '@/declarations/calendar/registries'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
-import { ACCENT_STYLES, accentColour, accentPaint } from '@/declarations/ui/theme'
+import { ACCENT_STYLES, accentColour, accentPaint } from '@/declarations/ui/theme/accents'
 import { CALENDAR_STYLES } from '@/declarations/ui/variants'
 import type { CalendarEntry } from '@/types/organisation/calendar'
 import { cn } from '@/utils/classnames'

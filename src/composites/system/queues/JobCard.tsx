@@ -4,7 +4,7 @@ import { RetryJobButton } from '@/composites/system/queues/RetryJobButton'
 import type { JobReport } from '@/core/services/system/monitoring/QueueReportService'
 import { QUEUES_COPY } from '@/declarations/system/infrastructure/queues'
 import { CONSOLE_BLOCK } from '@/declarations/ui/blocks'
-import type { Tone } from '@/declarations/ui/theme'
+import type { Tone } from '@/declarations/ui/theme/shared'
 import { formatDayTime } from '@/utils/format/time/dates'
 
 export interface JobCardProps {

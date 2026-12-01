@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { MultiSelect } from '@/components/elements/forms/selects/MultiSelect'
 import { SANCTION_COPY } from '@/declarations/sanctions/copy'
-import { accentPaint } from '@/declarations/ui/theme'
+import { accentPaint } from '@/declarations/ui/theme/accents'
 import { DETAIL_BLOCK } from '@/declarations/ui/blocks'
 import { OFFENSE_SHEET } from '@/declarations/ui/variants'
 import type { SanctionMeasureView } from '@/types/live/sanctions'

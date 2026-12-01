@@ -5,7 +5,7 @@ import { createContext, useCallback, useContext, useMemo, useRef, useState } fro
 import { ApiClientError } from '@/core/lib/api/client'
 import { FEEDBACK_COPY } from '@/declarations/ui/copy'
 import { MOTION_TIMERS } from '@/declarations/ui/motion'
-import type { Tone } from '@/declarations/ui/theme'
+import type { Tone } from '@/declarations/ui/theme/shared'
 
 /**
  * Notification

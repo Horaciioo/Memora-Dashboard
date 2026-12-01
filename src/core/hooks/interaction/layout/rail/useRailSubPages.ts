@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 import { RECORD_LABELS, SEGMENT_LABELS } from '@/declarations/navigation'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { useBreadcrumbOverrides } from '@/managers/front-end'
 
 export interface RailSubPage {

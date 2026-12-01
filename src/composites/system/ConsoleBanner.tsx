@@ -2,7 +2,7 @@ import { NAVIGATION_VIEW_REGISTRY } from '@/declarations/access/views'
 import type { NavigationViewName } from '@/declarations/navigation'
 import { CONSOLE_BLOCK } from '@/declarations/ui/blocks'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
-import { TONE_VARS } from '@/declarations/ui/theme'
+import { TONE_VARS } from '@/declarations/ui/theme/tones'
 import type { CSSProperties, ReactNode } from 'react'
 
 export interface ConsoleBannerProps {

@@ -1,5 +1,5 @@
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
-import { COURSE_PANEL } from '@/declarations/ui/variants/courses/course'
+import { COURSE_PANEL } from '@/declarations/ui/variants/courses/course/player'
 
 /**
  * Case where the learner weighs the panel against the person

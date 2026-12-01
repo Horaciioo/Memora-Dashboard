@@ -7,7 +7,7 @@ import { readRequiredText } from '@/core/lib/forms/values'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { channelOf } from '@/core/services/lives/modview/ViewerCommentService'
 import { MODVIEW_PERSONAL, MODVIEW_PERSONAL_COPY } from '@/declarations/modview/settings/personal'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import type { FieldDefinition, FormValues } from '@/types/content/forms'
 import type { SharedWord } from '@/types/live/viewers'
 

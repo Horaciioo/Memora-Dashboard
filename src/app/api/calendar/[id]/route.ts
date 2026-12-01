@@ -12,7 +12,7 @@ import {
 import { assertPlannable } from '@/core/services/calendar/academyEntries'
 import { assertLiveAccess } from '@/core/services/lives/LiveService'
 import { assertEntriesReachable, calendarViewer } from '@/core/services/calendar/visibility'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import { workViewer } from '@/core/services/work/visibility'
 import { Permissions } from '@/utils/constants/access/permissions'
 

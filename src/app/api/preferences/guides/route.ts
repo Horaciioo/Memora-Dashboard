@@ -4,7 +4,7 @@ import { markGuideSeen } from '@/core/services/preferences/GuideService'
 import { GUIDE_KEYS } from '@/declarations/academy/welcome'
 import type { GuideKey } from '@/declarations/academy/welcome'
 import { TOUR_ROUTES } from '@/declarations/tour/pages'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 
 // Keys a member may mark as seen
 const KNOWN = new Set<string>(Object.values(GUIDE_KEYS))

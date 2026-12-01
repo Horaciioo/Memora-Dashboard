@@ -1,6 +1,6 @@
 import { MAIL_CONSOLE_COPY } from '@/declarations/mail/copy'
 import { PUSH_CONSOLE_COPY } from '@/declarations/pwa/copy'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 
 /**
  * Breadcrumb crumb

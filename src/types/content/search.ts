@@ -1,4 +1,4 @@
-import type { SearchGroup } from '@/declarations/ui/copy/navigation'
+import type { SearchGroup } from '@/declarations/ui/copy/navigation/search'
 
 /**
  * One row of the global search

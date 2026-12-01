@@ -6,7 +6,7 @@ import { createPortal } from 'react-dom'
 
 import { PageOptionsList } from '@/components/structures/page/header/PageOptionsList'
 import { useBannerHost } from '@/core/hooks/interaction/layout/useBannerHost'
-import { PAGE_OPTIONS_HOST_ID } from '@/declarations/ui/decor/banners'
+import { PAGE_OPTIONS_HOST_ID } from '@/declarations/ui/decor/banners/hosts'
 import { PAGE_OPTIONS_COPY } from '@/declarations/ui/copy'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import type { IconName } from '@/declarations/ui/glyphs/icons'

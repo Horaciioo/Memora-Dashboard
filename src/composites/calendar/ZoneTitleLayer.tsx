@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 import { zoneTitleSize } from '@/core/lib/calendar/zoneTitles'
 import type { ZoneTitleSpot } from '@/core/lib/calendar/zoneTitles'
-import { accentPaint } from '@/declarations/ui/theme'
+import { accentPaint } from '@/declarations/ui/theme/accents'
 import { CALENDAR_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

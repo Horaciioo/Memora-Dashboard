@@ -30,7 +30,7 @@ import type {
   ExerciseBlock,
 } from '@/declarations/academy/curriculum/types'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
-import type { Tone } from '@/declarations/ui/theme'
+import type { Tone } from '@/declarations/ui/theme/shared'
 import { PresenceOutcomes } from '@/utils/constants/organisation/meetings'
 import type { PresenceOutcomeName } from '@/utils/constants/organisation/workflow'
 

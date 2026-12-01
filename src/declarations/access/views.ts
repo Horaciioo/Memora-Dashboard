@@ -4,7 +4,7 @@ import type { NavigationViewName } from '@/declarations/navigation'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MemberRoles } from '@/utils/constants/access/hierarchy'
 import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
-import type { Tone } from '@/declarations/ui/theme'
+import type { Tone } from '@/declarations/ui/theme/shared'
 
 /**
  * Rail view metadata

@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react'
 
 import type { LanedRun } from '@/core/lib/calendar/periodLanes'
 import { mobileToneOfEntry } from '@/declarations/calendar/registries'
-import { accentColour } from '@/declarations/ui/theme'
+import { accentColour } from '@/declarations/ui/theme/accents'
 import { CALENDAR_MOBILE } from '@/declarations/ui/variants'
 import type { CalendarEntry } from '@/types/organisation/calendar'
 import { cn } from '@/utils/classnames'
