@@ -5,9 +5,10 @@ import { useState, useSyncExternalStore } from 'react'
 import { useInstallState } from '@/core/hooks/pwa/useInstallState'
 import { usePushDevice } from '@/core/hooks/pwa/usePushDevice'
 import { browserSnapshot } from '@/core/lib/pwa/browserSnapshot'
-import { isAppleMobile, isInAppBrowser } from '@/core/lib/pwa/platform'
+import { isAppleMobile, isInAppBrowser, readJoinDevice } from '@/core/lib/pwa/platform'
 import { JOIN_ANSWERS, JOIN_LINES } from '@/declarations/pwa/join'
 import type { JoinStage } from '@/declarations/pwa/join'
+import type { JoinDevice } from '@/types/system/installGuide'
 import type { InstallRoute, PushSupport } from '@/types/system/pwa'
 
 /**
@@ -42,7 +43,8 @@ const startStage = ({
  * @return {string} - Flags joined
  */
 
-const readBrowser = (): string => `${isInAppBrowser() ? 1 : 0}${isAppleMobile() ? 1 : 0}`
+const readBrowser = (): string =>
+  `${isInAppBrowser() ? 1 : 0}${isAppleMobile() ? 1 : 0}${readJoinDevice() ?? ''}`
 
 /**
  * One past exchange
@@ -113,6 +115,7 @@ export const useJoinTalk = (isSignedIn: boolean, publicKey: string | null) => {
     history,
     lines: shown ? JOIN_LINES[shown] : [],
     isApple: flags?.[1] === '1',
+    device: (flags?.slice(2) || null) as JoinDevice | null,
     canPush: isSignedIn && push.support === 'available' && Boolean(publicKey),
     isBusy: push.isBusy,
     move,

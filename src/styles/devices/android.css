@@ -1,0 +1,176 @@
+/* Material & Chrome on Android */
+.os-droid {
+  --os-page: #fff;
+  --os-card: #f0f4f9;
+  --os-bar: #fff;
+  --os-field: #e9eef6;
+  --os-text: #1f1f1f;
+  --os-muted: #5f6368;
+  --os-line: #dde3ea;
+  --os-accent: #0b57d0;
+  --os-on-accent: #fff;
+  --os-icon-radius: 50%;
+  --os-wallpaper: linear-gradient(170deg, #14352a, #2f7d68 55%, #b7dfa8);
+  --os-font: 'Google Sans', roboto, system-ui, sans-serif;
+
+  border-radius: 1.75rem;
+}
+
+.os-droid .os-notch {
+  top: 0.5rem;
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+.droid-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.5rem 0.5rem;
+  background: var(--os-bar);
+}
+
+.droid-address {
+  display: flex;
+  height: 1.875rem;
+  flex: 1;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.625rem;
+  border-radius: 999px;
+  background: var(--os-field);
+}
+
+.droid-tabs {
+  display: flex;
+  width: 0.9rem;
+  height: 0.9rem;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid currentcolor;
+  border-radius: 0.25rem;
+  font-size: 0.5rem;
+  font-weight: 700;
+}
+
+.droid-kebab {
+  display: flex;
+  padding: 0.25rem;
+  border-radius: 999px;
+}
+
+.droid-menu {
+  position: absolute;
+  z-index: 1;
+  top: 2rem;
+  right: 0.375rem;
+  display: flex;
+  width: 84%;
+  flex-direction: column;
+  padding: 0.375rem;
+  border-radius: 1rem;
+  background: var(--os-card);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 28%);
+}
+
+.droid-menu-icons {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0.625rem 0.6rem;
+  border-bottom: 1px solid var(--os-line);
+}
+
+.droid-row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.55rem 0.5rem;
+  border-radius: 0.625rem;
+}
+
+.droid-dialog {
+  position: absolute;
+  z-index: 1;
+  top: 28%;
+  right: 0.75rem;
+  left: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 1.75rem;
+  background: var(--os-card);
+  font-size: 0.75rem;
+}
+
+.droid-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.droid-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  color: var(--os-accent);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.droid-filled {
+  padding: 0.45rem 0.875rem;
+  border-radius: 999px;
+  background: var(--os-accent);
+  color: var(--os-on-accent);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.droid-permission {
+  gap: 0.5rem;
+  align-items: stretch;
+  text-align: center;
+}
+
+.droid-permission .os-app-icon {
+  align-self: center;
+}
+
+.droid-tonal {
+  background: var(--os-line);
+  color: var(--os-text);
+}
+
+.droid-search {
+  margin: 0.5rem 0.75rem 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 90%);
+  color: #5f6368;
+}
+
+.droid-gesture {
+  width: 35%;
+  height: 0.1875rem;
+  flex-shrink: 0;
+  margin: 0 auto 0.375rem;
+  border-radius: 999px;
+  background: currentcolor;
+}
+
+@media (prefers-color-scheme: dark) {
+  .os-droid {
+    --os-page: #131314;
+    --os-card: #282a2c;
+    --os-bar: #1f2020;
+    --os-field: #2d2f31;
+    --os-text: #e3e3e3;
+    --os-muted: #c4c7c5;
+    --os-line: #444746;
+    --os-accent: #a8c7fa;
+    --os-on-accent: #062e6f;
+  }
+}

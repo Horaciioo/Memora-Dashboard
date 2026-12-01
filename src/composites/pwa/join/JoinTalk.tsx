@@ -5,10 +5,12 @@ import { Fragment, useRef } from 'react'
 import { MemoraTurn } from '@/composites/search/assistant/chat/MemoraTurn'
 import { StepTimeline } from '@/composites/search/assistant/timeline/StepTimeline'
 import { JoinAnswers } from '@/composites/pwa/join/JoinAnswers'
+import { InstallScreens } from '@/composites/pwa/join/guide/InstallScreens'
 import { useFitHeight } from '@/core/hooks/interaction/layout/measure/useFitHeight'
 import { useFollowNewest } from '@/core/hooks/interaction/scenes/useFollowNewest'
 import { useJoinTalk } from '@/core/hooks/pwa'
 import { queueDelays } from '@/core/lib/assistant/writingQueue'
+import { guideOf } from '@/declarations/pwa/guides'
 import { JOIN_COPY, JOIN_LINES, JOIN_STEPS, JOIN_STEP_OF } from '@/declarations/pwa/join'
 import type { JoinStage } from '@/declarations/pwa/join'
 import { JOIN_STYLES } from '@/declarations/ui/variants'
@@ -38,9 +40,11 @@ export const JoinTalk = ({ isSignedIn, publicKey, isEmbedded = false }: JoinTalk
   useFollowNewest(thread, Boolean(talk.stage))
 
   const said = (stage: JoinStage, key: number, isLast: boolean) => {
-    const delays = queueDelays(JOIN_LINES[stage])
+    const guide = guideOf(stage, talk.device)
+    const lines = guide?.lines ?? JOIN_LINES[stage]
+    const delays = queueDelays(lines)
 
-    return JOIN_LINES[stage].map((line, index) => (
+    return lines.map((line, index) => (
       <MemoraTurn
         key={`${key}-${line}`}
         text={line}
@@ -48,8 +52,11 @@ export const JoinTalk = ({ isSignedIn, publicKey, isEmbedded = false }: JoinTalk
         isPast={!isLast}
         delayMs={delays[index]}
       >
-        {isLast && index === JOIN_LINES[stage].length - 1 && (
-          <JoinAnswers talk={talk} canPostpone={isEmbedded} />
+        {index === lines.length - 1 && (
+          <>
+            {guide && <InstallScreens guide={guide} />}
+            {isLast && <JoinAnswers talk={talk} canPostpone={isEmbedded} />}
+          </>
         )}
       </MemoraTurn>
     ))

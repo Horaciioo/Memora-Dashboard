@@ -52,6 +52,11 @@
 @import './motion/tour.css';
 @import './motion/exercise.css';
 @import './motion/seal.css';
+@import './devices/base.css';
+@import './devices/ios.css';
+@import './devices/samsung.css';
+@import './devices/android.css';
+@import './devices/desktop.css';
 @import './content/markdown.css';
 @import './content/page-editor.css';
 @import './content/inline-edit.css';

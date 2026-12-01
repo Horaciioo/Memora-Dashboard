@@ -1,9 +1,11 @@
 import {
   APPLE_MOBILE,
   APPLE_OTHER_BROWSERS,
+  GUIDE_BROWSERS,
   IN_APP_BROWSERS,
   STANDALONE_QUERY,
 } from '@/declarations/pwa/platform'
+import type { JoinDevice } from '@/types/system/installGuide'
 import type { PushSupport } from '@/types/system/pwa'
 
 /**
@@ -64,3 +66,16 @@ export const decodeKey = (value: string): Uint8Array<ArrayBuffer> => {
  */
 
 export const isInAppBrowser = (): boolean => IN_APP_BROWSERS.test(navigator.userAgent)
+
+/**
+ * Browser whose menus are drawn
+ * @return {JoinDevice | null} - Null when unknown
+ */
+
+export const readJoinDevice = (): JoinDevice | null => {
+  if (isAppleMobile()) return 'iphone'
+
+  const found = GUIDE_BROWSERS.find(({ agent }) => agent.test(navigator.userAgent))
+
+  return found?.device ?? null
+}

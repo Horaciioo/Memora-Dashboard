@@ -1,0 +1,143 @@
+/* One UI & Samsung Internet */
+.os-one {
+  --os-page: #fff;
+  --os-card: #fcfcff;
+  --os-bar: #f2f2f4;
+  --os-text: #121212;
+  --os-muted: #6f6f74;
+  --os-line: #e4e4e8;
+  --os-accent: #0381fe;
+  --os-icon-radius: 34%;
+  --os-wallpaper: linear-gradient(170deg, #0b1b4d, #2457c5 60%, #7fc4f5);
+  --os-font: 'SamsungOne', 'One UI Sans', roboto, system-ui, sans-serif;
+
+  border-radius: 1.5rem;
+}
+
+.os-one .os-notch {
+  top: 0.55rem;
+  width: 0.6rem;
+  height: 0.6rem;
+}
+
+.one-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.375rem 0.5rem 0.625rem;
+  background: var(--os-bar);
+}
+
+.one-address {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 1.875rem;
+  padding: 0 0.625rem;
+  border-radius: 999px;
+  background: var(--os-card);
+}
+
+.one-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.25rem;
+}
+
+.one-menu {
+  display: flex;
+  padding: 0.3rem;
+  border-radius: 0.625rem;
+}
+
+.one-sheet {
+  position: absolute;
+  z-index: 1;
+  right: 0.375rem;
+  bottom: 0.375rem;
+  left: 0.375rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 0.5rem;
+  border-radius: 1.625rem;
+  background: var(--os-card);
+  box-shadow: 0 -4px 24px rgb(0 0 0 / 20%);
+}
+
+.one-grid {
+  display: grid;
+  bottom: 4.5rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem 0.125rem;
+}
+
+.one-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0;
+  border-radius: 0.75rem;
+  font-size: 0.4375rem;
+  text-align: center;
+}
+
+.one-item .os-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.one-title {
+  padding: 0.25rem 0.625rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+.one-row {
+  padding: 0.6rem 0.625rem;
+  border-radius: 0.875rem;
+}
+
+.one-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.625rem 0.75rem;
+}
+
+.one-actions {
+  display: flex;
+}
+
+.one-actions span {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.one-permission {
+  align-items: center;
+  gap: 0.25rem;
+  text-align: center;
+}
+
+.one-permission .one-row {
+  align-self: stretch;
+  color: var(--os-accent);
+  font-weight: 700;
+}
+
+@media (prefers-color-scheme: dark) {
+  .os-one {
+    --os-page: #010101;
+    --os-card: #252527;
+    --os-bar: #171719;
+    --os-text: #fafafa;
+    --os-muted: #9c9ca1;
+    --os-line: #333336;
+    --os-accent: #3e91ff;
+  }
+}

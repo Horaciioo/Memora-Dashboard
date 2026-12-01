@@ -1,0 +1,240 @@
+/* Third party system screens */
+.os-phone,
+.os-window {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--os-page);
+  color: var(--os-text);
+  font-family: var(--os-font);
+  font-size: 0.625rem;
+  line-height: 1.25;
+}
+
+.os-phone {
+  height: 24rem;
+  border: 5px solid #1b1b1d;
+  box-shadow: 0 0 0 1px #5a5a5e;
+  margin: 1px;
+}
+
+.os-phone span,
+.os-window span {
+  box-sizing: border-box;
+}
+
+.os-phone small,
+.os-window small {
+  display: block;
+  color: var(--os-muted);
+  font-size: 0.5625rem;
+  font-weight: 400;
+}
+
+.os-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.os-status {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 1.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.875rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+}
+
+.os-notch {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  background: #000;
+  border-radius: 999px;
+}
+
+.os-status-right {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.os-signal {
+  width: 0.75rem;
+  height: 0.5rem;
+  background: currentcolor;
+  clip-path: polygon(
+    0 70%,
+    18% 70%,
+    18% 100%,
+    27% 100%,
+    27% 45%,
+    45% 45%,
+    45% 100%,
+    54% 100%,
+    54% 22%,
+    72% 22%,
+    72% 100%,
+    81% 100%,
+    81% 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+.os-battery {
+  width: 1.125rem;
+  height: 0.5625rem;
+  border-radius: 0.1875rem;
+  background: currentcolor;
+}
+
+.os-app-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border-radius: var(--os-icon-radius, 22%);
+}
+
+.os-site {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.os-skeleton {
+  width: 65%;
+  height: 0.375rem;
+  border-radius: 999px;
+  background: var(--os-line);
+}
+
+.os-skeleton-short {
+  width: 45%;
+}
+
+.os-site-button {
+  width: 55%;
+  height: 1.5rem;
+  margin-top: 0.5rem;
+  border-radius: 999px;
+  background: var(--os-line);
+}
+
+.os-veiled .os-site::after {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 35%);
+  content: '';
+}
+
+/* Gesture to make */
+.os-tap {
+  position: relative;
+  outline: 2px solid #ff3d71;
+  outline-offset: 1px;
+  animation: os-tap 1.4s ease-in-out infinite;
+}
+
+@keyframes os-tap {
+  50% {
+    outline-offset: 4px;
+    outline-color: rgb(255 61 113 / 35%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-tap {
+    animation: none;
+  }
+}
+
+/* Home screens */
+.os-wallpaper {
+  background: var(--os-wallpaper);
+  color: #fff;
+}
+
+.os-grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(4, 1fr);
+  align-content: start;
+  justify-items: center;
+  gap: 0.875rem 0.25rem;
+  padding: 1rem 0.625rem;
+}
+
+.os-tile {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--os-icon-radius, 22%);
+  background: linear-gradient(160deg, #5ac8fa, #0a84ff);
+}
+
+.os-tile[data-tone='2'] {
+  background: linear-gradient(160deg, #6ee27a, #27b845);
+}
+
+.os-tile[data-tone='3'] {
+  background: linear-gradient(160deg, #ffd60a, #ff9f0a);
+}
+
+.os-tile[data-tone='4'] {
+  background: linear-gradient(160deg, #ff6b81, #ff2d55);
+}
+
+.os-tile[data-tone='5'] {
+  background: linear-gradient(160deg, #c58cf5, #8944d6);
+}
+
+.os-tile[data-tone='6'] {
+  background: linear-gradient(160deg, #f2f2f7, #c7c7cc);
+}
+
+.os-tile[data-tone='7'] {
+  background: linear-gradient(160deg, #555559, #1c1c1e);
+}
+
+.os-dock .os-tile {
+  width: 2rem;
+  height: 2rem;
+}
+
+.os-launch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.5625rem;
+}
+
+.os-launch-icon {
+  display: flex;
+  border-radius: var(--os-icon-radius, 22%);
+}
+
+.os-dock {
+  display: flex;
+  justify-content: space-around;
+  margin: 0 0.5rem 0.625rem;
+  padding: 0.5rem;
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / 22%);
+}
