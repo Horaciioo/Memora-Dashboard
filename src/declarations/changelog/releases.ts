@@ -127,12 +127,12 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
-    version: '0.16.6',
-    date: '2026-12-01',
-    title: 'Les lives par période',
-    intro: 'La fiche d’un junior range ses lives période par période.',
+    version: '0.16.7',
+    date: '2026-12-02',
+    title: 'La PIM se pilote',
+    intro: 'Les Responsables pilotent toute la promotion, et les listes de juniors se filtrent.',
     description:
-      'Les lives d’un junior étaient listés d’un bloc, avec un décompte qui pouvait différer de celui de l’onglet des présences. Ils sont maintenant repliables par période, et le décompte est le même partout.',
+      'Les Responsables devaient intervenir junior par junior pour faire avancer la « PIM », et les listes de juniors n’offraient aucun moyen de s’y retrouver. Un onglet « Admin » agit maintenant sur toute la promotion, un junior se déplace dans sa timeline d’un glissement, et les listes se filtrent. Les lives d’un junior sont aussi rangés par période, avec le même décompte partout.',
     items: [
       {
         tag: ChangelogTags.Added,
