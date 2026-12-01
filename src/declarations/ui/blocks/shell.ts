@@ -37,7 +37,7 @@ export const APP_SHELL = {
   main: 'page-wash relative flex min-w-0 flex-1 flex-col bg-[var(--color-page)] md:ml-[var(--shell-sidebar-w)] md:transition-[margin-left] md:duration-[var(--motion-duration-panel)] ease-[var(--motion-ease-out)] motion-reduce:transition-none',
   // Gutters widen past md so a page never welds itself to either rail
   content:
-    'shell-page mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 pt-6 sm:px-6 sm:pt-8 md:px-8 md:pt-[calc(var(--banner-h)+2.5rem)] print:max-w-none print:p-0',
+    'shell-page mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 pt-6 sm:px-6 sm:pt-8 md:px-8 md:pt-[calc(var(--banner-h)+2.5rem)] print:max-w-none print:p-0',
   // Trail on the photograph, the foot of the path stays whole
   breadcrumbs: 'hidden min-w-0 items-center gap-1 text-sm font-medium md:flex',
   crumb: 'flex min-w-0 items-center gap-1',
@@ -109,7 +109,7 @@ export const LEFT_SIDEBAR = {
   shortcutLive: 'shortcut-live',
   shortcutIcon: 'size-5 shrink-0',
   // Pins footer down
-  nav: 'rail-nav flex min-h-0 w-full flex-1 flex-col gap-4 overflow-y-auto px-4 pt-5 pb-4',
+  nav: 'rail-nav glide-host flex min-h-0 w-full flex-1 flex-col gap-4 overflow-y-auto px-4 pt-5 pb-4',
   navGroup: 'flex flex-col gap-2',
   navGroupLabel:
     'rail-fold group flex w-full items-center gap-1 px-3 pb-1 text-xs font-bold tracking-wide uppercase',
@@ -121,7 +121,7 @@ export const LEFT_SIDEBAR = {
   navGroupChevronCollapsed: '-rotate-90',
   navGroupItems: 'flex flex-col gap-px',
   navLink:
-    'group relative flex items-center gap-2.5 rounded-[var(--radius-lg)] px-3 py-1 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-surface)]',
+    'group relative flex items-center gap-2.5 rounded-[var(--radius-lg)] px-3 py-1 text-sm font-medium text-[var(--color-ink)] active:bg-[var(--color-surface)]',
   navLinkActive: 'font-semibold text-[var(--color-ink)]',
   navLabel: 'rail-fold relative',
   // A creator is on air: red text breathing a soft glow
@@ -267,11 +267,9 @@ export const TOP_BAR = {
 
 export const NESTED_BOX = {
   // Outer panel padding and gap between groups
-  frame: 'flex flex-col gap-1.5 p-1.5',
+  frame: 'flex flex-col gap-2.5 p-2.5',
   // Panel colour tinted by ink, so it reads on any palette and in rail context
-  group: `flex flex-col gap-0.5 rounded-[var(--radius-lg)] ${NEST_TINT} p-1`,
-  // Hairline between rows of one group
-  rule: 'mx-2 h-px bg-[var(--color-border)]',
+  group: `glide-host nest-rows flex flex-col gap-0.5 rounded-[var(--radius-lg)] ${NEST_TINT} p-1`,
 } as const
 
 /**

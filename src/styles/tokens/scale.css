@@ -51,6 +51,9 @@
   --motion-duration-celebrate: 640ms;
   --motion-duration-moderate: 1400ms;
   --motion-duration-pulse: 1600ms;
+  /* Highlight crossing a list, and its fade */
+  --motion-duration-glide-row: 140ms;
+  --motion-duration-exit-fast: 80ms;
   /* Tab pill crossing the strip */
   --motion-duration-glide: 260ms;
   --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);

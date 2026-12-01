@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from 'react'
 
+import { GlidingHighlight } from '@/components/elements/navigation/GlidingHighlight'
 import { FloatingLayer } from '@/components/structures/overlays/FloatingLayer'
 import { ICONS } from '@/declarations/ui/icons'
 import { NESTED_BOX } from '@/declarations/ui/blocks'
@@ -88,6 +89,7 @@ export const SelectionMenu = ({ items, count }: SelectionMenuProps) => {
         </div>
         {groups.map((group) => (
           <div key={group[0].id} className={NESTED_BOX.group}>
+            <GlidingHighlight />
             {group.map((item) => {
               const Icon = item.icon ? ICONS[item.icon] : null
 
@@ -97,6 +99,7 @@ export const SelectionMenu = ({ items, count }: SelectionMenuProps) => {
                   type="button"
                   role="menuitem"
                   disabled={item.disabled}
+                  data-danger={item.danger || undefined}
                   onClick={item.onSelect}
                   className={cn(
                     SELECTION_MENU_STYLES.item,

@@ -29,7 +29,7 @@ export const SELECT_MENU_STYLES = {
   chevron: 'h-4 w-4 shrink-0 text-[var(--color-on-field-subtle)] transition-transform',
   chevronOpen: 'rotate-180',
   panel:
-    'popover-enter fixed z-[70] flex max-h-72 flex-col gap-1.5 overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] glass-panel p-1.5 shadow-[var(--shadow-lg)]',
+    'popover-enter fixed z-[70] flex max-h-72 flex-col gap-2 overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] glass-panel p-2 shadow-[var(--shadow-lg)]',
   search: `w-full shrink-0 rounded-[var(--radius-lg)] ${NEST_TINT} px-3 py-2 text-sm outline-none placeholder:text-[var(--color-ink-subtle)]`,
   // Rows breathe
   list: `flex flex-1 flex-col gap-0.5 overflow-y-auto rounded-[var(--radius-lg)] ${NEST_TINT} p-1`,

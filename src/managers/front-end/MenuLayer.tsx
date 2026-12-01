@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from 'react'
 
+import { GlidingHighlight } from '@/components/elements/navigation/GlidingHighlight'
 import { MENU_COPY } from '@/declarations/ui/copy'
 import { ICONS } from '@/declarations/ui/icons'
 import { NESTED_BOX } from '@/declarations/ui/blocks'
@@ -86,6 +87,7 @@ const MenuRows = ({ items, onClose, onFlyout }: MenuRowsProps) => {
     <>
       {groups.map((group) => (
         <div key={group[0].id} className={NESTED_BOX.group}>
+          <GlidingHighlight />
           {group[0].section && <p className={MENU_STYLES.heading}>{group[0].section}</p>}
           {group.map((item) => {
             const Icon = item.icon ? ICONS[item.icon] : null
@@ -96,6 +98,7 @@ const MenuRows = ({ items, onClose, onFlyout }: MenuRowsProps) => {
                 type="button"
                 role="menuitem"
                 disabled={item.disabled}
+                data-danger={item.danger || undefined}
                 aria-haspopup={item.submenu ? 'menu' : undefined}
                 onMouseEnter={(event) => {
                   const box = event.currentTarget.getBoundingClientRect()

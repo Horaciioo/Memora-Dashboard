@@ -106,8 +106,8 @@ export const NotificationsPanel = ({
         )}
       </div>
 
-      {entries.length > 0 && <div className={cn(NESTED_BOX.group, 'm-1.5 mt-0')}>{seeAll}</div>}
-      <div className={cn(NESTED_BOX.group, 'm-1.5 mt-0 empty:hidden')}>
+      {entries.length > 0 && <div className={cn(NESTED_BOX.group, 'm-2.5 mt-0')}>{seeAll}</div>}
+      <div className={cn(NESTED_BOX.group, 'm-2.5 mt-0 empty:hidden')}>
         <RecapMenuRows onLeave={onLeave} />
       </div>
     </div>

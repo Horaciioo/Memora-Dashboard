@@ -296,3 +296,44 @@
     0 10px 30px -8px rgb(0 0 0 / 0.22),
     0 2px 6px rgb(0 0 0 / 0.08);
 }
+
+/* Rows of a nested box, parted by a hairline that never reaches the edges */
+.nest-rows > :not(p, span) + * {
+  position: relative;
+}
+
+.nest-rows > :not(p, span) + *::before {
+  content: '';
+  position: absolute;
+  top: -1.5px;
+  inset-inline: var(--space-3);
+  height: 1px;
+  background: color-mix(in srgb, var(--color-ink) 10%, transparent);
+  pointer-events: none;
+}
+
+/* One highlight per list, gliding to the row under the pointer or the focus */
+.glide-host {
+  position: relative;
+  isolation: isolate;
+}
+
+.glide-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-ink) 9%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--motion-duration-glide-row) var(--motion-ease-settle),
+    width var(--motion-duration-glide-row) var(--motion-ease-settle),
+    height var(--motion-duration-glide-row) var(--motion-ease-settle),
+    opacity var(--motion-duration-exit-fast) linear;
+}
+
+.glide-highlight[data-danger] {
+  background: color-mix(in srgb, var(--color-danger) 14%, transparent);
+}

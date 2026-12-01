@@ -4,6 +4,8 @@ import Link from '@/components/elements/navigation/AppLink'
 import { usePathname } from 'next/navigation'
 import { Fragment, useState } from 'react'
 import { createPortal } from 'react-dom'
+
+import { GlidingHighlight } from '@/components/elements/navigation/GlidingHighlight'
 import { LiveStartedBubble } from '@/composites/lives/notices/LiveStartedBubble'
 import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
 import { RailBranches } from '@/composites/shell/rail/RailBranches'
@@ -92,6 +94,7 @@ export const RailNav = ({
 
   const destinations = (
     <nav key="destinations" className={LEFT_SIDEBAR.nav}>
+      <GlidingHighlight />
       {groups.map((group) => {
         const isFavorite = group.label === FAVORITE_COPY.group
         const isGroupCollapsed = collapsedGroups.has(group.label) && !isCompact

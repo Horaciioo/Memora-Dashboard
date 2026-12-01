@@ -53,13 +53,11 @@ export const PlayMeMenu = ({
               <PlayTabGlyph name="group" className={PLAY_TABS.menuIcon} />
               <span className={PLAY_TABS.menuText}>{PLAY_ME_COPY.open}</span>
             </button>
-            <span className={NESTED_BOX.rule} aria-hidden="true" />
           </>
         )}
         <AvailabilityMenu rowClassName={PLAY_TABS.menuItem} optionClassName={PLAY_TABS.menuItem} />
         {can(Permissions.PlayManage) && (
           <>
-            <span className={NESTED_BOX.rule} aria-hidden="true" />
             <AppLink
               role="menuitem"
               href={ROUTES.playAdmin}
