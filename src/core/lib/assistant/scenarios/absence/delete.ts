@@ -15,7 +15,7 @@ import { fillTemplate } from '@/utils/format/text/strings'
 /**
  * Find which absence to remove
  * @param {ScenarioContext} context - Member & data
- * @return {Promise<ScenarioMove>} - Move picking it, or saying there is none
+ * @return {Promise<ScenarioMove>} - Move picking it
  */
 
 export const deletePick: ScenarioStep = async (context) => {
@@ -71,7 +71,7 @@ export const deleteConfirm: ScenarioStep = async (context) => {
 }
 
 /**
- * Oui removes, non keeps
+ * Oui removes
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Oui or non
  * @return {Promise<ScenarioMove>} - Next move
@@ -85,7 +85,7 @@ export const deleteAnswer: ScenarioStep = async (context, answer) =>
 /**
  * Remove the absence
  * @param {ScenarioContext} context - Member & data
- * @return {Promise<ScenarioMove>} - Done, or why not
+ * @return {Promise<ScenarioMove>} - Done
  */
 
 export const deleteRun: ScenarioStep = async (context) => {

@@ -2,7 +2,7 @@ import retention from '@/configurations/system/retention.json'
 import { readInteger } from '@/declarations/configurations/readers'
 
 /**
- * How long each family of personal data is kept
+ * Retention per personal data family
  * @type {{ expiredSessionDays: number, readNotificationDays: number, activityLogDays: number, moderationLogDays: number, chatMessageDays: number, rejectedCandidateDays: number, bannedCandidateDays: number, orphanFileHours: number, consentVersion: number, unbanDecidedDays: number }}
  */
 

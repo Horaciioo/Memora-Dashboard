@@ -59,7 +59,7 @@ export const writeActiveCreator = async (
 ): Promise<void> => {
   const store = await cookies()
 
-  // A hand pick is kept on return
+  // Hand pick kept on return
   if (isAuto) store.set(AUTO_CREATOR_COOKIE, '1', COOKIE_OPTIONS)
   else store.delete(AUTO_CREATOR_COOKIE)
 

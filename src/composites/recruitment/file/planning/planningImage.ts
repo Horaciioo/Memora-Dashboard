@@ -15,7 +15,7 @@ export const LIVE_PALETTE = Object.fromEntries(
 ) as PlanningPalette
 
 /**
- * Paint as the values now in force
+ * Paint values in force
  * @return {PlanningPalette} - Resolved colours
  */
 

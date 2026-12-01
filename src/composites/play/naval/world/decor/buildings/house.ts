@@ -11,7 +11,7 @@ const TILE_ROW = 0.09
  * White house of the village
  * @typedef {Object} HouseStand
  * @property {Lift} base - Lift of its terrace
- * @property {number} height - Walls, squares
+ * @property {number} height - Walls
  * @property {'hip' | 'flat'} roof - Tiled or terrace
  */
 
@@ -27,9 +27,9 @@ export interface HouseStand {
 }
 
 /**
- * One slope of a tiled roof: lit by its facing, its rows of tiles
+ * Tiled roof slope lit
  * @param {DecorScene} scene - Scene
- * @param {Object} slope - Outline, facing & eave
+ * @param {Object} slope - Outline
  * @return {void}
  */
 
@@ -64,9 +64,9 @@ const paintSlope = (
 }
 
 /**
- * Hipped roof of terracotta tiles over a lifted box
+ * Hipped terracotta roof
  * @param {DecorScene} scene - Scene
- * @param {Object} roof - Box, its lift & the ridge rise
+ * @param {Object} roof - Box
  * @return {void}
  */
 
@@ -125,9 +125,9 @@ const paintHipRoof = (
 }
 
 /**
- * Flat white roof terrace: parapet, a blue door to the stairs, a water tank sometimes
+ * Flat white roof terrace
  * @param {DecorScene} scene - Scene
- * @param {Object} roof - Box, its lift & source
+ * @param {Object} roof - Box
  * @return {void}
  */
 
@@ -161,7 +161,7 @@ const paintTerrace = (
 }
 
 /**
- * White house: crisp shadow, limewashed walls, tiled or terrace roof
+ * White house limewashed walls
  * @param {DecorScene} scene - Scene
  * @param {HouseStand} house - House
  * @return {void}
@@ -193,9 +193,9 @@ export const paintHouse = (scene: DecorScene, house: HouseStand): void => {
 }
 
 /**
- * Bougainvillea spilling over a wall: leaves, then pink & violet bracts
+ * Bougainvillea leaves over wall
  * @param {DecorScene} scene - Scene
- * @param {Object} bush - Centre, spread & source
+ * @param {Object} bush - Centre
  * @return {void}
  */
 
@@ -222,9 +222,9 @@ export const paintBougainvillea = (
 }
 
 /**
- * Tree of the hills: a dark cypress spire or a silver olive crown, its shadow long
+ * Hill cypress & olive trees
  * @param {DecorScene} scene - Scene
- * @param {Object} tree - Foot, kind, base
+ * @param {Object} tree - Foot
  * @return {void}
  */
 
@@ -252,7 +252,7 @@ export const paintTree = (
   pen.fill()
   const colour = isCypress ? land.cypress : land.olive
   if (isCypress) {
-    // Spire seen from above, narrowing to its tip
+    // Spire seen from above
     for (let step = 0; step <= 10; step += 1) {
       const share = step / 10
       pen.fillStyle = shade(colour, -0.2 + share * 0.35)

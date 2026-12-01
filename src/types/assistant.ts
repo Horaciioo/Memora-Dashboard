@@ -31,9 +31,9 @@ export interface AssistantReference {
 export type AssistantMemory = Partial<Record<AssistantEntityKind, AssistantReference>>
 
 /**
- * Record the page on screen is about
+ * Record of the page on screen
  * @typedef {Object} AssistantElement
- * @property {string} kind - Record kind, the guided talk it opens
+ * @property {string} kind - Record kind
  * @property {string} id - Record identifier
  * @property {string} label - Display name
  */
@@ -116,7 +116,7 @@ export interface AssistantQuestion {
 export type AssistantAbsenceMode = 'create' | 'edit' | 'delete' | 'list'
 
 /**
- * Talk Memora leads on her own, once the sentence opened it
+ * Talk Memora leads on her own
  * @typedef {Object} AssistantScenarioStart
  * @property {'scenario'} kind - Action kind
  * @property {'absence'} scenario - Talk to open
@@ -130,11 +130,11 @@ export interface AssistantScenarioStart {
 }
 
 /**
- * One line Memora says, already written, with the page it points at
+ * One line Memora says
  * @typedef {Object} AssistantSayLine
- * @property {string} text - Sentence, names between « »
+ * @property {string} text - Sentence
  * @property {ScenarioLink} [link] - Page the line points at
- * @property {RecapChapterName} [section] - Subject of the point the line belongs to
+ * @property {RecapChapterName} [section] - Subject of the point
  */
 
 export interface AssistantSayLine {
@@ -144,14 +144,14 @@ export interface AssistantSayLine {
 }
 
 /**
- * How much a gesture can hurt, it sets the confirmation
+ * How much a gesture can hurt
  * @type {'light' | 'medium' | 'strong'}
  */
 
 export type AssistantRisk = 'light' | 'medium' | 'strong'
 
 /**
- * Request a gesture sends to an existing route
+ * Gesture request route
  * @typedef {Object} AssistantCall
  * @property {'POST' | 'PATCH' | 'DELETE'} method - HTTP verb
  * @property {string} path - API path
@@ -165,14 +165,14 @@ export interface AssistantCall {
 }
 
 /**
- * Gesture Memora does in the member's place
+ * Gesture Memora does for a member
  * @typedef {Object} AssistantGestureAction
  * @property {'act'} kind - Action kind
  * @property {GestureId} gesture - Registry entry
  * @property {AssistantRisk} risk - Confirmation level
  * @property {AssistantCall} call - Request to send
  * @property {AssistantCall | null} undo - Request that takes it back
- * @property {AssistantCall[]} batch - Series run one by one, empty for a single gesture
+ * @property {AssistantCall[]} batch - Series run one by one
  * @property {string} confirmLabel - Button that runs it
  * @property {string} done - Sentence once done
  * @property {string | null} sure - Second question of a strong gesture

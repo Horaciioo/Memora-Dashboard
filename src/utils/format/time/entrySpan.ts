@@ -14,7 +14,7 @@ export interface SpanPart {
 }
 
 /**
- * When an entry happens, moments marked apart from the glue words
+ * When an entry happens
  * @param {string} startsAt - ISO start
  * @param {string | null} endsAt - ISO end
  * @param {boolean} allDay - Spans whole days

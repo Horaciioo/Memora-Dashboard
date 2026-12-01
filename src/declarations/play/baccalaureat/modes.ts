@@ -1,6 +1,6 @@
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 
-// Bac modes offered, categories are the host's pick in the drawer
+// Bac modes offered
 export const BAC_MODES = [
   {
     key: 'normal',

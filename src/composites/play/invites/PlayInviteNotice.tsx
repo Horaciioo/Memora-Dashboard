@@ -12,10 +12,10 @@ import type { PlayNoticeView } from '@/types/games/play/notices'
 import { cn } from '@/utils/classnames'
 
 /**
- * The card itself, for one invitation
+ * The card itself
  * @param {Object} props - Card
  * @param {PlayNoticeView} props.invite - Invitation
- * @param {number} [props.pointedAt] - Share of the shortcut row, 0 to 1
+ * @param {number} [props.pointedAt] - Share of the shortcut row
  * @return {JSX.Element}
  */
 
@@ -75,9 +75,9 @@ const InviteCard = ({ invite, pointedAt }: { invite: PlayNoticeView; pointedAt?:
 }
 
 /**
- * Rail card like the release note: « name t'a invité à jouer au jeu », an arrow to join
+ * Rail card invite to play
  * @param {Object} props - Card
- * @param {number} [props.pointedAt] - Share of the shortcut row, 0 to 1
+ * @param {number} [props.pointedAt] - Share of the shortcut row
  * @return {JSX.Element | null}
  */
 

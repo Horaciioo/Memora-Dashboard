@@ -10,20 +10,20 @@ import type { WorkPerson } from '@/types/organisation/work'
 export type AnnouncementSource = 'project' | 'free' | 'departure' | 'recruitment'
 
 /**
- * Row of the announcements page, written here or a pointer back to where it was written
+ * Row of the announcements page
  * @typedef {Object} AnnouncementRow
- * @property {string} id - Row identifier, prefixed by its source
- * @property {string} columnId - Board column, the status
+ * @property {string} id - Row identifier
+ * @property {string} columnId - Board column
  * @property {AnnouncementSource} source - Where it was written
  * @property {string} title - Announcement title
  * @property {CommunicationStatus} status - Writing progress
- * @property {string} origin - Name of the project, member or session it belongs to
+ * @property {string} origin - Name of the project
  * @property {string | null} projectId - Project it is written for
  * @property {string | null} platformId - Platform it is posted on
- * @property {string} at - ISO announcement date, creation date while unpublished
- * @property {WorkPerson | null} person - Who it names or who wrote it
- * @property {string | null} href - Page it can be edited on, null for an announcement written here
- * @property {FormValues | null} values - Values feeding the edit form, null when edited elsewhere
+ * @property {string} at - ISO announcement date
+ * @property {WorkPerson | null} person - Who it names or wrote it
+ * @property {string | null} href - Page it can be edited on
+ * @property {FormValues | null} values - Values feeding the edit form
  */
 
 export interface AnnouncementRow {

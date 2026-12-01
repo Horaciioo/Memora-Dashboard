@@ -66,7 +66,7 @@ export const CandidateRail = ({ candidate, record, footer }: CandidateRailProps)
                 <Alert className={CANDIDATE_RAIL.alert} aria-label={HISTORY_COPY.banned} />
               )}
             </span>
-            {/* An observer never reads how to reach a candidate */}
+            {/* Observer never reads candidate reach */}
             {!can.observing && (
               <span className="flex items-center gap-3">
                 <CopyValue value={candidate.discordId} />

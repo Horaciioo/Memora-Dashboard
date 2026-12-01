@@ -9,13 +9,13 @@ const { sim } = CONCORDAT
 const near = new Int32Array(NEIGHBOR_SLOTS)
 
 /**
- * Land cut off from the rest of its nation & touched by a single other nation falls to it, like OpenFront. The sea is no way out, free land or a third power is
+ * Cut land falls to nation
  * @param {ConcordatState} state - Game
  * @param {number} attacker - Nation around the piece
  * @param {number} defender - Nation holding the piece
- * @param {number} from - A tile of the defender next to the attacker
- * @param {Set<number>} spared - Tiles of pieces already checked this turn, filled here
- * @return {number} - Tiles taken, zero when the land is still joined to its nation
+ * @param {number} from - Tile of defender next to attacker
+ * @param {Set<number>} spared - Tiles of pieces checked this turn
+ * @return {number} - Tiles taken
  */
 
 export const claimPocket = (
@@ -41,17 +41,17 @@ export const claimPocket = (
       if (holder === attacker || seen.has(next)) continue
       if (!holder && state.map.terrain[next] === ConcordatTerrains.Sea) continue
 
-      // Free land or a third power leaves a way out
+      // Free land or third power exit
       if (holder !== defender) return markSpared(spared, seen, 0)
 
       seen.add(next)
-      // Big enough to be the main body of the nation
+      // Big enough for nation main body
       if (seen.size > sim.pocketMax) return markSpared(spared, seen, 0)
       stack.push(next)
     }
   }
 
-  // Either a nation walled in whole or a piece smaller than the rest of it
+  // Nation walled in or smaller piece
   const defenderTiles = state.players[defender - 1].tiles
   const isMain = seen.size < defenderTiles && seen.size * 2 > defenderTiles
   if (!touches || isMain) return markSpared(spared, seen, 0)
@@ -61,7 +61,7 @@ export const claimPocket = (
   return seen.size
 }
 
-// Remember a checked piece so its other tiles skip the walk
+// Checked piece skips walk
 const markSpared = (spared: Set<number>, seen: Set<number>, taken: number): number => {
   for (const tile of seen) spared.add(tile)
 
@@ -69,7 +69,7 @@ const markSpared = (spared: Set<number>, seen: Set<number>, taken: number): numb
 }
 
 /**
- * A nation too small to hold falls whole to the one that broke it
+ * Small nation falls whole to breaker
  * @param {ConcordatState} state - Game
  * @param {number} attacker - Nation that took the last tile
  * @param {number} defender - Nation falling

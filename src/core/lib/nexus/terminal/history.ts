@@ -1,5 +1,5 @@
 /**
- * Add a command, newest last, repeats of the last one dropped
+ * Add a command
  * @param {string[]} entries - History
  * @param {string} entry - Typed command
  * @param {number} limit - Most entries kept
@@ -14,10 +14,10 @@ export const pushHistory = (entries: string[], entry: string, limit: number): st
 }
 
 /**
- * Move through the history, arrows up & down
+ * Move through the history
  * @param {string[]} entries - History
- * @param {number} cursor - Position, entries.length means the fresh line
- * @param {1 | -1} direction - Down is 1, up is -1
+ * @param {number} cursor - Position
+ * @param {1 | -1} direction - Down is 1
  * @return {number} - New position
  */
 
@@ -25,7 +25,7 @@ export const stepHistory = (entries: string[], cursor: number, direction: 1 | -1
   Math.min(entries.length, Math.max(0, cursor + direction))
 
 /**
- * Find an older command holding a text
+ * Find older command with text
  * @param {string[]} entries - History
  * @param {string} query - Searched text
  * @param {number} before - Search entries under this position

@@ -19,7 +19,7 @@ export interface VoteDeniedDialogProps {
 }
 
 /**
- * Said to a seat that may not run a vote
+ * Vote refused seat message
  * @param {VoteKind} vote - Poll or prediction
  * @param {() => void} onClose - Dismiss handler
  * @return {JSX.Element}

@@ -16,11 +16,11 @@ import type { AnswerAppreciationName } from '@/utils/constants/organisation/recr
 export interface InterviewTallyProps {
   questions: ResolvedQuestion[]
   answers: Record<string, AnswerState>
-  // Remarks of the candidate, shown under their question
+  // Remarks of the candidate
   comments: CommentView[]
 }
 
-// Order, wording, glyph, colour & wash of each reaction
+// Order
 const GROUPS = [
   {
     appreciation: AnswerAppreciations.Like,
@@ -46,9 +46,9 @@ const GROUPS = [
 ] as const
 
 /**
- * Questions of the interview counted by reaction, each group unfolding in place
+ * Interview questions by reaction
  * @param {ResolvedQuestion[]} questions - Questions played
- * @param {Record<string, AnswerState>} answers - What was written, by key
+ * @param {Record<string, AnswerState>} answers - What was written
  * @param {CommentView[]} comments - Remarks of the candidate
  * @return {JSX.Element}
  */

@@ -256,7 +256,7 @@ export const MODVIEW_SPAN_COPY = {
 } as const
 
 /**
- * Why a chat line was not sent
+ * Chat line not sent reason
  * @type {Record<string, string>}
  */
 
@@ -378,7 +378,7 @@ export const MODVIEW_PANEL_COPY = {
 } as const
 
 /**
- * Copy of the history view that replaces the connected list
+ * Copy of history view
  * @type {Record<string, string>}
  */
 
@@ -424,7 +424,7 @@ export const MODVIEW_INSPECT_COPY = {
 } as const
 
 /**
- * Copy of the unban requests desk, as Twitch words it
+ * Copy of the unban requests desk
  * @type {Record<string, string>}
  */
 

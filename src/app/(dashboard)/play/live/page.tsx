@@ -13,7 +13,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 export const metadata: Metadata = { title: PLAY_MOBILE_COPY.tabLive }
 
 /**
- * Live page: tables open or being played
+ * Live page tables open or played
  * @return {Promise<JSX.Element>} - Live page
  */
 

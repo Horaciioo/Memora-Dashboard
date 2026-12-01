@@ -18,12 +18,12 @@ export const RECRUITMENT_TOPICS = {
  */
 
 export const RECRUITMENT_STREAM_EVENTS = {
-  // One candidate moved, read it again
+  // One candidate moved
   candidate: 'candidate',
   // One candidate dropped
   removed: 'removed',
-  // One answer noted, carried whole
+  // One answer noted
   answer: 'answer',
-  // The session itself moved, read the page again
+  // The session itself moved
   session: 'session',
 } as const

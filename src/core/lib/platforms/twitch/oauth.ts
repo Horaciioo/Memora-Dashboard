@@ -40,7 +40,7 @@ export const helixHeaders = (accessToken: string): Record<string, string> => ({
 })
 
 /**
- * Where to send the moderator to grant access
+ * Where moderator goes to grant access
  * @param {string} state - Anti-forgery token
  * @return {string} - Authorization URL
  */
@@ -54,7 +54,7 @@ export const buildTwitchAuthorizeUrl = (state: string): string => {
     response_type: 'code',
     scope: TWITCH_SCOPES.join(' '),
     state,
-    // The member picks the account each time
+    // Member picks account each time
     force_verify: 'true',
   }).toString()
 
@@ -71,7 +71,7 @@ const postToken = (form: Record<string, string>): Promise<TwitchGrant> =>
   postGrant(TWITCH_ENDPOINTS.token, form)
 
 /**
- * Trade an authorization code for a grant
+ * Trade authorization code for grant
  * @param {string} code - Authorization code
  * @return {Promise<TwitchGrant>} - Grant
  */
@@ -180,7 +180,7 @@ export const readTwitchAppToken = async (): Promise<string> => {
 }
 
 /**
- * Find a Twitch user by login, or by identifier
+ * Find a Twitch user by login
  * @param {string} value - Login or identifier
  * @param {'login' | 'id'} [by] - What the value is
  * @return {Promise<TwitchIdentity | null>} - User

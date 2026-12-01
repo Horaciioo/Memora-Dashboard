@@ -13,18 +13,17 @@ import { cn } from '@/utils/classnames'
 
 // Grid the chart is drawn on
 const GRID = { width: 160, height: 100 }
-// Room between a part & the bubble beside it
+// Room between part & bubble
 const BUBBLE_GAP = 4
 
 export interface OrgChartProps {
   block: Extract<ReadBlock, { kind: 'orgChart' }>
-  // Inside the box of a subject, so no box of its own
+  // Inside the box of a subject
   isNested?: boolean
 }
 
 /**
- * Who decides the Livecon, from the top of the chain down to the moderation, with the words said
- * at each level coming one after the other once the chart is on screen
+ * Who decides the Livecon
  * @param {OrgChartProps} props - Chart declared in code
  * @return {JSX.Element}
  */

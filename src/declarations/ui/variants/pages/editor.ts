@@ -6,7 +6,7 @@ import { FLOATING, FIELD } from '@/declarations/ui/variants/pages/shared'
  */
 
 export const PAGE_EDITOR_UI = {
-  // Room on the left for the handle
+  // Room left for handle
   frame: 'relative w-full text-body md:pl-14',
   formatActive: 'bg-[var(--color-hover)] text-[var(--color-ink)]',
   handle: 'absolute left-0 z-10 hidden items-center gap-0.5 pt-0.5 md:flex',

@@ -3,7 +3,7 @@ import type { GolfModeName } from '@/utils/constants/games/play'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
- * Steps of the vote after the rules
+ * Vote steps after rules
  * @type {Record<string, string>}
  */
 
@@ -27,7 +27,7 @@ export const GOLF_MODE_ICONS: Record<GolfModeName, IconName> = {
 }
 
 /**
- * Timings of the vote, ms
+ * Timings of the vote
  * @type {Record<string, number>}
  */
 
@@ -36,7 +36,7 @@ export const GOLF_VOTE_TIMING = {
   limit: 15_000,
   // Avatar lands on its card
   land: 520,
-  // Tournament draw: grid, pile, corner, deal, fade
+  // Tournament draw grid & deal
   deck: {
     hold: 900,
     stackGap: 140,
@@ -46,18 +46,18 @@ export const GOLF_VOTE_TIMING = {
     deal: 560,
     vanish: 420,
     rest: 1400,
-    // Imperfect pile, degrees & card widths
+    // Imperfect pile
     maxTilt: 9,
     maxShift: 0.08,
-    // Gap between cards, in card widths
+    // Gap between cards
     gap: 0.18,
-    // Joined later than this, the draw shows its end
+    // Joined later than this
     lateJoin: 600,
   },
 } as const
 
 /**
- * Actions of the vote, as the route reads them
+ * Actions of the vote
  * @type {Record<string, string>}
  */
 

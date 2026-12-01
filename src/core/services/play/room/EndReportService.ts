@@ -12,10 +12,10 @@ import type { PlayEndAward, PlayEndReport, PlayEndTrophy } from '@/types/games/p
 import { PlayStatuses } from '@/utils/constants/games/play'
 
 /**
- * Titles of a finished game: for each counter of the game, whoever led the table
+ * Titles of finished game per counter
  * @param {LoadedSession} session - Game
  * @param {string} viewerId - Reader
- * @return {Promise<PlayEndAward[]>} - Titles, the game's best counters first
+ * @return {Promise<PlayEndAward[]>} - Titles
  */
 
 const awardsOf = async (session: LoadedSession, viewerId: string): Promise<PlayEndAward[]> => {
@@ -47,10 +47,10 @@ const awardsOf = async (session: LoadedSession, viewerId: string): Promise<PlayE
 }
 
 /**
- * Trophies the viewer won while this game ended
+ * Trophies viewer won as game ended
  * @param {LoadedSession} session - Game
  * @param {string} viewerId - Reader
- * @return {Promise<PlayEndTrophy[]>} - Trophies, rarest first
+ * @return {Promise<PlayEndTrophy[]>} - Trophies
  */
 
 const trophiesOf = async (session: LoadedSession, viewerId: string): Promise<PlayEndTrophy[]> => {
@@ -75,10 +75,10 @@ const trophiesOf = async (session: LoadedSession, viewerId: string): Promise<Pla
 }
 
 /**
- * Report of a finished game as one of its players reads it
+ * Report finished game as player reads
  * @param {LoadedSession} session - Game
  * @param {string} viewerId - Reader
- * @return {Promise<PlayEndReport | null>} - Report, null while the game runs
+ * @return {Promise<PlayEndReport | null>} - Report
  */
 
 export const readEndReport = async (

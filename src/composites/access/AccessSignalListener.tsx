@@ -5,7 +5,7 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { ACCESS_SIGNAL } from '@/declarations/system/signals'
 
 /**
- * Re-render the server views when access rights change
+ * Server views redraw on rights
  * @return {null}
  */
 

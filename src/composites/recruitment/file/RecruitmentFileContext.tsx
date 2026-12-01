@@ -36,7 +36,7 @@ import type {
 export type RecruitmentDialog = 'candidate' | 'step' | null
 
 /**
- * Everything the tabs of a recruitment file share
+ * Recruitment file shared tabs
  * @typedef {Object} RecruitmentFileState
  */
 
@@ -63,7 +63,7 @@ export interface RecruitmentFileState {
   stepForm: (step: RecruitmentStepView | null) => void
   candidateMenu: (candidate: CandidateView) => MenuItem[]
   stepMenu: (step: RecruitmentStepView) => MenuItem[]
-  // Clearing asks first, reopening goes straight
+  // Clearing asks first
   toggleStep: (step: RecruitmentStepView) => void
   isStepMovable: (step: RecruitmentStepView) => boolean
 }
@@ -71,7 +71,7 @@ export interface RecruitmentFileState {
 const FileContext = createContext<RecruitmentFileState | null>(null)
 
 /**
- * Read the state of the open recruitment file
+ * Open recruitment file state
  * @return {RecruitmentFileState} - Shared state
  */
 
@@ -90,7 +90,7 @@ export interface RecruitmentFileProviderProps {
 }
 
 /**
- * Hold the state of a recruitment file for its tabs
+ * Recruitment file state for tabs
  * @param {RecruitmentDetail} detail - File resolved server-side
  * @param {RecruitmentFields} fields - Declarations of the forms
  * @param {RecruitmentRights} can - What the viewer may do
@@ -133,7 +133,7 @@ export const RecruitmentFileProvider = ({
     openDialog('step')
   }
 
-  // Only the next step is cleared, only the last one reopens
+  // Only the next step is cleared
   const isStepMovable = (step: RecruitmentStepView) =>
     can.manage && canMoveStep(file.steps, step.id, step.doneAt === null)
 

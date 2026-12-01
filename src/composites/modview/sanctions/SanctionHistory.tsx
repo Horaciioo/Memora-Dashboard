@@ -29,14 +29,14 @@ export interface SanctionHistoryProps {
   state: ModViewState
   panel: SanctionPanelView | null
   memory: PanelMemory
-  // Real live whose channel holds the older sanctions
+  // Live channel older sanctions
   liveId: string | null
   onPick: (chatter: Chatter) => void
   onPrefill: (offense: SanctionOffenseCard, rung: number, chatter: Chatter) => void
 }
 
 /**
- * Who was sanctioned during the live, with the next rung of each ladder
+ * Who was sanctioned during the live
  * @param {SanctionHistoryProps} props - History props
  * @return {JSX.Element}
  */
@@ -62,7 +62,7 @@ export const SanctionHistory = ({
       (chatter) => chatter.name === name || chatter.login === name.toLowerCase()
     ) ?? null
 
-  // Sanctioned viewers: the panel memory first
+  // Sanctioned viewers panel memory first
   const sanctioned = new Map<string, Chatter>()
   for (const id of Object.keys(memory)) {
     const chatter = known.get(id)

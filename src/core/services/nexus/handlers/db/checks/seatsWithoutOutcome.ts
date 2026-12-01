@@ -4,7 +4,7 @@ import { prisma } from '@/core/lib/db'
 import type { DbCheck } from '@/core/services/nexus/handlers/db/checks/types'
 
 /**
- * Seats of a finished game left blank
+ * Seats of finished game blank
  * @type {DbCheck}
  */
 

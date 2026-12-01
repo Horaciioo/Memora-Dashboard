@@ -15,7 +15,7 @@ import { ConcordatPowers, ConcordatTerrains } from '@/utils/constants/games/conc
 
 const { sim, front } = CONCORDAT
 const near = new Int32Array(NEIGHBOR_SLOTS)
-// Apart from near: ownAround reads it while the walk still holds this one
+// Apart from near reads walk tile
 const around = new Int32Array(NEIGHBOR_SLOTS)
 
 /**
@@ -31,7 +31,7 @@ export const disband = (state: ConcordatState, corps: ConcordatCorps, lossShare:
   drop(state, corps)
 }
 
-// Ticks between two turns of a corps, the front work is the heaviest of the game
+// Ticks between two corps turns
 const COMBAT_STRIDE = 1
 
 // Own neighbours of a tile
@@ -43,7 +43,7 @@ const ownAround = (state: ConcordatState, tile: number, owner: number): number =
   return mine
 }
 
-// Enemy tiles touching the owner front, with the owner neighbours of each, a hole of another zone is still taken
+// Enemy tiles touching the owner front
 const gatherContact = (
   state: ConcordatState,
   corps: ConcordatCorps
@@ -53,7 +53,7 @@ const gatherContact = (
   const tiles: number[] = []
   const own: number[] = []
 
-  // Walk the border of the pusher, a huge one is sampled from a start that moves each tick
+  // Walk the border of the pusher
   const edges = state.players[corps.owner - 1].front
   const stride = Math.max(1, Math.ceil(edges.size / front.maxContact))
   const shift = (state.tick + corps.id) % stride
@@ -82,10 +82,10 @@ const gatherContact = (
   return { tiles, own }
 }
 
-// Share of the giant bonus of a territory, 0 to 1
+// Share of giant bonus of territory
 const giantShare = (tiles: number): number => Math.min(1, tiles / front.giantTiles)
 
-// Troops the defenders spend per tile of this kind
+// Troops spent per tile of kind
 const tileCost = (
   state: ConcordatState,
   corps: ConcordatCorps,
@@ -99,7 +99,7 @@ const tileCost = (
   if (corps.target && state.players[corps.target - 1].capital === tile) cost *= sim.capitalDefense
   if (mine >= sim.enclaveNeighbors) cost *= sim.enclaveFactor
 
-  // A traitor defends worse for a while
+  // Traitor defends worse for a while
   if (corps.target && isTraitor(state, corps.target)) cost *= CONCORDAT.diplomacy.traitorDefense
 
   // A giant defends worse
@@ -110,16 +110,16 @@ const tileCost = (
   return cost
 }
 
-// Share of a tile cost the attacker pays
+// Share of tile cost attacker pays
 const lossScale = (state: ConcordatState, corps: ConcordatCorps): number => {
   const attacker = state.players[corps.owner - 1]
   const target = corps.target ? state.players[corps.target - 1] : null
   const tribe = CONCORDAT.powers.tribe
   let scale = 1 - (1 - front.giantLoss) * giantShare(attacker.tiles)
 
-  // Wild land & wild tribes are cheap to take, wild tribes are cheap to fight
+  // Wild land & tribes are cheap
   if (!target && attacker.kind === ConcordatPowers.Tribe) scale *= tribe.freeLoss
-  // A seat claims free land cheaply so a small start still spreads
+  // Seat claims free land cheaply
   if (!target && attacker.kind === ConcordatPowers.Human) scale *= sim.humanFreeLoss
   if (target?.kind === ConcordatPowers.Tribe && attacker.kind !== ConcordatPowers.Tribe) {
     scale *= tribe.hitLoss
@@ -128,7 +128,7 @@ const lossScale = (state: ConcordatState, corps: ConcordatCorps): number => {
   return scale
 }
 
-// Contact tiles in the order the front takes them: holes first, then pure chance so the whole front moves, never a finger
+// Contact tiles in front order
 const rankContact = (
   state: ConcordatState,
   corps: ConcordatCorps,
@@ -163,7 +163,7 @@ const capture = (
   transferTile(state, tile, corps.owner)
   if (!corps.target) return
 
-  // Defender bleeds, calm drops
+  // Defender bleeds
   const defender = state.players[corps.target - 1]
   const bleed = cost * sim.defenderLoss
   const guarded = Math.min(corps.guard ?? 0, bleed)
@@ -171,7 +171,7 @@ const capture = (
   defender.troops = Math.max(0, defender.troops - (bleed - guarded))
   attacker.stability = Math.max(0, attacker.stability - sim.stabilityConquest)
 
-  // Spoils of war: a share of the purse per tile & a part of the blood spilled comes back
+  // Spoils of war per tile
   const loot = (defender.gold / (defender.tiles + 1)) * sim.plunderGold
   defender.gold -= loot
   attacker.gold += loot
@@ -195,7 +195,7 @@ const capture = (
   }
 }
 
-// Pockets of the target touching a tile just taken
+// Pockets of target touching tile taken
 const claimAround = (
   state: ConcordatState,
   corps: ConcordatCorps,
@@ -213,7 +213,7 @@ const claimAround = (
   }
 }
 
-// Tiles the front counts for the pace: a long front gains less than its length, an old game less than a young one, a country catches up
+// Front tiles for pace weigh length
 const reach = (state: ConcordatState, corps: ConcordatCorps, length: number): number => {
   const base = Math.max(length, front.minFront)
   const long = front.minFront * (base / front.minFront) ** front.frontPower
@@ -224,18 +224,18 @@ const reach = (state: ConcordatState, corps: ConcordatCorps, length: number): nu
   return long * age * boost
 }
 
-// One corps for one tick: the whole contact advances, faster the longer it is
+// One corps per tick advances contact
 const push = (state: ConcordatState, corps: ConcordatCorps): void => {
-  // A corps acts every other tick, with the time of both
+  // A corps acts every other tick
   const seconds = TICK_SECONDS * state.speed * COMBAT_STRIDE
   const contact = gatherContact(state, corps)
   if (!contact.tiles.length) return disband(state, corps, 0)
 
   const pace = (front.driveMin + (front.driveMax - front.driveMin) * (corps.drive ?? 0.5)) / 1.5
-  // Tired corps slow down little by little instead of stopping dead
+  // Tired corps slow little by little
   const fade = Math.min(1, Math.max(front.fadeFloor, corps.troops / front.fadeTroops))
   const shame = isTraitor(state, corps.owner) ? CONCORDAT.diplomacy.traitorSpeed : 1
-  // Like OpenFront: free land goes in bursts, a nation holds the faster the more it outnumbers the push
+  // Like OpenFront free land in bursts
   let rate = front.freeSpeed
   if (corps.target) {
     const defenders = state.players[corps.target - 1].troops + (corps.guard ?? 0) * sim.guardWeight
@@ -244,13 +244,13 @@ const push = (state: ConcordatState, corps: ConcordatCorps): void => {
     const hopeless = Math.min(50, Math.max(1, outnumbered / front.hopeless))
     rate = front.speed / (clamped * hopeless)
   }
-  // A clicked spot draws more troops, the front still spreads everywhere
+  // A clicked spot draws more troops
   if (corps.aim !== undefined && state.owner[corps.aim] === corps.owner) corps.aim = undefined
   const lead = corps.aim === undefined ? 1 : 1 + front.aimBoost
   corps.progress +=
     reach(state, corps, contact.tiles.length) * rate * pace * fade * shame * lead * seconds
 
-  // Not enough progress for a tile & no hole to fill: skip the ranking sort
+  // Not enough progress skip ranking sort
   if (corps.progress < 1 && !contact.own.some((mine) => mine >= sim.enclaveNeighbors)) return
 
   const scale = lossScale(state, corps)
@@ -264,7 +264,7 @@ const push = (state: ConcordatState, corps: ConcordatCorps): void => {
     if (taken >= sim.maxTilesPerTick || corps.troops < 1) break
 
     const isEnclave = contact.own[index] >= sim.enclaveNeighbors
-    // A rough tile eats more progress, a cheaper one may still fit
+    // A rough tile eats more progress
     const weight = TERRAIN_DEFENSE[state.map.terrain[contact.tiles[index]]]
     if (!isEnclave && corps.progress < weight) continue
 
@@ -283,7 +283,7 @@ const push = (state: ConcordatState, corps: ConcordatCorps): void => {
     if (corps.target && taken <= sim.pocketChecks) sealed.push(tile)
   }
 
-  // Land walled in by the tiles just taken falls with them
+  // Walled land falls with tiles
   const spared = new Set<number>()
   for (const tile of sealed) claimAround(state, corps, tile, spared)
 

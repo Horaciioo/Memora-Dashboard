@@ -49,7 +49,7 @@ export interface QuestionPartOption {
 }
 
 /**
- * Parts of the interview, in asking order
+ * Parts of the interview
  * @type {Record<QuestionPartKey, QuestionPartOption>}
  */
 

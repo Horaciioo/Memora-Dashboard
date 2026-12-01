@@ -43,22 +43,22 @@ export interface CalendarDay {
 export type CalendarUnit = 'day' | 'threeDays' | 'week' | 'month' | 'agenda'
 
 /**
- * Read a moment on the clock of the member's zone
- * @param {Date | string} value - Moment, or a day key
- * @return {Date} - Date whose local getters read the zone
+ * Moment on the member zone clock
+ * @param {Date | string} value - Moment
+ * @return {Date} - Date read in the zone
  */
 
 const momentOf = (value: Date | string): Date =>
   isInstantText(value) ? shiftToZone(value) : parseDay(value)
 
-// Between a title & the name it ends on, the second one on older rows
+// Between a title & its name
 const NAME_SEPARATORS = [' - ', ', ']
 
 /**
- * Cut the name a title ends on
+ * Name a title ends on
  * @param {string} title - Entry title
  * @param {string} [name] - Name looked for
- * @return {string | null} - What stands before it, none when unnamed
+ * @return {string | null} - What stands before it
  */
 
 export const titleBeforeName = (title: string, name?: string): string | null => {
@@ -68,7 +68,7 @@ export const titleBeforeName = (title: string, name?: string): string | null => 
 }
 
 /**
- * Write the name of a title behind a dash
+ * Title name behind a dash
  * @param {string} title - Entry title
  * @param {string} [name] - Name it may end on
  * @return {string} - Dashed title
@@ -81,7 +81,7 @@ export const dashedTitle = (title: string, name?: string): string => {
 }
 
 /**
- * Drop the name a portrait already says
+ * Drop the name a portrait shows
  * @param {string} title - Entry title
  * @param {string} [name] - Name behind the portrait
  * @return {string} - Shorter title
@@ -91,7 +91,7 @@ export const titleBesideFace = (title: string, name?: string): string =>
   titleBeforeName(title, name) || title
 
 /**
- * Read the ISO day of a moment
+ * ISO day of a moment
  * @param {Date | string} date - Moment to read
  * @return {string} - ISO day
  */
@@ -114,7 +114,7 @@ const toCalendarDay = (day: Date, currentMonth: number, today: Date): CalendarDa
 })
 
 /**
- * Build the six week grid of one month
+ * Six week grid of one month
  * @param {string} anchor - ISO day inside the month
  * @return {CalendarDay[]} - Days in display order
  */
@@ -124,14 +124,14 @@ export const monthGrid = (anchor: string): CalendarDay[] => {
   const cursor = startOfWeek(startOfMonth(month))
   const today = new Date()
 
-  // A month never spans more than six weeks
+  // Month spans at most six weeks
   return Array.from({ length: MONTH_GRID_DAYS }, (_, index) =>
     toCalendarDay(addDays(cursor, index), month.getMonth(), today)
   )
 }
 
 /**
- * Build the seven days of one week
+ * Seven days of one week
  * @param {string} anchor - ISO day inside the week
  * @return {CalendarDay[]} - Days in display order
  */
@@ -148,7 +148,7 @@ export const weekGrid = (anchor: string): CalendarDay[] => {
 }
 
 /**
- * Build the single day of a day grid
+ * Single day of a day grid
  * @param {string} anchor - ISO day on screen
  * @return {CalendarDay[]} - The one day
  */
@@ -160,7 +160,7 @@ export const dayGrid = (anchor: string): CalendarDay[] => {
 }
 
 /**
- * Build the three days a phone reads side by side
+ * Three days on phone
  * @param {string} anchor - ISO day opening the run
  * @return {CalendarDay[]} - Days in display order
  */
@@ -177,7 +177,7 @@ export const threeDaysGrid = (anchor: string): CalendarDay[] => {
 }
 
 /**
- * Build the run of days a planning lists
+ * Days a planning lists
  * @param {string} anchor - ISO day the planning opens on
  * @return {CalendarDay[]} - Days in display order
  */
@@ -273,7 +273,7 @@ export const shiftAnchor = (anchor: string, unit: CalendarUnit, amount: number):
 }
 
 /**
- * First & last day of a spanning view
+ * First & last day of view
  * @param {Date} day - Anchor on screen
  * @param {'week' | 'threeDays' | 'agenda'} unit - Spanning view
  * @return {{ start: Date, end: Date }} - Bounds
@@ -307,7 +307,7 @@ export const periodLabel = (anchor: string, unit: CalendarUnit): string => {
 }
 
 /**
- * Title of the period on a narrow header
+ * Period title on a narrow header
  * @param {string} anchor - ISO day on screen
  * @param {CalendarUnit} unit - Period being browsed
  * @return {string} - Short capitalised title
@@ -319,7 +319,7 @@ export const shortPeriodLabel = (anchor: string, unit: CalendarUnit): string => 
   if (unit === 'month') return capitalizeFirstLetter(monthLabel(day, 'short'))
   if (unit === 'day') return dayMonthLabel(day, true)
 
-  // A range drops its year to fit
+  // Range drops its year to fit
   const { start, end } = rangeBounds(day, unit)
 
   return `${dayMonthLabel(start)} – ${dayMonthLabel(end)}`
@@ -339,7 +339,7 @@ export const moveToDay = (startsAt: string, dayKey: string): Date => {
 }
 
 /**
- * Move a moment onto another day & hour
+ * Move a moment to another day
  * @param {string} dayKey - ISO day it lands on
  * @param {number} hour - Hour it lands on
  * @return {Date} - New moment
@@ -364,7 +364,7 @@ export const hourOf = (date: string): number => momentOf(date).getHours()
 export const timeOf = (date: string): string => timeLabel(momentOf(date))
 
 /**
- * Tell whether an entry is still running on one day
+ * Entry still running on a day
  * @param {string} startsAt - ISO first moment
  * @param {string | null} endsAt - ISO last moment
  * @param {string} dayKey - ISO day
@@ -381,7 +381,7 @@ export const coversDay = (startsAt: string, endsAt: string | null, dayKey: strin
 }
 
 /**
- * Read the last day an entry runs on
+ * Last day an entry runs on
  * @param {string} startsAt - ISO first moment
  * @param {string | null} endsAt - ISO last moment
  * @return {string} - ISO day
@@ -391,7 +391,7 @@ export const lastDayKey = (startsAt: string, endsAt: string | null): string =>
   toDayKey(endsAt ?? startsAt)
 
 /**
- * Read the moment one slot ends on
+ * Moment one slot ends on
  * @param {string} dayKey - ISO day
  * @param {number} hour - Hour of the day
  * @return {Date} - End of the slot
@@ -400,7 +400,7 @@ export const lastDayKey = (startsAt: string, endsAt: string | null): string =>
 export const slotEnd = (dayKey: string, hour: number): Date => atTime(parseDay(dayKey), hour + 1)
 
 /**
- * Read the whole day as a moment pair
+ * Whole day as a moment pair
  * @param {string} dayKey - ISO day
  * @param {number} startHour - First hour drawn
  * @param {number} endHour - Last hour drawn
@@ -431,7 +431,7 @@ export const orderKeys = (first: string, second: string): [string, string] =>
   first <= second ? [first, second] : [second, first]
 
 /**
- * Turn a moment into the value a datetime field reads
+ * Moment as a datetime field value
  * @param {Date} date - Moment to write
  * @return {string} - Field value
  */
@@ -461,7 +461,7 @@ export const atMinute = (dayKey: string, minute: number): Date =>
   atTime(parseDay(dayKey), Math.floor(minute / 60), minute % 60)
 
 /**
- * Minutes an entry covers on a day
+ * Minutes an entry covers daily
  * @param {string} startsAt - ISO start
  * @param {string | null} endsAt - ISO end
  * @param {string} dayKey - ISO day
@@ -489,7 +489,7 @@ export const spanOnDay = (
  * Hours label of a span
  * @param {number} startMinute - Opening minute
  * @param {number} endMinute - Closing minute
- * @return {string} - HH:MM – HH:MM
+ * @return {string} - Range from hour to hour
  */
 
 export const minutesLabel = (startMinute: number, endMinute: number): string =>

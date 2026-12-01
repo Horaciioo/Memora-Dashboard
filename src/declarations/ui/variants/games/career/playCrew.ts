@@ -1,7 +1,7 @@
 import { NOTE, SOLID } from '@/declarations/ui/variants/games/play/shared'
 
 /**
- * Group room as a messenger: slim bar, bubbles, floating composer, popovers
+ * Group room as messenger
  * @type {Record<string, string>}
  */
 
@@ -10,7 +10,7 @@ export const PLAY_CREW = {
   bar: 'relative flex items-center gap-2.5',
   barText: 'flex min-w-0 flex-1 flex-col',
   barNote: `${NOTE} px-1`,
-  // Aside of boxes on the left, the conversation beside it
+  // Aside of boxes on the left
   body: 'relative grid min-h-0 flex-1 gap-3 lg:grid-cols-[minmax(18rem,22rem)_minmax(0,1fr)]',
   aside: 'flex min-h-0 flex-col gap-3 lg:overflow-y-auto lg:[scrollbar-width:none]',
   box: 'flex flex-col gap-1 rounded-[var(--radius-lg)] bg-play-nest p-3 shadow-[var(--shadow-sm)]',
@@ -18,7 +18,7 @@ export const PLAY_CREW = {
     'px-2 pt-1 pb-2 text-micro font-extrabold tracking-widest text-[var(--play-ink-faint)] uppercase',
   list: 'flex flex-col divide-y divide-[var(--play-line)]',
   rule: 'my-2 h-px bg-[var(--play-line)]',
-  // The chat sits in its own box so it reads as a conversation
+  // Chat in its own box
   main: 'flex min-h-[28rem] min-w-0 flex-col gap-3 rounded-[var(--radius-lg)] bg-play-nest p-3 shadow-[var(--shadow-sm)] lg:min-h-0',
   mainTitle:
     'px-2 pt-1 text-micro font-extrabold tracking-widest text-[var(--play-ink-faint)] uppercase',
@@ -27,7 +27,7 @@ export const PLAY_CREW = {
   stackItem: '-ml-2.5 first:ml-0',
   stackFace: 'rounded-full ring-2 ring-[var(--play-nest)]',
   stackMore: 'ml-1.5 text-xs font-bold text-[var(--play-ink-faint)]',
-  // Tabs under the bar, one subject each
+  // Tabs under the bar
   tabBody: 'flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto [scrollbar-width:none]',
   tiles: 'grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5',
   tile: 'flex flex-col gap-1 rounded-[var(--radius-lg)] bg-play-nest p-4 shadow-[var(--shadow-sm)]',
@@ -48,7 +48,7 @@ export const PLAY_CREW = {
   stateWait: 'text-[var(--play-ink-faint)] italic',
   kick: 'text-xs font-bold text-[var(--play-ink-faint)] opacity-0 transition hover:text-[var(--play-ink)] focus-visible:opacity-100 group-hover:opacity-100 max-lg:opacity-100',
   menu: 'flex flex-col gap-2',
-  // Conversation sits on the page itself, no box around it
+  // Conversation sits on the page itself
   chat: 'flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-1 pt-2 pb-2',
   empty: 'm-auto text-sm italic text-[var(--play-ink-faint)]',
   line: 'flex max-w-[85%] items-end gap-2',
@@ -63,7 +63,7 @@ export const PLAY_CREW = {
   bubble: 'rounded-2xl px-3.5 py-2 text-sm break-words whitespace-pre-wrap',
   bubbleOther: 'rounded-bl-md bg-play-lift text-[var(--play-ink)]',
   bubbleMine: 'rounded-br-md bg-[var(--play-key)] text-[var(--play-key-ink)]',
-  // A table call: thumbnail, name, one key
+  // Table call thumbnail & key
   call: 'flex items-center gap-3 rounded-2xl bg-play-lift p-2 pr-3',
   callArt: 'relative size-14 shrink-0 overflow-hidden rounded-xl',
   callText: 'flex min-w-0 flex-col pr-2',

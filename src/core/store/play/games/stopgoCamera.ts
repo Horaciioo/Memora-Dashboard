@@ -3,10 +3,10 @@
 import { create } from 'zustand'
 
 /**
- * Stop & Go camera store, the HUD key asks the board to come back to the car
+ * Stop & Go camera store
  * @typedef {Object} StopGoCameraStore
  * @property {number} recenterTick - Counter bumped on each ask
- * @property {() => void} recenter - Ask the camera back to the own car
+ * @property {() => void} recenter - Camera back to own car
  */
 
 interface StopGoCameraStore {

@@ -5,7 +5,7 @@ import { ROUTES } from '@/declarations/navigation'
 import { ERROR_PAGE_COPY } from '@/declarations/ui/copy'
 
 /**
- * Shown when a route or a record does not exist
+ * Shown when route or record missing
  * @return {JSX.Element}
  */
 

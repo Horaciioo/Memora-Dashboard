@@ -9,7 +9,7 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { queueRefresh } from '@/core/lib/realtime/refresh'
 
 /**
- * Save the trophies pinned on the profile
+ * Save trophies pinned on profile
  * @return {Object} - Saver & pending flag
  */
 

@@ -9,7 +9,7 @@ import type { GolfPowerName } from '@/utils/constants/games/play'
 const { powers } = GOLF_SETTINGS
 const { ball, ballFx } = GOLF_SCENE
 
-// Powers changing the ball size, their factor & growth steps
+// Powers changing the ball size
 const SIZES: Partial<Record<GolfPowerName, { scale: number; steps: number }>> = {
   [GolfPowers.Giant]: { scale: powers.giant.scale, steps: ballFx.giantSteps },
   [GolfPowers.Mini]: { scale: powers.mini.scale, steps: 1 },
@@ -18,25 +18,25 @@ const SIZES: Partial<Record<GolfPowerName, { scale: number; steps: number }>> = 
 }
 
 /**
- * Look of a ball under its powers
+ * Ball look under powers
  * @typedef {Object} GolfBallLook
  */
 
 export interface GolfBallLook {
-  // Size factor, the hitbox one once settled
+  // Size factor
   size: number
   // Height stretch of a size change
   stretch: number
-  // Turn while shrinking, radians
+  // Turn while shrinking
   spin: number
   opacity: number
-  // Anti-collision bubble size & opacity, zero hidden
+  // Anti-collision bubble size & opacity
   bubble: number
   bubbleOpacity: number
 }
 
 /**
- * Size of a ball, animated toward its power factor
+ * Size of a ball
  * @param {GolfPowerClock} clock - Power times
  * @param {number} now - Local ms
  * @param {boolean} isReduced - Reduced motion asked
@@ -68,7 +68,7 @@ const sizeOf = (clock: GolfPowerClock, now: number, isReduced: boolean) => {
 }
 
 /**
- * Ghost fade, in & out
+ * Ghost fade
  * @param {GolfPowerClock} clock - Power times
  * @param {number} now - Local ms
  * @param {boolean} isReduced - Reduced motion asked
@@ -89,7 +89,7 @@ const opacityOf = (clock: GolfPowerClock, now: number, isReduced: boolean): numb
 }
 
 /**
- * Anti-collision bubble closing, waving, then bursting
+ * Anti-collision bubble closing
  * @param {GolfPowerClock} clock - Power times
  * @param {number} now - Local ms
  * @param {boolean} isReduced - Reduced motion asked
@@ -112,7 +112,7 @@ const bubbleOf = (clock: GolfPowerClock, now: number, isReduced: boolean) => {
 }
 
 /**
- * Whole look of a ball under its powers
+ * Ball look under powers
  * @param {GolfPowerClock} clock - Power times
  * @param {number} now - Local ms
  * @param {boolean} isReduced - Reduced motion asked

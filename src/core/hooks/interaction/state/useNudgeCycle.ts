@@ -22,7 +22,7 @@ export const useNudgeCycle = (lines: readonly string[], isActive: boolean): stri
     let turn = 0
     let hide: ReturnType<typeof setTimeout> | undefined
 
-    // Speak, then fall silent
+    // Speak
     const speak = () => {
       setShown(lines[turn % lines.length])
       turn += 1

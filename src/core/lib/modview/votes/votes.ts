@@ -16,7 +16,7 @@ export type VoteKind = 'poll' | 'prediction'
 export interface VoteDialog {
   vote: VoteKind
   view: 'create' | 'denied' | 'manage'
-  // Prediction managed, the box never moves to another
+  // Prediction managed
   predictionId?: string
 }
 
@@ -38,7 +38,7 @@ const refused = (check: IntentGate): VoteOutcome => ({
  * @param {ModViewState} context.state - Live state
  * @param {PermissionName[]} context.permissions - Held on this live
  * @param {(intent: ModViewIntent) => IntentGate} context.gate - Permission check
- * @return {VoteOutcome} - Box, gesture or refusal
+ * @return {VoteOutcome} - Box
  */
 
 export const resolveVoteCommand = (

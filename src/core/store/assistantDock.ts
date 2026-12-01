@@ -29,17 +29,17 @@ export interface DockAction {
 }
 
 /**
- * Memora button state, never persisted
+ * Memora button state
  * @typedef {Object} AssistantDockStore
  * @property {DockAction | null} action - Page creation
- * @property {string | null} greeting - Opening line, set while the chat is open
- * @property {AssistantHello | null} hello - Welcome line, set with the greeting
- * @property {string | null} welcome - Line the button says on landing, until it falls silent
+ * @property {string | null} greeting - Opening line
+ * @property {AssistantHello | null} hello - Welcome line
+ * @property {string | null} welcome - Line the button says on landing
  * @property {Handoff | null} handoff - Creation asked from another page
  */
 
 /**
- * Talk Memora opens by herself on the open page
+ * Talk Memora opens on open page
  * @typedef {Object} DockFocus
  * @property {ScenarioId} scenario - Guided talk
  * @property {string} entry - Way in
@@ -95,17 +95,17 @@ type Setter = (
 const pickGreeting = () =>
   ASSISTANT_GREETINGS[Math.floor(Math.random() * ASSISTANT_GREETINGS.length)]
 
-// Hour of the opening, in the member's own zone
+// Hour of the opening
 const hourNow = () => Number(instantToWall(new Date()).slice(11, 13))
 
 /**
- * Talk Memora opens by herself when something is urgent
+ * Talk Memora opens when urgent
  * @type {ScenarioId}
  */
 
 export const URGENT_SCENARIO: ScenarioId = 'identity'
 
-// Focus left behind once an urgent talk or a task walk is over
+// Focus left after urgent talk
 const leaveAlert = (focus: DockFocus | null): DockFocus | null =>
   focus?.scenario === URGENT_SCENARIO ||
   focus?.scenario === 'todo' ||
@@ -115,7 +115,7 @@ const leaveAlert = (focus: DockFocus | null): DockFocus | null =>
 
 const pickOpening = () => ({ greeting: pickGreeting(), hello: pickHello(hourNow()) })
 
-// Chat closed, what it was about is left behind
+// Chat closed
 const closeChat = (set: Setter) =>
   set((state) => ({ greeting: null, hello: null, focus: leaveAlert(state.focus) }))
 
@@ -136,17 +136,17 @@ export const useAssistantDock = create<AssistantDockStore>()((set, get) => ({
   // Only the page that placed it
   clear: (action) => set((state) => (state.action === action ? { action: null } : state)),
   open: () => set((state) => (state.greeting ? state : pickOpening())),
-  // An urgent talk ends with the chat, it never comes back by itself
+  // Urgent talk ends with chat
   close: () => closeChat(set),
   toggle: () => (get().greeting ? closeChat(set) : set(pickOpening())),
   alert: (data) =>
     set({ focus: { scenario: URGENT_SCENARIO, entry: 'alert', data }, ...pickOpening() }),
-  // Memora opens a talk of her own, the chat opens on it
+  // Memora opens her own talk
   talk: (focus) => set({ focus, ...pickOpening() }),
-  // The page composer hands its words to the chat, which answers them
+  // Page composer hands words to chat
   ask: (text) => set((state) => ({ pending: text, ...(state.greeting ? {} : pickOpening()) })),
   takePending: () => set({ pending: null }),
-  // A bubble hands its talk to the Memora Intelligence page
+  // Bubble hands talk to Memora Intelligence
   carry: (carried) => set({ carried }),
   takeCarried: () => {
     const { carried } = get()
@@ -155,7 +155,7 @@ export const useAssistantDock = create<AssistantDockStore>()((set, get) => ({
     return carried
   },
   handOff: (offer) => set({ handoff: { offer, at: Date.now() }, greeting: null, hello: null }),
-  // Only fresh, only once
+  // Only fresh
   takeHandoff: (offer) => {
     const { handoff } = get()
     if (handoff?.offer !== offer) return false

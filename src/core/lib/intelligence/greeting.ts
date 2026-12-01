@@ -6,7 +6,7 @@ const NIGHT_END = 5
 const EARLY_END = 8
 
 /**
- * Pool of greetings fitting the hour in Paris
+ * Pool of Paris greetings for hour
  * @param {number} now - Present moment
  * @return {readonly string[]} - Titles to pick from
  */
@@ -27,7 +27,7 @@ const poolOf = (now: number): readonly string[] => {
 }
 
 /**
- * Greeting of the day, the same all day long
+ * Greeting of the day
  * @param {string} name - First name
  * @param {number} [now] - Present moment
  * @return {string} - Title of the page

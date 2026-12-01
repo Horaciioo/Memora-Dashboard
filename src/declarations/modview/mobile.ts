@@ -2,7 +2,7 @@ import { TEAM_CHAT_ENABLED } from '@/declarations/lives/teamChat'
 import type { MobilePageKey } from '@/types/live/preferences'
 
 /**
- * Pages of the phone Mod View in their default order
+ * Phone Mod View default page order
  * @type {readonly MobilePageKey[]}
  */
 
@@ -14,13 +14,13 @@ export const MODVIEW_MOBILE_PAGES: readonly MobilePageKey[] = ['settings', 'team
  */
 
 export const MODVIEW_TICKER = {
-  // Slowest & per-character pace of the scrolling message, in seconds
+  // Scrolling message pace
   minSeconds: 10,
   secondsPerChar: 0.18,
 } as const
 
 /**
- * Copy of the Mod View on a phone
+ * Copy of Mod View on phone
  * @type {Record<string, string>}
  */
 

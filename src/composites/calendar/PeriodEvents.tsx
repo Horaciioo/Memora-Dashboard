@@ -17,7 +17,7 @@ export interface PeriodEventsProps {
 }
 
 /**
- * Events held by a period, grouped by day
+ * Events held by a period
  * @param {CalendarEntry} period - Opened period
  * @param {string} [sessionId] - Academy session on screen
  * @param {(entry: CalendarEntry) => void} onOpen - Open one event
@@ -29,7 +29,7 @@ export const PeriodEvents = ({ period, sessionId, onOpen }: PeriodEventsProps) =
   const firstDay = toDayKey(period.startsAt)
   const days = new Map<string, CalendarEntry[]>()
 
-  // Started earlier, listed on the first day
+  // Started earlier
   for (const event of events) {
     const opening = toDayKey(event.startsAt)
     const day = opening < firstDay ? firstDay : opening

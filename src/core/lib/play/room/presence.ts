@@ -4,7 +4,7 @@ import type { PlayPresence } from '@/types/games/play/lobby'
 import { PlayStatuses } from '@/utils/constants/games/play'
 
 /**
- * Sentence of the game a member sits in
+ * Game sentence of member seat
  * @param {PlayPresence} presence - Current game
  * @return {string} - "Joue à …"
  */

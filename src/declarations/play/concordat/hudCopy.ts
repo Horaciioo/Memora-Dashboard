@@ -145,7 +145,7 @@ export const CONCORDAT_BUILDING_TITLES: Record<ConcordatBuildingKind, string> = 
 }
 
 /**
- * What each weapon does, shown on hover
+ * What each weapon does
  * @type {Record<string, string>}
  */
 
@@ -211,7 +211,7 @@ export const CONCORDAT_TIE_LABELS: Record<ConcordatTieKind, string> = {
 }
 
 /**
- * Concordat feed lines, the nation's name comes first
+ * Concordat feed lines
  * @type {Record<string, string>}
  */
 
@@ -247,7 +247,7 @@ export const CONCORDAT_FEED_COPY = {
 } as const
 
 /**
- * What a proposal asks, by offer kind
+ * What a proposal asks
  * @type {Record<string, string>}
  */
 
@@ -269,7 +269,7 @@ export const CONCORDAT_OFFER_KINDS: Record<string, string> = {
 }
 
 /**
- * Tone of each proposal kind, a colour token
+ * Tone of each proposal kind
  * @type {Record<string, string>}
  */
 
@@ -280,7 +280,7 @@ export const CONCORDAT_OFFER_TONES: Record<string, string> = {
 }
 
 /**
- * Tone of each figure of the pill
+ * Tone of each pill figure
  * @type {Record<string, string>}
  */
 
@@ -302,7 +302,7 @@ export const CONCORDAT_RESULT_COPY = {
 } as const
 
 /**
- * Tips read on the Concordat loading screen
+ * Concordat loading tips
  * @type {readonly string[]}
  */
 
@@ -318,7 +318,7 @@ export const CONCORDAT_LOADING_TIPS: readonly string[] = [
 ]
 
 /**
- * Standings table words, short headers with a longer hint
+ * Standings table words
  * @type {Record<string, string>}
  */
 
@@ -369,12 +369,12 @@ export const CONCORDAT_STANDINGS_COPY = {
 } as const
 
 /**
- * Card of the nation under the pointer
+ * Nation card under pointer
  * @type {Record<string, string>}
  */
 
 /**
- * Emojis a nation can throw, the index travels on the wire
+ * Emojis a nation can throw
  * @type {readonly string[]}
  */
 

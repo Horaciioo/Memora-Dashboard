@@ -7,14 +7,14 @@ export interface PlayHubGame {
 }
 
 /**
- * Games of the hub split in featured & the rest, playable first then by name
+ * Hub games featured & rest
  * @param {PlayHubGame[]} games - Catalogue
- * @param {PlayGameName[]} chosen - Games the admins put on the banner
+ * @param {PlayGameName[]} chosen - Games admins put on banner
  * @return {{ featured: PlayGameName[], rest: PlayHubGame[] }} - Banner games & cards
  */
 
 export const splitPlayGames = (games: PlayHubGame[], chosen: PlayGameName[]) => {
-  // Banner follows the order the admins chose
+  // Banner follows admins order
   const featured = chosen.filter((game) =>
     games.some((entry) => entry.game === game && entry.playable)
   )

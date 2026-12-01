@@ -28,7 +28,7 @@ export interface MaintenanceState {
 let cached: { state: MaintenanceState; at: number } | null = null
 
 /**
- * Current maintenance, cached a few seconds
+ * Current maintenance
  * @return {Promise<MaintenanceState>} - State
  */
 
@@ -78,7 +78,7 @@ export const setMaintenance = async (
 }
 
 /**
- * Refuse a member while maintenance holds, the owner passes
+ * Refuse a member while maintenance holds
  * @param {string} discordId - Signed in member
  * @return {Promise<void>} - Throws 503
  */
@@ -91,7 +91,7 @@ export const assertNotInMaintenance = async (discordId: string): Promise<void> =
 }
 
 /**
- * Whether a member sees the maintenance screen
+ * Whether member sees maintenance screen
  * @param {string} discordId - Signed in member
  * @return {Promise<MaintenanceState | null>} - State when closed to them
  */

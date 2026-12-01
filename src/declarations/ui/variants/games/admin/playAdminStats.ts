@@ -1,5 +1,5 @@
 /**
- * Play figures, Health style: tinted cards with a big value over a small chart
+ * Play figures
  * @type {Record<string, string>}
  */
 

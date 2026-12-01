@@ -4,7 +4,7 @@
  */
 
 export const NEXUS_STYLES = {
-  // Window, above menus & toasts
+  // Window
   window:
     'nexus-enter fixed z-[90] flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] font-mono text-xs text-[var(--color-ink)] shadow-[var(--shadow-lg)] max-sm:!inset-0 max-sm:!h-dvh max-sm:!w-screen max-sm:rounded-none',
   windowFolded: 'h-auto',
@@ -26,7 +26,7 @@ export const NEXUS_STYLES = {
   trace: 'flex flex-col text-[var(--color-ink-subtle)]',
   traceLine: 'nexus-line',
   traceCaret: 'ml-0.5 inline-block h-3 w-1.5 translate-y-0.5 bg-[var(--color-ink-subtle)]',
-  // Locked mark, centred in the scrollback
+  // Locked mark
   sigilWrap: 'pointer-events-none absolute inset-0 grid place-items-center',
   sigil: 'size-36 max-sm:size-28',
   sigilFaint: 'stroke-[var(--color-border-strong)]',

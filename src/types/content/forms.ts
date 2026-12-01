@@ -11,7 +11,7 @@ import type { StorageBucket } from '@/types/system/storage'
 export type FieldValue = string | number | boolean | string[] | null
 
 /**
- * Input shapes the form engine renders & validates
+ * Input shapes the form engine handles
  * @type {string}
  */
 
@@ -54,7 +54,7 @@ export type OptionMark =
   | 'playGame'
 
 /**
- * Value a blank creation form starts from
+ * Value a blank form starts from
  * @type {'today' | 'nextWeek' | 'actor' | 'default'}
  */
 
@@ -82,18 +82,18 @@ export interface OptionTag {
  * @property {string} [image] - Portrait URL
  * @property {string | null} [banner] - Wide banner URL
  * @property {string} [emoji] - Glyph drawn before the label
- * @property {string} [flag] - Country code of the flag it wears
+ * @property {string} [flag] - Country code of the flag
  * @property {string | null} [icon] - Glyph key
- * @property {string} [prefix] - Link start it hands a handle field
+ * @property {string} [prefix] - Link start for a handle field
  * @property {string} [group] - Category heading
  * @property {boolean} [isDefault] - Preset choice
  * @property {boolean} [disabled] - Shown but not selectable
- * @property {string} [owner] - Value of the owner field it belongs to
+ * @property {string} [owner] - Value of the owner field
  * @property {string[]} [owners] - Several owner values it belongs to
- * @property {OptionDates} [dates] - Days the option stands for, filled into the date fields once picked
- * @property {Record<string, string>} [sets] - Values other fields take once the option is picked
- * @property {string} [alsoOwner] - Value of the second owner field it belongs to
- * @property {OptionSlot} [slot] - Moment the option proposes for the date fields
+ * @property {OptionDates} [dates] - Days the option stands for
+ * @property {Record<string, string>} [sets] - Values set once picked
+ * @property {string} [alsoOwner] - Value of the second owner field
+ * @property {OptionSlot} [slot] - Moment for the date fields
  */
 
 export interface FieldOption {
@@ -106,7 +106,7 @@ export interface FieldOption {
   emoji?: string | null
   flag?: string
   icon?: string | null
-  // Bars lit by the priority mark, read from the label otherwise
+  // Bars lit by the priority mark
   weight?: number
   prefix?: string
   // Flat word trailing the label
@@ -139,7 +139,7 @@ export interface OptionDates {
 /**
  * Moment an option proposes once picked
  * @typedef {Object} OptionSlot
- * @property {number} weekday - Day it falls on, 1 for Monday
+ * @property {number} weekday - Day it falls on
  * @property {string} time - Wall clock it starts at
  * @property {number | null} minutes - Length proposed
  */
@@ -189,7 +189,7 @@ export interface FieldCondition {
 }
 
 /**
- * Delay a date field keeps from another one
+ * Delay a date field keeps
  * @typedef {Object} FollowRule
  * @property {string} field - Date field followed
  * @property {number} minutes - Delay after it
@@ -223,7 +223,7 @@ export interface BusySlot {
 /**
  * Rule greying a field
  * @typedef {Object} FrozenRule
- * @property {FieldCondition} when - Rule under which the field is greyed
+ * @property {FieldCondition} when - Rule greying the field
  * @property {string} hint - Explanation shown on hover
  */
 
@@ -233,7 +233,7 @@ export interface FrozenRule {
 }
 
 /**
- * Value a field takes from the pair of fields it follows
+ * Value taken from followed fields
  * @typedef {Object} ValueFrom
  * @property {[string, string]} fields - Names of the two fields read
  * @property {Record<string, string | string[]>} map - Value by `first|second`
@@ -247,7 +247,7 @@ export interface ValueFrom {
 }
 
 /**
- * Field that must be filled before another one opens
+ * Field filled before another opens
  * @typedef {Object} FieldNeed
  * @property {string} field - Name of the field
  * @property {string} hint - Explanation shown on the greyed field
@@ -268,7 +268,7 @@ export interface FieldNeed {
  * @property {string} [hint] - Helper line
  * @property {string} [info] - Explanation behind the info glyph
  * @property {FieldPreset} [preset] - Blank form start value
- * @property {string | boolean} [initial] - Fixed start value of a blank form
+ * @property {string | boolean} [initial] - Start value of a blank form
  * @property {FieldAction} [action] - Link above the options
  * @property {boolean} [required] - Must be filled
  * @property {boolean} [readOnly] - Rendered disabled
@@ -279,8 +279,8 @@ export interface FieldNeed {
  * @property {number} [maxLength] - Longest text
  * @property {number} [maxItems] - Most entries
  * @property {string} [prefix] - Static text drawn before the control
- * @property {string} [prefixFrom] - Select whose chosen option hands the prefix
- * @property {string} [lookup] - Network a typed handle is checked against
+ * @property {string} [prefixFrom] - Select giving the prefix
+ * @property {string} [lookup] - Network a handle is checked against
  * @property {boolean} [noLookup] - Handle never probed on a network
  * @property {string} [glyph] - Emoji field drawn beside this control
  * @property {'full' | 'half'} [span] - Grid width
@@ -290,25 +290,25 @@ export interface FieldNeed {
  * @property {MaturityName} [maturity] - Lifecycle tag drawn beside the label
  * @property {boolean} [adminOnly] - Only an administrator may write it
  * @property {FieldCondition} [visibleWhen] - Display rule
- * @property {string} [notBefore] - Name of a date field this one can never precede
- * @property {FrozenRule[]} [frozen] - Rules under which the field is greyed with an explanation, it keeps the value it was handed
- * @property {ValueFrom | ValueFrom[]} [valueFrom] - Value the field takes from two others, one rule per pair
- * @property {FieldNeed} [needs] - Another field that must be filled first, this one is greyed & explains why until then
- * @property {string} [slotFor] - Date field an option's slot fills, its end follows after the option's length
- * @property {FieldCondition} [lockedOnWhen] - Toggle forced on & frozen while this rule holds
- * @property {string} [hoursOffWhen] - Toggle that, once on, drops the hour of this date field
- * @property {FollowRule} [follows] - Date field this one trails by a delay until edited
- * @property {string} [ownerField] - Field whose picks narrow the owned options
- * @property {boolean} [withTime] - A date or day range starts with the hour of each end, the picker can drop it
+ * @property {string} [notBefore] - Date field this one cannot precede
+ * @property {FrozenRule[]} [frozen] - Rules greying the field
+ * @property {ValueFrom | ValueFrom[]} [valueFrom] - Value taken from two fields
+ * @property {FieldNeed} [needs] - Field to fill first
+ * @property {string} [slotFor] - Date field an option's slot fills
+ * @property {FieldCondition} [lockedOnWhen] - Forced toggle while rule holds
+ * @property {string} [hoursOffWhen] - Toggle that
+ * @property {FollowRule} [follows] - Date field trailing by a delay
+ * @property {string} [ownerField] - Field narrowing owned options
+ * @property {boolean} [withTime] - Range starts with the hour
  * @property {boolean} [dayOnly] - The picker never offers an hour
- * @property {[string, string]} [defaultTimes] - Hours a timed range starts & ends on
- * @property {string} [alsoOwnedBy] - Second field whose pick narrows the owned options too
- * @property {Record<string, string[]>} [defaultPicks] - Options picked once an owner is chosen, by owner value
- * @property {boolean} [excludeOwned] - Options belonging to the picked owners are left out instead of kept
- * @property {boolean} [defaultFromOwner] - Every reachable option is picked once the owner changes
- * @property {boolean} [binary] - A toggle drawn as a plain check/cross
- * @property {'menu' | 'list'} [presentation] - Choices as a menu or as a visible list
- * @property {[string, string]} [scaleLabels] - Captions of the two ends of a scale
+ * @property {[string, string]} [defaultTimes] - Start & end hours
+ * @property {string} [alsoOwnedBy] - Second field narrowing owned options
+ * @property {Record<string, string[]>} [defaultPicks] - Options picked per owner
+ * @property {boolean} [excludeOwned] - Owned options left out
+ * @property {boolean} [defaultFromOwner] - Reachable options picked on owner change
+ * @property {boolean} [binary] - Plain check or cross toggle
+ * @property {'menu' | 'list'} [presentation] - Choices as menu or list
+ * @property {[string, string]} [scaleLabels] - Captions of the scale ends
  * @property {BusySlot[]} [busy] - Events a date field warns about
  * @property {boolean} [rich] - Label & hint written in markdown
  */
@@ -333,7 +333,7 @@ export interface FieldDefinition {
   step?: number
   maxLength?: number
   maxItems?: number
-  // Year a date picker opens on while empty
+  // Year a date picker opens on
   startYear?: number
   prefix?: string
   prefixFrom?: string

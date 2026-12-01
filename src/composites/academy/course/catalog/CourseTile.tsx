@@ -13,13 +13,13 @@ export interface CourseTileProps {
   isSelected: boolean
   // Waiting for its ceremony
   isPending: boolean
-  // Shown to someone else: no way in, the progress in place of the invitation
+  // Someone else sees no way in
   isReadOnly?: boolean
   onSelect: () => void
 }
 
 /**
- * One course of the carousel, picked to put it on the stage
+ * One course of the carousel
  * @param {CourseTileProps} props - Course & state
  * @return {JSX.Element}
  */
@@ -32,7 +32,7 @@ export const CourseTile = ({
   onSelect,
 }: CourseTileProps) => {
   const surface = COURSE_SURFACE_REGISTRY.get(course.surface)
-  // A card waiting for its ceremony keeps its colours until the stamp lands
+  // Ceremony card keeps colours
   const isDone = course.status === TrainingStatuses.Done && !isPending
   const isInert = Boolean(course.isTour) || Boolean(isReadOnly)
   const state = course.isUnavailable

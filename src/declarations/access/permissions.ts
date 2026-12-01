@@ -5,7 +5,7 @@ import type { FieldDefinition } from '@/types/content/forms'
 import { PermissionGroups, PermissionsList } from '@/utils/constants/access/permissions'
 import type { PermissionGroup, PermissionMeta } from '@/utils/constants/access/permissions'
 
-// A fallback code is the longest thing the field ever takes
+// Longest fallback code size
 const RECOVERY_CODE_LENGTH = TWO_FACTOR_SETTINGS.recoveryCodeBytes * 2
 
 /**

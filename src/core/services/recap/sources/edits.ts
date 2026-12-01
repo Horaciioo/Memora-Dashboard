@@ -5,7 +5,7 @@ import { RECAP_SETTINGS } from '@/declarations/configurations/settings'
 import type { RecapContext, RecapDraft } from '@/types/organisation/recap'
 
 /**
- * Tasks & projects of the member that someone else touched
+ * Tasks of member touched by others
  * @param {RecapContext} context - Member & window
  * @return {Promise<RecapDraft[]>} - Beats
  */

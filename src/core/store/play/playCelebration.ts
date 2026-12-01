@@ -18,9 +18,9 @@ export type PlayCelebrationItem =
 export type PlayCelebrationEntry = PlayCelebrationItem & { id: number }
 
 /**
- * Celebration store, one at a time, the others wait their turn
+ * Celebration store
  * @typedef {Object} PlayCelebrationStore
- * @property {PlayCelebrationEntry[]} queue - Celebrations waiting, the first one on screen
+ * @property {PlayCelebrationEntry[]} queue - Celebrations waiting
  * @property {(item: PlayCelebrationItem) => void} fire - Queue a celebration
  * @property {() => void} next - Drop the one on screen
  */

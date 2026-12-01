@@ -12,19 +12,19 @@ import { formatSince } from '@/utils/format/time/dates'
 export interface PresenceAvatarProps {
   member: PresenceMember
   isLive: boolean
-  // Where they are, in words
+  // Where they are
   position: string | null
   onJump?: (place: string) => void
 }
 
-// Idle wording, elapsed after a minute
+// Idle wording
 const statusOf = (member: PresenceMember): string =>
   member.status === 'idle' && Date.now() - member.seenAt >= MINUTE_MS
     ? formatSince(new Date(member.seenAt))
     : PRESENCE_STATUS_COPY[member.status]
 
 /**
- * One collaborator: portrait, status by shade, position on hover
+ * One collaborator with status shade
  * @param {PresenceAvatarProps} props - Member & gestures
  * @return {JSX.Element}
  */

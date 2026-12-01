@@ -1,7 +1,7 @@
 import type { NotificationKindName } from '@/utils/constants/notifications'
 
 /**
- * How much a movement asks of the member, it only orders the lines
+ * Movement load on the member
  * @type {'act' | 'follow' | 'glance'}
  */
 
@@ -14,7 +14,7 @@ export type RecapTierName = 'act' | 'follow' | 'glance'
 
 export const RECAP_TIER_ORDER: RecapTierName[] = ['act', 'follow', 'glance']
 
-// Notification kinds that ask for something, the others read as plain movement
+// Notification kinds that ask for something
 const ACT_KINDS: NotificationKindName[] = [
   'Mentioned',
   'CommentReplied',
@@ -38,7 +38,7 @@ const ACT_KINDS: NotificationKindName[] = [
   'UnbanAssigned',
 ]
 
-// Notification kinds that only keep the member in the loop
+// Kinds that keep member in loop
 const GLANCE_KINDS: NotificationKindName[] = [
   'CommunicationPublished',
   'LiveAnnounced',
@@ -48,7 +48,7 @@ const GLANCE_KINDS: NotificationKindName[] = [
 ]
 
 /**
- * Notification kinds the recap leaves out, a trial or a game call has no place in it
+ * Notification kinds the recap leaves out
  * @type {Set<NotificationKindName>}
  */
 

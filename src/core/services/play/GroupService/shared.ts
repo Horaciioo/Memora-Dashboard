@@ -26,7 +26,7 @@ const loadGroup = (id: string) =>
 type LoadedGroup = NonNullable<Awaited<ReturnType<typeof loadGroup>>>
 
 /**
- * Group where a member sits, refusing a stranger
+ * Group where a member sits
  * @param {string} accountId - Member
  * @param {string} groupId - Group
  * @return {Promise<LoadedGroup>} - Group
@@ -43,7 +43,7 @@ export const requireGroup = async (accountId: string, groupId: string): Promise<
 }
 
 /**
- * Group of a member, refusing anyone but its host
+ * Group of a member
  * @param {string} accountId - Member
  * @param {string} groupId - Group
  * @return {Promise<LoadedGroup>} - Group
@@ -60,9 +60,9 @@ export const requireHostGroup = async (
 }
 
 /**
- * Tell everyone a group touches to read it again
+ * Tell group to reread
  * @param {LoadedGroup} group - Group
- * @param {string[]} [extra] - Others to tell, a member just removed
+ * @param {string[]} [extra] - Others to tell
  * @return {Promise<void>} - Sent
  */
 
@@ -74,7 +74,7 @@ export const tellGroup = (group: LoadedGroup, extra: string[] = []): Promise<voi
   ])
 
 /**
- * Name as typed, trimmed & bounded
+ * Name as typed
  * @param {Record<string, unknown>} raw - Body
  * @return {string} - Name
  */
@@ -117,7 +117,7 @@ export const toView = (group: LoadedGroup, accountId: string): PlayGroupView => 
     by: { name: proposal.account.displayName, avatarUrl: proposal.account.avatarUrl },
     isMine: proposal.accountId === accountId,
   })),
-  // Stored newest first, read oldest first
+  // Stored newest first
   messages: [...group.messages].reverse().map((message) => ({
     id: message.id,
     body: message.body,

@@ -50,7 +50,7 @@ export const LIVE_COPY = {
 } as const
 
 /**
- * Labels of the live fields of the calendar form
+ * Labels of live calendar fields
  * @type {Record<string, string>}
  */
 
@@ -85,7 +85,7 @@ export const LIVE_ROSTER_COPY = {
 } as const
 
 /**
- * Instructions a live starts with when the announcer leaves none
+ * Starting instructions when none given
  * @type {string}
  */
 
@@ -94,7 +94,7 @@ export const LIVE_INSTRUCTIONS_DEFAULT = `- Applique le panel de sanctions du ni
 - Reste présent jusqu’à la fin du live, ou préviens si tu dois partir.`
 
 /**
- * Copy of the page of one live
+ * Copy of one live page
  * @type {Record<string, string>}
  */
 
@@ -168,5 +168,5 @@ export const LIVE_COORDINATION_COPY = {
   seatDeclined: 'A refusé',
 } as const
 
-// Title of a live whose stream has none
+// Title of live without stream
 export const LIVE_UNPLANNED_TITLE = 'Live'

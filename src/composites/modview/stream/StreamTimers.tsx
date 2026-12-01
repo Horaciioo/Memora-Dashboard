@@ -15,7 +15,7 @@ export interface StreamTimersProps {
 }
 
 /**
- * Twitch stream time & how far behind the live the player is
+ * Twitch stream delay time
  * @param {StreamTimersProps} props - Stream start & player delay
  * @return {JSX.Element | null}
  */
@@ -26,7 +26,7 @@ export const StreamTimers = ({ streamStartedAt, lag, onRefresh }: StreamTimersPr
   const LagIcon = ICONS.lag
   const RefreshIcon = ICONS.refresh
   if (!streamStartedAt && lag == null && !onRefresh) return null
-  // No gap left once rounded to the second
+  // No gap once rounded to second
   const isSynced = lag != null && Math.round(lag) === 0
 
   return (

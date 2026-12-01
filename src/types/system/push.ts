@@ -84,7 +84,7 @@ export interface PushJournalPage {
 }
 
 /**
- * One kind as it lands on a phone
+ * One kind as seen on phone
  * @typedef {Object} PushCatalogueEntry
  * @property {NotificationKindName} kind - Notification kind
  * @property {PushCategoryName} category - Family

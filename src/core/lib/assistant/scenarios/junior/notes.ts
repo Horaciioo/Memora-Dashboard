@@ -9,9 +9,9 @@ import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/organis
 import { fillTemplate } from '@/utils/format/text/strings'
 
 /**
- * Notes of the junior: put one down, or change one
+ * Junior notes add one
  * @param {ScenarioContext} context - Member & data
- * @return {Promise<ScenarioMove>} - Choices, a note to add goes straight on when none exist
+ * @return {Promise<ScenarioMove>} - Choices
  */
 
 export const noteMenu: ScenarioStep = async (context) => {
@@ -53,7 +53,7 @@ export const noteMenuAnswer: ScenarioStep = async (context, answer) => {
 export const noteAdd: ScenarioStep = async () => ({ say: [], next: 'noteStart' })
 
 /**
- * Ask the kind of a new note
+ * Ask kind of new note
  * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Kinds
  */
@@ -80,10 +80,10 @@ export const noteKind: ScenarioStep = async (context, answer) => ({
 })
 
 /**
- * Write the note on the file, at the stage the junior stands in
+ * Write the note on the file
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
- * @return {Promise<ScenarioMove>} - Done, or why not
+ * @return {Promise<ScenarioMove>} - Done
  */
 
 export const noteBody: ScenarioStep = async (context, answer) => {
@@ -145,10 +145,10 @@ export const noteEditWhat: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * Write the change, the form replaces the three values so the others are sent back as they are
+ * Write the change
  * @param {ScenarioContext} context - Member & data
  * @param {Record<string, string>} change - Value replaced
- * @return {Promise<ScenarioMove>} - Done, or why not
+ * @return {Promise<ScenarioMove>} - Done
  */
 
 const saveNote = async (

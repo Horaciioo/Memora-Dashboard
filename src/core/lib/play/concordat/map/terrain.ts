@@ -4,7 +4,7 @@ import { CONCORDAT } from '@/declarations/play/concordat/rules'
 import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 /**
- * Terrain of every tile from relief & the land mask
+ * Tile terrain from relief & mask
  * @param {Object} input - Relief
  * @param {number} input.seed - Map seed
  * @param {number} input.width - Width
@@ -60,7 +60,7 @@ export const classifyTerrain = (input: {
     else terrain[tile] = ConcordatTerrains.Plain
   }
 
-  // A river is water, never owned: its banks become shore so a boat can cross
+  // A river is water
   for (let tile = 0; tile < land.length; tile++) {
     if (!land[tile] || terrain[tile] === ConcordatTerrains.Sea) continue
     if (terrain[tile] === ConcordatTerrains.Mountain) continue

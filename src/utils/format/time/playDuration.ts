@@ -3,9 +3,9 @@ import { fillPlayMessage, PLAY_HISTORY_COPY } from '@/declarations/play'
 const MINUTE = 60
 
 /**
- * Length of a game, minutes once past one
+ * Length of a game
  * @param {number | null} seconds - Length
- * @return {string} - Spoken length, empty when unknown
+ * @return {string} - Spoken length
  */
 
 export const formatPlayDuration = (seconds: number | null): string => {

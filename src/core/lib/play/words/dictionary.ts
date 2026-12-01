@@ -6,7 +6,7 @@ import { normalizeWord } from '@/core/lib/play/baccalaureat/words'
 let words: Promise<Set<string>> | null = null
 
 /**
- * French words, comparable form
+ * French words
  * @return {Promise<Set<string>>} - Word set
  */
 

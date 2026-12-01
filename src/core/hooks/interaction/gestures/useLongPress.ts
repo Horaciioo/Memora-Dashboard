@@ -3,11 +3,11 @@
 import { useEffect } from 'react'
 import { LONG_PRESS } from '@/declarations/ui/responsive'
 
-// Targets that keep the native hold (caret, selection)
+// Targets keeping native hold
 const NATIVE_HOLD = 'input, textarea, select, [contenteditable="true"]'
 
 /**
- * Turn a hold on a touch screen into the right click the page already answers
+ * Touch hold as right click
  * @return {void}
  */
 
@@ -46,7 +46,7 @@ export const useLongPress = (): void => {
       if (Math.hypot(touch.clientX - origin.x, touch.clientY - origin.y) > LONG_PRESS.slop) cancel()
     }
 
-    // The lift after a hold must not click what was held
+    // Lift after hold clicks nothing held
     const onEnd = (event: TouchEvent) => {
       cancel()
       if (fired && event.cancelable) event.preventDefault()

@@ -1,7 +1,7 @@
 import type { TeamChatScope, TeamMentionKind } from '@/declarations/lives/teamChat'
 
 /**
- * Note a member left on a viewer during a live
+ * Note on viewer in live
  * @typedef {Object} LiveNote
  * @property {string} id - Note identifier
  * @property {string | null} authorId - Member who wrote it
@@ -21,7 +21,7 @@ export interface LiveNote {
 }
 
 /**
- * Message of the internal chat of a live
+ * Message of a live internal chat
  * @typedef {Object} LiveTeamMessage
  * @property {string} id - Message
  * @property {string} authorId - Author
@@ -55,10 +55,10 @@ export interface LiveTeamReaction {
 }
 
 /**
- * Page of internal chat, oldest first
+ * Page of internal chat
  * @typedef {Object} LiveTeamPage
  * @property {LiveTeamMessage[]} messages - Messages
- * @property {string | null} nextCursor - Older page, none at the start
+ * @property {string | null} nextCursor - Older page
  */
 
 export interface LiveTeamPage {

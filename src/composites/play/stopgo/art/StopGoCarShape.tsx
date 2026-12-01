@@ -5,7 +5,7 @@ export interface StopGoCarShapeProps {
 }
 
 /**
- * Single-seater seen from above, nose up, drawn around 0 0 on 44 × 80
+ * Single-seater seen from above
  * @param {StopGoCarShapeProps} props - Livery
  * @return {JSX.Element}
  */
@@ -17,7 +17,7 @@ export const StopGoCarShape = ({ color }: StopGoCarShapeProps) => {
 
   return (
     <g>
-      {/* Cast shadow, offset for the slight dive */}
+      {/* Cast shadow */}
       <ellipse cx="4" cy="9" rx="24" ry="40" fill="black" opacity="0.22" />
       {/* Four wheels */}
       <g style={{ fill: tyre }}>

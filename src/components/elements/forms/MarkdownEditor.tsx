@@ -28,9 +28,9 @@ export interface MarkdownEditorProps {
   placeholder?: string
   maxLength?: number
   invalid?: boolean
-  // Caret lands at the end on mount
+  // Caret at end on mount
   autoFocus?: boolean
-  // Bare, takes the size of the surrounding text
+  // Bare
   inline?: boolean
 }
 
@@ -93,7 +93,7 @@ const filterCommands = (query: string): SlashCommand[] => {
  * @param {string} [placeholder] - Empty hint
  * @param {number} [maxLength] - Longest markdown
  * @param {boolean} [invalid] - Rejection border
- * @param {boolean} [autoFocus] - Caret lands at the end on mount
+ * @param {boolean} [autoFocus] - Caret at end on mount
  * @param {boolean} [inline] - Bare frame
  * @return {JSX.Element}
  */

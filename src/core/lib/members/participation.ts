@@ -14,7 +14,7 @@ export interface CreatorMark {
 
 /**
  * Creator fields of a line
- * @param {CreatorMark | null} creator - Creator, none when unknown
+ * @param {CreatorMark | null} creator - Creator
  * @return {Pick<MemberParticipation, 'youtuberName' | 'youtuberAvatar'>} - Name & portrait
  */
 
@@ -38,7 +38,7 @@ export interface SeatFlags {
 }
 
 /**
- * Recruitment session with only the viewed member's seats
+ * Recruitment session viewer seats
  * @typedef {Object} RecruitmentParticipationRow
  */
 
@@ -56,7 +56,7 @@ export interface RecruitmentParticipationRow {
 }
 
 /**
- * Academy promotion with only the viewed member's referent seat
+ * Academy promotion with referent seat
  * @typedef {Object} AcademyParticipationRow
  */
 
@@ -84,7 +84,7 @@ export interface CoordinationParticipationRow {
   actions: number
 }
 
-// Counters of the lines that carry none
+// Counters of lines carrying none
 const NO_EXTRAS = {
   led: 0,
   observed: 0,
@@ -113,7 +113,7 @@ const recruitmentRoles = (row: RecruitmentParticipationRow): ParticipationRole[]
 }
 
 /**
- * Whether the seats of a session are temporary, & whether their access was taken back
+ * Whether session seats are temporary
  * @param {SeatFlags[]} seats - Session-level seats of the member
  * @return {Pick<MemberParticipation, 'isTemporary' | 'isRevoked'>} - Flags of the line
  */
@@ -126,7 +126,7 @@ const temporaryState = (
 })
 
 /**
- * Merge every seat of a member into one line per session
+ * Merge member seats to one line
  * @param {Object} input - Rows read
  * @param {RecruitmentParticipationRow[]} input.recruitments - Campaigns
  * @param {AcademyParticipationRow[]} input.promotions - Promotions trained
@@ -149,7 +149,7 @@ export const mergeParticipation = ({
   promotionTitles: Map<string, string>
   canOpen: { recruitment: boolean; academy: boolean; live?: boolean }
 }): MemberParticipation[] => {
-  // Archives deleted leave the file of the member
+  // Archives deleted leave member file
   const kept = recruitments.filter(
     (row) =>
       row.responsables.length > 0 ||

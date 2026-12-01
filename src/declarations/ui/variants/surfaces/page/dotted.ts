@@ -1,5 +1,5 @@
 /**
- * Items of one line split by a drawn dot
+ * Line items split by a dot
  * @type {Record<string, string>}
  */
 

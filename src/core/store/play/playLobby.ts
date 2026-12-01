@@ -3,7 +3,7 @@
 import { create } from 'zustand'
 
 /**
- * Lobby gestures shared between the table & the feed
+ * Lobby gestures shared with feed
  * @typedef {Object} PlayLobbyStore
  * @property {boolean} isSetupOpen - Rules drawer asked open
  * @property {(isOpen: boolean) => void} setSetupOpen - Open or close it

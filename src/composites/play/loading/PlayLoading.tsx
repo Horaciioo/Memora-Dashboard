@@ -6,7 +6,7 @@ import { PLAY_LOADINGS } from '@/composites/play/loading/games'
 import { usePlayLoadingGameStore } from '@/core/store/play/playLoadingGame'
 
 /**
- * Entry of every loading: the game's own loading, the shared frame when it has none
+ * Every loading own loading
  * @param {PlayLoadingProps} props - Placement & progress
  * @return {JSX.Element}
  */

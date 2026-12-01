@@ -11,7 +11,7 @@ import type { PageSummary } from '@/types/content/pages'
  * Pages the member may open
  * @typedef {Object} PageTreeState
  * @property {PageSummary[]} pages - Reachable pages
- * @property {boolean} isLoading - Nothing loaded yet, server render included
+ * @property {boolean} isLoading - Nothing loaded yet
  */
 
 export interface PageTreeState {
@@ -26,7 +26,7 @@ export interface PageTreeState {
  */
 
 export const usePageTree = (enabled = true): PageTreeState => {
-  // Pending, not loading: the server render stays identical
+  // Pending
   const { data, isPending } = useQuery({
     queryKey: QUERY_KEYS.pages,
     queryFn: ({ signal }) => apiGet<PageSummary[]>(API_ROUTES.pages, signal),

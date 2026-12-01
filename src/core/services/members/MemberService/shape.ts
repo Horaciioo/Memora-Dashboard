@@ -21,7 +21,7 @@ export const SUMMARY_INCLUDE = {
 type SummaryRow = Prisma.AccountGetPayload<{ include: typeof SUMMARY_INCLUDE }>
 
 /**
- * Extra counters folded onto a list row
+ * Extra counters on list row
  * @typedef {Object} SummaryExtras
  * @property {number} notesCount - Private remarks left on the account
  * @property {boolean} isAbsent - Covered by an approved absence today
@@ -33,7 +33,7 @@ interface SummaryExtras {
 }
 
 /**
- * Map an account row to its list shape
+ * Map account row to list shape
  * @param {SummaryRow} row - Account row with its references
  * @param {SummaryExtras} extras - Counters resolved alongside the row
  * @return {MemberSummary} - List row

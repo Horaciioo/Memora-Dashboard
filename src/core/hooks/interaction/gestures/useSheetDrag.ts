@@ -3,12 +3,12 @@
 import { useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 
-// Pull in pixels that lets go of the sheet
+// Pull in pixels that releases sheet
 const DISMISS_DISTANCE = 96
 
 /**
- * Pull a sheet down by its grip to close it
- * @param {() => void} onDismiss - Called once the pull is far enough
+ * Pull sheet down by grip
+ * @param {() => void} onDismiss - Called once pull is far
  * @return {{ offset: number, isDragging: boolean, handlers: object }} - Live offset & grip handlers
  */
 

@@ -26,7 +26,7 @@ export interface LoginState {
   error?: string
 }
 
-// Refused attempt, kept in the journal
+// Refused attempt
 const refuse = async (error: string, actorId?: string): Promise<LoginState> => {
   await recordEvent({ eventType: 'LoginFailed', origin: 'System', actorId, summary: error }).catch(
     () => undefined
@@ -43,7 +43,7 @@ const refuse = async (error: string, actorId?: string): Promise<LoginState> => {
  */
 
 export async function login(_previousState: LoginState, formData: FormData): Promise<LoginState> {
-  // The fallback is refused outright once Discord is wired
+  // Fallback refused once Discord wired
   if (!isIdentifierSignInAllowed()) return { error: AUTH_COPY.identifierDisabled }
 
   const headerStore = await headers()
@@ -59,7 +59,7 @@ export async function login(_previousState: LoginState, formData: FormData): Pro
   if (!account) return refuse(AUTH_COPY.unknownId)
   if (isAccessClosed(account)) return refuse(AUTH_COPY.revokedAccess, account.id)
 
-  // Session token lands in an httpOnly cookie
+  // Session token in httpOnly cookie
   const { token, expiresAt } = await openSession(account.id, {
     userAgent: headerStore.get('user-agent') ?? undefined,
     address: readAddress(headerStore) || undefined,
@@ -84,7 +84,7 @@ export async function login(_previousState: LoginState, formData: FormData): Pro
 }
 
 /**
- * Clear the session & return to the sign-in screen
+ * Clear session & return to sign-in
  * @return {Promise<never>} - Redirect
  */
 

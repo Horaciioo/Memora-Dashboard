@@ -36,7 +36,7 @@ const DEFAULT_FLEET = readString(fleets.default, {
 })
 
 /**
- * Class of a length, nearest shorter one when missing
+ * Class of a length
  * @param {NavalFleet} fleet - Fleet
  * @param {number} length - Squares
  * @param {number} rank - Ships of that length before it
@@ -55,11 +55,11 @@ const classFor = ({ classes }: NavalFleet, length: number, rank: number): NavalH
   return hulls[rank % hulls.length]
 }
 
-// Skins already built, by map & side
+// Skins already built
 const skins = new Map<string, NavalSkin>()
 
 /**
- * Skin of a map, accent by side
+ * Skin of a map
  * @param {string | null | undefined} mapId - Map key
  * @param {NavalFleetSide} side - Whose fleet
  * @return {NavalSkin} - Skin
@@ -75,7 +75,7 @@ export const navalSkinOf = (
   const known = skins.get(key)
   if (known) return known
 
-  // Class of every ship of the theatre
+  // Ship class of the theatre
   const fleet = FLEETS.get(fleetId) ?? readFleet({}, 'play/naval/fleets.fleets.missing')
   const lengths = map?.theatre.fleet ?? []
   const skin: NavalSkin = {
@@ -97,7 +97,7 @@ export const navalSkinOf = (
 }
 
 /**
- * Class of a ship in a skin
+ * Ship class in a skin
  * @param {NavalSkin} skin - Skin
  * @param {NavalShip} ship - Ship
  * @return {NavalHull} - Class

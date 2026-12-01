@@ -16,9 +16,9 @@ export interface VoteBannerProps {
   heading: string
   startedBy: string | null
   title: string
-  // Time still counting, none once closed
+  // Time still counting
   window: { startedAt: string; endsAt: string } | null
-  // Said on the left of the foot
+  // Said on left of foot
   total: string
   // Said on the right once closed
   closed: string
@@ -27,7 +27,7 @@ export interface VoteBannerProps {
 }
 
 /**
- * Frame of a vote above the chat: time, author, answers & totals
+ * Vote frame above chat
  * @param {VoteBannerProps} props - Banner
  * @return {JSX.Element}
  */

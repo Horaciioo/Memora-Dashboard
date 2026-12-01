@@ -18,7 +18,7 @@ import {
 } from '@/core/services/calendar/AnnualSlotService/shared'
 
 /**
- * Close the task that asked a Moderator to choose, or open it again
+ * Close task asking moderator to choose
  * @param {string} projectId - Series
  * @param {string} accountId - Moderator
  * @param {'done' | 'todo'} to - Where the task goes
@@ -46,7 +46,7 @@ const moveTask = async (
 }
 
 /**
- * Free a slot: no name, no roll-call
+ * Free slot with no name
  * @param {string} eventId - Slot identifier
  * @return {Promise<void>} - Freed
  */
@@ -60,10 +60,10 @@ const freeSlot = async (eventId: string): Promise<void> => {
 }
 
 /**
- * Give a slot to a Moderator, the one they held in the series is freed, the card of the Réunions page is filed
+ * Give a slot to a Moderator
  * @param {string} eventId - Slot identifier
  * @param {string} accountId - Moderator
- * @param {string | null} placedBy - Responsable placing them, none when they chose
+ * @param {string | null} placedBy - Responsable placing them
  * @return {Promise<void>} - Given
  */
 
@@ -76,7 +76,7 @@ const giveSlot = async (
     where: { id: eventId },
     include: { template: { select: { slotMinutes: true } } },
   })
-  // The period band is never a slot
+  // Period band never a slot
   if (!slot?.template?.slotMinutes || !slot.projectId || slot.kind !== CalendarKinds.Event) {
     throw notFound()
   }
@@ -90,7 +90,7 @@ const giveSlot = async (
   }
   if (slot.accountId) throw conflict(ANNUAL_REVIEW_COPY.slotRaced)
 
-  // Only the Moderators of the team the series is for
+  // Only team moderators series is for
   if (slot.audienceTeamId) {
     const member = await prisma.teamMember.count({
       where: { teamId: slot.audienceTeamId, accountId },
@@ -98,7 +98,7 @@ const giveSlot = async (
     if (member === 0) throw forbidden(ANNUAL_REVIEW_COPY.notInTeam)
   }
 
-  // Two Moderators on one slot: only the first write wins
+  // Two moderators one slot first wins
   const title = ANNUAL_REVIEW_COPY.takenTitle.replace('{name}', moderator.displayName)
   const taken = await prisma.calendarEvent.updateMany({
     where: { id: eventId, accountId: null },
@@ -106,7 +106,7 @@ const giveSlot = async (
   })
   if (taken.count === 0) throw conflict(ANNUAL_REVIEW_COPY.slotRaced)
 
-  // One slot per series, freed once the new one holds
+  // One slot per series
   const held = await prisma.calendarEvent.findMany({
     where: { projectId: slot.projectId, accountId, id: { not: eventId } },
     select: { id: true },
@@ -118,7 +118,7 @@ const giveSlot = async (
   await moveTask(slot.projectId, accountId, 'done')
 
   if (placedBy) {
-    // A Responsable placed them: the Moderator confirms they come
+    // Responsable placed them moderator confirms
     await prisma.calendarEvent.update({ where: { id: eventId }, data: { rollCall: true } })
     await syncRoster(eventId, [accountId])
     await notify({
@@ -144,7 +144,7 @@ const giveSlot = async (
 }
 
 /**
- * Guard a series by its team creator
+ * Guard series by team creator
  * @param {string} eventId - Any entry of the series
  * @param {AccessScope} scope - Creator perimeter
  * @return {Promise<void>} - Throws out of perimeter
@@ -168,7 +168,7 @@ export const assertSeriesInScope = async (eventId: string, scope: AccessScope): 
 }
 
 /**
- * Take an open slot as a Moderator
+ * Take open slot as Moderator
  * @param {string} eventId - Slot identifier
  * @param {string} accountId - Moderator taking it
  * @return {Promise<string[]>} - Slots that changed
@@ -183,7 +183,7 @@ export const takeSlot = async (eventId: string, accountId: string): Promise<stri
 }
 
 /**
- * Place a Moderator on an open slot as a Responsable
+ * Place Moderator on slot as Responsable
  * @param {string} eventId - Slot identifier
  * @param {string} accountId - Moderator placed
  * @param {string} actorId - Responsable placing them
@@ -203,7 +203,7 @@ export const placeSlot = async (
 }
 
 /**
- * Bring the card of the Réunions page up to date: who holds which slot, who runs it, who attends
+ * Refresh Réunions card slots & runners
  * @param {string} eventId - Any slot of the series
  * @return {Promise<void>} - Card refreshed
  */
@@ -233,7 +233,7 @@ const syncSeriesMeeting = async (eventId: string): Promise<void> => {
     }),
   ])
 
-  // Everyone the series concerns attends, not only those who chose already
+  // Everyone the series concerns attends
   const moderatorIds = period.audienceTeamId
     ? await moderatorsOfTeam(period.audienceTeamId)
     : taken.flatMap((entry) => (entry.accountId ? [entry.accountId] : []))
@@ -269,7 +269,7 @@ const syncSeriesMeeting = async (eventId: string): Promise<void> => {
 }
 
 /**
- * Slots of the series of an entry a Moderator already holds
+ * Series slots entry moderator holds
  * @param {string} eventId - Slot identifier
  * @param {string} accountId - Moderator
  * @return {Promise<string[]>} - Slot identifiers
@@ -291,9 +291,9 @@ const heldSlots = async (eventId: string, accountId: string): Promise<string[]> 
 }
 
 /**
- * Cancel a taken slot, or move its Moderator to another open slot of the series
+ * Cancel a taken slot
  * @param {string} eventId - Slot identifier
- * @param {string | null} moveTo - Open slot they move to, none cancels
+ * @param {string | null} moveTo - Open slot they move to
  * @param {string} actorId - Responsable deciding
  * @return {Promise<string[]>} - Slots that changed
  */
@@ -331,7 +331,7 @@ export const cancelSlot = async (
 
   await freeSlot(eventId)
 
-  // Cancelled: the Moderator is told & has to choose again
+  // Cancelled moderator told to choose again
   await syncSeriesMeeting(eventId)
   await moveTask(slot.projectId, accountId, 'todo')
   await notify({
@@ -347,7 +347,7 @@ export const cancelSlot = async (
 }
 
 /**
- * Moderators of a series who hold no slot yet
+ * Series moderators with no slot
  * @param {string} eventId - Slot of the series
  * @return {Promise<{ id: string, name: string, avatar: string | null }[]>} - Moderators still to place
  */

@@ -22,12 +22,12 @@ import {
 import type { OpenedSlots } from '@/core/services/calendar/AnnualSlotService/shared'
 
 /**
- * Open a series of annual review slots: empty entries on the calendar, their project & the tasks that follow
+ * Open annual review series empty
  * @param {Object} input - Series
  * @param {string} input.templateId - Annual reviews model
  * @param {string} input.teamId - Team whose Moderators are concerned
- * @param {Date} input.startsAt - First day, at the opening hour
- * @param {Date | null} input.endsAt - Last day, at the closing hour
+ * @param {Date} input.startsAt - First day
+ * @param {Date | null} input.endsAt - Last day
  * @param {string} actorId - Responsable opening it
  * @return {Promise<OpenedSlots>} - Project & first day
  */
@@ -41,7 +41,7 @@ export const openAnnualSlots = async (
   })
   const step = template.slotMinutes ?? 15
 
-  // A Responsable opens it for a team they lead, an Administrator for any
+  // Responsable opens for a led team
   const [led, actor] = await Promise.all([
     prisma.teamLead.count({ where: { teamId: input.teamId, accountId: actorId } }),
     prisma.account.findUniqueOrThrow({ where: { id: actorId }, select: { role: true } }),
@@ -52,7 +52,7 @@ export const openAnnualSlots = async (
     throw invalidInput([{ field: 'endsAt', message: ANNUAL_REVIEW_COPY.badRange }])
   }
 
-  // Days come from the dates, hours from the clock of each end
+  // Days come from the dates
   const firstDay = instantToWall(input.startsAt).slice(0, 10)
   const lastDay = instantToWall(input.endsAt).slice(0, 10)
   const opening = instantToWall(input.startsAt).slice(11, 16)
@@ -63,10 +63,10 @@ export const openAnnualSlots = async (
     throw invalidInput([{ field: 'endsAt', message: ANNUAL_REVIEW_COPY.badRange }])
   }
 
-  // The project of a series carries a growing number
+  // Series project carries growing number
   const number =
     (await prisma.project.count({ where: { systemKey: { startsWith: PROJECT_KEY } } })) + 1
-  // The project is filled in from the team: its Responsables, its creator, a middling priority, Discord, the end of the series as deadline
+  // Project filled from team & creator
   const team = await prisma.team.findUniqueOrThrow({
     where: { id: input.teamId },
     select: { youtuberId: true, leads: { select: { accountId: true } } },
@@ -111,7 +111,7 @@ export const openAnnualSlots = async (
   )
   await prisma.calendarEvent.createMany({ data: slots })
 
-  // The period of the series spans its days, the slots sit inside it
+  // Series period spans its days
   const period = await prisma.calendarEvent.create({
     data: {
       title: `${ANNUAL_REVIEW_COPY.title} #${number}`,
@@ -119,7 +119,7 @@ export const openAnnualSlots = async (
       templateId: template.id,
       visibility: EventVisibilities.Team,
       audienceTeamId: input.teamId,
-      // The hours stay on the period, it is drawn over whole days all the same
+      // The hours stay on the period
       startsAt: input.startsAt,
       endsAt: input.endsAt,
       allDay: true,
@@ -129,7 +129,7 @@ export const openAnnualSlots = async (
     select: { id: true },
   })
 
-  // One card on the Réunions page carries the whole series
+  // One card on Réunions carries series
   const meetingId = await openMeetingForEntry({
     title: `${ANNUAL_REVIEW_COPY.title} #${number}`,
     emoji: null,
@@ -159,7 +159,7 @@ export const openAnnualSlots = async (
 }
 
 /**
- * Open the tasks of a series: each Moderator chooses a slot, the Responsables prepare the questions
+ * Open series tasks for moderators
  * @param {Object} input - Series
  * @param {string} input.projectId - Project of the series
  * @param {string} input.teamId - Team the series is for
@@ -191,7 +191,7 @@ const openTasks = async ({
       },
       select: { id: true },
     }),
-    // The Responsables of the team prepare the questions
+    // Team Responsables prepare questions
     prisma.account.findMany({
       where: { ledTeams: { some: { teamId } }, status: { notIn: GONE_MEMBER_STATUSES } },
       select: { id: true },
@@ -212,7 +212,7 @@ const openTasks = async ({
         stateId: todoId,
         createdById: actorId,
       })),
-      // The Responsables, the author first, prepare what will be asked
+      // The Responsables
       ...[...new Set([actorId, ...responsables.map((row) => row.id)])].map((accountId) => ({
         systemKey: `annual-questions:${projectId}:${accountId}`,
         title: ANNUAL_REVIEW_COPY.questionsTitle,

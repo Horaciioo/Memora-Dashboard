@@ -267,7 +267,7 @@ export const PAGE_OFFLINE_COPY = {
 } as const
 
 /**
- * Refused document copy, one line per broken rule
+ * Refused document copy
  * @type {Record<string, string>}
  */
 

@@ -6,7 +6,7 @@ import type { ConcordatTechPath } from '@/utils/constants/games/concordat'
 const { tech } = CONCORDAT
 
 /**
- * Effects of one tier, keys left out are zero
+ * Effects of one tier
  * @typedef {Object} ConcordatTier
  */
 
@@ -28,7 +28,7 @@ export interface ConcordatTier {
 }
 
 /**
- * Tiers of a path, cheapest first
+ * Tiers of a path
  * @param {ConcordatTechPath} path - Path
  * @return {ConcordatTier[]} - Tiers
  */
@@ -37,22 +37,22 @@ export const tiersOf = (path: ConcordatTechPath): ConcordatTier[] =>
   (tech.paths as Record<ConcordatTechPath, { tiers: ConcordatTier[] }>)[path].tiers
 
 /**
- * Tier a nation has reached on a path
+ * Tier nation reached on path
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Nation
  * @param {ConcordatTechPath} path - Path
- * @return {number} - Tier, zero for none
+ * @return {number} - Tier
  */
 
 export const levelOf = (state: ConcordatState, playerId: number, path: ConcordatTechPath): number =>
   state.techs[playerId - 1]?.levels[CONCORDAT_TECH_ORDER.indexOf(path)] ?? 0
 
 /**
- * Gold for the next tier, dearer once another path is deep
+ * Gold for the next tier
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Nation
  * @param {ConcordatTechPath} path - Path
- * @return {number} - Gold, zero when the path is complete
+ * @return {number} - Gold
  */
 
 export const researchCost = (
@@ -71,7 +71,7 @@ export const researchCost = (
 }
 
 /**
- * Why a research is refused, null when it can start
+ * Why a research is refused
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Nation
  * @param {ConcordatTechPath} path - Path

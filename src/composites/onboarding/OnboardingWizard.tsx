@@ -29,7 +29,7 @@ export interface OnboardingWizardProps {
  * What a submitted form answers with
  * @typedef {Object} SubmitOutcome
  * @property {string | null} accountId - Account opened
- * @property {boolean} awaitsApproval - Account held until a responsable validates it
+ * @property {boolean} awaitsApproval - Account held until validated
  */
 
 interface SubmitOutcome {
@@ -58,7 +58,7 @@ const STEP_NOTICES: Record<string, string> = {
  */
 
 export const OnboardingWizard = ({ token, fields, claim, failure }: OnboardingWizardProps) => {
-  // An admitted file opens on what the recruitment already knows
+  // Admitted file opens on known data
   const [values, setValues] = useState<FormValues>(claim?.admission?.prefill ?? {})
   const [confirmed, setConfirmed] = useState(false)
   const [outcome, setOutcome] = useState<SubmitOutcome | null>(null)

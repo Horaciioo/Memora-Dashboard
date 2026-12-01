@@ -22,7 +22,7 @@ export interface RailToolbarProps {
 }
 
 /**
- * Bare glyphs above the search: walk the history, fold the rail
+ * Bare glyphs above search
  * @param {boolean} isCompact - Rail is folded to its glyphs
  * @param {() => void} onToggle - Folds or unfolds the rail
  * @return {JSX.Element}
@@ -41,7 +41,7 @@ export const RailToolbar = ({ isCompact, onToggle }: RailToolbarProps) => {
       onClick: router.forward,
       className: 'rail-fold',
     },
-    // Search, status & fold sit at the far end, centred once the rail is folded
+    // Search
     {
       icon: 'search',
       label: NAV_COPY.searchTitle,

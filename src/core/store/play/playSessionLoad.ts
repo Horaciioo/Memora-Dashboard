@@ -3,12 +3,12 @@
 import { create } from 'zustand'
 
 /**
- * Heavy parts of a table still loading
+ * Heavy parts of loading table
  * @typedef {Object} PlaySessionLoadStore
- * @property {string[]} holds - Names of the parts not ready yet
+ * @property {string[]} holds - Names of parts not ready yet
  * @property {boolean} isCovered - Loading screen still over the table
  * @property {(isCovered: boolean) => void} setCover - Set by the room
- * @property {(name: string) => () => void} hold - Mark one as loading, returns its release
+ * @property {(name: string) => () => void} hold - Mark one loading & return release
  */
 
 interface PlaySessionLoadStore {

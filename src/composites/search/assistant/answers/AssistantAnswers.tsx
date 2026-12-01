@@ -25,7 +25,7 @@ export const AssistantAnswers = ({ chat }: AssistantAnswersProps) => {
   const { current } = chat
   const { ask } = chat.scenario
 
-  // A guided talk waits for its own answer
+  // Guided talk waits for own answer
   if (ask?.kind === 'period') {
     return (
       <ScenarioPeriod
@@ -88,7 +88,7 @@ export const AssistantAnswers = ({ chat }: AssistantAnswersProps) => {
   }
 
   if (ask?.kind === 'choices') {
-    // Short answers are links, answers with a detail are rows
+    // Short answers are links
     const isPlain = ask.choices.every((choice) => !choice.hint)
 
     return (
@@ -120,7 +120,7 @@ export const AssistantAnswers = ({ chat }: AssistantAnswersProps) => {
     )
   }
 
-  // The last gesture can be taken back for a few seconds
+  // Last gesture taken back briefly
   if (chat.canUndo) {
     return (
       <div className={ASSISTANT_STYLES.answers} role="group">

@@ -9,7 +9,7 @@ import type { Prisma } from '@prisma/client'
 // Member columns shown beside a request
 const PERSON = { select: { id: true, displayName: true, avatarUrl: true } } as const
 
-// What a list row carries, nothing sealed
+// What a list row carries
 export const ITEM_INCLUDE = { assignee: PERSON, youtuber: { select: { name: true } } } as const
 
 // What the file carries on top
@@ -56,7 +56,7 @@ export const toItem = (row: ItemRow): UnbanRequestItem => ({
 })
 
 /**
- * File of a request, with the actions the caller may take on it
+ * File of a request
  * @param {DetailRow} row - Stored request
  * @param {number} activeFormNumber - Form version served now
  * @param {UnbanCaller} caller - Who reads

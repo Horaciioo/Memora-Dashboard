@@ -6,8 +6,7 @@ import { COURSE_PANEL } from '@/declarations/ui/variants/courses/course/player'
  */
 
 export const INTERVIEW = {
-  // Creator mark top left, part wording over a dark fade at the bottom of the banner
-  // Phones drop the banner, the mark stands alone & centred
+  // Creator mark top left
   mobileMark: 'flex shrink-0 justify-center pt-2 lg:hidden',
   mobileMarkImage: 'h-12 w-auto max-w-[60%] object-contain',
   mobileName: 'text-section font-bold',
@@ -36,7 +35,7 @@ export const INTERVIEW = {
   promptMandatory: 'text-[var(--color-danger)]',
   cardSkipped: 'opacity-55',
   head: 'flex items-start gap-4',
-  // Wash hugs the question itself, padding offset so nothing moves
+  // Wash hugs the question itself
   ask: 'flex items-start gap-4 rounded-[var(--radius-md)] -mx-3 px-3 py-2 transition-colors',
   askBody: 'flex min-w-0 flex-1 flex-col gap-1',
   askSub: 'text-base leading-snug font-semibold',
@@ -61,12 +60,12 @@ export const INTERVIEW = {
     'bg-linear-to-r from-[color-mix(in_srgb,var(--color-danger)_22%,var(--color-surface-raised))] via-[color-mix(in_srgb,var(--color-danger)_7%,var(--color-surface-raised))] to-[var(--color-surface-raised)]',
   cardNeutral:
     'bg-linear-to-r from-[color-mix(in_srgb,var(--color-ink-subtle)_22%,var(--color-surface-raised))] via-[color-mix(in_srgb,var(--color-ink-subtle)_7%,var(--color-surface-raised))] to-[var(--color-surface-raised)]',
-  // Same frame as the welcome chat, under the drawer layer
+  // Same frame as the welcome chat
   frame:
     'overlay-enter fixed inset-0 z-40 flex flex-col gap-3 overflow-hidden bg-[image:var(--gradient-page)] p-[var(--tour-inset)] max-md:pb-[calc(var(--shell-dock-clearance)+var(--tour-inset))] lg:block lg:p-0',
   contentWide: 'max-w-5xl',
   content: 'relative mx-auto flex w-full max-w-3xl flex-col gap-8',
-  // Small trail above the title, out of the flow so nothing moves
+  // Small trail above the title
   crumbs:
     'flex max-w-full items-center justify-center gap-1.5 text-sm text-[var(--color-ink-subtle)]',
   crumb: 'truncate transition-colors hover:text-[var(--color-ink)]',
@@ -84,7 +83,7 @@ export const INTERVIEW = {
   guideText: 'text-sm leading-relaxed text-[var(--color-ink-subtle)]',
   guideNote:
     'flex-1 rounded-[var(--radius-md)] bg-[var(--color-surface-sunken)] px-3 py-2 text-sm text-[var(--color-ink-subtle)]',
-  // Scrolled content slips under a blurred strip holding the buttons
+  // Scrolled content under blurred strip
   scrollPad: 'pb-32',
   footerZone: 'pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col justify-end',
   footerBlur:

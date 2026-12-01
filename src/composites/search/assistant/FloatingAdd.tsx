@@ -14,7 +14,7 @@ export interface FloatingAddProps {
 }
 
 /**
- * Hands the page creation to the Memora button
+ * Page creation to Memora button
  * @param {AssistantOffer} offer - Lines dropped
  * @param {() => void} onClick - Creation handler
  * @return {null}
@@ -31,7 +31,7 @@ export const FloatingAdd = ({ offer, onClick, ...attributes }: FloatingAddProps)
     latest.current = onClick
   })
 
-  // Asked from the chat on another page
+  // Asked from chat on other page
   useEffect(() => {
     if (takeHandoff(offer)) latest.current()
   }, [offer, takeHandoff])

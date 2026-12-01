@@ -9,7 +9,7 @@ import { MINUTE_SECONDS } from '@/utils/constants/time'
 
 export interface VoteAnswersProps {
   label: string
-  // Name of one field, holding {rank}
+  // Field name holding rank
   fieldName: string
   addLabel: string
   answers: string[]
@@ -18,7 +18,7 @@ export interface VoteAnswersProps {
 }
 
 /**
- * Answer fields of a poll or prediction, added & removed within bounds
+ * Answer fields of poll
  * @param {VoteAnswersProps} props - Fields
  * @return {JSX.Element}
  */
@@ -78,7 +78,7 @@ export interface VoteDurationsProps {
   onPick: (seconds: number) => void
 }
 
-// Seconds under a minute, minutes above
+// Seconds under a minute
 const durationName = (seconds: number): string =>
   seconds < MINUTE_SECONDS
     ? MODVIEW_VOTE_COPY.seconds.replace('{count}', String(seconds))

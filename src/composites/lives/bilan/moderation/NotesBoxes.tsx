@@ -12,9 +12,9 @@ export interface NotesBoxesProps {
 }
 
 /**
- * Notes left on viewers during the live: the total, then one box per author
+ * Viewer notes total during live
  * @param {LiveNote[]} notes - Notes
- * @param {ModeratorOption[]} options - Moderators, for the portraits
+ * @param {ModeratorOption[]} options - Moderators
  * @return {JSX.Element}
  */
 

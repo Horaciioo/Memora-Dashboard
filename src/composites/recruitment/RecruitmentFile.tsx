@@ -37,7 +37,7 @@ export interface RecruitmentFileProps {
 }
 
 /**
- * Recruitment session file: its head, then its tabs
+ * Recruitment session head
  * @param {RecruitmentDetail} detail - File resolved server-side
  * @param {RecruitmentFields} fields - Declarations of the forms
  * @param {RecruitmentRights} can - What the viewer may do

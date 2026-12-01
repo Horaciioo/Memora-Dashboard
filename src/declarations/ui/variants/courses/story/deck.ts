@@ -1,12 +1,12 @@
 /**
- * Story deck styles: one centred column of progress, card & buttons
+ * Story deck single progress column
  * @type {Record<string, string>}
  */
 
 export const STORY_DECK = {
   root: 'overlay-enter fixed inset-0 z-[55] flex overflow-y-auto bg-[image:var(--gradient-page)] p-4',
   column: 'm-auto flex w-full max-w-lg flex-col gap-4',
-  // Segments & the skip button on one line, right above the card
+  // Segments & skip button one line
   top: 'flex items-center gap-3',
   progress: 'flex flex-1 gap-1.5',
   segment: 'h-1.5 flex-1 rounded-full',
@@ -14,7 +14,7 @@ export const STORY_DECK = {
   segmentDone: 'bg-[var(--color-on-frame)]',
   skip: 'text-[var(--color-on-frame)] hover:bg-[var(--color-on-frame-wash)]',
   card: 'course-erase-in relative flex flex-col gap-5 rounded-[var(--radius-xl)] border border-[var(--color-border)] card-surface p-6 shadow-[var(--shadow-md)] sm:p-8',
-  // Buttons touch the card, never the bottom of the screen
+  // Buttons touch the card
   actions: 'flex items-center justify-between gap-2',
   next: 'h-auto min-w-0 shrink! py-2 text-center leading-tight whitespace-normal',
   back: 'text-[var(--color-on-frame)] hover:bg-[var(--color-on-frame-wash)]',

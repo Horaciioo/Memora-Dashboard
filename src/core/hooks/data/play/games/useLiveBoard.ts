@@ -6,7 +6,7 @@ import { listenRealtime } from '@/core/lib/realtime/socket'
 import { PLAY_STREAM_EVENTS, PLAY_TOPICS } from '@/declarations/play/progress/topics'
 
 /**
- * How a game turns a read into a held board
+ * Game turns read into board
  * @typedef {Object} LiveBoardShape
  */
 
@@ -16,13 +16,13 @@ export interface LiveBoardShape<View, State> {
 }
 
 /**
- * Board shared by every block of a page
+ * Board shared by page blocks
  * @typedef {Object} BoardSlot
  */
 
 interface BoardSlot {
   board: unknown
-  // Last read offered, each block of the page hears the same push
+  // Last read offered
   raw: unknown
   listeners: Set<() => void>
 }
@@ -44,7 +44,7 @@ const slotOf = (sessionId: string): BoardSlot => {
 }
 
 /**
- * Keep a board when newer than the held one
+ * Keep board when newer than held
  * @param {string} sessionId - Game
  * @param {View} raw - Board read
  * @param {LiveBoardShape<View, State>} shape - Game reading
@@ -66,7 +66,7 @@ const offerBoard = <View, State>(
 }
 
 /**
- * Plain board ordered by its server clock
+ * Plain board by server clock
  * @param {{ serverTime: Date | string }} next - Board offered
  * @param {{ serverTime: Date | string } | undefined} current - Board held
  * @return {boolean} - Offered one is newer
@@ -79,10 +79,10 @@ export const isLaterBoard = <State extends { serverTime: Date | string }>(
   !current || new Date(next.serverTime).getTime() > new Date(current.serverTime).getTime()
 
 /**
- * Live board: server render first, then each board the socket pushes
+ * Live board server render first
  * @param {string} sessionId - Game
  * @param {View} initial - Board of the page render
- * @param {LiveBoardShape<View, State>} shape - Game reading, stable
+ * @param {LiveBoardShape<View, State>} shape - Game reading
  * @return {State} - Newest board
  */
 
@@ -94,7 +94,7 @@ export const useLiveBoard = <View, State>(
   // Page renders count as reads
   useEffect(() => offerBoard(sessionId, initial, shape), [sessionId, initial, shape])
 
-  // The server pushes the board on joining & after each move
+  // Server pushes board on join
   useEffect(
     () =>
       listenRealtime(PLAY_TOPICS.session(sessionId), (event, data) => {
@@ -111,7 +111,7 @@ export const useLiveBoard = <View, State>(
 
       return () => {
         slot.listeners.delete(listener)
-        // A game left drops its board, the next visit starts from its render
+        // A game left drops its board
         if (!slot.listeners.size && slots.get(sessionId) === slot) slots.delete(sessionId)
       }
     },

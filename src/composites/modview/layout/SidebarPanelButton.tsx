@@ -15,13 +15,13 @@ export interface PanelButtonProps {
   onToggle: () => void
   // Where the panel hangs
   anchor: 'top' | 'bottom'
-  // Wider panel, for a list with its own controls
+  // Wider panel
   isWide?: boolean
   // Colour class of the glyph
   tone?: string
-  // Control at the far end of the title
+  // Control at far end of title
   action?: ReactNode
-  // Point on the glyph, something waits
+  // Point on the glyph
   hasUnread?: boolean
   // Tooltip replacing the label
   hint?: string
@@ -31,7 +31,7 @@ export interface PanelButtonProps {
 }
 
 /**
- * Icon that opens a panel on its right
+ * Icon opening panel right
  * @param {PanelButtonProps} props - Button props
  * @return {JSX.Element}
  */

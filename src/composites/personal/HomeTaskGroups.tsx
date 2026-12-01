@@ -15,8 +15,7 @@ export interface HomeTaskGroupsProps {
 }
 
 /**
- * One line per kind of task: "Tu as 3 absences à voir". A lone task leading only to a page
- * goes straight there, anything else is talked through by Memora
+ * Task kind line goes to page
  * @param {HomeEntry[]} entries - Whole queue
  * @param {(group: string) => void} onWalk - Talks one group through
  * @return {JSX.Element}
@@ -25,7 +24,7 @@ export interface HomeTaskGroupsProps {
 export const HomeTaskGroups = ({ entries, onWalk }: HomeTaskGroupsProps) => {
   const ChevronIcon = ICONS.next
   const groups = Object.entries(Object.groupBy(entries, (entry) => entry.group))
-  // Too many on the board: the rest is read there, on the tasks of the member
+  // Too many on board read there
   const onBoard = entries.filter((entry) =>
     (BOARD_TASK_KINDS as readonly string[]).includes(entry.group)
   ).length

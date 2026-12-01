@@ -24,7 +24,7 @@ export const botIdsAmong = async (
 }
 
 /**
- * Human results, XP cut beside a bot
+ * Human results
  * @param {T[]} results - Ranked results
  * @param {Set<string>} botIds - Bots at the table
  * @return {T[]} - Results to pay

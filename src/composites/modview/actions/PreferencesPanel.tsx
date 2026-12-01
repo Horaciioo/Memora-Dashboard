@@ -30,14 +30,14 @@ const SIZE_OPTIONS = optionsOf(TEXT_SIZES)
 const DENSITY_OPTIONS = optionsOf(DENSITIES)
 
 /**
- * Display choices of the chat, tried live until saved
+ * Display choices of the chat
  * @return {JSX.Element}
  */
 
 export const PreferencesPanel = () => {
   const { preferences, preview } = useModPreferences()
 
-  // A choice menu sits at the end of its row
+  // Choice menu at row end
   const choice = (
     label: string,
     options: { value: string; label: string }[],

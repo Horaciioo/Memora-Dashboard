@@ -10,7 +10,7 @@ import { GOLF_BOARD, GOLF_PANEL } from '@/declarations/ui/variants'
 import { PlayGames } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
-// Display switches, in card order
+// Display switches
 const SWITCHES: { key: keyof GolfPrefs; label: string }[] = [
   { key: 'showPlayers', label: GOLF_BOARD_COPY.showPlayers },
   { key: 'hasTrails', label: GOLF_BOARD_COPY.trails },
@@ -20,7 +20,7 @@ const SWITCHES: { key: keyof GolfPrefs; label: string }[] = [
 ]
 
 /**
- * Settings card: sound & display switches
+ * Sound & display switches
  * @return {JSX.Element}
  */
 

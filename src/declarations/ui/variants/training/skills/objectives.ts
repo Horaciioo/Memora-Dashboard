@@ -1,5 +1,5 @@
 /**
- * Objectives listed in the corner of a file
+ * Objectives in file corner
  * @type {Record<string, string>}
  */
 

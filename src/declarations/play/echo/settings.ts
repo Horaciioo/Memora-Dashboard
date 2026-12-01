@@ -29,7 +29,7 @@ export const ECHO_SETTINGS = {
     fallback: 3,
     min: 0,
   }),
-  // Prime order of the deck, symbols per card minus one
+  // Prime order of the deck
   order: readInteger(echo.order, { path: 'play/echo.order', fallback: 5, min: 2 }),
   rounds: readRange(echo.rounds, 'play/echo.rounds', { initial: 5, min: 3, max: 30 }),
   roundSeconds: readRange(echo.roundSeconds, 'play/echo.roundSeconds', {
@@ -43,7 +43,7 @@ export const ECHO_SETTINGS = {
     min: 1,
   }),
   lockMs: readInteger(echo.lockMs, { path: 'play/echo.lockMs', fallback: 1500, min: 0 }),
-  // Size of a symbol against the others on a card
+  // Symbol size against card others
   scale: readBounds(echo.scale, { path: 'play/echo.scale', fallback: { min: 0.78, max: 1.2 } }),
   scoring: {
     base: readInteger(scoring.base, { path: 'play/echo.scoring.base', fallback: 10, min: 1 }),

@@ -13,19 +13,19 @@ import { REALTIME_EVENTS, REALTIME_OPS } from '@/declarations/system/infrastruct
 import type { LiveTeamMessage, LiveTeamPage, LiveTeamReaction } from '@/types/live/team'
 import { SECOND_MS } from '@/utils/constants/time'
 
-// A writer fades this long after the last signal
+// Writer fades after last signal
 const TYPING_TTL_MS = 4 * SECOND_MS
 
 // Gap between two typing signals sent
 const TYPING_SEND_MS = 2.5 * SECOND_MS
 
 /**
- * Internal chat of a live & its gestures
+ * Internal chat of live & gestures
  * @typedef {Object} TeamChatState
- * @property {LiveTeamMessage[]} messages - Every room, oldest first
+ * @property {LiveTeamMessage[]} messages - Every room
  * @property {(scope: TeamChatScope) => boolean} hasOlder - Earlier messages remain in a room
  * @property {boolean} isSending - Message in flight
- * @property {Record<TeamChatScope, string[]>} typing - Members writing now, per room
+ * @property {Record<TeamChatScope, string[]>} typing - Members writing now
  * @property {(body: string, mentions: TeamMentionKind[], scope: TeamChatScope) => Promise<boolean>} send - Write a message
  * @property {(scope: TeamChatScope) => Promise<void>} loadOlder - Fetch the page before
  * @property {(scope: TeamChatScope) => void} notifyTyping - Tell the room the member writes
@@ -46,7 +46,7 @@ export interface TeamChatState {
 type Cursors = Record<TeamChatScope, string | null>
 type Writers = Record<TeamChatScope, Record<string, number>>
 
-// Message list without doubles, oldest first
+// Message list without doubles
 const merge = (known: LiveTeamMessage[], incoming: LiveTeamMessage[]): LiveTeamMessage[] => {
   const byId = new Map([...known, ...incoming].map((message) => [message.id, message]))
 
@@ -57,7 +57,7 @@ const NO_CURSORS: Cursors = { all: null, referents: null, responsables: null }
 const NO_WRITERS: Writers = { all: {}, referents: {}, responsables: {} }
 
 /**
- * Drive the internal chat of one live
+ * Internal chat of one live
  * @param {string} liveId - Live
  * @param {TeamChatScope[]} scopes - Rooms the member reads
  * @param {string} viewerId - Signed-in member
@@ -78,7 +78,7 @@ export const useTeamChat = (
   const { isSaving, run } = useMutation()
   const heard = useEffectEvent(onHeard)
   const lastTypingAt = useRef(0)
-  // Stable key of the rooms, the list itself is new on every render
+  // Stable key of the rooms
   const scopesKey = scopes.join(',')
 
   // First page of a room

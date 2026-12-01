@@ -18,7 +18,7 @@ export interface CroquisHudProps {
 }
 
 /**
- * Croquis HUD: round, clock, drawer, place, players
+ * Croquis HUD round & clock
  * @param {CroquisHudProps} props - Board & table
  * @return {JSX.Element}
  */
@@ -48,7 +48,7 @@ export const CroquisHud = ({
           {isReveal ? (
             <span className={CROQUIS_BOARD.clockTrack} />
           ) : (
-            // New round, new bar
+            // New round
             <CroquisClock
               key={board.round}
               startsAt={board.startsAt}

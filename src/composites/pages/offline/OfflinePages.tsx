@@ -12,7 +12,7 @@ import { PAGE_OFFLINE_STYLES } from '@/declarations/ui/variants'
 import { formatDayTime } from '@/utils/format/time/dates'
 
 /**
- * Pages kept on this device, readable without network
+ * Pages kept on this device
  * @return {JSX.Element | null}
  */
 
@@ -60,7 +60,7 @@ export const OfflinePages = () => {
       </p>
       <div
         onClickCapture={(event) => {
-          // Links stay on this page while offline
+          // Links stay on page offline
           const link = (event.target as HTMLElement).closest('a')
           const entry = entries.find(
             (item) => link?.getAttribute('href') === ROUTES.page(item.page.id)

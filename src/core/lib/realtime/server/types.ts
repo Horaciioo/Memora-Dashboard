@@ -1,7 +1,7 @@
 import type { SessionUser } from '@/types/people/auth'
 
 /**
- * One open socket, as topics see it
+ * One open socket
  * @typedef {Object} RealtimeConnection
  * @property {SessionUser} session - Member of the ticket
  * @property {(frame: string) => void} send - Write a ready frame
@@ -16,7 +16,7 @@ export interface RealtimeConnection {
  * Topics a socket can follow
  * @typedef {Object} RealtimeTopic
  * @property {(topic: string) => boolean} match - Handles this topic
- * @property {(topic: string, connection: RealtimeConnection) => Promise<() => void>} open - Follow it, throws to refuse
+ * @property {(topic: string, connection: RealtimeConnection) => Promise<() => void>} open - Follow topic & throw to refuse
  */
 
 export interface RealtimeTopic {

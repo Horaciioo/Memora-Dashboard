@@ -8,7 +8,7 @@ import { splitMentions } from '@/utils/format/chat/mentions'
 /**
  * Render inline nodes as React elements
  * @param {InlineNode[]} nodes - Inline nodes
- * @param {boolean} [lit] - Lights up the members a text names
+ * @param {boolean} [lit] - Lights up named members
  * @return {JSX.Element[]} - Rendered nodes
  */
 
@@ -62,7 +62,7 @@ const renderInline = (nodes: InlineNode[], lit = false) =>
  * Render one block node
  * @param {BlockNode} block - Block node
  * @param {number} index - Position in the document
- * @param {boolean} [lit] - Lights up the members a text names
+ * @param {boolean} [lit] - Lights up named members
  * @return {JSX.Element} - Rendered block
  */
 
@@ -102,7 +102,7 @@ export interface InlineMarkdownProps {
 }
 
 /**
- * Render one line of markdown, no block around it
+ * Render one line of markdown
  * @param {string} source - Raw markdown
  * @return {JSX.Element}
  */
@@ -114,15 +114,15 @@ export const InlineMarkdown = ({ source }: InlineMarkdownProps) => (
 export interface MarkdownProps {
   source: string
   className?: string
-  // Lights up the members the text names
+  // Lights up named members
   mentions?: boolean
 }
 
 /**
- * Render Discord flavoured markdown without injecting raw HTML
+ * Discord markdown without raw HTML
  * @param {string} source - Raw markdown
  * @param {string} [className] - Extra classes merged onto the wrapper
- * @param {boolean} [mentions] - Lights up the members the text names
+ * @param {boolean} [mentions] - Lights up named members
  * @return {JSX.Element}
  */
 

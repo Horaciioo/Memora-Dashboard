@@ -34,7 +34,7 @@ const renderText = (node: PageDocument, key: string): ReactNode =>
     return tag ? createElement(tag, { key: `${key}-${index}` }, inner) : inner
   }, node.text ?? '')
 
-// Block to element, children rendered inside
+// Block to element
 const BLOCKS: Record<string, (node: PageDocument, children: ReactNode) => ReactNode> = {
   doc: (_node, children) => children,
   paragraph: (_node, children) => createElement('p', null, children),
@@ -91,7 +91,7 @@ export interface PageDocumentViewProps {
 }
 
 /**
- * Read-only render of a stored document, no editor needed
+ * Read-only render of a stored document
  * @param {PageDocument} content - Document
  * @return {JSX.Element}
  */

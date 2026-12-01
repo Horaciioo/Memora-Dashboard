@@ -17,7 +17,7 @@ export interface ShareRowProps {
 }
 
 /**
- * One audience of a page & its level
+ * Page audience & level
  * @param {ShareRowProps} props - Audience & control
  * @return {JSX.Element}
  */

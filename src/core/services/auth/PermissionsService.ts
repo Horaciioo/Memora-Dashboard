@@ -23,7 +23,7 @@ export const resolvePermissions = (session: SessionUser | null): PermissionHelpe
   const isRoot = session?.isRoot ?? false
   const rank = session ? ROLE_REGISTRY.get(session.role).rank : 0
   const isLead = rank >= ROLE_REGISTRY.get(MemberRoles.Responsable).rank
-  // Announcements never reach the floor, whatever a function grants
+  // Announcements never reach the floor
   const permissions = (session?.permissions ?? []).filter(
     (name) => isLead || !FLOOR_BLOCKED.has(name)
   )
@@ -34,7 +34,7 @@ export const resolvePermissions = (session: SessionUser | null): PermissionHelpe
     canAny: (list) => isRoot || hasPermission(permissions, list),
     canAll: (list) => isRoot || hasEveryPermission(permissions, list),
     isAdmin: isRoot || (session !== null && ADMIN_ROLES.includes(session.role)),
-    // The employee holds the Responsable rights over every creator
+    // Employee holds responsable rights everywhere
     isGlobal: isRoot || (session !== null && GLOBAL_ROLES.includes(session.role)),
     isSystem: isRoot || session?.role === MemberRoles.Admin,
     isResponsable: isLead,

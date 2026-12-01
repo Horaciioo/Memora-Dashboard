@@ -64,7 +64,7 @@ const Thread = ({
 }
 
 /**
- * Remarks left on a project, task, communication or meeting
+ * Remarks left on a project
  * @param {WorkCommentsProps} props - Record to comment
  * @return {JSX.Element | null}
  */

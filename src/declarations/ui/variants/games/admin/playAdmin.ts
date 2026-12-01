@@ -3,12 +3,12 @@ const FOCUS = 'focus-visible:outline-2 focus-visible:outline-[var(--play-key)]'
 const LABEL = 'text-micro font-bold tracking-wide text-[var(--play-ink-faint)] uppercase'
 
 /**
- * Play administration: pages, player list, player file
+ * Play admin pages & player file
  * @type {Record<string, string>}
  */
 
 export const PLAY_ADMIN = {
-  // Own room: sidebar on the left, the page beside it
+  // Own room sidebar left
   room: 'relative z-10 flex min-h-0 w-full flex-1 md:gap-3 md:p-3',
   side: 'hidden w-64 shrink-0 flex-col gap-1 overflow-y-auto rounded-2xl border border-[var(--play-line)] bg-play-shade p-3 md:flex',
   sideTitle: 'px-3 pt-3 pb-2 text-lg font-extrabold tracking-tight text-[var(--play-ink)]',
@@ -18,9 +18,9 @@ export const PLAY_ADMIN = {
   sideItemOn: 'bg-play-press text-[var(--play-ink)]',
   sideIcon: 'size-5 shrink-0',
   main: 'relative z-10 flex min-h-0 min-w-0 flex-1 flex-col gap-8 overflow-x-hidden overflow-y-auto overscroll-contain px-4 pt-6 pb-10 sm:px-8 md:rounded-2xl md:border md:border-[var(--play-line)] md:bg-play-shade md:pt-8 xl:px-12',
-  // Way out on a phone, where the sidebar is hidden
+  // Way out on a phone
   phoneBack: `inline-flex w-fit items-center gap-2 text-sm font-bold text-[var(--play-ink-soft)] md:hidden ${FOCUS}`,
-  // Pages of the administration on a phone, the rail being hidden
+  // Administration pages on phone
   phoneTabs:
     'mx-auto flex w-full max-w-2xl gap-1 overflow-x-auto rounded-[var(--radius-lg)] bg-play-nest p-1 md:hidden',
   phoneTab: `flex min-h-10 shrink-0 items-center justify-center rounded-xl px-3 text-sm font-bold text-[var(--play-ink-soft)] transition-colors hover:bg-play-nest hover:text-[var(--play-ink)] ${FOCUS}`,
@@ -77,7 +77,7 @@ export const PLAY_ADMIN = {
   id: `${CARD} flex w-full items-center gap-2 px-3 py-2 text-left font-[family-name:var(--font-mono)] text-xs break-all text-[var(--play-ink-soft)] transition-colors hover:bg-play-press hover:text-[var(--play-ink)] ${FOCUS}`,
   idText: 'min-w-0 flex-1',
   idGlyph: 'size-4 shrink-0',
-  // Sections of the file, two columns on desktop
+  // Sections of the file
   cols: 'grid items-start gap-10 lg:grid-cols-2 lg:gap-x-8',
   cell: 'min-w-0',
   scope: 'w-full sm:w-64',
@@ -102,7 +102,7 @@ export const PLAY_ADMIN = {
   cellBox: `${CARD} flex flex-col items-start gap-2 p-3`,
   cellNote: 'text-sm text-[var(--play-ink-soft)]',
   note: 'text-sm font-semibold text-[var(--play-ink-soft)]',
-  // Controls: a game, a boost, a setting
+  // Controls for game & boost
   list: 'flex flex-col gap-2',
   control: `${CARD} flex flex-wrap items-center gap-3 p-3`,
   controlLogo: 'size-11 shrink-0',

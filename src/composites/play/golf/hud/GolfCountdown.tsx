@@ -10,7 +10,7 @@ import { GOLF_BOARD } from '@/declarations/ui/variants'
 import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * Before a hole: the big count for the first, a title card for the next ones
+ * Hole count for first
  * @param {Object} props - Hole
  * @param {number} props.hole - Hole index
  * @param {string} props.course - Course name

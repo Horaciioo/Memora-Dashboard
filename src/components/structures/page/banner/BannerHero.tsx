@@ -11,7 +11,7 @@ export interface BannerHeroProps {
 
 /**
  * Faint line under the banner title
- * @param {string} [text] - Own line, the area's when absent
+ * @param {string} [text] - Own line
  * @return {JSX.Element}
  */
 

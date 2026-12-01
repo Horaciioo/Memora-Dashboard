@@ -72,7 +72,7 @@ import {
   ACCESS_PERMISSION_LIST,
 } from '@/utils/constants/access/permissions/people/access'
 
-// Every permission key, grouped by feature
+// Every permission key
 export const Permissions = {
   ...MEMBERS_PERMISSIONS,
   ...PROJECTS_PERMISSIONS,
@@ -97,7 +97,7 @@ export const Permissions = {
 export type PermissionName = (typeof Permissions)[keyof typeof Permissions]
 
 /**
- * Permission catalogue — one root permission per page
+ * Permission catalogue one per page
  * @type {PermissionMeta[]}
  */
 

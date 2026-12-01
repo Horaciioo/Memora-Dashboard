@@ -11,7 +11,7 @@ import type { ClosedFeatures } from '@/types/content/features'
  * @typedef {Object} FeaturesContextValue
  * @property {ClosedFeatures} closed - Features closed to the viewer
  * @property {boolean} isAdmin - Viewer holds the system
- * @property {boolean} canSwitch - Viewer is the root administrator, the only one to move a switch
+ * @property {boolean} canSwitch - Viewer is the root administrator
  * @property {(key: string) => boolean} isOpen - Feature open to the viewer
  * @property {(path: string) => boolean} isPathOpen - Screen open to the viewer
  */
@@ -26,7 +26,7 @@ interface FeaturesContextValue {
 
 const FeaturesContext = createContext<FeaturesContextValue | null>(null)
 
-// Nothing closed, for trees mounted outside the provider
+// Nothing closed
 const OPEN_EVERYTHING: FeaturesContextValue = {
   closed: {},
   isAdmin: false,
@@ -36,7 +36,7 @@ const OPEN_EVERYTHING: FeaturesContextValue = {
 }
 
 /**
- * Closed features of the viewer, resolved server-side
+ * Closed features of the viewer
  * @param {Object} props - Provider config
  * @param {ClosedFeatures} props.closed - Closed features
  * @param {boolean} props.isAdmin - Viewer holds the system
@@ -71,7 +71,7 @@ export const FeaturesProvider = ({
 }
 
 /**
- * Read the features open to the viewer
+ * Features open to the viewer
  * @return {FeaturesContextValue} - Features state
  */
 

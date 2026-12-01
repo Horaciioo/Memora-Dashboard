@@ -13,7 +13,7 @@ export interface RailSubPage {
 /**
  * Pages opened under a destination
  * @param {string} base - Destination path
- * @return {RailSubPage[]} - Chain below it, empty off the destination
+ * @return {RailSubPage[]} - Chain below it
  */
 
 export const useRailSubPages = (base: string): RailSubPage[] => {

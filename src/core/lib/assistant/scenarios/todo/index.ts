@@ -24,7 +24,7 @@ const ANSWERS: Record<Exclude<HomeTalk['kind'], 'task'>, ScenarioStep> = {
   departure: answerDeparture,
 }
 
-// Opens a conversation of its own, several things listed on the side
+// Opens a conversation of its own
 const walk: ScenarioStep = async ({ data }) => {
   const items = itemsOf(data)
   const count = items.length
@@ -41,7 +41,7 @@ const walk: ScenarioStep = async ({ data }) => {
   }
 }
 
-// One thing brought up, or the end of the walk
+// One thing brought up
 const item: ScenarioStep = async ({ data }) => {
   const current = currentOf(data)
   useRecapAgenda.getState().focus(current ? `${Number(data.index || 0)}` : null)
@@ -55,7 +55,7 @@ const item: ScenarioStep = async ({ data }) => {
   })
 }
 
-// The answer goes to the kind of thing on the table
+// Answer goes to kind on table
 const answer: ScenarioStep = async (context, given) => {
   const current = currentOf(context.data)
   if (!current || given?.value === 'stop') return { say: [COPY.kept] }
@@ -66,7 +66,7 @@ const answer: ScenarioStep = async (context, given) => {
 }
 
 /**
- * Memora walks the member through what waits for them on the home
+ * Memora walks member through home
  * @type {Scenario}
  */
 

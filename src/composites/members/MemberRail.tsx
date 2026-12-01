@@ -28,8 +28,7 @@ export interface MemberRailProps {
 }
 
 /**
- * Identity rail of a moderator file: who they are at a glance, then every property edited
- * in place, always in view whichever tab is open
+ * Moderator file identity rail
  * @param {MemberSummary} summary - Row of the moderator
  * @param {boolean} canEdit - Viewer may change the file
  * @param {boolean} isLocked - Root account

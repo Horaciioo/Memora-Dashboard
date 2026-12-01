@@ -30,7 +30,7 @@ import {
   ConcordatTerrains,
 } from '@/utils/constants/games/concordat'
 
-// Counted buildings, always shown even at zero
+// Counted buildings
 const CONCORDAT_HOVER_BUILDINGS = ['market', 'barracks', 'port', 'silo', 'sam'] as const
 
 export interface ConcordatHoverCardProps {
@@ -40,8 +40,7 @@ export interface ConcordatHoverCardProps {
 }
 
 /**
- * Nation under the pointer, pinned at the top of the screen: gold, troops against the ceiling,
- * the troops it is sending, how it stands with me & what it has built
+ * Nation under the pointer
  * @param {ConcordatHoverCardProps} props - Tile & holder
  * @return {JSX.Element | null}
  */

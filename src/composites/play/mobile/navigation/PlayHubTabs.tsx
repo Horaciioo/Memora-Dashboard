@@ -18,16 +18,16 @@ const SHEETS: { key: PlayHubSheet; glyph: PlayTabGlyphName; label: string }[] = 
 ]
 
 export interface PlayHubTabsProps {
-  // Page body, the logo
+  // Page body
   play: ReactNode
-  // Jouer, on top of the box
+  // Jouer
   action: ReactNode
   // Content of each sheet
   panels: Record<PlayHubSheet, ReactNode>
 }
 
 /**
- * Game hub on a phone: logo, then a box with Jouer over small sheet buttons
+ * Game hub on phone logo
  * @param {PlayHubTabsProps} props - Page body & sheets
  * @return {JSX.Element}
  */

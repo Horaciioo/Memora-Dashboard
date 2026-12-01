@@ -7,7 +7,7 @@ import { useCrumbLead } from '@/core/store/crumbLead'
 import { FILE_HEAD } from '@/declarations/ui/variants'
 
 export interface FileHeadProps {
-  // Glyph or portrait standing before the title
+  // Glyph or portrait before title
   lead?: ReactNode
   title: ReactNode
   // Status & dates under the title
@@ -16,7 +16,7 @@ export interface FileHeadProps {
 }
 
 /**
- * Head of a session file: its glyph, its name, where it stands & what can be done, the glyph & the name move into the top bar on a phone
+ * Session file head
  * @param {ReactNode} [lead] - Glyph or portrait
  * @param {ReactNode} title - Session name
  * @param {ReactNode} [meta] - Line under the title
@@ -27,7 +27,7 @@ export interface FileHeadProps {
 export const FileHead = ({ lead, title, meta, actions }: FileHeadProps) => {
   const setCrumbLead = useCrumbLead((state) => state.set)
 
-  // The phone trail wears the portrait, the title above is left to desktop
+  // The phone trail wears the portrait
   useEffect(() => {
     setCrumbLead(lead)
 

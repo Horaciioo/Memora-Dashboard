@@ -40,7 +40,7 @@ import { withToggled } from '@/utils/format/arrays'
 
 export interface MembersPanelProps {
   initialMembers: MemberSummary[]
-  // Accepted, not admitted yet
+  // Accepted
   accepted: AcceptedCandidate[]
   fields: FieldDefinition[]
   divisions: FieldOption[]
@@ -56,7 +56,7 @@ export interface MembersPanelProps {
 }
 
 /**
- * Members of one role in the order the list reads them
+ * One role members in list order
  * @param {MemberSummary[]} list - Members sharing a role
  * @return {MemberSummary[]} - Ordered members
  */
@@ -80,7 +80,7 @@ interface MemberGroup {
   image?: string | null
   banner?: string | null
   role?: MemberRoleName
-  // Members who left the team, one box per way out
+  // Members who left the team
   former?: boolean
   members: MemberSummary[]
 }
@@ -97,9 +97,9 @@ const isFormer = (member: MemberSummary): boolean =>
   (FORMER_STATUSES as readonly string[]).includes(member.status)
 
 /**
- * Former members split by the way they left
+ * Former members by leave way
  * @param {MemberSummary[]} list - Members of a box
- * @return {{ status: MemberStatusName, list: MemberSummary[] }[]} - One part per way out, empty ones left out
+ * @return {{ status: MemberStatusName, list: MemberSummary[] }[]} - One part per way out
  */
 
 const formerParts = (list: MemberSummary[]) =>
@@ -144,7 +144,7 @@ export const MembersPanel = ({
   const [isCreating, setCreating] = useState(false)
   const [createYoutuberId, setCreateYoutuberId] = useState<string | undefined>(undefined)
   const [pendingDeletion, setPendingDeletion] = useState<MemberSummary | null>(null)
-  // Groups flipped from their default, role groups open & creators folded
+  // Groups flipped from their default
   const [flipped, setFlipped] = useState<Set<string>>(new Set())
   const [showFormer, setShowFormer] = useState(false)
   const [isDeranking, setDeranking] = useState(false)
@@ -157,20 +157,20 @@ export const MembersPanel = ({
   const isFiltered =
     search.trim().length > 0 || Object.values(filters).some((value) => value.length > 0)
 
-  // Matching boxes open by default while searching
+  // Matching boxes open while searching
   const isSearching = search.trim().length > 0
 
   const visibleMembers = useMemo(() => {
     const term = foldText(search.trim())
 
     return members.filter((member) => {
-      // The employees hold every access without sitting in the list
+      // Employees hold access unlisted
       if (!isListedRole(member.role)) return false
 
-      // Those who left stay hidden until asked, or until a status filter names them
+      // Left people stay hidden until asked
       if (isFormer(member) && !showFormer && !filters.status) return false
 
-      // Free text runs on the name & on the Discord identifier
+      // Free text on name & id
       if (
         term.length > 0 &&
         !foldText(member.displayName).includes(term) &&
@@ -288,7 +288,7 @@ export const MembersPanel = ({
       options: divisions,
       mark: 'division',
     },
-    // Pointless once the page shows a single creator
+    // Pointless with single creator
     ...(creatorId
       ? []
       : [
@@ -404,7 +404,7 @@ export const MembersPanel = ({
                 </div>
               )
 
-              // A creator box splits into the Administration & the moderators
+              // Creator box splits Admin & moderators
               const { administration, moderators } = arrangeMembers(
                 group.members.filter((member) => !isFormer(member))
               )
@@ -434,7 +434,7 @@ export const MembersPanel = ({
                 </div>
               )
 
-              // A creator is its banner, the moderators sit in a box beneath
+              // A creator is its banner
               if (!isFlat) {
                 return (
                   <div key={key} className={cn(CREATOR_GROUP.root, index > 0 && 'mt-6')}>

@@ -5,10 +5,10 @@ import { LUDO_PIECES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Pawn drawn on a 40 × 44 grid, for any svg
+ * Pawn on 40 by 44 grid
  * @param {Object} props - Pawn
  * @param {LudoCornerName} props.colour - Colour
- * @param {string | null} [props.avatarUrl] - Face on the top, white when absent
+ * @param {string | null} [props.avatarUrl] - Face on the top
  * @return {JSX.Element}
  */
 
@@ -34,7 +34,7 @@ export const LudoPawnShape = ({
       />
       {/* Top face in the player's colour */}
       <ellipse cx="20" cy="18" rx="17" ry="13" fill={`var(--play-ludo-${colour})`} />
-      {/* Face of the player, white when none */}
+      {/* Face of the player */}
       <ellipse cx="20" cy="17.4" rx="11.6" ry="9" fill="var(--play-ludo-pawn)" />
       {avatarUrl && (
         <>
@@ -57,7 +57,7 @@ export const LudoPawnShape = ({
 }
 
 /**
- * Coloured draughtsman with the player's face, seen from above at an angle
+ * Coloured draughtsman with the player's face
  * @param {Object} props - Pawn
  * @param {LudoCornerName} props.colour - Colour
  * @param {string | null} [props.avatarUrl] - Face on the top

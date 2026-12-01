@@ -17,7 +17,7 @@ export interface PresenceSection {
 }
 
 /**
- * Sections whose banner shows who else is here
+ * Sections showing who is here
  * @type {readonly PresenceSection[]}
  */
 
@@ -67,7 +67,7 @@ export const SECTION_TOPICS = {
 /**
  * Section a route belongs to
  * @param {string} pathname - Route on screen
- * @return {PresenceSection | null} - Section, null when personal
+ * @return {PresenceSection | null} - Section
  */
 
 export const sectionOfPath = (pathname: string): PresenceSection | null =>

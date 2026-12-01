@@ -18,7 +18,7 @@ export interface GlitchHudProps {
 }
 
 /**
- * Glitch HUD: round, clock, own progress, players
+ * Glitch HUD round & clock
  * @param {GlitchHudProps} props - Board & table
  * @return {JSX.Element}
  */
@@ -44,7 +44,7 @@ export const GlitchHud = ({
           {isReveal ? (
             <span className={GLITCH_BOARD.clockTrack} />
           ) : (
-            // New round, new bar
+            // New round
             <GlitchClock
               key={board.round}
               startsAt={board.startsAt}

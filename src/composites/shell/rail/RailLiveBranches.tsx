@@ -15,7 +15,7 @@ export interface RailLiveBranchesProps {
 }
 
 /**
- * Mod View of each live on air, hanging under Lives
+ * Mod View per live on air
  * @param {LiveBeacon['lives']} lives - Lives on air
  * @return {JSX.Element | null}
  */

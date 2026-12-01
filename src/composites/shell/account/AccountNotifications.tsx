@@ -23,7 +23,7 @@ export interface AccountNotificationsProps {
  */
 
 export const AccountNotifications = ({ onNavigate }: AccountNotificationsProps) => {
-  // The store is seeded already, its count is kept
+  // The store is seeded already
   const feed = useNotificationFeed(
     { entries: [], unread: useNotificationsStore.getState().feed.unread },
     NOTIFICATION_SETTINGS.panelSize

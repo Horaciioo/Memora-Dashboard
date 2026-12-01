@@ -8,7 +8,7 @@ import type { SeaMark } from '@/core/lib/play/naval/sea'
 import { isHitCode } from '@/core/lib/play/naval/state'
 
 /**
- * Marks with the squares still in flight hidden, until their landing
+ * Marks hide squares in flight
  * @param {SeaMark[]} marks - Authoritative marks
  * @param {OceanStrike[]} playing - Strikes on screen
  * @param {number} now - Clock
@@ -33,11 +33,11 @@ export const landedMarks = (
 }
 
 /**
- * Clock of the last hit landed on a ship
+ * Clock of last hit
  * @param {NavalShip} ship - Ship
  * @param {OceanStrike[]} playing - Strikes on screen
  * @param {number} now - Clock
- * @return {number | undefined} - Clock, none when untouched
+ * @return {number | undefined} - Clock
  */
 
 const lastHitOn = (ship: NavalShip, playing: OceanStrike[], now: number): number | undefined => {
@@ -55,7 +55,7 @@ const lastHitOn = (ship: NavalShip, playing: OceanStrike[], now: number): number
 }
 
 /**
- * Ships shoved by the hits just landed
+ * Ships shoved by hits
  * @param {OceanShip[]} ships - Ships
  * @param {OceanStrike[]} playing - Strikes on screen
  * @param {number} now - Clock
@@ -70,7 +70,7 @@ export const withJolts = (ships: OceanShip[], playing: OceanStrike[], now: numbe
     : ships
 
 /**
- * Squares of the heavily hit ships, their smoke turns black
+ * Squares of the heavily hit ships
  * @param {OceanShip[]} ships - Ships
  * @param {SeaMark[]} marks - Marks shown
  * @param {number} size - Squares per side

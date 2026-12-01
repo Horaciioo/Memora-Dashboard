@@ -6,7 +6,7 @@ export interface PlayNoteProps {
 
 /**
  * Floating line above the dock
- * @param {PlayNoteProps} props - Text, empty hides it
+ * @param {PlayNoteProps} props - Text
  * @return {JSX.Element | null}
  */
 

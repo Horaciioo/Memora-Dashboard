@@ -6,7 +6,7 @@ import { MaturityTag } from '@/components/elements/display/MaturityTag'
 import { maturityOfPath } from '@/declarations/navigation'
 
 /**
- * Tag of the page on screen when its navigation entry declares a stage
+ * Page tag for nav stage
  * @return {JSX.Element | null}
  */
 

@@ -35,7 +35,7 @@ export const DATE_PICKER_STYLES = {
 } as const
 
 /**
- * Date wheel styles, five rows with the centre one selected
+ * Date wheel styles
  * @type {Record<string, string | number>}
  */
 
@@ -44,14 +44,14 @@ export const DATE_WHEEL = {
   yearsBack: 100,
   // Years offered after today
   yearsAhead: 10,
-  // Scroll rest before a row is read
+  // Scroll rest before row read
   settleMs: 120,
   frame: 'relative grid grid-cols-[1fr_1.6fr_1fr] gap-1 px-3 py-2',
   framePeriod: 'relative grid grid-cols-[1.6fr_1fr] gap-1 px-3 py-2',
   band: 'pointer-events-none absolute inset-x-3 top-1/2 h-10 -translate-y-1/2 rounded-[var(--radius-md)] bg-[var(--color-picker-wash-strong)]',
   column:
     'h-50 snap-y snap-mandatory overflow-y-scroll [scrollbar-width:none] [mask-image:linear-gradient(transparent,black_30%,black_70%,transparent)]',
-  // Two empty rows centre the first & last entries
+  // Two empty rows centre entries
   spacer: 'block h-20',
   item: 'flex h-10 snap-center items-center justify-center text-body tabular-nums',
   itemOn: 'font-semibold text-[var(--color-ink)]',

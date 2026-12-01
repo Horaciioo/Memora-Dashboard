@@ -28,7 +28,7 @@ export interface NavSheetProps {
 }
 
 /**
- * The rail's pages in a sheet rising from the bottom: account, the shortcuts & every group
+ * Rail pages sheet from bottom
  * @param {boolean} open - Sheet is mounted
  * @param {ViewContext} viewContext - View resolved server-side
  * @param {number} unreadCount - Unopened notifications resolved server-side
@@ -51,7 +51,7 @@ export const NavSheet = ({
   const { shortcuts, groups } = useRailEntries(viewContext)
   const BellIcon = ICONS.bell
 
-  // A page reached by the sheet closes it
+  // Page reached closes sheet
   useEffect(() => {
     onClose()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -71,7 +71,7 @@ export const NavSheet = ({
         </>
       }
     >
-      {/* A tap on any link leaves the sheet, even on the page already open */}
+      {/* Link tap leaves sheet */}
       <div
         className={NAV_SHEET.stack}
         onClick={(event) => {

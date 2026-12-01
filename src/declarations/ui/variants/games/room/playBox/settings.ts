@@ -1,7 +1,7 @@
 import { PLAY_PANEL } from '@/declarations/ui/variants/games/play'
 
 /**
- * Setting rows of Play: groups on the panel, rows with a switch on the right
+ * Play setting rows in groups
  * @type {Record<string, string>}
  */
 
@@ -15,14 +15,14 @@ export const PLAY_PREF = {
 } as const
 
 /**
- * Settings page of Play: section list beside one panel of nested groups
+ * Play settings page nested groups
  * @type {Record<string, string>}
  */
 
 export const PLAY_SETTINGS = {
   layout: 'grid items-start gap-4 md:gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]',
   nav: 'relative hidden flex-wrap gap-1 md:flex lg:sticky lg:top-4 lg:flex-col',
-  // Phone: one menu instead of the list
+  // Phone one menu not list
   pick: 'md:hidden',
   // Gliding highlight under the open section
   box: 'tab-indicator pointer-events-none absolute top-0 left-0 rounded-xl bg-play-nest opacity-0',

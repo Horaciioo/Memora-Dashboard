@@ -3,7 +3,7 @@ import { prisma } from '@/core/lib/db'
 import { CalendarKinds, EventVisibilities } from '@/utils/constants/organisation/calendar'
 
 /**
- * Calendar entry a running stream is filed under, its roll-call always asked
+ * Calendar entry stream filed under
  * @param {Object} input - Stream entry
  * @param {string} input.title - Stream title
  * @param {string | null} input.templateId - Live model

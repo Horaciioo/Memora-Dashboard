@@ -5,7 +5,7 @@ import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import type { EventTypeName } from '@/utils/constants/organisation/events'
 
 /**
- * Kinds of file whose journal is read on its own page
+ * Kinds of file with journal page
  * @type {Record<string, string>}
  */
 
@@ -18,7 +18,7 @@ export const JOURNAL_FILES = {
 export type JournalFileName = (typeof JOURNAL_FILES)[keyof typeof JOURNAL_FILES]
 
 /**
- * Fact kept on the journal of one file
+ * Fact kept on file journal
  * @typedef {Object} FileEvent
  * @property {EventTypeName} eventType - Event kind
  * @property {JournalFileName} file - File kind
@@ -38,7 +38,7 @@ export interface FileEvent {
 }
 
 /**
- * Candidate & session names that make an entry readable
+ * Candidate & session names readable
  * @param {JournalFileName} file - File kind
  * @param {string} fileId - File identifier
  * @param {string} [candidateId] - Candidate concerned
@@ -68,7 +68,7 @@ const subjectParts = async (
 }
 
 /**
- * Write one entry on a file's journal
+ * Write entry on file journal
  * @param {FileEvent} event - Fact to keep
  * @return {Promise<void>} - Recorded
  */

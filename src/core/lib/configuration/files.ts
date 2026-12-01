@@ -15,7 +15,7 @@ import type { ConfigurationFolder } from '@/declarations/nexus/inventory/configu
  * @property {string} id - Folder & file joined by a hyphen
  * @property {ConfigurationFolder} folder - Folder
  * @property {string} file - File name
- * @property {string} category - Folder/file, the reader path prefix
+ * @property {string} category - Folder/file
  */
 
 export interface ConfigCategory {
@@ -49,7 +49,7 @@ export const categoryOf = (id: string): ConfigCategory | undefined =>
   CONFIG_CATEGORIES.find((entry) => entry.id === id)
 
 /**
- * Leaf values of a file by dotted key
+ * Leaf values of file by key
  * @param {unknown} value - Parsed JSON
  * @param {string} [prefix] - Key so far
  * @return {Record<string, unknown>} - Leaves
@@ -70,7 +70,7 @@ export const flattenLeaves = (value: unknown, prefix = ''): Record<string, unkno
 }
 
 /**
- * Parsed JSON of a file, or of a folder keyed by entry
+ * Parsed JSON of a file
  * @param {string} path - Path without extension
  * @return {unknown} - Parsed content
  */
@@ -82,7 +82,7 @@ const readShipped = (path: string): unknown => {
     .sort()
     .map((entry) => entry.replace(/\.json$/, ''))
 
-  // Keys of general.json sit at the root of the folder
+  // Keys of general.json at folder root
   return Object.fromEntries(
     entries.flatMap((entry) => {
       const content = readShipped(join(path, entry))

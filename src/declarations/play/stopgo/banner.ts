@@ -1,16 +1,16 @@
 /**
- * Dusk road of the Stop & Go hub, card & tile
+ * Dusk road of Stop & Go
  * @type {object}
  */
 
 export const STOPGO_BANNER = {
-  // Horizon height, share of the frame
+  // Horizon height
   horizon: 0.46,
-  // Road half width at the bottom, share of the frame width
+  // Road half width at the bottom
   spread: 0.62,
   // Kilometre stone text
   stone: { road: 'N 7', km: '742' },
-  // Seconds of the lane dashes rushing by, & of a light cycle
+  // Lane dashes rushing seconds
   rush: 1.1,
   light: 6,
   frames: {

@@ -13,9 +13,9 @@ import type { CommentView } from '@/types/content/comments'
 import { readMentions } from '@/utils/format/chat/mentions'
 
 /**
- * Remarks that named the viewer, lit until hovered or until the delay passes
+ * Remarks that named the viewer
  * @param {CommentView[]} comments - Remarks of a thread
- * @return {Object} - Lit remarks, the way to calm one, to bring one back
+ * @return {Object} - Lit remarks
  */
 
 export const useHotComments = (comments: CommentView[]) => {
@@ -28,7 +28,7 @@ export const useHotComments = (comments: CommentView[]) => {
   const calmMany = useMentionMarksStore((state) => state.calm)
   const light = useMentionMarksStore((state) => state.light)
 
-  // A mark is raised right after its remark by the same author
+  // Mark raised after remark by author
   const ids = useMemo(
     () =>
       comments
@@ -60,13 +60,13 @@ export const useHotComments = (comments: CommentView[]) => {
     return () => clearTimeout(timer)
   }, [key, calmMany])
 
-  // The viewer is named in the remark
+  // Viewer named in remark
   const names = (comment: CommentView): boolean =>
     readMentions(comment.body, NOTIFICATION_SETTINGS.maxMentions).handles.some(
       (handle) => handle.toLowerCase() === session?.displayName.toLowerCase()
     )
 
-  // Lights it again, as unseen
+  // Lights it again
   const restore = async (id: string) => {
     const done = await run(() => apiPost<{ done: boolean }>(API_ROUTES.commentUnread(id), {}))
     if (!done) return

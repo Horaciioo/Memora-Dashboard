@@ -8,7 +8,7 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { entityFeedback } from '@/declarations/ui/copy'
 
 /**
- * Corrections of the data a finished live holds
+ * Corrections of finished live data
  * @typedef {Object} LiveData
  * @property {(liveId: string, actionId: string, patch: Record<string, unknown>) => Promise<boolean>} editGesture - Corrects a gesture
  * @property {(liveId: string, actionId: string) => Promise<boolean>} removeGesture - Erases a gesture
@@ -28,7 +28,7 @@ export interface LiveData {
 }
 
 /**
- * Edit the data of a finished live, then reload what the page shows
+ * Edit finished live data
  * @return {LiveData} - Corrections
  */
 

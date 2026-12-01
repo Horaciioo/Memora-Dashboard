@@ -14,7 +14,7 @@ export interface MyDecisionsProps {
   verdicts: Record<string, number>
 }
 
-// Ring geometry, one ring per decision from the outside in, each starting a little further
+// Ring geometry
 const OUTER_RADIUS = 16.2
 const RING_STEP = 3.6
 const RING_WIDTH = 2.4

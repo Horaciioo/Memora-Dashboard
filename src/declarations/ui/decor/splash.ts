@@ -21,12 +21,12 @@ export const SPLASH_FLAGS = {
  */
 
 export const SPLASH_TIMING = {
-  // Intro length before the exit may start
+  // Intro length before exit
   minMs: 2600,
   reducedMinMs: 300,
   // Longest wait on a slow load
   maxMs: 9000,
-  // Page quiet before it counts as loaded
+  // Page quiet before loaded
   settleMs: 250,
   exitMs: 2400,
 } as const

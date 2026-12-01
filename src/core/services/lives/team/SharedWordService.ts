@@ -26,7 +26,7 @@ export const SHARED_WORD_FIELDS: FieldDefinition[] = [
   },
 ]
 
-// Word row as the team reads it
+// Word row as team reads it
 const toWord = (row: {
   id: string
   term: string
@@ -36,7 +36,7 @@ const toWord = (row: {
 const WITH_AUTHOR = { author: { select: { displayName: true } } } as const
 
 /**
- * Words the team shares on the channel of a live
+ * Words team shares on live channel
  * @param {string} liveId - Live
  * @param {AccessScope} scope - Reader perimeter
  * @return {Promise<SharedWord[]>} - Oldest first
@@ -98,7 +98,7 @@ export const addSharedWord = async (input: {
 }
 
 /**
- * Take a word back from the team
+ * Take word back from team
  * @param {string} liveId - Live
  * @param {string} wordId - Word
  * @param {AccessScope} scope - Writer perimeter

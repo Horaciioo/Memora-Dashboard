@@ -5,7 +5,7 @@ const HOUR_MINUTES = 60
 const DAY_MINUTES = 1440
 
 /**
- * Write a duration the way a surface reads it
+ * Duration as a surface reads it
  * @param {number} minutes - Length in minutes
  * @param {DurationFormat} format - Surface format
  * @return {string} - Written duration

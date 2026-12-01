@@ -7,7 +7,7 @@ export interface PageHeaderProps {
   // Line sitting above the title
   eyebrow?: string
   title: string
-  // Two to six words under the title
+  // Two to six words under title
   heroDescription?: string
   // Picture replacing the area's own
   image?: string | null

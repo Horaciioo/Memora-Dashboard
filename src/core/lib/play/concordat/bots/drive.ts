@@ -21,7 +21,7 @@ import type { ConcordatBotLevelName } from '@/utils/constants/games/concordat'
 const { bots } = CONCORDAT
 
 /**
- * What a bot remembers between two decisions, never saved
+ * What bot remembers between decisions
  * @typedef {Object} ConcordatBotMemory
  */
 
@@ -30,17 +30,17 @@ interface ConcordatBotMemory {
   lastProposal: Map<number, number>
 }
 
-// Memory per game, dropped with the game
+// Memory per game
 const memories = new WeakMap<ConcordatState, Map<number, ConcordatBotMemory>>()
 
-// Tribe memory per game, dropped with the game
+// Tribe memory per game
 const tribeMemories = new WeakMap<ConcordatState, Map<number, ConcordatTribeMemory>>()
 
 const memoryOf = (state: ConcordatState, playerId: number): ConcordatBotMemory => {
   const game = memories.get(state) ?? new Map<number, ConcordatBotMemory>()
   memories.set(state, game)
 
-  // First decision is spread over the first seconds
+  // First decision spread over first seconds
   const known = game.get(playerId)
   if (known) return known
 
@@ -54,10 +54,10 @@ const memoryOf = (state: ConcordatState, playerId: number): ConcordatBotMemory =
 }
 
 /**
- * Commands one nation decides now, in order of importance
+ * Commands one nation decides now
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Nation
- * @param {boolean} isCaretaker - Human away, played prudently
+ * @param {boolean} isCaretaker - Human away
  * @param {ConcordatBotMemory} [memory] - Memory of the nation
  * @param {ConcordatBotLevelName} [asked] - Level of its bot account
  * @return {ConcordatIntent[]} - Commands
@@ -94,7 +94,7 @@ export const decideBot = (
   ].slice(0, bots.maxIntents + context.state.offers.length)
 }
 
-// One tribe, light & slow
+// One tribe
 const driveTribe = (
   state: ConcordatState,
   queue: ConcordatQueue,
@@ -120,12 +120,12 @@ const driveTribe = (
 }
 
 /**
- * Let every bot, & every human away, play its turn of thought
+ * Let every bot
  * @param {ConcordatState} state - Game
  * @param {ConcordatQueue} queue - Queue shared with the humans
  * @param {number} now - Clock in ms
  * @param {ReadonlySet<number>} away - Nations of humans away
- * @param {ReadonlySet<number>} [seated] - Level of each nation held by a bot account, those without an account are bots too
+ * @param {ReadonlySet<number>} [seated] - Bot-held nation levels
  * @return {void}
  */
 
@@ -150,7 +150,7 @@ export const driveBots = (
     const memory = memoryOf(state, player.id)
     if (state.tick < memory.nextAt) continue
 
-    // Same queue & same checks as a human, no side door
+    // Same queue & checks as human
     const asked = seated.get(player.id) ?? player.level
     const [min, max] =
       bots.levels[botProfileOf(state.map.seed, player.id, asked).level].thinkSeconds

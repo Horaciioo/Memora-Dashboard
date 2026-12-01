@@ -54,7 +54,7 @@ const platformOf = (functionName: string): RecruitmentPlatformName =>
   PLATFORM_OF_TRADE[tradeOfFunction(functionName)] ?? RecruitmentPlatforms.Discord
 
 /**
- * Opening & closing days of a submitted period
+ * Opening & closing days of period
  * @param {FormValues} values - Parsed body
  * @return {{ opensAt: Date | null, closesAt: Date | null }} - Days
  */
@@ -66,7 +66,7 @@ const readPeriod = (values: FormValues): { opensAt: Date | null; closesAt: Date 
 }
 
 /**
- * Open a session & lay its declared trame on the timeline
+ * Open session with trame timeline
  * @param {FormValues} values - Parsed body
  * @param {AccessScope} scope - Perimeter
  * @return {Promise<RecruitmentSummary>} - Session header
@@ -105,7 +105,7 @@ export const createSession = async (
     },
   })
 
-  // The campaign takes the title of the promotion it feeds
+  // Campaign takes promotion title
   const name = sessionTitle({
     function: { name: recruited.name },
     number: (await sessionNumbers()).get(academySession.id) ?? 1,
@@ -141,12 +141,12 @@ export const createSession = async (
               notes: template.description,
               owner: template.owner,
               offset: template.offset,
-              // A step only lands on a day once the session knows when it opens
+              // Step lands once session starts
               scheduledAt: opensAt ? new Date(opensAt.getTime() + template.offset * DAY_MS) : null,
               required: template.required,
               position: index * FORM_SETTINGS.positionStep,
             })),
-            // The campaign always closes on handing out the integration form
+            // Campaign closes on handing form out
             {
               title: INTEGRATION_STEP.title,
               notes: INTEGRATION_STEP.description,
@@ -163,7 +163,7 @@ export const createSession = async (
       include: SUMMARY_INCLUDE,
     })
     .catch(async (error: unknown) => {
-      // A refused campaign never leaves its promotion behind
+      // Refused campaign leaves no promotion
       await prisma.academySession.delete({ where: { id: academySession.id } })
 
       return rethrow(error)
@@ -175,7 +175,7 @@ export const createSession = async (
 }
 
 /**
- * Carry a moved period to the steps & the promotion it feeds
+ * Carry moved period to promotion
  * @param {Object} before - Session anchors before the edit
  * @param {Date | null} opensAt - New opening day
  * @param {Date | null} closesAt - New closing day
@@ -196,7 +196,7 @@ const moveWithPeriod = async (
 
   if (before.opensAt?.getTime() === opensAt?.getTime()) return
 
-  // Only steps still on their computed day follow, hand-set days stay
+  // Only steps on computed day follow
   const steps = await prisma.recruitmentStep.findMany({
     where: { sessionId: before.id },
     select: { id: true, offset: true, scheduledAt: true },
@@ -237,7 +237,7 @@ export const updateSession = async (
 
   const { opensAt, closesAt } = readPeriod(values)
 
-  // Observer seats kept stay in place, dropped ones leave their interviews
+  // Observer seats kept stay in place
   const observerIds = readList(values, 'observerIds')
   const recruiterIds = readList(values, 'recruiterIds')
   const named = await prisma.recruitmentObserver.findMany({
@@ -247,7 +247,7 @@ export const updateSession = async (
   const namedIds = new Set(named.map((seat) => seat.accountId))
   const droppedIds = [...namedIds].filter((accountId) => !observerIds.includes(accountId))
 
-  // The responsable & recruiter seats are replaced wholesale
+  // Responsable & recruiter seats replaced wholesale
   const [, , , , , , , , row] = await prisma
     .$transaction([
       prisma.recruitmentSession.update({
@@ -263,7 +263,7 @@ export const updateSession = async (
       prisma.recruitmentResponsable.createMany({
         data: readList(values, 'responsableIds').map((accountId) => ({ sessionId: id, accountId })),
       }),
-      // Archives deleted stay out of the form, their seat is never rewritten
+      // Deleted archives stay out of form
       prisma.recruitmentRecruiter.deleteMany({
         where: { sessionId: id, forgottenAt: null, accountId: { notIn: recruiterIds } },
       }),

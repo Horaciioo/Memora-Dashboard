@@ -58,7 +58,7 @@ export const EXERCISE_STYLES = {
   contextOn: 'border-[var(--color-ink)] bg-[var(--color-surface-sunken)] font-bold',
   links: `flex flex-col gap-5 ${COURSE_PANEL} p-5`,
   link: 'flex flex-col gap-3',
-  // Short rule between two links, clear of the box edges
+  // Short rule between two links
   linkDivider: 'mx-8 h-px border-0 bg-[var(--color-border)]',
   linkHead: 'flex flex-wrap items-start justify-between gap-x-4 gap-y-1',
   linkTitle: 'text-base leading-snug font-bold',
@@ -84,7 +84,7 @@ export const EXERCISE_PUBLIC = {
   stage: 'flex w-full max-w-5xl flex-col gap-4',
   discord:
     'h-[34rem] w-full overflow-hidden rounded-[var(--radius-xl)] shadow-[var(--shadow-page)]',
-  // Whole Twitch page: stream beside the chat
+  // Whole Twitch page stream beside chat
   twitch:
     'grid h-[34rem] w-full grid-cols-1 overflow-hidden rounded-[var(--radius-xl)] bg-[var(--twitch-background)] text-[var(--twitch-text)] shadow-[var(--shadow-page)] lg:grid-cols-[minmax(0,1fr)_22rem]',
   twitchVideo:

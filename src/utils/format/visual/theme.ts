@@ -11,7 +11,7 @@ export type TokenRef = `var(--${string})`
 const ref = (name: string): TokenRef => `var(--${name})`
 
 /**
- * Every colour the design may reach for
+ * Every colour the design reaches
  * @type {Record<string, TokenRef>}
  */
 
@@ -110,7 +110,7 @@ export const THEME = {
 } as const
 
 /**
- * Build a Tailwind arbitrary-value class from a token
+ * Tailwind class from a token
  * @param {string} property - Utility prefix
  * @param {TokenRef} token - Token reference
  * @return {string} - Utility class

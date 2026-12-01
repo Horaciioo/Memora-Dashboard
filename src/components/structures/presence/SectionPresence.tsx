@@ -32,7 +32,7 @@ const SectionRoom = ({ sectionId, pathname }: SectionRoomProps) => {
     return anchor ? elementOfAnchor(anchor) : null
   }
 
-  // Property label, else its text
+  // Property label
   const describe = (place: string) => {
     const element = elementOf(place)
     if (!element) return null
@@ -60,7 +60,7 @@ const SectionRoom = ({ sectionId, pathname }: SectionRoomProps) => {
 }
 
 /**
- * Who else is in this collaborative section
+ * Who else is in this section
  * @return {JSX.Element | null}
  */
 

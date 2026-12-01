@@ -39,7 +39,7 @@ const sailOn = (state: ConcordatState, ship: ConcordatShip): void => {
   }
 }
 
-// A transport near a foe warship without an escort is lost
+// Transport near foe warship is lost
 const isIntercepted = (state: ConcordatState, ship: ConcordatShip): boolean => {
   const foes = foesOf(state, ship)
   const guards = escortsOf(state, ship.owner)
@@ -58,7 +58,7 @@ const isIntercepted = (state: ConcordatState, ship: ConcordatShip): boolean => {
 }
 
 /**
- * Navy phase of a tick: sail, intercept, land
+ * Navy phase of tick
  * @param {ConcordatState} state - Game
  * @return {void}
  */

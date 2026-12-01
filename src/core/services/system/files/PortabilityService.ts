@@ -8,7 +8,7 @@ import { isEncryptedField } from '@/declarations/system/security/encryption'
 import { DATA_CONTROLLER, PROCESSING_REGISTRY } from '@/declarations/system/security/privacy'
 
 /**
- * Everything the application holds about one member
+ * Everything app holds on member
  * @typedef {Object} PersonalExport
  * @property {string} generatedAt - ISO stamp
  * @property {{ name: string, contact: string }} controller - Who answers for the processing
@@ -65,7 +65,7 @@ const PERSONAL_RECORD_READERS = {
 }
 
 /**
- * Bring every stored ciphertext back to clear
+ * Bring stored ciphertext to clear
  * @param {unknown} value - Row or list of rows
  * @return {unknown} - Readable payload
  */
@@ -83,7 +83,7 @@ const readable = (value: unknown): unknown => {
 }
 
 /**
- * Read the retention sentence of every processing
+ * Read retention of every processing
  * @return {Record<string, string>} - Retention per purpose
  */
 
@@ -93,7 +93,7 @@ const retentionSummary = (): Record<string, string> =>
   )
 
 /**
- * Assemble everything the application holds about one member
+ * Gather all app data on member
  * @param {string} accountId - Account identifier
  * @return {Promise<PersonalExport>} - Portable dossier
  */

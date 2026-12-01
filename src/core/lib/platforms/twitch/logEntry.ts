@@ -3,7 +3,7 @@ import { SECOND_MS } from '@/utils/constants/time'
 import { automodStatusOf, child } from '@/core/lib/platforms/twitch/payload'
 
 /**
- * One moderation gesture as Twitch reports it
+ * Moderation gesture as Twitch reports
  * @typedef {Object} PlatformLogEntry
  */
 
@@ -75,7 +75,7 @@ const kindOf = (action: string, event: Payload): ModerationKind | null => {
 }
 
 /**
- * Read a log line out of an EventSub notification
+ * Log line from EventSub notification
  * @param {string} type - Subscription type
  * @param {Payload} event - Event
  * @param {{ id: string, at: string }} meta - Notification identifier & time
@@ -109,7 +109,7 @@ export const logEntryOf = (
     }
   }
 
-  // The viewer who read the warning is the target, never an actor
+  // Viewer who read warning is target
   if (type === 'channel.warning.acknowledge') {
     return {
       kind: 'WARN_ACK',

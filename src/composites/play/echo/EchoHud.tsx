@@ -18,7 +18,7 @@ export interface EchoHudProps {
 }
 
 /**
- * Echo HUD: round, clock, place, players
+ * Echo HUD round & clock
  * @param {EchoHudProps} props - Board & table
  * @return {JSX.Element}
  */
@@ -47,7 +47,7 @@ export const EchoHud = ({
           {isReveal ? (
             <span className={ECHO_BOARD.clockTrack} />
           ) : (
-            // New round, new bar
+            // New round
             <EchoClock
               key={board.round}
               startsAt={board.startsAt}

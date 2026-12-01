@@ -17,7 +17,7 @@ export const GET = createStreamRoute({
   rateLimit: false,
   descriptor: { summary: 'Follow the Mod View feed of one live', tags: ['lives'] },
   open: async ({ request, params, session, scope }) => {
-    // Only a live of the viewer's perimeter is followed
+    // Only a live of viewer perimeter
     const live = await readLive(params.id, await scope(), session.id, session.permissions)
     await requireChannelModerator(session.id, live)
 

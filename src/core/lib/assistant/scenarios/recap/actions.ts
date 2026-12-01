@@ -6,10 +6,10 @@ import type { NotificationTargetName } from '@/declarations/notifications/target
 import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 
 /**
- * What Memora offers to do in the member's place for one record
+ * What Memora offers for one record
  * @param {NotificationTargetName | null} target - Kind of record
  * @param {string | null} id - Record
- * @return {GuideAction[]} - Gestures, none when the record only needs a look
+ * @return {GuideAction[]} - Gestures
  */
 
 export const actionsOf = (

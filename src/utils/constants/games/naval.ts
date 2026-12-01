@@ -36,7 +36,7 @@ export const NavalResults = {
 } as const
 
 /**
- * Weapons of a naval battle, in catalogue order
+ * Weapons of a naval battle
  * @type {Record<string, string>}
  */
 
@@ -81,7 +81,7 @@ export const NavalImpacts = {
 } as const
 
 /**
- * Effect tiers of a sea, auto picks one
+ * Effect tiers of a sea
  * @type {Object}
  */
 
@@ -95,7 +95,7 @@ export const NavalQualities = {
 export type NavalTierName = Exclude<NavalQualityName, typeof NavalQualities.Auto>
 
 /**
- * Footprint of a weapon on the sea
+ * Weapon footprint on sea
  * @type {Record<string, string>}
  */
 

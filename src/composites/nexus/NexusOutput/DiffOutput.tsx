@@ -3,7 +3,7 @@ import { asRecord } from '@/composites/nexus/NexusOutput/format'
 import { NEXUS_STYLES } from '@/declarations/ui/variants'
 
 /**
- * Before & after, field by field
+ * Before & after
  * @param {Object} props - Props
  * @param {unknown} props.value - Object with before & after
  * @return {JSX.Element}

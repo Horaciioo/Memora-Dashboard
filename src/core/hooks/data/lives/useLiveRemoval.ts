@@ -27,7 +27,7 @@ export interface LiveRemoval {
 }
 
 /**
- * Erasure of a finished live, shared by every list showing one
+ * Erasure of a finished live
  * @return {LiveRemoval} - State & handlers
  */
 

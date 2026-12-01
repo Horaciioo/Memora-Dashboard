@@ -1,8 +1,8 @@
-// Random source, 0 to 1
+// Random source
 export type SeededRng = () => number
 
 /**
- * Seeded random source, the same seed always gives the same draws
+ * Seeded random source
  * @param {string} seed - Seed
  * @return {SeededRng} - Random source
  */

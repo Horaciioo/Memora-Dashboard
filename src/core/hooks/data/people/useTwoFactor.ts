@@ -40,7 +40,7 @@ export interface TwoFactorCollection {
   dismiss: () => void
 }
 
-// Shape both the enrolment & the drop routes answer with
+// Enrolment & drop routes shape
 type FactorPayload = TwoFactorState & { seal: SealState }
 
 /**
@@ -56,12 +56,12 @@ export const useTwoFactor = (
 ): TwoFactorCollection => {
   const router = useRouter()
   const { isSaving, issues, clearIssues, run } = useMutation()
-  // The server owns both: a window that ran out is resealed on the next render
+  // Ran-out window resealed on render
   const [state, setState] = useSyncedState(initialState)
   const [seal, setSeal] = useSyncedState(initialSeal)
   const [enrolment, setEnrolment] = useState<TwoFactorEnrolment | null>(null)
 
-  // Every sealed value on screen was rendered on the server
+  // Sealed values rendered on server
   const replay = useCallback(() => router.refresh(), [router])
 
   const enrol = useCallback(async () => {

@@ -36,7 +36,7 @@ export interface NexusGuard {
 }
 
 /**
- * Owner & sign-in, the console never exists for anyone else
+ * Owner & sign-in
  * @param {SessionUser | null} session - Signed-in member
  * @param {NextRequest} request - Incoming request
  * @return {Promise<{ host: HostSession, caller: NexusCaller }>} - Host session
@@ -46,7 +46,7 @@ export const requireOwner = async (
   session: SessionUser | null,
   request: NextRequest
 ): Promise<{ host: HostSession; caller: NexusCaller }> => {
-  // Everyone but the owner gets a plain 404
+  // Everyone but owner gets plain 404
   if (!session?.isRoot || !isNexusConfigured()) throw notFound()
 
   assertSameOrigin(request)
@@ -60,7 +60,7 @@ export const requireOwner = async (
 /**
  * Require an unlocked console session
  * @param {ProtectedRouteContext} context - Route context
- * @param {{ allowMovedAddress?: boolean }} [options] - Reauthentication route lets a moved address in
+ * @param {{ allowMovedAddress?: boolean }} [options] - Reauth route allows moved address
  * @return {Promise<NexusGuard>} - Proven session
  */
 

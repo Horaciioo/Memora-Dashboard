@@ -9,7 +9,7 @@ export interface SeatGlyphsProps {
 }
 
 /**
- * Role glyph of a member, tinted by the main function
+ * Role glyph of a member
  * @param {SeatGlyphsProps} props - Glyph props
  * @return {JSX.Element}
  */

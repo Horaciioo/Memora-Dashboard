@@ -8,21 +8,21 @@ import { cn } from '@/utils/classnames'
 
 export interface ZoneTitleLayerProps {
   spots: ZoneTitleSpot[]
-  // Backgrounds of the zones running under each column
+  // Zone backgrounds under columns
   bands: ReactNode[]
-  // Zones under the pointer, only their titles show
+  // Zones under the pointer
   shownIds: string[]
-  // Columns of the row it sits over
+  // Columns of row it sits over
   columns: number
-  // Largest size of a title, a CSS length
+  // Largest size of a title
   cap?: string
   className?: string
 }
 
 /**
- * Zone titles laid large across the days they cover, behind every box
+ * Zone titles across their days
  * @param {ZoneTitleSpot[]} spots - Titles of this row
- * @param {ReactNode[]} bands - Zone backgrounds, one per column
+ * @param {ReactNode[]} bands - Zone backgrounds
  * @param {string[]} shownIds - Zones under the pointer
  * @param {number} columns - Columns of the row
  * @param {string} [cap] - Largest size of a title

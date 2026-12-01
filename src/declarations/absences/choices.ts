@@ -16,7 +16,7 @@ export interface AbsenceChoice<Value extends string = string> {
 }
 
 /**
- * Types of absence, in reading order
+ * Types of absence
  * @type {AbsenceChoice[]}
  */
 
@@ -36,7 +36,7 @@ export const ABSENCE_KIND_CHOICES: AbsenceChoice<AbsenceKindName>[] = [
 ]
 
 /**
- * Themes of an absence, in reading order
+ * Themes of an absence
  * @type {AbsenceChoice[]}
  */
 

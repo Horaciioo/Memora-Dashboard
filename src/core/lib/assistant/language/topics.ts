@@ -2,10 +2,10 @@ import { findRun } from '@/core/lib/assistant/language/intents'
 import type { AssistantToken } from '@/core/lib/assistant/language/normalize'
 
 /**
- * Something a sentence can be about, named by words
+ * Something a sentence can be about
  * @typedef {Object} Nameable
  * @property {string} id - Stable identifier
- * @property {string[]} phrases - Folded words, runs of words allowed
+ * @property {string[]} phrases - Folded words
  */
 
 export interface Nameable {
@@ -14,10 +14,10 @@ export interface Nameable {
 }
 
 /**
- * Entries a sentence names, the most precisely named first
+ * Entries a sentence names
  * @param {AssistantToken[]} tokens - Sentence words
  * @param {Nameable[]} entries - Candidates
- * @return {{ entry: Nameable, score: number }[]} - Named entries, longest names first
+ * @return {{ entry: Nameable, score: number }[]} - Named entries
  */
 
 export const rankNamed = <T extends Nameable>(
@@ -27,7 +27,7 @@ export const rankNamed = <T extends Nameable>(
   entries
     .map((entry) => ({
       entry,
-      // One point per word of the longest name found
+      // One point per word of name
       score: Math.max(
         0,
         ...entry.phrases.map((phrase) => (findRun(tokens, phrase) ? phrase.split(' ').length : 0))

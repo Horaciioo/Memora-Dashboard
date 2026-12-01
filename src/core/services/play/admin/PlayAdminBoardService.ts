@@ -21,7 +21,7 @@ const PLAYING = ['ACADEMY', 'ACTIVE', 'PAUSED'] as const
 const BATCH = 20
 
 /**
- * Every moderator with their global Play XP, richest first
+ * Every moderator with Play XP
  * @return {Promise<PlayAdminBoard>} - Rows & totals
  */
 
@@ -83,9 +83,9 @@ export const readPlayAdminBoard = async (): Promise<PlayAdminBoard> => {
 }
 
 /**
- * Portrait of one player, for the head of their file
+ * Portrait of one player
  * @param {string} accountId - Player
- * @return {Promise<{ accountId: string; name: string; avatarUrl: string | null } | null>} - Player, null when unknown
+ * @return {Promise<{ accountId: string; name: string; avatarUrl: string | null } | null>} - Player
  */
 
 export const readPlayAdminPlayer = async (accountId: string) => {
@@ -100,8 +100,8 @@ export const readPlayAdminPlayer = async (accountId: string) => {
 }
 
 /**
- * Players a bulk gesture reaches: the ones chosen, or everyone
- * @param {unknown} raw - Chosen identifiers, none for everyone
+ * Players bulk gesture reaches
+ * @param {unknown} raw - Chosen identifiers
  * @return {Promise<string[]>} - Account identifiers
  */
 
@@ -122,9 +122,9 @@ const targetsOf = async (raw: unknown): Promise<string[]> => {
 }
 
 /**
- * Give or take XP from some moderators, or all of them, on a game or the global line
+ * Give or take XP from moderators
  * @param {AdminActor} actor - Admin acting
- * @param {Record<string, unknown>} raw - Body with game, amount & the chosen accounts
+ * @param {Record<string, unknown>} raw - Body with game
  * @return {Promise<number>} - Moderators touched
  */
 
@@ -132,7 +132,7 @@ export const adjustEveryonesXp = async (
   actor: AdminActor,
   raw: Record<string, unknown>
 ): Promise<number> => {
-  // Only the admin level reaches several players
+  // Only admin level reaches several players
   if (!actor.isAdmin) throw forbidden()
 
   const game = targetOf(raw)
@@ -166,7 +166,7 @@ export const adjustEveryonesXp = async (
 }
 
 /**
- * Wipe the progression of some moderators: a game, the global bonus, or everything
+ * Wipe progression of moderators
  * @param {AdminActor} actor - Admin acting
  * @param {Record<string, unknown>} raw - Body with game & the chosen accounts
  * @return {Promise<number>} - Moderators touched
@@ -178,7 +178,7 @@ export const resetSelectedPlay = async (
 ): Promise<number> => {
   if (!actor.isAdmin) throw forbidden()
   const ids = await targetsOf(raw.accountIds)
-  // Wiping needs a named selection, never everyone by omission
+  // Wiping needs a named selection
   if (!Array.isArray(raw.accountIds) || raw.accountIds.length === 0) {
     throw invalidInput([{ field: 'accountIds', message: PLAY_ERRORS.invalidSettings }])
   }

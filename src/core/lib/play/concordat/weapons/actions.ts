@@ -13,7 +13,7 @@ import { ConcordatTies } from '@/utils/constants/games/concordat'
 const { weapons, air } = CONCORDAT
 
 /**
- * Fire a missile: paid, public at once, landing after its flight
+ * Fire missile paid then lands
  * @param {ConcordatState} state - Game
  * @param {Extract<ConcordatIntent, { kind: 'launch' }>} intent - Launch
  * @return {void}
@@ -51,7 +51,7 @@ export const launchStrike = (
     else arms.missiles--
   }
 
-  // A strike on a nation not at open war costs the credit of the shooter
+  // Strike on non-war nation costs credit
   noteAttack(state, me.id, holder)
   if (!isWar)
     adjustTrust(

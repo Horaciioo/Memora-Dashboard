@@ -29,7 +29,7 @@ export const toIdentifierView = (row: DiscordIdentifier): DiscordIdentifierView 
 })
 
 /**
- * Turn a duplicate identifier into a conflict
+ * Duplicate identifier as conflict
  * @param {unknown} error - Caught value
  * @return {never} - Always throws
  */
@@ -58,7 +58,7 @@ export const readSnowflake = (value: string): string => {
 }
 
 /**
- * Store every member & candidate identifier already collected
+ * Store member & candidate identifiers
  * @return {Promise<void>} - Stored
  */
 

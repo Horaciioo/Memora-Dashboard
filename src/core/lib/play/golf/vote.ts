@@ -10,11 +10,11 @@ import { drawCourse, golfSettingsOf, holeRange } from '@/core/lib/play/golf/sett
 import type { GolfGameSettings } from '@/core/lib/play/golf/settings'
 
 /**
- * Vote of a lobby about to launch, kept in its settings
+ * Vote of lobby about to launch
  * @typedef {Object} GolfVoteState
  * @property {GolfVoteStep} step - Step on screen
  * @property {number} endsAt - Server ms the step closes
- * @property {Record<string, string>} picks - Card of each voter on this step
+ * @property {Record<string, string>} picks - Card of each voter on step
  * @property {Partial<Record<GolfVoteStep, string>>} chosen - Winners of the closed steps
  */
 
@@ -23,7 +23,7 @@ export interface GolfVoteState {
   endsAt: number
   picks: Record<string, string>
   chosen: Partial<Record<GolfVoteStep, string>>
-  // Server ms the tournament draw started, the vote is over
+  // Server ms the tournament draw started
   dealtAt?: number
 }
 
@@ -38,7 +38,7 @@ export const golfVoteSteps = (mode?: string): GolfVoteStep[] =>
     ? [GolfVoteSteps.Mode, GolfVoteSteps.Rounds, GolfVoteSteps.Course]
     : [GolfVoteSteps.Mode, GolfVoteSteps.Course]
 
-// Card keys of each step, in card order
+// Card keys of each step
 const OPTIONS: Record<GolfVoteStep, () => string[]> = {
   [GolfVoteSteps.Mode]: () => Object.values(GolfModes),
   [GolfVoteSteps.Rounds]: () => GOLF_SETTINGS.tournament.maps.map(String),
@@ -53,7 +53,7 @@ const OPTIONS: Record<GolfVoteStep, () => string[]> = {
 
 export const golfVoteOptions = (step: GolfVoteStep): string[] => OPTIONS[step]()
 
-// Card the rules already hold, kept when nobody votes
+// Card the rules already hold
 const FALLBACKS: Record<GolfVoteStep, (settings: GolfGameSettings) => string> = {
   [GolfVoteSteps.Mode]: (settings) => settings.mode,
   [GolfVoteSteps.Rounds]: (settings) => String(settings.maps),
@@ -61,11 +61,11 @@ const FALLBACKS: Record<GolfVoteStep, (settings: GolfGameSettings) => string> = 
 }
 
 /**
- * Card most picked, the host's on a tie, the first of the tie otherwise
+ * Card most picked
  * @param {GolfVoteStep} step - Step
  * @param {Record<string, string>} picks - Card of each voter
  * @param {string} hostId - Host
- * @param {GolfGameSettings} settings - Rules held, the answer when nobody voted
+ * @param {GolfGameSettings} settings - Rules held
  * @return {string} - Card key
  */
 
@@ -106,7 +106,7 @@ export const golfVoteAt = (
 /**
  * Open vote of stored settings
  * @param {Prisma.JsonValue} stored - Stored settings
- * @return {GolfVoteState | null} - Vote, none when closed
+ * @return {GolfVoteState | null} - Vote
  */
 
 export const golfVoteOf = (stored: Prisma.JsonValue): GolfVoteState | null => {
@@ -116,7 +116,7 @@ export const golfVoteOf = (stored: Prisma.JsonValue): GolfVoteState | null => {
 }
 
 /**
- * Raw settings of the choices a vote ended on, holes cut to the course
+ * Raw settings of vote choices
  * @param {GolfVoteState['chosen']} chosen - Winners
  * @param {GolfGameSettings} settings - Rules held
  * @return {Record<string, unknown>} - Body for the settings reader
@@ -133,9 +133,9 @@ export const golfVoteSettings = (
 })
 
 /**
- * Tournament plan drawn when the vote ends, shown as a deck before the start
+ * Tournament plan drawn when vote ends
  * @param {Prisma.JsonValue} settled - Settings the vote ended on
- * @return {{ settings: Prisma.InputJsonObject, ms: number } | null} - Dealt settings & draw length, none outside a tournament
+ * @return {{ settings: Prisma.InputJsonObject, ms: number } | null} - Dealt settings & draw length
  */
 
 export const golfDeal = (

@@ -8,7 +8,7 @@ import { cn } from '@/utils/classnames'
 // Half the height of a chip
 const CHIP_REACH = '1.25rem'
 
-// One chip, placed down the rail in percent
+// One chip
 export interface AbsenceTimelineStep {
   number: number
   label: string
@@ -17,7 +17,7 @@ export interface AbsenceTimelineStep {
 
 export interface AbsenceTimelineProps {
   steps: readonly AbsenceTimelineStep[]
-  // Current step, the last one is the thanks
+  // Current step
   step: number
 }
 

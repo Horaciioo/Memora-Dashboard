@@ -5,7 +5,7 @@ import type { PublicRequestView } from '@/types/live/unban'
 import type { UnbanStatusName } from '@/utils/constants/live/unban'
 
 /**
- * Columns of a request the public view reads, & no others
+ * Columns of request public view reads
  * @typedef {Object} PublicRequestSource
  */
 
@@ -20,7 +20,7 @@ export interface PublicRequestSource {
 }
 
 /**
- * Projection of a request for its requester, built key by key so nothing else can slip in
+ * Request projection for requester
  * @param {PublicRequestSource} request - Stored request
  * @param {string} youtuberName - Creator it was filed with
  * @return {PublicRequestView} - What the requester may read
@@ -36,7 +36,7 @@ export const toPublicView = (
   submittedAt: request.submittedAt.toISOString(),
   updatedAt: request.statusChangedAt.toISOString(),
   decidedAt: request.decidedAt?.toISOString() ?? null,
-  // A reopened request no longer shows the answer it had
+  // Reopened request drops old answer
   reviewNote: request.decidedAt ? decryptField(request.reviewNote) : null,
   answers: readAnswers(request.answers).map((answer) => ({
     label: answer.label,

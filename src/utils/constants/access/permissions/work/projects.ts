@@ -12,7 +12,7 @@ export const PROJECTS_PERMISSIONS = {
   CommunicationWrite: 'communication:write',
 } as const
 
-// Projects permission catalogue, root first
+// Projects permission catalogue
 export const PROJECTS_PERMISSION_LIST: PermissionMeta[] = [
   {
     name: PROJECTS_PERMISSIONS.ProjectRead,

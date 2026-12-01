@@ -15,7 +15,7 @@ export const formatCountdown = (seconds: number): string => {
 /**
  * Delay rounded to its biggest unit
  * @param {number} seconds - Delay in seconds
- * @return {string} - "5 s", "2 min", "1 h"
+ * @return {string} - "5 s"
  */
 
 export const formatLag = (seconds: number): string => {

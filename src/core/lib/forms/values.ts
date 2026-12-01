@@ -39,7 +39,7 @@ export const valuesFrom = (
     const raw = source[field.name]
     if (raw === null || raw === undefined) continue
 
-    // Dates arrive as Date objects from the database
+    // Dates come as Date objects
     if (raw instanceof Date) {
       values[field.name] =
         field.kind === 'datetime' ? raw.toISOString() : raw.toISOString().slice(0, 10)
@@ -108,9 +108,9 @@ export const readList = (values: FormValues, name: string): string[] => {
 }
 
 /**
- * Wall-clock minutes read in the team zone
- * @param {string} text - Day, ISO minute or moment
- * @return {string} - Text a Date parses the same everywhere
+ * Wall-clock minutes in team zone
+ * @param {string} text - Day
+ * @return {string} - Text a Date parses everywhere
  */
 
 const wallClock = (text: string): string =>
@@ -127,7 +127,7 @@ export const readDate = (values: FormValues, name: string): Date | null => {
   const text = readText(values, name)
   if (!text) return null
 
-  // Moments arrive as instants, a stray wall clock reads in the team zone
+  // Moments arrive as instants
   const parsed = new Date(wallClock(text))
   return Number.isNaN(parsed.getTime()) ? null : parsed
 }
@@ -182,7 +182,7 @@ const presetOf = (field: FieldDefinition, context: PresetContext): FieldValue | 
     return context.today
   }
 
-  // Monday to Sunday of the coming week
+  // Monday to Sunday of coming week
   if (field.preset === 'nextWeek') {
     const monday = new Date(`${context.today}T00:00:00Z`)
     monday.setUTCDate(monday.getUTCDate() + ((8 - monday.getUTCDay()) % 7 || 7))
@@ -196,7 +196,7 @@ const presetOf = (field: FieldDefinition, context: PresetContext): FieldValue | 
     return [at(monday, opens), at(sunday, closes)]
   }
 
-  // The only option offered, when there is just one
+  // The only option offered
   if (field.preset === 'sole') {
     return field.options?.length === 1 ? field.options[0]?.value : undefined
   }
@@ -244,7 +244,7 @@ export const presetValues = (
 }
 
 /**
- * Tell whether a field holds a moment of the day
+ * Tell field holds day moment
  * @param {FieldDefinition} field - Field declaration
  * @return {boolean} - Datetime or timed range
  */
@@ -253,7 +253,7 @@ const isTimed = (field: FieldDefinition): boolean =>
   field.kind === 'datetime' || (field.kind === 'daterange' && Boolean(field.withTime))
 
 /**
- * Convert the timed values of a form
+ * Convert timed values of form
  * @param {FieldDefinition[]} fields - Field declarations
  * @param {FormValues} values - Form values
  * @param {(text: string) => string} convert - Conversion of one text
@@ -279,7 +279,7 @@ const mapTimed = (
 }
 
 /**
- * Turn the wall clocks of a form into moments
+ * Form wall clocks as moments
  * @param {FieldDefinition[]} fields - Field declarations
  * @param {FormValues} values - Form values
  * @param {string} [zone] - IANA zone the clocks read in
@@ -296,7 +296,7 @@ export const toInstantValues = (
   )
 
 /**
- * Turn the moments of a field text into a wall clock
+ * Field text moments as wall clock
  * @param {string} text - Moment or wall clock
  * @return {string} - Wall clock of the active zone
  */

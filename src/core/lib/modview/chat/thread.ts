@@ -2,8 +2,8 @@ import type { SuggestionSource } from '@/core/lib/modview/moderation/suggest'
 import type { ChatMessage } from '@/types/live/chat'
 
 /**
- * Chat lines around a message, the message itself marked
- * @param {ChatMessage[]} messages - Chat of the live, oldest first
+ * Chat lines around a message
+ * @param {ChatMessage[]} messages - Chat of the live
  * @param {SuggestionSource} source - Message pointed at
  * @param {number} before - Lines kept before it
  * @param {number} after - Lines kept after it
@@ -19,7 +19,7 @@ export const threadAround = (
   const found = messages.findIndex((message) => message.id === source.id)
   const moment = new Date(source.at).getTime()
 
-  // A held line is not in the chat
+  // Held line not in chat
   const anchor =
     found >= 0
       ? found

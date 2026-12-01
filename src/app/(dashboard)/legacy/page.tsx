@@ -19,7 +19,7 @@ export const metadata: Metadata = { title: LEGACY_COPY.title }
 export default async function LegacyPage() {
   const { access } = await requireUser()
 
-  // Without the right to read them all
+  // Without right to read all
   if (!access.isAdmin && !access.can(Permissions.LegacyRead)) redirect(ROUTES.dashboard)
 
   const [tracks, fields] = await Promise.all([listTracks(), legacyFields()])

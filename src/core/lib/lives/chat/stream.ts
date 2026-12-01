@@ -25,7 +25,7 @@ export interface StreamOptions {
 }
 
 /**
- * Event stream factory, one frame per signal
+ * Event stream factory
  * @param {(payload: unknown) => string} write - Frame text
  * @return {(request: Request, topic: string, options?: StreamOptions) => ReadableStream<Uint8Array>} - Opener
  */

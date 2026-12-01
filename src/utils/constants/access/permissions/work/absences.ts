@@ -8,7 +8,7 @@ export const ABSENCES_PERMISSIONS = {
   AbsenceReview: 'absence:review',
 } as const
 
-// Absences permission catalogue, root first
+// Absences permission catalogue
 export const ABSENCES_PERMISSION_LIST: PermissionMeta[] = [
   {
     name: ABSENCES_PERMISSIONS.AbsenceCreate,

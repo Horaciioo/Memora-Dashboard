@@ -34,11 +34,11 @@ export interface NavalOceanProps extends OceanHandlers {
   boxRef?: RefObject<HTMLDivElement | null>
 }
 
-// Stable empty list, no repaint on each render
+// Stable empty list
 const NO_STRIKES: OceanStrike[] = []
 
 /**
- * A sea painted on a canvas, whole in view with the decor of its map around it
+ * A sea painted on a canvas
  * @param {NavalOceanProps} props - Sea
  * @return {JSX.Element}
  */

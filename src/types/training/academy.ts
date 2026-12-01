@@ -14,7 +14,7 @@ import type {
 } from '@/utils/constants/access/hierarchy'
 
 /**
- * Entry programme a junior is placed into
+ * Entry programme of a junior
  * @typedef {Object} JuniorDispositif
  * @property {string} id - Dispositif identifier
  * @property {string} name - Display name
@@ -95,7 +95,7 @@ export interface SessionRecruitment {
  * Session listed on the academy board
  * @typedef {Object} SessionSummary
  * @property {string} id - Session identifier
- * @property {number} number - Rank among the sessions of its function
+ * @property {number} number - Rank among the sessions
  * @property {SessionFunction} function - Function the session is scoped to
  * @property {string} startsAt - ISO start date
  * @property {string | null} endsAt - ISO end date
@@ -104,9 +104,9 @@ export interface SessionRecruitment {
  * @property {WorkPerson[]} referents - Moderators holding the referent seat
  * @property {number} juniorCount - Juniors inside
  * @property {string | null} inviteToken - Token of the active admission link
- * @property {ParkourPhase[]} phases - Phase of every junior, furthest along first
+ * @property {ParkourPhase[]} phases - Phase of every junior
  * @property {SessionRecruitment | null} recruitment - Campaign feeding the promotion
- * @property {boolean} awaitingRecruitment - Held back by a campaign still running
+ * @property {boolean} awaitingRecruitment - Held by a running campaign
  * @property {FormValues} values - Values feeding the edit form
  */
 
@@ -136,16 +136,16 @@ export interface SessionSummary {
  * @property {string} displayName - Display name
  * @property {string | null} avatarUrl - Portrait
  * @property {JuniorDispositif | null} dispositif - Entry programme
- * @property {string | null} confirmedAt - ISO date the junior confirmed their file
+ * @property {string | null} confirmedAt - ISO date of file confirmation
  * @property {AcademyJuniorStatusName} status - Outcome so far
  * @property {AcademyStageName} stage - Current phase of the PIM
- * @property {ParkourPhase} phase - Where the junior stands on the journey
- * @property {ParkourPhase} progress - Furthest phase reached, whatever the outcome
+ * @property {ParkourPhase} phase - Junior position on the journey
+ * @property {ParkourPhase} progress - Furthest phase reached
  * @property {WorkPerson | null} referent - Referent in charge
  * @property {string} startedAt - ISO arrival date
  * @property {string | null} validatedAt - ISO validation date
  * @property {number} liveCount - Lives already covered
- * @property {number} bonusLives - Extra lives opened by a bonus decision
+ * @property {number} bonusLives - Extra lives from a bonus
  * @property {JuniorTraining[]} trainings - Training progression
  * @property {number} completedCount - Trainings validated
  * @property {number} mandatoryPending - Mandatory trainings still open
@@ -178,7 +178,7 @@ export interface JuniorView {
 }
 
 /**
- * Competency grade of one junior on one skill
+ * Competency grade of one junior
  * @typedef {Object} JuniorSkillView
  * @property {string} skillId - Skill identifier
  * @property {string} name - Skill name
@@ -292,7 +292,7 @@ export interface AcademyReviewView {
 }
 
 /**
- * Accepted candidate without a junior file yet
+ * Accepted candidate without a file
  * @typedef {Object} AwaitingCandidate
  * @property {string} id - Candidate identifier
  * @property {string} sessionId - Recruitment session
@@ -312,7 +312,7 @@ export interface AwaitingCandidate {
  * @typedef {Object} SessionDetail
  * @property {SessionSummary} summary - Session header
  * @property {JuniorView[]} juniors - Juniors inside
- * @property {AwaitingCandidate[]} awaiting - Accepted, not yet juniors
+ * @property {AwaitingCandidate[]} awaiting - Accepted
  */
 
 export interface SessionDetail {

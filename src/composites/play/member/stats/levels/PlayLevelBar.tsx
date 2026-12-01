@@ -1,7 +1,7 @@
 import { PLAY_STATS } from '@/declarations/ui/variants'
 
 /**
- * Progress bar, from 0 to 100
+ * Progress bar
  * @param {Object} props - Bar
  * @param {number} props.share - Percent filled
  * @param {boolean} [props.isThin] - Slim track

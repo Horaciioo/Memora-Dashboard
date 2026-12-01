@@ -1,10 +1,10 @@
 /**
- * Decor around the course, sizes in metres
+ * Decor around the course
  * @type {Object}
  */
 
 export const GOLF_SCENE_DECOR = {
-  // Columns hanging down the walls, one or two each, fading into the mist
+  // Columns hanging down the walls
   specks: { twoFrom: 3, min: 0.45, max: 0.75, minDrop: 0.5, maxDrop: 1.6, sink: 0.55, under: 0.12 },
   // Lumpy cube clouds around the course
   mist: {
@@ -20,7 +20,7 @@ export const GOLF_SCENE_DECOR = {
     drift: 0.05,
     // Golden angle spreads the puffs evenly
     turn: 2.39996,
-    // Low layers under the slabs & at the foot of the walls, top always under the lawn
+    // Low layers under slabs
     low: {
       layers: 9,
       top: 0.35,
@@ -32,28 +32,28 @@ export const GOLF_SCENE_DECOR = {
       drift: 0.35,
     },
   },
-  // Rounded cubes around & under the course, sizes in grid cells
+  // Rounded cubes around & under the course
   decorCubes: {
     count: 22,
     tries: 260,
     sizes: [3, 4, 6, 8],
-    // Share of each shape: plain, chipped, holed
+    // Share of plain chipped holed shapes
     shares: [0.55, 0.25, 0.2],
     corner: 0.12,
-    // Distance from the course, in course reaches
+    // Distance from the course
     near: 0.62,
     far: 1.35,
-    // Heights, metres, mostly below the lawn
+    // Heights
     low: -7,
     high: 0.5,
-    // Kept off the course, cells
+    // Kept off the course
     margin: 3,
-    // Minimum gap between two cubes, cells
+    // Minimum gap between two cubes
     spacing: 2,
-    // Default camera wedge kept clear, radians & metres
+    // Default camera wedge kept clear
     wedge: 0.75,
     wedgeReach: 16,
-    // Chip & frame of the shapes, share of the side
+    // Chip & frame of the shapes
     chip: 0.32,
     hole: 0.42,
     tones: 3,
@@ -73,17 +73,17 @@ export const GOLF_SCENE_DECOR = {
     maxSize: 1.2,
     drift: 0.012,
   },
-  // One huge plain block butted against a course edge, now & then
+  // Plain block against course edge
   blocks: {
-    // Share of holes that get a block at all
+    // Share of holes with a block
     chance: 0.4,
     minSize: 7,
     maxSize: 12,
     minHeight: 6,
     maxHeight: 11,
-    // Sunk past the course edge, so no gap ever shows
+    // Sunk past the course edge
     overlap: 0.6,
-    // Paint tones picked from the palette, by index
+    // Paint tones picked from the palette
     tones: 3,
   },
   sky: { radius: 90, segments: 24 },

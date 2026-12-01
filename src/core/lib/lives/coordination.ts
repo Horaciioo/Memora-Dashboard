@@ -2,7 +2,7 @@ import { CoordinationStatuses, LiveStatuses } from '@/utils/constants/live/lives
 import type { CoordinationStatusName, LiveStatusName } from '@/utils/constants/live/lives'
 
 /**
- * One member's place in the coordination of a live
+ * Member place in live coordination
  * @typedef {Object} CoordinationSeat
  * @property {string} accountId - Member
  * @property {CoordinationStatusName} status - Answer
@@ -30,11 +30,11 @@ export interface CoordinationGap {
 }
 
 /**
- * Stretches of a live nobody agreed to coordinate
+ * Stretches live nobody agreed
  * @param {Date} start - Live start
  * @param {Date | null} end - Live end
  * @param {CoordinationSeat[]} seats - Every answer
- * @return {CoordinationGap[]} - Uncovered stretches, in order
+ * @return {CoordinationGap[]} - Uncovered stretches
  */
 
 export const coordinationGaps = (
@@ -63,7 +63,7 @@ export const coordinationGaps = (
 }
 
 /**
- * Members who hold the coordinator rights right now
+ * Members holding coordinator rights
  * @param {CoordinationSeat[]} seats - Every answer
  * @param {Date} [now] - Moment checked
  * @param {LiveStatusName} [status] - Live status
@@ -80,7 +80,7 @@ export const activeCoordinatorIds = (
       seat.status === CoordinationStatuses.Accepted && seat.endsAt !== null
   )
   const lastEnd = Math.max(...accepted.map((seat) => seat.endsAt.getTime()))
-  // An overrunning live keeps its last coordinators
+  // Overrunning live keeps coordinators
   const until = status === LiveStatuses.Live ? Math.min(now.getTime(), lastEnd) : now.getTime()
 
   return accepted.filter((seat) => seat.endsAt.getTime() >= until).map((seat) => seat.accountId)

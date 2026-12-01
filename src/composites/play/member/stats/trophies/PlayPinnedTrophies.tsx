@@ -6,7 +6,7 @@ import { PLAY_SHOWCASE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Showcase of a profile: the pinned trophies, empty slots up to the maximum
+ * Profile pinned trophies showcase
  * @param {Object} props - Pins
  * @param {string[]} props.pins - Pinned trophy keys
  * @return {JSX.Element}

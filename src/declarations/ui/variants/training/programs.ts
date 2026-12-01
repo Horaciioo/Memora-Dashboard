@@ -1,7 +1,7 @@
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 
 /**
- * Bare rows of the academy & the recruitments
+ * Bare rows of academy
  * @type {Record<string, string>}
  */
 
@@ -17,7 +17,7 @@ export const ROW_LIST = {
   glyph: 'size-6 shrink-0',
   body: 'flex min-w-0 flex-1 flex-col',
   title: 'truncate font-semibold',
-  // Second line on a phone, the right edge beyond
+  // Second line on a phone
   meta: 'truncate text-sm text-[var(--color-ink-subtle)]',
   trail: 'flex shrink-0 items-center gap-3 text-sm text-[var(--color-ink-subtle)]',
   arrow:

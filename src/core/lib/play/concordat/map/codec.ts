@@ -16,7 +16,7 @@ interface MapMeta {
 }
 
 /**
- * Compact binary map, run-length coded
+ * Compact binary map
  * @param {ConcordatMap} map - Map
  * @return {Uint8Array} - Bytes
  */
@@ -51,7 +51,7 @@ export const encodeMap = (map: ConcordatMap): Uint8Array => {
     run = 1
   }
 
-  // Version, meta length, meta, runs
+  // Version
   const out = new Uint8Array(5 + head.length + body.length)
   out[0] = MAP_VERSION
   new DataView(out.buffer).setUint32(1, head.length)

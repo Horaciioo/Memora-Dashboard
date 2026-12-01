@@ -47,7 +47,7 @@ const useKeyboardInset = (): number => {
 }
 
 /**
- * Editing bar above the phone keyboard, in place of hover gestures
+ * Editing bar above the phone keyboard
  * @param {Editor} editor - Editor
  * @param {BlockCommandContext} context - Command gestures
  * @return {JSX.Element}

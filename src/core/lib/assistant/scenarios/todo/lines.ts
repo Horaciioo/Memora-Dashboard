@@ -11,7 +11,7 @@ import { fillTemplate } from '@/utils/format/text/strings'
 import { formatClock, formatDay } from '@/utils/format/time/dates'
 
 /**
- * Title, day & hours of a dated thing, in one sentence
+ * Title
  * @param {{ title: string, startsAt: string, endsAt: string | null }} event - Dated thing
  * @return {string} - Sentence
  */
@@ -28,7 +28,7 @@ export const whenLine = (event: {
     to: event.endsAt ? formatClock(event.endsAt) : '',
   })
 
-// Lines, then the answers waited for
+// Lines
 const asking = (say: ScenarioLine[], choices: ScenarioChoice[]): ScenarioMove => ({
   say,
   ask: { kind: 'choices', choices: [...choices, LATER_CHOICE] },
@@ -96,14 +96,14 @@ const departureMove = (departure: TalkOf<'departure'>, canMerge: boolean) =>
     departureChoices(canMerge && departure.mergeable)
   )
 
-// Walkthrough read as plain lines, markdown marks dropped
+// Walkthrough read as plain lines
 const guideLines = (guide: string): string[] =>
   guide
     .split('\n')
     .map((line) => line.replace(/^[\s#>*-]+|\*\*|`/g, '').trim())
     .filter(Boolean)
 
-// A task is done on its page: Memora explains it & points there
+// Done task explained on its page
 const taskMove = (task: TalkOf<'task'>, isLast: boolean): ScenarioMove => {
   const say: ScenarioLine[] = [
     task.title,

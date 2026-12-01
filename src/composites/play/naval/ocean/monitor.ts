@@ -1,9 +1,9 @@
 import { frameWindow } from '@/core/lib/play/naval/quality'
 import type { NavalTierName } from '@/utils/constants/games/naval'
 
-// Development only, stripped from production builds
+// Development only
 const IS_WATCHED = process.env.NODE_ENV === 'development'
-// Frames kept, & how often the summary refreshes
+// Frames kept
 const KEPT = 120
 const EVERY = 30
 
@@ -11,7 +11,7 @@ const script = IS_WATCHED ? frameWindow(KEPT) : null
 let painted = 0
 
 /**
- * Frame budget of the seas, read from the console as `__navalBudget`
+ * Frame budget of the seas
  * @typedef {Object} NavalBudget
  */
 
@@ -25,7 +25,7 @@ interface NavalBudget {
 }
 
 /**
- * Script time of one painted frame, summed up in development
+ * Script time of one painted frame
  * @param {number} ms - Script time
  * @param {NavalTierName} tier - Tier in use
  * @param {{ particles: number; strikes: number }} load - Effects on screen

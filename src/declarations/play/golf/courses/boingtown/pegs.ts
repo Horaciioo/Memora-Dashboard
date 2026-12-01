@@ -1,7 +1,7 @@
 import { slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
-// Rows of pegs across the ditch, staggered
+// Rows of pegs across the ditch
 const ROWS = [
   { z: 9.3, xs: [-1.05, -0.35, 0.35, 1.05] },
   { z: 10.2, xs: [-0.7, 0, 0.7] },
@@ -9,7 +9,7 @@ const ROWS = [
 ]
 
 /**
- * La Ligne piquée: a springboard ramp over a ditch of pegs, or a slow way between them
+ * La Ligne piquée springboard ramp
  * @return {GolfHoleLayout} - Hole
  */
 

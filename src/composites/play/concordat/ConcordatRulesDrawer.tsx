@@ -22,7 +22,7 @@ export interface ConcordatRulesDrawerProps {
 }
 
 /**
- * Rules chosen for a Concordat game, read only
+ * Rules chosen for a Concordat game
  * @param {ConcordatRulesDrawerProps} props - Drawer state & rules
  * @return {JSX.Element}
  */

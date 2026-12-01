@@ -26,8 +26,7 @@ export interface CourseCatalogProps {
 }
 
 /**
- * Catalogue of the interactive courses: the one to take next on the stage, every course in a
- * carousel to pick from
+ * Interactive courses catalogue
  * @param {CourseCatalogProps} props - Courses of the member
  * @return {JSX.Element}
  */
@@ -39,7 +38,7 @@ export const CourseCatalog = ({ courses, celebrate, showUnlock }: CourseCatalogP
     celebrate && courses.some((course) => course.id === celebrate) ? celebrate : null
   )
 
-  // Indispensable courses lead, then the specialisations
+  // Indispensable courses lead
   const ordered = useMemo(
     () => [
       ...courses.filter((course) => course.track === 'indispensable'),
@@ -52,10 +51,10 @@ export const CourseCatalog = ({ courses, celebrate, showUnlock }: CourseCatalogP
     [ordered]
   )
   const next = open.find((course) => course.status !== TrainingStatuses.Done) ?? null
-  // The most fitting course sits on the stage
+  // Best course sits on stage
   const selected = next ?? open[0]
 
-  // Bring a chosen card into view in its row
+  // Bring chosen card into view
   const reveal = useCallback((courseId: string) => {
     document
       .querySelector(`[data-course-tile="${courseId}"]`)

@@ -11,7 +11,7 @@ export interface PillarsBlockProps {
   block: Extract<ReadBlock, { kind: 'pillars' }>
 }
 
-// Place of each card in the pile
+// Place of each card in pile
 const SLOTS = [
   {
     place: COURSE_PILLARS.first,
@@ -26,7 +26,7 @@ const SLOTS = [
 ]
 
 /**
- * Two reasons as cards piled up, then slid apart over each other
+ * Two reasons as cards piled up
  * @param {PillarsBlockProps} props - Cards declared in code
  * @return {JSX.Element}
  */

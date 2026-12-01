@@ -17,11 +17,11 @@ import { Permissions } from '@/utils/constants/access/permissions'
 import type { PermissionName } from '@/utils/constants/access/permissions'
 import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 
-// Seats that follow anyone & see every Focus
+// Seats following anyone see every Focus
 const OVERSEERS: MemberRoleName[] = LEADERSHIP_ROLES
 
 /**
- * Load a live in the perimeter with what a Focus checks
+ * Load live with Focus checks
  * @param {string} liveId - Live
  * @param {AccessScope} scope - Viewer perimeter
  * @return {Promise<object>} - Live row
@@ -44,7 +44,7 @@ const liveInScope = async (liveId: string, scope: AccessScope) => {
 }
 
 /**
- * Whether a member currently follows another on a live
+ * Whether member follows another on live
  * @param {string} liveId - Live
  * @param {string} watcherId - Follower
  * @param {string} targetId - Followed member
@@ -64,7 +64,7 @@ export const isFollowing = async (
 }
 
 /**
- * Read the Focus a viewer may see: every one for an overseer
+ * Read Focus viewer may see
  * @param {Object} input - Reader
  * @param {string} input.liveId - Live
  * @param {AccessScope} input.scope - Viewer perimeter
@@ -161,11 +161,11 @@ export const startFocus = async ({
     held
   )
   if (!permissions.includes(Permissions.LiveFocus) || targetId === viewerId) throw forbidden()
-  // Only a connected member can be followed
+  // Only connected member can be followed
   if (!FOCUS_OFFLINE_ALLOWED && !(await connectedMemberIds(liveId)).includes(targetId)) {
     throw conflict()
   }
-  // Only a member present on the roll-call can be followed
+  // Only roll-call present member followed
   const answer = live.calendarEventId
     ? await prisma.eventAttendance.findFirst({
         where: { eventId: live.calendarEventId, accountId: targetId },
@@ -178,7 +178,7 @@ export const startFocus = async ({
     if (!junior) throw forbidden()
   }
 
-  // One Focus at a time per follower & live
+  // One Focus per follower & live
   await prisma.$transaction([
     prisma.modViewFocus.updateMany({
       where: { liveId, watcherId: viewerId, endedAt: null },
@@ -222,7 +222,7 @@ export const platformLoginOf = async (
 }
 
 /**
- * Members a viewer may follow among a live's team
+ * Members viewer may follow on team
  * @param {string[]} memberIds - Convened team
  * @param {MemberRoleName} role - Viewer role
  * @param {string} viewerId - Signed-in member
@@ -236,7 +236,7 @@ export const focusableMembers = async (
 ): Promise<string[]> => {
   if (OVERSEERS.includes(role)) return memberIds
 
-  // A referent only follows their own juniors
+  // Referent follows own juniors only
   const juniors = await prisma.academyJunior.findMany({
     where: {
       accountId: { in: memberIds },

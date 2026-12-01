@@ -17,10 +17,10 @@ export interface PlayHudRow {
 }
 
 /**
- * Score card, always open
+ * Score card
  * @param {Object} props - Panel
- * @param {PlayHudRow[]} props.rows - Players, best first
- * @param {boolean} [props.isBare] - Inside a box already, no frame of its own
+ * @param {PlayHudRow[]} props.rows - Players
+ * @param {boolean} [props.isBare] - Inside a box already
  * @return {JSX.Element}
  */
 

@@ -12,7 +12,7 @@ import { pageDocStore } from '@/core/services/pages/content/PageDocService'
 import { PAGE_STREAM_EVENTS, PAGE_TOPICS } from '@/declarations/pages/topics'
 
 /**
- * Level of a socket on a page, throws when closed
+ * Socket level on page
  * @param {string} topic - Page topic
  * @param {RealtimeConnection} connection - Socket
  * @return {Promise<Awaited<ReturnType<typeof requirePage>>>} - Reached page
@@ -22,7 +22,7 @@ const reach = (topic: string, connection: RealtimeConnection) =>
   requirePage(PAGE_TOPICS.pageIdOf(topic), viewerOf(connection.session), 'read')
 
 /**
- * Page topics a socket can follow, read access checked, checked again on every share move
+ * Page topics a socket can follow
  * @type {RealtimeTopic[]}
  */
 
@@ -42,7 +42,7 @@ export const PAGE_REALTIME_TOPICS: RealtimeTopic[] = [
       ]
       const stop = () => stops.splice(0).forEach((leave) => leave())
 
-      // Shares moved: same seat, new rights, or out
+      // Shares moved new rights out
       stops.push(
         subscribeLive(PAGE_TOPICS.access, () => {
           reach(topic, connection).then(

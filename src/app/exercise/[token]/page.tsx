@@ -18,7 +18,7 @@ import { OnboardingShell } from '@/layouts/OnboardingShell'
 export const metadata: Metadata = { title: EXERCISE_PUBLIC_COPY.title }
 
 /**
- * Keep a refusal reason only when it names a declared one
+ * Keep refusal reason only if declared
  * @param {string | string[] | undefined} raw - Query value
  * @return {ExerciseErrorName | null} - Refusal reason
  */
@@ -61,7 +61,7 @@ export default async function ExercisePage({
     )
   }
 
-  // Only the browser that proved the identity holds the secret
+  // Only proving browser holds secret
   const cookieStore = await cookies()
   const ticket = unpackTicket(cookieStore.get(EXERCISE_TICKET_COOKIE)?.value)
   const isVerified = Boolean(

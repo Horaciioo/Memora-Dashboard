@@ -6,13 +6,13 @@ import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlayRankingBoxProps extends PlayLeaderboardProps {
   games: PlayGameName[]
-  // Null: every game together
+  // Null every game together
   game: PlayGameName | null
 }
 
 /**
- * Ranking in its box: the game picked in a menu, its name written nowhere else
- * @param {PlayRankingBoxProps} props - Games, current game, leaders & reader
+ * Ranking box game menu
+ * @param {PlayRankingBoxProps} props - Games
  * @return {JSX.Element}
  */
 

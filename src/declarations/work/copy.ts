@@ -2,7 +2,7 @@ import { DATE_COPY } from '@/declarations/ui/dates'
 import type { WorkflowScopeName } from '@/utils/constants/organisation/workflow'
 
 /**
- * Wording of the project opened for a recruitment & its academy
+ * Recruitment project wording
  * @type {Record<string, string>}
  */
 
@@ -295,7 +295,7 @@ export const BOARD_FILTER_COPY = {
 } as const
 
 /**
- * Singular label & gender of each board scope
+ * Singular label of board scope
  * @type {Record<WorkflowScopeName, { label: string; gender: 'masculine' | 'feminine' }>}
  */
 
@@ -309,7 +309,7 @@ export const BOARD_ENTITY_COPY: Record<
 }
 
 /**
- * Singular label & gender of a meeting topic
+ * Singular label of meeting topic
  * @type {{ label: string, gender: 'masculine' | 'feminine' }}
  */
 
@@ -338,7 +338,7 @@ export const WORK_DISCORD_COPY = {
 } as const
 
 /**
- * Words raised by a deadline gone by
+ * Deadline raised words
  * @type {Record<string, string>}
  */
 
@@ -349,7 +349,7 @@ export const DEADLINE_COPY = {
 } as const
 
 /**
- * Bubble beside Recrutement when a comment names the member
+ * Bubble beside Recrutement
  * @type {string}
  */
 
@@ -359,7 +359,7 @@ export const MENTION_NUDGE_COPY = '{name} t’a mentionné sur un commentaire !'
 export const MENTION_NUDGE_SOMEONE = 'Quelqu’un'
 
 /**
- * Singular label & gender of a board selection
+ * Singular label of board selection
  * @type {{ label: string, gender: 'feminine' }}
  */
 

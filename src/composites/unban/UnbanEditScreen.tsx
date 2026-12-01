@@ -7,12 +7,12 @@ import { UNBAN_SCREEN_COPY } from '@/declarations/unban/screen'
 import { Permissions } from '@/utils/constants/access/permissions'
 
 export interface UnbanEditScreenProps {
-  // Creator the preview is drawn for, the first one otherwise
+  // Creator the preview is drawn for
   creatorId?: string
 }
 
 /**
- * Preview of the Déban. form, for the ones who may edit it
+ * Preview of the Déban. form
  * @param {string} [creatorId] - Creator chosen on the form tab
  * @return {Promise<JSX.Element>} - Screen
  */

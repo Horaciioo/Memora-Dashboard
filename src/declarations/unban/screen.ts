@@ -1,5 +1,5 @@
 /**
- * Words of the staff screen, spoken to a teammate
+ * Words of the staff screen
  * @type {Record<string, string>}
  */
 
@@ -104,5 +104,5 @@ export const UNBAN_SCREEN_COPY = {
   formNewQuestion: 'Nouvelle question',
 } as const
 
-// Periods the list can be narrowed to, in days
+// Period list narrowing
 export const UNBAN_PERIOD_DAYS = [7, 30, 90] as const

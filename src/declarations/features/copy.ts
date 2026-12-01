@@ -7,7 +7,7 @@ import type {
 } from '@/declarations/features/types'
 
 /**
- * Copy of the features console & of a closed feature
+ * Copy of features console
  * @type {Record<string, string>}
  */
 
@@ -58,7 +58,7 @@ export const FEATURE_COPY = {
 } as const
 
 /**
- * Switch positions as the console words them
+ * Console switch wording
  * @type {Record<FeatureModeName, { label: string, hint: string }>}
  */
 
@@ -81,7 +81,7 @@ export const FEATURE_KIND_COPY: Record<FeatureKind, string> = {
 }
 
 /**
- * Console sections, in display order
+ * Console sections
  * @type {{ key: FeatureSection, title: string, lead: string, icon: IconName }[]}
  */
 

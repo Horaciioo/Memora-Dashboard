@@ -35,14 +35,14 @@ export interface NotesBoardProps {
 }
 
 /**
- * Private remarks of the whole team, pinned first
+ * Private remarks of the whole team
  * @param {ManagedNote[]} notes - Notes read server-side
  * @param {FieldOption[]} youtubers - Creator filter options
  * @return {JSX.Element}
  */
 
 export const NotesBoard = ({ notes, youtubers }: NotesBoardProps) => {
-  // Read once, the grouping stays steady between renders
+  // Read once
   const [since] = useState(() => Date.now() - MANAGEMENT_SETTINGS.recentNoteDays * DAY_MS)
 
   const authors = new Map(

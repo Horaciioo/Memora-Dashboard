@@ -23,7 +23,7 @@ import type {
  * @property {string} label - Display label
  * @property {string} [plural] - Category heading
  * @property {string} summary - What the entry stands for
- * @property {string} accent - Colour token used when nothing else applies
+ * @property {string} accent - Colour token when nothing applies
  * @property {IconName} icon - Glyph drawn in the legend
  */
 
@@ -132,8 +132,8 @@ export const CALENDAR_SOURCE_REGISTRY = createRegistry(CALENDAR_SOURCE_MAP)
  * @property {string} label - Display label
  * @property {IconName} icon - Glyph drawn beside it
  * @property {CalendarSourceName[]} sources - Sources it gathers
- * @property {PermissionName | null} permission - Needed to see the calendar at all
- * @property {Tone} mobileTone - Colour its entries wear on a phone, five in all
+ * @property {PermissionName | null} permission - Needed to see the calendar
+ * @property {Tone} mobileTone - Colour entries wear on phone
  */
 
 interface CalendarLayerOption {
@@ -203,7 +203,7 @@ const CALENDAR_LAYER_MAP: Record<CalendarLayerName, CalendarLayerOption> = {
     label: 'Recrutements',
     icon: 'recruitment',
     sources: [CalendarSources.Recruitment, CalendarSources.RecruitmentInterview],
-    // Open to all, observers read their own interviews there
+    // Open to all
     permission: null,
     mobileTone: 'success',
   },
@@ -223,7 +223,7 @@ export const layerOfSource = (source: CalendarSourceName): CalendarLayerName =>
   ) as CalendarLayerName
 
 /**
- * Colour an entry wears on a phone, set by its calendar alone
+ * Colour an entry wears on phone
  * @param {Pick<CalendarEntry, 'source' | 'slot' | 'category'>} entry - Entry on screen
  * @return {Tone} - Tone of its calendar
  */
@@ -233,7 +233,7 @@ export const mobileToneOfEntry = (
 ): Tone => CALENDAR_LAYER_REGISTRY.get(layerOfEntry(entry)).mobileTone
 
 /**
- * Calendar an entry is shown in: its source, refined by what a model made of it
+ * Calendar an entry shows in
  * @param {Pick<CalendarEntry, 'source' | 'slot' | 'category'>} entry - Entry on screen
  * @return {CalendarLayerName} - Layer gathering it
  */
@@ -241,7 +241,7 @@ export const mobileToneOfEntry = (
 export const layerOfEntry = (
   entry: Pick<CalendarEntry, 'source' | 'slot' | 'category'>
 ): CalendarLayerName => {
-  // The slots & the period of the annual reviews are a calendar of their own
+  // Annual review slots calendar
   if (entry.slot) return CalendarLayers.Annual
   if (entry.source === CalendarSources.Entry && entry.category === 'Lives') {
     return CalendarLayers.Lives
@@ -254,7 +254,7 @@ export const layerOfEntry = (
 }
 
 /**
- * Roll-call answer as it reads on screen
+ * Roll-call answer on screen
  * @typedef {Object} AttendanceStatusOption
  * @property {string} label - Display label
  * @property {Tone} tone - Badge colour

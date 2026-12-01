@@ -1,5 +1,5 @@
 /**
- * Keyboard of the golf course, physical keys so any layout works
+ * Keyboard of the golf course
  * @type {Record<string, readonly string[]>}
  */
 
@@ -11,7 +11,7 @@ export const GOLF_KEYS = {
   pitchUp: ['KeyE', 'PageUp'],
   pitchDown: ['KeyQ', 'PageDown'],
   overview: ['Space'],
-  // Free flight: up & down, the arrows & letters move
+  // Free flight up & down
   rise: ['Space'],
   sink: ['ShiftLeft', 'ShiftRight'],
   cancel: ['Escape'],

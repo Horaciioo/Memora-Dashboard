@@ -8,14 +8,14 @@ import { LIVE_STREAM_EVENTS, LIVE_TOPICS } from '@/declarations/lives/topics'
 import { OPEN_LIVE_STATUSES } from '@/utils/constants/live/lives'
 
 /**
- * Tell every open Mod View the level in force changed, never fails the switch
- * @param {string | null} youtuberId - Creator switched, none for the whole team
+ * Tell Mod Views level changed
+ * @param {string | null} youtuberId - Creator switched
  * @return {Promise<void>} - Told
  */
 
 export const announceLivecon = async (youtuberId: string | null): Promise<void> => {
   try {
-    // Every instance drops what it remembered of the level
+    // Every instance drops level memory
     await publishLive(LIVE_TOPICS.livecon, { youtuberId })
 
     const lives = await prisma.live.findMany({

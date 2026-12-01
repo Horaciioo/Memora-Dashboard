@@ -20,7 +20,7 @@ export interface NotificationItemProps {
   onOpen: (id: string) => void
   // Dismisses the row for good
   onRemove?: (id: string) => void
-  // Turns an opened row back to unread
+  // Turns opened row back unread
   onMarkUnread?: (id: string) => void
 }
 
@@ -30,7 +30,7 @@ export interface NotificationItemProps {
  * @param {boolean} withAction - Carries the way in
  * @param {(id: string) => void} onOpen - Called once the row is settled
  * @param {(id: string) => void} [onRemove] - Dismisses the row
- * @param {(id: string) => void} [onMarkUnread] - Turns an opened row back to unread
+ * @param {(id: string) => void} [onMarkUnread] - Turns an opened row unread
  * @return {JSX.Element}
  */
 

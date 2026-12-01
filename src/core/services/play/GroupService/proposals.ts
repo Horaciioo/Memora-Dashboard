@@ -10,7 +10,7 @@ import type { PlayGameName } from '@/utils/constants/games/play'
 import { requireGroup, tellGroup } from '@/core/services/play/GroupService/shared'
 
 /**
- * Propose a game to the group, or take the proposal back
+ * Propose a game to the group
  * @param {string} accountId - Member
  * @param {string} groupId - Group
  * @param {Record<string, unknown>} raw - Body with the game
@@ -34,7 +34,7 @@ export const proposeGroupGame = async (
 }
 
 /**
- * Game named in a body, playable only
+ * Game named in a body
  * @param {Record<string, unknown>} raw - Body
  * @return {PlayGameName} - Game
  */
@@ -48,7 +48,7 @@ const gameOf = (raw: Record<string, unknown>): PlayGameName => {
 }
 
 /**
- * Drop a proposal, by its author or the host
+ * Drop a proposal
  * @param {string} accountId - Member
  * @param {string} groupId - Group
  * @param {string} proposalId - Proposal
@@ -71,7 +71,7 @@ export const dropGroupProposal = async (
 }
 
 /**
- * Open a private table for the group, call everyone in & post it in the chat
+ * Open private table for group
  * @param {string} accountId - Member
  * @param {string} groupId - Group
  * @param {Record<string, unknown>} raw - Body with the game

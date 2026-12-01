@@ -17,7 +17,7 @@ export interface CroquisRulesDrawerProps {
 }
 
 /**
- * Rules chosen for a Croquis game, read only
+ * Rules chosen for a Croquis game
  * @param {CroquisRulesDrawerProps} props - Drawer state & rules
  * @return {JSX.Element}
  */

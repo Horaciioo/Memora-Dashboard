@@ -8,14 +8,14 @@ import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import type { ViewContext } from '@/types/people/access'
 
 /**
- * Shortcuts & groups the rail & the phone sheet both draw
+ * Shortcuts & groups for rail
  * @param {ViewContext} viewContext - View resolved server-side
  * @return {{ shortcuts: ShortcutEntry[], groups: ReturnType<typeof visibleNavGroups> }} - Entries on screen
  */
 
 export const useRailEntries = (viewContext: ViewContext) => {
   const { can, session } = useAuthContext()
-  // The first visit shows pages as it explains them
+  // First visit shows pages as explained
   const { isUnlocked } = useTour()
   const { isPathOpen } = useFeatures()
 

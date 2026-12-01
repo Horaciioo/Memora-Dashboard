@@ -7,11 +7,11 @@ import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 const { decorCubes: look } = GOLF_SCENE
 const CELL = GOLF_SETTINGS.grid.cell
 
-// Plain, chipped, holed
+// Plain
 export type GolfDecorShape = 0 | 1 | 2
 
 /**
- * Rounded decor cube, side a whole number of grid cells
+ * Rounded decor cube
  * @typedef {Object} GolfDecorCube
  */
 
@@ -21,7 +21,7 @@ export interface GolfDecorCube {
   z: number
   size: number
   shape: GolfDecorShape
-  // Quarter turns, keeps it on the grid
+  // Quarter turns
   turn: number
   tone: number
 }
@@ -29,7 +29,7 @@ export interface GolfDecorCube {
 type Rect = GolfHole['bounds']
 
 /**
- * Square footprint reaching into a rectangle, with a margin
+ * Square footprint reaching into a rectangle
  * @param {number} x - Centre x
  * @param {number} z - Centre z
  * @param {number} half - Half side plus margin
@@ -41,7 +41,7 @@ const overlaps = (x: number, z: number, half: number, rect: Rect): boolean =>
   x + half > rect.x0 && x - half < rect.x1 && z + half > rect.z0 && z - half < rect.z1
 
 /**
- * Point inside the wedge the default camera looks through, behind the tee
+ * Camera wedge point
  * @param {GolfHole} hole - Hole
  * @param {number} x - Point x
  * @param {number} z - Point z
@@ -53,7 +53,7 @@ export const isInCameraWedge = (hole: GolfHole, x: number, z: number, half: numb
   const yaw = teeYaw(hole)
   const dx = x - hole.tee[0]
   const dz = z - hole.tee[1]
-  // Distance behind the tee, toward the camera
+  // Distance behind the tee
   const back = -(dx * Math.sin(yaw) + dz * Math.cos(yaw))
   const side = Math.abs(dx * Math.cos(yaw) - dz * Math.sin(yaw))
 
@@ -74,9 +74,9 @@ const shapeOf = (roll: number): GolfDecorShape => {
 }
 
 /**
- * Rounded cubes around & under a hole, evenly spread, the same on every screen
+ * Rounded cubes around & under a hole
  * @param {GolfHole} hole - Hole
- * @param {Rect[]} taken - Other holes around, kept clear
+ * @param {Rect[]} taken - Other holes around
  * @return {GolfDecorCube[]} - Cubes
  */
 

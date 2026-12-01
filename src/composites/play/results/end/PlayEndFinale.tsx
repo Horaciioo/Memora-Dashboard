@@ -5,7 +5,7 @@ import { PLAY_END_PAGE } from '@/declarations/ui/variants'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Scene of the game that closes the table: its own motion, then its word
+ * Closing game scene motion
  * @param {Object} props - Game
  * @param {PlayGameName} props.game - Game that just ended
  * @return {JSX.Element}

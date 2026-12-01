@@ -27,7 +27,7 @@ export const MEETING_INCLUDE = {
 type MeetingRow = Prisma.MeetingGetPayload<{ include: typeof MEETING_INCLUDE }>
 
 /**
- * Keep the attendees holding one seat kind
+ * Keep attendees holding one seat kind
  * @param {MeetingRow} row - Meeting row with its attendees
  * @param {AttendeeKindName} kind - Seat kind
  * @return {WorkPerson[]} - Attendees
@@ -40,7 +40,7 @@ const seats = (row: MeetingRow, kind: AttendeeKindName): WorkPerson[] =>
     .filter((person) => person !== null)
 
 /**
- * Map a meeting row to its card shape
+ * Map meeting row to card shape
  * @param {MeetingRow} row - Meeting row with its references
  * @return {MeetingSummary} - Board card
  */

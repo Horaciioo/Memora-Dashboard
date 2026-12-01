@@ -36,7 +36,7 @@ export interface ReviewCardProps {
 }
 
 /**
- * One voice check-in: every value is written in place while it is a draft
+ * Voice check-in draft values
  * @param {AcademyReviewView} review - Check-in rendered
  * @return {JSX.Element}
  */

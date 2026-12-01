@@ -1,7 +1,7 @@
 import type { FeatureModeName } from '@/declarations/features/types'
 
 /**
- * Features closed to the viewer, by key
+ * Features closed to the viewer
  * @typedef {Record<string, { mode: FeatureModeName, note: string | null }>} ClosedFeatures
  */
 
@@ -12,7 +12,7 @@ export type ClosedFeatures = Record<string, { mode: FeatureModeName; note: strin
  * @typedef {Object} FeatureRow
  * @property {string} key - Feature key
  * @property {FeatureModeName} own - Position of its own switch
- * @property {FeatureModeName} mode - Position in force, parents counted
+ * @property {FeatureModeName} mode - Position in force
  * @property {string | null} source - Feature holding the position in force
  * @property {string | null} note - Words members read
  * @property {boolean} isPaused - Asleep in the code

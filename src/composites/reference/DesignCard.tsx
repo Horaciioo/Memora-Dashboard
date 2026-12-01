@@ -35,13 +35,13 @@ export interface DesignCardProps {
 }
 
 /**
- * One picture of the gallery, or the empty slot that takes it
+ * One picture of the gallery
  * @param {DesignKindName} kind - Picture kind
  * @param {string | null} url - Stored picture route
  * @param {boolean} disabled - Blocks the card
  * @param {boolean} canRemove - Right click offers the options
  * @param {string} [caption] - Usage shown below
- * @param {MenuItem[]} [slotItems] - Placement entries, click opens the menu
+ * @param {MenuItem[]} [slotItems] - Placement entries
  * @param {(file: File) => void} onFile - Picked file
  * @param {() => void} onRemove - Drop the picture
  * @return {JSX.Element}

@@ -1,12 +1,12 @@
 import type { Pen } from '@/composites/play/naval/world/pen'
 
 /**
- * Plume of smoke: puffs swelling & fading along the wind, lit from below
+ * Smoke plume puffs
  * @param {Pen} pen - Pen
  * @param {Object} plume - Plume
  * @param {number} plume.x - Source column
  * @param {number} plume.y - Source row
- * @param {[number, number]} plume.wind - Drift per puff, squares
+ * @param {[number, number]} plume.wind - Drift per puff
  * @param {number} plume.size - First puff radius
  * @param {number} plume.puffs - Puffs
  * @param {string} plume.colour - Smoke colour
@@ -80,7 +80,7 @@ export const paintSmoke = (
 }
 
 /**
- * Light glowing on what lies under it, added to the colours
+ * Glowing light on what lies under
  * @param {Pen} pen - Pen
  * @param {Object} light - Glow
  * @return {void}

@@ -34,7 +34,7 @@ const dayFormat = new Intl.DateTimeFormat('en-CA', {
 })
 
 /**
- * Calendar day of a moment, in the quest time zone
+ * Calendar day of a moment
  * @param {Date} date - Moment
  * @return {string} - YYYY-MM-DD
  */
@@ -64,7 +64,7 @@ const seeded = (text: string) => {
 }
 
 /**
- * Five quests of a day, the same for every player
+ * Five quests of a day
  * @param {string} day - YYYY-MM-DD
  * @param {PlayGameName[]} games - Games that can be asked
  * @return {DailyQuest[]} - Main quest then four side quests
@@ -90,7 +90,7 @@ export const questsOfDay = (day: string, games: PlayGameName[]): DailyQuest[] =>
 }
 
 /**
- * Seat finished by a player, as far as quests care
+ * Seat finished by a player
  * @typedef {Object} FinishedSeat
  */
 
@@ -98,7 +98,7 @@ export interface FinishedSeat {
   day: string
   game: PlayGameName
   isWin: boolean
-  // Place at the end, null when unranked
+  // Place at the end
   rank: number | null
   xp: number
   players: number
@@ -106,7 +106,7 @@ export interface FinishedSeat {
   minutes: number
 }
 
-// Seats a quest of each kind counts, one by one
+// Seats quest of each kind counts
 const COUNTS: Record<PlayQuestKind, (seat: FinishedSeat) => boolean> = {
   [PlayQuestKinds.Played]: () => true,
   [PlayQuestKinds.Wins]: (seat) => seat.isWin,
@@ -120,10 +120,10 @@ const COUNTS: Record<PlayQuestKind, (seat: FinishedSeat) => boolean> = {
 }
 
 /**
- * Progress of a quest over the seats of its day
+ * Quest progress over day seats
  * @param {DailyQuest} quest - Quest
  * @param {FinishedSeat[]} seats - Seats finished that day
- * @return {number} - Count reached, capped at the target
+ * @return {number} - Count reached
  */
 
 export const questProgress = (quest: DailyQuest, seats: FinishedSeat[]): number => {
@@ -141,7 +141,7 @@ export const questProgress = (quest: DailyQuest, seats: FinishedSeat[]): number 
 }
 
 /**
- * Days in a row with a finished game, today still open if not played yet
+ * Days in row with finished game
  * @param {string} today - YYYY-MM-DD
  * @param {Set<string>} played - Days with a finished game
  * @return {number} - Streak length
@@ -159,7 +159,7 @@ export const streakOf = (today: string, played: Set<string>): number => {
 }
 
 /**
- * Share added to every reward by the streak
+ * Streak share added to reward
  * @param {number} streak - Streak length
  * @return {number} - Percent
  */

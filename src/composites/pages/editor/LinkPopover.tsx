@@ -13,7 +13,7 @@ export interface LinkPopoverProps {
 }
 
 /**
- * Address field for a link on the selection or at the caret
+ * Link address field at caret
  * @param {Editor} editor - Editor
  * @param {() => void} onClose - Closes the field
  * @return {JSX.Element}

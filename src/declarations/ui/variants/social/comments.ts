@@ -6,10 +6,10 @@
 export const COMMENT_THREAD = {
   comment:
     'group relative -mx-3 flex flex-col gap-1.5 rounded-[var(--radius-md)] border-b border-[var(--color-border)] px-3 py-3 transition-colors duration-700 last:border-b-0',
-  // Discreet glyph, clearer under the pointer
+  // Discreet glyph
   unread:
     'absolute top-3 right-3 rounded-full p-1 text-[var(--color-ink-subtle)] opacity-30 transition-opacity group-hover:opacity-100 hover:text-[var(--color-ink)] focus-visible:opacity-100',
-  // Mentions the viewer, pastel until hovered
+  // Mentions the viewer
   hot: 'bg-[var(--color-brand-soft)]',
   // Held on the rail
   pinned: 'bg-[var(--color-brand-50)]',

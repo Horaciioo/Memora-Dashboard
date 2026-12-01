@@ -8,16 +8,16 @@ import { PLAY_HUD } from '@/declarations/ui/variants'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlayPrefSwitchesProps {
-  // None: the HUD switch alone
+  // None means HUD switch alone
   game?: PlayGameName
-  // Rows for the HUD card, sections for the settings sheets
+  // Rows for the HUD card
   isHud?: boolean
   // Leaves out the HUD switch
   hasHudSwitch?: boolean
 }
 
 /**
- * HUD switch then the switches of one game
+ * HUD switch then game switches
  * @param {PlayPrefSwitchesProps} props - Game & layout
  * @return {JSX.Element}
  */

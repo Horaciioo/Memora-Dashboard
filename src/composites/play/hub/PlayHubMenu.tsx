@@ -17,7 +17,7 @@ import { BUTTON_STYLES, PLAY_HUB } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
-// Panels the menu opens: games first, then the player's side
+// Menu opens games first
 const GAME_VIEWS = [{ key: 'concept', label: PLAY_CONCEPT_COPY.menu }] as const
 const PLAYER_VIEWS = [
   { key: 'leaders', label: PLAY_HUB_COPY.menuLeaders },
@@ -32,17 +32,17 @@ export interface PlayHubMenuProps {
   // Why creating is locked
   lockedReason?: string | null
   panels: Record<PlayHubView, ReactNode>
-  // Window titles that differ from their button
+  // Window titles differ from button
   titles?: Partial<Record<PlayHubView, string>>
   // Logo side of the divider
   identity: ReactNode
-  // Players in game, right of the menu
+  // Players in game
   live: ReactNode
 }
 
 /**
- * Logo, divider & actions in the middle, the chosen panel in a window over them
- * @param {PlayHubMenuProps} props - Game, panels & identity
+ * Logo
+ * @param {PlayHubMenuProps} props - Game
  * @return {JSX.Element}
  */
 

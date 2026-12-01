@@ -11,7 +11,7 @@ import { UnbanStatuses } from '@/utils/constants/live/unban'
 import { formatDayTime } from '@/utils/format/time/dates'
 import type { PublicRequestView } from '@/types/live/unban'
 
-// Where each step stands for each status
+// Step meaning per status
 const STEP_STATES: Record<PublicRequestView['status'], [StepState, StepState, StepState]> = {
   [UnbanStatuses.Pending]: ['current', 'idle', 'idle'],
   [UnbanStatuses.InReview]: ['done', 'current', 'idle'],
@@ -20,7 +20,7 @@ const STEP_STATES: Record<PublicRequestView['status'], [StepState, StepState, St
 }
 
 /**
- * Stages of the real path a request goes through
+ * Request path stages
  * @param {PublicRequestView['status']} status - Where the request stands
  * @return {TimelineStep[]} - Steps
  */
@@ -41,7 +41,7 @@ export interface UnbanFollowUpProps {
 }
 
 /**
- * Follow-up page of a filed request, the state first
+ * Follow-up page of a filed request
  * @param {UnbanFollowUpProps} props - Component props
  * @return {JSX.Element}
  */

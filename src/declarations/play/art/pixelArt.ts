@@ -1,5 +1,5 @@
 /**
- * Memora brain, one square per X
+ * Memora brain
  * @type {string[]}
  */
 
@@ -41,7 +41,7 @@ export const PIXEL_BRAIN = [
 ]
 
 /**
- * Memora Play pad, one square per X
+ * Memora Play pad
  * @type {string[]}
  */
 
@@ -57,7 +57,7 @@ export const PIXEL_PAD = [
 ]
 
 /**
- * Pixel letters, 5 by 5
+ * Pixel letters
  * @type {Record<string, string[]>}
  */
 

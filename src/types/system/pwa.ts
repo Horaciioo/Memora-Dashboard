@@ -1,5 +1,5 @@
 /**
- * Install offer of Chromium browsers, absent from the DOM typings
+ * Install offer of Chromium browsers
  * @typedef {Object} BeforeInstallPromptEvent
  * @property {() => Promise<void>} prompt - Opens the browser dialog
  * @property {Promise<{ outcome: 'accepted' | 'dismissed' }>} userChoice - Answer

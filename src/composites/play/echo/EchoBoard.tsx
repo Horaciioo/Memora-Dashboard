@@ -20,14 +20,14 @@ import { PlayGames } from '@/utils/constants/games/play'
 export interface EchoBoardProps {
   sessionId: string
   board: EchoBoardView
-  // Every seat, with its face
+  // Every seat
   faces: { accountId: string; name: string; avatarUrl: string | null }[]
   viewerId: string
   isSeated: boolean
 }
 
 /**
- * Echo screen: the center card, the own card, the other hands & the scores, live
+ * Echo screen with live scores
  * @param {EchoBoardProps} props - Board & table
  * @return {JSX.Element}
  */

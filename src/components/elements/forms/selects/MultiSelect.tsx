@@ -36,11 +36,11 @@ const CLEARING_OPTION: FieldOption = { value: '', label: ACTION_COPY.none }
 // Narrowest the panel ever gets
 const MIN_PANEL_WIDTH = 200
 
-// Option count above which the panel gains its own filter field
+// Option count for filter field
 const SEARCH_THRESHOLD = 8
 
 /**
- * Collapsed multi-select — its trigger carries the chosen entries as tags
+ * Collapsed multi-select with tag trigger
  * @param {string} id - Identifier of the trigger
  * @param {FieldOption[]} options - Selectable options
  * @param {string[]} value - Selected values
@@ -51,7 +51,7 @@ const SEARCH_THRESHOLD = 8
  * @param {number} [maxItems] - Most entries allowed
  * @param {boolean} [disabled] - Blocks the control
  * @param {boolean} [invalid] - Paints the rejection border
- * @param {string} [describedBy] - Identifier of the message describing the control
+ * @param {string} [describedBy] - Message id describing control
  * @return {JSX.Element}
  */
 

@@ -14,7 +14,7 @@ import { GONE_MEMBER_STATUSES } from '@/utils/constants/access/hierarchy'
 import type { LiveStatusName } from '@/utils/constants/live/lives'
 
 /**
- * Load an open live inside the perimeter
+ * Load open live in perimeter
  * @param {string} liveId - Live
  * @param {AccessScope} scope - Viewer perimeter
  * @return {Promise<object>} - Live row with who is convened
@@ -32,7 +32,7 @@ const openLiveInScope = async (liveId: string, scope: AccessScope) => {
 }
 
 /**
- * Everyone who could come as reinforcement, the team already on the live left out
+ * Everyone who could come as reinforcement
  * @param {string} liveId - Live
  * @param {AccessScope} scope - Viewer perimeter
  * @return {Promise<FieldOption[]>} - Select options
@@ -56,7 +56,7 @@ export const readReinforcementChoices = async (
 }
 
 /**
- * Call members to a running or announced live as reinforcement
+ * Call members to live as reinforcement
  * @param {Object} input - Reinforcement
  * @param {string} input.liveId - Live
  * @param {string[]} input.accountIds - Members called
@@ -97,7 +97,7 @@ export const addReinforcements = async ({
     skipDuplicates: true,
   })
 
-  // They join the roll-call, so the Responsables see them answer
+  // They join the roll-call
   if (live.calendarEventId) {
     await syncRoster(
       live.calendarEventId,

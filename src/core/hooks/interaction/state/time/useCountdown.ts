@@ -7,8 +7,8 @@ import { SECOND_MS } from '@/utils/constants/time'
 const TICK_MS = 200
 
 /**
- * Seconds left on a clock restarted by its key
- * @param {number | null} seconds - Length, null when untimed
+ * Seconds left on restarted clock
+ * @param {number | null} seconds - Length
  * @param {unknown} runKey - New value restarts the clock
  * @param {boolean} isRunning - Clock ticking
  * @param {() => void} [onEnd] - Called once at zero
@@ -49,6 +49,6 @@ export const useCountdown = (
 
   if (seconds === null) return null
 
-  // A stale reading belongs to the previous run
+  // Stale reading belongs to previous run
   return isRunning && reading && reading.run === runKey ? reading.left : seconds
 }

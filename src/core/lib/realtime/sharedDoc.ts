@@ -14,7 +14,7 @@ export interface SharedDoc {
 }
 
 /**
- * Carets & the first sync, as Tiptap expects a provider
+ * Carets & the first sync
  * @typedef {Object} SharedProvider
  */
 
@@ -65,7 +65,7 @@ export const createSharedDoc = (state: Uint8Array): SharedDoc => {
 }
 
 /**
- * Hold a document, freed once nobody holds it
+ * Hold a document
  * @param {SharedDoc} shared - Document
  * @return {() => void} - Release
  */

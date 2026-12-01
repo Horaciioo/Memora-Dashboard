@@ -7,7 +7,7 @@ import { NAVAL_WATER } from '@/declarations/play/naval/skins'
 const CLIMB = 0.3
 
 /**
- * Flare climbing, bursting, then drifting down under its chute as its light spreads
+ * Flare climbing
  * @type {ActorPainter}
  */
 

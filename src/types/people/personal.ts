@@ -2,7 +2,7 @@ import type { CalendarFace } from '@/types/organisation/calendar'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
- * Absent member read by the daily point
+ * Absent member in the daily point
  * @typedef {Object} HomeAway
  * @property {string} accountId - Member identifier
  * @property {string} displayName - Member name
@@ -72,7 +72,7 @@ export type HomeTaskKind =
   | 'task'
 
 /**
- * One thing the member has to do
+ * One thing the member must do
  * @typedef {Object} HomeTask
  * @property {string} key - Stable identifier
  * @property {HomeTaskKind} kind - Where it comes from
@@ -102,7 +102,7 @@ export interface HomeTask {
 }
 
 /**
- * What Memora needs to talk about one waiting thing, as plain text
+ * Memora needs for waiting item
  * @type {{ kind: 'absence', id: string, name: string, span: string, reason: string | null } | { kind: 'call', id: string, title: string, startsAt: string, endsAt: string | null, asksHours: boolean } | { kind: 'coordination', id: string, creator: string, title: string, startsAt: string, endsAt: string | null } | { kind: 'departure', id: string, name: string, body: string, mergeable: boolean } | { kind: 'task', title: string, context: string, description: string | null, guide: string | null, href: string, destination: string | null, dueAt: string | null }}
  */
 
@@ -141,7 +141,7 @@ export type HomeTalk =
  * @typedef {Object} HomeEntry
  * @property {string} key - Stable identifier
  * @property {string} group - Kind of task it belongs to
- * @property {string | null} href - Page that settles it alone, none when Memora handles it
+ * @property {string | null} href - Page that settles it alone
  * @property {HomeTalk} talk - What Memora says about it
  */
 

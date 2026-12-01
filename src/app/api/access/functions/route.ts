@@ -24,7 +24,7 @@ export const POST = createProtectedRoute({
 
     const category = readCategory(String(raw.category ?? ''))
 
-    // A section sitting at admin level anchors a whole perimeter
+    // Admin-level section anchors perimeter
     if (ACCESS_CATEGORY_REGISTRY.get(category).tier === MemberRoles.Admin && !access.isAdmin) {
       throw forbidden()
     }

@@ -11,7 +11,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 export const metadata: Metadata = { title: INTELLIGENCE_COPY.pageTitle }
 
 /**
- * Memora Intelligence, her chat on top & the recap below
+ * Memora Intelligence
  * @return {Promise<JSX.Element>} - Page
  */
 

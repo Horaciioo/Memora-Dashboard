@@ -5,7 +5,7 @@ import { ConcordatPhases } from '@/utils/constants/games/concordat'
 
 const { arrow, pick } = CONCORDAT_ART
 
-// Arrow with a dash that runs from the sender to the target
+// Arrow with dash from sender
 export const drawArrow = (
   context: CanvasRenderingContext2D,
   from: [number, number],
@@ -36,7 +36,7 @@ export const drawArrow = (
   context.fill()
 }
 
-// Troops of a push on a dark chip at the middle of its arrow
+// Troops of push on arrow middle
 const drawTroops = (
   context: CanvasRenderingContext2D,
   font: string,
@@ -58,7 +58,7 @@ const drawTroops = (
 }
 
 /**
- * Engagements between two nations, width from the troops sent
+ * Engagements between two nations
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}
@@ -95,7 +95,7 @@ export const drawArrows = (context: CanvasRenderingContext2D, scene: ConcordatSc
 }
 
 /**
- * Round of the start area around the pointer while picking
+ * Start area round pointer
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}

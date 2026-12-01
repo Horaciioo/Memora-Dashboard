@@ -12,7 +12,7 @@ import { cn } from '@/utils/classnames'
 
 export interface MemoraTurnProps {
   text: string
-  // Same speaker as the line above: no name
+  // Same speaker no name
   isFollow?: boolean
   children?: ReactNode
 }

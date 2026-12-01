@@ -6,7 +6,7 @@ import type {
 import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 
 /**
- * Stored block document, ProseMirror JSON
+ * Stored block document
  * @typedef {Object} PageDocument
  * @property {string} type - Node type
  * @property {Record<string, unknown>} [attrs] - Node attributes
@@ -85,7 +85,7 @@ export interface PageDetail extends PageSummary {
   editorName: string | null
   // Someone else may open it
   isCollaborative: boolean
-  // Shared editing state, base64
+  // Shared editing state
   yState: string
 }
 
@@ -102,7 +102,7 @@ export interface PageShare {
   role: MemberRoleName | null
   name: string
   image: string | null
-  // Page the share sits on when inherited
+  // Inherited share page
   fromPage: PageCrumb | null
 }
 
@@ -161,7 +161,7 @@ export interface PageSearchHit {
 }
 
 /**
- * Admin registry row, never the content
+ * Admin registry row
  * @typedef {Object} PageRegistryRow
  */
 

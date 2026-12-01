@@ -3,7 +3,7 @@ import 'server-only'
 import { findOrphanFiles } from '@/core/services/system/files/FileService'
 import type { DbCheck } from '@/core/services/nexus/handlers/db/checks/types'
 
-// Hours before a file counts as orphan
+// Hours before orphan file
 const ORPHAN_AGE_HOURS = 24
 
 /**

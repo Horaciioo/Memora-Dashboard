@@ -14,7 +14,7 @@ const { totem } = GOLF_SCENE
 const { shadow } = totem
 
 /**
- * Segmented post rising & sinking on the hole clock, its shadow darkening before it rises
+ * Segmented post on hole clock
  * @param {Object} props - Totem
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours
@@ -44,7 +44,7 @@ export const GolfTotem = ({
     const now = clock()
     if (post.current)
       post.current.scale.y = Math.max(totem.floor, Math.min(1, wave(now) * totem.rise))
-    // A little ahead, so it warns
+    // A little ahead
     const soon = Math.max(0, Math.min(1, wave(now + entry.period * shadow.lead) * totem.rise))
     if (shade.current) shade.current.opacity = shadow.low + (shadow.high - shadow.low) * soon
   })

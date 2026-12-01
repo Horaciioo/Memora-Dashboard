@@ -18,7 +18,7 @@ export const TERRAIN_DEFENSE = Float64Array.from(
 export const INCOME_SCALE = 1_000_000
 
 /**
- * Scaled gold per second by terrain id
+ * Scaled gold per second by terrain
  * @type {Float64Array}
  */
 

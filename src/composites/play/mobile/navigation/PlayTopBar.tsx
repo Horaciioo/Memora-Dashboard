@@ -39,7 +39,7 @@ export interface PlayTopBarProps {
 }
 
 /**
- * Phone header of Play: own box (or the way back from a hub), friends, bell, settings
+ * Phone Play header
  * @param {PlayTopBarProps} props - Friends & tables
  * @return {JSX.Element | null}
  */
@@ -50,7 +50,7 @@ export const PlayTopBar = ({ friends, tables, presence, isLocked }: PlayTopBarPr
   const online = usePlayOnline().length
   const { entries, unread, markRead } = usePlayActivities()
   const BackIcon = ICONS.playPrevious
-  // Games fill the screen, the administration has its own room
+  // Games fill the screen
   if (path.startsWith(ROUTES.playSession('')) || path.startsWith(ROUTES.playAdmin)) return null
 
   const isHub = isPlayGameHubPath(path)

@@ -15,7 +15,7 @@ import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { ASSISTANT_STYLES, FLOATING_ADD_STYLES } from '@/declarations/ui/variants'
 
 /**
- * Creation of another page, with its page icon
+ * Creation of another page
  * @typedef {Object} ChatPick
  * @property {AssistantOffer} offer - Question & page
  * @property {IconName} icon - Page icon
@@ -41,8 +41,8 @@ export interface MemoraIntroProps {
 }
 
 /**
- * Memora types her welcome, then drops her questions
- * @param {MemoraIntroProps} props - Member, welcome, greeting, page creation & other questions
+ * Memora types her welcome
+ * @param {MemoraIntroProps} props - Member
  * @return {JSX.Element}
  */
 
@@ -140,7 +140,7 @@ export const MemoraIntro = ({
                 )
               })}
             </div>
-            {/* Height kept, nothing moves */}
+            {/* Height kept */}
             <p className={FLOATING_ADD_STYLES.chatPickHint} aria-hidden="true">
               {pointed}
             </p>

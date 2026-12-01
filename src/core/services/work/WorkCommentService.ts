@@ -21,7 +21,7 @@ import type { CommentView } from '@/types/content/comments'
 import type { FormValues } from '@/types/content/forms'
 
 /**
- * Kind named by a route, once the viewer may read it
+ * Kind named by a route
  * @param {string} kind - Route segment
  * @param {PermissionHelpers} access - Permission helpers
  * @return {WorkCommentKind} - Valid kind
@@ -36,11 +36,11 @@ export const commentKind = (kind: string, access: PermissionHelpers): WorkCommen
 }
 
 /**
- * Refuse a record the viewer cannot reach
+ * Refuse record viewer cannot reach
  * @param {WorkCommentKind} kind - Record kind
  * @param {string} id - Record identifier
  * @param {WorkViewer} viewer - Who reads
- * @param {() => Promise<AccessScope>} scope - Creator perimeter, read only when a kind needs it
+ * @param {() => Promise<AccessScope>} scope - Creator perimeter read when needed
  * @return {Promise<void>} - Throws when hidden
  */
 
@@ -65,7 +65,7 @@ const assertReachable = async (
 }
 
 /**
- * Read the remarks of one record, newest last
+ * Read the remarks of one record
  * @param {WorkCommentKind} kind - Record kind
  * @param {string} id - Record identifier
  * @return {Promise<CommentView[]>} - Remarks
@@ -75,7 +75,7 @@ const readComments = async (kind: WorkCommentKind, id: string): Promise<CommentV
   const rows = await prisma.workComment.findMany({
     where: { [WORK_COMMENT_KINDS[kind].column]: id },
     include: COMMENT_SHAPE,
-    // Pinned remarks lead, the rest keeps its order
+    // Pinned remarks lead
     orderBy: [{ pinnedAt: { sort: 'desc', nulls: 'last' } }, { createdAt: 'asc' }],
   })
 
@@ -83,7 +83,7 @@ const readComments = async (kind: WorkCommentKind, id: string): Promise<CommentV
 }
 
 /**
- * Read the remarks left on a record
+ * Read remarks left on record
  * @param {WorkCommentKind} kind - Record kind
  * @param {string} id - Record identifier
  * @param {WorkViewer} viewer - Who reads
@@ -133,7 +133,7 @@ export const addWorkComment = async (
 }
 
 /**
- * Where a mention left on a record leads
+ * Where mention on record leads
  * @param {WorkCommentKind} kind - Record kind
  * @param {string} id - Record identifier
  * @return {Promise<{ target: NotificationTargetName, targetId: string, subject: string } | null>} - Page of the record
@@ -197,7 +197,7 @@ export const removeWorkComment = async (
 ): Promise<CommentView[]> => {
   await assertReachable(kind, id, viewer, scope)
 
-  // The remark must sit on this record, own unless admin
+  // Remark sits on this record
   const { count } = await prisma.workComment.deleteMany({
     where: {
       id: commentId,
@@ -211,7 +211,7 @@ export const removeWorkComment = async (
 }
 
 /**
- * Pin a remark at the top of its thread, or let it go
+ * Pin remark atop thread
  * @param {WorkCommentKind} kind - Record kind
  * @param {string} id - Record identifier
  * @param {string} commentId - Remark identifier

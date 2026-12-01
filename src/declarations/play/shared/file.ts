@@ -10,7 +10,7 @@ import rewardsFile from '@/configurations/play/play/rewards.json'
 import tournamentFile from '@/configurations/play/play/tournament.json'
 import xpFile from '@/configurations/play/play/xp.json'
 
-// Play configuration, one file per system
+// Play configuration
 const file = {
   ...generalFile,
   xp: xpFile,

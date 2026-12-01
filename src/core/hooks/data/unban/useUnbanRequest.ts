@@ -33,17 +33,17 @@ const OUTCOMES: Partial<Record<UnbanActionName, string>> = {
 }
 
 /**
- * One request with its journal & the things that can be done to it
+ * Request journal & actions
  * @typedef {Object} UnbanRequestFile
  * @property {UnbanRequestDetail | undefined} detail - File once read
- * @property {ActivityEntry[]} history - Journal, newest first
+ * @property {ActivityEntry[]} history - Journal
  * @property {string | null} conflict - Words about a write that lost
  * @property {boolean} isSaving - Write in flight
  * @property {FieldIssue[]} issues - Rejections of the last write
  * @property {() => void} clearIssues - Forget the rejections
  * @property {() => void} dismissConflict - Hide the conflict banner
  * @property {(action: UnbanActionName, values?: Record<string, unknown>) => Promise<boolean>} act - Do one thing to the request
- * @property {(choice: 'FOR' | 'AGAINST') => Promise<void>} vote - Take a side, again to take it back
+ * @property {(choice: 'FOR' | 'AGAINST') => Promise<void>} vote - Take a side retakes to undo
  */
 
 export interface UnbanRequestFile {
@@ -59,8 +59,8 @@ export interface UnbanRequestFile {
 }
 
 /**
- * Drive one request, a lost write reads the file again & keeps what was typed
- * @param {string | null} id - Request identifier, null for none
+ * Drive one request
+ * @param {string | null} id - Request identifier
  * @return {UnbanRequestFile} - State & writes
  */
 
@@ -99,7 +99,7 @@ export const useUnbanRequest = (id: string | null): UnbanRequestFile => {
           if (!(error instanceof ApiClientError) || error.code !== ErrorCodes.ResourceConflict) {
             throw error
           }
-          // Lost write, the file is read again
+          // Lost write
           setConflict(error.message || UNBAN_COPY.conflictUnknown)
           await queryClient.invalidateQueries({ queryKey: QUERY_KEYS.unban })
 

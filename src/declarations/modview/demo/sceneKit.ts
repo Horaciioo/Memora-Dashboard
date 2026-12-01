@@ -4,7 +4,7 @@ import type { ModAct } from '@/types/live/actions'
 import type { ModViewState } from '@/types/live/modview'
 import { LivePlatforms } from '@/utils/constants/live/lives'
 
-// Fixed clock so a scene reads the same every time
+// Fixed clock for same scene
 export const SCENE_START = '2026-10-03T20:00:00.000Z'
 
 /**
@@ -64,7 +64,7 @@ export const beats = (start: number, gap: number, events: SceneEvent[]): SceneSt
   events.map((event, index) => ({ at: start + index * gap, event }))
 
 /**
- * Empty Twitch Mod View a scene starts from
+ * Empty Twitch Mod View start
  * @param {Partial<ModViewState>} [over] - Parts set by the scene
  * @return {ModViewState} - State
  */

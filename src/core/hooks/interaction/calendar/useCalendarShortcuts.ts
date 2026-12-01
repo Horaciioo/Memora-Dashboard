@@ -8,7 +8,7 @@ export interface CalendarShortcutHandlers {
   onToday: () => void
   onStep: (amount: number) => void
   onUnit: (unit: CalendarUnit) => void
-  // Missing when the viewer may not post entries
+  // Missing when viewer may not post
   onCreate?: () => void
 }
 
@@ -21,7 +21,7 @@ const UNIT_KEYS: Record<string, CalendarUnit> = {
 }
 
 /**
- * Read a key press aimed at a field or an open overlay
+ * Key press at field or overlay
  * @param {EventTarget | null} target - Element that took the key
  * @return {boolean} - Typing or inside an overlay
  */

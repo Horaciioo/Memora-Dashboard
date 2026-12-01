@@ -19,11 +19,11 @@ export type RecapBeatName =
 /**
  * How one kind of movement reads
  * @typedef {Object} RecapBeatOption
- * @property {RecapTierName} tier - Weight, an alert takes the one of its notification kind
- * @property {string} one - Line for a single actor, {who} stands for the names & **words** read first
+ * @property {RecapTierName} tier - Weight
+ * @property {string} one - Line for a single actor
  * @property {string} many - Line for several actors
- * @property {RecapSectionName} [section] - Part of its chapter it is told in
- * @property {boolean} [alone] - Always a line of its own, even beside others on the same record
+ * @property {RecapSectionName} [section] - Chapter part it is told in
+ * @property {boolean} [alone] - Always a line of its own
  */
 
 export interface RecapBeatOption {
@@ -79,7 +79,7 @@ export const RECAP_BEATS: Record<RecapBeatName, RecapBeatOption> = {
 }
 
 /**
- * How one tally reads, the count leading
+ * How one tally reads
  * @typedef {Object} RecapFigureOption
  * @property {Tone} tone - Colour
  * @property {string} one - Singular
@@ -102,7 +102,7 @@ export const RECAP_FIGURES: Record<string, RecapFigureOption> = {
 }
 
 /**
- * Word that leads into the record title after the verb of an alert
+ * Alert title lead word
  * @type {Record<string, string>}
  */
 

@@ -14,7 +14,7 @@ export interface MobileInfoTickerProps {
 }
 
 /**
- * Thin banner under the suggestions while something is pinned or voted on, its message runs right to left
+ * Thin banner under suggestions
  * @param {MobileInfoTickerProps} props - Banner props
  * @return {JSX.Element | null}
  */

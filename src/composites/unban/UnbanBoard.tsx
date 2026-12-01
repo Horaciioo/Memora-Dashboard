@@ -24,8 +24,8 @@ const TAB_PARAM = ['tab', 'youtuber'] as const
 const TABS = { requests: 'requests', form: 'form' } as const
 
 /**
- * Tabs of the Déban. page, the open one lives in the address
- * @param {UnbanBoardProps} props - Perimeter, rights & the switch of the public side
+ * Tabs of the Déban. page
+ * @param {UnbanBoardProps} props - Perimeter
  * @return {JSX.Element}
  */
 
@@ -33,7 +33,7 @@ export const UnbanBoard = ({ creators, initialRequestId, canManage }: UnbanBoard
   const { values, set } = useUrlParams(TAB_PARAM)
   useUnbanSignal()
 
-  // Link follows the creator filter of the list, the first one otherwise
+  // Link follows list creator filter
   const linked = creators.find((creator) => creator.value === values.youtuber) ?? creators[0]
 
   const items: TabItem[] = [
@@ -42,7 +42,7 @@ export const UnbanBoard = ({ creators, initialRequestId, canManage }: UnbanBoard
   ]
   const tab = items.find((item) => item.value === values.tab)?.value ?? TABS.requests
 
-  // The page of one person replaces the tabs
+  // Person page replaces tabs
   if (initialRequestId) {
     return <RequestDetail id={initialRequestId} creators={creators} />
   }

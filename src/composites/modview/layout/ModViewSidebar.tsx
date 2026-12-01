@@ -31,36 +31,36 @@ import { cn } from '@/utils/classnames'
 export interface ModViewSidebarProps {
   // Opens the settings box
   onSettings: () => void
-  // Teammates to follow, for the seats that may
+  // Teammates to follow
   team?: {
     liveId: string
     tools: TeamTools
     focuses: LiveFocusView[]
     coordinatorIds: string[]
-    // Seat the viewer holds, tints the glyph
+    // Seat the viewer holds
     viewerRole: TeamRole | null
     canReinforce: boolean
-    // Internal chat, kept off outside a real live
+    // Internal chat
     chat: { viewerId: string; seats: MentionSeats; isLocked?: boolean }
   }
-  // Live left through the exit, which asks whether they stop moderating
+  // Live left through the exit
   leaveLiveId?: string
-  // Live the responsables may close from here
+  // Live responsables may close here
   endLiveId?: string
-  // Unban requests, opened from their glyph, Twitch only
+  // Unban requests
   unban?: {
     requests: UnbanRequest[]
     onOpen: (requestId: string | null) => void
-    // Puts the desk away, the Mod View comes back
+    // Puts the desk away
     onClose: () => void
   }
-  // Creator whose live it is, shown at the top
+  // Creator whose live it is
   creator?: { name: string; avatar: string | null }
   // Other creator workspaces
   creators?: ModViewCreator[]
-  // Moderator signed in, shown at the bottom
+  // Moderator signed in
   viewer?: { name: string; avatar: string | null }
-  // Chat audience, opened from its glyph
+  // Chat audience
   audience: { community: ModViewState['community']; onPick: (chatter: Chatter) => void }
 }
 
@@ -70,7 +70,7 @@ type SidebarPanel = 'team' | 'chat' | 'community' | 'unban'
 const HIDDEN_GROUPS: (keyof ModViewState['community'])[] = ['broadcaster', 'moderators']
 
 /**
- * Icons on the left of the Mod View: the way out, the team, & the settings
+ * Mod View left icons
  * @param {ModViewSidebarProps} props - Sidebar props
  * @return {JSX.Element}
  */
@@ -88,7 +88,7 @@ export const ModViewSidebar = ({
 }: ModViewSidebarProps) => {
   const [open, setOpen] = useState<SidebarPanel | null>(null)
   const [isCreatorPickerOpen, setCreatorPickerOpen] = useState(false)
-  // Drawer lives out of the panels: a click in it must not count as outside
+  // Drawer outside panels no outside click
   const [isReinforcing, setReinforcing] = useState(false)
   const rootRef = useRef<HTMLElement>(null)
   const ExitIcon = ICONS.signOut
@@ -97,7 +97,7 @@ export const ModViewSidebar = ({
 
   useOutsideDismiss(open !== null, rootRef, () => setOpen(null))
 
-  // Another glyph puts the unban desk away
+  // Another glyph puts desk away
   const toggle = (panel: SidebarPanel) => {
     unban?.onClose()
     setOpen(open === panel ? null : panel)

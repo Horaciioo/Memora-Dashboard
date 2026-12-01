@@ -31,7 +31,7 @@ const liveInScope = async (liveId: string, scope: AccessScope) => {
 }
 
 /**
- * Past sanctions of a viewer on the creator's channel
+ * Past viewer sanctions on channel
  * @param {string} liveId - Live the view opens on
  * @param {string} viewerId - Platform user identifier of the viewer
  * @param {AccessScope} scope - Reader perimeter
@@ -77,7 +77,7 @@ export const viewerSanctions = async (
 }
 
 /**
- * Activity of one moderator on a live: gestures, time, roll-call, leave
+ * Moderator activity on live
  * @param {string} liveId - Live
  * @param {string} accountId - Moderator
  * @param {AccessScope} scope - Reader perimeter
@@ -143,7 +143,7 @@ export const inspectModerator = async (
 }
 
 /**
- * Rungs already applied to the viewers of a creator's channel, across its lives
+ * Rungs applied to creator viewers
  * @param {string} youtuberId - Creator
  * @return {Promise<PanelMemory>} - Memory
  */
@@ -170,7 +170,7 @@ export const readPanelMemory = async (youtuberId: string): Promise<PanelMemory> 
       {}
     )
   } catch (error) {
-    // The log table may not be migrated yet
+    // Log table maybe not migrated yet
     logger.warn('[lives] panel memory unavailable', error instanceof Error ? error.message : '')
     return {}
   }

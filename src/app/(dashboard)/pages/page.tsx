@@ -8,7 +8,7 @@ import { PAGE_STYLES } from '@/declarations/ui/variants'
 export const metadata: Metadata = { title: PAGES_COPY.title }
 
 /**
- * Private space: templates, own & shared pages, search
+ * Private space & shared pages
  * @return {Promise<JSX.Element>} - Index
  */
 

@@ -14,7 +14,7 @@ export interface StopGoPickProps {
 }
 
 /**
- * Good draw: both cards side by side, a click keeps one & the other goes to the discard
+ * Good draw cards side by side
  * @param {StopGoPickProps} props - Choice
  * @return {JSX.Element}
  */

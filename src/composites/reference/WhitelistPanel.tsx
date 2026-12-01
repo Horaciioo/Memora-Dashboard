@@ -19,7 +19,7 @@ export interface WhitelistPanelProps {
 }
 
 /**
- * Whitelist of Memora Intelligence: ranks admitted by default, listed members an admin edits
+ * Memora Intelligence whitelist
  * @param {WhitelistState} initial - List resolved server-side
  * @param {boolean} canManage - Viewer sits at admin level
  * @return {JSX.Element}

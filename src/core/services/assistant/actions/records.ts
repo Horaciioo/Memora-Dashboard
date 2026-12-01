@@ -75,7 +75,7 @@ const hitsOf = async (
 }
 
 /**
- * Find hits, typos included
+ * Find hits
  * @param {string} name - Typed name
  * @param {RecordFamily} family - Searched family
  * @param {ResolverContext} context - Resolver context
@@ -118,7 +118,7 @@ const openHit = (
   })
 
 /**
- * Pick the record a name points at, or ask which
+ * Record name points at
  * @param {ResolverContext} context - Resolver context
  * @param {AssistantIntentName} intent - Recognised intent
  * @param {RecordFamily} family - Searched family

@@ -17,7 +17,7 @@ export const POST = createProtectedRoute({
   permission: Permissions.ReferenceManage,
   descriptor: { summary: 'Add a channel to a creator', tags: ['reference'] },
   handler: async ({ params, raw, session, access }) => {
-    // The channel decides whose chat the Mod View acts on
+    // Channel decides Mod View acts
     if (!access.isAdmin) throw forbidden()
 
     const platform = Object.values(LivePlatforms).find((known) => known === raw.platform)

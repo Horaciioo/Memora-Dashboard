@@ -1,12 +1,12 @@
 /**
- * What a feature is in the console
+ * Console feature detail
  * @type {'page' | 'subpage' | 'game' | 'system'}
  */
 
 export type FeatureKind = 'page' | 'subpage' | 'game' | 'system'
 
 /**
- * Console sections, in display order
+ * Console sections
  * @type {'everyday' | 'team' | 'work' | 'twitch' | 'discord' | 'training' | 'play' | 'tools' | 'administration'}
  */
 
@@ -31,16 +31,16 @@ export type FeatureGroup = 'games' | 'tables' | 'social' | 'progress'
 /**
  * One thing Memora can switch off
  * @typedef {Object} FeatureDefinition
- * @property {string} key - Dotted identifier, a child extends its parent's
+ * @property {string} key - Dotted identifier
  * @property {string} label - Display name
  * @property {string} description - What it covers
  * @property {FeatureKind} kind - Nature
- * @property {string} [parent] - Feature it sits under, closing the parent closes it
- * @property {FeatureSection} [section] - Console section, on top-level entries only
+ * @property {string} [parent] - Feature it sits under
+ * @property {FeatureSection} [section] - Console section
  * @property {FeatureGroup} [group] - Family among its siblings
- * @property {string[]} [routes] - Screen path prefixes, * stands for one segment
- * @property {string[]} [api] - Endpoint path prefixes, * stands for one segment
- * @property {boolean} [locked] - Stays on so the console never locks itself out
+ * @property {string[]} [routes] - Screen path prefixes
+ * @property {string[]} [api] - Endpoint path prefixes
+ * @property {boolean} [locked] - Stays on so console cannot lock
  */
 
 export interface FeatureDefinition {

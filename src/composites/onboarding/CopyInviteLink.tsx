@@ -12,7 +12,7 @@ export interface CopyInviteLinkProps {
 }
 
 /**
- * Copy the public form link of an open invitation
+ * Copy public invitation form link
  * @param {string} token - Link token
  * @param {ButtonVariant} [variant] - Button shape
  * @return {JSX.Element}

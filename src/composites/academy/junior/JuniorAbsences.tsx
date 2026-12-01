@@ -11,7 +11,7 @@ import { endOfDay } from '@/utils/format/time/days'
 import { formatDayRange } from '@/utils/format/time/dates'
 
 /**
- * Absences the junior declared, for their referent
+ * Absences the junior declared
  * @return {JSX.Element}
  */
 

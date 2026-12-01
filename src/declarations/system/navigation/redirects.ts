@@ -10,9 +10,9 @@ export interface LegacyRedirect {
   destination: string
 }
 
-// Nested pages first, so the broad prefix never swallows them
+// Nested pages first
 const NESTED: LegacyRedirect[] = [
-  // Pictures already stored under the old address
+  // Pictures under old address
   { source: '/api/fichiers/:id', destination: '/api/files/:id' },
   { source: '/api/connexion/twitch/retour', destination: '/api/login/twitch/callback' },
   { source: '/api/connexion/youtube/retour', destination: '/api/login/youtube/callback' },
@@ -40,7 +40,7 @@ const NESTED: LegacyRedirect[] = [
   { source: '/systeme/stockage', destination: '/system/storage' },
 ]
 
-// Top-level pages, children keep their path
+// Top-level pages
 const ROOTS: Record<string, string> = {
   '/connexion': '/login',
   '/confidentialite': '/privacy',

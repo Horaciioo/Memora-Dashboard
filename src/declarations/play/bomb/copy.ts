@@ -32,7 +32,7 @@ export const BOMB_MISS_COPY = {
 export type BombMissReason = keyof typeof BOMB_MISS_COPY
 
 /**
- * Feed lines of a Bomb Party game
+ * Feed lines of Bomb Party
  * @type {Record<string, string>}
  */
 
@@ -43,7 +43,7 @@ export const BOMB_FEED_COPY = {
 } as const
 
 /**
- * Setup drawer of a new Bomb Party game
+ * New Bomb Party setup drawer
  * @type {Record<string, string>}
  */
 
@@ -83,7 +83,7 @@ export const BOMB_SETUP_COPY = {
 } as const
 
 /**
- * Rules drawer of a Bomb Party game
+ * Bomb Party rules drawer
  * @type {Record<string, string>}
  */
 
@@ -99,7 +99,7 @@ export const BOMB_RULES_COPY = {
 } as const
 
 /**
- * Ground class of the Bomb Party hub
+ * Ground class of Bomb Party hub
  * @type {Object}
  */
 

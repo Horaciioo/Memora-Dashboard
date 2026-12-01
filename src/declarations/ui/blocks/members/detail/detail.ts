@@ -12,23 +12,23 @@ import {
  */
 
 export const DETAIL_BLOCK = {
-  // Two properties side by side from the narrowest screen
+  // Two properties side by side
   grid: `grid grid-cols-2 ${PROPERTY_SPACING.rows} ${PROPERTY_SPACING.columns}`,
   // Three on one line from md
   gridInline: `grid grid-cols-2 md:grid-cols-3 ${PROPERTY_SPACING.rows} ${PROPERTY_SPACING.columns}`,
   entry: `flex min-w-0 flex-col ${PROPERTY_SPACING.within}`,
   stack: `flex flex-col ${PROPERTY_SPACING.rows}`,
-  // Side by side on a phone, one column from md
+  // Side by side on a phone
   stackPaired: `grid grid-cols-2 ${PROPERTY_SPACING.columns} md:flex md:flex-col ${PROPERTY_SPACING.rows}`,
   // Long text runs edge to edge
   entryWide: `flex min-w-0 flex-col col-span-2 ${PROPERTY_SPACING.within}`,
   label: PROPERTY_LABEL,
   value: `text-sm break-words ${PROPERTY_VALUE}`,
   empty: `text-sm ${EMPTY_VALUE}`,
-  // Read value that opens its editor on click
+  // Read value opens editor on click
   editable:
     '-mx-1.5 -my-0.5 cursor-pointer rounded-[var(--radius-sm)] px-1.5 py-0.5 transition-colors hover:bg-[var(--color-surface)]',
-  // Same box while its editor is open
+  // Same box while editor open
   editing: `relative ${EDITING_MARK}`,
 } as const
 

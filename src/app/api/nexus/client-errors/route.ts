@@ -9,7 +9,7 @@ export const POST = createProtectedRoute({
     const reports = readClientErrors(raw, Number(request.headers.get('content-length') ?? 0))
     if (!reports) throw invalidInput([{ field: 'errors', message: 'Rapport illisible' }])
 
-    // Browser reports are warnings, nothing there is trusted
+    // Browser reports are warnings
     for (const report of reports) {
       await recordError({
         severity: 'WARNING',

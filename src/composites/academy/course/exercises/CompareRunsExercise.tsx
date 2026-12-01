@@ -23,7 +23,7 @@ interface RunStageProps {
   guide: GuideStep[] | undefined
   label: string
   onOver?: () => void
-  // Replay button in the middle once over
+  // Replay button middle once over
   replayable?: boolean
 }
 
@@ -36,7 +36,7 @@ interface RunStageProps {
 const RunStage = ({ run, guide, label, onOver, replayable }: RunStageProps) => {
   const { state, controls } = useDiscordScene(run.scene.initial, run.scene.steps)
 
-  // Tell the parent once every beat played
+  // Tell parent once beats played
   useEffect(() => {
     if (!controls.isOver || !onOver) return
     const timer = window.setTimeout(onOver, RUN_GAP_MS)
@@ -68,7 +68,7 @@ const RunStage = ({ run, guide, label, onOver, replayable }: RunStageProps) => {
 }
 
 /**
- * Several runs of one ticket played one after the other
+ * Ticket runs played in turn
  * @param {ExerciseViewProps} props - Block
  * @return {JSX.Element}
  */

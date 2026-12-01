@@ -1,11 +1,10 @@
 /**
- * Glass lenses of the Écho hub, card & tile
- * Symbols sit in lens units, -1 to 1 from the centre
+ * Glass lenses of the Écho hub
  * @type {object}
  */
 
 export const ECHO_BANNER = {
-  // Glyph drawn on a 34 unit box around 0 0
+  // Glyph on 34 unit box
   glyphs: {
     star: 'M0 -17L4.7 -6.5L16.2 -5.3L7.6 2.5L10 13.8L0 8L-10 13.8L-7.6 2.5L-16.2 -5.3L-4.7 -6.5Z',
     drop: 'M0 -16C6 -6 11 0 11 6A11 11 0 0 1 -11 6C-11 0 -6 -6 0 -16Z',
@@ -51,7 +50,7 @@ export const ECHO_BANNER = {
   ripple: {
     // Pixels walked before a new ring
     step: 70,
-    // Ring life, in ms, & rings alive at once
+    // Ring life
     life: 1800,
     max: 14,
   },

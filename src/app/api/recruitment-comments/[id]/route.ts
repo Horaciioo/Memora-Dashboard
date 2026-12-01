@@ -10,7 +10,7 @@ export const PATCH = createProtectedRoute({
   permission: Permissions.RecruitmentCandidateWrite,
   descriptor: { summary: 'Pin or unpin a remark of a candidate', tags: ['recruitment'] },
   handler: async ({ params, raw, scope }) => {
-    // Only a candidate remark rides the rail
+    // Only candidate remark rides rail
     if ((await commentSubject(params.id)) !== 'candidate') throw notFound()
 
     const candidate = await pinComment(params.id, raw.pinned === true, await scope())

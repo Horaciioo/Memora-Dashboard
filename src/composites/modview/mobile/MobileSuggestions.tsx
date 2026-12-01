@@ -12,7 +12,7 @@ import { MODVIEW_MOBILE, MODVIEW_VERDICT } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Suggestions as small tags above the chat, a touch opens the one it stands for
+ * Suggestions tags above chat
  * @param {SuggestionListProps} props - Same props as the desktop list
  * @return {JSX.Element | null}
  */

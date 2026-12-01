@@ -2,7 +2,7 @@ import { APP_ENVIRONMENT } from '@/declarations/system/infrastructure/environmen
 import { COLOR_VISION_REGISTRY } from '@/declarations/access/preferences'
 import { SPLASH_FLAGS, SPLASH_STORAGE_KEY } from '@/declarations/ui/decor/splash'
 
-// Dev replays the splash on every refresh
+// Dev replays splash on each refresh
 const SPLASH_GATE =
   APP_ENVIRONMENT === 'dev' ? 'true' : `!sessionStorage.getItem('${SPLASH_STORAGE_KEY}')`
 
@@ -44,7 +44,7 @@ export interface ThemeScriptProps {
  */
 
 export const ThemeScript = ({ nonce }: ThemeScriptProps) => {
-  // Client renders skip it, React 19 warns on a script it would never run
+  // Client renders skip it
   if (typeof window !== 'undefined') return null
 
   return <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

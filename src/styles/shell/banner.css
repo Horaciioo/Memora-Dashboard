@@ -10,7 +10,7 @@ body {
   }
 }
 
-/* Shade at the foot, keeps the title legible */
+/* Foot shade keeps title legible */
 .banner-shade::after {
   content: '';
   position: absolute;

@@ -16,21 +16,21 @@ const pageSize = readInteger(notifications.pageSize, {
 
 export const NOTIFICATION_SETTINGS = {
   pageSize,
-  // Quiet time between two rings of the bell
+  // Quiet time between bell rings
   ringGapMs: readInteger(notifications.ringGapMs, {
     path: 'system/notifications.ringGapMs',
     fallback: 30000,
     min: 1000,
     max: 3_600_000,
   }),
-  // Rows per page of the notifications page
+  // Notifications rows per page
   listSize: readInteger(notifications.listSize, {
     path: 'system/notifications.listSize',
     fallback: 10,
     min: 1,
     max: pageSize,
   }),
-  // Hours an unread notification waits before it counts as read
+  // Hours before unread counts as read
   unreadExpiryHours: readInteger(notifications.unreadExpiryHours, {
     path: 'system/notifications.unreadExpiryHours',
     fallback: 24,

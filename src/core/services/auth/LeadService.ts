@@ -37,9 +37,9 @@ export const readAnchors = async (youtuberId: string): Promise<LeadAnchor[]> => 
 }
 
 /**
- * Administration of one creator: every Admin & Responsable attached to it or anchored on it
+ * Admin & Responsable of creator
  * @param {string} youtuberId - Creator identifier
- * @return {Promise<LeadAnchor[]>} - Admins first, then responsables
+ * @return {Promise<LeadAnchor[]>} - Admins first
  */
 
 export const readAdministration = async (youtuberId: string): Promise<LeadAnchor[]> => {
@@ -149,7 +149,7 @@ export const replaceAnchors = async (
   const wanted = [...new Set(accountIds)]
   await assertEncadrement(wanted)
 
-  // Anchors are rebuilt in one go so a half-written perimeter never becomes readable
+  // Anchors rebuilt at once for perimeter
   await prisma.$transaction([
     prisma.youtuberLead.deleteMany({
       where: { youtuberId, accountId: { notIn: wanted.length > 0 ? wanted : [''] } },
@@ -167,9 +167,9 @@ export const replaceAnchors = async (
 }
 
 /**
- * Change the level of an anchored responsable
+ * Change level of anchored responsable
  * @param {string} accountId - Account identifier
- * @param {MemberRoleName} role - Wanted level, encadrement only
+ * @param {MemberRoleName} role - Wanted level
  * @return {Promise<void>} - Saved
  */
 
@@ -181,7 +181,7 @@ export const setLeadRole = async (accountId: string, role: MemberRoleName): Prom
     select: { discordId: true, role: true },
   })
 
-  // The root keeps its level, a Moderateur is no anchor
+  // The root keeps its level
   if (
     !account ||
     isRootIdentity(account.discordId) ||

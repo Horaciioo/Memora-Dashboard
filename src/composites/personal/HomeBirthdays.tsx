@@ -14,7 +14,7 @@ export interface HomeBirthdaysProps {
 }
 
 /**
- * Coming birthdays one after the other, each leading to the calendar with only birthdays on
+ * Coming birthdays one after the other
  * @param {HomeBirthday[]} birthdays - Coming birthdays
  * @return {JSX.Element}
  */

@@ -13,8 +13,8 @@ export interface PlayPosterArtProps {
 }
 
 /**
- * Tall poster illustration of a game, arcade box art
- * @param {PlayPosterArtProps} props - Game, secrecy & frame
+ * Tall poster illustration of a game
+ * @param {PlayPosterArtProps} props - Game
  * @return {JSX.Element}
  */
 

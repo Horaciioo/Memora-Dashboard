@@ -9,7 +9,7 @@ import {
 } from '@/core/services/academy/AcademyService'
 import { Permissions } from '@/utils/constants/access/permissions'
 
-// A junior never reads the objectives set for them
+// Junior never reads their objectives
 export const GET = createProtectedRoute({
   permission: Permissions.AcademyRead,
   descriptor: { summary: 'Read the personal objectives of a junior', tags: ['academy'] },

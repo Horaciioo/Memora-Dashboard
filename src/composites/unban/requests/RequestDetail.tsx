@@ -37,7 +37,7 @@ export interface RequestDetailProps {
   creators: FieldOption[]
 }
 
-// Decisions that ask for a word first, & the action each one runs
+// Decisions asking a word first
 const DRAWER_ACTIONS: Record<DecisionKind, UnbanActionName> = {
   accept: UnbanActions.Accept,
   refuse: UnbanActions.Refuse,
@@ -51,7 +51,7 @@ interface ActionButton {
   kind?: DecisionKind
 }
 
-// Actions that close the file, shown at its foot
+// Actions that close the file
 const DECISIONS: UnbanActionName[] = [UnbanActions.Accept, UnbanActions.Refuse]
 
 // Buttons in display order
@@ -77,7 +77,7 @@ const BUTTONS: ActionButton[] = [
 ]
 
 /**
- * File of one request: who, what they wrote, what the team did
+ * Request file who & what
  * @param {RequestDetailProps} props - Request & perimeter
  * @return {JSX.Element | null}
  */
@@ -92,7 +92,7 @@ export const RequestDetail = ({ id, creators }: RequestDetailProps) => {
 
   const status = UNBAN_STATUS_REGISTRY.get(detail.status)
   const creator = creators.find((option) => option.value === detail.youtuberId)
-  // The server only lists what it would accept
+  // Server lists only accepted items
   const allowed = new Set<UnbanActionName>(detail.actions)
 
   const run = ({ action, kind }: ActionButton) => {

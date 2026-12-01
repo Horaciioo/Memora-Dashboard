@@ -22,7 +22,7 @@ import { MODVIEW_ACTION_EDITOR, OFFENSE_SHEET } from '@/declarations/ui/variants
 import { useMenu } from '@/managers/front-end'
 import { cn } from '@/utils/classnames'
 
-// Glyph of a row, in the tone of its kind
+// Glyph of a row
 const KindIcon = ({
   icon,
   colour,
@@ -44,7 +44,7 @@ const KindIcon = ({
 }
 
 /**
- * Settings page where a moderator composes their sanction buttons
+ * Sanction buttons settings page
  * @return {JSX.Element}
  */
 

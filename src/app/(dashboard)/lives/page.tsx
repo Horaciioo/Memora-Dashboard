@@ -12,7 +12,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 export const metadata: Metadata = { title: LIVE_COPY.title }
 
 /**
- * Lives announced or running in the member's perimeter
+ * Lives announced or running in perimeter
  * @return {Promise<JSX.Element>} - Live en cours page
  */
 
@@ -31,11 +31,11 @@ export default async function LivesPage({
     readLiveHub(perimeter, session.id),
     listOpenLives(perimeter, session.id, session.permissions),
     listRecentLives(perimeter, session.id, session.permissions),
-    // Past lives shown on demand: all for the Bilan readers, the ones coordinated for the others
+    // Past lives shown on demand
     listPastLives(perimeter, session.id, session.permissions, LIVE_HUB.recentCount, !canReadLogs),
   ])
 
-  // The creator on air opens first, the Mod View hangs under Lives in the rail
+  // The creator on air opens first
   const onAir = lives.find((live) => live.status === LiveStatuses.Live)?.youtuber.id
 
   return (

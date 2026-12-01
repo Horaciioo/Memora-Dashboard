@@ -10,7 +10,7 @@ import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import { useMenu } from '@/managers/front-end'
 
 /**
- * Timeline of the session, level with the first box: right click edits a step
+ * Timeline of the session
  * @return {JSX.Element}
  */
 

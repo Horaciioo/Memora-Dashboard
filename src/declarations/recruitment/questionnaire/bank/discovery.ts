@@ -1,7 +1,7 @@
 import type { QuestionDefinition } from '@/declarations/recruitment/questionnaire/types'
 import { RecruitmentPlatforms } from '@/utils/constants/organisation/recruitment'
 
-// Pause hint shared by the sensitive questions
+// Pause hint for sensitive questions
 const SENSITIVE_HINT =
   'Sujet sensible : il n’est jamais obligé de répondre et peut passer à autre chose à tout moment.'
 

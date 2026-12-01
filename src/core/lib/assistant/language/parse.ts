@@ -130,7 +130,7 @@ const titleWords = (tokens: AssistantToken[], used: Set<number>, colon: number):
  */
 
 const readTask = (text: string, tokens: AssistantToken[], used: Set<number>, today: string) => {
-  // Opening words stay out of the title
+  // Opening words stay out of title
   const lead = Math.max(...used)
   for (let index = 0; index < lead; index += 1) used.add(index)
 
@@ -164,7 +164,7 @@ const readTask = (text: string, tokens: AssistantToken[], used: Set<number>, tod
   }
 }
 
-// Intents that act on one field of a record
+// Intents acting on one record field
 const EDITS = [
   'postponeTask',
   'assignTask',
@@ -251,7 +251,7 @@ const readSubject = (
 }
 
 /**
- * What the reader knows beyond the words
+ * What reader knows beyond words
  * @typedef {Object} ParseOptions
  * @property {string} [pathname] - Page on screen
  * @property {AssistantIntentName | null} [intent] - Intent the member picked between rivals
@@ -279,7 +279,7 @@ export const parseCommand = (
   const reading = detectIntent(tokens, pathname)
   const rivals = reading?.rivals ?? []
 
-  // The member settled a tie, only a rival can be chosen
+  // The member settled a tie
   const chosen = picked
     ? scoreIntents(tokens, pathname).find((entry) => entry.intent === picked)
     : null

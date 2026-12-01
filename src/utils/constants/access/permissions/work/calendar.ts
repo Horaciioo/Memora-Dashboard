@@ -7,7 +7,7 @@ export const CALENDAR_PERMISSIONS = {
   CalendarManage: 'calendar:manage',
 } as const
 
-// Calendar permission catalogue, root first
+// Calendar permission catalogue
 export const CALENDAR_PERMISSION_LIST: PermissionMeta[] = [
   {
     name: CALENDAR_PERMISSIONS.CalendarRead,

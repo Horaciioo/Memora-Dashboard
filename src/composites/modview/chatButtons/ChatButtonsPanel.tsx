@@ -11,7 +11,7 @@ import {
 } from '@/declarations/ui/variants'
 
 /**
- * Settings page where a moderator composes their chat buttons
+ * Chat buttons settings page
  * @param {Object} props - Page props
  * @param {string | null} props.channel - Live channel
  * @return {JSX.Element}

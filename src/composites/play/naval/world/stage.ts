@@ -9,11 +9,11 @@ import { NAVAL_MAPS } from '@/declarations/play/naval/maps'
 import type { NavalMapMeta } from '@/declarations/play/naval/maps'
 import { SECOND_MS } from '@/utils/constants/time'
 
-// Pixels of the bed worked out across, the rest stretched
+// Pixels of bed worked out
 const BED_PX = 320
 // Pixels of a light sprite
 const SPRITE_PX = 64
-// Seconds of a blink, share lit, flaps per second
+// Seconds of a blink
 const BLINK_S = 1.8
 const BLINK_LIT = 0.18
 const FLAPS = 2.4
@@ -23,11 +23,11 @@ const EMBERS = 6
 const EMBER_S = 3.2
 
 /**
- * Map drawn around the sea of a game
+ * Map around game sea
  * @typedef {Object} StageWorld
  * @property {string} key - Changes when the picture does
- * @property {(frame: OceanFrame) => void} paintStill - Water & decor, into the still layer
- * @property {(frame: OceanFrame) => void} paintLife - Moving things, lights & birds, every frame
+ * @property {(frame: OceanFrame) => void} paintStill - Water & decor still layer
+ * @property {(frame: OceanFrame) => void} paintLife - Moving things every frame
  */
 
 export interface StageWorld {
@@ -40,7 +40,7 @@ export interface StageWorld {
 const sprites = new Map<string, HTMLCanvasElement>()
 
 /**
- * Soft round light of a colour, drawn once
+ * Soft round light of a colour
  * @param {string} colour - Light colour
  * @return {HTMLCanvasElement} - Sprite
  */
@@ -67,10 +67,10 @@ const spriteOf = (colour: string): HTMLCanvasElement => {
 }
 
 /**
- * Strength of a living light at a moment
+ * Living light strength
  * @param {DecorLight} light - Light
  * @param {number} seconds - Clock
- * @param {number} index - Light rank, keeps them out of step
+ * @param {number} index - Light rank
  * @return {number} - Zero to one
  */
 
@@ -118,9 +118,9 @@ const paintEmbers = (
 }
 
 /**
- * Birds gliding in rings over the decor, wings beating
+ * Birds gliding over decor
  * @param {CanvasRenderingContext2D} pen - Pen in squares
- * @param {Object} view - Board, map & clock
+ * @param {Object} view - Board
  * @return {void}
  */
 
@@ -160,7 +160,7 @@ const paintBirds = (
 }
 
 /**
- * Board fitted to the frame of a sea, in the pixels of its canvas
+ * Board fitted to sea frame
  * @param {WorldBoard} board - Board
  * @param {OceanFrame} frame - Frame of the sea
  * @return {{ scale: number; x: number; y: number }} - Fit
@@ -173,7 +173,7 @@ const fitOf = (board: WorldBoard, { cell, left, top, ratio }: OceanFrame) => ({
 })
 
 /**
- * A map ready to stand around the sea of a game
+ * Map ready around game sea
  * @param {string} id - Map key
  * @param {DecorPainters} painters - Painters of its pieces
  * @return {StageWorld} - World
@@ -183,7 +183,7 @@ export const stageWorld = (id: string, painters: DecorPainters): StageWorld => {
   const map = NAVAL_MAPS.has(id) ? NAVAL_MAPS.get(id) : NAVAL_MAPS.list[0]
   const board = boardOf(map.look, map.theatre.size)
   const lights: DecorLight[] = []
-  // Under the water, then on it
+  // Under the water
   let deep: DecorActor[] = []
   let surface: DecorActor[] = []
 
@@ -201,7 +201,7 @@ export const stageWorld = (id: string, painters: DecorPainters): StageWorld => {
       isGame: true,
       step,
       light: (light) => lights.push(light),
-      // A still sea keeps them in the picture
+      // Still sea keeps them in picture
       live: frame.life ? (actor) => moving.push(actor) : undefined,
     })
     const ordered = orderActors(moving)
@@ -215,7 +215,7 @@ export const stageWorld = (id: string, painters: DecorPainters): StageWorld => {
     const seconds = now / SECOND_MS
     ctx.save()
     ctx.transform(cell, 0, 0, cell, left - board.left * cell, top - board.top * cell)
-    // Fish swim under the grid, under ships & marks
+    // Fish swim under the grid
     paintActors(ctx, { actors: deep, seconds, life })
     ctx.beginPath()
     ctx.rect(-board.width, -board.height, board.width * 3, board.height * 3)

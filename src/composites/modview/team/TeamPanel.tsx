@@ -33,9 +33,9 @@ export interface TeamPanelProps {
   focuses: LiveFocusView[]
   // Members coordinating right now
   coordinatorIds: string[]
-  // Viewer may call members from outside the team
+  // Viewer calls outside members
   canReinforce: boolean
-  // Opens the reinforcement drawer, kept outside this panel
+  // Opens the reinforcement drawer
   onReinforce: () => void
 }
 
@@ -43,18 +43,18 @@ interface TeamMemberProps {
   member: LivePerson
   tools: TeamTools
   isOnline: boolean
-  // Present on the roll-call, the only ones a Focus can follow
+  // Present on the roll-call
   isPresent: boolean
   // Coordinating right now
   isCoordinator: boolean
-  // ISO hour planned, coordinators & Responsables only
+  // ISO hour planned
   plannedFrom: string | null
-  // ISO arrival in the Mod View, none when not connected
+  // ISO arrival in the Mod View
   arrivedAt: string | null
 }
 
 /**
- * One teammate: click or right click for Focus & Inspect Mod
+ * Teammate Focus & Inspect menu
  * @param {TeamMemberProps} props - Member props
  * @return {JSX.Element}
  */
@@ -70,7 +70,7 @@ const TeamMember = ({
 }: TeamMemberProps) => {
   const now = useClock()
   const role = roleOf(member.rank, isCoordinator)
-  // Only a connected member can be followed
+  // Only connected member followed
   const handlers = useActionMenu(
     memberMenu(member, {
       ...tools,
@@ -119,7 +119,7 @@ const TeamMember = ({
 }
 
 /**
- * Teammates of the live, with the Focus gestures on a click or a right click
+ * Teammates of the live
  * @param {TeamPanelProps} props - Panel props
  * @return {JSX.Element}
  */
@@ -160,7 +160,7 @@ export const TeamPanel = ({
     )
   }
 
-  // Connected first, then Admins above Responsables inside a section
+  // Connected first
   const coordinating = new Set(coordinatorIds)
   const rankOf = (member: LivePerson) =>
     TEAM_ORDER.indexOf(roleOf(member.rank, coordinating.has(member.id)) ?? 'moderator')

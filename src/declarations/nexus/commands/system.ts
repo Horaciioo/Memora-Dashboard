@@ -9,7 +9,7 @@ const change = (input: CommandInput): NexusCommand =>
   defineCommand({ confirm: 'preview', audit: 'full', risk: 'medium', ...input })
 
 /**
- * Configuration, feature & system commands
+ * Configuration
  * @type {NexusCommand[]}
  */
 

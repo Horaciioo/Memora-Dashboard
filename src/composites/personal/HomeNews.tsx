@@ -12,7 +12,7 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { HOME_FLOW } from '@/declarations/ui/variants'
 
 /**
- * Latest unread note, one gold line
+ * Latest unread note
  * @return {JSX.Element | null}
  */
 

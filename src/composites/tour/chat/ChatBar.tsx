@@ -14,18 +14,18 @@ import { TOUR_CHAT } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 export interface ChatBarProps {
-  // What is written in it so far for the member
+  // Written so far for member
   draft: string
-  // Wait before the next part, nothing when none
+  // Wait before the next part
   holdMs: number | null
-  // Question waiting, the bar opens to the member for the one that needs his words
+  // Question waiting
   ask: ChatAsk | null
   onSend: (text: string) => void
 }
 
 /**
- * The member's chat bar, the theme switch on its left & the countdown to the next part on its right: it writes his questions for him, & opens to his own words when Memora asks for them
- * @param {ChatBarProps} props - Text written so far, the wait & the question
+ * The member's chat bar
+ * @param {ChatBarProps} props - Text written so far
  * @return {JSX.Element}
  */
 
@@ -34,16 +34,16 @@ export const ChatBar = ({ draft, holdMs, ask, onSend }: ChatBarProps) => {
   const isWriting = draft.length > 0
   const field = useRef<HTMLTextAreaElement>(null)
   const [text, setText] = useState('')
-  // The glow ends once the pointer has been on the bar
+  // Glow ends after pointer on bar
   const [isTouched, setTouched] = useState(false)
   const { run, isSaving } = useMutation()
 
-  // The bar takes the focus as it opens
+  // Bar takes focus on open
   useEffect(() => {
     if (isOpen) field.current?.focus()
   }, [isOpen])
 
-  // One line, taller only as the text is
+  // One line
   useEffect(() => {
     const area = field.current
     if (!area) return
@@ -52,7 +52,7 @@ export const ChatBar = ({ draft, holdMs, ask, onSend }: ChatBarProps) => {
     area.style.height = `${area.scrollHeight}px`
   }, [text, isOpen])
 
-  // Kept on the member's file as a note of the system, then sent in the thread
+  // Note kept on member file
   const send = async () => {
     const body = text.trim()
     if (!body) return

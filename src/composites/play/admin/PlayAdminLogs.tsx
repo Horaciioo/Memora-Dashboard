@@ -18,7 +18,7 @@ import { EVENT_TYPES } from '@/utils/constants/organisation/events'
 import { formatDayTime } from '@/utils/format/time/dates'
 import { formatNumber } from '@/utils/format/numbers'
 
-// Rows drawn grey while a page loads
+// Rows grey while page loads
 const SKELETON_ROWS = 8
 
 // Period offered by the filter
@@ -27,14 +27,14 @@ const PERIODS = Object.entries(JOURNAL_PERIODS).map(([value, period]) => ({
   label: period.label,
 }))
 
-// Kinds of line offered by the filter
+// Filter offers these line kinds
 const TYPES = PLAY_LOG_EVENTS.map((name) => ({
   value: name,
   label: EVENT_TYPES.byName(name).label,
 }))
 
 export interface PlayAdminLogsProps {
-  // Figures of the journal, left out on a player file
+  // Figures of the journal
   stats?: PlayAdminLogStats
   // Players of the filter
   players?: PlayAdminRow[]
@@ -42,7 +42,7 @@ export interface PlayAdminLogsProps {
   playerId?: string
 }
 
-// One labelled fact of an opened line
+// Labelled fact of opened line
 const Fact = ({ label, value }: { label: string; value: string | null }) => (
   <div>
     <dt className={PLAY_LOGS.factLabel}>{label}</dt>
@@ -50,7 +50,7 @@ const Fact = ({ label, value }: { label: string; value: string | null }) => (
   </div>
 )
 
-// One journal line, opened for its facts
+// One journal line
 const Row = ({ log }: { log: PlayAdminLog }) => (
   <li className={PLAY_LOGS.row}>
     <details>
@@ -74,7 +74,7 @@ const Row = ({ log }: { log: PlayAdminLog }) => (
 )
 
 /**
- * Play journal: figures, filters, lines opened for their facts, pager, each page fetched
+ * Play journal figures & pager
  * @param {PlayAdminLogsProps} props - Figures & players
  * @return {JSX.Element}
  */
@@ -86,7 +86,7 @@ export const PlayAdminLogs = ({ stats, players = [], playerId }: PlayAdminLogsPr
     playerId ? { ...filters, player: playerId } : filters
   )
 
-  // Change one filter, back to page one
+  // Change one filter
   const apply = (key: string, value: string) =>
     setFilters((current) =>
       Object.fromEntries([

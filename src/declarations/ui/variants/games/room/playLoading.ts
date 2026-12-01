@@ -1,14 +1,14 @@
 /**
- * Game loading screen: logo, caption & progress bar centred
+ * Game loading logo
  * @type {Record<string, string>}
  */
 
 export const PLAY_LOADING_STYLES = {
   screen: 'play-loading-screen fixed inset-0 z-50 text-white',
   fill: 'absolute! z-10',
-  // The chat column on the right stays reachable
+  // Chat column right stays reachable
   beside: 'lg:right-[var(--play-side-open)]',
-  // Squares: they are the ground of the screen
+  // Squares ground of the screen
   curtain:
     'play-curtain absolute inset-0 grid auto-rows-fr [&>span]:bg-[color-mix(in_srgb,var(--play-loading-square)_60%,white)] [&>span[data-salve="1"]]:bg-[var(--play-loading-square)]',
   squareIn: 'play-square-in',

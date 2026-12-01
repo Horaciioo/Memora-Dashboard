@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto'
 import { prisma, fx } from '../lib/client.ts'
 
-// Route the app serves stored files from
+// Route serving stored files
 const FILE_ROUTE = '/api/files/'
 
 /**
- * Store one generated picture & return the URL the app serves it from
+ * Store picture & return URL
  * @param {string} bucket - Storage bucket
  * @param {string} svg - Picture source
  * @return {Promise<string>} - Served URL

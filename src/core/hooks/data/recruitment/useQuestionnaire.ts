@@ -10,7 +10,7 @@ import type { RecruitmentPlatformName } from '@/utils/constants/organisation/rec
  * Questions of a session
  * @typedef {Object} Questionnaire
  * @property {ResolvedQuestion[]} bank - Every question the platform can ask
- * @property {ResolvedQuestion[]} picked - The ones the recruiters kept, in asking order
+ * @property {ResolvedQuestion[]} picked - The ones the recruiters kept
  */
 
 export interface Questionnaire {
@@ -19,7 +19,7 @@ export interface Questionnaire {
 }
 
 /**
- * Resolve the bank & the pick of a session
+ * Resolve bank & session pick
  * @param {RecruitmentPlatformName} platform - Platform of the session
  * @param {string} creator - Creator recruited for
  * @param {string[]} keys - Keys picked
@@ -36,7 +36,7 @@ export const useQuestionnaire = (
   useMemo(() => {
     const bank = bankFor(platform, creator, formal)
     const wanted = new Set(keys)
-    // A fold family comes whole, whichever of its members was kept
+    // A fold family comes whole
     const families = new Set(
       bank.flatMap((question) =>
         wanted.has(question.key) && question.family ? [question.family] : []

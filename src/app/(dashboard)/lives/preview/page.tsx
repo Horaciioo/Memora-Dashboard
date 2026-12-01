@@ -10,7 +10,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 export const metadata: Metadata = { title: MODVIEW_PREVIEW_COPY.title }
 
 /**
- * Mod View played on a scripted evening
+ * Mod View on a scripted evening
  * @return {Promise<JSX.Element>} - Preview page
  */
 

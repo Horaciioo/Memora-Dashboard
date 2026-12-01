@@ -48,7 +48,7 @@ const RESOURCES: Record<ReferenceKey, ReferenceResource> = {
 }
 
 /**
- * Read the operations of a reference collection
+ * Read reference collection operations
  * @param {ReferenceKey} key - Collection key
  * @return {ReferenceResource} - Collection operations
  */
@@ -61,7 +61,7 @@ export const referenceResource = (key: ReferenceKey): ReferenceResource => {
 }
 
 /**
- * Read the identifiers submitted for a reorder
+ * Read identifiers of reorder
  * @param {FormValues} values - Parsed body
  * @return {string[]} - Identifiers in their new order
  */
@@ -69,7 +69,7 @@ export const referenceResource = (key: ReferenceKey): ReferenceResource => {
 export const readOrder = (values: FormValues): string[] => readList(values, 'ids')
 
 /**
- * Read a date value of a reference form
+ * Date value of reference form
  * @param {FormValues} values - Parsed body
  * @param {string} name - Field name
  * @return {Date | null} - Date or null

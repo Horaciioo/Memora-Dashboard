@@ -18,7 +18,7 @@ import { useMenu } from '@/managers/front-end'
 import { cn } from '@/utils/classnames'
 
 /**
- * Settings page where a moderator writes their sanction reasons
+ * Sanction reasons settings page
  * @return {JSX.Element}
  */
 

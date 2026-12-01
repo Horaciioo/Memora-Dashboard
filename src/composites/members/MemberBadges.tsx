@@ -77,7 +77,7 @@ export interface FunctionEmblemsProps {
 }
 
 /**
- * Glyphs of every function a member holds
+ * Glyphs of every held function
  * @param {MemberSummary} member - Member to describe
  * @param {string} [className] - Row classes
  * @param {string} [glyphClassName] - Sizing classes of each glyph

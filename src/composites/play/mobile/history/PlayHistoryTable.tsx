@@ -7,10 +7,10 @@ import type { PlayHistoryEntry } from '@/types/games/play/history'
 import { cn } from '@/utils/classnames'
 
 /**
- * Final standing of a finished game, with a way to replay it
+ * Final standing of a finished game
  * @param {Object} props - Table
  * @param {PlayHistoryEntry} props.entry - Game
- * @param {boolean} [props.isOwn] - Listed player is the viewer, else named
+ * @param {boolean} [props.isOwn] - Listed player is the viewer
  * @return {JSX.Element}
  */
 

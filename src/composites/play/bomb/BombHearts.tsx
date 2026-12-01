@@ -1,7 +1,7 @@
 import { PlayHearts } from '@/composites/play/shared/PlayHearts'
 
 /**
- * Lives of a Bomb Party seat, the shared row of hearts
+ * Lives of a Bomb Party seat
  * @param {Object} props - Hearts
  * @param {number} props.lives - Lives left
  * @param {number} props.max - Ceiling

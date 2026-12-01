@@ -41,9 +41,9 @@ export interface NavigationChild {
  * @property {PermissionName} [permission] - Permission needed
  * @property {NavigationCondition} [visibleWhen] - Display rule
  * @property {MaturityName} [maturity] - Lifecycle stage shown as a tag
- * @property {boolean} [onLive] - Lights up while a live is open
+ * @property {boolean} [onLive] - Lights up during a live
  * @property {boolean} [quick] - Glyph box under the search
- * @property {NavigationChild[]} [children] - Pages unfolded beneath, the entry needs one of them
+ * @property {NavigationChild[]} [children] - Pages unfolded beneath
  */
 
 export interface NavigationItem {

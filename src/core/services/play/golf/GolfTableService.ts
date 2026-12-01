@@ -31,7 +31,7 @@ export const boardStep = (deadline: Date | null): EngineStep => ({
 })
 
 /**
- * Moment the scorecard of a closed hole gives way
+ * Closed hole scorecard gives way
  * @param {GolfTable} table - Locked course
  * @param {Date} closedAt - Hole closed
  * @return {Date} - Next hole or the end
@@ -52,7 +52,7 @@ const nextAt = (table: GolfTable, closedAt: Date): Date =>
  */
 
 export const openCourse = async (session: EngineSession): Promise<EngineStep> => {
-  // A random course is drawn at each start
+  // Random course drawn at each start
   const settings = drawCourse(golfSettingsOf(session.settings))
   const [first] = holesOf(settings)
   const now = new Date()
@@ -77,14 +77,14 @@ export const openCourse = async (session: EngineSession): Promise<EngineStep> =>
 }
 
 /**
- * Close the hole once the last ball stops, every card written
+ * Close hole once last ball stops
  * @param {GolfTable} table - Locked course
  * @return {Promise<EngineStep>} - Step
  */
 
 export const closeHole = async (table: GolfTable): Promise<EngineStep> => {
   const { tx, game, players, settings, now } = table
-  // Rolling balls finish first, never past the clock
+  // Rolling balls finish first
   const lastRest = Math.max(now.getTime(), ...players.map((player) => player.restsAt.getTime()))
   const closedAt = new Date(Math.min(lastRest, Math.max(now.getTime(), game.endsAt.getTime())))
 
@@ -106,7 +106,7 @@ export const closeHole = async (table: GolfTable): Promise<EngineStep> => {
 }
 
 /**
- * Next hole, every ball back on the tee
+ * Next hole
  * @param {GolfTable} table - Locked course
  * @return {Promise<EngineStep>} - Step
  */
@@ -123,7 +123,7 @@ const openNextHole = async ({
   const startsAt = after(now, GOLF_SETTINGS.holeIntroSeconds)
   const endsAt = after(startsAt, settings.holeSeconds)
 
-  // Powers in hand stay, bonuses queued for this hole start
+  // Powers in hand stay
   for (const player of players) {
     const effects = effectsForHole(effectsOf(player.effects), hole, startsAt.getTime())
     await tx.golfPlayer.update({
@@ -140,7 +140,7 @@ const openNextHole = async ({
 }
 
 /**
- * Final scores, fewest strokes best
+ * Final scores
  * @param {GolfTable} table - Locked course
  * @return {Promise<EngineStep>} - Finished step
  */
@@ -157,7 +157,7 @@ const finishCourse = async ({ tx, session, players }: GolfTable): Promise<Engine
 }
 
 /**
- * Play every overdue move of the course
+ * Play overdue course moves
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -166,7 +166,7 @@ export const settleCourse = (session: EngineSession): Promise<EngineStep> =>
   withGolf(session, async (table) => {
     const { game, now } = table
     if (!game.closedAt) {
-      // Everyone done, or the clock ran out
+      // Everyone done
       if (isEveryoneDone(table) || now >= game.endsAt) return closeHole(table)
 
       return { ...IDLE_STEP, deadline: game.endsAt }

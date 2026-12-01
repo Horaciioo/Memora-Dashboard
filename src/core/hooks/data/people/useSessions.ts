@@ -9,7 +9,7 @@ import { SECURITY_COPY } from '@/declarations/preferences/settings'
 import type { AccountSession } from '@/types/people/preferences'
 
 /**
- * Open sessions & the two ways to close them
+ * Open sessions & close ways
  * @typedef {Object} SessionsState
  * @property {AccountSession[]} sessions - Sessions still open
  * @property {boolean} isSaving - Mutation in flight
@@ -25,7 +25,7 @@ export interface SessionsState {
 }
 
 /**
- * Drive the open sessions of the signed-in member
+ * Signed-in member open sessions
  * @param {AccountSession[]} initial - Sessions resolved server-side
  * @return {SessionsState} - State & mutations
  */

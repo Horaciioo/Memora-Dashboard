@@ -28,7 +28,7 @@ export interface StepTimelineProps {
   steps: TimelineStep[]
   label: string
   className?: string
-  // Captions stay readable by screen readers only when off
+  // Captions read by screen readers
   showLabels?: boolean
 }
 
@@ -48,7 +48,7 @@ const STATE_DOTS: Record<StepState, string> = {
   late: HORIZONTAL_TIMELINE_STYLES.dotLate,
 }
 
-// Connector classes per state of the step it leads into
+// Connector classes per step state
 const STATE_CONNECTORS: Record<StepState, string> = {
   idle: HORIZONTAL_TIMELINE_STYLES.connectorIdle,
   current: HORIZONTAL_TIMELINE_STYLES.connectorIdle,

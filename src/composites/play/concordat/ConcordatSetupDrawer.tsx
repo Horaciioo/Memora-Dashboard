@@ -68,7 +68,7 @@ const LIMITS = [
 ]
 
 /**
- * Map, clock & weapons, picked before a Concordat game opens
+ * Map
  * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */
@@ -87,7 +87,7 @@ export const ConcordatSetupDrawer = ({
     <K extends keyof ConcordatGameSettings>(key: K) =>
     (value: ConcordatGameSettings[K]) =>
       setSettings((previous) => ({ ...previous, [key]: value }))
-  // A new size keeps the region only when it fits
+  // New size keeps region if fits
   const setSize = (size: ConcordatSizeName) =>
     setSettings((previous) => ({
       ...previous,

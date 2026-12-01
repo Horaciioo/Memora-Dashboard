@@ -1,4 +1,4 @@
-/* Glitch ground: deep magenta night, shapes & figures rising like bubbles */
+/* Glitch magenta night ground */
 .play-room:has(.play-glitch) {
   background:
     radial-gradient(
@@ -30,7 +30,7 @@
   --play-key: var(--play-glitch);
 }
 
-/* Picture: warm paper with a soft edge, dealt in */
+/* Warm paper soft edge */
 .play-glitch-picture {
   aspect-ratio: 4 / 3;
   border-radius: var(--radius-xl);
@@ -52,7 +52,7 @@
   }
 }
 
-/* A wrong click freezes the picture for a moment */
+/* Wrong click freezes picture briefly */
 .play-glitch-locked {
   cursor: not-allowed;
   filter: saturate(0.35) brightness(0.92);
@@ -72,7 +72,7 @@
   }
 }
 
-/* Elements pop in one after the other */
+/* Elements pop in turn */
 .play-glitch-item {
   animation: play-glitch-pop 380ms var(--motion-ease-out) backwards;
   animation-delay: calc(var(--i) * 16ms);
@@ -92,7 +92,7 @@
   }
 }
 
-/* Difference found: a gold ring draws in */
+/* Gold ring draws in on difference */
 .play-glitch-ring,
 .play-glitch-ring-missed {
   fill: none;
@@ -118,7 +118,7 @@
   }
 }
 
-/* Difference nobody found: dashed magenta, breathing */
+/* Dashed magenta breathing difference */
 .play-glitch-ring-missed {
   stroke: var(--play-glitch);
   stroke-dasharray: 2.4 1.6;
@@ -178,7 +178,7 @@
   }
 }
 
-/* Pip lights up when a difference is found */
+/* Pip lights up on difference */
 .play-glitch-pip {
   animation: play-glitch-pip 360ms var(--motion-ease-out);
 }

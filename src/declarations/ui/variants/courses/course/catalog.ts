@@ -1,7 +1,7 @@
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 
 /**
- * Catalogue of interactive courses: a stage for the course in focus & a carousel to pick from
+ * Course catalogue stage & carousel
  * @type {Record<string, string>}
  */
 
@@ -9,7 +9,7 @@ export const COURSE_CATALOG = {
   page: 'mx-auto flex w-full max-w-6xl flex-col gap-10',
   group: 'flex flex-col gap-6',
   title: 'text-2xl font-bold tracking-tight sm:text-3xl',
-  // Stage of the selected course: photo alone on top, words & progress below
+  // Selected course stage photo top
   stage:
     'relative isolate flex flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] card-surface shadow-[var(--shadow-md)]',
   stagePhoto: 'size-full object-cover',
@@ -35,7 +35,7 @@ export const COURSE_CATALOG = {
   stageAction:
     'inline-flex items-center justify-center gap-2 rounded-[var(--radius-full)] bg-[var(--color-brand-600)] px-5 py-2.5 text-body font-bold text-[var(--color-on-brand)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]',
   actionIcon: 'size-4 transition-transform group-hover:translate-x-0.5',
-  // Heading of a group, with what it is for
+  // Heading of a group
   groupLead: 'text-body text-[var(--color-ink-subtle)]',
   // Carousel
   carouselHead: 'flex items-center justify-between gap-4',
@@ -46,7 +46,7 @@ export const COURSE_CATALOG = {
   track:
     '-mx-3 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth scroll-px-3 px-3 pt-3 pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
   tile: 'group relative flex w-72 shrink-0 snap-start flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] card-surface text-left transition-[transform,box-shadow] duration-[var(--motion-duration-panel)] ease-[var(--motion-ease-spring)] hover:shadow-[var(--shadow-lg)] focus-visible:outline-2 focus-visible:outline-[var(--color-focus)] active:scale-[0.98] sm:w-[22rem]',
-  // Not clickable: the visit, or a course not open yet
+  // Visit not clickable
   tileInert: 'cursor-default hover:shadow-none active:scale-100 [&_img]:group-hover:scale-100',
   tileUnavailable: 'cursor-not-allowed opacity-55 grayscale',
   tileSelected:
@@ -61,7 +61,7 @@ export const COURSE_CATALOG = {
   tileImageDone: 'grayscale',
   tileShade: 'absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent',
   tileSurfaceIcon: 'size-4',
-  // Title over the foot of the banner
+  // Title over banner foot
   tileTitle:
     'absolute inset-x-0 bottom-0 p-4 text-body leading-snug font-bold tracking-tight text-balance text-[var(--color-on-media)]',
   tileBody: 'flex flex-1 flex-col gap-3 p-4',
@@ -78,7 +78,7 @@ export const COURSE_CATALOG = {
 } as const
 
 /**
- * Bubble announcing new courses, floating beside the page
+ * Bubble announcing new courses
  * @type {Record<string, string>}
  */
 
@@ -96,7 +96,7 @@ export const COURSE_UNLOCK = {
 } as const
 
 /**
- * Chapters listed in the left sidebar while a course is open
+ * Chapters in the sidebar
  * @type {Record<string, string>}
  */
 
@@ -106,7 +106,7 @@ export const COURSE_RAIL = {
   head: 'flex flex-col gap-1 px-2',
   surface: `flex items-center gap-2 ${PROPERTY_LABEL}`,
   name: 'text-base leading-snug font-bold text-balance',
-  // Plain line through the course, solid as it is read
+  // Plain line through the course
   list: 'relative flex flex-col gap-1 pr-3 pl-5',
   track: 'absolute inset-y-3 left-1 w-px bg-[var(--color-border-strong)]',
   trackFill:
@@ -120,12 +120,12 @@ export const COURSE_RAIL = {
     'relative grid size-6 shrink-0 place-items-center rounded-[var(--radius-sm)] text-caption font-bold tabular-nums',
   indexDone: 'text-[var(--color-ink-subtle)]',
   indexNow: 'text-[var(--color-ink)]',
-  // Box of the screen being read, swells & fades away
+  // Box of the screen being read
   ping: 'course-echo absolute inset-0 rounded-[var(--radius-sm)] bg-[var(--color-ink)]',
   indexNext: 'text-[var(--color-ink-subtle)]',
   title: 'min-w-0 leading-snug',
   titleNow: 'font-bold',
-  // Screens under the open chapter, one segment each
+  // Screens under the open chapter
   steps: 'mt-1 mb-2 ml-3 flex flex-col gap-0.5',
   stepItem:
     'flex items-center gap-2 rounded-[var(--radius-sm)] px-3 py-1 text-left text-xs font-medium text-[var(--color-ink-subtle)]',

@@ -2,13 +2,13 @@ import { AbsenceKinds, AbsenceThemes } from '@/utils/constants/organisation/abse
 import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/organisation/workflow'
 
 /**
- * What Memora does on her own to show how an absence is declared
+ * Memora's absence demo step
  * @typedef {Object} AbsenceAutopilot
  * @property {AbsenceKindName} kind - Type picked
  * @property {AbsenceThemeName} theme - Theme picked
  * @property {string} reason - Reason typed letter by letter
- * @property {number} startInDays - Days from today to the first day
- * @property {number} extraDays - Days beyond the shortest absence that has to be declared
+ * @property {number} startInDays - Days from today to first day
+ * @property {number} extraDays - Days beyond shortest declared absence
  * @property {number} pauseMs - Rest between two gestures
  * @property {number} typingMsPerChar - Time per typed letter
  */
@@ -24,7 +24,7 @@ export interface AbsenceAutopilot {
 }
 
 /**
- * The example played during the first visit, nothing of it is saved
+ * Example played in first visit
  * @type {AbsenceAutopilot}
  */
 

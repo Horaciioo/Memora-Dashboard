@@ -5,7 +5,7 @@
 
 export const INTELLIGENCE_COPY = {
   pageTitle: 'Memora Intelligence',
-  // One per day within the pool of the hour, so the page greets the same way all day
+  // One per day in hour pool
   titles: [
     'On repart, {name}',
     'Content de te voir, {name}',
@@ -24,7 +24,7 @@ export const INTELLIGENCE_COPY = {
     'Alors, {name}, on s’organise ?',
     'Du pain sur la planche, {name} ?',
   ],
-  // Small hours, until 5h
+  // Small hours
   titlesNight: [
     'Un couche-tard, {name} ?',
     'Encore debout, {name} ?',
@@ -32,7 +32,7 @@ export const INTELLIGENCE_COPY = {
     'La nuit porte conseil, {name}',
     'Une nuit studieuse, {name} ?',
   ],
-  // Early hours, from 5h to 8h
+  // Early hours
   titlesEarly: [
     'Un lève-tôt, {name} !',
     'Déjà là, {name} ?',

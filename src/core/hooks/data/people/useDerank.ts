@@ -10,7 +10,7 @@ import { DERANK_COPY } from '@/declarations/academy/derank'
 import type { MemberDeparture } from '@/types/people/members'
 
 /**
- * Gestures that put several departures under one announcement
+ * Gestures group departures notice
  * @typedef {Object} Derank
  * @property {boolean} isSaving - Request in flight
  * @property {(ids: string[]) => Promise<MemberDeparture | null>} derank - Dismiss several members

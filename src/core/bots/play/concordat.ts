@@ -3,7 +3,7 @@ import 'server-only'
 import type { PlayBotStrategy } from '@/types/games/play/bots'
 
 /**
- * Concordat bot, asleep until the bot lot
+ * Concordat bot
  * @type {PlayBotStrategy}
  */
 

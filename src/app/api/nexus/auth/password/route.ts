@@ -22,7 +22,7 @@ export const POST = createProtectedRoute({
     )
     const pending = await openPendingSession(host, caller)
 
-    // Lax so Discord can send the member back with it
+    // Lax so Discord returns the member
     ;(await cookies()).set(cookieName('nexusPending'), pending.token, {
       httpOnly: true,
       sameSite: 'lax',

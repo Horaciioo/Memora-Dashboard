@@ -20,7 +20,7 @@ export interface MeTabProps {
 }
 
 /**
- * Interviews, observations & figures of the viewer
+ * Interviews
  * @param {string} serverTime - Server time at load
  * @return {JSX.Element}
  */
@@ -30,7 +30,7 @@ export const MeTab = ({ serverTime }: MeTabProps) => {
   const now = useServerNow(serverTime)
   const isDemo = useSearchParams().has('demo') && process.env.NODE_ENV !== 'production'
 
-  // Both seats can belong to one person
+  // Both seats can be one person
   const led = myInterviews(file.candidates, can.viewerId, 'recruiters')
   const watched = myInterviews(file.candidates, can.viewerId, 'observers')
 

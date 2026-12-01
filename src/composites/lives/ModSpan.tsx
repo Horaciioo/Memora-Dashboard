@@ -10,7 +10,7 @@ export interface ModSpanProps {
 }
 
 /**
- * Hours of a span, each hour in bold
+ * Hours of a span
  * @param {string} from - ISO start
  * @param {string} to - ISO end
  * @return {JSX.Element}
@@ -32,7 +32,7 @@ const Hours = ({ from, to }: { from: string; to: string }) => {
 }
 
 /**
- * Time moderated in blue then the hours it ran between, in red when the hours given were missed
+ * Time moderated blue bar
  * @param {LiveSpan} span - Time moderated against the hours given
  * @return {JSX.Element}
  */

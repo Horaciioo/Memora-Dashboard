@@ -34,9 +34,9 @@ export const TASK_PROPS: TaskProp[] = [
 ]
 
 /**
- * A task with the fields its viewer may edit
+ * Task with editable fields
  * @typedef {Object} TaskFile
- * @property {FieldDefinition[]} fields - Form fields, locked ones read only
+ * @property {FieldDefinition[]} fields - Form fields
  * @property {TaskSummary} task - Task as it is
  */
 
@@ -55,7 +55,7 @@ export const readTaskFile = (id: string): Promise<TaskFile> =>
   apiGet<TaskFile>(API_ROUTES.taskFile(id))
 
 /**
- * Properties of the form the viewer may change
+ * Form properties viewer may change
  * @param {TaskFile} file - Task & fields
  * @return {TaskProp[]} - Editable properties
  */
@@ -80,7 +80,7 @@ export const optionsOf = (file: TaskFile, key: string): FieldOption[] =>
   )
 
 /**
- * Write one change, the form replaces everything so the rest is sent back as it is
+ * Write one change
  * @param {TaskSummary} task - Task before
  * @param {Record<string, unknown>} change - Values replaced
  * @return {Promise<TaskSummary>} - Task after
@@ -93,7 +93,7 @@ export const saveChange = (
   apiPatch<TaskSummary>(API_ROUTES.task(task.id), { ...task.values, ...change })
 
 /**
- * Current value of a property, in words
+ * Current value of a property
  * @param {TaskSummary} task - Task
  * @param {string} key - Property
  * @return {string} - Spoken value

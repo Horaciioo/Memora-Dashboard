@@ -1,17 +1,17 @@
 import { fillTemplate } from '@/utils/format/text/strings'
 
-// Wordings kept per bank, so one is never said twice in a row
+// Wordings kept per bank
 const recent = new Map<string, number[]>()
 
 // Recent wordings set aside before drawing
 const MEMORY = 2
 
 /**
- * One wording drawn from a bank, never one of the last used
- * @param {string} key - Bank name, memory is kept per key
+ * One wording drawn from a bank
+ * @param {string} key - Bank name
  * @param {readonly string[]} bank - Wordings of the same meaning
  * @param {Record<string, string>} [values] - Placeholders filled in
- * @return {string} - The line, filled in
+ * @return {string} - The line
  */
 
 export const varied = (
@@ -30,7 +30,7 @@ export const varied = (
 }
 
 /**
- * Forget what was said, a new talk starts from nothing
+ * Forget what was said
  * @return {void}
  */
 

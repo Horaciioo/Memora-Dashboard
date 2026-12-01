@@ -13,7 +13,7 @@ import { PLAY_ADMIN } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Room of the administration: its own sidebar, the page beside it
+ * Administration room sidebar
  * @param {Object} props - Room
  * @param {ReactNode} props.children - Administration page
  * @return {JSX.Element}

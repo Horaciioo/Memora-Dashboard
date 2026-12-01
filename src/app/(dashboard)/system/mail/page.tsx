@@ -14,7 +14,7 @@ import { GROUP_STYLES, PAGE_STYLES } from '@/declarations/ui/variants'
 export const metadata: Metadata = { title: MAIL_CONSOLE_COPY.title }
 
 /**
- * Every mail as a person reads it, & the journal of those sent
+ * Every mail as read
  * @return {Promise<JSX.Element>} - Mail console
  */
 

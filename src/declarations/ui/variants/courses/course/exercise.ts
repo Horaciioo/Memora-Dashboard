@@ -10,7 +10,7 @@ import { COURSE_READ } from '@/declarations/ui/variants/courses/course/player'
 export const COURSE_EXERCISE = {
   frame:
     'flex flex-col gap-5 rounded-[var(--radius-xl)] border-2 border-[var(--color-border)] card-surface p-5 shadow-[var(--shadow-sm)] transition-colors sm:p-7',
-  // No card around it: a heading, then its parts
+  // No card around heading
   bare: 'flex flex-col gap-8',
   bareTitle: COURSE_READ.heading,
   framePassed: 'border-[var(--color-success)]',

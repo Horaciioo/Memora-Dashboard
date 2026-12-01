@@ -9,7 +9,7 @@ export interface NotificationsTabProps {
 }
 
 /**
- * Notifications: this device, families, subscribed browsers
+ * Notifications device & browsers
  * @param {Object} push - Server key & push settings
  * @return {JSX.Element}
  */

@@ -12,7 +12,7 @@ const WALK = 0.8
 const COURSES = 11
 
 /**
- * Breakwater from the shore to the tower: blocks on both flanks, a paved walk, a parapet
+ * Breakwater with walk & parapet
  * @param {DecorScene} scene - Scene
  * @param {Object} mole - Tip & source
  * @return {void}
@@ -69,7 +69,7 @@ const paintMole = (
 }
 
 /**
- * Old stone tower: courses of warm blocks, a gallery, an amber lantern under a green dome
+ * Old stone tower lantern
  * @param {DecorScene} scene - Scene
  * @param {Object} tower - Foot & height
  * @return {void}
@@ -125,7 +125,7 @@ const paintTower = (
 }
 
 /**
- * Old harbour light: a stone breakwater from the quay, a round platform, the stone tower
+ * Old harbour light breakwater
  * @param {DecorScene} scene - Scene
  * @return {void}
  */

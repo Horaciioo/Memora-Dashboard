@@ -1,6 +1,6 @@
 import { LUDO_PIPS } from '@/declarations/play/ludo/board'
 
-// Side of the pip grid, spacing in viewbox units
+// Side of the pip grid
 const SIDE = 3
 const GAP = 25
 
@@ -10,7 +10,7 @@ export interface LudoFxDieProps {
 }
 
 /**
- * Flat die drawn in svg, for the effects
+ * Flat die drawn in svg
  * @param {LudoFxDieProps} props - Die
  * @return {JSX.Element}
  */

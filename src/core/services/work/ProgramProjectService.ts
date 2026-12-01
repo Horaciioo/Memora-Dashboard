@@ -9,7 +9,7 @@ import { ROUTES } from '@/declarations/navigation'
 import { AcademySessionStatuses } from '@/utils/constants/training/academy'
 import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/organisation/workflow'
 
-// Priority the project opens with, the team may change it afterwards
+// Priority the project opens with
 const OPENING_PRIORITY = PriorityNames.Urgent
 
 interface ProgramTask {
@@ -22,8 +22,7 @@ interface ProgramTask {
 }
 
 /**
- * Keep the project of a recruitment & the academy it feeds, & the tasks of their timeline,
- * in line with what both now say. Nothing here waits on a gesture from anyone
+ * Keep recruitment project & academy
  * @param {string} recruitmentSessionId - Recruitment campaign
  * @return {Promise<void>} - Synced
  */
@@ -76,7 +75,7 @@ export const syncProgramProject = async (recruitmentSessionId: string): Promise<
       })
       projectId = created.id
     } else {
-      // Responsables join, the ones the team added stay
+      // Responsables join
       await prisma.projectLead.createMany({
         data: leadIds.map((accountId) => ({ projectId: projectId!, accountId })),
         skipDuplicates: true,
@@ -167,25 +166,25 @@ export const syncProgramProject = async (recruitmentSessionId: string): Promise<
           stateId: task.isDone && doneState ? doneState.id : todoId,
           youtubers: { connect: [{ id: session.youtuberId }] },
         },
-        // A step cleared on the timeline closes its task, ticking one by hand stays
+        // Step cleared on timeline closes task
         update: task.isDone && doneState ? { ...base, stateId: doneState.id } : base,
       })
     }
 
-    // Steps dropped from the timeline leave the board
+    // Steps dropped from timeline leave board
     await prisma.task.deleteMany({
       where: {
         systemKey: { startsWith: `program:${session.id}:`, notIn: wanted.map((task) => task.key) },
       },
     })
   } catch (error) {
-    // The recruitment & the academy never fail on their project
+    // Recruitment never fails on project
     logger.error('[program-project]', error)
   }
 }
 
 /**
- * Sync the project of the recruitment feeding an academy session
+ * Sync recruitment project of academy
  * @param {string} academySessionId - Academy session
  * @return {Promise<void>} - Synced
  */
@@ -199,7 +198,7 @@ export const syncProgramProjectOfAcademy = async (academySessionId: string): Pro
 }
 
 /**
- * Sync the project of the recruitment a step belongs to
+ * Sync recruitment project of step
  * @param {string} stepId - Recruitment step
  * @return {Promise<void>} - Synced
  */

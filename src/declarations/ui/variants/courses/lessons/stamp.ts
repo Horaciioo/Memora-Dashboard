@@ -1,5 +1,5 @@
 /**
- * Course done ceremony & the stamp left on its card
+ * Course done ceremony stamp
  * @type {Record<string, string>}
  */
 

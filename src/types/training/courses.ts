@@ -8,7 +8,7 @@ import type {
 } from '@/utils/constants/access/hierarchy'
 
 /**
- * One training on a junior's own progression page
+ * One training on a junior progression
  * @typedef {Object} MyTrainingView
  * @property {string} id - Training identifier
  * @property {string} name - Training name
@@ -36,14 +36,14 @@ export interface MyTrainingView {
 }
 
 /**
- * Move a junior may apply to their own progression on one training
+ * Junior progression move
  * @typedef {'start' | 'resume' | 'restart' | 'abandon' | 'complete'} MyTrainingAction
  */
 
 export type MyTrainingAction = 'start' | 'resume' | 'restart' | 'abandon' | 'complete'
 
 /**
- * One offered answer to a quiz question
+ * One offered quiz answer
  * @typedef {Object} QuizChoiceView
  * @property {string} id - Choice identifier
  * @property {string} label - Display label
@@ -119,13 +119,13 @@ export interface TrainingChapterView {
 }
 
 /**
- * One block on a junior's read of a training's content
+ * One block of a training content
  * @typedef {Object} ContentBlockView
  * @property {string} id - Block identifier
  * @property {TrainingBlockKindName} kind - Written passage or quiz
  * @property {string | null} body - Markdown body
  * @property {number} questionCount - Questions in the quiz
- * @property {boolean} answered - Every question already has an answer on file
+ * @property {boolean} answered - Every question answered
  */
 
 export interface ContentBlockView {
@@ -137,7 +137,7 @@ export interface ContentBlockView {
 }
 
 /**
- * One chapter on a junior's read of a training's content
+ * One chapter of training content
  * @typedef {Object} ContentChapterView
  * @property {string} id - Chapter identifier
  * @property {string} title - Display title
@@ -192,7 +192,7 @@ export interface CourseProgress {
  * @property {TrainingStatusName} status - Where the member stands
  * @property {boolean} isLocked - Not in its period yet
  * @property {boolean} [isUnavailable] - Not open to take yet
- * @property {boolean} [isTour] - The first visit, done by walking the pages
+ * @property {boolean} [isTour] - The first visit
  */
 
 export interface CourseCard {
@@ -214,7 +214,7 @@ export interface CourseCard {
 }
 
 /**
- * What a course reads from the database around its declared content
+ * What a course reads from database
  * @typedef {Object} CourseContext
  * @property {{ admins: string[], responsables: string[] }} ladder - Names of the decision ladder
  * @property {CourseLiveconLevel[]} livecon - Levels with their panel offences
@@ -228,7 +228,7 @@ export interface CourseContext {
 }
 
 /**
- * One livecon level as a course shows it
+ * Livecon level as course shows
  * @typedef {Object} CourseLiveconLevel
  */
 

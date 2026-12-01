@@ -4,7 +4,7 @@ import { COURSE_TONES, COURSE_VOICE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Discord voice channels with the team inside
+ * Discord voice channels with team
  * @param {Object} props - Block
  * @return {JSX.Element}
  */

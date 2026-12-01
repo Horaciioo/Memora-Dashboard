@@ -17,12 +17,12 @@ export interface CandidateOverviewProps {
   record: RecordFile
   // Remarks box content
   comments: ReactNode
-  // Timeline body, read under the information on a phone
+  // Timeline body
   timeline: ReactNode
 }
 
 /**
- * Interview & remarks of a candidate, each value edited in place
+ * Interview & remarks of a candidate
  * @param {RecordFile} record - Inline state of their fields
  * @param {ReactNode} comments - Remarks box content
  * @param {ReactNode} timeline - Timeline body

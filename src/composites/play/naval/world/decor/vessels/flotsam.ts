@@ -9,7 +9,7 @@ import { haze, trace } from '@/composites/play/naval/world/pen'
 const ADRIFT = 7
 
 /**
- * Flotsam: barrels, crates & planks adrift, a rope trailing, buoys rolling on the swell
+ * Flotsam barrels crates planks
  * @param {DecorScene} scene - Scene
  * @return {void}
  */

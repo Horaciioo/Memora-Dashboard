@@ -4,7 +4,7 @@ import { PLAY_CAREER } from '@/declarations/ui/variants'
 import type { PlayTileTotals } from '@/types/games/play/profile'
 
 /**
- * Four big counters, no icons
+ * Four big counters
  * @param {Object} props - Totals
  * @param {PlayTileTotals} props.totals - Own totals
  * @return {JSX.Element}

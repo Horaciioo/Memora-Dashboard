@@ -4,7 +4,7 @@ import { readHiddenSeats } from '@/core/services/recruitment/readers/SeatReader'
 import { SEAT_COPY } from '@/declarations/members/seats'
 
 /**
- * Unidentified label of each member whose archives were deleted from a session
+ * Unidentified label of deleted archives
  * @param {string} sessionId - Session identifier
  * @return {Promise<Map<string, string>>} - Label by account
  */

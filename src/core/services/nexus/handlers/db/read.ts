@@ -65,7 +65,7 @@ const list: NexusHandler = async (context) => {
     throw invalidInput([{ field: 'order', message: DB_COPY.badColumn }])
   }
 
-  // Page with a cursor on the identifier
+  // Page with cursor on identifier
   const cursor = context.args.cursor ? idValue(handle, String(context.args.cursor)) : null
   const rows = await boundedRead((tx) =>
     delegateOf(tx, handle.key).findMany({

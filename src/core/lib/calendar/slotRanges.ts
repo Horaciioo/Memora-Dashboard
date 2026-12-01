@@ -2,9 +2,9 @@ import { ANNUAL_REVIEW_COPY } from '@/declarations/calendar/copy'
 import type { CalendarEntry } from '@/types/organisation/calendar'
 
 /**
- * Fold the open slots of the annual reviews that follow each other into one entry per stretch, so a series of hundreds of quarters stays light to draw & easy to read
+ * Fold open annual slots into stretches
  * @param {CalendarEntry[]} entries - Entries on screen
- * @return {CalendarEntry[]} - Taken slots & everything else untouched, open slots as stretches
+ * @return {CalendarEntry[]} - Taken slots & everything else untouched
  */
 
 export const groupOpenSlots = (entries: CalendarEntry[]): CalendarEntry[] => {
@@ -18,7 +18,7 @@ export const groupOpenSlots = (entries: CalendarEntry[]): CalendarEntry[] => {
     const stretch = stretches.at(-1)
     const last = stretch?.at(-1)
 
-    // The same series, the next slot starting where the last one ends
+    // The same series
     if (
       stretch &&
       last &&
@@ -44,7 +44,7 @@ export const groupOpenSlots = (entries: CalendarEntry[]): CalendarEntry[] => {
           : ANNUAL_REVIEW_COPY.openMany.replace('{n}', String(stretch.length)),
       endsAt: last.endsAt,
       slot: 'range',
-      // A stretch is never dragged or stretched, its slots are
+      // Stretch never dragged or stretched
       readOnly: true,
       values: { ...first.values, rangeIds: stretch.map((slot) => slot.id) },
     }

@@ -9,7 +9,7 @@ import type { MeetingTopicEntry } from '@/types/organisation/meetings'
 import type { Prisma } from '@prisma/client'
 
 /**
- * Map a topic row to its display shape
+ * Map topic row to display shape
  * @param {Prisma.MeetingTopicGetPayload<object>} row - Topic row
  * @return {MeetingTopicEntry} - Point covered
  */
@@ -77,7 +77,7 @@ export const addTopic = async (
   meetingId: string,
   values: FormValues
 ): Promise<MeetingTopicEntry> => {
-  // Topics keep their own order inside the meeting
+  // Topics keep order inside meeting
   const last = await prisma.meetingTopic.aggregate({
     where: { meetingId },
     _max: { position: true },
@@ -127,7 +127,7 @@ export const removeTopic = async (id: string): Promise<void> => {
 }
 
 /**
- * Read the meeting a topic belongs to
+ * Read meeting of topic
  * @param {string} id - Topic identifier
  * @return {Promise<string>} - Meeting identifier
  */

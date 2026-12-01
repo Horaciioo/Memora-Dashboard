@@ -12,7 +12,7 @@ import { UNBAN_DESK_STYLES } from '@/declarations/ui/variants'
 import { UNBAN_SCREEN_COPY } from '@/declarations/unban/screen'
 import type { FieldOption } from '@/types/content/forms'
 
-// Longest intro or outro, as the server holds it
+// Longest intro or outro
 const TEXT_MAX_LENGTH = 2000
 
 export interface FormTabProps {
@@ -21,7 +21,7 @@ export interface FormTabProps {
 }
 
 /**
- * Editor of the public form in three boxes, the preview lives on its own page
+ * Public form editor in boxes
  * @param {FieldOption | undefined} creator - Creator the preview is drawn for
  * @return {JSX.Element | null}
  */
@@ -42,7 +42,7 @@ export const FormTab = ({ creator }: FormTabProps) => {
       <div className={UNBAN_DESK_STYLES.actions}>
         <Button
           icon="visible"
-          // A change still on its way would be missing from the preview
+          // Change in flight missing preview
           disabled={editor.saveState === 'saving'}
           onClick={() => router.push(`${ROUTES.unbanEdit}${query}`)}
         >

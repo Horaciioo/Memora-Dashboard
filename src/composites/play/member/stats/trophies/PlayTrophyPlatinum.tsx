@@ -5,7 +5,7 @@ import { PLAY_SHOWCASE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Platinum card: progress over the whole collection
+ * Platinum card progress
  * @param {Object} props - Counts
  * @param {number} props.won - Trophies won
  * @param {number} props.total - Trophies in the collection

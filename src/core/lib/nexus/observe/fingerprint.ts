@@ -1,6 +1,6 @@
 import crypto from 'node:crypto'
 
-// Values that change from one occurrence to the next
+// Values changing per occurrence
 const VOLATILE: [RegExp, string][] = [
   [/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, '<uuid>'],
   [/\bc[a-z0-9]{24}\b/g, '<id>'],
@@ -61,9 +61,9 @@ export const fingerprintOf = (input: {
     .slice(0, 32)
 
 /**
- * Short code a member can read out
+ * Short code member can read
  * @param {string} requestId - Request identifier
- * @return {string} - Eight characters, upper case
+ * @return {string} - Eight characters
  */
 
 export const shortCode = (requestId: string): string =>

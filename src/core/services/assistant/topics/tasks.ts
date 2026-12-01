@@ -14,7 +14,7 @@ import type { FieldOption } from '@/types/content/forms'
 import { formatDay } from '@/utils/format/time/dates'
 import { Permissions } from '@/utils/constants/access/permissions'
 
-// Choice resolved, asked or failed
+// Choice resolved
 type Pick = { option: FieldOption | null } | { proposal: AssistantProposal }
 
 // Options as answers
@@ -35,7 +35,7 @@ const pickOwner = (context: ResolverContext, options: FieldOption[]): Pick => {
   const { parsed, request, session, page } = context
   const byId = (id: string | null) => options.find((option) => option.value === id) ?? null
 
-  // Answered, pointing word, then self
+  // Answered
   if (request.filled.ownerId) return { option: byId(request.filled.ownerId) }
   const isPointed = parsed.owner?.pointed || (!parsed.owner && parsed.reference === 'member')
   if (isPointed) {

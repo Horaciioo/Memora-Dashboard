@@ -17,8 +17,8 @@ export interface PageOptionsListProps {
 }
 
 /**
- * One row of a page options panel
- * @param {PageOption} option - Switch, choice, block, note or gesture
+ * One row of a page options
+ * @param {PageOption} option - Switch
  * @param {() => void} onDone - Called after a gesture
  * @return {JSX.Element}
  */
@@ -97,8 +97,8 @@ const OptionRow = ({ option, onDone }: { option: PageOption; onDone: () => void 
 }
 
 /**
- * Rows of a page options panel, grouped under their headings
- * @param {PageOption[]} options - Switches, choices, blocks & gestures
+ * Rows of a page options panel
+ * @param {PageOption[]} options - Switches
  * @param {() => void} onDone - Called after a gesture
  * @return {JSX.Element}
  */

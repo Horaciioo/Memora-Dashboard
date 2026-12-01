@@ -24,7 +24,7 @@ export const COURSES: readonly Course[] = [
 ]
 
 /**
- * Courses open to take, the others wait
+ * Courses open to take
  * @type {readonly string[]}
  */
 
@@ -42,7 +42,7 @@ const BY_KEY = new Map(COURSES.map((course) => [course.key, course]))
 export const courseByKey = (key: string): Course | undefined => BY_KEY.get(key)
 
 /**
- * Tell an exercise from a read-only block
+ * Exercise vs read-only block
  * @param {CourseBlock} block - Any block
  * @return {boolean} - Block is scored
  */

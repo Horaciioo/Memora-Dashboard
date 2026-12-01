@@ -14,7 +14,7 @@ import type { UnbanRequestDetail } from '@/types/live/unban'
 const CHOICE_FIELD = 'choice'
 
 /**
- * Take a side on a request, the same side again takes the vote back
+ * Take a side on a request
  * @param {string} id - Request identifier
  * @param {string} choice - Side taken
  * @param {UnbanCaller} caller - Who votes

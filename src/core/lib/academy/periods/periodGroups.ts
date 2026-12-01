@@ -2,11 +2,11 @@ import type { MilestoneState } from '@/core/lib/academy/journey/parkourTimeline'
 import type { PimPeriodName } from '@/declarations/academy/timeline'
 
 /**
- * Moments of one period, with where the period stands
+ * Moments of one period
  * @typedef {Object} PeriodGroup
  * @property {PimPeriodName} period - Which period
  * @property {T[]} items - Its moments in running order
- * @property {MilestoneState} state - Done, in course or ahead
+ * @property {MilestoneState} state - Done
  * @property {number} done - Moments done
  */
 
@@ -18,7 +18,7 @@ export interface PeriodGroup<T> {
 }
 
 /**
- * State a period takes from its moments
+ * State period takes from moments
  * @param {MilestoneState[]} states - State of each moment
  * @return {MilestoneState} - Period state
  */
@@ -31,7 +31,7 @@ const stateOf = (states: MilestoneState[]): MilestoneState => {
 }
 
 /**
- * Gather moments under their period, in the order met
+ * Gather moments under their period
  * @param {T[]} items - Moments in running order
  * @return {PeriodGroup<T>[]} - One group per period
  */

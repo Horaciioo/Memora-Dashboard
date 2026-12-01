@@ -13,7 +13,7 @@ import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 const { navy, sim } = CONCORDAT
 const near = new Int32Array(NEIGHBOR_SLOTS)
 
-// Land tiles of the same holder around the landing, nearest first
+// Same holder land tiles
 const beachhead = (state: ConcordatState, start: number, holder: number): number[] => {
   const { width, height, terrain } = state.map
   const seen = new Set<number>([start])
@@ -32,7 +32,7 @@ const beachhead = (state: ConcordatState, start: number, holder: number): number
   return queue
 }
 
-// Troops it takes to hold a tile
+// Troops to hold a tile
 const holdCost = (state: ConcordatState, ship: ConcordatShip, tile: number, holder: number) => {
   let cost = defenseDensity(state, ship.owner, holder) * TERRAIN_DEFENSE[state.map.terrain[tile]]
   cost *= 1 + fortressBonus(state, holder, tile)
@@ -41,7 +41,7 @@ const holdCost = (state: ConcordatState, ship: ConcordatShip, tile: number, hold
   return cost
 }
 
-// Troops left join a push on the same nation
+// Troops left join same-nation push
 const joinPush = (state: ConcordatState, ship: ConcordatShip, troops: number, holder: number) => {
   const me = state.players[ship.owner - 1]
   const corps = state.corps.find((other) => other.owner === me.id && other.target === holder)
@@ -60,7 +60,7 @@ const joinPush = (state: ConcordatState, ship: ConcordatShip, troops: number, ho
 }
 
 /**
- * A transport reached its coast: take a beachhead, the rest push on
+ * Transport reached coast beachhead
  * @param {ConcordatState} state - Game
  * @param {ConcordatShip} ship - Transport
  * @return {void}
@@ -71,7 +71,7 @@ export const landShip = (state: ConcordatState, ship: ConcordatShip): void => {
   const holder = state.owner[ship.landing]
   const target = holder ? state.players[holder - 1] : null
 
-  // Alliance made at sea, or a nation fallen: the troops sail home
+  // Alliance made at sea
   if (holder === me.id || (target && (!target.alive || hasTreaty(state, me.id, holder)))) {
     me.troops += ship.troops
     return
@@ -108,7 +108,7 @@ export const landShip = (state: ConcordatState, ship: ConcordatShip): void => {
 }
 
 /**
- * Nations that would sink a transport that gets near
+ * Nations sinking transports nearby
  * @param {ConcordatState} state - Game
  * @param {ConcordatShip} ship - Transport
  * @return {number[]} - Nations

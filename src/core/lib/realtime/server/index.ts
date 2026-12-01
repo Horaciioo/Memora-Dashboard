@@ -25,7 +25,7 @@ export type { RealtimeHub } from '@/core/lib/realtime/server/hub'
 const globalForHub = globalThis as unknown as { memoraRealtime?: RealtimeHub }
 
 /**
- * Open the socket hub of this process, replacing a hot reloaded one
+ * Open socket hub of process
  * @return {void}
  */
 
@@ -47,7 +47,7 @@ export const wireRealtime = (): void => {
       ...TEAM_CHAT_REALTIME_REQUESTS,
     },
   })
-  // Open documents written before the sockets go
+  // Open documents written before sockets go
   globalForHub.memoraRealtime = {
     ...hub,
     close: () => {

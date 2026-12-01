@@ -11,7 +11,7 @@ export interface PlayAdminProgressProps {
   onSelect: (target: string) => void
 }
 
-// Wins, draws, losses in their colours
+// Wins
 const PARTS = [
   { key: 'wins', tone: PLAY_ADMIN.win, unit: PLAY_MEMBER_COPY.wins },
   { key: 'draws', tone: PLAY_ADMIN.draw, unit: PLAY_MEMBER_COPY.draws },
@@ -19,7 +19,7 @@ const PARTS = [
 ] as const
 
 /**
- * One line of progression: name, level, bar, record, XP, opening its gestures
+ * Progression line name & XP
  * @param {Object} props - Line
  * @return {JSX.Element}
  */
@@ -83,7 +83,7 @@ const Row = ({
 type PlayProgressGame = PlayProfileView['games'][number]['game']
 
 /**
- * Global then per game progression, each line opening its gestures
+ * Global then per game progression
  * @param {PlayAdminProgressProps} props - State & handler
  * @return {JSX.Element}
  */

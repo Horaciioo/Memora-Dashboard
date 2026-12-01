@@ -22,14 +22,14 @@ export interface GolfSpot {
 
 export interface GolfRespawnPose extends GolfSpot {
   phase: GolfRespawnPhase
-  // Height stretch, below one squashes
+  // Height stretch
   stretch: number
   // Share of the phase played
   progress: number
 }
 
 /**
- * Ease out, fast then gentle
+ * Ease out
  * @param {number} t - Zero to one
  * @return {number} - Eased
  */
@@ -37,10 +37,10 @@ export interface GolfRespawnPose extends GolfSpot {
 const easeOut = (t: number): number => 1 - (1 - t) * (1 - t)
 
 /**
- * Spot of a lost ball coming back: travel up, hang, quick drop, small bounce
+ * Lost ball return spot
  * @param {number} ageMs - Since it was lost
  * @param {GolfSpot} from - Where it was lost
- * @param {GolfSpot} to - Spot it comes back to, on the ground
+ * @param {GolfSpot} to - Spot it comes back to
  * @return {GolfRespawnPose} - Spot & stretch
  */
 
@@ -68,7 +68,7 @@ export const respawnPose = (ageMs: number, from: GolfSpot, to: GolfSpot): GolfRe
   }
   if (ageMs < bounceAt) {
     const t = (ageMs - dropAt) / respawn.dropMs
-    // Accelerating fall, stretched by speed
+    // Accelerating fall
     return {
       phase: 'drop',
       ...to,
@@ -80,7 +80,7 @@ export const respawnPose = (ageMs: number, from: GolfSpot, to: GolfSpot): GolfRe
   if (ageMs < doneAt) {
     const t = (ageMs - bounceAt) / respawn.bounceMs
     const hop = respawn.height * respawn.bounce * 4 * t * (1 - t)
-    // Squashed on impact, back round at the top
+    // Squashed on impact
     return {
       phase: 'bounce',
       ...to,
@@ -94,7 +94,7 @@ export const respawnPose = (ageMs: number, from: GolfSpot, to: GolfSpot): GolfRe
 }
 
 /**
- * Loss of a ball on its track: when, where, & its spot to come back to
+ * Ball loss on track
  * @param {GolfMotionTrack | undefined} track - Track
  * @param {string} id - Ball
  * @param {number} now - Local ms
@@ -129,11 +129,11 @@ export interface GolfLoss {
 }
 
 /**
- * Pose of a ball still coming back, a short fade when motion is reduced
+ * Ball returning pose
  * @param {GolfLoss | null} loss - Latest loss
  * @param {number} now - Local ms
  * @param {boolean} isReduced - Reduced motion asked
- * @return {(GolfRespawnPose & { grow: number }) | null} - Pose & size, null once back
+ * @return {(GolfRespawnPose & { grow: number }) | null} - Pose & size
  */
 
 export const respawnAt = (

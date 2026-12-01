@@ -1,6 +1,6 @@
 import { PLAY_SETTINGS } from '@/declarations/play/settings'
 
-// No 0, O, 1, I, L to read aloud
+// No 0
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
 
 /**

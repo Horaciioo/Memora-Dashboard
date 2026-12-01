@@ -19,7 +19,7 @@ export const ECHO_BOARD = {
     'play-echo-stage relative flex w-full flex-col items-center justify-center gap-3 sm:flex-row sm:items-start sm:gap-14',
   slot: 'flex flex-col items-center gap-3',
   slotMine: 'w-[min(70vw,20rem,26dvh)] md:w-[min(20rem,29dvh,calc((100vw-28rem)/2))]',
-  // The center card is the smaller one on a phone
+  // Centre card smaller on phone
   slotCenter: 'w-[min(40vw,14dvh)] md:w-[min(20rem,29dvh,calc((100vw-28rem)/2))]',
   caption: 'text-sm font-black tracking-[0.18em] whitespace-nowrap uppercase',
   captionCenter: 'text-[var(--echo-rim-center)]',
@@ -36,7 +36,7 @@ export const ECHO_BOARD = {
   // Other hands
   hands: 'flex w-full max-w-3xl flex-wrap items-start justify-center gap-x-3 gap-y-1 md:gap-4',
   hand: 'flex w-auto flex-col items-center gap-1 transition-opacity md:w-28',
-  // Other cards show from tablets up, a phone keeps the faces
+  // Other cards show from tablets up
   handCard: 'max-md:hidden',
   handDone: 'opacity-60',
   // Faces only on a phone
@@ -56,7 +56,7 @@ export const ECHO_BOARD = {
 } as const
 
 /**
- * Setup drawer of a new Echo game
+ * New Echo setup drawer
  * @type {PlaySetupStyles}
  */
 

@@ -9,7 +9,7 @@ import { capitalizeFirstLetter, fillTemplate } from '@/utils/format/text/strings
 
 /**
  * Find which live to remove
- * @return {Promise<ScenarioMove>} - Lives to pick, or none
+ * @return {Promise<ScenarioMove>} - Lives to pick
  */
 
 export const deletePick: ScenarioStep = async () => {
@@ -67,9 +67,9 @@ export const deleteAnswer: ScenarioStep = async (context, answer) =>
     : { say: [COPY.removeKept] }
 
 /**
- * Remove the calendar entry, its live goes with it
+ * Remove the calendar entry
  * @param {ScenarioContext} context - Member & data
- * @return {Promise<ScenarioMove>} - Done, or why not
+ * @return {Promise<ScenarioMove>} - Done
  */
 
 export const deleteRun: ScenarioStep = async (context) => {

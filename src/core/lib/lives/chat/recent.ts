@@ -6,7 +6,7 @@ import { runtime } from '@/managers/infrastructure/Core/runtime'
 import type { ModViewConnection } from '@/types/live/modview'
 import { HOUR_SECONDS } from '@/utils/constants/time'
 
-// A live's memory outlives it this long at most
+// Live memory outlives it briefly
 const RECENT_TTL_SECONDS = LIVE_SETTINGS.memoryHours * HOUR_SECONDS
 
 // Survives dev hot reloads
@@ -41,7 +41,7 @@ const shared = () => {
 }
 
 /**
- * Remember the platform link of a live
+ * Remember platform link of live
  * @param {string} liveId - Live
  * @param {LiveConnection} connection - Link
  * @return {Promise<void>} - Kept

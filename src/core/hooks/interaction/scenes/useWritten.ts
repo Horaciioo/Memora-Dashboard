@@ -6,9 +6,9 @@ import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import { prefersReducedMotion } from '@/utils/motion'
 
 /**
- * Letters Memora has written so far of something that appears on screen, one at a time
+ * Letters Memora wrote on screen
  * @param {number} total - Letters in all
- * @param {number} [after] - Letters written elsewhere first, this waits for them
+ * @param {number} [after] - Letters written elsewhere first
  * @return {number} - Letters shown
  */
 
@@ -17,7 +17,7 @@ export const useWritten = (total: number, after: number = 0): number => {
   const [count, setCount] = useState(isCalm ? total : 0)
   const step = ASSISTANT_SETTINGS.typingMsPerChar
 
-  // The wait for what comes before is spent once, then every letter takes a step
+  // Prior step spent once
   useEffect(() => {
     if (count >= total) return
 

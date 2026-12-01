@@ -53,8 +53,7 @@ export interface ModerationBoardProps {
 }
 
 /**
- * Sanction panel of the creator the member works for: the livecon in force on top, then every
- * offence of the member's surface as a box, each opening its full sheet
+ * Creator sanction panel with livecon
  * @param {ModerationBoardProps} props - Creator
  * @return {JSX.Element}
  */
@@ -87,7 +86,7 @@ export const ModerationBoard = ({
     [search, sanctions.panel.offenses]
   )
 
-  // A ladder only offers its surface's measures
+  // Ladder offers surface measures only
   const panelMeasures = useMemo(
     () => measures.filter((measure) => measureSeed(measure.name)?.panels?.includes(panel) ?? true),
     [measures, panel]

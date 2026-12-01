@@ -15,12 +15,12 @@ import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 import type { FormValues } from '@/types/content/forms'
 
 export interface MeetingRequestProps {
-  // Icon alone, for the phone header
+  // Icon alone
   compact?: boolean
 }
 
 /**
- * The one thing a moderator does on the calendar: ask their responsables for a meeting
+ * Moderator calendar meeting request
  * @param {boolean} [compact] - Icon alone
  * @return {JSX.Element}
  */

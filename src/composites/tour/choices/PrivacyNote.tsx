@@ -2,7 +2,7 @@ import { TOUR_COPY } from '@/declarations/tour/copy'
 import { TOUR_DECK } from '@/declarations/ui/variants'
 
 /**
- * Red card telling the answer stays inside the Administration
+ * Red card answer stays internal
  * @return {JSX.Element}
  */
 

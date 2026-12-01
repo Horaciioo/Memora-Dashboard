@@ -28,7 +28,7 @@ export const CANDIDATE_SORTS = {
 
 export type CandidateSort = keyof typeof CANDIDATE_SORTS
 
-// Sort applied without a choice, planned interviews first
+// Sort applied without a choice
 export const DEFAULT_CANDIDATE_SORT: CandidateSort = 'dateAscending'
 
 export const isCandidateSort = (value: string): value is CandidateSort => value in CANDIDATE_SORTS
@@ -38,8 +38,8 @@ export const isCandidateSort = (value: string): value is CandidateSort => value 
  * @param {CandidateView[]} candidates - Whole list
  * @param {Object} criteria - Active filters
  * @param {string} criteria.search - Free text
- * @param {string} criteria.recruiterId - Recruiter, empty for all
- * @param {string} criteria.outcomeId - Outcome, empty for all
+ * @param {string} criteria.recruiterId - Recruiter
+ * @param {string} criteria.outcomeId - Outcome
  * @return {CandidateView[]} - Kept candidates
  */
 

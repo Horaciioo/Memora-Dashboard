@@ -16,19 +16,19 @@ const { transition: look } = GOLF_SCENE
 
 export interface GolfStageTransitionProps {
   rigRef: RefObject<GolfRig>
-  // Hole closed, server ms, none while it runs
+  // Hole closed
   closedAt: number | null
   serverNow: () => number
-  // Players still on the course or in the cup
+  // Players on course or in cup
   playerIds: string[]
-  // Next tee on the same map, none when the course changes
+  // Next tee on the same map
   nextTee: GolfStageSpot | null
-  // Last hole of the game: the victory takes over
+  // Last hole victory takes over
   isLast: boolean
 }
 
 /**
- * End of a hole: ready sound, framing on the balls, a hop each, then the flight to the next tee
+ * End of hole hop & flight
  * @param {GolfStageTransitionProps} props - Clock & balls
  * @return {null}
  */
@@ -43,7 +43,7 @@ export const GolfStageTransition = ({
 }: GolfStageTransitionProps) => {
   const hasSounded = useRef<number | null>(null)
   const center = useRef(new Vector3())
-  // Short version: the balls stay, the next hole fades in
+  // Short version balls stay
   const isStill = useRef(false)
   useEffect(() => {
     isStill.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -60,7 +60,7 @@ export const GolfStageTransition = ({
   useFrame(() => {
     const rig = rigRef.current
     const seconds = closedAt === null ? -1 : (serverNow() - closedAt) / SECOND_MS
-    // Held until the next hole arrives, so the balls wait on the tee
+    // Held until the next hole arrives
     const isOn = !isLast && !isStill.current && seconds >= 0
     if (!isOn) {
       rig.stage = null
@@ -68,7 +68,7 @@ export const GolfStageTransition = ({
       return
     }
 
-    // Spots taken once, when the hole closes
+    // Spots taken once
     if (!rig.stage) {
       const from = new Map<string, GolfStageSpot>()
       playerIds.forEach((id) => {
@@ -88,13 +88,13 @@ export const GolfStageTransition = ({
       playGolfSound('stage')
     }
 
-    // Framing follows the balls where they are drawn
+    // Framing follows drawn balls
     const { from, ranks, to } = rig.stage
     const spots = [...from.entries()].map(([id, spot]) =>
       stageBallSpot(spot, to, seconds, ranks.get(id) ?? 0)
     )
     const frame = stageFrame(to && seconds > look.prep + look.gather ? [...spots, to] : spots)
-    // Course change: the view climbs once the hop is done
+    // Course change climbs after hop
     const climb = !to && seconds > look.prep + look.gather + look.bounce ? look.climb : 1
     center.current.set(frame.x, 0, frame.z)
     rig.pin = { center: center.current, reach: frame.reach * climb }

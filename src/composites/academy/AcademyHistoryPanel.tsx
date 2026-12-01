@@ -22,7 +22,7 @@ import { accentVars } from '@/declarations/ui/theme/accents'
 import { PASTEL_TAG } from '@/declarations/ui/variants'
 import { formatDay } from '@/utils/format/time/dates'
 
-// No search, no filter
+// No search
 const NO_FILTERS: AcademyHistoryFilters = {
   search: '',
   status: '',
@@ -41,7 +41,7 @@ const JUNIOR_STATUSES = ACADEMY_JUNIOR_STATUS_REGISTRY.keys.map((value) => ({
 }))
 
 /**
- * Promotions with their juniors, found again by name
+ * Promotions with their juniors
  * @return {JSX.Element}
  */
 

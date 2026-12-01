@@ -130,7 +130,7 @@ const events: NexusHandler = async (context) => {
     }),
   ])
 
-  // Chat bodies stay out, only the shape of the exchange
+  // Chat bodies stay out
   const rows = [
     ...messages.map((row) => ({
       at: row.createdAt,

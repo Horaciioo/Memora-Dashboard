@@ -15,7 +15,7 @@ const BASELINE_LIVES = 5
  * @param {string} youtuberId - Creator
  * @param {string} liveId - Live compared
  * @param {Date} before - Live start
- * @return {Promise<LiveBaseline | null>} - Average, none without history
+ * @return {Promise<LiveBaseline | null>} - Average
  */
 
 export const readBaseline = async (

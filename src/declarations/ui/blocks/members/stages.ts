@@ -1,5 +1,5 @@
 /**
- * Vertical list of stages joined by a rail
+ * Vertical stage list
  * @type {Record<string, string>}
  */
 
@@ -36,7 +36,7 @@ export const STAGE_COMPACT = {
   stageRail:
     'absolute top-6 bottom-1 left-2 w-0 -translate-x-1/2 border-l border-dashed border-[var(--color-border-strong)]',
   stageRailDone: 'border-[var(--color-success)]/50',
-  // Room a list takes when it does not fill its card
+  // Room list takes when not full
   stageSpaced: 'pb-8',
   stageChip: 'z-10 flex h-4 w-4 shrink-0 items-center justify-center',
   stageGlyph: 'h-4 w-4',

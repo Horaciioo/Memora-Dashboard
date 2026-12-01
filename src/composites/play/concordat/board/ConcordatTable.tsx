@@ -32,7 +32,7 @@ import { ConcordatIntents, ConcordatPhases } from '@/utils/constants/games/conco
 import { ConcordatTargetActions } from '@/utils/constants/games/concordat'
 import type { ConcordatTargetAction } from '@/utils/constants/games/concordat'
 
-// Zone a tool covers on the map, in tiles
+// Zone a tool covers on map
 const aimOf = (tool: ConcordatTool | null): { radius: number; isGuard: boolean } | null => {
   if (tool?.kind === 'sortie')
     return tool.air === 'heli'
@@ -54,7 +54,7 @@ export interface ConcordatTableProps {
 }
 
 /**
- * The map on its table: canvas, floating tooltip & menu, HUD over it
+ * Map table canvas & tooltip
  * @param {ConcordatTableProps} props - Live game
  * @return {JSX.Element}
  */
@@ -71,7 +71,7 @@ export const ConcordatTable = ({
   const canvas = useRef<HTMLCanvasElement>(null)
   const draw = useRef<ConcordatDraw>(() => false)
   const hoverTile = useRef(-1)
-  // Read once, a style lookup per frame forces a layout
+  // Read once
   const font = useRef('')
   const percent = useConcordatViewStore((state) => state.percent)
   const recenterTick = useConcordatViewStore((state) => state.recenterTick)
@@ -171,7 +171,7 @@ export const ConcordatTable = ({
     invalidate()
   })
 
-  // Back to my nation, or to a spot of the minimap, once per request
+  // Back to my nation
   const seen = useRef({ tick: recenterTick, jump })
   useEffect(() => {
     if (recenterTick !== seen.current.tick) {
@@ -197,7 +197,7 @@ export const ConcordatTable = ({
         return
       }
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
-      // T & Y move the engagement, C brings the camera home
+      // T & Y move the engagement
       const { percent: current, setPercent, recenter: goHome } = useConcordatViewStore.getState()
       const key = event.key.toLowerCase()
       const { min, max, hotkeyStep } = CONCORDAT_ART.engage
@@ -205,7 +205,7 @@ export const ConcordatTable = ({
       else if (key === 'y') setPercent(Math.min(max, current + hotkeyStep))
       else if (key === 'c') goHome()
       else if (key === 'k' || key === 'l') {
-        // K asks the nation under the pointer for an alliance, L breaks the treaty
+        // K asks nation for alliance
         const holder = hoverTile.current >= 0 ? client.owner[hoverTile.current] : 0
         if (!holder || holder === client.me) return
         const action = key === 'k' ? ConcordatTargetActions.Alliance : ConcordatTargetActions.Break

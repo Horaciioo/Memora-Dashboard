@@ -13,13 +13,12 @@ export interface SeverityBlockProps {
   block: Extract<ReadBlock, { kind: 'severity' }>
 }
 
-// Wait before the first criterion weighs in, then between two
+// Wait before first criterion weighs
 const FIRST_MS = 900
 const STEP_MS = 1300
 
 /**
- * A gauge from patience to firmness: each criterion weighs in on its own & pushes the needle,
- * a click adds or removes one by hand
+ * Gauge patience to firmness
  * @param {SeverityBlockProps} props - Criteria declared in code
  * @return {JSX.Element}
  */

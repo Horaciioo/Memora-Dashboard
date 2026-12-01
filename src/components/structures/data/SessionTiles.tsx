@@ -34,7 +34,7 @@ export interface SessionTilesProps {
 }
 
 /**
- * Sessions as long cards under a heading each
+ * Sessions as long cards
  * @param {SessionTileGroup[]} groups - Headings & their tiles
  * @return {JSX.Element}
  */

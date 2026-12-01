@@ -17,7 +17,7 @@ import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 const { edge } = GOLF_SCENE
 
 /**
- * Ground bands: shade at cliff feet, dark lip on open edges, firm rim round sand
+ * Ground bands & cliff shade
  * @param {Object} props - Hole & colours
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours

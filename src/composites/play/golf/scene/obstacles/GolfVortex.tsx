@@ -15,7 +15,7 @@ import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 const { vortex } = GOLF_SCENE
 
 /**
- * Black hole: zone circle, spiral turning inward, dark core
+ * Black hole spiral core
  * @param {Object} props - Vortex
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours
@@ -35,7 +35,7 @@ export const GolfVortex = ({
   const spiral = useRef<Mesh>(null)
   const arms = useMemo(() => spiralTexture(), [])
   useEffect(() => () => arms.dispose(), [arms])
-  // Arms drift to the core as the spiral turns
+  // Arms drift to core
   useFrame((_, delta) => {
     if (spiral.current) spiral.current.rotation.z -= delta * vortex.spin
   })

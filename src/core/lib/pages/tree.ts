@@ -23,7 +23,7 @@ const bySiblingOrder = (left: PageSummary, right: PageSummary): number =>
   left.position - right.position || left.title.localeCompare(right.title)
 
 /**
- * Nest a flat list, a page whose parent is out of reach becomes a root
+ * Nest a flat list
  * @param {PageSummary[]} pages - Reachable pages
  * @return {PageTreeNode[]} - Roots
  */
@@ -46,7 +46,7 @@ export const buildPageTree = (pages: PageSummary[]): PageTreeNode[] => {
 }
 
 /**
- * Pages under one page, any depth
+ * Pages under one page
  * @param {PageSummary[]} pages - Reachable pages
  * @param {string} rootId - Top page
  * @return {Set<string>} - Descendant ids

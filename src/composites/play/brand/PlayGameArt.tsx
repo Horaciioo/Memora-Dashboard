@@ -4,7 +4,7 @@ import { PLAY_BRAND } from '@/declarations/ui/variants'
 import type { PlayGameName } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
-// Question marks scattered over a secret game
+// Question marks over secret game
 const MYSTERY_MARKS = [
   { x: 380, y: 120, size: 110, r: -12 },
   { x: 520, y: 210, size: 150, r: 10 },
@@ -13,7 +13,7 @@ const MYSTERY_MARKS = [
 ]
 
 /**
- * Scene of a game not announced yet
+ * Unannounced game scene
  * @return {JSX.Element}
  */
 
@@ -46,7 +46,7 @@ export interface PlayGameArtProps {
 
 /**
  * Banner illustration of a game
- * @param {PlayGameArtProps} props - Game, secrecy & frame
+ * @param {PlayGameArtProps} props - Game
  * @return {JSX.Element}
  */
 

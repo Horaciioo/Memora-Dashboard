@@ -16,7 +16,7 @@ const MODE_LABELS: Record<GolfModeName, string> = {
   [GolfModes.Chaos]: GOLF_SETUP_COPY.modeChaos,
 }
 
-// One line on what each format plays like
+// Line on each format play
 export const MODE_HINTS: Record<GolfModeName, string> = {
   [GolfModes.Casual]: GOLF_VOTE_COPY.casualHint,
   [GolfModes.Tournament]: GOLF_VOTE_COPY.tournamentHint,
@@ -52,7 +52,7 @@ export const roundCards = (): PlayVoteCard[] =>
   }))
 
 /**
- * Cards of the courses, the random draw last
+ * Cards of the courses
  * @param {Map<string, string>} shots - Thumbnails drawn so far
  * @return {PlayVoteCard[]} - Cards
  */

@@ -7,7 +7,7 @@ import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 
 export const NAV_SHEET = {
   stack: 'nav-sheet flex flex-col gap-4',
-  // Boxed account left, bare bell right
+  // Boxed account left
   accountRow: 'flex items-center justify-between gap-3',
   notifications:
     'relative flex size-11 shrink-0 items-center justify-center text-[var(--color-ink)]',
@@ -19,7 +19,7 @@ export const NAV_SHEET = {
 } as const
 
 /**
- * Phone dock, Home in the middle & the menu closing the row
+ * Phone dock
  * @type {Record<string, string>}
  */
 
@@ -48,11 +48,11 @@ export const ACCOUNT_SHEET = {
   row: 'flex flex-wrap items-center justify-between gap-2 pb-2',
   label: PROPERTY_LABEL,
   divider: 'h-px bg-[var(--color-border)]',
-  // View switch, set apart from the theme row
+  // View switch
   switchRule: 'my-3 h-px bg-[var(--color-border)]',
   // A single row of glyph-only actions
   iconRow: 'flex items-stretch',
-  // Colour lives in the exclusive tones below
+  // Colour in exclusive tones
   iconButton: 'flex flex-1 items-center justify-center py-2 transition-colors',
   iconIdle: 'text-[var(--color-ink-subtle)] hover:text-[var(--color-ink)]',
   // Softened red
@@ -61,7 +61,7 @@ export const ACCOUNT_SHEET = {
   iconDivider: 'w-px shrink-0 bg-[var(--color-border)]',
   dot: 'absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-[var(--color-danger)] ring-2 ring-[var(--color-surface-raised)]',
   signOutForm: 'flex flex-1',
-  // Bottom sheet version, every block on the middle axis
+  // Bottom sheet version
   sheet: 'flex flex-col items-stretch gap-6',
   sheetBlock: 'flex flex-col items-center gap-3',
   sheetLabel: PROPERTY_LABEL,

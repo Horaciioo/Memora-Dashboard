@@ -7,8 +7,8 @@ import { requireGroup, tellGroup } from '@/core/services/play/GroupService'
 import { PLAY_GROUP_ERRORS, PLAY_SETTINGS } from '@/declarations/play'
 
 /**
- * Write a line in the chat of a group
- * @param {string} accountId - Author, a member
+ * Write line in group chat
+ * @param {string} accountId - Author
  * @param {string} groupId - Group
  * @param {Record<string, unknown>} raw - Body with the text
  * @return {Promise<void>} - Written

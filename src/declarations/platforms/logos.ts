@@ -7,8 +7,8 @@ import type { IconName } from '@/declarations/ui/glyphs/icons'
  * @property {string} key - Lowercase name
  * @property {string} label - Platform name
  * @property {string | null} path - 24 grid mark
- * @property {string} paint - Brand colour, ink or gradient
- * @property {IconName} [glyph] - Glyph standing in for a missing mark
+ * @property {string} paint - Brand colour
+ * @property {IconName} [glyph] - Glyph standing in for a mark
  */
 
 export interface PlatformLogoOption {

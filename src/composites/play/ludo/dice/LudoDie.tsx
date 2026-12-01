@@ -20,12 +20,12 @@ export interface LudoDieProps {
   // The viewer may throw it
   canRoll: boolean
   onRoll: () => void
-  // Name read out when the die is a choice
+  // Die choice read name out
   label?: string
 }
 
 /**
- * Face shown while the die tumbles, a new one each beat
+ * Face shown while the die tumbles
  * @param {boolean} isRolling - Tumbling
  * @return {number} - Face
  */
@@ -47,7 +47,7 @@ const useShuffledFace = (isRolling: boolean): number => {
 }
 
 /**
- * Flat white die with pips, jumping & spinning onto the face rolled
+ * Flat white die with pips
  * @param {LudoDieProps} props - Die
  * @return {JSX.Element}
  */

@@ -6,7 +6,7 @@ import type { PlayLoadingProps } from '@/composites/play/loading/PlayLoadingScre
 import { CROQUIS_LOADING_TIPS } from '@/declarations/play/croquis/loadingTips'
 
 /**
- * Croquis loading: its scene & its tips on the shared frame
+ * Croquis loading tips
  * @param {PlayLoadingProps} props - Placement & progress
  * @return {JSX.Element}
  */

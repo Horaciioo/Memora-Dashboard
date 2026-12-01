@@ -5,7 +5,7 @@ import type { StopGoSoundName } from '@/declarations/play/stopgo/sounds'
 import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * Stop & Go sound at the player's level
+ * Stop & Go sound level
  * @param {StopGoSoundName} sound - Sound
  * @param {number} [level] - Zero to one
  * @return {void}

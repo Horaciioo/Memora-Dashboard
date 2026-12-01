@@ -1,5 +1,5 @@
 /**
- * Every signed-in member owns pages, moderators included
+ * Every signed-in member owns pages
  * @param {object | null} member - Signed-in member
  * @return {boolean} - May create pages
  */

@@ -1,28 +1,28 @@
 import type { Instrumentation } from 'next'
 
 /**
- * Boot the server-side infrastructure once per process
+ * Boot server infrastructure once per process
  * @return {Promise<void>} - Started
  */
 
 export const register = async (): Promise<void> => {
-  // Each runtime loads its own Sentry entry
+  // Each runtime loads its Sentry entry
   if (process.env.NEXT_RUNTIME === 'edge') {
     await import('../sentry.edge.config')
 
     return
   }
 
-  // Only the Node.js runtime carries the managers
+  // Only Node.js runtime carries managers
   if (process.env.NEXT_RUNTIME !== 'nodejs') return
 
-  // Servers run in UTC, the team does not
+  // Servers run in UTC
   const { APP_TIME_ZONE } = await import('@/declarations/app')
   process.env.TZ = APP_TIME_ZONE
 
   await import('../sentry.server.config')
 
-  // Owner settings first, readers run once
+  // Owner settings first
   const { loadConfigOverlay } = await import('@/core/lib/configuration/loadOverlay')
   await loadConfigOverlay()
 
@@ -31,7 +31,7 @@ export const register = async (): Promise<void> => {
   try {
     await startRuntime()
   } catch (error) {
-    // A failed boot must not take the server down on a non strict branch
+    // Failed boot spares server
     console.error('[instrumentation] infrastructure failed to start', error)
   }
 
@@ -39,7 +39,7 @@ export const register = async (): Promise<void> => {
   const { watchProcessErrors } = await import('@/core/services/system/monitoring/processErrors')
   watchProcessErrors()
 
-  // Sockets work without Redis, signals then stay in this process
+  // Sockets work without Redis
   const { wireRealtime } = await import('@/core/lib/realtime/server')
   wireRealtime()
 }

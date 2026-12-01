@@ -3,7 +3,7 @@ import type { PageDocument } from '@/types/content/pages'
 import { parseBlocks } from '@/utils/editor/markdownBlocks'
 import type { EditorBlock, EditorBlockKind } from '@/utils/editor/markdownBlocks'
 
-// Inline markers, longest first
+// Inline markers
 const INLINE_PATTERN = /(\*\*[^*]+\*\*|~~[^~]+~~|`[^`]+`|\[[^\]]+\]\([^)\s]+\)|\*[^*]+\*|_[^_]+_)/g
 
 // Marker to mark type
@@ -87,7 +87,7 @@ const SINGLE: Partial<Record<EditorBlockKind, (block: EditorBlock) => PageDocume
 }
 
 /**
- * List item of a bullet line, task when it starts with a box
+ * List item of a bullet line
  * @param {EditorBlock} block - Bullet line
  * @return {{ list: string, item: PageDocument }} - List kind & item
  */

@@ -2,7 +2,7 @@ import { boosted, slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Les Deux voies parallèles: two lanes, each a fan, a bumper & a boost chain feeding a cushioned square with the cup
+ * Les Deux voies parallèles two lanes
  * @return {GolfHoleLayout} - Hole
  */
 

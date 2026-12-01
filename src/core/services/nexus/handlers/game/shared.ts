@@ -21,7 +21,7 @@ export interface GameRow {
 }
 
 /**
- * Read a game, hidden codes left out
+ * Read a game
  * @param {unknown} id - Game identifier
  * @return {Promise<GameRow>} - Game
  */

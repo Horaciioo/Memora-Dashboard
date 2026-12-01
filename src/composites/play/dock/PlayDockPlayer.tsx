@@ -5,7 +5,7 @@ import { PLAY_DOCK } from '@/declarations/ui/variants'
 import type { PlayTotalsView } from '@/types/games/play/profile'
 
 /**
- * Global level, rank band & XP left
+ * Global level
  * @param {Object} props - Totals
  * @param {PlayTotalsView} props.totals - Global totals
  * @return {JSX.Element}

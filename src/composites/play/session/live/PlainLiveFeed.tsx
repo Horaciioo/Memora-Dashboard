@@ -6,7 +6,7 @@ import type { PlayFeedLine } from '@/composites/play/session/chat/PlaySessionFee
 import { usePlainBoard } from '@/core/hooks/data/play/games/usePlainBoard'
 
 /**
- * Feed of a game drawn straight from its view, moved with each pushed board
+ * Game feed from its view
  * @param {Object} props - Feed
  * @param {string} props.sessionId - Game
  * @param {Object} props.board - Board of the page render

@@ -170,7 +170,7 @@ export const MODERATOR_NAMES = [
   'Cumin',
 ]
 
-// Pseudos of the candidates of recruitment campaigns
+// Pseudos of recruitment candidates
 export const CANDIDATE_NAMES = [
   'Arkos',
   'Belka',

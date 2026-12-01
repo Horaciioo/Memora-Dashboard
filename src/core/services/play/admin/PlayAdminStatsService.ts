@@ -8,7 +8,7 @@ import { DAY_MS } from '@/utils/constants/time'
 
 // Days drawn by the charts
 const SERIES_DAYS = 30
-// Rows read at most, the charts need no more
+// Rows read at most
 const SEAT_LIMIT = 30000
 const SESSION_LIMIT = 10000
 // Players listed in the weekly ranking
@@ -16,7 +16,7 @@ const LEADERS = 5
 const MINUTE_MS = 60000
 
 /**
- * Local day of a date, YYYY-MM-DD
+ * Local day of a date
  * @param {Date} date - Moment
  * @return {string} - Day key
  */
@@ -25,7 +25,7 @@ const dayKey = (date: Date): string =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
 
 /**
- * Figures of Play: tables now, games finished, players of the week, thirty days of series
+ * Play figures tables & series
  * @return {Promise<PlayAdminStats>} - Stats
  */
 
@@ -70,7 +70,7 @@ export const readPlayAdminStats = async (): Promise<PlayAdminStats> => {
   const total = new Map(byGame.map((row) => [row.game, row._count._all]))
   const week = new Map(byGameWeek.map((row) => [row.game, row._count._all]))
 
-  // One bucket per day, empty ones kept so the charts have no hole
+  // One bucket per day
   const days = new Map<string, PlayAdminDay & { who: Set<string> }>()
 
   for (let index = 0; index < SERIES_DAYS; index += 1) {
@@ -108,7 +108,7 @@ export const readPlayAdminStats = async (): Promise<PlayAdminStats> => {
       day.xp += seat.xp
     }
 
-    // The ranking looks at the week only
+    // Ranking looks at week only
     if (at >= weekAgo) {
       const row = earned.get(seat.accountId) ?? {
         accountId: seat.accountId,

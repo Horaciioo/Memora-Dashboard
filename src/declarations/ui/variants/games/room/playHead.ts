@@ -1,16 +1,16 @@
 import { PANEL } from '@/declarations/ui/variants/games/play/shared'
 
 /**
- * Page frames of Play: two widths, always centred
+ * Play page frames two widths
  * @type {Record<string, string>}
  */
 
 export const PLAY_PAGE = {
-  // Data pages: stats, trophies, settings, profile, admin
+  // Data pages stats & settings
   frame: 'mx-auto flex w-full max-w-6xl flex-col gap-5 md:gap-8',
-  // One column: ranking, feed, live, history, groups
+  // One column ranking feed live history
   reading: 'mx-auto flex w-full max-w-3xl flex-col gap-4 md:gap-6',
-  // Panels side by side, stacked when narrow
+  // Panels side by side
   grid: 'grid items-stretch gap-4 md:gap-6 lg:grid-cols-2',
   cell: 'min-w-0',
   cellWide: 'min-w-0 lg:col-span-2',
@@ -28,12 +28,12 @@ export const PLAY_HEAD = {
   title: 'text-2xl font-bold tracking-tight text-[var(--play-ink)] sm:text-4xl',
   note: 'text-xs text-[var(--play-ink-soft)] sm:text-sm',
   aside: 'flex shrink-0 items-center gap-4 sm:gap-6',
-  // Figure of the title row, value over a small label
+  // Figure of the title row
   fig: 'flex flex-col items-end leading-tight',
   figValue: 'text-xl font-bold tabular-nums sm:text-2xl text-[var(--play-ink)]',
   figLabel: 'text-micro font-bold sm:text-xs tracking-wide text-[var(--play-ink-soft)] uppercase',
   body: 'flex flex-col gap-4',
-  // Panel: a title, then groups on nested cards
+  // Panel title
   panel: `${PANEL} flex h-full w-full flex-col gap-1.5 p-1.5 shadow-[var(--shadow-sm)]`,
   panelBar: 'flex items-center justify-between gap-3 px-3.5 pt-2.5 pb-1',
   panelLink:
@@ -41,37 +41,37 @@ export const PLAY_HEAD = {
   panelTitle: 'text-xs font-bold tracking-wide text-[var(--play-ink-soft)] uppercase',
   // Body made of groups already
   panelBody: 'flex flex-1 flex-col gap-1.5',
-  // Free-form body, held in one group
+  // Free-form body
   panelGroup: 'flex flex-1 flex-col gap-4 rounded-[var(--radius-lg)] bg-play-nest p-4 sm:p-5',
 } as const
 
 /**
- * Trophy showcase, rarity & platinum
+ * Trophy showcase
  * @type {Record<string, string>}
  */
 
 export const PLAY_SHOWCASE = {
   grid: 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,17rem),1fr))] gap-1.5',
   card: 'group relative flex items-center gap-3 rounded-[var(--radius-lg)] bg-play-nest p-3 transition-colors hover:bg-play-lift',
-  // Won: filled with the rarity colour, no outline
+  // Won filled rarity colour
   cardOn:
     'bg-[color-mix(in_srgb,var(--rarity)_70%,transparent)]! hover:bg-[color-mix(in_srgb,var(--rarity)_80%,transparent)]!',
-  // Won: rarity word turns white to stay readable on the fill
+  // Won rarity word turns white
   tierOn: 'text-[var(--play-ink)]!',
-  // Completed legendary: richer gold fill, sweep of light, glowing glyph
+  // Legendary completed sweep
   cardLegend:
     'trophy-legend bg-[linear-gradient(135deg,color-mix(in_srgb,var(--rarity)_75%,transparent),color-mix(in_srgb,var(--rarity)_45%,transparent))] shadow-[0_0_1.5rem_-0.4rem_var(--rarity)]',
   glyphLegend: 'drop-shadow-[0_0_0.4rem_var(--rarity)]',
   cardIdle: 'opacity-55',
   icon: 'relative grid size-11 shrink-0 md:size-14 place-items-center rounded-xl bg-play-lift text-[var(--play-ink-faint)]',
-  // Won: dark box, glyph in the rarity colour
+  // Won dark box
   iconOn: 'bg-[color-mix(in_srgb,var(--play-night)_55%,transparent)]! text-[var(--rarity)]',
-  // Won: text turns white on the full rarity fill
+  // Won text white on rarity fill
   nameOn: 'text-white',
   goalOn: 'text-white/85',
   wonRowOn: 'border-white/30 text-white/85',
   glyph: 'size-7',
-  // Check seal on a won glyph, lock on a hidden one
+  // Check seal on a won glyph
   seal: 'absolute -right-1.5 -bottom-1.5 grid size-5 place-items-center rounded-full bg-[var(--play-ink)] text-[var(--play-night)] ring-2 ring-[var(--play-nest)]',
   sealGlyph: 'size-3',
   tierLine:
@@ -85,8 +85,7 @@ export const PLAY_SHOWCASE = {
   text: 'flex min-w-0 flex-1 flex-col gap-0.5',
   name: 'line-clamp-2 text-sm leading-snug font-bold text-[var(--play-ink)]',
   goal: 'line-clamp-2 text-xs leading-snug text-[var(--play-ink-soft)]',
-  // Rarity line: tier then the share of players
-  // Rarity sets --rarity for the section, card & pin
+  // Rarity var for section
   common: '[--rarity:var(--play-rarity-common)]',
   rare: '[--rarity:var(--play-rarity-rare)]',
   legendary: '[--rarity:var(--play-rarity-legendary)]',
@@ -104,7 +103,7 @@ export const PLAY_SHOWCASE = {
     'absolute top-2 right-2 grid size-7 place-items-center rounded-md text-[var(--play-ink-faint)] opacity-0 transition-opacity group-hover:opacity-100 hover:bg-play-lift hover:text-[var(--play-ink)] focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-[var(--play-key)]',
   pinKeyOn: 'opacity-100 text-[var(--play-gold)]',
   pinGlyph: 'size-4',
-  // Platinum, wide card over the collection
+  // Platinum
   platinum:
     'relative flex items-center gap-5 overflow-hidden rounded-[var(--radius-lg)] bg-[linear-gradient(135deg,color-mix(in_srgb,#e9edf3_22%,var(--play-panel)),var(--play-panel)_70%)] p-5 shadow-[var(--shadow-sm)] ring-1 ring-[#e9edf3]/30 sm:p-6',
   platinumOn:

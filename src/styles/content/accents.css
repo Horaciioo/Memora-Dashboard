@@ -13,12 +13,12 @@
   background-color: color-mix(in srgb, var(--accent) 15%, transparent);
 }
 
-/* The tint laid on the page surface, nothing shows through it */
+/* Tint on page surface */
 .accent-paper {
   background-color: color-mix(in srgb, var(--accent) 15%, var(--color-surface-raised));
 }
 
-/* Faintest wash, for a backdrop sitting under an already tinted surface */
+/* Faintest wash under tints */
 .accent-wash {
   background-color: color-mix(in srgb, var(--accent) 7%, transparent);
 }
@@ -53,7 +53,7 @@
   border-color: color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
-/* Brand glyphs painted in the danger ramp */
+/* Brand glyphs in danger ramp */
 .glyph-danger {
   --color-brand-50: var(--color-surface);
   --color-brand-200: color-mix(in oklab, var(--color-danger) 45%, var(--color-surface));
@@ -62,7 +62,7 @@
   --color-brand-800: color-mix(in oklab, var(--color-danger) 80%, var(--color-ink));
 }
 
-/* A phone paints every calendar entry in the solid colour of its calendar, white words on top */
+/* Phone calendar solid colour */
 @media (width < 48rem) {
   .chip-solid {
     background-color: var(--accent-mobile);

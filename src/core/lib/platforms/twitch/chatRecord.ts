@@ -34,7 +34,7 @@ export const chatRecordOf = (
   event: Record<string, unknown>,
   at: string
 ): ChatRecord | null => {
-  // Held by the automod, never reaches the chat
+  // Held by the automod
   if (type === 'automod.message.hold') {
     const held = event.message as { text?: unknown } | undefined
     const blocked = {

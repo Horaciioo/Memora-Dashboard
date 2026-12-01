@@ -35,7 +35,7 @@ import { CONCORDAT_BUILDING_ORDER } from '@/utils/constants/games/concordat'
 
 const { weapons, air } = CONCORDAT
 
-// Extra wait of a multi-warhead missile after the other weapons open
+// Multi-warhead wait after weapons
 const mirvDelayTicks =
   ((weapons.mirv.unlockMinutes - weapons.unlockMinutes) * 60 * 1000) / CONCORDAT.tickMs
 
@@ -52,7 +52,7 @@ interface Slot {
 const isSame = (first: ConcordatTool | null, second: ConcordatTool): boolean =>
   JSON.stringify(first) === JSON.stringify(second)
 
-// Gold a tool costs, zero for a building whose price is on the slot
+// Gold a tool costs
 const costOf = (tool: ConcordatTool): number => {
   if (tool.kind === 'sortie') return tool.air === 'heli' ? air.heli.cost : air.fighter.cost
   if (tool.kind === 'fleet') return CONCORDAT.navy.warCost
@@ -66,7 +66,7 @@ const costOf = (tool: ConcordatTool): number => {
   return tool.isHeavy ? weapons.heavyCost : weapons.missileCost
 }
 
-// A working silo of this level or higher
+// Working silo of this level up
 const hasSiloOf = (client: ConcordatClientState, level: number): boolean =>
   client.systems.buildings.some(
     (building) =>
@@ -77,7 +77,7 @@ const hasSiloOf = (client: ConcordatClientState, level: number): boolean =>
   )
 
 /**
- * Weapons side by side as pictograms: every building then both missiles, one click arms it on the map
+ * Weapons pictograms side by side
  * @param {{ client: ConcordatClientState }} props - Game
  * @return {JSX.Element}
  */
@@ -172,18 +172,18 @@ export const ConcordatArsenal = ({ client }: { client: ConcordatClientState }) =
     })),
   ]
 
-  // Buildings stay, a weapon the host banned goes
+  // Buildings stay
   const slots = allSlots.filter(
     (slot) =>
       !CONCORDAT_WEAPONS.some((weapon) => weapon === slot.key) ||
       client.weapons.includes(slot.key as ConcordatWeaponName)
   )
 
-  // Digit keys arm a slot, the same key or Escape puts it back
+  // Digit keys arm a slot
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null
-      // The physical key, so an AZERTY row works without Shift or Caps Lock
+      // The physical key
       const digit = /^(?:Digit|Numpad)([0-9])$/.exec(event.code)?.[1]
       if (event.metaKey || event.ctrlKey || event.altKey || digit === undefined) return
       if (target?.closest('input:not([type="range"]), textarea, [contenteditable="true"]')) return
@@ -212,7 +212,7 @@ export const ConcordatArsenal = ({ client }: { client: ConcordatClientState }) =
               time: clockText(airWait / CONCORDAT_TICKS_PER_SECOND),
             })
           : lock
-        // Spoken label, the tip draws the cost as a glyph
+        // Spoken label
         const title = isLocked
           ? `${slot.title}, ${lockText}`
           : `${slot.title}, ${fillPlayMessage(CONCORDAT_HUD_COPY.goldCost, { gold: compactFigure(cost) })}`

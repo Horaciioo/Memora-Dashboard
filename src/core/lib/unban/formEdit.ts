@@ -31,7 +31,7 @@ export const blankQuestion = (): UnbanQuestion => ({
 })
 
 /**
- * Question turned into another kind, what the new kind cannot hold is dropped
+ * Question turned into another kind
  * @param {UnbanQuestion} question - Question
  * @param {UnbanQuestionTypeName} type - New kind
  * @return {UnbanQuestion} - Question of that kind
@@ -55,10 +55,10 @@ export const retypeQuestion = (
 }
 
 /**
- * Item moved by some places, kept in place when it would leave the list
+ * Item moved by some places
  * @param {T[]} list - Items
  * @param {number} index - Item moved
- * @param {number} delta - Places, negative goes up
+ * @param {number} delta - Places
  * @return {T[]} - New list
  */
 
@@ -103,7 +103,7 @@ export const replaceQuestion = (
   )
 
 /**
- * Copy of a question right after it, every identifier fresh
+ * Copy of question after it
  * @param {UnbanFormSnapshot} snapshot - Form
  * @param {string} id - Question copied
  * @return {UnbanFormSnapshot} - Form
@@ -137,7 +137,7 @@ export const addOption = (question: UnbanQuestion): UnbanQuestion => ({
 })
 
 /**
- * Pages of a form, one implicit page when none is declared
+ * Pages of a form
  * @param {UnbanFormSnapshot} snapshot - Form
  * @return {UnbanPage[]} - Pages
  */
@@ -146,7 +146,7 @@ export const pagesOf = (snapshot: UnbanFormSnapshot): UnbanPage[] =>
   snapshot.pages?.length ? snapshot.pages : [{ id: 'main' }]
 
 /**
- * Questions of one page, a question tied to no page belongs to the first
+ * Questions of one page
  * @param {UnbanFormSnapshot} snapshot - Form
  * @param {string} pageId - Page identifier
  * @return {UnbanQuestion[]} - Questions in order
@@ -163,7 +163,7 @@ export const questionsOfPage = (snapshot: UnbanFormSnapshot, pageId: string): Un
 }
 
 /**
- * Form with the questions of every page set in order, each tied to its page
+ * Form with page questions in order
  * @param {UnbanFormSnapshot} snapshot - Form
  * @param {UnbanPage[]} pages - Pages in order
  * @param {(page: UnbanPage) => UnbanQuestion[]} questionsOf - Questions of a page
@@ -208,7 +208,7 @@ export const withPageQuestions = (
   )
 
 /**
- * Page added at the end, the first one is born holding every question
+ * Page added at the end
  * @param {UnbanFormSnapshot} snapshot - Form
  * @return {UnbanFormSnapshot} - Form
  */
@@ -226,7 +226,7 @@ export const addPage = (snapshot: UnbanFormSnapshot): UnbanFormSnapshot => {
  * Page renamed
  * @param {UnbanFormSnapshot} snapshot - Form
  * @param {string} pageId - Page identifier
- * @param {string} title - New title, blank clears it
+ * @param {string} title - New title
  * @return {UnbanFormSnapshot} - Form
  */
 
@@ -242,7 +242,7 @@ export const renamePage = (
 })
 
 /**
- * Page removed, its questions join the page before it
+ * Page removed
  * @param {UnbanFormSnapshot} snapshot - Form
  * @param {string} pageId - Page identifier
  * @return {UnbanFormSnapshot} - Form
@@ -266,7 +266,7 @@ export const removePage = (snapshot: UnbanFormSnapshot, pageId: string): UnbanFo
 }
 
 /**
- * Question sent to the end of another page
+ * Question sent to end of page
  * @param {UnbanFormSnapshot} snapshot - Form
  * @param {string} id - Question identifier
  * @param {string} pageId - Target page identifier

@@ -7,7 +7,7 @@ export const TEAMS_PERMISSIONS = {
   TeamManage: 'team:manage',
 } as const
 
-// Teams permission catalogue, root first
+// Teams permission catalogue
 export const TEAMS_PERMISSION_LIST: PermissionMeta[] = [
   {
     name: TEAMS_PERMISSIONS.TeamRead,

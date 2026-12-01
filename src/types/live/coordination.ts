@@ -2,7 +2,7 @@ import type { CoordinationStatusName } from '@/utils/constants/live/lives'
 import type { LivePerson } from '@/types/live/lives'
 
 /**
- * One member asked to coordinate a live
+ * Member asked to coordinate a live
  * @typedef {Object} LiveCoordinatorSeat
  * @property {LivePerson} person - Member asked
  * @property {CoordinationStatusName} status - Answer
@@ -36,7 +36,7 @@ export interface LiveGap {
  * @property {string} title - Live title
  * @property {string} creator - Creator name
  * @property {string} startsAt - Live start
- * @property {string | null} endsAt - Live end, none when not planned
+ * @property {string | null} endsAt - Live end
  * @property {string | null} banner - Creator backdrop
  * @property {string | null} avatar - Creator portrait
  * @property {string | null} askedBy - Responsable who asked

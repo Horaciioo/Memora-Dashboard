@@ -21,7 +21,7 @@ export const BUTTON_STYLES = {
     'rounded-[var(--radius-md)] md:rounded-full bg-[var(--color-brand-600)] px-4 py-2 text-[var(--color-on-brand)] hover:bg-[var(--color-brand-700)] active:brightness-95',
   secondary:
     'rounded-[var(--radius-md)] md:rounded-full border border-[var(--color-border-strong)] bg-[var(--color-background)] px-3 py-2 hover:bg-[var(--color-surface-sunken)]',
-  // Same box as the toolbar's icon buttons & menus
+  // Same box as toolbar buttons
   toolbar:
     'h-9 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] px-3 hover:border-[var(--color-border-strong)]',
   ghost:
@@ -34,14 +34,14 @@ export const BUTTON_STYLES = {
   // 44px hit area on touch
   icon: 'h-9 w-9 min-h-11 min-w-11 rounded-full p-0 text-[var(--color-ink-subtle)] hover:bg-[var(--color-hover)] hover:text-[var(--color-ink)] md:min-h-0 md:min-w-0',
   link: 'min-h-0 p-0 text-[var(--color-ink-accent)] underline-offset-2 hover:underline',
-  // Memora Play keys, painted in play/arcade.css
+  // Memora Play keys
   arcade: 'play-key px-5 py-3 text-base! font-bold!',
   arcadeGhost: 'play-key play-key-ghost px-5 py-3 text-base! font-bold!',
   // Compact keys of the dock bubbles
   arcadeSmall: 'play-key px-3.5 py-1.5 text-sm! font-bold!',
   arcadeDangerSmall: 'play-key play-key-danger px-3.5 py-1.5 text-sm! font-bold!',
   arcadeGhostSmall: 'play-key play-key-ghost px-3.5 py-1.5 text-sm! font-bold!',
-  // No fill, no depth: text on the room
+  // No fill
   arcadeText:
     'rounded-xl px-5 py-3 text-base! font-bold! text-[var(--play-ink-soft)] hover:bg-[var(--play-chip)] hover:text-[var(--play-ink)]',
   arcadeHero: 'play-key play-key-hero px-6 py-4 text-lg! font-extrabold!',
@@ -54,7 +54,7 @@ export const BUTTON_STYLES = {
 export type ButtonVariant = keyof Omit<typeof BUTTON_STYLES, 'base'>
 
 /**
- * Play key, locked quietly while it works
+ * Play key
  * @param {ButtonVariant} variant - Button variant
  * @return {boolean} - Arcade key
  */

@@ -6,7 +6,7 @@ import type { LivePlatformName } from '@/utils/constants/live/lives'
 import { HOUR_MS, MINUTE_MS } from '@/utils/constants/time'
 
 /**
- * Entry the responsables planned for a creator's stream, the nearest one still without a live
+ * Entry planned for creator stream
  * @param {Object} input - Search
  * @param {string} input.youtuberId - Creator
  * @param {string[]} input.liveTemplates - Live templates
@@ -24,7 +24,7 @@ export const findPlannedEntry = async ({
   const rows = await prisma.calendarEvent.findMany({
     where: {
       youtuberId,
-      // A team meeting is never a live
+      // Team meeting is never a live
       OR: [{ templateId: { in: liveTemplates } }, { templateId: null, rollCall: true }],
       startsAt: {
         gte: new Date(now - LIVE_SETTINGS.missedLiveHours * 60 * MINUTE_MS),
@@ -41,7 +41,7 @@ export const findPlannedEntry = async ({
 }
 
 /**
- * Stream Memora already detected for a creator around a planned start
+ * Stream detected around planned start
  * @param {Object} input - Search
  * @param {string} input.youtuberId - Creator
  * @param {string} input.platform - Live platform
@@ -78,7 +78,7 @@ export const findDetectedLive = async ({
 }
 
 /**
- * Fold a detected entry into the planned one: the live & its stats move onto the entry holding the plan, answers of the detected roll win where given
+ * Fold detected entry into planned
  * @param {Object} input - Merge
  * @param {string} input.liveId - Live holding the stats
  * @param {string} input.keepId - Entry kept
@@ -124,7 +124,7 @@ export const mergeEntries = async ({
       })
     }
 
-    // Detach first, the entry link is unique
+    // Detach first
     await tx.live.update({ where: { id: liveId }, data: { calendarEventId: null } })
     await tx.calendarEvent.delete({ where: { id: dropId } })
     await tx.live.update({ where: { id: liveId }, data: { ...plan, calendarEventId: keepId } })

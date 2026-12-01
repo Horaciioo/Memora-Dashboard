@@ -29,7 +29,7 @@ const PlatformChip = ({ platform }: { platform: LivePlatformName }) => {
 }
 
 /**
- * Sentence calling a member in as reinforcement
+ * Sentence calling reinforcement
  * @param {LivePlatformName} platform - Platform
  * @return {JSX.Element}
  */
@@ -51,7 +51,7 @@ export interface HomeLiveCallProps {
 }
 
 /**
- * A card per live in progress, the creator's logo on its right
+ * A card per live in progress
  * @param {LiveBeacon | null} beacon - Open lives
  * @return {JSX.Element | null}
  */

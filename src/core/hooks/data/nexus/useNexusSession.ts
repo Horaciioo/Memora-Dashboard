@@ -8,7 +8,7 @@ import { NEXUS_WINDOW } from '@/declarations/nexus/window'
 import type { NexusSessionView, NexusStage } from '@/types/system/nexus'
 
 /**
- * Stage of a session at a given time
+ * Stage of session at time
  * @param {NexusSessionView | null} session - Session read
  * @param {number} now - Current time in ms
  * @return {NexusStage} - Stage
@@ -24,7 +24,7 @@ export const stageOf = (session: NexusSessionView | null, now: number): NexusSta
 }
 
 /**
- * Console session, read once open & then on a slow beat
+ * Console session
  * @param {boolean} isOpen - Window is open
  * @return {{ session: NexusSessionView | null, stage: NexusStage, refresh: () => Promise<NexusSessionView> }} - Session & refresh
  */

@@ -1,14 +1,14 @@
 import type { ConcordatMap } from '@/types/games/concordat'
 import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
-// Widest water a boat marks, & the spacing of two boats, in tiles
+// Widest water a boat marks
 const CROSSING_WIDTH = 3
 const CROSSING_GAP = 14
 
-// Crossings per map, dropped with it
+// Crossings per map
 const cache = new WeakMap<ConcordatMap, number[]>()
 
-// Middle tile of each narrow water run between two lands, along rows then columns
+// Middle tile of narrow water run
 const scan = (map: ConcordatMap, vertical: boolean, found: Set<number>): void => {
   const { width, height, terrain } = map
   const lines = vertical ? width : height
@@ -34,9 +34,9 @@ const scan = (map: ConcordatMap, vertical: boolean, found: Set<number>): void =>
 }
 
 /**
- * Narrow waters between two banks, where a boat is the only way over
+ * Narrow waters between two banks
  * @param {ConcordatMap} map - Map
- * @return {number[]} - Tiles, one per stretch of river
+ * @return {number[]} - Tiles
  */
 
 export const crossingsOf = (map: ConcordatMap): number[] => {
@@ -47,7 +47,7 @@ export const crossingsOf = (map: ConcordatMap): number[] => {
   scan(map, false, found)
   scan(map, true, found)
 
-  // One boat per cell so a river is not a string of them
+  // One boat per cell not string
   const taken = new Set<number>()
   const spread: number[] = []
   for (const tile of [...found].sort((a, b) => a - b)) {

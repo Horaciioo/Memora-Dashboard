@@ -4,7 +4,7 @@ import { blob, grow, haze, mix, shade, trace } from '@/composites/play/naval/wor
 import type { Pen } from '@/composites/play/naval/world/pen'
 import type { NavalMapLook } from '@/declarations/play/naval/maps'
 
-// Colour keys of the corals, in a map's land
+// Colour keys of the corals
 const CORAL_COLOURS = [
   'coralPink',
   'coralViolet',
@@ -15,7 +15,7 @@ const CORAL_COLOURS = [
 ]
 // Heads per square of rock
 const HEADS_PER_AREA = 34
-// Wide shapes first, the small ones on top
+// Wide shapes first
 const DRAW_ORDER: Record<CoralKind, number> = {
   table: 0,
   soft: 1,
@@ -30,7 +30,7 @@ const DRAW_ORDER: Record<CoralKind, number> = {
  * Coral mound on the floor
  * @typedef {Object} Bommie
  * @property {number} radius - Squares
- * @property {number} veil - Water over it, zero clear
+ * @property {number} veil - Water over it
  */
 
 export interface Bommie {
@@ -43,7 +43,7 @@ export interface Bommie {
 }
 
 /**
- * Heads growing on a mound, the widest first
+ * Heads growing on a mound
  * @param {NavalMapLook} look - Look
  * @param {Bommie} mound - Mound
  * @return {CoralHead[]} - Heads
@@ -73,7 +73,7 @@ const headsOf = (look: NavalMapLook, { x, y, radius, rng, seed }: Bommie): Coral
 }
 
 /**
- * Coral mound: pale sand around it, a dark rock base, heads of every shape, the water veil
+ * Coral mound pale sand
  * @param {Pen} pen - Pen in squares
  * @param {NavalMapLook} look - Look
  * @param {Bommie} mound - Mound
@@ -98,7 +98,7 @@ export const paintBommie = (pen: Pen, look: NavalMapLook, mound: Bommie): void =
   pen.fill()
   pen.save()
   for (const head of headsOf(look, mound)) {
-    // Contact shade lifts each head off the floor
+    // Contact shade lifts heads
     pen.fillStyle = look.light.shade
     pen.beginPath()
     pen.arc(

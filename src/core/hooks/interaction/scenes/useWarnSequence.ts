@@ -8,14 +8,14 @@ const LETTER_MS = 26
 const BEATS_MS = [550, 1500, 1300, 900]
 
 /**
- * Beat of a warning: typed, sent, answered, written in the history, finished
+ * Warning beat from send to finish
  * @typedef {0 | 1 | 2 | 3 | 4} WarnStage
  */
 
 export type WarnStage = 0 | 1 | 2 | 3 | 4
 
 /**
- * Play a warning: the command is typed fast, sent, the viewer answers, the history keeps it
+ * Warning command typed sent answered
  * @param {boolean} isActive - Starts when true
  * @param {string} text - What gets typed
  * @return {{ typed: string, stage: WarnStage }} - Typed so far & the beat

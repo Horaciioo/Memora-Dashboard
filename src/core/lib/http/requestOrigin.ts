@@ -22,7 +22,7 @@ import { runInRequestZone } from '@/core/lib/http/requestZone'
  * @property {string | null} userAgent - Client software
  * @property {string | null} tab - Browser tab that wrote
  * @property {string | null} requestId - Identifier of the request
- * @property {boolean} byAssistant - Memora did the gesture for the member
+ * @property {boolean} byAssistant - Memora did gesture for member
  */
 
 export interface RequestOrigin {
@@ -50,7 +50,7 @@ const clip = (value: string | null): string | null =>
 const REQUEST_ID = /^[A-Za-z0-9-]{8,64}$/
 
 /**
- * Identifier of a request, the proxy's own only when it is trusted
+ * Identifier of a request
  * @param {Headers} headers - Request headers
  * @return {string} - Identifier
  */
@@ -64,7 +64,7 @@ const requestIdOf = (headers: Headers): string => {
 }
 
 /**
- * Run a handler inside its request origin
+ * Run handler in request origin
  * @param {NextRequest} request - Incoming request
  * @param {() => Promise<T>} run - Handler
  * @return {Promise<T>} - Handler result
@@ -86,10 +86,10 @@ export const runWithOrigin = <T>(request: NextRequest, run: () => Promise<T>): P
     },
     () =>
       runInRequestZone(run).then((result) => {
-        // Handed back so a report can quote it
+        // Handed back for reports
         if (result instanceof Response) result.headers.set(REQUEST_ID_HEADER, requestId)
 
-        // Counted by route, never by row
+        // Counted by route
         const status = result instanceof Response ? result.status : 200
         OBSERVABILITY.http.add(route, performance.now() - startedAt, status >= 500)
 
@@ -99,7 +99,7 @@ export const runWithOrigin = <T>(request: NextRequest, run: () => Promise<T>): P
 }
 
 /**
- * Run work under its own request identifier, sockets & jobs
+ * Run work under request identifier
  * @param {string} route - What runs
  * @param {() => Promise<T>} run - Work
  * @param {string} [requestId] - Identifier carried from elsewhere
@@ -115,14 +115,14 @@ export const runWithRequestId = <T>(
 
 /**
  * Identifier of the running request
- * @return {string | null} - Identifier, none outside a request
+ * @return {string | null} - Identifier
  */
 
 export const readRequestId = (): string | null => storage.getStore()?.requestId ?? null
 
 /**
- * Read the origin of the current request
- * @return {Promise<RequestOrigin>} - Origin, empty outside a request
+ * Read origin of current request
+ * @return {Promise<RequestOrigin>} - Origin
  */
 
 export const readOrigin = async (): Promise<RequestOrigin> => {
@@ -131,7 +131,7 @@ export const readOrigin = async (): Promise<RequestOrigin> => {
 
   // Server actions & pages carry headers only
   try {
-    // Loaded late, scripts run without Next
+    // Loaded late
     const { headers } = await import('next/headers')
     const store = await headers()
 

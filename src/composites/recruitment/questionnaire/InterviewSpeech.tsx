@@ -7,7 +7,7 @@ export interface InterviewSpeechProps {
 }
 
 /**
- * Text read out loud, nothing to answer or note
+ * Text read out loud
  * @param {ResolvedQuestion} question - Speech resolved for the session
  * @return {JSX.Element}
  */

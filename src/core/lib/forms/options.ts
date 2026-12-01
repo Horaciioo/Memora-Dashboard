@@ -52,7 +52,7 @@ export const rowsToOptions = (
   }))
 
 /**
- * Function options headed by category, principal ones before secondary ones
+ * Function options headed by category
  * @param {Array<{ id: string, name: string, kind: FunctionKindName, category: AccessCategoryName }>} rows - Function rows
  * @return {FieldOption[]} - Select options
  */
@@ -125,7 +125,7 @@ export const roleGroupedOptions = <TRow extends PersonRow>(
     }))
 
 /**
- * Options a select or multiselect value points at
+ * Options of select value
  * @param {FieldDefinition} field - Select declaration
  * @param {FieldValue | undefined} value - Picked identifier or identifiers
  * @return {FieldOption[]} - Picked options in the field order

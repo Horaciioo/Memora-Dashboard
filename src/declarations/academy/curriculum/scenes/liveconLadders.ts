@@ -1,7 +1,7 @@
 import type { SanctionBoxLevel } from '@/declarations/academy/curriculum/types'
 
 /**
- * An insult against the creator at each Livecon level
+ * Insult at each Livecon level
  * @type {SanctionBoxLevel[]}
  */
 

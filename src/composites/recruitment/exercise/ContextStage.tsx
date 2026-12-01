@@ -30,7 +30,7 @@ const DiscordStage = ({ context }: Omit<ContextStageProps, 'platform'>) => {
 }
 
 /**
- * The situation drawn like the platform of the campaign, played once from the start
+ * Situation drawn as platform
  * @param {ContextStageProps} props - Component props
  * @return {JSX.Element}
  */

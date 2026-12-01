@@ -211,7 +211,7 @@ export interface MemberDetail {
  * Pause on a member's live moderation
  * @typedef {Object} MemberSuspension
  * @property {string} id - Row identifier
- * @property {string} endsAt - Last moment, ISO
+ * @property {string} endsAt - Last moment
  * @property {string | null} reason - Why
  */
 
@@ -226,7 +226,7 @@ export interface MemberSuspension {
  * @typedef {Object} MemberDeparture
  * @property {string} id - Notice identifier
  * @property {DepartureKindName} kind - Dismissal or resignation
- * @property {string} body - Discord markdown, ready to paste
+ * @property {string} body - Discord markdown
  */
 
 export interface MemberDeparture {
@@ -238,7 +238,7 @@ export interface MemberDeparture {
 /**
  * What the Admin tab acts on
  * @typedef {Object} MemberAdminState
- * @property {string | null} frozenAt - Freeze moment, ISO
+ * @property {string | null} frozenAt - Freeze moment
  * @property {MemberSuspension | null} suspension - Live pause in force
  * @property {MemberDeparture | null} departure - Last announcement
  * @property {boolean} isGone - Member already left
@@ -252,31 +252,31 @@ export interface MemberAdminState {
 }
 
 /**
- * Part a member played in one session
+ * Member part in a session
  * @typedef {'responsable' | 'recruiter' | 'observer' | 'referent'} ParticipationRole
  */
 
 export type ParticipationRole = 'responsable' | 'recruiter' | 'observer' | 'referent'
 
 /**
- * Session a member took part in, whatever their roles
+ * Session a member took part in
  * @typedef {Object} MemberParticipation
  * @property {string} id - Session identifier
  * @property {'recruitment' | 'academy' | 'coordination'} kind - Session family
  * @property {string} title - Session or promotion name
- * @property {string} startsAt - First day, ISO
- * @property {string | null} endsAt - Last day, ISO
+ * @property {string} startsAt - First day
+ * @property {string | null} endsAt - Last day
  * @property {ParticipationRole[]} roles - Parts played
  * @property {number} led - Interviews led
  * @property {number} observed - Interviews sat in on
  * @property {string | null} youtuberName - Creator the session belongs to
  * @property {string | null} youtuberAvatar - Creator portrait
- * @property {string[]} juniors - Juniors the member trains in the promotion
+ * @property {string[]} juniors - Juniors trained in the promotion
  * @property {number} spentSeconds - Time spent coordinating the live
  * @property {number} actions - Moderation gestures made on the live
  * @property {boolean} canOpen - Viewer may open the session
- * @property {boolean} isTemporary - Held through a temporary function, its access can be taken back
- * @property {boolean} isRevoked - Access to the session taken back, the participation stays
+ * @property {boolean} isTemporary - Held through a temporary function
+ * @property {boolean} isRevoked - Access to the session taken back
  */
 
 export interface MemberParticipation {
@@ -299,7 +299,7 @@ export interface MemberParticipation {
 }
 
 /**
- * Candidate accepted, not a member yet
+ * Candidate accepted
  * @typedef {Object} AcceptedCandidate
  * @property {string} id - Candidate identifier
  * @property {string} sessionId - Recruitment session

@@ -12,7 +12,7 @@ import { PLAY_ME_BOX } from '@/declarations/ui/variants'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 
 /**
- * Own player box: framed portrait, level, XP & progress, opens the member menu
+ * Own player box portrait
  * @param {Object} props - Box
  * @param {boolean} [props.isPhone] - Phone header
  * @return {JSX.Element | null}
@@ -51,7 +51,7 @@ export const PlayMeBox = ({ isPhone }: { isPhone?: boolean }) => {
         <span className={PLAY_ME_BOX.text}>
           <span className={PLAY_ME_BOX.head}>
             <span className={PLAY_ME_BOX.name}>{session.displayName}</span>
-            {/* Phone: badge carries the level */}
+            {/* Phone badge carries level */}
             {!isPhone && (
               <span className={PLAY_ME_BOX.level}>
                 {fillPlayMessage(PLAY_CARD_COPY.level, { level: level?.level ?? 0 })}

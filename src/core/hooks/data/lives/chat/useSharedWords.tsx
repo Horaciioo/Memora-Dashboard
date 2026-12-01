@@ -14,13 +14,13 @@ import type { ModBadword } from '@/types/live/preferences'
 import type { SharedWord } from '@/types/live/viewers'
 import { SECOND_MS } from '@/utils/constants/time'
 
-// Gap between two reads, so a word added elsewhere shows up
+// Gap between two reads
 const REFRESH_MS = 15 * SECOND_MS
 
 /**
- * Shared words of a live & their gestures
+ * Shared words of live & gestures
  * @typedef {Object} SharedWords
- * @property {SharedWord[]} words - Words, oldest first
+ * @property {SharedWord[]} words - Words
  * @property {boolean} canEdit - The member may add & remove
  * @property {boolean} isSaving - Change in flight
  * @property {(term: string) => Promise<boolean>} add - Share a word
@@ -49,7 +49,7 @@ const NO_WORDS: SharedWords = {
 const SharedWordsContext = createContext<SharedWords>(NO_WORDS)
 
 /**
- * Words the team shares on one live
+ * Words team shares on one live
  * @param {string} liveId - Live
  * @param {boolean} canEdit - The member may add & remove
  * @param {ReactNode} children - Mod View
@@ -121,7 +121,7 @@ export const SharedWordsProvider = ({
 }
 
 /**
- * Shared words of the live in view, none off a real live
+ * Shared words of live in view
  * @return {SharedWords} - Words & gestures
  */
 

@@ -11,7 +11,7 @@ import {
 import { readTrainingContent } from '@/core/services/academy/training/TrainingContentService/chapters'
 
 /**
- * Read the next free position of a block's questions
+ * Read next free block question position
  * @param {string} blockId - Block identifier
  * @return {Promise<number>} - Next position
  */
@@ -26,7 +26,7 @@ const nextQuestionPosition = async (blockId: string): Promise<number> => {
 }
 
 /**
- * Load a question's block for its chapter
+ * Load question block by chapter
  * @param {string} blockId - Block identifier
  * @return {Promise<string>} - Training identifier
  */
@@ -38,7 +38,7 @@ export const trainingOfBlock = async (blockId: string): Promise<string> => {
 }
 
 /**
- * Add a question to a quiz block
+ * Add question to quiz block
  * @param {string} blockId - Block identifier
  * @param {FormValues} values - Parsed body
  * @return {Promise<TrainingChapterView[]>} - Chapters
@@ -114,7 +114,7 @@ export const removeQuestion = async (id: string): Promise<TrainingChapterView[]>
 }
 
 /**
- * Apply a new order to a block's questions
+ * New order for block questions
  * @param {string} blockId - Block identifier
  * @param {string[]} ids - Identifiers in their new order
  * @return {Promise<TrainingChapterView[]>} - Chapters

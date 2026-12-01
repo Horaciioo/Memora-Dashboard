@@ -1,11 +1,11 @@
 /**
- * Auth shell classes: a gradient figure beside the form
+ * Auth shell gradient beside form
  * @type {Record<string, string>}
  */
 
 export const AUTH_SHELL = {
   page: 'grid grid-cols-1 min-h-dvh lg:grid-cols-2',
-  // Gradient band above the form on mobile, the half page from lg
+  // Gradient band above mobile form
   art: 'relative flex h-36 items-center justify-center overflow-hidden bg-[image:var(--gradient-frame)] lg:h-auto',
   figure: 'hidden w-3/5 max-w-md lg:block',
   main: 'flex flex-col items-center justify-center px-6 py-12',

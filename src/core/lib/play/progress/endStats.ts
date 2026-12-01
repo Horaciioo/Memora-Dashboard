@@ -4,7 +4,7 @@ import type { PlayEndStat } from '@/types/games/play/endgame'
 import { MINUTE_SECONDS } from '@/utils/constants/time'
 
 /**
- * Figures of the page & the place of its reader
+ * Page figures & reader place
  * @typedef {Object} PlayEndSummary
  */
 
@@ -22,7 +22,7 @@ interface EndSeat {
 }
 
 /**
- * Figures a finished game tells about its table
+ * Figures of finished game table
  * @param {Object} game - Finished game
  * @param {EndSeat[]} game.seats - Seats of the game
  * @param {Date | null} game.startedAt - Start

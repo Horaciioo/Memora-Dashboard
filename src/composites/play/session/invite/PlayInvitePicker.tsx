@@ -17,11 +17,11 @@ import { PLAY_INVITE_SHOWN, PlayInviteRoles } from '@/utils/constants/games/play
 import { foldText } from '@/utils/format/text/strings'
 import { MINUTE_MS } from '@/utils/constants/time'
 
-// Last call to all, remembered per browser
+// Last call to all
 const EVERYONE_KEY = 'play-everyone-at'
 
 /**
- * Minutes left before another call to all
+ * Minutes before call to all
  * @return {number} - Zero when free
  */
 
@@ -45,16 +45,16 @@ export interface PlayInvitePickerProps {
   alignEnd?: boolean
   // Centred under its trigger
   centered?: boolean
-  // Opens over its trigger, at the foot of a column
+  // Opens over its trigger
   above?: boolean
-  // Sits in the flow instead of floating
+  // In flow not floating
   inline?: boolean
   // Lobby tools under the list
   extras?: ReactNode
 }
 
 /**
- * Search then one tap invites a member, online ones first
+ * Search then tap invites member
  * @param {PlayInvitePickerProps} props - Game & candidates
  * @return {JSX.Element}
  */
@@ -82,7 +82,7 @@ export const PlayInvitePicker = ({
     () => groupCandidates(candidates, new Set(online.map((member) => member.accountId))),
     [candidates, online]
   )
-  // Members in Play now, then lately played with, one row each
+  // Members in Play now
   const onlineIds = new Set(online.map((member) => member.accountId))
   const sections = [
     {
@@ -99,7 +99,7 @@ export const PlayInvitePicker = ({
     },
     {
       title: PLAY_HUB_COPY.invitePlayedWith,
-      // Only people met at a table, the latest game first
+      // Only people met at a table
       people: [...groups[PlayInviteGroups.Recent], ...groups[PlayInviteGroups.PlayedWith]]
         .filter((entry) => entry.hasPlayedWith)
         .sort((a, b) => b.playedAt - a.playedAt)

@@ -8,14 +8,14 @@ export interface PlayBoxSummaryProps {
   note?: string
   label: string
   showExpandIcon?: boolean
-  // Faces or marks shown before the opener
+  // Faces or marks before opener
   aside?: ReactNode
   onOpen: () => void
 }
 
 /**
- * Folded box: the whole box opens it
- * @param {PlayBoxSummaryProps} props - Title, note, aside & opener
+ * Folded box opens whole
+ * @param {PlayBoxSummaryProps} props - Title
  * @return {JSX.Element}
  */
 

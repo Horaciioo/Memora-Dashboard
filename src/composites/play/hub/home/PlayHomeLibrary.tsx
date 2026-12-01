@@ -11,7 +11,7 @@ import type { PlayPerson } from '@/types/games/play/friends'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Every game as a tile, an upcoming one kept secret
+ * Every game as a tile
  * @param {Object} props - Library
  * @param {PlayHubGame[]} props.games - Games below the banners
  * @param {Partial<Record<PlayGameName, PlayPerson[]>>} props.faces - Players at each game

@@ -16,7 +16,7 @@ import type { Tone } from '@/declarations/ui/theme/shared'
  * @property {string} [emphasis] - Substring of the title rendered bold
  * @property {string} [description] - Description
  * @property {number} durationMs - Lifetime
- * @property {boolean} [isOngoing] - Something is happening right now, stays until settled
+ * @property {boolean} [isOngoing] - Something is happening right now
  */
 
 export interface Notification {
@@ -38,7 +38,7 @@ export type NotificationPatch = Partial<Omit<Notification, 'id' | 'durationMs'>>
  * @property {Notification[]} notifications - Toast queue
  * @property {(notification: Omit<Notification, 'id' | 'durationMs'>) => string} notify - Add notification
  * @property {(error: unknown, fallback?: string) => string} notifyError - Error notification
- * @property {(id: string, patch: NotificationPatch) => void} update - Change a toast, ending its ongoing state starts its countdown
+ * @property {(id: string, patch: NotificationPatch) => void} update - Change a toast
  * @property {(id: string) => void} dismiss - Dismiss toast
  * @property {() => void} clear - Clear all
  * @property {(id: string) => void} pause - Pause dismiss
@@ -105,7 +105,7 @@ export const NotificationProvider = ({ children }: { children: React.ReactNode }
       latest.current.set(wording, id)
 
       setNotifications((current) => [...current, { ...notification, id, durationMs }])
-      // An ongoing one waits for its end
+      // Ongoing one waits for its end
       if (!notification.isOngoing) {
         timers.current.set(
           id,
@@ -130,7 +130,7 @@ export const NotificationProvider = ({ children }: { children: React.ReactNode }
       setNotifications((current) =>
         current.map((entry) => (entry.id === id ? { ...entry, ...patch } : entry))
       )
-      // Settled: it now leaves like any other
+      // Settled exit like others
       if (patch.isOngoing === false && !timers.current.has(id)) {
         timers.current.set(
           id,

@@ -23,7 +23,7 @@
   }
 }
 
-/* 2px into the window, over its edge, so the seam never shows */
+/* 2px overlap hides seam */
 .welcome-tab {
   position: relative;
   display: flex;
@@ -35,7 +35,7 @@
   background-color: var(--color-page);
 }
 
-/* The page colour curves joining the tab to the window */
+/* Page colour curves joining tab */
 .welcome-tab::before,
 .welcome-tab::after {
   content: '';
@@ -64,7 +64,7 @@
   );
 }
 
-/* Mini windows of the theme picker, painted with the page, card & ink of each theme */
+/* Theme picker mini windows */
 .tour-theme {
   --pv-page: #f7f7f9;
   --pv-card: #fdfdfe;
@@ -104,7 +104,7 @@
   --pv-line: #3c3c43;
 }
 
-/* Half & half: the device decides */
+/* Half & half device decides */
 .tour-theme-system {
   background: linear-gradient(115deg, #f7f7f9 50%, #131315 50%);
 }

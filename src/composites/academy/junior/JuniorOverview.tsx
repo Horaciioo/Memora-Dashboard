@@ -17,8 +17,7 @@ import type { FieldValue } from '@/types/content/forms'
 import { formatDay } from '@/utils/format/time/dates'
 
 /**
- * Overview of a junior's file: what is known of them with their objectives beside it, then the
- * remarks left on them
+ * Junior file overview objectives
  * @return {JSX.Element}
  */
 

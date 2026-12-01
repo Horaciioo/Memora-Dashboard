@@ -12,7 +12,7 @@ import {
 import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Read the section named by the route
+ * Section named by the route
  * @param {Record<string, string>} params - Dynamic segments
  * @param {boolean} [writing] - Refuses a fixed collection
  * @return {string} - Collection key

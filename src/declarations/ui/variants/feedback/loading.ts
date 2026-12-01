@@ -20,10 +20,10 @@ export type SkeletonShape = keyof typeof SKELETON_SHAPES
  */
 
 export const BRAND_LOADER = {
-  // Bare mark, no box
+  // Bare mark
   tile: 'inline-flex shrink-0 items-center justify-center',
   tileMark: 'h-10',
-  // Centred in a panel waiting on its data
+  // Centred panel waiting on data
   block: 'flex min-h-48 w-full flex-col items-center justify-center gap-3 py-10',
   blockTile: 'inline-flex items-center justify-center',
   blockMark: 'h-16',

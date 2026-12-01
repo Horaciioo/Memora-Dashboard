@@ -30,7 +30,7 @@ import type { UnbanAnswer } from '@/declarations/unban/form'
 import type { Prisma } from '@prisma/client'
 
 /**
- * What a person sends when they file
+ * What person sends when filing
  * @typedef {Object} SubmitInput
  * @property {string} slug - Creator segment from the address
  * @property {Record<string, unknown>} body - Answers & reserved fields
@@ -43,11 +43,11 @@ export interface SubmitInput {
   ticket: UnbanTicket | null
 }
 
-// Request statuses that still count as open
+// Request statuses still open
 const OPEN_STATUSES = [UnbanStatuses.Pending, UnbanStatuses.InReview]
 
 /**
- * Split the reserved fields from the answers
+ * Split reserved fields from answers
  * @param {Record<string, unknown>} body - Raw body
  * @return {{ answers: Record<string, unknown>, reserved: Record<string, unknown> }} - Both halves
  */
@@ -65,7 +65,7 @@ const splitBody = (
 }
 
 /**
- * Creator that still takes requests, an unknown one looks the same from outside
+ * Creator that still takes requests
  * @param {string} slug - Creator segment from the address
  * @return {Promise<IntegrationCreator>} - Creator
  */
@@ -78,7 +78,7 @@ const openCreator = async (slug: string): Promise<IntegrationCreator> => {
 }
 
 /**
- * Version the person was served, refused when the proof is missing or too quick
+ * Version the person was served
  * @param {string | undefined} fillToken - Hidden field
  * @param {string} youtuberId - Creator being filed
  * @return {Promise<ReturnType<typeof readVersion>>} - Version served
@@ -110,10 +110,10 @@ const freeReference = async (tx: Prisma.TransactionClient): Promise<string> => {
 }
 
 /**
- * Write the request, under a lock on the creator so two sends cannot both open
+ * Write the request
  * @param {IntegrationCreator} creator - Creator being filed
  * @param {UnbanIdentity} identity - Account filing
- * @param {{ formVersionId: string, answers: UnbanAnswer[], email: string }} filing - Version, answers & address
+ * @param {{ formVersionId: string, answers: UnbanAnswer[], email: string }} filing - Version
  * @return {Promise<{ outcome: SubmitOutcome, created: { id: string, youtuberId: string, discordName: string } | null }>} - Outcome & the request when new
  */
 
@@ -123,9 +123,9 @@ const fileRequest = (
   filing: { formVersionId: string; answers: UnbanAnswer[]; email: string }
 ) =>
   prisma.$transaction(async (tx) => {
-    // The second of two simultaneous sends waits here, then finds the first one's request
+    // Second simultaneous send waits here
     await tx.$queryRaw`SELECT id FROM youtubers WHERE id = ${creator.id} FOR UPDATE`
-    // A send that left before the switch was cut & landed after it
+    // Send before switch cut lands after
     if (!(await isFeatureOn(UNBAN_INTAKE_FEATURE))) throw forbidden(UNBAN_ERRORS.intakeClosed)
 
     const open = await tx.unbanRequest.findFirst({
@@ -155,7 +155,7 @@ const fileRequest = (
   })
 
 /**
- * Answer a robot as if it had succeeded, & say so in the journal
+ * Answer robot as if succeeded
  * @param {IntegrationCreator} creator - Creator being filed
  * @return {Promise<SubmitOutcome>} - Decoy outcome
  */
@@ -205,7 +205,7 @@ export const submitRequest = async ({
     email,
   })
 
-  // After the commit, a failure here never undoes the filing
+  // After the commit
   await recordEvent({
     ...journalEvent('UnbanSubmitted', 'déposé', created, [], {
       payload: { reference: outcome.reference },

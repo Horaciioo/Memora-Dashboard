@@ -8,13 +8,13 @@ import { TWITCH_POLL_SCOPE, TWITCH_PREDICTION_SCOPE } from '@/declarations/platf
 import type { ModViewIntent } from '@/types/live/modview'
 
 /**
- * How a gesture on the channel owner's token runs
+ * Channel owner token gesture
  * @typedef {Object} OwnerRun
  */
 
 export interface OwnerRun {
   scope: string
-  // Said when the creator has not granted it
+  // Said when creator has not granted
   noCreator: string
   show: (liveId: string, seat: TwitchSeat, author: string) => Promise<void>
 }
@@ -22,7 +22,7 @@ export interface OwnerRun {
 /**
  * Owner run of a gesture
  * @param {ModViewIntent} intent - Gesture
- * @return {OwnerRun | null} - Run, none for a moderator's own gesture
+ * @return {OwnerRun | null} - Run
  */
 
 export const ownerRunOf = (intent: ModViewIntent): OwnerRun | null => {

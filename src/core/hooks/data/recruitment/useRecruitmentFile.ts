@@ -30,8 +30,8 @@ import type { AccountActivationView, InterviewPatch } from '@/types/organisation
  * @property {AccountActivationView} activation - Where the accounts stand
  * @property {string[]} questionKeys - Questions picked for the interviews
  * @property {(id: string, key: string, patch: Partial<AnswerState>) => Promise<void>} saveAnswer - Note one question
- * @property {(id: string, stage: CandidateStage) => Promise<void>} markStage - Place a candidate on a timeline moment
- * @property {(id: string, patch: InterviewPatch) => Promise<boolean>} setInterview - Set register, start or verdict
+ * @property {(id: string, stage: CandidateStage) => Promise<void>} markStage - Place candidate on timeline moment
+ * @property {(id: string, patch: InterviewPatch) => Promise<boolean>} setInterview - Set register start or verdict
  * @property {boolean} isSaving - Mutation in flight
  * @property {FieldIssue[]} issues - Rejections of the last mutation
  * @property {() => void} clearIssues - Forget the rejections
@@ -51,7 +51,7 @@ import type { AccountActivationView, InterviewPatch } from '@/types/organisation
  * @property {(id: string, done: boolean) => Promise<void>} setStepDone - Clear or reopen a moment
  * @property {(id: string) => Promise<void>} removeStep - Drop a timeline moment
  * @property {(instructions: string) => Promise<boolean>} saveInstructions - Write the consignes
- * @property {() => Promise<boolean>} activateAccounts - Open the accounts of the accepted candidates
+ * @property {() => Promise<boolean>} activateAccounts - Opens accounts of accepted candidates
  */
 
 export interface RecruitmentFile {
@@ -101,7 +101,7 @@ export const useRecruitmentFile = (detail: RecruitmentDetail): RecruitmentFile =
   const [activation, setActivation] = useState(detail.activation)
   const questionKeys = detail.questionKeys
 
-  // A page read again hands over the fresh state
+  // Page re-read hands fresh state
   const [seen, setSeen] = useState(detail)
   if (seen !== detail) {
     setSeen(detail)
@@ -113,7 +113,7 @@ export const useRecruitmentFile = (detail: RecruitmentDetail): RecruitmentFile =
   }
   const { isSaving, issues, clearIssues, run } = useMutation()
 
-  // Every candidate mutation answers with the whole card
+  // Every candidate change answers with card
   const mergeCandidate = useCallback((saved: CandidateView) => {
     setCandidates((current) =>
       current.some((entry) => entry.id === saved.id)
@@ -344,7 +344,7 @@ export const useRecruitmentFile = (detail: RecruitmentDetail): RecruitmentFile =
     [run, sessionId]
   )
 
-  // Notes land on the card at once, the server follows
+  // Notes land on card at once
   const saveAnswer = useCallback(
     async (id: string, key: string, patch: Partial<AnswerState>) => {
       setCandidates((current) =>
@@ -366,7 +366,7 @@ export const useRecruitmentFile = (detail: RecruitmentDetail): RecruitmentFile =
     [run]
   )
 
-  // The position moves at once, the server follows
+  // The position moves at once
   const markStage = useCallback(
     async (id: string, stage: CandidateStage) => {
       setCandidates((current) =>
@@ -378,7 +378,7 @@ export const useRecruitmentFile = (detail: RecruitmentDetail): RecruitmentFile =
     [run]
   )
 
-  // The server answers with the whole card
+  // Server answers with whole card
   const setInterview = useCallback(
     async (id: string, patch: InterviewPatch) => {
       const saved = await run(() => apiPut<CandidateView>(API_ROUTES.candidateInterview(id), patch))
@@ -390,7 +390,7 @@ export const useRecruitmentFile = (detail: RecruitmentDetail): RecruitmentFile =
     [run, mergeCandidate]
   )
 
-  // Opening the accounts also clears the step that carries it
+  // Opening accounts also clears its step
   const activateAccounts = useCallback(async () => {
     const opened = await run(
       () => apiPost<AccountActivationView>(API_ROUTES.recruitmentActivation(sessionId), {}),

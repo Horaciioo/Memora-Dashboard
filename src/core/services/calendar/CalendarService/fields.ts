@@ -45,7 +45,7 @@ import { CalendarKinds, EventVisibilities } from '@/utils/constants/organisation
 import { andAlso } from '@/core/services/calendar/CalendarService/reads'
 
 /**
- * Read the members an entry may be attached to
+ * Read members entry attaches to
  * @param {AccessScope} [scope] - Viewer perimeter
  * @return {Promise<FieldOption[]>} - Select options
  */
@@ -73,7 +73,7 @@ const subjectOptions = async (scope?: AccessScope): Promise<FieldOption[]> => {
   return roleGroupedOptions(rows, (row) => ({
     accent: memberFunction(row)?.accent,
     hint: memberFunction(row)?.name,
-    // Picks that already cover this member: the whole team of a creator, or a team they sit in or lead
+    // Picks covering member whole creator team
     owners: [
       ...row.youtubers.map((youtuber) => youtuberAudienceValue(youtuber.id)),
       ...[...row.teamMemberships, ...row.ledTeams].map((seat) => `team:${seat.teamId}`),
@@ -82,11 +82,11 @@ const subjectOptions = async (scope?: AccessScope): Promise<FieldOption[]> => {
 }
 
 /**
- * Read the templates a new entry may start from
+ * Read templates entry starts from
  * @param {AcademyFormContext} academy - Academy templates & juniors
- * @param {{ templateIds: string[], allowed: boolean }} live - Live templates & whether the viewer may announce
+ * @param {{ templateIds: string[], allowed: boolean }} live - Live templates & announce right
  * @param {boolean} isLead - Viewer sits at responsable level
- * @param {Record<string, boolean>} running - Whether a recruitment or an academy session runs
+ * @param {Record<string, boolean>} running - Whether a session runs
  * @return {Promise<FieldOption[]>} - Select options
  */
 
@@ -100,11 +100,11 @@ const templateOptions = async (
     where: { archived: false },
     orderBy: [{ position: 'asc' }, { name: 'asc' }],
   })
-  // A live on a platform Memora cannot hold yet is shown but shut
+  // Live on unholdable platform shut
   const soon = (platform: string | null) =>
     platform !== null && LIVE_PLATFORMS_SOON.some((name) => name === platform)
 
-  // One heading per theme, the shape of each model shows in a tag under the pointer
+  // One heading per theme
   const themes = [
     ...TEMPLATE_CATEGORIES,
     ...new Set(
@@ -120,9 +120,9 @@ const templateOptions = async (
         label: row.name,
         accent: row.accent ?? undefined,
         icon: row.icon,
-        // Only offered under the type it belongs to
+        // Only offered under its type
         owner: row.kind,
-        // A model tied to recruitments or the academy waits for one to run
+        // Recruitment model waits for run
         hint: soon(row.platform)
           ? LIVE_FIELD_COPY.platformSoon
           : row.linksTo && !running[row.linksTo]
@@ -132,7 +132,7 @@ const templateOptions = async (
           row.weekday && row.startTime
             ? { weekday: row.weekday, time: row.startTime, minutes: row.defaultMinutes }
             : undefined,
-        // A check-in nobody is left to be planned for is shown but shut
+        // Check-in without juniors shown but shut
         disabled:
           soon(row.platform) ||
           Boolean(row.linksTo && !running[row.linksTo]) ||
@@ -146,7 +146,7 @@ const templateOptions = async (
 }
 
 /**
- * Read the teams a roll-call may convene
+ * Read teams roll-call may convene
  * @param {AccessScope} [scope] - Creator perimeter
  * @return {Promise<FieldOption[]>} - Select options
  */
@@ -158,7 +158,7 @@ const teamOptions = async (scope?: AccessScope): Promise<FieldOption[]> => {
     include: { youtuber: { select: { name: true, avatarUrl: true } } },
   })
 
-  // Told apart by the creator they belong to
+  // Told apart by owning creator
   return rows.map((row) => ({
     value: row.id,
     label: row.name,
@@ -171,24 +171,24 @@ const teamOptions = async (scope?: AccessScope): Promise<FieldOption[]> => {
 // Recruitment campaigns that count as running
 export const ACTIVE_RECRUITMENTS = [RecruitmentStatuses.Announced, RecruitmentStatuses.Interviews]
 
-// Roll-call form fields show only once presence is asked for
+// Roll-call fields show once presence asked
 const WHEN_ROLL_CALL = { field: 'rollCall', truthy: true } as const
 
-// Whole-Memora events convene everyone, nobody is added by hand
+// Whole-Memora events convene everyone
 const WHEN_MEMBERS_BY_HAND: FieldCondition = {
   field: 'rollCall',
   truthy: true,
   and: { field: 'visibility', oneOf: [EventVisibilities.Everyone], negate: true },
 }
 
-// Words under the audience a model fixes
+// Words under audience a model fixes
 const VISIBILITY_HINTS: Record<string, string> = {
   [EventVisibilities.Everyone]: AUDIENCE_COPY.everyoneHint,
   [EventVisibilities.Responsables]: AUDIENCE_COPY.responsablesHint,
   [EventVisibilities.Admins]: AUDIENCE_COPY.adminsHint,
 }
 
-// Fields a model opening slots has no use for
+// Fields model opening slots ignores
 const SLOT_HIDDEN_FIELDS = [
   'emoji',
   'title',
@@ -206,7 +206,7 @@ const SLOT_HIDDEN_FIELDS = [
   'remindAt',
 ]
 
-// Plain event fields the Live model replaces with its own
+// Plain event fields Live model replaces
 const PLAIN_EVENT_FIELDS = [
   'emoji',
   'description',
@@ -225,7 +225,7 @@ const PLAIN_EVENT_FIELDS = [
  * Build the calendar entry form declarations
  * @param {AccessScope} [scope] - Creator perimeter
  * @param {WorkViewer} [viewer] - Who reads
- * @param {AcademyScope} [academy] - Juniors the member may plan for, none without it
+ * @param {AcademyScope} [academy] - Juniors the member may plan for
  * @param {boolean} [canAnnounceLive] - Viewer may post a live
  * @return {Promise<FieldDefinition[]>} - Field declarations
  */
@@ -242,7 +242,7 @@ export const calendarFields = async (
   const academyContext = academy
     ? await readAcademyForm(academy)
     : { purposes: new Map(), juniors: [] }
-  // Sessions running right now: models tied to them are offered only then
+  // Running sessions offer their models only
   const [runningRecruitments, runningAcademies, linkedZones] = await Promise.all([
     prisma.recruitmentSession.findMany({
       where: scope
@@ -282,11 +282,11 @@ export const calendarFields = async (
       teamOptions(scope),
       audienceOptions(scope),
       academyFields(academyContext, viewer?.id ?? ''),
-      // The Live template brings its own fields
+      // Live template brings own fields
       canAnnounceLive ? liveFormFields(scope, liveTemplateIds) : Promise.resolve([]),
     ])
 
-  // Models that open a series of slots ask days & hours, nothing of the plain entry
+  // Models opening series ask days hours
   const slotTemplateIds = (
     await prisma.eventTemplate.findMany({
       where: { slotMinutes: { not: null }, archived: false },
@@ -295,7 +295,7 @@ export const calendarFields = async (
   ).map((row) => row.id)
   const whenSlots = { field: 'templateId', oneOf: slotTemplateIds }
 
-  // A series of slots concerns one team: the ones the Responsable leads, any team for an Administrator without one
+  // Series of slots concerns one team
   const ledTeams = viewer
     ? await prisma.teamLead.findMany({
         where: { accountId: viewer.id, team: { archived: false } },
@@ -314,7 +314,7 @@ export const calendarFields = async (
   const moderatorsOf = (teamId: string): string[] =>
     teamModerators.filter((seat) => seat.teamId === teamId).map((seat) => seat.accountId)
 
-  // A team meeting is shown to the team of the creator for its function, run by the leads of that team
+  // Team meeting shown to creator team
   const teamMeetings = await prisma.eventTemplate.findMany({
     where: { functionName: { not: null }, archived: false },
     select: { id: true, functionName: true },
@@ -347,14 +347,14 @@ export const calendarFields = async (
   }
   const whenTeamMeeting = { field: 'templateId', oneOf: teamMeetings.map((row) => row.id) }
 
-  // A live is shown to the creator's team
+  // Live shown to creator team
   const liveAudience = Object.fromEntries(
     liveTemplateIds.flatMap((id) =>
       youtubers.map((row) => [`${id}|${row.value}`, youtuberAudienceValue(row.value)])
     )
   )
 
-  // Models whose audience is given: meetings of everyone or of the administration, the maintenance
+  // Audience-given models for all
   const fixedModels = await prisma.eventTemplate.findMany({
     where: {
       archived: false,
@@ -388,7 +388,7 @@ export const calendarFields = async (
     select: { id: true },
   })
 
-  // Only an administrator may close an entry to administrators
+  // Only administrator closes entry to admins
   const levels = toOptions(EVENT_VISIBILITY_REGISTRY).filter(
     (option) =>
       option.value !== EventVisibilities.Team &&
@@ -396,7 +396,7 @@ export const calendarFields = async (
       (viewer?.isAdmin || option.value !== EventVisibilities.Admins)
   )
 
-  // A creator's whole team already covers every function, only Memora-wide events skip both
+  // Creator team already covers functions
   const whenTeamsByHand: FieldCondition = {
     field: 'rollCall',
     truthy: true,
@@ -438,7 +438,7 @@ export const calendarFields = async (
       mark: 'dot',
       span: 'half',
       group: FORM_GROUPS.essentials,
-      // A template already carries the shape it draws as
+      // Template carries its drawn shape
       visibleWhen: { field: 'templateId', truthy: false },
     },
     {
@@ -489,7 +489,7 @@ export const calendarFields = async (
       info: CALENDAR_FIELD_INFO.slotTeam,
       required: true,
       options: teams.filter((option) => slotTeamIds.includes(option.value)),
-      // A Responsable leading a single team has no other choice
+      // Lone responsable has no choice
       preset: 'sole',
       mark: 'glyph',
       span: 'half',
@@ -590,7 +590,7 @@ export const calendarFields = async (
     },
     {
       name: 'visibility',
-      // The model fixes who sees it: the team of a team meeting, the audience of the others
+      // Model fixes who sees meeting
       frozen: [
         { when: whenTeamMeeting, hint: CALENDAR_FIELD_INFO.teamOnly },
         { when: whenSlots, hint: CALENDAR_FIELD_INFO.slotAudience },
@@ -604,7 +604,7 @@ export const calendarFields = async (
           fields: ['templateId', 'youtuberId'],
           map: { ...teamAudience, ...fixedAudience, ...liveAudience },
         },
-        // A series of slots is shown to its team alone
+        // Series of slots shown to team
         {
           fields: ['templateId', 'slotTeamId'],
           map: Object.fromEntries(
@@ -617,7 +617,7 @@ export const calendarFields = async (
       kind: 'select',
       label: CALENDAR_FIELD_COPY.visibility,
       info: CALENDAR_FIELD_INFO.visibility,
-      // The whole of Memora, the whole team of the creator, the other levels, then the teams
+      // The whole of Memora
       options: [
         ...levels.slice(0, 1),
         ...audiences.filter((option) => isYoutuberAudience(option.value)),
@@ -660,7 +660,7 @@ export const calendarFields = async (
       info: CALENDAR_FIELD_INFO.endsAt,
       hoursOffWhen: 'allDay',
       notBefore: 'startsAt',
-      // A live ends its usual duration after it starts, until the end is edited
+      // Live ends usual duration after start
       ...(liveTemplateIds.length > 0 && {
         follows: {
           field: 'startsAt',
@@ -675,7 +675,7 @@ export const calendarFields = async (
       name: 'allDay',
       kind: 'toggle',
       label: CALENDAR_FIELD_COPY.allDay,
-      // A zone or a period always spans whole days
+      // Zone or period spans whole days
       lockedOnWhen: { field: 'kind', oneOf: [CalendarKinds.Zone, CalendarKinds.Period] },
       group: FORM_GROUPS.planning,
     },
@@ -686,7 +686,7 @@ export const calendarFields = async (
         map: { ...teamLead, ...fixedLead },
         onlyIfEmpty: true,
       },
-      // The root administrator runs the fixed meetings
+      // Root admin runs fixed meetings
       frozen: fixedModels
         .filter((model) => model.rollCall)
         .map((model) => ({
@@ -756,12 +756,12 @@ export const calendarFields = async (
     },
   ]
 
-  // The Live model & the slot models replace the plain entry fields with their own
+  // Live & slot models replace fields
   const notLive = { field: 'templateId', oneOf: liveTemplateIds, negate: true }
   const notSlots = { field: 'templateId', oneOf: slotTemplateIds, negate: true }
   const fixedIds = fixedModels.map((model) => model.id)
   const hidings = [
-    // Fixed models & team meetings have no use for the creator's teams, a project or whole days
+    // Fixed models skip creator teams
     {
       when: {
         field: 'templateId',
@@ -770,7 +770,7 @@ export const calendarFields = async (
       },
       names: ['allDay', 'projectId', 'teamIds', 'audienceLeadsOnly'],
     },
-    // A fixed model convenes its own audience, a team meeting still takes members on top
+    // Fixed model convenes its audience
     {
       when: { field: 'templateId', oneOf: fixedIds, negate: true },
       names: ['youtuberId', 'memberIds'],

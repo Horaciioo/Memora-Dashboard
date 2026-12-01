@@ -8,7 +8,7 @@ const AMBER = 'var(--stopgo-gold)'
 const FILL = 'currentColor'
 const DIM = 'color-mix(in srgb, currentColor 22%, transparent)'
 
-// Traffic light, one lamp lit
+// Traffic light
 const light = (lit: 0 | 2, color: string) => (
   <>
     <rect x="15" y="4" width="18" height="40" rx="5" fill={FILL} />
@@ -139,7 +139,7 @@ const GLYPHS: Record<string, ReactNode> = {
 }
 
 /**
- * Picture of a card, drawn on 48 × 48 in the ink colour of its parent
+ * Picture of a card
  * @param {Object} props - Glyph
  * @param {StopGoCardKey} props.name - Card
  * @return {JSX.Element | null}

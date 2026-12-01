@@ -12,7 +12,7 @@ export const DATA_CONTROLLER = {
 }
 
 /**
- * Age below which the organisation does not recruit. Sitting above the French threshold for digital consent
+ * Age below which no recruiting
  * @type {{ minimum: number, consentThreshold: number }}
  */
 
@@ -22,7 +22,7 @@ export const AGE_POLICY = {
 }
 
 /**
- * Turn a day count into the sentence the notice shows
+ * Day count notice sentence
  * @param {number} days - Retention length
  * @return {string} - Display sentence
  */
@@ -35,7 +35,7 @@ export const inDays = (days: number): string => {
 }
 
 /**
- * How long each family of data is kept
+ * Retention per data family
  * @type {Record<string, number>}
  */
 
@@ -179,7 +179,7 @@ export const PROCESSING_REGISTRY = createRegistry<keyof typeof PROCESSING_MAP, P
 export type ProcessingName = keyof typeof PROCESSING_MAP
 
 /**
- * What a member is asked to agree to
+ * What a member agrees to
  * @type {{ version: number, title: string, body: string[], label: string }}
  */
 

@@ -1,7 +1,7 @@
 import { PLAY_END_PAGE } from '@/declarations/ui/variants'
 
 /**
- * Light behind the podium in the tone of the game: halo, turning rays, vignette
+ * Podium light halo & rays
  * @return {JSX.Element}
  */
 

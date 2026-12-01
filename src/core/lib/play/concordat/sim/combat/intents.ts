@@ -65,7 +65,7 @@ const touches = (state: ConcordatState, playerId: number, target: number): boole
   return false
 }
 
-// The clicked tile lies on a landmass none of my border touches, only a boat gets there
+// Clicked tile on landmass border misses
 const isOverseas = (state: ConcordatState, playerId: number, tile: number): boolean => {
   const lands = landmassesOf(state.map)
   for (const edge of state.players[playerId - 1].front)
@@ -74,7 +74,7 @@ const isOverseas = (state: ConcordatState, playerId: number, tile: number): bool
   return true
 }
 
-// The push crosses the water: no border with the target, or a tile named on another landmass
+// Push crosses water no border
 const isByWater = (
   state: ConcordatState,
   intent: Extract<ConcordatIntent, { kind: 'engage' }>
@@ -82,7 +82,7 @@ const isByWater = (
   !touches(state, intent.playerId, intent.target) ||
   (intent.tile !== undefined && isOverseas(state, intent.playerId, intent.tile))
 
-// Landing order of a push over the water, aimed at the tile named or at the nation
+// Landing order of push over water
 const landingMove = (
   state: ConcordatState,
   intent: Extract<ConcordatIntent, { kind: 'engage' }>
@@ -104,7 +104,7 @@ const landingRefusal = (
   return isTileBlocked(state, move.tile, 'blocksSea') ? 'storm' : sailRefusal(state, move)
 }
 
-// Corps an order joins: same target, & the same spot when it names one, else any push there
+// Corps order joins same target
 const corpsFor = (
   state: ConcordatState,
   intent: Extract<ConcordatIntent, { kind: 'engage' }>
@@ -144,7 +144,7 @@ const engageRefusal = (
   if (target && areTeamMates(state, me.id, target.id)) return 'teamMate'
   if (Math.floor((me.troops * intent.percent) / 100) < sim.minEngage) return 'tooFew'
   if (isByWater(state, intent)) {
-    // Same landmass but no common border: nothing to sail, say so
+    // Same landmass without border
     const aim =
       intent.tile ?? (intent.target ? aimTileOf(state, intent.playerId, intent.target) : -1)
     const reachable = aim >= 0 && !isOverseas(state, intent.playerId, aim)
@@ -159,7 +159,7 @@ const engageRefusal = (
     : null
 }
 
-// A feint is an engagement for a nation that learnt it
+// Feint is engagement for learnt nation
 const feintRefusal = (
   state: ConcordatState,
   intent: Extract<ConcordatIntent, { kind: 'feint' }>
@@ -187,7 +187,7 @@ const defendRefusal = (
   return Math.floor((me.troops * intent.percent) / 100) < 1 ? 'tooFew' : null
 }
 
-// Put a share of the reserve against the pushes of one attacker, split by their troops
+// Put reserve share against attacker pushes
 const defend = (
   state: ConcordatState,
   intent: Extract<ConcordatIntent, { kind: 'defend' }>
@@ -213,7 +213,7 @@ const engage = (
   me.troops -= amount
   noteAttack(state, me.id, intent.target)
 
-  // Two pushes head on cancel each other troop for troop, the bigger one carries on
+  // Cancelled pushes trade troop for troop
   const opposing = intent.target
     ? state.corps.find(
         (other) => other.owner === intent.target && other.target === me.id && !other.feint
@@ -248,7 +248,7 @@ const engage = (
   }
 }
 
-// Buildings, navy, diplomacy & trade
+// Buildings
 const systemRefusal = (state: ConcordatState, intent: ConcordatIntent): string | null => {
   switch (intent.kind) {
     case 'build':
@@ -293,7 +293,7 @@ const systemRefusal = (state: ConcordatState, intent: ConcordatIntent): string |
   }
 }
 
-// Apply a system command, already checked
+// Apply a system command
 const applySystem = (state: ConcordatState, intent: ConcordatIntent): void => {
   switch (intent.kind) {
     case 'build':
@@ -339,7 +339,7 @@ const applySystem = (state: ConcordatState, intent: ConcordatIntent): void => {
 }
 
 /**
- * Why a command is refused, null when it holds
+ * Why a command is refused
  * @param {ConcordatState} state - Game
  * @param {ConcordatIntent} intent - Command
  * @return {string | null} - Reason
@@ -363,7 +363,7 @@ export const intentRefusal = (state: ConcordatState, intent: ConcordatIntent): s
   return systemRefusal(state, intent)
 }
 
-// A push with no way by land crosses the water instead, from the nearest own coast
+// Push crosses water without land
 const landing = (state: ConcordatState, intent: ConcordatIntent): string | null => {
   if (intent.kind !== 'engage') return 'noContact'
 
@@ -376,7 +376,7 @@ const landing = (state: ConcordatState, intent: ConcordatIntent): string | null 
 }
 
 /**
- * Apply a command, refused ones change nothing
+ * Apply a command
  * @param {ConcordatState} state - Game
  * @param {ConcordatIntent} intent - Command
  * @return {string | null} - Refusal reason

@@ -6,7 +6,7 @@ import type { LivePlatformName } from '@/utils/constants/live/lives'
 import { LiveStatuses } from '@/utils/constants/live/lives'
 
 /**
- * Platforms & creators a live can be planned on
+ * Platforms & creators for live
  * @return {Promise<LivePlanning>} - Models & creators
  */
 
@@ -33,7 +33,7 @@ export const platformName = (platform: string): string =>
   LIVE_PLATFORM_REGISTRY.label(platform as LivePlatformName)
 
 /**
- * Moment in words, read as written
+ * Moment in words
  * @param {string} moment - Wall clock "YYYY-MM-DDTHH:mm" or ISO moment
  * @return {string} - Spoken moment
  */

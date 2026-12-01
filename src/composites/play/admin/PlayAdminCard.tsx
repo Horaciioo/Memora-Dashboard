@@ -14,15 +14,15 @@ export interface PlayAdminCardProps {
   player: PlayAdminRow
   isOnline: boolean
   isChosen: boolean
-  // The admin level may choose several players
+  // Admin level may choose players
   canChoose: boolean
   onOpen: () => void
   onChoose: () => void
 }
 
 /**
- * Player row: portrait, name, level & XP, state
- * @param {PlayAdminCardProps} props - Member, Play figures & gestures
+ * Player row state
+ * @param {PlayAdminCardProps} props - Member
  * @return {JSX.Element}
  */
 

@@ -2,7 +2,7 @@ import { slab, track } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Les Chicanes: a zigzag of cushioned bends with a boost at each exit, & a narrow shortcut facing a fan
+ * Les Chicanes zigzag of cushioned bends
  * @return {GolfHoleLayout} - Hole
  */
 

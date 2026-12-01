@@ -35,7 +35,7 @@ const noteOf = (place: number | null, km: number, hasLeft: boolean): string => {
 }
 
 /**
- * Podium of the race, then the final positions & the sealed cards left over
+ * Podium of the race
  * @param {StopGoResultProps} props - Finished race
  * @return {JSX.Element}
  */

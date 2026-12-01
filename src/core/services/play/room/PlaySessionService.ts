@@ -36,7 +36,7 @@ export const loadSession = async (
 }
 
 /**
- * Read a game, holding it until commit
+ * Read a game
  * @param {Prisma.TransactionClient} tx - Transaction
  * @param {string} id - Game
  * @return {Promise<LoadedSession>} - Game
@@ -101,7 +101,7 @@ export const requireHost = (session: LoadedSession, accountId: string): void => 
 }
 
 /**
- * Open games a player sits in, latest first
+ * Open games a player sits in
  * @param {string} accountId - Player
  * @param {PlayGameName} [game] - Only this game
  * @param {PlayClient} [client] - Database client
@@ -123,7 +123,7 @@ export const openSessionIds = async (
 }
 
 /**
- * Latest open game a player sits in
+ * Latest open game of player
  * @param {string} accountId - Player
  * @param {PlayGameName} [game] - Only this game
  * @return {Promise<string | null>} - Game
@@ -165,11 +165,11 @@ export const freeJoinCode = async (client: PlayClient): Promise<string> => {
 }
 
 /**
- * New lobby with the same table & settings
+ * New lobby same table & settings
  * @param {Prisma.TransactionClient} tx - Transaction
  * @param {LoadedSession} session - Game replayed
  * @param {Prisma.PlaySessionUncheckedCreateInput} link - Tournament or rematch link
- * @param {{ hostId: string }} [only] - Seat this player alone, bots kept
+ * @param {{ hostId: string }} [only] - Seat this player alone
  * @return {Promise<string>} - New game
  */
 
@@ -185,14 +185,14 @@ export const cloneTable = async (
   const present = session.seats
     .filter(isPresent)
     .filter((seat) => !only || seat.accountId === only.hostId || seat.account.botKind)
-  // A member hosts, never a bot
+  // A member hosts
   const hostId =
     only?.hostId ??
     (present.some((seat) => seat.accountId === session.hostId)
       ? session.hostId
       : (present.find((seat) => !seat.account.botKind)?.accountId ?? session.hostId))
 
-  // A private table stays private, with its own code
+  // A private table stays private
   const isPrivate = session.visibility === PlayVisibilities.Private
   const next = await tx.playSession.create({
     data: {

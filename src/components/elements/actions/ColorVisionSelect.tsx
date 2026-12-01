@@ -7,7 +7,7 @@ import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { useColorVisionStore } from '@/core/store/appearance/colorVision'
 
 /**
- * Selector for the color vision simulation mode
+ * Colour vision simulation selector
  * @return {JSX.Element}
  */
 

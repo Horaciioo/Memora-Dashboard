@@ -30,7 +30,7 @@ export interface MobileTeamPageProps {
 }
 
 /**
- * Internal chat of the team, with the members present one touch away
+ * Internal chat of the team
  * @param {MobileTeamPageProps} props - Page props
  * @return {JSX.Element}
  */
@@ -88,7 +88,7 @@ export const MobileTeamPage = ({
 }
 
 /**
- * Page shown when no real live holds the team
+ * Page when team has no live
  * @return {JSX.Element}
  */
 
@@ -101,7 +101,7 @@ export const MobileTeamOffline = () => (
 )
 
 /**
- * Team page while the internal chat is hidden: the roster alone
+ * Roster page hidden chat
  * @param {MobileTeamPageProps} props - Page props
  * @return {JSX.Element}
  */

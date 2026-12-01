@@ -5,7 +5,7 @@ import type { NavalSkin } from '@/declarations/play/naval/skins'
 type Pen = CanvasRenderingContext2D
 
 /**
- * Where a piece stands, in squares
+ * Where a piece stands
  * @typedef {Object} PiecePlace
  */
 
@@ -24,7 +24,7 @@ type PiecePainter = (ctx: Pen, skin: NavalSkin, piece: NavalPiece, place: PieceP
 /**
  * Rounded block with its outline
  * @param {Pen} ctx - Pen
- * @param {number[]} box - Left, top, width, height
+ * @param {number[]} box - Left
  * @param {string[]} colours - Fill then edge
  * @param {number} line - Outline width
  * @return {void}
@@ -59,7 +59,7 @@ const disc = (ctx: Pen, [x, y, radius]: number[], [fill, edge]: string[], line: 
   ctx.stroke()
 }
 
-// Piece painters by kind, bow towards x
+// Piece painters by kind
 const PAINTERS: Record<NavalPieceKind, PiecePainter> = {
   [NavalPieces.Turret]: (ctx, skin, { size, barrels }, { x, y, line }) => {
     ctx.fillStyle = skin.dark

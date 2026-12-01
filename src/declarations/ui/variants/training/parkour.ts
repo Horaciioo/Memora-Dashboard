@@ -1,7 +1,7 @@
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 
 /**
- * What a current step of the PIM journey shows beside its gestures
+ * Current PIM step side view
  * @type {Record<string, string>}
  */
 
@@ -14,7 +14,7 @@ export const PARKOUR_STEP = {
 } as const
 
 /**
- * Value erased with a member's personal data
+ * Erased personal data value
  * @type {Record<string, string>}
  */
 
@@ -39,7 +39,7 @@ export const ACCOMPANIED_LIVES = {
 } as const
 
 /**
- * Absences a junior declared, read by their referent
+ * Absences a junior declared
  * @type {Record<string, string>}
  */
 
@@ -52,7 +52,7 @@ export const JUNIOR_ABSENCES = {
 } as const
 
 /**
- * Compact rows of the courses a junior finished
+ * Compact rows of finished courses
  * @type {Record<string, string>}
  */
 

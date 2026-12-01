@@ -22,7 +22,7 @@ export interface PlayFace {
 }
 
 /**
- * Overlapping avatars, name on hover
+ * Overlapping avatars
  * @param {Object} props - Faces
  * @param {PlayFace[]} props.faces - People
  * @return {JSX.Element}
@@ -49,7 +49,7 @@ const FaceStack = ({ faces }: { faces: PlayFace[] }) => (
 )
 
 /**
- * Window of who is there: players, then spectators when some watch
+ * Players presence window
  * @param {Object} props - Crowd
  * @param {PlayFace[]} props.players - Seated
  * @param {PlayFace[]} props.spectators - Watching

@@ -25,7 +25,7 @@ export interface GolfWatch {
 }
 
 /**
- * Pick a player by arrows, keys or swipe
+ * Pick a player by arrows
  * @param {string[]} ids - Followable players
  * @param {string} fallbackId - Default player
  * @param {boolean} isEnabled - Spectating

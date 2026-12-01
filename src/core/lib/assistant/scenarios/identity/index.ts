@@ -12,7 +12,7 @@ const NO = 'no'
 const COPY_LINK = 'copy'
 const DONE = 'done'
 
-// Opens on what the Responsable is called for
+// Opens on responsable call reason
 const hello: ScenarioStep = async ({ name, data }) => {
   try {
     await apiGet<IdentityEscalation>(API_ROUTES.identityEscalation(data.checkId))
@@ -27,7 +27,7 @@ const hello: ScenarioStep = async ({ name, data }) => {
   }
 }
 
-// The identifier typed, shown back with who it would be
+// The identifier typed
 const lookup: ScenarioStep = async ({ data }, answer) => {
   try {
     const preview = await apiPost<IdentityPreview>(API_ROUTES.identityPreview(data.checkId), {
@@ -57,7 +57,7 @@ const lookup: ScenarioStep = async ({ data }, answer) => {
   }
 }
 
-// Him, or somebody else
+// Him
 const verdict: ScenarioStep = async ({ data }, answer) => {
   if (answer?.value === NO) {
     return { say: [COPY.retry], ask: { kind: 'text' }, next: 'lookup' }
@@ -95,7 +95,7 @@ const pick: ScenarioStep = async (_context, answer) => ({
   next: 'resolve',
 })
 
-// The identifier lands, the single link comes back
+// The identifier lands
 const resolve: ScenarioStep = async ({ data }) => {
   try {
     const { path } = await apiPost<{ path: string }>(API_ROUTES.identityResolve(data.checkId), {
@@ -131,7 +131,7 @@ const copied: ScenarioStep = async ({ data }, answer) => {
 }
 
 /**
- * Memora helps a Responsable correct the identifier of a candidate
+ * Memora helps correct candidate identifier
  * @type {Scenario}
  */
 

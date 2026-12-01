@@ -18,7 +18,7 @@ export interface PlayAdminGamesProps {
 }
 
 /**
- * Every game: open or closed for all, on the banner or not
+ * Game open or closed for all
  * @param {PlayAdminGamesProps} props - Settings & games
  * @return {JSX.Element}
  */

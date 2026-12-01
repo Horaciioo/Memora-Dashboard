@@ -12,7 +12,7 @@ import { SCENARIO_COPY } from '@/declarations/assistant/scenarios/shared'
 import type { Scenario, ScenarioStep } from '@/types/organisation/scenario'
 
 /**
- * The offer from a button: Memora asks before she starts
+ * Button offer Memora asks first
  * @return {Promise<ScenarioMove>} - Oui or non
  */
 
@@ -29,7 +29,7 @@ const offer: ScenarioStep = async () => ({
 })
 
 /**
- * Oui starts the talk, non lets go
+ * Oui starts the talk
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Oui or non
  * @return {Promise<ScenarioMove>} - Next move

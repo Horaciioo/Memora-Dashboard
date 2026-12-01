@@ -36,7 +36,7 @@ import { ErrorCodes } from '@/utils/constants/platform/errors'
 import type { NexusSession, Prisma } from '@prisma/client'
 
 /**
- * Everything the pipeline leans on, swappable in tests
+ * Everything the pipeline leans on
  * @typedef {Object} DispatchDeps
  * @property {CommandRegistry} registry - Loaded commands
  * @property {Record<string, NexusHandler>} handlers - Handlers by key
@@ -63,7 +63,7 @@ export interface DispatchDeps {
  * @property {string} input - Typed text
  * @property {string} [confirmToken] - Token of a previous preview
  * @property {string} accountId - Owner
- * @property {NexusSession | null} nexus - Console session, null before unlock
+ * @property {NexusSession | null} nexus - Console session
  * @property {HostSession} host - Sign-in session
  * @property {NexusCaller} caller - Who is calling
  * @property {string} requestId - Request identifier
@@ -105,7 +105,7 @@ export interface NexusResult {
   requestId: string
 }
 
-// Steps in the order they run, the refused one lands in the audit
+// Steps in the order they run
 type Step =
   'syntax' | 'resolution' | 'arguments' | 'permission' | 'reauthentication' | 'risk' | 'execution'
 
@@ -116,7 +116,7 @@ interface Progress {
   target?: string
 }
 
-// One command at a time per console session
+// One command per console session
 const busy = new Set<string>()
 
 /**
@@ -132,14 +132,14 @@ const prepare = (deps: DispatchDeps, request: DispatchRequest, progress: Progres
   const parsed = parseCommand(canonicalInput(request.input), NEXUS_COMMANDS)
   if (!parsed.ok) throw invalidInput([{ field: 'input', message: parsed.error.message }])
 
-  // Resolution, a locked console only ever answers its one command
+  // Resolution
   progress.step = 'resolution'
   const resolved = deps.registry.resolve(parsed.value.path)
   if (!request.nexus && !resolved?.command.beforeUnlock) throw notAuthenticated(NEXUS_COPY.locked)
   if (!resolved) throw notFound(NEXUS_COPY.unknownCommand)
   progress.command = resolved.command
 
-  // Arguments, the confirmation one is read apart
+  // Arguments
   progress.step = 'arguments'
   const checked = validateArgs(
     resolved.command.args,
@@ -157,7 +157,7 @@ const prepare = (deps: DispatchDeps, request: DispatchRequest, progress: Progres
 }
 
 /**
- * Check modes, password freshness & environment
+ * Check modes
  * @param {DispatchDeps} deps - Pipeline dependencies
  * @param {NexusCommand} command - Command to run
  * @param {NexusSession | null} nexus - Console session
@@ -184,7 +184,7 @@ const assertAllowed = (
     throw locked(NEXUS_COPY.dangerOff)
   }
 
-  // Password freshness, a dangerous command never settles for less than recent
+  // Password freshness
   progress.step = 'reauthentication'
   const policy =
     command.level === 'dangerous' && command.reauth === 'never' ? 'recent' : command.reauth
@@ -202,7 +202,7 @@ const assertAllowed = (
 }
 
 /**
- * Turn a handler answer into the reply
+ * Handler answer as reply
  * @param {NexusCommand} command - Command that ran
  * @param {HandlerResult} result - Handler answer
  * @param {number} startedAt - Start time in ms
@@ -232,7 +232,7 @@ const toResult = (
 /**
  * Run a handler against the clock
  * @param {NexusHandler} handler - Handler to run
- * @param {HandlerContext} context - Handler context, its signal is replaced
+ * @param {HandlerContext} context - Handler context
  * @param {number} timeoutMs - Longest run
  * @return {Promise<HandlerResult>} - Handler answer
  */
@@ -260,7 +260,7 @@ const runWithTimeout = async (
 }
 
 /**
- * Build the audit line of a command
+ * Build audit line of command
  * @param {DispatchRequest} request - Command that ran
  * @param {Progress} progress - Step tracker
  * @param {Partial<AuditEntry>} outcome - Status & details
@@ -305,7 +305,7 @@ const auditDetails = (command: NexusCommand, result: HandlerResult): Partial<Aud
 }
 
 /**
- * Execute a command, a change shares its transaction with its audit line
+ * Execute a command
  * @param {DispatchDeps} deps - Pipeline dependencies
  * @param {DispatchRequest} request - Command to run
  * @param {Progress} progress - Step tracker
@@ -337,7 +337,7 @@ const execute = async (
     // Each statement is bounded too
     await tx.$executeRaw`SELECT set_config('statement_timeout', ${String(timeoutMs)}, true)`
 
-    // A timeout throws here & rolls the whole change back
+    // Timeout rolls whole change back
     const result = await runWithTimeout(handler, { ...base, tx, dryRun: false }, timeoutMs)
 
     // Trace & effect stand or fall together
@@ -351,7 +351,7 @@ const execute = async (
 }
 
 /**
- * Describe a change without making it & hand out the token to confirm
+ * Describe change & give confirm token
  * @param {DispatchDeps} deps - Pipeline dependencies
  * @param {DispatchRequest} request - Command to run
  * @param {Progress} progress - Step tracker
@@ -398,7 +398,7 @@ const preview = async (
 }
 
 /**
- * Check the confirmation that follows a preview
+ * Check confirmation after preview
  * @param {NexusCommand} command - Command to run
  * @param {DispatchRequest} request - Command to run
  * @param {Record<string, ArgValue>} values - Validated arguments
@@ -418,7 +418,7 @@ const assertConfirmed = (
     throw conflict(NEXUS_COPY.confirmNeeded)
   }
 
-  // A double confirmation retypes the aimed identifier
+  // Double confirmation retypes identifier
   if (command.confirm === 'double') {
     const typed = readConfirmArgument(request.input)
     if (typed === null || typed !== String(values[command.confirmArg ?? ''])) {
@@ -428,10 +428,10 @@ const assertConfirmed = (
 }
 
 /**
- * Run the whole pipeline for one command
+ * Run whole pipeline for command
  * @param {DispatchDeps} deps - Pipeline dependencies
  * @param {DispatchRequest} request - Command to run
- * @return {Promise<NexusResult>} - Reply, errors are thrown with their status
+ * @return {Promise<NexusResult>} - Reply
  */
 
 export const dispatchCommand = async (
@@ -442,7 +442,7 @@ export const dispatchCommand = async (
   const progress: Progress = { step: 'syntax', command: null }
   const sessionId = request.nexus?.id
 
-  // One command at a time per console session
+  // One command per console session
   if (sessionId && busy.has(sessionId)) throw conflict(NEXUS_COPY.busy)
   if (sessionId) busy.add(sessionId)
 
@@ -460,7 +460,7 @@ export const dispatchCommand = async (
       requestId: request.requestId,
     }
 
-    // Confirmation, first pass only describes
+    // Confirmation
     progress.step = 'risk'
     if (command.confirm !== 'none') {
       if (!request.confirmToken) return await preview(deps, request, progress, base, startedAt)
@@ -471,7 +471,7 @@ export const dispatchCommand = async (
     const result = await execute(deps, request, progress, base, startedAt)
     progress.target = result.target
 
-    // A change was traced inside its transaction already
+    // Change traced inside its transaction
     const traced = command.level === 'write' || command.level === 'dangerous'
     if (!traced && command.audit !== 'none') {
       await deps

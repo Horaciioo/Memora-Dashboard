@@ -24,7 +24,7 @@ export interface InterviewPresence extends PresenceView {
 }
 
 /**
- * Who else sits in this interview, & where
+ * Who else sits in this interview
  * @param {Object} input - Interview
  * @param {string} input.sessionId - Session
  * @param {string} input.candidateId - Candidate interviewed
@@ -91,7 +91,7 @@ export const useInterviewPresence = ({
       if (!read) return
       go(read.step)
       const { questionKey: key } = read
-      // Part drawn, then the card
+      // Part drawn
       if (key) {
         window.requestAnimationFrame(() =>
           window.requestAnimationFrame(() => revealElement(questionElementOf(key)))

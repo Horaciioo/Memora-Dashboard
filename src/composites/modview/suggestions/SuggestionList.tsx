@@ -19,11 +19,11 @@ import { cn } from '@/utils/classnames'
 
 export interface SuggestionListProps {
   suggestions: Suggestion[]
-  // Chat of the live, for the conversation around a message
+  // Chat of the live
   messages: ChatMessage[]
   gate: GateCheck
   onAct: ActRunner
-  // Put a line in the chat box
+  // Put a line in chat box
   onUse: (suggestion: Suggestion) => void
   onPick: (chatter: Chatter) => void
   onWatch: (chatter: Chatter) => void
@@ -31,7 +31,7 @@ export interface SuggestionListProps {
 }
 
 /**
- * Commands ready to paste, one per message the AutoMod or a flag points at
+ * Commands ready to paste
  * @param {SuggestionListProps} props - List props
  * @return {JSX.Element}
  */
@@ -70,7 +70,7 @@ export const SuggestionList = ({
                 ? null
                 : COPY.step.replace('{n}', String(rung + 1)).replace('{total}', String(rungCount))
 
-            // A command clears the box once sent, a removal at once
+            // Command clears box once sent
             const accept = () => {
               if (command) {
                 onUse(suggestion)

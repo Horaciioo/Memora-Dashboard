@@ -27,7 +27,7 @@ import { CONCORDAT_HUB } from '@/declarations/play/concordat/hub'
 import { BOMB_EMBERS, PLAY_PAPER } from '@/declarations/play'
 
 /**
- * Animated layer of each game ground, shared by the hub & the lobby
+ * Animated layer of each game ground
  * @type {Record<string, ComponentType>}
  */
 
@@ -47,7 +47,7 @@ const LAYERS: Record<string, ComponentType> = {
 }
 
 /**
- * Banner of each game ground with its print finish, shared by the hub & the lobby
+ * Game ground banner print finish
  * @type {Record<string, ComponentType>}
  */
 

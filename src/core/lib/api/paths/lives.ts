@@ -198,7 +198,6 @@ export const LIVES_ROUTES = {
 
   liveTeamChat: (id: string, scope: string, cursor?: string | null) =>
     `/api/lives/${id}/team-chat?${new URLSearchParams({ scope, ...(cursor ? { cursor } : {}) })}`,
-  // Sanctions
   /**
    * Sanctions path
    * @param youtuberId - Creator ID
@@ -241,7 +240,7 @@ export const LIVES_ROUTES = {
    */
 
   sanctionLadder: (id: string) => `/api/sanctions/${id}/ladder`,
-  // Lives that ask the member, & who answered
+  // Lives that ask the member
   liveAsks: '/api/live-asks',
   /**
    * Who answered what on a live

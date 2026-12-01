@@ -3,7 +3,7 @@
 import { useCallback, useState } from 'react'
 
 /**
- * Hold a local draft that resets when its source changes
+ * Local draft resets with source
  * @param {T} source - Value owned upstream
  * @return {[T, (value: T) => void]} - Draft & setter
  */

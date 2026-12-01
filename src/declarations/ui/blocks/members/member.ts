@@ -19,28 +19,28 @@ export const MEMBER_BLOCK = {
   roleGlyphCompact: 'h-9 w-9 md:h-14 md:w-14',
   portrait:
     'block shrink-0 rounded-full transition-[filter] enabled:cursor-pointer enabled:hover:brightness-95 disabled:cursor-default',
-  // Role glyph pinned to the portrait's corner
+  // Role glyph on portrait corner
   emblem:
     'absolute -right-1 -bottom-1 h-9 w-9 rounded-full bg-[var(--color-surface)] p-1 ring-2 ring-[var(--color-surface)]',
   // Read-only function list
   marks: 'flex flex-wrap items-center gap-x-4 gap-y-2',
   mark: 'inline-flex items-center gap-2',
-  // Stacked rows of marks & the rule between them
+  // Stacked marks & rule
   rows: 'flex flex-col gap-3',
   divider: 'block h-px w-full bg-[var(--color-border)]',
 } as const
 
 /**
- * Moderator file layout: an identity rail that stays put
+ * Moderator file identity rail
  * @type {Record<string, string>}
  */
 
 export const MEMBER_FILE = {
   layout: 'grid grid-cols-1 gap-8 lg:grid-cols-[21rem_minmax(0,1fr)] lg:items-start',
   main: 'flex min-w-0 flex-col gap-6',
-  // Rail follows the scroll on wide screens only
+  // Rail follows scroll on wide
   railStack: 'flex flex-col gap-3 lg:sticky lg:top-6',
-  // Timeline of the rail, shown from lg, below it the overview carries it
+  // Timeline of the rail
   railTimeline: 'hidden lg:block',
   rail: 'flex flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] card-surface shadow-[var(--shadow-sm)]',
   head: 'grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-1 px-4 pt-4 text-left md:flex md:flex-col md:gap-2 md:px-5 md:pt-7 md:text-center',
@@ -90,7 +90,7 @@ export const PARTICIPATION_BOX = {
   list: 'flex flex-col gap-3',
   box: 'flex w-full flex-col gap-2 rounded-[var(--radius-lg)] border border-[var(--color-border)] card-surface px-4 py-2 text-left transition-colors',
   link: 'cursor-pointer hover:bg-[var(--color-hover)] focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
-  // Access taken back, the glass turns red
+  // Access taken back
   revoked: 'card-danger',
   head: 'flex items-center gap-3',
   body: 'flex min-w-0 flex-col gap-1.5',

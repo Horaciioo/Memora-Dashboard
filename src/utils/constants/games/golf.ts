@@ -26,7 +26,7 @@ export const GolfPowers = {
 } as const
 
 /**
- * Golf formats: one map, a run of maps, or a wild map
+ * Golf format one or many maps
  * @type {Record<string, string>}
  */
 

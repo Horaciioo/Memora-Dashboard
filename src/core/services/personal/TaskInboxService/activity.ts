@@ -10,7 +10,7 @@ import { WorkflowPhases } from '@/utils/constants/organisation/workflow'
 import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * Comments of a recruitment session that named the member
+ * Comments of recruitment naming member
  * @param {string} accountId - Member
  * @return {Promise<HomeTask[]>} - One task per unseen mention
  */
@@ -42,10 +42,10 @@ export const mentionTasks = async (accountId: string): Promise<HomeTask[]> => {
 }
 
 /**
- * First Baccalaureat game, until one is played
+ * First Baccalaureat game
  * @param {string} accountId - Member
  * @param {PermissionHelpers} access - Permission helpers
- * @return {Promise<HomeTask[]>} - The task, or none
+ * @return {Promise<HomeTask[]>} - The task
  */
 
 export const playTasks = async (
@@ -75,16 +75,16 @@ export const playTasks = async (
 }
 
 /**
- * Tasks of the task board held by the member, the ones the system opens excluded
+ * Task board tasks held by member
  * @param {string} accountId - Owner
- * @return {Promise<HomeTask[]>} - One task per card still to do
+ * @return {Promise<HomeTask[]>} - One task per pending card
  */
 
 export const boardTasks = async (accountId: string): Promise<HomeTask[]> => {
   const rows = await prisma.task.findMany({
     where: {
       ownerId: accountId,
-      // The ones mirroring the timeline already show through it
+      // Timeline mirrors show through it
       NOT: { systemKey: { startsWith: `${accountId}:` } },
       archived: false,
       OR: [{ stateId: null }, { state: { phase: { not: WorkflowPhases.Done } } }],

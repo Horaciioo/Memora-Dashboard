@@ -32,7 +32,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
     redirect(ROUTES.home)
   }
 
-  // An unfinished course shows nothing of its content
+  // Unfinished course shows no content
   const card = (await listCourses(session)).find((entry) => entry.id === id)
   if (card?.isUnavailable) {
     return (
@@ -42,7 +42,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
     )
   }
 
-  // A course out of the member's catalogue
+  // Course outside member catalogue
   const found = await readCourse(id, session).catch(() => null)
   if (!found) redirect(ROUTES.trainings)
 

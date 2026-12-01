@@ -19,7 +19,7 @@ export interface PlayGameTileProps {
 }
 
 /**
- * Game tile: art edge to edge, name over it, a play key on hover
+ * Game tile art edge to edge
  * @param {PlayGameTileProps} props - Game
  * @return {JSX.Element}
  */

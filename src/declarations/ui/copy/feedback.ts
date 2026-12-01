@@ -19,7 +19,7 @@ export const FEEDBACK_COPY = {
 export type FeedbackVerb = 'created' | 'saved' | 'deleted'
 
 /**
- * Grammatical gender agreeing the verb with its entity
+ * Grammatical gender of entity
  * @type {'masculine' | 'feminine'}
  */
 

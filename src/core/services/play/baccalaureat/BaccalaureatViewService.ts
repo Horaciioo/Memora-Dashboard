@@ -49,7 +49,7 @@ export interface BacFeedEntry {
 }
 
 /**
- * Feed of a game, read from its rounds, newest first
+ * Feed of a game
  * @param {object[]} rounds - Rounds with their dates
  * @param {object[]} totals - Answers per round & player
  * @param {number} categories - Fields to fill
@@ -107,7 +107,7 @@ const sessionFeed = (
 }
 
 /**
- * Baccalaureat game read once, then each viewer's board drawn from it
+ * Baccalaureat game read once
  * @param {EngineSession} session - Game
  * @return {Promise<(viewerId: string) => object>} - Board of a viewer
  */
@@ -153,7 +153,7 @@ export const baccalaureatBoards = async (session: EngineSession) => {
   const isOpen = phase === BaccalaureatPhases.Countdown || phase === BaccalaureatPhases.Writing
   const all = round?.answers ?? []
 
-  // Dictionary hints once words are out, the same for everyone
+  // Dictionary hints once words are out
   const hinted = isOpen ? [] : all.filter((answer) => usesDictionary(answer.category))
   const hints = await lookUpWords(hinted.map((answer) => answer.word))
   const tallied = all.map(({ votes, ...answer }) => ({
@@ -167,7 +167,7 @@ export const baccalaureatBoards = async (session: EngineSession) => {
   }))
 
   /**
-   * Answers one viewer may see, with their own vote
+   * Answers one viewer may see
    * @param {string} viewerId - Reader
    * @return {object[]} - Answers
    */

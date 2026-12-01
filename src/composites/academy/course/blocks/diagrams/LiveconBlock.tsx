@@ -38,7 +38,7 @@ export const LiveconBlock = ({ block }: LiveconBlockProps) => {
     level: livecon.find((entry) => entry.level === stop.level) ?? null,
   }))
 
-  // The level slides down on its own until one is picked
+  // Level slides down until picked
   useEffect(() => {
     if (isPinned || stops.length === 0) return
 
@@ -50,7 +50,7 @@ export const LiveconBlock = ({ block }: LiveconBlockProps) => {
   }, [isPinned, stops.length])
 
   const current = stops[active]
-  // A few offences of the panel at the level on display
+  // Panel offences at displayed level
   const samples = (current?.level?.samples ?? []).slice(0, ACADEMY_SETTINGS.courseSampleOffenses)
   const shade = SHADES[Math.min(active, SHADES.length - 1)]!
 

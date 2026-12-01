@@ -20,7 +20,7 @@ export const POST = createProtectedRoute({
     const scope = academyScope(session, access)
     const decision = typeof raw.decision === 'string' ? raw.decision : null
 
-    // A third period needs its deadline before anything is written
+    // Third period needs deadline first
     const pending = await prisma.academyReview.findUnique({
       where: { id: params.id },
       select: { stage: true },
@@ -55,7 +55,7 @@ export const POST = createProtectedRoute({
       summary: decided.stage,
     })
 
-    // The junior hears of it before a dismissal closes their access
+    // Junior hears before dismissal closes access
     await notify({
       kind: 'ReviewDecided',
       recipients: [row?.junior.accountId],

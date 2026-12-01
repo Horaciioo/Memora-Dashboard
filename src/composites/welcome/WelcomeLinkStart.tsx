@@ -24,7 +24,7 @@ export interface WelcomeLinkStartProps {
   creator: TourCreator | null
 }
 
-// What Memora says first, per state
+// What Memora says first
 const OPENING: Record<WelcomeLinkState, string> = {
   ready: WELCOME_COPY.linkHello,
   refused: WELCOME_COPY.linkRefused,
@@ -32,7 +32,7 @@ const OPENING: Record<WelcomeLinkState, string> = {
 }
 
 /**
- * Memora welcomes someone arriving with the link a Responsable generated
+ * Memora welcomes link arrival
  * @param {string} token - Link token
  * @param {WelcomeLinkState} state - Link state
  * @param {TourCreator | null} creator - Creator whose face the frame shows
@@ -45,7 +45,7 @@ export const WelcomeLinkStart = ({ token, state, creator }: WelcomeLinkStartProp
   const started = useRef(false)
   const { say } = speech
 
-  // Says why they are here, or why it failed
+  // Says why they are here
   useEffect(() => {
     if (started.current) return
     started.current = true

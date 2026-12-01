@@ -17,7 +17,7 @@ const TONES = {
 } as const
 
 /**
- * Gallows & figure, one part more for each error; the gallows stands ready when few errors are allowed
+ * Gallows & figure
  * @param {Object} props - Drawing
  * @param {number} props.errors - Errors made
  * @param {number} props.allowed - Errors before the hanging
@@ -31,7 +31,7 @@ export const SuspensGallows = ({ errors, allowed }: { errors: number; allowed: n
   const standing = parts.filter((part) => part.tone === 'wood')
   const hanging = parts.filter((part) => part.tone !== 'wood')
 
-  // Only the part just added draws itself
+  // Only added part draws itself
   const last = parts.at(-1)?.key
   const part = ({ key, d, tone }: (typeof SUSPENS_PARTS)[number]) => (
     <path

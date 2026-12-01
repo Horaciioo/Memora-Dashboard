@@ -4,14 +4,14 @@ import type { ParkourMilestone, PimPeriodName } from '@/declarations/academy/tim
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
- * Where a moment stands for one junior
+ * Where moment stands for junior
  * @typedef {'done' | 'current' | 'upcoming' | 'late'} MilestoneState
  */
 
 export type MilestoneState = 'done' | 'current' | 'upcoming' | 'late'
 
 /**
- * Moment of the journey resolved for one junior
+ * Journey moment for junior
  * @typedef {Object} MilestoneView
  * @property {string} key - Stable identifier
  * @property {PimPeriodName} period - Stretch it belongs to
@@ -41,7 +41,7 @@ const ENDED_PHASES: ParkourPhase[] = ['graduated', 'dismissed', 'resigned']
 const FAILED_PHASES: ParkourPhase[] = ['dismissed', 'resigned']
 
 /**
- * Position of a phase on the journey
+ * Phase position on journey
  * @param {ParkourPhase} phase - Phase looked for
  * @return {number} - Index of the moment in course
  */
@@ -52,7 +52,7 @@ export const milestoneIndex = (phase: ParkourPhase): number =>
 /**
  * Resolve the journey of one junior
  * @param {ParkourPhase} phase - Phase the junior stands in
- * @param {ParkourPhase} progress - Phase reached, whatever the outcome
+ * @param {ParkourPhase} progress - Phase reached
  * @param {(phase: ParkourPhase) => string} leadOf - Sentence of the moment in course
  * @return {MilestoneView[]} - Moments in running order
  */
@@ -70,7 +70,7 @@ export const resolveJourney = (
   return PARKOUR_MILESTONES.flatMap((milestone, index): MilestoneView[] => {
     const isOutcome = milestone.phases.includes(phase)
 
-    // What a journey that ended never reached stays out
+    // Journey ended never reached stays out
     if (failed && !isOutcome && index > reached) return []
     if (milestone.optional && ended && index > reached) return []
 

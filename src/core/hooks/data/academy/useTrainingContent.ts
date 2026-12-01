@@ -55,7 +55,7 @@ export const useTrainingContent = (
   const [chapters, setChapters] = useState(initialChapters)
   const { isSaving, issues, clearIssues, run } = useMutation()
 
-  // One mutation shape shared by every level: post or patch
+  // One mutation shape for every level
   const post = useCallback(
     async (path: string, values: FormValues, name?: string) => {
       const next = await run(

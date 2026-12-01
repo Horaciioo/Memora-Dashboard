@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 }
 
 /**
- * Keep a refusal reason only when it names a declared one
+ * Keep refusal reason only if declared
  * @param {string | string[] | undefined} raw - Query value
  * @return {UnbanFailureName | null} - Refusal reason
  */
@@ -43,7 +43,7 @@ const readFailure = (raw: string | string[] | undefined): UnbanFailureName | nul
 }
 
 /**
- * Addresses single choices lead to, by option identifier
+ * Addresses single choices lead to
  * @param {UnbanFormSnapshot} snapshot - Form served
  * @return {Record<string, string>} - Address per option
  */
@@ -57,9 +57,9 @@ const redirectsOf = (snapshot: UnbanFormSnapshot): Record<string, string> =>
   )
 
 /**
- * Plain screens, an address that opens nothing
+ * Plain screens
  * @param {UnbanScreen} screen - Screen to show
- * @return {JSX.Element | null} - Notice, null for the other screens
+ * @return {JSX.Element | null} - Notice
  */
 
 const renderNotice = (screen: UnbanScreen) => {
@@ -86,7 +86,7 @@ const renderNotice = (screen: UnbanScreen) => {
 }
 
 /**
- * Public page of a creator's Deban. form, filing then follow-up
+ * Public page of Déban. form
  * @param {Object} context - Route context
  * @param {Promise<{ creator: string }>} context.params - Dynamic segments
  * @param {Promise<Record<string, string | string[] | undefined>>} context.searchParams - Query
@@ -111,7 +111,7 @@ export default async function UnbanPage({
   if (screen.kind === 'gate') {
     const failure = readFailure(query[UNBAN_FAILURE_PARAM])
 
-    // Dev signs in alone, a refusal or another account stays on the gate
+    // Dev signs in alone
     if (SKIPS_DISCORD && !failure && !screen.isOtherAccount) redirect(API_ROUTES.unbanDiscord(slug))
 
     return (
@@ -131,7 +131,7 @@ export default async function UnbanPage({
 
   if (screen.kind !== 'intake') return null
 
-  // The creator's name takes the place of its token
+  // Creator's name replaces its token
   const snapshot = fillCreator(screen.version.snapshot, screen.creator.name)
 
   return (

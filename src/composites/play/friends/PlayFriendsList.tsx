@@ -18,12 +18,12 @@ export interface PlayFriendsListProps {
   state: PlayFriendsState
   tables: PlayLobbyCard[]
   presence: PlayPresence | null
-  // Phone sheet: the sheet scrolls, not the box
+  // Phone sheet scrolls
   isSheet?: boolean
 }
 
 /**
- * Friends box: search, requests, who is here, who is away
+ * Friends box search & requests
  * @param {PlayFriendsListProps} props - Friends & tables
  * @return {JSX.Element}
  */

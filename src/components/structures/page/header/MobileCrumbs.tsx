@@ -14,7 +14,7 @@ import { cn } from '@/utils/classnames'
  * One page of the trail
  * @typedef {Object} Crumb
  * @property {string} label - Display label
- * @property {string} [href] - Destination, absent for a heading
+ * @property {string} [href] - Destination
  */
 
 export interface MobileCrumb {
@@ -23,7 +23,7 @@ export interface MobileCrumb {
 }
 
 export interface MobileCrumbsProps {
-  // Last entry is the page on screen
+  // Last entry is page shown
   trail: MobileCrumb[]
 }
 
@@ -103,14 +103,14 @@ const CrumbTrail = ({ trail }: MobileCrumbsProps) => {
 }
 
 /**
- * Page trail in the top bar: whole while it fits, else « … › Page » with the earlier pages in a box beneath
- * @param {MobileCrumb[]} trail - Pages from the area to the one on screen
+ * Page trail in top bar
+ * @param {MobileCrumb[]} trail - Pages from area to screen
  * @return {JSX.Element}
  */
 
 export const MobileCrumbs = ({ trail }: MobileCrumbsProps) => {
   const pathname = usePathname()
 
-  // A new page starts again with the box shut
+  // New page starts with box shut
   return <CrumbTrail key={pathname} trail={trail} />
 }

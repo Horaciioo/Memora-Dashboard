@@ -11,7 +11,7 @@ export type * from './types'
 const RANK_SIZE = 8
 
 /**
- * Stretch of a Livecon level over the live
+ * Stretch of Livecon level over live
  * @typedef {Object} InsightLevel
  */
 
@@ -42,7 +42,7 @@ const viewerFigures = (samples: InsightSample[]): LiveInsights['viewers'] => {
 }
 
 /**
- * Seconds between two gestures, median
+ * Seconds between two gestures
  * @param {InsightAction[]} done - Gestures done
  * @return {number | null} - Seconds
  */

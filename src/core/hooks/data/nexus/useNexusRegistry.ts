@@ -10,7 +10,7 @@ import type { RegistryView } from '@/types/system/nexus'
 const EMPTY: RegistryView = { commands: [], values: {} }
 
 /**
- * Commands the console knows, read after unlock only
+ * Commands the console knows
  * @param {boolean} isUnlocked - Console is unlocked
  * @return {RegistryView} - Listing
  */

@@ -13,12 +13,12 @@ import { TrainingStatuses } from '@/utils/constants/training/courses'
 
 export interface CourseStageProps {
   course: CourseCard
-  // Shown to someone else: no way in, their wording
+  // Someone else sees no way in
   isReadOnly?: boolean
 }
 
 /**
- * The course in focus, large: its photograph, what it teaches & the way in
+ * The course in focus
  * @param {CourseStageProps} props - Selected course
  * @return {JSX.Element}
  */

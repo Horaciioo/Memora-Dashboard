@@ -12,12 +12,12 @@ export interface PlayAvatarProps {
   size?: Exclude<AvatarSize, 'hero'>
   className?: string
   title?: string
-  // Click stays with the parent, no card
+  // Click stays with the parent
   isInert?: boolean
 }
 
 /**
- * Portrait of a player in the frame of their level, plain for a bot
+ * Player portrait level frame
  * @param {PlayAvatarProps} props - Player & size
  * @return {JSX.Element}
  */

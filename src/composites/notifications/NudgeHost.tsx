@@ -26,7 +26,7 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 
 export const NudgeHost = () => {
   const router = useRouter()
-  // Bubbles point at rail entries, a phone has none
+  // Bubbles point at rail entries
   const isMobile = useIsMobileShell()
   const { queue, shift } = useNotificationNudges(!isMobile)
   const CloseIcon = ICONS.close

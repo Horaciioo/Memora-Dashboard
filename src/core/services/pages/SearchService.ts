@@ -33,7 +33,7 @@ export const excerptAround = (text: string, term: string): string => {
 }
 
 /**
- * Search the pages a member may open, nothing else
+ * Search pages member may open
  * @param {PageViewer} viewer - Member searching
  * @param {string} term - Raw term
  * @return {Promise<PageSearchHit[]>} - Hits

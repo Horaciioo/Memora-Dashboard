@@ -18,11 +18,11 @@ import { toDateTimeInput } from '@/utils/format/time/dates'
 import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 
 /**
- * What the member chose at the gate, sent when the Mod View opens
+ * Member gate choice
  * @typedef {Object} PresenceDecision
  * @property {'present' | 'now' | 'revise' | 'passing'} choice - Button picked
  * @property {'PRESENT' | 'ABSENT'} status - Answer sent
- * @property {string | null} from - ISO start, arrival when none
+ * @property {string | null} from - ISO start
  * @property {string | null} to - ISO end
  */
 
@@ -39,7 +39,7 @@ export interface LivePresenceChoiceProps {
   onDecide: (decision: PresenceDecision) => void
 }
 
-// Choice made once nobody is asked to think about hours
+// Choice made without hour thinking
 const PASSING: PresenceDecision = {
   choice: 'passing',
   status: AttendanceStatuses.Absent,
@@ -48,7 +48,7 @@ const PASSING: PresenceDecision = {
 }
 
 /**
- * Sentence with its two hours in bold
+ * Sentence with bold hours
  * @param {string} template - Wording with {from} & {to}
  * @param {{ from: string, to: string }} hours - ISO hours
  * @return {JSX.Element}
@@ -76,7 +76,7 @@ const HoursSentence = ({
 }
 
 /**
- * Presence block of the gate: hours given stand, an early arrival is asked about, anyone else says if they stay
+ * Gate presence hours
  * @param {LiveView} live - Live
  * @param {PresenceDecision | null} decision - Choice made so far
  * @param {(decision: PresenceDecision) => void} onDecide - Choice handler
@@ -90,7 +90,7 @@ export const LivePresenceChoice = ({ live, decision, onDecide }: LivePresenceCho
   const FigureIcon = ICONS.members
   const hours = live.myHours
 
-  // Saved refusal stands until the member changes it
+  // Saved refusal stands until changed
   if (live.myAttendance === AttendanceStatuses.Absent && !decision && !isChanging) {
     const CrossIcon = ICONS.cross
 
@@ -109,7 +109,7 @@ export const LivePresenceChoice = ({ live, decision, onDecide }: LivePresenceCho
   }
 
   if (state === 'answered' && hours) {
-    // Hours edited here replace the ones given before
+    // Hours edited here replace given ones
     const shown =
       decision?.choice === 'revise' && decision.from && decision.to
         ? { from: decision.from, to: decision.to }

@@ -5,15 +5,15 @@ import { fbm, pieceRng } from '@/composites/play/naval/world/noise'
 import { extrude, haze, shade, sunlit, trace } from '@/composites/play/naval/world/pen'
 import type { Lift, Outline } from '@/composites/play/naval/world/pen'
 
-// Squares between two points of the cliff foot
+// Squares between two cliff points
 const STEP = 0.35
 // Rock layers drawn on the wall
 const STRATA = [0.18, 0.34, 0.52, 0.7, 0.86]
 
 /**
- * Foot of the cliff facing the grid: a ragged line along the band, never inside the grid
+ * Cliff foot ragged band line
  * @param {DecorScene} scene - Scene
- * @return {Outline} - Foot points, north to south or west to east
+ * @return {Outline} - Foot points
  */
 
 const footOf = ({ board, place, seed }: DecorScene): Outline => {
@@ -28,7 +28,7 @@ const footOf = ({ board, place, seed }: DecorScene): Outline => {
 }
 
 /**
- * The massif: footprint from its foot to past the board edge
+ * Massif footprint from foot
  * @param {DecorScene} scene - Scene
  * @param {Outline} foot - Foot line
  * @return {Outline} - Footprint
@@ -42,7 +42,7 @@ const massifOf = ({ board, place }: DecorScene, foot: Outline): Outline => {
 }
 
 /**
- * Wall details between the foot & the lifted rim: strata, then caves at the waterline
+ * Wall strata foot to rim
  * @param {DecorScene} scene - Scene
  * @param {Outline} foot - Foot line
  * @param {Lift} lift - Rim shift
@@ -88,7 +88,7 @@ const paintWall = ({ pen, look, seed }: DecorScene, foot: Outline, lift: Lift): 
 }
 
 /**
- * Plateau on top: lit rock, grass patches, cracks
+ * Plateau lit rock & cracks
  * @param {DecorScene} scene - Scene
  * @param {Outline} top - Plateau footprint
  * @return {void}
@@ -128,7 +128,7 @@ const paintPlateau = ({ pen, look, seed, place }: DecorScene, top: Outline): voi
 }
 
 /**
- * Cliff massif in a side band: shadow on the water, foam at its foot, a tall wall with caves, a green plateau
+ * Cliff massif in side band
  * @param {DecorScene} scene - Scene
  * @return {void}
  */
@@ -141,7 +141,7 @@ export const paintCliff: DecorPainter = (scene) => {
   const height = 4.6 * scene.piece.scale
   const lift = liftOf(board, place.x, place.y, height)
   const isWest = place.x < board.width / 2
-  // Long shadow towards the grid when the sun stands opposite
+  // Long shadow when sun opposite
   const reach = Math.max(0.4, (isWest ? -sun[0] : sun[0]) * 2)
   haze(pen, massif, { colour: look.light.shade, blur: 1.2, dx: isWest ? reach : -reach, dy: 0 })
   haze(pen, massif, { colour: water.foam, blur: 0.5 })

@@ -19,9 +19,9 @@ import type {
  * @typedef {Object} HistoryFilters
  * @property {string} search - Raw search term
  * @property {boolean} bannedOnly - Keep the blacklisted only
- * @property {string} outcomeId - Issue wanted, empty for all
- * @property {string} recruiterId - Recruiter wanted, empty for all
- * @property {string} status - Session phase wanted, empty for all
+ * @property {string} outcomeId - Issue wanted
+ * @property {string} recruiterId - Recruiter wanted
+ * @property {string} status - Session phase wanted
  */
 
 export interface HistoryFilters {
@@ -33,7 +33,7 @@ export interface HistoryFilters {
 }
 
 /**
- * Pages of the history read so far
+ * History pages read so far
  * @typedef {Object} RecruitmentHistory
  * @property {HistorySession[]} sessions - Sessions loaded
  * @property {HistoryOrphan[]} orphans - Blacklisted identities without a candidacy
@@ -57,7 +57,7 @@ export interface RecruitmentHistory {
 const NO_OPTIONS: HistoryOptions = { outcomes: [], recruiters: [] }
 
 /**
- * Read the history of the sessions, page after page
+ * Read the history of the sessions
  * @param {HistoryFilters} filters - Search & filters
  * @return {RecruitmentHistory} - Pages & loader
  */

@@ -18,7 +18,7 @@ export const GET = createProtectedRoute({
         status: AcademyJuniorStatuses.Active,
         session: scope.session,
         ...scope.juniors,
-        // A junior never opens the file of another
+        // Junior never opens another file
         accountId: access.isResponsable || access.isAdmin ? undefined : { not: session.id },
         account: {
           displayName: {

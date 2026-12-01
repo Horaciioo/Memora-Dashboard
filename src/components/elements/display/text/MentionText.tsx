@@ -6,7 +6,7 @@ export interface MentionTextProps {
 }
 
 /**
- * Text whose handles are lit, nobody gets notified
+ * Text whose handles are lit
  * @param {string} text - Written text
  * @return {JSX.Element}
  */

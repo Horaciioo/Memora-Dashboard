@@ -20,11 +20,11 @@ export interface RailShortcut {
 }
 
 /**
- * Glyph boxes under the search, an unread note shines gold
+ * Glyph boxes under the search
  * @param {Object} props - Shortcuts
  * @param {RailShortcut[]} props.items - Destinations
- * @param {boolean} [props.isUnlocking] - The first visit is adding them one by one
- * @param {LiveBeacon | null} [props.live] - Open lives, the Live box turns red while one is on air
+ * @param {boolean} [props.isUnlocking] - First visit adds one by one
+ * @param {LiveBeacon | null} [props.live] - Open lives
  * @param {(href: string) => void} [props.onSelect] - A box was chosen
  * @return {JSX.Element}
  */

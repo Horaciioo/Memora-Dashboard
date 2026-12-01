@@ -22,7 +22,7 @@ import { SECOND_MS } from '@/utils/constants/time'
 
 const { ice } = GOLF_SCENE
 
-// Shader hooks: the sheet grows from the caster & glows at its front
+// Shader sheet grows from caster
 const FRONT_VERTEX = {
   head: '#include <common>\nvarying vec3 vIcePos;',
   body: '#include <begin_vertex>\nvIcePos = (modelMatrix * vec4(transformed, 1.0)).xyz;',
@@ -38,7 +38,7 @@ gl_FragColor.a *= (1.0 - uMelt);`,
 }
 
 /**
- * Surfaces the rink covers: every dry slab, rail tops, block tops
+ * Rink covered surfaces
  * @param {ReturnType<typeof courseGeometry>} geometry - Hole meshes
  * @return {BufferGeometry[]} - Geometries to glaze
  */
@@ -52,10 +52,10 @@ export const iceSurfaces = (geometry: ReturnType<typeof courseGeometry>): Buffer
 ]
 
 /**
- * Time left to ice over, as a share of the melt
+ * Time left to ice over
  * @param {GolfHazard} hazard - Ice
  * @param {number} now - Server ms
- * @return {number} - Zero solid, one gone
+ * @return {number} - Zero solid
  */
 
 const meltOf = (hazard: GolfHazard, now: number): number =>
@@ -64,7 +64,7 @@ const meltOf = (hazard: GolfHazard, now: number): number =>
     : 1 - Math.min(1, Math.max(0, (hazard.until - now) / SECOND_MS / ice.melt))
 
 /**
- * Sheet of ice over the whole course: cracked glossy slab spreading from the caster, sparkles on top, melting at the end
+ * Ice sheet over course
  * @param {Object} props - Ice
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours
@@ -91,7 +91,7 @@ export const GolfIce = ({
   const sparks = useRef<InstancedMesh>(null)
   const holder = useMemo(() => new Object3D(), [])
 
-  // Shared by every floor mesh, moved each frame
+  // Shared by every floor mesh
   const uniforms = useMemo(
     () => ({
       uOrigin: { value: new Vector2(hazard.x, hazard.z) },
@@ -125,7 +125,7 @@ export const GolfIce = ({
     [map, env]
   )
 
-  // Front & glow wired into the standard shader
+  // Front glow wired into shader
   const hook = (shader: WebGLProgramParametersWithUniforms) => {
     Object.assign(shader.uniforms, uniforms)
     shader.vertexShader = shader.vertexShader
@@ -137,7 +137,7 @@ export const GolfIce = ({
       .replace('#include <dithering_fragment>', FRONT_FRAGMENT.tail)
   }
 
-  // Sparkles scattered over the slabs, by area
+  // Sparkles scattered over the slabs
   const glints = useMemo(() => {
     const random = seededRandom(holeSeed(hole) + 7)
     const pads = hole.pads.filter((pad) => pad.surface !== GolfSurfaces.Water)

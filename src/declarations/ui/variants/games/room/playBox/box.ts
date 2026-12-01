@@ -1,13 +1,13 @@
 import { PLAY_PANEL } from '@/declarations/ui/variants/games/play'
 
 /**
- * Empty state of a Play box: glyph over one line
+ * Empty Play box glyph & line
  * @type {Record<string, string>}
  */
 
 export const PLAY_EMPTY = {
   root: 'flex flex-col items-center gap-3 rounded-[var(--radius-lg)] bg-play-nest px-6 py-8 text-center',
-  // Inside a card that already is a box
+  // Inside a card box
   compact: 'bg-transparent px-2 py-4',
   icon: 'text-[var(--play-ink-faint)]',
   glyph: 'size-8',
@@ -15,7 +15,7 @@ export const PLAY_EMPTY = {
 } as const
 
 /**
- * Play box: every block of a page sits in one
+ * Play box page blocks in one
  * @type {Record<string, string>}
  */
 
@@ -27,7 +27,7 @@ export const PLAY_BOX = {
   // Dashed box that opens another one
   add: 'w-full',
   addIcon: 'size-5',
-  // Folded group, the whole box is the button
+  // Folded group
   summary:
     'flex w-full items-center gap-3 rounded-[var(--radius-lg)] bg-play-nest p-4 text-left transition-colors hover:bg-play-lift focus-visible:outline-2 focus-visible:outline-[var(--play-key)]',
   summaryNote: 'text-xs font-semibold text-[var(--play-ink-soft)]',

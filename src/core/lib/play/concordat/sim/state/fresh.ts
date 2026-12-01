@@ -41,7 +41,7 @@ type SystemsFields = Pick<
 >
 
 /**
- * Effects of a nation with nothing built
+ * Nation effects with nothing built
  * @return {ConcordatEffects} - Effects
  */
 
@@ -66,7 +66,7 @@ export const emptyEffects = (): ConcordatEffects => ({
 })
 
 /**
- * Research state of a nation with nothing learnt
+ * Research state of nation unlearnt
  * @return {ConcordatTech} - Research
  */
 
@@ -77,14 +77,14 @@ export const emptyTech = (): ConcordatTech => ({
 })
 
 /**
- * Missiles of a nation with no silo
+ * Nation missiles with no silo
  * @return {ConcordatArms} - Arms
  */
 
 export const emptyArms = (): ConcordatArms => ({ missiles: 0, heavy: 0, nextAt: 0 })
 
 /**
- * Empty systems of a game with this many nations
+ * Game systems for nation count
  * @param {number} players - Nation count
  * @return {SystemsFields} - Fields
  */

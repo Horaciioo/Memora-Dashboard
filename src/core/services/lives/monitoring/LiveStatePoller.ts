@@ -16,7 +16,7 @@ import type { PinnedMessage } from '@/types/live/chat'
 // Stream as Twitch answers it
 export type LiveStream = NonNullable<Awaited<ReturnType<typeof readStream>>>
 
-// What each live last told its room
+// What each live last told room
 const lastTold = new Map<
   string,
   {
@@ -29,7 +29,7 @@ const lastTold = new Map<
 >()
 
 /**
- * Signature of a pin, to spot a change
+ * Signature of a pin
  * @param {PinnedMessage | null} pin - Pin
  * @return {string | null} - Signature
  */
@@ -38,12 +38,12 @@ const pinKey = (pin: PinnedMessage | null): string | null =>
   pin ? `${pin.messageId}:${pin.endsAt ?? ''}` : null
 
 /**
- * Tell a live's room what Twitch shows beyond the chat: spectators & the pinned message
+ * Tell live room Twitch shows
  * @param {Object} input - Live coordinates
  * @param {string} input.liveId - Live
  * @param {string} input.holderId - Member whose token reads
  * @param {string} input.broadcasterId - Channel
- * @return {Promise<LiveStream | null | undefined>} - Stream read, null offline, undefined unanswered
+ * @return {Promise<LiveStream | null | undefined>} - Stream read
  */
 
 export const pollLiveState = async (input: {
@@ -89,7 +89,7 @@ export const pollLiveState = async (input: {
     pushRoomEvent(input.liveId, { kind: 'pin', pin })
   }
 
-  // The cover follows the category the streamer switches to
+  // Cover follows category streamer switches
   const category = stream === undefined ? told.category : (stream?.categoryId ?? null)
   const art =
     category && category !== told.category
@@ -104,7 +104,7 @@ export const pollLiveState = async (input: {
     })
   }
 
-  // Title & categories stay on what Twitch shows
+  // Title & categories follow Twitch
   if (stream && (category !== told.category || stream.title !== told.title)) {
     void syncStreamState({
       liveId: input.liveId,
@@ -113,7 +113,7 @@ export const pollLiveState = async (input: {
     }).catch(() => null)
   }
 
-  // The tags follow what the streamer edits on Twitch
+  // Tags follow Twitch edits by streamer
   const tagsKey = tags === undefined ? told.tags : JSON.stringify(tags)
   if (tags !== undefined && tagsKey !== told.tags) {
     pushRoomEvent(input.liveId, { kind: 'stream', tags })

@@ -6,12 +6,12 @@ import type { ScenarioId } from '@/types/organisation/scenario'
 import { cn } from '@/utils/classnames'
 
 export interface RecapNotebooksProps {
-  // Memora leads a talk, the recap or the absences
+  // Memora leads a talk
   tell: (id: ScenarioId, entry: string, data?: Record<string, string>) => void
 }
 
 /**
- * Recap & Absence notebooks, a click makes Memora lead their talk in the chat
+ * Recap & Absence notebooks
  * @param {(id: ScenarioId, entry: string, data?: Record<string, string>) => void} tell - Memora leads a talk
  * @return {JSX.Element}
  */

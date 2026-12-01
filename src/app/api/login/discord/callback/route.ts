@@ -31,7 +31,7 @@ import { WELCOME_REFUSED_QUERY } from '@/declarations/onboarding/welcome'
 import { isAccessClosed } from '@/core/lib/auth/closed'
 
 /**
- * Exercise round trip still waiting for its identity
+ * Exercise round trip awaiting identity
  * @param {string | undefined} packed - Cookie value
  * @return {IntegrationTicket | null} - Ticket without a claim
  */
@@ -46,7 +46,7 @@ export const GET = createRedirectRoute({
   rateLimit: 'signIn',
   descriptor: { summary: 'Finish the Discord sign-in flow', tags: ['auth'] },
   onFailure: async (error, params) => {
-    // A link's round trip owns its own failure screen
+    // Link round trip owns failure screen
     const cookieStore = await cookies()
     const ticket = unpackTicket(cookieStore.get(INTEGRATION_TICKET_COOKIE)?.value)
     const exercise = readOpenExercise(cookieStore.get(EXERCISE_TICKET_COOKIE)?.value)
@@ -56,7 +56,7 @@ export const GET = createRedirectRoute({
       return unbanFailure(error, params)
     }
 
-    // A link a responsable handed out answers on its own screen
+    // Responsable link answers on its screen
     const linkToken = readWelcomeLink(cookieStore.get(IDENTITY_CHECK_COOKIE)?.value)
     if (linkToken) return `${ROUTES.welcomeLink(linkToken)}?${WELCOME_REFUSED_QUERY}`
 
@@ -69,7 +69,7 @@ export const GET = createRedirectRoute({
     const exercise = readOpenExercise(cookieStore.get(EXERCISE_TICKET_COOKIE)?.value)
     const unban = readOpenUnban(cookieStore.get(UNBAN_TICKET_COOKIE)?.value)
 
-    // The handshake is single use whatever happens next
+    // Handshake single use always
     cookieStore.delete(OAUTH_STATE_COOKIE)
 
     const code = query.get('code') ?? ''
@@ -81,7 +81,7 @@ export const GET = createRedirectRoute({
     const grant = await exchangeCode(code, handshake.codeVerifier)
     const identity = await readDiscordUser(grant.accessToken)
 
-    // An exercise link proves the candidate is who it was made for
+    // Exercise link proves candidate
     if (exercise) {
       const claimToken = await claimExerciseLink(exercise.token, identity)
 
@@ -100,7 +100,7 @@ export const GET = createRedirectRoute({
       return ROUTES.exercise(exercise.token)
     }
 
-    // A link only ever needs the identity
+    // Link only needs identity
     if (ticket) {
       const claimId = await claimIdentity(ticket.token, identity)
 
@@ -115,10 +115,10 @@ export const GET = createRedirectRoute({
       return ROUTES.integration(ticket.token)
     }
 
-    // A banned person proves the account, then Discord is forgotten
+    // A banned person proves the account
     if (unban) return completeUnbanSignIn(unban, identity)
 
-    // A link a responsable handed out only accepts the identifier it was made for
+    // Responsable link accepts one identifier
     const welcomeLink = readWelcomeLink(cookieStore.get(IDENTITY_CHECK_COOKIE)?.value)
     const linkCheck = welcomeLink ? await claimCheckLink(welcomeLink, identity) : null
     if (linkCheck) return holdCheck(linkCheck)
@@ -127,7 +127,7 @@ export const GET = createRedirectRoute({
     const account = await resolveDiscordAccount(identity)
     if (account && isAccessClosed(account)) throw notAuthenticated(SIGN_IN_ERRORS.Revoked)
 
-    // Nothing opens before the person confirms who they are
+    // Nothing opens before identity confirmed
     const checkId = await checkIdentity(identity, account)
     if (checkId) return holdCheck(checkId)
 

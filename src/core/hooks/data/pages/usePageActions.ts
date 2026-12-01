@@ -16,7 +16,7 @@ import type { PageSummary } from '@/types/content/pages'
 /**
  * Where a page lands
  * @typedef {Object} PageMoveTarget
- * @property {string | null} parentId - New parent, null for the root
+ * @property {string | null} parentId - New parent
  * @property {string | null} categoryId - Category of a root page
  * @property {number} position - Index among the new siblings
  */
@@ -46,7 +46,7 @@ export interface PageActions {
 }
 
 /**
- * Create, move & remove pages
+ * Create
  * @return {PageActions} - Gestures
  */
 

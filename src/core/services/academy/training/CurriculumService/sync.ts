@@ -11,7 +11,7 @@ import {
 import type { AcademyStageName } from '@/utils/constants/access/hierarchy'
 
 /**
- * Stages from which the secondary courses open
+ * Stages where secondary courses open
  * @type {AcademyStageName[]}
  */
 
@@ -22,7 +22,7 @@ export const PRACTICE_STAGES: AcademyStageName[] = [
 ]
 
 /**
- * Whether the specialisations opened for a junior who has not been told yet
+ * Whether specialisations opened unannounced
  * @param {string} accountId - Junior account
  * @return {Promise<boolean>} - Bubble due
  */
@@ -44,7 +44,7 @@ export const hasNewSpecialisations = async (accountId: string): Promise<boolean>
 let synced: Promise<void> | null = null
 
 /**
- * Write the courses declared in code onto their training rows
+ * Write code courses onto training rows
  * @return {Promise<void>} - Synced
  */
 
@@ -60,7 +60,7 @@ export const syncCurriculum = (): Promise<void> => {
         period:
           course.track === 'indispensable' ? AcademyPeriods.Discovery : AcademyPeriods.Practice,
         mandatory: course.track === 'indispensable',
-        // A course for one trade hangs on it
+        // Course for one trade hangs
         functionId:
           course.functions.length === 1 ? (functionIds.get(course.functions[0]!) ?? null) : null,
         position,

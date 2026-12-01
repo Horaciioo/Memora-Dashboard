@@ -6,7 +6,7 @@ import type { CSSProperties } from 'react'
 import { JUMBLE_BOARD } from '@/declarations/ui/variants'
 
 /**
- * Bar draining over the round, redder as it empties; remount per round, the clock is read once
+ * Bar draining over the round
  * @param {Object} props - Clock
  * @param {Date | string} props.startsAt - Round opening
  * @param {Date | string} props.endsAt - Round end

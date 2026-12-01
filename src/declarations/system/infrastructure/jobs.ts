@@ -24,11 +24,11 @@ interface JobOption {
 const JOB_MAP = {
   // Retention runs nightly
   maintenance: { label: 'Maintenance', schedule: '17 4 * * *' },
-  // Roll-call reminders are due to the minute
+  // Roll-call reminders by minute
   reminders: { label: 'Rappels de présence', schedule: '*/5 * * * *' },
-  // Birthdays are told first thing, Paris time
+  // Birthdays are told first thing
   birthdays: { label: 'Anniversaires', schedule: '0 6 * * *' },
-  // Push services ask to come back after a busy spell
+  // Push services ask later
   push: { label: 'Notifications sur appareil', attempts: 6 },
 } satisfies Record<string, JobOption>
 

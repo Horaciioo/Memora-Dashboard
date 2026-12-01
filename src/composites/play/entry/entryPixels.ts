@@ -9,7 +9,7 @@ const BRAIN_BANDS = 4
 const WORD_GAP = 2
 
 /**
- * Squares of the Memora brain with the word under it
+ * Memora brain squares & word
  * @return {{ pixels: EntryPixel[], cols: number, rows: number }} - Squares & grid size
  */
 
@@ -44,7 +44,7 @@ export const buildEntryPixels = () => {
 }
 
 /**
- * Delays & flight of one square, scattered from its place
+ * Delays & flight of one square
  * @param {number} x - Column
  * @param {number} y - Row
  * @return {Record<string, number | string>} - Custom properties of the square

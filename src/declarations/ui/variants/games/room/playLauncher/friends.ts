@@ -7,10 +7,10 @@ const COLUMN_BOX = 'rounded-2xl border border-[var(--play-line)] bg-play-shade p
  */
 
 export const PLAY_FRIENDS = {
-  // Same box as the friends list, as tall as its content
+  // Same box as the friends list
   live: `flex max-h-72 flex-col gap-2 ${COLUMN_BOX}`,
   liveBody: 'flex min-h-0 flex-col gap-0.5 overflow-y-auto overscroll-contain',
-  // Blurred fade at the bottom edge, more below
+  // Blurred fade at the bottom edge
   fade: '[mask-image:linear-gradient(to_bottom,black_calc(100%-3rem),transparent)]',
   recent:
     'group relative flex shrink-0 items-center rounded-xl transition-colors hover:bg-play-nest',
@@ -23,7 +23,7 @@ export const PLAY_FRIENDS = {
     'mr-2 inline-flex size-7 shrink-0 items-center justify-center rounded-lg opacity-0 transition-opacity hover:bg-play-press focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-[var(--play-key)] group-hover:opacity-100',
   column: 'relative z-20 flex w-[var(--col-w)] shrink-0 flex-col gap-3 max-lg:hidden',
   root: `flex min-h-0 flex-1 flex-col gap-4 ${COLUMN_BOX}`,
-  // Same box inside the phone sheet, the sheet scrolls
+  // Same box inside the phone sheet
   sheet: 'flex flex-col gap-4',
   sheetBody: 'flex flex-col gap-5',
   title: 'px-1 text-lg font-bold tracking-tight text-[var(--play-ink)]',
@@ -55,7 +55,7 @@ export const PLAY_FRIENDS = {
     'inline-flex h-8 items-center rounded-lg px-3 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-[var(--play-key)] disabled:opacity-50',
   smallGhost: 'bg-play-lift text-[var(--play-ink)] hover:bg-play-press',
   smallMain: 'bg-[var(--play-key)] text-[var(--play-key-ink)] hover:brightness-110',
-  // Request: raised card, keys side by side under the name
+  // Request raised card
   requestsRow:
     'flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition-colors hover:bg-play-nest focus-visible:outline-2 focus-visible:outline-[var(--play-key)]',
   requestsFaces: 'flex shrink-0 items-center',

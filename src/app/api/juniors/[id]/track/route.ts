@@ -26,7 +26,7 @@ export const POST = createProtectedRoute({
     const { accountId } = await juniorAccount(params.id, scope)
 
     if (raw.action === 'resign') {
-      // Only a responsable or above records a departure
+      // Only responsable or above records departure
       if (!access.isResponsable) throw forbidden()
 
       await resignJunior(params.id, scope, session.id)

@@ -13,7 +13,7 @@ export interface LudoChaosLayerProps {
 }
 
 /**
- * Chaos scenes over the board: the effect on screen & the duel of dice
+ * Chaos scenes over board
  * @param {LudoChaosLayerProps} props - Layer
  * @return {JSX.Element}
  */

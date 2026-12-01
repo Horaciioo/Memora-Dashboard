@@ -13,7 +13,7 @@ export const MANAGEMENT_COPY = {
 } as const
 
 /**
- * Copy of each board, keyed by sub-page
+ * Copy of each board
  * @type {Record<string, Record<string, string>>}
  */
 

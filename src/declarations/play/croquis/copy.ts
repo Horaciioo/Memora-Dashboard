@@ -1,5 +1,5 @@
 /**
- * Pens of the drawer, a token each, the paper first
+ * Pens of the drawer
  * @type {{ key: string, label: string, token: string }[]}
  */
 
@@ -24,20 +24,20 @@ export const CROQUIS_COLORS = [
   { key: 'grey', label: 'Gris', token: '--croquis-grey' },
 ] as const
 
-// Place of the paper colour, the eraser draws with it
+// Place of the paper colour
 export const CROQUIS_PAPER = 0
 
 // First pen of a new drawer
 export const CROQUIS_FIRST_PEN = 1
 
 /**
- * Nib sizes in drawing units, the eraser uses the same scale
+ * Nib sizes in drawing units
  * @type {readonly number[]}
  */
 
 export const CROQUIS_SIZES = [5, 11, 22, 3, 38] as const
 
-// Tools of the drawer, shapes are sent as plain strokes
+// Tools of the drawer
 export const CROQUIS_TOOLS = [
   { key: 'pen', label: 'Crayon' },
   { key: 'line', label: 'Ligne' },
@@ -107,7 +107,7 @@ export const CROQUIS_FEED_COPY = {
 } as const
 
 /**
- * Setup drawer of a new Croquis game
+ * New Croquis setup drawer
  * @type {Record<string, string>}
  */
 
@@ -156,14 +156,14 @@ export const CROQUIS_RULES_COPY = {
 
 export const CROQUIS_HUB = {
   ground: 'play-croquis',
-  // Scribbles floating, by index of a color
+  // Scribbles floating
   floaters: [2, 3, 4, 5, 6, 7, 2, 4, 6, 3],
   rise: 15,
   gap: 1.5,
 } as const
 
 /**
- * Sound files of Croquis, borrowed from Bomb Party
+ * Sound files of Croquis
  * @type {Record<string, string>}
  */
 
@@ -178,15 +178,15 @@ export const CROQUIS_SOUNDS = {
 export type CroquisSoundName = keyof typeof CROQUIS_SOUNDS
 
 /**
- * Feel of the pen on the paper
+ * Feel of pen on paper
  * @type {Object}
  */
 
 export const CROQUIS_PEN = {
-  // Pixels per drawing unit, for a sharp line
+  // Pixels per drawing unit
   scale: 2,
-  // Gap under which a new point is not worth keeping, in drawing units
+  // Gap below worth keeping a point
   minStep: 3,
-  // Gap between two sends of the stroke being drawn, in ms
+  // Gap between stroke sends
   sendGapMs: 140,
 } as const

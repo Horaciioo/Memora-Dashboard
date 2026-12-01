@@ -1,19 +1,19 @@
 /**
- * Media query of an installed application window
+ * Media query for installed app window
  * @type {string}
  */
 
 export const STANDALONE_QUERY = '(display-mode: standalone)'
 
 /**
- * Apple handhelds, an iPad passing for a Mac included through its touch points
+ * Apple handhelds
  * @type {{ agent: RegExp, desktopPlatform: string }}
  */
 
 export const APPLE_MOBILE = { agent: /iPad|iPhone|iPod/, desktopPlatform: 'MacIntel' } as const
 
 /**
- * Browsers on Apple handhelds that cannot install, Safari alone can
+ * Apple browsers that cannot install
  * @type {RegExp}
  */
 

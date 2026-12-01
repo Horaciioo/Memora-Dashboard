@@ -20,7 +20,7 @@ interface DeskCardProps {
 }
 
 /**
- * One box of work waiting for the viewer, started in one click
+ * Work box waiting for viewer
  * @param {DeskCardProps} props - What waits & how to start it
  * @return {JSX.Element}
  */
@@ -52,7 +52,7 @@ const DeskCard = ({ title, empty, action, count, juniors, onStart }: DeskCardPro
 )
 
 /**
- * Check-ins a referent owes & decisions a responsable owes, beside the information box
+ * Referent check-ins owed
  * @return {JSX.Element | null}
  */
 

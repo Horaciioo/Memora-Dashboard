@@ -13,17 +13,17 @@ export interface PlayLeaveDialogProps {
   text: string
   confirm: string
   pending: boolean
-  // Cancel key label, "Rester" by default
+  // Cancel key label
   cancel?: string
-  // Confirm is a plain key, not a red one
+  // Confirm is a plain key
   isCalm?: boolean
   onCancel: () => void
   onConfirm: () => void
 }
 
 /**
- * Give up or end question in the arcade look
- * @param {PlayLeaveDialogProps} props - Copy, pending flag & handlers
+ * Give up or end arcade question
+ * @param {PlayLeaveDialogProps} props - Copy
  * @return {JSX.Element}
  */
 
@@ -38,11 +38,11 @@ export const PlayLeaveDialog = ({
   onConfirm,
 }: PlayLeaveDialogProps) => {
   const trapRef = useFocusTrap(true, onCancel)
-  // Inside the stage so the browser full screen keeps showing it
+  // Inside stage so full screen shows
   const host = document.querySelector('[data-play-stage]') ?? document.body
 
   return createPortal(
-    // Portaled out of the menu: a press here never folds it
+    // Portaled press never folds menu
     <div className={cn(PLAY_HUB.sheet, 'z-[60]')} data-floating-layer>
       <div className={PLAY_HUB.sheetScrim} onMouseDown={onCancel} />
       <div

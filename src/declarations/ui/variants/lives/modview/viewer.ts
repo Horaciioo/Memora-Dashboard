@@ -6,12 +6,12 @@
 export const MODVIEW_USER = {
   panel:
     'course-pop absolute inset-y-0 right-0 z-40 flex w-full max-w-sm flex-col overflow-hidden rounded-[var(--radius-sm)] bg-[var(--twitch-background)] shadow-[var(--shadow-md)]',
-  // Takes the column of the sanctions & the watch list, never the chat
+  // Sanctions column & watch list
   docked:
     'relative flex min-h-0 shrink-0 flex-col overflow-hidden rounded-[var(--radius-sm)] bg-[var(--twitch-background)] transition-[width] duration-300 ease-out motion-reduce:transition-none',
   close: 'absolute top-2 right-2',
   head: 'relative isolate flex min-h-28 flex-col items-center justify-end gap-1.5 overflow-hidden px-4 pt-4 pb-3 text-center',
-  // Channel banner behind the identity, faded into the card
+  // Channel banner behind the identity
   banner:
     'absolute inset-0 -z-10 h-full w-full object-cover opacity-60 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]',
   portrait: '!h-14 !w-14 shrink-0 ring-2 ring-[var(--twitch-background)]',
@@ -25,7 +25,7 @@ export const MODVIEW_USER = {
     'pointer-events-none absolute top-0 left-0 rounded-full bg-[var(--twitch-head)] opacity-0',
   tab: 'relative rounded-full px-2.5 py-1 text-xs font-bold whitespace-nowrap text-[var(--twitch-muted)] transition-colors hover:text-[var(--color-ink)]',
   tabOn: 'text-[var(--color-ink)]',
-  // Bold button version, for the lists inside the box
+  // Bold button version
   buttons: 'relative grid auto-cols-fr grid-flow-col gap-2 px-3 pb-3',
   buttonBox:
     'pointer-events-none absolute top-0 left-0 rounded-[var(--radius-md)] bg-[color-mix(in_oklab,var(--color-ink-accent)_30%,transparent)] opacity-0',
@@ -59,17 +59,17 @@ export const MODVIEW_USER = {
   preset:
     'rounded-[var(--radius-md)] bg-[var(--twitch-head)] py-2.5 text-center text-xs font-bold transition-colors hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-40',
   actions: 'grid grid-cols-2 gap-2',
-  // Base measure: preset tile
+  // Base measure preset tile
   measure:
     'rounded-[var(--radius-md)] px-2 py-2.5 text-center text-xs font-bold transition-colors hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-40',
   measureOn: 'bg-[var(--color-pick)]',
   measureNeutral: 'bg-[var(--twitch-head)]',
-  // Warning tile: blue, full width
+  // Warning tile blue
   measureWarn:
     'col-span-2 bg-[color-mix(in_oklab,var(--color-info)_40%,var(--twitch-head))] text-[var(--color-ink)] hover:brightness-110',
   actionWide: 'col-span-2',
   lock: 'text-xs text-[var(--twitch-muted)]',
-  // Situation: figures & gestures scroll above, the lists take the rest
+  // Situation figures scroll above
   situation: 'flex flex-1 flex-col',
   // Metrics & open tab scroll together
   scroll: 'flex min-h-0 flex-1 flex-col overflow-y-auto',
@@ -86,12 +86,12 @@ export const MODVIEW_USER = {
     'sticky top-0 z-10 -mx-4 mt-4 mb-1 flex items-center gap-3 bg-[var(--twitch-head)] px-4 py-2 text-xs font-bold tracking-wide text-[var(--color-ink-accent)] uppercase before:h-px before:flex-1 before:bg-current before:opacity-30 after:h-px after:flex-1 after:bg-current after:opacity-30 first:mt-0',
   line: 'flex items-start gap-2 py-1 text-sm leading-snug break-words',
   lineRemoved: 'opacity-50',
-  // Hour on the left, aligned with the first row of text
+  // Hour on the left
   lineTime:
     'shrink-0 pt-px font-[family-name:var(--font-mono)] text-micro text-[var(--twitch-muted)] tabular-nums',
-  // Sanction among the messages, tinted by its kind
+  // Sanction among the messages
   lineSanction: 'font-bold',
-  // Kind without a tint of its own
+  // Kind without own tint
   lineSanctionPlain: 'text-[var(--color-ink)]',
   lineHold: 'text-[var(--color-ink-accent)]',
   // Moderator portrait beside their gesture
@@ -115,7 +115,7 @@ export const MODVIEW_USER = {
 } as const
 
 /**
- * History view standing where the connected list was
+ * History view replaces connected list
  * @type {Record<string, string>}
  */
 

@@ -33,7 +33,7 @@ export const ECHO_FEED_COPY = {
 } as const
 
 /**
- * Setup drawer of a new Echo game
+ * New Echo setup drawer
  * @type {Record<string, string>}
  */
 
@@ -76,7 +76,7 @@ export const ECHO_HUB = {
 } as const
 
 /**
- * Sound files of Echo, borrowed from Bomb Party
+ * Sound files of Echo
  * @type {Record<string, string>}
  */
 

@@ -30,7 +30,7 @@ const MEASURES = {
 
 type Code = keyof typeof MEASURES
 
-// Weight past which a first measure is no longer light
+// Weight past light first measure
 const MEDIUM_FROM = 55
 
 // Weight past which it is heavy
@@ -125,7 +125,7 @@ const toOffense = ([name, scope, reminder, first, relapse]: DiscordRow): Sanctio
     examples: [],
     tolerated: [],
     warningExample: null,
-    // The server has no livecon, one ladder serves every level
+    // The server has no livecon
     levels: { 1: level, 2: level, 3: level },
   }
 }

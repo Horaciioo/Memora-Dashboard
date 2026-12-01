@@ -4,13 +4,13 @@ import { startOfDay } from '@/utils/format/time/days'
 
 const DAY_MS = 86_400_000
 
-// A birthday is a date without a time zone, read as stored
+// Birthday is a date without zone
 const DAY_OF_BIRTH = { timeZone: 'UTC' } as const
 
 /**
  * Month of a birthday
  * @param {string} birthday - ISO date
- * @return {number} - Month, 0 for January
+ * @return {number} - Month
  */
 
 export const birthdayMonth = (birthday: string): number => new Date(birthday).getUTCMonth()
@@ -49,7 +49,7 @@ export const formatBirthday = (birthday: string): string =>
 
 /**
  * Months as filter options
- * @return {FieldOption[]} - Twelve months, valued by their index
+ * @return {FieldOption[]} - Twelve months
  */
 
 export const monthOptions = (): FieldOption[] =>

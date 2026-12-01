@@ -55,9 +55,9 @@ export const formatSpan = (seconds: number): string => {
 }
 
 /**
- * Say a spent time to the second
+ * Spent time to the second
  * @param {number} seconds - Time spent
- * @return {string} - Exact time, or under a minute
+ * @return {string} - Exact time
  */
 
 export const formatExactSpan = (seconds: number): string => {
@@ -75,7 +75,7 @@ export const formatExactSpan = (seconds: number): string => {
 }
 
 /**
- * Say a time spent in hours & minutes
+ * Time in hours & minutes
  * @param {number} seconds - Length
  * @return {string} - Spoken length
  */
@@ -92,7 +92,7 @@ export const formatSpent = (seconds: number): string => {
 }
 
 /**
- * Day & month of a moment, as 2/10
+ * Day & month of a moment
  * @param {string} iso - Moment
  * @return {string} - Short day
  */
@@ -101,10 +101,10 @@ export const formatShortDay = (iso: string): string =>
   new Date(iso).toLocaleDateString(DATE_LOCALE, { day: 'numeric', month: 'numeric' })
 
 /**
- * Viewer card of Twitch's mod view, from the stream embed
+ * Viewer card of Twitch's mod view
  * @param {string | null} embedUrl - Embed address holding the channel
  * @param {string} login - Viewer login
- * @return {string | null} Address, none without a channel
+ * @return {string | null} Address
  */
 
 export const twitchViewerCardUrl = (embedUrl: string | null, login: string) => {
@@ -116,10 +116,10 @@ export const twitchViewerCardUrl = (embedUrl: string | null, login: string) => {
 }
 
 /**
- * Count in words, singular up to one
+ * Count in words
  * @param {number} count - Count
- * @param {string} one - Singular, holding {count}
- * @param {string} many - Plural, holding {count}
+ * @param {string} one - Singular with count
+ * @param {string} many - Plural with count
  * @return {string} - Sentence
  */
 

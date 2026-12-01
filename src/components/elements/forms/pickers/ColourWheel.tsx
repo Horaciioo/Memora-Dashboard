@@ -15,7 +15,7 @@ export interface ColourWheelProps {
 }
 
 /**
- * Free colour wheel: hue around, saturation from the centre, brightness below
+ * Free colour wheel by hue
  * @param {ColourWheelProps} props - Stored colour & handler
  * @return {JSX.Element}
  */

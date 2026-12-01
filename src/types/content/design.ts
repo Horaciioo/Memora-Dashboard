@@ -1,7 +1,7 @@
 import type { BannerSlotName } from '@/declarations/reference/design'
 
 /**
- * Banner kept in the bank of a creator
+ * Banner kept in a creator bank
  * @typedef {Object} DesignBanner
  * @property {string} id - Banner identifier
  * @property {string} url - Stored picture route
@@ -17,7 +17,7 @@ export interface DesignBanner {
 /**
  * Pictures of one creator
  * @typedef {Object} CreatorDesign
- * @property {DesignBanner[]} banners - Bank of banners, first one leading
+ * @property {DesignBanner[]} banners - Bank of banners
  * @property {string | null} avatarUrl - Round portrait
  * @property {string | null} logoUrl - Small mark
  */

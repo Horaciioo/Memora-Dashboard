@@ -6,11 +6,11 @@ import { LIVE_FUNCTIONS } from '@/declarations/lives/registries'
 import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import type { Prisma } from '@prisma/client'
 
-// Far enough to hold every leave, short of the largest date, which the zone shift would overflow
+// Far enough to hold every leave
 const END_OF_TIME = new Date('9999-12-31T00:00:00.000Z')
 
 /**
- * Settle the unanswered rows of Live moderators on approved leave as absent
+ * Settle unanswered approved leave rows
  * @param {Prisma.EventAttendanceWhereInput} where - Rows looked at
  * @return {Promise<void>} - Settled
  */
@@ -21,7 +21,7 @@ const settleOnLeave = async (where: Prisma.EventAttendanceWhereInput): Promise<v
       ...where,
       status: AttendanceStatuses.Pending,
       event: { rollCall: true },
-      // Only the Live moderators are spared the answer
+      // Only Live moderators spared the answer
       account: { functions: { some: { jobFunction: { name: { in: [...LIVE_FUNCTIONS] } } } } },
     },
     select: {
@@ -59,7 +59,7 @@ const settleOnLeave = async (where: Prisma.EventAttendanceWhereInput): Promise<v
 }
 
 /**
- * Settle one roll-call's Live moderators on leave
+ * Settle Live moderators on leave
  * @param {string} eventId - Roll-call event
  * @return {Promise<void>} - Settled
  */
@@ -67,7 +67,7 @@ const settleOnLeave = async (where: Prisma.EventAttendanceWhereInput): Promise<v
 export const settleEventLeave = (eventId: string): Promise<void> => settleOnLeave({ eventId })
 
 /**
- * Settle a member's coming roll-calls once their leave is approved
+ * Settle roll-calls after leave approved
  * @param {string} accountId - Member on leave
  * @return {Promise<void>} - Settled
  */

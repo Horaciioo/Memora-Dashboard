@@ -67,7 +67,7 @@ export function foldText(text: string): string {
  * Fill the {slots} of a sentence
  * @param {string} template - Sentence with slots
  * @param {Record<string, string>} values - Slot values
- * @return {string} - Sentence, unknown slots untouched
+ * @return {string} - Sentence
  */
 
 export function fillTemplate(template: string, values: Record<string, string>): string {

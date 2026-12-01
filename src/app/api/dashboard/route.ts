@@ -24,10 +24,10 @@ export const PATCH = createProtectedRoute({
 
     if (!id || !columnId) throw invalidInput([{ field: 'id', message: FORM_COPY.required }])
 
-    // A card moves only for who reaches it
+    // Card moves only for reachers
     const viewer = workViewer(session, access)
 
-    // Each board is gated by the permission that edits its own resource, a task by its manager
+    // Board gated by its resource permission
     if (scope === WorkflowScopes.Project && access.can(Permissions.ProjectUpdate)) {
       await assertProjectVisible(id, viewer)
 

@@ -1,9 +1,9 @@
-/* Concordat table: one flat sea colour */
+/* Concordat flat sea colour */
 .concordat-table {
   background: var(--concordat-sea);
 }
 
-/* Percent field, no spinner arrows */
+/* Percent field no spinners */
 .concordat-percent {
   appearance: textfield;
 }
@@ -14,7 +14,7 @@
   margin: 0;
 }
 
-/* Engagement slider, a thin rail with a square brass marker */
+/* Brass marker engagement slider */
 .concordat-slider {
   appearance: none;
   height: 0.3rem;
@@ -42,7 +42,7 @@
   cursor: grab;
 }
 
-/* Loading: the globe spins on its axis, continents wrap around */
+/* Spinning globe wraps continents */
 .concordat-load-spin {
   animation: concordat-load-spin 6s linear infinite;
 }
@@ -53,12 +53,12 @@
   }
 }
 
-/* Zone won: rises, holds, fades */
+/* Zone won rises then fades */
 .concordat-zone-pop {
   animation: concordat-zone-pop 2.6s cubic-bezier(0.2, 1.2, 0.4, 1) both;
 }
 
-/* Offer card slides in from the right */
+/* Offer card slides from right */
 .concordat-offer-in {
   animation: concordat-offer-in 0.35s cubic-bezier(0.2, 1, 0.4, 1) both;
 }
@@ -94,7 +94,7 @@
   }
 }
 
-/* Under attack: red edges breathe while a front is open against me */
+/* Under attack red edges breathe */
 .concordat-alarm {
   background: radial-gradient(ellipse at center, transparent 58%, rgb(214 76 64 / 0.34) 100%);
   animation: concordat-alarm 1.6s ease-in-out infinite;
@@ -110,7 +110,7 @@
   }
 }
 
-/* A new attack: one hard flash */
+/* New attack one flash */
 .concordat-alarm-flash {
   background: radial-gradient(ellipse at center, transparent 30%, rgb(214 76 64 / 0.75) 100%);
   animation: concordat-alarm-flash 1.1s ease-out both;

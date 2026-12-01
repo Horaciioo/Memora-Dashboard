@@ -13,7 +13,7 @@ export interface IntakeIntroProps {
 }
 
 /**
- * First step, the words of the team & the account the request is filed with
+ * First step
  * @param {string} [intro] - Text of the form
  * @param {UnbanIdentityView | null} identity - Account proven by Discord
  * @return {JSX.Element}
@@ -56,7 +56,7 @@ export interface IntakeReviewProps {
   goTo: (id: string) => void
 }
 
-// Text an answer shows, none when left blank
+// Text an answer shows
 const textOf = (field: FieldDefinition, value: FieldValue | undefined): string | null => {
   const labels = field.options
     ?.filter((option) => (Array.isArray(value) ? value : [value]).includes(option.value))
@@ -67,7 +67,7 @@ const textOf = (field: FieldDefinition, value: FieldValue | undefined): string |
 }
 
 /**
- * Last step, everything the person typed, a way back to each part, the confirmation
+ * Last step
  * @param {IntakeReviewProps} props - Component props
  * @return {JSX.Element}
  */

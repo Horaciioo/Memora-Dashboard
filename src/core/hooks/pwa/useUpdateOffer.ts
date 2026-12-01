@@ -10,7 +10,7 @@ import { ICON_REVISION, ICON_REVISION_KEY } from '@/declarations/pwa/update'
 
 /**
  * Revision this device last saw
- * @return {string | null} - Revision, null when unknown or storage is blocked
+ * @return {string | null} - Revision
  */
 
 const readSeen = (): string | null => {
@@ -22,14 +22,14 @@ const readSeen = (): string | null => {
 }
 
 /**
- * Update on offer: a new version waiting, or a new icon an installed app can only show once reinstalled
+ * Update offer for new version
  * @return {{ isOffered: boolean, isIconNew: boolean, apply: () => void, acknowledge: () => void }}
  */
 
 export const useUpdateOffer = () => {
   const waiting = usePwaStore((state) => state.waiting)
   const [isDone, setDone] = useState(false)
-  // Storage & display mode only exist in the browser
+  // Storage & display mode browser only
   const isPending = useSyncExternalStore(
     ...browserSnapshot(() => isStandalone() && readSeen() !== ICON_REVISION)
   )

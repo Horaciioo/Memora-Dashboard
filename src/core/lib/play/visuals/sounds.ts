@@ -25,7 +25,7 @@ const resumeOnGesture = (context: AudioContext): void => {
 
 /**
  * Shared audio context
- * @return {AudioContext | null} - Context, none on the server
+ * @return {AudioContext | null} - Context
  */
 
 export const contextOf = (): AudioContext | null => {
@@ -40,10 +40,10 @@ export const contextOf = (): AudioContext | null => {
 }
 
 /**
- * Decoded file, fetched once
+ * Decoded file
  * @param {AudioContext} context - Context
  * @param {string} path - Public path
- * @return {Promise<AudioBuffer | null>} - Buffer, none on failure
+ * @return {Promise<AudioBuffer | null>} - Buffer
  */
 
 const bufferOf = (context: AudioContext, path: string): Promise<AudioBuffer | null> => {
@@ -92,7 +92,7 @@ export const preloadSounds = (paths: readonly string[]): void => {
  * Play a sound once
  * @param {string} path - Public path
  * @param {number} volume - Zero to one
- * @param {number} [lowpass] - Highs cut above this, in Hz
+ * @param {number} [lowpass] - Highs cut above this
  * @return {void}
  */
 
@@ -102,7 +102,7 @@ export const playSound = (path: string, volume: number, lowpass?: number): void 
   void bufferOf(context, path).then((buffer) => {
     if (!buffer) return
     const { source, gain } = voiceOf(context, buffer, volume)
-    // Softened: the gain goes through a filter
+    // Softened gain through filter
     if (lowpass) {
       const filter = context.createBiquadFilter()
       filter.type = 'lowpass'
@@ -114,11 +114,11 @@ export const playSound = (path: string, volume: number, lowpass?: number): void 
   })
 }
 
-// Exponential ramps refuse a target at zero
+// Exponential ramps refuse zero target
 const SILENT = 0.0001
 
 /**
- * Loudest point of a ramp, never at zero
+ * Loudest point of a ramp
  * @param {number} level - Before the output trim
  * @return {number} - Above silence
  */
@@ -126,7 +126,7 @@ const SILENT = 0.0001
 const peakOf = (level: number): number => Math.max(SILENT, level * PLAY_VOLUME.output)
 
 /**
- * Rising sparkle, no file
+ * Rising sparkle
  * @param {number[]} notes - Frequencies in Hz
  * @param {number} volume - Zero to one
  * @return {void}
@@ -151,7 +151,7 @@ export const playChime = (notes: number[], volume: number): void => {
 }
 
 /**
- * Rising zip, no file
+ * Rising zip
  * @param {Object} sweep - Pitch & length
  * @param {number} sweep.from - Start Hz
  * @param {number} sweep.to - End Hz
@@ -192,11 +192,11 @@ export interface SoundLoop {
   stop: () => void
 }
 
-// Glide of a level change, in seconds
+// Glide of a level change
 const LOOP_GLIDE = 0.08
 
 /**
- * Play a sound in a loop, silent until set
+ * Play a sound in a loop
  * @param {string} path - Public path
  * @return {SoundLoop} - Handle
  */

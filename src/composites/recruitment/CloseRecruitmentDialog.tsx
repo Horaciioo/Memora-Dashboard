@@ -6,7 +6,7 @@ import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import type { RecruitmentSummary } from '@/types/organisation/recruitment'
 
 export interface CloseRecruitmentDialogProps {
-  // Session being closed, null keeps it shut
+  // Session being closed
   sessionId: string | null
   onClose: () => void
   onClosed: (summary: RecruitmentSummary) => void

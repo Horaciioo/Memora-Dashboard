@@ -21,7 +21,7 @@ export const spriteOf = (kind: ConcordatShipKind): ConcordatSpriteName =>
       : 'transport'
 
 /**
- * Screen pixels of one sprite pixel at a zoom
+ * Screen pixels per sprite pixel
  * @param {number} scale - Screen pixels of a map tile
  * @return {number} - Pixels
  */
@@ -40,16 +40,16 @@ export const lengthOf = (kind: ConcordatShipKind, pixel: number): number =>
   spriteWidth(spriteOf(kind)) * pixel * (kind === ConcordatShipKinds.Trade ? sprite.tradeGrow : 1)
 
 /**
- * Pixel boat in the colour of its nation, with a short pixel wake on the water
+ * Pixel boat nation colour
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {number} x - Centre in pixels
  * @param {number} y - Centre in pixels
  * @param {number} pixel - Screen pixels of one sprite pixel
- * @param {number} angle - Heading in radians, zero looks right
+ * @param {number} angle - Heading in radians
  * @param {readonly number[]} color - Nation colour
  * @param {ConcordatShipKind} kind - Unit kind
  * @param {number} now - Clock in ms
- * @param {number} seed - Offsets the bob of one boat from another
+ * @param {number} seed - Offsets bob of one boat
  * @param {boolean} [isMoving] - Draws a wake behind
  * @return {void}
  */
@@ -67,14 +67,14 @@ export const drawUnit = (
   isMoving = false
 ): void => {
   const name = spriteOf(kind)
-  // A cargo boat is a small cross, a few of them make a sea lane
+  // Cargo boat is a small cross
   const unit = kind === ConcordatShipKinds.Trade ? pixel * sprite.tradeGrow : pixel
   const isCross = kind === ConcordatShipKinds.Trade
   const length = lengthOf(kind, pixel)
   const bob = Math.round(Math.sin(now / boat.bobMs + seed)) * pixel * 0.5
 
   if (isMoving && !isCross) {
-    // Wake: square foam pixels shrinking behind the stern
+    // Wake foam pixels behind stern
     context.save()
     context.translate(x, y)
     context.rotate(angle)

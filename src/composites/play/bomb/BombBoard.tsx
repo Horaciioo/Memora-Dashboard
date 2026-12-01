@@ -18,14 +18,14 @@ import { PlayGames } from '@/utils/constants/games/play'
 export interface BombBoardProps {
   sessionId: string
   board: BombBoardView
-  // Every seat, with its face
+  // Every seat
   faces: { accountId: string; name: string; avatarUrl: string | null }[]
   viewerId: string
   isSeated: boolean
 }
 
 /**
- * Bomb Party screen: bonus letters on the left, the bomb & its players in the middle, live
+ * Bomb Party screen bonus letters
  * @param {BombBoardProps} props - Board & table
  * @return {JSX.Element}
  */
@@ -95,7 +95,7 @@ export const BombBoard = ({
 
         {isMyTurn && (
           <BombInput
-            // Same key whether the board came as a page or a push
+            // Same key page or push
             key={`${board.prompt}:${blastOf(board) || ''}`}
             sessionId={sessionId}
             initial={board.draft}

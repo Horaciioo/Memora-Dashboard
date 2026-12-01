@@ -47,7 +47,7 @@ export interface MailJournalProps {
 }
 
 /**
- * Mails handed to the provider, newest first
+ * Mails handed to the provider
  * @param {MailJournalEntry[]} entries - Lines
  * @return {JSX.Element}
  */

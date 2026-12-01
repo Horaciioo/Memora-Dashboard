@@ -11,11 +11,11 @@ import { cn } from '@/utils/classnames'
 
 type Extract_<K extends ReadBlock['kind']> = Extract<ReadBlock, { kind: K }>
 
-// Stagger index read by the rise animation
+// Stagger index for rise animation
 const stagger = (index: number): CSSProperties => ({ ['--i' as string]: index })
 
 /**
- * Cards to read at a glance: a drawing, two or three words, one sentence
+ * Cards read at a glance
  * @param {Object} props - Block
  * @return {JSX.Element}
  */
@@ -42,7 +42,7 @@ export const KeyPointsBlock = ({ block }: { block: Extract_<'keypoints'> }) => (
 )
 
 /**
- * A process drawn as stops joined by arrows
+ * Process drawn as stops
  * @param {Object} props - Block
  * @return {JSX.Element}
  */
@@ -87,7 +87,7 @@ export const DiagramBlock = ({ block }: { block: Extract_<'diagram'> }) => {
 }
 
 /**
- * What to do against what to avoid
+ * Do & avoid list
  * @param {Object} props - Block
  * @return {JSX.Element}
  */

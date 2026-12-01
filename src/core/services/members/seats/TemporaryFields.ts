@@ -16,7 +16,7 @@ const ARCHIVED_PROMOTIONS: string[] = [
 ]
 
 /**
- * Sessions to seat a recruiter or an observer in, the current ones first
+ * Sessions to seat recruiter or observer
  * @return {Promise<FieldOption[]>} - Options grouped by state
  */
 
@@ -37,7 +37,7 @@ const recruitmentOptions = async (): Promise<FieldOption[]> => {
 }
 
 /**
- * Promotions to seat a referent in, the current ones first
+ * Promotions to seat a referent in
  * @return {Promise<FieldOption[]>} - Options grouped by state
  */
 
@@ -60,9 +60,9 @@ const academyOptions = async (): Promise<FieldOption[]> => {
 }
 
 /**
- * Orders the groups, the current sessions before the archived ones
+ * Orders the groups
  * @param {FieldOption[]} options - Options grouped by state
- * @return {FieldOption[]} - Same options, current group first
+ * @return {FieldOption[]} - Same options
  */
 
 const currentFirst = (options: FieldOption[]): FieldOption[] =>
@@ -71,7 +71,7 @@ const currentFirst = (options: FieldOption[]): FieldOption[] =>
   )
 
 /**
- * Session pickers shown once a temporary function is chosen
+ * Session pickers after function choice
  * @param {Map<string, string>} functionIds - Function identifier by name
  * @return {Promise<FieldDefinition[]>} - One select per temporary function
  */

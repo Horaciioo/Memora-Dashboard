@@ -22,7 +22,7 @@ const screenOf = (scene: ConcordatScene, tile: number): [number, number] => {
 }
 
 /**
- * Marked ground: fallout & disasters as dashed tinted discs
+ * Marked ground fallout discs
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}
@@ -49,7 +49,7 @@ export const drawZones = (context: CanvasRenderingContext2D, scene: ConcordatSce
 }
 
 /**
- * Missiles in flight: the arc ahead, a smoke trail, the body with its flame, target ring & countdown
+ * Missiles in flight arc & trail
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}
@@ -73,7 +73,7 @@ export const drawStrikes = (context: CanvasRenderingContext2D, scene: ConcordatS
     const progress = strikeProgress(row, tick)
     const blast = weapons.radius[row.kind] * camera.scale
 
-    // Turning dashed blast edge around a solid core that pulses faster as impact nears
+    // Turning dashed blast edge round core
     const urgency = 1 - Math.min(1, (row.impactAt - tick) / (CONCORDAT_TICKS_PER_SECOND * 6))
     const beat = 1 + Math.sin(now * (0.008 + urgency * 0.012)) * (0.06 + urgency * 0.08)
     const core = blast * 0.3 * beat
@@ -98,7 +98,7 @@ export const drawStrikes = (context: CanvasRenderingContext2D, scene: ConcordatS
     context.stroke()
 
     if (row.from >= 0 && row.from !== row.tile) {
-      // The arc still to fly, dotted
+      // The arc still to fly
       context.setLineDash([3, 6])
       context.strokeStyle = rgbText(frame.rgb, 0.7)
       context.lineWidth = 2
@@ -112,7 +112,7 @@ export const drawStrikes = (context: CanvasRenderingContext2D, scene: ConcordatS
       context.stroke()
       context.setLineDash([])
 
-      // Smoke trail left behind, hard square puffs that widen & grey with age
+      // Smoke trail left behind
       for (let step = missile.puffs; step >= 1; step--) {
         const back = Math.max(0, progress - step * missile.puffStep * (isGun ? 2 : 1))
         const [x, y] = pointOf(scene, ...strikePoint(row, back, width))
@@ -144,7 +144,7 @@ export const drawStrikes = (context: CanvasRenderingContext2D, scene: ConcordatS
 }
 
 /**
- * Blast disc under the pointer while a missile is armed
+ * Blast disc while missile armed
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @param {number} radius - Blast radius in tiles

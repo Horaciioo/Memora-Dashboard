@@ -10,7 +10,7 @@ export const GET = createProtectedRoute({
   permission: Permissions.AcademyRead,
   descriptor: { summary: 'Find the referents who follow a junior', tags: ['academy'] },
   handler: async ({ query, session, access }) => {
-    // Following another referent is a responsable's gesture
+    // Following a referent is a gesture
     if (!access.isResponsable && !access.isAdmin) return []
 
     return listReferents(

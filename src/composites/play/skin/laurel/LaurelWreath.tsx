@@ -8,7 +8,7 @@ export interface LaurelWreathProps {
   stage: number
   id: string
   rich: boolean
-  // Silhouette only, for the light sweep
+  // Silhouette only
   flat?: boolean
 }
 
@@ -17,7 +17,7 @@ interface PairProps extends LaurelWreathProps {
 }
 
 /**
- * Two leaves, berry & glint of one slot
+ * Two leaves
  * @param {PairProps} props - Slot & paint
  * @return {JSX.Element}
  */

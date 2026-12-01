@@ -5,7 +5,7 @@ import { PlayLoadingScreen } from '@/composites/play/loading/PlayLoadingScreen'
 import type { PlayLoadingProps } from '@/composites/play/loading/PlayLoadingScreen'
 
 /**
- * Glitch loading: its scene on the shared frame
+ * Glitch loading shared frame
  * @param {PlayLoadingProps} props - Placement & progress
  * @return {JSX.Element}
  */

@@ -5,7 +5,7 @@ export interface RampStopsProps {
 }
 
 /**
- * Evenly spaced gradient stops, the middle one optional
+ * Evenly spaced gradient stops
  * @param {RampStopsProps} props - Colours from start to end
  * @return {JSX.Element[]}
  */

@@ -17,7 +17,7 @@ import { PlayGames } from '@/utils/constants/games/play'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Games drawn in their own direction, cut to a card or a tile
+ * Games drawn in their own direction
  * @type {Partial<Record<PlayGameName, ComponentType<{ frame: GameArtFrame }>>>}
  */
 

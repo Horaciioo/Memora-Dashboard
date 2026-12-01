@@ -15,7 +15,7 @@ const EMPTY = {
 }
 
 /**
- * Game counters per player, read from the public log
+ * Game counters per player
  * @param {string} sessionId - Game
  * @return {Promise<Map<string, Record<string, number>>>} - Counters
  */

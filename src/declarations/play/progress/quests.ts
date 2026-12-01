@@ -1,5 +1,5 @@
 /**
- * What a quest asks of the day
+ * Quest day requirement
  * @type {Record<string, string>}
  */
 
@@ -16,7 +16,7 @@ export const PlayQuestKinds = {
 
 export type PlayQuestKind = (typeof PlayQuestKinds)[keyof typeof PlayQuestKinds]
 
-// Slots of the day, each claimed once
+// Slots of the day
 export const PLAY_QUEST_SLOTS = ['main', 'side1', 'side2', 'side3', 'side4'] as const
 
 export type PlayQuestSlot = (typeof PLAY_QUEST_SLOTS)[number]
@@ -24,13 +24,13 @@ export type PlayQuestSlot = (typeof PLAY_QUEST_SLOTS)[number]
 // Claim key of the all-done bonus
 export const PLAY_QUEST_BONUS_KEY = 'bonus'
 
-// Days of history read for the streak
+// History days read for streak
 export const PLAY_QUEST_HISTORY_DAYS = 60
 
 /**
- * Shape of a quest: what it asks, how much, what it pays
+ * Quest shape & payout
  * @typedef {Object} PlayQuestTemplate
- * @property {boolean} isGame - Tied to one game of the day
+ * @property {boolean} isGame - Tied to one day game
  */
 
 export interface PlayQuestTemplate {
@@ -42,8 +42,7 @@ export interface PlayQuestTemplate {
 
 const { Played, Wins, Variety, Podium, Crowd, Private, Blitz, Xp } = PlayQuestKinds
 
-// Rewards are 10x a game's XP (play.xp)
-// Main quest of the day, one of these
+// Main quest of the day
 export const PLAY_MAIN_TEMPLATES: PlayQuestTemplate[] = [
   { kind: Wins, target: 2, xp: 600, isGame: true },
   { kind: Played, target: 3, xp: 400, isGame: true },
@@ -52,7 +51,7 @@ export const PLAY_MAIN_TEMPLATES: PlayQuestTemplate[] = [
   { kind: Xp, target: 200, xp: 600, isGame: false },
 ]
 
-// Side quests, four of these with different kinds
+// Side quests
 export const PLAY_SIDE_TEMPLATES: PlayQuestTemplate[] = [
   { kind: Played, target: 1, xp: 100, isGame: true },
   { kind: Wins, target: 1, xp: 200, isGame: true },
@@ -69,16 +68,16 @@ export const PLAY_SIDE_TEMPLATES: PlayQuestTemplate[] = [
  */
 
 export const PLAY_QUEST_RULES = {
-  // XP when every quest of the day is done
+  // XP when every daily quest done
   bonusXp: 1500,
-  // Share added to every reward per streak day, capped
+  // Share added per streak day
   streakStep: 5,
   streakCap: 50,
   // Days the streak track shows
   trackDays: 7,
-  // Seats at the table for a crowd or a podium
+  // Table seats for crowd or podium
   crowdPlayers: 4,
-  // Minutes under which a game is a blitz
+  // Minutes for blitz game
   blitzMinutes: 10,
 } as const
 
@@ -111,7 +110,7 @@ export const PLAY_QUEST_COPY = {
 } as const
 
 /**
- * Sentence & hint of each kind, one form for a single count
+ * Sentence & hint of each kind
  * @type {Record<PlayQuestKind, { one: string; many: string; hint?: string }>}
  */
 

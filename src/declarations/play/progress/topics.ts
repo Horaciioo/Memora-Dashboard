@@ -11,7 +11,7 @@ export const PLAY_TOPICS = {
   lobbies: 'play:lobbies',
   // Invitations & followed games
   notices: 'play:notices',
-  // Groups moving: members, invitations, proposals
+  // Groups members invitations proposals
   groups: 'play:groups',
   session: (id: string) => `${SESSION_PREFIX}${id}`,
   sessionIdOf: (topic: string): string | null =>
@@ -24,20 +24,20 @@ export const PLAY_TOPICS = {
  */
 
 export const PLAY_STREAM_EVENTS = {
-  // Seats or stage moved, read the page again
+  // Seats or stage moved
   changed: 'changed',
-  // The host started the game, the table is being built
+  // The host started the game
   started: 'started',
-  // The table failed to open, back to the lobby
+  // The table failed to open
   failed: 'failed',
-  // Picks of the launch vote, pushed without reading the page
+  // Picks of the launch vote
   vote: 'vote',
-  // Only the board moved, pushed to each reader
+  // Only the board moved
   moved: 'moved',
-  // Board of the reader, ready to draw
+  // Board of the reader
   board: 'board',
   // One chat line
   chat: 'chat',
-  // Changes of a real-time game since the previous one, binary
+  // Real-time game changes
   diff: 'diff',
 } as const

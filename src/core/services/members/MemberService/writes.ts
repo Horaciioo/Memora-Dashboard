@@ -21,7 +21,7 @@ import { assertIdentifierFree } from '@/core/services/members/MemberService/rule
 import { SUMMARY_INCLUDE, toSummary } from '@/core/services/members/MemberService/shape'
 
 /**
- * Turn parsed values into a database payload
+ * Parsed values as database payload
  * @param {FormValues} values - Parsed body
  * @return {Prisma.AccountUncheckedCreateInput} - Database payload
  */
@@ -40,7 +40,7 @@ const toAccountData = (values: FormValues) => ({
 })
 
 /**
- * Seat a responsable in the last division when none is chosen
+ * Seat responsable in last division
  * @param {ReturnType<typeof toAccountData>} data - Database payload
  * @return {Promise<ReturnType<typeof toAccountData>>} - Payload with its division
  */
@@ -54,7 +54,7 @@ const withLeadDivision = async (data: ReturnType<typeof toAccountData>) => {
 }
 
 /**
- * Read the functions a member should hold
+ * Read functions member should hold
  * @param {FormValues} values - Parsed body
  * @return {Promise<string[]>} - Function identifiers to hold
  */
@@ -69,7 +69,7 @@ const readHeldFunctionIds = async (values: FormValues): Promise<string[]> => {
 }
 
 /**
- * Names of the functions behind some identifiers
+ * Function names behind identifiers
  * @param {string[]} functionIds - Function identifiers
  * @return {Promise<Set<string>>} - Names
  */
@@ -84,7 +84,7 @@ const heldNames = async (functionIds: string[]): Promise<Set<string>> => {
 }
 
 /**
- * Keep the ids that name an active function of one kind
+ * Keep ids of active function kind
  * @param {string[]} ids - Submitted identifiers
  * @param {FunctionKindName} kind - Principal or secondary
  * @return {Promise<string[]>} - Known identifiers
@@ -127,7 +127,7 @@ export const createMember = async (values: FormValues): Promise<MemberSummary> =
   await syncTemporarySeats(row.id, await heldNames(functionIds), values)
   await syncFunctionTeams([row.id])
 
-  // A brand new account never carries a note or a running absence yet
+  // New account has no note yet
   return toSummary(row, { notesCount: 0, isAbsent: false })
 }
 
@@ -147,7 +147,7 @@ export const updateMember = async (
   const current = await prisma.account.findUnique({ where: { id } })
   if (!current) throw notFound()
 
-  // The root administrator is edited by nobody but itself, & keeps its identifier & its level
+  // Root admin edited by itself only
   const isRootTarget = isRootIdentity(current.discordId)
   if (isRootTarget && !byRoot) throw immutable(MEMBER_COPY.rootLocked)
 
@@ -170,7 +170,7 @@ export const updateMember = async (
       ...data,
       joinedAt: joinedAt ?? current.joinedAt,
       youtubers: { set: youtuberIds.map((youtuberId) => ({ id: youtuberId })) },
-      // The whole set is sent every time
+      // Whole set sent every time
       functions: {
         deleteMany: {},
         create: functionIds.map((functionId) => ({ functionId })),
@@ -205,7 +205,7 @@ export const clearVolunteeredDetails = async (id: string): Promise<void> => {
 }
 
 /**
- * Erase a member & every trace holding their identifier
+ * Erase member & identifier traces
  * @param {string} id - Account identifier
  * @return {Promise<void>} - Deleted
  */
@@ -220,7 +220,7 @@ export const deleteMember = async (id: string): Promise<void> => {
     ? current.avatarUrl.slice(filePrefix.length)
     : null
 
-  // Owned rows follow through the foreign keys, loose references go by hand
+  // Owned rows follow foreign keys
   await prisma.$transaction([
     prisma.activityLog.deleteMany({
       where: { OR: [{ subjectId: id }, { targetType: 'member', targetId: id }] },

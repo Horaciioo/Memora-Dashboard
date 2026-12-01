@@ -1,8 +1,8 @@
 import { BAC_BANNER } from '@/declarations/play/baccalaureat/banner'
 
 /**
- * Seyès sheet: small & big rulings, verticals & the red margin
- * @param {object} props - Size, ruling & margin
+ * Seyès sheet rulings
+ * @param {object} props - Size
  * @return {JSX.Element}
  */
 
@@ -42,8 +42,8 @@ export const BacSheet = ({
 )
 
 /**
- * Round letter circled in red pen in the margin
- * @param {object} props - Place, letter & size
+ * Round letter red pen
+ * @param {object} props - Place
  * @return {JSX.Element}
  */
 

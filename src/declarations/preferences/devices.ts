@@ -1,7 +1,7 @@
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
- * User agent tokens read as a browser
+ * Browser user agent tokens
  * @type {ReadonlyArray<readonly [string, string]>}
  */
 
@@ -14,7 +14,7 @@ export const BROWSER_TOKENS = [
 ] as const
 
 /**
- * User agent tokens read as a system
+ * System user agent tokens
  * @type {ReadonlyArray<readonly [string, string]>}
  */
 

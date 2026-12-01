@@ -17,7 +17,7 @@ const { trains } = CONCORDAT.trade
 
 type Point = [number, number]
 
-// Rails of a factory read once per set of stations
+// Rails of factory read per station
 const MEMO = new Map<string, ConcordatRail[]>()
 
 const railsFor = (scene: ConcordatScene, factory: number, stations: number[]): ConcordatRail[] => {
@@ -33,7 +33,7 @@ const railsFor = (scene: ConcordatScene, factory: number, stations: number[]): C
   return rails
 }
 
-// One rail along its corners: dark casing, then a white dashed core
+// Rail along corners dark casing
 const drawRail = (
   context: CanvasRenderingContext2D,
   points: Point[],
@@ -56,7 +56,7 @@ const drawRail = (
 }
 
 /**
- * Rails from every factory to the markets & ports it serves, right angles over land, & the rail a building armed on the pointer would lay
+ * Rails factories to ports
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}
@@ -77,7 +77,7 @@ export const drawRoutes = (context: CanvasRenderingContext2D, scene: ConcordatSc
   const pointsOf = (from: number, line: number[]): Point[] =>
     cornersOf(width, from, line).map(centre)
   const stroke = Math.min(look.max, Math.max(look.min, camera.scale * look.base))
-  // Rails take the colour of their nation: deep casing, light dotted core
+  // Rails take nation colour deep casing
   const tint = (owner: number): { casing: string; core: string } => {
     const rgb = scene.colors[owner] ?? look.casing
 
@@ -94,7 +94,7 @@ export const drawRoutes = (context: CanvasRenderingContext2D, scene: ConcordatSc
   context.lineCap = 'butt'
   context.lineJoin = 'miter'
 
-  // Stations a factory may serve: markets & ports that are not at war with it
+  // Stations factory may serve
   const stationsOf = (owner: number): number[] =>
     buildings
       .filter(
@@ -113,7 +113,7 @@ export const drawRoutes = (context: CanvasRenderingContext2D, scene: ConcordatSc
     }
   }
 
-  // Links between allied markets, as rails too
+  // Links between allied markets
   const tiles = new Map(buildings.map((building) => [building.id, building.tile]))
   const owners = new Map(buildings.map((building) => [building.id, building.owner]))
   for (const route of routes) {
@@ -129,7 +129,7 @@ export const drawRoutes = (context: CanvasRenderingContext2D, scene: ConcordatSc
     )
   }
 
-  // Preview: where the armed building would lay rails
+  // Preview of building rails
   const { tool } = useConcordatViewStore.getState()
   const isMine = hoverTile >= 0 && client.owner[hoverTile] === client.me
   if (tool?.kind === 'build' && isMine && terrain[hoverTile] !== ConcordatTerrains.Sea) {
@@ -157,7 +157,7 @@ export const drawRoutes = (context: CanvasRenderingContext2D, scene: ConcordatSc
     for (const job of jobs) {
       drawRail(context, pointsOf(job.from, job.line), stroke, ghost, false, true)
     }
-    // Reach of a factory about to be laid
+    // Reach of factory being laid
     if (tool.building === ConcordatBuildingKinds.Factory) {
       const [x, y] = centre(hoverTile)
       context.setLineDash([])

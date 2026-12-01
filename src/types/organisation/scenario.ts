@@ -34,7 +34,7 @@ export interface ScenarioChoice {
 }
 
 /**
- * Days taken, both ends counted
+ * Days taken
  * @typedef {Object} ScenarioSpan
  * @property {string} start - First ISO day
  * @property {string} end - Last ISO day
@@ -46,7 +46,7 @@ export interface ScenarioSpan {
 }
 
 /**
- * What Memora waits for after her lines
+ * What Memora waits for after lines
  * @type {{ kind: 'choices', choices: ScenarioChoice[] } | { kind: 'period', booked: ScenarioSpan[], focus?: string } | { kind: 'text' } | { kind: 'search', placeholder?: string } | { kind: 'multi', choices: ScenarioChoice[] } | { kind: 'checklist', choices: ScenarioChoice[], allLabel: string, goLabel: string } | { kind: 'percent', value: number, max: number } | { kind: 'hours', from: string, to: string }}
  */
 
@@ -63,7 +63,7 @@ export type ScenarioAsk =
 /**
  * What the member answered
  * @typedef {Object} ScenarioAnswer
- * @property {string} value - Value read, "start/end" for a period
+ * @property {string} value - Value read
  * @property {string} label - Line shown as theirs
  */
 
@@ -85,7 +85,7 @@ export interface ScenarioLink {
 }
 
 /**
- * A person drawn in the thread: portrait, name, identifier
+ * A person drawn in the thread
  * @typedef {Object} ScenarioCard
  * @property {string} name - Name shown
  * @property {string} id - Identifier shown under it
@@ -99,7 +99,7 @@ export interface ScenarioCard {
 }
 
 /**
- * People Memora lists under a line, one colour per answer they gave
+ * People Memora lists under a line
  * @typedef {Object} ScenarioGroup
  * @property {'success' | 'danger' | 'muted' | 'plain'} tone - Colour of the title
  * @property {string} title - Title of the group
@@ -113,7 +113,7 @@ export interface ScenarioGroup {
 }
 
 /**
- * A line, with a link, a person or a chapter of the recap under it
+ * A line
  * @type {string | { text: string, link: ScenarioLink } | { text: string, card: ScenarioCard } | { text: string, recap: RecapChapter } | { text: string, items: string[] } | { text: string, groups: ScenarioGroup[] }}
  */
 
@@ -129,9 +129,9 @@ export type ScenarioLine =
  * What a step hands back
  * @typedef {Object} ScenarioMove
  * @property {ScenarioLine[]} say - Lines written one after the other
- * @property {ScenarioAsk} [ask] - Answer waited for, the next step gets it
- * @property {string} [next] - Step run after the answer, or straight on without an ask
- * @property {string} [topic] - Opens a conversation of its own with this title
+ * @property {ScenarioAsk} [ask] - Answer waited for
+ * @property {string} [next] - Step run after the answer
+ * @property {string} [topic] - Conversation title
  * @property {boolean} [thinking] - Memora thinks before the next step
  * @property {Record<string, string>} [data] - Values kept for later steps
  */

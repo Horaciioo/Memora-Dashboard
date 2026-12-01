@@ -9,10 +9,10 @@ export interface UnbanNoticeProps {
 }
 
 /**
- * Screen of a link that opens nothing
+ * Link screen that opens nothing
  * @param {string} title - Heading
  * @param {string} text - Explanation
- * @param {IntegrationCreator | null} creator - Creator whose banner stands on the left
+ * @param {IntegrationCreator | null} creator - Creator banner on the left
  * @return {JSX.Element}
  */
 

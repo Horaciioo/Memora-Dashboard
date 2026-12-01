@@ -64,7 +64,7 @@ export const LUDO_FEED_COPY = {
 } as const
 
 /**
- * Setup drawer of a new Ludo game
+ * New Ludo setup drawer
  * @type {Record<string, string>}
  */
 
@@ -148,7 +148,7 @@ export const LUDO_RULES_COPY = {
 
 export const LUDO_FELT = {
   ground: 'play-ludo',
-  // Little companions peeking in from an edge, place along it in percent
+  // Companions peek in from edge
   peekers: [
     { edge: 'left', at: 22, size: 1.3, colour: 'blue', delay: 0 },
     { edge: 'bottom', at: 18, size: 1.5, colour: 'green', delay: 3.5 },
@@ -157,7 +157,7 @@ export const LUDO_FELT = {
     { edge: 'left', at: 64, size: 1.2, colour: 'red', delay: 14 },
     { edge: 'right', at: 76, size: 1.4, colour: 'green', delay: 17.5 },
   ],
-  // Seconds of one peek, out & back
+  // Seconds of one peek
   cycle: 21,
   // Mark popping over a surprised pawn
   surprise: '!',
@@ -168,7 +168,7 @@ export const LUDO_FELT = {
 /**
  * Place in words
  * @param {number} place - Place
- * @return {string} - First, second...
+ * @return {string} - First
  */
 
 export const ludoPlaceLabel = (place: number): string =>
@@ -218,7 +218,7 @@ export const LUDO_CHAOS_COPY: Record<LudoEffectName, { name: string; text: strin
 }
 
 /**
- * Chaos table words: joker, answers & tags
+ * Chaos table word joker
  * @type {Record<string, string>}
  */
 

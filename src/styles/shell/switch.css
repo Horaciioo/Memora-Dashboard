@@ -1,4 +1,4 @@
-/* Dark track of dots, a white thumb gliding along it */
+/* Dark dot track & white thumb */
 :root {
   --switch-track: rgb(78 78 94 / 0.4);
   --switch-thumb: #fafafc;
@@ -37,7 +37,7 @@
   height: 100%;
 }
 
-/* Role glyph standing on a stop the thumb is not on */
+/* Role glyph on untouched stop */
 .slide-switch-glyph-mark {
   position: absolute;
   top: 50%;
@@ -47,7 +47,7 @@
   pointer-events: none;
 }
 
-/* A stop the thumb is not on: dot at the start, bar after */
+/* Stop off thumb dot bar */
 .slide-switch-mark {
   position: absolute;
   top: 50%;
@@ -57,7 +57,7 @@
   pointer-events: none;
 }
 
-/* Role glyph riding the rail, taller than it */
+/* Role glyph rides rail */
 .slide-switch-thumb {
   position: absolute;
   top: -0.25rem;

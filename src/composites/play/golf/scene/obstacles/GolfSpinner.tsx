@@ -16,11 +16,11 @@ const { spinner } = GOLF_SCENE
 const THICKNESS = GOLF_SETTINGS.physics.spinnerThickness
 
 /**
- * Thick bar turning on a visible pivot, its reach ringed on the ground, on the server clock
+ * Thick bar pivot turns
  * @param {Object} props - Bar
  * @param {GolfSpinnerEntry} props.entry - Bar
  * @param {GolfPaint} props.paint - Colours
- * @param {number} props.startsAt - Hole start, server ms
+ * @param {number} props.startsAt - Hole start
  * @param {() => number} props.serverNow - Server ms now
  * @return {JSX.Element}
  */

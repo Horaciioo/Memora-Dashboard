@@ -4,17 +4,17 @@ import type { StageWorld } from '@/composites/play/naval/world/stage'
 import { NAVAL_WATER } from '@/declarations/play/naval/skins'
 import { SECOND_MS } from '@/utils/constants/time'
 
-// Swell lines per square, & their drift speed in squares per second
+// Swell lines per square
 const LINES_PER_SQUARE = 0.5
 const DRIFT = 0.18
-// Swell layers: row offset in gaps, opacity
+// Swell layers row offset
 const SWELL_LAYERS = [
   [0, 1],
   [0.5, 0.6],
 ] as const
 
 /**
- * Deep water, lighter towards the viewer
+ * Deep water
  * @param {OceanFrame} frame - Frame
  * @return {void}
  */
@@ -29,7 +29,7 @@ const paintBed = ({ ctx, width }: OceanFrame): void => {
 }
 
 /**
- * Swell: soft sine strokes drifting across the sea, the second layer only at full life
+ * Swell soft sine strokes
  * @param {OceanFrame} frame - Frame
  * @return {void}
  */
@@ -63,7 +63,7 @@ export const paintSwell = (frame: OceanFrame): void => {
 }
 
 /**
- * Edge of the sea when the view reaches it
+ * Sea edge when view reaches it
  * @param {OceanFrame} frame - Frame
  * @return {void}
  */
@@ -100,9 +100,9 @@ const paintGrid = (frame: OceanFrame): void => {
 }
 
 /**
- * Water that holds still, painted once into its layer, swell frozen in when life is off
+ * Water that holds still
  * @param {OceanFrame} frame - Frame
- * @param {StageWorld | null} world - Map around the sea, plain water without it
+ * @param {StageWorld | null} world - Map around the sea
  * @return {void}
  */
 

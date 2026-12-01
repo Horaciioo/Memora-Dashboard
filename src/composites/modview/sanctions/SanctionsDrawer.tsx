@@ -30,19 +30,18 @@ export interface SanctionsDrawerProps {
   onPrefill: (offense: SanctionOffenseCard, rung: number, chatter: Chatter) => void
   // Viewers the rail field offers
   chatters: Chatter[]
-  // Commands ready to paste, on a real live
+  // Commands ready to paste
   suggest?: SuggestionListProps
-  // Viewers under watch, under the offences
+  // Viewers under watch
   watch?: WatchPanelProps
-  // A viewer card stands in its place
+  // Viewer card stands in place
   isHidden?: boolean
-  // Width of the column, in pixels
+  // Width of the column
   width?: number
 }
 
 /**
- * Sanctions panel at hand: the level in force, a search, three glyph tabs & the offences as
- * text boxes, the rungs already applied to the picked viewer struck through
+ * Sanctions panel level & tabs
  * @param {SanctionsDrawerProps} props - Drawer props
  * @return {JSX.Element}
  */
@@ -62,7 +61,7 @@ export const SanctionsDrawer = ({
 }: SanctionsDrawerProps) => {
   const [search, setSearch] = useState('')
   const [openId, setOpenId] = useState<string | null>(null)
-  // Share of the panel the offences keep
+  // Panel offence share kept
   const [topShare, setTopShare] = useState(0.5)
   const [column, setColumn] = useState<HTMLDivElement | null>(null)
 

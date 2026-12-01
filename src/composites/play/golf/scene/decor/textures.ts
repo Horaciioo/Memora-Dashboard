@@ -17,7 +17,7 @@ const BALL_SKIN = 64
 const BALL_BAND = 0.12
 
 /**
- * Ball skin, a white ring showing the roll
+ * Ball skin
  * @param {Color} color - Seat colour
  * @param {Color} stripe - Ring colour
  * @return {CanvasTexture} - Texture
@@ -31,7 +31,7 @@ export const ballTexture = (color: Color, stripe: Color): CanvasTexture => {
   if (context) {
     context.fillStyle = `#${color.getHexString()}`
     context.fillRect(0, 0, canvas.width, canvas.height)
-    // Two meridians, one great circle
+    // Two meridians
     context.fillStyle = `#${stripe.getHexString()}`
     const band = BALL_SKIN * BALL_BAND
     context.fillRect(0, 0, band, canvas.height)
@@ -47,7 +47,7 @@ export const ballTexture = (color: Color, stripe: Color): CanvasTexture => {
 const DECAL = 256
 
 /**
- * Square canvas to paint a decal on
+ * Square canvas for decal
  * @param {(context: CanvasRenderingContext2D) => void} paint - Drawing
  * @return {CanvasTexture} - Texture
  */
@@ -65,7 +65,7 @@ const decal = (paint: (context: CanvasRenderingContext2D) => void): CanvasTextur
 }
 
 /**
- * Boost plate: card & rim, the chevrons scroll over it
+ * Boost plate card & rim
  * @param {Color} fill - Card colour
  * @param {Color} edge - Rim
  * @return {CanvasTexture} - Texture
@@ -85,7 +85,7 @@ export const boostTexture = (fill: Color, edge: Color): CanvasTexture =>
   })
 
 /**
- * Fade in square steps, solid at the top, gone at the bottom, rough edges
+ * Fade in square steps
  * @return {CanvasTexture} - Alpha map
  */
 
@@ -95,7 +95,7 @@ export const fadeTexture = (): CanvasTexture => {
     const cell = DECAL / cells
     for (let row = 0; row < cells; row += 1) {
       for (let column = 0; column < cells; column += 1) {
-        // Fixed wobble per square, no random
+        // Fixed wobble per square
         const wobble = (((row * 7 + column * 13) % 5) - 2) * 0.07
         const level = Math.min(1, Math.max(0, 1 - row / (cells - 1) + wobble))
         // Whole steps of grey
@@ -112,7 +112,7 @@ export const fadeTexture = (): CanvasTexture => {
 }
 
 /**
- * Cubic patches of lighter & darker wall, tiled
+ * Cubic patches of lighter & darker wall
  * @param {() => number} random - Seeded source
  * @return {CanvasTexture} - Texture
  */
@@ -153,7 +153,7 @@ export const patchTexture = (random: () => number): CanvasTexture => {
 }
 
 /**
- * Sand grain: speckles & soft dune bands, tiled
+ * Sand grain speckles
  * @param {() => number} random - Seeded source
  * @return {CanvasTexture} - Texture
  */
@@ -167,7 +167,7 @@ export const sandTexture = (random: () => number): CanvasTexture => {
   if (context) {
     for (let x = 0; x < cells; x++) {
       for (let y = 0; y < cells; y++) {
-        // Wavy rows, one darker line each band
+        // Wavy rows
         const isBand =
           Math.floor(y + Math.sin((x / cells) * Math.PI * 2) * band.wave) % band.every === 0
         const grain = dark + random() * (1 - dark)

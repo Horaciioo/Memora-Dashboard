@@ -15,10 +15,10 @@ const HOUR_MINUTES = 60
 const CHART_DAYS = 7
 
 /**
- * One day of a chart, a column cut in coloured parts
+ * One day of a chart
  * @typedef {Object} MetricDay
  * @property {string} key - Local day key
- * @property {string} label - Day & month, short
+ * @property {string} label - Day & month
  * @property {{ value: number, tone: string }[]} parts - Stacked values
  */
 
@@ -32,7 +32,7 @@ export interface MetricDay {
 export type MetricTone = 'brand' | 'info' | 'caution' | 'success' | 'danger'
 
 /**
- * Pair seen most often side by side
+ * Pair seen side by side often
  * @typedef {Object} FavoriteDuo
  * @property {RecruitmentRef[]} members - The two moderators
  * @property {number} sessions - Sessions they shared
@@ -72,8 +72,8 @@ export interface MeMetrics {
 }
 
 /**
- * Short day & month of a day key
- * @param {string} key - Local day key, year-month-day
+ * Short day & month key
+ * @param {string} key - Local day key
  * @return {string} - Like 25 oct.
  */
 
@@ -81,10 +81,10 @@ const dayLabel = (key: string): string =>
   `${Number(key.slice(-2))} ${MONTH_LABELS[Number(key.slice(5, 7)) - 1]}`
 
 /**
- * Last days of a series, one column each
+ * Last days of a series
  * @param {CandidateView[]} candidates - Interviews to range
  * @param {(candidate: CandidateView) => MetricDay['parts']} partsOf - Stack of one interview
- * @return {MetricDay[]} - Days in order, parts summed
+ * @return {MetricDay[]} - Days in order
  */
 
 const rangeDays = (
@@ -113,7 +113,7 @@ const rangeDays = (
 /**
  * Minutes an interview took
  * @param {CandidateView} candidate - Interview
- * @return {number} - Measured length, else the planned one
+ * @return {number} - Measured length
  */
 
 const interviewMinutes = (candidate: CandidateView): number => {
@@ -128,10 +128,10 @@ const interviewMinutes = (candidate: CandidateView): number => {
 }
 
 /**
- * Moderator seen most often beside the viewer
+ * Moderator often beside viewer
  * @param {CandidateView[]} seats - Interviews the viewer sat on
  * @param {string} viewerId - Member identifier
- * @return {FavoriteDuo | null} - Pair, null when always alone
+ * @return {FavoriteDuo | null} - Pair
  */
 
 const favoriteDuo = (seats: CandidateView[], viewerId: string): FavoriteDuo | null => {
@@ -152,12 +152,12 @@ const favoriteDuo = (seats: CandidateView[], viewerId: string): FavoriteDuo | nu
   const best = [...shared.values()].sort((a, b) => b.count - a.count)[0]
   if (!viewer || !best) return null
 
-  // One session loaded here, past sessions join once they are kept
+  // One session loaded here
   return { members: [viewer, best.member], sessions: 1 }
 }
 
 /**
- * Figures of the viewer over the session
+ * Viewer figures over session
  * @param {CandidateView[]} led - Interviews led
  * @param {CandidateView[]} watched - Interviews observed
  * @param {RecruitmentOutcomeView[]} outcomes - Outcomes of the session
@@ -178,7 +178,7 @@ export const meMetrics = (
   const accepted = led.filter((candidate) => nameOf(candidate) === OutcomeNames.Accepted)
   const refused = led.filter((candidate) => nameOf(candidate) === OutcomeNames.Refused)
 
-  // Hours of a candidate sat in, once
+  // Hours of a candidate sat in
   const sat = [...new Map([...done, ...seen].map((entry) => [entry.id, entry])).values()]
   const hourDays = rangeDays(sat, (candidate) => [
     { value: interviewMinutes(candidate) / HOUR_MINUTES, tone: 'caution' },

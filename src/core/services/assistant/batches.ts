@@ -12,7 +12,7 @@ import type { BatchId, GestureDef } from '@/declarations/assistant/gestures'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import type { AssistantProposal } from '@/types/assistant'
 
-// What a series runs on, one entry per item
+// What a series runs on
 type Items = { id: string; name: string }[]
 
 /**
@@ -35,14 +35,14 @@ const READERS: Record<BatchId, (context: ResolverContext) => Promise<Items>> = {
   },
 }
 
-// Nothing waiting, said in words
+// Nothing waiting
 const EMPTY: Record<BatchId, string> = {
   approveAllAbsences: ASSISTANT_COPY.noPending,
   completeAllTasks: ASSISTANT_COPY.noOpenTask,
 }
 
 /**
- * Propose one gesture run on every waiting item, after a single yes
+ * Gesture run on waiting items
  * @param {BatchId} batch - Series registry entry
  * @param {ResolverContext} context - Resolver context
  * @return {Promise<AssistantProposal>} - Proposal waiting for a yes

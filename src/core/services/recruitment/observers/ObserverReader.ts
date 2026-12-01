@@ -3,7 +3,7 @@ import 'server-only'
 import { readSeatStates } from '@/core/services/recruitment/readers/SeatReader'
 
 /**
- * Whether a member observes a session, by a named seat or by an interview they sit in
+ * Whether a member observes a session
  * @param {string} sessionId - Session identifier
  * @param {string} accountId - Member
  * @return {Promise<boolean>} - Holds an observer seat

@@ -15,7 +15,7 @@ const rankOf = ({ role, isRoot }: ActualIdentity): number =>
   ROLE_REGISTRY.get(isRoot ? MemberRoles.Admin : role).rank
 
 /**
- * Role a view makes a member wear
+ * Role view makes member wear
  * @param {NavigationViewName | null} view - View chosen
  * @param {ActualIdentity} actual - Real identity
  * @return {MemberRoleName | null} - Null when nothing is simulated

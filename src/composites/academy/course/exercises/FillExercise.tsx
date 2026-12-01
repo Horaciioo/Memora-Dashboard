@@ -14,7 +14,7 @@ import { COURSE_EXERCISE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Gap text: a sentence with holes to fill
+ * Gap text sentence with holes
  * @param {ExerciseViewProps} props - Block
  * @return {JSX.Element}
  */

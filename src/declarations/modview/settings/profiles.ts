@@ -3,7 +3,7 @@ import type { ColumnSpec } from '@/core/lib/modview/view/layout'
 import type { ModViewWindow } from '@/types/live/modview'
 
 /**
- * Seats a Mod View is arranged for
+ * Mod View seat arrangement
  * @type {Record<string, string>}
  */
 
@@ -21,7 +21,7 @@ export type ModViewProfileName = (typeof ModViewProfiles)[keyof typeof ModViewPr
  * @typedef {Object} ModViewProfileOption
  * @property {string} label - Seat name
  * @property {ModViewWindow[]} windows - Windows the seat may open
- * @property {ColumnSpec[]} columns - Starting arrangement, column by column, a pair shares a row
+ * @property {ColumnSpec[]} columns - Starting arrangement
  * @property {number[]} widths - Starting width of each column
  * @property {Partial<Record<ModViewWindow, number>>} sizes - Starting height share of a window
  * @property {ModViewWindow[]} hidden - Windows closed at first
@@ -38,10 +38,10 @@ interface ModViewProfileOption {
 
 const FLOOR: ModViewWindow[] = ['stream', 'chat', 'automod', 'modActions', 'community']
 
-// The stream & the chat get the room first
+// Stream & chat get room first
 const SIZES: Partial<Record<ModViewWindow, number>> = { stream: 1.6 }
 
-// The audience is a sidebar glyph, the actions & the queue share a row under the stream
+// The audience is a sidebar glyph
 const FLOOR_COLUMNS: ColumnSpec[] = [['stream', ['modActions', 'automod']], ['chat']]
 
 const PROFILE_MAP: Record<ModViewProfileName, ModViewProfileOption> = {

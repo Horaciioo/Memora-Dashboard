@@ -6,14 +6,14 @@ import { PrismaClient } from '@prisma/client'
 import { setOverlay } from '@/declarations/configurations/overlay'
 
 /**
- * Load the owner's settings before readers run
+ * Load owner settings before readers
  * @return {Promise<number>} - Keys loaded
  */
 
 export const loadConfigOverlay = async (): Promise<number> => {
   if (!process.env.DATABASE_URL) return 0
 
-  // Own short client, the app one reads settings itself
+  // Own short client
   const client = new PrismaClient({
     adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL, max: 1 }),
   })
@@ -26,7 +26,7 @@ export const loadConfigOverlay = async (): Promise<number> => {
 
     return rows.length
   } catch {
-    // A missing table must not stop the boot
+    // Missing table must not stop boot
     return 0
   } finally {
     await client.$disconnect()

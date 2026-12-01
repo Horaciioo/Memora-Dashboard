@@ -7,8 +7,8 @@ import { NAVAL_BRACKET } from '@/declarations/ui/variants/games/naval'
 import { cn } from '@/utils/classnames'
 
 /**
- * Name of a round counting back from the final
- * @param {number} round - Round, from zero
+ * Round name counting back
+ * @param {number} round - Round
  * @param {number} rounds - Rounds of the bracket
  * @return {string} - Name
  */
@@ -23,7 +23,7 @@ const roundName = (round: number, rounds: number): string => {
 }
 
 /**
- * Bracket of a tournament: rounds from the first to the final, live matches lit
+ * Tournament bracket first to final
  * @param {Object} props - Bracket
  * @param {NavalBoardState} props.board - Board
  * @param {NavalCaptainView[]} props.captains - Captains

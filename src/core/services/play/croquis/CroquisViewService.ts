@@ -7,7 +7,7 @@ import { CROQUIS_SETTINGS } from '@/declarations/play'
 import type { EngineSession } from '@/types/games/play/engine'
 
 /**
- * Everything a reader needs, the word kept back until the reveal
+ * Everything a reader needs
  * @param {EngineSession} session - Game
  * @return {Promise<Object>} - Shared board & the hidden word
  */
@@ -27,7 +27,7 @@ const readTable = async (session: EngineSession) => {
   const current = guesses.filter((entry) => entry.round === round)
   const closed = rounds.find((entry) => entry.round === round)
 
-  // Everyone seated, plus whoever scored & left
+  // Everyone seated
   const accounts = [
     ...new Set([
       ...session.players,
@@ -61,7 +61,7 @@ const readTable = async (session: EngineSession) => {
       kind: 'FOUND',
       accountId: entry.accountId,
       at: entry.createdAt,
-      // The word stays out of the line until its round is over
+      // Word stays out until round over
       values: { seconds: secondsLabel(entry.ms), points: entry.points },
     })),
     ...rounds.map((entry) => ({
@@ -83,7 +83,7 @@ const readTable = async (session: EngineSession) => {
     revealUntil,
     isOver: Boolean(game && revealUntil && round >= game.rounds && now >= revealUntil),
     drawerId,
-    // Parts of the word with their letters, the hint opens the first one
+    // Parts of word with letters
     shape: game ? shapeOf(game.display) : [],
     hint: game?.isHinted && settings.hasHint ? Array.from(game.display)[0].toUpperCase() : null,
     strokes: (game?.strokes ?? []) as unknown as CroquisStroke[],
@@ -106,7 +106,7 @@ const readTable = async (session: EngineSession) => {
 }
 
 /**
- * Board of a Croquis game: the same drawing for all, the word for the drawer only
+ * Croquis board same for all
  * @param {EngineSession} session - Game
  * @return {Promise<(viewerId: string) => object>} - Board of each reader
  */
@@ -121,7 +121,7 @@ export const croquisBoards = async (session: EngineSession) => {
 }
 
 /**
- * Board of a Croquis game, as seen by one reader
+ * Board of a Croquis game
  * @param {EngineSession} session - Game
  * @param {string} viewerId - Reader
  * @return {Promise<object>} - Board
@@ -131,7 +131,7 @@ export const croquisView = async (session: EngineSession, viewerId: string) =>
   (await croquisBoards(session))(viewerId)
 
 /**
- * Board read by the bots: the word on top of what everyone sees
+ * Bots read word over view
  * @param {EngineSession} session - Game
  * @return {Promise<object>} - Board with its secret
  */

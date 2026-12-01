@@ -12,7 +12,7 @@ export interface ConsoleRowProps {
 }
 
 /**
- * Row opening one console destination: its icon, its name, nothing else
+ * Console destination row
  * @param {string} href - Destination
  * @param {IconName} icon - Icon key
  * @param {string} label - Row title

@@ -8,7 +8,7 @@ import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 const compiled = new WeakMap<GolfHoleLayout, GolfHole>()
 
 /**
- * Four sides of a box obstacle, each following the ground under it
+ * Four sides of a box obstacle
  * @param {GolfHole['blocks'][number]} block - Box
  * @return {GolfWall[]} - Sides
  */
@@ -33,7 +33,7 @@ const blockWalls = ({ x0, x1, z0, z1, corners }: GolfHole['blocks'][number]): Go
   }))
 
 /**
- * Hole ready for physics, compiled once
+ * Hole ready for physics
  * @param {GolfHoleLayout} layout - Drawn hole
  * @return {GolfHole} - Compiled hole
  */
@@ -61,7 +61,7 @@ export const compileHole = (layout: GolfHoleLayout): GolfHole => {
       z0,
       z1,
       floor,
-      // Corners read on the centre's slab, never a neighbour's
+      // Corners read on the centre's slab
       corners: (
         [
           [x0, z0],
@@ -78,7 +78,7 @@ export const compileHole = (layout: GolfHoleLayout): GolfHole => {
   })
   const margin = GOLF_SETTINGS.physics.worldMargin
   const rails = (layout.rails ?? []).map(({ from, to, out, isGlass, isBouncy }): GolfWall => {
-    // Normal of the segment, flipped toward the side hinted
+    // Normal of the segment
     const length = Math.hypot(to[0] - from[0], to[1] - from[1]) || 1
     const sign = ((to[1] - from[1]) * out[0] - (to[0] - from[0]) * out[1]) / length < 0 ? -1 : 1
 

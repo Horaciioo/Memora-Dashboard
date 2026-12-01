@@ -4,7 +4,7 @@ import { CONCORDAT } from '@/declarations/play/concordat/rules'
 import { DATE_LOCALE } from '@/declarations/ui/dates'
 
 /**
- * Nations, living first then by land then by id
+ * Nations
  * @param {ConcordatBoardPlayer[]} players - Nations
  * @return {ConcordatBoardPlayer[]} - Best first
  */
@@ -16,9 +16,9 @@ export const rankPlayers = (players: ConcordatBoardPlayer[]): ConcordatBoardPlay
   )
 
 /**
- * Seats & the best countries, tribes left out of the lists
+ * Seats & the best countries
  * @param {ConcordatBoardPlayer[]} players - Nations
- * @param {number} limit - Nations shown at most, seats always
+ * @param {number} limit - Nations shown at most
  * @return {ConcordatBoardPlayer[]} - Best first
  */
 
@@ -36,7 +36,7 @@ export const featuredPlayers = (
 }
 
 /**
- * Share of the map as text, finer while it is small
+ * Share of the map as text
  * @param {number} tiles - Tiles held
  * @param {number} land - Land tiles of the map
  * @return {string} - Percent without its sign
@@ -67,7 +67,7 @@ export const landTilesOf = (terrain: Uint8Array, seaId: number): number => {
 }
 
 /**
- * Troops as shown to players, the sim count times the display unit
+ * Troops as shown to players
  * @param {number} value - Sim troops
  * @return {string} - Text such as 25 K
  */
@@ -75,7 +75,7 @@ export const landTilesOf = (terrain: Uint8Array, seaId: number): number => {
 export const troopFigure = (value: number): string => compactFigure(value * CONCORDAT.sim.troopUnit)
 
 /**
- * Big figure in K or M, one decimal under 100 K
+ * Big figure in K or M
  * @param {number} value - Figure
  * @return {string} - Text such as 37,5 K
  */

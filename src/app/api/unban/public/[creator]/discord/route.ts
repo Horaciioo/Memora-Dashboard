@@ -23,11 +23,11 @@ export const GET = createRedirectRoute({
     await resolveSignInCreator(slug)
     const cookieStore = await cookies()
 
-    // Another link's round trip left behind must not catch this callback
+    // Old round trip must not catch
     cookieStore.delete(EXERCISE_TICKET_COOKIE)
     cookieStore.delete(INTEGRATION_TICKET_COOKIE)
 
-    // Tests skip Discord, "as" replays an account, a made-up one otherwise
+    // Tests skip Discord
     if (SKIPS_DISCORD) {
       return completeUnbanSignIn(
         { creator: slug, at: Date.now() },

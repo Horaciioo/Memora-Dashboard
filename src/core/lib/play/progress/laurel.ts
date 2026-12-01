@@ -7,7 +7,7 @@ export interface LeafPair {
   slot: number
   x: number
   y: number
-  // Direction along the stem, degrees
+  // Direction along the stem
   direction: number
   length: number
   outer: LeafShade
@@ -46,7 +46,7 @@ export const polar = (distance: number, degrees: number): [number, number] => {
 /**
  * Wreath stage reached at a level
  * @param {number} level - Player level
- * @return {number} - Stage, 0 to 39
+ * @return {number} - Stage
  */
 
 export const laurelStageOf = (level: number): number => {

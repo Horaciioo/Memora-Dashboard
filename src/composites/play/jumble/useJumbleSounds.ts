@@ -10,7 +10,7 @@ import type { JumbleSoundName } from '@/declarations/play'
 import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * Sound of what changed between two boards
+ * Sound of board changes
  * @param {JumbleBoardView} before - Previous board
  * @param {JumbleBoardView} board - Current board
  * @param {string} viewerId - Reader
@@ -33,7 +33,7 @@ const soundOf = (
 }
 
 /**
- * Play the sounds of a Jumble game as the board moves
+ * Jumble sounds per move
  * @param {JumbleBoardView} board - Latest board
  * @param {string} viewerId - Reader
  * @return {void}

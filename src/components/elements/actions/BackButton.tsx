@@ -13,7 +13,7 @@ export interface BackButtonProps {
 }
 
 /**
- * Sends the viewer back where they came from
+ * Sends viewer back where they came
  * @param {string} label - Button label
  * @param {IconName} [icon] - Leading glyph
  * @param {string} [className] - Extra classes merged onto the button

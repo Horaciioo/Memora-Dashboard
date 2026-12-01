@@ -3,7 +3,7 @@ import { cupField } from '@/declarations/play/golf/courses/randomtown/field'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Les Terrasses: three stepped terraces, a spinner, outward plates, then the five holes
+ * Les Terrasses three stepped terraces
  * @return {GolfHoleLayout} - Hole
  */
 

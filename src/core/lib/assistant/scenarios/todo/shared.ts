@@ -11,7 +11,7 @@ import type { ScenarioChoice, ScenarioMove } from '@/types/organisation/scenario
 export type TalkOf<Kind extends HomeTalk['kind']> = Extract<HomeTalk, { kind: Kind }>
 
 /**
- * Answer leaving the thing for another time
+ * Answer leaving thing for later
  * @type {string}
  */
 
@@ -33,14 +33,14 @@ export const itemsOf = (data: Record<string, string>): HomeTalk[] =>
 /**
  * Thing being talked about
  * @param {Record<string, string>} data - Values kept
- * @return {HomeTalk | undefined} - Thing, none past the end
+ * @return {HomeTalk | undefined} - Thing
  */
 
 export const currentOf = (data: Record<string, string>): HomeTalk | undefined =>
   itemsOf(data)[Number(data.index || 0)]
 
 /**
- * Strikes the thing on the side, then moves on
+ * Strikes the thing on the side
  * @param {Record<string, string>} data - Values kept
  * @param {ScenarioMove['say']} say - Lines said first
  * @return {ScenarioMove} - Move
@@ -53,7 +53,7 @@ export const settled = (data: Record<string, string>, say: ScenarioMove['say']):
 }
 
 /**
- * Short name of a thing on the side
+ * Short name of side thing
  * @param {HomeTalk} item - Thing
  * @return {string} - Name
  */

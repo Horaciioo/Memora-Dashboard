@@ -41,7 +41,7 @@ const isHiddenRoute = (request: NextRequest): boolean =>
   request.nextUrl.pathname.startsWith(NEXUS_PATHS.api)
 
 /**
- * Keep an unexpected failure in the journal
+ * Keep unexpected failure in journal
  * @param {NextRequest} request - Failed request
  * @param {string | null} actorId - Signed-in member
  * @param {unknown} error - Thrown value
@@ -57,7 +57,7 @@ export const reportFailure = async (
 
   const route = `${request.method} ${request.nextUrl.pathname}`
 
-  // The console keeps all of them, visitors included
+  // The console keeps all of them
   await recordError({ severity: 'ERROR', source: 'API', error, route, accountId: actorId })
 
   if (!actorId || isHiddenRoute(request)) return
@@ -66,7 +66,7 @@ export const reportFailure = async (
 
   const failure: ActivityError = { message, route, trace: traceOf(error) }
 
-  // A journal failure never masks the real one
+  // Journal failure never masks real one
   await recordEvent({
     eventType: 'ErrorRaised',
     origin: 'System',
@@ -83,7 +83,7 @@ const REFUSALS = {
 } as const
 
 /**
- * Keep a refused request in the journal
+ * Keep refused request in journal
  * @param {NextRequest} request - Refused request
  * @param {string | null} actorId - Signed-in member
  * @param {unknown} error - Thrown value

@@ -57,7 +57,7 @@ export const CoursePlayer = ({
   context,
 }: CoursePlayerProps) => {
   const creator = (context ?? EMPTY_COURSE_CONTEXT).creator
-  // The name of the creator it is about goes where the course left its token
+  // Creator name where course token was
   const course = useMemo(() => fillCreator(source, creator), [source, creator])
   const run = useCourse(submitPath, course, initialProgress)
   const surface = COURSE_SURFACE_REGISTRY.get(course.surface)
@@ -72,7 +72,7 @@ export const CoursePlayer = ({
     [course.chapters, run.progress.blocks]
   )
 
-  // Reopens on the first chapter still to clear
+  // Reopens first chapter to clear
   const [current, setCurrent] = useState(() => {
     const open = course.chapters.findIndex((_, index) => !clearedAt(index))
 
@@ -91,10 +91,10 @@ export const CoursePlayer = ({
   const steps = useMemo(() => stepsOf(chapter), [chapter])
   const screen = steps[Math.min(step, steps.length - 1)]!
   const isLastStep = step >= steps.length - 1
-  // The welcome question has its own buttons
+  // Welcome question own buttons
   const hasQuestion = screen.blocks.some((block) => block.kind === 'ask')
 
-  // A screen clears once its exercises pass
+  // Screen clears once exercises pass
   const screenExercises = screen.blocks.filter(isExercise)
   const stepCleared = screenExercises.every((block) => run.progress.blocks[block.key]?.passed)
 
@@ -170,7 +170,7 @@ export const CoursePlayer = ({
 
   const reviewed = Boolean(trainingId)
 
-  // Where the reader stands, on a phone
+  // Where the reader stands
   const pageOptions: PageOption[] = [
     {
       id: 'progress',
@@ -199,7 +199,7 @@ export const CoursePlayer = ({
             course={course}
             intro={course.intro}
             onStart={() => {
-              // The opening button always leads to chapter 1
+              // Opening button leads to chapter 1
               setCurrent(0)
               open('chapters')
             }}

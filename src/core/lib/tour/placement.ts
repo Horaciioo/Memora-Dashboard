@@ -13,7 +13,7 @@ export interface TourSize {
 }
 
 /**
- * Where a bubble sits beside a lit part: right of it, else under, else over, else at the bottom
+ * Where bubble sits beside lit part
  * @param {TourRect} rect - Lit part
  * @param {TourSize} viewport - Screen
  * @param {TourSize} bubble - Bubble
@@ -49,6 +49,6 @@ export const placeBubble = (
     return { top: rect.top - gap - bubble.height, left: clampLeft(rect.left) }
   }
 
-  // Too big for either: the bottom of the screen, whatever the bubble's real height
+  // Too big bottom of screen
   return { bottom: gap, left: clampLeft(rect.left) }
 }

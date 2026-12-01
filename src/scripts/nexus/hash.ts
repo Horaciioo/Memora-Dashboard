@@ -3,7 +3,7 @@ import { stdin, stdout } from 'node:process'
 
 import { hash } from '@node-rs/argon2'
 
-// Cost read from the same file the console reads
+// Cost read from the console file
 const { password: cost } = JSON.parse(
   readFileSync(new URL('../../configurations/system/nexus.json', import.meta.url), 'utf8')
 ) as { password: { memoryKib: number; iterations: number; parallelism: number; minLength: number } }
@@ -25,7 +25,7 @@ const askHidden = (label: string): Promise<string> =>
     const onKey = (chunk: string): void => {
       // A paste arrives as one chunk
       for (const key of chunk) {
-        // Enter ends, Ctrl+C aborts
+        // Enter ends
         if (key === '\r' || key === '\n') {
           stdin.setRawMode(false)
           stdin.pause()
@@ -69,6 +69,6 @@ const phc = await hash(first, {
   parallelism: cost.parallelism,
 })
 
-// Base64 so no env loader expands the dollar signs
+// Base64 spares dollar signs
 console.error('A coller dans .env :')
 console.log(`NEXUS_OWNER_PASSWORD_HASH=${Buffer.from(phc, 'utf8').toString('base64')}`)

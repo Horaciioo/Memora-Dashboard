@@ -24,15 +24,15 @@ export interface PlayLiveTablesProps {
   // Game the reader sits in
   mineId?: string | null
   isLocked: boolean
-  // Game hubs leave the game name out
+  // Game hubs omit game name
   hasGame?: boolean
-  // Inside a scroll box, no box nor title of its own
+  // Inside a scroll box
   isFlat?: boolean
   className?: string
 }
 
 /**
- * Tables being played: who sits there, join or watch
+ * Tables played & players
  * @param {PlayLiveTablesProps} props - Tables
  * @return {JSX.Element}
  */

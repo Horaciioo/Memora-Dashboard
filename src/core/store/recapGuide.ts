@@ -10,7 +10,7 @@ import { create } from 'zustand'
 export type GuideResult = 'handled' | 'skipped'
 
 /**
- * Gesture Memora offers to do in the member's place
+ * Gesture Memora offers for member
  * @typedef {Object} GuideAction
  * @property {string} label - Button text
  * @property {'success' | 'danger'} [tone] - Colour of the button
@@ -24,14 +24,14 @@ export interface GuideAction {
 }
 
 /**
- * Page Memora takes the member to, & the part of it she lights
+ * Page Memora takes the member to
  * @typedef {Object} Guide
  * @property {string} href - Page opened
- * @property {string | null} key - Route of the record lit on the page
- * @property {string | null} label - Title of the record, to find its box by its text
- * @property {boolean} isGoOnly - The stop ends once the page is open, nothing is lit
- * @property {GuideAction[]} actions - What she offers to do for the member
- * @property {string | null} scope - Id of the record, only a save touching it ends the stop
+ * @property {string | null} key - Route of record lit on page
+ * @property {string | null} label - Title of the record
+ * @property {boolean} isGoOnly - Stop ends once page open
+ * @property {GuideAction[]} actions - What she offers to do
+ * @property {string | null} scope - Id of the record
  * @property {(result: GuideResult) => void} resolve - Ends the stop
  */
 
@@ -64,13 +64,13 @@ export const useRecapGuide = create<RecapGuideStore>()((set, get) => ({
 }))
 
 /**
- * Take the member to a page & light what concerns them, until they act on it or skip
+ * Take member to page & light
  * @param {string} href - Page opened
  * @param {string | null} [key] - Route of the record lit
  * @param {string | null} [label] - Title of the record
- * @param {boolean} [isGoOnly] - Only open the page, light nothing
+ * @param {boolean} [isGoOnly] - Only open the page
  * @param {GuideAction[]} [actions] - Gestures offered in the member's place
- * @param {string | null} [scope] - Id of the record the stop is about
+ * @param {string | null} [scope] - Id of stop record
  * @return {Promise<GuideResult>} - Settled once handled or skipped
  */
 

@@ -30,7 +30,7 @@ const COLOUR_KEYS = [
 ] as const satisfies readonly (keyof NavalFleetColours)[]
 
 /**
- * List node, empty when missing
+ * List node
  * @param {unknown} raw - Node
  * @return {unknown[]} - Items
  */

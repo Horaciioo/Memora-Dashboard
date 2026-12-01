@@ -28,7 +28,7 @@ export interface AssistantDockProps {
 }
 
 /**
- * Corner chat of Memora, opened from the search
+ * Corner chat of Memora
  * @param {ViewContext} viewContext - View resolved server-side
  * @return {JSX.Element}
  */
@@ -38,18 +38,18 @@ export const AssistantDock = ({ viewContext }: AssistantDockProps) => {
   const { session } = useAuthContext()
   const { shortcuts, groups } = useRailEntries(viewContext)
   const isOpen = greeting !== null
-  // Memora Intelligence holds her chat on the page itself, no corner chat there
+  // Memora Intelligence chat on page
   const isIntelligence = usePathname() === ROUTES.intelligence
   const dockRef = useRef<HTMLDivElement>(null)
   useOutsideDismiss(isOpen, dockRef, close)
-  // Creations of the pages the member reaches, this one apart
+  // Creations of pages reached
   const reached = new Map(
     [...shortcuts, ...groups.flatMap((group) => group.items)].map((item) => [item.href, item.icon])
   )
   const picks = Object.values<AssistantOffer>(ASSISTANT_OFFERS).flatMap((offer) => {
     const icon = reached.get(offer.href)
 
-    // The page's own creation stays its chip, unless a guided talk exists for it
+    // Page own creation stays its chip
     return icon && (offer !== action?.offer || offer.scenario) ? [{ offer, icon }] : []
   })
 

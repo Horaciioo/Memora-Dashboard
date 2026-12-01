@@ -1,5 +1,5 @@
 /**
- * Golf loading scene, a ball hopping into the hole
+ * Golf loading scene
  * @return {JSX.Element}
  */
 

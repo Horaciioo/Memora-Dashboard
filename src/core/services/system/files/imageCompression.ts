@@ -4,7 +4,7 @@ import sharp from 'sharp'
 
 import { IMAGE_QUALITY } from '@/declarations/system/infrastructure/storage'
 
-// Raster types worth re-encoding, a GIF may be animated
+// Raster types worth re-encoding
 const COMPRESSIBLE = ['image/png', 'image/jpeg', 'image/webp']
 
 /**
@@ -20,7 +20,7 @@ export interface PackedImage {
 }
 
 /**
- * Shrink a picture to WebP within a longest side, the original kept when it is already lighter
+ * Shrink picture to WebP
  * @param {Buffer} data - Uploaded bytes
  * @param {string} mimeType - Sniffed type
  * @param {number} [maxEdge] - Longest side to keep

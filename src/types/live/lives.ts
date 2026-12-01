@@ -15,9 +15,9 @@ import type { MemberLiveSummary } from '@/types/live/moderation'
  * @property {string} name - Display name
  * @property {string | null} avatar - Avatar address
  * @property {boolean} [isReinforcement] - Called in on the day
- * @property {MemoraRank} [rank] - Memora rank, none for a Junior
- * @property {boolean} [isReferent] - Holds the referent seat of an active Junior
- * @property {SeatEmblem} [emblem] - Role & functions, for the glyphs
+ * @property {MemoraRank} [rank] - Memora rank
+ * @property {boolean} [isReferent] - Holds the referent seat
+ * @property {SeatEmblem} [emblem] - Role & functions
  */
 
 export interface LivePerson {
@@ -31,19 +31,19 @@ export interface LivePerson {
 }
 
 /**
- * One live as the Livecon page reads it
+ * Live as Livecon page reads
  * @typedef {Object} LiveView
  */
 
 export interface LiveView {
   id: string
-  // Calendar entry the live is filed under
+  // Live's calendar entry
   calendarEventId: string | null
-  // Open to enter, too early, or over
+  // Open to enter
   access: LiveAccess
-  // ISO moment the doors open, before the planned start
+  // ISO moment the doors open
   opensAt: string
-  // Closed before its planned end, a Responsable or Coordinator may put it back
+  // Closed before its planned end
   canReopen: boolean
   title: string
   platform: LivePlatformName
@@ -57,24 +57,24 @@ export interface LiveView {
   coordinators: LiveCoordinatorSeat[]
   // Stretches nobody agreed to coordinate
   gaps: LiveGap[]
-  // Viewer holds the coordinator rights right now
+  // Viewer holds coordinator rights now
   isCoordinating: boolean
   // Instructions of the responsables
   instructions: string
-  // Viewer's own answer to the roll-call, none when not convened
+  // Viewer's own answer to the roll-call
   myAttendance: AttendanceStatusName | null
-  // Hours the viewer gave with their Present, none when not given
+  // Hours the viewer gave with Present
   myHours: { from: string; to: string } | null
   // Responsables & Admins convened on it
   responsables: LivePerson[]
   members: LivePerson[]
   liveconLevel: { level: number; name: string; icon: IconName | null; accent: string | null } | null
-  // Permissions the viewer holds on this live
+  // Permissions the viewer holds here
   permissions: PermissionName[]
 }
 
 /**
- * Live state the rail & the home read
+ * Live state for rail & home
  * @typedef {Object} LiveBeacon
  * @property {LiveStatusName} status - Most advanced open status
  * @property {{ id: string, creator: string, status: LiveStatusName, plannedStartAt: string }[]} lives - Open lives
@@ -93,7 +93,7 @@ export interface LiveBeacon {
     // Called in as reinforcement
     isReinforcement: boolean
   }[]
-  // Live on air the viewer was not told about yet
+  // Unseen live on air
   unseenStart: { id: string; creator: string } | null
 }
 
@@ -105,7 +105,7 @@ export interface LiveBeacon {
  * @property {string | null} avatar - Avatar address
  * @property {AttendanceStatusName} status - Answer in force
  * @property {boolean} isJunior - Counted for a PIM
- * @property {string | null} plannedFrom - ISO hour they said they would be there, for coordinators & Responsables
+ * @property {string | null} plannedFrom - ISO hour announced
  * @property {boolean} isReinforcement - Called in on the day
  */
 
@@ -160,7 +160,7 @@ export interface LiveFocusView {
 }
 
 /**
- * One figure of the Live hub, the last 30 days against the 30 before
+ * One figure of the Live hub
  * @typedef {Object} LiveHubFigure
  * @property {'infractions' | 'time' | 'messages' | 'lives' | 'moderators'} key - What it counts
  * @property {number} value - Last 30 days
@@ -174,7 +174,7 @@ export interface LiveHubFigure {
 }
 
 /**
- * Live of a creator the hub points at
+ * Hub-pointed creator live
  * @typedef {Object} LiveHubLive
  * @property {string} id - Live identifier
  * @property {string} title - Title
@@ -194,7 +194,7 @@ export interface LiveHubLive {
 }
 
 /**
- * Everything the Live hub shows for one creator
+ * Everything the Live hub shows
  * @typedef {Object} LiveHubCreator
  * @property {string} id - Creator identifier
  * @property {string} name - Creator name
@@ -203,7 +203,7 @@ export interface LiveHubLive {
  * @property {LiveHubFigure[]} figures - Four figures of the member
  * @property {LiveHubFigure[]} team - Figures of the whole team
  * @property {MemberLiveSummary[]} recent - Latest lives the member moderated
- * @property {LiveHubLive | null} live - Live on air, else the next planned one
+ * @property {LiveHubLive | null} live - Live on air
  */
 
 export interface LiveHubCreator {
@@ -237,7 +237,7 @@ export interface ModViewCreator {
 }
 
 /**
- * What the assistant needs to plan a live
+ * Assistant live needs
  * @typedef {Object} LivePlanning
  * @property {{ platform: LivePlatformName, templateId: string, isSoon: boolean }[]} platforms - Calendar model per platform
  * @property {{ id: string, name: string }[]} creators - Creators the member may announce for

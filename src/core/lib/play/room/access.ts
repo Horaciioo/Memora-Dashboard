@@ -3,7 +3,7 @@ import type { Prisma, PrismaClient } from '@prisma/client'
 import { PlayGames, PlayStatuses, PlayVisibilities } from '@/utils/constants/games/play'
 
 /**
- * Whether a member may open a game
+ * Whether member may open game
  * @param {PrismaClient | Prisma.TransactionClient} client - Database client
  * @param {{ id: string, visibility: string, seats: { accountId: string }[] }} session - Game
  * @param {string} accountId - Member
@@ -18,7 +18,7 @@ export const mayEnter = async (
   if (session.visibility !== PlayVisibilities.Private) return true
   if (session.seats.some((seat) => seat.accountId === accountId)) return true
 
-  // Called by name, or by all of Memora
+  // Called by name
   const invite = await client.playInvite.findFirst({
     where: { sessionId: session.id, OR: [{ inviteeId: accountId }, { inviteeId: null }] },
     select: { id: true },
@@ -28,7 +28,7 @@ export const mayEnter = async (
 }
 
 /**
- * Running golf game an admin may watch without an invite, unseen & read only
+ * Golf game admin watches without invite
  * @param {{ game: string, status: string }} session - Game
  * @param {boolean} canManage - Holds the Play management right
  * @return {boolean} - Oversight allowed

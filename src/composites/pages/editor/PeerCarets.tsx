@@ -18,15 +18,15 @@ export interface PeerCaretsProps {
 }
 
 /**
- * Other members' carets gliding over the editor, their portrait on top
- * @param {PeerCaretsProps} props - Editor, carets, frame
+ * Members carets over editor
+ * @param {PeerCaretsProps} props - Editor
  * @return {JSX.Element}
  */
 
 export const PeerCarets = ({ editor, awareness, frame }: PeerCaretsProps) => {
   const [carets, setCarets] = useState<PeerCaret[]>([])
 
-  // One measure per frame, whatever moved
+  // One measure per frame
   useEffect(() => {
     let pending = 0
     const measure = () => {

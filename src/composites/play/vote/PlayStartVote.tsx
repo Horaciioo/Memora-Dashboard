@@ -23,7 +23,7 @@ import { PLAY_VOTE, PLAY_VOTE_HUD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
-// Picture a game draws for a card, none keeps the glyph
+// Picture a game draws for card
 export type PlayVoteFace = (step: string, key: string) => ReactNode | null
 
 /**
@@ -60,7 +60,7 @@ const cardsOf = (spec: PlayVoteStepSpec, look: VoteLook, faceOf?: PlayVoteFace):
   })
 
 /**
- * The open vote, one step on screen
+ * The open vote
  * @param {Object} props - Vote
  * @return {JSX.Element}
  */
@@ -96,7 +96,7 @@ const VoteScreen = ({
   )
   if (!spec) return <></>
   const steps = voteRulesOf(game)?.steps(vote.chosen, Object.keys(faces).length) ?? []
-  // Games with a HUD dress the vote in it, over their own ground
+  // HUD games dress vote in it
   const hasHud = PLAY_HUD_SKINS.has(game)
   const look = hasHud ? PLAY_VOTE_HUD : PLAY_VOTE
   const { ground } = PLAY_GAMES.get(game)
@@ -166,9 +166,9 @@ const VoteScreen = ({
 }
 
 /**
- * Launch vote of a game with declared steps: every player picks the main rules
+ * Launch vote steps main rules
  * @param {PlayGameName} game - Game
- * @param {PlayVoteFace} [faceOf] - Pictures the game draws for its cards
+ * @param {PlayVoteFace} [faceOf] - Pictures drawn for cards
  * @return {(props: PlayVoteProps) => JSX.Element | null} - Vote of that game
  */
 

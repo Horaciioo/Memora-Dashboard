@@ -17,7 +17,7 @@ export interface ConnectionsTabProps extends Omit<AccountsSectionProps, 'discord
 }
 
 /**
- * Accounts: how Memora knows you, then the platforms linked to it
+ * Accounts how Memora knows you
  * @param {ConnectionsTabProps} props - Profile & linked platforms
  * @return {JSX.Element}
  */

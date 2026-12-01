@@ -13,7 +13,7 @@ import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import { Availabilities } from '@/utils/constants/organisation/availability'
 
 /**
- * Game invitations of the member: over the dock feed key in Play, on phones elsewhere
+ * Game invitations over dock
  * @param {Object} props - Host
  * @param {boolean} [props.isPlay] - Inside Memora Play
  * @return {JSX.Element | null}
@@ -27,10 +27,10 @@ export const PlayInviteHost = ({ isPlay }: { isPlay?: boolean }) => {
   const isQuiet = useAuthContext().session?.availability === Availabilities.Dnd
 
   if (!invite || isQuiet || isHidden) return null
-  // The hub shows it under the profile card
+  // Hub shows under profile card
   if (isPlay && pathname === ROUTES.play) return null
   if (isPlay) return <PlayInviteBubble key={invite.id} invite={invite} beacon={PLAY_FEED_BEACON} />
-  // Home shows its own box, the rail its notice
+  // Home shows its own box
   if (pathname === ROUTES.dashboard) return null
 
   return <PlayInviteBubble key={invite.id} invite={invite} className={PLAY_INVITE_CALL.phoneOnly} />

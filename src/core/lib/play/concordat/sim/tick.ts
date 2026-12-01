@@ -26,7 +26,7 @@ import type { ConcordatIntent, ConcordatState } from '@/types/games/concordat'
 import { CONCORDAT, CONCORDAT_TICKS_PER_SECOND } from '@/declarations/play/concordat/rules'
 import { ConcordatPhases } from '@/utils/constants/games/concordat'
 
-// Samples kept before the oldest are thinned
+// Samples before oldest are thinned
 const HISTORY_LIMIT = 400
 
 // Nations without land fall
@@ -36,7 +36,7 @@ const eliminateEmpty = (state: ConcordatState): void => {
   }
 }
 
-// Last side standing, domination held or time up
+// Last side standing
 const checkEnd = (state: ConcordatState): void => {
   if (!endReason(state)) return
 
@@ -44,20 +44,20 @@ const checkEnd = (state: ConcordatState): void => {
   emit(state, { tick: state.tick, kind: 'ended', actor: 0, victim: 0, tile: -1 })
 }
 
-// Territory of every nation, kept for the timeline
+// Territory of every nation
 const sampleHistory = (state: ConcordatState): void => {
   if (state.tick % CONCORDAT.history.everyTicks !== 0 && state.phase !== ConcordatPhases.Ended)
     return
 
   state.history.push({ tick: state.tick, tiles: state.players.map((player) => player.tiles) })
-  // An old game thins its first samples instead of growing
+  // Old game thins first samples
   if (state.history.length > HISTORY_LIMIT) {
     state.history = state.history.filter((_, index) => index % 2 === 0)
   }
 }
 
 /**
- * Advance one tick: commands, economy, combat, falls, end
+ * Advance one tick
  * @param {ConcordatState} state - Game
  * @param {ConcordatIntent[]} intents - Commands of this tick
  * @return {Map<ConcordatIntent, string>} - Refusals by command
@@ -70,7 +70,7 @@ export const stepTick = (
   const refused = new Map<ConcordatIntent, string>()
   if (state.phase === ConcordatPhases.Ended) return refused
 
-  // Commands first, in arrival order
+  // Commands first
   for (const intent of intents) {
     const reason = applyIntent(state, intent)
     if (reason) refused.set(intent, reason)
@@ -109,14 +109,14 @@ export const stepTick = (
   runDomination(state)
   checkEnd(state)
   sampleHistory(state)
-  // Economy figures drift all the time, the screens get them every few seconds
+  // Economy figures drift all the time
   if (state.tick % (CONCORDAT_TICKS_PER_SECOND * 5) === 0) state.isSystemsDirty = true
 
   return refused
 }
 
 /**
- * Take the journal lines gathered so far
+ * Take journal lines gathered
  * @param {ConcordatState} state - Game
  * @return {ConcordatState['events']} - Events
  */
@@ -125,7 +125,7 @@ export const drainEvents = (state: ConcordatState): ConcordatState['events'] =>
   state.events.splice(0, state.events.length)
 
 /**
- * Take the tiles changed since the last call
+ * Take tiles changed since call
  * @param {ConcordatState} state - Game
  * @return {number[]} - Tiles
  */

@@ -19,12 +19,12 @@ import { MODVIEW_CHAT } from '@/declarations/ui/variants'
 import type { ChatMessage, ChatModes, Chatter, LiveEmotes } from '@/types/live/chat'
 import { cn } from '@/utils/classnames'
 
-// One row of the menu above the box
+// Menu row above box
 interface MenuEntry {
   key: string
   label: string
   hint: string
-  // Category heading, null for names
+  // Category heading
   group: string | null
   locked: string | null
   // Line once picked
@@ -37,22 +37,22 @@ export interface ChatComposerProps {
   onSend: (text: string, replyToId?: string) => void
   hint: string | null
   gate: GateCheck
-  // Chatters, the latest speakers first
+  // Chatters
   chatters: Chatter[]
   replyTo: ChatMessage | null
   onCancelReply: () => void
-  // Twitch emotes, null while loading or off a real live
+  // Twitch emotes
   emotes: LiveEmotes | null
   modes: ChatModes
   channel: string
-  // Signed-in member, null off a live
+  // Signed-in member
   selfName: string | null
-  // A button line, draft kept
+  // A button line
   onQuickSend: (text: string, replyToId?: string) => void
 }
 
 /**
- * Chat box: the line, the commands & the names offered as it is typed, the reply it answers
+ * Chat box with suggestions
  * @param {ChatComposerProps} props - Composer props
  * @return {JSX.Element}
  */
@@ -80,18 +80,18 @@ export const ChatComposer = ({
   const EmojiIcon = ICONS.emoji
   const [isPickerOpen, setPickerOpen] = useState(false)
 
-  // A command is gated as the gesture it carries
+  // Command gated as its gesture
   const isCommand = draft.trim().startsWith('/')
   const sayGate = isCommand ? { allowed: true, reason: null } : gate({ kind: 'say', text: draft })
-  // Commands stay open where talking is closed
+  // Commands open where talking closed
   const canCommand = gate({ kind: 'ban', chatterId: '', reason: null }).allowed
 
-  // A line written by the panel lands under the cursor
+  // Panel line lands under cursor
   useEffect(() => {
     if (draft.startsWith('/')) inputRef.current?.focus()
   }, [draft])
 
-  // A reply puts the cursor in the box
+  // Reply puts cursor in box
   useEffect(() => {
     if (replyTo) inputRef.current?.focus()
   }, [replyTo])
@@ -141,7 +141,7 @@ export const ChatComposer = ({
     inputRef.current?.focus()
   }
 
-  // The word lands where the cursor stands
+  // Word lands at cursor
   const insert = (text: string) => {
     const input = inputRef.current
     const start = input?.selectionStart ?? draft.length

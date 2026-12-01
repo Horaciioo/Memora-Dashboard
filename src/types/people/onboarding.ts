@@ -2,7 +2,7 @@ import type { FormValues } from '@/types/content/forms'
 import type { IntegrationLinkKindName } from '@/utils/constants/platform/integration'
 
 /**
- * Creator whose banner dresses the public form
+ * Creator whose banner dresses the form
  * @typedef {Object} IntegrationCreator
  * @property {string} id - Creator identifier
  * @property {string} name - Creator name
@@ -46,7 +46,7 @@ export interface LiveInvite {
 }
 
 /**
- * Promotion seat waiting for an admitted candidate
+ * Promotion seat for an admitted candidate
  * @typedef {Object} IntegrationAdmission
  * @property {string} juniorId - Junior seat
  * @property {string} accountId - Pre-generated account
@@ -64,7 +64,7 @@ export interface IntegrationAdmission {
 }
 
 /**
- * Discord identity the server resolved for one link
+ * Discord identity resolved for a link
  * @typedef {Object} IntegrationClaimView
  * @property {string} id - Claim identifier
  * @property {string} discordId - Discord identifier
@@ -84,7 +84,7 @@ export interface IntegrationClaimView {
 }
 
 /**
- * The single link one campaign hands out
+ * Single link of a campaign
  * @typedef {Object} IntegrationLinkView
  * @property {string} id - Link identifier
  * @property {IntegrationLinkKindName} kind - What a submission creates

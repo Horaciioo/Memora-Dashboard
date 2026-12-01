@@ -2,7 +2,7 @@ import { distanceBetween } from '@/core/lib/play/concordat/map'
 import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 /**
- * One rail: the station it reaches & the tiles walked to it, the start left out
+ * Rail station & walked tiles
  * @typedef {Object} ConcordatRail
  */
 
@@ -11,7 +11,7 @@ export interface ConcordatRail {
   line: number[]
 }
 
-// Tiles walked through corner points, each leg straight, the start left out
+// Tiles walked through corner points
 const through = (width: number, corners: [number, number][]): number[] => {
   const tiles: number[] = []
   let [x, y] = corners[0]
@@ -27,7 +27,7 @@ const through = (width: number, corners: [number, number][]): number[] => {
 }
 
 /**
- * Rail path between two tiles: one L at most, over land only, never a zigzag. Null when both elbows touch water
+ * Rail path between tiles over land
  * @param {Uint8Array} terrain - Terrain per tile
  * @param {number} width - Map width
  * @param {number} from - Start tile
@@ -67,14 +67,14 @@ export const railPathOf = (
 }
 
 /**
- * Rails of a factory: the nearest stations in range that a rail can reach
+ * Factory rails to nearest stations
  * @param {Uint8Array} terrain - Terrain per tile
  * @param {number} width - Map width
  * @param {number} factory - Factory tile
  * @param {number[]} stations - Station tiles
  * @param {number} range - Longest rail in tiles
  * @param {number} max - Rails a factory lays
- * @return {ConcordatRail[]} - Rails, nearest first
+ * @return {ConcordatRail[]} - Rails
  */
 
 export const railsOf = (
@@ -100,7 +100,7 @@ export const railsOf = (
 }
 
 /**
- * Corner tiles of a rail, the start included: the points a polyline needs
+ * Corner tiles of a rail
  * @param {number} width - Map width
  * @param {number} from - Start tile
  * @param {number[]} line - Tiles after the start

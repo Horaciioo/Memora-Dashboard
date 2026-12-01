@@ -26,7 +26,7 @@ interface RosterProps {
 }
 
 /**
- * One editable roster inside the team box
+ * Editable roster in team box
  * @param {string} title - Group label
  * @param {WorkPerson[]} people - Current members
  * @param {FieldOption[]} options - People that may be added

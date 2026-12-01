@@ -12,12 +12,12 @@ import type { FieldOption } from '@/types/content/forms'
 import { capitalizeFirstLetter } from '@/utils/format/text/strings'
 
 export interface BirthdayPickerProps {
-  // ISO day once the three parts are chosen, else ''
+  // ISO day once parts chosen
   onChange: (day: string) => void
 }
 
 /**
- * Day, month & year of a birth date, years going far enough back
+ * Day
  * @param {BirthdayPickerProps} props - Handler
  * @return {JSX.Element}
  */

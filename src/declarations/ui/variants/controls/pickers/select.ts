@@ -10,10 +10,10 @@ import { EMPTY_VALUE } from '@/declarations/ui/variants/controls/fields/property
 export const SELECT_MENU_STYLES = {
   trigger:
     'flex min-w-0 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-field-border)] bg-[var(--color-field)] px-3 py-2 text-left text-sm text-[var(--color-on-field)] transition-colors hover:border-[var(--color-field-border-strong)] disabled:pointer-events-none disabled:opacity-60',
-  // No field box, a hover wash only
+  // No field box
   triggerBare:
     'flex min-w-0 items-center gap-2 rounded-[var(--radius-lg)] px-2 py-1.5 text-left text-sm text-[var(--color-ink)] transition-colors hover:bg-[var(--color-hover)] disabled:pointer-events-none disabled:opacity-60',
-  // Arcade field: chip fill like the other play inputs
+  // Arcade field chip fill
   triggerPlay:
     'flex min-h-11 w-full min-w-0 items-center gap-2 rounded-xl bg-play-lift px-3 text-left text-sm font-semibold text-[var(--play-ink)] transition-colors hover:bg-play-press focus-visible:outline-3 focus-visible:outline-[var(--play-key)] disabled:pointer-events-none disabled:opacity-60',
   chevronPlay: 'text-[var(--play-ink-faint)]',
@@ -21,7 +21,7 @@ export const SELECT_MENU_STYLES = {
   // Chevron trails the text
   value: 'flex min-w-0 items-center gap-2 truncate',
   placeholder: `truncate ${EMPTY_VALUE}`,
-  // A real choice in Play, never an empty value
+  // A real choice in Play
   placeholderPlay: 'truncate',
   // Category heading inside the list
   group:
@@ -44,7 +44,7 @@ export const SELECT_MENU_STYLES = {
   optionLabel: 'min-w-0 flex-1 truncate',
   tag: 'shrink-0 text-micro font-bold tracking-wide uppercase',
   check: 'h-4 w-4 shrink-0 text-[var(--color-success)]',
-  // Cell holding the check or the mark
+  // Cell holding check or mark
   lead: 'flex shrink-0 items-center justify-center',
   leadGlyph: 'h-4 w-4',
   // Game logo cell
@@ -52,7 +52,7 @@ export const SELECT_MENU_STYLES = {
   leadPortrait: 'h-6 w-6',
   leadPortraitLarge: 'h-8 w-8',
   empty: 'px-3 py-4 text-center text-xs text-[var(--color-ink-subtle)]',
-  // Inset rule between the clearing entry & the real options
+  // Inset rule before real options
   divider: 'mx-1 my-1 h-px shrink-0 bg-[var(--color-border)]',
   // Pinned link above the options
   action:

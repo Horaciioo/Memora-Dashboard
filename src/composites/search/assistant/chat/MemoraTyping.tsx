@@ -5,7 +5,7 @@ import { ASSISTANT_INTRO_COPY } from '@/declarations/assistant/copy'
 import { ASSISTANT_STYLES, FLOATING_ADD_STYLES } from '@/declarations/ui/variants'
 
 /**
- * Memora's dots while she writes the next line
+ * Memora writing dots
  * @return {JSX.Element}
  */
 

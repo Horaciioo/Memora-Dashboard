@@ -4,7 +4,7 @@ import type {
 } from '@/utils/constants/access/hierarchy'
 
 /**
- * One junior inside a session of the Academy history
+ * One junior in an academy history
  * @typedef {Object} AcademyHistoryJunior
  * @property {string} id - Junior identifier
  * @property {string} name - Display name
@@ -24,7 +24,7 @@ export interface AcademyHistoryJunior {
 }
 
 /**
- * One session of the Academy history with its juniors
+ * One academy session with its juniors
  * @typedef {Object} AcademyHistorySession
  * @property {string} id - Session identifier
  * @property {string} title - Session title
@@ -44,7 +44,7 @@ export interface AcademyHistorySession {
 /**
  * One page of the Academy history
  * @typedef {Object} AcademyHistoryPage
- * @property {AcademyHistorySession[]} sessions - Sessions of the page, newest first
+ * @property {AcademyHistorySession[]} sessions - Sessions of the page
  * @property {{ id: string, label: string }[]} referents - Referents the filter offers
  * @property {boolean} hasMore - Another page follows
  */

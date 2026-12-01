@@ -14,7 +14,7 @@ import type { FieldOption } from '@/types/content/forms'
 import type { LiveStatusName } from '@/utils/constants/live/lives'
 
 /**
- * Load an open live inside the perimeter
+ * Load open live in perimeter
  * @param {string} liveId - Live
  * @param {AccessScope} scope - Viewer perimeter
  * @return {Promise<object>} - Live row with its seats
@@ -32,7 +32,7 @@ const openLiveInScope = async (liveId: string, scope: AccessScope) => {
 }
 
 /**
- * Members a live may be coordinated by, & who is asked now
+ * Members live may be coordinated by
  * @param {string} liveId - Live
  * @param {AccessScope} scope - Viewer perimeter
  * @return {Promise<{ options: FieldOption[], selected: string[] }>} - Choices
@@ -49,14 +49,14 @@ export const readCoordinatorChoices = async (
   )
 
   return {
-    // An Admin is offered on every creator
+    // Admin offered on every creator
     options: options.filter((option) => !option.owners || option.owners.includes(live.youtuberId)),
     selected: live.coordinations.map((seat) => seat.accountId),
   }
 }
 
 /**
- * Replace the Coordinators of an announced or running live
+ * Replace Coordinators of live
  * @param {Object} input - Change
  * @param {string} input.liveId - Live
  * @param {string[]} input.accountIds - Members that coordinate from now on
@@ -81,14 +81,14 @@ export const setLiveCoordinators = async ({
   const added = accountIds.filter((id) => !known.has(id))
   await assertCoordinators(live.youtuberId, added)
 
-  // Dropped seats go, the answers of the others stay
+  // Dropped seats go
   await prisma.liveCoordination.deleteMany({ where: { liveId, accountId: { notIn: accountIds } } })
   await prisma.liveCoordination.createMany({
     data: added.map((accountId) => ({ liveId, accountId })),
     skipDuplicates: true,
   })
 
-  // A new Coordinator joins the roll-call & is asked
+  // New Coordinator joins & is asked
   await prisma.liveMember.createMany({
     data: added.map((accountId) => ({ liveId, accountId })),
     skipDuplicates: true,

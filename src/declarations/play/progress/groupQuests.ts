@@ -13,7 +13,7 @@ export const PlayGroupQuestKinds = {
 export type PlayGroupQuestKind = (typeof PlayGroupQuestKinds)[keyof typeof PlayGroupQuestKinds]
 
 /**
- * One quest the host can open: counted from its start, paid to the members present then
+ * One quest counted from start
  * @typedef {Object} PlayGroupQuestTemplate
  */
 
@@ -28,7 +28,7 @@ export interface PlayGroupQuestTemplate {
 
 const { Together, Words, Wins, Played } = PlayGroupQuestKinds
 
-// Together asks a table shared by two members at least, the others add up each member's feats
+// Table shared by two members
 export const PLAY_GROUP_QUESTS: PlayGroupQuestTemplate[] = [
   {
     key: 'together1',
@@ -73,12 +73,12 @@ export const PLAY_GROUP_QUESTS: PlayGroupQuestTemplate[] = [
 ]
 
 /**
- * Boost a finished quest gives each member present at its start
+ * Boost each member at start gets
  * @type {Record<string, number>}
  */
 
 export const PLAY_GROUP_QUEST_BOOST = {
-  // Extra share on every XP earned in Play
+  // Extra share on Play XP
   percent: 25,
   hours: 24,
 } as const

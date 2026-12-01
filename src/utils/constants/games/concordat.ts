@@ -93,7 +93,7 @@ export const ConcordatSpeeds = {
 
 export type ConcordatSpeedName = (typeof ConcordatSpeeds)[keyof typeof ConcordatSpeeds]
 
-// What kind of power holds the land
+// Power holding the land
 export const ConcordatPowers = {
   Human: 'human',
   Country: 'country',
@@ -320,7 +320,7 @@ export const CONCORDAT_STRIKE_ORDER: readonly ConcordatStrikeKind[] =
   Object.values(ConcordatStrikeKinds)
 
 /**
- * Weapons a host can switch off, in arsenal order
+ * Weapons a host can switch off
  * @type {readonly string[]}
  */
 
@@ -337,12 +337,12 @@ export const CONCORDAT_WEAPONS = [
   'bombHuge',
 ] as const
 
-// Bombs dropped from a silo, no stock
+// Bombs dropped from a silo
 export const CONCORDAT_BOMBS = ['bombSmall', 'bombLarge', 'bombHuge'] as const
 
 export type ConcordatBombName = (typeof CONCORDAT_BOMBS)[number]
 
-// Weapon named on a launch, missing for a plain missile
+// Weapon named on a launch
 export type ConcordatLaunchWeapon = 'shell' | 'rocket' | 'mirv' | ConcordatBombName
 
 export type ConcordatWeaponName = (typeof CONCORDAT_WEAPONS)[number]
@@ -355,7 +355,7 @@ export const ConcordatAirKinds = {
 
 export type ConcordatAirKind = (typeof ConcordatAirKinds)[keyof typeof ConcordatAirKinds]
 
-// Scars the fights leave on the ground
+// Scars left by fights
 export const ConcordatScarKinds = {
   Blast: 'blast',
   Flak: 'flak',

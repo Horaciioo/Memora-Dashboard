@@ -16,10 +16,10 @@ import type { FieldDefinition, FieldIssue, FieldValue, FormValues } from '@/type
 import { cn } from '@/utils/classnames'
 
 /**
- * Earliest moment a date field accepts: the field it can never precede, as a wall clock
+ * Earliest date a field accepts
  * @param {FieldDefinition} field - Field declaration
  * @param {FormValues} values - Current values
- * @return {string | undefined} - Wall clock, none without a bound
+ * @return {string | undefined} - Wall clock
  */
 
 const minOf = (field: FieldDefinition, values: FormValues): string | undefined => {
@@ -29,7 +29,7 @@ const minOf = (field: FieldDefinition, values: FormValues): string | undefined =
 }
 
 /**
- * Tell whether the flag a date field depends on drops its hour
+ * Flag date field drops its hour
  * @param {FieldDefinition} field - Field declaration
  * @param {FormValues} values - Current values
  * @param {FieldDefinition[]} shown - Visible fields
@@ -43,10 +43,10 @@ const locked = (field: FieldDefinition, values: FormValues, shown: FieldDefiniti
   shown.some((candidate) => candidate.name === field.hoursOffWhen)
 
 /**
- * Reason a field is greyed: it waits for another one, or a rule froze it
+ * Reason a field is greyed out
  * @param {FieldDefinition} field - Field declaration
  * @param {FormValues} values - Current values
- * @return {string | null} - Explanation shown on hover, none while the field is free
+ * @return {string | null} - Explanation shown on hover
  */
 
 const blockedBy = (field: FieldDefinition, values: FormValues): string | null => {
@@ -61,11 +61,11 @@ const blockedBy = (field: FieldDefinition, values: FormValues): string | null =>
 }
 
 /**
- * Wrap a greyed control in the bubble telling why
+ * Bubble telling why greyed
  * @param {ReactNode} control - Control drawn
  * @param {FieldDefinition} field - Field declaration
  * @param {FormValues} values - Current values
- * @return {ReactNode} - Control, with its bubble while it is greyed
+ * @return {ReactNode} - Control
  */
 
 const gated = (control: ReactNode, field: FieldDefinition, values: FormValues): ReactNode => {
@@ -110,7 +110,7 @@ const BLOCK_KINDS = [
 ]
 
 /**
- * Field with the prefix & network its chosen option hands down
+ * Prefix & network from chosen option
  * @param {FieldDefinition} field - Field declaration
  * @param {Map<string, FieldDefinition>} byName - Visible fields
  * @param {FormValues} values - Current values
@@ -170,7 +170,7 @@ export const FormRenderer = ({
   const shown = visibleFields(fields, values).map((field) => narrowOptions(field, values))
   const errorOf = (name: string) => issues.find((issue) => issue.field === name)?.message
 
-  // A glyph field is drawn inside the control it decorates
+  // Glyph drawn inside its control
   const attached = new Set(shown.map((field) => field.glyph).filter(Boolean))
   const byName = new Map(shown.map((field) => [field.name, field]))
 

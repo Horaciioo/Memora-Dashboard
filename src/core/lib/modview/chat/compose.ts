@@ -4,7 +4,7 @@ import type { ChatMessage, Chatter } from '@/types/live/chat'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 
 /**
- * Who spoke last, newest first, each once
+ * Who spoke last
  * @param {ChatMessage[]} messages - Chat lines
  * @return {Chatter[]} - Chatters
  */
@@ -24,7 +24,7 @@ export const recentChatters = (messages: ChatMessage[]): Chatter[] => {
 }
 
 /**
- * Word being typed at the end of the line, when it is a name
+ * Word typed at line end
  * @param {string} draft - Line typed
  * @return {{ start: number, query: string, isMention: boolean } | null} - Word & where it starts
  */
@@ -37,7 +37,7 @@ export const nameBeingTyped = (
 
   if (word.startsWith('@')) return { start, query: word.slice(1), isMention: true }
 
-  // The viewer of a command, right after its name
+  // The viewer of a command
   const tokens = draft.trimStart().split(/\s+/)
   const command = tokens[0] ?? ''
   const option = command.startsWith('/') ? findChatCommand(command.slice(1)) : null
@@ -50,8 +50,8 @@ export const nameBeingTyped = (
 }
 
 /**
- * Chatters that fit a typed name, the latest speakers first
- * @param {Chatter[]} chatters - Chatters, latest speakers first
+ * Chatters that fit a typed name
+ * @param {Chatter[]} chatters - Chatters
  * @param {string} query - Letters typed
  * @return {Chatter[]} - Matches
  */
@@ -67,7 +67,7 @@ export const matchChatters = (chatters: Chatter[], query: string): Chatter[] => 
 }
 
 /**
- * Put a chosen name where the word was typed
+ * Chosen name where word typed
  * @param {string} draft - Line typed
  * @param {{ start: number, isMention: boolean }} word - Word replaced
  * @param {Chatter} chatter - Chosen chatter
@@ -81,9 +81,9 @@ export const insertName = (
 ): string => `${draft.slice(0, word.start)}${word.isMention ? '@' : ''}${chatter.login} `
 
 /**
- * Commands that fit what follows the slash, while no space was typed
+ * Commands fitting slash input
  * @param {string} draft - Line typed
- * @return {ChatCommandOption[] | null} - Commands, none when the line is no command start
+ * @return {ChatCommandOption[] | null} - Commands
  */
 
 export const commandsTyped = (draft: string): ChatCommandOption[] | null => {

@@ -7,7 +7,7 @@ import type { LiveHubCreator } from '@/types/live/lives'
 import { formatClock, formatDay } from '@/utils/format/time/dates'
 
 /**
- * Bubble where the creator says its live: frosted when planned, plain on air
+ * Bubble creator live frosted
  * @param {{ creator: LiveHubCreator }} props - Creator
  * @return {JSX.Element}
  */

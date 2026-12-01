@@ -4,10 +4,10 @@ import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 import type { MemberFunction, MemberSummary } from '@/types/people/members'
 
 /**
- * Members laid out inside one creator box
+ * Members laid out in creator box
  * @typedef {Object} ArrangedMembers
- * @property {MemberSummary[]} administration - Admins, then responsables
- * @property {MemberSummary[]} moderators - Everyone else, grouped by function
+ * @property {MemberSummary[]} administration - Admins
+ * @property {MemberSummary[]} moderators - Everyone else
  */
 
 export interface ArrangedMembers {
@@ -15,7 +15,7 @@ export interface ArrangedMembers {
   moderators: MemberSummary[]
 }
 
-// Roles drawn from the list, their access stays whole
+// Roles drawn from the list
 export const UNLISTED_ROLES: MemberRoleName[] = [MemberRoles.Employe]
 
 /**
@@ -27,7 +27,7 @@ export const UNLISTED_ROLES: MemberRoleName[] = [MemberRoles.Employe]
 export const isListedRole = (role: MemberRoleName): boolean => !UNLISTED_ROLES.includes(role)
 
 /**
- * Compare two names the way the list reads them
+ * Compare two names as list reads
  * @param {string} left - One name
  * @param {string} right - Other name
  * @return {number} - Sort order
@@ -36,7 +36,7 @@ export const isListedRole = (role: MemberRoleName): boolean => !UNLISTED_ROLES.i
 const byName = (left: string, right: string): number => left.localeCompare(right, 'fr')
 
 /**
- * Compare two function lists position by position, a member with none comes last
+ * Compare two function lists by position
  * @param {MemberFunction[]} left - Functions in hierarchy order
  * @param {MemberFunction[]} right - Functions in hierarchy order
  * @return {number} - Sort order
@@ -53,7 +53,7 @@ const byFunctions = (left: MemberFunction[], right: MemberFunction[]): number =>
 }
 
 /**
- * Split a box into Administration & moderators, each in reading order
+ * Split a box into Administration & moderators
  * @param {MemberSummary[]} members - Members of one creator
  * @return {ArrangedMembers} - Both sections
  */

@@ -1,7 +1,7 @@
 import { parseInline } from '@/core/lib/markdown/inline'
 import type { BlockNode, InlineNode } from '@/core/lib/markdown/types'
 
-// Opening or closing fence of a code block
+// Opening or closing fence of code
 const FENCE_PATTERN = /^```(\w+)?\s*$/
 const HEADING_PATTERN = /^(#{1,3})\s+(.*)$/
 const QUOTE_PATTERN = /^>\s?(.*)$/
@@ -42,7 +42,7 @@ export const parseMarkdown = (source: string): BlockNode[] => {
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index]
 
-    // Fenced code swallows every line until its closing fence
+    // Fenced code swallows lines to fence
     const fence = FENCE_PATTERN.exec(line)
     if (fence) {
       flush()
@@ -78,7 +78,7 @@ export const parseMarkdown = (source: string): BlockNode[] => {
       continue
     }
 
-    // Consecutive quote lines merge into one block
+    // Consecutive quote lines merge in block
     const quote = QUOTE_PATTERN.exec(line)
     if (quote) {
       flush()
@@ -91,7 +91,7 @@ export const parseMarkdown = (source: string): BlockNode[] => {
       continue
     }
 
-    // Consecutive list items merge into one block
+    // Consecutive list items merge in block
     const bullet = BULLET_PATTERN.exec(line)
     const ordered = ORDERED_PATTERN.exec(line)
     if (bullet || ordered) {

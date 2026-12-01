@@ -8,7 +8,7 @@ export interface ProgressProps {
   max?: number
   tone?: Tone
   label?: string
-  // Halves the track height & drops the caption row
+  // Halves track height & drops caption
   compact?: boolean
   className?: string
 }
@@ -32,7 +32,7 @@ export const Progress = ({
   compact,
   className,
 }: ProgressProps) => {
-  // A malformed bound never renders a broken bar
+  // Malformed bound never breaks the bar
   const bound = max > 0 ? max : 100
   const current = Math.min(Math.max(value, 0), bound)
   const ratio = Math.round((current / bound) * 100)

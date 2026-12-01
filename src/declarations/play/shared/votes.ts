@@ -9,11 +9,11 @@ export interface PlayVoteChoice {
   key: string
   label: string
   hint: string
-  // Glyph on the card, a big number when absent
+  // Glyph on the card
   icon?: IconName
 }
 
-// Cards of an on or off step
+// On or off step cards
 export const onOff = (on: Omit<PlayVoteChoice, 'key'>, off: Omit<PlayVoteChoice, 'key'>) => [
   { key: 'on', ...on },
   { key: 'off', ...off },
@@ -29,13 +29,13 @@ export interface PlayVoteStepSpec {
   title: string
   lead: string
   choices: PlayVoteChoice[]
-  // Card kept when nobody votes, the first by default
+  // Card kept when nobody votes
   initial?: string
-  // Table sizes asking this step, every size by default
+  // Table sizes asking this step
   isAsked?: (seated: number) => boolean
 }
 
-// Words shared by the steps counting rounds
+// Words shared by counting steps
 export const ROUNDS_COPY = {
   title: 'Manches',
   lead: 'Combien de manches ?',
@@ -43,7 +43,7 @@ export const ROUNDS_COPY = {
   hint: (count: number) => `${count} manches pour désigner le gagnant.`,
 }
 
-// Host settings built from the cards chosen
+// Host settings from chosen cards
 export type PlayVoteSettings = (
   chosen: Record<string, string>,
   seated: number

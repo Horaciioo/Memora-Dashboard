@@ -23,7 +23,7 @@ const TURN = 2.39996
 const dummy = new Object3D()
 
 /**
- * Power changing right now on a ball, newest first
+ * Ball power now
  * @param {GolfPowerClock} clock - Power times
  * @param {number} now - Local ms
  * @return {{ power: GolfPowerName, isEnd: boolean, t: number } | null} - Change
@@ -42,7 +42,7 @@ const changeOf = (clock: GolfPowerClock, now: number) => {
 }
 
 /**
- * Squares bursting out of a ball a power lands on, a smaller puff when it wears off, tinted bonus or malus
+ * Squares burst from ball
  * @param {Object} props - Ball & colours
  * @param {RefObject<Group | null>} props.target - Ball drawn
  * @param {RefObject<GolfPowerClock>} props.clockRef - Power times of the ball

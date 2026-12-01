@@ -16,7 +16,7 @@ import { cn } from '@/utils/classnames'
 export interface RailPageNodeProps {
   page: PageSummary
   dnd?: DragAndDrop
-  // Index among the siblings of the list, root rows only
+  // Index among list siblings
   dropIndex?: number
 }
 
@@ -34,7 +34,7 @@ export const RailPageNode = ({ page, dnd, dropIndex }: RailPageNodeProps) => {
   const { trash } = usePageActions()
   const { contextMenu } = useMenu()
 
-  // Trash, then leave if open
+  // Trash
   const trashPage = async () => {
     await trash(page.id)
     if (isActive) router.push(ROUTES.pages)

@@ -169,7 +169,7 @@ export default class QueueManager {
   }
 
   /**
-   * Keep one recurring job on its cron. BullMQ 6 drives repeats through a job scheduler
+   * Recurring job on its cron
    * @param {JobName} name - Queue name
    * @param {string} pattern - Cron pattern
    * @return {Promise<boolean>} - Schedule is in place

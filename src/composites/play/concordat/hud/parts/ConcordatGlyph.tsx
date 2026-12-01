@@ -8,7 +8,7 @@ export interface ConcordatGlyphProps {
 }
 
 /**
- * Pictogram of a building or a missile, in the colour of the text
+ * Building or missile pictogram
  * @param {ConcordatGlyphProps} props - Kind & size
  * @return {JSX.Element}
  */

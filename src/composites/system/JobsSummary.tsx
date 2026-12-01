@@ -9,7 +9,7 @@ export interface JobsSummaryProps {
 }
 
 /**
- * One line per job: last run & failures
+ * Job line last run
  * @param {QueueReport} report - Queue report
  * @return {JSX.Element}
  */

@@ -19,7 +19,7 @@ export interface TaskCheckProps {
 }
 
 /**
- * Check standing in for the emoji of a task, ticked once it is done
+ * Check standing for task emoji
  * @param {string} id - Task identifier
  * @param {boolean} isDone - Stored outcome
  * @param {boolean} enabled - Member may tick it
@@ -55,7 +55,7 @@ export const TaskCheck = ({ id, isDone, enabled }: TaskCheckProps) => {
       className={cn(
         TOGGLE_STYLES.checkbox,
         'mr-2 inline-flex align-middle disabled:cursor-default',
-        // Ticked, only the check is left
+        // Ticked
         done
           ? 'border-transparent bg-transparent text-[var(--color-success)]'
           : TOGGLE_STYLES.checkboxOff

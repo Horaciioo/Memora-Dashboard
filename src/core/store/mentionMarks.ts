@@ -5,7 +5,7 @@ import { create } from 'zustand'
 import type { MentionMark } from '@/types/people/mentions'
 
 /**
- * Mentions found on the open record, & the remarks lit or calmed since
+ * Mentions found on the open record
  * @typedef {Object} MentionMarksStore
  * @property {MentionMark[]} marks - Mentions unseen when the record opened
  * @property {string[]} forced - Remarks lit again by hand

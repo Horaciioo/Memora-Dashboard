@@ -40,7 +40,7 @@ export const TWITCH_EVENT_COPY: {
 }
 
 /**
- * How an account is named in the Accounts section
+ * Account name in Accounts section
  * @type {Record<string, string>}
  */
 
@@ -49,7 +49,7 @@ export const ACCOUNT_NAME_COPY = {
 } as const
 
 /**
- * Copy of the platform accounts in the settings
+ * Copy of platform accounts
  * @type {Record<string, string>}
  */
 
@@ -69,7 +69,7 @@ export const PLATFORM_ACCOUNT_COPY = {
 } as const
 
 /**
- * What the Mod View says when Twitch is out of reach
+ * Mod View offline message
  * @type {Record<string, string>}
  */
 

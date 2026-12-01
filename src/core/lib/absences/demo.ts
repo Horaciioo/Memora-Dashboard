@@ -3,7 +3,7 @@ import { toDayKey } from '@/utils/format/domains/calendar'
 import { addDays } from '@/utils/format/time/days'
 
 /**
- * Days of the example absence, long enough to be worth declaring
+ * Days of the example absence
  * @param {Date} today - Current day
  * @param {number} thresholdDays - Days an absence must exceed
  * @param {AbsenceAutopilot} script - Example played

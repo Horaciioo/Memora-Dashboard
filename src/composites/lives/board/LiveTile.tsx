@@ -11,7 +11,7 @@ import { LIVE_TILE } from '@/declarations/ui/variants'
 import { formatClock, formatDay } from '@/utils/format/time/dates'
 
 /**
- * Live still to come, a compact portrait tile
+ * Live still to come
  * @param {LiveActionsProps} props - Live & its gestures
  * @return {JSX.Element}
  */

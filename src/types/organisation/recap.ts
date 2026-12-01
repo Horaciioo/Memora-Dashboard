@@ -21,7 +21,7 @@ export interface RecapPerson {
 /**
  * Small tally under a beat
  * @typedef {Object} RecapFigure
- * @property {string} key - Figure kind, read in RECAP_FIGURES
+ * @property {string} key - Figure kind
  * @property {number} count - How many
  */
 
@@ -31,7 +31,7 @@ export interface RecapFigure {
 }
 
 /**
- * Something that moved, as a source reports it
+ * Something that moved
  * @typedef {Object} RecapDraft
  * @property {RecapBeatName} beat - Kind of movement
  * @property {NotificationKindName} [alert] - Notification kind behind an alert beat
@@ -107,8 +107,8 @@ export interface RecapThread {
  * @typedef {Object} Recap
  * @property {string} since - ISO start of the window
  * @property {string} until - ISO end of the window
- * @property {boolean} isDemo - Made up, for the dev build
- * @property {boolean} demoAvailable - The dev build can show a made-up one
+ * @property {boolean} isDemo - Made up
+ * @property {boolean} demoAvailable - Dev build shows a made-up one
  * @property {RecapThread[]} threads - Heaviest first
  */
 

@@ -23,7 +23,7 @@ export const AvatarProvider = ({ liveId, children }: { liveId: string; children:
   const book = useMemo(
     () =>
       createAvatarBook(async (ids) => {
-        // One request per batch the server accepts
+        // One request per batch server accepts
         const size = LIVE_SETTINGS.avatarBatchMax
         const parts = await Promise.all(
           Array.from({ length: Math.ceil(ids.length / size) }, (_, index) =>
@@ -42,7 +42,7 @@ export const AvatarProvider = ({ liveId, children }: { liveId: string; children:
 }
 
 /**
- * Picture of a chatter, none until learned
+ * Picture of a chatter
  * @param {string} id - Platform account
  * @return {string | null} - Picture address
  */

@@ -34,8 +34,8 @@ export interface PlayLauncherHeroProps {
 }
 
 /**
- * Full-frame banner turning through the featured games
- * @param {PlayLauncherHeroProps} props - Games, activity & actions
+ * Full banner through featured games
+ * @param {PlayLauncherHeroProps} props - Games
  * @return {JSX.Element | null}
  */
 
@@ -52,7 +52,7 @@ export const PlayLauncherHero = ({
   const PlayIcon = ICONS.playResume
   const StarIcon = ICONS.playStar
 
-  // Next banner once the bar is full
+  // Next banner once bar full
   useEffect(() => {
     if (games.length < 2) return
     const timer = window.setTimeout(
@@ -65,7 +65,7 @@ export const PlayLauncherHero = ({
 
   if (games.length === 0) return null
 
-  // A finger slide turns the banner, the page tabs keep still
+  // A finger slide turns the banner
   const onPointerDown = (event: PointerEvent) => {
     event.stopPropagation()
     pressX.current = event.clientX
@@ -77,7 +77,7 @@ export const PlayLauncherHero = ({
     setIndex((value) => (value + (travel < 0 ? 1 : games.length - 1)) % games.length)
   }
 
-  // Thumbs of the featured games, under the banner on a phone
+  // Thumbs of the featured games
   const strip = games.length > 1 && (
     <div className={PLAY_LAUNCH.strip}>
       {games.map((game, position) => {

@@ -10,13 +10,13 @@ const globalForTimers = globalThis as unknown as {
 
 const timers = (globalForTimers.playTimers ??= new Map())
 
-// Next timed move per game, nothing due before it
+// Next timed move per game
 const settled = (globalForTimers.playSettled ??= new Map())
 
 /**
- * Remember when a game next has something due
+ * Remember game next due
  * @param {string} sessionId - Game
- * @param {Date | null} until - Next deadline, null when unknown
+ * @param {Date | null} until - Next deadline
  * @return {void}
  */
 
@@ -26,7 +26,7 @@ export const markSettled = (sessionId: string, until: Date | null): void => {
 }
 
 /**
- * Game with nothing overdue, a settle would change nothing
+ * Game with nothing overdue
  * @param {string} sessionId - Game
  * @return {boolean} - Up to date
  */
@@ -34,7 +34,7 @@ export const markSettled = (sessionId: string, until: Date | null): void => {
 export const isSettled = (sessionId: string): boolean => (settled.get(sessionId) ?? 0) > Date.now()
 
 /**
- * Run a game's next deadline, replacing the previous one
+ * Run a game's next deadline
  * @param {string} sessionId - Game
  * @param {Date} at - Deadline
  * @param {() => Promise<unknown>} task - Deadline work
@@ -48,7 +48,7 @@ export const scheduleDeadline = (
 ): void => {
   clearDeadline(sessionId)
 
-  // Settling is idempotent, an extra run is harmless
+  // Settling is idempotent
   const timer = setTimeout(
     () => {
       timers.delete(sessionId)
@@ -80,7 +80,7 @@ export const clearDeadline = (sessionId: string): void => {
 }
 
 /**
- * Session timer key, one per kind
+ * Session timer key
  * @param {'idle' | 'away' | 'bot' | 'tick'} kind - Timer kind
  * @param {string} sessionId - Game
  * @return {string} - Key
@@ -100,7 +100,7 @@ export const botTimerKey = (sessionId: string, botId: string): string =>
   `${timerKey('bot', sessionId)}:${botId}`
 
 /**
- * Drop every pending timer of a game
+ * Drop pending timers of game
  * @param {string} sessionId - Game
  * @return {void}
  */

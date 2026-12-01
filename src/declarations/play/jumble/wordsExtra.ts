@@ -1,5 +1,5 @@
 /**
- * More French words to unscramble, merged with the base list
+ * More French words to unscramble
  * @type {readonly string[]}
  */
 

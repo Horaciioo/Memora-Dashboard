@@ -12,7 +12,7 @@ import type { PlayGameName } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
 /**
- * Replay of a finished game & who answered it
+ * Finished game replay answers
  * @typedef {Object} PlayRematchState
  */
 
@@ -21,19 +21,19 @@ export interface PlayRematchState {
   isOpen: boolean
   hostId: string
   answers: { accountId: string; state: 'accepted' | 'pending' | 'declined' }[]
-  // Invitation the reader still has to answer
+  // Invitation reader must answer
   myInviteId: string | null
 }
 
 /**
- * Place of a finished game in its tournament
+ * Finished game tournament place
  * @typedef {Object} PlayTournamentStep
  */
 
 export interface PlayTournamentStep {
   index: number
   gamesCount: number
-  // Next game of the tournament, null after the last
+  // Next game of the tournament
   nextId: string | null
 }
 
@@ -49,7 +49,7 @@ export interface PlayEndActionsProps {
 }
 
 /**
- * End screen actions: replay with the same players, new game, back to the hub
+ * End screen replay & hub
  * @param {PlayEndActionsProps} props - Finished game & its replay
  * @return {JSX.Element}
  */

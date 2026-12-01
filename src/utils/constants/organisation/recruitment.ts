@@ -14,7 +14,7 @@ export const RecruitmentStatuses = {
 export type RecruitmentStatusName = (typeof RecruitmentStatuses)[keyof typeof RecruitmentStatuses]
 
 /**
- * Phases past which a campaign no longer moves
+ * Campaign phases passed
  * @type {RecruitmentStatusName[]}
  */
 
@@ -24,7 +24,7 @@ export const FINISHED_RECRUITMENT_STATUSES: RecruitmentStatusName[] = [
 ]
 
 /**
- * Who carries out a recruitment timeline step
+ * Who carries out a recruitment step
  * @type {Record<string, string>}
  */
 
@@ -37,7 +37,7 @@ export const RecruitmentOwners = {
 export type RecruitmentOwnerName = (typeof RecruitmentOwners)[keyof typeof RecruitmentOwners]
 
 /**
- * Platform an interview script is written for
+ * Platform an interview script targets
  * @type {Record<string, string>}
  */
 

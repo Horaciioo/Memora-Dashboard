@@ -13,7 +13,7 @@ import type { FieldDefinition, FormValues } from '@/types/content/forms'
 import { DiscordIdKinds } from '@/utils/constants/platform/discord'
 
 /**
- * Declarations of the form storing an identifier from an announcement
+ * Form storing announcement identifier
  * @return {FieldDefinition[]} - Fields
  */
 
@@ -36,7 +36,7 @@ export const identifierFields = (): FieldDefinition[] => [
 ]
 
 /**
- * Store an identifier met in a session announcement
+ * Store identifier met in announcement
  * @param {string} sessionId - Session identifier
  * @param {FormValues} values - Parsed body
  * @param {AccessScope} scope - Perimeter
@@ -56,7 +56,7 @@ export const addSessionIdentifier = async (
     discordId: readRequiredText(values, 'discordId'),
     kind,
     name: readRequiredText(values, 'name'),
-    // A waiting role belongs to the creator of the session
+    // Waiting role belongs to session creator
     youtuberId: kind === DiscordIdKinds.RecruitmentRole ? session.youtuberId : null,
   })
 }

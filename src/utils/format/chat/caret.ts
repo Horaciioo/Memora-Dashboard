@@ -1,4 +1,4 @@
-// Styles a mirror copies so its text wraps like the field
+// Styles a mirror copies for wrapping
 const MIRRORED_STYLES = [
   'direction',
   'boxSizing',
@@ -38,7 +38,7 @@ export interface CaretSpot {
 }
 
 /**
- * Where a character of a text field sits in the viewport
+ * Character position in view
  * @param {HTMLTextAreaElement} field - Text field
  * @param {number} index - Character index in the field value
  * @return {CaretSpot} - Viewport spot

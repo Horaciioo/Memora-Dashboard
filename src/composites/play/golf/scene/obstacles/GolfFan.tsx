@@ -51,11 +51,11 @@ export const GolfFan = ({
   const heading = Math.atan2(px, pz)
 
   useFrame((state) => {
-    // A cycling fan shows its zone only while it blows
+    // Cycling fan shows zone while blowing
     if (zone.current) zone.current.visible = isFanBlowing(entry, clock())
     if (!lines.current) return
     for (let index = 0; index < streaks.count; index += 1) {
-      // Each streak crosses the zone then starts over, fading at both ends
+      // Streak crosses zone then resets
       const progress = (state.clock.elapsedTime * streaks.speed + index / streaks.count) % 1
       const along = (progress - 0.5) * (reach - streaks.length)
       const lateral = (((index * 0.618) % 1) - 0.5) * span * streaks.spread
@@ -69,7 +69,7 @@ export const GolfFan = ({
     lines.current.instanceMatrix.needsUpdate = true
   })
 
-  // Zone frame, four sides
+  // Zone frame
   const sides: [number, number, number, number][] = [
     [0, -depth / 2, width, frame.width],
     [0, depth / 2, width, frame.width],

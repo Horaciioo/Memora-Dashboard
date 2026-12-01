@@ -8,11 +8,11 @@ export interface FlaggedTextProps {
   flagged?: string[]
   // Own colour by lowercase word
   tones?: Record<string, string>
-  // Colour of the text of some words
+  // Colour of some words
   inks?: Record<string, string>
 }
 
-// One held word, in its text colour, tinted, or plainly flagged
+// One held word
 const Mark = ({
   part,
   tones,

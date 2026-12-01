@@ -1,5 +1,5 @@
 /**
- * Mails the application can send to a person
+ * Mails the application can send
  * @type {Record<string, string>}
  */
 
@@ -37,5 +37,5 @@ export const MAIL_LIMITS = {
   errorMaxLength: 300,
 } as const
 
-// Shape of an address, the provider has the last word
+// Shape of an address
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/

@@ -26,7 +26,7 @@ const { physics } = GOLF_SETTINGS
 const CONTACT_GAP = 1e-4
 
 /**
- * Walls the substep move crossed, the first one met stops it there
+ * Walls the substep move crossed
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Body
  * @return {number[]} - Walls near the move
@@ -45,7 +45,7 @@ const sweepWalls = (world: GolfWorld, body: GolfBody): number[] => {
   }
   if (!first) return near
 
-  // Back to the contact, a hair off
+  // Back to the contact
   body.x = body.lastX + move[2] * first.t + first.nx * CONTACT_GAP
   body.z = body.lastZ + move[3] * first.t + first.nz * CONTACT_GAP
   const struck = walls[first.index]
@@ -62,7 +62,7 @@ const sweepWalls = (world: GolfWorld, body: GolfBody): number[] => {
 }
 
 /**
- * Rails, cliffs & boxes, sticky walls hold the ball
+ * Rails
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Body
  * @return {void}
@@ -77,7 +77,7 @@ const hitWalls = (world: GolfWorld, body: GolfBody): void => {
     if (!impact) continue
     if (impact > physics.hitSound) world.emit('wall', body.id, impact)
     if (!body.isSticky) continue
-    // Stuck, still falling when flying
+    // Stuck
     body.vx = 0
     body.vz = 0
     if (!body.isAirborne) return halt(body)
@@ -85,7 +85,7 @@ const hitWalls = (world: GolfWorld, body: GolfBody): void => {
 }
 
 /**
- * Bumpers, laid ones worn by each hit
+ * Bumpers
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Body
  * @return {void}
@@ -104,7 +104,7 @@ const hitBumpers = (world: GolfWorld, body: GolfBody): void => {
 }
 
 /**
- * Boost slab a ball just rolled onto
+ * Boost slab ball rolled onto
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Body
  * @return {void}
@@ -156,9 +156,9 @@ const hitTotems = (world: GolfWorld, body: GolfBody, seconds: number): void => {
 const isSolid = (body: GolfBody): boolean => isInPlay(body) && !body.isGhost && !body.isUntouchable
 
 /**
- * Pairs of balls sharing a cell or its neighbours, one at least moving
+ * Balls sharing cell or neighbours
  * @param {GolfBody[]} bodies - Solid balls
- * @return {[GolfBody, GolfBody][]} - Pairs, each once
+ * @return {[GolfBody, GolfBody][]} - Pairs
  */
 
 export const nearPairs = (bodies: GolfBody[]): [GolfBody, GolfBody][] => {
@@ -179,7 +179,7 @@ export const nearPairs = (bodies: GolfBody[]): [GolfBody, GolfBody][] => {
     for (let dc = -1; dc <= 1; dc += 1) {
       for (let dr = -1; dr <= 1; dr += 1) {
         for (const other of cells.get(keyOf(col + dc, row + dr)) ?? []) {
-          // Moving pairs once, by index
+          // Moving pairs once
           if (other === index || (bodies[other].isMoving && other < index)) continue
           pairs.push([body, bodies[other]])
         }
@@ -191,7 +191,7 @@ export const nearPairs = (bodies: GolfBody[]): [GolfBody, GolfBody][] => {
 }
 
 /**
- * Every pair of solid balls, one at least moving
+ * Every pair of solid balls
  * @param {GolfWorld} world - Simulation
  * @return {void}
  */

@@ -10,7 +10,7 @@ import { MENU_STYLES } from '@/declarations/ui/variants'
 import type { MenuItem } from '@/managers/front-end/MenuManager'
 import { cn } from '@/utils/classnames'
 
-// Room kept so the panel never overflows the viewport
+// Room so the panel never overflows
 const EDGE_MARGIN = 12
 
 interface OpenMenuView {
@@ -48,7 +48,7 @@ const useKeepInside = (trigger: unknown) => {
     const node = panel.current
     if (!node) return
 
-    // Rows are taller on touch, measure rather than guess
+    // Rows are taller on touch
     const box = node.getBoundingClientRect()
     const overflow = box.bottom - (window.innerHeight - EDGE_MARGIN)
     if (overflow > 0) node.style.top = `${Math.max(EDGE_MARGIN, box.top - overflow)}px`
@@ -68,14 +68,14 @@ interface MenuRowsProps {
 
 /**
  * Rows of one menu panel
- * @param {MenuRowsProps} props - Items, close & flyout handlers
+ * @param {MenuRowsProps} props - Items
  * @return {JSX.Element}
  */
 
 const MenuRows = ({ items, onClose, onFlyout }: MenuRowsProps) => {
   const Chevron = ICONS.next
 
-  // A separator or a section heading opens a new group
+  // Separator or heading opens a group
   const groups = items.reduce<MenuItem[][]>((all, item) => {
     if (all.length === 0 || item.separatorBefore || item.section) all.push([])
     all[all.length - 1].push(item)

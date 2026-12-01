@@ -46,7 +46,7 @@ export interface LudoTable {
 }
 
 /**
- * Colours still seated, as the rules read them
+ * Colours still seated
  * @param {LudoTable} table - Locked board
  * @return {ChaosSeat[]} - Board
  */
@@ -66,7 +66,7 @@ export const boardOf = ({ seats, session }: LudoTable): ChaosSeat[] =>
  * Colours still racing
  * @param {LudoTable} table - Locked board
  * @param {LudoRow[]} seats - Seats to read
- * @return {LudoRow[]} - Seated, not home
+ * @return {LudoRow[]} - Seated
  */
 
 export const racing = ({ session }: LudoTable, seats: LudoRow[]): LudoRow[] =>
@@ -107,7 +107,7 @@ export const withTable = (
   })
 
 /**
- * Lines of one gesture written, a revision each
+ * Lines of one gesture written
  * @param {LudoTable} table - Locked board
  * @param {LudoLine[]} lines - Lines in order
  * @param {number} [base] - Revision before them
@@ -128,7 +128,7 @@ export const writeLines = async (
 }
 
 /**
- * Seats written where the gesture changed them
+ * Seats written where gesture changed
  * @param {LudoTable} table - Locked board
  * @param {LudoRow[]} seats - Seats afterwards
  * @return {Promise<void>} - Saved
@@ -155,7 +155,7 @@ export const saveSeats = async ({ tx, rows }: LudoTable, seats: LudoRow[]): Prom
 }
 
 /**
- * Turn clock, the moves on screen left to play out first
+ * Turn clock
  * @param {LudoTable} table - Locked board
  * @param {number} steps - Squares walked
  * @param {number} [extraMs] - Beats of effects
@@ -172,7 +172,7 @@ export const clockAfter = ({ settings, now }: LudoTable, steps: number, extraMs 
   )
 
 /**
- * Value stored for a choice waiting, none when empty
+ * Value stored for a choice waiting
  * @param {object | null} pending - Choice
  * @return {Prisma.InputJsonValue | typeof Prisma.DbNull} - Stored value
  */

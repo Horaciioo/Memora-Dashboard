@@ -6,7 +6,7 @@ import type { NexusHandler } from '@/core/services/nexus/handlers/types'
 import { NEXUS_SYSTEM } from '@/declarations/nexus/modulesSettings'
 import { EVENT_ORIGINS } from '@/utils/constants/organisation/events'
 
-// Commands that leave a mark on the system
+// Commands leaving mark on system
 const MARKING = ['access.', 'system.', 'configurations.']
 
 const history: NexusHandler = async (context) => {

@@ -2,13 +2,13 @@ import type { AccessCategoryName } from '@/utils/constants/access/hierarchy'
 import type { RecruitmentOwnerName } from '@/utils/constants/organisation/recruitment'
 import type { FunctionKindName } from '@/utils/constants/organisation/workflow'
 
-// Read by the seed on plain node
+// Read by seed on node
 
 /**
- * Division every member can be ranked in
+ * Division every member ranks in
  * @typedef {Object} FixedDivision
  * @property {string} name - Display name
- * @property {number} rank - Unique rank, also the chevrons on its emblem
+ * @property {number} rank - Unique rank
  * @property {string} summary - Supporting line
  * @property {boolean} leadAssignable - A responsable may assign it
  */
@@ -33,14 +33,14 @@ export const FIXED_DIVISIONS: readonly FixedDivision[] = [
 ]
 
 /**
- * Rank of the division every responsable sits in
+ * Division rank of responsables
  * @type {number}
  */
 
 export const LEAD_DIVISION_RANK = Math.max(...FIXED_DIVISIONS.map((division) => division.rank))
 
 /**
- * Function a member holds under their role
+ * Function under role
  * @typedef {Object} FixedFunction
  * @property {string} name - Display name
  * @property {FunctionKindName} kind - Principal or secondary
@@ -79,11 +79,11 @@ export const FunctionNames = {
   Coordinator: 'Coordinateur de Live',
 } as const
 
-// Secondary functions that open a team picker
+// Secondary functions opening team picker
 export const RECRUITER_FUNCTION = FunctionNames.Recruiters
 export const OBSERVER_FUNCTION = FunctionNames.Observers
 export const REFERENT_FUNCTION = FunctionNames.Referents
-// Holders may be asked to coordinate a live
+// Holders can coordinate a live
 export const COORDINATOR_FUNCTION = FunctionNames.Coordinator
 
 /**
@@ -360,7 +360,7 @@ export interface FixedRecruitmentOutcome {
 }
 
 /**
- * Stable names of the recruitment outcomes, read wherever one is looked up
+ * Stable names of the recruitment outcomes
  * @type {Record<string, string>}
  */
 
@@ -376,7 +376,7 @@ export const OutcomeNames = {
 } as const
 
 /**
- * Outcomes closing an interview with a verdict
+ * Interview closing verdict outcomes
  * @type {readonly string[]}
  */
 
@@ -398,7 +398,7 @@ export const DECISION_OUTCOMES: readonly string[] = [
 ]
 
 /**
- * Outcomes reached once the interview is over
+ * Outcomes once interview is over
  * @type {readonly string[]}
  */
 

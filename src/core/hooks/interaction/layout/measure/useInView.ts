@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from 'react'
 
 /**
- * Tells once an element has come into view
- * @return {[RefObject<HTMLDivElement | null>, boolean]} - Ref to put on the element, whether it was seen
+ * Tells when element came into view
+ * @return {[RefObject<HTMLDivElement | null>, boolean]} - Ref to put on the element
  */
 
 export const useInView = () => {

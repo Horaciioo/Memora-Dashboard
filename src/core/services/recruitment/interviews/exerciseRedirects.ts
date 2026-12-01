@@ -10,7 +10,7 @@ import { EXERCISE_ERROR_PARAM, EXERCISE_ERRORS } from '@/declarations/recruitmen
 import { ErrorCodes } from '@/utils/constants/platform/errors'
 
 /**
- * Build the destination of a refused identity check
+ * Destination of refused identity
  * @param {AppError} error - Caught failure
  * @param {Record<string, string>} params - Dynamic segments
  * @return {Promise<string>} - Exercise path
@@ -24,7 +24,7 @@ export const exerciseFailure = async (
   const ticket = unpackTicket(cookieStore.get(EXERCISE_TICKET_COOKIE)?.value)
   const token = params.token ?? ticket?.token
 
-  // Without a token there is nowhere to go back to
+  // Without token nowhere to go back
   if (!token) return ROUTES.login
 
   const reason =

@@ -13,7 +13,7 @@ const TRANSIENT = new Set([408, 425, 429])
 
 /**
  * Read a push service status code
- * @param {number | null} statusCode - Answer, null when the request never landed
+ * @param {number | null} statusCode - Answer
  * @return {PushOutcome} - Meaning
  */
 

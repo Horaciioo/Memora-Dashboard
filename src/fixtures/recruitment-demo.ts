@@ -2,14 +2,14 @@ import { prisma, fx, fxDiscordId, FIXTURE_PREFIX } from './lib/client.ts'
 import { day, plusMinutes } from './lib/dates.ts'
 import { FIXED_RECRUITMENT_OUTCOMES, OutcomeNames } from '../declarations/reference/fixed.ts'
 
-// Usage: recruitment-demo.ts <sessionId> [viewerAccountId]
+// Usage recruitment-demo session id
 const sessionId = process.argv[2]
 if (!sessionId) throw new Error('Identifiant de session manquant')
 
 const session = await prisma.recruitmentSession.findUnique({ where: { id: sessionId } })
 if (!session) throw new Error(`Session introuvable : ${sessionId}`)
 
-// The viewer, an administrator by default
+// The viewer
 const viewer = process.argv[3]
   ? await prisma.account.findUnique({ where: { id: process.argv[3] } })
   : await prisma.account.findFirst({
@@ -18,7 +18,7 @@ const viewer = process.argv[3]
     })
 if (!viewer) throw new Error('Compte introuvable')
 
-// Fixed outcomes, written as the seed does when the table is empty
+// Fixed outcomes
 for (const [index, outcome] of FIXED_RECRUITMENT_OUTCOMES.entries()) {
   await prisma.recruitmentOutcome.upsert({
     where: { name: outcome.name },
@@ -28,7 +28,7 @@ for (const [index, outcome] of FIXED_RECRUITMENT_OUTCOMES.entries()) {
 }
 const outcomes = new Map((await prisma.recruitmentOutcome.findMany()).map((o) => [o.name, o.id]))
 
-// Moderators who sit beside the viewer, the first one most often
+// Moderators who sit beside the viewer
 const partners = await prisma.account.findMany({
   where: {
     id: { not: viewer.id },
@@ -43,14 +43,14 @@ const pool = ['Procy', 'Procy', 'Procy', 'Florian', 'Shiny', 'Luzrod']
   .filter((entry): entry is (typeof partners)[number] => entry !== undefined)
 if (pool.length === 0) throw new Error('Aucun partenaire trouvé')
 
-// Own rows only, fixtures of an earlier run
+// Own rows only
 const old = await prisma.recruitmentCandidate.findMany({
   where: { sessionId, id: { startsWith: `${FIXTURE_PREFIX}rdemo-` } },
   select: { id: true },
 })
 await prisma.recruitmentCandidate.deleteMany({ where: { id: { in: old.map((o) => o.id) } } })
 
-// The viewer holds a seat of each kind on the session
+// Viewer seat of each kind
 for (const model of ['recruitmentRecruiter', 'recruitmentObserver'] as const) {
   await (prisma[model] as typeof prisma.recruitmentRecruiter).upsert({
     where: { sessionId_accountId: { sessionId, accountId: viewer.id } },
@@ -99,7 +99,7 @@ const REVIEWS = [
   'Très à l’aise, a posé les bonnes questions sur le fonctionnement de l’équipe.',
 ]
 
-// Verdicts given in turn, final decisions mixed in
+// Verdicts given in turn
 const VERDICTS = [
   OutcomeNames.Favorable,
   OutcomeNames.Accepted,
@@ -113,7 +113,7 @@ const VERDICTS = [
   OutcomeNames.Mixed,
 ]
 
-// Interviews per day, six days back to the day after tomorrow
+// Interviews per day
 const PLAN: { offset: number; slots: number }[] = [
   { offset: -6, slots: 2 },
   { offset: -5, slots: 4 },
@@ -134,7 +134,7 @@ for (const { offset, slots } of PLAN) {
     const at = day(offset, 14 + slot, slot % 2 === 0 ? 0 : 30)
     const isPast = offset < 0 || (offset === 0 && slot < 2)
     const partner = pool[index % pool.length]!
-    // Two interviews out of three are led by the viewer, the rest observed
+    // Viewer leads two of three
     const isLed = index % 3 !== 2
     const minutes = 20 + ((index * 7) % 25)
     const started = plusMinutes(at, 2)

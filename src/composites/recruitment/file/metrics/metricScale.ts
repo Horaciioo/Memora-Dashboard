@@ -9,12 +9,12 @@ export const METRIC_TONES: Record<MetricTone, string> = {
   danger: 'var(--color-ring-danger)',
 }
 
-// Round steps between two gridlines, the scale ends on twice the one that fits
+// Round steps between two gridlines
 const STEPS = [1, 2, 5, 10, 20, 50, 100]
 export const GRID_LINES = 2
 
 /**
- * Value shown on a chart, decimals only when there are some
+ * Value shown on a chart
  * @param {number} value - Figure of a day
  * @return {string} - Text to print
  */
@@ -22,7 +22,7 @@ export const GRID_LINES = 2
 export const printed = (value: number): string => String(Math.round(value * 10) / 10)
 
 /**
- * Sum of the parts of each day
+ * Sum of each day parts
  * @param {MetricDay[]} days - Days of a chart
  * @return {number[]} - One total per day
  */
@@ -31,7 +31,7 @@ export const totalsOf = (days: MetricDay[]): number[] =>
   days.map((day) => day.parts.reduce((sum, part) => sum + part.value, 0))
 
 /**
- * Round top of a scale holding a figure
+ * Round scale top figure
  * @param {number} tallest - Biggest figure to draw
  * @return {{ step: number, top: number }} - Gap between lines & the scale end
  */
@@ -43,7 +43,7 @@ export const scaleOf = (tallest: number): { step: number; top: number } => {
 }
 
 /**
- * Colour slot of a day's first part
+ * Day's first part colour
  * @param {MetricDay[]} days - Days of a chart
  * @return {MetricTone} - Tone carrying the chart
  */

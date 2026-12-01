@@ -22,7 +22,7 @@ export interface OffenseBoxProps {
 }
 
 /**
- * First step of the ladder & a quiet note when nothing detects the offence
+ * Ladder first step quiet note
  * @param {Object} props - Offence
  * @param {SanctionOffenseCard} props.offense - Offence
  * @return {JSX.Element}
@@ -101,7 +101,7 @@ export const OffenseBox = ({ offense, canManage, onOpen, onRename, onRemove }: O
     setRenaming(false)
   }
 
-  // A box being renamed holds a field
+  // Box being renamed holds a field
   if (renaming) {
     return (
       <div className={SANCTION_PANEL.card} style={accentVars(gravity.accent)}>

@@ -4,7 +4,7 @@ import { NEXUS_STYLES } from '@/declarations/ui/variants'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 
 /**
- * Value cell, empty in grey italic
+ * Value cell
  * @param {Object} props - Props
  * @param {unknown} props.value - Value
  * @return {JSX.Element}

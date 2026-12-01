@@ -6,7 +6,7 @@ const SLOPE = 0.45
 const TOP = 12
 
 /**
- * Les Trois Toboggans: three tubes meeting round a mushroom, then the six holes
+ * Les Trois Toboggans three tubes
  * @return {GolfHoleLayout} - Hole
  */
 

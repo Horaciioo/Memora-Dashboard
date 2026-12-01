@@ -16,7 +16,7 @@ export const POLL_LIMITS = {
 } as const
 
 /**
- * Durations offered, in minutes
+ * Durations offered
  * @type {readonly number[]}
  */
 

@@ -1,4 +1,4 @@
-/* Naval ground: night sea, a burning glow on the horizon */
+/* Naval night sea horizon glow */
 .play-room:has(.play-sea) {
   background:
     radial-gradient(
@@ -14,7 +14,7 @@
   display: none;
 }
 
-/* Canvas sea, tilted towards the viewer */
+/* Tilted canvas sea */
 .naval-ocean {
   perspective: var(--eye);
 }
@@ -28,7 +28,7 @@
   transition: filter 0.3s ease;
 }
 
-/* Not the viewer's turn: the sea aimed at goes grey */
+/* Off-turn sea goes grey */
 .naval-ocean-dim .naval-ocean-canvas {
   filter: grayscale(0.7) brightness(0.75);
 }
@@ -37,7 +37,7 @@
   animation: naval-callout 1.6s ease-out forwards;
 }
 
-/* Clock: a bar that empties */
+/* Clock bar empties */
 .naval-clock-fill {
   transform-origin: left;
   transform: scaleX(var(--left));
@@ -65,12 +65,12 @@
   animation: naval-call 0.4s ease-out;
 }
 
-/* Melee: sea fades in */
+/* Melee sea fades in */
 .naval-sea-in {
   animation: naval-fade 0.35s ease-out;
 }
 
-/* Result light: brightens on a win, darkens on a loss */
+/* Result light brightens on win */
 .naval-result-glow {
   animation: naval-fade 1.4s ease-out both;
 }
@@ -155,7 +155,7 @@
   }
 }
 
-/* Vote cards: a shot lands, then a second one follows or the turn leaves */
+/* Vote cards in sequence */
 .naval-vote-first {
   transform-box: fill-box;
   transform-origin: center;
@@ -212,7 +212,7 @@
   }
 }
 
-/* Loading scene of Naval: a ship rocking on two sliding waves */
+/* Naval loader ship rocks */
 .play-scene-ship {
   transform-origin: 80px 82px;
   animation: play-scene-ship 2.6s ease-in-out infinite;
@@ -253,7 +253,7 @@
   }
 }
 
-/* Loading chart: the sweep turns, ships blink as it passes */
+/* Chart sweep with blinking ships */
 .naval-sonar-sweep {
   animation: naval-sonar-turn 3.6s linear infinite;
 }

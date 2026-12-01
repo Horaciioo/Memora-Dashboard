@@ -1,5 +1,5 @@
 /**
- * Creator channel cards, side by side
+ * Creator channel cards
  * @type {Record<string, string>}
  */
 

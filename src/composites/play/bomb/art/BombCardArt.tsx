@@ -10,7 +10,7 @@ export interface BombCardArtProps {
 }
 
 /**
- * Game card of Bomb Party, the hub poster reframed
+ * Game card of Bomb Party
  * @param {BombCardArtProps} props - Frame
  * @return {JSX.Element}
  */

@@ -21,7 +21,7 @@ import type { FieldIssue } from '@/types/content/forms'
 import { AcademyStages, ReviewAdvices } from '@/utils/constants/training/academy'
 import type { ReviewAdviceName } from '@/utils/constants/access/hierarchy'
 
-// Look of the button giving each outcome
+// Button look per outcome
 const decisionVariant = (decision: ReviewAdviceName) =>
   decision === ReviewAdvices.Stop
     ? 'danger'
@@ -39,7 +39,7 @@ export interface DecisionPanelProps {
 }
 
 /**
- * Buttons keeping an outcome on a submitted check-in, each behind its confirmation
+ * Buttons keep check-in outcome
  * @param {DecisionPanelProps} props - Check-in & the way to decide it
  * @return {JSX.Element}
  */
@@ -51,11 +51,11 @@ export const DecisionPanel = ({
   decide,
   onDecided,
 }: DecisionPanelProps) => {
-  // Outcome waiting for its confirmation, none when the check-in goes back
+  // Outcome waiting for its confirmation
   const [deciding, setDeciding] = useState<{ decision: ReviewAdviceName | null } | null>(null)
   const labels = PARKOUR_DECISIONS[review.stage] ?? {}
 
-  // A third period asks for its deadline in a drawer
+  // Third period asks deadline in drawer
   const opensThirdPeriod =
     deciding?.decision === ReviewAdvices.Bonus && review.stage === AcademyStages.ReviewFinal
 

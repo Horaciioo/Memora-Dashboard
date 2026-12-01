@@ -5,7 +5,7 @@ import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import type { SanctionPanelName } from '@/utils/constants/live/moderation'
 
 /**
- * Read the creator & the surface a request is about
+ * Creator & surface of a request
  * @param {URLSearchParams} query - Request query
  * @return {{ youtuberId: string, panel: SanctionPanelName }} - Creator & surface
  */

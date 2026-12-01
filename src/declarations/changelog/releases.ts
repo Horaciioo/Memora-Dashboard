@@ -68,7 +68,7 @@ export type ChangelogPage = Extract<(typeof ROUTES)[keyof typeof ROUTES], string
  * @property {ChangelogTag} tag - Category
  * @property {string} text - Reader sentence
  * @property {ChangelogPage} [page] - Concerned page
- * @property {ChangelogAudience} [audience] - Reserved readers, all when empty
+ * @property {ChangelogAudience} [audience] - Reserved readers
  * @property {PermissionName} [permission] - Required to read
  */
 
@@ -86,7 +86,7 @@ export interface ChangelogItem {
  * @property {ChangelogTag} tag - Category
  * @property {ChangelogPage} [page] - Concerned page
  * @property {string} text - Word
- * @property {ChangelogAudience} [audience] - Reserved readers, all when empty
+ * @property {ChangelogAudience} [audience] - Reserved readers
  * @property {PermissionName} [permission] - Required to read
  */
 

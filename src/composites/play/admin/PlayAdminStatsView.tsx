@@ -18,7 +18,7 @@ export interface PlayAdminStatsViewProps {
 }
 
 /**
- * Figures of Play: live, summary, daily activity over a chosen period, share per game, best of the week
+ * Play figures over chosen period
  * @param {PlayAdminStatsViewProps} props - Stats & totals
  * @return {JSX.Element}
  */

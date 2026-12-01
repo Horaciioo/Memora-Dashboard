@@ -145,7 +145,7 @@ export const BACCALAUREAT_SETTINGS = {
       min: 1,
     })
   ),
-  // Tournament lengths offered, rounds per game
+  // Tournament lengths offered
   tournament: {
     games: (Array.isArray(bacTournament.games) ? bacTournament.games : [3, 6, 9]).map(
       (games, index) =>

@@ -1,6 +1,6 @@
 import type { NavalSea } from '@/core/lib/play/naval/settings'
 
-// What laying a fleet reads of a sea
+// What laying fleet reads of sea
 export type NavalLayoutSea = Pick<NavalSea, 'size' | 'fleet' | 'isSpaced'>
 
 /**
@@ -24,7 +24,7 @@ export interface NavalShip {
 // Random source
 export type Rng = () => number
 
-// Tries before a layout is dealt again
+// Tries before layout dealt again
 const PLACE_TRIES = 200
 const DEAL_TRIES = 50
 
@@ -119,7 +119,7 @@ export const isFleetValid = (ships: unknown, sea: NavalLayoutSea): ships is Nava
   )
   if (!isShape) return false
 
-  // The right ships, each once
+  // The right ships
   const lengths = fleet.map((ship) => ship.length).toSorted((a, b) => a - b)
   const wanted = sea.fleet.toSorted((a, b) => a - b)
   const ids = new Set(fleet.map((ship) => ship.id))
@@ -132,13 +132,13 @@ export const isFleetValid = (ships: unknown, sea: NavalLayoutSea): ships is Nava
 }
 
 /**
- * Ship dropped at random where it fits
+ * Ship dropped where it fits
  * @param {number} length - Squares
  * @param {number} id - Place in the fleet
  * @param {NavalShip[]} placed - Ships already placed
  * @param {NavalLayoutSea} sea - Sea
  * @param {Rng} rng - Random source
- * @return {NavalShip | null} - Ship, none when crowded
+ * @return {NavalShip | null} - Ship
  */
 
 const dropShip = (
@@ -164,7 +164,7 @@ const dropShip = (
 }
 
 /**
- * Fleet finished from the ships already placed
+ * Fleet finished from ships placed
  * @param {NavalShip[]} kept - Ships kept
  * @param {NavalLayoutSea} sea - Sea
  * @param {Rng} [rng] - Random source
@@ -177,7 +177,7 @@ export const completeFleet = (
   rng: Rng = Math.random
 ): NavalShip[] => {
   for (let deal = 0; deal < DEAL_TRIES; deal += 1) {
-    // Only the ships that stand, then the missing lengths
+    // Only the ships that stand
     const placed = deal === 0 ? [...kept] : []
     const missing = [...sea.fleet]
     for (const ship of placed) {

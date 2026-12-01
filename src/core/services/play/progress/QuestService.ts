@@ -35,7 +35,7 @@ export interface QuestState extends DailyQuest {
 }
 
 /**
- * Whole page of quests of a player
+ * Whole quest page of player
  * @typedef {Object} QuestBoard
  */
 
@@ -44,7 +44,7 @@ export interface QuestBoard {
   streak: number
   percent: number
   isTodayPlayed: boolean
-  // Last days of the track, oldest first
+  // Last days of the track
   track: { day: string; isPlayed: boolean }[]
   main: QuestState
   sides: QuestState[]
@@ -101,7 +101,7 @@ const readFinished = async (accountId: string, now: Date): Promise<FinishedSeat[
 }
 
 /**
- * Quests of today for a player, with streak & bonus
+ * Quests of today for a player
  * @param {string} accountId - Player
  * @param {Date} [now] - Moment
  * @return {Promise<QuestBoard>} - Board
@@ -151,10 +151,10 @@ export const readQuestBoard = async (accountId: string, now = new Date()): Promi
 }
 
 /**
- * Pay the reward of one finished quest, or the bonus, once
+ * Pay reward of finished quest
  * @param {string} accountId - Player
  * @param {string} slot - Quest slot or the bonus key
- * @return {Promise<number>} - XP paid, 0 when not owed
+ * @return {Promise<number>} - XP paid
  */
 
 export const claimQuest = async (accountId: string, slot: string): Promise<number> => {

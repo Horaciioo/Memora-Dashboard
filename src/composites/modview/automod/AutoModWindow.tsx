@@ -33,20 +33,20 @@ interface Decided {
 
 export interface AutoModWindowProps {
   held: HeldMessage[]
-  // Chat lines, read for the moderator's own badwords
+  // Chat lines
   messages: ChatMessage[]
-  // Acts of the team, where the handled messages are read
+  // Acts of the team
   acts: ModAct[]
   isLit: boolean
   gate: GateCheck
   onAct: ActRunner
   // The queue exists on Twitch only
   hasQueue: boolean
-  // Watch tab beside the queue, the live page keeps it in the sanctions panel
+  // Watch tab beside the queue
   hasWatch?: boolean
   watchlist: Watchlist
   onPick: (chatter: Chatter) => void
-  // Open the viewer behind a handled message
+  // Open viewer behind handled message
   onPickAct: (act: ModAct) => void
   // Name colour of a viewer
   colourOf: (id: string | null | undefined, name: string | null) => string | undefined
@@ -55,7 +55,7 @@ export interface AutoModWindowProps {
 type AutoModTab = 'queue' | 'history' | 'watch'
 
 /**
- * Queue of held messages, with the Surveillance tab beside it
+ * Queue of held messages
  * @param {AutoModWindowProps} props - Window props
  * @return {JSX.Element}
  */
@@ -81,13 +81,13 @@ export const AutoModWindow = ({
   const { preferences } = useModPreferences()
   const tab: AutoModTab = hasQueue ? choice : 'watch'
 
-  // Looking at the tab, or leaving it, reads what is there
+  // Looking at the tab
   const select = (next: AutoModTab) => {
     watchlist.markSeen()
     setChoice(next)
   }
 
-  // One tick a second while a decision is counting down
+  // Tick a second in countdown
   const counting = Object.keys(decided).length > 0
   useEffect(() => {
     if (!counting) return
@@ -102,7 +102,7 @@ export const AutoModWindow = ({
     return () => clearInterval(timer)
   }, [counting])
 
-  // Act, then open the viewer so a sanction needs no search
+  // Act
   const decide = (entry: HeldMessage, approve: boolean) => {
     onAct({ kind: 'automod', heldId: entry.id, approve })
     const time = Date.now()

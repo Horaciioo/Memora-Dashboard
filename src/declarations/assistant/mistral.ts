@@ -26,7 +26,7 @@ export const MISTRAL_SETTINGS = {
     fallback: 8000,
     min: 1000,
   }),
-  // Silence after a refusal of the provider
+  // Silence after provider refusal
   pauseMinutes: readInteger(mistral.pauseMinutes, {
     path: `${PATH}.pauseMinutes`,
     fallback: 15,
@@ -41,7 +41,7 @@ export const MISTRAL_SETTINGS = {
 }
 
 /**
- * Server key, absent keeps Memora local
+ * Server key
  * @return {string | null} - Key or nothing
  */
 

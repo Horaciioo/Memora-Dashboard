@@ -25,7 +25,7 @@ import { cn } from '@/utils/classnames'
 import { formatDay, formatDayRange } from '@/utils/format/time/dates'
 import { formatSpent } from '@/utils/format/domains/modview'
 
-// Sessions previewed before sending to the path tab
+// Sessions previewed before path tab
 const PREVIEW_PARTICIPATION = 3
 
 export interface ParticipantIdentity {
@@ -37,15 +37,15 @@ export interface ParticipantIdentity {
 export interface MemberParticipationProps {
   member: ParticipantIdentity
   participations: Participation[]
-  // Names of the functions the member holds, they decide the tabs
+  // Member functions names
   functions: string[]
-  // Responsable & above take access back or delete archives
+  // Responsables take access or delete archives
   canManageSeats: boolean
   onNavigate: (tab: string) => void
 }
 
 /**
- * Facts under the title of one line
+ * Facts under line title
  * @param {Participation} entry - Session line
  * @return {[string, string][]} - Label & value of each fact
  */
@@ -53,7 +53,7 @@ export interface MemberParticipationProps {
 const factsOf = (entry: Participation): [string, string][] => {
   if (entry.kind === 'academy') {
     return [
-      // A bare list, no label
+      // A bare list
       ['', entry.juniors.join(', ') || MEMBER_COPY.participationJuniorsEmpty],
     ]
   }
@@ -80,9 +80,9 @@ const factsOf = (entry: Participation): [string, string][] => {
 }
 
 /**
- * Seat the unidentified label of a session line stands for
+ * Unidentified session line label
  * @param {Participation} entry - Session line
- * @return {TemporaryKind} - Referent, recruiter, or observer alone
+ * @return {TemporaryKind} - Referent
  */
 
 const seatKindOf = (entry: Participation): TemporaryKind =>
@@ -93,7 +93,7 @@ const seatKindOf = (entry: Participation): TemporaryKind =>
       : 'observer'
 
 /**
- * One session the member took part in, a right click for its seat
+ * Session member took part
  * @param {Object} props - Component props
  * @param {Participation} props.entry - Session line
  * @param {boolean} props.canManageSeats - Viewer may act on the seat
@@ -203,7 +203,7 @@ const ParticipationLine = ({
 /**
  * Sessions a moderator took part in
  * @param {ParticipantIdentity} member - Member the file belongs to
- * @param {Participation[]} participations - Sessions, latest first
+ * @param {Participation[]} participations - Sessions
  * @param {string[]} functions - Names of the functions held
  * @param {boolean} canManageSeats - Viewer may act on the seats
  * @param {(tab: string) => void} onNavigate - Opens another tab
@@ -220,7 +220,7 @@ export const MemberParticipation = ({
   const { isSaving, act } = useSeatActions()
   const [forgetting, setForgetting] = useState<Participation | null>(null)
 
-  // One tab per function held, or per kind of session already joined
+  // One tab per function held
   const tabs = PARTICIPATION_TABS.filter(
     (tab) =>
       tab.functions.some((name) => functions.includes(name)) ||

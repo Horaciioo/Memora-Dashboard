@@ -24,10 +24,10 @@ const AWAITING_PIM = {
 }
 
 /**
- * Read every moderator, a Responsable only reads those below them
+ * Read every moderator
  * @param {AccessScope} scope - Perimeter
  * @param {boolean} [isAdmin] - Viewer sits at admin level
- * @param {MemberRoleName[]} [roles] - Only these levels, whoever asks
+ * @param {MemberRoleName[]} [roles] - Only these levels
  * @return {Promise<MemberSummary[]>} - List rows
  */
 
@@ -86,7 +86,7 @@ export const readMember = async (id: string, canReadNotes = false): Promise<Memb
 
   if (!row) throw notFound()
 
-  // Never queried at all when the reader may not open them
+  // Never queried when reader cannot open
   const notes = canReadNotes
     ? await prisma.accountNote.findMany({
         where: { accountId: id },

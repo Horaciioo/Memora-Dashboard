@@ -5,11 +5,11 @@ import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 const near = new Int32Array(NEIGHBOR_SLOTS)
 
 /**
- * A nation whose land touches no other land: only the sea leads on
+ * Landless nation leads on sea
  * @param {ConcordatMap} map - Map
  * @param {Uint8Array} owner - Owner of every tile
  * @param {number} me - Nation
- * @return {boolean} - True when nothing can be attacked by land
+ * @return {boolean} - True when nothing attacked by land
  */
 
 export const isLandLocked = (map: ConcordatMap, owner: Uint8Array, me: number): boolean => {

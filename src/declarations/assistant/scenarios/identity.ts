@@ -1,5 +1,5 @@
 /**
- * What Memora says to a Responsable when a candidate cannot find their identifier
+ * Memora's identifier help line
  * @type {Record<string, string>}
  */
 

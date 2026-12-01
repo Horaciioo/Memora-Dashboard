@@ -34,7 +34,7 @@ import { ROUTES } from '@/declarations/navigation'
 import { PLAY_SHELL } from '@/declarations/ui/variants'
 
 /**
- * Memora Play room, top bar
+ * Memora Play room
  * @param {Object} props - Room
  * @param {ReactNode} props.children - Play page
  * @param {PlayDockProps} props.dock - Bottom dock data
@@ -64,7 +64,7 @@ export const PlayShell = ({
   const reward = usePlayReward(dock.profile)
   const path = usePathname()
   const isHub = path === ROUTES.play
-  // The administration is a room of its own, sidebar instead of the bar
+  // Administration own room
   const isAdmin = path.startsWith(ROUTES.playAdmin)
   const isLight = usePlayMotionStore((state) => state.isLight)
 

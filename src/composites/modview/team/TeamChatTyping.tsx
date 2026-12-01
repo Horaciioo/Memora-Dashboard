@@ -6,7 +6,7 @@ export interface TeamChatTypingProps {
 }
 
 /**
- * Line telling who is writing, three dots hopping one after the other
+ * Line telling who is writing
  * @param {TeamChatTypingProps} props - Typing props
  * @return {JSX.Element}
  */

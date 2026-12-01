@@ -1,7 +1,7 @@
 import type { PlayGameName, PlayNoticeKindName } from '@/utils/constants/games/play'
 
 /**
- * News waiting for a member: an invitation, a revenge, a followed game
+ * News waiting for a member
  * @typedef {Object} PlayNoticeView
  */
 
@@ -10,9 +10,9 @@ export interface PlayNoticeView {
   kind: PlayNoticeKindName
   sessionId: string
   game: PlayGameName
-  // A call to all of Memora is only closed
+  // Closed call to Memora
   isEveryone: boolean
-  // Who invites, or hosts the followed game
+  // Who invites
   actor: { name: string; avatarUrl: string | null }
   createdAt: string
 }

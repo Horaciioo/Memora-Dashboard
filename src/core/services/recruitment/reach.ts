@@ -6,7 +6,7 @@ import { scopedWhere } from '@/core/services/auth/ScopeService'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 
 /**
- * Narrow a session query to the creators in perimeter, & to the seats held
+ * Narrow session query to creators
  * @param {AccessScope} scope - Perimeter
  * @return {object} - Where clause
  */
@@ -17,12 +17,12 @@ export const sessionScope = (scope: AccessScope) => {
 
   const reach = scopedWhere('recruitmentSession', scope)
 
-  // A seat opens its session whatever the creator
+  // Seat opens session whatever creator
   return scope.seatSessionIds?.length ? { OR: [reach, seated] } : reach
 }
 
 /**
- * Read the session a candidate belongs to, whoever asks
+ * Read session of candidate
  * @param {string} candidateId - Candidate identifier
  * @return {Promise<string>} - Session identifier
  */
@@ -39,7 +39,7 @@ export const candidateSessionId = async (candidateId: string): Promise<string> =
 }
 
 /**
- * Read the session a candidate belongs to
+ * Read session of candidate
  * @param {string} candidateId - Candidate identifier
  * @param {AccessScope} scope - Perimeter
  * @return {Promise<string>} - Session identifier
@@ -60,7 +60,7 @@ export const reachableCandidate = async (
 }
 
 /**
- * Read the session an application belongs to
+ * Read session of application
  * @param {string} candidateId - Candidate identifier
  * @param {AccessScope} scope - Perimeter
  * @return {Promise<string>} - Session identifier
@@ -70,7 +70,7 @@ export const candidateSession = (candidateId: string, scope: AccessScope): Promi
   reachableCandidate(candidateId, scope)
 
 /**
- * Read the session a step belongs to
+ * Read session of step
  * @param {string} stepId - Step identifier
  * @param {AccessScope} scope - Perimeter
  * @return {Promise<string>} - Session identifier
@@ -88,7 +88,7 @@ export const stepSession = async (stepId: string, scope: AccessScope): Promise<s
 }
 
 /**
- * Read a session the viewer may reach
+ * Session viewer may reach
  * @param {string} id - Session identifier
  * @param {AccessScope} scope - Perimeter
  * @return {Promise<{ id: string, youtuberId: string, functionId: string, academySessionId: string | null, opensAt: Date | null }>} - Session anchors

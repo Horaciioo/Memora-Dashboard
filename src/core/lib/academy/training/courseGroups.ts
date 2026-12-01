@@ -3,7 +3,7 @@ import type { CourseCard } from '@/types/training/courses'
 import { TrainingStatuses } from '@/utils/constants/training/courses'
 
 /**
- * Courses of one track under their heading
+ * Courses of track under heading
  * @typedef {Object} CourseGroup
  * @property {'indispensable' | 'secondary'} key - Track gathered
  * @property {string} title - Heading
@@ -19,9 +19,9 @@ export interface CourseGroup {
 }
 
 /**
- * Gather courses under their track, the indispensable ones first
+ * Gather courses under their track
  * @param {CourseCard[]} courses - Catalogue of a member
- * @return {CourseGroup[]} - Tracks that hold at least one course
+ * @return {CourseGroup[]} - Tracks with at least one course
  */
 
 export const groupCourses = (courses: CourseCard[]): CourseGroup[] =>
@@ -40,12 +40,12 @@ export const groupCourses = (courses: CourseCard[]): CourseGroup[] =>
     },
   ].filter((group) => group.list.length > 0)
 
-// A course a member can really take
+// Course member can really take
 const isOpen = (course: CourseCard): boolean =>
   !course.isLocked && !course.isUnavailable && !course.isTour
 
 /**
- * Course a member is on right now: the one started, else the next to take
+ * Course member is on now
  * @param {CourseCard[]} courses - Catalogue of a member
  * @return {CourseCard | null} - Course in course
  */

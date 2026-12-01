@@ -33,7 +33,7 @@ export interface DiscordIdentityStepProps {
 }
 
 /**
- * Identity gate of the integration form — Discord itself proves the account is theirs
+ * Integration form identity gate
  * @param {string} token - Link token
  * @param {IntegrationClaimView | null} claim - Identity the server resolved
  * @param {IntegrationErrorName | null} failure - Why the last attempt was refused
@@ -58,7 +58,7 @@ export const DiscordIdentityStep = ({
     </div>
   )
 
-  // A refused round trip owes the person a reason & a way back in
+  // Refused round trip gives way back
   if (failure) {
     const reason = FAILURE_COPY[failure]
 

@@ -5,7 +5,7 @@ import type { PermissionName } from '@/utils/constants/access/permissions'
 import type { UnbanStatusName } from '@/utils/constants/live/unban'
 
 /**
- * Door a transition goes through, a decision has its own
+ * Door a transition goes through
  * @type {Record<string, string>}
  */
 
@@ -33,11 +33,11 @@ interface UnbanTransition {
 const { Pending, InReview, Accepted, Refused } = UnbanStatuses
 const { Status, Decision } = TransitionGates
 
-// Reopening is the only way back from a decision
+// Reopening is only way back
 const REOPEN: UnbanTransition = { to: InReview, permission: Permissions.UnbanManage, gate: Status }
 
 /**
- * Every allowed move, nothing else exists
+ * Every allowed move
  * @type {Record<UnbanStatusName, UnbanTransition[]>}
  */
 
@@ -53,7 +53,7 @@ export const UNBAN_TRANSITIONS: Record<UnbanStatusName, UnbanTransition[]> = {
 }
 
 /**
- * Whether a request may move from one status to another through a door
+ * Whether request may move by status
  * @param {UnbanStatusName} from - Current status
  * @param {UnbanStatusName} to - Wanted status
  * @param {PermissionHelpers} access - Rights of the caller

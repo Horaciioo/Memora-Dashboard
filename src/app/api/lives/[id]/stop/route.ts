@@ -7,11 +7,11 @@ export const POST = createProtectedRoute({
   permission: Permissions.LiveRead,
   descriptor: { summary: 'Stop moderating a live', tags: ['lives'] },
   handler: async ({ params, session, scope }) => {
-    // Only a live of the member's perimeter
+    // Only a live of member perimeter
     await readLive(params.id, await scope(), session.id, session.permissions)
     await stopStint(params.id, session.id)
 
-    // A null answer reads as a failure client side
+    // Null answer reads as failure
     return { stopped: true }
   },
 })

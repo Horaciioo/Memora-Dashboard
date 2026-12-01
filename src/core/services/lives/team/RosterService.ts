@@ -111,10 +111,10 @@ export const readLiveRoster = async (
 
   return {
     liveId: live.id,
-    // A cancelled live keeps its roll-call frozen
+    // Cancelled live keeps roll-call frozen
     canManage:
       permissions.includes(Permissions.LiveRoster) && live.status !== LiveStatuses.Cancelled,
-    // Who is in the Mod View stays with whoever supervises
+    // Mod View membership stays with supervisor
     connectedIds: Object.keys(arrivals),
     arrivals,
     people: rows.map((row) => ({
@@ -122,7 +122,7 @@ export const readLiveRoster = async (
       name: row.account.displayName,
       avatar: row.account.avatarUrl,
       status: row.status as AttendanceStatusName,
-      // A member changing trade counts for their PIM too
+      // Trade change counts for PIM too
       isJunior: row.account.role === MemberRoles.Junior || row.account.academyJuniors.length > 0,
       isReinforcement: reinforced.has(row.account.id),
       // Planned hours stay with coordinators & Responsables
@@ -134,7 +134,7 @@ export const readLiveRoster = async (
 }
 
 /**
- * Move one convened member on the roll-call
+ * Move convened member on roll-call
  * @param {Object} input - Move
  * @param {string} input.id - Live identifier
  * @param {string} input.accountId - Member moved
@@ -166,7 +166,7 @@ export const moveOnRoster = async ({
   const live = await liveInScope(id, scope)
   if (!live.calendarEventId) throw conflict()
 
-  // Only a convened member holds a seat to move
+  // Convened member holds seat to move
   const row = await prisma.eventAttendance.findUnique({
     where: { eventId_accountId: { eventId: live.calendarEventId, accountId } },
     select: { id: true, respondedAt: true },
@@ -184,7 +184,7 @@ export const moveOnRoster = async ({
 }
 
 /**
- * Record the answer of the viewer to the roll-call of a live, present or only passing by
+ * Record viewer roll-call answer
  * @param {string} id - Live identifier
  * @param {AccessScope} scope - Viewer perimeter
  * @param {string} viewerId - Signed-in member
@@ -201,12 +201,12 @@ export const answerOwnPresence = async (
   hours: { from: Date; to: Date } | null = null
 ): Promise<void> => {
   const live = await liveInScope(id, scope)
-  // Seats only while the live is open
+  // Seats only while live open
   if (!live.calendarEventId || !isOpenLive(live.status as LiveStatusName)) {
     throw conflict(CALENDAR_COPY.rollCallClosed)
   }
 
-  // A member the live did not convene takes a seat by answering
+  // Unconvened member takes seat by answer
   await prisma.eventAttendance.upsert({
     where: { eventId_accountId: { eventId: live.calendarEventId, accountId: viewerId } },
     create: { eventId: live.calendarEventId, accountId: viewerId },

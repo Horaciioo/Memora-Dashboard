@@ -20,7 +20,7 @@ export interface TermsDrawerProps {
 }
 
 /**
- * Blocked or allowed terms in a page drawer
+ * Blocked terms in drawer
  * @param {TermsDrawerProps} props - Drawer props
  * @return {JSX.Element}
  */

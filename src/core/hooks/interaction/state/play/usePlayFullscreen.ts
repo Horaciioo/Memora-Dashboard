@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 import { usePlayStageStore } from '@/core/store/play/playStage'
 
 /**
- * Keep the store in step with the browser screen, handed back when the room closes
+ * Keep store with browser screen
  * @return {void}
  */
 

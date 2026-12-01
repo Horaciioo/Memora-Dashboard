@@ -10,7 +10,7 @@ import type { RecruitmentSummary } from '@/types/organisation/recruitment'
 import { RecruitmentStatuses } from '@/utils/constants/organisation/recruitment'
 
 /**
- * Launch, or start the questions over
+ * Launch
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Lancer or changer
  * @return {Promise<ScenarioMove>} - Next move
@@ -22,9 +22,9 @@ export const recapAnswer: ScenarioStep = async (context, answer) =>
     : { say: [], next: 'askCreator' }
 
 /**
- * Open the recruitment, as a draft
+ * Open the recruitment
  * @param {ScenarioContext} context - Member & data
- * @return {Promise<ScenarioMove>} - Done, or why not
+ * @return {Promise<ScenarioMove>} - Done
  */
 
 export const launch: ScenarioStep = async (context) => {

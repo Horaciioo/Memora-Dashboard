@@ -7,7 +7,7 @@ import { easeOut } from '@/utils/motion'
 /**
  * Camera lean toward a strike
  * @typedef {Object} OceanFollow
- * @property {number} zoom - Scale, one is still
+ * @property {number} zoom - Scale
  */
 
 export interface OceanFollow {
@@ -17,10 +17,10 @@ export interface OceanFollow {
 }
 
 /**
- * Gentle zoom toward the zone struck, eased in then back out
+ * Gentle zoom toward the zone struck
  * @param {OceanFrame} frame - Frame
  * @param {OceanStrike | undefined} playing - First strike on screen
- * @return {OceanFollow | null} - Lean, none at rest
+ * @return {OceanFollow | null} - Lean
  */
 
 export const followOf = (
@@ -33,7 +33,7 @@ export const followOf = (
   const { total, isShort } = playing.timeline
   if (isShort || age < 0 || age > total) return null
 
-  // Ease in, hold, ease out before the end
+  // Ease in
   const lean = Math.min(
     clamp01(age / Math.max(1, inMs)),
     clamp01((total - age) / Math.max(1, outMs))

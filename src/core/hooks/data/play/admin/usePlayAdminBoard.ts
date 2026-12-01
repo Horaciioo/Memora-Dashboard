@@ -10,7 +10,7 @@ import { PLAY_BOARD_ADMIN_COPY as COPY } from '@/declarations/play/admin'
 import type { FieldIssue, FormValues } from '@/types/content/forms'
 
 /**
- * Bulk gestures of the Play admin page
+ * Bulk gestures of Play admin
  * @typedef {Object} PlayAdminBoardActions
  * @property {boolean} isSaving - Gesture in flight
  * @property {FieldIssue[]} issues - Drawer failures
@@ -24,7 +24,7 @@ export interface PlayAdminBoardActions {
 }
 
 /**
- * Drive the bulk gestures, the page refreshed after each
+ * Drive the bulk gestures
  * @return {PlayAdminBoardActions} - State & gestures
  */
 

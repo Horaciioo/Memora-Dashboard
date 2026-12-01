@@ -23,7 +23,7 @@ export interface FloatingWindowState {
 // Browser window
 const viewport = () => ({ width: window.innerWidth, height: window.innerHeight })
 
-// Stored read, storage may be blocked
+// Stored read
 const readStored = (key: string): Rect | null => {
   try {
     return readStoredRect(window.localStorage.getItem(key))
@@ -45,7 +45,7 @@ export const useFloatingWindow = (
   initial: Rect,
   bounds: Bounds
 ): FloatingWindowState => {
-  // Browser only, the window loads after a click
+  // Browser only
   const [rect, setRect] = useState<Rect>(() =>
     fitRect(readStored(storageKey) ?? initial, viewport(), bounds)
   )
@@ -72,7 +72,7 @@ export const useFloatingWindow = (
     }
   }, [storageKey])
 
-  // One pointer drag, whatever it changes
+  // One pointer drag
   const drag = useCallback(
     (event: ReactPointerEvent, change: (start: Rect, dx: number, dy: number) => Rect) => {
       event.preventDefault()
@@ -100,7 +100,7 @@ export const useFloatingWindow = (
 
   const startMove = useCallback(
     (event: ReactPointerEvent) => {
-      // Buttons in the header keep their click
+      // Header buttons keep their click
       if ((event.target as HTMLElement).closest('button')) return
       drag(event, (start, dx, dy) => ({ ...start, x: start.x + dx, y: start.y + dy }))
     },

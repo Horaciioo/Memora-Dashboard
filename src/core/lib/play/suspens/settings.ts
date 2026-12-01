@@ -28,7 +28,7 @@ export const suspensDefaults = (): SuspensGameSettings => ({
 })
 
 /**
- * Stored settings, typed
+ * Stored settings
  * @param {Prisma.JsonValue} stored - Stored settings
  * @return {SuspensGameSettings} - Settings
  */

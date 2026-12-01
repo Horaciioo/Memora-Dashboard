@@ -15,7 +15,7 @@ const { weapons } = CONCORDAT
 export type ConcordatBurstKind = keyof typeof war.bursts
 
 /**
- * Explosion on screen, placed in tiles
+ * Explosion on screen
  * @typedef {Object} ConcordatBurst
  */
 
@@ -30,7 +30,7 @@ export interface ConcordatBurst {
 }
 
 /**
- * Everything the war shows that the rows alone do not give: bursts, mood & the clock
+ * War bursts beyond rows
  * @typedef {Object} ConcordatWarFx
  */
 
@@ -52,7 +52,7 @@ export interface ConcordatWarFx {
 const held = new WeakMap<object, ConcordatWarFx>()
 
 /**
- * War state of a map, created on first use & kept for the whole game
+ * War state of a map
  * @param {ConcordatClientState} client - Game
  * @param {number} land - Land tiles of the map
  * @return {ConcordatWarFx} - State
@@ -82,7 +82,7 @@ export const warOf = (client: ConcordatClientState, land: number): ConcordatWarF
 }
 
 /**
- * Stable value between zero & one from two numbers
+ * Stable value zero to one
  * @param {number} first - Seed
  * @param {number} second - Seed
  * @return {number} - Value
@@ -95,17 +95,17 @@ export const hashOf = (first: number, second: number): number => {
 }
 
 /**
- * Tick of this frame, moved on between two diffs so everything glides
+ * Tick of this frame
  * @param {ConcordatWarFx} fx - State
  * @param {number} now - Clock in milliseconds
- * @return {number} - Tick, fractional
+ * @return {number} - Tick
  */
 
 export const visualTick = (fx: ConcordatWarFx, now: number): number =>
   fx.tickSeen + Math.min(2.6, Math.max(0, (now - fx.tickAt) / CONCORDAT.tickMs))
 
 /**
- * Point of a missile on its arc, in tiles
+ * Missile arc point
  * @param {ConcordatStrikeRow} row - Strike
  * @param {number} progress - Share of the flight
  * @param {number} width - Map width
@@ -129,16 +129,16 @@ export const strikePoint = (
 }
 
 /**
- * Share of a strike flight done at a tick
+ * Strike flight share per tick
  * @param {ConcordatStrikeRow} row - Strike
  * @param {number} tick - Clock
- * @return {number} - Share, zero to one
+ * @return {number} - Share
  */
 
 export const strikeProgress = (row: ConcordatStrikeRow, tick: number): number =>
   Math.min(1, Math.max(0, (tick - row.launchedAt) / Math.max(1, row.impactAt - row.launchedAt)))
 
-// A warhead bursts like a rocket, the carrier never bursts
+// A warhead bursts like a rocket
 const burstKindOf = (kind: ConcordatStrikeRow['kind']): ConcordatBurstKind =>
   kind === 'warhead' || kind === 'bombSmall'
     ? 'rocket'
@@ -161,7 +161,7 @@ const addBurst = (
   if (fx.bursts.length > 60) fx.bursts.shift()
 }
 
-// A strike ends: an air burst when it was shot down, a blast on the ground otherwise
+// Strike ends with air burst
 const endStrike = (
   fx: ConcordatWarFx,
   row: ConcordatStrikeRow,
@@ -188,7 +188,7 @@ const endStrike = (
   )
 }
 
-// Share of the map that burns: the clock, the land taken, scars, shots in the air & fallout
+// Burning map share clock & scars
 const tensionOf = (client: ConcordatClientState, land: number): number => {
   const { mood } = war
   const minutes = Math.max(0, client.tick - client.pickEnd) / (CONCORDAT_TICKS_PER_SECOND * 60)
@@ -210,7 +210,7 @@ const tensionOf = (client: ConcordatClientState, land: number): number => {
 }
 
 /**
- * Follow the rows of the game & turn their changes into bursts, flashes & mood
+ * Game rows turned to bursts
  * @param {ConcordatWarFx} fx - State
  * @param {ConcordatScene} scene - Frame data
  * @return {boolean} - Something still moves
@@ -226,7 +226,7 @@ export const updateWar = (fx: ConcordatWarFx, scene: ConcordatScene): boolean =>
   const vt = visualTick(fx, now)
   scene.tick = vt
 
-  // Strikes: launch flash on appearance, blast on end
+  // Strikes launch flash on appear
   const current = new Map<number, ConcordatStrikeRow>()
   for (const row of client.systems.strikes) {
     current.set(row.id, row)
@@ -246,7 +246,7 @@ export const updateWar = (fx: ConcordatWarFx, scene: ConcordatScene): boolean =>
   fx.strikes = current
   if (fx.seen.size > 400) fx.seen.clear()
 
-  // Aircraft: a hit sparks, a fall before landing bursts
+  // Aircraft hit sparks
   const flying = new Map<number, ConcordatAircraftRow>()
   for (const row of client.systems.aircraft) {
     flying.set(row.id, row)
@@ -271,7 +271,7 @@ export const updateWar = (fx: ConcordatWarFx, scene: ConcordatScene): boolean =>
   const rate = target > fx.tension ? war.mood.rise : war.mood.fall
   fx.tension += (target - fx.tension) * Math.min(1, dt / rate)
 
-  // Bursts age out, the strongest near one sets the shake
+  // Bursts age out
   fx.bursts = fx.bursts.filter((burst) => now - burst.at < war.bursts[burst.kind].ms)
   fx.flashes = fx.flashes.filter((flash) => now - flash.at < war.air.flash.ms)
   fx.shake = 0

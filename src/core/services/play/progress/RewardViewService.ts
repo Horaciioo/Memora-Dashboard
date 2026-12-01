@@ -22,10 +22,10 @@ const ladderOf = (after: number, gained: number): PlayRewardLadder => ({
 })
 
 /**
- * XP screen of a game just finished, for a player who earned some
+ * XP screen of finished game
  * @param {LoadedSession} session - Game
  * @param {string} viewerId - Reader
- * @return {Promise<PlayRewardView | null>} - Screen, null when nothing to show
+ * @return {Promise<PlayRewardView | null>} - Screen
  */
 
 export const readReward = async (

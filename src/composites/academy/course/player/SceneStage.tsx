@@ -27,7 +27,7 @@ interface SceneRunProps extends SceneStageProps {
 }
 
 /**
- * One run: the live goes on while the team talks, then updates
+ * Run live during team talk
  * @param {SceneStageProps} props - Scene
  * @return {JSX.Element}
  */
@@ -42,7 +42,7 @@ const SceneRun = ({
   const hasTalk = conversation.length > 0
   const talk = useChatReplay(conversation.length, hasTalk, ACADEMY_SETTINGS.conversationLineMs)
 
-  // Updates land once the talk is over
+  // Updates land after talk over
   const played = useMemo(() => {
     const talkMs = conversation.length * ACADEMY_SETTINGS.conversationLineMs
     const late = reaction.map((step) => ({ ...step, at: step.at + talkMs }))
@@ -70,7 +70,7 @@ const SceneRun = ({
     </div>
   )
 
-  // Replay sits under the talk it restarts
+  // Replay under the restarted talk
   if (hasTalk)
     return (
       <div className={COURSE_CONVERSATION.layout}>
@@ -91,7 +91,7 @@ const SceneRun = ({
 }
 
 /**
- * Case study stage with its replay button
+ * Case study replay button
  * @param {SceneStageProps} props - Scene
  * @return {JSX.Element}
  */

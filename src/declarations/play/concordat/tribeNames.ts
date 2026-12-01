@@ -1,5 +1,5 @@
 /**
- * Animals that give a tribe its name
+ * Animals naming a tribe
  * @type {string[]}
  */
 
@@ -67,7 +67,7 @@ export const CONCORDAT_TRIBE_BEASTS: string[] = [
 ]
 
 /**
- * Places that tell two tribes of one animal apart, the first is empty
+ * Places telling two tribes apart
  * @type {string[]}
  */
 

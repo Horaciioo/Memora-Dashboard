@@ -11,13 +11,13 @@ import { EXERCISE_STYLES } from '@/declarations/ui/variants'
 
 export interface ExerciseRevealProps {
   exercise: ExerciseKey
-  // Exercises flickering by before the draw lands
+  // Exercises flicker before draw
   shuffle?: ExerciseKey[]
   onDone: () => void
 }
 
 /**
- * Title of the chosen exercise filling the window
+ * Exercise title fills window
  * @param {ExerciseRevealProps} props - Component props
  * @return {JSX.Element}
  */

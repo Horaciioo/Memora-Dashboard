@@ -12,7 +12,7 @@ export interface PlayConceptStep {
 }
 
 /**
- * How each game plays, three short steps
+ * How each game plays
  * @type {Record<PlayGameName, PlayConceptStep[]>}
  */
 

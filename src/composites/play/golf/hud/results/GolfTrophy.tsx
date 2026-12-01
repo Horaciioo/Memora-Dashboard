@@ -14,7 +14,7 @@ const paint = (token: string) => ({ stopColor: `var(--play-golf-gold-${token})` 
 /**
  * Gold trophy gleaming
  * @param {Object} props - Trophy
- * @param {string} [props.className] - Placement, over the scorecard by default
+ * @param {string} [props.className] - Placement
  * @return {JSX.Element}
  */
 

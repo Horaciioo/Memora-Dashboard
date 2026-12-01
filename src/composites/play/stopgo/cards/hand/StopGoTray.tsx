@@ -13,7 +13,7 @@ import { cn } from '@/utils/classnames'
 
 export interface StopGoTrayProps {
   card: StopGoHandCardView
-  // Opponents the card may aim at, undefined when it cannot be played
+  // Opponents the card may aim at
   aims: string[] | undefined
   reason: string
   opponents: StopGoOpponent[]
@@ -25,7 +25,7 @@ export interface StopGoTrayProps {
 }
 
 /**
- * Actions of the chosen card: who to aim at, play, throw away
+ * Chosen card actions
  * @param {StopGoTrayProps} props - Tray
  * @return {JSX.Element}
  */
@@ -57,7 +57,7 @@ export const StopGoTray = ({
   })
   const pickedKey = chosen.join()
 
-  // Rivals on the track answer the same touch
+  // Track rivals answer same touch
   useEffect(() => {
     const { open, close } = useStopGoAimStore.getState()
     if (aimKey)

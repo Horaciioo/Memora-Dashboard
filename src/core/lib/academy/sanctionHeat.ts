@@ -1,4 +1,4 @@
-// Read by the seed on plain node
+// Seed read on plain node
 const MINUTES: Record<string, number> = {
   minute: 1,
   minutes: 1,
@@ -9,10 +9,9 @@ const MINUTES: Record<string, number> = {
 }
 
 /**
- * How hot a sanction is, from the coldest (0, a removal) to the hottest (5, a ban). A note that
- * is not a sanction has no heat
- * @param {string} measure - Name of the measure as the panel writes it
- * @return {number | null} - Heat from 0 to 5, or null
+ * How hot a sanction is
+ * @param {string} measure - Measure name as panel writes
+ * @return {number | null} - Heat from 0 to 5
  */
 
 export const heatOf = (measure: string): number | null => {
@@ -25,6 +24,6 @@ export const heatOf = (measure: string): number | null => {
 
   const minutes = Number(timeout[1]) * MINUTES[timeout[2]!.toLowerCase()]!
 
-  // Up to an hour, up to a day, longer
+  // Up to an hour
   return minutes <= 60 ? 2 : minutes <= 1440 ? 3 : 4
 }

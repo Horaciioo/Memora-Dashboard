@@ -21,8 +21,8 @@ export interface HelixPoll {
  * Poll worth showing above the chat
  * @param {HelixPoll} row - Twitch answer
  * @param {string | null} startedBy - Member who launched it
- * @param {number} now - Current time, milliseconds
- * @return {LivePoll | null} - Poll, none once its results are gone
+ * @param {number} now - Current time
+ * @return {LivePoll | null} - Poll
  */
 
 export const toLivePoll = (
@@ -70,9 +70,9 @@ export const voteShare = (count: number, total: number): number =>
 
 /**
  * Part of the time left
- * @param {string} startedAt - Opening, ISO
- * @param {string} endsAt - Closing, ISO
- * @param {number} now - Current time, milliseconds
+ * @param {string} startedAt - Opening
+ * @param {string} endsAt - Closing
+ * @param {number} now - Current time
  * @return {number} - Between 0 & 1
  */
 
@@ -85,8 +85,8 @@ export const voteTimeLeft = (startedAt: string, endsAt: string, now: number): nu
 
 /**
  * Remaining time as a clock
- * @param {string} endsAt - Closing, ISO
- * @param {number} now - Current time, milliseconds
+ * @param {string} endsAt - Closing
+ * @param {number} now - Current time
  * @return {string} - Minutes & seconds
  */
 

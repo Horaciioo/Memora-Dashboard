@@ -30,7 +30,7 @@ interface Target {
 }
 
 /**
- * Gallery of a creator's pictures: banners, then avatar, then logo
+ * Creator pictures gallery
  * @param {string} youtuberId - Creator identifier
  * @param {CreatorDesign} initial - Pictures resolved server-side
  * @param {boolean} canManage - Viewer may change them

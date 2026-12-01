@@ -6,9 +6,9 @@ import type { ModViewIntent } from '@/types/live/modview'
  * @typedef {Object} ChatCommandOption
  * @property {string} name - Word after the slash
  * @property {string[]} aliases - Other words that mean the same
- * @property {string} usage - Arguments, as shown after the name
+ * @property {string} usage - Arguments
  * @property {string} description - What it does
- * @property {ModViewIntent | null} probe - Gesture the gate is asked about to grey it, null when free
+ * @property {ModViewIntent | null} probe - Gesture the gate is asked about
  */
 
 export interface ChatCommandOption {
@@ -25,7 +25,7 @@ const channelMode = (
 ): ModViewIntent => ({ kind: 'mode', mode, enabled })
 
 /**
- * Commands the chat box understands, in the order the menu lists them
+ * Commands the chat box understands
  * @type {readonly ChatCommandOption[]}
  */
 
@@ -166,7 +166,7 @@ export const CHAT_COMMANDS: readonly ChatCommandOption[] = [
 ]
 
 /**
- * Category of each command, as the menu groups them
+ * Category of each command
  * @type {Record<string, string>}
  */
 
@@ -192,7 +192,7 @@ export const COMMAND_CATEGORY: Record<string, string> = {
   shieldoff: 'Chat',
 }
 
-// Commands that run a poll or a prediction
+// Poll or prediction commands
 export const VOTE_COMMANDS = ['poll', 'endpoll', 'deletepoll', 'prediction'] as const
 
 export type VoteCommandName = (typeof VOTE_COMMANDS)[number]

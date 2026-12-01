@@ -1,5 +1,5 @@
 /**
- * Work waiting for the viewer, beside the information box of a promotion
+ * Work waiting for the viewer
  * @type {Record<string, string>}
  */
 

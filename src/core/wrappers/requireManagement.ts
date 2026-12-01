@@ -4,8 +4,8 @@ import { requirePermission } from '@/core/wrappers/requireUser'
 import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
- * Guard a management page, kept to the Administration
- * @param {PermissionName | PermissionName[]} permission - Permission, or any of them
+ * Guard a management page
+ * @param {PermissionName | PermissionName[]} permission - Permission
  * @return {ReturnType<typeof requirePermission>} - Guarded session
  */
 

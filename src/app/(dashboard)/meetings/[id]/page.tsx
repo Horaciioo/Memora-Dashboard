@@ -21,7 +21,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 import { workFileMetadata } from '@/core/wrappers/workFileMetadata'
 
 /**
- * Name the browser tab after the meeting
+ * Name browser tab after meeting
  * @param {Object} context - Route context
  * @param {Promise<{ id: string }>} context.params - Dynamic segments
  * @return {Promise<Metadata>} - Page metadata

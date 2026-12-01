@@ -5,9 +5,9 @@ import { listInvites } from '@/core/services/play/social/PlayInviteService'
 import type { PlayNoticeView } from '@/types/games/play/notices'
 
 /**
- * Everything waiting for a member in Play
+ * Everything waiting in Play
  * @param {string} accountId - Member
- * @return {Promise<PlayNoticeView[]>} - News, newest first
+ * @return {Promise<PlayNoticeView[]>} - News
  */
 
 export const listNotices = async (accountId: string): Promise<PlayNoticeView[]> => {

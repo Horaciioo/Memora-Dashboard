@@ -4,7 +4,7 @@ import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 import { CROQUIS_BANNER } from '@/declarations/play/croquis/banner'
 
 /**
- * Game card of Croquis, the sketchbook page with its finished rocket
+ * Game card of Croquis
  * @param {object} props - Frame
  * @return {JSX.Element}
  */

@@ -36,14 +36,14 @@ export interface Decision {
 
 const { Pending, InReview, Accepted, Refused } = UnbanStatuses
 
-// A decision is one of these two
+// Decision is one of two
 const OUTCOMES: string[] = [Accepted, Refused]
 
 /**
- * Keep a text within its bound, nothing for a blank one
+ * Keep a text within its bound
  * @param {string | null | undefined} text - Text typed
  * @param {string} field - Field it belongs to
- * @param {string} [blankMessage] - Refusal for a blank text, a blank one is fine without it
+ * @param {string} [blankMessage] - Refusal for a blank text
  * @return {string | null} - Trimmed text
  */
 
@@ -62,7 +62,7 @@ const boundedText = (
 }
 
 /**
- * Take a waiting request in charge, a free one becomes the caller's
+ * Take a waiting request in charge
  * @param {ReviewTarget} target - Request & counter
  * @param {UnbanCaller} caller - Who acts
  * @return {Promise<UnbanRequestDetail>} - Request as it stands now
@@ -88,14 +88,14 @@ export const takeRequest = async (
     caller
   )
   await closeSystemTasks(unbanTaskFragment(row.id), assigneeId)
-  // Only the first look tells the requester, taking it back from a colleague stays silent
+  // Only first look tells requester
   if (row.status === Pending) mailRequester(MailKinds.UnbanTaken, row)
 
   return detail
 }
 
 /**
- * Hand a request back to the waiting line
+ * Request back to waiting line
  * @param {ReviewTarget} target - Request & counter
  * @param {UnbanCaller} caller - Who acts
  * @return {Promise<UnbanRequestDetail>} - Request as it stands now
@@ -126,8 +126,8 @@ export const releaseRequest = async (
 }
 
 /**
- * Whether the move only concerns the caller, anything else is a manager's call
- * @param {string | null} assigneeId - Member wanted, null for nobody
+ * Whether move concerns caller only
+ * @param {string | null} assigneeId - Member wanted
  * @param {UnbanRequest} row - Stored request
  * @param {string} actorId - Member acting
  * @return {boolean} - Concerns the caller alone
@@ -142,8 +142,8 @@ const isOwnMove = (assigneeId: string | null, row: UnbanRequest, actorId: string
 }
 
 /**
- * Whether the caller may put this member in charge
- * @param {string | null} assigneeId - Member wanted, null for nobody
+ * Whether caller may make member charge
+ * @param {string | null} assigneeId - Member wanted
  * @param {UnbanRequest} row - Stored request
  * @param {UnbanCaller} caller - Who acts
  * @return {Promise<void>} - Throws when refused
@@ -164,9 +164,9 @@ const assertCanAssign = async (
 }
 
 /**
- * Put a member in charge of a request, or nobody
+ * Member in charge of request
  * @param {ReviewTarget} target - Request & counter
- * @param {string | null} assigneeId - Member wanted, null for nobody
+ * @param {string | null} assigneeId - Member wanted
  * @param {UnbanCaller} caller - Who acts
  * @return {Promise<UnbanRequestDetail>} - Request as it stands now
  */
@@ -183,7 +183,7 @@ export const assignRequest = async (
   const detail = await writeVersioned(
     {
       ...target,
-      // A new cycle, so the ones who lost it find it again if it comes back
+      // A new cycle
       data: { assigneeId, cycle: { increment: 1 } },
       event: journalEvent(
         'UnbanAssigned',
@@ -248,7 +248,7 @@ export const decideRequest = async (
         decidedById: caller.actorId,
         statusChangedAt: now,
       },
-      // The answer to the requester never enters the journal
+      // Requester answer never enters journal
       event: journalEvent(
         'UnbanDecided',
         outcome === Accepted ? 'accepté' : 'refusé',
@@ -266,7 +266,7 @@ export const decideRequest = async (
 }
 
 /**
- * Reopen a decided request, the reason stays in the journal
+ * Reopen a decided request
  * @param {ReviewTarget} target - Request & counter
  * @param {string} reason - Why it is reopened
  * @param {UnbanCaller} caller - Who acts
@@ -317,7 +317,7 @@ export const reopenRequest = async (
 }
 
 /**
- * Confirm the ban was lifted on Discord, a second call changes nothing
+ * Confirm Discord lifted ban
  * @param {ReviewTarget} target - Request & counter
  * @param {UnbanCaller} caller - Who acts
  * @return {Promise<UnbanRequestDetail>} - Request as it stands now

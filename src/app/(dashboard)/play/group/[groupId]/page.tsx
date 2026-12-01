@@ -14,7 +14,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 export const metadata: Metadata = { title: PLAY_GROUP_COPY.title }
 
 /**
- * One group as a full page: chat, games, members
+ * Group as a full page
  * @param {Object} props - Route
  * @param {Promise<{ groupId: string }>} props.params - Group id
  * @return {Promise<JSX.Element>} - Group room

@@ -81,7 +81,7 @@ export const AppShell = ({
       <RailSlotProvider>
         <BrandSplash />
         <PlayEntry />
-        {/* A visit reset on the server starts over, a visit under way is left alone */}
+        {/* Visit reset from server */}
         <TourProvider key={String(tour !== null && !tour.isIntroSeen)} initial={tour}>
           <AppShellFrame
             unreadCount={unreadCount}

@@ -24,7 +24,7 @@ export interface StackedBarsProps {
 }
 
 /**
- * Bars stacked by family, one per slice of the live
+ * Bars stacked by family
  * @param {StackedColumn[]} columns - Slices
  * @param {string} title - Spoken name
  * @param {string} unit - Count word

@@ -7,7 +7,7 @@ import { DATE_LOCALE } from '@/declarations/ui/dates'
  * Word ready to be played
  * @typedef {Object} CroquisWord
  * @property {string} word - Comparable form
- * @property {string} display - Written form, accents kept
+ * @property {string} display - Written form
  */
 
 export interface CroquisWord {
@@ -19,16 +19,16 @@ export interface CroquisWord {
 const ARTICLES = new Set(['le', 'la', 'les', 'l', 'un', 'une', 'des', 'du', 'de', 'd'])
 
 /**
- * Comparable form of a word or a guess, ligatures opened
+ * Comparable form of word or guess
  * @param {string} text - Written text
- * @return {string} - Lowercase, unaccented, single spaced
+ * @return {string} - Lowercase
  */
 
 export const comparable = (text: string): string =>
   normalizeWord(text.replaceAll('œ', 'oe').replaceAll('Œ', 'oe').replaceAll('æ', 'ae'))
 
 /**
- * Guess that finds the word: same letters, an article or the spaces ignored
+ * Guess finding word same letters
  * @param {string} guess - Typed text
  * @param {string} word - Comparable answer
  * @return {boolean} - Found
@@ -42,7 +42,7 @@ export const isMatch = (guess: string, word: string): boolean => {
 }
 
 /**
- * Letters of each part of a written word, what the guessers see as slots
+ * Letters of each part of word
  * @param {string} display - Written word
  * @return {number[]} - Letters per part
  */
@@ -66,7 +66,7 @@ const poolOf = (level: CroquisLevel): CroquisWord[] =>
  * Unplayed word of a level
  * @param {CroquisLevel} level - Difficulty
  * @param {Set<string>} used - Comparable words already played
- * @param {() => number} [random] - Source in [0, 1)
+ * @param {() => number} [random] - Source from zero to one
  * @return {CroquisWord} - Word
  */
 
@@ -85,7 +85,7 @@ export const drawWord = (
 /**
  * Items in a random order
  * @param {T[]} items - Items
- * @param {() => number} [random] - Source in [0, 1)
+ * @param {() => number} [random] - Source from zero to one
  * @return {T[]} - Shuffled copy
  */
 
@@ -101,11 +101,11 @@ export const shuffle = <T>(items: T[], random: () => number = Math.random): T[] 
 }
 
 /**
- * Points of a player who found the word
+ * Points of player who found word
  * @param {Object} input - Find
  * @param {number} input.elapsedMs - Time since the round opened
  * @param {number} input.totalMs - Time of the round
- * @param {number} input.rank - Place among the finders, from one
+ * @param {number} input.rank - Place among the finders
  * @return {number} - Points
  */
 
@@ -125,7 +125,7 @@ export const pointsOf = ({
 }
 
 /**
- * Points of the drawer for a round
+ * Points of drawer for round
  * @param {number} solvers - Players who found the word
  * @param {number} guessers - Players who could find it
  * @return {number} - Points
@@ -139,7 +139,7 @@ export const drawerPointsOf = (solvers: number, guessers: number): number => {
 }
 
 /**
- * Time of an answer with one decimal, French style
+ * Answer time with one decimal
  * @param {number} ms - Milliseconds
  * @return {string} - Seconds
  */

@@ -7,7 +7,7 @@ import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { REALTIME_OPS } from '@/declarations/system/infrastructure/realtime'
 
 /**
- * Send one move, through the socket when open, the board then pushed back
+ * Send one move
  * @param {string} sessionId - Game
  * @param {Record<string, unknown>} body - Move
  * @return {Promise<boolean>} - Played

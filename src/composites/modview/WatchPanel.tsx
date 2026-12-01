@@ -19,7 +19,7 @@ export interface WatchPanelProps {
 }
 
 /**
- * Lines of the viewers under watch, apart from the chat
+ * Lines of the viewers under watch
  * @param {WatchPanelProps} props - Panel props
  * @return {JSX.Element}
  */

@@ -17,7 +17,7 @@ export interface PlayLauncherTileProps {
   game: PlayGameName
   playable: boolean
   live?: PlayGameLive
-  // Extra XP percent while featured, null off the banner
+  // Extra XP percent while featured
   boost: number | null
   isFavorite: boolean
   onOpen: () => void
@@ -26,7 +26,7 @@ export interface PlayLauncherTileProps {
 }
 
 /**
- * Library tile: art, live tag, star, a play key on hover, a click opens the details
+ * Library tile art & key
  * @param {PlayLauncherTileProps} props - Game & actions
  * @return {JSX.Element}
  */

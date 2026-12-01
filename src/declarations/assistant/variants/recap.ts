@@ -1,5 +1,5 @@
 /**
- * Ways Memora opens & closes the recap, drawn so it never opens the same way twice
+ * Ways Memora opens & closes the recap
  * @type {Record<string, readonly string[]>}
  */
 
@@ -17,13 +17,13 @@ export const RECAP_VARIANTS = {
     'C’est calme de ton côté, je n’ai rien à te raconter pour le moment.',
     'Tu n’as rien loupé, promis.',
   ],
-  // Said from her button when the member is not on her page
+  // Said from button when off page
   waiting: [
     'Hey, j’ai des nouvelles pour toi dans Memora Intelligence.',
     'Coucou ! Passe me voir, il s’est passé des choses.',
     'Quand tu as une minute, viens, je te raconte.',
   ],
-  // What Memora says on a card, by what she can do for the member
+  // What Memora says on a card
   cardTask: [
     'Tu veux que je la marque faite ?',
     'Si c’est réglé, je peux la cocher pour toi.',
@@ -46,7 +46,7 @@ export const RECAP_VARIANTS = {
   ],
 } as const
 /**
- * Hellos opening the recap, the evening ones from one hour until the morning
+ * Hellos opening the recap
  * @type {{ morningFrom: number, eveningFrom: number, day: readonly string[], evening: readonly string[] }}
  */
 

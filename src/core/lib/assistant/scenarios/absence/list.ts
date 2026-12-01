@@ -9,7 +9,7 @@ import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import type { ScenarioChoice, ScenarioStep } from '@/types/organisation/scenario'
 import { capitalizeFirstLetter, fillTemplate } from '@/utils/format/text/strings'
 
-// Next gestures, the ones that need an absence only when there is one
+// Next gestures
 const menuOf = (hasAbsence: boolean): ScenarioChoice[] => [
   { value: 'create', label: COPY.menuCreate },
   ...(hasAbsence
@@ -71,7 +71,7 @@ export const menuAnswer: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * Oui to a creation offered after an empty edit
+ * Oui to creation after empty edit
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Oui or non
  * @return {Promise<ScenarioMove>} - Next move

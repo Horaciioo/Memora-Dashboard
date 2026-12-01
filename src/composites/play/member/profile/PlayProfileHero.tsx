@@ -16,8 +16,8 @@ export interface PlayProfileHeroProps {
 }
 
 /**
- * Profile card: portrait, level progress, gestures, & the figures worth showing
- * @param {PlayProfileHeroProps} props - Totals, player, presence, gestures
+ * Profile card figures
+ * @param {PlayProfileHeroProps} props - Totals
  * @return {JSX.Element}
  */
 
@@ -28,7 +28,7 @@ export const PlayProfileHero = ({ totals, player, badge, actions }: PlayProfileH
   const rate = Math.round(
     (totals.winRate ?? (totals.played ? totals.wins / totals.played : 0)) * 100
   )
-  // Zeroes say nothing: only what exists is shown
+  // Zeroes show only existing items
   const stats = [
     { label: PLAY_HUB_COPY.statPlayed, value: totals.played },
     { label: PLAY_HUB_COPY.recordWins, value: totals.wins },

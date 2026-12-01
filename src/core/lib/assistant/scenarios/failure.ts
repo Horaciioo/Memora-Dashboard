@@ -18,7 +18,7 @@ export const failure = (error: unknown): ScenarioMove => ({
 })
 
 /**
- * Line of a failure met in a chat
+ * Failure line met in chat
  * @param {unknown} error - Thrown error
  * @return {string} - Readable line
  */

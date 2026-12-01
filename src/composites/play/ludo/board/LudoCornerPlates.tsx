@@ -12,7 +12,7 @@ export interface LudoCornerPlatesProps extends Omit<LudoPlatesProps, 'className'
 }
 
 /**
- * Each player beside their colour, around the board
+ * Each player beside their colour
  * @param {LudoCornerPlatesProps} props - Players
  * @return {JSX.Element}
  */

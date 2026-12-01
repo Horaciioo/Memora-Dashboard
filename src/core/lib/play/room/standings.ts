@@ -6,7 +6,7 @@ import type { PlayOutcomeName } from '@/utils/constants/games/play'
  * @typedef {Object} PlayStanding
  * @property {string} accountId - Player
  * @property {number} score - Total
- * @property {number} rank - Place, ties shared
+ * @property {number} rank - Place
  * @property {PlayOutcomeName} outcome - Outcome
  */
 
@@ -21,7 +21,7 @@ export interface PlayStanding {
  * Rank players by score
  * @param {Map<string, number>} scores - Score per player
  * @param {Set<string>} [gone] - Players who left
- * @return {PlayStanding[]} - Standings, best first
+ * @return {PlayStanding[]} - Standings
  */
 
 export const rankScores = (

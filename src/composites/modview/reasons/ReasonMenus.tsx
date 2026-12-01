@@ -14,8 +14,8 @@ export interface ReasonMenusProps {
 }
 
 /**
- * Every reason in one menu, the panel ones in another
- * @param {ReasonMenusProps} props - Sanction, value & pick handler
+ * Every reason in one menu
+ * @param {ReasonMenusProps} props - Sanction
  * @return {JSX.Element}
  */
 

@@ -7,7 +7,7 @@ export interface SkeletonProps {
 }
 
 /**
- * Placeholder sized like the real content it stands in for
+ * Placeholder sized like real content
  * @param {SkeletonShape} shape - Name of the shape to render
  * @param {string} [className] - Extra classes merged onto the placeholder
  * @return {JSX.Element}
@@ -24,7 +24,7 @@ export interface SkeletonListProps {
 }
 
 /**
- * Stacks several skeletons of the same shape with vertical spacing
+ * Stacked skeletons with spacing
  * @param {SkeletonShape} shape - Shape repeated for every row
  * @param {number} [rows] - Number of placeholders to render
  * @param {string} [className] - Extra classes merged onto the stack

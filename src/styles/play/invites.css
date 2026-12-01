@@ -1,4 +1,4 @@
-/* Invitation popups, arcade night in the game colour, light ink whatever the room */
+/* Invitation popups in arcade night */
 .play-invite {
   --play-ink: #ffffff;
   --play-ink-soft: rgb(236 232 255 / 0.72);
@@ -17,7 +17,7 @@
     0 1.2rem 2.6rem rgb(0 0 0 / 0.38);
 }
 
-/* Game scene behind the head of the bubble, fading into the card */
+/* Game scene fades into card */
 .play-invite-art {
   mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
   opacity: 0.85;
@@ -81,7 +81,7 @@
   }
 }
 
-/* Setup sheet: dark lobby whatever the theme, glow of the game colour */
+/* Dark setup sheet & glow */
 .play-setup {
   --color-ink: #ffffff;
   --color-ink-subtle: rgb(255 255 255 / 0.62);

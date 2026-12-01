@@ -9,7 +9,7 @@ import type { PlayLobbyCard } from '@/types/games/play/lobby'
 /**
  * What the home shows about Play
  * @typedef {Object} HomePlay
- * @property {PlayLobbyCard[]} tables - Games being played or waiting, running first
+ * @property {PlayLobbyCard[]} tables - Games being played or waiting
  * @property {PlayHistoryEntry[]} recent - Latest games of the reader
  * @property {PlayLeader[]} leaders - Top of the level ranking
  */
@@ -21,9 +21,9 @@ export interface HomePlay {
 }
 
 /**
- * Latest happenings on Play for the home
+ * Latest Play happenings for home
  * @param {string} accountId - Reader
- * @return {Promise<HomePlay>} - Tables, games & leaders
+ * @return {Promise<HomePlay>} - Tables
  */
 
 export const readHomePlay = async (accountId: string): Promise<HomePlay> => {

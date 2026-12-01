@@ -12,7 +12,7 @@ import { ASSISTANT_COPY } from '@/declarations/assistant/copy'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import { instantToWall } from '@/utils/format/time/zone'
 
-// A gap under this share is not worth a word
+// Gap under share not worth word
 const GAP_NOTICEABLE = 0.1
 
 /**
@@ -46,7 +46,7 @@ const sentenceOf = (measure: StatMeasureDef, value: number, period: string): str
 }
 
 /**
- * Word on the gap with the window before, none while it stays small
+ * Word on gap with window before
  * @param {number} value - This window
  * @param {number} before - Window before
  * @return {string | null} - Sentence or nothing
@@ -64,7 +64,7 @@ const gapOf = (value: number, before: number): string | null => {
 }
 
 /**
- * Tell one figure of the member, never beyond the right of the page that shows it
+ * Tell one figure of the member
  * @type {Resolver}
  */
 
@@ -77,7 +77,7 @@ export const resolveStats: Resolver = async (context) => {
     ({ measure }) => !measure.permission || access.can(measure.permission)
   )
 
-  // The measure named, or the one the member picked after a question
+  // The measure named
   const ranked = rankNamed(tokenize(request.text), entries)
   const top = ranked.filter(({ score }) => score === ranked[0]?.score)
   const picked = entries.find(({ id }) => id === request.filled.topic)

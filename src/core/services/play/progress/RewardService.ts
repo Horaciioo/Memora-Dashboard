@@ -23,7 +23,7 @@ import { PlayStatuses } from '@/utils/constants/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Game long & crowded enough to pay XP
+ * Long crowded game pays XP
  * @param {LoadedSession} session - Game
  * @param {number} seconds - Duration
  * @return {boolean} - Rewarded
@@ -76,7 +76,7 @@ const winnersOf = async (
 }
 
 /**
- * Write ranks, outcomes, XP & totals of a finished game
+ * Write ranks
  * @param {Prisma.TransactionClient} tx - Transaction
  * @param {LoadedSession} session - Game
  * @param {Map<string, Record<string, number>>} extra - Game counters
@@ -96,16 +96,16 @@ const writeResults = async (
   const gone = new Set(seats.filter((seat) => !isPresent(seat)).map((seat) => seat.accountId))
   const standings = rankScores(new Map(seats.map((seat) => [seat.accountId, seat.score])), gone)
 
-  // Tournament games pay at the end of the tournament
+  // Tournament games pay at tournament end
   const pays =
     !session.tournamentId && isRewarded(session, seconds) && (await isFeatureOn('play.xp'))
-  // A first game on this game pays more
+  // First game on game pays more
   const veterans = await veteransOf(
     tx,
     session.game,
     standings.map((entry) => entry.accountId)
   )
-  // A first win on this game pays more still
+  // First win on game pays more
   const winners = await winnersOf(
     tx,
     session.game,
@@ -115,9 +115,9 @@ const writeResults = async (
   const winnerFactor = engineOf(session.game).winnerMultiplier?.(session.settings) ?? 1
   const bots = new Set(seats.filter((seat) => seat.account.botKind).map((seat) => seat.accountId))
   const botRatio = bots.size ? PLAY_SETTINGS.rewards.botXpRatio : 1
-  // Featured & event boosts live at the end of the game
+  // Featured & event boosts at end
   const boosts = boostsOf(await readPlayConfig(), session.game)
-  // A finished group quest boosts its members everywhere
+  // Finished group quest boosts everywhere
   const profiles = await tx.playProfile.findMany({
     where: { accountId: { in: standings.map((entry) => entry.accountId) } },
     select: { accountId: true, questBoostUntil: true },
@@ -152,7 +152,7 @@ const writeResults = async (
       0
     ),
   }))
-  // Bots ranked, never paid
+  // Bots ranked
   const results = humanResults(ranked, bots)
   const paid = new Map(results.map((result) => [result.accountId, result.xp]))
 
@@ -194,7 +194,7 @@ const writeResults = async (
 }
 
 /**
- * Close a game & pay its players, once
+ * Close a game & pay its players
  * @param {string} sessionId - Game
  * @return {Promise<boolean>} - Closed by this call
  */

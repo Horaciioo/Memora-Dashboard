@@ -18,7 +18,7 @@ export interface NavalCell {
 /**
  * What a shell did
  * @typedef {Object} NavalOutcome
- * @property {NavalResultName} result - Miss, hit or sunk
+ * @property {NavalResultName} result - Miss
  * @property {NavalShip | null} ship - Ship struck
  */
 
@@ -61,7 +61,7 @@ export const shipsAfloat = (fleet: NavalShip[], shots: NavalCell[]): NavalShip[]
 }
 
 /**
- * Outcome of a shell on a fleet
+ * Outcome of shell on fleet
  * @param {NavalShip[]} fleet - Fleet fired at
  * @param {NavalCell[]} previous - Squares already fired at
  * @param {NavalCell} cell - Square aimed at
@@ -76,7 +76,7 @@ export const resolveShot = (
   const ship = fleet.find((entry) => cellsOf(entry).some((square) => isSame(square, cell)))
   if (!ship) return { result: NavalResults.Miss, ship: null }
 
-  // Sunk when this was its last square
+  // Sunk when last square
   const isSunk = cellsOf(ship).every(
     (square) => isSame(square, cell) || previous.some((shot) => isSame(shot, square))
   )

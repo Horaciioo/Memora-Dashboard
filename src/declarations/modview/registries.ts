@@ -28,11 +28,11 @@ const BOTH = [LivePlatforms.Twitch, LivePlatforms.YouTube]
 const WINDOW_MAP: Record<ModViewWindow, ModViewWindowOption> = {
   stream: { label: 'Flux', icon: 'stream', platforms: BOTH },
   modActions: { label: 'Actions de modérateur', icon: 'modActions', platforms: BOTH },
-  // Surveillance runs on both platforms, the queue only on Twitch
+  // Surveillance runs on both platforms
   automod: { label: 'File d’attente de l’AutoMod', icon: 'automod', platforms: BOTH },
   chat: { label: 'Chat', icon: 'chat', platforms: BOTH },
   community: { label: 'Communauté', icon: 'viewer', platforms: BOTH },
-  // Responsables only, the Mod View adds it for those who hold the Inspect right
+  // Responsables only
   inspect: { label: 'Inspect Mod', icon: 'search', platforms: BOTH },
 }
 
@@ -90,7 +90,7 @@ const MODE_MAP: Record<ChatModeName, ChatModeOption> = {
 export const CHAT_MODES = createRegistry(MODE_MAP)
 
 /**
- * How one act reads in the actions window
+ * One act in the actions window
  * @typedef {Object} ModActOption
  * @property {string} label - Short name
  * @property {IconName} icon - Glyph
@@ -156,7 +156,7 @@ export const PERMISSION_OWNERS: Partial<Record<PermissionName, string>> = {
 }
 
 /**
- * Timeout lengths offered on the user card
+ * Timeout options on user card
  * @type {readonly number[]}
  */
 
@@ -196,7 +196,7 @@ const COMMUNITY_GROUP_MAP: Record<keyof ModViewState['community'], CommunityGrou
 export const MODVIEW_COMMUNITY_GROUPS = createRegistry(COMMUNITY_GROUP_MAP)
 
 /**
- * Glyph a Memora rank wears in the chat
+ * Glyph of Memora rank in chat
  * @type {Partial<Record<ChatTier, IconName>>}
  */
 
@@ -217,14 +217,14 @@ export const MODVIEW_DEFAULTS = {
 }
 
 /**
- * Slow mode delays Twitch offers, in seconds
+ * Slow mode delays Twitch offers
  * @type {readonly number[]}
  */
 
 export const SLOW_DURATIONS: readonly number[] = [3, 5, 10, 20, 30, 60, 120]
 
 /**
- * Follow ages Twitch offers for the followers only chat
+ * Follow ages for followers chat
  * @type {readonly { minutes: number, label: string }[]}
  */
 
@@ -258,7 +258,7 @@ export const CHAT_OPTIONS = createRegistry(CHAT_OPTION_MAP)
 export type ChatOptionName = keyof typeof CHAT_OPTION_MAP
 
 /**
- * Ways to stand the chat still while reading it, one at a time
+ * Ways to hold chat still
  * @type {Record<PauseModeName, { label: string }>}
  */
 
@@ -272,7 +272,7 @@ export const PAUSE_MODES = createRegistry(PAUSE_MODE_MAP)
 export type PauseModeName = keyof typeof PAUSE_MODE_MAP
 
 /**
- * Sizes of the chat text, one at a time
+ * Sizes of the chat text
  * @type {Record<TextSizeName, { label: string }>}
  */
 
@@ -285,7 +285,7 @@ const TEXT_SIZE_MAP = {
 export const TEXT_SIZES = createRegistry(TEXT_SIZE_MAP)
 
 /**
- * Room around each chat line, one at a time
+ * Room around each chat line
  * @type {Record<DensityName, { label: string }>}
  */
 
@@ -298,7 +298,7 @@ const DENSITY_MAP = {
 export const DENSITIES = createRegistry(DENSITY_MAP)
 
 /**
- * Where the gestures of a chat line show, one at a time
+ * Chat line gesture display
  * @type {Record<ToolsPositionName, { label: string }>}
  */
 
@@ -314,7 +314,7 @@ export const TOOLS_POSITIONS = createRegistry(TOOLS_POSITION_MAP)
 export type ToolsPositionName = keyof typeof TOOLS_POSITION_MAP
 
 /**
- * Colours Twitch hands out to chatters who never picked one
+ * Colour Twitch gives chatters
  * @type {readonly string[]}
  */
 

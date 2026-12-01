@@ -11,7 +11,7 @@ export interface ComfortCardsProps {
 }
 
 /**
- * Drawn preview of one value of a cards setting
+ * Drawn preview of cards setting
  * @param {string} settingKey - Setting
  * @param {string} value - Value previewed
  * @return {JSX.Element}
@@ -42,7 +42,7 @@ const Preview = ({
 }
 
 /**
- * Values of a setting as cards, each drawn with what it does
+ * Values of a setting as cards
  * @param {ComfortCardsProps} props - Setting shown
  * @return {JSX.Element}
  */

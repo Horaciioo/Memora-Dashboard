@@ -11,7 +11,7 @@ import type { MentionOption } from '@/types/people/mentions'
 
 /**
  * Members a remark can name
- * @param {string | null} term - Letters typed after the at sign, null while none is open
+ * @param {string | null} term - Letters typed after the at sign
  * @return {MentionOption[]} - Members matching
  */
 

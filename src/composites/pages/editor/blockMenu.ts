@@ -27,7 +27,7 @@ export interface BlockMenuInput {
 }
 
 /**
- * Run a block transaction found by id
+ * Block transaction by id
  * @param {Editor} editor - Editor
  * @param {string} blockId - Block id
  * @param {(pos: number) => Transaction | null} build - Change
@@ -140,11 +140,11 @@ const DIVIDER_ENTRIES = new Set(['duplicate', 'up', 'down', 'remove'])
 export const dividerMenuItems = (input: BlockMenuInput): MenuItem[] =>
   blockMenuItems(input).filter((item) => DIVIDER_ENTRIES.has(item.id))
 
-// Item kinds that take a sibling item
+// Item kinds taking a sibling
 const ITEM_TYPES = new Set(['listItem', 'taskItem'])
 
 /**
- * Open a slash line right after a block
+ * Slash line after block
  * @param {Editor} editor - Editor
  * @param {string} blockId - Block id
  * @return {void}
@@ -169,7 +169,7 @@ export const insertSlashLineAfter = (editor: Editor, blockId: string): void => {
 }
 
 /**
- * Hand a whole block to the native drag, dropped where the cursor lands
+ * Block to native drag
  * @param {Editor} editor - Editor
  * @param {string} blockId - Block id
  * @param {DragEvent} event - Drag start
@@ -184,12 +184,12 @@ export const startBlockDrag = (editor: Editor, blockId: string, event: DragEvent
   const selection = NodeSelection.create(view.state.doc, block.pos)
   view.dispatch(view.state.tr.setSelection(selection))
 
-  // The block itself is the drag picture
+  // Block itself is drag picture
   const element = view.nodeDOM(block.pos)
   if (element instanceof HTMLElement) event.dataTransfer.setDragImage(element, 0, 0)
   event.dataTransfer.effectAllowed = 'move'
   event.dataTransfer.setData('text/plain', block.node.textContent)
-  // The node removes itself on drop, whatever the selection became
+  // The node removes itself on drop
   const dragging = { slice: selection.content(), move: true, node: selection }
   view.dragging = dragging
 }

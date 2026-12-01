@@ -9,11 +9,11 @@ import { JUMBLE_BOARD_COPY, JUMBLE_SETTINGS } from '@/declarations/play'
 import { JUMBLE_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Time the board gets to answer before a guess counts as missed, in ms
+// Time board answers before missed guess
 const VERDICT_MS = 380
 
 /**
- * Answer field, shaking on a wrong word; remount per round
+ * Answer field
  * @param {Object} props - Field
  * @param {string} props.sessionId - Game
  * @param {boolean} props.isOpen - Round still waiting for a word
@@ -25,14 +25,14 @@ export const JumbleInput = ({ sessionId, isOpen }: { sessionId: string; isOpen: 
   const [text, setText] = useState('')
   const [shakes, setShakes] = useState(0)
   const field = useRef<HTMLInputElement>(null)
-  // Latest openness, read after the verdict delay
+  // Latest openness
   const open = useRef(isOpen)
 
   useEffect(() => {
     open.current = isOpen
   }, [isOpen])
 
-  // Ready to type as the round lands, & again after a shake
+  // Ready to type as round lands
   useEffect(() => field.current?.focus(), [shakes])
 
   const submit = async (event: FormEvent) => {
@@ -41,7 +41,7 @@ export const JumbleInput = ({ sessionId, isOpen }: { sessionId: string; isOpen: 
     const played = await act({ type: 'guess', word: text })
     if (!played) return
 
-    // Still open after the answer: the word was wrong
+    // Still open after wrong answer
     await new Promise((resolve) => window.setTimeout(resolve, VERDICT_MS))
     if (!open.current) return
     setShakes((count) => count + 1)

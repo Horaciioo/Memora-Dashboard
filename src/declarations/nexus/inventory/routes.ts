@@ -1,5 +1,5 @@
 /**
- * Route families open to any signed-in member, by reason
+ * Route families for members
  * @type {Record<string, string>}
  */
 

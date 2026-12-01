@@ -20,7 +20,7 @@ import { SanctionPanels } from '@/utils/constants/live/moderation'
 import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Name the browser tab after the creator
+ * Name browser tab after creator
  * @param {Object} context - Route context
  * @param {Promise<{ id: string }>} context.params - Live identifier
  * @return {Promise<Metadata>} - Page metadata
@@ -41,7 +41,7 @@ export async function generateMetadata({
       title: LIVE_COPY.modViewTab.replace('{name}', youtuber.name),
     }
   } catch {
-    // A live out of reach keeps the page's own title
+    // Out-of-reach live keeps its title
     return { title: LIVE_COPY.title }
   }
 }
@@ -70,7 +70,7 @@ export default async function LivePage({ params }: { params: Promise<{ id: strin
     )
   }
 
-  // Only a moderator of the channel enters
+  // Only a channel moderator enters
   const verdict = await channelAccess(session.id, live)
   if (!verdict.allowed) {
     return (
@@ -81,7 +81,7 @@ export default async function LivePage({ params }: { params: Promise<{ id: strin
     )
   }
 
-  // Panel of the creator at the level in force
+  // Creator panel at level in force
   const [levels, state, creators] = await Promise.all([
     listLevels(),
     readCurrentState(perimeter),

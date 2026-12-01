@@ -27,7 +27,7 @@ const CHANNEL_GLYPHS: Record<DiscordChannel['kind'], IconName> = {
 // Tools of the channel header
 const HEADER_TOOLS: IconName[] = ['discordThread', 'discordBell', 'discordPin', 'discordMembers']
 
-// Tools at the end of the composer
+// Tools at composer end
 const COMPOSER_TOOLS: IconName[] = ['discordGift', 'discordGif', 'discordSticker', 'discordEmoji']
 
 /**
@@ -42,7 +42,7 @@ const typingLine = (names: string[]): string =>
     : DISCORD_REPLICA_COPY.typingMany.replace('{names}', names.join(', '))
 
 /**
- * Discord client replica: channels, the open channel, its members
+ * Discord client replica channels
  * @param {DiscordReplicaState} state - What to draw
  * @param {string} [className] - Extra frame class
  * @return {JSX.Element}
@@ -118,7 +118,7 @@ export const DiscordReplica = ({ state, className }: DiscordReplicaProps) => {
           </div>
         </header>
 
-        {/* Keyed on the channel so a new ticket scrolls in */}
+        {/* Channel key scrolls new ticket */}
         <ol
           key={state.channel ?? ''}
           className={cn(DISCORD_REPLICA.scroller, DISCORD_REPLICA.scrollerIn)}

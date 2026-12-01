@@ -31,7 +31,7 @@ export interface OceanShip {
  * How far down a wreck is
  * @param {OceanShip} entry - Ship
  * @param {number} now - Clock
- * @return {number} - Zero to one, minus one before it sinks
+ * @return {number} - Zero to one
  */
 
 export const sunkOf = ({ isWreck, sinkFrom }: OceanShip, now: number): number => {
@@ -42,7 +42,7 @@ export const sunkOf = ({ isWreck, sinkFrom }: OceanShip, now: number): number =>
 }
 
 /**
- * Pose of a ship: centre & angle
+ * Ship pose centre & angle
  * @param {OceanFrame} frame - Frame
  * @param {NavalShip} ship - Ship
  * @return {{ x: number; y: number; angle: number }} - Pose
@@ -74,7 +74,7 @@ const isInSight = (sight: ReturnType<typeof sightOf>, ship: NavalShip): boolean 
 }
 
 /**
- * Hit squares along a hull, stern first
+ * Hit squares along a hull
  * @param {NavalShip} ship - Ship
  * @param {SeaMark[]} marks - Marks
  * @param {number} size - Squares per side
@@ -85,7 +85,7 @@ const holesOf = (ship: NavalShip, marks: SeaMark[], size: number): number[] =>
   cellsOf(ship).flatMap(({ x, y }, index) => (marks[y * size + x] === SeaMarks.Hit ? [index] : []))
 
 /**
- * Ship afloat: rocking, shoved when hit, listing when badly damaged
+ * Ship afloat rocking & listing
  * @param {OceanFrame} frame - Frame
  * @param {OceanShip} entry - Ship
  * @param {SeaMark[]} marks - Marks
@@ -108,7 +108,7 @@ const paintAfloat = (frame: OceanFrame, entry: OceanShip, marks: SeaMark[]): voi
 }
 
 /**
- * One ship at its pose, shadow first
+ * One ship at its pose
  * @param {OceanFrame} frame - Frame
  * @param {OceanShip} entry - Ship
  * @param {(entry: OceanShip) => void} paint - Body painter
@@ -130,9 +130,9 @@ const atPose = (frame: OceanFrame, entry: OceanShip, paint: (entry: OceanShip) =
 }
 
 /**
- * Ships of a sea: afloat, or going down by their class
+ * Ships afloat
  * @param {OceanFrame} frame - Frame
- * @param {OceanShip[]} ships - Ships, wrecks at rest left out
+ * @param {OceanShip[]} ships - Ships
  * @param {SeaMark[]} marks - Marks shown
  * @return {void}
  */
@@ -142,7 +142,7 @@ export const paintShips = (frame: OceanFrame, ships: OceanShip[], marks: SeaMark
   for (const entry of ships) {
     if (!isInSight(sight, entry.ship)) continue
     const sunk = sunkOf(entry, frame.now)
-    // A hidden ship shows only once it sinks
+    // Hidden ship shows once it sinks
     if (entry.isWreck && sunk < 0 && !entry.isKnown) continue
     atPose(frame, entry, () =>
       sunk < 0 ? paintAfloat(frame, entry, marks) : paintSinking(frame, entry.ship, sunk)
@@ -151,7 +151,7 @@ export const paintShips = (frame: OceanFrame, ships: OceanShip[], marks: SeaMark
 }
 
 /**
- * Wrecks at rest, painted once into the still layer
+ * Wrecks at rest
  * @param {OceanFrame} frame - Frame
  * @param {OceanShip[]} wrecks - Wrecks down
  * @return {void}

@@ -15,7 +15,7 @@ import type { TrashedPage } from '@/types/content/pages'
 /**
  * Page & every page under it
  * @param {string} rootId - Top page
- * @return {Promise<string[]>} - Ids, root first
+ * @return {Promise<string[]>} - Ids
  */
 
 const subtreeIds = async (rootId: string): Promise<string[]> => {
@@ -32,7 +32,7 @@ const subtreeIds = async (rootId: string): Promise<string[]> => {
 }
 
 /**
- * Move a page & its sub pages to the trash
+ * Move page to trash
  * @param {string} pageId - Page id
  * @param {PageViewer} viewer - Member removing
  * @return {Promise<{ id: string }>} - Trashed page
@@ -42,7 +42,7 @@ export const trashPage = async (pageId: unknown, viewer: PageViewer): Promise<{ 
   const { page } = await requirePage(pageId, viewer, 'trash')
   const ids = await subtreeIds(page.id)
 
-  // Already trashed pages keep their own root
+  // Trashed pages keep own root
   await prisma.page.updateMany({
     where: { id: { in: ids }, trashedAt: null },
     data: { trashedAt: new Date(), trashedById: viewer.id, trashRootId: page.id },
@@ -60,7 +60,7 @@ export const trashPage = async (pageId: unknown, viewer: PageViewer): Promise<{ 
 }
 
 /**
- * Bring a page & what left with it back
+ * Bring page & leftovers back
  * @param {string} pageId - Page id
  * @param {PageViewer} viewer - Member restoring
  * @return {Promise<{ id: string }>} - Restored page
@@ -74,7 +74,7 @@ export const restorePage = async (pageId: unknown, viewer: PageViewer): Promise<
   })
   if (!page.trashedAt || !row.trashRootId) throw notFound()
 
-  // Same sweep, under this page
+  // Same sweep
   const ids = await subtreeIds(page.id)
   const isParentGone = chain.slice(1).some((ancestor) => ancestor.trashedAt !== null)
 
@@ -83,7 +83,7 @@ export const restorePage = async (pageId: unknown, viewer: PageViewer): Promise<
       where: { id: { in: ids }, trashRootId: row.trashRootId },
       data: { trashedAt: null, trashedById: null, trashRootId: null },
     }),
-    // A parent still in the trash lets go
+    // Trashed parent lets go
     ...(isParentGone
       ? [prisma.page.update({ where: { id: page.id }, data: { parentId: null } })]
       : []),
@@ -100,7 +100,7 @@ export const restorePage = async (pageId: unknown, viewer: PageViewer): Promise<
 }
 
 /**
- * Erase a trashed page, its sub pages & pictures
+ * Erase a trashed page
  * @param {string} pageId - Page id
  * @param {PageViewer} viewer - Member erasing
  * @return {Promise<{ id: string }>} - Erased page
@@ -148,7 +148,7 @@ export const listTrash = async (viewer: PageViewer): Promise<TrashedPage[]> => {
     orderBy: { trashedAt: 'desc' },
   })
 
-  // Each entry checked on its own chain
+  // Each entry checked on own chain
   const kept = await Promise.all(
     roots
       .filter((row) => row.trashRootId === row.id)

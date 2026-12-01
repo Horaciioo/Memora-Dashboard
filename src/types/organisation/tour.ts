@@ -1,7 +1,7 @@
 import type { FieldDefinition } from '@/types/content/forms'
 
 /**
- * Creator the visit puts a face on
+ * Creator shown by the visit
  * @typedef {Object} TourCreator
  * @property {string} name - Creator name
  * @property {string | null} avatarUrl - Logo
@@ -15,13 +15,13 @@ export interface TourCreator {
 }
 
 /**
- * Where a member stands in the first visit
+ * Member first-visit stage
  * @typedef {Object} TourState
  * @property {boolean} isIntroSeen - Admission & presentation done
- * @property {string[]} routes - Pages the member is walked through, in order
+ * @property {string[]} routes - Pages the member is walked through
  * @property {string[]} seen - Pages already explained
  * @property {TourCreator | null} creator - Creator of the member's team
- * @property {FieldDefinition[]} socialFields - Social form the welcome asks, empty once it is done
+ * @property {FieldDefinition[]} socialFields - Social form the welcome asks
  */
 
 export interface TourState {

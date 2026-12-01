@@ -10,12 +10,12 @@ import { ChatHolds } from '@/utils/constants/live/lives'
 import { DAY_MS } from '@/utils/constants/time'
 
 /**
- * Chat of a viewer on the creator's channel
+ * Chat of viewer on channel
  * @param {string} liveId - Live the card opens on
  * @param {string} viewerId - Platform user identifier
  * @param {AccessScope} scope - Reader perimeter
  * @param {string | null} cursor - Last message of the previous page
- * @return {Promise<ViewerChatHistory>} - One page, newest first
+ * @return {Promise<ViewerChatHistory>} - One page
  */
 
 export const viewerChatHistory = async (
@@ -31,7 +31,7 @@ export const viewerChatHistory = async (
     prisma.liveChatMessage.findMany({
       where: { ...channel, platformUserId: viewerId },
       orderBy: [{ sentAt: 'desc' }, { id: 'desc' }],
-      // One more row tells whether a page follows
+      // One row tells if page follows
       take: size + 1,
       ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
     }),
@@ -41,7 +41,7 @@ export const viewerChatHistory = async (
   ])
   const page = rows.slice(0, size)
 
-  // Twitch drops a held message nobody settled, so it ends refused
+  // Twitch drops held message unsettled
   const cutoff = Date.now() - LIVE_SETTINGS.heldExpireMinutes * 60_000
   const lapsed = page.filter((row) => row.hold === ChatHolds.Held && row.sentAt.getTime() < cutoff)
   if (lapsed.length > 0) {
@@ -73,7 +73,7 @@ export const viewerChatHistory = async (
 }
 
 /**
- * Erase the chat kept on a viewer, at their request
+ * Erase chat kept on viewer
  * @param {string} liveId - Live the card opens on
  * @param {string} viewerId - Platform user identifier
  * @param {AccessScope} scope - Eraser perimeter
@@ -97,7 +97,7 @@ export const eraseViewerChat = async (
 }
 
 /**
- * Drop messages past their keeping time: totals & first message stay in the stats
+ * Drop messages past keeping time
  * @return {Promise<number>} - Messages dropped
  */
 

@@ -18,7 +18,7 @@ import { BACCALAUREAT_BOT_SETTINGS } from '@/declarations/play/baccalaureat/bots
 import { STOPGO_BOT_SETTINGS } from '@/declarations/play/stopgo/bots'
 import { GOLF_BOT_SETTINGS } from '@/declarations/play/golf/bots'
 
-// Games whose bots sleep, read from the config
+// Games whose bots sleep
 const ASLEEP_GAMES: readonly string[] = readStringList(asleepFile, {
   path: 'play/bots.asleep',
   fallback: [],
@@ -44,7 +44,7 @@ export const PLAY_BOT_SETTINGS = {
   // Bots at one table
   maxPerGame: readNumber(maxPerGameFile, { path: 'play/bots.maxPerGame', fallback: 3, min: 0 }),
   callsigns: readStringList(callsignsFile, { path: 'play/bots.callsigns', fallback: ['Alpha'] }),
-  // Refused move tried again, a few times
+  // Refused move tried again
   driver: {
     retryMs: readNumber(driver.retryMs, {
       path: 'play/bots.driver.retryMs',
@@ -78,7 +78,7 @@ export const PLAY_BOT_LEVEL_LABELS: Record<PlayBotKindName, string> = {
 }
 
 /**
- * Portrait of a callsign, Lorelei by Lisa Wischofsky (CC0)
+ * Portrait of a callsign
  * @param {number} index - Callsign index
  * @return {string} - Image path
  */
@@ -86,7 +86,7 @@ export const PLAY_BOT_LEVEL_LABELS: Record<PlayBotKindName, string> = {
 export const botAvatarOf = (index: number): string => `/play/bots/avatars/${index}.svg`
 
 /**
- * Levels offered per game, one for Ludo
+ * Levels offered per game
  * @param {PlayGameName} game - Game
  * @return {PlayBotKindName[]} - Levels
  */

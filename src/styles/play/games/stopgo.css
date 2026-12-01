@@ -1,4 +1,4 @@
-/* Stop & Go ground: day grass, mown stripes, soft sun from the top */
+/* Stop & Go day grass */
 .play-room:has(.play-road) {
   background:
     radial-gradient(64rem 30rem at 50% -12%, rgb(255 255 255 / 0.26), transparent 70%),
@@ -11,7 +11,7 @@
   display: none;
 }
 
-/* Board meadow: green grass with mown stripes that scroll with the road */
+/* Green grass with mown stripes */
 .stopgo-ground {
   background-attachment: local;
   background-image:
@@ -22,7 +22,7 @@
   scrollbar-width: none;
 }
 
-/* The race column replaces the system scrollbar */
+/* Race column replaces scrollbar */
 .stopgo-ground::-webkit-scrollbar {
   display: none;
 }
@@ -42,7 +42,7 @@
   }
 }
 
-/* Cards: warm paper, family colour on the head, sized on the screen height */
+/* Warm paper card family head */
 .stopgo-card {
   --size: clamp(3.6rem, 11.5dvh, 6.6rem);
   position: relative;
@@ -82,7 +82,7 @@
     box-shadow 0.22s ease;
 }
 
-/* Light sheen that sweeps across when a card is lifted */
+/* Light sheen on lifted card */
 .stopgo-card::after {
   content: '';
   position: absolute;
@@ -226,7 +226,7 @@
   }
 }
 
-/* Dock under the track: car state, hand, piles */
+/* Dock under track car hand */
 .stopgo-dock {
   position: absolute;
   inset: auto 0 0;
@@ -239,7 +239,7 @@
   pointer-events: none;
   background: linear-gradient(0deg, rgb(0 0 0 / 0.35), transparent);
 }
-/* The HUD chat rests on the right edge, the piles stop short of it */
+/* HUD chat rests on right edge */
 @media (min-width: 768px) {
   .stopgo-dock {
     padding-right: 23rem;
@@ -256,7 +256,7 @@
   gap: 0.5rem;
   padding-top: 0.8rem;
 }
-/* Desktop: more air between cards & around the dock */
+/* Desktop air between cards */
 @media (min-width: 768px) {
   .stopgo-hand {
     gap: 1.1rem;
@@ -274,7 +274,7 @@
 .stopgo-hand-slot {
   min-width: 0;
 }
-/* Narrow hand: slots shrink & the cards overlap, the one in focus comes forward */
+/* Narrow hand cards overlap */
 .stopgo-hand-slot:hover,
 .stopgo-hand-slot:has(.stopgo-card-chosen) {
   position: relative;
@@ -367,7 +367,7 @@
   box-shadow: 0 0 0 0.2rem var(--stopgo-gold);
 }
 
-/* Fold key above the dock, the hand slides away */
+/* Fold key above dock */
 .stopgo-fold {
   position: absolute;
   bottom: calc(100% + 0.1rem);
@@ -390,12 +390,12 @@
 .stopgo-fold:not(.stopgo-fold-shut) svg {
   transform: rotate(180deg);
 }
-/* Hand & its fold key, the key stays centred above the cards */
+/* Hand & fold key centred */
 .stopgo-hand-box {
   position: relative;
   min-width: 0;
 }
-/* The hand shell shrinks to nothing while the hand fades & sinks */
+/* Hand shell shrinks while fading */
 .stopgo-dock-mid {
   display: grid;
   grid-template-rows: 1fr;
@@ -420,7 +420,7 @@
 .stopgo-dock-mid[data-folded] > .stopgo-dock-mid-inner {
   overflow: hidden;
 }
-/* Cards stay side by side & flip down one after the other, back up in the same order */
+/* Cards flip down in order */
 .stopgo-dock-mid .stopgo-hand-slot {
   transform-origin: 50% 100%;
   transition:
@@ -442,7 +442,7 @@
   background: none;
 }
 
-/* Deck to take from, collection sheet */
+/* Deck collection sheet */
 .stopgo-deck {
   position: absolute;
   bottom: calc(var(--stopgo-dock-h, 10rem) + 0.8rem);
@@ -465,7 +465,7 @@
 .stopgo-deck-stack:disabled {
   cursor: default;
 }
-/* Each card turned & shifted a little, the top one nearly straight */
+/* Cards turned & shifted slightly */
 .stopgo-deck-card {
   position: absolute;
   inset: 0;
@@ -496,7 +496,7 @@
     animation: none;
   }
 }
-/* Light of the own car & the pile count, under the deck */
+/* Own car light & pile count */
 .stopgo-deck-info {
   display: grid;
   justify-items: center;
@@ -543,7 +543,7 @@
   }
 }
 @media (max-width: 767px) {
-  /* Phone: deck & light sit together above the dock, the pile of played cards is left out */
+  /* Phone deck & light above dock */
   .stopgo-deck {
     top: auto;
     right: auto;
@@ -570,7 +570,7 @@
   }
 }
 
-/* Drivers column, one under the other, where the deck used to rest */
+/* Drivers column in deck spot */
 .stopgo-roster {
   position: absolute;
   top: 6.5rem;
@@ -627,19 +627,19 @@
   --lamp: var(--stopgo-gold);
 }
 @media (max-width: 767px) {
-  /* Phone: the rival row & the deck light already say it */
+  /* Phone rival row & light */
   .stopgo-roster {
     display: none;
   }
 }
 @media (min-width: 768px) {
-  /* Desktop: the light lives in the column */
+  /* Desktop light lives in column */
   .stopgo-deck .stopgo-light {
     display: none;
   }
 }
 
-/* Offers cover the board: Good draw & coup fourré */
+/* Good draw & coup fourré offers */
 .stopgo-offer {
   position: absolute;
   inset: 0;
@@ -682,7 +682,7 @@
   background: var(--stopgo-gold);
   transition: width 0.25s linear;
 }
-/* Aim rings on the track, phone rival row, tray card */
+/* Aim rings rival row tray */
 .stopgo-car-aim {
   fill: rgb(255 255 255 / 0.12);
   stroke: var(--stopgo-gold);
@@ -707,7 +707,7 @@
   user-select: none;
 }
 
-/* Phone: one strip (rivals, fold) over the hand, piles float above, tray floats over all */
+/* Phone strip over hand */
 @media (max-width: 767px) {
   .stopgo-dock {
     --stopgo-strip: 2.75rem;
@@ -748,7 +748,7 @@
   .stopgo-hand-box {
     display: contents;
   }
-  /* Played cards & the race column say too much on a phone */
+  /* Phone cards & race column crowded */
   .stopgo-piles {
     display: none;
   }
@@ -772,7 +772,7 @@
     padding: 0.8rem 1.2rem 0 0;
     overscroll-behavior: none;
   }
-  /* Keys 1 to 7 mean nothing on a touch screen, the hint waits in the tray */
+  /* Number keys unused on touch */
   .stopgo-hand .stopgo-card-head {
     min-height: 0.7rem;
     font-size: 0;
@@ -841,7 +841,7 @@
   }
 }
 
-/* Moments: cards in the air, rings & shakes on the cars, a card slid into the hand */
+/* Moments cards rings & shakes */
 .stopgo-fx-layer {
   position: fixed;
   inset: 0;
@@ -949,7 +949,7 @@
   }
 }
 
-/* Loading scene: lamps turning on one by one, cars idling */
+/* Lamps on cars idle */
 .stopgo-load-lamp {
   fill: rgb(255 255 255 / 0.16);
   animation: stopgo-load-lamp 2s steps(1) infinite;
@@ -983,7 +983,7 @@
   }
 }
 
-/* Hub cars lap their road, then rest off screen */
+/* Hub cars lap then rest */
 .play-road-car {
   offset-rotate: auto 90deg;
   animation: play-road-drive 8s linear infinite both;
@@ -1006,7 +1006,7 @@
   }
 }
 
-/* Turn call: asphalt road sign with a dashed line, gold on the step to do */
+/* Turn call asphalt road sign */
 .stopgo-cue-splash {
   position: absolute;
   top: 34%;
@@ -1142,7 +1142,7 @@
   }
 }
 
-/* Hand waits for the card of the turn */
+/* Hand waits for turn card */
 .stopgo-hand-await .stopgo-hand {
   opacity: 0.5;
   filter: saturate(0.6);
@@ -1164,7 +1164,7 @@
   }
 }
 
-/* Card of the turn to take: the deck comes to the middle of the screen, under the turn sign */
+/* Turn card comes mid-screen */
 .stopgo-deck.stopgo-deck-ready {
   top: 46%;
   right: auto;
@@ -1193,12 +1193,12 @@
   }
 }
 
-/* Broken down: the light stays on, amber */
+/* Broken light stays amber */
 .stopgo-light[data-light='broken'] {
   --lamp: var(--stopgo-gold);
 }
 
-/* Boxes sit left of the distance track on the right edge */
+/* Boxes sit left of track */
 @media (min-width: 768px) {
   [data-hud='stopgo'] .play-hud-top {
     right: 3.5rem;

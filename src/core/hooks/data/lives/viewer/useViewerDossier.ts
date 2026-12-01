@@ -8,10 +8,10 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import type { ViewerSanction } from '@/types/live/viewers'
 
 /**
- * Past sanctions of a viewer on the creator's channel
- * @param {string | null} liveId - Live, none off a real live
+ * Past viewer sanctions on channel
+ * @param {string | null} liveId - Live
  * @param {string} chatterId - Viewer
- * @return {{ history: ViewerSanction[] | null }} - History, null while loading
+ * @return {{ history: ViewerSanction[] | null }} - History
  */
 
 export const useViewerDossier = (liveId: string | null, chatterId: string) => {

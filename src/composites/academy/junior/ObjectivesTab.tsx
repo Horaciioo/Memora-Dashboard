@@ -22,7 +22,7 @@ import { formatDay } from '@/utils/format/time/dates'
 const CONTAINER = 'objectives'
 
 /**
- * Personal objectives, dragged into order once the practice has begun
+ * Personal objectives
  * @return {JSX.Element}
  */
 

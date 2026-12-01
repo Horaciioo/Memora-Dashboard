@@ -40,7 +40,7 @@ export const CONSTRAINT_FIELDS: Record<
 }
 
 /**
- * Build the social fields from the declared networks
+ * Build social fields from networks
  * @return {Promise<FieldDefinition[]>} - Field declarations
  */
 
@@ -160,7 +160,7 @@ export const integrationFields = async (
     }
   )
 
-  // A dispositif is never imposed by the link
+  // Dispositif never imposed by link
   if (mode.enrolsAcademy || admitted) {
     const dispositifs = await prisma.dispositif.findMany({ orderBy: { position: 'asc' } })
 

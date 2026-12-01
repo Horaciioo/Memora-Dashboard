@@ -25,11 +25,11 @@ export const PATCH = createProtectedRoute({
     await assertTaskVisible(params.id, viewer)
     const before = await readTask(params.id)
 
-    // A field left out keeps its stored value
+    // Field left out keeps value
     const parsed = parseFormValues(fields, { ...before.values, ...raw }, { fillMissing: true })
     if (!parsed.ok) throw invalidInput(parsed.issues)
 
-    // Owner, state & deadline stay where a manager put them
+    // Owner
     const values = access.can(Permissions.TaskManage)
       ? parsed.values
       : lockTaskValues(parsed.values, before.values)

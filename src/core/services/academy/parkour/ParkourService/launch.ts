@@ -18,7 +18,7 @@ import { startOfDay } from '@/utils/format/time/days'
 import { loadJunior } from '@/core/services/academy/parkour/ParkourService/shared'
 
 /**
- * Tell the juniors & their referents a promotion is running
+ * Tell juniors promotion running
  * @param {string} sessionId - Promotion
  * @param {string | null} actorId - Who launched it
  * @return {Promise<void>} - Told
@@ -85,7 +85,7 @@ export const launchAnyway = async (
 }
 
 /**
- * Start a promotion once every live seat is confirmed
+ * Start promotion with seats confirmed
  * @param {string} sessionId - Promotion
  * @return {Promise<boolean>} - Launched now
  */
@@ -112,7 +112,7 @@ export const launchWhenReady = async (sessionId: string): Promise<boolean> => {
 }
 
 /**
- * Free the promotion a campaign feeds once the campaign ends
+ * Free campaign promotion when ends
  * @param {string} recruitmentId - Campaign identifier
  * @return {Promise<void>} - Followed up
  */
@@ -137,7 +137,7 @@ export const afterReferentAssigned = async (sessionId: string): Promise<void> =>
 }
 
 /**
- * Follow up a confirmed integration form: a late seat starts alone
+ * Follow up confirmed form late seat
  * @param {string} juniorId - Junior whose form came back
  * @return {Promise<void>} - Followed up
  */

@@ -6,12 +6,12 @@ const ID = 'croquis-hub'
 const PAGE = CROQUIS_BANNER.frames.banner
 const DUR = `${CROQUIS_BANNER.cycle}s`
 const DRAWN = CROQUIS_BANNER.drawn
-// Pencil drawn tip at 0 0, pointing down left
+// Pencil drawn tip at 0 0
 const PENCIL =
   'M0 0L10 -26L22 -22L12 4Z M10 -26L60 -160L72 -156L22 -22Z M60 -160L64 -172L76 -168L72 -156Z'
 
 /**
- * Hub ground of Croquis: a spiral sketchbook where a pencil draws a rocket, then rubs it out
+ * Croquis spiral sketchbook
  * @return {JSX.Element}
  */
 

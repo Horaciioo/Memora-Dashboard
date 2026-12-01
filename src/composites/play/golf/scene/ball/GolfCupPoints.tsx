@@ -12,7 +12,7 @@ import { GOLF_WHITE } from '@/declarations/play/golf/look/palette'
 const { points } = GOLF_SCENE
 
 /**
- * Round badge with the points of a hole
+ * Round badge hole points
  * @param {number} value - Points
  * @param {string} color - Disc colour
  * @return {CanvasTexture} - Texture

@@ -38,7 +38,7 @@ export interface AbsencesPanelProps {
 }
 
 /**
- * Own absences: declared from a calendar on top, listed below
+ * Own absences calendar top
  * @param {AbsencesPanelProps} props - Own requests
  * @return {JSX.Element}
  */
@@ -97,7 +97,7 @@ export const AbsencesPanel = ({ mine, thresholdDays, canCreate }: AbsencesPanelP
     [absences]
   )
 
-  // The first visit shows how it is done
+  // First visit shows how
   if (scene === 'absence') {
     return (
       <div className={ABSENCE_PAGE.page}>

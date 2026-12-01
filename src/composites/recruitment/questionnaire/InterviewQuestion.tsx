@@ -29,12 +29,12 @@ const TINTS: Record<string, string | undefined> = {
 export interface InterviewQuestionProps {
   question: ResolvedQuestion
   candidateId: string
-  // Drawn inside a fold, without its own card or skip
+  // Drawn inside a fold
   isBare?: boolean
   answer: AnswerState | undefined
-  // Every answer, sub-questions included
+  // Every answer
   answers: Record<string, AnswerState>
-  // Question of the same turn of phrase already played
+  // Question of same phrase played
   sibling: ResolvedQuestion | null
   disabled?: boolean
   onChange: (patch: Partial<AnswerState>) => void
@@ -42,13 +42,13 @@ export interface InterviewQuestionProps {
 }
 
 /**
- * One question of the interview, with its reaction, its skip & its comments
+ * One question of the interview
  * @param {ResolvedQuestion} question - Question resolved for the session
  * @param {string} candidateId - Applicant interviewed
  * @param {boolean} [isBare] - Drawn inside a fold
  * @param {AnswerState | undefined} answer - What was written
  * @param {Record<string, AnswerState>} answers - Every answer by key
- * @param {ResolvedQuestion | null} sibling - Question of the same family already played
+ * @param {ResolvedQuestion | null} sibling - Question of same family played
  * @param {boolean} [disabled] - Blocks writing
  * @param {(patch: Partial<AnswerState>) => void} onChange - Called with what changed
  * @param {(key: string, patch: Partial<AnswerState>) => void} onAnswer - Called for a sub-question
@@ -76,7 +76,7 @@ export const InterviewQuestion = ({
   )
   const covered = sibling !== null && !isHandled(answer, isCommented) && !forced
 
-  // Left aside, one line is enough
+  // Left aside
   if (!isBare && (state.skipped || covered)) {
     return (
       <article

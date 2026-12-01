@@ -69,7 +69,7 @@ const inheritedFrom = (chain: ChainRow[]): ChainRow[] => {
 }
 
 /**
- * Who reaches a page, & through which page
+ * Who reaches a page
  * @param {string} pageId - Page id
  * @param {PageViewer} viewer - Member asking
  * @return {Promise<PageSharing>} - Sharing state
@@ -235,7 +235,7 @@ export const removeShare = async (
 }
 
 /**
- * Shares a page holds once cut from its parent
+ * Shares page holds cut from parent
  * @param {ChainRow[]} chain - Page then ancestors
  * @param {string} viewerId - Member cutting
  * @return {Promise<{ targetKey: string, scope: PageShareScopeName, accountId: string | null, role: MemberRoleName | null, level: GrantableLevelName }[]>} - Copied shares
@@ -249,7 +249,7 @@ const sharesToKeep = async (chain: ChainRow[], viewerId: string) => {
     select: { ownerId: true },
   })
 
-  // Parent shares, ancestor owners & the cutter stay in
+  // Parent shares
   const candidates = [
     ...sources.flatMap((row) => row.grants),
     ...[...owners.map((row) => row.ownerId), viewerId].map((accountId) => ({
@@ -272,7 +272,7 @@ const sharesToKeep = async (chain: ChainRow[], viewerId: string) => {
 }
 
 /**
- * Take or cut the shares of the parent page
+ * Take or cut parent page shares
  * @param {string} pageId - Page id
  * @param {PageViewer} viewer - Member sharing
  * @param {boolean} inherit - Take the parent shares
@@ -287,7 +287,7 @@ export const setInheritance = async (
   const { page, chain } = await requirePage(pageId, viewer, 'share')
   if (!page.parentId || page.inheritAccess === inherit) return readSharing(page.id, viewer)
 
-  // Cutting copies who had access, nobody drops out silently
+  // Cutting copies who had access
   const kept = inherit ? [] : await sharesToKeep(chain, viewer.id)
   const own = new Set(page.grants.map((grant) => shareTargetKey(grant)))
 

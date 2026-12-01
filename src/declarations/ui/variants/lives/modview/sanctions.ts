@@ -6,13 +6,13 @@ import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
  */
 
 export const MODVIEW_SANCTIONS = {
-  // Two boxes: sanctions, then Surveillance
+  // Two boxes sanctions
   column: 'flex min-h-0 w-full shrink-0 flex-col lg:w-[var(--modview-side,18rem)]',
   root: 'flex min-h-0 flex-col overflow-hidden rounded-[var(--radius-sm)] bg-[var(--twitch-background)]',
   toggle:
     'bg-[var(--twitch-head)] px-3 py-2 text-sm font-bold tracking-tight text-[var(--color-ink-accent)]',
   body: 'min-h-0 flex-1 overflow-y-auto p-3',
-  // Offences above, sanctions history below
+  // Offences above
   top: 'min-h-0 flex-1 overflow-y-auto p-3',
   bottom: 'flex min-h-0 flex-col',
   bottomTitle:
@@ -34,7 +34,7 @@ export const MODVIEW_SANCTIONS = {
   apply: 'w-full',
   hint: 'text-xs text-[var(--color-ink-subtle)] italic',
   empty: 'text-sm text-[var(--color-ink-subtle)] italic',
-  // Second version: centred level, search, glyph tabs, then text boxes
+  // Second version centred level & search
   head: 'mb-3 flex items-center gap-2',
   headGlyph: 'size-7 shrink-0',
   search:
@@ -51,5 +51,5 @@ export const MODVIEW_SANCTIONS = {
   actions: 'flex flex-wrap gap-1.5 pt-1',
 } as const
 
-// Share the offences keep when the history is dragged
+// Offence share kept when dragged
 export const MODVIEW_SANCTIONS_SPLIT = { min: 0.2, max: 0.8 } as const

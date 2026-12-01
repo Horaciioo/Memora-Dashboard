@@ -25,7 +25,7 @@ import { DAY_MS } from '@/utils/constants/time'
  * @property {number} bans - Lapsed blacklist entries dropped
  * @property {number} files - Orphan files dropped
  * @property {number} unbanRequests - Decided Deban. requests dropped
- * @property {number} storedBytes - Weight the binaries add to every backup
+ * @property {number} storedBytes - Weight binaries add to backup
  */
 
 export interface MaintenanceReport {
@@ -43,7 +43,7 @@ export interface MaintenanceReport {
 }
 
 /**
- * Build the cut-off date of one retention window
+ * Build cut-off date of retention
  * @param {number} days - Retention length
  * @return {Date} - Horizon
  */
@@ -51,12 +51,12 @@ export interface MaintenanceReport {
 const horizon = (days: number): Date => new Date(Date.now() - days * DAY_MS)
 
 /**
- * Drop the notifications a member already read long ago
+ * Drop long-read notifications
  * @return {Promise<number>} - Removed count
  */
 
 const pruneNotifications = async (): Promise<number> => {
-  // Unread ones past their window count as read, then follow the read retention
+  // Unread past window count as read
   await prisma.notification.updateMany({
     where: { readAt: null, createdAt: { lt: expiryHorizon() } },
     data: { readAt: new Date() },
@@ -70,7 +70,7 @@ const pruneNotifications = async (): Promise<number> => {
 }
 
 /**
- * Drop push journal lines past their window
+ * Drop push journal lines past window
  * @return {Promise<number>} - Removed count
  */
 
@@ -83,7 +83,7 @@ const prunePushDeliveries = async (): Promise<number> => {
 }
 
 /**
- * Drop journal entries past their retention window
+ * Drop journal past retention
  * @return {Promise<number>} - Removed count
  */
 
@@ -96,14 +96,14 @@ const pruneActivityLogs = async (): Promise<number> => {
 }
 
 /**
- * Drop the candidacies that never became accounts
+ * Drop unbecoming candidacies
  * @return {Promise<number>} - Removed count
  */
 
 const pruneRejectedCandidates = async (): Promise<number> => {
   const cutoff = horizon(RETENTION_POLICIES.rejectedCandidates)
 
-  // A candidate who joined the team is a member now
+  // Candidate in team is member
   const { count } = await prisma.recruitmentCandidate.deleteMany({
     where: {
       updatedAt: { lt: cutoff },
@@ -115,7 +115,7 @@ const pruneRejectedCandidates = async (): Promise<number> => {
 }
 
 /**
- * Drop the blacklist entries past their window
+ * Drop blacklist entries past window
  * @return {Promise<number>} - Removed count
  */
 
@@ -128,7 +128,7 @@ const pruneBans = async (): Promise<number> => {
 }
 
 /**
- * Weigh what the stored binaries add to the database
+ * Weigh stored binaries in database
  * @return {Promise<number>} - Bytes held
  */
 
@@ -162,7 +162,7 @@ export const runMaintenance = async (): Promise<MaintenanceReport> => {
     pruneNotifications(),
     prunePushDeliveries(),
     pruneActivityLogs(),
-    // A table not migrated yet keeps nothing to purge
+    // Table not migrated keeps nothing
     purgeModerationLog().catch(() => 0),
     purgeChatMessages().catch(() => 0),
     pruneRejectedCandidates(),
@@ -171,7 +171,7 @@ export const runMaintenance = async (): Promise<MaintenanceReport> => {
     purgeDecidedRequests().catch(() => 0),
   ])
 
-  // The console keeps its own window & stays out of the report
+  // Console keeps own report out
   await purgeNexusTraces().catch(() => undefined)
   await purgeErrorEvents().catch(() => undefined)
 

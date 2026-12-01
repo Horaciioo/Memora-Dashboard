@@ -7,10 +7,10 @@ import { usePlaySessionLoadStore } from '@/core/store/play/playSessionLoad'
 import { PLAY_SESSION_LOAD } from '@/declarations/play/endgame/loading'
 
 /**
- * Where a table stands while it loads
+ * Where table stands while loading
  * @typedef {Object} PlaySessionLoad
  * @property {'loading' | 'done' | 'failed'} status - Outcome so far
- * @property {number} percent - Real progress, 0 to 100
+ * @property {number} percent - Real progress
  * @property {number} at - When the loading began
  */
 
@@ -24,7 +24,7 @@ const { percent: STEPS } = PLAY_SESSION_LOAD
 
 const CLOCK_MS = 100
 
-// Resolves once every image of the stage has decoded
+// Resolves once stage images decoded
 const imagesReady = (): Promise<unknown> =>
   Promise.all(
     Array.from(document.querySelectorAll<HTMLImageElement>('[data-play-stage] img')).map((image) =>
@@ -32,13 +32,13 @@ const imagesReady = (): Promise<unknown> =>
     )
   )
 
-// Resolves after the browser painted a frame
+// Resolves after browser paints frame
 const painted = (): Promise<void> =>
   new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
 
 /**
- * Real loading of a table in this browser: page mounted, socket open, fonts, images, first painted frame, then heavy parts
- * @return {PlaySessionLoad} - Status, percent & start
+ * Real table loading in browser
+ * @return {PlaySessionLoad} - Status
  */
 
 export const usePlaySessionLoad = (): PlaySessionLoad => {
@@ -49,7 +49,7 @@ export const usePlaySessionLoad = (): PlaySessionLoad => {
   const [elapsed, setElapsed] = useState(0)
   const holds = usePlaySessionLoadStore((state) => state.holds.length)
 
-  // Steps run in order, each raises the percent
+  // Steps run in order
   useEffect(() => {
     let isAlive = true
     const reach = (value: number) => isAlive && setPercent((now) => Math.max(now, value))
@@ -77,7 +77,7 @@ export const usePlaySessionLoad = (): PlaySessionLoad => {
     }
   }, [])
 
-  // The last step waits for heavy parts, then for a painted frame
+  // Last step waits for heavy parts
   useEffect(() => {
     if (percent < STEPS.images || holds > 0) return
     let isAlive = true
@@ -100,7 +100,7 @@ export const usePlaySessionLoad = (): PlaySessionLoad => {
     return () => window.clearTimeout(timer)
   }, [])
 
-  // Real steps, but never faster than the shortest load
+  // Real steps
   const paced = Math.min(
     percent,
     PLAY_SESSION_LOAD.floor + ((100 - PLAY_SESSION_LOAD.floor) * elapsed) / PLAY_SESSION_LOAD.minMs

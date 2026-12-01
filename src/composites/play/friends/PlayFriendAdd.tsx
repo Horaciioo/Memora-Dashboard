@@ -9,7 +9,7 @@ import { PLAY_FRIENDS_COPY } from '@/declarations/play'
 import { PLAY_FRIENDS } from '@/declarations/ui/variants'
 
 /**
- * Field finding players by name, one key adds each
+ * Field finding players by name
  * @return {JSX.Element}
  */
 

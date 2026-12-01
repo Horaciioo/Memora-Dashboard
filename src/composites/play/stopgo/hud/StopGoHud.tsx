@@ -19,7 +19,7 @@ export interface StopGoHudProps {
 }
 
 /**
- * Race HUD: whose turn, the distance, the turn clock, & the ranking by kilometres behind a trophy key
+ * Race HUD turn & ranking
  * @param {StopGoHudProps} props - Race
  * @return {JSX.Element}
  */

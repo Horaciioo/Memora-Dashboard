@@ -14,12 +14,12 @@ export interface BacRulesDrawerProps {
   open: boolean
   onClose: () => void
   settings: BaccalaureatGameSettings
-  // Rounds in a tournament, null for a single game
+  // Rounds in a tournament
   tournamentGames: number | null
 }
 
 /**
- * Rules chosen for the game, read only
+ * Rules chosen for the game
  * @param {BacRulesDrawerProps} props - Drawer state & rules
  * @return {JSX.Element}
  */

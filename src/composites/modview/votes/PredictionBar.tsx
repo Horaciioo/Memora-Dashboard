@@ -28,7 +28,7 @@ export interface PredictionBarProps {
 }
 
 /**
- * Prediction above the chat, closed & resolved from the same banner
+ * Prediction above the chat
  * @param {PredictionBarProps} props - Banner
  * @return {JSX.Element}
  */
@@ -63,7 +63,7 @@ export const PredictionBar = ({ prediction, gate, onAct }: PredictionBarProps) =
         }
       />
       {canManage && (
-        // A new status starts its controls over
+        // New status resets controls
         <PredictionControls
           key={status}
           prediction={prediction}

@@ -1,5 +1,5 @@
 /**
- * Query key carrying why a link's identity check failed
+ * Query key for link identity failure
  * @type {string}
  */
 

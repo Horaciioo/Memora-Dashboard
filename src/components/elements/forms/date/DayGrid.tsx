@@ -9,7 +9,7 @@ import { cn } from '@/utils/classnames'
 import { monthGrid, periodLabel, shiftAnchor } from '@/utils/format/domains/calendar'
 
 export interface DayGridProps {
-  // Any day of the month on screen
+  // Any day of month on screen
   cursor: string
   onCursor: (cursor: string) => void
   // Single value
@@ -19,7 +19,7 @@ export interface DayGridProps {
   // Highlighted span
   span: [string, string] | null
   range: boolean
-  // Plain click, or first click of a range
+  // Plain click
   onPick: (day: string) => void
   onHover: (day: string) => void
   isAnchored: boolean
@@ -29,7 +29,7 @@ export interface DayGridProps {
 
 /**
  * Month grid with its header
- * @param {DayGridProps} props - Month, selection & gestures
+ * @param {DayGridProps} props - Month
  * @return {JSX.Element}
  */
 

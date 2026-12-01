@@ -2,7 +2,7 @@ import { boosted, slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Les Deux couleurs: a red lane with a bumper, a blue lane with a plate, one fan behind the hole
+ * Les Deux couleurs red blue
  * @return {GolfHoleLayout} - Hole
  */
 

@@ -2,7 +2,7 @@ import { varied } from '@/core/lib/assistant/language/variants'
 import { RECAP_GREETINGS } from '@/declarations/assistant/variants/recap'
 
 /**
- * Memora's hello before the recap, fitted to the hour & never twice the same in a row
+ * Memora's hello before the recap
  * @param {string} name - First name of the member
  * @param {number} [hour] - Hour of the day
  * @return {string} - Greeting

@@ -30,7 +30,7 @@ const blocksOf = (document: PageDocument): Map<string, string> =>
   )
 
 /**
- * Compare a kept version with the current document, block by block
+ * Compare kept version with current
  * @param {PageDocument} version - Kept version
  * @param {PageDocument} current - Document today
  * @return {BlockComparison} - Differences

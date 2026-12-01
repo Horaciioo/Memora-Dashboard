@@ -5,7 +5,7 @@ import { renderMail } from './render'
 import type { MailVariables, RenderedMail } from './render'
 
 /**
- * One mail of the catalogue, filled with sample words
+ * One mail of the catalogue
  * @typedef {Object} MailCatalogueEntry
  * @property {MailKindName} kind - Mail
  * @property {string} label - Name in the console
@@ -26,7 +26,7 @@ const WITH_NOTE: MailKindName[] = [MailKinds.UnbanAccepted, MailKinds.UnbanRefus
 /**
  * Sample words of one mail
  * @param {MailKindName} kind - Mail
- * @param {string | null} origin - Public address, the link is left out when unknown
+ * @param {string | null} origin - Public address
  * @return {MailVariables} - Words
  */
 
@@ -39,8 +39,8 @@ export const sampleVariables = (kind: MailKindName, origin: string | null): Mail
 })
 
 /**
- * Every mail, in the order of the flow
- * @param {string | null} origin - Public address, the link is left out when unknown
+ * Every mail
+ * @param {string | null} origin - Public address
  * @return {MailCatalogueEntry[]} - Catalogue
  */
 

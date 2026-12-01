@@ -9,14 +9,14 @@ import { MAIL_LIMITS, MailStatuses } from '@/utils/constants/platform/mail'
 import type { MailKindName, MailStatusName } from '@/utils/constants/platform/mail'
 
 /**
- * What it takes to send one mail
+ * What it takes to send mail
  * @typedef {Object} SendMailInput
  * @property {MailKindName} kind - Mail
  * @property {string} to - Address
  * @property {MailVariables} variables - Words to put in
  * @property {string | null} [requestId] - Request it concerns
  * @property {boolean} [isTest] - Sent from the console
- * @property {string} [idempotencyKey] - Same key, same single send
+ * @property {string} [idempotencyKey] - Same key
  */
 
 export interface SendMailInput {
@@ -44,7 +44,7 @@ export interface SendMailResult {
  * Keep one line in the journal
  * @param {SendMailInput} input - The send
  * @param {SendMailResult & { providerId?: string | null }} result - Outcome
- * @return {Promise<void>} - Written, a failure here is swallowed
+ * @return {Promise<void>} - Written
  */
 
 const writeJournal = async (
@@ -64,7 +64,7 @@ const writeJournal = async (
       },
     })
   } catch {
-    // A missing journal line never blocks a mail
+    // Missing journal line never blocks mail
   }
 }
 
@@ -116,7 +116,7 @@ const deliver = async (input: SendMailInput) => {
 }
 
 /**
- * Send one mail & keep a line of it, never throws
+ * Send mail & keep a line
  * @param {SendMailInput} input - The send
  * @return {Promise<SendMailResult>} - How it ended
  */
@@ -136,8 +136,8 @@ export const sendMail = async (input: SendMailInput): Promise<SendMailResult> =>
 }
 
 /**
- * Note a mail that could not leave because the request has no address
- * @param {SendMailInput} input - The send, address left empty
+ * Mail stuck with no address
+ * @param {SendMailInput} input - The send
  * @return {Promise<void>} - Written
  */
 

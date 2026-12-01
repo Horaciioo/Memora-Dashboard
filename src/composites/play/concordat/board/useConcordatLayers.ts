@@ -20,7 +20,7 @@ import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 const { nation, territory, wash, repaintShare, labelMs, flash } = CONCORDAT_ART
 
-// Scattered order of a tile, so a batch dissolves in instead of sweeping row by row
+// Scattered order of a tile
 const scatter = (tile: number): number => Math.imul(tile ^ (tile >>> 15), 2246822519) >>> 0
 
 // Canvas of one pixel per tile
@@ -43,13 +43,13 @@ export interface Held {
   washed: number
   land: number
   waves: ConcordatWave[]
-  // Tiles taken but not yet painted, each shows when its moment comes
+  // Tiles taken but not yet painted
   pending: ConcordatWave[]
-  // Moment the last batch of tiles arrived
+  // Last tile batch arrival moment
   batchAt: number
 }
 
-// Layers of a map, the ones of the same map held before are kept
+// Layers of a map
 const build = (client: ConcordatClientState, previous: Held | null): Held => {
   const { width, height } = client.map
   const isSameMap = previous?.client.map === client.map
@@ -82,7 +82,7 @@ const build = (client: ConcordatClientState, previous: Held | null): Held => {
   }
 }
 
-// Box around touched tiles & their ring, so only that part is uploaded
+// Box around touched tiles & their ring
 const boxOf = (tiles: number[], width: number, height: number) => {
   let left = width
   let right = 0
@@ -115,7 +115,7 @@ const washLayer = (current: Held, holder: number): void => {
 }
 
 /**
- * Paint the tiles whose moment has come
+ * Tiles paint when due
  * @param {Held} current - Held layers
  * @param {number} now - Clock in milliseconds
  * @return {boolean} - Tiles still waiting
@@ -143,7 +143,7 @@ export const revealDue = (current: Held, now: number): boolean => {
 }
 
 /**
- * Offscreen layers of the map kept in step
+ * Map offscreen layers in step
  * @param {ConcordatClientState | null} client - Game
  * @param {number} version - Redraw counter
  * @param {() => void} invalidate - Redraw request
@@ -171,12 +171,12 @@ export const useConcordatLayers = (
     const current = isFresh || !held.current ? build(client, held.current) : held.current
     held.current = current
     const touched = drainTouched(client)
-    // A backlog too deep to trickle is shown at once, like a big change
+    // Deep backlog shown at once
     const isBulk =
       isFresh ||
       touched.length > client.owner.length * repaintShare ||
       current.pending.length + touched.length > flash.cap
-    // Taken tiles come in one after the other across the gap to the next batch
+    // Taken tiles come one after other
     if (isFresh || isBulk) current.pending.length = 0
     if (!isBulk && touched.length) {
       const start = performance.now()
@@ -195,14 +195,13 @@ export const useConcordatLayers = (
       paintOwners(current.owner, client.owner, null, current.colors, territory)
       current.layers.owner.getContext('2d')?.putImageData(current.owner, 0, 0)
     }
-    // Names follow the land a little late
-    // A full scan costs tens of ms on a big map: only when land moved
+    // Full map scan on land change
     const isStale = performance.now() - current.placesAt > labelMs
     if (isFresh || (touched.length > 0 && isStale)) {
       current.places = placesOf(client.owner, client.map.width, client.players.length)
       current.placesAt = performance.now()
     } else if (touched.length > 0) {
-      // Last change inside the window: refresh once it ends
+      // Last change refreshes once ends
       if (trailing.current) clearTimeout(trailing.current)
       trailing.current = setTimeout(
         () => {
@@ -213,7 +212,7 @@ export const useConcordatLayers = (
         Math.max(0, labelMs - (performance.now() - current.placesAt)) + 50
       )
     }
-    // A wash outlives the tiles under it
+    // Wash outlives tiles under it
     if (current.washed && isBulk) washLayer(current, current.washed)
     else if (current.washed && touched.length) {
       paintMaskTiles(current.mask, client.owner, touched, current.washed)

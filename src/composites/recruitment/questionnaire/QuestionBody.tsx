@@ -16,11 +16,11 @@ export interface QuestionBodyProps {
 }
 
 /**
- * Sub-questions in the open, each with its own reaction
+ * Sub-questions in the open
  * @param {Object} props - Component props
  * @param {QuestionAsk[]} props.items - Sub-questions
  * @param {(askKey: string) => string} props.keyOf - Answer key of one item
- * @param {Record<string, AnswerState>} props.answers - What was written, by key
+ * @param {Record<string, AnswerState>} props.answers - What was written
  * @param {boolean} [props.disabled] - Blocks writing
  * @param {(key: string, patch: Partial<AnswerState>) => void} props.onAnswer - Called with what changed
  * @return {JSX.Element}
@@ -53,9 +53,9 @@ const Asks = ({
 )
 
 /**
- * What a question carries besides its sentence, every part folded
+ * Question extra carried data
  * @param {ResolvedQuestion} question - Question resolved for the session
- * @param {Record<string, AnswerState>} answers - What was written, by key
+ * @param {Record<string, AnswerState>} answers - What was written
  * @param {boolean} [disabled] - Blocks writing
  * @param {(key: string, patch: Partial<AnswerState>) => void} onAnswer - Called with what changed
  * @return {JSX.Element | null}

@@ -108,14 +108,14 @@ const RESOLVERS: Record<AssistantIntentName, Resolver> = {
  * Interpret a sentence
  * @param {AssistantRequest} request - Palette request
  * @param {Omit<ResolverContext, 'parsed' | 'request' | 'page'>} context - Signed-in member
- * @return {Promise<AssistantProposal>} - Proposal, never run
+ * @return {Promise<AssistantProposal>} - Proposal
  */
 
 export const interpret = async (
   request: AssistantRequest,
   context: Omit<ResolverContext, 'parsed' | 'request' | 'page'>
 ): Promise<AssistantProposal> => {
-  // The console has its own door only
+  // Console has own door only
   if (isNexusInput(request.text)) return notUnderstood()
 
   // Today in the member zone
@@ -124,10 +124,10 @@ export const interpret = async (
     pathname: request.pathname,
     intent: request.filled.intent,
   })
-  // No intent: she chats instead of giving up
+  // No intent she chats instead
   if (!parsed.intent) return freeReply(request.text, request.pathname, context.session)
 
-  // Two readings too close: the member picks one
+  // Close readings member picks
   if (parsed.rivals.length > 0) {
     return askChoice({
       intent: parsed.intent,
@@ -140,7 +140,7 @@ export const interpret = async (
     })
   }
 
-  // The right is checked before anything is read
+  // Right checked before anything read
   const permission = ruleOf(parsed.intent).permission
   if (permission && !context.access.can(permission)) return refuse(parsed.intent)
 

@@ -22,7 +22,7 @@ export const PLAY_HUD_GAMES: ReadonlySet<PlayGameName> = new Set([
 ])
 
 /**
- * Block skin of the chat laid over a HUD table, the one of the game's own blocks
+ * Block skin over HUD table
  * @type {ReadonlyMap<PlayGameName, string>}
  */
 
@@ -42,7 +42,7 @@ export const PLAY_HUD_SKINS: ReadonlyMap<PlayGameName, string> = new Map([
 ])
 
 /**
- * Block skin of a lobby surface, the one of the game's own HUD blocks
+ * Block skin of a lobby surface
  * @param {PlayGameName} game - Game
  * @return {string | undefined}
  */
@@ -65,10 +65,10 @@ export const PLAY_HUD_COPY = {
 } as const
 
 /**
- * Skin variant of a game's HUD, read from its board: the naval map
+ * Skin variant of a game's HUD
  * @param {PlayGameName} game - Game
  * @param {unknown} board - Board view
- * @return {string | undefined} - Variant, none when the HUD has one look
+ * @return {string | undefined} - Variant
  */
 
 export const hudSkinOf = (game: PlayGameName, board: unknown): string | undefined => {
@@ -79,7 +79,7 @@ export const hudSkinOf = (game: PlayGameName, board: unknown): string | undefine
 }
 
 /**
- * Skin variant of a launch vote: the naval map being picked, or already chosen
+ * Naval map skin variant
  * @param {PlayGameName} game - Game
  * @param {{ step: string; chosen: Record<string, string> }} vote - Vote
  * @param {string} leader - Choice leading the current step
@@ -93,5 +93,5 @@ export const voteSkinOf = (
 ): string | undefined =>
   game === PlayGames.Naval ? (vote.step === 'map' ? leader : vote.chosen.map) : undefined
 
-// Time blocks left out of the HUD on a phone, they never fit the top row
+// Time blocks out of phone HUD
 export const PLAY_HUD_PHONE_HIDDEN: ReadonlySet<string> = new Set(['clock', 'fuse', 'time'])

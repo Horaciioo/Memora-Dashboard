@@ -34,7 +34,7 @@ export interface Blacklist {
 }
 
 /**
- * Drive the blacklist, the history & the open file follow
+ * Drive the blacklist
  * @return {Blacklist} - State & mutations
  */
 

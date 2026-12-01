@@ -15,7 +15,7 @@ import type { UnbanRequestDetail } from '@/types/live/unban'
 import type { Prisma, UnbanRequest } from '@prisma/client'
 
 /**
- * Write a request is asked to make, with the counter the client last saw
+ * Write request asked to make
  * @typedef {Object} VersionedWrite
  * @property {string} id - Request identifier
  * @property {number} version - Counter quoted by the client
@@ -33,7 +33,7 @@ export interface VersionedWrite {
 }
 
 /**
- * Request & the counter the client last saw
+ * Request & last counter seen
  * @typedef {Object} ReviewTarget
  * @property {string} id - Request identifier
  * @property {number} version - Counter quoted by the client
@@ -45,7 +45,7 @@ export interface ReviewTarget {
 }
 
 /**
- * Refuse an action the rules do not allow this caller on this request
+ * Refuse action rules forbid on request
  * @param {UnbanActionName} action - Thing to do
  * @param {UnbanRequest} row - Stored request
  * @param {UnbanCaller} caller - Who acts
@@ -67,11 +67,11 @@ export const assertCanAct = (
 }
 
 /**
- * Error for a write that lost against another one, naming who got there first
+ * Error for losing write
  * @param {string} id - Request identifier
  * @param {boolean} takeRace - Both wanted to take it
  * @param {UnbanCaller} caller - Who acts
- * @return {Promise<Error>} - Conflict, or not found when the request is gone
+ * @return {Promise<Error>} - Conflict
  */
 
 const staleError = async (id: string, takeRace: boolean, caller: UnbanCaller): Promise<Error> => {
@@ -96,10 +96,10 @@ const staleError = async (id: string, takeRace: boolean, caller: UnbanCaller): P
 }
 
 /**
- * Request of the perimeter as the client saw it, any other one does not exist for the caller
+ * Request of perimeter as client saw
  * @param {ReviewTarget} target - Request & counter
  * @param {UnbanCaller} caller - Who acts
- * @param {boolean} [takeRace] - A lost race reads as already taken
+ * @param {boolean} [takeRace] - A lost race is already taken
  * @return {Promise<UnbanRequest>} - Stored request
  */
 
@@ -118,7 +118,7 @@ export const loadRequest = async (
 }
 
 /**
- * Apply a write only if nobody wrote since the client read, then journal it
+ * Write only if unwritten since read
  * @param {VersionedWrite} write - What to write
  * @param {UnbanCaller} caller - Who acts
  * @return {Promise<UnbanRequestDetail>} - Request as it stands now

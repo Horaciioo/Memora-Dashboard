@@ -2,7 +2,7 @@ import { fillPlayMessage, PLAY_HUB_COPY } from '@/declarations/play'
 import { HOUR_SECONDS, MINUTE_SECONDS } from '@/utils/constants/time'
 
 /**
- * Time played, hours past the hour
+ * Time played
  * @param {number} seconds - Seconds
  * @return {string} - Duration
  */

@@ -4,7 +4,7 @@ import { usePlayPins } from '@/core/hooks/data/play/progress/usePlayPins'
 import { PLAY_PIN_MAX } from '@/declarations/play'
 
 /**
- * Pin state of each trophy on the showcase
+ * Pin state of trophy showcase
  * @param {string[]} pins - Pinned trophy keys
  * @param {boolean} canPin - The reader owns the showcase
  * @return {Function} - Pin controls of one trophy

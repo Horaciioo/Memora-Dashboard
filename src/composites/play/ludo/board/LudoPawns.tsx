@@ -25,11 +25,11 @@ import { cn } from '@/utils/classnames'
 import { PlayGames } from '@/utils/constants/games/play'
 import { usePlayPref } from '@/core/store/play/playPrefs'
 
-// Depth steps per cell, lower pawns in front
+// Depth steps per cell
 const DEPTH = 2
 // Spot key precision
 const SPOT_DIGITS = 2
-// Pile on this side of the middle puts its numbers outward, as a gap to the middle in cells
+// Pile numbers outward past middle
 const PILE_SIDE_GAP = 0.25
 // Largest crowd drawn apart
 const MAX_CROWD = Math.max(...Object.keys(LUDO_CROWDS).map(Number))
@@ -47,14 +47,14 @@ interface LudoSpot {
   point: LudoCell
   offset: LudoCell
   scale: number
-  // Place in the pile at home, from one
+  // Place in the pile at home
   rank: number | null
-  // Number kept on the left of its pile
+  // Number kept left of pile
   isLeft: boolean
 }
 
 /**
- * Every pawn on screen, those sharing a square drawn smaller side by side
+ * Every pawn on screen
  * @param {Object} input - Board
  * @param {LudoMap} input.map - Board drawn
  * @param {{ accountId: string, corner: number }[]} input.players - Colours in play
@@ -76,7 +76,7 @@ const spotsOf = ({
 }): LudoSpot[] => {
   const laid = players.flatMap(({ accountId, corner }) =>
     (pawns[accountId] ?? []).flatMap((step, pawn) =>
-      // A slot blanked for this screen has no pawn
+      // Blanked slot has no pawn
       step === HIDDEN_STEP || step === undefined
         ? []
         : [
@@ -96,7 +96,7 @@ const spotsOf = ({
     laid.filter((entry) => !isHomeStep(map, entry.step)),
     keyOf
   )
-  // Pawns at home pile up in order of arrival
+  // Home pawns pile in arrival order
   const piles = Map.groupBy(
     laid.filter((entry) => isHomeStep(map, entry.step)),
     (entry) => entry.accountId
@@ -132,7 +132,7 @@ const spotsOf = ({
 }
 
 /**
- * Place of the mark standing for a landing the player cannot see
+ * Hidden landing mark
  * @param {LudoMap} map - Board drawn
  * @param {number} corner - Pawn colour
  * @param {number} step - Pawn step
@@ -159,24 +159,24 @@ export interface LudoPawnsProps {
   pawns: Record<string, number[]>
   turns: number
   viewerId: string
-  // Pawns the viewer may move, & where they land
+  // Pawns the viewer may move
   movable: { pawn: number; to: number }[]
   hop: { accountId: string; pawn: number; key: number } | null
   strike: LudoMotion['strike']
   onPick: (pawn: number) => void
-  // Chaos: colour drawn per player, phantom pairs, pawns vanishing or pushed back
+  // Chaos colour per player & pawns
   looks: Record<string, number>
   ghosts: Record<string, LudoGhostView>
   fading: LudoMotion['fading']
   rewind: LudoMotion['rewind']
-  // The viewer cannot see where a pawn lands
+  // Viewer cannot see pawn landing
   isBlind: boolean
   // The viewer wears another colour
   isDisguised: boolean
 }
 
 /**
- * Pawns over the board, the movable ones bouncing, the way to walk shown on hover, a burst where one is eaten
+ * Pawns over the board
  * @param {LudoPawnsProps} props - Pawns
  * @return {JSX.Element}
  */
@@ -198,7 +198,7 @@ export const LudoPawns = ({
   isBlind,
   isDisguised,
 }: LudoPawnsProps) => {
-  // Aim is dropped once the turn or choices change
+  // Aim dropped when turn changes
   const [aim, setAim] = useState<{ pawn: number; scope: string } | null>(null)
   const isTouch = useRef(false)
   const scope = `${turns}:${movable.map((entry) => entry.pawn).join()}`

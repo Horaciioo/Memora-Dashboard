@@ -36,14 +36,14 @@ export interface PlayChatSeat {
 export interface PlayChatProps {
   sessionId: string
   messages: PlayMessageView[]
-  // Who sits at the table, for the menu on a name
+  // Who sits at the table
   seats: PlayChatSeat[]
   table: Omit<PlayPeopleTable, 'sessionId'>
-  // Sits in the session column instead of beside the lobby
+  // Session column not beside lobby
   isSide?: boolean
-  // Laid over a table: the last lines & the composer, nothing else
+  // Table last lines & composer
   isHud?: boolean
-  // Block skin of the game over the side panel
+  // Game block skin over side panel
   skin?: string
   // Null when the reader cannot invite
   invite: { candidates: PlayInviteCandidate[]; canSeat: boolean } | null
@@ -51,15 +51,15 @@ export interface PlayChatProps {
   onFold?: () => void
   // Players & spectators drawn under the tabs
   crowd?: { players: PlayFace[]; spectators: PlayFace[] }
-  // Game feed, mixed in by the tabs
+  // Game feed
   feed?: ReactNode
   // Tab shown first
   initialTab?: PlayChatTab
-  // Loading of the table, told by Memora in the feed
+  // Loading of the table
   load?: PlaySessionLoad
 }
 
-// Tabs of a box with a feed
+// Box tabs with feed
 const TABS = [
   { key: 'feed', label: PLAY_HUB_COPY.chatTabFeed },
   { key: 'chat', label: PLAY_HUB_COPY.chatTabChat },
@@ -69,7 +69,7 @@ const TABS = [
 export type PlayChatTab = (typeof TABS)[number]['key']
 
 /**
- * Chat line or feed line, on one clock
+ * Chat line or feed line
  * @typedef {Object} PlayChatItem
  */
 
@@ -79,8 +79,8 @@ type PlayChatItem =
   | { id: string; at: number; load: PlaySessionLoad }
 
 /**
- * Discord-like chat of a game, its feed & its crowd in the same box
- * @param {PlayChatProps} props - Game, lines & invite rights
+ * Discord-like chat of a game
+ * @param {PlayChatProps} props - Game
  * @return {JSX.Element}
  */
 
@@ -110,7 +110,7 @@ export const PlayChat = ({
   const hasFeed = Boolean(feed)
   const shown = hasFeed ? tab : 'chat'
 
-  // Same lines twice keep the box still
+  // Same lines twice keep box still
   const publish = useCallback(
     (next: PlayFeedSource) =>
       setSource((current) =>
@@ -141,7 +141,7 @@ export const PlayChat = ({
 
   const shownItems = isHud ? items.slice(-PLAY_CHAT.hudLines) : items
 
-  // Menu of a name, from its seat
+  // Menu of a name
   const menuOn = (author: PlayMessageView['author']) => {
     const seat = seats.find((entry) => entry.accountId === author.id)
 
@@ -202,7 +202,7 @@ export const PlayChat = ({
       )}
 
       {crowd && !isHud && <PlayChatPeople {...crowd} />}
-      {/* Feeds hand their lines up & draw nothing */}
+      {/* Feeds hand lines up silently */}
       {feed && <PlayFeedBridge.Provider value={publish}>{feed}</PlayFeedBridge.Provider>}
 
       <ul ref={list} className={isHud ? PLAY_CHAT_UI.listHud : PLAY_CHAT_UI.list}>

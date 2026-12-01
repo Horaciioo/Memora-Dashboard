@@ -12,7 +12,7 @@ export interface PrivacyTabProps {
 }
 
 /**
- * Privacy: what is kept, the export, the erasure
+ * Privacy keeps export erasure
  * @param {ProfileState} state - File & its mutations
  * @return {JSX.Element}
  */

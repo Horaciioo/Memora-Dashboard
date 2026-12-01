@@ -6,7 +6,7 @@ export interface OutlineListProps {
 }
 
 /**
- * Chapters of the course, one after the other
+ * Chapters of the course
  * @param {OutlineListProps} props - Chapters
  * @return {JSX.Element}
  */

@@ -40,10 +40,10 @@ const endOfChosenDay = (day: string): Date => {
 }
 
 /**
- * Pause a member's live moderation until a day
+ * Pause member live moderation
  * @param {string} id - Account identifier
  * @param {Object} input - Pause
- * @param {string} input.until - Last day, ISO
+ * @param {string} input.until - Last day
  * @param {string | null} input.reason - Why
  * @param {AdminActor} actor - Who is acting
  * @return {Promise<MemberSuspension>} - Pause laid

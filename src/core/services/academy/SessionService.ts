@@ -30,7 +30,7 @@ import { listAwaiting } from '@/core/services/academy/awaiting'
 import { SESSION_SHAPE, sessionNumbers, toSummary } from '@/core/services/academy/sessionView'
 
 /**
- * Phase of every junior of the given sessions, furthest along first
+ * Junior phases of sessions
  * @param {string[]} sessionIds - Session identifiers
  * @return {Promise<Map<string, ParkourPhase[]>>} - Phases by session
  */
@@ -85,7 +85,7 @@ const proposedEnd = (startsAt: Date): Date =>
   addDays(startsAt, ACADEMY_SETTINGS.weeksMin * WEEK_GRID_DAYS)
 
 /**
- * Turn parsed values into a session payload
+ * Parsed values as session payload
  * @param {FormValues} values - Parsed body
  * @return {object} - Database payload
  */
@@ -98,15 +98,15 @@ const toSessionData = (values: FormValues) => {
     status: (readText(values, 'status') ??
       AcademySessionStatuses.Draft) as AcademySessionStatusName,
     startsAt,
-    // An unset end date lands on the shortest run the settings allow
+    // Unset end lands on shortest run
     endsAt: endsAt ?? proposedEnd(startsAt),
   }
 }
 
 /**
- * Open the integration link of a session once it starts taking applications
+ * Open integration link on session start
  * @param {string} sessionId - Session identifier
- * @param {AcademySessionStatusName} status - Status the session was just set to
+ * @param {AcademySessionStatusName} status - Status the session was set to
  * @return {Promise<void>} - Applied
  */
 
@@ -116,7 +116,7 @@ const ensureSessionInvite = async (
 ): Promise<void> => {
   if (status !== AcademySessionStatuses.Open) return
 
-  // A campaign hands out its own link
+  // Campaign hands out its own link
   const fed = await prisma.recruitmentSession.count({ where: { academySessionId: sessionId } })
   if (fed > 0) return
 
@@ -218,7 +218,7 @@ export const launchPromotion = async (id: string): Promise<void> => {
 }
 
 /**
- * Refuse to launch a promotion while a confirmed junior still has no Référent
+ * Refuse promotion launch with no referent
  * @param {string} id - Session identifier
  * @return {Promise<void>} - Throws when a referent is missing
  */
@@ -245,7 +245,7 @@ const ensureLaunchable = async (id: string): Promise<void> => {
 }
 
 /**
- * Start a promotion for real: its day starts now
+ * Start promotion for real now
  * @param {string} id - Session identifier
  * @return {Promise<void>} - Launched
  */
@@ -255,7 +255,7 @@ const launchSession = async (id: string): Promise<void> => {
 
   await prisma.$transaction([
     prisma.academySession.update({ where: { id }, data: { startsAt } }),
-    // Only the seats whose form came back leave
+    // Only seats with form back leave
     prisma.academyJunior.updateMany({
       where: {
         sessionId: id,

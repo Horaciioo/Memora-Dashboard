@@ -47,7 +47,7 @@ export interface ActivityStats {
 }
 
 /**
- * Prisma filter of a set of filters
+ * Prisma filter of set
  * @param {ActivityFilters} filters - Journal filters
  * @return {Prisma.ActivityLogWhereInput} - Where clause
  */
@@ -102,7 +102,7 @@ export const readActivityPage = async (filters: ActivityFilters): Promise<Activi
 /**
  * Read every match for an export
  * @param {ActivityFilters} filters - Journal filters
- * @return {Promise<ActivityEntry[]>} - Entries, capped
+ * @return {Promise<ActivityEntry[]>} - Entries
  */
 
 export const readActivityExport = async (filters: ActivityFilters): Promise<ActivityEntry[]> => {

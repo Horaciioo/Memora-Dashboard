@@ -15,7 +15,7 @@ export interface CourseStep {
   blocks: CourseBlock[]
 }
 
-// Blocks that ride along with the next one
+// Blocks riding along with next
 const LEAD_KINDS = new Set<string>(['text', 'callout', 'outline'])
 
 /**
@@ -32,10 +32,10 @@ const labelOf = (block: CourseBlock): string =>
 // Blocks that carry on a visual
 const CONTINUING_KINDS = new Set<string>(['text', 'roles'])
 
-// Visuals whose explanation carries on below them
+// Visuals explained below them
 const CONTINUED_KINDS = new Set<string>(['hierarchy'])
 
-// Lead blocks beyond which reading gets its own screen
+// Lead blocks before own screen
 const LEAD_LIMIT = 2
 
 /**
@@ -59,7 +59,7 @@ const numbered = (steps: CourseStep[]): CourseStep[] => {
 }
 
 /**
- * Cut a chapter the author split by hand: each step marker opens a screen carrying its title
+ * Cut chapter by hand split steps
  * @param {CourseChapter} chapter - Chapter with step markers
  * @return {CourseStep[]} - Screens in order
  */
@@ -73,7 +73,7 @@ const markedSteps = (chapter: CourseChapter): CourseStep[] => {
       continue
     }
 
-    // Blocks before the first marker open a screen named after the chapter
+    // Blocks before first marker open screen
     if (steps.length === 0) steps.push({ key: chapter.key, label: chapter.title, blocks: [] })
     steps.at(-1)!.blocks.push(block)
   }
@@ -82,8 +82,7 @@ const markedSteps = (chapter: CourseChapter): CourseStep[] => {
 }
 
 /**
- * Cut a chapter into screens, unless the author marked them: one per block, a short lead of plain text &
- * callouts riding along with it & a long one reading first
+ * Cut a chapter into screens
  * @param {CourseChapter} chapter - Chapter
  * @return {CourseStep[]} - Screens in order
  */
@@ -96,7 +95,7 @@ export const stepsOf = (chapter: CourseChapter): CourseStep[] => {
 
   // Lead blocks wait for their visual
   for (const block of chapter.blocks) {
-    // Text carrying on a visual stays on its screen
+    // Text on visual stays on screen
     const previous = steps.at(-1)
     if (
       CONTINUING_KINDS.has(block.kind) &&
@@ -109,7 +108,7 @@ export const stepsOf = (chapter: CourseChapter): CourseStep[] => {
     }
 
     if (LEAD_KINDS.has(block.kind)) {
-      // A new titled text opens a subject: the one before it reads on its own
+      // New titled text opens subject
       if (block.kind === 'text' && block.title && lead.length > 0) {
         steps.push({ key: lead[0]!.key, label: labelOf(lead[0]!), blocks: lead })
         lead = []

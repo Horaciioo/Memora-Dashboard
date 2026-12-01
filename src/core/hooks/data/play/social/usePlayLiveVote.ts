@@ -9,7 +9,7 @@ import type { PlayVoteState } from '@/core/lib/play/room/vote'
 import { PLAY_STREAM_EVENTS, PLAY_TOPICS } from '@/declarations/play/progress/topics'
 
 /**
- * Settings whose launch vote follows the picks pushed by the server, without reading the page again
+ * Settings launch vote follows picks
  * @param {string} sessionId - Game
  * @param {Prisma.JsonValue} settings - Settings of the last page read
  * @return {Prisma.JsonValue} - Settings with the freshest vote
@@ -19,7 +19,7 @@ export const usePlayLiveVote = (
   sessionId: string,
   settings: Prisma.JsonValue
 ): Prisma.JsonValue => {
-  // A push only counts until the page is read again
+  // Push counts until page reread
   const base = JSON.stringify(voteOf(settings))
   const [live, setLive] = useState<{ base: string; vote: PlayVoteState } | null>(null)
   const keep = useEffectEvent((vote: PlayVoteState) => setLive({ base, vote }))

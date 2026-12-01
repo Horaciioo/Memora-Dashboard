@@ -27,8 +27,7 @@ const people = (list: WorkPerson[]) =>
   list.length > 0 ? <AvatarStack size="sm" people={list} /> : null
 
 /**
- * Overview of an academy session: its information beside the work waiting for the viewer, the
- * team, then the remarks left on it
+ * Academy session overview
  * @return {JSX.Element}
  */
 

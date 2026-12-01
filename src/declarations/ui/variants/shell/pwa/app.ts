@@ -1,15 +1,14 @@
 /**
- * Installed application surfaces: offline, install hint
+ * Installed app surfaces offline
  * @type {Record<string, string>}
  */
 
 export const PWA_STYLES = {
-  // New version, covers the whole screen
-  // Lost network, a strip above the page
+  // New version
   offline:
     'flex items-center justify-center gap-2 bg-[var(--color-ink)] px-4 py-2 text-center text-xs font-medium text-[var(--color-page)] print:hidden',
   offlineIcon: 'size-4 shrink-0',
-  // Install hint, above the dock
+  // Install hint
   hint: 'sheet-enter bg-[var(--color-surface)] fixed inset-x-3 bottom-[var(--shell-dock-clearance)] z-40 flex flex-col gap-4 overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] p-5 shadow-[var(--shadow-lg)] isolate md:hidden print:hidden',
   hintWash: 'pointer-events-none absolute inset-0 -z-10 bg-[image:var(--gradient-soft)] opacity-30',
   hintHead: 'flex items-center gap-4',

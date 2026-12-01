@@ -2,7 +2,7 @@ import { ROUTES } from '@/declarations/navigation'
 import type { NotificationTargetName } from '@/declarations/notifications/targets'
 
 /**
- * Place of Memora a recap chapter speaks about
+ * Recap chapter place
  * @type {string}
  */
 
@@ -19,7 +19,7 @@ export type RecapChapterName =
   | 'around'
 
 /**
- * Part of a chapter, told under its own small title when the chapter holds several
+ * Part of a chapter
  * @type {string}
  */
 
@@ -37,7 +37,7 @@ export const RECAP_SECTIONS: Record<RecapSectionName, string> = {
 }
 
 /**
- * Section each kind of record is told in, when its chapter has several
+ * Section of each record kind
  * @type {Partial<Record<NotificationTargetName, RecapSectionName>>}
  */
 
@@ -66,7 +66,7 @@ export const RECAP_CHAPTERS: Record<RecapChapterName, string> = {
 }
 
 /**
- * Chapter each kind of record is told in
+ * Chapter the record kind uses
  * @type {Record<NotificationTargetName, RecapChapterName>}
  */
 
@@ -112,7 +112,7 @@ export const RECAP_CHAPTER_PAGES: Record<RecapChapterName, string> = {
 }
 
 /**
- * Title of the strip Memora shows while she takes the member to a chapter
+ * Strip title for chapter trip
  * @type {Record<RecapChapterName, string>}
  */
 
@@ -130,7 +130,7 @@ export const RECAP_CHAPTER_GO: Record<RecapChapterName, string> = {
 }
 
 /**
- * Line shown while Memora gets a chapter ready
+ * Line while a chapter loads
  * @type {Record<RecapChapterName, string>}
  */
 

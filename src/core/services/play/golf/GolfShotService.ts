@@ -54,7 +54,7 @@ const readStroke = (raw: Record<string, unknown>, field: string): number => {
 }
 
 /**
- * Effects of a ball, armed ones released when it stopped
+ * Effects of a ball
  * @param {GolfTable} table - Locked course
  * @param {GolfPlayer} player - Ball
  * @return {GolfEffect[]} - Effects
@@ -133,7 +133,7 @@ const writeBalls = async (table: GolfTable, shooter: GolfPlayer, result: GolfSho
 }
 
 /**
- * Feed lines of a stroke: the track, then holes & falls
+ * Stroke feed lines track
  * @param {GolfTable} table - Locked course
  * @param {GolfPlayer} shooter - Ball hit
  * @param {GolfShotResult} result - Played stroke
@@ -156,7 +156,7 @@ const writeMoves = async (
     flashId: result.flashId,
   }
   const base = { sessionId: session.id, hole: game.hole, createdAt: now }
-  // Holes & falls told once the ball stops
+  // Holes & falls told
   const landed = { ...base, createdAt: new Date(now.getTime() + shotDuration(result)) }
   const outcomes = Object.entries(result.outcomes)
 
@@ -179,7 +179,7 @@ const writeMoves = async (
 }
 
 /**
- * Course state worn by the stroke: bumpers hit, orbs taken
+ * Course state from stroke bumpers hit
  * @param {GolfTable} table - Locked course
  * @param {GolfShotResult} result - Played stroke
  * @return {Promise<void>} - Written
@@ -208,7 +208,7 @@ const writeCourse = async ({ tx, game, hole, now }: GolfTable, result: GolfShotR
  * Hit the ball
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
- * @param {Record<string, unknown>} raw - Angle, power & instant
+ * @param {Record<string, unknown>} raw - Angle
  * @return {Promise<EngineStep>} - Step
  */
 
@@ -227,7 +227,7 @@ export const playShot = (
       throw conflict(PLAY_ERRORS.ballRolling)
     }
 
-    // Played at the screen's instant, so its prediction holds
+    // Played at the screen's instant
     const at = strokeAt(raw.at, table.now.getTime(), shooter.restsAt.getTime())
     const timed = { ...table, now: new Date(at) }
     const result = simulateShot({

@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react'
 const ROWS = 'a[href], button:not(:disabled), [role^="menuitem"]'
 
 /**
- * Highlight gliding to the row under the pointer or the focus
+ * Highlight glides to row
  * @return {RefObject<HTMLSpanElement | null>} - Highlight ref
  */
 
@@ -25,7 +25,7 @@ export const useGlideHighlight = () => {
     // Measured against the list
     const light = (target: EventTarget | null) => {
       const row = target instanceof Element ? target.closest<HTMLElement>(ROWS) : null
-      // A gap keeps the last row lit
+      // Gap keeps last row lit
       if (!row || !list.contains(row)) return
 
       const frame = list.getBoundingClientRect()

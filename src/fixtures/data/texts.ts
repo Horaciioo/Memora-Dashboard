@@ -1,4 +1,4 @@
-// Private remarks a responsable leaves on a moderator
+// Private remarks on a moderator
 export const MEMBER_NOTES = [
   'Très réactif sur les raids, garde son calme même quand le chat part en vrille.',
   'A tendance à sanctionner vite. On en a parlé, il lit maintenant le contexte avant le TO.',
@@ -110,7 +110,7 @@ export const ABSENCE_REASONS_TEXT = [
   'Mariage d’un proche.',
 ]
 
-// Answers a reviewer leaves on an absence
+// Reviewer answers on an absence
 export const ABSENCE_REVIEWS = [
   'Bon courage, on te couvre.',
   'Pense à prévenir ton équipe sur Discord.',
@@ -270,7 +270,7 @@ export const EVENT_TEMPLATES: {
   },
 ]
 
-// Social networks a member profile can live on
+// Social networks for a member profile
 export const SOCIAL_NETWORKS: [string, string, string][] = [
   ['Twitch', 'https://twitch.tv/', '#9146ff'],
   ['YouTube', 'https://youtube.com/@', '#ff0000'],

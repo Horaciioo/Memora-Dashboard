@@ -10,7 +10,7 @@ import type { EchoSoundName } from '@/declarations/play'
 import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * Sound of what changed between two boards
+ * Sound of board changes
  * @param {EchoBoardView} before - Previous board
  * @param {EchoBoardView} board - Current board
  * @param {string} viewerId - Reader
@@ -37,7 +37,7 @@ const soundOf = (
 }
 
 /**
- * Play the sounds of an Echo game as the board moves
+ * Echo sounds per move
  * @param {EchoBoardView} board - Latest board
  * @param {string} viewerId - Reader
  * @return {void}

@@ -10,7 +10,7 @@ import type { JobName, JobOverview, JobStats } from '@/types/system/jobs'
 const RUNS_SHOWN = 8
 
 /**
- * One job as the queue lives it
+ * Job as queue lives it
  * @typedef {Object} JobReport
  * @property {JobName} name - Job key
  * @property {string} label - Display name
@@ -63,7 +63,7 @@ export const readQueueReport = async (): Promise<QueueReport> => {
 }
 
 /**
- * Retry the failed runs of one job
+ * Retry failed runs of job
  * @param {JobName} name - Job key
  * @param {string} actorId - Admin who asked
  * @return {Promise<void>} - Retried

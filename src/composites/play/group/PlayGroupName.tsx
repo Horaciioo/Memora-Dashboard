@@ -7,7 +7,7 @@ import { PLAY_GROUP_COPY, PLAY_SETTINGS } from '@/declarations/play'
 import { PLAY_GROUP } from '@/declarations/ui/variants'
 
 /**
- * Group name, a click on it edits it in place for the host
+ * Group name
  * @param {Object} props - Name
  * @param {string} props.groupId - Group
  * @param {string} props.name - Current name

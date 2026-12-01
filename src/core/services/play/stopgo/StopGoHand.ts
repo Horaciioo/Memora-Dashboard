@@ -26,7 +26,7 @@ export const releaseCard = async (
 }
 
 /**
- * Hand after a safety is laid down, it stays on the car & never reaches the discard
+ * Hand after safety laid down
  * @param {StopGoLockedTable} table - Table
  * @param {string} accountId - Player
  * @param {StopGoHandCard} card - Safety leaving the hand

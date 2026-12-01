@@ -13,8 +13,8 @@ export interface GolfNeighboursProps {
 }
 
 /**
- * Other holes of the map, where they stand around the played one
- * @param {GolfNeighboursProps} props - Placed holes, colours
+ * Other holes of the map
+ * @param {GolfNeighboursProps} props - Placed holes
  * @return {JSX.Element}
  */
 

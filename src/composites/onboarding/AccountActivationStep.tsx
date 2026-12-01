@@ -19,7 +19,7 @@ export interface AccountActivationStepProps {
 }
 
 /**
- * Controls of the closing timeline step, the moment the accepted candidates get their accounts
+ * Controls of the closing timeline step
  * @param {AccountActivationView} activation - Where the accounts stand
  * @param {boolean} isSaving - Mutation in flight
  * @param {boolean} canManage - Member may open the accounts

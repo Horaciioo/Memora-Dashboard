@@ -11,7 +11,7 @@ import type { ConcordatTechPath } from '@/utils/constants/games/concordat'
 const { tech } = CONCORDAT
 
 /**
- * Pay & start a research, one at a time
+ * Pay & start a research
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Nation
  * @param {ConcordatTechPath} path - Path
@@ -31,7 +31,7 @@ export const startResearch = (
 }
 
 /**
- * Close the research that ran its time
+ * Close research out of time
  * @param {ConcordatState} state - Game
  * @return {void}
  */
@@ -56,7 +56,7 @@ export const finishResearch = (state: ConcordatState): void => {
 }
 
 /**
- * Bring a feint home when its time is up
+ * Bring feint home at time up
  * @param {ConcordatState} state - Game
  * @return {void}
  */
@@ -68,7 +68,7 @@ export const endFeints = (state: ConcordatState): void => {
 }
 
 /**
- * Send a feint: a push that costs less & returns whole
+ * Feint push costs less
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Nation
  * @param {number} target - Target nation

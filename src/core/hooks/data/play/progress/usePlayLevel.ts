@@ -3,7 +3,7 @@
 import { usePlayProfile } from '@/core/hooks/data/play/progress/usePlayProfile'
 
 /**
- * Global Play level of the signed-in member, none without Play access
+ * Signed-in member Play level
  * @return {number | null} - Level
  */
 

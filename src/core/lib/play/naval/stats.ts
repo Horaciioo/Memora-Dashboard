@@ -7,7 +7,7 @@ import type { NavalWeaponName } from '@/utils/constants/games/play'
  * Figures of one captain
  * @typedef {Object} NavalCaptainStats
  * @property {number} strikes - Turns fired
- * @property {number} accuracy - Hit share, 0 to 100
+ * @property {number} accuracy - Hit share
  * @property {number} sunk - Ships sunk
  * @property {NavalWeaponName | null} bestWeapon - Most hits
  */
@@ -20,7 +20,7 @@ export interface NavalCaptainStats {
 }
 
 /**
- * Figures of a captain from the shots
+ * Captain figures from shots
  * @param {NavalShotView[]} shots - Shots in order
  * @param {number} seat - Captain
  * @return {NavalCaptainStats} - Figures

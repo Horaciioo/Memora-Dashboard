@@ -7,26 +7,26 @@ import { cn } from '@/utils/classnames'
 
 export interface PlayPageTitleProps {
   children: string
-  // Page, giving the line under the title
+  // Page
   page?: PlayHeadPage
-  // Figures on the right of the title row
+  // Figures right of title row
   aside?: ReactNode
-  // Content under the title: flat under a page, in a showcase panel under a section
+  // Content under title flat
   body?: ReactNode
   className?: string
   // Section panel under a page title
   heading?: 'h1' | 'h2'
   // Right of a panel bar
   action?: ReactNode
-  // Body already made of nested cards, no group around it
+  // Body already made of nested cards
   isGrouped?: boolean
-  // Game name, kept for callers that tint a section
+  // Game name
   game?: string
 }
 
 /**
- * Plain page title with its figures, or a showcase panel with a title bar
- * @param {PlayPageTitleProps} props - Title, line, figures, content
+ * Plain page title with its figures
+ * @param {PlayPageTitleProps} props - Title
  * @return {JSX.Element}
  */
 

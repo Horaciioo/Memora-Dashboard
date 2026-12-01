@@ -8,9 +8,9 @@ export interface RailSlidesProps {
 }
 
 /**
- * Panes side by side in the rail, the whole strip gliding to bring one into view
+ * Rail panes side by side
  * @param {number} index - Pane on screen
- * @param {ReactNode[]} panes - Panes, left to right
+ * @param {ReactNode[]} panes - Panes
  * @return {JSX.Element}
  */
 

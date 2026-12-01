@@ -31,14 +31,14 @@ export interface PageChoice<TValue extends string = string> {
 export interface PageContent {
   id: string
   label: string
-  // Free content, drawn on a phone only
+  // Free content
   render: () => ReactNode
 }
 
 export interface PageNote {
   id: string
   label: string
-  // Read-only line, every screen
+  // Read-only line
   text: string
 }
 
@@ -59,14 +59,14 @@ export interface PageAction {
   onSelect: () => void
 }
 
-// Heading shared by the options that follow it, a divider alone when it carries no heading
+// Heading shared by following options
 export interface PageSectioned {
   section?: string
-  // Rule between two groups, no heading
+  // Rule between two groups
   group?: string
 }
 
-// A yes/no switch, one pick among a few, a whole block, a note, a profile, or a single gesture
+// A yes/no switch
 export type PageOption = (
   PageToggle | PageChoice | PageContent | PageNote | PageProfile | PageAction
 ) &
@@ -74,12 +74,12 @@ export type PageOption = (
 
 export interface PageOptionsProps {
   options: PageOption[]
-  // Panel heading, the display one by default
+  // Panel heading
   title?: string
 }
 
 /**
- * Round button in the top right of the page banner
+ * Round button top right of banner
  * @param {PageOption[]} options - One switch per row
  * @param {string} [title] - Panel heading
  * @return {JSX.Element | null}

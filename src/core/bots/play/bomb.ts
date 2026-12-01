@@ -29,7 +29,7 @@ const wordFor = async (
     if (word.includes(prompt) && !word.includes(' ') && !used.has(word)) fitting.push(word)
   }
 
-  // Short words or long ones, by taste
+  // Short words or long ones
   fitting.sort((left, right) => left.length - right.length)
   const picked = pickOne(fitting)
 
@@ -39,7 +39,7 @@ const wordFor = async (
 }
 
 /**
- * Bomb Party bot, misses by level
+ * Bomb Party bot
  * @type {PlayBotStrategy}
  */
 
@@ -50,7 +50,7 @@ export const BOMB_BOT: PlayBotStrategy = {
 
     const persona = personaOf(botId)
 
-    // Blank on this syllable, the bomb blows
+    // Blank on this syllable
     const turn = `${board.prompt}:${board.feed[0]?.id ?? ''}`
     if (seeded(`${botId}:${turn}`) < PLAY_BOT_SETTINGS.bomb.failRate[level] * persona.sloppy)
       return null

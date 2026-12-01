@@ -24,7 +24,7 @@ interface Member {
   joinedAt: Date
 }
 
-// What each eligible member brought since the quest started
+// Member's contributions since quest start
 const countFeats = async (
   kind: string,
   since: Date,
@@ -60,7 +60,7 @@ const countFeats = async (
   })
 
   if (kind === PlayGroupQuestKinds.Together) {
-    // A table counts once, for each member who shared it
+    // A table counts once
     const tables = new Map<string, string[]>()
     for (const seat of seats) {
       tables.set(seat.sessionId, [...(tables.get(seat.sessionId) ?? []), seat.accountId])
@@ -78,11 +78,11 @@ const countFeats = async (
 }
 
 /**
- * Current quest of a group, paid once when its target is reached
+ * Current quest of a group
  * @param {string} groupId - Group
- * @param {Member[]} members - Members now, with their arrival
+ * @param {Member[]} members - Members now
  * @param {string} viewerId - Reader
- * @return {Promise<PlayGroupQuestView | null>} - Latest quest, null when none was ever opened
+ * @return {Promise<PlayGroupQuestView | null>} - Latest quest
  */
 
 export const readGroupQuest = async (
@@ -97,7 +97,7 @@ export const readGroupQuest = async (
   const template = row && groupQuestOf(row.key)
   if (!row || !template) return null
 
-  // Late arrivals never count, nor get paid
+  // Late arrivals never count
   const eligible = members.filter((member) => member.joinedAt <= row.startedAt)
   const feats = row.completedAt
     ? new Map<string, number>()
@@ -155,7 +155,7 @@ export const readGroupQuest = async (
 }
 
 /**
- * Open a quest for the group, once the last one is over
+ * Open a quest for the group
  * @param {string} accountId - Host
  * @param {string} groupId - Group
  * @param {Record<string, unknown>} raw - Body with the template key

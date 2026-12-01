@@ -14,7 +14,7 @@ import { NavalPhases } from '@/utils/constants/games/naval'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Lay out the table: captains in a random order, placement open
+ * Lay out table with random captains
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -72,7 +72,7 @@ export const placeFleet = (
   })
 
 /**
- * Take the fleet back to change it
+ * Take fleet back to change
  * @param {EngineSession} session - Game
  * @param {string} accountId - Captain
  * @return {Promise<EngineStep>} - Step

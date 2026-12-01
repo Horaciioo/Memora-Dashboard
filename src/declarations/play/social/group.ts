@@ -1,4 +1,4 @@
-// Invited faces shown before the rest folds into a number
+// Invited faces before folded number
 export const PLAY_GROUP_STACK_MAX = 7
 
 /**

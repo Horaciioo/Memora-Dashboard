@@ -39,7 +39,7 @@ const RoleGlyph = ({ role }: { role: TeamRole }) => {
   return <Glyph className={cn('size-3.5 shrink-0', TEAM_ROLES[role].glyph)} aria-hidden="true" />
 }
 
-// Lines from one author within this gap share a header
+// Same author lines share header
 const GROUP_GAP_MS = 5 * MINUTE_MS
 
 export interface TeamChatPanelProps {
@@ -54,7 +54,7 @@ export interface TeamChatPanelProps {
 }
 
 /**
- * Internal chat of the team of a live
+ * Team internal live chat
  * @param {TeamChatPanelProps} props - Panel props
  * @return {JSX.Element}
  */
@@ -81,7 +81,7 @@ export const TeamChatPanel = ({
   )
   const writers = chat.typing[scope].map((id) => names[id] ?? COPY.unknown)
 
-  // Mention labels, the designated one named after the member
+  // Mention labels
   const labels = useMemo(() => {
     const designated = seats.members.find((member) => member.id === seats.designatedId)?.name
     const names = Object.fromEntries(

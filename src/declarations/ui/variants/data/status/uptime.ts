@@ -27,7 +27,7 @@ export const STATUS_HISTORY_STYLES = {
 } as const
 
 /**
- * Colour of a day bar per health
+ * Day bar colour per health
  * @type {Record<'up' | 'minor' | 'degraded' | 'down' | 'outage' | 'none', string>}
  */
 
@@ -64,9 +64,9 @@ export const DAILY_BARS_STYLES = {
 
 export const PUBLIC_STATUS_STYLES = {
   page: 'mx-auto flex w-full max-w-3xl flex-col gap-6',
-  // Alone on the screen, outside the app shell
+  // Alone on the screen
   bare: 'px-4 pt-8 pb-10 sm:px-6 sm:pt-12',
-  // In the app shell, takes back the room kept for a banner
+  // In the app shell
   embedded: 'md:-mt-[calc(var(--banner-h)-0.5rem)]',
   brand: 'mb-4 flex items-center gap-3',
   logo: 'size-10 shrink-0 object-contain',

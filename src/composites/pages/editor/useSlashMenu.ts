@@ -59,7 +59,7 @@ export const useSlashMenu = (editor: Editor | null, context: BlockCommandContext
     [context, editor, menu]
   )
 
-  // Arrows, Enter & Escape while open
+  // Arrows
   const onKey = useCallback(
     (event: KeyboardEvent): boolean => {
       if (!menu) return false

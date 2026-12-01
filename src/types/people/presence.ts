@@ -6,7 +6,7 @@
 export type PresenceActivity = 'active' | 'idle'
 
 /**
- * How a member stands in a room
+ * Member state in a room
  * @type {'active' | 'idle' | 'left'}
  */
 
@@ -33,14 +33,14 @@ export interface PresenceSeat extends PresenceState {
   accountId: string
   name: string
   image: string | null
-  // Last report, epoch milliseconds
+  // Last report
   at: number
   // Last sign of activity
   seenAt: number
 }
 
 /**
- * One member of a room, every tab merged
+ * One member of a room
  * @typedef {Object} PresenceMember
  */
 

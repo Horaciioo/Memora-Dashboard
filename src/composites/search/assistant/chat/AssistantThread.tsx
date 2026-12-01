@@ -39,7 +39,7 @@ export interface AssistantThreadProps {
 export const AssistantThread = ({ chat, onSuggestion, opening }: AssistantThreadProps) => {
   const LinkGlyph = ICONS.forward
   const { status } = chat.scenario
-  // Conversations the member reopened, the latest one is always open
+  // Conversations the member reopened
   const [reopened, setReopened] = useState<number[]>([])
   const heads = chat.turns.flatMap((turn, index) => (turn.topic ? [index] : []))
   const headOf = (index: number) => heads.filter((head) => head <= index).at(-1) ?? -1

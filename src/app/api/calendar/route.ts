@@ -25,7 +25,7 @@ const templateOf = (values: Record<string, unknown>): string | null =>
   typeof values.templateId === 'string' ? values.templateId : null
 
 /**
- * Read the selected identifiers off a bulk body
+ * Selected identifiers of a bulk body
  * @param {Record<string, unknown>} raw - Untouched body
  * @return {string[]} - Selected identifiers
  */
@@ -48,7 +48,7 @@ export const GET = createProtectedRoute({
       to: new Date(query.get('to') ?? ''),
       viewerId: session.id,
       access,
-      // A session board keeps its own perimeter
+      // Session board keeps its perimeter
       scope: query.get('session') ? await scope() : await readCalendarScope(session, access),
       sessionId: query.get('session') ?? undefined,
     }),
@@ -94,7 +94,7 @@ export const PATCH = createProtectedRoute({
     await assertEntriesReachable(ids, viewer, canManage)
     await assertLiveAccess({ canAnnounce: access.can(Permissions.LiveAnnounce), entryIds: ids })
 
-    // Only the keys actually sent are validated
+    // Only sent keys are validated
     const academy = academyScope(session, access)
     const parsed = parseFormValues(
       await calendarFields(

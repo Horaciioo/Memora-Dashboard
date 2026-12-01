@@ -8,7 +8,7 @@ import { TOUR_COPY } from '@/declarations/tour/copy'
 import { TOUR_CHAT } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Size of the sample under each text size
+// Sample size under each text size
 const SAMPLE_SIZES: Record<FontScale, string> = {
   sm: 'text-sm',
   md: 'text-xl',
@@ -21,7 +21,7 @@ export interface LookChoicesProps {
 }
 
 /**
- * The look to pick, each option drawn as it will read
+ * The look to pick
  * @param {LookChoicesProps} props - What is picked & the handler
  * @return {JSX.Element}
  */

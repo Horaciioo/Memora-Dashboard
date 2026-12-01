@@ -6,7 +6,7 @@ import { PLAY_CELEBRATION_UI } from '@/declarations/ui/variants'
 const WAVES = Array.from({ length: PLAY_CELEBRATION.waves }, (_, index) => index)
 
 /**
- * Level reached: shockwaves leave the number as it lands
+ * Level shockwaves on number
  * @param {Object} props - Level
  * @param {number} props.level - Level reached
  * @return {JSX.Element}

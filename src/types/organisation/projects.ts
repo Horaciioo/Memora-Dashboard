@@ -23,10 +23,10 @@ import type { MeetingSummary } from '@/types/organisation/meetings'
  * @property {WorkPerson[]} leads - Project responsables
  * @property {WorkPerson[]} assistants - Project assistants
  * @property {string | null} deadline - ISO deadline
- * @property {boolean} isOverdue - Deadline gone by, work not done
+ * @property {boolean} isOverdue - Deadline gone by
  * @property {number} position - Order inside its column
- * @property {boolean} isSystem - Opened by the system for a recruitment & its academy
- * @property {boolean} isSeries - Opened for a series of annual reviews, deleted with everything it made
+ * @property {boolean} isSystem - Opened by the system
+ * @property {boolean} isSeries - Opened for annual reviews
  * @property {number} communicationCount - Announcements written
  * @property {number} taskCount - Tasks attached
  * @property {number} meetingCount - Meetings attached

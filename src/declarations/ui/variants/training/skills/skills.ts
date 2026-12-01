@@ -1,5 +1,5 @@
 /**
- * Star rating, colour rising with the grade
+ * Star rating
  * @type {Record<string, string>}
  */
 

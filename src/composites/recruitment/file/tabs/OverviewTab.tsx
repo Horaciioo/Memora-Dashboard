@@ -23,7 +23,7 @@ import { RecruitmentStatuses } from '@/utils/constants/organisation/recruitment'
 import { formatDayTime } from '@/utils/format/time/dates'
 
 /**
- * Overview of a recruitment session: boxes of what it is, who carries it
+ * Recruitment session overview
  * @return {JSX.Element}
  */
 
@@ -70,7 +70,7 @@ export const OverviewTab = () => {
   const team: EditableEntry[] = [
     teamEntry(SESSION_FILE_COPY.responsables, 'responsableIds'),
     teamEntry(SESSION_FILE_COPY.recruiters, 'recruiterIds'),
-    // An observer never reads who else sits in
+    // Observer never reads who sits in
     ...(can.observing ? [] : [teamEntry(SESSION_FILE_COPY.observers, 'observerIds')]),
   ]
 
@@ -81,7 +81,7 @@ export const OverviewTab = () => {
       entries: session,
       side: <SessionTimelineCard />,
     },
-    // Managers read the team in the administration tab
+    // Managers read team in admin tab
     ...(can.manage ? [] : [{ id: 'team', title: SESSION_FILE_COPY.team, entries: team }]),
   ]
 

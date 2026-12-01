@@ -21,14 +21,14 @@ export interface JournalFiltersProps {
   actors: { id: string; name: string }[]
 }
 
-// Options of an enumeration without its retired entries
+// Enumeration options without retired
 const optionsOf = (list: { name: string; label: string; deprecated?: boolean }[]) =>
   list
     .filter((entry) => !entry.deprecated)
     .map((entry) => ({ value: entry.name, label: entry.label }))
 
 /**
- * Filter bar of the journal, state lives in the address
+ * Filter bar of the journal
  * @param {{ id: string, name: string }[]} actors - Members who acted lately
  * @return {JSX.Element}
  */
@@ -38,7 +38,7 @@ export const JournalFilters = ({ actors }: JournalFiltersProps) => {
   const params = useSearchParams()
   const [search, setSearch] = useState(params.get(JOURNAL_PARAMS.search) ?? '')
 
-  // Change one filter, back to page one
+  // Change one filter
   const apply = (key: string, value: string) => {
     const next = new URLSearchParams(params.toString())
 

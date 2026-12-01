@@ -12,7 +12,7 @@ import {
 } from '@/core/services/academy/training/TrainingContentService/chapters'
 
 /**
- * Turn parsed values into a block payload
+ * Parsed values as block payload
  * @param {FormValues} values - Parsed body
  * @return {object} - Database payload
  */
@@ -23,7 +23,7 @@ const toBlockData = (values: FormValues) => ({
 })
 
 /**
- * Read the next free position of a chapter's blocks
+ * Read next free chapter block position
  * @param {string} chapterId - Chapter identifier
  * @return {Promise<number>} - Next position
  */
@@ -38,7 +38,7 @@ const nextBlockPosition = async (chapterId: string): Promise<number> => {
 }
 
 /**
- * Load a chapter for its training identifier
+ * Load chapter by training identifier
  * @param {string} chapterId - Chapter identifier
  * @return {Promise<string>} - Training identifier
  */
@@ -113,7 +113,7 @@ export const removeBlock = async (id: string): Promise<TrainingChapterView[]> =>
 }
 
 /**
- * Apply a new order to a chapter's blocks
+ * New order for chapter blocks
  * @param {string} chapterId - Chapter identifier
  * @param {string[]} ids - Identifiers in their new order
  * @return {Promise<TrainingChapterView[]>} - Chapters

@@ -33,10 +33,10 @@ import {
 import { sessionTitle } from '@/utils/format/domains/academy'
 import { formatDay, formatDayRange } from '@/utils/format/time/dates'
 
-// Key of the promotions held back by a campaign
+// Promotions held back by campaign key
 const AWAITING_KEY = 'AWAITING_RECRUITMENT'
 
-// Display order of the states, the wait on a campaign standing apart
+// Display order of the states
 const GROUP_ORDER = [
   AcademySessionStatuses.Running,
   AcademySessionStatuses.Open,
@@ -113,7 +113,7 @@ export const SessionsPanel = ({ initialSessions, fields, canManage }: SessionsPa
     },
   ]
 
-  // Heaviest state first, finished ones only on request
+  // Heaviest state first
   const groups: SessionTileGroup[] = GROUP_ORDER.filter(
     (key) =>
       showFinished ||
@@ -140,7 +140,7 @@ export const SessionsPanel = ({ initialSessions, fields, canManage }: SessionsPa
 
           return {
             id: session.id,
-            // The creator's portrait once a campaign feeds the promotion
+            // Creator portrait once campaign feeds
             lead: session.recruitment ? (
               <Avatar
                 name={session.recruitment.creator}

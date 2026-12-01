@@ -14,11 +14,11 @@ import { GOLF_DECK } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 const TIMING = GOLF_VOTE_TIMING.deck
-// Wait between two tries to start the game once the draw is over
+// Wait between game start tries
 const RETRY_MS = 1000
 
 export interface GolfTournamentDeckProps {
-  // Courses of the tournament, in play order
+  // Courses of the tournament
   plan: string[]
   // Server ms the draw started
   dealtAt: number
@@ -26,18 +26,18 @@ export interface GolfTournamentDeckProps {
   endsAt: number
   // Server ms at the page render
   serverTime: number
-  // Game id, same crooked pile on every screen
+  // Game id
   seed: string
   // Thumbnails drawn so far
   shots: Map<string, string>
-  // Draw over, the game may start
+  // Draw over
   onDone: () => void
 }
 
 /**
  * Transform of a pose
  * @param {GolfDeckPose} pose - Pose
- * @param {string} unit - Card width, px or a CSS length
+ * @param {string} unit - Card width
  * @return {string} - CSS transform
  */
 
@@ -56,7 +56,7 @@ const restOf = (pose: GolfDeckPose): CSSProperties => ({
 })
 
 /**
- * Play a timeline of poses on a card & its flip, joined at the time already spent
+ * Card pose timeline & flip
  * @param {HTMLElement} card - Card
  * @param {GolfDeckPose[]} poses - Timeline
  * @param {number} total - Ms of the draw
@@ -83,7 +83,7 @@ const animateCard = (card: HTMLElement, poses: GolfDeckPose[], total: number, el
 }
 
 /**
- * Moments a card swishes, ms from the start
+ * Moments a card swishes
  * @param {number} cards - Catalogue cards
  * @param {number} dealt - Cards dealt
  * @return {{ at: number, isDeal: boolean }[]} - Sound cues
@@ -106,7 +106,7 @@ const cuesOf = (cards: number, dealt: number) => {
 }
 
 /**
- * Faces of a course card, the shot on top, the deck back under
+ * Faces of a course card
  * @param {Object} props - Card
  * @param {string} props.course - Course key
  * @param {string} [props.shot] - Thumbnail
@@ -134,9 +134,7 @@ const DeckFaces = ({ course, shot }: { course: string; shot?: string }) => {
 }
 
 /**
- * Tournament draw: the course cards gather in a crooked deck, the deck slides top left,
- * deals one card per course of the plan in play order, then fades. Synced on the server clock,
- * a late player or reduced motion sees the dealt plan at once
+ * Tournament course card draw
  * @param {GolfTournamentDeckProps} props - Plan & clock
  * @return {JSX.Element}
  */
@@ -158,14 +156,14 @@ export const GolfTournamentDeck = ({
   const pileRefs = useRef<(HTMLDivElement | null)[]>([])
   const dealtRefs = useRef<(HTMLDivElement | null)[]>([])
   const done = useEffectEvent(onDone)
-  // Late player or reduced motion: the dealt plan at once
+  // Late player sees plan now
   const [isStill] = useState(
     () =>
       serverTime - dealtAt > TIMING.lateJoin ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
 
-  // Timeline joined at the right moment, or skipped to its end
+  // Timeline joined at the right moment
   useEffect(() => {
     if (isStill) return
     const elapsed = serverTime - dealtAt
@@ -186,7 +184,7 @@ export const GolfTournamentDeck = ({
     }
   }, [isStill, timeline, dealtAt, serverTime, courses.length, plan.length])
 
-  // Game started once the draw is over, retried until the server answers
+  // Game starts after draw
   useEffect(() => {
     const offset = serverTime - Date.now()
     let lastTry = 0

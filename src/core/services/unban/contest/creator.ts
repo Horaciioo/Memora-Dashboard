@@ -4,7 +4,7 @@ import { prisma } from '@/core/lib/db'
 import { creatorSlug } from '@/core/lib/unban/slug'
 import type { IntegrationCreator } from '@/types/people/onboarding'
 
-// What the public pages may learn about a creator
+// What public pages learn of creator
 const PUBLIC_SELECT = {
   id: true,
   name: true,
@@ -14,7 +14,7 @@ const PUBLIC_SELECT = {
 } as const
 
 /**
- * Creator behind an address segment, none when no creator carries it
+ * Creator behind an address segment
  * @param {string} slug - Segment from the address
  * @return {Promise<IntegrationCreator | null>} - Creator
  */

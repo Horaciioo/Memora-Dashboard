@@ -1,7 +1,7 @@
 import { BUBBLE, NOTE } from '@/declarations/ui/variants/games/play/shared'
 
 /**
- * Dock at the bottom of Memora Play
+ * Dock at bottom of Play
  * @type {Record<string, string>}
  */
 
@@ -10,11 +10,11 @@ export const PLAY_DOCK = {
   bar: `${BUBBLE} pointer-events-auto relative flex items-center gap-2 rounded-full px-3 py-2 sm:gap-4 sm:px-5`,
   button:
     'group relative grid size-11 place-items-center rounded-full text-[var(--play-ink-soft)] transition-colors hover:bg-[var(--play-chip)] hover:text-[var(--play-ink)]',
-  // Open key: the glyph grows, the box & its neighbours stay put
+  // Open key glyph grows
   buttonOn: 'bg-transparent! text-[var(--play-ink)] [&_svg]:scale-[1.4]',
   // Page title above a hovered key
   tip: 'play-glass pointer-events-none absolute bottom-full left-1/2 z-10 mb-3 -translate-x-1/2 rounded-full px-3 py-1 text-xs font-extrabold whitespace-nowrap text-[var(--play-ink)] opacity-0 transition-opacity group-hover:opacity-100 group-aria-expanded:hidden',
-  // Game or invitation waiting, the glyph turns gold
+  // Game or invitation waiting
   buttonCall: 'text-[var(--play-gold-ink)]',
   icon: 'size-5 transition-transform duration-200',
   avatarButton:
@@ -33,7 +33,7 @@ export const PLAY_DOCK = {
   openIcon: 'size-4',
   rows: 'flex max-h-96 flex-col divide-y divide-[var(--play-line)] overflow-y-auto rounded-[var(--radius-lg)] bg-play-nest px-4',
   row: 'flex flex-col gap-1.5 py-3',
-  // Own game, a row of the sessions list
+  // Own game
   resume: 'flex items-center gap-4 py-4',
   resumeActions: 'flex shrink-0 items-center gap-2',
   resumeLogo: 'size-16 shrink-0',

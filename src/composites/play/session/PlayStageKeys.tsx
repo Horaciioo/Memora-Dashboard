@@ -12,7 +12,7 @@ import type { PlayGameName } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
 /**
- * Menu key, sound key, full screen key, & the chat key once the table fills the screen
+ * Menu key
  * @param {Object} props - Game
  * @param {PlayGameName} props.game - Game played
  * @param {string} props.sessionId - Session id
@@ -42,7 +42,7 @@ export const PlayStageKeys = ({
   const isMobile = useIsMobileShell()
   const FullscreenIcon = isScreen ? ICONS.playWindowed : ICONS.playFullscreen
   const ChatIcon = ICONS.playChat
-  // Phone: the gear holds them
+  // Phone gear holds them
   if (isMobile) return null
 
   return (

@@ -53,18 +53,18 @@ export interface MobileModViewProps {
   windows: ModViewWindow[]
   render: (id: ModViewWindow) => ReactNode
   suggest: SuggestionListProps
-  // Viewer dossier, laid over the pages
+  // Viewer dossier
   viewerCard: ReactNode
   options: PageOption[]
   team?: Omit<MobileTeamPageProps, 'isOpen' | 'isRosterOpen' | 'onRosterClose'>
   leaveLiveId?: string
   endLiveId?: string
-  // Nothing on air: the settings come first
+  // Nothing on air settings first
   isWatchOnly: boolean
 }
 
 /**
- * Mod View of a phone: one page at a time, slid left & right around the live chat
+ * Phone Mod View one page
  * @param {MobileModViewProps} props - Mod View props
  * @return {JSX.Element | null}
  */
@@ -85,7 +85,7 @@ export const MobileModView = ({
 }: MobileModViewProps) => {
   const { preferences } = useModPreferences()
   const { isOpen } = useFeatures()
-  // Pages switched off in the console drop out, the live page stays as fallback
+  // Switched off pages drop out
   const order = useMemo(() => {
     const open = preferences.pageOrder.filter((page) => isOpen(`lives.modview.${page}`))
     return open.length ? open : (['live'] as MobilePageKey[])
@@ -103,7 +103,7 @@ export const MobileModView = ({
     : null
   const [slot, setSlot] = useState<HTMLElement | null>(null)
 
-  // A new order keeps the open page in view
+  // New order keeps page in view
   const lastOrder = useRef(order)
   useLayoutEffect(() => {
     if (lastOrder.current === order) return
@@ -112,7 +112,7 @@ export const MobileModView = ({
     if (key) jumpTo(order.indexOf(key))
   }, [order, index, jumpTo])
 
-  // A dossier opens over the live page, wherever the touch came from
+  // Dossier opens over live page
   useEffect(() => {
     if (viewerCard && order.includes('live')) goTo(order.indexOf('live'))
   }, [viewerCard, goTo, order])

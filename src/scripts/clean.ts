@@ -3,7 +3,7 @@ import { readdirSync, rmSync } from 'node:fs'
 
 const BUSY = /server\.mjs|next-(build|server|dev)|\/\.next[\w-]*\//
 
-/** Refuse while Next runs */
+// Refuse while Next runs
 const busy = execFileSync('ps', ['-Ao', 'pid,command'], { encoding: 'utf8' })
   .split('\n')
   .filter((line) => BUSY.test(line) && !line.includes(`${process.pid} `))

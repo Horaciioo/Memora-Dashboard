@@ -22,7 +22,7 @@ import { cn } from '@/utils/classnames'
 
 interface PanelProps {
   options: PageOption[]
-  // Live channel, null off a live
+  // Live channel
   channel: string | null
 }
 
@@ -53,7 +53,7 @@ const WindowsPanel = ({ options }: Pick<PanelProps, 'options'>) => (
   </ul>
 )
 
-// Pages of the box, in the order of the sidebar
+// Pages of the box
 const PAGES = {
   preferences: {
     label: MODVIEW_ACTION_COPY.preferences,
@@ -74,7 +74,7 @@ type PageName = keyof typeof PAGES
 const PAGE_NAMES = Object.keys(PAGES) as PageName[]
 
 /**
- * Big settings box with its own sidebar: preferences, then the custom actions
+ * Big settings box with sidebar
  * @param {Object} props - Box props
  * @param {PageOption[]} props.options - Window switches & gestures
  * @param {string | null} props.channel - Live channel

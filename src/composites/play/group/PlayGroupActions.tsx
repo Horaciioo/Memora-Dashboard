@@ -11,7 +11,7 @@ const SENTENCES = {
 } as const
 
 /**
- * Actions tab: what happened in the group, newest first
+ * Group actions tab
  * @param {Object} props - Journal
  * @param {PlayGroupActionView[]} props.actions - Lines
  * @return {JSX.Element}

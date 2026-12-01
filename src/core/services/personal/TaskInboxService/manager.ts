@@ -16,8 +16,7 @@ import { fileTab, guidedTask } from '@/core/services/personal/TaskInboxService/s
 import { parkourTask } from '@/core/services/personal/TaskInboxService/academy'
 
 /**
- * Read what the PIM journey waits on from a responsable: referents, PIM starts, launches,
- * decisions & the second period
+ * Read PIM journey waits from responsable
  * @param {SessionUser} viewer - Signed-in member
  * @param {PermissionHelpers} access - Permission helpers
  * @return {Promise<HomeTask[]>} - Tasks
@@ -66,7 +65,7 @@ export const managerTasks = async (
     }
   }
 
-  // One launch per promotion where some are ready & the others still on their form
+  // One launch per promotion ready ones
   const sessions = new Set(standings.map((standing) => standing.sessionId))
   for (const sessionId of sessions) {
     const seats = standings.filter((standing) => standing.sessionId === sessionId)
@@ -130,13 +129,13 @@ export const managerTasks = async (
 }
 
 /**
- * Candidates the member interviewed & still owes a bilan for
+ * Candidates interviewed still owing bilan
  * @param {string} accountId - Recruiter
  * @return {Promise<HomeTask[]>} - One task per bilan missing
  */
 
 export const candidateReviewTasks = async (accountId: string): Promise<HomeTask[]> => {
-  // One read for every candidate of the recruiter
+  // One read for each recruiter candidate
   const rows = await prisma.recruitmentCandidate.findMany({
     where: { verdictAt: { not: null }, recruiters: { some: { accountId } } },
     select: {
@@ -176,7 +175,7 @@ export const candidateReviewTasks = async (accountId: string): Promise<HomeTask[
 }
 
 /**
- * Reports of lives the member missed, until they open them
+ * Reports of lives the member missed
  * @param {string} accountId - Member
  * @return {Promise<HomeTask[]>} - One task per report not seen
  */
@@ -185,13 +184,13 @@ export const reportTasks = async (
   viewer: SessionUser,
   access: PermissionHelpers
 ): Promise<HomeTask[]> => {
-  // A report only leads where the viewer may open it, & parents are not inherited
+  // Report leads where viewer may open
   if (!access.canAll([Permissions.LiveRead, Permissions.LiveLogRead])) return []
 
   const unread = (await unreadReports(viewer.id)).filter((report) => report.targetId)
   if (unread.length === 0) return []
 
-  // A live dropped or out of perimeter has no page to land on
+  // Dropped live has no page
   const reachable = await prisma.live.findMany({
     where: scopedWhere('live', await readScope(viewer, access), {
       id: { in: unread.map((report) => report.targetId as string) },
@@ -207,7 +206,7 @@ export const reportTasks = async (
   if (reports.length === 0) return []
   const accountId = viewer.id
 
-  // Whoever was in the Mod View already saw how it went
+  // Mod View members saw outcome
   const joined = await prisma.modViewPresence.findMany({
     where: { accountId, liveId: { in: reports.map((report) => report.targetId as string) } },
     select: { liveId: true },

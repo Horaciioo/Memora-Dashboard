@@ -9,7 +9,7 @@ import type { MailKindName } from '@/utils/constants/platform/mail'
  * @property {string} name - Discord name of the person
  * @property {string} creator - Community the request was filed with
  * @property {string} reference - Reference of the request
- * @property {string | null} link - Follow-up address, none when unknown
+ * @property {string | null} link - Follow-up address
  * @property {string | null} [note] - Message of the team
  */
 
@@ -53,7 +53,7 @@ const ESCAPES: Record<string, string> = {
 export const escapeHtml = (text: string): string => text.replace(/[&<>"']/g, (c) => ESCAPES[c])
 
 /**
- * Put the variables in a sentence, an unknown one stays as written
+ * Put the variables in a sentence
  * @param {string} sentence - Sentence with {name}-style holes
  * @param {MailVariables} variables - Words to put in
  * @param {(text: string) => string} [wrap] - Applied to each word
@@ -70,7 +70,7 @@ const fill = (
   )
 
 /**
- * Block holding the message of the team
+ * Block holding team message
  * @param {string} title - Heading
  * @param {string} note - Message
  * @return {string} - Markup
@@ -85,7 +85,7 @@ const noteBlock = (title: string, note: string): string =>
  * Render one mail
  * @param {MailKindName} kind - Mail wanted
  * @param {MailVariables} variables - Words to put in
- * @return {RenderedMail} - Subject, markup & plain text
+ * @return {RenderedMail} - Subject
  */
 
 export const renderMail = (kind: MailKindName, variables: MailVariables): RenderedMail => {
@@ -94,7 +94,7 @@ export const renderMail = (kind: MailKindName, variables: MailVariables): Render
   const hasNote = template.noteTitle !== ''
   const paragraphs = template.paragraphs.map((p) => fill(p, variables))
 
-  // Copy is trusted, only the words put in need escaping
+  // Copy is trusted
   const body = template.paragraphs
     .map(
       (p) =>

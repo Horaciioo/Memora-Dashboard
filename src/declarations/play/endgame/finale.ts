@@ -2,7 +2,7 @@ import { PlayGames } from '@/utils/constants/games/play'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Finale scene of a game, played before the podium
+ * Finale scene of a game
  * @typedef {Object} PlayFinale
  * @property {string} word - Word slammed once the scene peaks
  * @property {number} bits - Decorative pieces the scene moves
@@ -14,7 +14,7 @@ export interface PlayFinale {
 }
 
 /**
- * Finale of each game, the scene itself lives in play/finale.css under the same key
+ * Finale of each game
  * @type {Record<PlayGameName, PlayFinale>}
  */
 
@@ -33,5 +33,5 @@ export const PLAY_FINALES: Record<PlayGameName, PlayFinale> = {
   [PlayGames.Concordat]: { word: 'Victoire', bits: 3 },
 }
 
-// Fallback word when a game has no scene
+// Fallback word without scene
 export const PLAY_FINALE_DEFAULT = 'Terminé'

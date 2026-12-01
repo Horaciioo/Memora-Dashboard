@@ -10,8 +10,8 @@ export interface ViewerBanBoxProps {
 }
 
 /**
- * Notice shown while the viewer is banned from the stream
- * @param {string | null} liveId - Live, none off a real live
+ * Banned viewer stream notice
+ * @param {string | null} liveId - Live
  * @param {string} chatterId - Viewer
  * @return {JSX.Element | null}
  */

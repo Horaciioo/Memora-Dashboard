@@ -3,7 +3,7 @@ import { toDateTimeInput } from '@/utils/format/time/dates'
 import { wallToInstant } from '@/utils/format/time/zone'
 
 /**
- * Hours as wall clocks of the form
+ * Hours as wall clocks
  * @typedef {Object} HoursInput
  * @property {string} from - Wall clock the hours start
  * @property {string} to - Wall clock the hours end
@@ -15,7 +15,7 @@ export interface HoursInput {
 }
 
 /**
- * Hours first shown, planned end ignored
+ * Hours first shown
  * @param {{ from: string, to: string } | null} given - Hours already given
  * @param {string} startsAt - ISO start of the live
  * @param {number} hoursAhead - Hours proposed
@@ -37,7 +37,7 @@ export const initialHours = (
 /**
  * Hours as the request carries them
  * @param {HoursInput} hours - Wall clocks
- * @return {{ from: string, to: string } | undefined} - ISO instants, none when incomplete
+ * @return {{ from: string, to: string } | undefined} - ISO instants
  */
 
 export const hoursPayload = (hours: HoursInput): { from: string; to: string } | undefined =>
@@ -48,13 +48,13 @@ export const hoursPayload = (hours: HoursInput): { from: string; to: string } | 
 // Minutes in an hour
 const MINUTES_PER_HOUR = 60
 
-// Length rounded to the nearest quarter hour
+// Length rounded to the quarter hour
 const QUARTER_HOUR = 15
 
 /**
- * Length said roughly, to the nearest quarter hour
+ * Length said roughly
  * @param {number} minutes - Length in minutes
- * @return {string} - Like 45 min, 1h or 1h15
+ * @return {string} - Like 45 min
  */
 
 export const roughDuration = (minutes: number): string => {
@@ -68,9 +68,9 @@ export const roughDuration = (minutes: number): string => {
 }
 
 /**
- * Moderation time said to the minute, never rounded up to a quarter hour
+ * Moderation time said to the minute
  * @param {number} seconds - Length in seconds
- * @return {string} - Like 3 min, 45 min, 1h or 1h05
+ * @return {string} - Like 3 min
  */
 
 export const minutesDuration = (seconds: number): string => {

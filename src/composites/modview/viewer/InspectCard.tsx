@@ -27,7 +27,7 @@ export interface InspectCardProps {
 }
 
 /**
- * Activity of one moderator on the live
+ * Moderator activity on live
  * @param {string} liveId - Live
  * @param {string} accountId - Moderator inspected
  * @param {() => void} onClose - Close the card
@@ -52,7 +52,7 @@ export const InspectCard = ({ liveId, accountId, onClose }: InspectCardProps) =>
   const attendance = data.attendance ? ATTENDANCE_STATUS_REGISTRY.get(data.attendance) : null
   const AttendanceIcon = ICONS[attendance?.icon ?? 'clock']
 
-  // Glyphs over figures, the name rides in the tip
+  // Glyphs over figures
   const figures: { icon: IconName; label: string; value: string; tone?: string }[] = [
     {
       icon: attendance?.icon ?? 'clock',

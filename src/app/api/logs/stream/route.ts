@@ -3,7 +3,7 @@ import { createStreamRoute } from '@/core/lib/http/route'
 import { liveStreamOf } from '@/core/lib/lives/chat/stream'
 import { JOURNAL_SIGNAL } from '@/declarations/system/signals'
 
-// Event alone, nothing from the journal crosses it
+// Event alone
 const openStream = liveStreamOf(() => `event: ${JOURNAL_SIGNAL.event}\ndata: {}\n\n`)
 
 export const GET = createStreamRoute({

@@ -5,7 +5,7 @@ import { shareLabel } from '@/core/services/pages/access/ShareService'
 import type { PageRegistryRow } from '@/types/content/pages'
 
 /**
- * Every page of Memora for the system console, never the content
+ * Every Memora page for console
  * @return {Promise<PageRegistryRow[]>} - Registry rows
  */
 

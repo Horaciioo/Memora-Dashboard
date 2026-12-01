@@ -15,7 +15,7 @@ import type { PlayStatusName } from '@/utils/constants/games/play'
  * @typedef {Object} PlayPerson
  * @property {string} accountId - Account
  * @property {boolean} isSeated - Holds a seat now
- * @property {boolean} hasSeat - Sat once, perhaps left
+ * @property {boolean} hasSeat - Sat once
  * @property {boolean} isHost - Hosts the game
  * @property {boolean} [isBot] - Play bot
  */
@@ -37,7 +37,7 @@ export interface PlayPeopleTable {
 }
 
 /**
- * Right-click menu on someone at a table: moves, stats, profile, split by dividers
+ * Right-click menu at table
  * @param {PlayPeopleTable} table - Game & reader
  * @return {(person: PlayPerson) => MenuItem[]} - Menu of a person
  */
@@ -109,7 +109,7 @@ export const usePlayPeopleMenu = ({
       },
     ]
 
-    // A divider opens each group after the first, a bot has no page
+    // Divider opens each group after first
     return (person.isBot ? [manage] : [manage, stats, profile])
       .filter((group) => group.length)
       .flatMap((group, index) =>

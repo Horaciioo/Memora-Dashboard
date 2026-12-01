@@ -21,7 +21,7 @@ export interface ToneStyles {
 }
 
 /**
- * Draw one tone from the theme format
+ * One tone from theme format
  * @param {Object} parts - Tone tokens
  * @param {TokenRef} parts.fill - Full colour
  * @param {TokenRef} parts.soft - Tinted background
@@ -119,7 +119,7 @@ export const TONE_BORDER: Record<Tone, string> = {
 }
 
 /**
- * Resolve a stored accent to a tone
+ * Stored accent to tone
  * @param {string | null | undefined} accent - Stored accent key
  * @param {Tone} [fallback] - Tone used when unknown
  * @return {Tone} - Tone key

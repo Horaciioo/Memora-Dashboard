@@ -20,7 +20,7 @@ export interface ExerciseFrameProps {
   isSaving: boolean
   // Checked by the exercise itself
   autoCheck?: boolean
-  // Drawn as a heading & its parts, no card
+  // Drawn as a heading & its parts
   isBare?: boolean
   onCheck: () => void
   onRetry: () => void
@@ -28,8 +28,7 @@ export interface ExerciseFrameProps {
 }
 
 /**
- * Shared frame of an exercise: its kind & title, the inputs, then the check button or the
- * verdict with the way to try again
+ * Exercise shared frame inputs
  * @param {ExerciseFrameProps} props - Kind
  * @return {JSX.Element}
  */

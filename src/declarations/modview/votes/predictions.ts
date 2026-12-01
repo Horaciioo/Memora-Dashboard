@@ -13,7 +13,7 @@ export const PREDICTION_LIMITS = {
 } as const
 
 /**
- * Submission periods offered, in seconds
+ * Submission periods offered
  * @type {readonly number[]}
  */
 

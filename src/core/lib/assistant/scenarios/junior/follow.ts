@@ -39,7 +39,7 @@ const chosen = (referent: { id: string; name: string }): ScenarioMove => ({
 })
 
 /**
- * Search the words, one hit goes straight on
+ * Search the words
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
  * @return {Promise<ScenarioMove>} - Next move
@@ -71,7 +71,7 @@ export const referentPick: ScenarioStep = async (context, answer) =>
   chosen({ id: answer?.value ?? '', name: answer?.label ?? '' })
 
 /**
- * From a Junior's file, the referent who follows them
+ * From a Junior's file
  * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Report on that referent & that Junior
  */
@@ -92,7 +92,7 @@ export const referentOfJunior: ScenarioStep = async (context) => {
 }
 
 /**
- * A line on one junior of the referent
+ * Line on one junior of referent
  * @param {JuniorFollow} follow - Where they stand
  * @return {string} - Sentence
  */
@@ -113,9 +113,9 @@ const summary = (follow: JuniorFollow): string => {
 }
 
 /**
- * Where the referent stands with their Juniors, or with one of them
+ * Where referent stands with juniors
  * @param {ScenarioContext} context - Member & data
- * @return {Promise<ScenarioMove>} - Report, then back to the hub when it came from a file
+ * @return {Promise<ScenarioMove>} - Report
  */
 
 export const referentReport: ScenarioStep = async (context) => {
@@ -129,7 +129,7 @@ export const referentReport: ScenarioStep = async (context) => {
 
   const lines = juniors.slice(0, ASSISTANT_SETTINGS.maxChoices).flatMap((junior) => [
     juniorLine(summary(junior), junior.name, junior.sessionId, junior.juniorId),
-    // On one Junior the steps themselves are told
+    // Junior steps are told
     ...(onlyJunior ? junior.todo.slice(0, ASSISTANT_SETTINGS.maxChoices).map(stepSentence) : []),
   ])
 

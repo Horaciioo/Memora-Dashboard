@@ -9,12 +9,12 @@ import { INTELLIGENCE_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 export interface RecapAgendaProps {
-  // Memora talks about the subject picked, & only that one
+  // Memora talks about the subject picked
   onPick: (chapter: RecapChapterName) => void
 }
 
 /**
- * Subjects of the recap, or things of a walk, beside the chat
+ * Subjects of the recap
  * @param {(chapter: RecapChapterName) => void} onPick - Opens the sub-talk of a subject
  * @return {JSX.Element | null}
  */

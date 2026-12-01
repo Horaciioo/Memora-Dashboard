@@ -42,11 +42,11 @@ const RowIcon = ({ icon }: { icon: string | null }) => {
 }
 
 /**
- * Discord-style role rail — one section per declared category
+ * Discord role rail per category
  * @param {AccessConsole['roles']} roles - Hierarchy levels
  * @param {AccessConsole['functions']} functions - Every function
  * @param {string | null} selectedId - Row on screen
- * @param {boolean} canManageEncadrement - Viewer may add to the leader tier
+ * @param {boolean} canManageEncadrement - Viewer may add leaders
  * @param {AccessCollection} access - Console state & mutations
  * @param {(selection: AccessSelection) => void} onPick - Row handler
  * @return {JSX.Element}

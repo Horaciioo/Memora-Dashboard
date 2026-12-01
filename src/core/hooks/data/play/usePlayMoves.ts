@@ -32,12 +32,12 @@ import type {
 export const usePlayMoves = () => {
   const router = useRouter()
   const { isSaving, run } = useMutation()
-  // A second click while one gesture runs is dropped
+  // Second click while gesture runs dropped
   const busy = useRef(false)
   const begin = usePlayBusyStore((state) => state.begin)
   const aim = usePlayLoadingGameStore((state) => state.aim)
 
-  // The loading logo shows while the server answers
+  // Loading logo shows while server answers
   const track =
     <T>(gesture: PlayBusyGesture, action: () => Promise<T>) =>
     async (): Promise<T> => {
@@ -49,7 +49,7 @@ export const usePlayMoves = () => {
       }
     }
 
-  // Each gesture lands on a page, or refreshes this one with the signal it raised
+  // Each gesture lands on a page
   const go = async <T>(
     action: () => Promise<T>,
     done: string,
@@ -63,7 +63,7 @@ export const usePlayMoves = () => {
     })
     if (result === null) return false
     if (to) {
-      // The loading screen of the next page wears this game
+      // Next page loading screen wears game
       aim(game)
       router.push(to(result))
     } else queueRefresh(() => router.refresh())
@@ -80,7 +80,7 @@ export const usePlayMoves = () => {
         (session) => ROUTES.playSessionInvite(session.id),
         game
       ),
-    // Private table started at once, straight into the game without the invite screen
+    // Private table started at once
     solo: (game: PlayGameName, setup: Record<string, unknown> = {}) =>
       go(
         track('solo', async () => {
@@ -90,7 +90,7 @@ export const usePlayMoves = () => {
             visibility: PlayVisibilities.Private,
           })
           try {
-            // Bots fill the table only while they are awake, native nations play on regardless
+            // Bots fill table only while awake
             if (PLAY_GAMES.get(game).soloBots && areBotsAwake(game)) {
               await apiPost(API_ROUTES.playBots(table.id), {
                 level: PlayBotKinds.Medium,
@@ -99,7 +99,7 @@ export const usePlayMoves = () => {
             }
             await apiPost(API_ROUTES.playStart(table.id), {})
           } catch (error) {
-            // A table that never started is closed, not left waiting
+            // Table never started is closed
             await apiPost(API_ROUTES.playCancel(table.id), {}).catch(() => null)
             throw error
           }
@@ -142,8 +142,7 @@ export const usePlayMoves = () => {
       ),
     openVote: (id: string) =>
       run(() => apiPost(API_ROUTES.playVote(id), { action: GolfVoteActions.Open })),
-    // Quiet, the signal it raises refreshes the page
-    // A quiet vote (the clock closing a step) never raises a toast, a refusal is only dropped
+    // Quiet
     vote: (id: string, payload: Record<string, unknown>, isQuiet = false) =>
       isQuiet
         ? apiPost(API_ROUTES.playVote(id), payload).then(
@@ -181,7 +180,7 @@ export const usePlayMoves = () => {
         fill ? PLAY_BOT_COPY.filled : PLAY_BOT_COPY.added,
         null
       ),
-    // Quiet, the signal it raises refreshes the page
+    // Quiet
     ready: (id: string, ready: boolean) =>
       run(
         track('ready', async () => {
@@ -203,7 +202,7 @@ export const usePlayMoves = () => {
         null
       ),
     leave: (id: string) => {
-      // The hub loads while the request runs
+      // Hub loads while request runs
       router.prefetch(ROUTES.play)
 
       return go(

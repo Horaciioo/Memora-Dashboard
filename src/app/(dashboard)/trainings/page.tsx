@@ -52,7 +52,7 @@ export default async function TrainingsPage({
   const showWelcome = !seen
   const trade = COURSE_SURFACE_REGISTRY.get(mandatory[0]?.surface ?? 'twitch').label
 
-  // A course already sits in the catalogue above
+  // Course already in catalogue
   const courseIds = new Set(courses.map((course) => course.id))
   const trainings = junior
     ? (await myTrainings(session.id, junior.session.functionId, junior.dispositifId)).filter(

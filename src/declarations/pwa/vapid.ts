@@ -5,7 +5,7 @@ import { readSecret } from '@/declarations/platforms/credentials'
  * @typedef {Object} VapidKeys
  * @property {string | null} publicKey - Handed to browsers
  * @property {string | null} privateKey - Server only
- * @property {string | null} subject - Contact, mailto or https
+ * @property {string | null} subject - Contact
  */
 
 export interface VapidKeys {

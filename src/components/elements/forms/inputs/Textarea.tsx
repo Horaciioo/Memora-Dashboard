@@ -7,7 +7,7 @@ export interface TextareaProps extends ComponentProps<'textarea'> {
 }
 
 /**
- * Multi line control styled on the shared field tokens
+ * Multi-line control on field tokens
  * @param {boolean} [invalid] - Paints the rejection border
  * @return {JSX.Element}
  */

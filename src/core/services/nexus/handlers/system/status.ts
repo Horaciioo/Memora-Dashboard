@@ -9,7 +9,7 @@ import { readMaintenance } from '@/core/services/system/monitoring/MaintenanceMo
 import { readRuntimeReport } from '@/core/services/system/monitoring/ConsoleService'
 import { runtime } from '@/managers/infrastructure/Core/runtime'
 
-// Process start, as a date
+// Process start
 const STARTED_AT = new Date(Date.now() - process.uptime() * 1000).toISOString()
 
 const status: NexusHandler = async () => {

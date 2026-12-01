@@ -8,16 +8,16 @@ import { MODVIEW_TERMS } from '@/declarations/ui/variants'
 
 export interface TermBoxProps {
   term: string
-  // Absent when the word is read only
+  // Absent when word read only
   onRemove?: () => void
   title?: string
-  // Settings of the word, before the cross
+  // Settings of the word
   children?: ReactNode
 }
 
 /**
- * One word in its own box, a cross to remove it
- * @param {TermBoxProps} props - Word, remove handler, hint & settings
+ * One word in its own box
+ * @param {TermBoxProps} props - Word
  * @return {JSX.Element}
  */
 

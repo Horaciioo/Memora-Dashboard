@@ -4,7 +4,7 @@ const SESSION_PATH = /^\/play\/sessions\/([^/?#]+)/
 /**
  * Game a Play page shows
  * @param {string | null} pathname - Current path
- * @return {string | null} - Game id, null elsewhere
+ * @return {string | null} - Game id
  */
 
 export const matchPlaySessionPath = (pathname: string | null): string | null =>

@@ -40,7 +40,7 @@ export interface AudienceShare {
  * @property {number} activeMonth - Active in a month
  * @property {number} logins - Sign-ins in a week
  * @property {number} sessions - Open sessions
- * @property {AudienceDay[]} days - Daily series, oldest first
+ * @property {AudienceDay[]} days - Daily series
  * @property {AudienceShare[]} browsers - Browser split
  * @property {AudienceShare[]} systems - System split
  * @property {number} handhelds - Sessions on mobile
@@ -60,7 +60,7 @@ export interface AudienceReport {
   top: AudienceShare[]
 }
 
-// Members who did something since a date
+// Members who acted since a date
 const distinctActors = async (since: Date): Promise<number> =>
   (
     await prisma.activityLog.groupBy({
@@ -69,7 +69,7 @@ const distinctActors = async (since: Date): Promise<number> =>
     })
   ).length
 
-// Counted labels, biggest first
+// Counted labels
 const share = (labels: (string | null)[]): AudienceShare[] =>
   Object.entries(Object.groupBy(labels, (label) => label ?? AUDIENCE_COPY.unknown))
     .map(([label, items]) => ({ label, count: items?.length ?? 0 }))

@@ -41,7 +41,7 @@ export const botRoomOf = (seated: number): number =>
   Math.max(0, PLAY_BOT_SETTINGS.maxPerGame - seated)
 
 /**
- * Seats a table accepts, a mode may narrow the game
+ * Seats a table accepts
  * @param {PlayGameName} game - Game
  * @param {Prisma.JsonValue} settings - Table settings
  * @return {{ min: number; max: number }} - Bounds

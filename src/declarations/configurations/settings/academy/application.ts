@@ -3,12 +3,12 @@ import { readInteger } from '@/declarations/configurations/readers'
 import { maxPerPage } from '@/declarations/configurations/settings/forms/pagination'
 
 /**
- * Installed application, pushes & phone dock
+ * Installed application
  * @type {{ installHintVisits: number, updateCheckMs: number, dockSlots: number, pushTtlSeconds: number, pushRecipientsPerJob: number, journalPageSize: number }}
  */
 
 export const APPLICATION_SETTINGS = {
-  // Visits before the install hint shows up
+  // Visits before install hint
   installHintVisits: readInteger(application.installHintVisits, {
     path: 'system/application.installHintVisits',
     fallback: 3,
@@ -20,14 +20,14 @@ export const APPLICATION_SETTINGS = {
     fallback: 1_800_000,
     min: 60_000,
   }),
-  // Pages beside Home, the menu closing the row
+  // Pages beside Home
   dockSlots: readInteger(application.dockSlots, {
     path: 'system/application.dockSlots',
     fallback: 3,
     min: 1,
     max: 4,
   }),
-  // How long a push service keeps an undelivered push
+  // Push service keeps undelivered push
   pushTtlSeconds: readInteger(application.pushTtlSeconds, {
     path: 'system/application.pushTtlSeconds',
     fallback: 86_400,

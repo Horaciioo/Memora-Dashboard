@@ -94,7 +94,7 @@ export const PlayInviteRoles = {
 
 export type PlayInviteRoleName = (typeof PlayInviteRoles)[keyof typeof PlayInviteRoles]
 
-// Faces shown per picker section, search reaches the rest
+// Faces shown per picker section
 export const PLAY_INVITE_SHOWN = 5
 
 /**
@@ -113,7 +113,7 @@ export const PlayNoticeKinds = {
 export type PlayNoticeKindName = (typeof PlayNoticeKinds)[keyof typeof PlayNoticeKinds]
 
 /**
- * Who finds a game in the lists
+ * Game finders in lists
  * @type {Record<string, string>}
  */
 

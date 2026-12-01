@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 import { wipeOfflinePages } from '@/core/lib/pages/offline/store'
 
 /**
- * Erase offline pages once nobody is signed in
+ * Erase offline pages when signed out
  * @return {null}
  */
 

@@ -13,7 +13,7 @@ import { ROUTES } from '@/declarations/navigation'
 import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 
 /**
- * Competencies of the junior, graded in place under their category
+ * Competencies of the junior
  * @return {JSX.Element}
  */
 

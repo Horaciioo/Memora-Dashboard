@@ -6,7 +6,7 @@ import { TODO_TALK_COPY as COPY } from '@/declarations/assistant/scenarios/todo'
 import type { ScenarioContext, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
 import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
 
-// Settles the request, the note joined when written
+// Settles the request
 const settle = async (
   { data, refresh }: ScenarioContext,
   reviewNote: string
@@ -28,7 +28,7 @@ const settle = async (
 }
 
 /**
- * Keeps the decision, then offers a word with it
+ * Keeps the decision
  * @return {Promise<ScenarioMove>} - The question
  */
 
@@ -46,7 +46,7 @@ export const answerAbsence: ScenarioStep = async (_context, answer) => ({
 })
 
 /**
- * Settles right away, or waits for the words
+ * Settles right away
  * @return {Promise<ScenarioMove>} - Confirmation or the text asked
  */
 

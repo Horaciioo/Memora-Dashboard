@@ -6,23 +6,23 @@ import { MY_STATS } from '@/declarations/ui/variants'
 export interface MetricDivergingProps {
   days: MetricDay[]
   label: string
-  // Drawn above the baseline, the other tone goes below
+  // Drawn above the baseline
   upTone: MetricTone
 }
 
 /**
- * Value of one tone on a day
+ * Tone value on a day
  * @param {MetricDay} day - Day of the chart
  * @param {MetricTone} tone - Part wanted
- * @return {number} - Figure, zero when absent
+ * @return {number} - Figure
  */
 
 const valueOf = (day: MetricDay, tone: MetricTone): number =>
   day.parts.find((part) => part.tone === tone)?.value ?? 0
 
 /**
- * Metric split around a baseline, one side up & the other down
- * @param {MetricDivergingProps} props - Days, spoken name & the tone drawn up
+ * Metric split around a baseline
+ * @param {MetricDivergingProps} props - Days
  * @return {JSX.Element}
  */
 

@@ -19,7 +19,7 @@ export interface CroquisGameSettings {
 /**
  * Level read from a raw value
  * @param {unknown} value - Asked level
- * @param {CroquisLevel} fallback - Level kept when the value is not one
+ * @param {CroquisLevel} fallback - Level kept when not valid
  * @return {CroquisLevel} - Level
  */
 
@@ -39,7 +39,7 @@ export const croquisDefaults = (): CroquisGameSettings => ({
 })
 
 /**
- * Stored settings, typed
+ * Stored settings
  * @param {Prisma.JsonValue} stored - Stored settings
  * @return {CroquisGameSettings} - Settings
  */

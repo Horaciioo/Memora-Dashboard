@@ -1,5 +1,5 @@
 /**
- * Viewer name field of the offence rail
+ * Viewer name field
  * @type {Record<string, string>}
  */
 

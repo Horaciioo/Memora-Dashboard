@@ -38,8 +38,7 @@ export const search = async (term: string, session: SessionUser): Promise<Search
   const contains = { contains: query, mode: 'insensitive' } as const
   const sections: SearchSection[] = []
 
-  // Every family is gated by the permission that opens its page
-  // Same gate as the moderator file
+  // Same gate as moderator file
   if (access.isResponsable && access.can(Permissions.MemberRead)) {
     const rows = await prisma.account.findMany({
       where: scopedWhere('account', scope, {
@@ -173,7 +172,7 @@ export const search = async (term: string, session: SessionUser): Promise<Search
     })
   }
 
-  // Pages the member may open, nothing else
+  // Pages the member may open
   const pages = await searchPages(viewerOf(session), query)
   sections.push({
     group: 'pages',

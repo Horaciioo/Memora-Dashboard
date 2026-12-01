@@ -8,7 +8,7 @@ import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
 import { absenceRange } from '@/utils/format/domains/absences'
 
 /**
- * Whether a thread is the absences waiting for the member's word
+ * Whether thread is absences waiting
  * @param {RecapThread} thread - Thread
  * @return {boolean} - It is
  */
@@ -17,7 +17,7 @@ export const isWaiting = (thread: RecapThread): boolean =>
   thread.beats[0].beat === 'absencesWaiting'
 
 /**
- * Absences of others still waiting for a word
+ * Absences of others waiting
  * @param {string} accountId - Member answering
  * @return {Promise<MemberAbsence[]>} - Absences to settle
  */
@@ -27,7 +27,7 @@ export const pendingOf = async (accountId: string): Promise<MemberAbsence[]> =>
     (absence) => absence.status === AbsenceStatuses.Pending && absence.accountId !== accountId
   )
 
-// First names spoken as a list: "Max, Léa et Tom"
+// First names spoken as list
 const namesOf = (list: MemberAbsence[]): string => {
   const names = list.map((absence) => absence.memberName.split(' ')[0])
 
@@ -35,7 +35,7 @@ const namesOf = (list: MemberAbsence[]): string => {
 }
 
 /**
- * What Memora says of the absences waiting, in her own words each time
+ * What Memora says of waiting absences
  * @param {MemberAbsence[]} pending - Absences waiting
  * @return {string[]} - Lines
  */

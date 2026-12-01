@@ -23,7 +23,7 @@ const centerOf = (scene: ConcordatScene, tile: number): [number, number] => {
   return [camera.x + (column + 0.5) * camera.scale, camera.y + (row + 0.5) * camera.scale]
 }
 
-// Round pawn: coloured head, pale ring, shadow
+// Round pawn coloured head & shadow
 const drawPawn = (
   context: CanvasRenderingContext2D,
   x: number,
@@ -46,7 +46,7 @@ const drawPawn = (
 }
 
 /**
- * One pawn per nation, on its capital or on its start while picking
+ * One pawn per nation
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}
@@ -66,13 +66,13 @@ export const drawPawns = (context: CanvasRenderingContext2D, scene: ConcordatSce
   }
 }
 
-// Last tile of each ship & when it got there, for the glide
+// Last tile per ship time
 const voyages = new Map<
   number,
   { tile: number; from: number; at: number; span: number; heading: number }
 >()
 
-// Where a ship is between its previous tile & its tile, & which way it points
+// Ship between two tiles
 const voyageOf = (
   id: number,
   tile: number,
@@ -82,7 +82,7 @@ const voyageOf = (
   if (!known) voyages.set(id, { tile, from: tile, at: now, span: 600, heading: 0 })
   const voyage = voyages.get(id)!
 
-  // A new tile starts a glide as long as the last wait
+  // New tile glides like last wait
   if (voyage.tile !== tile) {
     voyage.span = Math.min(2000, Math.max(120, now - voyage.at))
     voyage.from = voyage.tile
@@ -107,10 +107,10 @@ const voyageOf = (
   }
 }
 
-// Sea course of each transport, found once from where it was first seen
+// Sea course of each transport
 const courses = new Map<number, { landing: number; way: number[] }>()
 
-// Tiles still to cross, from the ship on
+// Tiles still to cross
 const courseOf = (map: ConcordatMap, id: number, tile: number, landing: number): number[] => {
   let course = courses.get(id)
   if (!course || course.landing !== landing) {
@@ -122,7 +122,7 @@ const courseOf = (map: ConcordatMap, id: number, tile: number, landing: number):
 }
 
 /**
- * Ships as hulls at any zoom, with their course to the far shore
+ * Ships as hulls at any zoom
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}
@@ -142,7 +142,7 @@ export const drawStructures = (context: CanvasRenderingContext2D, scene: Concord
   for (const ship of client.ships) {
     const [x, y] = centerOf(scene, ship.tile)
 
-    // Dotted course over the water toward the coast it lands on
+    // Dotted course over water to coast
     if (ship.kind === ConcordatShipKinds.Transport && ship.landing >= 0) {
       const way = courseOf(client.map, ship.id, ship.tile, ship.landing)
       context.save()
@@ -157,7 +157,7 @@ export const drawStructures = (context: CanvasRenderingContext2D, scene: Concord
       context.stroke()
       context.restore()
     }
-    // Glides from the last tile to this one, heading along the move
+    // Glides from last tile
     const { from, glide, angle, isMoving } = voyageOf(ship.id, ship.tile, scene.now)
     const [fromX, fromY] = centerOf(scene, from)
     const at = [fromX + (x - fromX) * glide, fromY + (y - fromY) * glide]
@@ -180,7 +180,7 @@ export const drawStructures = (context: CanvasRenderingContext2D, scene: Concord
     )
     if (ship.kind === ConcordatShipKinds.Trade) continue
 
-    // The tag keeps a floor so a far boat stays readable
+    // Tag keeps floor for far boat
     const hull = Math.max(look.min, lengthOf(ship.kind, pixel))
     drawShipBadge(context, at[0], at[1], hull, color, ship.kind, ship.hp, ship.vet)
   }

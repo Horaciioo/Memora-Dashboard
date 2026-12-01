@@ -2,7 +2,7 @@
 const TEXT_FIELD = 'input, textarea, [contenteditable="true"]'
 
 /**
- * Whether a resize or scroll is only the on-screen keyboard moving the page
+ * Whether resize is keyboard moving page
  * @param {Event} event - Resize or scroll
  * @param {number} width - Window width when the overlay opened
  * @return {boolean} - Keyboard

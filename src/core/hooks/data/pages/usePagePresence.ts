@@ -17,7 +17,7 @@ import { REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime
  */
 
 export interface PagePresence extends PresenceView {
-  // Block in words, null when gone
+  // Block in words
   describe: (place: string) => string | null
   jump: (place: string) => void
 }

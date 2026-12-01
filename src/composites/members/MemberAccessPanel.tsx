@@ -31,10 +31,10 @@ export interface MemberAccessPanelProps {
  * @param {PermissionLayers} overrides - Stored overwrites
  * @param {Record<string, PermissionName[]>} inherited - What inheritance grants
  * @param {MemberTag[]} youtubers - Creators the member is attached to
- * @param {boolean} sealed - The second factor still has to be opened before writing
+ * @param {boolean} sealed - Second factor still to open
  * @param {boolean} isSaving - Mutation in flight
  * @param {(next: PermissionOverwrite[], youtuberId: string | null) => Promise<boolean>} onSave - Save handler
- * @param {() => void} onSealed - Asks for the code rather than attempting the write
+ * @param {() => void} onSealed - Asks for the code first
  * @return {JSX.Element}
  */
 

@@ -11,7 +11,7 @@ import { useNotifications } from '@/managers/infrastructure/Network/Notification
 import type { PageRevisionDetail, PageRevisionSummary } from '@/types/content/pages'
 
 /**
- * Kept versions, the one looked at, the restore gesture
+ * Kept versions
  * @param {string} pageId - Page id
  * @param {string | null} selectedId - Version looked at
  * @return {Object} - History state

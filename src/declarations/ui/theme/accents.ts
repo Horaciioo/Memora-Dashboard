@@ -19,9 +19,9 @@ export const ACCENT_STYLES = {
 } as const
 
 /**
- * Resolve a stored accent to a drawable colour
+ * Stored accent to drawable colour
  * @param {string | null | undefined} accent - Stored accent
- * @param {Tone} [fallback] - Tone used when no colour is stored
+ * @param {Tone} [fallback] - Fallback tone when none stored
  * @return {string} - CSS colour
  */
 
@@ -32,9 +32,9 @@ export const accentColour = (
   isHexColour(accent) ? visionSafe(accent as string) : TONE_VARS[toTone(accent, fallback)]
 
 /**
- * Carry an accent down to the classes drawing it
+ * Accent down to drawing classes
  * @param {string | null | undefined} accent - Stored accent
- * @param {Tone} [fallback] - Tone used when no colour is stored
+ * @param {Tone} [fallback] - Fallback tone when none stored
  * @return {CSSProperties} - Custom properties
  */
 
@@ -44,7 +44,7 @@ export const accentVars = (
 ): CSSProperties => ({ '--accent': accentColour(accent, fallback) }) as CSSProperties
 
 /**
- * Class set & custom property drawing one stored accent
+ * Class & property for accent
  * @typedef {Object} AccentPaint
  * @property {string} text - Foreground class
  * @property {string} soft - Tinted background class
@@ -60,7 +60,7 @@ export interface AccentPaint extends ToneStyles {
 /**
  * Paint a stored accent
  * @param {string | null | undefined} accent - Stored accent
- * @param {Tone} [fallback] - Tone used when no colour is stored
+ * @param {Tone} [fallback] - Fallback tone when none stored
  * @return {AccentPaint} - Classes & custom property
  */
 
@@ -73,7 +73,7 @@ export const accentPaint = (
     : TONES[toTone(accent, fallback)]
 
 /**
- * Colour a brand new row starts on
+ * Colour a new row starts on
  * @type {string}
  */
 

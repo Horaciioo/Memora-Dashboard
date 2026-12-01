@@ -42,13 +42,13 @@ interface GolfAim {
  * Distance left after a shot
  * @param {Omit<GolfShotInput, 'angle' | 'power'>} input - Shot without aim
  * @param {GolfAim} aim - Aim tried
- * @return {number} - Cost, lower is better
+ * @return {number} - Cost
  */
 
 const costOf = (input: Omit<GolfShotInput, 'angle' | 'power'>, aim: GolfAim): number => {
   const outcome = simulateShot({ ...input, ...aim, isProbe: true }).outcomes[input.shooterId]
   if (!outcome) return FALL_COST
-  // Richer holes first on a scoring hole
+  // Richer holes first on scoring hole
   if (outcome.isHoled) return -1 - cupPoints(input.hole, outcome.x, outcome.z)
   if (outcome.hasFallen) return FALL_COST
   const [targetX, targetZ] = targetOf(input.hole)
@@ -57,7 +57,7 @@ const costOf = (input: Omit<GolfShotInput, 'angle' | 'power'>, aim: GolfAim): nu
 }
 
 /**
- * Spot a bot aims for: the richest hole, the cup otherwise
+ * Spot bot aims for richest hole
  * @param {GolfHole} hole - Hole
  * @return {[number, number]} - Spot
  */
@@ -75,17 +75,17 @@ interface GolfPick {
 }
 
 /**
- * Aims of a coarse grid toward the cup, the straight line included
+ * Aims of coarse grid toward cup
  * @param {number} straight - Angle to the target
  * @return {GolfAim[][]} - Rows of aims
  */
 
 const coarseGrid = (straight: number): GolfAim[][] => {
   const { candidates } = PLAY_BOT_SETTINGS.golf
-  // Odd count, the straight line included
+  // Odd count
   const side = Math.max(1, Math.round(Math.sqrt(candidates) / 2))
   const powers = Math.max(2, Math.round(candidates / (side * 2 + 1)))
-  // Straight row first, the likeliest
+  // Straight row first
   const rows = Array.from({ length: side * 2 + 1 }, (_, index) => index - side).sort(
     (left, right) => Math.abs(left) - Math.abs(right)
   )
@@ -99,7 +99,7 @@ const coarseGrid = (straight: number): GolfAim[][] => {
 }
 
 /**
- * Finer aims around the best coarse one
+ * Finer aims around best coarse
  * @param {GolfAim} aim - Best coarse aim
  * @return {GolfAim[]} - Aims
  */
@@ -123,7 +123,7 @@ const fineAround = (aim: GolfAim): GolfAim[] => {
 }
 
 /**
- * Keep the cheaper of an aim & the best so far
+ * Keep cheaper aim or best
  * @param {Omit<GolfShotInput, 'angle' | 'power'>} input - Shot without aim
  * @param {GolfPick} best - Best so far
  * @param {GolfAim} aim - Aim tried
@@ -141,7 +141,7 @@ const tryAim = (
 }
 
 /**
- * Best aim toward the cup: a coarse grid, then finer around the best, within a time cap
+ * Best aim toward cup grid
  * @param {Omit<GolfShotInput, 'angle' | 'power'>} input - Shot without aim
  * @param {[number, number]} from - Ball spot
  * @return {Promise<GolfAim>} - Aim
@@ -179,7 +179,7 @@ const searchAim = async (
 }
 
 /**
- * Shot of a ball on the course it sees
+ * Shot of ball on course seen
  * @param {GolfBoardView} board - Board
  * @param {GolfBoardView['players'][number]} me - Bot ball
  * @return {Promise<GolfAim>} - Clean aim
@@ -203,14 +203,14 @@ const aimFor = (board: GolfBoardView, me: GolfBoardView['players'][number]): Pro
   )
 }
 
-// Steps tried along the line to the cup
+// Steps tried along line to cup
 const TELEPORT_STEPS = 12
 
-// Other ball this close makes a bumper ball worth it
+// Close ball makes bumper worth it
 const BUMPER_NEAR = 1.5
 
 /**
- * Teleport spot nearest the cup within the square
+ * Teleport spot nearest cup
  * @param {GolfHole} hole - Hole
  * @param {{ x: number, z: number }} me - Bot ball
  * @return {{ x: number, z: number } | null} - Spot
@@ -232,7 +232,7 @@ const teleportSpot = (hole: GolfHole, me: { x: number; z: number }) => {
 }
 
 /**
- * Power worth playing now: teleport toward the cup, bumper ball with balls around
+ * Power worth playing teleport cup
  * @param {GolfBoardView} board - Board
  * @param {GolfBoardView['players'][number]} me - Bot ball
  * @return {Record<string, unknown> | null} - Power action
@@ -261,7 +261,7 @@ const powerFor = (board: GolfBoardView, me: GolfBoardView['players'][number]) =>
 }
 
 /**
- * Stroke body, searched when played
+ * Stroke body
  * @param {GolfBoardView} board - Board
  * @param {GolfBoardView['players'][number]} me - Bot ball
  * @param {PlayBotKindName} level - Bot level
@@ -286,7 +286,7 @@ const shotBody = async (
 }
 
 /**
- * Golf bot, aim with a shaky hand
+ * Golf bot
  * @type {PlayBotStrategy}
  */
 
@@ -298,7 +298,7 @@ export const GOLF_BOT: PlayBotStrategy = {
     if (!me || me.isDone) return null
     const { thinkMs } = PLAY_BOT_SETTINGS.golf
     const at = latest(now, new Date(board.startsAt), new Date(me.restsAt))
-    // Powers before the stroke, ball at rest
+    // Powers before the stroke
     const cast = board.phase === GolfPhases.Playing ? powerFor(board, me) : null
     if (cast) {
       return {

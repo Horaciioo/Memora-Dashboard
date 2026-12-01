@@ -28,7 +28,7 @@ const Bone = ({ className }: { className: string }) => (
 )
 
 /**
- * One dock page, not clickable
+ * One dock page
  * @param {Object} props - Entry
  * @param {NavigationItem} props.item - Destination
  * @param {LucideIcon} props.Icon - Glyph
@@ -42,7 +42,7 @@ const PhoneEntry = ({ item, Icon }: { item: NavigationItem; Icon: LucideIcon }) 
 )
 
 /**
- * iPhone showing the dock as it will be
+ * iPhone showing the dock
  * @param {NavigationItem[]} left - Pages left of Home
  * @param {NavigationItem[]} right - Pages right of Home
  * @return {JSX.Element}

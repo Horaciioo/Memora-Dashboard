@@ -4,7 +4,7 @@ import type { LoadedSession } from '@/core/lib/play/room/session'
 import { PLAY_OPEN_STATUSES } from '@/utils/constants/games/play'
 
 /**
- * Replay of a finished game as a player reads it
+ * Replay finished game as player reads
  * @param {NonNullable<LoadedSession['rematch']>} rematch - New table
  * @param {string} viewerId - Reader
  * @return {object} - Replay with who answered
@@ -26,7 +26,7 @@ const toRematchView = (rematch: NonNullable<LoadedSession['rematch']>, viewerId:
     isOpen: PLAY_OPEN_STATUSES.includes(rematch.status),
     hostId: rematch.hostId,
     answers,
-    // Invitation the reader still has to answer
+    // Invitation reader must answer
     myInviteId:
       rematch.invites.find(
         (invite) => invite.inviteeId === viewerId && !invite.answeredAt && !seated.has(viewerId)
@@ -69,7 +69,7 @@ export const toSessionView = (session: LoadedSession, viewerId: string, board: u
       index: session.tournamentIndex ?? 0,
       gamesCount: session.tournament.gamesCount,
     },
-    // Kicked players vanish, leavers stay greyed
+    // Kicked players vanish
     seats: session.seats
       .filter((entry) => !entry.kickedAt)
       .map((entry) => ({
@@ -116,7 +116,7 @@ export const toLobbyCard = (session: LoadedSession) => {
     hostName: host?.account.displayName ?? null,
     hostAvatarUrl: host?.account.avatarUrl ?? null,
     players: session.seats.filter(isPresent).length,
-    // Faces of the seated players, host first
+    // Faces of the seated players
     faces: session.seats.filter(isPresent).map(({ account }) => ({
       id: account.id,
       name: account.displayName,

@@ -36,7 +36,7 @@ export interface ViewerSanction {
 }
 
 /**
- * Private comment a member left on a viewer
+ * Private comment on a viewer
  * @typedef {Object} ViewerComment
  * @property {string} id - Comment identifier
  * @property {string} body - Text
@@ -54,7 +54,7 @@ export interface ViewerComment {
 }
 
 /**
- * Watch word the team shares on a channel
+ * Watch word shared on a channel
  * @typedef {Object} SharedWord
  * @property {string} id - Word identifier
  * @property {string} term - Word or phrase
@@ -76,7 +76,7 @@ export interface SharedWord {
  * @property {string | null} liveId - Live it was sent in
  * @property {'LIVE' | 'IMPORT'} source - Where it comes from
  * @property {boolean} deleted - Removed by a moderator
- * @property {'HELD' | 'APPROVED' | 'DENIED' | null} hold - Automod outcome, none when never held
+ * @property {'HELD' | 'APPROVED' | 'DENIED' | null} hold - Automod outcome
  */
 
 export interface ChatHistoryMessage {
@@ -90,7 +90,7 @@ export interface ChatHistoryMessage {
 }
 
 /**
- * Chat history of a viewer on a channel
+ * Chat history of a viewer
  * @typedef {Object} ViewerChatHistory
  * @property {ChatHistoryMessage[]} messages - Newest first
  * @property {string | null} nextCursor - Following page
@@ -110,7 +110,7 @@ export interface ViewerChatHistory {
 }
 
 /**
- * Activity of one moderator on a live
+ * Activity of one moderator
  * @typedef {Object} ModeratorInspect
  * @property {string} accountId - Moderator
  * @property {string} name - Display name

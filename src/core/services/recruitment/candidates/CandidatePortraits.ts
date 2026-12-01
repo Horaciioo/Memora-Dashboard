@@ -15,7 +15,7 @@ export const readPortraits = async (discordIds: string[]): Promise<Map<string, s
       where: { discordId: { in: discordIds }, avatarUrl: { not: null } },
       select: { discordId: true, avatarUrl: true },
     }),
-    // Newest claim last, so it wins
+    // Newest claim last
     prisma.integrationClaim.findMany({
       where: { discordId: { in: discordIds }, discordAvatarHash: { not: null } },
       orderBy: { claimedAt: 'asc' },
@@ -30,7 +30,7 @@ export const readPortraits = async (discordIds: string[]): Promise<Map<string, s
     if (url) portraits.set(claim.discordId, url)
   }
 
-  // A member file keeps its own portrait
+  // Member file keeps own portrait
   for (const account of accounts) portraits.set(account.discordId, account.avatarUrl!)
 
   return portraits

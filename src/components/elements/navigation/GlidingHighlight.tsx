@@ -3,7 +3,7 @@
 import { useGlideHighlight } from '@/core/hooks/interaction/layout/useGlideHighlight'
 
 /**
- * Gliding highlight, first child of a `glide-host` list
+ * Gliding highlight
  * @return {JSX.Element}
  */
 

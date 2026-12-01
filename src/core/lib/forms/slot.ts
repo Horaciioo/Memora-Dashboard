@@ -3,9 +3,9 @@ import { instantToWall, wallToInstant } from '@/utils/format/time/zone'
 import { MINUTE_MS } from '@/utils/constants/time'
 
 /**
- * Next day of a weekday at a wall clock, today when it is still ahead
+ * Next weekday at wall clock
  * @param {Date} now - Reference moment
- * @param {number} weekday - Day wanted, 1 for Monday
+ * @param {number} weekday - Day wanted
  * @param {string} time - Wall clock wanted
  * @return {Date} - Moment of the slot
  */
@@ -30,7 +30,7 @@ export const nextSlot = (now: Date, weekday: number, time: string): Date => {
 }
 
 /**
- * Fill the dates a picked option proposes
+ * Fill dates picked option proposes
  * @param {FieldDefinition[]} fields - Field declarations
  * @param {FormValues} after - Values after the change
  * @param {string} changed - Name of the field that changed
@@ -49,7 +49,7 @@ export const settleSlot = (
 
   const picked = field.options?.find((option) => option.value === after[changed])
 
-  // An option standing for days hands them over as they are
+  // Day option hands days as is
   if (picked?.dates) {
     const end = fields.find((entry) => entry.notBefore === field.slotFor)
 
@@ -73,11 +73,11 @@ export const settleSlot = (
 }
 
 /**
- * Fill the fields a picked option sets
+ * Fill fields picked option sets
  * @param {FieldDefinition[]} fields - Field declarations
  * @param {FormValues} after - Values after the change
  * @param {string} changed - Name of the field that changed
- * @return {FormValues} - Values with the fields the option sets
+ * @return {FormValues} - Values with fields option sets
  */
 
 export const settleSets = (
@@ -92,7 +92,7 @@ export const settleSets = (
 }
 
 /**
- * Fill the fields that follow a pair of other fields
+ * Fill fields after other pair
  * @param {FieldDefinition[]} fields - Field declarations
  * @param {FormValues} values - Values after the change
  * @return {FormValues} - Values with the followed fields settled
@@ -115,7 +115,7 @@ export const settleDerived = (fields: FieldDefinition[], values: FormValues): Fo
         (Array.isArray(current) && current.length === 0)
       const isSame = JSON.stringify(current) === JSON.stringify(derived)
 
-      // A frozen field always follows, any other only fills its blank
+      // A frozen field always follows
       if (derived !== undefined && (!rule.onlyIfEmpty || isEmpty) && !isSame) {
         next = { ...next, [field.name]: derived }
       }

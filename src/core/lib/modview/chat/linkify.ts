@@ -1,8 +1,8 @@
 /**
- * Piece of a text, a link when it carries an address
+ * Piece of a text
  * @typedef {Object} LinkPiece
  * @property {string} text - Words as typed
- * @property {string} [href] - Address opened, only http & https
+ * @property {string} [href] - Address opened
  */
 
 export interface LinkPiece {
@@ -10,22 +10,22 @@ export interface LinkPiece {
   href?: string
 }
 
-// Endings that make a bare word an address
+// Endings make bare word an address
 const TLDS = 'com|fr|tv|gg|net|org|io|be|ch|ca|co|me|ly|app|dev|xyz|gl|live|eu|de|uk|us|info|link'
 
-// Scheme, www or a bare domain with a known ending
+// Scheme
 const ADDRESS = new RegExp(
   `(?:https?:\\/\\/[^\\s<>"']+|www\\.[^\\s<>"']+|\\b[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.(?:${TLDS})\\b(?:\\/[^\\s<>"']*)?)`,
   'gi'
 )
 
-// Punctuation that closes a sentence, never an address
+// Punctuation that closes a sentence
 const TRAILING = /[.,;:!?)\]}»”’]+$/
 
 /**
  * Address a typed link opens
  * @param {string} raw - Link as typed
- * @return {string | null} - Absolute address, none when it is unsafe
+ * @return {string | null} - Absolute address
  */
 
 const hrefOf = (raw: string): string | null => {
@@ -50,7 +50,7 @@ export const splitLinks = (text: string): LinkPiece[] => {
 
   for (const match of text.matchAll(ADDRESS)) {
     const start = match.index ?? 0
-    // An address glued to an at sign is an e-mail or a mention
+    // At-sign address is mention
     if (start > 0 && text[start - 1] === '@') continue
 
     const typed = match[0].replace(TRAILING, '')

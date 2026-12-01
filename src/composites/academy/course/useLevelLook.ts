@@ -6,7 +6,7 @@ import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { isIconName } from '@/declarations/ui/glyphs/icons'
 
 /**
- * Name & glyph the app gives each Livecon level
+ * Name & glyph per Livecon level
  * @return {(level: number) => { name: string, icon: IconName }} - Look of a level
  */
 

@@ -16,7 +16,7 @@ import { formatClock, formatWeekday } from '@/utils/format/time/dates'
 
 export interface AnnualSlotAdminProps {
   entry: CalendarEntry
-  // Other open slots of the same series
+  // Other open slots of series
   openSlots: CalendarEntry[]
   pending: boolean
   onPlace: (accountId: string) => void
@@ -25,12 +25,12 @@ export interface AnnualSlotAdminProps {
 }
 
 /**
- * What a Responsable does with a slot of the annual reviews: place a Moderator on an open one, cancel or move a taken one
+ * Responsable places moderator reviews
  * @param {CalendarEntry} entry - Slot opened
  * @param {CalendarEntry[]} openSlots - Other open slots of the series
  * @param {boolean} pending - A mutation is in flight
  * @param {(accountId: string) => void} onPlace - Place a Moderator
- * @param {(moveTo: string | null) => void} onCancel - Cancel, or move to another slot
+ * @param {(moveTo: string | null) => void} onCancel - Cancel or move to slot
  * @param {() => void} onClearOpen - Remove the slots nobody took
  * @return {JSX.Element | null}
  */
@@ -49,7 +49,7 @@ export const AnnualSlotAdmin = ({
   const [moveTo, setMoveTo] = useState('')
   const [isClearing, setClearing] = useState(false)
 
-  // Moderators still without a slot, read once the slot is open
+  // Moderators still without a slot
   useEffect(() => {
     if (entry.slot !== 'open') return
 
@@ -89,7 +89,7 @@ export const AnnualSlotAdmin = ({
     )
   }
 
-  // On the period: the slots nobody took can all go at once
+  // Unsaved slots all go at once
   if (entry.slot === 'series') {
     return (
       <section className={CALENDAR_DETAIL.section}>

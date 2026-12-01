@@ -16,7 +16,7 @@ const ring = (sides: number, radius: number, turn = 0) =>
     return `${(Math.cos(angle) * radius).toFixed(1)},${(Math.sin(angle) * radius).toFixed(1)}`
   }).join(' ')
 
-// Leaf marks scattered on a crown, offsets in radius shares
+// Leaf marks scattered on a crown
 const LEAVES = [
   [-0.38, -0.34],
   [0.1, -0.5],
@@ -27,7 +27,7 @@ const LEAVES = [
 ] as const
 
 /**
- * Broadleaf tree, a trunk under a crown of lobes cut in a lit side & a shaded side
+ * Broadleaf tree
  * @param {StopGoDecorItem} item - Piece
  * @return {JSX.Element}
  */
@@ -96,7 +96,7 @@ const Broadleaf = ({ radius }: StopGoDecorItem) => (
 )
 
 /**
- * Pine, stacked layers of a star seen from above, left half lit & right half shaded
+ * Pine
  * @param {StopGoDecorItem} item - Piece
  * @return {JSX.Element}
  */
@@ -143,7 +143,7 @@ const Pine = ({ radius }: StopGoDecorItem) => (
 )
 
 /**
- * Tree, one of two kinds by the tilt of the piece
+ * Tree
  * @param {StopGoDecorItem} item - Piece
  * @return {JSX.Element}
  */
@@ -215,7 +215,7 @@ const Rock = ({ radius, tilt }: StopGoDecorItem) => (
 )
 
 /**
- * Grandstand with a roof & rows of seats
+ * Grandstand roof & seats
  * @param {StopGoDecorItem} item - Piece
  * @return {JSX.Element}
  */

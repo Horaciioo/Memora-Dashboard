@@ -60,7 +60,7 @@ export const parseInline = (source: string): DiscordInline[] => {
   let text = ''
   let index = 0
 
-  // Plain text piles up until a mark interrupts it
+  // Plain text until a mark
   const flush = () => {
     if (text) runs.push({ type: 'text', text })
     text = ''
@@ -132,7 +132,7 @@ const NUMBERED = /^\s*\d+\. (.+)$/
 const FENCE = /^```/
 
 /**
- * Parse a whole Discord message into blocks
+ * Parse a Discord message into blocks
  * @param {string} source - Message markdown
  * @return {DiscordBlock[]} - Blocks
  */
@@ -145,7 +145,7 @@ export const parseMessage = (source: string): DiscordBlock[] => {
   while (index < lines.length) {
     const line = lines[index] ?? ''
 
-    // A fence swallows everything up to its closing twin
+    // Fence swallows to closing twin
     if (FENCE.test(line)) {
       const body: string[] = []
       index += 1
@@ -158,7 +158,7 @@ export const parseMessage = (source: string): DiscordBlock[] => {
       continue
     }
 
-    // Three chevrons quote the rest of the message
+    // Three chevrons quote the rest
     const rest = QUOTE_REST.exec(line)
     if (rest) {
       blocks.push({
@@ -179,7 +179,7 @@ export const parseMessage = (source: string): DiscordBlock[] => {
       continue
     }
 
-    // Consecutive items of one kind form one list
+    // Consecutive items form one list
     const ordered = NUMBERED.test(line)
     if (ordered || BULLET.test(line)) {
       const pattern = ordered ? NUMBERED : BULLET
@@ -227,11 +227,11 @@ export interface MentionEntry {
   display: string
 }
 
-// A mention name ends where a word does
+// Mention name ends at word
 const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /**
- * Turn stored markdown into what the writer sees
+ * Stored markdown as the writer sees
  * @param {string} raw - Stored markdown
  * @param {MentionEntry[]} entries - Known mentions
  * @return {string} - Text as typed
@@ -247,7 +247,7 @@ export const toDisplay = (raw: string, entries: MentionEntry[]): string => {
 }
 
 /**
- * Turn what the writer typed back into stored markdown
+ * Writer text back to markdown
  * @param {string} display - Text as typed
  * @param {MentionEntry[]} entries - Known mentions
  * @return {string} - Markdown Discord reads

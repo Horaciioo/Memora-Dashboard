@@ -14,12 +14,12 @@ export interface LudoPathProps {
   to: number
   // View turn
   turns: number
-  // Face of the player on the ghost
+  // Player face on ghost
   avatarUrl?: string | null
 }
 
 /**
- * Footprints from the aimed pawn to its square, a ghost pawn where it lands, for its player only
+ * Footprints from aimed pawn
  * @param {LudoPathProps} props - Move
  * @return {JSX.Element}
  */

@@ -36,7 +36,7 @@ export interface PageSharingState {
 }
 
 /**
- * Who reaches a page, & the gestures to change it
+ * Who reaches a page
  * @param {string} pageId - Page id
  * @param {boolean} enabled - Panel open
  * @return {PageSharingState} - Sharing

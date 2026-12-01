@@ -4,7 +4,7 @@ import type { BaccalaureatSharingKey } from '@/declarations/play/baccalaureat/sh
 import { normalizeWord } from '@/core/lib/play/baccalaureat/words'
 
 /**
- * Word judged at the end of a review
+ * Word judged at review end
  * @typedef {Object} JudgedAnswer
  * @property {string} id - Answer
  * @property {string} category - Category
@@ -20,7 +20,7 @@ export interface JudgedAnswer {
 }
 
 /**
- * Points of a word written by several
+ * Points of word by several
  * @param {BaccalaureatSharingKey} rule - Sharing rule
  * @return {number} - Unique points shared
  */
@@ -29,7 +29,7 @@ export const sharedPoints = (rule: BaccalaureatSharingKey): number =>
   Math.floor(BACCALAUREAT_SETTINGS.points.unique * BACCALAUREAT_SHARING[rule].share)
 
 /**
- * Points of every answer of a round
+ * Points of answers in round
  * @param {JudgedAnswer[]} answers - Judged answers
  * @param {BaccalaureatSharingKey} rule - Sharing rule
  * @return {Map<string, number>} - Points per answer
@@ -49,7 +49,7 @@ export const scoreAnswers = (
     answers.map((answer) => {
       if (!answer.valid) return [answer.id, 0]
 
-      // Same word, same category
+      // Same word
       const peers = byCategory.get(answer.category) ?? []
       const twins = peers.filter((peer) => normalizeWord(peer.word) === normalizeWord(answer.word))
 

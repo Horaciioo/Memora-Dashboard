@@ -4,7 +4,7 @@ import { fillPlayMessage, SUSPENS_BOARD_COPY } from '@/declarations/play'
 import { SUSPENS_BOARD } from '@/declarations/ui/variants'
 
 /**
- * Best score first on a podium under confetti
+ * Best score podium confetti
  * @param {Object} props - Result
  * @param {SuspensFace[]} props.seats - Players
  * @return {JSX.Element}

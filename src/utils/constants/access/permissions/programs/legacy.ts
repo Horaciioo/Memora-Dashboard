@@ -7,7 +7,7 @@ export const LEGACY_PERMISSIONS = {
   LegacyManage: 'legacy:manage',
 } as const
 
-// Legacy permission catalogue, root first
+// Legacy permission catalogue
 export const LEGACY_PERMISSION_LIST: PermissionMeta[] = [
   {
     name: LEGACY_PERMISSIONS.LegacyRead,

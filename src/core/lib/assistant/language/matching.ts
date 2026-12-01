@@ -32,7 +32,7 @@ const clean = (text: string): string =>
     .replace(/\s+/g, ' ')
     .trim()
 
-// Match strength, lower is better
+// Match strength
 const Tiers = { Exact: 0, Word: 1, Prefix: 2, Typo: 3 } as const
 
 /**
@@ -66,7 +66,7 @@ const tierOf = (query: string, label: string): number | null => {
  * @param {string} query - Typed name
  * @param {T[]} candidates - Allowed candidates
  * @param {number} limit - Choices shown
- * @return {NameLookup<T>} - One, many or none
+ * @return {NameLookup<T>} - One
  */
 
 export const lookupName = <T extends NamedCandidate>(

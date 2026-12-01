@@ -4,7 +4,7 @@ import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 import { GLITCH_BANNER } from '@/declarations/play/glitch/banner'
 
 /**
- * Game card of Glitch, the twin scenes on a still tube
+ * Game card of Glitch
  * @param {object} props - Frame
  * @return {JSX.Element}
  */

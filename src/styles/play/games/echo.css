@@ -1,4 +1,4 @@
-/* Echo ground: vivid teal gradient, symbols rising like bubbles */
+/* Echo ground teal gradient */
 .play-room:has(.play-echo) {
   background: linear-gradient(165deg, var(--play-echo) 0%, var(--play-echo-deep) 100%);
 }
@@ -19,7 +19,7 @@
   --play-key: var(--play-echo);
 }
 
-/* Playing card: cream face, inner ring, soft depth, coloured rim */
+/* Playing card cream face & rim */
 .play-echo-card {
   --rim: var(--echo-card-edge);
   --rim-deep: #9fbfc4;
@@ -108,7 +108,7 @@
   }
 }
 
-/* Answer ringed once the round is over */
+/* Answer ringed after round */
 .play-echo-answer {
   box-shadow: 0 0 0 0.25rem var(--play-gold);
   animation: play-echo-pulse 700ms ease-in-out infinite alternate;
@@ -195,7 +195,7 @@
   }
 }
 
-/* Echo logo: stars pop in one after another, hold, then fade together */
+/* Echo logo stars pop in */
 .play-echo-ghost,
 .play-echo-star,
 .play-echo-twinkle {

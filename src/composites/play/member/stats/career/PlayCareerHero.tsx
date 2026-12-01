@@ -6,13 +6,13 @@ import type { PlayTotalsView } from '@/types/games/play/profile'
 export interface PlayCareerHeroProps {
   totals: PlayTotalsView
   player: { name: string; avatarUrl: string | null }
-  // Game the figures belong to, none for the global ones
+  // Game the figures belong to
   subtitle?: string
 }
 
 /**
- * Rank card: the level frame, the XP left
- * @param {PlayCareerHeroProps} props - Totals, player & game
+ * Rank card level frame
+ * @param {PlayCareerHeroProps} props - Totals
  * @return {JSX.Element}
  */
 

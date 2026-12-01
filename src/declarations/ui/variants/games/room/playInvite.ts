@@ -9,7 +9,7 @@ const CARD = 'play-invite play-invite-pop flex items-center rounded-3xl'
 export const PLAY_INVITE_CALL = {
   anchor: 'fixed z-75 w-[22rem] max-w-[calc(100vw-1.5rem)]',
   card: `${CARD} relative flex-col items-stretch overflow-hidden`,
-  // Scene of the game behind the head
+  // Game scene behind the head
   art: 'play-art play-invite-art pointer-events-none relative h-20 w-full shrink-0',
   content: 'relative -mt-9 flex flex-col gap-3 px-4 pb-4',
   head: 'flex items-end gap-3',
@@ -21,17 +21,17 @@ export const PLAY_INVITE_CALL = {
   text: 'text-base leading-snug font-semibold text-[var(--play-ink-soft)]',
   name: 'font-bold text-[var(--play-ink)]',
   actions: 'flex items-center gap-2 [&>*:first-child]:flex-1',
-  // The rail notice takes over from tablets
+  // Rail notice from tablets
   phoneOnly: 'md:hidden',
 } as const
 
 /**
- * Invitation box of the home page, one line like the latest note
+ * Invitation box of the home page
  * @type {Record<string, string>}
  */
 
 export const HOME_PLAY_INVITE = {
-  // The rail notice takes over from tablets
+  // Rail notice from tablets
   box: 'play-invite flex md:hidden items-center gap-4 rounded-[var(--radius-lg)] px-4 py-3',
   logo: 'play-invite-logo size-10 shrink-0',
   body: 'flex min-w-0 flex-1 flex-col',
@@ -45,7 +45,7 @@ export const HOME_PLAY_INVITE = {
 } as const
 
 /**
- * Rail card of an invitation, dressed like the release note
+ * Rail card of an invitation
  * @type {Record<string, string>}
  */
 

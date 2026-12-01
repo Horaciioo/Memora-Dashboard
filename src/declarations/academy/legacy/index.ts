@@ -40,7 +40,7 @@ const TRADE_MODULES: Readonly<Record<string, string>> = {
 export const LEGACY_TRADES: readonly string[] = Object.keys(TRADE_MODULES)
 
 /**
- * The three modules of a track: the two common ones
+ * Track two common modules
  * @param {string | null} trade - Trade the future Responsable leads
  * @return {Course[]} - Modules in order
  */

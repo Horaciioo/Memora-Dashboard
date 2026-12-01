@@ -14,7 +14,7 @@ export const PlayPlaceStates = {
 const SEPARATOR = ':'
 
 /**
- * Place a tab reports in the Play room
+ * Place tab reports in Play room
  * @param {PlayPlaceState['state']} state - Seated or watching
  * @param {string} sessionId - Game
  * @return {string} - Reported place
@@ -24,9 +24,9 @@ export const writePlayPlace = (state: PlayPlaceState['state'], sessionId: string
   `${state}${SEPARATOR}${sessionId}`
 
 /**
- * Read a place reported in the Play room
+ * Place reported in Play room
  * @param {string | null} place - Reported place
- * @return {PlayPlaceState | null} - State & game, null when in the hub
+ * @return {PlayPlaceState | null} - State & game
  */
 
 export const readPlayPlace = (place: string | null): PlayPlaceState | null => {

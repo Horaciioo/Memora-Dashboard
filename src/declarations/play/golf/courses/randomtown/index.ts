@@ -7,7 +7,7 @@ import { terracesHole } from '@/declarations/play/golf/courses/randomtown/terrac
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * RandomTown, six descents ending on five holes worth 2, 1, 0, 1, 2 points
+ * RandomTown
  * @type {GolfHoleLayout[]}
  */
 

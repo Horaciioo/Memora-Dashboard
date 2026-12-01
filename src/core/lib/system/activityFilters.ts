@@ -34,7 +34,7 @@ export interface ActivityFilters {
   page: number
 }
 
-// Value kept only when it names a member of the set
+// Value kept only if in set
 const pick = <T extends string>(value: string | null, names: readonly T[]): T | null =>
   names.find((name) => name === value) ?? null
 

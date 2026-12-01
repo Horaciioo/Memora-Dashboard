@@ -5,7 +5,7 @@ import { NAVAL_MAPS } from '@/declarations/play/naval/maps'
 import { NavalModes } from '@/utils/constants/games/naval'
 
 /**
- * Drawn picture of a card: maps painted, modes & the replay rule sketched, the random map keeps its glyph
+ * Drawn card picture with maps
  * @type {PlayVoteFace}
  */
 

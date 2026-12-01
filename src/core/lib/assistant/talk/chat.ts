@@ -6,14 +6,14 @@ import { CHAT_SCORES } from '@/declarations/assistant/scoring'
 // Folded words of a text
 const wordsOf = (text: string): string[] => tokenize(text).map((token) => token.folded)
 
-// Wording found as a run of words
+// Wording found as run of words
 const hasRun = (words: string[], wording: string): boolean => {
   const run = wordsOf(wording)
 
   return words.some((_, start) => run.every((word, offset) => words[start + offset] === word))
 }
 
-// One word found, a typo is forgiven
+// One word found
 const hasWord = (words: string[], word: string, strict = false): boolean => {
   const folded = wordsOf(word)[0]
 
@@ -21,10 +21,10 @@ const hasWord = (words: string[], word: string, strict = false): boolean => {
 }
 
 /**
- * Points a sentence earns for a subject
+ * Points sentence earns for subject
  * @param {ChatTopic} topic - Subject
  * @param {string[]} words - Folded words of the sentence
- * @return {number} - Best signal, 0 when none
+ * @return {number} - Best signal
  */
 
 export const scoreTopic = (topic: ChatTopic, words: string[]): number => {
@@ -46,7 +46,7 @@ export const scoreTopic = (topic: ChatTopic, words: string[]): number => {
 /**
  * Subject a sentence is about
  * @param {string} text - What the member wrote
- * @return {ChatTopic | null} - Best subject, the first wins a tie
+ * @return {ChatTopic | null} - Best subject
  */
 
 export const findTopic = (text: string): ChatTopic | null => {
@@ -63,7 +63,7 @@ export const findTopic = (text: string): ChatTopic | null => {
 }
 
 /**
- * Sentence is a question about the wider world
+ * Question about the wider world
  * @param {string} text - What the member wrote
  * @return {boolean} - Asks something
  */
@@ -94,7 +94,7 @@ export const isQuestion = (text: string): boolean => {
 }
 
 /**
- * Sentence too short to hold on to
+ * Sentence too short to hold
  * @param {string} text - What the member wrote
  * @return {boolean} - One or two words
  */

@@ -28,7 +28,7 @@ export interface ReferenceRow {
 }
 
 /**
- * Everything a reference page needs to render
+ * Everything a reference page needs
  * @typedef {Object} ReferencePayload
  * @property {ReferenceKey} key - Collection key
  * @property {FieldDefinition[]} fields - Form declarations

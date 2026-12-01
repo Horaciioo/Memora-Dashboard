@@ -36,9 +36,9 @@ const gameOf = (raw: Record<string, unknown>): PlayGameName => {
 }
 
 /**
- * Game or global line named in a body
+ * Game or global line in body
  * @param {Record<string, unknown>} raw - Body
- * @return {PlayGameName | null} - Game, null for the global line
+ * @return {PlayGameName | null} - Game
  */
 
 export const targetOf = (raw: Record<string, unknown>): PlayGameName | null =>
@@ -66,7 +66,7 @@ export const integerOf = (
 }
 
 /**
- * Play state of a member, for the Admin tab
+ * Play state of a member
  * @param {string} accountId - Member
  * @return {Promise<PlayAdminState>} - Profile & current game
  */
@@ -81,7 +81,7 @@ export const readPlayAdmin = async (accountId: string): Promise<PlayAdminState> 
 }
 
 /**
- * Write a game's XP to a fixed value
+ * Write game XP to fixed value
  * @param {string} accountId - Member
  * @param {PlayGameName} game - Game
  * @param {(current: number) => number} next - New XP from the current one
@@ -119,7 +119,7 @@ const gamesXp = async (tx: Prisma.TransactionClient, accountId: string): Promise
   (await tx.playGameStat.aggregate({ where: { accountId }, _sum: { xp: true } }))._sum.xp ?? 0
 
 /**
- * Write the global bonus, the global XP never below zero
+ * Write the global bonus
  * @param {string} accountId - Member
  * @param {(bonus: number, games: number) => number} next - New bonus
  * @return {Promise<void>} - Written
@@ -143,7 +143,7 @@ export const writeBonus = async (
   })
 
 /**
- * Give or take XP on a game or on the global line
+ * Give or take XP per game
  * @param {AdminActor} actor - Lead acting
  * @param {string} accountId - Member
  * @param {Record<string, unknown>} raw - Body with game & amount
@@ -160,7 +160,7 @@ export const adjustPlayXp = async (
   const limit = PLAY_SETTINGS.admin.maxXpChange
   const amount = integerOf(raw, 'amount', { min: -limit, max: limit })
 
-  // A game's XP also lifts the global line
+  // Game XP also lifts global line
   if (game) await writeXp(accountId, game, (current) => current + amount)
   else await writeBonus(accountId, (bonus) => bonus + amount)
   await journalPlay({
@@ -176,7 +176,7 @@ export const adjustPlayXp = async (
 }
 
 /**
- * Put a member at a level on a game
+ * Member level on game
  * @param {AdminActor} actor - Lead acting
  * @param {string} accountId - Member
  * @param {Record<string, unknown>} raw - Body with game & level
@@ -207,7 +207,7 @@ export const setPlayLevel = async (
 }
 
 /**
- * Wipe a game, the global bonus, or everything
+ * Wipe a game
  * @param {AdminActor} actor - Lead acting
  * @param {string} accountId - Member
  * @param {Record<string, unknown>} raw - Body with game
@@ -250,7 +250,7 @@ export const resetPlayGame = async (
 }
 
 /**
- * Take a member out of their game
+ * Take member out of game
  * @param {AdminActor} actor - Lead acting
  * @param {string} accountId - Member
  * @return {Promise<object>} - Play state afterwards
@@ -329,10 +329,10 @@ export const correctPlayStats = async (
 }
 
 /**
- * Keep a member out of Play, or let them back
+ * Keep a member out of Play
  * @param {AdminActor} actor - Lead acting
  * @param {string} accountId - Member
- * @param {Record<string, unknown> | null} raw - Body with the reason, null to lift
+ * @param {Record<string, unknown> | null} raw - Body with the reason
  * @return {Promise<object>} - Play state afterwards
  */
 

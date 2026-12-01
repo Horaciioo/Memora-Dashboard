@@ -2,7 +2,7 @@ import type { LegacyOutcome } from '@/core/lib/legacy/scoring'
 import type { LegacyStatusName } from '@/utils/constants/access/hierarchy'
 
 /**
- * One module of a track with what it earned
+ * One module with what it earned
  * @typedef {Object} LegacyModuleView
  * @property {string} key - Module key
  * @property {string} name - Title
@@ -12,7 +12,7 @@ import type { LegacyStatusName } from '@/utils/constants/access/hierarchy'
  * @property {number} cleared - Exercises cleared
  * @property {number} auto - Points from the exercises
  * @property {number | null} evaluator - Evaluator's note
- * @property {number} total - Points once the evaluator's note is in
+ * @property {number} total - Points after the evaluator note
  * @property {boolean} passed - Reaches the pass mark
  * @property {string | null} gradedByName - Who gave the note
  */

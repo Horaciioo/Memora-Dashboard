@@ -40,7 +40,7 @@ const usePageSettled = (): boolean => {
   return isSettled
 }
 
-// Armed flag, read on the client only
+// Armed flag
 const subscribeNothing = () => () => undefined
 const readArmed = () => document.documentElement.dataset.splash !== undefined
 

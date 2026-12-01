@@ -6,12 +6,12 @@ import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import type { PeriodMatch } from '@/core/lib/assistant/language/period'
 
 /**
- * Window a figure is told over, & the one before it
+ * Window a figure is told over
  * @typedef {Object} StatsWindow
  * @property {string} start - First ISO day
  * @property {string} end - Last ISO day
  * @property {string} label - How Memora says it
- * @property {PeriodMatch} before - Window of the same length that ends the day before
+ * @property {PeriodMatch} before - Window same length ending day before
  */
 
 export interface StatsWindow extends PeriodMatch {
@@ -19,14 +19,14 @@ export interface StatsWindow extends PeriodMatch {
   before: PeriodMatch
 }
 
-// Weekday of an ISO day, Monday is 0
+// Weekday of an ISO day
 const weekdayOf = (day: string): number => (new Date(`${day}T00:00:00Z`).getUTCDay() + 6) % 7
 
-// Days between two ISO days, both counted
+// Days between two ISO days
 const lengthOf = (start: string, end: string): number =>
   Math.round((Date.parse(`${end}T00:00:00Z`) - Date.parse(`${start}T00:00:00Z`)) / 86_400_000) + 1
 
-// First day of the month of a day
+// First day of day's month
 const monthStart = (day: string): string => `${day.slice(0, 7)}-01`
 
 /**
@@ -44,9 +44,9 @@ const windowOf = (start: string, end: string, label: string): StatsWindow => {
 }
 
 /**
- * Number of days of « les 30 derniers jours »
+ * Days of last thirty days
  * @param {AssistantToken[]} tokens - Sentence words
- * @return {number | null} - Days, or nothing
+ * @return {number | null} - Days
  */
 
 const readLastDays = (tokens: AssistantToken[]): number | null => {
@@ -61,7 +61,7 @@ const readLastDays = (tokens: AssistantToken[]): number | null => {
 }
 
 /**
- * Read the window a figure is asked over, this month when nothing is said
+ * Read window figure asked over
  * @param {AssistantToken[]} tokens - Sentence words
  * @param {string} today - ISO day
  * @return {StatsWindow} - Window & the one before it

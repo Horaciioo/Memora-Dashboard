@@ -9,7 +9,7 @@ import type { FieldDefinition, FormValues } from '@/types/content/forms'
 const INTAKE_FIELD_NAMES = ['birthday', 'languages', 'celebrateBirthday']
 
 /**
- * Declarations of the admission answers, the profile ones
+ * Declarations of the admission answers
  * @return {FieldDefinition[]} - Field declarations
  */
 
@@ -17,7 +17,7 @@ export const intakeFields = (): FieldDefinition[] =>
   profileFields().filter((field) => INTAKE_FIELD_NAMES.includes(field.name))
 
 /**
- * Write the answers the member gave, & only those
+ * Write the answers the member gave
  * @param {string} accountId - Account identifier
  * @param {FormValues} values - Parsed body
  * @return {Promise<void>} - Saved

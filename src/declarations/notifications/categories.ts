@@ -3,7 +3,7 @@ import type { IconName } from '@/declarations/ui/glyphs/icons'
 import type { NotificationKindName } from '@/utils/constants/notifications'
 
 /**
- * Family a member silences on their phone
+ * Family silenced on phone
  * @type {string}
  */
 
@@ -21,7 +21,7 @@ export type PushCategoryName =
   | 'birthdays'
 
 /**
- * How one push family reads in the settings
+ * One push family in settings
  * @typedef {Object} PushCategoryOption
  * @property {string} label - Family name
  * @property {string} description - What it carries

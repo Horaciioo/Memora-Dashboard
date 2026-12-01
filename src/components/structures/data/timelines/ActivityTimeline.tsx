@@ -50,7 +50,7 @@ export const ActivityTimeline = ({ entries }: ActivityTimelineProps) => {
           const verb = entry.change?.verb ?? event?.verb
           const rest = entry.change?.rest ?? event?.target
 
-          // Precise subject, else the recorded line
+          // Precise subject
           const hasLines = (entry.change?.lines?.length ?? 0) > 0
           const subject =
             entry.subject ??

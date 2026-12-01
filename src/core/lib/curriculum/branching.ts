@@ -15,7 +15,7 @@ export interface BranchWalk {
 }
 
 /**
- * Follow the picks of a choice game from its root
+ * Follow picks of choice game
  * @param {BranchingBlock} block - Choice game
  * @param {Record<string, unknown>} picks - Option picked per node
  * @return {BranchWalk} - Path & ending
@@ -26,7 +26,7 @@ export const walkBranches = (block: BranchingBlock, picks: Record<string, unknow
   const path: BranchNode[] = []
   let node = nodes.get(block.root)
 
-  // Guarded against a loop in the declaration
+  // Guard against loop in declaration
   while (node && !path.includes(node)) {
     path.push(node)
     if (node.ending) return { path, ending: node }

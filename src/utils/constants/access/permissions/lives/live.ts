@@ -25,7 +25,7 @@ export const LIVE_PERMISSIONS = {
   LiveFocus: 'live:focus',
 } as const
 
-// Live permission catalogue, root first
+// Live permission catalogue
 export const LIVE_PERMISSION_LIST: PermissionMeta[] = [
   {
     name: LIVE_PERMISSIONS.LiveRead,

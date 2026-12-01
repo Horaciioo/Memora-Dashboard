@@ -40,7 +40,7 @@ const winRate = ({ wins, played }: { wins: number; played: number }): number =>
   played ? wins / played : 0
 
 /**
- * Play tab of a member, read once per request for the layout & its page
+ * Play tab of a member
  * @param {string} accountId - Member
  * @return {Promise<object>} - Global & per game stats
  */
@@ -56,11 +56,11 @@ export const readPlayProfile = cache(async (accountId: string) => {
   ])
   const byGame = new Map(stats.map((stat) => [stat.game, stat]))
 
-  // Global line, sums & best streak
+  // Global line
   const totals = Object.fromEntries(
     TOTAL_FIELDS.map((field) => [field, stats.reduce((sum, stat) => sum + stat[field], 0)])
   ) as Record<(typeof TOTAL_FIELDS)[number], number>
-  // Global XP also holds its own bonus & the trophies
+  // Global XP holds bonus & trophies
   const bonusXp = profile?.bonusXp ?? 0
   totals.xp = Math.max(0, totals.xp + bonusXp + trophyWins.reduce((sum, win) => sum + win.xp, 0))
 
@@ -104,7 +104,7 @@ export const readPlayProfile = cache(async (accountId: string) => {
 })
 
 /**
- * Global level of every human player, read by the frames around portraits
+ * Global level of every human player
  * @return {Promise<Record<string, number>>} - Level by account
  */
 
@@ -130,7 +130,7 @@ export const readPlayLevels = async (): Promise<Record<string, number>> => {
 const NOT_ADMIN = { role: { not: 'ADMIN' } } as const
 
 /**
- * Best players over every game by one measure, counters summed
+ * Best players over all games
  * @param {PlayLeaderMetric} metric - Ranking measure
  * @return {Promise<PlayLeader[]>} - Leaders
  */
@@ -173,7 +173,7 @@ const leadersOfAll = async (metric: PlayLeaderMetric): Promise<PlayLeader[]> => 
 }
 
 /**
- * Best players of one game by one measure
+ * Best players of one game
  * @param {PlayGameName} game - Game
  * @param {PlayLeaderMetric} metric - Ranking measure
  * @return {Promise<PlayLeader[]>} - Leaders
@@ -205,8 +205,8 @@ const leadersBy = async (
 }
 
 /**
- * Best players of one game or of all of them, one list per measure
- * @param {PlayGameName | null} game - Game, null for all
+ * Best players one or all games
+ * @param {PlayGameName | null} game - Game
  * @return {Promise<Record<PlayLeaderMetric, PlayLeader[]>>} - Leaders
  */
 
@@ -221,7 +221,7 @@ export const readLeaderboards = async (
 }
 
 /**
- * Latest game a member sits in right now
+ * Latest game member sits in
  * @param {string} accountId - Member
  * @param {PlayGameName} [game] - Only this game
  * @return {Promise<PlayPresence | null>} - Game & its stage
@@ -243,7 +243,7 @@ export const readPlayPresence = async (
 }
 
 /**
- * Whether a member is kept out of Play
+ * Whether member is kept from Play
  * @param {string} accountId - Member
  * @param {Prisma.TransactionClient} [client] - Transaction
  * @return {Promise<boolean>} - Banned
@@ -261,7 +261,7 @@ export const isPlayBanned = async (
 /**
  * Another player's name & stats
  * @param {string} accountId - Player
- * @return {Promise<object | null>} - Player & profile, null when gone
+ * @return {Promise<object | null>} - Player & profile
  */
 
 export const readPlayPlayer = async (accountId: string) => {

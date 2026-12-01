@@ -27,7 +27,7 @@ export const PARKOUR_NAME = 'PIM'
 export const GRADUATE_DIVISION_RANK = 1
 
 /**
- * How one phase reads on the junior's file
+ * One phase on the junior file
  * @typedef {Object} ParkourPhaseOption
  * @property {string} label - Phase name
  * @property {string} lead - What happens now
@@ -233,7 +233,7 @@ export const PARKOUR_COPY = {
 } as const
 
 /**
- * Copy of a member whose data was erased
+ * Copy of erased member
  * @type {Record<string, string>}
  */
 

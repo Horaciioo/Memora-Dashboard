@@ -9,12 +9,12 @@ import { useBreadcrumbOverrides } from '@/managers/front-end'
 import { cn } from '@/utils/classnames'
 
 export interface FavoriteToggleProps {
-  // Name of the page when the trail holds none
+  // Page name when trail empty
   title: string
 }
 
 /**
- * Star of the page in the banner bar
+ * Star of the page in banner
  * @param {string} title - Page name stand-in
  * @return {JSX.Element}
  */

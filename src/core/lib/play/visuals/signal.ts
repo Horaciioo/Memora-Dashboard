@@ -6,7 +6,7 @@ import { PLAY_STREAM_EVENTS, PLAY_TOPICS } from '@/declarations/play/progress/to
 import type { PlayMessageView } from '@/types/games/play/chat'
 
 /**
- * Tell a game's players to read it again
+ * Tell game players to reread
  * @param {string} sessionId - Game
  * @param {boolean} [lobby] - Lobby list moved too
  * @param {boolean} [isBoardOnly] - Only the board to read
@@ -25,7 +25,7 @@ export const signalPlay = async (
 }
 
 /**
- * Tell a game's players it is starting, they show the loading screen
+ * Tell game players it starts
  * @param {string} sessionId - Game
  * @return {Promise<void>} - Sent
  */
@@ -39,7 +39,7 @@ export const signalStarted = async (sessionId: string): Promise<void> => {
 }
 
 /**
- * Tell a game's players the table failed to open
+ * Tell game players table failed
  * @param {string} sessionId - Game
  * @return {Promise<void>} - Sent
  */
@@ -53,7 +53,7 @@ export const signalFailed = async (sessionId: string): Promise<void> => {
 }
 
 /**
- * Hand the picks of the launch vote to a game's readers
+ * Launch vote picks to game readers
  * @param {string} sessionId - Game
  * @param {PlayVoteState} vote - Vote with its picks
  * @return {Promise<void>} - Sent
@@ -69,7 +69,7 @@ export const signalVote = async (sessionId: string, vote: PlayVoteState): Promis
 }
 
 /**
- * Tell every Play page the tables moved
+ * Tell Play pages tables moved
  * @return {Promise<void>} - Sent
  */
 
@@ -78,7 +78,7 @@ export const signalLobbies = async (): Promise<void> => {
 }
 
 /**
- * Hand a new chat line to a game's readers
+ * New chat line to game readers
  * @param {string} sessionId - Game
  * @param {PlayMessageView} message - Line
  * @return {Promise<void>} - Sent
@@ -94,7 +94,7 @@ export const signalChat = async (sessionId: string, message: PlayMessageView): P
 
 /**
  * Tell members their invitations moved
- * @param {string[] | null} accountIds - Members, null for all of Memora
+ * @param {string[] | null} accountIds - Members
  * @return {Promise<void>} - Sent
  */
 

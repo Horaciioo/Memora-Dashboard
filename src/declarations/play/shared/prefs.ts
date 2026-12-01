@@ -14,7 +14,7 @@ export interface PlayPrefSpec {
   initial: boolean
 }
 
-// Time bar, shared by the games that draw one in their HUD
+// Time bar
 export const PLAY_CLOCK_PREF: PlayPrefSpec = {
   key: 'clock',
   label: 'Barre de temps',

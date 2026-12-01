@@ -13,7 +13,7 @@ import {
 import type { NavalRuleName } from '@/declarations/play/naval/settings'
 
 /**
- * Choices of a naval battle, read only
+ * Choices of a naval battle
  * @param {Object} props - Drawer
  * @param {boolean} props.open - Shown
  * @param {() => void} props.onClose - Close

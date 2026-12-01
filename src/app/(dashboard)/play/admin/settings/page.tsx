@@ -11,7 +11,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 export const metadata: Metadata = { title: PLAY_CONFIG_COPY.titleSettings }
 
 /**
- * Play administration: room settings
+ * Play admin room settings
  * @return {Promise<JSX.Element>} - Settings page
  */
 

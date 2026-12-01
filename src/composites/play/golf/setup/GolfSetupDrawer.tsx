@@ -39,7 +39,7 @@ const CEILINGS = [
 ]
 
 /**
- * Game, powers & rules of a golf game, format & course are voted at launch
+ * Game
  * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */

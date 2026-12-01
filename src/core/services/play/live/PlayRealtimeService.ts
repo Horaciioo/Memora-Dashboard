@@ -70,7 +70,7 @@ export const PLAY_REALTIME_TOPICS: RealtimeTopic[] = [
   playTopic(
     (topic) => topic === PLAY_TOPICS.lobbies,
     (topic, connection) => {
-      // Signals, & the members standing in Play
+      // Signals
       const stopSignals = forwardTopic(topic, connection)
       const leavePresence = joinPresence(topic, connection)
 
@@ -102,7 +102,7 @@ export const PLAY_REALTIME_TOPICS: RealtimeTopic[] = [
  */
 
 export const PLAY_REALTIME_REQUESTS: Record<string, RealtimeRequest> = {
-  // A move without the HTTP round of auth
+  // Move without HTTP auth round
   [REALTIME_OPS.playAct]: async (session, data) => {
     requirePlay(session)
     if (isSimulated(session)) throw forbidden(VIEW_COPY.simulatedBlocked)

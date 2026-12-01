@@ -10,9 +10,9 @@ import type { LiveEmotes } from '@/types/live/chat'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Emotes of Twitch & of the live's channel
- * @param {string | null} liveId - Live, none off a real live
- * @return {{ emotes: LiveEmotes | null }} - Emotes, null while loading or unavailable
+ * Twitch & live channel emotes
+ * @param {string | null} liveId - Live
+ * @return {{ emotes: LiveEmotes | null }} - Emotes
  */
 
 export const useLiveEmotes = (liveId: string | null) => {
@@ -20,7 +20,7 @@ export const useLiveEmotes = (liveId: string | null) => {
     queryKey: QUERY_KEYS.liveEmotes(liveId ?? ''),
     queryFn: ({ signal }) => apiGet<LiveEmotes>(API_ROUTES.liveEmotes(liveId ?? ''), signal),
     enabled: liveId !== null,
-    // Kept as long as the server keeps them
+    // Kept while server keeps
     staleTime: LIVE_SETTINGS.emoteCacheSeconds * SECOND_MS,
     retry: false,
   })

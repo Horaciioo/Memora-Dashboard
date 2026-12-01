@@ -8,7 +8,7 @@ import { cookieName } from '@/utils/constants/access/cookies'
 export const INTEGRATION_TICKET_COOKIE = cookieName('integrationClaim')
 
 /**
- * What the integration flow carries between the link
+ * What integration flow carries
  * @typedef {Object} IntegrationTicket
  * @property {string} token - Link the ticket belongs to
  * @property {string} [claimId] - Identity resolved by the callback
@@ -29,7 +29,7 @@ export const packTicket = (ticket: IntegrationTicket): string =>
   Buffer.from(JSON.stringify(ticket)).toString('base64url')
 
 /**
- * Read a ticket back from its cookie
+ * Ticket read back from cookie
  * @param {string | undefined} packed - Cookie value
  * @return {IntegrationTicket | null} - Ticket
  */

@@ -19,7 +19,7 @@ const CLEARS = new Set(['aucun', 'aucune', 'rien', 'vide', 'non', 'personne'])
 const propOf = (key: string) => TASK_PROPS.find((prop) => prop.key === key)!
 
 /**
- * Step after a property, the queue of a file or the menu
+ * Step after a property
  * @param {ScenarioContext} context - Member & data
  * @return {string} - Step
  */
@@ -28,11 +28,11 @@ const back = (context: { data: Record<string, string> }): string =>
   context.data.mode === 'queue' ? 'nextProp' : 'menu'
 
 /**
- * Write one change, then on to the next property
+ * Write one change
  * @param {ScenarioContext} context - Member & data
  * @param {Record<string, unknown>} change - Values replaced
- * @param {string} [next] - Step after, the queue or the menu by default
- * @return {Promise<ScenarioMove>} - Done, or why not
+ * @param {string} [next] - Step after
+ * @return {Promise<ScenarioMove>} - Done
  */
 
 const apply = async (
@@ -59,7 +59,7 @@ const apply = async (
 }
 
 /**
- * Ask the property the way its kind needs
+ * Ask property by its kind
  * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Its question
  */
@@ -81,7 +81,7 @@ export const askProp: ScenarioStep = async (context) => {
   const options = optionsOf(file, prop.key)
   const line = fillTemplate(COPY.pickAsk, { field: prop.label.toLowerCase() })
 
-  // A long list is searched, a short one is shown
+  // A long list is searched
   if (options.length > ASSISTANT_SETTINGS.maxChoices) {
     return { say: [COPY.pickSearch], ask: { kind: 'search' }, next: 'propFind' }
   }
@@ -95,10 +95,10 @@ export const askProp: ScenarioStep = async (context) => {
 }
 
 /**
- * A text typed, the title cannot be emptied
+ * A text typed
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
- * @return {Promise<ScenarioMove>} - Done, or asked again
+ * @return {Promise<ScenarioMove>} - Done
  */
 
 export const propText: ScenarioStep = async (context, answer) => {
@@ -115,7 +115,7 @@ export const propText: ScenarioStep = async (context, answer) => {
  * A day typed in words
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
- * @return {Promise<ScenarioMove>} - Done, or asked again
+ * @return {Promise<ScenarioMove>} - Done
  */
 
 export const propDate: ScenarioStep = async (context, answer) => {
@@ -131,10 +131,10 @@ export const propDate: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * Look an option up in a long list
+ * Look option up in long list
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
- * @return {Promise<ScenarioMove>} - Hits to pick, or another try
+ * @return {Promise<ScenarioMove>} - Hits to pick
  */
 
 export const propFind: ScenarioStep = async (context, answer) => {
@@ -167,7 +167,7 @@ export const propPick: ScenarioStep = async (context, answer) =>
   apply(context, { [context.data.prop]: answer?.value || null })
 
 /**
- * Creators of the task, to remove or to add to
+ * Creators of the task
  * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Choices
  */
@@ -212,10 +212,10 @@ export const multiAnswer: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * Look a creator up among those the member may pick
+ * Look creator up among picks
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
- * @return {Promise<ScenarioMove>} - Hits to pick, or another try
+ * @return {Promise<ScenarioMove>} - Hits to pick
  */
 
 export const multiFind: ScenarioStep = async (context, answer) => {

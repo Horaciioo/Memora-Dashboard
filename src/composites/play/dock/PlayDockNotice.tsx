@@ -9,7 +9,7 @@ import { PLAY_DOCK } from '@/declarations/ui/variants'
 import type { PlayNoticeView } from '@/types/games/play/notices'
 
 /**
- * Row of a news: one main gesture & the way out
+ * News row gesture & exit
  * @param {Object} props - Row
  * @param {PlayNoticeView} props.notice - News
  * @return {JSX.Element}

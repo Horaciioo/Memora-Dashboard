@@ -9,7 +9,7 @@ import { COURSE_FLOAT } from '@/declarations/ui/variants/courses/lessons/float'
 
 export const COURSE_TOUR = {
   root: 'course-wide flex flex-col gap-5 py-12',
-  // Instructions heading the list they are about, on a panel
+  // Instructions heading their list
   intro: `${COURSE_PANEL} p-4 text-sm leading-relaxed`,
   layout: 'grid grid-cols-1 gap-5 lg:grid-cols-[18rem_minmax(0,1fr)]',
   list: 'flex flex-col gap-0.5',
@@ -18,9 +18,9 @@ export const COURSE_TOUR = {
   stopDot: 'h-2 w-2 shrink-0 rounded-full bg-[var(--color-border-strong)] transition-colors',
   stopDotActive: 'bg-[var(--color-brand-600)]',
   stage: `relative min-w-0 lg:self-center ${COURSE_FLOAT}`,
-  // List of parts & the words of the lit one, beside the view
+  // Parts list & lit word
   side: 'flex flex-col gap-4 lg:justify-center',
-  // Keeps the room of the note so the list never moves when it shows
+  // Keeps note room so list stays
   noteSpace: 'hidden min-h-32 lg:block',
   note: `flex min-h-32 flex-col gap-2 ${COURSE_PANEL} p-4`,
   noteTitle: PROPERTY_LABEL,

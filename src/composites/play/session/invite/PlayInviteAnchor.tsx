@@ -10,7 +10,7 @@ import { PLAY_INVITE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 export interface PlayInviteAnchorProps extends Omit<PlayInvitePickerProps, 'onDone'> {
-  // Trigger, told how to open the picker
+  // Trigger
   trigger: (toggle: () => void, isOpen: boolean) => ReactNode
   // Picker already open on arrival
   isOpenAtStart?: boolean
@@ -19,7 +19,7 @@ export interface PlayInviteAnchorProps extends Omit<PlayInvitePickerProps, 'onDo
 }
 
 /**
- * Any trigger opening the invite picker under it
+ * Trigger opening invite picker
  * @param {PlayInviteAnchorProps} props - Trigger & picker props
  * @return {JSX.Element}
  */

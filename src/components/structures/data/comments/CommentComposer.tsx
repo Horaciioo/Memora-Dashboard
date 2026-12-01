@@ -12,7 +12,7 @@ import { COMMENT_COMPOSER } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 import { formatMention } from '@/utils/format/chat/mentions'
 
-// Handle being typed right before the caret, a bare at sign included, up to two words
+// Handle typed right before caret
 const QUERY_PATTERN = /(^|\s)@([\p{L}\p{N}._-]*(?:\s[\p{L}\p{N}._-]*)?)$/u
 
 export interface CommentComposerProps {
@@ -25,7 +25,7 @@ export interface CommentComposerProps {
 }
 
 /**
- * Plain text area opened under a thread: markdown as written, members mentioned by typing @
+ * Plain text area under a thread
  * @param {number} [maxLength] - Longest remark
  * @param {boolean} isSaving - Request in flight
  * @param {string} [error] - Rejection of the body
@@ -48,7 +48,7 @@ export const CommentComposer = ({
 
   const matches = useMentionable(query ? query.text : null)
 
-  // A second word that names nobody is plain prose
+  // Second word naming nobody is prose
   const isOpen = query !== null && (matches.length > 0 || !query.text.includes(' '))
 
   const readQuery = (text: string, caret: number) => {

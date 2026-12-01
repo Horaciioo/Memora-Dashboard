@@ -21,9 +21,9 @@ import type { FieldDefinition, FieldIssue, FieldValue, FormValues } from '@/type
  * @property {string} label - Step caption
  * @property {FieldDefinition[]} [fields] - Declarations rendered by the form engine
  * @property {ReactNode} [render] - Body drawn by the caller
- * @property {(goTo: (id: string) => void) => ReactNode} [renderWith] - Body drawn by the caller, able to send the person back to a step
+ * @property {(goTo: (id: string) => void) => ReactNode} [renderWith] - Caller-drawn body with back link
  * @property {ReactNode} [notice] - Standing message drawn under the body
- * @property {boolean} [blocked] - Holds the step whatever its fields say
+ * @property {boolean} [blocked] - Holds the step whatever fields say
  */
 
 export interface WizardStep {
@@ -64,7 +64,7 @@ export interface FormWizardProps {
  * @param {string} previousLabel - Caption of the backward move
  * @param {string} submitLabel - Caption of the last move
  * @param {boolean} [disabled] - Blocks every control
- * @param {boolean} [isLoading] - Shows the loader on the last move
+ * @param {boolean} [isLoading] - Loader on the last move
  * @param {string} [idPrefix] - Namespace of the generated identifiers
  * @return {JSX.Element}
  */
@@ -85,7 +85,7 @@ export const FormWizard = ({
 }: FormWizardProps) => {
   const [index, setIndex] = useState(0)
 
-  // A rejection always shows on the step that carries the field it belongs to
+  // Rejection shows on its own step
   const rejected = useMemo(() => {
     if (issues.length === 0) return null
 
@@ -118,7 +118,7 @@ export const FormWizard = ({
     id: entry.id,
     label: entry.label,
     state: stateOf(position),
-    // Only a step already cleared is walkable backwards
+    // Cleared step walkable backwards
     ...(position < current ? { onClick: () => setIndex(position) } : {}),
   }))
 

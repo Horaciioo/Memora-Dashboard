@@ -1,7 +1,7 @@
 import { pathToFileURL } from 'node:url'
 import { prisma, FIXTURE_PREFIX } from './lib/client.ts'
 
-// Only rows whose identifier carries the fixture prefix
+// Only rows with the fixture prefix
 const OWN = { id: { startsWith: FIXTURE_PREFIX } }
 
 /**

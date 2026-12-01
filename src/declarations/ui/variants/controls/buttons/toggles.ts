@@ -15,7 +15,7 @@ export const SEGMENTED_STYLES = {
 } as const
 
 /**
- * Segmented switch of Memora Play: one nested group, the pick lifted
+ * Memora Play segmented switch
  * @type {Record<string, string>}
  */
 
@@ -23,7 +23,7 @@ export const SEGMENTED_PLAY = {
   group: 'flex w-full items-center gap-1 rounded-[var(--radius-lg)] bg-play-nest p-1',
   option:
     'min-h-10 flex-1 rounded-[var(--radius-md)] px-3 py-1.5 text-center text-sm font-bold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-[var(--play-key)]',
-  // Phone: equal cells, glyph over the label. From md: hugs its content, glyph beside the label
+  // Phone equal cells glyph over label
   groupInline: 'grid w-full auto-cols-fr grid-flow-col md:flex md:w-fit md:max-w-full',
   optionInline:
     'inline-flex min-w-0 flex-col items-center justify-center gap-1 md:flex-row md:gap-2 md:px-5',
@@ -58,7 +58,7 @@ export const TOGGLE_STYLES = {
 } as const
 
 /**
- * Tri-state switch styles — one track holding a denied
+ * Tri-state switch styles
  * @type {Record<string, string>}
  */
 

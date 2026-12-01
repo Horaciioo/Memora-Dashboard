@@ -14,10 +14,10 @@ export interface LogoutButtonProps {
 }
 
 /**
- * Ends the session through a plain form
+ * Ends session through plain form
  * @param {ButtonVariant} [variant] - Visual weight
  * @param {string} [className] - Extra classes merged onto the button
- * @param {boolean} [iconOnly] - Renders a borderless glyph instead of the labelled button
+ * @param {boolean} [iconOnly] - Borderless glyph instead of button
  * @return {JSX.Element} - Form & sign-out button
  */
 

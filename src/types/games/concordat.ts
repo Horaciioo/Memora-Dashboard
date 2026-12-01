@@ -30,7 +30,7 @@ import type {
  */
 
 export interface ConcordatProvince {
-  // From one, zero is the sea
+  // From one
   id: number
   name: string
   resource: ConcordatResourceName
@@ -41,7 +41,7 @@ export interface ConcordatProvince {
 }
 
 /**
- * Generated map, tile arrays are row-major
+ * Generated map
  * @typedef {Object} ConcordatMap
  */
 
@@ -52,9 +52,9 @@ export interface ConcordatMap {
   style: ConcordatStyleName
   terrain: Uint8Array
   province: Uint16Array
-  // Index is the province id minus one
+  // Index is province id minus one
   provinces: ConcordatProvince[]
-  // Fair start tiles, best spread first
+  // Fair start tiles
   starts: number[]
 }
 
@@ -66,12 +66,12 @@ export interface ConcordatMap {
 export type ConcordatChokepoints = Record<ConcordatChokeKind, number[]>
 
 /**
- * Nation in play, index is the id minus one
+ * Nation in play
  * @typedef {Object} ConcordatPlayerState
  */
 
 export interface ConcordatPlayerState {
-  // From one, same byte as the owner layer
+  // From one
   id: number
   // Null for a bot
   accountId: string | null
@@ -79,31 +79,31 @@ export interface ConcordatPlayerState {
   troops: number
   gold: number
   tiles: number
-  // Gold per second of the terrain held
+  // Gold per second of held terrain
   income: number
   provincesHeld: number
   // 0 to 100
   stability: number
-  // Tile, minus one once lost
+  // Tile
   capital: number
   start: number
   protectedUntil: number
   eliminatedAt: number
-  // Border tiles, rebuilt from the owner layer
+  // Border tiles
   front: Set<number>
-  // Human seat, real country or wild tribe
+  // Human seat
   kind: ConcordatPowerName
-  // Shown name of a country or tribe, empty for a seat
+  // Country or tribe name
   name: string
-  // Packed RGB, zero for the palette
+  // Packed RGB
   color: number
-  // Shares of the troop ceiling, growth & income
+  // Shares of the troop ceiling
   capShare: number
   growthShare: number
   goldShare: number
-  // Bot level of a country, absent otherwise
+  // Bot level of a country
   level?: ConcordatBotLevelName
-  // Tick a tribe is still to form its first land, absent once formed
+  // Tribe forming first land
   spawnAt?: number
 }
 
@@ -115,20 +115,20 @@ export interface ConcordatPlayerState {
 export interface ConcordatCorps {
   id: number
   owner: number
-  // Player id, zero for free land
+  // Player id
   target: number
   troops: number
   // Fraction of the next tile
   progress: number
-  // Share of the reserve sent, 0 to 1, sets the pace
+  // Share of the reserve sent
   drive?: number
-  // End tick of a feint, absent on a real push
+  // End tick of a feint
   feint?: number
   // Tile the push heads for
   aim?: number
-  // Province the push works on, it stops once whole
+  // Province the push works on
   zone?: number
-  // Troops the target put against this push
+  // Target troops against push
   guard?: number
 }
 
@@ -142,7 +142,7 @@ export interface ConcordatEvent {
   kind: ConcordatEventKind
   actor: number
   victim: number
-  // Tile, or a detail code for treaties & buildings
+  // Tile
   tile: number
 }
 
@@ -157,9 +157,9 @@ export interface ConcordatBuilding {
   kind: ConcordatBuildingKind
   level: number
   tile: number
-  // Tick when it works, later than now while built or repaired
+  // Tick when it works
   readyAt: number
-  // Tick a battery is ready to fire again
+  // Battery ready to fire again
   coolAt?: number
 }
 
@@ -176,19 +176,19 @@ export interface ConcordatShip {
   tile: number
   // Sea tiles still to cross
   path: number[]
-  // Troops aboard, zero for a warship
+  // Troops aboard
   troops: number
-  // Land tile to land on, minus one for a warship
+  // Land tile to land on
   landing: number
-  // Ticks a warship may stay without a port
+  // Warship may stay without a port
   ttl: number
   // Building id of the home port
   port: number
   // Fraction of the next tile crossed
   progress: number
-  // Port building a cargo ship sails to
+  // Port a cargo ship sails to
   dest?: number
-  // Warship health, kills & veteran rank, tick it may fire again, heading home to heal
+  // Warship health
   hp?: number
   kills?: number
   vet?: number
@@ -197,7 +197,7 @@ export interface ConcordatShip {
 }
 
 /**
- * Nation marked as the one to hit, seen by the allies of the marker
+ * Nation marked as the target
  * @typedef {Object} ConcordatTargetMark
  */
 
@@ -210,7 +210,7 @@ export interface ConcordatTargetMark {
 }
 
 /**
- * Emoji thrown at one nation or at everyone
+ * Emoji thrown at a nation
  * @typedef {Object} ConcordatEmoji
  */
 
@@ -223,19 +223,19 @@ export interface ConcordatEmoji {
 }
 
 /**
- * Trade ban of one nation against another
+ * Trade ban between two nations
  * @typedef {Object} ConcordatEmbargo
  */
 
 export interface ConcordatEmbargo {
   from: number
   to: number
-  // End tick, zero for a ban held until lifted
+  // End tick
   until: number
 }
 
 /**
- * Tie between two nations, a is the lower id
+ * Tie between two nations
  * @typedef {Object} ConcordatRelation
  */
 
@@ -244,11 +244,11 @@ export interface ConcordatRelation {
   b: number
   kind: ConcordatTieKind
   since: number
-  // End tick, zero when open
+  // End tick
   until: number
-  // Tick a announced break takes effect, zero when none
+  // Tick a announced break takes effect
   breakAt: number
-  // Tick of the last reinforcements sent by the lower & by the higher nation
+  // Last reinforcements sent by both nations
   aidA?: number
   aidB?: number
 }
@@ -283,18 +283,18 @@ export interface ConcordatRoute {
   buildingB: number
   kind: ConcordatRouteKind
   since: number
-  // Sea tiles crossed, empty on land
+  // Sea tiles crossed
   path: number[]
   // Straight length in tiles
   length: number
   // War or blockade stops the income
   isCut: boolean
-  // Born of an alliance, ends with it
+  // Born of an alliance
   isAlliance?: boolean
 }
 
 /**
- * Effects of the buildings of one nation
+ * Effects of a nation buildings
  * @typedef {Object} ConcordatEffects
  */
 
@@ -308,22 +308,22 @@ export interface ConcordatEffects {
   ships: number
   // Fortresses at work
   fortresses: { tile: number; radius: number; defense: number }[]
-  // Trade income of this tick, gold per second
+  // Trade income of this tick
   trade: number
-  // Factor on the earnings, one when untouched
+  // Factor on the earnings
   income: number
-  // Added to the defense factor of every tile
+  // Defense factor per tile
   defense: number
-  // Share of missiles stopped near the nation
+  // Missiles stopped near a nation
   intercept: number
   shipSpeed: number
   trustGain: number
-  // Added to the blockade reach of warships
+  // Added to blockade reach of warships
   blockade: number
   // Share of the land upkeep spared
   upkeepCut: number
   canFeint: boolean
-  // Gold per second lost to marked ground
+  // Gold per second lost
   malus: number
 }
 
@@ -333,9 +333,9 @@ export interface ConcordatEffects {
  */
 
 export interface ConcordatTech {
-  // Tiers reached, in path order
+  // Tiers reached
   levels: number[]
-  // Path being researched, minus one when idle
+  // Path being researched
   path: number
   // Tick the research ends
   readyAt: number
@@ -351,20 +351,20 @@ export interface ConcordatStrike {
   owner: number
   kind: ConcordatStrikeKind
   tile: number
-  // Silo tile, absent on older saves
+  // Silo tile
   from?: number
   launchedAt: number
   impactAt: number
-  // Battery tile of the last interceptor fired, minus one when none
+  // Battery of the last interceptor fired
   by?: number
   // Tick the last interceptor left
   shotAt?: number
-  // Tick the strike is shot down, zero when it flies on
+  // Tick the strike is shot down
   killAt?: number
 }
 
 /**
- * Aircraft of a nation: a helicopter on guard or a fighter on a sortie
+ * Helicopter guard or fighter
  * @typedef {Object} ConcordatAircraft
  */
 
@@ -377,10 +377,10 @@ export interface ConcordatAircraft {
   // Guard tile or target tile
   tile: number
   launchedAt: number
-  // Tick it is back on the ground
+  // Tick back on ground
   until: number
   hp: number
-  // Last shot taken & the tile it came from, minus one when none
+  // Last shot & its tile
   shotAt: number
   shotFrom: number
   // Fighter strafed already
@@ -388,7 +388,7 @@ export interface ConcordatAircraft {
 }
 
 /**
- * Scar left on the ground by a fight
+ * Scar left by a fight
  * @typedef {Object} ConcordatScar
  */
 
@@ -400,7 +400,7 @@ export interface ConcordatScar {
 }
 
 /**
- * Marked ground, a fallout or a disaster
+ * Marked ground
  * @typedef {Object} ConcordatZone
  */
 
@@ -426,7 +426,7 @@ export interface ConcordatArms {
 }
 
 /**
- * World shock announced, then applied, then over
+ * World shock announced
  * @typedef {Object} ConcordatShock
  */
 
@@ -434,9 +434,9 @@ export interface ConcordatShock {
   kind: ConcordatWorldKind
   // Nations touched
   targets: number[]
-  // Province for a revolt, zero otherwise
+  // Province for a revolt
   province: number
-  // Centre of a disaster zone, minus one otherwise
+  // Centre of a disaster zone
   tile: number
   zone: ConcordatZoneKind
   startsAt: number
@@ -450,7 +450,7 @@ export interface ConcordatShock {
  */
 
 export interface ConcordatWorld {
-  // Tick of the next draw, zero before the first
+  // Tick of the next draw
   nextAt: number
   active: ConcordatShock | null
   // Nations warned of a collapse
@@ -458,12 +458,12 @@ export interface ConcordatWorld {
 }
 
 /**
- * Nation, or team, holding the map
+ * Nation
  * @typedef {Object} ConcordatDomination
  */
 
 export interface ConcordatDomination {
-  // Side key, zero when nobody
+  // Side key
   side: number
   since: number
 }
@@ -492,7 +492,7 @@ export interface ConcordatState {
   pickEnd: number
   endTick: number
   protectionTicks: number
-  // Troops of a seat once the game opens
+  // Seat troops at game open
   startTroops: number
   rng: number
   owner: Uint8Array
@@ -504,23 +504,23 @@ export interface ConcordatState {
   events: ConcordatEvent[]
   // Tiles changed since the last drain
   changed: number[]
-  // Ids of buildings, ships, offers & routes
+  // Ids of buildings
   nextId: number
   buildings: ConcordatBuilding[]
   ships: ConcordatShip[]
   relations: ConcordatRelation[]
   offers: ConcordatOffer[]
   routes: ConcordatRoute[]
-  // Public credit per player, index is the id minus one
+  // Public credit per player
   trust: number[]
-  // Trade bans, & the tick each traitor mark ends, index is the id minus one
+  // Trade bans
   embargoes: ConcordatEmbargo[]
   traitors: number[]
-  // Multi-warhead missiles launched so far in the game
+  // Multi-warhead missiles launched so far
   mirvs: number
   targets: ConcordatTargetMark[]
   emojis: ConcordatEmoji[]
-  // Rebuilt every tick from the buildings, never stored
+  // Rebuilt every tick from the buildings
   effects: ConcordatEffects[]
   // Territory over time & every journal line
   history: ConcordatSample[]
@@ -528,13 +528,13 @@ export interface ConcordatState {
   mode: ConcordatModeName
   // Weapons allowed in this game
   weapons: ConcordatWeaponName[]
-  // Temper of the AI powers, normal when missing
+  // Temper of the AI powers
   temper?: ConcordatDifficultyName
-  // Teams drawn at the start, zero when none
+  // Teams drawn at the start
   teamCount: number
-  // Team of each nation, zero for none, index is the id minus one
+  // Team of each nation
   teams: number[]
-  // Tick of the next team draw, zero when fixed
+  // Tick of the next team draw
   nextDrawAt: number
   techs: ConcordatTech[]
   strikes: ConcordatStrike[]
@@ -544,7 +544,7 @@ export interface ConcordatState {
   arms: ConcordatArms[]
   world: ConcordatWorld
   domination: ConcordatDomination
-  // Slow parts changed since the last diff
+  // Slow parts changed since last diff
   isSystemsDirty: boolean
   isOffersDirty: boolean
 }
@@ -565,7 +565,7 @@ export type ConcordatIntent =
       silo: number
       tile: number
       heavy: boolean
-      // Shell or rocket from a battery, missing for a silo missile
+      // Shell or rocket from a battery
       weapon?: ConcordatLaunchWeapon
     }
   | { kind: 'sortie'; playerId: number; base: number; tile: number; air: ConcordatAirKind }
@@ -595,32 +595,32 @@ export type ConcordatIntent =
   | { kind: 'emoji'; playerId: number; to: number; emoji: number }
 
 /**
- * How one bot plays, level & personality merged
+ * How one bot plays
  * @typedef {Object} ConcordatBotProfile
  */
 
 export interface ConcordatBotProfile {
   level: ConcordatBotLevelName
   personality: ConcordatBotPersonalityName
-  // Seconds between two decisions, min then max
+  // Seconds between two decisions
   thinkSeconds: number[]
-  // Share of troops sent on free land & on a rival
+  // Troops on free & rival land
   freePercent: number
   attackPercent: number
-  // Troops needed over the rival's before attacking
+  // Rival troops needed before attack
   needRatio: number
   // Share of troops kept home
   reserve: number
-  // Share of the troop ceiling that wakes a push
+  // Troop ceiling waking a push
   trigger: number
   maxBuildings: number
-  // 1 when it researches, sails, betrays or reads opportunities
+  // 1 when it researches
   researches: number
   answers: number
   betrays: number
   sails: number
   opportunity: number
-  // Ports it raises, warships it keeps
+  // Ports it raises
   ports: number
   warships: number
   build: ConcordatBuildingKind[]

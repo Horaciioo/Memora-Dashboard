@@ -1,7 +1,7 @@
 import { MANAGEMENT_BASE } from '@/declarations/management/pages'
 import { BLOCK_HASH_PREFIX } from '@/declarations/pages/editor'
 
-// Opens the picker on a fresh table
+// Picker opens on fresh table
 export const PLAY_INVITE_QUERY = 'invite'
 
 /**
@@ -38,9 +38,9 @@ export const ROUTES = {
   liveCreatorReport: (id: string) => `/lives/${id}/creator-report`,
   calendar: '/calendar',
   calendarEvent: (id: string) => `/calendar?event=${id}`,
-  // Calendar opened on the form of a template
+  // Calendar opens on template form
   calendarNew: (preset: string) => `/calendar?template=${preset}`,
-  // Grid opened on a day, optionally on one calendar only
+  // Grid opened on a day
   calendarDay: (day: string, layer?: string) =>
     `/calendar?day=${day}${layer ? `&layer=${layer}` : ''}`,
   trainings: '/trainings',
@@ -129,7 +129,7 @@ export const ROUTES = {
 } as const
 
 /**
- * Query flag naming the course just finished
+ * Query flag for finished course
  * @type {string}
  */
 

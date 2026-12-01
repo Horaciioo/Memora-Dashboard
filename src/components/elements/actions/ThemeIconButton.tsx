@@ -10,7 +10,7 @@ export interface ThemeIconButtonProps {
 }
 
 /**
- * One glyph showing the theme in force, a click moves on to the next one
+ * One glyph showing the theme
  * @param {string} [className] - Extra classes
  * @return {JSX.Element}
  */

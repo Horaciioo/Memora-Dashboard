@@ -58,7 +58,7 @@ export const AuthProvider = ({ children, initialSession }: AuthProviderProps) =>
   const permissions = useMemo(() => resolvePermissions(session), [session])
   const auth = useAuth()
 
-  // Every clock time reads in the member's zone
+  // Clock times in member zone
   setActiveZone(session?.timezone)
 
   const value = useMemo<AuthContextValue>(

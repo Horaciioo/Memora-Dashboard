@@ -11,8 +11,8 @@ import type { PlayCardView } from '@/types/games/play/profile'
 const STALE_MS = 15000
 
 /**
- * Card of a player, read when opened
- * @param {string | null} accountId - Player, none keeps it closed
+ * Card of a player
+ * @param {string | null} accountId - Player
  * @return {{ card: PlayCardView | undefined, isFailed: boolean }} - Card & failure
  */
 

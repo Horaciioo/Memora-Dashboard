@@ -21,7 +21,7 @@ import type {
 /**
  * Host choices of a Concordat game
  * @typedef {Object} ConcordatGameSettings
- * @property {number | null} seed - Map seed, null for a draw at launch
+ * @property {number | null} seed - Map seed
  */
 
 export interface ConcordatGameSettings {
@@ -31,7 +31,7 @@ export interface ConcordatGameSettings {
   difficulty: ConcordatDifficultyName
   durationMinutes: number
   protectionMinutes: number
-  // Displayed troops of each seat at the start
+  // Displayed troops of each seat
   startTroops: number
   mode: ConcordatModeName
   teams: number
@@ -62,7 +62,7 @@ export const concordatDefaults = (): ConcordatGameSettings => ({
 })
 
 /**
- * Stored settings, typed
+ * Stored settings
  * @param {Prisma.JsonValue} stored - Stored settings
  * @return {ConcordatGameSettings} - Settings
  */
@@ -72,11 +72,11 @@ export const concordatSettingsOf = (stored: Prisma.JsonValue): ConcordatGameSett
   ...(stored as Partial<ConcordatGameSettings> | null),
 })
 
-// One of the allowed values, else the current one
+// One of the allowed values
 const pickOne = <T extends string>(asked: unknown, allowed: readonly T[], current: T): T =>
   allowed.includes(asked as T) ? (asked as T) : current
 
-// Unlimited, else a length within the range
+// Unlimited
 const readDuration = (asked: number | undefined, current: number): number =>
   asked === CONCORDAT_SETTINGS.unlimited
     ? asked
@@ -102,7 +102,7 @@ export const readConcordatSettings = (
   const size = pickOne(raw.size, CONCORDAT_SETTINGS.sizes, current.size)
   const settings: ConcordatGameSettings = {
     size,
-    // A region must fit the size, else a draw
+    // A region must fit the size
     style: pickOne(
       raw.style,
       concordatStyleChoicesOf(size),
@@ -126,7 +126,7 @@ export const readConcordatSettings = (
     weapons: Array.isArray(raw.weapons)
       ? CONCORDAT_WEAPONS.filter((weapon) => (raw.weapons as unknown[]).includes(weapon))
       : current.weapons,
-    // An empty seed asks for a draw
+    // Empty seed asks for draw
     seed:
       'seed' in raw
         ? seed !== undefined && seed >= 0 && seed <= MAX_SEED

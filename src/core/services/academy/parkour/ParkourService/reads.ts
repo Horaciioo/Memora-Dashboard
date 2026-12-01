@@ -24,7 +24,7 @@ import {
 } from '@/core/services/academy/parkour/ParkourService/shared'
 
 /**
- * Read where a junior stands on the parkour
+ * Read junior parkour position
  * @param {string} juniorId - Junior identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<ParkourView>} - Parkour view
@@ -90,7 +90,7 @@ export interface ParkourStanding {
 }
 
 /**
- * Phase of every running junior matching a filter
+ * Running junior phases by filter
  * @param {Prisma.AcademyJuniorWhereInput} where - Juniors concerned
  * @return {Promise<ParkourStanding[]>} - Standings
  */

@@ -1,5 +1,5 @@
 /**
- * What a stored Discord identifier points at
+ * What a Discord identifier points at
  * @type {Record<string, string>}
  */
 

@@ -3,7 +3,7 @@
 import { useCallback } from 'react'
 
 /**
- * Publishes a box height as a CSS variable on its stage, so siblings can stack on it
+ * Box height as CSS variable
  * @param {string} name - Variable name
  * @return {(node: HTMLElement | null) => void} - Box ref
  */

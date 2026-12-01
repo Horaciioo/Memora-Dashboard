@@ -8,7 +8,7 @@ import { ConcordatBotLevels } from '@/utils/constants/games/concordat'
 
 const { bots, weapons } = CONCORDAT
 
-// Border tile of a rival picked by a roll between 0 & 1
+// Border tile of rival by roll
 const borderTileOf = (front: Set<number>, roll: number): number => {
   let remaining = Math.floor(roll * front.size)
   for (const tile of front) {
@@ -19,7 +19,7 @@ const borderTileOf = (front: Set<number>, roll: number): number => {
 }
 
 /**
- * A missile on the border of the strongest rival, once the bot is rich & has a silo ready
+ * Missile on strongest rival border
  * @param {ConcordatBotContext} context - Decision
  * @return {ConcordatIntent[]} - Commands
  */

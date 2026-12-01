@@ -18,9 +18,9 @@ import type { FieldIssue, FieldValue, FormValues } from '@/types/content/forms'
  * @property {string} title - Heading over the box
  * @property {EditableEntry[]} [entries] - Properties edited in place
  * @property {ReactNode} [node] - Free content under the properties
- * @property {ReactNode} [side] - Frameless panel beside the box, as tall as it
+ * @property {ReactNode} [side] - Frameless panel beside the box
  * @property {string} [className] - Classes of the section
- * @property {boolean} [inline] - Properties three to a line from md
+ * @property {boolean} [inline] - Properties three to a line
  */
 
 export interface FileOverviewGroup {
@@ -35,7 +35,7 @@ export interface FileOverviewGroup {
 
 export interface FileOverviewProps {
   entries?: EditableEntry[]
-  // One box per group, the single informations box when absent
+  // One box per group
   groups?: FileOverviewGroup[]
   values: FormValues
   issues: FieldIssue[]
@@ -44,18 +44,18 @@ export interface FileOverviewProps {
   // Written in place under the grid
   description?: {
     id: string
-    // Heading over the text, the generic one when absent
+    // Heading over the text
     label?: string
     value: string
     maxLength?: number
     onCommit: (value: string) => Promise<boolean>
   }
-  // Sections laid after the box, as wide as the box when a panel sits beside it
+  // Sections laid after the box
   children?: ReactNode
 }
 
 /**
- * Overview of a session file: its properties edited in place, then the people around it
+ * Session file overview edited in place
  * @param {EditableEntry[]} [entries] - Properties in display order
  * @param {FileOverviewGroup[]} [groups] - Boxes replacing the single one
  * @param {FormValues} values - Current values
@@ -81,7 +81,7 @@ export const FileOverview = ({
     { id: 'main', title: SESSION_FILE_COPY.informations, entries: entries ?? [] },
   ]
 
-  // One beside-panel makes every box share the same column
+  // One beside-panel aligns every box
   const hasSide = boxes.some((box) => box.side)
 
   return (

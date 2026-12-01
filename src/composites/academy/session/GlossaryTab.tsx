@@ -1,7 +1,7 @@
 import { GlossaryBoard } from '@/composites/academy/GlossaryBoard'
 
 /**
- * Lexicon of the academy, one tab among the session's
+ * Lexicon of the academy
  * @return {JSX.Element}
  */
 

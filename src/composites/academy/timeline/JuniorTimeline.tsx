@@ -12,7 +12,7 @@ import { TIMELINE_COPY } from '@/declarations/academy/timeline'
 import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 
 /**
- * Journey of the junior cut into periods, the gestures sitting in the moment in course
+ * Junior journey in periods
  * @return {JSX.Element}
  */
 

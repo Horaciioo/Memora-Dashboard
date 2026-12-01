@@ -18,7 +18,7 @@ const readView = (): CalendarRailView => {
 }
 
 /**
- * Menu shown beside the calendar, kept in the browser
+ * Menu shown beside the calendar
  * @return {[CalendarRailView, (view: CalendarRailView) => void]} - View & its setter
  */
 

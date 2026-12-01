@@ -23,7 +23,7 @@ export default async function AccessPage() {
 
   const { access } = await requirePermission(Permissions.AccessManage)
 
-  // The console opens on whichever creator the rail is already narrowed to
+  // Console opens on narrowed rail creator
   const data = await readAccessConsole(access.isAdmin, await readActiveCreator())
 
   return (

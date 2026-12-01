@@ -70,7 +70,7 @@ const withTable = (
   })
 
 /**
- * Seat everyone, light the first fuse
+ * Seat everyone
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -114,7 +114,7 @@ export const openTable = async (session: EngineSession): Promise<EngineStep> => 
  */
 
 const closeTable = async ({ tx, session, seats, alive }: BombTable): Promise<EngineStep> => {
-  // Survivors first, then the latest out
+  // Survivors first
   const out = seats
     .filter((seat) => seat.eliminatedAt)
     .toSorted((left, right) => left.eliminatedAt!.getTime() - right.eliminatedAt!.getTime())
@@ -157,7 +157,7 @@ const passBomb = async (
 }
 
 /**
- * Fresh fuse for the next player, never under the minimum turn
+ * Fresh fuse for the next player
  * @param {BombTable} table - Locked table
  * @return {Date} - Explosion
  */
@@ -166,7 +166,7 @@ const fuseForNext = ({ settings, now }: BombTable): Date =>
   after(now, Math.max(settings.minTurnSeconds, fuseSeconds(BOMB_SETTINGS.fuseSeconds)))
 
 /**
- * The bomb goes off on the player on turn
+ * Bomb goes off on turn player
  * @param {BombTable} table - Locked table
  * @return {Promise<EngineStep>} - Step
  */
@@ -189,7 +189,7 @@ const blast = async (table: BombTable): Promise<EngineStep> => {
     },
   })
 
-  // Seats as they stand after the blast
+  // Seats as they stand after blast
   const seats = table.seats.map((seat) =>
     seat.id === holder.id ? { ...seat, lives, eliminatedAt: lives > 0 ? null : now } : seat
   )
@@ -214,7 +214,7 @@ const blast = async (table: BombTable): Promise<EngineStep> => {
 }
 
 /**
- * Play every overdue move of the table
+ * Play overdue table moves
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -234,7 +234,7 @@ export const settleTable = (session: EngineSession): Promise<EngineStep> =>
   })
 
 /**
- * Table open to the player on turn
+ * Table open to player on turn
  * @param {BombTable} table - Locked table
  * @param {string} accountId - Player
  * @return {void}
@@ -285,7 +285,7 @@ export const submitWord = (
       return { ...IDLE_STEP, changed: true }
     }
 
-    // Word counted, bonus letters gathered
+    // Word counted
     const seat = table.seats.find((entry) => entry.accountId === accountId)!
     const { letters, isComplete } = gatherLetters(seat.letters, word, settings.bonusAlphabet)
     const isHealed = isComplete && seat.lives < settings.maxLives
@@ -311,7 +311,7 @@ export const submitWord = (
 }
 
 /**
- * Show what the player on turn types
+ * Show what turn player types
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
  * @param {Record<string, unknown>} raw - Body with the text

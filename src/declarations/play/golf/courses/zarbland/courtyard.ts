@@ -2,7 +2,7 @@ import { slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Le Cour des quatre vents: four fans push a ball to the middle where the hole waits
+ * Le Cour four fans
  * @return {GolfHoleLayout} - Hole
  */
 

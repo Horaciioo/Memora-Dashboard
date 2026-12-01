@@ -20,7 +20,7 @@ import { MODVIEW_PROFILES } from '@/declarations/modview/settings/profiles'
 import type { ModViewProfileName } from '@/declarations/modview/settings/profiles'
 import type { ModViewWindow } from '@/types/live/modview'
 
-// One save per seat, kept in this browser
+// One save per seat
 const storageKey = (profile: ModViewProfileName) => `memora:modview:layout:v4:${profile}`
 
 /**
@@ -45,7 +45,7 @@ const readSave = (profile: ModViewProfileName): SavedWorkspace | null => {
   try {
     const raw = window.localStorage.getItem(storageKey(profile))
     const parsed = (raw ? JSON.parse(raw) : null) as Partial<SavedWorkspace> | null
-    // A damaged save is dropped, never drawn
+    // A damaged save is dropped
     if (!isLayout(parsed?.layout) || !Array.isArray(parsed.hidden)) return null
 
     return { layout: parsed.layout, hidden: parsed.hidden.filter((id) => typeof id === 'string') }
@@ -65,12 +65,12 @@ const writeSave = (profile: ModViewProfileName, save: SavedWorkspace): void => {
   try {
     window.localStorage.setItem(storageKey(profile), JSON.stringify(save))
   } catch {
-    // The arrangement simply lasts for the visit
+    // Arrangement lasts for visit
   }
 }
 
 /**
- * Arrangement of the Mod View windows of a seat: placed, sized, folded or hidden, kept in the browser
+ * Mod View window layout kept
  * @param {ModViewProfileName} profile - Seat
  * @param {ModViewWindow[]} available - Windows the platform exposes
  * @return {Object} - Layout & its gestures
@@ -87,7 +87,7 @@ export const useModLayout = (profile: ModViewProfileName, available: ModViewWind
   const [state, setState] = useState<SavedWorkspace>({ layout: starting, hidden: seat.hidden })
   const [isLoaded, setLoaded] = useState(false)
 
-  // The save of this browser takes over, a seat without one starts fresh
+  // Save of this browser takes over
   useEffect(() => {
     const save = readSave(profile)
     /* eslint-disable react-hooks/set-state-in-effect */
@@ -105,7 +105,7 @@ export const useModLayout = (profile: ModViewProfileName, available: ModViewWind
     if (isLoaded) writeSave(profile, state)
   }, [profile, state, isLoaded])
 
-  // Functional edits, a drag fires many in a row
+  // Functional edits
   const edit = useCallback(
     (change: (layout: ModLayout) => ModLayout) =>
       setState((current) => ({ ...current, layout: change(current.layout) })),

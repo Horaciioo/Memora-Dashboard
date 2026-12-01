@@ -2,14 +2,14 @@ import type { SanctionMeasureView } from '@/types/live/sanctions'
 import { SanctionKinds } from '@/utils/constants/live/moderation'
 import type { SanctionKindName } from '@/utils/constants/live/moderation'
 
-// Chatters whose lines are never suggested nor queued
+// Silenced chatters never queued
 export const EXEMPT_BADGES = ['broadcaster', 'moderator', 'bot']
 
-// Category used for a flagged chat line
+// Flagged chat line category
 export const CHAT_FLAG_CATEGORY = 'blocked_term'
 
 /**
- * Words too common to tell two offences apart
+ * Common words for offences
  * @type {Set<string>}
  */
 
@@ -46,16 +46,16 @@ export const COMMON_WORDS = new Set([
   'and',
 ])
 
-// Letters two words share to count as the same word, so plurals & conjugations match
+// Letters two words share
 export const WORD_STEM = 5
 
-// Weight of a word of the offence name against one of its examples
+// Weight of offence name word
 export const NAME_WEIGHT = 2
 
 // Shortest case compared as a phrase
 export const MIN_PHRASE = 4
 
-// Weight of a whole example said again
+// Weight of repeated example
 export const PHRASE_WEIGHT = 4
 
 /**
@@ -90,7 +90,7 @@ export const MODVIEW_SUGGESTION_COPY = {
   newerLines: 'Messages suivants',
 } as const
 
-// Lines of chat shown around a message, & added by each press
+// Chat lines around a message
 export const THREAD_CONTEXT = 8
 
 // Short label by measure kind
@@ -101,7 +101,7 @@ const MEASURE_TAG: Partial<Record<SanctionKindName, string>> = {
   [SanctionKinds.Ban]: 'Ban',
 }
 
-// Duration units, largest first
+// Duration units
 const DURATION_UNITS: [number, string][] = [
   [1440, 'D'],
   [60, 'H'],
@@ -118,7 +118,7 @@ const shortDuration = (minutes: number): string => {
 /**
  * Compact measure tag
  * @param {SanctionMeasureView} measure - Measure
- * @return {string} - Tag like TO : 7D
+ * @return {string} - Tag like TO 7D
  */
 
 export const measureTag = (measure: SanctionMeasureView): string => {

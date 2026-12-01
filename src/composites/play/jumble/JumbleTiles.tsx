@@ -3,9 +3,9 @@ import type { CSSProperties } from 'react'
 import { JUMBLE_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Tilt cycle of the tiles, in degrees
+// Tilt cycle of the tiles
 const TILTS = [-7, 5, -3, 8, -5, 3, -8, 6]
-// Pause between two tiles dropping, in ms
+// Pause between two tiles dropping
 const STAGGER_MS = 45
 
 /**
@@ -22,12 +22,12 @@ const tileStyle = (index: number, stagger: number): CSSProperties =>
   }) as CSSProperties
 
 /**
- * Mixed letters as chunky tiles dropping in, then the word flipping face up on the reveal
+ * Mixed letters tiles drop in
  * @param {Object} props - Tiles
  * @param {string} props.scrambled - Mixed letters
  * @param {string | null} props.word - Answer once revealed
- * @param {boolean} props.isFound - Round won, green; lost, red
- * @param {number} props.round - Round, restarts the animation
+ * @param {boolean} props.isFound - Round won
+ * @param {number} props.round - Round
  * @return {JSX.Element}
  */
 
@@ -46,7 +46,7 @@ export const JumbleTiles = ({
 
   return (
     <div
-      // Fresh key, fresh drop
+      // Fresh key
       key={`${round}-${word ? 'answer' : 'mix'}`}
       className={JUMBLE_BOARD.tiles}
       aria-label={word ?? scrambled}
@@ -71,7 +71,7 @@ export const JumbleTiles = ({
 }
 
 /**
- * Empty slots under the tiles, the first one lit by the hint
+ * Empty slots under the tiles
  * @param {Object} props - Slots
  * @param {number} props.length - Letters of the word
  * @param {string | null} props.hint - First letter once given

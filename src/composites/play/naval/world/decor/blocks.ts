@@ -35,7 +35,7 @@ export const circle = (x: number, y: number, radius: number): Outline =>
   })
 
 /**
- * Box standing on a base, its shadow first
+ * Box standing on a base
  * @param {Pen} pen - Pen
  * @param {Object} box - Box
  * @return {Lift} - Shift of its roof
@@ -75,7 +75,7 @@ export const paintBox = (
 }
 
 /**
- * Gabled roof over a box: two slopes, the sunny one lighter
+ * Gabled roof with two slopes
  * @param {Pen} pen - Pen
  * @param {Object} roof - Roof
  * @return {void}

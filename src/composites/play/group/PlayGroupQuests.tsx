@@ -13,7 +13,7 @@ import { PLAY_CREW, PLAY_GROUP_QUEST } from '@/declarations/ui/variants'
 import type { PlayGroupView } from '@/types/games/play/group'
 
 /**
- * Quests box: the running quest with each member's feats, or the choice of the next one
+ * Quests box feats
  * @param {Object} props - Group
  * @param {PlayGroupView} props.group - Group
  * @return {JSX.Element}

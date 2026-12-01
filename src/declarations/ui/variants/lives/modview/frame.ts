@@ -5,7 +5,7 @@
 
 export const MODVIEW_FRAME = {
   root: 'flex min-h-0 w-full flex-col',
-  // Hook read by the page shell to drop banner room & width cap
+  // Hook drops banner room & width
   bleed: 'modview-bleed flex-1 flex-row gap-[var(--modview-gap)]',
   embedded: 'h-[clamp(26rem,64dvh,44rem)] min-h-0 gap-3',
   bar: 'flex flex-wrap items-center gap-3 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] px-3 py-2 shadow-[var(--shadow-sm)]',
@@ -39,7 +39,7 @@ export const MODVIEW_WINDOW = {
   // Width ignores the content
   root: 'relative flex min-h-64 min-w-0 flex-col overflow-hidden contain-inline-size rounded-[var(--radius-sm)] bg-[var(--twitch-background)] transition-[box-shadow,transform] duration-[var(--motion-duration-panel)] lg:min-h-0',
   grow: 'flex-1',
-  // Window of the workspace: the slot sizes it
+  // Workspace window sized by slot
   tiled: 'h-full min-h-0',
   headDraggable: 'cursor-grab active:cursor-grabbing',
   controls: 'flex shrink-0 items-center',
@@ -49,7 +49,7 @@ export const MODVIEW_WINDOW = {
   controlMore: 'h-[1.125rem] w-[1.125rem]',
   // Lit by a scene
   lit: 'z-20 scale-[1.01] shadow-[0_0_0_2px_var(--color-brand-600),0_0_0_8px_color-mix(in_oklab,var(--color-brand-600)_35%,transparent),var(--shadow-md)]',
-  // Heading band tinted apart from the body, as on Twitch
+  // Heading band tinted from body
   head: 'flex h-11 shrink-0 items-center gap-2 bg-[var(--twitch-head)] px-3',
   title: 'min-w-0 flex-1 truncate text-sm font-bold tracking-tight text-[var(--color-ink-accent)]',
   headAction:

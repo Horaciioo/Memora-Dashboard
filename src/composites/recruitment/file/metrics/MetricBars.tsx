@@ -16,7 +16,7 @@ export interface MetricBarsProps {
 }
 
 /**
- * Columns of a metric, one per day, with the value of the touched day
+ * Columns of a metric
  * @param {MetricBarsProps} props - Days & spoken name
  * @return {JSX.Element}
  */

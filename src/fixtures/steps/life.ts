@@ -12,7 +12,7 @@ import type { Reference } from './reference.ts'
 import type { Work } from './work.ts'
 
 /**
- * Responsables able to review one person's absences
+ * Responsables reviewing absences
  * @param {Cast} cast - People
  * @param {Person} person - Absent person
  * @return {Person[]} - Reviewers
@@ -35,11 +35,11 @@ const reviewersOf = (cast: Cast, person: Person): Person[] => {
 export const seedAbsences = async (cast: Cast) => {
   const written: { id: string; accountId: string; reviewerId: string | null; status: string }[] = []
 
-  // The root admin takes time off too
+  // Root admin takes time off too
   for (const person of [cast.root, ...cast.everyone]) {
     if (person.status === 'PENDING') continue
 
-    // Veterans take more time off than newcomers
+    // Veterans take more time off
     const count =
       person.id === cast.root.id ? 3 : person.status === 'ACADEMY' ? between(0, 1) : between(0, 4)
 
@@ -128,7 +128,7 @@ export const seedAbsences = async (cast: Cast) => {
 }
 
 /**
- * Write the livecon history of every creator
+ * Livecon history of every creator
  * @param {Reference} reference - Reference rows
  * @param {Cast} cast - People
  * @return {Promise<{ id: string, actorId: string | null, creatorId: string }[]>} - Entries
@@ -188,7 +188,7 @@ export const seedLivecon = async (reference: Reference, cast: Cast) => {
 }
 
 /**
- * Write the shared calendar: lives, events, recruitment windows, roll calls
+ * Shared calendar with lives & events
  * @param {Reference} reference - Reference rows
  * @param {Cast} cast - People
  * @param {Work} work - Projects & meetings
@@ -201,7 +201,7 @@ export const seedCalendar = async (reference: Reference, cast: Cast, work: Work)
   const live = template('Live YouTube')
   const rollCalls: { id: string; attendeeIds: string[] }[] = []
 
-  // Three to four lives a week per creator
+  // Three to four lives weekly
   for (const creator of reference.creators) {
     const owner =
       cast.responsables.find((person) => person.creators.includes(creator.id)) ?? cast.admins[1]

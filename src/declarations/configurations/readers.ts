@@ -228,7 +228,7 @@ export const readStringList = (raw: unknown, context: StringListContext): string
 }
 
 /**
- * Read list of distinct integers, ascending
+ * Read list of distinct integers
  * @param {unknown} value - Value
  * @param {IntegerListContext} context - Context
  * @return {number[]}

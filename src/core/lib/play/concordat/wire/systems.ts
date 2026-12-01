@@ -54,9 +54,9 @@ export interface ConcordatTieRow {
   a: number
   b: number
   kind: ConcordatTieKind
-  // End tick, zero when open
+  // End tick
   until: number
-  // End of an announced break, zero when none
+  // End of an announced break
   breakAt: number
 }
 
@@ -85,14 +85,14 @@ export interface ConcordatStrikeRow {
   owner: number
   kind: ConcordatStrikeKind
   tile: number
-  // Silo tile, minus one when unknown
+  // Silo tile
   from: number
   launchedAt: number
   impactAt: number
-  // Battery tile of the last interceptor, minus one when none
+  // Battery tile of the last interceptor
   by: number
   shotAt: number
-  // Tick it is shot down, zero when it flies on
+  // Tick it is shot down
   killAt: number
 }
 
@@ -111,7 +111,7 @@ export interface ConcordatAircraftRow {
   until: number
   hp: number
   shotAt: number
-  // Tile the last shot came from, minus one when none
+  // Tile the last shot came from
   shotFrom: number
 }
 
@@ -128,18 +128,18 @@ export interface ConcordatScarRow {
 }
 
 /**
- * Economy figures of a nation, index is the id minus one
+ * Economy figures of a nation
  * @typedef {Object} ConcordatFigureRow
  */
 
 export interface ConcordatFigureRow {
   // Troop ceiling
   maxTroops: number
-  // Net gold per minute, may be negative
+  // Net gold per minute
   income: number
-  // Part of the gold per minute that comes from trade
+  // Gold per minute from trade
   trade: number
-  // Net troops per second, may be negative
+  // Net troops per second
   growth: number
 }
 
@@ -157,7 +157,7 @@ export interface ConcordatZoneRow {
 }
 
 /**
- * Trade ban as drawn, zero for no end
+ * Trade ban as drawn
  * @typedef {Object} ConcordatEmbargoRow
  */
 
@@ -191,7 +191,7 @@ export interface ConcordatEmojiRow {
 }
 
 /**
- * Stock of a nation, index is the id minus one
+ * Stock of a nation
  * @typedef {Object} ConcordatArmsRow
  */
 
@@ -207,14 +207,14 @@ const SCAR_ORDER: readonly ConcordatScarKind[] = Object.values(ConcordatScarKind
 const ZONE_ORDER: readonly ConcordatZoneKind[] = Object.values(ConcordatZoneKinds)
 
 /**
- * Slow parts of the game, sent whole when they change
+ * Slow parts of the game
  * @typedef {Object} ConcordatSystemsRows
  */
 
 export interface ConcordatSystemsRows {
   buildings: ConcordatBuildingRow[]
   ties: ConcordatTieRow[]
-  // Credit per nation, index is the id minus one
+  // Credit per nation
   trust: number[]
   routes: ConcordatRouteRow[]
   strikes: ConcordatStrikeRow[]
@@ -223,14 +223,14 @@ export interface ConcordatSystemsRows {
   zones: ConcordatZoneRow[]
   arms: ConcordatArmsRow[]
   figures: ConcordatFigureRow[]
-  // Trade bans in force, then the tick each traitor mark ends, index is the id minus one
+  // Trade bans in force
   embargoes: ConcordatEmbargoRow[]
   traitors: number[]
-  // Tick each nation's start shield ends, zero for none
+  // Tick each nation's start shield ends
   shields: number[]
   targets: ConcordatTargetRow[]
   emojis: ConcordatEmojiRow[]
-  // Multi-warhead missiles launched so far, the next one costs more
+  // Multi-warhead missiles launched so far
   mirvs: number
 }
 
@@ -253,7 +253,7 @@ export interface ConcordatShipRow {
 }
 
 /**
- * Offer as read by its two nations
+ * Offer read by two nations
  * @typedef {Object} ConcordatOfferRow
  */
 
@@ -267,7 +267,7 @@ export interface ConcordatOfferRow {
   expiresAt: number
 }
 
-// Troop ceiling, net income & trade income of every nation
+// Troop ceiling
 const figuresOf = (state: ConcordatState): ConcordatFigureRow[] =>
   state.players.map((player) => {
     if (!player.alive) return { maxTroops: 0, income: 0, trade: 0, growth: 0 }
@@ -384,7 +384,7 @@ export const shipsOf = (state: ConcordatState): ConcordatShipRow[] =>
 /**
  * Offers one nation is part of
  * @param {ConcordatState} state - Game
- * @param {number} playerId - Nation, zero for a spectator
+ * @param {number} playerId - Nation
  * @return {ConcordatOfferRow[]} - Rows
  */
 
@@ -531,7 +531,7 @@ export const writeSystems = (bytes: number[], rows: ConcordatSystemsRows): void 
   for (const stock of rows.arms)
     bytes.push(Math.min(255, stock.missiles), Math.min(255, stock.heavy))
 
-  // Income may be negative, folded to an unsigned number
+  // Income may be negative
   bytes.push(rows.figures.length)
   for (const figure of rows.figures) {
     writeVarint(bytes, figure.maxTroops)

@@ -37,7 +37,7 @@ const roleOf = (raw: Record<string, unknown>): PlayInviteRoleName => {
 }
 
 /**
- * Block a second call to all too soon
+ * Block second call to all
  * @param {string} inviterId - Caller
  * @return {Promise<void>} - Rested
  */
@@ -56,10 +56,10 @@ const requireEveryoneRest = async (inviterId: string): Promise<void> => {
 }
 
 /**
- * Call people, or all of Memora, to a game
+ * Call people
  * @param {string} sessionId - Game
  * @param {string} inviterId - Seated player
- * @param {Record<string, unknown>} raw - Role, accountIds or everyone
+ * @param {Record<string, unknown>} raw - Role
  * @return {Promise<void>} - Sent
  */
 
@@ -96,14 +96,14 @@ export const inviteToSession = async (
   }
   await signalPlay(sessionId, true)
   await signalNotices(ids)
-  // A call to all stays in Play
+  // Call to all stays in Play
   await notifyPlayInvite(sessionId, inviterId, ids ?? [])
 }
 
 /**
- * Members who shared a game with a player, with the time of the latest one
+ * Members who shared game with player
  * @param {string} accountId - Player
- * @return {Promise<Map<string, number>>} - Former opponents & ms of their latest shared game
+ * @return {Promise<Map<string, number>>} - Former opponents & ms
  */
 
 const playedWith = async (accountId: string): Promise<Map<string, number>> => {
@@ -132,9 +132,9 @@ const playedWith = async (accountId: string): Promise<Map<string, number>> => {
 }
 
 /**
- * Members a player shared a game with, latest first
+ * Members player shared game with
  * @param {string} viewerId - Player
- * @return {Promise<PlayRecentPlayer[]>} - Former opponents with the time of their last game
+ * @return {Promise<PlayRecentPlayer[]>} - Former opponents with last game time
  */
 
 export const listRecentPlayers = async (viewerId: string): Promise<PlayRecentPlayer[]> => {
@@ -162,7 +162,7 @@ export const listRecentPlayers = async (viewerId: string): Promise<PlayRecentPla
 }
 
 /**
- * Members who sat at a table or were in Play lately
+ * Members at table or Play lately
  * @return {Promise<Set<string>>} - Recent players
  */
 
@@ -184,7 +184,7 @@ const recentPlayers = async (): Promise<Set<string>> => {
 }
 
 /**
- * Members who can still be called to a game
+ * Members still callable to game
  * @param {string[]} seated - Members already at the table
  * @param {string} viewerId - Player calling
  * @return {Promise<object[]>} - Candidates with their ties
@@ -229,9 +229,9 @@ const kindOf = (row: {
 }
 
 /**
- * Invitations waiting for a member, open games only
+ * Invitations waiting for a member
  * @param {string} accountId - Member
- * @return {Promise<PlayNoticeView[]>} - Invitations, newest first
+ * @return {Promise<PlayNoticeView[]>} - Invitations
  */
 
 export const listInvites = async (accountId: string): Promise<PlayNoticeView[]> => {
@@ -265,7 +265,7 @@ export const listInvites = async (accountId: string): Promise<PlayNoticeView[]> 
 }
 
 /**
- * A replay table: the answerer is ready, the finished game is told, the table starts once all answered
+ * Replay table answerer ready
  * @param {string} sessionId - Table invited to
  * @param {string} accountId - Member answering
  * @param {boolean} accept - Yes or no
@@ -288,7 +288,7 @@ const settleRematch = async (
   }
   await signalPlay(session.rematchOfId, true)
 
-  // Everyone called has answered: the table goes
+  // Everyone called answered table goes
   const waiting = await prisma.playInvite.count({
     where: { sessionId, inviteeId: { not: null }, answeredAt: null },
   })

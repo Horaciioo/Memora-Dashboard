@@ -8,7 +8,7 @@ import { EVENT_TYPES } from '@/utils/constants/organisation/events'
 export const PLAY_TARGET = 'play'
 
 /**
- * Name of the global line in the journal
+ * Name of global journal line
  * @type {string}
  */
 
@@ -50,7 +50,7 @@ export const PLAY_OUTCOME_LABELS = {
 } as const
 
 /**
- * Kinds of Play line the journal filter offers
+ * Play line kinds for journal filter
  * @type {string[]}
  */
 

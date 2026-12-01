@@ -3,11 +3,11 @@ import type { CandidateView } from '@/types/organisation/recruitment'
 import { formatDayKey } from '@/utils/format/time/days'
 import { MINUTE_MS } from '@/utils/constants/time'
 
-// Where the viewer sits on an interview
+// Where viewer sits on interview
 export type MySeat = 'recruiters' | 'observers'
 
 /**
- * Candidates where the viewer holds a seat
+ * Candidates where viewer holds seat
  * @param {CandidateView[]} candidates - Whole session
  * @param {string} viewerId - Member identifier
  * @param {MySeat} seat - Recruiter or observer
@@ -26,7 +26,7 @@ export const myInterviews = (
  * @param {string | null} interviewAt - Slot of the interview
  * @param {number} now - Server milliseconds
  * @param {string | null} verdictAt - When the verdict was given
- * @return {boolean} - Open from the lead time to the verdict
+ * @return {boolean} - Open from lead time to verdict
  */
 
 export const isQuestionnaireOpen = (
@@ -41,7 +41,7 @@ export const isQuestionnaireOpen = (
 /**
  * One day of interviews
  * @typedef {Object} InterviewDay
- * @property {string | null} key - Local day key, null when unplanned
+ * @property {string | null} key - Local day key
  * @property {CandidateView[]} items - Interviews in time order
  */
 
@@ -53,7 +53,7 @@ export interface InterviewDay {
 /**
  * Interviews grouped by day
  * @param {CandidateView[]} candidates - Interviews to range
- * @return {InterviewDay[]} - Days in order, unplanned last
+ * @return {InterviewDay[]} - Days in order
  */
 
 export const groupByDay = (candidates: CandidateView[]): InterviewDay[] => {
@@ -70,7 +70,7 @@ export const groupByDay = (candidates: CandidateView[]): InterviewDay[] => {
 }
 
 /**
- * Interviews from the oldest to the latest, the unplanned ones last
+ * Interviews oldest to latest
  * @param {CandidateView[]} candidates - Interviews to range
  * @return {CandidateView[]} - Oldest first
  */
@@ -126,7 +126,7 @@ export const upcomingInterviews = (
 /**
  * Interviews counted per day
  * @param {CandidateView[]} candidates - Interviews to count
- * @return {{ key: string; label: string; count: number }[]} - Days in order, day of month as label
+ * @return {{ key: string; label: string; count: number }[]} - Days in order
  */
 
 export const dailyCounts = (

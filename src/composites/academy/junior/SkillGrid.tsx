@@ -22,7 +22,7 @@ export interface SkillGridProps {
 }
 
 /**
- * Competencies in one box per category, each graded in stars
+ * Competencies in one box per category
  * @param {JuniorSkillView[]} skills - Competency grades
  * @param {boolean} canWrite - Member may grade
  * @param {(skillId: string, percent: number) => void} onGrade - Called with a new grade

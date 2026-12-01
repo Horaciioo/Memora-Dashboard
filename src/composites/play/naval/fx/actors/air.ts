@@ -3,13 +3,13 @@ import type { ActorPainter, ActorScene, Point } from '@/composites/play/naval/fx
 import { NAVAL_WATER } from '@/declarations/play/naval/skins'
 import { NavalActors } from '@/utils/constants/games/naval'
 
-// Wingmen beside the leader, in squares
+// Wingmen beside the leader
 const WINGS = [-1, 0, 1]
-// Height of the planes above the sea, in squares
+// Height of planes above sea
 const ALTITUDE = 1.2
 
 /**
- * Flight of the planes: heading, & where they are along it at a clock
+ * Plane flight heading
  * @param {ActorScene} scene - Scene
  * @return {{ unit: Point; at: (age: number) => Point }} - Path
  */
@@ -20,14 +20,14 @@ const flightOf = (scene: ActorScene) => {
   const last = cellPoint(scene, scene.strike.cells.length - 1)
   const length = Math.hypot(last.x - first.x, last.y - first.y)
 
-  // Along the line in landing order, the shooter's heading for one square
+  // Along the line in landing order
   const unit =
     length > 0
       ? { x: (last.x - first.x) / length, y: (last.y - first.y) / length }
       : { x: Math.cos(heading), y: Math.sin(heading) }
   const start = first
 
-  // Over each square when its bomb leaves
+  // Over each square when bomb leaves
   const lead = timeline.spans.find((span) => span.track.actor === NavalActors.Bomb)?.track.lead ?? 0
   const releaseAt = (timeline.landings[0] ?? 0) - lead
   const timeSpan = (timeline.landings.at(-1) ?? 0) - (timeline.landings[0] ?? 0)
@@ -73,7 +73,7 @@ export const paintPlane: ActorPainter = (scene) => {
 }
 
 /**
- * Bomb falling from the planes, a speed streak above it
+ * Bomb falling from the planes
  * @type {ActorPainter}
  */
 

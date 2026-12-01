@@ -20,7 +20,7 @@ import type { ConcordatScene } from '@/composites/play/concordat/board/draw/type
 import { updateWar } from '@/composites/play/concordat/board/draw/warState'
 
 /**
- * One frame of the map, layer by layer
+ * One frame of the map
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {boolean} - War still moves
@@ -29,7 +29,7 @@ import { updateWar } from '@/composites/play/concordat/board/draw/warState'
 export const drawBoard = (context: CanvasRenderingContext2D, scene: ConcordatScene): boolean => {
   const isWar = updateWar(scene.war, scene)
   context.clearRect(0, 0, scene.width, scene.height)
-  // A blast shakes the whole map a moment
+  // Blast shakes the whole map
   const shake = scene.war.shake
   context.save()
   if (shake > 0.05)

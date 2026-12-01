@@ -1,7 +1,7 @@
 import { PLAY_CONFETTI } from '@/declarations/play/endgame/confetti'
 
 /**
- * Confetti piece, as the style variables of its animation
+ * Confetti piece
  * @typedef {Object} ConfettiPiece
  */
 
@@ -49,5 +49,5 @@ export const confettiBurst = (): ConfettiPiece[] =>
     }
   })
 
-// Longest a burst can last, delay included
+// Longest a burst can last
 export const CONFETTI_LIFETIME_MS = PLAY_CONFETTI.fallMs.max + PLAY_CONFETTI.delayMs.max

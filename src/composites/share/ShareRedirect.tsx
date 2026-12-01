@@ -10,7 +10,7 @@ export interface ShareRedirectProps {
 }
 
 /**
- * Sends a member on to the real page, robots read the card above it
+ * Sends member to real page
  * @param {string} to - Destination path
  * @return {JSX.Element}
  */

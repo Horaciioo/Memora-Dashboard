@@ -1,6 +1,6 @@
 import { plain } from '@/core/lib/modview/moderation/detection'
 
-// Detection words split on lines, commas & semicolons
+// Detection words split on lines
 export const KEYWORD_SEPARATOR = /[\n,;]+/
 
 // Messages split on lines only
@@ -24,7 +24,7 @@ export const termsOf = (raw: string | null | undefined): string[] =>
  * @param {string} raw - Typed or pasted text
  * @param {RegExp} separator - Where the text splits
  * @param {number} limit - Longest stored field
- * @return {string[]} - Next list, same one when nothing is new
+ * @return {string[]} - Next list
  */
 
 export const addTerms = (

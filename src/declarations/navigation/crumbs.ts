@@ -74,7 +74,7 @@ export const SEGMENT_LABELS: Record<string, string> = {
 }
 
 /**
- * Stand-in for a record until its name loads
+ * Stand-in until the name loads
  * @type {Record<string, string>}
  */
 

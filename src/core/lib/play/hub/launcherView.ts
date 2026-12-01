@@ -7,7 +7,7 @@ import { PlayStatuses } from '@/utils/constants/games/play'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * What is happening at one game now
+ * What happens at one game now
  * @typedef {Object} PlayGameLive
  */
 
@@ -35,7 +35,7 @@ export const groupGameLive = (tables: PlayLobbyCard[]) => {
 }
 
 /**
- * Whether a game has a table anyone can still join
+ * Whether game has joinable table
  * @param {PlayGameLive | undefined} live - Activity
  * @return {boolean}
  */
@@ -47,9 +47,9 @@ export const hasOpenTable = (live?: PlayGameLive) =>
 const flat = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 /**
- * Games matching the search & the filter, favourites first
+ * Games matching the search & the filter
  * @param {PlayHubGame[]} games - Catalogue
- * @param {Object} view - Search, filter, favourites & activity
+ * @param {Object} view - Search
  * @return {PlayHubGame[]} - Visible games
  */
 

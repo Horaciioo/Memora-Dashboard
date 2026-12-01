@@ -15,7 +15,7 @@ import { PAGE_STYLES } from '@/declarations/ui/variants'
 import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Name the browser tab after the collection
+ * Name browser tab after collection
  * @param {Object} context - Route context
  * @param {Promise<{ section: string }>} context.params - Dynamic segments
  * @return {Promise<Metadata>} - Page metadata

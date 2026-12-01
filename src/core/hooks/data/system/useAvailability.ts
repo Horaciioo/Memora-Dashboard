@@ -10,7 +10,7 @@ import { AVAILABILITY_COPY } from '@/declarations/system/availability'
 import type { AvailabilityName } from '@/utils/constants/organisation/availability'
 
 /**
- * Pick online, offline or do not disturb, the session read again
+ * Pick online
  * @return {{ isSaving: boolean, choose: (value: AvailabilityName) => Promise<void> }} - State & pick
  */
 

@@ -3,7 +3,7 @@ import { liftOf } from '@/composites/play/naval/world/geometry'
 import { extrude, haze, shade, trace } from '@/composites/play/naval/world/pen'
 import type { Outline } from '@/composites/play/naval/world/pen'
 
-// Points along each side of a hull
+// Points along each hull side
 const HULL_STEPS = 14
 
 /**
@@ -29,7 +29,7 @@ export interface BoatStand {
 }
 
 /**
- * Double ended hull, pointed at both ends
+ * Double ended hull
  * @param {BoatStand} boat - Boat
  * @param {number} share - Share of its full size
  * @return {Outline} - Points
@@ -50,7 +50,7 @@ const hullOutline = ({ x, y, length, angle }: BoatStand, share: number): Outline
 }
 
 /**
- * Point along a boat, from its stern to its bow
+ * Point along a boat
  * @param {BoatStand} boat - Boat
  * @param {number} along - Minus one to one
  * @param {number} across - Minus one to one
@@ -70,7 +70,7 @@ const pointOf = (
 }
 
 /**
- * Fishing boat seen from above: shadow, painted hull, gunwale, wooden floor, thwarts
+ * Fishing boat from above
  * @param {DecorScene} scene - Scene
  * @param {BoatStand} boat - Boat
  * @return {void}

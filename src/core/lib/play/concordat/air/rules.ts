@@ -16,7 +16,7 @@ import {
 const { air } = CONCORDAT
 
 /**
- * Two nations fire on each other's aircraft
+ * Two nations fire on aircraft
  * @param {ConcordatState} state - Game
  * @param {number} first - Nation
  * @param {number} second - Nation
@@ -31,7 +31,7 @@ export const areHostile = (state: ConcordatState, first: number, second: number)
 }
 
 /**
- * Aircraft a nation may keep in the sky, one per airbase level
+ * Aircraft kept in the sky
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Nation
  * @return {number} - Slots
@@ -48,7 +48,7 @@ export const airSlots = (state: ConcordatState, playerId: number): number =>
     .reduce((sum, building) => sum + building.level * air.slotsPerLevel, 0)
 
 /**
- * Why a sortie is refused, null when it takes off
+ * Why a sortie is refused
  * @param {ConcordatState} state - Game
  * @param {Extract<ConcordatIntent, { kind: 'sortie' }>} intent - Sortie
  * @return {string | null} - Reason

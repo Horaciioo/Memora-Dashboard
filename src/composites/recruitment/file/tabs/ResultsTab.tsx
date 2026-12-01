@@ -10,7 +10,7 @@ import { CANDIDATE_CARD } from '@/declarations/ui/variants'
 import type { CandidateView } from '@/types/organisation/recruitment'
 
 /**
- * One candidate in the results board: a name, a hint while unscheduled
+ * Candidate results board name
  * @param {CandidateView} candidate - Applicant rendered
  * @return {JSX.Element}
  */
@@ -25,7 +25,7 @@ const candidateCard = (candidate: CandidateView) => (
 )
 
 /**
- * Results board: candidates dragged from one outcome to the next
+ * Results board candidate drag
  * @return {JSX.Element}
  */
 

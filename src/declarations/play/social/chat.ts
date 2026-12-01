@@ -7,12 +7,12 @@ export const PLAY_CHAT = {
   // Lines kept on screen
   history: 100,
   maxLength: 500,
-  // Lines kept in the chat laid over a table
+  // Chat lines over a table
   hudLines: 5,
 } as const
 
 /**
- * Table events written in the chat, the verb is coloured
+ * Table events written in the chat
  * @type {Record<string, { verb: string, rest: string }>}
  */
 

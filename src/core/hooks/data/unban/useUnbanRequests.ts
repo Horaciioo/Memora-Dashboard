@@ -26,8 +26,8 @@ export interface UnbanRequestList {
 }
 
 /**
- * Requests of the perimeter narrowed by the filters
- * @param {Record<string, string>} filters - Query parameters, empty values left out
+ * Requests of perimeter by filters
+ * @param {Record<string, string>} filters - Query parameters
  * @return {UnbanRequestList} - List state
  */
 

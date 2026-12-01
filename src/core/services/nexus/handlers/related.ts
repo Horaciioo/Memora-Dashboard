@@ -5,7 +5,7 @@ import { NEXUS_COMMANDS } from '@/declarations/nexus/settings'
 import { MINUTE_MS } from '@/utils/constants/time'
 import type { ErrorEvent } from '@prisma/client'
 
-// Moves of a game shown beside its error
+// Game moves shown beside error
 const PLAY_MOVES = 20
 
 /**
@@ -21,7 +21,7 @@ export const relatedEvents = async (row: ErrorEvent): Promise<Record<string, unk
     lte: new Date(row.lastAt.getTime() + 2 * MINUTE_MS),
   }
 
-  // Same request first, same member in the window as a fallback
+  // Same request first
   const byRequest = row.requestId
     ? await prisma.activityLog.findMany({ where: { requestId: row.requestId }, take })
     : []
@@ -46,7 +46,7 @@ export const relatedEvents = async (row: ErrorEvent): Promise<Record<string, unk
       : Promise.resolve([]),
   ])
 
-  // A game error brings its last moves
+  // Game error brings last moves
   const sessionId = (row.context as { sessionId?: string } | null)?.sessionId
   const moves = sessionId ? await recentMoves(sessionId) : []
 

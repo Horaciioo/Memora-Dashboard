@@ -13,10 +13,10 @@ export interface ChatTextProps {
 }
 
 /**
- * Message body: Twitch emotes as pictures, links opened, held words marked
+ * Message body emotes & links
  * @param {string} text - Message
  * @param {ChatFragment[]} [fragments] - Message cut by the platform
- * @param {string[]} [flagged] - Held words, shared words coloured
+ * @param {string[]} [flagged] - Held words
  * @return {JSX.Element}
  */
 
@@ -24,7 +24,7 @@ export const ChatText = ({ text, fragments, flagged }: ChatTextProps) => {
   const { find } = useSharedWords()
   const shared = find(text).map((word) => word.term)
 
-  // A held or shared line is read word by word
+  // Held lines read word by word
   if (shared.length > 0) {
     return (
       <FlaggedText

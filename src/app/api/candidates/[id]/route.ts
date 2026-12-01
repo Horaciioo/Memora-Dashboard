@@ -69,7 +69,7 @@ export const PATCH = createProtectedRoute({
 
     await notify({
       kind: 'CandidateAssigned',
-      // Only the recruiters just put on the interview hear about it
+      // Only just-put recruiters hear
       recipients: candidate.recruiters.map((seat) => seat.id).filter((id) => !before.includes(id)),
       actorId: session.id,
       target: 'recruitment',

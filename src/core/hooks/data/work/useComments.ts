@@ -12,13 +12,13 @@ import type { FieldIssue, FormValues } from '@/types/content/forms'
 /**
  * Remarks of one record & their mutations
  * @typedef {Object} CommentsState
- * @property {CommentView[]} comments - Remarks, newest last
+ * @property {CommentView[]} comments - Remarks
  * @property {boolean} isSaving - Mutation in flight
  * @property {FieldIssue[]} issues - Rejections of the last mutation
  * @property {() => void} clearIssues - Forget the rejections
  * @property {(values: FormValues) => Promise<boolean>} add - Leave a remark
  * @property {(id: string) => Promise<void>} remove - Drop a remark
- * @property {(id: string, pinned: boolean) => Promise<void>} [pin] - Hold a remark at the top, when the record allows it
+ * @property {(id: string, pinned: boolean) => Promise<void>} [pin] - Hold remark at top when allowed
  */
 
 export interface CommentsState {
@@ -36,7 +36,7 @@ export interface CommentsState {
  * @param {CommentView[]} initial - Remarks resolved server-side
  * @param {string} addPath - Route a remark is posted to
  * @param {(id: string) => string} removePath - Route a remark is dropped from
- * @param {boolean} [canPin] - The record keeps pinned remarks, the same route takes the pin
+ * @param {boolean} [canPin] - The record keeps pinned remarks
  * @return {CommentsState} - State & mutations
  */
 

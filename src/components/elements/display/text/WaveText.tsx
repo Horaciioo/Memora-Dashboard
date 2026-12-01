@@ -8,7 +8,7 @@ export interface WaveTextProps {
 }
 
 /**
- * Text whose letters turn white one after the other, in a wave that keeps running
+ * Text letters turning white in turn
  * @param {string} text - Words shown
  * @param {string} [className] - Extra classes
  * @return {JSX.Element}

@@ -65,7 +65,7 @@ export default async function DashboardPage() {
       {hasUnlock && <CourseUnlockBubble />}
       {canPlay && <HomePlayInvite />}
       <PageHeader title={PERSONAL_COPY.title} heroDescription={PERSONAL_COPY.heroDescription} />
-      {/* Empty once the note is read, so it leaves no gap */}
+      {/* Empty once the note is read */}
       <div className="empty:hidden" {...beaconProps(TOUR_BEACONS.homeNews)}>
         <HomeNews />
       </div>

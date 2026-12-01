@@ -6,7 +6,7 @@ export interface TipListProps {
 }
 
 /**
- * Short checked list of habits or kept data
+ * Checked list of habits
  * @param {string[]} items - Lines of the list
  * @return {JSX.Element}
  */

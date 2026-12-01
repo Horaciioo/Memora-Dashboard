@@ -5,7 +5,7 @@ import { SECOND_MS } from '@/utils/constants/time'
  * @typedef {Object} StintRow
  * @property {string} accountId - Member
  * @property {Date} startedAt - Stretch start
- * @property {Date | null} stoppedAt - Stretch end, none while open
+ * @property {Date | null} stoppedAt - Stretch end
  */
 
 export interface StintRow {
@@ -31,7 +31,7 @@ export interface StintTotal {
 }
 
 /**
- * Closed stretch, the end settled
+ * Closed stretch
  * @typedef {Object} Span
  * @property {number} start - Start in milliseconds
  * @property {number} end - End in milliseconds
@@ -43,10 +43,10 @@ interface Span {
 }
 
 /**
- * Settle the ends & merge the stretches that overlap, so a moment counts once
+ * Settle ends & merge overlaps
  * @param {StintRow[]} rows - Stretches
- * @param {Date} cap - End given to a stretch still open
- * @return {Span[]} - Disjoint stretches, earliest first
+ * @param {Date} cap - End of an open stretch
+ * @return {Span[]} - Disjoint stretches
  */
 
 const mergeSpans = (rows: StintRow[], cap: Date): Span[] => {
@@ -67,10 +67,10 @@ const mergeSpans = (rows: StintRow[], cap: Date): Span[] => {
 }
 
 /**
- * Fold the stretches of a live into a total per member, overlaps counted once
+ * Fold live stretches into member totals
  * @param {StintRow[]} rows - Stretches
- * @param {Date} cap - End given to a stretch still open
- * @return {StintTotal[]} - Totals, earliest start first
+ * @param {Date} cap - End of an open stretch
+ * @return {StintTotal[]} - Totals
  */
 
 export const foldStints = (rows: StintRow[], cap: Date): StintTotal[] =>
@@ -89,9 +89,9 @@ export const foldStints = (rows: StintRow[], cap: Date): StintTotal[] =>
     .sort((left, right) => +left.from - +right.from)
 
 /**
- * Time moderated inside & outside the hours given
+ * Time moderated inside & outside hours
  * @param {StintRow[]} rows - Stretches of one member
- * @param {Date} cap - End given to a stretch still open
+ * @param {Date} cap - End of an open stretch
  * @param {{ from: Date, to: Date }} hours - Hours given
  * @return {{ inside: number, outside: number }} - Seconds each side
  */
@@ -114,11 +114,10 @@ export const windowFit = (
 }
 
 /**
- * Stretches a member moderated, read from the moments of their gestures: every slot holding a
- * gesture counts whole, neighbouring slots join
- * @param {Date[]} moments - Moments of the gestures of one member
- * @param {{ start: Date, end: Date, slotMs: number }} live - Live start, end & slot length
- * @return {{ startedAt: Date, stoppedAt: Date }[]} - Stretches, earliest first, none past the end
+ * Stretches a member moderated
+ * @param {Date[]} moments - Moments of one member gestures
+ * @param {{ start: Date, end: Date, slotMs: number }} live - Live start
+ * @return {{ startedAt: Date, stoppedAt: Date }[]} - Stretches
  */
 
 export const actionStints = (

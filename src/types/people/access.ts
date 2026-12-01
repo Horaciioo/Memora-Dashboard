@@ -7,7 +7,7 @@ import type { PermissionName } from '@/utils/constants/access/permissions'
 import type { FunctionKindName } from '@/utils/constants/organisation/workflow'
 
 /**
- * Hierarchy level as a row of the access console
+ * Hierarchy level as a console row
  * @typedef {Object} RoleGrantsView
  * @property {MemberRoleName} role - Hierarchy level
  * @property {string} label - Display name
@@ -15,7 +15,7 @@ import type { FunctionKindName } from '@/utils/constants/organisation/workflow'
  * @property {string | null} icon - Glyph key
  * @property {boolean} locked - Only an admin writes this level
  * @property {AccessCategoryName} category - Rail section it heads
- * @property {boolean} isFloor - Its grants are the base every overwrite resolves against
+ * @property {boolean} isFloor - Base grants for overwrites
  * @property {number} members - Accounts carrying it
  * @property {PermissionOverwrite[]} permissions - Overwrites carried on the open layer
  * @property {PermissionName[]} baseline - Permissions the layer below already grants
@@ -35,7 +35,7 @@ export interface RoleGrantsView {
 }
 
 /**
- * Function as a row of the access console
+ * Function as a console row
  * @typedef {Object} FunctionGrantsView
  * @property {string} id - Function identifier
  * @property {string} name - Function name
@@ -63,7 +63,7 @@ export interface FunctionGrantsView {
 }
 
 /**
- * Account shown in a role or function roster
+ * Account shown in a roster
  * @typedef {Object} AccessMemberView
  * @property {string} id - Account identifier
  * @property {string} displayName - Display name
@@ -109,7 +109,7 @@ export interface CreatorPerimeterView {
  * @property {FunctionGrantsView[]} functions - Functions
  * @property {AccessMemberView[]} roster - Active accounts
  * @property {CreatorPerimeterView[]} perimeter - Creators & the functions they open
- * @property {string | null} youtuberId - Creator the open overwrite layer belongs to
+ * @property {string | null} youtuberId - Creator of the overwrite layer
  */
 
 export interface AccessConsole {
@@ -121,7 +121,7 @@ export interface AccessConsole {
 }
 
 /**
- * Effective access of a role or function
+ * Effective access of a role
  * @typedef {Object} AccessSimulation
  * @property {string} label - Name of the holder being simulated
  * @property {PermissionName[]} permissions - Permissions the holder effectively resolves to
@@ -210,9 +210,9 @@ export interface ViewContext {
   activeYoutuberId: string | null
   // Open lives lighting the Livecon entry
   live: LiveBeacon | null
-  // Pages holding a late item of the member
+  // Pages holding a late item
   overdue: OverdueFlags
-  // Unseen comments that named the member, one per page
+  // Unseen comments that named the member
   mentions: MentionBubble[]
 }
 
@@ -223,7 +223,7 @@ export interface ViewContext {
  * @property {string} displayName - Display name
  * @property {string | null} avatarUrl - Portrait URL
  * @property {MemberRoleName} role - Hierarchy level
- * @property {boolean} isAutomatic - Admitted by rank, the list cannot change it
+ * @property {boolean} isAutomatic - Admitted by rank
  */
 
 export interface WhitelistEntry {
@@ -235,7 +235,7 @@ export interface WhitelistEntry {
 }
 
 /**
- * Whitelist with the members that could still join it
+ * Whitelist of members able to join
  * @typedef {Object} WhitelistState
  * @property {WhitelistEntry[]} entries - Admitted members
  * @property {Pick<WhitelistEntry, 'accountId' | 'displayName'>[]} candidates - Members not admitted yet

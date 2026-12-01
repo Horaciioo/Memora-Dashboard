@@ -80,16 +80,16 @@ export interface BacSetup {
 }
 
 /**
- * Rules picked before a Baccalaureat game opens, one tab per theme
+ * Baccalauréat rules picked
  * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */
 
 export const BacSetupDrawer = ({ open, isSaving, onClose, onSubmit, current }: PlaySetupProps) => {
   const { alphabet, tournament } = BACCALAUREAT_SETTINGS
-  // Rules on screen, stored ones when editing
+  // Rules on screen
   const start = baccalaureatSettingsOf(current?.settings ?? null)
-  // Host-written ones stay, they count in the limit
+  // Host-written ones stay
   const customs = start.categories.filter((entry) => isCustomCategory(entry.id)).length
   const [categories, setCategories] = useState(
     start.categories
@@ -98,7 +98,7 @@ export const BacSetupDrawer = ({ open, isSaving, onClose, onSubmit, current }: P
   )
   const { min, max } = BACCALAUREAT_SETTINGS.categories
   const total = categories.length + customs
-  // Adding stops at the limit, removing always works
+  // Adding stops at the limit
   const pickCategories = (next: BaccalaureatCategoryKey[]) =>
     setCategories(next.length < categories.length ? next : next.slice(0, max - customs))
   const [sharedRule, setSharedRule] = useState(start.sharedRule)

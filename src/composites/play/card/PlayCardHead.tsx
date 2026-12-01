@@ -11,7 +11,7 @@ import { cn } from '@/utils/classnames'
 import { formatSince } from '@/utils/format/time/dates'
 
 /**
- * Portrait, name, level & what the player does now
+ * Portrait
  * @param {Object} props - Head
  * @param {PlayCardView} props.card - Player
  * @return {JSX.Element}

@@ -24,7 +24,7 @@ export interface BoardSelectionProps {
 }
 
 /**
- * Bar & dialogs acting on the selected cards
+ * Bar on selected cards
  * @param {number} count - Selected cards
  * @param {FieldDefinition[]} fields - Declarations of the record form
  * @param {boolean} canUpdate - Member may edit cards

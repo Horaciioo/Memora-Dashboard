@@ -12,7 +12,7 @@ import type { RecruitmentSummary } from '@/types/organisation/recruitment'
 import { RecruitmentStatuses } from '@/utils/constants/organisation/recruitment'
 
 /**
- * Close a session, then admit its accepted
+ * Close a session
  * @param {string} id - Session identifier
  * @param {AccessScope} scope - Perimeter
  * @return {Promise<RecruitmentSummary>} - Session header
@@ -21,7 +21,7 @@ import { RecruitmentStatuses } from '@/utils/constants/organisation/recruitment'
 export const closeSession = async (id: string, scope: AccessScope): Promise<RecruitmentSummary> => {
   await reachableSession(id, scope)
 
-  // Status comes last so a failure can be retried
+  // Status last so failure retries
   const failed = await admitSession(id)
   if (failed.length > 0) {
     throw conflict(RECRUITMENT_COPY.closeFailed.replace('{names}', failed.join(', ')))

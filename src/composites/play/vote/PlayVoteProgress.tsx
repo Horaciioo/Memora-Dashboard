@@ -4,14 +4,14 @@ import { PLAY_VOTE_PROGRESS } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 export interface PlayVoteProgressProps {
-  // Steps still on the path, in order
+  // Steps still on the path
   steps: string[]
   // Step on screen
   step: string
 }
 
 /**
- * Session progress of a launch vote: a bar of segments & the step count
+ * Launch vote progress bar
  * @param {PlayVoteProgressProps} props - Steps & current step
  * @return {JSX.Element | null}
  */

@@ -12,14 +12,14 @@ import { instantToWall } from '@/utils/format/time/zone'
 // Wall day of a moment
 const dayOf = (moment: string): string => instantToWall(moment).slice(0, 10)
 
-// Entries read for a window, more than a day holds
+// Entries read for a window
 const PLAN_LIMIT = 50
 
 /**
- * Read what a point is made of, each source under the member's own rights
+ * Read what point is made of
  * @param {ResolverContext} context - Resolver context
  * @param {AgendaSpan} span - Window told
- * @return {Promise<AgendaFacts>} - Facts, nothing the member may not read
+ * @return {Promise<AgendaFacts>} - Facts
  */
 
 export const readAgendaFacts = async (

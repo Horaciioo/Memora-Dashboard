@@ -1,9 +1,9 @@
-// Rows where a raster glitch cut a one-pixel sea line through land
+// Rows with glitched sea lines
 export const SEAM_SLITS = 100
 
 /**
- * Fill the one-pixel sea slits of every glitched row, land above & below
- * @param {Uint8Array} mask - Land mask, 1 land
+ * Fill sea slits in glitched rows
+ * @param {Uint8Array} mask - Land mask one is land
  * @param {number} width - Width
  * @param {number} height - Height
  * @return {number[]} - Rows repaired

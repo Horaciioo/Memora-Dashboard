@@ -4,7 +4,7 @@ import { prisma } from '@/core/lib/db'
 import type { GuideKey } from '@/declarations/academy/welcome'
 
 /**
- * Whether a member already saw a one-time guide
+ * Whether member saw one-time guide
  * @param {string} accountId - Account identifier
  * @param {GuideKey} key - Guide
  * @return {Promise<boolean>} - Seen
@@ -33,7 +33,7 @@ export const markGuideSeen = async (accountId: string, key: GuideKey): Promise<v
 }
 
 /**
- * Guides of the first visit, never shown again by a reset
+ * Guides of the first visit
  * @param {string} key - Guide key
  * @return {boolean} - Belongs to the first visit
  */
@@ -42,7 +42,7 @@ const isTourGuide = (key: string): boolean =>
   key.startsWith('visite-') || key.startsWith('tour-page:')
 
 /**
- * Show the one-time guides again, the first visit stays done
+ * Show the one-time guides again
  * @param {string} accountId - Account identifier
  * @return {Promise<void>} - Reset
  */

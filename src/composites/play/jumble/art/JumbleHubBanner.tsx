@@ -7,11 +7,11 @@ const { stick, sortSize } = JUMBLE_BANNER.frames.banner
 const { orders, beat, word } = JUMBLE_BANNER
 const STEP = stick.size * 1.08
 const DUR = `${beat * orders.length}s`
-// Lift height while a sort changes slot
+// Lift height while sorting
 const LIFT = stick.size * 0.9
 
 /**
- * Translate keyframes of one sort: rest, lift, slide, drop, for every beat
+ * Keyframes rest lift slide drop
  * @param {number} index - Letter index
  * @return {{ values: string; keyTimes: string }} - SMIL values
  */
@@ -41,7 +41,7 @@ const sortPath = (index: number) => {
 }
 
 /**
- * Hub ground of Jumble: a printer's case, lead sorts hopping over each other until the word is set
+ * Jumble printer case
  * @return {JSX.Element}
  */
 

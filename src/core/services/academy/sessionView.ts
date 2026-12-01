@@ -10,7 +10,7 @@ import type { SessionRecruitment, SessionSummary } from '@/types/training/academ
 import type { AcademySessionStatusName } from '@/utils/constants/access/hierarchy'
 
 /**
- * Rank of each session among those of its function
+ * Session rank in function
  * @return {Promise<Map<string, number>>} - Number by session
  */
 
@@ -147,7 +147,7 @@ export const toSummary = (
   }
 }
 
-// Everything a session row needs to become a summary
+// Everything session row needs for summary
 export const SESSION_SHAPE = {
   jobFunction: true,
   referents: { include: { account: true } },

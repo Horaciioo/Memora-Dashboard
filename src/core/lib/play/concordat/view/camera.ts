@@ -1,5 +1,5 @@
 /**
- * Window on the map: pixel offset of the top left tile & pixels per tile
+ * Map pixel offset & tile size
  * @typedef {Object} ConcordatCamera
  */
 
@@ -10,7 +10,7 @@ export interface ConcordatCamera {
 }
 
 /**
- * Size of the screen & of the map it shows
+ * Screen & map size shown
  * @typedef {Object} ConcordatFrame
  */
 
@@ -22,7 +22,7 @@ export interface ConcordatFrame {
 }
 
 /**
- * Smallest zoom, the whole map in view
+ * Smallest zoom
  * @param {ConcordatFrame} frame - Sizes
  * @param {number} share - Share of the view used
  * @return {number} - Pixels per tile
@@ -32,7 +32,7 @@ export const fitScale = (frame: ConcordatFrame, share: number): number =>
   Math.min(frame.viewWidth / frame.mapWidth, frame.viewHeight / frame.mapHeight) * share
 
 /**
- * Camera showing the whole map, centred
+ * Camera showing the whole map
  * @param {ConcordatFrame} frame - Sizes
  * @param {number} share - Share of the view used
  * @return {ConcordatCamera} - Camera
@@ -48,7 +48,7 @@ export const fitCamera = (frame: ConcordatFrame, share: number): ConcordatCamera
   }
 }
 
-// Offset kept inside the view, centred when the map is smaller
+// Offset kept inside the view
 const clampAxis = (offset: number, view: number, size: number, slack: number): number =>
   size + 2 * slack <= view
     ? (view - size) / 2
@@ -58,7 +58,7 @@ const clampAxis = (offset: number, view: number, size: number, slack: number): n
  * Camera kept over the map
  * @param {ConcordatCamera} camera - Camera
  * @param {ConcordatFrame} frame - Sizes
- * @param {number} slack - Free margin around the map in pixels
+ * @param {number} slack - Free margin round map px
  * @return {ConcordatCamera} - Camera
  */
 
@@ -73,7 +73,7 @@ export const clampCamera = (
 })
 
 /**
- * Zoom that keeps the point under the pointer still
+ * Zoom keeping pointer point still
  * @param {ConcordatCamera} camera - Camera
  * @param {number} factor - Scale multiplier
  * @param {number} pointX - Pointer x in pixels
@@ -89,7 +89,7 @@ export const zoomCamera = (
   pointY: number,
   limits: number[]
 ): ConcordatCamera => {
-  // A dead scale (zero or NaN) restarts from the smallest zoom
+  // Dead scale restarts at smallest zoom
   const from = camera.scale > 0 ? camera.scale : limits[0] || 1
   const scale = Math.min(limits[1], Math.max(limits[0], from * factor))
   const ratio = scale / from
@@ -102,7 +102,7 @@ export const zoomCamera = (
 }
 
 /**
- * Tile under a screen point, minus one outside the map
+ * Tile under a screen point
  * @param {ConcordatCamera} camera - Camera
  * @param {ConcordatFrame} frame - Sizes
  * @param {number} pointX - Pointer x in pixels

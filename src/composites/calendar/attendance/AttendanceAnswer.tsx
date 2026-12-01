@@ -24,7 +24,7 @@ export interface AttendanceAnswerProps {
 }
 
 /**
- * Viewer's own roll-call answer, with the hours dialog
+ * Viewer's own roll-call answer
  * @param {CalendarEntry} entry - Roll-call entry on screen
  * @param {boolean} pending - A mutation is in flight
  * @param {(status: AttendanceStatusName, hours?: { from: string, to: string }) => void} onRespond - Send Present or Absent
@@ -40,9 +40,9 @@ export const AttendanceAnswer = ({ entry, pending, onRespond }: AttendanceAnswer
   const isAnswered = roster.mine !== null && roster.mine !== AttendanceStatuses.Pending
   const isPresent = roster.mine === AttendanceStatuses.Present
   const AnswerIcon = ICONS[isPresent ? 'check' : 'cross']
-  // Green once present, red once absent, grey before an answer
+  // Green once present
   const answerTone = isAnswered ? (isPresent ? 'success' : 'danger') : 'neutral'
-  // A live names where to go once they come
+  // Live names where to go next
   const hasLiveLink = isPresent && roster.asksHours && !roster.isClosed && entry.href !== null
   const answerCopy = isPresent
     ? hasLiveLink
@@ -50,14 +50,14 @@ export const AttendanceAnswer = ({ entry, pending, onRespond }: AttendanceAnswer
       : CALENDAR_COPY.answeredPresent
     : CALENDAR_COPY.answeredAbsent
 
-  // Leaving the answer view closes the change view
+  // Leaving answer view closes change
   const answer = (status: AttendanceStatusName, hours?: { from: string; to: string }) => {
     setIsChanging(false)
     setAskingHours(false)
     onRespond(status, hours)
   }
 
-  // Hours are asked before a Present goes out
+  // Hours asked before Present
   const sayPresent = () =>
     roster.asksHours ? setAskingHours(true) : answer(AttendanceStatuses.Present)
 

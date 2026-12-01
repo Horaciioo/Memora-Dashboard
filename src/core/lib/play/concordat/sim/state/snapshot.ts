@@ -33,7 +33,7 @@ import type {
 } from '@/types/games/concordat'
 
 /**
- * Storable game, the map is kept apart
+ * Storable game
  * @typedef {Object} ConcordatSnapshot
  */
 
@@ -61,7 +61,7 @@ export interface ConcordatSnapshot {
       >
     >)[]
   corps: ConcordatCorps[]
-  // Systems, absent in games saved before they existed
+  // Systems
   nextId?: number
   buildings?: ConcordatBuilding[]
   ships?: ConcordatShip[]
@@ -166,7 +166,7 @@ export const importState = (map: ConcordatMap, snapshot: ConcordatSnapshot): Con
     rng: snapshot.rng,
     owner: new Uint8Array(Buffer.from(snapshot.owner, 'base64')),
     players: snapshot.players.map((player) => ({
-      // Saves older than the powers are all seats
+      // Saves older than powers are seats
       kind: ConcordatPowers.Human,
       name: '',
       color: 0,

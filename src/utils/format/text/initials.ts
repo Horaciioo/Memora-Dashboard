@@ -1,5 +1,5 @@
 /**
- * Build the fallback initials of a name
+ * Fallback initials of a name
  * @param {string} name - Display name
  * @return {string} - Up to two letters
  */

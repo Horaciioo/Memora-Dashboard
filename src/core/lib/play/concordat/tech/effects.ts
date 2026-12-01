@@ -3,7 +3,7 @@ import type { ConcordatState } from '@/types/games/concordat'
 import { CONCORDAT_TECH_ORDER } from '@/utils/constants/games/concordat'
 
 /**
- * Add what the tiers reached give to the effects of each nation
+ * Add tier rewards to nation effects
  * @param {ConcordatState} state - Game
  * @return {void}
  */

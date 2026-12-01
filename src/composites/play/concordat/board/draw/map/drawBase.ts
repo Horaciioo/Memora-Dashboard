@@ -5,7 +5,7 @@ import { rgbText } from '@/core/lib/play/concordat'
 const { frame, drop, wash } = CONCORDAT_ART
 
 /**
- * Board frame with its hard drop shadow, then the paper map
+ * Board frame drop shadow
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}

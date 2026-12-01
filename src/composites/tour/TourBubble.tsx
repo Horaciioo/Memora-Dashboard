@@ -13,19 +13,19 @@ import type { TourRect } from '@/types/organisation/tour'
 import { cn } from '@/utils/classnames'
 
 export interface TourBubbleProps {
-  // Part the bubble speaks about, none sits at the bottom of the screen
+  // Part the bubble speaks about
   rect: TourRect | null
   title: string
   body: string
-  // Position among the steps of the page
+  // Position among page steps
   progress?: { index: number; total: number }
   // Buttons under the words
   children: ReactNode
 }
 
 /**
- * Words of the tour, set beside the part they speak about
- * @param {TourBubbleProps} props - Part, words & buttons
+ * Words of the tour
+ * @param {TourBubbleProps} props - Part
  * @return {JSX.Element | null}
  */
 

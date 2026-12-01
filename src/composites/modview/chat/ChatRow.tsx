@@ -36,7 +36,7 @@ const BADGE_ICONS: Record<ChatBadge, IconName> = {
   subscriber: 'modeSubscribers',
 }
 
-// Style of the gesture box per placement
+// Gesture box style per placement
 const TOOLS_CLASS = {
   left: 'tools',
   hover: 'toolsHover',
@@ -50,7 +50,7 @@ export interface ChatRowProps {
   toolsPosition: ModPreferences['toolsPosition']
   actions: ModActionConfig[]
   confirmHarsh: boolean
-  // Times the line was said, when said again
+  // Times the line was said
   repeat?: number
   roster?: Record<string, MemoraRank>
   emblems?: Record<string, SeatEmblem>
@@ -59,12 +59,12 @@ export interface ChatRowProps {
   onPick: (chatter: Chatter) => void
   onWatch: (chatter: Chatter) => void
   onReply: (message: ChatMessage) => void
-  // Opens the thread of a reply, none inside the thread itself
+  // Opens the thread of a reply
   onThread?: (threadId: string) => void
 }
 
 /**
- * One chat line: its gestures at the start, always in sight
+ * Chat line start gestures
  * @param {ChatRowProps} props - Line props
  * @return {JSX.Element}
  */
@@ -91,7 +91,7 @@ const ChatLineBody = ({
   const isFirst = message.isFirst && options.firstMessages
   const nameColour = chatColour(message.author)
 
-  // The rank glyph stands in for the platform mod badge
+  // Rank glyph for mod badge
   const tier = tierOf(message.author, roster)
   const rankIcon = TIER_BADGE_ICONS[tier]
   const emblem = emblems?.[message.author.id]
@@ -108,14 +108,14 @@ const ChatLineBody = ({
     />
   )
 
-  // The moderator's own buttons, after the reply gesture
+  // The moderator's own buttons
   const target = { chatterId, messageId: message.id }
   const { run, dialog } = useActionRunner(onAct, confirmHarsh)
   const runAction = (action: ModActionConfig) => run(action, target, message.author.name)
   const ReplyIcon = ICONS.reply
   const isInCard = toolsPosition === 'card'
 
-  // A removed line keeps its sanctions, only the reply goes
+  // A removed line keeps its sanctions
   const toolsNode = (
     <span className={MODVIEW_CHAT[TOOLS_CLASS[toolsPosition]]}>
       {!isDeleted && (
@@ -133,7 +133,7 @@ const ChatLineBody = ({
     </span>
   )
 
-  // Right click on the line: answer, watch, pin
+  // Right click answers watches pins
   const pin = gate({ kind: 'pin', messageId: message.id })
   const pinItem: MenuItem[] = pin.allowed
     ? [

@@ -90,8 +90,8 @@ export const SuspensWall = ({
 }
 
 /**
- * Neon tube: dark glass under a bright core
- * @param {object} props - Path, colour, width, filter id & extra children
+ * Neon tube dark glass core
+ * @param {object} props - Path
  * @return {JSX.Element}
  */
 
@@ -124,8 +124,8 @@ export const SuspensTube = ({
 )
 
 /**
- * Word sign: lit letters & dark blanks
- * @param {object} props - Place, id prefix & letter children
+ * Word sign lit letters
+ * @param {object} props - Place
  * @return {JSX.Element}
  */
 

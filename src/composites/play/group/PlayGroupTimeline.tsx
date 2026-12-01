@@ -10,7 +10,7 @@ export interface PlayGroupTimelineProps {
 }
 
 /**
- * Steps of the creation, the ones reached are filled
+ * Steps of the creation
  * @param {PlayGroupTimelineProps} props - Labels & current index
  * @return {JSX.Element}
  */

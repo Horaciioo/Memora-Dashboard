@@ -27,7 +27,7 @@ const PORTRAIT = 10
 const RING = 26
 
 /**
- * Car on its road, glides along the track & wears the portrait of its driver
+ * Car on its road
  * @param {StopGoCarProps} props - Car
  * @return {JSX.Element}
  */

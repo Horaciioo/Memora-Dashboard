@@ -11,7 +11,7 @@ import { GOLF_BOARD_COPY } from '@/declarations/play/golf/copy'
 import { GOLF_SCORECARD } from '@/declarations/ui/variants'
 
 /**
- * Scorecard laid over the course between two holes
+ * Scorecard over course holes
  * @param {GolfScorecardProps & Object} props - Cards & timer
  * @return {JSX.Element}
  */

@@ -16,7 +16,7 @@ import { toStep } from '@/core/services/recruitment/shape'
 import { reachableSession, stepSession } from '@/core/services/recruitment/reach'
 
 /**
- * Add a step to a session timeline
+ * Add step to session timeline
  * @param {string} sessionId - Session identifier
  * @param {FormValues} values - Parsed body
  * @param {AccessScope} scope - Perimeter
@@ -104,7 +104,7 @@ export const setStepDone = async (
 ): Promise<RecruitmentStepView> => {
   const sessionId = await stepSession(id, scope)
 
-  // Steps are cleared one after the other
+  // Steps cleared one after other
   const steps = await prisma.recruitmentStep.findMany({
     where: { sessionId },
     orderBy: [...STEP_ORDER],

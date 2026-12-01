@@ -2,7 +2,7 @@ import type { ModActionConfig, ModSavedReason, ModLastReasons } from '@/types/li
 import type { ChatModeName } from '@/types/live/chat'
 
 /**
- * Choices a moderator keeps from one live to the next
+ * Choices kept across lives
  * @typedef {Object} ModPreferences
  * @property {boolean} timestamps - Hour before each line
  * @property {boolean} badges - Badges before each name
@@ -11,10 +11,10 @@ import type { ChatModeName } from '@/types/live/chat'
  * @property {boolean} mergeHistory - Messages & sanctions in one list
  * @property {boolean} colouredNames - Names in their own colour
  * @property {'hover' | 'alt'} pauseMode - What stands the chat still
- * @property {'left' | 'hover' | 'right' | 'card'} toolsPosition - Where the gestures of a line show
+ * @property {'left' | 'hover' | 'right' | 'card'} toolsPosition - Gestures position on a line
  * @property {string[]} repeatWords - Words whose repeated lines are counted
  * @property {ModBadword[]} badwords - Personal words caught in the queue
- * @property {ModActionConfig[]} actions - Sanction buttons, in order
+ * @property {ModActionConfig[]} actions - Sanction buttons
  * @property {boolean} confirmHarsh - Ban & long timeouts ask first
  * @property {boolean} hideBots - Lines of bots left out
  * @property {'small' | 'normal' | 'large'} textSize - Size of the chat text
@@ -52,9 +52,9 @@ export interface ModPreferences {
   hideBots: boolean
   textSize: 'small' | 'normal' | 'large'
   density: 'compact' | 'normal' | 'airy'
-  // Stream above the chat on a phone
+  // Stream above the chat on phone
   showStream: boolean
-  // Pages of the phone Mod View, left to right
+  // Pages of the phone Mod View
   pageOrder: MobilePageKey[]
 }
 
@@ -65,7 +65,7 @@ export interface ModPreferences {
  * @property {'text' | 'icon'} look - Drawn as
  * @property {string} label - Button text or icon name
  * @property {string} icon - Glyph key
- * @property {string | null} colour - Hexadecimal, null for the ink
+ * @property {string | null} colour - Hexadecimal
  * @property {string} message - Line sent
  * @property {'always' | ChatModeName} showWhen - Chat mode that shows it
  */
@@ -81,10 +81,10 @@ export interface ModChatButton {
 }
 
 /**
- * One personal word caught in the queue
+ * One personal word caught in queue
  * @typedef {Object} ModBadword
  * @property {string} term - Word or phrase
- * @property {string | null} colour - Hexadecimal, null for the danger tone
+ * @property {string | null} colour - Hexadecimal
  * @property {boolean} isSuggested - Also proposes a sanction
  */
 

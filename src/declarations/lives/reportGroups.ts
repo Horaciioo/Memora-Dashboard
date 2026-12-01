@@ -1,7 +1,7 @@
 import type { ModerationKind } from '@prisma/client'
 
 /**
- * Families of gestures the Bilan charts draw
+ * Gesture families the Bilan charts
  * @type {readonly string[]}
  */
 

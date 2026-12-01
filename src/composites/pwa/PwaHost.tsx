@@ -15,7 +15,7 @@ export interface PwaHostProps {
 }
 
 /**
- * Installed application wiring: worker, updates, badge, network, install hint
+ * Installed app wiring
  * @param {boolean} isPushReady - Pushes configured on the server
  * @return {JSX.Element}
  */

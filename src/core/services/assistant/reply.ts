@@ -82,7 +82,7 @@ export const slot = (key: AssistantSlotKey, value: string): AssistantSlot => ({
 })
 
 /**
- * Nothing understood, the suggestions are those of the page on screen
+ * Nothing understood
  * @param {string} [pathname] - Page on screen
  * @return {AssistantProposal} - Unknown reply
  */
@@ -146,12 +146,12 @@ export const askChoice = ({
   })
 
 /**
- * Say lines already written, then offer answers
+ * Say lines already written
  * @param {Object} input - Speech parts
  * @param {AssistantIntentName | null} input.intent - Recognised intent
- * @param {AssistantSayLine[]} input.lines - What Memora says, one idea per line
+ * @param {AssistantSayLine[]} input.lines - What Memora says
  * @param {string[]} [input.replies] - Sentences the member can click
- * @param {boolean} [input.walk] - The lines are subjects Memora can tell one by one
+ * @param {boolean} [input.walk] - Lines are subjects Memora tells
  * @return {AssistantProposal} - Ready proposal
  */
 

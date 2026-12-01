@@ -10,18 +10,18 @@ import { PAGE_OPTIONS_HOST_ID, TOP_BAR_TOOLS_HOST_ID } from '@/declarations/ui/d
 import { PAGE_STYLES } from '@/declarations/ui/variants'
 
 export interface BannerToolsProps {
-  // Name of the page when the trail holds none
+  // Page name when trail empty
   title: string
-  // Collaborative portraits stay out of personal spaces
+  // Collaborative portraits stay out of spaces
   showPresence?: boolean
   trailingTools?: ReactNode
 }
 
-// The host never changes under a mounted page
+// Host never changes under a page
 const subscribeNothing = () => () => {}
 
 /**
- * Page options & star: in the banner bar, in the top bar of a phone
+ * Page options & star in banner
  * @param {string} title - Page name stand-in for the star
  * @param {boolean} [showPresence] - Shows collaborative portraits
  * @param {ReactNode} [trailingTools] - Extra controls

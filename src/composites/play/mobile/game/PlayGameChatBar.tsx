@@ -22,13 +22,13 @@ export interface PlayGameChatBarProps {
   // Absent in a lobby
   crowd?: { players: PlayFace[]; spectators: PlayFace[] }
   feed?: ReactNode
-  // Game with its own HUD skin, the feed sheet wears it
+  // Game with its own HUD skin
   game: PlayGameName
 }
 
 /**
- * Phone chat bar: bubbles above, hide key left, feed key right
- * @param {PlayGameChatBarProps} props - Chat, crowd, feed & game
+ * Phone chat bar keys
+ * @param {PlayGameChatBarProps} props - Chat
  * @return {JSX.Element}
  */
 
@@ -40,7 +40,7 @@ export const PlayGameChatBar = ({ chat, crowd, feed, game }: PlayGameChatBarProp
   const [isSheetOpen, setSheetOpen] = useState(false)
   const BubblesIcon = isShown ? ICONS.playChat : ICONS.hidden
   const FeedIcon = ICONS.playFeed
-  // The bar & its bubbles wear the game's HUD skin
+  // Bar wears game HUD skin
   const skin = PLAY_HUD_SKINS.get(game)
   const hud = game.toLowerCase()
 

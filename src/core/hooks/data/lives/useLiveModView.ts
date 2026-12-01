@@ -13,7 +13,7 @@ import type { LiveView } from '@/types/live/lives'
 import type { ActContext, ModViewDriver, ModViewIntent, ModViewState } from '@/types/live/modview'
 
 /**
- * Empty Mod View shown until the snapshot lands
+ * Empty Mod View until snapshot
  * @param {LiveView} live - Live
  * @return {ModViewState} - State
  */
@@ -46,8 +46,7 @@ const playerUrl = (login: string): string => {
 }
 
 /**
- * Drive the Mod View of a real live: snapshot first, then the live feed, gestures sent with the
- * member's own Twitch account
+ * Mod View of real live first
  * @param {LiveView} live - Live
  * @return {ModViewDriver} - Driver
  */
@@ -66,7 +65,7 @@ export const useLiveModView = (live: LiveView): ModViewDriver => {
   )
   const reload = useLiveFeed(live.id, setState, shape)
 
-  // Level name & panel come from the page, reread once the level moved, once per level
+  // Level name & panel from page
   const router = useRouter()
   const reread = useRef<number | null | undefined>(undefined)
   const shown = live.liveconLevel?.level ?? null
@@ -76,12 +75,12 @@ export const useLiveModView = (live: LiveView): ModViewDriver => {
     router.refresh()
   }, [state.liveconLevel, shown, router])
 
-  // Gestures still on their way, a second click on the same one is dropped
+  // Gestures still on their way
   const inFlight = useRef(new Set<string>())
   const act = useCallback(
     async (intent: ModViewIntent, context?: ActContext) => {
       const signature = JSON.stringify(intent)
-      // Already on its way, not refused
+      // Already on its way
       if (inFlight.current.has(signature)) return true
 
       inFlight.current.add(signature)

@@ -5,7 +5,7 @@ import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/organisation/ab
 import { parseDay, startOfDay } from '@/utils/format/time/days'
 
 /**
- * What the member wrote for their team
+ * Member note for team
  * @param {MemberAbsence} absence - Absence row
  * @return {string | null} - Reason
  */
@@ -14,9 +14,9 @@ export const absenceReasonText = (absence: MemberAbsence): string | null =>
   absence.reason?.trim() || null
 
 /**
- * Length of an absence, a partial one says so
+ * Length of an absence
  * @param {MemberAbsence} absence - Absence row
- * @return {string} - "10 jours, partielle"
+ * @return {string} - "10 jours (partielle)"
  */
 
 export const absenceDurationText = (absence: MemberAbsence): string => {
@@ -60,7 +60,7 @@ export const absenceSpan = (start: string, end: string): { days: string; month: 
 }
 
 /**
- * A range read as a sentence: "lundi 26 au vendredi 30 octobre"
+ * Range read as a sentence
  * @param {string} start - First day
  * @param {string} end - Last day
  * @return {string} - Sentence
@@ -83,7 +83,7 @@ export const absenceSentence = (start: string, end: string): string => {
 }
 
 /**
- * A range spoken in a sentence: "du lundi 26 au vendredi 30 octobre", "le lundi 26 octobre"
+ * A range spoken in a sentence
  * @param {string} start - First day
  * @param {string} end - Last day
  * @return {string} - Range with its article
@@ -93,7 +93,7 @@ export const absenceRange = (start: string, end: string): string =>
   `${start === end ? 'le' : 'du'} ${absenceSentence(start, end)}`
 
 /**
- * Whether an absence is closed: refused, withdrawn, or its last day already behind
+ * Absence closed or not
  * @param {MemberAbsence} absence - Absence to read
  * @param {number} today - Start of today
  * @return {boolean}
@@ -105,7 +105,7 @@ export const isFinishedAbsence = (absence: MemberAbsence, today: number): boolea
   startOfDay(parseDay(absence.endDate)).getTime() < today
 
 /**
- * Whether the first day of an absence is reached
+ * Absence first day reached
  * @param {MemberAbsence} absence - Absence to read
  * @param {number} today - Start of today
  * @return {boolean}

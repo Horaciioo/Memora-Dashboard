@@ -103,7 +103,7 @@ export interface DiscordCategory {
 }
 
 /**
- * One role group of the member list
+ * Role group in member list
  * @typedef {Object} DiscordMemberGroup
  * @property {string} role - Group title
  * @property {DiscordAuthor[]} members - Members drawn
@@ -132,12 +132,12 @@ export interface DiscordReplicaState {
   memberGroups: DiscordMemberGroup[]
   // Role names a mention may name
   roles: Record<string, { name: string; colour: string }>
-  // Step of the support guide in force
+  // Support guide current step
   guideStep: number | null
 }
 
 /**
- * One thing a Discord scene makes happen
+ * One thing a Discord scene does
  * @typedef {Object} DiscordSceneEvent
  */
 

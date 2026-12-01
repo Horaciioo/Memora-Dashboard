@@ -15,7 +15,7 @@ export const LUDO_BONUSES = ['ghost', 'double', 'boost', 'chameleon'] as const
 
 export const LUDO_MALUSES = ['duel', 'faulty', 'stall', 'blind'] as const
 
-// Tag of the dice lines thrown in a storm of dice
+// Dice line tag in dice storm
 export const LUDO_STORM_TAG = 'frenzy'
 
 export type LudoBonusName = (typeof LUDO_BONUSES)[number]
@@ -30,7 +30,7 @@ const faulty = node('faulty')
 const frenzy = node('frenzy')
 
 /**
- * Squares of a quarter, read as offsets
+ * Squares of a quarter
  * @param {unknown} raw - Offsets
  * @param {string} path - Config path
  * @return {number[]} - Offsets
@@ -48,7 +48,7 @@ const readOffsets = (raw: unknown, path: string): number[] =>
 
 export const LUDO_CHAOS = {
   jokers: readInteger(chaos.jokers, { path: 'play/ludo.chaos.jokers', fallback: 1, min: 0 }),
-  // Offsets of action squares in each quarter
+  // Action square offsets per quarter
   bonusSquares: readOffsets(chaos.bonusSquares, 'play/ludo.chaos.bonusSquares'),
   malusSquares: readOffsets(chaos.malusSquares, 'play/ludo.chaos.malusSquares'),
   ghostTurns: readInteger(ghost.turns, {
@@ -84,14 +84,14 @@ export const LUDO_CHAOS = {
     fallback: 3,
     min: 1,
   }),
-  // Chance, at the start of a turn, of a storm of dice thrown by everyone together
+  // Chance
   frenzyChance: readNumber(frenzy.chance, {
     path: 'play/ludo.chaos.frenzy.chance',
     fallback: 0.12,
     min: 0,
     max: 1,
   }),
-  // Beats of the screen, in milliseconds
+  // Beats of the screen
   duelMs: readInteger(chaos.duelMs, { path: 'play/ludo.chaos.duelMs', fallback: 900, min: 100 }),
   effectMs: readInteger(chaos.effectMs, {
     path: 'play/ludo.chaos.effectMs',

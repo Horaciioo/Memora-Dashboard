@@ -16,7 +16,7 @@ import type { EngineSession } from '@/types/games/play/engine'
 import { NavalPhases, NavalResults } from '@/utils/constants/games/naval'
 import { SECOND_MS } from '@/utils/constants/time'
 
-// Result as a number, shots travel as tuples
+// Result as a number
 const RESULT_CODES = {
   [NavalResults.Miss]: 0,
   [NavalResults.Hit]: 1,
@@ -26,7 +26,7 @@ const RESULT_CODES = {
 } as const
 
 /**
- * Naval battle read once, then each viewer's board drawn from it
+ * Naval battle read once
  * @param {EngineSession} session - Game
  * @return {Promise<(viewerId: string) => object>} - Board of a viewer
  */
@@ -58,7 +58,7 @@ export const navalBoards = async (session: EngineSession) => {
   /**
    * Captain's own match
    * @param {string} viewerId - Reader
-   * @return {number} - Match index, -1 when none
+   * @return {number} - Match index
    */
 
   const myMatchOf = (viewerId: string): number => {
@@ -69,7 +69,7 @@ export const navalBoards = async (session: EngineSession) => {
     return myMatch ? (matchIndex.get(myMatch.id) ?? -1) : -1
   }
 
-  // Shared by every viewer, read once
+  // Shared by every viewer
   const board = {
     settings,
     sea: { size: sea.size, fleet: sea.fleet, reachScale: sea.reachScale },
@@ -108,13 +108,13 @@ export const navalBoards = async (session: EngineSession) => {
       turn: match.turnId ? (indexOfId.get(match.turnId) ?? -1) : -1,
       startsAt: match.startsAt,
       turnEndsAt: match.turnEndsAt,
-      // Moment the shooter may fire, after the last shot played out
+      // Moment the shooter may fire
       readyAt: new Date(
         match.turnEndsAt.getTime() -
           (settings.turnSeconds + NAVAL_SETTINGS.graceSeconds) * SECOND_MS
       ),
     })),
-    // Rev, match, shooter, target, column, row, result, weapon, orientation
+    // Rev
     shots: shots.map((shot) => [
       shot.rev,
       matchIndex.get(shot.matchId) ?? -1,
@@ -126,7 +126,7 @@ export const navalBoards = async (session: EngineSession) => {
       weaponCode(shot.weapon),
       shot.orientation,
     ]),
-    // Ships sent down, shown whole
+    // Ships sent down
     sunk: matches.flatMap((match, index) =>
       match.fighters.flatMap((targetId) =>
         sunkShips(fleetOf(targetId), shotsAt(match.id, targetId)).map((ship) => ({
@@ -143,7 +143,7 @@ export const navalBoards = async (session: EngineSession) => {
 
     return {
       ...board,
-      // Only the viewer's own ships, the rest shows at the end
+      // Only the viewer's own ships
       you: me
         ? {
             fleet: (me.fleet ?? null) as unknown as NavalShip[] | null,
@@ -157,7 +157,7 @@ export const navalBoards = async (session: EngineSession) => {
 }
 
 /**
- * Board of a naval battle as one viewer may see it
+ * Naval board as viewer sees
  * @param {EngineSession} session - Game
  * @param {string} viewerId - Reader
  * @return {Promise<object>} - Board

@@ -42,7 +42,7 @@ const presenceOf = (hazard: GolfHazard, now: number): number => {
 }
 
 /**
- * White streaks sweeping the course along one gust
+ * White streaks along gust
  * @param {GustProps} props - Gust
  * @return {JSX.Element}
  */
@@ -55,7 +55,7 @@ const Streaks = ({ hazard, hole, paint }: Omit<GustProps, 'serverNow'>) => {
 
   useFrame(({ clock }) => {
     streaks.current?.children.forEach((streak, index) => {
-      // Each streak crosses the course then starts over
+      // Streak crosses course then resets
       const progress = (clock.elapsedTime * gust.speed + index / gust.streaks) % 1
       const along = (progress - 0.5) * reach * 1.4
       const lateral = (((index * 0.61) % 1) - 0.5) * reach * gust.spread
@@ -81,7 +81,7 @@ const Streaks = ({ hazard, hole, paint }: Omit<GustProps, 'serverNow'>) => {
 }
 
 /**
- * Little white squares streaming off every fan along the wind
+ * White squares streaming off fans
  * @param {Object} props - Fans
  * @param {GolfHazard} props.hazard - Gust
  * @param {[number, number, number][]} props.spots - Fan spots with their floor
@@ -109,7 +109,7 @@ const WindSquares = ({
     if (!mesh) return
     spots.forEach(([x, floor, z], fan) => {
       for (let index = 0; index < perFan; index += 1) {
-        // Each square leaves the fan, drifts away & thins out
+        // Each square leaves the fan
         const progress = (clock.elapsedTime * speed + index / perFan + fan * 0.137) % 1
         const lateral = (((index * 0.61 + fan * 0.29) % 1) - 0.5) * spread
         holder.position.set(
@@ -139,7 +139,7 @@ const WindSquares = ({
 }
 
 /**
- * Fans of one gust, spinning flat on the course, their squares & the sweeping streaks
+ * Fans of one gust
  * @param {GustProps} props - Gust
  * @return {JSX.Element}
  */

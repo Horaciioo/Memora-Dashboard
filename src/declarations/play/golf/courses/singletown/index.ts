@@ -7,7 +7,7 @@ import { wallsHole } from '@/declarations/play/golf/courses/singletown/walls'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * SingleTown, six holes of one decisive shot
+ * SingleTown
  * @type {GolfHoleLayout[]}
  */
 

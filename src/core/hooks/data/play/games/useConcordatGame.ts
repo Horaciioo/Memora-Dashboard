@@ -10,7 +10,7 @@ import { listenRealtime } from '@/core/lib/realtime/socket'
 import { PLAY_STREAM_EVENTS, PLAY_TOPICS } from '@/declarations/play/progress/topics'
 
 /**
- * State of one game shared by the blocks of a page
+ * Game state shared by blocks
  * @typedef {Object} ConcordatSlot
  */
 
@@ -20,13 +20,13 @@ interface ConcordatSlot {
   version: number
   listeners: Set<() => void>
   isQueued: boolean
-  // Last board asked after a missed diff
+  // Last board asked after missed diff
   resyncAt: number
 }
 
 const slots = new Map<string, ConcordatSlot>()
 
-// Least gap between two board requests, the server refuses faster ones anyway
+// Least gap between two board requests
 const RESYNC_GAP_MS = 3000
 
 const slotOf = (sessionId: string): ConcordatSlot => {
@@ -54,7 +54,7 @@ const touch = (slot: ConcordatSlot): void => {
   })
 }
 
-// A board replaces everything held, an older one is ignored
+// A board replaces everything held
 const offerBoard = (slot: ConcordatSlot, board: ConcordatBoard | null | undefined): void => {
   if (!board || (slot.client && board.rev < slot.client.rev)) return
 
@@ -63,7 +63,7 @@ const offerBoard = (slot: ConcordatSlot, board: ConcordatBoard | null | undefine
 }
 
 /**
- * Live Concordat state: a board first, then every diff of the socket
+ * Live Concordat state board first
  * @param {string} sessionId - Game
  * @param {ConcordatBoard | null} initial - Board of the page render
  * @return {{ client: ConcordatClientState | null, version: number, act: (body: Record<string, unknown>) => Promise<boolean> }} - State & commands
@@ -84,9 +84,9 @@ export const useConcordatGame = (sessionId: string, initial: ConcordatBoard | nu
         const text = (data as { d?: unknown } | null)?.d
         if (event !== PLAY_STREAM_EVENTS.diff || typeof text !== 'string' || !slot.client) return
 
-        // A missed diff asks for a fresh board
+        // Missed diff asks for fresh board
         if (applyDiff(slot.client, decodeDiff(fromBase64(text))) === 'gap') {
-          // Every diff after a gap is a gap too, ask once
+          // Every diff after gap is gap
           if (Date.now() - slot.resyncAt >= RESYNC_GAP_MS) {
             slot.resyncAt = Date.now()
             void act({ type: CONCORDAT_RESYNC })
@@ -105,7 +105,7 @@ export const useConcordatGame = (sessionId: string, initial: ConcordatBoard | nu
 
       return () => {
         slot.listeners.delete(listener)
-        // A game left drops its state, the next visit starts from its render
+        // A game left drops its state
         if (!slot.listeners.size && slots.get(sessionId) === slot) slots.delete(sessionId)
       }
     },

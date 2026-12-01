@@ -43,7 +43,7 @@ interface SyncAnswer {
 const EMPTY_UPDATE_BYTES = 2
 
 /**
- * Bind a shared document to its socket topic
+ * Bind shared document to socket
  * @param {Object} input - Link
  * @param {string} input.topic - Room topic
  * @param {Y.Doc} input.doc - Document
@@ -112,7 +112,7 @@ export const linkDoc = ({
     void requestRealtime(REALTIME_OPS.docAware, { t: topic, a }).catch(() => undefined)
   }
 
-  // Server state in, local gap out
+  // Server state in
   const sync = async () => {
     const vector = toBase64(Y.encodeStateVector(doc))
     const answer = await requestRealtime<SyncAnswer>(REALTIME_OPS.docSync, { t: topic, sv: vector })
@@ -150,7 +150,7 @@ export const linkDoc = ({
   const stopTopic = listenRealtime(topic, (event, data) =>
     reactions[event]?.((data ?? {}) as Record<string, string>)
   )
-  // A drop waits for the next seat
+  // Drop waits for next seat
   const stopWatch = watchRealtime(() => {
     if (!isRealtimeOpen()) state.isSynced = false
     report()
@@ -161,7 +161,7 @@ export const linkDoc = ({
   return () => {
     if (batch) clearTimeout(batch)
     flush()
-    // Peers drop this caret, a relink keeps it
+    // Peers drop this caret
     const kept = awareness.getLocalState()
     removeAwarenessStates(awareness, [doc.clientID], 'local')
     if (caret) clearTimeout(caret)

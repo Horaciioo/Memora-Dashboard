@@ -1,16 +1,16 @@
 import type { ReactNode } from 'react'
 
 export interface BacBookProps {
-  // Line on the cover, above the pages
+  // Line on the cover
   title?: ReactNode
-  // Line or button on the cover, under the pages
+  // Line or button on the cover
   foot?: ReactNode
   left: ReactNode
   right: ReactNode
 }
 
 /**
- * Open book: the phase's content spread over two pages, a cover frame around them
+ * Open book two pages
  * @param {BacBookProps} props - Cover lines & pages
  * @return {JSX.Element}
  */

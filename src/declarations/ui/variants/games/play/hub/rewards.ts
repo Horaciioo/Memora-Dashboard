@@ -11,7 +11,7 @@ export const PLAY_REWARD = {
 } as const
 
 /**
- * Trophy change window, banner on top & three figures
+ * Trophy change window
  * @type {Record<string, string>}
  */
 

@@ -9,7 +9,7 @@ export interface MemoraMarkProps {
 }
 
 /**
- * Memora's pink logo, round
+ * Memora's pink logo
  * @param {string} [className] - Size & extra classes
  * @return {JSX.Element}
  */

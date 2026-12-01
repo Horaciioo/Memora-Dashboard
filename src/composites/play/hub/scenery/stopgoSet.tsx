@@ -8,7 +8,7 @@ import {
 // Flag colours along the bunting
 const FLAGS = ['--play-stopgo', '--stopgo-kerb-white', '--stopgo-gold']
 
-// Bunting flags, one every 64 units
+// Bunting flags
 const BUNTING = Array.from({ length: 26 }, (_, index) => ({
   x: 24 + index * 64,
   sag: Math.sin((index / 25) * Math.PI) * 26,

@@ -5,7 +5,7 @@ import { STOPGO_MARK } from '@/composites/play/stopgo/art/StopGoMark'
 import { StopGoRoadStrip } from '@/composites/play/stopgo/art/StopGoRoadStrip'
 import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 
-// Wide tile, a car on a bend between two lawns
+// Wide tile
 const ROAD_TILE = (
   <>
     <path d="M0 250C140 214 300 232 640 196V320H0z" {...tint('--stopgo-grass')} />
@@ -20,7 +20,7 @@ const ROAD_TILE = (
 )
 
 /**
- * Game card of Stop & Go, the red single-seater
+ * Game card of Stop & Go
  * @param {object} props - Frame
  * @return {JSX.Element}
  */

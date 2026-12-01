@@ -1,6 +1,6 @@
 import { NAVAL_WATER } from '@/declarations/play/naval/skins'
 
-// Sprites kept at once, older sizes are dropped
+// Sprites kept at once
 const MAX_SPRITES = 16
 const sprites = new Map<string, HTMLCanvasElement>()
 
@@ -14,11 +14,11 @@ const HALOS = {
 export type HaloName = keyof typeof HALOS
 
 /**
- * Prerendered halo, never a gradient per frame
+ * Prerendered halo
  * @param {HaloName} name - Halo
  * @param {number} cell - Square in CSS pixels
  * @param {number} ratio - Pixel density
- * @return {HTMLCanvasElement} - Sprite, one square across
+ * @return {HTMLCanvasElement} - Sprite
  */
 
 export const haloSprite = (name: HaloName, cell: number, ratio: number): HTMLCanvasElement => {

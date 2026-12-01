@@ -21,7 +21,7 @@ export const golfStats = async (
       where: { sessionId, kind: 'HOLED', strokes: 1 },
       _count: true,
     }),
-    // Replays after a malus are no stroke
+    // Replays after malus are no stroke
     prisma.golfMove.groupBy({
       by: ['accountId'],
       where: { sessionId, kind: 'SHOT', path: { path: ['replay'], equals: true } },

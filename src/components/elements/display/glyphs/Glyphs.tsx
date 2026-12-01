@@ -6,7 +6,7 @@ export interface GlyphProps {
 }
 
 /**
- * Wraps a stroke drawing in a 24 square
+ * Stroke drawing in a 24 square
  * @param {Object} props - Sizing class
  * @return {JSX.Element}
  */

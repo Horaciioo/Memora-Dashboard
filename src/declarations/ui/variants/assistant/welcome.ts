@@ -1,10 +1,10 @@
 /**
- * What the public welcome adds to the tour's chat: the identity embed & the seal
+ * Public welcome identity embed
  * @type {Record<string, string>}
  */
 
 export const WELCOME_STYLES = {
-  // An embed in the thread, like the ones asking a field
+  // An embed in the thread
   identity:
     'flex w-full items-center gap-4 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] p-3 shadow-[var(--shadow-sm)] sm:w-auto sm:min-w-72',
   identityName: 'text-body font-bold',

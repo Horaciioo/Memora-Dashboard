@@ -6,7 +6,7 @@ import { ASSISTANT_COPY } from '@/declarations/assistant/copy'
 import { ROUTES } from '@/declarations/navigation'
 
 /**
- * Say what stays the member's own to do
+ * Say what member does own
  * @type {Resolver}
  */
 

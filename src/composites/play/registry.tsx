@@ -53,7 +53,7 @@ import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlayRulesValue {
   settings: Prisma.JsonValue
-  // Games in a tournament, null for a single game
+  // Games in a tournament
   tournamentGames: number | null
 }
 
@@ -67,12 +67,12 @@ export interface PlaySetupProps {
   isSaving: boolean
   onClose: () => void
   onSubmit: (setup: object) => void
-  // Rules being edited, none for a new game
+  // Rules being edited
   current?: PlayRulesValue
 }
 
 /**
- * What every start vote takes, asked of the host when the game launches
+ * What every start vote takes
  * @typedef {Object} PlayVoteProps
  */
 
@@ -98,7 +98,7 @@ export interface PlayRulesProps extends PlayRulesValue {
 }
 
 /**
- * Setup drawer per game, none opens straight away
+ * Setup drawer per game
  * @type {Partial<Record<PlayGameName, ComponentType<PlaySetupProps>>>}
  */
 
@@ -118,7 +118,7 @@ export const PLAY_SETUP_DRAWERS: Partial<Record<PlayGameName, ComponentType<Play
 }
 
 /**
- * Vote opened when the host launches, none starts straight away
+ * Vote opened when the host launches
  * @type {Partial<Record<PlayGameName, ComponentType<PlayVoteProps>>>}
  */
 

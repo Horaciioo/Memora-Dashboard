@@ -6,7 +6,7 @@ import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import { Permissions } from '@/utils/constants/access/permissions'
 import type { MyTrainingAction } from '@/types/training/courses'
 
-// Moves a junior may apply to their own attendance
+// Junior moves for own attendance
 const ACTIONS: MyTrainingAction[] = ['start', 'resume', 'restart', 'abandon', 'complete']
 
 export const PATCH = createProtectedRoute({

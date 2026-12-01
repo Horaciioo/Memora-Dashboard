@@ -68,7 +68,7 @@ const DockLink = ({
 }
 
 /**
- * Phone navigation: chosen pages around Home, the full menu last
+ * Phone navigation pages
  * @param {SessionUser} session - Signed-in member
  * @param {ViewContext} viewContext - View resolved server-side
  * @param {number} unreadCount - Unopened notifications resolved server-side
@@ -97,7 +97,7 @@ export const MobileDock = ({ session, viewContext, unreadCount, held }: MobileDo
     <DockLink
       key={item.href}
       item={item}
-      // A creator on air turns the glyph into the live dot
+      // On-air creator glyph becomes live dot
       Icon={railIcon(
         item.onLive && viewContext.live?.status === LiveStatuses.Live ? 'liveDot' : item.icon
       )}
@@ -108,7 +108,7 @@ export const MobileDock = ({ session, viewContext, unreadCount, held }: MobileDo
 
   return (
     <>
-      {/* The keyboard covers the bottom edge, the dock steps aside */}
+      {/* The keyboard covers the bottom edge */}
       {!isTyping && !isPlay && (
         <nav aria-label={DOCK_COPY.label} className={MOBILE_DOCK.bar}>
           {left.map(linkOf)}

@@ -21,7 +21,7 @@ import { MINUTE_MS, SECOND_MS } from '@/utils/constants/time'
 const LEAD_ROLES: string[] = LEADERSHIP_ROLES
 
 /**
- * Open a stretch unless one already runs
+ * Open stretch unless running
  * @param {string} liveId - Live
  * @param {string} accountId - Member
  * @return {Promise<void>} - Opened
@@ -42,7 +42,7 @@ export const ensureStint = async (liveId: string, accountId: string): Promise<vo
 }
 
 /**
- * End the stretch of a member who stops moderating
+ * End stretch when moderation stops
  * @param {string} liveId - Live
  * @param {string} accountId - Member
  * @return {Promise<void>} - Stopped
@@ -56,7 +56,7 @@ export const stopStint = async (liveId: string, accountId: string): Promise<void
 }
 
 /**
- * End the stretch of a member at the moment they left the Mod View
+ * End stretch when leaving Mod View
  * @param {string} liveId - Live
  * @param {string} accountId - Member
  * @param {Date} at - When they left
@@ -69,7 +69,7 @@ export const stopStintAt = async (liveId: string, accountId: string, at: Date): 
     select: { id: true, startedAt: true },
   })
 
-  // A stretch never ends before it began
+  // Stretch never ends before start
   await Promise.all(
     open.map((stint) =>
       prisma.liveModStint.update({
@@ -81,8 +81,7 @@ export const stopStintAt = async (liveId: string, accountId: string, at: Date): 
 }
 
 /**
- * End every stretch of a live that closed: a member who left the Mod View before the end stops
- * where they left, not when the live ended
+ * End live stretches of closed live
  * @param {string} liveId - Live
  * @return {Promise<void>} - Closed
  */
@@ -94,7 +93,7 @@ export const closeLiveStints = async (liveId: string): Promise<void> => {
     select: { accountId: true },
     distinct: ['accountId'],
   })
-  // Last beat of every member in one read
+  // Last beat of every member read
   const beats = await prisma.modViewPresence.groupBy({
     by: ['accountId'],
     where: { liveId, accountId: { in: open.map((row) => row.accountId) } },
@@ -111,13 +110,13 @@ export const closeLiveStints = async (liveId: string): Promise<void> => {
 }
 
 /**
- * Fold one member's stretches of a live against the hours they gave
+ * Fold member stretches against hours
  * @param {Object} input - Stretches & hours
  * @param {StintRow[]} input.rows - Stretches
  * @param {{ from: Date, to: Date } | null} input.declared - Hours given
- * @param {Date} input.cap - End given to a stretch still open
+ * @param {Date} input.cap - End of an open stretch
  * @param {boolean} input.isClosed - The live is over
- * @return {LiveSpan | null} - Span, none when nothing to say
+ * @return {LiveSpan | null} - Span
  */
 
 const toSpan = ({
@@ -135,7 +134,7 @@ const toSpan = ({
   if (!total && !declared) return null
 
   const fit = declared ? windowFit(rows, cap, declared) : null
-  // Hours still to come are not missed yet
+  // Hours to come not missed yet
   const isAbsent = declared !== null && fit?.inside === 0 && (isClosed || +cap >= +declared.to)
   const shown = total ?? { seconds: 0, from: declared!.from, to: declared!.to }
 
@@ -152,7 +151,7 @@ const toSpan = ({
 }
 
 /**
- * Hours given with a Present, by member
+ * Hours given with a Present
  * @param {{ accountId: string, availableFrom: Date | null, availableTo: Date | null }[]} seats - Roll-call rows
  * @return {Map<string, { from: Date, to: Date }>} - Hours per member
  */
@@ -169,11 +168,11 @@ const declaredHours = (
   )
 
 /**
- * Where a moderator comes from when not the Live team: Discord, or elsewhere
+ * Where moderator comes from outside Live
  * @param {Object} account - Member
  * @param {string} account.role - Role
  * @param {{ jobFunction: { name: string } }[]} account.functions - Functions held
- * @return {string | null} - Label, none for the team & the Responsables
+ * @return {string | null} - Label
  */
 
 const outsideLabel = (account: {
@@ -190,11 +189,11 @@ const outsideLabel = (account: {
 }
 
 /**
- * Who moderated a live & for how long, with those who gave hours & never came
+ * Who moderated live & how long
  * @param {string} liveId - Live
- * @param {Date} cap - End given to a stretch still open
+ * @param {Date} cap - End of an open stretch
  * @param {boolean} isClosed - The live is over
- * @return {Promise<LiveModTime[]>} - Team, earliest start first
+ * @return {Promise<LiveModTime[]>} - Team
  */
 
 export const readLiveTeam = async (
@@ -277,17 +276,17 @@ export const readLiveTeam = async (
 }
 
 /**
- * Moderation time of one member on each live, hours given included
+ * Member moderation time per live
  * @param {string} accountId - Member
  * @param {string[]} liveIds - Lives already known
- * @return {Promise<Map<string, LiveSpan>>} - Span per live, lives of missed hours too
+ * @return {Promise<Map<string, LiveSpan>>} - Span per live
  */
 
 export const readMemberSpans = async (
   accountId: string,
   liveIds: string[]
 ): Promise<Map<string, LiveSpan>> => {
-  // Lives where they gave hours, once those lives started
+  // Lives where they gave hours
   const seats = await prisma.eventAttendance.findMany({
     where: {
       accountId,
@@ -330,7 +329,7 @@ export const readMemberSpans = async (
       const span = toSpan({
         rows: byLive.get(liveId) ?? [],
         declared: seat ? (declaredHours([seat]).get(accountId) ?? null) : null,
-        // A stretch a crash left open stops with the live, not today
+        // Crash open stretch stops with live
         cap: isClosed && live?.endedAt ? live.endedAt : new Date(),
         isClosed,
       })
@@ -341,8 +340,7 @@ export const readMemberSpans = async (
 }
 
 /**
- * Rebuild the stretches a live's gestures draw, Twitch & Memora alike: one slot of
- * moderation time for every slot holding a gesture of a member
+ * Rebuild stretches of live gestures
  * @param {string} liveId - Live
  * @return {Promise<void>} - Rebuilt
  */
@@ -365,7 +363,7 @@ export const syncActionStints = async (liveId: string): Promise<void> => {
     }),
   ])
 
-  // Sitting in the Twitch chat counts like a gesture
+  // Twitch chat sitting counts as gesture
   const gestures = [
     ...actions,
     ...presences.map((row) => ({ actorAccountId: row.accountId, occurredAt: row.seenAt })),
@@ -394,7 +392,7 @@ export const syncActionStints = async (liveId: string): Promise<void> => {
 const lastSynced = new Map<string, number>()
 
 /**
- * Rebuild the gesture stretches of every live in progress, once per slot
+ * Rebuild gesture stretches of live
  * @return {Promise<void>} - Rebuilt
  */
 
@@ -417,11 +415,11 @@ export const syncOpenActionStints = async (): Promise<void> => {
   }
 }
 
-// Last look at the chat of each live
+// Last look at each live chat
 const lastLooked = new Map<string, number>()
 
 /**
- * Note which members sit in the Twitch chat of a live, a few times per slot
+ * Members in live Twitch chat
  * @param {Object} input - Live coordinates
  * @param {string} input.liveId - Live
  * @param {string} input.holderId - Member whose token reads

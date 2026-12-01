@@ -18,7 +18,7 @@ interface Banner {
 }
 
 /**
- * Banner of each nation the reader just eliminated, with its gold
+ * Nation banner after elimination
  * @param {Object} props - Game
  * @param {ConcordatClientState} props.client - Live game
  * @return {JSX.Element}
@@ -35,7 +35,7 @@ export const ConcordatZones = ({
   const seen = useRef(client.log.length)
   const next = useRef(0)
 
-  // New journal lines only, never the old ones
+  // New journal lines only
   useEffect(() => {
     const fresh = client.log.slice(seen.current)
     seen.current = client.log.length

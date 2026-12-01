@@ -14,7 +14,7 @@ export interface PageHeadingProps {
 }
 
 /**
- * Trail, emoji & title of a page
+ * Trail
  * @param {PageDetail} page - Page
  * @return {JSX.Element}
  */

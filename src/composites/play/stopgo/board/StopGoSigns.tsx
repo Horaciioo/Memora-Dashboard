@@ -12,7 +12,7 @@ export interface StopGoSignsProps {
 }
 
 /**
- * Kilometre signs beside the road, the last one is the finish
+ * Kilometre signs beside the road
  * @param {StopGoSignsProps} props - Track & maps
  * @return {JSX.Element}
  */

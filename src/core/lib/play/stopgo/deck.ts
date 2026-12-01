@@ -9,7 +9,7 @@ export type Random = () => number
 
 /**
  * Secure random source
- * @return {number} - Float in [0, 1)
+ * @return {number} - Float in zero to one
  */
 
 export const secureRandom: Random = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32
@@ -17,7 +17,7 @@ export const secureRandom: Random = () => crypto.getRandomValues(new Uint32Array
 /**
  * Ordered deck
  * @param {Record<StopGoCardKey, number>} counts - Quantity per key
- * @return {StopGoCard[]} - Cards, stable ids
+ * @return {StopGoCard[]} - Cards
  */
 
 export const buildDeck = (counts: Record<StopGoCardKey, number>): StopGoCard[] =>
@@ -26,7 +26,7 @@ export const buildDeck = (counts: Record<StopGoCardKey, number>): StopGoCard[] =
   )
 
 /**
- * Quantity per card, safeties dropped when the table plays without
+ * Quantity per card
  * @param {boolean} safeties - Safeties kept
  * @return {Record<StopGoCardKey, number>} - Quantity per key
  */
@@ -63,8 +63,8 @@ export const shuffle = <T>(cards: T[], random: Random): T[] => {
 /**
  * Pile & discard
  * @typedef {Object} StopGoPiles
- * @property {StopGoCard[]} pile - Draw pile, top last
- * @property {StopGoCard[]} discard - Discard, top last
+ * @property {StopGoCard[]} pile - Draw pile
+ * @property {StopGoCard[]} discard - Discard
  * @property {number} reshuffles - Reshuffles done
  */
 
@@ -87,9 +87,9 @@ export interface StopGoDraw {
 }
 
 /**
- * Place of the card to take in the pile, a distance card comes up for the share asked
- * @param {StopGoCard[]} pile - Draw pile, top last
- * @param {number | undefined} kmShare - Share of distance cards, 0 to 1, none to take the top
+ * Card place to take from pile
+ * @param {StopGoCard[]} pile - Draw pile
+ * @param {number | undefined} kmShare - Share of distance cards
  * @param {Random} random - Random source
  * @return {number} - Index in the pile
  */
@@ -100,7 +100,7 @@ const pickIndex = (pile: StopGoCard[], kmShare: number | undefined, random: Rand
   if (kmShare === undefined) return top
   const wantsKm = random() < kmShare
 
-  // Nearest card of the kind wanted from the top, the top itself when none is left
+  // Nearest card of kind from top
   for (let index = top; index >= 0; index--) {
     if ((STOPGO_CARDS[pile[index].key].family === StopGoFamilies.Distance) === wantsKm) return index
   }
@@ -113,7 +113,7 @@ const pickIndex = (pile: StopGoCard[], kmShare: number | undefined, random: Rand
  * @param {StopGoPiles} piles - Current piles
  * @param {number} maxReshuffles - Reshuffle cap
  * @param {Random} random - Random source
- * @param {number} [kmShare] - Share of distance cards among the cards drawn, 0 to 1
+ * @param {number} [kmShare] - Share of distance cards drawn
  * @return {StopGoDraw} - Card & piles
  */
 

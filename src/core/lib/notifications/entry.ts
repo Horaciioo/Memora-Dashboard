@@ -14,13 +14,13 @@ export type NotificationRow = Prisma.NotificationGetPayload<object> & {
 }
 
 /**
- * Map a notification row to its display shape
+ * Map notification row to display
  * @param {NotificationRow} row - Notification row with its actor
  * @return {NotificationEntry} - Display entry
  */
 
 export const toEntry = (row: NotificationRow): NotificationEntry => {
-  // An unknown target kind simply loses its link
+  // Unknown target kind loses link
   const target = row.targetType ?? ''
 
   return {

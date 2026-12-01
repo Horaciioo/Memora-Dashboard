@@ -42,7 +42,7 @@ export interface TaskFileProps {
 }
 
 /**
- * File of one task — an overview edited in place
+ * Task file overview
  * @param {TaskSummary} task - Card resolved server-side
  * @param {FieldDefinition[]} fields - Declarations of the task form
  * @param {ActivityEntry[]} activity - Journal entries
@@ -60,10 +60,10 @@ export const TaskFile = ({
   canReadLogs,
   viewerId,
 }: TaskFileProps) => {
-  // The system keeps its own tasks, they can only be ticked
+  // The system keeps its own tasks
   const canUpdate = mayUpdate && !task.isSystem
 
-  // Memora offers to update this task when the chat opens
+  // Memora offers task update on open
   usePageFocus(canUpdate ? { kind: 'task', id: task.id, label: task.title } : null)
 
   const file = useRecordFile({
@@ -165,7 +165,7 @@ export const TaskFile = ({
 
   return (
     <div className="flex flex-col gap-8">
-      {/* Memora offers to update this task when the chat opens */}
+      {/* Memora offers task update */}
       <EditableHeading
         value={titleValue}
         lead={

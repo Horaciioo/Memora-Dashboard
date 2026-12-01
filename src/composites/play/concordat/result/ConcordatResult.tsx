@@ -9,7 +9,7 @@ import { fillPlayMessage } from '@/declarations/play/copy'
 import { CONCORDAT_RESULT } from '@/declarations/ui/variants'
 import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
-// Nations on the podium, tribes never
+// Nations on the podium
 const PODIUM_SIZE = 10
 
 export interface ConcordatResultProps {

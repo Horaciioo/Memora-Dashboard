@@ -24,7 +24,7 @@ export const SearchFold = ({ label, value, onChange }: SearchFoldProps) => {
   const inputRef = useRef<HTMLInputElement | null>(null)
   const SearchIcon = ICONS.search
 
-  // Opening the field always hands it the keyboard focus
+  // Opening the field focuses it
   useEffect(() => {
     if (isOpen) inputRef.current?.focus()
   }, [isOpen])

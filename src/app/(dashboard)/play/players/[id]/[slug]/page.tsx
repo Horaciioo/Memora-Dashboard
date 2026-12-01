@@ -19,7 +19,7 @@ interface PlayPlayerGamePageProps {
 }
 
 /**
- * Stats of another player on one game, read only
+ * Stats of another player per game
  * @param {PlayPlayerGamePageProps} props - Player id & game segment
  * @return {Promise<JSX.Element>} - Game stats page
  */

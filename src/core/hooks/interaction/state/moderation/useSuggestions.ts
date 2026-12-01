@@ -20,11 +20,11 @@ import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 const SETTLING_ACTS: ModActKind[] = ['delete', 'warn', 'timeout', 'ban']
 
 /**
- * Commands ready to paste for what the AutoMod holds & the chat flags
+ * Commands ready to paste for AutoMod
  * @param {ModViewState} state - Mod View state
  * @param {SanctionPanelView | null} panel - Panel at the level in force
  * @param {PanelMemory} memory - Rungs already applied
- * @param {Record<string, string>} acted - Viewers sanctioned from here, with the moment
+ * @param {Record<string, string>} acted - Viewers sanctioned from here
  * @return {{ suggestions: Suggestion[], dismiss: (id: string) => void }} - Suggestions
  */
 
@@ -59,7 +59,7 @@ export const useSuggestions = (
       at: message.sentAt,
     })
 
-    // Own badwords that ask for a sanction join the words caught
+    // Own badwords asking sanction join caught
     const matchSuggested = matchBadwords(
       preferences.badwords.filter((badword) => badword.isSuggested)
     )
@@ -87,7 +87,7 @@ export const useSuggestions = (
         isRepeat: true,
       }))
 
-    // Latest sanction per identifier or name, as a timestamp
+    // Latest sanction per identifier or name
     const settledAt = new Map<string, number>()
     const settle = (key: string | null | undefined, at: number) => {
       if (key && Number.isFinite(at) && (settledAt.get(key) ?? 0) < at) settledAt.set(key, at)
@@ -118,7 +118,7 @@ export const useSuggestions = (
         .sort((left, right) => right.at.localeCompare(left.at))
         .slice(0, LIVE_SETTINGS.suggestionsMax)
         .map((source) => suggestFor(source, panel, memory, state.acts))
-        // Nothing to do, nothing proposed
+        // Nothing to do
         .filter(isActionable)
     )
   }, [state, panel, memory, dismissed, acted, preferences.badwords, preferences.repeatWords])

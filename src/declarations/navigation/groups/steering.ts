@@ -54,7 +54,7 @@ export const STEERING_NAVIGATION: NavigationGroup = {
         permission: page.permission,
       })),
     },
-    // The Observateurs read the sessions from the moderator view, Programmes holds them above
+    // Observers read sessions from Mod View
     {
       href: ROUTES.recruitments,
       label: 'Recrutements',
@@ -63,7 +63,7 @@ export const STEERING_NAVIGATION: NavigationGroup = {
       permission: Permissions.RecruitmentObserve,
       maturity: 'beta',
     },
-    // The Référents open the Academy from the moderator view, Programmes holds it above
+    // Référents open Academy from Mod View
     {
       href: ROUTES.academy,
       label: 'Academy',

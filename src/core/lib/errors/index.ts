@@ -174,7 +174,7 @@ export const toAppError = (error: unknown): AppError => {
 }
 
 /**
- * Missing page guard, any other failure keeps its error
+ * Missing page guard
  * @param {unknown} error - Caught failure
  * @return {null} - Nothing found
  */

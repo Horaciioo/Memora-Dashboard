@@ -25,7 +25,7 @@ export const metadata: Metadata = { title: MEMBER_COPY.title }
 export default async function MembersPage() {
   const { access, scope, session } = await requirePermission(Permissions.MemberRead)
 
-  // The list is for the encadrement only
+  // The list is for encadrement only
   if (!access.isResponsable) forbidden()
 
   // The three reference reads are memoised
@@ -42,7 +42,7 @@ export default async function MembersPage() {
     allDivisions(),
     activeYoutubers(),
     activeFunctions(),
-    // A card leads to a recruitment file
+    // Card leads to a recruitment file
     access.can(Permissions.RecruitmentRead) ? listAcceptedCandidates(perimeter) : [],
   ])
 

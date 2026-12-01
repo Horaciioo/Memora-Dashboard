@@ -14,7 +14,7 @@ const CUE_CAPTIONS = {
 } as const
 
 /**
- * Big card of a power picked up, played or worn out
+ * Big card of picked power
  * @param {Object} props - Cue
  * @param {GolfCue | null} props.cue - Cue on screen
  * @return {JSX.Element | null}

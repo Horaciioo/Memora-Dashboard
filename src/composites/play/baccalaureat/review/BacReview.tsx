@@ -16,7 +16,7 @@ export interface BacReviewProps {
   settings: BacBoardView['settings']
   players: BacPlayer[]
   viewerId: string
-  // Votes open, or the result with points
+  // Votes open
   isScored: boolean
   canVote: boolean
   // Cover lines of the book
@@ -25,7 +25,7 @@ export interface BacReviewProps {
 }
 
 /**
- * Words by category as cards, voted with a check or a cross, locked once cast
+ * Words by category as cards
  * @param {BacReviewProps} props - Round & players
  * @return {JSX.Element}
  */
@@ -43,11 +43,11 @@ export const BacReview = ({
 }: BacReviewProps) => {
   const { act, isSaving } = usePlayAct(sessionId)
 
-  // Words written twice, refused ones pay nothing so they never share
+  // Words written twice
   const shared = sharedAnswerIds(round.answers.filter((answer) => !isScored || answer.valid))
 
   /**
-   * One page: players across, categories down
+   * Page players across
    * @param {BacBoardView['settings']['categories']} list - Categories of the page
    * @return {JSX.Element} - Table
    */

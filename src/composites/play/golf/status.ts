@@ -6,11 +6,11 @@ import { GolfPhases } from '@/utils/constants/games/golf'
 import type { GolfPhaseName } from '@/utils/constants/games/play'
 
 /**
- * Line under the course for the viewer
+ * Course line for viewer
  * @param {Object} input - Viewer & hole
- * @param {GolfPlayerState | undefined} input.me - Own ball, none when watching
+ * @param {GolfPlayerState | undefined} input.me - Own ball
  * @param {GolfPhaseName} input.phase - Stage
- * @return {string} - Status, empty when there is nothing to say
+ * @return {string} - Status
  */
 
 export const golfStatus = ({
@@ -20,7 +20,7 @@ export const golfStatus = ({
 }: {
   me: GolfPlayerState | undefined
   phase: GolfPhaseName
-  // Par of the hole, none in points
+  // Par of the hole
   par?: number | null
 }): string => {
   if (!me) return GOLF_BOARD_COPY.spectating

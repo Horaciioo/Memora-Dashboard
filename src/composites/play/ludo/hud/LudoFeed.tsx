@@ -8,7 +8,7 @@ import { useLudoPlayedStore } from '@/core/store/play/games/ludoPlayed'
 import { LUDO_FEED_COPY } from '@/declarations/play'
 
 /**
- * Ludo feed, moved with each pushed board
+ * Ludo feed
  * @param {Object} props - Feed
  * @param {string} props.sessionId - Game
  * @param {LudoBoardView} props.board - Board of the page render
@@ -26,7 +26,7 @@ export const LudoFeed = ({
   players: PlayFace[]
 }) => {
   const board = useLudoBoard(sessionId, initial)
-  // Nothing known yet: the page render is already played
+  // Nothing known yet page played
   const played = useLudoPlayedStore((state) => state.revs[sessionId])
   const shown =
     played === undefined

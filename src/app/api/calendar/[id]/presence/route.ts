@@ -21,7 +21,7 @@ export const POST = createProtectedRoute({
       throw invalidInput([{ field: 'status', message: FORM_COPY.required }])
     }
 
-    // The convened row authorises the answer, the perimeter does not apply
+    // The convened row authorises the answer
     const roster = await respondToRollCall({
       eventId: params.id,
       accountId: session.id,
@@ -29,7 +29,7 @@ export const POST = createProtectedRoute({
       canManage: access.can(Permissions.CalendarManage),
       hours: readHours(raw),
     })
-    // The last Moderator to say they come closes the slots nobody took
+    // Last moderator closes empty slots
     await closeSeriesIfComplete(params.id)
 
     return roster

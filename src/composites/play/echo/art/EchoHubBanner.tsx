@@ -6,7 +6,7 @@ import { PLAY_HUB } from '@/declarations/ui/variants'
 const ID = 'echo-hub'
 
 /**
- * Hub ground of Écho: two frosted lenses sharing a lit symbol, rings following the pointer
+ * Écho frosted lenses
  * @return {JSX.Element}
  */
 

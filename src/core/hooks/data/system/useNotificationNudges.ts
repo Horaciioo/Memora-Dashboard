@@ -31,8 +31,7 @@ const isReadable = (entry: NotificationEntry): boolean =>
   entry.kind !== null && NOTIFICATION_KIND_REGISTRY.has(entry.kind)
 
 /**
- * Notifications landing during the visit: pushed by the stream the moment they are written, &
- * caught by a slow poll when the stream is down
+ * Notifications landing during visit
  * @param {boolean} isArmed - Bubbles allowed
  * @return {NotificationNudges} - Queue & consumer
  */
@@ -41,14 +40,14 @@ export const useNotificationNudges = (isArmed: boolean): NotificationNudges => {
   const queue = useNotificationsStore((state) => state.nudges)
   const shift = useNotificationsStore((state) => state.shiftNudge)
   const size = NOTIFICATION_SETTINGS.panelSize
-  // Do not disturb: the bell fills, no bubble
+  // Do not disturb bell fills
   const isQuiet = useAuthContext().session?.availability === Availabilities.Dnd
 
   // Stream
   useEffect(() => {
     if (!isArmed) return
 
-    // The browser reconnects on its own after a drop
+    // Browser reconnects after drop
     const source = new EventSource(API_ROUTES.notificationsStream)
     const onFresh = (event: MessageEvent<string>) => {
       const entry = JSON.parse(event.data) as NotificationEntry
@@ -82,7 +81,7 @@ export const useNotificationNudges = (isArmed: boolean): NotificationNudges => {
       return
     }
 
-    // Feed is newest first, bubbles come oldest first
+    // Feed is newest first
     for (const entry of [...data.entries].reverse()) {
       if (known.current.has(entry.id)) continue
 

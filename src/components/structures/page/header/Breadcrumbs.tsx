@@ -17,11 +17,11 @@ export interface BreadcrumbsProps {
   current: string
 }
 
-// The host never changes under a mounted page
+// Host never changes under a page
 const subscribeNothing = () => () => {}
 
 /**
- * Path trail built from the current URL
+ * Path trail built from current URL
  * @param {string} current - Label of the last crumb
  * @return {JSX.Element}
  */
@@ -29,7 +29,7 @@ const subscribeNothing = () => () => {}
 export const Breadcrumbs = ({ current }: BreadcrumbsProps) => {
   const pathname = usePathname()
   const overrides = useBreadcrumbOverrides()
-  // The top bar of a phone carries the trail beside the menu, found once mounted
+  // Phone top bar carries trail
   const host = useSyncExternalStore(
     subscribeNothing,
     () => document.getElementById(TOP_BAR_CRUMBS_HOST_ID),
@@ -40,18 +40,18 @@ export const Breadcrumbs = ({ current }: BreadcrumbsProps) => {
   const tabs = useBreadcrumbTabs()
   const lastIndex = segments.length - 1
 
-  // Rebuild each ancestor path so every crumb stays clickable
+  // Rebuild ancestors so crumbs stay clickable
   const items = segments.flatMap((segment, index) => {
     const href = `/${segments.slice(0, index + 1).join('/')}`
 
-    // A raw segment is a record identifier
+    // Raw segment is a record id
     const stand = RECORD_LABELS[segments[index - 1]] ?? NAV_COPY.crumbRecord
     const label =
       index === lastIndex
         ? (overrides[href] ?? current)
         : (overrides[href] ?? SEGMENT_LABELS[segment] ?? stand)
 
-    // Tabs left open on this page follow it, the last one being where the user is
+    // Tabs left open follow the page
     const open = Object.entries(tabs[href] ?? {}).map(([strip, tab]) => ({
       key: `${href}#${strip}`,
       label: tab.label,
@@ -65,7 +65,7 @@ export const Breadcrumbs = ({ current }: BreadcrumbsProps) => {
   const Separator = ICONS.next
   const category = groupLabelOfPath(pathname)
 
-  // Everything before the last item leads back, tab included
+  // Everything before last item leads back
   const trail = [
     ...(category ? [{ label: category }] : []),
     ...items.map((item, index) => ({

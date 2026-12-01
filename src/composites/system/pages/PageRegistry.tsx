@@ -31,7 +31,7 @@ const FILTER_OPTIONS: { value: RegistryFilter; label: string }[] = [
 ]
 
 /**
- * Every private page for the developers, content sealed
+ * Every private page for the developers
  * @param {PageRegistryRow[]} rows - Registry rows
  * @return {JSX.Element}
  */

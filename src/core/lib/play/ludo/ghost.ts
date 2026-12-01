@@ -8,7 +8,7 @@ import { LUDO_CHAOS } from '@/declarations/play/ludo/chaos'
 type Role = 'real' | 'decoy'
 
 /**
- * Tag of a line about a phantom pawn
+ * Tag of phantom pawn line
  * @param {Role} role - Real or decoy
  * @param {LudoGhost} ghost - Phantom
  * @return {string} - Tag
@@ -18,9 +18,9 @@ export const ghostTag = (role: Role, ghost: LudoGhost): string =>
   `ghost:${role}:${ghost.swap}:${ghost.pawn}`
 
 /**
- * Role & pawn read back from a tag
+ * Role & pawn read from tag
  * @param {string | null | undefined} tag - Line tag
- * @return {Object | null} - Role, swap & real pawn
+ * @return {Object | null} - Role
  */
 
 export const readGhostTag = (tag: string | null | undefined) => {
@@ -47,7 +47,7 @@ export const fadeLine = (accountId: string, ghost: LudoGhost, count: number): Lu
 })
 
 /**
- * Pair born where a pawn stands, one of the two jumps ahead
+ * Pair born where a pawn stands
  * @param {Object} input - Pawn
  * @param {LudoMap} input.map - Board
  * @param {ChaosSeat[]} input.seats - Board
@@ -78,7 +78,7 @@ export const spawnGhost = ({
     isOnTrack(map, step + gap)
   )
 
-  // The real pawn only jumps onto a free square
+  // Real pawn jumps onto free square
   const taken = (landing: number) =>
     mover.pawns.some((other, index) => index !== pawn && other === landing) ||
     seats.some(
@@ -113,7 +113,7 @@ export const spawnGhost = ({
 }
 
 /**
- * Decoy walking its own random way, whatever the real die says
+ * Decoy walking its own random way
  * @param {Object} input - Move
  * @param {LudoMap} input.map - Board
  * @param {LudoGhost} input.ghost - Phantom
@@ -121,7 +121,7 @@ export const spawnGhost = ({
  * @param {string} input.accountId - Owner
  * @param {number} input.count - Pawns per colour
  * @param {() => number} input.random - Random source
- * @return {Object} - Lines around the real move, phantom left
+ * @return {Object} - Lines around the real move
  */
 
 export const followGhost = ({
@@ -139,7 +139,7 @@ export const followGhost = ({
   count: number
   random: () => number
 }) => {
-  // Its own throw, the decoy never mirrors the real pawn
+  // Its own throw
   const dice = rollDie(random)
   const decoyTo = ghost.step + dice
   const isGone = !isOnTrack(map, plan.to) || !isOnTrack(map, decoyTo)
@@ -153,7 +153,7 @@ export const followGhost = ({
     effect: ghostTag('decoy', ghost),
   }
   const next = { ...ghost, step: decoyTo }
-  // Real one goes first on a coin toss, so the order tells nothing
+  // Real one goes first on toss
   const lines = isGone ? [] : [walk]
 
   return {
@@ -165,7 +165,7 @@ export const followGhost = ({
 }
 
 /**
- * Phantoms touched by a move: followed, eaten or dispelled
+ * Phantoms touched by move
  * @param {Object} input - Move
  * @param {LudoMap} input.map - Board
  * @param {T[]} input.seats - Board after the move
@@ -173,7 +173,7 @@ export const followGhost = ({
  * @param {LudoPlan} input.plan - Move
  * @param {number} input.count - Pawns per colour
  * @param {() => number} [input.random] - Random source
- * @return {Object} - Board, tags & lines around the move
+ * @return {Object} - Board
  */
 
 export const ghostsAfter = <T extends ChaosSeat>({
@@ -219,7 +219,7 @@ export const ghostsAfter = <T extends ChaosSeat>({
     )
   }
 
-  // A phantom's real pawn eaten takes the decoy with it
+  // Eaten real phantom pawn takes decoy
   for (const taken of plan.captures) {
     const ghost = next.find((seat) => seat.accountId === taken.accountId)?.effects.ghost
     if (!ghost || ghost.pawn !== taken.pawn) continue

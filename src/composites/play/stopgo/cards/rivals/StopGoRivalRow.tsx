@@ -14,7 +14,7 @@ export interface StopGoRivalRowProps {
 }
 
 /**
- * Phone row of rivals: a touch aims the card in hand
+ * Phone rival row card
  * @param {StopGoRivalRowProps} props - Rivals
  * @return {JSX.Element}
  */

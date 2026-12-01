@@ -7,7 +7,7 @@ import type { ConcordatState } from '@/types/games/concordat'
 const { victory, sim } = CONCORDAT
 
 /**
- * Score of a nation in its three columns, shares of the whole table out of 100
+ * Score of nation in three columns
  * @typedef {Object} ConcordatScoreRow
  */
 
@@ -31,7 +31,7 @@ const rareHeld = (state: ConcordatState, playerId: number): number => {
   ).length
 }
 
-// Points for what a nation built & kept
+// Points for nation built & kept
 const achievementsOf = (state: ConcordatState, playerId: number): number => {
   const mine = state.players[playerId - 1]
   const routes = state.routes.filter((route) => route.a === playerId || route.b === playerId).length
@@ -44,7 +44,7 @@ const achievementsOf = (state: ConcordatState, playerId: number): number => {
   )
 }
 
-// Value of each nation as a share of the sum
+// Value of each nation as share
 const sharesOf = (values: number[]): number[] => {
   const sum = values.reduce((total, value) => total + value, 0)
 
@@ -52,9 +52,9 @@ const sharesOf = (values: number[]): number[] => {
 }
 
 /**
- * Scores of every nation: territory, economy, achievements
+ * Scores of every nation
  * @param {ConcordatState} state - Game
- * @return {ConcordatScoreRow[]} - One row per nation, in id order
+ * @return {ConcordatScoreRow[]} - One row per nation
  */
 
 export const scoreRows = (state: ConcordatState): ConcordatScoreRow[] => {
@@ -93,7 +93,7 @@ export const scoreRows = (state: ConcordatState): ConcordatScoreRow[] => {
 }
 
 /**
- * Score of a side, the sum of its living nations
+ * Score of a side
  * @param {ConcordatState} state - Game
  * @param {ConcordatScoreRow[]} rows - Rows
  * @param {number} side - Side key

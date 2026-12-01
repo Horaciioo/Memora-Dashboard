@@ -7,7 +7,7 @@ export const CONFIGURATION_PERMISSIONS = {
   ReferenceManage: 'reference:manage',
 } as const
 
-// Configuration permission catalogue, root first
+// Configuration permission catalogue
 export const CONFIGURATION_PERMISSION_LIST: PermissionMeta[] = [
   {
     name: CONFIGURATION_PERMISSIONS.ReferenceRead,

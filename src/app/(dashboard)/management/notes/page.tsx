@@ -14,7 +14,7 @@ const PAGE = managementPage(ManagementPages.Notes)
 export const metadata: Metadata = { title: PAGE.label }
 
 /**
- * Private remarks left on the whole team
+ * Private remarks on the team
  * @return {Promise<JSX.Element>} - Management page
  */
 

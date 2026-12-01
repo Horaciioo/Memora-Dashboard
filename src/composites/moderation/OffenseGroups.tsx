@@ -15,7 +15,7 @@ import type { SanctionOffenseCard } from '@/types/live/sanctions'
 export interface OffenseGroupsProps {
   groups: OffenseGroup[]
   canManage: boolean
-  // Search is empty, so a new box fits at the end
+  // Search is empty
   canCreate: boolean
   onOpen: (id: string) => void
   onRename: (id: string, name: string) => Promise<boolean>

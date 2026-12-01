@@ -25,15 +25,15 @@ export interface PlayVoteDeckProps {
   cards: PlayVoteCard[]
   value: string
   voters: PlayVoter[]
-  // White frame on the picture, name on a green strip
+  // White frame on the picture
   isCourse?: boolean
-  // Classes of the screen, Golf's by default
+  // Classes of the screen
   look?: VoteLook
   onPick: (key: string) => void
 }
 
 /**
- * Row of cards on a dark band, each voter's avatar hopping onto the card picked, the leading card framed
+ * Card row dark band
  * @param {PlayVoteDeckProps} props - Cards & picks
  * @return {JSX.Element}
  */
@@ -49,7 +49,7 @@ export const PlayVoteDeck = ({
   const positions = Object.fromEntries(
     voters.map((voter) => [voter.id, cards.findIndex((card) => card.key === voter.key)])
   )
-  // Cards crossed by each voter since the last pick
+  // Cards crossed by each voter
   const [seen, setSeen] = useState(positions)
   const [hops, setHops] = useState<Record<string, number>>({})
   const moved = voters.filter((voter) => seen[voter.id] !== positions[voter.id])

@@ -5,7 +5,7 @@
 
 export const MODVIEW_STREAM = {
   frame: 'aspect-video w-full bg-[var(--color-surface-sunken)]',
-  // In the workspace the player takes the room the title leaves
+  // Workspace room beside title
   fill: 'min-h-0 w-full flex-1 bg-[var(--color-surface-sunken)]',
   embed: 'h-full w-full border-0',
   title: 'flex items-center gap-3 px-3 py-2.5',
@@ -26,7 +26,7 @@ export const MODVIEW_STREAM = {
 } as const
 
 /**
- * Rise of a figure over the live
+ * Figure rising over live
  * @type {Record<string, string>}
  */
 

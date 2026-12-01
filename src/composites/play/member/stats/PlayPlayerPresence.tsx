@@ -16,12 +16,12 @@ import { formatSince } from '@/utils/format/time/dates'
 
 interface PlaceProps {
   playerId: string
-  // Table the player sits at, read on the server
+  // Table the player sits at
   seat: PlayPresence | null
 }
 
 /**
- * Where a player is: a seat is the surest sign, the room tells the rest
+ * Player seat sign
  * @param {PlaceProps} props - Player & seat
  * @return {Object}
  */
@@ -39,8 +39,8 @@ const usePlayerPlace = ({ playerId, seat }: PlaceProps) => {
 }
 
 /**
- * Presence line of the hero: online & where, or last seen
- * @param {PlaceProps & {lastSeenAt: string | null}} props - Player, seat, last visit
+ * Hero presence line
+ * @param {PlaceProps & {lastSeenAt: string | null}} props - Player
  * @return {JSX.Element}
  */
 
@@ -62,8 +62,8 @@ export const PlayPresenceBadge = ({
 }
 
 /**
- * Gestures of the hero: the main key, watch or join, then the tie keys
- * @param {PlaceProps} props - Player, seat, viewer lobby, tie keys
+ * Hero keys & tie keys
+ * @param {PlaceProps} props - Player
  * @return {JSX.Element}
  */
 
@@ -72,7 +72,7 @@ export const PlayPresenceActions = ({
   children,
   ...place
 }: PlaceProps & {
-  // Lobby the viewer sits in, where an invitation can go
+  // Lobby the viewer sits in
   viewerLobbyId: string | null
   children?: ReactNode
 }) => {

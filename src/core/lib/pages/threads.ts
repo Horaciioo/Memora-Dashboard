@@ -1,8 +1,8 @@
 import type { PageCommentView } from '@/types/content/pages'
 
 /**
- * Roots in order, each with its replies
- * @param {PageCommentView[]} comments - Flat comments, oldest first
+ * Roots in order
+ * @param {PageCommentView[]} comments - Flat comments
  * @return {{ root: PageCommentView, replies: PageCommentView[] }[]} - Threads
  */
 

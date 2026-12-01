@@ -11,7 +11,7 @@ import { PLAY_ENTRY, PLAY_ENTRY_BAR, PLAY_ENTRY_TIMING } from '@/declarations/pl
 const PLAY_PREFIX = '/play'
 
 /**
- * Arcade entry: the square logo drops in block by block, a bar fills, the blocks pop away
+ * Arcade logo drops in blocks
  * @return {JSX.Element | null}
  */
 

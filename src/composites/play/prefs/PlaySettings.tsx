@@ -23,13 +23,13 @@ import type { PlayGameName } from '@/utils/constants/games/play'
 
 const GENERAL = 'general'
 
-// Games with a switch of their own
+// Games with own switch
 const GAMES = PLAY_GAMES.keys.filter(
   (game) => PLAY_PREFS[game] || game === PlayGames.Naval || game === PlayGames.Golf
 )
 
 /**
- * Settings of Play: a section list, one panel of grouped rows
+ * Play settings section list
  * @return {JSX.Element}
  */
 

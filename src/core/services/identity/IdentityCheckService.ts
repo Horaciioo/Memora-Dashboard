@@ -22,16 +22,16 @@ const LIVE_STATUSES: IdentityCheckStatusName[] = [
 ]
 
 /**
- * Oldest moment a check is still alive
+ * Oldest moment check alive
  * @return {Date} - Cut-off
  */
 
 const aliveSince = (): Date => new Date(Date.now() - AUTH_SETTINGS.identityCheckHours * HOUR_MS)
 
 /**
- * Write down the identity Discord proved, one live check per identity
+ * Write down the identity Discord proved
  * @param {DiscordIdentity} identity - Identity returned by Discord
- * @param {string | null} accountId - Account it opens, nobody when unknown
+ * @param {string | null} accountId - Account it opens
  * @return {Promise<string>} - Check identifier
  */
 
@@ -45,7 +45,7 @@ export const openCheck = async (
     accountId,
   }
 
-  // A second visit picks the same talk up
+  // Second visit picks same talk up
   const live = await prisma.identityCheck.findFirst({
     where: {
       discordId: identity.id,
@@ -71,7 +71,7 @@ export const openCheck = async (
 }
 
 /**
- * Read a check back for the welcome screen
+ * Read check for welcome
  * @param {string | undefined} id - Check identifier held by the cookie
  * @return {Promise<IdentityCheckView | null>} - Live check or nothing
  */
@@ -85,7 +85,7 @@ export const readCheck = async (id: string | undefined): Promise<IdentityCheckVi
       status: { in: LIVE_STATUSES },
       OR: [
         { createdAt: { gt: aliveSince() } },
-        // A link handed out outlives the talk that asked for it
+        // Link handed out outlives its talk
         { status: IdentityCheckStatuses.Resolved, linkExpiresAt: { gt: new Date() } },
       ],
     },
@@ -106,7 +106,7 @@ export const readCheck = async (id: string | undefined): Promise<IdentityCheckVi
 }
 
 /**
- * Confirm the file of the person Discord identified
+ * Confirm file of identified person
  * @param {string} id - Check identifier
  * @return {Promise<{ accountId: string, sessionName: string }>} - Account to sign in
  */
@@ -116,7 +116,7 @@ export const confirmCheck = async (
 ): Promise<{ accountId: string; sessionName: string }> => {
   const view = await readCheck(id)
 
-  // Only an identity matching a seat can be confirmed
+  // Only identity matching seat confirmed
   if (!view || !view.seat || view.status === IdentityCheckStatuses.Escalated) throw forbidden()
   const { seat } = view
 
@@ -125,7 +125,7 @@ export const confirmCheck = async (
     select: { status: true },
   })
 
-  // The opened account is the one that file belongs to
+  // Opened account is file owner
   const done = await prisma.identityCheck.updateMany({
     where: { id, status: { in: LIVE_STATUSES } },
     data: { status: IdentityCheckStatuses.Done, linkToken: null, linkExpiresAt: null },
@@ -145,14 +145,14 @@ export const confirmCheck = async (
     }),
   ])
 
-  // The last file back launches the promotion
+  // Last file back launches promotion
   await afterIntegration(seat.juniorId)
 
   return { accountId: seat.accountId, sessionName: seat.sessionName }
 }
 
 /**
- * Take a link a responsable handed out & match it with the identity Discord proved
+ * Take responsable link & match identity
  * @param {string} token - Link token
  * @param {DiscordIdentity} identity - Identity returned by Discord
  * @return {Promise<string>} - Check identifier
@@ -186,7 +186,7 @@ export const claimCheckLink = async (token: string, identity: DiscordIdentity): 
 }
 
 /**
- * Read a link a responsable handed out, nothing when it is no longer valid
+ * Link a responsable handed out
  * @param {string} token - Link token
  * @return {Promise<{ creator: IntegrationCreator | null } | null>} - Creator whose banner dresses the page
  */

@@ -39,7 +39,7 @@ export interface TeamBoardData {
 }
 
 /**
- * Function a creator may turn into a team
+ * Function creators make teams
  * @typedef {Object} CreatorTeamFunction
  * @property {string} id - Function identifier
  * @property {string} name - Function name
@@ -59,7 +59,7 @@ export interface CreatorTeamFunction {
 }
 
 /**
- * Member of a creator with the teams they sit in
+ * Creator member with their teams
  * @typedef {Object} CreatorTeamMember
  * @property {WorkPerson} person - Who it is
  * @property {MemberRoleName} role - Hierarchy level
@@ -73,7 +73,7 @@ export interface CreatorTeamMember {
 }
 
 /**
- * Everything the creator page reads about teams
+ * Creator page reads about teams
  * @typedef {Object} CreatorTeamData
  * @property {CreatorTeamFunction[]} functions - Functions offered
  * @property {CreatorTeamMember[]} members - Moderators of the creator

@@ -19,8 +19,8 @@ export interface PlayGroupTeamProps {
 }
 
 /**
- * Members box: the host first, a divider under each member, invitation field for the host
- * @param {PlayGroupTeamProps} props - Group, who is online, people the host can call
+ * Members box host first
+ * @param {PlayGroupTeamProps} props - Group
  * @return {JSX.Element}
  */
 

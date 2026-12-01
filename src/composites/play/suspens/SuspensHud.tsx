@@ -16,12 +16,12 @@ export interface SuspensHudProps {
   viewerId: string
   isSeated: boolean
   isReveal: boolean
-  // Turn window, the bar drains from start to end
+  // Turn window
   clock: { key: string; startsAt: Date | string; endsAt: Date | string | null; now: number }
 }
 
 /**
- * Suspens HUD: round, clock, setter, place, players
+ * Suspens HUD round & clock
  * @param {SuspensHudProps} props - Board & table
  * @return {JSX.Element}
  */
@@ -53,7 +53,7 @@ export const SuspensHud = ({
           {isReveal || !clock.endsAt ? (
             <span className={SUSPENS_BOARD.clockTrack} />
           ) : (
-            // New turn, new bar
+            // New turn
             <SuspensClock
               key={clock.key}
               startsAt={clock.startsAt}

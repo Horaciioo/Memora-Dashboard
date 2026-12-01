@@ -21,17 +21,17 @@ import type { FormValues } from '@/types/content/forms'
 export type BulkMode = 'give' | 'reset'
 
 export interface PlayAdminBulkProps {
-  // Drawer open, driven by the page
+  // Drawer open
   form: BulkMode | null
   onForm: (mode: BulkMode | null) => void
-  // Players chosen, none reaches everyone for XP
+  // Players chosen
   selectedIds: string[]
   playerCount: number
   onClear: () => void
 }
 
 /**
- * XP for several players at once, or for everyone, & wiping the chosen ones
+ * XP for several players at once
  * @param {PlayAdminBulkProps} props - Selection
  * @return {JSX.Element}
  */
@@ -57,7 +57,7 @@ export const PlayAdminBulk = ({
       : PLAY_GAMES.label(String(pending.values.game) as Parameters<typeof PLAY_GAMES.label>[0])
     : ''
 
-  // Confirmed gesture, then back to the list
+  // Confirmed gesture
   const confirm = async () => {
     if (!pending) return
     const send = pending.mode === 'give' ? actions.giveXp : actions.resetPlay

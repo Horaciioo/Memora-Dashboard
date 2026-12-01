@@ -8,7 +8,7 @@ const RADIUS = 52
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
 /**
- * Win rate gauge, outcomes bar
+ * Win rate gauge
  * @param {Object} props - Totals
  * @param {PlayTileTotals} props.totals - Own totals
  * @return {JSX.Element}

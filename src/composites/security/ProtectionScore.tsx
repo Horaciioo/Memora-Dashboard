@@ -22,12 +22,12 @@ export interface ProtectionScoreProps {
   checks: ProtectionCheck[]
 }
 
-// Circumference of the ring, in the 36 unit square of its svg
+// Circumference of the ring
 const RING_RADIUS = 15.9155
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS
 
 /**
- * Ring & checklist telling how well the account is kept
+ * Account keeping ring
  * @param {ProtectionCheck[]} checks - Points checked
  * @return {JSX.Element}
  */

@@ -12,11 +12,11 @@ import type { PlayVoteStepSpec } from '@/declarations/play/shared/votes'
 const votes = { bomb, croquis, echo, glitch, jumble, stopgo, suspens }
 
 /**
- * Numbers a launch vote offers, from the votes config
+ * Numbers a launch vote offers
  * @param {string} game - Game key
  * @param {string} key - Setting key
- * @param {number[]} fallback - Numbers kept when the config is wrong
- * @return {number[]} - Cards, ascending
+ * @param {number[]} fallback - Numbers kept on bad config
+ * @return {number[]} - Cards
  */
 
 export const voteCountsOf = (game: string, key: string, fallback: number[]): number[] => {
@@ -43,7 +43,7 @@ export interface CountCopy {
 }
 
 /**
- * Step of numbers, the card kept without votes is the game's default
+ * Step of numbers
  * @param {string} key - Step key
  * @param {number[]} counts - Cards
  * @param {number} initial - Default number

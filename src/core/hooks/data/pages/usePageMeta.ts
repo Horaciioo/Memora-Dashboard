@@ -11,7 +11,7 @@ import { PAGE_EDITOR_COPY } from '@/declarations/pages/copy'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
 
 /**
- * Title, icon, cover & pictures of a page
+ * Title
  * @param {string} pageId - Page id
  * @return {Object} - Gestures
  */

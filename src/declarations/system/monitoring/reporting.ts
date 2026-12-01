@@ -1,5 +1,5 @@
 /**
- * Property names whose value never leaves the server
+ * Property names kept on server
  * @type {string[]}
  */
 

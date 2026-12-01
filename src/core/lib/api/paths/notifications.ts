@@ -6,7 +6,6 @@ import { WORKER_SUBSCRIPTION_PATH } from '@/declarations/pwa/worker'
  */
 
 export const NOTIFICATIONS_ROUTES = {
-  // Notifications
   /**
    * Notifications path
    * @param [size] - Page size

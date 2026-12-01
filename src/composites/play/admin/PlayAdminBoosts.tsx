@@ -19,7 +19,7 @@ import { formatDay } from '@/utils/format/time/dates'
 type BoostKind = 'featured' | 'global'
 
 /**
- * Fields of the config each boost writes
+ * Boost config fields
  * @type {Record<BoostKind, { on: string, percent: string, until: string }>}
  */
 
@@ -29,7 +29,7 @@ const KEYS: Record<BoostKind, { on: string; percent: string; until: string }> = 
 }
 
 /**
- * Boosts of XP: on the featured games, on every game
+ * XP boosts on featured games
  * @param {{ initial: PlayConfigView }} props - Settings
  * @return {JSX.Element}
  */

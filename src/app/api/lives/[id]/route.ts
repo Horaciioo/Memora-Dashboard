@@ -20,7 +20,7 @@ export const PATCH = createProtectedRoute({
   permission: Permissions.LiveRead,
   descriptor: { summary: 'Start, end or cancel a live', tags: ['lives'] },
   handler: async ({ params, raw, session, access, scope }) => {
-    // A title alone renames a finished live
+    // Title alone renames finished live
     if (typeof raw.title === 'string' && raw.status === undefined) {
       if (!access.isResponsable) throw forbidden()
       await readLive(params.id, await scope(), session.id, session.permissions)
@@ -34,7 +34,7 @@ export const PATCH = createProtectedRoute({
       throw invalidInput([{ field: 'status', message: FORM_COPY.notAnOption }])
     }
 
-    // Announcers move a live, coordinators only start or end it
+    // Announcers move a live
     const perimeter = await scope()
     const live = await readLive(params.id, perimeter, session.id, session.permissions)
     const canAnnounce = access.can(Permissions.LiveAnnounce)

@@ -33,7 +33,7 @@ export type SeatLookup =
   | { ok: false; reason: 'notLinked' | 'revoked' | 'notConfigured' }
 
 /**
- * Seat of the channel owner, when linked with the right asked
+ * Seat of the channel owner
  * @param {string} broadcasterId - Channel
  * @param {string} scope - Twitch right needed
  * @return {Promise<{ accountId: string, seat: TwitchSeat } | null>} - Seat
@@ -84,7 +84,7 @@ export const storePlatformGrant = async (
     revokedAt: null,
   }
 
-  // A platform account belongs to one member at a time
+  // Platform account belongs to one member
   await prisma.$transaction([
     prisma.platformAccount.deleteMany({
       where: { platform, externalUserId: identity.id, NOT: { accountId } },
@@ -96,12 +96,12 @@ export const storePlatformGrant = async (
     }),
   ])
 
-  // Gestures made before the link now belong to the member
+  // Gestures before link belong to member
   await attributePlatformGestures(accountId, platform, identity.id).catch(() => null)
 }
 
 /**
- * Read a usable Twitch token of a member
+ * Usable Twitch token of member
  * @param {string} accountId - Member
  * @return {Promise<SeatLookup>} - Seat or reason
  */
@@ -145,7 +145,7 @@ export const readTwitchSeat = async (accountId: string): Promise<SeatLookup> => 
       login: stored.login,
     }
   } catch (error) {
-    // A refused refresh means the member revoked or Twitch expired the grant
+    // Refused refresh means revoked grant
     if (error instanceof PlatformError && error.status >= 400 && error.status < 500) {
       await prisma.platformAccount.update({
         where: { id: stored.id },
@@ -161,7 +161,7 @@ export const readTwitchSeat = async (accountId: string): Promise<SeatLookup> => 
 }
 
 /**
- * Mark a member's Twitch access as refused
+ * Mark member Twitch access refused
  * @param {string} accountId - Member
  * @return {Promise<void>} - Marked
  */
@@ -194,7 +194,7 @@ export const listPlatformLinks = async (accountId: string): Promise<PlatformLink
 }
 
 /**
- * Unlink a member's account on a platform
+ * Unlink member account on platform
  * @param {string} accountId - Member
  * @param {LivePlatformName} platform - Platform to leave
  * @return {Promise<void>} - Unlinked
@@ -217,7 +217,7 @@ export const unlinkPlatform = async (
 }
 
 /**
- * Memora ranks of the linked Twitch accounts
+ * Memora ranks linked Twitch accounts
  * @return {Promise<Record<string, MemoraRank>>} - Rank by Twitch user
  */
 
@@ -237,7 +237,7 @@ export const readTwitchRoster = async (): Promise<Record<string, MemoraRank>> =>
 }
 
 /**
- * Role & functions of the linked Twitch accounts, for the glyphs of the chat
+ * Role of linked Twitch accounts
  * @return {Promise<Record<string, SeatEmblem>>} - Emblem by Twitch user
  */
 

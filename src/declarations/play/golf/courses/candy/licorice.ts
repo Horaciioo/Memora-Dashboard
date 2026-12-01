@@ -2,7 +2,7 @@ import { boosted, slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Les Barres de réglisse: three bars reaching in turn from the walls, a boost, then the cup
+ * Les Barres three bars
  * @return {GolfHoleLayout} - Hole
  */
 

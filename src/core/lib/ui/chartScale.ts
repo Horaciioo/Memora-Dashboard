@@ -1,5 +1,5 @@
 /**
- * Round a maximum up to a readable ceiling
+ * Round maximum up to ceiling
  * @param {number} value - Largest value
  * @return {number} - Ceiling
  */
@@ -14,7 +14,7 @@ export const niceCeiling = (value: number): number => {
 }
 
 /**
- * Line path through values spread across the width
+ * Line path across width values
  * @param {number[]} values - Y values
  * @param {number} ceiling - Y maximum
  * @param {number} width - Viewbox width

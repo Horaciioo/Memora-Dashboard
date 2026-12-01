@@ -16,7 +16,7 @@ import type { ConcordatOfferKind } from '@/utils/constants/games/concordat'
 const { bots, diplomacy } = CONCORDAT
 
 /**
- * Weaker than a nation: troops ratio under the configured line
+ * Nation weaker by troops ratio
  * @param {ConcordatBotContext} context - Decision
  * @param {number} other - Nation
  * @return {boolean} - Weaker
@@ -25,7 +25,7 @@ const { bots, diplomacy } = CONCORDAT
 export const isWeakerThan = (context: ConcordatBotContext, other: number): boolean =>
   context.view.me.troops < context.state.players[other - 1].troops * bots.weakRatio
 
-// Answer to one offer, a bot always answers so the inbox empties
+// Answer to one offer
 const verdictOf = (context: ConcordatBotContext, offer: ConcordatOffer, roll: number): boolean => {
   const { state, profile, view, isCaretaker } = context
   const sender = state.players[offer.from - 1]
@@ -50,7 +50,7 @@ const verdictOf = (context: ConcordatBotContext, offer: ConcordatOffer, roll: nu
 }
 
 /**
- * Answers to every offer waiting in the inbox
+ * Answers to offers in inbox
  * @param {ConcordatBotContext} context - Decision
  * @return {ConcordatIntent[]} - Commands
  */
@@ -65,9 +65,9 @@ export const answerMoves = (context: ConcordatBotContext): ConcordatIntent[] =>
     }))
 
 /**
- * Proposals to the neighbours: alliance when weak or to the trusted, trade to partners
+ * Alliance proposals to neighbours
  * @param {ConcordatBotContext} context - Decision
- * @param {Map<number, number>} lastProposal - Tick of the last proposal per nation
+ * @param {Map<number, number>} lastProposal - Tick of last proposal per nation
  * @return {ConcordatIntent[]} - Commands
  */
 
@@ -115,7 +115,7 @@ export const proposeMoves = (
 }
 
 /**
- * A loyal bot sends a share of its troops to an ally that runs low
+ * Loyal bot sends troops to ally
  * @param {ConcordatBotContext} context - Decision
  * @return {ConcordatIntent[]} - Commands
  */

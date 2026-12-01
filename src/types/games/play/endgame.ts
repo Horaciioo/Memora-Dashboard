@@ -4,10 +4,10 @@ import type { IconName } from '@/declarations/ui/glyphs/icons'
 import type { PlayLevelView } from '@/types/games/play/profile'
 
 /**
- * One line of the XP a game paid
+ * XP line a game paid
  * @typedef {Object} PlayXpPart
  * @property {PlayXpPartName} key - What it pays for
- * @property {number} xp - XP, negative for a cut
+ * @property {number} xp - XP
  */
 
 export interface PlayXpPart {
@@ -26,7 +26,7 @@ export interface PlayRewardLadder {
 }
 
 /**
- * XP screen of a finished game, as its player reads it
+ * XP screen of a finished game
  * @typedef {Object} PlayRewardView
  */
 
@@ -35,7 +35,7 @@ export interface PlayRewardView {
   parts: PlayXpPart[]
   game: PlayRewardLadder
   global: PlayRewardLadder
-  // Group quest boost still running for the reader
+  // Group quest boost still running
   questBoost: { percent: number; until: string } | null
 }
 
@@ -51,7 +51,7 @@ export interface PlayEndStat {
 }
 
 /**
- * Title won on a counter of the game, held by whoever led the table
+ * Title won on a game counter
  * @typedef {Object} PlayEndAward
  */
 
@@ -66,7 +66,7 @@ export interface PlayEndAward {
 }
 
 /**
- * Career of the reader in the game just played
+ * Reader career in game
  * @typedef {Object} PlayEndCareer
  */
 
@@ -94,7 +94,7 @@ export interface PlayEndTrophy {
 }
 
 /**
- * Everything the end page tells about a finished game
+ * What the end page tells
  * @typedef {Object} PlayEndReport
  */
 

@@ -26,10 +26,10 @@ export const PUT = createProtectedRoute({
       patch,
       await scope()
     )
-    // Readers first, the journal can wait
+    // Readers first
     await signalAnswer({ sessionId, candidateId: params.id, key: params.key, answer })
 
-    // Only the first note of a question reaches the journal
+    // Only first question note reaches journal
     if (created) {
       await recordFileEvent({
         eventType: 'InterviewNoted',

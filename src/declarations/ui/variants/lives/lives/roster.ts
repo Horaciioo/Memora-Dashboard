@@ -30,7 +30,7 @@ export const MEMBER_MODERATION = {
 } as const
 
 /**
- * Roll-call board of a live: three columns
+ * Live roll-call board three columns
  * @type {Record<string, string>}
  */
 

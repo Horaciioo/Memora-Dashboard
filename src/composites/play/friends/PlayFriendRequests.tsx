@@ -14,7 +14,7 @@ import { cn } from '@/utils/classnames'
 const KEYS = { base: PLAY_FRIENDS.requestKey, main: PLAY_FRIENDS.requestKeyMain }
 
 /**
- * Requests received to answer, then the ones sent
+ * Requests received to answer
  * @param {Pick<PlayFriendsState, 'incoming' | 'outgoing'>} props - Requests
  * @return {JSX.Element | null}
  */

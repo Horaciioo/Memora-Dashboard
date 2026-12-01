@@ -15,7 +15,7 @@ const RADIUS = GOLF_SETTINGS.render.railWidth / 2
 const UP = new Vector3(0, 1, 0)
 
 /**
- * Rounded tops of the rails, one instanced tube & one instanced knob mesh per hole
+ * Rounded tops of the rails
  * @param {Object} props - Hole & colours
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours

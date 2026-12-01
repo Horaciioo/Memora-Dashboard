@@ -31,17 +31,17 @@ const LINK_ROUTES: Record<LivePlatformName, string> = {
 }
 
 export interface AccountsSectionProps {
-  // Discord account the member signed in with
+  // Discord account member signed in with
   discord: { id: string; username: string }
   links: PlatformLinkView[]
-  // Platforms whose application is declared on this server
+  // Platforms declared on this server
   available: Record<LivePlatformName, boolean>
-  // Outcome of the link the member just came back from
+  // Outcome of link just returned from
   returned: { platform: LivePlatformName; result: string } | null
 }
 
 /**
- * Name of a platform as the member reads it
+ * Platform name as read
  * @param {string} key - Logo key
  * @return {string} - Label
  */
@@ -63,7 +63,7 @@ export const AccountsSection = ({ discord, links, available, returned }: Account
   const [leaving, setLeaving] = useState<LivePlatformName | null>(null)
   const StatusOff = ICONS.warning
 
-  // Say how the link ended, then clean the address
+  // Say how the link ended
   useEffect(() => {
     if (!returned) return
 
@@ -93,7 +93,7 @@ export const AccountsSection = ({ discord, links, available, returned }: Account
           ? label
           : PLATFORM_ACCOUNT_COPY.unconfigured.replace('{platform}', label),
         disabled: !available[platform],
-        // The flow leaves for the platform & comes back
+        // Flow leaves for platform & back
         onSelect: () => window.location.assign(LINK_ROUTES[platform]),
       }
     })

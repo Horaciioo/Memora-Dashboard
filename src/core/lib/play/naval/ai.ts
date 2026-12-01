@@ -6,13 +6,13 @@ import { PlayBotKinds } from '@/utils/constants/games/play'
 import type { NavalWeaponName, PlayBotKindName } from '@/utils/constants/games/play'
 
 /**
- * What a captain knows of one sea
+ * What captain knows of one sea
  * @typedef {Object} NavalKnowledge
  * @property {number} size - Squares per side
  * @property {Set<number>} fired - Squares fired at
  * @property {Set<number>} wounds - Squares hit on ships still afloat
  * @property {number[]} remaining - Lengths of the ships afloat
- * @property {Set<number>} [spotted] - Ship squares lit by a flare, not struck
+ * @property {Set<number>} [spotted] - Ship squares lit by a flare
  * @property {number} [reachScale] - Theatre weapon reach multiplier
  */
 
@@ -35,10 +35,10 @@ export interface NavalArmsChoice {
   orientation: number
 }
 
-// Weight of a ship laid over a wound
+// Ship weight laid over wound
 const WOUND_WEIGHT = 40
 
-// Straight lines from a square, orthogonal
+// Straight lines from a square
 const STEPS = [
   [1, 0],
   [-1, 0],
@@ -56,14 +56,14 @@ const freeSquares = ({ size, fired }: NavalKnowledge): number[] =>
   Array.from({ length: size * size }, (_, index) => index).filter((index) => !fired.has(index))
 
 /**
- * Likelihood of each square from the ships that could lie there, flat arrays for the wide seas
+ * Square likelihood from ships
  * @param {NavalKnowledge} knowledge - Knowledge
  * @return {Float64Array} - Weight per square
  */
 
 const densityOf = ({ size, fired, wounds, remaining }: NavalKnowledge): Float64Array => {
   const density = new Float64Array(size * size)
-  // Known water & sunk ships block, wounds attract
+  // Known water & sunk ships block
   const wall = new Uint8Array(size * size)
   const wound = new Uint8Array(size * size)
   for (const cell of fired) if (!wounds.has(cell)) wall[cell] = 1
@@ -133,7 +133,7 @@ const draw = (items: number[], rng: Rng): number => items[Math.floor(rng() * ite
  * @param {PlayBotKindName} input.level - Skill
  * @param {number} input.mistakeRate - Chance of a careless shot
  * @param {Rng} [input.rng] - Random source
- * @return {number | null} - Square index, none when all is fired
+ * @return {number | null} - Square index
  */
 
 export const chooseSquare = ({
@@ -151,11 +151,11 @@ export const chooseSquare = ({
   if (!free.length) return null
   if (level === PlayBotKinds.Easy || rng() < mistakeRate) return draw(free, rng)
 
-  // A lit ship is a sure hit
+  // Lit ship is sure hit
   const lit = [...(knowledge.spotted ?? [])].filter((square) => !knowledge.fired.has(square))
   if (lit.length) return draw(lit, rng)
 
-  // Medium follows wounds, then hunts on a chessboard
+  // Medium follows wounds
   if (level === PlayBotKinds.Medium) {
     const near = besideWounds(knowledge)
     if (near.length) return draw(near, rng)
@@ -168,7 +168,7 @@ export const chooseSquare = ({
     return draw(parity.length ? parity : free, rng)
   }
 
-  // Hard fires where most ships could still lie
+  // Hard fires where ships may lie
   const density = densityOf(knowledge)
   const best = free.reduce((top, square) => Math.max(top, density[square]), 0)
 
@@ -179,7 +179,7 @@ export const chooseSquare = ({
 }
 
 /**
- * Heading a captain gives the weapon drawn for it
+ * Heading captain weapon for it
  * @param {NavalWeaponName} weapon - Weapon drawn
  * @param {Rng} [rng] - Random source
  * @return {NavalArmsChoice} - Weapon & orientation
@@ -194,7 +194,7 @@ export const chooseHeading = (
 })
 
 /**
- * Whether a weapon aimed at a square still has something to strike
+ * Whether weapon aimed still strikes
  * @param {NavalKnowledge} knowledge - What is known
  * @param {NavalArmsChoice} arms - Weapon & heading
  * @param {number} square - Square aimed at
@@ -214,14 +214,14 @@ const hasTarget = (knowledge: NavalKnowledge, arms: NavalArmsChoice, square: num
 }
 
 /**
- * Heading & square a captain gives the weapon drawn, never a strike that hits nothing new
+ * Heading & square captain weapon
  * @param {Object} input - Choice
  * @param {NavalKnowledge} input.knowledge - What is known
  * @param {PlayBotKindName} input.level - Skill
  * @param {number} input.mistakeRate - Share of blind shots
  * @param {NavalWeaponName} input.weapon - Weapon drawn
  * @param {Rng} [input.rng] - Random source
- * @return {{ arms: NavalArmsChoice; square: number } | null} - Strike, none when nothing is left
+ * @return {{ arms: NavalArmsChoice; square: number } | null} - Strike
  */
 
 export const chooseStrike = ({
@@ -241,7 +241,7 @@ export const chooseStrike = ({
   const wanted = chooseSquare({ knowledge, level, mistakeRate, rng })
   if (wanted !== null && hasTarget(knowledge, arms, wanted)) return { arms, square: wanted }
 
-  // The best square lights nothing for this weapon, any other square that does will do
+  // Best square lights nothing for weapon
   const squares = Array.from({ length: knowledge.size * knowledge.size }, (_, at) => at)
   const open = squares.filter((square) => hasTarget(knowledge, arms, square))
   if (!open.length) return null

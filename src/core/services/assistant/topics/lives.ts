@@ -47,7 +47,7 @@ const pickLive = async (
     ? resolveReference('live', context.page, context.request.memory)
     : null
 
-  // On screen, then by creator
+  // On screen
   const onScreen = lives.find((live) => live.id === pointed)
   if (onScreen) return onScreen
   if (!context.parsed.subject)
@@ -59,7 +59,7 @@ const pickLive = async (
     ASSISTANT_SETTINGS.maxChoices
   )
 
-  // Latest first, so the first match wins
+  // Latest first
   return found.kind === 'none'
     ? missing(intent, context.parsed.subject)
     : found.kind === 'one'

@@ -10,7 +10,7 @@ import type { ConcordatBuildingKind } from '@/utils/constants/games/concordat'
 const { buildings, weapons, air } = CONCORDAT
 
 /**
- * Buildings of a kind the player holds
+ * Buildings of a kind held
  * @param {ConcordatClientState} client - Game
  * @param {ConcordatBuildingKind} kind - Kind
  * @return {number} - Count
@@ -22,7 +22,7 @@ export const builtCountOf = (client: ConcordatClientState, kind: ConcordatBuildi
   ).length
 
 /**
- * Gold of a new building, each one held makes it dearer
+ * Gold of a new building
  * @param {ConcordatClientState} client - Game
  * @param {ConcordatBuildingKind} kind - Kind
  * @return {number} - Gold
@@ -35,7 +35,7 @@ export const buildCostOf = (client: ConcordatClientState, kind: ConcordatBuildin
 }
 
 /**
- * Gold to raise a building one level, zero at the top
+ * Gold to raise building level
  * @param {ConcordatClientState} client - Game
  * @param {ConcordatBuildingRow} building - Building
  * @return {number} - Gold
@@ -50,7 +50,7 @@ export const upgradeCostOf = (
     : raisePriceOf(building.kind, building.level, builtCountOf(client, building.kind))
 
 /**
- * Own building near a tile, the weakest of a stack
+ * Own building near a tile
  * @param {ConcordatClientState} client - Game
  * @param {number} tile - Tile
  * @return {ConcordatBuildingRow | undefined} - Building
@@ -77,7 +77,7 @@ export const weaponsOpenAt = (client: ConcordatClientState): number =>
   client.pickEnd + ticksOf(weapons.unlockMinutes * 60)
 
 /**
- * Stock of my nation & the ceiling my silos hold
+ * Stock of nation & silos
  * @param {ConcordatClientState} client - Game
  * @return {{ missiles: number; heavy: number; cap: number }} - Stock
  */
@@ -97,10 +97,10 @@ export const stockOf = (client: ConcordatClientState) => {
 }
 
 /**
- * Nearest working silo of mine that reaches a tile
+ * Nearest working silo reaching tile
  * @param {ConcordatClientState} client - Game
  * @param {number} tile - Target
- * @param {boolean} isHeavy - Heavy missile, needs a high level silo
+ * @param {boolean} isHeavy - Heavy missile
  * @return {ConcordatBuildingRow | null} - Silo
  */
 
@@ -131,7 +131,7 @@ export const siloFor = (
 }
 
 /**
- * Tick from which batteries & aircraft may work
+ * Ticks batteries & aircraft work
  * @param {ConcordatClientState} client - Game
  * @return {number} - Tick
  */
@@ -140,7 +140,7 @@ export const airOpenAt = (client: ConcordatClientState): number =>
   client.pickEnd + ticksOf(air.unlockMinutes * 60)
 
 /**
- * Nearest battery of mine that is loaded & reaches a tile
+ * Nearest loaded battery reaching tile
  * @param {ConcordatClientState} client - Game
  * @param {number} tile - Target
  * @return {ConcordatBuildingRow | null} - Battery
@@ -172,7 +172,7 @@ export const batteryFor = (
 }
 
 /**
- * Airbase of mine that can send one more aircraft, null when the sky is full
+ * Airbase that can send aircraft
  * @param {ConcordatClientState} client - Game
  * @param {number} tile - Target
  * @return {ConcordatBuildingRow | null} - Base

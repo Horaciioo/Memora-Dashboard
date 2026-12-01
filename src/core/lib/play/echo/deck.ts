@@ -6,8 +6,8 @@
 export type EchoCard = number[]
 
 /**
- * Deck where any two cards share exactly one symbol (projective plane, prime order)
- * @param {number} order - Prime order, symbols per card minus one
+ * Deck with one symbol per pair
+ * @param {number} order - Prime order
  * @return {EchoCard[]} - Cards of symbol ids
  */
 
@@ -20,7 +20,7 @@ export const buildDeck = (order: number): EchoCard[] => {
     cards.push([0, ...Array.from({ length: order }, (_, column) => spot(line, column))])
   }
 
-  // Remaining cards, one per slope & offset
+  // Remaining cards
   for (let slope = 0; slope < order; slope += 1) {
     for (let offset = 0; offset < order; offset += 1) {
       cards.push([
@@ -37,7 +37,7 @@ export const buildDeck = (order: number): EchoCard[] => {
  * Symbol two cards have in common
  * @param {EchoCard} left - Card
  * @param {EchoCard} right - Card
- * @return {number} - Symbol id, -1 when none
+ * @return {number} - Symbol id
  */
 
 export const commonSymbol = (left: EchoCard, right: EchoCard): number =>

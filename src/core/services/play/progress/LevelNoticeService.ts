@@ -4,7 +4,7 @@ import { prisma } from '@/core/lib/db'
 import { levelOf } from '@/core/lib/play'
 
 /**
- * Standing shown once after the level ladder change
+ * Standing shown after ladder change
  * @typedef {Object} LevelNotice
  * @property {number} levels - Levels gained
  * @property {number} xp - XP gained
@@ -21,7 +21,7 @@ export interface LevelNotice {
 const LEVEL_FACTOR = 5
 
 /**
- * Ladder change to announce to a player
+ * Ladder change to announce
  * @param {string} accountId - Player
  * @return {Promise<LevelNotice | null>} - Standing or nothing
  */

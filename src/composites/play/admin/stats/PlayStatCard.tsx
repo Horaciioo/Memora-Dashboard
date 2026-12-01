@@ -7,12 +7,12 @@ import { cn } from '@/utils/classnames'
 export interface PlayStatCardProps {
   label: string
   icon: IconName
-  // Colour token of the card, its title & its chart
+  // Colour token of the card
   tone: string
   // Big figure & its unit
   value: string
   unit?: string
-  // Line under the figure, or the day scrubbed
+  // Line under the figure
   caption?: string
   // Right of the title
   when?: string
@@ -21,8 +21,8 @@ export interface PlayStatCardProps {
 }
 
 /**
- * Health style card: tinted title, big figure, a chart beneath
- * @param {PlayStatCardProps} props - Title, figure & chart
+ * Health card tinted title
+ * @param {PlayStatCardProps} props - Title
  * @return {JSX.Element}
  */
 

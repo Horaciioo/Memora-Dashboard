@@ -301,7 +301,7 @@ export default class StorageManager {
     const byteSize = write.data.byteLength
     const metadata = write.metadata ? { metadata: write.metadata } : {}
 
-    // Unique buckets keep one object per key
+    // Unique buckets one per key
     if (STORAGE_BUCKETS.get(location.bucket).unique) {
       const stored = await prisma.storageEntry.upsert({
         where: { bucket_key: { bucket: location.bucket, key: location.key } },

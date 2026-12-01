@@ -1,5 +1,5 @@
 /**
- * Resizable Play column, px
+ * Resizable Play column
  * @type {Record<string, { initial: number; min: number; max: number }>}
  */
 

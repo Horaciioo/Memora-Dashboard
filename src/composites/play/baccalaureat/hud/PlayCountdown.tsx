@@ -9,34 +9,34 @@ import { usePlayCountdownSound } from '@/composites/play/session/sound/usePlayCo
 import { BAC_BOARD } from '@/declarations/ui/variants'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
-// Game box the count is centred in, the page when absent
+// Game box count centred
 const STAGE_SELECTOR = '[data-play-box]'
 
 /**
- * Element the count hangs in: the game box
- * @return {Element | null} - Host, none on the server
+ * Count element in game box
+ * @return {Element | null} - Host
  */
 
 const stageHost = (): Element | null =>
   document.fullscreenElement ?? document.querySelector(STAGE_SELECTOR) ?? document.body
 
 /**
- * Nothing to follow, the host is read once mounted
+ * Nothing to follow
  * @return {() => void} - Unsubscribe
  */
 
 const still = () => () => {}
 
 /**
- * Big 3D number in the middle of the game box, held until the loading screen has left
+ * Big 3D number in game box
  * @param {Object} props - Countdown
  * @param {PlayGameName} props.game - Game counting
  * @param {number} props.seconds - Seconds left
  * @param {string} [props.lead] - Line above
  * @param {ReactNode} [props.children] - Gestures under the number
  * @param {string} [props.figureClassName] - Figure in the game colour
- * @param {string} [props.className] - Frame, centred in the game box by default
- * @param {number} props.total - Numbers counted, the lead before the first is not shown
+ * @param {string} [props.className] - Frame
+ * @param {number} props.total - Numbers counted
  * @param {boolean} [props.isSilent] - Game plays its own sounds
  * @return {JSX.Element}
  */
@@ -62,7 +62,7 @@ export const PlayCountdown = ({
 }) => {
   const seconds = Math.min(left, total)
   const isCovered = usePlaySessionLoadStore((state) => state.isCovered)
-  // Before its first number, or while the loading screen is on
+  // Before its first number
   const isHeld = isCovered || left > total
   usePlayCountdownSound(seconds, isSilent || isHeld, game)
   const host = useSyncExternalStore(still, stageHost, () => null)

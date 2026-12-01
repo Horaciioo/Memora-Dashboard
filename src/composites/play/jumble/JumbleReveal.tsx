@@ -7,7 +7,7 @@ import { secondsLabel } from '@/core/lib/play/jumble'
 import type { JumbleBoardView, JumbleFace } from '@/composites/play/jumble/types'
 
 /**
- * Who found the word & what it paid, or the timeout
+ * Word finder & reward
  * @param {Object} props - Banner
  * @param {NonNullable<JumbleBoardView['reveal']>} props.reveal - Round result
  * @param {JumbleFace | undefined} props.solver - Face of the solver

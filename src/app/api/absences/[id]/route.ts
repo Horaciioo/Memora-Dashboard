@@ -22,7 +22,7 @@ export const PATCH = createProtectedRoute({
   partial: true,
   descriptor: { summary: 'Settle or edit an absence', tags: ['absences'] },
   handler: async ({ params, raw, body, session, access }) => {
-    // Without an outcome the request edits dates & reason, the owner's included
+    // No outcome dates & reason edit
     if (raw.status === undefined) {
       const edited = await updateAbsence(params.id, session.id, access.isAdmin, body)
 
@@ -38,7 +38,7 @@ export const PATCH = createProtectedRoute({
       return edited
     }
 
-    // Settling an absence is a responsable's gesture
+    // Settling absence is responsable gesture
     if (!access.can(Permissions.AbsenceReview)) throw forbidden()
 
     const status = String(raw.status)
@@ -63,7 +63,7 @@ export const PATCH = createProtectedRoute({
       summary: ABSENCE_STATUS_REGISTRY.label(status),
     })
 
-    // Taken into account reads as a sentence of its own
+    // Taken into account reads own sentence
     const isApproved = status === AbsenceStatuses.Approved
 
     await notify({

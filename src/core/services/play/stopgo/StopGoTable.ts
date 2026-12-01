@@ -39,7 +39,7 @@ export interface StopGoLockedTable {
 }
 
 /**
- * Move to write in the public log
+ * Move to write in public log
  * @typedef {Object} StopGoMoveInput
  */
 
@@ -94,7 +94,7 @@ export const withTable = <T>(
     }
     const result = await work(table)
 
-    // One write of the clock & the piles
+    // One write of clock & piles
     if (table.isDirty) {
       const { phase, turnId, turnNo, turnEndsAt, drawPile, discard, reshuffles } = table.game
       const { pending, pendingEndsAt } = table.game
@@ -129,7 +129,7 @@ export const seatOf = (table: StopGoLockedTable, accountId: string): StopGoSeatS
   table.seats.find((seat) => seat.accountId === accountId)
 
 /**
- * Seats still on the road: present & not arrived
+ * Seats still on road present
  * @param {StopGoLockedTable} table - Table
  * @return {StopGoSeatState[]} - Seats in turn order
  */
@@ -138,7 +138,7 @@ export const racing = (table: StopGoLockedTable): StopGoSeatState[] =>
   table.seats.filter((seat) => table.session.players.includes(seat.accountId) && !seat.finishedAt)
 
 /**
- * Write a seat & keep the table in step
+ * Write seat & keep table
  * @param {StopGoLockedTable} table - Table
  * @param {string} accountId - Player
  * @param {Partial<StopGoSeatState>} patch - Changes
@@ -216,7 +216,7 @@ export const writeMoves = async (
 }
 
 /**
- * Step after a move that left the table running
+ * Step after move left table running
  * @param {StopGoLockedTable} table - Table after the move
  * @return {EngineStep} - Step
  */

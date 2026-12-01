@@ -15,7 +15,7 @@ import { PLAY_OPEN_STATUSES, PlayNoticeKinds, PlayStatuses } from '@/utils/const
 import type { PlayNoticeView } from '@/types/games/play/notices'
 
 /**
- * Follow a game or let it go
+ * Follow or let go game
  * @param {string} sessionId - Game
  * @param {string} accountId - Member
  * @param {boolean} isFollowing - Follow or not
@@ -102,7 +102,7 @@ const notifyFollowers = async (sessionId: string, kind: PlayNoticeKind): Promise
 }
 
 /**
- * Tell the followers a game started or ended, never breaking the game
+ * Tell followers game started or ended
  * @param {string} sessionId - Game
  * @param {PlayNoticeKind} kind - News
  * @return {Promise<void>} - Told
@@ -114,9 +114,9 @@ export const tellFollowers = (sessionId: string, kind: PlayNoticeKind): Promise<
   )
 
 /**
- * Followed game news still worth acting on
+ * Followed game news worth acting
  * @param {string} accountId - Member
- * @return {Promise<PlayNoticeView[]>} - News, newest first
+ * @return {Promise<PlayNoticeView[]>} - News
  */
 
 export const listFollowNotices = async (accountId: string): Promise<PlayNoticeView[]> => {

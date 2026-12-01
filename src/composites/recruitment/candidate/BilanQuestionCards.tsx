@@ -30,7 +30,7 @@ export interface BilanQuestionCardsProps {
 }
 
 /**
- * Commented questions of the interview, by part, as a grid of cards
+ * Commented questions of the interview
  * @param {CandidateView} candidate - Applicant interviewed
  * @return {JSX.Element[]}
  */
@@ -40,7 +40,7 @@ export const BilanQuestionCards = ({ candidate }: BilanQuestionCardsProps) => {
   const { youtuber, platform } = detail.summary
   const { picked } = useQuestionnaire(platform, youtuber.label, file.questionKeys, candidate.formal)
 
-  // Questions with nothing under them stay out
+  // Questions with nothing under out
   const commented = new Set(candidate.comments.map((entry) => entry.questionKey))
   const parts = groupByPart(picked.filter((question) => commented.has(question.key)))
 

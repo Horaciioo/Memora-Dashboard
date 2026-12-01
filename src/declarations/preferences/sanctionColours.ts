@@ -1,5 +1,5 @@
 /**
- * Sanction kinds with a colour of their own
+ * Sanction kinds with own colour
  * @type {readonly string[]}
  */
 

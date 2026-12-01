@@ -12,7 +12,7 @@ import type { ConcordatEvent, ConcordatState } from '@/types/games/concordat'
 import { ConcordatEventKinds, ConcordatPhases } from '@/utils/constants/games/concordat'
 import type { ConcordatPhaseName } from '@/utils/constants/games/concordat'
 
-// Protocol version, first byte of a diff
+// Protocol version
 export const DIFF_VERSION = 3
 
 const PHASES: ConcordatPhaseName[] = [
@@ -36,14 +36,14 @@ export interface ConcordatPlayerRow {
   gold: number
   stability: number
   provincesHeld: number
-  // Tile, minus one when lost
+  // Tile
   capital: number
   // Chosen start tile
   start: number
 }
 
 /**
- * Troops pushing, as drawn
+ * Troops pushing
  * @typedef {Object} ConcordatCorpsRow
  */
 
@@ -54,7 +54,7 @@ export interface ConcordatCorpsRow {
 }
 
 /**
- * Run of tiles handed to one owner
+ * Run of tiles for one owner
  * @typedef {Object} ConcordatRun
  */
 
@@ -70,7 +70,7 @@ export interface ConcordatRun {
  */
 
 export interface ConcordatDiff {
-  // This diff, then the one it follows
+  // This diff
   rev: number
   baseRev: number
   tick: number
@@ -79,7 +79,7 @@ export interface ConcordatDiff {
   players: ConcordatPlayerRow[]
   corps: ConcordatCorpsRow[]
   ships: ConcordatShipRow[]
-  // Slow parts, only when they changed
+  // Slow parts
   systems: ConcordatSystemsRows | null
   events: ConcordatEvent[]
 }
@@ -103,10 +103,10 @@ export const rowOf = (player: ConcordatState['players'][number]): ConcordatPlaye
 })
 
 /**
- * Runs of consecutive tiles with the same current owner
+ * Runs of tiles with same owner
  * @param {Uint8Array} owner - Owner layer
- * @param {number[]} tiles - Changed tiles, repeats allowed
- * @return {ConcordatRun[]} - Runs, ascending
+ * @param {number[]} tiles - Changed tiles
+ * @return {ConcordatRun[]} - Runs
  */
 
 export const runsOf = (owner: Uint8Array, tiles: number[]): ConcordatRun[] => {
@@ -123,7 +123,7 @@ export const runsOf = (owner: Uint8Array, tiles: number[]): ConcordatRun[] => {
 }
 
 /**
- * Diff of a game since the last one
+ * Diff of game since last
  * @param {Object} input - Diff input
  * @param {ConcordatState} input.state - Game
  * @param {number[]} input.tiles - Changed tiles
@@ -170,7 +170,7 @@ export const encodeDiff = (diff: ConcordatDiff): Uint8Array => {
   writeVarint(bytes, diff.baseRev)
   writeVarint(bytes, diff.tick)
 
-  // Runs as gaps from the previous end
+  // Runs as gaps from previous end
   writeVarint(bytes, diff.runs.length)
   let cursor = 0
   for (const run of diff.runs) {
@@ -199,7 +199,7 @@ export const encodeDiff = (diff: ConcordatDiff): Uint8Array => {
     writeVarint(bytes, corps.troops)
   }
 
-  // Ships, then the slow parts when present
+  // Ships
   writeShips(bytes, diff.ships)
   bytes.push(diff.systems ? 1 : 0)
   if (diff.systems) writeSystems(bytes, diff.systems)

@@ -29,7 +29,7 @@ const STATUS_MAP: Record<UnbanStatusName, UnbanStateOption> = {
 export const UNBAN_STATUS_REGISTRY = createRegistry(STATUS_MAP)
 
 /**
- * Question type with the field kind that renders it
+ * Question type with field kind
  * @typedef {Object} UnbanQuestionTypeOption
  * @property {string} label - Display label
  * @property {IconName} icon - Glyph

@@ -41,7 +41,7 @@ export const readDevice = (userAgent: string | null): DeviceReading => {
 }
 
 /**
- * Name a device the way a member recognises it
+ * Device name a member recognises
  * @param {string | null} userAgent - Raw header
  * @param {string} fallback - Name of an unreadable agent
  * @return {string} - Browser & system

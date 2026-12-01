@@ -2,7 +2,7 @@ import { slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Les Jumeaux: a cross with three rings, two lead to islands that send the ball back, one to the cup
+ * Les Jumeaux cross with three rings
  * @return {GolfHoleLayout} - Hole
  */
 

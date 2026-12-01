@@ -1,5 +1,5 @@
 /**
- * One lobe of the brain mark, a box in percent of the whole mark, ordered from left to right
+ * One lobe of the brain mark
  * @typedef {Object} BrainPiece
  * @property {string} src - Picture of the lobe
  * @property {number} left - Left edge
@@ -17,7 +17,7 @@ export interface BrainPiece {
 }
 
 /**
- * Width over height of the whole mark
+ * Mark width over height
  * @type {number}
  */
 
@@ -40,11 +40,11 @@ export const BRAIN_PIECES: readonly BrainPiece[] = [
 ]
 
 /**
- * Where a lobe reaches when the membranes stretch, in percent of the lobe box, plus its place left to right
+ * Lobe reach while stretching
  * @typedef {Object} BrainReach
  * @property {number} x - Horizontal reach
  * @property {number} y - Vertical reach
- * @property {number} order - Place from left (0) to right (1)
+ * @property {number} order - Place from left to right
  */
 
 export interface BrainReach {
@@ -53,11 +53,11 @@ export interface BrainReach {
   order: number
 }
 
-// Share of the centre offset a lobe travels at full stretch
+// Lobe share at full stretch
 const REACH_FACTOR = 0.5
 
 /**
- * Stretch vector of every lobe, away from the centre of the brain
+ * Stretch vector of every lobe
  * @type {BrainReach[]}
  */
 

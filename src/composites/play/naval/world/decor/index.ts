@@ -8,11 +8,11 @@ export type {
   DecorScene,
 } from '@/composites/play/naval/world/decor/types'
 
-// Painters a map needs, fetched for it alone
+// Painters a map needs
 export type DecorPainters = Partial<Record<NavalDecorKind, DecorPainter>>
 
 /**
- * Loader of each decor kind, a map never fetches the others
+ * Loader of each decor kind
  * @type {Record<NavalDecorKind, () => Promise<DecorPainter>>}
  */
 
@@ -58,7 +58,7 @@ const DECOR_LOADERS: Record<NavalDecorKind, () => Promise<DecorPainter>> = {
 }
 
 /**
- * Painters of the pieces of a map
+ * Map piece painters
  * @param {NavalDecor[]} decor - Pieces
  * @return {Promise<DecorPainters>} - Painter per kind used
  */

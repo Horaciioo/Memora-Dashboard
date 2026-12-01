@@ -19,12 +19,12 @@ export default async function RecruitmentsPage() {
     Permissions.RecruitmentRead,
     Permissions.RecruitmentObserve,
   ])
-  // Managers read their creators, the others the sessions they sit in
+  // Managers read their creators
   const perimeter = await scope()
 
   const sessions = await listSessions(perimeter)
 
-  // Everyone already seated stays valid in the edit form
+  // Seated people stay valid in form
   const seated = (key: 'observerIds' | 'recruiterIds' | 'responsableIds') =>
     sessions.flatMap((entry) => entry.values[key] as string[])
   const fields = await sessionFields(perimeter, undefined, seated('observerIds'), {

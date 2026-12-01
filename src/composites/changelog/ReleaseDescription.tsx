@@ -13,7 +13,7 @@ export interface ReleaseDescriptionProps {
 }
 
 /**
- * Description box: the lead, why the changes were made, then what each category holds
+ * Description box lead & categories
  * @param {ReleaseDescriptionProps} props - Note
  * @return {JSX.Element}
  */

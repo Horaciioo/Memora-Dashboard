@@ -10,7 +10,7 @@ import { resolveOwnJunior } from '@/core/services/academy/juniors/JuniorService'
 import { sessionTrainings } from '@/core/services/academy/lookups'
 
 /**
- * Shape one training on a junior's own progression page
+ * Shape training on junior page
  * @param {object} training - Training row
  * @param {object} [record] - Existing attendance
  * @return {MyTrainingView} - Training view
@@ -45,7 +45,7 @@ const toMyTraining = (
 })
 
 /**
- * Read the trainings open to a junior's own function & dispositif
+ * Read trainings open to junior
  * @param {string} accountId - Signed-in member identifier
  * @param {string} functionId - Function identifier
  * @param {string | null} dispositifId - Dispositif identifier
@@ -68,7 +68,7 @@ export const myTrainings = async (
 }
 
 /**
- * Move a junior's own attendance on one training
+ * Move junior attendance on training
  * @param {string} trainingId - Training identifier
  * @param {string} accountId - Signed-in member identifier
  * @param {string} juniorId - FSI the move is stamped with
@@ -116,7 +116,7 @@ const applyMyTraining = async (
 }
 
 /**
- * Move a junior's own attendance on one training
+ * Move junior attendance on training
  * @param {string} trainingId - Training identifier
  * @param {string} accountId - Signed-in member identifier
  * @param {MyTrainingAction} action - Move applied

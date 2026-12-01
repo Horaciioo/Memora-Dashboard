@@ -9,8 +9,8 @@ import { requireGroup } from '@/core/services/play/GroupService/shared'
 const JOURNAL_SIZE = 40
 
 /**
- * Statistics & journal of a group, counted since it opened
- * @param {string} accountId - Reader, a member
+ * Statistics & journal of a group
+ * @param {string} accountId - Reader
  * @param {string} groupId - Group
  * @return {Promise<PlayGroupOverview>} - Statistics & journal
  */

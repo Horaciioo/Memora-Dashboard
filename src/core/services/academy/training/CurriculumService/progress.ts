@@ -15,7 +15,7 @@ import type { Prisma } from '@prisma/client'
 import { readCourse } from '@/core/services/academy/training/CurriculumService/catalog'
 
 /**
- * Tell the referent of a junior that a course is done
+ * Tell junior referent course done
  * @param {string} accountId - Junior account
  * @param {string} courseName - Course finished
  * @return {Promise<void>} - Notified
@@ -29,7 +29,7 @@ const announceFinish = async (accountId: string, courseName: string): Promise<vo
   })
   if (!junior) return
 
-  // Responsables of the junior's creators hear of it too
+  // Responsables of junior creators hear too
   const creators = await prisma.account.findUnique({
     where: { id: accountId },
     select: { youtubers: { select: { id: true } } },
@@ -129,7 +129,7 @@ export const submitExercise = async (
 }
 
 /**
- * Keep what a learner thought of a course
+ * Keep what learner thought of course
  * @param {string} trainingId - Training identifier
  * @param {SessionUser} viewer - Signed-in member
  * @param {{ content: number, fluency: number, comment: string | null }} review - Marks out of 10
@@ -141,7 +141,7 @@ export const saveFeedback = async (
   viewer: SessionUser,
   review: { content: number; fluency: number; comment: string | null }
 ): Promise<void> => {
-  // Only a course the learner can open takes a review
+  // Only learner-openable course takes review
   await readCourse(trainingId, viewer)
 
   await prisma.trainingFeedback.create({

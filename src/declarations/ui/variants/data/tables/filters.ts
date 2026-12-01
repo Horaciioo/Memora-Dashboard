@@ -1,5 +1,5 @@
 /**
- * Filter bar styles — a filter icon opening the dropdown sheet
+ * Filter bar with dropdown sheet
  * @type {Record<string, string>}
  */
 

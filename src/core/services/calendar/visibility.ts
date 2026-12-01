@@ -69,7 +69,7 @@ const allowedVisibilities = (access: PermissionHelpers): EventVisibilityName[] =
     : [EventVisibilities.Everyone]
 }
 
-// Team entries of the creators a Responsable leads, every team for a global reader
+// Team entries of creators Responsable leads
 const leadershipClauses = async (
   access: PermissionHelpers,
   scope: AccessScope

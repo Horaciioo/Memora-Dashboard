@@ -30,7 +30,7 @@ export interface LegacyTrackViewProps {
 }
 
 /**
- * The evaluator's note of a module: a click on it turns it into a field
+ * Module note click to field
  * @param {Object} props - Note & handler
  * @return {JSX.Element}
  */
@@ -102,8 +102,7 @@ const GradeCell = ({
 }
 
 /**
- * One module as a row: its name & score, a bar with the pass mark on it, the exercises & the
- * evaluator's note, & the way into the module for the member
+ * Module row score & pass mark
  * @param {Object} props - Module & what the viewer may do
  * @return {JSX.Element}
  */
@@ -165,7 +164,7 @@ const ModuleRow = ({
 }
 
 /**
- * One track opened: a dial of the points against the threshold beside the three modules
+ * Track dial beside modules
  * @param {LegacyTrackViewProps} props - Track & permissions
  * @return {JSX.Element}
  */
@@ -199,7 +198,7 @@ export const LegacyTrackView = ({ detail, canGrade, canDecide }: LegacyTrackView
           <div>
             <h2 className={LEGACY_TRACK.name}>{summary.memberName}</h2>
             <p className={LEGACY_TRACK.trade}>
-              {/* The title worn while the track runs */}
+              {/* Title worn while track runs */}
               {(isRunning && summary.functionName
                 ? LEGACY_FUNCTION_OF[summary.functionName]
                 : null) ??

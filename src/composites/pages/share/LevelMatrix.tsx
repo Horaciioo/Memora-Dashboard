@@ -6,7 +6,7 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { SHARE_PANEL_STYLES } from '@/declarations/ui/variants'
 
 /**
- * What each level allows, one row per gesture
+ * What each level allows
  * @return {JSX.Element}
  */
 

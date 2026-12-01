@@ -13,7 +13,7 @@ const LISTING_OPERATIONS = new Set([
 ])
 
 /**
- * Where clause without bots, unless asked
+ * Where clause without bots
  * @param {Record<string, unknown> | undefined} where - Caller filter
  * @return {Record<string, unknown>} - Member filter
  */
@@ -22,7 +22,7 @@ export const withoutBots = (where: Record<string, unknown> | undefined): Record<
   where && 'botKind' in where ? where : { AND: [where ?? {}, { botKind: null }] }
 
 /**
- * Client extension hiding Play bots from member lists
+ * Client extension hides Play bots
  * @type {ReturnType<typeof Prisma.defineExtension>}
  */
 

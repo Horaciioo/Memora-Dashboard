@@ -5,7 +5,7 @@ import { BELOW_LEAD_ROLES } from '@/core/services/members/MemberService/rules'
 import type { ManagedMember } from '@/types/management'
 import type { Prisma } from '@prisma/client'
 
-// Columns every management row needs from its member
+// Columns each management row needs
 export const MANAGED_MEMBER_SELECT = {
   id: true,
   displayName: true,
@@ -16,7 +16,7 @@ export const MANAGED_MEMBER_SELECT = {
 type ManagedMemberRow = Prisma.AccountGetPayload<{ select: typeof MANAGED_MEMBER_SELECT }>
 
 /**
- * Accounts a viewer manages, a Responsable never reads a peer or a superior
+ * Accounts a viewer manages
  * @param {AccessScope} scope - Perimeter
  * @param {boolean} isAdmin - Viewer sits at admin level
  * @return {Prisma.AccountWhereInput} - Owner clause
@@ -30,7 +30,7 @@ export const managedAccounts = (scope: AccessScope, isAdmin: boolean): Prisma.Ac
   })
 
 /**
- * Map an account row to its management shape
+ * Map account row to management shape
  * @param {ManagedMemberRow} row - Account row
  * @return {ManagedMember} - Member shown on a row
  */

@@ -33,7 +33,7 @@ const FILTERS: FilterDefinition[] = [
 ]
 
 /**
- * Words telling how far a birthday is
+ * Birthday distance words
  * @param {number} days - Days left
  * @return {string} - Countdown
  */
@@ -47,14 +47,14 @@ export interface BirthdaysBoardProps {
 }
 
 /**
- * Birthdays of the whole team, the next one first
+ * Birthdays of the whole team
  * @param {ManagedBirthday[]} birthdays - Dates read server-side
  * @param {FieldOption[]} youtubers - Creator filter options
  * @return {JSX.Element}
  */
 
 export const BirthdaysBoard = ({ birthdays, youtubers }: BirthdaysBoardProps) => {
-  // Read once, the countdowns stay steady between renders
+  // Read once
   const [today] = useState(() => new Date())
 
   const rows: BoardRow[] = birthdays

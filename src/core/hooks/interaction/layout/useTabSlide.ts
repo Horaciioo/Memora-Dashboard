@@ -3,9 +3,9 @@
 import { useState } from 'react'
 
 /**
- * Class sliding a panel in from the side its tab sits on
+ * Class slides panel from tab side
  * @param {number} index - Position of the open tab
- * @return {string} - Animation class, empty until the tab changes
+ * @return {string} - Animation class
  */
 
 export const useTabSlide = (index: number): string => {

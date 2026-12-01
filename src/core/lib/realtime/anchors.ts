@@ -56,7 +56,7 @@ export const placeOfAnchor = (pathname: string, anchor: string | null): string =
   anchor ? `${pathname}${PLACE_SEPARATOR}${anchor}` : pathname
 
 /**
- * Anchor of a place on a route
+ * Anchor of a place on route
  * @param {string | null} place - Reported place
  * @param {string} pathname - Route on screen
  * @return {string | null} - Anchor key

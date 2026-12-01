@@ -25,7 +25,7 @@ import { HOUR_MS, MINUTE_MS } from '@/utils/constants/time'
  * @property {LiveReport} report - Figures
  * @property {LiveLogLine[]} log - Latest lines
  * @property {LiveModTime[]} team - Who moderated & for how long
- * @property {LiveNote[]} notes - Notes left on viewers during the live
+ * @property {LiveNote[]} notes - Notes left on viewers in live
  * @property {LiveInsights} insights - Chart data
  * @property {LiveBaseline | null} baseline - Average of earlier lives
  * @property {{ start: string, end: string }} period - Span the charts cover
@@ -61,12 +61,12 @@ export const readLiveReport = async (
 ): Promise<LiveReportDetail> => {
   const live = await readLive(liveId, scope, viewerId, held)
   const start = new Date(live.startedAt ?? live.plannedStartAt)
-  // A live left open for days stops at the report ceiling
+  // Live stops at day ceiling
   const ceiling = new Date(start.getTime() + LIVE_SETTINGS.reportMaxHours * HOUR_MS)
   const end = live.endedAt
     ? new Date(Math.min(Date.parse(live.endedAt), +ceiling))
     : new Date(Math.min(Date.now(), +ceiling))
-  // Wider slices keep the charts readable on a long live
+  // Charts stay readable on long live
   const bucketMinutes = Math.max(
     LIVE_SETTINGS.reportBucketMinutes,
     Math.ceil((end.getTime() - start.getTime()) / MINUTE_MS / LIVE_SETTINGS.reportMaxSlices)
@@ -94,7 +94,7 @@ export const readLiveReport = async (
     to: entry.endedAt,
   }))
 
-  // The log tables may not be migrated yet
+  // Log tables maybe not migrated yet
   const [actions, presences, samples, baseline] = await Promise.all([
     prisma.moderationAction
       .findMany({
@@ -106,7 +106,7 @@ export const readLiveReport = async (
     prisma.modViewPresence
       .findMany({ where: { liveId }, include: { account: { select: { displayName: true } } } })
       .catch(() => null),
-    // A client generated before the table existed has no model for it
+    // Client built before table
     (async () =>
       prisma.liveSample.findMany({
         where: { liveId, at: { lte: end } },

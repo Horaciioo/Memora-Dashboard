@@ -18,7 +18,7 @@ interface PlayAdminPageProps {
 }
 
 /**
- * Play administration: the players
+ * Play admin players
  * @param {PlayAdminPageProps} props - Player opened from an old link
  * @return {Promise<JSX.Element>} - Players page
  */
@@ -27,7 +27,7 @@ export default async function PlayAdminPage({ searchParams }: PlayAdminPageProps
   const { access } = await requirePermission(Permissions.PlayManage)
   const { player } = await searchParams
 
-  // Links made before the file had its own page
+  // Links made before page
   if (player) redirect(ROUTES.playAdminPlayer(player))
 
   const board = await readPlayAdminBoard()

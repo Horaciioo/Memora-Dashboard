@@ -9,7 +9,7 @@ import { RESIGNABLE_PHASES } from '@/core/lib/academy/journey/parkour'
 import { PARKOUR_COPY } from '@/declarations/academy/parkour'
 
 /**
- * Records the resignation of the junior, offered to a responsable & above while the PIM runs
+ * Records the resignation of the junior
  * @return {JSX.Element | null}
  */
 

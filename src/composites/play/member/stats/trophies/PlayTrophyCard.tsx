@@ -9,7 +9,7 @@ import { cn } from '@/utils/classnames'
 
 export interface PlayTrophyCardProps {
   trophy: PlayTrophyProgress
-  // Day it was won, ISO
+  // Day it was won
   wonAt?: string
   pin: { isPinned: boolean; isSaving: boolean; onToggle: () => void } | null
 }
@@ -21,7 +21,7 @@ const TIER_NAMES = {
   legendary: PLAY_HEAD_COPY.rarityLegendary,
 } as const
 
-// Short French day, fixed zone so the server & the browser agree
+// Short French day
 const dayOf = (iso: string): string =>
   new Date(iso).toLocaleDateString('fr-FR', {
     day: 'numeric',
@@ -30,8 +30,8 @@ const dayOf = (iso: string): string =>
   })
 
 /**
- * One trophy: glyph, name, goal, then the day & rarity once won, or progress while locked
- * @param {PlayTrophyCardProps} props - Trophy, rarity, day & pin controls
+ * Trophy glyph name goal
+ * @param {PlayTrophyCardProps} props - Trophy
  * @return {JSX.Element}
  */
 

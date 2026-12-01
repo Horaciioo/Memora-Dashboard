@@ -1,5 +1,5 @@
 /**
- * Copy of the maturity tag & its explainer page
+ * Copy of maturity tag page
  * @type {Record<string, string>}
  */
 

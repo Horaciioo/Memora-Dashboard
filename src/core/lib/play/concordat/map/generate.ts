@@ -24,7 +24,7 @@ export interface ConcordatMapRequest {
 }
 
 /**
- * Map from a seed, the same request always gives the same map
+ * Map from a seed
  * @param {ConcordatMapRequest} request - Map request
  * @return {ConcordatMap} - Map
  */
@@ -34,7 +34,7 @@ export const generateMap = (request: ConcordatMapRequest): ConcordatMap => {
   const { ppd, provinces: wanted } = CONCORDAT.sizes[size]
   const rng = seededRng(`concordat:${seed}`)
 
-  // Real land, then relief & climate on top
+  // Real land
   const frame = frameOf(ppd, style)
   const { width, height } = frame
   const sampled = sampleLand(ppd, style)
@@ -50,8 +50,7 @@ export const generateMap = (request: ConcordatMapRequest): ConcordatMap => {
     climate: buildClimate(frame),
   })
 
-  // Provinces then starts
-  // Rivers are water, a province holds dry land only
+  // Rivers are water
   const dry = land.map((value, tile) => (terrain[tile] === ConcordatTerrains.Sea ? 0 : value))
   const { province, provinces } = buildProvinces({ land: dry, terrain, width, height, wanted, rng })
   const starts = pickStarts(terrain, width, height, actors, rng)

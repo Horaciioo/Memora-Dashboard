@@ -17,7 +17,7 @@ import { LivePlatforms } from '@/utils/constants/live/lives'
 import type { LivePlatformName } from '@/utils/constants/live/lives'
 
 /**
- * What linking a member's account to one platform takes
+ * What linking account to platform takes
  * @typedef {Object} PlatformLinker
  * @property {() => boolean} isConfigured - Application declared on this server
  * @property {(state: string) => string} authorizeUrl - Where the member grants access

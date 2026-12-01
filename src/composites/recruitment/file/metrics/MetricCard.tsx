@@ -18,8 +18,8 @@ const FIGURES = {
 } as const
 
 /**
- * Metric box, a title, one sentence, a divider & a chart
- * @param {MetricCardProps} props - Title, sentence & chart
+ * Metric box
+ * @param {MetricCardProps} props - Title
  * @return {JSX.Element}
  */
 

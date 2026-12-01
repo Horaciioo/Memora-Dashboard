@@ -1,7 +1,7 @@
 import { useCallback, useRef } from 'react'
 
 /**
- * Callback ref of the dock, its height goes to the board as --stopgo-dock-h
+ * Callback ref of the dock
  * @return {(node: HTMLDivElement | null) => void} - Ref to put on the dock
  */
 

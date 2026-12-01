@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 import { usePwaStore } from '@/core/store/pwa'
 
 /**
- * Keep the network state of the tab in the store
+ * Keep tab network state in store
  * @return {void}
  */
 

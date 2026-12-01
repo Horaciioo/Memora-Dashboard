@@ -14,14 +14,14 @@ import { SECOND_MS } from '@/utils/constants/time'
 
 export interface MemoraBubbleProps {
   text: string
-  // Arrow clicked, the talk goes on her page
+  // Arrow clicked
   onEnter: () => void
-  // Closed by the cross, or folded after a while
+  // Closed by the cross
   onDismiss: () => void
 }
 
 /**
- * Memora asking, bottom centre, opens left to right, writes her sentence, goes anywhere
+ * Memora asking
  * @param {string} text - One sentence
  * @param {() => void} onEnter - Arrow clicked
  * @param {() => void} onDismiss - Bubble sent away
@@ -33,13 +33,13 @@ export const MemoraBubble = ({ text, onEnter, onDismiss }: MemoraBubbleProps) =>
   const CloseGlyph = ICONS.close
   const [offset, setOffset] = useState({ x: 0, y: 0 })
   const [isLeaving, setLeaving] = useState(false)
-  // Frame of the bubble, then the whole window
+  // Frame of the bubble
   const [frame, setFrame] = useState<'rest' | 'start' | 'full'>('rest')
   const root = useRef<HTMLDivElement>(null)
   const [from, setFrom] = useState<DOMRect | null>(null)
   const grab = useRef<{ x: number; y: number; box: DOMRect; from: typeof offset } | null>(null)
   const timer = useRef<number>(0)
-  // The sentence starts once the bubble is open
+  // Sentence starts once bubble open
   const written = useWritten(
     text.length,
     Math.ceil(ASSISTANT_SETTINGS.bubbleOpenMs / ASSISTANT_SETTINGS.typingMsPerChar)
@@ -53,7 +53,7 @@ export const MemoraBubble = ({ text, onEnter, onDismiss }: MemoraBubbleProps) =>
     timer.current = window.setTimeout(then, ASSISTANT_SETTINGS.bubbleGrowMs)
   }
 
-  // Nobody answered, she folds away by herself
+  // Nobody answered
   useEffect(() => {
     const stay = window.setTimeout(
       () => frame === 'rest' && leave(onDismiss),
@@ -64,7 +64,7 @@ export const MemoraBubble = ({ text, onEnter, onDismiss }: MemoraBubbleProps) =>
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text])
 
-  // The bubble takes the whole page, then the page itself opens
+  // The bubble takes the whole page
   const expand = () => {
     setFrom(root.current?.getBoundingClientRect() ?? null)
     setFrame('start')
@@ -88,7 +88,7 @@ export const MemoraBubble = ({ text, onEnter, onDismiss }: MemoraBubbleProps) =>
     }
   }
 
-  // Taken anywhere, never out of the window
+  // Taken anywhere
   const onMove = (event: PointerEvent<HTMLDivElement>) => {
     const start = grab.current
     if (!start) return

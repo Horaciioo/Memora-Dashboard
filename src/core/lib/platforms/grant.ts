@@ -33,7 +33,7 @@ export interface PlatformIdentity {
 }
 
 /**
- * Post a token form & read the grant
+ * Post token form & read grant
  * @param {string} endpoint - Token endpoint
  * @param {Record<string, string>} form - Form fields
  * @return {Promise<PlatformGrant>} - Grant
@@ -53,7 +53,7 @@ export const postGrant = async (
     access_token?: string
     refresh_token?: string
     expires_in?: number
-    // A list for Twitch, a spaced string for Google
+    // A list for Twitch
     scope?: string[] | string
     message?: string
     error_description?: string

@@ -10,7 +10,7 @@ import { ACCOMPANIED_LIVES, LIST_STYLES } from '@/declarations/ui/variants'
 import { PresenceOutcomes } from '@/utils/constants/organisation/meetings'
 
 /**
- * What each junior answered on the lives of their period
+ * Junior lives answers period
  * @return {JSX.Element}
  */
 

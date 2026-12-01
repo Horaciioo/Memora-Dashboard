@@ -18,7 +18,7 @@ import {
 const { ships: cargo } = CONCORDAT.trade
 
 /**
- * Whether cargo may flow between two nations: itself or an ally, never under an embargo
+ * Whether cargo flows between nations
  * @param {ConcordatState} state - Game
  * @param {number} first - Sender
  * @param {number} second - Receiver
@@ -42,7 +42,7 @@ const portsOf = (state: ConcordatState): ConcordatBuilding[] =>
       state.players[building.owner - 1]?.alive
   )
 
-// Port a cargo ship sails to, none when it is gone or closed to the sender
+// Port a cargo ship sails to
 const destinationOf = (state: ConcordatState, ship: ConcordatShip): ConcordatBuilding | null => {
   const port = state.buildings.find((building) => building.id === ship.dest)
   if (!port || !isWorking(port, state.tick) || !canShip(state, ship.owner, port.owner)) return null
@@ -50,7 +50,7 @@ const destinationOf = (state: ConcordatState, ship: ConcordatShip): ConcordatBui
   return port
 }
 
-// Gold of one crossing, cut by a condemned party
+// Gold of one crossing
 const cargoGold = (state: ConcordatState, ship: ConcordatShip, receiver: number): number => {
   const home = state.buildings.find((building) => building.id === ship.port)
   const far = state.buildings.find((building) => building.id === ship.dest)
@@ -63,7 +63,7 @@ const cargoGold = (state: ConcordatState, ship: ConcordatShip, receiver: number)
   return gold * ally * (isBlamed ? 1 - CONCORDAT.trade.condemnedMalus : 1)
 }
 
-// Warships of the tick, found once for every cargo ship
+// Warships of the tick
 const warCache = new WeakMap<ConcordatState, { tick: number; ships: ConcordatShip[] }>()
 
 export const warshipsOf = (state: ConcordatState): ConcordatShip[] => {
@@ -82,7 +82,7 @@ const pirateOf = (state: ConcordatState, ship: ConcordatShip): number => {
   for (const other of warshipsOf(state)) {
     if (other.owner === ship.owner) continue
 
-    // Distance first, the tie lookup is the dear part
+    // Distance first
     const dx = (other.tile % width) - (ship.tile % width)
     const dy = Math.floor(other.tile / width) - Math.floor(ship.tile / width)
     if (Math.hypot(dx, dy) > cargo.pirateRadius) continue
@@ -92,7 +92,7 @@ const pirateOf = (state: ConcordatState, ship: ConcordatShip): number => {
   return 0
 }
 
-// Ship taken by a pirate: it turns to the nearest port of the captor, false when none can be reached
+// Pirate-taken ship turns to captor port
 const seize = (state: ConcordatState, ship: ConcordatShip, pirate: number): boolean => {
   let best: { port: ConcordatBuilding; path: number[] } | null = null
   for (const port of portsOf(state).filter((other) => other.owner === pirate)) {
@@ -113,7 +113,7 @@ const seize = (state: ConcordatState, ship: ConcordatShip, pirate: number): bool
 }
 
 /**
- * Advance one cargo ship, pay it on arrival, lose it when the way closes
+ * Advance one cargo ship
  * @param {ConcordatState} state - Game
  * @param {ConcordatShip} ship - Cargo ship
  * @return {boolean} - Ship is gone
@@ -127,7 +127,7 @@ export const settleCargo = (state: ConcordatState, ship: ConcordatShip): boolean
   state.isSystemsDirty = true
   if (!port) return true
 
-  // A foe warship takes the ship & sails it to its own port, the loser gets nothing
+  // Foe warship takes ship home
   const gold = cargoGold(state, ship, port.owner)
   if (pirate) {
     if (seize(state, ship, pirate)) return false
@@ -136,19 +136,19 @@ export const settleCargo = (state: ConcordatState, ship: ConcordatShip): boolean
     return true
   }
 
-  // Both parties are paid, an own port pays once
+  // Both parties are paid
   state.players[ship.owner - 1].gold += gold
   if (port.owner !== ship.owner) state.players[port.owner - 1].gold += gold * cargo.partnerShare
 
   return true
 }
 
-// Cargo ships already sailing from a port
+// Cargo ships already sailing from port
 const sailingFrom = (state: ConcordatState, port: ConcordatBuilding): number =>
   state.ships.filter((ship) => ship.kind === ConcordatShipKinds.Trade && ship.port === port.id)
     .length
 
-// Sea way between two ports, found once: the sea never changes
+// Sea way between two ports
 const crossings = new WeakMap<ConcordatState, Map<number, number[] | null>>()
 
 const crossingOf = (
@@ -174,7 +174,7 @@ const crossingOf = (
   return known.get(key) ?? null
 }
 
-// Launch one ship from a port toward a random partner port
+// Ship launched to partner port
 const launch = (
   state: ConcordatState,
   port: ConcordatBuilding,
@@ -209,7 +209,7 @@ const launch = (
 }
 
 /**
- * Ports send cargo ships to their own other ports & to allied ports
+ * Ports send cargo to allied ports
  * @param {ConcordatState} state - Game
  * @return {void}
  */

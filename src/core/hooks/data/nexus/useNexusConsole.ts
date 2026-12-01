@@ -24,13 +24,13 @@ import { ErrorCodes } from '@/utils/constants/platform/errors'
 const messageOf = (error: unknown): string =>
   error instanceof Error ? error.message : NEXUS_COPY.timedOut
 
-// Only a refused password asks again, a lockout or lapse does not
+// Only a refused password asks again
 const staysAsking = (error: unknown): boolean =>
   error instanceof ApiClientError &&
   (error.code === ErrorCodes.InsufficientPermissions || error.code === ErrorCodes.ValidationFailed)
 
 /**
- * Open the Discord step in a popup
+ * Open Discord step in popup
  * @return {boolean} - Popup opened
  */
 
@@ -38,16 +38,16 @@ const openDiscord = (): boolean =>
   window.open(NEXUS_PATHS.discord, 'nexus-discord', 'width=520,height=720') !== null
 
 /**
- * Wait until the server says the owner is in, Discord can cut every link with the popup
+ * Wait until server says owner in
  * @param {() => Promise<NexusSessionView>} read - Session read
- * @return {Promise<boolean>} - Console opened before the pending stage lapsed
+ * @return {Promise<boolean>} - Console opened before stage lapsed
  */
 
 const waitForUnlock = async (read: () => Promise<NexusSessionView>): Promise<boolean> => {
   const until = Date.now() + NEXUS_WINDOW.discordWaitSeconds * 1000
   let isRefused = false
 
-  // The landing page says so when it still reaches its opener
+  // Landing page if opener reached
   const onMessage = (event: MessageEvent) => {
     if (
       event.origin === window.location.origin &&
@@ -152,7 +152,7 @@ export const useNexusConsole = (isOpen: boolean) => {
         afterReply(reply, input)
       } catch (error) {
         patch(blockId, { state: 'failed', error: messageOf(error) })
-        // A lapsed session or an old password
+        // Lapsed session or old password
         if (error instanceof ApiClientError && error.code === ErrorCodes.NotAuthenticated) {
           if (session?.unlocked && error.message === NEXUS_COPY.reauthNeeded) {
             retry.current = input
@@ -182,7 +182,7 @@ export const useNexusConsole = (isOpen: boolean) => {
         note(id, NEXUS_TERMINAL_COPY.traceVerified)
         note(id, NEXUS_TERMINAL_COPY.traceDiscord)
         setMode('discord')
-        // The session itself tells whether Discord let the owner in
+        // Session tells Discord owner access
         const passed = openDiscord() && (await waitForUnlock(refresh))
         if (passed) {
           note(id, NEXUS_TERMINAL_COPY.traceDiscordOk)
@@ -197,7 +197,7 @@ export const useNexusConsole = (isOpen: boolean) => {
       } catch (error) {
         note(id, NEXUS_TERMINAL_COPY.traceRefused)
         patch(id, { state: 'failed', error: messageOf(error) })
-        // A wrong password asks again, never echoed as a command
+        // A wrong password asks again
         setMode(staysAsking(error) ? 'password' : 'command')
       } finally {
         setBusy(false)
@@ -232,7 +232,7 @@ export const useNexusConsole = (isOpen: boolean) => {
       if (mode === 'reauth') return void reauthenticate(text)
       if (mode !== 'command') return
 
-      // An empty line on a locked console asks to open it
+      // Empty line opens locked console
       const input = text.trim() || (stage === 'locked' ? NEXUS_UNLOCK_COMMAND : '')
       if (!input) return
       setHistory((current) => pushHistory(current, input, NEXUS_WINDOW.historySize))

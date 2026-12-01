@@ -23,9 +23,9 @@ export interface ModeratorPickerProps {
 }
 
 /**
- * Chips to look at the whole team or at one moderator
+ * Team or moderator chips
  * @param {ModeratorOption[]} options - Moderators
- * @param {string} value - Picked key, empty for everyone
+ * @param {string} value - Picked key
  * @param {(key: string) => void} onChange - Pick handler
  * @return {JSX.Element}
  */

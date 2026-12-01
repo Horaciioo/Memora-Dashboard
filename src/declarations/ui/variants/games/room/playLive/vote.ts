@@ -1,12 +1,12 @@
 import type { VoteLook } from '@/declarations/ui/variants/games/golf'
 
 /**
- * Launch vote of the games without a 3D course: soft tiles, round keys, tinted by the game key
+ * Launch vote without 3D course
  * @type {VoteLook}
  */
 
 export const PLAY_VOTE: VoteLook = {
-  // Opaque full screen, the lobby never shows through
+  // Opaque full screen
   root: 'fixed inset-0 z-80 overflow-y-auto bg-[var(--play-night)] bg-[radial-gradient(60rem_40rem_at_50%_-10%,color-mix(in_srgb,var(--play-key)_45%,transparent),transparent_70%)] text-white select-none',
   stage:
     'relative z-10 flex min-h-dvh flex-col items-center justify-center gap-10 px-4 pt-4 pb-8 sm:gap-14',
@@ -43,7 +43,7 @@ export const PLAY_VOTE: VoteLook = {
 }
 
 /**
- * Session progress of a launch vote, over any vote screen
+ * Session progress of a launch vote
  * @type {Record<string, string>}
  */
 
@@ -55,11 +55,11 @@ export const PLAY_VOTE_PROGRESS = {
   text: 'text-xs font-extrabold tracking-widest text-white/80 uppercase',
 } as const
 
-// Sticker block of the game's own HUD, the skin comes from the data-hud on the root
+// Sticker block of game HUD
 const BLOCK = 'play-hud-block'
 
 /**
- * Launch vote of the games with a HUD: the same sticker blocks over the game ground
+ * Launch vote with HUD sticker blocks
  * @type {VoteLook}
  */
 
@@ -68,9 +68,9 @@ export const PLAY_VOTE_HUD: VoteLook = {
   root: 'play-room fixed inset-0 z-80 overflow-y-auto text-white select-none',
   title: `${BLOCK} px-10 py-4 text-center text-4xl font-black tracking-tight text-[var(--play-ink)] sm:text-5xl`,
   lead: 'text-center text-base font-bold text-white/80 sm:text-lg',
-  // Cards also follow the height so two rows fit a short window
+  // Cards fit two rows
   deck: 'relative flex w-full flex-col items-center py-2 [--vote-card:clamp(4.5rem,min(12vw,14dvh),11rem)] [--vote-gap:clamp(1rem,3vw,3rem)]',
-  // Two lines kept so a long hint never moves the buttons
+  // Two lines keep buttons still
   hint: 'min-h-12 max-w-xl px-6 py-2 text-center text-base font-bold text-white/80',
   face: `${BLOCK} relative grid aspect-square w-full place-items-center overflow-hidden transition-[filter,translate] duration-150 group-hover/card:-translate-y-1 group-focus-visible/card:ring-4 group-focus-visible/card:ring-white group-data-[picked=true]/card:bg-[var(--hud-chip)]! group-data-[picked=true]/card:-translate-y-1`,
   faceOn: '',

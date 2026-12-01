@@ -16,7 +16,7 @@ export interface SettingRowProps {
 }
 
 /**
- * One setting: glyph tile, name, line, & its control on the right
+ * Setting glyph name & control
  * @param {IconName} icon - Glyph of the setting
  * @param {string} name - Name of the setting
  * @param {string} description - What it changes

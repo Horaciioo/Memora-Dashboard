@@ -55,7 +55,7 @@ export const GET = createRedirectRoute({
       const code = query.get('code') ?? ''
       if (!code || !matchesToken(handshake.state, query.get('state') ?? '')) throw forbidden()
 
-      // The grant is thrown away, only the identity matters
+      // The grant is thrown away
       const grant = await exchangeCode(code, handshake.codeVerifier, nexusCallbackUri())
       const identity = await readDiscordUser(grant.accessToken)
 
@@ -68,7 +68,7 @@ export const GET = createRedirectRoute({
       throw error
     }
 
-    // Rotation, the pending token never becomes the console one
+    // Rotation
     await recordDiscordSuccess(host.accountId, caller)
     const unlocked = await unlockNexusSession(pending.session, host, caller)
 

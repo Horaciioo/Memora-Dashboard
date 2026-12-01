@@ -10,13 +10,13 @@ import type { LiveAsk, LiveGroups } from '@/types/live/liveAsks'
 import { OPEN_LIVE_STATUSES } from '@/utils/constants/live/lives'
 import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 
-// Live behind a roll-call, with its creator, when it is still to come or running
+// Live behind a roll-call
 const openLive: Prisma.LiveWhereInput = { status: { in: [...OPEN_LIVE_STATUSES] } }
 
 /**
- * Roll-calls waiting on a member, lives & other events, unanswered
+ * Roll-calls waiting on a member
  * @param {string} accountId - Member
- * @return {Promise<LiveAsk[]>} - One per event, soonest first
+ * @return {Promise<LiveAsk[]>} - One per event
  */
 
 export const myLiveAsks = async (accountId: string): Promise<LiveAsk[]> => {
@@ -26,7 +26,7 @@ export const myLiveAsks = async (accountId: string): Promise<LiveAsk[]> => {
       status: AttendanceStatuses.Pending,
       event: {
         rollCall: true,
-        // A live is open by its status, any other event while it lasts
+        // Live is open by its status
         OR: [{ live: { is: openLive } }, { live: { is: null }, endsAt: { gt: new Date() } }],
       },
     },
@@ -55,7 +55,7 @@ export const myLiveAsks = async (accountId: string): Promise<LiveAsk[]> => {
 }
 
 /**
- * Who answered what on one live, with the ones on declared leave set apart
+ * Who answered what on one live
  * @param {string} eventId - Roll-call event of the live
  * @param {string} viewerId - Responsable or Référent reading
  * @return {Promise<LiveGroups>} - Four groups of people

@@ -2,7 +2,7 @@ import { SECOND_MS } from '@/utils/constants/time'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 
 /**
- * Fields that tell whether two log lines are the same gesture
+ * Fields same log gesture
  * @typedef {Object} GestureKey
  */
 
@@ -13,7 +13,7 @@ export interface GestureKey {
   occurredAt: Date
 }
 
-// Kinds whose Memora side never knows the viewer, the held message or request names it
+// Kinds where Memora never knows viewer
 const BLIND_TARGET_KINDS = new Set([
   'AUTOMOD_APPROVE',
   'AUTOMOD_DENY',
@@ -22,7 +22,7 @@ const BLIND_TARGET_KINDS = new Set([
 ])
 
 /**
- * Whether a Memora line & a platform line are one gesture, whichever came first
+ * Whether Memora & platform line match
  * @param {GestureKey} memora - Line written from Memora
  * @param {GestureKey} platform - Line the platform reported
  * @param {number} [windowSeconds] - Longest gap
@@ -42,7 +42,7 @@ export const isSameGesture = (
   ) {
     return false
   }
-  // The viewer, unless the Memora side could not name it
+  // The viewer
   const blind = memora.targetPlatformUserId === null && BLIND_TARGET_KINDS.has(memora.kind)
 
   return blind || memora.targetPlatformUserId === platform.targetPlatformUserId

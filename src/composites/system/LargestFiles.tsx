@@ -11,7 +11,7 @@ export interface LargestFilesProps {
 
 /**
  * Heaviest stored files
- * @param {LargeFile[]} files - Files, heaviest first
+ * @param {LargeFile[]} files - Files
  * @return {JSX.Element}
  */
 

@@ -7,7 +7,7 @@ import type { NexusSession, Prisma } from '@prisma/client'
  * @typedef {Object} HandlerContext
  * @property {Record<string, ArgValue>} args - Validated arguments
  * @property {Record<string, string>} params - Variable path segments
- * @property {NexusSession | null} nexus - Console session, null before unlock
+ * @property {NexusSession | null} nexus - Console session
  * @property {string} accountId - Owner
  * @property {HostSession} host - Sign-in session
  * @property {NexusCaller} caller - Who is calling

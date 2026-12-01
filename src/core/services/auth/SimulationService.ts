@@ -19,7 +19,7 @@ export const simulatedCreatorIds = async (
 ): Promise<string[]> => {
   if (!active) return actual.youtuberIds
 
-  // Only a creator the member truly reaches
+  // Only creator member truly reaches
   const led = isActualGlobal(actual) ? [] : await readLedCreators(accountId)
   const reachable = [...actual.youtuberIds, ...led.map((creator) => creator.id)]
 

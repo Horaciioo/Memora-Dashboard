@@ -31,7 +31,7 @@ export interface PreferencesPanelProps extends Omit<AccountsSectionProps, 'disco
 }
 
 /**
- * Personal settings: the identity box beside seven tabs
+ * Personal settings identity box
  * @param {PreferencesPanelProps} props - Everything the page resolved server-side
  * @return {JSX.Element}
  */
@@ -50,7 +50,7 @@ export const PreferencesPanel = ({
   const { profile } = state
   const [tab, setTab] = useState<string>('information')
 
-  // One tab of the strip, its panel framed the same way
+  // One tab of the strip
   const entry = (name: SettingsTabName, render: () => React.ReactNode) => ({
     value: name,
     label: SETTINGS_TABS[name].label,
@@ -60,7 +60,7 @@ export const PreferencesPanel = ({
 
   return (
     <div className={PREFERENCE_STYLES.layout}>
-      {/* On a phone the identity box belongs to the first tab alone */}
+      {/* Phone identity box first tab */}
       <div className={tab === 'information' ? 'contents' : 'hidden md:contents'}>
         <ProfileCard profile={profile} />
       </div>

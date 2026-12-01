@@ -7,7 +7,7 @@ import { MODVIEW_PERSONAL, MODVIEW_PERSONAL_COPY } from '@/declarations/modview/
 import { MODVIEW_TERMS, OFFENSE_SHEET } from '@/declarations/ui/variants'
 
 /**
- * Watch words the whole team sees on the live, orange in the chat
+ * Watch words whole team
  * @return {JSX.Element | null}
  */
 

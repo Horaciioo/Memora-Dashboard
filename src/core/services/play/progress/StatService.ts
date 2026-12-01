@@ -8,10 +8,10 @@ import { PlayOutcomes } from '@/utils/constants/games/play'
 import type { PlayGameName, PlayOutcomeName } from '@/utils/constants/games/play'
 
 /**
- * One result to add to a player's totals
+ * Result added to player totals
  * @typedef {Object} StatEntry
  * @property {string} accountId - Player
- * @property {PlayOutcomeName | null} outcome - Null for a game left or a tournament
+ * @property {PlayOutcomeName | null} outcome - Null for game left or tournament
  * @property {boolean} [abandoned] - Left before the end
  * @property {number} xp - XP earned
  * @property {number} seconds - Time played
@@ -79,7 +79,7 @@ export const recordResults = async (
     const stat = byAccount.get(entry.accountId)
     const isGame = Boolean(entry.outcome) || Boolean(entry.abandoned)
 
-    // A win extends the streak, anything else breaks it
+    // A win extends the streak
     const streak = !isGame
       ? (stat?.streak ?? 0)
       : entry.outcome === PlayOutcomes.Win

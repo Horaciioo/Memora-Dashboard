@@ -1,5 +1,5 @@
 /**
- * Points rule for a word written twice
+ * Points rule for repeated word
  * @type {Record<string, { label: string, note: string, share: number }>}
  */
 

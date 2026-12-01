@@ -3,11 +3,11 @@ import { SUSPENS_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Cells of the word: found letters in place, empty cells for the rest; the setter reads the whole word
+ * Found letters in word cells
  * @param {Object} props - Word
  * @param {number} props.length - Cells
  * @param {(string | null)[]} props.mask - Letter of each cell once found
- * @param {string | null} props.secret - Word the setter reads, null for the others
+ * @param {string | null} props.secret - Word the setter reads
  * @param {string | null} props.revealed - Word once the round is over
  * @return {JSX.Element}
  */
@@ -33,7 +33,7 @@ export const SuspensWord = ({
 
         return (
           <span
-            // The place is the identity, letters repeat
+            // The place is the identity
             key={index}
             className={cn(
               SUSPENS_BOARD.cell,

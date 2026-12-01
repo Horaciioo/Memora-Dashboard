@@ -39,7 +39,7 @@ import type {
 } from '@/types/organisation/recruitment'
 
 /**
- * The interview as pages: an introduction, then one page per part, then the deliberation
+ * Interview as pages
  * @param {Object} props - Component props
  * @param {string} props.candidateId - Applicant interviewed
  * @param {boolean} props.showsDevExercises - Dev-only exercises on offer
@@ -57,14 +57,14 @@ const InterviewBody = ({
   const { detail, file, can } = useRecruitmentState()
   const candidate = file.candidates.find((entry) => entry.id === candidateId)!
   const { youtuber, youtuberBanner, youtuberPartBanners, youtuberLogo, platform } = detail.summary
-  // Read in the register the recruiters chose
+  // Register recruiters chose
   const questionnaire = useQuestionnaire(
     platform,
     youtuber.label,
     file.questionKeys,
     candidate.formal
   )
-  // A finished interview only opens to a manager or its recruiter
+  // Finished interview opens to manager
   const isLocked = isInterviewLocked(
     candidate.verdictAt !== null,
     candidate.recruiters.map((seat) => seat.id),
@@ -80,14 +80,14 @@ const InterviewBody = ({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [candidate.id, interviewStartedAt])
-  // An observer reads the questions, never the tips
+  // An observer reads the questions
   const parts = groupByPart(
     can.observing
       ? questionnaire.picked.map((question) => ({ ...question, hint: undefined }))
       : questionnaire.picked
   )
 
-  // Zero is the introduction, then one step per part
+  // Zero is the introduction
   const [storedStep, setStep] = useInterviewStep(candidateId)
   const step = Math.min(Math.max(storedStep, 0), parts.length)
   // Contexts picked & not started yet
@@ -101,7 +101,7 @@ const InterviewBody = ({
   }
   const leave = () => router.push(ROUTES.candidate(detail.summary.id, candidate.id))
   const isLast = step === parts.length
-  // The bilan & the verdict live on the candidate file
+  // Bilan & verdict on candidate file
   const finish = async () => {
     if (can.writeCandidates && !isLocked) await file.setInterview(candidate.id, { ended: true })
     router.push(ROUTES.candidateBilan(detail.summary.id, candidate.id))
@@ -118,7 +118,7 @@ const InterviewBody = ({
     .replace('{number}', String(step))
     .replace('{total}', String(parts.length))
 
-  // Trail above the title: session, candidate, interview, part, exercise
+  // Trail above title session & part
   const partCrumb = {
     label: QUESTIONNAIRE_COPY.partLabel.replace('{number}', String(step)),
     onSelect: picker.chosen ? picker.clear : undefined,
@@ -272,7 +272,7 @@ export interface InterviewFlowProps {
 }
 
 /**
- * Interview of one candidate as a full page
+ * Candidate interview full page
  * @param {RecruitmentDetail} detail - Session resolved server-side
  * @param {RecruitmentFields} fields - Declarations of the forms
  * @param {RecruitmentRights} can - What the viewer may do

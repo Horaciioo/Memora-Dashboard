@@ -37,13 +37,13 @@ interface AssistantPreview {
 export const useAssistantPreview = (term: string): AssistantPreview => {
   const pathname = usePathname()
   const { can } = useAuthContext()
-  // The route refuses members outside the allow list
+  // Route refuses members outside allow list
   const isAllowed = can(Permissions.IntelligenceUse)
   const memory = useAssistantStore((state) => state.memory)
   const text = term.trim()
   const settled = useDebouncedValue(text, ASSISTANT_SETTINGS.debounceMs)
 
-  // Parsed locally first, resolved by the server
+  // Parsed locally first
   const isCommand = isAllowed && looksLikeCommand(text)
   const { data, isFetching } = useQuery({
     queryKey: QUERY_KEYS.assistant(settled, pathname),

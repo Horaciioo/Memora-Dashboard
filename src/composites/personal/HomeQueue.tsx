@@ -14,7 +14,7 @@ import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Everything waiting on the member, one line per kind, each one talked through by Memora
+ * Everything waiting on the member
  * @param {HomeWaiting} waiting - Everything waiting on the member
  * @return {JSX.Element}
  */
@@ -24,7 +24,7 @@ export const HomeQueue = (waiting: HomeWaiting) => {
   const { can } = useAuthContext()
   const entries = homeEntries(waiting)
 
-  // On her page for those who have it, in the corner chat for the others
+  // Her page for holders
   const walk = (group: string) => {
     const items = entries.filter((entry) => entry.group === group).map((entry) => entry.talk)
     const focus = {

@@ -9,7 +9,7 @@ export interface ManagementMemberProps {
 }
 
 /**
- * Member a row concerns, leading to the file
+ * Member a row concerns
  * @param {ManagedMember} member - Whom the row concerns
  * @return {JSX.Element}
  */

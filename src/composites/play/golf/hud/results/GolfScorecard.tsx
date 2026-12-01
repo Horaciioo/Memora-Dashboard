@@ -12,13 +12,13 @@ export interface GolfScorecardProps {
   players: GolfPlayerState[]
   faces: GolfFace[]
   holes: number
-  // Par of each hole, null in points
+  // Par of each hole
   pars?: (number | null)[]
   viewerId: string
 }
 
 /**
- * Strokes against par of a hole, zero without par
+ * Strokes against par of a hole
  * @param {number} strokes - Strokes
  * @param {number | null | undefined} par - Par
  * @return {number} - Gap
@@ -28,7 +28,7 @@ const versus = (strokes: number, par: number | null | undefined): number =>
   par === null || par === undefined ? 0 : strokes - par
 
 /**
- * Gap to par as written, E for even
+ * Gap to par as written
  * @param {number} gap - Strokes over par
  * @return {string} - Text
  */
@@ -36,7 +36,7 @@ const versus = (strokes: number, par: number | null | undefined): number =>
 const gapText = (gap: number): string => (gap === 0 ? 'E' : gap > 0 ? `+${gap}` : `${gap}`)
 
 /**
- * Strokes of every player hole by hole, fewest first
+ * Player strokes hole by hole
  * @param {GolfScorecardProps} props - Cards
  * @return {JSX.Element}
  */

@@ -11,7 +11,7 @@ const pit = GOLF_SETTINGS.cup
 // Point in space
 type Vertex = [number, number, number]
 
-// Outer edge of the funnel, then the opening
+// Outer edge of the funnel
 const LIP = pit.radius
 const NECK = pit.radius - pit.funnel
 
@@ -30,7 +30,7 @@ const ringOf = ([cx, cz]: GolfPoint, radius: number): GolfPoint[] =>
   })
 
 /**
- * Triangles of the band between two rings
+ * Triangles between rings
  * @param {Vertex[]} upper - Upper ring
  * @param {Vertex[]} lower - Lower ring
  * @return {number[]} - Triangle positions
@@ -44,7 +44,7 @@ const band = (upper: Vertex[], lower: Vertex[]): number[] =>
   })
 
 /**
- * Slab wide enough to hold the whole funnel
+ * Slab wide for funnel
  * @param {GolfPad} pad - Slab
  * @param {GolfPoint} centre - Cup
  * @return {boolean} - Holds the cup
@@ -54,7 +54,7 @@ export const holdsCup = (pad: GolfPad, [x, z]: GolfPoint): boolean =>
   x - LIP > pad.x0 && x + LIP < pad.x1 && z - LIP > pad.z0 && z + LIP < pad.z1
 
 /**
- * Slab top with the funnel opening cut out
+ * Slab top funnel cut out
  * @param {GolfPad} pad - Slab
  * @param {GolfPoint} centre - Cup
  * @return {number[]} - Triangle positions
@@ -86,7 +86,7 @@ export const holedTop = (pad: GolfPad, centre: GolfPoint): number[] => {
 }
 
 /**
- * Funnel, wall & floor of the pit under the cup
+ * Funnel
  * @param {GolfPad} pad - Slab
  * @param {GolfPoint} centre - Cup
  * @return {{ funnel: number[], wall: number[], floor: number[] }} - Triangle positions

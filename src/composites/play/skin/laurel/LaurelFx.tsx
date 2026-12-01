@@ -26,7 +26,7 @@ export const LaurelAura = ({ stage, id }: LaurelFxProps) =>
   )
 
 /**
- * Gem, halo, orbit & embers over the wreath
+ * Gem
  * @param {LaurelFxProps} props - Stage & frame id
  * @return {JSX.Element}
  */

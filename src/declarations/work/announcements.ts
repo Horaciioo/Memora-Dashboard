@@ -4,7 +4,7 @@ import type { FieldOption } from '@/types/content/forms'
 import type { AnnouncementSource } from '@/types/organisation/announcements'
 
 /**
- * Query parameter that opens a file straight on its announcement
+ * Query opening a file on announcement
  * @type {string}
  */
 
@@ -80,7 +80,7 @@ export const ANNOUNCEMENT_SOURCES: Record<
 }
 
 /**
- * Label & colour of each announcement status, in board order
+ * Label & colour of each announcement status
  * @type {Record<CommunicationStatus, { label: string, accent: string }>}
  */
 
@@ -105,7 +105,7 @@ export const COMMUNICATION_STATUS_ORDER = Object.keys(
 ) as CommunicationStatus[]
 
 /**
- * Status choices of the announcement form & filter
+ * Announcement status choices
  * @type {FieldOption[]}
  */
 

@@ -10,7 +10,7 @@ import { AcademyStages } from '@/utils/constants/training/academy'
 import { fileTab } from '@/core/services/personal/TaskInboxService/shared'
 
 /**
- * Build a parkour task on a junior's file
+ * Build parkour task on junior file
  * @param {Object} input - Task input
  * @param {string} input.key - Stable identifier
  * @param {HomeTask['kind']} input.kind - Where it comes from
@@ -80,7 +80,7 @@ export const reviewTasks = async (referentId: string): Promise<HomeTask[]> => {
 }
 
 /**
- * Read the mandatory trainings a junior still has to finish
+ * Read mandatory junior trainings
  * @param {string} accountId - Signed-in junior
  * @return {Promise<HomeTask[]>} - Training tasks
  */

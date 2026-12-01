@@ -7,11 +7,11 @@ import { cookieName } from '@/utils/constants/access/cookies'
 
 export const IDENTITY_CHECK_COOKIE = cookieName('identityCheck')
 
-// Marks the cookie of a link round trip
+// Marks cookie of link round trip
 const LINK_PREFIX = 'link:'
 
 /**
- * Cookie value of a link round trip
+ * Cookie value of link round trip
  * @param {string} token - Link token
  * @return {string} - Cookie value
  */
@@ -19,7 +19,7 @@ const LINK_PREFIX = 'link:'
 export const packWelcomeLink = (token: string): string => `${LINK_PREFIX}${token}`
 
 /**
- * Link round trip waiting for its identity
+ * Link round trip awaiting identity
  * @param {string | undefined} packed - Cookie value
  * @return {string | null} - Link token
  */

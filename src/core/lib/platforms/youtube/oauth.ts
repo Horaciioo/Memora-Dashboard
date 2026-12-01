@@ -23,7 +23,7 @@ const requireCredentials = () => {
 }
 
 /**
- * Where to send the member to grant access
+ * Where member goes to grant access
  * @param {string} state - Anti-forgery token
  * @return {string} - Authorization URL
  */
@@ -38,9 +38,9 @@ export const buildYoutubeAuthorizeUrl = (state: string): string => {
     response_type: 'code',
     scope: YOUTUBE_SCOPES.join(' '),
     state,
-    // Offline access hands over the renewal token
+    // Offline access hands renewal token
     access_type: 'offline',
-    // The member picks the account each time & Google always sends the renewal token
+    // Member picks account each time
     prompt: 'consent select_account',
   }).toString()
 
@@ -48,7 +48,7 @@ export const buildYoutubeAuthorizeUrl = (state: string): string => {
 }
 
 /**
- * Trade an authorization code for a grant
+ * Trade authorization code for grant
  * @param {string} code - Authorization code
  * @return {Promise<PlatformGrant>} - Grant
  */
@@ -81,7 +81,7 @@ export const revokeYoutubeToken = async (token: string): Promise<void> => {
 }
 
 /**
- * Read the channel a token belongs to
+ * Read channel of token
  * @param {string} accessToken - Bearer token
  * @return {Promise<PlatformIdentity>} - Channel
  */
@@ -98,7 +98,7 @@ export const readYoutubeChannel = async (accessToken: string): Promise<PlatformI
     bucket: 'youtube:identify',
   })
   const channel = answer?.items?.[0]
-  // A Google account can exist without any channel
+  // Google account without any channel
   if (!channel) throw new PlatformError(404, 'no channel behind the token')
 
   return {

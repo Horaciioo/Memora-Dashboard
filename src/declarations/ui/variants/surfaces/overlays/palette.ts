@@ -8,7 +8,7 @@ export const PALETTE_STYLES = {
     'overlay-enter fixed inset-0 z-[80] flex items-center justify-center bg-[var(--color-scrim)] p-4 backdrop-blur-sm',
   panel:
     'card-surface surface-enter flex max-h-[70dvh] w-full max-w-xl flex-col overflow-hidden rounded-[var(--radius-xl)] border',
-  // Memora's badge, then a tinted pill like the chat bar
+  // Memora's badge
   field: 'flex items-center gap-3 p-3',
   fieldBadge: 'flex shrink-0 items-center justify-center pl-1',
   fieldBrain: 'h-7 shrink-0',

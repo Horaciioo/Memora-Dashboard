@@ -1,7 +1,7 @@
 import { COURSE_PANEL } from '@/declarations/ui/variants/courses/course/player'
 
 /**
- * Gauge that moves from patience to firmness
+ * Gauge patience to firmness
  * @type {Record<string, string>}
  */
 

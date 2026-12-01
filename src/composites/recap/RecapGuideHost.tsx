@@ -20,13 +20,13 @@ import { prefersReducedMotion } from '@/utils/motion'
 // Room left around the lit part
 const RING_PAD_PX = 4
 
-// Quiet time between two looks for the part to light
+// Quiet time between two looks
 const LOOK_MS = 150
 
-// Settling time once the page is open, before the question comes
+// Settling time once page opens
 const GO_ONLY_MS = 700
 
-// Page the stop wants, without its query
+// Page the stop wants
 const pathOf = (href: string): string => href.split('?')[0]
 
 const toBox = (rect: DOMRect) => ({
@@ -36,16 +36,16 @@ const toBox = (rect: DOMRect) => ({
   height: rect.height + RING_PAD_PX * 2,
 })
 
-// Corner fallback keeps clear of the compact panel on the right
+// Corner fallback clears compact panel
 const FALLBACK_RIGHT_PX = 376
 
-// Height reserved for the bubble when it sits above the part
+// Bubble height above the part
 const BUBBLE_H_PX = 150
 
 // Room between the part & the bubble
 const BUBBLE_GAP_PX = 12
 
-// Where the bubble stands: under the lit part, above when there is no room, in the corner with none
+// Bubble under lit part or corner
 const place = (box: ReturnType<typeof toBox> | null) => {
   if (!box) return { right: FALLBACK_RIGHT_PX, bottom: 24 }
 
@@ -57,8 +57,7 @@ const place = (box: ReturnType<typeof toBox> | null) => {
 }
 
 /**
- * Takes the member to the page Memora speaks about, switching with a short animation,
- * rings what concerns them & ends the stop a few seconds after they act on it
+ * Member page Memora talks about
  * @return {JSX.Element | null}
  */
 
@@ -85,7 +84,7 @@ export const RecapGuideHost = () => {
     const hasMotion = !prefersReducedMotion()
     let hasArrived = !isSwitching
 
-    // The page fades out first, so the next one never pops in over it
+    // The page fades out first
     if (isSwitching && hasMotion) {
       root.dataset.recapSwitch = 'out'
       leaving = window.setTimeout(() => router.push(href), RECAP_SETTINGS.switchOutMs)
@@ -93,7 +92,7 @@ export const RecapGuideHost = () => {
       router.push(href)
     }
 
-    // The new page rises in once it is there
+    // New page rises in once there
     const arrive = () => {
       if (hasArrived) return
 
@@ -104,7 +103,7 @@ export const RecapGuideHost = () => {
       window.setTimeout(() => delete root.dataset.recapSwitch, RECAP_SETTINGS.switchMs)
     }
 
-    // The box of the record when the page shows it, nothing otherwise
+    // Record box when page shows it
     const find = (): Element | null =>
       window.location.pathname === pathOf(href) ? locateBox(key, label) : null
 
@@ -114,7 +113,7 @@ export const RecapGuideHost = () => {
     }
 
     const look = () => {
-      // Opening the page is the whole stop, the question is asked right there
+      // Opening page is whole stop
       if (isGoOnly) {
         if (window.location.pathname === pathOf(href)) {
           arrive()
@@ -133,7 +132,7 @@ export const RecapGuideHost = () => {
           return
         }
 
-        // Nothing to ring, the page is shown & Memora waits for the member
+        // Nothing to ring
         arrive()
         return
       }
@@ -143,12 +142,12 @@ export const RecapGuideHost = () => {
       follow()
     }
 
-    // A saved change is the real end of the stop, never a timer
+    // Saved change ends the stop
     const onSaved = (event: Event) => {
       const path = (event as CustomEvent<{ path: string }>).detail.path
       if (settling || path.startsWith(API_ROUTES.recap().split('?')[0])) return
 
-      // Only a save on the record of the stop counts
+      // Only stop record save counts
       if (guide.scope && !path.includes(guide.scope)) return
 
       settling = window.setTimeout(() => end('handled'), RECAP_SETTINGS.guideWaitMs)
@@ -170,27 +169,26 @@ export const RecapGuideHost = () => {
 
   const [isDoing, setDoing] = useState(false)
 
-  // Memora does it for the member, the stop ends once it is done
+  // Memora does it for the member
   const act = async (action: GuideAction) => {
     setDoing(true)
     try {
       await action.run()
       end('handled')
     } catch {
-      // The page shows nothing wrong, the member can do it by hand
+      // The page shows nothing wrong
     } finally {
       setDoing(false)
     }
   }
 
-  // One wording per stop, the lit part or not
+  // One wording per stop
   const lines = useMemo(
     () => ({
       here: varied('guide.waiting', GUIDE_VARIANTS.waiting),
       elsewhere: varied('guide.elsewhere', GUIDE_VARIANTS.elsewhere),
     }),
-    // A new stop, a new wording
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // A new stop
     [guide]
   )
 

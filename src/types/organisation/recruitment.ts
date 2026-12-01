@@ -28,7 +28,7 @@ export interface RecruitmentRef {
 }
 
 /**
- * One recruitment session as the list renders it
+ * One recruitment session in the list
  * @typedef {Object} RecruitmentSummary
  * @property {string} id - Session identifier
  * @property {string} name - Display name
@@ -41,7 +41,7 @@ export interface RecruitmentRef {
  * @property {string | null} academySessionId - Promotion this campaign feeds
  * @property {string | null} promotionTitle - Name of that promotion
  * @property {string | null} youtuberBanner - Banner of the creator
- * @property {Record<string, string>} youtuberPartBanners - Banner of each interview part, by slot
+ * @property {Record<string, string>} youtuberPartBanners - Banner of each interview part
  * @property {string | null} youtuberLogo - Logo of the creator
  * @property {string | null} opensAt - Announcement day
  * @property {string | null} closesAt - Closing day
@@ -74,12 +74,12 @@ export interface RecruitmentSummary {
 }
 
 /**
- * Part of the interview state a recruiter changes
+ * Part of interview state changed
  * @typedef {Object} InterviewPatch
  * @property {boolean} [formal] - Questions read with « vous »
  * @property {boolean} [started] - Interview opened
  * @property {boolean} [ended] - Interview closed
- * @property {string | null} [verdictOutcomeId] - Verdict given, null takes it back
+ * @property {string | null} [verdictOutcomeId] - Verdict given
  */
 
 export interface InterviewPatch {
@@ -90,7 +90,7 @@ export interface InterviewPatch {
 }
 
 /**
- * What the recruiter wrote on one question
+ * Recruiter note on question
  * @typedef {Object} AnswerState
  * @property {string | null} branch - Branch unfolded
  * @property {AnswerAppreciationName | null} appreciation - Reaction
@@ -187,7 +187,7 @@ export interface RecruitmentStepView {
  * One column of the results board
  * @typedef {Object} RecruitmentOutcomeView
  * @property {string} id - Outcome identifier
- * @property {string} name - Stable name, what code looks an outcome up by
+ * @property {string} name - Stable name
  * @property {string} label - Display label
  * @property {string | null} accent - Colour token
  * @property {boolean} isTerminal - Closes the application
@@ -202,15 +202,15 @@ export interface RecruitmentOutcomeView {
 }
 
 /**
- * Member affiliated to a session, whatever the way in
+ * Member affiliated to a session
  * @typedef {Object} SessionParticipant
- * @property {string} id - Account identifier, empty once the archives are deleted
- * @property {string} name - Display name, or the unidentified label
+ * @property {string} id - Account identifier
+ * @property {string} name - Display name
  * @property {string | null} avatarUrl - Portrait
  * @property {ParticipationRole[]} roles - Parts played in the session
  * @property {number} led - Interviews led
  * @property {number} observed - Interviews sat in on
- * @property {boolean} isTemporary - Holds a temporary seat, its access can be taken back
+ * @property {boolean} isTemporary - Holds a temporary seat
  * @property {boolean} isRevoked - Access to the session taken back
  */
 
@@ -234,10 +234,10 @@ export interface SessionParticipant {
  * @property {CandidateView[]} candidates - Applicants held
  * @property {RecruitmentStepView[]} steps - Timeline moments
  * @property {string[]} questionKeys - Questions picked for the interviews
- * @property {string[]} bannedIds - Barred identifiers, for those who manage
+ * @property {string[]} bannedIds - Barred identifiers
  * @property {RecruitmentOutcomeView[]} outcomes - Columns of the results board
- * @property {AccountActivationView} activation - Where the accounts of the campaign stand
- * @property {SessionParticipant[]} participants - Everyone affiliated, those who manage see them
+ * @property {AccountActivationView} activation - Campaign accounts status
+ * @property {SessionParticipant[]} participants - Everyone affiliated
  */
 
 export interface RecruitmentDetail {
@@ -250,13 +250,13 @@ export interface RecruitmentDetail {
   outcomes: RecruitmentOutcomeView[]
   activation: AccountActivationView
   identifiers: DiscordIdentifierView[]
-  // Identifiers barred from new sessions, filled for those who manage
+  // Identifiers barred from new sessions
   bannedIds: string[]
   participants: SessionParticipant[]
 }
 
 /**
- * Where the accounts of a campaign stand
+ * Where campaign accounts stand
  * @typedef {Object} AccountActivationView
  * @property {string | null} activatedAt - ISO moment a responsable opened them
  * @property {number} opened - Accounts opened for accepted candidates
@@ -270,7 +270,7 @@ export interface AccountActivationView {
 }
 
 /**
- * Declarations of the forms of a session file
+ * Declarations of a session file forms
  * @typedef {Object} RecruitmentFields
  */
 
@@ -284,7 +284,7 @@ export interface RecruitmentFields {
 }
 
 /**
- * What the viewer may do on the file
+ * Viewer file permissions
  * @typedef {Object} RecruitmentRights
  */
 
@@ -294,25 +294,25 @@ export interface RecruitmentRights {
   writeInstructions: boolean
   manageLinks: boolean
   readLogs: boolean
-  // Reads as an observer, nothing writes
+  // Reads as an observer
   observing: boolean
   // May sit in on an interview
   canObserve: boolean
-  // Holds an observer seat of this session
+  // Observer seat holder
   isObserver: boolean
   viewerId: string
 }
 
 /**
- * Temporary link handing a written context to a candidate
+ * Temporary link for a candidate
  * @typedef {Object} ExerciseLinkView
  * @property {string} id - Link identifier
  * @property {string} contextKey - Context handed out
  * @property {string} token - Public token
  * @property {number} plays - Times the situation was played
  * @property {boolean} isClaimed - Candidate proved their identity
- * @property {string} expiresAt - End of validity, ISO date
- * @property {boolean} isExpired - Over, by time or by hand
+ * @property {string} expiresAt - End of validity
+ * @property {boolean} isExpired - Over
  */
 
 export interface ExerciseLinkView {
@@ -346,14 +346,14 @@ export interface BanView {
 }
 
 /**
- * One candidate inside a session of the history
+ * One candidate in a session history
  * @typedef {Object} HistoryCandidate
  * @property {string} candidateId - Candidate row
  * @property {string} discordId - Identity
  * @property {string} name - Last known name
  * @property {string | null} avatarUrl - Portrait
  * @property {{ label: string, accent: string | null } | null} outcome - Issue of the passage
- * @property {string} at - ISO moment, interview else arrival
+ * @property {string} at - ISO moment
  * @property {RecruitmentRef[]} recruiters - Who led the interview
  * @property {BanView | null} ban - Blacklist state of the identity
  */
@@ -370,7 +370,7 @@ export interface HistoryCandidate {
 }
 
 /**
- * One session of the history with the candidates that went through it
+ * One session with its candidates
  * @typedef {Object} HistorySession
  * @property {string} id - Session identifier
  * @property {string} name - Session name
@@ -402,7 +402,7 @@ export interface HistoryOptions {
 }
 
 /**
- * Identity blacklisted whose candidacies are long purged
+ * Blacklisted identity purged
  * @typedef {Object} HistoryOrphan
  * @property {string} discordId - Identity
  * @property {string} name - Last known name
@@ -420,7 +420,7 @@ export interface HistoryOrphan {
 /**
  * One page of the history
  * @typedef {Object} HistoryPage
- * @property {HistorySession[]} sessions - Sessions of the page, newest first
+ * @property {HistorySession[]} sessions - Sessions of the page
  * @property {HistoryOrphan[]} orphans - Blacklisted identities without a kept candidacy
  * @property {HistoryOptions} options - Filter values
  * @property {boolean} hasMore - Another page follows

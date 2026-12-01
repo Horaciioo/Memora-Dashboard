@@ -6,10 +6,10 @@ import type { FieldDefinition, FormValues } from '@/types/content/forms'
 import { cn } from '@/utils/classnames'
 
 /**
- * Live Discord preview drawn beside an announcement form, signed by the picked author
+ * Live Discord preview beside form
  * @param {string} label - Pane title
  * @param {FieldDefinition[]} fields - Declarations of the announcement form
- * @param {SessionUser | null} session - Member writing, signs when no author is picked
+ * @param {SessionUser | null} session - Member writing
  * @return {{ label: string, render: (values: FormValues) => JSX.Element }} - Aside of the form drawer
  */
 

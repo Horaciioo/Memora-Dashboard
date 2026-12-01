@@ -20,7 +20,7 @@ import type { ReferenceRow } from '@/types/content/reference'
 import type { DiscordIdentifier, Youtuber } from '@prisma/client'
 
 /**
- * Map a row to the console list
+ * Map row to console list
  * @param {DiscordIdentifier & { youtuber: Youtuber | null }} row - Stored row
  * @return {ReferenceRow} - Console row
  */
@@ -44,7 +44,7 @@ const toRow = (row: DiscordIdentifier & { youtuber: Youtuber | null }): Referenc
 /**
  * Read the kind submitted
  * @param {FormValues} values - Parsed body
- * @return {DiscordIdKindName} - Kind, role by default
+ * @return {DiscordIdKindName} - Kind
  */
 
 const readKind = (values: FormValues): DiscordIdKindName => {
@@ -107,7 +107,7 @@ export const discordIdentifiers: ReferenceResource = {
     await collectKnownIdentifiers()
     const rows = await prisma.discordIdentifier.findMany({ include, orderBy: { name: 'asc' } })
 
-    // Members last, they are the many
+    // Members last
     const isMember = (row: DiscordIdentifier) => row.kind === DiscordIdKinds.Member
 
     return [...rows.filter((row) => !isMember(row)), ...rows.filter(isMember)].map(toRow)

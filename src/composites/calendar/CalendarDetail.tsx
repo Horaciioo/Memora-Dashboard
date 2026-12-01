@@ -42,16 +42,16 @@ export interface CalendarDetailProps {
   onRespond: (status: AttendanceStatusName, hours?: { from: string; to: string }) => void
   onMove: (accountId: string, status: AttendanceStatusName) => void
   onRemind: () => void
-  // Takes an open slot of the annual reviews, offered to the Moderators
+  // Takes open annual review slot
   onTakeSlot?: () => void
-  // What a Responsable does with a slot of the annual reviews
+  // Responsable slot of annual reviews
   slotAdmin?: Omit<AnnualSlotAdminProps, 'entry' | 'pending'>
-  // Slots a stretch of open slots stands for, & what opens one of them
+  // Slots a stretch stands for
   slotRange?: CalendarEntry[]
   onPickSlot?: (slot: CalendarEntry) => void
   // Academy session on screen
   sessionId?: string
-  // Opens an event listed inside a period
+  // Opens event inside period
   onOpenEvent: (event: CalendarEntry) => void
 }
 
@@ -61,7 +61,7 @@ const LinkIcon = ICONS.chain
 const IdentifierIcon = ICONS.identifier
 
 /**
- * Body of the entry detail modal, when & what first, then content, then the roll-call
+ * Body of the entry detail modal
  * @param {CalendarEntry} entry - Opened entry
  * @param {CalendarEntry} live - Opened entry with its fresh roster
  * @param {boolean} pending - A mutation is in flight
@@ -70,7 +70,7 @@ const IdentifierIcon = ICONS.identifier
  * @param {() => void} onRemind - Ping the no-answers now
  * @param {() => void} [onTakeSlot] - Take an open slot
  * @param {Omit<AnnualSlotAdminProps, 'entry' | 'pending'>} [slotAdmin] - Responsable tools on a slot
- * @param {CalendarEntry[]} [slotRange] - Slots of a stretch of open slots
+ * @param {CalendarEntry[]} [slotRange] - Slots of an open stretch
  * @param {(slot: CalendarEntry) => void} [onPickSlot] - Open one of them
  * @param {string} [sessionId] - Academy session on screen
  * @param {(event: CalendarEntry) => void} onOpenEvent - Open an event of a period
@@ -99,7 +99,7 @@ export const CalendarDetail = ({
   }
 
   const SourceIcon = ICONS[CALENDAR_SOURCE_REGISTRY.get(entry.source).icon]
-  // A plain event is already named by its source
+  // Plain event named by its source
   const typeLabel =
     entry.templateName ??
     (entry.kind === CalendarKinds.Event ? null : CALENDAR_KIND_REGISTRY.label(entry.kind))
@@ -107,10 +107,10 @@ export const CalendarDetail = ({
   const isMeeting = entry.source === CalendarSources.Meeting
   const visibility = EVENT_VISIBILITY_REGISTRY.get(entry.visibility)
   const VisibilityIcon = ICONS[visibility.icon ?? 'visible']
-  // Short address, copied on click
+  // Short address
   const shortLink = `${window.location.host}/${entry.id}`
   const isLeadsOnly = entry.values.audienceLeadsOnly === true
-  // The team is named after its creator
+  // Team named after creator
   const creatorTeam =
     entry.visibility === EventVisibilities.Youtuber && entry.youtuberName
       ? `${AUDIENCE_COPY.youtuberTeam} ${entry.youtuberName}`
@@ -220,7 +220,7 @@ export const CalendarDetail = ({
     </div>
   )
 
-  // An open slot of the annual reviews is taken from here
+  // Open annual review slot taken here
   const take =
     live.slot === 'open' && onTakeSlot ? (
       <section className={CALENDAR_DETAIL.section}>
@@ -232,7 +232,7 @@ export const CalendarDetail = ({
       <AnnualSlotAdmin entry={live} pending={pending} {...slotAdmin} />
     ) : null
 
-  // A stretch of open slots: the hours to pick from, each one opens its own slot
+  // Open slot stretch hours to pick
   if (live.slot === 'range') {
     return (
       <div className={CALENDAR_DETAIL.split}>
@@ -257,7 +257,7 @@ export const CalendarDetail = ({
     )
   }
 
-  // A slot of the annual reviews concerns one member: their state, no roll-call panel
+  // Annual review slot concerns one member
   if (live.slot) {
     const roster = live.attendance
     const person = roster ? [...roster.present, ...roster.absent, ...roster.pending][0] : null
@@ -284,7 +284,7 @@ export const CalendarDetail = ({
     )
   }
 
-  // A period lists its events beside its own facts
+  // Period lists events beside facts
   if (entry.kind === CalendarKinds.Period) {
     return (
       <div className={CALENDAR_DETAIL.split}>

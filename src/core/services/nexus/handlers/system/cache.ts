@@ -9,7 +9,7 @@ import { runtime } from '@/managers/infrastructure/Core/runtime'
 // Redis keys counted by first segment
 const KEY_SAMPLE = 10000
 
-// Caches the owner may empty, by name
+// Caches the owner may empty
 const CLEARABLE = ['features'] as const
 
 const status: NexusHandler = async () => {
@@ -21,7 +21,7 @@ const status: NexusHandler = async () => {
     misses: table.stats.misses,
   }))
 
-  // Prefix counts come from SCAN, never KEYS
+  // Prefix counts come from SCAN
   const keys =
     container?.redis.isReady() === true
       ? await container.redis.findKeys('*', { limit: KEY_SAMPLE }).catch(() => [])

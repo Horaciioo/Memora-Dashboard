@@ -15,7 +15,7 @@ import { PlayGames } from '@/utils/constants/games/play'
 const TABS = [{ value: 'speed', label: GLITCH_SETUP_COPY.tabSpeed, icon: 'playClock' as const }]
 
 /**
- * Rules picked before a Glitch game opens, rounds & differences are voted at launch
+ * Glitch rules picked
  * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */

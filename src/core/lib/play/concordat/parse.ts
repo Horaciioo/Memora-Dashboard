@@ -20,10 +20,10 @@ export const CONCORDAT_RESYNC = 'resync'
 const whole = (value: unknown, max: number): number | null =>
   typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= max ? value : null
 
-// Entity ids & tiles stay inside a 32 bit index
+// Entity ids & tiles 32 bit
 const ID_MAX = 2_000_000_000
 
-// Command of the systems: buildings, navy, diplomacy, trade
+// Systems command buildings navy trade
 const systemIntent = (playerId: number, raw: Record<string, unknown>): ConcordatIntent | null => {
   const id = (key: string, max = ID_MAX) => whole(raw[key], max)
   const type = raw.type
@@ -61,7 +61,7 @@ const systemIntent = (playerId: number, raw: Record<string, unknown>): Concordat
     const silo = id('id')
     const tile = id('tile')
 
-    // A strike is only fired with the second confirmation
+    // Strike fired with second confirmation
     const weapon =
       raw.weapon === 'shell' ||
       raw.weapon === 'rocket' ||
@@ -156,10 +156,10 @@ const diplomacyIntent = (
 }
 
 /**
- * Command of a player from a request body, nothing else is read
+ * Command of player from request body
  * @param {number} playerId - Nation of the sender
  * @param {Record<string, unknown>} raw - Body
- * @return {ConcordatIntent | typeof CONCORDAT_RESYNC | null} - Command, null when unreadable
+ * @return {ConcordatIntent | typeof CONCORDAT_RESYNC | null} - Command
  */
 
 export const intentFromBody = (
@@ -168,7 +168,7 @@ export const intentFromBody = (
 ): ConcordatIntent | typeof CONCORDAT_RESYNC | null => {
   if (raw.type === CONCORDAT_RESYNC) return CONCORDAT_RESYNC
 
-  // Targets are nations, tiles stay inside a 32 bit index
+  // Targets are nations
   if (raw.type === ConcordatIntents.Engage) {
     const target = whole(raw.target, 255)
     const percent = whole(raw.percent, 100)

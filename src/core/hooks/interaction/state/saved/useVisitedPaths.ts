@@ -15,8 +15,8 @@ const listeners = new Set<() => void>()
 const subscribe = subscribeTo(listeners)
 
 /**
- * Last pages opened, kept in the browser per account
- * @return {{ visited: string[], remember: (path: string) => void }} - Paths, newest first, & recorder
+ * Last pages opened
+ * @return {{ visited: string[], remember: (path: string) => void }} - Paths newest first & recorder
  */
 
 export const useVisitedPaths = () => {
@@ -38,7 +38,7 @@ export const useVisitedPaths = () => {
     (path: string) => {
       if (!session) return
 
-      // Newest first, no duplicates
+      // Newest first
       const next = [path, ...parseStringList(readRaw()).filter((item) => item !== path)]
 
       try {

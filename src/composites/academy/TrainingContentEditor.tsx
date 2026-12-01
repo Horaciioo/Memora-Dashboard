@@ -56,7 +56,7 @@ export interface TrainingContentEditorProps {
 }
 
 /**
- * Author a training's content — chapters
+ * Author training content chapters
  * @param {string} trainingId - Training identifier
  * @param {TrainingChapterView[]} initialChapters - Chapters resolved server-side
  * @param {boolean} canManage - Member may edit the content

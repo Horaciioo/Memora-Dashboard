@@ -15,7 +15,7 @@ const { portal } = GOLF_SCENE
 const RADIUS = GOLF_SETTINGS.obstacles.portalRadius
 
 /**
- * Ring on the ground, turning, its disc pulsing
+ * Ring on the ground
  * @param {Object} props - Ring
  * @return {JSX.Element}
  */
@@ -50,7 +50,7 @@ const Ring = ({ hole, at, color }: { hole: GolfHole; at: GolfPoint; color: Color
 }
 
 /**
- * Arrow on the ground in front of the exit, along the heading
+ * Arrow on ground before exit
  * @param {Object} props - Exit
  * @return {JSX.Element}
  */
@@ -87,7 +87,7 @@ const ExitArrow = ({
       position={[x, (floorHeight(hole, x, z) ?? 0) + portal.lift, z]}
       rotation={[0, heading, 0]}
     >
-      {/* Shape tip turned to +z, then to the heading */}
+      {/* Shape tip turned to +z */}
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <shapeGeometry args={[shape]} />
         <meshBasicMaterial
@@ -103,7 +103,7 @@ const ExitArrow = ({
 }
 
 /**
- * Sparks arcing from the entry to the exit
+ * Sparks from entry to exit
  * @param {Object} props - Pair
  * @return {JSX.Element}
  */
@@ -149,7 +149,7 @@ const Sparks = ({
 }
 
 /**
- * Two rings of one colour, sparks from one to the other, exit arrow when the exit sets the heading
+ * Two rings of one colour
  * @param {Object} props - Pair & colour
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPortalEntry} props.entry - Pair

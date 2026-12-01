@@ -3,7 +3,7 @@ import type { ChatMessage, Chatter } from '@/types/live/chat'
 import { LivePlatforms } from '@/utils/constants/live/lives'
 import { chatter } from '@/declarations/modview/demo/sceneKit'
 
-// Fixed clock so the scene reads the same every time
+// Fixed clock for scene
 const START = '2026-10-03T20:00:00.000Z'
 
 const CAST = {
@@ -26,7 +26,7 @@ const CAST = {
 let sequence = 0
 
 /**
- * Build one chat line of the scene
+ * Build one scene chat line
  * @param {Chatter} author - Who writes
  * @param {string} text - Line
  * @param {Partial<ChatMessage>} [extra] - First message

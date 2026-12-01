@@ -78,7 +78,7 @@ const parseTree = (raw: unknown): ProseNode | null => {
 }
 
 /**
- * Find the first rule a tree breaks
+ * Find first rule tree breaks
  * @param {ProseNode} tree - Parsed document
  * @param {DocumentContext} context - Allowed targets
  * @return {DocumentIssue | null} - Broken rule
@@ -155,7 +155,7 @@ const assignIds = (json: PageDocument, newId: () => string): PageDocument => {
 }
 
 /**
- * Collect attribute values of one node type
+ * Collect attribute values of node type
  * @param {ProseNode} tree - Parsed document
  * @param {string} type - Node type
  * @param {(node: ProseNode) => string | null} read - Value reader

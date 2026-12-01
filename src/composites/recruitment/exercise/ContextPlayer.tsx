@@ -15,14 +15,14 @@ export interface ContextPlayerProps {
   token: string
   context: WrittenContext
   platform: RecruitmentPlatformName
-  // Brief & lead with the platform words filled in
+  // Brief with platform words filled
   brief: string
   lead: string
   playsLeft: number
 }
 
 /**
- * The situation the candidate watches, a few times, then writes about
+ * The situation the candidate watches
  * @param {ContextPlayerProps} props - Component props
  * @return {JSX.Element}
  */

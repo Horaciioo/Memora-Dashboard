@@ -3,9 +3,9 @@
 import { create } from 'zustand'
 
 /**
- * How far the screen has played each Ludo game, so the feed tells a line when its beat comes
+ * How far screen played Ludo
  * @typedef {Object} LudoPlayedStore
- * @property {Record<string, number>} revs - Newest line played, by game
+ * @property {Record<string, number>} revs - Newest line played
  */
 
 interface LudoPlayedStore {

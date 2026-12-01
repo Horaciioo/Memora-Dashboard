@@ -7,7 +7,7 @@ import { PLAY_CREW, PLAY_GROUP } from '@/declarations/ui/variants'
 import type { PlayGroupView } from '@/types/games/play/group'
 
 /**
- * Tray of games above the composer, one tap opens a table for the group
+ * Tray of games above the composer
  * @param {Object} props - Group
  * @param {PlayGroupView} props.group - Group
  * @param {() => void} [props.onLaunched] - After the table is posted

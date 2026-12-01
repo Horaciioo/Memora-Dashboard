@@ -8,7 +8,7 @@ import { MODVIEW_PERSONAL_COPY } from '@/declarations/modview/settings/personal'
 import { OFFENSE_SHEET } from '@/declarations/ui/variants'
 
 /**
- * Personal detections in a page drawer: repeated phrases, own badwords, shared words
+ * Page personal detections
  * @param {Object} props - Drawer props
  * @param {() => void} props.onClose - Dismiss handler
  * @return {JSX.Element}

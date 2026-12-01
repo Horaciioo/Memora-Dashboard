@@ -11,7 +11,7 @@ import type { NexusCaller } from '@/core/services/nexus/NexusSessionService'
 const SAFE_METHODS = ['GET', 'HEAD']
 
 /**
- * Refuse a request that did not start on our own pages
+ * Refuse request off our pages
  * @param {NextRequest} request - Incoming request
  * @return {void} - Throws when foreign
  */

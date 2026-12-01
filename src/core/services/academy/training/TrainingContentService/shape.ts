@@ -93,7 +93,7 @@ export const toChapter = (row: {
   values: { title: row.title },
 })
 
-// Everything a chapter needs to become a full editor view
+// Everything chapter needs for editor view
 export const CONTENT_SHAPE = {
   orderBy: { position: 'asc' as const },
   include: {

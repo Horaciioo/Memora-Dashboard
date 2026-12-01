@@ -55,8 +55,7 @@ export interface AccessConsoleProps {
 }
 
 /**
- * Access console — a rail of roles that collapses into an Affichage / Permissions / Membres
- * panel. The creator filter picks which overwrite layer every switch below writes to
+ * Access console role rail
  * @param {AccessConsoleData} initial - Console resolved server-side
  * @param {boolean} canManageEncadrement - Viewer may write the encadrement levels
  * @return {JSX.Element}
@@ -70,7 +69,7 @@ export const AccessConsole = ({ initial, canManageEncadrement }: AccessConsolePr
   const [search, setSearch] = useState('')
   const [simulation, setSimulation] = useState<AccessSimulation | null>(null)
 
-  // Resolve the live row behind the pick
+  // Resolve live row behind pick
   const selection: AccessSelection | null = (() => {
     if (selectedId === null) return null
 
@@ -85,7 +84,7 @@ export const AccessConsole = ({ initial, canManageEncadrement }: AccessConsolePr
   const Back = ICONS.back
   const layer = access.console.youtuberId
 
-  // A creator narrows the rail to the functions it actually opens
+  // Creator narrows rail to functions
   const opened = access.console.perimeter.find((creator) => creator.id === layer)
   const needle = search.trim().toLowerCase()
 

@@ -14,7 +14,7 @@ import { EXERCISE_COPY } from '@/declarations/recruitment/exerciseCopy'
 import { EXERCISE_STYLES } from '@/declarations/ui/variants'
 import type { AnswerState } from '@/types/organisation/recruitment'
 
-// Where the recruiter stands in the exercise
+// Recruiter position in exercise
 type Phase = 'brief' | 'shown' | 'running' | 'done'
 
 // Button label per phase

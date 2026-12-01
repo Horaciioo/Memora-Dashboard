@@ -24,7 +24,7 @@ export interface OptionLeadProps {
 export const OptionLead = ({ option, mark, isSelected, size = 'xs' }: OptionLeadProps) => {
   const CheckIcon = ICONS.picked
 
-  // Only a portrait needs a wider cell than a glyph
+  // Portrait needs wider cell
   const cell =
     mark === 'avatar'
       ? size === 'xs'

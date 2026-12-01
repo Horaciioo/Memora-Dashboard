@@ -27,7 +27,7 @@ const readYoutuber = (id: string) =>
   })
 
 /**
- * Name the browser tab after the creator
+ * Name browser tab after creator
  * @param {Object} context - Route context
  * @param {Promise<{ id: string }>} context.params - Dynamic segments
  * @return {Promise<Metadata>} - Page metadata

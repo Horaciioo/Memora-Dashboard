@@ -23,7 +23,7 @@ export interface ProfileTabProps {
 }
 
 /**
- * Own file: the sealed details, then the editable fields by category
+ * Own file sealed details
  * @param {ProfileState} state - File & its mutation
  * @param {FieldDefinition[]} fields - Declarations of the editable fields
  * @param {FormValues} initialValues - Values feeding the form
@@ -37,7 +37,7 @@ export const ProfileTab = ({ state, fields, initialValues }: ProfileTabProps) =>
   const change = (name: string, value: FieldValue) =>
     setDraft((current) => ({ ...current, [name]: value }))
 
-  // A sealed value never reaches the form engine
+  // Sealed value never reaches form
   const isSealed = !factor.seal.isUnsealed
   const ownedFields = fields.filter((field) => !(isSealed && isSensitiveField(field.name)))
   const sealedNames = isSealed

@@ -23,7 +23,7 @@ export interface PageMediaView {
 }
 
 /**
- * Store a picture on a page the member may write
+ * Store picture on page member writes
  * @param {string} pageId - Page id
  * @param {PageViewer} viewer - Member uploading
  * @param {File} file - Uploaded file
@@ -65,7 +65,7 @@ const findMedia = async (mediaId: string): Promise<{ pageId: string; storageEntr
 }
 
 /**
- * Metadata of a picture, always private
+ * Metadata of a picture
  * @param {string} mediaId - Media id
  * @return {Promise<MediaDescriptor>} - Descriptor
  */
@@ -85,7 +85,7 @@ export const describePageMedia = async (mediaId: string): Promise<MediaDescripto
 }
 
 /**
- * Refuse a picture of a page the member may not read
+ * Refuse page picture member cannot read
  * @param {string} mediaId - Media id
  * @param {PageViewer} viewer - Member asking
  * @return {Promise<void>} - Allowed

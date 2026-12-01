@@ -104,7 +104,7 @@ export const addComment = async (
       authorId: viewer.id,
       body,
       parentId: root?.id ?? null,
-      // A reply sits where its thread sits
+      // Reply sits where thread sits
       blockId: root
         ? root.blockId
         : typeof raw.blockId === 'string' && raw.blockId
@@ -126,10 +126,10 @@ export const addComment = async (
 }
 
 /**
- * Thread a reply joins, roots only
+ * Thread a reply joins
  * @param {string} pageId - Page id
  * @param {unknown} parentId - Raw parent
- * @return {Promise<{ id: string, blockId: string | null } | null>} - Root, null for a new thread
+ * @return {Promise<{ id: string, blockId: string | null } | null>} - Root
  */
 
 const rootOf = async (
@@ -150,7 +150,7 @@ const rootOf = async (
 }
 
 /**
- * Mentions & thread replies, readers only
+ * Mentions & thread replies
  * @param {Object} input - Comment
  * @param {string} input.pageId - Page id
  * @param {string} input.title - Page title
@@ -187,7 +187,7 @@ const notifyComment = async (input: {
 }
 
 /**
- * Comment the member may change: author or full access
+ * Comment member may change
  * @param {string} commentId - Comment id
  * @param {PageViewer} viewer - Member acting
  * @return {Promise<{ id: string, pageId: string }>} - Comment

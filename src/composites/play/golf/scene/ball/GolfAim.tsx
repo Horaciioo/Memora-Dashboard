@@ -34,7 +34,7 @@ hidden.scale.setScalar(0)
 hidden.updateMatrix()
 
 /**
- * Chevron, tip toward +z once laid flat
+ * Chevron
  * @param {number} width - Half width
  * @param {number} length - Length
  * @return {ShapeGeometry} - Triangle
@@ -51,12 +51,12 @@ const headGeometry = (width: number, length: number): ShapeGeometry => {
 }
 
 /**
- * Pitch of the ground along a heading, to lay a mark flat on a slope
+ * Ground pitch along heading
  * @param {GolfPad[]} pads - Slabs
  * @param {GolfPoint} at - Spot
- * @param {number} heading - Angle, zero toward +z
+ * @param {number} heading - Angle
  * @param {number} level - Ground level under the ball
- * @return {number} - Radians, up when the ground climbs
+ * @return {number} - Radians
  */
 
 const pitchAt = (pads: GolfPad[], [x, z]: GolfPoint, heading: number, level: number): number => {
@@ -68,7 +68,7 @@ const pitchAt = (pads: GolfPad[], [x, z]: GolfPoint, heading: number, level: num
 }
 
 /**
- * Dots laid along a polyline, each on the ground under it
+ * Dots laid along a polyline
  * @param {InstancedMesh[]} dots - Frame & core of each mark
  * @param {GolfPoint[]} line - Polyline
  * @param {Object} place - Placement
@@ -115,7 +115,7 @@ const layDots = (
 }
 
 /**
- * Hides the first dots of a guide, wiped by the pencil
+ * Hides first guide dots
  * @param {InstancedMesh[]} dots - Frame & core of each mark
  * @param {number} count - Dots hidden
  * @return {void}
@@ -141,7 +141,7 @@ const hideFirst = (dots: InstancedMesh[], count: number): void => {
  * @param {GolfPaint} props.paint - Colours
  * @param {Color} props.color - Player colour
  * @param {() => Set<GolfPowerName>} props.powers - Powers on the own ball
- * @param {boolean} props.isFrozen - Rink laid, guide turns dark
+ * @param {boolean} props.isFrozen - Rink laid
  * @return {JSX.Element}
  */
 
@@ -175,7 +175,7 @@ export const GolfAim = ({
   const clock = useRef<GolfPowerClock>(new Map())
   const isFirst = useRef(true)
   const chevron = useMemo(() => headGeometry(arrow.width, arrow.length), [])
-  // Square frame round a solid square core
+  // Square frame round solid core
   const frame = useMemo(
     () => new RingGeometry(arrow.dot * arrow.frameHole, arrow.dot, 4, 1, Math.PI / 4),
     []
@@ -194,25 +194,25 @@ export const GolfAim = ({
     const ball = myId ? rigRef.current.spots.get(myId) : undefined
     const { shot, grip } = pointer.current
     const held = powers()
-    // Blind aim wiped by the pencil, drawn back once over
+    // Blind aim wiped by the pencil
     const erased = aimErased(clock.current, held, isFirst.current)
     isFirst.current = false
     const isAiming = Boolean(ball && shot) && erased < 1
     if (group.current) group.current.visible = isAiming
     if (!ball || !shot || !group.current || !ahead.current) return
-    // Arrow tells the truth, the ball follows it
+    // Arrow tells the truth
     const angle = aimedAngle(shot, held)
     const floor = ball.y - physics.ballRadius
     const ground = floor + arrow.lift
 
-    // One more chevron per step of pull
+    // One more chevron per pull step
     const count = Math.max(1, Math.ceil(shot.power * arrow.chevrons))
     ahead.current.position.set(ball.x, ground, ball.z)
     ahead.current.rotation.y = angle
     if (chevrons.current) {
       let level = floor
       for (let index = 0; index < count; index += 1) {
-        // Each chevron rests on the ground ahead, ramps included
+        // Chevron rests on ground ahead
         const reach = arrow.start + index * arrow.gap
         level = groundFrom(
           hole.pads,
@@ -221,7 +221,7 @@ export const GolfAim = ({
           level
         )
         chevronHolder.position.set(0, level - floor, reach)
-        // Lies on the slope ahead, never sunk in it
+        // Lies on the slope ahead
         const spot: GolfPoint = [ball.x + Math.sin(angle) * reach, ball.z + Math.cos(angle) * reach]
         chevronHolder.rotation.set(-Math.PI / 2 - pitchAt(hole.pads, spot, angle, level), 0, 0)
         chevronHolder.scale.setScalar(1 - (index / arrow.chevrons) * arrow.shrink)
@@ -241,7 +241,7 @@ export const GolfAim = ({
       pencil.current.position.set(0, 0, reach)
     }
 
-    // Arm stretched to the finger, ring under it
+    // Arm stretched to the finger
     if (arm.current && ring.current && grip) {
       const dx = grip.x - ball.x
       const dz = grip.z - ball.z

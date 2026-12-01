@@ -28,7 +28,7 @@ export interface GolfGrid {
 }
 
 /**
- * Static shapes of one hole, built once
+ * Static shapes of one hole
  * @typedef {Object} GolfColliders
  */
 
@@ -43,7 +43,7 @@ export interface GolfColliders {
  */
 
 export interface GolfSweepHit {
-  // Share of the move, 0 to 1
+  // Share of the move
   t: number
   nx: number
   nz: number

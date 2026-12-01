@@ -1,10 +1,10 @@
 import { distanceBetween } from '@/core/lib/play/concordat/map/grid'
 
-// Side of a bucket, in tiles
+// Side of a bucket
 const CELL = 32
 
 /**
- * Tiles kept apart by a minimum gap, looked up by buckets
+ * Tiles kept apart by gap
  * @typedef {Object} ConcordatGaps
  */
 

@@ -10,13 +10,13 @@ import { MemberRoles } from '@/utils/constants/access/hierarchy'
 type TeamSectionIcon = ComponentType<{ className?: string }>
 
 /**
- * Seat a teammate holds in the Mod View, the live Coordinator above the ranks
+ * Mod View teammate seat
  * @typedef {MemoraRank | 'coordinator'} TeamRole
  */
 
 export type TeamRole = MemoraRank | 'coordinator'
 
-// Bright tone of each seat, read by the shimmer & the glyph glow
+// Bright tone of each seat
 const SHINE = {
   moderator: '[--shine:var(--color-apple-green)]',
   junior: '[--shine:color-mix(in_srgb,var(--color-apple-green)_65%,var(--color-surface))]',
@@ -28,14 +28,14 @@ const SHINE = {
 export const TEAM_JUNIOR_TONE = `team-shimmer ${SHINE.junior}`
 
 const roleTone = (role: TeamRole) => ({
-  // Name with a band of light crossing it
+  // Name with light band
   tone: `team-shimmer ${SHINE[role]}`,
-  // Glyph in the same colour, twinkling
+  // Glyph in the same colour
   glyph: `team-glyph ${SHINE[role]}`,
 })
 
 /**
- * Colour & initial glyph of each team role, the one source for the team & the chat
+ * Colour & glyph per team role
  * @type {Record<TeamRole, { label: string, icon: IconName, tone: string, glyph: string }>}
  */
 
@@ -50,23 +50,23 @@ export const TEAM_ROLES: Record<
 }
 
 /**
- * Role a teammate shows right now, the Coordinator seat first
+ * Role a teammate shows right now
  * @param {MemoraRank | undefined} rank - Memora rank
  * @param {boolean} isCoordinator - Coordinating the live
- * @return {TeamRole | null} - Role, none for a Junior
+ * @return {TeamRole | null} - Role
  */
 
 export const roleOf = (rank: MemoraRank | undefined, isCoordinator: boolean): TeamRole | null =>
   isCoordinator ? 'coordinator' : (rank ?? null)
 
 /**
- * Section of the team list, from the top
+ * Section of the team list
  * @typedef {'administration' | 'coordination' | 'referents' | 'moderators' | 'juniors'} TeamSection
  */
 
 export type TeamSection = 'administration' | 'coordination' | 'referents' | 'moderators' | 'juniors'
 
-// Sections in order, each with its heading, glyph & tone
+// Sections in order
 export const TEAM_SECTIONS: {
   key: TeamSection
   label: string
@@ -100,7 +100,7 @@ export const TEAM_SECTIONS: {
 ]
 
 /**
- * Section a teammate sits in, the live's Coordinators first
+ * Section a teammate sits in
  * @param {{ rank?: MemoraRank, isReferent?: boolean }} member - Teammate
  * @param {boolean} isCoordinator - Coordinating the live
  * @return {TeamSection} - Section

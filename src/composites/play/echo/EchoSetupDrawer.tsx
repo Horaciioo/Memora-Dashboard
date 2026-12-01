@@ -15,7 +15,7 @@ import { PlayGames } from '@/utils/constants/games/play'
 const TABS = [{ value: 'speed', label: ECHO_SETUP_COPY.tabSpeed, icon: 'playClock' as const }]
 
 /**
- * Rules picked before an Echo game opens, rounds are voted at launch
+ * Echo rules picked
  * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */

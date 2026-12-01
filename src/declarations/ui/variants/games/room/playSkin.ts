@@ -1,5 +1,5 @@
 /**
- * Level frame classes, a round portrait inside its laurel
+ * Level frame classes
  * @type {Record<string, string>}
  */
 

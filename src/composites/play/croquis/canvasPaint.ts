@@ -8,7 +8,7 @@ import {
 } from '@/declarations/play'
 
 /**
- * Stroke drawn as a smooth line, a single point as a dot
+ * Stroke drawn as a smooth line
  * @param {CanvasRenderingContext2D} ctx - Context
  * @param {CroquisStroke} stroke - Stroke
  * @param {string} color - Resolved colour
@@ -32,7 +32,7 @@ const paintStroke = (ctx: CanvasRenderingContext2D, stroke: CroquisStroke, color
 
   ctx.beginPath()
   ctx.moveTo(p[0], p[1])
-  // Curves through the middle of each pair of points
+  // Curves through each pair of points
   for (let index = 2; index < p.length - 2; index += 2) {
     ctx.quadraticCurveTo(
       p[index],
@@ -46,7 +46,7 @@ const paintStroke = (ctx: CanvasRenderingContext2D, stroke: CroquisStroke, color
 }
 
 /**
- * Colour index of the paper, the last background change wins
+ * Colour index of the paper
  * @param {CroquisStroke[]} strokes - Strokes in order
  * @return {number} - Colour index
  */

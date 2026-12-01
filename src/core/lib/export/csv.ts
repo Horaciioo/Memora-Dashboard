@@ -1,11 +1,11 @@
-// Leading characters a spreadsheet reads as a formula
+// Leading characters read as formula
 const FORMULA_START = /^[=+\-@\t\r]/
 
-// Marker that makes a spreadsheet read UTF-8
+// Marker making spreadsheet read UTF-8
 const BYTE_ORDER_MARK = '﻿'
 
 /**
- * One quoted, neutralised cell
+ * One quoted
  * @param {string | number | null} value - Raw value
  * @return {string} - Cell text
  */
@@ -18,7 +18,7 @@ const cell = (value: string | number | null): string => {
 }
 
 /**
- * Rows as a semicolon CSV a French spreadsheet opens as is
+ * Rows as semicolon CSV for spreadsheet
  * @param {readonly string[]} header - Column titles
  * @param {(string | number | null)[][]} rows - Rows
  * @return {string} - CSV document

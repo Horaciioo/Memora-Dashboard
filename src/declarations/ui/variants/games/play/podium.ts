@@ -1,5 +1,5 @@
 /**
- * Final podium, sized from the screen height so it fills the room
+ * Final podium
  * @type {Record<string, string>}
  */
 

@@ -7,10 +7,10 @@ import type { ContentChapterView } from '@/types/training/courses'
 import type { FieldDefinition, FormValues } from '@/types/content/forms'
 
 /**
- * Refuse access to a training outside a junior's own function & dispositif
+ * Refuse training outside junior function
  * @param {string} trainingId - Training identifier
  * @param {string} accountId - Signed-in member identifier
- * @return {Promise<void>} - Throws when the junior has no active FSI or is out of scope
+ * @return {Promise<void>} - Throws when junior lacks active FSI
  */
 
 const assertTrainingOpenToJunior = async (trainingId: string, accountId: string): Promise<void> => {
@@ -28,7 +28,7 @@ const assertTrainingOpenToJunior = async (trainingId: string, accountId: string)
 }
 
 /**
- * Refuse access to a quiz block outside a junior's own function & dispositif
+ * Refuse quiz block outside junior function
  * @param {string} blockId - Block identifier
  * @param {string} accountId - Signed-in member identifier
  * @return {Promise<void>} - Throws when the block
@@ -45,7 +45,7 @@ export const assertQuizOpenToJunior = async (blockId: string, accountId: string)
 }
 
 /**
- * Read a training's content the way a junior sees it
+ * Training content as junior sees
  * @param {string} trainingId - Training identifier
  * @param {string} accountId - Signed-in member identifier
  * @return {Promise<ContentChapterView[]>} - Chapters in display order
@@ -84,7 +84,7 @@ export const readTrainingContentForJunior = async (
 }
 
 /**
- * Build the quiz form declarations of one block
+ * Build quiz form declarations
  * @param {string} blockId - Block identifier
  * @return {Promise<FieldDefinition[]>} - Field declarations
  */
@@ -107,7 +107,7 @@ export const quizFields = async (blockId: string): Promise<FieldDefinition[]> =>
 }
 
 /**
- * Read the choice identifiers submitted for one question
+ * Read choice identifiers for question
  * @param {FormValues} values - Parsed body
  * @param {string} questionId - Question identifier
  * @return {string[]} - Submitted choice identifiers
@@ -121,7 +121,7 @@ const readChoiceIds = (values: FormValues, questionId: string): string[] => {
 }
 
 /**
- * Score & store a junior's own answers to one quiz block
+ * Score & store junior quiz answers
  * @param {string} blockId - Block identifier
  * @param {string} accountId - Signed-in member identifier
  * @param {FormValues} values - Parsed body

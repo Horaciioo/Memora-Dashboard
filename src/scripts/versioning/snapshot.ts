@@ -26,12 +26,12 @@ import {
 const nextSnapshot = (current: VersionParts): VersionParts => {
   const isBump = flag('major') || flag('patch') || flag('minor')
 
-  // Counter only, unless a digit is asked for
+  // Counter only
   if (current.stage === 'snapshot' && !isBump) {
     return { ...current, build: (current.build ?? 0) + 1 }
   }
 
-  // New version picks the digit, an unreleased one is closed
+  // New version picks the digit
   if (flag('major')) {
     return { major: current.major + 1, minor: 0, patch: 0, stage: 'snapshot', build: 1 }
   }
@@ -63,7 +63,7 @@ const snapshot = (): void => {
   // Plan
   const next = formatVersion(nextSnapshot(current as VersionParts))
 
-  // A version above the last release never ships without its patchnote
+  // Version above last release needs patchnote
   const base = baseVersion(parseVersion(next) as VersionParts)
   if (SETTINGS.notesFile && noteVersions()[0] !== base) {
     fail(`écris d'abord la note ${base} en tête de ${SETTINGS.notesFile}, puis relance`)

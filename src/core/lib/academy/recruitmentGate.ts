@@ -3,14 +3,14 @@ import type { AcademySessionStatusName } from '@/utils/constants/access/hierarch
 import { FINISHED_RECRUITMENT_STATUSES } from '@/utils/constants/organisation/recruitment'
 import type { RecruitmentStatusName } from '@/utils/constants/organisation/recruitment'
 
-// States a promotion may still be launched from
+// States promotion may still launch from
 const LAUNCHABLE_STATUSES: AcademySessionStatusName[] = [
   AcademySessionStatuses.Draft,
   AcademySessionStatuses.Open,
 ]
 
 /**
- * Whether a promotion still waits for its recruitment to end
+ * Whether promotion waits for recruitment
  * @param {AcademySessionStatusName} status - Promotion status
  * @param {RecruitmentStatusName | null} recruitmentStatus - Status of the campaign feeding it
  * @return {boolean} - Waiting on the campaign

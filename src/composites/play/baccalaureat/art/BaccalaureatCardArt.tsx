@@ -4,7 +4,7 @@ import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 import { BAC_BANNER } from '@/declarations/play/baccalaureat/banner'
 
 /**
- * Game card of Baccalauréat, a corner of the filled sheet
+ * Game card of Baccalauréat
  * @param {object} props - Frame
  * @return {JSX.Element}
  */

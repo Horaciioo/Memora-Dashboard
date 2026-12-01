@@ -13,7 +13,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 export const metadata: Metadata = { title: PLAY_GROUP_COPY.title }
 
 /**
- * Group of the player: members, invitations, proposed games
+ * Group members & games
  * @return {Promise<JSX.Element>} - Group page
  */
 

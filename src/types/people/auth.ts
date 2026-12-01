@@ -27,14 +27,14 @@ export interface ActualIdentity {
  * @property {string | null} divisionId - Division identifier
  * @property {string[]} youtuberIds - Assigned YouTubers
  * @property {string[]} functionIds - Functions held
- * @property {MemberFunction[]} functions - Functions held, named, principal first
+ * @property {MemberFunction[]} functions - Functions held
  * @property {boolean} isRoot - Root administrator
  * @property {ActualIdentity} actual - Real identity behind a view
  * @property {DisplayPreferences} display - Display preferences
  * @property {number | null} historyConsentVersion - Consent version agreed to
  * @property {string | null} seenReleaseVersion - Last note read
  * @property {FavoritePage[]} favorites - Pages starred
- * @property {AvailabilityName} availability - Online, offline or do not disturb
+ * @property {AvailabilityName} availability - Online
  * @property {string | null} timezone - Zone clock times read in
  * @property {Permission[]} permissions - Granted permissions
  */
@@ -63,7 +63,7 @@ export interface SessionUser {
 }
 
 /**
- * Display preferences a member set once & carries to every browser
+ * Display preferences for every browser
  * @typedef {Object} DisplayPreferences
  * @property {ThemePreference | null} theme - Light
  * @property {ColorVisionMode | null} colorVision - Colour vision correction
@@ -83,8 +83,8 @@ export interface DisplayPreferences {
  * @property {(permissions: Permission[]) => boolean} canAny - Holds any permission
  * @property {(permissions: Permission[]) => boolean} canAll - Holds every permission
  * @property {boolean} isAdmin - Sits at the admin level
- * @property {boolean} isGlobal - Reaches every creator, the admin & employee levels
- * @property {boolean} isSystem - Holds the system, the admin level only
+ * @property {boolean} isGlobal - Reaches every creator
+ * @property {boolean} isSystem - Holds the system
  * @property {boolean} isResponsable - Sits at responsable level or above
  * @property {boolean} isRoot - Root administrator
  */

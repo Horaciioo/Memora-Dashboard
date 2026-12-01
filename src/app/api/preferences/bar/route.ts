@@ -10,7 +10,7 @@ export const PATCH = createProtectedRoute({
   descriptor: { summary: 'Pick the pages of my phone dock', tags: ['preferences'] },
   handler: async ({ raw, session }) => {
     const paths: unknown[] = Array.isArray(raw.paths) ? raw.paths : []
-    // An empty slot keeps the proposed page
+    // Empty slot keeps proposed page
     const picked = paths.filter((path) => path !== '')
     const isValid =
       paths.length <= APPLICATION_SETTINGS.dockSlots &&

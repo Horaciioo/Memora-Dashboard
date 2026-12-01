@@ -17,16 +17,16 @@ import { pieceRng } from '@/composites/play/naval/world/noise'
 import { extrude, shade, shift, trace } from '@/composites/play/naval/world/pen'
 import type { Lift } from '@/composites/play/naval/world/pen'
 
-// Squares from the grid to the water line, the bay hollow, the sand depth
+// Squares from grid to water line
 const SHORE = 0.9
 const HOLLOW = 1.1
 const BEACH = 2.6
 
 /**
- * Point of the cove, counted from the grid edge outwards & along the side
+ * Point of the cove
  * @param {DecorScene} scene - Scene
  * @param {number} away - Squares off the grid
- * @param {number} along - Squares along, from the piece
+ * @param {number} along - Squares along
  * @return {{ x: number; y: number }} - Point
  */
 
@@ -36,7 +36,7 @@ const spotOf = ({ board, place }: DecorScene, away: number, along: number) =>
     : { x: board.left + board.size + away, y: place.y + along }
 
 /**
- * Patched canvas tent, its guy ropes pegged in the sand
+ * Patched canvas tent
  * @param {DecorScene} scene - Scene
  * @param {Object} tent - Corner & sand lift
  * @return {void}
@@ -78,7 +78,7 @@ const paintTent = (
 }
 
 /**
- * Camp fire: a ring of stones, crossed logs, embers glowing
+ * Camp fire stones & logs
  * @param {DecorScene} scene - Scene
  * @param {Object} fire - Centre
  * @return {void}
@@ -111,7 +111,7 @@ const paintFire = (scene: DecorScene, { x, y }: { x: number; y: number }): void 
 }
 
 /**
- * Lantern on its post, lit at the end of the day
+ * Lantern on its post
  * @param {DecorScene} scene - Scene
  * @param {Object} post - Foot & lift
  * @return {void}
@@ -134,7 +134,7 @@ const paintLantern = (scene: DecorScene, { x, y }: { x: number; y: number }): vo
 }
 
 /**
- * Treasure chest left open, gold catching the low sun
+ * Treasure chest left open
  * @param {DecorScene} scene - Scene
  * @param {Object} chest - Centre
  * @return {void}
@@ -159,7 +159,7 @@ const paintChest = (scene: DecorScene, { x, y }: { x: number; y: number }): void
 }
 
 /**
- * Jungle behind the beach: a raised green wall of round crowns
+ * Jungle green wall of crowns
  * @param {DecorScene} scene - Scene
  * @return {void}
  */
@@ -179,7 +179,7 @@ const paintJungle = (scene: DecorScene): void => {
 }
 
 /**
- * Pirate cove: sandy bay, jungle, palms flying black flags, camp with tent, fire, lanterns & loot
+ * Pirate cove bay & camp
  * @param {DecorScene} scene - Scene
  * @return {void}
  */

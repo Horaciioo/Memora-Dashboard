@@ -10,7 +10,7 @@ import { NEXUS_OBSERVABILITY } from '@/declarations/nexus/observability'
 // Table the report itself writes to
 const SELF_MODEL = 'ErrorEvent'
 
-// Reports go out late so a slow query never waits on them
+// Reports sent late for slow query
 const report = (model: string, operation: string, elapsed: number): void => {
   const requestId = readRequestId()
   logger.warn(
@@ -23,14 +23,14 @@ const report = (model: string, operation: string, elapsed: number): void => {
       source: 'PRISMA',
       message: `Slow query ${model}.${operation}`,
       route: `${model}.${operation}`,
-      // Names & time only, never the values
+      // Names & time only
       context: { model, operation, durationMs: Math.round(elapsed) },
     })
   )
 }
 
 /**
- * Time each query, flag slow ones & class failures
+ * Time each query
  * @type {ReturnType<typeof Prisma.defineExtension>}
  */
 

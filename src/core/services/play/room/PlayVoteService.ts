@@ -23,13 +23,13 @@ import {
 } from '@/core/services/play/room/PlaySessionService'
 import { PlayStatuses } from '@/utils/constants/games/play'
 
-// Clock slack between a player's screen & the server
+// Clock slack between screen & server
 const CLOCK_SLACK_MS = 1000
 
 /**
- * Settings with the vote written or removed
+ * Settings vote written or removed
  * @param {Prisma.JsonValue} settings - Stored settings
- * @param {PlayVoteState | null} vote - Vote, none to close it
+ * @param {PlayVoteState | null} vote - Vote
  * @return {Prisma.InputJsonObject} - Settings to store
  */
 
@@ -53,12 +53,11 @@ interface VoteContext {
   vote: PlayVoteState | null
   rules: PlayVoteRules
   raw: Record<string, unknown>
-  // The server's own clock closing the step, no player behind it
+  // Server clock closes the step
   isSystem: boolean
 }
 
-// Settings stored back, the game launched when the last step closed
-// A refused or stale gesture changes nothing, so it signals nothing
+// Settings stored back
 type VoteOutcome = { isStarting: boolean; pushed?: PlayVoteState; isNoop?: boolean }
 
 const NOOP: VoteOutcome = { isStarting: false, isNoop: true }
@@ -75,7 +74,7 @@ const store = async ({ tx, session }: VoteContext, settings: Prisma.InputJsonObj
 }
 
 /**
- * Host opens the vote of the lobby
+ * Host opens lobby vote
  * @param {VoteContext} context - Game
  * @return {Promise<VoteOutcome>} - Outcome
  */
@@ -95,7 +94,7 @@ const open = async (context: VoteContext): Promise<VoteOutcome> => {
 }
 
 /**
- * A seated player picks a card of the step on screen
+ * Seated player picks card on screen
  * @param {VoteContext} context - Game
  * @return {Promise<VoteOutcome>} - Outcome
  */
@@ -104,7 +103,7 @@ const pick = async (context: VoteContext): Promise<VoteOutcome> => {
   const { session, vote, accountId, raw, rules } = context
   requireSeat(session, accountId)
   if (!vote) throw conflict(PLAY_ERRORS.noVote)
-  // A pick of a step already closed, or of the draw, lands nowhere
+  // Pick of closed step
   if (vote.dealtAt || (raw.step !== undefined && raw.step !== vote.step)) return NOOP
   if (!rules.options(vote.step).includes(String(raw.key))) {
     throw conflict(PLAY_ERRORS.invalidSettings)
@@ -117,7 +116,7 @@ const pick = async (context: VoteContext): Promise<VoteOutcome> => {
 }
 
 /**
- * Close the step: the host any time, anyone once the clock ran out, the server clock itself
+ * Close step any time or clock
  * @param {VoteContext} context - Game
  * @return {Promise<VoteOutcome>} - Outcome
  */
@@ -131,7 +130,7 @@ const close = async (context: VoteContext): Promise<VoteOutcome> => {
     return NOOP
   }
 
-  // Draw over: the dealt settings are stored, the game starts
+  // Draw over stores dealt settings
   if (vote.dealtAt) {
     await store(context, withVote(session.settings, null))
 
@@ -147,7 +146,7 @@ const close = async (context: VoteContext): Promise<VoteOutcome> => {
     [vote.step]: rules.winner(vote.step, picks, session.hostId, session.settings),
   }
   const steps = rules.steps(chosen, present.size)
-  // First step still unanswered, a table shrinking may have skipped some
+  // First step still unanswered
   const next = steps.find((step) => !(step in chosen))
   if (next) {
     await store(context, withVote(session.settings, voteAt(next, Date.now(), chosen)))
@@ -155,7 +154,7 @@ const close = async (context: VoteContext): Promise<VoteOutcome> => {
     return { isStarting: false }
   }
 
-  // Last step: the winners become the rules, the game starts
+  // Last step winners become rules
   const asked = rules.settings(chosen, session.settings, present.size)
   const settled = engineOf(session.game).readSettings(asked, session.settings)
   const dealt = rules.deal?.(settled as Prisma.JsonValue)
@@ -180,7 +179,7 @@ const close = async (context: VoteContext): Promise<VoteOutcome> => {
 }
 
 /**
- * Host drops the vote, the lobby stays open
+ * Host drops the vote
  * @param {VoteContext} context - Game
  * @return {Promise<VoteOutcome>} - Outcome
  */
@@ -201,9 +200,9 @@ const ACTIONS: Record<GolfVoteAction, (context: VoteContext) => Promise<VoteOutc
 }
 
 /**
- * Run the server's clock on the step on screen, so a vote never waits on a player's screen
+ * Run server clock on step
  * @param {string} sessionId - Game
- * @return {Promise<void>} - Clock set, or dropped when no vote is open
+ * @return {Promise<void>} - Clock set
  */
 
 const armVote = async (sessionId: string): Promise<void> => {
@@ -214,18 +213,18 @@ const armVote = async (sessionId: string): Promise<void> => {
   const vote = row ? voteOf(row.settings) : null
   if (!vote) return clearDeadline(sessionId)
 
-  // Slack lets the players' own clocks close it first
+  // Slack lets players clocks close first
   scheduleDeadline(sessionId, new Date(vote.endsAt + CLOCK_SLACK_MS), () =>
     runVote(sessionId, null, { action: GolfVoteActions.Close, step: vote.step })
   )
 }
 
 /**
- * Play one action of the vote, for a player or for the server clock
+ * Play one action of the vote
  * @param {string} sessionId - Game
- * @param {string | null} accountId - Player, null for the server clock
- * @param {Record<string, unknown>} raw - Body with action, key & step
- * @return {Promise<void>} - Done, the game started when the last step closed
+ * @param {string | null} accountId - Player
+ * @param {Record<string, unknown>} raw - Body with action
+ * @return {Promise<void>} - Done
  */
 
 const runVote = async (
@@ -256,15 +255,15 @@ const runVote = async (
     }
   })
   if (outcome.isNoop) return
-  // The loading screen goes up before the table is built, a pick only pushes its vote
+  // Loading screen before table builds
   if (outcome.isStarting) await signalStarted(sessionId)
   if (outcome.pushed) await signalVote(sessionId, outcome.pushed)
   else await signalPlay(sessionId)
-  // A pick leaves the clock as it is
+  // Pick leaves clock as it is
   if (raw.action !== GolfVoteActions.Pick) await armVote(sessionId)
   if (!outcome.isStarting) return
 
-  // A refused start gives the lobby back, the loading screen never stays up
+  // Refused start gives lobby back
   try {
     await startSession(sessionId, hostId)
   } catch (error) {
@@ -275,11 +274,11 @@ const runVote = async (
 }
 
 /**
- * Play one action of the launch vote of a lobby
+ * Play one launch vote action
  * @param {string} sessionId - Game
  * @param {string} accountId - Player
- * @param {Record<string, unknown>} raw - Body with action, key & step
- * @return {Promise<void>} - Done, the game started when the last step closed
+ * @param {Record<string, unknown>} raw - Body with action
+ * @return {Promise<void>} - Done
  */
 
 export const voteInLobby = (

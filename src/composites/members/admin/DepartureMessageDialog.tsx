@@ -16,7 +16,7 @@ export interface DepartureMessageDialogProps {
 }
 
 /**
- * Departure message drawn as Discord shows it, with a button to copy it
+ * Departure message as Discord
  * @param {boolean} open - Overlay is mounted
  * @param {string} body - Discord markdown
  * @param {() => void} onClose - Dismiss handler

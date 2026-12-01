@@ -7,7 +7,7 @@ import { COMFORT_DEFAULTS } from '@/declarations/preferences/comfort'
 import type { ComfortKey } from '@/declarations/preferences/comfort'
 
 /**
- * Project the interface settings on the page, a default leaving no trace
+ * Interface settings on the page
  * @return {null} - No render
  */
 

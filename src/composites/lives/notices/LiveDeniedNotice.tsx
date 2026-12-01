@@ -10,7 +10,7 @@ export interface LiveDeniedNoticeProps {
 }
 
 /**
- * Screen of a live the member may not enter: not a moderator of the channel
+ * Live screen for non-moderators
  * @param {string} notice - Reason
  * @return {JSX.Element}
  */

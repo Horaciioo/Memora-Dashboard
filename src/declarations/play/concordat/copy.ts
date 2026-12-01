@@ -267,7 +267,7 @@ export const CONCORDAT_SPEED_HINTS: Record<ConcordatSpeedName, string> = {
 }
 
 /**
- * Concordat table words, until the real screen
+ * Concordat table words
  * @type {Record<string, string>}
  */
 

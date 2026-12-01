@@ -43,7 +43,7 @@ const EmojiCell = ({
 )
 
 /**
- * Catalogue of every glyph the picker offers
+ * Catalogue of glyphs the picker offers
  * @param {boolean} open - Overlay is mounted
  * @param {string} value - Glyph already chosen
  * @param {(glyph: string | null) => void} onSelect - Pick handler
@@ -55,12 +55,12 @@ export const EmojiDialog = ({ open, value, onSelect, onClose }: EmojiDialogProps
   const [catalogue, setCatalogue] = useState<EmojiGroup[] | null>(null)
   const [session, setSession] = useState({ open, search: '' })
 
-  // Every reopening starts from the whole catalogue
+  // Reopening starts from full catalogue
   if (session.open !== open) setSession({ open, search: '' })
 
   const search = session.search
 
-  // The catalogue weighs more than the form
+  // Catalogue weighs more than form
   useEffect(() => {
     if (!open || catalogue) return
 

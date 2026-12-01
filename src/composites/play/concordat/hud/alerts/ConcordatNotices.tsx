@@ -21,7 +21,7 @@ export interface ConcordatNoticesProps {
 }
 
 /**
- * Under the info card: how to pick a start, the tool in hand
+ * Info card start pick
  * @param {ConcordatNoticesProps} props - Game
  * @return {JSX.Element}
  */
@@ -34,13 +34,13 @@ export const ConcordatNotices = ({ client, isSeated }: ConcordatNoticesProps) =>
   const [isLocked, setIsLocked] = useState(false)
   const isPlaying = client.phase === ConcordatPhases.Playing
 
-  // Latest board for the timer, the client changes every tick
+  // Latest board for the timer
   const latest = useRef(client)
   useEffect(() => {
     latest.current = client
   })
 
-  // Checked every few seconds, the scan walks the whole map
+  // Checked every few seconds
   useEffect(() => {
     if (!isPlaying || !isSeated) return
     const check = (): void => {
@@ -52,11 +52,11 @@ export const ConcordatNotices = ({ client, isSeated }: ConcordatNoticesProps) =>
     return () => clearInterval(timer)
   }, [isPlaying, isSeated])
 
-  // Start timer: the pick countdown, then the shield of my nation
+  // Start timer pick countdown
   const ticksPerSecond = CONCORDAT_TICKS_PER_SECOND
   const shieldEnd = client.systems.shields[client.me - 1] ?? 0
   const shieldLeft = isPlaying && isSeated ? Math.max(0, shieldEnd - client.tick) : 0
-  // The first reading is the full length, the bar drains from there
+  // First reading full length
   const [shieldTotal, setShieldTotal] = useState(0)
   if (shieldLeft > shieldTotal) setShieldTotal(shieldLeft)
   const barShare = isPicking

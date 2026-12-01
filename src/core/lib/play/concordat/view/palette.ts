@@ -18,10 +18,10 @@ const channel = (n: number, hue: number, chroma: number, lightness: number): num
 }
 
 /**
- * RGB of a nation, spread by the golden angle so neighbours differ
- * @param {number} id - Nation, from one
+ * RGB of a nation
+ * @param {number} id - Nation
  * @param {ConcordatNationLook} look - Recipe
- * @return {[number, number, number]} - Channels, 0 to 255
+ * @return {[number, number, number]} - Channels
  */
 
 export const nationRgb = (id: number, look: ConcordatNationLook): [number, number, number] => {
@@ -34,10 +34,10 @@ export const nationRgb = (id: number, look: ConcordatNationLook): [number, numbe
 }
 
 /**
- * RGB of a nation: its own packed colour, else the palette
+ * RGB of nation packed colour
  * @param {{ id: number; color: number }} player - Nation
  * @param {ConcordatNationLook} look - Recipe
- * @return {[number, number, number]} - Channels, 0 to 255
+ * @return {[number, number, number]} - Channels
  */
 
 export const playerRgb = (

@@ -1,13 +1,13 @@
 import type { Lift } from '@/composites/play/naval/world/pen'
 import type { NavalDecor, NavalMapLook } from '@/declarations/play/naval/maps'
 
-// Height of the eye over the board, in board spans
+// Height of eye over board
 const EYE = 0.85
-// Lean towards the south, shows the fronts
+// Lean towards the south
 const TOWARDS_VIEWER = 0.32
 
 /**
- * Whole board in squares: the grid & its decor band
+ * Whole board grid & decor
  * @typedef {Object} WorldBoard
  * @property {number} width - Squares across
  * @property {number} height - Squares down
@@ -29,9 +29,9 @@ export interface WorldBoard {
  * @typedef {Object} WorldPlace
  * @property {number} x - Centre column on the board
  * @property {number} y - Centre row on the board
- * @property {number} room - Band depth around it, in squares
- * @property {number} span - Room along its side, in squares
- * @property {boolean} isAcross - The side runs across, north or south
+ * @property {number} room - Band depth around it
+ * @property {number} span - Room along its side
+ * @property {boolean} isAcross - The side runs across
  */
 
 export interface WorldPlace {
@@ -58,7 +58,7 @@ export const boardOf = ({ band }: NavalMapLook, size: number): WorldBoard => ({
 })
 
 /**
- * Centre of a piece, along its side & across its band
+ * Centre of a piece
  * @param {WorldBoard} board - Board
  * @param {NavalMapLook} look - Look
  * @param {NavalDecor} piece - Piece
@@ -92,7 +92,7 @@ export const placeOf = (
   }
   const room = band[piece.side as keyof typeof band]
   const along = piece.at * size
-  // Distance from the grid edge, into the band
+  // Distance from the grid edge
   const off = piece.depth * room
   const sides = {
     north: { x: left + along, y: top - off },
@@ -106,8 +106,7 @@ export const placeOf = (
 }
 
 /**
- * Pixels per square & offset of a square picture: a span of squares around the board centre,
- * pulled towards the first decor piece, the open sea beyond the board drawn too
+ * Pixels per square offset
  * @param {WorldBoard} board - Board
  * @param {NavalMapLook} look - Look
  * @param {number} pixels - Picture side
@@ -126,7 +125,7 @@ export const frameOf = (board: WorldBoard, look: NavalMapLook, pixels: number) =
 }
 
 /**
- * Shift of a solid's top: away from the board centre, as seen from above, & a little north
+ * Solid top shift from centre
  * @param {WorldBoard} board - Board
  * @param {number} x - Column of the solid
  * @param {number} y - Row of the solid

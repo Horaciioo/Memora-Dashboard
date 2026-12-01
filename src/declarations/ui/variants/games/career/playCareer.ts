@@ -1,5 +1,5 @@
 /**
- * Own stats page: rank card, record, form, mastery
+ * Own stats page rank & record
  * @type {Record<string, string>}
  */
 
@@ -7,14 +7,14 @@ export const PLAY_CAREER = {
   // Rank card in the tier colour
   hero: '[--tier:var(--play-key)] relative isolate flex flex-col gap-4 overflow-hidden rounded-3xl bg-[color-mix(in_oklab,var(--tier)_22%,var(--play-night))] p-4 text-[var(--play-ink)] [--ring-gap:color-mix(in_oklab,var(--tier)_22%,var(--play-night))] [--ring-track:color-mix(in_srgb,var(--play-ink)_18%,transparent)] sm:p-5',
   heroTop: 'flex items-center gap-4 text-left sm:gap-6',
-  // Picker bar: game menu, filter menu
+  // Picker bar game menu
   pickBar: 'grid grid-cols-2 gap-2 sm:gap-3',
   heroText: 'flex min-w-0 flex-1 flex-col gap-1',
   heroKicker: 'text-xs font-bold tracking-widest text-[var(--tier)] uppercase',
   heroName: 'truncate text-2xl font-bold tracking-tight sm:text-4xl',
   heroXp: 'text-base font-bold tabular-nums text-[var(--play-ink)]',
   heroNext: 'text-sm text-[var(--play-ink-soft)]',
-  // Win rate gauge beside the outcomes, stacked when narrow
+  // Win rate gauge beside the outcomes
   record: 'flex items-center gap-4 py-1 md:gap-10 md:py-2',
   gauge: 'relative grid size-28 shrink-0 place-items-center md:size-40',
   gaugeSvg: 'absolute inset-0 size-full -rotate-90',

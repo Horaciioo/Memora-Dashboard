@@ -21,7 +21,7 @@ export interface ExerciseStepsProps {
   question: ResolvedQuestion
   answers: Record<string, AnswerState>
   mode: 'shown' | 'running' | 'done'
-  // Moves on by itself when the time is up
+  // Moves on when time is up
   cutsOff: boolean
   disabled?: boolean
   onAnswer: (key: string, patch: Partial<AnswerState>) => void
@@ -29,7 +29,7 @@ export interface ExerciseStepsProps {
 }
 
 /**
- * Questions of an exercise, the live one lit with its clock & the others greyed
+ * Questions of an exercise
  * @param {ExerciseStepsProps} props - Component props
  * @return {JSX.Element}
  */

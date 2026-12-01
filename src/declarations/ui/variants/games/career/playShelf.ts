@@ -1,11 +1,11 @@
 /**
- * Launcher home: hero, shelf, library, detail
+ * Launcher home hero shelf library
  * @type {Record<string, string>}
  */
 
 export const PLAY_LAUNCH = {
   root: 'mx-auto flex w-full max-w-[84rem] flex-col gap-6 md:gap-10',
-  // Hero, one game at a time over the full frame
+  // Hero
   hero: 'group/hero relative isolate h-[min(28rem,58dvh)] overflow-hidden rounded-3xl bg-play-shade shadow-[0_1.5rem_3rem_var(--play-drop)] md:h-[27rem] 2xl:h-[31rem]',
   slide:
     'absolute inset-0 flex items-end transition-opacity duration-700 motion-reduce:transition-none',
@@ -19,7 +19,7 @@ export const PLAY_LAUNCH = {
   brand: 'flex items-center gap-3',
   logo: 'size-11 shrink-0 md:size-14',
   kicker: 'text-xs font-extrabold tracking-wide text-[var(--game)] uppercase',
-  // Featured mark above the game, the boost as a solid key
+  // Featured mark above the game
   vedette: 'flex items-center gap-2.5',
   vedetteTag:
     'inline-flex items-center gap-1.5 text-xs font-extrabold tracking-widest text-[var(--play-on-art)] uppercase',
@@ -37,7 +37,7 @@ export const PLAY_LAUNCH = {
   waiting: 'col-span-2 flex items-center gap-3 text-sm font-bold text-[var(--play-on-art)]/85',
   poster:
     'play-hero-poster absolute top-[12%] right-24 hidden aspect-[3/4] w-60 overflow-hidden rounded-3xl ring-[0.3rem] ring-white/70 shadow-[0_2rem_4rem_rgb(0_0_0/0.55)] md:block 2xl:w-72',
-  // Strip of the featured games, the open one fills its bar
+  // Strip of the featured games
   strip:
     'z-10 -mt-3 flex justify-center gap-2 md:absolute md:top-1/2 md:right-6 md:mt-0 md:-translate-y-1/2 md:flex-col',
   thumb:
@@ -46,7 +46,7 @@ export const PLAY_LAUNCH = {
   thumbArt: 'absolute inset-0',
   bar: 'absolute inset-x-0 bottom-0 h-1 bg-white/10',
   barFill: 'play-hero-bar h-full origin-left bg-[var(--game)]',
-  // Message of the admins above the games
+  // Admins message above games
   announce:
     'mx-auto w-full max-w-[84rem] rounded-2xl bg-play-nest px-4 py-3 text-sm font-bold text-[var(--play-ink)] md:px-5',
   // Shelf & library
@@ -68,7 +68,7 @@ export const PLAY_LAUNCH = {
   tiles: 'grid grid-cols-2 gap-3 md:gap-5 @3xl:grid-cols-3 @6xl:grid-cols-4',
   stage: '@container flex min-w-0 flex-col gap-6 md:gap-10',
   empty: 'rounded-2xl bg-play-shade px-6 py-12 text-center text-sm text-[var(--play-ink-faint)]',
-  // Tile, tall enough to show the poster
+  // Tile
   tile: 'group relative isolate aspect-[16/10] min-w-0 overflow-hidden rounded-2xl bg-play-shade ring-1 ring-[var(--play-line)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-[0_1.4rem_2.6rem_var(--play-drop)] [perspective:60rem]',
   tileArt: '-z-10 transition-transform duration-700 ease-out group-hover:scale-110',
   tileShade:
@@ -96,7 +96,7 @@ export const PLAY_LAUNCH = {
   tilePlay:
     'absolute right-3 bottom-3 z-20 hidden translate-y-2 items-center gap-1.5 rounded-xl bg-[var(--game)] px-4 py-2 text-sm font-extrabold text-[var(--play-night)] opacity-0 shadow-[0_0.5rem_1.2rem_var(--play-drop)] transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-[var(--play-key)] md:inline-flex',
   tilePlayIcon: 'size-4',
-  // Detail panel flush to the right edge
+  // Detail panel flush right
   veil: 'fixed inset-0 z-50 bg-play-veil backdrop-blur-[2px]',
   panel:
     'play-launch-sheet md:play-launch-panel fixed inset-x-0 bottom-0 z-50 flex max-h-[88dvh] w-full flex-col overflow-y-auto overscroll-contain rounded-t-3xl bg-[var(--play-night)] pb-[env(safe-area-inset-bottom)] text-[var(--play-ink)] shadow-[0_-1.5rem_3rem_var(--play-drop)] md:inset-x-auto md:inset-y-0 md:right-0 md:max-h-none md:w-[30rem] md:max-w-full md:rounded-none md:rounded-l-3xl md:pb-0 md:shadow-[-1.5rem_0_3rem_var(--play-drop)]',
@@ -131,6 +131,6 @@ export const PLAY_LAUNCH = {
   panelStar:
     'flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-2xl bg-play-nest text-sm font-bold text-[var(--play-ink-soft)] transition-colors hover:bg-play-lift hover:text-[var(--play-gold)] focus-visible:outline-2 focus-visible:outline-[var(--play-key)] md:size-14 md:w-auto',
   panelStarOn: 'text-[var(--play-gold)]',
-  // Word beside the star on a phone, the desktop key stays square
+  // Word beside star on phone
   panelStarLabel: 'md:sr-only',
 } as const

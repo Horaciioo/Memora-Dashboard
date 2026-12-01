@@ -22,7 +22,7 @@ import { platformLogoOf } from '@/declarations/platforms/logos'
 import type { LivePlatformName } from '@/utils/constants/live/lives'
 
 /**
- * Route sending a member to a platform to grant access
+ * Route sends member to platform
  * @param {LivePlatformName} platform - Platform to link
  * @return {RouteHandler} - Route handler
  */
@@ -33,7 +33,7 @@ export const createLinkStartRoute = (platform: LivePlatformName): RouteHandler =
     descriptor: { summary: `Start linking a ${platform} account`, tags: ['platforms'] },
     onFailure: () => linkDestination(platform, LINK_RESULT.failed),
     handler: async () => {
-      // Only a signed-in member links an account
+      // Only signed-in member links account
       const session = await getSession()
       if (!session) throw notAuthenticated()
 
@@ -52,7 +52,7 @@ export const createLinkStartRoute = (platform: LivePlatformName): RouteHandler =
   })
 
 /**
- * Route finishing the link once the platform answered
+ * Route finishing link after answer
  * @param {LivePlatformName} platform - Platform being linked
  * @return {RouteHandler} - Route handler
  */
@@ -67,10 +67,10 @@ export const createLinkReturnRoute = (platform: LivePlatformName): RouteHandler 
       const cookieStore = await cookies()
       const handshake = unpackHandshake(cookieStore.get(PLATFORM_STATE_COOKIE)?.value)
 
-      // The handshake is single use whatever happens next
+      // Handshake single use always
       cookieStore.delete(PLATFORM_STATE_COOKIE)
 
-      // The platform refused before any code existed
+      // Platform refused before any code
       const refusal = query.get('error')
       if (refusal) {
         logger.warn(`[oauth] ${platform} refused`, refusal, query.get('error_description') ?? '')

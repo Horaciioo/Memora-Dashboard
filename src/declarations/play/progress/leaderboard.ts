@@ -1,7 +1,7 @@
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
- * Ways to rank a game, best first
+ * Ways to rank a game
  * @type {Record<string, { label: string, icon: IconName, note: string, sort: string[] }>}
  */
 

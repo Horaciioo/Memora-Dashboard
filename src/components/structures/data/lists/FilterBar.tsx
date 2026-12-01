@@ -53,7 +53,7 @@ export interface FilterBarProps {
 }
 
 /**
- * A filter icon opening the dropdown sheet
+ * A filter icon opening the dropdown
  * @param {string} searchLabel - Accessible label of the search field
  * @param {string} search - Current search term
  * @param {(value: string) => void} onSearch - Search handler
@@ -111,7 +111,7 @@ export const FilterBar = ({
               const id = `filter-${filter.name}`
 
               return (
-                // Each dropdown arrives a beat after the one before
+                // Each dropdown arrives after the last
                 <div
                   key={filter.name}
                   className={cn('filter-arrive', FILTER_STYLES.optionField)}

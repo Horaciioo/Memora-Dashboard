@@ -14,11 +14,11 @@ export interface SecretCipher {
   decrypt: (value: string) => string
 }
 
-// Prefixes tell a stored value apart without a schema column
+// Prefixes tell stored value apart
 const ENCRYPTED_PREFIX = 'enc:'
 const PLAIN_PREFIX = 'plain:'
 
-// Shared across bundles, the startup hook & the routes load this file apart
+// Shared across bundles
 const globalForCipher = globalThis as unknown as { secretCipher?: SecretCipher | null }
 
 const currentCipher = (): SecretCipher | null => globalForCipher.secretCipher ?? null
@@ -26,7 +26,7 @@ const currentCipher = (): SecretCipher | null => globalForCipher.secretCipher ??
 let warned = false
 
 /**
- * Bind the cipher once the encryption manager is loaded
+ * Bind cipher after manager loads
  * @param {SecretCipher} implementation - Cipher
  * @return {void}
  */
@@ -45,14 +45,14 @@ export const unbindSecretCipher = (): void => {
 }
 
 /**
- * Whether stored secrets are protected at rest
+ * Whether stored secrets are protected
  * @return {boolean} - Cipher available
  */
 
 export const isEncryptionActive = (): boolean => currentCipher() !== null
 
 /**
- * Protect one secret before it reaches the database
+ * Protect secret before database
  * @param {string} value - Clear value
  * @return {string} - Stored value
  */
@@ -61,7 +61,7 @@ export const encryptSecret = (value: string): string => {
   const cipher = currentCipher()
   if (cipher) return `${ENCRYPTED_PREFIX}${cipher.encrypt(value)}`
 
-  // Outside dev a missing key refuses the write
+  // Outside dev missing key refuses write
   if (!arePlainSecretsAllowed()) {
     logger.error('[crypto] encryption is off, a secret was refused rather than stored in clear')
 
@@ -78,7 +78,7 @@ export const encryptSecret = (value: string): string => {
 }
 
 /**
- * Read one stored secret whichever way it was written
+ * Read stored secret any written form
  * @param {string} stored - Stored value
  * @return {string | null} - Clear value
  */
@@ -86,12 +86,12 @@ export const encryptSecret = (value: string): string => {
 export const decryptSecret = (stored: string): string | null => {
   if (stored.startsWith(PLAIN_PREFIX)) return stored.slice(PLAIN_PREFIX.length)
 
-  // A row written before encryption existed carries no marker at all
+  // Old row without encryption marker
   if (!stored.startsWith(ENCRYPTED_PREFIX)) return stored
 
   const payload = stored.slice(ENCRYPTED_PREFIX.length)
 
-  // A value written under a key that is gone cannot be recovered
+  // Value under a gone key lost
   const cipher = currentCipher()
   if (!cipher) {
     logger.warn('[crypto] an encrypted secret was read without a cipher')
@@ -107,7 +107,7 @@ export const decryptSecret = (stored: string): string | null => {
 }
 
 /**
- * Protect an optional column before it reaches the database
+ * Protect optional column before database
  * @param {string | null | undefined} value - Clear value
  * @return {string | null} - Stored value
  */
@@ -119,7 +119,7 @@ export const encryptField = (value: string | null | undefined): string | null =>
 }
 
 /**
- * Read an optional column whichever way it was written
+ * Optional column any written form
  * @param {string | null} stored - Stored value
  * @return {string | null} - Clear value
  */

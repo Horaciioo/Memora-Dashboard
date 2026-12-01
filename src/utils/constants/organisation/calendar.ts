@@ -1,5 +1,5 @@
 /**
- * Who a calendar entry is shown to
+ * Entry audience
  * @type {Record<string, string>}
  */
 
@@ -12,7 +12,7 @@ export const EventVisibilities = {
 } as const
 
 /**
- * Shape a calendar entry takes on the grid
+ * Calendar entry shape on the grid
  * @type {Record<string, string>}
  */
 
@@ -23,7 +23,7 @@ export const CalendarKinds = {
 } as const
 
 /**
- * What an academy calendar template stands for
+ * What a calendar template stands for
  * @type {Record<string, string>}
  */
 
@@ -35,7 +35,7 @@ export const EventPurposes = {
 } as const
 
 /**
- * Domain a calendar entry is read from
+ * Domain a calendar entry reads from
  * @type {Record<string, string>}
  */
 
@@ -53,7 +53,7 @@ export const CalendarSources = {
 } as const
 
 /**
- * Calendars a viewer can switch on & off
+ * Calendars a viewer toggles
  * @type {Record<string, string>}
  */
 

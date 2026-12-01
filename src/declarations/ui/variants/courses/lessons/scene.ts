@@ -2,18 +2,18 @@ import { COURSE_PANEL } from '@/declarations/ui/variants/courses/course/player'
 import { COURSE_FLOAT } from '@/declarations/ui/variants/courses/lessons/float'
 
 /**
- * Case study played in the Mod View
+ * Case study played in Mod View
  * @type {Record<string, string>}
  */
 
 export const COURSE_SCENE = {
   context: `mx-auto w-full max-w-6xl ${COURSE_PANEL} p-6 text-lg leading-relaxed sm:p-8`,
-  // The whole exercise breaks out, its parts share one centred width
+  // The whole exercise breaks out
   wide: 'course-wide py-16',
-  // Context, stage & questions, well apart
+  // Context
   flow: 'flex flex-col gap-14',
   column: 'w-full',
-  // Reading width, the stage may go wider
+  // Reading width
   narrow: 'mx-auto flex w-full max-w-6xl flex-col gap-5',
   stage: COURSE_FLOAT,
   controls: 'flex flex-wrap items-center gap-3',

@@ -10,7 +10,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 
 /**
- * Line offering to ask Memora what the page can do
+ * Line asking Memora about the page
  * @return {JSX.Element | null}
  */
 
@@ -19,7 +19,7 @@ export const EmptyAsk = () => {
   const { can } = useAuthContext()
   const ask = useAssistantDock((state) => state.ask)
 
-  // Only where Memora has something to do
+  // Only where Memora has work
   const sentence = can(Permissions.IntelligenceUse) ? onPageExamples(pathname, can)[0] : undefined
   if (!sentence) return null
 

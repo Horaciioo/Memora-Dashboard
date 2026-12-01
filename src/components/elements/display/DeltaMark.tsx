@@ -3,16 +3,16 @@ import { MODVIEW_DELTA } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 export interface DeltaMarkProps {
-  // Rise to print, nothing for zero
+  // Rise to print
   value: number
   tone: 'good' | 'bad'
   className?: string
 }
 
 /**
- * Rise of a figure over the live, set right of it
+ * Figure rising over the live
  * @param {number} value - Gap printed after the glyph
- * @param {'good' | 'bad'} tone - Green for a good rise, red for a bad one
+ * @param {'good' | 'bad'} tone - Green for a good rise
  * @param {string} [className] - Extra classes
  * @return {JSX.Element | null}
  */

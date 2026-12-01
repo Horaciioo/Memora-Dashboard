@@ -14,7 +14,7 @@ import { HOME_PLAY_INVITE } from '@/declarations/ui/variants'
 import type { PlayNoticeView } from '@/types/games/play/notices'
 
 /**
- * The box itself, for one invitation
+ * The box itself
  * @param {Object} props - Box
  * @param {PlayNoticeView} props.invite - Invitation
  * @return {JSX.Element}
@@ -60,7 +60,7 @@ const InviteBox = ({ invite }: { invite: PlayNoticeView }) => {
 }
 
 /**
- * Home page box: « name t'invite à jouer au jeu », an arrow to join
+ * Home box invite to play
  * @return {JSX.Element | null}
  */
 

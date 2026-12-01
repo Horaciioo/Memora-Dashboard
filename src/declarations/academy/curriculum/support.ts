@@ -12,7 +12,7 @@ import { author } from '@/declarations/replicas/discordKit'
 const MODO = author('modo', { name: 'MODO', glyph: 'shield', colour: '#dfa5ae' })
 
 /**
- * One example line written by the moderator
+ * One example line by moderator
  * @param {string} text - Message
  * @return {DiscordExampleLine[]} - Lines
  */

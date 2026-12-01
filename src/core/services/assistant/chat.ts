@@ -6,18 +6,18 @@ import { examplesFor } from '@/declarations/assistant/domains'
 import { CHAT_SCORES } from '@/declarations/assistant/scoring'
 import type { AssistantProposal } from '@/types/assistant'
 
-// Lines of one answer travel as a single wording
+// Answer lines travel as one wording
 const JOIN = '\n'
 
 // First word of a display name
 const firstName = (displayName: string): string => displayName.trim().split(/\s+/)[0] ?? ''
 
 /**
- * Answer a sentence no intent claimed, a subject or a kind word
+ * Answer a sentence no intent claimed
  * @param {string} text - What the member wrote
  * @param {string} pathname - Page on screen
  * @param {string} displayName - Name of the member
- * @return {AssistantProposal} - Talk, or the unknown reply with the page examples
+ * @return {AssistantProposal} - Talk
  */
 
 export const chatReply = (
@@ -45,7 +45,7 @@ export const chatReply = (
     })
   }
 
-  // Nothing fits: the line says why, the page examples show the way
+  // Nothing fits line says why
   const kind = isShort(text) ? 'short' : isQuestion(text) ? 'outside' : 'lost'
 
   return propose(null, {

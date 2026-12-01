@@ -46,7 +46,7 @@ export const PATCH = createProtectedRoute({
       change: summariseChange(fields, before.summary.values, updated.values),
     })
 
-    // A campaign that ends frees the promotion it feeds
+    // Ending campaign frees its promotion
     if (updated.status !== before.summary.status) await afterRecruitmentClosed(updated.id)
 
     await signalSession(params.id)

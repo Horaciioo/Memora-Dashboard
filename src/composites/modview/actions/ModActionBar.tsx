@@ -19,18 +19,18 @@ export interface ModActionBarProps {
   target: ActionTarget
   gate: GateCheck
   run: (action: ModActionConfig) => void
-  // Buttons stay inert, for the preview
+  // Buttons stay inert
   isStatic?: boolean
 }
 
-// Ink of one button: the chosen colour, else the tone of its kind
+// Button ink is chosen colour
 const styleOf = (action: ModActionConfig): CSSProperties => ({
   color: action.colour ?? MODVIEW_ACTION_KINDS[action.kind].tone,
 })
 
 /**
- * The moderator's own buttons, the same everywhere a viewer is sanctioned
- * @param {ModActionBarProps} props - Actions, target & runner
+ * The moderator's own buttons
+ * @param {ModActionBarProps} props - Actions
  * @return {JSX.Element | null}
  */
 

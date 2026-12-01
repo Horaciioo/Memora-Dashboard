@@ -30,7 +30,7 @@ const sharedStore = () => {
 }
 
 /**
- * Claim a key or read its answer
+ * Claim key or read answer
  * @param {string} key - Scoped key
  * @return {Promise<Entry | null>} - Stored entry or fresh claim
  */
@@ -80,7 +80,7 @@ const settle = async (key: string, entry: Entry | null): Promise<void> => {
  * @param {Headers} input.headers - Request headers
  * @param {string} input.scope - Actor & path
  * @param {() => Promise<T>} input.run - Write to guard
- * @return {Promise<T>} - First answer, replayed
+ * @return {Promise<T>} - First answer
  */
 
 export const runOnce = async <T>({

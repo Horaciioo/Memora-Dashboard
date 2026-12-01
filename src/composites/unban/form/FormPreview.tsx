@@ -15,12 +15,12 @@ import type { FieldOption, FieldValue, FormValues } from '@/types/content/forms'
 
 export interface FormPreviewProps {
   snapshot: UnbanFormSnapshot
-  // Creator whose banner, portrait & name fill the page
+  // Creator whose banner
   creator: FieldOption | undefined
 }
 
 /**
- * The public page as it will be served, banner, words of the team then every question, nothing typed is sent
+ * Public page as served
  * @param {UnbanFormSnapshot} snapshot - Questions as edited
  * @param {FieldOption | undefined} creator - Creator the page is for
  * @return {JSX.Element}

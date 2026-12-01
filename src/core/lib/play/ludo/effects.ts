@@ -13,13 +13,13 @@ export interface LudoGhost {
   pawn: number
   // Step of the decoy
   step: number
-  // Which of two labels the others see the real one under
+  // Label others see real one under
   swap: 0 | 1
   turns: number
 }
 
 /**
- * Chaos effects at work on a colour
+ * Chaos effects on a colour
  * @typedef {Object} LudoEffects
  */
 
@@ -85,13 +85,13 @@ export interface LudoDuelWait {
   // Bonus throw kept for the move
   isBonus: boolean
   steps: number
-  // Players who still have to throw, & the faces thrown
+  // Players who still have to throw
   waiting: string[]
   rolls: Record<string, number>
 }
 
 /**
- * Storm of dice: every colour still racing throws its own die before the turn starts
+ * Storm of dice throws first
  * @typedef {Object} LudoFrenzyWait
  */
 
@@ -138,7 +138,7 @@ export const looksOf = (seats: Pick<ChaosSeat, 'accountId' | 'corner' | 'effects
     seats.map((seat) => [seat.accountId, seat.corner])
   )
 
-  // A chameleon swaps colours with whoever holds the one it takes
+  // Chameleon swaps colours with holder
   for (const seat of seats) {
     const colour = seat.effects.chameleon?.colour
     if (colour === undefined) continue

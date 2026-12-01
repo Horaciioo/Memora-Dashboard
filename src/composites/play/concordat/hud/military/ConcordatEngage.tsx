@@ -13,7 +13,7 @@ export interface ConcordatEngageProps {
 }
 
 /**
- * Engagement share, troops sent & slider
+ * Engagement share
  * @param {ConcordatEngageProps} props - Troops at hand
  * @return {JSX.Element}
  */

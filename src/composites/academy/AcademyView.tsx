@@ -6,8 +6,8 @@ import { SessionsPanel, type SessionsPanelProps } from '@/composites/academy/Ses
 import { ACADEMY_HISTORY_COPY } from '@/declarations/academy/historyCopy'
 
 /**
- * Academy page: the sessions, then the history for those who manage
- * @param {SessionsPanelProps} props - Sessions, form & rights
+ * Academy sessions page
+ * @param {SessionsPanelProps} props - Sessions
  * @return {JSX.Element}
  */
 

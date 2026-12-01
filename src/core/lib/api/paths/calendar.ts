@@ -13,7 +13,6 @@ export const CALENDAR_ROUTES = {
    */
 
   absence: (id: string) => `/api/absences/${id}`,
-  // Calendar
   /**
    * Calendar path
    * @param from - Range start

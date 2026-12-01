@@ -10,7 +10,7 @@ export interface AvatarImageProps {
 }
 
 /**
- * Portrait picture, the initials take over when the file is gone
+ * Portrait picture
  * @param {string} name - Display name
  * @param {string} src - Portrait URL
  * @param {number} size - Pixel size

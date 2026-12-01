@@ -8,7 +8,7 @@ export interface RulesBlockProps {
 }
 
 /**
- * What the moderation does at each Livecon level: one box each, the level laid over its top edge
+ * Moderation per Livecon level
  * @param {RulesBlockProps} props - Rows declared in code
  * @return {JSX.Element}
  */

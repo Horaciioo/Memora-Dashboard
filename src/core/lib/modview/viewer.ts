@@ -5,7 +5,7 @@ import type { ModAct, ModActKind } from '@/types/live/actions'
 const SANCTION_KINDS: ModActKind[] = ['delete', 'warn', 'timeout', 'ban']
 
 /**
- * Sanctions a viewer got on this live
+ * Sanctions viewer got on live
  * @param {ModAct[]} acts - Acts of the live
  * @param {Chatter} chatter - Viewer
  * @return {ModAct[]} - Sanctions
@@ -15,7 +15,7 @@ export const sanctionsOn = (acts: ModAct[], chatter: Chatter): ModAct[] =>
   actsOn(acts, chatter).filter((act) => SANCTION_KINDS.includes(act.kind))
 
 /**
- * Every act aimed at a viewer on this live
+ * Every act aimed at viewer
  * @param {ModAct[]} acts - Acts of the live
  * @param {Chatter} chatter - Viewer
  * @return {ModAct[]} - Acts

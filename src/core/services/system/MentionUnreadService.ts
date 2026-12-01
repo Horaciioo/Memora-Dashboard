@@ -13,7 +13,7 @@ import { NOTIFICATION_KINDS } from '@/utils/constants/notifications'
 import { readMentions } from '@/utils/format/chat/mentions'
 
 /**
- * Remark that may have named a member
+ * Remark that may name a member
  * @typedef {Object} MentioningComment
  * @property {string} body - Written text
  * @property {string | null} authorId - Who wrote it
@@ -33,7 +33,7 @@ interface MentioningComment {
 }
 
 /**
- * Find a remark among the three tables that hold them
+ * Find remark among three tables
  * @param {string} id - Comment identifier
  * @return {Promise<MentioningComment | null>} - Remark & where it sits
  */
@@ -91,7 +91,7 @@ const locateComment = async (id: string): Promise<MentioningComment | null> => {
 }
 
 /**
- * Put the mention of a remark back among the unread ones
+ * Remark mention back to unread
  * @param {string} commentId - Comment identifier
  * @param {string} accountId - Member who was named
  * @return {Promise<void>} - Marked
@@ -101,7 +101,7 @@ export const markMentionUnread = async (commentId: string, accountId: string): P
   const comment = await locateComment(commentId)
   if (!comment) throw notFound()
 
-  // Only the member it names can bring it back
+  // Only named member brings it back
   const account = await prisma.account.findUnique({
     where: { id: accountId },
     select: { displayName: true, discordId: true },
@@ -116,7 +116,7 @@ export const markMentionUnread = async (commentId: string, accountId: string): P
       discordIds.includes(account.discordId))
   if (!isNamed) throw notFound()
 
-  // The alert raised right after the remark
+  // Alert raised after remark
   const { count } = await prisma.notification.updateMany({
     where: {
       recipientId: accountId,
@@ -133,7 +133,7 @@ export const markMentionUnread = async (commentId: string, accountId: string): P
   })
   if (count > 0) return
 
-  // Cleared away since, raise it again
+  // Cleared away since
   await notify({
     kind: 'Mentioned',
     recipients: [accountId],

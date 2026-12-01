@@ -16,7 +16,7 @@ import { cn } from '@/utils/classnames'
 export interface OffenseRailProps {
   offense: SanctionOffenseCard
   target: Chatter | null
-  // Rungs already applied to the picked viewer
+  // Rungs applied to picked viewer
   applied: number[]
   // Viewers the field offers
   chatters: Chatter[]
@@ -44,7 +44,7 @@ interface RungListProps {
   rungs: SanctionRungView[]
   applied: number[]
   next: number | null
-  // Writes the command of a rung, none until a viewer is chosen
+  // Writes the command of a rung
   onUse: ((rung: number) => void) | null
 }
 
@@ -100,7 +100,7 @@ export const OffenseRail = ({
   const copy = useCopy(MODVIEW_PANEL_COPY.copied)
   const aimed = chosen ?? target
 
-  // Writes the line in the box & keeps it on the clipboard
+  // Writes line & keeps clipboard copy
   const use = (rung: number) => {
     const step = offense.rungs[rung]
     if (!aimed || !step) return

@@ -61,11 +61,11 @@ export const TasksBoard = ({
   viewerId,
 }: TasksBoardProps) => {
   const router = useRouter()
-  // The home links the tasks of the member
+  // Home links member tasks
   const ownerParam = useSearchParams().get('owner')
   const initialOwner = ownerParam === 'me' ? viewerId : ownerParam
 
-  // The check leads the title, with the system tag after it
+  // The check leads the title
   const titleOf = (task: TaskSummary) => (
     <>
       <TaskCheck

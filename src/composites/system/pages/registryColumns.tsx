@@ -8,7 +8,7 @@ import type { PageRegistryRow } from '@/types/content/pages'
 import { formatDay } from '@/utils/format/time/dates'
 
 /**
- * Columns of the page registry, titles & access only
+ * Columns of the page registry
  * @type {DataTableColumn<PageRegistryRow>[]}
  */
 

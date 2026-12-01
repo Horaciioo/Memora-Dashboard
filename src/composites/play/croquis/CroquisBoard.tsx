@@ -20,14 +20,14 @@ import { PlayGames } from '@/utils/constants/games/play'
 export interface CroquisBoardProps {
   sessionId: string
   board: CroquisBoardView
-  // Every seat, with its face
+  // Every seat
   faces: { accountId: string; name: string; avatarUrl: string | null }[]
   viewerId: string
   isSeated: boolean
 }
 
 /**
- * Croquis screen: the word line, the paper with its tools, the answer field & the scores, live
+ * Croquis screen word line
  * @param {CroquisBoardProps} props - Board & table
  * @return {JSX.Element}
  */
@@ -87,7 +87,7 @@ export const CroquisBoard = ({
 
       {isDrawer ? (
         <CroquisStudio
-          // New round, clean paper
+          // New round
           key={`studio-${board.round}`}
           sessionId={sessionId}
           initial={board.strokes}

@@ -10,9 +10,9 @@ import type { ReactNode } from 'react'
 
 export interface PageSectionProps {
   page: UnbanPage
-  // Position among the pages, from 1
+  // Position among the pages
   number: number
-  // Pages are named only when there are several
+  // Pages named when several
   isNamed: boolean
   isEmpty: boolean
   canAdd: boolean
@@ -23,7 +23,7 @@ export interface PageSectionProps {
 }
 
 /**
- * One page of the questionnaire, its title, its questions & the way to add one
+ * One page of the questionnaire
  * @param {PageSectionProps} props - Component props
  * @return {JSX.Element}
  */

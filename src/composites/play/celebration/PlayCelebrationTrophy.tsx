@@ -7,7 +7,7 @@ import { cn } from '@/utils/classnames'
 type Trophy = Extract<PlayCelebrationItem, { kind: 'trophy' }>
 
 /**
- * Trophy unlocked: rays turn, the medal drops in & catches the light
+ * Trophy rays turn
  * @param {Trophy} props - Trophy
  * @return {JSX.Element}
  */

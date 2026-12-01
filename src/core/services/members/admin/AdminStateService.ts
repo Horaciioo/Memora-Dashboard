@@ -8,7 +8,7 @@ import type { MemberAdminState } from '@/types/people/members'
 import { GONE_MEMBER_STATUSES } from '@/utils/constants/access/hierarchy'
 
 /**
- * Everything the Admin tab of a file shows
+ * Everything file Admin tab shows
  * @param {string} id - Account identifier
  * @return {Promise<MemberAdminState>} - State
  */

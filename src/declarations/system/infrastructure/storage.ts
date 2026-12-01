@@ -4,7 +4,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
- * Whether stored bytes are reachable without a session
+ * Stored bytes without session
  * @type {Record<string, string>}
  */
 
@@ -16,7 +16,7 @@ export const MEDIA_VISIBILITIES = {
 export type MediaVisibility = (typeof MEDIA_VISIBILITIES)[keyof typeof MEDIA_VISIBILITIES]
 
 /**
- * Response headers shared by every media route
+ * Response headers of media routes
  * @type {{ publicCacheControl: string, privateCacheControl: string, contentTypeOptions: string }}
  */
 
@@ -40,10 +40,10 @@ export const IMAGE_QUALITY = 82
  * @property {boolean} unique - One object per key
  * @property {MediaVisibility} visibility - Reachable without a session
  * @property {number} maxBytes - Upload ceiling
- * @property {number} [maxEdge] - Longest side kept when a picture is compressed
+ * @property {number} [maxEdge] - Longest side kept when compressed
  * @property {PermissionName} [readPermission] - Permission needed when private
  * @property {PermissionName} [writePermission] - Permission needed to upload
- * @property {boolean} [ownRoute] - Served by its own guarded route only
+ * @property {boolean} [ownRoute] - Served by its own route only
  */
 
 interface StorageBucketOption {

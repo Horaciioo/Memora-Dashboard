@@ -11,7 +11,7 @@ import {
 import type { Beat } from '@/declarations/replicas/discordKit'
 import type { DiscordAuthor, DiscordScene, DiscordSceneStep } from '@/types/system/replicas'
 
-// Pink of the ticket embeds & of the on-duty role
+// Pink ticket embeds & role
 const TICKET_PINK = '#f47fb0'
 
 // Cast of the support simulations
@@ -81,7 +81,7 @@ const ticketDecor = (): DiscordScene['initial'] =>
   })
 
 /**
- * A member opens a ticket: welcome embeds
+ * Member opens a ticket
  * @param {DiscordAuthor} member - Who opens it
  * @param {string} channel - Ticket channel
  * @param {string} ticketId - Fictitious ticket number
@@ -145,7 +145,7 @@ const DELTA_REQUEST: Beat[] = say(
 )
 
 /**
- * One Delta run: the shared opening
+ * One Delta run shared opening
  * @param {Beat[]} handling - The moderator's part
  * @return {DiscordScene} - Scene
  */
@@ -256,7 +256,7 @@ export const DELTA_RUNS: ReplicaRun[] = [
 ]
 
 /**
- * Foxtrot's ticket up to the first choice
+ * Foxtrot ticket to first choice
  * @type {DiscordScene}
  */
 
@@ -329,7 +329,7 @@ export const FOXTROT_OPENING: DiscordScene = {
 const node = (beats: Beat[]): DiscordSceneStep[] => timeline(beats)
 
 /**
- * Foxtrot's choice game: at each turn
+ * Foxtrot choice game each turn
  * @type {BranchNode[]}
  */
 

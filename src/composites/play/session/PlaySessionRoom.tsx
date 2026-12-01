@@ -61,8 +61,8 @@ export interface PlaySessionRoomProps {
 }
 
 /**
- * Running game: the table fills the page, chat laid over it, a column flush right for the games without a HUD
- * @param {PlaySessionRoomProps} props - Game, crowd & chat
+ * Running game table page
+ * @param {PlaySessionRoomProps} props - Game
  * @return {JSX.Element}
  */
 
@@ -81,10 +81,10 @@ export const PlaySessionRoom = ({
 }: PlaySessionRoomProps) => {
   const isMobile = useIsMobileShell()
   const load = usePlaySessionLoad()
-  // Screen covers the table until it is loaded, or has failed & the feed says why
+  // Screen covers table until loaded
   const [isCovered, setCovered] = useState(true)
   const setCover = usePlaySessionLoadStore((state) => state.setCover)
-  // Boards hold their countdown until the screen has left
+  // Boards hold countdown until leave
   useEffect(() => {
     setCover(isCovered)
 
@@ -99,9 +99,9 @@ export const PlaySessionRoom = ({
   const { isChatOpen, toggleChat } = usePlayStageStore()
   const chatRef = useHeightVar('--play-chat-h')
   usePlayFullscreen()
-  // Every game opens on the whole page
+  // Game opens on whole page
   useEffect(() => usePlayStageStore.getState().enter(), [])
-  // These games keep their keys & chat in their own HUD
+  // Games keep keys in HUD
   const isHud = PLAY_HUD_GAMES.has(game)
   const hasKeys = !isHud
   const { ground, tone } = PLAY_GAMES.get(game)
@@ -109,7 +109,7 @@ export const PlaySessionRoom = ({
 
   return (
     <div data-play-stage className={BAC_SESSION.pageFull}>
-      {/* Own room, the game ground marked inside it */}
+      {/* Own room */}
       {ground && <i className={cn(ground, BAC_SESSION.groundMark)} aria-hidden="true" />}
       {isCovered && (
         <PlayLoading
@@ -117,7 +117,7 @@ export const PlaySessionRoom = ({
           percent={load.percent}
           isDone={load.status !== 'loading'}
           isInstant
-          // Only a column beside the table is left uncovered, the HUD chat is covered too
+          // Only column beside table uncovered
           hasChat={!isMobile && !isHud && isChatOpen}
           onExited={() => setCovered(false)}
         />
@@ -220,7 +220,7 @@ export const PlaySessionRoom = ({
           <PlayGameChatBar chat={{ ...chat, load }} crowd={crowdFaces} feed={feed} game={game} />
         </>
       ) : isHud ? (
-        // Last lines only, in the HUD corner, kept mounted so the lines keep coming
+        // Last lines only
         <div
           ref={chatRef}
           data-hud={game.toLowerCase()}

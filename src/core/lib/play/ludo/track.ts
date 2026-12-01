@@ -3,14 +3,14 @@ import { LUDO_CHAOS } from '@/declarations/play/ludo/chaos'
 import type { LudoMap } from '@/core/lib/play/ludo/maps'
 
 /**
- * Step of a pawn in its yard
+ * Step of pawn in yard
  * @type {number}
  */
 
 export const YARD_STEP = -1
 
 /**
- * Step of a pawn hidden from a screen
+ * Step of pawn hidden from screen
  * @type {number}
  */
 
@@ -26,9 +26,9 @@ export const HIDDEN_STEP = -9
 export const isHomeStep = (map: LudoMap, step: number): boolean => step >= map.goal
 
 /**
- * Point turned toward a corner, clockwise, cell units
+ * Point turned toward a corner
  * @param {LudoMap} map - Board
- * @param {LudoCell} point - Point, row then column
+ * @param {LudoCell} point - Point
  * @param {number} turns - Corner steps
  * @return {LudoCell} - Turned point
  */
@@ -53,21 +53,21 @@ export const squareOf = (map: LudoMap, corner: number, step: number): number =>
   (corner * map.quarter + step) % map.length
 
 /**
- * Steps a pawn shows while it walks from one step to another
+ * Steps pawn shows walking
  * @param {number} from - Step before
  * @param {number} to - Step after
- * @return {number[]} - Steps, the last one being the landing
+ * @return {number[]} - Steps
  */
 
 export const walkSteps = (from: number, to: number): number[] =>
   from <= YARD_STEP ? [to] : Array.from({ length: to - from }, (_, index) => from + index + 1)
 
 /**
- * Where a pawn stands as a place name, equal for pawns sharing a square
+ * Where pawn stands by place name
  * @param {LudoMap} map - Board
  * @param {number} corner - Pawn colour
  * @param {number} step - Pawn step
- * @return {string | null} - Place, null in the yard, the lane or at home
+ * @return {string | null} - Place
  */
 
 export const placeOf = (map: LudoMap, corner: number, step: number): string | null =>
@@ -83,7 +83,7 @@ export const placeOf = (map: LudoMap, corner: number, step: number): string | nu
 export const isOnTrack = (map: LudoMap, step: number): boolean => step >= 0 && step < map.lap
 
 /**
- * Where a pawn stands, cell units
+ * Where a pawn stands
  * @param {LudoMap} map - Board
  * @param {number} corner - Pawn colour
  * @param {number} step - Pawn step
@@ -100,7 +100,7 @@ export const pawnPoint = (map: LudoMap, corner: number, step: number, pawn: numb
 }
 
 /**
- * Stars with a pawn stopped on them, one bit per corner
+ * Stars with pawn stopped on them
  * @param {LudoMap} map - Board
  * @param {{ accountId: string, corner: number }[]} players - Colours on the board
  * @param {Record<string, number[]>} pawns - Steps on screen

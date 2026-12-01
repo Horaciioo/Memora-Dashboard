@@ -29,7 +29,7 @@ export const closingAt = (round: { endsAt: Date }): Date =>
   after(round.endsAt, BACCALAUREAT_SETTINGS.submitGraceSeconds)
 
 /**
- * Open the next round, countdown first
+ * Open the next round
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -49,7 +49,7 @@ export const openRound = async (
   // Last round played
   if (previous.length >= settings.rounds) return { changed: true, finished: true, deadline: null }
 
-  // The first letter waits for every screen to load
+  // First letter waits for screens loaded
   const count = previous.length === 0 ? openingEnd : countdownEnd
   const startsAt = count(new Date(), BACCALAUREAT_SETTINGS.countdownSeconds)
   const round = await prisma.baccalaureatRound.create({
@@ -102,14 +102,14 @@ export const writeAnswers = async (
     baccalaureatSettingsOf(session.settings).categories.map((entry) => entry.id)
   )
 
-  // Known categories, bounded words
+  // Known categories
   const answers = Object.entries(readBodyMap(raw, 'answers'))
     .filter(([category]) => known.has(category))
     .map(([category, word]) => ({
       category,
       word: word.trim().slice(0, BACCALAUREAT_SETTINGS.wordLength),
     }))
-  // Words too short do not count yet
+  // Words too short yet
   const isLong = (word: string) => word.length >= BACCALAUREAT_SETTINGS.minWordLength
   const filled = answers.filter((answer) => isLong(answer.word))
   const cleared = answers.filter((answer) => !isLong(answer.word)).map((answer) => answer.category)
@@ -129,11 +129,11 @@ export const writeAnswers = async (
     ),
   ])
 
-  // Drafts stay private, the table only hears a player finish or reopen
+  // Drafts stay private
   const count = await prisma.baccalaureatAnswer.count({ where })
   const changed = before >= known.size !== count >= known.size
 
-  // First one done stops the round on their behalf
+  // First done stops round for them
   const settings = baccalaureatSettingsOf(session.settings)
   if (changed && count >= known.size && settings.stop && settings.autoStop) {
     const stopped = await stopRound(round.id, accountId)
@@ -144,7 +144,7 @@ export const writeAnswers = async (
 }
 
 /**
- * Shout stop once every category is filled
+ * Shout stop when categories full
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
  * @return {Promise<EngineStep>} - Step
@@ -164,10 +164,10 @@ export const callStop = async (session: EngineSession, accountId: string): Promi
 }
 
 /**
- * End the clock of a round, first stop wins
+ * End the clock of a round
  * @param {string} roundId - Round
  * @param {string} accountId - Stopper
- * @return {Promise<EngineStep | null>} - Step, null when already stopped
+ * @return {Promise<EngineStep | null>} - Step
  */
 
 const stopRound = async (roundId: string, accountId: string): Promise<EngineStep | null> => {
@@ -181,9 +181,9 @@ const stopRound = async (roundId: string, accountId: string): Promise<EngineStep
 }
 
 /**
- * Close writing, open the review
+ * Close writing
  * @param {string} roundId - Round
- * @return {Promise<Date | null>} - Review end, null when already closed
+ * @return {Promise<Date | null>} - Review end
  */
 
 export const closeRound = async (roundId: string): Promise<Date | null> => {

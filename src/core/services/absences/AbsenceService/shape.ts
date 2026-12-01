@@ -28,7 +28,7 @@ export const absenceDay = (moment: Date = new Date()): Date =>
   new Date(`${instantToWall(moment, DEFAULT_ZONE).slice(0, 10)}T00:00:00.000Z`)
 
 /**
- * Approved absences over a window, partial ones included
+ * Approved absences over a window
  * @param {Date} [from] - Window start
  * @param {Date} [to] - Window end
  * @return {Prisma.AbsenceWhereInput} - Absence clause
@@ -44,7 +44,7 @@ export const coveringAbsenceFilter = (
 })
 
 /**
- * Absences taking a member off duty, a partial one never does
+ * Absences taking a member off duty
  * @param {Date} [from] - Window start
  * @param {Date} [to] - Window end
  * @return {Prisma.AbsenceWhereInput} - Absence clause
@@ -56,7 +56,7 @@ export const activeAbsenceFilter = (from?: Date, to?: Date): Prisma.AbsenceWhere
 })
 
 /**
- * Map an absence row to its display shape
+ * Map absence row to display shape
  * @param {Omit<AbsenceRow, 'account'>} row - Absence row with its reviewer
  * @param {string} memberName - Whose absence it is
  * @return {MemberAbsence} - List row
@@ -104,7 +104,7 @@ export const ABSENCE_FIELDS: FieldDefinition[] = [
     info: ABSENCE_FIELD_INFO.theme,
     options: ABSENCE_THEME_CHOICES.map(({ value, label }) => ({ value, label })),
   },
-  // Free text is kept for logistics only
+  // Free text kept for logistics only
   {
     name: 'reason',
     kind: 'textarea',

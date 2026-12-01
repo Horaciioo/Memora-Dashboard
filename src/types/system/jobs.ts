@@ -96,7 +96,7 @@ export interface JobRun {
 /**
  * Queue detail
  * @typedef {Object} JobOverview
- * @property {JobRun[]} runs - Latest runs, newest first
+ * @property {JobRun[]} runs - Latest runs
  * @property {number | null} nextRun - Epoch ms of the next schedule
  */
 

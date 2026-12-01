@@ -2,17 +2,17 @@ import type { OrgRole } from '@/declarations/academy/curriculum/types'
 import { COURSE_PANEL } from '@/declarations/ui/variants/courses/course/player'
 
 /**
- * Chart of who decides the Livecon, with the words said at each step
+ * Chart of who decides the Livecon
  * @type {Record<string, string>}
  */
 
 export const COURSE_ORG = {
   root: 'mx-auto flex w-full max-w-5xl flex-col items-center gap-5',
   canvas: 'relative aspect-[8/5] w-full',
-  // Panel of its own, when the chart is not inside the box of a subject
+  // Panel of its own
   canvasBox: `overflow-hidden ${COURSE_PANEL}`,
   lines: 'pointer-events-none absolute inset-0 size-full text-[var(--color-ink-subtle)]',
-  // Colour of a part, taken by its bubble too, a touch deeper toward the bottom right
+  // Colour of a part
   fill: 'bg-[linear-gradient(135deg,color-mix(in_srgb,var(--org-color)_85%,var(--color-media-shade)),color-mix(in_srgb,var(--org-color)_62%,var(--color-media-shade)))] text-[var(--color-on-media)]',
   node: 'absolute flex items-center justify-center rounded-[var(--radius-lg)] px-2 text-center text-sm leading-tight font-bold shadow-[var(--shadow-sm)] transition-shadow duration-[var(--motion-duration-slow)]',
   nodeLit: 'shadow-[0_0_0_3px_var(--color-surface),0_0_0_5px_var(--org-color),var(--shadow-md)]',
@@ -23,7 +23,7 @@ export const COURSE_ORG = {
 } as const
 
 /**
- * Colour of a part of the chart by its level of authority
+ * Colour of chart part by authority
  * @type {Record<string, string>}
  */
 

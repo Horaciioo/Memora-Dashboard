@@ -9,7 +9,7 @@ import type { WorkflowScopeName } from '@/utils/constants/organisation/workflow'
  * @property {string} ask - Button question
  * @property {string} href - Page holding the creation
  * @property {string[]} nudges - Lines dropped now & then
- * @property {ScenarioId} [scenario] - Guided talk the chat opens instead of the page
+ * @property {ScenarioId} [scenario] - Guided talk the chat opens
  */
 
 export interface AssistantOffer {

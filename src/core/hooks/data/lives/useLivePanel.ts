@@ -10,7 +10,7 @@ import type { SanctionPanelView } from '@/types/live/sanctions'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Sanctions panel of a live, reread while it runs so an edit reaches the suggestions
+ * Sanctions panel of a live
  * @param {SanctionPanelView | null} initial - Panel resolved server-side
  * @return {SanctionPanelView | null} - Latest panel
  */

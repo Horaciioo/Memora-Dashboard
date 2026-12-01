@@ -10,10 +10,10 @@ import { ConcordatPowers } from '@/utils/constants/games/concordat'
 
 const { annex } = CONCORDAT.victory
 
-// Tick since which a nation stays a dwarf, per game
+// Tick since which nation stays dwarf
 const dwarves = new WeakMap<ConcordatState, Map<number, number>>()
 
-// Strongest neighbour able to swallow a dwarf, zero when none
+// Strongest neighbour to swallow dwarf
 const absorberOf = (state: ConcordatState, dwarfId: number): number => {
   const dwarf = state.players[dwarfId - 1]
   let best = 0
@@ -30,7 +30,7 @@ const absorberOf = (state: ConcordatState, dwarfId: number): number => {
   return best
 }
 
-// All the land of the dwarves passes to their absorbers in one walk of the map, then they fall
+// Dwarf land passes to absorbers
 const swallow = (state: ConcordatState, pairs: Map<number, number>): void => {
   for (let tile = 0; tile < state.owner.length; tile++) {
     const absorber = pairs.get(state.owner[tile])
@@ -40,7 +40,7 @@ const swallow = (state: ConcordatState, pairs: Map<number, number>): void => {
 }
 
 /**
- * Small states that stay small are absorbed by the giant next door, the map keeps shrinking toward fewer actors
+ * Small states absorbed by giant
  * @param {ConcordatState} state - Game
  * @return {void}
  */
@@ -51,7 +51,7 @@ export const runAbsorption = (state: ConcordatState): void => {
 
   const since = dwarves.get(state) ?? new Map<number, number>()
   dwarves.set(state, since)
-  // The line to stay a state rises with the age of the game: the circle closes
+  // State rises with game age
   const line =
     landOf(state) * (annex.dwarfShare + (annex.dwarfEndShare - annex.dwarfShare) * rampOf(state))
   const pairs = new Map<number, number>()
@@ -72,9 +72,9 @@ export const runAbsorption = (state: ConcordatState): void => {
     since.set(player.id, first)
     if (state.tick - first < ticksOf(annex.seconds)) continue
 
-    // A few at a time, the map walk is the dear part
+    // A few at a time
     const absorber = pairs.size < annex.maxPerPass ? absorberOf(state, player.id) : 0
-    // No chains: one nation is never absorber & absorbed in the same pass
+    // No chains of absorption
     if (!absorber || pairs.has(absorber) || [...pairs.values()].includes(player.id)) continue
 
     pairs.set(player.id, absorber)

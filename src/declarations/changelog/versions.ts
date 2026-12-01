@@ -4,8 +4,7 @@ import { ROUTES } from '@/declarations/navigation'
 import { baseVersion, parseVersion } from '@/utils/format/domains/version'
 
 /**
- * What a member marks as read: the shown version while its note is being built, so each
- * snapshot announces itself again
+ * Version marked as read
  * @param {ChangelogRelease} release - Note
  * @return {string} - Read key
  */
@@ -17,7 +16,7 @@ export const releaseSeenKey = (release: ChangelogRelease): string => {
 }
 
 /**
- * Tell if a read mark already covers the version of a note, whatever its snapshot
+ * Read mark covers note version
  * @param {string | null} seen - Stored read mark
  * @param {ChangelogRelease} release - Note
  * @return {boolean} - Version already met

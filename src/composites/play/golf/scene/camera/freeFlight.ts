@@ -13,7 +13,7 @@ const look = new Vector3()
 const follow = new Vector3()
 
 /**
- * One frame of the free flight: held keys push, the box holds, the view blends in or out
+ * Free flight frame keys
  * @param {GolfRig} rig - Shared rig
  * @param {Camera} view - Camera
  * @param {number} delta - Seconds
@@ -28,7 +28,7 @@ export const flyFree = (
   framing: { distance: number; pitch: number }
 ): boolean => {
   const { free } = rig
-  // Takes off from where the view stands
+  // Takes off from view stand
   if (rig.isFree && free.mix === 0) free.position.copy(view.position)
   const goal = rig.isFree ? 1 : 0
   free.mix += (goal - free.mix) * Math.min(1, delta * freeCamera.blend)
@@ -46,7 +46,7 @@ export const flyFree = (
   free.velocity.lerp(wanted, Math.min(1, delta * freeCamera.accel))
   if (rig.isFree) clampFree(free.position.addScaledVector(free.velocity, delta), free.box)
 
-  // Same look as the follow view, so the switch never jumps
+  // Same look as the follow view
   look.set(
     Math.sin(rig.yaw) * Math.cos(rig.pitch),
     -Math.sin(rig.pitch),

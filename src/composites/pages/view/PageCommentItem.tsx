@@ -17,7 +17,7 @@ export interface PageCommentItemProps {
 }
 
 /**
- * One remark: author, time, text, its own gestures
+ * Remark author time text
  * @param {PageCommentItemProps} props - Comment & gestures
  * @return {JSX.Element}
  */

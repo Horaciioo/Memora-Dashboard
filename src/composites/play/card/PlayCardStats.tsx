@@ -3,7 +3,7 @@ import { PLAY_CARD } from '@/declarations/ui/variants'
 import type { PlayCardView } from '@/types/games/play/profile'
 
 /**
- * Three figures in one group, wins carry the win rate
+ * Three figures in one group
  * @param {Object} props - Stats
  * @param {PlayCardView} props.card - Player
  * @return {JSX.Element}

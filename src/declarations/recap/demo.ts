@@ -17,7 +17,7 @@ export const DEMO_PEOPLE: RecapPerson[] = [
 ]
 
 /**
- * One made-up movement, its moment given as hours before now
+ * One made-up movement
  * @typedef {Object} DemoMove
  * @property {RecapBeatName} beat - Kind of movement
  * @property {NotificationKindName} [alert] - Notification kind behind an alert
@@ -41,7 +41,7 @@ export interface DemoMove {
 }
 
 /**
- * Movements of the dev recap, one of each weight & each source
+ * Movements of the dev recap
  * @type {DemoMove[]}
  */
 

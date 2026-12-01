@@ -10,7 +10,7 @@ import type { SuspensSoundName } from '@/declarations/play'
 import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * Sound of what changed between two boards of the same round
+ * Sound of round board changes
  * @param {SuspensBoardView} before - Previous board
  * @param {SuspensBoardView} board - Current board
  * @return {SuspensSoundName | null} - Sound
@@ -26,7 +26,7 @@ const soundOf = (before: SuspensBoardView, board: SuspensBoardView): SuspensSoun
 }
 
 /**
- * Play the sounds of a Suspens game as the board moves
+ * Suspens sounds per move
  * @param {SuspensBoardView} board - Latest board
  * @return {void}
  */

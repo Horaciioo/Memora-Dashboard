@@ -20,7 +20,7 @@ export const POST = createProtectedRoute({
     })
     if (!event) throw notFound()
 
-    // The same people are not pinged twice in a row
+    // Same people not pinged twice
     const gap = ASSISTANT_SETTINGS.remindGapMinutes * 60_000
     const recent = await prisma.calendarEvent.count({
       where: { id: event.id, remindedAt: { gte: new Date(Date.now() - gap) } },

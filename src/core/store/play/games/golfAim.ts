@@ -3,9 +3,9 @@
 import { create } from 'zustand'
 
 /**
- * Golf aim store, read by the power gauge
+ * Golf aim store
  * @typedef {Object} GolfAimStore
- * @property {number | null} power - Pull, null when not aiming
+ * @property {number | null} power - Pull
  * @property {(power: number | null) => void} setPower - Set pull
  */
 

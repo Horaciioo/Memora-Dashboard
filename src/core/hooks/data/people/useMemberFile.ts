@@ -81,7 +81,7 @@ export const useMemberFile = (
         entityFeedback('note', 'created')
       )
 
-      // Pinned remarks always stay on top of the list
+      // Pinned remarks stay on top
       if (note) setNotes((current) => sortNotes([note, ...current]))
 
       return note !== null
@@ -161,7 +161,7 @@ export const useMemberFile = (
       if (!done) return
 
       setAbsences((current) => current.filter((entry) => entry.id !== id))
-      // Absent flag lives on the server summary
+      // Absent flag lives on server summary
       router.refresh()
     },
     [router, run]

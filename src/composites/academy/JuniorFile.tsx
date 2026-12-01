@@ -34,7 +34,7 @@ import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 import { SESSION_FILE_COPY } from '@/declarations/ui/copy'
 
 /**
- * Head, tabs & flows of the open junior
+ * Head
  * @param {Object} props - Component props
  * @param {ActivityEntry[]} props.activity - Journal entries
  * @return {JSX.Element}
@@ -45,7 +45,7 @@ const JuniorBody = ({ activity }: { activity: ActivityEntry[] }) => {
   const { junior } = file
   const closeFlow = () => setFlow(null)
 
-  // Memora offers to help with this Junior when the chat opens, never on one's own file
+  // Memora offers Junior help on open
   usePageFocus(
     junior.accountId !== can.viewerId && (can.manage || can.lead || can.writeNotes)
       ? { kind: 'junior', id: junior.id, label: junior.displayName }
@@ -155,7 +155,7 @@ export interface JuniorFileProps {
 /**
  * Individual follow-up file of one junior
  * @param {JuniorRows} rows - Rows resolved server-side
- * @param {JuniorSurroundings} surroundings - Promotion, timeline, periods, lives & courses
+ * @param {JuniorSurroundings} surroundings - Promotion
  * @param {JuniorFields} fields - Declarations of the forms
  * @param {JuniorRights} can - What the viewer may do
  * @param {ActivityEntry[]} activity - Journal entries

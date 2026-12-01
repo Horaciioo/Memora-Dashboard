@@ -1,11 +1,11 @@
 /**
  * Photograph behind a page banner
  * @typedef {Object} BannerScene
- * @property {string} image - Path of the optimised file in public/banners
+ * @property {string} image - Optimised file path in banners
  * @property {string} author - Photographer
  * @property {string} photo - Identifier of the photo on Unsplash
- * @property {string} hero - Two to six words laid under the title
- * @property {string} [position] - Where the crop sits on the picture
+ * @property {string} hero - Two to six words under title
+ * @property {string} [position] - Crop position on the picture
  */
 
 export interface BannerScene {

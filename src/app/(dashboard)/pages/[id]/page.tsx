@@ -11,7 +11,7 @@ import { BUTTON_STYLES, PAGE_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Name the tab after the page, only for who may read it
+ * Name the tab after the page
  * @param {Object} context - Route context
  * @param {Promise<{ id: string }>} context.params - Dynamic segments
  * @return {Promise<Metadata>} - Page metadata

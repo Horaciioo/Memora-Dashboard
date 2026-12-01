@@ -10,17 +10,17 @@ export interface GolfStageSpot {
 }
 
 /**
- * Balls carried from one hole to the next, shared inside the canvas
+ * Balls carried hole to hole
  * @typedef {Object} GolfStage
  */
 
 export interface GolfStage {
-  // Seconds since the hole closed, server clock
+  // Seconds since the hole closed
   seconds: number
   from: Map<string, GolfStageSpot>
   // Order of each hop
   ranks: Map<string, number>
-  // Next tee on the same map, none when the course changes
+  // Next tee on the same map
   to: GolfStageSpot | null
 }
 
@@ -38,9 +38,9 @@ const ease = (share: number): number => share * share * (3 - 2 * share)
 const clampShare = (share: number): number => Math.min(1, Math.max(0, share))
 
 /**
- * Ball spot at a moment of the sequence: rest, hop in place, arc to the next tee
+ * Ball spot per sequence moment
  * @param {GolfStageSpot} from - Spot when the hole closed
- * @param {GolfStageSpot | null} to - Next tee, none when the course changes
+ * @param {GolfStageSpot | null} to - Next tee
  * @param {number} seconds - Since the hole closed
  * @param {number} rank - Order of the hop
  * @return {GolfStageSpot} - Spot

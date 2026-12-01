@@ -22,7 +22,7 @@ export interface EndLiveButtonProps {
 }
 
 /**
- * Sidebar button closing the live for the whole team, after a confirmation
+ * Sidebar button closes live
  * @param {string} liveId - Live to close
  * @return {JSX.Element}
  */

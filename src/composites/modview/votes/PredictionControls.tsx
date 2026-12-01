@@ -9,7 +9,7 @@ import { MODVIEW_POLL } from '@/declarations/ui/variants'
 import type { LivePrediction } from '@/types/live/votes'
 
 /**
- * Step of the end of a prediction
+ * Prediction end step
  * @typedef {Object} PredictionStep
  */
 
@@ -24,7 +24,7 @@ export interface PredictionControlsProps {
 }
 
 /**
- * Close, resolve or refund a prediction, the two last ones asked twice
+ * Close
  * @param {PredictionControlsProps} props - Controls
  * @return {JSX.Element}
  */

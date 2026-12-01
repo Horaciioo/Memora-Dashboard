@@ -9,7 +9,7 @@ import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import { ChatHolds, ChatSources, LivePlatforms } from '@/utils/constants/live/lives'
 
 /**
- * Message with the channel it belongs to
+ * Message with its channel
  * @typedef {Object} StoredChat
  * @property {string} youtuberId - Creator
  * @property {string} liveId - Live
@@ -17,11 +17,11 @@ import { ChatHolds, ChatSources, LivePlatforms } from '@/utils/constants/live/li
 
 export type StoredChat = ChatRecord & { youtuberId: string; liveId: string }
 
-// Key of a message on its channel
+// Key of message on its channel
 const keyOf = (item: { youtuberId: string; externalId: string }): string =>
   `${item.youtuberId}:${item.externalId}`
 
-// Messages not stored yet, once each
+// Messages not stored yet
 const freshOnly = async (items: StoredChat[]): Promise<StoredChat[]> => {
   const known = await prisma.liveChatMessage.findMany({
     where: {
@@ -122,7 +122,7 @@ const batcher = (globalForChat.chatBatcher ??= createBatcher<StoredChat>({
 }))
 
 /**
- * Keep one chat message, written with the next batch
+ * Keep one chat message
  * @param {StoredChat} item - Message
  * @return {void}
  */
@@ -172,7 +172,7 @@ export const markChatDeleted = async (input: {
  * Settle a message the automod held
  * @param {string} youtuberId - Creator
  * @param {string} messageId - Message held
- * @param {boolean} isApproved - Released into the chat, else refused
+ * @param {boolean} isApproved - Released into the chat
  * @return {Promise<void>} - Settled
  */
 

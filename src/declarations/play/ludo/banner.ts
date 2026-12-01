@@ -1,19 +1,18 @@
 /**
- * Lacquered board of the Ludo hub, card & tile, seen in isometric
- * Board cells go 0 to 15 on both axes
+ * Lacquered board of the Ludo hub
  * @type {object}
  */
 
 export const LUDO_BANNER = {
   size: 15,
-  // Home corner of each colour: first cell & token
+  // Home corner cell & token
   homes: [
     { u: 0, v: 0, token: '--play-ludo-red' },
     { u: 9, v: 0, token: '--play-ludo-blue' },
     { u: 9, v: 9, token: '--play-ludo-yellow' },
     { u: 0, v: 9, token: '--play-ludo-green' },
   ],
-  // Cells the red pawn hops through, in board units
+  // Cells the red pawn hops through
   hops: [
     [6, 13],
     [6, 12],

@@ -9,7 +9,7 @@ import type { PlaySetupStyles } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Section title with its hint, a control on the right
+ * Section title with its hint
  * @param {Object} props - Section
  * @param {PlaySetupStyles} props.styles - Game classes
  * @param {string} props.title - Title
@@ -45,7 +45,7 @@ export const SetupSection = ({
 )
 
 /**
- * Minus, value, plus
+ * Minus
  * @param {Object} props - Stepper
  * @param {PlaySetupStyles} props.styles - Game classes
  * @param {number} props.value - Value
@@ -106,7 +106,7 @@ export const SetupStepper = ({
 }
 
 /**
- * Letter tiles, on or off, with all & none shortcuts
+ * Letter tiles
  * @param {Object} props - Letters
  * @param {PlaySetupStyles} props.styles - Game classes
  * @param {string[]} props.alphabet - Every letter
@@ -165,7 +165,7 @@ export const SetupLetters = ({
 }
 
 /**
- * One choice among a few, as chips
+ * One choice among a few
  * @param {Object} props - Chips
  * @param {PlaySetupStyles} props.styles - Game classes
  * @param {{ value: T, label: string, classes?: Object }[]} props.options - Choices
@@ -205,7 +205,7 @@ export const SetupChips = <T extends string | number>({
 )
 
 /**
- * Several choices among a few, as chips
+ * Several choices among a few
  * @param {Object} props - Chips
  * @param {PlaySetupStyles} props.styles - Game classes
  * @param {{ value: T, label: string }[]} props.options - Choices
@@ -249,7 +249,7 @@ export const SetupPicks = <T extends string>({
 )
 
 /**
- * One choice among a few, as picture tiles
+ * One choice among a few
  * @param {Object} props - Tiles
  * @param {PlaySetupStyles} props.styles - Game classes
  * @param {{ value: T, label: string, art: ReactNode }[]} props.options - Choices

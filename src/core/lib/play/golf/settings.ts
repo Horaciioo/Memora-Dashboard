@@ -14,24 +14,24 @@ import type { GolfModeName, GolfPowerName } from '@/utils/constants/games/play'
  */
 
 export interface GolfGameSettings {
-  // Course key, or random
+  // Course key
   course: string
   // Course drawn for a random game
   drawn?: string
   mode: GolfModeName
   // Maps of a tournament
   maps: number
-  // Courses of a tournament, drawn at the start
+  // Courses of a tournament
   plan?: string[]
-  // Plan already dealt on screen by the vote, kept at the start
+  // Plan dealt on screen by vote
   dealt?: boolean
   holes: number
   holeSeconds: number
   maxStrokes: number
-  // No stroke ceiling, the clock alone ends the hole
+  // No stroke ceiling
   unlimitedStrokes: boolean
   collisions: boolean
-  // Powers the orbs can give, none turns them off
+  // Powers the orbs can give
   powers: GolfPowerName[]
 }
 
@@ -42,7 +42,7 @@ const GOLF_RANGES = {
 }
 
 /**
- * Course known, the default otherwise
+ * Course known
  * @param {unknown} course - Asked course
  * @return {string} - Course key
  */
@@ -55,7 +55,7 @@ const courseOf = (course: unknown): string =>
       : GOLF_COURSES.keys[0]
 
 /**
- * Course choice known, random included
+ * Course choice known
  * @param {unknown} course - Asked course
  * @return {string} - Course key or random
  */
@@ -64,7 +64,7 @@ const choiceOf = (course: unknown): string =>
   course === GOLF_RANDOM_COURSE ? GOLF_RANDOM_COURSE : courseOf(course)
 
 /**
- * Holes a course offers, the longest course when random
+ * Holes a course offers
  * @param {string} course - Course choice
  * @return {{ min: number, max: number }} - Bounds
  */
@@ -91,7 +91,7 @@ export const playedCourse = (settings: GolfGameSettings): string =>
   courseOf(settings.course === GOLF_RANDOM_COURSE ? settings.drawn : settings.course)
 
 /**
- * Tournament courses, the chosen one first, never twice in a row
+ * Tournament courses
  * @param {string} first - Opening course
  * @param {number} maps - Maps to play
  * @param {() => number} random - Random source
@@ -111,7 +111,7 @@ const drawPlan = (first: string, maps: number, random: () => number): string[] =
 }
 
 /**
- * Settings with a course drawn for a random game, & the maps of a tournament
+ * Settings course for random game
  * @param {GolfGameSettings} settings - Game settings
  * @param {() => number} [random] - Random source
  * @return {GolfGameSettings} - Settings to play
@@ -137,7 +137,7 @@ export const drawCourse = (
 }
 
 /**
- * Course of a hole, the map it sits in for a tournament
+ * Course of a hole
  * @param {GolfGameSettings} settings - Game settings
  * @param {number} hole - Hole index
  * @return {string} - Course key
@@ -174,7 +174,7 @@ export const golfDefaults = (): GolfGameSettings => {
 }
 
 /**
- * Powers an orb can give, the ones needing collisions dropped without them
+ * Powers an orb can give
  * @param {GolfGameSettings} settings - Game settings
  * @return {GolfPowerName[]} - Draw pool
  */
@@ -185,7 +185,7 @@ export const drawPool = (
   settings.powers.filter((power) => settings.collisions || !GOLF_POWERS.get(power).needsCollisions)
 
 /**
- * Stored settings, typed
+ * Stored settings
  * @param {Prisma.JsonValue} stored - Stored settings
  * @return {GolfGameSettings} - Settings
  */
@@ -198,7 +198,7 @@ export const golfSettingsOf = (stored: Prisma.JsonValue): GolfGameSettings => {
 }
 
 /**
- * Holes played by a game, each map cut to its holes in a tournament
+ * Holes played by a game
  * @param {GolfGameSettings} settings - Game settings
  * @return {GolfHoleLayout[]} - Holes in order
  */
@@ -227,7 +227,7 @@ export const readGolfSettings = (
     clampToRange(readBodyInteger(raw, field), current[field], GOLF_RANGES[field])
 
   const maps = readBodyInteger(raw, 'maps')
-  // Known powers only, registry order
+  // Known powers only
   const asked = readBodyList(raw, 'powers')
   const settings: GolfGameSettings = {
     course,
@@ -250,7 +250,7 @@ export const readGolfSettings = (
 }
 
 /**
- * Stroke ceiling of a game, none when unlimited
+ * Stroke ceiling of a game
  * @param {GolfGameSettings} settings - Game settings
  * @return {number} - Ceiling
  */

@@ -48,7 +48,7 @@ export interface MemberModerationViewProps {
 }
 
 /**
- * Moderation of one member: time spent, then live by live, the detail on click
+ * Member moderation time per live
  * @param {View | null} view - History
  * @param {boolean} canOpenReports - Report links shown
  * @param {boolean} canDelete - Lives erased & their data corrected

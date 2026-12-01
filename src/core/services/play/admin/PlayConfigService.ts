@@ -11,7 +11,7 @@ import type { PlayConfigView } from '@/types/games/play/admin'
 import type { PlayGameName } from '@/utils/constants/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
 
-// Row stays read this long before the database is asked again
+// Row read this long before database
 const CACHE_MS = 3 * SECOND_MS
 
 // Row of the one settings record
@@ -20,7 +20,7 @@ const ROW = 'global'
 let cache: { at: number; value: PlayConfigView } | null = null
 
 /**
- * Settings, the defaults while the row is missing
+ * Settings
  * @return {Promise<PlayConfigView>} - Settings
  */
 
@@ -50,7 +50,7 @@ export const readPlayConfig = async (): Promise<PlayConfigView> => {
 }
 
 /**
- * Boolean of a body, missing when absent
+ * Boolean of a body
  * @param {unknown} value - Raw value
  * @param {string} field - Field name
  * @return {boolean | undefined}
@@ -65,7 +65,7 @@ const flagOf = (value: unknown, field: string): boolean | undefined => {
 }
 
 /**
- * Whole percent of a body inside the bounds
+ * Whole percent of body within bounds
  * @param {Record<string, unknown>} raw - Body
  * @param {string} field - Field name
  * @return {number | undefined}
@@ -82,7 +82,7 @@ const percentOf = (raw: Record<string, unknown>, field: string): number | undefi
 }
 
 /**
- * End date of a body, null to clear it
+ * End date of a body
  * @param {Record<string, unknown>} raw - Body
  * @param {string} field - Field name
  * @return {Date | null | undefined}
@@ -102,7 +102,7 @@ const dateOf = (raw: Record<string, unknown>, field: string): Date | null | unde
 }
 
 /**
- * Banner games of a body, known & distinct, five at most
+ * Banner games of a body
  * @param {Record<string, unknown>} raw - Body
  * @return {PlayGameName[] | undefined}
  */
@@ -120,7 +120,7 @@ const featuredOf = (raw: Record<string, unknown>): PlayGameName[] | undefined =>
 }
 
 /**
- * Change some settings, the ones absent from the body stay as they are
+ * Change some settings
  * @param {Record<string, unknown>} raw - Body
  * @param {string} actorId - Admin acting
  * @return {Promise<PlayConfigView>} - Settings now
@@ -164,7 +164,7 @@ export const updatePlayConfig = async (
 }
 
 /**
- * Open or close one game for every player
+ * Open or close game for players
  * @param {Record<string, unknown>} raw - Body with the game & its state
  * @param {string} actorId - Admin acting
  * @return {Promise<void>}

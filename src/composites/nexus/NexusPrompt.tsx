@@ -44,7 +44,7 @@ export const NexusPrompt = ({
 }: NexusPromptProps) => {
   const [text, setText] = useState(preset)
   const [cursor, setCursor] = useState(history.length)
-  // A lock empties the history under the cursor
+  // Lock empties history under cursor
   const position = Math.min(cursor, history.length)
   const [options, setOptions] = useState<string[]>([])
   const [search, setSearch] = useState<string | null>(null)

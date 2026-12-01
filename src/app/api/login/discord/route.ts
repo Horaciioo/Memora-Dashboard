@@ -14,7 +14,7 @@ import { AUTH_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
 import { signInFailure } from '@/declarations/access/signIn'
 
-// Query key carrying where the member wanted to land
+// Query key with member landing spot
 const RETURN_PARAM = 'suite'
 
 export const GET = createRedirectRoute({
@@ -22,12 +22,12 @@ export const GET = createRedirectRoute({
   descriptor: { summary: 'Start the Discord sign-in flow', tags: ['auth'] },
   onFailure: signInFailure,
   handler: async ({ query }) => {
-    // Only a same-origin path is ever followed back
+    // Only same-origin path followed back
     const handshake = createHandshake(query.get(RETURN_PARAM) ?? undefined)
 
     const cookieStore = await cookies()
 
-    // Tests skip Discord, "as" names the identity to play, a made-up one otherwise
+    // Tests skip Discord
     if (SKIPS_DISCORD && query.has('as')) {
       const identity = devIdentity(query.get('as'))
       const checkId = await checkIdentity(identity, await resolveDiscordAccount(identity))

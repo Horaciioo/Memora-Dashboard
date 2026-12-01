@@ -9,7 +9,7 @@ import type { FeedbackTitle } from '@/declarations/ui/copy'
 import type { FieldIssue } from '@/types/content/forms'
 
 /**
- * Shared mutation state of every domain hook
+ * Shared mutation state of hooks
  * @typedef {Object} MutationState
  * @property {boolean} isSaving - Request in flight
  * @property {FieldIssue[]} issues - Field rejections of the last attempt

@@ -11,7 +11,7 @@ import type { PlayProfileView } from '@/types/games/play/profile'
 const STALE_MS = 60000
 
 /**
- * Play profile of the signed-in member, none without Play access
+ * Play profile of the signed-in member
  * @return {PlayProfileView | null} - Profile
  */
 

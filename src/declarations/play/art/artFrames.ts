@@ -1,5 +1,5 @@
 /**
- * Frames a game illustration is cut to: upright card, wide launcher tile
+ * Game illustration frame upright card
  * @type {object}
  */
 

@@ -1,7 +1,7 @@
 import type { GolfEventKind } from '@/core/lib/play/golf/types'
 import type { GolfPowerName } from '@/utils/constants/games/play'
 
-// Sound folders, credits in CREDITS.md
+// Sound folders
 const EFFECTS = '/play/sons/effets'
 
 /**
@@ -39,7 +39,7 @@ export const GOLF_SOUNDS = {
   voteConfirm: `${EFFECTS}/vote-valide.mp3`,
   voteBack: `${EFFECTS}/vote-retour.mp3`,
   voteSwitch: `${EFFECTS}/vote-transition.mp3`,
-  // End of a hole, before the balls leave
+  // End of a hole
   stage: `${EFFECTS}/vote-transition.mp3`,
 } as const satisfies Record<Exclude<GolfEventKind, 'boost'>, string> & Record<string, string>
 

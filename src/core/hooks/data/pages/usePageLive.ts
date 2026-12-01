@@ -22,7 +22,7 @@ interface PageSignal {
 }
 
 /**
- * Follow a page: titles, discussion & save times land without a reload
+ * Follow page titles
  * @param {string} pageId - Page id
  * @param {(contentAt: string) => void} onSaved - Content written
  * @return {void}
@@ -37,19 +37,19 @@ export const usePageLive = (pageId: string, onSaved: (contentAt: string) => void
       void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.pageComments(pageId) })
     const meta = () => queueRefresh(() => router.refresh())
 
-    // Back from a drop, anything may have moved
+    // Back from a drop
     const handlers: Record<string, (signal: PageSignal) => void> = {
       [REALTIME_EVENTS.resync]: () => [comments, meta].forEach((handler) => handler()),
       [PAGE_STREAM_EVENTS.comments]: comments,
       [PAGE_STREAM_EVENTS.saved]: ({ contentAt }) => contentAt && onSaved(contentAt),
       [PAGE_STREAM_EVENTS.meta]: meta,
-      // Rights gone, the page reads again
+      // Rights gone
       [PAGE_STREAM_EVENTS.access]: meta,
     }
 
     return listenRealtime(PAGE_TOPICS.page(pageId), (event, data) => {
       const signal = (data ?? {}) as PageSignal
-      // What this tab wrote is on screen already
+      // What this tab wrote on screen
       if (signal.tab === TAB_ID) return
       handlers[event]?.(signal)
     })

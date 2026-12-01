@@ -2,7 +2,7 @@ import { COURSE_PANEL } from '@/declarations/ui/variants/courses/course/player'
 import { LAYER_CARD } from '@/declarations/ui/variants/courses/panelLesson/shared'
 
 /**
- * Panel window with factor cards fanning out over it
+ * Panel window with fanning factor cards
  * @type {Record<string, string>}
  */
 
@@ -17,7 +17,7 @@ export const COURSE_PANELSTACK = {
   bar: 'flex h-12 shrink-0 items-center gap-3 border-b border-[var(--color-border)] px-5 font-bold tracking-tight',
   barIcon: 'size-6 text-[var(--color-ink-accent)]',
   levelName: 'text-3xl font-bold tracking-tight',
-  // The page itself: its title, then offences by gravity
+  // Page itself title
   page: 'flex flex-col gap-6 p-5',
   groups: 'flex flex-col gap-4',
   cards: 'grid grid-cols-3 gap-3',
@@ -29,7 +29,7 @@ export const COURSE_PANELSTACK = {
   tierLit: 'translate-x-1 bg-[var(--color-brand-100)]',
   tierName: 'text-sm font-bold text-[var(--color-ink-subtle)]',
   measures: 'flex flex-wrap gap-1.5',
-  // Hidden: piled behind the window, shown: fanned out around it
+  // Hidden behind window
   card: `${LAYER_CARD} z-20 flex gap-3 p-4 md:absolute md:w-[23%]`,
   cardHidden: 'md:top-[32%] md:left-[34%] md:rotate-0 md:scale-90',
   cardShown:
@@ -38,7 +38,7 @@ export const COURSE_PANELSTACK = {
   cardIcon: 'size-7',
   cardLabel: 'text-base leading-tight font-bold',
   cardText: 'mt-1 text-sm leading-snug text-[var(--color-ink-subtle)]',
-  // Where each card lands beside the window: left column then right column
+  // Card landing beside window
   spots: [
     '[--x:0%] [--y:2%] [--r:-2deg]',
     '[--x:3%] [--y:35%] [--r:1.5deg]',

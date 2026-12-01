@@ -43,7 +43,7 @@ export const NOTIFICATION_KINDS = createEnumeration({
   AnnualSlotTaken: { id: 34, label: 'Créneau de bilan annuel pris' },
   AnnualReviewReminder: { id: 35, label: 'Bilan annuel à programmer' },
   AnnualSlotCancelled: { id: 36, label: 'Créneau de bilan annuel annulé' },
-  // Push sent from the settings, never stored as a notification
+  // Push sent from the settings
   PushTrial: { id: 37, label: 'Essai de notification' },
   CommentReplied: { id: 38, label: 'Réponse à un commentaire' },
   PimReferentAssigned: { id: 39, label: 'Junior attribué' },
@@ -60,7 +60,7 @@ export const NOTIFICATION_KINDS = createEnumeration({
 })
 
 /**
- * Kinds that still reach a member on leave
+ * Kinds reaching members on leave
  * @type {NotificationKindName[]}
  */
 

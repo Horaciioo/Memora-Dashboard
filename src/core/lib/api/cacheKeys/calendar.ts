@@ -4,14 +4,12 @@
  */
 
 export const CALENDAR_CACHE_KEYS = {
-  // Absences
   /**
    * Absences key
    * @return - Cache key
    */
 
   absences: () => 'absences',
-  // Calendar
   /**
    * Calendar key
    * @param from - Range start

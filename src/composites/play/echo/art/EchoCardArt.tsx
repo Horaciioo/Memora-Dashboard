@@ -4,7 +4,7 @@ import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 import { ECHO_BANNER } from '@/declarations/play/echo/banner'
 
 /**
- * Game card of Écho, the two lenses reframed
+ * Game card of Écho
  * @param {object} props - Frame
  * @return {JSX.Element}
  */

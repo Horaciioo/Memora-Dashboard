@@ -11,7 +11,7 @@ export const STATUS_STYLES = {
 } as const
 
 /**
- * Pastel fill of the accent, ink text
+ * Pastel fill of the accent
  * @type {string}
  */
 

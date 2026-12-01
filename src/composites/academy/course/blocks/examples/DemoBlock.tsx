@@ -25,7 +25,7 @@ const GESTURES: { act: 'delete' | 'warn' | 'timeout' | 'ban'; icon: IconName }[]
 ]
 
 /**
- * Tag a gesture leaves next to the viewer's name
+ * Viewer name gesture tag
  * @param {DemoStep} step - Step that played
  * @return {ReactNode} - Tag
  */
@@ -48,14 +48,13 @@ const tagOf = (step: DemoStep): ReactNode => {
 }
 
 /**
- * Guided tour of the moderator view: the chat, the toolbar & a coach who says what to do at each
- * step. A step lights the line it is about, plays the gesture on it & may drop a new line in
+ * Guided moderator view tour
  * @param {Object} props - Block
  * @return {JSX.Element}
  */
 
 export const DemoBlock = ({ block }: { block: DemoData }) => {
-  // -1 is the scene before any step
+  // -1 is scene before step
   const [at, setAt] = useState(-1)
   const CoachIcon = ICONS.spark
   const isDiscord = block.surface === 'discord'
@@ -65,7 +64,7 @@ export const DemoBlock = ({ block }: { block: DemoData }) => {
   const step = at >= 0 ? block.steps[at] : undefined
   const last = at === block.steps.length - 1
 
-  // Lines on screen: the opening ones plus what each played step says
+  // Lines on screen from played steps
   const lines: { line: ChatLine; origin: number | null }[] = [
     ...block.lines.map((line, index) => ({ line, origin: index })),
     ...played.flatMap((played_, index) =>

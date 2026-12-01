@@ -5,7 +5,7 @@
  * @property {string} event - Stream event name
  * @property {number} settleMs - Writes landing together send one signal
  * @property {ReadonlySet<string>} writes - Operations raising it
- * @property {Record<string, readonly string[] | true>} watched - Models raising it, true for any write, else the fields that matter
+ * @property {Record<string, readonly string[] | true>} watched - Models raising it
  */
 
 export interface ChangeSignal {
@@ -31,7 +31,7 @@ const WRITES = [
 ]
 
 /**
- * Access change signal, raised by any write that moves what a member can see
+ * Access change signal
  * @type {ChangeSignal}
  */
 
@@ -51,7 +51,7 @@ export const ACCESS_SIGNAL: ChangeSignal = {
 }
 
 /**
- * Logs signal, raised each time a fact is written to the journal
+ * Logs signal
  * @type {ChangeSignal}
  */
 
@@ -64,7 +64,7 @@ export const JOURNAL_SIGNAL: ChangeSignal = {
 }
 
 /**
- * Unban signal, raised by any write to a request or a link
+ * Unban signal
  * @type {ChangeSignal}
  */
 

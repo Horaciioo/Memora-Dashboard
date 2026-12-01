@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 /**
- * Horizontal pages that snap, the open one followed from the scroll
+ * Horizontal pages that snap
  * @param {number} initial - Page shown first
- * @return {Object} - Scroller ref, open page & a way to reach another
+ * @return {Object} - Scroller ref
  */
 
 export const useSnapPager = (initial: number) => {
@@ -13,7 +13,7 @@ export const useSnapPager = (initial: number) => {
   const [index, setIndex] = useState(initial)
   const latest = useRef(initial)
 
-  // First paint already on the right page
+  // First paint on right page
   useLayoutEffect(() => {
     const scroller = ref.current
     if (scroller) scroller.scrollLeft = initial * scroller.clientWidth
@@ -45,7 +45,7 @@ export const useSnapPager = (initial: number) => {
     scroller?.scrollTo({ left: page * scroller.clientWidth, behavior: 'smooth' })
   }, [])
 
-  // Land on a page at once, when the pages were shuffled under the open one
+  // Land on a page at once
   const jumpTo = useCallback((page: number) => {
     const scroller = ref.current
     if (scroller) scroller.scrollLeft = page * scroller.clientWidth

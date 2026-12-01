@@ -15,7 +15,7 @@ export interface MentionOption {
 }
 
 /**
- * Mention the viewer found on opening a record
+ * Viewer found on opening a record
  * @typedef {Object} MentionMark
  * @property {string | null} actorName - Who wrote the remark
  * @property {string} at - ISO moment the mention was raised

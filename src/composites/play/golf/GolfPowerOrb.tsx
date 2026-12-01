@@ -8,7 +8,7 @@ import { cn } from '@/utils/classnames'
 import type { GolfPowerName } from '@/utils/constants/games/play'
 
 /**
- * Orb of a power: its glyph on a cube tinted by the power
+ * Power orb cube tinted
  * @param {Object} props - Orb
  * @param {GolfPowerName} props.power - Power
  * @param {boolean} [props.hasKind] - Bonus or malus badge
@@ -47,7 +47,7 @@ export const GolfPowerOrb = ({
 }
 
 /**
- * Grey cube of a case holding nothing
+ * Grey cube of empty case
  * @param {Object} props - Cube
  * @param {string} [props.className] - Size
  * @return {JSX.Element}

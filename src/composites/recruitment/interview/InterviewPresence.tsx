@@ -17,7 +17,7 @@ export interface InterviewPresenceProps {
 }
 
 /**
- * Recruiters & observers in this interview, a click joins them
+ * Recruiters & observers in this interview
  * @param {InterviewPresenceProps} props - Interview & navigation
  * @return {JSX.Element | null}
  */

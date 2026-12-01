@@ -19,8 +19,8 @@ export interface PageCommentThreadProps {
 }
 
 /**
- * Root remark, its replies & a reply box
- * @param {PageCommentThreadProps} props - Thread, gestures, rights
+ * Root remark
+ * @param {PageCommentThreadProps} props - Thread
  * @return {JSX.Element}
  */
 

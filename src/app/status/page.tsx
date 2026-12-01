@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: STATUS_COPY.brand }
 export const dynamic = 'force-dynamic'
 
 /**
- * Status page, in the app for a member & bare for anyone else
+ * Status page
  * @return {Promise<JSX.Element>} - Status page
  */
 

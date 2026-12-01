@@ -13,7 +13,7 @@ import { CONCORDAT, CONCORDAT_TICKS_PER_SECOND } from '@/declarations/play/conco
 import { CONCORDAT_HUD } from '@/declarations/ui/variants'
 import { ConcordatIntents } from '@/utils/constants/games/concordat'
 
-// Ticks an offer lasts, the bar drains over it
+// Ticks an offer lasts
 const OFFER_TICKS = CONCORDAT.diplomacy.offerSeconds * CONCORDAT_TICKS_PER_SECOND
 
 export interface ConcordatOffersProps {
@@ -23,7 +23,7 @@ export interface ConcordatOffersProps {
 }
 
 /**
- * Proposals waiting for me, a card each on the right with accept & refuse
+ * Proposals waiting for me
  * @param {ConcordatOffersProps} props - Game
  * @return {JSX.Element | null}
  */

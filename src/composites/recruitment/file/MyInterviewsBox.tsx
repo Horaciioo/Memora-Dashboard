@@ -32,7 +32,7 @@ export interface MyInterviewsBoxProps {
 }
 
 /**
- * Interviews of the viewer, by status then by time
+ * Interviews of the viewer
  * @param {MyInterviewsBoxProps} props - Seat & interviews
  * @return {JSX.Element}
  */
@@ -43,7 +43,7 @@ export const MyInterviewsBox = ({ title, empty, seat, candidates, now }: MyInter
   const startInterview = useStartInterview()
   const isLead = seat === 'recruiters'
   const label = isLead ? RECRUITMENT_COPY.openQuestionnaire : RECRUITMENT_COPY.joinObservation
-  // Leads start the questionnaire, observers join it
+  // Leads start the questionnaire
   const open = (candidateId: string) =>
     isLead
       ? startInterview(candidateId)
@@ -75,7 +75,7 @@ export const MyInterviewsBox = ({ title, empty, seat, candidates, now }: MyInter
     }
   }
 
-  // One heading per status, interviews in time order under each
+  // One heading per status
   const groups: RowListGroup[] = detail.outcomes
     .map((outcome) => ({
       id: outcome.id,

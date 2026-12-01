@@ -14,7 +14,7 @@ import { NEXUS_COMMAND_LIST } from '@/declarations/nexus/commands'
 import { APP_ENVIRONMENT } from '@/declarations/system/infrastructure/environments'
 
 /**
- * Commands loaded once, a broken declaration stops here
+ * Commands loaded once
  * @type {CommandRegistry}
  */
 

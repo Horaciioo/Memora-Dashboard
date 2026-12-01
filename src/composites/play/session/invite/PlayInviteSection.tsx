@@ -9,7 +9,7 @@ import type { PlayInviteCandidate } from '@/types/games/play/chat'
 import { cn } from '@/utils/classnames'
 
 export interface PlayInviteSectionProps {
-  // Heading, none for a flat result list
+  // Heading
   title?: string
   people: PlayInviteCandidate[]
   // Already invited
@@ -18,7 +18,7 @@ export interface PlayInviteSectionProps {
 }
 
 /**
- * Titled list of members, one tap invites
+ * Titled list of members
  * @param {PlayInviteSectionProps} props - People & sent invitations
  * @return {JSX.Element | null}
  */

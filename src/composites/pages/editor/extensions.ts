@@ -73,11 +73,11 @@ export const pasteMarkdown = (editor: Editor, event: ClipboardEvent): boolean =>
   return true
 }
 
-// Empty but laid out, PeerCarets reads its place
+// Empty but laid out
 const caretAnchor = (): HTMLElement => document.createElement('span')
 
 /**
- * Browser extensions of the page editor, bound to its shared document
+ * Browser extensions of the page editor
  * @param {SharedDoc} shared - Document & carets
  * @param {{ name: string, image: string | null, tint: number }} user - Who types here
  * @return {AnyExtension[]} - Extensions

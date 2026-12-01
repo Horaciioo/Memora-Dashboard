@@ -38,7 +38,7 @@ const readCredential = (accountId: string) =>
 export const readTwoFactorState = cache(async (accountId: string): Promise<TwoFactorState> => {
   const credential = await readCredential(accountId)
 
-  // A credential still waiting for its first code does not count as enrolled
+  // Credential awaiting first code not enrolled
   if (!credential || !credential.confirmedAt) {
     return { isEnrolled: false, confirmedAt: null, recoveryCodesLeft: 0 }
   }
@@ -68,7 +68,7 @@ export const startEnrolment = async (member: {
 }): Promise<TwoFactorEnrolment> => {
   const existing = await readCredential(member.id)
 
-  // A confirmed credential is never silently overwritten
+  // Confirmed credential never overwritten
   if (existing?.confirmedAt) throw forbidden()
 
   const secret = createSecret()
@@ -80,7 +80,7 @@ export const startEnrolment = async (member: {
     create: { accountId: member.id, secret: encryptSecret(secret) },
   })
 
-  // The clear codes are handed over once
+  // Clear codes handed over once
   await prisma.$transaction([
     prisma.twoFactorRecoveryCode.deleteMany({ where: { credentialId: credential.id } }),
     prisma.twoFactorRecoveryCode.createMany({
@@ -143,7 +143,7 @@ export const assertCode = async (accountId: string, code: string): Promise<void>
     credential.lastStep ? Number(credential.lastStep) : undefined
   )
 
-  // A step is spent once, even concurrently
+  // A step is spent once
   if (step !== null) {
     const { count } = await prisma.twoFactorCredential.updateMany({
       where: {
@@ -176,7 +176,7 @@ export const confirmEnrolment = async (
   if (!credential) throw notFound()
   if (credential.confirmedAt) throw forbidden()
 
-  // An enrolment left hanging past its window is not confirmable any more
+  // Enrolment past window not confirmable
   const opened = credential.updatedAt.getTime()
   const expired = opened + TWO_FACTOR_SETTINGS.enrolmentMinutes * MINUTE_MS < Date.now()
   if (expired) throw invalidInput([{ field: 'code', message: TWO_FACTOR_COPY.enrolmentExpired }])
@@ -201,7 +201,7 @@ export const dropEnrolment = async (accountId: string, code: string): Promise<vo
   await assertCode(accountId, code)
   await prisma.twoFactorCredential.deleteMany({ where: { accountId } })
 
-  // Nothing stays unsealed once the factor that opened it is gone
+  // Nothing unsealed after factor gone
   await prisma.session.updateMany({ where: { accountId }, data: { unsealedAt: null } })
 }
 

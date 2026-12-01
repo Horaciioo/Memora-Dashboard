@@ -7,14 +7,14 @@ import { NEST_QUOTE } from '@/declarations/ui/nest'
 
 export const CHANGELOG_BOARD = {
   page: 'max-w-4xl',
-  // Version & day, read under the banner title
+  // Version & day
   meta: 'flex flex-wrap items-baseline gap-x-3',
   version: 'text-xs font-bold tracking-wide uppercase tabular-nums',
   date: 'text-xs font-semibold',
-  // Build in use, closing the page
+  // Build in use
   running:
     'text-center font-[family-name:var(--font-mono)] text-micro tracking-wide text-[var(--color-ink-subtle)] uppercase',
-  // Description box: lead, why, then one figure per category
+  // Description box lead & figures
   lead: 'text-lg font-semibold tracking-tight sm:text-xl',
   description: 'text-body leading-relaxed text-[var(--color-ink-subtle)]',
   descriptionBody: 'flex flex-col gap-4',
@@ -24,7 +24,7 @@ export const CHANGELOG_BOARD = {
   figureValue: 'text-3xl leading-none font-bold tabular-nums',
   figureLabel: 'text-micro font-bold tracking-wide text-[var(--color-ink-subtle)] uppercase',
   blocks: 'flex flex-col gap-10',
-  // Pages of a category inside its card, apart by a hairline
+  // Category pages inside card
   groups: 'divide-y divide-[var(--color-border)]',
   group: 'flex flex-col gap-2.5 py-5 first:pt-0 last:pb-0',
   groupTitle: 'text-xs font-bold tracking-wide text-[var(--color-ink-subtle)] uppercase',
@@ -58,7 +58,7 @@ export const CHANGELOG_BOARD = {
 
 export const RELEASE_NOTICE = {
   wrap: 'relative',
-  // Room above for the point, flush with the shortcut row
+  // Room above for the point
   wrapPointed: 'mx-4 pt-3 pb-1',
   // The ^ aimed at the shortcut box
   caret:

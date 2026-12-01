@@ -17,7 +17,7 @@ import { toEntryData } from '@/core/services/calendar/CalendarService/entryData'
 import { ENTRY_SHAPE, toEntry } from '@/core/services/calendar/CalendarService/reads'
 
 /**
- * Fill what a form left blank with what its template already declares
+ * Fill blank form with template values
  * @param {ReturnType<typeof toEntryData>} data - Payload read off the form
  * @return {Promise<ReturnType<typeof toEntryData>>} - Payload the template completed
  */
@@ -25,12 +25,12 @@ import { ENTRY_SHAPE, toEntry } from '@/core/services/calendar/CalendarService/r
 export const applyTemplate = async (data: ReturnType<typeof toEntryData>) => {
   const filled = await fillFromTemplate(data)
 
-  // A whole day starts at midnight & ends at the last minute
+  // Whole day midnight to last minute
   return filled.allDay ? { ...filled, ...wholeDays(filled.startsAt, filled.endsAt) } : filled
 }
 
 /**
- * Who a model that always calls the roll convenes
+ * Who model always calls roll convenes
  * @param {string | null} templateId - Model of the entry
  * @param {string | null} youtuberId - Creator it is posted for
  * @return {Promise<RosterAudience>} - Convened audience
@@ -43,7 +43,7 @@ export const templateAudience = async (
   const template = templateId
     ? await prisma.eventTemplate.findUnique({ where: { id: templateId } })
     : null
-  // An interview with responsables convenes them too
+  // Interview with responsables convenes them
   if (template?.purpose) return { includeLeadership: true }
   if (!template?.rollCall) return {}
 
@@ -55,7 +55,7 @@ export const templateAudience = async (
 }
 
 /**
- * Fill the blanks of a payload from its template
+ * Fill payload blanks from template
  * @param {ReturnType<typeof toEntryData>} data - Payload read off the form
  * @return {Promise<ReturnType<typeof toEntryData>>} - Payload the template completed
  */
@@ -68,7 +68,7 @@ const fillFromTemplate = async (data: ReturnType<typeof toEntryData>) => {
 
   const allDay = data.allDay || template.allDay
 
-  // A team meeting is shown to the team of the creator for its function
+  // Team meeting shown to creator team
   const team =
     template.functionName && data.youtuberId
       ? await prisma.team.findFirst({
@@ -97,18 +97,18 @@ const fillFromTemplate = async (data: ReturnType<typeof toEntryData>) => {
       visibility: EventVisibilities.Team,
       audienceTeamId: team.id,
       audienceSessionId: null,
-      // Run by a lead of the team when nobody was named
+      // Team lead runs when none named
       accountId: data.accountId ?? team.leads[0]?.accountId ?? null,
     }),
   }
 }
 
 /**
- * Open a series of annual review slots & hand them back with the message to show
+ * Open annual review slot series
  * @param {string} templateId - Annual reviews model
  * @param {FormValues} values - Parsed body
  * @param {string} ownerId - Responsable opening it
- * @return {Promise<CalendarEntry>} - First slot, the others in `siblings`
+ * @return {Promise<CalendarEntry>} - First slot
  */
 
 export const openSeries = async (
@@ -116,7 +116,7 @@ export const openSeries = async (
   values: FormValues,
   ownerId: string
 ): Promise<CalendarEntry> => {
-  // Days & hours come from their own fields
+  // Days & hours from own fields
   const [firstDay, lastDay] = readList(values, 'slotDays')
   const from = readText(values, 'slotFrom')
   const to = readText(values, 'slotTo')
@@ -141,7 +141,7 @@ export const openSeries = async (
     orderBy: { startsAt: 'asc' },
     include: ENTRY_SHAPE,
   })
-  // The period leads, its slots follow
+  // The period leads
   const ordered = [...rows].sort(
     (left, right) =>
       Number(right.kind === CalendarKinds.Period) - Number(left.kind === CalendarKinds.Period)

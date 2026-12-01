@@ -12,10 +12,10 @@ interface Box {
 }
 
 /**
- * Pill gliding behind the open item of a strip, in both directions
+ * Pill gliding behind open strip item
  * @param {string} value - Open item key
  * @param {string} [layout] - Changes when the items move
- * @return {Object} - Refs for the strip, its items & the pill
+ * @return {Object} - Refs for the strip
  */
 
 export const useGlidePill = (value: string, layout = '') => {
@@ -51,7 +51,7 @@ export const useGlidePill = (value: string, layout = '') => {
 
     if (!from || prefersReducedMotion()) place(end, 0)
     else {
-      // Start where the pill stood, then move once that is painted
+      // Start where the pill stood
       place(from, 0)
       void pill.offsetWidth
       place(end, glideDurationMs())

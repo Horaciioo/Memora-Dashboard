@@ -25,7 +25,7 @@ const { skin } = bumper
 const FLAT: [number, number, number] = [-Math.PI / 2, 0, 0]
 
 /**
- * Turned profile, points as radius & height factors
+ * Turned profile
  * @param {readonly (readonly [number, number])[]} points - Profile
  * @param {number} radius - Bumper radius
  * @param {number} height - Bumper height
@@ -38,7 +38,7 @@ const turned = (points: readonly (readonly [number, number])[], radius: number, 
     bumper.segments
   )
 
-// Back-out rise, overshooting the height
+// Back-out rise
 const riseOf = (progress: number): number => {
   const shifted = progress - 1
 
@@ -83,7 +83,7 @@ export interface GolfBumperProps {
   color: GolfPaint['bumper']
   paint: GolfPaint
   motionRef: RefObject<GolfMotion>
-  // Course spot, none when carried by a ball
+  // Course spot
   spot?: { x: number; z: number; hole: GolfHole }
   height?: number
   // Owner pictured in the tray
@@ -92,7 +92,7 @@ export interface GolfBumperProps {
 }
 
 /**
- * Flat bumper: straight puck, bounce band, sunk tray holding the owner avatar, hearts below, rising from the ground
+ * Flat bumper puck & avatar
  * @param {GolfBumperProps} props - Bumper
  * @return {JSX.Element}
  */
@@ -111,7 +111,7 @@ export const GolfBumper = ({
   const body = useRef<Group>(null)
   const glows = useRef<(MeshStandardMaterial | null)[]>([])
   const bornAt = useRef<number | null>(null)
-  // Foot on the lowest floor, the cap rising with the slope
+  // Foot on the lowest floor
   const foot = useMemo(
     () => (spot ? footing(spot.hole, spot, radius) : { low: 0, rise: 0 }),
     [spot, radius]
@@ -149,7 +149,7 @@ export const GolfBumper = ({
     const rise = isReduced ? 1 : riseOf(Math.min(1, (now - bornAt.current) / bumper.riseMs))
     const hitAt = motionRef.current.pulses.get(id)
     const age = hitAt === undefined ? Infinity : now - hitAt
-    // Fading bounce, wide then squashed
+    // Fading bounce
     const fade = age < bumper.pulseMs ? 1 - age / bumper.pulseMs : 0
     const bounce = fade ? Math.cos((age / bumper.pulseMs) * Math.PI * bumper.bounces) * fade : 0
     const swell = 1 + bumper.pulse * bounce
@@ -197,7 +197,7 @@ export const GolfBumper = ({
             roughness={bumper.roughness}
           />
         </mesh>
-        {/* Tray rim in the owner colour, avatar laid flat inside */}
+        {/* Tray rim in the owner colour */}
         {isOwned && (
           <>
             <mesh position={[0, skin.tray.up * total, 0]} rotation={FLAT}>

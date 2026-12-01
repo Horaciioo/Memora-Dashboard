@@ -14,7 +14,7 @@ import { cn } from '@/utils/classnames'
 
 const tint = (token: string) => ({ style: { fill: `var(${token})` } })
 
-// Pictogram of each logo key, drawn on a 64 grid
+// Pictogram of each logo key
 const MARKS: Record<string, ReactNode> = {
   playBomb: (
     <>
@@ -63,7 +63,7 @@ const MARKS: Record<string, ReactNode> = {
   ...DIRECTION_MARKS,
 }
 
-// Logos drawn bare, without their tile
+// Logos drawn bare
 const BARE = new Set([
   'playBaccalaureat',
   'playBomb',
@@ -98,7 +98,7 @@ export interface PlayGameLogoProps {
 
 /**
  * Logo tile of a game
- * @param {PlayGameLogoProps} props - Game, secrecy & size
+ * @param {PlayGameLogoProps} props - Game
  * @return {JSX.Element}
  */
 

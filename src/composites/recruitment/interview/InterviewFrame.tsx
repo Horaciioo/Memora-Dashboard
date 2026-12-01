@@ -6,7 +6,7 @@ import { TOUR_SETTINGS } from '@/declarations/configurations/settings'
 import { QUESTIONNAIRE_COPY } from '@/declarations/recruitment/questionnaireCopy'
 import { INTERVIEW, TOUR_CHAT } from '@/declarations/ui/variants'
 
-// Geometry of the portrait & of the window, as the welcome chat does it
+// Portrait & window geometry
 const FRAME_VARS = {
   '--tour-inset': `${TOUR_SETTINGS.paneInsetPx}px`,
   '--tour-photo': `calc((100vw - ${TOUR_SETTINGS.paneInsetPx * 3}px) * ${TOUR_SETTINGS.photoSharePercent / 100})`,
@@ -15,19 +15,19 @@ const FRAME_VARS = {
 export interface InterviewFrameProps {
   portrait: string | null
   caption: string
-  // Mark of the creator, the name stands in without it
+  // Mark of the creator
   logo?: string | null
-  // Wording of the part, at the foot of the banner
+  // Wording of the part
   header?: ReactNode
   children: ReactNode
 }
 
 /**
- * Creator portrait on the left, title on the tab between, the content in the window
+ * Creator portrait on the left
  * @param {string | null} portrait - Banner or logo of the creator
  * @param {string} caption - Creator name over the portrait
- * @param {string | null} [logo] - Creator mark, top left
- * @param {ReactNode} [header] - Part wording over the foot of the banner
+ * @param {string | null} [logo] - Creator mark
+ * @param {ReactNode} [header] - Wording over banner foot
  * @param {ReactNode} children - Window content
  * @return {JSX.Element}
  */

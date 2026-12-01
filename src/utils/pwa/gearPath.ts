@@ -11,7 +11,7 @@ export interface GearSpec {
   // Tooth left out
   missing: number
   fill: string
-  // Zigzag drawn from the hole to the rim
+  // Zigzag drawn from hole to rim
   crack: string
 }
 
@@ -19,7 +19,7 @@ const point = (angle: number, radius: number) =>
   `${(Math.cos(angle) * radius).toFixed(2)} ${(Math.sin(angle) * radius).toFixed(2)}`
 
 /**
- * Outline of a toothed wheel with a centre hole
+ * Outline of a toothed wheel
  * @param {GearSpec} gear - Shape
  * @return {string} - SVG path data
  */

@@ -10,7 +10,7 @@ export const SEAL_BLOCK = {
     'h-6 w-24 shrink-0 text-[var(--color-ink-subtle)] transition-colors group-hover:text-[var(--color-ink-accent)]',
   chain: 'opacity-60 transition-opacity duration-[var(--motion-duration-panel)]',
   chainOpen: 'opacity-20',
-  // Each half slides away from the lock once the shackle lets go
+  // Lock halves slide away
   chainSide: 'transition-transform duration-[var(--motion-duration-panel)]',
   chainSlackLeft: '-translate-x-[3px]',
   chainSlackRight: 'translate-x-[3px]',

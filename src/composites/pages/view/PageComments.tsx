@@ -21,7 +21,7 @@ export interface PageCommentsProps {
 }
 
 /**
- * Discussion rail floating beside a page, folded to its icon
+ * Discussion rail floating beside a page
  * @param {PageCommentsProps} props - Page & rights
  * @return {JSX.Element | null}
  */

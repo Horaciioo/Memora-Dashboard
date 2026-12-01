@@ -36,7 +36,7 @@ export const VIEWER_COMMENT_FIELDS: FieldDefinition[] = [
 ]
 
 /**
- * Creator & platform of a live in the perimeter
+ * Creator & platform in perimeter
  * @param {string} liveId - Live
  * @param {AccessScope} scope - Reader perimeter
  * @return {Promise<{ youtuberId: string, platform: 'TWITCH' | 'YOUTUBE' }>} - Channel
@@ -67,7 +67,7 @@ const toComment = (row: {
 })
 
 /**
- * Comments kept on a viewer of the creator's channel
+ * Comments on viewer of creator channel
  * @param {string} liveId - Live the card opens on
  * @param {string} viewerId - Platform user identifier
  * @param {AccessScope} scope - Reader perimeter
@@ -110,7 +110,7 @@ export const addViewerComment = async (input: {
   scope: AccessScope
 }): Promise<ViewerComment> => {
   const channel = await channelOf(input.liveId, input.scope)
-  // On Twitch the login comes from Twitch, never from the browser
+  // On Twitch login comes from Twitch
   const login =
     channel.platform === LivePlatforms.Twitch
       ? (await findTwitchUser(input.viewerId, 'id').catch(() => null))?.login
@@ -131,7 +131,7 @@ export const addViewerComment = async (input: {
 }
 
 /**
- * Notes left on the creator's viewers while a live ran
+ * Notes on live viewers
  * @param {Object} live - Channel & span of the live
  * @param {string} live.youtuberId - Creator
  * @param {'TWITCH' | 'YOUTUBE'} live.platform - Platform

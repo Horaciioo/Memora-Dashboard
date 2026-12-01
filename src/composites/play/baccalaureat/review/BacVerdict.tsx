@@ -3,7 +3,7 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BAC_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Glyph, tone & name of each verdict
+// Glyph
 const VERDICTS = {
   yes: { icon: 'playTick', tone: BAC_BOARD.verdictYes, label: BAC_BOARD_COPY.accepted },
   no: { icon: 'playClose', tone: BAC_BOARD.verdictNo, label: BAC_BOARD_COPY.refused },
@@ -15,7 +15,7 @@ export type BacVerdictKind = keyof typeof VERDICTS
 /**
  * Check or cross of a word
  * @param {Object} props - Verdict
- * @param {BacVerdictKind} props.kind - Check, cross or undecided
+ * @param {BacVerdictKind} props.kind - Check
  * @return {JSX.Element}
  */
 

@@ -9,7 +9,7 @@ import type { BanView } from '@/types/organisation/recruitment'
 const BAN_INCLUDE = { session: { select: { name: true } } } as const
 
 /**
- * Map a ban row to its view
+ * Map ban row to its view
  * @param {object} row - Ban row with its session
  * @return {BanView} - Ban card
  */
@@ -76,7 +76,7 @@ export const assertNotBanned = async (discordId: string): Promise<void> => {
 }
 
 /**
- * Bar an identifier from the new sessions
+ * Bar identifier from new sessions
  * @param {Object} input - Decision
  * @param {string} input.discordId - Identifier barred
  * @param {string | null} input.sessionId - Session the decision is taken on
@@ -96,7 +96,7 @@ export const banIdentifier = async ({
   reason: string | null
   actorId: string
 }): Promise<BanView> => {
-  // Name kept in case the candidacy is purged
+  // Name kept in case candidacy purged
   const [member, candidacy] = await Promise.all([
     prisma.account.findUnique({ where: { discordId }, select: { displayName: true } }),
     prisma.recruitmentCandidate.findFirst({
@@ -119,7 +119,7 @@ export const banIdentifier = async ({
 }
 
 /**
- * Let an identifier join the sessions again
+ * Let identifier join sessions again
  * @param {string} discordId - Identifier freed
  * @return {Promise<BanView>} - Ban that was lifted
  */
@@ -128,10 +128,10 @@ export const liftBan = async (discordId: string): Promise<BanView> =>
   toBan(await prisma.recruitmentBan.delete({ where: { discordId }, include: BAN_INCLUDE }))
 
 /**
- * Keep the file of a barred candidate to the responsables & above
+ * Keep barred candidate file to managers
  * @param {string} candidateId - Candidate identifier
  * @param {boolean} canManage - Viewer is a responsable or above
- * @return {Promise<void>} - Resolves when the file may be changed
+ * @return {Promise<void>} - Resolves when file may change
  */
 
 export const assertFileOpen = async (candidateId: string, canManage: boolean): Promise<void> => {

@@ -127,13 +127,13 @@ const baseState = (live: LiveView): ModViewState => ({
   liveStartedAt: live.startedAt,
 })
 
-// Moderators confirmed lately, by seat
+// Moderators confirmed lately
 const moderatorCache = new Map<string, number>()
 
 /**
- * Make room in a cache: expired entries go, then the oldest
+ * Make room in cache
  * @param {Map<string, V>} cache - Cache
- * @param {(value: V) => number} expiry - When an entry expires, epoch ms
+ * @param {(value: V) => number} expiry - When an entry expires
  * @return {void}
  */
 
@@ -149,7 +149,7 @@ const pruneCache = <V>(cache: Map<string, V>, expiry: (value: V) => number): voi
 }
 
 /**
- * Seat of a member on a channel
+ * Seat of member on channel
  * @typedef {Object} SeatFound
  * @property {TwitchSeat} seat - Token & channel
  * @property {string | null} login - Channel login
@@ -163,7 +163,7 @@ interface SeatFound {
 }
 
 /**
- * The viewer's seat on the live's channel
+ * Viewer seat on live channel
  * @param {string} viewerId - Member
  * @param {string} youtuberId - Creator
  * @return {Promise<SeatFound | { notice: string }>} - Seat or notice
@@ -194,7 +194,7 @@ const seatOf = async (
 /**
  * Seconds until Twitch takes calls again
  * @param {PlatformError} error - Rate limit refusal
- * @return {number} - Wait, the setting when Twitch gave none
+ * @return {number} - Wait
  */
 
 const retryAfter = (error: PlatformError): number =>
@@ -203,7 +203,7 @@ const retryAfter = (error: PlatformError): number =>
     : LIVE_SETTINGS.rateLimitRetrySeconds
 
 /**
- * Translate a Twitch refusal into what the member reads
+ * Translate Twitch refusal for member
  * @param {unknown} error - Failure
  * @param {string} viewerId - Member who acted
  * @return {Promise<AppError>} - Error to answer
@@ -230,7 +230,7 @@ const translateRefusal = async (error: unknown, viewerId: string): Promise<AppEr
 
 /**
  * Notice shown to a paused member
- * @param {string} endsAt - Last moment of the pause, ISO
+ * @param {string} endsAt - Last moment of the pause
  * @return {string} - Sentence
  */
 
@@ -238,12 +238,12 @@ const suspensionNotice = (endsAt: string): string =>
   MEMBER_ADMIN_COPY.suspendedNotice.replace('{date}', formatDay(endsAt))
 
 /**
- * Whether the viewer may enter this live's Mod View: a Twitch moderator of the channel
+ * Whether viewer may enter Mod View
  * @param {string} viewerId - Member
  * @param {Object} live - Live
  * @param {string} live.platform - Platform
  * @param {{ id: string }} live.youtuber - Creator
- * @return {Promise<{ allowed: true, found: SeatFound | null } | { allowed: false, notice: string }>} - Verdict, with the seat it read
+ * @return {Promise<{ allowed: true, found: SeatFound | null } | { allowed: false, notice: string }>} - Verdict
  */
 
 export const channelAccess = async (
@@ -289,7 +289,7 @@ export const requireChannelModerator = async (
 }
 
 /**
- * Open the Mod View of a live: what Twitch says now
+ * Open Mod View of live
  * @param {string} liveId - Live
  * @param {AccessScope} scope - Viewer's perimeter
  * @param {string} viewerId - Member
@@ -305,12 +305,12 @@ export const openModView = async (
 ): Promise<ModViewSnapshot> => {
   const live = await readLive(liveId, scope, viewerId, held)
   if (live.access !== 'open') throw conflict()
-  // Seat read once, a Twitch live always has one past this check
+  // Seat read once
   const found = await requireChannelModerator(viewerId, live)
   const [roster, emblems] = await Promise.all([readTwitchRoster(), readTwitchEmblems()])
   let state: ModViewState = { ...baseState(live), roster, emblems }
 
-  // The player needs no seat, only the channel
+  // The player needs no seat
   const channelLogin = found?.login ?? null
 
   // A paused member only watches
@@ -396,7 +396,7 @@ export const openModView = async (
 }
 
 /**
- * Carry one gesture out on the platform
+ * Carry gesture out on platform
  * @param {Object} input - Gesture
  * @param {string} input.liveId - Live
  * @param {ModViewIntent} input.intent - Gesture
@@ -424,7 +424,7 @@ export const actOnLive = async (input: {
   const paused = await activeSuspension(input.viewerId)
   if (paused) throw forbidden(suspensionNotice(paused.endsAt))
 
-  // The same rule as the greyed buttons
+  // Same rule as greyed buttons
   const gate = gateIntent(input.intent, {
     permissions: live.permissions,
     platform: live.platform,
@@ -433,19 +433,19 @@ export const actOnLive = async (input: {
   if (!gate.allowed) throw forbidden(gate.reason ?? undefined)
   if (!found) throw forbidden(PLATFORM_ERROR_COPY.unsupported)
 
-  // Never on oneself nor on the channel
+  // Never on oneself or the channel
   const target = 'chatterId' in input.intent ? input.intent.chatterId : null
   if (target && [found.seat.moderatorId, found.seat.broadcasterId].includes(target)) {
     throw forbidden(MODVIEW_LOCK_COPY.self)
   }
 
-  // Acting in someone's place needs a Focus open on them
+  // Acting for someone needs Focus open
   const onBehalfOfId = input.context.onBehalfOfId
   if (onBehalfOfId && !(await isFollowing(input.liveId, input.viewerId, onBehalfOfId))) {
     throw forbidden()
   }
 
-  // Twitch runs votes on the channel owner's token
+  // Twitch runs votes on owner token
   const run = ownerRunOf(input.intent)
   const owner = run ? await readChannelOwnerSeat(found.seat.broadcasterId, run.scope) : null
   if (run && !owner) throw forbidden(run.noCreator)
@@ -485,7 +485,7 @@ export const actOnLive = async (input: {
   }
   await settleGesture(logId, true)
 
-  // A warning takes its message down only when asked, logged once
+  // Warning message removed only when asked
   if (input.intent.kind === 'warn' && input.intent.messageId && input.intent.deleteMessage) {
     try {
       await performOnTwitch(
@@ -497,7 +497,7 @@ export const actOnLive = async (input: {
     }
   }
 
-  // A mode shows at once, Twitch's echo confirms it
+  // A mode shows at once
   if (input.intent.kind === 'mode') {
     const { mode, enabled, seconds } = input.intent
     if (mode === 'slow') {
@@ -512,7 +512,7 @@ export const actOnLive = async (input: {
     }
   }
 
-  // A handled message leaves every queue at once, Twitch's echo files it in the history
+  // Handled message leaves queues at once
   if (input.intent.kind === 'automod') {
     pushRoomEvent(input.liveId, { kind: 'release', heldId: input.intent.heldId })
     void settleChatHold(live.youtuber.id, input.intent.heldId, input.intent.approve).catch(
@@ -535,16 +535,16 @@ export const actOnLive = async (input: {
   return { done: true }
 }
 
-// Emotes kept per channel, they hardly ever change
+// Emotes kept per channel
 const emoteCache = new Map<
   string,
   { until: number; emotes: Awaited<ReturnType<typeof readEmotes>> }
 >()
-// What a member may use, kept per member & channel
+// What a member may use
 const ownedCache = new Map<string, { until: number; owned: Set<string> | null }>()
 
 /**
- * Emotes the chat box offers on a live, the ones the member cannot use marked locked
+ * Emotes chat offers on live
  * @param {string} liveId - Live
  * @param {AccessScope} scope - Viewer's perimeter
  * @param {string} viewerId - Member
@@ -586,7 +586,7 @@ export const readLiveEmotes = async (
       ownedCache.set(ownedKey, owned)
     }
 
-    // Without the right to read them, nothing is locked & the panel says so
+    // Without the right to read them
     const ids = owned.owned
     return {
       global: base.emotes.global,
@@ -602,7 +602,7 @@ export const readLiveEmotes = async (
 }
 
 /**
- * Account & ban of a viewer who asked to be unbanned
+ * Account & ban of unban viewer
  * @param {string} liveId - Live
  * @param {AccessScope} scope - Viewer's perimeter
  * @param {string} viewerId - Member

@@ -1,7 +1,7 @@
 import type { GolfHole } from '@/core/lib/play/golf'
 
 /**
- * Seeded random source, the same on every screen
+ * Seeded random source
  * @param {number} seed - Seed
  * @return {() => number} - Zero to one
  */

@@ -18,7 +18,7 @@ export interface ConcordatPillProps extends ConcordatCorpsProps {
 }
 
 /**
- * The one permanent box: figures, engagement & corps
+ * Permanent figures box
  * @param {ConcordatPillProps} props - Game & figures
  * @return {JSX.Element}
  */

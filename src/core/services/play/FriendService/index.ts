@@ -25,7 +25,7 @@ const WITH_PEOPLE = {
 /**
  * Friends & requests of a player
  * @param {string} accountId - Player
- * @return {Promise<PlayFriendsState>} - Friends, requests in & out
+ * @return {Promise<PlayFriendsState>} - Friends
  */
 
 export const readPlayFriends = async (accountId: string): Promise<PlayFriendsState> => {
@@ -65,7 +65,7 @@ export const readPlayFriends = async (accountId: string): Promise<PlayFriendsSta
 }
 
 /**
- * Members whose name holds the words, with their tie
+ * Members whose name holds the words
  * @param {string} accountId - Viewer
  * @param {string} term - Words typed
  * @return {Promise<PlayFriendFound[]>} - Matches
@@ -108,7 +108,7 @@ export const searchPlayPlayers = async (
 }
 
 /**
- * Ask a player, or answer theirs at once
+ * Ask a player
  * @param {string} accountId - Asker
  * @param {Record<string, unknown>} raw - Body with accountId
  * @return {Promise<void>} - Asked
@@ -166,7 +166,7 @@ export const answerPlayFriend = async (
 }
 
 /**
- * End a friendship or take a request back
+ * End friendship or take request back
  * @param {string} accountId - Player
  * @param {string} otherId - Friend or asked player
  * @return {Promise<void>} - Removed
@@ -180,7 +180,7 @@ export const removePlayFriend = async (accountId: string, otherId: string): Prom
 }
 
 /**
- * Tie of the viewer with a player
+ * Viewer tie with player
  * @param {string} viewerId - Viewer
  * @param {string} otherId - Player
  * @return {Promise<Pick<PlayFriendFound, 'relation' | 'requestId'>>} - Relation

@@ -11,7 +11,7 @@ import { OBJECTIVE_STATUS_REGISTRY } from '@/declarations/academy/registries'
 import { OBJECTIVES_CARD } from '@/declarations/ui/variants'
 
 /**
- * Personal objectives of the junior, small beside their information box
+ * Personal objectives of the junior
  * @return {JSX.Element}
  */
 

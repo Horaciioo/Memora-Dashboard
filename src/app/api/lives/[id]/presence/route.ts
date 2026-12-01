@@ -8,7 +8,7 @@ export const POST = createProtectedRoute({
   permission: Permissions.LiveRead,
   descriptor: { summary: 'Count one heartbeat of a Mod View', tags: ['lives'] },
   handler: async ({ params, raw, session, scope }) => {
-    // Time only counts from the start of the live to its close, not while preparing
+    // Time counts from live start
     if ((await readLiveStatus(params.id, await scope())) !== LiveStatuses.Live) return null
     if (!(await mayCountTime(params.id, session))) return null
 

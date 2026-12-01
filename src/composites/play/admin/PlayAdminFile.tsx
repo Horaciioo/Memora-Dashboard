@@ -19,7 +19,7 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_ADMIN, PLAY_BOX, PLAY_PAGE } from '@/declarations/ui/variants'
 import type { PlayAdminState } from '@/types/games/play/admin'
 
-// Scope of the figures: every game together
+// Figures scope all games together
 const SCOPE_GLOBAL = ''
 
 export interface PlayAdminFileProps {
@@ -28,7 +28,7 @@ export interface PlayAdminFileProps {
 }
 
 /**
- * File of one player: rank card, figures, progression, gestures, journal, all in Play colours
+ * Player file in Play colours
  * @param {PlayAdminFileProps} props - Player & Play state
  * @return {JSX.Element}
  */

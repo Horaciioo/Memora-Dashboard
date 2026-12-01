@@ -4,7 +4,7 @@ import { LUDO_JOKER } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Small joker card with the number left
+ * Small joker card number
  * @param {Object} props - Chip
  * @param {number} props.count - Jokers left
  * @return {JSX.Element}

@@ -11,7 +11,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 export const metadata: Metadata = { title: LIVE_REPORT_COPY.creatorTitle }
 
 /**
- * Report of one live for its creator
+ * Report of one live for creator
  * @param {Object} props - Route props
  * @param {Promise<{ id: string }>} props.params - Live identifier
  * @return {Promise<JSX.Element>} - Creator report page

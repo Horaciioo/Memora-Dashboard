@@ -34,7 +34,7 @@ const isExposed = (key: string): boolean =>
   key in ENTITY_INVENTORY && ENTITY_INVENTORY[key].exposure !== 'excluded'
 
 /**
- * Columns of an exposed entity as arguments see them
+ * Columns of exposed entity as arguments
  * @param {string} key - camelCase key
  * @return {Record<string, ColumnInfo> | null} - Columns or null
  */
@@ -84,7 +84,7 @@ const columnsOf = (key: string): Record<string, ColumnInfo> | null => {
 export const NEXUS_ARG_CONTEXT: ArgContext = { hasEntity: isExposed, columnsOf }
 
 /**
- * Values the screen may complete in variable segments
+ * Values screen completes in segments
  * @type {Record<string, string[]>}
  */
 

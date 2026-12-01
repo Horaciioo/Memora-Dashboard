@@ -9,7 +9,7 @@ import type { PlayProfileView } from '@/types/games/play/profile'
 const SHOWN = 5
 
 /**
- * Five closest trophies, nearest first
+ * Five closest trophies
  * @param {Object} props - Stats
  * @param {PlayProfileView['games']} props.games - Stats per game
  * @return {JSX.Element}

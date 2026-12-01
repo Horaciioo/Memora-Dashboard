@@ -12,7 +12,7 @@ export type NexusForm = 'table' | 'record' | 'tree' | 'diff' | 'timeline' | 'met
 export type NexusTone = 'info' | 'warning' | 'error' | 'success'
 
 /**
- * Reply of the server for one command
+ * Server reply for one command
  * @typedef {Object} NexusReply
  */
 
@@ -29,7 +29,7 @@ export interface NexusReply {
 }
 
 /**
- * Console session as the screen reads it
+ * Console session as shown
  * @typedef {Object} NexusSessionView
  */
 
@@ -63,12 +63,12 @@ export interface NexusBlock {
   state: 'running' | 'done' | 'failed' | 'previewed'
   reply?: NexusReply
   error?: string
-  // Progress lines written while a step runs
+  // Progress lines written during a step
   trace?: string[]
 }
 
 /**
- * Command handed to the prompt from outside
+ * Command handed to the prompt
  * @typedef {Object} NexusPreset
  * @property {string} text - Command
  * @property {number} id - Changes with each handover

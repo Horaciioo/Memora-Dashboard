@@ -25,7 +25,7 @@ import { AnswerAppreciations } from '@/utils/constants/organisation/recruitment'
 const BRANCH_KEY = /^\w{1,60}$/
 
 /**
- * Keys a comment or an answer may carry
+ * Keys comment or answer may carry
  * @type {Set<string>}
  */
 
@@ -38,7 +38,7 @@ export const QUESTION_KEYS = new Set(
 )
 
 /**
- * Part of an answer the recruiter changed
+ * Answer part recruiter changed
  * @typedef {Object} AnswerPatch
  * @property {string | null} [branch] - Branch unfolded
  * @property {string | null} [appreciation] - Reaction
@@ -48,7 +48,7 @@ export const QUESTION_KEYS = new Set(
 export type AnswerPatch = Partial<AnswerState>
 
 /**
- * Read an answer patch off a raw body
+ * Answer patch from raw body
  * @param {Record<string, unknown>} raw - Untouched body
  * @return {AnswerPatch} - Valid fields only
  */
@@ -73,7 +73,7 @@ export const readAnswerPatch = (raw: Record<string, unknown>): AnswerPatch => {
 }
 
 /**
- * Write what the recruiter noted on one question of one candidate
+ * Write recruiter note on question
  * @param {string} candidateId - Candidate identifier
  * @param {string} questionKey - Question of the bank
  * @param {AnswerPatch} patch - Fields changed
@@ -110,7 +110,7 @@ export const saveAnswer = async (
 }
 
 /**
- * Read an interview patch off a raw body
+ * Interview patch from raw body
  * @param {Record<string, unknown>} raw - Untouched body
  * @return {InterviewPatch} - Valid fields only
  */
@@ -129,7 +129,7 @@ export const readInterviewPatch = (raw: Record<string, unknown>): InterviewPatch
 }
 
 /**
- * Write the register, the start & the verdict of an interview
+ * Write the register
  * @param {string} candidateId - Candidate identifier
  * @param {InterviewPatch} patch - Fields changed
  * @param {AccessScope} scope - Perimeter
@@ -147,7 +147,7 @@ export const saveInterview = async (
     select: { interviewStartedAt: true },
   })
 
-  // Verdict only lands on a verdict outcome
+  // Verdict lands on verdict outcome only
   if (patch.verdictOutcomeId) {
     const outcome = await prisma.recruitmentOutcome.findUnique({
       where: { id: patch.verdictOutcomeId },
@@ -172,7 +172,7 @@ export const saveInterview = async (
     },
   })
 
-  // Ending the interview kills every link handed out
+  // Ending interview kills links handed out
   if (patch.ended) {
     await prisma.exerciseLink.updateMany({
       where: { candidateId, expiredAt: null },
@@ -186,7 +186,7 @@ export const saveInterview = async (
 }
 
 /**
- * Put a candidate on one moment of their timeline
+ * Candidate on timeline moment
  * @param {string} candidateId - Candidate identifier
  * @param {string} stage - Moment key
  * @param {AccessScope} scope - Perimeter
@@ -211,10 +211,10 @@ export const markStage = async (
 }
 
 /**
- * Refuse a change to a finished interview unless the viewer may reopen it
+ * Refuse finished interview change
  * @param {string} candidateId - Candidate identifier
  * @param {Pick<RecruitmentRights, 'manage' | 'viewerId'>} viewer - Who writes
- * @param {FormValues} [seats] - New observers, recruiters may always move
+ * @param {FormValues} [seats] - New observers
  * @return {Promise<void>} - Resolves when allowed
  */
 

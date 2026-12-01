@@ -24,8 +24,7 @@ export interface LivesBoardProps {
   initialRecent: LiveView[]
   canAnnounce: boolean
   canReport: boolean
-  // Dev only: simulated live controls
-  // Sits under the personal Live hub
+  // Under personal Live hub
   isEmbedded?: boolean
 }
 
@@ -53,7 +52,7 @@ export const LivesBoard = ({
   const router = useRouter()
   const onAir = lives.filter((live) => live.status === LiveStatuses.Live)
 
-  // A live is planned on the calendar
+  // Live planned on calendar
   const announceButton = (
     <AppLink
       href={ROUTES.calendarNew(LIVE_PRESET)}

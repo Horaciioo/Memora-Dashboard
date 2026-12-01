@@ -38,7 +38,7 @@ export const pruneZones = (state: ConcordatState): void => {
 }
 
 /**
- * A live zone with this trait covers a tile
+ * Live zone trait covers a tile
  * @param {ConcordatState} state - Game
  * @param {number} tile - Tile
  * @param {'blocksBuilding' | 'blocksSea'} trait - Trait asked
@@ -62,7 +62,7 @@ export const isTileBlocked = (
 }
 
 /**
- * Gold per second marked ground costs each nation, worst zone wins on a tile
+ * Gold per second marked ground costs
  * @param {ConcordatState} state - Game
  * @return {void}
  */

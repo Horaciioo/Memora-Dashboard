@@ -15,7 +15,7 @@ export interface CalendarAgendaProps {
   entries: CalendarEntry[]
   selection: string[]
   onOpen: (entry: CalendarEntry, additive: boolean) => void
-  // Day heads dropped when the frame already names the day
+  // Day heads dropped when named
   headless?: boolean
 }
 

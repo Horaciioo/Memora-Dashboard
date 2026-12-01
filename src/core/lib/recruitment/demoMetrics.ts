@@ -2,11 +2,11 @@ import { DECISION_OUTCOMES } from '@/declarations/reference/fixed'
 import type { RecruitmentOutcomeView } from '@/types/organisation/recruitment'
 import type { MeMetrics, MetricDay, MetricTone } from '@/core/lib/recruitment/meMetrics'
 
-// Dev preview only, shown with ?demo on the Me tab
+// Dev preview only
 
 /**
  * Stacked days from plain numbers
- * @param {number[][]} rows - One list of part values per day
+ * @param {number[][]} rows - Part values per day
  * @param {MetricTone[]} tones - Colour of each part
  * @return {MetricDay[]} - Seven days ending on the 20th
  */

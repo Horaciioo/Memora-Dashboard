@@ -11,8 +11,8 @@ import type { SuspensPhaseName } from '@/utils/constants/games/play'
 /**
  * Word ready to be played
  * @typedef {Object} SuspensWord
- * @property {string} word - Capital letters without accents, what the guesses are matched with
- * @property {string} display - Written form, accents kept
+ * @property {string} word - Capital letters without accents
+ * @property {string} display - Written form
  */
 
 export interface SuspensWord {
@@ -20,7 +20,7 @@ export interface SuspensWord {
   display: string
 }
 
-// Letters a word may be made of
+// Letters a word may use
 const ALPHABET = new Set(SUSPENS_SETTINGS.alphabet)
 
 /**
@@ -36,7 +36,7 @@ export const foldLetter = (char: string): string =>
     .toUpperCase()
 
 /**
- * Word as the game reads it, null when it holds something else than letters
+ * Word as the game reads it
  * @param {string} typed - Written word
  * @return {SuspensWord | null} - Word
  */
@@ -50,9 +50,9 @@ export const wordOf = (typed: string): SuspensWord | null => {
 }
 
 /**
- * Word a setter proposes, or the reason it is refused
+ * Word a setter proposes
  * @param {string} typed - Written word
- * @param {Set<string>} known - Dictionary, lowercase unaccented words
+ * @param {Set<string>} known - Dictionary
  * @return {{ entry: SuspensWord } | { error: string }} - Word or refusal
  */
 
@@ -71,7 +71,7 @@ export const checkWord = (
   return known.has(entry.word.toLowerCase()) ? { entry } : { error: PLAY_ERRORS.wordUnknown }
 }
 
-// Words the game may draw, inside the length bounds
+// Words the game may draw
 const POOL: SuspensWord[] = JUMBLE_WORDS.map(wordOf).filter(
   (entry): entry is SuspensWord =>
     entry !== null &&
@@ -82,7 +82,7 @@ const POOL: SuspensWord[] = JUMBLE_WORDS.map(wordOf).filter(
 /**
  * Unplayed word drawn by the game
  * @param {Set<string>} used - Capital words already played
- * @param {() => number} [random] - Source in [0, 1)
+ * @param {() => number} [random] - Source from zero to one
  * @return {SuspensWord} - Word
  */
 
@@ -94,7 +94,7 @@ export const drawWord = (used: Set<string>, random: () => number = Math.random):
 }
 
 /**
- * Times a letter stands in the word
+ * Times letter stands in word
  * @param {string} word - Capital word
  * @param {string} letter - Capital letter
  * @return {number} - Cells it fills
@@ -114,11 +114,11 @@ export const hiddenCells = (word: string, tried: string[]): number =>
   Array.from(word).filter((char) => !tried.includes(char)).length
 
 /**
- * Cells of the word as the guessers see them
+ * Cells of word as guessers see
  * @param {string} word - Capital word
  * @param {string} display - Written word
  * @param {string[]} tried - Letters tried
- * @return {(string | null)[]} - Capital letter with its accent, null while hidden
+ * @return {(string | null)[]} - Capital letter with its accent
  */
 
 export const maskOf = (word: string, display: string, tried: string[]): (string | null)[] =>
@@ -127,17 +127,17 @@ export const maskOf = (word: string, display: string, tried: string[]): (string 
   )
 
 /**
- * Letters tried that the word does not hold
+ * Letters tried not in word
  * @param {string} word - Capital word
  * @param {string[]} tried - Letters tried
- * @return {string[]} - Wrong letters, in the order tried
+ * @return {string[]} - Wrong letters
  */
 
 export const wrongLetters = (word: string, tried: string[]): string[] =>
   tried.filter((letter) => !word.includes(letter))
 
 /**
- * Parts of the drawing on screen: the gallows pre-drawn when fewer errors are allowed
+ * Drawing parts gallows pre-drawn
  * @param {number} errors - Errors made
  * @param {number} allowed - Errors before the hanging
  * @return {number} - Parts shown
@@ -150,7 +150,7 @@ export const partsShown = (errors: number, allowed: number): number =>
  * Points of a find
  * @param {number} cells - Cells uncovered
  * @param {boolean} isSolve - The word is complete
- * @param {number} [left] - Errors still allowed, a quick finish pays more
+ * @param {number} [left] - Errors still allowed
  * @return {number} - Points
  */
 
@@ -161,7 +161,7 @@ export const findPoints = (cells: number, isSolve: boolean, left = 0): number =>
 }
 
 /**
- * Points of the setter for a round
+ * Points of setter for round
  * @param {number} errors - Errors the guessers made
  * @param {boolean} isHanged - The figure was hanged
  * @return {number} - Points
@@ -172,9 +172,9 @@ export const setterPoints = (errors: number, isHanged: boolean): number =>
   (isHanged ? SUSPENS_SETTINGS.scoring.setterHang : 0)
 
 /**
- * Setter of a round: the next of the order still seated
+ * Setter of round by order
  * @param {string[]} order - Setters in turn
- * @param {number} round - Round, from one
+ * @param {number} round - Round
  * @param {string[]} seated - Players still at the table
  * @return {string} - Setter
  */
@@ -189,12 +189,12 @@ export const setterOf = (order: string[], round: number, seated: string[]): stri
 }
 
 /**
- * Guesser after another, the setter & those who left skipped
+ * Guesser after another
  * @param {string[]} order - Players in turn
  * @param {string} setterId - Setter of the round
  * @param {string[]} seated - Players still at the table
- * @param {string | null} [from] - Guesser who just played, none at the start of a round
- * @return {string | null} - Next guesser, none when nobody is left to guess
+ * @param {string | null} [from] - Guesser who just played
+ * @return {string | null} - Next guesser
  */
 
 export const nextGuesser = (

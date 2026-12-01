@@ -10,7 +10,7 @@ import type { ConcordatState } from '@/types/games/concordat'
 import type { ConcordatBuildingKind } from '@/utils/constants/games/concordat'
 
 /**
- * Raise a building, paid at once, working after its delay
+ * Raise a building
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Builder
  * @param {ConcordatBuildingKind} kind - Kind
@@ -38,7 +38,7 @@ export const placeBuilding = (
 }
 
 /**
- * Raise a building one level, it works again after the delay
+ * Raise a building one level
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Owner
  * @param {number} id - Building

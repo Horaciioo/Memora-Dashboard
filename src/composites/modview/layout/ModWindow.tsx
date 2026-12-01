@@ -14,7 +14,7 @@ import { cn } from '@/utils/classnames'
 
 export interface ModWindowProps {
   title: ReactNode
-  // Spoken name when the title is not text
+  // Spoken name for non-text title
   label?: string
   isLit?: boolean
   grow?: boolean
@@ -82,7 +82,7 @@ export const ModWindow = ({
         onDragStart={chrome?.onDragStart}
         onDragEnd={chrome?.onDragEnd}
         onDoubleClick={(event) => {
-          // Only the bare heading, never a tab or a button
+          // Only the bare heading
           if (event.target === event.currentTarget || event.target instanceof HTMLHeadingElement) {
             chrome?.commands.maximize()
           }

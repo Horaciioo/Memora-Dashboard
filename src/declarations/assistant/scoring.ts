@@ -1,7 +1,7 @@
 import assistant from '@/configurations/system/assistant.json'
 import { readInteger } from '@/declarations/configurations/readers'
 
-// Weights a sentence earns per signal, then the bars an intent must clear
+// Weights a sentence earns per signal
 const SCORE_FALLBACKS = {
   phrase: 50,
   noun: 40,
@@ -16,7 +16,7 @@ const SCORE_FALLBACKS = {
 } as const
 
 /**
- * Points per signal, lowest score kept, gap that makes Memora ask
+ * Points per signal
  * @type {Record<keyof typeof SCORE_FALLBACKS, number>}
  */
 
@@ -31,7 +31,7 @@ export const ASSISTANT_SCORES = Object.fromEntries(
   ])
 ) as Record<keyof typeof SCORE_FALLBACKS, number>
 
-// Weights of the free chat, & its bars
+// Weights of the free chat
 const CHAT_FALLBACKS = {
   phrase: 60,
   group: 50,
@@ -42,7 +42,7 @@ const CHAT_FALLBACKS = {
 } as const
 
 /**
- * Points per chat signal, words under which a sentence is short, answers offered
+ * Points per chat signal
  * @type {Record<keyof typeof CHAT_FALLBACKS, number>}
  */
 

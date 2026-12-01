@@ -27,7 +27,7 @@ export const COURSE_TONE_TEXT = {
 } as const
 
 /**
- * Colour of the bold words of a text
+ * Colour of bold words
  * @type {Record<string, string>}
  */
 

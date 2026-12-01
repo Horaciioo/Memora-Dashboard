@@ -1,5 +1,5 @@
 /**
- * Lines Memora says when she tells the recap
+ * Lines when Memora tells the recap
  * @type {Record<string, string>}
  */
 

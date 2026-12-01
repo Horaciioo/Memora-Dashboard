@@ -24,9 +24,9 @@ export interface StopGoHandProps {
   rivals: Player[]
   chosenId: string | null
   isTurn: boolean
-  // First turn: the hand is dealt card by card from the pile
+  // First turn deals hand from pile
   isOpening: boolean
-  // Sealed cards still taking a slot, their face stays hidden
+  // Sealed cards still taking a slot
   sealedCount: number
   canReveal: boolean
   onReveal: () => void
@@ -34,12 +34,12 @@ export interface StopGoHandProps {
   onQuickPlay: (id: string) => void
 }
 
-// True when the key goes to a text field
+// True when key goes to field
 const isTyping = (target: EventTarget | null): boolean =>
   target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)
 
 /**
- * Cards in hand, one click chooses, a second plays, keys 1 to 7 then Enter, Escape lets go
+ * Cards in hand
  * @param {StopGoHandProps} props - Hand
  * @return {JSX.Element}
  */
@@ -60,7 +60,7 @@ export const StopGoHand = ({
   onQuickPlay,
 }: StopGoHandProps) => {
   const isMobile = useIsMobileShell()
-  // Cards held at the last render, the others slide in from the pile
+  // Cards held at the last render
   const ids = cards.map((card) => card.id)
   const [held, setHeld] = useState<ReadonlySet<string>>(() => new Set(isOpening ? [] : ids))
   const [landed, setLanded] = useState<ReadonlySet<string>>(() => new Set(isOpening ? [] : ids))

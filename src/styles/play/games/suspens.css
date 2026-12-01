@@ -1,4 +1,4 @@
-/* Suspens ground: warm wooden night, chalk letters rising like bubbles */
+/* Suspens warm wooden night */
 .play-room:has(.play-suspens) {
   background:
     radial-gradient(
@@ -30,7 +30,7 @@
   --play-key: var(--play-suspens);
 }
 
-/* Gallows: every part is a stroke that draws itself when it appears */
+/* Gallows parts draw themselves */
 .play-suspens-gallows {
   overflow: visible;
 }
@@ -74,7 +74,7 @@
   animation: play-suspens-draw 300ms ease-out 520ms backwards;
 }
 
-/* The hanged figure sways under the beam */
+/* Hanged figure sways under beam */
 .play-suspens-swing {
   transform-origin: 150px 20px;
   animation: play-suspens-sway 2.4s ease-in-out infinite alternate;
@@ -89,7 +89,7 @@
   }
 }
 
-/* Cell of the word: a line under the letter */
+/* Word cell underline */
 .play-suspens-cell {
   height: clamp(2rem, 5.5dvh, 2.6rem);
   border-bottom: 0.2rem solid var(--suspens-chalk);
@@ -100,7 +100,7 @@
   animation: play-suspens-pop 460ms var(--motion-ease-out);
 }
 
-/* Letters only the setter reads, faded */
+/* Setter only letters faded */
 .play-suspens-cell-secret {
   color: var(--play-suspens-glow);
   opacity: 0.75;
@@ -194,12 +194,12 @@
   animation: play-suspens-pop 520ms var(--motion-ease-out);
 }
 
-/* Row lights up when its player is on turn */
+/* Row lights up on turn */
 .play-suspens-on {
   background: color-mix(in srgb, var(--play-suspens) 35%, transparent);
 }
 
-/* Loading scene: chalk plates swinging from the beam */
+/* Chalk plates swing from beam */
 .play-suspens-hang {
   transform-origin: 50% 0;
   animation: play-suspens-hang 1.6s ease-in-out infinite alternate;

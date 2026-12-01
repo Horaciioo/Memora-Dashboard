@@ -4,7 +4,6 @@
  */
 
 export const MEMBERS_CACHE_KEYS = {
-  // Members
   /**
    * Members key
    * @return - Cache key

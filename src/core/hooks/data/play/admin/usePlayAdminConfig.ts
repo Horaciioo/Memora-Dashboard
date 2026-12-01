@@ -26,7 +26,7 @@ export interface PlayAdminConfig {
 }
 
 /**
- * Drive the boosts, the banner & the settings pages
+ * Drive the boosts
  * @param {PlayConfigView} initial - Settings resolved server-side
  * @return {PlayAdminConfig} - State & gestures
  */

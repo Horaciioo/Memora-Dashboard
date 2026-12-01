@@ -14,8 +14,8 @@ import { useTabMemory } from '@/managers/front-end'
  * @property {string} value - Tab identifier
  * @property {string} label - Display label
  * @property {IconName} [icon] - Glyph key
- * @property {boolean} [visible] - Kept out of the strip when false
- * @property {() => ReactNode} render - Panel renderer, called only when opened
+ * @property {boolean} [visible] - Kept out of strip when false
+ * @property {() => ReactNode} render - Renders panel once opened
  */
 
 export interface FileTab extends TabItem {
@@ -27,7 +27,7 @@ export interface FileTabsProps {
   label: string
   tabs: FileTab[]
   initial?: string
-  // Lets a parent drive the open tab
+  // Parent drives the open tab
   value?: string
   onChange?: (value: string) => void
   // Strip centred over its panel
@@ -35,7 +35,7 @@ export interface FileTabsProps {
 }
 
 /**
- * Tab strip paired with the single panel it drives
+ * Tab strip paired with its panel
  * @param {string} label - Accessible name of the strip
  * @param {FileTab[]} tabs - Tabs in display order
  * @param {string} [initial] - Tab opened first
@@ -48,12 +48,12 @@ export interface FileTabsProps {
 export const FileTabs = ({ label, tabs, initial, value, onChange, centered }: FileTabsProps) => {
   const visible = tabs.filter((entry) => entry.visible !== false)
   const { remembered, remember } = useTabMemory(usePathname(), label)
-  // Coming back to a page reopens the tab it was left on
+  // Reopening returns to last tab
   const [internalTab, setInternalTab] = useState(remembered ?? initial ?? visible[0]?.value ?? '')
   const tab = value ?? internalTab
   const setTab = onChange ?? setInternalTab
 
-  // A tab losing its permission mid-session falls back rather than showing nothing
+  // Lost permission falls back
   const current = visible.find((entry) => entry.value === tab) ?? visible[0]
   const slide = useTabSlide(current ? visible.indexOf(current) : 0)
 

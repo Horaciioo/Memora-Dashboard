@@ -36,7 +36,7 @@ import { PAGE_STYLES } from '@/declarations/ui/variants'
 import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Name the browser tab after the junior
+ * Name browser tab after junior
  * @param {Object} context - Route context
  * @param {Promise<{ juniorId: string }>} context.params - Dynamic segments
  * @return {Promise<Metadata>} - Page metadata
@@ -87,13 +87,13 @@ export default async function JuniorPage({
   const found = await readJunior(juniorId, scope).catch(() => null)
   if (!found) notFound()
 
-  // A self-read only viewer never reaches a file other than their own
+  // Self-read viewer reaches own file
   assertJuniorViewer(session, access, found.junior)
 
   const canReadReviews = access.can(Permissions.AcademyReviewRead)
   const canReadNotes = access.can(Permissions.AcademyNoteRead)
 
-  // A junior never reads their own objectives nor the parkour behind them
+  // Junior never reads objectives or parkour
   const isOwnFile = found.junior.accountId === session.id
   const canReadObjectives = canReadAny && !isOwnFile
   const canReadLogs = access.can(Permissions.WorkLogRead)
@@ -126,7 +126,7 @@ export default async function JuniorPage({
     canReadNotes ? listJuniorComments(juniorId, scope) : Promise.resolve([]),
     canReadLogs ? readRecordActivity('junior', juniorId) : Promise.resolve([]),
     access.can(Permissions.RecruitmentRead) ? juniorCandidate(juniorId) : Promise.resolve(null),
-    // Their own are on the Absences page
+    // Own ones on Absences page
     isOwnFile ? Promise.resolve([]) : listJuniorAbsences(juniorId, scope),
   ])
 

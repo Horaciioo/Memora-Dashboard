@@ -32,7 +32,7 @@ export interface RequestsTabProps {
 }
 
 /**
- * Filters & the plain list of requests, a row opens the person's page
+ * Filters & the plain list of requests
  * @param {RequestsTabProps} props - Perimeter
  * @return {JSX.Element}
  */
@@ -44,7 +44,7 @@ export const RequestsTab = ({ creators }: RequestsTabProps) => {
   const copyReference = useCopy(UNBAN_SCREEN_COPY.referenceCopied)
   const q = useDebouncedValue(search.trim(), 300)
 
-  // Start of the period, stable until the period changes
+  // Start of the period
   const periodDays = Number(values.period) || 0
   const from = useMemo(() => periodStart(periodDays), [periodDays])
   const filters = useMemo(

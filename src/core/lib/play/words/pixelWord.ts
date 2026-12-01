@@ -1,7 +1,7 @@
 import { PIXEL_LETTERS } from '@/declarations/play/art/pixelArt'
 
 /**
- * Pixel rows of a word, one blank column between letters
+ * Pixel rows of a word
  * @param {string} text - Uppercase word
  * @return {string[]} - Five rows of X & dots
  */

@@ -4,7 +4,7 @@ import type { ConcordatBuildingKind } from '@/utils/constants/games/concordat'
 const { buildings } = CONCORDAT
 
 /**
- * Gold for the next building of a kind, one more base price per one held up to the price cap
+ * Gold for next building of kind
  * @param {ConcordatBuildingKind} kind - Kind
  * @param {number} held - Buildings of that kind already owned
  * @return {number} - Gold
@@ -17,7 +17,7 @@ export const priceOf = (kind: ConcordatBuildingKind, held: number): number =>
   )
 
 /**
- * Gold to raise a building one level, follows the price of the next one of its kind
+ * Gold to raise building level
  * @param {ConcordatBuildingKind} kind - Kind
  * @param {number} level - Current level
  * @param {number} held - Buildings of that kind already owned

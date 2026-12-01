@@ -9,12 +9,12 @@ const integer = (key: keyof typeof realtime, fallback: number, min = 1) =>
   readInteger(realtime[key], { path: at(key), fallback, min })
 
 /**
- * Socket pacing & limits, read by the browser & the server
+ * Socket pacing & limits
  * @type {Record<string, number | string>}
  */
 
 export const REALTIME_SETTINGS = {
-  // Upgrade route, outside the App Router
+  // Upgrade route
   path: readString(realtime.path, { path: at('path'), fallback: '/api/realtime' }),
   ticketSeconds: readInteger(realtime.ticketSeconds, {
     path: at('ticketSeconds'),
@@ -26,7 +26,7 @@ export const REALTIME_SETTINGS = {
     fallback: 64,
     min: 1,
   }),
-  // Below the 100s idle cut of Cloudflare
+  // Below Cloudflare idle cut
   pingSeconds: readInteger(realtime.pingSeconds, { path: at('pingSeconds'), fallback: 20, min: 5 }),
   deadSeconds: readInteger(realtime.deadSeconds, {
     path: at('deadSeconds'),
@@ -43,7 +43,7 @@ export const REALTIME_SETTINGS = {
     fallback: 5000,
     min: 500,
   }),
-  // Socket kept a moment between two pages
+  // Socket kept between two pages
   idleCloseSeconds: readInteger(realtime.idleCloseSeconds, {
     path: at('idleCloseSeconds'),
     fallback: 20,
@@ -122,7 +122,7 @@ export const REALTIME_KINDS = {
  */
 
 export const REALTIME_EVENTS = {
-  // Socket back after a drop, missed signals to catch up
+  // Socket back after a drop
   resync: 'resync',
   // Who stands in a room
   presence: 'presence',
@@ -141,11 +141,11 @@ export const REALTIME_EVENTS = {
 
 export const REALTIME_CLOSE = {
   refused: 4401,
-  // Rights read again with a new ticket
+  // Rights read with new ticket
   expired: 4000,
   slow: 4008,
   flooded: 4029,
-  // Closed from the console, the client reconnects
+  // Closed from the console
   owner: 4002,
 } as const
 

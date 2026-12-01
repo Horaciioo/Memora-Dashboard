@@ -16,7 +16,7 @@ import renderFile from '@/configurations/play/golf/render.json'
 import surfacesFile from '@/configurations/play/golf/surfaces.json'
 import tournamentFile from '@/configurations/play/golf/tournament.json'
 
-// Golf configuration, one file per system
+// Golf configuration
 const file = {
   ...generalFile,
   holeSeconds: holeSecondsFile,

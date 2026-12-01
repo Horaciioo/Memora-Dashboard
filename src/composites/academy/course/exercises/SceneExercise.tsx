@@ -15,7 +15,7 @@ import { COURSE_SCENE } from '@/declarations/ui/variants'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 
 /**
- * Animated case study: a live plays in the Mod View
+ * Animated case study live
  * @param {ExerciseViewProps} props - Block
  * @return {JSX.Element}
  */
@@ -35,7 +35,7 @@ export const SceneExercise = ({
   const [lastResult, setLastResult] = useState(result)
   const question = block.questions[index]
 
-  // A failed check goes back to the first question missed, never stays on a right one
+  // Failed check returns to first miss
   if (lastResult !== result) {
     setLastResult(result)
     const missed = block.questions.findIndex((entry) => result?.marks[entry.key] === false)

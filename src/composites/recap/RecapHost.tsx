@@ -14,7 +14,7 @@ import { ROUTES } from '@/declarations/navigation'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Welcomes the member back, the recap waits as a deck on Memora Intelligence
+ * Welcomes the member back
  * @return {JSX.Element}
  */
 
@@ -24,7 +24,7 @@ export const RecapHost = () => {
   const pathname = usePathname()
   const shownCount = useRecapStore((state) => state.shownCount)
 
-  // A recap asked by hand leads to the page, one met on arrival is only told about
+  // Recap by hand leads to page
   useEffect(() => {
     if (shownCount === 0 || pathname === ROUTES.intelligence) return
 
@@ -42,8 +42,7 @@ export const RecapHost = () => {
     )
 
     return () => window.clearTimeout(timer)
-    // Only a new recap speaks, a refresh or moving about the app does not
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // Only a new recap speaks
   }, [shownCount])
 
   return <RecapGuideHost />

@@ -13,7 +13,7 @@ import type { EventTypeName } from '@/utils/constants/organisation/events'
 export const PAGE_TARGET = 'page'
 
 /**
- * Keep one page fact in the journal, never its content
+ * Keep one page fact in journal
  * @param {Object} input - Event
  * @param {EventTypeName} input.eventType - Event kind
  * @param {string} input.actorId - Who did it

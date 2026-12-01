@@ -13,15 +13,15 @@ export interface ConcordatTerritoryLook {
 
 // Neighbour buffer shared by every call
 const near = new Int32Array(NEIGHBOR_SLOTS)
-// Apart from near: the tile painter fills near while this ring is walked
+// Apart from near fills near tiles
 const ringOf = new Int32Array(NEIGHBOR_SLOTS)
 
 /**
- * Paint one tile of the owner layer: tinted inside, darker on its border
+ * Paint owner layer tile tinted
  * @param {ImageData} image - Owner layer
  * @param {Uint8Array} owner - Owners
  * @param {number} tile - Tile
- * @param {[number, number, number][]} colors - Colour per nation, index is the id
+ * @param {[number, number, number][]} colors - Colour per nation
  * @param {ConcordatTerritoryLook} look - Alpha & shade
  * @return {void}
  */
@@ -42,7 +42,7 @@ export const paintOwnerTile = (
   }
 
   const count = neighborsOf(tile, image.width, image.height, near)
-  // Map edge counts as a border too
+  // Map edge counts as border
   let isEdge = count < NEIGHBOR_SLOTS
   for (let slot = 0; slot < count && !isEdge; slot++) isEdge = owner[near[slot]] !== holder
   const shade = isEdge ? look.edgeShade : 1
@@ -54,10 +54,10 @@ export const paintOwnerTile = (
 }
 
 /**
- * Repaint tiles & the ring around them, where borders may have moved
+ * Repaint tiles & the ring around them
  * @param {ImageData} image - Owner layer
  * @param {Uint8Array} owner - Owners
- * @param {number[] | null} tiles - Changed tiles, all of them when null
+ * @param {number[] | null} tiles - Changed tiles
  * @param {[number, number, number][]} colors - Colour per nation
  * @param {ConcordatTerritoryLook} look - Alpha & shade
  * @return {void}
@@ -84,10 +84,10 @@ export const paintOwners = (
 }
 
 /**
- * Mask of one nation, for the hover wash
+ * Mask of one nation
  * @param {ImageData} image - Mask to fill
  * @param {Uint8Array} owner - Owners
- * @param {number} holder - Nation, zero for none
+ * @param {number} holder - Nation
  * @param {readonly number[]} rgb - Wash colour
  * @return {void}
  */
@@ -109,7 +109,7 @@ export const paintMask = (
 }
 
 /**
- * Mask of one nation updated on the tiles that changed
+ * Mask of nation on changed tiles
  * @param {ImageData} image - Mask kept in step
  * @param {Uint8Array} owner - Owners
  * @param {number[]} tiles - Changed tiles

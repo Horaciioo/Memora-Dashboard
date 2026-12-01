@@ -1,7 +1,7 @@
 import type { LudoEffectName } from '@/declarations/play/ludo/chaos'
 
 /**
- * Strokes of each Chaos glyph, on a 24 grid
+ * Strokes of each Chaos glyph
  * @type {Record<string, readonly string[]>}
  */
 

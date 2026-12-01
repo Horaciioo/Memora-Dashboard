@@ -1,14 +1,14 @@
 import { LIFT, PANEL } from '@/declarations/ui/variants/games/play/shared'
 
 /**
- * Lobby chat bubble stuck to the right edge, vertically centred
+ * Lobby chat bubble on right edge
  * @type {Record<string, string>}
  */
 
 export const PLAY_CHAT_BUBBLE = {
   open: 'play-side-in mt-4 flex min-h-80 w-full flex-col lg:fixed lg:top-[var(--play-lobby-top)] lg:right-0 lg:z-40 lg:mt-0 lg:h-[var(--play-lobby-h)] lg:w-[var(--play-side-open)]',
   folding: 'play-side-out',
-  // Centred over the chat box, desktop only
+  // Centred over the chat box
   above: 'absolute bottom-full left-0 mb-3 flex w-full justify-center max-lg:hidden',
   closed:
     'play-glass play-pop fixed top-1/2 right-0 z-40 grid size-14 -translate-y-1/2 place-items-center rounded-l-full text-[var(--play-ink)] hover:text-[var(--play-gold-ink)]',
@@ -16,33 +16,33 @@ export const PLAY_CHAT_BUBBLE = {
 } as const
 
 /**
- * Discord-like chat of a game, plain text
+ * Discord-like chat of a game
  * @type {Record<string, string>}
  */
 
 export const PLAY_CHAT_UI = {
   panel: `${PANEL} ${LIFT} flex h-full flex-col overflow-hidden lg:rounded-r-none`,
-  // Laid over a table: last lines only, no head, no scroll
+  // Over table last lines only
   panelHud: 'flex max-h-80 flex-col justify-end',
-  // Five lines tall from the start, the card never grows
+  // Five lines tall from the start
   listHud: 'flex min-h-[10.75rem] flex-col justify-end gap-0.5 overflow-hidden px-2 py-2',
-  // Same gap on every side, pill inside the rounded block
+  // Same gap on every side
   composerHud: 'relative flex items-center gap-2 p-2',
-  // One line per message: author then text, cut with an ellipsis
+  // One line per message author text
   lineHud: 'items-center gap-2 overflow-hidden py-1! text-sm whitespace-nowrap',
   bodyHud: 'flex-row items-baseline gap-2 overflow-hidden',
   textHud: 'min-w-0 truncate whitespace-nowrap',
   inviteHud: 'size-9 rounded-full!',
   inputHud: 'rounded-full! px-4! py-2!',
-  // Inside the session side column: takes the room left under the players
+  // Inside session side column
   panelSide: `${PANEL} ${LIFT} flex min-h-0 flex-1 flex-col overflow-hidden max-lg:h-[28rem] lg:rounded-r-none`,
   head: 'flex items-center justify-between gap-3 border-b border-[var(--play-line)] px-4 py-3',
   title: 'text-sm font-extrabold tracking-wide uppercase',
-  // Feed, Chat, Tout as one segmented key
+  // Feed
   tabs: 'flex flex-1 items-center gap-1 rounded-xl bg-[var(--play-chip)] p-1',
   tab: 'flex-1 rounded-lg px-2 py-1.5 text-xs font-extrabold tracking-wide text-[var(--play-ink-soft)] uppercase transition-colors hover:text-[var(--play-ink)]',
   tabOn: 'bg-[var(--play-panel-strong)] text-[var(--play-ink)] shadow-[var(--shadow-sm)]',
-  // Who is there, one compact row
+  // Who is there
   people: 'flex items-center gap-3 border-b border-[var(--play-line)] px-4 py-2.5',
   peopleGroup: 'flex min-w-0 items-center gap-2',
   peopleLabel: 'text-micro font-extrabold tracking-widest text-[var(--play-ink-faint)] uppercase',
@@ -72,7 +72,7 @@ export const PLAY_CHAT_UI = {
 } as const
 
 /**
- * Verb colour of a chat event, by kind
+ * Verb colour of a chat event
  * @type {Record<string, string>}
  */
 
@@ -84,7 +84,7 @@ export const PLAY_CHAT_VERBS: Record<string, string> = {
 }
 
 /**
- * Verb colour of a game feed line, by kind
+ * Verb colour of feed line
  * @type {Record<string, string>}
  */
 
@@ -119,7 +119,7 @@ export const PLAY_FEED_VERBS: Record<string, string> = {
   DISCARD: 'text-[var(--play-ink-faint)]',
   TIMEOUT: 'text-[var(--play-heart)]',
   SHUFFLE: 'text-[var(--play-ink-faint)]',
-  // Concordat: red strikes, green binds, teal trades, purple scouts, gold takes
+  // Concordat strike & bind colours
   capitalTaken: 'text-[var(--concordat-alarm)]',
   eliminated: 'text-[var(--concordat-alarm)]',
   betrayal: 'text-[var(--concordat-alarm)]',

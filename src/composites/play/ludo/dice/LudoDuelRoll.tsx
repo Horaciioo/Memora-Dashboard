@@ -3,7 +3,7 @@ import { LUDO_CHAOS_UI } from '@/declarations/play/ludo/copy'
 import { LUDO_DUEL } from '@/declarations/ui/variants'
 
 /**
- * Own die of a duel or a storm, thrown by tapping it
+ * Duel or storm own die
  * @param {Object} props - Throw
  * @param {() => void} props.onRoll - Throw it
  * @param {string} [props.label] - Words over the die

@@ -8,8 +8,8 @@ import type { LiveRemoval } from '@/core/hooks/data/lives/useLiveRemoval'
 import { LIVE_REPORT_COPY } from '@/declarations/lives/moderation'
 
 /**
- * Row of a finished live, erased from its right click menu
- * @param {Object} props - Live, erasure state & content
+ * Row of a finished live
+ * @param {Object} props - Live
  * @return {JSX.Element}
  */
 

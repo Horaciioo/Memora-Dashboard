@@ -22,7 +22,7 @@ export const SESSION_INCLUDE = {
       id: true,
       status: true,
       hostId: true,
-      // Who was called & who sat down since
+      // Who was called & sat since
       invites: {
         where: { inviteeId: { not: null } },
         select: { id: true, inviteeId: true, answeredAt: true },
@@ -59,7 +59,7 @@ export const toEngineSession = (session: LoadedSession): EngineSession => ({
 })
 
 /**
- * Seat still held in an open game
+ * Seat still held in open game
  * @param {string} accountId - Player
  * @param {PlayGameName} [game] - Only this game
  * @return {Prisma.PlaySeatWhereInput} - Filter

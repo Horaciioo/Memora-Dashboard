@@ -19,9 +19,9 @@ export interface ManagedMember {
 }
 
 /**
- * Absences of the perimeter & who they belong to
+ * Absences of the perimeter
  * @typedef {Object} ManagedAbsences
- * @property {MemberAbsence[]} absences - Requests, latest first
+ * @property {MemberAbsence[]} absences - Requests
  * @property {ManagedMember[]} members - Owners of the requests
  */
 
@@ -67,10 +67,10 @@ export interface ManagedNetwork {
 }
 
 /**
- * Networks of the perimeter & the profiles on them
+ * Perimeter networks & profiles
  * @typedef {Object} ManagedSocials
  * @property {ManagedSocial[]} socials - Profiles
- * @property {ManagedNetwork[]} networks - Declared networks, in display order
+ * @property {ManagedNetwork[]} networks - Declared networks
  */
 
 export interface ManagedSocials {
@@ -107,7 +107,7 @@ export interface ManagedNote {
  * @typedef {Object} ManagedBirthday
  * @property {string} id - Account identifier
  * @property {ManagedMember} member - Whose birthday
- * @property {string} birthday - ISO date, only month & day matter
+ * @property {string} birthday - ISO date
  */
 
 export interface ManagedBirthday {
@@ -135,7 +135,7 @@ export interface ManagedArrival {
 }
 
 /**
- * Function held by a member, null when none
+ * Function held by a member
  * @typedef {Object} ManagedFunction
  * @property {string} id - Row identifier
  * @property {ManagedMember} member - Who holds it

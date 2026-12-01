@@ -3,7 +3,7 @@ import DashboardLayout from '@/app/(dashboard)/layout'
 import { optionalUser } from '@/core/wrappers/requireUser'
 
 /**
- * App shell for a member, the bare page for anyone else
+ * App shell for a member
  * @param {Object} props - Layout props
  * @param {ReactNode} props.children - Status page
  * @return {Promise<JSX.Element>} - Shell or page

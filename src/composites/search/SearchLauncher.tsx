@@ -30,7 +30,7 @@ export interface SearchLauncherProps {
 }
 
 /**
- * Memora bar opening the chat, Cmd K opens the palette
+ * Memora bar opening the chat
  * @param {string} [className] - Classes overriding the standard glyph button
  * @param {string} [iconClassName] - Classes overriding the standard glyph size
  * @param {boolean} [expanded] - Renders the full bar
@@ -53,7 +53,7 @@ export const SearchLauncher = ({
     if (!shortcut) return
 
     const onKeyDown = (event: KeyboardEvent) => {
-      // Cmd or Ctrl plus K opens the palette, plus J the chat, from anywhere
+      // Ctrl or Cmd plus K palette
       const key = event.key?.toLowerCase()
       if (
         !(event.metaKey || event.ctrlKey) ||

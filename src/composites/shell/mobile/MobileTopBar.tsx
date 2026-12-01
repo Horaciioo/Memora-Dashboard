@@ -6,13 +6,13 @@ import {
 import { TOP_BAR } from '@/declarations/ui/blocks'
 
 /**
- * Top bar of the mobile shell, the menu lives in the dock
+ * Top bar of the mobile shell
  * @return {JSX.Element}
  */
 
 export const MobileTopBar = () => (
   <header className={TOP_BAR.bar}>
-    {/* The page trail lands here, carried by the page banner */}
+    {/* The page trail lands here */}
     <div id={TOP_BAR_CRUMBS_HOST_ID} className={TOP_BAR.crumbsHost} />
     <div id={TOP_BAR_TOOLS_HOST_ID} className={TOP_BAR.toolsHost} />
     {/* Memora always in reach */}

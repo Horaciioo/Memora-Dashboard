@@ -3,7 +3,7 @@ import { AcademyJuniorStatuses, AcademyStages } from '@/utils/constants/training
 import type { AcademyJuniorStatusName, AcademyStageName } from '@/utils/constants/access/hierarchy'
 
 /**
- * Whether the personal objectives are open to a junior: from the practice on, or once graduated
+ * Whether personal objectives open to junior
  * @param {AcademyJuniorStatusName} status - Junior status
  * @param {AcademyStageName} stage - Stage the junior stands in
  * @return {boolean} - Objectives unlocked

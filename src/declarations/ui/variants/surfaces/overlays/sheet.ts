@@ -1,5 +1,5 @@
 /**
- * Floating sheet rising from the bottom edge
+ * Floating sheet from bottom
  * @type {Record<string, string>}
  */
 
@@ -7,11 +7,11 @@ export const BOTTOM_SHEET = {
   overlay:
     'overlay-enter fixed inset-0 z-50 flex items-end justify-center bg-[var(--color-scrim)] px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-lg md:hidden',
   frame: 'sheet-enter relative flex w-full max-w-lg flex-col items-center gap-4',
-  // Title laid on the scrim, over the panel
+  // Title laid on the scrim
   figure: 'w-full px-12 text-center text-[var(--color-on-media)]',
   panel:
     'relative flex max-h-[calc(100dvh-9rem)] w-full flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--glass-line)] bg-[var(--color-surface-raised)]/95 shadow-[var(--shadow-lg)]',
-  // Same panel under a game HUD skin, colours come from the skin
+  // Same panel under game HUD
   panelHud: 'relative flex max-h-[calc(100dvh-9rem)] w-full flex-col overflow-hidden',
   // Pulled down to close
   grip: 'flex shrink-0 cursor-grab touch-none justify-center pt-2.5 pb-1',

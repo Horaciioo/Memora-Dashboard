@@ -11,7 +11,7 @@ export interface FeatureNowListProps {
 }
 
 /**
- * What is not open to everyone right now
+ * Not open to everyone
  * @param {FeatureRow[]} rows - Every row
  * @param {boolean} isBusy - A change is on its way
  * @param {(key: string) => void} onResume - Switch back on

@@ -1,5 +1,5 @@
 /**
- * How far a command may go on an entity
+ * Command reach on an entity
  * @type {readonly string[]}
  */
 
@@ -15,7 +15,7 @@ export type NexusExposure = (typeof NEXUS_EXPOSURES)[number]
  * @property {string} [reason] - Why it is not fully exposed
  * @property {string} display - Readable column
  * @property {string[]} search - Text search columns
- * @property {string[]} [hidden] - Columns masked on top of the general rules
+ * @property {string[]} [hidden] - Columns masked over general rules
  * @property {string} [alias] - Short command name
  */
 
@@ -30,7 +30,7 @@ export interface EntityEntry {
 }
 
 /**
- * Every data model, decided by hand
+ * Every data model
  * @type {Record<string, EntityEntry>}
  */
 

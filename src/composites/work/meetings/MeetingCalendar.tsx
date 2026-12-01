@@ -18,8 +18,8 @@ export interface MeetingCalendarProps {
 }
 
 /**
- * Where a meeting sits on the calendar: its entry, or the period holding its slots in a small month
- * @param {MeetingCalendarView} view - One entry, or a period with the slots of each day
+ * Meeting calendar entry
+ * @param {MeetingCalendarView} view - One entry
  * @return {JSX.Element}
  */
 

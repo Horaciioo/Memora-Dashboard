@@ -26,12 +26,12 @@ export interface PlayHudKeysProps {
   isSeated: boolean
   // Squared against the right edge
   isFlush?: boolean
-  // Score card opened by a key, phones only
+  // Score card opened by a key
   scores?: ReactNode
 }
 
 /**
- * Score, settings, full screen, chat & exit keys
+ * Score
  * @param {PlayHudKeysProps} props - Session
  * @return {JSX.Element}
  */

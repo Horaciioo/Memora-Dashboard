@@ -19,11 +19,11 @@ export interface PlayGameActionsProps {
   isSeated: boolean
   // Viewer hosts the game
   isHost?: boolean
-  // Game finished, nothing left to give up
+  // Game finished
   isOver?: boolean
-  // Settings row, off where the game has its own card
+  // Settings row
   hasSettings?: boolean
-  // Row look, the host menu decides
+  // Row look
   itemClass?: string
   iconClass?: string
   onLeft?: () => void
@@ -32,8 +32,8 @@ export interface PlayGameActionsProps {
 type PlayAsk = 'leave' | 'end' | 'settings' | null
 
 /**
- * Game menu: hub, all games, settings, then give up or end, only what fits the moment
- * @param {PlayGameActionsProps} props - Session, seat, state & look
+ * Game menu hub & exits
+ * @param {PlayGameActionsProps} props - Session
  * @return {JSX.Element}
  */
 
@@ -57,7 +57,7 @@ export const PlayGameActions = ({
   const SettingsIcon = ICONS.settings
   const danger = cn(itemClass, PLAY_GAME_BAR.menuDanger)
   const close = () => setAsking(null)
-  // Playing: a seat gives up, the host can stop it for everyone
+  // Playing seat gives up
   const canLeave = isSeated && !isOver
   const canEnd = isHost && !isOver
   const done = () => {

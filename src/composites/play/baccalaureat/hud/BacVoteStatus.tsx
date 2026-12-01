@@ -4,7 +4,7 @@ import { BAC_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Bottom line of the vote: who is still judging
+ * Vote bottom line judges
  * @param {Object} props - Status
  * @param {BacPlayer[]} props.players - Seated players
  * @param {string[]} props.voted - Players done voting

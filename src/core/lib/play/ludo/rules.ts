@@ -4,7 +4,7 @@ import type { LudoGameSettings } from '@/core/lib/play/ludo/settings'
 import { isHomeStep, isOnTrack, placeOf, squareOf, YARD_STEP } from '@/core/lib/play/ludo/track'
 
 /**
- * Colour in play as the rules read it
+ * Colour in play as rules read
  * @typedef {Object} LudoSeat
  */
 
@@ -40,11 +40,11 @@ export interface LudoPlan {
   isSafe: boolean
 }
 
-// Weight of each gain when the move is picked for a player
+// Gain weight when move picked
 const AUTO_WEIGHTS = { capture: 100, home: 80, exit: 60, safe: 20, progress: 10 }
 
 /**
- * Pawns of the others standing on a place
+ * Other pawns on a place
  * @param {LudoMap} map - Board
  * @param {LudoSeat[]} seats - Board
  * @param {string} moverId - Player moving
@@ -65,7 +65,7 @@ const rivalsOn = (map: LudoMap, seats: LudoSeat[], moverId: string, place: strin
     .filter((group) => group.length > 0)
 
 /**
- * Plan of one pawn landing on a step, null when a rule forbids it
+ * Pawn plan landing on step
  * @param {Object} input - Move
  * @param {LudoSeat[]} input.seats - Board
  * @param {LudoSeat} input.mover - Player moving
@@ -100,12 +100,12 @@ const landing = ({
   const isSafe = square !== null && map.safe.has(square)
   const rivals = place === null ? [] : rivalsOn(map, seats, mover.accountId, place).flat()
 
-  // One pawn per square: never on one of your own, never on a safe square a rival holds
+  // One pawn per square never own
   const isOwnSquare =
     !isHomeStep(map, to) && mover.pawns.some((step, index) => index !== pawn && step === to)
   if (isOwnSquare) return null
 
-  // Safe squares protect: a rival sitting there stays & blocks. A pawn leaving the yard eats whoever sits on its start
+  // Safe squares protect rivals on them
   const isShielded = safeSquares && isSafe && !isExit
   if (isShielded && rivals.length) return null
 
@@ -121,14 +121,14 @@ const landing = ({
 }
 
 /**
- * Plan of one pawn for a die
+ * Pawn plan for die
  * @param {Object} input - Move
  * @param {LudoSeat[]} input.seats - Board
  * @param {LudoSeat} input.mover - Player moving
  * @param {number} input.pawn - Pawn index
  * @param {number} input.dice - Die face
  * @param {LudoGameSettings} input.settings - Rules
- * @return {LudoPlan | null} - Plan, null when the die forbids it
+ * @return {LudoPlan | null} - Plan
  */
 
 const planOf = ({
@@ -149,7 +149,7 @@ const planOf = ({
   const isExit = from <= YARD_STEP
   if (isExit && !settings.exitFaces.includes(dice)) return null
 
-  // Exact count only: past the goal, the pawn stays put
+  // Exact count only past goal
   const to = isExit ? 0 : from + dice
   if (to > LUDO_MAP.goal) return null
 
@@ -157,12 +157,12 @@ const planOf = ({
 }
 
 /**
- * Every move a die allows a player
- * @param {LudoSeat[]} seats - Board, players still in
+ * Every die move for player
+ * @param {LudoSeat[]} seats - Board
  * @param {string} moverId - Player on turn
  * @param {number} dice - Die face
  * @param {LudoGameSettings} settings - Rules
- * @return {LudoPlan[]} - Moves, captures only when forced
+ * @return {LudoPlan[]} - Moves
  */
 
 export const legalMoves = (
@@ -191,7 +191,7 @@ export const legalMoves = (
 export const stepsOf = (plan: LudoPlan): number => (plan.isExit ? 1 : plan.to - plan.from)
 
 /**
- * Moves leading to the same board count once
+ * Same board moves count once
  * @param {LudoPlan[]} plans - Moves
  * @return {boolean} - Only one real choice
  */
@@ -200,7 +200,7 @@ export const isOnlyChoice = (plans: LudoPlan[]): boolean =>
   new Set(plans.map((plan) => `${plan.from}:${plan.to}`)).size === 1
 
 /**
- * Move played for a player who lets the clock run
+ * Move for player letting clock run
  * @param {LudoPlan[]} plans - Moves
  * @param {LudoMap} map - Board
  * @return {LudoPlan | null} - Best move
@@ -238,7 +238,7 @@ export const progressOf = (map: LudoMap, pawns: number[]): number =>
   pawns.reduce((total, step) => total + Math.min(step, map.goal) + 1, 0)
 
 /**
- * Next colour clockwise still in the game
+ * Next colour in game
  * @param {LudoSeat[]} seats - Players still in
  * @param {number} corner - Corner on turn
  * @return {string | null} - Next player
@@ -252,7 +252,7 @@ export const nextTurn = (seats: LudoSeat[], corner: number): string | null => {
 }
 
 /**
- * Die face, fair
+ * Die face
  * @param {() => number} [random] - Random source
  * @return {number} - One to six
  */

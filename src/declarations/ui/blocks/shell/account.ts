@@ -13,11 +13,11 @@ export const AVAILABILITY_PICKER = {
   text: 'flex min-w-0 flex-col',
   note: 'truncate text-xs font-normal text-[var(--color-ink-subtle)]',
   mark: 'size-3.5 shrink-0',
-  // Discord-style row: dot, name, caret
+  // Discord row dot name caret
   menu: 'flex flex-col gap-0.5',
   rowLabel: 'min-w-0 flex-1 truncate',
   caret: 'size-3.5 shrink-0 text-[var(--color-ink-subtle)]',
-  // Side menu lifted to the body, beside its row
+  // Side menu lifted to the body
   flyout:
     'surface-enter fixed z-[80] rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-1.5 shadow-[var(--shadow-lg)]',
   badge:

@@ -19,7 +19,7 @@ export interface ExerciseGateProps {
 }
 
 /**
- * Discord sign-in asked before the situation plays
+ * Discord sign-in before situation
  * @param {ExerciseGateProps} props - Component props
  * @return {JSX.Element}
  */

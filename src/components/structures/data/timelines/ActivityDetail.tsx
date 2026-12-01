@@ -10,10 +10,10 @@ import { cn } from '@/utils/classnames'
 import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
 import type { ChangeLine } from '@/core/services/system/activity/changes'
 
-// Lines shown before the dialog takes over
+// Lines shown before dialog takes over
 const INLINE_LINES = 3
 
-// Message length that still fits the box
+// Message length that fits the box
 const INLINE_MESSAGE_LENGTH = 90
 
 export interface ActivityDetailProps {
@@ -40,7 +40,7 @@ const LineRow = ({ line }: { line: ChangeLine }) => (
 )
 
 /**
- * Compact box of what an entry did or hit
+ * Compact box of an entry hit
  * @param {ActivityEntry} entry - Journal entry
  * @return {JSX.Element | null}
  */

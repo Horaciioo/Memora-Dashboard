@@ -18,7 +18,7 @@ import type { FieldDefinition, FieldOption } from '@/types/content/forms'
 import { GONE_MEMBER_STATUSES } from '@/utils/constants/access/hierarchy'
 import { AcademyStages } from '@/utils/constants/training/academy'
 
-// Stages an actual voice check-in is written for
+// Stages voice check-in written for
 const REVIEW_STAGES = [
   AcademyStages.ReviewOne,
   AcademyStages.ReviewFinal,
@@ -32,8 +32,8 @@ const REVIEW_STAGE_OPTIONS: FieldOption[] = REVIEW_STAGES.map((stage) => ({
 
 /**
  * Build the session form declarations
- * @param {string} [youtuberId] - Creator of the linked campaign, narrowing the referents
- * @param {string[]} [keptReferents] - Referents already seated, whatever their function now
+ * @param {string} [youtuberId] - Creator of the linked campaign
+ * @param {string[]} [keptReferents] - Referents already seated
  * @return {Promise<FieldDefinition[]>} - Field declarations
  */
 
@@ -258,7 +258,7 @@ export const OBJECTIVE_FIELDS: FieldDefinition[] = [
 ]
 
 /**
- * Read the moderators a session may still take in
+ * Read moderators session takes in
  * @param {string} sessionId - Session identifier
  * @return {Promise<FieldOption[]>} - Select options
  */

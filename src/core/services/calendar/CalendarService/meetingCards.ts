@@ -6,7 +6,7 @@ import { ROOT_IDENTITY } from '@/declarations/access/identity'
 import { MINUTE_MS } from '@/utils/constants/time'
 
 /**
- * File a meeting model on the Réunions page & link the entry to it
+ * File meeting model on Réunions
  * @param {{ id: string, title: string, emoji: string | null, startsAt: Date, endsAt: Date | null, templateId: string | null, youtuberId: string | null }} row - Entry just created
  * @param {string} ownerId - Who planned it
  * @param {string[]} memberIds - Members convened
@@ -31,7 +31,7 @@ export const fileMeeting = async (
     : null
   if (!template?.meetingAudience) return
 
-  // A team meeting is run by the Responsables of the team, the others by the root administrator
+  // Team meeting run by team responsables
   const team = template.functionName
     ? await prisma.team.findFirst({
         where: functionTeamWhere(row.youtuberId, template.functionName),
@@ -62,7 +62,7 @@ export const fileMeeting = async (
 }
 
 /**
- * Keep the card of the Réunions page in line with the entry it was filed for
+ * Keep Réunions card with entry
  * @param {Object} row - Entry just written
  * @param {string | null} row.meetingId - Card it is linked to
  * @param {string} row.title - Entry title
@@ -98,7 +98,7 @@ export const syncMeetingCard = async (row: {
 }
 
 /**
- * Drop the cards of the Réunions page that entries of a meeting or slot model had filed
+ * Drop Réunions cards filed by models
  * @param {string[]} ids - Entries about to be removed
  * @return {Promise<void>} - Cards removed
  */

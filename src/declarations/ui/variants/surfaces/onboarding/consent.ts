@@ -26,7 +26,7 @@ export const CONSENT_STYLES = {
   heading: 'text-base font-bold tracking-tight',
   body: 'flex flex-col gap-3 text-sm text-[var(--color-ink-subtle)]',
   choice: 'flex items-start gap-3 text-sm',
-  // Both answers sit centred on one column
+  // Answers centred in one column
   actions: 'mx-auto flex w-full max-w-xs flex-col items-stretch gap-3 pt-2',
   action: 'w-full justify-center',
   divider: 'h-px w-full bg-[var(--color-border)]',

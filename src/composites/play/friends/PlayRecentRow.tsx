@@ -18,7 +18,7 @@ export interface PlayRecentRowProps {
 }
 
 /**
- * Recent game: link, forget cross, right click menu
+ * Recent game link & menu
  * @param {PlayRecentRowProps} props - Game & handlers
  * @return {JSX.Element}
  */

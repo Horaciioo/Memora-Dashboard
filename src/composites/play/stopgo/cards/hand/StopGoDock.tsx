@@ -39,18 +39,18 @@ export interface StopGoDockProps {
   colors: StopGoOpponent['color'][]
 }
 
-// Gap between two card sounds while the hand folds or unfolds
+// Gap between card sounds when folding
 const FLIP_STEP_MS = 70
 
-// Keys do nothing while the hand is folded
+// Keys idle while hand folded
 const noop = () => undefined
 
-// Share of a clock left, between 0 & 1
+// Share of a clock left
 const shareLeft = (endsAt: Date | string | null, now: number, seconds: number): number =>
   endsAt ? Math.max(0, Math.min(1, (new Date(endsAt).getTime() - now) / (seconds * SECOND_MS))) : 0
 
 /**
- * Bottom of the screen: my car, my hand, the piles, & the choices that cover the board
+ * Screen bottom car & hand
  * @param {StopGoDockProps} props - Dock
  * @return {JSX.Element | null} - Nothing for a spectator
  */
@@ -74,7 +74,7 @@ export const StopGoDock = ({
   const isLive = board.phase === StopGoPhases.Playing
   const isTurn = isLive && board.turnId === viewerId && !board.window && !board.pickerId
   const held = (you?.hand ?? []).filter((card) => !card.isPicking)
-  // The card of the turn stays on the pile until the player takes it
+  // Turn card stays until taken
   const isWaiting = isTurn && !!you?.canDraw
   const isPlaying = isTurn && !isWaiting
   const cards = held
@@ -96,13 +96,13 @@ export const StopGoDock = ({
     await moves.discard(id)
   }
 
-  // A card with no target goes on a second click, the others wait for their targets
+  // Card no target second click
   const quickPlay = (id: string) => {
     const aims = you?.playable[id]
     if (isPlaying && aims && aims.length === 0) void play(id)
   }
 
-  // One card sound per card, in the order the hand moves
+  // One card sound per card
   const toggleFold = () => {
     setChosenId(null)
     const next = !isFolded
@@ -115,7 +115,7 @@ export const StopGoDock = ({
     })
   }
 
-  // A drag down folds, a drag up unfolds, a plain tap flips it
+  // A drag down folds
   const slide = useFoldSlide(isFolded, toggleFold)
 
   if (!you || !me) return null

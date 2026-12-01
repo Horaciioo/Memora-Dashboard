@@ -1,23 +1,23 @@
 /**
- * Notebook hub: its class & the words written on its lines
+ * Notebook hub class & lines
  * @type {Object}
  */
 
 export const PLAY_PAPER = {
   ground: 'play-paper',
-  // Squares kept clear on the left of the margin line
+  // Squares kept clear left of margin
   marginSquares: 4,
-  // Middle of the page kept clear for the menu, share of its width & height
+  // Middle of page kept clear
   clear: { width: 0.54, height: 0.64 },
   // Squares a letter takes
   squaresPerLetter: 0.55,
   // Pen drift in degrees
   tilt: 1.6,
-  // Tries to find a free spot before resting
+  // Free spot before resting
   attempts: 12,
-  // Share of words written with a mistake
+  // Share of words written with mistake
   typoRate: 0.35,
-  // Pen pace in ms: a letter, a mistake spotted, the finished word, a letter wiped, the blank page
+  // Pen pace per letter & word
   pace: { write: 120, notice: 800, hold: 2400, erase: 40, rest: 700 },
   words: [
     'Zèbre',

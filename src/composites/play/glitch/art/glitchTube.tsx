@@ -1,7 +1,7 @@
 import { GLITCH_BANNER } from '@/declarations/play/glitch/banner'
 
 /**
- * Tube defs: scanlines, vignette & the two colour plates
+ * Tube scanlines defs
  * @param {object} props - Id prefix
  * @return {JSX.Element}
  */
@@ -34,7 +34,7 @@ export const GlitchDefs = ({ id }: { id: string }) => (
 )
 
 /**
- * One twin scene, a pixel landscape; the second copy hides the differences
+ * One twin scene
  * @param {object} props - Twin flag
  * @return {JSX.Element}
  */
@@ -82,7 +82,7 @@ export const GlitchScene = ({ isTwin }: { isTwin?: boolean }) => (
 )
 
 /**
- * Pink felt circles around the spotted differences
+ * Pink felt around differences
  * @param {object} props - Scene scale
  * @return {JSX.Element}
  */

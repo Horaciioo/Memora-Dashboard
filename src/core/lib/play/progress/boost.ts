@@ -8,7 +8,7 @@ import type { PlayGameName } from '@/utils/constants/games/play'
  * Extra XP paid on a game
  * @typedef {Object} PlayBoost
  * @property {PlayXpPartName} key - Line shown at the end
- * @property {number} percent - Extra share, 30 for +30 %
+ * @property {number} percent - Extra share
  */
 
 export interface PlayBoost {
@@ -20,7 +20,7 @@ export interface PlayBoost {
  * Boost switched on & not yet ended
  * @param {boolean} isOn - Switch
  * @param {number} percent - Extra share
- * @param {string | null} until - End, none when open
+ * @param {string | null} until - End
  * @param {Date} now - Moment asked
  * @return {boolean}
  */
@@ -43,7 +43,7 @@ export const isFeatured = (config: PlayConfigView, game: PlayGameName) =>
  * @param {PlayConfigView} config - Settings
  * @param {PlayGameName} game - Game
  * @param {Date} [now] - Moment asked
- * @return {PlayBoost[]} - Featured first, then the global one
+ * @return {PlayBoost[]} - Featured first
  */
 
 export const boostsOf = (config: PlayConfigView, game: PlayGameName, now = new Date()) => {
@@ -65,21 +65,21 @@ export const boostsOf = (config: PlayConfigView, game: PlayGameName, now = new D
 }
 
 /**
- * Total extra share a game earns now, for the badge
+ * Extra share a game earns now
  * @param {PlayConfigView} config - Settings
  * @param {PlayGameName} game - Game
  * @param {Date} [now] - Moment asked
- * @return {number} - Percent, 0 without boost
+ * @return {number} - Percent
  */
 
 export const boostPercentOf = (config: PlayConfigView, game: PlayGameName, now = new Date()) =>
   boostsOf(config, game, now).reduce((sum, boost) => sum + boost.percent, 0)
 
 /**
- * Boost a finished group quest gives a player
- * @param {Date | null} until - End of the boost, null when none
+ * Boost from finished group quest
+ * @param {Date | null} until - End of the boost
  * @param {Date} [now] - Moment asked
- * @return {PlayBoost | null} - Boost, null when ended or never earned
+ * @return {PlayBoost | null} - Boost
  */
 
 export const questBoostOf = (until: Date | null, now = new Date()): PlayBoost | null =>

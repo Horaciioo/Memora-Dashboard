@@ -1,7 +1,7 @@
 import { pathToFileURL } from 'node:url'
 import { prisma, fxDiscordId } from './lib/client.ts'
 
-// Sits well past every index the seed hands out
+// Beyond seed index range
 const QA_INDEX = 99_999
 
 // Carries the fixture prefixes
@@ -10,7 +10,7 @@ export const QA_DISCORD_ID = fxDiscordId(QA_INDEX)
 const QA_NAME = 'QA Claude'
 
 /**
- * Create or refresh the account used to check screens
+ * Account used to check screens
  * @return {Promise<void>} - Account upserted
  */
 

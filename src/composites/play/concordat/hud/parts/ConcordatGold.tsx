@@ -4,13 +4,13 @@ import { CONCORDAT_HUD_COPY } from '@/declarations/play/concordat/hudCopy'
 
 export interface ConcordatGoldProps {
   amount: number
-  // Shown before the figure, such as a plus
+  // Shown before the figure
   prefix?: string
   className?: string
 }
 
 /**
- * Gold amount, the figure then the coin glyph
+ * Gold amount
  * @param {ConcordatGoldProps} props - Amount
  * @return {JSX.Element}
  */

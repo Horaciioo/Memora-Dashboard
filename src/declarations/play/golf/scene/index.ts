@@ -7,7 +7,7 @@ import { GOLF_SCENE_DECOR } from '@/declarations/play/golf/scene/decor'
 import { GOLF_SCENE_GROUND } from '@/declarations/play/golf/scene/ground'
 
 /**
- * Look of the 3D course, sizes in metres
+ * Look of the 3D course
  * @type {Object}
  */
 
@@ -21,5 +21,5 @@ export const GOLF_SCENE = {
   ...GOLF_SCENE_GROUND,
 } as const
 
-// Rows the round table always shows, empty ones included
+// Rows the round table always shows
 export const GOLF_PANEL_ROWS = 5

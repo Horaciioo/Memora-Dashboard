@@ -24,7 +24,7 @@ const alphabet = readString(suspens.alphabet, {
   fallback: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
 }).toUpperCase()
 
-// Errors never outnumber the parts of the drawing
+// Errors fit drawing parts
 const errors = readRange(suspens.errors, 'play/suspens.errors', { initial: 6, min: 6, max: 10 })
 
 /**
@@ -44,7 +44,7 @@ export const SUSPENS_SETTINGS = {
     fallback: 3,
     min: 0,
   }),
-  // Turns of the table, everyone sets a word once per lap
+  // Turns of the table
   laps: readRange(suspens.laps, 'play/suspens.laps', { initial: 1, min: 1, max: 3 }),
   errors: {
     ...errors,
@@ -80,7 +80,7 @@ export const SUSPENS_SETTINGS = {
   scoring: {
     cell: readInteger(scoring.cell, { path: 'play/suspens.scoring.cell', fallback: 2, min: 0 }),
     solve: readInteger(scoring.solve, { path: 'play/suspens.scoring.solve', fallback: 4, min: 0 }),
-    // Bonus per error left when the word is completed
+    // Bonus per error left
     solveLeft: readInteger(scoring.solveLeft, {
       path: 'play/suspens.scoring.solveLeft',
       fallback: 1,
@@ -98,7 +98,7 @@ export const SUSPENS_SETTINGS = {
     }),
   },
   alphabet: [...alphabet],
-  // Letters from the most to the least common in French, the bots start with the first
+  // Letters most to least common
   frequency: [
     ...readString(suspens.frequency, {
       path: 'play/suspens.frequency',

@@ -19,7 +19,7 @@ import { ReviewStatuses } from '@/utils/constants/training/academy'
 import type { ReviewAdviceName } from '@/utils/constants/access/hierarchy'
 
 /**
- * What a responsable sends on a check-in
+ * What responsable sends on check-in
  * @typedef {Object} ReviewDecisionInput
  * @property {ReviewAdviceName} [decision] - Outcome kept
  * @property {boolean} [bounce] - Sent back to the referent
@@ -112,7 +112,7 @@ export const useJuniorFile = (
   const [reviews, setReviews] = useSyncedState(initialReviews)
   const { isSaving, issues, clearIssues, run } = useMutation()
 
-  // Every junior mutation answers with the whole session
+  // Every junior change answers with session
   const pickSelf = useCallback(
     (rows: JuniorView[] | null, id: string) => {
       const mine = rows?.find((row) => row.id === id)

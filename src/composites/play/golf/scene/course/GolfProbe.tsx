@@ -13,7 +13,7 @@ const EVERY = 0.25
 const CENTRE = new Vector2(0, 0)
 
 /**
- * Course spot under the screen centre, in course file units, for admins
+ * Course spot under the screen centre
  * @param {Object} props - Lawn & callback
  * @param {RefObject<Group | null>} props.lawn - Lawn group
  * @param {(spot: [number, number] | null) => void} props.onProbe - Spot read
@@ -36,7 +36,7 @@ export const GolfProbe = ({
     since.current = 0
     raycaster.setFromCamera(CENTRE, camera)
     const hit = raycaster.intersectObjects(lawn.current?.children ?? [], true)[0]
-    // Course files are written before the layout scale
+    // Course files written before scale
     const scale = GOLF_SETTINGS.physics.layoutScale
     onProbe(hit ? [hit.point.x / scale, hit.point.z / scale] : null)
   })

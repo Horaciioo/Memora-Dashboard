@@ -29,7 +29,7 @@ export interface ReportPresence {
 }
 
 /**
- * One Livecon level in force during the live
+ * Livecon level during live
  * @typedef {Object} ReportLevel
  */
 
@@ -62,7 +62,7 @@ export interface LiveReport {
   peak: { at: string; count: number } | null
   levels: { level: number; name: string; from: string; to: string | null }[]
   teamActiveSeconds: number
-  // Where the platform feed was lost, set by the service
+  // Where the platform feed was lost
   coverage?: LiveCoverage | null
 }
 
@@ -92,7 +92,7 @@ export const buildLiveReport = (input: {
   const kinds = new Map<ModerationKind, number>()
   done.forEach((action) => kinds.set(action.kind, (kinds.get(action.kind) ?? 0) + 1))
 
-  // Moderators: gestures & time
+  // Moderators gestures & time
   const moderators = new Map<string, LiveReport['moderators'][number]>()
   const seat = (key: string, name: string, isMember: boolean) => {
     const existing = moderators.get(key)

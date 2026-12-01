@@ -11,10 +11,10 @@ import { MANAGEMENT_SETTINGS } from '@/declarations/configurations/settings'
 import type { ManagedNote } from '@/types/management'
 
 /**
- * Read the private remarks left in the perimeter
+ * Read private remarks in perimeter
  * @param {AccessScope} scope - Perimeter
  * @param {boolean} isAdmin - Viewer sits at admin level
- * @return {Promise<ManagedNote[]>} - Notes, latest first
+ * @return {Promise<ManagedNote[]>} - Notes
  */
 
 export const listManagedNotes = async (
@@ -22,7 +22,7 @@ export const listManagedNotes = async (
   isAdmin: boolean
 ): Promise<ManagedNote[]> => {
   const rows = await prisma.accountNote.findMany({
-    // What Memora writes itself is not a remark
+    // Memora's own writing is not remark
     where: { system: false, account: managedAccounts(scope, isAdmin) },
     include: { author: true, account: { select: MANAGED_MEMBER_SELECT } },
     orderBy: { createdAt: 'desc' },

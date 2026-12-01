@@ -28,10 +28,9 @@ export interface CreatorAccountMenuProps {
 }
 
 /**
- * Account footer of the rail, its box opening beside the rail with the account actions
- * & the latest notifications
+ * Account footer of the rail
  * @param {ViewContext} viewContext - View resolved server-side
- * @param {boolean} [isCompact] - Rail is folded, only a small portrait shows
+ * @param {boolean} [isCompact] - Rail is folded
  * @return {JSX.Element | null}
  */
 

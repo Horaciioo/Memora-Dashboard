@@ -27,7 +27,7 @@ import victoryFile from '@/configurations/play/concordat/victory.json'
 import weaponsFile from '@/configurations/play/concordat/weapons.json'
 import zonesFile from '@/configurations/play/concordat/zones.json'
 
-// Concordat configuration, one file per system
+// Concordat configuration
 const file = {
   ...generalFile,
   durationMinutes: durationMinutesFile,

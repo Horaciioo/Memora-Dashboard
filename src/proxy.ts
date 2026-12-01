@@ -23,7 +23,7 @@ const PUBLIC_PATHS: string[] = [
   MANIFEST_PATH,
 ]
 
-// Short address of an event & its card picture
+// Event address & card picture
 const SHARE_PATH = new RegExp(
   `^/(opengraph-image.*|(${DEMO_EVENT_ID}|${EVENT_ID_PATTERN.source.slice(1, -1)})(/opengraph-image.*)?)$`
 )
@@ -32,7 +32,7 @@ const SHARE_PATH = new RegExp(
 const PUBLIC_PREFIXES: string[] = ['/integration', '/exercise', '/unban', ROUTES.welcome]
 
 /**
- * Build the per-request nonce & the policy carrying it
+ * Per-request nonce & policy
  * @return {{ nonce: string, policy: string }} - Request nonce & policy
  */
 
@@ -46,7 +46,7 @@ const buildPolicy = (): { nonce: string; policy: string } => {
 }
 
 /**
- * Continue routing with the policy attached to both request & response
+ * Routing with the policy attached
  * @param {NextRequest} request - Incoming request
  * @return {NextResponse} - Response carrying the policy
  */
@@ -54,7 +54,7 @@ const buildPolicy = (): { nonce: string; policy: string } => {
 const withPolicy = (request: NextRequest): NextResponse => {
   const { nonce, policy } = buildPolicy()
 
-  // The document reads the nonce back off its own request headers
+  // Document reads nonce from its headers
   const headers = new Headers(request.headers)
   headers.set(NONCE_HEADER, nonce)
   headers.set(PATH_HEADER, request.nextUrl.pathname)
@@ -85,7 +85,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     UNBAN_CONTEST_PATH.test(pathname) ||
     PUBLIC_PREFIXES.some((prefix) => pathname.startsWith(`${prefix}/`))
 
-  // A stale token fails closed rather than crashing the proxy
+  // Stale token fails closed
   const hasSession = token ? await isSessionTokenValid(token).catch(() => false) : false
 
   // Origin members used
@@ -103,14 +103,14 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 
   const response = withPolicy(request)
 
-  // A Deban. page depends on who opens it
+  // Deban page by opener
   if (pathname.startsWith(UNBAN_PRIVATE_PAGES.prefix) || UNBAN_CONTEST_PATH.test(pathname)) {
     Object.entries(UNBAN_PRIVATE_PAGES.headers).forEach(([name, value]) =>
       response.headers.set(name, value)
     )
   }
 
-  // A dead token stops being resent even on open routes
+  // Dead token never resent
   if (!hasSession && token) response.cookies.delete(SESSION_COOKIE)
 
   return response

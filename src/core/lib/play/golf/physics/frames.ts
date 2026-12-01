@@ -1,7 +1,7 @@
-// Track precision, centimetres
+// Track precision
 const UNITS = 100
 
-// Numbers per frame, x y z
+// Numbers per frame
 const STRIDE = 3
 
 /**
@@ -27,7 +27,7 @@ export const pathPoint = (x: number, y: number, z: number): [number, number, num
 export const pathLength = (path: number[]): number => Math.floor(path.length / STRIDE)
 
 /**
- * Spot of a track between two frames
+ * Spot of track between frames
  * @param {number[]} path - Track
  * @param {number} frame - Fractional frame
  * @return {{ x: number, y: number, z: number }} - Metres

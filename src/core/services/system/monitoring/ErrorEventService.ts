@@ -16,13 +16,13 @@ import type { ErrorSeverity, ErrorSource, Prisma } from '@prisma/client'
  * @property {ErrorSeverity} severity - Gravity
  * @property {ErrorSource} source - Where it came from
  * @property {unknown} [error] - Thrown value
- * @property {string} [stack] - Frames when the error came from elsewhere
+ * @property {string} [stack] - Frames when error came elsewhere
  * @property {string} [message] - Text when nothing was thrown
  * @property {string | null} [route] - Method & path
  * @property {string | null} [accountId] - Member who lived it
- * @property {string | null} [sessionId] - Sign-in session row, never the token
+ * @property {string | null} [sessionId] - Sign-in session row
  * @property {string | null} [requestId] - Request identifier
- * @property {Record<string, unknown>} [context] - Extra facts, masked
+ * @property {Record<string, unknown>} [context] - Extra facts
  */
 
 export interface ErrorInput {
@@ -41,7 +41,7 @@ export interface ErrorInput {
 // Service name written on every line
 const SERVICE = 'memora-web'
 
-// Last write of each fingerprint & the hits that waited
+// Last write per fingerprint
 const lastWrite = new Map<string, number>()
 const waiting = new Map<string, number>()
 
@@ -49,7 +49,7 @@ const waiting = new Map<string, number>()
 let minuteStart = 0
 let minuteCount = 0
 
-// A write must never report its own failure
+// Write never reports its own failure
 let isWriting = false
 
 // Under the cap for this minute
@@ -75,7 +75,7 @@ const safeContext = (
 }
 
 /**
- * Keep an error, same ones fold into one counted line
+ * Keep an error
  * @param {ErrorInput} input - Error to keep
  * @return {Promise<void>} - Never rejects
  */
@@ -89,7 +89,7 @@ export const recordError = async (input: ErrorInput): Promise<void> => {
     const stack = input.stack ?? traceOf(input.error)
     const fingerprint = fingerprintOf({ source: input.source, route: input.route, message, stack })
 
-    // Bursts of one error wait, floods stop
+    // Bursts of one error wait
     const last = lastWrite.get(fingerprint)
     if (last !== undefined && now - last < NEXUS_OBSERVABILITY.minIntervalSeconds * SECOND_MS) {
       waiting.set(fingerprint, (waiting.get(fingerprint) ?? 0) + 1)
@@ -138,7 +138,7 @@ export const recordError = async (input: ErrorInput): Promise<void> => {
 }
 
 /**
- * Drop old lines & keep the table bounded
+ * Drop old lines keep table bounded
  * @return {Promise<void>} - Purged
  */
 

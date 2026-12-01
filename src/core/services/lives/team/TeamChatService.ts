@@ -29,10 +29,10 @@ const MESSAGE_SELECT = {
 } as const
 
 /**
- * Whether a member may use the chat of a live
+ * Whether member may use live chat
  * @param {string} liveId - Live
  * @param {SessionUser} session - Member
- * @return {Promise<boolean>} - Convened, coordinating, or leading
+ * @return {Promise<boolean>} - Convened
  */
 
 export const canUseTeamChat = async (liveId: string, session: SessionUser): Promise<boolean> => {
@@ -48,10 +48,10 @@ export const canUseTeamChat = async (liveId: string, session: SessionUser): Prom
 }
 
 /**
- * Whether a member may read the referents room of a live
+ * Whether member may read referents room
  * @param {string} liveId - Live
  * @param {SessionUser} session - Member
- * @return {Promise<boolean>} - Referent, responsable or above, in the chat
+ * @return {Promise<boolean>} - Referent
  */
 
 export const canUseReferentsRoom = async (
@@ -73,7 +73,7 @@ const topicOf = (liveId: string, scope: TeamChatScope): string =>
   scope === 'all' ? LIVE_TOPICS.team(liveId) : LIVE_TOPICS.privateRoom(liveId, scope)
 
 /**
- * Whether a member may use one room of a live
+ * Whether member may use live room
  * @param {string} liveId - Live
  * @param {SessionUser} session - Member
  * @param {TeamChatScope} scope - Room
@@ -91,7 +91,7 @@ export const canUseScope = async (
   return scope === 'all' || LEADERSHIP_ROLES.includes(session.role)
 }
 
-// Room opened to the member, or refused
+// Room opened to the member
 const guardScope = async (
   liveId: string,
   session: SessionUser,
@@ -125,12 +125,12 @@ const toMessage = (row: {
 })
 
 /**
- * Page of the chat of a live
+ * Chat page of live
  * @param {string} liveId - Live
  * @param {SessionUser} session - Reader
  * @param {string | null} cursor - Oldest message of the previous page
- * @param {unknown} [scope] - Room read, all by default
- * @return {Promise<LiveTeamPage>} - Page, oldest first
+ * @param {unknown} [scope] - Room read
+ * @return {Promise<LiveTeamPage>} - Page
  */
 
 export const listTeamMessages = async (
@@ -147,7 +147,7 @@ export const listTeamMessages = async (
     where: { liveId, scope: room },
     select: MESSAGE_SELECT,
     orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-    // One more row tells whether a page follows
+    // One row tells if page follows
     take: size + 1,
     ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
   })
@@ -160,7 +160,7 @@ export const listTeamMessages = async (
 }
 
 /**
- * Write a message & hand it to the team
+ * Write message to team
  * @param {Object} input - Message
  * @param {string} input.liveId - Live
  * @param {SessionUser} input.session - Author
@@ -205,7 +205,7 @@ export const sendTeamMessage = async (input: {
 }
 
 /**
- * Tell a room that a member is writing
+ * Tell room member is writing
  * @param {Object} input - Signal
  * @param {string} input.liveId - Live
  * @param {SessionUser} input.session - Writer
@@ -227,7 +227,7 @@ export const signalTyping = async (input: {
 }
 
 /**
- * Add or take back an emoji on a message
+ * Add or take back emoji
  * @param {Object} input - Reaction
  * @param {string} input.liveId - Live
  * @param {SessionUser} input.session - Member

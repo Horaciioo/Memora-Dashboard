@@ -9,7 +9,7 @@ export const MODVIEW_MOBILE = {
   root: 'fixed inset-0 z-[45] flex flex-col overflow-hidden bg-[var(--twitch-background)] pt-[env(safe-area-inset-top)] text-[var(--color-ink)] md:hidden',
   header: 'flex h-12 shrink-0 items-center gap-2 px-3',
   headerTitle: 'min-w-0 flex-1 truncate text-sm font-bold',
-  // Glyph of the page on a soft tile, as the desktop panels
+  // Page glyph on soft tile
   headerTile:
     'flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-[var(--color-selection)] text-[var(--color-on-selection)]',
   headerIcon: 'size-[1.125rem]',
@@ -33,16 +33,16 @@ export const MODVIEW_MOBILE = {
   streamMetaIcon: 'size-3.5',
   tabs: 'shrink-0 pt-2',
   box: 'flex flex-col gap-2 rounded-[var(--radius-md)] bg-[var(--twitch-head)] p-3',
-  // Boxes keep their size, the gaps between them are equal
+  // Boxes keep their size
   scrollEven: 'justify-evenly',
   boxTitle: 'text-xs font-bold tracking-wide text-[var(--color-ink-accent)] uppercase',
   boxEmpty: 'text-sm text-[var(--twitch-muted)] italic',
-  // Information banner: gradient to catch the eye, the message runs right to left
+  // Information banner gradient
   ticker:
     'relative mx-3 mt-1.5 flex shrink-0 overflow-hidden rounded-[var(--radius-md)] bg-[linear-gradient(100deg,var(--color-brand-700),var(--color-brand-500),var(--color-apple-green))] py-2 text-left text-sm font-bold text-white',
   tickerTrack: 'info-ticker-run flex w-max shrink-0',
   tickerText: 'shrink-0 pr-16 whitespace-nowrap',
-  // Page placement: dashed page blocks dragged along the swipe
+  // Dashed page blocks along swipe
   pagesHint: 'text-sm text-[var(--color-ink-subtle)]',
   pagesStage: 'relative h-44 shrink-0 touch-none select-none',
   pagesSlot: 'absolute top-0 h-full w-1/4 p-1 transition-[left] duration-300 ease-out',
@@ -52,18 +52,18 @@ export const MODVIEW_MOBILE = {
   pagesCardHeld:
     'scale-110 rotate-3 border-solid border-transparent bg-[var(--color-selection)] text-[var(--color-on-selection)] shadow-xl',
   pagesSteps: 'flex justify-between px-1 text-xs font-bold text-[var(--color-ink-subtle)]',
-  // Actions: tidy rows, a handle to drag, a touch opens the sheet
+  // Tidy rows & drag handle
   actions: 'flex flex-col gap-2',
   actionRow:
     'glass-thick flex items-center gap-2 rounded-[var(--radius-lg)] border py-2 pr-3 pl-0 transition-[transform,box-shadow] duration-200',
   actionRowHeld: 'scale-[1.02] shadow-xl',
-  // Narrow handle, as tall as the row so it stays easy to grab
+  // Narrow handle
   actionGrip:
     'flex w-5 shrink-0 touch-none items-center justify-center self-stretch text-[var(--color-ink-subtle)]',
-  // Dashed box under the rows, as the other add boxes
+  // Dashed box under the rows
   actionNew:
     'touch-target flex w-full items-center justify-center gap-2 rounded-[var(--radius-lg)] border-2 border-dashed border-[var(--color-border-strong)] py-4 text-sm font-bold text-[var(--color-ink-subtle)] enabled:active:bg-[var(--color-hover)] disabled:opacity-50',
-  // Glyph alone, in the tone of its kind
+  // Glyph alone
   actionGlyph: 'size-6 shrink-0 text-[var(--tone)]',
   actionGlyphOff: 'opacity-40',
   actionOpen: 'flex min-w-0 flex-1 items-center gap-3 py-1 text-left',
@@ -90,9 +90,9 @@ export const MODVIEW_MOBILE = {
     'touch-target flex items-center gap-2 self-start text-sm font-bold text-[var(--color-ink-accent)]',
   settingsFoot: 'flex shrink-0 justify-end gap-2 px-3 py-2',
   window: 'flex min-h-0 flex-1 flex-col overflow-hidden',
-  // Unban desk: names, chat, reason, then the actions
+  // Unban desk names & actions
   unban: 'flex min-h-0 flex-1 flex-col gap-3',
-  // Panes of the carousel share one cell, the one leaving over the one coming
+  // Carousel panes share one cell
   unbanStackName: 'grid min-w-0 flex-1 overflow-hidden [perspective:600px]',
   unbanStackBody:
     'grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)] overflow-hidden [perspective:1000px]',

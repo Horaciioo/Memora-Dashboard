@@ -1,4 +1,4 @@
-/* Rail on the pale frame: dark ink, faint washes */
+/* Rail on pale frame */
 .rail-ground {
   --color-ink: var(--color-on-frame);
   --color-ink-subtle: var(--color-on-frame-subtle);
@@ -18,7 +18,7 @@
   color: var(--color-ink);
 }
 
-/* Panels laid from the rail take the page tokens back */
+/* Rail panels take page tokens */
 .rail-reset,
 .nav-sheet [aria-current='page'],
 .rail-ground [aria-current='page'] {
@@ -37,12 +37,12 @@
   --color-brand-800: var(--page-brand-800);
 }
 
-/* Keep the rail ink out of panels */
+/* Rail ink kept out of panels */
 .rail-reset {
   color: var(--color-ink);
 }
 
-/* Open page: grey fading right, like a chosen select option, never white */
+/* Open page greys never white */
 .nav-sheet [aria-current='page'],
 .rail-ground [aria-current='page'] {
   color: var(--page-ink);
@@ -59,7 +59,7 @@
   box-shadow: none;
 }
 
-/* Dark mode: the grey is the raised surface */
+/* Dark mode grey is raised */
 :root.dark .nav-sheet [aria-current='page'],
 :root.dark .rail-ground [aria-current='page'] {
   background: linear-gradient(
@@ -71,7 +71,7 @@
   background-origin: border-box;
 }
 
-/* Compact rail: glyphs only, labels fade before they leave the flow */
+/* Compact rail glyphs only */
 .rail-fold {
   transition:
     opacity var(--motion-duration-fast) ease,
@@ -99,7 +99,7 @@
   flex-direction: column;
 }
 
-/* Glyphs share the width of the boxes above, groups split by a hairline */
+/* Glyphs share box width */
 .rail-ground[data-compact] .rail-nav {
   gap: 0.5rem;
   padding-top: 0.75rem;
@@ -115,7 +115,7 @@
   padding: 0.625rem 0;
 }
 
-/* Apple frost: milky tint over a strong blur, lit edge, the rail ground glows through */
+/* Milky frost with lit edge */
 .rail-ground .glass-panel:not(.fixed, .shortcut-fresh, .shortcut-live, [aria-current='page']) {
   background: var(--frost-fill);
   -webkit-backdrop-filter: blur(var(--frost-blur)) saturate(var(--frost-saturate));
@@ -143,7 +143,7 @@
   }
 }
 
-/* Thick tinted glass, the chat button's recipe: profile box in the role colours, shortcuts in silver */
+/* Thick tinted chat button glass */
 .rail-ground .rail-footer-box.glass-panel,
 .rail-ground .rail-shortcuts .glass-panel:not(.shortcut-fresh, .shortcut-live) {
   --tint-a: rgb(255 255 255 / 0.62);
@@ -161,7 +161,7 @@
     0 6px 18px -6px color-mix(in srgb, var(--tint-a) 80%, transparent);
 }
 
-/* Profile box & the open page carry the role colour */
+/* Profile box & page role colour */
 .rail-ground .rail-footer-box.glass-panel,
 .rail-ground .rail-shortcuts .glass-panel[aria-current='page'] {
   --tint-a: color-mix(in srgb, var(--color-frame-pink) 72%, transparent);
@@ -182,7 +182,7 @@
   }
 }
 
-/* Profile box recipe outside the rail: same role-colour glass, for a portrait box */
+/* Profile box recipe outside rail */
 .role-tint-box {
   --tint-a: color-mix(in srgb, var(--color-frame-pink) 72%, transparent);
   --tint-b: color-mix(in srgb, var(--color-frame-mauve) 64%, transparent);
@@ -198,7 +198,7 @@
     inset 0 0 18px rgb(255 255 255 / 0.3);
 }
 
-/* A live on air: red box, the glyph pulses */
+/* Live on air red glyph pulses */
 .rail-shortcuts .shortcut-live {
   background: var(--color-danger);
   border-color: color-mix(in srgb, var(--color-danger) 60%, white);
@@ -213,7 +213,7 @@
   animation: live-pulse var(--motion-duration-pulse) ease-in-out infinite;
 }
 
-/* Unread note: gold box, white glyph, a band of light crossing it on its own */
+/* Unread note gold box */
 .rail-shortcuts .shortcut-fresh {
   position: relative;
   overflow: hidden;
@@ -258,7 +258,7 @@
   }
 }
 
-/* Pages hanging under a destination: trunk & elbows grow, links slide in one after the other */
+/* Pages hang & links slide in */
 .rail-branch::before,
 .rail-branch::after {
   transform-origin: top;

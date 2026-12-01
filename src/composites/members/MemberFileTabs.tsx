@@ -111,7 +111,7 @@ export interface MemberFileTabsProps {
   moderation?: MemberModerationViewData | null
   canOpenReports: boolean
   canDeleteLives: boolean
-  // Heavy gestures, Responsables only
+  // Heavy gestures
   adminState: MemberAdminState | null
   canDelete: boolean
   // Memora Play
@@ -157,12 +157,12 @@ const LEAD_ROLES: string[] = ADMINISTRATION_ROLES
 
 const CONTACT_FIELD_NAMES = ['discordId', 'birthday', 'languages', 'timezone']
 
-// Functions of a junior in training, then of a junior Responsable
+// Functions of a junior in training
 const JUNIOR_RESPONSABLE_PREFIX = 'Junior Responsable'
 const JUNIOR_FUNCTION_PREFIX = 'Junior'
 
 /**
- * Row of a primary function: regular, junior, junior Responsable
+ * Primary function row levels
  * @param {FieldOption} option - Function option
  * @return {number} - Row index
  */
@@ -199,7 +199,7 @@ const optionLabel = (field: FieldDefinition, value: FieldValue): ReactNode => {
 }
 
 /**
- * One select value drawn with its mark, the logo of a division
+ * Select value with mark
  * @param {FieldDefinition} field - Field carrying the options
  * @param {FieldValue} value - Stored value
  * @param {OptionMarkKind} mark - Mark drawn before the label
@@ -235,7 +235,7 @@ const optionText = (field: FieldDefinition, value: string): string =>
   field.options?.find((option) => option.value === value)?.label ?? value
 
 /**
- * Every selected option of a multiselect field, one row per group with a divider between rows
+ * Selected multiselect options
  * @param {FieldDefinition} field - Field carrying the options
  * @param {FieldValue} value - Stored value
  * @param {OptionMarkKind} [mark] - Glyph drawn before each label
@@ -300,7 +300,7 @@ const optionMarks = (
  * @param {boolean} canWriteNotes - Member may write private remarks
  * @param {boolean} canReadLogs - Member may read the journal
  * @param {boolean} canManageAccess - Member may change permissions
- * @param {boolean} canPostAbsence - Viewer may post an absence for them
+ * @param {boolean} canPostAbsence - Viewer may post absence
  * @return {JSX.Element}
  */
 
@@ -347,11 +347,11 @@ export const MemberFileTabs = ({
   const [editingSocial, setEditingSocial] = useState<MemberSocial | null>(null)
   const [pendingAbsence, setPendingAbsence] = useState<MemberAbsence | null>(null)
   const [pendingSocial, setPendingSocial] = useState<MemberSocial | null>(null)
-  // Kept in sync with every inline commit
+  // Synced with every inline commit
   const [identityValues, setIdentityValues] = useState<FormValues>(detail.values)
 
   const { summary } = detail
-  // The root account is edited by its own holder only
+  // Root account edited by holder only
   const isLocked = summary.isRoot && !session?.isRoot
   const canEdit = canUpdate && !isLocked
 
@@ -360,7 +360,7 @@ export const MemberFileTabs = ({
 
   const admin = useMemberAdmin(detail.summary.id, adminState ?? NO_ADMIN_STATE)
   const [isSanctioning, setIsSanctioning] = useState(false)
-  // Arriving from the announcements page shows the departure message
+  // Arriving from announcements shows message
   const isFocused = useSearchParams().has(ANNOUNCEMENT_PARAM)
   const [departureMessage, setDepartureMessage] = useState<string | null>(
     isFocused ? (adminState?.departure?.body ?? null) : null
@@ -378,7 +378,7 @@ export const MemberFileTabs = ({
   const sanction = ({ kind, until, reason }: SanctionInput) =>
     kind === 'temporary' ? admin.suspend(until, reason) : depart(DepartureKinds.Dismissal)
 
-  // Everything not already edited in place lands behind the portrait
+  // Unedited content lands behind portrait
   const inlineNames = new Set([...CONTACT_FIELD_NAMES, ...ASSIGNMENT_FIELD_NAMES])
   const restFields = memberFields.filter((field) => !inlineNames.has(field.name))
 
@@ -387,7 +387,7 @@ export const MemberFileTabs = ({
     setDialog(next)
   }
 
-  // A member always tends their own social rows
+  // Member tends own social rows
   const canWriteSocials = canUpdate || session?.id === summary.id
 
   const openAbsence = (absence: MemberAbsence | null) => {
@@ -463,7 +463,7 @@ export const MemberFileTabs = ({
       field: fieldFor('divisionId'),
       display:
         optionWithMark(fieldFor('divisionId'), identityValues.divisionId, 'division') ??
-        // A junior sits in no division yet
+        // Junior in no division yet
         (summary.role === MemberRoles.Junior || summary.status === MemberStatuses.Academy
           ? MEMBER_COPY.unofficial
           : null),
@@ -484,7 +484,7 @@ export const MemberFileTabs = ({
       field: fieldFor('secondaryFunctionIds'),
       display: optionMarks(fieldFor('secondaryFunctionIds'), identityValues.secondaryFunctionIds),
     },
-    // A temporary function shows the session it lasts through
+    // Temporary function shows its session
     ...TEMPORARY_KINDS.flatMap((kind) => {
       const field = fieldByName.get(TEMPORARY_SEATS[kind].field)
       if (!field || !isFieldVisible(field, identityValues)) return []
@@ -552,7 +552,7 @@ export const MemberFileTabs = ({
     .filter((entry) => entry.field && !RAIL_FIELDS.includes(entry.field.name))
     .map(sealErased)
 
-  // Boxes of the file tab, each answering one question
+  // Boxes of the file tab
   const boxes: { title: string; labels: string[] }[] = [
     {
       title: MEMBER_COPY.boxAccess,
@@ -873,7 +873,7 @@ export const MemberFileTabs = ({
     </Section>
   )
 
-  // Activity & moderation are two views of the same tab
+  // Activity & moderation views of tab
   const memberAdminTab = () =>
     adminState && (
       <MemberAdminTab
@@ -910,7 +910,7 @@ export const MemberFileTabs = ({
       />
     )
 
-  // Views of the logs tab the viewer may open
+  // Logs tab views viewer may open
   const logViews: { value: LogView; label: string }[] = [
     ...(moderation !== undefined
       ? [{ value: 'moderation' as const, label: MEMBER_MODERATION_COPY.viewModeration }]
@@ -952,7 +952,7 @@ export const MemberFileTabs = ({
     </div>
   )
 
-  // Administration & Play are two views of the Admin tab
+  // Administration & Play views
   const adminTab = () => (
     <div className={MEMBER_MODERATION.stack}>
       {adminState && playAdmin && (
@@ -978,7 +978,7 @@ export const MemberFileTabs = ({
 
   return (
     <div className={MEMBER_FILE.layout}>
-      {/* On a phone the identity box belongs to the overview alone */}
+      {/* Phone identity box overview */}
       <div className={cn(MEMBER_FILE.railStack, tab !== 'overview' && 'hidden md:flex')}>
         {rail}
       </div>

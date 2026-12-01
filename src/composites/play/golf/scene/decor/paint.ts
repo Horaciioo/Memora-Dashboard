@@ -11,7 +11,7 @@ import type { GolfPaintKey } from '@/declarations/play/golf/look/paint'
 export type GolfPaint = Record<GolfPaintKey, Color>
 
 /**
- * Colour of a token, read on the page
+ * Colour of a token
  * @param {CSSStyleDeclaration} style - Computed page style
  * @param {string} token - CSS variable
  * @return {Color} - Colour
@@ -21,7 +21,7 @@ const colorOf = (style: CSSStyleDeclaration, token: string): Color =>
   new Color(style.getPropertyValue(token).trim() || undefined)
 
 /**
- * Every colour of a course, from its tokens
+ * Every colour of a course
  * @param {string} coursePaint - Course token prefix
  * @return {GolfPaint} - Colours
  */

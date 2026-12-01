@@ -1,4 +1,4 @@
-// Every date is read against the day the fixtures run
+// Every date read against fixture day
 const DAY_MS = 86_400_000
 
 export const TODAY = (() => {

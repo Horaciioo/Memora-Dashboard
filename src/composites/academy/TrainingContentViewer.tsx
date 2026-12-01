@@ -40,10 +40,10 @@ interface QuizScore {
 }
 
 /**
- * Quiz block taken through a form dialog
+ * Quiz block form dialog
  * @param {string | null} blockId - Block identifier
  * @param {() => void} onClose - Dismiss handler
- * @param {() => void} onScored - Called once the quiz is graded, to refresh the outline
+ * @param {() => void} onScored - Called once quiz is graded
  * @return {JSX.Element}
  */
 

@@ -4,7 +4,7 @@ import type { ConcordatMark } from '@/core/store/play/games/concordatView'
 import type { ConcordatWarFx } from '@/composites/play/concordat/board/draw/warState'
 
 /**
- * Offscreen layers of the map, one pixel per tile
+ * Offscreen layers of the map
  * @typedef {Object} ConcordatLayers
  */
 
@@ -15,7 +15,7 @@ export interface ConcordatLayers {
 }
 
 /**
- * Tile just taken, with the moment its front reaches it
+ * Tile just taken
  * @typedef {Object} ConcordatWave
  */
 
@@ -35,21 +35,21 @@ export interface ConcordatScene {
   width: number
   height: number
   layers: ConcordatLayers
-  // Colour per nation, index is the id, zero is the neutral
+  // Colour per nation
   colors: [number, number, number][]
   names: string[]
   places: ConcordatPlace[]
-  // Tile under the pointer, minus one for none
+  // Tile under the pointer
   hoverTile: number
-  // Nation washed, zero for none
+  // Nation washed
   washed: number
-  // Weapon armed on the pointer, its radius in tiles
+  // Weapon armed on the pointer
   aim: { radius: number; isGuard: boolean } | null
   // Clicks still echoing
   marks: ConcordatMark[]
-  // War state: bursts, mood & the smoothed clock
+  // War state bursts
   war: ConcordatWarFx
-  // Tick of the frame, fractional so that flights glide
+  // Tick of the frame
   tick: number
   // Font family of the page
   font: string

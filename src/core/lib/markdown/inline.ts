@@ -73,7 +73,7 @@ const RULES: InlineRule[] = [
 export const parseInline = (source: string): InlineNode[] => {
   if (source.length === 0) return []
 
-  // Keep the earliest match so nesting stays predictable
+  // Keep earliest match for predictable nesting
   let earliest: { index: number; rule: InlineRule; match: RegExpExecArray } | null = null
 
   for (const rule of RULES) {

@@ -7,7 +7,7 @@ export interface OverdueMarkProps {
 
 /**
  * Glyph warning of a late item
- * @param {keyof typeof DEADLINE_COPY} kind - Project, task or meeting
+ * @param {keyof typeof DEADLINE_COPY} kind - Project
  * @return {JSX.Element}
  */
 

@@ -16,7 +16,7 @@ export interface ConversationFeedProps {
 }
 
 /**
- * Handover as chat bubbles, scrolling up as new ones arrive
+ * Handover as chat bubbles
  * @param {ConversationFeedProps} props - Lines
  * @return {JSX.Element}
  */

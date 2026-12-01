@@ -26,8 +26,8 @@ export interface BilanModerationProps {
 }
 
 /**
- * Moderation side of the bilan: the whole team, or one moderator picked on top
- * @param {BilanModerationProps} props - Team, report & log
+ * Moderation side of the bilan
+ * @param {BilanModerationProps} props - Team
  * @return {JSX.Element}
  */
 
@@ -42,7 +42,7 @@ export const BilanModeration = ({
 }: BilanModerationProps) => {
   const [picked, setPicked] = useState(EVERYONE)
 
-  // Whoever has time on the live or an action in its log
+  // Time on live or logged action
   const options = useMemo<ModeratorOption[]>(() => {
     const seen = new Set(team.map((member) => member.accountId))
 

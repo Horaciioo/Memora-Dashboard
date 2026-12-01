@@ -30,9 +30,9 @@ export type PlayAdminSection = 'progress' | 'actions' | 'game' | 'access'
 export interface PlayAdminPanelProps {
   memberId: string
   initial: PlayAdminState
-  // Blocks drawn, every one without
+  // Blocks drawn
   only?: PlayAdminSection | PlayAdminSection[]
-  // Play colours instead of the dashboard ones
+  // Play colours not dashboard
   isPlay?: boolean
 }
 
@@ -58,7 +58,7 @@ const CONFIRMS: Record<Confirm, { title: string; description: string }> = {
 }
 
 /**
- * Titled block of the panel, a ribbon box in Play colours or a raised section
+ * Titled block of the panel
  * @param {Object} props - Block
  * @return {JSX.Element}
  */
@@ -83,7 +83,7 @@ const Block = ({
   )
 
 /**
- * Play view of the Admin tab: levels, current game, access, gestures
+ * Admin tab play view
  * @param {PlayAdminPanelProps} props - Member & resolved state
  * @return {JSX.Element}
  */
@@ -113,7 +113,7 @@ export const PlayAdminPanel = ({ memberId, initial, only, isPlay }: PlayAdminPan
     wipe: play.wipe,
   }
 
-  // A game card opens with its own record
+  // Game card opens with own record
   const statsOf = (game: string): FormValues => {
     const entry = play.state.games.find((item) => item.game === game)
 

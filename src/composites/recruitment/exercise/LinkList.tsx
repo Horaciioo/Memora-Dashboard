@@ -55,7 +55,7 @@ const statusOf = (link: ExerciseLinkView): string => {
 }
 
 /**
- * Links handed to the candidate, one per difficulty
+ * Links handed to the candidate
  * @param {LinkListProps} props - Component props
  * @return {JSX.Element}
  */

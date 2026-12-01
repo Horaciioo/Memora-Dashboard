@@ -9,7 +9,7 @@ import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 const { panorama } = GOLF_SCENE
 
 /**
- * Whole map of a course to fly over
+ * Course map to fly over
  * @param {Object} props - Course
  * @param {string} props.course - Course key
  * @return {JSX.Element}

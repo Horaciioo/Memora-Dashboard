@@ -65,7 +65,7 @@ const readAction = (raw: unknown): ModActionConfig | null => {
 /**
  * Keep the actions the registry accepts
  * @param {unknown} raw - Untrusted list
- * @return {ModActionConfig[] | null} - Clean list, null when it is not one
+ * @return {ModActionConfig[] | null} - Clean list
  */
 
 export const sanitizeActions = (raw: unknown): ModActionConfig[] | null => {
@@ -101,9 +101,9 @@ export const actionLabel = (action: ModActionConfig): string => {
 }
 
 /**
- * Text a button wears beside its glyph
+ * Text button wears beside glyph
  * @param {ModActionConfig} action - Action
- * @return {string | null} - Length or full label, null for the glyph alone
+ * @return {string | null} - Length or full label
  */
 
 export const actionFace = (action: ModActionConfig): string | null => {
@@ -117,7 +117,7 @@ export const actionFace = (action: ModActionConfig): string | null => {
  * @param {ModActionConfig} action - Action
  * @param {ActionTarget} target - Viewer & line
  * @param {boolean} [deleteMessage] - A warning also removes the line
- * @return {ModViewIntent | null} - Gesture, null when the target lacks a line
+ * @return {ModViewIntent | null} - Gesture
  */
 
 export const actionIntent = (
@@ -156,7 +156,7 @@ export const actionIntent = (
 }
 
 /**
- * Whether a warning still needs its reason
+ * Whether warning needs its reason
  * @param {ModActionConfig} action - Action
  * @return {boolean} - True when none was filled in
  */
@@ -165,9 +165,9 @@ export const needsReason = (action: ModActionConfig): boolean =>
   action.kind === 'warn' && !action.reason
 
 /**
- * Whether an action asks before it goes out
+ * Whether action asks before going out
  * @param {ModActionConfig} action - Action
- * @return {boolean} - True for a ban or a long timeout
+ * @return {boolean} - True for ban or long timeout
  */
 
 export const isHarsh = (action: ModActionConfig): boolean =>

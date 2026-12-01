@@ -7,7 +7,7 @@ import { RECRUITMENT_STREAM_EVENTS, RECRUITMENT_TOPICS } from '@/declarations/re
 import type { AnswerState } from '@/types/organisation/recruitment'
 
 /**
- * Tell a session's readers something moved, carrying identifiers only
+ * Tell a session's readers something moved
  * @param {string} sessionId - Session
  * @param {string} type - Event
  * @param {string} [candidateId] - Candidate concerned
@@ -25,9 +25,9 @@ const signal = async (
 }
 
 /**
- * Tell a session's readers a candidate changed
+ * Tell session readers candidate changed
  * @param {string} candidateId - Candidate
- * @param {string} [sessionId] - Session, read when unknown
+ * @param {string} [sessionId] - Session
  * @return {Promise<void>} - Sent
  */
 
@@ -45,7 +45,7 @@ export const signalCandidate = async (candidateId: string, sessionId?: string): 
 }
 
 /**
- * Tell a session's readers a candidate left
+ * Tell session readers candidate left
  * @param {string} sessionId - Session
  * @param {string} candidateId - Candidate
  * @return {Promise<void>} - Sent
@@ -55,7 +55,7 @@ export const signalCandidateRemoved = (sessionId: string, candidateId: string): 
   signal(sessionId, RECRUITMENT_STREAM_EVENTS.removed, { candidateId })
 
 /**
- * Tell a session's readers the session itself changed
+ * Tell session readers session changed
  * @param {string} sessionId - Session
  * @return {Promise<void>} - Sent
  */
@@ -64,7 +64,7 @@ export const signalSession = (sessionId: string): Promise<void> =>
   signal(sessionId, RECRUITMENT_STREAM_EVENTS.session)
 
 /**
- * Hand a noted answer to the session's readers, no read back needed
+ * Noted answer to session readers
  * @param {Object} input - Answer
  * @param {string} input.sessionId - Session
  * @param {string} input.candidateId - Candidate

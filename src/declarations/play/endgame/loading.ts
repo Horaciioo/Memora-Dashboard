@@ -6,13 +6,12 @@
 export const PLAY_LOADING = {
   title: 'Chargement de la partie',
   hint: 'Ça peut prendre un moment.',
-  // Rotation of the tips at the bottom
+  // Rotation of bottom tips
   tipMs: 4500,
-  // Cover & reveal of the squares
-  // Two salves of squares, each spreading over waveMs, then popMs for the last square
+  // Two salves of squares
   curtain: { columns: 12, rows: 8, waveMs: 900, popMs: 260, exitPadMs: 150 },
   brand: 'Memora Play',
-  // Bar eases toward the ceiling, the real page replaces it
+  // Bar eases toward the ceiling
   ceiling: 30,
   ease: 0.06,
   tickMs: 120,
@@ -21,7 +20,7 @@ export const PLAY_LOADING = {
 // Button label while a hub loads
 export const PLAY_HUB_LOADING = 'Chargement du Hub de partie…'
 
-// Gesture waiting on the server, shown with the moving logo
+// Gesture waiting on the server
 export const PLAY_BUSY = {
   delayMs: 180,
   label: {
@@ -42,16 +41,15 @@ export const PLAY_BUSY = {
   },
 } as const
 
-// Feed line of a table loading in the player's browser
+// Table loading feed line
 export const PLAY_SESSION_LOAD = {
   author: 'Memora',
   loading: 'La session se charge... ({percent}%)',
   done: 'Session chargée !',
   failed: 'Cette session ne s’est pas démarrée comme prévue.',
-  // Past this wait without the last step the session is reported as failed
+  // Session failed after long wait
   timeoutMs: 20000,
-  // Percent reached at the end of each step
-  // Shortest load: the bar never runs faster, so the squares are seen
+  // Shortest load never runs faster
   minMs: 1800,
   floor: 30,
   percent: { mounted: 35, socket: 55, fonts: 70, images: 85, painted: 100 },

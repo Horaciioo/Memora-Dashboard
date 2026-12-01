@@ -1,5 +1,5 @@
 /**
- * Emoji picker styles — a bare glyph opening the catalogue
+ * Emoji picker bare glyph
  * @type {Record<string, string>}
  */
 
@@ -12,7 +12,7 @@ export const EMOJI_PICKER_STYLES = {
 } as const
 
 /**
- * Emoji catalogue styles — bare glyphs on the surface
+ * Emoji catalogue bare glyphs
  * @type {Record<string, string>}
  */
 

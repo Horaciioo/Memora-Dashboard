@@ -6,30 +6,30 @@ import { LUDO_CORNERS, LUDO_LAYOUT } from '@/declarations/play/ludo/board'
 import { LUDO_BOARD, LUDO_CHAOS_PIECES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Grid stroke, cell units
+// Grid stroke
 const LINE = 0.025
-// Rounded tile: gap & corner radius, cell units
+// Rounded tile gap & radius
 const TILE = { gap: 0.05, radius: 0.24 }
-// Phone: square tiles edge to edge
+// Phone square tiles edge to edge
 const FLAT_TILE = { gap: 0, radius: 0 }
-// Yard inset & hole size, cell units
+// Yard inset & hole size
 const YARD_INSET = 0.55
 const HOLE = 0.48
-// Star radii, cell units
+// Star radii
 const STAR = { outer: 0.34, inner: 0.17 }
 
-// Gold sheen of a held star, light to deep
+// Gold sheen of a held star
 const GOLD_STOPS = [
   ['0', '--play-ludo-gold-light'],
   ['0.45', '--play-ludo-gold'],
   ['1', '--play-ludo-gold-deep'],
 ] as const
 
-// Marks of the action squares, drawn around their centre
+// Marks of the action squares
 const SPARKLE = 'M0 -0.3L0.08 -0.08L0.3 0L0.08 0.08L0 0.3L-0.08 0.08L-0.3 0L-0.08 -0.08Z'
 const BOLT = 'M0.08 -0.3L-0.18 0.05H-0.02L-0.08 0.3L0.18 -0.07H0.02Z'
 
-// Arrow into the lane, drawn in its cell
+// Arrow into the lane
 const ARROW = 'M0.16 0.4H0.52V0.22L0.85 0.5L0.52 0.78V0.6H0.16Z'
 
 // Square tiles asked by the screen
@@ -60,7 +60,7 @@ const starPoints = (x: number, y: number): string =>
 const tone = (colour: string, shade = ''): string => `var(--play-ludo-${colour}${shade})`
 
 /**
- * One corner as the top left one draws it, turned into place
+ * Top left corner drawn
  * @param {Object} props - Corner
  * @param {number} props.corner - Corner index
  * @param {number} props.shown - Colour drawn there
@@ -129,7 +129,7 @@ const CornerArt = ({ corner, shown }: { corner: number; shown: number }) => {
 }
 
 /**
- * Plain track square centred on a point
+ * Plain track square point
  * @param {Object} props - Tile
  * @param {LudoCell} props.at - Centre
  * @return {JSX.Element}
@@ -155,11 +155,11 @@ const Tile = ({ at: [y, x] }: { at: readonly [number, number] }) => {
 }
 
 /**
- * Board drawn in cell units: yards, track, lanes, centre, arrows & stars
+ * Board drawn in cell units
  * @param {Object} props - Board
  * @param {LudoMap} props.map - Board drawn
  * @param {number} props.turns - Corner steps toward the viewer
- * @param {number} props.lit - Stars with a pawn, one bit per corner
+ * @param {number} props.lit - Stars with a pawn
  * @param {number[]} props.palette - Colour drawn at each corner
  * @param {boolean} props.isChaos - Action squares shown
  * @return {JSX.Element}
@@ -225,7 +225,7 @@ export const LudoBoardDrawing = ({
 
         return (
           <g key={corner}>
-            {/* Inside the grid lines, so the square keeps its size */}
+            {/* Inside the grid lines */}
             <rect
               x={-side / 2}
               y={-side / 2}
@@ -235,7 +235,7 @@ export const LudoBoardDrawing = ({
               fill={`url(#${gold})`}
               className={cn(LUDO_BOARD.starCell, isLit && LUDO_BOARD.starLit)}
             />
-            {/* Soft rounded star: pale when free, gilded & swollen when held, its points left showing around the pawn */}
+            {/* Soft star pale when free */}
             <polygon
               points={starPoints(x, y)}
               fill={isLit ? `url(#${gold})` : 'var(--play-ludo-star)'}
@@ -248,7 +248,7 @@ export const LudoBoardDrawing = ({
         )
       })}
 
-      {/* Action squares stay upright whatever the turn */}
+      {/* Action squares stay upright */}
       {isChaos &&
         map.track.map((at, square) => {
           const kind = chaosKindOf(map, square)
@@ -264,7 +264,7 @@ export const LudoBoardDrawing = ({
                 kind === 'bonus' ? 'ludo-mark-bonus' : 'ludo-mark-malus'
               )}
             >
-              {/* Bonus is a round violet disc, malus a red diamond: shape & tone both differ */}
+              {/* Bonus is a round violet disc */}
               {kind === 'bonus' ? (
                 <circle r="0.43" />
               ) : (
@@ -286,11 +286,11 @@ export const LudoBoardDrawing = ({
 }
 
 /**
- * Board on screen, scaled to its frame
+ * Board on screen
  * @param {Object} props - Board
  * @param {number} props.turns - Corner steps toward the viewer
- * @param {number} props.lit - Stars with a pawn, one bit per corner
- * @param {string} props.palette - Colours per corner, joined
+ * @param {number} props.lit - Stars with a pawn
+ * @param {string} props.palette - Colours per corner
  * @param {boolean} props.isChaos - Action squares shown
  * @return {JSX.Element}
  */
@@ -326,7 +326,7 @@ const Grid = ({
 }
 
 /**
- * Board drawing, redrawn only when the view turns or a star lights
+ * Board drawing
  * @type {React.MemoExoticComponent}
  */
 

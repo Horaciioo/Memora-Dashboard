@@ -3,8 +3,7 @@ import { AnswerAppreciations, RecruitmentOwners } from '@/utils/constants/organi
 import type { AnswerAppreciationName } from '@/utils/constants/organisation/recruitment'
 
 /**
- * Step every campaign closes on — the moment the integration form is handed out.
- * Declared here rather than in the trame so no campaign can lose it
+ * Last step closed by the form
  * @type {{ title: string, description: string, owner: RecruitmentOwnerName, required: boolean }}
  */
 
@@ -16,7 +15,7 @@ export const INTEGRATION_STEP = {
 } as const
 
 /**
- * Verdicts closing an interview, in display order, with their button & tone
+ * Verdicts closing an interview
  * @type {readonly { outcome: string, label: string, tone: AnswerAppreciationName }[]}
  */
 

@@ -8,13 +8,13 @@ import type { PlayBoost } from '@/core/lib/play/progress/boost'
 import type { PlayXpPart } from '@/types/games/play/endgame'
 
 /**
- * Inputs of the XP a player earns from one game
+ * Inputs of XP from one game
  * @typedef {Object} XpPartsInput
  * @property {PlayOutcomeName} outcome - Result
  * @property {boolean} isFirstGame - First game on this title
  * @property {boolean} isFirstWin - First win on this title
  * @property {number} winnerFactor - Winner multiplier of the game
- * @property {number} botRatio - Share kept beside bots, 1 without
+ * @property {number} botRatio - Share kept beside bots
  * @property {PlayBoost[]} [boosts] - Live boosts of the game
  */
 
@@ -28,7 +28,7 @@ export interface XpPartsInput {
 }
 
 /**
- * XP of one game cut into the lines shown at the end, summing to what is paid
+ * XP of game cut into lines
  * @param {XpPartsInput} input - Game result
  * @return {PlayXpPart[]} - Lines
  */
@@ -51,7 +51,7 @@ export const xpPartsOf = ({
     })
   }
 
-  // Each factor adds its own share to what is already earned
+  // Each factor adds own share
   let running = total
   const scale = (key: PlayXpPartName, factor: number) => {
     const delta = Math.round(running * factor) - running
@@ -64,7 +64,7 @@ export const xpPartsOf = ({
     scale(PlayXpParts.Mode, winnerFactor)
     if (isFirstWin) scale(PlayXpParts.FirstWin, 1 + PLAY_SETTINGS.xp.firstWinBonus)
   }
-  // Boosts widen what was earned, before the bots cut it
+  // Boosts widen what was earned
   for (const boost of boosts) scale(boost.key, 1 + boost.percent / 100)
   scale(PlayXpParts.Bots, botRatio)
 

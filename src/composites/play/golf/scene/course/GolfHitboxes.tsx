@@ -8,7 +8,7 @@ import type { GolfPaint } from '@/composites/play/golf/scene/decor/paint'
 import type { GolfHazard, GolfHole } from '@/core/lib/play/golf'
 
 /**
- * Debug wireframe of every collider, drawn over the course
+ * Debug wireframe of every collider
  * @param {Object} props - Course
  * @param {GolfHole} props.hole - Hole
  * @param {GolfHazard[]} props.hazards - Laid powers

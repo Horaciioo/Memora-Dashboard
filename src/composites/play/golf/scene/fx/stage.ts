@@ -3,7 +3,7 @@ import type { GolfPowerName } from '@/utils/constants/games/play'
 export type GolfFxStage = 'cast' | 'aura' | 'end' | 'off'
 
 /**
- * Local ms a power came on & went off on one screen
+ * Power on & off timing
  * @typedef {Object} GolfPowerTimes
  */
 
@@ -15,7 +15,7 @@ export interface GolfPowerTimes {
 export type GolfPowerClock = Map<GolfPowerName, GolfPowerTimes>
 
 /**
- * Notes powers coming on or going off, those already on at first sight skip their entrance
+ * Power on & off notes
  * @param {GolfPowerClock} clock - Times kept
  * @param {Set<GolfPowerName>} powers - Running powers
  * @param {number} now - Local ms
@@ -39,7 +39,7 @@ export const tickPowers = (
 }
 
 /**
- * Stage of a power animation & its progress
+ * Power animation stage
  * @param {GolfPowerTimes | undefined} times - On & off
  * @param {number} now - Local ms
  * @param {{ castMs: number, endMs: number }} fx - Durations
@@ -62,18 +62,18 @@ export const fxStage = (
 }
 
 /**
- * Size from one value to another, overshooting then settling, in steps when asked
+ * Size from one value to another
  * @param {number} from - Start size
  * @param {number} to - End size
  * @param {number} t - Zero to one
- * @param {number} steps - Steps of the change, one is smooth
+ * @param {number} steps - Steps of the change
  * @return {number} - Size
  */
 
 export const sizeAt = (from: number, to: number, t: number, steps = 1): number => {
   const clamped = Math.min(1, Math.max(0, t))
   if (clamped >= 1) return to
-  // Stepped growth, each step springing
+  // Stepped growth
   const step = Math.min(steps - 1, Math.floor(clamped * steps))
   const local = clamped * steps - step
   const spring = 1 - Math.cos(local * Math.PI * 1.5) * Math.exp(-local * 4)
@@ -83,7 +83,7 @@ export const sizeAt = (from: number, to: number, t: number, steps = 1): number =
 }
 
 /**
- * Squash & stretch of a size change, one when still
+ * Squash & stretch of a size change
  * @param {number} t - Zero to one
  * @param {number} amount - Strength
  * @return {number} - Height stretch
@@ -93,10 +93,10 @@ export const squashAt = (t: number, amount: number): number =>
   t <= 0 || t >= 1 ? 1 : 1 + amount * Math.sin(t * Math.PI * 3) * (1 - t)
 
 /**
- * Share of a line already erased by the pencil
+ * Erased share of line
  * @param {number} ageMs - Since the power came on
  * @param {number} eraseMs - Erase length
- * @return {number} - Zero intact, one erased
+ * @return {number} - Zero intact
  */
 
 export const eraseShare = (ageMs: number, eraseMs: number): number =>

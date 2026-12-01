@@ -12,7 +12,7 @@ import { BAC_SESSION } from '@/declarations/ui/variants'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Sound key opening the volume card of a game
+ * Sound key opens volume card
  * @param {Object} props - Game
  * @param {PlayGameName} props.game - Game played
  * @return {JSX.Element}

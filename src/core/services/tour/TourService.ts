@@ -10,11 +10,11 @@ import { WELCOMES_EVERY_ACCOUNT } from '@/declarations/system/infrastructure/env
 import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 import type { TourCreator, TourState } from '@/types/organisation/tour'
 
-// Fields the visit reads on a creator
+// Fields visit reads on creator
 const CREATOR_SELECT = { name: true, avatarUrl: true, bannerUrl: true } as const
 
 /**
- * Creator the visit shows: the member's own, else the first one of the team
+ * Creator visit shows own
  * @param {string} accountId - Account identifier
  * @return {Promise<TourCreator | null>} - Creator
  */
@@ -37,7 +37,7 @@ const creatorOf = async (accountId: string): Promise<TourCreator | null> => {
 }
 
 /**
- * Where a member stands in the first visit, nothing when it has nothing to show
+ * Where member stands in first visit
  * @param {Object} member - Signed-in member
  * @param {string} member.id - Account identifier
  * @param {MemberRoleName} member.role - Hierarchy level
@@ -49,7 +49,7 @@ export const readTourState = async (
   member: { id: string; role: MemberRoleName },
   open: string[]
 ): Promise<TourState | null> => {
-  // Responsables have their own tour to come, written for what they hold
+  // Responsables have own tour later
   if (!WELCOMES_EVERY_ACCOUNT && isEncadrement(member.role)) return null
 
   const account = await prisma.account.findUnique({
@@ -60,7 +60,7 @@ export const readTourState = async (
 
   const { seenGuides } = account
 
-  // Played once, left or finished
+  // Played once
   if (seenGuides.includes(GUIDE_KEYS.tourSkipped) || seenGuides.includes(GUIDE_KEYS.tourDone)) {
     return null
   }
@@ -79,7 +79,7 @@ export const readTourState = async (
   // Everything explained
   if (isIntroSeen && !nextRoute(routes, seen)) return null
 
-  // Only newcomers are welcomed, every account in development & staging
+  // Only newcomers are welcomed
   const isWelcome =
     WELCOMES_EVERY_ACCOUNT || isNewcomer(account.joinedAt, new Date(), TOUR_SETTINGS.newcomerDays)
   if (!isIntroSeen && !isWelcome) return null
@@ -89,7 +89,7 @@ export const readTourState = async (
     routes,
     seen,
     creator: await creatorOf(member.id),
-    // The welcome asks the networks as the file does
+    // Welcome asks networks as file does
     socialFields: isIntroSeen ? [] : await socialFormFields(),
   }
 }

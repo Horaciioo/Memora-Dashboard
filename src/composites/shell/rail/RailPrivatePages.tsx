@@ -22,7 +22,7 @@ import { PAGE_RAIL_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Private section of the rail: own tree, then pages shared with the member
+ * Private rail tree
  * @return {JSX.Element}
  */
 
@@ -33,14 +33,14 @@ export const RailPrivatePages = () => {
   const { categories, create: createCategory } = categoryGestures
   const dnd = usePageDrop(categoryGestures, move)
   const { session } = useAuthContext()
-  // Guests only see what is shared with them
+  // Guests see only shared items
   const canOwn = canOwnPages(session)
   const [isCollapsed, setCollapsed] = useState(false)
   const Chevron = ICONS.expand
   const AddIcon = ICONS.add
   const CategoryIcon = ICONS.pageCategoryAdd
 
-  // Flat rail, no nesting
+  // Flat rail
   const flat = pages.toSorted(
     (left, right) => left.position - right.position || left.title.localeCompare(right.title)
   )

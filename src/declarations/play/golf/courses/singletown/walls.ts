@@ -2,7 +2,7 @@ import { slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Les Deux murs: a thin wall open on the right, a row of bumpers open on the left
+ * Les Deux murs thin wall
  * @return {GolfHoleLayout} - Hole
  */
 

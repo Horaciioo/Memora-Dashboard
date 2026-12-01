@@ -18,19 +18,19 @@ const titleOf = (entry: NotificationEntry): string => {
   const kind = entry.kind ? NOTIFICATION_KIND_REGISTRY.get(entry.kind) : null
   if (!kind) return entry.subject ?? ''
 
-  // An addressed sentence already carries the subject
+  // Addressed sentence carries subject
   return entry.subject && !kind.addressed
     ? `${kind.label}${TITLE_JOINT}${entry.subject}`
     : kind.label
 }
 
 /**
- * Turn a notification into what the service worker draws
+ * Notification as worker draws
  * @param {Object} input - Push source
  * @param {NotificationEntry} input.entry - Notification
  * @param {number} input.unread - Badge count
  * @param {string | null} input.readUrl - Marks it read
- * @return {PushPayload | null} - Payload or nothing for an unknown kind
+ * @return {PushPayload | null} - Payload or nothing for unknown kind
  */
 
 export const buildPushPayload = ({

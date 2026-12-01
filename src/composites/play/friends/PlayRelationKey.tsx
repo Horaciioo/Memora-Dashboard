@@ -15,14 +15,14 @@ export interface PlayRelationKeyProps {
   accountId: string
   relation: PlayRelation
   requestId: string | null
-  // Short labels, states written plain
+  // Short labels
   isCompact?: boolean
-  // Look of the keys, flat by default
+  // Look of the keys
   styles?: { base: string; main: string }
 }
 
 /**
- * Keys that move a tie: ask, take back, answer, end
+ * Tie keys ask take answer end
  * @param {PlayRelationKeyProps} props - Tie with a player
  * @return {JSX.Element | null}
  */

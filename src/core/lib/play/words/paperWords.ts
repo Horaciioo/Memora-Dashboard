@@ -1,12 +1,12 @@
 import { PLAY_PAPER } from '@/declarations/play/art/paper'
 
 /**
- * Word written on a line of the squares
+ * Word written on squares line
  * @typedef {Object} PaperNote
- * @property {string} text - Word being written, a mistake included
- * @property {string | null} fix - Right word to write again once a mistake is wiped
- * @property {number} col - First square, from 1
- * @property {number} row - Line it stands on, from 1
+ * @property {string} text - Word being written
+ * @property {string | null} fix - Right word once mistake wiped
+ * @property {number} col - First square
+ * @property {number} row - Line it stands on
  * @property {number} tilt - Pen drift in degrees
  */
 
@@ -63,9 +63,9 @@ const MISTAKES: ((letters: string[], at: number) => string[])[] = [
 ]
 
 /**
- * Word as a hurried hand might write it
+ * Word as a hurried hand writes
  * @param {string} word - Right spelling
- * @return {string} - Same word, wrong now & then
+ * @return {string} - Same word
  */
 
 export const misspell = (word: string): string => {
@@ -78,10 +78,10 @@ export const misspell = (word: string): string => {
 }
 
 /**
- * A word on a free line, away from the menu in the middle
+ * A word on a free line
  * @param {number} cols - Squares across
  * @param {number} rows - Squares down
- * @return {PaperNote | null} - Word, or nothing when no spot suits
+ * @return {PaperNote | null} - Word
  */
 
 export const nextNote = (cols: number, rows: number): PaperNote | null => {
@@ -92,7 +92,7 @@ export const nextNote = (cols: number, rows: number): PaperNote | null => {
   const lastCol = cols - span - 1
   if (lastCol <= marginSquares) return null
 
-  // Squares of the clear middle, columns & rows
+  // Squares of the clear middle
   const clearCols = [(cols * (1 - clear.width)) / 2, (cols * (1 + clear.width)) / 2]
   const clearRows = [(rows * (1 - clear.height)) / 2, (rows * (1 + clear.height)) / 2]
 
@@ -114,16 +114,16 @@ export const nextNote = (cols: number, rows: number): PaperNote | null => {
   return null
 }
 
-// What the pen does next, by moment
+// What the pen does next
 const NEXT: Record<PenPhase, (pen: PenState, cols: number, rows: number) => PenState> = {
-  // A new word starts on a blank line
+  // New word starts on blank line
   rest: (pen, cols, rows) => {
     const note = nextNote(cols, rows)
 
-    // No spot suits: a fresh state so the pen tries again
+    // No spot suits fresh state
     return note ? { phase: 'write', note, shown: 0 } : { ...pen }
   },
-  // One more letter, then a pause: on a mistake, the writer sees it
+  // One more letter
   write: (pen) => {
     const shown = pen.shown + 1
     const isDone = shown >= (pen.note?.text.length ?? 0)
@@ -132,7 +132,7 @@ const NEXT: Record<PenPhase, (pen: PenState, cols: number, rows: number) => PenS
   },
   notice: (pen) => ({ ...pen, phase: 'erase' }),
   hold: (pen) => ({ ...pen, phase: 'erase' }),
-  // Letters wiped one by one, a mistake gives way to the right word
+  // Letters wiped one by one
   erase: (pen) => {
     if (pen.shown > 1) return { ...pen, shown: pen.shown - 1 }
 

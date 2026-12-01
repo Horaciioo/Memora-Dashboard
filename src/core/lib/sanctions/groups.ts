@@ -7,7 +7,7 @@ import { foldText } from '@/utils/format/text/strings'
  * Offences of one gravity
  * @typedef {Object} OffenseGroup
  * @property {SanctionGravityName} gravity - Gravity shared
- * @property {SanctionOffenseCard[]} offenses - Offences, panel order
+ * @property {SanctionOffenseCard[]} offenses - Offences
  */
 
 export interface OffenseGroup {
@@ -16,7 +16,7 @@ export interface OffenseGroup {
 }
 
 /**
- * Offences matching a search, heaviest gravity first
+ * Offences matching a search
  * @param {SanctionOffenseCard[]} offenses - Panel offences
  * @param {string} search - Typed search
  * @return {OffenseGroup[]} - Non empty groups

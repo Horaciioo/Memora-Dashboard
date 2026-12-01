@@ -9,7 +9,7 @@ import { BOMB_BOARD_COPY, BOMB_SETTINGS } from '@/declarations/play'
 import { BOMB_BOARD } from '@/declarations/ui/variants'
 
 /**
- * Word field of the player on turn, typing shown live to the table
+ * Turn player word field
  * @param {Object} props - Field
  * @param {string} props.sessionId - Game
  * @param {string} props.initial - Text already typed
@@ -27,7 +27,7 @@ export const BombInput = ({
   refused: string | null
 }) => {
   const { act, isSaving } = usePlayAct(sessionId)
-  // Typing runs apart, the button never spins on it
+  // Typing runs apart
   const typing = usePlayAct(sessionId)
   const [text, setText] = useState(initial)
   const field = useRef<HTMLInputElement>(null)
@@ -36,7 +36,7 @@ export const BombInput = ({
   // Focus as the bomb lands
   useEffect(() => field.current?.focus(), [])
 
-  // Refused word wiped each time it lands, the same word twice included
+  // Refused word wiped on landing
   const [wiped, setWiped] = useState<string | null>(null)
   if (refused !== wiped) {
     setWiped(refused)
@@ -56,7 +56,7 @@ export const BombInput = ({
     []
   )
 
-  // Latest text, once per pace
+  // Latest text
   const share = (next: string) => {
     setText(next)
     if (pending.current) return
@@ -69,7 +69,7 @@ export const BombInput = ({
   const submit = (event: FormEvent) => {
     event.preventDefault()
     if (!text.trim() || isSaving) return
-    // A late keystroke would wipe the refusal on screen
+    // Late keystroke wipes refusal
     if (pending.current) window.clearTimeout(pending.current)
     pending.current = null
     void act({ type: 'submit', word: text })

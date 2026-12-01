@@ -5,7 +5,7 @@ import type { RefObject } from 'react'
 
 import { isKeyboardShift } from '@/core/lib/ui/keyboard'
 
-// Room kept between the panel & the viewport edge
+// Room kept between panel & viewport
 const EDGE_MARGIN = 8
 
 // Gap between the trigger & its panel
@@ -75,14 +75,14 @@ export const useAnchoredPanel = (options: AnchoredPanelOptions = {}): AnchoredPa
 
       if (matchTriggerWidth) panel.style.width = `${Math.max(trigger.width, minWidth)}px`
 
-      // Flip above when the panel would spill past the bottom edge
+      // Flip above when panel spills bottom
       panel.style.maxHeight = ''
       const height = panel.offsetHeight
       const room = window.innerHeight - trigger.bottom - EDGE_MARGIN
       const above = trigger.top - EDGE_MARGIN
       const flip = prefersAbove ? height <= above || above > room : height > room && above > room
 
-      // Panel shrinks to the side it sits on
+      // Panel shrinks to its side
       const space = (flip ? above : room) - PANEL_GAP
       if (height > space) panel.style.maxHeight = `${space}px`
 
@@ -109,13 +109,13 @@ export const useAnchoredPanel = (options: AnchoredPanelOptions = {}): AnchoredPa
       if (event.type === 'scroll') {
         const target = event.target as Node
 
-        // Only a scroller carrying the trigger moves the anchor
+        // Only scroller with trigger moves anchor
         const isAnchorMoving =
           target === document || Boolean(triggerRef.current && target.contains(triggerRef.current))
 
         if (!isAnchorMoving || panelRef.current?.contains(target)) return
       }
-      // A keyboard opening must not close the panel it opened for
+      // Keyboard opening keeps its panel
       if (isKeyboardShift(event, width)) return
 
       setOpen(false)
@@ -130,7 +130,7 @@ export const useAnchoredPanel = (options: AnchoredPanelOptions = {}): AnchoredPa
     }
   }, [isOpen])
 
-  // An overlay behind the panel listens for escape too
+  // Overlay behind panel listens for escape
   useEffect(() => {
     if (!isOpen) return
 

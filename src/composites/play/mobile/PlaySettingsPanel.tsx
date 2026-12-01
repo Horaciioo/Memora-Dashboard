@@ -9,9 +9,9 @@ import { PLAY_PREF } from '@/declarations/ui/variants'
 import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * Play settings: sound & heavy animations, then the game's own switches
+ * Play sound & animation settings
  * @param {Object} props - Panel
- * @param {string} [props.gameSlug] - Game played, if any
+ * @param {string} [props.gameSlug] - Game played
  * @return {JSX.Element}
  */
 

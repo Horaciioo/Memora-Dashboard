@@ -13,7 +13,7 @@ export interface NavalFace {
 }
 
 /**
- * Captain at the table, rule data & face together
+ * Captain at the table
  * @typedef {Object} NavalCaptainView
  */
 
@@ -22,7 +22,7 @@ export interface NavalCaptainView extends NavalPlayerView, NavalFace {
 }
 
 /**
- * Captains with their faces, in seat order
+ * Captains with their faces
  * @param {NavalBoardState} board - Board
  * @param {NavalFace[]} faces - Faces
  * @return {NavalCaptainView[]} - Captains

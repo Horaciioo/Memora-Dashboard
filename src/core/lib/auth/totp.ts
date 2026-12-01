@@ -9,7 +9,7 @@ const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'
 // Bits packed into one base32 symbol
 const BASE32_BITS = 5
 
-// A counter travels as eight big-endian bytes
+// Counter travels as eight bytes
 const COUNTER_BYTES = 8
 
 /**
@@ -34,7 +34,7 @@ const toBase32 = (bytes: Buffer): string => {
     }
   }
 
-  // Left-align whatever is left of the last byte
+  // Left-align last byte remainder
   if (bits > 0) output += BASE32_ALPHABET[(value << (BASE32_BITS - bits)) & 0x1f]
 
   return output
@@ -52,7 +52,7 @@ const fromBase32 = (payload: string): Buffer => {
   let bits = 0
   let value = 0
 
-  // Refill a byte every eight accumulated bits
+  // Refill byte per eight bits
   for (const symbol of clean) {
     value = (value << BASE32_BITS) | BASE32_ALPHABET.indexOf(symbol)
     bits += BASE32_BITS

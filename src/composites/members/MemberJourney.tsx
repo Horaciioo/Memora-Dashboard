@@ -24,9 +24,7 @@ interface Stage {
 }
 
 /**
- * Journey of a moderator as two stages in the order they were lived through: the
- * application, the Academy follow-up. A stage they never went through
- * stays drawn as an empty dashed step, so the path always reads end to end
+ * Moderator journey two stages
  * @param {MemberSummary} summary - Row of the moderator
  * @param {(href: string) => void} onOpen - Navigates to a stage file
  * @param {Object} hrefs - Destination of each stage

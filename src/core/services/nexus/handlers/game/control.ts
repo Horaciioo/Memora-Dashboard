@@ -33,7 +33,7 @@ const start: NexusHandler = async (context) => {
   const game = await gameOf(context.args.game)
   if (context.dryRun) return { output: { game: game.id, status: game.status, next: 'RUNNING' } }
 
-  // The host check passes with the host's own identifier
+  // Host check passes with own identifier
   await startSession(game.id, game.hostId)
 
   return { output: { game: game.id, status: 'RUNNING' }, target: `playSession:${game.id}` }

@@ -24,7 +24,7 @@ export const MeetingAudiences = {
 } as const
 
 /**
- * Where a member stands on a roll-call
+ * Where a member stands on roll-call
  * @type {Record<string, string>}
  */
 
@@ -35,7 +35,7 @@ export const AttendanceStatuses = {
 } as const
 
 /**
- * What a live comes to for a member once gestures & leave are read
+ * Live meaning for a member
  * @type {Record<string, string>}
  */
 

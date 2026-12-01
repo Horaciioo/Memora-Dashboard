@@ -1,5 +1,5 @@
 /**
- * Tips read on the Naval battle loading screen
+ * Naval loading tips
  * @type {readonly string[]}
  */
 

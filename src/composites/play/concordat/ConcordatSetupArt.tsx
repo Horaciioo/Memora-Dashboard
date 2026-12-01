@@ -34,7 +34,7 @@ export const ConcordatRegionArt = ({ style }: { style: ConcordatStyleChoice }) =
 }
 
 /**
- * Grid of dots, denser on a bigger map
+ * Grid of dots
  * @param {Object} props - Size
  * @param {ConcordatSizeName} props.size - Size
  * @return {JSX.Element}

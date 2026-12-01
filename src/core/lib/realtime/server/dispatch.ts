@@ -24,7 +24,7 @@ const MAX_TOPIC_LENGTH = 160
  */
 
 export interface LiveConnection extends RealtimeConnection {
-  // Stop per topic, a pending open holds a placeholder
+  // Stop per topic
   topics: Map<string, () => void>
 }
 
@@ -39,7 +39,7 @@ export interface RealtimeRegistry {
 }
 
 /**
- * Follow a topic once, a refusal stays silent
+ * Follow a topic once
  * @param {LiveConnection} live - Socket
  * @param {string} topic - Topic
  * @param {RealtimeRegistry} registry - Reachable topics
@@ -61,7 +61,7 @@ const follow = (live: LiveConnection, topic: string, registry: RealtimeRegistry)
     },
     (error: unknown) => {
       if (live.topics.get(topic) === placeholder) live.topics.delete(topic)
-      // Refusals stay silent, breakage does not
+      // Refusals stay silent
       if (toAppError(error).code === ErrorCodes.SystemFailure)
         logger.error('[realtime] topic failed', error)
     }
@@ -81,7 +81,7 @@ export const unfollow = (live: LiveConnection, topic: string): void => {
 }
 
 /**
- * Answer one request, failures shaped like the HTTP envelope
+ * Answer one request
  * @param {LiveConnection} live - Socket
  * @param {RealtimeFrame} frame - Request
  * @param {RealtimeRegistry} registry - Reachable requests
@@ -122,7 +122,7 @@ const answer = async (
     reply({ err: { message: failure.message, code: failure.code, issues: failure.issues } })
   }
 
-  // Slow answers named, never their content
+  // Slow answers named
   const elapsed = Math.round(performance.now() - startedAt)
   OBSERVABILITY.websocket.add(frame.op ?? 'unknown', elapsed, failed)
   if (elapsed > REALTIME_SETTINGS.slowRequestMs)

@@ -5,7 +5,7 @@ import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
- * Seat a preview can be seen from
+ * Seat preview visible from
  * @typedef {'ADMIN' | 'RESPONSABLE' | 'COORDINATOR' | 'MODERATEUR' | 'JUNIOR'} PreviewSeat
  */
 
@@ -16,7 +16,7 @@ const LIVE_BATCHES = GRANT_ADDITIONS.filter((addition) =>
   ['live-modview', 'live-chat-modes-by-seat', 'live-poll', 'live-prediction'].includes(addition.key)
 )
 
-// Permissions a role holds, denies apart
+// Permissions a role holds
 const grantsOf = (role: MemberRoleName): PermissionName[] =>
   LIVE_BATCHES.flatMap((batch) => batch.grants[role] ?? [])
 const deniesOf = (role: MemberRoleName): PermissionName[] =>
@@ -24,7 +24,7 @@ const deniesOf = (role: MemberRoleName): PermissionName[] =>
 const FLOOR = grantsOf(MemberRoles.Moderateur)
 
 /**
- * Permissions a seat holds on a live
+ * Permissions seat holds on live
  * @param {PreviewSeat} seat - Seat
  * @return {PermissionName[]} - Permissions
  */

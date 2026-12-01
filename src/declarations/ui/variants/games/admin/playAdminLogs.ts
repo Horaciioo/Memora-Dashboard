@@ -2,7 +2,7 @@ const CARD = 'rounded-[var(--radius-lg)] bg-play-nest'
 const COLUMNS = 'md:grid-cols-[9rem_11rem_10rem_9rem_minmax(0,1fr)]'
 
 /**
- * Play journal: figures, filters, lines opened for their detail, pager
+ * Play journal figures & filters
  * @type {Record<string, string>}
  */
 
@@ -18,7 +18,7 @@ export const PLAY_LOGS = {
   field:
     'min-h-11 w-full min-w-0 rounded-xl bg-[var(--play-chip)] px-3 text-sm text-[var(--play-ink)] outline-none placeholder:text-[var(--play-ink-faint)]',
   select: 'min-w-0',
-  // Head columns follow the summary of a row
+  // Head columns follow row summary
   head: `hidden grid-cols-1 gap-3 px-4 text-micro font-bold tracking-wide text-[var(--play-ink-faint)] uppercase md:grid ${COLUMNS}`,
   list: 'flex flex-col gap-2',
   row: `${CARD} overflow-hidden`,

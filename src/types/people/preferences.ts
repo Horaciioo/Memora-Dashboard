@@ -2,7 +2,7 @@ import type { MemberRoleName, MemberStatusName } from '@/utils/constants/access/
 import type { FormValues } from '@/types/content/forms'
 
 /**
- * What a member may read & change about themselves
+ * Member's self-editable settings
  * @typedef {Object} ProfileDetail
  * @property {string} id - Memora identifier
  * @property {string} displayName - Display name
@@ -40,7 +40,7 @@ export interface ProfileDetail {
 }
 
 /**
- * One open session of the signed-in member
+ * One open session of the member
  * @typedef {Object} AccountSession
  * @property {string} id - Session identifier
  * @property {string | null} userAgent - Client that opened it

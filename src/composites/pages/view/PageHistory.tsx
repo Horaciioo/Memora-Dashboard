@@ -33,8 +33,8 @@ const bylineOf = (version: PageRevisionSummary): string =>
     .replace('{name}', version.authorName ?? '')
 
 /**
- * Kept versions: read one, compare it with today, bring it back
- * @param {PageHistoryProps} props - Page, rights, current document
+ * Kept versions read & restore
+ * @param {PageHistoryProps} props - Page
  * @return {JSX.Element}
  */
 

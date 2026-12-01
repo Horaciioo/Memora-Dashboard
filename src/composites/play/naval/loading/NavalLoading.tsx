@@ -6,7 +6,7 @@ import type { PlayLoadingProps } from '@/composites/play/loading/PlayLoadingScre
 import { NAVAL_LOADING_TIPS } from '@/declarations/play/naval/loadingTips'
 
 /**
- * Naval loading: its scene & its tips on the shared frame
+ * Naval loading shared frame
  * @param {PlayLoadingProps} props - Placement & progress
  * @return {JSX.Element}
  */

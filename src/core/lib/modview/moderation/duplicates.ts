@@ -4,7 +4,7 @@ import type { ChatMessage } from '@/types/live/chat'
 import type { SanctionOffenseCard, SanctionPanelView } from '@/types/live/sanctions'
 
 /**
- * Chain a line belongs to: same viewer, same words
+ * Chain line belongs to same viewer
  * @param {ChatMessage} message - Line
  * @return {string} - Key
  */
@@ -13,10 +13,10 @@ export const repeatKey = (message: ChatMessage): string =>
   `${message.author.id}|${plain(message.text).replace(/\s+/g, ' ')}`
 
 /**
- * Times each line was said, for the lines said again that hold a watched word
- * @param {ChatMessage[]} messages - Lines, oldest first
+ * Times each line was said
+ * @param {ChatMessage[]} messages - Lines
  * @param {string[]} words - Watched words
- * @return {Map<string, number>} - Count by message, absent when said once
+ * @return {Map<string, number>} - Count by message
  */
 
 export const repeatCounts = (messages: ChatMessage[], words: string[]): Map<string, number> => {
@@ -43,7 +43,7 @@ export const repeatCounts = (messages: ChatMessage[], words: string[]): Map<stri
 }
 
 /**
- * Offence of a repeated phrase: the panel's own when it names one, else a plain warning
+ * Offence of repeated phrase
  * @param {SanctionPanelView | null} panel - Panel at the level in force
  * @return {SanctionOffenseCard} - Offence
  */

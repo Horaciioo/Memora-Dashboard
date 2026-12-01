@@ -14,7 +14,7 @@ import { onLayers, readFloor, toOverwrites } from '@/core/services/auth/GrantsSe
 import { syncRoleGrants } from '@/core/services/auth/GrantsService/sync'
 
 /**
- * Read the baseline one role resolves against
+ * Read baseline role resolves
  * @param {MemberRoleName} role - Hierarchy level
  * @return {Promise<PermissionName[]>} - Baseline permissions
  */
@@ -23,7 +23,7 @@ export const readRoleBaseline = async (role: MemberRoleName): Promise<Permission
   role === FLOOR_ROLE ? [] : readFloor()
 
 /**
- * Read the baseline one function resolves against
+ * Read baseline function resolves
  * @param {AccessCategoryName} category - Rail section of the function
  * @return {Promise<PermissionName[]>} - Baseline permissions
  */
@@ -98,7 +98,7 @@ export const replaceFunctionGrants = async (
 }
 
 /**
- * Apply the declared preset to a role
+ * Apply declared preset to role
  * @param {MemberRoleName} role - Hierarchy level
  * @return {Promise<void>} - Applied
  */
@@ -111,7 +111,7 @@ export const applyRolePreset = async (role: MemberRoleName): Promise<void> =>
   )
 
 /**
- * Read the overwrites of every role on one layer
+ * Read overwrites of roles per layer
  * @param {string | null} youtuberId - Creator the layer belongs to
  * @return {Promise<Record<MemberRoleName, PermissionOverwrite[]>>} - Overwrites per role
  */
@@ -144,7 +144,7 @@ export const readRoleGrants = async (
 }
 
 /**
- * Function paired with the overwrites it carries
+ * Function with its overwrites
  * @typedef {Object} FunctionGrants
  * @property {string} id - Function identifier
  * @property {string} name - Function name
@@ -170,7 +170,7 @@ export interface FunctionGrants {
 }
 
 /**
- * Read the overwrites of every function on one layer
+ * Read overwrites of functions per layer
  * @param {string | null} youtuberId - Creator the layer belongs to
  * @return {Promise<FunctionGrants[]>} - Overwrites per function
  */
@@ -224,7 +224,7 @@ export const simulateRoleGrants = async (
 }
 
 /**
- * Resolve what one function effectively grants on top of its category
+ * Resolve function grants over category
  * @param {string} functionId - Function identifier
  * @param {AccessCategoryName} category - Rail section of the function
  * @param {string | null} youtuberId - Creator the perimeter is narrowed to

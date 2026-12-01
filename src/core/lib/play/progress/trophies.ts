@@ -3,7 +3,7 @@ import type { PlayTrophy } from '@/declarations/play/progress/trophies'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Counters of one game, as stored
+ * Counters of one game
  * @typedef {Object} TrophyGameRow
  */
 
@@ -76,7 +76,7 @@ export interface PlayTrophyProgress extends PlayTrophy {
 /**
  * Trophies with their progress
  * @param {TrophyGameRow[]} rows - Stats per game
- * @return {PlayTrophyProgress[]} - Trophies, share & reached flag
+ * @return {PlayTrophyProgress[]} - Trophies
  */
 
 export const trophiesOf = (rows: TrophyGameRow[]): PlayTrophyProgress[] => {
@@ -95,7 +95,7 @@ export const trophiesOf = (rows: TrophyGameRow[]): PlayTrophyProgress[] => {
 }
 
 /**
- * Trophies still to win, closest first, secret ones stay out
+ * Trophies still to win
  * @param {TrophyGameRow[]} rows - Stats per game
  * @param {number} count - How many
  * @return {PlayTrophyProgress[]} - Closest trophies

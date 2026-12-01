@@ -13,14 +13,14 @@ import type { GolfSurfaceName } from '@/utils/constants/games/play'
 const { render } = GOLF_SETTINGS
 const { patch, sand } = GOLF_SCENE
 
-// Corner on the ground, x then z
+// Corner on the ground
 type Corner = [number, number]
 
-// Numbers of one quad, two triangles
+// Numbers of one quad
 const QUAD = 18
 
 /**
- * Faces of a four sided column, top & sides apart
+ * Faces of a four sided column
  * @param {Corner[]} corners - Four corners in order
  * @param {number[]} tops - Top height per corner
  * @param {number[]} bottoms - Bottom height per corner
@@ -56,7 +56,7 @@ const geometryOf = (positions: number[], hasPatches = false): BufferGeometry => 
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
   geometry.computeVertexNormals()
   if (hasPatches) {
-    // Along the wall whatever its direction, then up
+    // Along the wall whatever its direction
     const scale = 1 / (patch.cells * patch.cell)
     const coords = Array.from({ length: positions.length / 3 }, (_, vertex) => [
       (positions[vertex * 3] + positions[vertex * 3 + 2]) * scale,
@@ -69,10 +69,10 @@ const geometryOf = (positions: number[], hasPatches = false): BufferGeometry => 
 }
 
 /**
- * Distance to each side of a slab, per vertex
+ * Distance to slab sides
  * @param {GolfPad} pad - Slab
  * @param {number[]} positions - Triangle positions on it
- * @return {number[]} - West, east, north, south
+ * @return {number[]} - West
  */
 
 const shoreOf = (pad: GolfPad, positions: number[]): number[] =>
@@ -83,7 +83,7 @@ const shoreOf = (pad: GolfPad, positions: number[]): number[] =>
   }).flat()
 
 /**
- * Lawn geometry with ground coordinates, & the water edge when given
+ * Lawn geometry with ground coordinates
  * @param {number[]} positions - Triangle positions
  * @param {number[]} [shore] - Distances to the slab sides
  * @return {BufferGeometry} - Geometry
@@ -117,7 +117,7 @@ const padCorners = (pad: GolfPad): Corner[] => [
 ]
 
 /**
- * Rail as a thin column outside its slab
+ * Rail thin column
  * @param {GolfWall} wall - Rail
  * @param {number} bottom - Course bottom
  * @param {number} index - Rail number
@@ -129,8 +129,7 @@ const railFaces = (wall: GolfWall, bottom: number, index: number, pads: GolfPad[
   const length = Math.hypot(wall.bx - wall.ax, wall.bz - wall.az)
   const ux = (wall.bx - wall.ax) / length
   const uz = (wall.bz - wall.az) / length
-  // Corner ends stretched to close them, openings left flush with the path
-  // Just short of the neighbour's outer face, no shared plane
+  // Corner ends stretched to close them
   const reach = render.railWidth - 0.004
   const ends = railEnds(wall, pads)
   const reachA = ends.a ? reach : 0
@@ -150,18 +149,18 @@ const railFaces = (wall: GolfWall, bottom: number, index: number, pads: GolfPad[
       [bx + ox, bz + oz],
       [ax + ox, az + oz],
     ],
-    // Up to the cap axis, the round cap closes it; own sliver of height, tops never coplanar
+    // Up to the cap axis
     floors.map((floor) => floor + render.railHeight - render.railWidth / 2 + index * 0.0007),
     floors.map(() => bottom)
   )
-  // Third quad is the outer face, the one seen from outside
+  // Third quad is the outer face
   const outer = sides.slice(QUAD * 2, QUAD * 3)
 
   return { top, inner: [...sides.slice(0, QUAD * 2), ...sides.slice(QUAD * 3)], outer }
 }
 
 /**
- * Straight block hanging under every slab, same footprint all the way down
+ * Straight block hanging under every slab
  * @param {GolfPad[]} pads - Slabs
  * @param {number} floor - Course bottom
  * @return {number[]} - Triangle positions
@@ -191,19 +190,19 @@ export const isFlatBlock = (block: GolfBlock): boolean =>
   block.corners.every((corner) => Math.abs(corner - block.corners[0]) < 1e-4)
 
 /**
- * Meshes of a hole: lawn per surface, slab sides, rails & boxes
+ * Hole meshes lawn & rails
  * @param {GolfHole} hole - Hole
  * @return {Object} - Geometries
  */
 
 export const courseGeometry = (hole: GolfHole) => {
-  // Every slab hangs to the same depth
+  // Slab hangs to same depth
   const lowest = hole.pads.flatMap((pad) => padCorners(pad).map(([x, z]) => padHeight(pad, x, z)))
   const floor = Math.min(...lowest) - render.floorDepth
   const tops = new Map<GolfSurfaceName, number[]>()
   const shores: number[] = []
   const sides: number[] = []
-  // Slab holding each hole, opened where the funnel sinks
+  // Slab holding each hole
   const cupOf = new Map<GolfPad, GolfPoint>()
   for (const { x, z } of hole.cups) {
     const holder = hole.pads.find((pad) => holdsCup(pad, [x, z]))
@@ -211,7 +210,7 @@ export const courseGeometry = (hole: GolfHole) => {
   }
   const seen = hole.pads.filter((pad) => !pad.isHidden)
 
-  // One lawn per surface, the cup slabs opened
+  // One lawn per surface
   for (const pad of seen) {
     const corners = padCorners(pad)
     const faces = prism(
@@ -226,8 +225,7 @@ export const courseGeometry = (hole: GolfHole) => {
     sides.push(...faces.sides)
   }
 
-  // Rails & boxes
-  // Rail faces drop straight down with the wall, no ledge
+  // Rail faces drop down with wall
   const seenRails = hole.walls.filter((wall) => wall.kind === 'rail' && !wall.isHidden)
   const rails = seenRails
     .filter((wall) => !wall.isGlass && !wall.isBouncy)
@@ -238,7 +236,7 @@ export const courseGeometry = (hole: GolfHole) => {
   const cushions = seenRails
     .filter((wall) => wall.isBouncy)
     .map((wall, index) => railFaces(wall, floor - GOLF_SCENE.island.depth, index, hole.pads))
-  // Flat blocks are rounded apart, tilted ones stay prisms
+  // Flat blocks are rounded apart
   const blocks = hole.blocks
     .filter((block) => !isFlatBlock(block) && !block.isHidden)
     .map((block) =>
@@ -291,7 +289,7 @@ export const courseGeometry = (hole: GolfHole) => {
 }
 
 /**
- * Column hanging down a wall, fading into the mist
+ * Column hanging down a wall
  * @typedef {Object} GolfSpeck
  */
 
@@ -316,7 +314,7 @@ const overlaps = (pad: GolfPad, x: number, z: number, half: number): boolean =>
   x + half > pad.x0 && x - half < pad.x1 && z + half > pad.z0 && z - half < pad.z1
 
 /**
- * One or two big columns hanging down the outside of every rail
+ * Two big rail columns outside
  * @param {GolfHole} hole - Hole
  * @return {GolfSpeck[]} - Columns
  */
@@ -333,7 +331,7 @@ export const wallSpecks = (hole: GolfHole): GolfSpeck[] => {
         const along = random()
         const size = specks.min + random() * (specks.max - specks.min)
         const drop = specks.minDrop + random() * (specks.maxDrop - specks.minDrop)
-        // Partly sunk in the wall, top a little under the rail
+        // Partly sunk in the wall
         const out = render.railWidth + size * (0.5 - specks.sink)
         const top = wall.fa + (wall.fb - wall.fa) * along + render.railHeight - specks.under
 

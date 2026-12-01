@@ -12,12 +12,12 @@ import type { LiveTeamMessage } from '@/types/live/team'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Chat with what it raises while closed
+ * Chat with raises while closed
  * @typedef {Object} TeamChatAlerts
  * @property {TeamChatState} chat - Chat state
  * @property {boolean} hasUnread - Message waiting
  * @property {LiveTeamMessage | null} bubble - Mention to show
- * @property {LiveTeamMessage | null} mention - Last mention, kept until the panel opens
+ * @property {LiveTeamMessage | null} mention - Last mention
  * @property {() => void} dismiss - Close the bubble
  */
 
@@ -30,7 +30,7 @@ export interface TeamChatAlerts {
 }
 
 /**
- * Internal chat with unread point & mention bubble
+ * Internal chat unread & mention bubble
  * @param {Object} input - Chat context
  * @param {string} input.liveId - Live
  * @param {string} input.viewerId - Signed-in member

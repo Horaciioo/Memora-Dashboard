@@ -33,7 +33,7 @@ export interface PlayDeskBarProps {
 }
 
 /**
- * Top bar: app switch, history arrows, page tabs
+ * Top bar app switch & tabs
  * @param {PlayDeskBarProps} props - Waiting calls
  * @return {JSX.Element | null}
  */
@@ -54,7 +54,7 @@ export const PlayDeskBar = ({ invites, presence, groupCalls }: PlayDeskBarProps)
   const ForwardIcon = ICONS.next
   const Chevron = ICONS.expand
 
-  // Tab widths change with the screen, the pill follows
+  // Tab widths change with the screen
   useEffect(() => {
     const node = strip.current
     if (!node) return

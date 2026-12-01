@@ -8,7 +8,7 @@ import type { InstallRoute } from '@/types/system/pwa'
 export const INSTALL_COPY = {
   name: 'Memora',
   shortName: 'Memora',
-  // Dev build, told apart in the dock
+  // Dev build
   devName: 'Memora - Dev',
   title: 'Application',
   lead: 'Ouvre Memora comme une application : plein écran, icône sur ton écran d’accueil et notifications sur ton téléphone.',
@@ -25,7 +25,7 @@ export const INSTALL_COPY = {
 } as const
 
 /**
- * What each install route tells the member
+ * Install route member message
  * @type {Record<Exclude<InstallRoute, null>, string>}
  */
 
@@ -105,7 +105,7 @@ export const DOCK_COPY = {
 } as const
 
 /**
- * Copy of the push screen of the system section
+ * Copy of system push screen
  * @type {Record<string, string>}
  */
 

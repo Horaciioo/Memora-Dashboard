@@ -8,7 +8,7 @@ import { usePwaStore } from '@/core/store/pwa'
 import type { InstallRoute } from '@/types/system/pwa'
 
 /**
- * How this device installs without a browser offer
+ * How device installs without offer
  * @return {Exclude<InstallRoute, 'prompt' | null>} - Route
  */
 
@@ -20,7 +20,7 @@ const readDeviceRoute = (): Exclude<InstallRoute, 'prompt' | null> => {
 }
 
 /**
- * Install route of this device & the gesture that opens the browser dialog
+ * Device install route & gesture
  * @return {{ route: InstallRoute, install: () => Promise<void> }} - Route & gesture
  */
 
@@ -35,7 +35,7 @@ export const useInstallState = (): { route: InstallRoute; install: () => Promise
 
     await offer.prompt()
     const { outcome } = await offer.userChoice
-    // An offer is good for one dialog
+    // Offer good for one dialog
     usePwaStore.getState().setInstallOffer(null)
     if (outcome === 'accepted') setAccepted(true)
   }, [offer])

@@ -48,16 +48,15 @@ const CALLOUTS: Record<
 
 export interface ReadBlockProps {
   block: ReadBlockData
-  // What sits inside the panel of a titled text
+  // Titled text panel content
   aside?: ReactNode
-  // Smaller & darker, inside another panel
+  // Smaller & darker
   isNested?: boolean
 }
 
 /**
- * A block of a chapter that is only read: text, callout, steps, & the chat or Discord
- * illustrations
- * @param {ReadBlockProps} props - Block, its note & whether it sits inside a panel
+ * Chapter block only read
+ * @param {ReadBlockProps} props - Block
  * @return {JSX.Element}
  */
 

@@ -40,7 +40,7 @@ const REACTIONS: {
 ]
 
 /**
- * Green, grey & red glyphs on an answer, a second press takes it back
+ * Green
  * @param {AnswerState['appreciation']} value - Reaction in force
  * @param {boolean} [disabled] - Blocks the glyphs
  * @param {(next: AnswerState['appreciation']) => void} onChange - Called with the new reaction
@@ -78,7 +78,7 @@ export const AppreciationButtons = ({ value, disabled, onChange }: AppreciationB
 
 export interface SkipGlyphProps {
   disabled?: boolean
-  // Already left aside, a press brings it back
+  // Already left aside
   isOn?: boolean
   onSkip: () => void
 }

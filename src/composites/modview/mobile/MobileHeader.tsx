@@ -14,9 +14,9 @@ export interface MobileHeaderProps {
   title: string
   icon: IconName
   onTeam?: () => void
-  // Colour class of the team glyph, the viewer's role
+  // Colour class of the team glyph
   teamTone?: string
-  // Corner where the page in view puts its controls
+  // Corner where page puts controls
   slotRef: (element: HTMLElement | null) => void
   leaveLiveId?: string
 }

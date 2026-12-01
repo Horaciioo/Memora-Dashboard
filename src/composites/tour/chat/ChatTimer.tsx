@@ -12,7 +12,7 @@ export interface ChatTimerProps {
 }
 
 /**
- * Countdown to the next part, a ring that empties around the seconds left
+ * Countdown to the next part
  * @param {ChatTimerProps} props - Wait to count
  * @return {JSX.Element}
  */
@@ -21,7 +21,7 @@ export const ChatTimer = ({ ms }: ChatTimerProps) => {
   const [seconds, setSeconds] = useState(Math.ceil(ms / SECOND_MS))
   const [isRunning, setRunning] = useState(false)
 
-  // The ring starts on the next frame so it animates
+  // Ring starts next frame to animate
   useEffect(() => {
     const frame = requestAnimationFrame(() => setRunning(true))
 

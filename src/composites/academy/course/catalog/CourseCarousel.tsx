@@ -14,13 +14,13 @@ export interface CourseCarouselProps {
   courses: CourseCard[]
   selectedId: string
   pendingId: string | null
-  // Shown to someone else: the tiles open nothing
+  // Someone else tiles open nothing
   isReadOnly?: boolean
   onSelect: (courseId: string) => void
 }
 
 /**
- * Row of course cards to pick from, paged by two arrows
+ * Course cards row
  * @param {CourseCarouselProps} props - Courses & selection
  * @return {JSX.Element}
  */

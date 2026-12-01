@@ -16,8 +16,8 @@ export interface MobilePeriodBarsProps {
 }
 
 /**
- * Periods of one week of the month as bars running across their days, each week titled
- * @param {LanedRun[]} placed - Runs of the week with their line
+ * Month week bars across days
+ * @param {LanedRun[]} placed - Runs of the week with line
  * @param {number} columns - Days of the week
  * @param {(entry: CalendarEntry) => void} onOpen - Open a period
  * @return {JSX.Element | null}

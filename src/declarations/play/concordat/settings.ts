@@ -50,7 +50,7 @@ export const CONCORDAT_SETTINGS = {
 }
 
 /**
- * Protection range, zero means none
+ * Protection range
  * @type {{ initial: number, min: number, max: number }}
  */
 
@@ -61,7 +61,7 @@ export const CONCORDAT_PROTECTION = {
 }
 
 /**
- * Starting troops range, in displayed troops
+ * Starting troops range
  * @type {{ initial: number, min: number, max: number, step: number }}
  */
 
@@ -73,7 +73,7 @@ export const CONCORDAT_START_TROOPS = {
 }
 
 /**
- * Team count range of a team format
+ * Team count range
  * @type {{ initial: number, min: number, max: number }}
  */
 
@@ -84,7 +84,7 @@ export const CONCORDAT_TEAMS = {
 }
 
 /**
- * Regions that fit each map size, wide ones need a big map
+ * Regions that fit each map size
  * @type {Record<ConcordatSizeName, ConcordatStyleName[]>}
  */
 
@@ -105,7 +105,7 @@ export const CONCORDAT_SIZE_STYLES: Record<ConcordatSizeName, ConcordatStyleName
 }
 
 /**
- * Choices of the region picker for a size, random included
+ * Region picker size choices
  * @param {ConcordatSizeName} size - Map size
  * @return {ConcordatStyleChoice[]} - Regions then random
  */

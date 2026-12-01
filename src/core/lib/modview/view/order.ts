@@ -1,9 +1,9 @@
 /**
- * Entry moved onto the place of another
+ * Entry moved onto another place
  * @param {T[]} list - Current order
  * @param {string} from - Moved key
  * @param {string} to - Target key
- * @return {T[]} - New order, same list when nothing moves
+ * @return {T[]} - New order
  */
 
 export const moveById = <T extends { id: string }>(list: T[], from: string, to: string): T[] => {

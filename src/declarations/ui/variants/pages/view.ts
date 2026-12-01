@@ -34,7 +34,7 @@ export const PAGE_VIEW_STYLES = {
   trailLink:
     'inline-flex items-center gap-1 rounded-[var(--radius-xs)] px-1 hover:bg-[var(--color-hover)] hover:text-[var(--color-ink)]',
   readOnly: 'text-sm text-[var(--color-ink-subtle)] italic',
-  // Rail floating on the right edge, one icon until opened
+  // Rail floating on the right edge
   commentsHost: 'fixed top-1/2 right-3 z-40 flex -translate-y-1/2 flex-col items-end gap-2',
   commentsToggle: `${FLOATING} flex size-11 cursor-pointer items-center justify-center text-[var(--color-ink)] transition-colors hover:bg-[var(--color-hover)] focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]`,
   commentsToggleOpen: 'bg-[var(--color-hover)]',
@@ -53,7 +53,7 @@ export const PAGE_VIEW_STYLES = {
   commentAction:
     'inline-flex size-6 cursor-pointer items-center justify-center rounded-[var(--radius-xs)] text-[var(--color-ink-subtle)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-ink)] focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
   commentActionGlyph: 'size-3.5',
-  // One thread, replies stepped in
+  // One thread
   thread: 'flex flex-col gap-2',
   replies: 'ml-8 flex flex-col gap-2 border-l border-[var(--color-border)] pl-3',
   replyLink:
@@ -95,7 +95,7 @@ export const PAGE_RAIL_STYLES = {
   add: 'flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] text-[var(--color-ink-subtle)] opacity-100 hover:text-[var(--color-ink)] focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-[var(--color-focus)] md:opacity-0 md:group-hover/page:opacity-100',
   dragged: 'opacity-40',
   category: 'rounded-[var(--radius-lg)] transition-colors',
-  // Same title-to-pages air as the destinations groups
+  // Same air as destination groups
   categoryGroup: 'flex flex-col gap-2',
   categories: 'flex flex-col gap-4',
   categoryOver: 'bg-[var(--color-surface)] ring-1 ring-[var(--color-border)]',

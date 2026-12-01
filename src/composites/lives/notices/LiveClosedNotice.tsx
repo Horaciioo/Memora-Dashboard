@@ -11,7 +11,7 @@ export interface LiveClosedNoticeProps {
 }
 
 /**
- * Screen of a live that cannot be entered: too early, or over
+ * Live screen too early
  * @param {LiveView} live - Live
  * @return {JSX.Element}
  */

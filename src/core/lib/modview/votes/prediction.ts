@@ -28,11 +28,11 @@ const STATUSES: Record<HelixPrediction['status'], LivePrediction['status']> = {
 }
 
 /**
- * Prediction worth showing above the chat, a locked one waits for its result
+ * Prediction worth showing above the chat
  * @param {HelixPrediction} row - Twitch answer
  * @param {string | null} startedBy - Member who launched it
- * @param {number} now - Current time, milliseconds
- * @return {LivePrediction | null} - Prediction, none once its result is gone
+ * @param {number} now - Current time
+ * @return {LivePrediction | null} - Prediction
  */
 
 export const toLivePrediction = (
@@ -67,7 +67,7 @@ export const toLivePrediction = (
 }
 
 /**
- * Whether a prediction still waits for its end
+ * Whether prediction waits for end
  * @param {LivePrediction | null | undefined} prediction - Prediction
  * @return {boolean} - Open
  */
@@ -76,10 +76,10 @@ export const isPredictionOpen = (prediction: LivePrediction | null | undefined):
   prediction?.status === 'active' || prediction?.status === 'locked'
 
 /**
- * Return ratio of one outcome, as Twitch writes it
+ * Return ratio of one outcome
  * @param {LivePredictionOutcome} outcome - Outcome
  * @param {number} total - Points of the prediction
- * @return {number | null} - Points paid per point, none while nobody bet on it
+ * @return {number | null} - Points paid per point
  */
 
 export const returnRatio = (outcome: LivePredictionOutcome, total: number): number | null =>

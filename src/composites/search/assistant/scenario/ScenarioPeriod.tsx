@@ -17,7 +17,7 @@ export interface ScenarioPeriodProps {
 }
 
 /**
- * Calendar to pick the first & the last day, validated by one button
+ * Calendar picks first & last day
  * @param {ScenarioSpan[]} booked - Days already taken
  * @param {string} [focus] - Day whose month opens first
  * @param {(value: string, label: string) => void} onPick - Gets "start/end" & its words

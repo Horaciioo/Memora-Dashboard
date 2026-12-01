@@ -2,7 +2,7 @@
 const HEX_PATTERN = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i
 
 /**
- * Tell a stored accent apart from a tone key
+ * Stored accent versus tone key
  * @param {string | null | undefined} raw - Stored accent
  * @return {boolean} - Reads as hexadecimal
  */
@@ -11,7 +11,7 @@ export const isHexColour = (raw: string | null | undefined): boolean =>
   typeof raw === 'string' && HEX_PATTERN.test(raw.trim())
 
 /**
- * Bring a typed colour back to its six digit form
+ * Typed colour back to six digits
  * @param {string} raw - Typed colour
  * @return {string | null} - Normalised colour
  */
@@ -33,16 +33,16 @@ export const normaliseHex = (raw: string): string | null => {
 }
 
 /**
- * Turn a stored colour aside from red & green when a vision mode asks for it
+ * Stored colour off red & green
  * @param {string} hex - Stored colour
- * @return {string} - CSS colour, unchanged while no mode is on
+ * @return {string} - CSS colour
  */
 
 export const visionSafe = (hex: string): string =>
   `oklch(from ${hex} l c calc(h + var(--vision-shift-green) * max(0, 1 - abs(h - 140) / 45) + var(--vision-shift-red) * max(0, 1 - abs(h - 25) / 30)))`
 
 /**
- * Bring a chat colour into the lightness range of the theme, set by the chat tokens
+ * Chat colour lightness range
  * @param {string} hex - Colour a chatter picked
  * @return {string} - Readable CSS colour
  */
@@ -50,12 +50,12 @@ export const visionSafe = (hex: string): string =>
 export const readableOnTheme = (hex: string): string => {
   const normal = normaliseHex(hex)
 
-  // Perceived lightness held between the floor & the ceiling of the theme
+  // Perceived lightness between theme bounds
   return normal ? `oklch(from ${normal} clamp(var(--chat-l-min), l, var(--chat-l-max)) c h)` : hex
 }
 
 /**
- * Hue, saturation & brightness of a colour, each from 0 to 1 (hue in degrees)
+ * Hue
  * @typedef {Object} Hsv
  */
 
@@ -66,7 +66,7 @@ export interface Hsv {
 }
 
 /**
- * Hexadecimal colour of a hue, saturation & brightness
+ * Hexadecimal colour of a hue
  * @param {Hsv} hsv - Wheel position
  * @return {string} - Six digit hexadecimal
  */
@@ -90,7 +90,7 @@ export const hsvToHex = ({ h, s, v }: Hsv): string => {
 /**
  * Wheel position of a hexadecimal colour
  * @param {string} hex - Stored colour
- * @return {Hsv} - Hue, saturation & brightness, white when unreadable
+ * @return {Hsv} - Hue
  */
 
 export const hexToHsv = (hex: string): Hsv => {

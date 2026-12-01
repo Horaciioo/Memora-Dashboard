@@ -10,12 +10,12 @@ export interface PlanningBlockProps {
   width: number
   height: number
   palette: PlanningPalette
-  // Page of a candidate, names stay plain text without it
+  // Page of a candidate
   hrefOf?: (candidateId: string) => string
 }
 
 /**
- * Cut a name to the room it has
+ * Cut name to room
  * @param {string} name - Full name
  * @param {number} room - Characters that fit
  * @return {string} - Name with an ellipsis when cut
@@ -25,8 +25,8 @@ const fitName = (name: string, room: number): string =>
   name.length > room ? `${name.slice(0, Math.max(room - 1, 1))}…` : name
 
 /**
- * Interviews of one minute, drawn as a block
- * @param {PlanningBlockProps} props - Block, box & paint
+ * Interviews of one minute
+ * @param {PlanningBlockProps} props - Block
  * @return {JSX.Element}
  */
 
@@ -43,7 +43,7 @@ export const PlanningBlock = ({
   const isAlone = block.people.length === 1
   const room = Math.floor((width - (isAlone ? timeWidth : 0) - eventInset * 3) / glyphWidth)
 
-  // Name on screen links to the file
+  // Screen name links to file
   const nameOf = (person: PlannedBlock['people'][number]) => {
     const label = (
       <tspan fontWeight={600} fill={palette.ink}>

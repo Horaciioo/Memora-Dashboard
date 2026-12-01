@@ -15,7 +15,7 @@ export interface ConcordatStanding {
 }
 
 /**
- * Ranking: the winning side first, then survivors by side score, then the fallen by latest fall
+ * Ranking winners then survivors
  * @param {ConcordatState} state - Game
  * @return {ConcordatStanding[]} - Best first
  */
@@ -25,7 +25,7 @@ export const standingsOf = (state: ConcordatState): ConcordatStanding[] => {
   const sides = livingSides(state)
   const winners = winningSides(state)
 
-  // Sort keys, best first: dominant side, living side, side score, living, own score, late fall
+  // Sort keys
   const keysOf = (id: number): number[] => {
     const side = sideOf(state, id)
     const mine = state.players[id - 1]

@@ -14,9 +14,9 @@ import { formatNumber } from '@/utils/format/numbers'
 export const GolfPowerTargets = {
   // The player who plays it
   Self: 'self',
-  // Every other player still on the hole
+  // Other players still on hole
   Others: 'others',
-  // Every player, the one who plays it too
+  // Every player
   All: 'all',
   // A point picked on the course
   Place: 'place',
@@ -25,7 +25,7 @@ export const GolfPowerTargets = {
 export type GolfPowerTarget = (typeof GolfPowerTargets)[keyof typeof GolfPowerTargets]
 
 /**
- * Family of a power, by who it helps
+ * Family of a power
  * @typedef {Object} GolfPowerKind
  * @property {boolean} isBonus - Helps the caster
  * @property {string} label - Display name
@@ -65,10 +65,10 @@ export const GOLF_POWER_KINDS: GolfPowerKind[] = [
  * @typedef {Object} GolfPowerMeta
  * @property {string} label - Display name
  * @property {string} effect - What it does
- * @property {boolean} isBonus - Green bonus, red malus
+ * @property {boolean} isBonus - Green bonus
  * @property {GolfPowerTarget} target - Who it lands on
  * @property {IconName} icon - Glyph key
- * @property {number} [reach] - Radius on the course, laid powers
+ * @property {number} [reach] - Radius on the course
  * @property {boolean} [needsCollisions] - Pointless in a game without collisions
  */
 

@@ -32,7 +32,7 @@ const ceilingFor = (role: MemberRoleName, isRoot: boolean): NavigationViewName =
 
   const rank = ROLE_REGISTRY.get(role).rank
 
-  // The widest view any level at or under this rank unlocks
+  // Widest view unlocked at rank
   const reachable = ROLE_REGISTRY.keys
     .filter((candidate) => ROLE_REGISTRY.get(candidate).rank <= rank)
     .map((candidate) => ROLE_REGISTRY.get(candidate).view)
@@ -52,7 +52,7 @@ const ceilingFor = (role: MemberRoleName, isRoot: boolean): NavigationViewName =
 
 export const reachableViews = (viewer: SessionUser): NavigationViewName[] => {
   const ceiling = ceilingFor(viewer.actual.role, viewer.actual.isRoot)
-  // The employee stands level with the Responsable
+  // Employee level with responsable
   const skipsLead = !viewer.actual.isRoot && viewer.actual.role === MemberRoles.Employe
 
   return NAVIGATION_VIEW_ORDER.filter(
@@ -61,7 +61,7 @@ export const reachableViews = (viewer: SessionUser): NavigationViewName[] => {
 }
 
 /**
- * Role standing for each view, the own view wearing the real level
+ * Role standing for each view
  * @param {SessionUser} viewer - Signed-in member
  * @param {NavigationViewName} own - View of the real level
  * @return {Record<NavigationViewName, MemberRoleName>} - Role per view
@@ -98,7 +98,7 @@ export const pickableCreators = async (viewer: SessionUser): Promise<CreatorLead
   const led = await readLedCreators(viewer.id)
   const ledIds = new Set(led.map((creator) => creator.id))
 
-  // Assigned creators sit in the perimeter too
+  // Assigned creators sit in perimeter
   const assigned = await prisma.youtuber.findMany({
     where: {
       archived: false,
@@ -136,7 +136,7 @@ export const readViewContext = async (
   const stored = await readNavigationView()
   const own = ceilingFor(viewer.actual.role, viewer.actual.isRoot)
 
-  // A view a member no longer reaches falls back to their own
+  // Unreached view falls back to own
   const view = stored && available.includes(stored) ? stored : own
 
   // Lives light the Livecon entry
@@ -159,7 +159,7 @@ export const readViewContext = async (
     view,
     available,
     roles: viewRolesFor(viewer, own),
-    // Lightning is a responsable-and-above affordance
+    // Lightning is responsable-&-above affordance
     switchable: available.length > 1 && (viewer.actual.isRoot || isEncadrement(viewer.actual.role)),
     creators,
     activeYoutuberId: known ? activeYoutuberId : null,
@@ -170,8 +170,8 @@ export const readViewContext = async (
 }
 
 /**
- * Pages lit by unseen mentions, once each
- * @param {NotificationEntry[]} mentions - Unopened mentions, newest first
+ * Pages lit by unseen mentions
+ * @param {NotificationEntry[]} mentions - Unopened mentions
  * @return {MentionBubble[]} - One bubble per page
  */
 

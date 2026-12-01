@@ -42,7 +42,7 @@ export const isPermissionName = (candidate: string): candidate is PermissionName
   PERMISSION_INDEX.has(candidate as PermissionName)
 
 /**
- * Drop every refinement whose page permission is missing
+ * Drop refinements without page permission
  * @param {Iterable<PermissionName>} granted - Permissions held
  * @return {PermissionName[]} - Permissions with an inert refinement removed
  */
@@ -50,7 +50,7 @@ export const isPermissionName = (candidate: string): candidate is PermissionName
 export const prunePermissions = (granted: Iterable<PermissionName>): PermissionName[] => {
   const held = new Set(granted)
 
-  // A refinement carries no weight without the page it refines
+  // Refinement weighs nothing without its page
   for (const entry of PermissionsList) {
     if (entry.parent && held.has(entry.name) && !held.has(entry.parent)) held.delete(entry.name)
   }

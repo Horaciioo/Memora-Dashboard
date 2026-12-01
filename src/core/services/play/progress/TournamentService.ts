@@ -32,7 +32,7 @@ const closeTournament = async (
     select: { accountId: true, score: true },
   })
 
-  // Cumulated scores, only the last table contends
+  // Cumulated scores
   const totals = new Map<string, number>()
   for (const seat of seats)
     totals.set(seat.accountId, (totals.get(seat.accountId) ?? 0) + seat.score)
@@ -79,7 +79,7 @@ const closeTournament = async (
 }
 
 /**
- * Chain the next game or close the tournament
+ * Chain next game or close tournament
  * @param {string} sessionId - Game just finished
  * @return {Promise<string | null>} - Next game
  */
@@ -110,7 +110,7 @@ export const advanceTournament = async (sessionId: string): Promise<string | nul
 /**
  * Standings of a tournament so far
  * @param {string} tournamentId - Tournament
- * @return {Promise<{ accountId: string, score: number }[]>} - Totals, best first
+ * @return {Promise<{ accountId: string, score: number }[]>} - Totals
  */
 
 export const tournamentStandings = async (tournamentId: string) => {

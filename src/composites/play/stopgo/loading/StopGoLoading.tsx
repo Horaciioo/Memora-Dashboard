@@ -6,7 +6,7 @@ import { StopGoLoadScene } from '@/composites/play/stopgo/loading/StopGoLoadScen
 import { STOPGO_LOADING_TIPS } from '@/declarations/play/stopgo/loadingTips'
 
 /**
- * Stop & Go loading: the starting grid on the shared frame
+ * Stop & Go starting grid
  * @param {PlayLoadingProps} props - Placement & progress
  * @return {JSX.Element}
  */

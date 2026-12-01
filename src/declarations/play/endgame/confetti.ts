@@ -5,13 +5,13 @@
 
 export const PLAY_CONFETTI = {
   pieces: 110,
-  // Piece width in px, its height follows
+  // Piece width in px
   size: { min: 6, max: 11 },
   stretch: 1.7,
   // Fall time & start delay in ms
   fallMs: { min: 2600, max: 4800 },
   delayMs: { min: 0, max: 1100 },
-  // Sideways drift in vw, spin in degrees
+  // Sideways drift in vw
   driftVw: 18,
   spin: { min: 360, max: 1080 },
   tones: [

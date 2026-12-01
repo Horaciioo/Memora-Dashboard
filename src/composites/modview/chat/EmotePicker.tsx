@@ -12,21 +12,21 @@ import { cn } from '@/utils/classnames'
 import { twitchEmoteUrl } from '@/utils/format/chat/emotes'
 
 export interface EmotePickerProps {
-  // Null while loading or when Twitch is out of reach
+  // Null while loading or offline
   emotes: LiveEmotes | null
-  // Word or glyph to put in the line
+  // Word or glyph for line
   onPick: (text: string) => void
 }
 
 /**
- * Panel of Twitch emotes & emojis above the chat box
+ * Twitch emotes panel above chat
  * @param {LiveEmotes | null} emotes - Emotes of Twitch & of the channel
  * @param {(text: string) => void} onPick - Choice handler
  * @return {JSX.Element}
  */
 
 /**
- * Why a member cannot use an emote
+ * Member emote block reason
  * @param {TwitchEmote} emote - Locked emote
  * @return {string} - Reason
  */

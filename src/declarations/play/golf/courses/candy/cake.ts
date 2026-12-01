@@ -3,7 +3,7 @@ import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 import { GolfSurfaces } from '@/utils/constants/games/golf'
 
 /**
- * Le Gâteau à étages: three tiers joined by side ramps, each with its own treat, the cup on the cherry
+ * Le Gâteau à étages three tiers
  * @return {GolfHoleLayout} - Hole
  */
 

@@ -22,36 +22,36 @@ import type { ConcordatBotLevelName } from '@/utils/constants/games/concordat'
 
 // Ticks between two diffs
 const DIFF_EVERY = Math.max(1, Math.round(CONCORDAT.diffMs / CONCORDAT.tickMs))
-// Ticks run at once after a stall, beyond it the clock restarts
+// Ticks run at once after stall
 const MAX_CATCH_UP = 5
 const BEAT_MS = 5000
-// Least gap between two board refreshes caused by offers, every reader rebuilds its board
+// Least gap between board refreshes
 const OFFERS_MS = 1500
-// Diffs between two full sends of the slow parts
+// Diffs between two full slow sends
 const SYSTEMS_EVERY = 50
-// Least gap between two saves caused by major events
+// Least gap between saves from events
 const MAJOR_SNAPSHOT_GAP_MS = 3000
 
 const MAJOR_EVENTS: ConcordatEvent['kind'][] = ['capitalTaken', 'eliminated', 'ended']
 
 /**
- * What the loop needs from the outside
+ * What loop needs from outside
  * @typedef {Object} ConcordatHost
  */
 
 export interface ConcordatHost {
-  // Still the owner of the game, false once another process took it
+  // Still the owner of the game
   claim: () => Promise<boolean>
-  // Game still running on the Play side
+  // Game still running on Play
   isOpen: () => Promise<boolean>
   saveSnapshot: (snapshot: ConcordatSnapshot, rev: number) => Promise<void>
   saveEvents: (events: ConcordatEvent[]) => Promise<void>
   publishDiff: (bytes: Uint8Array) => Promise<void>
-  // Private offers moved, each reader gets a new board
+  // Private offers moved
   signalOffers: () => Promise<void>
-  // Scores written, rewards paid
+  // Scores written
   finish: (state: ConcordatState) => Promise<void>
-  // Accounts connected to the game, absent on a host that cannot tell
+  // Accounts connected to the game
   connectedAccounts?: () => Promise<ReadonlySet<string>>
 }
 
@@ -75,11 +75,11 @@ export interface ConcordatLoop {
   events: ConcordatEvent[]
   // Highest tile count per nation
   peak: number[]
-  // Nations of humans gone for a while, a caretaker plays them
+  // Nations of humans gone a while
   away: Set<number>
   // Nations seated by bot accounts
   botNations: ReadonlyMap<number, ConcordatBotLevelName>
-  // Tick a human was first seen missing
+  // Tick human first seen missing
   missingSince: Map<number, number>
 }
 
@@ -89,7 +89,7 @@ const globalForLoops = globalThis as unknown as { concordatLoops?: Map<string, C
 const loops = (globalForLoops.concordatLoops ??= new Map())
 
 /**
- * Loop of a game on this process
+ * Loop of game on process
  * @param {string} sessionId - Game
  * @return {ConcordatLoop | undefined} - Loop
  */
@@ -114,10 +114,10 @@ export const queueIntent = (
   return loop ? offerIntent(loop.queue, intent, now) : 'gone'
 }
 
-// Figures last sent per loop, a diff carries only the rows that moved
+// Figures last sent per loop
 const sentRows = new WeakMap<ConcordatLoop, Map<number, string>>()
 
-// Rows that changed since the last send, all of them on a full pass
+// Rows changed since last send
 const movedRows = <Row extends { id: number }>(
   loop: ConcordatLoop,
   rows: Row[],
@@ -136,7 +136,7 @@ const movedRows = <Row extends { id: number }>(
   return moved
 }
 
-// Public diff of the changes so far
+// Public diff of changes so far
 const flushDiff = (loop: ConcordatLoop, now: number): void => {
   const { state } = loop
   const baseRev = loop.rev
@@ -152,7 +152,7 @@ const flushDiff = (loop: ConcordatLoop, now: number): void => {
     withSystems,
   })
   diff.players = movedRows(loop, diff.players, loop.rev % SYSTEMS_EVERY === 0)
-  // Still dirty after a skip, the next diff tries again
+  // Still dirty after a skip
   if (state.isOffersDirty && now - loop.lastOffersAt >= OFFERS_MS) {
     state.isOffersDirty = false
     loop.lastOffersAt = now
@@ -168,7 +168,7 @@ const flushDiff = (loop: ConcordatLoop, now: number): void => {
   })
 }
 
-// Snapshot written off the tick, one at a time
+// Snapshot written off the tick
 const saveSnapshot = (loop: ConcordatLoop, now: number): void => {
   loop.lastSnapshotAt = now
   if (loop.isSaving) return
@@ -202,7 +202,7 @@ const checkOwnership = async (loop: ConcordatLoop): Promise<void> => {
   stopLoop(loop.sessionId)
 }
 
-// Humans gone long enough are handed to the caretaker, back ones take over again
+// Long gone humans go to caretaker
 const refreshAway = async (loop: ConcordatLoop): Promise<void> => {
   const connected = await loop.host.connectedAccounts?.()
   if (!connected) return
@@ -223,7 +223,7 @@ const refreshAway = async (loop: ConcordatLoop): Promise<void> => {
   }
 }
 
-// Last writes then the Play side closes the game
+// Last writes then game closes
 const endLoop = async (loop: ConcordatLoop): Promise<void> => {
   stopLoop(loop.sessionId)
   try {
@@ -246,7 +246,7 @@ export const runTick = (loop: ConcordatLoop, now: number): void => {
   driveBots(state, loop.queue, now, loop.away, loop.botNations)
   stepTick(state, takeIntents(loop.queue))
 
-  // Journal lines wait for the next diff
+  // Journal lines wait for next diff
   const events = drainEvents(state)
   loop.events.push(...events)
   if (events.length)
@@ -271,7 +271,7 @@ export const runTick = (loop: ConcordatLoop, now: number): void => {
   if (state.phase === ConcordatPhases.Ended) void endLoop(loop)
 }
 
-// Run due ticks then book the next
+// Run due ticks then book next
 const pulse = (loop: ConcordatLoop): void => {
   if (loops.get(loop.sessionId) !== loop) return
 
@@ -286,7 +286,7 @@ const pulse = (loop: ConcordatLoop): void => {
     now = Date.now()
   }
 
-  // Too far behind, restart the clock rather than race
+  // Too far behind
   if (loop.nextAt < now - CONCORDAT.tickMs * MAX_CATCH_UP) loop.nextAt = now
   if (loops.get(loop.sessionId) === loop) book(loop)
 }
@@ -351,7 +351,7 @@ export const wakeLoop = (sessionId: string): void => {
 }
 
 /**
- * Save every loop before the process exits
+ * Save every loop before exit
  * @return {Promise<void>} - Saved
  */
 
@@ -363,5 +363,5 @@ export const flushLoops = async (): Promise<void> => {
   )
 }
 
-// The server entry saves every game on SIGTERM
+// Server entry saves games on SIGTERM
 ;(globalThis as unknown as { concordatFlush?: () => Promise<void> }).concordatFlush = flushLoops

@@ -36,7 +36,7 @@ const workingOf = (state: ConcordatState, owner: number, kind: string): Concorda
 export const routesOf = (state: ConcordatState, playerId: number): ConcordatRoute[] =>
   state.routes.filter((route) => route.a === playerId || route.b === playerId)
 
-// Best route of one shape between two nations that is not open yet
+// Best route between unopened nations
 const bestRoute = (
   state: ConcordatState,
   first: number,
@@ -66,7 +66,7 @@ const bestRoute = (
           : []
       if (!path) continue
 
-      // Long routes pay more, within a cap
+      // Long routes pay more
       const value =
         Math.min(length, trade.refDistance * trade.maxDistanceFactor) * (mine.level + theirs.level)
       if (value <= bestValue) continue
@@ -88,7 +88,7 @@ const bestRoute = (
 }
 
 /**
- * Why trade cannot open between two nations, null when it can
+ * Why trade cannot open between nations
  * @param {ConcordatState} state - Game
  * @param {number} first - Proposer
  * @param {number} second - Partner
@@ -114,7 +114,7 @@ export const tradeRefusal = (
 }
 
 /**
- * Gold to open trade, dearer with a condemned partner
+ * Gold to open trade
  * @param {ConcordatState} state - Game
  * @param {number} first - Proposer
  * @param {number} second - Partner
@@ -124,7 +124,7 @@ export const tradeRefusal = (
 export const routeCost = (state: ConcordatState, first: number, second: number): number =>
   trade.routeCost * (isCondemned(state, first) || isCondemned(state, second) ? 2 : 1)
 
-// Open the best route of each kind, free of charge
+// Open best route of each kind
 const linkRoutes = (
   state: ConcordatState,
   first: number,
@@ -152,9 +152,9 @@ const linkRoutes = (
 }
 
 /**
- * Open the best land route & the best sea route between two nations
+ * Open best land & sea routes
  * @param {ConcordatState} state - Game
- * @param {number} first - Proposer, pays
+ * @param {number} first - Proposer
  * @param {number} second - Partner
  * @return {boolean} - Something opened
  */
@@ -169,7 +169,7 @@ export const openTradeRoutes = (state: ConcordatState, first: number, second: nu
 }
 
 /**
- * Allies link their markets by land for free, the lines end with the alliance
+ * Allies link markets by land
  * @param {ConcordatState} state - Game
  * @return {void}
  */
@@ -179,7 +179,7 @@ export const linkAllies = (state: ConcordatState): void => {
     if (relation.kind !== ConcordatTies.Alliance) continue
     if (!state.players[relation.a - 1]?.alive || !state.players[relation.b - 1]?.alive) continue
 
-    // Several lines per pair, the best first, until a side is full
+    // Several lines per pair
     while (linkRoutes(state, relation.a, relation.b, [ConcordatRouteKinds.Land], true));
   }
 }

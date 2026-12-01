@@ -5,14 +5,14 @@ import { RECAP_SETTINGS } from '@/declarations/configurations/settings'
 import type { RecapContext, RecapDraft } from '@/types/organisation/recap'
 import type { Prisma } from '@prisma/client'
 
-// Pages the member owns or was given
+// Pages member owns or was given
 const reachedBy = (accountId: string): Prisma.PageWhereInput => ({
   trashedAt: null,
   OR: [{ ownerId: accountId }, { grants: { some: { accountId } } }],
 })
 
 /**
- * Remarks on the member's pages & pages handed to them
+ * Remarks on member pages
  * @param {RecapContext} context - Member & window
  * @return {Promise<RecapDraft[]>} - Beats
  */

@@ -3,7 +3,7 @@ import { PlayOutcomes } from '@/utils/constants/games/play'
 import type { PlayOutcomeName } from '@/utils/constants/games/play'
 
 /**
- * Where a player stands on the level ladder
+ * Where player stands on ladder
  * @typedef {Object} PlayLevel
  * @property {number} level - Current level
  * @property {number} into - XP inside it
@@ -27,7 +27,7 @@ const OUTCOME_XP: Record<PlayOutcomeName, number> = {
 const { base: BASE, step: STEP, max: MAX_LEVEL } = PLAY_SETTINGS.levels
 
 /**
- * XP from one level to the next
+ * XP from level to next
  * @param {number} level - Starting level
  * @return {number} - XP needed
  */
@@ -58,7 +58,7 @@ export const levelOf = (xp: number): PlayLevel => {
   const ceiling = xpForLevel(MAX_LEVEL)
   if (total >= ceiling) return { level: MAX_LEVEL, into: total - ceiling, needed: null }
 
-  // Solve the series, then settle rounding
+  // Solve the series
   const half = BASE - STEP / 2
   let level =
     1 + Math.floor(STEP ? (Math.sqrt(half ** 2 + 2 * STEP * total) - half) / STEP : total / BASE)

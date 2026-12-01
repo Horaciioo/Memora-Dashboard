@@ -6,7 +6,7 @@ import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { PLAY_HEARTS } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// What the last change did to the row
+// Last change effect on row
 interface HeartsMove {
   lives: number
   // Heart index just won or lost
@@ -17,12 +17,12 @@ interface HeartsMove {
 }
 
 /**
- * Lives left out of the ceiling, a won heart pops, a lost one empties, a full row turns gold
+ * Lives left out of the ceiling
  * @param {Object} props - Hearts
  * @param {number} props.lives - Lives left
  * @param {number} props.max - Ceiling
  * @param {IconName} [props.icon] - Glyph of one life
- * @param {boolean} [props.isSmall] - Small row, no win tag
+ * @param {boolean} [props.isSmall] - Small row
  * @return {JSX.Element}
  */
 
@@ -79,7 +79,7 @@ export const PlayHearts = ({
         </span>
       ))}
       {move.gained >= 0 && !isSmall && (
-        // Keyed so a second win replays it
+        // Keyed so second win replays
         <span key={move.lives} className={PLAY_HEARTS.heartTag} aria-live="polite">
           {move.isCapped ? BOMB_BOARD_COPY.lifeMax : BOMB_BOARD_COPY.lifeGained}
         </span>

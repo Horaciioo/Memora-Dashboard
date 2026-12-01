@@ -27,12 +27,11 @@ export interface ChatModesMenuProps {
   state: ModViewState
   gate: GateCheck
   onAct: ActRunner
-  // Terms drawers offered, absent where the grid is fixed
+  // Terms drawers offered
   hasTerms?: boolean
 }
 
-// Delays Twitch offers
-// Follow ages Twitch offers, in seconds for the gesture
+// Follow ages Twitch offers
 const FOLLOWER_OPTIONS: FieldOption[] = FOLLOWER_DURATIONS.map((entry) => ({
   value: String(entry.minutes * 60),
   label: entry.label,
@@ -47,7 +46,7 @@ const SLOW_OPTIONS: FieldOption[] = SLOW_DURATIONS.map((seconds) => ({
 const TERM_LISTS = ['blocked'] as const
 
 /**
- * Slow delays, with the one in force when Twitch holds an unlisted one
+ * Slow delays
  * @param {number | null} current - Delay in force
  * @return {FieldOption[]} - Options
  */
@@ -80,7 +79,7 @@ export const ChatModesMenu = ({ state, gate, onAct, hasTerms }: ChatModesMenuPro
   const OpenIcon = ICONS.next
   const [terms, setTerms] = useState<'blocked' | 'allowed' | null>(null)
   const [isWatchedOpen, setWatchedOpen] = useState(false)
-  // Validation then over-validation before the shield starts
+  // Validation then over-validation before shield
   const [shieldStep, setShieldStep] = useState<0 | 1 | 2>(0)
 
   return (
@@ -139,7 +138,7 @@ export const ChatModesMenu = ({ state, gate, onAct, hasTerms }: ChatModesMenuPro
                   disabled={!check.allowed}
                   label={option.label}
                   onChange={(enabled) =>
-                    // The shield goes through two validations before it starts
+                    // Shield validates twice before start
                     mode === 'shield' && enabled
                       ? setShieldStep(1)
                       : onAct({ kind: 'mode', mode, enabled, seconds: MODVIEW_DEFAULTS.slowMode })

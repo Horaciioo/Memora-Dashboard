@@ -25,10 +25,9 @@ export interface MemberOverviewProps {
 }
 
 /**
- * Where a moderator stands right now: available or away, what
- * they did last. Everything links to the tab holding the whole story
+ * Moderator available or away
  * @param {ParticipantIdentity} member - Member the file belongs to
- * @param {boolean} canManageSeats - Viewer may act on their temporary seats
+ * @param {boolean} canManageSeats - Viewer may act on temporary seats
  * @param {MemberAbsence[]} absences - Time off
  * @param {Participation[]} participations - Sessions joined
  * @param {string[]} functions - Names of the functions held

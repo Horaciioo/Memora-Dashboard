@@ -8,7 +8,7 @@ import { PlayGames } from '@/utils/constants/games/play'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Golf powers, one card each
+ * Golf powers
  * @return {JSX.Element}
  */
 
@@ -49,7 +49,7 @@ const GolfPowerList = () => (
 )
 
 /**
- * How a game plays, numbered steps then the golf powers
+ * How a game plays
  * @param {Object} props - Concept
  * @param {PlayGameName} props.game - Game
  * @return {JSX.Element}

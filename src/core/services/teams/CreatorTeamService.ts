@@ -16,7 +16,7 @@ import {
 } from '@/utils/constants/access/hierarchy'
 import { FunctionKinds } from '@/utils/constants/access/functions'
 
-// Functions a creator can turn into a team
+// Functions creator turns into team
 const TEAM_FUNCTIONS = { archived: false, category: AccessCategories.Moderation }
 
 /**
@@ -77,7 +77,7 @@ export const readCreatorTeams = async (
 }
 
 /**
- * Switch the functions of a creator on or off, closing one is left to the root administrator
+ * Switch creator functions on or off
  * @param {string} youtuberId - Creator identifier
  * @param {string[]} functionIds - Functions kept on
  * @param {AccessScope} scope - Creator perimeter

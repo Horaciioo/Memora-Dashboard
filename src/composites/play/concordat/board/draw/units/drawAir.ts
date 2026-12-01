@@ -13,7 +13,7 @@ const { war, frame } = CONCORDAT_ART
 const { plane, missile } = war
 const { air } = CONCORDAT
 
-// Two thin turning blades over a helicopter, hard lines
+// Two thin blades over helicopter
 const drawRotor = (context: CanvasRenderingContext2D, size: number, now: number): void => {
   context.save()
   context.rotate(now * plane.rotor)
@@ -28,7 +28,7 @@ const drawRotor = (context: CanvasRenderingContext2D, size: number, now: number)
   context.restore()
 }
 
-// Straight shot from a tile to a point of the sky: smoke behind, a bright head in front
+// Straight shot tile to sky smoke
 const drawShot = (
   context: CanvasRenderingContext2D,
   from: [number, number],
@@ -40,7 +40,7 @@ const drawShot = (
     from[0] + (to[0] - from[0]) * share,
     from[1] + (to[1] - from[1]) * share,
   ]
-  // Hard streak, the last third of the way, then a square head
+  // Hard streak
   const tail: [number, number] = [
     head[0] - (head[0] - from[0]) * 0.35,
     head[1] - (head[1] - from[1]) * 0.35,
@@ -55,7 +55,7 @@ const drawShot = (
   context.fillRect(Math.round(head[0] - 2), Math.round(head[1] - 2), 4, 4)
 }
 
-// Smoke behind a damaged aircraft, & fire when one hit is left
+// Smoke behind a damaged aircraft
 const drawDamage = (
   context: CanvasRenderingContext2D,
   scene: ConcordatScene,
@@ -92,7 +92,7 @@ const drawDamage = (
   }
 }
 
-// One aircraft with its shadow, trail & the shots it takes
+// One aircraft with its shadow
 const drawOne = (
   context: CanvasRenderingContext2D,
   scene: ConcordatScene,
@@ -111,7 +111,7 @@ const drawOne = (
 
   const rgb = colors[row.owner] ?? [255, 255, 255]
 
-  // Guard disc of a helicopter on station
+  // Helicopter guard disc on station
   if (isHeli && point.isOrbit) {
     const [cx, cy] = centreOf(scene, row.tile)
     context.strokeStyle = rgbText(rgb, 0.7)
@@ -135,7 +135,7 @@ const drawOne = (
     }
   }
 
-  // Hard shadow on the ground, then the pixel machine
+  // Hard shadow on the ground
   const sprite = isHeli ? 'heli' : 'fighter'
   const pixel = Math.max(2, Math.round((size * 2) / spriteWidth(sprite)))
   context.save()
@@ -152,7 +152,7 @@ const drawOne = (
 
   drawDamage(context, scene, row, size)
 
-  // Shot taken: a streak from where it came, a flash at the muzzle
+  // Shot streak from origin
   const sinceShot = tick - row.shotAt
   if (
     row.shotAt &&
@@ -181,7 +181,7 @@ const drawOne = (
   }
 }
 
-// Interceptors rising from the batteries toward the strikes they fire on
+// Interceptors rise from batteries
 const drawInterceptors = (context: CanvasRenderingContext2D, scene: ConcordatScene): void => {
   const { client, tick } = scene
   const width = client.map.width
@@ -213,7 +213,7 @@ const drawInterceptors = (context: CanvasRenderingContext2D, scene: ConcordatSce
 }
 
 /**
- * Aircraft in the sky & the interceptors fired at the strikes
+ * Aircraft & interceptors at strikes
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}

@@ -3,7 +3,7 @@ import { pathAt } from '@/core/lib/play/golf/physics/frames'
 import type { GolfEventKind, GolfShotEvent, GolfShotResult } from '@/core/lib/play/golf/types'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 
-// Key of a track still predicted on this screen
+// Key of track predicted on screen
 const LOCAL_KEY = 'local'
 
 // Pulse key of a ball holed
@@ -15,7 +15,7 @@ export const CUP_PULSE = 'cup'
  */
 
 export interface GolfMotionTrack {
-  // Shot id, or local while predicted
+  // Shot id
   key: string
   path: number[]
   frameMs: number
@@ -27,14 +27,14 @@ export interface GolfMotionTrack {
   serverStart: number
   // Events already heard
   played: number
-  // Ball hit, its track carries the sounds
+  // Ball hit
   isLead: boolean
   // Ball sent off by a flash
   isFlash: boolean
 }
 
 /**
- * Every ball in motion on a screen
+ * Every ball in motion
  * @typedef {Object} GolfMotion
  */
 
@@ -42,11 +42,11 @@ export interface GolfMotion {
   tracks: Map<string, GolfMotionTrack>
   // Shots already handled
   seen: Set<string>
-  // Local ms each bumper or boost was last hit
+  // Local ms each bumper last hit
   pulses: Map<string, number>
-  // Last ball dropped in water, local ms
+  // Last ball dropped in water
   splash: { x: number; y: number; z: number; at: number } | null
-  // Where a ball last dropped in a hole, the cup to celebrate
+  // Where ball last dropped in hole
   cupAt: { x: number; z: number } | null
 }
 
@@ -64,7 +64,7 @@ export const createMotion = (): GolfMotion => ({
 })
 
 /**
- * Track predicted here, the board not caught up yet
+ * Track predicted here
  * @param {GolfMotionTrack} track - Track
  * @return {boolean} - Predicted
  */
@@ -92,7 +92,7 @@ export const isTrackOver = (track: GolfMotionTrack, now: number): boolean =>
   frameOf(track, now) >= track.frames - 1
 
 /**
- * Spot of a ball on its track
+ * Spot of ball on track
  * @param {GolfMotionTrack} track - Track
  * @param {number} now - Local ms
  * @return {{ x: number, y: number, z: number }} - Metres
@@ -122,7 +122,7 @@ export const dueEvents = (track: GolfMotionTrack, now: number): GolfShotEvent[] 
 }
 
 /**
- * Event of a kind already reached by a ball
+ * Event of kind a ball reached
  * @param {GolfMotionTrack} track - Track
  * @param {string} id - Ball
  * @param {string[]} kinds - Kinds
@@ -144,7 +144,7 @@ export const reachedEvent = (
 }
 
 /**
- * Tracks of a stroke for every ball it moved
+ * Tracks of stroke per ball moved
  * @param {GolfMotion} motion - Motion
  * @param {Pick<GolfShotResult, 'paths' | 'frameMs' | 'frames' | 'events' | 'flashId'>} track - Stroke
  * @param {Object} timing - Start & ball hit
@@ -214,7 +214,7 @@ export const dropLocal = (motion: GolfMotion): void => {
 }
 
 /**
- * Clock of a replay, joined to the track it replaces so the ball never jumps
+ * Clock of a replay
  * @param {GolfShotState} shot - Replayed stroke
  * @param {GolfMotion} motion - Motion
  * @return {number | null} - Local ms of frame zero
@@ -230,7 +230,7 @@ const replayStart = (shot: GolfShotState, motion: GolfMotion): number | null => 
 }
 
 /**
- * Clock of a stroke, own prediction kept
+ * Clock of a stroke
  * @param {GolfShotState} shot - Stroke
  * @param {GolfMotion} motion - Motion
  * @param {Object} context - Screen
@@ -252,7 +252,7 @@ const strokeStart = (
 }
 
 /**
- * Replay the server strokes not seen yet, a prediction swapped for the real tracks
+ * Replay unseen server strokes
  * @param {GolfMotion} motion - Motion
  * @param {GolfShotState[]} shots - Recent strokes
  * @param {number} serverNow - Server ms
@@ -279,14 +279,14 @@ export const syncShots = (
       key: shot.id,
       startedAt,
       serverStart: shot.at,
-      // A replay sounds from its first ball
+      // Replay sounds from first ball
       leadId: shot.track.replay ? (Object.keys(shot.track.paths)[0] ?? '') : shot.accountId,
     })
   }
 }
 
 /**
- * Latest event of a ball within a window
+ * Latest ball event in window
  * @param {GolfMotionTrack} track - Track
  * @param {string} id - Ball
  * @param {GolfEventKind[]} kinds - Kinds sought

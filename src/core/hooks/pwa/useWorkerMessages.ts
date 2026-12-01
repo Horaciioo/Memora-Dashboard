@@ -7,7 +7,7 @@ import { useNotificationsStore } from '@/core/store/notifications'
 import { WORKER_MESSAGES } from '@/declarations/pwa/worker'
 
 /**
- * Follow a notification tapped while Memora was already open
+ * Follow notification tapped in Memora
  * @return {void}
  */
 

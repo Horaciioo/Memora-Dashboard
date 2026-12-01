@@ -10,14 +10,14 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
 
 export interface ReleaseNoticeProps {
-  // Hung under a shortcut box, 0 to 1 across the row
+  // Hung under a shortcut box
   pointedAt?: number
   onNavigate?: () => void
 }
 
 /**
  * Unread note card
- * @param {number} [pointedAt] - Draws the point under this share of the row
+ * @param {number} [pointedAt] - Point drawn under row share
  * @param {() => void} [onNavigate] - Navigation handler
  * @return {JSX.Element | null}
  */

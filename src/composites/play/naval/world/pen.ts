@@ -2,22 +2,22 @@ import { fbm } from '@/composites/play/naval/world/noise'
 
 export type Pen = CanvasRenderingContext2D
 
-// A closed outline, in squares
+// A closed outline
 export type Outline = Array<[number, number]>
 
-// Screen shift of a solid's top, in squares
+// Screen shift of a solid's top
 export type Lift = [number, number]
 
 /**
  * Colour mixed towards another
  * @param {string} from - Hex or rgb colour
  * @param {string} to - Hex or rgb colour
- * @param {number} amount - Share of the second, 0 to 1
+ * @param {number} amount - Share of the second
  * @return {string} - Rgb colour
  */
 
 export const mix = (from: string, to: string, amount: number): string => {
-  // Hex or rgb() channels, so mixes can chain
+  // Hex or rgb() channels
   const read = (colour: string) => {
     if (!colour.startsWith('#')) return (colour.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number)
     const value = parseInt(colour.replace('#', ''), 16)
@@ -33,7 +33,7 @@ export const mix = (from: string, to: string, amount: number): string => {
 /**
  * Colour lit or darkened
  * @param {string} hex - Hex or rgb colour
- * @param {number} amount - Above 0 lighter, under 0 darker
+ * @param {number} amount - Above 0 lighter
  * @return {string} - Rgb colour
  */
 
@@ -41,7 +41,7 @@ export const shade = (hex: string, amount: number): string =>
   amount >= 0 ? mix(hex, '#ffffff', amount) : mix(hex, '#000000', -amount)
 
 /**
- * Trace an outline, lifted & shifted
+ * Trace an outline
  * @param {Pen} pen - Pen
  * @param {Outline} outline - Points
  * @param {number} [dx] - Shift across
@@ -58,14 +58,14 @@ export const trace = (pen: Pen, outline: Outline, dx = 0, dy = 0): void => {
 }
 
 /**
- * Organic outline around a centre, its radius shaken by noise
+ * Organic outline around a centre
  * @param {Object} shape - Blob
  * @param {number} shape.x - Centre column
  * @param {number} shape.y - Centre row
  * @param {number} shape.rx - Radius across
  * @param {number} shape.ry - Radius down
  * @param {number} shape.seed - Seed
- * @param {number} [shape.rough] - Shake, 0 smooth
+ * @param {number} [shape.rough] - Shake
  * @return {Outline} - Points
  */
 
@@ -93,7 +93,7 @@ export const blob = ({
   })
 
 /**
- * Outline grown or shrunk around its centre
+ * Outline grown or shrunk
  * @param {Outline} outline - Points
  * @param {number} factor - Scale
  * @return {Outline} - Points
@@ -107,7 +107,7 @@ export const grow = (outline: Outline, factor: number): Outline => {
 }
 
 /**
- * Soft blurred fill of an outline, the outline itself kept off the page
+ * Soft blurred fill of an outline
  * @param {Pen} pen - Pen
  * @param {Outline} outline - Points
  * @param {Object} glow - Look
@@ -124,7 +124,7 @@ export const haze = (
   { colour, blur, dx = 0, dy = 0 }: { colour: string; blur: number; dx?: number; dy?: number }
 ): void => {
   const scale = pen.getTransform().a
-  // The shape drawn far away, only its shadow lands
+  // The shape drawn far away
   const away = 10000
   pen.save()
   pen.shadowColor = colour
@@ -138,7 +138,7 @@ export const haze = (
 }
 
 /**
- * Solid lifted off the water: its side, then its lit top
+ * Solid lifted off water
  * @param {Pen} pen - Pen
  * @param {Object} solid - Solid
  * @param {Outline} solid.outline - Footprint
@@ -189,7 +189,7 @@ export const shift = (outline: Outline, [dx, dy]: Lift): Outline =>
 export const part = ([dx, dy]: Lift, share: number): Lift => [dx * share, dy * share]
 
 /**
- * Light falling across a box, bright on the sun side
+ * Light falling across a box
  * @param {Pen} pen - Pen
  * @param {Object} box - Box & colour
  * @return {CanvasGradient} - Fill

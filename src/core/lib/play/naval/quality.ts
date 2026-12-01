@@ -6,7 +6,7 @@ import type { NavalTierName } from '@/utils/constants/games/naval'
  * @typedef {Object} NavalTier
  * @property {number} pixelRatio - Device pixel ceiling
  * @property {number} particles - Particle reserve
- * @property {number} life - Share of the living world, zero is still
+ * @property {number} life - Share of the living world
  * @property {boolean} follow - Camera follows strikes
  * @property {number} shake - Share of the screen shake
  */
@@ -52,7 +52,7 @@ const LADDER: NavalTierName[] = [
 ]
 
 /**
- * Tier picked from the device, before any frame is measured
+ * Tier picked from the device
  * @param {NavalDevice} device - Device
  * @param {NavalDeviceRules} rules - Thresholds
  * @return {NavalTierName} - Tier
@@ -71,7 +71,7 @@ export const firstTier = (device: NavalDevice, rules: NavalDeviceRules): NavalTi
 }
 
 /**
- * Next tier down, the leanest stays
+ * Next tier down
  * @param {NavalTierName} tier - Tier
  * @return {NavalTierName} - Lower tier
  */
@@ -91,7 +91,7 @@ export interface FrameWindow {
 }
 
 /**
- * Fixed window of the last frame times, no allocation per frame
+ * Fixed window of frame times
  * @param {number} length - Frames kept
  * @return {FrameWindow} - Window
  */
@@ -129,14 +129,14 @@ export interface SlowRule {
   slowForMs: number
 }
 
-// Length of one judged spell, in milliseconds, & the share of slow frames that fails it
+// Length of one judged spell
 const SPELL_MS = 500
 const SLOW_SHARE = 0.05
 
 /**
- * Watch that asks for a lower tier once the p95 stays slow long enough, judged per half second
+ * Watch asks lower tier when slow
  * @param {SlowRule} rule - Threshold & patience
- * @return {(ms: number, now: number) => boolean} - Records a frame, true when the tier must drop
+ * @return {(ms: number, now: number) => boolean} - Records frame & drop tier
  */
 
 export const slowWatch = (rule: SlowRule) => {

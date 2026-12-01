@@ -92,7 +92,7 @@ export const pinComment = async (
 }
 
 /**
- * Read what a remark was left on
+ * Read remark was left on
  * @param {string} id - Comment identifier
  * @return {Promise<'candidate' | 'session'>} - Kind of subject
  */
@@ -109,9 +109,9 @@ export const commentSubject = async (id: string): Promise<'candidate' | 'session
 }
 
 /**
- * Read the session a remark of the session itself belongs to
+ * Read session of session remark
  * @param {string} id - Comment identifier
- * @return {Promise<string | null>} - Session identifier, null for a candidate remark
+ * @return {Promise<string | null>} - Session identifier
  */
 
 export const commentSessionId = async (id: string): Promise<string | null> => {

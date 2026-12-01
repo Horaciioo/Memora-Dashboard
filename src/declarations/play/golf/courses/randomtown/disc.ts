@@ -2,12 +2,12 @@ import { arcRails, boosted, railBetween, slab } from '@/declarations/play/golf/c
 import { cupField } from '@/declarations/play/golf/courses/randomtown/field'
 import type { GolfHoleLayout, GolfPadLayout, GolfRailLayout } from '@/core/lib/play/golf/types'
 
-// Disc radius, centre, total drop, depth where the floor meets the bins
+// Disc radius
 const RADIUS = 9.2
 const CENTRE_Z = 9
 const DROP = 3.6
 const BOTTOM = 17
-// Strip depth, thinner where the wall closes in, so the floor follows the round wall
+// Strip depth
 const ROW = 0.5
 const FINE_FROM = 14
 const FINE_ROW = 0.1
@@ -15,14 +15,14 @@ const FINE_ROW = 0.1
 const ISLAND = { x0: -3.5, x1: 5, z0: 3, z1: 13 }
 
 /**
- * Half width of the round floor at a depth
+ * Half width of floor at depth
  * @param {number} z - Depth
  * @return {number} - Half width
  */
 
 const half = (z: number): number => Math.sqrt(Math.max(0, RADIUS ** 2 - (z - CENTRE_Z) ** 2))
 
-// Height of the disc at a depth
+// Disc height at depth
 const heightAt = (z: number): number => DROP * (1 - z / BOTTOM)
 
 /**
@@ -39,14 +39,14 @@ const rows = (): number[] => [
 ]
 
 /**
- * Strips of the floor kept inside the wall, split in two corridors beside the island
+ * Floor strips kept inside wall
  * @return {GolfPadLayout[]} - Slabs
  */
 
 const strips = (): GolfPadLayout[] =>
   rows().flatMap((z): GolfPadLayout[] => {
     const depth = z < FINE_FROM ? ROW : FINE_ROW
-    // Narrowest end, so the floor never pokes out of the wall
+    // Narrowest end
     const width = Math.min(half(z), half(z + depth))
     const slope = (x0: number, w: number, extra: Partial<GolfPadLayout> = {}) =>
       slab(x0, z, w, depth, heightAt(z), heightAt(z + depth), { open: 'news', ...extra })
@@ -59,7 +59,7 @@ const strips = (): GolfPadLayout[] =>
   })
 
 /**
- * Round wall down to the bins, & the island walls
+ * Round wall down to the bins
  * @return {GolfRailLayout[]} - Rails
  */
 
@@ -77,7 +77,7 @@ const walls = (): GolfRailLayout[] => {
 }
 
 /**
- * Le Disque: two corridors round an island, ending straight on the five bins
+ * Le Disque two corridors round island
  * @return {GolfHoleLayout} - Hole
  */
 

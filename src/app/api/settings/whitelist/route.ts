@@ -18,7 +18,7 @@ export const POST = createProtectedRoute({
   permission: Permissions.ReferenceManage,
   descriptor: { summary: 'Admit a member to Memora Intelligence', tags: ['reference'] },
   handler: async ({ raw, access }) => {
-    // Responsables read the list, only an admin edits it
+    // Responsables read the list
     if (!access.isAdmin) throw forbidden()
 
     const accountId = typeof raw.accountId === 'string' ? raw.accountId : ''

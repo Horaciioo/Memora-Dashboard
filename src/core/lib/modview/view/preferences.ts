@@ -15,7 +15,7 @@ export const MODVIEW_DEFAULTS = Object.fromEntries(
   Object.entries(MODVIEW_PREFERENCES).map(([name, rule]) => [name, rule.default])
 ) as unknown as ModPreferences
 
-// Known pages once each, the missing ones back at the end
+// Known pages once each
 const readOrder = (value: unknown, known: readonly string[]): string[] | undefined => {
   if (!Array.isArray(value)) return undefined
   const kept = value.filter((entry, at) => known.includes(entry) && value.indexOf(entry) === at)
@@ -23,7 +23,7 @@ const readOrder = (value: unknown, known: readonly string[]): string[] | undefin
   return [...kept, ...known.filter((entry) => !kept.includes(entry))]
 }
 
-// Value the rule accepts, cleaned, undefined when refused
+// Value the rule accepts
 const readValue = (rule: PreferenceDefinition, value: unknown): unknown => {
   if (rule.kind === 'toggle') return typeof value === 'boolean' ? value : undefined
   if (rule.kind === 'actions') return sanitizeActions(value) ?? undefined
@@ -55,7 +55,7 @@ export const sanitizePreferences = (raw: unknown): Partial<ModPreferences> => {
 }
 
 /**
- * Sort a patch by the row that keeps it
+ * Sort patch by row keeping it
  * @param {Partial<ModPreferences>} patch - Valid values
  * @param {boolean} hasChannel - Live channel known
  * @return {Object} - Account & current values

@@ -12,7 +12,7 @@ import type { NotificationKindName } from '@/utils/constants/notifications'
  * @property {string} lead - Words between the actor & the verb
  * @property {string} verb - Past participle
  * @property {string} trail - What the act landed on
- * @property {boolean} [addressed] - Reads to the member alone, no actor, the subject filling {subject}
+ * @property {boolean} [addressed] - Reads to member alone
  */
 
 export interface NotificationKindOption {
@@ -26,7 +26,7 @@ export interface NotificationKindOption {
 }
 
 /*
- * Every sentence reads "<actor> <lead> <verb> <trail>"
+ * Sentence template for notifications
  */
 
 const NOTIFICATION_KIND_MAP: Record<NotificationKindName, NotificationKindOption> = {

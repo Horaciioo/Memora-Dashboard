@@ -1,7 +1,7 @@
 import { NEST_QUOTE } from '@/declarations/ui/nest'
 
 /**
- * Public Deban. screens, confirmation, follow-up & review
+ * Public Deban. screens
  * @type {Record<string, string>}
  */
 
@@ -9,12 +9,12 @@ export const UNBAN_PUBLIC_STYLES = {
   stack: 'flex flex-col gap-6',
   center: 'flex flex-col items-center gap-3 text-center',
   title: 'text-xl font-bold tracking-tight sm:text-2xl',
-  // The state of the request, large
+  // The state of the request
   statusBig: 'flex items-center gap-3 text-2xl font-bold tracking-tight sm:text-3xl',
   statusIcon: 'size-7 shrink-0',
   meta: 'flex flex-col gap-1 text-sm text-[var(--color-ink-subtle)]',
   reference: 'font-[family-name:var(--font-mono)] text-lg font-semibold tracking-wide',
-  // Decision & answer of the team, set apart
+  // Decision & answer of the team
   decision: `flex flex-col gap-2 ${NEST_QUOTE}`,
   decisionText: 'text-sm leading-relaxed whitespace-pre-wrap',
   section: 'flex flex-col gap-3',
@@ -26,33 +26,33 @@ export const UNBAN_PUBLIC_STYLES = {
   empty: 'text-sm text-[var(--color-ink-subtle)] italic',
   confirm: 'flex items-start gap-3 text-sm',
   error: 'text-sm text-[var(--color-danger)]',
-  // Off screen, only a robot meets it
+  // Off screen
   trap: 'absolute -left-[9999px] size-px overflow-hidden',
 } as const
 
 /**
- * Frame of the public Deban. pages: rounded banner off the edges, portrait on its lower edge
+ * Public Déban. pages frame
  * @type {Record<string, string>}
  */
 
 export const UNBAN_SHELL_STYLES = {
   page: 'mx-auto flex min-h-dvh w-full max-w-5xl flex-col gap-0 p-3 pb-20 sm:p-5',
-  // Preview sits in a page, not the whole screen
+  // Preview sits in a page
   preview: 'mx-auto flex w-full max-w-5xl flex-col gap-0',
-  // Photograph with deep corners, clear of the window edges
+  // Photograph with deep corners
   banner:
     'relative isolate h-56 shrink-0 overflow-hidden rounded-[2rem] bg-[var(--color-surface-sunken)] text-[var(--color-on-media)] shadow-[var(--shadow-md)] sm:h-80 sm:rounded-[3rem]',
   mark: 'absolute top-5 left-6 w-24 opacity-90 brightness-0 invert sm:top-7 sm:left-9 sm:w-32',
-  // Title laid over the foot of the photograph, like the dashboard pages
+  // Title over photo foot
   bannerFoot: 'absolute inset-x-0 bottom-0 px-6 pb-4 sm:px-10 sm:pb-8',
-  // Portrait on the lower edge of the photograph, name beside it
+  // Portrait on photograph edge
   identityRow: 'relative z-10 -mt-12 flex items-end gap-4 px-6 sm:-mt-20 sm:gap-8 sm:px-12',
   portraitWrap: 'relative size-24 shrink-0 sm:size-36',
   portrait: '!size-full shadow-[var(--shadow-md)] ring-4 ring-[var(--color-page)]',
   name: 'min-w-0 truncate pb-1 text-3xl leading-tight font-bold tracking-tight sm:pb-3 sm:text-5xl',
   eyebrow:
     'font-[family-name:var(--font-mono)] text-xs tracking-wide text-[var(--color-ink-subtle)] uppercase',
-  // Words of the team, set in the middle
+  // Words of the team
   intro: 'mx-auto max-w-xl text-center text-base leading-relaxed',
   previewPage: 'flex flex-col gap-4',
   previewPageTitle: 'text-section font-bold tracking-tight',
@@ -60,17 +60,17 @@ export const UNBAN_SHELL_STYLES = {
 } as const
 
 /**
- * Staff Deban. screen, list beside the open file
+ * Staff Deban. screen
  * @type {Record<string, string>}
  */
 
 export const UNBAN_DESK_STYLES = {
-  // List & file side by side from lg, one at a time below
+  // List & file side by side
   split: 'grid items-start gap-6 lg:grid-cols-[minmax(20rem,26rem)_minmax(0,1fr)]',
   list: 'flex min-w-0 flex-col gap-4',
-  // Decision buttons under the rail, as wide as it is
+  // Decision buttons under the rail
   decisions: 'grid grid-cols-2 gap-2',
-  // Page of one request: boxes apart
+  // Page of one request boxes apart
   stack: 'flex min-w-0 flex-col gap-4',
   box: 'card-surface flex min-w-0 flex-col gap-4 rounded-[var(--radius-xl)] p-5 sm:p-6',
   pickEmpty: 'min-h-[24rem] justify-center',
@@ -94,7 +94,7 @@ export const UNBAN_DESK_STYLES = {
   // Form editor
   editor: 'grid items-start gap-6 xl:grid-cols-2',
   editorColumn: 'flex min-w-0 flex-col gap-4',
-  // Full address in a box of its own, selectable whole
+  // Full address in its own box
   linkBox:
     'flex items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-sunken)] px-4 py-2',
   linkUrl: 'font-[family-name:var(--font-mono)] text-sm break-all select-all',

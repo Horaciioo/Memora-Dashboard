@@ -17,7 +17,7 @@ export interface StatusProps {
 }
 
 /**
- * Status read by the colour of its words
+ * Status read by its word colour
  * @param {StatusProps} props - Label & colour
  * @return {JSX.Element}
  */

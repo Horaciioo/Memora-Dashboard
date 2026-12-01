@@ -14,7 +14,7 @@ import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 const MIN_VOLUME = 0.15
 
 /**
- * Loudness of an event, contacts by their speed
+ * Loudness of an event
  * @param {GolfShotEvent} event - Event
  * @return {number} - Volume
  */
@@ -25,7 +25,7 @@ const volumeOf = (event: GolfShotEvent): number =>
     : 1
 
 /**
- * Confetti & floating words for any ball holed, the fanfare for the own one
+ * Confetti & words for holed ball
  * @param {GolfMotion} motion - Motion
  * @param {GolfShotEvent} event - Cup event
  * @param {string} viewerId - Screen owner
@@ -35,7 +35,7 @@ const volumeOf = (event: GolfShotEvent): number =>
 
 const cheer = (motion: GolfMotion, event: GolfShotEvent, viewerId: string, now: number): void => {
   motion.pulses.set(CUP_PULSE, now)
-  // The cup is the one under the ball
+  // Cup is under ball
   const track = motion.tracks.get(event.id)
   const spot = track ? trackSpot(track, now) : null
   motion.cupAt = spot ? { x: spot.x, z: spot.z } : null
@@ -44,7 +44,7 @@ const cheer = (motion: GolfMotion, event: GolfShotEvent, viewerId: string, now: 
 }
 
 /**
- * Sounds & bumper or boost pulses of the tracks, finished tracks dropped once the board caught up
+ * Track sounds & pulses
  * @param {Object} props - Motion
  * @param {RefObject<GolfMotion>} props.motionRef - Motion
  * @param {GolfPlayerState[]} props.players - Board balls
@@ -84,7 +84,7 @@ export const GolfMotionDriver = ({
       const player = players.find((entry) => entry.accountId === id)
       if (!player || player.restsAt >= track.serverStart) {
         motion.tracks.delete(id)
-        // Own shot over, turn back
+        // Own shot over
         if (player && track.isLead && id === viewerId && !player.isDone) playGolfSound('ready')
       }
     }

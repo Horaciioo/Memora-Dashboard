@@ -1,7 +1,7 @@
 import type { GlyphTint } from '@/declarations/members/tints'
 
 /**
- * Mauve through sky blue into rose, drawn on glyphs
+ * Mauve through sky blue into rose
  * @type {GlyphTint}
  */
 
@@ -19,7 +19,7 @@ export const BRAND_RAMP: GlyphTint = {
 }
 
 /**
- * Softer pastel pass of the same ramp, drawn on figures
+ * Softer pastel pass of ramp
  * @type {GlyphTint}
  */
 

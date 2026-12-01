@@ -30,7 +30,7 @@ import type { FormValues } from '@/types/content/forms'
 import { toDisplay } from '@/utils/format/domains/discord'
 
 /**
- * Calendar of the session: the period asked, ready to post on Discord
+ * Session calendar period asked
  * @return {JSX.Element}
  */
 
@@ -50,7 +50,7 @@ export const CalendarTab = () => {
     [file.candidates, range]
   )
   const entries = useMemo(() => identifierEntries(identifiers), [identifiers])
-  // The wording already announced reopens as it was posted
+  // Announced wording reopens as posted
   const [draft, setDraft] = useState<string | null>(() =>
     detail.summary.announcement ? toDisplay(detail.summary.announcement, entries) : null
   )

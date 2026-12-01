@@ -6,10 +6,10 @@ import type Sharding from '@/managers/infrastructure/Core/Sharding'
 import type LoggerManager from '@/managers/infrastructure/Core/LoggerManager'
 import type { EncryptionConfig, LegacyEncryptionKey } from '@/types/system/infrastructure'
 
-// Packed into the first two bits of the vector
+// Packed into the first two bits
 const FORMAT_VERSION = 0x02
 
-// Block ciphers take a full block as their vector
+// Block ciphers take a full block
 const BLOCK_IV_LENGTH = 16
 
 // Full GCM tag only
@@ -171,7 +171,7 @@ export default class EncryptionManager {
    * @param {Buffer} input.key - Key
    * @param {string} input.algorithm - Algorithm
    * @param {Buffer} input.iv - Vector
-   * @param {string} input.authTag - Tag, empty unauthenticated
+   * @param {string} input.authTag - Tag
    * @param {string} input.data - Ciphertext
    * @return {string} - Plaintext
    * @private
@@ -379,7 +379,7 @@ export default class EncryptionManager {
       // Get algorithm
       const algorithm = authTagBase64 ? this._algorithm : 'aes-256-cbc'
 
-      // Current key, then rotated ones
+      // Current key
       const decrypted = this._openWithAnyKey((key) =>
         this._open({ key, algorithm, iv, authTag: authTagBase64, data: encryptedData })
       )

@@ -3,9 +3,9 @@
 import { useEffect, useRef } from 'react'
 
 /**
- * Tell while a key is held down: pressed, then released, or the window left
- * @param {string} key - Key name, as KeyboardEvent.key
- * @param {(isHeld: boolean) => void} onChange - Called on the press & on the release
+ * Tell key held down or left
+ * @param {string} key - Key name
+ * @param {(isHeld: boolean) => void} onChange - Called on press & release
  * @param {boolean} [isActive] - Listens
  * @return {void}
  */
@@ -39,9 +39,9 @@ export const useHoldKey = (
     }
 
     const onDown = (event: KeyboardEvent) => {
-      // Alt with another key is a shortcut, never a freeze
+      // Alt with another key is shortcut
       if (event.key === key) {
-        // Keeps the browser menu from taking the focus on release
+        // Browser menu keeps focus off release
         event.preventDefault()
         set(true)
       } else set(false)
@@ -55,7 +55,7 @@ export const useHoldKey = (
 
     window.addEventListener('keydown', onDown)
     window.addEventListener('keyup', onUp)
-    // A release outside the window is never heard
+    // Release outside window never heard
     window.addEventListener('blur', onLeave)
 
     return () => {

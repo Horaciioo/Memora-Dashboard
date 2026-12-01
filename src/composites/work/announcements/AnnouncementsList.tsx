@@ -34,7 +34,7 @@ export interface AnnouncementsListProps {
   canWrite: boolean
 }
 
-// Board columns, one per status
+// Board columns
 const COLUMNS: BoardColumn[] = COMMUNICATION_STATUS_OPTIONS.map((option) => ({
   id: option.value,
   label: option.label,
@@ -43,14 +43,14 @@ const COLUMNS: BoardColumn[] = COMMUNICATION_STATUS_OPTIONS.map((option) => ({
 
 type Linkage = 'all' | 'with' | 'without'
 
-// Announcements stay on the board once written, only these fold away
+// Announcements stay once written
 const FOLDED = { published: 'PUBLISHED', cancelled: 'CANCELLED' } as const
 
 // Identifier without its source prefix
 const recordOf = (id: string): string => id.slice(id.indexOf(':') + 1)
 
 /**
- * Announcements board, a column per status, written here or leading back to where they are edited
+ * Announcements board
  * @param {AnnouncementRow[]} initialRows - Cards resolved server-side
  * @param {FieldDefinition[]} fields - Declarations of the announcement form
  * @param {FieldOption[]} platforms - Platform filter options
@@ -188,7 +188,7 @@ export const AnnouncementsList = ({
       ]}
       matches={(row, search, filters) => {
         if (search.length > 0 && !row.title.toLowerCase().includes(search)) return false
-        // Only what is written here has an author of its own
+        // Only written here has author
         if (filters.owner === 'mine' && (!row.values || row.person?.id !== session?.id))
           return false
         if (filters.status && row.status !== filters.status) return false

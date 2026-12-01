@@ -1,4 +1,4 @@
-/* Ludo ground: charcoal felt, no stars */
+/* Ludo charcoal felt & no stars */
 .play-room:has(.play-ludo) {
   background:
     radial-gradient(
@@ -14,7 +14,7 @@
   display: none;
 }
 
-/* Board sits straight on the felt, no box around it */
+/* Board flat on felt */
 .ludo-frame {
   padding: 0;
 }
@@ -26,7 +26,7 @@
   --grow: 1;
 }
 
-/* Phone: white rim round the board, & a die small enough to sit beside a portrait */
+/* Phone white rim around board */
 @media (width < 48rem) {
   .ludo-frame {
     padding: 0.5rem;
@@ -34,7 +34,7 @@
     background: var(--play-ludo-board);
   }
 
-  /* Pawns nearly as wide as a square */
+  /* Pawns nearly as wide as square */
   .ludo-board {
     --grow: 1.15;
   }
@@ -50,7 +50,7 @@
   gap: 0.35rem;
 }
 
-/* Pawn: placed in cell units, glides square to square */
+/* Pawn glides square to square */
 .ludo-pawn {
   position: absolute;
   left: calc((var(--x) + var(--dx, 0)) / var(--cells) * 100%);
@@ -71,7 +71,7 @@
   filter: drop-shadow(0 0.08rem 0 var(--play-ludo-shadow));
 }
 
-/* On the board the pawn fills its spot */
+/* Pawn fills its spot */
 .ludo-pawn .ludo-pawn-art {
   width: 100%;
 }
@@ -96,7 +96,7 @@
   }
 }
 
-/* Pawn struck where it stood: it flashes & shakes, then spins home over the board */
+/* Struck pawn flashes & spins home */
 .ludo-pawn-hit {
   z-index: 50;
 }
@@ -145,7 +145,7 @@
   }
 }
 
-/* Burst on the square of the pawn eaten, in the colour of who ate it */
+/* Burst on eaten pawn square */
 .ludo-burst {
   position: absolute;
   left: calc(var(--x) / var(--cells) * 100%);
@@ -231,7 +231,7 @@
   }
 }
 
-/* Number of a pawn in the pile at home, by order of arrival */
+/* Pawn pile number at home */
 .ludo-rank {
   position: absolute;
   left: 100%;
@@ -259,7 +259,7 @@
   margin: 0 0.08rem 0 0;
 }
 
-/* Pawns the player may move bounce & glow */
+/* Movable pawns bounce & glow */
 .ludo-pawn-pick {
   cursor: pointer;
   z-index: 40;
@@ -286,7 +286,7 @@
   }
 }
 
-/* Star square: a faint gold wash while held, the star swelling so its points ring the pawn */
+/* Star square faint gold wash */
 .ludo-star-cell {
   opacity: 0;
   transition: opacity 0.25s ease-out;
@@ -309,7 +309,7 @@
   filter: drop-shadow(0 0 0.12px var(--play-ludo-gold-deep));
 }
 
-/* Way of the pawn under the pointer: a dot on each square, a ghost pawn where it lands */
+/* Pawn way dots & ghost pawn */
 .ludo-trail,
 .ludo-ghost {
   position: absolute;
@@ -349,7 +349,7 @@
   }
 }
 
-/* Die: a flat white square seen from above, its thickness under it like the pawns */
+/* Flat white die square top view */
 .ludo-die {
   display: grid;
   grid-template: repeat(3, 1fr) / repeat(3, 1fr);
@@ -372,7 +372,7 @@
   background: var(--play-ludo-pip);
 }
 
-/* The die is thrown in: high & spinning, it lands, bounces twice & settles */
+/* Die thrown spins & lands */
 .ludo-die-rolling {
   animation: ludo-toss var(--roll) cubic-bezier(0.25, 0.7, 0.35, 1) both;
 }
@@ -411,7 +411,7 @@
   }
 }
 
-/* Thrown from the side of its plate */
+/* Thrown from its plate side */
 .ludo-plate-right {
   --throw-x: 2.5rem;
 }
@@ -433,8 +433,7 @@
   }
 }
 
-/* Player on turn: lifted, in their colour, the others stay quiet */
-/* No scale or shift, the plate never moves */
+/* Plate stays put */
 .ludo-plate-turn {
   position: relative;
 }
@@ -480,7 +479,7 @@
   }
 }
 
-/* Call over the board as the turn comes, gone by itself */
+/* Board call self dismissing */
 .ludo-banner {
   position: absolute;
   inset: 0;
@@ -565,7 +564,7 @@
   }
 }
 
-/* Hub ground: tiny companions peeking in from an edge, startled, then gone again */
+/* Hub companions peek from edge */
 .ludo-walker {
   position: absolute;
   width: var(--size);
@@ -579,7 +578,7 @@
   animation: ludo-hop-loop var(--hop) var(--delay) infinite;
 }
 
-/* Shadow on the felt, smaller while the pawn is up */
+/* Felt shadow shrinks when pawn up */
 .ludo-walker-shadow {
   position: absolute;
   left: 8%;
@@ -592,7 +591,7 @@
   animation: ludo-hop-shadow var(--hop) var(--delay) infinite;
 }
 
-/* Mark popping over the pawn when it notices you */
+/* Mark pops over noticing pawn */
 .ludo-surprise {
   position: absolute;
   left: 50%;
@@ -612,7 +611,7 @@
   animation: ludo-surprise var(--cycle) var(--delay) infinite;
 }
 
-/* Hidden, hops in, freezes, jumps, rushes back out, stays hidden */
+/* Hidden hop freeze rush out */
 @keyframes ludo-peek {
   0%,
   6% {
@@ -663,7 +662,7 @@
   }
 }
 
-/* Squash on landing, stretch on the way up, soft at the top */
+/* Squash on landing stretch up */
 @keyframes ludo-hop-loop {
   0% {
     transform: translateY(0) scale(1.12, 0.86);
@@ -697,7 +696,7 @@
   }
 }
 
-/* Vote faces: a pawn hops over the squares, or each pawn hops in place */
+/* Vote faces hop over squares */
 .ludo-vote-travel {
   animation: ludo-vote-travel 2.6s ease-in-out infinite;
 }
@@ -759,7 +758,7 @@
   }
 }
 
-/* Scene of Ludo: a pawn hopping over its shadow */
+/* Ludo scene pawn hops over shadow */
 .play-scene-pawn {
   transform-origin: 50% 100%;
   animation: play-scene-hop 900ms cubic-bezier(0.3, 0, 0.4, 1) infinite;

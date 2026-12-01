@@ -3,7 +3,7 @@ import { PARKOUR_PHASES } from '@/declarations/academy/parkour'
 import { formatDay } from '@/utils/format/time/dates'
 
 /**
- * What a phase asks of the people around the junior
+ * What phase asks of junior circle
  * @param {ParkourPhase} phase - Phase in course
  * @param {number | null} livesNeeded - Lives before the check-in
  * @param {string | null} deadlineAt - ISO end of the 3rd period

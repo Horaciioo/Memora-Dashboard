@@ -12,10 +12,10 @@ export interface EmptyStateProps {
   variant?: EmptyStateVariant
   // Overrides the variant's default figure
   figure?: IllustrationName
-  // Falls back to generic copy on 'filter'
+  // Falls back to generic filter copy
   title?: string
   description?: string
-  // Rendered below the description, omitted for passive emptiness
+  // Rendered below the description
   action?: ReactNode
   // Shrinks padding & illustration
   compact?: boolean
@@ -23,7 +23,7 @@ export interface EmptyStateProps {
 }
 
 /**
- * Dashed placeholder shown in place of an empty table
+ * Dashed placeholder for an empty table
  * @param {EmptyStateVariant} [variant] - Kind of emptiness
  * @param {IllustrationName} [figure] - Drawn figure overriding the variant default
  * @param {string} [title] - Headline

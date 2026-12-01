@@ -7,7 +7,7 @@ import { resolvePermissions } from '@/core/services/auth/PermissionsService'
 import { SECTION_TOPICS } from '@/declarations/system/navigation/sections'
 
 /**
- * Section rooms, the section's own permission checked
+ * Section rooms
  * @type {RealtimeTopic[]}
  */
 

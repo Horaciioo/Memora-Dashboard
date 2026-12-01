@@ -15,7 +15,7 @@ import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 
 export interface LaunchPimButtonProps {
   sessionId: string
-  // The campaign feeding the promotion still runs
+  // Campaign feeding promotion still runs
   awaitingRecruitment?: boolean
 }
 
@@ -31,7 +31,7 @@ export const LaunchPimButton = ({ sessionId, awaitingRecruitment }: LaunchPimBut
   const [confirming, setConfirming] = useState(false)
   const { isSaving, run } = useMutation()
 
-  // Greyed, & says why
+  // Greyed
   if (awaitingRecruitment) {
     return (
       <Tip label={ACADEMY_COPY.launchAwaitingRecruitment}>

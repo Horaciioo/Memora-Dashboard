@@ -13,13 +13,13 @@ export interface ModalHeaderProps {
   title: ReactNode
   // Glyph beside the title
   icon?: IconName
-  // Drawn above the title in place of a glyph
+  // Drawn above title not glyph
   lead?: ReactNode
   onClose: () => void
 }
 
 /**
- * Centred title of a modal, glyph above it
+ * Centred title of a modal
  * @param {ModalHeaderProps} props - Title & close handler
  * @return {JSX.Element}
  */

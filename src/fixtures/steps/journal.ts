@@ -14,7 +14,7 @@ type Origin = 'User' | 'System' | 'Automation' | 'Scheduler'
 const ORIGINS: Record<Origin, number> = { User: 0, System: 1, Automation: 2, Scheduler: 3 }
 
 /**
- * One journal line waiting to be written
+ * One journal line waiting
  * @typedef {Object} LogLine
  */
 
@@ -46,7 +46,7 @@ interface NoticeLine {
 }
 
 /**
- * Journal & notifications of everything the fixtures wrote
+ * Journal of everything fixtures wrote
  * @param {Cast} cast - People
  * @return {Promise<{ logs: number, notifications: number }>} - Counts
  */
@@ -58,7 +58,7 @@ export const seedJournal = async (cast: Cast) => {
   const leads = [...cast.responsables, cast.admins[1]]
   const byId = new Map(cast.everyone.map((person) => [person.id, person]))
 
-  // People: arrival, consent, edits of their file, logins
+  // Member activity log
   for (const person of cast.everyone) {
     const author = pick(leads.filter((lead) => lead.id !== person.id))
     logs.push(
@@ -596,7 +596,7 @@ export const seedJournal = async (cast: Cast) => {
     )
   }
 
-  // The root admin also hears about what the responsables do
+  // Root admin hears what responsables do
   for (const project of projects.slice(0, 6)) {
     notices.push({
       kind: 'ProjectAssigned',

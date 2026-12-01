@@ -9,7 +9,7 @@ interface Frame {
   height: number
 }
 
-// Distance from a point to a segment, in degrees
+// Distance from point to segment
 const segmentDistance = (
   px: number,
   py: number,
@@ -24,7 +24,7 @@ const segmentDistance = (
 }
 
 /**
- * Relief of the real world, sea is -1 & land is 0 to 1
+ * Relief of the real world
  * @param {number} seed - Map seed
  * @param {Frame} frame - Window & tile size
  * @param {Uint8Array} land - Land mask
@@ -42,7 +42,7 @@ export const buildHeights = (
   const heights = new Float32Array(width * height).fill(-1)
   const ranges = new Float32Array(width * height)
 
-  // Ranges lift the tiles near their line
+  // Ranges lift tiles near line
   for (const range of CONCORDAT_RANGES) {
     const reach = range.reach * 1.7
     for (let index = 0; index + 1 < range.points.length; index++) {
@@ -84,7 +84,7 @@ export const buildHeights = (
 }
 
 /**
- * Dry (negative) or wet (positive) bias of every tile, -1 to 1
+ * Dry or wet tile bias
  * @param {Frame} frame - Window & tile size
  * @return {Float32Array} - Climate
  */

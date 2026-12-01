@@ -2,7 +2,7 @@ import { useId } from 'react'
 
 import { PLAY_CAREER } from '@/declarations/ui/variants'
 
-// Star centre, size & beat on a 24 grid
+// Star centre
 const STARS: ReadonlyArray<readonly [number, number, number, number]> = [
   [21, 3, 1.5, 0],
   [3.5, 6, 1, 1],
@@ -10,7 +10,7 @@ const STARS: ReadonlyArray<readonly [number, number, number, number]> = [
 ]
 
 /**
- * Crown-like shine sweep & twinkling stars over a gold tile
+ * Crown shine over gold tile
  * @return {JSX.Element}
  */
 

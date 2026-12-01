@@ -35,7 +35,7 @@ export const ROLE_EMBLEMS: Record<
 }
 
 /**
- * Tint a principal function lends to the role glyph
+ * Tint of principal function
  * @type {Partial<Record<string, FrameTone>>}
  */
 

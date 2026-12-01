@@ -4,7 +4,7 @@ import type { UnbanStatusName } from '@/utils/constants/live/unban'
 import type { Prisma } from '@prisma/client'
 
 /**
- * Who a list is narrowed to, besides a member id
+ * Who a list is narrowed to
  * @type {Record<string, string>}
  */
 
@@ -18,11 +18,11 @@ export const AssigneeFilters = {
  * @typedef {Object} RequestFilters
  * @property {UnbanStatusName[]} [statuses] - Statuses wanted
  * @property {string} [youtuberId] - One creator only
- * @property {string} [assignee] - `me`, `none` or a member id
+ * @property {string} [assignee] - `me`
  * @property {string} [from] - ISO first day of submission
  * @property {string} [to] - ISO last day of submission
  * @property {string} [discordId] - Exact Discord identifier
- * @property {string} [q] - Text looked for in reference & Discord names
+ * @property {string} [q] - Text sought in reference & Discord
  * @property {string} [cursor] - Identifier the page follows
  * @property {number} [limit] - Page size
  */
@@ -57,7 +57,7 @@ const assigneeWhere = (
 }
 
 /**
- * Clause on the submission period, an unreadable date narrows nothing
+ * Clause on the submission period
  * @param {string | undefined} from - First day
  * @param {string | undefined} to - Last day
  * @return {Prisma.UnbanRequestWhereInput} - Clause
@@ -78,7 +78,7 @@ const periodWhere = (
 }
 
 /**
- * Clause on the text, never on the answers which are stored sealed
+ * Clause on the text
  * @param {string | undefined} text - Text typed
  * @return {Prisma.UnbanRequestWhereInput} - Clause
  */
@@ -93,7 +93,7 @@ const textWhere = (text: string | undefined): Prisma.UnbanRequestWhereInput => {
 }
 
 /**
- * Query clause of the filters, the perimeter is added by the caller
+ * Query clause of the filters
  * @param {RequestFilters} filters - Narrowing
  * @param {string} actorId - Member asking
  * @return {Prisma.UnbanRequestWhereInput} - Clause
@@ -112,7 +112,7 @@ export const requestWhere = (
 })
 
 /**
- * Middle value of a series, null for none
+ * Middle value of a series
  * @param {number[]} values - Numbers
  * @return {number | null} - Median
  */
@@ -130,7 +130,7 @@ export const median = (values: number[]): number | null => {
 const STATUS_VALUES: string[] = Object.values(UnbanStatuses)
 
 /**
- * Filters named by a query string, unknown values are left out
+ * Filters named by a query string
  * @param {URLSearchParams} query - Query string
  * @return {RequestFilters} - Filters
  */
@@ -156,9 +156,9 @@ export const parseRequestFilters = (query: URLSearchParams): RequestFilters => {
 }
 
 /**
- * First moment of a period that ends now
- * @param {number} days - Days back, zero for no limit
- * @return {string} - ISO moment, empty for no limit
+ * First moment of ending period
+ * @param {number} days - Days back
+ * @return {string} - ISO moment
  */
 
 export const periodStart = (days: number): string =>

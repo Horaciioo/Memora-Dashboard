@@ -24,14 +24,14 @@ export interface FloatingChatProps {
   hello: AssistantHello
   greeting: string
   action: DockAction | null
-  // Creations of other pages the member reaches
+  // Creations of other pages
   picks: ChatPick[]
   onClose: () => void
 }
 
 /**
- * Chat opened by the Memora button, forgotten on close
- * @param {FloatingChatProps} props - Member, welcome, greeting, creations & close
+ * Chat opened by the Memora button
+ * @param {FloatingChatProps} props - Member
  * @return {JSX.Element}
  */
 
@@ -55,7 +55,7 @@ export const FloatingChat = ({
   })
   const SendGlyph = ICONS.forward
 
-  // Words typed on the Memora Intelligence page are answered here
+  // Memora Intelligence page words answered here
   const pending = useAssistantDock((state) => state.pending)
   useEffect(() => {
     if (!pending) return
@@ -65,7 +65,7 @@ export const FloatingChat = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pending])
 
-  // Newest line in sight, the intro included
+  // Newest line in sight
   useEffect(() => {
     const box = thread.current
     if (!box) return
@@ -76,7 +76,7 @@ export const FloatingChat = ({
     return () => follow.disconnect()
   }, [])
 
-  // Memora is writing or thinking, the member can cut her short
+  // Memora is writing or thinking
   const isWriting = chat.scenario.status !== 'idle' || chat.isBusy
   const stopWriting = () => {
     chat.scenario.stop()
@@ -130,7 +130,7 @@ export const FloatingChat = ({
                 picks={picks}
                 showPicks={chat.turns.length === 0 && !chat.scenario.isActive && !focus}
                 onDone={() => {
-                  // The page knows what the member is on, Memora starts from there
+                  // Page knows what member is on
                   if (!focus || hasFocused.current) return
                   hasFocused.current = true
                   chat.guide(focus.scenario, focus.entry, focus.data)
@@ -140,7 +140,7 @@ export const FloatingChat = ({
                   create.run()
                 }}
                 onPick={(offer) => {
-                  // A creation with a guided talk opens it right here
+                  // Creation with guided talk opens here
                   if (offer.scenario) {
                     chat.guide(offer.scenario, 'offer')
                     return
@@ -167,7 +167,7 @@ export const FloatingChat = ({
           value={term}
           onChange={(event) => setTerm(event.target.value)}
           onKeyDown={(event) => {
-            // Enter sends, Shift & Enter writes a new line
+            // Enter sends
             if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return
 
             event.preventDefault()

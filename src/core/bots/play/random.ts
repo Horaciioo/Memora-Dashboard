@@ -30,7 +30,7 @@ export const latest = (...dates: Date[]): Date =>
 /**
  * Stable draw from a seed
  * @param {string} seed - Seed text
- * @return {number} - Value in [0, 1)
+ * @return {number} - Value in zero to one
  */
 
 export const seeded = (seed: string): number => {

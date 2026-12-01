@@ -22,7 +22,7 @@ export type ModActKind =
   | 'warnAck'
 
 /**
- * One line of the moderator actions window
+ * One line of the moderator actions
  * @typedef {Object} ModAct
  */
 
@@ -38,7 +38,7 @@ export interface ModAct {
   targetId?: string | null
   durationSeconds?: number | null
   reason?: string | null
-  // Message or term the act was about
+  // Message or term of act
   quote?: string | null
   // Still waiting on the platform
   pending?: boolean
@@ -91,7 +91,7 @@ export interface ModSavedReason {
 export type ModLastReasons = Partial<Record<ModReasonKind, string>>
 
 /**
- * One reason offered in the sanction box
+ * One reason in the sanction box
  * @typedef {Object} ModReasonChoice
  * @property {string} id - Stable key
  * @property {'personal' | 'panel'} source - Where it comes from
@@ -124,7 +124,7 @@ export type ModActionKind = 'timeout' | 'ban' | 'unban' | 'delete' | 'warn' | 'p
  * @property {string | null} reason - Reason filled in advance
  * @property {string} icon - Glyph key
  * @property {'icon' | 'length' | 'full'} look - What the button shows
- * @property {string | null} colour - Hexadecimal, null for the kind tone
+ * @property {string | null} colour - Hexadecimal
  * @property {boolean} isOn - Shown or set aside
  */
 
@@ -140,7 +140,7 @@ export interface ModActionConfig {
 }
 
 /**
- * What Twitch says of a banned viewer
+ * Twitch note on banned viewer
  * @typedef {Object} BanDetail
  * @property {string | null} avatar - Profile picture address
  * @property {string | null} banner - Channel banner address

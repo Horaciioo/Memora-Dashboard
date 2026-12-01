@@ -111,7 +111,7 @@ export const NAVAL_CHOREOGRAPHIES = Object.fromEntries(
 ) as Record<NavalWeaponName, NavalChoreography>
 
 /**
- * Variety, camera follow & queue of the strikes
+ * Variety
  * @type {Object}
  */
 
@@ -131,7 +131,7 @@ export const NAVAL_DIRECTION = {
       max: 1,
     }),
   } satisfies NavalVariety,
-  // Zoom toward the zone, capped at fifteen percent
+  // Zoom toward the zone
   follow: {
     zoom: readNumber(follow.zoom, { path: `${ROOT}.follow.zoom`, fallback: 0, min: 0, max: 0.15 }),
     inMs: readMs(follow.inMs, `${ROOT}.follow.inMs`),

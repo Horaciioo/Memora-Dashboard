@@ -15,7 +15,7 @@ import type { NavalModeName } from '@/utils/constants/games/play'
 
 export interface NavalGameSettings {
   mode: NavalModeName
-  // Map key, its theatre sets the sea
+  // Map key
   map: string
   turnSeconds: number
   placementSeconds: number
@@ -44,7 +44,7 @@ export interface NavalSea {
 const RULE_NAMES = Object.keys(NAVAL_SETTINGS.rules) as NavalRuleName[]
 
 /**
- * Map a stored value points at, old sea formats mapped to the nearest map
+ * Map a stored value points at
  * @param {unknown} map - Stored map
  * @param {unknown} format - Stored format of an old game
  * @return {string | undefined} - Map key
@@ -55,7 +55,7 @@ const mapNamed = (map: unknown, format?: unknown): string | undefined =>
   NAVAL_MAPS.keys.find((key) => format && NAVAL_MAPS.get(key).legacyFormat === format)
 
 /**
- * Map a host or a vote asks, the random card drawn here
+ * Map host or vote asks
  * @param {unknown} raw - Asked map
  * @param {() => number} [rng] - Random source
  * @return {string | undefined} - Map key
@@ -80,7 +80,7 @@ export const navalDefaults = (): NavalGameSettings => ({
 })
 
 /**
- * Stored settings, typed
+ * Stored settings
  * @param {Prisma.JsonValue} stored - Stored settings
  * @return {NavalGameSettings} - Settings
  */
@@ -137,7 +137,7 @@ export const readNavalSettings = (
 }
 
 /**
- * Sea of a game, read from the theatre of its map
+ * Sea of a game
  * @param {NavalGameSettings} settings - Settings
  * @return {NavalSea} - Sea
  */

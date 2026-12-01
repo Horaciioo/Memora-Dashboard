@@ -10,12 +10,12 @@ export interface JudgementFileProps {
   facts: JudgementFact[]
   // The facts flash
   isBlinking: boolean
-  // Warning written in the history, with who wrote it
+  // Warning written in the history
   warning: { text: string; actor: string } | null
 }
 
 /**
- * The viewer file: who they are, what they did, & the moderation history that keeps the warning
+ * Viewer file & history
  * @param {JudgementFileProps} props - File
  * @return {JSX.Element}
  */

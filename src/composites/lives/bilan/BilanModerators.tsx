@@ -24,10 +24,10 @@ export interface BilanModeratorsProps {
 }
 
 /**
- * Share of the live a moment sits at, kept inside it
+ * Moment share of live
  * @param {string} moment - ISO moment
- * @param {number} from - Live start, epoch ms
- * @param {number} span - Live length, ms
+ * @param {number} from - Live start
+ * @param {number} span - Live length
  * @return {number} - Percent
  */
 
@@ -35,7 +35,7 @@ const place = (moment: string, from: number, span: number): number =>
   Math.min(100, Math.max(0, ((Date.parse(moment) - from) / span) * 100))
 
 /**
- * Who moderated: each line has the person, their time, & their stretch coloured over the live
+ * Moderated line person time
  * @param {LiveModTime[]} team - Who moderated
  * @param {string} start - Live start
  * @param {string} end - Live end
@@ -51,7 +51,7 @@ export const BilanModerators = ({ team, start, end, onPick, title }: BilanModera
   const span = Math.max(1, Date.parse(end) - from)
   const ticks = timeTicks(from, Date.parse(end))
 
-  // A coloured zone from one moment to another
+  // Coloured zone between two moments
   const zone = (className: string, left: string, right: string) => {
     const begin = place(left, from, span)
 
@@ -63,7 +63,7 @@ export const BilanModerators = ({ team, start, end, onPick, title }: BilanModera
     )
   }
 
-  // A time written under the track at its place
+  // Time under track at its place
   const mark = (moment: string, className?: string) => (
     <span
       className={cn(LIVE_REPORT.teamMark, className)}
@@ -165,7 +165,7 @@ export const BilanModerators = ({ team, start, end, onPick, title }: BilanModera
                           style={{ left: `${tick.percent}%` }}
                         />
                       ))}
-                      {/* Hours given on the roll-call: a tinted zone, red when never there */}
+                      {/* Roll-call hours tinted zone */}
                       {declared &&
                         zone(
                           missed ? LIVE_REPORT.teamZoneMissed : LIVE_REPORT.teamZone,
@@ -173,7 +173,7 @@ export const BilanModerators = ({ team, start, end, onPick, title }: BilanModera
                           declared.to
                         )}
                       {!missed && zone(LIVE_REPORT.teamStretch, member.from, member.to)}
-                      {/* Time outside those hours, in green */}
+                      {/* Time outside those hours */}
                       {!missed &&
                         early &&
                         zone(

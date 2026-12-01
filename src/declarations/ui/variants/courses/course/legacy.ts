@@ -21,7 +21,7 @@ export const LEGACY_BOARD = {
 } as const
 
 /**
- * One track opened: a gauge of the points beside the modules
+ * One track gauge beside modules
  * @type {Record<string, string>}
  */
 

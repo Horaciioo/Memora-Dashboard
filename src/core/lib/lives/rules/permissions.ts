@@ -4,7 +4,7 @@ import type { LiveStatusName } from '@/utils/constants/live/lives'
 import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
- * Whether a live still runs or waits
+ * Whether live still runs or waits
  * @param {LiveStatusName} status - Live status
  * @return {boolean} - Open
  */
@@ -12,7 +12,7 @@ import type { PermissionName } from '@/utils/constants/access/permissions'
 export const isOpenLive = (status: LiveStatusName): boolean => OPEN_LIVE_STATUSES.includes(status)
 
 /**
- * Fold the coordinator rights into what a viewer holds
+ * Fold coordinator rights into viewer
  * @param {Object} live - Live coordinates
  * @param {string[]} live.coordinatorIds - Accounts coordinating now
  * @param {LiveStatusName} live.status - Live status
@@ -26,7 +26,7 @@ export const livePermissions = (
   viewerId: string,
   held: PermissionName[]
 ): PermissionName[] => {
-  // Coordinator rights only while the live is not over
+  // Coordinator rights only while live open
   const coordinates = live.coordinatorIds.includes(viewerId) && isOpenLive(live.status)
   if (!coordinates) return held
 

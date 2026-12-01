@@ -25,7 +25,7 @@ export interface LiveconTitleProps {
 }
 
 /**
- * The livecon in force as a glyph & its name
+ * Livecon glyph & name
  * @param {LiveconTitleProps} props - Creator
  * @return {JSX.Element}
  */

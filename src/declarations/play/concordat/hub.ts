@@ -1,23 +1,23 @@
 import { ConcordatSizes, ConcordatStyles } from '@/utils/constants/games/concordat'
 
 /**
- * Concordat hub: the world map painted behind the menu
+ * Concordat hub world map behind menu
  * @type {Object}
  */
 
 export const CONCORDAT_HUB = {
   ground: 'concordat-map',
-  // Fixed world, two big continents & islands, same at each visit
+  // Fixed world
   map: { seed: 8, size: ConcordatSizes.Small, style: ConcordatStyles.World, actors: 12 },
   // Pixels per tile once painted
   pixel: 4,
-  // Share of the land colour kept on the shore line
+  // Land colour share on shore
   outline: 1,
-  // Pale line of the sea along the shore
+  // Pale sea line along shore
   foam: [150, 154, 156],
-  // Light from the north west: height step that makes a tile lighter or darker, in channel units
+  // Light from north west height step
   relief: 0,
-  // RGB per terrain id, sea first
+  // RGB per terrain id
   land: [
     [0, 0, 0],
     [230, 216, 170],
@@ -30,7 +30,7 @@ export const CONCORDAT_HUB = {
   ],
   // RGB of the sea
   sea: [74, 118, 164],
-  // One flat water colour, the steps all match, then reach in tiles & how far they wander
+  // One flat water colour
   depths: [
     [74, 118, 164],
     [74, 118, 164],

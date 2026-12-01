@@ -12,7 +12,7 @@ export interface ViewerHighlightsProps {
 }
 
 /**
- * Timeouts first, then the other measures a viewer got, big enough to read at a glance
+ * Timeouts first
  * @param {ViewerHighlightsProps} props - Sanctions of the viewer
  * @return {JSX.Element | null}
  */

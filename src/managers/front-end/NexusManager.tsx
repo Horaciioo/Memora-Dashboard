@@ -9,7 +9,7 @@ import { NEXUS_OPEN_EVENT } from '@/declarations/nexus/unlock'
 const NexusContext = createContext(false)
 
 /**
- * Tells the page whether the console is open to this member
+ * Console open for this member
  * @param {Object} props - Provider config
  * @param {boolean} props.isReady - Console open to the member
  * @param {ReactNode} props.children - Subtree
@@ -28,8 +28,8 @@ export const NexusProvider = ({ isReady, children }: { isReady: boolean; childre
 export const useNexusReady = (): boolean => useContext(NexusContext)
 
 /**
- * Hand a typed command to the console, only for its owner
- * @return {(text: string) => boolean} - True when the console took the text
+ * Hand typed command to console
+ * @return {(text: string) => boolean} - Console took the text
  */
 
 export const useNexusHandoff = (): ((text: string) => boolean) => {
@@ -39,7 +39,7 @@ export const useNexusHandoff = (): ((text: string) => boolean) => {
     (text: string) => {
       if (!isReady || !isNexusInput(text)) return false
 
-      // Typed, never run: one more Enter does that
+      // Typed
       window.dispatchEvent(new CustomEvent(NEXUS_OPEN_EVENT, { detail: { input: text.trim() } }))
 
       return true

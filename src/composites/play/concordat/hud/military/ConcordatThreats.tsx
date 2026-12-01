@@ -10,7 +10,7 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { CONCORDAT_HUD } from '@/declarations/ui/variants'
 import { ConcordatIntents } from '@/utils/constants/games/concordat'
 
-// Assailants listed at once, the heaviest first
+// Assailants listed at once
 const LISTED = 3
 
 export interface ConcordatThreatsProps {
@@ -20,7 +20,7 @@ export interface ConcordatThreatsProps {
 }
 
 /**
- * Small vertical box glued to the pill: one row per assailant, icon keys only
+ * Vertical box per assailant
  * @param {ConcordatThreatsProps} props - Game
  * @return {JSX.Element | null}
  */

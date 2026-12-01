@@ -15,8 +15,8 @@ import type { WorkAuthorship, WorkTag, WorkPerson } from '@/types/organisation/w
  * @property {WorkTag | null} state - Workflow state
  * @property {WorkTag[]} youtubers - YouTubers concerned
  * @property {WorkTag | null} project - Project it belongs to
- * @property {string | null} scheduledAt - ISO date & time, none while undecided
- * @property {boolean} isOverdue - Day gone by, meeting not done
+ * @property {string | null} scheduledAt - ISO date & time
+ * @property {boolean} isOverdue - Day gone by
  * @property {number | null} durationMin - Length in minutes
  * @property {MeetingAudienceName} audience - Who is expected
  * @property {WorkPerson[]} leads - Main attendees
@@ -81,14 +81,14 @@ export interface MeetingDetail {
 }
 
 /**
- * Where a meeting sits on the calendar: one entry, or a period with its slots
+ * Meeting calendar position
  * @typedef {Object} MeetingCalendarView
- * @property {'single' | 'series'} shape - One entry, or a period holding several
+ * @property {'single' | 'series'} shape - One entry
  * @property {string} title - Entry or period title
  * @property {string} startsAt - ISO first moment
  * @property {string | null} endsAt - ISO last moment
- * @property {string | null} entryId - The entry, for a single one
- * @property {{ day: string, taken: number, total: number }[]} days - Slots of each day, for a period
+ * @property {string | null} entryId - The entry
+ * @property {{ day: string, taken: number, total: number }[]} days - Slots of each day
  */
 
 export interface MeetingCalendarView {

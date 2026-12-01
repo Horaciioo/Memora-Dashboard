@@ -7,9 +7,9 @@ import { blob, extrude, grow, haze, shift, sunlit, trace } from '@/composites/pl
 import type { Outline } from '@/composites/play/naval/world/pen'
 
 /**
- * Canopy clumps, round crowns shaded by the sun
+ * Canopy clumps
  * @param {DecorScene} scene - Scene
- * @param {Outline} green - Vegetation footprint, already lifted
+ * @param {Outline} green - Vegetation footprint
  * @param {Object} box - Centre & radii
  * @return {void}
  */
@@ -42,7 +42,7 @@ export const paintCanopy = (
     crown.addColorStop(0, land.leafLight)
     crown.addColorStop(0.55, land.leaf)
     crown.addColorStop(1, land.leafDark)
-    // Shade of the clump on the ones below
+    // Clump shade on lower ones
     pen.fillStyle = look.light.shade
     pen.beginPath()
     pen.arc(cx - sun[0] * radius * 0.35, cy - sun[1] * radius * 0.35, radius, 0, Math.PI * 2)
@@ -56,7 +56,7 @@ export const paintCanopy = (
 }
 
 /**
- * Tropical island: lagoon glow, wet sand, foam, a low dune, a green heart, palms on the beach
+ * Tropical island lagoon & palms
  * @param {DecorScene} scene - Scene
  * @return {void}
  */
@@ -89,7 +89,7 @@ export const paintIsland: DecorPainter = (scene) => {
     }),
   })
 
-  // Green heart, raised over the dune
+  // Green heart
   const heart = blob({
     x: place.x + rx * 0.08,
     y: place.y - ry * 0.05,
@@ -117,7 +117,7 @@ export const paintIsland: DecorPainter = (scene) => {
     ry: ry * 0.6,
   })
 
-  // Palms on the beach ring, the nearest last
+  // Palms on the beach ring
   const palms = Array.from({ length: 6 }, (_, index) => {
     const angle = (index / 6) * Math.PI * 2 + rng() * 0.6
     return {
@@ -129,7 +129,7 @@ export const paintIsland: DecorPainter = (scene) => {
   })
   for (const palm of palms.toSorted((a, b) => a.y - b.y)) paintPalm(scene, palm)
 
-  // A rock or two on the waterline
+  // Rock or two on waterline
   for (let index = 0; index < 2; index += 1) {
     const angle = rng() * Math.PI * 2
     const x = place.x + Math.cos(angle) * rx * 1.08

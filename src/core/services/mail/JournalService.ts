@@ -27,7 +27,7 @@ export interface MailJournalEntry {
 }
 
 /**
- * Latest mails handed to the provider, newest first
+ * Latest mails handed to the provider
  * @return {Promise<MailJournalEntry[]>} - Lines
  */
 

@@ -6,7 +6,7 @@ import type { GuideKey } from '@/declarations/academy/welcome'
 import { TOUR_ROUTES } from '@/declarations/tour/pages'
 import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 
-// Keys a member may mark as seen
+// Keys a member may mark seen
 const KNOWN = new Set<string>(Object.values(GUIDE_KEYS))
 const LIVE_STARTED = /^live-started:[a-z0-9-]{1,40}$/
 const TOUR_PAGE = 'tour-page:'

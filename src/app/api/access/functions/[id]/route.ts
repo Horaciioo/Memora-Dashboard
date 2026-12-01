@@ -19,7 +19,7 @@ export const PUT = createProtectedRoute({
 
     const category = raw.category === undefined ? undefined : readCategory(String(raw.category))
 
-    // Moving a function into a section that sits at admin level is an admin move
+    // Admin-level section move is admin
     if (
       category !== undefined &&
       ACCESS_CATEGORY_REGISTRY.get(category).tier === MemberRoles.Admin &&

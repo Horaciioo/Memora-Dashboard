@@ -1,5 +1,5 @@
 /**
- * Leaderboard: key tabs, medal boxes
+ * Leaderboard key tabs
  * @type {Record<string, string>}
  */
 

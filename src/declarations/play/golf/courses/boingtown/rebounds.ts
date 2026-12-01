@@ -2,7 +2,7 @@ import { slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Les Trois Rebonds: three ramps of different reach over a void, a side road round it, glass behind the cup
+ * Les Trois Rebonds three ramps
  * @return {GolfHoleLayout} - Hole
  */
 

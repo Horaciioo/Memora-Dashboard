@@ -21,8 +21,8 @@ export interface PlayLiveBoxProps {
 }
 
 /**
- * Public games going on now, an empty state when there are none
- * @param {PlayLiveBoxProps} props - Tables, own game, lock
+ * Public games going on now
+ * @param {PlayLiveBoxProps} props - Tables
  * @return {JSX.Element}
  */
 

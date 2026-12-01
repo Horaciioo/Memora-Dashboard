@@ -12,7 +12,7 @@ export interface RecapMenuRowsProps {
 }
 
 /**
- * Rows that bring the recap back by hand, plus the made-up one of the dev build
+ * Rows bring recap back
  * @param {() => void} onLeave - Called once a row is chosen
  * @return {JSX.Element | null}
  */

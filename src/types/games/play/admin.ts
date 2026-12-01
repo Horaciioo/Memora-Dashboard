@@ -12,7 +12,7 @@ export interface PlayAdminState extends PlayProfileView {
 }
 
 /**
- * One moderator on the Play admin board
+ * Moderator on Play admin board
  * @typedef {Object} PlayAdminRow
  */
 
@@ -30,32 +30,32 @@ export interface PlayAdminRow {
 }
 
 /**
- * Play admin board: every moderator & the totals above them
+ * Play admin board with totals
  * @typedef {Object} PlayAdminBoard
  */
 
 export interface PlayAdminBoard {
   players: PlayAdminRow[]
-  // Creators in the order of the console
+  // Creators in console order
   youtubers: { id: string; name: string; avatarUrl: string | null; bannerUrl?: string | null }[]
   totals: { players: number; active: number; banned: number; xp: number }
 }
 
 /**
- * One Play line of the admin journal
+ * Admin journal Play line
  * @typedef {Object} PlayAdminLog
  */
 
 export interface PlayAdminLog {
   id: string
   summary: string
-  // Kind of line, as the journal names it
+  // Kind of line
   eventLabel: string | null
   createdAt: string
   actorName: string | null
   subjectId: string | null
   subjectName: string | null
-  // Done by the Administration, not by play
+  // Done by the Administration
   isAdminAction: boolean
 }
 
@@ -83,15 +83,15 @@ export interface PlayAdminLogStats {
 }
 
 /**
- * Figures of Play for the admin page
+ * Figures of Play for admin
  * @typedef {Object} PlayAdminStats
  */
 
 export interface PlayAdminDay {
-  // Local day, YYYY-MM-DD
+  // Local day
   date: string
   finished: number
-  // Distinct human players seated in a game finished that day
+  // Distinct players in finished game
   players: number
   xp: number
   // Minutes played over the finished games
@@ -100,7 +100,7 @@ export interface PlayAdminDay {
 }
 
 /**
- * Player of the week by XP earned
+ * Player of the week by XP
  * @typedef {Object} PlayAdminLeader
  */
 
@@ -113,9 +113,9 @@ export interface PlayAdminLeader {
 }
 
 export interface PlayAdminStats {
-  // Last thirty days, oldest first, empty days kept
+  // Last thirty days
   days: PlayAdminDay[]
-  // Games finished per hour of the day over the thirty days
+  // Finished games per hour
   hours: number[]
   leaders: PlayAdminLeader[]
   lobby: number
@@ -127,7 +127,7 @@ export interface PlayAdminStats {
 }
 
 /**
- * Play settings the admins steer, dates as ISO text
+ * Play settings the admins steer
  * @typedef {Object} PlayConfigView
  */
 

@@ -8,13 +8,13 @@ export interface BylineProps {
   avatar?: string | null
   // Pieces following the name
   items?: (ReactNode | null | undefined | false)[]
-  // Moment written, under the name
+  // Moment written
   date?: string
 }
 
 /**
- * Portrait beside the author, the moment small & italic under the name
- * @param {BylineProps} props - Author, trailing pieces & moment
+ * Portrait beside the author
+ * @param {BylineProps} props - Author
  * @return {JSX.Element}
  */
 

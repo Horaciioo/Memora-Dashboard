@@ -2,7 +2,7 @@ import type { TimelineState } from '@/components/structures/data/timelines/Timel
 import type { RecruitmentOutcomeView } from '@/types/organisation/recruitment'
 
 /**
- * What the timeline reads from a candidate
+ * What timeline reads from candidate
  * @typedef {Object} CandidateProgress
  * @property {string | null} interviewAt - Slot fixed for the interview
  * @property {string | null} interviewStartedAt - When the interview was opened
@@ -19,7 +19,7 @@ export interface CandidateProgress {
   outcomeId: string | null
 }
 
-// Moments of a candidate, in order
+// Moments of a candidate
 export const CANDIDATE_STAGES = [
   'joined',
   'availabilities',
@@ -31,9 +31,9 @@ export const CANDIDATE_STAGES = [
 export type CandidateStage = (typeof CANDIDATE_STAGES)[number]
 
 /**
- * Progress of a candidate as the timeline reads it
+ * Candidate progress on timeline
  * @param {CandidateProgress} candidate - Dates & column of the card
- * @param {Record<string, unknown>} values - Inline values, fresher than the card
+ * @param {Record<string, unknown>} values - Inline values
  * @return {CandidateProgress}
  */
 
@@ -49,11 +49,11 @@ export const progressOf = (
 })
 
 /**
- * Where each moment of a candidate stands
+ * Where each candidate moment stands
  * @param {CandidateProgress} progress - What is known of them
  * @param {RecruitmentOutcomeView[]} outcomes - Columns of the results board
- * @param {Record<string, boolean>} [marks] - Position set by hand, one entry per moment
- * @param {number | null} [now] - Clock in ms, null ignores the slot hour
+ * @param {Record<string, boolean>} [marks] - Position set by hand
+ * @param {number | null} [now] - Clock in ms
  * @return {Record<CandidateStage, TimelineState>} - State per moment
  */
 
@@ -64,16 +64,16 @@ export const candidateStates = (
   now: number | null = null
 ): Record<CandidateStage, TimelineState> => {
   const isSlotted = progress.interviewAt !== null
-  // Slot hour reached counts as the interview begun
+  // Slot hour reached counts as begun
   const isDue = isSlotted && now !== null && Date.parse(progress.interviewAt!) <= now
   const isStarted = progress.interviewStartedAt !== null || isDue
-  // Closed by its recruiter, or judged
+  // Closed by its recruiter
   const isJudged = progress.interviewEndedAt !== null || progress.verdictAt !== null
   const isDecided =
     outcomes.find((outcome) => outcome.id === progress.outcomeId)?.isTerminal ?? false
 
   const computed: Record<CandidateStage, TimelineState> = {
-    // A candidate exists through their Discord identifier
+    // Candidate exists by Discord identifier
     joined: 'done',
     availabilities: isSlotted ? 'done' : 'current',
     waiting: isStarted ? 'done' : isSlotted ? 'current' : 'upcoming',
@@ -85,7 +85,7 @@ export const candidateStates = (
 }
 
 /**
- * Timeline placed by hand: ticked moments done, the first other one current
+ * Timeline placed by hand done
  * @param {Record<string, boolean>} marks - Ticked moments
  * @return {Record<CandidateStage, TimelineState>} - State per moment
  */
@@ -103,7 +103,7 @@ const positioned = (marks: Record<string, boolean>): Record<CandidateStage, Time
 }
 
 /**
- * Marks putting a candidate on a moment: earlier ones ticked, the rest not
+ * Marks put candidate on moment
  * @param {CandidateStage} stage - Moment wanted as current
  * @return {Record<CandidateStage, boolean>} - Mark per moment
  */

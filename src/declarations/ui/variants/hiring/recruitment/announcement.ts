@@ -10,7 +10,7 @@ export const ANNOUNCEMENT_DRAWER = {
   column: 'flex min-w-0 flex-col gap-3',
   head: 'flex min-h-9 items-center justify-between gap-3',
   label: PROPERTY_LABEL,
-  // Same height as the preview beside it
+  // Same height as preview beside
   editor: 'min-h-80 flex-1 resize-none',
   preview:
     'flex min-h-80 flex-1 flex-col gap-3 overflow-hidden rounded-[var(--radius-lg)] bg-[var(--discord-background)] pb-3',

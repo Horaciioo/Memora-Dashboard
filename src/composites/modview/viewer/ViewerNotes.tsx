@@ -19,7 +19,7 @@ export interface ViewerNotesProps {
 }
 
 /**
- * Private notes the team keeps on a viewer
+ * Team private viewer notes
  * @param {string} liveId - Live the notes hang on
  * @param {Chatter} chatter - Viewer
  * @param {GateCheck} gate - Rights check

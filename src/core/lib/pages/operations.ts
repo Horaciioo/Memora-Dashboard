@@ -51,7 +51,7 @@ export const findBlock = (doc: ProseNode, id: string): BlockAt | null => {
 }
 
 /**
- * Copy of a block with fresh ids
+ * Copy of block with fresh ids
  * @param {ProseNode} node - Block
  * @param {() => string} newId - Id factory
  * @return {ProseNode} - Copy
@@ -60,7 +60,7 @@ export const findBlock = (doc: ProseNode, id: string): BlockAt | null => {
 const cloneWithIds = (node: ProseNode, newId: () => string): ProseNode => {
   const json = node.toJSON() as { attrs?: Record<string, unknown>; content?: unknown[] }
 
-  // Every nested block gets its own id
+  // Every nested block gets own id
   const renew = (entry: {
     type?: string
     attrs?: Record<string, unknown>
@@ -79,7 +79,7 @@ const cloneWithIds = (node: ProseNode, newId: () => string): ProseNode => {
 }
 
 /**
- * Insert a copy right after a block
+ * Insert copy after block
  * @param {EditorState} state - Editor state
  * @param {number} pos - Position before the block
  * @param {() => string} newId - Id factory
@@ -98,7 +98,7 @@ export const duplicateBlock = (
 }
 
 /**
- * Remove a block, keeping one line in an empty parent
+ * Remove a block
  * @param {EditorState} state - Editor state
  * @param {number} pos - Position before the block
  * @return {Transaction | null} - Change
@@ -109,7 +109,7 @@ export const removeBlock = (state: EditorState, pos: number): Transaction | null
   if (!block) return null
 
   const parent = state.doc.resolve(pos).parent
-  // An only child leaves an empty paragraph behind
+  // Only child leaves empty paragraph
   if (parent.childCount === 1 && parent.type.name === 'doc') {
     return state.tr.replaceWith(
       pos,
@@ -126,7 +126,7 @@ export const removeBlock = (state: EditorState, pos: number): Transaction | null
  * @param {EditorState} state - Editor state
  * @param {number} pos - Position before the block
  * @param {-1 | 1} direction - Up or down
- * @return {Transaction | null} - Change, null at an edge
+ * @return {Transaction | null} - Change
  */
 
 export const moveBlock = (
@@ -150,7 +150,7 @@ export const moveBlock = (
 }
 
 /**
- * Ids of the blocks in reading order
+ * Block identifiers in reading order
  * @param {ProseNode} doc - Document
  * @return {string[]} - Block ids
  */

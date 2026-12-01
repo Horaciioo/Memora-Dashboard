@@ -15,10 +15,10 @@ import { cn } from '@/utils/classnames'
 import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Box under the portrait, three groups: status & admin, own pages, way out
+ * Box under the portrait
  * @param {Object} props - Menu
  * @param {() => void} props.onClose - Fold the menu
- * @param {boolean} [props.hasLeave] - Way back to the dashboard, the phone has no app switch
+ * @param {boolean} [props.hasLeave] - Way back to the dashboard
  * @param {string} [props.menuClassName] - Placement override
  * @return {JSX.Element}
  */

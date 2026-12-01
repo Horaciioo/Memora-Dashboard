@@ -62,27 +62,27 @@ export interface GolfBody {
   isSticky: boolean
   isUntouchable: boolean
   powerScale: number
-  // Top roll speed, lifted by a flash
+  // Top roll speed
   speedCap: number
   // Stroke boosted by a flash
   isFlash: boolean
   canPick: boolean
-  // Funnel, pit or holed
+  // Funnel
   cupStage: GolfCupStage
-  // Hole last met, in the cups of the hole
+  // Hole last met
   cupIndex: number
-  // Just out of a ring, until it leaves every ring
+  // Just out of a ring
   isPortalLocked: boolean
   // Stroke leaves the ground
   isLob: boolean
-  // Bumper ball sending others back, hits left
+  // Bumper ball sending others back
   bounce: GolfBounceKind | null
   bounceLeft: number
   path: number[]
 }
 
 /**
- * Ball at rest, its powers applied
+ * Ball at rest
  * @param {GolfBallInput} ball - Ball
  * @param {GolfShotInput} input - Shot
  * @return {GolfBody} - Body
@@ -167,7 +167,7 @@ export const halt = (body: GolfBody): void => {
 }
 
 /**
- * Body still on the course, a ball dropping in the pit gone from it
+ * Body still on the course
  * @param {GolfBody} body - Body
  * @return {boolean} - In play
  */

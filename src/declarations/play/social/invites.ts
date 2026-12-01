@@ -7,12 +7,12 @@ import type { PlayGameName, PlayNoticeKindName } from '@/utils/constants/games/p
 const invites = readNode(play.invites, 'play/play.invites')
 
 /**
- * Invitation popups, pacing & placement
+ * Invitation popups
  * @type {Record<string, number>}
  */
 
 export const PLAY_INVITE_SETTINGS = {
-  // Catch up when the stream is down
+  // Catch up when stream down
   pollSeconds: readInteger(invites.pollSeconds, {
     path: 'play/play.invites.pollSeconds',
     fallback: 60,
@@ -39,7 +39,7 @@ export const PLAY_INVITE_COPY = {
 } as const
 
 /**
- * Sentence of each kind of news, the game after the name
+ * Sentence of each kind of news
  * @type {Record<PlayNoticeKindName, string>}
  */
 
@@ -52,7 +52,7 @@ export const PLAY_NOTICE_SENTENCES: Record<PlayNoticeKindName, string> = {
 }
 
 /**
- * Main gesture of each kind of news
+ * Main gesture per news kind
  * @type {Record<PlayNoticeKindName, string>}
  */
 
@@ -65,7 +65,7 @@ export const PLAY_NOTICE_ACTIONS: Record<PlayNoticeKindName, string> = {
 }
 
 /**
- * Kinds of news that need no answer, only a look
+ * News kinds needing no answer
  * @type {PlayNoticeKindName[]}
  */
 
@@ -107,7 +107,7 @@ export const PLAY_INVITE_GAMES: Record<PlayGameName, { play: string; watch: stri
 }
 
 /**
- * Invitation chime, any page, kept low & muffled
+ * Invitation chime
  * @type {Object}
  */
 
@@ -115,6 +115,6 @@ export const PLAY_INVITE_SOUND = {
   path: '/play/sons/effets/invitation.mp3',
   // Share of the Play level
   level: 0.45,
-  // Highs cut above, in Hz
+  // Highs cut above
   lowpass: 1800,
 } as const

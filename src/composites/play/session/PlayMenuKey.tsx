@@ -11,8 +11,8 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BAC_SESSION } from '@/declarations/ui/variants'
 
 /**
- * Exit key opening the exits card: hub, all games, give up or end
- * @param {Omit<PlayGameActionsProps, 'itemClass' | 'iconClass'>} props - Session, seat & state
+ * Exit key opens exits card
+ * @param {Omit<PlayGameActionsProps, 'itemClass' | 'iconClass'>} props - Session
  * @return {JSX.Element}
  */
 

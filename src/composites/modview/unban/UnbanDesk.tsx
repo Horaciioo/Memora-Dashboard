@@ -25,7 +25,7 @@ export interface UnbanDeskProps {
   requests: UnbanRequest[]
   // Request open first
   initialId: string | null
-  // Real live the details are read on
+  // Live details read here
   liveId: string | null
   messages: ChatMessage[]
   gate: GateCheck
@@ -34,7 +34,7 @@ export interface UnbanDeskProps {
 }
 
 /**
- * Unban requests desk filling the stage: the list on the left, the viewer & their request on the right
+ * Unban desk list left
  * @param {UnbanDeskProps} props - Desk props
  * @return {JSX.Element}
  */
@@ -52,7 +52,7 @@ export const UnbanDesk = ({
   const [tab, setTab] = useState<DeskTab>('logs')
   const BackIcon = ICONS.back
 
-  // The first request stands in until one is picked, or when the picked one is handled
+  // First request stands in
   const request = requests.find((entry) => entry.id === picked) ?? requests[0] ?? null
   const chatterId = request?.author.id ?? null
   const { detail } = useBanDetail(liveId, chatterId)
@@ -69,7 +69,7 @@ export const UnbanDesk = ({
   const decide = (approve: boolean) => {
     if (!request) return
     onAct({ kind: 'unbanRequest', requestId: request.id, approve })
-    // The next request opens once this one is handled
+    // Next request opens after handled
     const next = requests.find((entry) => entry.id !== request.id)
     setPicked(next?.id ?? null)
   }

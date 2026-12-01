@@ -22,7 +22,7 @@ const BLOCKED_COPY: Record<Exclude<PushSupport, 'available'>, string> = {
 }
 
 /**
- * Pushes on this browser: state & switch
+ * Browser pushes switch
  * @param {PushDeviceState} device - This browser
  * @param {boolean} isConfigured - Server holds its keys
  * @param {() => void} onEnable - Turns pushes on

@@ -14,7 +14,7 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BUTTON_STYLES, NOTIFICATION_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Window built only once the bell is first rung
+// Bell window built on first ring
 const NotificationsPanel = dynamic(
   () =>
     import('@/composites/notifications/NotificationsPanel').then((mod) => mod.NotificationsPanel),
@@ -41,7 +41,7 @@ export const NotificationsBell = ({ initialUnread, iconClassName }: Notification
   const [isOpen, setOpen] = useState(false)
   const BellIcon = ICONS.bell
 
-  // Rings for a notification received while the page is open, never twice within the quiet gap
+  // Rings for notifications while open
   const [isRinging, setRinging] = useState(false)
   const lastRing = useRef(0)
 
@@ -103,7 +103,7 @@ export const NotificationsBell = ({ initialUnread, iconClassName }: Notification
         {feed.unread > 0 && <span className={NOTIFICATION_STYLES.pastille} aria-hidden="true" />}
       </button>
 
-      {/* Out of the rail, whose glass would clip the scrim */}
+      {/* Out of the rail */}
       {isOpen &&
         createPortal(
           <>

@@ -6,7 +6,7 @@ import { PLAY_DOCK } from '@/declarations/ui/variants'
 import type { PlayProfileView } from '@/types/games/play/profile'
 
 /**
- * Level of each game out, its bar to the next one
+ * Level of each game out
  * @param {Object} props - Games
  * @param {PlayProfileView['games']} props.games - Per game totals
  * @return {JSX.Element}

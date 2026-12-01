@@ -4,7 +4,7 @@ import { frenchWords } from '@/core/lib/play/words/dictionary'
 import { normalizeWord } from '@/core/lib/play/baccalaureat/words'
 
 /**
- * Dictionary hint per word, never a verdict
+ * Dictionary hint per word
  * @param {string[]} list - Written words
  * @return {Promise<Map<string, boolean>>} - Known per written word
  */

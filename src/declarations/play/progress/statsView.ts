@@ -1,7 +1,7 @@
 import { PLAY_BOARD_ADMIN_COPY as COPY } from '@/declarations/play/admin'
 
 /**
- * Ranges of the charts, in days
+ * Ranges of the charts
  * @type {{ value: string; label: string; days: number }[]}
  */
 
@@ -14,7 +14,7 @@ export const PLAY_STAT_RANGES = [
 export const PLAY_STAT_HOUR_AXIS = [0, 12, 23] as const
 
 /**
- * Glyph & colour token of each figure card
+ * Glyph & colour per figure card
  * @type {Record<string, { icon: IconName; tone: string }>}
  */
 

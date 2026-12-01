@@ -27,7 +27,7 @@ const inside = (at: Point, width: number): Point => ({
 })
 
 /**
- * Flash of the guns where the shot enters the sea
+ * Gun flash at sea entry
  * @type {ActorPainter}
  */
 
@@ -40,7 +40,7 @@ export const paintMuzzle: ActorPainter = (scene, span, progress) => {
 }
 
 /**
- * Shell in an arc, its shadow shrinking under it
+ * Shell in an arc
  * @type {ActorPainter}
  */
 
@@ -52,7 +52,7 @@ export const paintShell: ActorPainter = (scene, span, progress) => {
   const back = arcPoint(from, to, Math.max(0, progress - 0.1), span.track.lift)
   paintShadow(scene.frame, { x: now.x, y: now.ground }, progress)
 
-  // Trail then shell, bigger when high
+  // Trail then shell
   ctx.strokeStyle = skin.trail
   ctx.lineWidth = cell * 0.08
   ctx.beginPath()
@@ -72,7 +72,7 @@ export const paintShell: ActorPainter = (scene, span, progress) => {
 }
 
 /**
- * Mortar shell, very high, spinning down
+ * Mortar shell
  * @type {ActorPainter}
  */
 
@@ -98,7 +98,7 @@ export const paintMortar: ActorPainter = (scene, span, progress) => {
 }
 
 /**
- * Missile on a bent path, smoke behind it
+ * Missile on a bent path
  * @type {ActorPainter}
  */
 
@@ -118,7 +118,7 @@ export const paintMissile: ActorPainter = (scene, span, progress) => {
     }
   }
 
-  // Exhaust, oldest faintest
+  // Exhaust
   ctx.fillStyle = NAVAL_WATER.exhaust
   for (let dot = EXHAUST_DOTS; dot > 0; dot -= 1) {
     const back = pointAt(Math.max(0, progress - dot * 0.035))

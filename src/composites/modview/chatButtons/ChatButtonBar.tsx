@@ -29,8 +29,8 @@ export interface ChatButtonBarProps {
 }
 
 /**
- * The moderator's buttons above the chat box, channel ones last
- * @param {ChatButtonBarProps} props - Modes, variables, gate & sender
+ * Moderator buttons above chat
+ * @param {ChatButtonBarProps} props - Modes
  * @return {JSX.Element | null}
  */
 

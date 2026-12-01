@@ -18,7 +18,7 @@ export interface PushCatalogueProps {
 }
 
 /**
- * Every push as a phone shows it, each one sendable to the admin
+ * Push as a phone shows it
  * @param {PushCatalogueEntry[]} entries - Catalogue
  * @param {boolean} hasDevice - The admin has a subscribed device
  * @return {JSX.Element}

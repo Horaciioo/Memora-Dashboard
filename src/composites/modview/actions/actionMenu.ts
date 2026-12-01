@@ -6,7 +6,7 @@ import type { GateCheck } from '@/composites/modview/types'
 import type { ModActionConfig } from '@/types/live/actions'
 
 /**
- * Menu entries of some actions, the same list as the buttons
+ * Menu entries of some actions
  * @param {ModActionConfig[]} actions - Actions to list
  * @param {ActionTarget} target - Viewer & line
  * @param {GateCheck} gate - Permission check

@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import { ROUTES } from '@/declarations/navigation'
 
 /**
- * Online players now live in the feed
+ * Online players in the feed
  * @return {never} - Redirect
  */
 

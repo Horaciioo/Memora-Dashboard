@@ -11,8 +11,8 @@ export interface StopGoDecorProps {
 }
 
 /**
- * Scenery of one map, placed once per seed
- * @param {StopGoDecorProps} props - Track, seed & map
+ * Scenery of one map
+ * @param {StopGoDecorProps} props - Track
  * @return {JSX.Element}
  */
 

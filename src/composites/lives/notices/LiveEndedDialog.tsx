@@ -7,14 +7,14 @@ import { LIVE_COPY } from '@/declarations/lives/copy'
 import { ROUTES } from '@/declarations/navigation'
 
 export interface LiveEndedDialogProps {
-  // Live just closed, none keeps the dialog away
+  // Live just closed
   liveId: string | null
   // Report left for later
   onClose: () => void
 }
 
 /**
- * Offers the report to whoever just closed a live
+ * Report offer after close
  * @param {string | null} liveId - Live closed
  * @param {() => void} onClose - Dismiss handler
  * @return {JSX.Element}

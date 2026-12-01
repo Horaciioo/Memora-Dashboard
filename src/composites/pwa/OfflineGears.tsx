@@ -2,7 +2,7 @@ import { OFFLINE_GEARS } from '@/declarations/pwa/gears'
 import { gearPath, type GearSpec } from '@/utils/pwa/gearPath'
 
 /**
- * One broken gear, missing tooth & crack
+ * One broken gear
  * @param {GearSpec} gear - Shape & place
  * @return {JSX.Element}
  */
@@ -22,7 +22,7 @@ const Gear = ({ gear }: { gear: GearSpec }) => (
 )
 
 /**
- * Three broken gears, drawn inline to survive without styles
+ * Three broken gears
  * @return {JSX.Element}
  */
 

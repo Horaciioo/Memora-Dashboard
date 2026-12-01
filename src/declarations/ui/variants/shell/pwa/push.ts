@@ -1,5 +1,5 @@
 /**
- * Push device card, shared by the settings & the home
+ * Push device card
  * @type {Record<string, string>}
  */
 

@@ -13,7 +13,7 @@ export interface AccessSimulationDialogProps {
 }
 
 /**
- * Simulation overlay — what a role or function actually opens once the floor
+ * Role simulation overlay
  * @param {AccessSimulation | null} simulation - Resolved access
  * @param {() => void} onClose - Close handler
  * @return {JSX.Element}
@@ -22,7 +22,7 @@ export interface AccessSimulationDialogProps {
 export const AccessSimulationDialog = ({ simulation, onClose }: AccessSimulationDialogProps) => {
   const held = new Set(simulation?.permissions ?? [])
 
-  // Only the pages the holder actually reaches
+  // Only pages holder reaches
   const sections = PERMISSION_SECTIONS.map((section) => ({
     ...section,
     permissions: section.permissions.filter((entry) => held.has(entry.name)),

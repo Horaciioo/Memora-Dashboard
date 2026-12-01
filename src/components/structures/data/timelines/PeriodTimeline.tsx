@@ -14,7 +14,7 @@ import { PERIOD_TIMELINE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * One period of a timeline with the moments it holds
+ * One period of a timeline
  * @typedef {Object} PeriodTimelineGroup
  * @property {string} id - Period identifier
  * @property {string} title - Period name
@@ -53,14 +53,14 @@ const STATE_STATUS: Record<TimelineState, { label: string; tone: Tone }> = {
 }
 
 /**
- * Timeline cut into periods, the one in course open & lit, the ones behind folded
+ * Timeline cut into periods
  * @param {PeriodTimelineGroup[]} groups - Periods in running order
  * @param {string} label - Accessible name
  * @return {JSX.Element}
  */
 
 export const PeriodTimeline = ({ groups, label }: PeriodTimelineProps) => {
-  // Periods behind start folded, the others open
+  // Periods behind start folded
   const [folded, setFolded] = useState<Set<string>>(
     () => new Set(groups.filter((group) => group.state === 'done').map((group) => group.id))
   )

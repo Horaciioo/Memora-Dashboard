@@ -1,13 +1,13 @@
-/* Chaos mode: action squares, effects played over the board, joker card */
+/* Chaos action squares & joker */
 
-/* Colours turn smoothly when a chameleon takes another's */
+/* Colours turn when chameleon takes */
 .ludo-recolor {
   transition:
     fill 0.9s ease,
     stroke 0.9s ease;
 }
 
-/* Action squares: violet disc for a bonus, red diamond for a malus */
+/* Violet disc bonus red diamond malus */
 .ludo-chaos-mark circle,
 .ludo-chaos-mark rect {
   stroke-width: 0.06;
@@ -37,7 +37,7 @@
   transform-origin: center;
 }
 
-/* Phantom pawns: see-through, with little particles rising */
+/* See-through phantom pawns */
 .ludo-pawn-ghost {
   opacity: 0.62;
   filter: drop-shadow(0 0 0.35rem var(--play-ludo-bonus));
@@ -124,7 +124,7 @@
   }
 }
 
-/* Persistent tag over the pawns of a chameleon */
+/* Persistent chameleon tag */
 .ludo-own-tag {
   position: absolute;
   bottom: 96%;
@@ -162,7 +162,7 @@
   animation: ludo-bob 0.9s ease-in-out infinite;
 }
 
-/* Double throw: two dice over the avatar, the one not kept turns see-through */
+/* Double throw dice over avatar */
 .ludo-die-stack {
   display: flex;
   flex-direction: column;
@@ -230,7 +230,7 @@
   }
 }
 
-/* Chip of an effect at work on a plate */
+/* Effect chip on plate */
 .ludo-effect-chip {
   display: block;
   width: 1.1rem;
@@ -247,7 +247,7 @@
   }
 }
 
-/* Pawns home: a tiny pawn & the number */
+/* Tiny home pawn & number */
 .ludo-home-count {
   display: inline-flex;
   align-items: center;
@@ -272,7 +272,7 @@
   }
 }
 
-/* Joker count, a small card */
+/* Joker count card */
 .ludo-joker-chip {
   display: inline-flex;
   align-items: center;
@@ -308,7 +308,7 @@
   }
 }
 
-/* Joker offered: a card at the centre, tap spins it away */
+/* Joker offered card spins away */
 .ludo-joker-offer {
   position: fixed;
   inset: 0;
@@ -448,7 +448,7 @@
   }
 }
 
-/* Effects over the board: all sizes follow the board, so phones & desktops match */
+/* Effects follow board size */
 .ludo-fx {
   --u: calc(100cqi / var(--cells));
   --fx-tone: var(--play-ludo-bonus);
@@ -475,7 +475,7 @@
   height: 0;
 }
 
-/* Banner telling the effect: a slanted poster strip slammed across the board */
+/* Slanted poster strip slams across */
 .ludo-fx-card {
   --fx-fill: var(--play-ludo-bonus-deep);
   --fx-ink: #fff;
@@ -633,7 +633,7 @@
   }
 }
 
-/* Pawn Phantom: the pawn splits in two, wisps rise, a violet haze blooms */
+/* Phantom pawn splits violet haze */
 .ludo-fx-veil {
   position: absolute;
   width: calc(var(--u) * 9);
@@ -769,7 +769,7 @@
   }
 }
 
-/* Double throw: two dice cross the board & clash on the pawn's square */
+/* Double throw dice clash on pawn */
 .ludo-fx-fly-die {
   position: absolute;
   width: calc(var(--u) * 1.3);
@@ -870,7 +870,7 @@
   }
 }
 
-/* Acceleration: streaks tear across the board, chevrons rush from the pawn */
+/* Streaks tear chevrons rush */
 .ludo-fx-streak {
   position: absolute;
   left: calc(var(--x) * var(--u) * -1);
@@ -937,7 +937,7 @@
   }
 }
 
-/* Chameleon: a rainbow wave sweeps from the pawn while the colours turn */
+/* Rainbow wave from pawn */
 .ludo-fx-wash {
   position: absolute;
   width: calc(var(--u) * 16);
@@ -1004,7 +1004,7 @@
   }
 }
 
-/* Dice duel (trigger): a clash bolt */
+/* Dice duel trigger & clash bolt */
 .ludo-fx-bolt {
   position: absolute;
   width: calc(var(--u) * 1.6);
@@ -1038,7 +1038,7 @@
   }
 }
 
-/* Faulty die: it glitches, cracks, splits in two & drops sparks */
+/* Faulty die glitches & splits */
 .ludo-fx-broken {
   position: absolute;
   width: calc(var(--u) * 1.8);
@@ -1199,7 +1199,7 @@
   }
 }
 
-/* Dead die: the board greys out, the die tips over, smoke & Zs rise */
+/* Dead die greys board & smoke */
 .ludo-fx-dim {
   position: absolute;
   width: calc(var(--u) * 30);
@@ -1314,7 +1314,7 @@
   }
 }
 
-/* Blind: an iris closes on the pawn, question marks circle it */
+/* Iris closes on pawn with marks */
 @property --fx-r {
   syntax: '<percentage>';
   inherits: false;
@@ -1378,7 +1378,7 @@
   }
 }
 
-/* Joker: gold shield bursts & the malus shatters against it */
+/* Gold shield bursts & malus shatters */
 .ludo-fx-shield {
   position: absolute;
   width: calc(var(--u) * 2);
@@ -1447,7 +1447,7 @@
   }
 }
 
-/* Duel of dice: dice slam in from their corners, the best is crowned */
+/* Dice duel slam in corners */
 .ludo-duel {
   position: absolute;
   inset: 0;
@@ -1642,7 +1642,7 @@
   }
 }
 
-/* Own die of a duel, floating at the bottom centre */
+/* Duel die floats bottom centre */
 .ludo-duel-roll {
   position: fixed;
   left: 50%;

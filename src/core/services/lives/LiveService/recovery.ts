@@ -10,15 +10,15 @@ import { LIVE_TOPICS } from '@/declarations/lives/topics'
 import { LiveStatuses } from '@/utils/constants/live/lives'
 import { HOUR_MS, SECOND_MS } from '@/utils/constants/time'
 
-// Whole perimeter, the platform acts
+// Whole perimeter
 const EVERY_CREATOR = { isGlobal: true, youtuberIds: [], activeYoutuberId: null }
 
-// Entries that failed once, retried after a restart only
+// Entries that failed once
 const globalForFailed = globalThis as unknown as { orphanEntriesFailed?: Set<string> }
 const failed = (globalForFailed.orphanEntriesFailed ??= new Set<string>())
 
 /**
- * Oldest planned start an announced live may still begin from
+ * Oldest planned start for live
  * @return {Date} - Limit
  */
 
@@ -26,7 +26,7 @@ export const missedBefore = (): Date =>
   new Date(Date.now() - LIVE_SETTINGS.missedLiveHours * HOUR_MS)
 
 /**
- * Call off, silently, the announced lives whose stream never came
+ * Call off
  * @return {Promise<void>} - Dropped
  */
 
@@ -63,7 +63,7 @@ export const dropMissedLives = async (): Promise<void> => {
 }
 
 /**
- * Open the live of the live entries left without one, the coming ones only
+ * Open live of entries without one
  * @return {Promise<void>} - Opened
  */
 
@@ -78,7 +78,7 @@ export const openOrphanLiveEntries = async (): Promise<void> => {
       youtuberId: { not: null },
       live: { is: null },
       startsAt: { gte: missedBefore() },
-      // One still being written opens its live itself
+      // One still written opens live itself
       createdAt: { lt: new Date(Date.now() - LIVE_SETTINGS.watchSyncSeconds * 2 * SECOND_MS) },
     },
     select: {

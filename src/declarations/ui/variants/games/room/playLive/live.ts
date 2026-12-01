@@ -2,7 +2,7 @@
 const GLASS = 'play-glass rounded-3xl'
 
 /**
- * Tables being played, in the hubs
+ * Tables being played
  * @type {Record<string, string>}
  */
 

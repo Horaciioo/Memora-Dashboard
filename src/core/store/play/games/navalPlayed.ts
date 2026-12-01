@@ -5,7 +5,7 @@ import { create } from 'zustand'
 import type { NavalShotView } from '@/core/lib/play/naval/state'
 
 /**
- * What the screen has played of each Naval game, so the chat feed tells a strike once it landed
+ * Screen progress of Naval game
  * @typedef {Object} NavalPlayed
  * @property {number} match - Match on screen
  * @property {NavalShotView[]} shots - Shots fully played

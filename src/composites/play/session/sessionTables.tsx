@@ -44,7 +44,7 @@ import { PlayGames } from '@/utils/constants/games/play'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * What a running table is drawn from
+ * Running table drawn from
  * @typedef {Object} PlayTableInput
  */
 
@@ -52,12 +52,12 @@ export interface PlayTableInput {
   sessionId: string
   board: unknown
   players: PlayFace[]
-  // Seated once, gone or not
+  // Seated once
   seats: PlayFace[]
   spectators: PlayFace[]
   viewerId: string
   me: { isSeated: boolean; isHost: boolean }
-  // Play management right: inspection tools in the free view
+  // Play inspection tools in free view
   canInspect?: boolean
 }
 
@@ -303,7 +303,7 @@ export const PLAY_SESSION_TABLES: Partial<
           isSeated={me.isSeated}
         />
       ),
-      // Client element, keyed in the side column
+      // Client element
       feed: (
         <GolfFeed
           key={sessionId}
@@ -320,7 +320,7 @@ export const PLAY_SESSION_TABLES: Partial<
     return {
       board: (
         <LudoBoard
-          // A new game of a tournament starts from a clean screen
+          // New tournament game clean screen
           key={sessionId}
           sessionId={sessionId}
           board={ludo}

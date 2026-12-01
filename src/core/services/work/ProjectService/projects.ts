@@ -44,7 +44,7 @@ export const listProjects = async (
 }
 
 /**
- * Turn parsed values into a database payload
+ * Parsed values as database payload
  * @param {FormValues} values - Parsed body
  * @return {Prisma.ProjectUncheckedUpdateInput} - Database payload
  */
@@ -87,7 +87,7 @@ export const createProject = async (
   const leadIds = readLeadIds(values)
   const assistantIds = readList(values, 'assistantIds')
 
-  // A new card lands at the bottom of its column
+  // New card lands at column bottom
   const last = await prisma.project.aggregate({ where: { stateId }, _max: { position: true } })
 
   const row = await prisma.project.create({
@@ -175,7 +175,7 @@ export const updateProject = async (
 export const removeProject = async (id: string, scope: AccessScope): Promise<void> => {
   await assertRowInScope('project', id, scope)
 
-  // The system keeps its own project, but a series of annual reviews goes with everything it made
+  // The system keeps its own project
   const row = await prisma.project.findUnique({ where: { id }, select: { systemKey: true } })
   const isSeries = row?.systemKey?.startsWith('annual-reviews:') ?? false
   if (row?.systemKey && !isSeries) throw forbidden()

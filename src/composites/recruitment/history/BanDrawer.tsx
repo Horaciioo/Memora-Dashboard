@@ -22,14 +22,14 @@ export interface BanTarget {
 }
 
 export interface BanDrawerProps {
-  // Barring, or freeing when the identifier is already barred
+  // Barring
   target: BanTarget | null
   isBanned: boolean
   onClose: () => void
 }
 
 /**
- * Drawer asking why, or dialog confirming the release
+ * Drawer asking why
  * @param {BanDrawerProps} props - Identifier & close handler
  * @return {JSX.Element}
  */

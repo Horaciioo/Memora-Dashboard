@@ -23,7 +23,7 @@ export interface CreatorBilanProps {
 }
 
 /**
- * Creator bilan: poster, giant numbers, lede, charts & downloads, without viewer names or messages
+ * Creator bilan poster & charts
  * @param {CreatorBilanProps} props - Bilan data
  * @return {JSX.Element}
  */
@@ -53,7 +53,7 @@ export const CreatorBilan = ({
         durationSeconds={durationSeconds}
       />
       <BilanBreakdown insights={insights} byKind={report.byKind} withDetail={false} />
-      {/* Only a change of level is worth a section */}
+      {/* Only level change gets section */}
       {report.levels.length > 1 && <BilanLevels levels={insights.levels} />}
       <BilanExports stem={stem} figures={figures} insights={insights} />
     </div>

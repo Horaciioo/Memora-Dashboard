@@ -32,8 +32,8 @@ export interface ReasonCardProps {
 }
 
 /**
- * One saved reason, draggable, its editor folding under it
- * @param {ReasonCardProps} props - Reason, state & gestures
+ * One saved reason
+ * @param {ReasonCardProps} props - Reason
  * @return {JSX.Element}
  */
 

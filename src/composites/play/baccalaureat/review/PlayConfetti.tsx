@@ -11,7 +11,7 @@ import { PLAY_CONFETTI_UI } from '@/declarations/ui/variants'
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 
 /**
- * One burst of confetti falling over the page
+ * Confetti burst over page
  * @param {Object} props - Delay
  * @param {number} [props.delayMs] - Wait before the burst
  * @return {JSX.Element | null}
@@ -20,7 +20,7 @@ const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 export const PlayConfetti = ({ delayMs = 0 }: { delayMs?: number }) => {
   const [pieces, setPieces] = useState<ConfettiPiece[]>([])
 
-  // Thrown once on the client, swept when the last piece has landed
+  // Thrown once on the client
   useEffect(() => {
     if (window.matchMedia(REDUCED_MOTION).matches) return
     const start = window.setTimeout(() => setPieces(confettiBurst()), delayMs)

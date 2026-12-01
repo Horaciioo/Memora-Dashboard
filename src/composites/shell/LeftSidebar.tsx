@@ -54,15 +54,15 @@ export const LeftSidebar = ({ viewContext }: LeftSidebarProps) => {
   const [isPicking, setPicking] = useState(false)
   const { isTouring, isIntroOpen, isUnlocked, next } = useTour()
   const pathname = usePathname()
-  // The visit points at a page of the menu, which the calendar menu would hide
+  // Visit points at menu page
   const isPointing = isTouring && next !== null && pathname !== next
-  // An open course puts its chapters where the destinations stand
+  // Open course puts chapters in place
   const courseRail = useCourseRail()
-  // The calendar puts its month & switches there too, or steps aside for the classic menu
+  // Calendar month switches too
   const calendarRail = useCalendarRail()
   const [calendarView, chooseCalendarView] = useCalendarRailView()
   const [isRailCompact, toggleRailCompact] = useRailCompact()
-  // A private page opens the private pages in the rail
+  // Private page opens rail private pages
   const [section, setSection] = useState<RailSection>(
     pathname.startsWith(ROUTES.pages) ? 'private' : 'normal'
   )
@@ -80,19 +80,19 @@ export const LeftSidebar = ({ viewContext }: LeftSidebarProps) => {
   const isCompact = isRailCompact && !courseRail
   const hasPicker = viewContext.creators.length > 1 && !isCompact
 
-  // The calendar menu hides the notices, a folded rail keeps the classic glyphs
+  // The calendar menu hides the notices
   const isCalendarMenu =
     Boolean(calendarRail) && calendarView === 'calendar' && !isPointing && !isCompact
 
-  // The visit & a folded rail keep the destinations
+  // Visit & folded rail keep destinations
   const isPrivate = section === 'private' && !isCompact && !courseRail && !isTouring
 
-  // Windows & panels read the rail width from the body
+  // Rail width read from body
   useEffect(() => {
     if (!isCompact) return
 
     const { style } = document.body
-    // Restored, not removed: the layout set it inline & React won't set it again
+    // Restored
     const previous = style.getPropertyValue('--shell-sidebar-w')
 
     style.setProperty('--shell-sidebar-w', `${SHELL_DIMENSIONS.sidebarCompact}px`)
@@ -107,7 +107,7 @@ export const LeftSidebar = ({ viewContext }: LeftSidebarProps) => {
   const rowShortcuts = shortcuts.filter((item) => item.href !== ROUTES.play)
   const liveRowAt = rowShortcuts.findIndex((item) => item.href === ROUTES.lives)
   const hasInvite = usePendingNotice() !== null
-  // Pointer under the middle of a box
+  // Pointer under box middle
   const pointAt = (index: number) => (index + 0.5) / rowShortcuts.length
 
   const nav = (
@@ -123,7 +123,7 @@ export const LeftSidebar = ({ viewContext }: LeftSidebarProps) => {
     />
   )
 
-  // Shortcuts & the live notice, in every menu but a course's
+  // Shortcuts & the live notice
   const topBlock = (
     <>
       <RailShortcuts
@@ -132,7 +132,7 @@ export const LeftSidebar = ({ viewContext }: LeftSidebarProps) => {
         live={viewContext.live}
         onSelect={(href) => setSection(href === ROUTES.pages ? 'private' : 'normal')}
       />
-      {/* Hangs under the Live shortcut it announces */}
+      {/* Hangs under Live shortcut */}
       {!isCompact && !isCalendarMenu && liveRowAt >= 0 && (
         <LiveRailNotice live={viewContext.live} pointedAt={pointAt(liveRowAt)} />
       )}
@@ -168,7 +168,7 @@ export const LeftSidebar = ({ viewContext }: LeftSidebarProps) => {
         </div>
       )}
 
-      {/* No visible bar, kept mounted so the palette shortcut still answers */}
+      {/* No visible bar */}
       <div className="hidden">
         <SearchLauncher />
       </div>
@@ -219,7 +219,7 @@ export const LeftSidebar = ({ viewContext }: LeftSidebarProps) => {
             <div className={LEFT_SIDEBAR.footerRow}>
               <CreatorAccountMenu viewContext={viewContext} isCompact={isCompact} />
 
-              {/* Several creators, one on screen */}
+              {/* Several creators */}
               {hasPicker && (
                 <CreatorPickerButton
                   isOpen={isPicking}

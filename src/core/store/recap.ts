@@ -5,15 +5,15 @@ import { create } from 'zustand'
 import type { Recap } from '@/types/organisation/recap'
 
 /**
- * Recap shared by the shell, the bell & the sheet
+ * Recap shared by the shell
  * @typedef {Object} RecapStore
  * @property {Recap | null} recap - Recap on the sheet
  * @property {boolean} isOpen - Deck shown
- * @property {boolean} isManual - Asked by hand, not met on arrival
+ * @property {boolean} isManual - Asked by hand
  * @property {boolean} isLoading - A recap is being fetched
- * @property {boolean} isDemoOffered - The dev build can show a made-up recap
- * @property {string | null} lastSince - Start of the last window shown, a manual opening goes back to it
- * @property {number} shownCount - Recaps put forward, a refresh does not count
+ * @property {boolean} isDemoOffered - Dev build can show made-up recap
+ * @property {string | null} lastSince - Start of the last window shown
+ * @property {number} shownCount - Recaps put forward
  */
 
 interface RecapStore {

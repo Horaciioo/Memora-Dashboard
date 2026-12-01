@@ -9,7 +9,7 @@ export interface TwitchStageProps {
 }
 
 /**
- * Whole Twitch page: the stream on the left, the chat playing on the right
+ * Whole Twitch page stream left
  * @param {TwitchStageProps} props - Component props
  * @return {JSX.Element}
  */

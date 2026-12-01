@@ -21,7 +21,7 @@ export interface SuggestionThreadProps {
 }
 
 /**
- * The chat around a suggested message, as Twitch lays it out
+ * The chat around a suggested message
  * @param {ChatMessage[]} messages - Chat of the live
  * @param {SuggestionSource} source - Message pointed at
  * @return {JSX.Element}
@@ -33,7 +33,7 @@ export const SuggestionThread = ({ messages, source }: SuggestionThreadProps) =>
   const litRef = useRef<HTMLParagraphElement>(null)
   const { lines, hasOlder, hasNewer } = threadAround(messages, source, before, after)
 
-  // The message is brought into view once, when the thread opens
+  // Message brought into view once
   useEffect(() => {
     litRef.current?.scrollIntoView({ block: 'center' })
   }, [])

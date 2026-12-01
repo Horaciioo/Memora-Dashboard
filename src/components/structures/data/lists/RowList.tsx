@@ -16,11 +16,11 @@ export interface RowListItem {
   meta?: string
   // Meta read as an empty value
   metaEmpty?: boolean
-  // Tag standing in place of the meta
+  // Tag in place of the meta
   metaTag?: ReactNode
   // Glyph key of the function
   icon?: string | null
-  // Portrait standing in place of the glyph
+  // Portrait in place of glyph
   lead?: ReactNode
   // Right edge
   trail?: ReactNode
@@ -45,7 +45,7 @@ export interface RowListProps {
 }
 
 /**
- * Rows under a heading each, no box
+ * Rows under a heading each
  * @param {RowListGroup[]} groups - Headings & their rows
  * @param {boolean} [isFoldable] - Headings fold their rows
  * @return {JSX.Element}

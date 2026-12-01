@@ -64,7 +64,7 @@ export interface AbsencesBoardProps {
 }
 
 /**
- * Absences of the whole team, sorted by what they wait for
+ * Absences of the whole team
  * @param {ManagedAbsences} initial - Requests & owners read server-side
  * @param {FieldDefinition[]} fields - Declarations of the review form
  * @param {FieldOption[]} youtubers - Creator filter options

@@ -2,7 +2,7 @@ import type { ChatTopic } from '@/declarations/assistant/chat/types'
 import { ROUTES } from '@/declarations/navigation'
 
 /**
- * Light requests, answered for the fun of it
+ * Light requests
  * @type {ChatTopic[]}
  */
 

@@ -46,13 +46,13 @@ export interface ChatWindowProps {
   draft: string
   onDraft: (text: string) => void
   onSend: (text: string, replyToId?: string, keepsDraft?: boolean) => void
-  // Signed-in member, null off a live
+  // Signed-in member
   selfName?: string | null
-  // Why the last line was not sent
+  // Last line not sent reason
   hint: string | null
   // Terms drawers offered in the modes
   hasTerms?: boolean
-  // Real live whose Twitch emotes the box offers
+  // Live with Twitch emotes offered
   liveId?: string | null
   // Opens the settings box
   onSettings?: () => void
@@ -70,9 +70,9 @@ export interface ChatWindowProps {
  * @param {(text: string) => void} onDraft - Typing handler
  * @param {Function} onSend - Sending handler
  * @param {string | null} [selfName] - Signed-in member
- * @param {string | null} hint - Why the last line was not sent
+ * @param {string | null} hint - Why last line was not sent
  * @param {boolean} [hasTerms] - Terms drawers offered
- * @param {string | null} [liveId] - Real live whose emotes the box offers
+ * @param {string | null} [liveId] - Real live emotes offered
  * @param {() => void} [onSettings] - Opens the settings box
  * @return {JSX.Element}
  */
@@ -102,13 +102,13 @@ export const ChatWindow = ({
   const { preferences, update } = useModPreferences()
   const isMobile = useMobileMod()
   const swipeStart = useRef<number | null>(null)
-  // A pointer elsewhere folds the menu, its drawers & dialogs excepted
+  // A pointer elsewhere folds the menu
   const menuBounds = useMemo(() => [menusRef, modesRef, optionsRef], [])
   const foldMenu = useCallback(() => setMenu(null), [])
   useOutsideDismiss(menu !== null, menuBounds, foldMenu, '[role="dialog"], [aria-modal="true"]')
   const { emotes } = useLiveEmotes(liveId)
 
-  // A scene drives the menu over the reader
+  // Scene drives menu over reader
   const script = state.chatScript
   const openMenu = script ? script.menu : menu
   const forced = script?.options
@@ -117,7 +117,7 @@ export const ChatWindow = ({
     state.messages,
     preferences.pauseMode === 'hover' && !isMobile
   )
-  // A short swipe up on the lines freezes the chat on a phone
+  // Short swipe freezes phone chat
   const swipe = isMobile
     ? {
         onTouchStart: (event: TouchEvent<HTMLDivElement>) => {
@@ -148,7 +148,7 @@ export const ChatWindow = ({
     [state.messages, preferences.repeatWords]
   )
 
-  // Props every line shares, the thread's included
+  // Props every line shares
   const rowProps = {
     options: shown,
     toolsPosition:
@@ -166,7 +166,7 @@ export const ChatWindow = ({
     onReply: setReplyTo,
   }
 
-  // Caret of the open menu points at its own title
+  // Open menu caret points at title
   useLayoutEffect(() => {
     const menuEl = menusRef.current?.firstElementChild as HTMLElement | null
     const trigger = openMenu === 'modes' ? modesRef.current : optionsRef.current

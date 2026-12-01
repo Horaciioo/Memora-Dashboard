@@ -16,7 +16,7 @@ export interface GolfPanelProps {
 }
 
 /**
- * Score card bottom left: feed, round table, ranking key
+ * Score card feed & ranking
  * @param {GolfPanelProps} props - Board & view
  * @return {JSX.Element}
  */

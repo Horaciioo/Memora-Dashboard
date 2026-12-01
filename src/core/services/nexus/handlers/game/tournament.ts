@@ -48,7 +48,7 @@ const groups: NexusHandler = async (context) => {
 }
 
 /**
- * Tournaments & groups, read only
+ * Tournaments & groups
  * @type {Record<string, NexusHandler>}
  */
 

@@ -7,7 +7,7 @@ import { PLAY_BUSY } from '@/declarations/play'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
 
 /**
- * Ongoing toast while a Play gesture waits on the server
+ * Toast while Play waits server
  * @return {null}
  */
 

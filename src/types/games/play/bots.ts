@@ -25,7 +25,7 @@ export interface PlayBotTurn {
   botId: string
   level: PlayBotKindName
   settings: Prisma.JsonValue
-  // Its own engine view, nothing more
+  // Its own engine view
   view: unknown
   now: Date
 }

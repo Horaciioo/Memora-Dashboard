@@ -1,7 +1,7 @@
 import catalogue from './emojis.json'
 
 /**
- * One glyph & the two languages it is searched in
+ * One glyph & its two languages
  * @typedef {Object} EmojiEntry
  * @property {string} glyph - Rendered character
  * @property {string} fr - French name
@@ -17,7 +17,7 @@ export interface EmojiEntry {
 }
 
 /**
- * Family the keyboard groups its glyphs under
+ * Family of keyboard glyph groups
  * @typedef {Object} EmojiGroup
  * @property {string} key - Family identifier
  * @property {string} fr - French family name

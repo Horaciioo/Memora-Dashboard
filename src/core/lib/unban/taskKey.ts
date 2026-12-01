@@ -1,8 +1,8 @@
-// Prefix of every home task a request opens
+// Prefix of home task request opens
 const TASK_PREFIX = 'unban'
 
 /**
- * Key of the task a request opens, a reopening starts a new cycle
+ * Key of task request opens
  * @param {string} requestId - Request
  * @param {number} cycle - Reopening counter
  * @return {string} - Stable key
@@ -12,7 +12,7 @@ export const unbanTaskKey = (requestId: string, cycle: number): string =>
   `${TASK_PREFIX}:${requestId}:${cycle}`
 
 /**
- * Part of a system key shared by every task of a request, whatever the cycle or the owner
+ * System key part of request tasks
  * @param {string} requestId - Request
  * @return {string} - Fragment to look for
  */

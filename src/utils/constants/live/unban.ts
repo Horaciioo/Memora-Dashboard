@@ -1,5 +1,5 @@
 /**
- * Where a request stands, values mirror the database enum
+ * Where a request stands
  * @type {Record<string, string>}
  */
 
@@ -13,7 +13,7 @@ export const UnbanStatuses = {
 export type UnbanStatusName = (typeof UnbanStatuses)[keyof typeof UnbanStatuses]
 
 /**
- * Kinds of question a form can ask
+ * Kinds of question a form asks
  * @type {Record<string, string>}
  */
 
@@ -30,7 +30,7 @@ export const UnbanQuestionTypes = {
 export type UnbanQuestionTypeName = (typeof UnbanQuestionTypes)[keyof typeof UnbanQuestionTypes]
 
 /**
- * Feature switch that opens the public side of Déban.
+ * Public Déban feature switch
  * @type {string}
  */
 
@@ -44,13 +44,13 @@ export const UNBAN_INTAKE_FEATURE = 'unban.intake'
 export const UNBAN_TOKEN = {
   referencePrefix: 'DB-',
   referenceLength: 5,
-  // No 0, O, 1 or I
+  // No 0
   referenceAlphabet: '23456789ABCDEFGHJKLMNPQRSTUVWXYZ',
   referenceAttempts: 5,
 } as const
 
 /**
- * Names of the fields the public form carries besides the questions
+ * Fields the public form carries
  * @type {Record<string, string>}
  */
 
@@ -64,7 +64,7 @@ export const UNBAN_FORM_FIELDS = {
 } as const
 
 /**
- * How the public form is cut into steps
+ * Public form cut into steps
  * @type {{ maxShort: number }}
  */
 

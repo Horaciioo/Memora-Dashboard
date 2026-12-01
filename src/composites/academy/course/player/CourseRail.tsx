@@ -13,8 +13,7 @@ export interface CourseRailProps {
 }
 
 /**
- * Left sidebar of an open course: the way back, then the chapters upright. Earlier chapters can
- * be reopened, later ones stay shut so none is skipped
+ * Open course left sidebar chapters
  * @param {CourseRailProps} props - Course open in the page
  * @return {JSX.Element}
  */

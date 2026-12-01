@@ -1,15 +1,15 @@
 /**
- * Ways Memora talks about a live that asks for the member
+ * Memora's live lines
  * @type {Record<string, readonly string[]>}
  */
 
 export const LIVE_VARIANTS = {
-  // A live asks for the member's availability, the bubble says it & so does the first line
+  // Live asks availability
   bubbleAsk: [
     'Les Responsables ont besoin de connaître tes disponibilités pour le live {title}, tu es disponible ?',
     'Pour le live {title}, les Responsables aimeraient savoir si tu es disponible, tu peux nous dire ?',
   ],
-  // Any other event that calls the roll
+  // Other event that calls roll
   bubbleEvent: [
     'Tu as été positionné sur {title}, tu es présent ?',
     'On compte sur toi pour {title}, tu seras là ?',

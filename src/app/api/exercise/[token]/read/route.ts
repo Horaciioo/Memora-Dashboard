@@ -14,7 +14,7 @@ export const POST = createPublicRoute({
     const cookieStore = await cookies()
     const ticket = unpackTicket(cookieStore.get(EXERCISE_TICKET_COOKIE)?.value)
 
-    // Only the browser that proved the identity plays
+    // Only browser that proved identity plays
     if (!ticket || ticket.token !== params.token || !ticket.claimId) throw forbidden()
 
     const plays = await recordPlay(params.token, ticket.claimId)

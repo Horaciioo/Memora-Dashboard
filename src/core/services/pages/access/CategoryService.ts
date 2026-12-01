@@ -12,7 +12,7 @@ import type { PageCategoryView } from '@/types/content/pages'
 const CATEGORY_SELECT = { id: true, name: true, position: true } as const
 
 /**
- * Category name, trimmed & bounded
+ * Category name
  * @param {unknown} value - Raw name
  * @return {string} - Name
  */
@@ -50,7 +50,7 @@ export const requireCategory = async (
 }
 
 /**
- * Categories of a member, in order
+ * Categories of a member
  * @param {PageViewer} viewer - Member asking
  * @return {Promise<PageCategoryView[]>} - Categories
  */
@@ -89,7 +89,7 @@ export const createCategory = async (
 }
 
 /**
- * Rename a category, or drop it at a position
+ * Rename a category
  * @param {unknown} categoryId - Category id
  * @param {PageViewer} viewer - Member owning it
  * @param {Record<string, unknown>} raw - Changed fields
@@ -131,7 +131,7 @@ export const updateCategory = async (
 }
 
 /**
- * Remove a category, its pages go back to the root
+ * Remove a category
  * @param {unknown} categoryId - Category id
  * @param {PageViewer} viewer - Member owning it
  * @return {Promise<void>} - Removed

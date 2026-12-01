@@ -3,7 +3,7 @@
 import { create } from 'zustand'
 
 /**
- * Speed readout of a Concordat game, hidden until the gauge key opens it
+ * Speed readout of a Concordat game
  * @typedef {Object} ConcordatMeterStore
  * @property {boolean} isOpen - Readout shown
  * @property {() => void} toggle - Open or close it

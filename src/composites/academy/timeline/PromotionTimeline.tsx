@@ -21,7 +21,7 @@ import type { StepOwnerName } from '@/utils/constants/access/hierarchy'
 import { FINISHED_RECRUITMENT_STATUSES } from '@/utils/constants/organisation/recruitment'
 
 /**
- * Moment of the promotion, with the juniors standing on it
+ * Moment of the promotion
  * @typedef {Object} PromotionMoment
  */
 
@@ -37,8 +37,7 @@ interface PromotionMoment {
 }
 
 /**
- * Journey of the whole promotion cut into periods: the campaign, then each moment of the PIM
- * with the juniors standing on it & the gestures waiting there
+ * Promotion journey in periods
  * @return {JSX.Element}
  */
 

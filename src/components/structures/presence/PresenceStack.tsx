@@ -13,14 +13,14 @@ export interface PresenceStackProps {
   members: PresenceMember[]
   isLive: boolean
   isDown: boolean
-  // Place in words, null when unknown
+  // Place in words
   describe?: (place: string) => string | null
   onJump?: (place: string) => void
 }
 
 /**
- * Stacked portraits of who else is here, quiet when alone
- * @param {PresenceStackProps} props - Members, socket state, gestures
+ * Stacked portraits of who is here
+ * @param {PresenceStackProps} props - Members
  * @return {JSX.Element | null}
  */
 
@@ -33,7 +33,7 @@ export const PresenceStack = ({
 }: PresenceStackProps) => {
   const DownIcon = ICONS.unsynced
 
-  // Alone: nothing, or the lost link
+  // Alone means nothing
   if (!members.length) {
     return isDown ? (
       <Tip label={PRESENCE_COPY.down} floating below>

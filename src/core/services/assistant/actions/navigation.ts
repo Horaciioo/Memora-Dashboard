@@ -12,11 +12,11 @@ import type { PermissionName } from '@/utils/constants/access/permissions'
 import type { AssistantMemory, AssistantProposal } from '@/types/assistant'
 
 /**
- * Why a page is open or shut to a member
+ * Why page is shut to member
  * @typedef {Object} PageGate
  * @property {boolean} isOpen - Same gate as the rail
  * @property {PermissionName | null} missing - Right the member lacks
- * @property {boolean} isRoleLocked - The page is kept for other roles or statuses
+ * @property {boolean} isRoleLocked - Page kept for other roles
  */
 
 export interface PageGate {
@@ -26,7 +26,7 @@ export interface PageGate {
 }
 
 /**
- * Read the gate of a page for a member
+ * Read page gate for member
  * @param {AssistantPage} page - Named page
  * @param {SessionUser} session - Signed-in member
  * @param {PermissionHelpers} access - Permission helpers
@@ -61,9 +61,9 @@ export const canOpenPage = (
 ): boolean => gateOf(page, session, access).isOpen
 
 /**
- * Name of a page as the rail shows it
+ * Page name as rail shows
  * @param {string} href - Page address
- * @return {string} - Rail label, else the label Memora knows it by
+ * @return {string} - Rail label
  */
 
 export const pageName = (href: string): string =>

@@ -16,7 +16,7 @@ import { PlayGames } from '@/utils/constants/games/play'
 const TABS = [{ value: 'rules', label: STOPGO_SETUP_COPY.tabRules, icon: 'playRules' as const }]
 
 /**
- * Distance & clock of a turn, picked before a Stop & Go race opens
+ * Distance & clock of a turn
  * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */

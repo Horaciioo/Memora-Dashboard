@@ -16,7 +16,7 @@ export interface SuspensPart {
 export const SUSPENS_GRID = { width: 200, height: 240 } as const
 
 /**
- * Parts in the order they appear, the gallows first then the figure, as in the paper game
+ * Parts in the order they appear
  * @type {readonly SuspensPart[]}
  */
 

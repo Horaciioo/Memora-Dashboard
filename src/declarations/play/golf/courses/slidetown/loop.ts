@@ -6,7 +6,7 @@ const SLOPE = 0.4
 const TOP = 8
 
 /**
- * Le Looping: a drop, three plates, then a steep curl taken fast or rolled back
+ * Le Looping drop & steep curl
  * @return {GolfHoleLayout} - Hole
  */
 

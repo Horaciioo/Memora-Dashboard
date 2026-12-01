@@ -1,5 +1,5 @@
 /**
- * Address segment of a creator, lower case, accents & symbols removed
+ * Address segment of a creator
  * @param {string} name - Creator name
  * @return {string} - Slug such as michou
  */
@@ -13,7 +13,7 @@ export const creatorSlug = (name: string): string =>
     .replace(/^-+|-+$/g, '')
 
 /**
- * Permanent public path of a creator's form
+ * Permanent public creator form path
  * @param {string} name - Creator name
  * @return {string} - Path such as /michou/contest
  */

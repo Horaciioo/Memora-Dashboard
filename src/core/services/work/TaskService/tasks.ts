@@ -50,7 +50,7 @@ export const readTask = async (id: string): Promise<TaskSummary> => {
 }
 
 /**
- * Turn parsed values into a database payload
+ * Parsed values as database payload
  * @param {FormValues} values - Parsed body
  * @return {Prisma.TaskUncheckedUpdateInput} - Database payload
  */
@@ -84,7 +84,7 @@ export const createTask = async (
 
   const stateId = data.stateId ?? (await defaultState(WorkflowScopes.Task))
 
-  // A new card lands at the bottom of its column
+  // New card lands at column bottom
   const last = await prisma.task.aggregate({ where: { stateId }, _max: { position: true } })
 
   const row = await prisma.task.create({
@@ -119,7 +119,7 @@ export const updateTask = async (
 ): Promise<TaskSummary> => {
   await assertRowInScope('task', id, scope)
 
-  // The system keeps its own tasks, only their state moves
+  // The system keeps its own tasks
   const owned = await prisma.task.findUnique({ where: { id }, select: { systemKey: true } })
   if (owned?.systemKey) {
     const kept = await prisma.task.update({
@@ -205,7 +205,7 @@ export const moveTask = async (
 }
 
 /**
- * Refuse a task the system keeps by itself
+ * Refuse task system keeps by itself
  * @param {string} id - Task identifier
  * @return {Promise<void>} - Throws when the system owns it
  */
@@ -216,7 +216,7 @@ export const assertHandMade = async (id: string): Promise<void> => {
 }
 
 /**
- * Tick a task done, or put it back to do
+ * Tick a task done
  * @param {string} id - Task identifier
  * @param {boolean} done - Wanted outcome
  * @param {string} actorId - Who ticked it

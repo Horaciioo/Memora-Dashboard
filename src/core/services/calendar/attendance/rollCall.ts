@@ -16,7 +16,7 @@ import {
 } from '@/core/services/calendar/attendance/roster'
 
 /**
- * Record one member's answer to a roll-call
+ * Record member roll-call answer
  * @param {Object} input - Answer
  * @param {string} input.eventId - Roll-call event
  * @param {string} input.accountId - Answering member
@@ -39,7 +39,7 @@ export const respondToRollCall = async ({
   canManage: boolean
   hours?: { from: Date; to: Date } | null
 }): Promise<AttendanceRoster> => {
-  // Only a convened member holds a row to answer with
+  // Only convened member holds answer row
   const row = await prisma.eventAttendance.findUnique({
     where: { eventId_accountId: { eventId, accountId } },
   })
@@ -54,7 +54,7 @@ export const respondToRollCall = async ({
     throw conflict(CALENDAR_COPY.rollCallClosed)
   }
 
-  // Hours only follow a Present on a live
+  // Hours follow Present on live only
   const asking = await eventsAskingHours([eventId])
   const kept =
     status === AttendanceStatuses.Present && asking.has(eventId) ? keepHours(hours) : null
@@ -69,14 +69,14 @@ export const respondToRollCall = async ({
     },
   })
 
-  // An answer on a past live moves a junior's count
+  // Past live answer moves junior count
   await syncJuniorLives([accountId])
 
   return readRosterFor(eventId, accountId, canManage)
 }
 
 /**
- * Move one convened member to a column, as the one running the roll-call
+ * Move convened member to column
  * @param {string} eventId - Roll-call event
  * @param {string} accountId - Member moved
  * @param {AttendanceStatusName} status - Column dropped on
@@ -110,7 +110,7 @@ export const moveOnRollCall = async (
 }
 
 /**
- * One roll-call awaiting the signed-in member's answer
+ * Roll-call awaiting member answer
  * @typedef {Object} PendingRollCall
  * @property {string} eventId - Event identifier
  * @property {string} title - Event title
@@ -132,7 +132,7 @@ export interface PendingRollCall {
 }
 
 /**
- * Read the roll-calls still waiting on one member
+ * Read roll-calls waiting on member
  * @param {string} accountId - Signed-in member
  * @return {Promise<PendingRollCall[]>} - Upcoming roll-calls
  */
@@ -142,7 +142,7 @@ export const myRollCalls = async (accountId: string): Promise<PendingRollCall[]>
   start.setHours(0, 0, 0, 0)
 
   const rows = await prisma.eventAttendance.findMany({
-    // Only the ones still waiting on an answer
+    // Only ones waiting on answer
     where: {
       accountId,
       status: AttendanceStatuses.Pending,

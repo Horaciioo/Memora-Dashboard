@@ -63,7 +63,7 @@ export interface PushJournalProps {
 }
 
 /**
- * Pushes handed to the push services, newest first
+ * Pushes handed to the push services
  * @param {PushJournalPage} initial - First page resolved server-side
  * @return {JSX.Element}
  */

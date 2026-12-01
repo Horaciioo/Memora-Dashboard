@@ -10,7 +10,7 @@ import type { FeedBatch } from '@/core/lib/modview/chat/feed'
 import { LIVE_STREAM_EVENTS } from '@/declarations/lives/topics'
 import type { ModViewConnection, ModViewState } from '@/types/live/modview'
 
-// Batches a hidden tab holds before settling
+// Hidden tab holds batches before settling
 const HIDDEN_QUEUE = 20
 
 /**
@@ -33,7 +33,7 @@ interface FeedCursor {
 }
 
 /**
- * Data of a server event, none when unreadable
+ * Data of a server event
  * @param {Event} message - Event
  * @return {T | null} - Data
  */
@@ -51,7 +51,7 @@ const readEvent = <T>(message: Event): T | null => {
  * @param {string} liveId - Live
  * @param {Dispatch<SetStateAction<ModViewState>>} setState - State setter
  * @param {(snapshot: FeedSnapshot) => ModViewState} shape - Snapshot to state
- * @return {() => Promise<void>} - Resync, keeps the connection
+ * @return {() => Promise<void>} - Resync keeps connection
  */
 
 export const useLiveFeed = (
@@ -61,7 +61,7 @@ export const useLiveFeed = (
 ): (() => Promise<void>) => {
   const cursor = useRef<FeedCursor>({ seq: 0, queue: [], replay: null, frame: null })
 
-  // Batches heard meanwhile join the snapshot, only the latest load lands
+  // Batches heard meanwhile join the snapshot
   const load = useCallback(() => {
     const replay: FeedBatch[] = []
     cursor.current.replay = replay
@@ -113,7 +113,7 @@ export const useLiveFeed = (
       setState((current) => ({
         ...current,
         connection: link.state,
-        // A read-only seat keeps its own reason
+        // Read-only seat keeps own reason
         notice: current.readOnly ? current.notice : link.notice,
       }))
     })
@@ -122,7 +122,7 @@ export const useLiveFeed = (
       if (!switched) return
       setState((current) => ({ ...current, liveconLevel: switched.level }))
     })
-    // A reopening after a cut reads the snapshot again to catch up
+    // Reopening after cut rereads snapshot
     let opened = false
     source.addEventListener('open', () => {
       if (opened) void load()

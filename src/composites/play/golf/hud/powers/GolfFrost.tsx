@@ -10,7 +10,7 @@ import { GolfPowers } from '@/utils/constants/games/golf'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Frost creeping in from the screen edges while the course is iced over
+ * Frost creeping from edges
  * @param {Object} props - Board
  * @param {GolfBoardState} props.board - Board
  * @return {JSX.Element | null}

@@ -1,5 +1,5 @@
 /**
- * Copy of the timelines cut into periods
+ * Copy of timelines cut in periods
  * @type {Record<string, string>}
  */
 

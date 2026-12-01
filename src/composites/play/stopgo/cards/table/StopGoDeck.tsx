@@ -16,23 +16,23 @@ const STOPGO_LIGHT_COPY = {
   broken: STOPGO_HAND_COPY.lightBroken,
 } as const
 
-// Cards of the stack, each one a little off the one under it
+// Cards of the stack
 const STACK = [0, 1, 2, 3]
 
 export interface StopGoDeckProps {
   pileCount: number
-  // The player owes a card, the deck waits for the click
+  // The player owes a card
   isWaiting: boolean
   isSaving: boolean
-  // Own turn, the light is shown only then
+  // Own turn
   isTurn: boolean
-  // Own light: green, red after a red light, broken after any other malus
+  // Own light green red malus
   light: 'green' | 'red' | 'broken'
   onDraw: () => void
 }
 
 /**
- * Loose deck floating top right with the light of the own car under it, a click takes the card
+ * Loose deck top right
  * @param {StopGoDeckProps} props - Deck
  * @return {JSX.Element}
  */
@@ -45,7 +45,7 @@ export const StopGoDeck = ({
   light,
   onDraw,
 }: StopGoDeckProps) => {
-  // Space takes the card of the turn
+  // Space takes card of turn
   useEffect(() => {
     if (!isWaiting || isSaving) return
     const onKey = (event: KeyboardEvent) => {

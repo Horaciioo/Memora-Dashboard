@@ -1,5 +1,5 @@
 /**
- * Staff side of Déban., spoken to a teammate
+ * Staff side of Déban.
  * @type {Record<string, string>}
  */
 
@@ -64,7 +64,7 @@ export const UNBAN_COPY = {
 } as const
 
 /**
- * Public side of Déban., spoken to a stranger
+ * Public side of Déban.
  * @type {Record<string, string>}
  */
 

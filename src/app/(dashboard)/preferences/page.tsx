@@ -30,7 +30,7 @@ export interface PreferencesPageProps {
 }
 
 /**
- * Link the member just came back from
+ * Link the member came back from
  * @param {Record<string, string | string[] | undefined>} query - Page query
  * @return {{ platform: LivePlatformName, result: string } | null} - Outcome or nothing
  */
@@ -50,7 +50,7 @@ export const metadata: Metadata = { title: PREFERENCES_COPY.title }
 
 /**
  * Personal settings of the signed-in member
- * @param {PreferencesPageProps} props - Query of the link a platform sent back
+ * @param {PreferencesPageProps} props - Platform link query
  * @return {Promise<JSX.Element>} - Settings page
  */
 
@@ -68,14 +68,14 @@ export default async function PreferencesPage({ searchParams }: PreferencesPageP
     readSessions(session.id, token),
   ])
 
-  // Every page the member opens in any view they reach
+  // Every page member opens in views
   const closed = await readClosedFeatures(access.isSystem)
   const reached = reachableViews(session).flatMap((view) =>
     visibleNavGroups(view, session, access.can, (path) => isPathOpenIn(closed, path))
   )
   const candidates = dockCandidatesOf(reached, heldRoutes(APP_ENVIRONMENT).phone)
 
-  // A member's own contact details are sealed just like anyone else's
+  // Member contact details are sealed
   const sealed = { ...profile, values: sealValues(profile.values, seal.isUnsealed) }
 
   return (

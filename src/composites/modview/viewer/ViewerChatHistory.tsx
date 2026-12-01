@@ -18,13 +18,13 @@ import { formatClock, formatDuration } from '@/utils/format/domains/modview'
 export interface ViewerChatHistoryProps {
   liveId: string | null
   chatterId: string
-  // Lines of the live, shown alone off a real live
+  // Lines of the live
   liveMessages: ChatMessage[]
-  // Sanctions woven between the lines, none keeps the lists apart
+  // Sanctions woven between the lines
   sanctions?: ViewerSanction[] | null
 }
 
-// One line, whichever source it comes from
+// One line
 interface Line {
   id: string
   text: string
@@ -34,7 +34,7 @@ interface Line {
   // Automod outcome of the message
   hold?: ChatHistoryMessage['hold']
   message?: ChatMessage
-  // A sanction line instead of a message
+  // Sanction line instead of message
   sanction?: ViewerSanction
 }
 
@@ -48,8 +48,8 @@ const sanctionSentence = (row: ViewerSanction) =>
     .join(' ')
 
 /**
- * Everything a viewer said, oldest at the bottom, a heading per day
- * @param {string | null} liveId - Live, none off a real live
+ * Everything a viewer said
+ * @param {string | null} liveId - Live
  * @param {string} chatterId - Viewer
  * @param {ChatMessage[]} liveMessages - Lines of the live
  * @return {JSX.Element}
@@ -82,7 +82,7 @@ export const ViewerChatHistory = ({
           hold: row.hold,
         })) ?? null)
 
-  // Sanctions older than the loaded page wait for it
+  // Older sanctions wait for page
   const merged = sanctions !== undefined
   const oldest = messageLines?.at(-1)?.sentAt
   const sanctionLines: Line[] = (sanctions ?? [])
@@ -109,7 +109,7 @@ export const ViewerChatHistory = ({
     )
   }
 
-  // A heading each time the day changes
+  // Heading each time day changes
   const dayOf = (iso: string) => formatDay(iso)
 
   return (

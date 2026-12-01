@@ -1,5 +1,5 @@
 /**
- * A sanction as a chip, from cold to hot: a removal is blue, a ban is red
+ * A sanction as a chip
  * @type {Record<string, string>}
  */
 
@@ -14,6 +14,6 @@ export const COURSE_HEAT = {
     '[--heat:color-mix(in_srgb,var(--color-apple-orange)_45%,var(--color-apple-red))]',
     '[--heat:var(--color-apple-red)]',
   ],
-  // A note that is not a sanction
+  // Note not a sanction
   none: '[--heat:var(--color-neutral)]',
 } as const

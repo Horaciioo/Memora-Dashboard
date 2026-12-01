@@ -71,7 +71,7 @@ export const shownChatButtons = (buttons: ModChatButton[], modes: ChatModes): Mo
  * Replace the variables of a message
  * @param {string} message - Button message
  * @param {Record<ChatButtonVariable, string | null>} values - Known values
- * @return {string | null} - Line, null when a value lacks
+ * @return {string | null} - Line
  */
 
 export const fillChatButton = (

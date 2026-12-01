@@ -19,7 +19,7 @@ import { gridRange, monthGrid, toDayKey } from '@/utils/format/domains/calendar'
 
 export const metadata: Metadata = { title: CALENDAR_COPY.title }
 
-// Query keys of a deep link: an entry to open, a day to open on, a calendar left on alone
+// Deep link query keys
 const FOCUS_PARAM = 'event'
 const DAY_PARAM = 'day'
 const LAYER_PARAM = 'layer'
@@ -46,7 +46,7 @@ export default async function CalendarPage({
   const raw = (await searchParams)[FOCUS_PARAM]
   const focusEntryId = typeof raw === 'string' ? raw : undefined
 
-  // A deep link anchors the grid on the linked entry's month
+  // Deep link anchors grid on month
   const focusEntry = focusEntryId
     ? await getEntry(focusEntryId, session.id, access, perimeter)
     : null
@@ -81,7 +81,7 @@ export default async function CalendarPage({
     youtuberOptions(perimeter),
   ])
 
-  // The Live button of "Live en cours" lands here with the form open on the Live template
+  // Live button of Live en cours
   const liveTemplateId =
     canAnnounceLive && preset === LIVE_PRESET ? await readLiveTemplateId() : null
 

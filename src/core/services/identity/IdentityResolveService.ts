@@ -39,7 +39,7 @@ export interface Resolver {
 }
 
 /**
- * Applications a responsable carries, accepted & not yet confirmed
+ * Applications a responsable carries
  * @param {Resolver} actor - Member asking
  * @return {Prisma.RecruitmentCandidateWhereInput} - Filter
  */
@@ -56,7 +56,7 @@ const reachable = (actor: Resolver): Prisma.RecruitmentCandidateWhereInput => ({
 })
 
 /**
- * Read an escalation with the applications one may attach
+ * Escalation with applications
  * @param {string} id - Check identifier
  * @param {Resolver} actor - Member asking
  * @return {Promise<IdentityEscalation>} - Case
@@ -90,7 +90,7 @@ export const readEscalation = async (id: string, actor: Resolver): Promise<Ident
 }
 
 /**
- * Show who an identifier would be, as far as the application knows
+ * Show who an identifier would be
  * @param {string} id - Check identifier
  * @param {string} discordId - Identifier typed
  * @param {Resolver} actor - Member asking
@@ -121,7 +121,7 @@ export const previewIdentity = async (
 }
 
 /**
- * Put the right identifier on the application & hand out the one link that accepts it
+ * Identifier on application & link
  * @param {string} id - Check identifier
  * @param {{ discordId: string, candidateId: string }} input - Identifier & application
  * @param {Resolver} actor - Member asking
@@ -141,14 +141,14 @@ export const resolveCheck = async (
   const check = await prisma.identityCheck.findUnique({ where: { id } })
   if (!check || check.status !== IdentityCheckStatuses.Escalated) throw notFound()
 
-  // The application must be one this member carries
+  // Application must be one member carries
   const candidate = await prisma.recruitmentCandidate.findFirst({
     where: { ...reachable(actor), id: input.candidateId },
     select: { id: true, sessionId: true, admission: { select: { accountId: true } } },
   })
   if (!candidate) throw forbidden()
 
-  // Another member's identifier is never taken over
+  // Other member identifier never taken
   const holder = await prisma.account.findUnique({
     where: { discordId: typed },
     select: { id: true },

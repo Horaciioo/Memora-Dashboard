@@ -11,7 +11,7 @@ import { reachableSession } from '@/core/services/recruitment/reach'
 import { RECRUITMENT_TOPICS } from '@/declarations/recruitment/topics'
 
 /**
- * Recruitment topics a socket can follow, the page's own guard applied again
+ * Recruitment topics a socket can follow
  * @type {RealtimeTopic[]}
  */
 
@@ -25,7 +25,7 @@ export const RECRUITMENT_REALTIME_TOPICS: RealtimeTopic[] = [
       const mode = await recruitmentModeOf(access, session.id, sessionId)
 
       if (!mode) throw forbidden()
-      // A reader stays inside the creators of their perimeter
+      // Reader stays in perimeter creators
       if (mode === 'read') {
         await reachableSession(sessionId, await readFullScope(session, access)).catch(() => {
           throw forbidden()

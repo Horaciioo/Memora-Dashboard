@@ -23,7 +23,7 @@ const mergeablesOf = (data: Record<string, string>): TalkOf<'departure'>[] =>
     (item: HomeTalk): item is TalkOf<'departure'> => item.kind === 'departure' && item.mergeable
   )
 
-// Same announcement, still waiting to be published
+// Same announcement
 const again = (data: Record<string, string>, line: string): ScenarioMove => {
   const departure = currentOf(data) as TalkOf<'departure'>
   const canMerge = departure.mergeable && mergeablesOf(data).length > 1
@@ -45,7 +45,7 @@ const askMerge = (data: Record<string, string>, say: string[]): ScenarioMove => 
 })
 
 /**
- * Copies, publishes or gathers the announcement
+ * Copies
  * @return {Promise<ScenarioMove>} - Confirmation or the next question
  */
 
@@ -74,8 +74,8 @@ export const answerDeparture: ScenarioStep = async ({ data, refresh }, answer) =
 }
 
 /**
- * Gathers the departures picked, their new message read from the home afterwards
- * @return {Promise<ScenarioMove>} - Confirmation, the talk ends there
+ * Gathers the departures picked
+ * @return {Promise<ScenarioMove>} - Confirmation
  */
 
 export const merge: ScenarioStep = async ({ data, refresh }, answer) => {

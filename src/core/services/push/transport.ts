@@ -24,11 +24,11 @@ export interface PushTarget {
 }
 
 /**
- * Hand one encrypted push to its push service
+ * Encrypted push to provider
  * @param {PushTarget} target - Subscription
  * @param {PushPayload} payload - What the worker draws
  * @param {boolean} isUrgent - Wakes a sleeping phone
- * @return {Promise<number | null>} - Status code, null when the request never landed
+ * @return {Promise<number | null>} - Status code
  */
 
 export const sendPush = async (
@@ -47,7 +47,7 @@ export const sendPush = async (
         vapidDetails: { subject, publicKey, privateKey },
         TTL: APPLICATION_SETTINGS.pushTtlSeconds,
         urgency: isUrgent ? 'high' : 'normal',
-        // A retried push replaces its first copy
+        // Retried push replaces first copy
         topic: pushTopicOf(payload.tag),
       }
     )

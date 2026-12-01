@@ -12,7 +12,7 @@ export const PUT = createProtectedRoute({
   handler: async ({ params, raw, session, scope, access }) => {
     const joined = raw.joined === true
 
-    // A reader only sits in on the creators of their perimeter
+    // Reader sees only perimeter creators
     if (access.can(Permissions.RecruitmentRead)) {
       await candidateSession(params.id, await scope())
     }
@@ -26,7 +26,7 @@ export const PUT = createProtectedRoute({
 
     await signalCandidate(params.id, sessionId)
 
-    // The whole card, so the page follows without a reload
+    // The whole card
     const mode = await recruitmentModeOf(access, session.id, sessionId)
     const candidate = await readCandidate(params.id)
 

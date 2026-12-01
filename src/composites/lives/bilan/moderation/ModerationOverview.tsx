@@ -28,7 +28,7 @@ export interface ModerationOverviewProps {
 }
 
 /**
- * The whole team: figures, who did what over the live, bars & the full log
+ * Whole team figures & log
  * @param {ModerationOverviewProps} props - Team & log
  * @return {JSX.Element}
  */

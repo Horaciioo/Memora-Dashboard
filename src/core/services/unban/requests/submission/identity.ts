@@ -10,7 +10,7 @@ import type { UnbanIdentity, UnbanTicket } from '@/core/lib/unban/ticket'
 const NAME_MAX_LENGTH = 100
 
 /**
- * Account a person typed because the sign-in is off
+ * Account typed with sign-in off
  * @param {Record<string, unknown>} typed - Reserved fields of the body
  * @return {UnbanIdentity} - Typed identity
  */
@@ -33,7 +33,7 @@ const readTyped = (typed: Record<string, unknown>): UnbanIdentity => {
 }
 
 /**
- * Account that files the request, proven by Discord or typed when the proof is off
+ * Account that files the request
  * @param {UnbanTicket | null} ticket - Ticket of the browser
  * @param {string} slug - Creator segment from the address
  * @param {Record<string, unknown>} typed - Reserved fields of the body

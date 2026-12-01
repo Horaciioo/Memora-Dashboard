@@ -13,7 +13,7 @@ import type { LiveFocusView } from '@/types/live/lives'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Focus open on a live & the two gestures
+ * Focus live & two gestures
  * @typedef {Object} LiveFocusState
  * @property {LiveFocusView[]} focuses - Focus the viewer may see
  * @property {(targetId: string) => Promise<void>} start - Follow a moderator

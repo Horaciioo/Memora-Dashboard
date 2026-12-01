@@ -1,5 +1,5 @@
 /**
- * Permission toggle board styles — a page title
+ * Permission toggle board styles
  * @type {Record<string, string>}
  */
 

@@ -40,7 +40,7 @@ const TraceLine = ({ text, onDone }: TraceLineProps) => {
 }
 
 /**
- * Progress lines of a step, each one written after the last
+ * Progress lines of a step
  * @param {{ lines: string[] }} props - Lines in order
  * @return {JSX.Element}
  */

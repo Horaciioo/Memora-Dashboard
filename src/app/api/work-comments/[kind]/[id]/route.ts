@@ -29,7 +29,7 @@ export const POST = createProtectedRoute({
     const viewer = workViewer(session, access)
     const comments = await addWorkComment(kind, params.id, viewer, body, scope)
 
-    // Members named in the remark hear of it
+    // Members in remark hear of it
     const mention = await commentMention(kind, params.id)
     if (mention) await notifyMentions(String(body.body ?? ''), { actorId: session.id, ...mention })
 

@@ -30,7 +30,7 @@ export interface PimTimeline {
 }
 
 /**
- * Where one junior stands on the PIM journey
+ * Where a junior stands on PIM
  * @typedef {Object} ParkourView
  * @property {string} juniorId - Junior identifier
  * @property {string} sessionId - Promotion
@@ -56,12 +56,12 @@ export interface ParkourView {
 }
 
 /**
- * One dated period of a promotion, days as ISO strings
+ * One dated period of a promotion
  * @typedef {Object} PeriodView
  * @property {'periodOne' | 'periodTwo' | 'periodThree'} key - Which period
  * @property {string} startsAt - ISO first day
- * @property {string | null} reviewsFrom - ISO day the first check-in falls due
- * @property {string | null} endsAt - ISO day the last decision was taken
+ * @property {string | null} reviewsFrom - ISO day of first check-in
+ * @property {string | null} endsAt - ISO day of the last decision
  * @property {string | null} expectedEndsAt - ISO day it should end by
  */
 
@@ -74,14 +74,14 @@ export interface PeriodView {
 }
 
 /**
- * One live of a junior's period, with what they said about it
+ * One live of a junior's period
  * @typedef {Object} JuniorLiveView
  * @property {string} liveId - Live identifier
  * @property {string} title - Live title
  * @property {string} creator - Creator name
  * @property {LivePlatformName} platform - Platform
- * @property {string} startsAt - ISO start, real or planned
- * @property {PresenceOutcomeName} outcome - Present, absent, on leave or silent
+ * @property {string} startsAt - ISO start
+ * @property {PresenceOutcomeName} outcome - Present
  * @property {string | null} availableFrom - ISO start of their hours
  * @property {string | null} availableTo - ISO end of their hours
  */
@@ -98,7 +98,7 @@ export interface JuniorLiveView {
 }
 
 /**
- * Presences of one junior over their period
+ * Junior presences in period
  * @typedef {Object} PresenceTally
  * @property {string} juniorId - Junior seat
  * @property {number} present - Lives answered present
@@ -116,7 +116,7 @@ export interface PresenceTally {
 }
 
 /**
- * One absence of a junior, as their referent reads it
+ * One absence of a junior
  * @typedef {Object} JuniorAbsenceView
  * @property {string} id - Absence identifier
  * @property {string} startDate - ISO first day

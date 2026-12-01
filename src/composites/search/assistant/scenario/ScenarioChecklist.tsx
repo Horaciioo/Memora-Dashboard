@@ -16,9 +16,9 @@ export interface ScenarioChecklistProps {
 }
 
 /**
- * Rows to tick, an "all" row on top, validated by one button
+ * Rows to tick
  * @param {ScenarioChoice[]} choices - Rows offered
- * @param {string} allLabel - Words of the row that ticks everything
+ * @param {string} allLabel - Words for the tick-all row
  * @param {string} goLabel - Words of the validation button
  * @param {(value: string, label: string) => void} onPick - Gets the ticked values & their words
  * @return {JSX.Element}
@@ -37,7 +37,7 @@ export const ScenarioChecklist = ({
     setTicked((current) =>
       current.includes(value) ? current.filter((entry) => entry !== value) : [...current, value]
     )
-  // Asked in the order of the list, whatever the order of the clicks
+  // Asked in list order
   const picked = choices.filter((choice) => ticked.includes(choice.value))
 
   const row = (label: string, isOn: boolean, onClick: () => void, isMaster = false) => (

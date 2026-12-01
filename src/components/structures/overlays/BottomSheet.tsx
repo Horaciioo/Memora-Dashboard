@@ -13,17 +13,17 @@ import { BOTTOM_SHEET } from '@/declarations/ui/variants'
 export interface BottomSheetProps {
   open: boolean
   onClose: () => void
-  // Accessible name, shown only when no figure carries a title
+  // Accessible name
   title: string
-  // Floats above the panel on the scrim
+  // Floats above scrim panel
   figure?: ReactNode
-  // Game HUD skin name for the data-hud root, the content brings its own blocks
+  // Game HUD skin name for data-hud
   hud?: string
   children: ReactNode
 }
 
 /**
- * Floating sheet rising from the bottom edge, never glued to it
+ * Floating sheet rising from bottom
  * @param {boolean} open - Sheet is mounted
  * @param {() => void} onClose - Dismiss handler
  * @param {string} title - Accessible name

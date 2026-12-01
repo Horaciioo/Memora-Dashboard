@@ -29,16 +29,16 @@ export interface PlaySetupCopy {
 
 export interface PlaySetupDrawerProps {
   open: boolean
-  // Game being set up, dresses the sheet
+  // Game being set up
   game: PlayGameName
   isSaving: boolean
-  // Rules of a waiting game, not a new one
+  // Rules of a waiting game
   isEditing: boolean
-  // Choices hold, the game may open
+  // Choices hold
   canSubmit: boolean
-  // Words of the last button when a step follows
+  // Last button words when step follows
   submitLabel?: string
-  // Single footer row, save & cancel on every tab
+  // Single footer row
   isCompact?: boolean
   copy: PlaySetupCopy
   tabs: TabItem[]
@@ -49,8 +49,8 @@ export interface PlaySetupDrawerProps {
 }
 
 /**
- * Sheet of a game's rules: the game's scene on top, one card per setting, then steps & create
- * @param {PlaySetupDrawerProps} props - Sheet state, tabs & body
+ * Game rules sheet cards
+ * @param {PlaySetupDrawerProps} props - Sheet state
  * @return {JSX.Element}
  */
 

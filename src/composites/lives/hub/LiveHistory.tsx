@@ -30,8 +30,8 @@ export interface LiveHistoryProps {
 }
 
 /**
- * Finished lives of a creator, newest first, with the member's figures
- * @param {LiveHistoryProps} props - Past lives & the ones the member moderated
+ * Finished lives of a creator
+ * @param {LiveHistoryProps} props - Past lives & moderated ones
  * @return {JSX.Element}
  */
 
@@ -49,7 +49,7 @@ export const LiveHistory = ({
   const summaries = new Map(moderated.map((live) => [live.liveId, live]))
   const known = new Set(past.map((live) => live.id))
 
-  // Past lives first, then the moderated ones the list does not hold
+  // Past lives first
   const entries = [
     ...past.map((live) => ({
       id: live.id,
@@ -73,7 +73,7 @@ export const LiveHistory = ({
     .sort((a, b) => Date.parse(b.day) - Date.parse(a.day))
     .slice(0, LIVE_SETTINGS.hubHistoryLimit)
 
-  // Timeline draws itself once it scrolls into view
+  // Timeline draws once scrolled in
   useEffect(() => {
     const node = listRef.current
     if (!node) return

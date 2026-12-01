@@ -1,5 +1,5 @@
 /**
- * Nouns naming an edited field in a journal sentence
+ * Nouns naming edited field
  * @type {Record<string, string>}
  */
 
@@ -83,9 +83,9 @@ export const CHANGE_COPY = {
   listOverflow: '{shown} et {count} autres champs',
   // Multi-field edit keeps its own context
   restMany: '{nouns}{context}',
-  // Detail lines of long fields carry no value
+  // Long field detail no value
   blankValue: 'vide',
-  // Longest a quoted value gets before it is cut
+  // Quoted value length cut
   valueMaxLength: 40,
   ellipsis: '…',
   toggleOn: 'activée',

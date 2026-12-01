@@ -17,7 +17,7 @@ export interface DiscordMessageProps {
   author: string
   avatarUrl?: string | null
   time?: string
-  // Stands in for the content while it is edited
+  // Stands in for content while edited
   editor?: ReactNode
 }
 
@@ -45,7 +45,7 @@ const Spoiler = ({ children }: { children: ReactNode }) => {
 }
 
 /**
- * Discord message rendered exactly as the client draws it: markdown, pill mentions, spoilers
+ * Discord message as drawn
  * @param {string} source - Message markdown
  * @param {MentionEntry[]} mentions - Known mentions
  * @param {string} author - Name above the message

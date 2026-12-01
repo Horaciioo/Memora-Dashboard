@@ -36,7 +36,7 @@ const toJuniorSkill = (
 })
 
 /**
- * Read the competencies open to a junior's function & dispositif
+ * Read competencies of junior function
  * @param {string} juniorId - Junior identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<JuniorSkillView[]>} - Skills grouped by category order

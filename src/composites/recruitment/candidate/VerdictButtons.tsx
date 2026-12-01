@@ -11,7 +11,7 @@ export interface VerdictButtonsProps {
 }
 
 /**
- * Favourable, mixed or unfavourable, the issue following the verdict
+ * Favourable
  * @param {CandidateView} candidate - Applicant judged
  * @return {JSX.Element}
  */
@@ -22,7 +22,7 @@ export const VerdictButtons = ({ candidate }: VerdictButtonsProps) => {
   return (
     <div className={INTERVIEW.verdicts}>
       {DELIBERATION_VERDICTS.map((verdict) => {
-        // Found by stable name, never by label
+        // Found by stable name
         const outcome = detail.outcomes.find((entry) => entry.name === verdict.outcome)
         if (!outcome) return null
 

@@ -25,7 +25,7 @@ export const readAvailabilityChoice = (value: unknown): AvailabilityName => {
 }
 
 /**
- * Show a member online, offline or unreachable
+ * Show a member online
  * @param {string} accountId - Member
  * @param {AvailabilityName} choice - Availability
  * @return {Promise<AvailabilityName>} - Stored value

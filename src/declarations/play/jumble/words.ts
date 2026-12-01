@@ -1,6 +1,6 @@
 import { JUMBLE_WORDS_EXTRA } from '@/declarations/play/jumble/wordsExtra'
 
-// Base words, the extra list comes on top
+// Base words
 const BASE_WORDS = [
   'maison',
   'soleil',
@@ -258,7 +258,7 @@ const BASE_WORDS = [
 ] as const
 
 /**
- * Common French words to unscramble, accents kept, length drives the difficulty, from three letters
+ * Common French words to unscramble
  * @type {readonly string[]}
  */
 

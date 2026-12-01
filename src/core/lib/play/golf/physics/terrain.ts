@@ -37,7 +37,7 @@ export const toPad = ({
 }
 
 /**
- * Height of a slab at a point
+ * Slab height at point
  * @param {GolfPad} pad - Slab
  * @param {number} x - Point x
  * @param {number} z - Point z
@@ -48,7 +48,7 @@ export const padHeight = (pad: GolfPad, x: number, z: number): number =>
   pad.h + pad.gx * (x - pad.x0) + pad.gz * (z - pad.z0)
 
 /**
- * Event & pulse key of a boost slab
+ * Event & pulse key of boost
  * @param {number} index - Slab index
  * @return {string} - Key
  */
@@ -67,7 +67,7 @@ export const padHolds = (pad: GolfPad, x: number, z: number): boolean =>
   x >= pad.x0 - EPSILON && x <= pad.x1 + EPSILON && z >= pad.z0 - EPSILON && z <= pad.z1 + EPSILON
 
 /**
- * Slab a ball rests on, never one above it
+ * Slab a ball rests on
  * @param {GolfPad[]} pads - Slabs
  * @param {number} x - Point x
  * @param {number} z - Point z
@@ -91,9 +91,9 @@ export const padUnder = (pads: GolfPad[], x: number, z: number, y = Infinity): G
 }
 
 /**
- * Slab drawn by area, the bigger the likelier
+ * Slab drawn by area
  * @param {GolfPad[]} pads - Slabs
- * @param {number} unit - Draw in [0, 1)
+ * @param {number} unit - Draw in zero to one
  * @return {GolfPad} - Slab
  */
 

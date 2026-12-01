@@ -16,7 +16,7 @@ export interface LudoSeatFace extends LudoRanked {
   isHost: boolean
 }
 
-// Effects of a colour worth a chip on its plate
+// Effects worth a chip on plate
 export const effectsOf = (seat: LudoSeatFace, isMine: boolean): LudoEffectName[] =>
   (
     [
@@ -33,11 +33,11 @@ export const effectsOf = (seat: LudoSeatFace, isMine: boolean): LudoEffectName[]
 export interface LudoPlatesProps {
   map: LudoMap
   seats: LudoSeatFace[]
-  // Player holding the die, null during the countdown
+  // Player holding the die
   turnId: string | null
   viewerId: string
   clock: { clock: number; isAlert: boolean }
-  // Colour each player is drawn in, null outside Chaos mode
+  // Colour each player is drawn in
   looks: Record<string, number>
   isChaos: boolean
   // Player losing a turn
@@ -46,7 +46,7 @@ export interface LudoPlatesProps {
 }
 
 /**
- * Players in a line, each with the colour they play
+ * Players in a line
  * @param {LudoPlatesProps} props - Players
  * @return {JSX.Element}
  */

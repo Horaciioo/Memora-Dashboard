@@ -20,7 +20,7 @@ export interface LudoPhonePlateProps extends LudoPlateProps {
 }
 
 /**
- * Phone player: pawns home on the outer side, bare portrait, then the die on their turn
+ * Phone player pawns home
  * @param {LudoPhonePlateProps} props - Player
  * @return {JSX.Element}
  */

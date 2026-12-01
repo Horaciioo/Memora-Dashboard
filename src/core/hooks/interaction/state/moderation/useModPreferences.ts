@@ -14,7 +14,7 @@ import {
 import { MODVIEW_DEFAULTS } from '@/core/lib/modview/view/preferences'
 
 /**
- * Moderator preferences, shared by every window & kept on the server
+ * Moderator preferences
  * @return {Object} - Applied values & their three gestures
  */
 
@@ -28,7 +28,7 @@ export const useModPreferences = () => ({
 
 /**
  * Load the profile of a live
- * @param {string | null} liveId - Live, null for the account
+ * @param {string | null} liveId - Live
  * @return {void}
  */
 

@@ -1,7 +1,7 @@
 import type { ConcordatBombName, ConcordatBuildingKind } from '@/utils/constants/games/concordat'
 
 /**
- * Weapons & aircraft with a pictogram of their own
+ * Own pictograms of weapons
  * @typedef {'missile' | 'heavy' | 'mirv' | 'shell' | 'rocket' | 'heli' | 'fighter' | 'warship' | 'bombSmall' | 'bombLarge' | 'bombHuge'} ConcordatWeaponGlyph
  */
 
@@ -16,12 +16,12 @@ export type ConcordatWeaponGlyph =
   | 'warship'
   | ConcordatBombName
 
-// Aircraft seen from above, nose up
+// Aircraft seen from above
 const PLANE_PATH =
   'M12 2 C13 2 13.6 3 13.6 4.5 V9 L21 13.5 V15.5 L13.6 13.2 V18 L16 20 V21.5 L12 20.5 L8 21.5 V20 L10.4 18 V13.2 L3 15.5 V13.5 L10.4 9 V4.5 C10.4 3 11 2 12 2 Z'
 
 /**
- * Weapon & aircraft pictograms on the same grid, drawn upright & turned in the button
+ * Weapon & aircraft pictograms
  * @type {Record<ConcordatWeaponGlyph, { path: string; turn: number }>}
  */
 
@@ -37,13 +37,13 @@ export const CONCORDAT_WEAPON_GLYPHS: Record<ConcordatWeaponGlyph, { path: strin
       turn: 0,
       path: 'M6 3 C7.2 4.5 7.6 6.5 7.6 9 V14 H4.4 V9 C4.4 6.5 4.8 4.5 6 3 Z M12 6 C13.2 7.5 13.6 9.5 13.6 12 V17 H10.4 V12 C10.4 9.5 10.8 7.5 12 6 Z M18 3 C19.2 4.5 19.6 6.5 19.6 9 V14 H16.4 V9 C16.4 6.5 16.8 4.5 18 3 Z M4.4 15.5 H7.6 V19 H4.4 Z M10.4 18.5 H13.6 V22 H10.4 Z M16.4 15.5 H19.6 V19 H16.4 Z',
     },
-    // Helicopter: rotor, cabin, tail boom & skid
+    // Helicopter rotor cabin tail
     heli: {
       turn: 0,
       path: 'M2 4.5 H22 V6.3 H13 V8.6 C16.6 8.6 19 10.8 19 13.6 V14.4 H22 V16.6 H17.6 C16.8 16.6 16.1 16.2 15.8 15.6 H9 C6 15.6 3.5 13.6 3.5 11.8 C3.5 10 6 8.6 11 8.6 V6.3 H2 Z M4 19.5 H18 V21.3 H4 Z M8 16.5 H9.6 V19.5 H8 Z M13 16.5 H14.6 V19.5 H13 Z',
     },
     fighter: { turn: 0, path: PLANE_PATH },
-    // Warship seen from the side: hull, deck house, bridge & gun
+    // Warship side view hull & bridge
     warship: {
       turn: 0,
       path: 'M2 15.5 H22 L19.5 20 H5 Z M6 11.5 H16 V14.5 H6 Z M10 8 H13 V11 H10 Z M17 12.2 H22 V13.6 H17 Z',
@@ -81,7 +81,7 @@ export const CONCORDAT_WEAPON_GLYPHS: Record<ConcordatWeaponGlyph, { path: strin
   }
 
 /**
- * Building pictograms on a 24 by 24 grid, filled unless stroked
+ * Pictograms on 24 grid
  * @type {Record<ConcordatBuildingKind, { path: string; isStroke: boolean }>}
  */
 
@@ -117,7 +117,7 @@ export const CONCORDAT_GLYPHS: Record<ConcordatBuildingKind, { path: string; isS
       isStroke: false,
       path: 'M3 14 A10 10 0 0 1 13 4 Z M13 7 L21 2.5 L22 4.3 L14.5 9 Z M10.5 11 H12.5 V17 H10.5 Z M6.5 18 H16.5 V21 H6.5 Z',
     },
-    // Factory with a sawtooth roof & a chimney
+    // Factory with sawtooth roof
     factory: {
       isStroke: false,
       path: 'M3 21 V11 L8 7.5 V11 L13 7.5 V11 L18 7.5 V4 H20.5 V21 Z M6 15 H9 V18 H6 Z M11 15 H14 V18 H11 Z M16 15 H18 V21 H16 Z',
@@ -135,18 +135,18 @@ export const CONCORDAT_GLYPHS: Record<ConcordatBuildingKind, { path: string; isS
   }
 
 /**
- * Stat pictograms of the figures box, same 24 grid
+ * Stat pictograms of the figures box
  * @type {Record<'troops', string>}
  */
 
 export const CONCORDAT_STAT_GLYPHS: Record<'troops', string> = {
-  // Soldier bust: helmet with brim, face, shoulders
+  // Soldier bust helmet & shoulders
   troops:
     'M6 9 C6 5.5 8.5 3 12 3 C15.5 3 18 5.5 18 9 V10 H6 Z M4.5 10.8 H19.5 V12.6 H4.5 Z M8 13.8 H16 V15.6 C16 17.4 14.2 18.8 12 18.8 C9.8 18.8 8 17.4 8 15.6 Z M3 22 C3 19.8 5.5 19 8.6 18.5 C9.4 19.8 10.6 20.5 12 20.5 C13.4 20.5 14.6 19.8 15.4 18.5 C18.5 19 21 19.8 21 22 Z',
 }
 
 /**
- * Single gold coin, fill & rim colours with the embossed mark
+ * Single gold coin
  * @type {{ fill: string; rim: string; shine: string; mark: string }}
  */
 
@@ -158,7 +158,7 @@ export const CONCORDAT_COIN = {
 }
 
 /**
- * Handshake sealing an alliance, on the same grid
+ * Handshake sealing an alliance
  * @type {string}
  */
 

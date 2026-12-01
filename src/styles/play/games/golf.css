@@ -1,4 +1,4 @@
-/* Golf hand nudged by an orb met with a full hand */
+/* Golf hand nudged by orb */
 @utility golf-hand-full {
   @media (prefers-reduced-motion: no-preference) {
     animation: golf-hand-full 420ms var(--motion-ease-out);
@@ -21,7 +21,7 @@
   }
 }
 
-/* Active power sliding in from the right */
+/* Active power slides in */
 @utility golf-active-in {
   @media (prefers-reduced-motion: no-preference) {
     animation: golf-active-in 320ms var(--motion-ease-out) backwards;
@@ -45,7 +45,7 @@
   }
 }
 
-/* Loading scene of Golf: a ball hopping into the hole */
+/* Golf loading ball hops */
 .play-scene-golf-ball {
   animation: play-scene-golf-ball 2.4s cubic-bezier(0.3, 0, 0.4, 1) infinite;
 }

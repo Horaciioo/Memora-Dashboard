@@ -31,7 +31,7 @@ const check = (): void => {
       problems.push(`CHANGELOG.md n'a pas de section [${version}]`)
     }
   } else if (SETTINGS.notesFile && notes[0] !== baseVersion(parts)) {
-    // A version above the last release never ships without its patchnote
+    // Version above last release needs patchnote
     problems.push(
       `la snapshot ${version} n'a pas sa note : écris la note ${baseVersion(parts)} en tête de ${SETTINGS.notesFile}`
     )

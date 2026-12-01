@@ -39,7 +39,7 @@ export const CreatorPickerButton = ({ isOpen, onToggle }: CreatorPickerButtonPro
 }
 
 /**
- * Block unrolling in height, its rule included
+ * Block unrolling in height
  * @param {boolean} isOpen - Block is shown
  * @param {ReactNode} children - Block content
  * @return {JSX.Element}
@@ -61,8 +61,7 @@ export interface CreatorViewPanelProps {
 }
 
 /**
- * Creator on screen: the list unrolls above the account row, once one is chosen the view line
- * stays there under a rule
+ * Creator list above account row
  * @param {ViewContext} viewContext - View resolved server-side
  * @param {boolean} isOpen - List is unrolled
  * @param {() => void} onClose - Fold after a pick

@@ -33,7 +33,7 @@ export const askWho: ScenarioStep = async () => ({
 })
 
 /**
- * Candidate picked, on to what changes
+ * Candidate picked
  * @param {Found} found - Candidate
  * @return {ScenarioMove} - Move to the menu
  */
@@ -45,7 +45,7 @@ const picked = (found: { candidateId: string; name: string }): ScenarioMove => (
 })
 
 /**
- * Search the words, one hit goes straight on
+ * Search the words
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
  * @return {Promise<ScenarioMove>} - Next move
@@ -82,7 +82,7 @@ export const whoAnswer: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * One of the hits, or another search
+ * One of the hits
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Choice
  * @return {Promise<ScenarioMove>} - Next move
@@ -94,7 +94,7 @@ export const whoPick: ScenarioStep = async (context, answer) =>
     : picked({ candidateId: answer.value, name: answer.label })
 
 /**
- * What can change, the likely ones first & each with its current value
+ * What can change
  * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Menu
  */
@@ -126,7 +126,7 @@ const propertyChoices = async (id: string): Promise<ScenarioChoice[]> => {
   const isPast =
     Boolean(candidate.interviewAt) && Date.parse(candidate.interviewAt ?? '') < Date.now()
 
-  // After the interview, the presence & the column matter most
+  // After the interview
   const likely = isPast
     ? [attended, outcome, interview, recruiters]
     : [interview, recruiters, outcome, ...(candidate.interviewAt ? [attended] : [])]
@@ -150,7 +150,7 @@ export const menu: ScenarioStep = async (context) => {
 }
 
 /**
- * On the file, Memora offers to update before anything is said
+ * On the file
  * @return {Promise<ScenarioMove>} - Oui or non
  */
 
@@ -160,7 +160,7 @@ export const fileOffer: ScenarioStep = fileOfferStep(COPY.fileAsk)
  * Oui lists the properties to tick
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Oui or non
- * @return {Promise<ScenarioMove>} - Properties, or a goodbye
+ * @return {Promise<ScenarioMove>} - Properties
  */
 
 export const fileAnswer: ScenarioStep = async (context, answer) =>
@@ -173,18 +173,18 @@ export const fileAnswer: ScenarioStep = async (context, answer) =>
     : { say: [COPY.fileNo] }
 
 /**
- * The ticked properties become a queue, asked one after the other
+ * The ticked properties become a queue
  * @param {ScenarioContext} context - Member & data
- * @param {ScenarioAnswer | null} answer - Properties, comma separated
+ * @param {ScenarioAnswer | null} answer - Properties
  * @return {Promise<ScenarioMove>} - First of the queue
  */
 
 export const fileProps: ScenarioStep = filePropsStep(COPY.fileGo)
 
 /**
- * Next property of the queue, or the end
+ * Next property of the queue
  * @param {ScenarioContext} context - Member & data
- * @return {Promise<ScenarioMove>} - Its question, or the end
+ * @return {Promise<ScenarioMove>} - Its question
  */
 
 export const nextProp: ScenarioStep = async (context) => {
@@ -208,7 +208,7 @@ const WAYS: Record<string, { next: string; data?: Record<string, string> }> = {
 }
 
 /**
- * Go to the property picked, or finish
+ * Go to the property picked
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Property
  * @return {Promise<ScenarioMove>} - Next move

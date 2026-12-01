@@ -3,13 +3,13 @@
 import { useId } from 'react'
 import type { ReactNode } from 'react'
 
-// Dark navy outline, like the game's chunky borders
+// Dark navy outline
 const INK = 'var(--play-glyph-ink)'
 
-// Raised height of a face over its lip
+// Raised face height over lip
 const LIFT = 2
 
-// One material, one accent: ivory pieces, rose details, a touch of gold
+// One material
 const IVORY = { face: 'var(--play-glyph-ivory)', lip: 'var(--play-glyph-ivory-lip)' }
 const ROSE = { face: 'var(--play-glyph-rose)', lip: 'var(--play-glyph-rose-lip)' }
 const GOLD = { face: 'var(--play-glyph-gold)', lip: 'var(--play-glyph-gold-lip)' }
@@ -17,24 +17,24 @@ const GOLD = { face: 'var(--play-glyph-gold)', lip: 'var(--play-glyph-gold-lip)'
 export type PlayTabGlyphName =
   'group' | 'feed' | 'home' | 'quests' | 'live' | 'online' | 'ranking' | 'stats' | 'trophies'
 
-// Header keys, same style
+// Header keys
 export type PlayKeyGlyphName = 'online' | 'live' | 'bell' | 'settings'
 
 /**
- * Chunk props, one raised piece
+ * Chunk props
  * @typedef {Object} ChunkProps
  */
 
 interface ChunkProps {
   d: string
-  // Face colour & the darker lip under it
+  // Face colour & darker lip
   face: string
   lip: string
   border?: number
 }
 
 /**
- * Raised piece: thick border, solid lip below, bright face above
+ * Raised piece lip & face
  * @param {ChunkProps} props - Shape
  * @return {JSX.Element}
  */
@@ -79,7 +79,7 @@ const Gleam = ({ d }: { d: string }) => (
   />
 )
 
-// Round dot as a path, for Chunk
+// Round dot as a path
 const dot = (cx: number, cy: number, r: number) =>
   `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0z`
 
@@ -111,7 +111,7 @@ const Feed = () => (
   </>
 )
 
-// Game pad, tinted per use
+// Game pad
 const Pad = ({ face, lip }: { face: string; lip: string }) => (
   <>
     <Chunk
@@ -127,7 +127,7 @@ const Pad = ({ face, lip }: { face: string; lip: string }) => (
 
 const Home = () => <Pad {...IVORY} />
 
-// Board pawn in violet on an ivory base
+// Board pawn violet on ivory
 const Live = () => (
   <>
     <Chunk d="M12 42v-3c0-3 2-5 5-5h14c3 0 5 2 5 5v3z" {...IVORY} />
@@ -142,7 +142,7 @@ const Live = () => (
   </>
 )
 
-// Three players, the front one in violet
+// Three players
 const Online = () => (
   <>
     <Chunk d={dot(12, 17, 5)} {...IVORY} border={3} />
@@ -196,7 +196,7 @@ const Ranking = () => (
   </>
 )
 
-// Gold medal hanging from a violet ribbon
+// Gold medal on violet ribbon
 const Trophies = () => (
   <>
     <Chunk d="M13 5h9l4 14h-9z" {...ROSE} border={3} />
@@ -210,7 +210,7 @@ const Trophies = () => (
   </>
 )
 
-// Podium of three steps, winner in violet
+// Podium of three steps
 const Stats = () => (
   <>
     <Chunk d="M4 25h10v16H4z" {...IVORY} border={3.6} />
@@ -255,7 +255,7 @@ const ART: Record<PlayTabGlyphName | PlayKeyGlyphName, () => ReactNode> = {
 }
 
 /**
- * Tab sprite of Play: chunky raised pieces on a dark border
+ * Play tab sprite pieces
  * @param {Object} props - Glyph
  * @param {PlayTabGlyphName | PlayKeyGlyphName} props.name - Which tab
  * @param {boolean} [props.isOn] - Open tab

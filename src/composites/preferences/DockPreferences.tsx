@@ -23,16 +23,16 @@ export interface DockPreferencesProps {
 }
 
 /**
- * Pages of the phone dock, one menu per slot
+ * Pages of the phone dock
  * @param {NavigationItem[]} candidates - Pages the member may open
- * @param {string[]} saved - Picks by slot, empty for the proposed page
+ * @param {string[]} saved - Picks by slot
  * @return {JSX.Element}
  */
 
 export const DockPreferences = ({ candidates, saved }: DockPreferencesProps) => {
   const router = useRouter()
   const { isSaving, run } = useMutation()
-  // Each slot shows the page the dock really holds, a proposed one included
+  // Slot shows the real dock page
   const [picks, setPicks] = useState(() => {
     const shown = resolveDock(saved, candidates, APPLICATION_SETTINGS.dockSlots)
 
@@ -42,12 +42,12 @@ export const DockPreferences = ({ candidates, saved }: DockPreferencesProps) => 
     )
   })
 
-  // Phone follows the picks, saved or not
+  // Phone follows the picks
   const { left, right } = splitDock(resolveDock(picks, candidates, APPLICATION_SETTINGS.dockSlots))
 
   const options = candidates.map((item) => ({ value: item.href, label: item.label }))
 
-  // A page picked twice leaves its first slot
+  // Page picked twice leaves first slot
   const pick = async (slot: number, href: string) => {
     const next = picks.map((current, index) =>
       index === slot ? href : current === href && href ? '' : current

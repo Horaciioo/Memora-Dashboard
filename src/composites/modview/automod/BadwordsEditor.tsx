@@ -11,7 +11,7 @@ import { MODVIEW_TERMS, OFFENSE_SHEET } from '@/declarations/ui/variants'
 import type { ModBadword } from '@/types/live/preferences'
 
 /**
- * The moderator's own badwords: colour in the queue, optional suggestion
+ * Moderator badwords colour
  * @return {JSX.Element}
  */
 

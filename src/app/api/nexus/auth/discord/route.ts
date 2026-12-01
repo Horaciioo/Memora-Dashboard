@@ -23,7 +23,7 @@ export const GET = createRedirectRoute({
     const { host, caller } = await requireOwner(await getSession(), request)
     const cookieStore = await cookies()
 
-    // The password must have been given a moment ago
+    // Password given moments ago
     const pending = await findNexusSession(
       cookieStore.get(cookieName('nexusPending'))?.value,
       host,
@@ -34,7 +34,7 @@ export const GET = createRedirectRoute({
 
     await assertDiscordOpen(host.accountId, caller)
 
-    // Proof key & state of this attempt only
+    // Proof key & state of attempt
     const handshake = createHandshake()
     cookieStore.set(cookieName('nexusVerifier'), packHandshake(handshake), {
       httpOnly: true,

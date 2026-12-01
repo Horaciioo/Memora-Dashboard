@@ -8,7 +8,7 @@ import { PLAY_GROUP } from '@/declarations/ui/variants'
 import type { PlayGroupInvitationView } from '@/types/games/play/group'
 
 /**
- * Calls into a group waiting for the viewer
+ * Calls waiting for viewer
  * @param {Object} props - Invitations
  * @param {PlayGroupInvitationView[]} props.invitations - Calls
  * @return {JSX.Element | null}

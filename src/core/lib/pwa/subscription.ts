@@ -1,7 +1,7 @@
 import type { PushSubscriptionInput } from '@/types/system/push'
 
 /**
- * Body the server expects from a browser subscription
+ * Body expected from browser subscription
  * @param {PushSubscription} subscription - Browser subscription
  * @return {PushSubscriptionInput} - Endpoint & keys
  */

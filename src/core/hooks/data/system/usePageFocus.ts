@@ -8,7 +8,7 @@ import type { ScenarioId } from '@/types/organisation/scenario'
 /**
  * Record a page is about
  * @typedef {Object} PageFocus
- * @property {ScenarioId} kind - Record kind, also the guided talk it opens
+ * @property {ScenarioId} kind - Record kind
  * @property {string} id - Record identifier
  * @property {string} label - Display name
  * @property {string} [entry] - Way into the guided talk
@@ -22,8 +22,8 @@ export interface PageFocus {
 }
 
 /**
- * Tells Memora what the page is about, she opens the talk herself & reads « it » as this record
- * @param {PageFocus | null} focus - Record on screen, null when nothing can be done on it
+ * Tells Memora what page is about
+ * @param {PageFocus | null} focus - Record on screen
  * @return {void}
  */
 

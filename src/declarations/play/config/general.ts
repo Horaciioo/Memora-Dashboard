@@ -2,7 +2,7 @@ import type { PlayConfigView } from '@/types/games/play/admin'
 import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * Bounds of the settings the admins steer
+ * Bounds of admin settings
  * @type {Record<string, number>}
  */
 
@@ -31,7 +31,7 @@ export const PLAY_CONFIG_DEFAULTS: PlayConfigView = {
 }
 
 /**
- * Copy of the admin pages for games, boosts & settings
+ * Copy of game admin pages
  * @type {Record<string, string>}
  */
 

@@ -11,18 +11,18 @@ export interface PlayOnlyProps {
   children: ReactNode
 }
 
-// Nothing to subscribe to: only the server & hydration answer differently
+// Nothing to subscribe only server answers
 const noSubscription = () => () => undefined
 
 /**
- * Content for one screen kind: both sit in the first paint, hidden by CSS, then the other one leaves the DOM
+ * One screen kind in first paint
  * @param {PlayOnlyProps} props - Screen & content
  * @return {JSX.Element | null}
  */
 
 export const PlayOnly = ({ on, children }: PlayOnlyProps) => {
   const isPhone = useIsMobileShell()
-  // The server cannot tell the screen, so CSS leads until hydration is done
+  // The server cannot tell the screen
   const isReady = useSyncExternalStore(
     noSubscription,
     () => true,

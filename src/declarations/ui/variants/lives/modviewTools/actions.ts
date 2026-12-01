@@ -19,17 +19,17 @@ export const MODVIEW_ACTION_EDITOR = {
   preview:
     'rounded-[var(--radius-lg)] border border-[var(--glass-thick-line)] bg-[var(--twitch-head)] p-4 shadow-[var(--glass-thick-shadow)]',
   toolbar: 'flex flex-wrap items-center gap-2',
-  // Phone: the three buttons share one line
+  // Phone three buttons one line
   tools:
     'flex w-full items-center justify-between gap-1 whitespace-nowrap sm:justify-end sm:gap-2 [&>button]:min-w-0 [&>button]:px-2 sm:[&>button]:px-3',
-  // Glass over the glow, tone only on the tile
+  // Glass over the glow
   card: 'glass-thick flex flex-col gap-3 rounded-[var(--radius-lg)] border p-4',
   tile: 'flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[color-mix(in_srgb,var(--tone)_18%,transparent)] text-[var(--tone)]',
   tileIcon: 'h-6 w-6 shrink-0',
-  // Glyph alone, in the tone of its kind
+  // Glyph alone
   glyph: 'h-6 w-6 shrink-0 text-[var(--tone)]',
   glyphOff: 'opacity-40',
-  // Dashed box closing the list, as the other add boxes
+  // Dashed box closing the list
   newBox:
     'flex w-full items-center justify-center gap-2 rounded-[var(--radius-lg)] border-2 border-dashed border-[var(--color-border-strong)] py-4 text-sm font-bold text-[var(--color-ink-subtle)] enabled:hover:bg-[var(--color-hover)] disabled:opacity-50',
   dragging: 'opacity-40',
@@ -68,7 +68,7 @@ export const MODVIEW_CHAT_BUTTONS = {
   button:
     'flex h-8 min-w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-2 text-sm font-bold whitespace-nowrap text-[color-mix(in_oklab,var(--tone,var(--color-ink))_70%,var(--color-ink))] enabled:hover:bg-[var(--color-hover)] disabled:cursor-not-allowed disabled:opacity-40 max-sm:h-11 max-sm:min-w-11',
   icon: 'h-4 w-4 shrink-0',
-  // A finger drags, never scrolls
+  // A finger drags
   grip: 'touch-none',
   // Scroll stays while rows swap
   list: '[overflow-anchor:none]',

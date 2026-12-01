@@ -16,7 +16,7 @@ export const POST = createProtectedRoute({
     const bucket = typeof raw.bucket === 'string' ? raw.bucket : ''
     if (!STORAGE_BUCKETS.has(bucket)) throw invalidInput([], FILE_COPY.unknownBucket)
 
-    // A bucket may demand a permission on top of a session
+    // Bucket may demand a permission
     const { writePermission, ownRoute } = STORAGE_BUCKETS.get(bucket)
     if (ownRoute || (writePermission && !access.can(writePermission))) throw forbidden()
 

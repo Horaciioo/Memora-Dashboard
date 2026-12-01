@@ -17,7 +17,7 @@ import { ROUTES } from '@/declarations/navigation'
 import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 
 /**
- * Juniors of the session, under the outcome each one reached
+ * Juniors of the session
  * @return {JSX.Element}
  */
 
@@ -26,7 +26,7 @@ export const JuniorsTab = () => {
   const { detail, session, can, hasCandidates, juniorForm, juniorMenu, openJunior } =
     useSessionState()
 
-  // One heading per outcome, where the junior stands on the right
+  // One heading per outcome
   const groups: RowListGroup[] = ACADEMY_JUNIOR_STATUS_REGISTRY.keys
     .map((status) => ({
       id: status,
@@ -45,7 +45,7 @@ export const JuniorsTab = () => {
     }))
     .filter((group) => group.items.length > 0)
 
-  // Accepted, no file yet
+  // Accepted
   if (detail.awaiting.length > 0) {
     groups.push({
       id: 'awaiting',

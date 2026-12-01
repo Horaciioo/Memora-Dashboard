@@ -5,7 +5,7 @@ import { CalendarKinds, EventVisibilities } from '@/utils/constants/organisation
 import type { CalendarKindName } from '@/utils/constants/organisation/workflow'
 
 /**
- * Turn parsed values into an entry payload
+ * Parsed values as entry payload
  * @param {FormValues} values - Parsed body
  * @return {object} - Database payload
  */

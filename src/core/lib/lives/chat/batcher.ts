@@ -17,7 +17,7 @@ export interface BatcherOptions<T> {
 }
 
 /**
- * Gather items then write them by batches
+ * Gather items then write batches
  * @param {BatcherOptions<T>} options - Batcher options
  * @return {{ push: (item: T) => void, flush: () => Promise<void> }} - Batcher
  */

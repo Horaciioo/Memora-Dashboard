@@ -3,7 +3,7 @@ import { liveStreamOf } from '@/core/lib/lives/chat/stream'
 import { LIVE_STREAM_EVENTS, LIVE_TOPICS } from '@/declarations/lives/topics'
 import { Permissions } from '@/utils/constants/access/permissions'
 
-// Each status change reaches the browser as one event
+// Status change reaches browser once
 const openStream = liveStreamOf(
   (payload) => `event: ${LIVE_STREAM_EVENTS.status}\ndata: ${JSON.stringify(payload)}\n\n`
 )

@@ -35,7 +35,7 @@ import {
 const MAX_SETTLE_STEPS = 6
 
 /**
- * Advance the latest round by one timed phase
+ * Advance latest round by timed phase
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -52,13 +52,13 @@ const settleOnce = async (session: EngineSession): Promise<EngineStep> => {
     const closesAt = closingAt(round)
     if (now < closesAt) return { ...IDLE_STEP, deadline: closesAt }
     const reviewEndsAt = await closeRound(round.id)
-    // Closed by another settle, follow its review clock
+    // Closed by another settle
     if (!reviewEndsAt) {
       const fresh = await latestRound(session.id)
 
       return { ...IDLE_STEP, deadline: fresh?.reviewEndsAt ?? null }
     }
-    // Nothing to judge, count at once
+    // Nothing to judge
     await scoreIfJudged(session, round.id)
 
     return { changed: true, finished: false, deadline: reviewEndsAt }
@@ -69,7 +69,7 @@ const settleOnce = async (session: EngineSession): Promise<EngineStep> => {
 
     return { ...IDLE_STEP, changed: await scoreRound(session, round.id) }
   }
-  // The host is slow, the table moves on by itself
+  // The host is slow
   if (phase === BaccalaureatPhases.Scored && round.scoredAt) {
     if (round.index + 1 >= baccalaureatSettingsOf(session.settings).rounds) return IDLE_STEP
     const nextAt = nextRoundAt(round.scoredAt)
@@ -83,7 +83,7 @@ const settleOnce = async (session: EngineSession): Promise<EngineStep> => {
 }
 
 /**
- * Moment the next letter opens by itself
+ * Next letter opens by itself
  * @param {Date} scoredAt - Round counted
  * @return {Date} - Opening time
  */
@@ -91,7 +91,7 @@ const settleOnce = async (session: EngineSession): Promise<EngineStep> => {
 const nextRoundAt = (scoredAt: Date): Date => after(scoredAt, BACCALAUREAT_SETTINGS.nextSeconds)
 
 /**
- * Game over once the last round is counted
+ * Game over after last round
  * @param {EngineSession} session - Game
  * @param {boolean} changed - Something moved
  * @return {Promise<EngineStep>} - Step
@@ -104,7 +104,7 @@ const closeIfLast = async (session: EngineSession, changed: boolean): Promise<En
     roundPhase(round) === BaccalaureatPhases.Scored &&
     round.index + 1 >= baccalaureatSettingsOf(session.settings).rounds
 
-  // Next letter waits a few seconds, then opens without the host
+  // Next letter waits a few seconds
   const deadline =
     round?.scoredAt && !isLast && roundPhase(round) === BaccalaureatPhases.Scored
       ? nextRoundAt(round.scoredAt)

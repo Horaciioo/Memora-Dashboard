@@ -5,9 +5,9 @@ import { pieceRng } from '@/composites/play/naval/world/noise'
 import { blob, extrude, grow, haze, shade, sunlit } from '@/composites/play/naval/world/pen'
 
 /**
- * Starfish lying on the sand, five soft arms
+ * Starfish lying on the sand
  * @param {DecorScene} scene - Scene
- * @param {Object} star - Centre, size, colour, turn
+ * @param {Object} star - Centre
  * @return {void}
  */
 
@@ -33,9 +33,9 @@ const paintStar = (
 }
 
 /**
- * Shell: a small ribbed fan
+ * Shell ribbed fan
  * @param {DecorScene} scene - Scene
- * @param {Object} shell - Centre, size, colour, turn
+ * @param {Object} shell - Centre
  * @return {void}
  */
 
@@ -61,7 +61,7 @@ const paintShell = (
 }
 
 /**
- * Sandbar: white sand barely out of the water, starfish & shells, sparkles around it
+ * Sandbar starfish & shells
  * @param {DecorScene} scene - Scene
  * @return {void}
  */

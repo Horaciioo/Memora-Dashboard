@@ -6,7 +6,7 @@ import { PAGE_TOPICS } from '@/declarations/pages/topics'
 import type { PageStreamEvent } from '@/declarations/pages/topics'
 
 /**
- * Tell a page's readers something moved, identifiers only
+ * Tell a page's readers something moved
  * @param {string} pageId - Page
  * @param {PageStreamEvent} type - Event
  * @param {Record<string, unknown>} [detail] - Small facts
@@ -24,7 +24,7 @@ export const signalPage = async (
 }
 
 /**
- * Tell open pages to check their readers again
+ * Tell open pages recheck readers
  * @return {Promise<void>} - Sent
  */
 

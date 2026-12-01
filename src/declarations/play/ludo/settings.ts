@@ -19,7 +19,7 @@ const minPlayers = readInteger(ludo.minPlayers, {
 })
 
 /**
- * Die faces letting a pawn out, per rule
+ * Die faces letting a pawn out
  * @param {string} key - Rule key
  * @param {number[]} fallback - Default faces
  * @return {number[]} - Faces
@@ -35,7 +35,7 @@ const readFaces = (key: string, fallback: number[]): number[] => {
 }
 
 /**
- * Die faces opening the yard, per rule
+ * Die faces opening the yard
  * @type {Record<string, number[]>}
  */
 

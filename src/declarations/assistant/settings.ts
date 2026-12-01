@@ -43,7 +43,7 @@ export const ASSISTANT_SETTINGS = {
     fallback: 5,
     min: 0,
   }),
-  // Pause on the dots before a line starts to be written
+  // Pause on dots before line
   typingLeadMs: readInteger(assistant.typingLeadMs, {
     path: 'system/assistant.typingLeadMs',
     fallback: 150,
@@ -59,7 +59,7 @@ export const ASSISTANT_SETTINGS = {
     fallback: 450,
     min: 0,
   }),
-  // A drafted line is read, then wiped
+  // A drafted line is read
   eraseMsPerChar: readInteger(assistant.eraseMsPerChar, {
     path: 'system/assistant.eraseMsPerChar',
     fallback: 5,
@@ -70,7 +70,7 @@ export const ASSISTANT_SETTINGS = {
     fallback: 300,
     min: 0,
   }),
-  // A creation asked elsewhere opens on landing
+  // Creation asked elsewhere opens
   handoffSeconds: readInteger(assistant.handoffSeconds, {
     path: 'system/assistant.handoffSeconds',
     fallback: 10,
@@ -82,7 +82,7 @@ export const ASSISTANT_SETTINGS = {
     fallback: 6,
     min: 1,
   }),
-  // Proposals under Ask Memora in the palette
+  // Proposals under Ask Memora
   paletteAsks: readInteger(assistant.paletteAsks, {
     path: 'system/assistant.paletteAsks',
     fallback: 3,
@@ -99,37 +99,37 @@ export const ASSISTANT_SETTINGS = {
     fallback: 350,
     min: 0,
   }),
-  // Two reminders on a roll-call never come closer than this
+  // Roll-call reminders spacing
   remindGapMinutes: readInteger(assistant.remindGapMinutes, {
     path: 'system/assistant.remindGapMinutes',
     fallback: 30,
     min: 1,
   }),
-  // The lives asking the member are looked up this often
+  // Lives asking member looked up
   liveAskEverySeconds: readInteger(assistant.liveAskEverySeconds, {
     path: 'system/assistant.liveAskEverySeconds',
     fallback: 60,
     min: 10,
   }),
-  // The service push goes out this long before it starts
+  // Service push before start
   serviceLeadMinutes: readInteger(assistant.serviceLeadMinutes, {
     path: 'system/assistant.serviceLeadMinutes',
     fallback: 10,
     min: 1,
   }),
-  // The bubble opens for this long, the sentence is written after it
+  // The bubble opens for this long
   bubbleOpenMs: readInteger(assistant.bubbleOpenMs, {
     path: 'system/assistant.bubbleOpenMs',
     fallback: 450,
     min: 0,
   }),
-  // A bubble nobody touches folds away after this long
+  // Idle bubble folds away
   bubbleStaySeconds: readInteger(assistant.bubbleStaySeconds, {
     path: 'system/assistant.bubbleStaySeconds',
     fallback: 45,
     min: 5,
   }),
-  // The answers are read again this long after the bubble was entered
+  // Answers read again after bubble
   bubbleReloadMs: readInteger(assistant.bubbleReloadMs, {
     path: 'system/assistant.bubbleReloadMs',
     fallback: 4000,
@@ -141,19 +141,19 @@ export const ASSISTANT_SETTINGS = {
     fallback: 320,
     min: 0,
   }),
-  // The bubble grows over the page for this long before the page opens
+  // Bubble over page before opening
   bubbleExpandMs: readInteger(assistant.bubbleExpandMs, {
     path: 'system/assistant.bubbleExpandMs',
     fallback: 550,
     min: 0,
   }),
-  // A live with no planned end is taken to last this many hours
+  // Live without end lasts hours
   liveDefaultHours: readInteger(assistant.liveDefaultHours, {
     path: 'system/assistant.liveDefaultHours',
     fallback: 5,
     min: 1,
   }),
-  // A closed talk keeps its window this long
+  // Closed talk window
   closeSeconds: readInteger(assistant.closeSeconds, {
     path: 'system/assistant.closeSeconds',
     fallback: 10,

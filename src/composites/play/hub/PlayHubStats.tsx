@@ -11,7 +11,7 @@ export interface PlayHubStatsProps {
 }
 
 /**
- * Own stats of a game: rank card, figures, record
+ * Own game stats rank card
  * @param {PlayHubStatsProps} props - Totals & player
  * @return {JSX.Element}
  */

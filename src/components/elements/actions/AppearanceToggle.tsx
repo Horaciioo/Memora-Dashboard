@@ -15,7 +15,7 @@ const OPTIONS: SegmentedOption<FontScale>[] = FONT_SCALE_REGISTRY.keys.map((key)
 }))
 
 /**
- * Three-way switch for the text size preference
+ * Three-way text size switch
  * @return {JSX.Element}
  */
 

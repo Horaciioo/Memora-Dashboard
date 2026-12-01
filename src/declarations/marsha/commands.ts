@@ -23,7 +23,7 @@ export interface MarshaArgument {
  * @property {MarshaArgument[]} args - Arguments
  * @property {string[]} examples - Ready-made uses
  * @property {string[]} notes - What happens
- * @property {boolean} [presence] - The member must be on the server
+ * @property {boolean} [presence] - Member must be on server
  */
 
 export interface MarshaCommand {
@@ -37,7 +37,7 @@ export interface MarshaCommand {
 }
 
 /**
- * Commands grouped the way the team uses them
+ * Commands grouped by team use
  * @typedef {Object} MarshaCategory
  * @property {string} key - Anchor
  * @property {string} label - Heading
@@ -505,7 +505,7 @@ export interface MarshaRule {
 }
 
 /**
- * Rules of the team for every Marsha command
+ * Team rules for Marsha commands
  * @type {readonly MarshaRule[]}
  */
 

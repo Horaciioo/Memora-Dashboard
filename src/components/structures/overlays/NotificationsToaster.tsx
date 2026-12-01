@@ -14,7 +14,7 @@ import { APP_ASSETS } from '@/declarations/app'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
 
-// Horizontal drag past this many pixels dismisses the toast instead of snapping back
+// Horizontal drag past pixels dismisses toast
 const SWIPE_DISMISS_PX = 80
 
 /**
@@ -95,7 +95,7 @@ const Toast = ({
   }, [notification.id, onMeasure])
 
   const startDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
-    // Capturing the pointer would swallow the click on the close button
+    // Pointer capture would eat close click
     if ((event.target as HTMLElement).closest('button')) return
 
     startXRef.current = event.clientX
@@ -192,7 +192,7 @@ const Toast = ({
 }
 
 /**
- * Toast pile: newest in front
+ * Toast pile with newest in front
  * @return {JSX.Element | null}
  */
 

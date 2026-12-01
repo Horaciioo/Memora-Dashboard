@@ -4,7 +4,7 @@ import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 import { LUDO_BANNER } from '@/declarations/play/ludo/banner'
 
 /**
- * Game card of Ludo, the lacquered board with its pawns & die
+ * Game card of Ludo
  * @param {object} props - Frame
  * @return {JSX.Element}
  */

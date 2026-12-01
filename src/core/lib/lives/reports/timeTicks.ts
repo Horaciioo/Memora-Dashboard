@@ -14,9 +14,9 @@ export interface TimeTick {
 }
 
 /**
- * Round-hour marks inside a span, spaced so they never crowd
- * @param {number} start - Span start, epoch ms
- * @param {number} end - Span end, epoch ms
+ * Round-hour marks inside a span
+ * @param {number} start - Span start
+ * @param {number} end - Span end
  * @return {TimeTick[]} - Marks left to right
  */
 

@@ -10,7 +10,7 @@ import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import type { AccountActivationView } from '@/types/organisation/recruitment'
 
 /**
- * Where the accounts of a campaign stand
+ * Where campaign accounts stand
  * @param {string} recruitmentSessionId - Campaign identifier
  * @return {Promise<AccountActivationView>} - Activation state
  */
@@ -37,7 +37,7 @@ export const readActivation = async (
 }
 
 /**
- * Open the account of every accepted candidate, those accepted later follow on their own
+ * Open account of each candidate
  * @param {string} recruitmentSessionId - Campaign identifier
  * @param {AccessScope} scope - Creator perimeter
  * @return {Promise<AccountActivationView>} - Activation state
@@ -50,7 +50,7 @@ export const activateAccounts = async (
   const session = await reachableSession(recruitmentSessionId, scope)
   if (!session.academySessionId) throw conflict(ACCOUNT_ACTIVATION_COPY.noPromotion)
 
-  // Marked first, so a candidate accepted while this runs is admitted too
+  // Marked first
   await prisma.recruitmentSession.updateMany({
     where: { id: recruitmentSessionId, accountsActivatedAt: null },
     data: { accountsActivatedAt: new Date() },
@@ -61,7 +61,7 @@ export const activateAccounts = async (
     throw conflict(RECRUITMENT_COPY.closeFailed.replace('{names}', failed.join(', ')))
   }
 
-  // The step that opens the accounts is cleared by the act itself
+  // Step opening accounts cleared by act
   await prisma.recruitmentStep.updateMany({
     where: { sessionId: recruitmentSessionId, emitsInvite: true, doneAt: null },
     data: { doneAt: new Date() },

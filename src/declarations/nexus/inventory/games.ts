@@ -2,7 +2,7 @@ import { PlayGames } from '@/utils/constants/games/play'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Powers an owner may use on a game
+ * Powers an owner may use
  * @type {readonly string[]}
  */
 
@@ -35,7 +35,7 @@ export interface GameEntry {
 }
 
 /**
- * Every game, with its history models
+ * Every game
  * @type {Record<PlayGameName, GameEntry>}
  */
 

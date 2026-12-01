@@ -6,13 +6,13 @@ import { pieceRng } from '@/composites/play/naval/world/noise'
 import { blob, extrude, haze, mix, shade, shift, sunlit } from '@/composites/play/naval/world/pen'
 import type { Lift } from '@/composites/play/naval/world/pen'
 
-// Terraces of the cone, base to crater
+// Terraces of the cone
 const TIERS = 9
 // Lava streams down the flank
 const STREAMS = 4
 
 /**
- * Point on the flank at a share of the way down
+ * Flank point down the way
  * @param {DecorScene} scene - Scene
  * @param {Object} path - Stream
  * @return {[number, number]} - Point
@@ -30,7 +30,7 @@ const flankAt = (
 }
 
 /**
- * Lava streams: a glowing wide stroke
+ * Lava wide glowing stroke
  * @param {DecorScene} scene - Scene
  * @param {Object} cone - Radius & height
  * @return {void}
@@ -75,7 +75,7 @@ const paintLava = (
 }
 
 /**
- * Crater: dark rim, molten heart, glow & embers
+ * Crater dark rim molten heart
  * @param {DecorScene} scene - Scene
  * @param {Object} crater - Top & size
  * @return {void}
@@ -114,7 +114,7 @@ const paintCrater = (
 }
 
 /**
- * Volcano in its corner: terraced cone of black rock to grey ash, lava down the grid side, a lit plume blown away
+ * Volcano corner terraced cone
  * @param {DecorScene} scene - Scene
  * @return {void}
  */
@@ -122,7 +122,7 @@ const paintCrater = (
 export const paintVolcano: DecorPainter = (scene) => {
   const { pen, board, look, place, piece, seed } = scene
   const { land, water, sun } = look
-  // Room to the grid corner, the cone never reaches it
+  // Room to the grid corner
   const radius = place.room * 0.62 * piece.scale
   const height = radius * 0.9
   const base = blob({ x: place.x, y: place.y, rx: radius, ry: radius * 0.8, seed, rough: 0.3 })
@@ -171,7 +171,7 @@ export const paintVolcano: DecorPainter = (scene) => {
   paintLava(scene, { radius, height })
   const top: [number, number] = [place.x + lifted[0], place.y + lifted[1]]
   paintCrater(scene, { top, radius: radius * 0.14 })
-  // Plume blown off the board, never over the grid
+  // Plume blown off the board
   const away = Math.atan2(place.y - board.height / 2, place.x - board.width / 2)
   paintSmoke(pen, {
     x: top[0],

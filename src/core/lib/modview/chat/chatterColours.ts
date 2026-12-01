@@ -3,7 +3,7 @@ import type { ModViewState } from '@/types/live/modview'
 import { chatColour } from '@/utils/format/visual/chatColour'
 
 /**
- * Name colour of a chatter by id or login
+ * Chatter name colour by id
  * @param {ChatMessage[]} messages - Chat on screen
  * @param {ModViewState['community']} community - Community groups
  * @return {(id: string | null | undefined, name: string | null) => string | undefined} - Lookup

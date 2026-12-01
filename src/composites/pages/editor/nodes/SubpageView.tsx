@@ -12,7 +12,7 @@ import { PAGE_BLOCK_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Link card to a child page, closed pages stay unnamed
+ * Link card to a child page
  * @param {ReactNodeViewProps} props - Node view props
  * @return {JSX.Element}
  */

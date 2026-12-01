@@ -27,7 +27,7 @@ export interface BilanLogProps {
 const EVERYONE = ''
 
 /**
- * Full log of the live, filtered by moderator
+ * Full log of the live
  * @param {LiveLogLine[]} log - Lines
  * @param {LiveReport['moderators']} moderators - Moderators
  * @return {JSX.Element}

@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import type { CourseContext } from '@/types/training/courses'
 
-// Context of a course read without the database
+// Course read without database
 export const EMPTY_COURSE_CONTEXT: CourseContext = {
   ladder: { admins: [], responsables: [] },
   livecon: [],
@@ -16,7 +16,7 @@ export const EMPTY_COURSE_CONTEXT: CourseContext = {
 const Context = createContext<CourseContext>(EMPTY_COURSE_CONTEXT)
 
 /**
- * Hand the course context to every block
+ * Course context to every block
  * @param {Object} props - Provider props
  * @param {CourseContext} props.value - Context read server-side
  * @param {ReactNode} props.children - Course

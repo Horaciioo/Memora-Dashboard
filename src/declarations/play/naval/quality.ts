@@ -48,7 +48,7 @@ const deviceRule = (key: keyof NavalDeviceRules): number =>
   readNumber(device[key], { path: `play/naval.quality.device.${key}`, fallback: 0, min: 0 })
 
 /**
- * Effect tiers, auto pick & slow-frame rule
+ * Effect tiers
  * @type {Object}
  */
 
@@ -65,9 +65,9 @@ export const NAVAL_QUALITY = {
     minimalCores: deviceRule('minimalCores'),
     minimalMemoryGb: deviceRule('minimalMemoryGb'),
   } satisfies NavalDeviceRules,
-  // Idle paint rate of the leanest tier
+  // Idle paint rate of leanest tier
   ecoFps: readInteger(quality.ecoFps, { path: 'play/naval.quality.ecoFps', fallback: 15, min: 1 }),
-  // Frames slower than this for that long drop a tier
+  // Slow frames drop a tier
   slow: {
     slowFrameMs: readNumber(quality.slowFrameMs, {
       path: 'play/naval.quality.slowFrameMs',

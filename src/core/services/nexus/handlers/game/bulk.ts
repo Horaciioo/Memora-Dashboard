@@ -22,7 +22,7 @@ const idsOf = (value: unknown): string[] =>
 const give: NexusHandler = async (context) => {
   const ids = idsOf(context.args.ids)
   const isEveryone = context.args.everyone === true
-  // Everyone is named, never implied
+  // Everyone is named
   if (!ids.length && !isEveryone) {
     throw invalidInput([{ field: 'ids', message: PLAY_ERRORS.invalidSettings }])
   }
@@ -48,7 +48,7 @@ const reset: NexusHandler = async (context) => {
 }
 
 /**
- * Bulk XP gestures of the game module
+ * Bulk XP gestures of game module
  * @type {Record<string, NexusHandler>}
  */
 

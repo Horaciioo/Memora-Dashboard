@@ -9,17 +9,17 @@ export type AddTileKind = keyof typeof ADD_ROW_STYLES.tiles
 export interface AddRowProps {
   label: string
   disabled?: boolean
-  // Stacks the glyph above the label, sized like the card it sits beside
+  // Stacks the glyph above the label
   tile?: AddTileKind
   className?: string
   onClick: () => void
 }
 
 /**
- * Dashed creation row closing a non empty collection
+ * Dashed creation row after a collection
  * @param {string} label - Creation label
  * @param {boolean} [disabled] - Member may not write
- * @param {AddTileKind} [tile] - Stacks glyph above label, sized like the sibling card
+ * @param {AddTileKind} [tile] - Stacks glyph above label
  * @param {string} [className] - Extra classes merged onto the button
  * @param {() => void} onClick - Creation handler
  * @return {JSX.Element}

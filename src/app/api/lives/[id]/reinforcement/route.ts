@@ -37,7 +37,7 @@ export const POST = createProtectedRoute({
       summary: String(accountIds.length),
     })
 
-    // A null answer reads as a failure client side
+    // Null answer reads as failure
     return { added: accountIds.length }
   },
 })

@@ -10,11 +10,11 @@ import { useReveal } from '@/composites/play/golf/scene/obstacles/useReveal'
 import type { GolfPaint } from '@/composites/play/golf/scene/decor/paint'
 import type { GolfBlock, GolfMotion } from '@/core/lib/play/golf'
 
-// Rise of a revealed block, ms
+// Rise of a revealed block
 const RISE_MS = 320
 
 /**
- * Block that pops out of the unseen floor once a ball comes close
+ * Block pops once ball close
  * @param {Object} props - Block & colours
  * @param {GolfBlock} props.block - Hidden block
  * @param {GolfPaint} props.paint - Colours

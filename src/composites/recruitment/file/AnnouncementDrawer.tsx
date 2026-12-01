@@ -26,7 +26,7 @@ import { toRaw } from '@/utils/format/domains/discord'
 
 export interface AnnouncementDrawerProps {
   open: boolean
-  // Wording as typed, names instead of numbers
+  // Wording as typed
   text: string
   isModified: boolean
   withImage: boolean
@@ -43,7 +43,7 @@ export interface AnnouncementDrawerProps {
 }
 
 /**
- * Announcement to edit, preview & copy
+ * Announcement to edit
  * @param {AnnouncementDrawerProps} props - Wording & week
  * @return {JSX.Element}
  */
@@ -72,7 +72,7 @@ export const AnnouncementDrawer = ({
   const raw = toRaw(text, entries)
   const unknown = unknownTokens(text, entries)
 
-  // A clipboard hands one thing to Discord, so the wording goes first & the picture second
+  // Clipboard hands one thing to Discord
   const copyImage = async () => {
     try {
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': renderPlanningPng(plan) })])

@@ -10,13 +10,13 @@ import { HOUR_MS, MINUTE_MS } from '@/utils/constants/time'
 export type LiveAccess = 'open' | 'early' | 'over'
 
 /**
- * Where a live stands for someone who wants in: the planned end is only approximate, so only the start & the status count
+ * Where live stands for joiners
  * @param {Object} live - Live coordinates
  * @param {LiveStatusName} live.status - Live status
  * @param {Date} live.plannedStartAt - Planned start
  * @param {Date} now - Current moment
- * @param {number} prepMinutes - Minutes open before the start to get ready
- * @return {LiveAccess} - Open, not yet, or over
+ * @param {number} prepMinutes - Minutes open before start
+ * @return {LiveAccess} - Open
  */
 
 export const liveAccess = (
@@ -31,12 +31,12 @@ export const liveAccess = (
 }
 
 /**
- * Whether a closed live may be put back, closed not long ago
+ * Whether closed live may come back
  * @param {Object} live - Live coordinates
  * @param {LiveStatusName} live.status - Live status
  * @param {Date | null} live.endedAt - Closing moment
  * @param {Date} now - Current moment
- * @param {number} recentHours - Hours a closed live stays on the board
+ * @param {number} recentHours - Hours a closed live stays shown
  * @return {boolean} - Can be reopened
  */
 

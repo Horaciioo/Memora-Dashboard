@@ -13,7 +13,7 @@ import { cn } from '@/utils/classnames'
 export interface CreatorPickerProps {
   creators: CreatorLead[]
   activeYoutuberId: string | null
-  // A sheet has room for a heading
+  // Sheet has room for heading
   labelled?: boolean
   // Sits beside the heading
   labelSlot?: ReactNode

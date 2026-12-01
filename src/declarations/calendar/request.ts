@@ -3,7 +3,7 @@ import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import type { FieldDefinition } from '@/types/content/forms'
 
 /**
- * Declarations of the meeting request a moderator sends to their responsables
+ * Meeting request declarations
  * @type {FieldDefinition[]}
  */
 

@@ -17,9 +17,9 @@ import { sessionTitle } from '@/utils/format/domains/academy'
  * Filters of the Academy history
  * @typedef {Object} AcademyHistoryQuery
  * @property {string} search - Junior name
- * @property {string} status - Session phase wanted, empty for all
- * @property {string} juniorStatus - Junior outcome wanted, empty for all
- * @property {string} referentId - Referent wanted, empty for all
+ * @property {string} status - Session phase wanted
+ * @property {string} juniorStatus - Junior outcome wanted
+ * @property {string} referentId - Referent wanted
  * @property {number} page - Page index
  */
 
@@ -32,10 +32,10 @@ export interface AcademyHistoryQuery {
 }
 
 /**
- * Read one page of the sessions with the juniors that went through them
+ * Read sessions page with juniors
  * @param {AcademyScope} scope - Perimeter
  * @param {AcademyHistoryQuery} query - Filters & page
- * @return {Promise<AcademyHistoryPage>} - Sessions, with the referents on the first page
+ * @return {Promise<AcademyHistoryPage>} - Sessions
  */
 
 export const readAcademyHistory = async (

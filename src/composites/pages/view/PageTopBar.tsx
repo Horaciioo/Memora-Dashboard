@@ -27,8 +27,8 @@ export interface PageTopBarProps {
 }
 
 /**
- * Banner bar of a page: who is here, save state, share, link
- * @param {PageTopBarProps} props - Page, sync & presence
+ * Page banner save & share
+ * @param {PageTopBarProps} props - Page
  * @return {JSX.Element | null}
  */
 

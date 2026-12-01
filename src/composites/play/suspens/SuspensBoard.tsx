@@ -24,14 +24,14 @@ import { SECOND_MS } from '@/utils/constants/time'
 export interface SuspensBoardProps {
   sessionId: string
   board: SuspensBoardView
-  // Every seat, with its face
+  // Every seat
   faces: { accountId: string; name: string; avatarUrl: string | null }[]
   viewerId: string
   isSeated: boolean
 }
 
 /**
- * Suspens screen: the gallows beside the word, the keys or the setter's field, live
+ * Suspens screen gallows & keys
  * @param {SuspensBoardProps} props - Board & table
  * @return {JSX.Element}
  */
@@ -97,7 +97,7 @@ export const SuspensBoard = ({
         isSeated={isSeated}
         isReveal={Boolean(board.reveal)}
         clock={{
-          // New turn, new bar
+          // New turn
           key: `clock-${board.round}-${board.turnNo}-${board.phase}`,
           startsAt: start,
           endsAt: isPicking ? board.pickEndsAt : (board.turnEndsAt ?? board.pickEndsAt),

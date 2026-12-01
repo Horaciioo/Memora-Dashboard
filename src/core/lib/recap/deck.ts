@@ -13,7 +13,7 @@ import type { Recap, RecapThread } from '@/types/organisation/recap'
  * @property {string} key - Thread key
  * @property {RecapChapterName} chapter - Chapter it belongs to
  * @property {RecapThread} thread - What moved
- * @property {boolean} isAbsences - The absences waiting for the member's word
+ * @property {boolean} isAbsences - Absences waiting for member word
  */
 
 export interface DeckCard {
@@ -24,7 +24,7 @@ export interface DeckCard {
 }
 
 /**
- * Cards still to handle, what asks for the member first, what was skipped last
+ * Cards still to handle
  * @param {Recap | null} recap - Recap on screen
  * @param {string[]} done - Threads handled
  * @param {string[]} skipped - Threads put at the bottom
@@ -61,7 +61,7 @@ export const cardsOf = (recap: Recap | null, done: string[], skipped: string[]):
 }
 
 /**
- * Where the guide takes the member for a card, & which record it lights
+ * Where guide takes member for card
  * @param {DeckCard} card - Card
  * @return {{ href: string, record: string | null }} - Page & record route
  */

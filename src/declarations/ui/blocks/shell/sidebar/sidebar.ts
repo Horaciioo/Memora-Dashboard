@@ -6,13 +6,13 @@ import { EMPTY_VALUE, PROPERTY_LABEL } from '@/declarations/ui/variants/controls
  */
 
 export const RAIL_POPOVER = {
-  // Dims the page so the box stands out
+  // Dims page behind box
   scrim: 'overlay-enter fixed inset-0 z-[65] bg-[var(--color-scrim)]/40',
   panel:
     'rail-reset surface-enter fixed bottom-6 left-[calc(var(--shell-sidebar-w)+1.5rem)] z-[70] flex max-h-[calc(100dvh-3rem)] flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] glass-panel shadow-[var(--shadow-lg)]',
-  // Lifted off the page by a layered shadow alone, no outline
+  // Lifted by layered shadow alone
   bell: 'w-[26rem] max-w-[calc(100vw-var(--shell-sidebar-w)-3rem)] border-transparent! shadow-[var(--shadow-lifted)]!',
-  // Wide, not tall
+  // Wide
   account: 'w-[26rem] max-w-[calc(100vw-var(--shell-sidebar-w)-3rem)]',
   // Glyph above the title
   head: 'relative flex shrink-0 flex-col items-center gap-1.5 border-b border-[var(--color-border)] px-4 pt-5 pb-4 text-center',
@@ -31,7 +31,7 @@ export const RAIL_POPOVER = {
 export const LEFT_SIDEBAR = {
   // Rail standing on the frame
   rail: 'rail-ground relative z-40 font-[family-name:var(--font-system)] hidden w-[var(--shell-sidebar-w)] shrink-0 flex-col py-3 md:fixed md:inset-y-0 md:left-0 md:flex md:transition-[width] md:duration-[var(--motion-duration-panel)] ease-[var(--motion-ease-out)] motion-reduce:transition-none print:hidden',
-  // Calendar menu or classic menu, plain buttons
+  // Calendar menu or classic menu
   viewButtons: 'flex shrink-0 gap-2 px-4 pb-3',
   viewButton:
     'flex h-8 flex-1 items-center justify-center rounded-[var(--radius-lg)] border border-transparent text-caption font-semibold text-[var(--color-ink-subtle)] transition-colors hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)]',
@@ -46,8 +46,7 @@ export const LEFT_SIDEBAR = {
   slot: 'flex min-h-0 flex-1 flex-col px-3',
   // Creator switch
   creatorRow: 'flex shrink-0 justify-center px-4 pb-3',
-  // Search bar
-  // Search folded to a glyph box, as wide as the shortcuts
+  // Search folded to glyph box
   searchGlyph:
     'glass-panel flex h-11 w-full items-center justify-center rounded-[var(--radius-lg)] border text-[var(--color-ink-subtle)] transition-colors hover:text-[var(--color-ink)]',
   // Glyph boxes under the search
@@ -55,9 +54,9 @@ export const LEFT_SIDEBAR = {
   shortcut:
     'glass-panel flex h-11 flex-1 items-center justify-center rounded-[var(--radius-lg)] border text-[var(--color-ink)] transition-colors hover:text-[var(--color-ink-subtle)]',
   shortcutActive: 'shadow-[var(--shadow-md)]',
-  // Unread note, painted in rail.css
+  // Unread note
   shortcutFresh: 'shortcut-fresh',
-  // A live is on air, painted in rail.css
+  // A live is on air
   shortcutLive: 'shortcut-live',
   shortcutIcon: 'size-5 shrink-0',
   // Pins footer down
@@ -65,7 +64,7 @@ export const LEFT_SIDEBAR = {
   navGroup: 'flex flex-col gap-2',
   navGroupLabel:
     'rail-fold group flex w-full items-center gap-1 px-3 pb-1 text-xs font-bold tracking-wide uppercase',
-  // Greyed, fading toward the baseline like the page titles
+  // Greyed
   navGroupTitle:
     'bg-gradient-to-b from-[color-mix(in_srgb,var(--color-ink-subtle)_75%,transparent)] from-30% to-[color-mix(in_srgb,var(--color-ink-subtle)_30%,transparent)] bg-clip-text text-transparent',
   navGroupChevron:
@@ -76,16 +75,16 @@ export const LEFT_SIDEBAR = {
     'group relative flex items-center gap-2.5 rounded-[var(--radius-lg)] px-3 py-1 text-sm font-medium text-[var(--color-ink)] active:bg-[var(--color-surface)]',
   navLinkActive: 'font-semibold text-[var(--color-ink)]',
   navLabel: 'rail-fold relative',
-  // A creator is on air: red text breathing a soft glow
+  // Live creator red breathing text
   navLabelLive: 'live-glow font-semibold text-[var(--color-live-400)]',
   navLiveAvatar:
     'absolute -right-1 -bottom-1 !size-7 ring-2 ring-[var(--color-surface-raised)] shadow-[var(--shadow-sm)]',
-  // Elbow joins each page opened under a destination: straight down, then a tight turn
+  // Elbow joins page under destination
   subPage:
     'relative ml-[1.375rem] pl-5 before:absolute before:top-0 before:left-0 before:h-4 before:w-3.5 before:rounded-bl-[0.5rem] before:border-b-2 before:border-l-2 before:border-[var(--color-ink-subtle)]/60',
-  // First level starts right under the destination glyph
+  // First level under destination glyph
   subPageRoot: '-mt-1.5',
-  // Siblings hang from one trunk, each with its own elbow
+  // Siblings hang from one trunk
   branches: 'relative ml-[1.375rem] flex flex-col pt-0.5',
   branch:
     'rail-branch relative pl-5 before:absolute before:top-0 before:left-0 before:h-4 before:w-3.5 before:rounded-bl-[0.5rem] before:border-b-2 before:border-l-2 before:border-[var(--color-ink-subtle)]/60 not-last:after:absolute not-last:after:top-4 not-last:after:bottom-0 not-last:after:left-0 not-last:after:border-l-2 not-last:after:border-[var(--color-ink-subtle)]/60',
@@ -95,7 +94,7 @@ export const LEFT_SIDEBAR = {
   branchAvatar: 'mr-1.5 h-4! w-4! text-[0.5rem]!',
   navIcon: 'size-[1.125rem] shrink-0 transition-colors',
   navIconActive: 'text-[var(--color-ink)]',
-  // Pulse on the live entry, bubble anchored beside it
+  // Pulse on the live entry
   livePulse: 'rail-fold relative ml-auto flex size-2.5 shrink-0',
   livePulseRing: 'live-halo absolute inset-0 rounded-full bg-[var(--color-live-400)]',
   livePulseDot: 'relative size-full rounded-full bg-[var(--color-live-400)]',
@@ -110,12 +109,12 @@ export const LEFT_SIDEBAR = {
   toolbarButton:
     'flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-md)] text-[var(--color-ink-subtle)] transition-colors hover:text-[var(--color-ink)] active:scale-95',
   toolbarIcon: 'size-[1.125rem] shrink-0',
-  // Profile box, bell on its right
+  // Profile box
   footerBox:
     'rail-footer-box glass-panel flex min-w-0 flex-1 flex-col rounded-[var(--radius-xl)] border p-1.5',
-  // Folded rail: the portrait alone, centred
+  // Folded rail portrait alone
   footerBare: 'flex min-w-0 flex-1 justify-center',
-  // Level switch heading the profile box, a rule under it
+  // Level switch heading the profile box
   footerSwitch: 'px-1 pt-1',
   footerRow: 'flex min-w-0 items-center gap-1',
   footerName: 'min-w-0 flex-1 truncate text-base font-semibold',
@@ -132,7 +131,7 @@ export const LEFT_SIDEBAR = {
 } as const
 
 /**
- * Shelf of badges under the status row
+ * Badge shelf under status row
  * @type {Record<string, string>}
  */
 

@@ -20,11 +20,11 @@ import { cn } from '@/utils/classnames'
 import { MINUTE_MS } from '@/utils/constants/time'
 import { formatClock } from '@/utils/format/domains/modview'
 
-// Lines from one author within this gap share a head
+// Same author lines share a head
 const FOLLOW_GAP_MS = 5 * MINUTE_MS
 
 /**
- * Conversation as bubbles on the page, then a floating composer with a game tray
+ * Conversation as bubbles on the page
  * @param {Object} props - Group
  * @param {PlayGroupView} props.group - Group
  * @return {JSX.Element}
@@ -36,7 +36,7 @@ export const PlayGroupChat = ({ group }: { group: PlayGroupView }) => {
   const [isTray, setTray] = useState(false)
   const endRef = useRef<HTMLDivElement | null>(null)
   const AddIcon = ICONS[isTray ? 'close' : 'add']
-  // The quest card sits after the last line sent before it was done
+  // Quest card after last line sent
   const doneAt = group.quest?.completedAt ? Date.parse(group.quest.completedAt) : null
   const cheerAt =
     doneAt === null

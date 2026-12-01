@@ -39,7 +39,7 @@ export const MODVIEW_TEAM_CHAT = {
   boxFill: 'h-full min-h-0',
   list: 'flex min-h-0 flex-1 flex-col overflow-y-auto px-1 pt-4 pb-1.5',
   line: 'group/line relative flex flex-col',
-  // Bar floating over the top right corner of a hovered message
+  // Bar over hovered message corner
   reactBar:
     'glass-panel absolute -top-3 right-2 z-10 flex items-center gap-0.5 rounded-xl border border-[var(--color-border-strong)] p-0.5 opacity-0 shadow-[var(--shadow-lg)] group-hover/line:opacity-100 focus-within:opacity-100',
   reactBarOn: 'opacity-100',
@@ -88,7 +88,7 @@ export const MODVIEW_TEAM_CHAT = {
   suggestItem:
     'flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-[0.8125rem] font-semibold',
   suggestOn: 'text-[var(--color-ink)] hover:bg-transparent',
-  // Glass pill gliding under the open item
+  // Glass pill under open item
   pill: 'tab-indicator glass-pill pointer-events-none absolute top-0 left-0 rounded-[var(--radius-lg)]',
   send: 'grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-[color-mix(in_srgb,var(--color-ink)_12%,transparent)] text-[var(--color-ink)] hover:bg-[var(--color-hover)] disabled:cursor-not-allowed disabled:opacity-40',
   // Unread point on the glyph

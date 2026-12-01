@@ -9,12 +9,12 @@ import { usePlainBoard } from '@/core/hooks/data/play/games/usePlainBoard'
 import type { StopGoBoardView } from '@/core/lib/play/stopgo'
 import { STOPGO_CARD_COPY, STOPGO_FEED_COPY } from '@/declarations/play/stopgo/copy'
 
-// Newest line first, the way a chat reads
+// Newest line first
 const NEWEST_FIRST = (left: PlayFeedLine, right: PlayFeedLine) =>
   Number(right.values.rev) - Number(left.values.rev)
 
 /**
- * Stop & Go feed, a line per move of the public log, nothing of a card kept hidden
+ * Stop & Go feed
  * @param {Object} props - Feed
  * @param {string} props.sessionId - Race
  * @param {StopGoBoardView} props.board - Board of the page render
@@ -36,7 +36,7 @@ export const StopGoFeed = ({
   const [told, setTold] = useState<Record<string, Date>>({})
   const nameOf = (id: string) => players.find((face) => face.id === id)?.name ?? ''
   const ordered = board.log.toSorted((left, right) => left.rev - right.rev)
-  // Same move twice in one read keeps a stable number
+  // Same move twice gives stable number
   const seen: Record<string, number> = {}
   const lines = ordered
     .filter((line) => line.kind in STOPGO_FEED_COPY)

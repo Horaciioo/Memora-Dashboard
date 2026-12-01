@@ -8,7 +8,7 @@ import { cn } from '@/utils/classnames'
 export interface PlayAdminGroupProps {
   name: string
   avatarUrl?: string | null
-  // Players held, written beside the name
+  // Players held
   note: string
   isOpen: boolean
   onToggle: () => void
@@ -16,8 +16,8 @@ export interface PlayAdminGroupProps {
 }
 
 /**
- * Creator box: its players unfold beneath
- * @param {PlayAdminGroupProps} props - Creator, fold state & players
+ * Creator box players unfold
+ * @param {PlayAdminGroupProps} props - Creator
  * @return {JSX.Element}
  */
 

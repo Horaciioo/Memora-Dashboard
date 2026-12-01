@@ -1,6 +1,6 @@
 import { defineConfig, env } from 'prisma/config'
 
-// Prisma 7 no longer loads .env on its own
+// Prisma 7 skips .env loading
 try {
   process.loadEnvFile()
 } catch {

@@ -4,7 +4,7 @@ import type { AssistantHello } from '@/declarations/assistant/copy'
 /**
  * Line that fits some hours only
  * @typedef {Object} HourBound
- * @property {readonly [number, number]} [hours] - [from, to[ in 24h, may wrap past midnight
+ * @property {readonly [number, number]} [hours] - Hours from to in 24h
  */
 
 export interface HourBound {
@@ -12,9 +12,9 @@ export interface HourBound {
 }
 
 /**
- * Line fitting the hour, one drawn among them
+ * Line fitting the hour
  * @param {readonly T[]} lines - Candidates
- * @param {number} hour - Hour of the day, 0 to 23
+ * @param {number} hour - Hour of the day
  * @param {number} [roll] - Draw between 0 & 1
  * @return {T} - Line drawn
  */
@@ -38,7 +38,7 @@ export const pickForHour = <T extends HourBound>(
 
 /**
  * Welcome fitting the hour
- * @param {number} hour - Hour of the day, 0 to 23
+ * @param {number} hour - Hour of the day
  * @param {number} [roll] - Draw between 0 & 1
  * @return {AssistantHello} - Welcome
  */

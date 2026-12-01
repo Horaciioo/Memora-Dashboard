@@ -19,7 +19,7 @@ export interface LiveRecentProps {
 }
 
 /**
- * Live closed within the day: no way in, only a way back when it stopped too soon
+ * Live closed within day
  * @param {LiveView} live - Closed live
  * @param {boolean} isSaving - Mutation in flight
  * @param {() => void} onReopen - Put it back
@@ -27,7 +27,7 @@ export interface LiveRecentProps {
  */
 
 export const LiveRecent = ({ live, isSaving, onReopen }: LiveRecentProps) => {
-  // The bilan opens for whoever reads logs
+  // Bilan opens for log readers
   const canReport = live.permissions.includes(Permissions.LiveLogRead)
 
   return (

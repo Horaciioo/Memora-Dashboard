@@ -17,14 +17,14 @@ import type { AcademyStageName, ReviewStatusName } from '@/utils/constants/acces
 import { EventPurposes } from '@/utils/constants/organisation/calendar'
 
 /**
- * What an academy template fixes on an entry
+ * What academy template fixes on entry
  * @typedef {Object} AcademyPatch
  * @property {string | null} juniorId - Junior the entry is about
  * @property {string | null} referentId - Referent who receives them
  * @property {string | null} [accountId] - Account of that junior
  * @property {string | null} [sessionId] - Promotion of that junior
  * @property {true} [rollCall] - Asks the convened members to confirm
- * @property {string[] | null} memberIds - Members convened, none when the entry is not an interview
+ * @property {string[] | null} memberIds - Members convened
  */
 
 export interface AcademyPatch {
@@ -36,14 +36,14 @@ export interface AcademyPatch {
   memberIds: string[] | null
 }
 
-// Nothing to fix on an entry of another kind
+// Nothing to fix on other kinds
 const NONE: AcademyPatch = { juniorId: null, referentId: null, memberIds: null }
 
 /**
- * Settle what an academy template fixes on an entry: the junior, their referent & who is convened
+ * Settle academy template fixes on entry
  * @param {string | null} templateId - Template the entry starts from
  * @param {FormValues} values - Parsed body
- * @param {string} actorId - Member posting it, the referent by default
+ * @param {string} actorId - Member posting it
  * @param {AcademyScope} academy - Juniors the member may plan for
  * @return {Promise<AcademyPatch>} - What to write
  */
@@ -73,7 +73,7 @@ export const resolveAcademyEntry = async (
 
   const patch = { juniorId, accountId: junior.accountId, sessionId: junior.sessionId }
 
-  // A check-in is planned once for a period
+  // Check-in planned once per period
   if (REVIEW_PURPOSES.includes(template.purpose)) {
     const open = isReviewOpen(template.purpose, {
       stage: junior.stage as AcademyStageName,
@@ -84,7 +84,7 @@ export const resolveAcademyEntry = async (
     })
     if (!open) throw conflict(ACADEMY_COPY.reviewNotPlannable)
 
-    // Declared during the week before the end of the period, not earlier
+    // Declared week before period end
     const opensAt = reviewOpensAt(template.purpose, {
       dueOne: junior.reviewOneDueAt,
       dueFinal: junior.reviewFinalDueAt,
@@ -94,14 +94,14 @@ export const resolveAcademyEntry = async (
     return { ...patch, referentId: junior.referentId, memberIds: null }
   }
 
-  // An interview is planned within a promotion, the junior must belong to it
+  // Interview planned within promotion
   const sessionId = readText(values, 'sessionId')
   if (!sessionId) throw invalidInput([{ field: 'sessionId', message: FORM_COPY.required }])
   if (sessionId !== junior.sessionId) {
     throw invalidInput([{ field: 'juniorId', message: FORM_COPY.notAnOption }])
   }
 
-  // An interview convenes the junior, their referent &, with responsables, the leads of the creator's teams
+  // An interview convenes the junior
   const referentId = readText(values, 'referentId') ?? actorId
   const responsableIds =
     template.purpose === EventPurposes.PanelInterview ? await sessionResponsables(sessionId) : []
@@ -115,7 +115,7 @@ export const resolveAcademyEntry = async (
 }
 
 /**
- * Responsables of the teams of the creator a promotion recruits for
+ * Responsables of creator teams
  * @param {string} sessionId - Promotion identifier
  * @return {Promise<string[]>} - Account identifiers
  */
@@ -137,10 +137,10 @@ const sessionResponsables = async (sessionId: string): Promise<string[]> => {
 }
 
 /**
- * Refuse an entry a referent may not plan: only the academy templates are theirs
+ * Refuse entry referent may not plan
  * @param {string | null} templateId - Template the entry starts from
- * @param {boolean} isLead - Member sits at responsable level or above
- * @return {Promise<void>} - Throws when the template is not an academy one
+ * @param {boolean} isLead - Member at responsable level or above
+ * @return {Promise<void>} - Throws when template not academy
  */
 
 export const assertPlannable = async (

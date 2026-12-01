@@ -1,5 +1,5 @@
 /**
- * Lifecycle of a member's attendance on one training
+ * Attendance lifecycle of a training
  * @type {Record<string, string>}
  */
 

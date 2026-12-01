@@ -20,7 +20,7 @@ export const NEXUS_CATEGORIES = [
 export type NexusCategory = (typeof NEXUS_CATEGORIES)[number]
 
 /**
- * Levels a command asks for, each armed apart
+ * Levels a command asks for
  * @type {readonly string[]}
  */
 

@@ -12,7 +12,7 @@ export interface FloatingRailProps {
   children: ReactNode
 }
 
-// Rail as wide as the side column
+// Rail as wide as side column
 const RAIL_WIDTH = MODVIEW_SIDE_WIDTH.start
 
 // Gap between anchor & rail
@@ -26,7 +26,7 @@ interface Placement {
 }
 
 /**
- * Rail floating beside an element, on the side with room
+ * Rail floating beside an element
  * @param {HTMLElement | null} anchor - Neighbour element
  * @param {ReactNode} children - Rail
  * @return {JSX.Element | null}

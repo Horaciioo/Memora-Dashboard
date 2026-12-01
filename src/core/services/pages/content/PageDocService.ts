@@ -16,7 +16,7 @@ import { signalPage } from '@/core/services/pages/signal'
 import { PAGE_STREAM_EVENTS } from '@/declarations/pages/topics'
 
 /**
- * Shared state of a page, built once from its content
+ * Shared state of a page
  * @param {string} pageId - Page id
  * @return {Promise<Uint8Array>} - Yjs state
  */
@@ -28,7 +28,7 @@ export const pageSharedState = async (pageId: string): Promise<Uint8Array> => {
   })
   if (row.yState) return row.yState
 
-  // One history for everyone, the first writer wins
+  // One history for everyone
   const doc = prosemirrorJSONToYDoc(PAGE_SCHEMA, row.content, PAGE_DOC_FIELD)
   const state = new Uint8Array(Y.encodeStateAsUpdate(doc))
   doc.destroy()
@@ -42,7 +42,7 @@ export const pageSharedState = async (pageId: string): Promise<Uint8Array> => {
 }
 
 /**
- * Write a shared document back, content derived & checked
+ * Write a shared document back
  * @param {string} pageId - Page id
  * @param {Y.Doc} doc - Document
  * @param {string[]} editorIds - Members who changed it
@@ -58,7 +58,7 @@ const savePageDoc = async (pageId: string, doc: Y.Doc, editorIds: string[]): Pro
     newId: crypto.randomUUID,
   })
 
-  // A broken document never reaches the database
+  // Broken document never reaches database
   if (!check.ok) {
     logger.warn(`[pages] ${pageId} shared state refused: ${check.issue}`)
     return

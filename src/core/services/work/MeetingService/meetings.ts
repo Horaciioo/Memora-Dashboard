@@ -53,7 +53,7 @@ export const listMeetings = async (
 }
 
 /**
- * Build the attendee rows of a meeting
+ * Build meeting attendee rows
  * @param {FormValues} values - Parsed body
  * @return {Array<{ accountId: string, kind: AttendeeKindName }>} - Attendee rows
  */
@@ -90,7 +90,7 @@ const readAudience = (values: FormValues): MeetingAudienceName => {
 }
 
 /**
- * Turn parsed values into a database payload
+ * Parsed values as database payload
  * @param {FormValues} values - Parsed body
  * @return {Prisma.MeetingUncheckedUpdateInput} - Database payload
  */
@@ -126,7 +126,7 @@ export const createMeeting = async (
 
   const stateId = data.stateId ?? (await defaultState(WorkflowScopes.Meeting))
 
-  // A new card lands at the bottom of its column
+  // New card lands at column bottom
   const last = await prisma.meeting.aggregate({ where: { stateId }, _max: { position: true } })
 
   const row = await prisma.meeting.create({
@@ -148,7 +148,7 @@ export const createMeeting = async (
 }
 
 /**
- * Card of a calendar entry on the Réunions page
+ * Card of calendar entry on Réunions
  * @typedef {Object} EntryMeeting
  * @property {string} title - Entry title
  * @property {string | null} emoji - Entry emoji
@@ -174,7 +174,7 @@ export interface EntryMeeting {
 }
 
 /**
- * File a meeting on the Réunions page for a calendar entry
+ * File meeting for calendar entry
  * @param {EntryMeeting} entry - Entry to file
  * @return {Promise<string>} - Meeting identifier
  */
@@ -229,7 +229,7 @@ export const updateMeeting = async (
 ): Promise<MeetingSummary> => {
   await assertRowInScope('meeting', id, scope)
 
-  // The card of a series of annual reviews is filled in by the system, only its date can change
+  // Review card filled by system
   const linked = await prisma.meeting.findUnique({
     where: { id },
     select: { project: { select: { systemKey: true } } },
@@ -308,9 +308,9 @@ export const readMeeting = async (id: string): Promise<MeetingDetail> => {
 }
 
 /**
- * Read where a meeting sits on the calendar, none when it was never put there
+ * Read meeting calendar position
  * @param {string} meetingId - Meeting identifier
- * @return {Promise<MeetingCalendarView | null>} - One entry, or a period with the slots of each day
+ * @return {Promise<MeetingCalendarView | null>} - One entry
  */
 
 export const readMeetingCalendar = async (
@@ -324,7 +324,7 @@ export const readMeetingCalendar = async (
   const first = linked[0]
   if (!first) return null
 
-  // A period carries the slots filed under its project
+  // Period carries slots filed under project
   const period = linked.find((entry) => entry.kind === CalendarKinds.Period && entry.projectId)
   if (!period?.projectId) {
     return {

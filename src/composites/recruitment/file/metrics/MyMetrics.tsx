@@ -13,11 +13,11 @@ import { roughDuration } from '@/utils/format/time/hours'
 
 export interface MyMetricsProps {
   metrics: MeMetrics
-  // Holds an observer seat of the session
+  // Holds an observer seat
   isObserver: boolean
 }
 
-// Pillar height under the duo, in pixels
+// Pillar height under the duo
 const DUO_BASE = 24
 const DUO_STEP = 12
 const DUO_MAX = 112
@@ -28,7 +28,7 @@ const MINUTES_PER_HOUR = 60
 const AVERAGE_DIGITS = 1
 
 /**
- * Average per active day, nothing when no day is drawn
+ * Average per active day
  * @param {MetricDay[]} days - Days of a chart
  * @return {MetricSentence} - Words to append to a sentence
  */
@@ -48,7 +48,7 @@ const averageOf = (days: MetricDay[]): MetricSentence => {
 const HOUR_DIGITS = 1
 
 /**
- * The five metric boxes of the viewer, two to a row
+ * Five viewer metric boxes
  * @param {MyMetricsProps} props - Figures to draw & the viewer's seat
  * @return {JSX.Element}
  */

@@ -39,7 +39,7 @@ export interface PageEditorProps {
 
 /**
  * Block editor of a private page
- * @param {PageEditorProps} props - Document, rights & gestures
+ * @param {PageEditorProps} props - Document
  * @return {JSX.Element}
  */
 

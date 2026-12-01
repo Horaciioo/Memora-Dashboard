@@ -17,9 +17,9 @@ export const SeaMarks = {
 export type SeaMark = (typeof SeaMarks)[keyof typeof SeaMarks]
 
 /**
- * Marks of a sea from the shots fired at it
+ * Marks of sea from shots
  * @param {number} size - Squares per side
- * @param {Array<[number, number, number]>} shots - Column, row & result code
+ * @param {Array<[number, number, number]>} shots - Column
  * @return {SeaMark[]} - One mark per square
  */
 
@@ -38,7 +38,7 @@ export const marksOf = (size: number, shots: Array<[number, number, number]>): S
 }
 
 /**
- * Ships whose every square was hit, ready to show whole
+ * Ships whose every square was hit
  * @param {NavalShip[]} ships - Candidates
  * @param {SeaMark[]} marks - Marks of the sea
  * @param {number} size - Squares per side

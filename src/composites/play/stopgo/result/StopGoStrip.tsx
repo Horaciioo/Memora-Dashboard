@@ -16,7 +16,7 @@ const ROAD_H = 28
 const CAR_SCALE = 0.3
 
 /**
- * Small straight road with every car stopped at its final distance
+ * Straight road stopped cars
  * @param {StopGoStripProps} props - Distance & cars
  * @return {JSX.Element}
  */

@@ -20,7 +20,7 @@ export interface LiveReinforcementEditorProps {
 }
 
 /**
- * Drawer where the Responsables call members from outside the team to a live
+ * Drawer calls outside members to live
  * @param {string} liveId - Live
  * @param {boolean} open - Drawer is mounted
  * @param {() => void} onClose - Dismiss handler

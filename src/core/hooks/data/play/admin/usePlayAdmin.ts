@@ -33,7 +33,7 @@ export interface PlayAdmin {
 }
 
 /**
- * Drive the Play view of the Admin tab
+ * Play view of Admin tab
  * @param {string} memberId - Account identifier
  * @param {PlayAdminState} initial - State resolved server-side
  * @return {PlayAdmin} - State & gestures
@@ -44,7 +44,7 @@ export const usePlayAdmin = (memberId: string, initial: PlayAdminState): PlayAdm
   const [state, setState] = useState(initial)
   const { isSaving, issues, run } = useMutation()
 
-  // Every gesture answers with the new state
+  // Every gesture answers with new state
   const send = useCallback(
     async (path: string, body: FormValues, done: string) => {
       const next = await run(() => apiPost<PlayAdminState>(path, body), done)

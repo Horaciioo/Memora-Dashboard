@@ -18,7 +18,7 @@ import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import { REALTIME_OPS } from '@/declarations/system/infrastructure/realtime'
 
 /**
- * Team chat topic, convened members only
+ * Team chat topic
  * @type {RealtimeTopic[]}
  */
 
@@ -46,7 +46,7 @@ export const TEAM_CHAT_REALTIME_TOPICS: RealtimeTopic[] = [
   },
 ]
 
-// Live named by a request, or refused
+// Live named by a request
 const liveIdOf = (value: unknown): string => {
   if (typeof value !== 'string') {
     throw invalidInput([{ field: 'liveId', message: FORM_COPY.required }])
@@ -56,7 +56,7 @@ const liveIdOf = (value: unknown): string => {
 }
 
 /**
- * Team chat requests answered over the socket
+ * Team chat requests over socket
  * @type {Record<string, RealtimeRequest>}
  */
 

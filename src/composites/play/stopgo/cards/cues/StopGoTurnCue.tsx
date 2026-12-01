@@ -8,7 +8,7 @@ import { cn } from '@/utils/classnames'
 
 export interface StopGoTurnCueProps {
   isTurn: boolean
-  // The card of the turn is still on the pile
+  // Turn card still on pile
   isWaiting: boolean
   turnNo: number
   holderName: string
@@ -16,7 +16,7 @@ export interface StopGoTurnCueProps {
 }
 
 /**
- * Turn call: a road sign pops up when the turn opens, then two steps tell what to do
+ * Turn sign pops at open
  * @param {StopGoTurnCueProps} props - Cue
  * @return {JSX.Element | null} - Nothing out of the race
  */
@@ -45,7 +45,7 @@ export const StopGoTurnCue = ({
 
   return (
     <>
-      {/* New key per turn, so the sign plays again */}
+      {/* New key per turn */}
       <div key={turnNo} className={STOPGO_HAND.cueSplash} aria-hidden="true">
         {STOPGO_HAND_COPY.turnSplash}
       </div>

@@ -27,7 +27,7 @@ export const PROJECT_INCLUDE = {
 type ProjectRow = Prisma.ProjectGetPayload<{ include: typeof PROJECT_INCLUDE }>
 
 /**
- * Map a project row to its card shape
+ * Map project row to card shape
  * @param {ProjectRow} row - Project row with its references
  * @return {ProjectSummary} - Board card
  */

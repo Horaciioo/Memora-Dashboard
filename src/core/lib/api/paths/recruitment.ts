@@ -4,7 +4,6 @@
  */
 
 export const RECRUITMENT_ROUTES = {
-  // Integrations
   /**
    * Integration path
    * @param token - Access token
@@ -160,7 +159,6 @@ export const RECRUITMENT_ROUTES = {
    */
 
   candidateExercises: (id: string) => `/api/candidates/${id}/exercises`,
-  // Work comments
   /**
    * Candidate comments path
    * @param id - Entity ID

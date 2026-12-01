@@ -16,7 +16,7 @@ export interface WindowControlsProps {
 }
 
 /**
- * Menu of a window: sizes, fold, full screen, hide
+ * Window menu sizes & fold
  * @param {WindowChrome} chrome - Window chrome
  * @return {MenuItem[]} - Entries
  */

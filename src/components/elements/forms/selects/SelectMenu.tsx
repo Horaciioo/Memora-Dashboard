@@ -54,7 +54,7 @@ export interface SelectMenuProps {
 // Narrowest the panel ever gets
 const MIN_PANEL_WIDTH = 200
 
-// Option count above which the panel gains its own filter field
+// Option count for filter field
 const SEARCH_THRESHOLD = 8
 
 /**
@@ -76,7 +76,7 @@ const SEARCH_THRESHOLD = 8
  * @param {boolean} [isPlay] - Trigger in the arcade field
  * @param {boolean} [disabled] - Blocks the control
  * @param {boolean} [invalid] - Paints the rejection border
- * @param {string} [describedBy] - Identifier of the message describing the control
+ * @param {string} [describedBy] - Message id describing control
  * @param {string} [className] - Extra classes merged onto the trigger
  * @return {JSX.Element}
  */
@@ -121,7 +121,7 @@ export const SelectMenu = ({
   const selected = options.find((option) => option.value === value) ?? null
   const hasSearch = options.length > SEARCH_THRESHOLD
 
-  // The clearing entry rides in the same list
+  // Clearing entry in the same list
   const entries = useMemo(() => {
     const term = query.trim().toLowerCase()
     const matching = term
@@ -133,7 +133,7 @@ export const SelectMenu = ({
       : matching
   }, [options, query, emptyLabel, emptyIcon])
 
-  // Reopening always lands on the current choice
+  // Reopening lands on current choice
   const open = () => {
     if (disabled) return
 
@@ -160,7 +160,7 @@ export const SelectMenu = ({
     panelRef.current?.focus()
   }, [isOpen, hasSearch, panelRef])
 
-  // Walking the list with the keyboard scrolls it along
+  // Keyboard walk scrolls the list
   useEffect(() => {
     if (!isOpen) return
 
@@ -184,7 +184,7 @@ export const SelectMenu = ({
 
     if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
 
-    // Walking past either end wraps around rather than sticking
+    // Walking past ends wraps around
     event.preventDefault()
     setActiveIndex((current) => {
       const step = event.key === 'ArrowDown' ? 1 : -1

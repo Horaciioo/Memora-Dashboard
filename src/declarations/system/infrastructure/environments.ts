@@ -32,14 +32,14 @@ const resolveEnvironment = (): Environment => {
 export const APP_ENVIRONMENT = resolveEnvironment()
 
 /**
- * Whether the first visit welcomes every account once
+ * First visit welcome check
  * @type {boolean}
  */
 
 export const WELCOMES_EVERY_ACCOUNT = APP_ENVIRONMENT === 'dev' || APP_ENVIRONMENT === 'staging'
 
 /**
- * Whether the recap can show a made-up one
+ * Recap made-up check
  * @type {boolean}
  */
 
@@ -58,7 +58,7 @@ export const ENVIRONMENT_MANIFESTS: Record<Environment, EnvironmentManifest> = {
 }
 
 /**
- * Whether a secret may land in the database unencrypted
+ * Secret stored unencrypted check
  * @return {boolean} - Clear storage tolerated
  */
 

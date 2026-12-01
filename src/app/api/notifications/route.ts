@@ -6,7 +6,7 @@ import {
 } from '@/core/services/system/NotificationService'
 import { NOTIFICATION_SETTINGS } from '@/declarations/configurations/settings'
 
-// Entry count asked by the caller, & the entry a page follows
+// Entry count asked by the caller
 const SIZE_PARAM = 'taille'
 const BEFORE_PARAM = 'apres'
 

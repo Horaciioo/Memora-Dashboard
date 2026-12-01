@@ -25,7 +25,7 @@ const plain = (line: string): string =>
     .trim()
 
 /**
- * Turn a model answer into spoken lines
+ * Model answer as spoken lines
  * @param {string} content - Raw answer
  * @return {string[]} - Bounded lines
  */

@@ -31,7 +31,7 @@ const FEED_KINDS = ['CAPTURE', 'HOME', 'SKIP', 'PENALTY', 'FINISH', 'EFFECT', 'J
 
 const feedLineOf = (move: LudoMove) => ({
   id: move.id,
-  // A move out of the yard is an exit
+  // Move out of yard is exit
   kind: move.kind === 'MOVE' ? 'EXIT' : move.kind,
   accountId: move.accountId,
   at: move.createdAt,
@@ -41,13 +41,13 @@ const feedLineOf = (move: LudoMove) => ({
     effect: move.effect
       ? (LUDO_CHAOS_COPY[move.effect as keyof typeof LUDO_CHAOS_COPY]?.name ?? '')
       : '',
-    // Told once the screen reaches this line
+    // Told once screen reaches line
     rev: move.rev,
   },
 })
 
 /**
- * Effects of a colour as a screen may read them
+ * Colour effects screens read
  * @param {LudoEffects} effects - Effects
  * @param {boolean} isOwner - The colour's own screen
  * @param {number} count - Pawns per colour
@@ -55,7 +55,7 @@ const feedLineOf = (move: LudoMove) => ({
  */
 
 const effectsView = (effects: LudoEffects, isOwner: boolean, count: number) => ({
-  // Both copies look alike, only the owner knows which is real
+  // Both copies look alike
   ghost: effects.ghost
     ? {
         turns: effects.ghost.turns,
@@ -73,7 +73,7 @@ const effectsView = (effects: LudoEffects, isOwner: boolean, count: number) => (
 })
 
 /**
- * Pawns of a colour as a screen may see them, phantom included
+ * Pawns of colour as screen sees
  * @param {number[]} pawns - Real steps
  * @param {LudoEffects} effects - Effects
  * @param {boolean} isOwner - The colour's own screen
@@ -85,7 +85,7 @@ const pawnsView = (pawns: number[], effects: LudoEffects, isOwner: boolean): num
   if (!ghost) return pawns
   if (isOwner) return [...pawns, ghost.step]
 
-  // Others get two anonymous copies, the pawn's own slot is blanked
+  // Others get two anonymous copies
   const shown = [...pawns]
   shown[ghost.pawn] = HIDDEN_STEP
   shown[pawns.length + ghost.swap] = pawns[ghost.pawn]
@@ -95,7 +95,7 @@ const pawnsView = (pawns: number[], effects: LudoEffects, isOwner: boolean): num
 }
 
 /**
- * Line as a screen may read it, phantom pawns relabelled
+ * Line as screen reads it
  * @param {object} line - Line
  * @param {string} viewerId - Reader
  * @param {number} count - Pawns per colour
@@ -127,12 +127,12 @@ const lineView = <
   const label = labelOf(isJumperReal)
   if (line.kind !== 'SPLIT') return { ...line, pawn: label }
 
-  // A split names the jumper & the pawn left behind
+  // Split names jumper & left pawn
   return { ...line, pawn: label, value: labelOf(!isJumperReal), dice: tag.pawn }
 }
 
 /**
- * Boards of a Ludo game read once
+ * Ludo boards read once
  * @param {EngineSession} session - Game
  * @return {Promise<(viewerId: string) => object>} - Board of each reader
  */
@@ -179,7 +179,7 @@ export const ludoBoards = async (session: EngineSession) => {
       ...base,
       isMyTurn,
       looks,
-      // Colours as each screen may see them
+      // Colours as screen may see them
       players: read.map((seat) => {
         const isOwner = seat.accountId === viewerId
 
@@ -194,7 +194,7 @@ export const ludoBoards = async (session: EngineSession) => {
           effects: effectsView(seat.effects, isOwner, seat.pawns.length),
         }
       }),
-      // Newest first, replayed oldest first
+      // Newest first
       lines: lines.map(
         ({ id, kind, rev, accountId, dice, pawn, from, to, victimId, effect, value }) =>
           lineView(
@@ -203,7 +203,7 @@ export const ludoBoards = async (session: EngineSession) => {
             settings.pawns
           )
       ),
-      // Choice the turn waits on, its content told to the player only
+      // Choice the turn waits on
       pending: pending
         ? pending.type === 'duel' || pending.type === 'frenzy'
           ? { type: pending.type, dice: null, malus: null, waiting: pending.waiting }
@@ -211,7 +211,7 @@ export const ludoBoards = async (session: EngineSession) => {
             ? pending
             : { type: pending.type, dice: null, malus: null }
         : null,
-      // Pawns the viewer may move with the die on the table
+      // Pawns viewer may move with die
       movable:
         isMyTurn && table?.dice
           ? legalMoves(board, viewerId, table.dice, settings).map(({ pawn, to }) => ({ pawn, to }))
@@ -221,7 +221,7 @@ export const ludoBoards = async (session: EngineSession) => {
 }
 
 /**
- * Board of a Ludo game for one reader
+ * Ludo board for one reader
  * @param {EngineSession} session - Game
  * @param {string} viewerId - Reader
  * @return {Promise<object>} - Board

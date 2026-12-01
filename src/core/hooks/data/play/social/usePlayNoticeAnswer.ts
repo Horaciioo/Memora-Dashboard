@@ -12,7 +12,7 @@ import { ROUTES } from '@/declarations/navigation'
 import type { PlayNoticeView } from '@/types/games/play/notices'
 
 /**
- * Take the main gesture of a news & go there, or close it
+ * Take main news gesture & go
  * @param {PlayNoticeView} notice - News
  * @return {Object} - Gestures & pending flag
  */
@@ -24,7 +24,7 @@ export const usePlayNoticeAnswer = (notice: PlayNoticeView) => {
   const dismiss = usePlayNoticeStore((state) => state.dismiss)
   const isFollowed = isFollowedNotice(notice)
 
-  // A followed game news is deleted, an invitation answered
+  // A followed game news is deleted
   const close = async (): Promise<boolean> =>
     (await run(async () => {
       await apiDelete(API_ROUTES.playNoticeClose(notice.id))
@@ -39,7 +39,7 @@ export const usePlayNoticeAnswer = (notice: PlayNoticeView) => {
       else if (await close()) router.push(ROUTES.playSession(notice.sessionId))
       dismiss(notice.id)
     },
-    // A call to all of Memora is only closed here
+    // Call to all closed here
     decline: () => {
       dismiss(notice.id)
       if (isFollowed) void close()

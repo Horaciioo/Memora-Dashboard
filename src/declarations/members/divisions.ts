@@ -5,7 +5,7 @@ import { FIXED_DIVISIONS } from '@/declarations/reference/fixed'
  * Escutcheon of one division tier
  * @typedef {Object} DivisionTier
  * @property {number} chevrons - Galons stacked on the shield
- * @property {boolean} hollow - Outline only, not earned yet
+ * @property {boolean} hollow - Outline only
  * @property {boolean} double - Second gilt rim
  * @property {FrameTone} tone - Ramp the shield takes
  */
@@ -18,7 +18,7 @@ export interface DivisionTier {
 }
 
 /**
- * Tiers from Junior to the last division
+ * Tiers from Junior to top
  * @type {readonly DivisionTier[]}
  */
 
@@ -30,13 +30,13 @@ export const DIVISION_TIERS: readonly DivisionTier[] = [
   { chevrons: 4, hollow: false, double: true, tone: 'DIVISION_LEAD' },
 ]
 
-// Division of a member still in the academy
+// Academy division of member
 const JUNIOR_DIVISION = 'Junior'
 
 /**
  * Tier a division wears
  * @param {string} label - Division name
- * @return {number | null} - Index in the tiers, null for a division outside the ladder
+ * @return {number | null} - Index in the tiers
  */
 
 export const divisionTier = (label: string): number | null => {

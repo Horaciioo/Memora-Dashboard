@@ -4,12 +4,12 @@ import { ACTION_ROW } from '@/declarations/ui/variants'
 export interface ActionRowProps {
   title: string
   description: string
-  // The control standing at the end of the row
+  // Control at row end
   children: ReactNode
 }
 
 /**
- * Setting line: words on the left, its action at the end
+ * Setting line with words left
  * @param {ActionRowProps} props - Words & action
  * @return {JSX.Element}
  */

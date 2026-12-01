@@ -1,5 +1,5 @@
 /**
- * Tips read on the Croquis loading screen
+ * Croquis loading tips
  * @type {readonly string[]}
  */
 

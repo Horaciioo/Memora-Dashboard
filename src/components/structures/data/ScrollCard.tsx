@@ -12,7 +12,7 @@ export interface ScrollCardProps {
 }
 
 /**
- * Card that never outgrows its box, scrolling with a shadow where more lies below
+ * Card that never outgrows its box
  * @param {string} [title] - Small heading
  * @param {ReactNode} children - Card content
  * @return {JSX.Element}

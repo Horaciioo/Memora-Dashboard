@@ -17,7 +17,7 @@ export const UNBAN_SETTINGS = {
     path: 'system/unban.requireDiscordIdentity',
     fallback: true,
   }),
-  // Quickest a person can honestly fill the form
+  // Quickest honest form fill
   minFillSeconds: readInteger(unban.minFillSeconds, {
     path: 'system/unban.minFillSeconds',
     fallback: 20,
@@ -49,7 +49,7 @@ export const UNBAN_SETTINGS = {
     fallback: 2000,
     min: 1,
   }),
-  // How long a verified identity & a served form stay valid
+  // Verified identity & form validity
   ticketMinutes: readInteger(unban.ticketMinutes, {
     path: 'system/unban.ticketMinutes',
     fallback: 120,

@@ -29,7 +29,7 @@ const level = new Plane()
 const hit = new Vector3()
 
 /**
- * What the pointer can do on the course
+ * Pointer on course actions
  * @typedef {Object} GolfPointerInput
  */
 
@@ -52,11 +52,11 @@ export interface GolfPointerInput {
  */
 
 export interface GolfPointerState {
-  // Pull being aimed, sway clock in ms, camera look when it began
+  // Pull being aimed
   shot: { angle: number; power: number; since: number; axis: number } | null
-  // Ground point held, the rubber band end
+  // Ground point held
   grip: Vector3 | null
-  // Lawn spot under the pointer while placing
+  // Lawn spot under pointer
   spot: Vector3 | null
 }
 
@@ -94,7 +94,7 @@ const castRay = ({ element, raycaster, view }: PointerContext, event: PointerEve
 }
 
 /**
- * Own ball & the ground point under the pointer at its height
+ * Own ball ground point
  * @param {PointerContext} context - Canvas
  * @param {PointerEvent} event - Pointer
  * @return {{ ball: Vector3, point: Vector3 } | null} - Ball & point
@@ -111,7 +111,7 @@ const pointAtBall = (context: PointerContext, event: PointerEvent) => {
 }
 
 /**
- * Pull from the ball, slingshot style
+ * Pull from the ball
  * @param {PointerContext} context - Canvas
  * @param {PointerEvent} event - Pointer
  * @return {void}
@@ -132,7 +132,7 @@ const pull = (context: PointerContext, event: PointerEvent): void => {
 }
 
 /**
- * Angle of the arrow now, the one the ball leaves on
+ * Angle of the arrow now
  * @param {NonNullable<GolfPointerState['shot']>} shot - Pull
  * @param {Set<GolfPowerName>} powers - Powers on the ball
  * @return {number} - Angle
@@ -156,7 +156,7 @@ export const cancelAim = (state: GolfPointerState): void => {
 }
 
 /**
- * Pointer down: second finger pinches, near the ball aims, elsewhere turns
+ * Pointer down pinch aim turn
  * @param {PointerContext} context - Canvas
  * @param {PointerEvent} event - Pointer
  * @return {void}
@@ -181,7 +181,7 @@ const onDown = (context: PointerContext, event: PointerEvent): void => {
 }
 
 /**
- * Pointer move: aim, turn, pinch, or follow the lawn while placing
+ * Pointer move aim turn pinch
  * @param {PointerContext} context - Canvas
  * @param {PointerEvent} event - Pointer
  * @return {void}
@@ -199,7 +199,7 @@ const onMove = (context: PointerContext, event: PointerEvent): void => {
   if (!last) return
   if (context.mode === 'aim') pull(context, event)
   if (context.mode === 'turn' && rig.isFree && event.pointerType === 'touch') {
-    // One finger slides the flight over the ground
+    // One finger slides flight over ground
     const { ahead, right } = flatAxes(rig.yaw)
     const side = -(event.clientX - last.x) * freeCamera.pan
     const forth = (event.clientY - last.y) * freeCamera.pan
@@ -229,7 +229,7 @@ const onMove = (context: PointerContext, event: PointerEvent): void => {
 }
 
 /**
- * Pointer up: shoot the pull, or place where tapped
+ * Pointer up shoots pull
  * @param {PointerContext} context - Canvas
  * @param {PointerEvent} event - Pointer
  * @return {void}
@@ -278,7 +278,7 @@ export const bindPointer = (
   const wheel = (event: WheelEvent) => {
     event.preventDefault()
     const rig = input.current.rigRef.current
-    // Free flight: the wheel sets the speed
+    // Free flight wheel sets speed
     if (rig.isFree)
       rig.free.speed = clampFreeSpeed(rig.free.speed * Math.exp(-event.deltaY * freeCamera.wheel))
     else rig.distance = clampDistance(rig.distance * Math.exp(event.deltaY * camera.zoomStep))

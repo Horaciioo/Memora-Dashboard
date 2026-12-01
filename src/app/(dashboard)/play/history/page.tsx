@@ -20,7 +20,7 @@ interface PlayHistoryPageProps {
 }
 
 /**
- * Games the player finished, filtered by game, paged by cursor
+ * Games the player finished
  * @param {PlayHistoryPageProps} props - Query with game & cursor
  * @return {Promise<JSX.Element>} - History page
  */

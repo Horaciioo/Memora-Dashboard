@@ -1,4 +1,4 @@
-/* Level skins, set by data-skin: badge colours then the laurel palette */
+/* Level skins by data-skin */
 :root {
   --laurel-shine: #ffffff;
   --laurel-band: var(--laurel-shine);

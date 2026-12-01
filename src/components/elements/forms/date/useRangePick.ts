@@ -34,7 +34,7 @@ export const useRangePick = ({ isOpen, enabled, committed, onCommit }: RangePick
     [onCommit, reset]
   )
 
-  // First click anchors, the second commits
+  // First click anchors
   const step = (day: string): boolean => {
     if (anchor !== null) {
       commit(anchor, day)
@@ -47,7 +47,7 @@ export const useRangePick = ({ isOpen, enabled, committed, onCommit }: RangePick
     return true
   }
 
-  // A drag across days commits on release
+  // Drag across days commits on release
   useEffect(() => {
     if (!isOpen || !enabled) return
 

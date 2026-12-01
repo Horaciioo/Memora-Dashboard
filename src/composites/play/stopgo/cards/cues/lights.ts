@@ -3,7 +3,7 @@ import type { StopGoBoardView } from '@/core/lib/play/stopgo'
 export type StopGoLight = 'green' | 'red' | 'broken'
 
 /**
- * Light of a car: red after a red light or without go, broken after any other malus
+ * Car light red at no go
  * @param {StopGoBoardView['players'][number]} player - Car
  * @return {StopGoLight} - Light
  */

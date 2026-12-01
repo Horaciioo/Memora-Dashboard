@@ -26,7 +26,7 @@ export const TASK_INCLUDE = {
 type TaskRow = Prisma.TaskGetPayload<{ include: typeof TASK_INCLUDE }>
 
 /**
- * Map a task row to its card shape
+ * Map task row to card shape
  * @param {TaskRow} row - Task row with its references
  * @return {TaskSummary} - Board card
  */

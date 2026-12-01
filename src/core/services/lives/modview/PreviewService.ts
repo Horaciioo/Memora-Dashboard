@@ -9,7 +9,7 @@ import type { SanctionPanelView } from '@/types/live/sanctions'
 import { SanctionPanels } from '@/utils/constants/live/moderation'
 
 /**
- * First real Twitch panel of the perimeter
+ * First real Twitch panel
  * @param {AccessScope} perimeter - Viewer perimeter
  * @return {Promise<{ panel: SanctionPanelView | null, levelNames: Record<string, string> }>} - Panel & level names
  */

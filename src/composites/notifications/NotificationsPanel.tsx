@@ -27,13 +27,13 @@ export interface NotificationsPanelProps {
 }
 
 /**
- * Box raised by the bell beside the rail
+ * Box raised by bell
  * @param {NotificationEntry[]} entries - Notifications
  * @param {number} unread - Unopened count
  * @param {boolean} isLoading - First page still in flight
  * @param {(id: string) => void} onOpen - Called once a row is settled
  * @param {() => void} onReadAll - Settle every row
- * @param {() => void} onLeave - Called when navigating out of the panel
+ * @param {() => void} onLeave - Called when leaving panel
  * @return {JSX.Element}
  */
 

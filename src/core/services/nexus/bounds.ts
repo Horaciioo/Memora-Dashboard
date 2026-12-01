@@ -5,7 +5,7 @@ import { NEXUS_COMMANDS } from '@/declarations/nexus/settings'
 import type { Prisma } from '@prisma/client'
 
 /**
- * Run reads on one connection with a short statement limit
+ * Run reads with short statement limit
  * @param {(tx: Prisma.TransactionClient) => Promise<T>} run - Reads to make
  * @return {Promise<T>} - Result
  */

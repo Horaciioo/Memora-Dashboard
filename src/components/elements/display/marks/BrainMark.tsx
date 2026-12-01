@@ -17,7 +17,7 @@ export interface BrainMarkProps {
 }
 
 /**
- * Memora brain, lobe by lobe
+ * Memora brain
  * @param {string} [className] - Size classes
  * @param {BrainMotion} [motion] - Lobe motion
  * @return {JSX.Element}

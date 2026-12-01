@@ -7,7 +7,7 @@ export interface EmptyStateIllustrationProps {
   className?: string
 }
 
-// Gradients handed to a scene: body, pale lift, deep shade
+// Scene gradients body to shade
 interface ScenePaints {
   fill: string
   lift: string
@@ -34,7 +34,7 @@ const SPARK = 'M0-1C.16-.36.36-.16 1 0C.36.16.16.36 0 1C-.16.36-.36.16-1 0C-.36-
 const LINE = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
 /**
- * Canvas of every figure: a ground shadow & the pastel ramp
+ * Figure canvas with shadow
  * @param {Object} props - Sizing class & the drawing
  * @param {string} [props.className] - Classes merged onto the svg
  * @param {(paints: ScenePaints) => ReactNode} props.render - Drawing
@@ -149,7 +149,7 @@ const Sheet = ({
 )
 
 /**
- * Round badge on a corner of a figure
+ * Round badge on a figure corner
  * @param {Object} props - Paint
  * @return {JSX.Element}
  */
@@ -407,7 +407,7 @@ const DAY_COLUMNS = [58, 80, 102, 124] as const
 const DAY_ROWS = [84, 106, 128] as const
 
 /**
- * Calendar page with its binder rings & day cells
+ * Calendar page with binder rings
  * @param {Object} props - Paints & the picked cell
  * @return {JSX.Element}
  */

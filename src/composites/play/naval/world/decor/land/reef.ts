@@ -10,7 +10,7 @@ const MOUNDS_PER_AREA = 0.55
 const REEF_VEIL = 0.16
 
 /**
- * Coral reef in the band: pale sand, mounds of coral, light rippling, fish & bubbles
+ * Coral reef band
  * @param {DecorScene} scene - Scene
  * @return {void}
  */

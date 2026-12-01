@@ -10,7 +10,7 @@ export const TASKS_PERMISSIONS = {
   TaskManage: 'task:manage',
 } as const
 
-// Tasks permission catalogue, root first
+// Tasks permission catalogue
 export const TASKS_PERMISSION_LIST: PermissionMeta[] = [
   {
     name: TASKS_PERMISSIONS.TaskRead,

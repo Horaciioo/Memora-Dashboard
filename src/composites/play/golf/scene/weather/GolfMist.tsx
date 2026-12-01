@@ -13,7 +13,7 @@ import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 const { mist } = GOLF_SCENE
 
 /**
- * Spot pushed outwards until no slab lies under it
+ * Spot pushed outward off slab
  * @param {GolfHole} hole - Hole
  * @param {{ x: number, z: number }} center - Course centre
  * @param {number} angle - Direction from the centre
@@ -52,7 +52,7 @@ const clearOf = (
 }
 
 /**
- * Lumpy cube clouds around & under the course, never over a slab, one draw call
+ * Lumpy cube clouds round course
  * @param {Object} props - Hole & colours
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours
@@ -64,7 +64,7 @@ export const GolfMist = ({ hole, paint }: { hole: GolfHole; paint: GolfPaint }) 
   const { center, reach } = useMemo(() => overviewOf(hole), [hole])
   const count = mist.puffs * mist.cubes
 
-  // Stack a few uneven cubes per puff
+  // Stack uneven cubes per puff
   useLayoutEffect(() => {
     if (!mesh.current) return
     const random = seededRandom(holeSeed(hole))

@@ -1,7 +1,7 @@
 import { ICONS, type IconName, type LucideIcon } from '@/declarations/ui/glyphs/icons'
 
 /**
- * Plain stand-ins for the drawn glyphs, rail & consoles
+ * Plain stand-ins for the drawn glyphs
  * @type {Partial<Record<IconName, LucideIcon>>}
  */
 
@@ -18,7 +18,7 @@ export const RAIL_ICONS: Partial<Record<IconName, LucideIcon>> = {
 }
 
 /**
- * Icon of a key on the rail, never a drawn glyph
+ * Icon of a rail key
  * @param {IconName} name - Icon key
  * @return {LucideIcon}
  */

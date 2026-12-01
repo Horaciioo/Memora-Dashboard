@@ -12,7 +12,7 @@ export const MEMBERS_PERMISSIONS = {
   MemberLogRead: 'member:log:read',
 } as const
 
-// Members permission catalogue, root first
+// Members permission catalogue
 export const MEMBERS_PERMISSION_LIST: PermissionMeta[] = [
   {
     name: MEMBERS_PERMISSIONS.MemberRead,

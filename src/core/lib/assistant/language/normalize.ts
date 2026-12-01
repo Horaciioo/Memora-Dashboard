@@ -16,13 +16,13 @@ export interface AssistantToken {
   mention: boolean
 }
 
-// Words glued by an apostrophe or a dash
+// Words glued by apostrophe or dash
 const GLUED = [
   [/aujourd['’]hui/gi, 'aujourdhui'],
   [/apr[eè]s[- ]demain/gi, 'apresdemain'],
 ] as const
 
-// Letters, digits & slashes
+// Letters
 const WORD = /@?[\p{L}\p{N}]+(?:\/[\p{N}]+)*/gu
 
 /**
@@ -65,7 +65,7 @@ export const tokenize = (text: string): AssistantToken[] =>
  */
 
 export const editDistance = (left: string, right: string): number => {
-  // One row per prefix of the left word
+  // One row per left word prefix
   const rows: number[][] = Array.from({ length: left.length + 1 }, (_, index) =>
     Array.from({ length: right.length + 1 }, (_, column) => (index === 0 ? column : 0))
   )

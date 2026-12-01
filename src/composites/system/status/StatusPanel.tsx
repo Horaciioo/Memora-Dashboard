@@ -8,7 +8,7 @@ import { formatDayTime } from '@/utils/format/time/dates'
 
 export interface StatusPanelProps {
   report: StatusReport
-  // Blocks drawn, services by default
+  // Blocks drawn
   show?: ('services' | 'incidents')[]
 }
 

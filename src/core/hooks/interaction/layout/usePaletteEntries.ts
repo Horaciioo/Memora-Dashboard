@@ -46,7 +46,7 @@ export const usePaletteEntries = (): PaletteEntries => {
     return icon ? [{ offer, icon }] : []
   })
 
-  // The page the member stands on is no use as a way back
+  // Page on member's way back useless
   const byId = new Map(pages.map((page) => [page.id, page]))
   const recents = visited
     .filter((path) => path !== pathname)

@@ -13,7 +13,7 @@ export interface PlayTier {
 }
 
 /**
- * Bands of the level ladder, lowest first
+ * Bands of the level ladder
  * @type {PlayTier[]}
  */
 
@@ -26,7 +26,7 @@ export const PLAY_TIERS: PlayTier[] = [
 ]
 
 /**
- * Band of a level & the next one
+ * Band of a level & next
  * @param {number} level - Level
  * @return {{ tier: PlayTier, next: PlayTier | null }} - Current & next band
  */

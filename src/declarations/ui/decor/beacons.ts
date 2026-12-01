@@ -9,10 +9,10 @@ export const LOADING_SELECTOR = '.skeleton-shimmer'
 // Attribution reads
 export const HOP_ATTRIBUTE = 'data-beacon-hop'
 
-// Bell of the rail, invitations point at it
+// Bell of the rail
 export const NOTIFICATIONS_BEACON = 'notifications-bell'
 
-// Feed key of the Play dock, invitations point at it in Play
+// Feed key of the Play dock
 export const PLAY_FEED_BEACON = 'play-dock-feed'
 
 /**

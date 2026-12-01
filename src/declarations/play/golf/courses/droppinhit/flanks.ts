@@ -2,7 +2,7 @@ import { boosted, slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * La Pente à deux flancs: two lanes with a fan, a propelled ramp, a plateau & a cushion corner
+ * La Pente two lanes
  * @return {GolfHoleLayout} - Hole
  */
 

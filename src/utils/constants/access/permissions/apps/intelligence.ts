@@ -6,7 +6,7 @@ export const INTELLIGENCE_PERMISSIONS = {
   IntelligenceUse: 'intelligence:use',
 } as const
 
-// Intelligence permission catalogue, root first
+// Intelligence permission catalogue
 export const INTELLIGENCE_PERMISSION_LIST: PermissionMeta[] = [
   {
     name: INTELLIGENCE_PERMISSIONS.IntelligenceUse,

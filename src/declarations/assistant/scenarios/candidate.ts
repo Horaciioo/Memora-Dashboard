@@ -1,5 +1,5 @@
 /**
- * What Memora says while she updates a candidate with a member
+ * Memora's candidate update line
  * @type {Record<string, string>}
  */
 

@@ -7,11 +7,11 @@ import { cn } from '@/utils/classnames'
 import { NavalShapes } from '@/utils/constants/games/naval'
 import type { NavalWeaponName } from '@/utils/constants/games/play'
 
-// Squares of the footprint drawn in the card
+// Footprint squares drawn in card
 const GLYPH_SIZE = 5
 
 /**
- * Footprint of the weapon drawn, on a small grid
+ * Footprint of the weapon drawn
  * @param {Object} props - Glyph
  * @param {NavalWeaponName} props.name - Weapon
  * @param {number} props.orientation - Orientation
@@ -42,7 +42,7 @@ const WeaponGlyph = ({ name, orientation }: { name: NavalWeaponName; orientation
 
 export interface NavalArsenalProps {
   weapon: NavalWeaponName
-  // Changes at each draw, replays the reveal
+  // Changes at each draw
   drawKey: string
   orientation: number
   isMyTurn: boolean
@@ -52,7 +52,7 @@ export interface NavalArsenalProps {
 }
 
 /**
- * The weapon drawn & the fire key, small enough for the HUD bridge
+ * The weapon drawn & the fire key
  * @param {NavalArsenalProps} props - Arsenal
  * @return {JSX.Element}
  */

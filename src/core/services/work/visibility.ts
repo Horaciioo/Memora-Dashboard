@@ -34,7 +34,7 @@ export const workViewer = (session: SessionUser, access: PermissionHelpers): Wor
   workViewerOf(session.id, access)
 
 /**
- * Viewer of the work pages by account
+ * Viewer of work pages by account
  * @param {string} accountId - Account identifier
  * @param {PermissionHelpers} access - Permission helpers
  * @return {WorkViewer} - Viewer
@@ -49,7 +49,7 @@ export const workViewerOf = (accountId: string, access: PermissionHelpers): Work
 
 /**
  * Viewer behind the current request
- * @return {Promise<WorkViewer | null>} - Viewer, or null when signed out
+ * @return {Promise<WorkViewer | null>} - Viewer
  */
 
 export const currentWorkViewer = async (): Promise<WorkViewer | null> => {
@@ -75,7 +75,7 @@ export const projectVisibility = (viewer: WorkViewer): Prisma.ProjectWhereInput 
       }
 
 /**
- * Tasks the viewer owns or reaches through a project
+ * Tasks viewer owns or reaches
  * @param {WorkViewer} viewer - Viewer
  * @return {Prisma.TaskWhereInput} - Task filter
  */
@@ -86,7 +86,7 @@ export const taskVisibility = (viewer: WorkViewer): Prisma.TaskWhereInput =>
     : { OR: [{ ownerId: viewer.id }, { project: { is: projectVisibility(viewer) } }] }
 
 /**
- * Meetings the viewer attends or reaches through a project
+ * Meetings viewer attends or reaches
  * @param {WorkViewer} viewer - Viewer
  * @return {Prisma.MeetingWhereInput} - Meeting filter
  */
@@ -102,7 +102,7 @@ export const meetingVisibility = (viewer: WorkViewer): Prisma.MeetingWhereInput 
       }
 
 /**
- * Refuse a project the viewer is not named on
+ * Refuse project viewer not named on
  * @param {string} id - Project identifier
  * @param {WorkViewer} viewer - Viewer
  * @return {Promise<void>} - Throws when hidden
@@ -114,7 +114,7 @@ export const assertProjectVisible = async (id: string, viewer: WorkViewer): Prom
 }
 
 /**
- * Refuse a task the viewer cannot reach
+ * Refuse task viewer cannot reach
  * @param {string} id - Task identifier
  * @param {WorkViewer} viewer - Viewer
  * @return {Promise<void>} - Throws when hidden
@@ -126,7 +126,7 @@ export const assertTaskVisible = async (id: string, viewer: WorkViewer): Promise
 }
 
 /**
- * Refuse a meeting the viewer cannot reach
+ * Refuse meeting viewer cannot reach
  * @param {string} id - Meeting identifier
  * @param {WorkViewer} viewer - Viewer
  * @return {Promise<void>} - Throws when hidden

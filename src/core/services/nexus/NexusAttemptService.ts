@@ -24,7 +24,7 @@ export interface AttemptActor {
 const lockKey = ({ accountId, address }: AttemptActor): string => `${accountId}:${address}`
 
 /**
- * Refuse a locked or too eager attempt
+ * Refuse locked or eager attempt
  * @param {AttemptActor} actor - Who is trying
  * @return {Promise<void>} - Throws when refused
  */
@@ -58,7 +58,7 @@ export const assertAttemptOpen = async (actor: AttemptActor): Promise<void> => {
 }
 
 /**
- * Open a lockout for this member & address
+ * Open lockout for member & address
  * @param {AttemptActor} actor - Who failed
  * @param {number} duration - Milliseconds
  * @return {Promise<void>}
@@ -75,7 +75,7 @@ const openLockout = async (actor: AttemptActor, duration: number): Promise<void>
 }
 
 /**
- * Record an attempt & lock when the failures pile up
+ * Record attempt & lock on failures
  * @param {AttemptActor} actor - Who tried
  * @param {NexusAttemptKind} kind - Factor tried
  * @param {boolean} succeeded - Attempt outcome

@@ -23,26 +23,26 @@ export interface PlayHudProps {
   game: PlayGameName
   sessionId: string
   isSeated: boolean
-  // Info card figures, left to right
+  // Info card figures
   blocks: PlayHudBlock[]
-  // Players, best first
+  // Players
   rows: PlayHudRow[]
-  // Players strip on top, off when the table already shows them
+  // Players strip on top
   hasStrip?: boolean
-  // Clock alone on top & no score card, the game folds the rest away
+  // Clock alone on top
   isCompact?: boolean
-  // Wider info card when the game has room for it
+  // Wider info card with room
   isWide?: boolean
-  // Keys stuck to the right edge on a phone
+  // Keys stuck right edge on phone
   isFlush?: boolean
-  // Block on the left, level with the table
+  // Block on the left
   lead?: ReactNode
   // Extra blocks over the table
   children?: ReactNode
 }
 
 /**
- * Screen HUD: players, info card, keys & score card, skinned by the game
+ * Screen HUD players & score card
  * @param {PlayHudProps} props - Game & figures
  * @return {JSX.Element}
  */
@@ -64,7 +64,7 @@ export const PlayHud = ({
   const hasClock = usePlayPref(game, 'clock')
   const isPhone = useIsMobileShell()
 
-  // Only the keys stay, to bring the HUD back
+  // Only the keys stay
   if (isHidden) {
     return (
       <div className={PLAY_HUD.root} data-hud={game.toLowerCase()}>

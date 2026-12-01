@@ -32,7 +32,7 @@ interface JumbleTable {
 }
 
 /**
- * Clock of a round opening at a moment
+ * Clock of round opening at moment
  * @param {JumbleGameSettings} settings - Game settings
  * @param {Date} startsAt - Opening
  * @param {number} length - Letters of the word
@@ -50,7 +50,7 @@ const clockOf = (settings: JumbleGameSettings, startsAt: Date, length: number) =
 }
 
 /**
- * Next moment the table has to move
+ * Next table move moment
  * @param {JumbleGame} game - Table
  * @param {JumbleGameSettings} settings - Game settings
  * @return {Date} - Deadline
@@ -88,7 +88,7 @@ const withTable = (
   })
 
 /**
- * Words already played, comparable form
+ * Words already played
  * @param {Prisma.TransactionClient | typeof prisma} client - Database
  * @param {string} sessionId - Game
  * @return {Promise<Set<string>>} - Words
@@ -104,7 +104,7 @@ const playedWords = async (
 }
 
 /**
- * Seat the table, open the first round
+ * Seat the table
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -156,7 +156,7 @@ const closeTable = async ({ tx, session }: JumbleTable): Promise<EngineStep> => 
 }
 
 /**
- * Round over: its line is written, the answer stays on screen for a while
+ * Round over line written
  * @param {JumbleTable} table - Locked table
  * @param {Prisma.JumbleRoundUncheckedCreateInput} line - Round line without game & round
  * @param {Prisma.JumbleGameUpdateInput} [data] - Extra table changes
@@ -213,7 +213,7 @@ const nextRound = async (table: JumbleTable): Promise<EngineStep> => {
 }
 
 /**
- * Play every overdue move of the table
+ * Play overdue table moves
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -241,7 +241,7 @@ export const settleTable = (session: EngineSession): Promise<EngineStep> =>
   })
 
 /**
- * Rounds won in a row by a player, this one included
+ * Rounds won in row by player
  * @param {JumbleTable} table - Locked table
  * @param {string} accountId - Solver
  * @return {Promise<number>} - Streak
@@ -257,7 +257,7 @@ const streakOf = async ({ tx, session, game }: JumbleTable, accountId: string): 
 }
 
 /**
- * Try a word on the round, the first right one takes it
+ * Try a word on the round
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
  * @param {Record<string, unknown>} raw - Body with the word

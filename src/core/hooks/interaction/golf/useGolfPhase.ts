@@ -6,7 +6,7 @@ import type { GolfBoardState } from '@/core/lib/play/golf'
 import type { GolfPhaseName } from '@/utils/constants/games/play'
 
 /**
- * Stage of the hole, read again at each of its timers
+ * Stage of the hole
  * @param {GolfBoardState} board - Board
  * @return {GolfPhaseName} - Stage now
  */

@@ -2,10 +2,10 @@ import type { IconName } from '@/declarations/ui/glyphs/icons'
 import type { HomeTaskKind } from '@/types/people/personal'
 
 /**
- * How a kind of home task reads once gathered
+ * Home task kind once gathered
  * @typedef {Object} TaskGroupOption
  * @property {string} one - Sentence for a single task
- * @property {string} other - Sentence for several, {n} stands for the count
+ * @property {string} other - Sentence for several
  * @property {string} title - Title of the talk walking them
  * @property {IconName} icon - Glyph
  */
@@ -18,14 +18,14 @@ export interface TaskGroupOption {
 }
 
 /**
- * Separator between the facts of a task context
+ * Task context fact separator
  * @type {string}
  */
 
 export const CONTEXT_SEPARATOR = ', '
 
 /**
- * Gathered task kinds, by the group key of their entries
+ * Gathered task kinds
  * @type {Record<string, TaskGroupOption>}
  */
 
@@ -129,7 +129,7 @@ export const TASK_GROUPS: Record<string, TaskGroupOption> = {
 }
 
 /**
- * Kinds of home task the timeline mirrors into the task board
+ * Home task kinds mirrored to tasks
  * @type {readonly HomeTaskKind[]}
  */
 
@@ -145,7 +145,7 @@ export const SYSTEM_TASK_KINDS: readonly HomeTaskKind[] = [
 ]
 
 /**
- * Kinds of home task that also sit on the task board
+ * Home task kinds on task board
  * @type {readonly HomeTaskKind[]}
  */
 

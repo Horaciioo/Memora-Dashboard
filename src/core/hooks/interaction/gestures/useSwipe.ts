@@ -102,7 +102,6 @@ export const useSwipe = ({
 
     if (typeof edgeStartPx === 'number' && withinEdge > edgeStartPx) return
 
-    // The press stays a
     // so a tap on
     origin.current = {
       x: event.clientX,

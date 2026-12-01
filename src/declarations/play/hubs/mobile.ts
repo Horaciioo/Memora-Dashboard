@@ -81,7 +81,7 @@ export const PLAY_MOBILE_COPY = {
 export const PLAY_BUBBLES = { max: 3, ttlMs: 7000 } as const
 
 /**
- * Copy of the portrait menu in the tab bar
+ * Copy of portrait tab menu
  * @type {Record<string, string>}
  */
 
@@ -96,7 +96,7 @@ export const PLAY_ME_COPY = {
 } as const
 
 /**
- * Sections of Play, each grouping a few pages
+ * Sections of Play
  * @type {Record<string, string>}
  */
 

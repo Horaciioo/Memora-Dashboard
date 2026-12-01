@@ -9,7 +9,7 @@ import { PlayGames } from '@/utils/constants/games/play'
  * Counters & gaps of the inventory
  * @typedef {Object} InventoryReport
  * @property {Record<string, number>} counts - Items per family
- * @property {string[]} unranged - Items found in the code but not ranged
+ * @property {string[]} unranged - Items in code not ranged
  * @property {string[]} stale - Entries pointing at nothing
  */
 

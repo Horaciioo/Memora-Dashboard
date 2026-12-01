@@ -26,7 +26,7 @@ const refreshFront = (state: ConcordatState, tile: number): void => {
   else front.delete(tile)
 }
 
-// Province count & held share of one player
+// Province count & held share
 const countProvince = (state: ConcordatState, player: number, tile: number, step: 1 | -1): void => {
   const province = state.map.province[tile]
   if (!province) return
@@ -45,7 +45,7 @@ const countProvince = (state: ConcordatState, player: number, tile: number, step
 }
 
 /**
- * Give a tile to a player, zero for none
+ * Give a tile to a player
  * @param {ConcordatState} state - Game
  * @param {number} tile - Tile
  * @param {number} to - New owner
@@ -85,7 +85,7 @@ export const transferTile = (state: ConcordatState, tile: number, to: number): v
 }
 
 /**
- * Rebuild counters & borders from the owner layer
+ * Rebuild counters from owner layer
  * @param {ConcordatState} state - Game
  * @return {void}
  */

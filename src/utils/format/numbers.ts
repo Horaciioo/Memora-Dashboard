@@ -12,7 +12,7 @@ export function formatNumber(num: number): string {
 
 /**
  * Format a ratio as a percentage
- * @param {number} ratio - Ratio, one for the whole
+ * @param {number} ratio - Ratio
  * @return {string} - Rounded percentage
  */
 

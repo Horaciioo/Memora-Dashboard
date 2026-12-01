@@ -25,7 +25,7 @@ export interface SceneControls {
 }
 
 /**
- * Drive the Mod View from a scripted scene
+ * Mod View from scripted scene
  * @param {ModViewScene} scene - Scene to play
  * @param {Object} options - Playback options
  * @param {string} options.actorName - Name the learner acts under

@@ -6,7 +6,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 import type { PermissionName } from '@/utils/constants/access/permissions'
 import type { ModViewIntent, ModViewWindow } from '@/types/live/modview'
 
-// Livecon level at which only the admin talks
+// Livecon level where only admin talks
 const CRISIS_LEVEL = 1
 
 /**
@@ -99,7 +99,7 @@ const exposedOn = (intent: ModViewIntent, platform: LivePlatformName): boolean =
 }
 
 /**
- * Decide whether a gesture is open to the viewer
+ * Decide if gesture opens to viewer
  * @param {ModViewIntent} intent - Gesture
  * @param {Object} context - Live context
  * @param {PermissionName[]} context.permissions - Held on this live
@@ -130,7 +130,7 @@ export const gateIntent = (
     return { allowed: false, reason: MODVIEW_LOCK_COPY.platform }
   }
 
-  // Livecon 1 silences public talk for everyone but the admin
+  // Livecon 1 silences public talk
   if (
     intent.kind === 'say' &&
     context.liveconLevel === CRISIS_LEVEL &&

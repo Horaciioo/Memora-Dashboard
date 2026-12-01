@@ -9,7 +9,7 @@ import { PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_INVITE } from '@/declarations/ui/variants'
 
 /**
- * Button opening a code field to enter a private game
+ * Button opening private game code
  * @param {Object} props - Style
  * @param {string} [props.className] - Button style
  * @return {JSX.Element}

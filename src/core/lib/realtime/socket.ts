@@ -28,12 +28,12 @@ interface PendingRequest {
   timer: number
 }
 
-// One socket per tab, shared by every topic
+// One socket per tab
 const state = {
   socket: null as WebSocket | null,
   isOpen: false,
   isConnecting: false,
-  // Reconnects after a drop raise a resync
+  // Reconnects raise a resync
   hasOpened: false,
   attempt: 0,
   heardAt: 0,
@@ -52,7 +52,7 @@ const notify = (): void => {
 }
 
 /**
- * Write a frame when the socket is open
+ * Write frame when socket open
  * @param {RealtimeFrame} frame - Frame
  * @return {boolean} - Sent
  */
@@ -65,7 +65,7 @@ const write = (frame: RealtimeFrame): boolean => {
 }
 
 /**
- * Hand an event to a topic's listeners
+ * Event to topic listeners
  * @param {string} topic - Topic
  * @param {string} event - Event
  * @param {unknown} data - Payload
@@ -106,7 +106,7 @@ const onMessage = (message: MessageEvent<string>): void => {
 }
 
 /**
- * Next wait before reconnecting, doubled & spread
+ * Next wait before reconnecting
  * @return {number} - Milliseconds
  */
 
@@ -119,7 +119,7 @@ const backoff = (): number => {
 }
 
 /**
- * Forget the socket, then come back while topics remain
+ * Forget the socket
  * @param {boolean} [isNow] - Reconnect without waiting
  * @return {void}
  */
@@ -147,7 +147,7 @@ const drop = (isNow = false): void => {
 }
 
 /**
- * Ping the server, a silent socket is dropped
+ * Ping the server
  * @return {void}
  */
 
@@ -157,7 +157,7 @@ const beat = (): void => {
 }
 
 /**
- * Socket open: follow every topic again, catch up after a drop
+ * Socket open follows topics again
  * @return {void}
  */
 
@@ -175,7 +175,7 @@ const onOpen = (): void => {
 }
 
 /**
- * Open the socket with a fresh ticket
+ * Open socket with fresh ticket
  * @return {Promise<void>} - Opening
  */
 
@@ -197,7 +197,7 @@ async function connect(): Promise<void> {
   socket.onclose = (event) => drop(event.code === REALTIME_CLOSE.expired)
 }
 
-// Back on the tab or the network, no waiting
+// Back on tab or network
 const wake = () => {
   if (state.isOpen || !state.topics.size) return
   state.attempt = 0
@@ -213,7 +213,7 @@ if (typeof window !== 'undefined') {
 }
 
 /**
- * Listen to a topic over the shared socket
+ * Listen to topic on socket
  * @param {string} topic - Topic
  * @param {RealtimeHandler} handler - Listener
  * @return {() => void} - Stop listening
@@ -235,7 +235,7 @@ export const listenRealtime = (topic: string, handler: RealtimeHandler): (() => 
     state.topics.delete(topic)
     write({ k: REALTIME_KINDS.unsubscribe, t: topic })
     if (state.topics.size) return
-    // Kept a moment for the next page
+    // Kept a moment for next page
     state.idleTimer = window.setTimeout(() => {
       if (!state.topics.size) drop()
     }, REALTIME_SETTINGS.idleCloseSeconds * SECOND_MS)
@@ -267,7 +267,7 @@ export const watchRealtime = (watcher: () => void): (() => void) => {
  * Ask the server over the socket
  * @param {RealtimeOp} op - Request
  * @param {unknown} data - Body
- * @return {Promise<T>} - Answer, rejects like the API client
+ * @return {Promise<T>} - Answer
  */
 
 export const requestRealtime = <T>(op: RealtimeOp, data: unknown): Promise<T> =>

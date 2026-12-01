@@ -19,7 +19,7 @@ export interface LudoDiceProps {
 }
 
 /**
- * One die, or two stacked over the avatar's middle when the throw is double: the die not kept turns see-through
+ * One die
  * @param {LudoDiceProps} props - Dice
  * @return {JSX.Element}
  */

@@ -94,11 +94,11 @@ export const ASSISTANT_INTRO_COPY = {
 } as const
 
 /**
- * First line of the chat, written to the member
+ * First line of the chat
  * @typedef {Object} AssistantHello
- * @property {string} text - Line kept, the name is a fictive mention
- * @property {string} [draft] - Line typed first, then wiped
- * @property {readonly [number, number]} [hours] - Hours it fits, [from, to[ wrapping past midnight
+ * @property {string} text - Line kept
+ * @property {string} [draft] - Line typed first
+ * @property {readonly [number, number]} [hours] - Hours it fits
  */
 
 export interface AssistantHello {
@@ -108,7 +108,7 @@ export interface AssistantHello {
 }
 
 /**
- * Welcomes, one drawn each time among those fitting the hour
+ * Welcomes
  * @type {readonly AssistantHello[]}
  */
 
@@ -138,10 +138,10 @@ export const ASSISTANT_HELLOS: readonly AssistantHello[] = [
 ]
 
 /**
- * Line the Memora button says when the Home loads
+ * Line on Memora button at Home
  * @typedef {Object} AssistantWelcome
- * @property {string} text - Line, {name} stands for the first name
- * @property {readonly [number, number]} [hours] - Hours it fits, [from, to[ wrapping past midnight
+ * @property {string} text - Line
+ * @property {readonly [number, number]} [hours] - Hours it fits
  */
 
 export interface AssistantWelcome {
@@ -150,7 +150,7 @@ export interface AssistantWelcome {
 }
 
 /**
- * Lines of the Home, one drawn each load among those fitting the hour
+ * Lines of the Home
  * @type {readonly AssistantWelcome[]}
  */
 
@@ -166,7 +166,7 @@ export const ASSISTANT_WELCOMES: readonly AssistantWelcome[] = [
 ]
 
 /**
- * Chat openers, one drawn each time
+ * Chat openers
  * @type {readonly string[]}
  */
 

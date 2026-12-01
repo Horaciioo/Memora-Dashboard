@@ -61,7 +61,7 @@ export interface HubSnapshot {
 }
 
 /**
- * Hub the HTTP server hands its upgrades to
+ * Hub for HTTP upgrades
  * @typedef {Object} RealtimeHub
  */
 
@@ -74,7 +74,7 @@ export interface RealtimeHub {
 }
 
 /**
- * Writer of a socket, dropping readers too far behind
+ * Writer of a socket
  * @param {WebSocket} socket - Socket
  * @return {(frame: string) => void} - Writer
  */
@@ -94,7 +94,7 @@ const writerOf =
 /**
  * Read one browser frame
  * @param {RawData} raw - Bytes
- * @return {RealtimeFrame | null} - Frame, null when unreadable
+ * @return {RealtimeFrame | null} - Frame
  */
 
 const readFrame = (raw: RawData): RealtimeFrame | null => {
@@ -123,7 +123,7 @@ const wireSocket = (
   registry: RealtimeRegistry
 ): void => {
   const { socket } = held
-  // Rights read again with a fresh ticket
+  // Rights read again with fresh ticket
   const expiry = setTimeout(
     () => socket.close(REALTIME_CLOSE.expired),
     REALTIME_SETTINGS.sessionMaxMinutes * MINUTE_MS
@@ -196,7 +196,7 @@ export const createHub = (registry: RealtimeRegistry): RealtimeHub => {
       sockets.add(held)
       wireSocket(held, sockets, registry)
 
-      // A loop of reconnections is worth a line
+      // Reconnection loop worth a line
       const opens = noteSocketEvent(session.id, 'open')
       if (opens > NEXUS_REALTIME.reconnectPerMinute) {
         void recordError({

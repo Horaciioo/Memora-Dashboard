@@ -19,11 +19,11 @@ import { DAY_MS } from '@/utils/constants/time'
 import { UnbanStatuses } from '@/utils/constants/live/unban'
 import { formatWeekday, formatWeekdayTime } from '@/utils/format/time/dates'
 
-// What a list says at most, the rest is counted
+// What a list says at most
 const cap = () => ASSISTANT_SETTINGS.pointLines
 
 /**
- * Meeting of the member that comes next
+ * Next meeting of member
  * @type {Resolver}
  */
 
@@ -94,7 +94,7 @@ export const resolveLateProjects: Resolver = async ({ session, access, scope, pa
 }
 
 /**
- * Where a project stands: state, leads, load & deadline
+ * Where project stands & deadline
  * @type {Resolver}
  */
 
@@ -159,7 +159,7 @@ export const resolveProjectPoint: Resolver = async (context) => {
   })
 }
 
-// Days an announcement stays « of the week »
+// Days announcement stays of the week
 const WEEK_DAYS = 7
 
 /**

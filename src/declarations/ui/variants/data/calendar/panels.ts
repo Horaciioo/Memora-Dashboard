@@ -6,7 +6,7 @@ import { BOARD_STYLES } from '@/declarations/ui/variants/data/tables/board'
  */
 
 export const CALENDAR_SIDEBAR = {
-  // Filters button of the screens without a sidebar
+  // Filters button without sidebar
   trigger: 'md:hidden',
   sheetBody: 'flex flex-col gap-6',
   // Sidebar version
@@ -37,13 +37,13 @@ export const CALENDAR_SIDEBAR = {
   rowLabel: 'min-w-0 flex-1 truncate',
   mark: 'flex size-6 shrink-0 items-center justify-center',
   markOff: 'opacity-45 grayscale',
-  // A selected row fades from a light green wash into the ground
+  // Selected row green wash
   rowOn:
     'bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-success)_16%,transparent),transparent)] font-semibold text-[var(--color-ink)]',
-  // A switched off row reads in retreat
+  // Switched off row in retreat
   rowOff: 'text-[var(--color-ink-subtle)]',
   rowGlyph: 'size-5 shrink-0 opacity-70',
-  // A selected calendar turns its glyph green
+  // Selected calendar glyph green
   rowGlyphOn: 'text-[color-mix(in_srgb,var(--color-success)_70%,black)] opacity-100',
   search:
     'w-full rounded-[var(--radius-md)] border border-[var(--color-field-border)] bg-[var(--color-field)] px-3 py-2 text-sm text-[var(--color-on-field)] outline-none placeholder:text-[var(--color-on-field-subtle)] focus:border-[var(--color-field-border-strong)]',
@@ -55,7 +55,7 @@ export const CALENDAR_SIDEBAR = {
  */
 
 export const CALENDAR_DETAIL = {
-  // Events held by a period, one block per day
+  // Events held by a period
   periodDays: 'flex flex-col gap-4',
   periodDay: 'flex flex-col gap-1.5',
   periodDayTitle: 'text-sm font-bold first-letter:uppercase',
@@ -73,10 +73,10 @@ export const CALENDAR_DETAIL = {
   rule: 'h-px w-full bg-[var(--color-border)]',
   facts: 'flex flex-col gap-1.5 text-sm text-[var(--color-ink-subtle)]',
   section: 'flex flex-col gap-3',
-  // Names land one after the other once the card is ready
+  // Names land in turn
   rollItem:
     'translate-y-1 opacity-0 transition-[opacity,translate] duration-[var(--motion-duration-panel)] ease-out motion-reduce:transition-none group-data-[ready=true]/roll:translate-y-0 group-data-[ready=true]/roll:opacity-100 group-data-[ready=true]/roll:delay-[calc(var(--i)*70ms)]',
-  // Tinted tile in the accent, like a task column
+  // Tinted tile in the accent
   tile: `${BOARD_STYLES.columnTint} flex flex-col gap-3 rounded-[var(--radius-md)] p-3`,
   card: 'flex flex-col gap-4 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4',
   answer: 'flex flex-wrap gap-2',
@@ -86,7 +86,7 @@ export const CALENDAR_DETAIL = {
     'cursor-pointer text-xs text-[var(--color-ink-subtle)] underline underline-offset-2 transition-colors hover:text-[var(--color-ink)]',
   columns: 'flex flex-col gap-3',
   divider: 'flex justify-center border-t border-[var(--color-border)] pt-4',
-  // Content left, divider, roll-call right
+  // Content left
   split: 'grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]',
   splitDivider: 'h-px w-full bg-[var(--color-border)] md:h-auto md:w-px',
   main: 'flex min-w-0 flex-col gap-6',

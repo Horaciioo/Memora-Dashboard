@@ -16,7 +16,7 @@ import { MODVIEW_REASONS, MODVIEW_WARN } from '@/declarations/ui/variants'
 import type { ModReasonKind } from '@/types/live/actions'
 
 export interface ReasonDialogProps {
-  // Opens the saved reasons of this sanction
+  // Opens saved sanction reasons
   kind?: ModReasonKind
   // Says who is sanctioned & how
   description: string
@@ -24,7 +24,7 @@ export interface ReasonDialogProps {
   confirmLabel: string
   // A blank reason blocks the confirm
   isRequired?: boolean
-  // Extra check from the fields in children
+  // Extra check from child fields
   canConfirm?: boolean
   // Fields above the reason
   children?: ReactNode
@@ -33,7 +33,7 @@ export interface ReasonDialogProps {
 }
 
 /**
- * Asks the reason of a sanction before it goes out
+ * Asks sanction reason first
  * @param {ReasonDialogProps} props - Dialog props
  * @return {JSX.Element}
  */
@@ -62,7 +62,7 @@ export const ReasonDialog = ({
     onClose()
   }
 
-  // Enter then sends, a phone keeps its keyboard down
+  // Enter then sends
   const pick = (text: string) => {
     setReason(text)
     if (!isTouchDevice()) requestAnimationFrame(() => field.current?.focus())
@@ -78,7 +78,7 @@ export const ReasonDialog = ({
       value={reason}
       onChange={(event) => setReason(event.target.value)}
       onKeyDown={(event) => {
-        // Enter sends, Shift+Enter breaks the line
+        // Enter sends
         if (event.key === 'Enter' && !event.shiftKey) {
           event.preventDefault()
           confirm()

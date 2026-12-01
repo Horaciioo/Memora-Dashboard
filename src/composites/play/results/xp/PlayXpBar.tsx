@@ -11,11 +11,11 @@ export interface PlayXpBarProps {
   title: string
   ladder: PlayRewardLadder
   gained: number
-  // Group quest boost running, lights the bar
+  // Group quest boost running
   boost?: PlayRewardView['questBoost']
 }
 
-// Time left as hours, or minutes under the hour
+// Time left as hours
 const boostTimeLeft = (until: string): string => {
   const left = Math.max(0, Date.parse(until) - Date.now())
   const hours = Math.ceil(left / HOUR_MS)
@@ -26,8 +26,8 @@ const boostTimeLeft = (until: string): string => {
 }
 
 /**
- * One XP ladder: level chips on both ends & a bar that fills on its own
- * @param {PlayXpBarProps} props - Title, standing before & after, XP gained
+ * XP ladder level chips & bar
+ * @param {PlayXpBarProps} props - Title
  * @return {JSX.Element}
  */
 

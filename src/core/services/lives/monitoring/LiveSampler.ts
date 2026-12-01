@@ -8,7 +8,7 @@ import { SECOND_MS } from '@/utils/constants/time'
 const lastSampled = new Map<string, number>()
 
 /**
- * Keep the viewer count of a live
+ * Keep viewer count of live
  * @param {string} liveId - Live
  * @param {number} viewers - Spectators read with the stream
  * @return {Promise<void>} - Sampled

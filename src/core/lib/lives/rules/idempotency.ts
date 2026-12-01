@@ -18,7 +18,7 @@ const sharedKey = (key: string) => {
 }
 
 /**
- * Claim a gesture key once: a double click finds it taken
+ * Claim gesture key once
  * @param {string} key - Gesture key
  * @return {Promise<boolean>} - First claim
  */
@@ -33,7 +33,7 @@ export const claimGestureKey = async (key: string): Promise<boolean> => {
     return claimed === 'OK'
   }
 
-  // Expired keys dropped as the map is read
+  // Expired keys dropped on map read
   const now = Date.now()
   for (const [stored, expiresAt] of keys) if (expiresAt < now) keys.delete(stored)
   if (keys.has(key)) return false

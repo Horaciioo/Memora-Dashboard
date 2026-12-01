@@ -121,7 +121,7 @@ export const taskFields = async (
 const MANAGED_FIELDS = ['ownerId', 'stateId', 'dueDate'] as const
 
 /**
- * Pin the fields a member cannot move
+ * Pin fields member cannot move
  * @param {FormValues} values - Parsed body
  * @param {FormValues} [current] - Stored values
  * @return {FormValues} - Safe values
@@ -130,7 +130,7 @@ const MANAGED_FIELDS = ['ownerId', 'stateId', 'dueDate'] as const
 export const lockTaskValues = (values: FormValues, current?: FormValues): FormValues => {
   const locked = { ...values }
 
-  // Keep stored, or let defaults land
+  // Keep stored
   for (const name of MANAGED_FIELDS) {
     if (current && name in current) locked[name] = current[name]
     else delete locked[name]
@@ -153,7 +153,7 @@ export const lockTaskFields = (fields: FieldDefinition[]): FieldDefinition[] =>
   )
 
 /**
- * Drop the managed fields from a creation form
+ * Drop managed fields from form
  * @param {FieldDefinition[]} fields - Task form
  * @return {FieldDefinition[]} - Form without them
  */

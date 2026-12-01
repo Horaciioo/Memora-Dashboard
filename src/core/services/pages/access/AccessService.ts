@@ -18,7 +18,7 @@ import type { PageCapability, PageLevelName } from '@/declarations/pages/access'
  * @property {ChainRow} page - Page row
  * @property {ChainRow[]} chain - Page then ancestors
  * @property {PageLevelName} level - Effective level
- * @property {boolean} isTrashed - Page or an ancestor is in the trash
+ * @property {boolean} isTrashed - Page or ancestor in trash
  */
 
 export interface ReachedPage {
@@ -29,7 +29,7 @@ export interface ReachedPage {
 }
 
 /**
- * Level of a member on a loaded chain
+ * Member level on loaded chain
  * @param {ChainRow[]} chain - Page then ancestors
  * @param {PageViewer} viewer - Member asking
  * @return {PageLevelName | null} - Effective level
@@ -39,7 +39,7 @@ export const levelOnChain = (chain: ChainRow[], viewer: PageViewer): PageLevelNa
   resolvePageLevel(chain.map(toAccessNode), viewer)
 
 /**
- * Keep a refused attempt, page id only
+ * Keep a refused attempt
  * @param {PageViewer} viewer - Member refused
  * @param {string} pageId - Page asked
  * @return {Promise<void>} - Recorded
@@ -56,7 +56,7 @@ const journalDenial = (viewer: PageViewer, pageId: string): Promise<void> =>
   }).catch(() => undefined)
 
 /**
- * Open a page for one gesture, refused by default
+ * Open a page for one gesture
  * @param {string} pageId - Page id
  * @param {PageViewer} viewer - Member asking
  * @param {PageCapability} capability - Gesture
@@ -86,7 +86,7 @@ export const requirePage = async (
     throw notFound()
   }
 
-  // The trash opens to who may empty it
+  // Trash opens to emptiers
   if (isTrashed && !(options.allowTrashed && levelAllows(level, 'trash'))) throw notFound()
   if (!levelAllows(level, capability)) throw forbidden()
 
@@ -94,7 +94,7 @@ export const requirePage = async (
 }
 
 /**
- * Every page a member may open, one query
+ * Every page a member may open
  * @param {PageViewer} viewer - Member asking
  * @return {Promise<string[]>} - Page ids
  */
@@ -126,7 +126,7 @@ export const reachablePageIds = async (viewer: PageViewer): Promise<string[]> =>
 }
 
 /**
- * Members among a list who may read a page
+ * Members who may read page
  * @param {string} pageId - Page id
  * @param {string[]} accountIds - Candidates
  * @return {Promise<string[]>} - Readers

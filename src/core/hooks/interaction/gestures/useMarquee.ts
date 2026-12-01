@@ -4,7 +4,7 @@ import { useCallback, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import { GESTURE_SETTINGS } from '@/declarations/configurations/settings'
 
-// Attribute carrying the id of a selectable item
+// Attribute with selectable item id
 export const SELECTABLE_ATTRIBUTE = 'data-select-id'
 
 // Targets that keep their own click
@@ -46,7 +46,7 @@ const boxOf = (from: { x: number; y: number }, to: { x: number; y: number }): Ma
   height: Math.abs(to.y - from.y),
 })
 
-// Ids of the items a box touches
+// Ids of items a box touches
 const caughtBy = (container: HTMLElement, box: MarqueeRect): string[] =>
   [...container.querySelectorAll<HTMLElement>(`[${SELECTABLE_ATTRIBUTE}]`)]
     .filter((node) => {
@@ -62,7 +62,7 @@ const caughtBy = (container: HTMLElement, box: MarqueeRect): string[] =>
     .map((node) => node.getAttribute(SELECTABLE_ATTRIBUTE)!)
 
 /**
- * Draw a rectangle over empty space to select the items it touches
+ * Rectangle selects touched items
  * @param {boolean} enabled - Gesture is available
  * @param {(ids: string[], additive: boolean) => void} onSelect - Called once the drag ends
  * @return {Marquee} - Rectangle & pointer handler
@@ -102,7 +102,7 @@ export const useMarquee = (
         document.removeEventListener('selectstart', keepText)
         setRect(null)
 
-        // A bare click on empty space drops the selection
+        // Bare click drops selection
         onSelect(box ? caughtBy(container, box) : [], additive)
       }
 

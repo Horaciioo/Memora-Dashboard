@@ -36,7 +36,7 @@ export const PRESENCE_STATUS_COPY: Record<PresenceStatus, string> = {
 }
 
 /**
- * Caret colours, one per member, never green
+ * Caret colours
  * @type {string[]}
  */
 

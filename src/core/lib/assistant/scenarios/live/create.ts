@@ -15,16 +15,16 @@ import type { ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
 import { MINUTE_MS } from '@/utils/constants/time'
 import { fillTemplate } from '@/utils/format/text/strings'
 
-// Lengths offered, in minutes
+// Lengths offered
 const LENGTHS = [60, 120, 180, 240]
 
-// A wall clock moment moved by minutes
+// Wall clock moment moved by minutes
 const endOf = (start: string, minutes: number): string =>
   new Date(Date.parse(`${start}:00Z`) + minutes * MINUTE_MS).toISOString().slice(0, 16)
 
 /**
- * Ask the platform, one write key per try
- * @return {Promise<ScenarioMove>} - Platforms, or why none
+ * Ask the platform
+ * @return {Promise<ScenarioMove>} - Platforms
  */
 
 export const createStart: ScenarioStep = async () => {
@@ -46,10 +46,10 @@ export const createStart: ScenarioStep = async () => {
 }
 
 /**
- * Platform picked, ask the creator unless there is only one
+ * Platform picked
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Template identifier
- * @return {Promise<ScenarioMove>} - Creators, or straight on
+ * @return {Promise<ScenarioMove>} - Creators
  */
 
 export const platformAnswer: ScenarioStep = async (context, answer) => {
@@ -85,13 +85,13 @@ export const creatorAnswer: ScenarioStep = async (context, answer): Promise<Scen
     say: [COPY.whenAsk, COPY.whenHint],
     ask: { kind: 'text' },
     next: 'whenAnswer',
-    // A creator chosen before wins over the lone one
+    // Chosen creator beats lone one
     data: picked ? { creatorId: picked.id, creatorName: picked.name } : {},
   }
 }
 
 /**
- * Read day & hour, ask the missing hour
+ * Read day & hour
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
  * @return {Promise<ScenarioMove>} - Next move
@@ -130,7 +130,7 @@ export const lengthAnswer: ScenarioStep = async (context, answer) => ({
 })
 
 /**
- * Sum up before writing on the calendar
+ * Sum up before calendar writing
  * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Recap & its two answers
  */
@@ -163,7 +163,7 @@ export const recapAnswer: ScenarioStep = async (context, answer) =>
 /**
  * Post the live on the calendar
  * @param {ScenarioContext} context - Member & data
- * @return {Promise<ScenarioMove>} - Done with its link, or why not
+ * @return {Promise<ScenarioMove>} - Done with its link
  */
 
 export const save: ScenarioStep = async (context) => {

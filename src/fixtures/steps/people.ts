@@ -62,7 +62,7 @@ const slug = (name: string): string =>
     .toLowerCase()
 
 /**
- * Division rank a status & seniority lead to
+ * Division rank from status & seniority
  * @param {Status} status - Membership status
  * @return {number | null} - Division rank
  */
@@ -79,7 +79,7 @@ const divisionRank = (status: Status): number | null => {
 }
 
 /**
- * Write one account with everything its file shows
+ * One account with its whole file
  * @param {object} seed - Who to write
  * @param {Reference} reference - Reference rows
  * @param {number} index - Rank
@@ -271,7 +271,7 @@ export const seedPeople = async (reference: Reference): Promise<Cast> => {
   return { root, admins: [root, coAdmin], responsables, moderators, everyone, teams }
 }
 
-// Teams every creator splits its moderators into
+// Teams each creator splits moderators into
 const TEAM_NAMES: [string, string, FunctionKey | null][] = [
   ['Lives du soir', 'Couvre les lives de 19 h à la fin.', 'functionLive'],
   ['Discord', 'Tickets, salons et automod.', 'functionDiscord'],
@@ -279,7 +279,7 @@ const TEAM_NAMES: [string, string, FunctionKey | null][] = [
 ]
 
 /**
- * Split each creator's moderators into teams led by its responsables
+ * Split creator moderators into teams
  * @param {Reference} reference - Reference rows
  * @param {Person[]} responsables - Responsables
  * @param {Person[]} moderators - Moderators
@@ -343,7 +343,7 @@ const seedTeams = async (
 }
 
 /**
- * Fill what each moderator file shows: networks, constraints, private notes, overrides
+ * Moderator file networks & overrides
  * @param {Reference} reference - Reference rows
  * @param {Person[]} everyone - Fixture people
  * @param {Person[]} responsables - Authors of the notes

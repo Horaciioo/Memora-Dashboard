@@ -6,7 +6,7 @@ import { NavalPhases } from '@/utils/constants/games/naval'
 import type { NavalPhaseName, NavalWeaponName } from '@/utils/constants/games/play'
 
 /**
- * Thing that happened between two boards, captains & matches by index
+ * Thing that happened between two boards
  * @typedef {Object} NavalEvent
  */
 
@@ -36,7 +36,7 @@ export type NavalEvent =
 export const HEAVY_SHARE = 0.5
 
 /**
- * Whether a square belongs to a ship
+ * Whether square belongs to ship
  * @param {NavalShip} ship - Ship
  * @param {number} x - Column
  * @param {number} y - Row
@@ -49,9 +49,9 @@ const covers = (ship: NavalShip, x: number, y: number): boolean =>
     : x === ship.x && y >= ship.y && y < ship.y + ship.length
 
 /**
- * Damage events of one strike, ships named only when the viewer owns them
+ * Damage events of one strike
  * @param {NavalBoardState} next - Newer board
- * @param {number} viewer - Viewer's index, -1 for a spectator
+ * @param {number} viewer - Viewer's index
  * @param {Extract<NavalEvent, { kind: 'strike' }>} hit - Strike
  * @return {NavalEvent[]} - Damage events
  */
@@ -67,7 +67,7 @@ const damageOf = (
   const fleet = hit.target === viewer ? next.you?.fleet : null
   if (!fleet) return [{ ...base, level: 1 }]
 
-  // Only the ships of this strike that are still afloat
+  // Only strike ships still afloat
   const all = shotViewsOf(next.shots).filter(
     (shot) => shot.match === hit.match && shot.target === hit.target && isHitCode(shot.code)
   )
@@ -82,10 +82,10 @@ const damageOf = (
 }
 
 /**
- * Events between two authoritative boards, nothing on a first board
+ * Events between two authoritative boards
  * @param {NavalBoardState | undefined} previous - Board held
  * @param {NavalBoardState} next - Board received
- * @param {number} [viewer] - Viewer's index, -1 for a spectator
+ * @param {number} [viewer] - Viewer's index
  * @return {NavalEvent[]} - Events in playing order
  */
 

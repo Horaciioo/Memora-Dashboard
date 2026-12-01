@@ -25,7 +25,7 @@ const online: NexusHandler = async () => ({
 })
 
 /**
- * Journal, figures & presence of the game module
+ * Journal
  * @type {Record<string, NexusHandler>}
  */
 

@@ -2,7 +2,7 @@ import { chapterLength } from '@/core/lib/recap/lines'
 import type { ScenarioLine } from '@/types/organisation/scenario'
 
 /**
- * Letters Memora writes for one line, what hangs under it included
+ * Letters Memora writes for one line
  * @param {ScenarioLine} line - Line of a talk
  * @return {number} - Letters
  */
@@ -28,9 +28,9 @@ export const writtenLength = (line: ScenarioLine): number => {
 }
 
 /**
- * What is visible of several texts written one after the other
+ * What is visible of texts
  * @param {string[]} texts - Texts in writing order
- * @param {number} written - Letters written so far, all texts together
+ * @param {number} written - Letters written so far
  * @return {string[]} - Visible part of each text
  */
 

@@ -16,22 +16,22 @@ export interface ChatFeedProps {
   surface: 'twitch' | 'youtube'
   lines: ChatLine[]
   caption?: string
-  // Offers to play the chat back like a clip
+  // Offers chat play back like clip
   replayable?: boolean
   // Plays on arrival
   autoplay?: boolean
-  // Takes the whole box instead of its own card
+  // Takes whole box not card
   fill?: boolean
-  // Called once every line is on screen
+  // Called once every line shown
   onPlayed?: () => void
 }
 
 /**
- * What a demonstration does to a line
+ * Demonstration effect on line
  * @typedef {Object} ChatLineMark
  * @property {boolean} [focus] - The line the step is about
  * @property {boolean} [deleted] - Removed by a moderator
- * @property {ReactNode} [tags] - Tags a moderator left on the author
+ * @property {ReactNode} [tags] - Tags left on the author
  */
 
 export interface ChatLineMark {
@@ -118,7 +118,7 @@ export const ChatLineView = ({
 }
 
 /**
- * Twitch or YouTube chat as an illustration
+ * Twitch or YouTube illustration
  * @param {ChatFeedProps} props - Surface
  * @return {JSX.Element}
  */
@@ -135,7 +135,7 @@ export const ChatFeed = ({
   const { shown, playing, replay } = useChatReplay(lines.length, autoplay)
   const ReplayIcon = ICONS.refresh
 
-  // The scene is over once nothing is left to arrive
+  // Scene over once nothing arrives
   useEffect(() => {
     if (!playing) onPlayed?.()
   }, [playing, onPlayed])

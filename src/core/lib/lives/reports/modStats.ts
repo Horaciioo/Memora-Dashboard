@@ -4,7 +4,7 @@ import type { LiveLogLine, LiveModTime } from '@/types/live/moderation'
 import { HOUR_SECONDS, MINUTE_MS, SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Figures of the actions of one moderator, or of the whole team
+ * Moderator action figures
  * @typedef {Object} ModStat
  * @property {number} actions - Actions done
  * @property {number} failed - Actions the platform refused
@@ -13,8 +13,8 @@ import { HOUR_SECONDS, MINUTE_MS, SECOND_MS } from '@/utils/constants/time'
  * @property {number | null} gapSeconds - Median seconds between two actions
  * @property {string | null} firstAt - First action
  * @property {string | null} lastAt - Last action
- * @property {{ kind: ModerationKind, count: number }[]} kinds - Actions per type, most first
- * @property {{ label: string, count: number }[]} reasons - Reasons given, most first
+ * @property {{ kind: ModerationKind, count: number }[]} kinds - Actions per type
+ * @property {{ label: string, count: number }[]} reasons - Reasons given
  * @property {{ at: string, count: number }[]} rhythm - Actions per slice of the live
  */
 
@@ -35,7 +35,7 @@ export interface ModStat {
 const REASON_SIZE = 5
 
 /**
- * Count items by a label, most frequent first
+ * Count items by a label
  * @param {string[]} labels - One label per item
  * @return {[string, number][]} - Label & count
  */
@@ -47,7 +47,7 @@ const tally = (labels: string[]): [string, number][] =>
 
 /**
  * Figures of some log lines
- * @param {LiveLogLine[]} lines - Lines of one moderator, or all of them
+ * @param {LiveLogLine[]} lines - Lines of one moderator
  * @param {Object} frame - Frame of the figures
  * @param {Date} frame.start - Live start
  * @param {Date} frame.end - Live end

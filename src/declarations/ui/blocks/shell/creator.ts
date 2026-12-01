@@ -33,7 +33,7 @@ export const CREATOR_SWITCH = {
   panel:
     'rail-reset absolute top-1/2 left-full z-50 ml-2 flex -translate-y-1/2 items-center rounded-[var(--radius-full)] border border-[var(--color-border)] glass-panel p-1.5 shadow-[var(--shadow-md)] transition-[opacity,transform,visibility] duration-[var(--motion-duration-panel)] ease-[var(--motion-ease-out)] motion-reduce:transition-none',
   panelOpen: 'visible translate-x-0 opacity-100',
-  // Kept mounted so the way out animates like the way in
+  // Kept mounted for exit animation
   panelShut: 'invisible -translate-x-3 opacity-0',
 } as const
 
@@ -46,22 +46,22 @@ export const CREATOR_MENU = {
   wrapper: 'relative min-w-0 flex-1',
   trigger:
     'flex w-full min-w-0 items-center gap-2 rounded-[var(--radius-lg)] px-1.5 py-1 text-left transition-colors hover:bg-[var(--color-hover)]',
-  // Folded rail, portrait alone
+  // Folded rail
   triggerBare: 'w-auto flex-none justify-center gap-0 p-1',
   portrait: 'relative shrink-0',
-  // Unopened notifications, softened red
+  // Unopened notifications
   dot: 'absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-[var(--color-danger)]/70 ring-2 ring-[var(--color-surface-raised)]',
   name: 'rail-fold min-w-0 flex-1 truncate text-sm font-medium',
   chevron: 'rail-fold h-3.5 w-3.5 shrink-0 transition-transform motion-reduce:transition-none',
   // Closed points down
   chevronShut: 'rotate-0',
   chevronOpen: 'rotate-180',
-  // Portrait beside the name, not above
+  // Portrait beside the name
   head: 'flex shrink-0 flex-col items-center gap-1 border-b border-[var(--color-border)] px-4 py-3 text-center',
 } as const
 
 /**
- * Creator view unrolled above the account row
+ * Creator view above account row
  * @type {Record<string, string>}
  */
 

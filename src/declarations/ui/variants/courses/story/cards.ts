@@ -1,5 +1,5 @@
 /**
- * Guides replay card: glyph, words, action
+ * Guides replay card
  * @type {Record<string, string>}
  */
 
@@ -48,10 +48,10 @@ export const PICKER_CARD = {
   sample: 'leading-none font-bold tracking-tight',
   label: 'text-xs font-semibold text-[var(--color-ink-subtle)]',
   description: 'text-xs leading-snug text-[var(--color-ink-subtle)]',
-  // Palette of a vision mode drawn with its own colours
+  // Vision mode palette colours
   swatches: 'flex gap-1.5',
   swatch: 'h-2.5 w-8 rounded-full',
-  // Page background as the mode draws it
+  // Page background as mode draws
   frameStrip:
     'h-6 w-full rounded-[var(--radius-md)] bg-[linear-gradient(90deg,var(--color-frame-mauve),var(--color-frame-blue),var(--color-frame-pink))]',
   lead: 'text-sm text-[var(--color-ink-subtle)]',

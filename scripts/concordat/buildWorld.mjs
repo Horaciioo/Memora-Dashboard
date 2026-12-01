@@ -1,5 +1,4 @@
-// Rasterise Natural Earth land (public domain) into an RLE mask
-// Usage: node scripts/concordat/buildWorld.mjs land.geojson lakes.geojson out.json
+// Build world from GeoJSON
 import { readFileSync, writeFileSync } from 'node:fs'
 import { deflateSync } from 'node:zlib'
 
@@ -21,7 +20,7 @@ const polygonsOf = (geometry) =>
       ? geometry.coordinates
       : []
 
-// Even-odd fill of one polygon at pixel centres, value 1 or 0
+// Even-odd polygon fill per pixel
 const fill = (rings, value) => {
   const rows = new Map()
   for (const ring of rings) {
@@ -53,7 +52,7 @@ const fill = (rings, value) => {
 
 for (const feature of JSON.parse(readFileSync(landPath)).features)
   for (const rings of polygonsOf(feature.geometry)) fill(rings, 1)
-// Lakes: keep only the big ones
+// Keep only the big lakes
 for (const feature of JSON.parse(readFileSync(lakesPath)).features) {
   if ((feature.properties.scalerank ?? 9) > 1) continue
   for (const rings of polygonsOf(feature.geometry)) fill(rings, 0)
@@ -61,7 +60,7 @@ for (const feature of JSON.parse(readFileSync(lakesPath)).features) {
 
 repairSeams(mask, width, height)
 
-// Alternating runs, sea first, as varints
+// Alternating sea-first runs as varints
 const bytes = []
 let current = 0
 let run = 0

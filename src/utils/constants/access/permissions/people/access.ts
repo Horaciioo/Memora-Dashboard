@@ -6,7 +6,7 @@ export const ACCESS_PERMISSIONS = {
   AccessManage: 'access:manage',
 } as const
 
-// Access permission catalogue, root first
+// Access permission catalogue
 export const ACCESS_PERMISSION_LIST: PermissionMeta[] = [
   {
     name: ACCESS_PERMISSIONS.AccessManage,

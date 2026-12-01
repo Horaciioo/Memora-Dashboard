@@ -24,8 +24,8 @@ export interface ChatButtonCardProps {
 }
 
 /**
- * One button of a list, draggable, its editor folding under it
- * @param {ChatButtonCardProps} props - Button, state & gestures
+ * One button of a list
+ * @param {ChatButtonCardProps} props - Button
  * @return {JSX.Element}
  */
 

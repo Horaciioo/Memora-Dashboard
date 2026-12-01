@@ -13,7 +13,7 @@ import type { PlayProfileView } from '@/types/games/play/profile'
 // Profile check rate
 const POLL_MS = 5000
 
-// How long a reward stays on screen
+// How long reward stays on screen
 const SHOWN_MS = 5800
 
 export interface PlayReward {
@@ -22,7 +22,7 @@ export interface PlayReward {
 }
 
 /**
- * XP & levels won since the room opened
+ * XP & levels since room opened
  * @param {PlayProfileView} profile - Profile at page load
  * @return {PlayReward | null} - Reward on screen
  */
@@ -49,7 +49,7 @@ export const usePlayReward = (profile: PlayProfileView): PlayReward | null => {
     if (climbed) fire({ kind: 'level', level: level.level })
   }, [data, fire])
 
-  // Trophies not cheered yet, at the first visit then whenever XP moves
+  // Trophies not cheered yet
   const isClaiming = useRef(false)
   const xp = data.global.xp
   useEffect(() => {

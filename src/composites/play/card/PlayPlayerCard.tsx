@@ -17,7 +17,7 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_CARD } from '@/declarations/ui/variants'
 
 /**
- * Card of the player whose portrait was clicked
+ * Card of clicked player
  * @param {Object} props - Card
  * @param {string} props.accountId - Player
  * @return {JSX.Element | null}

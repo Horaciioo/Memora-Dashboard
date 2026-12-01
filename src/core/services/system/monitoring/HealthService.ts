@@ -19,7 +19,7 @@ import { MICROSECONDS_PER_MS } from '@/utils/constants/time'
  * @typedef {Object} RankedLoad
  * @property {string} label - What weighs
  * @property {number} bytes - Weight
- * @property {number} [rows] - Rows held, for a table
+ * @property {number} [rows] - Rows held
  */
 
 export interface RankedLoad {
@@ -32,9 +32,9 @@ export interface RankedLoad {
  * Health report
  * @typedef {Object} HealthReport
  * @property {string} takenAt - ISO moment of the measure
- * @property {Object} memory - Memory of the process & of the server
+ * @property {Object} memory - Memory of process & server
  * @property {Object} processor - Processor & event loop
- * @property {Object} database - Database size, connections & cache
+ * @property {Object} database - Database size
  * @property {Object} now - What is open at this instant
  * @property {{ heap: RankedLoad[], tables: RankedLoad[], buckets: RankedLoad[] }} heaviest - Rankings
  */
@@ -62,12 +62,12 @@ export interface HealthReport {
   heaviest: { heap: RankedLoad[]; tables: RankedLoad[]; buckets: RankedLoad[] }
 }
 
-// Last processor sample, the share is read between two measures
+// Last processor sample
 let lastCpu: { at: number; usage: NodeJS.CpuUsage } | null = null
 
 /**
- * Share of one core Memora used since the last measure, since boot for the first
- * @return {number} - Share, one for a whole core
+ * Share of core used since measure
+ * @return {number} - Share
  */
 
 const readCpuShare = (): number => {
@@ -84,7 +84,7 @@ const readCpuShare = (): number => {
 }
 
 /**
- * Measure how Memora is doing right now
+ * Measure Memora's state now
  * @return {Promise<HealthReport>} - Health report
  */
 

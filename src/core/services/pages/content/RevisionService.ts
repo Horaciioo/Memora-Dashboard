@@ -16,7 +16,7 @@ import type { PageDocument, PageRevisionDetail, PageRevisionSummary } from '@/ty
 import { MINUTE_MS } from '@/utils/constants/time'
 
 /**
- * Keep a snapshot once the last one is old enough
+ * Keep snapshot when old enough
  * @param {string} pageId - Page id
  * @param {string} authorId - Member who saved
  * @param {boolean} [isForced] - Ignores the spacing
@@ -92,7 +92,7 @@ const toRevision = (row: {
 })
 
 /**
- * Kept versions of a page, newest first
+ * Kept versions of a page
  * @param {unknown} pageId - Page id
  * @param {PageViewer} viewer - Member reading
  * @return {Promise<PageRevisionSummary[]>} - Versions
@@ -136,7 +136,7 @@ export const readRevision = async (
 }
 
 /**
- * Bring a version back as a new one, the current kept first
+ * Bring version back as new
  * @param {unknown} pageId - Page id
  * @param {string} revisionId - Version id
  * @param {PageViewer} viewer - Member restoring

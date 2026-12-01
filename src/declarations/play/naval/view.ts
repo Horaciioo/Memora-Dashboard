@@ -13,21 +13,21 @@ const shake = readNode(naval.shake, 'play/naval.shake')
  */
 
 export const NAVAL_VIEW = {
-  // Board tilt in degrees, & the eye distance in pixels
+  // Board tilt in degrees
   tilt: readNumber(view.tilt, { path: 'play/naval.view.tilt', fallback: 14, min: 0, max: 40 }),
   perspective: readInteger(view.perspective, {
     path: 'play/naval.view.perspective',
     fallback: 1600,
     min: 400,
   }),
-  // Finger travel that still counts as a tap, & as a swipe
+  // Finger travel counted as tap
   tapSlopPx: readInteger(view.tapSlopPx, {
     path: 'play/naval.view.tapSlopPx',
     fallback: 10,
     min: 1,
   }),
   swipePx: readInteger(view.swipePx, { path: 'play/naval.view.swipePx', fallback: 24, min: 4 }),
-  // Paint rate of a calm sea, strikes run at full speed
+  // Paint rate of a calm sea
   idleFps: readInteger(view.idleFps, {
     path: 'play/naval.view.idleFps',
     fallback: 30,
@@ -37,7 +37,7 @@ export const NAVAL_VIEW = {
 }
 
 /**
- * Screen shake of each weapon, in pixels
+ * Screen shake of each weapon
  * @type {Record<NavalWeaponName, number>}
  */
 

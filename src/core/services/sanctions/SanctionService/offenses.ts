@@ -70,7 +70,7 @@ export const offenseFields = (): FieldDefinition[] => [
 ]
 
 /**
- * Read the measures a ladder may pick from
+ * Read measures ladder may pick
  * @return {Promise<SanctionMeasureView[]>} - Measures
  */
 
@@ -138,7 +138,7 @@ export const updateOffense = async (
 ): Promise<SanctionOffenseDetail> => {
   await readOffense(scope, id)
 
-  // A field left out of the body stays as it is
+  // Field left out stays
   const given = (name: string) => name in values
 
   await prisma.sanctionOffense.update({
@@ -157,7 +157,7 @@ export const updateOffense = async (
 }
 
 /**
- * Add a blank offence at the end of a panel
+ * Add blank offence at panel end
  * @param {AccessScope} scope - Creator perimeter
  * @param {string} youtuberId - Creator
  * @param {SanctionPanelName} panel - Surface
@@ -191,7 +191,7 @@ export const createOffense = async (
 }
 
 /**
- * Drop one offence with its levels & ladders
+ * Drop offence with levels
  * @param {AccessScope} scope - Creator perimeter
  * @param {string} id - Offence identifier
  * @return {Promise<string>} - Offence name

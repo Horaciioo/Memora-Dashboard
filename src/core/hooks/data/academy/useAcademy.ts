@@ -187,7 +187,7 @@ export interface MyTrainingsState {
 }
 
 /**
- * Drive a junior's own training progression page
+ * Junior training progression page
  * @param {MyTrainingView[]} initialTrainings - Trainings resolved server-side
  * @return {MyTrainingsState} - State & mutations
  */

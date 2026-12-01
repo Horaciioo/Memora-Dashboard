@@ -11,12 +11,12 @@ import { formatNumber } from '@/utils/format/numbers'
 
 export interface PredictionOutcomesProps {
   prediction: LivePrediction
-  // Set while a winner is being chosen
+  // Set while winner chosen
   onPick?: (outcomeId: string) => void
 }
 
 /**
- * Outcomes with their players, points & return
+ * Outcomes with their players
  * @param {PredictionOutcomesProps} props - Outcomes
  * @return {JSX.Element}
  */

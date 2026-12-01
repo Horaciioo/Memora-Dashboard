@@ -2,7 +2,7 @@ import { boosted, slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Le Losange: two lanes round a void, fans at their mouths bending the ball back to the middle
+ * Le Losange two lanes round void
  * @return {GolfHoleLayout} - Hole
  */
 

@@ -16,9 +16,9 @@ const asChoice = (skill: JuniorSkillView): ScenarioChoice => ({
 })
 
 /**
- * Ask the competency, by category first when the list is long
+ * Ask the competency
  * @param {ScenarioContext} context - Member & data
- * @return {Promise<ScenarioMove>} - Categories, or competencies
+ * @return {Promise<ScenarioMove>} - Categories
  */
 
 export const skillStart: ScenarioStep = async (context) => {
@@ -72,7 +72,7 @@ export const skillCategory: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * The slider starts from the percentage the junior has now
+ * Junior slider starts from percent
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Competency
  * @return {Promise<ScenarioMove>} - Slider
@@ -93,10 +93,10 @@ export const skillPick: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * Write the percentage, then ask if another one follows
+ * Write the percentage
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Percentage
- * @return {Promise<ScenarioMove>} - Done, or why not
+ * @return {Promise<ScenarioMove>} - Done
  */
 
 export const skillSave: ScenarioStep = async (context, answer): Promise<ScenarioMove> => {

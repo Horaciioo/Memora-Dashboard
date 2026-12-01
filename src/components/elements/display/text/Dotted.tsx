@@ -10,7 +10,7 @@ export interface DottedProps {
 }
 
 /**
- * Items of one line split by a small drawn dot, empty ones left out
+ * Items split by a drawn dot
  * @param {(ReactNode | null | undefined | false)[]} items - Pieces of the line
  * @param {string} [className] - Extra classes
  * @return {JSX.Element}
@@ -30,7 +30,7 @@ export const Dotted = ({ items, className }: DottedProps) => (
 )
 
 /**
- * One drawn dot between two pieces of inline text
+ * One drawn dot between inline text
  * @return {JSX.Element}
  */
 

@@ -20,7 +20,7 @@ export const thresholds = () => ({
 })
 
 /**
- * Read a junior row the way the parkour reasons about it
+ * Junior row as parkour reasons
  * @param {Object} row - Junior row with its reviews
  * @return {ParkourJunior} - Parkour junior
  */
@@ -47,7 +47,7 @@ export const toParkourJunior = (row: {
 })
 
 /**
- * Read a promotion row the way the parkour reasons about it
+ * Promotion row as parkour reasons
  * @param {{ status: string, secondPeriodAt: Date | null }} session - Promotion row
  * @return {ParkourSession} - Parkour promotion
  */
@@ -61,7 +61,7 @@ export const toParkourSession = (session: {
 })
 
 /**
- * Phase of a junior & the one they reached, whatever the outcome
+ * Junior phase & reached phase
  * @param {Parameters<typeof toParkourJunior>[0]} junior - Junior row with its reviews
  * @param {{ status: string, secondPeriodAt: Date | null }} session - Promotion row
  * @return {{ phase: ParkourPhase, progress: ParkourPhase }} - Both phases
@@ -76,7 +76,7 @@ export const resolveBoth = (
 
   return {
     phase: resolvePhase(parkour, promotion),
-    // Where the journey stood before it ended
+    // Where journey stood before ended
     progress: resolvePhase({ ...parkour, status: AcademyJuniorStatuses.Active }, promotion),
   }
 }

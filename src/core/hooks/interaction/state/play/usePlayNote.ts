@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 const NOTE_MS = 3000
 
 /**
- * Short floating note, gone by itself
+ * Short floating note
  * @return {{ note: string | null, show: (text: string) => void }} - Text & opener
  */
 

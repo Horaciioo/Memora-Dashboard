@@ -21,7 +21,7 @@ export const useSavedTerms = (
     const previous = terms
     setTerms(next)
 
-    // Back to the stored list on failure
+    // Back to stored list on failure
     void save(writeTerms(next)).then((done) => {
       if (!done) setTerms(previous)
     })

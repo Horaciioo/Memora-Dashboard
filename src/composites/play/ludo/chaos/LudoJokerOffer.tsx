@@ -10,7 +10,7 @@ import { LUDO_CHAOS_COPY, LUDO_CHAOS_UI } from '@/declarations/play/ludo/copy'
 import { LUDO_JOKER } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Spin & vanish length, matches the CSS
+// Spin & vanish length
 const SPIN_MS = 600
 
 export interface LudoJokerOfferProps {
@@ -22,7 +22,7 @@ export interface LudoJokerOfferProps {
 }
 
 /**
- * Joker card at the centre: tap spins it away, red text below takes the malus
+ * Joker card tap spins
  * @param {LudoJokerOfferProps} props - Offer
  * @return {JSX.Element}
  */

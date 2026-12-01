@@ -4,7 +4,7 @@ import { BAC_BOARD_COPY, fillPlayMessage } from '@/declarations/play'
 import { BAC_BOARD } from '@/declarations/ui/variants'
 
 /**
- * The shout that takes the clock's place: the caller's face, then STOP
+ * Caller face takes clock place
  * @param {Object} props - Banner
  * @param {BacPlayer} props.stopper - Who called it
  * @return {JSX.Element}

@@ -2,14 +2,14 @@ import { defineDomain } from '@/declarations/assistant/domains/types'
 import { ROUTES } from '@/declarations/navigation'
 import { Permissions } from '@/utils/constants/access/permissions'
 
-// A question outranks the plain nouns it quotes
+// Question beats quoted nouns
 const QUESTION_BOOST = 30
 
-// A precise list outranks the personal one it contains
+// Precise list beats personal
 const LIST_BOOST = 60
 
 /**
- * Projects, meetings, announcements & requests waiting
+ * Projects
  * @type {DomainDef}
  */
 

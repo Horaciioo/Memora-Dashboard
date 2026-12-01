@@ -14,17 +14,17 @@ import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlayCreateButtonProps {
   game: PlayGameName
-  // Busy, banned or not shipped
+  // Busy
   disabled: boolean
   // Said on hover while locked
   lockedReason?: string | null
   className?: string
-  // Words of the button, create by default
+  // Words of the button
   label?: string
 }
 
 /**
- * Open a table of this game, the rules rail first except for Golf
+ * Open a table of this game
  * @param {PlayCreateButtonProps} props - Game
  * @return {JSX.Element}
  */

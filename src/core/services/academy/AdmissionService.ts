@@ -12,7 +12,7 @@ import {
 } from '@/utils/constants/access/hierarchy'
 
 /**
- * Read the junior function a trade trains through
+ * Read trade junior function
  * @param {string} functionId - Function the campaign recruits for
  * @return {Promise<string>} - Function identifier held during the PIM
  */
@@ -34,7 +34,7 @@ const juniorFunctionId = async (functionId: string): Promise<string> => {
 }
 
 /**
- * Open the file of an admitted candidate
+ * Open file of admitted candidate
  * @param {Object} candidate - Admitted application
  * @param {string} candidate.discordId - Discord identifier
  * @param {string | null} candidate.displayName - Pseudonym given at application
@@ -54,7 +54,7 @@ const admittedAccount = async (
     select: { id: true, status: true },
   })
 
-  // A member changing trade keeps their role
+  // Trade change keeps role
   if (known) {
     await prisma.accountFunction.upsert({
       where: {
@@ -88,7 +88,7 @@ const admittedAccount = async (
       discordId: candidate.discordId,
       displayName: candidate.displayName ?? candidate.discordId,
       role: MemberRoles.Junior,
-      // Pending until the integration form confirms the file
+      // Pending until form confirms file
       status: MemberStatuses.Pending,
       youtubers: { connect: { id: youtuberId } },
       functions: { create: { functionId: trainingFunctionId } },
@@ -101,7 +101,7 @@ const admittedAccount = async (
 }
 
 /**
- * Take back a seat nobody confirmed yet
+ * Take back unconfirmed seat
  * @param {Object} junior - Seat to take back
  * @param {string} junior.id - Junior identifier
  * @param {string} junior.accountId - Account holding it
@@ -111,7 +111,7 @@ const admittedAccount = async (
 const withdrawAdmission = async (junior: { id: string; accountId: string }): Promise<void> => {
   await prisma.academyJunior.delete({ where: { id: junior.id } })
 
-  // Only a file never confirmed nor ever signed into is the automation's own to drop
+  // Only unconfirmed never signed-in file dropped
   await prisma.account.deleteMany({
     where: {
       id: junior.accountId,
@@ -124,7 +124,7 @@ const withdrawAdmission = async (junior: { id: string; accountId: string }): Pro
 }
 
 /**
- * Keep the promotion in step with one application, nothing is stored before the closure
+ * Keep promotion with application
  * @param {string} candidateId - Application identifier
  * @param {boolean} [isClosing] - Session is closing right now
  * @return {Promise<void>} - Synced
@@ -151,15 +151,14 @@ export const syncAdmission = async (candidateId: string, isClosing = false): Pro
   if (!candidate) return
 
   const promotion = candidate.session.academySession
-  // A session that closed admits at once the ones accepted later
-  // Opened accounts admit too, so does an emitted link
+  // Opened accounts admit too
   const isClosed =
     candidate.session.accountsActivatedAt !== null ||
     candidate.session.invite !== null ||
     isAdmissionOpen(candidate.session.status, isClosing)
   const admitted = candidate.outcome?.admits === true && promotion !== null && isClosed
 
-  // A confirmed seat belongs to the junior now
+  // Confirmed seat belongs to junior now
   if (candidate.admission?.confirmedAt) return
 
   if (!admitted) {
@@ -178,7 +177,7 @@ export const syncAdmission = async (candidateId: string, isClosing = false): Pro
     candidate.session.functionId
   )
 
-  // An account already seated on this promotion is only linked to its application
+  // Seated account only linked to application
   const seated = await prisma.academyJunior.findUnique({
     where: { sessionId_accountId: { sessionId: promotion.id, accountId } },
     select: { id: true, candidateId: true },
@@ -202,7 +201,7 @@ export const syncAdmission = async (candidateId: string, isClosing = false): Pro
 }
 
 /**
- * Admit every accepted candidate of a closing session
+ * Admit accepted candidates of closing session
  * @param {string} sessionId - Recruitment session identifier
  * @return {Promise<string[]>} - Candidates that failed
  */
@@ -225,7 +224,7 @@ export const admitSession = async (sessionId: string): Promise<string[]> => {
 }
 
 /**
- * The admitted seat one Discord identity holds on a promotion
+ * Admitted seat of Discord identity
  * @typedef {Object} PendingAdmission
  * @property {string} juniorId - Junior identifier
  * @property {string} accountId - Pre-generated account
@@ -241,7 +240,7 @@ export interface PendingAdmission {
 }
 
 /**
- * Look an identity up among the admitted candidates of a promotion
+ * Look identity among admitted candidates
  * @param {string} sessionId - Academy session identifier
  * @param {string} discordId - Discord identifier resolved by Discord itself
  * @return {Promise<PendingAdmission | null>} - Seat to confirm
@@ -306,7 +305,7 @@ export const releaseAccount = async (accountId: string, functionId: string): Pro
 }
 
 /**
- * Swap the junior function for the trade it trained for
+ * Swap junior function for trained trade
  * @param {string} accountId - Graduating account
  * @param {string} sessionFunctionId - Promotion function
  * @return {Promise<void>} - Applied
@@ -316,7 +315,7 @@ export const graduateAccount = async (
   accountId: string,
   sessionFunctionId: string
 ): Promise<void> => {
-  // A promotion may name the junior function
+  // Promotion may name junior function
   const held = await prisma.jobFunction.findUniqueOrThrow({
     where: { id: sessionFunctionId },
     select: { name: true },

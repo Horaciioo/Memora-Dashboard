@@ -3,14 +3,14 @@ import { TOUR_SPOTLIGHT } from '@/declarations/ui/variants'
 import type { TourRect } from '@/types/organisation/tour'
 
 export interface TourSpotlightProps {
-  // Lit part, none dims the whole screen
+  // Lit part
   rect: TourRect | null
   // The lit part answers clicks
   isInteractive: boolean
 }
 
 /**
- * Dims everything but one part of the page, the dimmed area swallows clicks
+ * Dims all but one part
  * @param {TourSpotlightProps} props - Lit part
  * @return {JSX.Element}
  */

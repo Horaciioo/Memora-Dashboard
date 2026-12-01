@@ -29,7 +29,7 @@ export const REASON_SOURCES: Record<
 }
 
 /**
- * Button reusing the last reason, per sanction
+ * Button reusing the last reason
  * @type {Record<ModReasonKind, { last: string, none: string }>}
  */
 

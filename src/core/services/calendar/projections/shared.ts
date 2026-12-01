@@ -26,7 +26,7 @@ export interface ProjectionContext {
   viewer: WorkViewer
 }
 
-// The creator a member works for carries the colour of everything they appear in
+// Creator colour on all member appearances
 export const FUNCTION_SHAPE = {
   select: {
     displayName: true,
@@ -85,7 +85,7 @@ export const memberFunction = (
 }
 
 /**
- * Read the creator colour a member lends to an entry
+ * Read creator colour of entry
  * @param {ProjectedMember | null | undefined} member - Member the entry is about
  * @return {string | null} - Colour to draw
  */
@@ -94,7 +94,7 @@ export const creatorAccent = (member: ProjectedMember | null | undefined): strin
   member?.youtubers[0]?.accent ?? null
 
 /**
- * Read the creator a member works for
+ * Read creator member works for
  * @param {ProjectedMember | null | undefined} member - Member the entry is about
  * @return {string | null} - Creator identifier
  */
@@ -172,7 +172,7 @@ export const projected = ({
   return {
     id: `${source.toLowerCase()}:${id}`,
     source,
-    // Anything spanning whole days reads as a band
+    // Whole-day span reads as band
     kind: kind ?? (allDay ? CalendarKinds.Period : CalendarKinds.Event),
     title: dashedTitle(title, face?.name),
     emoji: emoji ?? null,

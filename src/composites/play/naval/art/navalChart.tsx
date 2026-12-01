@@ -14,8 +14,8 @@ interface Ship {
 }
 
 /**
- * Night chart ground: sea, cell grid, edge letters & soundings
- * @param {object} props - Size, scale & soundings flag
+ * Night chart sea & soundings
+ * @param {object} props - Size
  * @return {JSX.Element}
  */
 
@@ -74,7 +74,7 @@ export const NavalSea = ({
 }
 
 /**
- * Engraved compass rose with its rhumb lines across the chart
+ * Engraved compass rose on chart
  * @param {object} props - Rose & line reach
  * @return {JSX.Element}
  */
@@ -139,7 +139,7 @@ export const NavalRose = ({ rose, reach }: { rose: Rose; reach: number }) => {
 }
 
 /**
- * Ship engraved as a hull with its cells, seen from above
+ * Engraved ship hull cells
  * @param {object} props - Ship & scale
  * @return {JSX.Element}
  */

@@ -62,11 +62,11 @@ const toReview = (row: {
   },
 })
 
-// Everything a review row needs to become a view
+// Everything review row needs for view
 const REVIEW_SHAPE = { author: true, decidedBy: true } as const
 
 /**
- * Read the voice check-ins of a junior within scope
+ * Read voice check-ins of junior
  * @param {string} juniorId - Junior identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<AcademyReviewView[]>} - Reviews
@@ -88,7 +88,7 @@ export const listReviews = async (
 }
 
 /**
- * Turn parsed values into a review payload
+ * Parsed values as review payload
  * @param {FormValues} values - Parsed body
  * @return {object} - Database payload
  */
@@ -114,7 +114,7 @@ const assertReviewStage = (current: AcademyStageName, wanted: AcademyStageName):
 }
 
 /**
- * Write the trace of a voice check-in
+ * Write voice check-in trace
  * @param {string} juniorId - Junior identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @param {string} authorId - Who held it
@@ -137,7 +137,7 @@ export const createReview = async (
 }
 
 /**
- * Edit the trace of a voice check-in
+ * Edit voice check-in trace
  * @param {string} id - Review identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @param {FormValues} values - Parsed body
@@ -165,7 +165,7 @@ export const updateReview = async (
 }
 
 /**
- * Drop the trace of a voice check-in
+ * Drop voice check-in trace
  * @param {string} id - Review identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<AcademyReviewView[]>} - Reviews
@@ -206,9 +206,9 @@ export const submitReview = async (
 }
 
 /**
- * Refuse a graduation while a mandatory training is still open
+ * Refuse graduation with open training
  * @param {{ session: { functionId: string }, dispositifId: string, accountId: string }} junior - Junior being closed
- * @return {Promise<void>} - Throws when a training is still pending
+ * @return {Promise<void>} - Throws when training still pending
  */
 
 const ensureTrainingsCleared = async (junior: {
@@ -232,7 +232,7 @@ const ensureTrainingsCleared = async (junior: {
 }
 
 /**
- * Decide a submitted check-in: the responsable keeps an outcome
+ * Decide submitted check-in outcome
  * @param {string} id - Review identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @param {string} decidedById - Who decided
@@ -267,7 +267,7 @@ export const decideReview = async (
     throw invalidInput([{ field: 'decision', message: FORM_COPY.notAnOption }])
   }
 
-  // Graduating asks for every mandatory training done
+  // Graduating needs every training done
   if (decisionEffect(existing.stage, decision) === 'graduate') {
     const junior = await prisma.academyJunior.findUniqueOrThrow({
       where: { id: existing.juniorId },

@@ -1,16 +1,16 @@
 /**
- * Green button of an observer, check then words
+ * Green button of an observer
  * @type {Record<string, string>}
  */
 
 export const OBSERVE_SUCCESS = {
   row: 'inline-flex items-center gap-2',
-  // White disc, the green check reads on the green button
+  // White disc
   mark: 'flex size-6 items-center justify-center rounded-full bg-white shadow-panel',
   markPop: 'observe-pop',
   glyph: 'size-5',
   textReveal: 'observe-reveal',
-  // Green card, its rows share one padding so the divider sits centred between both texts
+  // Green card
   box: 'overflow-hidden rounded-[var(--radius-md)] bg-[var(--color-success)] text-sm font-semibold text-[var(--color-on-solid)] md:rounded-[1.25rem]',
   rowButton:
     'flex w-full items-center justify-center px-4 py-2.5 transition-[filter] duration-[var(--motion-duration-fast)] hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--color-focus)]',

@@ -7,7 +7,7 @@ export type BacBoardView = Awaited<ReturnType<typeof baccalaureatView>>
 export type BacRoundView = NonNullable<BacBoardView['round']>
 
 /**
- * Player at the table, as the board names them
+ * Player at the table
  * @typedef {Object} BacPlayer
  */
 
@@ -18,7 +18,7 @@ export interface BacPlayer {
 }
 
 /**
- * Player with the points of the scored rounds
+ * Player points per round
  * @typedef {Object} BacRanked
  */
 
@@ -27,7 +27,7 @@ export interface BacRanked extends BacPlayer {
 }
 
 /**
- * Seconds left until a date, never below zero
+ * Seconds left until a date
  * @param {Date | string} to - Deadline
  * @param {number} now - Server now
  * @return {number} - Seconds
@@ -47,7 +47,7 @@ export const spanSeconds = (from: Date | string, to: Date | string): number =>
   Math.max(0, Math.round((new Date(to).getTime() - new Date(from).getTime()) / SECOND_MS))
 
 /**
- * Totals of the scored rounds, best first
+ * Totals of the scored rounds
  * @param {BacBoardView['history']} history - Scored rounds
  * @param {BacPlayer[]} players - Table
  * @return {BacRanked[]} - Ranking
@@ -62,9 +62,9 @@ export const rankPlayers = (history: BacBoardView['history'], players: BacPlayer
     .sort((left, right) => right.points - left.points)
 
 /**
- * Two pages of a book: the first gets the extra item
+ * Book two pages extra item
  * @param {T[]} items - Whole list
- * @return {[T[], T[]]} - Left page, right page
+ * @return {[T[], T[]]} - Left page
  */
 
 export const splitPages = <T>(items: T[]): [T[], T[]] => {

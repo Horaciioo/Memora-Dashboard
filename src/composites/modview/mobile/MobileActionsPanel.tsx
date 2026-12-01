@@ -23,7 +23,7 @@ import { useMenu } from '@/managers/front-end'
 import { cn } from '@/utils/classnames'
 
 /**
- * Actions of a moderator on a phone: rows to toggle & drag, a sheet to edit one
+ * Moderator actions on phone
  * @return {JSX.Element}
  */
 
@@ -37,7 +37,7 @@ export const MobileActionsPanel = () => {
   const AddIcon = ICONS.add
   const opened = draft.find((entry) => entry.id === openId) ?? null
 
-  // The list keeps the pointer, so moving a row never drops the gesture
+  // The list keeps the pointer
   const drag = (event: PointerEvent<HTMLUListElement>) => {
     if (!heldId) return
     const over = [...rows.current].find(([, row]) => {

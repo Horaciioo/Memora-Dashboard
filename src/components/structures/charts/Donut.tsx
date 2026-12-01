@@ -20,7 +20,7 @@ const FULL = 100
 const GAP = 0.8
 
 /**
- * Share of each part around a ring
+ * Share of each part on ring
  * @param {DonutPart[]} parts - Parts
  * @param {string} title - Spoken name
  * @param {string} centreLabel - Label under the total

@@ -24,7 +24,7 @@ export const GET = createProtectedRoute({
       plan: access.can(Permissions.CalendarManage),
       note: access.can(Permissions.AcademyNoteWrite),
       skill: access.can(Permissions.AcademySkillWrite),
-      // A junior never reads the objectives set for them
+      // Junior never reads their objectives
       objective: access.can(Permissions.AcademyObjectiveWrite) && junior.accountId !== session.id,
       follow: access.isResponsable || access.isAdmin,
     }

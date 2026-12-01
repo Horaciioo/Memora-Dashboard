@@ -14,14 +14,14 @@ export type IntentKind = 'read' | 'act' | 'say' | 'help' | 'navigate' | 'scenari
  * @property {IntentKind} kind - What it does
  * @property {'verb' | 'noun' | 'both' | 'either'} needs - Words required
  * @property {string[]} [verbs] - Action words
- * @property {string[]} [nouns] - Resource words, strong
+ * @property {string[]} [nouns] - Resource words
  * @property {string[]} [weakNouns] - Resource words that fit many intents
- * @property {string[]} [phrases] - Fixed wordings, enough alone
+ * @property {string[]} [phrases] - Fixed wordings
  * @property {string[]} [companions] - Words that confirm the intent
  * @property {string[]} [pages] - Routes where the intent gains weight
- * @property {number} [boost] - Points when it matches, a question outranks the action words it quotes
+ * @property {number} [boost] - Points when it matches
  * @property {PermissionName} [permission] - Right needed before anything is read
- * @property {string[]} examples - Sentences it must win, offered as suggestions
+ * @property {string[]} examples - Sentences it must win
  */
 
 export interface IntentDef {
@@ -40,10 +40,10 @@ export interface IntentDef {
 }
 
 /**
- * Intents of one field of the app
+ * Intents of one app field
  * @typedef {Object} DomainDef
  * @property {string} label - Domain name
- * @property {string} summary - What Memora does there, in her words
+ * @property {string} summary - What Memora does there
  * @property {Record<string, IntentDef>} intents - Intents by id
  */
 
@@ -54,7 +54,7 @@ export interface DomainDef<Intents extends Record<string, IntentDef> = Record<st
 }
 
 /**
- * Keep the literal ids of a domain
+ * Literal ids of a domain
  * @param {DomainDef} domain - Domain declared
  * @return {DomainDef} - Same domain
  */

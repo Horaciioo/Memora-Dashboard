@@ -10,7 +10,7 @@ export interface QuestionCommentsProps {
 }
 
 /**
- * Remarks left under one question of the interview
+ * Remarks under interview question
  * @param {string} candidateId - Applicant interviewed
  * @param {string} questionKey - Question of the bank
  * @param {boolean} [disabled] - Blocks writing

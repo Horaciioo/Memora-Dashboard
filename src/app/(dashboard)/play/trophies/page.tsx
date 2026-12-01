@@ -14,7 +14,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 export const metadata: Metadata = { title: PLAY_HUB_COPY.trophiesTitle }
 
 /**
- * Every trophy, won or on its way
+ * Every trophy
  * @return {Promise<JSX.Element>} - Trophies page
  */
 

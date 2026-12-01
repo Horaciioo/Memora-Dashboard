@@ -14,7 +14,7 @@ export interface PlayMessageView {
 }
 
 /**
- * Member who can be called to a game
+ * Member callable to a game
  * @typedef {Object} PlayCandidate
  */
 
@@ -30,9 +30,9 @@ export interface PlayCandidate {
  */
 
 export interface PlayInviteCandidate extends PlayCandidate {
-  // Shared a finished game with the caller
+  // Finished game shared with caller
   hasPlayedWith: boolean
-  // Ms of the latest game shared with the caller, 0 for none
+  // Ms of the latest shared game
   playedAt: number
   // Sat at a table lately
   isRecent: boolean

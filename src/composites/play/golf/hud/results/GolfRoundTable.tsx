@@ -12,7 +12,7 @@ import { cn } from '@/utils/classnames'
 export interface GolfRoundTableProps {
   players: GolfPlayerState[]
   faces: GolfFace[]
-  // Hole being played, from zero
+  // Hole being played
   hole: number
   viewerId: string
   // Ball the camera follows
@@ -20,7 +20,7 @@ export interface GolfRoundTableProps {
 }
 
 /**
- * Strokes of every player on the hole being played
+ * Player strokes on hole
  * @param {GolfRoundTableProps} props - Players & view
  * @return {JSX.Element}
  */

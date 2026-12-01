@@ -11,7 +11,7 @@ import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import type { ViewContext } from '@/types/people/access'
 
 /**
- * Pages beside Home in the dock, split around it
+ * Pages beside Home in the dock
  * @param {ViewContext} viewContext - View on screen
  * @param {readonly string[]} held - Pages held back on a phone
  * @return {{ left: NavigationItem[], right: NavigationItem[] }} - Pages left & right of Home

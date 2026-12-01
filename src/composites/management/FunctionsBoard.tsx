@@ -34,7 +34,7 @@ export interface FunctionsBoardProps {
 }
 
 /**
- * Functions of the whole team, one box per function
+ * Functions of the whole team
  * @param {ManagedFunctions} data - Rows & functions read server-side
  * @param {FieldOption[]} youtubers - Creator filter options
  * @return {JSX.Element}

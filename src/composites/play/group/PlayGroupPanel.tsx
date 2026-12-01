@@ -15,7 +15,7 @@ export interface PlayGroupPanelProps {
 }
 
 /**
- * Group page: one card per group, a dashed box of the same size opens the creation steps
+ * Group page card per group
  * @param {PlayGroupPanelProps} props - State & people who can be called
  * @return {JSX.Element}
  */

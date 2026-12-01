@@ -4,7 +4,6 @@
  */
 
 export const LIVES_CACHE_KEYS = {
-  // Lives
   /**
    * Livecon key
    * @return - Cache key
@@ -17,7 +16,6 @@ export const LIVES_CACHE_KEYS = {
    */
 
   lives: () => 'lives',
-  // Sanctions
   /**
    * Sanctions key
    * @param youtuberId - Creator ID

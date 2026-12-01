@@ -8,7 +8,7 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { GUIDES_CARD } from '@/declarations/ui/variants'
 
 /**
- * Install Memora on this device, or how to
+ * Install Memora on this device
  * @return {JSX.Element | null}
  */
 

@@ -1,4 +1,4 @@
-/* Baccalaureat: an open book in perspective, thick navy cover, curved pages, ribbon */
+/* Open book navy cover */
 .bac-book {
   position: relative;
   display: grid;
@@ -9,7 +9,7 @@
   min-height: 0;
   padding: clamp(1.5rem, 3.4dvh, 2rem) clamp(0.8rem, 1.8vw, 1.4rem) clamp(0.9rem, 2.2dvh, 1.4rem);
   border-radius: 1.4rem;
-  /* Leather-like cover, lit from the top left */
+  /* Leather cover top left light */
   background:
     radial-gradient(120% 90% at 15% 0%, rgb(255 255 255 / 0.16), transparent 55%),
     linear-gradient(
@@ -18,7 +18,7 @@
       var(--play-baccalaureat-deep) 55%,
       var(--play-baccalaureat-ink)
     );
-  /* Cover thickness as stacked layers, then the soft floor shadow */
+  /* Cover layers & floor shadow */
   box-shadow:
     inset 0 0.12rem 0 rgb(255 255 255 / 0.28),
     0 0.2rem 0 #1b3a8c,
@@ -41,7 +41,7 @@
   pointer-events: none;
 }
 
-/* Pink ribbon hanging from the spine over the cover */
+/* Pink ribbon hangs over cover */
 .bac-book::before {
   content: '';
   position: absolute;
@@ -78,7 +78,7 @@
   color: rgb(255 255 255 / 0.85);
 }
 
-/* Both pages tilt toward the spine, the paper edge stacks underneath */
+/* Pages tilt toward spine */
 .bac-pages {
   position: relative;
   display: grid;
@@ -150,7 +150,7 @@
   }
 }
 
-/* The right page turns over onto its place */
+/* Right page turns onto place */
 @keyframes bac-flip {
   from {
     transform: rotateY(-95deg);
@@ -165,7 +165,7 @@
   }
 }
 
-/* Phone: flat book, pages stacked, the book scrolls */
+/* Phone flat book with stacked pages */
 @media (max-width: 767px) {
   .bac-book {
     overflow-y: auto;

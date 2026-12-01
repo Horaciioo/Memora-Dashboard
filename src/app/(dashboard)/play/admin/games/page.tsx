@@ -11,7 +11,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 export const metadata: Metadata = { title: PLAY_CONFIG_COPY.titleGames }
 
 /**
- * Play administration: games open or closed, featured games
+ * Play admin games open or closed
  * @return {Promise<JSX.Element>} - Games page
  */
 

@@ -42,12 +42,12 @@ export interface OceanScene {
   hover: OceanCell | null
   zone: OceanZone | null
   playing: OceanStrike[]
-  // Map drawn around the sea, plain water until it is fetched
+  // Map drawn around the sea
   world: StageWorld | null
 }
 
 /**
- * Pen of one sea & its cached layers
+ * Sea pen & cached layers
  * @typedef {Object} OceanPen
  */
 
@@ -57,10 +57,10 @@ export interface OceanPen {
   ratio: number
   still: OceanLayer
   marked: OceanLayer
-  // Ship key to the clock it sank
+  // Ship key to clock sank
   sinking: Map<string, number>
   isFirst: boolean
-  // Marks last painted in the layer, & their version
+  // Marks last painted in the layer
   marks: Uint8Array
   marksVersion: number
   stage: StrikeStage
@@ -68,7 +68,7 @@ export interface OceanPen {
 }
 
 /**
- * Pen of a canvas, nothing painted yet
+ * Pen of a canvas
  * @param {CanvasRenderingContext2D} ctx - Canvas pen
  * @param {number} width - Pixels across
  * @return {OceanPen} - Pen
@@ -89,7 +89,7 @@ export const createPen = (ctx: CanvasRenderingContext2D, width: number): OceanPe
 })
 
 /**
- * Wrecks seen go down once, those already down lie still
+ * Wrecks seen go down once
  * @param {OceanPen} pen - Pen
  * @param {OceanShip[]} ships - Ships
  * @param {number} now - Clock
@@ -108,7 +108,7 @@ const withSinking = ({ sinking, isFirst }: OceanPen, ships: OceanShip[], now: nu
   })
 
 /**
- * Version of the marks & wrecks, bumped only when one changed
+ * Version of the marks & wrecks
  * @param {OceanPen} pen - Pen
  * @param {SeaMark[]} marks - Marks
  * @return {number} - Version
@@ -125,14 +125,14 @@ const marksVersionOf = (pen: OceanPen, marks: SeaMark[]): number => {
 }
 
 /**
- * Still water, then misses & wrecks at rest, copied from their layers
+ * Still water
  * @param {OceanPen} pen - Pen
  * @param {OceanFrame} frame - Frame
  * @param {Object} input - Content
  * @param {OceanScene} input.scene - Scene
  * @param {SeaMark[]} input.marks - Marks shown
  * @param {OceanShip[]} input.wrecks - Wrecks at rest
- * @return {() => void} - Paints the marks layer, after the ships
+ * @return {() => void} - Paints marks layer after ships
  */
 
 const paintLayers = (
@@ -148,7 +148,7 @@ const paintLayers = (
   pen.ctx.drawImage(water, 0, 0, pen.width, pen.width)
 
   return () => {
-    // Wrecks by place & side, another sea never reuses this layer
+    // Wrecks by place & side
     const down = wrecks
       .map(({ ship }) => `${ship.id}:${ship.x}:${ship.y}:${ship.isHorizontal ? 1 : 0}`)
       .join(',')
@@ -162,7 +162,7 @@ const paintLayers = (
 }
 
 /**
- * Particles: bubbles over the ships going down, then every live one
+ * Bubbles over sinking ships
  * @param {OceanPen} pen - Pen
  * @param {OceanFrame} frame - Frame
  * @param {OceanShip[]} sinking - Ships going down
@@ -187,7 +187,7 @@ const paintEffects = (pen: OceanPen, frame: OceanFrame, sinking: OceanShip[]): v
 }
 
 /**
- * One frame of a sea, layer by layer
+ * One frame of a sea
  * @param {OceanPen} pen - Pen
  * @param {OceanScene} scene - Scene
  * @param {number} now - Clock
@@ -219,7 +219,7 @@ export const paintOcean = (pen: OceanPen, scene: OceanScene, now: number, tier: 
     (follow?.y ?? 0) * shift
   )
 
-  // Squares in flight stay hidden until they land
+  // Squares in flight hidden until land
   const marks = landedMarks(scene.marks, scene.playing, now, scene.size)
   const ships = withJolts(withSinking(pen, scene.ships, now), scene.playing, now)
   const wrecks = ships.filter((entry) => sunkOf(entry, now) >= 1)

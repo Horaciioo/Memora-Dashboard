@@ -15,7 +15,7 @@ export interface PushDeviceCardProps {
 }
 
 /**
- * Invitation to switch pushes on for this device
+ * Pushes switch invite
  * @param {boolean} isOn - This device is subscribed
  * @param {boolean} isBusy - Request in flight
  * @param {string | null} blocked - Why the switch cannot be offered

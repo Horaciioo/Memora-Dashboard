@@ -9,10 +9,10 @@ import {
 import type { ManagedBirthday } from '@/types/management'
 
 /**
- * Read the birthdays members agreed to share
+ * Read birthdays members share
  * @param {AccessScope} scope - Perimeter
  * @param {boolean} isAdmin - Viewer sits at admin level
- * @return {Promise<ManagedBirthday[]>} - Birthdays, unordered
+ * @return {Promise<ManagedBirthday[]>} - Birthdays
  */
 
 export const listManagedBirthdays = async (

@@ -23,7 +23,7 @@ export const ChatSources = {
 export type ChatSourceName = (typeof ChatSources)[keyof typeof ChatSources]
 
 /**
- * Where a message held by the automod stands
+ * Where an automod message stands
  * @type {Record<string, string>}
  */
 
@@ -50,7 +50,7 @@ export const LiveStatuses = {
 export type LiveStatusName = (typeof LiveStatuses)[keyof typeof LiveStatuses]
 
 /**
- * Statuses that keep a live on the rail
+ * Statuses keeping a live on rail
  * @type {readonly LiveStatusName[]}
  */
 
@@ -60,7 +60,7 @@ export const OPEN_LIVE_STATUSES: readonly LiveStatusName[] = [
 ]
 
 /**
- * Answer of a member asked to coordinate a live
+ * Member asked to coordinate a live
  * @type {Record<string, string>}
  */
 

@@ -10,7 +10,7 @@ export interface InterviewIntroProps {
   parts: { part: QuestionPartKey; questions: ResolvedQuestion[] }[]
 }
 
-// Glyphs shown as the interview will show them
+// Glyphs as interview will show them
 const DEMO_GLYPHS = [
   { icon: 'like', tone: INTERVIEW.liked, text: QUESTIONNAIRE_COPY.guideLike },
   { icon: 'neutral', tone: INTERVIEW.neutral, text: QUESTIONNAIRE_COPY.guideNeutral },
@@ -19,7 +19,7 @@ const DEMO_GLYPHS = [
 ] as const
 
 /**
- * How the interview works: the buttons, the notes, the red questions
+ * Interview buttons & notes
  * @param {string} candidateName - Applicant interviewed
  * @param {{ part: QuestionPartKey, questions: ResolvedQuestion[] }[]} parts - Parts to play
  * @return {JSX.Element}

@@ -32,7 +32,7 @@ interface PlayPlayerPageProps {
 }
 
 /**
- * Stats of another player, read only
+ * Stats of another player
  * @param {PlayPlayerPageProps} props - Player id
  * @return {Promise<JSX.Element>} - Player stats page
  */

@@ -33,7 +33,7 @@ export const IntelligenceHero = ({ title }: IntelligenceHeroProps) => {
   const thread = useRef<HTMLDivElement>(null)
   const hero = useRef<HTMLDivElement>(null)
   const isTalking = chat.turns.length > 0
-  // The composer ends at the window's bottom, never below it
+  // Composer ends at window bottom
   const fitted = useFitHeight(hero, isTalking, true)
   const tail = chat.turns.at(-1)?.text.length ?? 0
 
@@ -42,7 +42,7 @@ export const IntelligenceHero = ({ title }: IntelligenceHeroProps) => {
     thread.current?.scrollTo({ top: thread.current.scrollHeight, behavior: 'smooth' })
   }, [isTalking, chat.turns.length, chat.scenario.status, tail])
 
-  // Words asked from elsewhere, the palette for one, are answered here
+  // Words asked from elsewhere
   const pending = useAssistantDock((state) => state.pending)
   useEffect(() => {
     if (!pending) return
@@ -52,7 +52,7 @@ export const IntelligenceHero = ({ title }: IntelligenceHeroProps) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pending])
 
-  // A talk a bubble handed over starts right here
+  // Talk handed over starts here
   const carried = useAssistantDock((state) => state.carried)
   useEffect(() => {
     if (!carried) return

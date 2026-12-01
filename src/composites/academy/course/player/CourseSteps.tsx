@@ -9,7 +9,7 @@ export interface CourseStepsProps {
 }
 
 /**
- * One segment per exercise, filled as they are cleared
+ * One segment per exercise
  * @param {CourseStepsProps} props - Progress
  * @return {JSX.Element}
  */

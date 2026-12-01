@@ -19,11 +19,11 @@ import { formatPlayDuration } from '@/utils/format/time/playDuration'
 const AVATARS_SHOWN = 4
 
 /**
- * Finished games, newest first, each one opens its table
+ * Finished games
  * @param {Object} props - History
  * @param {PlayHistoryEntry[]} props.entries - Games
  * @param {boolean} [props.isFiltered] - A game filter is on
- * @param {boolean} [props.isOwn] - Games of the viewer, else of another player
+ * @param {boolean} [props.isOwn] - Games of the viewer
  * @return {JSX.Element}
  */
 

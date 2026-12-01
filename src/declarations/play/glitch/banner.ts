@@ -1,12 +1,12 @@
 /**
- * VHS tube of the Glitch hub, card & tile
+ * VHS tube of the Glitch hub
  * @type {object}
  */
 
 export const GLITCH_BANNER = {
   // Scanline pitch
   scanline: 4,
-  // Bands torn sideways: top, height, jolts in px
+  // Bands torn sideways in px
   tears: [
     { y: 180, height: 46, jolts: [0, 0, -46, 22, 0, 0, 0, 0] },
     { y: 470, height: 24, jolts: [0, 0, 0, 0, 64, -30, 0, 0] },
@@ -15,7 +15,7 @@ export const GLITCH_BANNER = {
   // Seconds of one tape loop
   cycle: 7,
   timecode: 'PLAY ▶  00:13:07',
-  // Twin scenes & the spots that differ, in scene units of 400 by 300
+  // Twin scenes & the spots that differ
   differences: [
     { x: 300, y: 70, r: 34 },
     { x: 92, y: 214, r: 30 },

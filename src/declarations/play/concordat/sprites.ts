@@ -1,7 +1,7 @@
 import type { ConcordatBuildingKind } from '@/utils/constants/games/concordat'
 
 /**
- * Pixel sprites of the moving units, facing right: '.' is empty, 'h' the nation colour, 'd' its shade, 'l' its light
+ * Pixel sprites of the moving units
  * @typedef {string} ConcordatSpriteName
  */
 
@@ -23,7 +23,7 @@ export const CONCORDAT_SPRITE_INK: Record<string, readonly number[]> = {
 }
 
 /**
- * Pixel grids: boats, train, missiles, aircraft & one house per building kind
+ * Pixel grids of boats & buildings
  * @type {Record<ConcordatSpriteName, string[]>}
  */
 

@@ -8,7 +8,7 @@ import { MODVIEW_PERSONAL, MODVIEW_PERSONAL_COPY } from '@/declarations/modview/
 import { MODVIEW_TERMS, OFFENSE_SHEET } from '@/declarations/ui/variants'
 
 /**
- * Up to five words whose repeated lines get counted in the chat
+ * Chat repeat count up to five
  * @return {JSX.Element}
  */
 

@@ -6,7 +6,7 @@ import {
   type EmptyStateIllustrationProps,
 } from '@/components/elements/feedback/EmptyStateIllustration'
 
-// Paper tone drawn over the gradient bodies
+// Paper tone over gradient bodies
 const PAPER = 'var(--color-surface-raised)'
 
 // Round stroke of a drawn line

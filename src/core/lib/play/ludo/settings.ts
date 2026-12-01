@@ -13,7 +13,7 @@ export interface LudoGameSettings {
   pawns: number
   turnSeconds: number
   exit: LudoExitRule
-  // Faces of the exit rule, kept with it
+  // Faces of the exit rule
   exitFaces: number[]
   ending: LudoEndingName
   rules: Record<LudoRuleName, boolean>
@@ -38,7 +38,7 @@ export const ludoDefaults = (): LudoGameSettings => ({
 })
 
 /**
- * Stored settings, typed
+ * Stored settings
  * @param {Prisma.JsonValue} stored - Stored settings
  * @return {LudoGameSettings} - Settings
  */

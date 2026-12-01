@@ -15,7 +15,7 @@ export const QUESTION_PLAN = {
   partLead: 'text-sm leading-relaxed text-[var(--color-ink-subtle)]',
   section: 'flex flex-col',
   sectionTitle: `${PROPERTY_LABEL} pb-2`,
-  // One question, a click picks it
+  // One question
   row: 'group flex w-full cursor-pointer items-start gap-4 border-b border-[var(--color-border)] py-4 text-left transition-colors first:border-t hover:bg-[var(--color-hover)] focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
   rowLocked: 'cursor-default hover:bg-transparent',
   // Bare check
@@ -35,7 +35,7 @@ export const QUESTION_PLAN = {
 } as const
 
 /**
- * Body of a question: what to say, what to look for, how to dig
+ * Question body with guidance
  * @type {Record<string, string>}
  */
 

@@ -1,5 +1,5 @@
 /**
- * Leave game question, a glass window over the room
+ * Leave game question
  * @type {Record<string, string>}
  */
 

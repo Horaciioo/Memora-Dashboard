@@ -9,12 +9,12 @@ import { useRecapStore } from '@/core/store/recap'
 import type { Recap } from '@/types/organisation/recap'
 
 /**
- * Keeps the window of a recap put off, Memora tells it in her chat
+ * Recap window put off
  * @return {JSX.Element | null}
  */
 
 export const IntelligenceRecap = () => {
-  // Back with a window kept, the same cards are read again
+  // Back with a window kept
   useEffect(() => {
     const since = pendingRecap()
     if (!since || useRecapStore.getState().recap) return

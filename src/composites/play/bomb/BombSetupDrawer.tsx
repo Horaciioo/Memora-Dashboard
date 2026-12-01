@@ -11,11 +11,11 @@ import { BOMB_SETTINGS, BOMB_SETUP_COPY, fillPlayMessage, PLAY_ERRORS } from '@/
 import { BOMB_SETUP, FIELD_STYLES } from '@/declarations/ui/variants'
 import { PlayGames } from '@/utils/constants/games/play'
 
-// Dictionary, lives & turn length are voted at launch
+// Dictionary
 const TABS = [{ value: 'rules', label: BOMB_SETUP_COPY.tabRules, icon: 'playRules' as const }]
 
 /**
- * Rules picked before a Bomb Party game opens, as on jklm
+ * Bomb Party rules picked
  * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */

@@ -5,10 +5,10 @@ import type { ConcordatState } from '@/types/games/concordat'
 const { diplomacy } = CONCORDAT
 
 /**
- * Move the public credit of a nation
+ * Move public credit of nation
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Nation
- * @param {number} delta - Change, negative to lose
+ * @param {number} delta - Change
  * @return {void}
  */
 
@@ -21,7 +21,7 @@ export const adjustTrust = (state: ConcordatState, playerId: number, delta: numb
 }
 
 /**
- * Credit so low that treaties with it may be broken freely
+ * Credit so low treaties break freely
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Nation
  * @return {boolean} - Condemned

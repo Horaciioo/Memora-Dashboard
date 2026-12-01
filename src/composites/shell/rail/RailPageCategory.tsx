@@ -26,8 +26,8 @@ export interface RailPageCategoryProps {
 }
 
 /**
- * One category of the rail, a drop target holding its pages
- * @param {RailPageCategoryProps} props - Category, pages & gestures
+ * One category of the rail
+ * @param {RailPageCategoryProps} props - Category
  * @return {JSX.Element}
  */
 

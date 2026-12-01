@@ -45,14 +45,14 @@ export const BLOCK_NODE_TYPES = [
 export const BLOCK_ID_ATTRIBUTE = 'id'
 
 /**
- * Extensions shaping the page schema, browser & server alike
+ * Extensions shaping the page schema
  * @param {() => string} [generateId] - Block id factory
  * @return {AnyExtension[]} - Schema extensions
  */
 
 export const pageSchemaExtensions = (generateId?: () => string): AnyExtension[] => [
   StarterKit.configure({
-    // The shared document keeps its own undo
+    // Shared document keeps its undo
     undoRedo: false,
     heading: { levels: PAGE_HEADING_LEVELS },
     link: {
@@ -65,7 +65,7 @@ export const pageSchemaExtensions = (generateId?: () => string): AnyExtension[] 
   TaskList,
   TaskItem.configure({
     nested: true,
-    // The live view omits it, the styles hook on it
+    // The live view omits it
     HTMLAttributes: { 'data-type': 'taskItem' },
     a11y: {
       checkboxLabel: (node, checked) =>

@@ -9,7 +9,7 @@ import { PAGE_STYLES } from '@/declarations/ui/variants'
 export const metadata: Metadata = { title: FEATURE_COPY.title }
 
 /**
- * Switches of every page, game & system
+ * Switches of every page
  * @return {Promise<JSX.Element>} - Features console
  */
 

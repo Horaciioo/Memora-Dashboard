@@ -8,7 +8,7 @@ import type { MaturityName } from '@/declarations/maturity/registries'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
- * Route key one system screen answers on
+ * Route key of a system screen
  * @type {'storage' | 'journal' | 'queues' | 'push' | 'mail' | 'probes' | 'analytics' | 'health' | 'privileged' | 'administration' | 'systemPages'}
  */
 

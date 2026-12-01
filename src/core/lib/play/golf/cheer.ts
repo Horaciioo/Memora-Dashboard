@@ -1,5 +1,5 @@
 /**
- * Line picked for a ball holed, the same on every screen
+ * Line picked for a ball holed
  * @param {readonly string[]} lines - Lines to pick from
  * @param {string} seed - Ball & hole
  * @return {string} - Picked line

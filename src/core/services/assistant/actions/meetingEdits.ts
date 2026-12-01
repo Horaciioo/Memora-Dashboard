@@ -16,7 +16,7 @@ import { ASSISTANT_COPY } from '@/declarations/assistant/copy'
 export const resolveTopic: Resolver = async (context) => {
   const { parsed, request, page } = context
 
-  // Named, answered or on screen
+  // Named
   const id =
     request.filled.meeting ??
     (parsed.subject ? null : resolveReference('meeting', page, request.memory))

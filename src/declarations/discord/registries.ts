@@ -18,7 +18,7 @@ export const memberToken = (id: string): string => `<@${id}>`
 export const BROADCAST_MENTIONS: readonly string[] = ['@everyone', '@here']
 
 /**
- * Shape of the token Discord reads for a kind
+ * Discord token shape per kind
  * @type {'member' | 'role' | 'channel' | null}
  */
 
@@ -29,7 +29,7 @@ export type DiscordMentionShape = 'member' | 'role' | 'channel' | null
  * @typedef {Object} DiscordIdKindOption
  * @property {string} label - Display label
  * @property {string} accent - Colour token
- * @property {DiscordMentionShape} mention - Token shape, null when not mentionable
+ * @property {DiscordMentionShape} mention - Token shape
  */
 
 interface DiscordIdKindOption {
@@ -55,10 +55,10 @@ const DISCORD_ID_KIND_MAP: Record<DiscordIdKindName, DiscordIdKindOption> = {
 export const DISCORD_ID_KIND_REGISTRY = createRegistry(DISCORD_ID_KIND_MAP)
 
 /**
- * Token Discord reads for a stored identifier
+ * Discord token for stored id
  * @param {DiscordIdKindName} kind - What it points at
  * @param {string} id - Discord identifier
- * @return {string | null} - Token, null when not mentionable
+ * @return {string | null} - Token
  */
 
 export const identifierToken = (kind: DiscordIdKindName, id: string): string | null => {
@@ -69,7 +69,7 @@ export const identifierToken = (kind: DiscordIdKindName, id: string): string | n
 }
 
 /**
- * Kind a token most likely points at
+ * Kind a token likely points at
  * @param {string} token - Mention token
  * @return {DiscordIdKindName} - Suggested kind
  */
@@ -82,7 +82,7 @@ export const kindOfToken = (token: string): DiscordIdKindName => {
 }
 
 /**
- * Kind families the console groups rows by
+ * Kind families console groups by
  * @typedef {Object} DiscordIdGroup
  * @property {string} key - Group key
  * @property {string} label - Heading & filter label
@@ -96,7 +96,7 @@ export interface DiscordIdGroup {
 }
 
 /**
- * Console groups in display order, members last
+ * Console groups in display order
  * @type {DiscordIdGroup[]}
  */
 

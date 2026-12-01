@@ -26,7 +26,7 @@ const windows = (): number[] => {
 }
 
 /**
- * Error journal, logs & metrics bounds
+ * Error journal
  * @type {Record<string, number | number[]>}
  */
 

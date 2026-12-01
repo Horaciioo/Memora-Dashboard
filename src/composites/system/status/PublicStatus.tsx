@@ -21,7 +21,7 @@ const HEALTH_TONES: Record<'up' | 'degraded' | 'down', Tone> = {
 }
 
 /**
- * Status of Memora for anyone, with nothing private on it
+ * Status of Memora for anyone
  * @param {StatusReport} report - Status report
  * @param {boolean} isEmbedded - Inside the app shell
  * @return {JSX.Element}

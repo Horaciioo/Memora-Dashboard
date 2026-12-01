@@ -10,7 +10,7 @@ import { CONSENT_STYLES } from '@/declarations/ui/variants'
 const INITIAL_STATE: ConsentState = {}
 
 /**
- * Blocking screen asking a member already in the database for the history agreement
+ * Blocking screen history agreement
  * @return {JSX.Element}
  */
 

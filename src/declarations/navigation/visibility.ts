@@ -10,7 +10,7 @@ import type { NavigationViewName } from '@/declarations/navigation/views'
 import { NAVIGATION } from '@/declarations/navigation/tree'
 
 /**
- * Read a navigation rule against the signed-in member
+ * Navigation rule for member
  * @param {NavigationCondition | undefined} condition - Rule carried by the entry
  * @param {Object} member - Signed-in member
  * @param {MemberStatusName} member.status - Membership status
@@ -73,7 +73,7 @@ export const visibleNavGroups = (
   can: (permission: PermissionName) => boolean,
   isPathOpen?: (path: string) => boolean
 ): NavigationGroup[] => {
-  // A page reachable through two entries shows once, under the first
+  // Page in two entries shows once
   const seen = new Set<string>()
 
   return NAVIGATION.filter((group) => groupInView(group, view))

@@ -10,7 +10,7 @@ import { commonSymbol } from '@/core/lib/play/echo'
 type EchoBoardView = Awaited<ReturnType<typeof echoView>>
 
 /**
- * Echo bot, spots the shared symbol after a pause
+ * Echo bot
  * @type {PlayBotStrategy}
  */
 
@@ -21,7 +21,7 @@ export const ECHO_BOT: PlayBotStrategy = {
     const me = board.players.find((entry) => entry.accountId === botId)
     if (board.isOver || board.revealUntil || !hand || me?.rank) return null
 
-    // Blank on this round, the bot lets it go
+    // Blank on this round
     const turn = `${board.round}:${board.seed}`
     const persona = personaOf(botId)
     if (seeded(`${botId}:${turn}`) < PLAY_BOT_SETTINGS.echo.failRate[level] * persona.sloppy)

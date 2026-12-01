@@ -20,12 +20,12 @@ const tint = (token: string) => ({ style: { fill: `var(${token})` } })
 const line = (token: string) => ({ fill: 'none', style: { stroke: `var(${token})` } })
 
 /**
- * Logos drawn in each game's own direction, on a 64 grid, never animated
+ * Logos in game direction
  * @type {Record<string, ReactNode>}
  */
 
 export const DIRECTION_MARKS: Record<string, ReactNode> = {
-  // Two glass lenses sharing a gold star
+  // Two glass lenses share gold star
   playEcho: (
     <>
       <circle cx="24" cy="26" r="18" {...tint('--play-echo-dusk')} />
@@ -102,7 +102,7 @@ export const DIRECTION_MARKS: Record<string, ReactNode> = {
           <path d="M8 18h48M8 38h48M32 4v48" />
         </g>
         <g transform="translate(6.4 4) scale(0.8)">
-          {/* Shallows, land, relief */}
+          {/* Shallows */}
           <path
             d={CONCORDAT_LAND}
             fill="none"
@@ -130,7 +130,7 @@ export const DIRECTION_MARKS: Record<string, ReactNode> = {
       <path d="M10 6l1.2 3 3 1.2-3 1.2L10 14.4l-1.2-3-3-1.2 3-1.2Z" fill="white" opacity="0.9" />
     </>
   ),
-  // Seyès slip with a red circled letter & a written stroke
+  // Seyès slip red circled letter
   playBaccalaureat: (
     <>
       <rect x="9" y="6" width="46" height="52" rx="4" {...tint('--bac-paper')} />
@@ -167,7 +167,7 @@ export const DIRECTION_MARKS: Record<string, ReactNode> = {
       />
     </>
   ),
-  // Brass compass rose with a sonar trace & a hull
+  // Brass compass rose & trace
   playNaval: (
     <>
       <circle cx="32" cy="32" r="26" {...tint('--play-naval-night')} />
@@ -189,7 +189,7 @@ export const DIRECTION_MARKS: Record<string, ReactNode> = {
       <circle cx="32" cy="32" r="2.4" {...tint('--play-naval-night')} />
     </>
   ),
-  // Sketchbook corner, spiral wire & a pencil mid stroke
+  // Sketchbook corner
   playCroquis: (
     <>
       <rect x="8" y="10" width="44" height="46" rx="4" {...tint('--croquis-paper')} />
@@ -223,7 +223,7 @@ export const DIRECTION_MARKS: Record<string, ReactNode> = {
       </g>
     </>
   ),
-  // Tube screen, scanlines & a torn band split in two colours
+  // Tube screen
   playGlitch: (
     <>
       <rect x="6" y="10" width="52" height="42" rx="10" {...tint('--play-glitch-deep')} />
@@ -238,7 +238,7 @@ export const DIRECTION_MARKS: Record<string, ReactNode> = {
       <rect x="22" y="52" width="20" height="5" rx="2" {...tint('--play-glitch-deep')} />
     </>
   ),
-  // Sunset disc over dunes, the shot arc landing by the flag
+  // Sunset disc over dunes
   playGolf: (
     <>
       <defs>
@@ -268,7 +268,7 @@ export const DIRECTION_MARKS: Record<string, ReactNode> = {
       <circle cx="32" cy="32" r="26" {...line('--golf-sun')} strokeWidth="1.6" />
     </>
   ),
-  // Lead sort with its nick, the J raised on the face
+  // Lead sort with its nick
   playJumble: (
     <>
       <rect
@@ -295,7 +295,7 @@ export const DIRECTION_MARKS: Record<string, ReactNode> = {
       </text>
     </>
   ),
-  // Lacquered board corner in isometric & a pawn on it
+  // Lacquered board corner isometric
   playLudo: (
     <>
       <path d="M32 14L58 29L32 44L6 29Z" {...tint('--ludo-lacquer')} />
@@ -316,7 +316,7 @@ export const DIRECTION_MARKS: Record<string, ReactNode> = {
   ),
   // Lone red single-seater
   playStopGo: STOPGO_MARK,
-  // Neon gallows, the head lit red
+  // Neon gallows
   playSuspens: (
     <>
       <rect x="4" y="4" width="56" height="56" rx="12" {...tint('--suspens-brick')} />

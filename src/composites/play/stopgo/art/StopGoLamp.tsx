@@ -4,7 +4,7 @@ import type { StopGoLight } from '@/composites/play/stopgo/cards/cues/lights'
 const ROWS = { red: 0, broken: 1, green: 2 } as const
 
 /**
- * Traffic light, the lit lamp blinks
+ * Traffic light
  * @param {{ light: StopGoLight }} props - Light
  * @return {JSX.Element}
  */

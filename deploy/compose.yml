@@ -1,4 +1,4 @@
-# Production stack: app, Postgres, Redis, Caddy, daily dump
+# Production stack of five services
 services:
   app:
     build:
@@ -29,7 +29,7 @@ services:
       start_period: 40s
     networks: [internal]
 
-  # Applies pending migrations, then exits
+  # Applies pending migrations then exits
   migrate:
     build:
       context: ..
@@ -71,7 +71,7 @@ services:
       - redis-data:/data
     networks: [internal]
 
-  # One compressed dump a day, a week of dailies & a month of weeklies
+  # Compressed daily dump & weeklies
   backup:
     image: prodrigestivill/postgres-backup-local:18
     restart: unless-stopped
@@ -91,7 +91,7 @@ services:
         condition: service_healthy
     networks: [internal]
 
-  # Own container & file, keeps answering when the app is down
+  # Own container answers offline
   status:
     build:
       context: ..

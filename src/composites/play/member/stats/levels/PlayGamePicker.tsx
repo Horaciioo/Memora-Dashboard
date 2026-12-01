@@ -20,7 +20,7 @@ const FILTERS: Record<string, { label: string; icon: string; score: (entry: Entr
 }
 
 /**
- * Game menu & a second menu of filters
+ * Game menu & filter menu
  * @param {Object} props - Picker
  * @param {PlayGameName | null} props.current - Chosen game
  * @param {Entry[]} props.games - Own per-game figures
@@ -38,7 +38,7 @@ export const PlayGamePicker = ({
   const [filter, setFilter] = useState('')
   const open = (slug: string) => router.push(slug ? ROUTES.playStatsGame(slug) : ROUTES.playStats)
 
-  // Jump to the game that tops the chosen filter
+  // Jump to top game of filter
   const pick = (key: string) => {
     setFilter(key)
     const played = games.filter(({ game, played }) => PLAY_GAMES.get(game).playable && played > 0)

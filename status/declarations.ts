@@ -8,7 +8,7 @@ export const HEALTH_LEVELS = ['up', 'degraded', 'down'] as const
 export type Health = (typeof HEALTH_LEVELS)[number]
 
 /**
- * Day levels, mildest first
+ * Day levels mildest first
  * @type {readonly ['up', 'minor', 'degraded', 'down', 'outage']}
  */
 
@@ -97,13 +97,13 @@ export const SETTINGS = {
   intervalMs: 60_000,
   timeoutMs: 5_000,
   slowMs: 4_000,
-  // Checks in a row before an incident opens or closes
+  // Checks in a row before incident
   confirmations: 2,
   historyDays: 90,
   // Longest pause a deploy can ask
   maxPauseMinutes: 30,
   incidentsShown: 20,
-  // Failed or slow checks per day before each colour, isolated blips stay green
+  // Failed checks per day per colour
   dayChecks: { yellow: 3, orange: 15, red: 30, black: 720 },
   timeZone: 'Europe/Paris',
 } as const

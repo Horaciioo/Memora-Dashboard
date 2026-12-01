@@ -3,7 +3,7 @@
 import { create } from 'zustand'
 
 /**
- * Ball just holed, its words floating over the cup
+ * Ball just holed
  * @typedef {Object} GolfCupCheer
  * @property {string} id - Ball
  * @property {number} at - Local ms
@@ -19,7 +19,7 @@ export interface GolfCupCheer {
 }
 
 /**
- * Golf cheer store, the balls just holed
+ * Golf cheer store
  * @typedef {Object} GolfCheerStore
  * @property {GolfCupCheer[]} cheers - Words still floating
  * @property {(id: string, x: number, z: number) => void} cheerHole - Add a ball holed

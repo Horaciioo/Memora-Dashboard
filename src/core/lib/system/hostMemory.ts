@@ -10,11 +10,11 @@ const run = promisify(execFile)
 // Linux reports it in kilobytes
 const KILOBYTE = 1024
 
-// Pages macOS can hand back at once
+// macOS can hand back pages
 const REUSABLE_PAGES = ['Pages free', 'Pages inactive', 'Pages speculative', 'Pages purgeable']
 
 /**
- * Memory a program can still take, the cache the system gives back on demand counted in
+ * Memory a program can still take
  * @return {Promise<number>} - Bytes available
  */
 
@@ -38,7 +38,7 @@ export const readAvailableMemory = async (): Promise<number> => {
       if (pageSize > 0) return pages * pageSize
     }
   } catch {
-    // Falls back to what the system calls free
+    // Falls back to free calls
   }
 
   return os.freemem()

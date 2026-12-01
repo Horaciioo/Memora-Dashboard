@@ -9,7 +9,7 @@ const { air, mood } = war
 
 let smokeSprite: HTMLCanvasElement | null = null
 
-// Soft grey blob, painted once
+// Soft grey blob
 const smokeOf = (): HTMLCanvasElement => {
   if (smokeSprite) return smokeSprite
   const layer = document.createElement('canvas')
@@ -30,7 +30,7 @@ const smokeOf = (): HTMLCanvasElement => {
 }
 
 /**
- * The ground loses its colours as the war goes on: dimmed, greyed, nothing bright left
+ * Ground greys during war
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}
@@ -51,7 +51,7 @@ export const drawGroundMood = (context: CanvasRenderingContext2D, scene: Concord
 }
 
 /**
- * Smoke drifting across, ash falling, a dark edge & far flashes, all heavier with tension
+ * Smoke drifting across
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}
@@ -104,7 +104,7 @@ export const drawSkyMood = (context: CanvasRenderingContext2D, scene: ConcordatS
     context.fillRect(x, y, 1.8, 1.8)
   }
 
-  // Far flashes on old scars, a pulse of light then gone
+  // Far flashes on old scars
   if (tension >= air.flash.minTension && scene.client.systems.scars.length) {
     const every = air.flash.everyMs / (0.3 + tension)
     const bucket = Math.floor(now / every)

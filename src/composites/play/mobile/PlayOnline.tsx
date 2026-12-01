@@ -13,7 +13,7 @@ import type { PresenceMember } from '@/types/people/presence'
 const PlayOnlineContext = createContext<PresenceMember[]>([])
 
 /**
- * Seats every Play tab in one room, reporting playing or watching a game
+ * Every Play tab in one room
  * @param {Object} props - Room
  * @param {string | null} props.sessionId - Game the player sits at
  * @param {ReactNode} props.children - Play
@@ -28,7 +28,7 @@ export const PlayOnlineProvider = ({
   children: ReactNode
 }) => {
   const viewed = matchPlaySessionPath(usePathname())
-  // Seated anywhere counts as playing, an open foreign game as watching
+  // Seated anywhere counts as playing
   const place = sessionId
     ? writePlayPlace(PlayPlaceStates.Playing, sessionId)
     : viewed && writePlayPlace(PlayPlaceStates.Watching, viewed)

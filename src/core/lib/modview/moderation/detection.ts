@@ -20,7 +20,7 @@ export interface DetectionInput {
 }
 
 /**
- * Why a message reads as an offence
+ * Why message reads as offence
  * @typedef {Object} DetectionResult
  * @property {SanctionOffenseCard | null} offense - Offence found
  * @property {'keywords' | 'text' | null} via - What found it
@@ -56,22 +56,22 @@ const isTolerated = (offense: SanctionOffenseCard, text: string): boolean =>
 
 const escapeRegex = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
-// Words of a text, the common ones dropped
+// Words of a text
 const wordsOf = (text: string): string[] =>
   plain(text)
     .split(/[^\p{L}\p{N}]+/u)
     .filter((word) => word.length >= 3 && !COMMON_WORDS.has(word))
 
-// Same word, or same start for the long ones
+// Same word
 const isSame = (left: string, right: string): boolean =>
   left === right ||
   (Math.min(left.length, right.length) >= WORD_STEM &&
     left.slice(0, WORD_STEM) === right.slice(0, WORD_STEM))
 
 /**
- * Pattern finding a word or phrase whole in a plain text, plural tolerated
- * @param {string} term - Word or phrase, any case
- * @return {RegExp | null} - Pattern, null for an empty term
+ * Pattern finding word in text
+ * @param {string} term - Word or phrase
+ * @return {RegExp | null} - Pattern
  */
 
 export const wordPattern = (term: string): RegExp | null => {
@@ -84,8 +84,8 @@ export const wordPattern = (term: string): RegExp | null => {
 }
 
 /**
- * Whether a text holds a word or phrase whole
- * @param {string} term - Word or phrase, any case
+ * Whether text holds word whole
+ * @param {string} term - Word or phrase
  * @param {string} text - Text without accents or case
  * @return {boolean} - Held
  */
@@ -104,10 +104,10 @@ export const keywordHits = (offense: SanctionOffenseCard, text: string): string[
   offense.keywords.filter((keyword) => holdsWord(keyword, text))
 
 /**
- * Offence whose detection words the message holds, the one with the most words first
+ * Offence with detection words
  * @param {SanctionPanelView | null} panel - Panel at the level in force
  * @param {DetectionInput} source - Message read
- * @return {SanctionOffenseCard | null} - Offence, none when no detection word appears
+ * @return {SanctionOffenseCard | null} - Offence
  */
 
 export const offenseByKeywords = (
@@ -131,11 +131,10 @@ export const offenseByKeywords = (
 }
 
 /**
- * Offence of the panel the message reads like, from the names & examples written in it, for offences without detection words
- * A word only one offence uses weighs more than one they share
+ * Panel offence message reads like
  * @param {SanctionPanelView | null} panel - Panel at the level in force
  * @param {DetectionInput} source - Message read
- * @return {SanctionOffenseCard | null} - Offence, none when nothing in the panel resembles it
+ * @return {SanctionOffenseCard | null} - Offence
  */
 
 export const offenseByText = (
@@ -152,7 +151,7 @@ export const offenseByText = (
     examples: offense.examples.flatMap(wordsOf),
   }))
 
-  // Offences that use a word, to weigh it
+  // Offences that use a word
   const spread = (word: string): number =>
     Math.max(
       1,
@@ -181,7 +180,7 @@ export const offenseByText = (
 }
 
 /**
- * Offence a message reads as, with the reason
+ * Offence a message reads as
  * @param {SanctionPanelView | null} panel - Panel at the level in force
  * @param {DetectionInput} source - Message read
  * @return {DetectionResult} - Offence & why
@@ -194,7 +193,7 @@ export const explainDetection = (
   const none: DetectionResult = { offense: null, via: null, words: [], spared: null }
   if (!panel || !source.text.trim()) return none
 
-  // Words first, then resemblance
+  // Words first
   const text = plain(`${source.text} ${source.flagged.join(' ')}`)
   const byWords = offenseByKeywords(panel, source)
   if (byWords)
@@ -203,7 +202,7 @@ export const explainDetection = (
   const byText = offenseByText(panel, source)
   if (byText) return { ...none, offense: byText, via: 'text' }
 
-  // Nothing found, maybe on purpose
+  // Nothing found
   for (const offense of panel.offenses) {
     const phrase = toleratedBy(offense, text)
     if (phrase) return { ...none, spared: { offense: offense.name, phrase } }

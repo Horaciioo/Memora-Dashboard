@@ -5,7 +5,7 @@ import { ASSISTANT_MONTHS, ASSISTANT_PERIOD_UNITS } from '@/declarations/assista
 import { DAY_MS } from '@/utils/constants/time'
 
 /**
- * Days of a period read in a sentence
+ * Days of period read in sentence
  * @typedef {Object} PeriodMatch
  * @property {string} start - First ISO day
  * @property {string} end - Last ISO day
@@ -16,7 +16,7 @@ export interface PeriodMatch {
   end: string
 }
 
-// A date as typed, before it is anchored
+// A date as typed
 interface Mention {
   index: number
   width: number
@@ -25,14 +25,14 @@ interface Mention {
   month: number | null
 }
 
-// Words that lead a bare day number
+// Words leading a bare day number
 const DAY_LEADS = new Set(['du', 'au', 'le', 'jusqu', 'et', 'entre'])
 
 // Written day number
 const isDay = (word: string | undefined): word is string => Boolean(word && /^\d{1,2}$/.test(word))
 
 /**
- * Days between two ISO days, both counted
+ * Days between two ISO days
  * @param {string} start - First ISO day
  * @param {string} end - Last ISO day
  * @return {number} - Day count
@@ -42,7 +42,7 @@ export const spanDays = (start: string, end: string): number =>
   Math.round((Date.parse(`${end}T00:00:00Z`) - Date.parse(`${start}T00:00:00Z`)) / DAY_MS) + 1
 
 /**
- * Dates of a sentence in the order written
+ * Dates of sentence in written order
  * @param {AssistantToken[]} tokens - Sentence words
  * @param {string} today - ISO day
  * @return {Mention[]} - Dates found
@@ -84,7 +84,7 @@ const scanDates = (tokens: AssistantToken[], today: string): Mention[] => {
 /**
  * Length asked in days
  * @param {AssistantToken[]} tokens - Sentence words
- * @return {number | null} - Days, or nothing
+ * @return {number | null} - Days
  */
 
 const readLength = (tokens: AssistantToken[]): number | null => {
@@ -92,7 +92,7 @@ const readLength = (tokens: AssistantToken[]): number | null => {
     const amount = readNumber(tokens[index].folded)
     const unit = ASSISTANT_PERIOD_UNITS[tokens[index + 1].folded]
 
-    // "dans 3 jours" is a date, not a length
+    // "dans 3 jours" is a date
     if (amount && unit && tokens[index - 1]?.folded !== 'dans') return amount * unit
   }
 
@@ -100,7 +100,7 @@ const readLength = (tokens: AssistantToken[]): number | null => {
 }
 
 /**
- * Anchor a date on a base day
+ * Anchor date on a base day
  * @param {Mention} mention - Date as typed
  * @param {string} base - Earliest ISO day
  * @param {number | undefined} fallbackMonth - Month a bare day borrows
@@ -117,7 +117,7 @@ const anchor = (
   if (mention.day) return dayOfMonth(base, mention.day, mention.month ?? fallbackMonth)
   if (mention.iso && mention.iso >= base) return mention.iso
 
-  // A weekday earlier than the first date is the next one after it
+  // Earlier weekday is the next after
   return readAt(tokens, mention.index, base)?.value ?? null
 }
 
@@ -125,7 +125,7 @@ const anchor = (
  * Read a period in a sentence
  * @param {string} text - Raw sentence
  * @param {string} today - ISO day
- * @return {PeriodMatch | null} - Days, or nothing readable
+ * @return {PeriodMatch | null} - Days
  */
 
 export const readPeriod = (text: string, today: string): PeriodMatch | null => {

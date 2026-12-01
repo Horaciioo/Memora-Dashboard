@@ -35,7 +35,7 @@ export const linkDestination = (platform: LivePlatformName, result: string): str
   })}`
 
 /**
- * Public page of an account, by platform
+ * Public page of an account
  * @type {Record<string, { href: string, label: string }>}
  */
 
@@ -49,11 +49,11 @@ export const ACCOUNT_PAGES: Record<string, { href: string; label: string }> = {
   },
 }
 
-// A channel without handle shows its identifier
+// Handle-less channel shows id
 const YOUTUBE_CHANNEL_ID = /^UC[\w-]{22}$/
 
 /**
- * Where an account lives on its platform
+ * Account place on platform
  * @param {string} platform - Logo key of the platform
  * @param {string} handle - Login or identifier
  * @return {{ href: string, label: string }} - Address & text shown

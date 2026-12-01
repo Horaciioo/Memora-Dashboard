@@ -29,7 +29,7 @@ export interface ProfileState {
 }
 
 /**
- * Drive the fields a member owns on their own file
+ * Member fields on own file
  * @param {ProfileDetail} initialProfile - File resolved server-side
  * @return {ProfileState} - State & mutation
  */

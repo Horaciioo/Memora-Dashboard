@@ -12,7 +12,7 @@ export interface RailSwitchProps<TValue extends string> {
 }
 
 /**
- * Wide buttons of a rail, one pressed at a time
+ * Wide buttons of a rail
  * @param {RailSwitchProps<TValue>['options']} options - Buttons in order
  * @param {TValue} value - Choice in force
  * @param {(value: TValue) => void} onChange - Choice handler

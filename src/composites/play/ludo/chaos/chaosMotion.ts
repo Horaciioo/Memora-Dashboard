@@ -13,7 +13,7 @@ import { LUDO_MIX } from '@/declarations/play/ludo/sounds'
 
 export interface LudoCue {
   key: number
-  // Effect, or the joker shielding a malus
+  // Effect
   effect: LudoEffectName
   kind: 'bonus' | 'malus' | 'joker' | 'end'
   accountId: string
@@ -31,12 +31,12 @@ export interface LudoDuelState {
   rolls: { accountId: string; dice: number }[]
   winnerId: string | null
   isDraw: boolean
-  // A storm of dice: nobody wins, everyone just throws
+  // Storm of dice nobody wins
   isStorm: boolean
 }
 
 /**
- * Chaos part of the board on screen
+ * Chaos part of board
  * @typedef {Object} LudoChaosMotion
  */
 
@@ -48,7 +48,7 @@ export interface LudoChaosMotion {
   // Colour each player is drawn in
   looks: Record<string, number>
   ghosts: Record<string, LudoGhostView>
-  // Decoy vanishing, pawn pushed back
+  // Decoy vanishing
   fading: { accountId: string; pawn: number } | null
   rewind: { accountId: string; pawn: number } | null
   cue: LudoCue | null
@@ -95,7 +95,7 @@ interface ChaosPlay {
   set: Setter
 }
 
-// Chaos kinds each handled by one beat
+// Chaos kinds each one beat
 const BEATS: Record<string, (play: ChaosPlay) => Promise<void>> = {
   EFFECT: async ({ line, board, set }) => {
     const effect = line.effect as LudoEffectName
@@ -106,7 +106,7 @@ const BEATS: Record<string, (play: ChaosPlay) => Promise<void>> = {
     }))
     playLudoSound(kind === 'bonus' ? 'star' : 'penalty')
 
-    // The colours turn while the card is up
+    // Colours turn while card is up
     if (effect === 'chameleon') {
       await wait(LUDO_CHAOS.effectMs * 0.35)
       set((current) => ({ ...current, looks: board.looks }))
@@ -149,7 +149,7 @@ const BEATS: Record<string, (play: ChaosPlay) => Promise<void>> = {
     place(line.accountId, stay, from)
     place(line.accountId, jumper, from)
 
-    // The real pawn's own slot is blanked for the others
+    // Real pawn slot blanked for others
     if (real !== null && real !== jumper && real !== stay) place(line.accountId, real, HIDDEN_STEP)
     set((current) => ({
       ...current,
@@ -210,7 +210,7 @@ const BEATS: Record<string, (play: ChaosPlay) => Promise<void>> = {
     })
     playLudoTake('roll', LUDO_MIX.roll)
     await wait(LUDO_CHAOS.duelMs)
-    // A storm crowns nobody, it clears once the last die has shown
+    // A storm crowns nobody
     if (line.effect === LUDO_STORM_TAG) {
       if (line.value === 1) {
         await wait(LUDO_CHAOS.duelMs)
@@ -218,10 +218,10 @@ const BEATS: Record<string, (play: ChaosPlay) => Promise<void>> = {
       }
       return
     }
-    // Throws come one by one: only the last one crowns (older lines carry no flag)
+    // Throws one by one last crowns
     if (line.value === 0 || (line.value === undefined && next?.kind === 'DUEL')) return
 
-    // Last roll in: the best one is crowned
+    // Last roll best crowned
     set((current) => {
       const rolls = current.duel?.rolls ?? []
       const best = Math.max(...rolls.map((entry) => entry.dice))
@@ -263,7 +263,7 @@ const BEATS: Record<string, (play: ChaosPlay) => Promise<void>> = {
 }
 
 /**
- * Play a chaos line, false when the line is not one
+ * Play a chaos line
  * @param {ChaosPlay} play - Line & screen
  * @return {Promise<boolean>} - Handled
  */

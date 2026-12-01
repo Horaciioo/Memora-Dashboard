@@ -13,7 +13,7 @@ import type {
   UnbanScale,
 } from '@/declarations/unban/form'
 
-// Longest label, question or option
+// Longest label
 const LABEL_MAX_LENGTH = 300
 
 // Longest intro or outro
@@ -41,14 +41,14 @@ const cleanText = (value: unknown): string | undefined =>
   typeof value === 'string' && value.trim().length > 0 ? value.trim() : undefined
 
 /**
- * Fresh identifier for a question or option
+ * Fresh id for question or option
  * @return {string} - Identifier
  */
 
 export const newQuestionId = (): string => randomUUID()
 
 /**
- * Keep an address a choice leads to, secure ones only
+ * Keep address a choice leads to
  * @param {unknown} raw - Raw address
  * @param {string} path - Issue location
  * @param {Issues} issues - Collected issues
@@ -234,7 +234,7 @@ const readQuestions = (raw: unknown, issues: Issues): UnbanQuestion[] => {
  * Check the pages of a form
  * @param {unknown} raw - Raw pages
  * @param {Issues} issues - Collected issues
- * @return {UnbanPage[] | undefined} - Clean pages, none for a single page
+ * @return {UnbanPage[] | undefined} - Clean pages
  */
 
 const readPages = (raw: unknown, issues: Issues): UnbanPage[] | undefined => {
@@ -262,7 +262,7 @@ const readPages = (raw: unknown, issues: Issues): UnbanPage[] | undefined => {
 }
 
 /**
- * Questions tied to a page that exists, the pageId of a single page form is dropped
+ * Questions tied to existing page
  * @param {UnbanQuestion[]} questions - Clean questions
  * @param {UnbanPage[] | undefined} pages - Clean pages
  * @return {UnbanQuestion[]} - Questions
@@ -309,7 +309,7 @@ export const checkSnapshot = (raw: unknown): SnapshotCheck => {
 }
 
 /**
- * Form written by a person, refused when wrong
+ * Form written by a person
  * @param {unknown} raw - Raw form
  * @return {UnbanFormSnapshot} - Clean form
  */
@@ -322,7 +322,7 @@ export const parseDraftSnapshot = (raw: unknown): UnbanFormSnapshot => {
 }
 
 /**
- * Form read from storage, never shown half way
+ * Form read from storage
  * @param {unknown} raw - Stored form
  * @return {UnbanFormSnapshot} - Clean form
  */

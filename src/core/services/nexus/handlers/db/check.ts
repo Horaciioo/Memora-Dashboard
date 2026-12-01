@@ -10,7 +10,7 @@ const check: NexusHandler = async (context) => {
   const rules = DB_CHECKS.filter((rule) => !only || rule.id === only)
   if (rules.length === 0) throw conflict('Règle inconnue')
 
-  // Each rule runs alone, a failure stays local
+  // Each rule runs alone
   const found = await Promise.all(
     rules.map(async (rule) => {
       const ids = await rule.run(NEXUS_DB.checkRows).catch(() => null)

@@ -14,12 +14,12 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Chat stuck to the right edge, a bubble that opens & closes, same height as the box in the middle
+ * Chat stuck to the right edge
  * @param {Object} props - Bubble
- * @param {Object} props.chat - Chat props, fold gesture added here
- * @param {ReactNode} props.above - Link centred right above the chat box
+ * @param {Object} props.chat - Chat props
+ * @param {ReactNode} props.above - Link right above chat box
  * @param {string} props.skin - Block skin of the game
- * @param {PlayGameName} props.game - Game, the phone bar wears its skin
+ * @param {PlayGameName} props.game - Game
  * @return {JSX.Element}
  */
 
@@ -31,7 +31,7 @@ export const PlayChatBubble = ({
 }: {
   chat: Omit<ComponentProps<typeof PlayChat>, 'isSide' | 'onFold'>
   above?: ReactNode
-  // Block skin of the game, the arcade look when empty
+  // Block skin of the game
   skin?: string
   game: PlayGameName
 }) => {
@@ -40,7 +40,7 @@ export const PlayChatBubble = ({
   const ChatIcon = ICONS.playChat
   const isMobile = useIsMobileShell()
 
-  // Phone: bar glued to the bottom
+  // Phone bar glued to bottom
   if (isMobile) {
     return (
       <>

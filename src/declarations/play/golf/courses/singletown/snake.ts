@@ -2,7 +2,7 @@ import { boosted, mirror, slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Le Serpent: four elbows cut by mirrors, a plate on the long legs
+ * Le Serpent four mirror elbows
  * @return {GolfHoleLayout} - Hole
  */
 

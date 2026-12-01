@@ -21,7 +21,7 @@ export type SessionState = 'connecting' | 'connected' | 'disconnected'
 /**
  * What a session needs
  * @typedef {Object} EventSubOptions
- * @property {() => Promise<{ accessToken: string, moderatorId: string } | null>} seat - Token of the watching moderator, read fresh
+ * @property {() => Promise<{ accessToken: string, moderatorId: string } | null>} seat - Token of watching moderator
  * @property {string} broadcasterId - Channel watched
  * @property {number} keepaliveSeconds - Asked keepalive window
  * @property {(signal: TwitchSignal) => void} onSignal - Called per translated signal
@@ -45,7 +45,7 @@ export interface EventSubOptions {
 // Notification identifiers remembered against redelivery
 const SEEN_LIMIT = 2000
 
-// Extra seconds tolerated past the keepalive window
+// Extra seconds past keepalive window
 const KEEPALIVE_SLACK_SECONDS = 5
 
 // Reconnection delays
@@ -66,7 +66,7 @@ type Frame = {
 }
 
 /**
- * One EventSub WebSocket session watching a channel for one live
+ * EventSub socket watching channel
  * @typedef {Object} EventSubSession
  */
 
@@ -116,7 +116,7 @@ export class EventSubSession {
   }
 
   /**
-   * Whether the session gave up or was closed
+   * Whether session gave up or closed
    * @return {boolean} - Stopped
    */
 
@@ -216,7 +216,7 @@ export class EventSubSession {
       case 'revocation': {
         const status = frame.payload?.subscription?.status ?? ''
         logger.warn('[eventsub] subscription revoked', frame.payload?.subscription?.type ?? '')
-        // The seat lost its rights, another one takes over
+        // The seat lost its rights
         if (TWITCH_SEAT_REVOCATIONS.includes(status)) this.stop()
         return
       }
@@ -226,7 +226,7 @@ export class EventSubSession {
   }
 
   /**
-   * Open every subscription of the Mod View on the session
+   * Open Mod View subscriptions on session
    * @param {string} sessionId - Session identifier
    * @return {Promise<void>} - Subscribed
    */
@@ -267,7 +267,7 @@ export class EventSubSession {
       logger.warn(`[eventsub] ${TWITCH_SUBSCRIPTIONS[index]?.type} not subscribed (${status})`)
     })
 
-    // A seat refused everywhere hears nothing, another one takes over
+    // A seat refused everywhere hears nothing
     if (results.every((result) => result.status === 'rejected')) this.stop()
   }
 
@@ -286,7 +286,7 @@ export class EventSubSession {
   }
 
   /**
-   * Note a frame, one timer per window
+   * Note a frame
    * @return {void}
    */
 
@@ -318,7 +318,7 @@ export class EventSubSession {
         return
       }
 
-      // Silence past the keepalive window means a dead socket
+      // Silence past keepalive means dead socket
       this.watchdog = null
       logger.warn('[eventsub] keepalive missed, reconnecting')
       this.socket?.close()

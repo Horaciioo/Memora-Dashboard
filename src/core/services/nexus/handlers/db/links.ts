@@ -11,7 +11,7 @@ import { ENTITY_INVENTORY } from '@/declarations/nexus/inventory'
 import { DB_COPY } from '@/declarations/nexus/modulesCopy'
 import { NEXUS_DB } from '@/declarations/nexus/modulesSettings'
 
-// Models are read from the schema file, never typed
+// Models read from schema file
 const anyDelegate = (modelName: string): Delegate | null =>
   readDetails().some((model) => model.name === modelName)
     ? (prisma as unknown as Record<string, Delegate>)[entityKey(modelName)]
@@ -21,7 +21,7 @@ const anyDelegate = (modelName: string): Delegate | null =>
  * Rows a deletion would touch
  * @typedef {Object} Dependent
  * @property {string} relation - Model & key column
- * @property {string} action - Cascade, SetNull or Restrict
+ * @property {string} action - Cascade
  * @property {number} rows - Rows concerned
  */
 
@@ -31,7 +31,7 @@ export interface Dependent {
   rows: number
 }
 
-// Count rows pointing at ids, going down along cascades
+// Count rows pointing at ids
 const walk = async (
   modelName: string,
   ids: unknown[],
@@ -68,7 +68,7 @@ const walk = async (
 }
 
 /**
- * Lines a deletion would cascade, null or block
+ * Lines a deletion would cascade
  * @param {string} key - Entity key
  * @param {string | number | bigint} id - Row identifier
  * @return {Promise<Dependent[]>} - Dependents by relation

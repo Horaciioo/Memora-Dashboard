@@ -31,7 +31,7 @@ type CommunicationWithOrigin = Prisma.CommunicationGetPayload<{
 }>
 
 /**
- * Map a communication row to its board card
+ * Map communication row to card
  * @param {CommunicationWithOrigin} row - Communication row
  * @return {AnnouncementRow} - Board card
  */
@@ -62,11 +62,11 @@ const toRow = (row: CommunicationWithOrigin): AnnouncementRow => ({
 })
 
 /**
- * Every announcement written in Memora, newest first
+ * Every announcement written in Memora
  * @param {WorkViewer} viewer - Who reads
  * @param {PermissionHelpers} access - What the viewer may open
  * @param {AccessScope} scope - Creator perimeter
- * @return {Promise<AnnouncementRow[]>} - Rows, announcements written here & pointers back to their source
+ * @return {Promise<AnnouncementRow[]>} - Rows
  */
 
 export const listAnnouncements = async (
@@ -77,7 +77,7 @@ export const listAnnouncements = async (
   const [communications, departures, sessions] = await Promise.all([
     access.can(Permissions.CommunicationRead)
       ? prisma.communication.findMany({
-          // An empty relation filter matches nothing, so an unrestricted viewer skips it
+          // An empty relation filter matches nothing
           where: viewer.seesAll
             ? {}
             : { OR: [{ project: { is: projectVisibility(viewer) } }, { projectId: null }] },
@@ -140,7 +140,7 @@ export const listAnnouncements = async (
 }
 
 /**
- * Form of an announcement written from the page, the project becoming optional
+ * Announcement form from page
  * @param {FieldOption[]} mentions - Members an announcement may mention
  * @param {FieldOption[]} projects - Projects it may be written for
  * @return {Promise<FieldDefinition[]>} - Field declarations
@@ -167,7 +167,7 @@ export const announcementFields = async (
 }
 
 /**
- * Refuse an announcement the viewer neither reaches nor wrote
+ * Refuse announcement viewer did not write
  * @param {string} id - Announcement identifier
  * @param {WorkViewer} viewer - Who writes
  * @return {Promise<void>} - Throws when refused
@@ -182,7 +182,7 @@ export const assertWritable = async (id: string, viewer: WorkViewer): Promise<vo
 }
 
 /**
- * Write an announcement from the page, linked to a project or to nothing
+ * Write an announcement from the page
  * @param {string} authorId - Author identifier
  * @param {FormValues} values - Parsed body
  * @param {WorkViewer} viewer - Who writes
@@ -207,7 +207,7 @@ export const createAnnouncement = async (
 }
 
 /**
- * Edit an announcement from the page, moving it to another project when asked
+ * Edit an announcement from the page
  * @param {string} id - Announcement identifier
  * @param {FormValues} values - Parsed body
  * @param {WorkViewer} viewer - Who writes
@@ -252,7 +252,7 @@ export const moveAnnouncement = async (
     where: { id },
     data: {
       status,
-      // Published today unless it already carries a date
+      // Published today unless already dated
       publishedAt: status === 'PUBLISHED' ? (current.publishedAt ?? new Date()) : undefined,
     },
     include: COMMUNICATION_INCLUDE,
@@ -262,7 +262,7 @@ export const moveAnnouncement = async (
 }
 
 /**
- * Record the wording announced for the interviews of a session
+ * Record session interview wording
  * @param {string} id - Session identifier
  * @param {FormValues} values - Parsed body
  * @param {AccessScope} scope - Perimeter

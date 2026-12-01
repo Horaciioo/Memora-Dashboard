@@ -1,5 +1,5 @@
 /**
- * Colours the system paints before Memora loads, written as values since no stylesheet exists yet
+ * Colours system paints before load
  * @type {{ background: string }}
  */
 

@@ -33,19 +33,19 @@ const STEPS = [
 
 export interface AbsenceWizardProps {
   booked: AbsenceSpan[]
-  // Days an absence must exceed to be declared
+  // Days absence must exceed
   thresholdDays: number
   isSaving: boolean
   issues: FieldIssue[]
   onSubmit: (values: FormValues) => Promise<boolean>
   onEdit: () => void
   onClose: () => void
-  // Fills the declaration by itself, to show how it is done
+  // Fills the declaration by itself
   autopilot?: AbsenceAutopilot
 }
 
 /**
- * Declaring an absence in five steps drawn as a vertical timeline
+ * Absence five steps timeline
  * @param {AbsenceWizardProps} props - Absences in the way
  * @return {JSX.Element}
  */
@@ -85,7 +85,7 @@ export const AbsenceWizard = ({
     }
   }
 
-  // The example's days, picked on the calendar by Memora
+  // The example's days
   const span = useMemo(
     () => (autopilot ? demoSpan(new Date(), thresholdDays, autopilot) : null),
     [autopilot, thresholdDays]

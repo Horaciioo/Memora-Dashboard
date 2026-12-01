@@ -40,7 +40,7 @@ export const toMemberFunctions = (rows: { jobFunction: JobFunction }[]): MemberF
     }))
 
 /**
- * Names of the held functions of one kind
+ * Held functions of one kind
  * @param {MemberFunction[]} functions - Functions in display order
  * @param {string} kind - Principal or secondary
  * @return {string | null} - Joined names

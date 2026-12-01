@@ -7,7 +7,7 @@ import { sendMail } from './MailService'
 import type { SendMailResult } from './MailService'
 
 /**
- * Send one catalogue mail with sample words to an address
+ * Catalogue mail with sample words
  * @param {MailKindName} kind - Mail
  * @param {string} to - Address of the trial
  * @return {Promise<SendMailResult>} - How it ended

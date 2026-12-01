@@ -12,7 +12,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 export const metadata: Metadata = { title: PLAY_BOARD_ADMIN_COPY.titleLogs }
 
 /**
- * Play administration: the journal
+ * Play admin journal
  * @return {Promise<JSX.Element>} - Journal page
  */
 

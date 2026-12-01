@@ -1,11 +1,11 @@
-// Read by the seed on plain node
+// Seed read on plain node
 export const CREATOR_TOKEN = '{creator}'
 export const CREATOR_LOGIN_TOKEN = '{creator_login}'
 
 /**
  * Chat login of a creator
  * @param {string} name - Display name
- * @return {string} - Lower case, no accent, no space
+ * @return {string} - Lower case
  */
 
 export const loginOf = (name: string): string =>
@@ -16,10 +16,10 @@ export const loginOf = (name: string): string =>
     .replace(/[^a-z0-9]/g, '')
 
 /**
- * Put the creator's name where a course left its token, in every text of the value
- * @param {T} value - Course, scene or any plain data
+ * Creator name where token was
+ * @param {T} value - Course
  * @param {string} name - Creator the course is about
- * @return {T} - Same shape with the name in place
+ * @return {T} - Same shape with name in place
  */
 
 export const fillCreator = <T>(value: T, name: string): T => {

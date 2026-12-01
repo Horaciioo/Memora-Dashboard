@@ -23,7 +23,7 @@ interface Found {
 const searchAsk = (placeholder: string): ScenarioMove['ask'] => ({ kind: 'search', placeholder })
 
 /**
- * Entry without a junior: one of them, the member's steps, or a referent
+ * Entry without junior
  * @return {Promise<ScenarioMove>} - Choices
  */
 
@@ -61,7 +61,7 @@ const picked = (found: { juniorId: string; name: string }): ScenarioMove => ({
 })
 
 /**
- * Search the words, one hit goes straight on
+ * Search the words
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
  * @return {Promise<ScenarioMove>} - Next move
@@ -98,7 +98,7 @@ export const whoPick: ScenarioStep = async (context, answer) =>
     : picked({ juniorId: answer.value, name: answer.label })
 
 /**
- * On the file of a Junior, Memora offers her help before anything is said
+ * On the file of a Junior
  * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Oui or non
  */
@@ -119,7 +119,7 @@ export const fileAnswer: ScenarioStep = async (context, answer) =>
   answer?.value === 'yes' ? { say: [COPY.fileYes], next: 'hub' } : { say: [COPY.fileNo] }
 
 /**
- * What can be done for the junior, only what their rights allow
+ * What can be done for junior
  * @param {ScenarioContext} context - Member & data
  * @param {string} line - What Memora says first
  * @return {Promise<ScenarioMove>} - Choices
@@ -170,14 +170,14 @@ export const hubAnswer: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * The moments still to do for the junior, the member's side first
+ * Moments still to do for junior
  * @param {ScenarioContext} context - Member & data
- * @return {Promise<ScenarioMove>} - Lines, then back to the hub
+ * @return {Promise<ScenarioMove>} - Lines
  */
 
 export const steps: ScenarioStep = async (context) => {
   const { can, steps: journey } = await readDossier(context.data.juniorId)
-  // A responsable sees theirs too, a referent only the referent's
+  // A responsable sees theirs too
   const owners: string[] = can.follow
     ? [StepOwners.Referents, StepOwners.Both, StepOwners.Responsable]
     : [StepOwners.Referents, StepOwners.Both]
@@ -199,7 +199,7 @@ export const steps: ScenarioStep = async (context) => {
 }
 
 /**
- * The steps of the member across every Junior they follow
+ * Member steps across followed juniors
  * @return {Promise<ScenarioMove>} - One line per Junior
  */
 

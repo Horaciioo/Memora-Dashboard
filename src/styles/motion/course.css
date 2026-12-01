@@ -162,7 +162,7 @@
   }
 }
 
-/* Rubber stamp struck once onto the error screen */
+/* Rubber stamp on error screen */
 .stamp-strike {
   animation: stamp-strike var(--motion-duration-slow) var(--motion-ease-out) 180ms both;
 }
@@ -200,7 +200,7 @@
   animation: course-erase-in var(--motion-duration-panel) ease-out both;
 }
 
-/* Rungs of the ladder land one after the other */
+/* Ladder rungs land in turn */
 @keyframes course-rung-in {
   from {
     opacity: 0;
@@ -267,7 +267,7 @@
   animation: rise-in var(--motion-duration-slow) ease-out both;
 }
 
-/* Support guide slides out of its notch */
+/* Support guide slides out */
 @keyframes guide-slide-in {
   from {
     opacity: 0;
@@ -297,7 +297,7 @@
   animation: guide-dot-pulse var(--motion-duration-pulse) ease-in-out infinite;
 }
 
-/* A played case slides up to full size */
+/* Played case slides to full size */
 @keyframes run-slide-in {
   from {
     opacity: 0;
@@ -313,7 +313,7 @@
   animation: run-slide-in var(--motion-duration-slow) var(--motion-ease-settle) both;
 }
 
-/* A course block showing the Mod View breaks out of the reading column */
+/* Mod View block breaks column */
 @media (width >= 1024px) {
   .course-wide {
     position: relative;
@@ -323,7 +323,7 @@
   }
 }
 
-/* Ghost of the box in the timeline, swells & melts away */
+/* Timeline box ghost melts away */
 @keyframes course-echo {
   from {
     opacity: 0.45;
@@ -346,7 +346,7 @@
   }
 }
 
-/* A fact of the viewer file that asks to be looked at again */
+/* Viewer file fact to recheck */
 @keyframes judgement-blink {
   0%,
   100% {

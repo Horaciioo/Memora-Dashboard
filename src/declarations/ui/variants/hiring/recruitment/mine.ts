@@ -51,7 +51,7 @@ export const MY_STATS = {
   duoStack: 'flex items-center -space-x-1.5',
   duoColumn: 'w-6 rounded-t-full bg-[var(--color-brand-500)]',
   duoSessions: 'text-xs text-[var(--color-ink-subtle)]/80',
-  // Small beside the day on a phone
+  // Small beside day on phone
   ringsSvg: 'size-24 shrink-0 rotate-90 md:size-40 lg:size-64',
 } as const
 
@@ -68,7 +68,7 @@ export const MY_DAY = {
   name: 'min-w-0 flex-1 truncate font-semibold',
   empty: 'text-sm italic text-[var(--color-ink-subtle)]',
   row: 'grid grid-cols-[minmax(0,1fr)_auto] items-stretch gap-3 md:gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]',
-  // Spacer takes the height of a title
+  // Spacer takes title height
   ringsColumn: 'flex flex-col gap-3',
   ringsSpacer: 'invisible hidden text-2xl font-bold tracking-tight select-none lg:block',
   ringsBody: 'flex flex-1 items-center justify-center',

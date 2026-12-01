@@ -6,10 +6,10 @@ import type {
 } from '@/utils/constants/organisation/workflow'
 
 /**
- * What is known of one junior on one live
+ * Known junior state on live
  * @typedef {Object} PresenceSignal
  * @property {AttendanceStatusName | null} attendance - Roll-call answer
- * @property {boolean} moderated - Moderation time or a gesture, on Twitch or Memora
+ * @property {boolean} moderated - Moderation time or a gesture
  * @property {boolean} onLeave - A declared absence covers the live
  */
 
@@ -20,8 +20,7 @@ export interface PresenceSignal {
 }
 
 /**
- * Settle what a live comes to for a junior: a gesture proves they were there whatever they
- * answered, then a declared absence excuses, then the roll-call speaks
+ * Settle live for junior by gesture
  * @param {PresenceSignal} signal - What is known
  * @return {PresenceOutcomeName} - Outcome
  */
@@ -37,10 +36,10 @@ export const presenceOutcome = (signal: PresenceSignal): PresenceOutcomeName => 
 }
 
 /**
- * Count what a junior said about the lives of their period
+ * Count junior words on period lives
  * @param {string} juniorId - Junior seat
  * @param {PresenceOutcomeName[]} outcomes - One per live of the period
- * @return {PresenceTally} - Present, absent, silent & excused lives
+ * @return {PresenceTally} - Present
  */
 
 export const tallyPresences = (

@@ -35,7 +35,7 @@ export interface GlitchTheme {
 }
 
 /**
- * Themes, one per round in turn
+ * Themes
  * @type {readonly GlitchTheme[]}
  */
 
@@ -47,7 +47,7 @@ export const GLITCH_THEMES: readonly GlitchTheme[] = [
 ]
 
 /**
- * Labels that look alike, a change from one to the other is the nastiest
+ * Labels that look alike
  * @type {readonly (readonly string[])[]}
  */
 
@@ -71,7 +71,7 @@ export const GLITCH_LOOKALIKES: readonly (readonly string[])[] = [
 ]
 
 /**
- * Ways the second picture departs from the first
+ * Second picture departs from first
  * @type {readonly string[]}
  */
 
@@ -88,5 +88,5 @@ export const GLITCH_KINDS = [
 
 export type GlitchKindName = (typeof GLITCH_KINDS)[number]
 
-// Colours of the palette, set by --glitch-c0 to --glitch-c6
+// Colours of the palette
 export const GLITCH_COLORS = 7

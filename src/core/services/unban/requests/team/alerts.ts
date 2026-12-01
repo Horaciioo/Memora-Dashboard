@@ -6,9 +6,9 @@ import { findHandlers } from './assignee'
 import type { UnbanRequest } from '@prisma/client'
 
 /**
- * Tell the members who may handle a creator's requests that a new one arrived
+ * Tell request handlers new one arrived
  * @param {Pick<UnbanRequest, 'id' | 'youtuberId' | 'discordName'>} request - Request just filed
- * @return {Promise<void>} - Raised, a failure never undoes the filing
+ * @return {Promise<void>} - Raised
  */
 
 export const alertHandlers = async (
@@ -24,6 +24,6 @@ export const alertHandlers = async (
       once: true,
     })
   } catch {
-    // The tasks of the home still carry the request
+    // Home tasks still carry the request
   }
 }

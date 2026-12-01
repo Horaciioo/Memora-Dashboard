@@ -14,7 +14,7 @@ import { PAGE_STYLES } from '@/declarations/ui/variants'
 import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Read the training a chapter list belongs to
+ * Training of a chapter list
  * @param {string} id - Training identifier
  * @return {Promise<{ id: string, name: string, summary: string | null, period: string | null } | null>} - Training row
  */
@@ -26,7 +26,7 @@ const readTraining = (id: string) =>
   })
 
 /**
- * Name the browser tab after the training
+ * Name browser tab after training
  * @param {Object} context - Route context
  * @param {Promise<{ id: string }>} context.params - Dynamic segments
  * @return {Promise<Metadata>} - Page metadata
@@ -57,7 +57,7 @@ export default async function TrainingContentPage({ params }: { params: Promise<
   const training = await readTraining(id)
   if (!training) notFound()
 
-  // Reviews stay with the Administration & the Responsables
+  // Reviews stay with admins & responsables
   const [chapters, feedback] = await Promise.all([
     readTrainingContent(id),
     access.isResponsable ? readFeedbackSummary(id) : null,

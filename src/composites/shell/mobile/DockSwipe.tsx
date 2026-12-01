@@ -21,7 +21,7 @@ export interface DockSwipeProps {
 }
 
 /**
- * Swipe sideways between the pages of the dock
+ * Swipe between dock pages
  * @param {ViewContext} viewContext - View on screen
  * @param {readonly string[]} held - Pages held back on a phone
  * @param {ReactNode} children - Routed page
@@ -34,7 +34,7 @@ export const DockSwipe = ({ viewContext, held, children }: DockSwipeProps) => {
   const isMobile = useIsMobileShell()
   const { left, right } = useDockEntries(viewContext, held)
 
-  // Dock order, Home in the middle
+  // Dock order
   const order = [
     ...left.map((item) => item.href),
     DOCK_HOME_PATH,
@@ -67,7 +67,7 @@ export const DockSwipe = ({ viewContext, held, children }: DockSwipeProps) => {
       className="flex min-h-full flex-1 flex-col gap-6"
       style={{
         ...swipe.axisStyle,
-        // A transform would trap fixed children, so only while dragging
+        // A transform would trap fixed children
         transform: swipe.offset ? `translateX(${swipe.offset}px)` : undefined,
         transition: swipe.isDragging ? 'none' : undefined,
       }}

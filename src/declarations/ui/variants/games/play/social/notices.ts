@@ -17,7 +17,7 @@ export const PLAY_NOTICE = {
 } as const
 
 /**
- * Faces of the players sitting at a game
+ * Faces of players at a game
  * @type {Record<string, string>}
  */
 

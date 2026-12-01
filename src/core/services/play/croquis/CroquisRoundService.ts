@@ -34,7 +34,7 @@ interface CroquisTable {
 }
 
 /**
- * Clock of a round opening at a moment
+ * Clock of round opening at moment
  * @param {CroquisGameSettings} settings - Game settings
  * @param {Date} startsAt - Opening
  * @return {{ startsAt: Date, endsAt: Date, hintAt: Date }} - Round clock
@@ -47,7 +47,7 @@ const clockOf = (settings: CroquisGameSettings, startsAt: Date) => ({
 })
 
 /**
- * Next moment the table has to move
+ * Next table move moment
  * @param {CroquisGame} game - Table
  * @param {CroquisGameSettings} settings - Game settings
  * @return {Date} - Deadline
@@ -85,7 +85,7 @@ const withTable = (
   })
 
 /**
- * Words already played, comparable form
+ * Words already played
  * @param {Prisma.TransactionClient | typeof prisma} client - Database
  * @param {string} sessionId - Game
  * @return {Promise<Set<string>>} - Words
@@ -101,9 +101,9 @@ const playedWords = async (
 }
 
 /**
- * Drawer of a round: the next of the order still seated
+ * Next seated drawer of round
  * @param {string[]} order - Drawers in turn
- * @param {number} round - Round, from one
+ * @param {number} round - Round
  * @param {string[]} seated - Players still at the table
  * @return {string} - Drawer
  */
@@ -118,7 +118,7 @@ const drawerOf = (order: string[], round: number, seated: string[]): string => {
 }
 
 /**
- * Seat the table, open the first round
+ * Seat the table
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -177,7 +177,7 @@ const closeTable = async ({ tx, session }: CroquisTable): Promise<EngineStep> =>
 }
 
 /**
- * Round over: its line is written, the word stays on screen for a while
+ * Round over line written
  * @param {CroquisTable} table - Locked table
  * @return {Promise<EngineStep>} - Step
  */
@@ -212,7 +212,7 @@ const endRound = async ({
 }
 
 /**
- * Next drawer & next word on the table
+ * Next drawer & word
  * @param {CroquisTable} table - Locked table
  * @return {Promise<EngineStep>} - Step
  */
@@ -239,7 +239,7 @@ const nextRound = async (table: CroquisTable): Promise<EngineStep> => {
 }
 
 /**
- * Play every overdue move of the table
+ * Play overdue table moves
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -271,7 +271,7 @@ const isOpen = ({ game, now }: Pick<CroquisTable, 'game' | 'now'>): boolean =>
   now >= game.startsAt && !game.revealUntil && now < game.endsAt
 
 /**
- * Try a word on the round, every right one scores
+ * Try a word on the round
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
  * @param {Record<string, unknown>} raw - Body with the word
@@ -290,7 +290,7 @@ export const guessWord = (
 
   return withTable(session, async (table) => {
     const { tx, game, settings, now } = table
-    // Late guesses, the drawer's & wrong words fall silently
+    // Late guesses
     if (!isOpen(table) || accountId === game.drawerId || !isMatch(typed, game.word)) {
       return IDLE_STEP
     }
@@ -316,7 +316,7 @@ export const guessWord = (
 }
 
 /**
- * Drawing changes of the drawer: a stroke put, the last one undone or all wiped
+ * Drawer changes stroke put
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
  * @param {Record<string, unknown>} raw - Body with the change

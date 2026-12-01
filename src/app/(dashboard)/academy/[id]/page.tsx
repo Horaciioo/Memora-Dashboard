@@ -29,7 +29,7 @@ import { formatDay } from '@/utils/format/time/dates'
 import { gridRange, monthGrid, toDayKey } from '@/utils/format/domains/calendar'
 
 /**
- * Name the browser tab after the session
+ * Name browser tab after session
  * @param {Object} context - Route context
  * @param {Promise<{ id: string }>} context.params - Dynamic segments
  * @return {Promise<Metadata>} - Page metadata

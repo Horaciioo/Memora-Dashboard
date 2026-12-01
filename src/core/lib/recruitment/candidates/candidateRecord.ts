@@ -2,7 +2,7 @@ import type { FormValues } from '@/types/content/forms'
 import type { CandidateView } from '@/types/organisation/recruitment'
 
 /**
- * Every editable field of a candidate, as the record file holds them
+ * Every editable field of a candidate
  * @param {CandidateView} candidate - Applicant followed
  * @return {FormValues} - Initial values of the record
  */

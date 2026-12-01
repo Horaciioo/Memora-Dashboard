@@ -9,7 +9,7 @@ import {
 } from '@/declarations/preferences/sanctionColours'
 
 /**
- * Sync chosen sanction colours, darkened toward the ink to stay readable
+ * Sync chosen sanction colours
  * @return {null} - No render
  */
 

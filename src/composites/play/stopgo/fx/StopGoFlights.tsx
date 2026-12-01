@@ -17,7 +17,7 @@ export interface StopGoFlightsProps {
 const MARGIN = 48
 
 /**
- * Centre of an element, held inside the window when the camera is elsewhere
+ * Centre of an element
  * @param {string} selector - Anchor
  * @return {{ x: number, y: number } | null} - Point
  */
@@ -34,7 +34,7 @@ const centreOf = (selector: string): { x: number; y: number } | null => {
 }
 
 /**
- * Where a flight leaves from: the hand for me, the panel or the car of someone else
+ * Flight origin hand for me
  * @param {StopGoFlight} flight - Flight
  * @param {string} viewerId - Reader
  * @return {{ x: number, y: number } | null} - Point
@@ -48,7 +48,7 @@ const originOf = ({ kind, fromId }: StopGoFlight, viewerId: string) => {
 }
 
 /**
- * One card in flight, leaves, lands, & goes
+ * One card in flight
  * @param {Object} props - Flight
  * @return {JSX.Element}
  */
@@ -98,7 +98,7 @@ const Flight = ({
 }
 
 /**
- * Layer over the race where played cards cross the screen
+ * Race layer of played cards
  * @param {StopGoFlightsProps} props - Flights
  * @return {JSX.Element}
  */

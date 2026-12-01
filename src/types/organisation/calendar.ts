@@ -7,7 +7,7 @@ import type {
 } from '@/utils/constants/organisation/workflow'
 
 /**
- * Hours a member expects to be available
+ * Hours a member expects
  * @typedef {Object} AttendanceHours
  * @property {string} from - ISO start
  * @property {string} to - ISO end
@@ -40,7 +40,7 @@ export interface AttendancePerson {
  * Roll-call standings attached to an entry
  * @typedef {Object} AttendanceRoster
  * @property {AttendanceStatusName | null} mine - Viewer's own answer
- * @property {boolean} asksHours - Viewer states the hours they expect to be there
+ * @property {boolean} asksHours - Viewer states expected hours
  * @property {AttendanceHours | null} myHours - Hours the viewer gave
  * @property {boolean} canManage - Viewer runs this roll-call
  * @property {boolean} visible - Viewer may see the name lists
@@ -87,8 +87,8 @@ export interface CalendarFace {
  * @property {string | null} description - Supporting text
  * @property {string | null} templateId - Template it was started from
  * @property {string | null} templateName - Template label
- * @property {string | null} [category] - Theme of the template it was started from
- * @property {string | null} accent - Colour of the creator it belongs to
+ * @property {string | null} [category] - Theme of the template
+ * @property {string | null} accent - Creator colour
  * @property {string | null} youtuberId - Creator it belongs to
  * @property {string | null} [youtuberName] - That creator's name
  * @property {boolean} muted - Drawn in retreat
@@ -98,18 +98,18 @@ export interface CalendarFace {
  * @property {boolean} allDay - Spans the whole day
  * @property {string | null} ownerName - Who posted it
  * @property {string | null} subjectName - Member the entry is about
- * @property {CalendarFace | null} [face] - Creator or member drawn on the entry
- * @property {string | null} href - Page of the record it stands for
+ * @property {CalendarFace | null} [face] - Creator or member on the entry
+ * @property {string | null} href - Page of the record
  * @property {string | null} body - Markdown content of that record
  * @property {{ emoji: string | null, title: string }[]} [topics] - Meeting subject titles
  * @property {string | null} [minutes] - Meeting write-up
  * @property {boolean} [mine] - Viewer sits in this interview
  * @property {boolean} readOnly - Projected from another domain
- * @property {boolean} rollCall - Asks its convened members to confirm presence
+ * @property {boolean} rollCall - Asks members to confirm presence
  * @property {AttendanceRoster | null} attendance - Roll-call standings
  * @property {FormValues} values - Values feeding the edit form
- * @property {'open' | 'taken' | 'series' | 'range' | null} [slot] - Slot of the annual reviews, open until a Moderator takes it, or the period holding them
- * @property {string} [notice] - Message shown once after the entry was created
+ * @property {'open' | 'taken' | 'series' | 'range' | null} [slot] - Slot of the annual reviews
+ * @property {string} [notice] - Message shown once after creation
  * @property {CalendarEntry[]} [siblings] - Other entries created together with it
  * @property {string[]} [dropped] - Entries removed together with this change
  */

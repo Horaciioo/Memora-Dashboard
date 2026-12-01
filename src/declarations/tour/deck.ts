@@ -1,5 +1,5 @@
 /**
- * Task whose assignee is in absence, as the example draws it
+ * Task whose assignee is in absence
  * @type {{ project: string, task: string, assignLabel: string, notify: string, absentTag: string, refusal: string, members: { name: string, isAbsent: boolean }[] }}
  */
 

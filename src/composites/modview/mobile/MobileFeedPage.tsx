@@ -10,12 +10,12 @@ import { MODVIEW_MOBILE } from '@/declarations/ui/variants'
 type FeedTab = 'automod' | 'modActions'
 
 export interface MobileFeedPageProps {
-  // Window behind each tab, a tab without one is left out
+  // Window behind each tab
   windows: Partial<Record<FeedTab, ReactNode>>
 }
 
 /**
- * Action thread of the AutoMod & of the moderators
+ * AutoMod & moderator action thread
  * @param {MobileFeedPageProps} props - Page props
  * @return {JSX.Element}
  */

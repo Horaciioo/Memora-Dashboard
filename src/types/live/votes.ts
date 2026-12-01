@@ -12,7 +12,7 @@ export interface LivePollChoice {
 /**
  * Poll shown above the chat
  * @typedef {Object} LivePoll
- * @property {string | null} startedBy - Member who launched it, none from Twitch
+ * @property {string | null} startedBy - Member who launched it
  */
 
 export interface LivePoll {
@@ -40,7 +40,7 @@ export interface LivePredictionOutcome {
 /**
  * Prediction shown above the chat
  * @typedef {Object} LivePrediction
- * @property {string | null} startedBy - Member who launched it, none from Twitch
+ * @property {string | null} startedBy - Member who launched it
  * @property {string | null} winnerId - Paid outcome
  */
 

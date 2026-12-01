@@ -37,7 +37,7 @@ export const parseDuration = (raw: string): number | null => {
 }
 
 /**
- * Write seconds the short way Twitch reads them
+ * Write seconds the short way
  * @param {number} seconds - Duration
  * @return {string} - Duration
  */
@@ -50,7 +50,7 @@ export const formatDuration = (seconds: number): string => {
 }
 
 /**
- * What the chat input turned out to be
+ * What chat input was
  * @typedef {Object} ChatCommandResult
  */
 
@@ -100,7 +100,7 @@ export const parseChatCommand = (
   const target = findChatter(user.replace(/^@/, ''))
   if (!target) return { kind: 'error', reason: 'unknownUser' }
 
-  // The folder opens here, nothing goes to the chat
+  // The folder opens here
   if (!option.probe) return { kind: 'open', target }
 
   if (option.name === 'timeout') {
@@ -130,11 +130,11 @@ export const parseChatCommand = (
   return { kind: 'intent', target, intent: { kind: 'unban', chatterId: target.id } }
 }
 
-// Measures that read as a chat command
+// Measures read as chat command
 const COMMAND_KINDS: string[] = [SanctionKinds.Ban, SanctionKinds.Timeout, SanctionKinds.Warn]
 
 /**
- * Heaviest measure of a rung a command can carry
+ * Heaviest rung measure in command
  * @param {SanctionRungView} rung - Panel rung
  * @return {SanctionMeasureView | null} - Measure
  */
@@ -145,7 +145,7 @@ export const commandMeasure = (rung: SanctionRungView): SanctionMeasureView | nu
     .sort((left, right) => right.weight - left.weight)[0] ?? null
 
 /**
- * Write the command a rung stands for
+ * Write command a rung stands for
  * @param {SanctionRungView} rung - Panel rung
  * @param {string} login - Viewer login
  * @param {string} reason - Offence name kept as reason
@@ -174,7 +174,7 @@ export const writeRungCommand = (
 export type PanelMemory = Record<string, Record<string, number[]>>
 
 /**
- * Remember a rung applied to a viewer
+ * Remember rung applied to viewer
  * @param {PanelMemory} memory - Current memory
  * @param {string} chatterId - Viewer
  * @param {string} offenseId - Offence
@@ -218,7 +218,7 @@ export const forgetRung = (
 }
 
 /**
- * Rung that comes next for a viewer on one offence
+ * Rung next for viewer offence
  * @param {number[]} applied - Rungs already applied
  * @param {number} count - Rungs of the ladder
  * @return {number | null} - Next rung

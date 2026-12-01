@@ -17,7 +17,7 @@ import { formatNumber } from '@/utils/format/numbers'
 const format = (value: number): string => formatNumber(value)
 
 /**
- * Box telling what the trophy change paid
+ * Box showing trophy payment
  * @param {Object} props - Notice
  * @param {TrophyNotice | null} props.notice - Sum to announce
  * @return {JSX.Element | null}

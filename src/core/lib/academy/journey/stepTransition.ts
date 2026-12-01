@@ -16,7 +16,7 @@ export const STEP_TRANSITION: ViewTransitionClass = {
 }
 
 /**
- * Run a change as a directed transition
+ * Run change as transition
  * @param {StepDirection} direction - Way of the move
  * @param {() => void} update - State change
  * @return {void}

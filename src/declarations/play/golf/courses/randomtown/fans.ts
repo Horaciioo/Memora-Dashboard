@@ -2,13 +2,13 @@ import { slab } from '@/declarations/play/golf/courses/build'
 import { cupField } from '@/declarations/play/golf/courses/randomtown/field'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
-// Heights: the paths sink a little, then the bowl
+// Paths sink slightly
 const TOP = 1.6
 const BOWL = 12
 const BOWL_END = 20
 
 /**
- * Ventilo Score: a left path with one fan, a right path with two fans, the last one blowing to the centre, then a bumper bowl
+ * Ventilo Score fan paths
  * @return {GolfHoleLayout} - Hole
  */
 
@@ -28,14 +28,14 @@ export const fansHole = (): GolfHoleLayout => {
     rails: field.rails,
     pads: [
       slab(-1.2, 0, 2.4, 2.4, TOP),
-      // Left: west, south with a fan, east into the bowl
+      // Left west south fan east bowl
       slab(-6.2, 0, 5, 2.4, TOP),
       slab(-6.2, 2.4, 2.6, 9.6, TOP, 1),
-      // Right: south, then east with a fan, south again toward the centre
+      // Right south then east fan
       slab(-1.2, 2.4, 2.4, 3.6, TOP, 1.4),
       slab(-1.2, 6, 7.4, 2.6, 1.4, 1.2),
       slab(3.6, 8.6, 2.6, 3.4, 1.2, 1),
-      // Bowl, glass round it
+      // Bowl
       slab(-6.2, BOWL, 12.4, BOWL_END - BOWL, 1, 0, { glass: 'news' }),
       ...field.pads,
     ],

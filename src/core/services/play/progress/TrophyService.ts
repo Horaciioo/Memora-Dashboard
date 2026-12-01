@@ -14,7 +14,7 @@ import {
 import type { PlayTrophy } from '@/declarations/play/progress/trophies'
 
 /**
- * Pay the trophies newly reached, each worth as many whole levels as its rarity
+ * Pay the trophies newly reached
  * @param {Prisma.TransactionClient} tx - Transaction
  * @param {string[]} accountIds - Players to check
  * @param {boolean} [backfill] - Trophies reached before they paid
@@ -38,7 +38,7 @@ export const awardTrophies = async (
         .filter((trophy) => trophy.reached)
         .map((trophy) => trophy.key)
     )
-    // Running XP, so a second trophy pays on the level the first one opened
+    // Running XP
     let xp =
       stats.reduce((total, stat) => total + stat.xp, 0) +
       (profile?.bonusXp ?? 0) +
@@ -47,7 +47,7 @@ export const awardTrophies = async (
     for (const trophy of PLAY_TROPHIES) {
       if (!reached.has(trophy.key) || won.has(trophy.key)) continue
 
-      // Whole bar of each level crossed, whatever is already filled
+      // Whole bar of each level crossed
       let paid = 0
       for (let step = 0; step < PLAY_RARITY_LEVELS[trophy.rarity]; step++)
         paid += levelOf(Math.max(0, xp + paid)).needed ?? 0
@@ -62,7 +62,7 @@ export const awardTrophies = async (
 }
 
 /**
- * Pay once the trophies a player had won before they paid
+ * Pay trophies won before paying
  * @param {string} accountId - Player
  * @return {Promise<void>} - Paid
  */
@@ -88,7 +88,7 @@ export const claimTrophies = async (accountId: string): Promise<void> => {
 }
 
 /**
- * Sum of the back payment, null once read
+ * Sum of the back payment
  * @typedef {Object} TrophyNotice
  * @property {number} trophies - Trophies paid
  * @property {number} xp - XP given
@@ -102,7 +102,7 @@ export interface TrophyNotice {
 }
 
 /**
- * Back payment to announce to a player
+ * Back payment announced to player
  * @param {string} accountId - Player
  * @return {Promise<TrophyNotice | null>} - Sum or nothing
  */
@@ -144,7 +144,7 @@ export const dismissTrophyNotice = async (accountId: string): Promise<void> => {
 }
 
 /**
- * Share of players who won each trophy, in percent
+ * Share of players winning trophy
  * @return {Promise<Record<string, number>>} - Percent per trophy key
  */
 
@@ -164,7 +164,7 @@ export const readTrophyRarity = async (): Promise<Record<string, number>> => {
 }
 
 /**
- * Showcase of a player: won trophies only, in the order given
+ * Showcase of player trophies won
  * @param {string} accountId - Player
  * @param {Record<string, unknown>} raw - Body with the trophy keys
  * @return {Promise<void>} - Saved
@@ -190,9 +190,9 @@ export const setPinnedTrophies = async (
 }
 
 /**
- * Trophies won & not cheered yet, claimed once so no screen shows them twice
+ * Trophies won & not cheered yet
  * @param {string} accountId - Player
- * @return {Promise<PlayTrophy[]>} - Rarest first, capped to what one visit can show
+ * @return {Promise<PlayTrophy[]>} - Rarest first
  */
 
 export const claimTrophyCheers = async (accountId: string): Promise<PlayTrophy[]> => {

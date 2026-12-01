@@ -10,7 +10,7 @@ const BAUBLES = [
 ] as const
 
 /**
- * Decorated Christmas tree in its own colours
+ * Decorated Christmas tree in its colours
  * @param {string} [className] - Size classes
  * @return {JSX.Element}
  */

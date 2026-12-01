@@ -18,14 +18,14 @@ import { PlayGames } from '@/utils/constants/games/play'
 export interface JumbleBoardProps {
   sessionId: string
   board: JumbleBoardView
-  // Every seat, with its face
+  // Every seat
   faces: { accountId: string; name: string; avatarUrl: string | null }[]
   viewerId: string
   isSeated: boolean
 }
 
 /**
- * Jumble screen: the mixed letters, the clock, the field & the scores, live
+ * Jumble screen letters & scores
  * @param {JumbleBoardProps} props - Board & table
  * @return {JSX.Element}
  */

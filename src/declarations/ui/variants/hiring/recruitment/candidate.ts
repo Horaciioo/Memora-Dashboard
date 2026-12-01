@@ -26,7 +26,7 @@ export const GLOSSARY_STYLES = {
 } as const
 
 /**
- * Candidate file: its body, its corner timeline
+ * Candidate file body
  * @type {Record<string, string>}
  */
 
@@ -52,11 +52,11 @@ export const CANDIDATE_RAIL = {
   // Name over its identifier
   identity: 'flex min-w-0 flex-col items-start gap-1 md:items-center',
   name: 'text-lg font-bold tracking-tight break-words',
-  // Barred candidate, the name turns red with a small alert raised beside it
+  // Barred candidate
   nameBanned: 'text-[var(--color-danger)]',
   nameLine: 'flex items-start gap-1',
   alert: 'size-3.5 shrink-0 text-[var(--color-danger)]',
-  // Red box, no outline
+  // Red box
   notice:
     'flex items-start gap-3 rounded-[var(--radius-md)] bg-[var(--color-danger-soft)] p-3 text-sm font-semibold text-[var(--color-danger)]',
   noticeGlyph: 'mt-0.5 size-4 shrink-0',

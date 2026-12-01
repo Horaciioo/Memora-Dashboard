@@ -14,8 +14,8 @@ export interface ViewerPickerProps {
 }
 
 /**
- * Field to type a viewer name, the matching chatters listed under it
- * @param {ViewerPickerProps} props - Candidates, chosen viewer & pick handler
+ * Field to type a viewer name
+ * @param {ViewerPickerProps} props - Candidates
  * @return {JSX.Element}
  */
 

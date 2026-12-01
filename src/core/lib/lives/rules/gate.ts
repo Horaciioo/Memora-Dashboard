@@ -2,19 +2,19 @@ import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import { HOUR_MS } from '@/utils/constants/time'
 
 /**
- * Where a member stands against the hours they gave
+ * Where member stands against hours
  * @typedef {'ask' | 'answered' | 'early'} GateState
  */
 
 export type GateState = 'ask' | 'answered' | 'early'
 
 /**
- * Whether the hours given still ask something of the member at the gate
+ * Whether hours still ask at gate
  * @param {Object} live - Viewer's answer on the live
  * @param {string | null} live.myAttendance - Own answer
  * @param {{ from: string, to: string } | null} live.myHours - Hours given
  * @param {Date} now - Moment of arrival
- * @return {GateState} - Ask, hours stand, or arrived before them
+ * @return {GateState} - Ask
  */
 
 export const gateState = (
@@ -28,7 +28,7 @@ export const gateState = (
 }
 
 /**
- * End proposed from a moment, a round hour a few hours on, the planned end never counts
+ * End proposed from a moment
  * @param {Date} from - Moment the hours start
  * @param {number} hoursAhead - Hours proposed
  * @return {Date} - Proposed end

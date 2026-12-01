@@ -26,7 +26,7 @@ export interface LiveModViewProps {
 /**
  * Mod View of one real live
  * @param {LiveView} live - Live
- * @param {SanctionPanelView | null} panel - Creator panel at the level in force, kept fresh
+ * @param {SanctionPanelView | null} panel - Creator panel at level in force
  * @param {ModViewLiveTools} tools - History
  * @param {{ name: string, icon: IconName | null } | null} fallbackLevel - Creator level
  * @return {JSX.Element}

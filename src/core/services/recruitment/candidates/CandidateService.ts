@@ -19,7 +19,7 @@ import {
 } from '@/core/services/recruitment/reach'
 
 /**
- * Read one candidate back with the moderator its Discord identifier resolves to
+ * Candidate read back with moderator
  * @param {string} id - Candidate identifier
  * @return {Promise<CandidateView>} - Candidate card
  */
@@ -44,7 +44,7 @@ export const readCandidate = async (id: string): Promise<CandidateView> => {
 }
 
 /**
- * Read the outcome a new candidate lands in
+ * Read outcome new candidate lands
  * @return {Promise<string | null>} - Outcome identifier
  */
 
@@ -60,7 +60,7 @@ export const defaultOutcome = async (): Promise<string | null> => {
 }
 
 /**
- * Observers without the recruiters, nobody sits on both sides of an interview
+ * Observers without the recruiters
  * @param {string[]} observerIds - Wanted observers
  * @param {string[]} recruiterIds - Recruiters of the candidate
  * @return {string[]} - Observers left
@@ -83,7 +83,7 @@ export const createCandidate = async (
   scope: AccessScope
 ): Promise<CandidateView> => {
   await reachableSession(sessionId, scope)
-  // A barred identifier never joins a new session
+  // Barred identifier never joins sessions
   await assertNotBanned(readText(values, 'discordId') ?? '')
 
   const recruiterIds = readList(values, 'recruiterIds')
@@ -196,7 +196,7 @@ export const saveReview = async (
 }
 
 /**
- * Move a candidate into an outcome column
+ * Move candidate to outcome column
  * @param {string} id - Candidate identifier
  * @param {string} outcomeId - Column dropped into
  * @param {number} index - Drop index
@@ -241,7 +241,7 @@ export const removeCandidate = async (id: string, scope: AccessScope): Promise<v
 }
 
 /**
- * Read the recruitment file a moderator's Discord identifier resolves to
+ * Read recruitment file of moderator
  * @param {string} discordId - Discord identifier of the moderator
  * @param {AccessScope} scope - Perimeter
  * @return {Promise<{ sessionId: string, candidateId: string } | null>} - Where the file lives
@@ -261,7 +261,7 @@ export const findCandidateFile = async (
 }
 
 /**
- * Read who leads the interview of a candidate
+ * Read interview leader of candidate
  * @param {string} id - Candidate identifier
  * @return {Promise<string[]>} - Recruiter identifiers
  */
@@ -276,7 +276,7 @@ export const recruiterIdsOf = async (id: string): Promise<string[]> => {
 }
 
 /**
- * Read who observes the interview of a candidate
+ * Read interview observer of candidate
  * @param {string} id - Candidate identifier
  * @return {Promise<string[]>} - Observer identifiers
  */

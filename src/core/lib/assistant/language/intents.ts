@@ -24,7 +24,7 @@ export interface IntentMatch {
 }
 
 /**
- * Best intent & those too close to call
+ * Best intents & close calls
  * @typedef {Object} IntentReading
  * @property {IntentMatch} best - Highest score
  * @property {IntentMatch[]} rivals - Within the margin of the best
@@ -35,7 +35,7 @@ export interface IntentReading {
   rivals: IntentMatch[]
 }
 
-// A keyword found, exact or through the typo budget
+// A keyword found
 interface Hit {
   index: number
   isExact: boolean
@@ -102,7 +102,7 @@ export const findPage = (
  * @param {AssistantToken[]} tokens - Sentence words
  * @param {IntentDef} rule - Intent rule
  * @param {string} pathname - Page on screen
- * @return {{ score: number, indices: number[] } | null} - Points & keywords, or no match
+ * @return {{ score: number, indices: number[] } | null} - Points & keywords
  */
 
 const scoreRule = (
@@ -124,7 +124,7 @@ const scoreRule = (
   }[rule.needs]
   if (!passes && !phrase) return null
 
-  // Only the first noun is a keyword
+  // Only first noun is keyword
   const kept = [...verbs, ...nouns.slice(0, 1)]
   const { phrase: phrasePoints, noun, weak: weakPoints, verb, typo } = ASSISTANT_SCORES
   const base =
@@ -147,7 +147,7 @@ const scoreRule = (
 }
 
 /**
- * Every intent a sentence reaches, best first
+ * Every intent a sentence reaches
  * @param {AssistantToken[]} tokens - Sentence words
  * @param {string} [pathname] - Page on screen
  * @return {IntentMatch[]} - Matches over the floor
@@ -155,7 +155,7 @@ const scoreRule = (
 
 export const scoreIntents = (tokens: AssistantToken[], pathname = ''): IntentMatch[] => {
   const matches = ASSISTANT_INTENT_ORDER.flatMap((intent): IntentMatch[] => {
-    // Pages are named, not keyed
+    // Pages are named
     if (ruleOf(intent).kind === 'navigate') {
       const found = findPage(tokens)
 
@@ -169,7 +169,7 @@ export const scoreIntents = (tokens: AssistantToken[], pathname = ''): IntentMat
     return read ? [{ intent, indices: read.indices, page: null, score: read.score }] : []
   })
 
-  // Stable sort keeps the declared order on equal scores
+  // Stable sort keeps declared order
   return matches
     .filter((match) => match.score >= ASSISTANT_SCORES.floor)
     .sort((left, right) => right.score - left.score)
@@ -179,7 +179,7 @@ export const scoreIntents = (tokens: AssistantToken[], pathname = ''): IntentMat
  * Recognise the intent
  * @param {AssistantToken[]} tokens - Sentence words
  * @param {string} [pathname] - Page on screen
- * @return {IntentReading | null} - Best intent, its rivals, or nothing
+ * @return {IntentReading | null} - Best intent
  */
 
 export const detectIntent = (tokens: AssistantToken[], pathname = ''): IntentReading | null => {

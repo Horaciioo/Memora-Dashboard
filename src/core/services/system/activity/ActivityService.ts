@@ -35,9 +35,9 @@ import type { Prisma } from '@prisma/client'
  */
 
 /**
- * What an event is about, shown under its sentence
+ * What an event is about
  * @typedef {Object} ActivitySubject
- * @property {string[]} parts - Short facts, most precise first
+ * @property {string[]} parts - Short facts
  * @property {string} [network] - Platform whose logo leads the line
  */
 
@@ -161,7 +161,7 @@ export interface ActivityEntry {
   subject: ActivitySubject | null
 }
 
-// Stored payload read as a loose record
+// Stored payload read as loose record
 const asRecord = (value: unknown): Record<string, unknown> | null =>
   value && typeof value === 'object' && !Array.isArray(value)
     ? (value as Record<string, unknown>)
@@ -171,7 +171,7 @@ const asRecord = (value: unknown): Record<string, unknown> | null =>
 const NOT_MOD_ACTION = { eventType: { not: EVENT_TYPES.ids.ModerationActed } }
 
 /**
- * Read the change description off a stored payload
+ * Read change description of payload
  * @param {Prisma.JsonValue} payload - Stored payload
  * @return {ChangeSummary | null} - Change description
  */
@@ -186,7 +186,7 @@ const readChange = (payload: Prisma.JsonValue): ChangeSummary | null => {
 }
 
 /**
- * Read the failure off a stored payload
+ * Read failure of stored payload
  * @param {Prisma.JsonValue} payload - Stored payload
  * @return {ActivityError | null} - Failure
  */
@@ -203,7 +203,7 @@ const readError = (payload: Prisma.JsonValue): ActivityError | null => {
 }
 
 /**
- * Read what the entry is about off a stored payload
+ * Read entry subject of payload
  * @param {Prisma.JsonValue} payload - Stored payload
  * @return {ActivitySubject | null} - Subject
  */
@@ -224,7 +224,7 @@ export type ActivityRow = Prisma.ActivityLogGetPayload<{
 }>
 
 /**
- * Map a journal row to its display shape
+ * Map journal row to display shape
  * @param {ActivityRow} row - Journal row with its actor
  * @return {ActivityEntry} - Journal entry
  */
@@ -279,7 +279,7 @@ export const readMemberActivity = async (
 }
 
 /**
- * Read the journal entries matching a filter
+ * Read journal entries by filter
  * @param {Prisma.ActivityLogWhereInput} where - Rows wanted
  * @param {number} [take] - Entry count
  * @return {Promise<ActivityEntry[]>} - Journal entries
@@ -314,7 +314,7 @@ export const readRecordActivity = (
 ): Promise<ActivityEntry[]> => readActivityWhere({ targetType, targetId }, take)
 
 /**
- * Read the journal of one record together with the one of its children
+ * Read record journal with children
  * @param {string} targetType - Target resource kind
  * @param {string} targetId - Target resource identifier
  * @param {string} childType - Kind of the children

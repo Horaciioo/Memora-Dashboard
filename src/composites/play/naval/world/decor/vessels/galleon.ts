@@ -6,9 +6,9 @@ import { pieceRng } from '@/composites/play/naval/world/noise'
 import { extrude, haze, shade, trace } from '@/composites/play/naval/world/pen'
 import type { Outline } from '@/composites/play/naval/world/pen'
 
-// Points along each side of the hull
+// Points along hull side
 const SIDE_STEPS = 16
-// Share of the hull still above the water, from the stern
+// Hull share above water
 const AFLOAT = 0.55
 
 /**
@@ -25,7 +25,7 @@ interface Hull {
 }
 
 /**
- * Point of the hull: along from the stern (minus one) to the bow (one), across the beam
+ * Hull point stern to bow
  * @param {Hull} hull - Hull
  * @param {number} along - Minus one to one
  * @param {number} across - Minus one to one
@@ -45,7 +45,7 @@ const pointOf = (
 }
 
 /**
- * Hull outline between two places along it: a square stern, a long pointed bow
+ * Hull outline square stern
  * @param {Hull} hull - Hull
  * @param {number} from - Start along
  * @param {number} to - End along
@@ -92,7 +92,7 @@ const paintPlanks = ({ pen, look }: DecorScene, hull: Hull, lift: [number, numbe
 }
 
 /**
- * Torn sail sliding off the deck into the water
+ * Torn sail slides off deck
  * @param {DecorScene} scene - Scene
  * @param {Hull} hull - Hull
  * @param {() => number} rng - Random source
@@ -129,7 +129,7 @@ const paintSail = ({ pen, look }: DecorScene, hull: Hull, rng: () => number): vo
 }
 
 /**
- * Galleon wreck: the bow sunk in the shallows, the stern afloat, a broken mast, a torn sail, a lantern
+ * Galleon wreck bow & mast
  * @param {DecorScene} scene - Scene
  * @return {void}
  */
@@ -186,7 +186,7 @@ export const paintGalleon: DecorPainter = (scene) => {
   pen.moveTo(mx + deck[0], my + deck[1])
   pen.lineTo(mx + deck[0] + mast[0], my + deck[1] + mast[1])
   pen.stroke()
-  // Fallen top of the mast across the rail
+  // Fallen mast top across rail
   const [fx, fy] = pointOf(hull, 0.2, -2.2)
   pen.strokeStyle = land.wood
   pen.lineWidth = 0.1

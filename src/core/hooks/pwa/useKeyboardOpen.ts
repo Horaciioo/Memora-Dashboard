@@ -7,7 +7,7 @@ const TYPING_TARGETS =
   'input:not([type="checkbox"],[type="radio"],[type="button"]),textarea,select,[contenteditable="true"]'
 
 /**
- * Whether a field holds the focus, the virtual keyboard then covers the bottom edge
+ * Whether a field holds the focus
  * @return {boolean} - Typing
  */
 

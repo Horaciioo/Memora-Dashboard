@@ -15,7 +15,7 @@ export interface SearchResultsProps {
   isLoading: boolean
   // Memora answers instead
   isCommand: boolean
-  // Index of a hit under the cursor
+  // Hit index under cursor
   cursorOf: (hit: SearchHit) => number
   cursor: number
   onHover: (index: number) => void

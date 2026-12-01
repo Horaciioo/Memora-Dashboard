@@ -22,11 +22,11 @@ export interface PlannedInterview {
 }
 
 /**
- * Interviews opening on the same minute, listed in one block
+ * Interviews opening on the same minute
  * @typedef {Object} PlannedBlock
- * @property {{ id: string, name: string }[]} people - Candidates, one under the other
+ * @property {{ id: string, name: string }[]} people - Candidates
  * @property {number} startMinute - Opening minute
- * @property {number} endMinute - Closing minute, stretched to hold the names
+ * @property {number} endMinute - Closing minute
  */
 
 export interface PlannedBlock {
@@ -36,7 +36,7 @@ export interface PlannedBlock {
 }
 
 /**
- * Days of a period with their interviews
+ * Days of period with interviews
  * @typedef {Object} RangePlan
  * @property {CalendarDay[]} days - First to last day
  * @property {Record<string, PlannedBlock[]>} byDay - Blocks per ISO day
@@ -54,10 +54,10 @@ export interface RangePlan {
 }
 
 /**
- * Days a period holds, kept within the cap
+ * Days a period holds
  * @param {string} from - First ISO day
  * @param {string} to - Last ISO day
- * @return {number} - Day count, at least one
+ * @return {number} - Day count
  */
 
 export const rangeLength = (from: string, to: string): number => {
@@ -67,7 +67,7 @@ export const rangeLength = (from: string, to: string): number => {
 }
 
 /**
- * Last day of a period once capped
+ * Last period day once capped
  * @param {string} from - First ISO day
  * @param {string} to - Asked last ISO day
  * @return {string} - Last ISO day
@@ -77,7 +77,7 @@ export const rangeEnd = (from: string, to: string): string =>
   formatDayKey(addDays(parseDay(from), rangeLength(from, to) - 1))
 
 /**
- * Move a period by its own length
+ * Move period by its length
  * @param {[string, string]} range - First & last ISO day
  * @param {1 | -1} direction - Forward or back
  * @return {[string, string]} - Neighbouring period
@@ -93,7 +93,7 @@ export const shiftRange = (range: [string, string], direction: 1 | -1): [string,
 /**
  * Period the planning opens on
  * @param {CandidateView[]} candidates - Session candidates
- * @return {[string, string]} - Week holding the next interview, else the last
+ * @return {[string, string]} - Week holding the next interview
  */
 
 export const openingRange = (candidates: CandidateView[]): [string, string] => {
@@ -103,7 +103,7 @@ export const openingRange = (candidates: CandidateView[]): [string, string] => {
     .sort()
   const now = new Date().toISOString()
 
-  // Next interview, else the last one
+  // Next interview
   const target = moments.find((moment) => moment >= now) ?? moments.at(-1) ?? now
   const start = startOfWeek(parseDay(target))
 
@@ -111,13 +111,13 @@ export const openingRange = (candidates: CandidateView[]): [string, string] => {
 }
 
 /**
- * Minutes a block needs to list its names
+ * Minutes for block names list
  * @param {number} count - Candidates in the block
  * @return {number} - Block length
  */
 
 const blockMinutes = (count: number): number => {
-  // One candidate fits on the time line
+  // One candidate fits timeline
   if (count === 1) return RECRUITMENT_SETTINGS.interviewMinutes
 
   const height = (count + 1) * PLANNING_LAYOUT.lineHeight + PLANNING_LAYOUT.eventInset * 3
@@ -129,9 +129,9 @@ const blockMinutes = (count: number): number => {
 }
 
 /**
- * Gather interviews opening on the same minute
+ * Gather interviews same minute
  * @param {PlannedInterview[]} items - One day interviews
- * @return {PlannedBlock[]} - Blocks, earliest first
+ * @return {PlannedBlock[]} - Blocks
  */
 
 export const stackSameStart = (items: PlannedInterview[]): PlannedBlock[] => {
@@ -177,7 +177,7 @@ export const planRange = (candidates: CandidateView[], from: string, to: string)
     })
   }
 
-  // Same minute, one block
+  // Same minute
   const byDay = Object.fromEntries(
     Object.entries(perDay).map(([key, items]) => [key, stackSameStart(items)])
   )

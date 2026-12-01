@@ -1,8 +1,8 @@
-// Sound folder, credits in CREDITS.md
+// Sound folder
 const EFFECTS = '/play/sons/effets'
 
 /**
- * Sounds of the count before a game
+ * Count sounds before a game
  * @type {Record<string, string>}
  */
 
@@ -12,7 +12,7 @@ export const PLAY_COUNTDOWN_SOUNDS = {
 } as const
 
 /**
- * Volume scale, zero to one
+ * Volume scale
  * @type {Object}
  */
 
@@ -20,9 +20,9 @@ export const PLAY_VOLUME = {
   // Starting global level
   master: 0.5,
   step: 0.05,
-  // Trim on every sound out, the slider at full stays gentle
+  // Trim on every sound out
   output: 0.4,
-  // Share of the game level kept by the countdown tick
+  // Game level share kept by tick
   tick: 0.8,
 }
 

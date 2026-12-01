@@ -7,9 +7,9 @@ import { PLAY_VOLUME_UI } from '@/declarations/ui/variants'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Mute key & slider, for one game or for the global level
+ * Mute key & slider
  * @param {Object} props - Volume
- * @param {PlayGameName} [props.game] - Game, the global level without one
+ * @param {PlayGameName} [props.game] - Game
  * @return {JSX.Element}
  */
 

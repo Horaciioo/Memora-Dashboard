@@ -7,15 +7,15 @@ const { frame, ship } = CONCORDAT_ART
 const { badge } = ship
 
 /**
- * Round tag over a ship, crossed guns for war, a coin for trade
+ * Round tag over a ship
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {number} x - Ship centre in pixels
  * @param {number} y - Ship centre in pixels
  * @param {number} size - Hull length in pixels
  * @param {readonly number[]} color - Owner colour
  * @param {ConcordatShipKind} kind - Ship kind
- * @param {number} [hp] - Health in percent, a bar shows once hurt
- * @param {number} [vet] - Veteran rank, one pip each
+ * @param {number} [hp] - Health in percent
+ * @param {number} [vet] - Veteran rank
  * @return {void}
  */
 
@@ -68,7 +68,7 @@ export const drawShipBadge = (
   }
   context.restore()
 
-  // Health bar under a hurt warship, rank pips over it
+  // Health bar under a hurt warship
   if (kind !== ConcordatShipKinds.War) return
   const barWidth = size * 0.9
   const barY = y + size * 0.55

@@ -41,7 +41,7 @@ export const MODVIEW_ACTION_COPY = {
   colour: 'Couleur',
   colourNone: 'Selon le type',
   looks: { icon: 'Icône', length: 'Icône et durée', full: 'Icône, nom et durée' },
-  // Full look of a kind without length
+  // Full kind look without length
   lookNamed: 'Icône et nom',
   overflow: 'Autres actions',
   full: 'Liste pleine',

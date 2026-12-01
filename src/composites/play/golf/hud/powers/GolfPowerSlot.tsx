@@ -13,19 +13,19 @@ import type { GolfPowerName } from '@/utils/constants/games/play'
 
 export interface GolfPowerSlotProps {
   me: GolfPlayerState
-  // Format, sets the hand size
+  // Format
   settings: Pick<GolfGameSettings, 'mode'>
   // Hole in play
   canUse: boolean
-  // No hole after, a finished player keeps the bonus
+  // No hole after
   isLastHole: boolean
   isSaving: boolean
   onUse: (power: GolfPowerName, slot: number) => void
 }
 
 /**
- * One case of the hand, empty or holding a power
- * @param {Object} props - Power, slot & gesture
+ * One case of the hand
+ * @param {Object} props - Power
  * @return {JSX.Element}
  */
 
@@ -75,7 +75,7 @@ const GolfHandCase = ({
 }
 
 /**
- * Hand of cases, effects worn
+ * Hand of cases
  * @param {GolfPowerSlotProps} props - Player & gesture
  * @return {JSX.Element}
  */

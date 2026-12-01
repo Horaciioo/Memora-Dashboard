@@ -7,7 +7,7 @@ import { readPageBeats } from '@/core/services/recap/sources/pages'
 import { readQueueBeats } from '@/core/services/recap/sources/queues'
 import { readRollCallBeats } from '@/core/services/recap/sources/rollCall'
 /**
- * Every place the recap listens to, a new one is added here
+ * Every place the recap listens to
  * @type {((context: RecapContext) => Promise<RecapDraft[]>)[]}
  */
 

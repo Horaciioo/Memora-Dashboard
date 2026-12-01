@@ -7,7 +7,7 @@ import type { CroquisStroke } from '@/core/lib/play/croquis/strokes'
 import { CROQUIS_PEN } from '@/declarations/play'
 
 /**
- * Change of the drawing sent to the table
+ * Drawing sent to table
  * @typedef {Object} StrokeMessage
  */
 
@@ -21,7 +21,7 @@ interface Queued {
 }
 
 /**
- * Drawing changes sent in order, the stroke being drawn trimmed to its latest version
+ * Drawing changes sent in order
  * @param {string} sessionId - Game
  * @return {(message: StrokeMessage, isFinal?: boolean) => void} - Queue a change
  */
@@ -50,7 +50,7 @@ export const useStrokeQueue = (sessionId: string) => {
     isBusy.current = true
 
     while (queue.current.length && isAlive.current) {
-      // The stroke in progress waits a beat so its points travel together
+      // Stroke waits a beat
       if (!queue.current[0].isFinal && queue.current[0].message.type === 'stroke') {
         await new Promise((resolve) => window.setTimeout(resolve, CROQUIS_PEN.sendGapMs))
       }

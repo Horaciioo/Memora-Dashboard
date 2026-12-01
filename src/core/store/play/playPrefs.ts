@@ -8,12 +8,12 @@ import { playPrefId, playPrefInitial } from '@/declarations/play/prefs'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Play display switches, kept on the device
+ * Play display switches
  * @typedef {Object} PlayPrefsStore
- * @property {boolean} isHudHidden - HUD blocks hidden, keys stay
+ * @property {boolean} isHudHidden - HUD blocks hidden
  * @property {boolean} isInviteHidden - Invitation bubbles hidden
  * @property {boolean} isCountdownOff - Count tick & start sound cut
- * @property {number} friendsWidth - Friends column width, px
+ * @property {number} friendsWidth - Friends column width
  * @property {Record<string, boolean>} flags - Game switches the player changed
  * @property {() => void} toggleHud - Show or hide the HUD
  * @property {() => void} toggleInvites - Hide or show the invitation bubbles
@@ -71,7 +71,7 @@ export const usePlayPrefsStore = create<PlayPrefsStore>()(
 )
 
 /**
- * One game switch, its initial value until the player flips it
+ * One game switch
  * @param {PlayGameName} game - Game
  * @param {string} key - Switch key
  * @return {boolean} - On or off

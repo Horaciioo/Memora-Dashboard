@@ -17,7 +17,7 @@ export interface PlayGameMenuProps {
 }
 
 /**
- * Phone gear: hub, all games, settings, give up or end
+ * Phone gear menu
  * @param {PlayGameMenuProps} props - Session & seat
  * @return {JSX.Element}
  */

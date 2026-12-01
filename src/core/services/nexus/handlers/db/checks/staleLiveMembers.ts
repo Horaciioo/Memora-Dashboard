@@ -4,7 +4,7 @@ import { prisma } from '@/core/lib/db'
 import type { DbCheck } from '@/core/services/nexus/handlers/db/checks/types'
 
 /**
- * Members convoked to a live that ended
+ * Members convoked to ended live
  * @type {DbCheck}
  */
 

@@ -3,7 +3,7 @@ import { EMOJI_SETTINGS } from '@/declarations/configurations/settings'
 /**
  * Glyph of a new work item
  * @param {string | null} picked - Glyph the member chose
- * @return {string | null} - The choice, or one drawn at random
+ * @return {string | null} - The choice
  */
 
 export const emojiOrRandom = (picked: string | null): string | null => {

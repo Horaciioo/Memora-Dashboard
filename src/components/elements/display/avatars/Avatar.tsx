@@ -18,12 +18,12 @@ export interface AvatarProps {
   src?: string | null
   size?: AvatarSize
   className?: string
-  // Native hover label, empty for none
+  // Native hover label
   title?: string
 }
 
 /**
- * Round portrait falling back to the initials of the name
+ * Round portrait with initials fallback
  * @param {string} name - Display name
  * @param {string | null} [src] - Portrait URL
  * @param {AvatarSize} [size] - Size token
@@ -49,11 +49,11 @@ export interface AvatarStackProps {
 }
 
 /**
- * Overlapping portraits with a counter once the list runs past max
+ * Overlapping portraits with a counter
  * @param {{ id: string, name: string, src?: string | null }[]} people - People to show
  * @param {AvatarSize} [size] - Size token
  * @param {number} [max] - Portraits shown before collapsing
- * @param {boolean} [wrap] - Drops to the next line at the edge of the box
+ * @param {boolean} [wrap] - Wraps at the box edge
  * @return {JSX.Element}
  */
 

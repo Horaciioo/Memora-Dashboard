@@ -14,7 +14,7 @@ import { cn } from '@/utils/classnames'
 
 const PlayIcon = railIcon('play')
 
-// Wordmark rows, built once
+// Wordmark rows
 const WORD = pixelWordRows(PLAY_HOME_COPY.brand.toUpperCase())
 
 const CELL = 8
@@ -22,7 +22,7 @@ const BURST = 4
 const SPREAD = 4
 
 /**
- * Drop a burst of squares around the pointer, snapped to the grid
+ * Burst of squares at pointer
  * @param {PointerEvent<HTMLAnchorElement>} event - Pointer move
  */
 
@@ -46,9 +46,9 @@ const sparkle = (event: PointerEvent<HTMLAnchorElement>) => {
 }
 
 /**
- * Sunset box under the shortcuts, always on, leads to Play
+ * Sunset box under the shortcuts
  * @param {Object} props - Box
- * @param {boolean} [props.isCompact] - Folded rail, glyph only
+ * @param {boolean} [props.isCompact] - Folded rail
  * @return {JSX.Element}
  */
 

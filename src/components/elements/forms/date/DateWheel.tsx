@@ -20,7 +20,7 @@ interface WheelColumnProps {
 }
 
 /**
- * One scrolling column that snaps its centre row
+ * Scrolling column snapping its centre row
  * @param {WheelColumnProps} props - Rows & selection
  * @return {JSX.Element}
  */
@@ -31,14 +31,14 @@ export const WheelColumn = ({ items, value, label, onSelect }: WheelColumnProps)
 
   const rowHeight = () => columnRef.current?.querySelector('[role="option"]')?.clientHeight ?? 0
 
-  // Land the current value on the centre row
+  // Current value lands on centre row
   useEffect(() => {
     const column = columnRef.current
     const index = items.findIndex((item) => item.value === value)
     if (column && index >= 0) column.scrollTop = index * rowHeight()
   }, [items, value])
 
-  // Read the centre row once the scroll settles
+  // Centre row read after scroll settles
   const settle = () => {
     window.clearTimeout(timerRef.current)
     timerRef.current = window.setTimeout(() => {
@@ -84,7 +84,7 @@ export interface DateWheelProps {
 }
 
 /**
- * iOS-style day, month & year wheels
+ * iOS-style day
  * @param {DateWheelProps} props - ISO day & handler
  * @return {JSX.Element}
  */
@@ -123,7 +123,7 @@ export const DateWheel = ({ value, onChange, period }: DateWheelProps) => {
     [lastDay]
   )
 
-  // A shorter month pulls the day back
+  // Shorter month pulls the day back
   const write = (next: { year?: number; month?: number; day?: number }) => {
     const nextYear = next.year ?? year
     const nextMonth = next.month ?? month

@@ -24,8 +24,7 @@ export const picksOf = (value: string | string[] | undefined): string[] =>
   Array.isArray(value) ? value : typeof value === 'string' && value ? [value] : []
 
 /**
- * One closed question: radios when a single answer is right, boxes when several are. Once
- * checked, right choices turn green, a wrong pick red, & the reason opens under it
+ * Closed question radios or boxes
  * @param {Object} props - Question
  * @return {JSX.Element}
  */
@@ -143,8 +142,7 @@ export const QuizExercise = ({
 }
 
 /**
- * Case study: a situation, then closed questions & open ones, the expert's own answer to
- * an open one revealed once it is sent
+ * Case study with closed questions
  * @param {ExerciseViewProps} props - Block
  * @return {JSX.Element}
  */

@@ -25,7 +25,7 @@ export interface PlayTabBarProps {
 }
 
 /**
- * Phone tab bar: the desktop pages
+ * Phone tab bar pages
  * @param {PlayTabBarProps} props - Waiting calls
  * @return {JSX.Element | null}
  */

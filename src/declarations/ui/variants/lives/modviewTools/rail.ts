@@ -19,7 +19,7 @@ export const MODVIEW_RAIL = {
     'z-10 flex size-6 shrink-0 items-center justify-center rounded-[var(--radius-xs)] bg-[var(--color-surface-sunken)] text-xs font-bold tabular-nums',
   numberNext: 'bg-[var(--color-brand-600)] text-[var(--color-on-brand)]',
   stepBody: 'flex min-w-0 flex-col gap-0.5 pt-0.5',
-  // Rung that writes its command once a viewer is chosen
+  // Rung writes command after viewer pick
   stepButton:
     'w-full cursor-pointer rounded-[var(--radius-sm)] text-left transition-colors hover:bg-[var(--color-hover)]',
   stepDone: 'line-through opacity-50',

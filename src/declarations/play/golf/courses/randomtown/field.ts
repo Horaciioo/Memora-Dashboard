@@ -1,10 +1,10 @@
 import { railBetween, slab } from '@/declarations/play/golf/courses/build'
 import type { GolfPadLayout } from '@/core/lib/play/golf/types'
 
-// Points of the five bins, west to east
+// Points of the five bins
 const POINTS = [2, 1, 0, 1, 2]
 
-// Distance from the bin mouth to its hole, the 0 sits deepest
+// Bin mouth to hole distance
 const REACH = [0.6, 0.9, 1.2, 0.9, 0.6]
 
 // Width & depth of a bin
@@ -12,9 +12,9 @@ const WIDTH = 1.8
 const DEPTH = 1.8
 
 /**
- * Five bins side by side at the foot of a slope, split by low dividers
- * @param {number} z - South edge of the bins, where the slope ends
- * @param {Partial<GolfPadLayout>} [edges] - Glass or open edges of every slab
+ * Five bins at slope foot
+ * @param {number} z - South edge of the bins
+ * @param {Partial<GolfPadLayout>} [edges] - Glass or open edges per slab
  * @return {{ pads: GolfPadLayout[], rails: GolfRailLayout[], cups: GolfCupLayout[], centre: [number, number] }} - Field
  */
 
@@ -34,7 +34,7 @@ export const cupField = (z: number, edges: Partial<GolfPadLayout> = {}) => {
       return railBetween([x, z], [x, z + DEPTH], [1, 0])
     }),
     cups,
-    // Middle cup, the one the camera follows
+    // Middle cup
     centre: cups[2].at,
   }
 }

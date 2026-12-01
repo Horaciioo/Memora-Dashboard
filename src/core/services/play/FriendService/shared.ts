@@ -29,7 +29,7 @@ export const toPerson = (account: {
 }): PlayPerson => ({ id: account.id, name: account.displayName, avatarUrl: account.avatarUrl })
 
 /**
- * Row tying two players, whoever asked
+ * Row tying two players
  * @param {string} first - Player
  * @param {string} second - Other player
  * @return {Promise<Awaited<ReturnType<typeof prisma.playFriendship.findFirst>>>} - Row or none

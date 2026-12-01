@@ -43,7 +43,7 @@ export interface LiveReportViewProps {
 }
 
 /**
- * Bilan of a live for the team: the general view, then the moderation one
+ * Live Bilan general view
  * @param {LiveReportViewProps} props - Bilan data
  * @return {JSX.Element}
  */
@@ -97,7 +97,7 @@ export const LiveReportView = ({
               durationSeconds={durationSeconds}
             />
             <BilanBreakdown insights={insights} byKind={report.byKind} withDetail />
-            {/* Only a change of level in the live is worth a section */}
+            {/* Only live level change */}
             {report.levels.length > 1 && <BilanLevels levels={insights.levels} />}
             <BilanExports stem={stem} figures={figures} insights={insights} log={log} />
           </>

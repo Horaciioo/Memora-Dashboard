@@ -1,9 +1,9 @@
 /**
- * Switched off list once a single choice is isolated
+ * Off list once one choice remains
  * @param {T[]} all - Every choice of the group
  * @param {T[]} hidden - Choices switched off
  * @param {T} item - Choice isolated
- * @return {T[]} - Every other one, none when it already stood alone
+ * @return {T[]} - Every other one
  */
 
 export const isolateChoice = <T extends string>(all: T[], hidden: T[], item: T): T[] => {

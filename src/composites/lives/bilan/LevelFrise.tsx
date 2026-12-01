@@ -19,7 +19,7 @@ export interface LevelFriseProps {
  */
 
 export const LevelFrise = ({ levels, start, end }: LevelFriseProps) => {
-  // A single level all along says nothing
+  // Single level says nothing
   if (levels.length < 2) return null
   const span = Math.max(1, Date.parse(end) - Date.parse(start))
 

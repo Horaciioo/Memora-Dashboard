@@ -18,7 +18,7 @@ const MONTH_GRID_LENGTH = 42
 const pad = (value: number): string => String(value).padStart(2, '0')
 
 /**
- * Read a day key or a moment as a local date
+ * Day key as local date
  * @param {Date | string} value - Day key
  * @return {Date} - Local date
  */
@@ -26,7 +26,7 @@ const pad = (value: number): string => String(value).padStart(2, '0')
 export const parseDay = (value: Date | string): Date => {
   if (value instanceof Date) return new Date(value.getTime())
 
-  // A bare day key is local midnight
+  // Bare day key is local midnight
   const dayKey = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value)
   if (dayKey) return new Date(Number(dayKey[1]), Number(dayKey[2]) - 1, Number(dayKey[3]))
 
@@ -34,7 +34,7 @@ export const parseDay = (value: Date | string): Date => {
 }
 
 /**
- * Write a moment as its local day key
+ * Moment as local day key
  * @param {Date | string} value - Moment to read
  * @return {string} - ISO day
  */
@@ -70,7 +70,7 @@ export const addMonths = (date: Date, amount: number): Date => {
   const dayOfMonth = date.getDate()
   const moved = new Date(date.getTime())
 
-  // Landing on the first avoids the overflow that turns 31 January into 3 March
+  // First day avoids the February overflow
   moved.setDate(1)
   moved.setMonth(moved.getMonth() + amount)
 
@@ -81,7 +81,7 @@ export const addMonths = (date: Date, amount: number): Date => {
 }
 
 /**
- * Read the first day of a month
+ * First day of a month
  * @param {Date} date - Date inside the month
  * @return {Date} - First day
  */
@@ -89,7 +89,7 @@ export const addMonths = (date: Date, amount: number): Date => {
 export const startOfMonth = (date: Date): Date => new Date(date.getFullYear(), date.getMonth(), 1)
 
 /**
- * Read the Monday opening the week a date sits in
+ * Week Monday of a date
  * @param {Date} date - Date inside the week
  * @return {Date} - Monday of that week
  */
@@ -104,7 +104,7 @@ export const startOfWeek = (date: Date): Date => {
 }
 
 /**
- * Read the first moment of a day
+ * First moment of a day
  * @param {Date} date - Day to read
  * @return {Date} - Midnight
  */
@@ -113,7 +113,7 @@ export const startOfDay = (date: Date): Date =>
   new Date(date.getFullYear(), date.getMonth(), date.getDate())
 
 /**
- * Read the last moment of a day
+ * Last moment of a day
  * @param {Date} date - Day to read
  * @return {Date} - Last millisecond
  */
@@ -133,7 +133,7 @@ export const atTime = (date: Date, hour: number, minute = 0): Date =>
   new Date(date.getFullYear(), date.getMonth(), date.getDate(), hour, minute, 0, 0)
 
 /**
- * Tell whether two moments fall on the same local day
+ * Moments on same local day
  * @param {Date} left - First moment
  * @param {Date} right - Second moment
  * @return {boolean} - Same day
@@ -145,21 +145,21 @@ export const isSameDay = (left: Date, right: Date): boolean =>
   left.getDate() === right.getDate()
 
 /**
- * Count the days a grid draws for one month
+ * Grid days for a month
  * @type {number}
  */
 
 export const MONTH_GRID_DAYS = MONTH_GRID_LENGTH
 
 /**
- * Count the days a grid draws for one week
+ * Grid days for a week
  * @type {number}
  */
 
 export const WEEK_GRID_DAYS = WEEK_LENGTH
 
 /**
- * Count the days the planning lists at once
+ * Days the planning lists at once
  * @type {number}
  */
 
@@ -173,7 +173,7 @@ export const AGENDA_GRID_DAYS = 28
 export const THREE_DAYS_GRID = 3
 
 /**
- * Name the month & year of a date
+ * Month & year of date
  * @param {Date} date - Date to name
  * @param {'long' | 'short'} [month] - Month spelling
  * @return {string} - Month & year
@@ -183,7 +183,7 @@ export const monthLabel = (date: Date, month: 'long' | 'short' = 'long'): string
   date.toLocaleDateString(DATE_LOCALE, { month, year: 'numeric' })
 
 /**
- * Name the day & short month of a date
+ * Short month & day
  * @param {Date} date - Date to name
  * @param {boolean} [withYear] - Append the year
  * @return {string} - Day & month

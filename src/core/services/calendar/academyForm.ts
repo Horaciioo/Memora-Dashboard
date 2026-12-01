@@ -26,7 +26,7 @@ import { sessionTitle } from '@/utils/format/domains/academy'
 import { formatDay } from '@/utils/format/time/dates'
 
 /**
- * Junior as the calendar form offers them
+ * Junior as calendar form offers
  * @typedef {Object} FormJunior
  */
 
@@ -36,7 +36,7 @@ export interface FormJunior {
   avatar: string | null
   sessionId: string
   referentId: string | null
-  // End of each period of the junior
+  // End of each junior period
   dueOne: Date | null
   dueFinal: Date | null
   promotion: string
@@ -45,7 +45,7 @@ export interface FormJunior {
 }
 
 /**
- * What the calendar form needs to know of the academy
+ * What calendar form needs of academy
  * @typedef {Object} AcademyFormContext
  * @property {Map<string, EventPurposeName>} purposes - Purpose of each academy template
  * @property {FormJunior[]} juniors - Juniors in reach
@@ -57,7 +57,7 @@ export interface AcademyFormContext {
 }
 
 /**
- * Read the academy templates & the juniors a member may plan something for
+ * Read academy templates & juniors
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<AcademyFormContext>} - Templates & juniors
  */
@@ -112,10 +112,10 @@ export const readAcademyForm = async (scope: AcademyScope): Promise<AcademyFormC
 }
 
 /**
- * Whether a check-in is still before the week it is declared in
+ * Whether check-in is before declared week
  * @param {EventPurposeName} purpose - Template purpose
  * @param {FormJunior} junior - Junior read
- * @return {boolean} - The period of the junior ends in more than a week
+ * @return {boolean} - Junior period ends after a week
  */
 
 const isBeforeWindow = (purpose: EventPurposeName, junior: FormJunior): boolean => {
@@ -126,7 +126,7 @@ const isBeforeWindow = (purpose: EventPurposeName, junior: FormJunior): boolean 
 }
 
 /**
- * Whether a template has no junior left to be planned for
+ * Whether template has no junior left
  * @param {AcademyFormContext} context - Templates & juniors
  * @param {string} templateId - Template identifier
  * @return {boolean} - Greyed out
@@ -142,7 +142,7 @@ export const isTemplateGreyed = (context: AcademyFormContext, templateId: string
 }
 
 /**
- * Reason a check-in is shut for a junior
+ * Reason check-in shut for junior
  * @param {EventPurposeName} purpose - Template purpose
  * @param {FormJunior} junior - Junior read
  * @return {string} - Hint shown under the greyed junior
@@ -155,7 +155,7 @@ const closedHint = (purpose: EventPurposeName, junior: FormJunior): string =>
     : ACADEMY_EVENT_COPY.reviewDone
 
 /**
- * Juniors offered by each academy template, greyed when its check-in no longer applies
+ * Juniors offered by each academy template
  * @param {AcademyFormContext} context - Templates & juniors
  * @return {FieldOption[]} - One option per junior & template
  */
@@ -179,7 +179,7 @@ const juniorOptions = (context: AcademyFormContext): FieldOption[] =>
         disabled: !open,
         owner: templateId,
         alsoOwner: junior.sessionId,
-        // Picking the junior hands over their own referent
+        // Picking junior hands over own referent
         sets: junior.referentId ? { referentId: junior.referentId } : undefined,
       }
     })
@@ -196,10 +196,10 @@ const templatesOf = (context: AcademyFormContext, purposes: EventPurposeName[]):
   [...context.purposes].filter(([, purpose]) => purposes.includes(purpose)).map(([id]) => id)
 
 /**
- * Fields the academy templates add to the calendar form
+ * Academy templates calendar fields
  * @param {AcademyFormContext} context - Templates & juniors
  * @param {string} actorId - Member filling the form
- * @return {Promise<FieldDefinition[]>} - Junior, referent & responsables
+ * @return {Promise<FieldDefinition[]>} - Junior
  */
 
 export const academyFields = async (
@@ -214,7 +214,7 @@ export const academyFields = async (
       where: { id: actorId },
       select: { displayName: true, avatarUrl: true },
     }),
-    // Promotions still to come or under way, never the closed ones
+    // Promotions still to come
     prisma.academySession.findMany({
       where: {
         status: { notIn: [AcademySessionStatuses.Closed, AcademySessionStatuses.Archived] },
@@ -226,7 +226,7 @@ export const academyFields = async (
     sessionNumbers(),
   ])
 
-  // A referent is offered under the promotions they train
+  // Referent offered under trained promotions
   const sessionsOf = new Map<string, string[]>()
   for (const seat of seats) {
     sessionsOf.set(seat.accountId, [...(sessionsOf.get(seat.accountId) ?? []), seat.sessionId])
@@ -236,7 +236,7 @@ export const academyFields = async (
     owners: sessionsOf.get(option.value) ?? [],
   }))
 
-  // The author is always a choice, whatever function they hold
+  // The author is always a choice
   const authors =
     actor && !referents.some((option) => option.value === actorId)
       ? [
@@ -299,14 +299,14 @@ export const academyFields = async (
 }
 
 /**
- * What a member may plan for one junior
+ * What member plans for junior
  * @typedef {Object} PlanOption
  * @property {string} templateId - Template identifier
  * @property {string} name - Template name
  * @property {EventPurposeName} purpose - What the template stands for
  * @property {number | null} defaultMinutes - Usual length
  * @property {boolean} isOpen - Can be planned now
- * @property {string} hint - Why it cannot, empty when it can
+ * @property {string} hint - Why it cannot
  */
 
 export interface PlanOption {
@@ -319,7 +319,7 @@ export interface PlanOption {
 }
 
 /**
- * Academy templates for one junior, each open or shut with its reason
+ * Academy templates for one junior
  * @param {AcademyScope} scope - Visibility fragment
  * @param {string} juniorId - Junior identifier
  * @return {Promise<PlanOption[]>} - One option per template

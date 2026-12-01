@@ -12,7 +12,7 @@ const LUDO_SHAPE: LiveBoardShape<LudoBoardView, LudoBoardState> = {
 }
 
 /**
- * Live Ludo board: server render first, then each move read from the stream
+ * Live Ludo board server render
  * @param {string} sessionId - Game
  * @param {LudoBoardView} initial - Board of the page render
  * @return {LudoBoardState} - Newest board

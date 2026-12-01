@@ -52,7 +52,7 @@ const LINK_SHAPE = {
 } as const
 
 /**
- * Map a link row to its display shape
+ * Map link row to display shape
  * @param {Object} row - Link row
  * @return {ExerciseLinkView} - Display link
  */
@@ -76,7 +76,7 @@ const toView = (row: {
 })
 
 /**
- * Links handed to one candidate, newest first
+ * Links handed to one candidate
  * @param {string} candidateId - Candidate identifier
  * @param {AccessScope} scope - Perimeter
  * @return {Promise<ExerciseLinkView[]>} - Latest links
@@ -98,7 +98,7 @@ export const listLinks = async (
 }
 
 /**
- * Hand out two fresh links, the previous ones stop working
+ * Hand out two fresh links
  * @param {string} candidateId - Candidate identifier
  * @param {string[]} contextKeys - Contexts chosen
  * @param {AccessScope} scope - Perimeter
@@ -118,7 +118,7 @@ export const createLinks = async (
   const now = new Date()
   const expiresAt = new Date(now.getTime() + EXERCISE_SETTINGS.linkTtlMinutes * MINUTE_MS)
 
-  // Old links die with the new ones
+  // Old links die with new ones
   await prisma.exerciseLink.updateMany({
     where: { candidateId, expiredAt: null },
     data: { expiredAt: now },
@@ -160,7 +160,7 @@ export const expireLink = async (id: string, scope: AccessScope): Promise<Exerci
 }
 
 /**
- * Load a link still within its validity
+ * Load link within validity
  * @param {string} token - Public token
  * @return {Promise<ExerciseLinkContext & { claimToken: string | null }>} - Link & its context
  */
@@ -184,7 +184,7 @@ export const resolveExerciseLink = async (
 }
 
 /**
- * Bind the link to the browser of the candidate
+ * Bind link to candidate browser
  * @param {string} token - Public token
  * @param {DiscordIdentity} identity - Identity Discord returned
  * @return {Promise<string>} - Secret the browser keeps

@@ -14,7 +14,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 import { workFileMetadata } from '@/core/wrappers/workFileMetadata'
 
 /**
- * Name the browser tab after the task
+ * Name browser tab after task
  * @param {Object} context - Route context
  * @param {Promise<{ id: string }>} context.params - Dynamic segments
  * @return {Promise<Metadata>} - Page metadata

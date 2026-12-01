@@ -6,7 +6,7 @@ import { prisma } from '@/core/lib/db'
  * Highlights of a finished Baccalaureat
  * @param {string} sessionId - Game
  * @param {Map<string, string>} labels - Category labels
- * @return {Promise<object>} - Best word, most refused word, best category
+ * @return {Promise<object>} - Best word
  */
 
 export const baccalaureatRecap = async (sessionId: string, labels: Map<string, string>) => {
@@ -22,7 +22,7 @@ export const baccalaureatRecap = async (sessionId: string, labels: Map<string, s
   })
   if (!answers.length) return null
 
-  // Top word, longest on a tie
+  // Top word
   const best = answers.toSorted(
     (left, right) => right.points - left.points || right.word.length - left.word.length
   )[0]

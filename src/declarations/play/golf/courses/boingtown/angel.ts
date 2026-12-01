@@ -2,7 +2,7 @@ import { slab, slabX } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Le Saut de l'ange: a ramp over a 5 m void to a lower platform, or the slow path round the side
+ * Le Saut de l'ange ramp
  * @return {GolfHoleLayout} - Hole
  */
 

@@ -6,7 +6,7 @@ import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 const { eraser } = GOLF_SCENE
 
 /**
- * Small pencil with its rubber down, wiping a blind aim
+ * Small pencil with its rubber down
  * @param {Object} props - Colours
  * @param {GolfPaint} props.paint - Colours
  * @return {JSX.Element}

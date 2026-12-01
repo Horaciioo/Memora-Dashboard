@@ -10,7 +10,7 @@ import { isPermissionName } from '@/utils/constants/access/permissions'
 import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
- * Refuse a permission write the second factor has not opened
+ * Refuse permission write without second factor
  * @param {PermissionHelpers} access - Permission helpers
  * @return {Promise<void>} - Throws while still sealed
  */
@@ -23,7 +23,7 @@ export const assertUnsealed = async (access: PermissionHelpers): Promise<void> =
 }
 
 /**
- * Read the creator an overwrite layer belongs to
+ * Read creator of overwrite layer
  * @param {Record<string, unknown>} raw - Untouched body
  * @return {string | null} - Creator identifier
  */
@@ -35,7 +35,7 @@ export const readLayer = (raw: Record<string, unknown>): string | null => {
 }
 
 /**
- * Read a consistent overwrite list out of a request body
+ * Overwrite list from request body
  * @param {unknown} value - Raw overwrites
  * @return {PermissionOverwrite[]} - Known overwrites
  */

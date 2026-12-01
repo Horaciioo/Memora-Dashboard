@@ -9,7 +9,7 @@ export interface RankedLoadsProps {
 }
 
 /**
- * Heaviest first, each with its share of the list
+ * Heaviest first
  * @param {RankedLoad[]} loads - Weights in descending order
  * @return {JSX.Element}
  */

@@ -20,14 +20,14 @@ export const FIELD_STYLES = {
   notice: 'flex items-center gap-1 text-xs font-medium text-[var(--color-caution)]',
   required: 'text-[var(--color-ink-accent)]',
   textarea: 'min-h-28 resize-y leading-relaxed',
-  // Control sharing its line with the glyph picker
+  // Control shares line with picker
   row: 'flex min-w-0 items-center gap-2',
   rowControl: 'min-w-0 flex-1',
-  // Glyph picker sits inside the box, at its far end
+  // Glyph picker sits inside the box
   glyphInside: 'relative [&_input]:pr-12',
   glyphSeat:
     'absolute top-1/2 right-1.5 -translate-y-1/2 [&_button]:h-8 [&_button]:w-8 [&_button]:border-0 [&_button]:bg-transparent [&_button]:shadow-none',
-  // Static prefix welded to the left of a control
+  // Static prefix left of control
   prefixRow:
     'flex min-w-0 items-stretch rounded-[var(--radius-md)] border border-[var(--color-field-border)] bg-[var(--color-field)] transition-colors focus-within:border-[var(--color-field-border-strong)]',
   prefixRowInvalid: 'border-[var(--color-danger)]',

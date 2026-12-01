@@ -3,14 +3,14 @@ import type { WorkflowPhaseName } from '@/utils/constants/organisation/workflow'
 import { isOverdue } from '@/utils/format/time/dates'
 
 /**
- * Column holding the day a work item is due
+ * Column holding work item due day
  * @typedef {'deadline' | 'dueDate' | 'scheduledAt'} DueColumn
  */
 
 export type DueColumn = 'deadline' | 'dueDate' | 'scheduledAt'
 
 /**
- * Check a work item left behind its deadline
+ * Check work item past deadline
  * @param {Date | null} due - Day it is due
  * @param {WorkflowPhaseName | null} [phase] - Lifecycle bucket of its state
  * @return {boolean} - Late & not done
@@ -23,7 +23,7 @@ export const isBehindDeadline = (due: Date | null, phase?: WorkflowPhaseName | n
 type NotDone = { stateId: null } | { state: { is: { phase: { not: typeof WorkflowPhases.Done } } } }
 
 /**
- * Filter the work items left behind their deadline
+ * Filter items past deadline
  * @param {DueColumn} column - Column holding the due day
  * @return {object} - Where clause
  */

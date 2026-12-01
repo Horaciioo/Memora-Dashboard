@@ -6,7 +6,7 @@ import { CONCORDAT_ART } from '@/declarations/play/concordat/art'
 const { detail, frame, token } = CONCORDAT_ART
 
 /**
- * Buildings as pixel houses in the nation colour, level pips under them
+ * Pixel houses in nation colour
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}
@@ -18,7 +18,7 @@ export const drawBuildings = (context: CanvasRenderingContext2D, scene: Concorda
   const size = Math.min(token.max, Math.max(token.min, camera.scale * token.base))
   const radius = size / 2
 
-  // A stack shows once, its best level & its count
+  // A stack shows once
   const stacks = new Map<
     string,
     { building: (typeof client.systems.buildings)[number]; count: number }
@@ -47,7 +47,7 @@ export const drawBuildings = (context: CanvasRenderingContext2D, scene: Concorda
     context.translate(x, y)
     context.globalAlpha = isBuilding ? 0.7 : 1
 
-    // The house, one sprite pixel snapped to whole screen pixels
+    // The house
     const pixel = Math.max(2, Math.round(size / spriteWidth(building.kind)))
     if (building.owner === client.me) {
       context.fillStyle = rgbText(frame.rgb, 0.9)
@@ -56,7 +56,7 @@ export const drawBuildings = (context: CanvasRenderingContext2D, scene: Concorda
     }
     drawSprite(context, building.kind, color, 0, 0, pixel, 0)
 
-    // A turning dashed square while it rises
+    // Turning dashed square while rising
     if (isBuilding) {
       context.setLineDash([4, 4])
       context.lineDashOffset = -now * 0.01
@@ -66,7 +66,7 @@ export const drawBuildings = (context: CanvasRenderingContext2D, scene: Concorda
       context.setLineDash([])
     }
 
-    // Level pips under the house, square pixels
+    // Level pips under the house
     const pip = Math.max(2, Math.round(size * token.pip))
     for (let level = 0; level < building.level; level++) {
       const px = Math.round((level - (building.level - 1) / 2) * pip * 2.4 - pip / 2)
@@ -77,7 +77,7 @@ export const drawBuildings = (context: CanvasRenderingContext2D, scene: Concorda
       context.fillRect(px, py, pip, pip)
     }
 
-    // Stack count, top right
+    // Stack count
     if (count > 1) {
       const badge = Math.max(5, size * token.badge)
       const bx = radius * 0.78

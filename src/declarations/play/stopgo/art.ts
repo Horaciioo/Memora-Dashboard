@@ -8,7 +8,7 @@ export const STOPGO_HUB = {
 } as const
 
 /**
- * Car colour, one per seat
+ * Car colour
  * @type {string}
  */
 

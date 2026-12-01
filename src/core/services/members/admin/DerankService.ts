@@ -12,12 +12,12 @@ import type { DerankPeriodName } from '@/declarations/academy/derank'
 import type { MemberDeparture } from '@/types/people/members'
 import { DepartureKinds, GONE_MEMBER_STATUSES } from '@/utils/constants/access/hierarchy'
 
-// Several trades read as "Lives et Discord"
+// Trades read as Lives et Discord
 const TRADE_JOINER = ' et '
 
 /**
- * Fold several departure announcements into one: the oldest carries the message, the others leave the queue
- * @param {string[]} ids - Notices to join, at least two
+ * Fold departure notices into one
+ * @param {string[]} ids - Notices to join
  * @param {string} actorId - Who joined them
  * @return {Promise<MemberDeparture>} - Announcement now holding everyone
  */
@@ -62,7 +62,7 @@ export const mergeDepartures = async (ids: string[], actorId: string): Promise<M
 }
 
 /**
- * Dismiss several members at once under one announcement
+ * Dismiss members in one notice
  * @param {string[]} ids - Accounts to dismiss
  * @param {AdminActor} actor - Who is acting
  * @return {Promise<MemberDeparture>} - Announcement to paste
@@ -72,7 +72,7 @@ export const derankMembers = async (ids: string[], actor: AdminActor): Promise<M
   const unique = [...new Set(ids)]
   if (unique.length === 0) throw conflict()
 
-  // Nothing is dismissed unless everyone can be
+  // Nothing dismissed unless everyone can
   const rows = await Promise.all(unique.map((id) => loadTarget(id, actor)))
   if (rows.some((row) => GONE_MEMBER_STATUSES.includes(row.status))) throw conflict()
 

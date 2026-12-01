@@ -18,7 +18,7 @@ import type { ChatMessage, Chatter } from '@/types/live/chat'
 import { cn } from '@/utils/classnames'
 import { formatDuration } from '@/utils/format/domains/modview'
 
-// Sanction waiting for its reason, a null length means a free one
+// Sanction waiting for its reason
 type Pending = { kind: 'timeout'; seconds: number | null }
 
 export interface ViewerSanctionsProps {
@@ -31,8 +31,8 @@ export interface ViewerSanctionsProps {
 }
 
 /**
- * Sanctions at hand, grouped by kind
- * @param {ViewerSanctionsProps} props - Viewer, gate & runner
+ * Sanctions at hand
+ * @param {ViewerSanctionsProps} props - Viewer
  * @return {JSX.Element}
  */
 

@@ -9,11 +9,11 @@ import { fillPlayMessage, PLAY_ERRORS, SUSPENS_SETTINGS } from '@/declarations/p
 import type { EngineSession, EngineStep } from '@/types/games/play/engine'
 import { SuspensMoves } from '@/utils/constants/games/suspens'
 
-// Characters read from a typed word, longer text is cut
+// Characters read from a typed word
 const TYPED_MAX = 40
 
 /**
- * Table open to the guesser on turn
+ * Table open to guesser on turn
  * @param {SuspensTable} table - Locked table
  * @param {string} accountId - Player
  * @return {string} - Capital word in play
@@ -29,13 +29,13 @@ const requireTurn = ({ game, now }: SuspensTable, accountId: string): string => 
 }
 
 /**
- * A mistake: the move is kept, the figure takes a part, the round may end hanged
+ * Mistake keeps move & part
  * @param {SuspensTable} table - Locked table
  * @param {Object} move - What the guesser did
  * @param {string} move.accountId - Guesser
  * @param {string} move.kind - Move kind
  * @param {string | null} move.value - Letter or word tried
- * @param {string[]} [tried] - Letters tried once the move is played
+ * @param {string[]} [tried] - Letters tried after move played
  * @param {number} [cost] - Errors the move costs
  * @return {Promise<EngineStep>} - Step
  */
@@ -59,7 +59,7 @@ const fail = async (
 }
 
 /**
- * The guesser on turn ran out of time
+ * Guesser ran out of time
  * @param {SuspensTable} table - Locked table
  * @return {Promise<EngineStep>} - Step
  */
@@ -68,7 +68,7 @@ export const expireTurn = (table: SuspensTable): Promise<EngineStep> =>
   fail(table, { accountId: table.game.turnId!, kind: SuspensMoves.Timeout, value: null })
 
 /**
- * Play a letter: it fills every cell it stands in, or the figure takes a part
+ * Letter fills its cells
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
  * @param {Record<string, unknown>} raw - Body with the letter
@@ -121,7 +121,7 @@ export const guessLetter = (
 }
 
 /**
- * Play the whole word: right it completes the round, wrong it counts as an error
+ * Play whole word completes round
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
  * @param {Record<string, unknown>} raw - Body with the word
@@ -144,7 +144,7 @@ export const guessWord = (
   return withTable(session, async (table) => {
     const word = requireTurn(table, accountId)
     const { tx, game } = table
-    // A word of another size is a slip, not a guess
+    // Word of other size is slip
     if (entry.word.length !== word.length) {
       const message = fillPlayMessage(PLAY_ERRORS.wordSize, { count: word.length })
       throw invalidInput([{ field: 'word', message }], message)

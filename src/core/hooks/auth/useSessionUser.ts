@@ -21,6 +21,6 @@ interface SessionUserResult {
  */
 
 export const useSessionUser = (initialSession?: SessionUser | null): SessionUserResult => {
-  // Follows the server, so a refresh brings new stars & settings
+  // Follows the server
   return { data: initialSession ?? null, isLoading: false }
 }

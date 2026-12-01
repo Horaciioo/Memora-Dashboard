@@ -60,7 +60,7 @@ const SESSION_STATUS_MAP: Record<AcademySessionStatusName, AcademyOption> = {
 export const ACADEMY_SESSION_STATUS_REGISTRY = createRegistry(SESSION_STATUS_MAP)
 
 /**
- * State of a planned promotion held back by its campaign
+ * Promotion state held by campaign
  * @type {AcademyOption}
  */
 
@@ -139,7 +139,7 @@ const TRAINING_STATUS_MAP: Record<TrainingStatusName, AcademyOption> = {
 
 export const TRAINING_STATUS_REGISTRY = createRegistry(TRAINING_STATUS_MAP)
 
-// Label, colour & glyph of a block
+// Label
 interface BlockKindOption {
   label: string
   accent: string
@@ -229,7 +229,7 @@ const LEGACY_STATUS_MAP: Record<LegacyStatusName, AcademyOption> = {
 export const LEGACY_STATUS_REGISTRY = createRegistry(LEGACY_STATUS_MAP)
 
 /**
- * Outcome of a live for a junior as it reads on screen
+ * Junior live outcome on screen
  * @typedef {Object} PresenceOutcomeOption
  * @property {string} label - Display label
  * @property {Tone} tone - Colour

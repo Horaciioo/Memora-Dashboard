@@ -10,8 +10,8 @@ export interface PlayAdminCellProps {
 }
 
 /**
- * Gesture of a player file & its note, on its own raised box
- * @param {PlayAdminCellProps} props - Label, note & handler
+ * Player file gesture & note
+ * @param {PlayAdminCellProps} props - Label
  * @return {JSX.Element}
  */
 

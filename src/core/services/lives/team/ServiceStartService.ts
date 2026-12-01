@@ -17,8 +17,8 @@ const MINUTE_MS = 60_000
 const openLive: Prisma.LiveWhereInput = { status: { in: [...OPEN_LIVE_STATUSES] } }
 
 /**
- * Tell every member who said they come that their service is about to begin
- * @return {Promise<void>} - Pinged, once per member & live
+ * Tell members service starts soon
+ * @return {Promise<void>} - Pinged
  */
 
 export const runServiceStartSweep = async (): Promise<void> => {
@@ -38,7 +38,7 @@ export const runServiceStartSweep = async (): Promise<void> => {
       },
     })
 
-    // The hours the member gave open their service, the live's start otherwise
+    // Hours given open member service
     const due = rows.filter((row) => {
       const start = (row.availableFrom ?? row.event.startsAt).getTime()
 
@@ -46,7 +46,7 @@ export const runServiceStartSweep = async (): Promise<void> => {
     })
     if (due.length === 0) return
 
-    // One push per member & live, whatever the number of sweeps
+    // One push per member & live
     const told = await prisma.notification.findMany({
       where: {
         kind: NOTIFICATION_KINDS.ids.ServiceStarting,
@@ -78,7 +78,7 @@ export const runServiceStartSweep = async (): Promise<void> => {
       })
     }
 
-    // A junior in a running session sees their live count move as they begin
+    // Junior sees live count move
     await syncJuniorLives(fresh.map((row) => row.accountId))
   } catch (error) {
     logger.warn('[lives] service start sweep failed', error)

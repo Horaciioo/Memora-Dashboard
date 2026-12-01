@@ -2,7 +2,7 @@ import { LIVE_REPORT_COPY } from '@/declarations/lives/moderation'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
 
 /**
- * White on blue tag of someone called in as reinforcement
+ * White on blue reinforcement tag
  * @return {JSX.Element}
  */
 

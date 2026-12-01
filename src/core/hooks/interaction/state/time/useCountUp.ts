@@ -6,7 +6,7 @@ import { GESTURE_SETTINGS } from '@/declarations/configurations/settings'
 import { prefersReducedMotion } from '@/utils/motion'
 
 /**
- * Counts a number up from zero to its target
+ * Count number up from zero
  * @param {number} target - Value the count settles on
  * @return {number} - Value to render now
  */

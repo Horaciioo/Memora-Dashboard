@@ -2,7 +2,7 @@ import { boosted, slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * La Montée et la descente: a hill & a dip, each with a plate & a bumper, one plaza
+ * La Montée hill & dip
  * @return {GolfHoleLayout} - Hole
  */
 

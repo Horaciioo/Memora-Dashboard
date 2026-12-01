@@ -26,10 +26,10 @@ export type ArgType = (typeof ARG_TYPES)[number]
  * @property {string} name - Argument name
  * @property {ArgType} type - Value kind
  * @property {boolean} [required] - Must be given
- * @property {number} [min] - Lowest integer, shortest string
- * @property {number} [max] - Highest integer, longest string
+ * @property {number} [min] - Lowest integer
+ * @property {number} [max] - Highest integer
  * @property {readonly string[]} [values] - Allowed enum values
- * @property {string} [entity] - Argument naming the entity a field or pairs belong to
+ * @property {string} [entity] - Argument naming entity of field
  * @property {boolean} [links] - Pairs may also set foreign keys
  * @property {string | number | boolean} [fallback] - Value when absent
  */
@@ -47,11 +47,11 @@ export interface ArgSpec {
 }
 
 /**
- * Column of an entity as an argument sees it
+ * Column of entity as argument sees
  * @typedef {Object} ColumnInfo
  * @property {string} type - Prisma scalar or enum name
  * @property {boolean} editable - A command may set it
- * @property {boolean} [linkable] - A foreign key a creation may set
+ * @property {boolean} [linkable] - Foreign key a creation may set
  * @property {readonly string[]} [enumValues] - Values when an enum
  */
 
@@ -63,7 +63,7 @@ export interface ColumnInfo {
 }
 
 /**
- * What an argument may be checked against
+ * What argument is checked against
  * @typedef {Object} ArgContext
  * @property {(key: string) => boolean} hasEntity - Entity is exposed
  * @property {(entity: string) => Record<string, ColumnInfo> | null} columnsOf - Columns of an exposed entity
@@ -82,7 +82,7 @@ export type ArgResult =
 // Identifier shapes
 const ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/
 
-// 1h30m, 45s, 2d
+// 1h30m
 const DURATION_PATTERN = /^(\d+)([smhd])$/
 
 const DURATION_SECONDS: Record<string, number> = { s: 1, m: 60, h: 3600, d: 86400 }
@@ -100,7 +100,7 @@ export const parseDuration = (raw: string): number | null => {
 }
 
 /**
- * Convert a text to the Prisma type of a column
+ * Convert text to column Prisma type
  * @param {ColumnInfo} column - Column description
  * @param {string} raw - Typed value
  * @return {{ value: ArgValue } | { error: string }} - Converted value or reason
@@ -225,7 +225,7 @@ const checkField = (
 }
 
 /**
- * Convert every field,value pair of a repeated argument
+ * Convert field value pairs of argument
  * @param {ArgSpec} spec - Declared argument
  * @param {string[]} raws - Typed pairs
  * @param {Record<string, ArgValue>} done - Values already read
@@ -260,7 +260,7 @@ const checkPairs = (
 }
 
 /**
- * Validate typed arguments, unknown ones are refused
+ * Validate typed arguments
  * @param {ArgSpec[]} specs - Declared arguments
  * @param {ParsedArgs} args - Typed arguments
  * @param {ArgContext} context - Entity lookups
@@ -282,7 +282,7 @@ export const validateArgs = (
     if (!specs.some((spec) => spec.name === name)) errors[name] = 'argument inconnu'
   }
 
-  // Entities first so fields can lean on them
+  // Entities first for fields
   const ordered = [
     ...specs.filter((spec) => spec.type === 'entity'),
     ...specs.filter((spec) => spec.type !== 'entity'),
@@ -297,7 +297,7 @@ export const validateArgs = (
       continue
     }
 
-    // Path variables count as entities for fields & pairs
+    // Path variables count as entities
     const checked = checkOne(spec, raw, { ...params, ...values }, context)
     if ('error' in checked) errors[spec.name] = checked.error
     else values[spec.name] = checked.value

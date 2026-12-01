@@ -13,7 +13,7 @@ export const FAVORITE_LIMIT = 3
  */
 
 export const HOME_FAVORITES = {
-  // Paths kept in the browser, some may not resolve to a page
+  // Paths kept in the browser
   kept: 20,
 } as const
 

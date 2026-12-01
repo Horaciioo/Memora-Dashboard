@@ -24,7 +24,7 @@ const reach = (state: ConcordatState, first: number, second: number): number => 
 }
 
 /**
- * Health of a warship in hit points
+ * Warship health in hit points
  * @param {ConcordatShip} ship - Warship
  * @return {number} - Hit points
  */
@@ -32,7 +32,7 @@ const reach = (state: ConcordatState, first: number, second: number): number => 
 export const hpOf = (ship: ConcordatShip): number => ship.hp ?? navy.warHp
 
 /**
- * Credit a kill to a warship, every few kills it gains a rank that hits harder
+ * Credit a kill to a warship
  * @param {ConcordatShip} ship - Warship
  * @return {void}
  */
@@ -42,7 +42,7 @@ export const addKill = (ship: ConcordatShip): void => {
   ship.vet = Math.min(navy.vetMax, Math.floor(ship.kills / navy.vetKills))
 }
 
-// Nearest working port of the ship's nation within docking reach
+// Nearest working port within docking reach
 const dockOf = (state: ConcordatState, ship: ConcordatShip) =>
   state.buildings
     .filter(
@@ -54,7 +54,7 @@ const dockOf = (state: ConcordatState, ship: ConcordatShip) =>
     )
     .at(0)
 
-// A damaged warship turns for its home port, or any port of its nation
+// Damaged warship turns for home port
 const headHome = (state: ConcordatState, ship: ConcordatShip): void => {
   const home = state.buildings.find(
     (building) =>
@@ -92,7 +92,7 @@ const targetOf = (state: ConcordatState, ship: ConcordatShip): ConcordatShip | n
   return best
 }
 
-// Land tile of a nation at open war within gun range, the nearest one
+// Nation land tile at war
 const shoreTargetOf = (state: ConcordatState, ship: ConcordatShip): number => {
   const { width, height } = state.map
   const x = ship.tile % width
@@ -124,7 +124,7 @@ const shoreTargetOf = (state: ConcordatState, ship: ConcordatShip): number => {
   return best
 }
 
-// A broadside on a hostile coast: the defenders lose troops
+// Broadside on hostile coast loses troops
 const bombard = (state: ConcordatState, ship: ConcordatShip): boolean => {
   const tile = shoreTargetOf(state, ship)
   if (tile < 0) return false
@@ -141,7 +141,7 @@ const bombard = (state: ConcordatState, ship: ConcordatShip): boolean => {
 }
 
 /**
- * Warships once a second: heal at the dock, run home when hurt, shell the nearest enemy warship, else a hostile coast
+ * Warships each second heal & shell
  * @param {ConcordatState} state - Game
  * @return {void}
  */
@@ -153,7 +153,7 @@ export const runWarships = (state: ConcordatState): void => {
   for (const ship of state.ships) {
     if (ship.kind !== ConcordatShipKinds.War || sunk.includes(ship)) continue
 
-    // Healing in port, back to sea once nearly whole
+    // Healing in port
     if (dockOf(state, ship) && hpOf(ship) < navy.warHp) {
       ship.hp = Math.min(navy.warHp, hpOf(ship) + navy.healPerSecond * state.speed)
       state.isSystemsDirty = true

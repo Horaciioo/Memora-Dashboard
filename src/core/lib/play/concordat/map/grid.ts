@@ -45,7 +45,7 @@ export const distanceBetween = (first: number, second: number, width: number): n
 }
 
 /**
- * Connected groups of tiles that share a flag
+ * Connected tile groups sharing flag
  * @param {Uint8Array} mask - Non-zero tiles belong
  * @param {number} width - Map width
  * @param {number} height - Map height

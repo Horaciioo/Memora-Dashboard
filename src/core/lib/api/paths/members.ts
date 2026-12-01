@@ -88,7 +88,6 @@ export const MEMBERS_ROUTES = {
    */
 
   memberAccess: (id: string) => `/api/members/${id}/access`,
-  // Departures
   /**
    * Departure path
    * @param id - Entity ID

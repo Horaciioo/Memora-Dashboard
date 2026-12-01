@@ -11,7 +11,7 @@ import type { CommentView } from '@/types/content/comments'
 import type { FormValues } from '@/types/content/forms'
 
 /**
- * Read the remarks of a session, newest last
+ * Read the remarks of a session
  * @param {string} sessionId - Session identifier
  * @return {Promise<CommentView[]>} - Remarks
  */
@@ -27,7 +27,7 @@ const readComments = async (sessionId: string): Promise<CommentView[]> => {
 }
 
 /**
- * Remarks of a session after a write
+ * Remarks of session after write
  * @typedef {Object} SessionCommentResult
  * @property {CommentView[]} comments - Remarks of the session
  * @property {string} subject - Name of the session
@@ -63,7 +63,7 @@ export const addSessionComment = async (
 }
 
 /**
- * Drop a remark left on a session
+ * Drop remark left on session
  * @param {string} id - Comment identifier
  * @param {AccessScope} scope - Perimeter
  * @return {Promise<CommentView[]>} - Remarks left
@@ -79,7 +79,7 @@ export const removeSessionComment = async (
   })
   if (!row?.sessionId) throw notFound()
 
-  // A remark follows the reach of its session
+  // Remark follows its session reach
   await reachableSession(row.sessionId, scope)
   await prisma.recruitmentComment.delete({ where: { id } })
 

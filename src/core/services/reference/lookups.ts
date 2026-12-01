@@ -8,7 +8,7 @@ import { GONE_MEMBER_STATUSES } from '@/utils/constants/access/hierarchy'
 import type { Account, Division, JobFunction, Priority, Youtuber } from '@prisma/client'
 
 /**
- * Read the functions a member can be given
+ * Read functions member can get
  * @return {Promise<JobFunction[]>} - Active functions
  */
 
@@ -17,7 +17,7 @@ export const activeFunctions = cache(async (): Promise<JobFunction[]> =>
 )
 
 /**
- * Read the creators still being worked for
+ * Read creators still worked for
  * @return {Promise<Youtuber[]>} - Active creators
  */
 

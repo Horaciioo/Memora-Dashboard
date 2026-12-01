@@ -7,7 +7,7 @@ export interface WelcomeSealProps {
 }
 
 /**
- * The check drawn once the file is confirmed, then the welcome in the session
+ * Check drawn when confirmed
  * @param {string} sessionName - Promotion joined
  * @return {JSX.Element}
  */

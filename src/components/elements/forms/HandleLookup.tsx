@@ -15,7 +15,7 @@ import { cn } from '@/utils/classnames'
 export interface HandleLookupProps {
   network: string
   handle: string
-  // Called with the handle of the account picked from the list
+  // Called with picked account handle
   onPick: (handle: string) => void
 }
 
@@ -27,7 +27,7 @@ const VERDICT_LOOK = {
 } as const
 
 /**
- * Whether a typed handle exists on its network
+ * Whether a handle exists on network
  * @param {string} network - Network identifier
  * @param {string} handle - Typed handle
  * @param {(handle: string) => void} onPick - Called with the account picked
@@ -68,7 +68,7 @@ export const HandleLookup = ({ network, handle, onPick }: HandleLookupProps) => 
 
   const { verdict, matches } = result.answer
 
-  // Accounts found are chosen by a click
+  // Accounts found picked by click
   if (verdict === 'found' && matches.length > 0) {
     return (
       <ul className={HANDLE_LOOKUP_STYLES.list} aria-live="polite">

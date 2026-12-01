@@ -14,13 +14,13 @@ const UNBAN_HANDLING: PermissionName[] = [
 const UNBAN_ALL: PermissionName[] = [...UNBAN_HANDLING, Permissions.UnbanManage]
 
 /**
- * One batch of permissions landing on an existing database
+ * One permission batch on database
  * @typedef {Object} GrantAddition
  * @property {string} key - Stable identifier
  * @property {Partial<Record<MemberRoleName, PermissionName[]>>} grants - Permissions per role
  * @property {Record<string, PermissionName[]>} [functions] - Permissions per function name
  * @property {Partial<Record<MemberRoleName, PermissionName[]>>} [revokes] - Role permissions taken back
- * @property {Record<string, PermissionName[]>} [functionRevokes] - Function permissions taken back per function name
+ * @property {Record<string, PermissionName[]>} [functionRevokes] - Function permissions taken back
  * @property {Record<string, PermissionName[]>} [denies] - Permissions refused per function name
  * @property {Partial<Record<MemberRoleName, PermissionName[]>>} [roleDenies] - Permissions refused per role
  */
@@ -42,7 +42,7 @@ export interface GrantAddition {
 
 export const GRANT_ADDITIONS: readonly GrantAddition[] = [
   { key: 'initial-role-presets', grants: ROLE_PRESETS },
-  // Databases born before the level carry no row for it
+  // Old databases lack the row
   {
     key: 'employee-role',
     grants: { [MemberRoles.Employe]: ROLE_PRESETS[MemberRoles.Employe] },
@@ -62,7 +62,7 @@ export const GRANT_ADDITIONS: readonly GrantAddition[] = [
         Permissions.MeetingContentRead,
         Permissions.WorkLogRead,
       ],
-      // Floor role writes announcements & tasks, inside the projects naming them
+      // Floor role writes announcements & tasks
       [MemberRoles.Moderateur]: [Permissions.CommunicationWrite],
     },
   },
@@ -151,7 +151,7 @@ export const GRANT_ADDITIONS: readonly GrantAddition[] = [
       [MemberRoles.Responsable]: [Permissions.LiveModeSubscribers],
       [MemberRoles.Moderateur]: [Permissions.LiveModeSlow],
     },
-    // The Junior stands on the floor but never touches the modes
+    // Junior on floor never touches modes
     roleDenies: { [MemberRoles.Junior]: [Permissions.LiveModeSlow, Permissions.LiveTerms] },
   },
   {
@@ -207,13 +207,13 @@ export const GRANT_ADDITIONS: readonly GrantAddition[] = [
   {
     key: 'floor-work-read-only',
     grants: {},
-    // Moderators read their work, never change it
+    // Moderators read their work
     revokes: { [MemberRoles.Moderateur]: [Permissions.TaskCreate, Permissions.TaskUpdate] },
   },
   {
     key: 'communications-leads-only',
     grants: {},
-    // Announcements belong to the lead, the floor never reads them
+    // Announcements belong to the lead
     revokes: {
       [MemberRoles.Moderateur]: [Permissions.CommunicationRead, Permissions.CommunicationWrite],
     },
@@ -221,7 +221,7 @@ export const GRANT_ADDITIONS: readonly GrantAddition[] = [
   {
     key: 'discord-no-live',
     grants: {},
-    // Discord moderators have no live to follow
+    // Discord moderators have no live
     denies: {
       [FunctionNames.Discord]: [
         Permissions.LiveRead,
@@ -261,7 +261,7 @@ export const GRANT_ADDITIONS: readonly GrantAddition[] = [
   {
     key: 'referents-recruiters-working-rights',
     grants: {},
-    // They do their work without any Responsable access
+    // Work without Responsable access
     functions: {
       [FunctionNames.Referents]: [
         Permissions.AcademyReviewRead,
@@ -277,25 +277,25 @@ export const GRANT_ADDITIONS: readonly GrantAddition[] = [
   {
     key: 'observers-follow-recruitments',
     grants: {},
-    // They read every session without touching it
+    // Read sessions without touching
     functions: { Observateurs: [Permissions.RecruitmentObserve] },
   },
   {
     key: 'referents-calendar-off',
     grants: {},
-    // Planning stays with the Responsables for now
+    // Planning stays with Responsables
     functionRevokes: { [FunctionNames.Referents]: [Permissions.CalendarManage] },
   },
   {
     key: 'referents-open-academy',
     grants: {},
-    // Moderators holding the function open the Academy
+    // Moderators holding function open Academy
     functions: { [FunctionNames.Referents]: [Permissions.AcademyRead] },
   },
   {
     key: 'leads-see-youtubers',
     grants: {
-      // They read the creator files & seat their teams, never touch the administration
+      // Read creator files seat teams
       [MemberRoles.Responsable]: [
         Permissions.ReferenceRead,
         Permissions.TeamRead,
@@ -330,7 +330,7 @@ export const GRANT_ADDITIONS: readonly GrantAddition[] = [
       [MemberRoles.Admin]: UNBAN_ALL,
       [MemberRoles.Responsable]: UNBAN_ALL,
     },
-    // Discord moderators run the requests, their Juniors only read
+    // Discord moderators run the requests
     functions: {
       [FunctionNames.Discord]: UNBAN_HANDLING,
       [FunctionNames.JuniorDiscord]: [Permissions.UnbanRead],
@@ -343,7 +343,7 @@ export const GRANT_ADDITIONS: readonly GrantAddition[] = [
   },
   {
     key: 'memora-play-manage',
-    // Leads steer the progression of those below
+    // Leads steer those below
     grants: {
       [MemberRoles.Admin]: [Permissions.PlayManage],
       [MemberRoles.Responsable]: [Permissions.PlayManage],
@@ -351,7 +351,7 @@ export const GRANT_ADDITIONS: readonly GrantAddition[] = [
   },
   {
     key: 'intelligence-whitelist',
-    // Everyone else comes in through the whitelist
+    // Others come through whitelist
     grants: {
       [MemberRoles.Admin]: [Permissions.IntelligenceUse],
       [MemberRoles.Responsable]: [Permissions.IntelligenceUse],

@@ -1,7 +1,7 @@
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 
 /**
- * Creator bilan: a poster, giant numbers, then a lede
+ * Creator bilan poster then lede
  * @type {Record<string, string>}
  */
 
@@ -14,14 +14,14 @@ export const CREATOR_BILAN = {
   eyebrow: 'text-xs font-bold tracking-widest uppercase opacity-80',
   name: 'text-5xl leading-none font-bold tracking-tight sm:text-7xl',
   day: 'text-lg font-semibold opacity-90',
-  // By the numbers: type does the work, hairlines split the figures
+  // Numbers do the work
   numbers:
     'overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] card-surface',
   numbersGrid: '-mt-px -ml-px grid grid-cols-2 md:grid-cols-3',
   number: 'flex flex-col gap-2 border-t border-l border-[var(--color-border)] p-6 md:p-8',
   numberValue: 'text-5xl leading-none font-bold tracking-tight tabular-nums md:text-7xl',
   numberLabel: 'text-xs font-bold tracking-wide uppercase text-[var(--color-ink)]',
-  // Story: one panel, cells split by hairlines
+  // Story one panel
   storyPanel:
     'overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] card-surface',
   storyGrid: '-mt-px -ml-px grid grid-cols-1 md:grid-cols-2',
@@ -36,22 +36,22 @@ export const CREATOR_BILAN = {
 } as const
 
 /**
- * Report of a live: figures, timeline, moderators, log
+ * Live report figures & log
  * @type {Record<string, string>}
  */
 
 export const LIVE_REPORT = {
   wrapper: 'mx-auto flex w-full max-w-7xl flex-col gap-10',
-  // Title of the bilan, the creator & the day
+  // Title of the bilan
   heading: 'text-3xl leading-tight font-bold tracking-tight md:text-4xl',
   toolbar: 'flex flex-wrap items-center justify-center gap-3 print:hidden',
   notice: 'rounded-[var(--radius-lg)] bg-[var(--color-caution-soft)] px-4 py-3 text-sm',
-  // Key figures: one framed panel, cells split by hairlines
+  // Key figures in framed panel
   figures: 'flex flex-col gap-10',
   figureGroupTitle: PROPERTY_LABEL,
   figurePanel:
     'overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] card-surface',
-  // Shifted by one hairline so the outer edge draws none
+  // Hairline shift for outer edge
   figureGrid: '-mt-px -ml-px grid',
   figureHero: 'grid-cols-1 sm:grid-cols-3',
   figureRow: 'grid-cols-2 lg:grid-cols-4',
@@ -80,7 +80,7 @@ export const LIVE_REPORT = {
   friseLegend: 'flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--color-ink-subtle)]',
   friseKey: 'inline-flex items-center gap-1.5',
   friseDot: 'h-2.5 w-2.5 rounded-full',
-  // Ranking of sanctions: one list, a hairline between people
+  // Sanction ranking one list
   rankList: 'flex flex-col divide-y divide-[var(--color-border)]',
   rankRow:
     'grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-4 first:pt-0 last:pb-0',
@@ -111,7 +111,7 @@ export const LIVE_REPORT = {
   noteItem: 'flex flex-col gap-0.5',
   noteOn: 'text-xs font-bold text-[var(--color-ink-subtle)] tabular-nums',
   noteBody: 'text-sm',
-  // Moderator picker & the page of one moderator
+  // Moderator picker & page
   picker: 'flex flex-wrap items-center justify-center gap-2',
   pick: 'inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] card-surface px-3 py-1.5 text-sm font-semibold transition-colors hover:bg-[var(--color-hover)] focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
   pickOn:
@@ -121,8 +121,7 @@ export const LIVE_REPORT = {
   detailName: 'flex flex-wrap items-center gap-3 text-3xl font-bold tracking-tight',
   detailColumns: 'grid grid-cols-1 gap-6 lg:grid-cols-2',
   tabs: 'flex justify-center',
-  // Who moderated & for how long
-  // One line per moderator: who & time on the left, their stretch on the live on the right
+  // One line per moderator
   team: 'flex flex-col divide-y divide-[var(--color-border)]',
   teamRow:
     'grid grid-cols-1 items-center gap-x-8 gap-y-3 py-5 first:pt-0 last:pb-0 md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]',
@@ -132,7 +131,7 @@ export const LIVE_REPORT = {
   teamText: 'flex min-w-0 flex-col gap-1',
   teamWho: 'flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-lg font-bold tracking-tight',
   teamTags: 'flex flex-wrap items-center gap-x-3 gap-y-1',
-  // Track: hour lines, the hours given as a tinted zone, the time done in brand, the extra in ink
+  // Track hour lines & tinted zone
   teamTrackBox: 'flex min-w-0 flex-col gap-1',
   teamTrack:
     'relative h-9 w-full overflow-hidden rounded-[var(--radius-md)] bg-[var(--color-surface-sunken)]',
@@ -160,7 +159,7 @@ export const LIVE_REPORT = {
   reinforcementTag:
     'inline-flex shrink-0 items-center rounded-[var(--radius-sm)] bg-[var(--color-info)] px-2 py-0.5 text-micro font-bold tracking-wide text-[var(--color-on-solid)] uppercase',
   spanExtra: 'block text-xs font-semibold italic text-[var(--color-ink-subtle)]',
-  // Where someone moderated, a bare logo beside the name
+  // Where someone moderated
   origin: 'inline-flex shrink-0 items-center',
   originGlyph: 'size-4',
   // Moderators
@@ -171,7 +170,7 @@ export const LIVE_REPORT = {
   rowTrack: 'h-2.5 overflow-hidden rounded-full bg-[var(--color-border)]',
   rowFill: 'block h-full rounded-full bg-[var(--color-brand-600)]',
   rowValue: 'text-right text-sm tabular-nums',
-  // Sentence of a moderator: colours & bold on the figures
+  // Moderator sentence colours & bold
   rowSentence: 'text-base leading-relaxed',
   sentenceActive: 'font-bold',
   sentenceScreen: 'font-bold',

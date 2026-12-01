@@ -31,7 +31,7 @@ export interface LegacyBoardProps {
 }
 
 /**
- * One track as a row: who, the points against the threshold on a bar, where it stands
+ * Track row points on bar
  * @param {Object} props - Track
  * @return {JSX.Element}
  */

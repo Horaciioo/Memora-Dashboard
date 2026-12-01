@@ -12,11 +12,11 @@ export interface ScenarioPercentProps {
   onPick: (percent: number) => void
 }
 
-// Distance between two stops of the slider
+// Distance between slider stops
 const STEP = 5
 
 /**
- * Slider to move a percentage, validated by one button
+ * Slider to move a percentage
  * @param {number} value - Percentage it starts from
  * @param {number} max - Highest percentage
  * @param {(percent: number) => void} onPick - Gets the percentage chosen

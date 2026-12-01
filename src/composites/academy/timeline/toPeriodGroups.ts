@@ -11,7 +11,7 @@ import { formatDay, formatDayRange } from '@/utils/format/time/dates'
 /**
  * Days a period runs between
  * @param {PeriodView | undefined} period - Period read
- * @return {string | null} - Range, or the day it began while it is open
+ * @return {string | null} - Range
  */
 
 const datesOf = (period: PeriodView | undefined): string | null => {
@@ -25,7 +25,7 @@ const datesOf = (period: PeriodView | undefined): string | null => {
 }
 
 /**
- * Cut moments into the periods they belong to, each with its dates & standing
+ * Cut moments into periods
  * @param {T[]} moments - Moments in running order
  * @param {(moment: T) => TimelineItem} toItem - How one moment is drawn
  * @param {PeriodView[]} periods - Dated periods of the promotion

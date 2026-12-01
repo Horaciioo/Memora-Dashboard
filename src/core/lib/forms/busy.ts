@@ -17,7 +17,7 @@ const endOf = (slot: BusySlot, start: Date): Date =>
     : new Date(start.getTime() + AGENDA_SETTINGS.busyDefaultMinutes * MINUTE_MS)
 
 /**
- * Slots a date field value lands inside
+ * Slots date field value lands in
  * @param {FieldValue} value - Field value
  * @param {FieldKind} kind - Field kind
  * @param {BusySlot[]} slots - Events already held
@@ -38,7 +38,7 @@ export const busyAt = (
 
   const candidates = slots.filter((slot) => slot.refId !== ignoreId)
 
-  // A date alone holds the whole day
+  // Date alone holds whole day
   if (kind === 'date') {
     const from = startOfDay(picked).getTime()
     const to = addDays(startOfDay(picked), 1).getTime()
@@ -50,7 +50,7 @@ export const busyAt = (
     })
   }
 
-  // A time falls inside the slots it starts within
+  // Time inside its slots
   return candidates.filter((slot) => {
     const start = new Date(slot.startsAt)
 
@@ -61,7 +61,7 @@ export const busyAt = (
 }
 
 /**
- * Sentence telling what already holds the picked moment
+ * Sentence on held moment
  * @param {FieldValue} value - Field value
  * @param {FieldKind} kind - Field kind
  * @param {BusySlot[] | undefined} slots - Events already held

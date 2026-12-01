@@ -17,7 +17,7 @@ export interface WelcomeBarProps {
 }
 
 /**
- * The chat bar under the talk, it opens when Memora asks for words
+ * The chat bar under the talk
  * @param {boolean} isOpen - The person may write
  * @param {boolean} isBusy - An answer is in flight
  * @param {(text: string) => void} onSend - Words sent
@@ -27,10 +27,10 @@ export interface WelcomeBarProps {
 export const WelcomeBar = ({ isOpen, isBusy, onSend }: WelcomeBarProps) => {
   const field = useRef<HTMLTextAreaElement>(null)
   const [text, setText] = useState('')
-  // The glow ends once the pointer has been on the bar
+  // Glow ends after pointer on bar
   const [isTouched, setTouched] = useState(false)
 
-  // The bar takes the focus as it opens
+  // Bar takes focus on open
   useEffect(() => {
     if (isOpen) field.current?.focus()
   }, [isOpen])

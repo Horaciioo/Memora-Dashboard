@@ -5,7 +5,7 @@ import type { CandidateView } from '@/types/organisation/recruitment'
 import type { FieldDefinition, FieldOption } from '@/types/content/forms'
 import { fillTemplate } from '@/utils/format/text/strings'
 
-// Properties asked as a list of members
+// Properties asked as list of members
 export type SeatKind = 'recruiters' | 'observers'
 
 // Form field of each list
@@ -24,7 +24,7 @@ export const readCandidate = (id: string): Promise<CandidateView> =>
   apiGet<CandidateView>(API_ROUTES.candidate(id))
 
 /**
- * Options of one field of the candidate form
+ * Options of candidate form field
  * @param {string} id - Candidate identifier
  * @param {string} name - Field name
  * @return {Promise<FieldOption[]>} - Options
@@ -36,7 +36,7 @@ export const optionsOf = async (id: string, name: string): Promise<FieldOption[]
   )?.options ?? []
 
 /**
- * Write one change, the form replaces everything so the rest is sent back as it is
+ * Write one change
  * @param {CandidateView} candidate - Candidate before
  * @param {Record<string, unknown>} change - Values replaced
  * @return {Promise<CandidateView>} - Candidate after
@@ -74,7 +74,7 @@ export const momentOf = (instant: string): string =>
   })
 
 /**
- * Names of a list, or nobody
+ * Names of a list
  * @param {CandidateView['recruiters']} seats - Members
  * @return {string} - Names
  */

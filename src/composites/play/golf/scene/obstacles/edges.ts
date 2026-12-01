@@ -11,7 +11,7 @@ const { render } = GOLF_SETTINGS
 const { edge } = GOLF_SCENE
 
 /**
- * Straight line on the ground, outward normal
+ * Straight line on the ground
  * @typedef {Object} GolfEdgeLine
  */
 
@@ -25,19 +25,19 @@ export interface GolfEdgeLine {
 }
 
 /**
- * Rounded top of a rail, end to end
+ * Rounded top of a rail
  * @typedef {Object} GolfRailCap
  */
 
 export interface GolfRailCap {
   a: [number, number, number]
   b: [number, number, number]
-  // Rounded ends, cut ends stay flat
+  // Rounded ends
   knobs: [number, number, number][]
 }
 
 /**
- * Rounded caps over every rail, their top at the rail height
+ * Rounded caps over every rail
  * @param {GolfHole} hole - Hole
  * @return {GolfRailCap[]} - Caps
  */
@@ -51,7 +51,7 @@ export const railCaps = (hole: GolfHole): GolfRailCap[] => {
       const length = Math.hypot(wall.bx - wall.ax, wall.bz - wall.az)
       const ux = (wall.bx - wall.ax) / length
       const uz = (wall.bz - wall.az) / length
-      // Centre line of the rail, corners met in their middle
+      // Centre line of the rail
       const ends = railEnds(wall, hole.pads)
       const endA = ends.a ? half : 0
       const endB = ends.b ? half : 0
@@ -100,7 +100,7 @@ const isOnWall = (wall: GolfWall, x: number, z: number): boolean => {
 }
 
 /**
- * Four sides of a slab with their outward normal
+ * Four slab sides with normal
  * @param {GolfPad} pad - Slab
  * @return {GolfEdgeLine[]} - Sides
  */
@@ -113,7 +113,7 @@ const sidesOf = (pad: GolfPad): GolfEdgeLine[] => [
 ]
 
 /**
- * Parts of the slab sides kept by a test, merged into lines
+ * Slab sides kept by test
  * @param {GolfPad} pad - Slab
  * @param {(x: number, z: number, side: GolfEdgeLine) => boolean} keep - Test on a side point
  * @return {GolfEdgeLine[]} - Lines
@@ -153,7 +153,7 @@ const keptLines = (
 const PROBE = 0.02
 
 /**
- * Slab sides with neither rail nor neighbour: the ball can fall there
+ * Slab sides open to fall
  * @param {GolfHole} hole - Hole
  * @return {GolfEdgeLine[]} - Open lines
  */
@@ -197,7 +197,7 @@ export const sandEdges = (hole: GolfHole): GolfEdgeLine[] =>
     )
 
 /**
- * Feet of the cliffs, on the lower slab
+ * Feet of the cliffs
  * @param {GolfHole} hole - Hole
  * @return {GolfEdgeLine[]} - Lines
  */
@@ -208,7 +208,7 @@ export const cliffFeet = (hole: GolfHole): GolfEdgeLine[] =>
     .map(({ ax, az, bx, bz, nx, nz }) => ({ ax, az, bx, bz, nx, nz }))
 
 /**
- * Flat bands laid on the ground inside the given lines, across coordinate 0 at the line
+ * Flat bands inside lines
  * @param {GolfHole} hole - Hole
  * @param {GolfEdgeLine[]} lines - Lines
  * @param {number} width - Band width
@@ -218,7 +218,7 @@ export const cliffFeet = (hole: GolfHole): GolfEdgeLine[] =>
 export const edgeBands = (hole: GolfHole, lines: GolfEdgeLine[], width: number): BufferGeometry => {
   const positions: number[] = []
   const coords: number[] = []
-  // Just inside, so the floor under it is the slab's own
+  // Just inside
   const inset = 1e-3
   const at = (x: number, z: number, across: number) => {
     positions.push(x, (floorHeight(hole, x, z) ?? 0) + edge.lift, z)

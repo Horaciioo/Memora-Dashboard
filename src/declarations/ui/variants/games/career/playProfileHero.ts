@@ -1,5 +1,5 @@
 /**
- * Player profile: one tinted card, identity, gestures, figures
+ * Player profile tinted card
  * @type {Record<string, string>}
  */
 
@@ -18,7 +18,7 @@ export const PLAY_PROFILE_HERO = {
   fill: 'block h-full rounded-full bg-[var(--tier)] transition-[width] duration-700',
   xpNote:
     'flex items-baseline justify-between gap-3 text-xs font-semibold tabular-nums text-[var(--play-ink-soft)]',
-  // Gestures stacked at the right, the main key first
+  // Gestures stacked at the right
   actions: 'flex shrink-0 flex-col items-center gap-3 md:items-end',
   row: 'flex flex-wrap items-center justify-center gap-2 md:justify-end',
   link: 'px-1 text-sm font-bold text-[var(--play-ink-soft)] underline underline-offset-4 transition-colors hover:text-[var(--play-ink)] disabled:opacity-50',
@@ -30,7 +30,7 @@ export const PLAY_PROFILE_HERO = {
 } as const
 
 /**
- * Level per game: small tiles dyed in the colour of each game
+ * Level per game in game colour
  * @type {Record<string, string>}
  */
 

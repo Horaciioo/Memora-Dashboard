@@ -19,7 +19,7 @@ export const PLAY_HOME = {
   dots: 'flex items-center justify-center gap-3 @5xl:hidden',
   dot: 'size-2 rounded-full bg-play-press transition-[width,background-color] hover:bg-[var(--play-ink-faint)]',
   dotOn: 'w-6 bg-[var(--play-key)] hover:bg-[var(--play-key)]',
-  // Game tile, art edge to edge with its name over it
+  // Game tile
   card: 'group relative isolate aspect-video min-w-0 overflow-hidden rounded-2xl bg-play-shade ring-1 ring-[var(--play-line)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-[0_1.2rem_2.4rem_var(--play-drop)] hover:ring-[var(--play-on-art)]/30',
   cardArt: '-z-10 transition-transform duration-500 group-hover:scale-110',
   cardShade:
@@ -36,13 +36,13 @@ export const PLAY_HOME = {
 } as const
 
 /**
- * Own player box at the top of the friends column
+ * Own player box top of friends
  * @type {Record<string, string>}
  */
 
 export const PLAY_ME_BOX = {
   host: 'relative rounded-2xl border border-[var(--play-line)] bg-play-shade p-3',
-  // Phone header, the box stretches between the edge & the keys
+  // Phone header
   hostPhone: 'relative min-w-0 flex-1',
   root: 'flex w-full items-center gap-3 rounded-xl p-1 text-left focus-visible:outline-2 focus-visible:outline-[var(--play-key)]',
   text: 'flex min-w-0 flex-1 flex-col gap-1',
@@ -56,7 +56,7 @@ export const PLAY_ME_BOX = {
 } as const
 
 /**
- * Bell & settings keys at the right end of the top bar
+ * Bell & settings keys top right
  * @type {Record<string, string>}
  */
 
@@ -69,7 +69,7 @@ export const PLAY_ACTIVITY = {
   title:
     'shrink-0 border-b border-[var(--play-line)] px-4 py-3 text-sm font-bold text-[var(--play-ink)]',
   list: 'flex min-h-0 flex-col overflow-y-auto overscroll-contain p-2',
-  // Inset rule above every row but the first
+  // Inset rule above rows but first
   row: 'relative flex items-start gap-3 rounded-xl px-2.5 py-3 not-first:before:absolute not-first:before:inset-x-2.5 not-first:before:-top-px not-first:before:h-px not-first:before:bg-[var(--play-line)]',
   rowNew: 'bg-play-nest',
   glyph: 'grid size-9 shrink-0 place-items-center rounded-xl bg-play-lift text-[var(--play-key)]',

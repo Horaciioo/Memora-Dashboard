@@ -7,7 +7,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 /**
- * Single line control styled on the shared field tokens
+ * Single-line control on field tokens
  * @param {boolean} [invalid] - Paints the rejection border
  * @return {JSX.Element}
  */

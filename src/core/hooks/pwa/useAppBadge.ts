@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 import { useNotificationsStore } from '@/core/store/notifications'
 
 /**
- * Mirror the unread count on the home screen icon
+ * Unread count on home icon
  * @return {void}
  */
 

@@ -25,7 +25,7 @@ const ringOf = (x: number, y: number, z: number, radius: number): GolfHitboxLine
   })
 
 /**
- * Wireframe of every collider of a hole, the cup disc included
+ * Hole collider wireframe
  * @param {GolfHole} hole - Hole
  * @param {GolfHazard[]} hazards - Laid powers
  * @param {number} at - Server ms

@@ -14,17 +14,17 @@ import type { PlayNoticeView } from '@/types/games/play/notices'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Keep the member's invitations fresh: pushed by the socket, a slow poll & a read on focus
+ * Keep invitations fresh by socket
  * @return {void}
  */
 
 export const usePlayNoticeFeed = (): void => {
-  // Invitations already heard, none before the first read
+  // Invitations already heard
   const known = useRef<Set<string> | null>(null)
 
   useEffect(() => {
     let isAlive = true
-    // Reads crossing on the wire, only the latest lands
+    // Reads crossing on the wire
     let asked = 0
     const read = async () => {
       const turn = (asked += 1)
@@ -45,10 +45,10 @@ export const usePlayNoticeFeed = (): void => {
       usePlayNoticeStore.getState().receive(invites)
     }
     const onRead = () => void read()
-    // Every signal of the topic, the catch up after a drop included
+    // Every signal of the topic
     const stop = listenRealtime(PLAY_TOPICS.notices, onRead)
     onRead()
-    // A hidden tab skips the poll, focus catches up
+    // A hidden tab skips the poll
     const timer = window.setInterval(() => {
       if (!document.hidden) onRead()
     }, PLAY_INVITE_SETTINGS.pollSeconds * SECOND_MS)

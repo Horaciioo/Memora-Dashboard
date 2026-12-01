@@ -14,7 +14,7 @@ export const PATCH = createProtectedRoute({
     // Fixed in code
     if (isFixedReference(section)) throw forbidden()
 
-    // Identifiers arrive already ordered by the board
+    // Identifiers already ordered by board
     const ids = Array.isArray(raw.ids) ? raw.ids.map(String) : []
     const resource = referenceResource(section)
 

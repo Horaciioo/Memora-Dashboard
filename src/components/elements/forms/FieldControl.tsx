@@ -31,35 +31,35 @@ export interface FieldControlProps {
   disabled?: boolean
   invalid?: boolean
   describedBy?: string
-  // Long text keeps the size of its read text
+  // Long text keeps read text size
   inline?: boolean
-  // Earliest moment a date field accepts, as a wall clock
+  // Earliest moment a date field accepts
   min?: string
-  // Hour locked off, the day alone counts
+  // Hour locked off
   hoursLocked?: boolean
 }
 
-// Bucket an image field lands in when its declaration stays silent
+// Image field default bucket
 const DEFAULT_BUCKET: StorageBucket = 'files'
 
 /**
- * Moment a picked wall clock stands for in the member's zone
+ * Wall clock in the member zone
  * @param {string} text - Picked day or wall clock
- * @return {string} - Moment, or the day untouched
+ * @return {string} - Moment
  */
 
 const toMoment = (text: string): string =>
   isWallClock(text) ? wallToInstant(text).toISOString() : text
 
 /**
- * Field kinds rendered by the drawn calendar
+ * Field kinds on the drawn calendar
  * @type {string[]}
  */
 
 const DATE_KINDS = ['date', 'datetime']
 
 /**
- * Field kinds rendered by a single native input
+ * Field kinds on one native input
  * @type {string[]}
  */
 
@@ -86,7 +86,7 @@ const INPUT_TYPES: Record<string, string> = {
  * @param {(value: FieldValue) => void} onChange - Value handler
  * @param {boolean} [disabled] - Blocks the control
  * @param {boolean} [invalid] - Paints the rejection border
- * @param {string} [describedBy] - Identifier of the message describing the control
+ * @param {string} [describedBy] - Message id describing control
  * @param {boolean} [inline] - Bare long text
  * @param {string} [min] - Earliest moment a date field accepts
  * @param {boolean} [hoursLocked] - Hour of a date field frozen
@@ -336,7 +336,7 @@ export const FieldControl = ({
       onChange={(event) => {
         const next = event.target.value
 
-        // Numbers land as numbers so the parser never re-reads a string
+        // Numbers stay numbers for the parser
         if (field.kind === 'number') {
           onChange(next === '' ? null : Number(next))
           return

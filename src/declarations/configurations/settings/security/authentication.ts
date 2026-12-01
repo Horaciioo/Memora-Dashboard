@@ -43,7 +43,7 @@ export const AUTH_SETTINGS = {
     min: 1,
     max: 336,
   }),
-  // Pseudonyms asked before a responsable is called
+  // Pseudonyms asked before responsable
   identityAttempts: readInteger(authentication.identityAttempts, {
     path: 'system/authentication.identityAttempts',
     fallback: 2,

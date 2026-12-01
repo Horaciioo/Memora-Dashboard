@@ -16,7 +16,7 @@ import type { PlayBotStrategy } from '@/types/games/play/bots'
 import { NavalPhases, NavalWeapons } from '@/utils/constants/games/naval'
 
 /**
- * What a bot knows about one enemy sea
+ * What bot knows of enemy sea
  * @param {NavalBoardView} board - Board seen by the bot
  * @param {number} matchIndex - Match
  * @param {number} target - Target captain
@@ -61,7 +61,7 @@ const knowledgeOf = (board: NavalBoardView, matchIndex: number, target: number):
 }
 
 /**
- * Naval bot: lays a fleet, then fires
+ * Naval bot lays fleet
  * @type {PlayBotStrategy}
  */
 
@@ -86,14 +86,14 @@ export const NAVAL_BOT: PlayBotStrategy = {
       }
     }
 
-    // Battle, only on its own turn
+    // Battle
     const match = board.matches.find((entry) => entry.status === 'LIVE' && entry.turn === me)
     if (!match) return null
     const matchIndex = board.matches.indexOf(match)
     const enemies = match.fighters.filter((index) => index !== me && !board.players[index].isOut)
     if (!enemies.length) return null
 
-    // Enemy with a wound first, else the fewest ships
+    // Enemy with a wound first
     const known = enemies.map((target) => ({
       target,
       knowledge: knowledgeOf(board, matchIndex, target),

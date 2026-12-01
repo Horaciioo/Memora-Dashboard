@@ -7,8 +7,8 @@ import type { AccessCategoryName, MemberRoleName } from '@/utils/constants/acces
  * @typedef {Object} AccessCategoryOption
  * @property {string} label - Heading of the rail section
  * @property {number} position - Display order
- * @property {MemberRoleName} tier - Hierarchy level the functions of the section sit at
- * @property {MemberRoleName} [role] - Hierarchy level shown as the base row of the section
+ * @property {MemberRoleName} tier - Level the functions sit at
+ * @property {MemberRoleName} [role] - Level shown as the base row
  */
 
 interface AccessCategoryOption {
@@ -77,7 +77,7 @@ export const ACCESS_CATEGORY_ORDER: AccessCategoryName[] = ACCESS_CATEGORY_REGIS
   )
 
 /**
- * Category heading a hierarchy level sits under
+ * Category a level sits under
  * @param {MemberRoleName} role - Hierarchy level
  * @return {AccessCategoryName} - Category holding it
  */
@@ -87,7 +87,7 @@ export const categoryOfRole = (role: MemberRoleName): AccessCategoryName =>
   AccessCategories.Moderation
 
 /**
- * Hierarchy level the functions of one category sit at
+ * Hierarchy level of a category
  * @param {AccessCategoryName} category - Category key
  * @return {MemberRoleName} - Hierarchy level
  */
@@ -96,7 +96,7 @@ export const tierOfCategory = (category: AccessCategoryName): MemberRoleName =>
   ACCESS_CATEGORY_REGISTRY.get(category).tier
 
 /**
- * Fallback category when a raw value is not a known one
+ * Fallback category for unknown value
  * @param {string} value - Raw category
  * @return {AccessCategoryName} - Known category
  */

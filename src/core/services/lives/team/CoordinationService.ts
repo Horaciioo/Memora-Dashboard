@@ -13,7 +13,7 @@ import { CoordinationStatuses, OPEN_LIVE_STATUSES } from '@/utils/constants/live
 import type { LiveStatusName } from '@/utils/constants/live/lives'
 
 /**
- * Answer of a member asked to coordinate
+ * Member answer to coordinate
  * @typedef {Object} CoordinationAnswer
  * @property {boolean} accept - Agrees to coordinate
  * @property {Date | null} startsAt - Agreed window start
@@ -26,7 +26,7 @@ export interface CoordinationAnswer {
   endsAt: Date | null
 }
 
-// Notification text is fixed server-side, so it reads in the team's zone
+// Notification text is fixed server-side
 const clock = (date: Date): string =>
   date.toLocaleTimeString('fr-FR', {
     hour: '2-digit',
@@ -37,7 +37,7 @@ const clock = (date: Date): string =>
 /**
  * Wording of the stretches left uncovered
  * @param {{ from: Date, to: Date }[]} gaps - Uncovered stretches
- * @return {string} - "de 20:00 à 21:00, de ..."
+ * @return {string} - Text of time range
  */
 
 const gapLabel = (gaps: { from: Date; to: Date }[]): string =>
@@ -92,7 +92,7 @@ export const myCoordinationRequests = async (accountId: string): Promise<Coordin
 }
 
 /**
- * Record a member's answer, then tell who must know about any hole left in the live
+ * Record a member's answer
  * @param {string} liveId - Live
  * @param {string} accountId - Member answering
  * @param {CoordinationAnswer} answer - Their answer
@@ -136,7 +136,7 @@ export const answerCoordination = async (
   const seats = await prisma.liveCoordination.findMany({ where: { liveId } })
   const gaps = coordinationGaps(live.plannedStartAt, live.plannedEndAt, seats)
 
-  // Responsables learn the answer, coordinators learn what is still missing
+  // Responsables learn the answer
   const anchors = await readAnchors(live.youtuberId)
   const audience = [live.announcedById, ...anchors.map((anchor) => anchor.accountId)]
   await notify({

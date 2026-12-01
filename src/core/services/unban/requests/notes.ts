@@ -6,7 +6,7 @@ import { scopedWhere } from '@/core/services/auth/ScopeService'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 
 /**
- * Refuse a request outside the perimeter, as if it did not exist
+ * Refuse a request outside the perimeter
  * @param {string} id - Request identifier
  * @param {AccessScope} scope - Creator perimeter
  * @return {Promise<void>} - Throws when hidden

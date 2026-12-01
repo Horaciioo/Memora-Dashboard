@@ -13,7 +13,7 @@ import { SECOND_MS } from '@/utils/constants/time'
 /**
  * Who stands in a game's room
  * @typedef {Object} PlayCrowd
- * @property {PlayFace[]} spectators - Watching, by name
+ * @property {PlayFace[]} spectators - Watching
  * @property {Set<string>} away - Seated without a socket
  * @property {boolean} isLost - This tab lost its socket
  */
@@ -28,11 +28,11 @@ export interface PlayCrowd {
 const isClosedOnServer = () => false
 
 /**
- * Live stands of a game: the page render first, then the room's presence
+ * Live game stands page render
  * @param {string} sessionId - Game
  * @param {PlayFace[]} players - Seated
  * @param {PlayFace[]} rendered - Spectators of the page render
- * @return {PlayCrowd} - Spectators, absent players, link state
+ * @return {PlayCrowd} - Spectators
  */
 
 export const usePlayCrowd = (
@@ -46,7 +46,7 @@ export const usePlayCrowd = (
   const [isSilent, setSilent] = useState(false)
   const [confirmed, setConfirmed] = useState('')
 
-  // Missing seats, bots & this tab aside
+  // Missing seats
   const absentKey = useMemo(() => {
     if (!isReady) return ''
     const online = new Set(

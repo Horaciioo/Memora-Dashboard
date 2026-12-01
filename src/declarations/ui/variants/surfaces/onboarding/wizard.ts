@@ -1,7 +1,7 @@
 import { NEST_QUOTE } from '@/declarations/ui/nest'
 
 /**
- * Wizard styles — a progress header
+ * Wizard styles progress header
  * @type {Record<string, string>}
  */
 
@@ -17,7 +17,7 @@ export const WIZARD_STYLES = {
 } as const
 
 /**
- * Public integration form styles — a standing creator banner
+ * Public integration form styles
  * @type {Record<string, string>}
  */
 
@@ -27,7 +27,7 @@ export const ONBOARDING_STYLES = {
   banner:
     'relative isolate flex h-56 flex-col justify-between overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-surface-sunken)] p-6 sm:h-72 lg:sticky lg:top-2 lg:h-[calc(100dvh-1rem)] lg:p-8',
   bannerImage: 'absolute inset-0 -z-20 h-full w-full object-cover',
-  // The scrim is what makes the title legible whatever the picture underneath
+  // Scrim keeps title legible
   bannerScrim:
     'absolute inset-0 -z-10 bg-gradient-to-t from-[var(--color-media-shade)]/85 via-[var(--color-media-shade)]/45 to-[var(--color-media-shade)]/20',
   bannerMark: 'w-28 opacity-90 brightness-0 invert lg:w-32',
@@ -60,7 +60,7 @@ export const ONBOARDING_STYLES = {
 } as const
 
 /**
- * Controls of the timeline step that hands out the integration form
+ * Timeline step handing out the form
  * @type {Record<string, string>}
  */
 

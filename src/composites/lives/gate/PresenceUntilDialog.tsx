@@ -17,7 +17,7 @@ export interface PresenceUntilDialogProps {
 }
 
 /**
- * Asks until when a member moderates, they start on arriving
+ * Asks until when a member moderates
  * @param {string} initial - Wall clock first shown
  * @param {(until: string) => void} onConfirm - ISO instant picked
  * @param {() => void} onClose - Dismiss handler

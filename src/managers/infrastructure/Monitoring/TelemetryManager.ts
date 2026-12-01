@@ -145,7 +145,7 @@ export default class TelemetryManager {
     }
 
     try {
-      // Lazy import to keep msgpack out of routes
+      // Lazy msgpack import
       const { Logtail } = await import('@logtail/node')
 
       this._logtail = new Logtail(config.sourceKey, {

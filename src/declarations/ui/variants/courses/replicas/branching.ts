@@ -12,7 +12,7 @@ export const COMPARE_RUNS = {
     'group relative flex flex-col gap-2 rounded-[var(--radius-xl)] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-focus)]',
   thumbFrame:
     'pointer-events-none relative block h-40 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] shadow-[var(--shadow-sm)] transition-transform group-hover:-translate-y-0.5',
-  // The replica drawn small inside a thumbnail
+  // Small replica inside thumbnail
   thumbScale: 'block w-[300%] origin-top-left scale-[0.3333]',
   thumbOpen: 'ring-2 ring-[var(--color-pick)]',
   thumbLabel: 'block text-center font-bold',

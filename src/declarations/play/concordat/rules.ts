@@ -1,6 +1,6 @@
 import concordat from '@/declarations/play/concordat/file'
 
-// Every number must be finite & positive or zero
+// Numbers finite & positive
 const assertNumbers = (node: unknown, path: string): void => {
   if (typeof node === 'number') {
     if (!Number.isFinite(node) || node < 0) throw new Error(`Invalid config ${path}`)

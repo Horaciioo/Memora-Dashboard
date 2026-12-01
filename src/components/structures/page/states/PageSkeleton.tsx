@@ -19,7 +19,7 @@ export interface PageSkeletonProps {
   bare?: boolean
 }
 
-// Stand-in for a titled box of the real page
+// Stand-in for a titled box
 const Box = ({ rows = 3, shape = 'row' }: { rows?: number; shape?: SkeletonShape }) => (
   <div className={PAGE_SKELETON.box}>
     <Skeleton shape="line" className="h-5 w-40" />
@@ -27,7 +27,7 @@ const Box = ({ rows = 3, shape = 'row' }: { rows?: number; shape?: SkeletonShape
   </div>
 )
 
-// Stand-in for a titled group of tiles
+// Stand-in for titled tiles group
 const Group = ({ tiles = 6, wide }: { tiles?: number; wide?: boolean }) => (
   <div className={PAGE_SKELETON.group}>
     <div className={PAGE_SKELETON.groupHead}>
@@ -151,8 +151,7 @@ const BannerSkeleton = () => (
 )
 
 /**
- * Route-level skeleton: the banner then the whole page it stands in for, so nothing
- * jumps once the data lands
+ * Route skeleton with banner
  * @param {PageSkeletonLayout} [layout] - Page family to echo
  * @param {PageSkeletonBlock[]} [blocks] - Hand-picked stack replacing the layout
  * @param {boolean} [bare] - Leaves the banner out

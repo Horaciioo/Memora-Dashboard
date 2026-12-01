@@ -8,7 +8,7 @@ import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import { ROUTES } from '@/declarations/navigation'
 
 /**
- * Tell the last release note, only the lines the member may read
+ * Tell the last release note
  * @type {Resolver}
  */
 

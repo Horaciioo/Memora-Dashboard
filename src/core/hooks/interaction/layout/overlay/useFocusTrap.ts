@@ -12,7 +12,7 @@ const FOCUSABLE =
 const opened: symbol[] = []
 
 /**
- * Keep focus inside an overlay & give it back on close
+ * Keep focus in overlay then return
  * @param {boolean} active - Trap is on
  * @param {() => void} onDismiss - Escape handler
  * @return {RefObject<HTMLDivElement | null>} - Ref of the trapped container
@@ -24,7 +24,7 @@ export const useFocusTrap = (
 ): RefObject<HTMLDivElement | null> => {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const restoreRef = useRef<HTMLElement | null>(null)
-  // Latest handler, so a new callback never re-runs the trap
+  // Latest handler
   const dismissRef = useRef(onDismiss)
 
   useEffect(() => {
@@ -34,7 +34,7 @@ export const useFocusTrap = (
   useEffect(() => {
     if (!active) return
 
-    // Remember the trigger so focus goes back to it
+    // Trigger remembered for focus return
     restoreRef.current = document.activeElement as HTMLElement | null
 
     // Claim the keyboard
@@ -42,9 +42,9 @@ export const useFocusTrap = (
     opened.push(token)
 
     const container = containerRef.current
-    // A finger never gets the keyboard unasked, so a field is not the first thing focused
+    // Finger never gets keyboard unasked
     const candidates = [...(container?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])]
-    // A marked field wins on a pointer device
+    // Marked field wins on pointer device
     const marked = candidates.find((element) => element.hasAttribute('data-autofocus'))
     const first = isTouchDevice()
       ? candidates.find((element) => !isTextEntry(element))
@@ -62,7 +62,7 @@ export const useFocusTrap = (
 
       if (event.key !== 'Tab' || !container) return
 
-      // Cycle within the container instead of leaving it
+      // Cycle within container not leaving it
       const focusable = [...container.querySelectorAll<HTMLElement>(FOCUSABLE)]
       if (focusable.length === 0) return
 

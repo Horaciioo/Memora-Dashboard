@@ -14,7 +14,7 @@ export interface PlayGroupMemberView {
 }
 
 /**
- * Game a member would like to play
+ * Game a member wants
  * @typedef {Object} PlayGroupProposalView
  */
 
@@ -35,7 +35,7 @@ export interface PlayGroupView {
   name: string
   isHost: boolean
   members: PlayGroupMemberView[]
-  // Called by the host, not answered yet
+  // Called by the host
   invited: { accountId: string; name: string; avatarUrl: string | null }[]
   proposals: PlayGroupProposalView[]
   messages: PlayGroupMessageView[]
@@ -43,7 +43,7 @@ export interface PlayGroupView {
 }
 
 /**
- * Quest of a group, counted over the members present at its start
+ * Quest of a group
  * @typedef {Object} PlayGroupQuestView
  */
 
@@ -56,9 +56,9 @@ export interface PlayGroupQuestView {
   xp: number
   done: number
   isDone: boolean
-  // False for someone who arrived after the start
+  // False for someone who arrived late
   isEligible: boolean
-  // When the target was reached, null while running
+  // When the target was reached
   completedAt: string | null
   feats: { accountId: string; count: number }[]
 }
@@ -72,7 +72,7 @@ export interface PlayGroupMessageView {
   id: string
   body: string
   createdAt: string
-  // Game this line invites to, with its table
+  // Game this line invites to
   game: PlayGameName | null
   sessionId: string | null
   author: { accountId: string; name: string; avatarUrl: string | null }
@@ -80,12 +80,12 @@ export interface PlayGroupMessageView {
 }
 
 /**
- * What the group did together, & what each member brought
+ * What the group did together
  * @typedef {Object} PlayGroupStatsView
  */
 
 export interface PlayGroupStatsView {
-  // Finished tables shared by two members or more
+  // Finished tables shared by two members
   together: number
   played: number
   wins: number

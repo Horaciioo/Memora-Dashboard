@@ -6,17 +6,17 @@ import { ConcordatPowers } from '@/utils/constants/games/concordat'
 
 const { hegemon } = CONCORDAT.victory
 
-// Hegemon of the game, found once a second
+// Hegemon of the game
 const found = new WeakMap<ConcordatState, { second: number; id: number }>()
 
-// Share of the land a nation must hold to be a hegemon, lower as the game ages
+// Share of land for hegemon
 const shareNeeded = (state: ConcordatState): number =>
   hegemon.share - (hegemon.share - hegemon.endShare) * rampOf(state)
 
 /**
- * The nation far ahead of everyone else, zero when none: the world turns on it
+ * Nation far ahead of rest
  * @param {ConcordatState} state - Game
- * @return {number} - Nation, zero for none
+ * @return {number} - Nation
  */
 
 export const hegemonOf = (state: ConcordatState): number => {
@@ -46,7 +46,7 @@ export const hegemonOf = (state: ConcordatState): number => {
 }
 
 /**
- * A hegemon wears down: overreach costs it calm, in proportion to its lead over the line
+ * Hegemon wears down with overreach
  * @param {ConcordatState} state - Game
  * @return {void}
  */

@@ -14,12 +14,12 @@ const { camera, freeCamera } = GOLF_SETTINGS
 export interface GolfFreeFlight {
   position: Vector3
   velocity: Vector3
-  // Held keys: x sideways, y up, z ahead
+  // Held keys x y z moves
   move: Vector3
   speed: number
-  // Share of the free view, eased both ways
+  // Share of the free view
   mix: number
-  // Flight box, map wide
+  // Flight box
   box: GolfFreeBox
 }
 
@@ -38,37 +38,37 @@ export interface GolfFreeBox {
 }
 
 /**
- * Camera & ball spots shared inside the canvas
+ * Camera & ball spots in canvas
  * @typedef {Object} GolfRig
  */
 
 export interface GolfRig {
-  // Look direction, zero toward +z
+  // Look direction
   yaw: number
   distance: number
   // Height angle above the ground
   pitch: number
   isOverview: boolean
-  // Held keys, turn & zoom
+  // Held keys
   turn: number
   zoom: number
-  // Held keys, climb
+  // Held keys
   climb: number
   // Smoothed point looked at
   target: Vector3
-  // Ball drawn spots, by player
+  // Ball drawn spots
   spots: Map<string, Vector3>
-  // Follow a ball, or fly anywhere
+  // Follow a ball
   isFree: boolean
   free: GolfFreeFlight
-  // End of hole sequence, balls flying to the next tee
+  // End of hole sequence
   stage: GolfStage | null
-  // Framing forced by the sequence, eased like the overview
+  // Framing forced by the sequence
   pin: { center: Vector3; reach: number } | null
 }
 
 /**
- * Angle from the tee toward the cup
+ * Angle from tee to cup
  * @param {GolfHole} hole - Hole
  * @return {number} - Yaw
  */
@@ -77,7 +77,7 @@ export const teeYaw = (hole: GolfHole): number =>
   Math.atan2(hole.cup[0] - hole.tee[0], hole.cup[1] - hole.tee[1])
 
 /**
- * Camera rig at the tee of a hole
+ * Camera rig at tee
  * @param {GolfHole} hole - Hole
  * @return {GolfRig} - Rig
  */
@@ -106,8 +106,8 @@ export const createRig = (hole: GolfHole): GolfRig => ({
 })
 
 /**
- * Flight box over every hole of the map, with a margin
- * @param {GolfHole['bounds'][]} rects - Holes, around the played one
+ * Flight box over map holes
+ * @param {GolfHole['bounds'][]} rects - Holes
  * @return {GolfFreeBox} - Box
  */
 
@@ -121,8 +121,8 @@ export const freeBox = (rects: GolfHole['bounds'][]): GolfFreeBox => ({
 })
 
 /**
- * Spot brought back inside the flight box
- * @param {Vector3} position - Spot, written in place
+ * Spot brought back in box
+ * @param {Vector3} position - Spot
  * @param {GolfFreeBox} box - Box
  * @return {Vector3} - Same spot
  */
@@ -144,7 +144,7 @@ export const clampFreeSpeed = (speed: number): number =>
   Math.min(freeCamera.maxSpeed, Math.max(freeCamera.minSpeed, speed))
 
 /**
- * Ahead & right of a yaw, flat on the ground
+ * Ahead & right of a yaw
  * @param {number} yaw - Look direction
  * @return {{ ahead: [number, number], right: [number, number] }} - Unit x z
  */
@@ -202,7 +202,7 @@ export const clampDistance = (distance: number): number =>
   Math.min(camera.maxDistance, Math.max(camera.minDistance, distance))
 
 /**
- * Height angle kept above the ground & below the zenith
+ * Height angle below zenith
  * @param {number} pitch - Asked angle
  * @return {number} - Bounded angle
  */

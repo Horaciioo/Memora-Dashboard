@@ -14,11 +14,11 @@ export interface PlayHistoryEntry {
   score: number
   players: number
   finishedAt: string
-  // Seconds between start & end, null when never started
+  // Seconds between start & end
   durationSeconds: number | null
-  // Everyone at the table, best rank first
+  // Everyone at the table
   table: PlayHistorySeat[]
-  // One counter of the viewer, shaped by the game
+  // One counter of the viewer
   fact: { key: string; value: number } | null
 }
 
@@ -44,6 +44,6 @@ export interface PlayHistorySeat {
 
 export interface PlayHistoryPage {
   entries: PlayHistoryEntry[]
-  // Seat id to resume after, null on the last page
+  // Seat id to resume after
   nextCursor: string | null
 }

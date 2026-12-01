@@ -3,11 +3,11 @@
 import { create } from 'zustand'
 
 /**
- * Stop & Go aim store, rivals a card may hit & the ones already picked
+ * Stop & Go aim store
  * @typedef {Object} StopGoAimStore
  * @property {string[]} aimable - Rivals in reach
  * @property {string[]} picked - Rivals marked
- * @property {((id: string) => void) | null} tap - Answer to a touch on a rival
+ * @property {((id: string) => void) | null} tap - Answer to touch on rival
  * @property {(aimable: string[], picked: string[], tap: (id: string) => void) => void} open - Start aiming
  * @property {() => void} close - Stop aiming
  */

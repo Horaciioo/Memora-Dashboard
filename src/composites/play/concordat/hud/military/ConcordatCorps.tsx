@@ -18,7 +18,7 @@ export interface ConcordatCorpsProps {
 }
 
 /**
- * Corps key, opens my engagements above the pill with a call back each
+ * Corps key
  * @param {ConcordatCorpsProps} props - Game
  * @return {JSX.Element | null}
  */

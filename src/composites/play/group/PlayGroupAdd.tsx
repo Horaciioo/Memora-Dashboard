@@ -3,7 +3,7 @@ import { PLAY_GROUP_COPY } from '@/declarations/play'
 import { PLAY_GROUP } from '@/declarations/ui/variants'
 
 /**
- * Dashed box with the same footprint as a group card, opens the creation steps
+ * Dashed box like group card
  * @param {Object} props - Handler
  * @param {() => void} props.onOpen - Open the steps
  * @return {JSX.Element}

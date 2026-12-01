@@ -13,7 +13,7 @@ const RADIUS = (SIZE - STROKE) / 2
 const LENGTH = 2 * Math.PI * RADIUS
 
 /**
- * Level of the game inside a ring that fills with the XP, through the level up when there is one
+ * Game level ring with XP
  * @param {Object} props - Standing
  * @param {PlayRewardLadder} props.ladder - Standing before & after
  * @param {string} props.caption - Word under the level

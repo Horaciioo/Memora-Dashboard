@@ -14,7 +14,7 @@ export interface ExercisePickerProps {
 }
 
 /**
- * The exercises on offer, plus a draw
+ * The exercises on offer
  * @param {ExercisePickerProps} props - Component props
  * @return {JSX.Element}
  */

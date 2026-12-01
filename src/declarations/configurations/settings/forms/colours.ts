@@ -2,7 +2,7 @@ import colours from '@/configurations/system/colours.json'
 import { readString, readStringList } from '@/declarations/configurations/readers'
 
 /**
- * Accent palette offered by the colour wheel
+ * Accent palette from colour wheel
  * @type {{ defaultAccent: string, swatches: string[] }}
  */
 

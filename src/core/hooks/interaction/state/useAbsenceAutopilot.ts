@@ -6,7 +6,7 @@ import type { AbsenceAutopilot } from '@/declarations/absences/demo'
 import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/organisation/workflow'
 
 /**
- * Gestures the autopilot makes on the declaration
+ * Autopilot gestures on declaration
  * @typedef {Object} AutopilotActions
  * @property {(day: string) => void} pickStart - First day
  * @property {(day: string) => void} pickEnd - Last day
@@ -36,8 +36,8 @@ export interface AutopilotActions {
 const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
 
 /**
- * Plays a declaration by itself, once: the days, the reason typed letter by letter, the send
- * @param {AbsenceAutopilot | undefined} script - What to play, nothing plays nothing
+ * Plays a declaration by itself
+ * @param {AbsenceAutopilot | undefined} script - What to play
  * @param {{ start: string, end: string } | null} span - Days to pick
  * @param {AutopilotActions} actions - Gestures on the declaration
  * @return {void}

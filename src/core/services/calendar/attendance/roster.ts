@@ -17,10 +17,10 @@ import { settleEventLeave } from '@/core/services/calendar/attendance/leave'
 /**
  * Read the members a roll-call convenes
  * @param {string[]} teamIds - Convened teams
- * @param {string[]} memberIds - Members named on top of the teams
+ * @param {string[]} memberIds - Members named on top of teams
  * @param {AccessScope} scope - Creator perimeter
  * @param {Date} startsAt - Start of the event
- * @param {RosterAudience} [audience] - Who is convened on top of the named members
+ * @param {RosterAudience} [audience] - Convened beyond named members
  * @return {Promise<string[]>} - Account identifiers
  */
 
@@ -32,10 +32,10 @@ export const expandRoster = async (
   audience: RosterAudience = {}
 ): Promise<string[]> => {
   const { everyone = false, youtuberId = null, responsables = false, team = null } = audience
-  // A model that always calls the roll convenes the Responsables too
+  // Roll-call model convenes Responsables too
   const includeLeadership = audience.includeLeadership ?? false
 
-  // Team members joined to the named ones
+  // Team members joined to named ones
   const fromTeams = teamIds.length
     ? await prisma.teamMember.findMany({
         where: { teamId: { in: teamIds } },
@@ -43,7 +43,7 @@ export const expandRoster = async (
       })
     : []
 
-  // A creator's whole team is convened without being named
+  // Creator team convened without naming
   const fromCreator = youtuberId
     ? await prisma.account.findMany({
         where: { youtubers: { some: { id: youtuberId } } },
@@ -51,7 +51,7 @@ export const expandRoster = async (
       })
     : []
 
-  // A team meeting convenes the team of the creator for a function, its Responsables with it
+  // Team meeting convenes creator team
   const fromFunctionTeam = team
     ? await prisma.team.findFirst({
         where: functionTeamWhere(team.youtuberId, team.functionName),
@@ -82,7 +82,7 @@ export const expandRoster = async (
   ]
   if (candidates.length === 0 && !everyone) return []
 
-  // Keep only members still around & inside the perimeter
+  // Keep members still around in perimeter
   const accounts = await prisma.account.findMany({
     where: {
       ...(everyone ? { frozenAt: null } : { id: { in: candidates } }),
@@ -100,7 +100,7 @@ export const expandRoster = async (
     select: { id: true },
   })
 
-  // A Junior Responsable in training is released from every event of their period
+  // Junior Responsable in training released
   const released = await releasedFrom(
     accounts.map((account) => account.id),
     startsAt
@@ -124,7 +124,7 @@ export const syncRoster = async (eventId: string, memberIds: string[]): Promise<
     skipDuplicates: true,
   })
 
-  // Live moderators on leave are never asked
+  // Live moderators on leave never asked
   await settleEventLeave(eventId)
 }
 
@@ -152,7 +152,7 @@ export const pruneRoster = async (eventId: string, keptIds: string[]): Promise<v
 }
 
 /**
- * Events whose roll-call asks for hours: the lives
+ * Roll-call hour lives
  * @param {string[]} eventIds - Roll-call events
  * @return {Promise<Set<string>>} - Events asking
  */
@@ -169,7 +169,7 @@ export const eventsAskingHours = async (eventIds: string[]): Promise<Set<string>
 }
 
 /**
- * Events whose live is over, their roll-call takes no more answers
+ * Events whose live is over
  * @param {string[]} eventIds - Roll-call events
  * @return {Promise<Set<string>>} - Closed events
  */
@@ -186,7 +186,7 @@ export const closedRollCalls = async (eventIds: string[]): Promise<Set<string>> 
 }
 
 /**
- * Members called in as reinforcement on the lives behind some events
+ * Members called as reinforcement
  * @param {string[]} eventIds - Roll-call events
  * @return {Promise<Map<string, Set<string>>>} - Reinforcements per event
  */
@@ -238,7 +238,7 @@ export const buildRoster = ({
   // Leadership never shows on the roll-call
   const listed = rows.filter((row) => !LEADERSHIP_ROLES.includes(row.account.role))
   const mine = (mineRow?.status as AttendanceStatusName | undefined) ?? null
-  // Only the Responsables & above read who answered what
+  // Only Responsables & above read answers
   const visible = canManage
 
   const bucket = (status: AttendanceStatusName): AttendancePerson[] =>
@@ -260,7 +260,7 @@ export const buildRoster = ({
     myHours: mineRow ? hoursOf(mineRow) : null,
     canManage,
     visible,
-    // The one running it may still correct
+    // Running one may still correct
     isClosed: isOver && !canManage,
     counts: {
       present: countOf(AttendanceStatuses.Present),
@@ -274,7 +274,7 @@ export const buildRoster = ({
 }
 
 /**
- * Load one roll-call's standings for a given viewer
+ * Roll-call standings for viewer
  * @param {string} eventId - Roll-call event
  * @param {string} viewerId - Signed-in member
  * @param {boolean} canManage - Viewer runs the roll-call
@@ -307,7 +307,7 @@ export const readRosterFor = async (
 }
 
 /**
- * Check the hours given, none when the step was skipped
+ * Check the hours given
  * @param {{ from: Date, to: Date } | null} hours - Hours given
  * @return {{ from: Date, to: Date } | null} - Hours kept
  */

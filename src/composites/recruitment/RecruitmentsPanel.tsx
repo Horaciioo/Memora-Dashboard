@@ -48,7 +48,7 @@ const periodOf = (entry: RecruitmentSummary): string | undefined => {
   return entry.opensAt ? formatDay(entry.opensAt) : undefined
 }
 
-// Left for later, nobody sits in on a session yet
+// Left for later
 const CREATION_SKIPPED = ['observerIds']
 
 export interface RecruitmentsPanelProps {
@@ -112,7 +112,7 @@ export const RecruitmentsPanel = ({
     },
   ]
 
-  // Heaviest state first, finished ones only on request
+  // Heaviest state first
   const groups: SessionTileGroup[] = STATUS_ORDER.filter(
     (status) => showFinished || !FINISHED_RECRUITMENT_STATUSES.includes(status)
   )
@@ -178,7 +178,7 @@ export const RecruitmentsPanel = ({
         issues={issues}
         isSaving={isSaving}
         onSubmit={async (values) => {
-          // Closing asks first, the rest saves as it is
+          // Closing asks first
           const isClosing =
             values.status === RecruitmentStatuses.Closed &&
             editing!.status !== RecruitmentStatuses.Closed

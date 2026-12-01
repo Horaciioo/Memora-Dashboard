@@ -27,7 +27,7 @@ export const POST = createProtectedRoute({
     })
     if (!parsed.ok) throw invalidInput(parsed.issues)
 
-    // A member without the lead writes inside a project naming them
+    // Member without lead writes in projects
     const canManage = access.can(Permissions.TaskManage)
     const projectId = typeof parsed.values.projectId === 'string' ? parsed.values.projectId : ''
     if (!canManage) {

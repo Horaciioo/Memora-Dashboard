@@ -23,7 +23,7 @@ import { BAC_BOARD } from '@/declarations/ui/variants'
 import { RESULT } from '@/declarations/ui/variants/games/play/shared'
 import { PlayGames } from '@/utils/constants/games/play'
 
-// Read again until the server has moved on, grace included
+// Reread until server moves on
 const DEADLINE_REFRESH_MS = 2500
 
 export interface BaccalaureatBoardProps {
@@ -35,7 +35,7 @@ export interface BaccalaureatBoardProps {
 }
 
 /**
- * Baccalaureat screen on the notebook sheet: countdown, writing, review table, final ranking
+ * Baccalaureat notebook screen
  * @param {BaccalaureatBoardProps} props - Board & table
  * @return {JSX.Element | null}
  */
@@ -53,7 +53,7 @@ export const BaccalaureatBoard = ({
   const { act, isSaving } = usePlayAct(sessionId)
   const { round } = board
 
-  // Next deadline of the phase on screen
+  // Next phase deadline on screen
   const deadline =
     round?.phase === BaccalaureatPhases.Countdown
       ? round.startsAt
@@ -64,7 +64,7 @@ export const BaccalaureatBoard = ({
           : null
   const left = deadline ? secondsTo(deadline, now) : null
 
-  // The server moves on at the deadline, read it again then
+  // Server moves on at deadline
   useEffect(() => {
     if (left !== 0) return
     const timer = window.setInterval(() => router.refresh(), DEADLINE_REFRESH_MS)

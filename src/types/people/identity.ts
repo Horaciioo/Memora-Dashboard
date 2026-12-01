@@ -20,7 +20,7 @@ export interface PendingSeat {
 }
 
 /**
- * What the welcome screen knows about one check
+ * What the welcome screen knows
  * @typedef {Object} IdentityCheckView
  * @property {string} id - Check identifier
  * @property {IdentityCheckStatusName} status - Where it stands
@@ -42,7 +42,7 @@ export interface IdentityCheckView {
 }
 
 /**
- * Candidate a responsable may attach an identifier to
+ * Candidate an identifier can attach to
  * @typedef {Object} IdentityCandidate
  * @property {string} id - Application identifier
  * @property {string} name - Pseudonym given at application
@@ -72,7 +72,7 @@ export interface IdentityEscalation {
 }
 
 /**
- * Identity a responsable typed, as far as Memora knows it
+ * Identity a responsable typed
  * @typedef {Object} IdentityPreview
  * @property {string} discordId - Typed identifier
  * @property {string} name - Name shown

@@ -16,9 +16,9 @@ interface PlayJoinPageProps {
 }
 
 /**
- * Invitation link: takes the seat the code opens, or says why not
+ * Invitation link takes its seat
  * @param {PlayJoinPageProps} props - Code segment
- * @return {Promise<JSX.Element>} - Page, or a redirect to the game
+ * @return {Promise<JSX.Element>} - Page
  */
 
 export default async function PlayJoinPage({ params }: PlayJoinPageProps) {

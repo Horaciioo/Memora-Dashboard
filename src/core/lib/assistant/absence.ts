@@ -7,9 +7,9 @@ import type { AssistantAbsenceMode } from '@/types/assistant'
 const ORDER = ['delete', 'edit', 'list'] as const
 
 /**
- * Way into the absence talk a sentence asks for
+ * Way into absence talk
  * @param {AssistantToken[]} tokens - Sentence words
- * @return {AssistantAbsenceMode} - Mode, creation by default
+ * @return {AssistantAbsenceMode} - Mode
  */
 
 export const readAbsenceMode = (tokens: AssistantToken[]): AssistantAbsenceMode => {

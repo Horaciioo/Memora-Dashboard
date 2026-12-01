@@ -7,11 +7,11 @@ import { PLAY_INVITE_SETTINGS } from '@/declarations/play/social/invites'
 import { NOTIFICATIONS_BEACON } from '@/declarations/ui/decor/beacons'
 
 /**
- * Where a bubble points at the bell
+ * Where bubble points at bell
  * @typedef {Object} BellSpot
  * @property {number} left - Bubble left edge
  * @property {number} tail - Tail from the left edge
- * @property {number} edge - Distance to the bell side of the window
+ * @property {number} edge - Distance to bell side
  * @property {boolean} isAbove - Bubble over the bell
  */
 
@@ -22,14 +22,14 @@ export interface BellSpot {
   isAbove: boolean
 }
 
-// Tail inset when room allows, in pixels
+// Tail inset when room allows
 const TAIL_INSET = 36
 
 /**
- * Aim at the visible notifications bell, or another beacon
+ * Aim at the visible notifications bell
  * @param {boolean} isActive - Bubble shown
  * @param {string} [beacon] - Beacon aimed at
- * @return {BellSpot | null} - Spot, null without a bell on screen
+ * @return {BellSpot | null} - Spot
  */
 
 export const useBellSpot = (

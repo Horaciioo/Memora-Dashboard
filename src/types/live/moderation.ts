@@ -2,7 +2,7 @@ import type { ModerationKind, ModerationOrigin, ModerationStatus } from '@prisma
 import type { LivePlatformName } from '@/utils/constants/live/lives'
 
 /**
- * One log line as the report page shows it
+ * Report page log line
  * @typedef {Object} LiveLogLine
  */
 
@@ -23,13 +23,13 @@ export interface LiveLogLine {
 }
 
 /**
- * Time one member moderated a live against the hours they gave
+ * Live time moderated versus hours given
  * @typedef {Object} LiveSpan
  * @property {number} seconds - Time moderated
- * @property {string} from - ISO first start, the hours given when never there
- * @property {string} to - ISO last end, the hours given when never there
+ * @property {string} from - ISO first start
+ * @property {string} to - ISO last end
  * @property {{ from: string, to: string } | null} declared - Hours given on the roll-call
- * @property {boolean} isAbsent - Gave hours & was never there during them
+ * @property {boolean} isAbsent - Gave hours but never came
  * @property {number} extraSeconds - Time moderated outside the hours given
  */
 
@@ -48,8 +48,8 @@ export interface LiveSpan {
  * @property {string} accountId - Member
  * @property {string} name - Display name
  * @property {string | null} avatar - Avatar address
- * @property {string | null} outside - Where they come from when not the Live team
- * @property {{ requestedBy: string | null } | null} reinforcement - Called in on the day, & by whom
+ * @property {string | null} outside - Origin outside the Live team
+ * @property {{ requestedBy: string | null } | null} reinforcement - Called in on the day
  */
 
 export interface LiveModTime extends LiveSpan {
@@ -66,7 +66,7 @@ export interface LiveModTime extends LiveSpan {
  * @property {string | null} creatorAvatar - Creator's avatar address
  * @property {string} title - Title of the live
  * @property {LiveSpan | null} span - Time they moderated it
- * @property {boolean} isReinforcement - They were called in on the day
+ * @property {boolean} isReinforcement - Called in on the day
  */
 
 export interface MemberLiveSummary {
@@ -87,7 +87,7 @@ export interface MemberLiveSummary {
 /**
  * Moderation side of a member's file
  * @typedef {Object} MemberModerationView
- * @property {number} windowSeconds - Time spent in the Mod View over the window
+ * @property {number} windowSeconds - Time spent in Mod View
  * @property {number} windowActiveSeconds - Time actually acting over the window
  * @property {number} windowLives - Lives joined over the window
  * @property {MemberLiveSummary[]} lives - Latest lives

@@ -6,7 +6,7 @@
 export type AgendaSpan = 'day' | 'week'
 
 /**
- * One kind of fact a member can ask for alone
+ * Fact a member can request
  * @type {'tasks' | 'late' | 'plans' | 'away' | 'birthdays'}
  */
 
@@ -18,7 +18,7 @@ export type AgendaFocus = 'tasks' | 'late' | 'plans' | 'away' | 'birthdays'
  * @property {string} title - What to do
  * @property {string} context - Who or what it concerns
  * @property {string} href - Where it gets done
- * @property {string | null} dueDay - Wall day it is due, none when open
+ * @property {string | null} dueDay - Wall day it is due
  */
 
 export interface AgendaTask {
@@ -46,7 +46,7 @@ export interface AgendaPlan {
  * Someone on a given day
  * @typedef {Object} AgendaPerson
  * @property {string} name - Display name
- * @property {string} day - Wall day, when they are back or when it falls
+ * @property {string} day - Wall day
  */
 
 export interface AgendaPerson {
@@ -55,7 +55,7 @@ export interface AgendaPerson {
 }
 
 /**
- * What a point is made of, read once & told without another query
+ * What a point is made of
  * @typedef {Object} AgendaFacts
  * @property {AgendaTask[]} tasks - What waits for the member
  * @property {AgendaPlan[]} plans - What the calendar plans

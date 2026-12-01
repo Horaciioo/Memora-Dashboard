@@ -2,7 +2,7 @@ import type { AccessScope } from '@/core/services/auth/ScopeService'
 import type { PermissionHelpers } from '@/types/people/auth'
 
 /**
- * Who acts on a request, with the rights & perimeter they hold
+ * Who acts on a request
  * @typedef {Object} UnbanCaller
  * @property {PermissionHelpers} access - Rights
  * @property {AccessScope} scope - Creator perimeter

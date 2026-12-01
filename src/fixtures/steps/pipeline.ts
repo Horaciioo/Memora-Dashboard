@@ -23,7 +23,7 @@ type Promotion = 'DRAFT' | 'OPEN' | 'RUNNING' | 'CLOSED' | 'ARCHIVED'
 // Gap between two ordered rows
 const POSITION_STEP = 1000
 
-// Days a PIM lasts from the promotion start
+// PIM days from promotion start
 const STAGE_STARTS: [Stage, number][] = [
   ['DISCOVERY', 0],
   ['REVIEW_ONE', 10],
@@ -100,7 +100,7 @@ const CAMPAIGNS: {
 ]
 
 /**
- * Stage a junior sits in after some days of PIM
+ * Stage after some days of PIM
  * @param {number} daysIn - Days since the promotion started
  * @return {Stage} - Stage
  */
@@ -112,7 +112,7 @@ const stageAfter = (daysIn: number): Stage =>
   )
 
 /**
- * Whether a stage is behind another one
+ * Whether a stage is behind another
  * @param {Stage} stage - Stage checked
  * @param {Stage} reached - Stage the junior is at
  * @return {boolean} - Already passed
@@ -142,7 +142,7 @@ export const seedPipeline = async (reference: Reference, cast: Cast) => {
   const closingOffset = stepTemplates.reduce((last, template) => Math.max(last, template.offset), 0)
   const outcome = (name: string) => reference.outcomes.find((entry) => entry.name === name)!.id
 
-  // Juniors of the running promotions are the moderators still in academy
+  // Juniors of promotions still in academy
   const inAcademy = cast.moderators.filter((person) => person.status === 'ACADEMY')
   const used = new Set<string>()
   const written = { juniorIds: [] as string[], candidateCount: 0 }
@@ -284,7 +284,7 @@ export const seedPipeline = async (reference: Reference, cast: Cast) => {
     })
     written.candidateCount += candidates.length
 
-    // The integration link of a campaign in interviews
+    // Integration link of an interview campaign
     if (seed.campaign === 'INTERVIEWS') {
       await prisma.integrationInvite.create({
         data: {
@@ -312,7 +312,7 @@ export const seedPipeline = async (reference: Reference, cast: Cast) => {
       })
     }
 
-    // Kick-off of the promotion on the calendar
+    // Promotion kick-off on the calendar
     if (seed.opens !== null) {
       await prisma.calendarEvent.create({
         data: {
@@ -331,7 +331,7 @@ export const seedPipeline = async (reference: Reference, cast: Cast) => {
     }
   }
 
-  // Standing links: one to complete a profile
+  // Standing links to complete a profile
   await prisma.integrationInvite.createMany({
     data: [
       {
@@ -364,7 +364,7 @@ export const seedPipeline = async (reference: Reference, cast: Cast) => {
 }
 
 /**
- * Write one junior with their whole PIM: steps, reviews, skills, notes, objectives, trainings
+ * One junior with their whole PIM
  * @return {Promise<string>} - Junior identifier
  */
 
@@ -409,7 +409,7 @@ const writeJunior = async (
 
   const validator = referent ?? referents[0] ?? null
 
-  // Voice check-ins of each review stage reached
+  // Voice check-ins of each review stage
   for (const reviewStage of ['REVIEW_ONE', 'REVIEW_FINAL'] as Stage[]) {
     const reached = isPast(reviewStage, stage)
     const current = reviewStage === stage
@@ -450,7 +450,7 @@ const writeJunior = async (
     })
   }
 
-  // Grades on the skills of the trade
+  // Grades on the trade skills
   const progress = STAGE_ORDER.indexOf(stage) / (STAGE_ORDER.length - 1)
   const functionId = reference.functions[functionKey].id
   const skills = reference.skills.filter(
@@ -548,7 +548,7 @@ const writeJunior = async (
 }
 
 /**
- * Answer the quiz questions of a cleared training
+ * Quiz questions of a cleared training
  * @param {Reference['trainings'][number]['questions']} questions - Questions
  * @param {string} accountId - Who answered
  * @return {Promise<void>} - Written

@@ -14,7 +14,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 export const metadata: Metadata = { title: PLAY_HUB_COPY.pageTitle }
 
 /**
- * Games page: featured banner, then the library
+ * Games page featured banner
  * @return {Promise<JSX.Element>} - Play page
  */
 

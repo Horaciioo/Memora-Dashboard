@@ -13,7 +13,7 @@ import { edgeAt, pointAt, signsOf } from '@/core/lib/play/stopgo/track'
 import type { StopGoTrackPlan } from '@/core/lib/play/stopgo/track'
 
 /**
- * Piece of scenery, drawn by kind
+ * Piece of scenery
  * @typedef {Object} StopGoDecorItem
  */
 
@@ -23,7 +23,7 @@ export interface StopGoDecorItem {
   x: number
   y: number
   radius: number
-  // Quarter turns of variety, 0 to 1
+  // Quarter turns of variety
   tilt: number
 }
 
@@ -38,7 +38,7 @@ const roadHalf = (plan: StopGoTrackPlan) =>
   plan.maxOffset + (STOPGO_TRACK.roadWidth * STOPGO_TRACK.kerbRatio) / 2
 
 /**
- * Points of a map that scenery must stay away from, road & signs
+ * Map points scenery avoids
  * @param {StopGoTrackPlan} plan - Track
  * @param {number} mapIndex - Map
  * @return {Spot[]} - Obstacles
@@ -77,11 +77,11 @@ const pickScatter = (rng: SeededRng) => {
 }
 
 /**
- * Scenery of one map, the same seed always gives the same scenery
+ * Scenery of one map
  * @param {StopGoTrackPlan} plan - Track
- * @param {string} seed - Public seed, never anything secret
+ * @param {string} seed - Public seed
  * @param {number} mapIndex - Map
- * @return {StopGoDecorItem[]} - Pieces, none on a road or under a sign
+ * @return {StopGoDecorItem[]} - Pieces
  */
 
 export const decorOf = (plan: StopGoTrackPlan, seed: string, mapIndex: number) => {
@@ -120,7 +120,7 @@ export const decorOf = (plan: StopGoTrackPlan, seed: string, mapIndex: number) =
 }
 
 /**
- * Piece of meadow, a tuft of blades, a flower or a darker patch
+ * Piece of meadow
  * @typedef {Object} StopGoMeadowItem
  */
 
@@ -130,16 +130,16 @@ export interface StopGoMeadowItem {
   x: number
   y: number
   size: number
-  // Variety, 0 to 1
+  // Variety
   tilt: number
 }
 
 /**
- * Meadow of one map, the same seed always gives the same meadow
+ * Meadow of one map
  * @param {StopGoTrackPlan} plan - Track
  * @param {string} seed - Public seed
  * @param {number} mapIndex - Map
- * @return {StopGoMeadowItem[]} - Pieces, the road is drawn over them
+ * @return {StopGoMeadowItem[]} - Pieces
  */
 
 export const meadowOf = (plan: StopGoTrackPlan, seed: string, mapIndex: number) => {

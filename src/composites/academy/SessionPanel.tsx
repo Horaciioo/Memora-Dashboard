@@ -37,7 +37,7 @@ import { AcademySessionStatuses } from '@/utils/constants/training/academy'
 import { sessionTitle } from '@/utils/format/domains/academy'
 
 /**
- * Head, tabs & flows of the open session
+ * Head
  * @param {Object} props - Component props
  * @param {ActivityEntry[]} props.activity - Journal entries
  * @return {JSX.Element}
@@ -161,15 +161,15 @@ export interface SessionPanelProps {
 }
 
 /**
- * Academy session file: its head, then its tabs
+ * Academy session file head
  * @param {SessionDetail} detail - Session resolved server-side
  * @param {SessionFields} fields - Declarations of the forms
  * @param {SessionRights} can - What the viewer may do
  * @param {SessionCalendar} calendar - Calendar window
  * @param {PeriodView[]} periods - Dated periods of the promotion
- * @param {PresenceTally[]} presences - Answers of each junior on the lives
+ * @param {PresenceTally[]} presences - Answers of each junior
  * @param {CommentView[]} comments - Remarks left on the promotion
- * @param {boolean} hasCandidates - A moderator may still be taken in
+ * @param {boolean} hasCandidates - Moderator still to take in
  * @param {ActivityEntry[]} activity - Journal entries
  * @return {JSX.Element}
  */

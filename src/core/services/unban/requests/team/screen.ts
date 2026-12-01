@@ -15,7 +15,7 @@ import type { IntegrationCreator } from '@/types/people/onboarding'
 import type { PublicRequestView, UnbanFormVersionView, UnbanIdentityView } from '@/types/live/unban'
 
 /**
- * Screen a stranger opening a creator's address is shown
+ * Screen stranger opening creator address
  * @typedef {Object} UnbanScreen
  */
 
@@ -48,7 +48,7 @@ const toIdentityView = (identity: UnbanIdentity | null): UnbanIdentityView | nul
     : null
 
 /**
- * What the public page shows for a creator & a browser
+ * What public page shows for creator
  * @param {string} slug - Creator segment from the address
  * @param {UnbanTicket | null} ticket - Ticket of the browser
  * @return {Promise<UnbanScreen>} - Screen
@@ -66,7 +66,7 @@ export const loadUnbanScreen = async (
 
   const identity = identityFor(ticket, slug)
 
-  // A person who already filed follows their request
+  // Filer follows own request
   const view = await ownRequestView(creator.id, creator.name, identity)
   if (view) return { kind: 'followUp', creator, view }
 

@@ -15,7 +15,7 @@ export interface RungMeasuresProps {
   choices: SanctionMeasureView[]
   // Locked read rendering
   disabled?: boolean
-  // Opens on mount, for a rung just added
+  // Opens on mount
   startOpen?: boolean
   onCommit: (ids: string[]) => Promise<boolean>
   // Panel closed with nothing chosen
@@ -23,8 +23,8 @@ export interface RungMeasuresProps {
 }
 
 /**
- * Measures of one step, chips kept in place while their panel opens from the same box
- * @param {RungMeasuresProps} props - Measures, choices & handlers
+ * Measures of one step
+ * @param {RungMeasuresProps} props - Measures
  * @return {JSX.Element}
  */
 
@@ -46,7 +46,7 @@ export const RungMeasures = ({
     accent: measure.accent ?? undefined,
   }))
 
-  // The panel shows its choices straight away
+  // Panel shows choices at once
   useEffect(() => {
     if (!editing) return
 

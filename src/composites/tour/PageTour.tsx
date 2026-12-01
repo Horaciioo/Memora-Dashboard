@@ -10,7 +10,7 @@ import { TOUR_PAGES } from '@/declarations/tour/pages'
 import { useTour } from '@/managers/front-end/TourManager'
 
 /**
- * The page waiting to be explained: pointed at in the menu, then lit part by part once opened
+ * Page pointed in menu
  * @param {{ route: string }} props - Page route
  * @return {JSX.Element | null}
  */

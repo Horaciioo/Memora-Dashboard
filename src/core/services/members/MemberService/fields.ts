@@ -33,13 +33,13 @@ export const memberFields = async (isAdmin = false): Promise<FieldDefinition[]> 
     prisma.youtuberFunction.findMany({ select: { youtuberId: true, functionId: true } }),
   ])
 
-  // Creators each function is open for, a moderator only offers those of their creators
+  // Creators each function is open for
   const creatorsOf = new Map<string, string[]>()
   for (const seat of opened) {
     creatorsOf.set(seat.functionId, [...(creatorsOf.get(seat.functionId) ?? []), seat.youtuberId])
   }
 
-  // Each kind only offers its own functions
+  // Each kind offers own functions
   const optionsOf = (kind: FunctionKindName) =>
     functions
       .filter(
@@ -53,7 +53,7 @@ export const memberFields = async (isAdmin = false): Promise<FieldDefinition[]> 
       .flatMap((entry) =>
         rowsToOptions([entry]).map((option) => ({
           ...option,
-          // Secondary functions share one category, no heading
+          // Secondary functions share one category
           group:
             kind === FunctionKinds.Secondary
               ? undefined
@@ -211,7 +211,7 @@ export const memberFields = async (isAdmin = false): Promise<FieldDefinition[]> 
     },
   ]
 
-  // A temporary function asks for the session it lasts through
+  // Temporary function asks for its session
   const functionIds = new Map(functions.map((entry) => [entry.name, entry.id]))
   const temporary = await temporaryFields(functionIds)
   const at = base.findIndex((field) => field.name === 'secondaryFunctionIds') + 1

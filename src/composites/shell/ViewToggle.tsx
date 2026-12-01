@@ -30,7 +30,7 @@ export const ViewToggle = ({ viewContext, className, iconClassName }: ViewToggle
   if (!switchable) return null
 
   const meta = NAVIGATION_VIEW_REGISTRY.get(view)
-  // The glyph is the level in force: Moderator
+  // Glyph is level in force
   const Glyph = ROLE_EMBLEMS[roles[view]].glyph
   const target = nextNavigationView(view, available)
   const targetMeta = NAVIGATION_VIEW_REGISTRY.get(target)

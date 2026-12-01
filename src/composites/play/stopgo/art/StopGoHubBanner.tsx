@@ -10,7 +10,7 @@ import { PLAY_HUB } from '@/declarations/ui/variants'
 const ID = 'stopgo-hub'
 const PLACE = STOPGO_BANNER.frames.banner
 const HORIZON = 900 * STOPGO_BANNER.horizon
-// Lamp on-time shares: red, amber, green over one light cycle
+// Lamp shares over one light cycle
 const LAMPS = [
   { y: 20, token: '--play-stopgo', values: '1;1;0;0;0;1', times: '0;0.38;0.4;0.9;0.98;1' },
   { y: 76, token: '--stopgo-amber', values: '0;0;0;1;0;0', times: '0;0.4;0.86;0.88;0.98;1' },
@@ -18,7 +18,7 @@ const LAMPS = [
 ]
 
 /**
- * Hub ground of Stop & Go: a road at dusk rushing under the wheels, a light cycling, a kilometre stone
+ * Stop & Go dusk road
  * @return {JSX.Element}
  */
 
@@ -36,7 +36,7 @@ export const StopGoHubBanner = () => (
       vanish={PLACE.vanish}
       lane={
         <>
-          {/* Dashes grow as they come closer: three lanes of perspective strips */}
+          {/* Dashes grow closer as lanes */}
           {Array.from({ length: 7 }, (_, index) => {
             const from = index / 7
             const to = (index + 1) / 7

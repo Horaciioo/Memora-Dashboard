@@ -80,7 +80,7 @@ import {
 } from '@/utils/format/domains/calendar'
 
 export interface CalendarBoardProps {
-  // Form opened on arrival, with these values
+  // Form opened on arrival
   startWith?: FormValues
   initialEntries: CalendarEntry[]
   // Creators in perimeter
@@ -95,13 +95,13 @@ export interface CalendarBoardProps {
   onlyLayer?: CalendarLayerName
 }
 
-// A week slot identifier pairs its day with its padded hour
+// Slot id pairs day & hour
 const SLOT_SEPARATOR = '|'
 
-// Fields a whole selection can be rewritten with at once
+// Fields a selection rewrites at once
 const BULK_FIELD_NAMES = ['kind', 'templateId', 'accountId', 'visibility', 'youtuberId']
 
-// Spans the grid can be read at
+// Grid readable span
 const UNITS: { value: CalendarUnit; label: string }[] = [
   { value: 'day', label: CALENDAR_COPY.day },
   { value: 'threeDays', label: CALENDAR_COPY.threeDays },
@@ -110,7 +110,7 @@ const UNITS: { value: CalendarUnit; label: string }[] = [
   { value: 'agenda', label: CALENDAR_COPY.agenda },
 ]
 
-// Views in the order a phone lists them
+// Views in phone list order
 const MOBILE_UNITS: { value: CalendarUnit; label: string }[] = [
   { value: 'agenda', label: CALENDAR_COPY.agenda },
   { value: 'day', label: CALENDAR_COPY.day },
@@ -119,7 +119,7 @@ const MOBILE_UNITS: { value: CalendarUnit; label: string }[] = [
   { value: 'month', label: CALENDAR_COPY.month },
 ]
 
-// Height of one bar line, matches the layer rows
+// Height of one bar line
 const BAR_LANE_REM = 1.625
 
 // Day add glyph
@@ -132,10 +132,10 @@ const DayAddIcon = ICONS.add
  * @param {FieldDefinition[]} fields - Declarations of the entry form
  * @param {string} anchor - ISO day the grid opens on
  * @param {boolean} canManage - Member may post & move entries
- * @param {string} [sessionId] - Bounds the board to one academy session
+ * @param {string} [sessionId] - Bounds board to one session
  * @param {string} [focusEntryId] - Entry the board opens straight onto
- * @param {CalendarLayerName} [onlyLayer] - Calendar left on alone when the board opens
- * @param {FormValues} [startWith] - Values the form opens with on arrival
+ * @param {CalendarLayerName} [onlyLayer] - Calendar layer on board open
+ * @param {FormValues} [startWith] - Values the form opens with
  * @return {JSX.Element}
  */
 
@@ -153,7 +153,7 @@ export const CalendarBoard = ({
   const calendar = useCalendar(initialEntries, sessionId)
   const isMobile = useIsMobileShell()
 
-  // A deep link lands with its detail already open
+  // Deep link lands with detail open
   const linked = focusEntryId
     ? (initialEntries.find((row) => row.id === focusEntryId) ?? null)
     : null
@@ -162,7 +162,7 @@ export const CalendarBoard = ({
   const [localUnit, setLocalUnit] = useState<CalendarUnit>('month')
   const [cursor, setCursor] = useState(anchor)
   const [search, setSearch] = useState('')
-  // View the mini month was clicked from
+  // View mini month clicked from
   const [leftView, setLeftView] = useState<{ unit: CalendarUnit; cursor: string } | null>(null)
   const { can } = useAuthContext()
   const {
@@ -186,10 +186,10 @@ export const CalendarBoard = ({
     void useCalendarFiltersStore.persist.rehydrate()
   }, [])
 
-  // Home link solo, never stored
+  // Home link solo
   const [soloLayer, setSoloLayer] = useState(onlyLayer ?? null)
 
-  // Calendars this viewer may read at all
+  // Calendars this viewer may read
   const layers = useMemo(
     () =>
       CALENDAR_LAYER_REGISTRY.keys.filter((layer) => {
@@ -217,7 +217,7 @@ export const CalendarBoard = ({
     setSoloLayer(null)
   }
 
-  // One calendar alone, again for all
+  // One calendar alone
   const isolateLayer = (layer: CalendarLayerName) => {
     setHiddenLayers(isolateChoice(layers, shownHidden, layer))
     setSoloLayer(null)
@@ -229,22 +229,22 @@ export const CalendarBoard = ({
   const [draft, setDraft] = useState<FormValues | null>(startWith ?? null)
   const [opened, setOpened] = useState<CalendarEntry | null>(linked)
   const [selection, setSelection] = useState<string[]>([])
-  // Day under the pointer, its zones show their titles
+  // Day under the pointer
   const [hoverDay, setHoverDay] = useState<string | null>(null)
   const [pendingDeletion, setPendingDeletion] = useState<CalendarEntry[] | null>(null)
 
   const days = useMemo(() => unitGrid(cursor, unit), [cursor, unit])
 
-  // Day of the phone month whose list is open
+  // Day of phone month open
   const [pickedDay, setPickedDay] = useState<string | null>(null)
 
-  // A day number opens that day on its own
+  // Day number opens that day
   const openDay = (dayKey: string) => {
     setCursor(dayKey)
     setUnit('day')
   }
 
-  // Same day twice gives back the view left
+  // Same day twice returns left view
   const toggleDay = (dayKey: string) => {
     if (unit === 'day' && cursor === dayKey) {
       setCursor(leftView?.cursor ?? dayKey)
@@ -257,7 +257,7 @@ export const CalendarBoard = ({
     openDay(dayKey)
   }
 
-  // A phone month lists the day in a sheet
+  // Phone month lists day in sheet
   const pickDay = (dayKey: string) => (isMobile ? setPickedDay(dayKey) : openDay(dayKey))
 
   // A swipe steps the period
@@ -291,7 +291,7 @@ export const CalendarBoard = ({
     },
   }
 
-  // The sidebar carries the month & the switches from md up
+  // Sidebar holds month md up
   useEffect(() => {
     if (!sessionId) publishCalendarRail(railProps)
   })
@@ -309,13 +309,13 @@ export const CalendarBoard = ({
 
   const range = useMemo(() => gridRange(days), [days])
 
-  // The server only ever sends the window on screen
+  // Server sends only window on screen
   useEffect(() => {
     void calendar.load(range.from, range.to)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [range.from, range.to])
 
-  // A switched off calendar or creator stays out of the grid
+  // Switched off calendar stays out
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase()
 
@@ -329,15 +329,15 @@ export const CalendarBoard = ({
     })
   }, [calendar.entries, shownHidden, hiddenKinds, hiddenCreators, search, focusEntryId])
 
-  // Open slots of the annual reviews are folded into stretches, hundreds of quarters stay light
+  // Open annual slots folded into stretches
   const visible = useMemo(() => groupOpenSlots(filtered), [filtered])
 
-  // The open detail stays in step with roster updates
+  // Detail stays in step with roster
   const openedEntry = opened
     ? (calendar.entries.find((row) => row.id === opened.id) ?? opened)
     : null
 
-  // Every entry lands in each of the days it runs across
+  // Entry lands on each run day
   const byDay = useMemo(() => {
     const buckets = new Map<string, CalendarEntry[]>()
 
@@ -355,7 +355,7 @@ export const CalendarBoard = ({
   const isSingleDay = (entry: CalendarEntry) =>
     toDayKey(entry.startsAt) === lastDayKey(entry.startsAt, entry.endsAt)
 
-  // Started earlier, shown on the first day
+  // Started earlier
   const cardDayOf = (entry: CalendarEntry) => {
     const opening = toDayKey(entry.startsAt)
     const firstDay = days[0]?.key ?? opening
@@ -366,18 +366,18 @@ export const CalendarBoard = ({
     (byDay.get(dayKey) ?? []).filter(
       (entry) =>
         entry.kind === kind &&
-        // A card belongs to the day it opens on
+        // Card belongs to its open day
         (kind !== CalendarKinds.Event || entry.allDay || cardDayOf(entry) === dayKey)
     )
 
-  // Each zone names itself once, across the widest run of days it fills
+  // Each zone names itself once
   const dayRows = unit === 'month' ? chunkDays(days) : [days]
   const titleSpots = zoneTitleSpots(
     dayRows.map((row) => row.map((day) => day.key)),
     (dayKey) => entriesOf(dayKey, CalendarKinds.Zone)
   )
 
-  // Periods of several days are framed around what they hold
+  // Multi-day periods framed around
   const periodsOn = (dayKey: string) =>
     entriesOf(dayKey, CalendarKinds.Period).filter((entry) => !isSingleDay(entry))
   const runs = periodRuns(
@@ -387,7 +387,7 @@ export const CalendarBoard = ({
     (entry) => lastDayKey(entry.startsAt, entry.endsAt)
   )
 
-  // Events of several days run as one bar, hours keep their own seat in timed views
+  // Multi-day events run as one bar
   const stretchedOn = (dayKey: string) =>
     (byDay.get(dayKey) ?? []).filter(
       (entry) =>
@@ -409,7 +409,7 @@ export const CalendarBoard = ({
     ? entriesOf(hoverDay, CalendarKinds.Zone).map((zone) => zone.id)
     : []
 
-  // A new entry lands in view, on its own day when the month cell is full
+  // A new entry lands in view
   const revealCreated = (entry: CalendarEntry) => {
     const dayKey = toDayKey(entry.startsAt)
     setCursor(dayKey)
@@ -421,7 +421,7 @@ export const CalendarBoard = ({
     }
   }
 
-  // A desktop leaves the stretched ones to the bar layer
+  // Desktop leaves stretched ones to bar
   const cardEvents = (dayKey: string) =>
     entriesOf(dayKey, CalendarKinds.Event).filter((entry) => isMobile || isSingleDay(entry))
   const allDayCards = (dayKey: string) => cardEvents(dayKey).filter((entry) => entry.allDay)
@@ -445,7 +445,7 @@ export const CalendarBoard = ({
     setDialog('form')
   }
 
-  // A day picked opens the form on its morning
+  // Day picked opens its morning form
   const openFormOn = (dayKey: string) =>
     openForm(null, {
       startsAt: toFieldValue(
@@ -468,18 +468,18 @@ export const CalendarBoard = ({
     setDialog('detail')
   }
 
-  // The frame lying on top of a day
+  // Frame lies on top of day
   const periodAt = (dayKey: string) => periodsOn(dayKey).at(-1)
 
   const { covers, slotProps } = useSlotDraft((from, to) => {
     const [fromDay, fromHour] = from.split(SLOT_SEPARATOR)
     const [toDay, toHour] = to.split(SLOT_SEPARATOR)
 
-    // A plain press inside a period opens it, a slide still draws
+    // Plain press inside period opens it
     const period = from === to && fromHour === undefined ? periodAt(from) : undefined
     if (period) return openEntry(period, false)
 
-    // A slide across hours makes an event
+    // Slide across hours makes event
     const bounds =
       fromHour === undefined
         ? {
@@ -506,7 +506,7 @@ export const CalendarBoard = ({
     })
   }, canManage && !isMobile)
 
-  // A stretch of open slots stands for each of its slots
+  // Open slot stretch stands for slots
   const selected = useMemo(() => {
     const picked = visible.filter((entry) => selection.includes(entry.id))
     const ids = new Set(
@@ -532,7 +532,7 @@ export const CalendarBoard = ({
   }[unit as 'day' | 'threeDays' | 'week']
 
   /**
-   * Draw the zones running under one day
+   * Zones under one day
    * @param {string} dayKey - ISO day
    * @return {JSX.Element | null}
    */
@@ -559,7 +559,7 @@ export const CalendarBoard = ({
   }
 
   /**
-   * Draw the label of every zone opening on one day
+   * Zone labels on one day
    * @param {string} dayKey - ISO day
    * @return {JSX.Element[]}
    */
@@ -580,17 +580,17 @@ export const CalendarBoard = ({
       ))
 
   /**
-   * Draw the bands running across one day
+   * Bands across one day
    * @param {string} dayKey - ISO day
    * @return {JSX.Element[]}
    */
 
   const renderBands = (dayKey: string) =>
     entriesOf(dayKey, CalendarKinds.Period).map((entry) => {
-      // A single day reads as a bullet line
+      // Single day reads as bullet
       if (isSingleDay(entry)) return unit === 'month' ? null : renderCard(entry, dayKey, true)
 
-      // The frame draws it from a desktop up, a phone writes it as a bar under the day numbers
+      // Frame draws from desktop up
       if (unit === 'month') return null
 
       return (
@@ -630,7 +630,7 @@ export const CalendarBoard = ({
   )
 
   /**
-   * Draw one bar of an event of several days
+   * Bar of multi-day event
    * @param {PeriodRun} run - Stretch on its row
    * @return {JSX.Element}
    */
@@ -651,7 +651,7 @@ export const CalendarBoard = ({
     )
   }
 
-  // Menu values back to a known view
+  // Menu values back to known view
   const pickUnit = (value: string) => {
     const next = UNITS.find((entry) => entry.value === value)
     if (next) setUnit(next.value)
@@ -850,10 +850,10 @@ export const CalendarBoard = ({
                   <div className={CALENDAR_STYLES.month} onMouseLeave={() => setHoverDay(null)}>
                     {dayRows.map((week, weekIndex) => {
                       const weekRuns = runs.filter((run) => run.row === weekIndex)
-                      // A phone writes the periods as bars under the day numbers
+                      // Phone shows periods as bars
                       const seated = seatRuns(weekRuns)
                       const bars = eventBars[weekIndex] ?? []
-                      // Bars need every number of the week at one height
+                      // Bars need week numbers same height
                       const hasRoom = week.some((day) => periodsOn(day.key).length > 0)
 
                       return (
@@ -918,11 +918,11 @@ export const CalendarBoard = ({
                                 {...slotProps(day.key)}
                                 onMouseEnter={() => setHoverDay(day.key)}
                                 onClick={(event) => {
-                                  // A tap on a chip or label already acts
+                                  // Tap on chip or label acts
                                   if ((event.target as HTMLElement).closest('button, a')) return
                                   if (isMobile) return pickDay(day.key)
 
-                                  // Drafting already opens it for who manages
+                                  // Drafting opens for managers
                                   const period = canManage ? undefined : periodAt(day.key)
                                   if (period) openEntry(period, false)
                                 }}
@@ -1049,7 +1049,7 @@ export const CalendarBoard = ({
         issues={calendar.issues}
         isSaving={calendar.isSaving}
         onSubmit={async (values) => {
-          // An untouched field must leave the whole selection alone
+          // Untouched field leaves selection alone
           const filled = Object.fromEntries(
             Object.entries(values).filter(([, value]) => value !== null && value !== '')
           )

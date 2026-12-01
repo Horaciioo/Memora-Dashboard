@@ -1,7 +1,7 @@
 import type { GearSpec } from '@/utils/pwa/gearPath'
 
 /**
- * The three broken gears of the offline page
+ * Offline page gears
  * @type {GearSpec[]}
  */
 

@@ -4,7 +4,7 @@ import { PlayPodium } from '@/composites/play/results/PlayPodium'
 import { BAC_BOARD_COPY, fillPlayMessage } from '@/declarations/play'
 
 /**
- * Final ranking as a podium under confetti, the other places listed below
+ * Final ranking podium confetti
  * @param {Object} props - Board & players
  * @param {BacBoardView['history']} props.history - Rounds
  * @param {BacPlayer[]} props.players - Table

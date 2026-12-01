@@ -11,8 +11,7 @@ import type { ExerciseBlock } from '@/declarations/academy/curriculum/types'
 import { COURSE_EXERCISE } from '@/declarations/ui/variants'
 
 /**
- * Command exercise: the exact command to type, compared without case nor spaces, with a hint
- * on demand & the reason once checked
+ * Command exercise exact type
  * @param {ExerciseViewProps} props - Block
  * @return {JSX.Element}
  */

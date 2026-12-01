@@ -35,7 +35,7 @@ export interface MemberAdmin {
 }
 
 /**
- * Drive the Admin tab of a moderator file
+ * Admin tab of moderator file
  * @param {string} memberId - Account identifier
  * @param {MemberAdminState} initial - State resolved server-side
  * @return {MemberAdmin} - State & gestures

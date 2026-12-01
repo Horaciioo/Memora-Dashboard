@@ -6,11 +6,11 @@ import { OutcomeNames } from '@/declarations/reference/fixed'
 import type { FormValues } from '@/types/content/forms'
 
 /**
- * Values with the rules of a first slot applied
+ * Values with first slot rules
  * @param {FormValues} values - Parsed body
  * @param {string} viewerId - Member setting the date
- * @param {string | null} candidateId - Candidate edited, null on creation
- * @return {Promise<FormValues>} - Viewer leading, outcome moved to scheduled
+ * @param {string | null} candidateId - Candidate edited
+ * @return {Promise<FormValues>} - Viewer leading
  */
 
 export const applyFirstSlot = async (

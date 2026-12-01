@@ -29,13 +29,13 @@ const STAGES: Record<NexusStage, { label: string; style: string }> = {
 }
 
 /**
- * Console window, loaded on first use
+ * Console window
  * @param {NexusWindowProps} props - Window props
  * @return {JSX.Element | null}
  */
 
 const NexusWindow = ({ isOpen, isFolded, preset, onFold, onClose }: NexusWindowProps) => {
-  // State survives a close, polling does not
+  // State survives a close
   const nexus = useNexusConsole(isOpen)
   const bounds = useMemo(
     () => ({

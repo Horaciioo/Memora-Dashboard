@@ -24,7 +24,7 @@ import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/organisation/w
 import { workFileMetadata } from '@/core/wrappers/workFileMetadata'
 
 /**
- * Name the browser tab after the project
+ * Name browser tab after project
  * @param {Object} context - Route context
  * @param {Promise<{ id: string }>} context.params - Dynamic segments
  * @return {Promise<Metadata>} - Page metadata

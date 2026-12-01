@@ -19,7 +19,7 @@ type LevelRow = Prisma.LiveconLevelGetPayload<{
 }>
 
 /**
- * Map a level row to its display shape
+ * Map level row to display shape
  * @param {LevelRow} row - Level row
  * @return {LiveconLevelView} - Alert level
  */
@@ -80,7 +80,7 @@ export const readCurrentState = async (scope: AccessScope): Promise<LiveconState
  * Read the past switches
  * @param {AccessScope} scope - Creator perimeter
  * @param {number} [take] - Entry count
- * @param {string} [youtuberId] - Narrows to one creator & the team-wide switches
+ * @param {string} [youtuberId] - Narrows to creator team switches
  * @return {Promise<LiveconHistoryEntry[]>} - History entries
  */
 

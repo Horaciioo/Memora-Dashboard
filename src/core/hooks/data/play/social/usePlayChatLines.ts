@@ -8,7 +8,7 @@ import { PLAY_STREAM_EVENTS, PLAY_TOPICS } from '@/declarations/play/progress/to
 import type { PlayMessageView } from '@/types/games/play/chat'
 
 /**
- * Lines of the page & the pushed ones, once each, oldest first
+ * Page & pushed lines
  * @param {PlayMessageView[]} rendered - Lines of the page render
  * @param {PlayMessageView[]} pushed - Lines heard since
  * @return {PlayMessageView[]} - Lines
@@ -25,7 +25,7 @@ const mergeLines = (rendered: PlayMessageView[], pushed: PlayMessageView[]): Pla
 }
 
 /**
- * Chat lines of a game, each new one pushed by the socket
+ * Chat lines of a game
  * @param {string} sessionId - Game
  * @param {PlayMessageView[]} rendered - Lines of the page render
  * @return {{ lines: PlayMessageView[], add: (line: PlayMessageView) => void }} - Lines & a local add

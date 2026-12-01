@@ -2,7 +2,7 @@ import { track } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Le Colimaçon: a spiral climbing 3.6 m, a boost on each turn & a fan before the cup
+ * Le Colimaçon spiral climbing 3.6 m
  * @return {GolfHoleLayout} - Hole
  */
 

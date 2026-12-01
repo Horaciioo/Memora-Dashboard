@@ -19,7 +19,7 @@ const Fact = ({ label, value }: { label: string; value: string | null }) => (
 )
 
 /**
- * One journal line, opened for its context
+ * One journal line
  * @param {ActivityEntry} entry - Journal entry
  * @return {JSX.Element}
  */

@@ -16,10 +16,10 @@ import { PlayStatuses } from '@/utils/constants/games/play'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Best score of a player at one game
+ * Best score of player in game
  * @param {string} accountId - Player
  * @param {PlayGameName} game - Game
- * @return {Promise<PlayRecordView | null>} - Record, null without a finished game
+ * @return {Promise<PlayRecordView | null>} - Record
  */
 
 const bestScoreOf = async (
@@ -45,7 +45,7 @@ const bestScoreOf = async (
 }
 
 /**
- * Sheet of a player: most played games, records, last games, last visit
+ * Player sheet most played games
  * @param {string} accountId - Player
  * @return {Promise<PlaySheetView>} - Sheet
  */
@@ -63,7 +63,7 @@ export const readPlaySheet = async (accountId: string): Promise<PlaySheetView> =
   const bests = await Promise.all(played.map((stat) => bestScoreOf(accountId, stat.game)))
   const bestStreak = Math.max(0, ...stats.map((stat) => stat.bestStreak))
 
-  // Series first, then best scores, then the counter each game boasts about
+  // Series first
   const records: PlayRecordView[] = [
     ...(bestStreak > 0
       ? [

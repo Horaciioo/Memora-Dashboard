@@ -23,7 +23,7 @@ import type { MenuItem } from '@/managers/front-end'
 import type { HistoryCandidate } from '@/types/organisation/recruitment'
 import { formatDay } from '@/utils/format/time/dates'
 
-// No search, no filter
+// No search
 const NO_FILTERS: HistoryFilters = {
   search: '',
   bannedOnly: false,
@@ -35,14 +35,14 @@ const NO_FILTERS: HistoryFilters = {
 // Value of the blacklist filter
 const BANNED = 'banned'
 
-// Phases a session of the history can be in
+// History session phases
 const STATUS_OPTIONS = RECRUITMENT_STATUS_REGISTRY.keys.map((value) => ({
   value,
   label: RECRUITMENT_STATUS_REGISTRY.label(value),
 }))
 
 /**
- * Sessions with their candidates, found again by name or Discord identity
+ * Sessions with their candidates
  * @return {JSX.Element}
  */
 

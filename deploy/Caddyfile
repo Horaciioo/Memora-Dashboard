@@ -6,7 +6,7 @@
 		max_size 8MB
 	}
 
-	# Streams stay open, nothing buffered
+	# Streams stay open unbuffered
 	reverse_proxy app:3000 {
 		flush_interval -1
 		# Client address set here only

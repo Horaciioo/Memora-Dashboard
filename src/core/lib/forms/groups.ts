@@ -33,7 +33,7 @@ export interface FieldGroup {
 }
 
 /**
- * Split the visible fields into the categories they were declared under
+ * Split fields into declared categories
  * @param {FieldDefinition[]} fields - Field declarations
  * @param {FormValues} values - Current values
  * @return {FieldGroup[]} - Categories in declaration order

@@ -13,9 +13,9 @@ interface Person {
 }
 
 /**
- * Everyone affiliated to a session: its responsables, its recruiters, its observers, & those who sat in an interview
+ * Everyone affiliated to session
  * @param {string} sessionId - Session identifier
- * @return {Promise<SessionParticipant[]>} - One line per member, archives deleted shown unidentified
+ * @return {Promise<SessionParticipant[]>} - One line per member
  */
 
 export const readParticipants = async (sessionId: string): Promise<SessionParticipant[]> => {

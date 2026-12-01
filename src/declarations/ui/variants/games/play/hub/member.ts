@@ -8,7 +8,7 @@ import { HEADING, NOTE } from '@/declarations/ui/variants/games/play/shared'
 
 export const PLAY_MEMBER = {
   stack: 'flex flex-col gap-6',
-  // Global card then one card per game
+  // Global card then game cards
   cards: 'flex flex-col gap-3 p-4',
   grid: 'grid gap-3 sm:grid-cols-2',
   card: 'flex w-full flex-col gap-3 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-surface)_58%,transparent)] backdrop-blur-xl backdrop-saturate-150 p-4 text-left',
@@ -27,7 +27,7 @@ export const PLAY_MEMBER = {
   fill: 'h-full rounded-full bg-[var(--color-brand)]',
   caption: 'text-xs tabular-nums text-[var(--color-ink-subtle)]',
   facts: 'flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--color-ink-subtle)]',
-  // Wins, draws, losses
+  // Wins
   record: 'flex items-center gap-2 text-sm tabular-nums',
   divider: 'h-4 w-px bg-[var(--color-border)]',
   win: 'font-bold text-[var(--color-success)]',
@@ -50,7 +50,7 @@ export const PLAY_STATS = {
   barThin: 'block h-2 w-full overflow-hidden rounded-full bg-[var(--play-track)]',
   barFill: 'block h-full rounded-full bg-[var(--play-gold)]',
   games: 'grid gap-4 sm:grid-cols-2 xl:grid-cols-4',
-  // Card topped by a band in its game colour
+  // Card band in game colour
   game: 'play-raised flex flex-col overflow-hidden',
   gameBand:
     'flex h-24 items-center justify-center bg-[linear-gradient(135deg,var(--game),color-mix(in_srgb,var(--game)_60%,black))]',
@@ -63,7 +63,7 @@ export const PLAY_STATS = {
 } as const
 
 /**
- * Extra sections of a player sheet: top games, records, presence
+ * Player sheet extra sections
  * @type {Record<string, string>}
  */
 
@@ -78,7 +78,7 @@ export const PLAY_PROFILE = {
   record: 'play-raised flex flex-col gap-1 p-4',
   recordValue: 'text-2xl font-bold tabular-nums tracking-tight',
   recordLabel: 'text-xs font-bold tracking-wide text-[var(--play-ink-faint)] uppercase',
-  // Presence line & the gestures under the hero, one nested group
+  // Presence line under hero
   presenceBox:
     'flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-lg)] bg-play-nest px-5 py-4',
   presence: 'text-sm font-bold text-[var(--play-ink-soft)]',

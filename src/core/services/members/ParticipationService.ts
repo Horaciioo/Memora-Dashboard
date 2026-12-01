@@ -10,7 +10,7 @@ import { sessionTitle } from '@/utils/format/domains/academy'
 import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Sessions a member took part in, whatever their roles
+ * Sessions a member took part in
  * @param {string} accountId - Member
  * @param {PermissionHelpers} access - Viewer permissions
  * @return {Promise<MemberParticipation[]>} - Latest first

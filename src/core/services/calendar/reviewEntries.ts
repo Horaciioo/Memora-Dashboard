@@ -9,7 +9,7 @@ import type { EventPurposeName } from '@/utils/constants/organisation/workflow'
 import { DAY_MS } from '@/utils/constants/time'
 
 /**
- * Declare the check-ins of the periods about to end, one week ahead, for the referents & responsables
+ * Declare check-ins of ending periods
  * @return {Promise<void>} - Entries created where missing
  */
 
@@ -68,7 +68,7 @@ export const openDueReviews = async (): Promise<void> => {
       await prisma.calendarEvent.create({
         data: {
           title: `${template.name} - ${junior.account.displayName}`,
-          // A period: the week before the end of the junior's period, when the check-in is declared
+          // Period week before junior period end
           kind: CalendarKinds.Period,
           allDay: true,
           templateId: template.id,

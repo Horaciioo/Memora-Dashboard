@@ -12,10 +12,10 @@ import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
 import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
 
 /**
- * Absences of one junior, without the reason they wrote
+ * Absences of one junior
  * @param {string} juniorId - Junior seat
  * @param {AcademyScope} scope - What the viewer may reach
- * @return {Promise<JuniorAbsenceView[]>} - Absences still standing, newest first
+ * @return {Promise<JuniorAbsenceView[]>} - Absences still standing
  */
 
 export const listJuniorAbsences = async (
@@ -49,10 +49,10 @@ export const listJuniorAbsences = async (
 }
 
 /**
- * Tell the referents of a member that they declared an absence
+ * Tell referents declared absence
  * @param {string} accountId - Member who will be away
  * @param {string} memberName - Their name
- * @param {string | null} actorId - Who posted it, if not them
+ * @param {string | null} actorId - Who posted it
  * @return {Promise<void>} - Raised
  */
 

@@ -14,7 +14,7 @@ import recruitmentZone from '@/configurations/reference/eventTemplates/recruitme
 import technicalDiscordMaintenance from '@/configurations/reference/eventTemplates/technical/discordMaintenance.json'
 
 /**
- * Shipped event templates, in listing order
+ * Shipped event templates
  * @type {readonly unknown[]}
  */
 

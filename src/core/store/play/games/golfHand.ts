@@ -5,9 +5,9 @@ import { create } from 'zustand'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 
 /**
- * Golf hand store, the nudge of an orb met with a full hand
+ * Golf hand store
  * @typedef {Object} GolfHandStore
- * @property {number | null} fullAt - Local ms of the nudge on screen
+ * @property {number | null} fullAt - Local ms of nudge on screen
  * @property {() => void} bump - Nudge the hand
  */
 

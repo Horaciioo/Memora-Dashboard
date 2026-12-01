@@ -9,7 +9,7 @@ export interface RecapWhoProps {
 }
 
 /**
- * Who acted, every portrait, name on hover
+ * Who acted
  * @param {RecapPerson[]} people - Members shown
  * @return {JSX.Element}
  */

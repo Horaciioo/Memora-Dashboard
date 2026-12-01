@@ -1,5 +1,5 @@
 /**
- * Rows, notes & previews inside a settings group
+ * Rows
  * @type {Record<string, string>}
  */
 
@@ -11,7 +11,7 @@ export const SETTINGS_GROUP = {
   description: 'text-xs leading-snug text-[var(--color-ink-subtle)]',
   control: 'shrink-0',
   footer: 'flex flex-wrap items-center justify-between gap-3 pt-2',
-  // Preview of a cards setting: a frame, a card, a box
+  // Preview of cards setting
   previewFrame:
     'h-10 w-full rounded-[var(--radius-md)] bg-[image:var(--gradient-page)] border border-[var(--color-border)]',
   previewRadius:

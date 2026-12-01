@@ -5,20 +5,20 @@ import { create } from 'zustand'
 import type { RecapChapterName } from '@/declarations/recap/chapters'
 
 /**
- * Subject of a talk, a recap chapter or the place of a thing in a walk
+ * Subject of a talk
  * @type {string}
  */
 
 export type AgendaSubject = RecapChapterName | `${number}`
 
 /**
- * Subjects Memora covers one at a time, drawn beside the chat
+ * Subjects Memora covers one by one
  * @typedef {Object} RecapAgendaStore
  * @property {AgendaSubject[]} chapters - Subjects to cover
- * @property {AgendaSubject[]} done - Subjects finished, struck through
+ * @property {AgendaSubject[]} done - Subjects finished
  * @property {AgendaSubject | null} current - Subject being talked about
- * @property {boolean} isPoint - Told in order, the subjects are not clickable
- * @property {string | null} heading - Title of a walk, none for the recap
+ * @property {boolean} isPoint - Told in order
+ * @property {string | null} heading - Title of a walk
  * @property {Record<string, string>} labels - Names of the walked things
  */
 
@@ -48,7 +48,7 @@ const EMPTY = {
 export const useRecapAgenda = create<RecapAgendaStore>((set) => ({
   ...EMPTY,
   set: (chapters, isPoint = false) => set({ ...EMPTY, chapters, isPoint }),
-  // Things taken in order, each one named by its place
+  // Things taken in order
   walk: (heading, labels) =>
     set({
       ...EMPTY,

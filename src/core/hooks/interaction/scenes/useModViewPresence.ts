@@ -7,7 +7,7 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import { SECOND_MS } from '@/utils/constants/time'
 
-// Gestures that prove someone is at the keyboard
+// Gestures prove someone at keyboard
 const ACTIVITY_EVENTS = ['keydown', 'pointerdown', 'pointermove', 'wheel'] as const
 
 /**

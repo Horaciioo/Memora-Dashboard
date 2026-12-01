@@ -18,7 +18,7 @@ export const readProgress = (value: unknown): CourseProgress => {
 }
 
 /**
- * Count the exercises of a course a member has cleared
+ * Count exercises member cleared
  * @param {Course} course - Course
  * @param {unknown} stored - Stored progress
  * @return {{ passed: number, total: number }} - Cleared & total

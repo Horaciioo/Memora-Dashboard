@@ -14,19 +14,19 @@ export interface PlayMetricCardProps {
   icon: IconName
   tone: string
   unit: string
-  // One value per day, oldest first
+  // One value per day
   values: number[]
-  // Day of each value, YYYY-MM-DD
+  // Day of each value
   dates: string[]
   kind: 'bars' | 'line'
-  // The figure at rest: the sum or the mean of the period
+  // Rest figure sum or mean
   rest: 'total' | 'average'
   restCaption: string
   className?: string
 }
 
 /**
- * Day of a series as the cards read it
+ * Day of series on cards
  * @param {string} date - YYYY-MM-DD
  * @return {string} - Short French date
  */
@@ -39,7 +39,7 @@ export const shortDay = (date: string): string =>
   })
 
 /**
- * Health style card over a daily series: the figure of the period at rest, the day under the pointer while scrubbing
+ * Health card daily series
  * @param {PlayMetricCardProps} props - Series & look
  * @return {JSX.Element}
  */

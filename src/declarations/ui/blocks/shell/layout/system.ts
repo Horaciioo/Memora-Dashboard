@@ -20,7 +20,7 @@ export const SYSTEM_SCREEN = {
 } as const
 
 /**
- * Update button above the account box, same width, sunset glass
+ * Update button above the account box
  * @type {Record<string, string>}
  */
 

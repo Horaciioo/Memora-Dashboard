@@ -11,7 +11,7 @@ export interface TourLoaderProps {
 }
 
 /**
- * The visit getting ready: a bar that fills, then the word that it is
+ * Visit bar fills
  * @param {TourLoaderProps} props - Ready handler
  * @return {JSX.Element}
  */
@@ -20,7 +20,7 @@ export const TourLoader = ({ onReady }: TourLoaderProps) => {
   const [isReady, setReady] = useState(false)
   const [isFilling, setFilling] = useState(false)
 
-  // Start filling on the next frame so the bar animates
+  // Fill starts next frame for bar
   useEffect(() => {
     const frame = requestAnimationFrame(() => setFilling(true))
     const timer = window.setTimeout(() => {

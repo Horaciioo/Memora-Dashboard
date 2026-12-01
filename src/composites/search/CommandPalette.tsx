@@ -49,7 +49,7 @@ export const CommandPalette = ({ onClose }: CommandPaletteProps) => {
 
   const chat = useAssistantChat(openHref)
   const handoff = useNexusHandoff()
-  // The console reads it, so neither search nor Memora does
+  // The console reads it
   const isConsole = useNexusReady() && !chat.turns.length && isNexusInput(term)
   const isChat = chat.turns.length > 0
   const preview = useAssistantPreview(isChat || isConsole ? '' : term)
@@ -60,7 +60,7 @@ export const CommandPalette = ({ onClose }: CommandPaletteProps) => {
   const lead = preview.isCommand ? 1 : 0
   const total = hits.length + lead
 
-  // A new term always sends the cursor back to the first row
+  // New term resets cursor to top
   if (pointer.term !== term) setPointer({ term, cursor: 0 })
 
   const cursor = pointer.cursor
@@ -87,14 +87,14 @@ export const CommandPalette = ({ onClose }: CommandPaletteProps) => {
     setTerm('')
   }
 
-  // Enter while talking answers or asks again
+  // Enter answers or asks again
   const submitChat = () => {
     chat.send(term)
     setTerm('')
   }
 
   const onKeyDown = (event: React.KeyboardEvent) => {
-    // Handed over, not run
+    // Handed over
     if (event.key === 'Enter' && isConsole && handoff(term)) {
       event.preventDefault()
       onClose()

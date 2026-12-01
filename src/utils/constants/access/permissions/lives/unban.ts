@@ -9,7 +9,7 @@ export const UNBAN_PERMISSIONS = {
   UnbanManage: 'unban:manage',
 } as const
 
-// Unban permission catalogue, root first
+// Unban permission catalogue
 export const UNBAN_PERMISSION_LIST: PermissionMeta[] = [
   {
     name: UNBAN_PERMISSIONS.UnbanRead,

@@ -31,7 +31,7 @@ export interface StoredFile {
 }
 
 /**
- * Build the route serving one stored file
+ * Build route serving stored file
  * @param {string} id - Entry identifier
  * @return {string} - Public path
  */
@@ -39,7 +39,7 @@ export interface StoredFile {
 export const fileUrl = (id: string): string => `/api/files/${id}`
 
 /**
- * Build the validator of one stored entry
+ * Build validator of stored entry
  * @param {string} id - Entry identifier
  * @param {Date} updatedAt - Last write
  * @return {string} - Strong ETag
@@ -89,7 +89,7 @@ export const storeFile = async (bucket: StorageBucket, file: File): Promise<Stor
 }
 
 /**
- * What the media route needs before reading any byte
+ * What media route needs first
  * @typedef {Object} FileDescriptor
  * @property {MediaVisibility} visibility - Reachable without a session
  * @property {string} mimeType - Stored content type
@@ -105,7 +105,7 @@ export interface FileDescriptor {
 }
 
 /**
- * Read the metadata of one stored file
+ * Read metadata of stored file
  * @param {string} id - Entry identifier
  * @return {Promise<FileDescriptor>} - Entry metadata
  */
@@ -131,7 +131,7 @@ export const describeFile = async (id: string): Promise<FileDescriptor> => {
 }
 
 /**
- * Read the bytes of one stored file
+ * Read bytes of stored file
  * @param {string} id - Entry identifier
  * @return {Promise<Uint8Array>} - Stored bytes
  */
@@ -144,7 +144,7 @@ export const readFileBytes = async (id: string): Promise<Uint8Array> => {
 }
 
 /**
- * Every column that may hold a stored file route
+ * Every column holding file route
  * @type {((urls: string[]) => Promise<(string | null)[]>)[]}
  */
 
@@ -256,7 +256,7 @@ export const findOrphanFiles = async (
 }
 
 /**
- * Drop the entries no record ever referenced
+ * Drop never referenced entries
  * @param {number} olderThanHours - Age before collection
  * @return {Promise<number>} - Removed count
  */

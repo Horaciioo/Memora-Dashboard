@@ -11,10 +11,10 @@ import type { PlayProfileView } from '@/types/games/play/profile'
 import { cn } from '@/utils/classnames'
 
 /**
- * Level of each game, small tiles in the colour of the game, unplayed ones dimmed
+ * Level of each game
  * @param {Object} props - Games
  * @param {PlayProfileView['games']} props.games - Per game totals
- * @param {string} [props.playerId] - Another player, tiles open their figures
+ * @param {string} [props.playerId] - Another player
  * @return {JSX.Element | null}
  */
 

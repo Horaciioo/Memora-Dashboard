@@ -19,7 +19,7 @@ export interface FigureGridProps {
 }
 
 /**
- * Figures in one framed panel, split by hairlines
+ * Figures in one framed panel
  * @param {string} [title] - Panel title
  * @param {FigureItem[]} items - Figures
  * @param {string} columns - Grid column classes

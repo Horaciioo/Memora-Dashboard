@@ -10,7 +10,7 @@ export interface CreatorMemberBoxProps {
 }
 
 /**
- * Moderator box, the functions they hold at this creator
+ * Moderator box
  * @param {CreatorTeamMember} member - Moderator shown
  * @param {FieldOption[]} options - Functions open for the creator
  * @return {JSX.Element}

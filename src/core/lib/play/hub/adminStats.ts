@@ -8,7 +8,7 @@ export interface PlayGameShare {
 }
 
 /**
- * Share of each game over some days, the most played first
+ * Share of game over days
  * @param {PlayAdminDay[]} days - Days of the period
  * @return {{ sum: number; rows: PlayGameShare[] }} - Games finished & share of each
  */
@@ -35,7 +35,7 @@ export const shareByGame = (days: PlayAdminDay[]): { sum: number; rows: PlayGame
 /**
  * Busiest hour of the day
  * @param {number[]} hours - Games finished per hour
- * @return {number | null} - Hour, null when nothing was played
+ * @return {number | null} - Hour
  */
 
 export const peakHour = (hours: number[]): number | null => {

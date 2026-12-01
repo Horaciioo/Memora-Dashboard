@@ -6,7 +6,7 @@ const LAMPS = [0, 1, 2]
 const LAMP_GAP = 26
 
 /**
- * Stop & Go loading scene, four cars on the grid under lights that turn on
+ * Stop & Go loading scene
  * @return {JSX.Element}
  */
 

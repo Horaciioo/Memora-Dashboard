@@ -6,7 +6,7 @@ export interface CourseTileInfoProps {
 }
 
 /**
- * Facts of a course, one per line
+ * Facts of a course
  * @param {CourseTileInfoProps} props - One line per fact
  * @return {JSX.Element}
  */

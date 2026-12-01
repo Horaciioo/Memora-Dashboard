@@ -23,7 +23,7 @@ export interface PlayFriendsPanelProps {
 }
 
 /**
- * Friends column: own box, games going on, friends
+ * Friends column own box
  * @param {PlayFriendsPanelProps} props - Friends & tables
  * @return {JSX.Element | null}
  */

@@ -5,7 +5,7 @@ import { COMMON_CAPABILITIES, strip } from '@/core/services/nexus/handlers/game/
 import type { GameAdapter } from '@/core/services/nexus/handlers/game/adapters/types'
 
 /**
- * Suspens, the secret word is hidden
+ * Suspens
  * @type {GameAdapter}
  */
 

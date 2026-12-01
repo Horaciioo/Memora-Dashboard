@@ -1,5 +1,5 @@
 /**
- * What Memora says while she follows a Junior with a member
+ * Memora's junior follow line
  * @type {Record<string, string>}
  */
 

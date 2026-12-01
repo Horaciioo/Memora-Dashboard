@@ -8,7 +8,7 @@ import type { PlayProfileView } from '@/types/games/play/profile'
 import { cn } from '@/utils/classnames'
 
 /**
- * One row per game: level, progress, played & coloured record, most XP first
+ * Game row level & record
  * @param {Object} props - Games
  * @param {PlayProfileView['games']} props.games - Per game totals
  * @return {JSX.Element}

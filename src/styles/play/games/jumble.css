@@ -1,4 +1,4 @@
-/* Jumble ground: violet night, letters rising like bubbles */
+/* Jumble violet night ground */
 .play-room:has(.play-jumble) {
   background:
     radial-gradient(
@@ -39,7 +39,7 @@
     inset 0 1px 0 rgb(255 255 255 / 0.35);
 }
 
-/* Tile: drops in, then breathes on its own beat */
+/* Tile drops in then breathes */
 .play-jumble-tile {
   display: grid;
   place-items: center;
@@ -81,7 +81,7 @@
   }
 }
 
-/* Answer tiles flip face up one after the other */
+/* Answer tiles flip face up */
 .play-jumble-flip {
   animation: play-jumble-flip 560ms var(--motion-ease-out) backwards var(--delay);
   rotate: 0deg;
@@ -109,7 +109,7 @@
   }
 }
 
-/* Empty slot under the tiles, the hint one lit */
+/* Empty slot under tiles */
 .play-jumble-slot {
   border-bottom: 0.25rem solid color-mix(in srgb, var(--play-jumble-glow) 45%, transparent);
   color: var(--play-jumble-glow);
@@ -145,7 +145,7 @@
   }
 }
 
-/* Clock bar drains over the time left, red & nervous at the end */
+/* Clock bar drains red at end */
 .play-jumble-clock {
   position: relative;
   transform-origin: left center;
@@ -201,7 +201,7 @@
   }
 }
 
-/* Points thrown up over the solved word */
+/* Points thrown over solved word */
 .play-jumble-gain {
   animation: play-jumble-gain 900ms var(--motion-ease-out) backwards;
   text-shadow:
@@ -226,7 +226,7 @@
   }
 }
 
-/* Lightning ribbon of a very quick answer */
+/* Lightning ribbon for quick answer */
 .play-jumble-flash {
   animation: play-jumble-flash 700ms steps(2) infinite alternate;
 }
@@ -237,7 +237,7 @@
   }
 }
 
-/* Row of the scoreboard that just scored */
+/* Scoreboard row that scored */
 .play-jumble-scored {
   animation: play-jumble-scored 1100ms var(--motion-ease-out);
 }
@@ -267,7 +267,7 @@
   }
 }
 
-/* Loading scene of Jumble: scrambled tiles hopping one after the other */
+/* Jumble loading tiles hop */
 .play-scene-tile {
   animation: play-scene-tile 1.8s cubic-bezier(0.3, 0, 0.4, 1) infinite;
   animation-delay: calc(var(--tile) * 120ms);

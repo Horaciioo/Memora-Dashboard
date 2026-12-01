@@ -9,7 +9,7 @@ import type { PlayNoticeView } from '@/types/games/play/notices'
 import type { PlayPresence } from '@/types/games/play/lobby'
 
 /**
- * Feed: the game being played, then the news
+ * Feed of game played
  * @param {Object} props - Feed
  * @param {PlayPresence | null} props.presence - Game the player sits in
  * @param {PlayNoticeView[]} props.invites - Waiting news

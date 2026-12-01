@@ -10,7 +10,7 @@ import { changeSignalExtension } from '@/core/lib/system/changeSignal'
 // Same as the driver's default
 const DEFAULT_POOL_SIZE = 10
 
-// Locked games queue up, a waiting transaction gets room before failing
+// Locked games queue up
 const TRANSACTION_OPTIONS = { maxWait: 8000, timeout: 15000 }
 
 /**
@@ -28,7 +28,7 @@ const poolSize = (): number => {
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient }
 
 /**
- * Build a client bound to the configured datasource
+ * Build client for datasource
  * @return {PrismaClient} - Database client
  */
 

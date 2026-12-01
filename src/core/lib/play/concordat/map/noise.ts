@@ -1,4 +1,4 @@
-// Integer lattice hash, 0 to 1
+// Integer lattice hash
 const hashAt = (seed: number, x: number, y: number): number => {
   let value = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(seed, 1597334677)
   value = Math.imul(value ^ (value >>> 13), 1274126177)
@@ -8,7 +8,7 @@ const hashAt = (seed: number, x: number, y: number): number => {
 
 const smooth = (t: number): number => t * t * (3 - 2 * t)
 
-// Smooth value noise, 0 to 1
+// Smooth value noise
 const valueNoise = (seed: number, x: number, y: number): number => {
   const x0 = Math.floor(x)
   const y0 = Math.floor(y)
@@ -21,7 +21,7 @@ const valueNoise = (seed: number, x: number, y: number): number => {
 }
 
 /**
- * Layered noise, 0 to 1
+ * Layered noise
  * @param {number} seed - Noise seed
  * @param {number} x - Horizontal position
  * @param {number} y - Vertical position

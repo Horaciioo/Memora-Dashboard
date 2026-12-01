@@ -9,7 +9,7 @@ let rail: CalendarSidebarProps | null = null
 const listeners = new Set<() => void>()
 
 /**
- * Hands the calendar's month & switches to the sidebar
+ * Calendar month & switches sidebar
  * @param {CalendarSidebarProps | null} next - Rail state
  * @return {void}
  */

@@ -20,7 +20,7 @@ export interface PlaySection {
 }
 
 /**
- * Pages of Play under category titles, each page its own tab
+ * Pages of Play under category titles
  * @type {PlaySection[]}
  */
 
@@ -84,7 +84,7 @@ export interface PlayAdminPage {
 }
 
 /**
- * Administration pages, the sidebar of its room
+ * Administration pages
  * @type {PlayAdminPage[]}
  */
 
@@ -128,7 +128,7 @@ export const PLAY_ADMIN_PAGES: PlayAdminPage[] = [
 ]
 
 /**
- * Administration page a path belongs to, a player file counting as the players page
+ * Administration page a path belongs to
  * @param {string} path - Current path
  * @return {PlayAdminPage['key'] | undefined}
  */

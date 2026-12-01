@@ -4,7 +4,7 @@ import { prisma } from '@/core/lib/db'
 import { LegacyStatuses } from '@/utils/constants/training/legacy'
 
 /**
- * Members released from events at a moment
+ * Members released from events
  * @param {string[]} accountIds - Members convened
  * @param {Date} at - Moment of the event
  * @return {Promise<Set<string>>} - Members released

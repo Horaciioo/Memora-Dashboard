@@ -2,10 +2,10 @@ import { labelComponents } from '@/core/lib/play/concordat/map/grid'
 import type { ConcordatMap } from '@/types/games/concordat'
 import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
-// Labels per map & side, dropped with the map
+// Labels per map & side
 const cache = new WeakMap<ConcordatMap, { land?: Int32Array; sea?: Int32Array }>()
 
-// Connected groups of one side of the shore, zero for the other side
+// Connected groups on one shore side
 const labelsOf = (map: ConcordatMap, side: 'land' | 'sea'): Int32Array => {
   const held = cache.get(map) ?? {}
   cache.set(map, held)
@@ -20,7 +20,7 @@ const labelsOf = (map: ConcordatMap, side: 'land' | 'sea'): Int32Array => {
 }
 
 /**
- * Landmass of every tile: land joined by land shares a label, water is zero
+ * Landmass label per tile
  * @param {ConcordatMap} map - Map
  * @return {Int32Array} - Label per tile
  */
@@ -28,7 +28,7 @@ const labelsOf = (map: ConcordatMap, side: 'land' | 'sea'): Int32Array => {
 export const landmassesOf = (map: ConcordatMap): Int32Array => labelsOf(map, 'land')
 
 /**
- * Body of water of every tile: sea joined by sea shares a label, land is zero
+ * Water body per tile label
  * @param {ConcordatMap} map - Map
  * @return {Int32Array} - Label per tile
  */
@@ -36,7 +36,7 @@ export const landmassesOf = (map: ConcordatMap): Int32Array => labelsOf(map, 'la
 export const watersOf = (map: ConcordatMap): Int32Array => labelsOf(map, 'sea')
 
 /**
- * Label the lands & the waters now, so no tick pays for it later
+ * Label the lands & the waters now
  * @param {ConcordatMap} map - Map
  * @return {void}
  */

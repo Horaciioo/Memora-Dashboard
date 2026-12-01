@@ -1,5 +1,5 @@
 /**
- * What an integration link opens once its form is submitted
+ * Link target after form
  * @type {Record<string, string>}
  */
 
@@ -13,7 +13,7 @@ export type IntegrationLinkKindName =
   (typeof IntegrationLinkKinds)[keyof typeof IntegrationLinkKinds]
 
 /**
- * Kind of personal constraint a member volunteers
+ * Personal constraint a member volunteers
  * @type {Record<string, string>}
  */
 

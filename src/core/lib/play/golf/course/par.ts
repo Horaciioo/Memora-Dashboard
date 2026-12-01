@@ -2,7 +2,7 @@ import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 
 /**
- * Name of a score against the par of its hole
+ * Score name against hole par
  * @typedef {'ace' | 'albatross' | 'eagle' | 'birdie' | 'par' | 'bogey' | 'double' | 'over'} GolfParName
  */
 
@@ -10,7 +10,7 @@ export type GolfParName =
   'ace' | 'albatross' | 'eagle' | 'birdie' | 'par' | 'bogey' | 'double' | 'over'
 
 /**
- * Par of a hole: drawn in the layout, else read from the distance tee to cup, none for points holes
+ * Hole par from layout or distance
  * @param {GolfHoleLayout} layout - Drawn hole
  * @return {number | null} - Strokes expected
  */
@@ -44,10 +44,10 @@ export const parName = (strokes: number, par: number): GolfParName => {
 }
 
 /**
- * Card against the pars of the holes played
+ * Card against holes pars
  * @param {number[]} card - Strokes of each finished hole
- * @param {(number | null)[]} pars - Par of each hole of the course
- * @return {number} - Strokes over par, negative when under
+ * @param {(number | null)[]} pars - Par of each hole
+ * @return {number} - Strokes over par
  */
 
 export const cardVersusPar = (card: number[], pars: (number | null)[]): number =>

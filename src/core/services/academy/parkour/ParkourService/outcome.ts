@@ -34,7 +34,7 @@ import {
 import { launchWhenReady } from '@/core/services/academy/parkour/ParkourService/launch'
 
 /**
- * Graduate a junior: Modérateur, trade function, first division
+ * Graduate junior to Moderator
  * @param {ParkourRow} row - Junior row
  * @return {Promise<void>} - Graduated
  */
@@ -60,7 +60,7 @@ const graduate = async (row: ParkourRow): Promise<void> => {
 }
 
 /**
- * End a junior's parkour by dismissal or resignation: everything in course is cancelled
+ * End parkour by dismissal
  * @param {string} juniorId - Junior identifier
  * @param {DepartureKindName} kind - Dismissal or resignation
  * @param {string | null} actorId - Who ended it
@@ -97,7 +97,7 @@ export const endParkour = async (
     }),
   ])
 
-  // An existing member only leaves the team
+  // Existing member only leaves team
   if (row.account.role === MemberRoles.Junior) await closeNewcomer(row, kind, now)
   else await releaseAccount(row.accountId, row.session.functionId)
 
@@ -109,7 +109,7 @@ export const endParkour = async (
     subject: row.account.displayName,
   })
 
-  // A seat leaving may be the one the others were waiting on
+  // Leaving seat may be awaited one
   if (row.session.status === AcademySessionStatuses.Running) {
     await openSecondPeriodWhenReady(row.sessionId)
   } else {
@@ -157,7 +157,7 @@ const closeNewcomer = async (
     }),
   ])
 
-  // The announcement waits in the responsables' tasks
+  // Announcement waits in responsables tasks
   const trade = tradeOfFunction(row.session.jobFunction.name)
   const entry: DerankEntry = {
     username: row.account.discordUsername ?? row.account.displayName,
@@ -180,7 +180,7 @@ const closeNewcomer = async (
 }
 
 /**
- * Carry out what a responsable decided on a check-in
+ * Carry out responsable check-in decision
  * @param {string} reviewId - Decided check-in
  * @param {string} actorId - Responsable
  * @param {Date | null} deadlineAt - Third period deadline
@@ -206,7 +206,7 @@ export const applyDecision = async (
       await endParkour(row.id, DepartureKinds.Dismissal, actorId)
       return
     case 'secondPeriod':
-      // Late in a promotion already in period 2
+      // Late promotion already in period two
       if (row.session.secondPeriodAt) {
         await prisma.academyJunior.update({
           where: { id: row.id },
@@ -262,7 +262,7 @@ export const openDepartures = async () => {
     name: row.account.displayName,
     body: row.body,
     createdAt: row.createdAt,
-    // Dismissals still holding their pieces can be joined
+    // Dismissals holding pieces can join
     mergeable:
       row.kind === DepartureKinds.Dismissal && row.username !== null && row.mergedAt === null,
   }))

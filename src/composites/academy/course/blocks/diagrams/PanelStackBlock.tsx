@@ -24,8 +24,7 @@ export interface PanelStackBlockProps {
 }
 
 /**
- * The panel as it shows on Discord, its tiers lighting one after the other, with the factors
- * piled behind it that fan out around it once it is reached
+ * Panel as on Discord
  * @param {PanelStackBlockProps} props - Panel & factors declared in code
  * @return {JSX.Element}
  */
@@ -37,7 +36,7 @@ export const PanelStackBlock = ({ block }: PanelStackBlockProps) => {
   const PageIcon = ICONS[page.icon]
   const level = useLevelLook()(panel.level)
 
-  // The lit tier walks down the panel
+  // Lit tier walks down panel
   useEffect(() => {
     if (!isSeen) return
 

@@ -8,7 +8,7 @@ import type { ConcordatRoute, ConcordatState } from '@/types/games/concordat'
 const { trade } = CONCORDAT
 
 /**
- * Gold per second of one open route, for each of its two parties
+ * Gold per second of open route
  * @param {ConcordatState} state - Game
  * @param {ConcordatRoute} route - Route
  * @return {number} - Gold per second
@@ -19,7 +19,7 @@ export const routeIncome = (state: ConcordatState, route: ConcordatRoute): numbe
   const second = buildingById(state, route.buildingB)
   if (!first || !second) return 0
 
-  // Climbs with the time the route stays open
+  // Climbs with time route stays open
   const age = Math.min(1, (state.tick - route.since) / ticksOf(trade.rampSeconds))
   const ramp = trade.rampStart + (1 - trade.rampStart) * age
   const reach = Math.min(route.length / trade.refDistance, trade.maxDistanceFactor)
@@ -34,7 +34,7 @@ export const routeIncome = (state: ConcordatState, route: ConcordatRoute): numbe
 }
 
 /**
- * Trade income of a nation, held under a share of its land income
+ * Trade income of a nation
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Nation
  * @param {Set<number>} cut - Routes cut by war or blockade
@@ -58,7 +58,7 @@ export const tradeIncomeOf = (
 }
 
 /**
- * Trade income of every nation in one pass over the routes, index is the id minus one
+ * Trade income per nation
  * @param {ConcordatState} state - Game
  * @param {Set<number>} cut - Routes cut by war or blockade
  * @return {number[]} - Gold per second

@@ -3,14 +3,14 @@ import { IntegrationLinkKinds } from '@/utils/constants/platform/integration'
 import type { IntegrationLinkKindName } from '@/utils/constants/platform/integration'
 
 /**
- * What one link kind does once its form is submitted
+ * Link kind after form
  * @typedef {Object} IntegrationLinkOption
  * @property {string} label - Display label
- * @property {string} hint - What the mode changes for the person
+ * @property {string} hint - What the mode changes
  * @property {string} accent - Colour token
  * @property {boolean} createsAccount - Opens a member account
- * @property {boolean} enrolsAcademy - Takes a seat on the academy session
- * @property {boolean} awaitsApproval - Holds the account until a responsable validates it
+ * @property {boolean} enrolsAcademy - Takes a seat on academy session
+ * @property {boolean} awaitsApproval - Holds account until validated
  */
 
 interface IntegrationLinkOption {

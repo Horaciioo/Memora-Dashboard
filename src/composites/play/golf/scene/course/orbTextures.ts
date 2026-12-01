@@ -8,20 +8,20 @@ const ORB_PIXELS = 64
 // Power card pixels across & down
 const CARD_WIDTH = 96
 const CARD_HEIGHT = 128
-// Rounded corner, white frame & sheen band
+// Rounded corner
 const CARD_CORNER = 14
 const CARD_FRAME = 5
 const CARD_HUES = [0, 40, 70, 140, 200, 260, 310]
 
 /**
- * Rainbow power card: holographic gradient, white frame, a sheen band & a question mark
+ * Rainbow power card sheen
  * @param {string} font - Font family of the mark
  * @return {CanvasTexture} - Texture
  */
 
 export const orbCardTexture = (font: string): CanvasTexture =>
   canvasTexture(CARD_WIDTH, CARD_HEIGHT, (context) => {
-    // Frame, then the rainbow inside it
+    // Frame
     context.fillStyle = 'white'
     context.beginPath()
     context.roundRect(0, 0, CARD_WIDTH, CARD_HEIGHT, CARD_CORNER)
@@ -59,7 +59,7 @@ export const orbCardTexture = (font: string): CanvasTexture =>
   })
 
 /**
- * Soft dark disc fading at the rim, a contact shade
+ * Soft dark disc rim
  * @param {Color} ink - Shade colour
  * @return {CanvasTexture} - Texture
  */

@@ -9,7 +9,7 @@ import { parseDatamodel } from '@/core/lib/nexus/datamodel'
 import type { DataField, DataModel } from '@/core/lib/nexus/datamodel'
 
 /**
- * Column read from the Prisma data model
+ * Column read from Prisma model
  * @typedef {Object} NexusField
  * @property {string} name - Column name
  * @property {string} type - Prisma type or related model
@@ -25,7 +25,7 @@ export interface NexusField {
 }
 
 /**
- * Model read from the Prisma data model
+ * Model from Prisma data model
  * @typedef {Object} NexusModel
  * @property {string} name - Model name
  * @property {string} key - camelCase key
@@ -67,7 +67,7 @@ export const readModels = (): NexusModel[] =>
 let details: DataModel[] | null = null
 
 /**
- * Models with keys, uniques & relations
+ * Models with keys
  * @return {DataModel[]} - Parsed schema file
  */
 
@@ -87,7 +87,7 @@ export const detailsOf = (key: string): DataModel | undefined =>
   readDetails().find((model) => entityKey(model.name) === key)
 
 /**
- * Columns of a model, relations left out
+ * Columns of a model
  * @param {DataModel} model - Parsed model
  * @return {DataField[]} - Scalar & enum fields
  */

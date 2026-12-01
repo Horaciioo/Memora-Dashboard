@@ -2,7 +2,7 @@ import { APPLE_MOBILE, APPLE_OTHER_BROWSERS, STANDALONE_QUERY } from '@/declarat
 import type { PushSupport } from '@/types/system/pwa'
 
 /**
- * Whether Memora runs as an installed application
+ * Whether Memora runs as app
  * @return {boolean} - Standalone window
  */
 
@@ -11,7 +11,7 @@ export const isStandalone = (): boolean =>
   (navigator as Navigator & { standalone?: boolean }).standalone === true
 
 /**
- * Whether the device is an iPhone or an iPad
+ * Whether device is iPhone or iPad
  * @return {boolean} - Apple handheld
  */
 
@@ -20,7 +20,7 @@ export const isAppleMobile = (): boolean =>
   (navigator.platform === APPLE_MOBILE.desktopPlatform && navigator.maxTouchPoints > 1)
 
 /**
- * Whether this Apple handheld browser is not Safari
+ * Whether Apple browser is not Safari
  * @return {boolean} - Third-party browser
  */
 
@@ -28,7 +28,7 @@ export const isAppleOtherBrowser = (): boolean =>
   isAppleMobile() && APPLE_OTHER_BROWSERS.test(navigator.userAgent)
 
 /**
- * What this browser allows for pushes, iOS opening them to installed applications only
+ * What this browser allows for pushes
  * @return {PushSupport} - Support level
  */
 
@@ -41,7 +41,7 @@ export const readPushSupport = (): PushSupport => {
 }
 
 /**
- * Decode a base64url key for the push manager
+ * Decode base64url push key
  * @param {string} value - Base64url key
  * @return {Uint8Array<ArrayBuffer>} - Raw bytes
  */

@@ -15,7 +15,7 @@ import { MODVIEW_ACTION_EDITOR } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Text or icon face of a button
+ * Button text or icon
  * @param {ChatButtonEditorProps} props - Button & change handler
  * @return {JSX.Element}
  */

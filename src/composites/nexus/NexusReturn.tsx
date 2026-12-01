@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 import { NEXUS_COPY } from '@/declarations/nexus/copy'
 
 /**
- * Popup landing, tells the opener & closes
+ * Popup landing
  * @param {Object} props - Props
  * @param {boolean} props.succeeded - Second factor passed
  * @return {JSX.Element} - Short status

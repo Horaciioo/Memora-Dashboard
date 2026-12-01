@@ -6,7 +6,7 @@ import { SOCIAL_TOPICS } from '@/declarations/assistant/chat/social'
 import type { ChatTopic } from '@/declarations/assistant/chat/types'
 
 /**
- * Every subject, a tie goes to the first
+ * Every subject
  * @type {ChatTopic[]}
  */
 

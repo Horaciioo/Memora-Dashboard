@@ -6,7 +6,7 @@ import { SuspensLoadScene } from '@/composites/play/suspens/loading/SuspensLoadS
 import { SUSPENS_LOADING_TIPS } from '@/declarations/play/suspens/loadingTips'
 
 /**
- * Suspens loading: its scene & its tips on the shared frame
+ * Suspens loading shared frame
  * @param {PlayLoadingProps} props - Placement & progress
  * @return {JSX.Element}
  */

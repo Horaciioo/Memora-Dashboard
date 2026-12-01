@@ -15,7 +15,7 @@ import type { Random } from '@/core/lib/play/stopgo/deck'
 import type { StopGoBoardView } from '@/core/lib/play/stopgo/view'
 
 /**
- * Move a bot sends, tied to the board it read
+ * Move a bot sends
  * @typedef {Object} StopGoBotMove
  * @property {string} key - Board state it answers
  * @property {Record<string, unknown>} raw - Action body
@@ -27,7 +27,7 @@ export interface StopGoBotMove {
 }
 
 /**
- * What a bot reads & who it is
+ * What bot reads & is
  * @typedef {Object} StopGoBotInput
  */
 
@@ -41,7 +41,7 @@ export interface StopGoBotInput {
 type Player = StopGoBoardView['players'][number]
 type You = NonNullable<StopGoBoardView['you']>
 
-// Playable card with the targets the server allows
+// Playable card with server targets
 interface Option {
   id: string
   key: StopGoCardKey
@@ -68,7 +68,7 @@ const move = (
 })
 
 /**
- * Safety played against the attack aimed at the bot, a coup fourré
+ * Safety played against bot attack
  * @param {StopGoBotInput} input - Bot & board
  * @return {boolean} - Played
  */
@@ -89,7 +89,7 @@ const worthOf = (key: StopGoCardKey, me: Player, board: StopGoBoardView): number
   if (spec.family === StopGoFamilies.Distance) {
     const km = spec.km ?? 0
 
-    // A distance past the finish line never plays again
+    // Distance past finish never plays again
     return me.km + km > board.target ? 1 : 20 + km / 4
   }
   if (spec.family === StopGoFamilies.Safety) return 400
@@ -106,7 +106,7 @@ const worthOf = (key: StopGoCardKey, me: Player, board: StopGoBoardView): number
  * Opponents still in the race
  * @param {StopGoBoardView} board - Board
  * @param {string} botId - Bot
- * @return {Player[]} - Opponents, leader first
+ * @return {Player[]} - Opponents
  */
 
 const rivalsOf = (board: StopGoBoardView, botId: string): Player[] =>
@@ -131,7 +131,7 @@ const targetsOf = (key: StopGoCardKey, aimable: string[], preferred?: string): s
 }
 
 /**
- * Hand cards the server accepts, with their targets
+ * Hand cards the server accepts
  * @param {You} you - Private part
  * @return {Option[]} - Options
  */
@@ -142,7 +142,7 @@ const optionsOf = (you: You): Option[] =>
     .map((card) => ({ id: card.id, key: card.key, targets: you.playable[card.id] ?? [] }))
 
 /**
- * Gap made exactly by some of the distances
+ * Gap made by some distances
  * @param {number} gap - Km to make
  * @param {number[]} kms - Distances in hand
  * @return {boolean} - Reachable
@@ -156,7 +156,7 @@ const isReachable = (gap: number, kms: number[]): boolean => {
 }
 
 /**
- * Score of a playable card, the best is played
+ * Score of a playable card
  * @param {Option} option - Card & targets
  * @param {StopGoBotInput} input - Bot & board
  * @param {Player} me - Bot
@@ -178,7 +178,7 @@ const scoreOf = (
     const stopped: readonly string[] = STOPGO_SAFETIES[option.key as StopGoSafety]
     const isHit = me.hazards.some((hazard) => stopped.includes(hazard))
 
-    // Only the hard level keeps it in hand for a coup fourré, the others take the extra turn
+    // Only hard level keeps coup fourré
     return isHit ? 1100 : isHard ? 30 : 800
   }
   if (spec.family === StopGoFamilies.Distance) {
@@ -186,7 +186,7 @@ const scoreOf = (
     if (!isHard) return 500 + km
     if (gap === 0) return 2000
 
-    // Keep the cards that can still finish the race exactly
+    // Keep cards finishing the race exactly
     const others = you.hand
       .filter((card) => card.id !== option.id)
       .map((card) => STOPGO_CARDS[card.key].km ?? 0)
@@ -216,14 +216,14 @@ const scoreOf = (
 const specialMove = (input: StopGoBotInput, me: Player, you: You): StopGoBotMove | null => {
   const { board, level } = input
 
-  // Margin kept after paying the price of the reveal
+  // Margin after reveal price paid
   const isRich = me.km >= STOPGO_SETTINGS.mysteryCost + TUNING.revealMargin[level]
 
   return you.canReveal && isRich ? move(board, 'reveal', {}) : null
 }
 
 /**
- * Card thrown when nothing can be played
+ * Card thrown when nothing playable
  * @param {StopGoBotInput} input - Bot & board
  * @param {Player} me - Bot
  * @param {You} you - Private part
@@ -243,7 +243,7 @@ const discardMove = (input: StopGoBotInput, me: Player, you: You): StopGoBotMove
 }
 
 /**
- * Card kept out of the two a Good draw offers
+ * Card kept out of Good draw
  * @param {StopGoBotInput} input - Bot & board
  * @param {Player} me - Bot
  * @param {You} you - Private part
@@ -263,7 +263,7 @@ const pickMove = (input: StopGoBotInput, me: Player, you: You): StopGoBotMove =>
 }
 
 /**
- * Own turn: reveal, then the best card, else a discard
+ * Own turn reveal then best card
  * @param {StopGoBotInput} input - Bot & board
  * @param {Player} me - Bot
  * @param {You} you - Private part
@@ -279,7 +279,7 @@ const turnMove = (input: StopGoBotInput, me: Player, you: You): StopGoBotMove | 
   const { board, botId, level } = input
   const isEasy = level === PlayBotKinds.Easy
 
-  // The first card that works for the easy level
+  // First card working for easy level
   const best = isEasy
     ? options[0]
     : [...options].sort((a, b) => scoreOf(b, input, me, you) - scoreOf(a, input, me, you))[0]
@@ -290,9 +290,9 @@ const turnMove = (input: StopGoBotInput, me: Player, you: You): StopGoBotMove | 
 }
 
 /**
- * Move a Stop & Go bot sends from its own board
+ * Stop & Go bot move
  * @param {StopGoBotInput} input - Bot & board
- * @return {StopGoBotMove | null} - Move, null when nothing is asked of it
+ * @return {StopGoBotMove | null} - Move
  */
 
 export const decideStopGo = (input: StopGoBotInput): StopGoBotMove | null => {
@@ -301,9 +301,9 @@ export const decideStopGo = (input: StopGoBotInput): StopGoBotMove | null => {
   const you = board.you
   if (board.phase !== StopGoPhases.Playing || !me || !you) return null
 
-  // An attack aims at the bot, it answers before anything else
+  // An attack aims at the bot
   if (you.isAimed && board.window) {
-    // Without a safety the bot has nothing to answer, the window runs out
+    // Bot without safety has no answer
     if (!you.counterId) return null
 
     return move(board, wantsCounter(input) ? 'counter' : 'decline', {})
@@ -311,7 +311,7 @@ export const decideStopGo = (input: StopGoBotInput): StopGoBotMove | null => {
   if (board.pickerId === botId) return pickMove(input, me, you)
   if (board.turnId !== botId || board.window || board.pickerId) return null
 
-  // The card of the turn is taken before anything else
+  // Turn card taken first
   if (you.canDraw) return move(board, 'draw', {})
 
   return turnMove(input, me, you)

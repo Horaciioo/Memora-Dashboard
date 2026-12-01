@@ -14,7 +14,7 @@ type IconBaseProps = Parameters<typeof SSRBase>[0]
 export type IconShapes = [string, Record<string, unknown>][]
 
 /**
- * Phosphor icon holding only its used weights
+ * Phosphor icon with used weights only
  * @param {string} name - Display name
  * @param {Partial<Record<IconWeight, IconShapes>>} drawings - Shapes per weight
  * @return {Icon} - Icon

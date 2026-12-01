@@ -14,7 +14,7 @@ export interface ViewerMetricsProps {
 }
 
 /**
- * Messages & sanctions of a viewer, with the rise of the live beside each
+ * Messages & sanctions of a viewer
  * @param {ViewerMetricsProps} props - Totals & live rises
  * @return {JSX.Element}
  */

@@ -9,10 +9,10 @@ import { PLAY_PROFILE } from '@/declarations/ui/variants'
 import type { PlaySheetView } from '@/types/games/play/profile'
 
 /**
- * Games a player sat at most, each one opens its own figures
+ * Games a player sat at most
  * @param {Object} props - Games
  * @param {PlaySheetView['topGames']} props.games - Most played first
- * @param {string} [props.playerId] - Another player, none for the viewer
+ * @param {string} [props.playerId] - Another player
  * @param {boolean} [props.isWide] - Spans the grid
  * @return {JSX.Element | null}
  */

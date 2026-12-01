@@ -24,8 +24,8 @@ export interface ChangeSummary {
  * One field's move
  * @typedef {Object} ChangeLine
  * @property {string} label - Field label
- * @property {string | null} before - Value before, null when hidden
- * @property {string | null} after - Value after, null when hidden
+ * @property {string | null} before - Value before
+ * @property {string | null} after - Value after
  */
 
 export interface ChangeLine {
@@ -37,8 +37,8 @@ export interface ChangeLine {
 /**
  * Wording around a summary
  * @typedef {Object} SummaryOptions
- * @property {number} [maxListed] - Nouns spelled out before the rest is counted
- * @property {string} [context] - Phrase naming what the field belongs to
+ * @property {number} [maxListed] - Nouns spelled before rest counted
+ * @property {string} [context] - Phrase naming field belongs to
  */
 
 export interface SummaryOptions {
@@ -46,7 +46,7 @@ export interface SummaryOptions {
   context?: string
 }
 
-// Field kinds whose value is too long to quote in a one-line sentence
+// Long field kinds not quoted
 const LONG_KINDS = new Set(['textarea', 'markdown'])
 
 /**
@@ -84,7 +84,7 @@ const display = (field: FieldDefinition, value: FieldValue | undefined): string 
 }
 
 /**
- * Trim an interpolated value to a single readable token
+ * Trim interpolated value to token
  * @param {string} text - Raw value
  * @return {string} - Clipped value
  */
@@ -99,7 +99,7 @@ const clip = (text: string): string => {
 
 /**
  * Fill a sentence template
- * @param {string} template - Template holding {noun}, {value} & {context}
+ * @param {string} template - Template holding noun & value
  * @param {Object} parts - Replacements
  * @param {string} [parts.noun] - Field noun
  * @param {string} [parts.value] - Readable value
@@ -117,7 +117,7 @@ const fill = (
     .replace('{context}', parts.context ?? '')
 
 /**
- * Describe a single field's move on its own
+ * Describe one field move alone
  * @param {FieldDefinition} field - Field that moved
  * @param {FieldValue | undefined} before - Value before
  * @param {FieldValue | undefined} after - Value after
@@ -135,7 +135,7 @@ const describeField = (
   const wasBlank = isBlank(before)
   const isNowBlank = isBlank(after)
 
-  // The emoji reads as decorating the title
+  // Emoji decorates title
   if (field.kind === 'emoji') {
     if (wasBlank)
       return {
@@ -185,7 +185,7 @@ const describeField = (
 }
 
 /**
- * Join field nouns into a readable enumeration
+ * Join field nouns into list
  * @param {string[]} nouns - Field nouns
  * @return {string} - Enumeration
  */
@@ -217,7 +217,7 @@ const toLine = (
 }
 
 /**
- * Summarise what changed between two form snapshots
+ * Summarise form snapshot changes
  * @param {FieldDefinition[]} fields - Declarations bounding the comparison
  * @param {FormValues} before - Snapshot before the edit
  * @param {FormValues} after - Snapshot after the edit
@@ -242,7 +242,7 @@ export const summariseChange = (
   if (moves.length === 0) return null
   if (moves.length === 1) return { ...moves[0].clause, lines: [moves[0].line] }
 
-  // One verb when every move shares it
+  // One verb when moves share it
   const verbs = new Set(moves.map((move) => move.clause.verb))
   const nouns = moves.map((move) => nounOf(move.field))
   const listed =

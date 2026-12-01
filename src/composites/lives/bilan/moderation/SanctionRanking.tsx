@@ -17,7 +17,7 @@ export interface SanctionRankingProps {
 const SANCTIONS = ['TIMEOUT', 'BAN', 'WARN']
 
 /**
- * Who sanctioned the most, one box each with what they sanctioned with
+ * Who sanctioned the most
  * @param {ModeratorOption[]} options - Moderators
  * @param {Map<string, ModStat>} stats - Figures per moderator
  * @return {JSX.Element}

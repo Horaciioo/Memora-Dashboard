@@ -15,7 +15,7 @@ export const CALENDAR_AGENDA = {
     'flex flex-col pt-0.5 text-micro leading-tight font-bold tracking-wide text-[var(--color-ink-subtle)] uppercase',
   month: 'font-semibold normal-case first-letter:uppercase',
   rows: 'flex flex-col',
-  // Home planning row, flush to the sheet
+  // Home planning row
   row: 'ml-0 w-full text-left',
   rowSelected: 'ring-2 ring-[var(--color-pick)] ring-inset',
   time: 'shrink-0 text-xs font-bold tabular-nums text-[var(--color-ink)]',
@@ -36,20 +36,20 @@ export const CALENDAR_MOBILE = {
   view: 'flex min-h-11 items-center px-4 text-left text-sm font-medium transition-colors hover:bg-[var(--color-hover)]',
   viewActive: 'text-[var(--color-ink-accent)] font-bold',
   scrim: 'fixed inset-0 z-30',
-  // Week of a phone month: bars of the periods lie under the day numbers
+  // Week of phone month bars
   lanes: 'pointer-events-none absolute inset-x-0 top-7 z-[3] grid auto-rows-5 gap-y-0.5 md:hidden',
   lane: 'pointer-events-auto chip-solid truncate px-1 text-left text-micro font-semibold leading-5',
   laneOpens: 'ml-0.5 rounded-l-[var(--radius-sm)]',
   laneCloses: 'mr-0.5 rounded-r-[var(--radius-sm)]',
-  // Gap kept under the day number for the bars of the week
+  // Gap under week bars day
   laneSpacer: 'shrink-0 md:hidden',
   // Sheet of a touched day
   sheetTitle: 'text-lg font-bold first-letter:uppercase',
   sheetBody: 'flex flex-col gap-4',
   sheetAdd: 'w-full',
-  // One dot per entry of a day, wrapped under its number
+  // One dot per day entry
   dots: 'flex flex-wrap justify-center gap-1 px-0.5',
   dot: 'size-2 rounded-full bg-[var(--accent-mobile)]',
-  // Dots standing for the entries that do not fit
+  // Dots for hidden entries
   overflow: 'text-center text-xs leading-none tracking-widest text-[var(--color-ink-subtle)]',
 } as const

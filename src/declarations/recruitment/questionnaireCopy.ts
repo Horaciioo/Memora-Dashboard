@@ -1,5 +1,5 @@
 /**
- * Copy of the questionnaire & of the interview
+ * Copy of questionnaire & interview
  * @type {Record<string, string>}
  */
 

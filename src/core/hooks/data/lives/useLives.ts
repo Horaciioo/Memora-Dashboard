@@ -19,10 +19,10 @@ import type { LiveStatusName } from '@/utils/constants/live/lives'
  * @property {LiveView[]} lives - Open lives
  * @property {LiveView[]} recent - Lives closed within the day
  * @property {boolean} isSaving - Mutation in flight
- * @property {string | null} endedId - Live just closed, its report is offered
+ * @property {string | null} endedId - Live just closed
  * @property {() => void} dismissEnded - Leave the report for later
  * @property {(id: string, status: LiveStatusName) => Promise<boolean>} move - Change its status
- * @property {(id: string) => Promise<boolean>} reopen - Put back a live closed too soon
+ * @property {(id: string) => Promise<boolean>} reopen - Reopen a live closed early
  */
 
 export interface LiveCollection {
@@ -57,7 +57,7 @@ export const useLives = (initialLives: LiveView[], initialRecent: LiveView[]): L
       )
       if (!live) return false
 
-      // A closed live moves to the past ones, a cancelled one leaves
+      // Closed live moves to past ones
       setLives((current) =>
         isOpenLive(live.status)
           ? current.map((entry) => (entry.id === id ? live : entry))

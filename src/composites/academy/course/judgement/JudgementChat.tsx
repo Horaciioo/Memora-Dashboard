@@ -9,9 +9,9 @@ export interface JudgementChatProps {
   lines: ChatLine[]
   // Lines of the scene on screen
   shown: number
-  // Line the viewer answers with once warned
+  // Viewer answer line once warned
   reply: ChatLine | null
-  // What the mod has typed, & the notice left once sent
+  // What the mod has typed
   typed: string
   notice: string | null
   // The offending line is lit
@@ -19,7 +19,7 @@ export interface JudgementChatProps {
 }
 
 /**
- * Twitch chat of the case, with the input bar the warning is typed in
+ * Twitch chat of the case
  * @param {JudgementChatProps} props - Chat
  * @return {JSX.Element}
  */

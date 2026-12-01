@@ -64,7 +64,7 @@ const parseField = (field: FieldDefinition, raw: unknown, issues: FieldIssue[]):
   // Booleans never carry an empty state
   if (field.kind === 'toggle') return Boolean(raw)
 
-  // A day range is two ordered ISO days
+  // Day range is two ISO days
   if (field.kind === 'daterange') {
     const entries = toList(raw)
     if (entries.length < 2) return null
@@ -165,7 +165,7 @@ export const parseFormValues = (
     if (!isFieldVisible(field, draft)) continue
     if (!(field.name in raw) && !fillMissing) continue
 
-    // A field already rejected on its shape never reports "required" on top
+    // Rejected field never says required
     const before = issues.length
     const parsed = parseField(field, raw[field.name], issues)
     const wasRejected = issues.length > before

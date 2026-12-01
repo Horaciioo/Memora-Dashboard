@@ -15,7 +15,7 @@ export interface CandidateTimelineProps {
 }
 
 /**
- * Every moment of a candidate drawn on a vertical thread
+ * Candidate moments on thread
  * @param {Record<CandidateStage, TimelineState>} states - State per moment
  * @param {(stage: CandidateStage) => void} [onToggle] - Places the candidate on a moment
  * @return {JSX.Element}
@@ -35,7 +35,7 @@ export const CandidateTimelineBody = ({ states, onToggle }: CandidateTimelinePro
 )
 
 /**
- * Timeline in its own box, under the identity rail
+ * Timeline in its own box
  * @param {CandidateTimelineProps} props - States & handlers
  * @return {JSX.Element}
  */

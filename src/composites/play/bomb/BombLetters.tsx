@@ -3,7 +3,7 @@ import { BOMB_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Bonus letters in a column, the used ones struck
+ * Bonus letters in a column
  * @param {Object} props - Letters
  * @param {string[]} props.alphabet - Letters to use
  * @param {string[]} props.gathered - Letters used

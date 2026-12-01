@@ -64,7 +64,7 @@ const MEETING_AUDIENCE_MAP: Record<MeetingAudienceName, MeetingAudienceOption> =
 export const MEETING_AUDIENCE_REGISTRY = createRegistry(MEETING_AUDIENCE_MAP)
 
 /**
- * Rail entry lit by each late-item flag
+ * Rail entry lit by late flags
  * @type {Record<keyof OverdueFlags, string>}
  */
 

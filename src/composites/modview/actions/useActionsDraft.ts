@@ -26,7 +26,7 @@ const newAction = (kind: ModActionKind): ModActionConfig => ({
 })
 
 /**
- * Draft of the custom actions, every edit shown live in the chat until saved
+ * Draft of the custom actions
  * @return {Object} - Draft & the gestures that change it
  */
 
@@ -47,7 +47,7 @@ export const useActionsDraft = () => {
     patch: (id: string, values: Partial<ModActionConfig>) =>
       change(draft.map((entry) => (entry.id === id ? { ...entry, ...values } : entry))),
     move: (from: string, to: string) => change(moveById(draft, from, to)),
-    // Returns the fresh action so it can open at once
+    // Returns fresh action to open now
     add: (kind: ModActionKind): ModActionConfig => {
       const fresh = newAction(kind)
       change([...draft, fresh])

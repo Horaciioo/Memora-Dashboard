@@ -24,7 +24,7 @@ export const AcademySessionStatuses = {
 } as const
 
 /**
- * Phases past which a session no longer moves
+ * Session phases passed
  * @type {AcademySessionStatusName[]}
  */
 
@@ -34,7 +34,7 @@ export const FINISHED_ACADEMY_SESSION_STATUSES: AcademySessionStatusName[] = [
 ]
 
 /**
- * Outcome of a junior inside a session
+ * Junior outcome in a session
  * @type {Record<string, string>}
  */
 
@@ -60,7 +60,7 @@ export const AcademyStages = {
 } as const
 
 /**
- * Who is responsible for carrying out a timeline step
+ * Who carries out a timeline step
  * @type {Record<string, string>}
  */
 
@@ -72,7 +72,7 @@ export const StepOwners = {
 } as const
 
 /**
- * Kind of trace kept on a junior's FSI
+ * Trace kept on a junior FSI
  * @type {Record<string, string>}
  */
 
@@ -93,7 +93,7 @@ export const ObjectiveStatuses = {
 } as const
 
 /**
- * Outcome proposed at the end of a voice check-in
+ * Outcome proposed after a check-in
  * @type {Record<string, string>}
  */
 

@@ -7,7 +7,7 @@ import { CONCORDAT_HUB } from '@/declarations/play/concordat/hub'
 import { PLAY_HUB } from '@/declarations/ui/variants'
 
 /**
- * The world map in 2D behind the Concordat hub, oceans & land
+ * World map behind Concordat
  * @return {JSX.Element}
  */
 
@@ -20,7 +20,7 @@ export const PlayConcordatMap = () => {
     if (!target || !context) return
 
     const map = generateMap(CONCORDAT_HUB.map)
-    // Each tile is a square of whole pixels, so every edge stays sharp
+    // Tile of whole pixels
     const tiles = document.createElement('canvas')
     tiles.width = map.width
     tiles.height = map.height

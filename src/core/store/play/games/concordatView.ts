@@ -11,7 +11,7 @@ import type {
 } from '@/utils/constants/games/concordat'
 
 /**
- * Tool armed on the map: a building to set down or a missile to aim
+ * Tool armed on map builds
  * @typedef {Object} ConcordatTool
  */
 
@@ -22,7 +22,7 @@ export type ConcordatTool =
   | { kind: 'fleet' }
 
 /**
- * Click echo on the map: a ripple, & for an expansion the tile it heads for
+ * Click echo on map ripple
  * @typedef {Object} ConcordatMark
  */
 
@@ -33,13 +33,13 @@ export interface ConcordatMark {
 }
 
 /**
- * Concordat screen state shared by the board & its HUD
+ * Concordat screen state shared with HUD
  * @typedef {Object} ConcordatViewStore
  * @property {number} percent - Share of troops engaged
  * @property {number} recenterTick - Counter bumped on each ask
- * @property {{ tile: number; tick: number }} jump - Tile the camera is asked to centre on
+ * @property {{ tile: number; tick: number }} jump - Tile camera centres on
  * @property {(percent: number) => void} setPercent - Change the share
- * @property {() => void} recenter - Ask the camera back to the own nation
+ * @property {() => void} recenter - Camera back to own nation
  */
 
 interface ConcordatViewStore {
@@ -71,7 +71,7 @@ export const useConcordatViewStore = create<ConcordatViewStore>()((set) => ({
   standSort: 'tiles',
   standDesc: true,
   standColumns: CONCORDAT_STANDING_DEFAULTS,
-  // Same column twice flips the order, a new one starts biggest first
+  // Same column twice flips the order
   sortStandings: (column) =>
     set((state) =>
       state.standSort === column

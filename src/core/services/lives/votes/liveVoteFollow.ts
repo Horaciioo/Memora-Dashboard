@@ -8,12 +8,12 @@ import { SECOND_MS } from '@/utils/constants/time'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 
 /**
- * What sets one vote apart from another
+ * What sets one vote apart
  * @typedef {Object} VoteSource
  */
 
 export interface VoteSource<Row extends { id: string }, View> {
-  // Right the channel owner must have granted
+  // Right channel owner must grant
   scope: string
   read: (seat: TwitchSeat) => Promise<Row | null>
   toView: (row: Row, startedBy: string | null, now: number) => View | null
@@ -21,17 +21,17 @@ export interface VoteSource<Row extends { id: string }, View> {
 }
 
 /**
- * Keep a live's room told where one of its votes stands
+ * Keep live room told of votes
  * @param {VoteSource} source - Vote followed
- * @return {Object} - Sync, announce & forget
+ * @return {Object} - Sync
  */
 
 export const createVoteFollow = <Row extends { id: string }, View>(
   source: VoteSource<Row, View>
 ) => {
-  // Running follows, per live
+  // Running follows
   const follows = new Map<string, ReturnType<typeof setInterval>>()
-  // Last state told, per live
+  // Last state told
   const told = new Map<string, string>()
   // Members who launched one
   const authors = new Map<string, string>()
@@ -63,7 +63,7 @@ export const createVoteFollow = <Row extends { id: string }, View>(
     follows.set(liveId, timer)
   }
 
-  // Read once, followed while it shows
+  // Read once
   const sync = async (
     liveId: string,
     broadcasterId: string,
@@ -79,7 +79,7 @@ export const createVoteFollow = <Row extends { id: string }, View>(
     else stop(liveId)
   }
 
-  // Notes who launched the vote just created
+  // Notes who launched vote just created
   const announce = async (liveId: string, seat: TwitchSeat, author: string): Promise<void> => {
     const row = await source.read(seat)
     if (row) authors.set(row.id, author)

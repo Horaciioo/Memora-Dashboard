@@ -7,7 +7,7 @@ export const LIVECON_PERMISSIONS = {
   LiveconUpdate: 'livecon:update',
 } as const
 
-// Livecon permission catalogue, root first
+// Livecon permission catalogue
 export const LIVECON_PERMISSION_LIST: PermissionMeta[] = [
   {
     name: LIVECON_PERMISSIONS.LiveconRead,

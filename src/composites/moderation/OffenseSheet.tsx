@@ -46,8 +46,7 @@ const TABS: TabItem[] = [
 ]
 
 /**
- * One offence opened in full: profile, ladder & detection in three tabs. A manager rewrites any
- * of it by clicking it, nothing carries an edit button
+ * Offence three tabs profile ladder
  * @param {OffenseSheetProps} props - Offence
  * @return {JSX.Element}
  */
@@ -66,7 +65,7 @@ export const OffenseSheet = ({
 }: OffenseSheetProps) => {
   const [tab, setTab] = useState('profile')
   const [levelId, setLevelId] = useState(startLevel.id)
-  // Livecon the sheet reads, any of them
+  // Livecon the sheet reads
   const level = levels.find((entry) => entry.id === levelId) ?? startLevel
 
   const saveField = (name: string) => (value: string) =>

@@ -15,7 +15,7 @@ export const PRESENCE_STYLES = {
   active: '',
   idle: 'opacity-55',
   left: 'opacity-35 grayscale',
-  // Socket lost, nothing is sure
+  // Socket lost
   uncertain: 'opacity-45 grayscale-[60%]',
   more: 'bg-[var(--color-surface-sunken)] text-[var(--color-ink-subtle)]',
   down: 'mr-1 inline-flex size-8 items-center justify-center text-[var(--color-ink-subtle)]',
@@ -31,7 +31,7 @@ export const PRESENCE_STYLES = {
 
 export const PEER_CARET_STYLES = {
   layer: 'pointer-events-none absolute inset-0 z-10 overflow-visible',
-  // Glides between positions, never jumps
+  // Glides between positions
   caret:
     'absolute top-0 left-0 transition-transform duration-150 ease-out will-change-transform motion-reduce:transition-none',
   line: 'absolute top-0 -left-px w-0.5 rounded-full bg-[var(--caret-tint)]',

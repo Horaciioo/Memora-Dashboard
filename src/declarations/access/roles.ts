@@ -20,7 +20,7 @@ import type { IconName } from '@/declarations/ui/glyphs/icons'
  * @property {string} summary - Short description
  * @property {number} rank - Higher outranks lower
  * @property {string} accent - Token driving the badge colour
- * @property {IconName} icon - Glyph replacing the label on compact badges
+ * @property {IconName} icon - Glyph replacing the label
  * @property {NavigationViewName} [view] - Rail view the level unlocks
  */
 
@@ -111,7 +111,7 @@ export const ENCADREMENT_ROLES: MemberRoleName[] = ROLE_REGISTRY.keys
   .sort((left, right) => ROLE_MAP[left].rank - ROLE_MAP[right].rank)
 
 /**
- * Levels sitting in a creator's Administration, highest first, the Employés left out
+ * Levels sitting in a creator's Administration
  * @type {MemberRoleName[]}
  */
 
@@ -186,7 +186,7 @@ export const ACADEMY_PERIOD_REGISTRY = createRegistry(ACADEMY_PERIOD_MAP)
 const ALL_PERMISSIONS: PermissionName[] = PermissionsList.map((entry) => entry.name)
 
 /**
- * Rights of a Responsable, the employee holds the same
+ * Rights of a Responsable
  * @type {PermissionName[]}
  */
 

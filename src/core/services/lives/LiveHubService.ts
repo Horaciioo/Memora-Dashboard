@@ -15,12 +15,12 @@ import { DAY_MS, MINUTE_MS } from '@/utils/constants/time'
 const INFRACTION_KINDS = ['DELETE', 'TIMEOUT', 'BAN', 'WARN'] as const
 
 /**
- * Figures on one creator over a period, the whole team's when no member is given
- * @param {string | null} accountId - Member, null for the team
+ * Creator figures over period
+ * @param {string | null} accountId - Member
  * @param {string} youtuberId - Creator
  * @param {Date} from - Period start
  * @param {Date} to - Period end
- * @return {Promise<number[]>} - Infractions, seconds, messages, lives, moderators
+ * @return {Promise<number[]>} - Infractions
  */
 
 const figuresOver = async (accountId: string | null, youtuberId: string, from: Date, to: Date) => {
@@ -58,7 +58,7 @@ const figuresOver = async (accountId: string | null, youtuberId: string, from: D
     }),
   ])
 
-  // Stretches of a member on a live merge, so a moment counts once
+  // Stretches of member on live merge
   const seconds = [...Map.groupBy(stints, (row) => `${row.liveId}:${row.accountId}`).values()]
     .flatMap((rows) => foldStints(rows, new Date(Math.min(+to, Date.now()))))
     .reduce((sum, total) => sum + total.seconds, 0)
@@ -67,7 +67,7 @@ const figuresOver = async (accountId: string | null, youtuberId: string, from: D
 }
 
 /**
- * Personal Live hub: for each creator of the perimeter, the member's figures, latest lives & next live
+ * Personal Live hub figures & lives
  * @param {AccessScope} scope - Creator perimeter
  * @param {string} accountId - Signed-in member
  * @return {Promise<LiveHubCreator[]>} - One entry per creator
@@ -119,7 +119,7 @@ export const readLiveHub = async (
       ])
       const keys: LiveHubFigure['key'][] = ['infractions', 'time', 'messages', 'lives']
       const teamKeys: LiveHubFigure['key'][] = [...keys, 'moderators']
-      // On air first, else the soonest still to come
+      // On air first
       const next =
         creator.lives.find((row) => row.status === LiveStatuses.Live) ??
         creator.lives.find(

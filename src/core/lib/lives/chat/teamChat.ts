@@ -9,7 +9,7 @@ import type { LiveTeamReaction } from '@/types/live/team'
  * @typedef {Object} MentionSeats
  * @property {LivePerson[]} members - Convened team
  * @property {string[]} coordinatorIds - Coordinating now
- * @property {string} designatedId - Designated member, empty when none
+ * @property {string} designatedId - Designated member
  */
 
 export interface MentionSeats {
@@ -19,10 +19,10 @@ export interface MentionSeats {
 }
 
 /**
- * Mention kinds written in a text, as @label
+ * Mention kinds written in a text
  * @param {string} body - Text
  * @param {Partial<Record<TeamMentionKind, string>>} [labels] - Label overrides
- * @param {TeamChatScope} [scope] - Room written in, bounds the kinds
+ * @param {TeamChatScope} [scope] - Room written in
  * @return {TeamMentionKind[]} - Kinds called
  */
 
@@ -39,11 +39,11 @@ export const mentionsIn = (
 }
 
 /**
- * Whether a member is called by some mentions
+ * Whether member is called by mentions
  * @param {TeamMentionKind[]} mentions - Kinds called
  * @param {string} accountId - Member
  * @param {MentionSeats} seats - Team of the live
- * @param {TeamChatScope} [scope] - Room, outsiders of the referents room are never called
+ * @param {TeamChatScope} [scope] - Room
  * @return {boolean} - Called
  */
 
@@ -69,10 +69,10 @@ export const isCalled = (
 }
 
 /**
- * Keep only known mention kinds the room can call
+ * Keep known mention kinds for room
  * @param {unknown} value - Raw list
  * @param {TeamChatScope} [scope] - Room
- * @return {TeamMentionKind[]} - Valid kinds, once each
+ * @return {TeamMentionKind[]} - Valid kinds
  */
 
 export const cleanMentions = (value: unknown, scope: TeamChatScope = 'all'): TeamMentionKind[] =>
@@ -83,7 +83,7 @@ export const cleanMentions = (value: unknown, scope: TeamChatScope = 'all'): Tea
     : []
 
 /**
- * Piece of a message, a mention or plain text
+ * Piece of a message
  * @typedef {Object} MentionSegment
  * @property {string} text - Text
  * @property {boolean} isMention - Called a group
@@ -114,14 +114,14 @@ export const mentionSegments = (body: string, labels: string[]): MentionSegment[
 /**
  * Room named by a raw value
  * @param {unknown} value - Raw room
- * @return {TeamChatScope} - Known room, all otherwise
+ * @return {TeamChatScope} - Known room
  */
 
 export const cleanScope = (value: unknown): TeamChatScope =>
   TEAM_CHAT_SCOPES.find((scope) => scope === value) ?? 'all'
 
 /**
- * Reaction rows gathered per emoji, in order of first use
+ * Reaction rows gathered per emoji
  * @param {{ emoji: string, accountId: string }[]} rows - One row per member & emoji
  * @return {LiveTeamReaction[]} - One entry per emoji
  */
@@ -136,7 +136,7 @@ export const groupReactions = (
 }
 
 /**
- * Whether a teammate reads a room, shown on the tabs
+ * Whether a teammate reads a room
  * @param {LivePerson | undefined} member - Teammate
  * @param {TeamChatScope} scope - Room
  * @return {boolean} - Room open to them
@@ -150,9 +150,9 @@ export const canSeeScope = (member: LivePerson | undefined, scope: TeamChatScope
 }
 
 /**
- * Whether a teammate reads the referents room
+ * Whether teammate reads referents room
  * @param {LivePerson | undefined} member - Teammate
- * @return {boolean} - Referent, responsable or above
+ * @return {boolean} - Referent
  */
 
 export const canSeeReferents = (member: LivePerson | undefined): boolean =>

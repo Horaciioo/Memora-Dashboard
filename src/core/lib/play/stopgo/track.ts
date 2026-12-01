@@ -3,7 +3,7 @@ import { STOPGO_TRACK, circuitOf } from '@/declarations/play/stopgo/track'
 import type { StopGoFeature } from '@/declarations/play/stopgo/track'
 
 /**
- * Piece of road, a straight or a quarter turn
+ * Piece of road
  * @typedef {Object} StopGoPiece
  */
 
@@ -11,7 +11,7 @@ export type StopGoPiece =
   { kind: 'line'; length: number } | { kind: 'arc'; turn: 1 | -1; radius: number }
 
 /**
- * Place & heading on the board, heading in degrees, 0 up, clockwise
+ * Place & heading on the board
  * @typedef {Object} StopGoPose
  */
 
@@ -46,7 +46,7 @@ export interface StopGoTrackPlan {
   // Left edge & width of the drawing
   minX: number
   width: number
-  // Distance of the outer road from the centre line
+  // Distance of outer road from centre
   maxOffset: number
   // Bend radius of the centre line
   bendRadius: number
@@ -58,10 +58,10 @@ const cache = new Map<string, StopGoTrackPlan>()
 const toRadians = (degrees: number) => (degrees * Math.PI) / 180
 
 /**
- * Pose after walking a part of a piece
+ * Pose after walking piece part
  * @param {StopGoPose} from - Start
  * @param {StopGoPiece} piece - Piece
- * @param {number} share - Part walked, 0 to 1
+ * @param {number} share - Part walked
  * @return {StopGoPose} - End
  */
 
@@ -90,7 +90,7 @@ export const advance = (from: StopGoPose, piece: StopGoPiece, share: number): St
 }
 
 /**
- * Length of a piece along the centre line
+ * Length of piece on centre line
  * @param {StopGoPiece} piece - Piece
  * @return {number} - Length
  */
@@ -99,11 +99,11 @@ const lengthOf = (piece: StopGoPiece) =>
   piece.kind === 'line' ? piece.length : (piece.radius * Math.PI) / 2
 
 /**
- * Pieces of one feature, `way` is the side the road moves toward
+ * Pieces of one feature
  * @param {StopGoFeature} feature - Feature
  * @param {number} radius - Bend radius
  * @param {1 | -1} way - Side to move toward
- * @return {{ pieces: StopGoPiece[], flips: boolean, height: number }} - Pieces, side change, climb
+ * @return {{ pieces: StopGoPiece[], flips: boolean, height: number }} - Pieces
  */
 
 const featureOf = (feature: StopGoFeature, radius: number, way: 1 | -1) => {
@@ -132,7 +132,7 @@ const featureOf = (feature: StopGoFeature, radius: number, way: 1 | -1) => {
 }
 
 /**
- * Cuts the pieces of a map into portions of the same length, a bend stays whole
+ * Cut map pieces into equal portions
  * @param {StopGoPiece[]} pieces - Pieces of the map
  * @return {StopGoPiece[][]} - Portions
  */
@@ -165,11 +165,11 @@ const portionsOf = (pieces: StopGoPiece[]): StopGoPiece[][] => {
 }
 
 /**
- * Pieces of one map, the features spread over a straight road that always ends upright
- * @param {StopGoFeature[]} features - Features, in order
+ * Pieces of one map
+ * @param {StopGoFeature[]} features - Features
  * @param {number} radius - Bend radius
- * @param {1 | -1} start - Side the map starts on, RIGHT means moving right first
- * @return {{ portions: StopGoPiece[][], end: 1 | -1 }} - Portions & the side the map ends on
+ * @param {1 | -1} start - Side the map starts on
+ * @return {{ portions: StopGoPiece[][], end: 1 | -1 }} - Portions & side map ends
  */
 
 const mapOf = (features: StopGoFeature[], radius: number, start: 1 | -1) => {
@@ -197,8 +197,8 @@ const mapOf = (features: StopGoFeature[], radius: number, start: 1 | -1) => {
 }
 
 /**
- * Offset of a road from the centre line, positive on the right
- * @param {number} lane - Road, from 0
+ * Road offset from centre line
+ * @param {number} lane - Road
  * @param {number} lanes - Roads side by side
  * @return {number} - Offset
  */
@@ -207,9 +207,9 @@ export const offsetOf = (lane: number, lanes: number) =>
   (lane - (lanes - 1) / 2) * STOPGO_TRACK.laneGap
 
 /**
- * Track of a race, roads side by side, built once per size
+ * Track of a race
  * @param {number} target - Distance to reach
- * @param {number} lanes - Roads, 2 to 4
+ * @param {number} lanes - Roads
  * @return {StopGoTrackPlan} - Track
  */
 
@@ -259,7 +259,7 @@ export const trackOf = (target: number, lanes: number): StopGoTrackPlan => {
  * Piece under a distance
  * @param {StopGoTrackPlan} plan - Track
  * @param {number} km - Distance
- * @return {{ start: StopGoPose, piece: StopGoPiece, share: number }} - Piece, its start & the part walked
+ * @return {{ start: StopGoPose, piece: StopGoPiece, share: number }} - Piece
  */
 
 export const pieceAt = (plan: StopGoTrackPlan, km: number) => {
@@ -287,7 +287,7 @@ export const pieceAt = (plan: StopGoTrackPlan, km: number) => {
 }
 
 /**
- * Pose shifted sideways, positive to the right of the heading
+ * Pose shifted sideways
  * @param {StopGoPose} pose - Pose on the centre line
  * @param {number} offset - Sideways distance
  * @return {StopGoPose} - Shifted pose
@@ -304,7 +304,7 @@ export const shifted = (pose: StopGoPose, offset: number): StopGoPose => {
 }
 
 /**
- * Pose of a car, the same distance gives the same pose for every reader
+ * Pose of a car
  * @param {StopGoTrackPlan} plan - Track
  * @param {number} km - Distance
  * @param {number} lane - Road
@@ -318,7 +318,7 @@ export const pointAt = (plan: StopGoTrackPlan, km: number, lane: number): StopGo
 }
 
 /**
- * Sign of a hundred kilometres, the last one is the finish
+ * Sign of a hundred kilometres
  * @param {number} target - Distance to reach
  * @return {{ km: number, isFinish: boolean }[]} - Signs
  */
@@ -333,10 +333,10 @@ export const signsOf = (target: number) => {
 }
 
 /**
- * Pose beside the outer kerb, on the outside of a bend
+ * Pose beside the outer kerb
  * @param {StopGoTrackPlan} plan - Track
  * @param {number} km - Distance
- * @return {StopGoPose} - Pose, heading kept
+ * @return {StopGoPose} - Pose
  */
 
 export const edgeAt = (plan: StopGoTrackPlan, km: number): StopGoPose => {
@@ -348,7 +348,7 @@ export const edgeAt = (plan: StopGoTrackPlan, km: number): StopGoPose => {
 }
 
 /**
- * SVG outline of one road over a run of maps
+ * SVG outline of road over maps
  * @param {StopGoTrackPlan} plan - Track
  * @param {number} firstMap - First map
  * @param {number} lastMap - Last map

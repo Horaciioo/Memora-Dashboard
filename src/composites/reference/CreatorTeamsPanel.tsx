@@ -19,16 +19,16 @@ export interface CreatorTeamsPanelProps {
 }
 
 /**
- * Functions of a creator, all open, with who holds each
+ * Functions of a creator
  * @param {string} youtuberId - Creator identifier
  * @param {CreatorTeamData} initial - Data resolved server-side
- * @param {boolean} canManage - Viewer may close a function, the root administrator alone
+ * @param {boolean} canManage - Viewer may close a function
  * @return {JSX.Element}
  */
 
 export const CreatorTeamsPanel = ({ youtuberId, initial, canManage }: CreatorTeamsPanelProps) => {
   const { data, isSaving, setEnabled } = useCreatorTeams(initial, youtuberId)
-  // Closing a function waits for a second look
+  // Closing a function needs second look
   const [closing, setClosing] = useState<string[] | null>(null)
 
   // Principal ones first

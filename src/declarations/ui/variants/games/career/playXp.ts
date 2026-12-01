@@ -1,7 +1,7 @@
 const BLOCK = 'play-hud-block'
 
 /**
- * End of game XP screen: skinned panel, two ladders, boxes of XP earned
+ * End of game XP skinned panel
  * @type {Record<string, string>}
  */
 
@@ -29,7 +29,7 @@ export const PLAY_XP = {
 } as const
 
 /**
- * End of game page: result beside a column of cards in the game skin
+ * End of game result with cards
  * @type {Record<string, string>}
  */
 
@@ -94,7 +94,7 @@ export const PLAY_END_PAGE = {
   awardLabel:
     'truncate text-[0.6rem] leading-none font-black tracking-widest text-[var(--play-ink-faint)] uppercase',
   awardName: 'truncate text-sm leading-none font-extrabold text-[var(--play-ink)]',
-  // Trophy unlocked as the game ended, lit in its rarity
+  // Trophy unlocked as the game ended
   trophy:
     'play-end-pop play-end-shine relative flex items-center gap-3 overflow-hidden rounded-2xl bg-[linear-gradient(135deg,color-mix(in_srgb,var(--rarity)_38%,var(--play-chip)),var(--play-chip)_85%)] py-2 pr-3 pl-2.5 ring-2 ring-[var(--rarity)]/70',
   trophyIcon:

@@ -6,7 +6,7 @@ import { foldLetter } from '@/core/lib/play/suspens'
 import { SUSPENS_SETTINGS } from '@/declarations/play'
 
 /**
- * Letters typed on the keyboard, outside any field, sent as moves
+ * Letters typed on the keyboard
  * @param {boolean} isOpen - The viewer may play a letter
  * @param {(letter: string) => void} onLetter - Letter typed
  * @return {void}

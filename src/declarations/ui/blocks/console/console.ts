@@ -37,7 +37,7 @@ export const CONSOLE_BLOCK = {
 } as const
 
 /**
- * Access console classes — a rail of roles that collapses into a three-tab panel
+ * Access console role rail classes
  * @type {Record<string, string>}
  */
 

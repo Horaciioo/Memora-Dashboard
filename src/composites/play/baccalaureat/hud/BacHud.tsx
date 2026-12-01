@@ -18,17 +18,17 @@ export interface BacHudProps {
   players: BacPlayer[]
   viewerId: string
   isSeated: boolean
-  // Letter shown once the countdown is over
+  // Letter shown after countdown
   isLetterOut: boolean
   // Null when no clock runs
   clock: { left: number; total: number } | null
-  // Players done writing or voting, null before
+  // Players done writing or voting
   progress: string[] | null
   isVoting: boolean
 }
 
 /**
- * Baccalaureat HUD: round, letter, clock, who is ready, & the running totals
+ * Baccalaureat HUD totals
  * @param {BacHudProps} props - Round & table
  * @return {JSX.Element}
  */

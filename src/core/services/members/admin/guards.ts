@@ -18,7 +18,7 @@ export interface AdminActor {
   isAdmin: boolean
 }
 
-// Everything a heavy gesture reads on its target
+// Everything heavy gesture reads on target
 const TARGET_SELECT = {
   id: true,
   discordId: true,
@@ -31,7 +31,7 @@ const TARGET_SELECT = {
 } as const
 
 /**
- * Load the member a heavy gesture lands on, refusing what it must never touch
+ * Load member heavy gesture lands
  * @param {string} id - Account identifier
  * @param {AdminActor} actor - Who is acting
  * @param {boolean} [allowSelf] - The root account may target itself
@@ -42,12 +42,12 @@ export const loadTarget = async (id: string, actor: AdminActor, allowSelf = fals
   const row = await prisma.account.findUnique({ where: { id }, select: TARGET_SELECT })
   if (!row) throw notFound()
 
-  // Neither the root account nor oneself, unless the root targets itself
+  // Neither the root account nor oneself
   if (allowSelf && row.id === actor.id && isRootIdentity(row.discordId)) return row
   if (isRootIdentity(row.discordId)) throw immutable(MEMBER_COPY.rootLocked)
   if (row.id === actor.id) throw forbidden()
 
-  // A Responsable only reaches those below them
+  // Responsable reaches only those below
   if (!actor.isAdmin && !BELOW_LEAD_ROLES.includes(row.role)) throw forbidden()
 
   return row

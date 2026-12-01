@@ -29,9 +29,9 @@ export interface CommentThreadProps {
   canWrite: boolean
   // Name shown in the context menu
   label: string
-  // No heading, for a thread under a field
+  // No heading
   isCompact?: boolean
-  // Drawn figure & first-comment button while the thread is empty
+  // Drawn figure & comment button
   empty?: { title: string; description?: string; action: string }
   onOpen: () => void
   onAdd: (values: FormValues) => Promise<boolean>
@@ -41,7 +41,7 @@ export interface CommentThreadProps {
 }
 
 /**
- * Remarks left on a record, written in a plain area opened in place & removed with a right click
+ * Remarks left on a record
  * @param {CommentThreadProps} props - Remarks & their mutations
  * @return {JSX.Element}
  */

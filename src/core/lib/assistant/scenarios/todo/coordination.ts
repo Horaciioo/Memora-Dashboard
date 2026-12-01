@@ -11,7 +11,7 @@ import { wallToInstant } from '@/utils/format/time/zone'
 
 const instantOf = (wall: string) => (wall ? wallToInstant(wall).toISOString() : null)
 
-// The hole left in the live, told right away
+// The hole left in the live
 const gapLines = (gaps: LiveGap[]): string[] => {
   if (gaps.length === 0) return []
 
@@ -56,7 +56,7 @@ const liveHours = (request: TalkOf<'coordination'>) => ({
 })
 
 /**
- * Declines at once, or asks the hours offered
+ * Declines at once
  * @return {Promise<ScenarioMove>} - Confirmation or the fields
  */
 

@@ -16,9 +16,9 @@ export const PLAY_CELEBRATION_COPY = {
  */
 
 export const PLAY_CELEBRATION = {
-  // Time one celebration stays up, fade included
+  // Time one celebration stays up
   shownMs: 4400,
-  // Trophies cheered at most per visit, the rarest first
+  // Trophies cheered at most per visit
   visitMax: 6,
   // Sparks around the quest seal
   sparks: 14,

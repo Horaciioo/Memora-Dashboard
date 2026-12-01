@@ -7,7 +7,7 @@ import { CALLOUT_ICONS } from '@/declarations/pages/blocks'
 import { PAGE_BLOCK_STYLES } from '@/declarations/ui/variants'
 
 /**
- * Callout box, its glyph cycles on click
+ * Callout box
  * @param {ReactNodeViewProps} props - Node view props
  * @return {JSX.Element}
  */

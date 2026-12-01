@@ -9,7 +9,7 @@ import { GOLF_BOARD_COPY } from '@/declarations/play/golf/copy'
 import { GOLF_SCORECARD } from '@/declarations/ui/variants'
 
 /**
- * Ranking laid over the course, strokes hole by hole
+ * Ranking laid over the course
  * @param {GolfScorecardProps & Object} props - Cards & close handler
  * @return {JSX.Element}
  */

@@ -20,7 +20,7 @@ export interface LudoRanked extends LudoPlayerView {
 }
 
 /**
- * Places first, then the farthest along, leavers last
+ * Places first
  * @param {LudoRanked[]} players - Colours
  * @return {LudoRanked[]} - Ranking
  */
@@ -34,7 +34,7 @@ const rankPlayers = (players: LudoRanked[]): LudoRanked[] =>
   )
 
 /**
- * Podium of the race under confetti, a fanfare as it opens
+ * Podium of the race under confetti
  * @param {Object} props - Result
  * @param {LudoRanked[]} props.players - Colours
  * @param {number} props.goal - Step of a pawn at home

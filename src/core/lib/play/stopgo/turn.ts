@@ -12,7 +12,7 @@ import type {
   StopGoTable,
 } from '@/core/lib/play/stopgo/state'
 
-// Families a card may be played from
+// Families a card may play from
 const OPEN_FAMILIES: string[] = [
   StopGoFamilies.Distance,
   StopGoFamilies.Remedy,
@@ -22,7 +22,7 @@ const OPEN_FAMILIES: string[] = [
 ]
 
 /**
- * Card can be played at this stage of the game
+ * Card playable at this stage
  * @param {StopGoCardKey} key - Card
  * @return {boolean} - Opened
  */
@@ -31,7 +31,7 @@ export const isOpenCard = (key: StopGoCardKey): boolean =>
   OPEN_FAMILIES.includes(STOPGO_CARDS[key].family)
 
 /**
- * Move sent for another turn than the current one
+ * Move sent for other turn
  * @param {number} current - Turn on the table
  * @param {number | undefined} given - Turn the player saw
  * @return {boolean} - Stale
@@ -54,7 +54,7 @@ export const carOf = (seat: StopGoSeatState): StopGoCar => ({
 })
 
 /**
- * Race of the seats still on the road
+ * Race of seats on road
  * @param {StopGoSeatState[]} seats - Seats racing
  * @param {number} targetKm - Distance to reach
  * @return {StopGoTable} - Race
@@ -66,17 +66,17 @@ export const raceOf = (seats: StopGoSeatState[], targetKm: number): StopGoTable 
 })
 
 /**
- * Player after another one in the order
+ * Player after another in order
  * @param {string[]} order - Players in turn order
  * @param {string[]} racing - Players still racing
  * @param {string} fromId - Player who just played
- * @return {string | null} - Next player, null when nobody races
+ * @return {string | null} - Next player
  */
 
 export const nextRacer = (order: string[], racing: string[], fromId: string): string | null => {
   const start = order.indexOf(fromId)
 
-  // Walk the ring once, the player himself last
+  // Walk the ring once
   for (let step = 1; step <= order.length; step++) {
     const id = order[(start + step) % order.length]
     if (racing.includes(id)) return id
@@ -99,7 +99,7 @@ export interface StopGoDeal {
 
 /**
  * Deal the opening hands
- * @param {StopGoCard[]} pile - Shuffled pile, top last
+ * @param {StopGoCard[]} pile - Shuffled pile
  * @param {string[]} ids - Players in turn order
  * @param {number} size - Cards each
  * @return {StopGoDeal} - Hands & pile
@@ -109,7 +109,7 @@ export const deal = (pile: StopGoCard[], ids: string[], size: number): StopGoDea
   const hands: Record<string, StopGoHandCard[]> = Object.fromEntries(ids.map((id) => [id, []]))
   let rest = pile
 
-  // One card at a time round the table
+  // One card at a time
   for (let round = 0; round < size; round++) {
     for (const id of ids) {
       const taken = draw({ pile: rest, discard: [], reshuffles: 0 }, 0, () => 0)
@@ -122,7 +122,7 @@ export const deal = (pile: StopGoCard[], ids: string[], size: number): StopGoDea
 }
 
 /**
- * Seconds of a turn, short for a player who stopped answering
+ * Seconds of a turn
  * @param {number} strikes - Turns missed in a row
  * @param {number} turnSeconds - Host clock
  * @return {number} - Seconds
@@ -132,7 +132,7 @@ export const turnSecondsOf = (strikes: number, turnSeconds: number): number =>
   strikes >= STOPGO_SETTINGS.strikes ? STOPGO_SETTINGS.afkSeconds : turnSeconds
 
 /**
- * Hand after the clock ran out, the drawn card goes to the discard
+ * Hand after the clock ran out
  * @param {StopGoHandCard[]} hand - Hand with the drawn card last
  * @return {{ hand: StopGoHandCard[], dropped: StopGoHandCard | null }} - Hand & dropped card
  */

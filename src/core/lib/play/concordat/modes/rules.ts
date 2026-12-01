@@ -21,7 +21,7 @@ export const hasTeams = (mode: ConcordatModeName): boolean =>
   mode === ConcordatModes.Teams || mode === ConcordatModes.Rotating
 
 /**
- * Side of a nation, its team or itself alone
+ * Side of a nation
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Nation
  * @return {number} - Side key

@@ -21,7 +21,7 @@ interface TagRow {
 }
 
 /**
- * Map a reference row to a tag
+ * Map reference row to tag
  * @param {TagRow | null} row - Reference row
  * @return {WorkTag | null} - Tag or null
  */
@@ -52,7 +52,7 @@ export const toCreatorTags = (
   rows: { id: string; name: string; accent: string | null; avatarUrl: string | null }[]
 ): WorkTag[] => rows.map((row) => toCreatorTag(row)).filter((tag) => tag !== null)
 
-// Creators a work card lists, in display order
+// Creators a work card lists
 export const YOUTUBERS_INCLUDE = { orderBy: { position: 'asc' } } as const
 
 /**
@@ -70,7 +70,7 @@ export const readCreatorIds = (values: FormValues): string[] => [
  * @param {string[]} picked - Creators chosen in the form
  * @param {AccessScope} scope - Editor perimeter
  * @param {string[]} [stored] - Creators the row already carries
- * @return {string[]} - Chosen creators, plus the stored ones the editor cannot see
+ * @return {string[]} - Chosen creators
  */
 
 export const keptCreatorIds = (

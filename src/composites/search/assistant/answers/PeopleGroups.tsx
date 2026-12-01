@@ -9,7 +9,7 @@ export interface PeopleGroupsProps {
 }
 
 /**
- * People Memora lists, one coloured title per answer they gave
+ * People Memora lists
  * @param {ScenarioGroup[]} groups - Groups listed
  * @return {JSX.Element}
  */

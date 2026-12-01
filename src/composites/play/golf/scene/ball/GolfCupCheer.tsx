@@ -19,12 +19,12 @@ import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 const { cupCheer } = GOLF_SCENE
 const { pixels } = cupCheer
 
-// Share of the life spent rising in, then fading up
+// Life share spent rising
 const RISE_SHARE = 0.2
 const FADE_SHARE = 0.75
 
 /**
- * Canvas of one floating line, soft outline for any ground
+ * Canvas of one floating line
  * @param {string} text - Line
  * @param {GolfPaint} paint - Colours
  * @return {CanvasTexture} - Texture
@@ -53,7 +53,7 @@ const lineTexture = (text: string, paint: GolfPaint): CanvasTexture => {
 }
 
 /**
- * One line rising over the flag, swaying, then fading up
+ * One line rising over the flag
  * @param {Object} props - Cheer & place
  * @return {JSX.Element}
  */
@@ -98,7 +98,7 @@ const CheerLine = ({
 }
 
 /**
- * Words floating over the cup for every ball holed, same line on every screen
+ * Cup words for holed ball
  * @param {Object} props - Course & players
  * @param {GolfHole} props.hole - Hole
  * @param {GolfFace[]} props.faces - Players

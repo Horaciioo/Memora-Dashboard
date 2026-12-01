@@ -9,7 +9,7 @@ import { readAnchors } from '@/core/services/auth/LeadService'
 import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
 import type { Prisma } from '@prisma/client'
 
-// Everything the parkour reads on a junior
+// Everything parkour reads on junior
 export const PARKOUR_SHAPE = {
   account: {
     select: { id: true, displayName: true, discordId: true, discordUsername: true, role: true },
@@ -59,7 +59,7 @@ export const loadJunior = async (juniorId: string, scope?: AcademyScope): Promis
 }
 
 /**
- * Responsables a junior's parkour reports to: the campaign, then the creator, then everyone
+ * Responsables junior parkour reports to
  * @param {ParkourRow} row - Junior row
  * @return {Promise<string[]>} - Account identifiers
  */

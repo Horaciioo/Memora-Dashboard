@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 /**
- * Tells when a scroller still hides content below
+ * Tells scroller hides content below
  * @param {unknown[]} deps - Values that change its content
- * @return {Object} - Ref, scroll handler & flag
+ * @return {Object} - Ref
  */
 
 export const useScrollFade = (deps: unknown[]) => {

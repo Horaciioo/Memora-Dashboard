@@ -26,11 +26,11 @@ export interface LudoPlateFace {
 export interface LudoPlateProps {
   face: LudoPlateFace
   colour: LudoCornerName
-  // Turn clock, share left, when on turn
+  // Turn clock
   turn: { clock: number; isAlert: boolean } | null
   // Pawns home
   home: number
-  // Jokers left, null outside Chaos mode
+  // Jokers left
   joker: number | null
   // Chaos effects at work
   effects: LudoEffectName[]
@@ -39,7 +39,7 @@ export interface LudoPlateProps {
 }
 
 /**
- * Player in the line: avatar in the turn clock of their colour, pawns home, Chaos chips
+ * Player turn clock & chips
  * @param {LudoPlateProps} props - Player
  * @return {JSX.Element}
  */

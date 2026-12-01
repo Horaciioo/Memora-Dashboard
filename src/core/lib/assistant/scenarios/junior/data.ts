@@ -16,7 +16,7 @@ import { ROUTES } from '@/declarations/navigation'
 import { fillTemplate } from '@/utils/format/text/strings'
 
 /**
- * A junior with what the member may do on them
+ * Junior with member permissions
  * @typedef {Object} JuniorDossier
  */
 
@@ -39,7 +39,7 @@ export interface JuniorDossier {
   agenda: PlanOption[]
 }
 
-// Where a referent stands, the follow-up of one referent
+// Where a referent stands
 export interface Follow {
   canFollow: boolean
   juniors: JuniorFollow[]
@@ -55,8 +55,8 @@ export const readDossier = (id: string): Promise<JuniorDossier> =>
   apiGet<JuniorDossier>(API_ROUTES.juniorFile(id))
 
 /**
- * Where a referent stands with their juniors
- * @param {string} [referentId] - Referent, the signed-in member by default
+ * Where referent stands with juniors
+ * @param {string} [referentId] - Referent
  * @param {string} [juniorId] - Keep one junior
  * @return {Promise<Follow>} - Follow-up
  */
@@ -70,7 +70,7 @@ export const readFollow = (referentId?: string, juniorId?: string): Promise<Foll
 }
 
 /**
- * Options of one field of the junior form
+ * Options of junior form field
  * @param {JuniorDossier} dossier - Dossier
  * @param {string} key - Field name
  * @return {FieldOption[]} - Options one may pick
@@ -82,7 +82,7 @@ export const optionsOf = (dossier: JuniorDossier, key: string): FieldOption[] =>
   )
 
 /**
- * Line about a junior, pointing at their file
+ * Line about a junior
  * @param {string} text - Line before the link
  * @param {string} name - Junior name
  * @param {string} sessionId - Promotion identifier
@@ -98,7 +98,7 @@ export const juniorLine = (
 ): ScenarioLine => ({ text, link: { label: name, href: ROUTES.junior(sessionId, juniorId) } })
 
 /**
- * Moment of the journey in a sentence
+ * Journey moment in sentence
  * @param {MilestoneView} step - Moment
  * @return {string} - Sentence
  */
@@ -127,7 +127,7 @@ export const readSkills = (id: string): Promise<JuniorSkillView[]> =>
 /**
  * Notes kept on a junior
  * @param {string} id - Junior identifier
- * @return {Promise<JuniorNoteView[]>} - Notes, newest first
+ * @return {Promise<JuniorNoteView[]>} - Notes
  */
 
 export const readNotes = (id: string): Promise<JuniorNoteView[]> =>
@@ -143,7 +143,7 @@ export const readObjectives = (id: string): Promise<JuniorObjectiveView[]> =>
   apiGet<JuniorObjectiveView[]>(API_ROUTES.juniorObjectives(id))
 
 /**
- * A text cut to a short hint
+ * Text cut to short hint
  * @param {string} text - Long text
  * @return {string} - First words
  */

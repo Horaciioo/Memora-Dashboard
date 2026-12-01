@@ -21,13 +21,13 @@ export const PATCH = createProtectedRoute({
   handler: async ({ params, raw, session, access }) => {
     const viewer = await calendarViewer(session, access)
     const perimeter = viewer.scope
-    // A referent reaches their own entries only
+    // Referent reaches own entries only
     const canManage = access.can(Permissions.CalendarManage) && access.isResponsable
     await assertEntriesReachable([params.id], viewer, canManage)
     const canAnnounceLive = access.can(Permissions.LiveAnnounce)
     await assertLiveAccess({ canAnnounce: canAnnounceLive, entryIds: [params.id] })
 
-    // A lone start only drags the entry
+    // Lone start only drags entry
     if (typeof raw.startsAt === 'string' && Object.keys(raw).length === 1) {
       const startsAt = new Date(raw.startsAt)
       if (Number.isNaN(startsAt.getTime())) {

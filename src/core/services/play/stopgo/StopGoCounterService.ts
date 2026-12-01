@@ -40,7 +40,7 @@ const windowFor = (table: StopGoLockedTable, accountId: string): StopGoWindow =>
 }
 
 /**
- * Record an answer, the window closes at once only when a safety was played & nobody is left
+ * Record an answer
  * @param {StopGoLockedTable} table - Table
  * @param {StopGoWindow} window - Window answered
  * @param {string} accountId - Target
@@ -69,7 +69,7 @@ const answer = async (
 }
 
 /**
- * Coup fourré: lay the matching safety from the hand, the attack falls, a card is drawn at once
+ * Coup fourré lays matching safety
  * @param {EngineSession} session - Game
  * @param {string} accountId - Target
  * @param {Record<string, unknown>} raw - Body with turnNo
@@ -88,11 +88,11 @@ export const useCounter = (
     const safety = counterOf(seat.hand, hazardOf(window.card))
     if (!safety) refuse(StopGoRefusals.NoCounter)
 
-    // The safety lifts what it stops & stays on the car
+    // Safety lifts what it stops
     const race = raceOf(racing(table), table.settings.target)
     await saveCars(table, race, applyCard(safety!.key, accountId, [], race))
 
-    // Replacement card at once, the turn comes right after
+    // Replacement card at once
     const { game } = table
     const drawn = drawFor(game.drawPile, game.discard, game.reshuffles, secureRandom)
     game.drawPile = drawn.piles.pile
@@ -105,7 +105,7 @@ export const useCounter = (
   })
 
 /**
- * Let an attack land, the safety stays in hand
+ * Let an attack land
  * @param {EngineSession} session - Game
  * @param {string} accountId - Target
  * @param {Record<string, unknown>} raw - Body with turnNo

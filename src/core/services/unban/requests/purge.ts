@@ -6,7 +6,7 @@ import { DAY_MS } from '@/utils/constants/time'
 import { UnbanStatuses } from '@/utils/constants/live/unban'
 
 /**
- * Drop the requests decided long ago, with their comments
+ * Drop the requests decided long ago
  * @param {Date} [now] - Moment of the pass
  * @return {Promise<number>} - Requests removed
  */

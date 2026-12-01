@@ -9,7 +9,7 @@ import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 
 /**
- * Dialogs, drawers & confirmations of a recruitment file
+ * Dialogs
  * @return {JSX.Element}
  */
 

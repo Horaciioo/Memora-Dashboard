@@ -22,8 +22,7 @@ export interface NotificationSentence {
 const CLOSED = /[.!?…]$/
 
 /**
- * Read a notification as a sentence: "<actor> <lead> <verb> <trail>", or, for a kind addressed
- * to the member, its lead alone with the subject worked in
+ * Notification as a sentence
  * @param {NotificationKindOption} kind - Registry entry of the kind
  * @param {string} actor - Who acted
  * @param {string | null} subject - What the act was about
@@ -48,9 +47,9 @@ export const notificationSentence = (
 }
 
 /**
- * Read a notification as one plain sentence
+ * Notification as a plain sentence
  * @param {NotificationEntry} entry - Notification
- * @return {string | null} - Sentence or nothing for an unknown kind
+ * @return {string | null} - Sentence or nothing
  */
 
 export const notificationText = (entry: NotificationEntry): string | null => {

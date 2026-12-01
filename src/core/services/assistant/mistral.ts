@@ -12,10 +12,10 @@ const TEAM_IDENTITY = 'team'
 // Refusals that retrying cannot fix
 const BLOCKING = [401, 402, 403, 429]
 
-// Calls stay off until then, epoch ms
+// Calls stay off until then
 let pausedUntil = 0
 
-// Member budget first, so one member never drains the team
+// Member budget first
 const hasBudget = async (accountId: string): Promise<boolean> =>
   (await consume('mistralMember', accountId)).allowed &&
   (await consume('mistralTeam', TEAM_IDENTITY)).allowed
@@ -24,7 +24,7 @@ const hasBudget = async (accountId: string): Promise<boolean> =>
  * Ask Mistral for a free answer
  * @param {string} text - Typed sentence
  * @param {string} accountId - Asking member
- * @return {Promise<string[] | null>} - Lines, nothing keeps the local reply
+ * @return {Promise<string[] | null>} - Lines
  */
 
 export const askMistral = async (text: string, accountId: string): Promise<string[] | null> => {
@@ -51,7 +51,7 @@ export const askMistral = async (text: string, accountId: string): Promise<strin
       if (BLOCKING.includes(response.status)) {
         pausedUntil = Date.now() + MISTRAL_SETTINGS.pauseMinutes * MINUTE_MS
       }
-      // The status only, never the sentence
+      // The status only
       logger.warn(`[mistral] refused with ${response.status}`)
       return null
     }

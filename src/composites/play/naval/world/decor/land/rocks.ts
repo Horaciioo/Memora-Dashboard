@@ -5,7 +5,7 @@ import { extrude, grow, haze, part, shade, sunlit, trace } from '@/composites/pl
 import type { Outline, Pen } from '@/composites/play/naval/world/pen'
 
 /**
- * Faceted stone outline, a few sharp corners
+ * Faceted stone outline
  * @param {number} x - Centre column
  * @param {number} y - Centre row
  * @param {number} radius - Squares
@@ -26,7 +26,7 @@ export const stoneOutline = (x: number, y: number, radius: number, rng: () => nu
 }
 
 /**
- * Foam ring licking a footprint, broken by gaps
+ * Foam ring licking a footprint
  * @param {Pen} pen - Pen
  * @param {Outline} outline - Footprint
  * @param {string} foam - Colour
@@ -48,7 +48,7 @@ export const paintFoam = (pen: Pen, outline: Outline, foam: string, width: numbe
 }
 
 /**
- * One rock: shallows, cast shadow, foam, faceted solid with a lit ridge
+ * Rock shallows & foam
  * @param {DecorScene} scene - Scene
  * @param {Object} stone - Stone
  * @return {void}
@@ -83,7 +83,7 @@ export const paintStone = (
     }),
   })
 
-  // Ridge from the sunny corner to the crown
+  // Ridge from sunny corner to crown
   const crown = part(lift, 1)
   pen.strokeStyle = shade(land.rockLight, 0.1)
   pen.lineWidth = radius * 0.08
@@ -116,12 +116,12 @@ export const paintRocks: DecorPainter = (scene) => {
 
     return { x, y, outline: stoneOutline(x, y, radius, rng), height: radius * (0.9 + rng() * 0.7) }
   })
-  // Far stones first, the nearest one on top
+  // Far stones first
   for (const stone of stones.toSorted((a, b) => a.y - b.y)) paintStone(scene, stone)
 }
 
 /**
- * Black rock islet: a wide low slab, a crest & a few stones
+ * Black rock islet slab
  * @param {DecorScene} scene - Scene
  * @return {void}
  */

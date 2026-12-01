@@ -5,7 +5,7 @@ import { cn } from '@/utils/classnames'
 import { periodLabel, shiftAnchor, unitGrid } from '@/utils/format/domains/calendar'
 import type { CalendarUnit } from '@/utils/format/domains/calendar'
 
-// Bare arrows either side of the month
+// Bare arrows either side of month
 const STEPS = [
   { amount: -1, title: CALENDAR_COPY.previous, Icon: railIcon('back') },
   { amount: 1, title: CALENDAR_COPY.next, Icon: railIcon('forward') },
@@ -20,11 +20,11 @@ export interface CalendarMiniMonthProps {
 }
 
 /**
- * The month of the cursor in miniature
- * @param {string} cursor - ISO day the grid is anchored on
+ * Cursor month miniature
+ * @param {string} cursor - ISO day grid anchors on
  * @param {CalendarUnit} unit - Span on screen
- * @param {(dayKey: string) => void} onPick - Called with the chosen day, its Day view flips on & off
- * @param {(dayKey: string) => void} onCursor - Called with the day a month step lands on
+ * @param {(dayKey: string) => void} onPick - Called with chosen day
+ * @param {(dayKey: string) => void} onCursor - Called with the stepped day
  * @return {JSX.Element}
  */
 

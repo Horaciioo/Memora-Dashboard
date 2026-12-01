@@ -18,7 +18,7 @@ export interface TeamChatEntryProps {
 }
 
 /**
- * Sidebar entry of the internal chat, with unread point & mention bubble
+ * Sidebar entry of the internal chat
  * @param {TeamChatEntryProps} props - Entry props
  * @return {JSX.Element}
  */

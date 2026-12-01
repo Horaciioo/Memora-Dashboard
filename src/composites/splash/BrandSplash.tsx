@@ -8,7 +8,7 @@ import { BRAIN_PIECES, BRAIN_RATIO, BRAIN_REACH } from '@/declarations/ui/decor/
 import { SPLASH } from '@/declarations/ui/blocks'
 
 /**
- * Brand screen over the first load: the lobes fly in & lock, the membranes stretch while it loads, then they burst & an iris opens on the app
+ * Brand screen lobes locking
  * @return {JSX.Element | null}
  */
 

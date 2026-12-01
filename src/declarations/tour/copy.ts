@@ -1,7 +1,7 @@
 import type { ChatStage } from '@/declarations/tour/chat'
 
 /**
- * Words of the first visit that are not Memora's script
+ * First visit non-script words
  * @type {Record<string, string>}
  */
 
@@ -60,14 +60,14 @@ export const TOUR_COPY = {
 } as const
 
 /**
- * The one network a member must give, the others are optional
+ * One network a member gives
  * @type {string}
  */
 
 export const TOUR_REQUIRED_NETWORK = 'Instagram'
 
 /**
- * Steps of the welcome conversation, in order
+ * Steps of the welcome conversation
  * @type {readonly { key: ChatStage, label: string }[]}
  */
 

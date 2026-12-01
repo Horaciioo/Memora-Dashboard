@@ -14,9 +14,9 @@ import type { EngineStep } from '@/types/games/play/engine'
 import { StopGoMoveKinds, StopGoPhases } from '@/utils/constants/games/stopgo'
 
 /**
- * Race over: places, scores & the closing line
+ * Race over places
  * @param {StopGoLockedTable} table - Table
- * @param {string | null} winnerId - Player who won, null to rank by distance
+ * @param {string | null} winnerId - Player who won
  * @param {StopGoMoveInput[]} lines - Lines of the closing move
  * @return {Promise<EngineStep>} - Finished step
  */
@@ -48,10 +48,10 @@ export const closeRace = async (
 }
 
 /**
- * Hand the turn to the next racer
+ * Turn to next racer
  * @param {StopGoLockedTable} table - Table
  * @param {string} fromId - Player whose turn ends
- * @param {StopGoMoveInput[]} lines - Lines of the move that ended it
+ * @param {StopGoMoveInput[]} lines - Lines of ending move
  * @return {Promise<EngineStep>} - Step
  */
 
@@ -75,10 +75,10 @@ export const passTurn = async (
 }
 
 /**
- * Give the turn to a racer, who takes their card from the pile, the same one again after a safety
+ * Give the turn to a racer
  * @param {StopGoLockedTable} table - Table
  * @param {string} nextId - Player who plays next
- * @param {StopGoMoveInput[]} lines - Lines of the move that ended the last turn
+ * @param {StopGoMoveInput[]} lines - Lines of the last turn move
  * @return {Promise<EngineStep>} - Step
  */
 

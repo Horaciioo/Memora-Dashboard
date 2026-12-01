@@ -9,7 +9,7 @@ import { notFound } from '@/core/lib/errors'
 import { resolveBoth, thresholds } from '@/core/services/academy/parkour/phases'
 import type { PimTimeline } from '@/types/training/parkour'
 /**
- * Read the journey of one junior, resolved from where they stand
+ * Read the journey of one junior
  * @param {string} juniorId - Junior identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<PimTimeline>} - Timeline

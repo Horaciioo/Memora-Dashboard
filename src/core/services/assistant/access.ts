@@ -9,7 +9,7 @@ import { ASSISTANT_COPY } from '@/declarations/assistant/copy'
 import { permissionMeta } from '@/utils/constants/access/permissions'
 
 /**
- * Say why a page is shut, in the words of the right it asks
+ * Say why a page is shut
  * @type {Resolver}
  */
 

@@ -13,7 +13,7 @@ export interface AttendanceCompareProps {
 }
 
 /**
- * Hours given on the roll-call against the hours done, with the extra time
+ * Roll-call hours given & done
  * @param {LiveModTime[]} team - Who moderated
  * @return {JSX.Element}
  */
@@ -23,7 +23,7 @@ export const AttendanceCompare = ({ team }: AttendanceCompareProps) => {
   const CrossIcon = ICONS.failure
   const CheckIcon = ICONS.picked
 
-  // "De 20h à 22h" with the hours as the bilan says them
+  // "De 20h à 22h" bilan wording
   const range = (from: string, to: string) =>
     LIVE_REPORT_COPY.spanRange
       .replace('{from}', formatHourMark(from))

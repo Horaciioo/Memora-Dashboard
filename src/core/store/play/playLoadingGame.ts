@@ -5,9 +5,9 @@ import { create } from 'zustand'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Game the next loading screen dresses up as
+ * Game next loading screen dresses
  * @typedef {Object} PlayLoadingGameStore
- * @property {PlayGameName | null} game - Game being opened, null when unknown
+ * @property {PlayGameName | null} game - Game being opened
  * @property {(game: PlayGameName | null) => void} aim - Remember it before navigating
  */
 

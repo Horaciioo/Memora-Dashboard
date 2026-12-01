@@ -9,7 +9,7 @@ export interface WrittenListProps {
 }
 
 /**
- * Points Memora lists, written one after the other, letter by letter
+ * Points Memora lists
  * @param {string[]} items - Points listed
  * @return {JSX.Element}
  */

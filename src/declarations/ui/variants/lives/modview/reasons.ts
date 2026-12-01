@@ -1,5 +1,5 @@
 /**
- * Saved reasons of the sanction box: picks left, free text right
+ * Saved sanction reasons picks
  * @type {Record<string, string>}
  */
 
@@ -16,7 +16,7 @@ export const MODVIEW_REASONS = {
   empty: 'text-sm text-[var(--color-ink-subtle)] italic',
   write: 'flex min-w-0 flex-col gap-3',
   menus: 'flex flex-col gap-2',
-  // Takes the height left by the picks
+  // Height left by picks
   field: 'min-h-32 w-full md:min-h-48 md:flex-1',
   star: 'h-5 w-5',
 } as const

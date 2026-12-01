@@ -4,7 +4,7 @@ import type { Tone } from '@/declarations/ui/theme/shared'
 import type { EventTypeName } from '@/utils/constants/organisation/events'
 
 /**
- * How one journal event reads on screen
+ * One journal event on screen
  * @typedef {Object} ActivityEventOption
  * @property {string} label - Tag drawn before the moment
  * @property {Tone} tone - Colour of the tag
@@ -20,7 +20,7 @@ interface ActivityEventOption {
 }
 
 /*
- * Colour carries the nature of the act — green for what joined the corp
+ * Colour shows the act nature
  */
 
 const ACTIVITY_EVENT_MAP: Record<EventTypeName, ActivityEventOption> = {

@@ -4,11 +4,11 @@
  */
 
 export const LIST_STYLES = {
-  // Glyph flagging a member who has private notes
+  // Glyph flags private notes
   cardNotes: 'h-4 w-4 shrink-0 text-[var(--color-ink-accent)]',
   stack: 'flex flex-col gap-2',
   item: 'flex items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] px-2 py-3 md:gap-3 md:px-4 transition-[border-color,box-shadow] hover:border-[var(--color-border-strong)]',
-  // Row washed in its stored colour on a phone
+  // Row washed in colour on phone
   itemAccent:
     'bg-linear-to-r from-[color-mix(in_srgb,var(--accent)_24%,transparent)] via-[color-mix(in_srgb,var(--accent)_8%,transparent)] to-transparent md:bg-none',
   // Words a phone drops
@@ -26,9 +26,9 @@ export const LIST_STYLES = {
     'flex shrink-0 items-center gap-1 text-xs font-medium whitespace-nowrap text-[var(--color-ink-subtle)] italic',
   cardAbsentGlyph: 'h-3.5 w-3.5 shrink-0',
   cardAbsentEmblems: 'opacity-50 grayscale',
-  // One box per row on a phone
+  // One box per row on phone
   grid: 'grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3',
-  // Glyphs stay on the right, the notes word goes on a phone
+  // Glyphs stay on the right
   cardExtra: 'contents',
   cardNotesWrap: 'hidden md:inline-flex',
 } as const

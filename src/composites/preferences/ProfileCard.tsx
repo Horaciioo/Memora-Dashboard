@@ -16,7 +16,7 @@ export interface ProfileCardProps {
 }
 
 /**
- * Who is signed in, with the facts of the file, beside every settings tab
+ * Who is signed in
  * @param {ProfileCardProps} props - Profile resolved server-side
  * @return {JSX.Element}
  */
@@ -29,7 +29,7 @@ export const ProfileCard = ({ profile }: ProfileCardProps) => {
     },
     {
       label: FIELD_COPY.division,
-      // A junior sits in no division yet
+      // Junior in no division yet
       value:
         profile.division ?? (profile.role === MemberRoles.Junior ? MEMBER_COPY.unofficial : null),
     },

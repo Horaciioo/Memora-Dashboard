@@ -13,7 +13,7 @@ import { PLAY_ADMIN } from '@/declarations/ui/variants'
 import type { PlayConfigView } from '@/types/games/play/admin'
 
 /**
- * Room controls: pause the new tables, the message above the hub
+ * Room pause new tables
  * @param {{ initial: PlayConfigView }} props - Settings
  * @return {JSX.Element}
  */

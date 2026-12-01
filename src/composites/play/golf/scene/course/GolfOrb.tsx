@@ -15,10 +15,10 @@ import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 const { orb } = GOLF_SCENE
 const { render, orbs, physics } = GOLF_SETTINGS
 
-// Sway kept under half a ball, the hitbox sits at the mean height
+// Sway kept under half a ball
 const BOB = Math.min(orb.bob, physics.ballRadius / 2)
 
-// Back-out ease, overshooting the size
+// Back-out ease
 const popScale = (progress: number): number => {
   const shifted = progress - 1
 
@@ -26,7 +26,7 @@ const popScale = (progress: number): number => {
 }
 
 /**
- * Orb textures, dropped with the paint
+ * Orb textures
  * @param {GolfPaint} paint - Colours
  * @return {Object} - Card & shade
  */
@@ -45,11 +45,11 @@ const useOrbTextures = (paint: GolfPaint) => {
 }
 
 /**
- * Power card: rainbow card floating over a soft shade, popping in when it returns
+ * Power rainbow card
  * @param {Object} props - Orb
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours
- * @param {number} props.index - Orb index, its phase
+ * @param {number} props.index - Orb index
  * @param {number} props.takenUntil - Server ms it returns
  * @param {() => number} props.serverNow - Server ms now
  * @return {JSX.Element}
@@ -82,7 +82,7 @@ export const GolfOrb = ({
     if (!body.current || !shade.current) return
     const time = clock.elapsedTime
     const isReady = serverNow() >= takenUntil
-    // Taken: implodes, spins in, then gone until it returns
+    // Taken implodes then gone
     if (!isReady && appearedAt.current !== null) takenAt.current ??= performance.now()
     const implode = takenAt.current
       ? MathUtils.clamp((performance.now() - takenAt.current) / orb.implodeMs, 0, 1)
@@ -113,7 +113,7 @@ export const GolfOrb = ({
     body.current.scale.setScalar(grow)
     body.current.position.y = floor + render.orbHover + sway * BOB
     sphere.current?.rotation.set(0, Math.sin(time * orb.spin + index) * orb.card.swing, 0)
-    // Shade shrinks & fades as the orb rises
+    // Orb shade fades as it rises
     const lift = (sway + 1) / 2
     shade.current.scale.setScalar(grow * (1 - lift * orb.shade.shrink))
     if (shadeMaterial.current) {

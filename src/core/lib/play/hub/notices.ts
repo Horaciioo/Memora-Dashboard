@@ -36,7 +36,7 @@ export const noticeParts = (notice: PlayNoticeView): { before: string; after: st
 }
 
 /**
- * Words of the two buttons of a news
+ * Words of news two buttons
  * @param {PlayNoticeView} notice - News
  * @return {{ accept: string, decline: string }} - Main gesture & the way out
  */

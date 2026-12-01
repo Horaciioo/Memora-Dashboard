@@ -8,7 +8,7 @@ import { MODERATION_KINDS } from '@/declarations/lives/moderation'
 import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 
 /**
- * Fields of a gesture a responsable corrects
+ * Fields of responsable gesture fix
  * @typedef {Object} GesturePatch
  * @property {string} [kind] - Kind of gesture
  * @property {string | null} [targetLogin] - Viewer aimed at
@@ -68,7 +68,7 @@ export const removeGesture = async (liveId: string, actionId: string): Promise<v
 }
 
 /**
- * Set the time a member moderated a live, folded into their latest session
+ * Time member moderated live
  * @param {string} liveId - Live
  * @param {string} accountId - Member
  * @param {number} activeSeconds - Time active in the Mod View

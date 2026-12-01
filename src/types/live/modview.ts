@@ -55,11 +55,11 @@ export interface ModViewState {
   }
   // Spectators watching now
   viewers?: number | null
-  // Twitch stream start, ISO
+  // Twitch stream start
   streamStartedAt?: string | null
-  // Memora live start, ISO
+  // Memora live start
   liveStartedAt?: string | null
-  // Message pinned at the top of the chat
+  // Message pinned atop the chat
   pinned?: PinnedMessage | null
   // Poll above the chat
   poll?: LivePoll | null
@@ -69,21 +69,21 @@ export interface ModViewState {
   liveconLevel: number | null
   // Scene-driven chat menu
   chatScript?: ChatScript
-  // Why the platform is out of reach
+  // Platform out of reach
   notice?: string | null
   // Seen but not moderated from here
   readOnly?: boolean
   // Memora ranks by Twitch user identifier
   roster?: Record<string, MemoraRank>
-  // Role & functions of the same accounts, for their glyphs
+  // Role & functions of the same accounts
   emblems?: Record<string, SeatEmblem>
 }
 
 /**
- * Role & held functions of a linked member, what their glyphs are drawn from
+ * Role & functions of a member
  * @typedef {Object} SeatEmblem
  * @property {MemberRoleName} role - Hierarchy level
- * @property {{ kind: FunctionKindName, icon: string | null }[]} functions - Held functions, principal first
+ * @property {{ kind: FunctionKindName, icon: string | null }[]} functions - Held functions
  */
 
 export interface SeatEmblem {
@@ -116,7 +116,7 @@ export type ModViewIntent =
       kind: 'predictionEnd'
       predictionId: string
       status: 'LOCKED' | 'RESOLVED' | 'CANCELED'
-      // Paid outcome, of a resolution only
+      // Paid outcome
       winnerId?: string
     }
 
@@ -155,9 +155,9 @@ export interface ActContext {
  * Source feeding the Mod View
  * @typedef {Object} ModViewDriver
  * @property {ModViewState} state - Current state
- * @property {(intent: ModViewIntent, context?: ActContext) => Promise<boolean>} act - Carry out a gesture, false when refused
+ * @property {(intent: ModViewIntent, context?: ActContext) => Promise<boolean>} act - Carry out a gesture
  * @property {ModViewTarget | null} spotlight - Part lit by a scene
- * @property {() => Promise<void>} [reload] - Resync the feed, live only
+ * @property {() => Promise<void>} [reload] - Resync the live feed
  */
 
 export interface ModViewDriver {

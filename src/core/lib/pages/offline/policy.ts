@@ -8,7 +8,7 @@ import { DAY_MS } from '@/utils/constants/time'
  * @property {string} accountId - Owner of the copy
  * @property {PageDetail} page - Last read copy
  * @property {string} savedAt - When it was kept
- * @property {string | null} yState - Shared state, base64
+ * @property {string | null} yState - Shared state
  * @property {boolean} isPending - Holds changes the server lacks
  */
 
@@ -31,7 +31,7 @@ export interface OfflineEntry {
 export const offlineKey = (accountId: string, pageId: string): string => `${accountId}:${pageId}`
 
 /**
- * Copies to drop: other accounts, too old, beyond the cap; unsent changes stay
+ * Copies to drop beyond cap
  * @param {OfflineEntry[]} entries - Kept copies
  * @param {Object} rules - Retention
  * @param {string} rules.accountId - Signed-in account

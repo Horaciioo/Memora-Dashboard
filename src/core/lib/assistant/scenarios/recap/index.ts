@@ -33,7 +33,7 @@ import type {
 import { DAY_MS } from '@/utils/constants/time'
 import { fillTemplate } from '@/utils/format/text/strings'
 
-// Window kept by the store read again, or the last days when none was seen
+// Window kept by store read again
 const loadRecap = async (): Promise<Recap> => {
   const store = useRecapStore.getState()
   if (store.recap?.isDemo) return store.recap
@@ -47,13 +47,13 @@ const loadRecap = async (): Promise<Recap> => {
   return recap
 }
 
-// One line per chapter, the chapter drawn under it
+// One line per chapter
 const chapterLine = (chapter: RecapChapter): ScenarioLine => ({
   text: RECAP_CHAPTER_GO[chapter.chapter],
   recap: chapter,
 })
 
-// Chapters of the member's recap, absences left to their own talk
+// Chapters of the member's recap
 const chaptersToTell = async (): Promise<RecapChapter[]> => {
   const recap = await loadRecap()
 
@@ -62,7 +62,7 @@ const chaptersToTell = async (): Promise<RecapChapter[]> => {
   )
 }
 
-// Opens by asking which subject to start with, each pick leads to its own sub-talk
+// Opens by asking which subject first
 const open: ScenarioStep = async ({ name }) => {
   const chapters = await chaptersToTell()
   useRecapAgenda.getState().set(chapters.map(({ chapter }) => chapter))
@@ -84,14 +84,14 @@ const open: ScenarioStep = async ({ name }) => {
   }
 }
 
-// The subject said aloud by the member is told right away
+// Subject said aloud told right away
 const pick: ScenarioStep = async (context, answer) => ({
   say: [],
   data: { chapter: answer?.value ?? '' },
   next: 'alone',
 })
 
-// One subject told alone, Memora stays on it until the member closes it
+// One subject told alone
 const alone: ScenarioStep = async ({ data }) => {
   const chosen = (await chaptersToTell()).find(({ chapter }) => chapter === data.chapter)
   if (!chosen) return { say: [varied('recap.nothing', RECAP_VARIANTS.nothing)] }
@@ -100,7 +100,7 @@ const alone: ScenarioStep = async ({ data }) => {
   const events = chosen.chapter === 'events' ? answeredEvents(chosen) : []
   if (events.length > 0) return eventsOpening(chosen, events)
 
-  // What waits for the member is offered to be done in their place
+  // Waiting item done in member place
   return {
     topic: RECAP_CHAPTERS[chosen.chapter],
     say: [chapterLine(chosen)],
@@ -109,7 +109,7 @@ const alone: ScenarioStep = async ({ data }) => {
   }
 }
 
-// Events with answers get their own report, the rest is told as usual
+// Events with answers get own report
 const eventsOpening = (chosen: RecapChapter, events: string[]): ScenarioMove => {
   const rest = withoutRollCalls(chosen)
 
@@ -128,7 +128,7 @@ const eventsOpening = (chosen: RecapChapter, events: string[]): ScenarioMove => 
 }
 
 /**
- * What the member missed, each subject told alone when picked
+ * What the member missed
  * @type {Scenario}
  */
 

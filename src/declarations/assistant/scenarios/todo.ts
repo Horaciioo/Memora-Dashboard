@@ -1,5 +1,5 @@
 /**
- * Lines Memora says when she walks the member through what waits for them
+ * Lines when Memora walks through waits
  * @type {Record<string, string>}
  */
 

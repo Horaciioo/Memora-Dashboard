@@ -1,6 +1,5 @@
 /**
- * Print finish of a hub ground: grain, vignette, one light, each game its own dosage
- * Shares are 0 to 1, the light sits in percent of the screen
+ * Hub ground print finish
  * @type {Record<string, { grain: number; vignette: number; light: { x: number; y: number; color: string; share: number } }>}
  */
 

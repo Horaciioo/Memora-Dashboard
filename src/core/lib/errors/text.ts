@@ -4,13 +4,13 @@ import { ACTIVITY_COPY } from '@/declarations/activity/copy'
 import { FAILURE_SETTINGS } from '@/declarations/configurations/settings'
 import { Prisma } from '@prisma/client'
 
-// Stack lines only, the first line repeats the message
+// Stack lines only
 const STACK_LINE = /^\s+at /
 
 /**
  * Message safe for a journal
  * @param {unknown} error - Thrown value
- * @return {string} - First line, no query values
+ * @return {string} - First line
  */
 
 export const messageOf = (error: unknown): string => {
@@ -19,7 +19,7 @@ export const messageOf = (error: unknown): string => {
   }
   if (!(error instanceof Error)) return ACTIVITY_COPY.errorFallback
 
-  // Query values sit below the first line
+  // Query values sit below first line
   return (error.message.split('\n')[0] ?? ACTIVITY_COPY.errorFallback).slice(
     0,
     FAILURE_SETTINGS.messageMaxLength
@@ -27,7 +27,7 @@ export const messageOf = (error: unknown): string => {
 }
 
 /**
- * Stack without the message or machine paths
+ * Stack without message or paths
  * @param {unknown} error - Thrown value
  * @return {string | undefined} - Frames kept
  */
@@ -44,16 +44,16 @@ export const traceOf = (error: unknown): string | undefined => {
 }
 
 /**
- * Cause chain down to the database code
+ * Cause chain down to database code
  * @param {unknown} error - Thrown value
- * @return {string | undefined} - Causes joined, undefined without any
+ * @return {string | undefined} - Causes joined
  */
 
 export const rootCauseOf = (error: unknown): string | undefined => {
   const links: string[] = []
   let current: unknown = error instanceof Error ? error.cause : undefined
 
-  // Chains are short, a loop stops at six
+  // Chains are short
   for (let depth = 0; current && depth < 6; depth += 1) {
     links.push(messageOf(current))
     current = current instanceof Error ? current.cause : undefined

@@ -19,13 +19,13 @@ import { ReviewStatuses } from '@/utils/constants/training/academy'
 import { formatDay } from '@/utils/format/time/dates'
 
 export interface DecisionFlowProps {
-  // Juniors whose check-in waits on a decision, one after the other
+  // Juniors waiting on a decision
   queue: JuniorView[]
   onClose: () => void
 }
 
 /**
- * The decisions a responsable owes, kept one junior after the other
+ * The decisions a responsable owes
  * @param {JuniorView[]} queue - Juniors whose check-in waits
  * @param {() => void} onClose - Leaves the flow
  * @return {JSX.Element | null}
@@ -56,7 +56,7 @@ interface DecisionStepProps {
 }
 
 /**
- * The submitted check-in of one junior & the buttons deciding it
+ * Junior check-in & buttons
  * @param {DecisionStepProps} props - Junior & where the queue stands
  * @return {JSX.Element}
  */

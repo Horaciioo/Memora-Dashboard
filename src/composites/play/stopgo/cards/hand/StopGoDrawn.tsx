@@ -12,13 +12,13 @@ export interface StopGoDrawnProps {
   cardKey: StopGoCardKey
   // Slot the card ends in
   slotId: string
-  // Wait before it shows, so several cards come one after another
+  // Wait before it shows
   delayMs: number
   onDone: () => void
 }
 
 /**
- * Card just drawn, shown in the middle of the screen, then carried into its slot
+ * Card just drawn
  * @param {StopGoDrawnProps} props - Drawn card
  * @return {JSX.Element | null}
  */
@@ -26,7 +26,7 @@ export interface StopGoDrawnProps {
 export const StopGoDrawn = ({ cardKey, slotId, delayMs, onDone }: StopGoDrawnProps) => {
   const ref = useRef<HTMLDivElement>(null)
   const doneRef = useRef(onDone)
-  // Delay read once so a card landing before does not restart this flight
+  // Delay read once for landing card
   const delayRef = useRef(delayMs)
 
   useEffect(() => {

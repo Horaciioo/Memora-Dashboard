@@ -12,7 +12,7 @@ export interface LaurelLeafProps {
   rich: boolean
   // Plain white silhouette for masks
   flat?: boolean
-  // Sway delay in seconds, none when still
+  // Sway delay in seconds
   delay?: number
 }
 

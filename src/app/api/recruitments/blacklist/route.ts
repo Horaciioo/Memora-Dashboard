@@ -20,7 +20,7 @@ export const POST = createProtectedRoute({
 
     const discordId = readText(parsed.values, 'discordId') ?? ''
     const sessionId = readText(parsed.values, 'sessionId')
-    // The decision is taken on a session in reach
+    // Decision taken on reachable session
     if (sessionId) await reachableSession(sessionId, await scope())
 
     const ban = await banIdentifier({
@@ -60,7 +60,7 @@ export const DELETE = createProtectedRoute({
       summary: HISTORY_COPY.logUnbanned(ban.name ?? discordId),
     } as const
 
-    // On the session it was decided on, else alone
+    // On the session decided on
     if (ban.sessionId)
       await recordFileEvent({ ...event, file: JOURNAL_FILES.Recruitment, fileId: ban.sessionId })
     else await recordEvent(event)

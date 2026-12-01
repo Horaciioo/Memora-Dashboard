@@ -21,7 +21,7 @@ export const MODVIEW_UNBAN = {
   rowsLarge: 'gap-1 p-1',
   row: 'flex w-full items-center gap-2.5 px-2 py-2.5 text-left transition-colors hover:bg-[var(--color-hover)]',
   rowOn: 'bg-[var(--color-hover)]',
-  // Desk rows: roomy, the pill glides under the open one
+  // Roomy desk rows
   rowLarge:
     'relative z-10 gap-3.5 rounded-[var(--radius-lg)] px-4 py-3.5 hover:bg-[var(--color-hover)]',
   rowLargeOn: 'bg-transparent hover:bg-transparent',
@@ -36,7 +36,7 @@ export const MODVIEW_UNBAN = {
     'flex items-center justify-between gap-2 border-t border-[var(--color-border)] px-2 py-1.5',
   pagerLabel: 'text-xs font-bold tabular-nums text-[var(--color-ink-subtle)]',
   pagerButtons: 'flex items-center gap-1',
-  // Expanded desk, over the stage
+  // Expanded desk
   desk: 'course-pop absolute inset-0 z-40 flex min-h-0 flex-col overflow-hidden rounded-[var(--radius-sm)] bg-[var(--twitch-background)]',
   deskHead: 'flex items-center gap-2 bg-[var(--twitch-head)] px-3 py-2',
   deskTitle:

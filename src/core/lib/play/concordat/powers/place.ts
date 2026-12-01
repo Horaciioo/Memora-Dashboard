@@ -20,7 +20,7 @@ import type {
 const { powers, map: mapRules } = CONCORDAT
 
 /**
- * Country or tribe laid on the map
+ * Country or tribe on map
  * @typedef {Object} ConcordatPowerSpec
  */
 
@@ -66,7 +66,7 @@ const isHost = (map: ConcordatMap, tile: number): boolean => {
   )
 }
 
-// Tile of a place, minus one outside the window
+// Tile of a place
 const tileOfPlace = (map: ConcordatMap, lat: number, lon: number): number => {
   const window = CONCORDAT_WINDOWS[map.style] ?? CONCORDAT_WINDOWS.world
   if (lat > window.latMax || lat < window.latMin || lon < window.lonMin || lon > window.lonMax)
@@ -84,7 +84,7 @@ const tileOfPlace = (map: ConcordatMap, lat: number, lon: number): number => {
   return y * map.width + x
 }
 
-// Nearest host tile with room, searched ring by ring
+// Nearest host tile with room
 const landNear = (map: ConcordatMap, tile: number, radius: number, room: number): number => {
   const { width, height, terrain } = map
   const cx = tile % width
@@ -137,7 +137,7 @@ const placeCountries = (map: ConcordatMap, gaps: ConcordatGaps): ConcordatPowerS
   return placed
 }
 
-// Human starts clear of every country, spare ones are scattered
+// Human starts clear of every country
 const placeHumans = (
   map: ConcordatMap,
   count: number,
@@ -159,7 +159,7 @@ const placeHumans = (
     chosen.push(tile)
   }
 
-  // Land left over when countries crowd the fair starts
+  // Land left when countries crowd starts
   const missing = count - chosen.length
   const extra = scatter(map, missing, mapRules.start.minDistance, mapRules.start.tiles, gaps, rng)
   extra.forEach((tile) => chosen.push(tile))
@@ -167,7 +167,7 @@ const placeHumans = (
   return chosen
 }
 
-// Random host tiles kept apart from everything placed
+// Random host tiles kept apart
 const scatter = (
   map: ConcordatMap,
   count: number,
@@ -193,7 +193,7 @@ const scatter = (
   return found
 }
 
-// Distinct tribe names, shuffled
+// Distinct tribe names
 const tribeNames = (count: number, rng: SeededRng): string[] => {
   const all = CONCORDAT_TRIBE_REGIONS.flatMap((region) =>
     CONCORDAT_TRIBE_BEASTS.map((beast) => `${beast} ${region}`.trim())
@@ -207,7 +207,7 @@ const tribeNames = (count: number, rng: SeededRng): string[] => {
 }
 
 /**
- * Countries, human starts & tribes for a new game
+ * Countries
  * @param {Object} input - Placement input
  * @param {ConcordatMap} input.map - Map
  * @param {number} input.humans - Seats
@@ -225,11 +225,11 @@ export const placePowers = (input: {
   const { map, humans, size, rng } = input
   const gaps = createGaps(map.width)
 
-  // Countries first, seats around them
+  // Countries first
   const countries = placeCountries(map, gaps)
   const humanStarts = placeHumans(map, humans, gaps, rng)
 
-  // Tribes fill what is left, under the actor cap
+  // Tribes fill what is left
   const room = Math.max(0, CONCORDAT.maxActors - humans - countries.length)
   const wanted = Math.min(powers.tribe.counts[size], room)
   const tiles = scatter(map, wanted, powers.tribe.gap, powers.tribe.tiles, gaps, rng)
@@ -237,7 +237,7 @@ export const placePowers = (input: {
   const tribes: ConcordatPowerSpec[] = tiles.map((tile, index) => ({
     kind: ConcordatPowers.Tribe,
     name: names[index],
-    // Wild tribes are war grey, a few shades apart
+    // Wild tribes are war grey
     color: packedColor(0, 0, 0.5 + (index % 5) * 0.025),
     tile,
     tiles: powers.tribe.tiles,
@@ -247,7 +247,7 @@ export const placePowers = (input: {
 }
 
 /**
- * Starting shares of a country on a difficulty
+ * Starting shares of country by difficulty
  * @param {ConcordatDifficultyName} difficulty - Difficulty
  * @return {typeof powers.difficulties.easy} - Shares
  */

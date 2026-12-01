@@ -3,7 +3,7 @@ import { asRecord } from '@/composites/nexus/NexusOutput/format'
 import { NEXUS_STYLES } from '@/declarations/ui/variants'
 
 /**
- * Nested objects spread into dotted keys, one line each
+ * Nested objects spread into dotted keys
  * @param {Record<string, unknown>} record - Object
  * @param {string} [prefix] - Parent path
  * @return {[string, unknown][]} - Flat pairs

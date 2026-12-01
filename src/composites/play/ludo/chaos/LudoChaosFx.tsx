@@ -25,7 +25,7 @@ const PUFFS = range(5)
 const ZEES = range(3)
 const ORBITS = range(4)
 
-// Pseudo random in [0, 1) from an index, so a scene never changes between renders
+// Pseudo random from index
 const noise = (index: number, salt: number): number =>
   Math.abs((Math.sin(index * 12.9898 + salt * 78.233) * 43758.5453) % 1)
 
@@ -48,14 +48,14 @@ const EFFECT_TURNS: Partial<Record<LudoEffectName, number>> = {
 export interface LudoChaosFxProps {
   map: LudoMap
   cue: LudoCue
-  // Colour of the player who triggered it, & name
+  // Colour of player who triggered
   corner: number
   name: string
   // View turn
   turns: number
 }
 
-// Scene of each effect, played over the board
+// Scene of each effect
 const SCENES: Record<LudoEffectName, (colour: LudoCornerName) => ReactNode> = {
   ghost: (colour) => (
     <>
@@ -180,7 +180,7 @@ const SCENES: Record<LudoEffectName, (colour: LudoCornerName) => ReactNode> = {
 }
 
 /**
- * Scene of a joker blocking a malus: the shield breaks the malus glyph
+ * Joker shield breaks malus
  * @param {LudoEffectName} effect - Malus blocked
  * @return {JSX.Element}
  */
@@ -202,7 +202,7 @@ const JokerScene = ({ effect }: { effect: LudoEffectName }) => (
 )
 
 /**
- * Chaos effect played over the board: its own scene on the pawn's square or the middle, & a card telling what it does
+ * Chaos effect over board
  * @param {LudoChaosFxProps} props - Effect
  * @return {JSX.Element}
  */

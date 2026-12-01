@@ -6,7 +6,7 @@ import { ROOT_IDENTITY } from '@/declarations/access/identity'
 const ARGON2ID_PATTERN = /^\$argon2id\$v=19\$m=\d+,t=\d+,p=\d+\$[A-Za-z0-9+/]+\$[A-Za-z0-9+/]+$/
 
 /**
- * Read the stored hash, kept base64 because dollar signs get expanded by env loaders
+ * Read the stored hash
  * @param {string | undefined} raw - Variable value
  * @return {string} - PHC string or empty
  */

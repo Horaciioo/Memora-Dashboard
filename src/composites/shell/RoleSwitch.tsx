@@ -14,8 +14,7 @@ export interface RoleSwitchProps {
 }
 
 /**
- * Switch between the views a member reaches: blue moderator, orange lead, red admin, one stop
- * per reachable view
+ * Views blue orange red stop
  * @param {ViewContext} viewContext - View resolved server-side
  * @return {JSX.Element | null}
  */

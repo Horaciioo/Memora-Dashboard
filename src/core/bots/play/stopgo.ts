@@ -7,7 +7,7 @@ import { PLAY_BOT_SETTINGS } from '@/declarations/play/bots'
 import type { PlayBotStrategy } from '@/types/games/play/bots'
 
 /**
- * Stop & Go bot, reads its own board only
+ * Stop & Go bot
  * @type {PlayBotStrategy}
  */
 

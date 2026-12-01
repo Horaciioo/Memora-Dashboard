@@ -11,12 +11,12 @@ import { CONCORDAT_WORLD_ORDER, ConcordatWorldKinds } from '@/utils/constants/ga
 
 const { events } = CONCORDAT
 
-// Wait before the next draw, four to six minutes by the game seed
+// Wait before the next draw
 const pause = (state: ConcordatState): number =>
   ticksOf((events.minMinutes + nextRandom(state) * (events.maxMinutes - events.minMinutes)) * 60)
 
 /**
- * Income factors & marked ground of this tick, added to the effects
+ * Income factors & marked ground
  * @param {ConcordatState} state - Game
  * @return {void}
  */
@@ -35,7 +35,7 @@ export const applyWorldEffects = (state: ConcordatState): void => {
 }
 
 /**
- * World phase of a tick: draw, announce, apply, end, collapse
+ * World phase of tick
  * @param {ConcordatState} state - Game
  * @return {void}
  */

@@ -9,7 +9,7 @@ import { PLAY_ROOM } from '@/declarations/ui/variants'
 import type { PlayInviteCandidate } from '@/types/games/play/chat'
 
 /**
- * Empty seat card, one tap opens the picker under it
+ * Empty seat card
  * @param {Object} props - Game & candidates
  * @param {string} props.sessionId - Game
  * @param {PlayInviteCandidate[]} props.candidates - Members to call

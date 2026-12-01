@@ -7,7 +7,7 @@ import { AcademyJuniorStatuses, AcademySessionStatuses } from '@/utils/constants
 import type { LiveStatusName } from '@/utils/constants/live/lives'
 import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 /**
- * Recount the lives of every running junior among some accounts
+ * Recount running junior lives
  * @param {string[]} accountIds - Accounts whose count may have moved
  * @return {Promise<string[]>} - Junior seats whose count changed
  */
@@ -25,7 +25,7 @@ export const syncJuniorLives = async (accountIds: string[]): Promise<string[]> =
   })
   if (juniors.length === 0) return []
 
-  // Every live these juniors were called on
+  // Every live juniors were called on
   const answers = await prisma.eventAttendance.findMany({
     where: {
       accountId: { in: juniors.map((junior) => junior.accountId) },
@@ -55,7 +55,7 @@ export const syncJuniorLives = async (accountIds: string[]): Promise<string[]> =
     changed.push(junior.id)
   }
 
-  // A threshold reached brings the check-in due
+  // Threshold reached brings check-in due
   await syncStages(changed)
 
   return changed

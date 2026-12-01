@@ -28,7 +28,7 @@ const findEdited = async (accountId: string, id: string): Promise<MemberAbsence 
 /**
  * Find which absence to edit
  * @param {ScenarioContext} context - Member & data
- * @return {Promise<ScenarioMove>} - Move picking it, or saying there is none
+ * @return {Promise<ScenarioMove>} - Move picking it
  */
 
 export const editPick: ScenarioStep = async (context) => {
@@ -139,14 +139,14 @@ export const editReasonText: ScenarioStep = async (context, answer) => {
 /**
  * Write the change
  * @param {ScenarioContext} context - Member & data
- * @return {Promise<ScenarioMove>} - Done, or why not
+ * @return {Promise<ScenarioMove>} - Done
  */
 
 export const saveEdit: ScenarioStep = async (context) => {
   const edited = await findEdited(context.accountId, context.data.editId)
   if (!edited) return { say: [SCENARIO_COPY.notUnderstood] }
 
-  // The form asks for the days even when only the reason moves
+  // Form asks days if reason moves
   const isDates = context.data.part === 'dates'
   const start = isDates ? context.data.start : dayOf(edited.startDate)
   const end = isDates ? context.data.end : dayOf(edited.endDate)
@@ -162,7 +162,7 @@ export const saveEdit: ScenarioStep = async (context) => {
 
   context.refresh()
 
-  // New dates on a taken-into-account absence go back for review
+  // New dates back to review
   const reopens = isDates && edited.status === AbsenceStatuses.Approved
 
   return { say: [absenceLine(COPY.editDone, start, end), ...(reopens ? [COPY.editReopened] : [])] }

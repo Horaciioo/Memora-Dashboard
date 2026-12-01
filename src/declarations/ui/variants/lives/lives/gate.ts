@@ -15,7 +15,7 @@ export const LIVE_PREPARATION = {
 } as const
 
 /**
- * Instructions screen read before the Mod View
+ * Instructions read before Mod View
  * @type {Record<string, string>}
  */
 
@@ -35,7 +35,7 @@ export const LIVE_GATE = {
     'flex size-6 shrink-0 items-center justify-center rounded-full border border-current text-xs font-bold',
   stepNumberDone: 'border-transparent bg-[var(--color-success)] text-[var(--color-on-solid)]',
   stepGlyph: 'size-3.5',
-  // Phone: only the current step keeps its name
+  // Phone only current step keeps name
   stepName: 'hidden whitespace-nowrap sm:inline',
   stepNameOn: 'inline',
   stepLine: 'h-px min-w-2 flex-1 bg-[var(--color-border-strong)]',
@@ -44,23 +44,23 @@ export const LIVE_GATE = {
   side: 'flex min-w-0 flex-col gap-6',
   // Two boxes in one row
   pair: 'contents sm:grid sm:grid-cols-2 sm:gap-3',
-  // Every box of a section, one gap between them
+  // Every box of a section
   boxes: 'flex min-w-0 flex-col gap-3',
   group: 'flex min-w-0 flex-col gap-3',
   label: PROPERTY_LABEL,
   people: 'flex min-w-0 flex-wrap items-center gap-y-2 -space-x-2',
   // Moderators then Juniors on one line
   split: 'flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2',
-  // Thin line, as tall as a portrait
+  // Thin line
   splitLine: 'h-10 w-px shrink-0 bg-[var(--color-border-strong)]',
   portrait: 'ring-2 ring-[var(--color-surface-raised)]',
-  // Inner box, one per group
+  // Inner box
   groupBox:
     'flex min-w-0 flex-col gap-3 rounded-[var(--radius-xl)] border border-[var(--color-border)] card-surface p-5 shadow-[var(--shadow-md)]',
   creator: 'text-xl leading-tight font-bold tracking-tight',
   divider: 'h-px w-full bg-[var(--color-border)]',
   instructions: 'flex min-w-0 flex-col gap-3',
-  // Only the text of the instructions, shadowed like a course box
+  // Only the text of the instructions
   instructionsBox:
     'min-w-0 rounded-[var(--radius-xl)] border border-[var(--color-border)] card-surface p-5 shadow-[var(--shadow-md)]',
   presence: 'mt-6 flex flex-col gap-3 border-t border-[var(--color-border)] pt-6',
@@ -73,14 +73,14 @@ export const LIVE_GATE = {
     'border border-[var(--color-border-strong)] bg-[var(--color-background)] !text-[var(--color-ink)]',
   choicesStacked: 'sm:grid-cols-1',
   choiceTag: 'mt-1 block text-xs font-semibold opacity-90',
-  // Centered box: drawn figure with its check, the sentence, then the edit button
+  // Centred box with figure
   answeredBlock:
     'mx-auto mt-6 flex w-full max-w-md flex-col items-center gap-4 rounded-[var(--radius-xl)] border border-[var(--color-border)] card-surface px-6 py-6 text-center shadow-[var(--shadow-md)]',
   answeredFigure: 'relative inline-flex',
   answered: 'text-sm',
   answeredGlyph: 'size-14',
   answeredBadge: 'absolute -right-1 -bottom-1 size-6',
-  // The other one steps back once a pick is made
+  // Other steps back after pick
   choiceMuted: 'opacity-50',
   choiceOn:
     'ring-2 ring-[var(--color-ink)] ring-offset-2 ring-offset-[var(--color-surface-raised)]',
@@ -93,7 +93,7 @@ export const LIVE_GATE = {
  */
 
 export const LIVE_STARTED_BUBBLE = {
-  // Pill beside the entry, one shadow over pill & tip
+  // Pill beside the entry
   root: 'rail-reset nudge-enter absolute top-1/2 left-full z-50 ml-3 -translate-y-1/2 cursor-pointer rounded-full bg-[var(--color-surface-raised)] px-4 py-2 text-left text-caption font-semibold whitespace-nowrap text-[var(--color-ink)] [filter:drop-shadow(0_0_0.5px_rgb(0_0_0/0.3))_drop-shadow(0_0.5rem_1rem_rgb(0_0_0/0.14))] focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
   tail: 'pointer-events-none absolute top-1/2 -left-[0.5625rem] h-[1.125rem] w-3 -translate-y-1/2 text-[var(--color-surface-raised)]',
 } as const

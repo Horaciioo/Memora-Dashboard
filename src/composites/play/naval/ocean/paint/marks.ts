@@ -5,12 +5,12 @@ import type { SeaMark } from '@/core/lib/play/naval/sea'
 import { haloSprite } from '@/composites/play/naval/ocean/sprites'
 import { NAVAL_WATER } from '@/declarations/play/naval/skins'
 
-// Smoke puffs over a burning square, & their climb time in milliseconds
+// Smoke puffs over a burning square
 const PUFFS = 3
 const PUFF_MS = 2600
 
 /**
- * Foam ring left by a shell in the water
+ * Foam ring from shell
  * @param {OceanFrame} frame - Frame
  * @param {{ x: number; y: number }} at - Pixel centre
  * @return {void}
@@ -31,7 +31,7 @@ const paintMiss = ({ ctx, cell }: OceanFrame, at: { x: number; y: number }): voi
 }
 
 /**
- * Fire & the smoke that stays on a hit square
+ * Smoke on hit square
  * @param {OceanFrame} frame - Frame
  * @param {{ x: number; y: number }} at - Pixel centre
  * @param {number} seed - Square seed
@@ -68,7 +68,7 @@ const paintBurn = (
 }
 
 /**
- * Marker of a ship square lit by a flare
+ * Ship square marker by flare
  * @param {OceanFrame} frame - Frame
  * @param {{ x: number; y: number }} at - Pixel centre
  * @return {void}
@@ -88,7 +88,7 @@ const paintSpotted = ({ ctx, cell, now }: OceanFrame, at: { x: number; y: number
 }
 
 /**
- * Foam rings of the misses in sight, painted once into the marks layer
+ * Foam rings of misses
  * @param {OceanFrame} frame - Frame
  * @param {SeaMark[]} marks - One mark per square
  * @return {void}
@@ -104,7 +104,7 @@ export const paintStillMarks = (frame: OceanFrame, marks: SeaMark[]): void => {
 }
 
 /**
- * Moving marks in sight, flare markers then fires so their smoke tops the rest
+ * Moving marks in sight
  * @param {OceanFrame} frame - Frame
  * @param {SeaMark[]} marks - One mark per square
  * @param {Set<number>} [heavy] - Squares of heavy damage

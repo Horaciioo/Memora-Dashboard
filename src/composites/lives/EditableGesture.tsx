@@ -10,8 +10,8 @@ import { LIVE_REPORT } from '@/declarations/ui/variants'
 import type { LiveLogLine } from '@/types/live/moderation'
 
 /**
- * Line of a gesture, corrected from its right click menu
- * @param {Object} props - Line, live & content
+ * Line of a gesture
+ * @param {Object} props - Line
  * @return {JSX.Element}
  */
 
@@ -57,7 +57,7 @@ export const GestureItem = ({
 }
 
 /**
- * Viewer, length & reason of a gesture, each edited where it stands
+ * Viewer
  * @param {Object} props - Line & live
  * @return {JSX.Element}
  */

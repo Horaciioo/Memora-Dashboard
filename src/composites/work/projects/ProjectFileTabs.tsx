@@ -81,7 +81,7 @@ export interface ProjectFileTabsProps {
 }
 
 /**
- * Tabs of one project file — a pastel overview edited in place
+ * Project file pastel tabs
  * @param {ProjectDetail} detail - File resolved server-side
  * @param {FieldDefinition[]} projectFields - Declarations of the project form
  * @param {FieldDefinition[]} taskFields - Declarations of the task form
@@ -294,7 +294,7 @@ export const ProjectFileTabs = ({
     </div>
   )
 
-  // Announcement as Discord draws it, live
+  // Announcement as Discord draws it
   const communicationPreview = announcementAside(
     PROJECT_COPY.communicationPreview,
     communicationFields,
@@ -382,7 +382,7 @@ export const ProjectFileTabs = ({
 
   const isValidated = (task: TaskSummary) => task.state?.phase === WorkflowPhases.Done
 
-  // Validated tasks sink, order kept otherwise
+  // Validated tasks sink
   const orderedTasks = [...detail.tasks].sort(
     (a, b) => Number(isValidated(a)) - Number(isValidated(b))
   )

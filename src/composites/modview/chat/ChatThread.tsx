@@ -10,13 +10,13 @@ import type { ChatMessage } from '@/types/live/chat'
 export interface ChatThreadProps {
   threadId: string
   messages: ChatMessage[]
-  // Props every line of the chat shares
+  // Props shared by chat lines
   rowProps: Omit<ChatRowProps, 'message' | 'onThread' | 'repeat'>
   onClose: () => void
 }
 
 /**
- * Thread of a conversation: first message, then every answer
+ * Conversation first message
  * @param {ChatThreadProps} props - Thread props
  * @return {JSX.Element}
  */

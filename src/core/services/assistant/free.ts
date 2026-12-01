@@ -11,8 +11,8 @@ import type { SessionUser } from '@/types/people/auth'
  * Answer a sentence no intent claimed
  * @param {string} text - What the member wrote
  * @param {string} pathname - Page on screen
- * @param {SessionUser} session - Whitelisted member, the route checked it
- * @return {Promise<AssistantProposal>} - Talk, never an action
+ * @param {SessionUser} session - Whitelisted member
+ * @return {Promise<AssistantProposal>} - Talk
  */
 
 export const freeReply = async (

@@ -12,7 +12,7 @@ export type PlayInviteGroupName = (typeof PlayInviteGroups)[keyof typeof PlayInv
  * Candidates sorted into the picker sections
  * @param {PlayInviteCandidate[]} candidates - Members to call
  * @param {Set<string>} onlineIds - Members in Play now
- * @return {Record<PlayInviteGroupName, PlayInviteCandidate[]>} - Sections, first match wins
+ * @return {Record<PlayInviteGroupName, PlayInviteCandidate[]>} - Sections
  */
 
 export const groupCandidates = (
@@ -25,7 +25,7 @@ export const groupCandidates = (
     [PlayInviteGroups.PlayedWith]: [],
   }
 
-  // Online, then lately seated, then former opponents
+  // Online
   for (const candidate of candidates) {
     if (onlineIds.has(candidate.id)) groups[PlayInviteGroups.Online].push(candidate)
     else if (candidate.isRecent) groups[PlayInviteGroups.Recent].push(candidate)

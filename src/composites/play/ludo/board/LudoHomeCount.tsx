@@ -4,7 +4,7 @@ import { LUDO_BOARD_COPY } from '@/declarations/play/ludo/copy'
 import { LUDO_JOKER } from '@/declarations/ui/variants'
 
 /**
- * Small pawn with the number of pawns home
+ * Small pawn home count
  * @param {Object} props - Count
  * @param {LudoCornerName} props.colour - Colour
  * @param {number} props.count - Pawns home

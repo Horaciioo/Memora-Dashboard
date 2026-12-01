@@ -5,7 +5,7 @@ import { COMMON_CAPABILITIES } from '@/core/services/nexus/handlers/game/adapter
 import type { GameAdapter } from '@/core/services/nexus/handlers/game/adapters/types'
 
 /**
- * Baccalaureat, answers are hidden until a reveal
+ * Baccalaureat
  * @type {GameAdapter}
  */
 

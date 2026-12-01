@@ -39,7 +39,7 @@ export const readLocal = (input: string): { name: LocalCommand; rest: string } |
 /**
  * Answer of $help
  * @param {RegistryView} view - Known commands
- * @param {string} name - Command asked about, empty for all
+ * @param {string} name - Command asked about
  * @return {NexusReply} - Reply
  */
 
@@ -53,7 +53,7 @@ export const helpReply = (view: RegistryView, name: string): NexusReply => {
 
   if (found.length === 0) return reply('text', NEXUS_TERMINAL_COPY.helpEmpty)
 
-  // One command in full, many as a list
+  // One command in full
   if (wanted && found.length === 1) {
     const [command] = found
 

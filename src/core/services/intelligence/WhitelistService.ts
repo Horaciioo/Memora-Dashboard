@@ -19,7 +19,7 @@ const HELD = {
 const AUTOMATIC_RANK = ROLE_REGISTRY.get(MemberRoles.Responsable).rank
 
 /**
- * Read the whitelist & the members that could join it
+ * Read whitelist & joining members
  * @return {Promise<WhitelistState>} - Admitted members & candidates
  */
 
@@ -48,7 +48,7 @@ export const readWhitelist = async (): Promise<WhitelistState> => {
   return {
     entries: rows
       .filter((row) => row.isAutomatic || row.isListed)
-      // Ranks first, then the listed members
+      // Ranks first
       .sort((a, b) => Number(b.isAutomatic) - Number(a.isAutomatic))
       .map(({ accountId, displayName, avatarUrl, role, isAutomatic }) => ({
         accountId,

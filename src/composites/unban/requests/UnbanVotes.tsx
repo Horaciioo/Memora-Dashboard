@@ -12,12 +12,12 @@ export interface UnbanVotesProps {
   votes: UnbanVoteSummary
   isSaving: boolean
   onVote: (choice: 'FOR' | 'AGAINST') => void
-  // Decision buttons of the lead, under the opinions
+  // Decision buttons of the lead
   footer?: ReactNode
 }
 
 /**
- * Pour / Contre of the moderators, the one who decides only sees how many voted
+ * Pour / Contre of the moderators
  * @param {UnbanVotesProps} props - Votes & the vote writer
  * @return {JSX.Element | null}
  */

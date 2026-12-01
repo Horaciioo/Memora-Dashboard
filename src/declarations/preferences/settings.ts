@@ -51,7 +51,7 @@ export const SETTINGS_TABS = {
 export type SettingsTabName = keyof typeof SETTINGS_TABS
 
 /**
- * Sections of the profile form, by field name
+ * Sections of the profile form
  * @type {{ title: string, lead: string, fields: string[] }[]}
  */
 
@@ -69,7 +69,7 @@ export const PROFILE_SECTIONS = [
 ] as const
 
 /**
- * Copy of the groups inside the tabs
+ * Copy of groups inside tabs
  * @type {Record<string, string>}
  */
 

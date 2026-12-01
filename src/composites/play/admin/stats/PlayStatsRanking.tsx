@@ -7,7 +7,7 @@ import type { PlayAdminLeader } from '@/types/games/play/admin'
 import { formatNumber } from '@/utils/format/numbers'
 
 /**
- * Players of the week by XP earned
+ * Week players by XP
  * @param {Object} props - Leaders
  * @param {PlayAdminLeader[]} props.leaders - Best first
  * @return {JSX.Element}

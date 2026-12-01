@@ -13,9 +13,9 @@ import type { AcademyHistoryPage, AcademyHistorySession } from '@/types/training
  * Filters of the Academy history
  * @typedef {Object} AcademyHistoryFilters
  * @property {string} search - Raw search term
- * @property {string} status - Session phase wanted, empty for all
- * @property {string} juniorStatus - Junior outcome wanted, empty for all
- * @property {string} referentId - Referent wanted, empty for all
+ * @property {string} status - Session phase wanted
+ * @property {string} juniorStatus - Junior outcome wanted
+ * @property {string} referentId - Referent wanted
  */
 
 export interface AcademyHistoryFilters {
@@ -26,7 +26,7 @@ export interface AcademyHistoryFilters {
 }
 
 /**
- * Pages of the Academy history read so far
+ * Academy history pages read
  * @typedef {Object} AcademyHistory
  * @property {AcademyHistorySession[]} sessions - Sessions loaded
  * @property {{ id: string, label: string }[]} referents - Referents the filter offers
@@ -46,7 +46,7 @@ export interface AcademyHistory {
 }
 
 /**
- * Read the history of the promotions, page after page
+ * Read the history of the promotions
  * @param {AcademyHistoryFilters} filters - Search & filters
  * @return {AcademyHistory} - Pages & loader
  */

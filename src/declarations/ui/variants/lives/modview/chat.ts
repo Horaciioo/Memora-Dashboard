@@ -24,32 +24,32 @@ export const MODVIEW_CHAT = {
     airy: '[--chat-pad:0.5rem]',
   },
   line: 'group relative px-3 py-[var(--chat-pad,0.25rem)] text-[length:var(--chat-text,0.875rem)] leading-relaxed [overflow-wrap:anywhere] transition-colors hover:bg-[var(--color-hover)]',
-  // First message of a chatter, framed
+  // First message of a chatter
   lineFirst: 'my-1 rounded-[var(--radius-sm)] border border-[var(--color-brand-600)]',
   lineLit: 'bg-[color-mix(in_oklab,var(--color-caution)_18%,transparent)]',
   firstTag: 'mb-0.5 block text-xs font-semibold text-[var(--color-brand-800)]',
   badge: 'mr-1 inline-block h-4 w-4 align-[-2px]',
-  // Role then function glyphs, before the name
+  // Role then function glyphs
   emblems: 'mr-1.5 align-[-5px]',
   emblem: 'size-6 shrink-0',
   avatar: 'mr-1.5 inline-flex !h-5 !w-5 align-middle text-[0.5rem]',
   name: 'cursor-pointer font-bold hover:underline',
   deleted: 'text-[var(--color-ink-subtle)] italic',
-  // Gestures, always at the start of the line
+  // Gestures
   tools: 'mr-1.5 inline-flex shrink-0 items-center gap-0.5 align-middle',
   // Gestures shown on hover
   toolsHover:
     'absolute top-0.5 right-2 hidden items-center gap-0.5 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-0.5 shadow-[var(--shadow-sm)] group-hover:flex group-focus-within:flex',
-  // Gestures stuck to the right of the line
+  // Gestures stuck right of line
   toolsRight: 'float-right ml-2 inline-flex shrink-0 items-center gap-0.5 align-middle',
   tool: 'flex h-5 w-5 items-center justify-center opacity-80 hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-25',
   toolIcon: 'h-4 w-4',
-  // Times a line was said, beside the name
+  // Times a line was said
   repeat: 'ml-1 text-xs font-bold text-[var(--color-warning)] tabular-nums',
   link: 'text-[var(--twitch-lilac)] underline underline-offset-2 hover:text-[var(--twitch-purple)]',
   emote: 'mx-0.5 inline-block h-7 w-auto max-w-none align-middle',
   mention: 'font-bold text-[var(--twitch-lilac)]',
-  // Line answered, above a reply
+  // Line answered
   replyLine:
     'mb-0.5 block truncate text-xs text-[var(--color-ink-subtle)] before:mr-1 before:content-["↪"]',
   replyLineLink: 'w-full cursor-pointer text-left hover:text-[var(--color-ink)]',
@@ -104,7 +104,7 @@ export const MODVIEW_CHAT = {
   pauseAnchor: 'relative z-10 h-0 shrink-0',
   resume:
     'absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full whitespace-nowrap bg-[var(--color-ink)] px-3 py-1 text-xs font-bold text-[var(--color-surface-raised)] shadow-[var(--shadow-md)]',
-  // Hover pause, never in the way
+  // Hover pause
   paused:
     'pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-raised)] px-3 py-1 text-xs font-bold text-[var(--color-ink-subtle)] shadow-[var(--shadow-sm)]',
   quick:
@@ -112,7 +112,7 @@ export const MODVIEW_CHAT = {
   composer: 'flex flex-col gap-2 p-3 pt-2',
   input:
     'min-w-0 flex-1 rounded-[var(--radius-sm)] border-2 border-[var(--color-border)] bg-[var(--color-surface)] py-2 pr-11 pl-3 text-sm outline-none focus:border-[var(--color-ink-subtle)] disabled:cursor-not-allowed disabled:opacity-60',
-  // The emote toggle sits inside the box
+  // Emote toggle inside box
   composerRow: 'relative flex items-center',
 } as const
 

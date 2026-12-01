@@ -21,7 +21,7 @@ export interface LudoDuelProps {
 }
 
 /**
- * Duel of dice: every die slams in from its corner, the best one is crowned, a storm crowns nobody
+ * Duel of dice slams in
  * @param {LudoDuelProps} props - Duel
  * @return {JSX.Element}
  */

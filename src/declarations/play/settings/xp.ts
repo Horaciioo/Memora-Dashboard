@@ -14,7 +14,7 @@ export const PLAY_XP_SETTINGS = {
     fallback: 2,
     min: 1,
   }),
-  // Extra share on a game's first win
+  // Extra share on first win
   firstWinBonus: readNumber(xp.firstWinBonus, {
     path: 'play/play.xp.firstWinBonus',
     fallback: 0.2,

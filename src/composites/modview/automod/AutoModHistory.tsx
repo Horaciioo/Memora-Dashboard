@@ -33,15 +33,15 @@ const FILTER_OPTIONS: { value: HistoryFilter; label: string }[] = [
 ]
 
 export interface AutoModHistoryProps {
-  // Acts of the live, newest first
+  // Acts of the live
   acts: ModAct[]
-  // Open the viewer, to sanction after a refusal
+  // Open the viewer
   onPickAct: (act: ModAct) => void
   colourOf: (id: string | null | undefined, name: string | null) => string | undefined
 }
 
 /**
- * Messages the queue already settled, accepted or rejected
+ * Messages the queue already settled
  * @param {AutoModHistoryProps} props - History props
  * @return {JSX.Element}
  */

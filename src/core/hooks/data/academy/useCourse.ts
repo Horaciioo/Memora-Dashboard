@@ -40,8 +40,7 @@ export interface CourseRun {
 }
 
 /**
- * Follow one interactive course: an exercise is scored on screen at once, then saved, the server
- * keeping the last word on what is cleared
+ * Follow interactive course scoring
  * @param {string} submitPath - Address an exercise is sent to
  * @param {Course} course - Course followed
  * @param {CourseProgress} initial - Progress resolved server-side
@@ -57,7 +56,7 @@ export const useCourse = (
   const [progress, setProgress] = useState(initial)
   const exercises = exercisesOf(course)
 
-  // A cleared exercise reopens showing its saved answer & its marks
+  // Cleared exercise reopens with saved answer
   const [answers, setAnswers] = useState<Record<string, ExerciseAnswer>>(() =>
     Object.fromEntries(
       exercises.flatMap((block) => {

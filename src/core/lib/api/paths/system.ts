@@ -22,7 +22,6 @@ export const SYSTEM_ROUTES = {
 
   journalExport: (query: string) => `/api/logs?${query}`,
   health: '/api/health',
-  // Creator settings
   /**
    * Creator teams path
    * @param id - Entity ID
@@ -30,9 +29,7 @@ export const SYSTEM_ROUTES = {
    */
 
   creatorTeams: (id: string) => `/api/settings/creators/${id}/teams`,
-  /**
-   * Whitelist path
-   */
+  // Whitelist path
 
   whitelist: '/api/settings/whitelist',
   /**

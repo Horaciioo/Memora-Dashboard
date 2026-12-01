@@ -1,5 +1,5 @@
 /**
- * Volume slider of a game or of the settings
+ * Game or settings volume slider
  * @type {Record<string, string>}
  */
 

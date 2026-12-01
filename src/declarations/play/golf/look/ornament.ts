@@ -6,9 +6,9 @@
 export const GOLF_PIXEL_EDGE = {
   // Square step in rem
   unit: 0.5,
-  // Squares per side, thickest on top
+  // Squares per side
   counts: { top: 18, bottom: 8, left: 9, right: 9 },
-  // Offset range in steps, negative sticks out
+  // Offset range in steps
   reach: { min: -3, max: 1 },
   // Side length range in steps
   span: { min: 1, max: 2 },
@@ -31,7 +31,7 @@ export const GOLF_TROPHY_STARS = [
 ] as const
 
 /**
- * Squares thrown out by a holed ball
+ * Squares from a holed ball
  * @type {Object}
  */
 

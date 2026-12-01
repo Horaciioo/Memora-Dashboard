@@ -36,7 +36,7 @@ import { cn } from '@/utils/classnames'
 import { SECOND_MS } from '@/utils/constants/time'
 import { PlayGames } from '@/utils/constants/games/play'
 
-// Longest wait for the board pushed after a move, in milliseconds
+// Longest board wait after move
 const PUSH_WAIT_MS = 3000
 
 /**
@@ -60,21 +60,21 @@ export interface LudoBoardProps {
 }
 
 /**
- * Sentence between the top plates & the board
+ * Sentence between plates & board
  * @param {LudoBoardState} board - Board
  * @param {string} name - Player on turn
  * @return {string} - Status
  */
 
 const statusOf = (board: LudoBoardState, name: string, viewerId: string): string => {
-  // A storm of dice waits on everyone's own die
+  // Storm waits on own dice
   if (board.pending?.type === 'frenzy') {
     const waiting = 'waiting' in board.pending ? board.pending.waiting : []
 
     return waiting.includes(viewerId) ? LUDO_CHAOS_UI.stormRoll : LUDO_CHAOS_UI.stormWait
   }
 
-  // A duel waits on the others' own dice
+  // Duel waits on each own dice
   if (board.pending?.type === 'duel') {
     const waiting = 'waiting' in board.pending ? board.pending.waiting : []
     if (waiting.includes(viewerId)) return LUDO_CHAOS_UI.duelRoll
@@ -82,7 +82,7 @@ const statusOf = (board: LudoBoardState, name: string, viewerId: string): string
     return board.isMyTurn ? LUDO_CHAOS_UI.duelOthers : LUDO_CHAOS_UI.duelTheirs
   }
 
-  // A choice of Chaos mode comes before the throw
+  // Chaos choice comes before the throw
   if (board.pending) {
     const lead = board.pending.type === 'joker' ? LUDO_CHAOS_UI.offerLead : LUDO_CHAOS_UI.pickLead
     const theirs =
@@ -97,10 +97,10 @@ const statusOf = (board: LudoBoardState, name: string, viewerId: string): string
 }
 
 /**
- * Sentence told while a pawn is eaten, who ate whom
+ * Sentence when pawn eaten
  * @param {LudoMotion['strike']} strike - Pawn being eaten
  * @param {LudoSeatFace[]} seats - Colours with their names
- * @return {string | null} - Status, null when nothing is eaten
+ * @return {string | null} - Status
  */
 
 const strikeOf = (strike: LudoMotion['strike'], seats: LudoSeatFace[]): string | null => {
@@ -131,7 +131,7 @@ const seatsOf = (
 
     return {
       ...player,
-      // Pawns as the screen shows them, so the home count follows the walk
+      // Pawns as the screen shows them
       pawns: (pawns[player.accountId] ?? player.pawns).slice(0, board.settings.pawns),
       name: face?.name ?? '',
       avatarUrl: face?.avatarUrl ?? null,
@@ -140,7 +140,7 @@ const seatsOf = (
   })
 
 /**
- * Ludo screen: the classic cross board, a plate at each corner, the die beside the player on turn
+ * Ludo screen classic cross
  * @param {LudoBoardProps} props - Board & table
  * @return {JSX.Element}
  */
@@ -159,7 +159,7 @@ export const LudoBoard = ({
   const isPhone = useIsMobileShell()
   const seated = useMemo(() => faces.map((face) => ({ ...face, id: face.accountId })), [faces])
   const { away } = usePlayCrowd(sessionId, seated, [])
-  // Revision a move was sent on: the board stays shut until a newer one is pushed
+  // Move revision keeps board shut
   const [sentRev, setSentRev] = useState<number | null>(null)
   const [call, setCall] = useState({ was: false, count: 0 })
   const send = async (body: Record<string, unknown>) => {
@@ -173,7 +173,7 @@ export const LudoBoard = ({
   const present = useMemo(() => seats.filter((seat) => !seat.hasLeft), [seats])
   if (board.isOver && !motion.isBusy) return <LudoResult players={seats} goal={LUDO_MAP.goal} />
 
-  // The viewer's colour turned to the bottom right
+  // Viewer colour turned bottom right
   const isChaos = board.settings.rules.chaos
   const map = LUDO_MAP
   const me = seats.find((seat) => seat.accountId === viewerId)
@@ -185,9 +185,9 @@ export const LudoBoard = ({
   const isMyRoll = isStill && board.isMyTurn && isRoll
   const names = Object.fromEntries(seats.map((seat) => [seat.accountId, seat.name]))
   const pending = board.pending
-  // The call over the board comes each time the roll turns to the viewer
+  // Board call on each roll
   if (call.was !== isMyRoll) setCall({ was: isMyRoll, count: call.count + Number(isMyRoll) })
-  // Colour drawn at each corner, a chameleon takes another's
+  // Colour drawn at each corner
   const palette = Array.from(
     { length: map.corners },
     (_, corner) =>
@@ -198,9 +198,9 @@ export const LudoBoard = ({
     map,
     seats,
     viewerId,
-    // The die stays with its thrower while the move plays
+    // Die stays with thrower during move
     turnId: countdown > 0 ? null : motion.isBusy ? motion.rollerId : board.turnId,
-    // The thrower's clock rests full while the move plays, the next clock starts after it
+    // Thrower clock full during move
     clock: motion.isBusy
       ? { clock: 1, isAlert: false }
       : {
@@ -225,7 +225,7 @@ export const LudoBoard = ({
     />
   )
   const holder = seats.find((seat) => seat.accountId === board.turnId)
-  // Never without a holder, so the table keeps its place
+  // Never without a holder
   const dieId = row.turnId ?? board.turnId
   const phoneRow = { ...row, turns, away, dieId, die: isPhone ? die : null }
 

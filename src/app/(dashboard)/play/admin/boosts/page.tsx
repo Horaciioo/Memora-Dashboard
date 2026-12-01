@@ -11,7 +11,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 export const metadata: Metadata = { title: PLAY_CONFIG_COPY.titleBoosts }
 
 /**
- * Play administration: XP boosts
+ * Play admin XP boosts
  * @return {Promise<JSX.Element>} - Boosts page
  */
 

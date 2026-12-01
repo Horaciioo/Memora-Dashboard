@@ -9,7 +9,7 @@ import { PLAY_ROOM } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * One tap copies the way into the game: a share card with the code when private, a quiet row when public
+ * Tap copies game share card
  * @param {Object} props - Game
  * @param {string} props.sessionId - Game
  * @param {string | null} props.joinCode - Code of a private game

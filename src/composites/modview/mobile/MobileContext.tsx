@@ -7,14 +7,14 @@ const MobileModContext = createContext(false)
 export const MobileModProvider = MobileModContext.Provider
 
 /**
- * True inside the phone version of the Mod View
+ * Phone Mod View true
  * @return {boolean} - Phone layout in force
  */
 
 export const useMobileMod = (): boolean => useContext(MobileModContext)
 
 export interface MobileSlotValue {
-  // Header corner the page controls go to
+  // Header corner for page controls
   slot: HTMLElement | null
   isActive: boolean
 }
@@ -24,7 +24,7 @@ const MobileSlotContext = createContext<MobileSlotValue>({ slot: null, isActive:
 export const MobileSlotProvider = MobileSlotContext.Provider
 
 /**
- * Header corner of the page in view
+ * Header corner of page
  * @return {MobileSlotValue} - Slot & whether the page shows
  */
 

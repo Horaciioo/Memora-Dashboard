@@ -8,16 +8,16 @@ import type { Scenario, ScenarioLine, ScenarioStep } from '@/types/organisation/
 const linesOf = (data: Record<string, string>): AssistantSayLine[] =>
   JSON.parse(data.lines || '[]') as AssistantSayLine[]
 
-// A written line as the talk says it
+// Written line as talk says it
 const toLine = (line: AssistantSayLine): ScenarioLine =>
   line.link ? { text: line.text, link: line.link } : line.text
 
-// Subjects in the order they are told
+// Subjects in order they are told
 const sectionsOf = (lines: AssistantSayLine[]): RecapChapterName[] => [
   ...new Set(lines.flatMap((line) => (line.section ? [line.section] : []))),
 ]
 
-// What is said before the first subject, & after the last
+// What is said before first subject
 const frameOf = (lines: AssistantSayLine[]) => {
   const first = lines.findIndex((line) => line.section)
   const last = lines.findLastIndex((line) => line.section)
@@ -25,7 +25,7 @@ const frameOf = (lines: AssistantSayLine[]) => {
   return { intro: lines.slice(0, first), outro: lines.slice(last + 1) }
 }
 
-// Opens by offering the two ways to hear it
+// Opens with two ways to hear
 const walk: ScenarioStep = async ({ data }) => {
   const lines = linesOf(data)
   useRecapAgenda.getState().set(sectionsOf(lines), true)
@@ -43,7 +43,7 @@ const walk: ScenarioStep = async ({ data }) => {
   }
 }
 
-// Everything at once, or the first subject
+// Everything at once
 const mode: ScenarioStep = async ({ data }, answer) => {
   if (answer?.value !== 'all') return { say: [], data: { index: '0' }, next: 'section' }
 
@@ -54,7 +54,7 @@ const mode: ScenarioStep = async ({ data }, answer) => {
   return { say: lines.slice(frameOf(lines).intro.length).map(toLine) }
 }
 
-// One subject, then the offer to go on
+// One subject
 const section: ScenarioStep = async ({ data }) => {
   const lines = linesOf(data)
   const sections = sectionsOf(lines)
@@ -87,12 +87,12 @@ const section: ScenarioStep = async ({ data }) => {
   }
 }
 
-// On to the next subject, or stop here
+// On to the next subject
 const onward: ScenarioStep = async (_context, answer) =>
   answer?.value === 'stop' ? { say: [COPY.stopped] } : { say: [], next: 'section' }
 
 /**
- * A point told one subject at a time, the member sets the pace
+ * Point told one subject per turn
  * @type {Scenario}
  */
 

@@ -20,7 +20,7 @@ export interface SocialsReplyProps {
 }
 
 /**
- * The networks asked as the file asks them, each one added lands on the member's file
+ * Networks as file asks
  * @param {SocialsReplyProps} props - Social form & handler
  * @return {JSX.Element}
  */
@@ -37,7 +37,7 @@ export const SocialsReply = ({ fields, onAnswer }: SocialsReplyProps) => {
 
   const isFilled = Boolean(values.networkId) && Boolean(values.handle)
 
-  // Written on the file right away, never held back
+  // Written on the file right away
   const add = async () => {
     if (!session) return
 

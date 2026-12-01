@@ -30,7 +30,7 @@ const heading =
     editor.chain().focus().clearNodes().setHeading({ level }).run()
 
 /**
- * Insert or turn the current block, one entry per block kind
+ * Insert or turn the current block
  * @type {Record<PageBlockKind, BlockCommand>}
  */
 

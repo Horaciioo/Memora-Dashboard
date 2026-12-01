@@ -4,7 +4,7 @@ import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 import { GolfPhases, GolfPowers, GolfSurfaces } from '@/utils/constants/games/golf'
 import type { GolfPhaseName, GolfPowerName } from '@/utils/constants/games/play'
 
-// Moment as stored, sent or counted
+// Moment as stored
 type GolfMoment = Date | string | number
 
 /**
@@ -28,7 +28,7 @@ export interface GolfClock {
 const msOf = (date: GolfMoment): number => new Date(date).getTime()
 
 /**
- * Stage of the hole at a moment
+ * Stage of hole at moment
  * @param {GolfClock} clock - Hole timers
  * @param {number} now - Server ms
  * @param {number} holes - Holes of the game
@@ -67,7 +67,7 @@ export const holeScore = (
   maxStrokes: number,
   hole?: GolfHole
 ): number => {
-  // Scoring hole: the points of the cup the ball sleeps in, written below zero
+  // Scoring hole cup points
   if (hole?.isScoring)
     return 0 - (player.holedAt ? cupPoints(hole, player.x ?? 0, player.z ?? 0) : 0)
 
@@ -77,11 +77,11 @@ export const holeScore = (
 }
 
 /**
- * Score of every player on a hole, the first ball holed winning the time bonus
+ * Score of every player on hole
  * @param {Object[]} players - Players of the hole
  * @param {number} maxStrokes - Stroke ceiling
  * @param {GolfHole} [hole] - Hole
- * @return {number[]} - Scores, in the order of the players
+ * @return {number[]} - Scores
  */
 
 export const holeScores = <
@@ -104,7 +104,7 @@ export const holeScores = <
 }
 
 /**
- * Points of the cup nearest to a spot
+ * Cup points nearest spot
  * @param {GolfHole} hole - Hole
  * @param {number} x - Ball x
  * @param {number} z - Ball z
@@ -115,7 +115,7 @@ export const cupPoints = (hole: GolfHole, x: number, z: number): number =>
   cupNear(hole, x, z).points
 
 /**
- * Hole nearest to a spot, the first one when no spot is known
+ * Hole nearest to a spot
  * @param {GolfHole} hole - Hole
  * @param {number} x - Spot x
  * @param {number} z - Spot z
@@ -130,7 +130,7 @@ export const cupNear = (hole: GolfHole, x: number, z: number): GolfCup =>
   )
 
 /**
- * Card cell as shown: strokes, or points when written at or below zero
+ * Card cell as shown strokes
  * @param {number} value - Card cell
  * @return {string} - Text
  */
@@ -146,7 +146,7 @@ export const cardCell = (value: number): string => (value > 0 ? `${value}` : `${
 export const cardTotal = (card: number[]): number => card.reduce((sum, strokes) => sum + strokes, 0)
 
 /**
- * Point where a laid power may stand
+ * Point where power may stand
  * @param {GolfHole} hole - Hole
  * @param {number} x - Point x
  * @param {number} z - Point z
@@ -165,7 +165,7 @@ export const canPlaceAt = (hole: GolfHole, x: number, z: number): boolean => {
 }
 
 /**
- * Half side of the teleporter square, in metres
+ * Half side of the teleporter square
  * @return {number} - Reach from the ball
  */
 
@@ -173,7 +173,7 @@ export const teleportReach = (): number =>
   (GOLF_SETTINGS.powers.teleport.cells * GOLF_SETTINGS.grid.cell) / 2
 
 /**
- * Spot a ball may teleport to: in its square, on a slab, clear of blocks & bumpers, walls crossed freely
+ * Spot ball may teleport to
  * @param {GolfHole} hole - Hole
  * @param {{ x: number, z: number }} ball - Ball at rest
  * @param {{ x: number, z: number }} spot - Spot asked
@@ -206,7 +206,7 @@ export const canTeleportTo = (
 }
 
 /**
- * Hand after a pickup, nothing taken once full
+ * Hand after a pickup
  * @param {string[]} hand - Powers in hand
  * @param {string} power - Power picked
  * @param {number} [size] - Hand size
@@ -217,12 +217,12 @@ export const addToHand = (hand: string[], power: string, size = GOLF_SETTINGS.ha
   hand.length >= size ? hand : [...hand, power]
 
 /**
- * Free spot near a ball on its slab, for a push at random
+ * Free spot near ball on slab
  * @param {GolfHole} hole - Hole
  * @param {number} x - Ball x
  * @param {number} z - Ball z
  * @param {() => number} [random] - Random source
- * @return {{ x: number, z: number }} - Spot, the ball's own when none fits
+ * @return {{ x: number, z: number }} - Spot
  */
 
 export const scatterSpot = (
@@ -232,7 +232,7 @@ export const scatterSpot = (
   random: () => number = Math.random
 ): { x: number; z: number } => {
   const { reach, tries } = GOLF_SETTINGS.powers.fart
-  // Same slab, never through a wall
+  // Same slab
   const home = padUnder(hole.pads, x, z)
   for (let index = 0; index < tries; index += 1) {
     const angle = random() * 2 * Math.PI
@@ -249,7 +249,7 @@ export const scatterSpot = (
 }
 
 /**
- * Angle & length of a pull, zero angle toward +z
+ * Angle & length of a pull
  * @param {number} dx - Shot x
  * @param {number} dz - Shot z
  * @return {{ angle: number, length: number }} - Direction
@@ -261,7 +261,7 @@ export const shotVector = (dx: number, dz: number): { angle: number; length: num
 })
 
 /**
- * Players by total, fewest strokes first, leavers last
+ * Players by total
  * @param {T[]} players - Players with their totals
  * @return {T[]} - Ranking
  */
@@ -277,17 +277,17 @@ export const rankCards = <T extends { hasLeft: boolean; total: number }>(players
  */
 
 export interface GolfAimGesture {
-  // Pulled angle, zero toward +z
+  // Pulled angle
   angle: number
   power: number
   // Time aiming
   seconds: number
-  // Camera look when the pull began, the mirror axis
+  // Camera look when the pull began
   axis?: number
 }
 
 /**
- * Angle of the arrow, the one the ball leaves on: mirrored gesture, twist & sway
+ * Angle of the arrow
  * @param {GolfAimGesture} gesture - Pull
  * @param {Set<GolfPowerName>} [powers] - Powers on the ball
  * @return {number} - Angle
@@ -297,10 +297,10 @@ export const aimOf = (
   { angle, power, seconds, axis = angle }: GolfAimGesture,
   powers: Set<GolfPowerName> = new Set()
 ): number => {
-  // Mirror swaps left & right around the look
+  // Mirror swaps left & right
   const pulled = powers.has(GolfPowers.Mirror) ? 2 * axis - angle : angle
   const twist = powers.has(GolfPowers.Twist) ? GOLF_SETTINGS.powers.twist.turn * seconds : 0
-  // Steady drops the sway, never the twist
+  // Steady drops the sway
   if (powers.has(GolfPowers.Steady)) return pulled + twist
   const { wobble, wobbleHz } = GOLF_SETTINGS.aim
 
@@ -325,10 +325,10 @@ export const isHoleInOne = (player: { holedAt: Date | string | null; strokes: nu
   Boolean(player.holedAt) && player.strokes === 1
 
 /**
- * Players with the fewest strokes on a hole
+ * Players fewest strokes on hole
  * @param {Object[]} players - Players with their card
  * @param {number} hole - Hole index
- * @return {Object[]} - Winners, none while nobody holed
+ * @return {Object[]} - Winners
  */
 
 export const holeWinners = <T extends { hasLeft: boolean; card: number[] }>(
@@ -342,8 +342,8 @@ export const holeWinners = <T extends { hasLeft: boolean; card: number[] }>(
 }
 
 /**
- * Stroke speed from a pull, small pulls kept fine
- * @param {number} power - Pull, 0 to 1
+ * Stroke speed from a pull
+ * @param {number} power - Pull
  * @param {number} [scale] - Ball power factor
  * @return {number} - Metres per second
  */

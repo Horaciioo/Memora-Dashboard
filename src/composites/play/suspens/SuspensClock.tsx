@@ -6,7 +6,7 @@ import type { CSSProperties } from 'react'
 import { SUSPENS_BOARD } from '@/declarations/ui/variants'
 
 /**
- * Bar draining over a turn, redder as it empties; remount per turn, the clock is read once
+ * Bar draining over a turn
  * @param {Object} props - Clock
  * @param {Date | string} props.startsAt - Opening
  * @param {Date | string} props.endsAt - End

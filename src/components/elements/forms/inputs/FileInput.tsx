@@ -50,7 +50,7 @@ export const FileInput = ({ id, value, bucket, disabled, invalid, onChange }: Fi
       notifyError(error)
     } finally {
       setUploading(false)
-      // Picking the very same file again still fires a change
+      // Same file again still fires change
       if (inputRef.current) inputRef.current.value = ''
     }
   }

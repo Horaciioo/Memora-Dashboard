@@ -13,7 +13,7 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { NAVAL_RESULT } from '@/declarations/ui/variants/games/naval'
 
 /**
- * Sea of a captain once the battle is over, arrows to the other seas
+ * Captain sea after battle
  * @param {Object} props - Final sea
  * @param {NavalBoardState} props.board - Board
  * @param {number} props.match - Match

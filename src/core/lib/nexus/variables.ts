@@ -19,7 +19,7 @@ export const NEXUS_VARIABLES: VariableCheckers = {
 }
 
 /**
- * Values the screen completes for the new variables
+ * Values screen completes for variables
  * @type {Record<string, string[]>}
  */
 

@@ -12,15 +12,15 @@ import { cn } from '@/utils/classnames'
 export interface PlayFoldProps {
   title: string
   children: ReactNode
-  // Spans both columns of the page grid
+  // Spans both columns of grid
   isWide?: boolean
   // Starts folded on a phone
   isClosed?: boolean
 }
 
 /**
- * Stats section: a panel of the page, foldable on a phone only
- * @param {PlayFoldProps} props - Heading, body, width & start state
+ * Stats page panel
+ * @param {PlayFoldProps} props - Heading
  * @return {JSX.Element}
  */
 

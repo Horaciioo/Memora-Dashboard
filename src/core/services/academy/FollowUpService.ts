@@ -11,20 +11,20 @@ import {
 } from '@/utils/constants/training/academy'
 import type { MilestoneView } from '@/core/lib/academy/journey/parkourTimeline'
 
-// Moments a referent carries, alone or with a responsable
+// Moments a referent carries
 const REFERENT_OWNERS: string[] = [StepOwners.Referents, StepOwners.Both]
 
 // Promotions still running
 const LIVE_SESSIONS = [AcademySessionStatuses.Open, AcademySessionStatuses.Running]
 
 /**
- * Where a referent stands with one junior
+ * Where referent stands with junior
  * @typedef {Object} JuniorFollow
  * @property {string} juniorId - Junior identifier
  * @property {string} sessionId - Promotion identifier
  * @property {string} name - Junior name
  * @property {string} current - Moment of the journey in course
- * @property {MilestoneView[]} todo - Referent moments not done yet, late & current first
+ * @property {MilestoneView[]} todo - Referent moments not done yet
  * @property {number} referentDone - Referent moments done
  * @property {number} referentTotal - Referent moments of the journey
  * @property {number} liveCount - Lives covered
@@ -43,7 +43,7 @@ export interface JuniorFollow {
   reviewCount: number
 }
 
-// Late first, then the one in course, then what comes
+// Late first
 const STATE_RANK: Record<MilestoneView['state'], number> = {
   late: 0,
   current: 1,
@@ -52,7 +52,7 @@ const STATE_RANK: Record<MilestoneView['state'], number> = {
 }
 
 /**
- * Follow-up of every active junior of a referent
+ * Follow-up of active junior
  * @param {string} referentId - Referent account identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @param {string} [only] - Keep one junior
@@ -103,9 +103,9 @@ export const followReferent = async (
 }
 
 /**
- * Referents who follow a junior in reach, by name
+ * Referents following junior in reach
  * @param {AcademyScope} scope - Visibility fragment
- * @param {string} text - Words typed, may be empty
+ * @param {string} text - Words typed
  * @return {Promise<{ id: string, name: string, juniorCount: number }[]>} - Referents
  */
 

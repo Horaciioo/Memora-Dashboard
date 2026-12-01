@@ -16,7 +16,7 @@ export const ACADEMY_PERMISSIONS = {
   AcademyTrainingComplete: 'academy:training:complete',
 } as const
 
-// Academy permission catalogue, root first
+// Academy permission catalogue
 export const ACADEMY_PERMISSION_LIST: PermissionMeta[] = [
   {
     name: ACADEMY_PERMISSIONS.AcademyRead,

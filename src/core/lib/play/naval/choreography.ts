@@ -20,8 +20,8 @@ export interface NavalLanding {
  * @typedef {Object} NavalTrack
  * @property {NavalActorName} actor - Painter
  * @property {boolean} perCell - One run per square
- * @property {number} at - Start, whole strike
- * @property {number} lead - Start before landing, per square
+ * @property {number} at - Start
+ * @property {number} lead - Start before landing
  * @property {number | null} duration - Fixed length
  * @property {number} tail - Runs past the last landing
  * @property {number} lift - Arc height share
@@ -53,7 +53,7 @@ export interface NavalChoreography {
 /**
  * Actor run placed on the clock
  * @typedef {Object} NavalSpan
- * @property {number} cell - Square index, minus one for the whole strike
+ * @property {number} cell - Square index
  */
 
 export interface NavalSpan {
@@ -82,7 +82,7 @@ export interface NavalTimeline {
 }
 
 /**
- * Variety drawn the same on every screen
+ * Variety the same on every screen
  * @typedef {Object} NavalVariety
  */
 
@@ -106,7 +106,7 @@ export const landingsOf = ({ at, step, span }: NavalLanding, count: number): num
 }
 
 /**
- * Spans of the tracks against the landings
+ * Spans of tracks against landings
  * @param {NavalTrack[]} tracks - Tracks
  * @param {number[]} landings - Landing clocks
  * @return {NavalSpan[]} - Spans
@@ -116,7 +116,7 @@ const spansOf = (tracks: NavalTrack[], landings: number[]): NavalSpan[] => {
   const last = landings.at(-1) ?? 0
 
   return tracks.flatMap((track) => {
-    // Per square: from the lead to its landing
+    // Per square from lead to landing
     if (track.perCell) {
       return landings.map((landing, cell) => {
         const start = Math.max(0, landing - track.lead)
@@ -132,11 +132,11 @@ const spansOf = (tracks: NavalTrack[], landings: number[]): NavalSpan[] => {
 }
 
 /**
- * Strike laid out, seeded by its revision
+ * Strike laid out
  * @param {Object} input - Strike
  * @param {NavalChoreography} input.choreography - Weapon choreography
  * @param {number} input.count - Squares struck
- * @param {number} input.rev - Revision, the seed
+ * @param {number} input.rev - Revision
  * @param {boolean} input.isShort - Impact only
  * @param {NavalVariety} variety - Shared variety
  * @return {NavalTimeline} - Timeline
@@ -157,7 +157,7 @@ export const timelineOf = (
   const entry = (rng() * 2 - 1) * variety.entryJitter
   const source = isShort ? choreography.short : choreography
 
-  // Every clock stretched by the same pace
+  // Every clock stretched by same pace
   const landings = landingsOf(source.landing, count).map((at) => at * pace)
   const tracks = source.tracks.map((track) => ({
     ...track,
@@ -181,7 +181,7 @@ export const timelineOf = (
 }
 
 /**
- * Longest a full strike may last, for the turn clock
+ * Longest a full strike may last
  * @param {NavalChoreography} choreography - Weapon choreography
  * @param {number} count - Squares struck
  * @param {number} variance - Pace variance
@@ -196,10 +196,10 @@ export const longestStrikeMs = (
   ((landingsOf(choreography.landing, count).at(-1) ?? 0) + choreography.impactMs) * (1 + variance)
 
 /**
- * Share of a span run at a clock
+ * Share of span run at clock
  * @param {NavalSpan} span - Span
  * @param {number} age - Strike clock
- * @return {number} - Zero to one, outside when not running
+ * @return {number} - Zero to one
  */
 
 export const progressOf = ({ start, end }: NavalSpan, age: number): number =>

@@ -3,7 +3,7 @@ import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 import { GolfSurfaces } from '@/utils/constants/games/golf'
 
 /**
- * Le Rectangle: a long diagonal over sand, or a plate & a fan that bring it home
+ * Le Rectangle long diagonal over sand
  * @return {GolfHoleLayout} - Hole
  */
 

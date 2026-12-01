@@ -10,7 +10,7 @@ import { pickedOptions } from '@/core/lib/forms/options'
 import { RECRUITMENT_ENTITY } from '@/declarations/recruitment/copy'
 
 /**
- * Inline record of the open session & the entries built on it
+ * Open session inline record
  * @typedef {Object} SessionRecord
  * @property {RecordFile} record - Inline state of the session fields
  * @property {(name: string) => ReturnType<typeof useRecruitmentState>['fields']['session'][number]} fieldFor - Declaration of a field
@@ -30,7 +30,7 @@ const portraits = (list: { id: string; name: string; src?: string | null }[]) =>
   list.length > 0 ? <AvatarStack wrap size="sm" people={list} max={list.length} /> : null
 
 /**
- * Record of the session, shared by the tabs editing it
+ * Record of the session
  * @return {SessionRecord} - Record & entry builders
  */
 
@@ -46,7 +46,7 @@ export const useSessionRecord = (): SessionRecord => {
   const text = (name: string) =>
     typeof record.values[name] === 'string' ? (record.values[name] as string) : ''
 
-  // One editable row of portraits per team field
+  // Editable portrait row per team field
   const teamEntry = (label: string, name: string): EditableEntry => ({
     label,
     field: fieldFor(name),

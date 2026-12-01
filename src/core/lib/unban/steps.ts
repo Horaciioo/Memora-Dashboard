@@ -2,7 +2,7 @@ import { UNBAN_STEP } from '@/utils/constants/live/unban'
 import type { FieldDefinition } from '@/types/content/forms'
 
 /**
- * Whether a question is quick to answer
+ * Whether question is quick
  * @param {FieldDefinition} field - Question as a field
  * @return {boolean} - Short answer
  */
@@ -13,7 +13,7 @@ const isShort = (field: FieldDefinition): boolean =>
   (field.kind === 'select' && field.presentation === 'menu')
 
 /**
- * Questions cut into steps, quick ones together & long ones alone
+ * Questions cut into steps
  * @param {FieldDefinition[]} fields - Questions in order
  * @return {FieldDefinition[][]} - One list per step
  */

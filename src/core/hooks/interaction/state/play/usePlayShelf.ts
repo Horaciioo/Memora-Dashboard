@@ -19,7 +19,7 @@ const readRaw = () => {
 }
 
 /**
- * Favourite & recent games, kept in the browser
+ * Favourite & recent games
  * @return {Object} - Lists & their setters
  */
 

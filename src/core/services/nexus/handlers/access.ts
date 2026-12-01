@@ -15,7 +15,7 @@ import { NEXUS_COPY } from '@/declarations/nexus/copy'
 import { NEXUS_MODES } from '@/declarations/nexus/settings'
 import { MINUTE_MS } from '@/utils/constants/time'
 
-// Current console session, always present after unlock
+// Current console session
 const current = (context: HandlerContext) => {
   if (!context.nexus) throw conflict(NEXUS_COPY.locked)
 
@@ -81,7 +81,7 @@ const revokeAll: NexusHandler = async (context) => {
   return { output: `${count}`, data: { count } }
 }
 
-// Arm one mode for a bounded time
+// Arm one mode for bounded time
 const arm = async (
   context: HandlerContext,
   mode: 'writeUntil' | 'dangerUntil',

@@ -7,14 +7,14 @@ import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import type { ScenarioChoice, ScenarioStep } from '@/types/organisation/scenario'
 import { fillTemplate, foldText } from '@/utils/format/text/strings'
 
-// What a referent or a responsable may change on the file, the status is a human's decision
+// What referent or responsable may change
 const PROPS = [
   { key: 'referentId', label: COPY.referentId, isClearable: true },
   { key: 'dispositifId', label: COPY.dispositifId, isClearable: false },
 ]
 
 /**
- * Properties of the junior with their value, as the tick list shows them
+ * Junior properties with value
  * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Tick list
  */
@@ -40,9 +40,9 @@ export const editProps: ScenarioStep = async (context, answer) => ({
 })
 
 /**
- * Next property of the queue, or back to the hub
+ * Next property of the queue
  * @param {ScenarioContext} context - Member & data
- * @return {Promise<ScenarioMove>} - Its question, or the hub
+ * @return {Promise<ScenarioMove>} - Its question
  */
 
 export const nextProp: ScenarioStep = async (context) => {
@@ -53,7 +53,7 @@ export const nextProp: ScenarioStep = async (context) => {
 }
 
 /**
- * Ask a property among the options of the form, a long list is searched
+ * Ask property among form options
  * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Choices or search
  */
@@ -101,10 +101,10 @@ export const propFind: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * Write the change, the form replaces everything so the rest is sent back as it is
+ * Write the change
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Option picked
- * @return {Promise<ScenarioMove>} - Done, or why not
+ * @return {Promise<ScenarioMove>} - Done
  */
 
 export const propPick: ScenarioStep = async (context, answer) => {

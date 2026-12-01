@@ -8,12 +8,12 @@ import { TOUR_SETTINGS } from '@/declarations/configurations/settings'
 import type { ChatAsk, ChatScene, ChatStage, ChatTurn } from '@/declarations/tour/chat'
 
 /**
- * One entry of the thread, a message or a scene Memora plays
+ * One entry of the thread
  * @typedef {Object} ChatLine
  * @property {'memora' | 'me'} from - Who sent it
  * @property {string} [text] - Message
  * @property {ChatScene} [scene] - Scene played in the thread
- * @property {ChatStage} stage - Part of the welcome it was said in
+ * @property {ChatStage} stage - Welcome part it was said in
  */
 
 export interface ChatLine {
@@ -30,8 +30,8 @@ export interface ChatLine {
  * @property {boolean} isTyping - Memora is writing
  * @property {ChatAsk | null} ask - Question waiting for an answer
  * @property {ChatStage} stage - Part of the welcome being played
- * @property {string} draft - What is being written in the chat bar for the member
- * @property {number | null} holdMs - Wait before the next part, null when none
+ * @property {string} draft - Text being written in chat bar
+ * @property {number | null} holdMs - Wait before the next part
  * @property {(text: string, patch?: IntakeAnswers) => void} answer - Send the answer
  */
 
@@ -54,7 +54,7 @@ export interface WelcomeChat {
 const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
 
 /**
- * How long a scene holds the conversation
+ * How long a scene holds talk
  * @param {ChatScene} scene - Scene played
  * @return {number} - Milliseconds
  */
@@ -65,10 +65,10 @@ const sceneHold = (scene: ChatScene): number =>
     : TOUR_SETTINGS.sendPauseMs
 
 /**
- * Memora writes, then sends, one message at a time, then waits for the answer
+ * Memora writes
  * @param {ChatTurn[]} script - Memora's turns
  * @param {{ name: string, creator: string | null }} who - Member & creator the messages name
- * @param {(answers: IntakeAnswers) => void} onDone - Called with the answers when the script ends
+ * @param {(answers: IntakeAnswers) => void} onDone - Called with answers at end
  * @return {WelcomeChat} - Thread & gestures
  */
 
@@ -92,7 +92,7 @@ export const useWelcomeChat = (
     done.current = onDone
   }, [onDone])
 
-  // Go to the turn after this one, or end, a new part waits a few seconds first
+  // Go to turn after this one
   const advance = useCallback(
     (from: number) => {
       const next = nextTurn(script, from, answers.current)
@@ -128,7 +128,7 @@ export const useWelcomeChat = (
     let isLive = true
 
     const play = async () => {
-      // A line naming a missing creator is left out
+      // Line naming missing creator left out
       const lines = current.say.filter(
         (line) => who.creator !== null || !line.includes('{creator}')
       )
@@ -146,7 +146,7 @@ export const useWelcomeChat = (
         if (!isLive) return
       }
 
-      // The scene plays where the messages stopped, a question waits for it
+      // Scene plays where messages stopped
       if (current.scene) {
         setThread((entries) => [
           ...entries,
@@ -156,7 +156,7 @@ export const useWelcomeChat = (
         if (!isLive) return
       }
 
-      // The member's question is written in the chat bar for him, then sent
+      // Member question written in chat bar
       if (current.ask === 'question' && current.question) {
         for (let length = 1; length <= current.question.length; length += 1) {
           await wait(TOUR_SETTINGS.typingMsPerChar)
@@ -200,7 +200,7 @@ export const useWelcomeChat = (
     [advance, script, turn]
   )
 
-  // The part of the welcome the current turn belongs to
+  // Welcome part current turn belongs to
   const stage = script[turn]?.stage ?? script[0]?.stage ?? 'presentation'
 
   return { thread, isTyping, ask, stage, draft, holdMs, answer }

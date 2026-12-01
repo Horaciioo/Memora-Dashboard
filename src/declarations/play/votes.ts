@@ -20,7 +20,7 @@ import { CROQUIS_VOTE_STEPS, CROQUIS_VOTE_SETTINGS } from '@/declarations/play/c
 import { JUMBLE_VOTE_STEPS, JUMBLE_VOTE_SETTINGS } from '@/declarations/play/jumble/launchVote'
 
 /**
- * Launch votes of the games without their own, players choose the main rules
+ * Launch votes without own design
  * @type {Partial<Record<PlayGameName, PlayVoteStepSpec[]>>}
  */
 
@@ -39,7 +39,7 @@ export const PLAY_VOTE_STEPS: Partial<Record<PlayGameName, PlayVoteStepSpec[]>> 
 }
 
 /**
- * Raw settings of a finished vote, read by the game's settings reader
+ * Raw settings of a finished vote
  * @type {Partial<Record<PlayGameName, (chosen: Record<string, string>) => Record<string, unknown>>>}
  */
 

@@ -1,7 +1,7 @@
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Where a presence stands before a beat
+ * Where presence stands before beat
  * @typedef {Object} PresenceTally
  * @property {Date} lastBeatAt - Previous beat
  * @property {number} visibleSeconds - Visible so far
@@ -15,7 +15,7 @@ export interface PresenceTally {
 }
 
 /**
- * Add one beat to a presence: the time since the previous beat counts as visible or active
+ * Add one beat to presence
  * @param {PresenceTally} tally - Presence
  * @param {Object} beat - Beat
  * @param {Date} beat.at - When
@@ -38,13 +38,13 @@ export const tallyBeat = (
   return {
     lastBeatAt: beat.at,
     visibleSeconds: tally.visibleSeconds + (beat.visible ? elapsed : 0),
-    // Acting in a hidden tab is not watching the chat
+    // Hidden tab is not watching chat
     activeSeconds: tally.activeSeconds + (beat.visible && beat.active ? elapsed : 0),
   }
 }
 
 /**
- * Whether a presence went silent long enough to be closed
+ * Whether presence went silent
  * @param {Date} lastBeatAt - Previous beat
  * @param {Date} now - Now
  * @param {number} staleSeconds - Silence tolerated

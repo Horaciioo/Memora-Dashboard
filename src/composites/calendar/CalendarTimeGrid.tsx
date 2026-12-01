@@ -50,7 +50,7 @@ export interface CalendarTimeGridProps {
   onSelectMany: (ids: string[]) => void
   onMove: (entry: CalendarEntry, dayKey: string, startMinute: number) => void
   onOpen: (entry: CalendarEntry, additive: boolean) => void
-  // Zone titles laid across the days, behind the boxes
+  // Zone titles laid across the days
   zoneTitles?: ReactNode
   // Day under the pointer
   onHoverDay?: (dayKey: string | null) => void
@@ -223,14 +223,14 @@ export const CalendarTimeGrid = ({
     return buckets
   }, [days, entries])
 
-  // Opens on the hour that matters: an hour before now, else before the first entry
+  // Opens the hour that matters
   const firstDay = days[0]?.key
   useEffect(() => {
     const mark = openingRef.current
     if (!mark) return
     if (isMobile) return mark.scrollIntoView({ block: 'start' })
 
-    // Desktop moves the card alone, never the page
+    // Desktop moves the card alone
     const scroller = mark.closest<HTMLElement>('[data-grid-scroller]')
     if (scroller) scroller.scrollTop = mark.offsetTop
   }, [isMobile, firstDay, days.length])
@@ -281,7 +281,7 @@ export const CalendarTimeGrid = ({
 
     setDrawn(null)
 
-    // A drag across events selects them, a plain click or an empty stretch creates
+    // A drag across events selects them
     const swept =
       drawn.anchor.day !== drawn.current.day || drawn.anchor.minute !== drawn.current.minute
     const caught = swept ? entriesIn(range) : []

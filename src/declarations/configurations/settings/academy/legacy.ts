@@ -2,7 +2,7 @@ import legacy from '@/configurations/system/legacy.json'
 import { readInteger } from '@/declarations/configurations/readers'
 
 /**
- * Legacy track: points
+ * Legacy track points
  * @type {{ modulePoints: number, modulesToPass: number, pointsToPass: number, modulePassPoints: number, evaluatorSharePercent: number, minWeeks: number, maxWeeks: number }}
  */
 
@@ -27,7 +27,7 @@ export const LEGACY_SETTINGS = {
     fallback: 70,
     min: 1,
   }),
-  // Share of a module total given by the evaluator
+  // Module share given by evaluator
   evaluatorSharePercent: readInteger(legacy.evaluatorSharePercent, {
     path: 'system/legacy.evaluatorSharePercent',
     fallback: 40,

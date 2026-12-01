@@ -8,7 +8,7 @@ export const SANCTIONS_PERMISSIONS = {
   SanctionDiscordRead: 'sanction:discord:read',
 } as const
 
-// Sanctions permission catalogue, root first
+// Sanctions permission catalogue
 export const SANCTIONS_PERMISSION_LIST: PermissionMeta[] = [
   {
     name: SANCTIONS_PERMISSIONS.SanctionRead,

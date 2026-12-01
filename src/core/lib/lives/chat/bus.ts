@@ -35,7 +35,7 @@ const bus = (globalForBus.liveBus ??= {
 })
 
 /**
- * Carry signals through Redis from now on
+ * Carry signals through Redis now
  * @param {LiveTransport} transport - Cross-instance carrier
  * @return {void}
  */
@@ -45,7 +45,7 @@ export const bindLiveTransport = (transport: LiveTransport): void => {
 }
 
 /**
- * Hand a received signal to this instance's listeners
+ * Signal to instance listeners
  * @param {LiveEnvelope} envelope - Received signal
  * @return {void}
  */
@@ -55,7 +55,7 @@ export const deliverLive = (envelope: LiveEnvelope): void => {
 }
 
 /**
- * Send a signal to every listener of every instance
+ * Signal to every listener everywhere
  * @param {string} topic - Where it is heard
  * @param {unknown} payload - What it says
  * @return {Promise<void>} - Sent
@@ -64,7 +64,7 @@ export const deliverLive = (envelope: LiveEnvelope): void => {
 export const publishLive = async (topic: string, payload: unknown): Promise<void> => {
   const envelope = { topic, payload }
 
-  // Without Redis this process is the only listener
+  // Without Redis process is only listener
   if (!bus.transport) {
     deliverLive(envelope)
     return
@@ -73,7 +73,7 @@ export const publishLive = async (topic: string, payload: unknown): Promise<void
   try {
     await bus.transport.publish(envelope)
   } catch (error) {
-    // A lost signal never fails the write that raised it
+    // Lost signal never fails write
     logger.warn('[lives] signal not carried, delivered locally only', error)
     deliverLive(envelope)
   }
@@ -95,7 +95,7 @@ export const subscribeLive = (topic: string, listener: (payload: unknown) => voi
 }
 
 /**
- * Count the listeners open on this instance, one per connected reader
+ * Count open listeners on instance
  * @return {number} - Open listeners
  */
 

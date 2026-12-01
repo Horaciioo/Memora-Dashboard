@@ -15,7 +15,7 @@ import type { MemberStatusName } from '@/utils/constants/access/hierarchy'
  * @typedef {Object} GuardedSession
  * @property {SessionUser} session - Signed-in member
  * @property {PermissionHelpers} access - Permission helpers
- * @property {() => Promise<AccessScope>} scope - Creator perimeter, resolved on demand
+ * @property {() => Promise<AccessScope>} scope - Creator perimeter resolved on demand
  */
 
 export interface GuardedSession {
@@ -39,7 +39,7 @@ export const requireUser = async (): Promise<GuardedSession> => {
 }
 
 /**
- * Require a permission on a server component
+ * Require permission on server component
  * @param {Permission | Permission[]} permission - Permission needed
  * @return {Promise<GuardedSession>} - Session & helpers
  */
@@ -58,7 +58,7 @@ export const requirePermission = async (
 }
 
 /**
- * Require the system, held by the admin level alone
+ * Require the system
  * @return {Promise<GuardedSession>} - Session & helpers
  */
 
@@ -82,7 +82,7 @@ export const requireRoot = async (): Promise<GuardedSession> => {
 }
 
 /**
- * Require a membership status on a server component
+ * Require membership status on server
  * @param {MemberStatusName | MemberStatusName[]} status - Statuses the page is meant for
  * @return {Promise<GuardedSession>} - Session & helpers
  */
@@ -99,7 +99,7 @@ export const requireStatus = async (
 }
 
 /**
- * Read the member without forcing a redirect
+ * Read member without redirect
  * @return {Promise<SessionUser | null>} - Session user or null
  */
 

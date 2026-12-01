@@ -58,7 +58,7 @@ const gameNamed = (name: string): PlayGameName => {
 }
 
 /**
- * Tournament length asked, null for a single game
+ * Tournament length asked
  * @param {Record<string, unknown>} raw - Body
  * @return {number | null} - Games
  */
@@ -79,13 +79,13 @@ const tournamentLength = (raw: Record<string, unknown>): number | null => {
 const settingsOf = (raw: Record<string, unknown>): Record<string, unknown> =>
   (raw.settings ?? {}) as Record<string, unknown>
 
-// Creations under way, a double click lands on the same table
+// Creations under way
 const creating = new Map<string, ReturnType<typeof openSession>>()
 
 /**
- * Open a lobby, its creator hosting
+ * Open a lobby
  * @param {string} accountId - Host
- * @param {Record<string, unknown>} raw - Body with game, settings & games
+ * @param {Record<string, unknown>} raw - Body with game
  * @param {boolean} [isAdmin] - Host holds the system
  * @return {Promise<{ id: string }>} - New game
  */
@@ -109,11 +109,11 @@ export const createSession = (accountId: string, raw: Record<string, unknown>, i
 
 const openSession = async (accountId: string, raw: Record<string, unknown>, isAdmin: boolean) => {
   const game = gameNamed(readBodyText(raw, 'game', PLAY_ERRORS.unknownGame))
-  // A game switched off opens no table
+  // Game switched off opens no table
   if (!(await isFeatureOpen(gameFeatureKey(PLAY_GAMES.get(game).slug), isAdmin))) {
     throw forbidden(PLAY_ERRORS.unplayable)
   }
-  // A paused room opens no table, admins excepted
+  // A paused room opens no table
   if (!isAdmin && (await readPlayConfig()).tablesPaused) throw forbidden(PLAY_CONFIG_COPY.paused)
   const settings = engineOf(game).readSettings(settingsOf(raw), null)
   const games = (await isFeatureOn('play.tournaments')) ? tournamentLength(raw) : null
@@ -131,7 +131,7 @@ const openSession = async (accountId: string, raw: Record<string, unknown>, isAd
         game,
         hostId: accountId,
         settings,
-        // Rules sent with the table count as chosen
+        // Rules sent with table count chosen
         configuredAt: Object.keys(settingsOf(raw)).length > 0 ? new Date() : null,
         visibility: isPrivate ? PlayVisibilities.Private : PlayVisibilities.Public,
         joinCode,
@@ -143,7 +143,7 @@ const openSession = async (accountId: string, raw: Record<string, unknown>, isAd
     })
   })
   await closeOtherTables(accountId, game, session.id)
-  // Independent side effects, together
+  // Independent side effects
   await Promise.all([
     announceInChat(session.id, accountId, PlayMessageKinds.Joined),
     signalPlay(session.id, true),
@@ -159,23 +159,23 @@ const openSession = async (accountId: string, raw: Record<string, unknown>, isAd
   return session
 }
 
-// Last idle sweep, ms
+// Last idle sweep
 let lastSweepAt = 0
 const SWEEP_EVERY_MS = 15_000
 
-// Private games never show in the lists
+// Private games never in lists
 const OPEN_TO_ALL = { visibility: PlayVisibilities.Public } as const
 
 /**
- * Lobbies waiting for players, & the reader's own game
+ * Lobbies waiting for players
  * @param {string} accountId - Reader
  * @param {string | null} [game] - Game filter
- * @param {boolean} [canManage] - Play management right, private running golf games listed
+ * @param {boolean} [canManage] - Play management right
  * @return {Promise<object>} - Lobbies
  */
 
 export const listLobbies = async (accountId: string, game?: string | null, canManage = false) => {
-  // Sweeps run at most every few seconds, not on every page
+  // Sweeps at most every few seconds
   if (Date.now() - lastSweepAt > SWEEP_EVERY_MS) {
     lastSweepAt = Date.now()
     const idleSince = new Date(Date.now() - PLAY_SETTINGS.lobbyIdleMinutes * MINUTE_MS)
@@ -215,7 +215,7 @@ export const listLobbies = async (accountId: string, game?: string | null, canMa
   const toCard = (table: (typeof lobbies)[number]) => ({
     ...toLobbyCard(table),
     isFollowed: followed.has(table.id),
-    // Shown to an admin only, watched unseen
+    // Shown to an admin only
     isOverseen: table.visibility === PlayVisibilities.Private,
   })
 
@@ -226,7 +226,7 @@ export const listLobbies = async (accountId: string, game?: string | null, canMa
   }
 }
 
-// Marker of a seat asked for while the game runs
+// Seat marker while game runs
 const REQUESTED = 'REQUESTED'
 
 /**
@@ -250,7 +250,7 @@ export const joinSession = async (sessionId: string, accountId: string): Promise
       throw conflict(PLAY_ERRORS.full)
     await ensureAllowed(tx, accountId)
 
-    // Back in the lobby, or a new seat
+    // Back in the lobby
     const color = pickSeatColor(present.map((entry) => entry.color))
     await tx.playSeat.upsert({
       where: { sessionId_accountId: { sessionId, accountId } },
@@ -263,7 +263,7 @@ export const joinSession = async (sessionId: string, accountId: string): Promise
   })
   if (!joined) return
 
-  // Game already running: the table is told, the seat stays shut
+  // Game running & table told
   if (joined === REQUESTED) {
     await announceInChat(sessionId, accountId, PlayMessageKinds.Requested)
     throw conflict(PLAY_ERRORS.notInLobby)
@@ -293,7 +293,7 @@ const touch = async (tx: Prisma.TransactionClient, sessionId: string): Promise<v
 }
 
 /**
- * Hand the game over or end it once a seat empties
+ * Game over when seat empties
  * @param {Prisma.TransactionClient} tx - Transaction
  * @param {LoadedSession} session - Game before the seat emptied
  * @param {string} accountId - Player gone
@@ -305,7 +305,7 @@ const afterDeparture = async (
   session: LoadedSession,
   accountId: string
 ): Promise<void> => {
-  // A game over keeps its result, whoever walks out
+  // A game over keeps its result
   if (!PLAY_OPEN_STATUSES.includes(session.status)) return
 
   // Bots alone never keep a table
@@ -313,7 +313,7 @@ const afterDeparture = async (
     (seat) => isPresent(seat) && seat.accountId !== accountId && !seat.account.botKind
   )
 
-  // Empty table, nothing left to play
+  // Empty table
   if (!remaining.length) {
     await tx.playSession.update({
       where: { id: session.id },
@@ -341,7 +341,7 @@ const afterDeparture = async (
 }
 
 /**
- * What follows a departure: a running game reacts at once, a forfeit counts now, then the journal
+ * What follows a departure
  * @param {string} sessionId - Game
  * @param {string} accountId - Player
  * @param {PlayGameName} game - Game kind
@@ -392,7 +392,7 @@ export const leaveSession = async (
 
     return session.game
   })
-  // The player is out already, the table is told without holding the answer back
+  // The player is out already
   void Promise.all([
     announceInChat(sessionId, accountId, PlayMessageKinds.Left),
     signalPlay(sessionId, true),
@@ -402,7 +402,7 @@ export const leaveSession = async (
 }
 
 /**
- * One table per game: the player's other open tables of that game close behind them
+ * Other tables of game close behind
  * @param {string} accountId - Player
  * @param {PlayGameName} game - Game just joined or opened
  * @param {string} keepId - Table kept
@@ -449,7 +449,7 @@ export const kickPlayer = async (
   })
   await announceInChat(sessionId, accountId, PlayMessageKinds.Kicked)
   await signalPlay(sessionId, true)
-  // A kicked player on turn hands it on now
+  // Kicked player on turn passes it
   const { settleSession } = await import('@/core/services/play/GameService')
   await settleSession(sessionId).catch(() => undefined)
   await journalPlay({
@@ -463,7 +463,7 @@ export const kickPlayer = async (
 }
 
 /**
- * Host closes a lobby before it starts
+ * Host closes lobby before start
  * @param {string} sessionId - Game
  * @param {string} hostId - Host
  * @return {Promise<void>} - Closed
@@ -490,7 +490,7 @@ export const cancelSession = async (sessionId: string, hostId: string): Promise<
 }
 
 /**
- * Host ends a started game for everyone, no result & no XP
+ * Host ends game for everyone
  * @param {string} sessionId - Game
  * @param {string} hostId - Host
  * @return {Promise<void>} - Ended
@@ -519,7 +519,7 @@ export const endSession = async (sessionId: string, hostId: string): Promise<voi
 }
 
 /**
- * Tournament change a lobby edit asks for
+ * Tournament change lobby edit asks
  * @param {Prisma.TransactionClient} tx - Transaction
  * @param {LoadedSession} session - Lobby
  * @param {Record<string, unknown>} raw - Body with games
@@ -531,7 +531,7 @@ const tournamentLink = async (
   session: LoadedSession,
   raw: Record<string, unknown>
 ): Promise<Prisma.PlaySessionUncheckedUpdateInput> => {
-  // Only a first game, only when asked
+  // Only a first game
   if (!('games' in raw) || (session.tournamentIndex ?? 0) > 0) return {}
 
   const games = (await isFeatureOn('play.tournaments')) ? tournamentLength(raw) : null
@@ -587,14 +587,14 @@ export const updateSettings = async (
         ...(await tournamentLink(tx, session, raw)),
       },
     })
-    // New rules, everyone confirms again
+    // New rules
     await tx.playSeat.updateMany({ where: { sessionId }, data: { readyAt: null } })
   })
   await signalPlay(sessionId, true)
 }
 
 /**
- * A player replays a finished game: they host the new table, the others are called to it
+ * Replay finished game hosts table
  * @param {string} sessionId - Finished game
  * @param {string} accountId - Player proposing
  * @return {Promise<{ id: string }>} - New lobby
@@ -616,7 +616,7 @@ export const rematchSession = async (sessionId: string, accountId: string) => {
 
     if (known) return known.id
 
-    // Bots follow on their own, people answer
+    // Bots follow on their own
     const next = await cloneTable(tx, session, { rematchOfId: sessionId }, { hostId: accountId })
     called = session.seats
       .filter((seat) => isPresent(seat) && !seat.account.botKind && seat.accountId !== accountId)
@@ -640,7 +640,7 @@ export const rematchSession = async (sessionId: string, accountId: string) => {
 }
 
 /**
- * Enter a private game with its code
+ * Enter private game by code
  * @param {string} accountId - Member
  * @param {Record<string, unknown>} raw - Body with code
  * @return {Promise<{ id: string }>} - Game to open
@@ -656,7 +656,7 @@ export const joinByCode = async (accountId: string, raw: Record<string, unknown>
     throw notFound(PLAY_ERRORS.codeUnknown)
   }
 
-  // The code is the invitation: a seat in the lobby, a place to watch later
+  // Code is invitation seat in lobby
   const isLobby = session.status === PlayStatuses.Lobby
   await prisma.playInvite.upsert({
     where: { sessionId_inviteeId: { sessionId: session.id, inviteeId: accountId } },
@@ -675,7 +675,7 @@ export const joinByCode = async (accountId: string, raw: Record<string, unknown>
 }
 
 /**
- * Host opens or closes a game to the lists
+ * Host opens or closes game lists
  * @param {string} sessionId - Game
  * @param {string} hostId - Host
  * @param {Record<string, unknown>} raw - Body with isPrivate
@@ -693,7 +693,7 @@ export const setVisibility = async (
     requireHost(session, hostId)
     if (session.status !== PlayStatuses.Lobby) throw conflict(PLAY_ERRORS.notInLobby)
 
-    // A code only lives with a private game
+    // Code lives only with private game
     await tx.playSession.update({
       where: { id: sessionId },
       data: {

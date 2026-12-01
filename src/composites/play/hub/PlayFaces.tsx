@@ -6,7 +6,7 @@ import type { PlayPerson } from '@/types/games/play/friends'
 const SHOWN = 4
 
 /**
- * Players sitting at a game, overlapped
+ * Players sitting at a game
  * @param {Object} props - Faces
  * @param {PlayPerson[]} props.people - Players
  * @param {string} [props.className] - Row style

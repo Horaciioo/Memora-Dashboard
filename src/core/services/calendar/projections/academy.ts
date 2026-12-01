@@ -14,7 +14,7 @@ import { projected } from '@/core/services/calendar/projections/shared'
 import type { ProjectionContext } from '@/core/services/calendar/projections/shared'
 
 /**
- * Project the running length of every academy session in the window
+ * Academy session running length
  * @param {ProjectionContext} context - Window & permissions
  * @return {Promise<CalendarEntry[]>} - Projected sessions
  */
@@ -24,7 +24,7 @@ export const academySessionEntries = async ({
   to,
   access,
 }: ProjectionContext): Promise<CalendarEntry[]> => {
-  // Everyone sees the length, only Academy readers open it
+  // Everyone sees the length
   const canOpen = access.can(Permissions.AcademyRead)
 
   const rows = await prisma.academySession.findMany({
@@ -53,10 +53,10 @@ export const academySessionEntries = async ({
   )
 }
 
-// Days the written interviews run from the opening of a campaign
+// Written interviews run from campaign open
 export const WRITTEN_PHASE_DAYS = 7
 
-// Source each part of a period is drawn from
+// Source each period part drawn from
 const ZONE_SOURCES = {
   period: CalendarSources.AcademyPeriod,
   trainings: CalendarSources.AcademyTrainings,
@@ -64,7 +64,7 @@ const ZONE_SOURCES = {
 } as const
 
 /**
- * Project the periods, trainings & review windows of running promotions as zones
+ * Project the periods
  * @param {ProjectionContext} context - Window & permissions
  * @param {string} [sessionId] - Promotion the board is bound to
  * @return {Promise<CalendarEntry[]>} - Zones
@@ -74,7 +74,7 @@ export const academyZoneEntries = async (
   { from, to, access }: ProjectionContext,
   sessionId?: string
 ): Promise<CalendarEntry[]> => {
-  // Everyone sees the zones, only Academy readers open them
+  // Everyone sees the zones
   const canOpen = access.can(Permissions.AcademyRead)
 
   const rows = await prisma.academySession.findMany({
@@ -130,6 +130,6 @@ export const academyZoneEntries = async (
     })
   })
 
-  // A zone still on screen merely overlaps the window
+  // Zone on screen merely overlaps window
   return zones.filter((zone) => new Date(zone.endsAt ?? zone.startsAt) >= from)
 }

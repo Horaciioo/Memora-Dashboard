@@ -1,6 +1,6 @@
 import { PIXEL_BRAIN } from '@/declarations/play/art/pixelArt'
 
-// Colour steps, top to bottom
+// Colour steps
 const BANDS = ['--color-brand-300', '--color-brand-400', '--color-brand-500', '--color-brand-600']
 
 export interface PlayPixelBrainProps {
@@ -8,7 +8,7 @@ export interface PlayPixelBrainProps {
 }
 
 /**
- * Official Memora Play logo: the pixel brain, shaded in bands
+ * Official Play pixel brain logo
  * @param {PlayPixelBrainProps} props - Size classes
  * @return {JSX.Element}
  */

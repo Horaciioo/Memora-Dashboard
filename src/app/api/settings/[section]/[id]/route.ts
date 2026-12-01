@@ -15,7 +15,7 @@ import {
 import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Read the writable section named by the route
+ * Writable section named by route
  * @param {Record<string, string>} params - Dynamic segments
  * @return {string} - Collection key
  */
@@ -64,7 +64,7 @@ export const DELETE = createProtectedRoute({
   handler: async ({ params, session, access }) => {
     const key = readSection(params)
 
-    // A creator goes with everything of theirs, & only an Admin may do it
+    // Creator goes with all theirs
     if (key === 'youtubeurs') {
       if (!access.isAdmin) throw forbidden()
       const report = await eraseYoutuber(params.id)
@@ -84,7 +84,7 @@ export const DELETE = createProtectedRoute({
 
     const resource = referenceResource(key as never)
 
-    // A row still pointed at by records is never dropped
+    // Row still pointed at never dropped
     const rows = await resource.list()
     const row = rows.find((entry) => entry.id === params.id)
     if (!row) throw notFound()

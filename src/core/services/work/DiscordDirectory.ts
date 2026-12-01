@@ -7,7 +7,7 @@ import type { FieldOption } from '@/types/content/forms'
 import { MemberStatuses } from '@/utils/constants/access/hierarchy'
 
 /**
- * Members an announcement of some creators may mention
+ * Members of creator announcements may mention
  * @param {string[]} youtuberIds - Creators the announcement is written for
  * @return {Promise<FieldOption[]>} - Mentions
  */

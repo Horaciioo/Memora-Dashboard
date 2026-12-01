@@ -15,10 +15,10 @@ import type { SessionUser } from '@/types/people/auth'
 import { ADMIN_ROLES, MemberRoles } from '@/utils/constants/access/hierarchy'
 import { SECOND_MS } from '@/utils/constants/time'
 
-// Verdicts per live & member, until when they hold
+// Verdicts per live & member
 const countCache = new Map<string, { allowed: boolean; until: number }>()
 
-// Lives function identifiers, fixed once seeded
+// Lives function identifiers
 let livesFunctionIds: Promise<Set<string>> | null = null
 
 /**
@@ -39,8 +39,7 @@ const readLivesFunctionIds = (): Promise<Set<string>> => {
 }
 
 /**
- * Whether a member's time counts on a live: Admins, Responsables Lives, reinforcements & the
- * channel's Twitch moderators. Cheapest checks first, the verdict kept a moment
+ * Whether member time counts on live
  * @param {string} liveId - Live
  * @param {SessionUser} member - Member beating
  * @return {Promise<boolean>} - Time counts
@@ -64,7 +63,7 @@ export const mayCountTime = async (liveId: string, member: SessionUser): Promise
 }
 
 /**
- * Verdict behind mayCountTime, read fresh
+ * Verdict behind mayCountTime
  * @param {string} liveId - Live
  * @param {SessionUser} member - Member beating
  * @return {Promise<boolean>} - Time counts
@@ -99,7 +98,7 @@ const judgeCount = async (liveId: string, member: SessionUser): Promise<boolean>
 }
 
 /**
- * Count one heartbeat of a member's Mod View
+ * Count one heartbeat of Mod View
  * @param {string} liveId - Live
  * @param {string} accountId - Member
  * @param {Object} beat - Beat
@@ -115,7 +114,7 @@ export const beatPresence = async (
 ): Promise<void> => {
   const now = new Date()
 
-  // One beat at a time per member
+  // One beat per member
   const { stoppedAt, opened } = await prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`presence:${liveId}:${accountId}`}))`
     let open = await tx.modViewPresence.findFirst({
@@ -124,7 +123,7 @@ export const beatPresence = async (
     })
     let stale: Date | null = null
 
-    // A long silence closes the old presence where it stopped
+    // Long silence closes old presence
     if (open && isStale(open.lastBeatAt, now, LIVE_SETTINGS.staleSeconds)) {
       await tx.modViewPresence.update({
         where: { id: open.id },
@@ -158,15 +157,15 @@ export const beatPresence = async (
 }
 
 /**
- * Close every presence of a live that ended
+ * Close presences of ended live
  * @param {string} liveId - Live
  * @return {Promise<void>} - Closed
  */
 
 export const closeLivePresences = async (liveId: string): Promise<void> => {
-  // Stretches first: they read the last beat of each member before it is closed
+  // Stretches first read last beat
   await closeLiveStints(liveId)
-  // Last gestures counted up to the end
+  // Last gestures counted to end
   await syncActionStints(liveId).catch(() => null)
   const now = new Date()
   await prisma.modViewPresence.updateMany({
@@ -199,14 +198,14 @@ export const sweepStalePresences = async (): Promise<number> => {
     )
   )
 
-  // A member who went silent stops moderating where they left
+  // Silent member stops where left
   await Promise.all(stale.map((row) => stopStintAt(row.liveId, row.accountId, row.lastBeatAt)))
 
   return stale.length
 }
 
 /**
- * Members with a Mod View open on a live right now
+ * Members with Mod View open now
  * @param {string} liveId - Live
  * @return {Promise<string[]>} - Connected accounts
  */
@@ -215,7 +214,7 @@ export const connectedMemberIds = async (liveId: string): Promise<string[]> =>
   Object.keys(await connectedArrivals(liveId))
 
 /**
- * Connected members with the moment their open presence began
+ * Connected members with open presence time
  * @param {string} liveId - Live
  * @return {Promise<Record<string, string>>} - ISO arrival by account
  */

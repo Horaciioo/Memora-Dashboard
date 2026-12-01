@@ -13,7 +13,7 @@ export const eventsOn = (state: ConcordatState): boolean =>
   Boolean(CONCORDAT.features.events) && Boolean(modeRules(state.mode).events)
 
 /**
- * Living nations, the best first by a measure
+ * Living nations
  * @param {ConcordatState} state - Game
  * @param {(player: ConcordatPlayerState) => number} measure - Measure
  * @return {ConcordatPlayerState[]} - Ranked nations

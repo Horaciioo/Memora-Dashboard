@@ -22,7 +22,7 @@ export type PlayHeadPage = keyof typeof PLAY_HEAD_PAGES
 export const PLAY_PIN_MAX = 6
 
 /**
- * Words of rarity, platinum & the showcase
+ * Words of rarity
  * @type {Record<string, string>}
  */
 

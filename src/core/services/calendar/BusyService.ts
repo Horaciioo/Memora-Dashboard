@@ -28,7 +28,7 @@ const refOf = (id: string, source: string, href: string | null): string => {
 }
 
 /**
- * Read the events happening from now on
+ * Read events from now on
  * @param {Object} input - Read context
  * @param {string} input.viewerId - Signed-in member
  * @param {PermissionHelpers} input.access - Permission helpers
@@ -66,7 +66,7 @@ export const busySlots = async ({
 }
 
 /**
- * Attach the busy slots to the date fields of a form
+ * Attach busy slots to date fields
  * @param {FieldDefinition[]} fields - Field declarations
  * @param {string[]} names - Date fields that warn
  * @param {BusySlot[]} slots - Slots held

@@ -6,16 +6,16 @@ import { loadWorldPainters } from '@/composites/play/naval/world/load'
 import { navalMapSize } from '@/declarations/play/naval/maps'
 import { NAVAL_MAP_CARD } from '@/declarations/ui/variants/games/naval'
 
-// Pixels of a drawn picture, sharp on a large card at twice the density
+// Pixels of a drawn picture
 const PICTURE_PX = 400
 
 // Pictures drawn once per page visit
 const PICTURES = new Map<string, string>()
-// Maps drawn one after the other, never in the same frame
+// Maps drawn one after the other
 let queue: Promise<void> = Promise.resolve()
 
 /**
- * Picture of a map, painted off screen in its own turn, the painter fetched on first use
+ * Picture of a map
  * @param {string} id - Map key
  * @return {Promise<string>} - Image url
  */
@@ -41,7 +41,7 @@ const pictureOf = (id: string): Promise<string> => {
 }
 
 /**
- * Face of a map card: its drawn picture & its size
+ * Map card face & picture
  * @param {Object} props - Map
  * @param {string} props.id - Map key
  * @return {JSX.Element}

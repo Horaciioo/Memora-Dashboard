@@ -26,9 +26,9 @@ export interface GolfHudProps {
   board: GolfBoardState
   faces: GolfFace[]
   phase: GolfPhaseName
-  // Own strokes, none for spectators
+  // Own strokes
   strokes: number | null
-  // Par of the hole, none for points holes
+  // Par of the hole
   par?: number | null
   maxStrokes: number
   isOverview: boolean
@@ -38,7 +38,7 @@ export interface GolfHudProps {
 }
 
 /**
- * Top of the course: hole & clock, every player's strokes, view & sound keys
+ * Course top hole & clock
  * @param {GolfHudProps} props - Board & view
  * @return {JSX.Element}
  */
@@ -60,7 +60,7 @@ export const GolfHud = ({
   useGolfClockSound(left)
   const DoneIcon = ICONS.golfFlag
   const isHidden = usePlayPrefsStore((state) => state.isHudHidden)
-  // The clock never fits the phone row
+  // Clock never fits phone row
   const hasClock = !useIsMobileShell()
   const keys = (
     <GolfViewKeys
@@ -71,7 +71,7 @@ export const GolfHud = ({
     />
   )
 
-  // Only the keys stay, to bring the HUD back
+  // Only the keys stay
   if (isHidden) {
     return (
       <div className={GOLF_BOARD.top}>

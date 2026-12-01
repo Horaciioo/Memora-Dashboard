@@ -1,4 +1,4 @@
-/* Replicas of other products, identical in both themes */
+/* Product replicas in both themes */
 
 :root {
   --discord-background: #313338;
@@ -17,7 +17,7 @@
   --discord-mention-hover: #5865f2;
   --discord-mention-text: #c9cdfb;
   --discord-blurple: #5865f2;
-  /* Replica of the full client: sidebars, embeds, buttons */
+  /* Replica of full client */
   --discord-sidebar: #2b2d31;
   --discord-rail: #1e1f22;
   --discord-divider: #3f4147;
@@ -32,7 +32,7 @@
   --discord-skeleton-sweep: #4a4c53;
 }
 
-/* Twitch & YouTube chats of the lessons, drawn the way each site shows them in both themes */
+/* Lesson Twitch & YouTube chats */
 :root {
   --twitch-background: #18181b;
   --twitch-line: #1f1f23;
@@ -57,12 +57,12 @@
   --chat-creator: #ffd600;
   --chat-vip: #e005b9;
   --chat-bot: #5b8def;
-  /* Lightness a chat name keeps: raised on a dark ground, lowered on a light one */
+  /* Chat name lightness per ground */
   --chat-l-min: 0.7;
   --chat-l-max: 1;
 }
 
-/* The live Mod View follows the page theme: Twitch panels in dark, the page palette in light */
+/* Live Mod View follows page theme */
 :root:not(.dark) {
   --chat-l-min: 0;
   --chat-l-max: 0.58;
@@ -80,7 +80,7 @@
   --twitch-flag: rgb(235 4 40 / 0.14);
 }
 
-/* The Mod View of a Twitch lesson wears Twitch's dark panels & purple in both themes */
+/* Mod View keeps Twitch dark purple */
 .skin-twitch {
   --color-surface-raised: var(--twitch-background);
   --color-surface: var(--twitch-ground);

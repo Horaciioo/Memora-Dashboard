@@ -11,7 +11,7 @@ import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hier
 import { SanctionPanels } from '@/utils/constants/live/moderation'
 
 /**
- * Names standing on each rung of the decision ladder
+ * Names on decision ladder rungs
  * @return {Promise<CourseContext['ladder']>} - Admins & live responsables
  */
 
@@ -46,9 +46,9 @@ const readLadder = async (): Promise<CourseContext['ladder']> => {
 }
 
 /**
- * Creator the course is about: the first in reach holding a Twitch panel
+ * Creator course is about in reach
  * @param {AccessScope} scope - Learner perimeter
- * @return {Promise<{ id: string, name: string } | null>} - Creator, if any
+ * @return {Promise<{ id: string, name: string } | null>} - Creator
  */
 
 const readCreator = async (scope: AccessScope): Promise<{ id: string; name: string } | null> => {
@@ -71,7 +71,7 @@ const readCreator = async (scope: AccessScope): Promise<{ id: string; name: stri
 }
 
 /**
- * Levels with every offence of the creator's Twitch panel
+ * Levels of creator Twitch offences
  * @param {AccessScope} scope - Learner perimeter
  * @param {string | null} creatorId - Creator the panel belongs to
  * @return {Promise<CourseLiveconLevel[]>} - Levels
@@ -104,7 +104,7 @@ const readLivecon = async (
 }
 
 /**
- * Read what a course needs from the database
+ * Read course database needs
  * @param {AccessScope} scope - Learner perimeter
  * @return {Promise<CourseContext>} - Course context
  */

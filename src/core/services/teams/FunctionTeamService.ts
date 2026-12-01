@@ -5,14 +5,14 @@ import { ENCADREMENT_ROLES } from '@/declarations/access/roles'
 import { tradeOfFunction } from '@/declarations/reference/fixed'
 import { AccessCategories, GONE_MEMBER_STATUSES } from '@/utils/constants/access/hierarchy'
 
-// Functions that make a team at a creator, the juniors sit in the team of their trade
+// Functions that make team at creator
 const TEAM_FUNCTIONS = { archived: false, category: AccessCategories.Moderation }
 
 /**
- * Open the functions of a creator, one team standing for each of them
+ * Open the functions of a creator
  * @param {string} youtuberId - Creator identifier
  * @param {string[]} functionIds - Functions kept open
- * @return {Promise<void>} - Written, members seated
+ * @return {Promise<void>} - Written
  */
 
 export const openCreatorFunctions = async (
@@ -35,7 +35,7 @@ export const openCreatorFunctions = async (
           create: { youtuberId, functionId: entry.id, position },
         })
       ),
-    // One team per function that can be one, archived when closed
+    // One team per able function
     ...functions
       .filter((entry) => entry.category === TEAM_FUNCTIONS.category)
       .map((entry) =>
@@ -60,7 +60,7 @@ export const openCreatorFunctions = async (
 }
 
 /**
- * Open every function of a creator, what a new creator starts with
+ * Open every function of a creator
  * @param {string} youtuberId - Creator identifier
  * @return {Promise<void>} - Written
  */
@@ -78,7 +78,7 @@ export const openEveryFunction = async (youtuberId: string): Promise<void> => {
 }
 
 /**
- * Open a function no creator has yet, a function new to the code starts open everywhere
+ * Open function no creator has
  * @return {Promise<void>} - Written
  */
 
@@ -115,9 +115,8 @@ export const openNewFunctions = async (): Promise<void> => {
 }
 
 /**
- * Seat each member in the team of every function they hold at their creators
- * A junior sits in the team of the trade they train for, the team follows the functions alone
- * @param {string[]} [accountIds] - Members to settle, everyone when left out
+ * Seat member in team of function
+ * @param {string[]} [accountIds] - Members to settle
  * @return {Promise<void>} - Memberships rewritten
  */
 

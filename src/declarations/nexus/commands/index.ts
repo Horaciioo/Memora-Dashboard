@@ -8,7 +8,7 @@ import { OBSERVABILITY_COMMANDS } from '@/declarations/nexus/commands/observabil
 import type { NexusCommand } from '@/declarations/nexus/commands/types'
 
 /**
- * Every command, one family per file
+ * Every command
  * @type {NexusCommand[]}
  */
 

@@ -15,7 +15,7 @@ export const playGolfSound = (sound: GolfSoundName, level = 1): void => {
   playSound(GOLF_SOUNDS[sound], playLevelOf(PlayGames.Golf) * level)
 }
 
-// C major arpeggio of a power won
+// C major arpeggio of power won
 const POWER_CHIME = [659.25, 830.61, 987.77, 1318.51, 1661.22]
 
 /**
@@ -27,11 +27,11 @@ export const playPowerChime = (): void => {
   playChime(POWER_CHIME, playLevelOf(PlayGames.Golf))
 }
 
-// Air rushing past a ball dropping back
+// Air rushing past dropping ball
 const RESPAWN_WHOOSH = { from: 900, to: 180, seconds: 0.22 }
 
 /**
- * Whoosh of a lost ball dropping back on its spot
+ * Lost ball drop whoosh
  * @return {void}
  */
 
@@ -39,7 +39,7 @@ export const playRespawnWhoosh = (): void => {
   playSweep(RESPAWN_WHOOSH, playLevelOf(PlayGames.Golf))
 }
 
-// Shorter fanfare of an own ball holed
+// Shorter fanfare for own ball hole
 const CUP_FANFARE = POWER_CHIME.slice(0, 3)
 
 /**
@@ -63,13 +63,13 @@ export const playBoostSweep = (): void => {
   playSweep(BOOST_SWEEP, playLevelOf(PlayGames.Golf))
 }
 
-// Card sliding across the felt, card snapped on the table
+// Card sliding across the felt
 const DECK_SLIDE = { from: 420, to: 1100, seconds: 0.12 }
 const DECK_DEAL = { from: 1500, to: 600, seconds: 0.07 }
 
 /**
- * Swish of a card of the tournament deck
- * @param {boolean} [isDeal] - Card dealt, else sliding
+ * Tournament deck swish
+ * @param {boolean} [isDeal] - Card dealt
  * @return {void}
  */
 

@@ -19,12 +19,12 @@ import type { UnbanPageGroup } from '@/declarations/unban/form'
 import type { FieldDefinition, FieldValue, FormValues } from '@/types/content/forms'
 import type { SubmitOutcome, UnbanIdentityView } from '@/types/live/unban'
 
-// Stable reference, an empty form
+// Stable reference
 const EMPTY_FORM: FormValues = {}
 
 export interface UnbanIntakeProps {
   slug: string
-  // Key of the draft, derived from the link & never the link itself
+  // Key of the draft
   draftKey: string
   pages: UnbanPageGroup[]
   typedFields: FieldDefinition[]
@@ -32,12 +32,12 @@ export interface UnbanIntakeProps {
   intro?: string
   outro?: string
   identity: UnbanIdentityView | null
-  // Address each option leads to, by option identifier
+  // Address each option leads to
   redirects: Record<string, string>
 }
 
 /**
- * Public form, step by step, up to the review that sends it
+ * Public form
  * @param {UnbanIntakeProps} props - Component props
  * @return {JSX.Element}
  */
@@ -63,7 +63,7 @@ export const UnbanIntake = ({
   const onChange = (name: string, value: FieldValue) => {
     setValues((current) => ({ ...current, [name]: value }))
 
-    // A choice that leads elsewhere sends the person there
+    // Choice that leads elsewhere sends there
     if (typeof value === 'string' && redirects[value]) window.location.assign(redirects[value])
   }
 

@@ -30,18 +30,18 @@ import type {
 
 export interface ConcordatGameRequest {
   map: ConcordatMap
-  // Account ids, null for a bot
+  // Account ids
   seats: (string | null)[]
   speed: number
   durationMinutes: number
   seed: number
   // Defaults to the configured protection
   protectionSeconds?: number
-  // Troops of each seat at the start, in simulation units
+  // Troops of each seat at start
   startTroops?: number
-  // Format, free for all by default
+  // Format
   mode?: ConcordatModeName
-  // Weapons allowed, all by default
+  // Weapons allowed
   weapons?: ConcordatWeaponName[]
   // Teams of a team format
   teams?: number
@@ -74,7 +74,7 @@ const newPlayer = (id: number, accountId: string | null, start: number): Concord
   goldShare: 1,
 })
 
-// Country or tribe, an AI power with no account
+// Country or tribe
 const newPower = (
   id: number,
   spec: ConcordatPowerSpec,
@@ -158,12 +158,12 @@ export const createGame = (request: ConcordatGameRequest): ConcordatState => {
   state.weapons = request.weapons ?? [...CONCORDAT_WEAPONS]
   state.temper = request.populate?.difficulty
   state.teamCount = request.teams ?? rules.teams
-  // Zero length, no end by time
+  // Zero length
   state.endTick = request.durationMinutes
     ? state.pickEnd + toTicks(request.durationMinutes * rules.durationFactor * 60)
     : 0
 
-  // Shuffled starts, one per seat
+  // Shuffled starts
   const starts = crowd ? crowd.humanStarts : [...map.starts]
   for (let index = starts.length - 1; !crowd && index > 0; index--) {
     const swap = Math.floor(nextRandom(state) * (index + 1))
@@ -195,7 +195,7 @@ export const createGame = (request: ConcordatGameRequest): ConcordatState => {
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Player
  * @param {number} tile - Wanted tile
- * @return {string | null} - Reason, null when fine
+ * @return {string | null} - Reason
  */
 
 export const startRefusal = (
@@ -222,7 +222,7 @@ export const startRefusal = (
   return crowded ? 'tooClose' : null
 }
 
-// Tiles of the first land of a power
+// Tiles of first land of power
 const startTilesOf = (player: ConcordatPlayerState): number => {
   const { powers } = CONCORDAT
   if (player.kind === ConcordatPowers.Tribe) return powers.tribe.tiles
@@ -232,7 +232,7 @@ const startTilesOf = (player: ConcordatPlayerState): number => {
 }
 
 /**
- * Claim the round first land of a power on free tiles
+ * Claim round first land of power
  * @param {ConcordatState} state - Game
  * @param {ConcordatPlayerState} player - Power
  * @return {void}
@@ -269,7 +269,7 @@ export const beginPlay = (state: ConcordatState): void => {
     ;[order[index], order[swap]] = [order[swap], order[index]]
   }
   for (const player of order) {
-    // Tribes form later, one by one, the rest claims its disc now
+    // Tribes form later
     if (player.kind === ConcordatPowers.Tribe) {
       const [from, to] = CONCORDAT.powers.tribe.spawnSeconds
       player.spawnAt =
@@ -279,7 +279,7 @@ export const beginPlay = (state: ConcordatState): void => {
     }
     claimStart(state, player)
 
-    // A seat is shielded for the set time, striking a nation lifts the shield
+    // Seat is shielded for set time
     if (player.kind === ConcordatPowers.Human) {
       player.troops = state.startTroops
       player.protectedUntil = state.tick + state.protectionTicks

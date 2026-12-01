@@ -1,12 +1,12 @@
 import type { FieldDefinition, FieldKind, FormValues } from '@/types/content/forms'
 
-// Inputs that can rewrite a whole selection
+// Inputs rewriting a whole selection
 const BULK_KINDS: FieldKind[] = ['select', 'multiselect', 'date', 'datetime']
 
 /**
- * Fields a selection can be rewritten with
+ * Fields selection can be rewritten
  * @param {FieldDefinition[]} fields - Declarations of the record form
- * @return {FieldDefinition[]} - Optional, standalone declarations
+ * @return {FieldDefinition[]} - Optional
  */
 
 export const bulkFieldsOf = (fields: FieldDefinition[]): FieldDefinition[] =>
@@ -16,7 +16,7 @@ export const bulkFieldsOf = (fields: FieldDefinition[]): FieldDefinition[] =>
       ...field,
       required: false,
       span: 'full',
-      // Nothing a bulk form reads from its sibling fields
+      // Nothing bulk form reads from siblings
       preset: undefined,
       visibleWhen: undefined,
       ownerField: undefined,

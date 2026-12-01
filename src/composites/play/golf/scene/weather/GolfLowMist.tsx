@@ -12,11 +12,11 @@ import type { GolfHole } from '@/core/lib/play/golf'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 
 const { low } = GOLF_SCENE.mist
-// Texture side, pixels
+// Texture side
 const SIDE = 128
 
 /**
- * Lowest lawn height of a hole, the mist stays under it
+ * Lowest lawn height of a hole
  * @param {GolfHole} hole - Hole
  * @return {number} - Height
  */
@@ -30,7 +30,7 @@ export const lowestFloor = (hole: GolfHole): number =>
   )
 
 /**
- * Soft round puff, white fading out
+ * Soft round puff
  * @return {CanvasTexture} - Texture
  */
 
@@ -52,7 +52,7 @@ const puffTexture = (): CanvasTexture => {
 }
 
 /**
- * Low mist layers under the slabs & at the foot of the walls, slowly drifting
+ * Low mist under slabs
  * @param {Object} props - Hole & colours
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours
@@ -66,7 +66,7 @@ export const GolfLowMist = ({ hole, paint }: { hole: GolfHole; paint: GolfPaint 
   const { center, reach } = useMemo(() => overviewOf(hole), [hole])
   const top = useMemo(() => lowestFloor(hole) - low.top, [hole])
   const count = low.layers * 4
-  // Layout of each puff: spot, size, drift phase
+  // Puff layout spot size drift
   const puffs = useMemo(() => {
     const random = seededRandom(holeSeed(hole) + 7)
     return Array.from({ length: count }, (_, index) => ({

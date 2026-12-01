@@ -7,7 +7,7 @@ import { PLAY_TABS, PLAY_TOPBAR } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * App switch under the logo: Play (here) & the dashboard
+ * App switch under logo
  * @param {Object} props - Menu
  * @param {() => void} props.onClose - Fold the menu
  * @return {JSX.Element}

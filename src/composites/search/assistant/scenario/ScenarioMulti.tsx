@@ -13,7 +13,7 @@ export interface ScenarioMultiProps {
 }
 
 /**
- * Answers to tick, validated by one button
+ * Answers to tick
  * @param {ScenarioChoice[]} choices - Answers offered
  * @param {(value: string, label: string) => void} onPick - Gets the ticked values & their words
  * @return {JSX.Element}
@@ -25,7 +25,7 @@ export const ScenarioMulti = ({ choices, onPick }: ScenarioMultiProps) => {
     setTicked((current) =>
       current.includes(value) ? current.filter((entry) => entry !== value) : [...current, value]
     )
-  // Asked in the order of the list, whatever the order of the clicks
+  // Asked in list order
   const picked = choices.filter((choice) => ticked.includes(choice.value))
 
   return (

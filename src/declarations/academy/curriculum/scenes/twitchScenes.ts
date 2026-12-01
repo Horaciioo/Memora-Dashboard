@@ -1,7 +1,7 @@
 import type { ModViewScene, SceneStep } from '@/core/lib/modview/view/scene'
 import { act, beats, chatter, line, scene, twitchStage } from '@/declarations/modview/demo/sceneKit'
 
-// Cast of every scene of the Twitch course
+// Twitch course scene cast
 const CAST = {
   streamer: chatter('{creator_login}', {
     name: '{creator}',
@@ -21,7 +21,7 @@ const CAST = {
   fan: chatter('bravo', { name: 'Bravo', badges: ['subscriber'], colour: '#d98ba6' }),
   newcomer: chatter('charlie', { name: 'Charlie', colour: '#ea580c' }),
   spammer: chatter('delta', { name: 'Delta', colour: '#dc2626' }),
-  // The harassment wave of the case study
+  // Harassment wave of case study
   wave1: chatter('foxtrot', { name: 'Foxtrot', colour: '#9a3412' }),
   wave2: chatter('tango', { name: 'Tango', colour: '#9a3412' }),
   wave3: chatter('victor', { name: 'Victor', colour: '#9a3412' }),
@@ -37,7 +37,7 @@ const COMMUNITY = {
 }
 
 /**
- * Calm evening the guided tour plays over
+ * Calm evening tour plays over
  * @type {ModViewScene}
  */
 
@@ -81,7 +81,7 @@ export const TOUR_SCENE: ModViewScene = scene(
 )
 
 /**
- * Chat window: deleted line, first message, spam, normal lines
+ * Chat window line samples
  * @type {ModViewScene}
  */
 
@@ -114,7 +114,7 @@ export const CHAT_SCENE: ModViewScene = scene(
 )
 
 /**
- * Community window: the streamer arrives
+ * Community window streamer arrives
  * @type {ModViewScene}
  */
 
@@ -153,7 +153,7 @@ export const TITLE_SCENE: ModViewScene = scene(
 )
 
 /**
- * Automod queue: held words in red
+ * Automod held words in red
  * @type {ModViewScene}
  */
 
@@ -181,7 +181,7 @@ export const AUTOMOD_SCENE: ModViewScene = scene(
 )
 
 /**
- * Moderator actions: the team's gestures line up
+ * Moderator actions line up
  * @type {ModViewScene}
  */
 
@@ -231,7 +231,7 @@ export const ACTIONS_SCENE: ModViewScene = scene(
 )
 
 /**
- * Modes: switched on one after the other
+ * Modes switched on in turn
  * @type {ModViewScene}
  */
 
@@ -343,7 +343,7 @@ export const WAVE_START_SCENE: ModViewScene = scene(
 export const WAVE_INSIST_SCENE: ModViewScene = scene(
   twitchStage({
     community: { ...COMMUNITY, moderators: [...COMMUNITY.moderators, CAST.coordinator] },
-    // Chat as the Coordinator's rule goes out
+    // Chat as rule goes out
     messages: [
       line('w2-0a', CAST.calm, 'Salut tout le monde, belle soirée'),
       line('w2-0b', CAST.fan, 'Le projet a l’air trop bien {creator}'),
@@ -367,7 +367,7 @@ export const WAVE_INSIST_SCENE: ModViewScene = scene(
       }),
     ],
   }),
-  // Live goes on while the team talks
+  // Live goes on during talk
   beats(1500, 3200, [
     { kind: 'message', message: line('w2-a1', CAST.calm, 'Quelqu’un a vu le dernier clip ?') },
     { kind: 'message', message: line('w2-a2', CAST.vip, 'Oui, il est énorme') },

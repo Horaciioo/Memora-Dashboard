@@ -7,11 +7,11 @@ import type { NavalDecor, NavalMapLook } from '@/declarations/play/naval/maps'
 export type DecorLightBeat = 'blink' | 'flicker' | 'pulse'
 
 /**
- * Light a piece leaves for the living layer
+ * Piece light living layer
  * @typedef {Object} DecorLight
  * @property {number} x - Column on the board
  * @property {number} y - Row on the board
- * @property {number} radius - Glow radius, in squares
+ * @property {number} radius - Glow radius
  */
 
 export interface DecorLight {
@@ -25,9 +25,9 @@ export interface DecorLight {
 /**
  * What a decor painter gets
  * @typedef {Object} DecorScene
- * @property {Pen} pen - Pen, one unit per square
+ * @property {Pen} pen - Pen
  * @property {number} seed - Seed of the piece
- * @property {(light: DecorLight) => void} [light] - Keeps a light for the living layer
+ * @property {(light: DecorLight) => void} [light] - Keeps a light for living layer
  * @property {(actor: DecorActor) => void} [live] - Keeps a moving thing
  */
 

@@ -1,5 +1,5 @@
 /**
- * What a reader accepts at one path
+ * Reader accepted per path
  * @typedef {Object} ReaderSpec
  * @property {'number' | 'integer' | 'string' | 'boolean' | 'list' | 'choice'} kind - Value kind
  * @property {number} [min] - Lowest number
@@ -19,14 +19,14 @@ interface OverlayStore {
   specs: Map<string, ReaderSpec>
 }
 
-// Shared by every bundle of the process
+// Shared by every bundle
 const holder = globalThis as { __configOverlay?: OverlayStore }
 
 const store = (): OverlayStore =>
   (holder.__configOverlay ??= { values: new Map(), specs: new Map() })
 
 /**
- * Value the owner set for a path
+ * Owner value for a path
  * @param {string} path - Reader path
  * @return {unknown} - Value or undefined
  */

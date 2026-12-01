@@ -11,7 +11,7 @@ export interface DecisionRingProps {
 }
 
 /**
- * Ring emptying with the seconds left inside
+ * Ring emptying with seconds
  * @param {DecisionRingProps} props - Time left & total
  * @return {JSX.Element}
  */

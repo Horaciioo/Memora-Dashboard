@@ -13,7 +13,7 @@ import { COURSE_TOUR } from '@/declarations/ui/variants'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import { cn } from '@/utils/classnames'
 
-// Seat a junior sees the tour from
+// Seat junior sees tour from
 const JUNIOR_SEAT = 'JUNIOR'
 
 export interface TourBlockProps {
@@ -21,8 +21,7 @@ export interface TourBlockProps {
 }
 
 /**
- * Guided tour of the Mod View: it builds itself, then each part lights up with its bubble,
- * picked from the list or played on its own
+ * Guided Mod View tour bubbles
  * @param {TourBlockProps} props - Tour declared in code
  * @return {JSX.Element}
  */
@@ -36,7 +35,7 @@ export const TourBlock = ({ block }: TourBlockProps) => {
   const [active, setActive] = useState<number | null>(null)
   const [isAuto, setAuto] = useState(false)
 
-  // The interface builds itself before the tour starts
+  // Interface builds before tour
   useEffect(() => {
     const timer = window.setTimeout(() => setBuilt(true), ACADEMY_SETTINGS.tourBuildMs)
     return () => window.clearTimeout(timer)
@@ -142,7 +141,7 @@ export const TourBlock = ({ block }: TourBlockProps) => {
 }
 
 /**
- * What the lit part is, written beside the view rather than over it
+ * What the lit part is
  * @param {{ label: string, body: string }} props - Part & its words
  * @return {JSX.Element}
  */

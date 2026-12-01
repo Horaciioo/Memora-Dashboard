@@ -7,7 +7,7 @@ import { findContestCreator } from '@/core/services/unban/contest/creator'
 import type { UnbanIdentity } from '@/core/lib/unban/ticket'
 import type { PublicRequestView } from '@/types/live/unban'
 
-// What a requester may read of their own request, never notes or deciders
+// What requester reads of own request
 const OWN_SELECT = {
   reference: true,
   status: true,
@@ -19,10 +19,10 @@ const OWN_SELECT = {
 } as const
 
 /**
- * Newest request an account filed with a creator
+ * Newest request account filed
  * @param {string} youtuberId - Creator
  * @param {UnbanIdentity | null} identity - Account proven by the browser
- * @return {Promise<PublicRequestView | null>} - View, null when nothing was filed
+ * @return {Promise<PublicRequestView | null>} - View
  */
 
 export const ownRequestView = async (
@@ -42,7 +42,7 @@ export const ownRequestView = async (
 }
 
 /**
- * Follow-up for the refresh route, a refusal looks the same whatever the reason
+ * Follow-up for the refresh route
  * @param {string} slug - Creator segment from the address
  * @param {UnbanIdentity | null} identity - Account proven by the browser
  * @return {Promise<PublicRequestView>} - View

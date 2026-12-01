@@ -30,7 +30,7 @@ export interface StopGoRosterProps {
 }
 
 /**
- * Right column: one row per driver, face, light & malus in play
+ * Right column driver rows
  * @param {StopGoRosterProps} props - Drivers
  * @return {JSX.Element}
  */

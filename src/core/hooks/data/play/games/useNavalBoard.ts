@@ -12,7 +12,7 @@ const NAVAL_SHAPE: LiveBoardShape<NavalBoardView, NavalBoardState> = {
 }
 
 /**
- * Live naval board: server render first, then each change pushed
+ * Live naval board server render
  * @param {string} sessionId - Game
  * @param {NavalBoardView} initial - Board of the page render
  * @return {NavalBoardState} - Newest board

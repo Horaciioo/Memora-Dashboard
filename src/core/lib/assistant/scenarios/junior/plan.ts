@@ -10,14 +10,14 @@ import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/organis
 import { fillTemplate } from '@/utils/format/text/strings'
 import { MINUTE_MS } from '@/utils/constants/time'
 
-// Lengths offered when the model has no usual one
+// Lengths offered when no usual one
 const LENGTHS = [30, 60, 90]
 
-// A wall clock moment moved by minutes
+// Wall clock moment moved by minutes
 const endOf = (start: string, minutes: number): string =>
   new Date(Date.parse(`${start}:00Z`) + minutes * MINUTE_MS).toISOString().slice(0, 16)
 
-// A wall clock moment in words, read as is
+// A wall clock moment in words
 const whenOf = (wall: string): string =>
   new Date(`${wall}:00Z`).toLocaleString('fr-FR', {
     weekday: 'long',
@@ -32,9 +32,9 @@ const lengthOf = (minutes: number): string =>
   minutes % 60 === 0 ? `${minutes / 60} h` : minutes > 60 ? `1 h ${minutes - 60}` : `${minutes} min`
 
 /**
- * The templates open for the junior, one write key per try
+ * The templates open for the junior
  * @param {ScenarioContext} context - Member & data
- * @return {Promise<ScenarioMove>} - Templates, or why none
+ * @return {Promise<ScenarioMove>} - Templates
  */
 
 export const planStart: ScenarioStep = async (context) => {
@@ -83,7 +83,7 @@ export const planPick: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * Read day & hour, ask the missing hour
+ * Read day & hour
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
  * @return {Promise<ScenarioMove>} - Next move
@@ -108,9 +108,9 @@ export const planTime: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * Ask the length when the model has no usual one
+ * Ask length without usual one
  * @param {ScenarioContext} context - Member & data
- * @return {Promise<ScenarioMove>} - Lengths, or straight to the recap
+ * @return {Promise<ScenarioMove>} - Lengths
  */
 
 export const planLength: ScenarioStep = async (context) =>
@@ -132,7 +132,7 @@ export const planLengthAnswer: ScenarioStep = async (context, answer) => ({
 })
 
 /**
- * Sum up before writing on the calendar
+ * Sum up before calendar writing
  * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Recap & its two answers
  */
@@ -167,9 +167,9 @@ export const planAnswer: ScenarioStep = async (context, answer) =>
     : { say: [], next: 'planStart' }
 
 /**
- * Post the entry on the calendar, the template fixes who is convened
+ * Post the entry on the calendar
  * @param {ScenarioContext} context - Member & data
- * @return {Promise<ScenarioMove>} - Done with its link, or why not
+ * @return {Promise<ScenarioMove>} - Done with its link
  */
 
 export const planSave: ScenarioStep = async (context) => {

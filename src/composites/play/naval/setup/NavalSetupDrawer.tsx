@@ -20,11 +20,11 @@ import { PlayGames } from '@/utils/constants/games/play'
 // Tabs of the drawer
 const TABS = [{ value: 'game', label: NAVAL_SETUP_COPY.tabGame, icon: 'playPawn' as const }]
 
-// Mode, map & hit replay are voted at launch, spaced ships stay here
+// Mode
 const RULE: NavalRuleName = 'spacedShips'
 
 /**
- * Choices made before a naval battle opens
+ * Choices before naval battle
  * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */

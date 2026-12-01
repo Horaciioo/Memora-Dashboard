@@ -36,7 +36,7 @@ const toMessageView = (
 })
 
 /**
- * Last lines of a game chat, oldest first
+ * Last lines of a game chat
  * @param {string} sessionId - Game
  * @return {Promise<object[]>} - Messages
  */
@@ -53,7 +53,7 @@ export const listMessages = async (sessionId: string) => {
 }
 
 /**
- * Chat of a game the reader may open
+ * Chat of game reader may open
  * @param {string} sessionId - Game
  * @param {string} viewerId - Reader
  * @param {boolean} canManage - Play management right
@@ -66,7 +66,7 @@ export const readMessages = async (
   canManage: boolean
 ): Promise<PlayMessageView[]> => {
   const session = await loadSession(sessionId)
-  // Private chats stay shut to the uninvited
+  // Private chats shut to uninvited
   const isAllowed = mayOversee(session, canManage) || (await mayEnter(prisma, session, viewerId))
   if (!isAllowed) throw notFound(PLAY_ERRORS.sessionMissing)
 
@@ -74,7 +74,7 @@ export const readMessages = async (
 }
 
 /**
- * Write a plain line in a game chat
+ * Write plain line in game chat
  * @param {string} sessionId - Game
  * @param {string} accountId - Writer
  * @param {Record<string, unknown>} raw - Body with text
@@ -93,7 +93,7 @@ export const postMessage = async (
   }
   const session = await loadSession(sessionId)
   if (session.status === PlayStatuses.Abandoned) throw conflict(PLAY_ERRORS.sessionClosed)
-  // Admins watching a private game stay silent
+  // Admins watching private game stay silent
   if (!(await mayEnter(prisma, session, accountId))) throw forbidden(PLAY_ERRORS.privateGame)
 
   const row = await prisma.playMessage.create({
@@ -101,7 +101,7 @@ export const postMessage = async (
     include: MESSAGE_INCLUDE,
   })
   const message = toMessageView(row)
-  // The line itself travels, no page read
+  // The line itself travels
   await signalChat(sessionId, message)
 
   return message

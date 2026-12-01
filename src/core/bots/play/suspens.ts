@@ -13,14 +13,14 @@ import { SuspensPhases } from '@/utils/constants/games/suspens'
 
 type SuspensBotBoard = Awaited<ReturnType<typeof suspensView>>
 
-// Share of the turn after which a bot never waits
+// Share of turn bot never waits
 const TURN_CEILING = 0.7
 
-// Dictionary words by length, built once
+// Dictionary words by length
 const byLength = new Map<number, string[]>()
 
 /**
- * Dictionary words of a length, plain letters only
+ * Dictionary words of a length
  * @param {number} length - Letters
  * @return {Promise<string[]>} - Lowercase words
  */
@@ -39,7 +39,7 @@ const wordsOf = async (length: number): Promise<string[]> => {
 }
 
 /**
- * Words that fit what the board shows: found letters in place, tried letters nowhere else
+ * Words fitting board found letters
  * @param {string[]} words - Words of the right length
  * @param {SuspensBotBoard} board - Board
  * @return {string[]} - Candidates
@@ -55,7 +55,7 @@ const fitting = (words: string[], board: SuspensBotBoard): string[] => {
 }
 
 /**
- * Letter the candidates share the most, the common French ones first on a tie
+ * Letter the candidates share the most
  * @param {string[]} candidates - Words still possible
  * @param {string[]} free - Letters not tried yet
  * @return {string} - Letter
@@ -69,7 +69,7 @@ const bestLetter = (candidates: string[], free: string[]): string => {
 }
 
 /**
- * Suspens bot, reasons on the dictionary & slips by level
+ * Suspens bot
  * @type {PlayBotStrategy}
  */
 
@@ -102,7 +102,7 @@ export const SUSPENS_BOT: PlayBotStrategy = {
     const free = SUSPENS_SETTINGS.alphabet.filter((letter) => !board.tried.includes(letter))
     if (!free.length) return null
 
-    // A slip: any letter left
+    // Slip any letter left
     const slip =
       seeded(`${botId}:${turn}`) < PLAY_BOT_SETTINGS.suspens.failRate[level] * persona.sloppy
     const candidates = slip ? [] : fitting(await wordsOf(board.length), board)

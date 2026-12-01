@@ -14,7 +14,7 @@ export interface SlashMatch {
   to: number
 }
 
-// Slash at line start or after a space
+// Slash at line start
 const SLASH_PATTERN = /(?:^|\s)\/([^\s/]{0,24})$/
 
 /**

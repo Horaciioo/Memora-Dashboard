@@ -12,19 +12,19 @@ export const MODVIEW_PERSONAL = {
   maxBadwords: 30,
   maxSharedWords: 30,
   maxWordLength: 40,
-  // Same line said again inside this span counts as a repeat
+  // Repeat inside this span
   repeatWindowMs: 2 * MINUTE_MS,
   // First repeat is the second time
   minRepeats: 2,
 } as const
 
-// Colour of a badword without its own
+// Badword colour fallback
 export const BADWORD_TONE = 'var(--color-danger)'
 
 // Colour of a shared word
 export const SHARED_TONE = 'var(--color-apple-orange)'
 
-// Category of a suggestion born from a repeated line
+// Suggestion category from repeats
 export const REPEAT_CATEGORY = 'repeated_phrase'
 
 /**
@@ -61,7 +61,7 @@ export const MODVIEW_PERSONAL_COPY = {
   queueDismiss: 'Écarter',
 } as const
 
-// Warning of the repeated phrase, when the panel has no offence of that name
+// Warning of the repeated phrase
 const REPEAT_MEASURE = {
   id: 'repeat-warn',
   name: 'Avertissement',

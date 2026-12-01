@@ -4,7 +4,7 @@ import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 import { JUMBLE_BANNER } from '@/declarations/play/jumble/banner'
 
 /**
- * Game card of Jumble, the composing stick still in a muddle
+ * Game card of Jumble
  * @param {object} props - Frame
  * @return {JSX.Element}
  */

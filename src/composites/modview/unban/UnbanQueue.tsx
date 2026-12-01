@@ -19,15 +19,15 @@ const ORDERS: { value: UnbanOrder; label: string }[] = [
 
 export interface UnbanQueueProps {
   requests: UnbanRequest[]
-  // Request open in the desk, none in the popover
+  // Request open in the desk
   selectedId?: string | null
   onSelect: (request: UnbanRequest) => void
-  // Roomy rows with a gliding pill, for the desk
+  // Roomy rows with a gliding pill
   isLarge?: boolean
 }
 
 /**
- * Pending unban requests: count, order, rows & pages, as Twitch lists them
+ * Pending unban requests count
  * @param {UnbanRequest[]} requests - Pending requests
  * @param {string | null} [selectedId] - Request open in the desk
  * @param {(request: UnbanRequest) => void} onSelect - Row handler

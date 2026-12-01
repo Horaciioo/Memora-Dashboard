@@ -22,7 +22,7 @@ export interface WrittenExerciseProps {
   answers: Record<string, AnswerState>
   disabled?: boolean
   onAnswer: (key: string, patch: Partial<AnswerState>) => void
-  // Told when picked contexts are waiting to be started
+  // Told when contexts wait to start
   onHold?: (isHeld: boolean) => void
 }
 
@@ -30,7 +30,7 @@ export interface WrittenExerciseProps {
 const BATCH = 2
 
 /**
- * Written contexts: pick one per difficulty, hand out the links
+ * Written contexts one per difficulty
  * @param {WrittenExerciseProps} props - Component props
  * @return {JSX.Element}
  */
@@ -51,7 +51,7 @@ export const WrittenExercise = ({
 
   const isHeld = isPicking && Object.keys(picks).length > 0
 
-  // Navigation stays locked until the exercise starts
+  // Navigation locked until exercise starts
   useEffect(() => {
     onHold?.(isHeld)
 

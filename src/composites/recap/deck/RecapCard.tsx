@@ -22,7 +22,7 @@ export interface RecapCardProps {
   isCompact?: boolean
 }
 
-// What Memora says depends on what she can do here
+// Memora says what she can do
 const voiceOf = (target: string | null, hasActions: boolean): string => {
   if (!hasActions) return varied('card.open', RECAP_VARIANTS.cardOpen)
   if (target === 'task') return varied('card.task', RECAP_VARIANTS.cardTask)
@@ -32,7 +32,7 @@ const voiceOf = (target: string | null, hasActions: boolean): string => {
 }
 
 /**
- * One point of the recap, with Memora's line & the gestures she can do for the member
+ * One point of the recap
  * @param {DeckCard} card - Point
  * @return {JSX.Element}
  */
@@ -65,7 +65,7 @@ export const RecapCard = ({ card, isCompact = false }: RecapCardProps) => {
     }
   }
 
-  // The page opens with the record lit, the card goes once the member handled it there
+  // Page opens with record lit
   const open = async () => {
     const { href, record } = guideOf(card)
     const result = await requestGuide(href, record, thread.subject, false, actions, thread.targetId)

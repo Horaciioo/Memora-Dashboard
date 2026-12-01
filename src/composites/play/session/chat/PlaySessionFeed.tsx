@@ -12,10 +12,10 @@ import { BAC_SESSION, PLAY_FEED_VERBS } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 import { formatClock } from '@/utils/format/domains/modview'
 
-// Preposition left out of the coloured verb
+// Preposition left out of verb
 const TRAILING_WORD = /\s+(sur|de|à)\s*$/
 
-// Verb marked with stars in a template
+// Verb marked with stars in template
 const MARKED_VERB = /\*([^*]+)\*/
 
 /**
@@ -36,7 +36,7 @@ export interface PlayFeedLine {
 }
 
 /**
- * Name of a player, empty when unknown
+ * Name of a player
  * @param {PlayFace[]} players - Faces by account
  * @param {number | string | undefined} id - Account
  * @return {string} - Name
@@ -46,7 +46,7 @@ const nameOf = (players: PlayFace[], id: number | string | undefined): string =>
   players.find((player) => player.id === id)?.name ?? ''
 
 /**
- * One line of a game feed, the player's verb coloured
+ * One line of a game feed
  * @param {Object} props - Line
  * @param {PlayFeedLine} props.entry - Line
  * @param {Record<string, string>} props.copy - Template per kind
@@ -114,7 +114,7 @@ export const PlayFeedRow = ({
 }
 
 /**
- * What happened in the game, newest first, handed to the chat box when there is one
+ * What happened in the game
  * @param {Object} props - Feed
  * @param {PlayFeedLine[]} props.feed - Lines
  * @param {Record<string, string>} props.copy - Template per kind

@@ -23,17 +23,17 @@ export interface WelcomeStageProps {
   member: ThreadIdentity | null
   // Answers waiting under the last line
   answers?: ReactNode
-  // Replaces the talk once it is done
+  // Replaces talk once done
   seal?: ReactNode
-  // The bar is open to the person's words
+  // Bar open to person words
   isWriting?: boolean
   isBusy?: boolean
   onWrite?: (text: string) => void
 }
 
 /**
- * The tour's frame holding a talk with Memora: her lines, the answers under them, the bar
- * @param {WelcomeStageProps} props - Talk, creator, answers & bar
+ * Tour frame with Memora talk
+ * @param {WelcomeStageProps} props - Talk
  * @return {JSX.Element}
  */
 

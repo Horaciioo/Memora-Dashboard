@@ -12,14 +12,14 @@ import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBre
 import { PLAY_TABS } from '@/declarations/ui/variants'
 import { ROUTES } from '@/declarations/navigation'
 
-// Pages where a game fills the screen
+// Pages where game fills screen
 const SESSION_PREFIX = ROUTES.playSession('')
 
 // Unbounded travel
 const FAR = 10000
 
 /**
- * Page slides in from the side of its tab
+ * Page slides from tab side
  * @param {Object} props - Page
  * @param {ReactNode} props.children - Play page
  * @return {JSX.Element}

@@ -1,17 +1,17 @@
 /**
- * Printer's type case of the Jumble hub, card & tile
+ * Jumble hub printer type case
  * @type {object}
  */
 
 export const JUMBLE_BANNER = {
   word: 'JUMBLE',
-  // Slot of each letter at each beat: two shuffles, then solved
+  // Letter slot per beat two shuffles
   orders: [
     [3, 0, 5, 1, 4, 2],
     [1, 4, 0, 5, 2, 3],
     [0, 1, 2, 3, 4, 5],
   ],
-  // Type case compartments, columns per row
+  // Type case compartments
   caseRows: [7, 5, 9, 6],
   // Loose sorts lying in the case
   loose: 'AZERTYUIOPQSDFGHKMWXCVN',

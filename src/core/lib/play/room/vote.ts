@@ -15,11 +15,11 @@ import { PlayGames } from '@/utils/constants/games/play'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Launch vote of a lobby, kept in its settings
+ * Launch vote of a lobby
  * @typedef {Object} PlayVoteState
  * @property {string} step - Step on screen
  * @property {number} endsAt - Server ms the step closes
- * @property {Record<string, string>} picks - Card of each voter on this step
+ * @property {Record<string, string>} picks - Card of each voter on step
  * @property {Record<string, string>} chosen - Winners of the closed steps
  */
 
@@ -28,20 +28,20 @@ export interface PlayVoteState {
   endsAt: number
   picks: Record<string, string>
   chosen: Record<string, string>
-  // Server ms a closing draw started, the vote is over
+  // Server ms a closing draw started
   dealtAt?: number
 }
 
 /**
- * How one game runs its launch vote
+ * How a game runs launch vote
  * @typedef {Object} PlayVoteRules
  */
 
 export interface PlayVoteRules {
-  // Steps still to ask, a game may skip some for the table size
+  // Steps still to ask
   steps: (chosen: Record<string, string>, seated: number) => string[]
   options: (step: string) => string[]
-  // Card most picked, the host breaking ties
+  // Card most picked
   winner: (
     step: string,
     picks: Record<string, string>,
@@ -54,16 +54,16 @@ export interface PlayVoteRules {
     stored: Prisma.JsonValue,
     seated: number
   ) => Record<string, unknown>
-  // Draw shown before the start, settings fixed & its length
+  // Draw shown before the start
   deal?: (settled: Prisma.JsonValue) => { settings: Prisma.InputJsonObject; ms: number } | null
 }
 
 /**
- * Card most picked, the host's on a tie, the fallback when nobody voted
+ * Card most picked
  * @param {string[]} options - Cards in order
  * @param {Record<string, string>} picks - Card of each voter
  * @param {string} hostId - Host
- * @param {string} [fallback] - Card kept without votes, the first by default
+ * @param {string} [fallback] - Card kept without votes
  * @return {string} - Card key
  */
 
@@ -83,9 +83,9 @@ export const mostPicked = (
 }
 
 /**
- * Vote rules read from the declared steps of a game
+ * Vote rules from declared steps
  * @param {PlayGameName} game - Game
- * @return {PlayVoteRules | null} - Rules, none without a vote
+ * @return {PlayVoteRules | null} - Rules
  */
 
 const declaredRules = (game: PlayGameName): PlayVoteRules | null => {
@@ -118,7 +118,7 @@ const GOLF_RULES: PlayVoteRules = {
 /**
  * Launch vote rules of a game
  * @param {PlayGameName} game - Game
- * @return {PlayVoteRules | null} - Rules, none when the host launches alone
+ * @return {PlayVoteRules | null} - Rules
  */
 
 export const voteRulesOf = (game: PlayGameName): PlayVoteRules | null =>
@@ -141,7 +141,7 @@ export const voteAt = (
 /**
  * Open vote of stored settings
  * @param {Prisma.JsonValue} stored - Stored settings
- * @return {PlayVoteState | null} - Vote, none when closed
+ * @return {PlayVoteState | null} - Vote
  */
 
 export const voteOf = (stored: Prisma.JsonValue): PlayVoteState | null => {

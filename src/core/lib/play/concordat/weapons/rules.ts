@@ -35,7 +35,7 @@ export const silosOf = (state: ConcordatState, playerId: number): ConcordatBuild
   )
 
 /**
- * Missiles the silos of a nation can keep
+ * Missiles nation silos keep
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Nation
  * @return {number} - Stock ceiling
@@ -45,7 +45,7 @@ export const stockCap = (state: ConcordatState, playerId: number): number =>
   silosOf(state, playerId).reduce((sum, silo) => sum + silo.level * weapons.stockPerLevel, 0)
 
 /**
- * Gold of the next multi-warhead missile, dearer after each one fired in the game
+ * Gold of the next multi-warhead missile
  * @param {number} launched - Multi-warhead missiles already fired
  * @return {number} - Gold
  */
@@ -54,7 +54,7 @@ export const mirvPrice = (launched: number): number =>
   weapons.mirv.cost + weapons.mirv.extraPerLaunch * launched
 
 /**
- * Seconds a missile flies, longer for a far target & for a heavy one
+ * Seconds a missile flies
  * @param {ConcordatState} state - Game
  * @param {ConcordatStrikeKind} kind - Kind
  * @param {number} distance - Tiles from the source
@@ -87,7 +87,7 @@ export const flightTicks = (
 }
 
 /**
- * Whether a weapon name is one of the bombs
+ * Whether weapon name is a bomb
  * @param {string | undefined} weapon - Name
  * @return {boolean} - Bomb
  */
@@ -96,7 +96,7 @@ export const isBomb = (weapon: string | undefined): weapon is ConcordatBombName 
   CONCORDAT_BOMBS.some((bomb) => bomb === weapon)
 
 /**
- * Reach of a battery of this level
+ * Battery reach at level
  * @param {number} level - Level
  * @return {number} - Tiles
  */
@@ -147,7 +147,7 @@ const gunRefusal = (
 }
 
 /**
- * Why a launch is refused, null when it flies
+ * Why a launch is refused
  * @param {ConcordatState} state - Game
  * @param {Extract<ConcordatIntent, { kind: 'launch' }>} intent - Launch
  * @return {string | null} - Reason

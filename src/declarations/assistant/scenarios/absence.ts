@@ -1,10 +1,10 @@
 /**
- * What Memora says while she walks a member through their absences
+ * Memora's absence walkthrough line
  * @type {Record<string, string>}
  */
 
 export const ABSENCE_SCENARIO_COPY = {
-  // Reply when a typed sentence opens the talk
+  // Reply when typed sentence opens talk
   openCreate: 'Avec plaisir, on la pose ensemble.',
   openEdit: 'Pas de souci, on la modifie ensemble.',
   openDelete: 'D’accord, on regarde ça ensemble.',

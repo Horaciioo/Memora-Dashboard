@@ -1,7 +1,7 @@
 /**
- * Level skin, a laurel worn for fifty levels
+ * Level skin
  * @typedef {Object} LevelSkin
- * @property {string} key - Skin key, read by skins.css
+ * @property {string} key - Skin key
  * @property {string} label - Display name
  * @property {number} from - First level wearing it
  */
@@ -28,7 +28,7 @@ export const LEVEL_SKINS: LevelSkin[] = [
   { key: 'legend', label: 'Légende', from: 351 },
 ]
 
-// Five frames per metal, one every ten levels
+// Five frames per metal
 export const LEVEL_FRAME = {
   span: 50,
   step: 10,

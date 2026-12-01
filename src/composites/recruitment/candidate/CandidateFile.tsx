@@ -38,7 +38,7 @@ import type {
 } from '@/types/organisation/recruitment'
 
 /**
- * Body of the open candidate: rail, then the tabs
+ * Open candidate body rail
  * @param {Object} props - Component props
  * @param {string} props.candidateId - Candidate identifier
  * @param {ActivityEntry[]} props.activity - Journal of the candidate
@@ -53,7 +53,7 @@ const CandidateBody = ({
 }: {
   candidateId: string
   activity: ActivityEntry[]
-  // Viewer is a recruiter or above, whatever the file allows now
+  // Viewer is a recruiter or above
   canManageFile: boolean
 }) => {
   const [tab, setTab] = useState(useSearchParams().get(CANDIDATE_TAB_PARAM) ?? 'overview')
@@ -62,7 +62,7 @@ const CandidateBody = ({
   const candidate = file.candidates.find((entry) => entry.id === candidateId)!
   const record = useCandidateRecord(candidate)
 
-  // Memora offers to update this candidate when the chat opens
+  // Memora offers candidate update on open
   usePageFocus(
     can.writeCandidates ? { kind: 'candidate', id: candidate.id, label: candidate.name } : null
   )
@@ -82,7 +82,7 @@ const CandidateBody = ({
   return (
     <div className={MEMBER_FILE.layout}>
       <CandidateBack label={CANDIDATE_COPY.back} href={back} />
-      {/* On a phone the rail belongs to the overview alone */}
+      {/* Phone rail overview only */}
       <div
         className={cn(MEMBER_FILE.railStack, tab !== 'overview' && 'hidden md:flex')}
         onContextMenu={
@@ -173,7 +173,7 @@ export const CandidateFile = ({
   const candidate = detail.candidates.find((entry) => entry.id === candidateId)
   const isLocked = !can.manage && detail.bannedIds.includes(candidate?.discordId ?? '')
 
-  // A barred file is changed by the responsables & above alone
+  // Barred file changed by managers
   const rights = isLocked ? { ...can, writeCandidates: false, canObserve: false } : can
 
   return (

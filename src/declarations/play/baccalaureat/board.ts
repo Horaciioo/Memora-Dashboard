@@ -51,7 +51,7 @@ export const BAC_BOARD_COPY = {
 } as const
 
 /**
- * Copy of the session page around the board
+ * Copy of session page board
  * @type {Record<string, string>}
  */
 
@@ -70,7 +70,7 @@ export const BAC_SESSION_COPY = {
 } as const
 
 /**
- * Feed lines, by kind
+ * Feed lines
  * @type {Record<string, string>}
  */
 

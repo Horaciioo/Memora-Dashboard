@@ -19,11 +19,11 @@ import type { RecruitmentStatusName } from '@/utils/constants/organisation/recru
 /**
  * Filters of the history
  * @typedef {Object} HistoryQuery
- * @property {string} search - Name, identifier or session name
+ * @property {string} search - Name
  * @property {boolean} bannedOnly - Keep the blacklisted identities
- * @property {string} outcomeId - Issue wanted, empty for all
- * @property {string} recruiterId - Recruiter wanted, empty for all
- * @property {string} status - Session phase wanted, empty for all
+ * @property {string} outcomeId - Issue wanted
+ * @property {string} recruiterId - Recruiter wanted
+ * @property {string} status - Session phase wanted
  * @property {number} page - Page index
  */
 
@@ -120,7 +120,7 @@ const readOptions = async (scope: AccessScope): Promise<HistoryOptions> => {
  * Blacklisted identities whose candidacy was purged
  * @param {AccessScope} scope - Perimeter
  * @param {string} text - Search term
- * @return {Promise<HistoryOrphan[]>} - Orphans, newest first
+ * @return {Promise<HistoryOrphan[]>} - Orphans
  */
 
 const readOrphans = async (scope: AccessScope, text: string): Promise<HistoryOrphan[]> => {
@@ -161,10 +161,10 @@ const readOrphans = async (scope: AccessScope, text: string): Promise<HistoryOrp
 }
 
 /**
- * Read one page of the sessions with the candidates that went through them
+ * Sessions page with candidates
  * @param {AccessScope} scope - Perimeter
  * @param {HistoryQuery} query - Filters & page
- * @return {Promise<HistoryPage>} - Sessions, with the options on the first page
+ * @return {Promise<HistoryPage>} - Sessions
  */
 
 export const readHistory = async (
@@ -230,7 +230,7 @@ export const readHistory = async (
     candidates: row.candidates.map((entry) => ({
       candidateId: entry.id,
       discordId: entry.discordId,
-      // Member first, else the name given at application
+      // Member first
       name: names.get(entry.discordId) ?? entry.displayName ?? entry.discordId,
       avatarUrl: portraits.get(entry.discordId) ?? null,
       outcome: entry.outcome ? { label: entry.outcome.name, accent: entry.outcome.accent } : null,

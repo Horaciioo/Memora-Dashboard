@@ -23,7 +23,7 @@ export interface TeamChatReactionsProps {
 }
 
 /**
- * Emoji left on a message, nothing when there are none
+ * Emoji left on a message
  * @param {TeamChatReactionsProps} props - Reactions props
  * @return {JSX.Element | null}
  */
@@ -63,7 +63,7 @@ export const TeamChatReactions = ({
 }
 
 /**
- * Floating bar over a hovered message, quick emoji then the full picker, like Discord
+ * Floating bar over a hovered message
  * @param {{ messageId: string, onReact: (messageId: string, emoji: string) => void }} props - Bar props
  * @return {JSX.Element}
  */

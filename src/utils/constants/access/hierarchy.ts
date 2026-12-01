@@ -35,7 +35,7 @@ export type MemberRoleName = (typeof MemberRoles)[keyof typeof MemberRoles]
 export const ADMIN_ROLES: MemberRoleName[] = [MemberRoles.Admin]
 
 /**
- * Roles reaching every creator, the new ones included
+ * Roles reaching every creator
  * @type {MemberRoleName[]}
  */
 
@@ -83,7 +83,7 @@ export const MemberStatuses = {
 export type MemberStatusName = (typeof MemberStatuses)[keyof typeof MemberStatuses]
 
 /**
- * Statuses of a member who is gone
+ * Statuses of a member who left
  * @type {MemberStatusName[]}
  */
 
@@ -94,7 +94,7 @@ export const GONE_MEMBER_STATUSES: MemberStatusName[] = [
 ]
 
 /**
- * Why a member left during their PIM
+ * Why a member left during PIM
  * @type {Record<string, string>}
  */
 

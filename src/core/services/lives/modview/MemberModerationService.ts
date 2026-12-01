@@ -7,7 +7,7 @@ import type { MemberLiveSummary, MemberModerationView } from '@/types/live/moder
 import { DAY_MS } from '@/utils/constants/time'
 
 /**
- * Moderation history of one member: time in the Mod View & gestures
+ * Member moderation history
  * @param {string} accountId - Member
  * @return {Promise<MemberModerationView | null>} - History
  */

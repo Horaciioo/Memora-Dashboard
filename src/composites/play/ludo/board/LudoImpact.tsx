@@ -18,7 +18,7 @@ export interface LudoImpactProps {
 }
 
 /**
- * Burst where a pawn is eaten, in the colour of the player who ate it
+ * Burst where a pawn is eaten
  * @param {LudoImpactProps} props - Strike
  * @return {JSX.Element | null}
  */

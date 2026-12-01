@@ -25,7 +25,7 @@ export const boardColumns = async (scope: WorkflowScopeName): Promise<BoardColum
 }
 
 /**
- * Compute the position of a card dropped inside a column
+ * Compute card position dropped in column
  * @param {Array<{ id: string, position: number }>} cards - Cards already in the column
  * @param {number} index - Drop index
  * @return {number} - New position

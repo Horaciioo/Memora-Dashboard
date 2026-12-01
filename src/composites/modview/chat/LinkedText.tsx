@@ -6,7 +6,7 @@ export interface LinkedTextProps {
 }
 
 /**
- * Text whose links open in a new tab
+ * Text links open new tab
  * @param {string} text - Words
  * @return {JSX.Element}
  */

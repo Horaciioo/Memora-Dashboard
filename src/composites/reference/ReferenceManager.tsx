@@ -37,7 +37,7 @@ export interface ReferenceManagerProps {
   fields: FieldDefinition[]
   initialRows: ReferenceRow[]
   canManage: boolean
-  // Admin may erase a creator with all their data
+  // Admin may erase creator data
   canErase?: boolean
 }
 
@@ -53,7 +53,7 @@ const CONTAINER = 'reference'
  * @param {FieldDefinition[]} fields - Field declarations
  * @param {ReferenceRow[]} initialRows - Rows resolved server-side
  * @param {boolean} canManage - Member may write
- * @param {boolean} [canErase] - Admin may erase a creator with their data
+ * @param {boolean} [canErase] - Admin may erase creator
  * @return {JSX.Element}
  */
 
@@ -75,7 +75,7 @@ export const ReferenceManager = ({
   const [isCreating, setCreating] = useState(false)
   const [pendingDeletion, setPendingDeletion] = useState<ReferenceRow | null>(null)
 
-  // A brand-new row has nothing to archive yet
+  // New row has nothing to archive
   const creationFields = fields.filter((field) => field.name !== 'archived')
 
   const { over, itemProps, containerProps } = useDragAndDrop((item, _container, index) => {
@@ -121,7 +121,7 @@ export const ReferenceManager = ({
         setEditing(row)
       },
     },
-    // A creator goes with everything of theirs, however much they are used
+    // Creator goes with all theirs
     section.key === 'creators'
       ? {
           id: 'delete',

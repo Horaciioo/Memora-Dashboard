@@ -13,7 +13,7 @@ export interface PageContext {
   id: string
 }
 
-// List page of each kind, its detail under it
+// List page of each kind
 const DETAIL_ROOTS: Record<AssistantEntityKind, string> = {
   member: ROUTES.members,
   task: ROUTES.tasks,
@@ -28,7 +28,7 @@ const DETAIL_ROOTS: Record<AssistantEntityKind, string> = {
 /**
  * Read the resource on screen
  * @param {string} pathname - Page on screen
- * @param {AssistantElement | null} [element] - Record the page declared, it wins over the address
+ * @param {AssistantElement | null} [element] - Record the page declared
  * @return {PageContext | null} - Resource or none
  */
 

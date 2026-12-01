@@ -35,7 +35,7 @@ const TRACK_INCLUDE = {
 type TrackRow = Prisma.LegacyTrackGetPayload<{ include: typeof TRACK_INCLUDE }>
 
 /**
- * Modules of a track with what each earned
+ * Track modules & what each earned
  * @param {TrackRow} row - Track row
  * @return {LegacyModuleView[]} - Modules in order
  */
@@ -90,7 +90,7 @@ const toDetail = (row: TrackRow): LegacyTrackDetail => {
 }
 
 /**
- * Read the function a track holder wears while it runs
+ * Read track holder function while runs
  * @param {string | null} trade - Trade the future Responsable leads
  * @return {Promise<string | null>} - Function identifier
  */
@@ -196,8 +196,7 @@ export const readTrack = async (id: string): Promise<LegacyTrackDetail> => {
 }
 
 /**
- * Open a track: a moderator, the trade they will lead, & the period they are released from
- * their events
+ * Open track with moderator & trade
  * @param {FormValues} values - Parsed body
  * @param {string} actorId - Who opens it
  * @return {Promise<LegacyTrackDetail>} - Track
@@ -263,7 +262,7 @@ export const openTrack = async (
     include: TRACK_INCLUDE,
   })
 
-  // Worn for as long as the track runs
+  // Worn while track runs
   const juniorId = await legacyFunctionId(trade.name)
   if (juniorId) {
     await prisma.accountFunction.upsert({
@@ -287,7 +286,7 @@ export const openTrack = async (
 }
 
 /**
- * Give the evaluator's note of one module
+ * Evaluator note of module
  * @param {string} trackId - Track identifier
  * @param {string} moduleKey - Module key
  * @param {number} score - Note out of the module maximum
@@ -370,7 +369,7 @@ const readTrackRow = async (id: string): Promise<TrackRow> => {
 }
 
 /**
- * Decide a running track. A success needs both thresholds & makes the member a Responsable
+ * Decide running track thresholds
  * @param {string} trackId - Track identifier
  * @param {LegacyStatusName} decision - Passed
  * @param {string} actorId - Administrator who decides

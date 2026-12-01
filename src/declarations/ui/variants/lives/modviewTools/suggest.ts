@@ -24,7 +24,7 @@ export const MODVIEW_SUGGEST = {
   watch: 'h-7 min-h-0 w-full',
   accept: 'h-7 min-h-0 w-full !text-[var(--color-success)]',
   refuse: 'h-7 min-h-0 w-full !text-[var(--color-danger)]',
-  // Chat around the message, as Twitch shows it
+  // Chat around the message
   thread:
     'flex max-h-64 flex-col overflow-y-auto rounded-[var(--radius-md)] bg-[var(--color-surface)] py-1',
   more: 'cursor-pointer px-3 py-1 text-left text-xs font-semibold text-[var(--twitch-muted)] hover:underline',

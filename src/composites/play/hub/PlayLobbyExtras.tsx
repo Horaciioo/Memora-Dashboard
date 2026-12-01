@@ -13,7 +13,7 @@ import { PlayBotKinds } from '@/utils/constants/games/play'
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Host seats bots from the seat picker, hidden while bots sleep
+ * Host seats bots from picker
  * @param {Object} props - Game
  * @param {string} props.sessionId - Game
  * @param {PlayGameName} props.game - Game kind

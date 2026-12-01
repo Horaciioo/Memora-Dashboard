@@ -22,7 +22,7 @@ const ROUTING_ANSWERS = [
 ]
 
 /**
- * First connection: one conversation with Memora, then the pages
+ * First connection with Memora
  * @return {JSX.Element}
  */
 
@@ -31,10 +31,10 @@ export const WelcomeFlow = () => {
   const { creator, socialFields, finishIntro } = useTour()
   const { run } = useMutation()
 
-  // Answers go to the account before the pages start
+  // Answers go to account first
   const save = useCallback(
     async (answers: IntakeAnswers) => {
-      // The colour answer only routed the talk, the mode itself is kept by the display preferences
+      // Colour answer routed talk only
       const kept = Object.fromEntries(
         Object.entries(answers).filter(([key]) => !ROUTING_ANSWERS.includes(key))
       )

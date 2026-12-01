@@ -17,7 +17,7 @@ export interface SimulationBannerProps {
 }
 
 /**
- * Simulated view reminder, unfolds above the role switch
+ * Simulated view reminder
  * @param {ViewContext} viewContext - View resolved server-side
  * @return {JSX.Element | null}
  */
@@ -34,7 +34,7 @@ export const SimulationBanner = ({ viewContext }: SimulationBannerProps) => {
   const home = available[available.length - 1]
   const isOpen = isSimulated(session) && view !== home
 
-  // Text outlives the fold while it closes
+  // Text outlives fold while closes
   if (isOpen && shown !== view) setShown(view)
 
   return (

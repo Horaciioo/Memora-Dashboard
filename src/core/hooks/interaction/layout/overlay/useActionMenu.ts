@@ -18,7 +18,7 @@ export interface ActionMenuHandlers {
 }
 
 /**
- * Options of an element reached by a click or a right click
+ * Options of clicked element
  * @param {MenuItem[]} items - Entries
  * @param {string} [title] - Label above the entries
  * @return {ActionMenuHandlers} - Handlers to spread on the element

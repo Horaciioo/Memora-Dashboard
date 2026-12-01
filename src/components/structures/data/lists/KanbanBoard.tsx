@@ -24,10 +24,10 @@ import { cn } from '@/utils/classnames'
  * @property {string} id - Column identifier
  * @property {string} label - Column label
  * @property {string | null} accent - Colour token
- * @property {number} [count] - Cards held, drawn after the label
+ * @property {number} [count] - Cards held
  * @property {WorkflowPhaseName} [phase] - Lifecycle bucket
- * @property {boolean} [entering] - Just revealed, grows in & pushes the others
- * @property {boolean} [leaving] - Being folded away, shrinks & lets the others spread
+ * @property {boolean} [entering] - Just revealed
+ * @property {boolean} [leaving] - Being folded away
  */
 
 export interface BoardColumn {
@@ -65,19 +65,19 @@ export interface KanbanBoardProps<T extends BoardItem> {
   canMove: boolean
   // Narrows which cards may be dragged
   canMoveItem?: (item: T) => boolean
-  // Washes each column & its cards in the column accent
+  // Washes column & cards in accent
   tintByColumn?: boolean
   // Ids of the selected cards
   selection?: string[]
-  // Cards that may join a selection, none when absent
+  // Cards that may join a selection
   canSelectItem?: (item: T) => boolean
   onToggle?: (item: T) => void
-  // Marquee result, additive when a modifier key was held
+  // Marquee result
   onSelectMany?: (ids: string[], additive: boolean) => void
 }
 
 /**
- * Column board whose cards move between columns by dragging
+ * Board whose cards move by dragging
  * @param {BoardColumn[]} columns - Columns in display order
  * @param {T[]} items - Cards
  * @param {(item: T) => ReactNode} renderCard - Card renderer
@@ -86,13 +86,13 @@ export interface KanbanBoardProps<T extends BoardItem> {
  * @param {(item: T) => MenuItem[]} [cardMenu] - Entries of the right click menu
  * @param {string} addLabel - Label of the creation row
  * @param {boolean} canCreate - Member may add a card
- * @param {(columnId: string) => void} onCreate - Called with the column the row sits under
+ * @param {(columnId: string) => void} onCreate - Column of the row
  * @param {boolean} canMove - Member may drag cards
  * @param {(item: T) => boolean} [canMoveItem] - Narrows which cards may be dragged
- * @param {boolean} [tintByColumn] - Washes columns & cards in the column accent
+ * @param {boolean} [tintByColumn] - Washes columns in accent
  * @param {string[]} [selection] - Ids of the selected cards
  * @param {(item: T) => boolean} [canSelectItem] - Cards that may join a selection
- * @param {(item: T) => void} [onToggle] - Adds or drops one card from the selection
+ * @param {(item: T) => void} [onToggle] - Adds or drops a card
  * @param {(ids: string[], additive: boolean) => void} [onSelectMany] - Marquee result
  * @return {JSX.Element}
  */
@@ -116,13 +116,13 @@ export const KanbanBoard = <T extends BoardItem>({
   onSelectMany,
 }: KanbanBoardProps<T>) => {
   const { contextMenu } = useMenu()
-  // Lanes folded on a phone, the first one open
+  // Lanes folded on a phone
   const [opened, setOpened] = useState<Set<string>>(
     () => new Set(columns[0] ? [columns[0].id] : [])
   )
   const isMobile = useIsMobileShell()
   const ChevronIcon = ICONS.expand
-  // A finger cannot drag a card across lanes, the menu moves it instead
+  // Finger cannot drag across lanes
   const isTouch = useMediaQuery(COARSE_POINTER_QUERY)
   const { over, itemProps, containerProps } = useDragAndDrop((item, container, index) =>
     onMove(item.id, container, index)
@@ -132,7 +132,7 @@ export const KanbanBoard = <T extends BoardItem>({
     onSelectMany?.(ids, additive)
   )
 
-  // A modifier key, or a selection under way, turns a click into a pick
+  // A modifier key
   const activate = (item: T, additive: boolean) => {
     if (onToggle && (canSelectItem?.(item) ?? true) && (additive || selection.length > 0))
       onToggle(item)

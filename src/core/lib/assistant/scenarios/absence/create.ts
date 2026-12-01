@@ -33,13 +33,13 @@ import { fillTemplate } from '@/utils/format/text/strings'
 const choicesOf = (choices: AbsenceChoice[]) =>
   choices.map(({ value, label }) => ({ value, label }))
 
-// Why a span cannot be taken, & the absence in the way
+// Why a span cannot be taken
 interface Verdict {
   reason: string
   clash?: MemberAbsence
 }
 
-// Another way, or give up
+// Another way
 const RETRY_CHOICES = [
   { value: 'again', label: COPY.periodOther },
   { value: 'stop', label: COPY.periodGiveUp },
@@ -57,7 +57,7 @@ export const startCreate: ScenarioStep = async () => ({
 })
 
 /**
- * Ask for the days, under a fresh write key
+ * Ask for the days
  * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Move asking the period
  */
@@ -79,12 +79,12 @@ export const askPeriod: ScenarioStep = async (context) => {
 }
 
 /**
- * Judge a span against the rules of the absence form
+ * Judge span against absence rules
  * @param {string} start - First ISO day
  * @param {string} end - Last ISO day
  * @param {string} today - ISO day
  * @param {MemberAbsence[]} others - Absences that still count
- * @return {Verdict | null} - Refusal, or nothing
+ * @return {Verdict | null} - Refusal
  */
 
 const judge = (
@@ -121,7 +121,7 @@ const judge = (
 }
 
 /**
- * The days come in, Memora checks them
+ * The days come in
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - "start/end"
  * @return {Promise<ScenarioMove>} - Next move
@@ -133,7 +133,7 @@ export const periodAnswer: ScenarioStep = async (context, answer) => {
   const verdict = judge(start, end, context.today, takingDays(absences, context.data.editId))
 
   if (verdict) {
-    // Moving the absence in the way only makes sense for a new one
+    // Absence in way only for new
     const { clash } = verdict
     const editThat =
       clash && context.data.mode !== 'edit'
@@ -150,7 +150,7 @@ export const periodAnswer: ScenarioStep = async (context, answer) => {
     range: absenceRange(start, end),
   })
 
-  // An edit needs nothing more, a new one asks for a reason
+  // An edit needs nothing more
   if (context.data.mode === 'edit') {
     return { say: [noted], next: 'saveEdit', thinking: true, data: kept }
   }
@@ -164,7 +164,7 @@ export const periodAnswer: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * The type is picked, Memora asks the theme
+ * The type is picked
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Type
  * @return {Promise<ScenarioMove>} - Move asking the theme
@@ -178,7 +178,7 @@ export const kindAnswer: ScenarioStep = async (context, answer) => ({
 })
 
 /**
- * The theme is picked, Memora asks for a reason
+ * The theme is picked
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Theme
  * @return {Promise<ScenarioMove>} - Move asking about a reason
@@ -197,7 +197,7 @@ export const themeAnswer: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * Another try, the clashing absence, or a stop
+ * Another try
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Choice
  * @return {Promise<ScenarioMove>} - Next move
@@ -214,7 +214,7 @@ export const retryAnswer: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * The member says if there is a reason
+ * Member says if reason
  * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Oui or non
  * @return {Promise<ScenarioMove>} - Next move
@@ -254,7 +254,7 @@ export const reasonText: ScenarioStep = async (context, answer) => {
 /**
  * Declare the absence
  * @param {ScenarioContext} context - Member & data
- * @return {Promise<ScenarioMove>} - Done, or why not
+ * @return {Promise<ScenarioMove>} - Done
  */
 
 export const saveCreate: ScenarioStep = async (context) => {

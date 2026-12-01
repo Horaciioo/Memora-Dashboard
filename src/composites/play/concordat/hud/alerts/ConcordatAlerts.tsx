@@ -9,7 +9,7 @@ import { CONCORDAT_HUD } from '@/declarations/ui/variants'
 import { ConcordatIntents } from '@/utils/constants/games/concordat'
 
 /**
- * Corps marching on me, the heaviest first
+ * Corps marching on me
  * @param {ConcordatClientState} client - Live game
  * @return {ConcordatClientState['corps']}
  */
@@ -27,7 +27,7 @@ export interface Inbound {
 }
 
 /**
- * Missiles on their way to my land, one per sender & kind with the nearest impact
+ * Missiles to my land
  * @param {ConcordatClientState} client - Live game
  * @return {Inbound[]}
  */
@@ -53,7 +53,7 @@ export interface ConcordatAlertsProps {
 }
 
 /**
- * Attacks against me: red edges & a flash, the cards live above the pill
+ * Attacks on me red edges
  * @param {ConcordatAlertsProps} props - Game
  * @return {JSX.Element | null}
  */
@@ -65,7 +65,7 @@ export const ConcordatAlerts = ({ client, act }: ConcordatAlertsProps) => {
   const incoming = incomingOf(client)
   const key = incoming.map((corps) => corps.owner).join(',')
 
-  // A new assailant flashes the screen once
+  // New assailant flashes screen once
   useEffect(() => {
     const owners = key ? key.split(',').map(Number) : []
     const fresh = owners.filter((owner) => !known.current.has(owner))
@@ -75,7 +75,7 @@ export const ConcordatAlerts = ({ client, act }: ConcordatAlertsProps) => {
     setFlash((value) => value + 1)
   }, [key])
 
-  // Shift + R sends the same share back at the heaviest assailant
+  // Shift plus R sends share back
   useEffect(() => {
     const onKey = (event: KeyboardEvent): void => {
       if (!event.shiftKey || event.key.toLowerCase() !== 'r' || !incoming.length) return

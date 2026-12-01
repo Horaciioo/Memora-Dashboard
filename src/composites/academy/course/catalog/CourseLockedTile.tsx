@@ -9,7 +9,7 @@ import { COURSE_CATALOG } from '@/declarations/ui/variants'
 const MARKS = [0, 1, 2]
 
 /**
- * A specialisation still hidden: nothing but question marks
+ * Hidden specialisation question marks
  * @param {Object} props - Track of the course
  * @return {JSX.Element}
  */

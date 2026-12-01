@@ -35,7 +35,7 @@ export const PROPERTY_SPACING = {
 export const EMPTY_VALUE = 'text-[var(--color-ink-subtle)] italic'
 
 /**
- * Mark of a value being edited, drawn outside its box so nothing moves
+ * Mark of a value being edited
  * @type {string}
  */
 

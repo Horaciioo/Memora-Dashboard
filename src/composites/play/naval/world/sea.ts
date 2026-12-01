@@ -3,9 +3,9 @@ import { fbm, pieceRng, valueNoise } from '@/composites/play/naval/world/noise'
 import type { Pen } from '@/composites/play/naval/world/pen'
 import type { NavalMapLook } from '@/declarations/play/naval/maps'
 
-// Squares of one swell of the depth noise
+// Squares of one depth noise swell
 const DEPTH_SCALE = 7
-// Pixels of one ripple of light on the bed
+// Pixels of one light ripple
 const RIPPLE_PX = 11
 // Wave crests per ten thousand pixels
 const CRESTS_PER_AREA = 5.5
@@ -13,7 +13,7 @@ const CRESTS_PER_AREA = 5.5
 /**
  * Hex colour as three channels
  * @param {string} hex - Colour
- * @return {number[]} - Red, green, blue
+ * @return {number[]} - Red
  */
 
 const channels = (hex: string): number[] => {
@@ -23,10 +23,9 @@ const channels = (hex: string): number[] => {
 }
 
 /**
- * Water bed, pixel by pixel: depth swells, lighter towards the coasts, light ripples,
- * worked out every few pixels on a large picture & stretched back
- * @param {Pen} pen - Pen, no transform
- * @param {Object} view - Board, its fit & the pixel step
+ * Water bed
+ * @param {Pen} pen - Pen
+ * @param {Object} view - Board
  * @return {void}
  */
 
@@ -82,9 +81,9 @@ export const paintBed = (
 }
 
 /**
- * Wave crests: short bright arcs scattered over the water, a dark trough under each
+ * Wave crest bright arcs
  * @param {Pen} pen - Pen in squares
- * @param {Object} view - Board, look & seed
+ * @param {Object} view - Board
  * @return {void}
  */
 
@@ -122,7 +121,7 @@ export const paintCrests = (
 /**
  * Soft shadows of passing clouds
  * @param {Pen} pen - Pen in squares
- * @param {Object} view - Board, look & seed
+ * @param {Object} view - Board
  * @return {void}
  */
 

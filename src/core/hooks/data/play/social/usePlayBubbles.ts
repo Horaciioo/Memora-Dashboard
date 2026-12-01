@@ -7,7 +7,7 @@ import type { PlayMessageView } from '@/types/games/play/chat'
 import { PlayMessageKinds } from '@/utils/constants/games/play'
 
 /**
- * Lines heard since mount, each kept a few seconds
+ * Lines heard since mount
  * @param {PlayMessageView[]} lines - Chat lines
  * @return {PlayMessageView[]} - Lines still shown
  */

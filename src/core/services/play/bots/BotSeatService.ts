@@ -17,7 +17,7 @@ import { PlayMessageKinds, PlayStatuses } from '@/utils/constants/games/play'
 import type { PlayBotKindName } from '@/utils/constants/games/play'
 
 /**
- * Bot account of a level & callsign, made once
+ * Bot account of a level & callsign
  * @param {Prisma.TransactionClient} tx - Transaction
  * @param {PlayBotKindName} level - Level
  * @param {number} index - Callsign index
@@ -45,7 +45,7 @@ const findOrCreateBot = async (
 }
 
 /**
- * Level asked, one allowed for the game
+ * Level asked
  * @param {LoadedSession} session - Game
  * @param {unknown} level - Asked level
  * @return {PlayBotKindName} - Level

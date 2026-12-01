@@ -4,12 +4,12 @@
  */
 
 export const NOTIFICATION_TOPICS = {
-  // One notification just written for one member
+  // Notification written for one member
   fresh: 'notifications:fresh',
 } as const
 
 /**
- * Event names written on the notification stream
+ * Event names on notification stream
  * @type {{ fresh: string }}
  */
 

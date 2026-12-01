@@ -9,11 +9,11 @@ import { conflict } from '@/core/lib/errors'
 import type { PermissionName } from '@/utils/constants/access/permissions'
 import { SECOND_MS } from '@/utils/constants/time'
 
-// Pictures kept, none when the account has not one
+// Pictures kept
 const avatarCache = new Map<string, { url: string | null; until: number }>()
 
 /**
- * Profile pictures of chatters, asked in batches & kept a day
+ * Profile pictures of chatters
  * @param {string} liveId - Live
  * @param {AccessScope} scope - Viewer's perimeter
  * @param {string} viewerId - Member
@@ -34,7 +34,7 @@ export const readLiveAvatars = async (
   const found = await requireChannelModerator(viewerId, live)
   if (!found) return {}
 
-  // Only what the cache lacks goes to Twitch
+  // Only uncached items go to Twitch
   const now = Date.now()
   const wanted = [...new Set(ids)].slice(0, LIVE_SETTINGS.avatarBatchMax)
   const missing = wanted.filter((id) => (avatarCache.get(id)?.until ?? 0) <= now)

@@ -9,7 +9,7 @@ import {
 import { readRange } from '@/declarations/play/shared/range'
 
 /**
- * Read a flat map of positive numbers
+ * Flat map of positive numbers
  * @param {unknown} value - Raw node
  * @param {string} path - Config path
  * @param {T} fallback - Defaults per key
@@ -89,7 +89,7 @@ export const GOLF_SETTINGS = {
     fallback: 1,
     min: 0,
   }),
-  // Par: tee to cup distance, in metres, up to which a hole is a par 2 then a par 3
+  // Par tee to cup metres range
   par: readNumbers(golf.par, 'play/golf.par', { shortTo: 12, mediumTo: 22 }),
   collisions: readBoolean(golf.collisions, { path: 'play/golf.collisions', fallback: true }),
   course: readString(golf.course, { path: 'play/golf.course', fallback: 'randomtown' }),
@@ -135,7 +135,7 @@ export const GOLF_SETTINGS = {
     groundBounce: 0.3,
     gridCell: 0.6,
   }),
-  // Cup: funnel edge, funnel width & drop, pit depth, lip rebound
+  // Cup funnel & pit sizes
   cup: readNumbers(golf.physics.cup, 'play/golf.physics.cup', {
     radius: 0.24,
     funnel: 0.1,
@@ -213,9 +213,9 @@ export const GOLF_SETTINGS = {
     }),
     teleport: readNumbers(powers.teleport, 'play/golf.powers.teleport', { cells: 50 }),
   },
-  // Ground squares, shared by the lawn grid & the teleporter reach
+  // Ground squares
   grid: readNumbers(golf.grid, 'play/golf.grid', { cell: 0.2 }),
-  // Chaos format, orbs & malus multipliers, powers held
+  // Chaos format
   chaos: readNumbers(golf.chaos, 'play/golf.chaos', { orbs: 4, malus: 2, hand: 5 }),
   // Powers held at once
   hand: readInteger(golf.hand, { path: 'play/golf.hand', fallback: 3, min: 1 }),

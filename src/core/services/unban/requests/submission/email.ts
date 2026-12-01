@@ -4,7 +4,7 @@ import { EMAIL_PATTERN, MAIL_LIMITS } from '@/utils/constants/platform/mail'
 import { UNBAN_FORM_FIELDS } from '@/utils/constants/live/unban'
 
 /**
- * Address the person typed to be written to, refused when it cannot be one
+ * Address typed to write to
  * @param {Record<string, unknown>} reserved - Reserved fields of the body
  * @return {string} - Clean address
  */

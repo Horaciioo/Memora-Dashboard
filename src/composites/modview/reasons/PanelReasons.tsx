@@ -10,7 +10,7 @@ import type { SanctionPanelView } from '@/types/live/sanctions'
 const PanelReasonsContext = createContext<ModReasonChoice[]>([])
 
 /**
- * Hands the panel reasons to every sanction box below
+ * Panel reasons to sanction boxes
  * @param {Object} props - Provider props
  * @param {SanctionPanelView | null} props.panel - Creator panel
  * @param {ReactNode} props.children - Mod View
@@ -31,7 +31,7 @@ export const PanelReasonsProvider = ({
 
 /**
  * Panel reasons of the live
- * @return {ModReasonChoice[]} - Choices, empty without a panel
+ * @return {ModReasonChoice[]} - Choices
  */
 
 export const usePanelReasons = (): ModReasonChoice[] => useContext(PanelReasonsContext)

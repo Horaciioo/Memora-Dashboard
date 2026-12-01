@@ -15,15 +15,15 @@ export interface LudoPhoneRowProps extends Omit<LudoPlatesProps, 'className'> {
   turns: number
   // Players without a socket
   away: Set<string>
-  // Die shown beside its holder, null when it lies elsewhere
+  // Die shown beside its holder
   die: ReactNode
   dieId: string | null
-  // Pawns needed to win, told between the two top players
+  // Pawns needed to win
   goal?: number
 }
 
 /**
- * Players along one edge of the phone board, each on the side of their colour
+ * Phone board edge players
  * @param {LudoPhoneRowProps} props - Players & edge
  * @return {JSX.Element}
  */
@@ -45,7 +45,7 @@ export const LudoPhoneRow = ({
   goal,
 }: LudoPhoneRowProps) => {
   const corners: readonly number[] = LUDO_PHONE_ROWS[edge]
-  // Left of the middle first, the rest against the right edge
+  // Left of the middle first
   const half = Math.ceil(corners.length / 2)
   const seatAt = (screen: number) =>
     seats.find((seat) => (seat.corner + turns) % map.corners === screen)

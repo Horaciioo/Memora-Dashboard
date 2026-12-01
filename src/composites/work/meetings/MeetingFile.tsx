@@ -49,11 +49,11 @@ export interface MeetingFileProps {
 }
 
 /**
- * One written axis of a meeting's content
+ * Written meeting content axis
  * @typedef {Object} ContentAxis
  * @property {string} name - Field carrying the axis
  * @property {string} title - Axis heading
- * @property {string} empty - Line shown while the axis stays blank
+ * @property {string} empty - Line shown while axis blank
  */
 
 interface ContentAxis {
@@ -75,7 +75,7 @@ const CLOSING_AXES: ContentAxis[] = [
 ]
 
 /**
- * Tabs of one meeting file — an overview edited in place
+ * Meeting file overview tabs
  * @param {MeetingDetail} detail - File resolved server-side
  * @param {FieldDefinition[]} meetingFields - Declarations of the meeting form
  * @param {FieldDefinition[]} topicFields - Declarations of the topic form

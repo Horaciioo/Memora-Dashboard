@@ -15,7 +15,7 @@ import { formatBytes, formatNumber, formatPercent } from '@/utils/format/numbers
 export const metadata: Metadata = { title: SYSTEM_COPY.healthTitle }
 
 /**
- * How Memora is doing at this very moment
+ * How Memora is doing now
  * @return {Promise<JSX.Element>} - Health page
  */
 

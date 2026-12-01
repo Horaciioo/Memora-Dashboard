@@ -19,7 +19,7 @@ import { scopedWhere } from '@/core/services/auth/ScopeService'
  * @typedef {Object} SubjectState
  * @property {ConfigSubject} subject - Subject key
  * @property {boolean} enabled - Turned on in the configuration
- * @property {boolean} required - The environment refuses to boot without it
+ * @property {boolean} required - Environment refuses boot without it
  * @property {ProbeResult | null} probe - Last probe of that subject
  */
 
@@ -51,7 +51,7 @@ export interface RuntimeReport {
 }
 
 /**
- * Read one subject off a runtime report
+ * Read subject from runtime report
  * @param {RuntimeReport} report - Runtime report
  * @param {ConfigSubject} subject - Subject key
  * @return {SubjectState} - Subject state
@@ -87,7 +87,7 @@ export const readRuntimeReport = (): RuntimeReport => {
 
   const subjects = CONFIG_SUBJECTS.map((subject) => ({
     subject,
-    // A container that never loaded reports every subject as off
+    // Unloaded container reports subjects off
     enabled: container?.isLoaded() ? container.config.isEnabled(subject) : false,
     required: manifest.required.includes(subject),
     probe: probes.find((probe) => probe.name === subject) ?? null,

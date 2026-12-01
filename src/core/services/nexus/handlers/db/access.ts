@@ -19,7 +19,7 @@ export type Row = Record<string, unknown>
 export type DbClient = Prisma.TransactionClient | typeof prisma
 
 /**
- * Prisma delegate as the console uses it
+ * Prisma delegate for console
  * @typedef {Object} Delegate
  */
 
@@ -34,7 +34,7 @@ export interface Delegate {
 }
 
 /**
- * One exposed entity, ready to query
+ * One exposed entity
  * @typedef {Object} EntityHandle
  * @property {string} key - camelCase key
  * @property {EntityEntry} entry - Inventory decision
@@ -76,7 +76,7 @@ export const delegateOf = (client: DbClient, key: string): Delegate => {
 /**
  * Entity prepared for a command
  * @param {string} key - camelCase key
- * @return {EntityHandle} - Handle, throws when hidden
+ * @return {EntityHandle} - Handle
  */
 
 export const entityOf = (key: string): EntityHandle => {
@@ -136,7 +136,7 @@ export const idValue = (handle: EntityHandle, raw: string): string | number | bi
 }
 
 /**
- * Refuse a change the entity does not allow
+ * Refuse change entity does not allow
  * @param {EntityHandle} handle - Entity
  * @param {boolean} force - Seeded override
  * @return {void} - Throws when refused
@@ -154,9 +154,9 @@ export const assertWritable = (handle: EntityHandle, force: boolean): void => {
 }
 
 /**
- * Row as the screen & the audit may see it
+ * Row as screen & audit see
  * @param {Row} row - Raw row
- * @return {Row} - Bigint as text, dates as ISO
+ * @return {Row} - Bigint as text
  */
 
 export const plain = (row: Row): Row =>

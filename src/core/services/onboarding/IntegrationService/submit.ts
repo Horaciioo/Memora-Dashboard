@@ -46,7 +46,7 @@ const claimSeat = async (invite: LiveInvite): Promise<void> => {
 }
 
 /**
- * Turn the social answers into the rows a member keeps
+ * Social answers as kept rows
  * @param {FormValues} values - Parsed body
  * @return {Promise<Prisma.SocialLinkCreateWithoutAccountInput[]>} - Rows to create
  */
@@ -77,7 +77,7 @@ const buildSocialLinks = async (
 }
 
 /**
- * Turn the sensitive answers into the rows a member may erase
+ * Sensitive answers as erasable rows
  * @param {FormValues} values - Parsed body
  * @return {Prisma.AccountConstraintCreateWithoutAccountInput[]} - Rows to create
  */
@@ -93,7 +93,7 @@ const buildConstraints = (
   })
 
 /**
- * Keep a preference only when it names a declared option
+ * Keep preference naming declared option
  * @param {FormValues} values - Parsed body
  * @param {string} name - Field name
  * @param {{ has: (key: string) => boolean }} registry - Registry the value must belong to
@@ -111,11 +111,11 @@ const readPreference = (
 }
 
 /**
- * What a submitted form hands back to the page
+ * What submitted form hands back
  * @typedef {Object} IntegrationOutcome
  * @property {string | null} accountId - Account opened
  * @property {string} displayName - Name the person gave themselves
- * @property {boolean} awaitsApproval - Account held until a responsable validates it
+ * @property {boolean} awaitsApproval - Account held until validated
  */
 
 export interface IntegrationOutcome {
@@ -125,7 +125,7 @@ export interface IntegrationOutcome {
 }
 
 /**
- * Confirm an admitted file: the answers land on the pre-generated account
+ * Confirm admitted file on pre-generated account
  * @param {IntegrationClaimView} claim - Identity resolved by Discord
  * @param {IntegrationAdmission} admission - Seat waiting for this identity
  * @param {{ id: string, functionId: string, startsAt: Date }} session - Promotion
@@ -192,7 +192,7 @@ const confirmAdmission = async (
     }),
   ])
 
-  // The last form back launches the promotion
+  // Last form back launches promotion
   await afterIntegration(admission.juniorId)
 
   return { accountId: admission.accountId, displayName, awaitsApproval: false }
@@ -236,7 +236,7 @@ export const submitIntegration = async (
 
   let isSeated = false
   try {
-    // The seat is taken before anything is written
+    // Seat taken before anything written
     await claimSeat(invite)
     isSeated = true
 
@@ -281,12 +281,12 @@ const fileIntegration = async ({
   displayName: string
   dispositifId: string | null
 }): Promise<IntegrationOutcome> => {
-  // An admitted candidate confirms the file the recruitment pre-generated
+  // Admitted candidate confirms pre-generated file
   if (claim.admission && invite.session && dispositifId) {
     return confirmAdmission(claim, claim.admission, invite.session, dispositifId, values)
   }
 
-  // A mode that opens no account keeps the answers on the claim alone
+  // No-account mode keeps claim answers
   if (!mode.createsAccount) {
     await prisma.integrationClaim.update({
       where: { id: claim.id },
@@ -319,7 +319,7 @@ const fileIntegration = async ({
         colorVision: readFlag(values, 'hasColorVision')
           ? readPreference(values, 'colorVision', COLOR_VISION_REGISTRY)
           : null,
-        // The arrival date is the day the form was sent
+        // Arrival date is day form sent
         joinedAt: invite.createdAt,
         role: MemberRoles.Moderateur,
         status: mode.awaitsApproval ? MemberStatuses.Pending : MemberStatuses.Academy,
@@ -337,7 +337,7 @@ const fileIntegration = async ({
       data: { submittedAt: new Date(), accountId: account.id },
     })
 
-    // The academy mode also opens the junior file & its timeline
+    // Academy mode opens junior file
     if (mode.enrolsAcademy && invite.session && dispositifId) {
       await tx.academyJunior.create({
         data: {

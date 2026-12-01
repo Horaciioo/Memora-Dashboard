@@ -15,7 +15,7 @@ export interface StopGoHitCueProps {
 }
 
 /**
- * Sign naming the malus my car just took
+ * Malus sign my car took
  * @param {StopGoHitCueProps} props - My malus in play
  * @return {JSX.Element | null} - Nothing until a new malus lands
  */

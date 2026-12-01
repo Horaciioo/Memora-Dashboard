@@ -10,8 +10,8 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 const STALE_MS = 30000
 
 /**
- * Play level of every player by account, shared by all portraits
- * @return {Record<string, number>} - Level by account, empty while loading
+ * Play level of players by account
+ * @return {Record<string, number>} - Level by account
  */
 
 export const usePlayLevels = (): Record<string, number> => {

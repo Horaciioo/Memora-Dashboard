@@ -11,7 +11,7 @@ export const GET = createProtectedRoute({
     const canFollow = access.isResponsable || access.isAdmin
     const referentId = query.get('referent') ?? session.id
 
-    // Another referent's file is read by a responsable only
+    // Referent's file read by responsable only
     if (referentId !== session.id && !canFollow) throw forbidden()
 
     return {

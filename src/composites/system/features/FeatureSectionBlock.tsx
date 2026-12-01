@@ -20,7 +20,7 @@ export interface FeatureSectionBlockProps {
 
 /**
  * One category of the console
- * @param {FeatureSectionBlockProps} props - Section, its roots & handlers
+ * @param {FeatureSectionBlockProps} props - Section
  * @return {JSX.Element}
  */
 

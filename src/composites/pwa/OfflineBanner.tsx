@@ -6,7 +6,7 @@ import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PWA_STYLES } from '@/declarations/ui/variants'
 
 /**
- * Strip shown while the network is gone
+ * Strip while offline
  * @return {JSX.Element | null}
  */
 

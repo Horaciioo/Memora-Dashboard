@@ -24,7 +24,7 @@ interface PlayStatsPageProps {
 }
 
 /**
- * Own progression, one ribbon & box per topic
+ * Own progression
  * @param {PlayStatsPageProps} props - Query with the game slug
  * @return {Promise<JSX.Element>} - Stats page
  */
@@ -34,7 +34,7 @@ export default async function PlayStatsPage({ searchParams }: PlayStatsPageProps
   const query = await searchParams
   const asked = typeof query.game === 'string' ? playGameOfSlug(query.game) : null
   const profile = await readPlayProfile(session.id)
-  // No game asked: every game together
+  // No game asked all games together
   const entry = profile.games.find((item) => item.game === asked)
   const game = entry ? asked : null
   const totals = entry ?? profile.global

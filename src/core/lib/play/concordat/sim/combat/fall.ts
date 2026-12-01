@@ -7,7 +7,7 @@ import { ConcordatPowers } from '@/utils/constants/games/concordat'
 const { sim } = CONCORDAT
 
 /**
- * Corps removed, the guard against it goes home
+ * Corps removed
  * @param {ConcordatState} state - Game
  * @param {ConcordatCorps} corps - Corps
  * @return {void}
@@ -18,7 +18,7 @@ export const drop = (state: ConcordatState, corps: ConcordatCorps): void => {
   state.corps = state.corps.filter((other) => other !== corps)
 }
 
-// Spoils of a fallen nation, paid to whoever took its last tile
+// Spoils of a fallen nation
 const payKiller = (
   state: ConcordatState,
   fallen: ConcordatPlayerState,
@@ -30,7 +30,7 @@ const payKiller = (
   killer.gold += gold
   killer.troops = Math.min(troopCap(killer) * 1.1, killer.troops + troopCap(killer) * troopShare)
   fallen.gold = 0
-  // The gold taken rides in the tile slot of the line
+  // Gold taken rides in tile slot
   emit(state, {
     tick: state.tick,
     kind: 'eliminated',
@@ -41,10 +41,10 @@ const payKiller = (
 }
 
 /**
- * A nation without land falls, its last taker collects the spoils
+ * A nation without land falls
  * @param {ConcordatState} state - Game
  * @param {ConcordatPlayerState} fallen - Nation
- * @param {number} killerId - Player who took the last tile, zero for none
+ * @param {number} killerId - Player who took the last tile
  * @return {void}
  */
 

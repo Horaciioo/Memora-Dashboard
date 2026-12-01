@@ -10,7 +10,7 @@ import type { PlayGameName } from '@/utils/constants/games/play'
  * Play sound store
  * @typedef {Object} PlaySoundStore
  * @property {boolean} isMuted - Sound cut
- * @property {number} master - Global level, zero to one
+ * @property {number} master - Global level
  * @property {Partial<Record<PlayGameName, number>>} games - Levels set game by game
  * @property {() => void} toggle - Cut or restore
  * @property {(volume: number) => void} setMaster - Global level
@@ -32,7 +32,7 @@ interface PlaySoundStore {
 const clamp = (volume: number): number => Math.min(1, Math.max(0, volume))
 
 /**
- * Level of a game, its own or the global one
+ * Level of a game
  * @param {Pick<PlaySoundStore, 'master' | 'games'>} state - Store
  * @param {PlayGameName} game - Game
  * @return {number} - Zero to one
@@ -61,7 +61,7 @@ export const usePlaySoundStore = create<PlaySoundStore>()(
           return { games }
         }),
     }),
-    // Version 1 left the single old level behind
+    // Version 1 left old single level
     {
       name: 'play-sound',
       version: 1,
@@ -71,9 +71,9 @@ export const usePlaySoundStore = create<PlaySoundStore>()(
 )
 
 /**
- * Level to play a game at, none while muted
+ * Level to play a game at
  * @param {PlayGameName} game - Game
- * @return {number} - Zero to one, zero when muted
+ * @return {number} - Zero to one
  */
 
 export const playLevelOf = (game: PlayGameName): number => {

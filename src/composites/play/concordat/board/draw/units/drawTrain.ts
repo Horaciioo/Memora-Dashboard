@@ -4,12 +4,12 @@ import { CONCORDAT_ART } from '@/declarations/play/concordat/art'
 const { rails, train } = CONCORDAT_ART
 
 /**
- * Flat train in the colour of its nation: a few plain cars sized on the rail, never grown by the zoom
+ * Flat train in nation colour
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {number} x - Centre in pixels
  * @param {number} y - Centre in pixels
  * @param {number} scale - Screen pixels of a map tile
- * @param {number} angle - Heading in radians, zero looks right
+ * @param {number} angle - Heading in radians
  * @param {readonly number[]} color - Nation colour
  * @return {void}
  */
@@ -27,7 +27,7 @@ export const drawTrain = (
   const length = width * train.length
   const gap = width * train.gap
   const total = train.cars * length + (train.cars - 1) * gap
-  // Rails run along an axis, so the heading snaps to one
+  // Rails run along an axis
   const heading = Math.round(angle / (Math.PI / 2)) * (Math.PI / 2)
 
   context.save()
@@ -37,7 +37,7 @@ export const drawTrain = (
   context.strokeStyle = rgbText(color.map((value) => Math.round(value * rails.shade)))
   for (let index = 0; index < train.cars; index++) {
     const at = -total / 2 + index * (length + gap)
-    // The engine leads, the cars behind are paler
+    // The engine leads
     context.fillStyle = rgbText(
       index === train.cars - 1
         ? color

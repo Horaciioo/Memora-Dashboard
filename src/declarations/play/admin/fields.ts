@@ -20,7 +20,7 @@ const GAME_FIELD: FieldDefinition = {
   options: toOptions(PLAY_GAMES),
 }
 
-// Global line first, then each game
+// Global line first
 const TARGET_FIELD: FieldDefinition = {
   ...GAME_FIELD,
   label: PLAY_MEMBER_COPY.targetField,

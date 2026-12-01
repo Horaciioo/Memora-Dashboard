@@ -29,7 +29,7 @@ export interface ChatRoleBadge {
 }
 
 /**
- * Badge of each role that carries one
+ * Badge of each role
  * @type {Record<string, ChatRoleBadge>}
  */
 

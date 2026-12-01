@@ -21,7 +21,7 @@ export const EMPTY_STATE_STYLES = {
 export const ADD_ROW_STYLES = {
   base: 'flex w-full items-center justify-center gap-2 border border-dashed border-[var(--color-border-strong)] text-sm font-medium text-[var(--color-ink-subtle)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-ink)] disabled:pointer-events-none disabled:opacity-50',
   row: 'rounded-[var(--radius-md)] px-4 py-3',
-  // Same radius, padding & min height as the card it sits beside
+  // Same radius
   tiles: {
     session: 'min-h-28 flex-col rounded-[var(--radius-xl)] p-5',
     candidate: 'min-h-18 flex-col rounded-[var(--radius-lg)] p-4',

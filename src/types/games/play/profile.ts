@@ -15,7 +15,7 @@ export interface PlayLevelView {
 }
 
 /**
- * Totals of one game or of all
+ * Totals of one game or all
  * @typedef {Object} PlayTotalsView
  */
 
@@ -55,7 +55,7 @@ export interface PlayProfileView {
   ban: { since: string; reason: string | null } | null
   // Trophy keys on the showcase
   pins: string[]
-  // Day each trophy was won, by key
+  // Day each trophy was won
   wonAt: Record<string, string>
   games: (PlayTileTotals & {
     game: PlayGameName
@@ -67,9 +67,9 @@ export interface PlayProfileView {
 }
 
 /**
- * One personal event of Play shown in the bell
+ * Personal Play bell event
  * @typedef {Object} PlayActivityView
- * @property {string} ref - Game, trophy or quest slot it speaks about
+ * @property {string} ref - Game
  */
 
 export interface PlayActivityView {
@@ -102,7 +102,7 @@ export interface PlayLeader {
  * One record on a player sheet
  * @typedef {Object} PlayRecordView
  * @property {string} key - Stable key
- * @property {PlayGameName | null} game - Game, null when global
+ * @property {PlayGameName | null} game - Game
  * @property {string} label - What it measures
  * @property {string} value - Written value
  */
@@ -115,7 +115,7 @@ export interface PlayRecordView {
 }
 
 /**
- * What a player sheet shows beyond the level & the figures
+ * Player sheet beyond level & figures
  * @typedef {Object} PlaySheetView
  */
 
@@ -125,12 +125,12 @@ export interface PlaySheetView {
   records: PlayRecordView[]
   recent: PlayHistoryEntry[]
   lastSeenAt: string | null
-  // Table the player sits at right now
+  // Table the player sits at now
   presence: PlayPresence | null
 }
 
 /**
- * Player card: portrait, level, figures & last games
+ * Player card with portrait & figures
  * @typedef {Object} PlayCardView
  */
 

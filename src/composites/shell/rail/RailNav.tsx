@@ -34,19 +34,19 @@ export interface RailNavProps {
   isTouring: boolean
   live: ViewContext['live']
   mentions: ViewContext['mentions']
-  // One section only, both when absent
+  // One section only
   section?: RailSection
   onOpenPrivate?: () => void
   onBack?: () => void
 }
 
 /**
- * Destinations of the rail, grouped & foldable
+ * Destinations of the rail
  * @param {ReturnType<typeof visibleNavGroups>} groups - Groups to draw
  * @param {boolean} isCompact - Rail is folded to its glyphs
  * @param {boolean} isTouring - First visit tour is running
- * @param {ViewContext['live']} live - Open live, lights its entry
- * @param {ViewContext['mentions']} mentions - Unseen mentions, counted on their page
+ * @param {ViewContext['live']} live - Open live
+ * @param {ViewContext['mentions']} mentions - Unseen mentions
  * @param {RailSection} [section] - Private pages replace the destinations
  * @param {() => void} [onOpenPrivate] - Private entry chosen
  * @param {() => void} [onBack] - Leave the private pages
@@ -64,16 +64,16 @@ export const RailNav = ({
   onBack,
 }: RailNavProps) => {
   const pathname = usePathname()
-  // Bubbles beside the pages never open on a phone
+  // Bubbles beside pages hidden on phone
   const isMobile = useIsMobileShell()
   const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(new Set())
   const ChevronIcon = ICONS.expand
   const BackIcon = ICONS.back
-  // Live entry, light runs until opened
+  // Live entry
   const [openedLive, setOpenedLive] = useState(false)
   const [liveAnchor, setLiveAnchor] = useState<HTMLElement | null>(null)
 
-  // Branches the visitor opened or shut by hand, the rest follow the page
+  // Branches opened or shut by hand
   const [branchOverrides, setBranchOverrides] = useState<Record<string, boolean>>({})
   const setBranchOpen = (href: string, isOpen: boolean) =>
     setBranchOverrides((current) => ({ ...current, [href]: isOpen }))
@@ -81,9 +81,9 @@ export const RailNav = ({
   const toggleGroup = (label: string) =>
     setCollapsedGroups((current) => withToggled(current, label))
 
-  // One lit entry at a time: deepest destination, favorites only when nothing else matches
+  // One lit entry deepest destination
   const reaches = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
-  // Lives on air: Lives opens their creator, each Mod View hangs beneath
+  // Lives on air open creator
   const onAir = live?.lives.filter((entry) => entry.status === LiveStatuses.Live) ?? []
 
   const current = groups
@@ -120,15 +120,15 @@ export const RailNav = ({
             <div className="fold" data-open={!isGroupCollapsed} inert={isGroupCollapsed}>
               <div className={LEFT_SIDEBAR.navGroupItems}>
                 {group.items.map((item) => {
-                  // A creator is on air: the glyph turns into the live dot
+                  // On-air creator turns live dot
                   const isOnAir = Boolean(item.onLive) && live?.status === LiveStatuses.Live
                   const Icon = railIcon(isOnAir ? 'liveDot' : item.icon)
-                  // A destination hands the light to its open sub page
+                  // Destination hands light to sub page
                   const isActive = isFavorite
                     ? !current && reaches(item.href)
                     : item.href === current && (pathname === item.href || isCompact)
                   const isLit = Boolean(item.onLive && live) && !openedLive && !isActive
-                  // Unfolds its pages, never a destination of its own
+                  // Unfolds its pages
                   const isBranching = Boolean(item.children) && !isCompact
                   const isBranchOpen = branchOverrides[item.href] ?? reaches(item.href)
                   const target =
@@ -224,7 +224,7 @@ export const RailNav = ({
                           )}
                         </Link>
                       )}
-                      {/* Starred pages repeat destinations, one trail is enough */}
+                      {/* Starred pages repeat destinations */}
                       {isBranching && !isFavorite && item.children && (
                         <RailBranches isOpen={isBranchOpen} pages={item.children} />
                       )}
@@ -261,7 +261,7 @@ export const RailNav = ({
         <RailSlides index={section === 'private' ? 1 : 0} panes={[destinations, privatePane]} />
       )}
 
-      {/* Out of the folds, which clip */}
+      {/* Out of the folds */}
       {!isMobile &&
         live?.unseenStart &&
         liveAnchor &&

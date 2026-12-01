@@ -31,7 +31,7 @@ export interface MemberAdminTabProps {
   roleSection?: ReactNode
 }
 
-// Copy of the confirmation behind each gesture
+// Copy of confirmation per gesture
 const CONFIRMS: Record<Gesture, { title: string; description: string }> = {
   freeze: {
     title: MEMBER_ADMIN_COPY.freezeConfirmTitle,
@@ -49,7 +49,7 @@ const CONFIRMS: Record<Gesture, { title: string; description: string }> = {
 }
 
 /**
- * Heavy gestures on a moderator: let go, freeze, erase. Each one lands in the base at once
+ * Heavy moderator gestures
  * @param {MemberAdmin} admin - Gestures & state
  * @param {(kind: DepartureKindName) => Promise<boolean>} onDepart - Let them go
  * @param {(body: string) => void} onShowMessage - Open the departure message

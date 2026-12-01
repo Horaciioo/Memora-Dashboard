@@ -36,9 +36,9 @@ type ListTab = 'messages' | 'sanctions'
 export interface ViewerCardProps {
   chatter: Chatter
   messages: ChatMessage[]
-  // Sanctions the viewer got on this live
+  // Sanctions viewer got on live
   liveSanctions: number
-  // Acts aimed at the viewer on this live, any kind, a change reloads their record
+  // Acts aimed at viewer on live
   actCount?: number
   gate: GateCheck
   onAct: ActRunner
@@ -47,9 +47,9 @@ export interface ViewerCardProps {
   onWatch: () => void
   // Viewer card on Twitch's mod view
   twitchUrl?: string | null
-  // Sits in the right column instead of over the stage
+  // Right column not over stage
   isDocked?: boolean
-  // Width of the docked column, in pixels
+  // Width of the docked column
   width?: number
   // Dossier of a real live
   dossier?: {
@@ -61,7 +61,7 @@ export interface ViewerCardProps {
 }
 
 /**
- * One viewer: their Twitch, two figures, where they stand, what they said & the gestures
+ * Viewer Twitch figures & gestures
  * @param {ViewerCardProps} props - Card props
  * @return {JSX.Element}
  */
@@ -91,7 +91,7 @@ export const ViewerCard = ({
   const queryClient = useQueryClient()
   const seenActs = useRef(actCount)
 
-  // A gesture from anyone lands in the record at once
+  // Any gesture lands in record now
   useEffect(() => {
     if (!liveId || seenActs.current === actCount) return
     seenActs.current = actCount
@@ -116,7 +116,7 @@ export const ViewerCard = ({
     </>
   )
 
-  // Notes need a real live to hang on
+  // Notes need real live
   const tabs: { key: ViewerTab; label: string }[] = [
     { key: 'sanctions', label: MODVIEW_USER_COPY.tabSanctions },
     ...(dossier

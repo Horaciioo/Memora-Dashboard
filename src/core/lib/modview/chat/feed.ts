@@ -52,7 +52,7 @@ export const blankModView = (input: {
 })
 
 /**
- * Drop chat lines a burst pushes off screen
+ * Drop chat lines pushed off screen
  * @param {SceneEvent[]} events - Burst
  * @param {number} [kept] - Lines kept
  * @return {SceneEvent[]} - Burst shed
@@ -106,7 +106,7 @@ export const applySceneBatch = (
 }
 
 /**
- * Events of the batches past a flush
+ * Events of batches past flush
  * @param {FeedBatch[]} batches - Batches received
  * @param {number} afterSeq - Last flush applied
  * @return {{ events: SceneEvent[], seq: number }} - Events & flush reached

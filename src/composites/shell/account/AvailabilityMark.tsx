@@ -3,7 +3,7 @@ import type { AvailabilityName } from '@/utils/constants/organisation/availabili
 import { Availabilities } from '@/utils/constants/organisation/availability'
 
 /**
- * Shape of an availability: full, empty or barred
+ * Full availability shape
  * @param {Object} props - Mark
  * @param {AvailabilityName} props.value - Availability
  * @param {string} [props.className] - Size

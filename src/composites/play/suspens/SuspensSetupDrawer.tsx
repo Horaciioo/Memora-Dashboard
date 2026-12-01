@@ -15,7 +15,7 @@ import { PlayGames } from '@/utils/constants/games/play'
 const TABS = [{ value: 'rules', label: SUSPENS_SETUP_COPY.tabRules, icon: 'playRules' as const }]
 
 /**
- * Time of a turn & of the word choice, picked before a Suspens game opens
+ * Turn & word choice time
  * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */

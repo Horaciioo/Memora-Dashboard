@@ -32,7 +32,7 @@ export interface PushSettingsState {
 }
 
 /**
- * Drive the push settings, each gesture settling on screen first
+ * Drive the push settings
  * @param {PushSettingsView} initial - Settings resolved server-side
  * @return {PushSettingsState} - State & gestures
  */

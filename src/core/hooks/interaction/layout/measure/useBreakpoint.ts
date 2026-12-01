@@ -18,12 +18,12 @@ export const useMediaQuery = (query: string): boolean =>
       return () => mql.removeEventListener('change', onChange)
     },
     () => window.matchMedia(query).matches,
-    // Server & first paint assume the wide layout
+    // Server & first paint assume wide
     () => false
   )
 
 /**
- * True while the mobile shell (top bar, nav pill) is the one on screen
+ * True while mobile shell on screen
  * @return {boolean} - Mobile shell active
  */
 

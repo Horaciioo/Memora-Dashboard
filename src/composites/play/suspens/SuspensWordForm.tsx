@@ -8,13 +8,13 @@ import { usePlayAct } from '@/core/hooks/data/play/usePlayAct'
 import { SUSPENS_BOARD } from '@/declarations/ui/variants'
 
 /**
- * Field of one word sent to the table: the secret word of the setter, or a guess of the whole word
+ * Field secret word of setter
  * @param {Object} props - Form
  * @param {string} props.sessionId - Game
  * @param {'pick' | 'word'} props.type - Move sent
  * @param {string} props.placeholder - Field label
  * @param {string} props.submit - Button label
- * @param {string} [props.draw] - Label of the second button, which lets the game draw the word
+ * @param {string} [props.draw] - Label of the second button
  * @return {JSX.Element}
  */
 

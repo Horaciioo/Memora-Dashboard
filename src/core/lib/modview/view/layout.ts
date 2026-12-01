@@ -6,7 +6,7 @@ import type { ModViewWindow } from '@/types/live/modview'
  * @property {ModViewWindow} id - Window
  * @property {number} weight - Share of the column height
  * @property {boolean} isFolded - Reduced to its heading
- * @property {boolean} [isBeside] - Shares the row of the window above
+ * @property {boolean} [isBeside] - Shares row of window above
  */
 
 export interface LayoutWindow {
@@ -17,7 +17,7 @@ export interface LayoutWindow {
 }
 
 /**
- * Starting column: a window, or windows side by side
+ * Starting column window
  * @typedef {(ModViewWindow | ModViewWindow[])[]} ColumnSpec
  */
 
@@ -28,7 +28,7 @@ export type ColumnSpec = (ModViewWindow | ModViewWindow[])[]
  * @typedef {Object} LayoutColumn
  * @property {string} id - Column
  * @property {number} weight - Share of the width
- * @property {LayoutWindow[]} windows - Windows, top to bottom
+ * @property {LayoutWindow[]} windows - Windows
  */
 
 export interface LayoutColumn {
@@ -40,7 +40,7 @@ export interface LayoutColumn {
 /**
  * Arrangement of the windows
  * @typedef {Object} ModLayout
- * @property {LayoutColumn[]} columns - Columns, left to right
+ * @property {LayoutColumn[]} columns - Columns
  * @property {ModViewWindow | null} maximized - Window filling the workspace
  */
 
@@ -56,7 +56,7 @@ export interface ModLayout {
 
 export type DropSpot = { column: string; index: number } | { newColumnAt: number }
 
-// Smallest share a window or column keeps
+// Smallest share window or column keeps
 export const MIN_WEIGHT = 0.25
 
 // Step of the grow & shrink gestures
@@ -91,9 +91,9 @@ export const buildLayout = (
 })
 
 /**
- * Windows sharing one row, side by side
+ * Windows sharing one row
  * @param {LayoutWindow[]} windows - Column windows
- * @return {LayoutWindow[][]} - Rows, top to bottom
+ * @return {LayoutWindow[][]} - Rows
  */
 
 export const rowsOf = (windows: LayoutWindow[]): LayoutWindow[][] =>
@@ -105,7 +105,7 @@ export const rowsOf = (windows: LayoutWindow[]): LayoutWindow[][] =>
   }, [])
 
 /**
- * Keep the allowed windows of a starting layout
+ * Keep allowed windows of layout
  * @param {ColumnSpec[]} columns - Starting columns
  * @param {ModViewWindow[]} allowed - Windows kept
  * @return {ColumnSpec[]} - Columns
@@ -122,7 +122,7 @@ export const allowSpec = (columns: ColumnSpec[], allowed: ModViewWindow[]): Colu
   )
 
 /**
- * Keep some windows, the next of a lost row head takes its place
+ * Keep some windows
  * @param {LayoutWindow[]} windows - Column windows
  * @param {(id: ModViewWindow) => boolean} keep - Windows kept
  * @return {LayoutWindow[]} - Windows kept
@@ -165,12 +165,12 @@ const prune = (layout: ModLayout): ModLayout => ({
 export const windowsOfLayout = (layout: ModLayout): ModViewWindow[] =>
   layout.columns.flatMap((column) => column.windows.map((entry) => entry.id))
 
-// Share that can size a flex track
+// Share that sizes flex track
 const isWeight = (value: unknown): boolean =>
   typeof value === 'number' && Number.isFinite(value) && value > 0
 
 /**
- * Whether a value read back from storage is a usable layout
+ * Whether stored value is usable layout
  * @param {unknown} value - Stored value
  * @return {boolean} - Usable layout
  */
@@ -198,7 +198,7 @@ export const isLayout = (value: unknown): value is ModLayout => {
 }
 
 /**
- * Line a saved layout up with the windows a seat may open
+ * Layout saved with seat windows
  * @param {ModLayout | null} saved - Saved layout
  * @param {ModLayout} fallback - Starting layout
  * @return {ModLayout} - Layout holding exactly the allowed windows
@@ -216,7 +216,7 @@ export const reconcileLayout = (saved: ModLayout | null, fallback: ModLayout): M
     })),
   })
 
-  // Windows the save never knew land where the fallback puts them
+  // Windows never known land at fallback
   const known = new Set(windowsOfLayout(kept))
   const missing = fallback.columns.flatMap((column) =>
     column.windows.filter((entry) => !known.has(entry.id))
@@ -243,7 +243,7 @@ export const shownColumns = (
     .filter((column) => column.windows.length > 0)
 
 /**
- * Take a window out of its column
+ * Take window out of column
  * @param {ModLayout} layout - Layout
  * @param {ModViewWindow} id - Window
  * @return {{ layout: ModLayout, taken: LayoutWindow | null }} - Layout & the window
@@ -260,7 +260,7 @@ const take = (layout: ModLayout, id: ModViewWindow) => {
 }
 
 /**
- * Move a window to a drop spot
+ * Move window to drop spot
  * @param {ModLayout} layout - Layout
  * @param {ModViewWindow} id - Window
  * @param {DropSpot} spot - Where it lands
@@ -293,9 +293,9 @@ export const moveWindow = (layout: ModLayout, id: ModViewWindow, spot: DropSpot)
 /**
  * Shift width between two neighbouring columns
  * @param {ModLayout} layout - Layout
- * @param {string} leftId - Column on the left of the handle
+ * @param {string} leftId - Column on left of handle
  * @param {string} rightId - Column on its right
- * @param {number} delta - Weight moved to the left column, negative moves it right
+ * @param {number} delta - Weight moved to the left column
  * @return {ModLayout} - New layout
  */
 
@@ -379,7 +379,7 @@ export const scaleWindow = (layout: ModLayout, id: ModViewWindow, factor: number
 })
 
 /**
- * Make the column of a window wider or narrower
+ * Window column wider or narrower
  * @param {ModLayout} layout - Layout
  * @param {ModViewWindow} id - Window
  * @param {number} factor - Multiplier of the column weight
@@ -413,7 +413,7 @@ export const toggleFold = (layout: ModLayout, id: ModViewWindow): ModLayout => (
 })
 
 /**
- * Fill the workspace with a window, or give the room back
+ * Fill the workspace with a window
  * @param {ModLayout} layout - Layout
  * @param {ModViewWindow} id - Window
  * @return {ModLayout} - New layout

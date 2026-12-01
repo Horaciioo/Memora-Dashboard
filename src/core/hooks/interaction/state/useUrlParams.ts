@@ -4,10 +4,10 @@ import { useCallback, useMemo } from 'react'
 import { useSearchParams } from 'next/navigation'
 
 /**
- * Query parameters kept in the address without a navigation
+ * Query parameters kept in address
  * @typedef {Object} UrlParams
- * @property {Record<string, string>} values - Current values, empty when absent
- * @property {(patch: Record<string, string>) => void} set - Change some, an empty value removes it
+ * @property {Record<string, string>} values - Current values
+ * @property {(patch: Record<string, string>) => void} set - Change some & remove empty value
  */
 
 export interface UrlParams {
@@ -16,7 +16,7 @@ export interface UrlParams {
 }
 
 /**
- * Read & write named query parameters, the page stays mounted
+ * Read & write named query parameters
  * @param {readonly string[]} names - Parameters owned
  * @return {UrlParams} - Values & setter
  */

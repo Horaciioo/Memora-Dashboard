@@ -37,7 +37,7 @@ export interface ReferenceCollection {
 }
 
 /**
- * Drive one reference collection from the admin console
+ * Reference collection from admin console
  * @param {ReferenceKey} section - Collection key
  * @param {ReferenceRow[]} initialRows - Rows resolved server-side
  * @return {ReferenceCollection} - State & mutations

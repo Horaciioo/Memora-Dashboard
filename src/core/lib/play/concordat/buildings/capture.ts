@@ -5,11 +5,11 @@ import { CONCORDAT } from '@/declarations/play/concordat/rules'
 import type { ConcordatState } from '@/types/games/concordat'
 
 /**
- * A tile changed hands: its buildings pass to the new owner whole, after a short repair, or fall when nobody takes it
+ * Tile changed hands buildings pass
  * @param {ConcordatState} state - Game
  * @param {number} tile - Tile
- * @param {number} from - Previous owner, zero for none
- * @param {number} to - New owner, zero for none
+ * @param {number} from - Previous owner
+ * @param {number} to - New owner
  * @return {void}
  */
 

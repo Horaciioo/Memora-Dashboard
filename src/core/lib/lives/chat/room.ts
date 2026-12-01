@@ -13,11 +13,11 @@ import type { ModViewState } from '@/types/live/modview'
 import { LivePlatforms } from '@/utils/constants/live/lives'
 import { HOUR_SECONDS, MINUTE_MS, SECOND_MS } from '@/utils/constants/time'
 
-// A live's memory outlives it this long at most
+// Live memory outlives it briefly
 const ROOM_TTL_SECONDS = LIVE_SETTINGS.memoryHours * HOUR_SECONDS
 
 /**
- * What a live remembers of its chat
+ * What live remembers of chat
  * @typedef {Object} RoomMemory
  * @property {number} seq - Last flush
  */
@@ -39,7 +39,7 @@ interface LiveRoom {
   queue: SceneEvent[]
   timer: ReturnType<typeof setTimeout> | null
   seq: number
-  // Chatters who already spoke in this live
+  // Chatters who spoke in live
   seen: Set<string>
   // Pending write of the shared memory
   shareTimer: ReturnType<typeof setTimeout> | null
@@ -84,7 +84,7 @@ const memoryOf = (room: LiveRoom): RoomMemory => ({
 })
 
 /**
- * Room of a live, opened on first use
+ * Room of a live
  * @param {string} liveId - Live
  * @return {LiveRoom} - Room
  */
@@ -93,7 +93,7 @@ const roomOf = (liveId: string): LiveRoom => {
   const known = rooms.get(liveId)
   if (known) return known
 
-  // Clock start keeps flushes rising across restarts
+  // Clock start keeps flushes across restarts
   const room: LiveRoom = {
     view: blankModView({
       platform: LivePlatforms.Twitch,
@@ -134,7 +134,7 @@ const flushRoom = async (liveId: string, room: LiveRoom): Promise<void> => {
     events,
   })
 
-  // Other instances read it, a few seconds late at most
+  // Other instances read it
   room.shareTimer ??= setTimeout(() => {
     room.shareTimer = null
     void shareMemory(liveId, room)
@@ -157,10 +157,10 @@ const shareMemory = async (liveId: string, room: LiveRoom): Promise<void> => {
 }
 
 /**
- * Mark the first line of a chatter in this live
+ * Mark first chatter line in live
  * @param {LiveRoom} room - Room
  * @param {SceneEvent} event - Event
- * @return {SceneEvent} - Event, marked when it opens a chatter's talk
+ * @return {SceneEvent} - Event
  */
 
 const markFirst = (room: LiveRoom, event: SceneEvent): SceneEvent => {
@@ -175,7 +175,7 @@ const markFirst = (room: LiveRoom, event: SceneEvent): SceneEvent => {
 }
 
 /**
- * Reject a held message Twitch never settled
+ * Reject held message Twitch never settled
  * @param {string} liveId - Live
  * @param {string} heldId - Held message
  * @return {void}
@@ -187,7 +187,7 @@ const scheduleExpiry = (liveId: string, heldId: string): void => {
     LIVE_SETTINGS.heldExpireMinutes * MINUTE_MS + LIVE_SETTINGS.heldExpireGraceSeconds * SECOND_MS
 
   setTimeout(() => {
-    // Handled by then, or the live is over
+    // Handled by then
     const held: HeldMessage[] = rooms.get(liveId)?.view.held ?? []
     if (!held.some((entry) => entry.id === heldId)) return
     pushRoomEvent(liveId, {

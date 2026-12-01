@@ -18,24 +18,24 @@ type TrophyTotal =
   | 'gamesWon'
   | 'gamesRegular'
 
-// Counters of one game, then the ones it boasts about
+// Counters of one game
 export type TrophyGameStat = 'played' | 'wins'
 
 /**
- * Counter a trophy watches: a global total, a game total or a counter of one game
+ * Trophy global total counter
  * @typedef {string} TrophyStat
  */
 
 export type TrophyStat =
   TrophyTotal | `${TrophyGameStat}:${PlayGameName}` | `extra:${string}:${PlayGameName}`
 
-// Rarities, rarest last
+// Rarities
 export const PLAY_RARITIES = ['common', 'rare', 'legendary'] as const
 
 export type PlayTrophyRarity = (typeof PLAY_RARITIES)[number]
 
 /**
- * Levels a trophy pays, by rarity
+ * Levels a trophy pays
  * @type {Record<PlayTrophyRarity, number>}
  */
 
@@ -45,14 +45,14 @@ export const PLAY_RARITY_LEVELS: Record<PlayTrophyRarity, number> = {
   legendary: 5,
 }
 
-// Games played this much count as a regular one
+// Regular game play count
 export const TROPHY_REGULAR_PLAYED = 10
 
-// Games a player can try, the ceiling of the collection trophies
+// Games a player can try
 const PLAYABLE = PLAY_GAMES.keys.filter((game) => PLAY_GAMES.get(game).playable)
 
 /**
- * Shelf of the collection: a theme, or one game
+ * Collection shelf theme
  * @typedef {string} PlayTrophyCategory
  */
 
@@ -76,7 +76,7 @@ const THEME_LABELS: Record<(typeof PLAY_TROPHY_THEMES)[number], string> = {
 }
 
 /**
- * Shelves in display order: the themes, then one per game
+ * Display-order theme shelves
  * @type {Array<{ key: PlayTrophyCategory; label: string; game: PlayGameName | null }>}
  */
 
@@ -101,10 +101,10 @@ export const PLAY_TROPHY_SHELVES: Array<{
  * @property {string} goal - What it asks
  * @property {TrophyStat} stat - Counter
  * @property {number} target - Value to reach
- * @property {PlayTrophyRarity} rarity - Tier, sets the levels paid
+ * @property {PlayTrophyRarity} rarity - Tier
  * @property {IconName} icon - Glyph
  * @property {PlayTrophyCategory} category - Shelf
- * @property {string} [hint] - Riddle shown while a secret one is locked
+ * @property {string} [hint] - Riddle shown while locked
  */
 
 export interface PlayTrophy {
@@ -119,7 +119,7 @@ export interface PlayTrophy {
   hint?: string
 }
 
-// Key, name, goal, counter, target, rarity, glyph
+// Key
 type Row = [string, string, string, TrophyStat, number, PlayTrophyRarity, IconName]
 
 // Counter proper to a game
@@ -137,7 +137,7 @@ const shelf = (category: PlayTrophyCategory, rows: Row[]): PlayTrophy[] =>
     category,
   }))
 
-// Riddle trophies, their name stays hidden until won
+// Riddle trophies
 const secret = (category: PlayTrophyCategory, rows: Array<[...Row, string]>): PlayTrophy[] =>
   rows.map(([key, label, goal, stat, target, rarity, icon, hint]) => ({
     key,
@@ -154,7 +154,7 @@ const secret = (category: PlayTrophyCategory, rows: Array<[...Row, string]>): Pl
 const { Baccalaureat, Golf, Bomb, Ludo, Naval, Jumble, Echo, Glitch, Croquis, Suspens } = PlayGames
 const { StopGo, Concordat } = PlayGames
 
-// Two trophies per game, wins on its own counter
+// Two trophies per game
 const gameMasteries = (): PlayTrophy[] =>
   PLAYABLE.flatMap((game) => {
     const { label } = PLAY_GAMES.get(game)
@@ -182,7 +182,7 @@ const gameMasteries = (): PlayTrophy[] =>
   })
 
 /**
- * Trophies of Memora Play, each pays the levels of its rarity
+ * Trophies of Memora Play
  * @type {PlayTrophy[]}
  */
 

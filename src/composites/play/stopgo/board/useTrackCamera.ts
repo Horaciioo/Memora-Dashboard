@@ -7,21 +7,21 @@ import { STOPGO_TRACK } from '@/declarations/play/stopgo/track'
 
 export interface TrackCameraOptions {
   scroller: RefObject<HTMLDivElement | null>
-  // Scroll position that centres the own car
+  // Scroll position centres own car
   getFocusTop: () => number
-  // Changes when the car moves or the turn opens
+  // Changes when car moves
   followKey: string
-  // Changes when another car takes the turn, the camera follows at once
+  // Changes when another car takes turn
   turnKey: number
   isActive: boolean
-  // Off: no automatic move, only the keys & the HUD key
+  // Off means no automatic move
   isFollowing?: boolean
 }
 
 const TYPING = /^(INPUT|TEXTAREA|SELECT)$/
 
 /**
- * Vertical camera, glides to the car, follows it until the reader scrolls, keys move it
+ * Vertical camera
  * @param {TrackCameraOptions} options - Scroller & focus
  * @return {void}
  */
@@ -71,7 +71,7 @@ export const useTrackCamera = ({
     [scroller]
   )
 
-  // Reader takes the camera, the glide stops & the follow waits
+  // Reader takes the camera
   useEffect(() => {
     const box = scroller.current
     if (!box) return
@@ -85,7 +85,7 @@ export const useTrackCamera = ({
     return () => events.forEach((name) => box.removeEventListener(name, take))
   }, [scroller])
 
-  // Follow, first placement is instant
+  // Follow
   useEffect(() => {
     if (!isActive || !isFollowing) return
     const isFirstPlacement = isFirst.current
@@ -106,7 +106,7 @@ export const useTrackCamera = ({
     glideTo(focus.current())
   }, [tick, glideTo])
 
-  // Keyboard, ignored while writing
+  // Keyboard
   useEffect(() => {
     if (!isActive) return
     const onKey = (event: KeyboardEvent) => {

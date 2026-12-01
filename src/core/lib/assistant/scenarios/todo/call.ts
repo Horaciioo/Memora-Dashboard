@@ -9,7 +9,7 @@ import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 import { initialHours, hoursPayload } from '@/utils/format/time/hours'
 
-// Sends the roll-call answer, hours included when given
+// Sends the roll-call answer
 const send = async (
   { data, refresh }: ScenarioContext,
   status: AttendanceStatusName,
@@ -28,7 +28,7 @@ const send = async (
 }
 
 /**
- * Yes or no to a roll-call, hours asked first when the event takes them
+ * Yes or no to a roll-call
  * @return {Promise<ScenarioMove>} - Confirmation or the next question
  */
 
@@ -52,7 +52,7 @@ export const answerCall: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * The whole event, or the fields to give hours
+ * The whole event
  * @return {Promise<ScenarioMove>} - Confirmation or the fields
  */
 

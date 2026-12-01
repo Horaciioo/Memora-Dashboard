@@ -8,7 +8,7 @@ const { map } = GOLF_SCENE
 const placed = new WeakMap<GolfHoleLayout[], GolfPoint[]>()
 
 /**
- * Two course rectangles closer than the chain gap
+ * Course rectangles close gap
  * @param {GolfHole['bounds']} a - Rectangle
  * @param {GolfHole['bounds']} b - Rectangle
  * @return {boolean} - Too close
@@ -35,9 +35,9 @@ const moved = ({ x0, x1, z0, z1 }: GolfHole['bounds'], [ox, oz]: GolfPoint) => (
 })
 
 /**
- * Spot of a hole whose tee lands closest to a cup, clear of the placed holes
+ * Closest tee spot of hole
  * @param {GolfHole} hole - Hole to place
- * @param {GolfPoint} cup - Previous cup, map spot
+ * @param {GolfPoint} cup - Previous cup
  * @param {GolfHole['bounds'][]} rects - Placed holes
  * @return {GolfPoint} - Origin of the hole
  */
@@ -64,7 +64,7 @@ const chainedOrigin = (
 }
 
 /**
- * Spots of every hole of a course, each tee right by the cup before it, never overlapping
+ * Spots of course holes
  * @param {GolfHoleLayout[]} layouts - Holes of the course
  * @return {GolfPoint[]} - Origin of each hole
  */
@@ -90,7 +90,7 @@ export const courseMap = (layouts: GolfHoleLayout[]): GolfPoint[] => {
 }
 
 /**
- * Other holes of a map, placed around the played one
+ * Other holes of a map
  * @param {GolfHoleLayout[]} layouts - Holes of the map
  * @param {number} index - Hole played
  * @return {{ rank: number, hole: GolfHole, at: GolfPoint }[]} - Holes & their offsets
@@ -111,7 +111,7 @@ export const neighboursOf = (
 }
 
 /**
- * Rectangles taken by the other holes, around the played one
+ * Rectangles taken by the other holes
  * @param {{ hole: GolfHole, at: GolfPoint }[]} neighbours - Placed holes
  * @return {GolfHole['bounds'][]} - Rectangles
  */

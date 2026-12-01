@@ -20,7 +20,7 @@ const FORMS: Record<NexusForm, (props: { value: unknown }) => React.ReactNode> =
 }
 
 /**
- * Draw a reply in its form, text when the shape is unknown
+ * Draw a reply in its form
  * @param {Object} props - Props
  * @param {NexusForm} props.form - Declared form
  * @param {unknown} props.value - Reply value

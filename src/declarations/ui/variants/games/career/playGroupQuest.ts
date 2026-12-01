@@ -1,5 +1,5 @@
 /**
- * Quest box of a group: progress, each member's feats, the choice of the next one
+ * Group quest box progress & feats
  * @type {Record<string, string>}
  */
 
@@ -25,7 +25,7 @@ export const PLAY_GROUP_QUEST = {
 } as const
 
 /**
- * System card in the group chat once a quest is done
+ * Group chat quest-done card
  * @type {Record<string, string>}
  */
 

@@ -13,7 +13,7 @@ export interface SkillGroup {
 }
 
 /**
- * Gather competencies under their category, in the order met
+ * Gather competencies under their category
  * @param {JuniorSkillView[]} skills - Competency grades
  * @return {SkillGroup[]} - One group per category
  */

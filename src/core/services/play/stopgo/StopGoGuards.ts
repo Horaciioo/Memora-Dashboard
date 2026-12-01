@@ -10,7 +10,7 @@ import type { StopGoRefusal } from '@/declarations/play/stopgo/refusals'
 import { StopGoPhases } from '@/utils/constants/games/stopgo'
 
 /**
- * Refuse a move with the message of a refusal
+ * Refuse move with refusal message
  * @param {StopGoRefusal} refusal - Why
  * @return {never} - Always throws
  */
@@ -20,7 +20,7 @@ export const refuse = (refusal: StopGoRefusal): never => {
 }
 
 /**
- * Guards of any move: race running & turn seen
+ * Guards of any move race turn
  * @param {StopGoLockedTable} table - Table
  * @param {Record<string, unknown>} raw - Body
  * @return {void}
@@ -34,7 +34,7 @@ export const requireLive = (table: StopGoLockedTable, raw: Record<string, unknow
 }
 
 /**
- * Guards of a move on the player's own turn
+ * Guards of move on own turn
  * @param {StopGoLockedTable} table - Table
  * @param {string} accountId - Player
  * @param {Record<string, unknown>} raw - Body

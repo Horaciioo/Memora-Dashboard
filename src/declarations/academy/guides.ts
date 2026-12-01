@@ -3,7 +3,7 @@ import { ROUTES } from '@/declarations/navigation'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
- * Query keys a guided walkthrough travels on
+ * Query keys of walkthrough
  * @type {{ guide: string, tab: string }}
  */
 
@@ -53,7 +53,7 @@ export interface GuideMark {
 export type GuideSurface = 'junior' | 'session' | 'calendar'
 
 /**
- * Where the owner of a PIM step acts
+ * PIM step owner action
  * @typedef {Object} PimDestination
  * @property {string} label - Destination name
  * @property {IconName} icon - Glyph
@@ -70,7 +70,7 @@ export interface PimDestination {
   marks: GuideMark[]
 }
 
-// Tabs of the follow-up file a walkthrough may open
+// Tabs of follow-up file
 export const FSI_TABS = {
   informations: 'informations',
   timeline: 'timeline',
@@ -217,7 +217,7 @@ export const PIM_DESTINATION_REGISTRY = createRegistry<PimDestinationName, PimDe
 )
 
 /**
- * Build the address a walkthrough opens on
+ * Address a walkthrough opens on
  * @param {PimDestinationName} name - Destination
  * @param {{ sessionId: string, juniorId: string | null }} target - Promotion & junior
  * @return {string} - Path with its query

@@ -10,7 +10,7 @@ import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import { SESSION_FILE_COPY } from '@/declarations/ui/copy'
 
 /**
- * Session identifier & the people around it, for those who manage
+ * Session identifier & the people around it
  * @return {JSX.Element}
  */
 

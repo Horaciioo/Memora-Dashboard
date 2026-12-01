@@ -7,7 +7,7 @@ import type { PlayAdminBoard } from '@/types/games/play/admin'
 import { formatNumber } from '@/utils/format/numbers'
 
 /**
- * Players, active, banned & total XP
+ * Players
  * @param {Object} props - Totals of the board
  * @param {PlayAdminBoard['totals']} props.totals - Totals
  * @return {JSX.Element}

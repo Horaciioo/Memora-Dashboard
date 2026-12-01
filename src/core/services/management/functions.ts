@@ -14,7 +14,7 @@ import type { ManagedFunction, ManagedFunctions } from '@/types/management'
  * Read who holds which function
  * @param {AccessScope} scope - Perimeter
  * @param {boolean} isAdmin - Viewer sits at admin level
- * @return {Promise<ManagedFunctions>} - One row per held function, one for a member with none
+ * @return {Promise<ManagedFunctions>} - One row per held function
  */
 
 export const listManagedFunctions = async (

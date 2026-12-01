@@ -6,7 +6,7 @@
 export const MEETING_CALENDAR = {
   card: 'flex flex-wrap items-center gap-3 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] px-4 py-3 text-sm',
   cardWhen: 'min-w-0 flex-1 font-semibold first-letter:uppercase',
-  // One month, as wide as the boxes above
+  // One month
   panel:
     'flex w-full flex-col gap-3 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-4 shadow-[var(--shadow-sm)]',
   head: 'flex items-center justify-between gap-2',

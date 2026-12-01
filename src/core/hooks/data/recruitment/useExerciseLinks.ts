@@ -29,9 +29,9 @@ export interface ExerciseLinks {
 }
 
 /**
- * Drive the links of one candidate, status refreshed while the page is open
+ * Drive the links of one candidate
  * @param {string} candidateId - Candidate identifier
- * @param {boolean} [isEnabled] - Reads the links, false for an observer
+ * @param {boolean} [isEnabled] - Reads the links
  * @return {ExerciseLinks} - State & mutations
  */
 

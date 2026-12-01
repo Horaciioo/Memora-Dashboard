@@ -9,11 +9,11 @@ import { PAGE_STYLES } from '@/declarations/ui/variants'
 
 export interface PageBannerProps {
   title: string
-  // The page already carries its own h1
+  // Page already has its own h1
   isLabel?: boolean
-  // Photograph & trail only, the page edits its own title
+  // Photograph & trail only
   isBare?: boolean
-  // Two to six words under the title, the area's own when absent
+  // Two to six words under title
   heroDescription?: string
   // Picture replacing the area's own
   image?: string | null
@@ -27,11 +27,10 @@ export interface PageBannerProps {
 }
 
 /**
- * Banner across the top of a page: the photograph of its area, the title laid over its foot
- * & the tab strip right under it
+ * Page banner with area photo
  * @param {string} title - Title over the photograph
  * @param {boolean} [isLabel] - The title names the area
- * @param {boolean} [isBare] - Trail only, no title nor line
+ * @param {boolean} [isBare] - Trail only
  * @param {string} [heroDescription] - Faint line under the title
  * @param {string | null} [image] - Picture replacing the area's own
  * @param {ReactNode} [lead] - Portrait before the title

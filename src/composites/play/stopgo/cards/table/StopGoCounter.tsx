@@ -9,7 +9,7 @@ import { STOPGO_HAND } from '@/declarations/ui/variants/games/play/stopgo'
 export interface StopGoCounterProps {
   card: StopGoCardKey
   fromName: string
-  // Safety of the hand that parries this attack
+  // Safety of hand parrying attack
   counterKey: StopGoCardKey | null
   // Share of the answer clock left
   clock: number
@@ -19,7 +19,7 @@ export interface StopGoCounterProps {
 }
 
 /**
- * Invite of the target: the attack received, the safety of the hand that parries it if there is one
+ * Target invite attack received
  * @param {StopGoCounterProps} props - Invite
  * @return {JSX.Element}
  */

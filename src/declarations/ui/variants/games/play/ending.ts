@@ -9,7 +9,7 @@ export const PLAY_CONFETTI_UI = {
 } as const
 
 /**
- * End of a game: replay, new game & hub under the result
+ * End of game replay
  * @type {Record<string, string>}
  */
 

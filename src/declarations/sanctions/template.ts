@@ -14,9 +14,9 @@ export interface SanctionRungSeed {
 }
 
 /**
- * How one offence is handled inside one livecon level
+ * One offence at one livecon level
  * @typedef {Object} SanctionLevelSeed
- * @property {SanctionGravityName} gravity - Weight of the offence at this level
+ * @property {SanctionGravityName} gravity - Weight of the offence per level
  * @property {SanctionRungSeed[]} ladder - Steps
  */
 
@@ -26,7 +26,7 @@ export interface SanctionLevelSeed {
 }
 
 /**
- * One offence of a reference panel. {creator} & {CREATOR} name the creator it is cloned for
+ * Panel offence with creator tokens
  * @typedef {Object} SanctionOffenseSeed
  * @property {string} name - Display name
  * @property {string} summary - What the offence covers
@@ -1026,7 +1026,7 @@ export const SANCTION_TEMPLATES: Record<SanctionPanelName, readonly SanctionOffe
 }
 
 /**
- * Fill the creator placeholders of a reference text
+ * Fill creator placeholders in text
  * @param {string} text - Reference text
  * @param {string} creator - Creator name
  * @return {string} - Text for this creator

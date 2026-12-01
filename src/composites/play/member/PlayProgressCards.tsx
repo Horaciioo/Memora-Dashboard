@@ -15,7 +15,7 @@ export interface PlayProgressCardsProps {
 }
 
 /**
- * Card, a button when it opens gestures
+ * Card
  * @param {Object} props - Card
  * @return {JSX.Element}
  */
@@ -89,7 +89,7 @@ const Facts = ({ totals }: { totals: PlayTotalsView }) =>
   ) : null
 
 /**
- * Global then per game progression, each card opening its gestures
+ * Global then per game progression
  * @param {PlayProgressCardsProps} props - State & handler
  * @return {JSX.Element}
  */

@@ -13,12 +13,12 @@ export type GolfCueKind = 'gained' | 'used' | 'ended'
 export interface GolfCue {
   power: GolfPowerName
   kind: GolfCueKind
-  // Changes with every cue, restarts the animation
+  // Changes with every cue
   at: number
 }
 
 /**
- * Cue for the own power: picked up, played or worn out
+ * Cue for own power picked up
  * @param {GolfPlayerState | undefined} me - Own ball
  * @param {number} serverTime - Server ms of the board
  * @return {GolfCue | null} - Cue on screen

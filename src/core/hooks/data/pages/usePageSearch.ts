@@ -10,7 +10,7 @@ import { SEARCH_SETTINGS } from '@/declarations/configurations/settings'
 import type { PageSearchHit } from '@/types/content/pages'
 
 /**
- * Search among the pages the member may open
+ * Search pages member may open
  * @param {string} term - Typed words
  * @return {{ hits: PageSearchHit[], isSearching: boolean }} - Hits
  */

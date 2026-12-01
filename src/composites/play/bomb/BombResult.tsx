@@ -4,7 +4,7 @@ import { BOMB_BOARD_COPY, fillPlayMessage } from '@/declarations/play'
 import { BOMB_BOARD } from '@/declarations/ui/variants'
 
 /**
- * Survivors first, then the latest out
+ * Survivors first
  * @param {BombFace[]} seats - Table
  * @return {BombFace[]} - Ranking
  */
@@ -18,7 +18,7 @@ const rankSeats = (seats: BombFace[]): BombFace[] =>
   )
 
 /**
- * Last one standing on a podium under confetti, the others listed below
+ * Last one on podium
  * @param {Object} props - Result
  * @param {BombFace[]} props.seats - Table
  * @return {JSX.Element}

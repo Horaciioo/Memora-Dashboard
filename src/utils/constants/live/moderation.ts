@@ -24,7 +24,7 @@ export const SanctionPanels = {
 export type SanctionPanelName = (typeof SanctionPanels)[keyof typeof SanctionPanels]
 
 /**
- * Weight of an offence inside one level
+ * Offence weight in level
  * @type {Record<string, string>}
  */
 

@@ -9,12 +9,12 @@ import { cn } from '@/utils/classnames'
 
 export interface SanctionCompareProps {
   block: Extract<ReadBlock, { kind: 'sanctionCompare' }>
-  // Inside the box of a subject, so no box of its own
+  // Inside the box of a subject
   isNested?: boolean
 }
 
 /**
- * One offence of the panel side by side at every level: the sanctions harden as the Livecon falls
+ * Panel offence per level
  * @param {SanctionCompareProps} props - Offence & its levels declared in code
  * @return {JSX.Element}
  */

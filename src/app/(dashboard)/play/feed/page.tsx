@@ -13,7 +13,7 @@ import { Permissions } from '@/utils/constants/access/permissions'
 export const metadata: Metadata = { title: PLAY_MOBILE_COPY.tabFeed }
 
 /**
- * Histories page: the last games the player finished
+ * Histories last finished games
  * @return {Promise<JSX.Element>} - Histories page
  */
 

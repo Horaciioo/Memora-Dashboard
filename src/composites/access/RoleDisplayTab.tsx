@@ -29,7 +29,7 @@ export interface RoleDisplayTabProps {
 }
 
 /**
- * Display tab — name
+ * Display tab name
  * @param {AccessSelection} selection - Role or function on screen
  * @param {AccessCollection} access - Console state & mutations
  * @param {() => void} onDeleted - Called once a function is removed

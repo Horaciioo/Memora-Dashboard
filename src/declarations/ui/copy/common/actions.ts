@@ -11,7 +11,7 @@ export const ACTION_COPY = {
   cancel: 'Annuler',
   close: 'Fermer',
   delete: 'Supprimer',
-  // {column} is the lane the card goes to
+  // {column} is the card lane
   moveTo: 'Déplacer vers « {column} »',
   confirm: 'Confirmer',
   search: 'Rechercher',

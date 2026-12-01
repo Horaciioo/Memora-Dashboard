@@ -1,5 +1,5 @@
 /**
- * Tips read on the Stop & Go loading screen
+ * Stop & Go loading tips
  * @type {readonly string[]}
  */
 

@@ -48,11 +48,11 @@ export interface BoardRow extends BoardMatchable {
 
 export interface ManagementBoardProps {
   rows: BoardRow[]
-  // Boxes in reading order, empty ones are left out
+  // Boxes in reading order
   groups: BoardGroup[]
   youtubers: FieldOption[]
   searchLabel: string
-  // Dropdowns of the page, the creator one comes with the board
+  // Dropdowns of the page
   filters?: FilterDefinition[]
   figure: IllustrationName
   emptyTitle: string
@@ -60,7 +60,7 @@ export interface ManagementBoardProps {
 }
 
 /**
- * Searchable, filterable rows sorted into boxes
+ * Searchable
  * @param {BoardRow[]} rows - Every row
  * @param {BoardGroup[]} groups - Boxes in reading order
  * @param {FieldOption[]} youtubers - Creator filter options

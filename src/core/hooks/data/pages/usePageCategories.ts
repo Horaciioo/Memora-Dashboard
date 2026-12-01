@@ -38,7 +38,7 @@ export const usePageCategories = (enabled = true): PageCategories => {
     enabled,
   })
 
-  // Pages carry their category, both reload
+  // Pages carry their category
   const attempt = useCallback(
     async (action: () => Promise<unknown>): Promise<boolean> => {
       try {

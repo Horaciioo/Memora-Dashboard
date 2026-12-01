@@ -55,7 +55,7 @@ const PLATFORM_MAP: Record<RecruitmentPlatformName, RecruitmentOption> = {
 export const RECRUITMENT_PLATFORM_REGISTRY = createRegistry(PLATFORM_MAP)
 
 /**
- * Platform a trade is recruited on, Discord when absent
+ * Platform a trade is recruited on
  * @type {Readonly<Record<string, RecruitmentPlatformName>>}
  */
 
@@ -64,7 +64,7 @@ export const PLATFORM_OF_TRADE: Readonly<Record<string, RecruitmentPlatformName>
 }
 
 /**
- * Hours a recruitment opens & closes at, on its first & last day
+ * Hours a recruitment opens & closes at
  * @type {readonly [string, string]}
  */
 

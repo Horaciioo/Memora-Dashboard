@@ -17,7 +17,7 @@ const CUE_SOUNDS: Record<GolfCueKind, GolfSoundName | null> = {
 }
 
 /**
- * Power cues, rival powers
+ * Power cues
  * @param {Object} input - Table
  * @param {GolfBoardState} input.board - Board
  * @param {string} input.viewerId - Screen owner
@@ -34,7 +34,7 @@ export const useGolfSounds = ({
   viewerId: string
   cue: GolfCue | null
 }): void => {
-  // Lines already heard, none at first render
+  // Lines already heard
   const heard = useRef<Set<string> | null>(null)
 
   // Files ready before the first shot

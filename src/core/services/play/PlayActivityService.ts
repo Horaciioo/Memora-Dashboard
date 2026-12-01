@@ -10,7 +10,7 @@ import type { PlayActivityView } from '@/types/games/play/profile'
 const ACTIVITY_SIZE = 30
 
 /**
- * Global XP of a player, every line counted
+ * Global XP of a player
  * @param {Prisma.TransactionClient} tx - Transaction
  * @param {string} accountId - Player
  * @return {Promise<number>} - Total XP
@@ -27,13 +27,13 @@ const totalXpOf = async (tx: Prisma.TransactionClient, accountId: string): Promi
 }
 
 /**
- * Note XP just paid, & the level it opened if any
- * @param {Prisma.TransactionClient} tx - Transaction, the XP already written
+ * Note XP just paid
+ * @param {Prisma.TransactionClient} tx - Transaction
  * @param {string} accountId - Player
  * @param {Object} gain - What was paid
  * @param {'XP' | 'QUEST' | 'TROPHY'} gain.kind - Source
  * @param {number} gain.xp - XP paid
- * @param {string} [gain.ref] - Game, quest slot or trophy
+ * @param {string} [gain.ref] - Game
  * @return {Promise<void>} - Written
  */
 
@@ -50,7 +50,7 @@ export const noteGain = async (
   const at = Date.now()
 
   await tx.playActivity.create({ data: { accountId, ...gain } })
-  // One tick later, so the level reads above the gain
+  // One tick later
   if (reached > before)
     await tx.playActivity.create({
       data: { accountId, kind: 'LEVEL', level: reached, createdAt: new Date(at + 1) },
@@ -58,7 +58,7 @@ export const noteGain = async (
 }
 
 /**
- * Latest lines of a player with the unread count
+ * Latest lines with unread count
  * @param {string} accountId - Player
  * @return {Promise<{ entries: PlayActivityView[]; unread: number }>} - Bell content
  */

@@ -10,7 +10,7 @@ import type { Color } from 'three'
  * @param {Color} input.shade - Letter colour
  * @param {number} input.pixels - Canvas edge
  * @param {number} input.ring - Ring width
- * @return {CanvasTexture} - Texture, picture once loaded
+ * @return {CanvasTexture} - Texture
  */
 
 export const avatarTexture = ({

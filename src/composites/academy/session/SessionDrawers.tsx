@@ -9,7 +9,7 @@ import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 import { formatDay } from '@/utils/format/time/dates'
 
 /**
- * Drawers & confirmations of an academy session file
+ * Academy session drawers
  * @return {JSX.Element}
  */
 

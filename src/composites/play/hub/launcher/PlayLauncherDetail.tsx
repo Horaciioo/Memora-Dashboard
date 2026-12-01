@@ -29,7 +29,7 @@ export interface PlayLauncherDetailProps {
 }
 
 /**
- * Game sheet flush to the right, lifted above the room: pitch, how it plays, open tables
+ * Game sheet flush to the right
  * @param {PlayLauncherDetailProps} props - Game & actions
  * @return {JSX.Element}
  */

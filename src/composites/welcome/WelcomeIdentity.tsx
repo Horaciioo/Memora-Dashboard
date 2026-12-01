@@ -16,7 +16,7 @@ export interface ThreadIdentity {
 }
 
 /**
- * Avatar on the left, name & identifier under it on the right
+ * Avatar on the left
  * @param {ThreadIdentity} identity - Identity shown
  * @return {JSX.Element}
  */

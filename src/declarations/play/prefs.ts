@@ -8,7 +8,7 @@ import { LUDO_PREFS } from '@/declarations/play/ludo/prefs'
 import { STOPGO_PREFS } from '@/declarations/play/stopgo/prefs'
 
 /**
- * Display switches of each game, in menu order
+ * Display switches of each game
  * @type {Partial<Record<PlayGameName, PlayPrefSpec[]>>}
  */
 
@@ -25,7 +25,7 @@ export const PLAY_PREFS: Partial<Record<PlayGameName, PlayPrefSpec[]>> = {
 }
 
 /**
- * Copy of the HUD switch & the game switches
+ * Copy of HUD & game switches
  * @type {Record<string, string>}
  */
 
@@ -45,7 +45,7 @@ export const PLAY_PREFS_COPY = {
 export const playPrefId = (game: PlayGameName, key: string): string => `${game}.${key}`
 
 /**
- * Value of a switch before any choice
+ * Switch value before choice
  * @param {PlayGameName} game - Game
  * @param {string} key - Switch key
  * @return {boolean} - Initial value

@@ -13,12 +13,12 @@ interface ShareProps {
   params: Promise<{ eventId: string }>
 }
 
-// Where a member lands, the showcase ticket has no event behind it
+// Where a member lands
 const destinationOf = (eventId: string): string =>
   eventId === DEMO_EVENT_ID ? ROUTES.calendar : ROUTES.calendarEvent(eventId)
 
 /**
- * Card Discord & other robots draw for the address
+ * Card Discord & robots draw
  * @param {ShareProps} props - Route props
  * @return {Promise<Metadata>} - Open Graph description of the event
  */
@@ -46,14 +46,14 @@ export const generateMetadata = async ({ params }: ShareProps): Promise<Metadata
 }
 
 /**
- * Colour of the bar beside the card
+ * Colour of the card bar
  * @return {Viewport} - Theme colour
  */
 
 export const generateViewport = (): Viewport => ({ themeColor: TICKET_PALETTE.accent })
 
 /**
- * Short address of an event: a card for robots, a redirect for members
+ * Short event address for robots
  * @param {ShareProps} props - Route props
  * @return {Promise<JSX.Element>} - Redirect
  */

@@ -156,7 +156,7 @@ export const LIVE_SETTINGS = {
   // Member the designated mention reaches
   teamChatMentionAccountId:
     typeof lives.teamChatMentionAccountId === 'string' ? lives.teamChatMentionAccountId : '',
-  // Share of the phone height the stream takes in the Mod View
+  // Phone height share for stream
   mobileStreamPercent: readInteger(lives.mobileStreamPercent, {
     path: 'system/lives.mobileStreamPercent',
     fallback: 20,
@@ -255,7 +255,7 @@ export const LIVE_SETTINGS = {
     min: 20,
     max: 1000,
   }),
-  // Wait left to Twitch before Memora rejects a lapsed message itself
+  // Wait for Twitch before rejecting
   heldExpireGraceSeconds: readInteger(lives.heldExpireGraceSeconds, {
     path: 'system/lives.heldExpireGraceSeconds',
     fallback: 30,
@@ -344,13 +344,13 @@ export const LIVE_SETTINGS = {
     fallback: 5,
     min: 1,
   }),
-  // Personal badword lines kept in the AutoMod queue
+  // Personal badword lines in queue
   automodPersonalLines: readInteger(lives.automodPersonalLines, {
     path: 'system/lives.automodPersonalLines',
     fallback: 50,
     min: 1,
   }),
-  // Seconds a decided message stays in the AutoMod queue
+  // Decided message stays in queue
   automodDecidedSeconds: readInteger(lives.automodDecidedSeconds, {
     path: 'system/lives.automodDecidedSeconds',
     fallback: 10,
@@ -440,25 +440,25 @@ export const LIVE_SETTINGS = {
     fallback: 20000,
     min: 100,
   }),
-  // Burst kept before a flush, as a multiple of the room size
+  // Burst kept before a flush
   roomQueueFactor: readInteger(lives.roomQueueFactor, {
     path: 'system/lives.roomQueueFactor',
     fallback: 4,
     min: 1,
   }),
-  // Seconds a Memora gesture & its platform echo may arrive apart
+  // Gesture echo arriving apart
   echoWindowSeconds: readInteger(lives.echoWindowSeconds, {
     path: 'system/lives.echoWindowSeconds',
     fallback: 90,
     min: 1,
   }),
-  // Marks wanted at most on a time axis
+  // Time axis mark maximum
   timeTicksMax: readInteger(lives.timeTicksMax, {
     path: 'system/lives.timeTicksMax',
     fallback: 9,
     min: 2,
   }),
-  // Life of the live started bubble before it folds
+  // Live started bubble before fold
   startedBubbleMs: readInteger(lives.startedBubbleMs, {
     path: 'system/lives.startedBubbleMs',
     fallback: 8000,
@@ -482,13 +482,13 @@ export const LIVE_SETTINGS = {
     fallback: 120,
     min: 30,
   }),
-  // Seconds between two reads of a running poll or prediction
+  // Read gap for running poll
   pollRefreshSeconds: readInteger(lives.pollRefreshSeconds, {
     path: 'system/lives.pollRefreshSeconds',
     fallback: 3,
     min: 1,
   }),
-  // Seconds vote results stay above the chat
+  // Vote results above the chat
   pollResultSeconds: readInteger(lives.pollResultSeconds, {
     path: 'system/lives.pollResultSeconds',
     fallback: 30,
@@ -500,7 +500,7 @@ export const LIVE_SETTINGS = {
     fallback: 4,
     min: 1,
   }),
-  // Longest emoji string accepted from the browser
+  // Longest emoji string accepted
   teamChatEmojiMax: readInteger(lives.teamChatEmojiMax, {
     path: 'system/lives.teamChatEmojiMax',
     fallback: 16,

@@ -123,7 +123,6 @@ export const ACADEMY_ROUTES = {
    */
 
   juniorObjectivesOrder: (id: string) => `/api/juniors/${id}/objectives/order`,
-  // Reviews
   /**
    * Review path
    * @param id - Entity ID
@@ -204,7 +203,6 @@ export const ACADEMY_ROUTES = {
    */
 
   legacyGrade: (id: string, key: string) => `/api/legacy/${id}/modules/${key}`,
-  // Training content
   /**
    * Training chapters path
    * @param id - Entity ID

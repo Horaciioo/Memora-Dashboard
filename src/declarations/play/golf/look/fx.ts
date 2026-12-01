@@ -2,7 +2,7 @@ import { GolfPowers } from '@/utils/constants/games/golf'
 import type { GolfPowerName } from '@/utils/constants/games/play'
 
 /**
- * Animation of one power: its three moves, their length, & the pieces drawing them
+ * Animation of one power moves
  * @typedef {Object} GolfPowerFx
  * @property {string} cast - Coming on
  * @property {string} aura - While it acts
@@ -25,7 +25,7 @@ export interface GolfPowerFx {
   hud: string | null
 }
 
-// Common lengths, ms
+// Common lengths
 const QUICK = { castMs: 450, endMs: 350, reducedMs: 150 }
 const SLOW = { castMs: 900, endMs: 700, reducedMs: 200 }
 
@@ -192,7 +192,7 @@ export const GOLF_POWER_FX: Record<GolfPowerName, GolfPowerFx> = {
 }
 
 /**
- * Lengths of a power animation, short when motion is reduced
+ * Lengths of a power animation
  * @param {GolfPowerName} power - Power
  * @param {boolean} isReduced - Reduced motion asked
  * @return {{ castMs: number, endMs: number }} - Lengths

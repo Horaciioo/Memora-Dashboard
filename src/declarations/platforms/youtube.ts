@@ -13,7 +13,7 @@ export const YOUTUBE_ENDPOINTS = {
 } as const
 
 /**
- * Scopes asked of a member, the only one opening chat moderation
+ * Scopes asked of a member
  * @type {readonly string[]}
  */
 
@@ -47,7 +47,7 @@ export const YOUTUBE_CREDENTIALS: YoutubeCredentials = {
 }
 
 /**
- * Whether the YouTube link can be offered
+ * YouTube link offer check
  * @return {boolean} - Configured
  */
 

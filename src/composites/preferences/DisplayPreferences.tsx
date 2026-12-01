@@ -10,7 +10,7 @@ import { PICKER_CARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 import type { ReactNode } from 'react'
 
-// Letters of each reading size, grown card by card
+// Letters of each reading size
 const FONT_SAMPLE = { sm: 'text-lg', md: 'text-2xl', lg: 'text-3xl' } as const
 
 interface PickerProps {
@@ -22,7 +22,7 @@ interface PickerProps {
 }
 
 /**
- * Group of pickable cards, titled unless its section already is
+ * Group of pickable cards
  * @param {PickerProps} props - Title & cards
  * @return {JSX.Element}
  */
@@ -42,7 +42,7 @@ export const Picker = ({ title, beta, untitled, columns, children }: PickerProps
 )
 
 /**
- * Theme as three cards with their own glyph
+ * Theme three cards
  * @return {JSX.Element}
  */
 
@@ -74,7 +74,7 @@ export const ThemePicker = () => {
 }
 
 /**
- * Text size as three cards grown one by one
+ * Text size cards
  * @return {JSX.Element}
  */
 

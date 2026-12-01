@@ -2,7 +2,7 @@ import { slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Le Vent de dos: a fan carries the ball, a bumper waits for the ones that run
+ * Le Vent de dos fan
  * @return {GolfHoleLayout} - Hole
  */
 

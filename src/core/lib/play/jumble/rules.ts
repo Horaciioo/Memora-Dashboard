@@ -8,7 +8,7 @@ import { DATE_LOCALE } from '@/declarations/ui/dates'
  * Word ready to be played
  * @typedef {Object} JumbleWord
  * @property {string} answer - Comparable form
- * @property {string} display - Written form, accents kept
+ * @property {string} display - Written form
  */
 
 export interface JumbleWord {
@@ -28,7 +28,7 @@ const POOL: JumbleWord[] = JUMBLE_WORDS.map((display) => ({
 )
 
 /**
- * Letters of a word in alphabet order, equal for anagrams
+ * Letters of word in order
  * @param {string} word - Comparable word
  * @return {string} - Sorted letters
  */
@@ -36,9 +36,9 @@ const POOL: JumbleWord[] = JUMBLE_WORDS.map((display) => ({
 export const letterKey = (word: string): string => [...word].sort().join('')
 
 /**
- * Letters mixed fairly, never left in order nor nearly so
+ * Letters mixed fairly
  * @param {string} answer - Comparable word
- * @param {() => number} [random] - Source in [0, 1)
+ * @param {() => number} [random] - Source from zero to one
  * @return {string} - Capital letters
  */
 
@@ -48,7 +48,7 @@ export const scramble = (answer: string, random: () => number = Math.random): st
   let mixed = source
 
   for (let attempt = 0; attempt < 30; attempt += 1) {
-    // Fisher-Yates, unbiased
+    // Fisher-Yates
     mixed = [...source]
     for (let index = mixed.length - 1; index > 0; index -= 1) {
       const other = Math.floor(random() * (index + 1))
@@ -63,7 +63,7 @@ export const scramble = (answer: string, random: () => number = Math.random): st
 }
 
 /**
- * Time of a round, longer words get more
+ * Time of a round
  * @param {number} roundSeconds - Time chosen by the host
  * @param {number} length - Letters of the word
  * @return {number} - Seconds
@@ -77,10 +77,10 @@ export const roundSecondsOf = (roundSeconds: number, length: number): number => 
 }
 
 /**
- * Word length wanted at a round, longer as the game goes
- * @param {number} round - Round, from one
+ * Word length wanted at a round
+ * @param {number} round - Round
  * @param {number} rounds - Rounds in the game
- * @param {JumbleLevel} [level] - Difficulty, its band of lengths
+ * @param {JumbleLevel} [level] - Difficulty
  * @return {number} - Letters
  */
 
@@ -96,12 +96,12 @@ export const targetLength = (
 }
 
 /**
- * Unplayed word close to the length of the round
- * @param {number} round - Round, from one
+ * Unplayed word near round length
+ * @param {number} round - Round
  * @param {number} rounds - Rounds in the game
  * @param {Set<string>} used - Comparable words already played
  * @param {JumbleLevel} [level] - Difficulty
- * @param {() => number} [random] - Source in [0, 1)
+ * @param {() => number} [random] - Source from zero to one
  * @return {JumbleWord} - Word
  */
 
@@ -117,7 +117,7 @@ export const drawWord = (
   const fresh = POOL.filter(({ answer }) => !used.has(answer))
   const pool = fresh.length ? fresh : POOL
 
-  // One letter of play around the target, kept in the level
+  // One letter of play around target
   const varied = pool.filter(
     ({ answer }) =>
       Math.abs(answer.length - target) <= 1 &&
@@ -126,7 +126,7 @@ export const drawWord = (
   )
   if (varied.length) return varied[Math.floor(random() * varied.length)]
 
-  // Widen the band until a word fits
+  // Widen band until word fits
   for (let reach = 0; reach <= JUMBLE_SETTINGS.lengths.max; reach += 1) {
     const close = pool.filter(({ answer }) => Math.abs(answer.length - target) <= reach)
     if (close.length) return close[Math.floor(random() * close.length)]
@@ -136,7 +136,7 @@ export const drawWord = (
 }
 
 /**
- * Word hiding behind a mix of letters
+ * Word hiding in letter mix
  * @param {string} scrambled - Mixed letters
  * @return {JumbleWord | undefined} - Word
  */
@@ -148,7 +148,7 @@ export const wordOfLetters = (scrambled: string): JumbleWord | undefined => {
 }
 
 /**
- * Guess that solves the round: the word, or another real word with the same letters
+ * Guess solving round word
  * @param {string} guess - Comparable guess
  * @param {string} answer - Comparable answer
  * @param {Set<string>} known - Dictionary
@@ -163,7 +163,7 @@ export const isSolution = (guess: string, answer: string, known: Set<string>): b
  * @param {Object} input - Round
  * @param {number} input.elapsedMs - Time since the round opened
  * @param {number} input.totalMs - Time of the round
- * @param {number} input.streak - Rounds won in a row, this one included
+ * @param {number} input.streak - Rounds won in a row
  * @param {number} input.length - Letters of the word
  * @return {{ points: number, isFlash: boolean }} - Points & the flash mark
  */
@@ -201,7 +201,7 @@ export const pointsOf = ({
 }
 
 /**
- * Time of an answer with one decimal, French style
+ * Answer time with one decimal
  * @param {number} ms - Milliseconds
  * @return {string} - Seconds
  */

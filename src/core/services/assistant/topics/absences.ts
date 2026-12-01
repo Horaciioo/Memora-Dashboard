@@ -14,7 +14,7 @@ const OPENINGS: Record<AssistantAbsenceMode, string> = {
 }
 
 /**
- * Open the absence talk, Memora leads it from there
+ * Open the absence talk
  * @param {ResolverContext} context - Resolver context
  * @return {Promise<AssistantProposal>} - Proposal opening the talk
  */

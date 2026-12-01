@@ -78,7 +78,7 @@ const globalForWatcher = globalThis as unknown as {
     watches: Map<string, Watch>
     timer: ReturnType<typeof setInterval> | null
     livecon: Map<string, { level: number | null; until: number }>
-    // Members whose seat failed to carry a live
+    // Seats failing to carry live
     refused: Map<string, Set<string>>
     syncing?: boolean
     stopLivecon?: () => void
@@ -95,7 +95,7 @@ const watcher = (globalForWatcher.liveWatcher ??= {
 })
 
 /**
- * Livecon level, read once per window
+ * Livecon level
  * @param {string} youtuberId - Creator
  * @return {Promise<number | null>} - Level number
  */
@@ -114,7 +114,7 @@ const cachedLivecon = async (youtuberId: string): Promise<number | null> => {
 }
 
 /**
- * Tell every open Mod View of a live how the platform link stands
+ * Tell Mod Views platform link stands
  * @param {string} liveId - Live
  * @param {LiveConnection} connection - Link
  * @return {Promise<void>} - Told
@@ -129,7 +129,7 @@ const announceConnection = async (liveId: string, connection: LiveConnection): P
 }
 
 /**
- * Act on one signal of a watched live
+ * Act on one watched live signal
  * @param {string} liveId - Live
  * @param {TwitchSignal} signal - Signal
  * @return {Promise<void>} - Handled
@@ -144,12 +144,12 @@ const handleSignal = async (liveId: string, signal: TwitchSignal): Promise<void>
       pushRoomEvent(liveId, signal.event)
       return
     case 'online': {
-      // A short cut never ends the live
+      // Short cut never ends live
       if (watch?.offline) {
         clearTimeout(watch.offline)
         watch.offline = null
       }
-      // Twitch title, read once the stream runs
+      // Twitch title
       const running = watch ? await readRunningStreams([watch.broadcasterId]).catch(() => []) : []
       await moveLiveFromPlatform(
         liveId,
@@ -170,7 +170,7 @@ const handleSignal = async (liveId: string, signal: TwitchSignal): Promise<void>
 }
 
 /**
- * Keep the chat traffic of a notification
+ * Keep chat traffic of notification
  * @param {Object} live - Live coordinates
  * @param {string} live.id - Live
  * @param {string} live.youtuberId - Creator
@@ -192,7 +192,7 @@ const keepChat = (
     return
   }
 
-  // A moderator or the timer settled the held message
+  // Moderator or timer settled held message
   if (type === 'automod.message.update') {
     if (typeof event.message_id === 'string')
       void settleChatHold(
@@ -218,7 +218,7 @@ const keepChat = (
 }
 
 /**
- * Start watching one live with the first member able to carry it
+ * Start watching live with first member
  * @param {Object} live - Live coordinates
  * @return {Promise<void>} - Watching
  */
@@ -232,7 +232,7 @@ const watch = async (live: {
   members: { accountId: string }[]
   youtuber: { channels: { externalId: string }[] }
 }): Promise<void> => {
-  // Same rule as the Mod View, never a guess between channels
+  // Same rule as the Mod View
   const channel = soleChannel(live.youtuber.channels)
   if (!channel || channel === 'several') {
     await announceConnection(live.id, {
@@ -303,7 +303,7 @@ const watch = async (live: {
     onState: (state) => {
       const current = watcher.watches.get(live.id)
       if (current) current.connected = state === 'connected'
-      // The log sees the live only while the feed is alive
+      // Log sees live while feed alive
       void (state === 'connected' ? openWatchPeriod(live.id) : closeWatchPeriod(live.id)).catch(
         () => null
       )
@@ -326,7 +326,7 @@ const watch = async (live: {
 }
 
 /**
- * Read the stream of a watched live: room, viewer curve, & the start or end a lost signal missed
+ * Read watched live stream & signals
  * @param {string} liveId - Live
  * @param {Watch} current - Watch
  * @return {Promise<void>} - Followed
@@ -342,7 +342,7 @@ const followStream = async (liveId: string, current: Watch): Promise<void> => {
     if (current.status === LiveStatuses.Live) {
       void sampleChatPresence({ liveId, ...current }).catch(() => null)
     }
-    // Started before the watch or while the signal was lost
+    // Started before watch or signal lost
     if (current.status === LiveStatuses.Announced) {
       await handleSignal(liveId, {
         kind: 'online',
@@ -353,14 +353,14 @@ const followStream = async (liveId: string, current: Watch): Promise<void> => {
     return
   }
 
-  // Offline with no end pending, a restart lost the timer
+  // Offline with no end pending
   if (current.status === LiveStatuses.Live && !current.offline) {
     await handleSignal(liveId, { kind: 'offline' })
   }
 }
 
 /**
- * Line the sessions up with the open Twitch lives
+ * Sessions lined with open lives
  * @return {Promise<void>} - Synced
  */
 
@@ -381,7 +381,7 @@ const syncOnce = async (): Promise<void> => {
   const lives = await prisma.live.findMany({
     where: {
       platform: LivePlatforms.Twitch,
-      // A running live stays watched, an announced one from 2 h before to 2 h after its start
+      // A running live stays watched
       OR: [
         { status: LiveStatuses.Live },
         {
@@ -418,7 +418,7 @@ const syncOnce = async (): Promise<void> => {
   for (const [liveId, current] of watcher.watches) {
     const live = open.get(liveId)
 
-    // Closed lives let go of their session
+    // Closed lives let go of session
     if (!live) {
       current.session.stop()
       if (current.offline) clearTimeout(current.offline)
@@ -433,7 +433,7 @@ const syncOnce = async (): Promise<void> => {
       continue
     }
 
-    // A seat that gave up hands the live to the next member below
+    // Seat that gave up passes live
     if (current.session.isStopped) {
       if (current.offline) clearTimeout(current.offline)
       await closeWatchPeriod(liveId).catch(() => null)
@@ -460,12 +460,11 @@ const syncOnce = async (): Promise<void> => {
   }
 }
 
-// This instance, for the watching lease
+// This instance
 const INSTANCE_ID = crypto.randomUUID()
 
 /**
- * Whether this instance watches the lives: with several instances, only the one holding the
- * Redis lease does, the lease renewed at each pass. Without Redis, the only instance does
+ * Whether instance watches lives
  * @return {Promise<boolean>} - Lease held
  */
 
@@ -484,7 +483,7 @@ const holdsWatchLease = async (): Promise<boolean> => {
 }
 
 /**
- * Give the lease back so the next instance watches at once
+ * Lease back to next instance
  * @return {Promise<void>} - Released
  */
 
@@ -497,7 +496,7 @@ const releaseLease = async (): Promise<void> => {
   if ((await cache.get(key)) === INSTANCE_ID) await cache.del(key)
 }
 
-// The server entry calls it on SIGTERM
+// Server entry calls it on SIGTERM
 ;(globalThis as unknown as { liveWatcherRelease?: () => Promise<void> }).liveWatcherRelease =
   async () => {
     stopLiveWatcher()
@@ -505,7 +504,7 @@ const releaseLease = async (): Promise<void> => {
   }
 
 /**
- * Drop every session & pending end, the watching moved to another instance
+ * Drop every session & pending end
  * @return {void}
  */
 
@@ -531,22 +530,22 @@ export const startLiveWatcher = (): void => {
   const tick = async () => {
     if (!(await holdsWatchLease())) return releaseWatches()
 
-    // Announced lives whose stream never came are called off
+    // Lives without stream are called off
     await dropMissedLives().catch((error: unknown) =>
       logger.warn('[watcher] missed lives', error instanceof Error ? error.message : '')
     )
-    // A live entry left without its live gets one
+    // Live entry without live gets one
     await openOrphanLiveEntries().catch((error: unknown) =>
       logger.warn('[watcher] orphan entries', error instanceof Error ? error.message : '')
     )
-    // A stream nobody planned opens its own live
+    // Unplanned stream opens own live
     await openUnplannedLives().catch((error: unknown) =>
       logger.warn('[watcher] unplanned lives', error instanceof Error ? error.message : '')
     )
     await syncLiveWatches()
-    // Silent tabs closed at their last beat
+    // Silent tabs closed at last beat
     await sweepStalePresences().catch(() => null)
-    // Gestures count as moderation time, one slot at a time
+    // Gestures count as moderation time
     await syncOpenActionStints().catch(() => null)
   }
   const run = () =>
@@ -554,7 +553,7 @@ export const startLiveWatcher = (): void => {
       logger.warn('[watcher] sync failed', error instanceof Error ? error.message : '')
     )
 
-  // A switch drops the level remembered for its creator, or for all
+  // Switch drops remembered creator level
   watcher.stopLivecon ??= subscribeLive(LIVE_TOPICS.livecon, (payload) => {
     const { youtuberId } = (payload ?? {}) as { youtuberId?: string | null }
     if (youtuberId) watcher.livecon.delete(youtuberId)

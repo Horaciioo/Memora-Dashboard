@@ -6,13 +6,13 @@ import { PICK_RING, SELECTION_BAR } from '@/declarations/ui/variants/data/tables
  */
 
 export const CALENDAR_STYLES = {
-  // Screen height left under the banner, page margins off
+  // Screen height left under the banner
   fillMonth: 'md:min-h-[calc(100dvh-var(--banner-h)-3.5rem)]',
   fillTimed: 'md:h-[calc(100dvh-var(--banner-h)-3.5rem)] md:min-h-[30rem]',
-  // A phone lays the grid edge to edge, bare
+  // Phone grid edge to edge
   frame:
     '-mx-4 overflow-hidden sm:-mx-6 md:mx-0 md:flex md:min-h-0 md:flex-1 md:flex-col md:rounded-[var(--radius-lg)] md:border md:border-[var(--color-border)] md:card-surface',
-  // Hours scroll inside the card, columns keep under their heads
+  // Hours scroll inside the card
   scroller: 'md:min-h-0 md:flex-1 md:overflow-y-auto md:[scrollbar-width:none]',
   viewPicker: '!w-auto shrink-0',
   toolbar: 'hidden pb-3 md:flex md:flex-row md:flex-wrap md:items-center md:justify-between',
@@ -36,7 +36,7 @@ export const CALENDAR_STYLES = {
   weekdayHead: 'flex flex-col items-center gap-1',
   // Weeks share the height equally
   month: 'flex flex-col md:grid md:flex-1 md:auto-rows-[1fr]',
-  // One week of the month, titles lie over its seven days
+  // One week of the month
   monthWeek: 'relative grid grid-cols-7 md:last:[&>div]:border-b-0',
   day: 'group relative flex min-h-16 flex-col gap-1 overflow-hidden md:touch-none border-r border-b border-[var(--color-border)] p-0.5 last:border-r-0 sm:min-h-24 sm:p-1.5 md:min-h-20',
   dayOutside: 'bg-[var(--color-surface)]/50',
@@ -46,15 +46,15 @@ export const CALENDAR_STYLES = {
     'relative z-[2] mx-auto flex h-6 w-6 items-center justify-center text-xs font-semibold tabular-nums',
   dayNumberButton: 'cursor-pointer transition-colors hover:bg-[var(--color-hover)] rounded-full',
   dayNumberToday: 'rounded-full bg-[var(--color-brand-600)] text-[var(--color-on-brand)]',
-  // Day on screen below the month of a phone
+  // Phone screen day below month
   dayNumberPicked: 'ring-2 ring-[var(--color-pick)]',
   dayNumberOutside: 'text-[var(--color-ink-subtle)]',
   dayAdd:
     'absolute top-1 right-1 z-20 flex h-5 w-5 items-center justify-center rounded-[var(--radius-sm)] text-[var(--color-ink-subtle)] opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-[var(--color-hover)] hover:text-[var(--color-ink)]',
-  // Zones tint the days from a desktop up
+  // Zones tint days from desktop
   zoneLayer: 'pointer-events-none absolute inset-0 hidden flex-col md:flex',
   zoneBand: 'flex-1',
-  // Titles laid over the days a zone covers, under every box
+  // Titles over zone days
   zoneTitleLayer: 'pointer-events-none absolute grid',
   zoneTitleSlot:
     'flex items-center justify-center overflow-hidden transition-opacity duration-150 [container-type:inline-size]',
@@ -62,30 +62,30 @@ export const CALENDAR_STYLES = {
     'max-w-full px-2 text-center leading-[0.95] font-black tracking-tight uppercase opacity-10 [text-wrap:balance] [overflow-wrap:anywhere]',
   zoneLabel:
     'relative z-[2] hidden truncate rounded-[var(--radius-sm)] px-1.5 py-0.5 text-micro font-semibold tracking-wide uppercase md:block',
-  // Frames laid around the entries of a period, behind them
+  // Frames around period entries
   periodLayer: 'pointer-events-none absolute grid',
   periodSlot: 'relative m-px flex min-w-0 items-start justify-center',
   periodFrame:
     'pointer-events-none absolute inset-0 rounded-[var(--radius-md)] border-2 shadow-[var(--shadow-lg),0_1.25rem_2.5rem_-0.5rem_rgb(0_0_0/0.18)]',
-  // Title straddling the top edge, wide letters, heavy weight
+  // Title straddling the top edge
   periodLegend:
     'pointer-events-auto absolute top-0 left-1/2 z-[3] max-w-[90%] -translate-x-1/2 -translate-y-1/2 cursor-pointer truncate rounded-full bg-[var(--color-surface-raised)] px-5 py-1 text-xs font-black tracking-[0.4em] whitespace-nowrap uppercase shadow-[var(--shadow-md)]',
-  // Room a day keeps under the title of a period
+  // Room under period title
   periodRoom: 'md:pt-6',
-  // A period: one continuous box, a little taller than an entry, behind the entries, its tint lets the zone through
+  // Period box behind entries
   bar: 'relative z-[1] flex h-2 min-h-2 cursor-grab items-center gap-1.5 border-y-2 border-dashed px-0 py-0 text-left text-xs text-[var(--color-ink)] md:h-auto md:min-h-11 md:px-2 md:py-1 transition-[filter] hover:brightness-95 active:cursor-grabbing',
   barStart: 'ml-0 rounded-l-[var(--radius-md)] border-l-2',
   barEnd: 'mr-0 rounded-r-[var(--radius-md)] border-r-2',
-  // Reaches over the border & padding of the cell, no seam between two days
+  // Reach over cell padding
   barRunsIn: '-ml-0.5 sm:-ml-[calc(0.375rem+1px)]',
   barRunsOut: '-mr-0.5 sm:-mr-[calc(0.375rem+1px)]',
-  // A band shows no words on a phone
+  // Band with no words on phone
   barTitle: 'hidden min-w-0 flex-1 font-medium break-words md:block',
   entry:
     'relative z-[2] flex w-full cursor-grab items-start gap-1.5 rounded-[var(--radius-sm)] px-1.5 py-1 text-left text-xs transition-[filter] hover:brightness-95 active:cursor-grabbing',
   // Month entry
   line: 'relative z-[2] flex min-h-4 w-full cursor-grab flex-wrap content-start items-center gap-x-1.5 gap-y-0.5 rounded-[var(--radius-sm)] px-1 py-px text-left text-micro leading-tight transition-[filter] hover:brightness-95 active:cursor-grabbing sm:min-h-2 sm:px-1.5 sm:py-0.5 sm:text-xs',
-  // A phone shows the title on one line like Google Calendar, no time
+  // Phone title one line
   lineTime:
     'hidden shrink-0 text-micro leading-none font-extrabold tabular-nums text-[var(--color-ink)] sm:block',
   lineTitle:
@@ -96,9 +96,9 @@ export const CALENDAR_STYLES = {
   face: '!size-4 shrink-0 !text-[0.5rem]',
   // Title drops only when short
   entryStacked: 'flex-wrap content-start gap-x-1.5 gap-y-0.5',
-  // A long title wraps onto the next line rather than losing its end
+  // Long title wraps keeping end
   entryTitle: 'min-w-0 flex-auto font-medium break-words',
-  // Soft tint, no edge, a light shadow lifts it
+  // Soft tint
   entryTint: 'text-[var(--color-ink)] shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-md)]',
   // Absences sit behind everything else
   entryMuted: 'border border-[var(--color-border)]',
@@ -112,9 +112,9 @@ export const CALENDAR_STYLES = {
   overflow:
     'relative z-[2] rounded-[var(--radius-sm)] px-1.5 text-left text-xs text-[var(--color-ink-subtle)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-ink)]',
   week: 'grid',
-  // Events of several days, one bar across their columns
+  // Events of several days
   barLayer: 'pointer-events-none absolute z-[3] hidden auto-rows-[1.625rem] md:grid',
-  // Under the day number, lower when the week holds a period title
+  // Under the day number
   barLayerMonth: 'inset-x-0 top-[2.125rem]',
   barLayerRoom: 'inset-x-0 top-[3.25rem]',
   barLayerAllDay: 'top-1 right-0 left-16',
@@ -151,7 +151,7 @@ export const CALENDAR_STYLES = {
   // Roll-call panel inside the detail modal
   chipMark: 'h-3 w-3 shrink-0 opacity-80',
   chipMarkRollCall: 'h-4 w-4 opacity-100',
-  // Roll-call cards are roomier & lifted off the grid
+  // Roll-call cards roomier
   entryRollCall:
     'flex-wrap content-start gap-x-2 gap-y-0.5 px-2.5 py-2 text-sm shadow-[var(--shadow-md)] [&>span:first-child]:font-semibold',
   rollCall:
@@ -169,15 +169,15 @@ export const CALENDAR_STYLES = {
   rollCallName: 'flex min-w-0 flex-col items-start leading-tight',
   rollCallHours: 'text-xs whitespace-nowrap italic text-[var(--color-ink-subtle)]',
   rollCallDrop: 'transition-shadow',
-  // Drop target lights up with a ring, no dashed edge
+  // Drop target ring light
   rollCallOver: 'ring-2 ring-[var(--color-border-strong)]',
   rollCallMovable: 'cursor-grab active:cursor-grabbing',
   rollCallDragged: 'opacity-40',
-  // Hover preview card, raised bubble like a late-item notification
+  // Hover preview card
   preview:
     'fixed z-[70] flex w-72 flex-col gap-3 rounded-[var(--radius-lg)] bg-[var(--color-surface-raised)] p-4 text-sm text-[var(--color-ink)] [filter:drop-shadow(0_0_0.5px_rgb(0_0_0/0.3))_drop-shadow(0_0.5rem_1rem_rgb(0_0_0/0.14))]',
   previewHead: 'flex items-center gap-2 font-bold',
-  // Short rule under the title, clear of the card edges
+  // Short rule under the title
   previewRule: 'mx-2 h-px bg-[var(--color-border)]',
   // Tip aimed at the entry
   previewArrow:
@@ -197,7 +197,7 @@ export const CALENDAR_STYLES = {
 export const CALENDAR_GRID_STYLES = {
   board: 'relative grid',
   painting: 'select-none',
-  // Zero-size mark a phone scrolls to on arrival
+  // Zero-size mark on phone arrival
   opening: 'pointer-events-none absolute inset-x-0 h-px scroll-mt-28',
   hourColumn: 'border-r border-[var(--color-border)]',
   hourCell: 'flex justify-end border-b border-[var(--color-border)] px-1 pt-0.5 md:px-2',

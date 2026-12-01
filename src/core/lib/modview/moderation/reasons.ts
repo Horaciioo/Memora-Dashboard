@@ -15,7 +15,7 @@ const readText = (value: unknown, max: number): string =>
   typeof value === 'string' ? value.trim().slice(0, max) : ''
 
 /**
- * Whether an action kind takes a saved reason
+ * Whether action takes saved reason
  * @param {unknown} value - Candidate kind
  * @return {boolean} - Known reason kind
  */
@@ -42,7 +42,7 @@ const readReason = (raw: unknown): ModSavedReason | null => {
 }
 
 /**
- * Keep the usable reasons, favorites capped
+ * Keep the usable reasons
  * @param {unknown} raw - Untrusted list
  * @return {ModSavedReason[] | null} - Reasons or null
  */
@@ -62,7 +62,7 @@ export const sanitizeReasons = (raw: unknown): ModSavedReason[] | null => {
 }
 
 /**
- * Keep the last reason of each kind
+ * Keep last reason per kind
  * @param {unknown} raw - Untrusted record
  * @return {ModLastReasons | null} - Record or null
  */
@@ -103,7 +103,7 @@ export const personalChoices = (
 /**
  * Reasons the creator panel carries
  * @param {SanctionOffenseCard[]} offenses - Panel tiles
- * @return {ModReasonChoice[]} - Choices, the offence name when it has no example
+ * @return {ModReasonChoice[]} - Choices
  */
 
 export const panelChoices = (offenses: SanctionOffenseCard[]): ModReasonChoice[] =>

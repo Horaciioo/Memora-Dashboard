@@ -30,7 +30,7 @@ export const PLAY_PROFILE_COPY = {
 } as const
 
 /**
- * Games whose best score is a stroke count: fewer is better, stored negated
+ * Games scored by stroke count
  * @type {PlayGameName[]}
  */
 

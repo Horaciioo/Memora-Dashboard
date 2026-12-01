@@ -13,7 +13,7 @@ import type { AcademyStageName, DepartureKindName } from '@/utils/constants/acce
  * @property {string} discordId - Discord identifier
  * @property {string} trade - Main function held
  * @property {string} emoji - Function emoji
- * @property {DerankPeriodName | null} period - Period not validated, none outside the academy
+ * @property {DerankPeriodName | null} period - Period not validated
  */
 
 export interface DerankEntry {
@@ -40,15 +40,15 @@ const FIRST_PERIOD_STAGES: AcademyStageName[] = [
 export const periodOfStage = (stage: AcademyStageName): DerankPeriodName =>
   FIRST_PERIOD_STAGES.includes(stage) ? 'first' : 'second'
 
-// Each value once, in order met
+// Each value once
 const unique = <T>(values: T[]): T[] => [...new Set(values)]
 
 // First letter in capital
 const capitalised = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1)
 
 /**
- * Announcement of one or several people losing their functions
- * @param {DerankEntry[]} entries - People leaving, at least one
+ * Announcement of lost functions
+ * @param {DerankEntry[]} entries - People leaving
  * @return {string} - Discord markdown
  */
 
@@ -58,7 +58,7 @@ export const composeDerank = (entries: DerankEntry[]): string => {
     .map((entry) => `**${entry.username}** (\`${entry.discordId}\`)`)
     .join(DERANK_WORDS.joiner)
 
-  // Periods not validated, or a plain dismissal
+  // Periods not validated
   const periods = unique(entries.map((entry) => entry.period))
   const failed = periods.every((period) => period !== null)
   const periodNames = periods.map((period) => DERANK_PERIODS[period ?? 'first'])
@@ -91,8 +91,8 @@ export const composeDerank = (entries: DerankEntry[]): string => {
 }
 
 /**
- * Announcement of a dismissal: the plain one stays for a lone member outside the academy
- * @param {DerankEntry[]} entries - People dismissed, at least one
+ * Dismissal plain one for lone member
+ * @param {DerankEntry[]} entries - People dismissed
  * @return {string} - Discord markdown
  */
 
@@ -110,7 +110,7 @@ export const composeDismissal = (entries: DerankEntry[]): string => {
 }
 
 /**
- * Announcement of one departure, whichever its kind
+ * Announcement of one departure
  * @param {DepartureKindName} kind - Dismissal or resignation
  * @param {DerankEntry} entry - Person leaving
  * @return {string} - Discord markdown

@@ -26,7 +26,7 @@ export interface RecapAbsenceCardProps {
 }
 
 /**
- * The absences waiting for the member's word, ticked then validated or refused in one go
+ * Absences waiting for member
  * @param {DeckCard} card - Point
  * @return {JSX.Element | null}
  */
@@ -41,7 +41,7 @@ export const RecapAbsenceCard = ({ card, isCompact = false }: RecapAbsenceCardPr
   const [isFailed, setFailed] = useState(false)
   const CheckGlyph = ICONS.check
 
-  // Read again each time the member settled some
+  // Reread after each member settlement
   const [round, setRound] = useState(0)
 
   useEffect(() => {
@@ -64,7 +64,7 @@ export const RecapAbsenceCard = ({ card, isCompact = false }: RecapAbsenceCardPr
     }
   }, [session, round, finish, card.key])
 
-  // Said once for the list read, so the line does not change under the member's eyes
+  // Said once for the list read
   const voice = useMemo(
     () => (pending && pending.length > 0 ? waitingLines(pending) : []),
     [pending]

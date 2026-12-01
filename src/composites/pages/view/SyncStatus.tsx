@@ -24,7 +24,7 @@ const STATES: Record<SyncStatusName, { icon: IconName; label: string; isAlert?: 
 }
 
 /**
- * Quiet save state, the last edit time once saved
+ * Quiet save state
  * @param {SyncStatusProps} props - State & retry
  * @return {JSX.Element}
  */

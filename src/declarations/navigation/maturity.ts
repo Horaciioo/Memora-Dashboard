@@ -3,7 +3,7 @@ import { ROUTES } from '@/declarations/navigation/routes'
 import { NAVIGATION } from '@/declarations/navigation/tree'
 
 /**
- * Stage of pages the sidebar does not list
+ * Pages the sidebar hides
  * @type {Record<string, MaturityName>}
  */
 
@@ -12,7 +12,7 @@ const OFF_NAVIGATION_MATURITY: Record<string, MaturityName> = {
 }
 
 /**
- * Lifecycle stage declared for the page a path belongs to
+ * Lifecycle stage of a path page
  * @param {string} pathname - Current path
  * @return {MaturityName | null} - Stage of the closest declared entry
  */
@@ -34,7 +34,7 @@ export const maturityOfPath = (pathname: string): MaturityName | null => {
 /**
  * Category a path belongs to
  * @param {string} pathname - Current path
- * @return {string | null} - Label of the group holding the closest entry
+ * @return {string | null} - Label of the closest group
  */
 
 export const groupLabelOfPath = (pathname: string): string | null => {

@@ -5,7 +5,7 @@ import type { RecapContext, RecapDraft } from '@/types/organisation/recap'
 import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Requests waiting on the member's decision, for the ones holding that right
+ * Requests waiting on the member's decision
  * @param {RecapContext} context - Member & rights
  * @return {Promise<RecapDraft[]>} - Beats
  */

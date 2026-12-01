@@ -10,7 +10,7 @@ export interface LudoChaosGlyphProps {
 }
 
 /**
- * Line glyph of a Chaos effect or of the joker
+ * Chaos effect or joker glyph
  * @param {LudoChaosGlyphProps} props - Glyph
  * @return {JSX.Element}
  */

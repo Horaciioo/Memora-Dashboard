@@ -1,5 +1,5 @@
 /**
- * Own absence page: a composer on top
+ * Own absence page composer on top
  * @type {Record<string, string>}
  */
 
@@ -47,7 +47,7 @@ export const ABSENCE_PAGE = {
 } as const
 
 /**
- * Absence declaration styles: a vertical timeline on the left
+ * Absence styles vertical timeline
  * @type {Record<string, string>}
  */
 
@@ -61,7 +61,7 @@ export const ABSENCE_WIZARD = {
   railDone: 'border-[var(--color-success)]',
   chip: 'z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold tabular-nums transition-colors',
   chipCurrent: 'bg-[var(--color-brand-600)] text-[var(--color-on-brand)]',
-  // The check glyph paints itself in the success tones
+  // Check glyph in success tones
   chipDone: 'bg-[var(--color-success-soft)] ring-2 ring-[var(--color-success)] ring-inset',
   chipTodo:
     'border border-dashed border-[var(--color-border-strong)] text-[var(--color-ink-subtle)]',
@@ -79,7 +79,7 @@ export const ABSENCE_WIZARD = {
   duration: 'mt-1 text-[var(--color-ink-subtle)]',
   warning: 'mt-1 text-sm font-semibold text-[var(--color-warning)]',
   placeholder: 'placeholder:italic placeholder:opacity-70',
-  // One panel, a row per answer
+  // One panel
   choices:
     'divide-y divide-[var(--color-border)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)]',
   choice:
@@ -95,7 +95,7 @@ export const ABSENCE_WIZARD = {
   notice:
     'mx-auto flex max-w-xl items-start gap-3 text-body font-semibold text-balance text-[var(--color-xmas-red)]',
   noticeGlyph: 'mt-0.5 h-5 w-5 shrink-0',
-  // Keeps its room, nothing jumps
+  // Keeps its room
   noticeHidden: 'invisible',
   actions: 'flex flex-wrap items-center justify-center gap-3 pt-2',
   success: 'flex flex-col items-center gap-4 py-4 text-center',
@@ -108,7 +108,7 @@ export const ABSENCE_WIZARD = {
 } as const
 
 /**
- * Reason of an absence, quoted in a small box
+ * Reason of an absence
  * @type {Record<string, string>}
  */
 

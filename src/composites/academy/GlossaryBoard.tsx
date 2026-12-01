@@ -9,8 +9,7 @@ import { GLOSSARY_STYLES } from '@/declarations/ui/variants'
 import { foldText } from '@/utils/format/text/strings'
 
 /**
- * Lexicon of the academy: a search, then one quiet line per term, the word on the left &
- * what it means on the right
+ * Academy lexicon search terms
  * @return {JSX.Element}
  */
 

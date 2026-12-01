@@ -15,7 +15,7 @@ import { PAGE_STYLES } from '@/declarations/ui/variants'
 export const metadata: Metadata = { title: SYSTEM_COPY.probesTitle }
 
 /**
- * Every back-end subject as the last probe saw it
+ * Back-end subjects as last probed
  * @return {Promise<JSX.Element>} - Probes page
  */
 

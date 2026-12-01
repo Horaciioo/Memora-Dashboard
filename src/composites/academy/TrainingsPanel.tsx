@@ -125,7 +125,7 @@ const TrainingRow = ({
 }
 
 /**
- * A junior's own training progression — list
+ * Junior own training progression
  * @param {MyTrainingView[]} initialTrainings - Trainings resolved server-side
  * @return {JSX.Element}
  */

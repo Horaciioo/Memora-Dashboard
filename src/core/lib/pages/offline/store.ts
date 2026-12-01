@@ -5,7 +5,7 @@ import { PAGE_OFFLINE_STORE } from '@/declarations/pages/offline'
 import type { PageDetail } from '@/types/content/pages'
 
 /**
- * Open the device store, null where IndexedDB is missing
+ * Open the device store
  * @return {Promise<IDBDatabase | null>} - Database
  */
 
@@ -55,7 +55,7 @@ const readAll = async (): Promise<OfflineEntry[]> =>
   ((await withTable('readonly', (table) => table.getAll())) as OfflineEntry[] | null) ?? []
 
 /**
- * Drop copies of other accounts & old ones
+ * Drop copies of other accounts
  * @param {string} accountId - Signed-in account
  * @return {Promise<void>} - Pruned
  */
@@ -86,7 +86,7 @@ export const readOfflinePage = async (
     OfflineEntry | undefined) ?? null
 
 /**
- * Pages readable offline, newest first; one account at a time lives here
+ * Pages readable offline
  * @return {Promise<OfflineEntry[]>} - Copies
  */
 
@@ -94,7 +94,7 @@ export const listOfflinePages = async (): Promise<OfflineEntry[]> =>
   (await readAll()).toSorted((left, right) => Date.parse(right.savedAt) - Date.parse(left.savedAt))
 
 /**
- * Keep the last read copy, unsent changes stay
+ * Keep the last read copy
  * @param {string} accountId - Signed-in account
  * @param {PageDetail} page - Page read
  * @return {Promise<void>} - Kept
@@ -118,11 +118,11 @@ export const rememberPage = async (accountId: string, page: PageDetail): Promise
 }
 
 /**
- * Keep the shared state & its readable copy
+ * Keep shared state & readable copy
  * @param {string} accountId - Signed-in account
  * @param {PageDetail} page - Page with its current content
  * @param {Object} doc - Shared state
- * @param {string} doc.yState - State, base64
+ * @param {string} doc.yState - State
  * @param {boolean} doc.isPending - Changes the server lacks
  * @return {Promise<void>} - Kept
  */

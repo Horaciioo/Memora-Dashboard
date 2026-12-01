@@ -16,15 +16,15 @@ const FAILURES: Record<UnbanFailureName, string> = {
 export interface UnbanGateProps {
   slug: string
   failure: UnbanFailureName | null
-  // A request exists but belongs to another account
+  // Request belongs to other account
   isOtherAccount?: boolean
 }
 
 /**
- * Discord sign-in asked before the form or the follow-up
+ * Discord sign-in before form
  * @param {string} slug - Creator segment
  * @param {UnbanFailureName | null} failure - Why the last attempt was refused
- * @param {boolean} [isOtherAccount] - The signed-in account is not the one of the request
+ * @param {boolean} [isOtherAccount] - Account differs from request
  * @return {JSX.Element}
  */
 

@@ -8,7 +8,7 @@ import { featureOfPath } from '@/declarations/features'
 import { useFeatures } from '@/managers/front-end/FeaturesManager'
 
 /**
- * Shows the closed screen instead of a page whose feature is off
+ * Closed screen for off page
  * @param {ReactNode} children - Routed page
  * @return {JSX.Element}
  */

@@ -1,7 +1,7 @@
 import { PLAY_END_TIMING } from '@/declarations/play/endgame/end'
 
 /**
- * Parts of the XP earned by one game
+ * XP parts earned by one game
  * @type {Record<string, string>}
  */
 
@@ -66,6 +66,6 @@ export const PLAY_XP_TIMING = {
   fillMs: 1100,
   pauseMs: 300,
   boxStaggerMs: 120,
-  // Screen offered only this long after the end
+  // Screen offered after the end
   windowMs: 600_000,
 } as const

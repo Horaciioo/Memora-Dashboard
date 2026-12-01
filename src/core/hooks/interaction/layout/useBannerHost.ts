@@ -2,13 +2,13 @@
 
 import { useSyncExternalStore } from 'react'
 
-// The slot never changes once the banner is mounted
+// Slot never changes once banner mounted
 const subscribeNothing = () => () => undefined
 
 /**
- * Slot of the page banner a client component carries its content into
+ * Page banner slot for client content
  * @param {string} hostId - Identifier of the slot
- * @return {HTMLElement | null} - Slot, null until the banner is mounted
+ * @return {HTMLElement | null} - Slot
  */
 
 export const useBannerHost = (hostId: string): HTMLElement | null =>

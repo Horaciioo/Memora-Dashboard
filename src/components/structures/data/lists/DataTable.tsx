@@ -17,7 +17,7 @@ import { useMenu, type MenuItem } from '@/managers/front-end'
  * @property {string} key - Column identifier
  * @property {string} header - Column header
  * @property {(row: T) => ReactNode} render - Cell renderer
- * @property {(row: T) => string | number} [sortValue] - Sort key, makes the column sortable
+ * @property {(row: T) => string | number} [sortValue] - Sort key for the column
  * @property {string} [className] - Extra classes merged onto every cell
  */
 
@@ -34,10 +34,10 @@ export interface DataTableProps<T> {
   rows: T[]
   getRowId: (row: T) => string
   isLoading?: boolean
-  // Shown in place of the body once rows is empty & isLoading is false
+  // Shown in place of empty body
   emptyState?: EmptyStateProps
   onRowOpen?: (row: T) => void
-  // Entries of the right click menu of a row
+  // Right click menu entries
   rowMenu?: (row: T) => MenuItem[]
   activeRowId?: string
   // Rows per page
@@ -46,12 +46,12 @@ export interface DataTableProps<T> {
 }
 
 /**
- * Table that substitutes its body with row skeletons while isLoading is true
+ * Table with row skeletons while loading
  * @param {DataTableColumn<T>[]} columns - Column definitions rendered in order
  * @param {T[]} rows - Data rows
  * @param {(row: T) => string} getRowId - Stable key extractor for each row
- * @param {boolean} [isLoading] - Swaps the body for row skeletons when true
- * @param {EmptyStateProps} [emptyState] - Swaps the body for this once rows is empty
+ * @param {boolean} [isLoading] - Row skeletons while true
+ * @param {EmptyStateProps} [emptyState] - Swaps body once rows are empty
  * @param {(row: T) => void} [onRowOpen] - Called on click & on Enter
  * @param {(row: T) => MenuItem[]} [rowMenu] - Entries of the right click menu
  * @param {string} [activeRowId] - Row painted as selected
@@ -107,7 +107,7 @@ export const DataTable = <T,>({
     )
   }
 
-  // Every column past the first rides in a wrapped meta row on the mobile card
+  // Mobile meta row for later columns
   const metaOf = (row: T) =>
     columns.slice(1).flatMap((column) => {
       const node = column.render(row)

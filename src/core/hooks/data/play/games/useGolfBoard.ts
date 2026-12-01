@@ -12,7 +12,7 @@ const GOLF_SHAPE: LiveBoardShape<GolfBoardView, GolfBoardState> = {
 }
 
 /**
- * Live golf board: server render first, then each move read from the stream
+ * Live golf board server render
  * @param {string} sessionId - Game
  * @param {GolfBoardView} initial - Board of the page render
  * @return {GolfBoardState} - Newest board

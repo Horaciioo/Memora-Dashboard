@@ -15,7 +15,7 @@ export type ChatBadge = 'broadcaster' | 'moderator' | 'vip' | 'bot' | 'subscribe
 export type MemoraRank = 'admin' | 'responsable' | 'moderator'
 
 /**
- * Who a chatter is to the team, for the name colour
+ * Chatter role for team
  * @typedef {'creator' | MemoraRank | 'viewer'} ChatTier
  */
 
@@ -40,7 +40,7 @@ export interface Chatter {
 }
 
 /**
- * Piece of a message as the platform cut it
+ * Piece of a message as cut
  * @typedef {Object} ChatFragment
  * @property {'text' | 'emote' | 'mention'} type - Nature
  * @property {string} text - Words as typed
@@ -81,11 +81,11 @@ export interface ChatMessage {
   author: Chatter
   text: string
   sentAt: string
-  // Text cut into words, emotes & mentions
+  // Text cut into words
   fragments?: ChatFragment[]
   // Line this one answers
   reply?: ChatReply
-  // First message of this chatter on the channel
+  // First message of this chatter
   isFirst?: boolean
   // Removed by a moderator
   deletedBy?: string | null
@@ -112,14 +112,14 @@ export interface HeldMessage {
 }
 
 /**
- * Message pinned at the top of the chat
+ * Message pinned atop the chat
  * @typedef {Object} PinnedMessage
  * @property {string} messageId - Message identifier
  * @property {Chatter} author - Who wrote it
  * @property {string} text - Message
  * @property {ChatFragment[]} fragments - Message cut into pieces
  * @property {string} pinnedBy - Who pinned it
- * @property {string | null} endsAt - ISO end, none when it stays until the stream ends
+ * @property {string | null} endsAt - ISO end
  */
 
 export interface PinnedMessage {
@@ -132,12 +132,12 @@ export interface PinnedMessage {
 }
 
 /**
- * One Twitch emote a message may carry
+ * One Twitch emote a message carries
  * @typedef {Object} TwitchEmote
  * @property {string} id - Emote identifier
  * @property {string} name - Word that writes it
  * @property {boolean} animated - Emote moves
- * @property {'subscriptions' | 'bitstier' | 'follower' | null} kind - What unlocks it, none for a free one
+ * @property {'subscriptions' | 'bitstier' | 'follower' | null} kind - What unlocks it
  * @property {boolean} isLocked - The member cannot use it
  */
 
@@ -154,7 +154,7 @@ export interface TwitchEmote {
  * @typedef {Object} LiveEmotes
  * @property {TwitchEmote[]} global - Emotes of Twitch itself
  * @property {TwitchEmote[]} channel - Emotes of the channel
- * @property {boolean} isVerified - What the member may use was checked
+ * @property {boolean} isVerified - Member access was checked
  */
 
 export interface LiveEmotes {
@@ -175,7 +175,7 @@ export interface ChatModes {
   emotes: boolean
   // Seconds between two messages
   slowSeconds: number | null
-  // Minutes a follower must have followed, none while the mode is off
+  // Minutes a follower must have followed
   followerMinutes?: number | null
 }
 

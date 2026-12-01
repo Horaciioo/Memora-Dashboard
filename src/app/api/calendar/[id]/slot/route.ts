@@ -46,7 +46,7 @@ export const POST = createProtectedRoute({
       changed = await takeSlot(params.id, session.id)
     }
 
-    // Once everyone said they come, the slots nobody took go
+    // Once everyone said they come
     const removed = await closeSeriesIfComplete(params.id)
 
     return {

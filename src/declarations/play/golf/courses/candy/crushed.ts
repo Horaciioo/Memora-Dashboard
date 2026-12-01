@@ -5,7 +5,7 @@ import { GolfSurfaces } from '@/utils/constants/games/golf'
 const sand = { surface: GolfSurfaces.Sand }
 
 /**
- * La Montagne de glace pilée: a hill with a spinner on top, ringed by icing sugar
+ * La Montagne spinner hill
  * @return {GolfHoleLayout} - Hole
  */
 

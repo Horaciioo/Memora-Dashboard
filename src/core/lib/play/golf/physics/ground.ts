@@ -12,7 +12,7 @@ import { GolfSurfaces } from '@/utils/constants/games/golf'
 const { physics } = GOLF_SETTINGS
 
 /**
- * Ball lost in the void or the water
+ * Ball lost in void or water
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Body
  * @param {'fall' | 'splash'} kind - Sound
@@ -26,7 +26,7 @@ const loseBall = (world: GolfWorld, body: GolfBody, kind: 'fall' | 'splash'): vo
 }
 
 /**
- * Ghost floats over everything, back to its spot when it stops in the void
+ * Ghost floats over everything
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Body
  * @param {boolean} isResting - Just stopped
@@ -53,7 +53,7 @@ const floatGhost = (world: GolfWorld, body: GolfBody, isResting: boolean): void 
 }
 
 /**
- * Ball leaving the ground, its slope speed kept
+ * Ball leaving the ground
  * @param {GolfBody} body - Body
  * @return {void}
  */
@@ -66,7 +66,7 @@ const takeOff = (body: GolfBody): void => {
 }
 
 /**
- * Ball meeting the ground, bouncing when it lands hard
+ * Ball meeting the ground
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Body
  * @param {GolfPad} pad - Slab landed on
@@ -91,7 +91,7 @@ const land = (world: GolfWorld, body: GolfBody, pad: GolfPad): void => {
 }
 
 /**
- * Flight under gravity until a slab or the void
+ * Flight under gravity to void
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Body
  * @param {number} dt - Seconds
@@ -107,14 +107,14 @@ const fly = (world: GolfWorld, body: GolfBody, dt: number): void => {
 }
 
 /**
- * Rolling on a slab, off the edge into the air
+ * Rolling on a slab
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Body
  * @return {void}
  */
 
 const roll = (world: GolfWorld, body: GolfBody): void => {
-  // Same slab while it holds, else the one under
+  // Same slab while it holds
   const { pads } = world.input.hole
   const pad =
     body.pad && padHolds(body.pad, body.x, body.z)
@@ -127,7 +127,7 @@ const roll = (world: GolfWorld, body: GolfBody): void => {
 }
 
 /**
- * Ground under a ball after a move: roll, flight, cup & orbs
+ * Ground under ball after move
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Body
  * @param {Object} step - Moment

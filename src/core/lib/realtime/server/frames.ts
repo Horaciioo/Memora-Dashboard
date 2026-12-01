@@ -4,10 +4,10 @@ import { subscribeLive } from '@/core/lib/lives/chat/bus'
 import type { RealtimeConnection } from '@/core/lib/realtime/server/types'
 import { REALTIME_KINDS } from '@/declarations/system/infrastructure/realtime'
 
-// Fallback event of a signal without type
+// Fallback event for untyped signal
 const DEFAULT_EVENT = 'changed'
 
-// One text per signal & topic, for every reader
+// One text per signal & topic
 const written = new WeakMap<object, Map<string, string>>()
 
 /**
@@ -34,7 +34,7 @@ export const eventOf = (payload: unknown): string => {
 }
 
 /**
- * Frame of a bus signal, written once whatever the readers
+ * Frame of a bus signal
  * @param {string} topic - Topic
  * @param {unknown} payload - Signal
  * @return {string} - Frame text
@@ -55,7 +55,7 @@ export const signalFrame = (topic: string, payload: unknown): string => {
 }
 
 /**
- * Hand every signal of a bus topic to one socket
+ * Bus topic signals to one socket
  * @param {string} topic - Topic
  * @param {RealtimeConnection} connection - Socket
  * @param {(payload: unknown) => boolean} [accept] - Signals let through

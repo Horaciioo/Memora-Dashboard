@@ -11,8 +11,8 @@ import type { PlayAdminLogPage } from '@/types/games/play/admin'
 const STALE_MS = 15000
 
 /**
- * One page of the Play journal for the filters chosen, the previous page shown while the next loads
- * @param {Record<string, string>} filters - q, period, type, player, page
+ * Play journal page for filters
+ * @param {Record<string, string>} filters - q
  * @return {{ data: PlayAdminLogPage | undefined, isLoading: boolean, isError: boolean }} - Page & state
  */
 

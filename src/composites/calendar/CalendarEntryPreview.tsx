@@ -21,7 +21,7 @@ const CARD_WIDTH = 288
 const OFFSET = 14
 
 /**
- * Floating read-only glance at a calendar entry
+ * Floating calendar entry glance
  * @param {CalendarEntry} entry - Entry under the pointer
  * @param {DOMRect} anchor - Bounding box of the chip
  * @return {JSX.Element | null}
@@ -40,7 +40,7 @@ export const CalendarEntryPreview = ({ entry, anchor }: CalendarEntryPreviewProp
   const above = anchor.top > 220
   const top = above ? anchor.top - OFFSET : anchor.bottom + OFFSET
 
-  // Tip lands on the middle of the chip
+  // Tip lands on chip middle
   const tip = Math.max(16, Math.min(anchor.left + anchor.width / 2 - left, CARD_WIDTH - 16))
 
   return createPortal(

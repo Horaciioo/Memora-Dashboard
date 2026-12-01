@@ -13,7 +13,7 @@ const say = (value: string): string =>
   /^\d{4,}$/.test(value) ? Number(value).toLocaleString('fr-FR') : value
 
 /**
- * By the numbers: six giant figures, labels kept short
+ * Six giant figures
  * @param {BilanFigure[]} figures - Figures of the bilan
  * @return {JSX.Element}
  */

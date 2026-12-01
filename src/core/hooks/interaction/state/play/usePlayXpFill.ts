@@ -6,7 +6,7 @@ import { PLAY_XP_TIMING } from '@/declarations/play/progress/xp'
 import type { PlayLevelView } from '@/types/games/play/profile'
 import type { PlayRewardLadder } from '@/types/games/play/endgame'
 
-// Delay between two segments, so the empty bar paints first
+// Delay between two segments
 const RESET_MS = 60
 
 /**
@@ -18,7 +18,7 @@ const RESET_MS = 60
 const shareOf = ({ into, needed }: PlayLevelView): number => (needed ? into / needed : 1)
 
 /**
- * Bar filling from the old standing to the new one, through the level up when there is one
+ * Bar fills old to new
  * @param {PlayRewardLadder} ladder - Standing before & after
  * @return {{ level: number, share: number, isFilling: boolean, hasLeveled: boolean }} - Bar state
  */

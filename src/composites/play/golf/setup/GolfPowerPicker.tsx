@@ -38,10 +38,10 @@ const QuickActions = ({ actions }: { actions: { label: string; onClick: () => vo
 )
 
 /**
- * Powers the orbs may give, by kind, each one on or off
+ * Powers the orbs may give
  * @param {Object} props - Picker
  * @param {GolfPowerName[]} props.value - Powers on
- * @param {boolean} props.collisions - Balls meet, else collision powers are greyed
+ * @param {boolean} props.collisions - Balls meet
  * @param {(powers: GolfPowerName[]) => void} props.onChange - New pick
  * @return {JSX.Element}
  */

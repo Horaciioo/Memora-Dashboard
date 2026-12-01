@@ -11,7 +11,7 @@ import type { PlayBotStrategy } from '@/types/games/play/bots'
 type JumbleBoardView = Awaited<ReturnType<typeof jumbleView>>
 
 /**
- * Jumble bot, reads the word after a pause that grows with its length
+ * Jumble bot
  * @type {PlayBotStrategy}
  */
 
@@ -20,7 +20,7 @@ export const JUMBLE_BOT: PlayBotStrategy = {
     const board = view as JumbleBoardView
     if (board.isOver || board.reveal || !board.scrambled) return null
 
-    // Blank on this word, the bot lets it go
+    // Blank on this word
     const turn = `${board.round}:${board.scrambled}`
     const persona = personaOf(botId)
     if (seeded(`${botId}:${turn}`) < PLAY_BOT_SETTINGS.jumble.failRate[level] * persona.sloppy)
@@ -29,10 +29,10 @@ export const JUMBLE_BOT: PlayBotStrategy = {
     const word = wordOfLetters(board.scrambled)
     if (!word) return null
 
-    // Longer words take longer to read, a word of the pace length sets the base
+    // Longer words take longer to read
     const { min, max } = PLAY_BOT_SETTINGS.jumble.thinkMs
     const reach = seeded(`${botId}:${turn}:pace`)
-    // Reading slows down less than the length
+    // Reading slows less than length
     const size = (board.length / JUMBLE_SETTINGS.paceLength) ** 0.7
 
     return {

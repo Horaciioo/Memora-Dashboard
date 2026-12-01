@@ -260,12 +260,12 @@ export type LucideIcon = ComponentType<{ className?: string } & Record<string, u
 
 interface Look {
   weight?: IconWeight
-  // Tailwind colour class painted on the icon
+  // Tailwind colour class on icon
   tone?: string
 }
 
 /**
- * Phosphor icon wearing a fixed weight & colour
+ * Phosphor icon fixed weight & colour
  * @param {Icon} Base - Phosphor icon
  * @param {Look} [look] - Weight & colour
  * @return {LucideIcon}
@@ -282,10 +282,10 @@ const phosphor = (Base: Icon, look: Look = {}): LucideIcon => {
   return Painted
 }
 
-// Memora Play: chunky keys, two-tone objects, cartoon but plain
+// Memora Play chunky keys
 const PLAY_BOLD: Look = { weight: 'bold' }
 const PLAY_DUO: Look = { weight: 'duotone' }
-// Mobile tabs: one tone
+// Mobile tabs one tone
 const PLAY_FILL: Look = { weight: 'fill' }
 
 // Moderation colours
@@ -320,13 +320,13 @@ export const ICONS = {
   statusDot: StatusDotGlyph,
   twitch: TwitchGlyph,
   youtube: YoutubeGlyph,
-  // Sanctions, one colour each
+  // Sanctions
   modDelete: phosphor(Trash, { tone: TONE_DANGER }),
   modTimeout: phosphor(Timer, { tone: TONE_CAUTION }),
   modBan: phosphor(Prohibit, { tone: TONE_DANGER }),
   modUnban: phosphor(UserCheck, { tone: TONE_SUCCESS }),
   modWarn: phosphor(Warning, { tone: TONE_WARN }),
-  // Custom action glyphs, tone left to the moderator
+  // Custom action glyphs
   actTrash: phosphor(Trash),
   actTimer: phosphor(Timer),
   actClock: phosphor(Clock),
@@ -492,7 +492,7 @@ export const ICONS = {
   sheet: phosphor(IdentificationCard),
   shield: phosphor(ShieldCheck),
   shieldOutline: phosphor(Shield),
-  // Role glyphs, kept as drawn
+  // Role glyphs
   flame: FlameGlyph,
   lag: LagGlyph,
   crown: CrownGlyph,
@@ -502,7 +502,7 @@ export const ICONS = {
   briefcase: BriefcaseGlyph,
   employee: EmployeGlyph,
   legacy: ResponsableGlyph,
-  // One per fixed function, kept as drawn
+  // One per fixed function
   functionDiscord: DiscordFunctionGlyph,
   functionLive: LiveFunctionGlyph,
   functionAnimator: AnimatorFunctionGlyph,
@@ -634,7 +634,7 @@ export const ICONS = {
 export type IconName = keyof typeof ICONS
 
 /**
- * Solid versions of the trophy glyphs, worn once a trophy is won
+ * Solid versions of the trophy glyphs
  * @type {Partial<Record<IconName, LucideIcon>>}
  */
 

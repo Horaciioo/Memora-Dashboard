@@ -32,7 +32,7 @@ export interface CreatorFileProps {
 }
 
 /**
- * Creator file: a left box with the logo & name, channels & administration under it, teams beside
+ * Creator file left box
  * @param {CreatorFileProps} props - Data resolved server-side
  * @return {JSX.Element}
  */

@@ -17,8 +17,8 @@ export interface ViewerSanctionListProps {
 }
 
 /**
- * Sanctions of a viewer: date, kind, reason, the message on demand
- * @param {ViewerSanction[] | null} history - Sanctions, latest first
+ * Viewer sanctions list
+ * @param {ViewerSanction[] | null} history - Sanctions
  * @return {JSX.Element}
  */
 

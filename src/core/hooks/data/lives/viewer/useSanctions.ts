@@ -56,7 +56,7 @@ export interface SanctionCollection {
 }
 
 /**
- * Drive the sanction panel of one creator
+ * Creator sanction panel
  * @param {SanctionPanelView} initialPanel - Panel resolved server-side
  * @return {SanctionCollection} - State & mutations
  */
@@ -104,7 +104,7 @@ export const useSanctions = (initialPanel: SanctionPanelView): SanctionCollectio
       )
       if (!next) return false
 
-      // A card renamed from the panel never opens its sheet
+      // Renamed card never opens sheet
       setOpen((current) => (current?.id === id ? next : current))
       await refresh()
 

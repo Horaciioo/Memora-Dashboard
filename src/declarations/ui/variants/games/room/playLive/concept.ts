@@ -1,20 +1,20 @@
 /**
- * Concept window of a game hub: its steps, the golf powers
+ * Concept window of a game hub
  * @type {Record<string, string>}
  */
 
 export const PLAY_CONCEPT_UI = {
   root: 'flex flex-col gap-4',
   list: 'flex flex-col',
-  // Rail outside the box, the card beside it
+  // Rail outside the box
   step: 'flex gap-3 not-last:*:last:mb-2',
   rail: 'flex flex-col items-center self-stretch',
   stepNumber:
     'grid size-8 shrink-0 place-items-center rounded-full bg-[var(--play-key)] text-sm font-extrabold text-[var(--play-key-ink)] tabular-nums',
-  // Whole dashes only, so the rail runs on across the boxes
+  // Whole dashes only
   stepLine:
     'w-0.5 flex-1 bg-[linear-gradient(to_bottom,var(--play-key)_0_60%,transparent_60%)] bg-size-[0.125rem_0.625rem] bg-repeat-round opacity-60 first:mb-1 last:mt-1',
-  // Margin, not padding, so the rail stretches over the gap
+  // Margin
   stepBody: 'play-raised flex min-w-0 flex-1 flex-col gap-1 p-4',
   stepTitle: 'text-base font-extrabold tracking-tight text-[var(--play-ink)]',
   stepText: 'text-sm text-[var(--play-ink-soft)]',

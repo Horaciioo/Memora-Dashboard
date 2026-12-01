@@ -7,7 +7,7 @@ import type { ConcordatState } from '@/types/games/concordat'
 import { ConcordatPowers } from '@/utils/constants/games/concordat'
 
 /**
- * Share the living nations out in teams, uneven sizes differ by one
+ * Share living nations in teams
  * @param {ConcordatState} state - Game
  * @param {number} count - Team count
  * @return {void}
@@ -28,7 +28,7 @@ export const drawTeams = (state: ConcordatState, count: number): void => {
     state.teams[player.id - 1] = (index % teams) + 1
   })
 
-  // Troops pushing a new team mate go home
+  // Troops pushing new mate go home
   for (const corps of [...state.corps]) {
     if (corps.target && state.teams[corps.owner - 1] === state.teams[corps.target - 1]) {
       disband(state, corps, 0)
@@ -39,7 +39,7 @@ export const drawTeams = (state: ConcordatState, count: number): void => {
 }
 
 /**
- * Open the format at the start of play
+ * Open format at play start
  * @param {ConcordatState} state - Game
  * @param {number} count - Team count asked
  * @return {void}
@@ -54,7 +54,7 @@ export const openMode = (state: ConcordatState, count: number): void => {
 }
 
 /**
- * Redraw temporary teams when their time is up
+ * Redraw temporary teams at end
  * @param {ConcordatState} state - Game
  * @return {void}
  */

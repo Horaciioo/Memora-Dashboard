@@ -7,7 +7,7 @@ import { useVisitedPaths } from '@/core/hooks/interaction/state/saved/useVisited
 import { ROUTES } from '@/declarations/navigation'
 
 /**
- * Records each page opened, the home excepted
+ * Records each page opened
  * @return {null}
  */
 

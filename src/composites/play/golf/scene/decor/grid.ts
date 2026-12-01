@@ -12,7 +12,7 @@ const CELL = GOLF_SETTINGS.grid.cell
 export const GRID_BALLS = GOLF_SETTINGS.maxPlayers
 
 /**
- * Cell of a map point, the same on every slab
+ * Cell of a map point
  * @param {number} x - Map x
  * @param {number} z - Map z
  * @param {number} cell - Cell side
@@ -25,7 +25,7 @@ export const gridCellOf = (x: number, z: number, cell: number = CELL): [number, 
 ]
 
 /**
- * Glow radius at a time, tightening toward the ball then easing back
+ * Glow radius at a time
  * @param {number} seconds - Time
  * @return {number} - Radius in metres
  */
@@ -34,15 +34,15 @@ export const haloRadius = (seconds: number): number =>
   halo.radius - halo.amplitude * (0.5 - 0.5 * Math.cos((2 * Math.PI * seconds) / halo.period))
 
 /**
- * Uniforms shared by every ground material of the canvas
+ * Shared canvas ground uniforms
  * @typedef {Object} GolfGridUniforms
  */
 
 export const GRID_UNIFORMS = {
-  // Played hole spot on its map, keeps cells aligned across holes
+  // Played hole spot on its map
   uGridOrigin: { value: new Vector2() },
   uHaloRadius: { value: halo.radius as number },
-  // x z, growth from the ball, strength
+  // x z
   uBalls: { value: Array.from({ length: GRID_BALLS }, () => new Vector4()) },
 }
 
@@ -62,7 +62,7 @@ float gridHash(vec2 cell) {
 }
 `
 
-// Faint joints & tint per cell, whole cells lit white round resting balls
+// Faint joints & tint per cell
 const FRAGMENT_BODY = `
 vec2 gridAt = (vGridWorld + uGridOrigin) / ${glsl(CELL)};
 vec2 gridCell = floor(gridAt);
@@ -87,7 +87,7 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0), gridLit);
 `
 
 /**
- * Hooks level lines, the cell grid & the resting glow into a ground material
+ * Hooks level lines
  * @param {WebGLProgramParametersWithUniforms} shader - Shader
  * @return {void}
  */

@@ -10,13 +10,13 @@ import { pieceRng } from '@/composites/play/naval/world/noise'
 import { extrude, shade, sunlit } from '@/composites/play/naval/world/pen'
 import type { Lift } from '@/composites/play/naval/world/pen'
 
-// Squares of one terrace of the hill, & its rise
+// Squares of one hill terrace
 const TERRACE_DEPTH = 1.9
 const TERRACE_RISE = 0.42
 const TERRACES = 5
 
 /**
- * One terrace: its retaining wall & dry garden ground
+ * Terrace wall & garden
  * @param {DecorScene} scene - Scene
  * @param {Object} terrace - Front row & height
  * @return {Lift} - Lift of its ground
@@ -44,7 +44,7 @@ const paintTerraceGround = (
 }
 
 /**
- * Small white chapel: a box, a terracotta dome & its bell tower
+ * Small white chapel box
  * @param {DecorScene} scene - Scene
  * @param {Object} chapel - Corner & base
  * @return {void}
@@ -94,9 +94,9 @@ const paintChapel = (
 }
 
 /**
- * Houses along one terrace, lanes between them, a tree or bush now & then
+ * Houses along one terrace
  * @param {DecorScene} scene - Scene
- * @param {Object} row - Front row, base, rank & source
+ * @param {Object} row - Front row
  * @return {void}
  */
 
@@ -145,7 +145,7 @@ const paintRow = (
 }
 
 /**
- * Hill village over the harbour: stone terraces climbing, white houses, tiled roofs, chapel, cypresses
+ * Hill village over harbour
  * @param {DecorScene} scene - Scene
  * @return {void}
  */
@@ -158,7 +158,7 @@ export const paintVillage: DecorPainter = (scene) => {
     const base = paintTerraceGround(scene, { y, height: 0.3 + rank * TERRACE_RISE })
     paintRow(scene, { y, base, rank, rng })
   }
-  // A few olive trees in the gardens above the roofs
+  // Few olive trees above roofs
   pen.save()
   pen.globalAlpha = 0.9
   for (let tree = 0; tree < 6; tree += 1) {

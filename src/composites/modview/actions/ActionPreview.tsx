@@ -11,7 +11,7 @@ const NO_RUN = () => undefined
 const SAMPLE_TARGET = { chatterId: 'preview', messageId: 'preview' }
 
 /**
- * Fake chat line wearing the buttons as they will be
+ * Fake chat line with buttons
  * @param {ModActionConfig[]} actions - Draft list
  * @return {JSX.Element}
  */

@@ -9,7 +9,7 @@ import type { PlayBotStrategy } from '@/types/games/play/bots'
 type LudoBoardView = Awaited<ReturnType<typeof ludoView>>
 
 /**
- * Ludo bot, the auto move order
+ * Ludo bot
  * @type {PlayBotStrategy}
  */
 
@@ -19,13 +19,13 @@ export const LUDO_BOT: PlayBotStrategy = {
     if (board.isOver) return null
     const at = pauseAfter(latest(now, new Date(board.startsAt)), PLAY_BOT_SETTINGS.ludo.thinkMs)
 
-    // A duel: bots on the waiting list throw their own die
+    // Duel bots throw own die
     if (board.pending?.type === 'duel') {
       const isWaiting = 'waiting' in board.pending && board.pending.waiting.includes(botId)
 
       return isWaiting ? { key: `duel:${board.rev}`, raw: { type: 'duelRoll' }, at } : null
     }
-    // A storm of dice: every colour throws its own die
+    // Storm of dice each throws die
     if (board.pending?.type === 'frenzy') {
       const isWaiting = 'waiting' in board.pending && board.pending.waiting.includes(botId)
 
@@ -33,7 +33,7 @@ export const LUDO_BOT: PlayBotStrategy = {
     }
     if (board.turnId !== botId) return null
 
-    // Joker kept for the malus, the best die kept of two
+    // Joker kept for the malus
     const pending = board.pending
     if (pending?.type === 'joker')
       return { key: `joker:${board.rev}`, raw: { type: 'joker', use: true }, at }
@@ -46,7 +46,7 @@ export const LUDO_BOT: PlayBotStrategy = {
     // Throw first
     if (board.dice === null) return { key: `roll:${board.rev}`, raw: { type: 'roll' }, at }
 
-    // Best pawn on the board it sees
+    // Best pawn on board seen
     const seats = board.players
       .filter((player) => !player.hasLeft)
       .map((player) =>

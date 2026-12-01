@@ -11,7 +11,7 @@ import type {
 } from '@/composites/play/golf/scene/camera/pointer'
 
 /**
- * Pointer gestures of the course, handlers always the latest
+ * Pointer gestures of the course
  * @param {GolfPointerInput} input - Course & handlers
  * @return {RefObject<GolfPointerState>} - Live aim & spot
  */

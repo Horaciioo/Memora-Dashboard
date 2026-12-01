@@ -10,7 +10,7 @@ export interface MobileDayDotsProps {
 }
 
 /**
- * Entries of a phone month day as coloured dots, the day itself opens the list
+ * Phone month day coloured dots
  * @param {CalendarEntry[]} entries - Entries to stand for
  * @return {JSX.Element | null}
  */

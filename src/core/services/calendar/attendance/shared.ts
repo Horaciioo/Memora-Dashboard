@@ -2,24 +2,24 @@ import 'server-only'
 import type { AttendanceHours, AttendancePerson } from '@/types/organisation/calendar'
 import type { Prisma } from '@prisma/client'
 
-// Roll-call notification always points back at the calendar
+// Roll-call notification points to calendar
 export const NOTIFY = {
   kind: 'AttendanceRequested',
   target: 'calendar',
 } as const
 
-// Row shape every roster reader maps from
+// Row shape roster readers map from
 export type AttendanceRow = Prisma.EventAttendanceGetPayload<{
   include: { account: { select: { displayName: true; avatarUrl: true; role: true } } }
 }>
 
 /**
- * Who a roll-call convenes besides the teams & members named on the form
+ * Who roll-call convenes beyond form
  * @typedef {Object} RosterAudience
  * @property {boolean} [everyone] - Whole perimeter
  * @property {string | null} [youtuberId] - Whole team of a creator
  * @property {boolean} [responsables] - Every Responsable & Administrator
- * @property {{ youtuberId: string | null, functionName: string } | null} [team] - Team of a creator for a function, with its Responsables
+ * @property {{ youtuberId: string | null, functionName: string } | null} [team] - Team of creator for function
  * @property {boolean} [includeLeadership] - Responsables & Administrators are convened too
  */
 
@@ -44,7 +44,7 @@ export const functionTeamWhere = (
 ): Prisma.TeamWhereInput => ({ youtuberId, archived: false, jobFunction: { name: functionName } })
 
 /**
- * Map an account row to a roster person
+ * Map account row to roster person
  * @param {AttendanceRow} row - Roster row
  * @return {AttendancePerson} - Roster person
  */

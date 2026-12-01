@@ -25,7 +25,7 @@ export const assertCanRead = ({ access }: UnbanCaller): void => {
 }
 
 /**
- * Page size asked for, held between one & the maximum
+ * Page size asked for
  * @param {number | undefined} limit - Size asked for
  * @return {number} - Size used
  */
@@ -34,7 +34,7 @@ const pageSize = (limit: number | undefined): number =>
   Math.min(Math.max(1, limit ?? PAGINATION_SETTINGS.defaultPerPage), PAGINATION_SETTINGS.maxPerPage)
 
 /**
- * Requests of the perimeter, newest first, cut by a cursor
+ * Requests of the perimeter
  * @param {RequestFilters} filters - Narrowing
  * @param {UnbanCaller} caller - Who acts
  * @return {Promise<UnbanRequestPage>} - One page
@@ -64,7 +64,7 @@ export const listRequests = async (
 }
 
 /**
- * File of one request, hidden when it is out of the perimeter
+ * File of one request
  * @param {string} id - Request identifier
  * @param {UnbanCaller} caller - Who acts
  * @return {Promise<UnbanRequestDetail>} - Detail
@@ -85,7 +85,7 @@ export const readRequest = async (id: string, caller: UnbanCaller): Promise<Unba
 }
 
 /**
- * Journal of a request & of its link, newest first
+ * Journal of request & its link
  * @param {string} id - Request identifier
  * @param {UnbanCaller} caller - Who acts
  * @return {Promise<ActivityEntry[]>} - Entries

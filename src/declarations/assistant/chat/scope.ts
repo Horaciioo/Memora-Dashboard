@@ -1,7 +1,7 @@
 import type { ChatTopic } from '@/declarations/assistant/chat/types'
 
 /**
- * Subjects outside Memora, turned back kindly
+ * Subjects outside Memora
  * @type {ChatTopic[]}
  */
 

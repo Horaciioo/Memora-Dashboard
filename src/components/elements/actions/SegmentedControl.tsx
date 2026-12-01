@@ -7,9 +7,9 @@ import { cn } from '@/utils/classnames'
 export interface SegmentedOption<TValue extends string> {
   value: TValue
   label: string
-  // Shown alone, the label stays as the accessible name
+  // Shown alone
   icon?: IconName
-  // Spans the row, options sharing it evenly
+  // Spans the row
   isFull?: boolean
 }
 
@@ -19,11 +19,11 @@ export interface SegmentedControlProps<TValue extends string> {
   onChange: (value: TValue) => void
   // Names the group for assistive technology
   label: string
-  // Spans the row, options sharing it evenly
+  // Spans the row
   isFull?: boolean
   // Dressed for Memora Play
   isPlay?: boolean
-  // Play only: hugs its content & writes glyph & label together
+  // Play only glyph & label
   isInline?: boolean
 }
 
@@ -35,7 +35,7 @@ export interface SegmentedControlProps<TValue extends string> {
  * @param {string} label - Accessible group name
  * @param {boolean} [isFull] - Spans the row
  * @param {boolean} [isPlay] - Memora Play look
- * @param {boolean} [isInline] - Play: glyph beside label, hugging
+ * @param {boolean} [isInline] - Play glyph beside label
  * @return {JSX.Element}
  */
 

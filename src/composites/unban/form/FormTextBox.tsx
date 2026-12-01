@@ -13,7 +13,7 @@ export interface FormTextBoxProps {
 }
 
 /**
- * Box holding one text of the form, written in markdown
+ * Box holding form text
  * @param {FormTextBoxProps} props - Component props
  * @return {JSX.Element}
  */

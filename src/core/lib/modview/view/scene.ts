@@ -76,17 +76,17 @@ export interface ModViewScene {
   maxMessages?: number
 }
 
-// Seconds a platform removal & the gesture behind it may arrive apart
+// Seconds platform removal may arrive apart
 const CORRELATION_SECONDS = 15
 
-// Acts that clear every line of their target
+// Acts clear every line of target
 const CLEARING_ACTS = new Set<ModAct['kind']>(['ban', 'timeout'])
 
 /**
- * Moderator whose ban or timeout just cleared a chatter
- * @param {ModAct[]} acts - Recent acts, newest first
+ * Moderator ban clears chatter
+ * @param {ModAct[]} acts - Recent acts
  * @param {string} chatterId - Chatter cleared
- * @return {string | null} - Moderator, none when no act explains it
+ * @return {string | null} - Moderator
  */
 
 const clearerOf = (acts: ModAct[], chatterId: string): string | null => {
@@ -162,7 +162,7 @@ export const applySceneEvent = (
         view: { ...view, messages: [...view.messages, event.message].slice(-maxMessages) },
       }
     case 'act': {
-      // A removal also greys the line in the chat
+      // Removal greys line in chat
       const messages = event.deleteMessageId
         ? strike(
             view.messages,
@@ -171,7 +171,7 @@ export const applySceneEvent = (
             true
           )
         : CLEARING_ACTS.has(event.act.kind) && event.act.targetId
-          ? // The platform mark gives way to the moderator's name
+          ? // Platform mark gives way
             strike(
               view.messages,
               (line) =>
@@ -201,7 +201,7 @@ export const applySceneEvent = (
       const held = view.held.find((entry) => entry.id === event.heldId)
       if (!held) return state
 
-      // Rejected unhandled, kept in the history with its author
+      // Rejected unhandled
       const released = applySceneEvent(state, { kind: 'release', heldId: held.id })
 
       return applySceneEvent(released, {
@@ -334,7 +334,7 @@ export const applySceneEvent = (
 }
 
 /**
- * Find a chatter anywhere in the scene
+ * Find chatter in scene
  * @param {ModViewState} view - Mod View state
  * @param {string} chatterId - Chatter identifier
  * @return {string} - Display name
@@ -344,10 +344,10 @@ const nameOf = (view: ModViewState, chatterId: string): string =>
   view.messages.find((message) => message.author.id === chatterId)?.author.name ?? chatterId
 
 /**
- * Reply field of a line answering another
+ * Reply field of answering line
  * @param {ModViewState} view - Mod View state
  * @param {string} [parentId] - Line answered
- * @return {{ reply?: ChatReply }} - Reply, none when the line stands alone
+ * @return {{ reply?: ChatReply }} - Reply
  */
 
 const replyFrom = (view: ModViewState, parentId?: string): { reply?: ChatReply } => {
@@ -464,7 +464,7 @@ export const applySceneIntent = (
         }),
       })
 
-      // An approved message lands in the chat
+      // Approved message lands in chat
       if (!intent.approve || !held) return logged
 
       return applySceneEvent(logged, {

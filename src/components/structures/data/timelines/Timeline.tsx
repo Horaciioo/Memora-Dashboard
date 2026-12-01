@@ -35,7 +35,7 @@ export interface TimelineItem {
 export interface TimelineProps {
   items: TimelineItem[]
   label: string
-  // Small & quiet, for a corner
+  // Small & quiet
   compact?: boolean
   // Moments spread over the height given
   fill?: boolean
@@ -60,7 +60,7 @@ const STATE_CHIPS: Record<TimelineState, string> = {
 }
 
 /**
- * Part of a moment that turns into a button once it can be ticked
+ * Moment part that becomes a button
  * @param {Object} props - Component props
  * @param {TimelineItem} props.item - Moment drawn
  * @param {string} props.className - Classes of the part
@@ -86,7 +86,7 @@ const Pick = ({
   )
 
 /**
- * Vertical timeline whose glyphs sit bare on a thread
+ * Vertical timeline with bare glyphs
  * @param {TimelineItem[]} items - Moments in display order
  * @param {string} label - Accessible name
  * @param {boolean} [compact] - Corner size
@@ -101,7 +101,7 @@ export const Timeline = ({ items, label, compact, fill, struckDone }: TimelinePr
     className={cn(compact && STAGE_COMPACT.root, fill && 'flex flex-1 flex-col')}
   >
     {items.map((item, index) => {
-      // A cleared moment is a check, the others keep their own glyph
+      // A cleared moment is a check
       const Glyph =
         ICONS[item.state === 'done' ? STATE_ICONS.done : (item.icon ?? STATE_ICONS[item.state])]
       const isLast = index === items.length - 1

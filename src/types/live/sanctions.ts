@@ -5,7 +5,7 @@ import type {
 } from '@/utils/constants/live/moderation'
 
 /**
- * One measure a ladder step may apply
+ * One measure a ladder step applies
  * @typedef {Object} SanctionMeasureView
  * @property {string} id - Measure identifier
  * @property {string} name - Display name
@@ -43,7 +43,7 @@ export interface SanctionRungView {
 }
 
 /**
- * Tile of one offence on a panel
+ * Offence tile on a panel
  * @typedef {Object} SanctionOffenseCard
  * @property {string} id - Offence identifier
  * @property {string} name - Display name
@@ -80,7 +80,7 @@ export interface SanctionOffenseCard {
  * @property {string[]} examples - Messages to moderate
  * @property {string[]} tolerated - Close messages left alone
  * @property {string | null} warningExample - Reason a moderator can paste
- * @property {string | null} keywords - Detection words, one per line
+ * @property {string | null} keywords - Detection words
  * @property {Record<string, SanctionGravityName>} gravities - Weight per level identifier
  * @property {Record<string, SanctionRungView[]>} ladders - Steps per level identifier
  */
@@ -99,7 +99,7 @@ export interface SanctionOffenseDetail {
 }
 
 /**
- * Panel of one creator on one surface
+ * Creator panel on a surface
  * @typedef {Object} SanctionPanelView
  * @property {string} youtuberId - Creator
  * @property {SanctionPanelName} panel - Surface
@@ -115,7 +115,7 @@ export interface SanctionPanelView {
 }
 
 /**
- * One step a manager wants to persist
+ * One step a manager persists
  * @typedef {Object} SanctionRungInput
  * @property {string | null} condition - When it applies
  * @property {string[]} measureIds - Measures applied together

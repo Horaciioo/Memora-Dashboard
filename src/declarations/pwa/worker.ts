@@ -1,23 +1,23 @@
 /*
- * Shared by the page & the service worker bundle: nothing here may import the app
+ * Page & worker bundle rule
  */
 
 /**
- * Script path & scope of the service worker
+ * Service worker script path
  * @type {{ script: string, scope: string }}
  */
 
 export const WORKER_FILE = { script: '/sw.js', scope: '/' } as const
 
 /**
- * Query keys the page hands the worker through its script address
+ * Query keys through script address
  * @type {Record<string, string>}
  */
 
 export const WORKER_PARAMS = {
   version: 'version',
   offline: 'fallback',
-  // Off in development, chunks there are not content-hashed
+  // Off in development
   caching: 'cache',
 } as const
 
@@ -32,7 +32,7 @@ export const WORKER_MESSAGES = {
 } as const
 
 /**
- * Cache names, the version is appended
+ * Cache names
  * @type {{ prefix: string, shell: string, assets: string }}
  */
 
@@ -43,21 +43,21 @@ export const WORKER_CACHES = {
 } as const
 
 /**
- * Immutable build output, safe to keep across visits
+ * Immutable build output
  * @type {string}
  */
 
 export const WORKER_ASSET_PREFIX = '/_next/static/'
 
 /**
- * Agents that tolerate a push without a visible notice
+ * Agents tolerating silent push
  * @type {RegExp}
  */
 
 export const QUIET_PUSH_AGENTS = /\b(Chrome|Chromium|Edg)\//
 
 /**
- * What the service worker draws for one push
+ * Service worker push drawing
  * @typedef {Object} PushPayload
  * @property {string} tag - Collapses duplicates
  * @property {string} title - First line

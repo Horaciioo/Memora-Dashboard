@@ -5,15 +5,15 @@ import type { ChatMessage } from '@/types/live/chat'
 import type { ModBadword } from '@/types/live/preferences'
 import { normaliseHex } from '@/utils/format/visual/colour'
 
-// Word kept whole & short, empty when unusable
+// Word kept whole & short
 const cleanTerm = (raw: unknown): string =>
   typeof raw === 'string' ? raw.trim().slice(0, MODVIEW_PERSONAL.maxWordLength) : ''
 
 /**
- * Keep the words a list accepts, once each
+ * Keep the words a list accepts
  * @param {unknown} raw - Untrusted list
  * @param {number} max - Longest list
- * @return {string[] | null} - Clean list, null when it is not one
+ * @return {string[] | null} - Clean list
  */
 
 export const sanitizeWords = (raw: unknown, max: number): string[] | null => {
@@ -33,10 +33,10 @@ export const sanitizeWords = (raw: unknown, max: number): string[] | null => {
 }
 
 /**
- * Keep the badwords a list accepts, once each
+ * Keep the badwords a list accepts
  * @param {unknown} raw - Untrusted list
  * @param {number} max - Longest list
- * @return {ModBadword[] | null} - Clean list, null when it is not one
+ * @return {ModBadword[] | null} - Clean list
  */
 
 export const sanitizeBadwords = (raw: unknown, max: number): ModBadword[] | null => {
@@ -62,7 +62,7 @@ export const sanitizeBadwords = (raw: unknown, max: number): ModBadword[] | null
 }
 
 /**
- * Whether a line is worth a moderator's eye: kept, & not from the team or a bot
+ * Whether line is worth a glance
  * @param {ChatMessage} message - Line
  * @return {boolean} - Worth reading
  */
@@ -71,7 +71,7 @@ export const isWatched = (message: ChatMessage): boolean =>
   !message.deletedBy && !message.author.badges.some((badge) => EXEMPT_BADGES.includes(badge))
 
 /**
- * Reader of a text for personal words, patterns built once
+ * Reader of text for personal words
  * @param {ModBadword[]} badwords - Personal words
  * @return {(text: string) => ModBadword[]} - Badwords a message holds
  */
@@ -104,7 +104,7 @@ export interface PersonalLine {
 
 /**
  * Latest lines holding personal words
- * @param {ChatMessage[]} messages - Lines, oldest first
+ * @param {ChatMessage[]} messages - Lines
  * @param {ModBadword[]} badwords - Personal words
  * @param {number} limit - Most lines kept
  * @return {PersonalLine[]} - Newest first

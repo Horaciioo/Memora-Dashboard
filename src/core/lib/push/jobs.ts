@@ -1,5 +1,5 @@
 /**
- * Notification identifiers carried by a push job
+ * Notification identifiers in push job
  * @param {Record<string, unknown>} payload - Job payload
  * @return {string[]} - Identifiers
  */

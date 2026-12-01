@@ -13,7 +13,7 @@ import { GROUP_STYLES, PAGE_STYLES } from '@/declarations/ui/variants'
 export const metadata: Metadata = { title: PUSH_CONSOLE_COPY.title }
 
 /**
- * Every push as it lands on a phone, & the journal of those sent
+ * Every push as a phone shows
  * @return {Promise<JSX.Element>} - Push console
  */
 

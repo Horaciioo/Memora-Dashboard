@@ -14,7 +14,7 @@ import type { PlayPresence } from '@/types/games/play/lobby'
 import { cn } from '@/utils/classnames'
 
 /**
- * Session row of the game the player sits in: logo, line, quit, resume
+ * Game session row logo & resume
  * @param {Object} props - Row
  * @param {PlayPresence} props.presence - Current game
  * @return {JSX.Element}

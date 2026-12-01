@@ -3,7 +3,7 @@
   position: relative;
 }
 
-/* Editor laid exactly over the read value it replaces */
+/* Editor laid over read value */
 .inline-cell :is(input:not([type='checkbox']), textarea) {
   width: calc(100% + 0.75rem);
   min-height: 0;
@@ -15,7 +15,7 @@
   box-shadow: 0 0 0 2px var(--color-pick);
 }
 
-/* Invisible control over the read value, its panel opens from the same box */
+/* Invisible control over read value */
 .inline-ghost {
   position: absolute;
   inset: 0;

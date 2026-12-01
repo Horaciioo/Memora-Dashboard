@@ -6,7 +6,7 @@ import type { PlayLoadingProps } from '@/composites/play/loading/PlayLoadingScre
 import { CONCORDAT_LOADING_TIPS } from '@/declarations/play/concordat/hudCopy'
 
 /**
- * Concordat loading: a coast that draws itself on the shared frame
+ * Concordat loading coast draws
  * @param {PlayLoadingProps} props - Placement & progress
  * @return {JSX.Element}
  */

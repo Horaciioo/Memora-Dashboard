@@ -16,7 +16,7 @@ import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
 import type { EngineSession } from '@/types/games/play/engine'
 
 /**
- * One read of a race, then the board of each reader
+ * One read of a race
  * @param {EngineSession} session - Game
  * @return {Promise<(viewerId: string) => object>} - Board of a reader
  */
@@ -61,7 +61,7 @@ export const stopGoBoards = async (session: EngineSession) => {
 }
 
 /**
- * Board of a race as one viewer may see it
+ * Race board as viewer sees
  * @param {EngineSession} session - Game
  * @param {string} viewerId - Reader
  * @return {Promise<object>} - Board

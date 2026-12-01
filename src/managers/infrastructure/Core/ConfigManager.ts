@@ -165,7 +165,7 @@ export default class ConfigManager {
 
     const template = readNode(CONFIG_SOURCES.template[subject], `template/${subject}.template.json`)
 
-    // Layer order: default, environment, template
+    // Layer order default env template
     const merged = this._merge(this._merge(defaults, overrides), template)
 
     // Freeze to prevent consumer writes

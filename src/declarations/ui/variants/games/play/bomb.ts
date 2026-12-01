@@ -2,12 +2,12 @@ import { NOTE, RESULT, SETUP_FIRE } from '@/declarations/ui/variants/games/play/
 import { setupStyles } from '@/declarations/ui/variants/games/play/setupStyles'
 
 /**
- * Bomb Party board: letters column, the bomb ringed by its players
+ * Bomb Party letters column
  * @type {Record<string, string>}
  */
 
 /**
- * Row of lives shared by the games: hearts that pop when won & empty when lost
+ * Shared game lives row of hearts
  * @type {Record<string, string>}
  */
 
@@ -33,7 +33,7 @@ export const BOMB_BOARD = {
     'relative flex min-h-[min(40rem,100dvh)] flex-1 flex-col items-center justify-center gap-3 px-4 pt-28 pb-6',
   figure:
     'play-figure play-figure-fire text-[11rem] leading-none font-black tabular-nums sm:text-[14rem]',
-  // Bonus letters, a plate set aside on the left
+  // Bonus letters
   fuseTrack: 'block h-3 w-36 overflow-hidden rounded-full bg-[var(--play-bomb-shell-deep)]',
   fuseBar: 'play-bomb-fuse block h-full rounded-full',
   letters:
@@ -42,12 +42,12 @@ export const BOMB_BOARD = {
   letter:
     'grid size-6 place-items-center rounded-md bg-[var(--play-chip)] text-xs font-extrabold transition-opacity duration-[var(--motion-duration-fast)]',
   letterFree: 'text-[var(--play-ink)]',
-  // Used: struck through & faded
+  // Used struck through & faded
   letterUsed:
     'text-[var(--play-ink-faint)] line-through decoration-2 decoration-[var(--play-bomb)] opacity-45',
-  // Clear of the dock at the bottom
+  // Clear of bottom dock
   stage: 'flex w-full min-w-0 flex-col items-center gap-4',
-  // Square table, seats on an orbit
+  // Square table
   table: 'play-bomb-table relative aspect-square w-[min(34rem,50dvh,92vw)] shrink-0',
   center: 'absolute top-1/2 left-1/2 w-[36%] -translate-x-1/2 -translate-y-1/2',
   bomb: 'play-bomb',
@@ -68,15 +68,15 @@ export const BOMB_BOARD = {
   seatBlast: 'play-bomb-shake play-bomb-hit',
   seatNote: NOTE,
   ...PLAY_HEARTS,
-  // Live typing under the player on turn
+  // Live typing under player
   draft:
     'max-w-36 truncate rounded-lg bg-[var(--play-chip)] px-2 py-0.5 text-sm font-extrabold tracking-wide text-[var(--play-ink)] uppercase',
   draftMiss: 'text-[var(--color-danger)] line-through',
-  // Last word a player got through, kept until the next one
+  // Last word a player got through
   lastWord:
     'max-w-36 truncate rounded-lg bg-[var(--play-chip)] px-2 py-0.5 text-sm font-extrabold tracking-wide text-[var(--play-ink-soft)] uppercase',
   missReason: 'text-[0.7rem] font-bold text-[var(--color-danger)]',
-  // Phone: the key under the field, full width
+  // Phone key under field
   form: 'flex w-full max-w-md flex-col items-stretch gap-2 sm:flex-row sm:items-center',
   input:
     'min-w-0 flex-1 rounded-xl bg-[var(--play-chip)] px-4 py-3 text-center text-lg font-extrabold tracking-wide text-[var(--play-ink)] uppercase placeholder:font-normal placeholder:normal-case placeholder:text-[var(--play-ink-faint)] focus:bg-[var(--play-panel-strong)] focus:outline-none',
@@ -84,12 +84,12 @@ export const BOMB_BOARD = {
   result: RESULT,
 } as const
 
-// Idle chip of a difficulty, faded; picked one raised
+// Idle chip of a difficulty
 const LEVEL_CHIP =
   'min-h-11 rounded-[var(--radius-md)] px-3.5 text-sm font-semibold tabular-nums transition-[opacity,box-shadow] duration-[var(--motion-duration-fast)]'
 
 /**
- * Setup chip of a Bomb Party difficulty
+ * Bomb Party difficulty chip
  * @param {string} colour - Fill & ink classes
  * @param {string} raised - Shadow of the picked chip
  * @return {{ idle: string, on: string }} - Classes
@@ -101,7 +101,7 @@ const levelChip = (colour: string, raised: string) => ({
 })
 
 /**
- * Colour of each Bomb Party difficulty button
+ * Colour of each Bomb Party button
  * @type {Record<string, { idle: string, on: string }>}
  */
 
@@ -129,7 +129,7 @@ export const BOMB_LEVEL_CHIPS = {
 } as const
 
 /**
- * Setup drawer of a new Bomb Party game
+ * New Bomb Party setup drawer
  * @type {PlaySetupStyles}
  */
 

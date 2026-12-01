@@ -5,7 +5,7 @@ import { GolfSurfaces } from '@/utils/constants/games/golf'
 const water = { surface: GolfSurfaces.Water }
 
 /**
- * Le Lac de sirop: a syrup lake, a short sugar bridge ending on a marshmallow & a long one with a boost
+ * Le Lac de sirop syrup lake
  * @return {GolfHoleLayout} - Hole
  */
 

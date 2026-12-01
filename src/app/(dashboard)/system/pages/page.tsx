@@ -9,7 +9,7 @@ import { PAGE_STYLES } from '@/declarations/ui/variants'
 export const metadata: Metadata = { title: PAGE_REGISTRY_COPY.title }
 
 /**
- * Every private page, titles & access only
+ * Every private page
  * @return {Promise<JSX.Element>} - Registry
  */
 

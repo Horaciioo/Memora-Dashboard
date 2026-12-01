@@ -18,7 +18,7 @@ export interface JumbleHudProps {
 }
 
 /**
- * Jumble HUD: round, clock, place, players
+ * Jumble HUD round & clock
  * @param {JumbleHudProps} props - Board & table
  * @return {JSX.Element}
  */
@@ -47,7 +47,7 @@ export const JumbleHud = ({
           {isReveal ? (
             <span className={JUMBLE_BOARD.clockTrack} />
           ) : (
-            // New round, new bar
+            // New round
             <JumbleClock
               key={board.round}
               startsAt={board.startsAt}

@@ -13,11 +13,11 @@ import { PLAY_HUB_COPY } from '@/declarations/play'
 const COPY = { created: PLAY_HUB_COPY.createdSession }
 
 /**
- * Feed of a lobby: who opened the table, then the host's way to configure it
+ * Lobby feed opener
  * @param {Object} props - Table
  * @param {PlayFace} props.host - Host
  * @param {string} props.createdAt - Opening time
- * @param {boolean} props.canConfigure - Reader is the host & the rules are still to choose
+ * @param {boolean} props.canConfigure - Host reads rules still to choose
  * @return {JSX.Element}
  */
 

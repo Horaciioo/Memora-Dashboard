@@ -33,7 +33,7 @@ import { cn } from '@/utils/classnames'
 type SettingsSection =
   'preferences' | 'actions' | 'reasons' | 'chatButtons' | 'windows' | 'pages' | 'unban'
 
-// Entries of the home list, same pages as the desktop box
+// Entries of the home list
 const SECTIONS: { key: SettingsSection; label: string; icon: IconName }[] = [
   { key: 'preferences', label: MODVIEW_ACTION_COPY.preferences, icon: 'settingsLine' },
   { key: 'actions', label: MODVIEW_ACTION_COPY.actionsPage, icon: 'modActions' },
@@ -45,10 +45,10 @@ const SECTIONS: { key: SettingsSection; label: string; icon: IconName }[] = [
 ]
 
 export interface MobileSettingsPageProps {
-  // Gestures of the page options, the window switches stay on the desktop
+  // Gestures of the page options
   options: PageOption[]
   endLiveId?: string
-  // Live the unban requests are read on
+  // Live unban requests read on
   liveId: string | null
   state: ModViewState
   gate: GateCheck
@@ -56,7 +56,7 @@ export interface MobileSettingsPageProps {
 }
 
 /**
- * What can be tuned from a phone: chat display, stream & the page gestures
+ * Phone display tuning
  * @param {MobileSettingsPageProps} props - Page props
  * @return {JSX.Element}
  */

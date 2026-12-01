@@ -1,15 +1,15 @@
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 
 /**
- * Marsha Bot handbook: a search, the families, one quiet row per command opening on demand
+ * Marsha Bot handbook search & families
  * @type {Record<string, string>}
  */
 
 export const MARSHA_GUIDE = {
-  // Families, list & detail side by side from xl, the detail under the list before
+  // Families
   page: 'mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start xl:grid-cols-[15rem_20.5rem_minmax(0,1fr)]',
   nav: 'flex flex-col gap-5 lg:row-span-2 xl:row-span-1',
-  // Scrolled to when a command is picked below xl
+  // Scrolled to on command pick
   detailHost: 'scroll-mt-16 min-w-0',
   search: 'h-11',
   navList: 'flex flex-col gap-1',

@@ -36,7 +36,7 @@ export const GET = createRedirectRoute({
       maxAge: AUTH_SETTINGS.stateTtlSeconds,
     }
 
-    // Tests skip Discord & play as the candidate the link was made for
+    // Tests skip Discord & play candidate
     if (SKIPS_DISCORD) {
       const claimToken = await claimExerciseLink(token, devIdentity(link.discordId))
       cookieStore.set(EXERCISE_TICKET_COOKIE, packTicket({ token, claimId: claimToken }), {
@@ -49,7 +49,7 @@ export const GET = createRedirectRoute({
 
     cookieStore.set(OAUTH_STATE_COOKIE, packHandshake(handshake), shared)
 
-    // The ticket tells the shared callback whose round trip this is
+    // Ticket tells callback whose trip
     cookieStore.set(EXERCISE_TICKET_COOKIE, packTicket({ token }), shared)
 
     return buildAuthorizationUrl(handshake.state, handshake.codeVerifier)

@@ -12,7 +12,7 @@ import { cn } from '@/utils/classnames'
 
 // Window of one measure
 const SAMPLE_MS = 1000
-// Share of the nominal speed under which the game counts as slow
+// Nominal speed share for slow game
 const SLOW_RATIO = 0.8
 
 interface Reading {
@@ -20,7 +20,7 @@ interface Reading {
   frames: number
 }
 
-// Counts frames & ticks, one state change per second, nothing while closed
+// Counts frames & ticks
 const Readout = ({ client }: { client: ConcordatClientState }) => {
   const [reading, setReading] = useState<Reading | null>(null)
   const latest = useRef(client)
@@ -82,7 +82,7 @@ const Readout = ({ client }: { client: ConcordatClientState }) => {
 }
 
 /**
- * Speed readout: ticks & frames per second, measured only while open
+ * Speed readout ticks & frames
  * @param {Object} props - Game
  * @param {ConcordatClientState} props.client - Live game
  * @return {JSX.Element | null}

@@ -18,7 +18,7 @@ export interface SecurityTabProps {
 }
 
 /**
- * Security: protection score, connected devices, good habits
+ * Security score & devices
  * @param {AccountSession[]} sessions - Sessions resolved server-side
  * @param {PlatformLinkView[]} links - Linked platform accounts
  * @return {JSX.Element}

@@ -1,5 +1,5 @@
 /**
- * Top bar of the desktop launcher: account, history, page tabs, player
+ * Desktop launcher top bar
  * @type {Record<string, string>}
  */
 
@@ -9,19 +9,19 @@ export const PLAY_TOPBAR = {
     'flex h-10 items-center gap-1.5 rounded-xl px-2 text-[var(--play-ink)] transition-colors hover:bg-play-nest focus-visible:outline-2 focus-visible:outline-[var(--play-key)]',
   brandMark: 'h-8 w-auto shrink-0',
   brandName: 'h-2.5 w-auto shrink-0',
-  // Left end of the bar: logo & the app switch
+  // Left end of bar logo
   apps: 'relative shrink-0',
   appsMenu: '',
   chevron: 'size-4 text-[var(--play-ink-faint)]',
   go: 'relative grid size-9 shrink-0 place-items-center rounded-full text-[var(--play-ink-soft)] transition-colors hover:bg-play-nest hover:text-[var(--play-ink)] focus-visible:outline-2 focus-visible:outline-[var(--play-key)]',
   goIcon: 'size-5',
-  // Tabs sit in one strip, the pill glides behind the open one
+  // Tabs sit in one strip
   tabs: 'relative ml-2 flex min-w-0 items-center gap-1',
   pill: 'pointer-events-none absolute top-0 left-0 rounded-xl bg-play-lift',
   tab: 'relative z-10 flex h-10 shrink-0 items-center gap-2.5 rounded-xl px-3.5 text-sm font-bold text-[var(--play-ink-soft)] transition-colors hover:text-[var(--play-ink)] focus-visible:outline-2 focus-visible:outline-[var(--play-key)]',
   tabOn: 'text-[var(--play-ink)]',
   icon: 'size-5 shrink-0',
-  // Narrow screens keep the label of the open tab only
+  // Narrow screens keep open tab label
   label: 'max-xl:sr-only max-xl:group-aria-[current=page]/tab:not-sr-only',
   rule: 'mx-1.5 h-5 w-px shrink-0 bg-[var(--play-line)]',
   badge: 'absolute top-1.5 right-1.5 size-2.5 rounded-full bg-[var(--play-alert)]',

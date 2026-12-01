@@ -9,7 +9,7 @@ export interface SubjectBadgesProps {
 }
 
 /**
- * One infrastructure subject: the verdict of its probe with the latency
+ * Infrastructure probe verdict
  * @param {SubjectState} state - Subject state resolved server-side
  * @return {JSX.Element}
  */

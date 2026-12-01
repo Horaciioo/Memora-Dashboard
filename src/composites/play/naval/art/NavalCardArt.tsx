@@ -4,7 +4,7 @@ import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 import { NAVAL_BANNER } from '@/declarations/play/naval/banner'
 
 /**
- * Game card of Bataille navale, the chart frozen mid sweep
+ * Game card of Bataille navale
  * @param {object} props - Frame
  * @return {JSX.Element}
  */

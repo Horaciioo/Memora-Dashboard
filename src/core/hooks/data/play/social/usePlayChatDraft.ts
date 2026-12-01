@@ -12,7 +12,7 @@ import type { PlayMessageView } from '@/types/games/play/chat'
  * Message being typed & its sending
  * @param {string} sessionId - Game
  * @param {(line: PlayMessageView) => void} add - Local add of the sent line
- * @return {Object} - Draft, setter & Enter handler
+ * @return {Object} - Draft
  */
 
 export const usePlayChatDraft = (sessionId: string, add: (line: PlayMessageView) => void) => {
@@ -22,7 +22,7 @@ export const usePlayChatDraft = (sessionId: string, add: (line: PlayMessageView)
 
   const send = async () => {
     const body = draft.trim()
-    // One line in flight, a second Enter waits
+    // One line in flight
     if (!body || isSending.current) return
     isSending.current = true
     setDraft('')
@@ -34,7 +34,7 @@ export const usePlayChatDraft = (sessionId: string, add: (line: PlayMessageView)
     add(sent)
   }
   const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
-    // Enter closing an accent or a suggestion is not a send
+    // Closing accent is not a send
     if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return
     event.preventDefault()
     void send()

@@ -1,15 +1,15 @@
 import { DEFAULT_ZONE } from '@/declarations/ui/dates'
 
-// Wall clock as written in a datetime field
+// Datetime wall clock as written
 const WALL_PATTERN = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/
 
-// Text carrying its own offset is already a moment
+// Offset text is a moment
 const INSTANT_PATTERN = /(Z|[+-]\d{2}:?\d{2})$/
 
 // One formatter per zone
 const formatters = new Map<string, Intl.DateTimeFormat>()
 
-// Browser zone, one member
+// Browser zone
 let activeZone = DEFAULT_ZONE
 
 // Per-request zone on the server
@@ -33,7 +33,7 @@ export const isKnownZone = (zone: string | null | undefined): zone is string => 
 }
 
 /**
- * Pick the zone clock times read in
+ * Zone clock times read in
  * @param {string | null | undefined} zone - Member zone
  * @return {void}
  */
@@ -60,7 +60,7 @@ export const bindZoneReader = (reader: () => string | null): void => {
 }
 
 /**
- * Formatter splitting a moment into zone fields
+ * Split a moment into zone fields
  * @param {string} zone - IANA zone
  * @return {Intl.DateTimeFormat} - Cached formatter
  */
@@ -85,10 +85,10 @@ const formatterOf = (zone: string): Intl.DateTimeFormat => {
 }
 
 /**
- * Wall clock of a moment in a zone, as if it were UTC
+ * Zone wall clock of moment
  * @param {number} time - Epoch milliseconds
  * @param {string} zone - IANA zone
- * @return {number} - Epoch milliseconds of the same wall clock in UTC
+ * @return {number} - Epoch milliseconds in UTC
  */
 
 const wallAsUtc = (time: number, zone: string): number => {
@@ -108,7 +108,7 @@ const wallAsUtc = (time: number, zone: string): number => {
 }
 
 /**
- * Write a moment as the wall clock of a zone
+ * Moment as zone wall clock
  * @param {Date | string} value - Moment
  * @param {string} [zone] - IANA zone
  * @return {string} - "YYYY-MM-DDTHH:mm"
@@ -122,7 +122,7 @@ export const instantToWall = (value: Date | string, zone: string = getActiveZone
 }
 
 /**
- * Read the wall clock of a zone as a moment
+ * Zone wall clock as a moment
  * @param {string} wall - "YYYY-MM-DDTHH:mm"
  * @param {string} [zone] - IANA zone
  * @return {Date} - Moment
@@ -132,7 +132,7 @@ export const wallToInstant = (wall: string, zone: string = getActiveZone()): Dat
   const target = Date.parse(`${wall.slice(0, 16)}:00Z`)
   if (Number.isNaN(target)) return new Date(Number.NaN)
 
-  // Two passes settle the offset around a daylight saving change
+  // Two passes settle offset around DST
   let guess = target
   for (let pass = 0; pass < 2; pass += 1) {
     guess = target - (wallAsUtc(guess, zone) - guess)
@@ -142,7 +142,7 @@ export const wallToInstant = (wall: string, zone: string = getActiveZone()): Dat
 }
 
 /**
- * Check a text carries its own offset
+ * Text carries its own offset
  * @param {unknown} value - Field value
  * @return {boolean} - Text is a moment
  */
@@ -151,7 +151,7 @@ export const isInstantText = (value: unknown): value is string =>
   typeof value === 'string' && WALL_PATTERN.test(value) && INSTANT_PATTERN.test(value)
 
 /**
- * Check a field text is a bare wall clock
+ * Bare wall clock text
  * @param {unknown} value - Field value
  * @return {boolean} - Wall clock without offset
  */
@@ -160,10 +160,10 @@ export const isWallClock = (value: unknown): value is string =>
   typeof value === 'string' && WALL_PATTERN.test(value) && !INSTANT_PATTERN.test(value)
 
 /**
- * Date whose local getters read the wall clock of a zone
+ * Date on zone clock
  * @param {Date | string} value - Moment
  * @param {string} [zone] - IANA zone
- * @return {Date} - Shifted date, for reading only
+ * @return {Date} - Shifted date
  */
 
 export const shiftToZone = (value: Date | string, zone: string = getActiveZone()): Date => {

@@ -8,7 +8,7 @@ export interface FloatingLayerProps {
 }
 
 /**
- * Lift a floating panel to the body
+ * Lifts a floating panel to body
  * @param {ReactNode} children - Scrim & panel
  * @return {JSX.Element | null}
  */

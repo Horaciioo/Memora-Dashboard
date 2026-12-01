@@ -8,16 +8,16 @@ import { pieceRng } from '@/composites/play/naval/world/noise'
 import { extrude, haze, shade, sunlit, trace } from '@/composites/play/naval/world/pen'
 import type { Lift, Outline } from '@/composites/play/naval/world/pen'
 
-// Squares of stone between the water & the promenade
+// Stone squares between water & promenade
 const COPING = 0.28
 // Squares between two pontoons
 const PONTOON_EVERY = 4.2
 const PONTOON_WIDTH = 0.5
 
 /**
- * Quay line: the water edge, the pontoon roots, the promenade depth
+ * Quay water edge depth
  * @param {DecorScene} scene - Scene
- * @return {Object} - Edge row, ends, pontoons
+ * @return {Object} - Edge row
  */
 
 const layoutOf = ({ board, place }: DecorScene) => {
@@ -41,9 +41,9 @@ const layoutOf = ({ board, place }: DecorScene) => {
 }
 
 /**
- * Stone coping along the water: large blocks, their joints, a lit rim
+ * Stone coping along water
  * @param {DecorScene} scene - Scene
- * @param {Object} quay - Edge, ends & lift
+ * @param {Object} quay - Edge
  * @return {void}
  */
 
@@ -68,9 +68,9 @@ const paintCoping = (
 }
 
 /**
- * Paving of the promenade, large slabs barely drawn
+ * Paving of the promenade
  * @param {DecorScene} scene - Scene
- * @param {Object} quay - Edge, ends & lift
+ * @param {Object} quay - Edge
  * @return {void}
  */
 
@@ -96,9 +96,9 @@ const paintPaving = (
 }
 
 /**
- * Wooden pontoon on posts, reaching from the quay towards the harbour mouth
+ * Wooden pontoon on posts
  * @param {DecorScene} scene - Scene
- * @param {Object} pontoon - Root column, quay edge, length
+ * @param {Object} pontoon - Root column
  * @return {void}
  */
 
@@ -132,9 +132,9 @@ const paintPontoon = (
 }
 
 /**
- * Fishing net drying on the stones, its cork floats along one edge
+ * Fishing net drying on the stones
  * @param {DecorScene} scene - Scene
- * @param {Object} net - Corner, size & lift
+ * @param {Object} net - Corner
  * @return {void}
  */
 
@@ -187,9 +187,9 @@ const paintNet = (
 }
 
 /**
- * Jars & amphorae gathered by a pontoon, some lying
+ * Jars & amphorae gathered by a pontoon
  * @param {DecorScene} scene - Scene
- * @param {Object} pile - Centre, lift & source
+ * @param {Object} pile - Centre
  * @return {void}
  */
 
@@ -207,9 +207,9 @@ const paintJars = (
 }
 
 /**
- * Boats along the pontoons & stern to the quay, bright paints in turn
+ * Boats along pontoons to quay
  * @param {DecorScene} scene - Scene
- * @param {Object} harbour - Pontoons, edge, length
+ * @param {Object} harbour - Pontoons
  * @return {void}
  */
 
@@ -252,7 +252,7 @@ const paintFleet = (
 }
 
 /**
- * Old stone quay: coping, promenade, wooden pontoons, painted boats, nets, jars & buoys
+ * Old stone quay pontoons & buoys
  * @param {DecorScene} scene - Scene
  * @return {void}
  */

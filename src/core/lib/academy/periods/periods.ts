@@ -54,13 +54,13 @@ export interface PeriodInput {
 }
 
 /**
- * One period of a promotion, with its three moments
+ * One period of a promotion
  * @typedef {Object} PromotionPeriod
  * @property {DatedPeriodName} key - Which period
  * @property {Date} startsAt - First day
  * @property {Date | null} reviewsFrom - Day the first check-in falls due
- * @property {Date | null} endsAt - Day the last decision was taken, open until then
- * @property {Date | null} expectedEndsAt - Day it should end by, known for the third one
+ * @property {Date | null} endsAt - Day the last decision was taken
+ * @property {Date | null} expectedEndsAt - Day it should end by
  */
 
 export interface PromotionPeriod {
@@ -98,10 +98,10 @@ const decided = (junior: PeriodJunior, stage: AcademyStageName): PeriodReview[] 
   )
 
 /**
- * Day a period closes: every junior that reached its check-in has been decided
+ * Day period closes all decided
  * @param {PeriodJunior[]} reached - Juniors that entered the check-in
  * @param {AcademyStageName} stage - Check-in stage
- * @return {Date | null} - Last decision, null while one waits
+ * @return {Date | null} - Last decision
  */
 
 const closing = (reached: PeriodJunior[], stage: AcademyStageName): Date | null => {
@@ -133,7 +133,7 @@ export interface PeriodRows {
 }
 
 /**
- * Read a promotion row the way the periods reason about it
+ * Promotion row as periods reason
  * @param {PeriodRows} rows - Promotion with its juniors & their check-ins
  * @return {PeriodInput} - Periods input
  */
@@ -153,9 +153,9 @@ export const toPeriodInput = ({ startsAt, secondPeriodAt, juniors }: PeriodRows)
 })
 
 /**
- * Resolve the dated periods of a promotion
+ * Resolve dated periods of promotion
  * @param {PeriodInput} input - Promotion & its juniors
- * @return {PromotionPeriod[]} - Periods that exist, in order
+ * @return {PromotionPeriod[]} - Periods that exist
  */
 
 export const promotionPeriods = ({
@@ -165,7 +165,7 @@ export const promotionPeriods = ({
 }: PeriodInput): PromotionPeriod[] => {
   const periods: PromotionPeriod[] = []
 
-  // Period one runs until the second opens for everyone
+  // Period one runs until second opens
   periods.push({
     key: 'periodOne',
     startsAt,
@@ -185,7 +185,7 @@ export const promotionPeriods = ({
     })
   }
 
-  // A third period exists once a deadline was granted
+  // Third period exists once deadline granted
   const granted = juniors.filter((junior) => junior.deadlineAt !== null)
   if (granted.length > 0) {
     const grants = juniors.flatMap((junior) =>
@@ -206,10 +206,10 @@ export const promotionPeriods = ({
 }
 
 /**
- * Where a period stands against a moment
+ * Where period stands against moment
  * @param {PromotionPeriod} period - Period read
  * @param {Date} [now] - Moment to compare with
- * @return {MilestoneState} - Done, in course or ahead
+ * @return {MilestoneState} - Done
  */
 
 export const periodState = (period: PromotionPeriod, now: Date = new Date()): MilestoneState => {
@@ -219,12 +219,12 @@ export const periodState = (period: PromotionPeriod, now: Date = new Date()): Mi
 }
 
 /**
- * Moments a period draws as zones on the calendar
+ * Period moments as calendar zones
  * @typedef {Object} PeriodZone
  * @property {'period' | 'trainings' | 'reviews'} part - Which zone
  * @property {DatedPeriodName} key - Which period
  * @property {Date} from - First day
- * @property {Date | null} to - Last day, open when still going
+ * @property {Date | null} to - Last day
  */
 
 export interface PeriodZone {
@@ -235,10 +235,10 @@ export interface PeriodZone {
 }
 
 /**
- * Cut a period into the zones the calendar draws
+ * Cut period into calendar zones
  * @param {PromotionPeriod} period - Period read
  * @param {boolean} hasTrainings - The period has a trainings zone
- * @return {PeriodZone[]} - Zones, the period first
+ * @return {PeriodZone[]} - Zones
  */
 
 export const periodZones = (period: PromotionPeriod, hasTrainings: boolean): PeriodZone[] => {

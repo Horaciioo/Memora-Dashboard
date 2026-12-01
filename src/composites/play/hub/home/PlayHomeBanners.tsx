@@ -15,7 +15,7 @@ export interface PlayHomeBannersProps {
 }
 
 /**
- * Slider over the banners: arrows on the sides, one dot per banner
+ * Banner slider with arrows
  * @param {PlayHomeBannersProps} props - Banners
  * @return {JSX.Element}
  */

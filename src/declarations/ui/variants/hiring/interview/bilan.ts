@@ -1,7 +1,7 @@
 import { COURSE_PANEL } from '@/declarations/ui/variants/courses/course/player'
 
 /**
- * Bilan tab of a candidate: tally, verdict & the commented questions
+ * Candidate Bilan tab tally
  * @type {Record<string, string>}
  */
 

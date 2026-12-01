@@ -1,5 +1,5 @@
 /**
- * Creator file, identity box beside the teams
+ * Creator file
  * @type {Record<string, string>}
  */
 
@@ -49,7 +49,7 @@ export const CREATOR_FILE = {
 }
 
 /**
- * Creator group of the moderator list: a wide banner, then the box of its moderators
+ * Creator group banner in list
  * @type {Record<string, string>}
  */
 
@@ -57,7 +57,7 @@ export const CREATOR_GROUP = {
   root: 'flex flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] shadow-[var(--shadow-md)]',
   banner:
     'relative isolate flex min-h-20 w-full cursor-pointer items-center gap-4 overflow-hidden bg-[var(--color-media-shade)] px-4 py-3 text-left text-[var(--color-on-media)] sm:px-6',
-  // Banner shown sharp, only the name side is shaded
+  // Banner shown sharp
   backdrop: 'absolute inset-0 -z-20 h-full w-full object-cover',
   wash: 'absolute inset-0 -z-10 bg-gradient-to-r from-[color-mix(in_srgb,var(--color-media-shade)_65%,transparent)] via-transparent to-transparent',
   portrait: 'shrink-0 shadow-[var(--shadow-lg)] ring-2 ring-[var(--color-on-media)]',
@@ -65,7 +65,7 @@ export const CREATOR_GROUP = {
   chevron:
     'size-5 shrink-0 transition-transform duration-[var(--motion-duration-slow)] ease-[var(--motion-ease-out)]',
   chevronOpen: 'rotate-180',
-  // Rows slide, the content fades & settles a beat later
+  // Rows slide
   fold: 'grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
   foldOpen:
     'grid grid-rows-[1fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',

@@ -19,7 +19,7 @@ export interface PhraseListProps {
 }
 
 /**
- * Chat lines to moderate or to leave
+ * Chat lines to moderate
  * @param {PhraseListProps} props - Lines & handler
  * @return {JSX.Element}
  */

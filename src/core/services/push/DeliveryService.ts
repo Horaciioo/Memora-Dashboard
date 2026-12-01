@@ -22,7 +22,7 @@ import type { NotificationKindName } from '@/utils/constants/notifications'
 import { NOTIFICATION_KINDS } from '@/utils/constants/notifications'
 import { PUSH_DELIVERY_STATUSES } from '@/utils/constants/platform/push'
 
-// Outcomes that close a delivery for good
+// Outcomes closing delivery for good
 const SETTLED = [PUSH_DELIVERY_STATUSES.ids.Sent, PUSH_DELIVERY_STATUSES.ids.Expired]
 
 // Stored status of each outcome
@@ -40,7 +40,7 @@ const liveDevices = () => ({
 })
 
 /**
- * Raised so the queue tries the failed pushes again
+ * Queue retries failed pushes
  * @typedef {Object} PushRetryError
  */
 
@@ -55,7 +55,7 @@ export class PushRetryError extends Error {
  * One push to one device
  * @typedef {Object} PushAttempt
  * @property {string} accountId - Recipient
- * @property {string | null} notificationId - Row it copies, none for a test
+ * @property {string | null} notificationId - Row it copies
  * @property {number} kind - Notification kind identifier
  * @property {PushTarget & { id: string, device: string | null }} device - Subscription
  * @property {PushPayload} payload - What the worker draws
@@ -72,7 +72,7 @@ interface PushAttempt {
 }
 
 /**
- * Send one push & write its outcome to the journal
+ * Send push & log outcome
  * @param {PushAttempt} attempt - Push to send
  * @return {Promise<PushOutcome>} - Outcome
  */
@@ -93,7 +93,7 @@ const attempt = async ({
     sentAt: outcome === 'sent' ? new Date() : null,
   }
 
-  // A notification has one line per device, a test a fresh line each time
+  // Notification has one line per device
   await (notificationId
     ? prisma.pushDelivery.upsert({
         where: { notificationId_subscriptionId: { notificationId, subscriptionId: device.id } },
@@ -131,7 +131,7 @@ const attempt = async ({
 }
 
 /**
- * Unread count of each member, for the home screen badge
+ * Unread count of each member
  * @param {string[]} accountIds - Members
  * @return {Promise<Map<string, number>>} - Count per member
  */
@@ -147,7 +147,7 @@ const unreadCounts = async (accountIds: string[]): Promise<Map<string, number>> 
 }
 
 /**
- * Read the notifications to push, with their recipients & devices
+ * Read the notifications to push
  * @param {string[]} ids - Notification identifiers
  * @return {Promise<Object[]>} - Rows
  */
@@ -171,7 +171,7 @@ const readPending = (ids: string[]) =>
   })
 
 /**
- * Turn one notification into the pushes it still owes
+ * Notification pushes still owed
  * @param {Awaited<ReturnType<typeof readPending>>[number]} row - Notification
  * @param {number} unread - Badge count of its recipient
  * @return {PushAttempt[]} - Pushes to send
@@ -184,10 +184,10 @@ const attemptsOf = (
   const kind = NOTIFICATION_KINDS.byId(row.kind)?.name
   if (!kind || isAccessClosed(row.recipient)) return []
 
-  // Do not disturb keeps the bell only
+  // Do not disturb keeps bell only
   if (row.recipient.availability === Availabilities.Dnd) return []
 
-  // A silenced family stays in the bell only
+  // Silenced family stays in bell only
   const category = PUSH_CATEGORY_OF_KIND[kind]
   if (row.recipient.pushMutedCategories.includes(category)) return []
 
@@ -213,9 +213,9 @@ const attemptsOf = (
 }
 
 /**
- * Push fresh notifications to every device of their recipients, once per device
+ * Push notifications to devices
  * @param {string[]} ids - Notification identifiers
- * @return {Promise<void>} - Throws PushRetryError while some service asks to come back
+ * @return {Promise<void>} - Throws retry error when asked
  */
 
 export const deliverPushes = async (ids: string[]): Promise<void> => {
@@ -240,7 +240,7 @@ export const deliverPushes = async (ids: string[]): Promise<void> => {
 }
 
 /**
- * Send one catalogue entry to every device of a member
+ * Catalogue entry to member devices
  * @param {Object} input - Test push
  * @param {string} input.accountId - Member asking
  * @param {PushPayload} input.payload - What the worker draws

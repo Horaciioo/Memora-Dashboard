@@ -23,7 +23,7 @@ export interface RoleMembersTabProps {
 }
 
 /**
- * Members tab — the accounts carrying the selected role or function
+ * Members tab by role or function
  * @param {AccessSelection} selection - Role or function on screen
  * @param {AccessCollection} access - Console state & mutations
  * @return {JSX.Element}
@@ -41,7 +41,7 @@ export const RoleMembersTab = ({ selection, access }: RoleMembersTabProps) => {
 
   const members = roster.filter(holds)
 
-  // Neither a leader nor the administration is seated from this tab
+  // Tab seats no leader or admin
   const candidates = roster.filter((account) => account.role === FLOOR_ROLE && !holds(account))
 
   const confirm = async () => {

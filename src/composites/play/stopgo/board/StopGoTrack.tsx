@@ -9,7 +9,7 @@ import { STOPGO_TRACK } from '@/declarations/play/stopgo/track'
 
 export interface StopGoTrackProps {
   plan: StopGoTrackPlan
-  // Maps drawn, side by side
+  // Maps drawn
   maps: number[]
   // Colour of each road
   colors: StopGoCarColor[]
@@ -19,7 +19,7 @@ export interface StopGoTrackProps {
 const ARROW_STEP = 25
 
 /**
- * Painted arrow on a road, in the colour of its player
+ * Painted arrow on a road
  * @param {object} props - Place
  * @return {JSX.Element}
  */
@@ -43,7 +43,7 @@ const Arrow = ({
 )
 
 /**
- * Line across every road at one distance
+ * Line across roads at distance
  * @param {object} props - Track & distance
  * @return {JSX.Element}
  */
@@ -56,7 +56,7 @@ const Gate = ({ plan, km, fill }: { plan: StopGoTrackPlan; km: number; fill: str
 }
 
 /**
- * Roads of the maps drawn, start line & finish line
+ * Roads of the maps drawn
  * @param {StopGoTrackProps} props - Track
  * @return {JSX.Element}
  */

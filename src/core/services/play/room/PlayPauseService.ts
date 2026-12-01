@@ -13,7 +13,7 @@ import { PlayStatuses } from '@/utils/constants/games/play'
 import type { PlayGameName } from '@/utils/constants/games/play'
 import type { Prisma } from '@prisma/client'
 
-// Date columns a pause pushes back, per game
+// Date columns a pause pushes back
 const SHIFTERS: Record<
   PlayGameName,
   (tx: Prisma.TransactionClient, id: string, seconds: number) => Promise<unknown>
@@ -80,7 +80,7 @@ const SHIFTERS: Record<
     SET "startsAt" = "startsAt" + (${s}::float8 * interval '1 second'),
         "turnEndsAt" = "turnEndsAt" + (${s}::float8 * interval '1 second')
     WHERE "sessionId" = ${id}`,
-  // The loop is paused with its timers, no date to shift
+  // Loop paused with its timers
   CONCORDAT: async () => undefined,
   STOP_GO: (tx, id, s) => tx.$executeRaw`
     UPDATE play_stopgo_games
@@ -138,7 +138,7 @@ export const pauseSession = async (
 }
 
 /**
- * Release a paused game, deadlines pushed back by the pause
+ * Release a paused game
  * @param {string} sessionId - Game
  * @return {Promise<number>} - Seconds shifted
  */
@@ -165,7 +165,7 @@ export const resumeSession = async (sessionId: string): Promise<number> => {
     return { seconds: held, game: session.game }
   })
 
-  // Timers come back from the shifted dates
+  // Timers back from shifted dates
   await settleSession(sessionId)
   wakeBots(sessionId, game)
   await signalPlay(sessionId, true)

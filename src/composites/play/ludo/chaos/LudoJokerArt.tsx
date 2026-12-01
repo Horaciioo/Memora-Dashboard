@@ -1,5 +1,5 @@
 /**
- * Jester hat in the four board colours, the face of the Joker card
+ * Jester hat in board colours
  * @param {Object} props - Art
  * @param {string} [props.className] - Extra classes
  * @return {JSX.Element}

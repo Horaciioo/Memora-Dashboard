@@ -3,7 +3,7 @@ import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 import { GolfSurfaces } from '@/utils/constants/games/golf'
 
 /**
- * La Pente et le plateau: up a long ramp, across a sand pit, then down to the hole
+ * La Pente long ramp
  * @return {GolfHoleLayout} - Hole
  */
 

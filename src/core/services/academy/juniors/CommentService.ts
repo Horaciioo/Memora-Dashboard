@@ -37,7 +37,7 @@ export const toComment = (row: {
 })
 
 /**
- * Read the remarks of one target, newest last
+ * Read the remarks of one target
  * @param {Prisma.AcademyCommentWhereInput} where - Junior or promotion
  * @return {Promise<CommentView[]>} - Remarks
  */
@@ -53,7 +53,7 @@ const readComments = async (where: Prisma.AcademyCommentWhereInput): Promise<Com
 }
 
 /**
- * Read the remarks left on a junior
+ * Read remarks left on junior
  * @param {string} juniorId - Junior identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<CommentView[]>} - Remarks
@@ -69,7 +69,7 @@ export const listJuniorComments = async (
 }
 
 /**
- * Read the remarks left on a promotion
+ * Read remarks left on promotion
  * @param {string} sessionId - Promotion identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<CommentView[]>} - Remarks
@@ -85,11 +85,11 @@ export const listSessionComments = async (
 }
 
 /**
- * Remarks of a target after a write, & the promotion they belong to
+ * Remarks of target after write
  * @typedef {Object} CommentResult
  * @property {CommentView[]} comments - Remarks of the target
  * @property {string} sessionId - Promotion identifier
- * @property {string} subject - Name of the junior or of the promotion
+ * @property {string} subject - Name of junior or promotion
  */
 
 export interface CommentResult {
@@ -170,7 +170,7 @@ export const removeAcademyComment = async (
   const row = await prisma.academyComment.findUnique({ where: { id } })
   if (!row) throw notFound()
 
-  // A remark follows the reach of its target
+  // Remark follows its target reach
   if (row.juniorId) await juniorInScope(row.juniorId, scope)
   else if (row.sessionId) await sessionInScope(row.sessionId, scope)
 

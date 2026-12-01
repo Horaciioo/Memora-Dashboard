@@ -1,5 +1,5 @@
 /**
- * What Memora says while she opens a recruitment with a member
+ * Memora's recruitment line
  * @type {Record<string, string>}
  */
 

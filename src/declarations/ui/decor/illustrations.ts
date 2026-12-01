@@ -25,7 +25,7 @@ import type { EmptyStateIllustrationProps } from '@/components/elements/feedback
 import type { FC } from 'react'
 
 /**
- * Drawn figures shown inside an empty box
+ * Drawn figures inside empty box
  * @type {Record<string, FC<EmptyStateIllustrationProps>>}
  */
 

@@ -28,7 +28,7 @@ export interface ReferenceResource {
 
 export const { shortTextMaxLength, longTextMaxLength, markdownMaxLength } = FORM_SETTINGS
 
-// Shared shape of the name field of every collection
+// Shared name field shape of collections
 export const nameField: FieldDefinition = {
   name: 'name',
   kind: 'text',
@@ -37,7 +37,7 @@ export const nameField: FieldDefinition = {
   maxLength: shortTextMaxLength,
 }
 
-// Shared shape of the colour field of every collection
+// Shared colour field shape of collections
 export const accentField: FieldDefinition = {
   name: 'accent',
   kind: 'colour',
@@ -59,7 +59,7 @@ export const rethrow = (error: unknown): never => {
 }
 
 /**
- * Read the next free position of a collection
+ * Read next free collection position
  * @param {{ aggregate: (args: object) => Promise<{ _max: { position: number | null } }> }} model - Prisma delegate
  * @return {Promise<number>} - Next position
  */
@@ -73,7 +73,7 @@ export const nextPosition = async (model: {
 }
 
 /**
- * Apply an explicit order to a collection
+ * Explicit order for collection
  * @param {(id: string, position: number) => Promise<unknown>} write - Row updater
  * @param {string[]} ids - Identifiers in their new order
  * @return {Promise<void>} - Applied
@@ -87,7 +87,7 @@ export const applyOrder = async (
 }
 
 /**
- * Reject reordering on a collection ordered by another column
+ * Reject reordering by other column
  * @return {Promise<void>} - Never reorders
  */
 

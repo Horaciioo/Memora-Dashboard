@@ -31,7 +31,7 @@ export const GOLF_BOARD_COPY = {
   strokes: 'Coups',
   stroke: 'Coup',
   victory: 'Victoire',
-  // Words floating over the cup, one picked per ball
+  // Words floating over the cup
   cupCheers: [
     '🏆 DANS LE MILLE !',
     '🏆 C’EST DANS LE TROU',
@@ -68,7 +68,7 @@ export const GOLF_BOARD_COPY = {
   onYou: 'Sur toi',
   armedRest: "Armé, agit à l'arrêt",
   armedHole: 'Agit au prochain trou',
-  // Active column: states & tooltip
+  // Active column states
   activeArmed: "À l'arrêt",
   activeQueued: 'Prochain trou',
   activeBy: '{power}, lancé par {name}',
@@ -82,14 +82,14 @@ export const GOLF_BOARD_COPY = {
   watchPlayer: 'Vue joueur',
   watchFree: 'Vue libre',
   flyRise: 'Monter',
-  // Free flight over a whole map, from the hub
+  // Free flight over a whole map
   flyOpen: 'Voler librement dans les maps',
   flyMap: 'Map',
   flyClose: 'Fermer',
   flyHint:
     'ZQSD ou flèches pour avancer, glisser pour regarder, Espace monte, Maj descend, molette pour la vitesse',
   flySink: 'Descendre',
-  // Ground spot under the screen centre, admins only
+  // Ground spot under the screen centre
   probe: 'x {x} · z {z}',
   overview: 'Vue d’ensemble',
   follow: 'Suivre ma balle',
@@ -126,7 +126,7 @@ export const GOLF_FEED_COPY = {
 } as const
 
 /**
- * Setup drawer of a new golf game
+ * New golf setup drawer
  * @type {Record<string, string>}
  */
 

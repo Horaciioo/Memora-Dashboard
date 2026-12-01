@@ -14,7 +14,7 @@ export const GLITCH_BOARD = {
   clockTrack: 'h-3 w-full overflow-hidden rounded-full bg-[var(--play-chip)]',
   clock: 'play-glitch-clock h-full w-full rounded-full',
   lead: 'text-center text-sm text-[var(--play-ink-soft)]',
-  // The two pictures, sized on the height left by the HUD
+  // The two pictures
   pictures: 'mt-10 flex w-full items-center justify-center gap-3 max-lg:flex-col max-lg:gap-12',
   divider: '-my-[0.3rem] w-1.5 self-stretch rounded-full bg-[var(--play-glitch)] max-lg:hidden',
   slot: 'relative flex w-[min(calc((100vw-27rem)/2),calc((100dvh-23rem)*1.333))] flex-col items-center max-lg:w-[min(80vw,calc((100dvh-27rem)*1.333))]',
@@ -43,7 +43,7 @@ export const GLITCH_BOARD = {
 } as const
 
 /**
- * Setup drawer of a new Glitch game
+ * New Glitch setup drawer
  * @type {PlaySetupStyles}
  */
 

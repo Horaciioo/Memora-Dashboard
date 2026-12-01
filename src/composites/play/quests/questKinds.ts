@@ -6,7 +6,7 @@ import { PLAY_GAMES } from '@/declarations/play/games'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 import type { DailyQuest } from '@/core/lib/play/progress/quests'
 
-// Glyph of each kind, shown when no game carries the quest
+// Glyph of each kind
 export const QUEST_KIND_ICONS: Record<PlayQuestKind, IconName> = {
   [PlayQuestKinds.Played]: 'playResume',
   [PlayQuestKinds.Wins]: 'playTrophy',

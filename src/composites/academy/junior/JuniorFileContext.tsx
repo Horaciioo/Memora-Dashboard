@@ -32,7 +32,7 @@ import type { CommentView } from '@/types/content/comments'
 import type { FieldDefinition } from '@/types/content/forms'
 
 /**
- * Declarations of the forms of a junior file
+ * Junior file form declarations
  * @typedef {Object} JuniorFields
  */
 
@@ -45,7 +45,7 @@ export interface JuniorFields {
 }
 
 /**
- * What the viewer may do on the file
+ * Viewer file actions
  * @typedef {Object} JuniorRights
  */
 
@@ -66,7 +66,7 @@ export interface JuniorRights {
 }
 
 /**
- * What the server resolved around the junior
+ * Server junior resolution
  * @typedef {Object} JuniorSurroundings
  */
 
@@ -106,14 +106,14 @@ export interface JuniorRows {
 export type JuniorDialog = 'note' | 'objective' | 'review' | 'referent' | null
 
 /**
- * Flow of check-ins or decisions standing open
+ * Open check-ins or decisions
  * @typedef {'reviews' | 'decisions' | null} JuniorFlow
  */
 
 export type JuniorFlow = 'reviews' | 'decisions' | null
 
 /**
- * Everything the tabs of a junior file share
+ * Junior file shared tabs
  * @typedef {Object} JuniorFileContextState
  */
 
@@ -147,7 +147,7 @@ export interface JuniorFileContextState extends JuniorSurroundings {
 const FileContext = createContext<JuniorFileContextState | null>(null)
 
 /**
- * Read the state of the open junior file
+ * Open junior file state
  * @return {JuniorFileContextState} - Shared state
  */
 
@@ -168,9 +168,9 @@ export interface JuniorFileProviderProps {
 }
 
 /**
- * Hold the state of a junior file for its tabs
+ * Junior file state for tabs
  * @param {JuniorRows} rows - Rows resolved server-side
- * @param {JuniorSurroundings} surroundings - Promotion, timeline, periods, lives & courses
+ * @param {JuniorSurroundings} surroundings - Promotion
  * @param {JuniorFields} fields - Declarations of the forms
  * @param {JuniorRights} can - What the viewer may do
  * @param {string} [initialTab] - Tab a walkthrough opens on

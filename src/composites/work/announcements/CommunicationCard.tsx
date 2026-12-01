@@ -31,7 +31,7 @@ export interface CommunicationCardProps {
 }
 
 /**
- * Announcement of a project, every property edited in place
+ * Announcement of a project
  * @param {CommunicationEntry} entry - Announcement resolved server-side
  * @param {FieldDefinition[]} fields - Declarations of the announcement form
  * @param {boolean} canWrite - Member may edit & drop it
@@ -51,7 +51,7 @@ export const CommunicationCard = ({
     initialValues: entry.values,
   })
   const copy = useCopy(WORK_DISCORD_COPY.copied)
-  // The corner copy control steps aside while the message is written
+  // Corner copy control steps aside
   const [isWriting, setWriting] = useState(false)
   const { contextMenu } = useMenu()
 

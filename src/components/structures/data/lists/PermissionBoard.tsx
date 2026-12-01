@@ -24,7 +24,7 @@ export interface PermissionBoardProps {
 }
 
 /**
- * Match a permission against the search term
+ * Matches a permission to search
  * @param {PermissionMeta} permission - Permission metadata
  * @param {string} term - Lowercased search term
  * @return {boolean} - Permission is kept
@@ -36,7 +36,7 @@ const matches = (permission: PermissionMeta, term: string): boolean =>
   permission.description.toLowerCase().includes(term)
 
 /**
- * The one permission board of the product — a page per section
+ * Product permission board per page
  * @param {PermissionDraft} value - Current draft
  * @param {(next: PermissionDraft) => void} onChange - Draft handler
  * @param {PermissionName[]} baseline - Permissions the layer underneath already grants
@@ -70,14 +70,14 @@ export const PermissionBoard = ({
     })).filter((section) => section.roots.length > 0)
   }, [term])
 
-  // What the draft resolves to once the baseline underneath is folded in
+  // Draft resolves over baseline
   const holds = (permission: PermissionName): boolean => {
     const state = stateOf(value, permission)
 
     return state === 'allowed' || (state === 'inherited' && inherited.has(permission))
   }
 
-  // Closing a page permission takes its refinements back to inheritance with it
+  // Closing a permission resets refinements
   const apply = (permission: PermissionName, state: PermissionState, root?: PermissionRoot) => {
     const next = { ...value }
 
@@ -91,7 +91,7 @@ export const PermissionBoard = ({
     onChange(next)
   }
 
-  // Grants or clears a whole page at once
+  // Grants or clears a page
   const applyRoot = (root: PermissionRoot, state: PermissionState) => {
     const next = { ...value }
 

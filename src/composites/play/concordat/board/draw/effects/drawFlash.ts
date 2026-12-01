@@ -6,10 +6,10 @@ import type { ConcordatWave } from '@/composites/play/concordat/board/draw/types
 const { flash } = CONCORDAT_ART
 
 /**
- * Bright front over freshly taken tiles, fading as it passes
+ * Bright front over freshly taken tiles
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
- * @param {ConcordatWave[]} waves - Tiles with their start time, pruned in place
+ * @param {ConcordatWave[]} waves - Tiles with their start time
  * @return {boolean} - Still moving
  */
 
@@ -21,7 +21,7 @@ export const drawFlash = (
   const { camera, client, width, height, colors, now } = scene
   const { scale } = camera
   let kept = 0
-  // Lifted colour per nation, worked out once per frame
+  // Lifted colour per nation
   const lifted = new Map<number, number[]>()
 
   for (const wave of waves) {

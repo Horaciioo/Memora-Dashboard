@@ -1,4 +1,4 @@
-// Side column in px: starts as w-72, stretched or narrowed by hand between min & max
+// Side column px starts at w-72
 export const MODVIEW_SIDE_WIDTH = { start: 288, min: 208, max: 640 } as const
 
 /**
@@ -12,7 +12,7 @@ export const MODVIEW_PREVIEW = {
 } as const
 
 /**
- * Workspace holding the windows: columns, handles, drop marks
+ * Window workspace drop marks
  * @type {Record<string, string>}
  */
 
@@ -20,12 +20,12 @@ export const MODVIEW_WORKSPACE = {
   root: 'flex min-h-0 min-w-0 flex-1',
   column: 'flex min-h-0 min-w-0 flex-col',
   away: 'hidden',
-  // Handle between the stage & the right column, lent from the gap already there
+  // Handle between stage & column
   sideHandle: 'relative z-10 hidden w-0 -mx-[calc(var(--modview-gap)/2)] lg:block',
   sideHandleGrip: 'absolute inset-y-0 left-1/2 flex -translate-x-1/2',
   row: 'flex min-h-0 min-w-0 gap-[var(--modview-gap)]',
   slot: 'relative flex min-h-0 min-w-0 flex-col',
-  // Handles between two columns or two windows
+  // Handles between columns or windows
   columnHandle:
     'group relative z-10 w-[var(--modview-gap)] shrink-0 cursor-col-resize touch-none outline-none focus-visible:bg-[var(--color-focus-halo)]',
   rowHandle:
@@ -47,7 +47,7 @@ export const MODVIEW_WORKSPACE = {
 } as const
 
 /**
- * Icon column on the left of a Mod View, bare on the page
+ * Icon column left of Mod View
  * @type {Record<string, string>}
  */
 
@@ -64,7 +64,7 @@ export const MODVIEW_SIDEBAR = {
   creatorChoice:
     'flex size-10 items-center justify-center rounded-full transition-[transform,filter] hover:scale-105 focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
   creatorChoiceInactive: 'grayscale opacity-40 hover:opacity-70',
-  // Leave dialog: two full width choices split by a line
+  // Leave dialog two full width choices
   leaveChoices: 'grid w-full grid-cols-1 gap-3 sm:grid-cols-3',
   leaveButton: 'w-full min-w-0',
   stack: 'flex flex-col items-center gap-3',
@@ -75,8 +75,7 @@ export const MODVIEW_SIDEBAR = {
   icon: 'size-5',
   panel:
     'popover-enter glass-panel absolute left-full z-[60] ml-4 flex max-h-[70dvh] flex-col gap-1 overflow-y-auto rounded-[var(--radius-lg)] border border-[var(--color-border)] p-2 text-sm shadow-[var(--shadow-lg)]',
-  // Centred on its glyph, the arrow points at it
-  // Room for a list with its own controls
+  // Centred on its glyph
   panelNormal: 'w-72',
   panelWide: 'w-[26rem] !max-h-[55dvh]',
   panelTop: 'top-1/2 -translate-y-1/2',
@@ -85,7 +84,7 @@ export const MODVIEW_SIDEBAR = {
     'glass-panel pointer-events-none absolute top-1/2 left-full z-[60] ml-2 h-3.5 w-2 -translate-y-1/2 border-0 [clip-path:polygon(100%_0,0_50%,100%_100%)]',
   subtitle: 'px-2.5 pb-1 text-xs text-[var(--color-ink-subtle)]',
   titleRow: 'flex items-center justify-between gap-2 px-1.5 pt-1 pb-2',
-  // Glyph on a soft tile, then the name in bold
+  // Glyph on a soft tile
   titleHead: 'flex min-w-0 items-center gap-2.5',
   titleTile:
     'flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-[var(--color-selection)] text-[var(--color-on-selection)]',
@@ -101,9 +100,9 @@ export const MODVIEW_SIDEBAR = {
 export const MODVIEW_PAGE = {
   // Named for screen readers
   title: 'sr-only',
-  // Fills the screen under the shell padding
+  // Fills screen under shell padding
   wrapper: 'flex min-h-0 w-full flex-1 flex-col gap-2',
-  // Live that cannot be entered yet or any more
+  // Live not enterable now
   closed: 'mx-auto my-auto flex max-w-md flex-col items-center gap-3 text-center',
   closedTitle: 'text-xl font-bold tracking-tight',
   closedBody: 'text-sm text-[var(--color-ink-subtle)]',

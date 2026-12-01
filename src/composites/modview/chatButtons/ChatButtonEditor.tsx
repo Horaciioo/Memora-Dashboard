@@ -25,7 +25,7 @@ export interface ChatButtonEditorProps {
 }
 
 /**
- * Settings of one button: message, look, colour, visibility
+ * Button settings message & look
  * @param {ChatButtonEditorProps} props - Button & change handler
  * @return {JSX.Element}
  */

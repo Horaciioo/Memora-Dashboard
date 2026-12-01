@@ -13,7 +13,7 @@ import type { FeatureRow } from '@/types/content/features'
 export const featureSectionId = (key: string): string => `feature-section-${key}`
 
 /**
- * Jump list of the console, cut sections marked
+ * Jump list of the console
  * @param {Object} props - Nav
  * @param {ReadonlyMap<string, FeatureRow>} props.rows - Rows by key
  * @return {JSX.Element}

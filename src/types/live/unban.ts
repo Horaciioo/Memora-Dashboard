@@ -9,7 +9,7 @@ import type { UnbanAnswer, UnbanFormSnapshot } from '@/declarations/unban/form'
  * @property {string} id - Version identifier
  * @property {number} number - Version number
  * @property {UnbanFormSnapshot} snapshot - Questions as frozen
- * @property {string | null} publishedAt - ISO publication, null for the draft
+ * @property {string | null} publishedAt - ISO publication
  */
 
 export interface UnbanFormVersionView {
@@ -20,10 +20,10 @@ export interface UnbanFormVersionView {
 }
 
 /**
- * One answer as the requester reads it back
+ * Answer as requester reads
  * @typedef {Object} PublicAnswerView
  * @property {string} label - Question asked
- * @property {string | null} text - Answer, null when left blank
+ * @property {string | null} text - Answer
  */
 
 export interface PublicAnswerView {
@@ -32,13 +32,13 @@ export interface PublicAnswerView {
 }
 
 /**
- * Everything a requester may know of their own request,
+ * What requester knows of request
  * @typedef {Object} PublicRequestView
  * @property {string} reference - Short code
  * @property {UnbanStatusName} status - Where it stands
  * @property {string} statusLabel - Words for that status
  * @property {string} submittedAt - ISO submission
- * @property {string} updatedAt - ISO last change of status or decision
+ * @property {string} updatedAt - ISO date of last change
  * @property {string | null} decidedAt - ISO decision
  * @property {string | null} reviewNote - Answer of the team
  * @property {PublicAnswerView[]} answers - The requester's own answers
@@ -58,7 +58,7 @@ export interface PublicRequestView {
 }
 
 /**
- * What the person is told once the request is filed
+ * What the person sees after filing
  * @typedef {Object} SubmitOutcome
  * @property {string} reference - Short code of the request
  */
@@ -68,7 +68,7 @@ export interface SubmitOutcome {
 }
 
 /**
- * Account shown back to the person filing
+ * Account shown to the filer
  * @typedef {Object} UnbanIdentityView
  * @property {string} discordId - Discord identifier
  * @property {string} name - Display name
@@ -128,8 +128,8 @@ export interface UnbanRequestItem {
 /**
  * One page of requests
  * @typedef {Object} UnbanRequestPage
- * @property {UnbanRequestItem[]} items - Requests, newest first
- * @property {string | null} nextCursor - Cursor of the next page, null at the end
+ * @property {UnbanRequestItem[]} items - Requests
+ * @property {string | null} nextCursor - Cursor of the next page
  */
 
 export interface UnbanRequestPage {
@@ -138,13 +138,13 @@ export interface UnbanRequestPage {
 }
 
 /**
- * Opinion of the moderators on a request
+ * Moderators opinion on a request
  * @typedef {Object} UnbanVoteSummary
  * @property {number} voters - Moderators who voted
- * @property {boolean} canVote - The caller may give an opinion now
+ * @property {boolean} canVote - Caller may give an opinion
  * @property {'FOR' | 'AGAINST' | null} mine - Side the caller took
- * @property {number | null} forCount - Votes for, hidden from the one who decides
- * @property {number | null} againstCount - Votes against, hidden from the one who decides
+ * @property {number | null} forCount - Votes for
+ * @property {number | null} againstCount - Votes against
  */
 
 export interface UnbanVoteSummary {
@@ -165,10 +165,10 @@ export interface UnbanVoteSummary {
  * @property {string | null} reviewNote - Answer shown to the requester
  * @property {string | null} decidedAt - ISO decision
  * @property {UnbanPerson | null} decidedBy - Member who decided
- * @property {string | null} discordLiftedAt - ISO confirmation of the lift on Discord
+ * @property {string | null} discordLiftedAt - ISO date of the Discord lift
  * @property {UnbanPerson | null} discordLiftedBy - Member who confirmed it
  * @property {UnbanVoteSummary} votes - Opinion of the moderators
- * @property {UnbanActionName[]} actions - What the caller may do to it
+ * @property {UnbanActionName[]} actions - Caller allowed actions
  */
 
 export interface UnbanRequestDetail extends UnbanRequestItem {

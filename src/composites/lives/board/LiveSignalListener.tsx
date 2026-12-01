@@ -5,7 +5,7 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { LIVE_STREAM_EVENTS } from '@/declarations/lives/topics'
 
 /**
- * Re-render the server views when a live changes status
+ * Server views redraw on status
  * @return {null}
  */
 

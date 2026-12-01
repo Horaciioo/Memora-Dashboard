@@ -1,7 +1,7 @@
 import type { Prisma } from '@prisma/client'
 
 /**
- * What an engine sees of a game
+ * Engine view of a game
  * @typedef {Object} EngineSession
  * @property {string} id - Game
  * @property {string} hostId - Host
@@ -22,7 +22,7 @@ export interface EngineSession {
  * @property {boolean} changed - Players must refresh
  * @property {boolean} finished - Game over
  * @property {Date | null} deadline - Next timed move
- * @property {boolean} [isCosmetic] - Only the screen moved, bots keep their plans
+ * @property {boolean} [isCosmetic] - Only the screen moved
  */
 
 export interface EngineStep {
@@ -50,9 +50,9 @@ export interface PlayEngine {
   view: (session: EngineSession, viewerId: string) => Promise<unknown>
   // Same board for every reader
   isViewShared?: boolean
-  // Light board read once per bot pass
+  // Light board read once per pass
   botView?: (session: EngineSession) => Promise<unknown>
-  // One read, then each reader's board drawn from it
+  // One read
   viewFor?: (session: EngineSession) => Promise<(viewerId: string) => unknown>
   extraStats: (sessionId: string) => Promise<Map<string, Record<string, number>>>
   // XP factor of the winner

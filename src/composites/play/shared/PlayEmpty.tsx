@@ -6,13 +6,13 @@ import { cn } from '@/utils/classnames'
 export interface PlayEmptyProps {
   children: string
   icon?: IconName
-  // Inside a card that already is a box
+  // Inside card already a box
   isCompact?: boolean
 }
 
 /**
- * Empty state of a Play box: glyph over one sentence
- * @param {PlayEmptyProps} props - Sentence, glyph, density
+ * Empty Play box glyph & line
+ * @param {PlayEmptyProps} props - Sentence
  * @return {JSX.Element}
  */
 

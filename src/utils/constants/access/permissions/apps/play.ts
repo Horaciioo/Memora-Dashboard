@@ -7,7 +7,7 @@ export const PLAY_PERMISSIONS = {
   PlayManage: 'play:manage',
 } as const
 
-// Play permission catalogue, root first
+// Play permission catalogue
 export const PLAY_PERMISSION_LIST: PermissionMeta[] = [
   {
     name: PLAY_PERMISSIONS.PlayAccess,

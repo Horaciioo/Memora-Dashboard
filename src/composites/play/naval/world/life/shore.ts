@@ -8,7 +8,7 @@ const STREAKS = 5
 const FALL_SPEED = 1.6
 
 /**
- * Flag flapping from the top of its pole, a pale mark in its middle
+ * Flag on pole top
  * @type {ActorPainter<'flag'>}
  */
 
@@ -48,7 +48,7 @@ export const paintFlag: ActorPainter<'flag'> = (pen, flag, seconds) => {
 }
 
 /**
- * Waterfall: a pale sheet, streaks running down it & foam breathing at its foot
+ * Pale waterfall sheet
  * @type {ActorPainter<'fall'>}
  */
 
@@ -97,7 +97,7 @@ export const paintFall: ActorPainter<'fall'> = (pen, fall, seconds) => {
 }
 
 /**
- * Palm crown swaying in the breeze, coconuts at its heart
+ * Palm crown swaying in the breeze
  * @type {ActorPainter<'crown'>}
  */
 

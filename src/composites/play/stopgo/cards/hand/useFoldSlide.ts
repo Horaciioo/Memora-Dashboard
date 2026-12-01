@@ -1,11 +1,11 @@
 import { useRef } from 'react'
 import type { PointerEvent } from 'react'
 
-// Travel in px that counts as a slide
+// Travel px counts as slide
 const SLIDE_PX = 18
 
 /**
- * Fold key that also slides, down to fold, up to unfold
+ * Fold key that also slides
  * @param {boolean} isFolded - Hand folded
  * @param {() => void} flip - Fold or unfold
  * @return {object} - Pointer handlers for the key

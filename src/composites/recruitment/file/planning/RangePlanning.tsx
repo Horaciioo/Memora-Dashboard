@@ -13,14 +13,14 @@ import { placeInLanes } from '@/utils/lanes'
 export interface RangePlanningProps {
   plan: RangePlan
   palette: PlanningPalette
-  // Page of a candidate, names stay plain text without it
+  // Page of a candidate
   hrefOf?: (candidateId: string) => string
-  // Replaces the scrolling width, the picture then fits its box
+  // Replaces the scrolling width
   className?: string
 }
 
 /**
- * Size of the picture of a period
+ * Period picture size
  * @param {RangePlan} plan - Period laid out
  * @return {{ width: number, height: number }} - Picture size
  */
@@ -34,8 +34,8 @@ export const planningSize = (plan: RangePlan): { width: number; height: number }
 })
 
 /**
- * Period of interviews, drawn as a picture
- * @param {RangePlanningProps} props - Plan, paint, candidate links & size
+ * Period of interviews
+ * @param {RangePlanningProps} props - Plan
  * @return {JSX.Element}
  */
 

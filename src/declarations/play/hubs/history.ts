@@ -27,7 +27,7 @@ export const PLAY_HISTORY_COPY = {
 } as const
 
 /**
- * Counters worth quoting per game, best first, the first one played is shown
+ * Counters worth quoting per game
  * @type {Record<PlayGameName, Array<{ key: string; label: string }>>}
  */
 
@@ -100,7 +100,7 @@ export const historyFactLabel = (game: PlayGameName, key: string): string =>
   PLAY_HISTORY_FACTS[game].find((fact) => fact.key === key)?.label ?? key
 
 /**
- * First counter of the viewer worth quoting
+ * First viewer counter worth quoting
  * @param {PlayGameName} game - Game
  * @param {Record<string, number> | undefined} stats - Counters of the viewer
  * @return {{ key: string; value: number } | null} - Fact or nothing

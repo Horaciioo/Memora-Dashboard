@@ -9,14 +9,14 @@ import type { NotificationTargetName } from '@/declarations/notifications/target
 import type { ScenarioStep } from '@/types/organisation/scenario'
 import { fillTemplate } from '@/utils/format/text/strings'
 
-// One record Memora can settle for the member
+// One record Memora settles for member
 interface Todo {
   target: NotificationTargetName
   id: string
   subject: string
 }
 
-// Answer of the member who leaves a record as it is
+// Leaving member answer stays as is
 const SKIP = 'skip'
 
 const ASKS: Partial<Record<NotificationTargetName, string>> = {
@@ -32,9 +32,9 @@ const DONES: Partial<Record<NotificationTargetName, string>> = {
 }
 
 /**
- * Records of a chapter the member can settle by a gesture, roll-call reports left out
+ * Records chapter settled by gesture
  * @param {RecapChapter} chapter - Chapter told
- * @return {string} - JSON list, empty when nothing waits for the member
+ * @return {string} - JSON list
  */
 
 export const todosOf = (chapter: RecapChapter): string =>
@@ -57,7 +57,7 @@ export const todosOf = (chapter: RecapChapter): string =>
     )
   )
 
-// Subject struck, the member picks the next one
+// Subject struck
 const wrapUp = async (chapter: RecapChapterName, isSettled: boolean) => {
   if (isSettled) useRecapAgenda.getState().finish(chapter)
 
@@ -65,8 +65,8 @@ const wrapUp = async (chapter: RecapChapterName, isSettled: boolean) => {
 }
 
 /**
- * Asks about the next waiting record, or closes the subject when none is left
- * @return {Promise<ScenarioMove>} - Offer of a gesture, or the end of the subject
+ * Asks about the next waiting record
+ * @return {Promise<ScenarioMove>} - Offer of a gesture
  */
 
 export const settle: ScenarioStep = async ({ data }) => {
@@ -96,7 +96,7 @@ export const settle: ScenarioStep = async ({ data }) => {
 }
 
 /**
- * Does the gesture the member picked, then moves on to the next record
+ * Does the gesture the member picked
  * @return {Promise<ScenarioMove>} - Confirmation in one line
  */
 
@@ -124,13 +124,13 @@ export const settleAnswer: ScenarioStep = async ({ data }, answer) => {
 }
 
 /**
- * Subjects left to tell, asked as the member's next pick
- * @return {Promise<ScenarioMove>} - The remaining subjects, or the end
+ * Subjects left to tell
+ * @return {Promise<ScenarioMove>} - The remaining subjects
  */
 
 export const menu: ScenarioStep = async () => {
   const { chapters, done } = useRecapAgenda.getState()
-  // Walk places never reach the recap menu
+  // Walk places never reach recap menu
   const rest = (chapters as RecapChapterName[]).filter((chapter) => !done.includes(chapter))
   if (rest.length === 0) return { say: [COPY.allDone] }
 

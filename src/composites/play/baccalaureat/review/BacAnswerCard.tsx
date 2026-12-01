@@ -11,15 +11,15 @@ export interface BacAnswerCardProps {
   isScored: boolean
   isShared: boolean
   isWrongLetter: boolean
-  // Who judged the word, read on hover
+  // Who judged the word
   voters: { accepted: BacPlayer[]; rejected: BacPlayer[] }
-  // Ballot buttons, the chosen one lit
+  // Ballot buttons
   onVote?: (accepted: boolean) => void
   isSaving: boolean
 }
 
 /**
- * One cell of the table: the word tinted by its verdict, then ballots or points
+ * Table cell tinted verdict
  * @param {BacAnswerCardProps} props - Word & state
  * @return {JSX.Element}
  */

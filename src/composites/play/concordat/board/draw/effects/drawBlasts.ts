@@ -11,7 +11,7 @@ const { fire } = war
 
 const sprites = new Map<string, HTMLCanvasElement>()
 
-// Crater in hard pixels, a dark core & a ragged scorched rim, painted once per kind
+// Crater in hard pixels
 const SCAR_PIXELS = 28
 
 const scarSprite = (kind: 'blast' | 'wreck'): HTMLCanvasElement => {
@@ -40,7 +40,7 @@ const scarSprite = (kind: 'blast' | 'wreck'): HTMLCanvasElement => {
 }
 
 /**
- * Scorched ground: craters, wrecks & strafed lines, with embers while they are young
+ * Scorched ground craters
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}
@@ -87,7 +87,7 @@ export const drawScars = (context: CanvasRenderingContext2D, scene: ConcordatSce
   }
 }
 
-// One explosion: flash, fireball, shock ring, rising smoke, sparks & a cap for heavy ones
+// Explosion flash fireball smoke sparks
 const drawBurst = (
   context: CanvasRenderingContext2D,
   scene: ConcordatScene,
@@ -186,7 +186,7 @@ const drawBurst = (
 }
 
 /**
- * Every live explosion & the flash of each launch
+ * Explosion & launch flash
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {void}

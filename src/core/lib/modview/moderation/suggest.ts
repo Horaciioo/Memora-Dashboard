@@ -14,7 +14,7 @@ import { SanctionGravities, SanctionKinds } from '@/utils/constants/live/moderat
 import type { SanctionGravityName } from '@/utils/constants/live/moderation'
 
 /**
- * Something the AutoMod or a flag points at
+ * Something AutoMod or flag points at
  * @typedef {Object} SuggestionSource
  * @property {string} id - Held or chat message identifier
  * @property {'automod' | 'chat'} origin - Where it comes from
@@ -47,7 +47,7 @@ export interface SuggestionSource {
  * @property {number | null} rung - Rung proposed
  * @property {number} rungCount - Rungs of the ladder
  * @property {SanctionMeasureView | null} measure - Heaviest command measure
- * @property {boolean} hasAction - The rung asks for a moderation act
+ * @property {boolean} hasAction - Rung asks moderation act
  * @property {string | null} command - Line to paste
  */
 
@@ -63,21 +63,21 @@ export interface Suggestion {
 
 export { offenseByKeywords, offenseByText }
 
-// Weight of the lightest gesture each gravity deserves: warning, then timeout
+// Lightest gesture gravity deserves warning
 const GRAVITY_FLOOR: Record<SanctionGravityName, number> = {
   [SanctionGravities.Low]: 0,
   [SanctionGravities.Medium]: 1,
   [SanctionGravities.High]: 2,
 }
 
-// A removal already counts, so a viewer back after one never gets a bare removal again
+// A removal already counts
 const REMOVAL_WEIGHT = 0.5
 
 // A ban outweighs any timeout
 const BAN_WEIGHT = 100
 
 /**
- * How heavy a sanction is: removal, warning, timeouts by length, ban
+ * Sanction weight removal warning ban
  * @param {string} kind - Sanction kind
  * @param {number} seconds - Timeout length
  * @return {number} - Weight
@@ -95,11 +95,11 @@ const weightOf = (kind: string, seconds: number): number => {
 }
 
 /**
- * Heaviest sanction a viewer already got before a message
+ * Heaviest sanction before message
  * @param {ModAct[]} acts - Moderator actions of the live
  * @param {Chatter} chatter - Viewer
  * @param {string} before - Moment of the message
- * @return {number} - Weight, 0 when clean
+ * @return {number} - Weight
  */
 
 const priorWeight = (acts: ModAct[], chatter: Chatter, before: string): number => {
@@ -116,7 +116,7 @@ const priorWeight = (acts: ModAct[], chatter: Chatter, before: string): number =
   }, 0)
 }
 
-// Weight a rung carries, through its heaviest measure
+// Weight a rung carries
 const rungWeight = (step: SanctionRungView): number =>
   step.measures.reduce(
     (heaviest, measure) =>
@@ -128,7 +128,7 @@ const rungWeight = (step: SanctionRungView): number =>
   )
 
 /**
- * Rung to propose: the one after those applied, never lighter than the gravity or the viewer's past
+ * Rung to propose after applied
  * @param {SanctionOffenseCard} offense - Offence
  * @param {number} next - Rung that follows the applied ones
  * @param {number} prior - Heaviest sanction already received
@@ -139,12 +139,12 @@ const fitRung = (offense: SanctionOffenseCard, next: number, prior: number): num
   const floor = Math.max(GRAVITY_FLOOR[offense.gravity] ?? 0, prior)
   const fit = offense.rungs.findIndex((step, index) => index >= next && rungWeight(step) >= floor)
 
-  // Nothing heavy enough: the heaviest the ladder holds
+  // Nothing heavy enough heaviest held
   return fit === -1 ? offense.rungs.length - 1 : fit
 }
 
 /**
- * Write the suggestion of one source: viewer, command of the rung they come to, reason
+ * Write suggestion of one source
  * @param {SuggestionSource} source - What triggered it
  * @param {SanctionPanelView | null} panel - Panel at the level in force
  * @param {PanelMemory} memory - Rungs already applied
@@ -172,7 +172,7 @@ export const suggestFor = (
       command: null,
     }
 
-  // The rung after the ones already applied
+  // Rung after already applied ones
   const applied = memory[source.chatter.id]?.[offense.id] ?? []
   const next = nextRung(applied, offense.rungs.length)
   const rung =
@@ -191,7 +191,7 @@ export const suggestFor = (
 }
 
 /**
- * Whether a suggestion carries something to do: an offence, a rung, a measure
+ * Whether suggestion carries something to do
  * @param {Suggestion} suggestion - Suggestion written
  * @return {boolean} - False when nothing should be proposed
  */

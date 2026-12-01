@@ -17,7 +17,7 @@ const CANDIDATE_ENTITY = { label: 'Candidat', gender: 'masculine' } as const
  */
 
 export const useCandidateRecord = (candidate: CandidateView): RecordFile => {
-  // A stable object, a fresh one every render would loop the record's resync
+  // A stable object
   const initialValues = useMemo(() => candidateRecordValues(candidate), [candidate])
 
   return useRecordFile({

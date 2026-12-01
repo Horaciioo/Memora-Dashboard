@@ -43,13 +43,13 @@ import { CONCORDAT_RANDOM_STYLE, ConcordatPhases } from '@/utils/constants/games
 import type { ConcordatBotLevelName } from '@/utils/constants/games/concordat'
 import { SECOND_MS } from '@/utils/constants/time'
 
-// Revisions jump when a game is restored, readers start over
+// Revisions jump when game restored
 const EPOCH_STEP = 1_000_000
-// Fair starts asked on top of the seats, countries may take some
+// Fair starts asked on seats
 const EXTRA_STARTS = 24
-// Seeds tried before giving up on a crowded map
+// Seeds tried on crowded map
 const MAP_ATTEMPTS = 6
-// Seconds a reader waits between two board requests
+// Seconds reader waits between board requests
 const RESYNC_COOLDOWN_MS = 3 * SECOND_MS
 
 const IDLE: EngineStep = { changed: false, finished: false, deadline: null }
@@ -57,7 +57,7 @@ const IDLE: EngineStep = { changed: false, finished: false, deadline: null }
 // Last board request per player
 const resyncs = new Map<string, number>()
 
-// Level of the nations held by bot accounts
+// Level of nations held by bots
 const botNationsOf = async (state: ConcordatState): Promise<Map<number, ConcordatBotLevelName>> => {
   const accounts = state.players.flatMap((player) => (player.accountId ? [player.accountId] : []))
   const levels = await botAccountLevels(accounts)
@@ -70,13 +70,13 @@ const botNationsOf = async (state: ConcordatState): Promise<Map<number, Concorda
   return nations
 }
 
-// Map with a start for every seat
+// Map with start for every seat
 const mapFor = (session: EngineSession): { map: ConcordatMap; seed: number } => {
   const settings = concordatSettingsOf(session.settings)
   const firstSeed = settings.seed ?? randomInt(0, 2_000_000_000)
 
   for (let attempt = 0; attempt < MAP_ATTEMPTS; attempt++) {
-    // A random region is drawn again on every attempt
+    // Random region redrawn each attempt
     const style =
       settings.style === CONCORDAT_RANDOM_STYLE
         ? CONCORDAT_SIZE_STYLES[settings.size][
@@ -97,7 +97,7 @@ const mapFor = (session: EngineSession): { map: ConcordatMap; seed: number } => 
 }
 
 /**
- * Build the game, write it & start ticking
+ * Build the game
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -143,7 +143,7 @@ export const openGame = async (session: EngineSession): Promise<EngineStep> => {
   return { changed: true, finished: false, deadline: null }
 }
 
-// Bring a game back from its last snapshot
+// Game back from last snapshot
 const restoreGame = async (sessionId: string): Promise<EngineStep> => {
   const row = await loadGameRow(sessionId)
   if (!row) return IDLE
@@ -164,7 +164,7 @@ const restoreGame = async (sessionId: string): Promise<EngineStep> => {
 }
 
 /**
- * Keep the game ticking, restore it after a restart
+ * Keep the game ticking
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -200,7 +200,7 @@ export const actInGame = async (
   const intent = intentFromBody(nation.id, raw)
   if (!intent) throw conflict(CONCORDAT_ERRORS.unknownIntent)
 
-  // A reader asks for a new board, not too often
+  // Reader asks for new board
   if (intent === CONCORDAT_RESYNC) {
     const last = resyncs.get(accountId) ?? 0
     if (Date.now() - last < RESYNC_COOLDOWN_MS) return IDLE
@@ -210,14 +210,14 @@ export const actInGame = async (
     return IDLE
   }
 
-  // Plain refusals answer at once, the tick checks again
+  // Plain refusals answer at once
   const refusal = intentRefusal(loop.state, intent) ?? queueIntent(session.id, intent)
   if (refusal) throw conflict(CONCORDAT_REFUSALS[refusal] ?? PLAY_ERRORS.unknownAction)
 
   return { changed: false, finished: false, deadline: null, isCosmetic: true }
 }
 
-// Last board of a finished game, kept in its final snapshot
+// Last board of a finished game
 const endedGameOf = async (
   sessionId: string
 ): Promise<{ state: ConcordatState; rev: number } | null> => {
@@ -228,7 +228,7 @@ const endedGameOf = async (
 }
 
 /**
- * Boards of every reader from one read
+ * Boards of readers from one read
  * @param {EngineSession} session - Game
  * @return {Promise<(viewerId: string) => ConcordatBoard | null>} - Board per reader
  */

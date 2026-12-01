@@ -33,7 +33,7 @@ export const absenceEntries = async ({
 }: ProjectionContext): Promise<CalendarEntry[]> => {
   if (!access.can(Permissions.AbsenceRead)) return []
 
-  // A pending absence is only a request
+  // Pending absence is only request
   const statuses = access.can(Permissions.AbsenceReview)
     ? [AbsenceStatuses.Approved, AbsenceStatuses.Pending]
     : [AbsenceStatuses.Approved]
@@ -71,7 +71,7 @@ export const absenceEntries = async ({
 }
 
 /**
- * One celebrated birthday landing inside a window
+ * Birthday within window
  * @typedef {Object} BirthdayOccurrence
  * @property {string} accountId - Member identifier
  * @property {string} displayName - Member name
@@ -91,7 +91,7 @@ export interface BirthdayOccurrence {
 }
 
 /**
- * Read the celebrated birthdays of a window
+ * Read celebrated birthdays of window
  * @param {Date} from - First moment
  * @param {Date} to - Last moment
  * @param {AccessScope} scope - Creator perimeter
@@ -141,7 +141,7 @@ export const birthdaysBetween = async (
     .flatMap((row) => {
       const birthday = row.birthday as Date
 
-      // A window can straddle a new year
+      // Window can straddle new year
       return [start.getFullYear(), end.getFullYear()]
         .filter((year, index, years) => years.indexOf(year) === index)
         .map((year) => new Date(year, birthday.getMonth(), birthday.getDate()))
@@ -159,7 +159,7 @@ export const birthdaysBetween = async (
 }
 
 /**
- * Project the birthdays falling inside the window
+ * Birthdays within window
  * @param {ProjectionContext} context - Window & permissions
  * @return {Promise<CalendarEntry[]>} - Projected birthdays
  */

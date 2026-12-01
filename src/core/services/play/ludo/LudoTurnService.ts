@@ -48,7 +48,7 @@ import type { EngineSession, EngineStep } from '@/types/games/play/engine'
 type JokerOffer = Extract<LudoPending, { type: 'joker' }>
 
 /**
- * Deal the colours, the first one to roll
+ * Deal the colours
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -110,7 +110,7 @@ const closeBoard = async (table: LudoTable, seats: LudoRow[]) => {
 }
 
 /**
- * Seats with the changed ones swapped in
+ * Seats with changed ones swapped
  * @param {LudoRow[]} all - Every seat
  * @param {LudoRow[]} changed - Seats changed
  * @return {LudoRow[]} - Seats afterwards
@@ -120,13 +120,13 @@ const merged = (all: LudoRow[], changed: LudoRow[]): LudoRow[] =>
   all.map((seat) => changed.find((entry) => entry.id === seat.id) ?? seat)
 
 /**
- * Next colour in line, those who lost a turn to a stall skipped
+ * Next colour in line
  * @param {Object} input - Turn change
  * @param {LudoRow[]} input.active - Colours racing
  * @param {LudoRow[]} input.seats - Every seat
  * @param {LudoRow | undefined} input.current - Colour that played
  * @param {string} input.fallback - Player kept when nobody else races
- * @return {Object} - Next player, seats & stall lines
+ * @return {Object} - Next player
  */
 
 const upcomingOf = ({
@@ -144,7 +144,7 @@ const upcomingOf = ({
   let working = seats
   let nextId = nextTurn(active, current?.corner ?? -1) ?? fallback
 
-  // A stalled colour misses its turn once
+  // Stalled colour misses turn once
   for (let guard = 0; guard < active.length; guard += 1) {
     const upcoming = working.find((seat) => seat.accountId === nextId)
     if (!upcoming?.effects.skip) break
@@ -159,7 +159,7 @@ const upcomingOf = ({
 }
 
 /**
- * Hand the die on, or back to the same player
+ * Hand the die on
  * @param {Object} input - Turn change
  * @param {LudoTable} input.table - Locked board
  * @param {LudoRow[]} input.seats - Seats afterwards
@@ -168,7 +168,7 @@ const upcomingOf = ({
  * @param {number} input.sixes - Sixes in a row kept
  * @param {number} [input.steps] - Squares walked
  * @param {number} [input.extraMs] - Beats of effects
- * @param {boolean} [input.isStormAllowed] - A storm of dice may open the turn
+ * @param {boolean} [input.isStormAllowed] - Storm of dice opens turn
  * @return {Promise<EngineStep>} - Step
  */
 
@@ -193,7 +193,7 @@ const passTurn = async ({
 }): Promise<EngineStep> => {
   if (isOver(table, seats)) return closeBoard(table, seats)
 
-  // Bonus only for a player still racing
+  // Bonus only for player still racing
   const active = racing(table, seats)
   const { turnId } = table.table
   const current = seats.find((seat) => seat.accountId === turnId)
@@ -202,7 +202,7 @@ const passTurn = async ({
   let lines: LudoLine[] = []
   let nextId = turnId
 
-  // Timed effects of the player done, stalled colours skipped
+  // Timed effects of the player done
   if (!keeps) {
     if (current && table.settings.rules.chaos) {
       const ticked = tickEffects(current, table.settings.pawns)
@@ -217,13 +217,13 @@ const passTurn = async ({
     lines = [...lines, ...upcoming.lines]
   }
 
-  // Everything written, then the clock
+  // Everything written
   const last = await writeLines(table, lines, rev)
   await saveSeats(table, working)
   const stalls = lines.filter((line) => line.kind === 'STALL').length
   const turnEndsAt = clockAfter(table, steps, extraMs + stalls * LUDO_CHAOS.effectMs)
 
-  // Now & then every colour throws its die together before the turn begins
+  // Colours sometimes throw dice together
   const isStorm =
     !keeps &&
     isStormAllowed &&
@@ -251,7 +251,7 @@ const passTurn = async ({
 }
 
 /**
- * Lines of a move, in the order the screen plays them
+ * Lines of a move
  * @param {Object} move - Move
  * @param {string} move.accountId - Player moving
  * @param {LudoPlan} move.plan - Plan
@@ -297,7 +297,7 @@ const linesOf = ({
 }
 
 /**
- * Time the screen needs for the chaos lines
+ * Screen time for chaos lines
  * @param {LudoLine[]} lines - Chaos lines
  * @return {number} - Milliseconds
  */
@@ -309,7 +309,7 @@ const chaosMs = (lines: LudoLine[]): number =>
 type DuelWait = Extract<LudoPending, { type: 'duel' }>
 
 /**
- * Duel opened: every other player has to throw their own die
+ * Duel opened others throw own dice
  * @param {Object} input - Duel
  * @param {LudoTable} input.table - Locked board
  * @param {LudoRow[]} input.seats - Seats afterwards
@@ -359,7 +359,7 @@ const startDuel = async ({
 }
 
 /**
- * Faces thrown in a duel, the last one settling it
+ * Faces thrown in a duel
  * @param {LudoTable} table - Locked board
  * @param {DuelWait} duel - Duel waiting
  * @param {string[]} throwers - Players throwing now
@@ -386,7 +386,7 @@ const throwDuel = async (
     }
   })
 
-  // Still some to throw: the faces wait on the board
+  // Still some to throw faces wait
   if (waiting.length) {
     const rev = await writeLines(table, lines)
     await table.tx.ludoGame.update({
@@ -397,7 +397,7 @@ const throwDuel = async (
     return { changed: true, finished: false, deadline: table.table.turnEndsAt }
   }
 
-  // Everyone threw: the best pushes the trigger back
+  // Everyone threw best pushes trigger back
   const present = table.seats.filter((seat) => table.session.players.includes(seat.accountId))
   const outcome = duelRecoil({
     map: table.map,
@@ -421,14 +421,14 @@ const throwDuel = async (
 }
 
 /**
- * One move worked out: pawns taken, phantoms followed, the action square under the pawn
+ * Move worked out with action square
  * @param {Object} input - Move
  * @param {LudoTable} input.table - Locked board
  * @param {LudoRow[]} input.seats - Seats before the move
  * @param {string} input.moverId - Player moving
  * @param {LudoPlan} input.plan - Move
  * @param {number} input.dice - Die face
- * @return {Object} - Seats afterwards, the lines & what the landing gives
+ * @return {Object} - Seats afterwards
  */
 
 const applyMove = ({
@@ -449,7 +449,7 @@ const applyMove = ({
   const wasDone = Boolean(seats.find((seat) => seat.accountId === moverId)?.finishedAt)
   const place = wasDone ? null : (moved.find((seat) => seat.accountId === moverId)?.place ?? null)
 
-  // Phantoms followed, eaten or dispelled
+  // Phantoms followed
   const ghosts = ghostsAfter({
     map,
     seats: moved,
@@ -472,7 +472,7 @@ const applyMove = ({
 }
 
 /**
- * Colours racing in turn order, the one on turn first
+ * Colours racing in turn order
  * @param {LudoTable} table - Locked board
  * @param {LudoRow[]} seats - Seats now
  * @return {LudoRow[]} - Order of play
@@ -489,7 +489,7 @@ const stormOrder = (table: LudoTable, seats: LudoRow[]): LudoRow[] => {
 }
 
 /**
- * Every die thrown: each colour plays its best move at once, in turn order, then the turn goes on
+ * Every die plays its best move
  * @param {LudoTable} table - Locked board
  * @param {Record<string, number>} rolls - Face of each colour
  * @param {LudoLine[]} throws - Lines of the dice thrown
@@ -516,7 +516,7 @@ const playStorm = async (
     lines.push(...moved.lines)
     steps += stepsOf(plan)
 
-    // A joker is played against the malus at once, a duel has no one to wait for
+    // Joker played against malus at once
     if (moved.landing.malus) {
       seats = seats.map((seat) =>
         seat.accountId === accountId ? { ...seat, joker: Math.max(0, seat.joker - 1) } : seat
@@ -532,7 +532,7 @@ const playStorm = async (
   }
   const rev = await writeLines(table, lines)
 
-  // Someone may have gone home: the game ends, or the die passes on
+  // Someone went home ends game
   const extraMs = chaosMs(lines)
   const isHolderOut = !racing(table, seats).some((seat) => seat.accountId === table.table.turnId)
   if (isOver(table, seats) || isHolderOut)
@@ -557,7 +557,7 @@ const playStorm = async (
 }
 
 /**
- * Dice thrown in a storm, the last one setting every colour moving
+ * Dice thrown in a storm
  * @param {LudoTable} table - Locked board
  * @param {LudoFrenzyWait} storm - Storm waiting
  * @param {string[]} throwers - Players throwing now
@@ -585,7 +585,7 @@ const throwStorm = async (
     }
   })
 
-  // Still some to throw: the faces wait on the board
+  // Still some to throw faces wait
   if (waiting.length) {
     const rev = await writeLines(table, lines)
     await table.tx.ludoGame.update({
@@ -600,7 +600,7 @@ const throwStorm = async (
 }
 
 /**
- * Move one pawn, take, reach home, land on an action square, then pass the die
+ * Move one pawn
  * @param {Object} input - Move
  * @param {LudoTable} input.table - Locked board
  * @param {LudoPlan} input.plan - Move
@@ -635,7 +635,7 @@ const playPlan = async ({
   if (landing.isDuel)
     return startDuel({ table, seats, rev, move: { pawn: plan.pawn, isBonus, steps }, extraMs })
 
-  // A joker holder chooses before the malus lands
+  // Joker holder chooses before malus
   if (landing.malus) {
     const pending: JokerOffer = {
       type: 'joker',
@@ -665,7 +665,7 @@ const playPlan = async ({
 }
 
 /**
- * Joker played or declined, then the malus lands or not
+ * Joker played or declined
  * @param {LudoTable} table - Locked board
  * @param {JokerOffer} offer - Malus waiting
  * @param {boolean} isUsed - Joker played
@@ -681,7 +681,7 @@ const resolveOffer = async (
   let seats = table.seats
   let lines: LudoLine[] = []
 
-  // Joker spent, or the malus lands
+  // Joker spent
   if (isUsed) {
     seats = seats.map((seat) =>
       seat.accountId === moverId ? { ...seat, joker: Math.max(0, seat.joker - 1) } : seat
@@ -725,7 +725,7 @@ const resolveOffer = async (
 }
 
 /**
- * Die settled: move at once when nothing is to choose, else the player picks a pawn
+ * Die settled & move at once
  * @param {LudoTable} table - Locked board
  * @param {number} dice - Die face kept
  * @param {LudoLine[]} before - Lines of the same gesture
@@ -743,7 +743,7 @@ const settleRoll = async (
   const sixes = dice === 6 ? table.table.sixes + 1 : 0
   const { settings, seats } = table
 
-  // Third six in a row loses the turn
+  // Third six loses turn
   if (settings.rules.threeSixes && sixes >= LUDO_SETTINGS.maxSixes) {
     const rev = await writeLines(table, [...before, { kind: 'PENALTY', accountId, dice }])
 
@@ -766,7 +766,7 @@ const settleRoll = async (
   if (isAuto || isOnlyChoice(plans))
     return playPlan({ table: rolled, plan: autoMove(plans, table.map)!, dice, before })
 
-  // Several pawns can go, the player picks
+  // Several pawns can go
   const rev = await writeLines(table, before)
   const turnEndsAt = clockAfter(table, 0)
   await saveSeats(table, seats)
@@ -779,7 +779,7 @@ const settleRoll = async (
 }
 
 /**
- * One die of a double throw kept
+ * One kept die of double throw
  * @param {LudoTable} table - Locked board
  * @param {[number, number]} dice - Both faces
  * @param {number} index - Face kept
@@ -807,7 +807,7 @@ const keepDie = (
 }
 
 /**
- * Roll for the player on turn, moving at once when nothing is to choose
+ * Roll for the player on turn
  * @param {LudoTable} table - Locked board
  * @param {Object} [options] - Roll
  * @param {boolean} [options.isAuto] - Clock ran out
@@ -819,7 +819,7 @@ const rollFor = async (table: LudoTable, { isAuto = false } = {}): Promise<Engin
   const me = table.seats.find((seat) => seat.accountId === accountId)!
   const { effects } = me
 
-  // Boost & double are spent by this throw
+  // Boost & double spent by throw
   const spent = {
     ...table,
     seats: table.seats.map((seat) =>
@@ -835,7 +835,7 @@ const rollFor = async (table: LudoTable, { isAuto = false } = {}): Promise<Engin
   ]
   if (!effects.double) return settleRoll(spent, first, before, isAuto)
 
-  // Two dice on the table, one to keep
+  // Two dice on the table
   const second = otherFaceOf(effects, first)
   const lines: LudoLine[] = [...before, { kind: 'DOUBLE', accountId, dice: second }]
   const both: [number, number] = [first, second]
@@ -852,7 +852,7 @@ const rollFor = async (table: LudoTable, { isAuto = false } = {}): Promise<Engin
 }
 
 /**
- * Board open to the player on turn
+ * Board open to player on turn
  * @param {LudoTable} table - Locked board
  * @param {string} accountId - Player
  * @return {void}
@@ -879,7 +879,7 @@ export const rollDice = (session: EngineSession, accountId: string): Promise<Eng
   })
 
 /**
- * Move the pawn picked with the die on the table
+ * Move pawn picked with die
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
  * @param {Record<string, unknown>} raw - Body with the pawn
@@ -906,7 +906,7 @@ export const movePawn = (
   })
 
 /**
- * Keep one die of a double throw
+ * Keep one die of double throw
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
  * @param {Record<string, unknown>} raw - Body with the die
@@ -927,7 +927,7 @@ export const pickDie = (
   })
 
 /**
- * Play the joker against a malus, or let it land
+ * Play the joker against a malus
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
  * @param {Record<string, unknown>} raw - Body with the answer
@@ -948,7 +948,7 @@ export const answerJoker = (
   })
 
 /**
- * Throw the die of a duel, for a player who is not the one on turn
+ * Throw the die of a duel
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
  * @return {Promise<EngineStep>} - Step
@@ -964,7 +964,7 @@ export const rollDuel = (session: EngineSession, accountId: string): Promise<Eng
   })
 
 /**
- * Throw the die of a storm, for any colour that has not thrown yet
+ * Throw the die of a storm
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
  * @return {Promise<EngineStep>} - Step
@@ -980,7 +980,7 @@ export const rollStorm = (session: EngineSession, accountId: string): Promise<En
   })
 
 /**
- * Turn handed on without a move, no line written
+ * Turn handed on without a move
  * @param {LudoTable} table - Locked board
  * @return {Promise<EngineStep>} - Step
  */
@@ -989,7 +989,7 @@ const skipTurn = (table: LudoTable): Promise<EngineStep> =>
   passTurn({ table, seats: table.seats, rev: table.table.rev, isBonus: false, sixes: 0 })
 
 /**
- * Play every overdue turn of the board
+ * Play overdue board turns
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -999,12 +999,12 @@ export const settleBoard = (session: EngineSession): Promise<EngineStep> =>
     const { turnId, dice, turnEndsAt } = table.table
     if (isOver(table, table.seats)) return closeBoard(table, table.seats)
 
-    // Player on turn walked away or is home
+    // Turn player walked away or home
     if (!racing(table, table.seats).some((seat) => seat.accountId === turnId))
       return skipTurn(table)
     if (table.now < turnEndsAt) return { ...IDLE_STEP, deadline: turnEndsAt }
 
-    // Clock ran out on a choice: no joker, the best die
+    // Clock out no joker
     const pending = pendingOf(table.table.pending)
     if (pending?.type === 'joker') return resolveOffer(table, pending, false)
     if (pending?.type === 'duel') return throwDuel(table, pending, pending.waiting)
@@ -1015,7 +1015,7 @@ export const settleBoard = (session: EngineSession): Promise<EngineStep> =>
       return keepDie(table, pending.dice, pending.dice[0] >= pending.dice[1] ? 0 : 1, [skip], true)
     }
 
-    // Clock ran out, the best move is played
+    // Clock ran out
     if (dice === null) return rollFor(table, { isAuto: true })
     const plan = autoMove(legalMoves(boardOf(table), turnId, dice, table.settings), table.map)
     if (!plan) return skipTurn(table)

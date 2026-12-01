@@ -4,7 +4,7 @@ import type { OceanFrame } from '@/composites/play/naval/ocean/paint/frame'
 import type { NavalStrikeView } from '@/core/lib/play/naval/state'
 import { NAVAL_WATER } from '@/declarations/play/naval/skins'
 
-// Colours of the machines, kept here as they belong to no other layer
+// Colours of the machines
 const MACHINE = {
   body: '#37463d',
   glass: '#9be4f2',
@@ -15,16 +15,16 @@ const MACHINE = {
   blade: 'rgba(20,24,28,0.8)',
 } as const
 
-// Size of the machines against a square
+// Machine size against a square
 const MACHINE_SCALE = { heli: 1.9, sub: 1.5 } as const
 
-// Rotor turn speed, in milliseconds per radian
+// Rotor turn speed
 const ROTOR_MS = 22
-// How long a tracer stays drawn, in milliseconds
+// How long a tracer stays drawn
 const TRACER_MS = 140
 
 /**
- * Pixel ends of a strike line & its heading
+ * Pixel strike line ends
  * @param {OceanFrame} frame - Frame
  * @param {NavalStrikeView} strike - Strike
  * @return {{ from: Point; to: Point; angle: number }} - Ends & angle
@@ -40,7 +40,7 @@ const lineOf = (frame: OceanFrame, strike: NavalStrikeView) => {
 }
 
 /**
- * Combat helicopter sweeping the whole line, tracers falling on each square as it passes
+ * Combat helicopter sweeping the whole line
  * @type {ActorPainter}
  */
 
@@ -51,12 +51,12 @@ export const paintGunship: ActorPainter = ({ frame, strike, age, timeline }) => 
   const first = landings[0]
   const lastAt = landings.at(-1) ?? first
   const run = (age - first) / Math.max(1, lastAt - first)
-  // Enters & leaves the sea a little beyond both ends
+  // Sea enters & leaves past ends
   const along = -0.06 + clamp01((age - first + 600) / (lastAt - first + 1200)) * 1.12
   if (age < first - 600 || run > 1.4) return
   const at = { x: from.x + (to.x - from.x) * along, y: from.y + (to.y - from.y) * along }
 
-  // Tracers down on the squares just struck
+  // Tracers on squares struck
   strike.cells.forEach((cellView, index) => {
     const since = age - landings[index]
     if (since < 0 || since > TRACER_MS) return
@@ -72,7 +72,7 @@ export const paintGunship: ActorPainter = ({ frame, strike, age, timeline }) => 
   })
 
   const big = cell * MACHINE_SCALE.heli
-  // Shadow, tail, body, glass, rotor
+  // Shadow
   ctx.fillStyle = NAVAL_WATER.shadow
   ctx.beginPath()
   ctx.ellipse(at.x + big * 0.7, at.y + big * 0.7, big * 0.6, big * 0.2, angle, 0, Math.PI * 2)
@@ -107,7 +107,7 @@ export const paintGunship: ActorPainter = ({ frame, strike, age, timeline }) => 
 }
 
 /**
- * Submarine surfacing behind the line, its torpedoes running along it
+ * Submarine surfacing behind the line
  * @type {ActorPainter}
  */
 
@@ -122,7 +122,7 @@ export const paintSubmarine: ActorPainter = ({ frame, strike, age, timeline }) =
   if (surfaced <= 0) return
 
   const big = cell * MACHINE_SCALE.sub
-  // Foam ring, hull, conning tower & periscope
+  // Foam ring
   ctx.globalAlpha = surfaced
   ctx.strokeStyle = NAVAL_WATER.foam
   ctx.lineWidth = big * 0.06
@@ -155,7 +155,7 @@ export const paintSubmarine: ActorPainter = ({ frame, strike, age, timeline }) =
   }
   ctx.globalAlpha = 1
 
-  // Torpedoes: wake along the line, a head leading it
+  // Torpedoes wake along line
   const run = clamp01((age - 300) / Math.max(1, end - 300))
   const head = { x: base.x + (to.x - base.x) * run, y: base.y + (to.y - base.y) * run }
   ctx.strokeStyle = NAVAL_WATER.wake

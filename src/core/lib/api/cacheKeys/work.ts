@@ -4,7 +4,6 @@
  */
 
 export const WORK_CACHE_KEYS = {
-  // Projects
   /**
    * Projects key
    * @return - Cache key
@@ -18,7 +17,6 @@ export const WORK_CACHE_KEYS = {
    */
 
   project: (id: string) => `project:${id}`,
-  // Tasks
   /**
    * Tasks key
    * @return - Cache key
@@ -32,7 +30,6 @@ export const WORK_CACHE_KEYS = {
    */
 
   task: (id: string) => `task:${id}`,
-  // Meetings
   /**
    * Meetings key
    * @return - Cache key

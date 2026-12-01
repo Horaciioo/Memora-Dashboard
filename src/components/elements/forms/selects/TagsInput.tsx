@@ -77,7 +77,7 @@ export const TagsInput = ({
             return
           }
 
-          // Backspace on an empty draft removes the last entry
+          // Backspace removes last draft entry
           if (event.key === 'Backspace' && draft.length === 0 && value.length > 0) {
             onChange(value.slice(0, -1))
           }

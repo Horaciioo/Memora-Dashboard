@@ -32,7 +32,7 @@ export const assertNoLiveClash = async ({
   endsAt: Date | null
   exceptId?: string
 }): Promise<void> => {
-  // A live without an end lasts its usual duration
+  // Live without end lasts usual duration
   const usual = LIVE_SETTINGS.defaultDurationMinutes * MINUTE_MS
   const spanEnd = (start: Date, end: Date | null) => (end ?? new Date(+start + usual)).getTime()
 

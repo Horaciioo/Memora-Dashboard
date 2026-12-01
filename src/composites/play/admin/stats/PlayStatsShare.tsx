@@ -8,9 +8,9 @@ import { PLAY_HEALTH } from '@/declarations/ui/variants'
 import { formatPercent } from '@/utils/format/numbers'
 
 /**
- * One bar cut per game, then a line each
+ * One bar cut per game
  * @param {Object} props - Share of each game
- * @param {PlayGameShare[]} props.rows - Games, most played first
+ * @param {PlayGameShare[]} props.rows - Games
  * @return {JSX.Element}
  */
 

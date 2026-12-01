@@ -9,13 +9,13 @@ import { PLAY_FOLD, PLAY_SHOWCASE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 export interface PlayTrophyShelfProps {
-  // Title row: logo, name, count
+  // Title row logo name count
   head: ReactNode
   children: ReactNode
 }
 
 /**
- * One shelf of the collection, closed on a phone until touched
+ * One shelf of the collection
  * @param {PlayTrophyShelfProps} props - Head & trophies
  * @return {JSX.Element}
  */

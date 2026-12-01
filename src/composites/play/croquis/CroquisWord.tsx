@@ -3,11 +3,11 @@ import { CROQUIS_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Word line above the paper: the word itself for the drawer or once revealed, else empty slots
+ * Word line above paper
  * @param {Object} props - Word
  * @param {string | null} props.word - Word to show in full
- * @param {number[]} props.shape - Letters of each part of the word
- * @param {string | null} props.hint - First letter, once given
+ * @param {number[]} props.shape - Letters of each word part
+ * @param {string | null} props.hint - First letter
  * @param {boolean} props.isDrawer - The viewer draws
  * @return {JSX.Element}
  */
@@ -36,7 +36,7 @@ export const CroquisWord = ({
     <div className={CROQUIS_BOARD.word}>
       <div className={CROQUIS_BOARD.slots} role="img" aria-label={`${shape.join(' ')}`}>
         {shape.map((length, group) => (
-          // Parts repeat in length, the place is the identity
+          // Parts repeat in length
           <div key={`${group}-${length}`} className={CROQUIS_BOARD.slotGroup}>
             {Array.from({ length }, (_, letter) => (
               <span

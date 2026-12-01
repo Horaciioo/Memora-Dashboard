@@ -44,7 +44,7 @@ export const API_ROUTES = {
 } as const
 
 /**
- * Single source of every client cache key
+ * Single source of client cache keys
  * @type {Record<string, (...parts: string[]) => string>}
  */
 

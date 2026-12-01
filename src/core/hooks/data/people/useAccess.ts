@@ -12,7 +12,7 @@ import type { AccessCategoryName, MemberRoleName } from '@/utils/constants/acces
 import type { FunctionKindName } from '@/utils/constants/organisation/workflow'
 
 /**
- * Colour & glyph of a role or function
+ * Colour & glyph of role
  * @typedef {Object} AppearancePatch
  * @property {string | null} accent - Stored colour
  * @property {string | null} icon - Glyph key
@@ -62,7 +62,7 @@ export interface FunctionInput {
  */
 
 /**
- * Role or function a set of accounts is seated on
+ * Role set accounts seated on
  * @typedef {Object} MemberTarget
  * @property {MemberRoleName} [role] - Hierarchy level
  * @property {string} [functionId] - Function identifier
@@ -143,7 +143,7 @@ export const useAccess = (initial: AccessConsole): AccessCollection => {
     [run]
   )
 
-  // The open layer travels with every write
+  // Open layer travels with every write
   const layer = data.youtuberId
 
   return {

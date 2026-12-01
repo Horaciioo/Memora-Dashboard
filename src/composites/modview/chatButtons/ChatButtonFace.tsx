@@ -23,7 +23,7 @@ export interface ChatButtonFaceProps {
 }
 
 /**
- * One chat button as the bar draws it
+ * Chat button as bar draws
  * @param {ChatButtonFaceProps} props - Button & press handler
  * @return {JSX.Element}
  */

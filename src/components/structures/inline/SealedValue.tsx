@@ -13,7 +13,7 @@ export interface SealedValueProps {
 }
 
 /**
- * Red A2F mark standing in for a value
+ * Red A2F mark for a value
  * @param {SensitiveFieldName} field - Value key
  * @return {JSX.Element}
  */

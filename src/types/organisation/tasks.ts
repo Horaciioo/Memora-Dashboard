@@ -15,7 +15,7 @@ import type { WorkAuthorship, WorkTag, WorkPerson } from '@/types/organisation/w
  * @property {WorkTag | null} project - Project it belongs to
  * @property {WorkPerson | null} owner - Task owner
  * @property {string | null} dueDate - ISO due date
- * @property {boolean} isOverdue - Date gone by, work not done
+ * @property {boolean} isOverdue - Date gone by
  * @property {boolean} isDone - Ticked off
  * @property {boolean} isSystem - Opened & kept by the system
  * @property {string | null} href - Page a system task leads to

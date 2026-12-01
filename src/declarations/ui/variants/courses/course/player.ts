@@ -1,6 +1,6 @@
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 
-// Box of the app (frosted card, border, shadow), greyed a little for the words of a course
+// App box frosted card
 export const COURSE_PANEL =
   'rounded-[var(--radius-xl)] border border-[var(--color-border)] card-surface bg-[color-mix(in_srgb,var(--color-surface-sunken)_40%,var(--color-surface))]'
 
@@ -16,17 +16,17 @@ export const COURSE_PLAYER = {
   stage: 'flex min-w-0 flex-col gap-10',
   // Screen & its footer
   body: 'flex flex-col gap-16',
-  // Screen on display, anchored at the top so writing never moves it
+  // Screen on display
   step: 'flex min-h-[55dvh] shrink-0 flex-col justify-start gap-8',
   // A wide gap between two subjects
   blocks: 'flex flex-col gap-16',
   // Reading column of an ordinary block
   column: 'mx-auto w-full max-w-4xl text-lg',
-  // Words take the whole width of the page
+  // Words take page width
   lead: 'w-full',
-  // A box with a figure on its corner
+  // Box with corner figure
   beside: 'relative flex flex-col gap-6 lg:block',
-  // Back on the left, on to the next on the right, what is missing under both
+  // Back on the left
   foot: 'flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[var(--color-border)] pt-6 pb-6',
   footGlyph: 'size-4',
   footHint: 'basis-full text-center text-sm text-[var(--color-ink-subtle)]',
@@ -39,22 +39,22 @@ export const COURSE_PLAYER = {
 
 export const COURSE_READ = {
   text: 'text-xl leading-relaxed',
-  // A subject: a heading, then its words
+  // Subject heading
   section: 'flex flex-col gap-4',
   heading: 'text-2xl font-bold tracking-tight',
-  // A subject's words on a quiet panel
+  // Subject words on quiet panel
   panel: `flex flex-col gap-8 ${COURSE_PANEL} p-5 sm:p-6`,
-  // Note: a quiet panel, a chip for the glyph, a property title
+  // Quiet panel chip & title
   callout: `flex items-start gap-4 ${COURSE_PANEL} p-5 sm:p-6`,
   calloutChip:
     'grid size-10 shrink-0 place-items-center rounded-[var(--radius-lg)] bg-[var(--color-surface-raised)] shadow-[var(--shadow-sm)]',
-  // Inside a panel: smaller, a touch darker than the panel around it
+  // Inside panel smaller
   calloutNested:
     'gap-3 bg-[color-mix(in_srgb,var(--color-ink)_5%,color-mix(in_srgb,var(--color-surface-sunken)_40%,var(--color-surface)))] p-4 sm:p-4',
   calloutChipNested: 'size-8',
   calloutTextNested: 'text-base',
   calloutIcon: 'size-5',
-  // Chapters of the course, listed
+  // Chapters of the course
   plan: 'flex flex-col gap-4',
   planTitle: 'text-xl font-bold tracking-tight',
   planList: 'flex flex-col gap-2',
@@ -66,7 +66,7 @@ export const COURSE_READ = {
   ask: 'flex flex-col gap-6',
   askPrompt: 'text-2xl font-bold tracking-tight',
   askActions: 'flex flex-wrap gap-3',
-  // Aside under the buttons, no panel of its own
+  // Aside under the buttons
   askNote: 'text-base text-[var(--color-ink-subtle)]',
   steps: 'flex flex-col',
   stepsTitle: 'mb-4 text-lg font-bold tracking-tight',

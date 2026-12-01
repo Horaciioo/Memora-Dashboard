@@ -3,7 +3,7 @@ import { cupField } from '@/declarations/play/golf/courses/randomtown/field'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * La Descente aux aveugles: the floor vanishes halfway, hiding bumpers & walls
+ * La Descente aux aveugles floor vanishes
  * @return {GolfHoleLayout} - Hole
  */
 

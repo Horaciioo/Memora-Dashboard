@@ -5,7 +5,7 @@ const QUESTION_ATTRIBUTE = 'data-question-key'
 const SEPARATOR = '|'
 
 /**
- * Where a member stands in an interview
+ * Where member stands in interview
  * @typedef {Object} InterviewPlace
  * @property {string} candidateId - Candidate interviewed
  * @property {number} step - Zero for the introduction
@@ -19,7 +19,7 @@ export interface InterviewPlace {
 }
 
 /**
- * Place as the presence room carries it
+ * Place as presence room carries
  * @param {InterviewPlace} place - Position
  * @return {string} - Encoded place
  */
@@ -30,7 +30,7 @@ export const placeOf = ({ candidateId, step, questionKey }: InterviewPlace): str
 /**
  * Read an encoded place
  * @param {string | null} place - Encoded place
- * @return {InterviewPlace | null} - Position, null when foreign
+ * @return {InterviewPlace | null} - Position
  */
 
 export const readPlace = (place: string | null): InterviewPlace | null => {

@@ -9,7 +9,7 @@ import { PLAY_QUEST_COPY } from '@/declarations/play/progress/quests'
 import { PLAY_QUESTS } from '@/declarations/ui/variants'
 
 /**
- * Button taking the reward of a finished quest
+ * Button takes quest reward
  * @param {Object} props - Quest
  * @param {string} props.slot - Quest slot or bonus key
  * @param {boolean} [props.isOnPoster] - White button over a coloured poster

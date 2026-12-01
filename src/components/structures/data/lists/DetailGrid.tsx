@@ -3,7 +3,7 @@ import { DETAIL_BLOCK } from '@/declarations/ui/blocks'
 import { DATE_COPY } from '@/declarations/ui/dates'
 
 /**
- * One labelled value of a detail sheet
+ * One labelled value of a sheet
  * @typedef {Object} DetailEntry
  * @property {string} label - Field label
  * @property {ReactNode} [value] - Field value

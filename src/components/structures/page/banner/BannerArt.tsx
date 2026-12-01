@@ -7,7 +7,7 @@ import { bannerFor } from '@/declarations/ui/decor/banners/scenes'
 import { PAGE_BANNER } from '@/declarations/ui/variants'
 
 export interface BannerArtProps {
-  // Picture laid instead of the area's own
+  // Picture laid instead of area image
   image?: string | null
 }
 

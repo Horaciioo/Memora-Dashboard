@@ -15,7 +15,7 @@ import type {
 } from '@/utils/constants/access/hierarchy'
 
 /**
- * Where a junior stands on the PIM journey
+ * Where junior stands on PIM journey
  * @typedef {string} ParkourPhase
  */
 
@@ -77,7 +77,7 @@ export interface ParkourSession {
 }
 
 /**
- * Lives thresholds of the two first periods
+ * Lives thresholds of first periods
  * @typedef {Object} ParkourThresholds
  * @property {number} firstPeriodLives - Lives before the first check-in
  * @property {number} secondPeriodLives - Lives added before the second
@@ -98,7 +98,7 @@ const REVIEW_OF: Partial<Record<AcademyStageName, AcademyStageName>> = {
 }
 
 /**
- * Whether a check-in of a stage reached a given status
+ * Whether check-in reached status
  * @param {ParkourReview[]} reviews - Check-ins
  * @param {AcademyStageName} stage - Stage
  * @param {ReviewStatusName} status - Status looked for
@@ -112,7 +112,7 @@ const hasReview = (
 ): boolean => reviews.some((review) => review.stage === stage && review.status === status)
 
 /**
- * Lives a junior needs before the check-in of their stage
+ * Lives needed before stage check-in
  * @param {AcademyStageName} stage - Stage
  * @param {ParkourThresholds} thresholds - Lives thresholds
  * @return {number | null} - Lives needed
@@ -133,7 +133,7 @@ export const livesBeforeReview = (
 }
 
 /**
- * Stage the lives counted push a junior to
+ * Stage lives push junior to
  * @param {AcademyStageName} stage - Current stage
  * @param {number} liveCount - Lives counted
  * @param {ParkourThresholds} thresholds - Lives thresholds
@@ -172,7 +172,7 @@ export const resolvePhase = (
   if (junior.status === AcademyJuniorStatuses.Stopped) return 'dismissed'
   if (junior.status === AcademyJuniorStatuses.Resigned) return 'resigned'
 
-  // Before the PIM runs for this junior
+  // Before PIM runs for junior
   if (junior.stage === AcademyStages.Preparation) {
     if (!junior.referentId) return 'needsReferent'
     if (!junior.confirmedAt) return 'awaitingInfo'
@@ -212,14 +212,14 @@ export const resolvePhase = (
 }
 
 /**
- * Phases where a referent owes a check-in
+ * Phases referent owes check-in
  * @type {ParkourPhase[]}
  */
 
 export const REVIEW_DUE_PHASES: ParkourPhase[] = ['reviewOneDue', 'reviewTwoDue', 'finalReviewDue']
 
 /**
- * Phases where a responsable owes a decision
+ * Phases responsable owes decision
  * @type {ParkourPhase[]}
  */
 
@@ -250,7 +250,7 @@ export const RESIGNABLE_PHASES: ParkourPhase[] = [
 ]
 
 /**
- * Stage of the check-in a phase waits on
+ * Stage check-in phase waits on
  * @param {AcademyStageName} stage - Junior stage
  * @return {AcademyStageName | null} - Check-in stage
  */
@@ -259,7 +259,7 @@ export const reviewStageOf = (stage: AcademyStageName): AcademyStageName | null 
   REVIEW_OF[stage] ?? null
 
 /**
- * Advices a referent may give at a check-in
+ * Referent check-in advices
  * @param {AcademyStageName} stage - Check-in stage
  * @return {ReviewAdviceName[]} - Advices
  */
@@ -274,7 +274,7 @@ export const advicesFor = (stage: AcademyStageName): ReviewAdviceName[] => {
 }
 
 /**
- * Outcomes a responsable may keep at a check-in
+ * Outcomes responsable keeps at check-in
  * @param {AcademyStageName} stage - Check-in stage
  * @return {ReviewAdviceName[]} - Outcomes
  */
@@ -288,7 +288,7 @@ export const decisionsFor = (stage: AcademyStageName): ReviewAdviceName[] => {
 }
 
 /**
- * What a responsable's decision does to the junior
+ * What responsable decision does to junior
  * @typedef {'secondPeriod' | 'thirdPeriod' | 'graduate' | 'dismiss'} DecisionEffect
  */
 
@@ -313,7 +313,7 @@ export const decisionEffect = (
 }
 
 /**
- * Whether a promotion may start on its own: every live seat confirmed
+ * Whether promotion starts on its own
  * @param {ParkourSession} session - Promotion
  * @param {ParkourJunior[]} juniors - Its juniors
  * @return {boolean} - Ready to launch
@@ -331,7 +331,7 @@ export const readyToLaunch = (session: ParkourSession, juniors: ParkourJunior[])
 }
 
 /**
- * Whether the second period may open on its own: every live junior decided
+ * Whether second period opens alone
  * @param {ParkourSession} session - Promotion
  * @param {ParkourJunior[]} juniors - Its juniors
  * @return {boolean} - Ready to open

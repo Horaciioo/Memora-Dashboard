@@ -10,7 +10,7 @@ import { GOLF_BOARD } from '@/declarations/ui/variants'
 const PERCENT = 100
 
 /**
- * Power of the pull being aimed, what is given otherwise
+ * Power of the pull being aimed
  * @param {Object} props - Fallback
  * @param {ReactNode} props.children - Shown when not aiming
  * @return {JSX.Element}

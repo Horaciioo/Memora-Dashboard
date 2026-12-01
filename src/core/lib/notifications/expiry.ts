@@ -2,7 +2,7 @@ import { NOTIFICATION_SETTINGS } from '@/declarations/configurations/settings'
 import { HOUR_MS } from '@/utils/constants/time'
 
 /**
- * Date before which an unread notification no longer counts
+ * Date unread notification stops counting
  * @return {Date} - Expiry horizon
  */
 
@@ -10,7 +10,7 @@ export const expiryHorizon = (): Date =>
   new Date(Date.now() - NOTIFICATION_SETTINGS.unreadExpiryHours * HOUR_MS)
 
 /**
- * Whether a notification outlived its unread window
+ * Whether notification outlived window
  * @param {Date} createdAt - Creation date
  * @return {boolean} - Expired
  */
@@ -18,7 +18,7 @@ export const expiryHorizon = (): Date =>
 export const isExpired = (createdAt: Date): boolean => createdAt < expiryHorizon()
 
 /**
- * Filter of the notifications still worth an unread mark
+ * Filter notifications still unread
  * @return {{ readAt: null, createdAt: { gte: Date } }} - Prisma filter
  */
 

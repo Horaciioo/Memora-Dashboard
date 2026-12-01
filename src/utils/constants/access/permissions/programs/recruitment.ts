@@ -11,7 +11,7 @@ export const RECRUITMENT_PERMISSIONS = {
   IntegrationManage: 'integration:manage',
 } as const
 
-// Recruitment permission catalogue, root first
+// Recruitment permission catalogue
 export const RECRUITMENT_PERMISSION_LIST: PermissionMeta[] = [
   {
     name: RECRUITMENT_PERMISSIONS.RecruitmentRead,

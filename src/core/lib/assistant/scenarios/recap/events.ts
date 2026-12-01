@@ -35,7 +35,7 @@ export const answeredEvents = (chapter: RecapChapter): string[] => [
 /**
  * Chapter without its roll-call threads
  * @param {RecapChapter} chapter - Events chapter
- * @return {RecapChapter | null} - Rest, null when nothing is left
+ * @return {RecapChapter | null} - Rest
  */
 
 export const withoutRollCalls = (chapter: RecapChapter): RecapChapter | null => {
@@ -51,7 +51,7 @@ export const withoutRollCalls = (chapter: RecapChapter): RecapChapter | null => 
   return groups.length > 0 ? { ...chapter, groups } : null
 }
 
-// Next event, or the end of the subject
+// Next event
 const onward = (data: Record<string, string>): ScenarioMove => {
   const index = Number(data.eventIndex) + 1
   if (index >= data.events.split(',').length) return { say: [], next: 'settle' }
@@ -59,7 +59,7 @@ const onward = (data: Record<string, string>): ScenarioMove => {
   return { say: [], data: { eventIndex: String(index) }, next: 'eventRoll' }
 }
 
-// One event: its title, the answers in three colours, then the offer to remind
+// One event with answers & reminder
 export const eventRoll: ScenarioStep = async ({ data }) => {
   const eventId = data.events.split(',')[Number(data.eventIndex)]
 
@@ -96,12 +96,12 @@ export const eventRoll: ScenarioStep = async ({ data }) => {
       next: 'eventRemind',
     }
   } catch {
-    // An event the member cannot see is left out
+    // Unseen event left out
     return onward(data)
   }
 }
 
-// The ones who did not answer get their push, when asked
+// Non-answerers get push
 export const eventRemind: ScenarioStep = async (context, answer) => ({
   ...(await liveRemind(context, answer)),
   next: 'eventNext',

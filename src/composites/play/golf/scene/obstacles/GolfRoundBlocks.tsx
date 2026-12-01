@@ -7,7 +7,7 @@ import type { GolfPaint } from '@/composites/play/golf/scene/decor/paint'
 import type { GolfHole } from '@/core/lib/play/golf'
 
 /**
- * Level blocks as rounded cubes, one mesh per hole
+ * Level blocks as rounded cubes
  * @param {Object} props - Hole & colours
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours

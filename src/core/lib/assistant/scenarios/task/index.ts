@@ -23,7 +23,7 @@ import {
 import type { Scenario } from '@/types/organisation/scenario'
 
 /**
- * Everything Memora does to update a task
+ * Everything Memora does for task
  * @type {Scenario}
  */
 

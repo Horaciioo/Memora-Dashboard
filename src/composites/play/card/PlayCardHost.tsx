@@ -9,14 +9,14 @@ import { usePlayCardStore } from '@/core/store/play/playCard'
 const CARD_SELECTOR = '[data-play-card]'
 
 /**
- * Opens a player card from any portrait, a click on one never reaches the row around it
+ * Player card from portrait
  * @return {JSX.Element | null}
  */
 
 export const PlayCardHost = () => {
   const openId = usePlayCardStore((state) => state.openId)
 
-  // Portrait clicks, caught first
+  // Portrait clicks
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       const target = event.target instanceof Element ? event.target.closest(CARD_SELECTOR) : null

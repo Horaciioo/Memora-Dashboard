@@ -19,7 +19,7 @@ import { PlayInviteRoles, PlayStatuses } from '@/utils/constants/games/play'
 import type { PlayCandidate } from '@/types/games/play/chat'
 
 /**
- * Host moves someone between the table & the stands, in the lobby
+ * Host moves player table stands
  * @param {string} sessionId - Game
  * @param {string} hostId - Host
  * @param {Record<string, unknown>} raw - accountId & role
@@ -57,7 +57,7 @@ export const setSeatRole = async (
       await ensureAllowed(tx, accountId)
       await tx.playSeat.update({
         where: { sessionId_accountId: { sessionId, accountId } },
-        // Back at the table, ready asked again
+        // Back at the table
         data: {
           leftAt: null,
           readyAt: null,
@@ -73,7 +73,7 @@ export const setSeatRole = async (
 }
 
 /**
- * People watching a game without a seat, read from its presence room
+ * People watching game without seat
  * @param {string} sessionId - Game
  * @param {string[]} seated - Players at the table
  * @return {PlayCandidate[]} - Spectators
@@ -86,7 +86,7 @@ export const listSpectators = (sessionId: string, seated: string[]): PlayCandida
     .toSorted((left, right) => left.displayName.localeCompare(right.displayName))
 
 /**
- * Player says ready or not in the lobby
+ * Player ready or not in lobby
  * @param {string} sessionId - Game
  * @param {string} accountId - Player
  * @param {Record<string, unknown>} raw - ready flag

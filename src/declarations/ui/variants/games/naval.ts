@@ -15,14 +15,14 @@ const KEY =
 
 export const NAVAL_BOARD = {
   root: 'relative flex size-full items-center justify-center overflow-y-auto px-3 pt-28 pb-3 text-[var(--play-naval-ink)] select-none lg:overflow-hidden lg:px-[22rem] lg:pt-24',
-  // Phones stack, wide screens set the sea beside a slim rail
+  // Phones stack
   battle: 'flex max-h-full flex-col items-center gap-4',
-  // Bar, sea & weapon share the width of the sea, as large as the screen allows
+  // Bar
   stage:
     'mx-auto flex w-[min(calc(100dvh-7rem),calc(100vw-1.5rem))] min-w-[19rem] flex-col gap-2.5 lg:w-[min(calc(100dvh-7rem),calc(100vw-44rem))]',
   rail: 'flex w-full max-w-[34rem] flex-col gap-3 empty:hidden lg:absolute lg:top-24 lg:left-7 lg:max-h-[calc(100dvh-8rem)] lg:w-[19rem] lg:overflow-y-auto',
   target: 'relative mx-auto w-full',
-  // Melee: a new sea fades in
+  // Melee sea fades in
   seaIn: 'naval-sea-in',
   mineTag:
     'pointer-events-none absolute inset-x-0 top-3 z-10 text-center text-lg font-black tracking-[0.14em] text-white uppercase [text-shadow:0_0.1rem_0.6rem_rgb(0_0_0/0.8)]',
@@ -32,7 +32,7 @@ export const NAVAL_BOARD = {
 } as const
 
 /**
- * Top bar: mode, turn call, clock, sound
+ * Top bar mode & clock
  * @type {Record<string, string>}
  */
 
@@ -144,7 +144,7 @@ export const NAVAL_RESULT = {
 } as const
 
 /**
- * Banner over the sea for a moment
+ * Banner over the sea
  * @type {Record<string, string>}
  */
 
@@ -158,7 +158,7 @@ export const NAVAL_CALLOUT = {
 } as const
 
 /**
- * Setup drawer of a new naval game
+ * New naval setup drawer
  * @type {Record<string, string>}
  */
 
@@ -194,19 +194,19 @@ export const NAVAL_ARSENAL = {
 } as const
 
 /**
- * Map card of the launch vote: drawn picture, size badge
+ * Launch vote map card picture
  * @type {Record<string, string>}
  */
 
 export const NAVAL_MAP_CARD = {
   shot: 'absolute inset-0 size-full object-cover',
-  // Soft tint while the picture is being drawn
+  // Soft tint while drawing picture
   pending: 'absolute inset-0 animate-pulse bg-white/10',
   size: 'absolute right-2 bottom-2 rounded-full bg-black/55 px-2 py-0.5 text-xs font-extrabold tabular-nums text-white backdrop-blur-sm sm:text-sm',
 } as const
 
 /**
- * Sketched faces of the rule cards in the launch vote
+ * Sketched rule card faces
  * @type {Record<string, string>}
  */
 

@@ -35,7 +35,7 @@ export const drawEchoes = (context: CanvasRenderingContext2D, scene: ConcordatSc
     }
     if (item.kind !== 'expand' || client.owner[item.tile] === client.me) continue
 
-    // Goal ring that beats, & the road to it
+    // Goal ring that beats
     const beat = 1 + 0.18 * Math.sin(now / 160)
     context.strokeStyle = rgbText([255, 255, 255], 0.95)
     context.fillStyle = rgbText(mine, 0.55)

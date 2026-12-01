@@ -113,7 +113,7 @@ export const MODVIEW_ACTION_ICON_NAMES = Object.keys(MODVIEW_ACTION_ICONS) as Mo
 export const MODVIEW_ACTION_LOOKS = ['icon', 'length', 'full'] as const
 
 /**
- * Looks saved before, read as today's
+ * Looks saved before
  * @type {Record<string, ModActionConfig['look']>}
  */
 
@@ -134,7 +134,7 @@ export const MODVIEW_ACTION_LIMITS = {
   maxSeconds: TWITCH_LIMITS.maxTimeoutSeconds,
   maxReason: TWITCH_LIMITS.maxReasonLength,
   maxId: 40,
-  // Longest timeout that goes out without asking
+  // Longest timeout without asking
   confirmAboveSeconds: 86_400,
   // Length of the purge timeout
   purgeSeconds: 1,
@@ -172,7 +172,7 @@ export const MODVIEW_DEFAULT_ACTIONS: readonly ModActionConfig[] = [
 ]
 
 /**
- * Base measures of a viewer file, fixed
+ * Base measures of a viewer file
  * @type {readonly ModActionConfig[]}
  */
 

@@ -9,13 +9,13 @@ import type { IntegrationCreator } from '@/types/people/onboarding'
 export interface UnbanShellProps {
   title: string
   creator: IntegrationCreator | null
-  // Drawn inside a page of the dashboard rather than as the page itself
+  // Drawn inside dashboard page
   isPreview?: boolean
   children: ReactNode
 }
 
 /**
- * Frame of the public Deban. pages, built like the dashboard pages: photograph with the title over its foot, creator portrait on its lower edge
+ * Frame of the public Deban. pages
  * @param {string} title - Page title
  * @param {IntegrationCreator | null} creator - Creator the banner & portrait come from
  * @param {boolean} [isPreview] - Drawn inside the dashboard

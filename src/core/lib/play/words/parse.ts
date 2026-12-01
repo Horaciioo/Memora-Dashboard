@@ -36,7 +36,7 @@ export const readBodyInteger = (
 }
 
 /**
- * Optional string list of a raw body
+ * Optional string list of body
  * @param {Record<string, unknown>} raw - Body
  * @param {string} field - Field name
  * @return {string[] | undefined} - Trimmed entries
@@ -52,7 +52,7 @@ export const readBodyList = (raw: Record<string, unknown>, field: string): strin
 }
 
 /**
- * Optional string map of a raw body
+ * Optional string map of body
  * @param {Record<string, unknown>} raw - Body
  * @param {string} field - Field name
  * @return {Record<string, string>} - Entries

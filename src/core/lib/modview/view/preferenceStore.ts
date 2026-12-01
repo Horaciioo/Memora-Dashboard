@@ -4,14 +4,14 @@ import { applyPreferences, sanitizePreferences } from '@/core/lib/modview/view/p
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import type { ModPreferences, StoredPreferences } from '@/types/live/preferences'
 
-// Save of the browser, read once then dropped
+// Save of the browser
 const LEGACY_KEY = 'memora:modview:preferences:v1'
 
 type Patch = Partial<ModPreferences>
 
 const listeners = new Set<() => void>()
 
-// Three layers: kept, temporary, applied
+// Three layers kept temporary applied
 let saved: Patch = {}
 let temporary: Patch = {}
 let applied = applyPreferences()
@@ -61,7 +61,7 @@ const load = async (): Promise<void> => {
     const stored = await apiGet<StoredPreferences>(API_ROUTES.modViewPreferences(liveId))
     const legacy = readLegacy()
 
-    // First visit carries the browser save over
+    // First visit carries browser save over
     if (!stored.isStored && Object.keys(legacy).length > 0) {
       await apiPut(API_ROUTES.modViewPreferences(null), { values: legacy })
       saved = { ...legacy, ...pending }
@@ -71,11 +71,11 @@ const load = async (): Promise<void> => {
     dropLegacy()
     emit()
   } catch {
-    // The visit goes on with local values
+    // Visit goes on with local values
   }
 }
 
-// Leaving the tab sends the last choices
+// Leaving tab sends last choices
 if (typeof document !== 'undefined') {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') void flush()
@@ -105,7 +105,7 @@ export const subscribePreferences = (listener: () => void): (() => void) => {
 
 /**
  * Pick the channel profile
- * @param {string | null} nextLiveId - Live, null for the account
+ * @param {string | null} nextLiveId - Live
  * @return {Promise<void>}
  */
 
@@ -121,7 +121,7 @@ export const selectProfile = async (nextLiveId: string | null): Promise<void> =>
 }
 
 /**
- * Keep a choice, saved after a delay
+ * Keep a choice
  * @param {Partial<ModPreferences>} patch - Changed values
  * @return {void}
  */

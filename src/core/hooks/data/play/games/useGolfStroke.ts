@@ -7,7 +7,7 @@ import type { RefObject } from 'react'
 import type { GolfBoardState, GolfHole, GolfMotion } from '@/core/lib/play/golf'
 
 /**
- * Golf gestures: a stroke predicted at once then sent, a power played
+ * Golf stroke predicted then sent
  * @param {Object} input - Course
  * @param {string} input.sessionId - Game
  * @param {string} input.viewerId - Player
@@ -38,7 +38,7 @@ export const useGolfStroke = ({
     shoot: (angle: number, power: number) => {
       const at = Date.now() + offset
       const present = board.players.filter((player) => !player.hasLeft)
-      // Same physics as the server, played straight away
+      // Same physics as the server
       const result = simulateShot({
         hole,
         at,

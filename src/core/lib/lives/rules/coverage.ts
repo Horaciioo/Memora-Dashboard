@@ -13,12 +13,12 @@ export interface CoverageSpan {
 }
 
 /**
- * Stretches of a live the platform feed was not received
+ * Stretches live feed not received
  * @param {CoverageSpan[]} covered - Periods the feed was alive
  * @param {Date} start - Live start
  * @param {Date} end - Live end
  * @param {number} [minSeconds] - Shortest gap worth reporting
- * @return {CoverageSpan[]} - Blind stretches, in time order
+ * @return {CoverageSpan[]} - Blind stretches
  */
 
 export const blindSpans = (
@@ -55,7 +55,7 @@ export const spanSeconds = (spans: CoverageSpan[]): number =>
   )
 
 /**
- * Coverage of a live: where the log could not see
+ * Coverage of live where log blind
  * @typedef {Object} LiveCoverage
  * @property {{ from: string, to: string }[]} gaps - Stretches without the platform feed
  * @property {number} blindSeconds - Their total

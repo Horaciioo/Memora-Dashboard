@@ -19,12 +19,12 @@ import { cn } from '@/utils/classnames'
 export interface ParticipantsBoxProps {
   sessionId: string
   participants: SessionParticipant[]
-  // Responsable & above take access back or delete archives
+  // Responsables take access or delete archives
   canManage: boolean
 }
 
 /**
- * Facts under the name of one participant
+ * Facts under participant name
  * @param {SessionParticipant} entry - Participant
  * @return {[string, string][]} - Label & value of each fact
  */
@@ -43,7 +43,7 @@ const factsOf = (entry: SessionParticipant): [string, string][] => [
 ]
 
 /**
- * One member of the session, a right click for their seat
+ * One member of the session
  * @param {Object} props - Component props
  * @param {SessionParticipant} props.entry - Participant
  * @param {boolean} props.canManage - Viewer may act on the seat
@@ -110,7 +110,7 @@ const ParticipantLine = ({
 }
 
 /**
- * Everyone affiliated to the session: responsables, recruiters & observers
+ * Session affiliated responsables
  * @param {ParticipantsBoxProps} props - Component props
  * @return {JSX.Element}
  */

@@ -1,11 +1,11 @@
-/* Medal: hexagon, number, two tails */
+/* Medal hexagon with tails */
 .play-medal {
   display: inline-block;
   flex: none;
   filter: drop-shadow(0 0.1rem 0 color-mix(in srgb, var(--play-night) 45%, transparent));
 }
 
-/* Player card: tier glow behind the portrait */
+/* Player card tier glow behind portrait */
 .play-card-sheet::before {
   content: '';
   position: absolute;

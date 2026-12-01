@@ -7,7 +7,7 @@ import { rectangleHole } from '@/declarations/play/golf/courses/droppinhit/recta
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * DroppinHit, six classic holes with one trap each
+ * DroppinHit
  * @type {GolfHoleLayout[]}
  */
 

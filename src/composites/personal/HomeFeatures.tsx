@@ -13,7 +13,7 @@ export interface HomeFeaturesProps {
 }
 
 /**
- * Big cards leading to the latest features
+ * Big cards for latest features
  * @param {(permission: PermissionName) => boolean} can - Permission check
  * @return {JSX.Element | null}
  */

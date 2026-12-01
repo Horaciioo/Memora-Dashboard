@@ -17,7 +17,7 @@ export interface MailCatalogueProps {
 }
 
 /**
- * Every mail as the person reads it, each one sendable as a trial
+ * Mail as the reader sees it
  * @param {MailCatalogueEntry[]} entries - Catalogue
  * @param {boolean} isConfigured - The provider is set up
  * @return {JSX.Element}

@@ -24,12 +24,12 @@ export interface CalendarSidebarProps {
   onCursor: (dayKey: string) => void
   search: string
   onSearch: (value: string) => void
-  // Calendars the viewer may read at all
+  // Calendars viewer may read
   layers: CalendarLayerName[]
   hiddenLayers: CalendarLayerName[]
   onToggleLayer: (layer: CalendarLayerName) => void
   onIsolateLayer: (layer: CalendarLayerName) => void
-  // Shapes switched off: zones, periods, entries
+  // Zones periods entries off
   hiddenKinds: CalendarKindName[]
   onToggleKind: (kind: CalendarKindName) => void
   onIsolateKind: (kind: CalendarKindName) => void
@@ -40,7 +40,7 @@ export interface CalendarSidebarProps {
 }
 
 /**
- * Filters button lifting the rail from the bottom
+ * Filters button lifts rail
  * @param {CalendarSidebarProps} props - Cursor
  * @return {JSX.Element}
  */
@@ -78,10 +78,10 @@ export const CalendarSidebar = (props: CalendarSidebarProps) => {
   )
 }
 
-// Glyph a selected row shows in place of its own
+// Glyph in place of row glyph
 const Tick = railIcon('check')
 
-// Double or right click, same gesture
+// Double or right click
 const isolateGestures = (isolate: () => void) => ({
   onDoubleClick: isolate,
   onContextMenu: (event: MouseEvent) => {
@@ -117,7 +117,7 @@ export const CalendarRailBody = ({
   onToggleCreator,
   onIsolateCreator,
 }: CalendarSidebarProps & { withSearch?: boolean; hideMonth?: boolean }) => {
-  // What is filtered: the shapes drawn, or the calendars read
+  // Filtered shapes drawn
   const [tab, setTab] = useState<CalendarRailTab>('types')
 
   return (
@@ -209,7 +209,7 @@ export const CalendarRailBody = ({
             })}
           </div>
 
-          {/* One creator leaves nothing to choose from */}
+          {/* One creator nothing to choose */}
           {youtubers.length > 1 && (
             <div className={CALENDAR_SIDEBAR.group}>
               <h2 className={CALENDAR_SIDEBAR.groupTitle}>{CALENDAR_COPY.sidebarCreators}</h2>

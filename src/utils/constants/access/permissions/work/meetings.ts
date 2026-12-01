@@ -11,7 +11,7 @@ export const MEETINGS_PERMISSIONS = {
   WorkLogRead: 'work:log:read',
 } as const
 
-// Meetings permission catalogue, root first
+// Meetings permission catalogue
 export const MEETINGS_PERMISSION_LIST: PermissionMeta[] = [
   {
     name: MEETINGS_PERMISSIONS.MeetingRead,

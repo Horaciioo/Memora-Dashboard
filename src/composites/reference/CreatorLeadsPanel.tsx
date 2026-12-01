@@ -23,12 +23,12 @@ export interface CreatorLeadsPanelProps {
   youtuberId: string
   initialAnchors: LeadAnchor[]
   canManage: boolean
-  // One row per line, for a narrow column
+  // One row per line
   isStacked?: boolean
 }
 
 /**
- * Anchored responsables: bare rows, the level of each a menu for an admin
+ * Anchored responsables bare rows
  * @param {string} youtuberId - Creator identifier
  * @param {LeadAnchor[]} initialAnchors - Anchors resolved server-side
  * @param {boolean} canManage - Viewer sits at admin level

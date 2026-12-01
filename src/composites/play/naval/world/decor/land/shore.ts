@@ -4,11 +4,11 @@ import { fbm } from '@/composites/play/naval/world/noise'
 import { extrude, haze, sunlit, trace } from '@/composites/play/naval/world/pen'
 import type { Lift, Outline } from '@/composites/play/naval/world/pen'
 
-// Squares between two points of a shore line
+// Squares between two shore points
 const STEP = 0.3
 
 /**
- * Sand shore along a side band: a bay hollowed around the piece, past the board on the far side
+ * Sand shore bay
  * @param {DecorScene} scene - Scene
  * @param {Object} bay - Water edge & hollow
  * @return {Outline} - Land footprint
@@ -41,7 +41,7 @@ export const shoreOf = (
 }
 
 /**
- * Beach laid on the water: lagoon glow, foam, wet band, warm sand lit by the sun
+ * Beach on water glow
  * @param {DecorScene} scene - Scene
  * @param {Outline} land - Footprint
  * @return {Lift} - Lift of the sand

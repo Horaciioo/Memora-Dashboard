@@ -6,15 +6,15 @@ import { useEffect, useRef, useState } from 'react'
 const TICK_MS = 200
 
 /**
- * Current time on the server clock, ticking, set again by each newer server reading
+ * Current time on the server clock
  * @param {Date | string} serverTime - Server time of the latest read
- * @return {number} - Now, in server milliseconds
+ * @return {number} - Now
  */
 
 export const useServerNow = (serverTime: Date | string): number => {
   const read = new Date(serverTime).getTime()
   const [now, setNow] = useState(read)
-  // Quickest reading kept: an old page from the router cache is put right by a fresh push
+  // Old router page refreshed by push
   const offset = useRef<number | null>(null)
 
   useEffect(() => {

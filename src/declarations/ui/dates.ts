@@ -6,7 +6,7 @@
 export const DATE_LOCALE = 'fr-FR'
 
 /**
- * Zone clock times read in until a member picks theirs
+ * Zone times until picked
  * @type {string}
  */
 

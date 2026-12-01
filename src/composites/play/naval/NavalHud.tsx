@@ -22,12 +22,12 @@ export interface NavalHudProps {
   call: string
   tone: 'mine' | 'danger' | 'calm'
   clock: { serverTime: number; endsAt: number; totalSeconds: number; alertSeconds: number } | null
-  // Actions of the phase, set in the bridge
+  // Actions of the phase
   actions?: ReactNode
 }
 
 /**
- * Naval HUD: three quiet glass pills on the top edge, captains, call & clock, keys
+ * Naval HUD glass pills & keys
  * @param {NavalHudProps} props - Board & turn
  * @return {JSX.Element}
  */

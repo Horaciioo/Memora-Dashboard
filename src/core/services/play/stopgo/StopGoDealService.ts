@@ -18,7 +18,7 @@ import type { EngineSession, EngineStep } from '@/types/games/play/engine'
 import { StopGoPhases } from '@/utils/constants/games/stopgo'
 
 /**
- * Open a race: places drawn, deck shuffled, hands dealt
+ * Open race places & hands dealt
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step with the first deadline
  */
@@ -34,7 +34,7 @@ export const openRace = async (session: EngineSession): Promise<EngineStep> => {
 
   const hands = dealt.hands
   const startsAt = openingEnd(new Date(), STOPGO_SETTINGS.countdownSeconds)
-  // The first player's clock waits for the opening deal animation
+  // First clock waits for deal animation
   const dealMs =
     STOPGO_SETTINGS.handSize * STOPGO_SETTINGS.dealGapMs +
     STOPGO_SETTINGS.revealMs +

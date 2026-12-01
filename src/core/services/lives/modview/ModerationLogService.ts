@@ -12,7 +12,7 @@ import type { LivePlatformName } from '@/utils/constants/live/lives'
 import { DAY_MS, SECOND_MS } from '@/utils/constants/time'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 
-// Seconds a platform line may precede the Memora one it belongs to
+// Platform line may precede Memora line
 const EARLY_ECHO_SECONDS = 15
 
 // Longest message excerpt kept
@@ -21,7 +21,7 @@ const EXCERPT_LENGTH = 160
 /**
  * Kind of a gesture
  * @param {ModViewIntent} intent - Gesture
- * @return {ModerationKind | null} - Kind, none for a gesture the log never keeps
+ * @return {ModerationKind | null} - Kind
  */
 
 export const kindOfIntent = (intent: ModViewIntent): ModerationKind | null => {
@@ -66,7 +66,7 @@ const targetOf = (intent: ModViewIntent): string | null =>
   'chatterId' in intent ? intent.chatterId : null
 
 /**
- * Platform line already written for a gesture Memora is about to log
+ * Platform line for gesture logged
  * @param {Object} input - Gesture
  * @param {string} input.liveId - Live
  * @param {string} input.actorPlatformUserId - Their platform account
@@ -144,7 +144,7 @@ export const logMemoraGesture = async (input: {
   if (!kind) return null
 
   try {
-    // A platform line that came first is the same gesture, never a second line
+    // First platform line same gesture
     const early = await findEarlyEcho(input, kind)
     if (early) {
       await prisma.moderationAction.update({
@@ -201,7 +201,7 @@ export const logMemoraGesture = async (input: {
 }
 
 /**
- * Record how the platform answered a gesture
+ * Record platform gesture answer
  * @param {string | null} id - Line identifier
  * @param {boolean} succeeded - Platform accepted it
  * @param {string} [errorCode] - Platform status on failure
@@ -224,8 +224,7 @@ export const settleGesture = async (
 }
 
 /**
- * Record a gesture the platform reported: the echo of a Memora gesture joins its line, any
- * other one becomes a platform line, tied to the member whose account made it
+ * Record platform gesture echo
  * @param {Object} input - Report
  * @param {string} input.liveId - Live
  * @param {LivePlatformName} input.platform - Platform
@@ -255,7 +254,7 @@ export const logPlatformGesture = async (input: {
     })
     if (known) return
 
-    // The echo of a gesture sent from Memora a moment ago
+    // Echo of Memora gesture moments ago
     const occurredAt = new Date(entry.occurredAt)
     const waiting = await prisma.moderationAction.findMany({
       where: {
@@ -299,7 +298,7 @@ export const logPlatformGesture = async (input: {
       return
     }
 
-    // A linked account names the member behind a platform gesture
+    // Linked account names platform gesture member
     const linked = entry.actorPlatformUserId
       ? await prisma.platformAccount.findUnique({
           where: {
@@ -341,7 +340,7 @@ export const logPlatformGesture = async (input: {
 }
 
 /**
- * Tie the gestures an account made before it was linked to the member who just linked it
+ * Gestures of account linked to member
  * @param {string} accountId - Member
  * @param {LivePlatformName} platform - Platform linked
  * @param {string} platformUserId - Their platform account
@@ -362,7 +361,7 @@ export const attributePlatformGestures = async (
 }
 
 /**
- * Drop log lines & presences past their keeping time: viewer names & excerpts are personal data
+ * Drop log lines past keeping time
  * @return {Promise<number>} - Rows dropped
  */
 
@@ -377,7 +376,7 @@ export const purgeModerationLog = async (): Promise<number> => {
 }
 
 /**
- * Livecon level in force for a creator right now
+ * Livecon level in force now
  * @param {string} youtuberId - Creator
  * @return {Promise<number | null>} - Level number
  */

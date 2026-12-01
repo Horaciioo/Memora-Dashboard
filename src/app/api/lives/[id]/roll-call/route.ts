@@ -30,7 +30,7 @@ export const PATCH = createProtectedRoute({
       throw invalidInput([{ field: 'status', message: FORM_COPY.notAnOption }])
     }
 
-    // Coordinator rights are folded in by the service
+    // Coordinator rights folded in
     const roster = await moveOnRoster({
       id: params.id,
       accountId,
@@ -53,7 +53,7 @@ export const PATCH = createProtectedRoute({
   },
 })
 
-// Answers a convened member may give about themselves
+// Answers a convened member may give
 const OWN_ANSWERS: string[] = [AttendanceStatuses.Present, AttendanceStatuses.Absent]
 
 export const POST = createProtectedRoute({

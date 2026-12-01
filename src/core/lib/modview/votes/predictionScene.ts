@@ -6,7 +6,7 @@ import { SECOND_MS } from '@/utils/constants/time'
 const ENDS = { LOCKED: 'locked', RESOLVED: 'resolved', CANCELED: 'canceled' } as const
 
 /**
- * Prediction after a gesture played without Twitch
+ * Prediction played without Twitch
  * @param {LivePrediction | null | undefined} current - Prediction shown
  * @param {ModViewIntent} intent - Prediction gesture
  * @param {{ name: string, id: string }} actor - Who plays it

@@ -15,7 +15,7 @@ import { PAGE_STYLES } from '@/declarations/ui/variants'
 type CandidateParams = Promise<{ id: string; candidateId: string }>
 
 /**
- * Name the browser tab after the candidate
+ * Name browser tab after candidate
  * @param {Object} context - Route context
  * @param {CandidateParams} context.params - Dynamic segments
  * @return {Promise<Metadata>} - Page metadata

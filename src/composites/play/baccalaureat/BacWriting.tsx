@@ -24,7 +24,7 @@ export interface BacWritingProps {
 }
 
 /**
- * One field per category, drafts saved as they are typed
+ * One field per category
  * @param {BacWritingProps} props - Round & settings
  * @return {JSX.Element}
  */
@@ -37,11 +37,11 @@ export const BacWriting = ({ sessionId, round, settings, isSeated }: BacWritingP
     Object.fromEntries(round.answers.map((answer) => [answer.category, answer.word]))
   )
   const pending = useRef<number | null>(null)
-  // Words the server holds, nothing sent while they match
+  // Words the server holds
   const saved = useRef(JSON.stringify(words))
 
   /**
-   * Send the words once they differ from the saved ones
+   * Send words once changed
    * @param {Record<string, string>} answers - Words typed
    * @return {Promise<void>} - Sent
    */
@@ -52,7 +52,7 @@ export const BacWriting = ({ sessionId, round, settings, isSeated }: BacWritingP
     if (await drafts.act({ type: 'write', answers })) saved.current = text
   }
 
-  // Debounced draft save, no refresh
+  // Debounced draft save
   useEffect(() => {
     if (!isSeated) return
     if (pending.current) window.clearTimeout(pending.current)
@@ -68,11 +68,11 @@ export const BacWriting = ({ sessionId, round, settings, isSeated }: BacWritingP
   }, [words, isSeated])
 
   const isStopped = Boolean(round.stoppedById)
-  // A word counts from its third letter
+  // Word counts from third letter
   const isValid = (id: string) =>
     (words[id]?.trim().length ?? 0) >= BACCALAUREAT_SETTINGS.minWordLength
   const isFull = settings.categories.every((entry) => isValid(entry.id))
-  // Button only when the host switched manual stop on
+  // Button only when manual stop on
   const hasStopButton = settings.stop && !settings.autoStop
   const DoneIcon = ICONS.playTick
   const stop = async () => {

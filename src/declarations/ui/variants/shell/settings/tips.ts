@@ -1,5 +1,5 @@
 /**
- * Short list of habits or kept data
+ * Short list of kept data
  * @type {Record<string, string>}
  */
 

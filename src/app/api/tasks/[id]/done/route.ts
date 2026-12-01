@@ -10,7 +10,7 @@ export const PATCH = createProtectedRoute({
   handler: async ({ params, raw, session, access }) => {
     await assertTaskVisible(params.id, workViewer(session, access))
 
-    // Whoever holds a task ticks it, anyone else needs the right to edit
+    // Whoever holds a task ticks it
     const task = await readTask(params.id)
     if (task.owner?.id !== session.id && !access.can(Permissions.TaskUpdate)) throw forbidden()
 

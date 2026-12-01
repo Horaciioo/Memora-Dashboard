@@ -21,7 +21,7 @@ const lastActions = (globalForIdle.playActions ??= new Map())
 const TOUCH_MS = MINUTE_MS
 
 /**
- * Stop a running game, no XP paid
+ * Stop a running game
  * @param {string} sessionId - Game
  * @return {Promise<void>} - Stopped
  */
@@ -52,7 +52,7 @@ export const abandonRunning = async (sessionId: string): Promise<void> => {
 }
 
 /**
- * Forget a game's idle clock, the next action arms it again
+ * Forget a game's idle clock
  * @param {string} sessionId - Game
  * @return {void}
  */
@@ -62,7 +62,7 @@ export const forgetIdle = (sessionId: string): void => {
 }
 
 /**
- * Wake once at the idle limit, or later after a recent action
+ * Wake once at the idle limit
  * @param {string} sessionId - Game
  * @param {number} at - Due time
  * @return {void}
@@ -77,7 +77,7 @@ const armIdle = (sessionId: string, at: number): void =>
   })
 
 /**
- * Record a player action, restarting the idle clock
+ * Record a player action
  * @param {string} sessionId - Game
  * @return {void}
  */
@@ -87,9 +87,9 @@ export const noteAction = (sessionId: string): void => {
   const previous = lastActions.get(sessionId)
   lastActions.set(sessionId, now)
 
-  // One timer per game, re-armed only when it fires
+  // One timer per game
   if (previous === undefined) armIdle(sessionId, now + PLAY_SETTINGS.idle.gameMinutes * MINUTE_MS)
-  // Persist at most once a minute, a restart still sees it
+  // Persist at most once a minute
   if (previous === undefined || now - previous >= TOUCH_MS) {
     void prisma.playSession
       .update({ where: { id: sessionId }, data: { updatedAt: new Date() } })
@@ -98,7 +98,7 @@ export const noteAction = (sessionId: string): void => {
 }
 
 /**
- * Stop running games silent past the limit, whatever the process memory
+ * Stop running games silent past limit
  * @return {Promise<void>} - Swept
  */
 

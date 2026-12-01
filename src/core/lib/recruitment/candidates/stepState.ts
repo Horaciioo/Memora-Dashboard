@@ -2,11 +2,11 @@ import type { TimelineState } from '@/components/structures/data/timelines/Timel
 import type { RecruitmentStepView } from '@/types/organisation/recruitment'
 import { isOverdue } from '@/utils/format/time/dates'
 
-// Order every list of steps is read in
+// Order of step lists read
 export const STEP_ORDER = [{ offset: 'asc' }, { position: 'asc' }] as const
 
 /**
- * Whether a step may change state without skipping one, only the next is cleared & only the last reopens
+ * Whether step may change state
  * @param {{ id: string; doneAt: string | Date | null }[]} steps - Timeline in order
  * @param {string} id - Step moved
  * @param {boolean} done - Wanted state
@@ -30,7 +30,7 @@ export const canMoveStep = (
  * Where a session step stands
  * @param {RecruitmentStepView} step - Timeline moment
  * @param {string | undefined} nextId - First step not yet cleared
- * @return {TimelineState} - Done, late, current or upcoming
+ * @return {TimelineState} - Done
  */
 
 export const stepState = (step: RecruitmentStepView, nextId: string | undefined): TimelineState => {

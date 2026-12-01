@@ -17,7 +17,7 @@ export interface PinnedBarProps {
 }
 
 /**
- * Message pinned above the chat, as Twitch shows it, with the unpin for the seats that may
+ * Message pinned above the chat
  * @param {PinnedMessage} pin - Pinned message
  * @param {GateCheck} gate - Permission check
  * @param {ActRunner} onAct - Gesture runner

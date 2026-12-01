@@ -11,11 +11,11 @@ import { PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_VOLUME } from '@/declarations/play/art/sounds'
 import { PLAY_PREF, PLAY_SETTINGS } from '@/declarations/ui/variants'
 
-// How long the confirmation stays, ms
+// How long the confirmation stays
 const DONE_MS = 2500
 
 /**
- * Button putting every Play choice kept on the device back to its start
+ * Button resets Play choices
  * @return {JSX.Element}
  */
 

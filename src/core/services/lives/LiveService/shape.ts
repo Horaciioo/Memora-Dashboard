@@ -18,7 +18,7 @@ import type { AttendanceStatusName } from '@/utils/constants/organisation/workfl
 import type { Prisma } from '@prisma/client'
 import { MINUTE_MS } from '@/utils/constants/time'
 
-// Roles that run a live on the floor
+// Roles that run live on floor
 const RESPONSABLE_ROLES: string[] = LEADERSHIP_ROLES
 
 // Person shape every seat reads
@@ -77,7 +77,7 @@ const toPerson = (
   account ? { id: account.id, name: account.displayName, avatar: account.avatarUrl } : null
 
 /**
- * Map a live row to its view
+ * Map live row to its view
  * @param {LiveRow} row - Live row
  * @param {string} viewerId - Signed-in member
  * @param {PermissionName[]} held - Permissions held

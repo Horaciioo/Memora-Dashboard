@@ -9,7 +9,7 @@ import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 import { SUSPENS_BANNER } from '@/declarations/play/suspens/banner'
 
 /**
- * Game card of Suspens, the neon gallows half lit
+ * Game card of Suspens
  * @param {object} props - Frame
  * @return {JSX.Element}
  */

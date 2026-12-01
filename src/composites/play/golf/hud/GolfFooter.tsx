@@ -13,7 +13,7 @@ import { GOLF_BOARD } from '@/declarations/ui/variants'
 import type { GolfPowerName } from '@/utils/constants/games/play'
 
 export interface GolfFooterProps {
-  // Own power slot, none for spectators
+  // Own power slot
   slot: GolfPowerSlotProps | null
   status: string
   panel: GolfPanelProps
@@ -22,7 +22,7 @@ export interface GolfFooterProps {
 }
 
 /**
- * Bottom of the course: score card, aim gauge or status, power hand
+ * Course bottom score & power
  * @param {GolfFooterProps} props - Player & gestures
  * @return {JSX.Element}
  */

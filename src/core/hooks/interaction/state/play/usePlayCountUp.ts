@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from 'react'
 
-// Reduced motion shows the figure at once
+// Reduced motion shows figure now
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 
 /**
- * Figure counting up from zero once a delay has passed
+ * Figure counts up after delay
  * @param {number} target - Final figure
  * @param {number} delayMs - Wait before counting
  * @param {number} durationMs - Time to reach the target
@@ -27,7 +27,7 @@ export const usePlayCountUp = (target: number, delayMs: number, durationMs: numb
       const from = performance.now()
       const tick = (now: number) => {
         const share = Math.min(1, (now - from) / durationMs)
-        // Ease out, fast first then settling
+        // Ease out
         setValue(Math.round(target * (1 - (1 - share) ** 3)))
         if (share < 1) frame = requestAnimationFrame(tick)
       }

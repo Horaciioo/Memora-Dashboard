@@ -38,7 +38,7 @@ export const checkOwnerPassword = async (
 ): Promise<string | null> => {
   const actor = { accountId, address: caller.address }
 
-  // Bounds first so a huge value never reaches the hash
+  // Bounds first against huge values
   if (
     typeof password !== 'string' ||
     password.length < 1 ||
@@ -53,7 +53,7 @@ export const checkOwnerPassword = async (
   await recordAttempt(actor, kind, matches)
   if (!matches) throw forbidden(NEXUS_COPY.wrongPassword)
 
-  // Shown once to the owner, never written
+  // Shown once to the owner
   const stored = NEXUS_OWNER.passwordHash
   return stored && needsRehash(stored) ? encodeHash(await hashPassword(password)) : null
 }

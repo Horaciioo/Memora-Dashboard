@@ -58,7 +58,7 @@ export interface LibraryNetwork {
 }
 
 /**
- * Calendar template an entry can start from
+ * Template an entry starts from
  * @typedef {Object} LibraryEventTemplate
  * @property {string} name - Display name
  * @property {CalendarKindName} kind - Shape it draws as
@@ -70,13 +70,13 @@ export interface LibraryNetwork {
  * @property {EventPurposeName} [purpose] - What the academy reads it as
  * @property {string} [icon] - Glyph key
  * @property {'RECRUITMENT' | 'ACADEMY'} [linksTo] - Session kind the model needs
- * @property {number} [slotMinutes] - Length of the slots the model opens
+ * @property {number} [slotMinutes] - Length of the model slots
  * @property {string} [category] - Theme the picker files it under
  * @property {boolean} [rollCall] - Presence is always asked
- * @property {'EVERYONE' | 'ADMINISTRATION' | 'DISCORD' | 'TWITCH'} [meetingAudience] - Audience of the card filed on the Réunions page
+ * @property {'EVERYONE' | 'ADMINISTRATION' | 'DISCORD' | 'TWITCH'} [meetingAudience] - Audience of the Réunions card
  * @property {'TWITCH' | 'YOUTUBE'} [platform] - Platform a live model opens on
- * @property {string} [functionName] - Function whose team a team meeting convenes
- * @property {number} [weekday] - Day proposed, 1 for Monday
+ * @property {string} [functionName] - Function a meeting convenes
+ * @property {number} [weekday] - Day proposed
  * @property {string} [startTime] - Wall clock proposed
  */
 
@@ -102,7 +102,7 @@ export interface LibraryEventTemplate {
 }
 
 /**
- * Track a junior can be placed on
+ * Track a junior fits
  * @typedef {Object} LibraryDispositif
  * @property {string} name - Display name
  * @property {string | null} summary - Supporting line
@@ -174,7 +174,7 @@ export const LIBRARY_PLATFORMS = platforms as readonly LibraryPlatform[]
 export const LIBRARY_EVENT_TEMPLATES = EVENT_TEMPLATE_FILES as readonly LibraryEventTemplate[]
 
 /**
- * Models the library no longer carries, archived on the next sync
+ * Models the library no longer carries
  * @type {readonly string[]}
  */
 
@@ -201,7 +201,7 @@ export const LIBRARY_DISPOSITIFS = dispositifs as readonly LibraryDispositif[]
 export const LIBRARY_SKILL_CATEGORIES = skills as readonly LibrarySkillCategory[]
 
 /**
- * Names of the skills declared in code
+ * Skills declared in code
  * @type {readonly string[]}
  */
 

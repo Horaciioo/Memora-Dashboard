@@ -15,22 +15,22 @@ import type { FieldDefinition } from '@/types/content/forms'
 import type { TourCreator, TourState } from '@/types/organisation/tour'
 
 /**
- * First visit state & the gestures that move it
+ * First visit state & gestures
  * @typedef {Object} TourContextValue
  * @property {boolean} isIntroOpen - Admission & presentation still to play
  * @property {TourCreator | null} creator - Creator whose face the welcome shows
  * @property {FieldDefinition[]} socialFields - Social form the welcome asks
- * @property {boolean} isTouring - Pages are being unlocked one by one
+ * @property {boolean} isTouring - Pages unlocked one by one
  * @property {string | null} next - Page waiting to be explained
  * @property {number} remaining - Pages still to explain
  * @property {(route: string) => boolean} isUnlocked - Page the rail may show
  * @property {() => void} finishIntro - Admission & presentation done
  * @property {(route: string) => void} finishPage - Page explained
  * @property {() => void} skip - Leave the visit
- * @property {boolean} isCelebrating - The last page is explained, the visit is saluted
- * @property {() => void} finishTour - Last page explained: remembered & saluted
+ * @property {boolean} isCelebrating - The last page is explained
+ * @property {() => void} finishTour - Last page remembered
  * @property {() => void} endCelebration - Salute closed
- * @property {TourScene | null} scene - What the page plays by itself right now
+ * @property {TourScene | null} scene - What the page plays now
  * @property {(scene: TourScene | null) => void} playScene - Start or stop it
  */
 
@@ -93,7 +93,7 @@ export const TourProvider = ({
   const { run } = useMutation()
   const isMobile = useIsMobileShell()
 
-  // Kept on the account, so the visit resumes where it stopped
+  // Kept on the account
   const remember = useCallback(
     (key: GuideKey) => void run(() => apiPost(API_ROUTES.seenGuide, { key })),
     [run]
@@ -132,7 +132,7 @@ export const TourProvider = ({
     if (!state) return { ...INACTIVE, isCelebrating, endCelebration }
 
     const next = nextRoute(state.routes, state.seen)
-    // The pages walk is for the desktop rail
+    // Desktop rail page walk
     const isTouring = state.isIntroSeen && next !== null && !isMobile
     const unlocked = unlockedRoutes(state.routes, state.seen)
 

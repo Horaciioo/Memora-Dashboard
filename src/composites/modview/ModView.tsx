@@ -58,10 +58,10 @@ import { twitchViewerCardUrl } from '@/utils/format/domains/modview'
 import { Permissions } from '@/utils/constants/access/permissions'
 import type { PermissionName } from '@/utils/constants/access/permissions'
 
-// Room the viewer card takes in the right column, wide enough for its tabs & its messages
+// Viewer card room in right column
 const CARD_MIN_WIDTH = 384
 
-// Time the card takes to grow or shrink, as its width transition
+// Card time to grow or shrink
 const CARD_TRANSITION_MS = 300
 
 // Panel measure a gesture carries out
@@ -72,7 +72,7 @@ const SUGGESTED_KIND: Partial<Record<ModViewIntent['kind'], string>> = {
 }
 
 /**
- * What a real live adds to the Mod View: history, team, Inspect Mod, Focus
+ * Real live adds to Mod View
  * @typedef {Object} ModViewLiveTools
  * @property {string} id - Live identifier
  * @property {string} viewerId - Signed-in member
@@ -80,7 +80,7 @@ const SUGGESTED_KIND: Partial<Record<ModViewIntent['kind'], string>> = {
  * @property {string[]} focusable - Members the viewer may follow
  * @property {string[]} coordinatorIds - Members coordinating right now
  * @property {boolean} [canEnd] - Viewer may close the live
- * @property {PanelMemory} initialMemory - Rungs already applied to the creator's viewers
+ * @property {PanelMemory} initialMemory - Rungs already applied to viewers
  */
 
 export interface ModViewLiveTools {
@@ -91,22 +91,22 @@ export interface ModViewLiveTools {
   coordinatorIds: string[]
   // Viewer may close the live
   canEnd?: boolean
-  // Junior seat, locks say nothing
+  // Junior seat
   isJunior?: boolean
   initialMemory: PanelMemory
 }
 
 export interface ModViewProps {
   driver: ModViewDriver
-  // Everything shown, nothing playable: no live on air
+  // Everything shown
   watchOnly?: boolean
   permissions: PermissionName[]
   panel: SanctionPanelView | null
   levelName: string | null
   levelIcon?: IconName | null
-  // Inside a course: no bar, sanctions folded away
+  // Inside course no bar
   embedded?: boolean
-  // Shown off on a page: no bar
+  // Page shows no bar
   showcase?: boolean
   // Windows kept
   only?: ModViewWindow[]
@@ -114,7 +114,7 @@ export interface ModViewProps {
   live?: ModViewLiveTools
   // Other creator workspaces
   creators?: ModViewCreator[]
-  // Seat the arrangement is made for, read from the permissions when absent
+  // Seat the arrangement is made for
   profile?: ModViewProfileName
   // Brings the live instructions back
   onReread?: (() => void) | null
@@ -158,7 +158,7 @@ export const ModView = ({
   const [inspected, setInspected] = useState<string | null>(null)
   const [actInPlace, setActInPlace] = useState(false)
   const [isSettingsOpen, setSettingsOpen] = useState(false)
-  // Unban requests desk filling the stage, with the request opened first
+  // Unban requests desk filling the stage
   const [unbanDesk, setUnbanDesk] = useState<{ initialId: string | null } | null>(null)
   const focus = useLiveFocus(live?.id ?? null)
   useModPreferenceProfile(live?.id ?? null)
@@ -175,7 +175,7 @@ export const ModView = ({
   })
   const { gate, picked, setPicked, memory } = actions
   const watchlist = useWatchlist(state.messages)
-  // Speakers first, then the rest of the room
+  // Speakers first
   const candidates = useMemo(() => {
     const { moderators, vips, viewers } = state.community
     const all = [...recentChatters(state.messages), ...viewers, ...vips, ...moderators]
@@ -184,7 +184,7 @@ export const ModView = ({
   }, [state.messages, state.community])
   const { suggestions, dismiss } = useSuggestions(state, panel, memory, actions.acted)
 
-  // A sanction by hand counts on the rung the viewer's suggestion stood for
+  // Hand sanction counts on suggestion rung
   const act = (intent: ModViewIntent, context: ActContext = {}) => {
     const chatterId = 'chatterId' in intent ? intent.chatterId : null
     const kind = SUGGESTED_KIND[intent.kind]
@@ -211,15 +211,15 @@ export const ModView = ({
   const seat = profile ?? profileOfPermissions(permissions)
   const canInspect = permissions.includes(Permissions.LiveInspect)
   const canFocus = permissions.includes(Permissions.LiveFocus)
-  // Inspect Mod only opens on a real live, for the seats holding the right
+  // Inspect Mod only on real live
   const available = useMemo(
     () =>
       windowsOf(state.platform).filter(
         (id) =>
           (id !== 'inspect' || (live !== undefined && canInspect)) &&
-          // The audience is a sidebar glyph on the page
+          // Audience sidebar glyph on page
           (id !== 'community' || !isWorkspace) &&
-          // The queue is Twitch's, the watch list lives in the sanctions panel
+          // The queue is Twitch's
           (id !== 'automod' || !isWorkspace || state.platform === LivePlatforms.Twitch)
       ),
     [state.platform, live, canInspect, isWorkspace]
@@ -227,7 +227,7 @@ export const ModView = ({
   const model = useModLayout(seat, available)
   useBareShell(isWorkspace)
 
-  // Every seat sees the team, the gestures follow the rights
+  // Every seat sees the team
   const team: TeamTools | undefined = live
     ? {
         members: live.members.filter((member) => member.id !== live.viewerId),
@@ -248,14 +248,14 @@ export const ModView = ({
     : undefined
 
   const lit = (target: string) => spotlight === target
-  // Act target, in chat or not
+  // Act target
   const pickByAct = (act: ModAct) => {
     if (!act.target) return
     const found = actions.findChatter(act.target)
     if (found) return setPicked(found)
     if (!act.targetId) return
 
-    // Gone from the chat, rebuilt from the act
+    // Gone from the chat
     setPicked({
       id: act.targetId,
       login: act.target.toLowerCase(),
@@ -265,7 +265,7 @@ export const ModView = ({
     })
   }
 
-  // The panel line a suggestion stands for
+  // Panel line a suggestion stands for
   const useSuggestion = (suggestion: Suggestion) => {
     if (!suggestion.command) return
     actions.useLine(
@@ -361,14 +361,14 @@ export const ModView = ({
     }
   }
 
-  // The card grows from the column it replaces & shrinks back, so the chat never jumps
+  // Card grows from replaced column
   const [shownCard, setShownCard] = useState(picked)
   const [isCardGrown, setCardGrown] = useState(false)
   useEffect(() => {
     if (picked) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setShownCard(picked)
-      // One frame at the column's width, then the card takes its own
+      // One frame at the column's width
       const frame = requestAnimationFrame(() => requestAnimationFrame(() => setCardGrown(true)))
 
       return () => cancelAnimationFrame(frame)
@@ -384,7 +384,7 @@ export const ModView = ({
     ? state.messages.filter((message) => message.author.id === shownCard.id)
     : []
 
-  // One switch per window in the page options
+  // Page options switch per window
   const pageOptions: PageOption[] = [
     ...available.map((id) => ({
       id,
@@ -550,7 +550,7 @@ export const ModView = ({
                 ? {
                     requests: state.unbanRequests,
                     onClose: () => setUnbanDesk(null),
-                    // The glyph clicked again puts the desk away
+                    // Glyph clicked again puts desk away
                     onOpen: (requestId) =>
                       setUnbanDesk((current) =>
                         requestId === null && current ? null : { initialId: requestId }

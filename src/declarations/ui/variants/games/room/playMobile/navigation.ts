@@ -2,21 +2,21 @@
 const EASE = 'duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]'
 
 /**
- * Play tab bar on a phone, Clash Royale style
+ * Play tab bar on a phone
  * @type {Record<string, string>}
  */
 
 export const PLAY_TABS = {
   bar: `fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 items-end border-t border-[color-mix(in_srgb,var(--play-key)_60%,transparent)] bg-[linear-gradient(180deg,color-mix(in_srgb,var(--play-key)_32%,transparent),color-mix(in_srgb,var(--play-key-deep)_38%,transparent))] backdrop-blur-md px-1 pt-1.5 pb-[max(0.5rem,calc(env(safe-area-inset-bottom)*0.8))] shadow-[inset_0_1px_0_var(--play-gloss),0_-0.25rem_1.25rem_color-mix(in_srgb,var(--play-key-deep)_35%,transparent)] md:hidden`,
-  // Five equal cells, the open glyph rises with its word
+  // Five equal cells
   tab: `group relative flex min-h-[3.25rem] min-w-0 flex-col items-center justify-end gap-1 pb-0.5 rounded-2xl not-last:after:absolute not-last:after:top-1/2 not-last:after:right-0 not-last:after:h-7 not-last:after:w-px not-last:after:-translate-y-1/2 not-last:after:bg-[color-mix(in_srgb,var(--play-key)_45%,transparent)] active:scale-95`,
-  // Games tab, its glyph standing over the bar
+  // Games tab
   tabHome: 'z-10',
   lift: `relative z-10 transition-transform ${EASE} group-aria-[current=page]:-translate-y-1`,
   liftHome: '-mt-8',
   icon: `size-9 transition-[scale,filter] ${EASE} group-active:scale-90`,
   iconHome: `size-[3.75rem] drop-shadow-[0_0.3rem_0.4rem_color-mix(in_srgb,var(--play-key-deep)_55%,transparent)] transition-[scale,filter] ${EASE} group-active:scale-90`,
-  // Open: full colour. Rest: smaller, muted
+  // Open full colour rest smaller
   iconOn: 'scale-110',
   iconRest: 'scale-90 saturate-[0.6]',
   badge:
@@ -33,7 +33,7 @@ export const PLAY_TABS = {
   menuText: 'min-w-0 flex-1 truncate',
   menuCaret: 'size-3.5 shrink-0 text-[var(--color-ink-subtle)]',
   menuIcon: 'size-6 shrink-0',
-  // Page swap, slid from the tab side
+  // Page swap
   slide: 'flex min-h-full w-full flex-col gap-8',
   slideRight: 'max-md:play-slide-right',
   slideLeft: 'max-md:play-slide-left',
@@ -41,7 +41,7 @@ export const PLAY_TABS = {
 } as const
 
 /**
- * Game hub strip: three chunky ticket segments, Jouer big in the middle
+ * Game hub strip ticket segments
  * @type {Record<string, string>}
  */
 
@@ -61,11 +61,11 @@ export const PLAY_HUB_BAR = {
  */
 
 export const PLAY_TOP = {
-  // Stays put above the page, the safe area kept clear
+  // Stays put above the page
   bar: 'relative z-30 flex shrink-0 items-center gap-2 px-4 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-1 md:hidden',
-  // Same key as the red back key, in slate
+  // Same key as red back key
   key: 'play-key play-key-ghost relative grid size-11 min-h-0 shrink-0 place-items-center rounded-2xl p-0 transition-transform active:scale-95',
-  // Way back from a game hub, as wide as the own box
+  // Way back from a game hub
   back: 'play-key play-key-ghost flex h-11 min-h-0 min-w-0 flex-1 items-center gap-2 rounded-2xl px-3.5 py-0 text-sm font-extrabold transition-transform active:scale-[0.98]',
   backIcon: 'size-5 shrink-0',
   alert: 'absolute top-1.5 right-1.5 size-2.5 rounded-full bg-[var(--play-alert)]',
@@ -75,7 +75,7 @@ export const PLAY_TOP = {
 } as const
 
 /**
- * Game hub on a phone, three tabs
+ * Game hub on a phone
  * @type {Record<string, string>}
  */
 
@@ -85,28 +85,28 @@ export const PLAY_HUB_TABS = {
   // Logo then the big button
   play: 'flex flex-1 flex-col items-center justify-center gap-6',
   logo: 'size-[min(14rem,32dvh)]',
-  // Same look as the hub strip keys
+  // Same look as hub keys
   playButton: 'play-pop w-full min-h-12 py-2!',
   section: 'play-glass flex flex-col gap-3 rounded-3xl p-4',
   sectionTitle: 'text-xs font-bold tracking-wide text-[var(--play-ink-soft)] uppercase',
-  // Desktop hub, hidden on a phone
+  // Desktop hub
   desktop: 'contents max-md:hidden',
 } as const
 
 /**
- * Game shell on a phone: gear, chat bar, bubbles
+ * Game shell on phone
  * @type {Record<string, string>}
  */
 
 export const PLAY_GAME_BAR = {
-  // Room kept clear of the bar & the gear
+  // Room clear of bar & gear
   room: 'pb-[calc(3.75rem+env(safe-area-inset-bottom))]',
   roomKeys: 'pt-14',
-  // Lobby page keeps its end clear of the bar
+  // Lobby page keeps end clear
   spacer: 'h-20 shrink-0',
   gear: 'play-glass fixed top-[calc(0.75rem+env(safe-area-inset-top))] right-3 z-50 grid size-11 place-items-center rounded-2xl text-[var(--play-ink)] active:scale-90',
   gearIcon: 'size-5',
-  // Docked on the bottom edge, its skin running under the home indicator
+  // Docked on the bottom edge
   bar: 'play-chat-dock fixed inset-x-0 bottom-0 z-50 flex items-center gap-1.5 p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]',
   key: 'grid size-11 shrink-0 place-items-center rounded-full bg-[var(--play-chip)] text-[var(--play-ink)] transition-transform active:scale-90',
   keyOff: 'opacity-50',

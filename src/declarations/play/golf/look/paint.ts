@@ -1,5 +1,5 @@
 /**
- * Colours each course draws with its own tokens
+ * Colours each course draws with
  * @type {readonly string[]}
  */
 
@@ -61,7 +61,7 @@ export const GOLF_SHARED_PAINT = [
 ] as const
 
 /**
- * Colours cut from the turf of a course, mixed toward a shared tone
+ * Colours cut from course turf
  * @type {Record<string, { toward: string; amount: number }>}
  */
 
@@ -80,7 +80,7 @@ export type GolfPaintKey =
 export const GOLF_PAINT_PREFIX = '--play-golf'
 
 /**
- * HUD tones read from the tokens of a course
+ * HUD tones from course tokens
  * @param {string} coursePaint - Course token prefix
  * @return {Record<string, string>} - Custom properties
  */

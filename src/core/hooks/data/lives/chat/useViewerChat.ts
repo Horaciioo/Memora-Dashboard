@@ -11,10 +11,10 @@ import { ChatHolds } from '@/utils/constants/live/lives'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Chat stored on a viewer, newest first, page after page
- * @param {string | null} liveId - Live, none off a real live
+ * Chat stored on a viewer
+ * @param {string | null} liveId - Live
  * @param {string} chatterId - Viewer
- * @return {Object} - Messages, facts about the history & loader
+ * @return {Object} - Messages
  */
 
 export const useViewerChat = (liveId: string | null, chatterId: string) => {
@@ -28,7 +28,7 @@ export const useViewerChat = (liveId: string | null, chatterId: string) => {
     initialPageParam: null as string | null,
     getNextPageParam: (last) => last.nextCursor,
     enabled: liveId !== null,
-    // Read again while a held message waits
+    // Read again while message held
     refetchInterval: ({ state }) =>
       state.data?.pages.some((page) => page.messages.some((row) => row.hold === ChatHolds.Held))
         ? LIVE_SETTINGS.heldRefreshSeconds * SECOND_MS

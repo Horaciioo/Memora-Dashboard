@@ -6,7 +6,7 @@ import type { CoverageSpan, LiveCoverage } from '@/core/lib/lives/rules/coverage
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 
 /**
- * Open the period of a live, closing one a crash left behind at its last proof of life
+ * Open the period of a live
  * @param {string} liveId - Live
  * @return {Promise<void>} - Opened
  */
@@ -16,7 +16,7 @@ export const openWatchPeriod = async (liveId: string): Promise<void> => {
     where: { liveId, endedAt: null },
     select: { id: true, lastBeatAt: true },
   })
-  // A feed still alive keeps its period
+  // Live feed keeps its period
   const fresh = stale.some(
     (row) => Date.now() - row.lastBeatAt.getTime() < LIVE_SETTINGS.watchSyncSeconds * 3000
   )
@@ -31,7 +31,7 @@ export const openWatchPeriod = async (liveId: string): Promise<void> => {
 }
 
 /**
- * Prove the feed of a live is still alive
+ * Prove live feed still alive
  * @param {string} liveId - Live
  * @return {Promise<void>} - Beat
  */
@@ -44,7 +44,7 @@ export const beatWatchPeriod = async (liveId: string): Promise<void> => {
 }
 
 /**
- * Close the open period of a live
+ * Close open period of live
  * @param {string} liveId - Live
  * @return {Promise<void>} - Closed
  */
@@ -57,11 +57,11 @@ export const closeWatchPeriod = async (liveId: string): Promise<void> => {
 }
 
 /**
- * Where the log of a live could not see
+ * Where live log could not see
  * @param {string} liveId - Live
  * @param {Date} start - Live start
  * @param {Date} end - Live end
- * @return {Promise<LiveCoverage | null>} - Coverage, none when the table is not migrated
+ * @return {Promise<LiveCoverage | null>} - Coverage
  */
 
 export const readCoverage = async (

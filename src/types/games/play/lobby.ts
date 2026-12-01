@@ -22,7 +22,7 @@ export interface PlayLobbyCard {
 }
 
 /**
- * Member a player shared a game with
+ * Member sharing a game
  * @typedef {Object} PlayRecentPlayer
  */
 
@@ -45,7 +45,7 @@ export interface PlayPresence {
 }
 
 /**
- * What a member does in Play right now, read from the Play room
+ * Member's Play activity now
  * @typedef {Object} PlayPlaceState
  * @property {'playing' | 'watching'} state - Seated or watching
  * @property {string} sessionId - Game
@@ -57,7 +57,7 @@ export interface PlayPlaceState {
 }
 
 /**
- * Seated player, human or bot
+ * Seated player
  * @typedef {Object} PlayPlayer
  */
 

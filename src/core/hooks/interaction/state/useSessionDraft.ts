@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useSyncExternalStore } from 'react'
 
-// Held in memory too so a refused storage only costs the reload, not the typing
+// Also held in memory
 const memory = new Map<string, string>()
 const listeners = new Set<() => void>()
 
@@ -14,7 +14,7 @@ const subscribe = (listener: () => void) => {
   return () => void listeners.delete(listener)
 }
 
-// Text kept under a key, none when nothing is kept
+// Text kept under a key
 const readRaw = (key: string): string | null => {
   try {
     return memory.get(key) ?? window.sessionStorage.getItem(key)
@@ -29,7 +29,7 @@ const writeRaw = (key: string, text: string): void => {
   try {
     window.sessionStorage.setItem(key, text)
   } catch {
-    // The memory copy is enough for this page
+    // Memory copy enough for page
   }
 }
 
@@ -43,7 +43,7 @@ const eraseRaw = (key: string): void => {
   }
 }
 
-// Value read back, none when unreadable
+// Value read back
 const parse = <T>(text: string | null): T | null => {
   try {
     return text ? (JSON.parse(text) as T) : null
@@ -53,10 +53,10 @@ const parse = <T>(text: string | null): T | null => {
 }
 
 /**
- * Value kept in the tab's session storage so a reload loses nothing
+ * Value kept in session storage
  * @param {string} key - Storage key
- * @param {T} initial - Value when nothing is kept, a stable reference
- * @return {[T, (next: T | ((current: T) => T)) => void, () => void]} - Value, setter & eraser
+ * @param {T} initial - Value when nothing is kept
+ * @return {[T, (next: T | ((current: T) => T)) => void, () => void]} - Value setter & eraser
  */
 
 export const useSessionDraft = <T extends object>(

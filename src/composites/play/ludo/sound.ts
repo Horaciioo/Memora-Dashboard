@@ -16,7 +16,7 @@ export const playLudoSound = (sound: LudoSoundName, level = 1): void => {
 }
 
 /**
- * One take of a sound heard often
+ * Sound often heard
  * @param {LudoTakeName} take - Sound
  * @param {number} [level] - Zero to one
  * @return {void}

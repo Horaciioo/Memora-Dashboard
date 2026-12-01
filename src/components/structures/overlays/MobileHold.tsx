@@ -10,14 +10,14 @@ export interface MobileHoldProps {
   children: ReactNode
 }
 
-// Classes showing the page from one width up, the notice below it
+// Classes showing page from one width
 const HOLD_CLASSES = {
   phone: { page: 'hidden md:contents', notice: 'md:hidden' },
   laptop: { page: 'hidden 2xl:contents', notice: '2xl:hidden' },
 } as const
 
 /**
- * Shows the held areas as in development on a screen too small for them, whole above
+ * Areas in development on small screen
  * @param {HeldRoutes} routes - Held areas per screen class
  * @param {ReactNode} children - Routed page
  * @return {JSX.Element}
@@ -28,7 +28,7 @@ export const MobileHold = ({ routes, children }: MobileHoldProps) => {
   const isIn = (list: readonly string[]) =>
     list.some((route) => pathname === route || pathname.startsWith(`${route}/`))
 
-  // The wider hold wins when both name the route
+  // Wider hold wins on route
   const kind = isIn(routes.laptop) ? 'laptop' : isIn(routes.phone) ? 'phone' : null
 
   if (!kind) return <>{children}</>

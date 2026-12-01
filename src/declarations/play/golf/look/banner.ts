@@ -1,12 +1,11 @@
 /**
- * Sunset links of the Golf hub, card & tile
- * Drawn on a 1600 by 900 stage, cropped per frame
+ * Sunset links of the Golf hub
  * @type {object}
  */
 
 export const GOLF_BANNER = {
   sun: { x: 1240, y: 560, r: 150 },
-  // Dune ridges, far to front, each closed down to the bottom edge
+  // Dune ridges
   dunes: [
     {
       token: '--golf-dune-far',
@@ -28,7 +27,7 @@ export const GOLF_BANNER = {
   // Grass blades on the front ridge
   tufts: [80, 190, 330, 470, 610, 760, 930, 1090, 1260, 1390, 1530],
   flag: { x: 1160, y: 612 },
-  // Ball flight from off screen to the green
+  // Ball flight from off screen
   flight: 'M120 900Q620 -40 1150 600',
   // Seconds of one shot
   cycle: 9,

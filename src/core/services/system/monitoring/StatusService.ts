@@ -28,7 +28,7 @@ export interface StatusDay {
  * @property {Health | null} health - Last result
  * @property {number | null} ms - Last answer time
  * @property {number | null} uptime - Percent over the history
- * @property {StatusDay[]} days - Oldest first, one per day
+ * @property {StatusDay[]} days - Oldest first
  */
 
 export interface StatusService {
@@ -70,7 +70,7 @@ const OFFLINE: StatusReport = {
   checkedAt: null,
 }
 
-// Day keys, oldest first
+// Day keys
 const lastDays = (): string[] =>
   Array.from({ length: SETTINGS.historyDays }, (_, index) =>
     new Intl.DateTimeFormat('en-CA', { timeZone: SETTINGS.timeZone }).format(
@@ -80,7 +80,7 @@ const lastDays = (): string[] =>
 
 /**
  * Read the status service
- * @return {Promise<StatusReport>} - Report, offline when unreachable
+ * @return {Promise<StatusReport>} - Report
  */
 
 export const readStatusReport = async (): Promise<StatusReport> => {

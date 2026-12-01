@@ -13,7 +13,7 @@ const VERTEX_BODY = 'vHeight = position.y;\nvTilt = 1.0 - normal.y;'
 
 const FRAGMENT_HEAD = 'varying float vHeight;\nvarying float vTilt;'
 
-// Level lines & shade, only where the ground tilts
+// Level lines & shade
 const FRAGMENT_BODY = `
 float sloped = step(0.002, vTilt);
 float level = vHeight / ${glsl(contour.step)};
@@ -23,7 +23,7 @@ diffuseColor.rgb *= 1.0 - sloped * (${glsl(contour.line)} * line + vTilt * ${gls
 `
 
 /**
- * Hooks level lines & slope shade into a ground material
+ * Level lines & slope shade
  * @param {WebGLProgramParametersWithUniforms} shader - Shader
  * @return {void}
  */

@@ -17,10 +17,10 @@ export interface NavalStrikeCell extends NavalCell {
   result: NavalResultName
 }
 
-// Orientations a weapon takes, four for the torpedo
+// Orientations a weapon takes
 export const NAVAL_TURNS = { line: 2, ray: 4 } as const
 
-// Gunship heading per orientation: east, south, west, north
+// Gunship heading by orientation
 const HEADINGS = [
   [1, 0],
   [0, 1],
@@ -29,7 +29,7 @@ const HEADINGS = [
 ]
 
 /**
- * Weapon of the catalogue, its reach grown by the theatre
+ * Weapon of the catalogue
  * @param {NavalWeaponName} name - Key
  * @param {number} [reachScale] - Theatre multiplier
  * @return {NavalWeapon} - Weapon
@@ -56,7 +56,7 @@ export const weaponCode = (name: string): number =>
 /**
  * Weapon name a body sent
  * @param {unknown} raw - Sent value
- * @return {NavalWeaponName} - Weapon, the cannon by default
+ * @return {NavalWeaponName} - Weapon
  */
 
 export const readWeaponName = (raw: unknown): NavalWeaponName =>
@@ -65,7 +65,7 @@ export const readWeaponName = (raw: unknown): NavalWeaponName =>
 /**
  * Orientations a weapon can take
  * @param {NavalWeapon} weapon - Weapon
- * @return {number} - Count, one when it cannot turn
+ * @return {number} - Count
  */
 
 export const turnsOf = (weapon: NavalWeapon): number =>
@@ -78,19 +78,19 @@ export const turnsOf = (weapon: NavalWeapon): number =>
 /**
  * Result that damages a fleet
  * @param {string} result - Result
- * @return {boolean} - Damage, scouting excluded
+ * @return {boolean} - Damage
  */
 
 export const isDamage = (result: string): boolean =>
   result === NavalResults.Miss || result === NavalResults.Hit || result === NavalResults.Sunk
 
 /**
- * Squares a weapon covers, clipped to the sea
+ * Squares a weapon covers
  * @param {NavalWeapon} weapon - Weapon
  * @param {NavalCell} origin - Square aimed at
  * @param {number} orientation - Orientation
  * @param {number} size - Sea size
- * @return {NavalCell[]} - Squares, the torpedo path from its edge
+ * @return {NavalCell[]} - Squares
  */
 
 export const zoneOf = (
@@ -132,7 +132,7 @@ export const zoneOf = (
 }
 
 /**
- * Squares a strike resolves, one function for every weapon
+ * Squares a strike resolves
  * @param {Object} input - Strike
  * @param {NavalWeapon} input.weapon - Weapon
  * @param {NavalCell} input.origin - Square aimed at
@@ -141,7 +141,7 @@ export const zoneOf = (
  * @param {NavalCell[]} input.fired - Squares already struck
  * @param {NavalCell[]} [input.seen] - Squares already lit
  * @param {number} input.size - Sea size
- * @return {NavalStrikeCell[]} - New squares, empty when nothing is left
+ * @return {NavalStrikeCell[]} - New squares
  */
 
 export const strike = ({
@@ -165,7 +165,7 @@ export const strike = ({
   const done = new Set(fired.map(key))
   const zone = zoneOf(weapon, origin, orientation, size)
 
-  // Flare lights squares, nothing is struck
+  // Flare lights squares
   if (weapon.shape === NavalShapes.Square) {
     const lit = new Set(seen.map(key))
     const ships = new Set(fleet.flatMap((ship) => cellsOf(ship).map(key)))
@@ -178,7 +178,7 @@ export const strike = ({
       }))
   }
 
-  // Each square in turn, a sunk ship counted once
+  // Each square in turn
   const struck: NavalStrikeCell[] = []
   const history = [...fired]
   for (const cell of zone) {
@@ -193,17 +193,17 @@ export const strike = ({
 }
 
 /**
- * Weight multiplier of strong weapons at a turn, a slow capped climb
+ * Strong weapons weight at turn
  * @param {NavalRamp} ramp - Theatre ramp
  * @param {number} turn - Strikes the captain already fired
- * @return {number} - Multiplier, 1 at the start
+ * @return {number} - Multiplier
  */
 
 export const rampAt = ({ everyTurns, step, max }: NavalRamp, turn: number): number =>
   Math.min(max, 1 + step * Math.floor(Math.max(0, turn) / everyTurns))
 
 /**
- * Weapon drawn for a turn, by weight, strong weapons grown by the ramp
+ * Weapon drawn for a turn
  * @param {Rng} [rng] - Random source
  * @param {number} [boost] - Multiplier of strong weapons
  * @return {NavalWeaponName} - Weapon

@@ -5,7 +5,7 @@ import { LIVE_REPORT_COPY } from '@/declarations/lives/moderation'
 import { formatSpan } from '@/utils/format/domains/modview'
 
 /**
- * Key figures of a live, said
+ * Key figures of a live
  * @typedef {Object} BilanFigure
  */
 

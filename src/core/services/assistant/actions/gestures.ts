@@ -17,18 +17,18 @@ import type { AssistantProposal, AssistantReference } from '@/types/assistant'
 import { UnbanStatuses } from '@/utils/constants/live/unban'
 import { formatDayRange } from '@/utils/format/time/dates'
 
-// Nothing to act on, said in words
+// Nothing to act on
 export const nothing = (gesture: GestureId, reply: string): AssistantProposal =>
   propose(gesture, { status: 'notFound', reply })
 
-// Target found, or the question that finds it
+// Target found
 export type Found = { target: AssistantReference } | { proposal: AssistantProposal }
 
 /**
- * Proposal that asks before doing a gesture
+ * Proposal asking before gesture
  * @param {GestureId} gesture - Registry entry
  * @param {Object} input - What it acts on
- * @param {string} input.id - Target identifier, empty for a global gesture
+ * @param {string} input.id - Target identifier
  * @param {string} input.name - Target name told back
  * @param {Record<string, unknown>} [input.values] - Payload of a creation
  * @param {Record<string, unknown>} [input.back] - Values the gesture takes back to
@@ -75,10 +75,10 @@ export const proposeGesture = (
 }
 
 /**
- * Title of a task the member can reach
+ * Title of task member reaches
  * @param {string} id - Task identifier
  * @param {ResolverContext} context - Resolver context
- * @return {Promise<string | null>} - Title, none when hidden or gone
+ * @return {Promise<string | null>} - Title
  */
 
 const reachableTask = async (
@@ -95,10 +95,10 @@ const reachableTask = async (
 }
 
 /**
- * Own tasks a gesture could still apply to, offered when none was named
+ * Own tasks gesture can apply to
  * @param {GestureId} gesture - Registry entry
  * @param {ResolverContext} context - Resolver context
- * @return {Promise<AssistantProposal>} - Question, or a word when nothing fits
+ * @return {Promise<AssistantProposal>} - Question
  */
 
 const askTask = async (
@@ -123,7 +123,7 @@ const askTask = async (
 }
 
 /**
- * Task a sentence points at: answered, named, on screen or just said
+ * Task sentence points at
  * @param {GestureId} gesture - Registry entry
  * @param {ResolverContext} context - Resolver context
  * @return {Promise<Found>} - Task or question
@@ -132,7 +132,7 @@ const askTask = async (
 export const findTask = async (gesture: GestureId, context: ResolverContext): Promise<Found> => {
   const { parsed, request, page } = context
 
-  // A name goes through the search the member is allowed
+  // Name goes through allowed search
   if (parsed.subject && !request.filled.task) {
     const found = await pickRecord(context, gesture, FAMILIES.task!)
 
@@ -150,7 +150,7 @@ export const findTask = async (gesture: GestureId, context: ResolverContext): Pr
 }
 
 /**
- * Absence waiting for an answer: answered, named, or the only one
+ * Absence waiting for answer
  * @param {GestureId} gesture - Registry entry
  * @param {ResolverContext} context - Resolver context
  * @return {Promise<Found>} - Absence or question
@@ -191,10 +191,10 @@ const findAbsence = async (gesture: GestureId, context: ResolverContext): Promis
 }
 
 /**
- * Deban. request to take or hand back: answered, named, or the only one
+ * Deban request take or hand back
  * @param {GestureId} gesture - Registry entry
  * @param {ResolverContext} context - Resolver context
- * @return {Promise<Found & { version?: number }>} - Request, its counter, or a question
+ * @return {Promise<Found & { version?: number }>} - Request
  */
 
 const findUnban = async (
@@ -245,7 +245,7 @@ const findUnban = async (
 }
 
 /**
- * Do something in the member's place, after a yes
+ * Do something in the member's place
  * @param {ResolverContext} context - Resolver context
  * @return {Promise<AssistantProposal>} - Proposal waiting for a yes
  */

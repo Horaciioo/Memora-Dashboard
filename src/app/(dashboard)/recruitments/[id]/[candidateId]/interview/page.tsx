@@ -10,7 +10,7 @@ import { CANDIDATE_COPY } from '@/declarations/recruitment/candidateCopy'
 export const metadata: Metadata = { title: CANDIDATE_COPY.interview }
 
 /**
- * Interview of one candidate, part by part
+ * Interview of one candidate
  * @param {Object} context - Route context
  * @param {Promise<{ id: string, candidateId: string }>} context.params - Dynamic segments
  * @return {Promise<JSX.Element>} - Interview page

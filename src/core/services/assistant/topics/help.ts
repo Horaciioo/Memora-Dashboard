@@ -16,12 +16,12 @@ import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import type { AssistantProposal, AssistantSayLine } from '@/types/assistant'
 
 /**
- * One answer Memora can give about herself or the app
+ * Memora's answer about herself
  * @typedef {Object} HelpEntry
  * @property {string} label - Name offered when two entries tie
  * @property {string[]} lines - What she says
  * @property {string} [href] - Page the entry describes
- * @property {string} [offer] - Sentence that makes her do it for the member
+ * @property {string} [offer] - Sentence making her do it
  */
 
 interface HelpEntry extends Nameable {
@@ -31,7 +31,7 @@ interface HelpEntry extends Nameable {
   offer?: string
 }
 
-// Pages are named the way the rest of Memora names them
+// Pages named as rest of Memora
 const topicEntries: HelpEntry[] = HELP_TOPICS.map((topic) => ({
   id: topic.href,
   label: pageName(topic.href),
@@ -52,7 +52,7 @@ const glossaryEntries: HelpEntry[] = GLOSSARY.map((entry) => ({
 }))
 
 /**
- * Lines of an entry, the page it describes last
+ * Lines of an entry
  * @param {HelpEntry} entry - Entry answered
  * @param {ResolverContext} context - Resolver context
  * @return {AssistantSayLine[]} - What she says
@@ -62,17 +62,17 @@ const linesOf = (entry: HelpEntry, { session, access }: ResolverContext): Assist
   const said = entry.lines.map((text) => ({ text: fill(text, { page: entry.label }) }))
   if (!entry.href) return said
 
-  // The link follows the rail: never to a page the member cannot open
+  // Link follows rail never unopenable page
   return canOpenPage({ href: entry.href }, session, access)
     ? [...said, { text: ASSISTANT_COPY.helpLink, link: { href: entry.href, label: entry.label } }]
     : [...said, { text: ASSISTANT_COPY.helpClosed }]
 }
 
 /**
- * Entry named by the sentence, or the question that settles a tie
- * @param {HelpEntry[][]} groups - Candidates, the first group that names something decides
+ * Entry named by the sentence
+ * @param {HelpEntry[][]} groups - Candidates
  * @param {ResolverContext} context - Resolver context
- * @return {HelpEntry | AssistantProposal | null} - Entry, question, or nothing
+ * @return {HelpEntry | AssistantProposal | null} - Entry
  */
 
 const pick = (
@@ -103,12 +103,12 @@ const pick = (
 }
 
 /**
- * Explain a page or a word of the team
+ * Explain page or team word
  * @type {Resolver}
  */
 
 export const resolveGuide: Resolver = async (context) => {
-  // A question about a word looks in the glossary first, any other in the pages
+  // Word question looks in glossary first
   const isWord = context.parsed.intent === 'define'
   const found = pick(
     isWord ? [glossaryEntries, topicEntries] : [topicEntries, glossaryEntries],
@@ -131,7 +131,7 @@ export const resolveGuide: Resolver = async (context) => {
 }
 
 /**
- * Say where a page is, link only when the member may open it
+ * Say where a page is
  * @type {Resolver}
  */
 
@@ -140,7 +140,7 @@ export const resolveWhere: Resolver = async (context) => {
   const found = pick([topicEntries], context)
   if (found && 'status' in found) return found
 
-  // Pages without a sheet are still known by name
+  // Pages without sheet known by name
   const named = found ? null : findPage(tokenize(request.text))?.page
   const target = found ? { href: found.href!, label: found.label } : named
   if (!target) {
@@ -156,12 +156,12 @@ export const resolveWhere: Resolver = async (context) => {
 }
 
 /**
- * Tell what Memora can do for this member, nothing behind a right they lack
+ * Tell what Memora does for member
  * @type {Resolver}
  */
 
 export const resolveCapabilities: Resolver = async ({ access }) => {
-  // A domain shows when one of its intents is open to the member
+  // Domain shows when intent is open
   const open = ASSISTANT_DOMAINS.filter((domain) =>
     Object.values(domain.intents).some(
       (intent) => !intent.permission || access.can(intent.permission)

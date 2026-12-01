@@ -1,7 +1,7 @@
 import { createEnumeration } from '@/core/lib/enumeration'
 
 /**
- * Outcome of one push handed to a push service
+ * Outcome of one push to provider
  * @type {Enumeration<EnumerationSource>}
  */
 

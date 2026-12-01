@@ -17,14 +17,14 @@ import type { TaskSummary } from '@/types/organisation/tasks'
 import { formatDay } from '@/utils/format/time/dates'
 import { instantToWall } from '@/utils/format/time/zone'
 
-// Task found & read, or the question that finds it
+// Task found & read
 type Located = { task: TaskSummary } | { proposal: AssistantProposal }
 
 // Day typed or already read
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/
 
 /**
- * Task the sentence points at, read whole
+ * Task the sentence points at
  * @param {GestureId} gesture - Registry entry
  * @param {ResolverContext} context - Resolver context
  * @return {Promise<Located>} - Task or question
@@ -50,7 +50,7 @@ const optionsOf = async (context: ResolverContext, name: string): Promise<FieldO
   return fields.find((field) => field.name === name)?.options ?? []
 }
 
-// A question that waits for typed words
+// Question waits for typed words
 export const askText = (gesture: GestureId, reply: string, slotKey: 'dueDate' | 'note' | 'title') =>
   propose(gesture, {
     status: 'question',
@@ -72,7 +72,7 @@ export const resolvePostpone: Resolver = async (context) => {
   const located = await locate('postponeTask', context)
   if ('proposal' in located) return located.proposal
 
-  // The day was said, or answered in words
+  // The day was said
   const today = instantToWall(new Date()).slice(0, 10)
   const answered = context.request.filled.dueDate
   const due =
@@ -102,7 +102,7 @@ export const resolveAssign: Resolver = async (context) => {
   const located = await locate('assignTask', context)
   if ('proposal' in located) return located.proposal
 
-  // Allowed members, those away cannot take it
+  // Allowed members
   const options = (await optionsOf(context, 'ownerId')).filter((option) => !option.disabled)
   const choices = options
     .slice(0, ASSISTANT_SETTINGS.maxChoices)

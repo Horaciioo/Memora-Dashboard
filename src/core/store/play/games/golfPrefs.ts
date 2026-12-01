@@ -10,7 +10,7 @@ import { persist } from 'zustand/middleware'
  * @property {boolean} hasTrails - Ball trails drawn
  * @property {boolean} hasMist - Mist under the course
  * @property {boolean} hasSpecks - Floating specks
- * @property {boolean} isLight - Lighter drawing, forced
+ * @property {boolean} isLight - Lighter drawing
  */
 
 export interface GolfPrefs {

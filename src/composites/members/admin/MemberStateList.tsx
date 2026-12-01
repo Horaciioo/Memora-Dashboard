@@ -15,7 +15,7 @@ interface StateLine {
   key: string
   tone: StateTone
   icon: keyof typeof ICONS
-  // Before, emphasis, after
+  // Before
   words: readonly [string, string, string]
   date?: string
 }

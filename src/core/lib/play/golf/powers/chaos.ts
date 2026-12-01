@@ -16,7 +16,7 @@ const CLEARANCE = {
   orb: 1.1,
 }
 
-// Chaos holes, compiled once
+// Chaos holes
 const chaotic = new WeakMap<GolfHole, GolfHole>()
 
 /**
@@ -29,7 +29,7 @@ export const isChaos = (settings: Pick<GolfGameSettings, 'mode'>): boolean =>
   settings.mode === GolfModes.Chaos
 
 /**
- * Weight of a malus in an orb draw
+ * Malus weight in orb draw
  * @param {Pick<GolfGameSettings, 'mode'>} settings - Game settings
  * @return {number} - Multiplier
  */
@@ -47,9 +47,9 @@ export const handSize = (settings: Pick<GolfGameSettings, 'mode'>): number =>
   isChaos(settings) ? GOLF_SETTINGS.chaos.hand : GOLF_SETTINGS.hand
 
 /**
- * Random source that gives the same run everywhere
+ * Random source same run everywhere
  * @param {number} seed - Start
- * @return {() => number} - Random in [0, 1[
+ * @return {() => number} - Random in zero to one
  */
 
 const seeded = (seed: number): (() => number) => {
@@ -65,7 +65,7 @@ const seeded = (seed: number): (() => number) => {
 }
 
 /**
- * Distance from a point to a wall
+ * Distance from point to wall
  * @param {GolfWall} wall - Wall
  * @param {number} x - Point x
  * @param {number} z - Point z
@@ -82,7 +82,7 @@ const wallGap = (wall: GolfWall, x: number, z: number): number => {
 }
 
 /**
- * Spot free of every wall, block & fixture
+ * Spot free of every wall
  * @param {GolfHole} hole - Hole
  * @param {GolfPoint[]} taken - Orbs already standing
  * @param {GolfPoint} spot - Spot asked
@@ -114,7 +114,7 @@ const isFree = (hole: GolfHole, taken: GolfPoint[], [x, z]: GolfPoint): boolean 
 }
 
 /**
- * Orbs of a hole, the drawn ones & the extras on free spots
+ * Orbs of a hole
  * @param {GolfHole} hole - Hole
  * @return {GolfPoint[]} - Orb spots
  */
@@ -123,7 +123,7 @@ export const chaosOrbs = (hole: GolfHole): GolfPoint[] => {
   const orbs = [...hole.orbs]
   const wanted = hole.orbs.length * GOLF_SETTINGS.chaos.orbs
   const { x0, x1, z0, z1 } = hole.bounds
-  // Same seed for the server & every screen
+  // Same seed for server & screens
   const random = seeded(Math.round(hole.cup[0] * 100) * 7919 + Math.round(hole.cup[1] * 100))
 
   while (orbs.length < wanted) {
@@ -132,7 +132,7 @@ export const chaosOrbs = (hole: GolfHole): GolfPoint[] => {
       const spot: GolfPoint = [x0 + random() * (x1 - x0), z0 + random() * (z1 - z0)]
       if (isFree(hole, orbs, spot)) found = spot
     }
-    // Crowded hole keeps the orbs it has
+    // Crowded hole keeps its orbs
     if (!found) break
     orbs.push(found)
   }
@@ -141,7 +141,7 @@ export const chaosOrbs = (hole: GolfHole): GolfPoint[] => {
 }
 
 /**
- * Hole as the format plays it, crowded with orbs in chaos
+ * Hole as the format plays it
  * @param {GolfHoleLayout} layout - Drawn hole
  * @param {Pick<GolfGameSettings, 'mode'>} settings - Game settings
  * @return {GolfHole} - Compiled hole

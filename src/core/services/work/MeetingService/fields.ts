@@ -59,7 +59,7 @@ export const meetingFields = async (
       info: MEETING_FIELD_INFO.youtubers,
       placeholder: MEETING_FIELD_COPY.youtubersEmpty,
       preset: 'default',
-      // The creator the member is viewing leads
+      // Creator viewed by member leads
       options: youtubers.map((option) => ({
         ...option,
         isDefault: option.value === scope?.activeYoutuberId,

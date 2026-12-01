@@ -2,12 +2,12 @@ import { holds } from '@/core/lib/forms/visibility'
 import type { FieldDefinition, FormValues } from '@/types/content/forms'
 import { instantToWall, isInstantText, wallToInstant } from '@/utils/format/time/zone'
 
-// Hours a day gets back once the flag drops
+// Hours a day gets back
 const RESTORED_START = '09:00'
 const RESTORED_END = '10:00'
 
 /**
- * Settle the date fields bound to a flag that just changed: on, their hour is dropped, off, they get a working one back
+ * Settle date fields bound to flag
  * @param {FieldDefinition[]} fields - Field declarations
  * @param {FormValues} after - Values after the change
  * @param {string} changed - Name of the field that changed
@@ -37,7 +37,7 @@ export const settleAllDay = (
 }
 
 /**
- * Tell whether a toggle is forced on by the rule it carries
+ * Tell toggle forced on by rule
  * @param {FieldDefinition} field - Field declaration
  * @param {FormValues} values - Current values
  * @return {boolean} - Rule holds
@@ -48,7 +48,7 @@ export const isLockedOn = (field: FieldDefinition, values: FormValues): boolean 
   holds(field.lockedOnWhen as NonNullable<typeof field.lockedOnWhen>, values)
 
 /**
- * Switch on the toggles a rule forces, then settle what hangs off them
+ * Switch on toggles rule forces
  * @param {FieldDefinition[]} fields - Field declarations
  * @param {FormValues} values - Values after the change
  * @return {FormValues} - Values with the forced toggles on

@@ -12,7 +12,7 @@ interface PlayAdminPlayerProps {
 }
 
 /**
- * Name the browser tab after the player
+ * Name browser tab after player
  * @param {PlayAdminPlayerProps} props - Route context
  * @return {Promise<Metadata>} - Page metadata
  */
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PlayAdminPlayerProps): Promis
 }
 
 /**
- * File of one player: rank card, figures, gestures & journal
+ * Player file rank card & journal
  * @param {PlayAdminPlayerProps} props - Route context
  * @return {Promise<JSX.Element>} - File page
  */

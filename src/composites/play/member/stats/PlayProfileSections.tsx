@@ -9,10 +9,10 @@ import { PLAY_PROFILE } from '@/declarations/ui/variants'
 import type { PlaySheetView } from '@/types/games/play/profile'
 
 /**
- * Most played games, records & last games of a player
+ * Most played games
  * @param {Object} props - Sheet
  * @param {PlaySheetView} props.sheet - Player sheet
- * @param {string} [props.playerId] - Another player, none for the viewer
+ * @param {string} [props.playerId] - Another player
  * @return {JSX.Element}
  */
 

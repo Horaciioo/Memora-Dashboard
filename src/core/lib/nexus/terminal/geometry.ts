@@ -41,7 +41,7 @@ const clamp = (value: number, min: number, max: number): number =>
   Math.min(Math.max(value, min), Math.max(min, max))
 
 /**
- * Keep a rectangle inside the viewport & the size limits
+ * Keep rectangle inside viewport
  * @param {Rect} rect - Wanted rectangle
  * @param {Viewport} viewport - Browser window
  * @param {Bounds} bounds - Size limits
@@ -79,7 +79,7 @@ export type Grip = (typeof GRIPS)[number]
  * @param {Grip} grip - Grip held
  * @param {number} dx - Horizontal move
  * @param {number} dy - Vertical move
- * @return {Rect} - Dragged rectangle, before fitting
+ * @return {Rect} - Dragged rectangle
  */
 
 export const resizeRect = (start: Rect, grip: Grip, dx: number, dy: number): Rect => ({

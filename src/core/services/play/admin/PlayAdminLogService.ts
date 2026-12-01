@@ -16,8 +16,8 @@ const ADMIN_EVENTS: number[] = [EVENT_TYPES.ids.PlayAdjusted, EVENT_TYPES.ids.Pl
 const DEFAULT_PERIOD: JournalPeriod = 'week'
 
 /**
- * Where clause of a Play journal query
- * @param {URLSearchParams} params - Query string: q, period, type, player
+ * Where clause of Play journal query
+ * @param {URLSearchParams} params - Query string keys
  * @return {Prisma.ActivityLogWhereInput} - Where clause
  */
 
@@ -44,8 +44,8 @@ const toWhere = (params: URLSearchParams): Prisma.ActivityLogWhereInput => {
 }
 
 /**
- * One page of the Play journal, newest first
- * @param {URLSearchParams} params - Query string: q, period, type, player, page
+ * One page of the Play journal
+ * @param {URLSearchParams} params - Query string keys with page
  * @return {Promise<PlayAdminLogPage>} - Lines & page count
  */
 
@@ -103,7 +103,7 @@ export const readPlayAdminLogStats = async (): Promise<PlayAdminLogStats> => {
 }
 
 /**
- * Latest Play journal lines, newest first
+ * Latest Play journal lines
  * @return {Promise<PlayAdminLog[]>} - First page of lines
  */
 

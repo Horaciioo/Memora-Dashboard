@@ -12,7 +12,7 @@ export interface JudgementPanelProps {
 }
 
 /**
- * The Livecon in force & the sanctions the panel gives the offence
+ * Livecon & offence sanctions
  * @param {JudgementPanelProps} props - Panel
  * @return {JSX.Element}
  */

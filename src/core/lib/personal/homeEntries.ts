@@ -70,7 +70,7 @@ const coordinationEntry = (request: CoordinationRequest): HomeEntry => ({
   },
 })
 
-// An announcement is done in the talk, every other task leads to its page
+// Announcement done in talk
 const taskEntry = (task: HomeTask): HomeEntry => ({
   key: task.key,
   group: task.kind,
@@ -96,7 +96,7 @@ const taskEntry = (task: HomeTask): HomeEntry => ({
 })
 
 /**
- * The home queue, requests first since a teammate waits on them
+ * The home queue
  * @param {HomeWaiting} waiting - Everything waiting on the member
  * @return {HomeEntry[]} - One entry per thing to settle
  */

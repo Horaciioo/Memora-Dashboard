@@ -4,7 +4,6 @@
  */
 
 export const ASSISTANT_ROUTES = {
-  // Recap
   /**
    * Recap path
    * @param [query] - Query options

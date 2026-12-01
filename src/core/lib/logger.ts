@@ -24,13 +24,13 @@ const consoleFacade: LoggerFacade = {
 
 let bound: LoggerFacade = consoleFacade
 
-// Where recent lines are kept for the console
+// Where recent lines kept for console
 let sink: ((level: string, args: unknown[]) => void) | null = null
 
 const keep = (level: string, args: unknown[]): void => sink?.(level, args)
 
 /**
- * Hand recent lines to the console buffer
+ * Recent lines to console buffer
  * @param {(level: string, args: unknown[]) => void} receiver - Buffer writer
  * @return {void}
  */

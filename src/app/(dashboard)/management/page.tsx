@@ -3,7 +3,7 @@ import { requireManagement } from '@/core/wrappers/requireManagement'
 import { MANAGEMENT_PAGES, managementHref } from '@/declarations/management/pages'
 
 /**
- * Not a page of its own, opens the first board the viewer may read
+ * Not a page of its own
  * @return {Promise<never>} - Redirect
  */
 

@@ -27,7 +27,7 @@ import {
 import type { Scenario } from '@/types/organisation/scenario'
 
 /**
- * Everything Memora does to update a candidate
+ * Everything Memora does for candidate
  * @type {Scenario}
  */
 

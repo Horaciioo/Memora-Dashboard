@@ -12,7 +12,7 @@ import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actions/actionCopy'
 import { MODVIEW_COPY, MODVIEW_USER_COPY } from '@/declarations/modview/copy'
 import type { ModActionConfig } from '@/types/live/actions'
 
-// Action waiting for its confirmation or its reason
+// Action waits for confirmation
 interface Asked {
   action: ModActionConfig
   target: ActionTarget
@@ -20,7 +20,7 @@ interface Asked {
 }
 
 /**
- * Run custom actions, asking first when a reason is missing or the action is harsh
+ * Run custom actions
  * @param {ActRunner} onAct - Gesture runner
  * @param {boolean} confirmHarsh - Harsh actions ask first
  * @return {Object} - Runner & the dialog to render

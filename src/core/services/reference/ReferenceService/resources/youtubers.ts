@@ -94,7 +94,7 @@ export const youtubers: ReferenceResource = {
       })
       .catch(rethrow)
 
-    // A creator starts with the declared sanction panel
+    // Creator starts with sanction panel
     for (const panel of SANCTION_PANEL_REGISTRY.keys) {
       if (SANCTION_PANEL_REGISTRY.get(panel).written) await instantiatePanel(row.id, panel)
     }

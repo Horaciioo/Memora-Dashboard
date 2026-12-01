@@ -243,7 +243,6 @@ export const PLAY_ROUTES = {
    */
 
   playGroupMessages: (groupId: string) => `/api/play/group/${groupId}/messages`,
-  // Play players
   /**
    * Play follow path
    * @param id - Entity ID

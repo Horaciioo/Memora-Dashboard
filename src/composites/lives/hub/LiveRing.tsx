@@ -1,7 +1,7 @@
 import { LIVE_HUB_STYLES } from '@/declarations/ui/variants'
 
 /**
- * Steady ring & one slow wave around a portrait on air
+ * Steady ring on air portrait
  * @return {JSX.Element}
  */
 

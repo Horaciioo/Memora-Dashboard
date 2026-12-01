@@ -18,7 +18,7 @@ import { cn } from '@/utils/classnames'
 /**
  * Place in words
  * @param {number | null} place - Place
- * @return {string} - First, second...
+ * @return {string} - First
  */
 
 const placeLabel = (place: number | null): string =>
@@ -27,12 +27,12 @@ const placeLabel = (place: number | null): string =>
     : fillPlayMessage(NAVAL_BOARD_COPY.place, { place: place ?? '-' })
 
 /**
- * Final ranking under confetti, the fanfare or the lament as it opens
+ * Final ranking under confetti
  * @param {Object} props - Result
  * @param {NavalBoardState} props.board - Board
  * @param {number} props.match - Match on screen
  * @param {NavalCaptainView[]} props.captains - Captains
- * @param {number} props.viewer - Seat of the viewer, minus one when watching
+ * @param {number} props.viewer - Seat of the viewer
  * @param {(seat: number) => number} props.sunkBy - Ships sunk by a captain
  * @return {JSX.Element}
  */
@@ -72,7 +72,7 @@ export const NavalResult = ({
     ],
   ]
 
-  // Fanfare or lament once, for those who played
+  // Fanfare or lament once
   useEffect(() => {
     if (viewer < 0) return
     if (isWinner) playNaval('bell')

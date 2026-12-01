@@ -3,7 +3,7 @@ import type { FormValues } from '@/types/content/forms'
 import type { WorkflowPhaseName } from '@/utils/constants/organisation/workflow'
 
 /**
- * Reference pointed at by a work item
+ * Reference a work item points at
  * @typedef {Object} WorkTag
  * @property {string} id - Row identifier
  * @property {string} label - Display label
@@ -79,7 +79,7 @@ export interface CommunicationEntry {
 }
 
 /**
- * Pages holding a late item of the member
+ * Pages holding a late item
  * @typedef {Object} OverdueFlags
  * @property {boolean} projects - A project of theirs is late
  * @property {boolean} tasks - A task of theirs is late

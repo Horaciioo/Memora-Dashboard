@@ -54,7 +54,7 @@ export const castVote = async (
 }
 
 /**
- * Count the round once nobody has anything left to judge
+ * Count round once nothing to judge
  * @param {EngineSession} session - Game
  * @param {string} roundId - Round
  * @return {Promise<boolean>} - Counted by this call
@@ -71,7 +71,7 @@ export const scoreIfJudged = async (session: EngineSession, roundId: string): Pr
 }
 
 /**
- * Count the round, once
+ * Count the round
  * @param {EngineSession} session - Game
  * @param {string} roundId - Round
  * @return {Promise<boolean>} - Counted by this call

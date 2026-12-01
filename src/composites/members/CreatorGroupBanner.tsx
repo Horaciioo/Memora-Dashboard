@@ -12,7 +12,7 @@ export interface CreatorGroupBannerProps {
 }
 
 /**
- * Banner of a creator, the one of a live on air, the only thing shown while its moderators are folded
+ * Banner of a creator
  * @param {string} name - Creator name
  * @param {string | null} [avatarUrl] - Logo
  * @param {string | null} [bannerUrl] - Banner

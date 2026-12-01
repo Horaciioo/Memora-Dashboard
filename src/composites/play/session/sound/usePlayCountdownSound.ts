@@ -7,7 +7,7 @@ import { PLAY_COUNTDOWN_SOUNDS, PLAY_VOLUME } from '@/declarations/play/art/soun
 import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Tick on each number, a start sound when the count ends
+ * Tick on each number
  * @param {number} seconds - Seconds left
  * @param {boolean} isSilent - Game plays its own
  * @param {PlayGameName} game - Game counting
@@ -30,7 +30,7 @@ export const usePlayCountdownSound = (
     if (!isSilent) playSound(PLAY_COUNTDOWN_SOUNDS.tick, playLevelOf(game) * PLAY_VOLUME.tick)
   }, [seconds, isSilent, game])
 
-  // The count leaves the screen after its last number
+  // Count leaves after last number
   useEffect(
     () => () => {
       if (!isSilent && last.current === 1) playSound(PLAY_COUNTDOWN_SOUNDS.go, playLevelOf(game))

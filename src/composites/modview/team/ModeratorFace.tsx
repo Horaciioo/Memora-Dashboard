@@ -8,15 +8,15 @@ import { cn } from '@/utils/classnames'
 
 export interface ModeratorFaceProps {
   name: string
-  // Memora portrait, if any
+  // Memora portrait
   src?: string | null
-  // Platform account, for the others
+  // Platform account
   platformId?: string | null
   className?: string
 }
 
 /**
- * Portrait of who made a gesture, their name on hover or tap
+ * Portrait of who made a gesture
  * @param {ModeratorFaceProps} props - Face props
  * @return {JSX.Element}
  */

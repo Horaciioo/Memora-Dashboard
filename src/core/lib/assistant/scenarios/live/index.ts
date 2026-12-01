@@ -26,7 +26,7 @@ import { LIVE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/l
 import type { Scenario, ScenarioStep } from '@/types/organisation/scenario'
 
 /**
- * The offer from a button: plan, remove or leave
+ * Button offer plan
  * @return {Promise<ScenarioMove>} - Three ways
  */
 

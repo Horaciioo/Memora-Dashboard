@@ -58,7 +58,7 @@ export const PREFERENCES_COPY = {
 } as const
 
 /**
- * Labels of the fields a member owns on their own file
+ * Member own file labels
  * @type {Record<string, string>}
  */
 
