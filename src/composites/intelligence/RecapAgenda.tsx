@@ -14,19 +14,21 @@ export interface RecapAgendaProps {
 }
 
 /**
- * Subjects of the recap beside the chat
+ * Subjects of the recap, or things of a walk, beside the chat
  * @param {(chapter: RecapChapterName) => void} onPick - Opens the sub-talk of a subject
  * @return {JSX.Element | null}
  */
 
 export const RecapAgenda = ({ onPick }: RecapAgendaProps) => {
-  const { chapters, done, current, isPoint } = useRecapAgenda()
+  const { chapters, done, current, isPoint, heading, labels } = useRecapAgenda()
   const CheckGlyph = ICONS.check
   if (chapters.length === 0) return null
 
+  const title = heading ?? INTELLIGENCE_COPY.agendaTitle
+
   return (
-    <aside className={INTELLIGENCE_STYLES.agenda} aria-label={INTELLIGENCE_COPY.agendaTitle}>
-      <h2 className={INTELLIGENCE_STYLES.agendaTitle}>{INTELLIGENCE_COPY.agendaTitle}</h2>
+    <aside className={INTELLIGENCE_STYLES.agenda} aria-label={title}>
+      <h2 className={INTELLIGENCE_STYLES.agendaTitle}>{title}</h2>
       <ul className={INTELLIGENCE_STYLES.agendaList}>
         {chapters.map((chapter) => {
           const isDone = done.includes(chapter)
@@ -37,14 +39,17 @@ export const RecapAgenda = ({ onPick }: RecapAgendaProps) => {
                 type="button"
                 aria-current={current === chapter || undefined}
                 disabled={isPoint}
-                onClick={() => onPick(chapter)}
+                // Only recap subjects are ever clickable
+                onClick={() => onPick(chapter as RecapChapterName)}
                 className={cn(
                   INTELLIGENCE_STYLES.agendaItem,
                   current === chapter && INTELLIGENCE_STYLES.agendaItemCurrent,
                   isDone && INTELLIGENCE_STYLES.agendaItemDone
                 )}
               >
-                <span className="min-w-0 truncate">{RECAP_CHAPTERS[chapter]}</span>
+                <span className="min-w-0 truncate">
+                  {labels[chapter] ?? RECAP_CHAPTERS[chapter as RecapChapterName]}
+                </span>
                 {isDone && (
                   <CheckGlyph className={INTELLIGENCE_STYLES.agendaCheck} aria-hidden="true" />
                 )}

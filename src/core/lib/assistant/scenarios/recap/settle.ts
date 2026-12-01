@@ -130,7 +130,8 @@ export const settleAnswer: ScenarioStep = async ({ data }, answer) => {
 
 export const menu: ScenarioStep = async () => {
   const { chapters, done } = useRecapAgenda.getState()
-  const rest = chapters.filter((chapter) => !done.includes(chapter))
+  // Walk places never reach the recap menu
+  const rest = (chapters as RecapChapterName[]).filter((chapter) => !done.includes(chapter))
   if (rest.length === 0) return { say: [COPY.allDone] }
 
   return {
