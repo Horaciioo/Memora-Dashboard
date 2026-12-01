@@ -23,16 +23,6 @@ export const ERASED_VALUE = {
 } as const
 
 /**
- * Departure announcement task on the home
- * @type {Record<string, string>}
- */
-
-export const DEPARTURE_TASK = {
-  body: 'rounded-[var(--radius-md)] bg-[var(--color-surface-sunken)] px-3 py-2 font-mono text-xs whitespace-pre-wrap',
-  actions: 'flex flex-wrap items-center gap-2',
-} as const
-
-/**
  * Lives a junior accompanied
  * @type {Record<string, string>}
  */

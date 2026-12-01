@@ -142,18 +142,12 @@ export const LIVE_URGENT = {
  */
 
 export const LIVE_COORDINATION = {
-  answer: 'flex flex-col gap-6',
-  infosGroup: 'flex flex-col gap-3',
-  infos: PROPERTY_LABEL,
   label: PROPERTY_LABEL,
   lead: 'text-body font-bold tracking-tight',
   meta: 'text-sm text-[var(--color-ink-subtle)]',
   times: 'grid grid-cols-1 gap-3 sm:grid-cols-2',
   timeField: 'flex flex-col gap-1.5',
   timeLabel: PROPERTY_LABEL,
-  facts: 'flex flex-col gap-3',
-  fact: 'flex items-center gap-3 text-sm font-semibold',
-  factGlyph: 'size-5 shrink-0 text-[var(--color-ink-subtle)]',
   // Seats listed on a live
   // Two per line, a vertical divider between them
   seats: 'grid grid-cols-1 gap-y-4 sm:grid-cols-2',

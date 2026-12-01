@@ -127,10 +127,6 @@ export const DRAWER_ACTIONS = {
   // Filled gestures
   line: 'flex size-11 shrink-0 items-center justify-center gap-2.5 rounded-full text-sm font-bold text-[var(--color-on-brand)] transition-[filter] hover:brightness-90 disabled:pointer-events-none disabled:opacity-60 md:size-auto md:w-full md:rounded-[var(--radius-md)] md:px-4 md:py-3',
   lineLabel: 'hidden md:inline',
-  // No glyph: the label stays, the line keeps its width on a phone
-  linePlain:
-    '!size-auto min-w-0 flex-1 !rounded-[var(--radius-md)] px-4 py-3 md:w-full md:flex-none',
-  lineLabelPlain: 'inline',
   save: 'bg-[var(--color-success)] !text-[var(--color-on-solid)]',
   cancel: 'bg-[var(--color-danger)] !text-[var(--color-on-solid)]',
   neutral: 'bg-[var(--color-hover)] !text-[var(--color-ink)]',
