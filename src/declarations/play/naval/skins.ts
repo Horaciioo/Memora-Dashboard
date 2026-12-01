@@ -5,7 +5,7 @@ import type {
 } from '@/declarations/play/naval/fleets/types'
 
 /**
- * Look of the ships of one sea, built by navalSkinOf
+ * Look of ships in one sea
  * @typedef {Object} NavalSkin
  */
 
@@ -14,7 +14,7 @@ export interface NavalSkin extends NavalFleetColours {
   accent: string
   // Cache key of its paths
   key: string
-  // Theatre fleet, length by ship id
+  // Theatre fleet
   lengths: readonly number[]
   // Class by ship id
   hulls: readonly NavalHull[]
@@ -23,7 +23,7 @@ export interface NavalSkin extends NavalFleetColours {
 }
 
 /**
- * Colours of the water and its marks
+ * Colours of the water & its marks
  * @type {Object}
  */
 

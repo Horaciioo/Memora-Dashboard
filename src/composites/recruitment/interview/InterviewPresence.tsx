@@ -6,7 +6,7 @@ import { PresenceStack } from '@/components/structures/presence/PresenceStack'
 import { useInterviewPresence } from '@/core/hooks/data/recruitment/useInterviewPresence'
 import type { ResolvedQuestion } from '@/core/lib/recruitment/questionnaire'
 import { QUESTIONNAIRE_COPY } from '@/declarations/recruitment/questionnaireCopy'
-import { REALTIME_SETTINGS } from '@/declarations/system/realtime'
+import { REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
 
 export interface InterviewPresenceProps {
   sessionId: string
@@ -17,8 +17,8 @@ export interface InterviewPresenceProps {
 }
 
 /**
- * Recruiters and observers in this interview, a click joins them
- * @param {InterviewPresenceProps} props - Interview and navigation
+ * Recruiters & observers in this interview
+ * @param {InterviewPresenceProps} props - Interview & navigation
  * @return {JSX.Element | null}
  */
 
@@ -29,7 +29,7 @@ export const InterviewPresence = ({
   parts,
   onGo,
 }: InterviewPresenceProps) => {
-  // Part and question in words
+  // Part & question in words
   const labelOf = useCallback(
     (at: number, questionKey: string | null) => {
       if (at === 0) return QUESTIONNAIRE_COPY.presenceIntro

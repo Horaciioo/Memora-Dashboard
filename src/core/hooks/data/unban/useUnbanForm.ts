@@ -10,10 +10,10 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { hasChanged } from '@/core/lib/unban/formDiff'
 import { UNBAN_COPY } from '@/declarations/unban/copy'
 import type { UnbanFormSnapshot } from '@/declarations/unban/form'
-import type { UnbanFormVersionView } from '@/types/unban'
+import type { UnbanFormVersionView } from '@/types/live/unban'
 import { SECOND_MS } from '@/utils/constants/time'
 
-// Quiet time before a change is saved
+// Quiet time before saving
 const SAVE_DELAY_MS = SECOND_MS
 
 interface FormPair {
@@ -27,7 +27,7 @@ export type UnbanSaveState = 'saved' | 'saving' | 'failed'
  * Form being edited
  * @typedef {Object} UnbanFormEditor
  * @property {UnbanFormVersionView | undefined} active - Version served now
- * @property {UnbanFormVersionView[]} versions - Published versions, newest first
+ * @property {UnbanFormVersionView[]} versions - Published versions
  * @property {UnbanFormSnapshot | null} snapshot - Questions as edited
  * @property {boolean} hasDraft - Edits differ from the version served
  * @property {UnbanSaveState} saveState - Where the autosave stands
@@ -52,8 +52,8 @@ export interface UnbanFormEditor {
 }
 
 /**
- * Drive the form tab, every change is saved as the draft after a quiet moment
- * @return {UnbanFormEditor} - State and writes
+ * Drive the form tab
+ * @return {UnbanFormEditor} - State & writes
  */
 
 export const useUnbanForm = (): UnbanFormEditor => {
@@ -75,7 +75,7 @@ export const useUnbanForm = (): UnbanFormEditor => {
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
-  // Edits win over what the server holds
+  // Edits win over server state
   const snapshot = edited ?? pair?.draft?.snapshot ?? pair?.active.snapshot ?? null
   const hasDraft = Boolean(pair && snapshot && hasChanged(pair.active.snapshot, snapshot))
 

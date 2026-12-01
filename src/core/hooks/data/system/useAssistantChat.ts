@@ -21,7 +21,7 @@ import {
 } from '@/declarations/system/security/origin'
 import type { RecapChapter } from '@/core/lib/recap/compose'
 import type { AssistantCall, AssistantProposal } from '@/types/assistant'
-import type { ScenarioCard, ScenarioGroup, ScenarioLink } from '@/types/scenario'
+import type { ScenarioCard, ScenarioGroup, ScenarioLink } from '@/types/organisation/scenario'
 
 /**
  * One line of the conversation
@@ -32,9 +32,9 @@ import type { ScenarioCard, ScenarioGroup, ScenarioLink } from '@/types/scenario
  * @property {AssistantProposal} [proposal] - Answer behind it
  * @property {ScenarioLink} [link] - Page the line points at
  * @property {ScenarioCard} [card] - Person drawn under the line
- * @property {RecapChapter} [recap] - Chapter of the recap drawn under the line
+ * @property {RecapChapter} [recap] - Recap chapter drawn under line
  * @property {string[]} [items] - List drawn under the line
- * @property {string} [topic] - Title of the conversation this turn opens
+ * @property {string} [topic] - Title of conversation turn opens
  */
 
 export interface AssistantTurn {
@@ -47,8 +47,12 @@ export interface AssistantTurn {
   recap?: RecapChapter
   items?: string[]
   groups?: ScenarioGroup[]
-  // Opens a conversation of its own, this is its title
+  // Opens a conversation of its own
   topic?: string
+  // When Memora starts writing it
+  startAt?: number
+  // Read back from history
+  isPast?: boolean
 }
 
 /**
@@ -59,15 +63,17 @@ export interface AssistantTurn {
  * @property {boolean} isBusy - Request in flight
  * @property {(text: string, known?: AssistantProposal | null) => void} start - New sentence
  * @property {(value: string, shown: string) => void} answer - Fill the question
- * @property {(text: string) => void} send - Typed line, answer or new ask
+ * @property {(text: string) => void} send - Typed line answer or ask
  * @property {() => void} confirm - Run the action
- * @property {boolean} canUndo - The last gesture can still be taken back
+ * @property {boolean} canUndo - Last gesture can be undone
  * @property {() => void} undo - Take the last gesture back
  * @property {() => void} reset - Back to search
+ * @property {(lines: Omit<AssistantTurn, 'id'>[]) => void} restore - Reads old lines back
  * @property {ScenarioRunner} scenario - Guided talk Memora leads
  * @property {(id: ScenarioId, entry: string, data?: Record<string, string>) => void} guide - Open a guided talk
  * @property {(href: string) => void} open - Leave for a page
  * @property {boolean} isAnswering - A typed answer is expected
+ * @property {number} writtenAt - When the last line is written
  */
 
 export interface AssistantChat {
@@ -81,10 +87,12 @@ export interface AssistantChat {
   canUndo: boolean
   undo: () => void
   reset: () => void
+  restore: (lines: Omit<AssistantTurn, 'id'>[]) => void
   scenario: ScenarioRunner
   guide: (id: ScenarioId, entry: string, data?: Record<string, string>) => void
   open: (href: string) => void
   isAnswering: boolean
+  writtenAt: number
 }
 
 // Readable failure
@@ -109,11 +117,11 @@ export const useAssistantChat = (onNavigate: (href: string) => void): AssistantC
   const [turns, setTurns] = useState<AssistantTurn[]>([])
   const [pending, setPending] = useState({ text: '', filled: {} as Record<string, string> })
   const [isBusy, setIsBusy] = useState(false)
-  // One key per proposal, reused by retries
+  // One key per proposal
   const writeKey = useRef<string | null>(null)
   // Same frame double clicks
   const inFlight = useRef(false)
-  // Request that takes the last gesture back, for a few seconds
+  // Request taking last gesture back
   const [undoCall, setUndoCall] = useState<AssistantCall | null>(null)
   const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -135,6 +143,9 @@ export const useAssistantChat = (onNavigate: (href: string) => void): AssistantC
     setIsBusy(busy)
   }
 
+  // One line after another
+  const writeFree = useRef(0)
+
   const say = (
     from: AssistantTurn['from'],
     text: string,
@@ -144,11 +155,18 @@ export const useAssistantChat = (onNavigate: (href: string) => void): AssistantC
     recap?: RecapChapter,
     items?: string[],
     groups?: ScenarioGroup[]
-  ) =>
+  ) => {
+    let startAt: number | undefined
+    if (from === 'memora' && text) {
+      startAt = Math.max(Date.now(), writeFree.current + ASSISTANT_SETTINGS.typingLeadMs)
+      writeFree.current = startAt + text.length * ASSISTANT_SETTINGS.typingMsPerChar
+    }
+
     setTurns((lines) => [
       ...lines,
-      { id: lines.length, from, text, proposal, link, card, recap, items, groups },
+      { id: lines.length, from, text, proposal, link, card, recap, items, groups, startAt },
     ])
+  }
 
   const scenario = useAssistantScenario({
     say: (from, text, link, card, recap, items, groups) =>
@@ -158,21 +176,21 @@ export const useAssistantChat = (onNavigate: (href: string) => void): AssistantC
     refresh: () => router.refresh(),
   })
 
-  // Only the last line can be acted on
+  // Last line only actionable
   const current = turns.at(-1)?.proposal ?? null
 
   // An answer lands
   const receive = (proposal: AssistantProposal) => {
     remember(proposal.memory)
 
-    // A talk Memora leads takes over from her first words
+    // Memora-led talk takes over at once
     if (proposal.action?.kind === 'scenario') {
       say('memora', proposal.reply)
       scenario.start(proposal.action.scenario, proposal.action.entry)
       return
     }
 
-    // Written lines come out one by one, the last carries the answers
+    // Lines come out one by one
     if (proposal.action?.kind === 'say' && proposal.action.walk) {
       guide('point', 'walk', { lines: JSON.stringify(proposal.action.lines) })
       return
@@ -219,7 +237,7 @@ export const useAssistantChat = (onNavigate: (href: string) => void): AssistantC
     setPending({ text, filled: {} })
     say('me', text)
 
-    // The recap is told by the talk Memora leads
+    // Recap told by Memora-led talk
     if (isRecapAsk(text)) {
       guide('recap', 'recap')
       return
@@ -252,14 +270,14 @@ export const useAssistantChat = (onNavigate: (href: string) => void): AssistantC
     else start(text)
   }
 
-  // Same route the screens call, signed as Memora's in the journal
+  // Same route the screens call
   const callRoute = (call: AssistantCall, key: string) =>
     apiSend<{ id?: string; title?: string } | null>(call.method, call.path, call.body, {
       [IDEMPOTENCY_HEADER]: key,
       [ASSISTANT_ORIGIN_HEADER]: ASSISTANT_ORIGIN_VALUE,
     })
 
-  // Gestures one by one, each with its own key
+  // Gestures one by one
   const runBatch = async (calls: AssistantCall[], key: string): Promise<string | null> => {
     for (const [index, call] of calls.entries()) {
       try {
@@ -293,7 +311,7 @@ export const useAssistantChat = (onNavigate: (href: string) => void): AssistantC
 
     setBusy(true)
     try {
-      // A series stops at the first refusal
+      // Series stops at first refusal
       if (action.batch.length > 0) {
         const stopped = await runBatch(action.batch, writeKey.current)
         writeKey.current = null
@@ -311,7 +329,7 @@ export const useAssistantChat = (onNavigate: (href: string) => void): AssistantC
       armUndo(action.undo)
       router.refresh()
     } catch (error) {
-      // The key stays, a retry replays
+      // The key stays
       say('memora', failureOf(error), proposal)
     } finally {
       setBusy(false)
@@ -344,7 +362,13 @@ export const useAssistantChat = (onNavigate: (href: string) => void): AssistantC
     setPending({ text: '', filled: {} })
   }
 
-  // Typed words answer a text, a date or a period
+  const restore = (lines: Omit<AssistantTurn, 'id'>[]) => {
+    reset()
+    writeFree.current = 0
+    setTurns(lines.map((line, id) => ({ ...line, id, isPast: true })))
+  }
+
+  // Typed words answer a text
   const kind = scenario.isActive ? scenario.ask?.kind : current?.question?.kind
   const isAnswering =
     kind === 'text' ||
@@ -354,14 +378,20 @@ export const useAssistantChat = (onNavigate: (href: string) => void): AssistantC
     kind === 'date' ||
     kind === 'period'
 
-  // A guided talk opens under what is already said
+  // Guided talk opens under said lines
   const guide = (id: ScenarioId, entry: string, data?: Record<string, string>) => {
     setPending({ text: '', filled: {} })
     scenario.start(id, entry, data)
   }
 
+  const spoken = turns.findLast((turn) => turn.startAt)
+  const writtenAt = spoken?.startAt
+    ? spoken.startAt + spoken.text.length * ASSISTANT_SETTINGS.typingMsPerChar
+    : 0
+
   return {
     turns,
+    writtenAt,
     current,
     isBusy,
     start,
@@ -371,6 +401,7 @@ export const useAssistantChat = (onNavigate: (href: string) => void): AssistantC
     canUndo: undoCall !== null,
     undo: () => void undo(),
     reset,
+    restore,
     scenario,
     guide,
     open: onNavigate,

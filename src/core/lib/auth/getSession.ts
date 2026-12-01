@@ -18,23 +18,23 @@ import { toFavorites } from '@/core/services/preferences/FavoriteService'
 import { toDisplayPreferences } from '@/core/services/preferences/DisplayService'
 import { isRootIdentity } from '@/declarations/access/identity'
 import { isAccessClosed } from '@/core/lib/auth/closed'
-import type { SessionUser } from '@/types/auth'
-import { MemberRoles, MemberStatuses } from '@/utils/constants/hierarchy'
+import type { SessionUser } from '@/types/people/auth'
+import { MemberRoles, MemberStatuses } from '@/utils/constants/access/hierarchy'
 import type { Account, AccountFunction, JobFunction, Youtuber } from '@prisma/client'
 import { DAY_MS } from '@/utils/constants/time'
 
-// Account row a session is built from
+// Account row for session
 type SessionAccount = Account & {
   youtubers: Youtuber[]
   functions: (AccountFunction & { jobFunction: JobFunction })[]
 }
 
-// A session records its use at most once a day
+// Session records use once a day
 const STAMP_INTERVAL_MS = DAY_MS
 
 /**
- * Map an account row to its session shape
- * @param {SessionAccount} account - Account row with its creators and functions
+ * Map account row to session shape
+ * @param {SessionAccount} account - Account row with its creators & functions
  * @return {Promise<SessionUser>} - Session user
  */
 
@@ -43,10 +43,10 @@ export const toSessionUser = async (account: SessionAccount): Promise<SessionUse
   const youtuberIds = account.youtubers.map((youtuber) => youtuber.id)
   const actual = { role: account.role, isRoot, youtuberIds }
 
-  // Overwrites narrowed to a creator only land while that creator is the one being worked on
+  // Creator overwrites while worked on
   const [activeYoutuberId, view] = await Promise.all([readActiveCreator(), readNavigationView()])
 
-  // A lower view swaps the role only
+  // Lower view swaps role only
   const wearing = simulatedRoleOf(view, actual)
   const held = wearing ? { ...account, role: wearing } : account
 
@@ -104,27 +104,27 @@ export const getSession = cache(async (): Promise<SessionUser | null> => {
   })
   if (!session || session.expiresAt < new Date()) return null
 
-  // A member who left or froze keeps no access
+  // Frozen member has no access
   if (isAccessClosed(session.account)) return null
 
-  // Collections fixed in code sit in the database before anything reads them
+  // Fixed collections sit in database first
   await syncReferenceLibrary().catch((error: unknown) =>
     logger.error('[reference] library sync failed', error)
   )
 
-  // The stamp only moves once a day
+  // Stamp moves once a day
   if (session.lastUsedAt < new Date(Date.now() - STAMP_INTERVAL_MS)) {
     void touchSession(token).catch(() => undefined)
   }
 
-  // Clock times read in the member zone
+  // Clock times read in member zone
   holdRequestZone(session.account.timezone)
 
   return toSessionUser(session.account)
 })
 
 /**
- * Check a session token against the database
+ * Check session token in database
  * @param {string} token - Session cookie value
  * @return {Promise<boolean>} - Token still opens a session
  */

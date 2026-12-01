@@ -11,19 +11,23 @@ import { scopedWhere } from '@/core/services/auth/ScopeService'
 import { projectVisibility } from '@/core/services/work/visibility'
 import type { WorkViewer } from '@/core/services/work/visibility'
 import { MEMBER_COPY } from '@/declarations/members/copy'
-import type { FieldOption } from '@/types/forms'
-import { GLOBAL_ROLES, GONE_MEMBER_STATUSES, LEADERSHIP_ROLES } from '@/utils/constants/hierarchy'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import { WorkflowPhases } from '@/utils/constants/workflow'
-import type { WorkflowScopeName } from '@/utils/constants/workflow'
+import type { FieldOption } from '@/types/content/forms'
+import {
+  GLOBAL_ROLES,
+  GONE_MEMBER_STATUSES,
+  LEADERSHIP_ROLES,
+} from '@/utils/constants/access/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
+import { WorkflowPhases } from '@/utils/constants/organisation/workflow'
+import type { WorkflowScopeName } from '@/utils/constants/organisation/workflow'
 import type { Prisma } from '@prisma/client'
 import { peopleInScope } from '@/core/services/work/shared/people'
 
 /**
- * Keep the members already seated in a list, whatever their function now
+ * Keep seated members in list
  * @param {FieldOption[]} options - Members holding the function
  * @param {string[]} kept - Members already seated
- * @return {Promise<FieldOption[]>} - Options with the seated ones added, locked against a new pick
+ * @return {Promise<FieldOption[]>} - Options with the seated ones added
  */
 
 export const withSeated = async (
@@ -39,7 +43,7 @@ export const withSeated = async (
     select: { id: true, displayName: true, avatarUrl: true },
   })
 
-  // Seated before they lost the function, only the session itself lets them go
+  // Seated before they lost the function
   return [
     ...options,
     ...rows.map((row) => ({
@@ -52,7 +56,7 @@ export const withSeated = async (
 }
 
 /**
- * Read the default column of one board
+ * Read default column of board
  * @param {WorkflowScopeName} scope - Board scope
  * @return {Promise<string | null>} - State identifier
  */
@@ -66,7 +70,7 @@ export const defaultState = async (scope: WorkflowScopeName): Promise<string | n
 }
 
 /**
- * Read the state options of one board
+ * Read state options of board
  * @param {WorkflowScopeName} scope - Board scope
  * @return {Promise<FieldOption[]>} - Select options
  */
@@ -86,7 +90,7 @@ export const stateOptions = async (scope: WorkflowScopeName): Promise<FieldOptio
 }
 
 /**
- * Read the moderators that can be assigned
+ * Read moderators assignable
  * @param {AccessScope} [scope] - Viewer perimeter
  * @return {Promise<FieldOption[]>} - Select options
  */
@@ -115,12 +119,12 @@ export const memberOptions = async (scope?: AccessScope): Promise<FieldOption[]>
 }
 
 /**
- * Read the members of a creator's team holding a role or a function
+ * Read creator team with role
  * @param {Object} filter - Who qualifies
  * @param {MemberRoleName} [filter.role] - Role held
  * @param {string} [filter.functionName] - Function held
- * @param {string} [filter.youtuberId] - Creator whose team narrows the list, else each option names its creators
- * @param {boolean} [filter.withGlobal] - Employees and administrators qualify too, whatever their creators
+ * @param {string} [filter.youtuberId] - Creator whose team narrows the list
+ * @param {boolean} [filter.withGlobal] - Employees & administrators qualify too
  * @return {Promise<FieldOption[]>} - Select options
  */
 
@@ -168,7 +172,7 @@ export const teamOptions = async ({
 }
 
 /**
- * Read the moderators allowed to lead a team
+ * Read moderators leading team
  * @param {AccessScope} [scope] - Viewer perimeter
  * @return {Promise<FieldOption[]>} - Select options
  */
@@ -252,7 +256,7 @@ export const priorityOptions = async (): Promise<FieldOption[]> => {
 }
 
 /**
- * Read the ongoing or planned projects of a perimeter
+ * Read ongoing or planned projects
  * @param {AccessScope} [scope] - Viewer perimeter
  * @param {WorkViewer} [viewer] - Who reads
  * @return {Promise<FieldOption[]>} - Select options

@@ -1,10 +1,10 @@
 import { JumbleCase, JumbleDefs, JumbleSort } from '@/composites/play/jumble/art/jumbleCase'
-import { GAME_ART_FRAMES } from '@/declarations/play/artFrames'
-import type { GameArtFrame } from '@/declarations/play/artFrames'
+import { GAME_ART_FRAMES } from '@/declarations/play/art/artFrames'
+import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 import { JUMBLE_BANNER } from '@/declarations/play/jumble/banner'
 
 /**
- * Game card of Jumble, the composing stick still in a muddle
+ * Game card of Jumble
  * @param {object} props - Frame
  * @return {JSX.Element}
  */

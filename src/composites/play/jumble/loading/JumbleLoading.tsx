@@ -6,8 +6,8 @@ import type { PlayLoadingProps } from '@/composites/play/loading/PlayLoadingScre
 import { JUMBLE_LOADING_TIPS } from '@/declarations/play/jumble/loadingTips'
 
 /**
- * Jumble loading: its scene and its tips on the shared frame
- * @param {PlayLoadingProps} props - Placement and progress
+ * Jumble loading shared frame
+ * @param {PlayLoadingProps} props - Placement & progress
  * @return {JSX.Element}
  */
 

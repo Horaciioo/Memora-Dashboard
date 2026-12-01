@@ -7,12 +7,12 @@ import Link from '@/components/elements/navigation/AppLink'
 import { usePageTree } from '@/core/hooks/data/pages'
 import { ROUTES } from '@/declarations/navigation'
 import { PAGE_EDITOR_COPY, PAGES_COPY } from '@/declarations/pages/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PAGE_BLOCK_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Link card to a child page, closed pages stay unnamed
+ * Link card to a child page
  * @param {ReactNodeViewProps} props - Node view props
  * @return {JSX.Element}
  */

@@ -12,17 +12,17 @@ import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
 import { INTEGRATION_LINK_FIELD_COPY } from '@/declarations/onboarding/copy'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import { INTEGRATION_LINK_KIND_REGISTRY } from '@/declarations/onboarding/registries'
-import type { FieldDefinition, FormValues } from '@/types/forms'
-import type { IntegrationLinkView } from '@/types/onboarding'
-import { IntegrationLinkKinds } from '@/utils/constants/integration'
-import type { IntegrationLinkKindName } from '@/utils/constants/integration'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
+import type { IntegrationLinkView } from '@/types/people/onboarding'
+import { IntegrationLinkKinds } from '@/utils/constants/platform/integration'
+import type { IntegrationLinkKindName } from '@/utils/constants/platform/integration'
 import { DAY_MS } from '@/utils/constants/time'
 
 // Entropy of a public token
 const TOKEN_BYTES = 24
 
 /**
- * Map a link row to its display shape
+ * Map link row to display shape
  * @param {Object} row - Link row
  * @return {IntegrationLinkView} - Display link
  */
@@ -45,7 +45,7 @@ export const toLinkView = (row: {
 })
 
 /**
- * Read the link a campaign hands out
+ * Read campaign link
  * @param {string} recruitmentSessionId - Campaign identifier
  * @return {Promise<IntegrationLinkView | null>} - Emitted link
  */
@@ -59,7 +59,7 @@ export const readLink = async (
 }
 
 /**
- * Declarations of the emission form. The creator
+ * Emission form declarations
  * @return {FieldDefinition[]} - Field declarations
  */
 
@@ -98,7 +98,7 @@ export const linkFields = (): FieldDefinition[] => [
 ]
 
 /**
- * Hand out the link of a campaign
+ * Hand out campaign link
  * @param {string} recruitmentSessionId - Campaign identifier
  * @param {FormValues} values - Parsed body
  * @param {AccessScope} scope - Creator perimeter
@@ -147,7 +147,7 @@ export const emitLink = async (
     throw conflict(RECRUITMENT_COPY.closeFailed.replace('{names}', failed.join(', ')))
   }
 
-  // The step that hands out the form is cleared by the act of handing it out
+  // Form handout step cleared by act
   await prisma.recruitmentStep.updateMany({
     where: { sessionId: recruitmentSessionId, emitsInvite: true, doneAt: null },
     data: { doneAt: new Date() },

@@ -11,10 +11,11 @@ import { GUIDE_KEYS, TOUR_COURSE_ID } from '@/declarations/academy/welcome'
 import { ROUTES } from '@/declarations/navigation'
 import { tradeOfFunction } from '@/declarations/reference/fixed'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
-import type { SessionUser } from '@/types/auth'
-import type { CourseCard, CourseProgress } from '@/types/academy'
-import { AcademyJuniorStatuses, TrainingStatuses } from '@/utils/constants/hierarchy'
-import type { AcademyStageName, TrainingStatusName } from '@/utils/constants/hierarchy'
+import type { SessionUser } from '@/types/people/auth'
+import type { CourseCard, CourseProgress } from '@/types/training/courses'
+import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
+import { TrainingStatuses } from '@/utils/constants/training/courses'
+import type { AcademyStageName, TrainingStatusName } from '@/utils/constants/access/hierarchy'
 import {
   PRACTICE_STAGES,
   syncCurriculum,
@@ -36,7 +37,7 @@ const tradesOf = async (functionIds: string[]): Promise<Set<string>> => {
 }
 
 /**
- * Tell whether a course is meant for a member
+ * Tell course meant for member
  * @param {Course} course - Course
  * @param {Set<string>} trades - Trades of the member
  * @param {boolean} seesAll - Encadrement preview
@@ -47,7 +48,7 @@ const concerns = (course: Course, trades: Set<string>, seesAll: boolean): boolea
   seesAll || course.functions.length === 0 || course.functions.some((name) => trades.has(name))
 
 /**
- * The first visit as a course: done by walking the pages, never opened
+ * First visit as course
  * @param {boolean} isDone - Visit finished
  * @return {CourseCard} - Card
  */
@@ -73,8 +74,8 @@ const tourCard = (isDone: boolean): CourseCard => ({
  * @typedef {Object} CourseSubject
  * @property {string} accountId - Member whose records are read
  * @property {string[]} functionIds - Functions they hold
- * @property {boolean} seesAll - Encadrement preview, nothing is hidden
- * @property {AcademyStageName | null} stage - Stage of their PIM, none outside one
+ * @property {boolean} seesAll - Encadrement preview
+ * @property {AcademyStageName | null} stage - Stage of their PIM
  */
 
 export interface CourseSubject {
@@ -85,9 +86,9 @@ export interface CourseSubject {
 }
 
 /**
- * Build the catalogue of one member: the courses of their trade and the shared ones
+ * Build member catalogue of courses
  * @param {CourseSubject} subject - Member read
- * @return {Promise<CourseCard[]>} - Courses, without the first visit
+ * @return {Promise<CourseCard[]>} - Courses
  */
 
 const buildCourses = async (subject: CourseSubject): Promise<CourseCard[]> => {
@@ -154,7 +155,7 @@ const buildCourses = async (subject: CourseSubject): Promise<CourseCard[]> => {
 }
 
 /**
- * Read the catalogue a member follows: the courses of the trade their session trains for and the shared ones
+ * Read courses member follows
  * @param {SessionUser} viewer - Signed-in member
  * @return {Promise<CourseCard[]>} - Courses
  */
@@ -180,10 +181,10 @@ export const listCourses = async (viewer: SessionUser): Promise<CourseCard[]> =>
 }
 
 /**
- * Read the catalogue of a junior, as they would see it
+ * Read the catalogue of a junior
  * @param {string} juniorId - Junior seat
  * @param {AcademyScope} scope - Visibility fragment
- * @return {Promise<CourseCard[]>} - Courses, locked ones hidden behind their period
+ * @return {Promise<CourseCard[]>} - Courses
  */
 
 export const juniorCourses = async (
@@ -209,7 +210,7 @@ export const juniorCourses = async (
 }
 
 /**
- * Address of a course when the member may open it
+ * Course address when member opens
  * @param {SessionUser} viewer - Signed-in member
  * @param {string} key - Course key
  * @return {Promise<string | null>} - Reader address
@@ -224,7 +225,7 @@ export const courseHrefFor = async (viewer: SessionUser, key: string): Promise<s
 }
 
 /**
- * Read one course with the member's progress on it
+ * Course with member progress
  * @param {string} trainingId - Training identifier
  * @param {SessionUser} viewer - Signed-in member
  * @return {Promise<{ card: CourseCard, course: Course, progress: CourseProgress }>} - Course

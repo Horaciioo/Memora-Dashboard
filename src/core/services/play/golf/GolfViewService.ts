@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { after } from '@/core/lib/play/clock'
+import { after } from '@/core/lib/play/visuals/clock'
 import {
   activePowers,
   cardTotal,
@@ -17,12 +17,12 @@ import { effectsOf, hazardsOf, orbsOf } from '@/core/services/play/golf/lookups'
 import type { GolfTrack } from '@/core/services/play/golf/lookups'
 import { GOLF_POWERS } from '@/declarations/play/golf/powers'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import type { EngineSession } from '@/types/play'
-import { GolfPowers } from '@/utils/constants/play'
-import type { GolfPowerName } from '@/utils/constants/play'
+import type { EngineSession } from '@/types/games/play/engine'
+import { GolfPowers } from '@/utils/constants/games/golf'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 /**
- * Feed line kind, aces and teleports told apart
+ * Feed line kind
  * @param {{ kind: string, strokes: number | null, power: string | null }} move - Move
  * @return {string} - Kind
  */
@@ -34,7 +34,7 @@ const feedKindOf = (move: { kind: string; strokes: number | null; power: string 
 }
 
 /**
- * Course and balls of a game
+ * Course & balls of a game
  * @param {EngineSession} session - Game
  * @param {Date} now - Clock
  * @return {Promise<object>} - Course board
@@ -71,7 +71,7 @@ const courseBoard = async (session: EngineSession, now: Date) => {
     rev: game?.rev ?? 0,
     orbs: orbsOf(game?.orbs ?? []),
     hazards,
-    // Whole course frozen, every slab drawn iced
+    // Whole course frozen
     isIced: isIced(hazards, at),
     players: players.map((player) => ({
       accountId: player.accountId,
@@ -92,7 +92,7 @@ const courseBoard = async (session: EngineSession, now: Date) => {
 }
 
 /**
- * Board a bot reads, no tracks
+ * Board a bot reads
  * @param {EngineSession} session - Game
  * @return {Promise<object>} - Course board
  */
@@ -157,7 +157,7 @@ export const golfView = async (session: EngineSession) => {
       accountId: move.accountId,
       at: move.createdAt,
       hole: move.hole,
-      // Key for the power sound, none on a teleport line
+      // Key for the power sound
       power:
         move.power && GOLF_POWERS.has(move.power) && feedKindOf(move) === 'POWER'
           ? move.power

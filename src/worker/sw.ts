@@ -21,7 +21,7 @@ type PushChange = ExtendableEvent & {
   oldSubscription?: PushSubscription | null
 }
 
-// Settings handed over by the page through the script address
+// Settings handed over by the page
 const params = new URL(self.location.href).searchParams
 const version = params.get(WORKER_PARAMS.version) ?? ''
 const offlineUrl = params.get(WORKER_PARAMS.offline)
@@ -34,7 +34,7 @@ const ASSET_CACHE = `${WORKER_CACHES.assets}${version}`
 const ASSET_PATTERN = new RegExp(`${WORKER_ASSET_PREFIX}[^"'\\s)]+`, 'g')
 
 /**
- * Keep the fallback page and the files it needs
+ * Fallback page & its files
  * @return {Promise<void>} - Stored
  */
 
@@ -47,7 +47,7 @@ const storeShell = async (): Promise<void> => {
 
   await shell.put(offlineUrl, page.clone())
 
-  // Its styles and scripts
+  // Its styles & scripts
   if (!isCaching) return
   const assets = [...new Set((await page.text()).match(ASSET_PATTERN) ?? [])]
   const store = await caches.open(ASSET_CACHE)
@@ -79,14 +79,14 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     Promise.all([
       dropStaleCaches(),
-      // The page request starts while the worker boots
+      // Page request starts while worker boots
       self.registration.navigationPreload?.enable(),
       self.clients.claim(),
     ])
   )
 })
 
-// The page asks the waiting version to take over
+// Waiting version takes over
 self.addEventListener('message', (event) => {
   if (event.data === WORKER_MESSAGES.skipWaiting) void self.skipWaiting()
 })
@@ -111,7 +111,7 @@ const navigate = async (event: FetchEvent): Promise<Response> => {
 }
 
 /**
- * Content-hashed file from the cache, stored on first sight
+ * Content-hashed file from the cache
  * @param {Request} request - Asset request
  * @return {Promise<Response>} - Asset
  */
@@ -133,7 +133,7 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') return event.respondWith(navigate(event))
 
-  // Only immutable build output is kept, never a page or an API answer
+  // Only immutable build output is kept
   const url = new URL(request.url)
   if (
     isCaching &&
@@ -159,7 +159,7 @@ const readPayload = (event: PushEvent): PushPayload | null => {
 }
 
 /**
- * Draw one push as a system notification
+ * Push shown as system notification
  * @param {PushEvent} event - Push
  * @return {Promise<void>} - Shown
  */
@@ -192,13 +192,13 @@ self.addEventListener('push', (event) => {
 })
 
 /**
- * Open the page a notification points at
+ * Page a notification points at
  * @param {PushPayload | null} payload - Clicked push
  * @return {Promise<void>} - Opened
  */
 
 const openFrom = async (payload: PushPayload | null): Promise<void> => {
-  // Runs beside the opening, the tap expires
+  // Runs beside the opening
   const settled = payload?.readUrl
     ? fetch(payload.readUrl, {
         method: 'PATCH',
@@ -218,7 +218,7 @@ const openFrom = async (payload: PushPayload | null): Promise<void> => {
     return
   }
 
-  // The page routes itself, its state stays
+  // The page routes itself
   open.postMessage({ type: WORKER_MESSAGES.opened, url, notificationId: payload?.notificationId })
   await Promise.all([open.focus(), settled])
 }

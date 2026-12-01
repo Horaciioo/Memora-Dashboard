@@ -2,7 +2,7 @@ import { Button } from '@/components/elements/actions/Button'
 import { EXERCISE_ORDER, EXERCISES } from '@/declarations/recruitment/exercises'
 import { EXERCISE_COPY } from '@/declarations/recruitment/exerciseCopy'
 import type { ExerciseKey } from '@/declarations/recruitment/questionnaire'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { EXERCISE_STYLES } from '@/declarations/ui/variants'
 
 export interface ExercisePickerProps {
@@ -14,7 +14,7 @@ export interface ExercisePickerProps {
 }
 
 /**
- * The exercises on offer, plus a draw
+ * The exercises on offer
  * @param {ExercisePickerProps} props - Component props
  * @return {JSX.Element}
  */

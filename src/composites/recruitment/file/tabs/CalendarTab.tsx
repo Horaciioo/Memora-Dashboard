@@ -17,15 +17,20 @@ import { useRecruitmentAnnouncement } from '@/core/hooks/data/recruitment/useRec
 import { useDiscordIdentifiers } from '@/core/hooks/data/recruitment/useDiscordIdentifiers'
 import { identifierEntries, waitingRoleToken } from '@/core/lib/discord/identifiers'
 import { genericAnnouncement } from '@/core/lib/recruitment/announcement'
-import { openingRange, planRange, rangeEnd, shiftRange } from '@/core/lib/recruitment/rangePlanning'
+import {
+  openingRange,
+  planRange,
+  rangeEnd,
+  shiftRange,
+} from '@/core/lib/recruitment/interviews/rangePlanning'
 import { PLANNING_COPY, RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { INTERVIEW_AGENDA, SECTION_STYLES } from '@/declarations/ui/variants'
-import type { FormValues } from '@/types/forms'
-import { toDisplay } from '@/utils/format/discord'
+import type { FormValues } from '@/types/content/forms'
+import { toDisplay } from '@/utils/format/domains/discord'
 
 /**
- * Calendar of the session: the period asked, ready to post on Discord
+ * Session calendar period asked
  * @return {JSX.Element}
  */
 
@@ -45,7 +50,7 @@ export const CalendarTab = () => {
     [file.candidates, range]
   )
   const entries = useMemo(() => identifierEntries(identifiers), [identifiers])
-  // The wording already announced reopens as it was posted
+  // Announced wording reopens as posted
   const [draft, setDraft] = useState<string | null>(() =>
     detail.summary.announcement ? toDisplay(detail.summary.announcement, entries) : null
   )

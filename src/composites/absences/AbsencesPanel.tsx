@@ -7,22 +7,22 @@ import { FloatingAdd } from '@/composites/search/assistant/FloatingAdd'
 import { ASSISTANT_OFFERS } from '@/declarations/assistant/offers'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
-import { PageOptions, type PageOption } from '@/components/structures/page/PageOptions'
+import { PageOptions, type PageOption } from '@/components/structures/page/header/PageOptions'
 import { AbsenceWizard } from '@/composites/absences/AbsenceWizard'
 import { AbsenceList } from '@/composites/absences/AbsenceList'
 import { useAbsences } from '@/core/hooks/data/people/useAbsences'
 import { ABSENCE_COPY } from '@/declarations/absences/copy'
 import { ABSENCE_DEMO_SCRIPT } from '@/declarations/absences/demo'
 import { TOUR_BEACONS } from '@/declarations/tour/beacons'
-import { beaconProps } from '@/declarations/ui/beacons'
+import { beaconProps } from '@/declarations/ui/decor/beacons'
 import { ACTION_COPY, PAGE_OPTIONS_COPY } from '@/declarations/ui/copy'
 import { ABSENCE_PAGE } from '@/declarations/ui/variants'
 import { useTour } from '@/managers/front-end/TourManager'
-import type { FieldDefinition } from '@/types/forms'
-import type { MemberAbsence } from '@/types/members'
-import { AbsenceStatuses } from '@/utils/constants/workflow'
-import { hasStarted, isFinishedAbsence } from '@/utils/format/absences'
-import { toDayKey } from '@/utils/format/calendar'
+import type { FieldDefinition } from '@/types/content/forms'
+import type { MemberAbsence } from '@/types/people/members'
+import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
+import { hasStarted, isFinishedAbsence } from '@/utils/format/domains/absences'
+import { toDayKey } from '@/utils/format/domains/calendar'
 import { startOfDay } from '@/utils/format/time/days'
 
 // The example declaration saves nothing
@@ -38,7 +38,7 @@ export interface AbsencesPanelProps {
 }
 
 /**
- * Own absences: declared from a calendar on top, listed below
+ * Own absences calendar top
  * @param {AbsencesPanelProps} props - Own requests
  * @return {JSX.Element}
  */
@@ -97,7 +97,7 @@ export const AbsencesPanel = ({ mine, thresholdDays, canCreate }: AbsencesPanelP
     [absences]
   )
 
-  // The first visit shows how it is done
+  // First visit shows how
   if (scene === 'absence') {
     return (
       <div className={ABSENCE_PAGE.page}>

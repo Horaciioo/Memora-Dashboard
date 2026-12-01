@@ -3,18 +3,18 @@
 import type { PointerEvent } from 'react'
 import { PixelArt } from '@/components/elements/display/PixelArt'
 import Link from '@/components/elements/navigation/AppLink'
-import { pixelWordRows } from '@/core/lib/play/pixelWord'
+import { pixelWordRows } from '@/core/lib/play/words/pixelWord'
 import { ROUTES } from '@/declarations/navigation'
-import { PLAY_HUB_COPY } from '@/declarations/play/hub'
+import { PLAY_HUB_COPY } from '@/declarations/play/hubs/hub'
 import { PLAY_HOME_COPY } from '@/declarations/play'
-import { PIXEL_BRAIN } from '@/declarations/play/pixelArt'
-import { railIcon } from '@/declarations/ui/railIcons'
+import { PIXEL_BRAIN } from '@/declarations/play/art/pixelArt'
+import { railIcon } from '@/declarations/ui/glyphs/railIcons'
 import { PLAY_NOTICE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 const PlayIcon = railIcon('play')
 
-// Wordmark rows, built once
+// Wordmark rows
 const WORD = pixelWordRows(PLAY_HOME_COPY.brand.toUpperCase())
 
 const CELL = 8
@@ -22,7 +22,7 @@ const BURST = 4
 const SPREAD = 4
 
 /**
- * Drop a burst of squares around the pointer, snapped to the grid
+ * Burst of squares at pointer
  * @param {PointerEvent<HTMLAnchorElement>} event - Pointer move
  */
 
@@ -46,9 +46,9 @@ const sparkle = (event: PointerEvent<HTMLAnchorElement>) => {
 }
 
 /**
- * Sunset box under the shortcuts, always on, leads to Play
+ * Sunset box under the shortcuts
  * @param {Object} props - Box
- * @param {boolean} [props.isCompact] - Folded rail, glyph only
+ * @param {boolean} [props.isCompact] - Folded rail
  * @return {JSX.Element}
  */
 

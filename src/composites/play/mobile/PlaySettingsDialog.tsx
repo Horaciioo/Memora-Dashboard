@@ -10,7 +10,7 @@ import { PLAY_HUB, PLAY_LEAVE_UI } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Game settings window: sound, animations, game options
+ * Game settings sound & animations
  * @param {Object} props - Window
  * @param {string} props.gameSlug - Game played
  * @param {() => void} props.onClose - Close handler
@@ -25,11 +25,11 @@ export const PlaySettingsDialog = ({
   onClose: () => void
 }) => {
   const trapRef = useFocusTrap(true, onClose)
-  // Inside the stage so the browser full screen keeps showing it
+  // Inside stage so full screen shows
   const host = document.querySelector('[data-play-stage]') ?? document.body
 
   return createPortal(
-    // Portaled out of the menu: a press here never folds it
+    // Portaled press never folds menu
     <div className={cn(PLAY_HUB.sheet, 'z-[60]')} data-floating-layer>
       <div className={PLAY_HUB.sheetScrim} onMouseDown={onClose} />
       <div

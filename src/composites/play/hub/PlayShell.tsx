@@ -18,29 +18,30 @@ import { PlayLevelNotice } from '@/composites/play/hub/notices/PlayLevelNotice'
 import { PlayTrophyNotice } from '@/composites/play/hub/notices/PlayTrophyNotice'
 import { PlayReward } from '@/composites/play/hub/notices/PlayReward'
 import { PlayOnlineProvider } from '@/composites/play/mobile/PlayOnline'
-import { PlaySlide } from '@/composites/play/mobile/PlaySlide'
-import { PlayTabBar } from '@/composites/play/mobile/PlayTabBar'
-import { PlayTopBar } from '@/composites/play/mobile/PlayTopBar'
+import { PlaySlide } from '@/composites/play/mobile/game/PlaySlide'
+import { PlayTabBar } from '@/composites/play/mobile/navigation/PlayTabBar'
+import { PlayTopBar } from '@/composites/play/mobile/navigation/PlayTopBar'
 import { PlayInviteHost } from '@/composites/play/invites/PlayInviteHost'
 import type { LevelNotice, TrophyNotice } from '@/core/services/play'
-import type { PlayFriendsState, PlayLobbyCard } from '@/types/play'
+import type { PlayFriendsState } from '@/types/games/play/friends'
+import type { PlayLobbyCard } from '@/types/games/play/lobby'
 import { usePlayMotionStore } from '@/core/store/play/playMotion'
 import { PlayCelebration } from '@/composites/play/celebration/PlayCelebration'
-import { usePlayReward } from '@/core/hooks/data/play/usePlayReward'
+import { usePlayReward } from '@/core/hooks/data/play/progress/usePlayReward'
 import { useBareShell } from '@/core/hooks/interaction/layout/useBareShell'
-import { PLAY_TOPICS } from '@/declarations/play/topics'
+import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_SHELL } from '@/declarations/ui/variants'
 
 /**
- * Memora Play room, top bar
+ * Memora Play room
  * @param {Object} props - Room
  * @param {ReactNode} props.children - Play page
  * @param {PlayDockProps} props.dock - Bottom dock data
  * @param {TrophyNotice | null} props.trophyNotice - Trophy back payment to read
  * @param {LevelNotice | null} props.levelNotice - Level ladder change to read
- * @param {PlayFriendsState} props.friends - Friends and requests
- * @param {PlayLobbyCard[]} props.tables - Open and running tables
+ * @param {PlayFriendsState} props.friends - Friends & requests
+ * @param {PlayLobbyCard[]} props.tables - Open & running tables
  * @return {JSX.Element}
  */
 
@@ -63,7 +64,7 @@ export const PlayShell = ({
   const reward = usePlayReward(dock.profile)
   const path = usePathname()
   const isHub = path === ROUTES.play
-  // The administration is a room of its own, sidebar instead of the bar
+  // Administration own room
   const isAdmin = path.startsWith(ROUTES.playAdmin)
   const isLight = usePlayMotionStore((state) => state.isLight)
 

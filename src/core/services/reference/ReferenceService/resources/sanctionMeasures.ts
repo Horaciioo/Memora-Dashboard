@@ -6,8 +6,8 @@ import { FORM_SETTINGS, SANCTION_SETTINGS } from '@/declarations/configurations/
 import { REFERENCE_FIELD_COPY } from '@/declarations/reference/copy'
 import { SANCTION_FIELD_COPY } from '@/declarations/sanctions/copy'
 import { SANCTION_KIND_REGISTRY } from '@/declarations/sanctions/registries'
-import { SanctionKinds } from '@/utils/constants/moderation'
-import type { SanctionKindName } from '@/utils/constants/moderation'
+import { SanctionKinds } from '@/utils/constants/live/moderation'
+import type { SanctionKindName } from '@/utils/constants/live/moderation'
 import {
   accentField,
   applyOrder,

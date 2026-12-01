@@ -7,8 +7,8 @@ export interface LudoView {
 }
 
 /**
- * Board cell to screen point, isometric
- * @param {LudoView} view - Board top corner and cell size
+ * Board cell to screen point
+ * @param {LudoView} view - Board top corner & cell size
  * @param {number} u - Column
  * @param {number} v - Row
  * @return {[number, number]} - Screen point
@@ -20,10 +20,10 @@ export const iso = (view: LudoView, u: number, v: number): [number, number] => [
 ]
 
 /**
- * Colour of one board cell, white track or a coloured home
+ * Colour of one board cell
  * @param {number} u - Column
  * @param {number} v - Row
- * @return {string | null} - Token, null outside the cross
+ * @return {string | null} - Token
  */
 
 const cellColour = (u: number, v: number) => {
@@ -41,8 +41,8 @@ const cellColour = (u: number, v: number) => {
 }
 
 /**
- * Wooden table and the lacquered board with its edge
- * @param {object} props - View, id prefix and table size
+ * Wooden table lacquered board
+ * @param {object} props - View
  * @return {JSX.Element}
  */
 
@@ -143,8 +143,8 @@ export const LudoTable = ({
 }
 
 /**
- * Upright pawn: base, body, head and gloss
- * @param {object} props - Screen point, colour and cell size
+ * Upright pawn parts
+ * @param {object} props - Screen point
  * @return {JSX.Element}
  */
 
@@ -181,7 +181,7 @@ export const LudoPawnArt = ({
   )
 }
 
-// Pip spots of the faces drawn, in face units
+// Pip spots of the faces drawn
 const PIPS: Record<number, [number, number][]> = {
   1: [[0, 0]],
   3: [
@@ -199,8 +199,8 @@ const PIPS: Record<number, [number, number][]> = {
 }
 
 /**
- * Isometric die showing a face of pips on top
- * @param {object} props - Screen point, size and face
+ * Isometric die pips
+ * @param {object} props - Screen point
  * @return {JSX.Element}
  */
 

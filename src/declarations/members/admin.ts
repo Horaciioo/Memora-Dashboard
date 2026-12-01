@@ -1,5 +1,5 @@
 /**
- * Copy of the Admin tab of a moderator file
+ * Copy of moderator Admin tab
  * @type {Record<string, string>}
  */
 

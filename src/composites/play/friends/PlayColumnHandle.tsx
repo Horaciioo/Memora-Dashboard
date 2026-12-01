@@ -5,7 +5,7 @@ import type { KeyboardEvent, PointerEvent } from 'react'
 import { PLAY_HANDLE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Keyboard step, px
+// Keyboard step
 const STEP = 16
 
 export interface PlayColumnHandleProps {
@@ -18,8 +18,8 @@ export interface PlayColumnHandleProps {
 }
 
 /**
- * Drag edge that resizes a column in width
- * @param {PlayColumnHandleProps} props - Edge, bounds, change
+ * Drag edge resizes column
+ * @param {PlayColumnHandleProps} props - Edge
  * @return {JSX.Element}
  */
 
@@ -32,7 +32,7 @@ export const PlayColumnHandle = ({
   onResize,
 }: PlayColumnHandleProps) => {
   const clamp = (value: number) => Math.min(max, Math.max(min, Math.round(value)))
-  // A right edge grows with the pointer, a left edge against it
+  // Right edge grows with pointer
   const sign = edge === 'right' ? 1 : -1
 
   const start = (event: PointerEvent<HTMLDivElement>) => {

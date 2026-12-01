@@ -1,4 +1,4 @@
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_CATALOG } from '@/declarations/ui/variants'
 
 export interface CourseTileInfoProps {
@@ -6,7 +6,7 @@ export interface CourseTileInfoProps {
 }
 
 /**
- * Facts of a course, one per line
+ * Facts of a course
  * @param {CourseTileInfoProps} props - One line per fact
  * @return {JSX.Element}
  */

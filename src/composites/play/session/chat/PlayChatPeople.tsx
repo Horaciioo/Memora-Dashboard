@@ -6,7 +6,7 @@ import { PLAY_CHAT_UI } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Faces of one group, name on hover
+ * Faces of one group
  * @param {Object} props - Group
  * @param {string} props.label - Group name
  * @param {PlayFace[]} props.faces - People
@@ -37,7 +37,7 @@ const FaceGroup = ({ label, faces }: { label: string; faces: PlayFace[] }) => (
 )
 
 /**
- * Strip under the tabs: players, then spectators when some watch
+ * Tabs strip players
  * @param {Object} props - Crowd
  * @param {PlayFace[]} props.players - Seated
  * @param {PlayFace[]} props.spectators - Watching

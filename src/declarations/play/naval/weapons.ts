@@ -5,8 +5,8 @@ import {
   readInteger,
   readNode,
 } from '@/declarations/configurations/readers'
-import { NavalShapes, NavalWeapons } from '@/utils/constants/play'
-import type { NavalShapeName, NavalWeaponName } from '@/utils/constants/play'
+import { NavalShapes, NavalWeapons } from '@/utils/constants/games/naval'
+import type { NavalShapeName, NavalWeaponName } from '@/utils/constants/games/play'
 
 // Raw node
 const weapons = readNode(naval.weapons, 'play/naval.weapons')
@@ -18,7 +18,7 @@ const weapons = readNode(naval.weapons, 'play/naval.weapons')
  * @property {NavalShapeName} shape - Footprint
  * @property {number} reach - Footprint size
  * @property {number} weight - Draw weight
- * @property {boolean} ramps - Drawn more often as a game goes on
+ * @property {boolean} ramps - Drawn more as game runs
  */
 
 export interface NavalWeapon {
@@ -53,7 +53,7 @@ const readWeapon = (name: NavalWeaponName): NavalWeapon => {
 }
 
 /**
- * Weapon catalogue, its order is the wire code
+ * Weapon catalogue
  * @type {NavalWeapon[]}
  */
 

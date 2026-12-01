@@ -5,11 +5,11 @@ import type { NavalTimeline } from '@/core/lib/play/naval/choreography'
 import { isHitCode, NavalCodes } from '@/core/lib/play/naval/state'
 import type { NavalShotView } from '@/core/lib/play/naval/state'
 import { NAVAL_WATER } from '@/declarations/play/naval/skins'
-import { NavalImpacts } from '@/utils/constants/play'
+import { NavalImpacts } from '@/utils/constants/games/naval'
 
-// Foam rings of a splash, their delays
+// Foam rings of a splash
 const RINGS = [0, 0.25]
-// Shock ring reach, in squares
+// Shock ring reach
 const SHOCK_REACH = 1.8
 
 /**
@@ -60,7 +60,7 @@ const paintShock = ({ ctx, cell }: OceanFrame, at: { x: number; y: number }, lif
 }
 
 /**
- * One landing: a splash on a miss, a flash on a hit, a wave for bombs
+ * Landing splash hit or bomb
  * @param {OceanFrame} frame - Frame
  * @param {NavalShotView} cell - Square
  * @param {number} age - Milliseconds since landing

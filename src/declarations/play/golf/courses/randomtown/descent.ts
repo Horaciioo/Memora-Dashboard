@@ -2,13 +2,13 @@ import { slab } from '@/declarations/play/golf/courses/build'
 import { cupField } from '@/declarations/play/golf/courses/randomtown/field'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
-// Slope: top height, length
+// Slope top height
 const TOP = 8.4
 const LENGTH = 14
 const START = 3
 
 /**
- * La Descente verticale: a steep slope behind glass strewn with bumpers
+ * La Descente verticale steep glass slope
  * @return {GolfHoleLayout} - Hole
  */
 

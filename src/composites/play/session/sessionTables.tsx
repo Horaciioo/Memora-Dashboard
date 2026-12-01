@@ -23,7 +23,7 @@ import type { BombBoardView } from '@/composites/play/bomb/types'
 import { GolfBoard } from '@/composites/play/golf/GolfBoard'
 import { GolfFeed } from '@/composites/play/golf/GolfFeed'
 import { LudoBoard } from '@/composites/play/ludo/LudoBoard'
-import { LudoFeed } from '@/composites/play/ludo/LudoFeed'
+import { LudoFeed } from '@/composites/play/ludo/hud/LudoFeed'
 import { NavalBoard } from '@/composites/play/naval/battle/NavalBoard'
 import { NavalFeed } from '@/composites/play/naval/battle/NavalFeed'
 import type { LudoBoardView } from '@/core/lib/play/ludo/state'
@@ -40,11 +40,11 @@ import {
   GLITCH_FEED_COPY,
   JUMBLE_FEED_COPY,
 } from '@/declarations/play'
-import { PlayGames } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * What a running table is drawn from
+ * Running table drawn from
  * @typedef {Object} PlayTableInput
  */
 
@@ -52,17 +52,17 @@ export interface PlayTableInput {
   sessionId: string
   board: unknown
   players: PlayFace[]
-  // Seated once, gone or not
+  // Seated once
   seats: PlayFace[]
   spectators: PlayFace[]
   viewerId: string
   me: { isSeated: boolean; isHost: boolean }
-  // Play management right: inspection tools in the free view
+  // Play inspection tools in free view
   canInspect?: boolean
 }
 
 /**
- * Board and feed of a running game
+ * Board & feed of a running game
  * @typedef {Object} PlayTable
  */
 
@@ -303,7 +303,7 @@ export const PLAY_SESSION_TABLES: Partial<
           isSeated={me.isSeated}
         />
       ),
-      // Client element, keyed in the side column
+      // Client element
       feed: (
         <GolfFeed
           key={sessionId}
@@ -320,7 +320,7 @@ export const PLAY_SESSION_TABLES: Partial<
     return {
       board: (
         <LudoBoard
-          // A new game of a tournament starts from a clean screen
+          // New tournament game clean screen
           key={sessionId}
           sessionId={sessionId}
           board={ludo}

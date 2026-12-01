@@ -1,5 +1,5 @@
 /**
- * Fields of the candidate form left out of the add drawer, edited in the file
+ * Candidate form fields left out
  * @type {readonly string[]}
  */
 

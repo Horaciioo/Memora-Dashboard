@@ -10,7 +10,7 @@ export interface BilanLevelsProps {
 }
 
 /**
- * Rhythm of the team under each Livecon level
+ * Team rhythm per Livecon level
  * @param {LiveInsights['levels']} levels - Rows
  * @return {JSX.Element}
  */

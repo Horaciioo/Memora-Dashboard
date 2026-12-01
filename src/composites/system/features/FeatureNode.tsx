@@ -12,12 +12,12 @@ import {
   FEATURE_KIND_COPY,
   FEATURE_MODE_COPY,
 } from '@/declarations/features/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { FEATURE_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { FeatureRow } from '@/types/features'
+import type { FeatureRow } from '@/types/content/features'
 
-// Segments of the switch, in the order a member loses access
+// Segments of the switch
 const MODE_OPTIONS = (Object.keys(FEATURE_MODE_COPY) as FeatureModeName[]).map((value) => ({
   value,
   label: FEATURE_MODE_COPY[value].label,
@@ -33,11 +33,11 @@ export interface FeatureNodeProps {
 }
 
 /**
- * One feature with its switch, and everything under it
+ * One feature with its switch
  * @param {string} featureKey - Feature key
  * @param {ReadonlyMap<string, FeatureRow>} rows - Rows by key
- * @param {(key: string) => boolean} isShown - Passes the search and the filter
- * @param {boolean} isSearching - A search or filter is active, branches stay open
+ * @param {(key: string) => boolean} isShown - Passes the search & the filter
+ * @param {boolean} isSearching - A search or filter is active
  * @param {boolean} isBusy - A change is on its way
  * @param {(key: string, mode: FeatureModeName, note?: string) => void} onChange - Switch handler
  * @return {JSX.Element | null}
@@ -58,7 +58,7 @@ export const FeatureNode = ({
   const [draft, setDraft] = useState<string | null>(null)
   if (!feature || !row) return null
 
-  // Open by default where a switch away from default hides below
+  // Open by default where away hides
   const isOpen = isSearching || (isFolded === null ? holdsSwitch(featureKey, rows) : !isFolded)
   const hasChildren = childrenOf(featureKey).length > 0
   const Chevron = ICONS.next

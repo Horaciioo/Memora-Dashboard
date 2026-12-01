@@ -1,7 +1,7 @@
 import { grossOf } from '@/core/lib/play/concordat/sim/economy'
 import { modeRules } from '@/core/lib/play/concordat/modes/rules'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatPlayerState, ConcordatState } from '@/types/concordat'
+import type { ConcordatPlayerState, ConcordatState } from '@/types/games/concordat'
 
 /**
  * Shocks may strike this game
@@ -13,7 +13,7 @@ export const eventsOn = (state: ConcordatState): boolean =>
   Boolean(CONCORDAT.features.events) && Boolean(modeRules(state.mode).events)
 
 /**
- * Living nations, the best first by a measure
+ * Living nations
  * @param {ConcordatState} state - Game
  * @param {(player: ConcordatPlayerState) => number} measure - Measure
  * @return {ConcordatPlayerState[]} - Ranked nations

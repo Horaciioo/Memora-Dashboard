@@ -5,14 +5,14 @@ import { create } from 'zustand'
 import { MEDIA } from '@/declarations/ui/responsive'
 
 /**
- * Play stage store, a table always filling the page with its chat laid over it
+ * Play stage store
  * @typedef {Object} PlayStageStore
- * @property {boolean} isScreen - Browser screen taken, window chrome hidden
+ * @property {boolean} isScreen - Browser screen taken
  * @property {boolean} isChatOpen - Chat shown over the table
- * @property {() => void} toggleScreen - Take or hand back the browser screen
+ * @property {() => void} toggleScreen - Take or hand back browser screen
  * @property {() => void} toggleChat - Show or hide the chat
  * @property {(isScreen: boolean) => void} setScreen - Follow the browser
- * @property {() => void} enter - Room opens, chat shown on wide screens
+ * @property {() => void} enter - Room opens with chat on wide
  */
 
 interface PlayStageStore {

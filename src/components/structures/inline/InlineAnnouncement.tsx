@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FocusEvent, KeyboardEvent } from 'react'
 
-import { DiscordMessage } from '@/components/elements/display/DiscordMessage'
+import { DiscordMessage } from '@/components/elements/display/text/DiscordMessage'
 import { DiscordComposer, mentionChoices } from '@/components/elements/forms/DiscordComposer'
-import type { FieldOption } from '@/types/forms'
+import type { FieldOption } from '@/types/content/forms'
 import { cn } from '@/utils/classnames'
 
 export interface InlineAnnouncementProps {
@@ -17,13 +17,13 @@ export interface InlineAnnouncementProps {
   time?: string
   disabled?: boolean
   maxLength?: number
-  // Told whenever the bar opens or closes
+  // Told when bar opens or closes
   onEditingChange?: (editing: boolean) => void
   onCommit: (value: string) => Promise<boolean>
 }
 
 /**
- * Discord message that turns into its own message bar on click
+ * Discord message becomes a bar
  * @param {string} id - Identifier of the bar
  * @param {string} value - Stored markdown
  * @param {FieldOption[]} mentions - Directory of mentions
@@ -53,7 +53,7 @@ export const InlineAnnouncement = ({
   const [draft, setDraft] = useState(value)
   const bar = useRef<HTMLDivElement>(null)
 
-  // The bar takes the caret as it opens
+  // Bar takes caret as it opens
   useEffect(() => {
     if (editing) bar.current?.querySelector('textarea')?.focus()
   }, [editing])

@@ -5,8 +5,8 @@ import { useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 import { BrainMark } from '@/components/elements/display/marks/BrainMark'
-import { AssistantPreviewRow } from '@/composites/search/assistant/AssistantPreviewRow'
-import { AssistantThread } from '@/composites/search/assistant/AssistantThread'
+import { AssistantPreviewRow } from '@/composites/search/assistant/answers/AssistantPreviewRow'
+import { AssistantThread } from '@/composites/search/assistant/chat/AssistantThread'
 import { SearchResults } from '@/composites/search/SearchResults'
 import { useAssistantChat } from '@/core/hooks/data/system/useAssistantChat'
 import { useAssistantPreview } from '@/core/hooks/data/system/useAssistantPreview'
@@ -18,17 +18,17 @@ import { useScrollLock } from '@/core/hooks/interaction/layout/overlay/useScroll
 import { useAssistantStore } from '@/core/store/assistant'
 import { ASSISTANT_COPY } from '@/declarations/assistant/copy'
 import { SEARCH_SETTINGS } from '@/declarations/configurations/settings'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { PALETTE_STYLES } from '@/declarations/ui/variants'
 import { useNexusHandoff, useNexusReady } from '@/managers/front-end/NexusManager'
-import type { SearchHit } from '@/types/search'
+import type { SearchHit } from '@/types/content/search'
 
 export interface CommandPaletteProps {
   onClose: () => void
 }
 
 /**
- * Search and Memora in one overlay
+ * Search & Memora in one overlay
  * @param {() => void} onClose - Dismiss handler
  * @return {JSX.Element | null}
  */
@@ -49,7 +49,7 @@ export const CommandPalette = ({ onClose }: CommandPaletteProps) => {
 
   const chat = useAssistantChat(openHref)
   const handoff = useNexusHandoff()
-  // The console reads it, so neither search nor Memora does
+  // The console reads it
   const isConsole = useNexusReady() && !chat.turns.length && isNexusInput(term)
   const isChat = chat.turns.length > 0
   const preview = useAssistantPreview(isChat || isConsole ? '' : term)
@@ -60,7 +60,7 @@ export const CommandPalette = ({ onClose }: CommandPaletteProps) => {
   const lead = preview.isCommand ? 1 : 0
   const total = hits.length + lead
 
-  // A new term always sends the cursor back to the first row
+  // New term resets cursor to top
   if (pointer.term !== term) setPointer({ term, cursor: 0 })
 
   const cursor = pointer.cursor
@@ -87,14 +87,14 @@ export const CommandPalette = ({ onClose }: CommandPaletteProps) => {
     setTerm('')
   }
 
-  // Enter while talking answers or asks again
+  // Enter answers or asks again
   const submitChat = () => {
     chat.send(term)
     setTerm('')
   }
 
   const onKeyDown = (event: React.KeyboardEvent) => {
-    // Handed over, not run
+    // Handed over
     if (event.key === 'Enter' && isConsole && handoff(term)) {
       event.preventDefault()
       onClose()

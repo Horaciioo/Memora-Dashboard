@@ -1,7 +1,7 @@
 import { BOMB_PRINT } from '@/declarations/play/bomb/art'
 
 /**
- * Halftone patterns and masks of a screen-print sheet
+ * Halftone patterns for screen print
  * @param {object} props - Id prefix
  * @return {JSX.Element}
  */
@@ -38,8 +38,8 @@ export const BombPrintDefs = ({ id }: { id: string }) => (
 )
 
 /**
- * Sunburst of the poster, alternating ink wedges
- * @param {object} props - Centre, reach and wedge count
+ * Sunburst of the poster
+ * @param {object} props - Centre
  * @return {JSX.Element}
  */
 
@@ -71,8 +71,8 @@ export const BombRays = ({
 }
 
 /**
- * The bomb in two inks, the orange plate printed off register
- * @param {object} props - Centre, radius and id prefix
+ * The bomb in two inks
+ * @param {object} props - Centre
  * @return {JSX.Element}
  */
 
@@ -130,8 +130,8 @@ export const BombBody = ({ x, y, r, id }: { x: number; y: number; r: number; id:
 }
 
 /**
- * Syllable stamped in two inks, outline over an offset fill
- * @param {object} props - Place, angle, size and text
+ * Syllable stamped in two inks
+ * @param {object} props - Place
  * @return {JSX.Element}
  */
 

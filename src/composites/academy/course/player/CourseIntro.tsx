@@ -1,7 +1,7 @@
 'use client'
 
 import { Button } from '@/components/elements/actions/Button'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import type {
   Course,

@@ -1,8 +1,12 @@
 import { invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { toggleFavoritePage } from '@/core/services/preferences/FavoriteService'
-import { FAVORITE_COPY, FAVORITE_LABEL_MAX, FAVORITE_PATH } from '@/declarations/ui/favorites'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import {
+  FAVORITE_COPY,
+  FAVORITE_LABEL_MAX,
+  FAVORITE_PATH,
+} from '@/declarations/ui/glyphs/favorites'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 
 export const POST = createProtectedRoute({
   descriptor: { summary: 'Star or unstar a page', tags: ['preferences'] },

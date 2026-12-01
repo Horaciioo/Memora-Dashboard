@@ -3,11 +3,11 @@
 import { useMemo, useState } from 'react'
 
 import { WEEKDAY_LABELS } from '@/declarations/calendar/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PICKER_COPY } from '@/declarations/ui/copy'
 import { ABSENCE_PAGE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { monthGrid, toDayKey } from '@/utils/format/calendar'
+import { monthGrid, toDayKey } from '@/utils/format/domains/calendar'
 import { addMonths, monthLabel, parseDay, startOfMonth } from '@/utils/format/time/days'
 
 // Days of a week
@@ -19,20 +19,20 @@ export interface AbsenceSpan {
 }
 
 export interface AbsenceCalendarProps {
-  // Days picked so far: both once the range is closed
+  // Days picked when range closed
   start: string | null
   end: string | null
   // Absences already declared
   booked: AbsenceSpan[]
   onChange: (start: string | null, end: string | null) => void
-  // Day whose month opens first, today's month when missing
+  // Day whose month opens first
   focusDay?: string
-  // Small cells, for a narrow panel
+  // Small cells
   isCompact?: boolean
 }
 
 /**
- * One month to pick the first and the last day of an absence. The first click opens the range
+ * Month picks first & last day
  * @param {string | null} start - First day picked
  * @param {string | null} end - Last day picked
  * @param {AbsenceSpan[]} booked - Absences already declared

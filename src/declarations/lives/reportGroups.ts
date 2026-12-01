@@ -1,7 +1,7 @@
 import type { ModerationKind } from '@prisma/client'
 
 /**
- * Families of gestures the Bilan charts draw
+ * Gesture families the Bilan charts
  * @type {readonly string[]}
  */
 
@@ -33,7 +33,7 @@ export const GROUP_OF_KIND: Record<ModerationKind, ReportGroup> = {
 }
 
 /**
- * Label and colour of each family
+ * Label & colour of each family
  * @type {Record<ReportGroup, { label: string, colour: string }>}
  */
 

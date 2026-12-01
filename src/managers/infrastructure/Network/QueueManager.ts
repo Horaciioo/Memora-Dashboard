@@ -6,11 +6,11 @@ import RedisClient from 'ioredis'
 import type { Redis } from 'ioredis'
 
 import { OBSERVABILITY } from '@/core/lib/nexus/observe/registry'
-import { recordError } from '@/core/services/system/ErrorEventService'
+import { recordError } from '@/core/services/system/monitoring/ErrorEventService'
 import type Sharding from '@/managers/infrastructure/Core/Sharding'
 import type LoggerManager from '@/managers/infrastructure/Core/LoggerManager'
-import { JOB_REGISTRY } from '@/declarations/system/jobs'
-import type { QueuesConfig } from '@/types/infrastructure'
+import { JOB_REGISTRY } from '@/declarations/system/infrastructure/jobs'
+import type { QueuesConfig } from '@/types/system/infrastructure'
 import type {
   EnqueueJobOptions,
   JobHandler,
@@ -18,7 +18,7 @@ import type {
   JobOverview,
   JobRun,
   JobStats,
-} from '@/types/jobs'
+} from '@/types/system/jobs'
 
 /**
  * Queue manager
@@ -169,7 +169,7 @@ export default class QueueManager {
   }
 
   /**
-   * Keep one recurring job on its cron. BullMQ 6 drives repeats through a job scheduler
+   * Recurring job on its cron
    * @param {JobName} name - Queue name
    * @param {string} pattern - Cron pattern
    * @return {Promise<boolean>} - Schedule is in place
@@ -300,7 +300,7 @@ export default class QueueManager {
   }
 
   /**
-   * Get latest runs and next schedule
+   * Get latest runs & next schedule
    * @param {JobName} name - Queue name
    * @param {number} take - Run count
    * @return {Promise<JobOverview>} - Overview

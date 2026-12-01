@@ -18,7 +18,7 @@ export const GET = createRedirectRoute({
   handler: async ({ params, query }) => {
     const { token } = params
 
-    // A dead link never reaches Discord at all
+    // Dead link never reaches Discord
     await resolveInvite(token)
 
     const handshake = createHandshake()
@@ -31,7 +31,7 @@ export const GET = createRedirectRoute({
       path: ROUTES.home,
     }
 
-    // Tests skip Discord, "as" names the member to play, a made-up one otherwise
+    // Tests skip Discord
     if (SKIPS_DISCORD) {
       const claimId = await claimIdentity(token, devIdentity(query.get('as')))
       cookieStore.set(INTEGRATION_TICKET_COOKIE, packTicket({ token, claimId }), {
@@ -47,7 +47,7 @@ export const GET = createRedirectRoute({
       maxAge: AUTH_SETTINGS.stateTtlSeconds,
     })
 
-    // The ticket tells the shared callback this round trip answers a link
+    // Ticket tells callback link answers
     cookieStore.set(INTEGRATION_TICKET_COOKIE, packTicket({ token }), {
       ...shared,
       maxAge: AUTH_SETTINGS.stateTtlSeconds,

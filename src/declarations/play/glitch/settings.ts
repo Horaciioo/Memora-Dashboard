@@ -5,7 +5,7 @@ import {
   readNode,
   readNumber,
 } from '@/declarations/configurations/readers'
-import { readRange } from '@/declarations/play/settings'
+import { readRange } from '@/declarations/play/shared/range'
 
 // Raw nodes
 const scene = readNode(glitch.scene, 'play/glitch.scene')
@@ -52,14 +52,14 @@ export const GLITCH_SETTINGS = {
     min: 1,
   }),
   lockMs: readInteger(glitch.lockMs, { path: 'play/glitch.lockMs', fallback: 1500, min: 0 }),
-  // Slack around a difference that still counts as a hit, in picture units
+  // Slack for hit difference
   tolerance: readNumber(glitch.tolerance, {
     path: 'play/glitch.tolerance',
     fallback: 2.5,
     min: 0,
     max: 10,
   }),
-  // Least distance between two differences, in picture units
+  // Least distance between two differences
   spread: readNumber(glitch.spread, { path: 'play/glitch.spread', fallback: 19, min: 0, max: 60 }),
   scene: {
     width: readInteger(scene.width, { path: 'play/glitch.scene.width', fallback: 100, min: 40 }),

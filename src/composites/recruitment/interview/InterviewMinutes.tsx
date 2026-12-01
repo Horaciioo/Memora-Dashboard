@@ -1,7 +1,7 @@
 import { totalMinutes } from '@/core/lib/recruitment/questionnaire'
 import type { ResolvedQuestion } from '@/core/lib/recruitment/questionnaire'
 import { QUESTIONNAIRE_COPY } from '@/declarations/recruitment/questionnaireCopy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { INTERVIEW } from '@/declarations/ui/variants'
 import { roughDuration } from '@/utils/format/time/hours'
 

@@ -5,16 +5,16 @@ import { useState } from 'react'
 import { PlayRelationKey } from '@/composites/play/friends/PlayRelationKey'
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { PLAY_FRIENDS_COPY } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_FRIENDS } from '@/declarations/ui/variants'
-import type { PlayFriendsState } from '@/types/play'
+import type { PlayFriendsState } from '@/types/games/play/friends'
 import { cn } from '@/utils/classnames'
 
 // Keys of a request card
 const KEYS = { base: PLAY_FRIENDS.requestKey, main: PLAY_FRIENDS.requestKeyMain }
 
 /**
- * Requests received to answer, then the ones sent
+ * Requests received to answer
  * @param {Pick<PlayFriendsState, 'incoming' | 'outgoing'>} props - Requests
  * @return {JSX.Element | null}
  */

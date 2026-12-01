@@ -1,13 +1,13 @@
 import { DATE_LOCALE, DEFAULT_ZONE } from '@/declarations/ui/dates'
 
-// ISO date and time
+// ISO date & time
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/
 
 /**
- * Text of a value, null when empty
+ * Text of a value
  * @param {unknown} value - Any value
  * @param {string} zone - Time zone
- * @return {string | null} - Text or null for an empty value
+ * @return {string | null} - Text or null for empty value
  */
 
 export const formatValue = (value: unknown, zone: string = DEFAULT_ZONE): string | null => {
@@ -28,7 +28,7 @@ export const formatValue = (value: unknown, zone: string = DEFAULT_ZONE): string
 }
 
 /**
- * Pretty text of a result for the clipboard
+ * Result text for clipboard
  * @param {unknown} value - Result value
  * @return {string} - Text or JSON
  */
@@ -37,7 +37,7 @@ export const copyText = (value: unknown): string =>
   typeof value === 'string' ? value : JSON.stringify(value, null, 2)
 
 /**
- * Value as an object, empty when it is not one
+ * Value as an object
  * @param {unknown} value - Any value
  * @return {Record<string, unknown>} - Object
  */
@@ -48,7 +48,7 @@ export const asRecord = (value: unknown): Record<string, unknown> =>
     : {}
 
 /**
- * Value as rows, objects only
+ * Value as rows
  * @param {unknown} value - Any value
  * @return {Record<string, unknown>[]} - Rows
  */

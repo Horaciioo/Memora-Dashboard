@@ -1,9 +1,9 @@
 'use client'
 
-import { usePlayFriends } from '@/core/hooks/data/play/usePlayFriends'
+import { usePlayFriends } from '@/core/hooks/data/play/social/usePlayFriends'
 import { PLAY_FRIENDS_COPY } from '@/declarations/play'
 import { PLAY_FRIENDS } from '@/declarations/ui/variants'
-import type { PlayRelation } from '@/types/play'
+import type { PlayRelation } from '@/types/games/play/friends'
 
 // Flat keys of the lists
 const FLAT = {
@@ -15,14 +15,14 @@ export interface PlayRelationKeyProps {
   accountId: string
   relation: PlayRelation
   requestId: string | null
-  // Short labels, states written plain
+  // Short labels
   isCompact?: boolean
-  // Look of the keys, flat by default
+  // Look of the keys
   styles?: { base: string; main: string }
 }
 
 /**
- * Keys that move a tie: ask, take back, answer, end
+ * Tie keys ask take answer end
  * @param {PlayRelationKeyProps} props - Tie with a player
  * @return {JSX.Element | null}
  */

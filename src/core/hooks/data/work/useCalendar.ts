@@ -10,18 +10,18 @@ import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
 import { ANNUAL_REVIEW_COPY, CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { entityFeedback } from '@/declarations/ui/copy'
-import type { AttendanceRoster, CalendarEntry } from '@/types/calendar'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import type { AttendanceStatusName } from '@/utils/constants/workflow'
+import type { AttendanceRoster, CalendarEntry } from '@/types/organisation/calendar'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 
-// What a slot gesture hands back: entries changed, open slots that went
+// What slot gesture hands back
 interface SlotResult {
   entries: CalendarEntry[]
   removed: string[]
 }
 
 /**
- * Calendar state and mutations
+ * Calendar state & mutations
  * @typedef {Object} CalendarCollection
  * @property {CalendarEntry[]} entries - Entries of the current window
  * @property {boolean} isSaving - Mutation in flight
@@ -32,10 +32,10 @@ interface SlotResult {
  * @property {(id: string, startsAt: Date) => Promise<void>} move - Drag an entry elsewhere
  * @property {(id: string, endsAt: Date) => Promise<void>} resize - Stretch an entry
  * @property {(id: string) => Promise<void>} remove - Drop an entry
- * @property {(id: string) => Promise<void>} takeSlot - Take an open slot of the annual reviews
- * @property {(id: string) => Promise<void>} clearOpenSlots - Remove the slots of a series nobody took
- * @property {(id: string, accountId: string) => Promise<void>} placeSlot - Place a Moderator on an open slot
- * @property {(id: string, moveTo: string | null) => Promise<void>} cancelSlot - Cancel a taken slot, or move it
+ * @property {(id: string) => Promise<void>} takeSlot - Take open annual review slot
+ * @property {(id: string) => Promise<void>} clearOpenSlots - Remove slots of unclaimed series
+ * @property {(id: string, accountId: string) => Promise<void>} placeSlot - Place moderator on open slot
+ * @property {(id: string, moveTo: string | null) => Promise<void>} cancelSlot - Cancel or move taken slot
  * @property {(ids: string[], values: FormValues) => Promise<boolean>} updateMany - Edit a selection
  * @property {(ids: string[]) => Promise<void>} removeMany - Drop a selection
  * @property {(from: string, to: string) => Promise<void>} load - Pull another window
@@ -73,8 +73,8 @@ export interface CalendarCollection {
 /**
  * Drive the shared calendar
  * @param {CalendarEntry[]} initialEntries - Entries resolved server-side
- * @param {string} [sessionId] - Bounds every window read to one academy session
- * @return {CalendarCollection} - State and mutations
+ * @param {string} [sessionId] - Bounds every read to one session
+ * @return {CalendarCollection} - State & mutations
  */
 
 export const useCalendar = (
@@ -117,7 +117,7 @@ export const useCalendar = (
 
       if (entry) {
         replace(entry)
-        // A model that opens several entries brings them along, with a message
+        // Model opening entries brings them along
         entry.siblings?.forEach(replace)
         if (entry.notice) notify({ tone: 'success', title: entry.notice })
       }
@@ -127,7 +127,7 @@ export const useCalendar = (
     [notify, replace, run]
   )
 
-  // Entries a slot gesture changed, and the open slots it made useless
+  // Entries a slot gesture changed
   const applySlots = useCallback(
     (result: SlotResult | null) => {
       if (!result) return
@@ -193,7 +193,7 @@ export const useCalendar = (
 
       if (entry) {
         replace(entry)
-        // Reshaping a series makes and drops slots with it
+        // Reshaping series makes & drops slots
         entry.siblings?.forEach(replace)
         if (entry.dropped?.length) {
           setEntries((current) => current.filter((row) => !entry.dropped?.includes(row.id)))
@@ -278,7 +278,7 @@ export const useCalendar = (
 
   const load = useCallback(
     async (from: string, to: string) => {
-      // A window read never raises a toast
+      // Window read never raises toast
       const ticket = ++loadTicket.current
       let next: CalendarEntry[] | null
       let writes: number

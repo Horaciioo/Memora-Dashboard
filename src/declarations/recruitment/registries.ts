@@ -3,13 +3,13 @@ import {
   RecruitmentOwners,
   RecruitmentPlatforms,
   RecruitmentStatuses,
-} from '@/utils/constants/recruitment'
-import type { IconName } from '@/declarations/ui/icons'
+} from '@/utils/constants/organisation/recruitment'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import type {
   RecruitmentOwnerName,
   RecruitmentPlatformName,
   RecruitmentStatusName,
-} from '@/utils/constants/recruitment'
+} from '@/utils/constants/organisation/recruitment'
 
 /**
  * Labelled option carrying a colour token
@@ -55,7 +55,7 @@ const PLATFORM_MAP: Record<RecruitmentPlatformName, RecruitmentOption> = {
 export const RECRUITMENT_PLATFORM_REGISTRY = createRegistry(PLATFORM_MAP)
 
 /**
- * Platform a trade is recruited on, Discord when absent
+ * Platform a trade is recruited on
  * @type {Readonly<Record<string, RecruitmentPlatformName>>}
  */
 
@@ -64,7 +64,7 @@ export const PLATFORM_OF_TRADE: Readonly<Record<string, RecruitmentPlatformName>
 }
 
 /**
- * Hours a recruitment opens and closes at, on its first and last day
+ * Hours a recruitment opens & closes at
  * @type {readonly [string, string]}
  */
 

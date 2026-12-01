@@ -1,8 +1,8 @@
 import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
-import type { BoardColumn } from '@/components/structures/data/KanbanBoard'
-import type { WorkflowScopeName } from '@/utils/constants/workflow'
+import type { BoardColumn } from '@/components/structures/data/lists/KanbanBoard'
+import type { WorkflowScopeName } from '@/utils/constants/organisation/workflow'
 
 /**
  * Read the columns of one board
@@ -25,7 +25,7 @@ export const boardColumns = async (scope: WorkflowScopeName): Promise<BoardColum
 }
 
 /**
- * Compute the position of a card dropped inside a column
+ * Compute card position dropped in column
  * @param {Array<{ id: string, position: number }>} cards - Cards already in the column
  * @param {number} index - Drop index
  * @return {number} - New position

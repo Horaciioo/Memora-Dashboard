@@ -2,7 +2,7 @@
 const MINUTE = 60
 
 /**
- * Minutes and seconds of a length
+ * Minutes & seconds of a length
  * @param {number} seconds - Length
  * @return {string} - Clock reading
  */

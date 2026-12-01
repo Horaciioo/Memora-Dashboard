@@ -1,12 +1,12 @@
 import { StopGoCarShape } from '@/composites/play/stopgo/art/StopGoCarShape'
 import { useAnimatedKm } from '@/composites/play/stopgo/board/useAnimatedKm'
 import type { StopGoMark } from '@/composites/play/stopgo/fx/useStopGoFx'
-import { useStopGoAimStore } from '@/core/store/play/stopgoAim'
+import { useStopGoAimStore } from '@/core/store/play/games/stopgoAim'
 import { pointAt } from '@/core/lib/play/stopgo'
 import type { StopGoTrackPlan } from '@/core/lib/play/stopgo'
 import type { StopGoCarColor } from '@/declarations/play/stopgo/art'
 import { STOPGO_BOARD_COPY } from '@/declarations/play/stopgo/track'
-import { initialsOf } from '@/utils/format/initials'
+import { initialsOf } from '@/utils/format/text/initials'
 
 export interface StopGoCarProps {
   accountId: string
@@ -21,13 +21,13 @@ export interface StopGoCarProps {
   mark?: StopGoMark
 }
 
-// Car and portrait scale
+// Car & portrait scale
 const SCALE = 1.15
 const PORTRAIT = 10
 const RING = 26
 
 /**
- * Car on its road, glides along the track and wears the portrait of its driver
+ * Car on its road
  * @param {StopGoCarProps} props - Car
  * @return {JSX.Element}
  */

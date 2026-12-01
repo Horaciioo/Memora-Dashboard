@@ -6,16 +6,16 @@ import { PlayQuestClaim } from '@/composites/play/quests/PlayQuestClaim'
 import { QUEST_KIND_ICONS, questWords } from '@/composites/play/quests/questKinds'
 import type { QuestState } from '@/core/services/play'
 import { fillPlayMessage } from '@/declarations/play/copy'
-import { PLAY_QUEST_COPY } from '@/declarations/play/quests'
-import { ICONS } from '@/declarations/ui/icons'
+import { PLAY_QUEST_COPY } from '@/declarations/play/progress/quests'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_QUESTS } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Side quest: a ring around its game, the sentence, its hint and reward
+ * Side quest ring & reward
  * @param {Object} props - Quest
  * @param {QuestState} props.quest - State of the quest
- * @param {number} props.index - Place in the list, from 1
+ * @param {number} props.index - Place in the list
  * @return {JSX.Element}
  */
 

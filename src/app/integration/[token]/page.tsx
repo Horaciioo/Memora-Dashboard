@@ -20,7 +20,7 @@ import { OnboardingShell } from '@/layouts/OnboardingShell'
 export const metadata: Metadata = { title: ONBOARDING_COPY.title }
 
 /**
- * Keep a refusal reason only when it names a declared one
+ * Keep refusal reason only if declared
  * @param {string | string[] | undefined} raw - Query value
  * @return {IntegrationErrorName | null} - Refusal reason
  */
@@ -58,7 +58,7 @@ export default async function IntegrationPage({
     )
   }
 
-  // The identity is read from the ticket the server itself wrote
+  // Identity read from server ticket
   const cookieStore = await cookies()
   const ticket = unpackTicket(cookieStore.get(INTEGRATION_TICKET_COOKIE)?.value)
 

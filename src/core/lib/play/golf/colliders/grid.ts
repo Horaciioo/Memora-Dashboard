@@ -4,7 +4,7 @@ import type { GolfBox, GolfGrid } from '@/core/lib/play/golf/colliders/types'
  * Cell span of a box
  * @param {GolfGrid} grid - Grid
  * @param {GolfBox} box - Box
- * @return {number[]} - Columns then rows, first and last
+ * @return {number[]} - Columns then rows
  */
 
 const spanOf = (grid: GolfGrid, box: GolfBox): number[] => {
@@ -19,7 +19,7 @@ const spanOf = (grid: GolfGrid, box: GolfBox): number[] => {
 }
 
 /**
- * Grid holding each shape in the cells it covers
+ * Grid of shape cells covered
  * @param {GolfBox[]} boxes - Shape boxes
  * @param {number} cell - Cell size
  * @return {GolfGrid} - Grid
@@ -53,7 +53,7 @@ export const gridOf = (boxes: GolfBox[], cell: number): GolfGrid => {
 }
 
 /**
- * Shapes near a box, each once
+ * Shapes near a box
  * @param {GolfGrid} grid - Grid
  * @param {GolfBox} box - Searched box
  * @return {number[]} - Shape indexes
@@ -72,8 +72,8 @@ export const queryGrid = (grid: GolfGrid, box: GolfBox): number[] => {
 }
 
 /**
- * Box of a move, grown by a radius
- * @param {number[]} move - From x, from z, to x, to z
+ * Box of a move
+ * @param {number[]} move - From x
  * @param {number} radius - Growth
  * @return {GolfBox} - Box
  */

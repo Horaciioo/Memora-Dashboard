@@ -6,12 +6,12 @@ import { apiPut } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { TEAM_COPY } from '@/declarations/teams/copy'
-import type { CreatorTeamData } from '@/types/teams'
+import type { CreatorTeamData } from '@/types/people/teams'
 
 /**
- * Functions of a creator and their mutations
+ * Functions of a creator & their mutations
  * @typedef {Object} CreatorTeamCollection
- * @property {CreatorTeamData} data - Functions and members
+ * @property {CreatorTeamData} data - Functions & members
  * @property {boolean} isSaving - Mutation in flight
  * @property {(functionIds: string[]) => void} setEnabled - Switch functions
  */
@@ -26,7 +26,7 @@ export interface CreatorTeamCollection {
  * Drive the functions of one creator
  * @param {CreatorTeamData} initial - Data resolved server-side
  * @param {string} youtuberId - Creator identifier
- * @return {CreatorTeamCollection} - State and mutations
+ * @return {CreatorTeamCollection} - State & mutations
  */
 
 export const useCreatorTeams = (

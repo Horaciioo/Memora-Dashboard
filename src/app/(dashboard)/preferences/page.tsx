@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { cookies } from 'next/headers'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { PreferencesPanel } from '@/composites/preferences/PreferencesPanel'
 import { SESSION_COOKIE } from '@/core/lib/auth/session'
 import { readSessions } from '@/core/services/auth/SessionService'
@@ -15,22 +15,22 @@ import { readClosedFeatures } from '@/core/services/features'
 import { isPathOpenIn } from '@/declarations/features'
 import { visibleNavGroups } from '@/declarations/navigation'
 import { isPushConfigured, VAPID_KEYS } from '@/declarations/pwa/vapid'
-import { APP_ENVIRONMENT } from '@/declarations/system/environments'
+import { APP_ENVIRONMENT } from '@/declarations/system/infrastructure/environments'
 import { heldRoutes } from '@/declarations/ui/responsive'
 import { LINK_PARAMS, LINK_RESULT } from '@/declarations/platforms/link'
 import { isTwitchConfigured } from '@/declarations/platforms/twitch'
 import { isYoutubeConfigured } from '@/declarations/platforms/youtube'
 import { PREFERENCES_COPY } from '@/declarations/preferences/copy'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import { LivePlatforms } from '@/utils/constants/lives'
-import type { LivePlatformName } from '@/utils/constants/lives'
+import { LivePlatforms } from '@/utils/constants/live/lives'
+import type { LivePlatformName } from '@/utils/constants/live/lives'
 
 export interface PreferencesPageProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }
 
 /**
- * Link the member just came back from
+ * Link the member came back from
  * @param {Record<string, string | string[] | undefined>} query - Page query
  * @return {{ platform: LivePlatformName, result: string } | null} - Outcome or nothing
  */
@@ -50,7 +50,7 @@ export const metadata: Metadata = { title: PREFERENCES_COPY.title }
 
 /**
  * Personal settings of the signed-in member
- * @param {PreferencesPageProps} props - Query of the link a platform sent back
+ * @param {PreferencesPageProps} props - Platform link query
  * @return {Promise<JSX.Element>} - Settings page
  */
 
@@ -68,14 +68,14 @@ export default async function PreferencesPage({ searchParams }: PreferencesPageP
     readSessions(session.id, token),
   ])
 
-  // Every page the member opens in any view they reach
+  // Every page member opens in views
   const closed = await readClosedFeatures(access.isSystem)
   const reached = reachableViews(session).flatMap((view) =>
     visibleNavGroups(view, session, access.can, (path) => isPathOpenIn(closed, path))
   )
   const candidates = dockCandidatesOf(reached, heldRoutes(APP_ENVIRONMENT).phone)
 
-  // A member's own contact details are sealed just like anyone else's
+  // Member contact details are sealed
   const sealed = { ...profile, values: sealValues(profile.values, seal.isUnsealed) }
 
   return (

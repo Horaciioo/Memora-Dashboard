@@ -1,13 +1,13 @@
 'use client'
 
-import { FileTabs } from '@/components/structures/page/FileTabs'
+import { FileTabs } from '@/components/structures/page/file/FileTabs'
 import { AcademyHistoryPanel } from '@/composites/academy/AcademyHistoryPanel'
 import { SessionsPanel, type SessionsPanelProps } from '@/composites/academy/SessionsPanel'
 import { ACADEMY_HISTORY_COPY } from '@/declarations/academy/historyCopy'
 
 /**
- * Academy page: the sessions, then the history for those who manage
- * @param {SessionsPanelProps} props - Sessions, form and rights
+ * Academy sessions page
+ * @param {SessionsPanelProps} props - Sessions
  * @return {JSX.Element}
  */
 

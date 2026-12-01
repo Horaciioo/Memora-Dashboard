@@ -6,13 +6,14 @@ import { FigureGrid } from '@/composites/lives/bilan/FigureGrid'
 import { BilanLog } from '@/composites/lives/bilan/BilanLog'
 import { BilanModerators } from '@/composites/lives/bilan/BilanModerators'
 import { BilanTeam } from '@/composites/lives/bilan/BilanTeam'
-import type { ModStat } from '@/core/lib/lives/modStats'
-import { teamFigures } from '@/core/lib/lives/modStats'
-import type { LiveReport } from '@/core/lib/lives/report'
+import type { ModStat } from '@/core/lib/lives/reports/modStats'
+import { teamFigures } from '@/core/lib/lives/reports/modStats'
+import type { LiveReport } from '@/core/lib/lives/reports/report'
 import { BILAN_COPY } from '@/declarations/lives/bilan'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
-import type { LiveLogLine, LiveModTime, LiveNote } from '@/types/lives'
-import { formatSpan } from '@/utils/format/modview'
+import type { LiveLogLine, LiveModTime } from '@/types/live/moderation'
+import type { LiveNote } from '@/types/live/team'
+import { formatSpan } from '@/utils/format/domains/modview'
 
 export interface ModerationOverviewProps {
   team: LiveModTime[]
@@ -27,8 +28,8 @@ export interface ModerationOverviewProps {
 }
 
 /**
- * The whole team: figures, who did what over the live, bars and the full log
- * @param {ModerationOverviewProps} props - Team and log
+ * Whole team figures & log
+ * @param {ModerationOverviewProps} props - Team & log
  * @return {JSX.Element}
  */
 

@@ -1,5 +1,5 @@
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import { isFieldVisible } from '@/core/lib/forms/visibility'
 import type {
   FieldDefinition,
@@ -8,7 +8,7 @@ import type {
   FormValues,
   ParseOptions,
   ParseResult,
-} from '@/types/forms'
+} from '@/types/content/forms'
 
 // Digits only
 const DISCORD_PATTERN = /^\d{15,25}$/
@@ -64,7 +64,7 @@ const parseField = (field: FieldDefinition, raw: unknown, issues: FieldIssue[]):
   // Booleans never carry an empty state
   if (field.kind === 'toggle') return Boolean(raw)
 
-  // A day range is two ordered ISO days
+  // Day range is two ISO days
   if (field.kind === 'daterange') {
     const entries = toList(raw)
     if (entries.length < 2) return null
@@ -138,11 +138,11 @@ const parseField = (field: FieldDefinition, raw: unknown, issues: FieldIssue[]):
 }
 
 /**
- * Validate and normalise raw values
+ * Validate & normalise raw values
  * @param {FieldDefinition[]} fields - Field declarations
  * @param {Record<string, unknown>} raw - Raw values
  * @param {ParseOptions} [options] - Parsing knobs
- * @return {ParseResult} - Values and rejections
+ * @return {ParseResult} - Values & rejections
  */
 
 export const parseFormValues = (
@@ -165,7 +165,7 @@ export const parseFormValues = (
     if (!isFieldVisible(field, draft)) continue
     if (!(field.name in raw) && !fillMissing) continue
 
-    // A field already rejected on its shape never reports "required" on top
+    // Rejected field never says required
     const before = issues.length
     const parsed = parseField(field, raw[field.name], issues)
     const wasRejected = issues.length > before

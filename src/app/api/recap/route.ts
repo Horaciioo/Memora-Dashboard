@@ -1,11 +1,11 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { readRecap, stampPresence } from '@/core/services/recap'
 
-// Start of the window picked by hand, and the made-up recap of the dev build
+// Window start picked by hand
 const FROM_PARAM = 'depuis'
 const DEMO_PARAM = 'demo'
 
-// Date read from a query value, nothing for a value that is not one
+// Date read from a query value
 const readFrom = (value: string | null): Date | null => {
   const date = value ? new Date(value) : null
 

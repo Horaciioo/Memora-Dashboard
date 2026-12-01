@@ -1,4 +1,4 @@
-/* Quests page: hero glow, flame, rings, chest */
+/* Quests page hero glow */
 .quest-hero {
   background:
     radial-gradient(
@@ -119,7 +119,7 @@
   }
 }
 
-/* Group quest boost: burning XP bar and its label */
+/* Group quest boost XP bar */
 @keyframes xp-fire {
   0% {
     background-position: 0% 50%;
@@ -166,7 +166,7 @@
   }
 }
 
-/* System card of the group chat when a quest is done */
+/* Group chat quest-done system card */
 @keyframes quest-cheer-in {
   0% {
     opacity: 0;

@@ -5,15 +5,15 @@ import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { landOf } from '@/core/lib/play/concordat/victory/land'
 import { dominationHold, dominationNeed } from '@/core/lib/play/concordat/victory/ramp'
 import { CONCORDAT, CONCORDAT_TICKS_PER_SECOND } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
-import { ConcordatEnds, ConcordatPowers } from '@/utils/constants/concordat'
-import type { ConcordatEndName } from '@/utils/constants/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
+import { ConcordatEnds, ConcordatPowers } from '@/utils/constants/games/concordat'
+import type { ConcordatEndName } from '@/utils/constants/games/concordat'
 
 /**
- * A nation with every nation its alliances reach, living ones only
+ * Nation with every alliance reach
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Nation
- * @return {number[]} - Nations of the bloc, the first one included
+ * @return {number[]} - Nations of the bloc
  */
 
 export const blocOf = (state: ConcordatState, playerId: number): number[] => {
@@ -37,10 +37,10 @@ export const livingSides = (state: ConcordatState): Set<number> =>
   new Set(state.players.filter((player) => player.alive).map((player) => sideOf(state, player.id)))
 
 /**
- * Share of the land a side holds
+ * Share of land held by side
  * @param {ConcordatState} state - Game
  * @param {number} side - Side key
- * @return {number} - Share, 0 to 1
+ * @return {number} - Share
  */
 
 export const landShare = (state: ConcordatState, side: number): number => {
@@ -52,9 +52,9 @@ export const landShare = (state: ConcordatState, side: number): number => {
   return total ? held / total : 0
 }
 
-// Strongest side or alliance bloc over the needed share, with its first nation for the journal
+// Strongest side or bloc over share
 const dominantSide = (state: ConcordatState): { side: number; first: number } | null => {
-  // One pass: land and first nation of every living side
+  // One pass land & first nation
   const held = new Map<number, { tiles: number; first: number }>()
   for (const player of state.players) {
     if (!player.alive) continue
@@ -65,7 +65,7 @@ const dominantSide = (state: ConcordatState): { side: number; first: number } | 
     else held.set(side, { tiles: player.tiles, first: player.id })
   }
 
-  // A chain of alliances counts as one bloc, outside the team modes
+  // Alliance chain counts as one bloc
   const candidates = [...held].map(([side, entry]) => ({ side, ...entry }))
   if (!state.teams.some(Boolean)) {
     const seen = new Set<number>()
@@ -92,7 +92,7 @@ const dominantSide = (state: ConcordatState): { side: number; first: number } | 
 }
 
 /**
- * Follow the domination count down, once a second
+ * Follow the domination count down
  * @param {ConcordatState} state - Game
  * @return {void}
  */
@@ -104,7 +104,7 @@ export const runDomination = (state: ConcordatState): void => {
   const side = lead?.side ?? 0
   if (side === state.domination.side) return
 
-  // A side that lets go loses its count
+  // Side that lets go loses count
   if (state.domination.side) {
     emit(state, { tick: state.tick, kind: 'dominationLost', actor: 0, victim: 0, tile: -1 })
   }
@@ -115,7 +115,7 @@ export const runDomination = (state: ConcordatState): void => {
 }
 
 /**
- * Side that held the map long enough, zero when none
+ * Side that held map long enough
  * @param {ConcordatState} state - Game
  * @return {number} - Side key
  */
@@ -127,7 +127,7 @@ export const dominantWinner = (state: ConcordatState): number =>
     ? state.domination.side
     : 0
 
-// One seat left, or none for a solo game, while countries and tribes play on
+// One seat left
 const isSeatsOver = (state: ConcordatState): boolean => {
   const seats = state.players.filter((player) => player.kind === ConcordatPowers.Human)
   const sides = new Set(
@@ -138,7 +138,7 @@ const isSeatsOver = (state: ConcordatState): boolean => {
 }
 
 /**
- * Why the game ends now, null while it goes on
+ * Why the game ends now
  * @param {ConcordatState} state - Game
  * @return {ConcordatEndName | null} - Reason
  */
@@ -151,9 +151,9 @@ export const endReason = (state: ConcordatState): ConcordatEndName | null => {
 }
 
 /**
- * Sides that won by domination: the leading side and, outside the team modes, its allies
+ * Sides won by domination & allies
  * @param {ConcordatState} state - Game
- * @return {Set<number>} - Side keys, empty when none
+ * @return {Set<number>} - Side keys
  */
 
 export const winningSides = (state: ConcordatState): Set<number> => {

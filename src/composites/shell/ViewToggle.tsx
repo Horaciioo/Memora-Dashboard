@@ -4,9 +4,9 @@ import { useViewSwitch } from '@/core/hooks/interaction/layout/useViewSwitch'
 import { NAVIGATION_VIEW_REGISTRY } from '@/declarations/access/views'
 import { ROLE_EMBLEMS } from '@/declarations/members/profiles'
 import { nextNavigationView } from '@/declarations/navigation'
-import { TONE_VARS } from '@/declarations/ui/theme'
+import { TONE_VARS } from '@/declarations/ui/theme/tones'
 import { BUTTON_STYLES } from '@/declarations/ui/variants'
-import type { ViewContext } from '@/types/access'
+import type { ViewContext } from '@/types/people/access'
 import { cn } from '@/utils/classnames'
 
 export interface ViewToggleProps {
@@ -30,7 +30,7 @@ export const ViewToggle = ({ viewContext, className, iconClassName }: ViewToggle
   if (!switchable) return null
 
   const meta = NAVIGATION_VIEW_REGISTRY.get(view)
-  // The glyph is the level in force: Moderator
+  // Glyph is level in force
   const Glyph = ROLE_EMBLEMS[roles[view]].glyph
   const target = nextNavigationView(view, available)
   const targetMeta = NAVIGATION_VIEW_REGISTRY.get(target)

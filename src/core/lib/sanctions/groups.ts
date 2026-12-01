@@ -1,13 +1,13 @@
 import { SANCTION_GRAVITY_REGISTRY } from '@/declarations/sanctions/registries'
-import type { SanctionOffenseCard } from '@/types/sanctions'
-import type { SanctionGravityName } from '@/utils/constants/moderation'
-import { foldText } from '@/utils/format/strings'
+import type { SanctionOffenseCard } from '@/types/live/sanctions'
+import type { SanctionGravityName } from '@/utils/constants/live/moderation'
+import { foldText } from '@/utils/format/text/strings'
 
 /**
  * Offences of one gravity
  * @typedef {Object} OffenseGroup
  * @property {SanctionGravityName} gravity - Gravity shared
- * @property {SanctionOffenseCard[]} offenses - Offences, panel order
+ * @property {SanctionOffenseCard[]} offenses - Offences
  */
 
 export interface OffenseGroup {
@@ -16,7 +16,7 @@ export interface OffenseGroup {
 }
 
 /**
- * Offences matching a search, heaviest gravity first
+ * Offences matching a search
  * @param {SanctionOffenseCard[]} offenses - Panel offences
  * @param {string} search - Typed search
  * @return {OffenseGroup[]} - Non empty groups

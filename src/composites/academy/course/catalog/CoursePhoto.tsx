@@ -12,8 +12,8 @@ export interface CoursePhotoProps {
 }
 
 /**
- * Real photograph of the place a course takes place in
- * @param {CoursePhotoProps} props - Surface and sizing
+ * Real course place photograph
+ * @param {CoursePhotoProps} props - Surface & sizing
  * @return {JSX.Element}
  */
 

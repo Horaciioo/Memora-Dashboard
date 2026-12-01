@@ -12,7 +12,7 @@ import {
   settleCourse,
 } from '@/core/services/play/golf'
 import { PLAY_ERRORS } from '@/declarations/play'
-import type { EngineSession, EngineStep, PlayEngine } from '@/types/play'
+import type { EngineSession, EngineStep, PlayEngine } from '@/types/games/play/engine'
 
 // Player actions
 const ACTIONS: Record<

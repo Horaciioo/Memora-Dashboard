@@ -2,11 +2,11 @@ import 'server-only'
 
 import { prisma } from '@/core/lib/db'
 import { RECAP_SETTINGS } from '@/declarations/configurations/settings'
-import type { RecapContext, RecapDraft } from '@/types/recap'
+import type { RecapContext, RecapDraft } from '@/types/organisation/recap'
 
 /**
- * Tasks and projects of the member that someone else touched
- * @param {RecapContext} context - Member and window
+ * Tasks of member touched by others
+ * @param {RecapContext} context - Member & window
  * @return {Promise<RecapDraft[]>} - Beats
  */
 

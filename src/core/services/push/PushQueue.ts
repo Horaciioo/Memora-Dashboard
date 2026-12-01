@@ -8,7 +8,7 @@ import { isPushConfigured } from '@/declarations/pwa/vapid'
 import { runtime } from '@/managers/infrastructure/Core/runtime'
 
 /**
- * Hand fresh notifications to the push queue, sent right away when no queue runs
+ * Fresh notifications to push queue
  * @param {string[]} ids - Notification identifiers
  * @return {Promise<void>} - Queued
  */
@@ -23,7 +23,7 @@ export const queuePushes = async (ids: string[]): Promise<void> => {
       ? await queues.enqueue('push', { ids: batch }).catch(() => null)
       : null
 
-    // No queue, one attempt in this process
+    // No queue
     if (!jobId) {
       void deliverPushes(batch).catch((error: unknown) =>
         logger.warn('[push] inline delivery left some pushes behind', error)

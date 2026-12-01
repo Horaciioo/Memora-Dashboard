@@ -4,8 +4,8 @@ import { createProtectedRoute } from '@/core/lib/http/route'
 import {
   addSessionIdentifier,
   identifierFields,
-} from '@/core/services/recruitment/IdentifierService'
-import { Permissions } from '@/utils/constants/permissions'
+} from '@/core/services/recruitment/candidates/IdentifierService'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.RecruitmentManage,

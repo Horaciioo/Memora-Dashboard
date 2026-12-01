@@ -5,7 +5,7 @@ import { notFound } from '@/core/lib/errors'
 import type { SeatAction, SeatFamily } from '@/declarations/members/seats'
 
 /**
- * State written on a seat for each gesture
+ * State written on seat per gesture
  * @param {SeatAction} action - Gesture
  * @param {Date} now - Moment of the gesture
  * @return {{ revokedAt?: Date | null, forgottenAt?: Date }} - Columns to write
@@ -19,7 +19,7 @@ const stateOf = (action: SeatAction, now: Date) =>
       : { revokedAt: now, forgottenAt: now }
 
 /**
- * Session-level seats a member holds through the interviews they led or sat in
+ * Session seats through interviews led
  * @param {string} accountId - Member
  * @param {string} sessionId - Recruitment session
  * @return {Promise<{ recruiter: boolean, observer: boolean }>} - Seats to carry the state
@@ -36,7 +36,7 @@ const interviewTies = async (accountId: string, sessionId: string) => {
 }
 
 /**
- * Take back, give back or delete the participation of a member in a recruitment session
+ * Take back
  * @param {string} accountId - Member
  * @param {string} sessionId - Recruitment session
  * @param {SeatAction} action - Gesture
@@ -56,7 +56,7 @@ const actOnRecruitment = async (
     interviewTies(accountId, sessionId),
   ])
 
-  // An interview alone holds no seat, the state needs a row to live on
+  // An interview alone holds no seat
   const seat = {
     where: { sessionId_accountId: { sessionId, accountId } },
     create: { sessionId, accountId, ...state },
@@ -70,7 +70,7 @@ const actOnRecruitment = async (
 }
 
 /**
- * Take back, give back or delete the participation of a member in a promotion
+ * Take back
  * @param {string} accountId - Member
  * @param {string} sessionId - Promotion
  * @param {SeatAction} action - Gesture
@@ -91,12 +91,12 @@ const actOnAcademy = async (
 }
 
 /**
- * Apply a gesture on the temporary seats a member holds in one session
+ * Apply gesture on temporary seats
  * @param {string} accountId - Member
  * @param {SeatFamily} family - Family of the session
  * @param {string} sessionId - Session identifier
  * @param {SeatAction} action - Gesture
- * @return {Promise<void>} - Seats rewritten, comments and reviews untouched
+ * @return {Promise<void>} - Seats rewritten
  */
 
 export const applySeatAction = async (

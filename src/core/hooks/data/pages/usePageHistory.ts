@@ -8,10 +8,10 @@ import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { PAGE_HISTORY_COPY } from '@/declarations/pages/copy'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
-import type { PageRevisionDetail, PageRevisionSummary } from '@/types/pages'
+import type { PageRevisionDetail, PageRevisionSummary } from '@/types/content/pages'
 
 /**
- * Kept versions, the one looked at, the restore gesture
+ * Kept versions
  * @param {string} pageId - Page id
  * @param {string | null} selectedId - Version looked at
  * @return {Object} - History state

@@ -9,8 +9,8 @@ import { useAnchorPlace } from '@/core/hooks/data/realtime/useAnchorPlace'
 import { anchorOfPlace, elementOfAnchor } from '@/core/lib/realtime/anchors'
 import { revealElement } from '@/core/lib/realtime/reveal'
 import { PRESENCE_COPY } from '@/declarations/system/presence'
-import { REALTIME_SETTINGS } from '@/declarations/system/realtime'
-import { SECTION_TOPICS, sectionOfPath } from '@/declarations/system/sections'
+import { REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
+import { SECTION_TOPICS, sectionOfPath } from '@/declarations/system/navigation/sections'
 
 export interface SectionRoomProps {
   sectionId: string
@@ -19,7 +19,7 @@ export interface SectionRoomProps {
 
 /**
  * Seat in one section room
- * @param {SectionRoomProps} props - Section and route
+ * @param {SectionRoomProps} props - Section & route
  * @return {JSX.Element | null}
  */
 
@@ -32,7 +32,7 @@ const SectionRoom = ({ sectionId, pathname }: SectionRoomProps) => {
     return anchor ? elementOfAnchor(anchor) : null
   }
 
-  // Property label, else its text
+  // Property label
   const describe = (place: string) => {
     const element = elementOf(place)
     if (!element) return null
@@ -60,7 +60,7 @@ const SectionRoom = ({ sectionId, pathname }: SectionRoomProps) => {
 }
 
 /**
- * Who else is in this collaborative section
+ * Who else is in this section
  * @return {JSX.Element | null}
  */
 

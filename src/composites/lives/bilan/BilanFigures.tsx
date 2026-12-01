@@ -1,5 +1,5 @@
 import { FigureGrid } from '@/composites/lives/bilan/FigureGrid'
-import type { BilanFigure, BilanFigureId } from '@/core/lib/lives/bilanFigures'
+import type { BilanFigure, BilanFigureId } from '@/core/lib/lives/reports/bilanFigures'
 import { BILAN_COPY } from '@/declarations/lives/bilan'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
 
@@ -7,7 +7,7 @@ export interface BilanFiguresProps {
   figures: BilanFigure[]
 }
 
-// Three figures read first, then who watched, then the team and its rhythm
+// Three figures read first
 const HERO: BilanFigureId[] = ['duration', 'actions', 'perHour']
 const AUDIENCE: BilanFigureId[] = ['peak', 'average', 'per1000']
 const TEAM: BilanFigureId[] = ['teamTime', 'gap', 'targets', 'failure']
@@ -17,7 +17,7 @@ const say = (value: string): string =>
   /^\d{4,}$/.test(value) ? Number(value).toLocaleString('fr-FR') : value
 
 /**
- * Key figures: the big three, the audience, then the team
+ * Key figures big three
  * @param {BilanFigure[]} figures - Figures
  * @return {JSX.Element}
  */

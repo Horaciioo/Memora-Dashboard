@@ -3,10 +3,10 @@
 import { useEffect, useState } from 'react'
 
 import { listenRealtime } from '@/core/lib/realtime/socket'
-import { PLAY_STREAM_EVENTS, PLAY_TOPICS } from '@/declarations/play/topics'
+import { PLAY_STREAM_EVENTS, PLAY_TOPICS } from '@/declarations/play/progress/topics'
 
 /**
- * True once the host has started the game, until the lobby gives way to the table
+ * True once host started game
  * @param {string} sessionId - Game
  * @return {boolean} - Game is starting
  */

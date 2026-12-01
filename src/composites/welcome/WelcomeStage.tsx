@@ -11,7 +11,7 @@ import type { ThreadIdentity } from '@/composites/welcome/WelcomeIdentity'
 import type { MemoraSpeech } from '@/core/hooks/interaction/scenes/useMemoraSpeech'
 import { WELCOME_COPY } from '@/declarations/onboarding/welcome'
 import { TOUR_CHAT } from '@/declarations/ui/variants'
-import type { TourCreator } from '@/types/tour'
+import type { TourCreator } from '@/types/organisation/tour'
 
 // Nothing to wait for here
 const NOTHING = () => undefined
@@ -23,17 +23,17 @@ export interface WelcomeStageProps {
   member: ThreadIdentity | null
   // Answers waiting under the last line
   answers?: ReactNode
-  // Replaces the talk once it is done
+  // Replaces talk once done
   seal?: ReactNode
-  // The bar is open to the person's words
+  // Bar open to person words
   isWriting?: boolean
   isBusy?: boolean
   onWrite?: (text: string) => void
 }
 
 /**
- * The tour's frame holding a talk with Memora: her lines, the answers under them, the bar
- * @param {WelcomeStageProps} props - Talk, creator, answers and bar
+ * Tour frame with Memora talk
+ * @param {WelcomeStageProps} props - Talk
  * @return {JSX.Element}
  */
 

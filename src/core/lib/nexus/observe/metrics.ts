@@ -1,5 +1,5 @@
 /**
- * Counters over sliding windows, kept in memory
+ * Counters over sliding windows
  * @typedef {Object} Sample
  * @property {number} at - Time in ms
  * @property {number} value - Duration or amount
@@ -13,7 +13,7 @@ export interface Sample {
 }
 
 /**
- * Figures of one key over one window
+ * Key figures over one window
  * @typedef {Object} WindowFigures
  */
 
@@ -24,16 +24,16 @@ export interface WindowFigures {
   p95: number
 }
 
-// Value at a share of a sorted list
+// Value at share of sorted list
 const percentile = (sorted: number[], share: number): number =>
   sorted.length === 0 ? 0 : sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * share))]
 
 /**
  * Figures of samples inside a window
- * @param {Sample[]} samples - Samples, oldest first
+ * @param {Sample[]} samples - Samples
  * @param {number} windowMs - Window length
  * @param {number} now - Current time in ms
- * @return {WindowFigures} - Count, errors and percentiles
+ * @return {WindowFigures} - Count
  */
 
 export const figuresOf = (samples: Sample[], windowMs: number, now: number): WindowFigures => {
@@ -52,7 +52,7 @@ export const figuresOf = (samples: Sample[], windowMs: number, now: number): Win
 const SAMPLES_MAX = 5000
 
 /**
- * Keyed ring of samples, old ones fall away
+ * Keyed ring of samples
  * @typedef {Object} MetricSeries
  */
 
@@ -62,7 +62,7 @@ export interface MetricSeries {
 }
 
 /**
- * Series bounded in time and in keys
+ * Series bounded in time & in keys
  * @param {number} keepMs - Longest age kept
  * @param {number} keysMax - Most keys kept
  * @param {() => number} [clock] - Time source
@@ -110,7 +110,7 @@ const ROW_SEGMENT = /^(c[a-z0-9]{24}|[0-9a-f]{8}-[0-9a-f-]{27}|\d+)$/i
 
 /**
  * Route with its row identifiers folded
- * @param {string} route - Method and path
+ * @param {string} route - Method & path
  * @return {string} - Stable key
  */
 

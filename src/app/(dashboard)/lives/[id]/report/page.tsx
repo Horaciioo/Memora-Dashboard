@@ -1,18 +1,18 @@
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
-import { LiveReportView } from '@/composites/lives/LiveReportView'
-import { readLiveReport } from '@/core/services/lives/LiveReportService'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
+import { LiveReportView } from '@/composites/lives/board/LiveReportView'
+import { readLiveReport } from '@/core/services/lives/monitoring/LiveReportService'
 import { markReportRead } from '@/core/services/system/NotificationService'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { LIVE_REPORT_COPY } from '@/declarations/lives/moderation'
 import { LIVE_REPORT, PAGE_STYLES } from '@/declarations/ui/variants'
 import { formatDay } from '@/utils/format/time/dates'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: LIVE_REPORT_COPY.title }
 
 /**
- * Report of one live for the team
+ * Report of one live for team
  * @param {Object} props - Route props
  * @param {Promise<{ id: string }>} props.params - Live identifier
  * @return {Promise<JSX.Element>} - Report page
@@ -23,7 +23,7 @@ export default async function LiveReportPage({ params }: { params: Promise<{ id:
   const { session, access, scope } = await requirePermission(Permissions.LiveLogRead)
   const detail = await readLiveReport(id, await scope(), session.id, session.permissions)
   const { live } = detail
-  // Opening the report ticks the task off
+  // Opening report ticks task off
   await markReportRead(session.id, live.id)
   const start = live.startedAt ?? live.plannedStartAt
 

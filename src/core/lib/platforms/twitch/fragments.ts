@@ -1,4 +1,4 @@
-import type { ChatFragment } from '@/types/modview'
+import type { ChatFragment } from '@/types/live/chat'
 
 // Loose payload
 type Payload = Record<string, unknown>
@@ -12,9 +12,9 @@ type Payload = Record<string, unknown>
 const text = (value: unknown): string => (typeof value === 'string' ? value : '')
 
 /**
- * Cut a message the way Twitch did
+ * Cut message the way Twitch did
  * @param {unknown} raw - Fragments of the payload
- * @param {string} fallback - Whole text, used when Twitch sent no cut
+ * @param {string} fallback - Whole text
  * @return {ChatFragment[]} - Pieces in order
  */
 

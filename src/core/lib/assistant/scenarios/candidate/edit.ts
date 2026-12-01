@@ -1,5 +1,5 @@
 import { failure } from '@/core/lib/assistant/scenarios/failure'
-import { readMoment, readTime } from '@/core/lib/assistant/moment'
+import { readMoment, readTime } from '@/core/lib/assistant/language/moment'
 import {
   optionsOf,
   readCandidate,
@@ -11,14 +11,14 @@ import type { SeatKind } from '@/core/lib/assistant/scenarios/candidate/data'
 import { CANDIDATE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/candidate'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import { SCENARIO_COPY } from '@/declarations/assistant/scenarios/shared'
-import type { CandidateView } from '@/types/recruitment'
-import type { ScenarioMove, ScenarioStep } from '@/types/scenario'
-import { fillTemplate, foldText } from '@/utils/format/strings'
+import type { CandidateView } from '@/types/organisation/recruitment'
+import type { ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate, foldText } from '@/utils/format/text/strings'
 
 // Words that empty a property
 const CLEARS = new Set(['aucun', 'aucune', 'rien', 'vide', 'non', 'personne'])
 
-// Property of the form each text step writes, and its name in words
+// Property of text step form
 const TEXT_PROPS: Record<string, string> = {
   displayName: COPY.displayName,
   formId: COPY.formId,
@@ -27,7 +27,7 @@ const TEXT_PROPS: Record<string, string> = {
 
 /**
  * Step after a property
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {string} - Queue or menu
  */
 
@@ -35,11 +35,11 @@ const back = (context: { data: Record<string, string> }): string =>
   context.data.mode === 'queue' ? 'nextProp' : 'menu'
 
 /**
- * Write one change, then back to the menu
- * @param {ScenarioContext} context - Member and data
+ * Write one change
+ * @param {ScenarioContext} context - Member & data
  * @param {Record<string, unknown>} change - Values replaced
- * @param {string} [next] - Step after, the menu by default
- * @return {Promise<ScenarioMove>} - Done, or why not
+ * @param {string} [next] - Step after
+ * @return {Promise<ScenarioMove>} - Done
  */
 
 const apply = async (
@@ -47,7 +47,7 @@ const apply = async (
   change: Record<string, unknown>,
   next?: string
 ): Promise<ScenarioMove> => {
-  // On a file the properties come from a queue, else from the menu
+  // On file properties come from queue
   const to = next ?? back(context)
   try {
     await saveChange(await readCandidate(context.data.candidateId), change)
@@ -77,8 +77,8 @@ export const askInterview: ScenarioStep = async () => ({
 })
 
 /**
- * Read day and hour, ask the missing hour
- * @param {ScenarioContext} context - Member and data
+ * Read day & hour
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -104,8 +104,8 @@ export const interviewAnswer: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * The hour alone, the day is kept
- * @param {ScenarioContext} context - Member and data
+ * The hour alone
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Hour typed
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -140,8 +140,8 @@ export const attendedAnswer: ScenarioStep = async (context, answer) =>
   apply(context, { attended: answer?.value === 'yes' })
 
 /**
- * Ask the column among those of the board
- * @param {ScenarioContext} context - Member and data
+ * Ask column among board columns
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Choices
  */
 
@@ -165,8 +165,8 @@ export const outcomeAnswer: ScenarioStep = async (context, answer) =>
   apply(context, { outcomeId: answer?.value || null })
 
 /**
- * Ask a text property, the identifier cannot be emptied
- * @param {ScenarioContext} context - Member and data
+ * Ask a text property
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Question
  */
 
@@ -187,8 +187,8 @@ export const textAnswer: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * Members of a list, to remove or to add to
- * @param {ScenarioContext} context - Member and data
+ * Members of a list
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Choices
  */
 
@@ -218,7 +218,7 @@ export const seatsMenu: ScenarioStep = async (context) => {
 }
 
 /**
- * Seats of the other list and of this one, as ids
+ * Seats of other list
  * @param {CandidateView} candidate - Candidate
  * @param {SeatKind} kind - List edited
  * @param {string[]} ids - New ids of that list
@@ -252,10 +252,10 @@ export const seatsAnswer: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * Look the member up among the options of the form
- * @param {ScenarioContext} context - Member and data
+ * Look member up among form options
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
- * @return {Promise<ScenarioMove>} - Hits to pick, or another try
+ * @return {Promise<ScenarioMove>} - Hits to pick
  */
 
 export const seatsFind: ScenarioStep = async (context, answer) => {

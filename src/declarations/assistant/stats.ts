@@ -1,16 +1,16 @@
 import { ROUTES } from '@/declarations/navigation'
-import { Permissions } from '@/utils/constants/permissions'
-import type { PermissionName } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
- * One figure Memora can tell, the sentence is hers, the number is read by the service
+ * One figure Memora can tell
  * @typedef {Object} StatMeasureDef
- * @property {string} label - Name offered when the sentence names none
- * @property {string[]} phrases - Folded runs of words that name it
- * @property {PermissionName} [permission] - Right of the page that shows it
- * @property {boolean} hasPeriod - Asked over a window, else counted as of today
+ * @property {string} label - Name offered when none named
+ * @property {string[]} phrases - Folded runs of words naming it
+ * @property {PermissionName} [permission] - Right of the page showing it
+ * @property {boolean} hasPeriod - Asked over a window
  * @property {'count' | 'duration'} unit - How the value is told
- * @property {{ zero: string, one: string, many: string }} says - Sentences, {value} and {period}
+ * @property {{ zero: string, one: string, many: string }} says - Sentences with value & period
  * @property {string} href - Page that shows it
  */
 
@@ -25,7 +25,7 @@ export interface StatMeasureDef {
 }
 
 /**
- * Figures, a new one is a new entry and its reader in the service
+ * Figures
  * @type {Record<string, StatMeasureDef>}
  */
 

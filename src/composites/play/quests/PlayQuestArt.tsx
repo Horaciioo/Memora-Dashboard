@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '@/utils/classnames'
 
 /**
- * Round progress, an arc filling clockwise around its content
+ * Round progress
  * @param {Object} props - Ring
  * @param {number} props.ratio - 0 to 1
  * @param {boolean} [props.isOnDark] - Light arc over a coloured poster

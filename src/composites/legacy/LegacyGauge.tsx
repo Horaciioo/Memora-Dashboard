@@ -7,7 +7,7 @@ import { LEGACY_COPY } from '@/declarations/academy/legacy/copy'
 import { LEGACY_TRACK } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Geometry of the dial on its own canvas
+// Dial geometry on own canvas
 const CENTER = 210
 const RADIUS = 170
 const WIDTH = 26
@@ -19,7 +19,7 @@ export interface LegacyGaugeProps {
 }
 
 /**
- * Point on the half circle for a share of the dial
+ * Half circle dial point
  * @param {number} share - Share of the dial
  * @param {number} [radius] - Distance from the centre
  * @return {{ x: number, y: number }} - Position
@@ -32,7 +32,7 @@ const pointAt = (share: number, radius = RADIUS) => {
 }
 
 /**
- * Half circle dial of the points earned
+ * Half circle dial of points
  * @param {number} points - Points earned
  * @param {number} max - Points available
  * @param {number} threshold - Points needed

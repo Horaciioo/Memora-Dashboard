@@ -5,13 +5,14 @@ import { playersOf } from '@/core/engines/play/players/PlayPlayer'
 import { PLAY_BOT_SETTINGS, areBotsAwake } from '@/declarations/play/bots'
 import { toAppError } from '@/core/lib/errors'
 import { logger } from '@/core/lib/logger'
-import { botTimerKey, clearDeadline, scheduleDeadline } from '@/core/lib/play/timers'
-import { loadSession } from '@/core/services/play/PlaySessionService'
-import type { LoadedSession } from '@/core/lib/play/session'
-import type { PlayBotMove, PlayPlayer } from '@/types/play'
-import { ErrorCodes } from '@/utils/constants/errors'
-import { PlayStatuses } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import { botTimerKey, clearDeadline, scheduleDeadline } from '@/core/lib/play/room/timers'
+import { loadSession } from '@/core/services/play/room/PlaySessionService'
+import type { LoadedSession } from '@/core/lib/play/room/session'
+import type { PlayBotMove } from '@/types/games/play/bots'
+import type { PlayPlayer } from '@/types/games/play/lobby'
+import { ErrorCodes } from '@/utils/constants/platform/errors'
+import { PlayStatuses } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 // Same path as a human move
 type BotAct = (sessionId: string, botId: string, raw: Record<string, unknown>) => Promise<void>
@@ -24,14 +25,14 @@ type BotAct = (sessionId: string, botId: string, raw: Record<string, unknown>) =
 interface BotTable {
   // Planned move per bot
   plans: Map<string, string>
-  // One pass running, one queued
+  // One pass running
   isDriving: boolean
   isQueued: boolean
   // Moves played one at a time
   turns: Promise<unknown>
-  // Passes started, a move that raised one skips its own
+  // Passes started
   passes: number
-  // Refusals of the planned move per bot
+  // Refused planned move per bot
   refusals: Map<string, number>
 }
 
@@ -61,7 +62,7 @@ const tableOf = (sessionId: string): BotTable => {
 }
 
 /**
- * Forget a table's planned moves, its timers already dropped
+ * Forget a table's planned moves
  * @param {string} sessionId - Game
  * @return {void}
  */
@@ -71,7 +72,7 @@ export const forgetBots = (sessionId: string): void => {
 }
 
 /**
- * Table whose bots this process already drives
+ * Table whose bots process drives
  * @param {string} sessionId - Game
  * @return {boolean} - Driven
  */
@@ -79,7 +80,7 @@ export const forgetBots = (sessionId: string): void => {
 export const isDriven = (sessionId: string): boolean => tables.has(sessionId)
 
 /**
- * Try a refused move again later, a few times only
+ * Try a refused move again later
  * @param {string} sessionId - Game
  * @param {PlayPlayer} bot - Bot seat
  * @param {PlayGameName} game - Game kind
@@ -93,7 +94,7 @@ const retryLater = (sessionId: string, bot: PlayPlayer, game: PlayGameName, act:
   if (!table) return
   const count = (table.refusals.get(bot.accountId) ?? 0) + 1
   table.refusals.set(bot.accountId, count)
-  // Past the cap the bot waits for the board to move
+  // Past cap bot waits for board
   if (count > retries) return
 
   scheduleDeadline(
@@ -121,7 +122,7 @@ const playTurn = async (
   move: PlayBotMove,
   act: BotAct
 ): Promise<void> => {
-  // Dropped table, a pause or an end
+  // Dropped table
   const table: BotTable | undefined = tables.get(session.id)
   if (!table) return
   const passes = table.passes
@@ -135,11 +136,11 @@ const playTurn = async (
     table.refusals.delete(bot.accountId)
   } catch (error) {
     logger.debug('[play] bot move refused', error)
-    // A breakdown is replanned now, a refusal later
+    // A breakdown is replanned now
     if (toAppError(error).code === ErrorCodes.SystemFailure) table.plans.delete(bot.accountId)
     else retryLater(session.id, bot, session.game, act)
   }
-  // The move already woke the table, no second pass
+  // The move already woke the table
   if (table.passes === passes) await driveBots(session.id, session.game, act)
 }
 
@@ -160,7 +161,7 @@ const driveBot = async (
   const table = tableOf(session.id)
   const move = bot.botKind ? await decideBotMove(session, bot, view) : null
 
-  // Nothing to do, any old plan dropped
+  // Nothing to do
   if (!move) {
     clearDeadline(key)
     table.plans.delete(bot.accountId)
@@ -172,7 +173,7 @@ const driveBot = async (
   table.refusals.delete(bot.accountId)
   scheduleDeadline(key, move.at, async () => {
     const turn = table.turns.then(() => playTurn(session, bot, move, act))
-    // A failed turn never blocks the next ones
+    // Failed turn never blocks next ones
     table.turns = turn.catch(() => undefined)
     await turn
   })
@@ -198,12 +199,12 @@ const drivePass = async (sessionId: string, act: BotAct): Promise<void> => {
     return
   }
   const boardOf = await botBoards(session)
-  // One after another, the pool stays free
+  // One after another
   for (const bot of bots) await driveBot(session, bot, { view: boardOf(bot.accountId), act })
 }
 
 /**
- * Plan the moves of every bot at a table
+ * Plan bot moves at table
  * @param {string} sessionId - Game
  * @param {PlayGameName} game - Game kind
  * @param {BotAct} act - Move path

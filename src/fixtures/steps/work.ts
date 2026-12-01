@@ -17,7 +17,7 @@ export interface Work {
 }
 
 /**
- * Phase a piece of work sits in
+ * Phase a work item sits in
  * @param {number} offset - Day offset of its deadline
  * @return {'TODO' | 'DOING' | 'DONE'} - Phase
  */
@@ -122,7 +122,7 @@ export const seedWork = async (reference: Reference, cast: Cast): Promise<Work> 
 
     work.projects.push({ id, title, creatorId })
 
-    // The tasks the project is broken into
+    // Tasks the project is broken into
     for (const [index, [taskEmoji, taskTitle]] of sample(TASKS, between(3, 7)).entries()) {
       const owner = chance(0.12) ? cast.root : pick([...assistants, ...leads])
       const dueOffset = deadlineOffset - between(0, 20)
@@ -181,7 +181,7 @@ export const seedWork = async (reference: Reference, cast: Cast): Promise<Work> 
     work.tasks.push({ id: task, ownerId: owner.id, title })
   }
 
-  // One meeting a week or so over the whole history
+  // One meeting a week or so
   for (let offset = -175; offset <= 28; offset += between(3, 7)) {
     const [emoji, title] = pick(MEETINGS)
     const project = chance(0.4) ? pick(work.projects) : null

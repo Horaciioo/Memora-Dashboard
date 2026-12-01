@@ -6,10 +6,10 @@ import {
   listReviewQueue,
 } from '@/core/services/absences/AbsenceService'
 import { notifyJuniorAbsence } from '@/core/services/academy/juniors/absences'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { formatDayRange } from '@/utils/format/time/dates'
-import { Permissions } from '@/utils/constants/permissions'
-import type { MemberAbsence } from '@/types/members'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { MemberAbsence } from '@/types/people/members'
 
 export const GET = createProtectedRoute({
   descriptor: { summary: 'List absences', tags: ['absences'] },

@@ -15,10 +15,10 @@ const PUFF = 128
 const SKY = 64
 
 /**
- * Canvas and its context, drawn by the caller
+ * Canvas & its context
  * @param {number} width - Pixels
  * @param {number} height - Pixels
- * @return {[HTMLCanvasElement, CanvasRenderingContext2D | null]} - Canvas and context
+ * @return {[HTMLCanvasElement, CanvasRenderingContext2D | null]} - Canvas & context
  */
 
 const canvasOf = (
@@ -33,7 +33,7 @@ const canvasOf = (
 }
 
 /**
- * Grey wisps running up a funnel, used as its alpha
+ * Grey wisps running up a funnel
  * @param {() => number} random - Seeded source
  * @return {CanvasTexture} - Texture
  */
@@ -44,7 +44,7 @@ export const streakTexture = (random: () => number): CanvasTexture => {
     context.fillStyle = '#000'
     context.fillRect(0, 0, STREAK.width, STREAK.height)
     for (let index = 0; index < STREAK.width / 2; index += 1) {
-      // Thin leaning wisp, brighter in the middle
+      // Thin leaning wisp
       const x = random() * STREAK.width
       const lean = (random() - 0.5) * 40
       const shade = 70 + random() * 185
@@ -64,7 +64,7 @@ export const streakTexture = (random: () => number): CanvasTexture => {
 }
 
 /**
- * Round soft blob, white in the middle and clear at the edge
+ * Round soft blob
  * @return {CanvasTexture} - Texture
  */
 
@@ -90,10 +90,10 @@ export const puffTexture = (): CanvasTexture => {
 }
 
 /**
- * Walk of a crack from a point, forking now and then
+ * Crack walk from point
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {() => number} random - Seeded source
- * @param {{ x: number, y: number, angle: number, steps: number }} start - Origin and heading
+ * @param {{ x: number, y: number, angle: number, steps: number }} start - Origin & heading
  * @return {void}
  */
 
@@ -124,7 +124,7 @@ const crack = (
 }
 
 /**
- * Clear ice: pale blue body, frost patches, air bubbles, cracks with a deep shadow
+ * Clear ice pale blue body
  * @param {() => number} random - Seeded source
  * @param {{ body: Color, deep: Color, crack: Color }} tones - Colours
  * @return {CanvasTexture} - Texture
@@ -137,7 +137,7 @@ export const iceTexture = (
   const { size, cracks, bubbles, frost } = ice.texture
   const [canvas, context] = canvasOf(size, size)
   if (context) {
-    // Body shaded from deep to pale across the sheet
+    // Body shaded deep to pale
     const body = context.createLinearGradient(0, 0, size, size)
     body.addColorStop(0, `#${tones.body.getHexString()}`)
     body.addColorStop(0.5, `#${tones.deep.clone().lerp(tones.body, 0.6).getHexString()}`)
@@ -166,7 +166,7 @@ export const iceTexture = (
       context.stroke()
     }
 
-    // Cracks: deep blue shadow under a bright line
+    // Cracks deep blue shadow
     context.lineCap = 'round'
     context.lineJoin = 'round'
     const starts = Array.from({ length: cracks }, () => ({
@@ -201,7 +201,7 @@ export const iceTexture = (
 }
 
 /**
- * Sky seen by a glossy sheet: pale zenith over a white horizon
+ * Glossy sky pale zenith
  * @param {Color} zenith - Colour straight up
  * @param {Color} horizon - Colour at the horizon
  * @return {CubeTexture} - Cube map
@@ -211,7 +211,7 @@ export const skyCube = (zenith: Color, horizon: Color): CubeTexture => {
   const faces = ['px', 'nx', 'py', 'ny', 'pz', 'nz'].map((face) => {
     const [canvas, context] = canvasOf(SKY, SKY)
     if (context) {
-      // Sides fade from horizon, top from zenith, bottom from the horizon too
+      // Sides fade from horizon
       const top = face === 'py'
       const gradient = context.createLinearGradient(0, 0, 0, SKY)
       gradient.addColorStop(

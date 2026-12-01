@@ -5,28 +5,28 @@ import { useState } from 'react'
 import { Button } from '@/components/elements/actions/Button'
 import { Toggle } from '@/components/elements/forms/inputs/Toggle'
 import { Dialog } from '@/components/structures/overlays/Dialog'
-import type { PageOption } from '@/components/structures/page/PageOptions'
+import type { PageOption } from '@/components/structures/page/header/PageOptions'
 import { ActionsPanel } from '@/composites/modview/actions/ActionsPanel'
 import { ChatButtonsPanel } from '@/composites/modview/chatButtons/ChatButtonsPanel'
 import { PreferencesPanel } from '@/composites/modview/actions/PreferencesPanel'
 import { ReasonsPanel } from '@/composites/modview/reasons/ReasonsPanel'
 import { useGlidePill } from '@/core/hooks/interaction/layout/useGlidePill'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
-import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actionCopy'
-import { CHAT_BUTTON_COPY } from '@/declarations/modview/chatButtons'
-import { REASON_COPY } from '@/declarations/modview/reasons'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actions/actionCopy'
+import { CHAT_BUTTON_COPY } from '@/declarations/modview/settings/chatButtons'
+import { REASON_COPY } from '@/declarations/modview/actions/reasons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_SETTINGS } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 interface PanelProps {
   options: PageOption[]
-  // Live channel, null off a live
+  // Live channel
   channel: string | null
 }
 
-// Window switches and layout gestures
+// Window switches & layout gestures
 const WindowsPanel = ({ options }: Pick<PanelProps, 'options'>) => (
   <ul className={MODVIEW_SETTINGS.list}>
     {options.map((option) => (
@@ -53,7 +53,7 @@ const WindowsPanel = ({ options }: Pick<PanelProps, 'options'>) => (
   </ul>
 )
 
-// Pages of the box, in the order of the sidebar
+// Pages of the box
 const PAGES = {
   preferences: {
     label: MODVIEW_ACTION_COPY.preferences,
@@ -74,9 +74,9 @@ type PageName = keyof typeof PAGES
 const PAGE_NAMES = Object.keys(PAGES) as PageName[]
 
 /**
- * Big settings box with its own sidebar: preferences, then the custom actions
+ * Big settings box with sidebar
  * @param {Object} props - Box props
- * @param {PageOption[]} props.options - Window switches and gestures
+ * @param {PageOption[]} props.options - Window switches & gestures
  * @param {string | null} props.channel - Live channel
  * @param {() => void} props.onClose - Dismiss handler
  * @return {JSX.Element}

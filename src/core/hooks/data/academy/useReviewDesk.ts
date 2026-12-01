@@ -10,9 +10,9 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import type { ReviewDecisionInput } from '@/core/hooks/data/academy/useJuniorFile'
 import { entityFeedback } from '@/declarations/ui/copy'
-import type { AcademyReviewView, JuniorSkillView } from '@/types/academy'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import { ReviewStatuses } from '@/utils/constants/hierarchy'
+import type { AcademyReviewView, JuniorSkillView } from '@/types/training/academy'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import { ReviewStatuses } from '@/utils/constants/training/academy'
 
 /**
  * Everything a check-in is made of
@@ -27,7 +27,7 @@ interface DeskRows {
 }
 
 /**
- * Check-in of one junior seen from a flow, away from their file
+ * Check-in of junior from flow
  * @typedef {Object} ReviewDesk
  * @property {boolean} isLoading - Rows still coming
  * @property {JuniorSkillView[]} skills - Competency grades
@@ -36,7 +36,7 @@ interface DeskRows {
  * @property {FieldIssue[]} issues - Rejections of the last mutation
  * @property {() => void} clearIssues - Forget the rejections
  * @property {(skillId: string, percent: number) => Promise<void>} setSkill - Grade a competency
- * @property {(values: FormValues) => Promise<boolean>} fileReview - Write the check-in then hand it in
+ * @property {(values: FormValues) => Promise<boolean>} fileReview - Write check-in then hand in
  * @property {(id: string, input: ReviewDecisionInput) => Promise<boolean>} decide - Decide a check-in
  */
 
@@ -53,9 +53,9 @@ export interface ReviewDesk {
 }
 
 /**
- * Drive the check-in of one junior inside a flow
+ * Junior check-in inside flow
  * @param {string} juniorId - Junior identifier
- * @return {ReviewDesk} - Rows and mutations
+ * @return {ReviewDesk} - Rows & mutations
  */
 
 export const useReviewDesk = (juniorId: string): ReviewDesk => {
@@ -102,7 +102,7 @@ export const useReviewDesk = (juniorId: string): ReviewDesk => {
         review.status === ReviewStatuses.Draft && review.stage === values.stage
       const draft = reviews.find(isDraftOfStage)
 
-      // The draft is written first so a refused deposit keeps what was typed
+      // Draft written first keeps typed text
       const written = await run(() =>
         draft
           ? apiPatch<AcademyReviewView[]>(API_ROUTES.review(draft.id), values)

@@ -9,9 +9,9 @@ import { Dialog } from '@/components/structures/overlays/Dialog'
 import { EMOJI_SETTINGS } from '@/declarations/configurations/settings'
 import { EMOJI_COPY } from '@/declarations/ui/copy'
 import { EMOJI_DIALOG_STYLES } from '@/declarations/ui/variants'
-import type { EmojiEntry, EmojiGroup } from '@/declarations/ui/emojis'
+import type { EmojiEntry, EmojiGroup } from '@/declarations/ui/glyphs/emojis'
 import { cn } from '@/utils/classnames'
-import { buildEmojiIndex, findEmoji, searchEmojis } from '@/utils/format/emojis'
+import { buildEmojiIndex, findEmoji, searchEmojis } from '@/utils/format/text/emojis'
 
 export interface EmojiDialogProps {
   open: boolean
@@ -43,7 +43,7 @@ const EmojiCell = ({
 )
 
 /**
- * Catalogue of every glyph the picker offers
+ * Catalogue of glyphs the picker offers
  * @param {boolean} open - Overlay is mounted
  * @param {string} value - Glyph already chosen
  * @param {(glyph: string | null) => void} onSelect - Pick handler
@@ -55,18 +55,18 @@ export const EmojiDialog = ({ open, value, onSelect, onClose }: EmojiDialogProps
   const [catalogue, setCatalogue] = useState<EmojiGroup[] | null>(null)
   const [session, setSession] = useState({ open, search: '' })
 
-  // Every reopening starts from the whole catalogue
+  // Reopening starts from full catalogue
   if (session.open !== open) setSession({ open, search: '' })
 
   const search = session.search
 
-  // The catalogue weighs more than the form
+  // Catalogue weighs more than form
   useEffect(() => {
     if (!open || catalogue) return
 
     let mounted = true
 
-    void import('@/declarations/ui/emojis').then((module) => {
+    void import('@/declarations/ui/glyphs/emojis').then((module) => {
       if (mounted) setCatalogue(module.EMOJI_GROUPS)
     })
 

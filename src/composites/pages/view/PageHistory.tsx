@@ -9,7 +9,7 @@ import { usePageHistory } from '@/core/hooks/data/pages/usePageHistory'
 import { compareBlocks } from '@/core/lib/pages/compare'
 import { PAGE_HISTORY_COPY } from '@/declarations/pages/copy'
 import { PAGE_VIEW_STYLES } from '@/declarations/ui/variants'
-import type { PageDocument, PageRevisionSummary } from '@/types/pages'
+import type { PageDocument, PageRevisionSummary } from '@/types/content/pages'
 import { cn } from '@/utils/classnames'
 import { formatDayTime } from '@/utils/format/time/dates'
 
@@ -22,7 +22,7 @@ export interface PageHistoryProps {
 }
 
 /**
- * Date and author of a version
+ * Date & author of a version
  * @param {PageRevisionSummary} version - Version
  * @return {string} - Line
  */
@@ -33,8 +33,8 @@ const bylineOf = (version: PageRevisionSummary): string =>
     .replace('{name}', version.authorName ?? '')
 
 /**
- * Kept versions: read one, compare it with today, bring it back
- * @param {PageHistoryProps} props - Page, rights, current document
+ * Kept versions read & restore
+ * @param {PageHistoryProps} props - Page
  * @return {JSX.Element}
  */
 

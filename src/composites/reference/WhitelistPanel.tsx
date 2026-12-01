@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Status } from '@/components/elements/display/Status'
 import { Button } from '@/components/elements/actions/Button'
 import { SelectMenu } from '@/components/elements/forms/selects/SelectMenu'
@@ -11,7 +11,7 @@ import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
 import { WHITELIST_COPY } from '@/declarations/intelligence/whitelist'
 import { LEAD_BLOCK } from '@/declarations/ui/blocks'
-import type { WhitelistState } from '@/types/access'
+import type { WhitelistState } from '@/types/people/access'
 
 export interface WhitelistPanelProps {
   initial: WhitelistState
@@ -19,7 +19,7 @@ export interface WhitelistPanelProps {
 }
 
 /**
- * Whitelist of Memora Intelligence: ranks admitted by default, listed members an admin edits
+ * Memora Intelligence whitelist
  * @param {WhitelistState} initial - List resolved server-side
  * @param {boolean} canManage - Viewer sits at admin level
  * @return {JSX.Element}

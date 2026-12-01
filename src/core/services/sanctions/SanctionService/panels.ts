@@ -9,18 +9,18 @@ import type {
   SanctionOffenseDetail,
   SanctionPanelView,
   SanctionRungInput,
-} from '@/types/sanctions'
-import { SanctionGravities } from '@/utils/constants/moderation'
-import type { SanctionGravityName, SanctionPanelName } from '@/utils/constants/moderation'
+} from '@/types/live/sanctions'
+import { SanctionGravities } from '@/utils/constants/live/moderation'
+import type { SanctionGravityName, SanctionPanelName } from '@/utils/constants/live/moderation'
 import { tradeOfFunction } from '@/declarations/reference/fixed'
 import { SANCTION_PANEL_REGISTRY } from '@/declarations/sanctions/registries'
-import type { SessionUser } from '@/types/auth'
+import type { SessionUser } from '@/types/people/auth'
 import { TIER_INCLUDE, toLines, toRung } from '@/core/services/sanctions/SanctionService/shape'
 import type { TierRow } from '@/core/services/sanctions/SanctionService/shape'
 import { readOffense, seedMeasures } from '@/core/services/sanctions/SanctionService/offenses'
 
 /**
- * Read the panel of one creator on one surface
+ * Read creator panel on surface
  * @param {AccessScope} scope - Creator perimeter
  * @param {string} youtuberId - Creator
  * @param {SanctionPanelName} panel - Surface
@@ -68,7 +68,7 @@ export const readPanel = async (
 }
 
 /**
- * Replace the ladder and the gravity of one offence inside one level
+ * Replace ladder of offence in level
  * @param {AccessScope} scope - Creator perimeter
  * @param {string} id - Offence identifier
  * @param {string} levelId - Level the ladder belongs to
@@ -112,10 +112,10 @@ export const replaceLadder = async (
 }
 
 /**
- * Clone the reference panel of one surface onto a creator. Safe to replay: an offence already there is left untouched
+ * Clone reference panel to creator
  * @param {string} youtuberId - Creator receiving the panel
  * @param {SanctionPanelName} panel - Surface
- * @param {boolean} [replace] - Drop the current panel of this surface first
+ * @param {boolean} [replace] - Drop the current panel first
  * @return {Promise<number>} - Offences created
  */
 
@@ -133,7 +133,7 @@ export const instantiatePanel = async (
   ])
   if (levels.length === 0) return 0
 
-  // Starting over only ever touches this creator on this surface
+  // Starting over touches only this creator
   if (replace) await prisma.sanctionOffense.deleteMany({ where: { youtuberId, panel } })
 
   const existing = await prisma.sanctionOffense.findMany({
@@ -192,7 +192,7 @@ export const instantiatePanel = async (
 }
 
 /**
- * Surface of each trade a member works
+ * Surface of each trade member works
  * @param {SessionUser} viewer - Signed-in member
  * @return {Promise<SanctionPanelName[]>} - Surfaces
  */
@@ -203,7 +203,7 @@ export const panelsFor = async (viewer: SessionUser): Promise<SanctionPanelName[
     select: { name: true },
   })
 
-  // A junior function reads as its trade
+  // Junior function reads as its trade
   const trades = new Set(held.map((row) => tradeOfFunction(row.name)))
   const seen = new Set<string>()
 

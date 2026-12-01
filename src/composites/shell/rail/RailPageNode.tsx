@@ -6,23 +6,23 @@ import Link from '@/components/elements/navigation/AppLink'
 import { LOOSE_CONTAINER, usePageActions } from '@/core/hooks/data/pages'
 import type { DragAndDrop } from '@/core/hooks/interaction/gestures/useDragAndDrop'
 import { useMenu } from '@/managers/front-end'
-import type { PageSummary } from '@/types/pages'
+import type { PageSummary } from '@/types/content/pages'
 import { ROUTES } from '@/declarations/navigation'
 import { PAGE_MENU_COPY, PAGES_COPY } from '@/declarations/pages/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PAGE_RAIL_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 export interface RailPageNodeProps {
   page: PageSummary
   dnd?: DragAndDrop
-  // Index among the siblings of the list, root rows only
+  // Index among list siblings
   dropIndex?: number
 }
 
 /**
  * One page row of the rail
- * @param {RailPageNodeProps} props - Page and drag
+ * @param {RailPageNodeProps} props - Page & drag
  * @return {JSX.Element}
  */
 
@@ -34,7 +34,7 @@ export const RailPageNode = ({ page, dnd, dropIndex }: RailPageNodeProps) => {
   const { trash } = usePageActions()
   const { contextMenu } = useMenu()
 
-  // Trash, then leave if open
+  // Trash
   const trashPage = async () => {
     await trash(page.id)
     if (isActive) router.push(ROUTES.pages)

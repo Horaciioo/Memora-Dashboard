@@ -7,7 +7,7 @@ import { vanesHole } from '@/declarations/play/golf/courses/zarbland/vanes'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * ZarbLand, six holes where the wind is a player
+ * ZarbLand
  * @type {GolfHoleLayout[]}
  */
 

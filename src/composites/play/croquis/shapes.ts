@@ -2,11 +2,11 @@
 const OVAL_STEPS = 40
 
 /**
- * Flat points of a shape dragged from one corner to another
+ * Flat points dragged corner
  * @param {'line' | 'rect' | 'ellipse'} shape - Kind
  * @param {[number, number]} from - Where the drag began
  * @param {[number, number]} to - Where the pointer is
- * @return {number[]} - Points x0, y0, x1, y1, ...
+ * @return {number[]} - Points x0
  */
 
 export const shapePoints = (

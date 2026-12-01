@@ -1,4 +1,4 @@
-/* Discord replica: a ticket opens, messages land, someone types */
+/* Discord replica ticket opens */
 @keyframes replica-channel-in {
   from {
     opacity: 0;
@@ -28,7 +28,7 @@
   animation: replica-lit 2400ms ease-in-out infinite;
 }
 
-/* The channel scrolls in as the ticket opens */
+/* Channel scrolls as ticket opens */
 @keyframes replica-scroll-in {
   from {
     opacity: 0;
@@ -94,7 +94,7 @@
   animation: replica-caret 1s steps(1) infinite;
 }
 
-/* Skeletons of the Discord replica shimmer in the client's own greys */
+/* Discord replica skeletons shimmer */
 .replica-shimmer {
   --color-surface-raised: var(--discord-skeleton-sweep);
 }

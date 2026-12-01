@@ -1,17 +1,17 @@
 import 'server-only'
 
-import { readActivityWhere } from '@/core/services/system/ActivityService'
-import type { ActivityEntry } from '@/core/services/system/ActivityService'
-import { JOURNAL_FILES } from '@/core/services/system/FileJournal'
+import { readActivityWhere } from '@/core/services/system/activity/ActivityService'
+import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
+import { JOURNAL_FILES } from '@/core/services/system/files/FileJournal'
 
-// Target kind the junior routes record under
+// Target kind junior routes record under
 const JUNIOR_TARGET = 'junior'
 
 /**
- * Read the journal of a session and of the juniors inside it
+ * Read session & junior journal
  * @param {string} sessionId - Session identifier
  * @param {{ id: string }[]} juniors - Juniors of the session
- * @return {Promise<ActivityEntry[]>} - Journal entries, newest first
+ * @return {Promise<ActivityEntry[]>} - Journal entries
  */
 
 export const readSessionActivity = (

@@ -3,7 +3,10 @@ import 'server-only'
 import { invalidInput } from '@/core/lib/errors'
 import { targetArg } from '@/core/services/nexus/handlers/game/player'
 import type { NexusHandler } from '@/core/services/nexus/handlers/types'
-import { adjustEveryonesXp, resetSelectedPlay } from '@/core/services/play/PlayAdminBoardService'
+import {
+  adjustEveryonesXp,
+  resetSelectedPlay,
+} from '@/core/services/play/admin/PlayAdminBoardService'
 import { PLAY_ERRORS } from '@/declarations/play'
 
 // Owner acts as an administrator
@@ -19,7 +22,7 @@ const idsOf = (value: unknown): string[] =>
 const give: NexusHandler = async (context) => {
   const ids = idsOf(context.args.ids)
   const isEveryone = context.args.everyone === true
-  // Everyone is named, never implied
+  // Everyone is named
   if (!ids.length && !isEveryone) {
     throw invalidInput([{ field: 'ids', message: PLAY_ERRORS.invalidSettings }])
   }
@@ -45,7 +48,7 @@ const reset: NexusHandler = async (context) => {
 }
 
 /**
- * Bulk XP gestures of the game module
+ * Bulk XP gestures of game module
  * @type {Record<string, NexusHandler>}
  */
 

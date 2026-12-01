@@ -6,7 +6,7 @@ import { NEXUS_MASKED_PATTERNS } from '@/declarations/nexus/settings'
 // Sensitive registry keys
 const SENSITIVE_NAMES = SENSITIVE_FIELD_REGISTRY.keys.map((key) => key.toLowerCase())
 
-// Every fragment, lowercase
+// Every fragment
 const PATTERNS = NEXUS_MASKED_PATTERNS.map((pattern) => pattern.toLowerCase())
 
 /**

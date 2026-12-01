@@ -9,7 +9,7 @@ import { SITUATION_QUESTIONS } from '@/declarations/recruitment/questionnaire/ba
 import type { QuestionDefinition } from '@/declarations/recruitment/questionnaire/types'
 
 /**
- * Every question of the interview bank, in asking order
+ * Every question of the interview bank
  * @type {readonly QuestionDefinition[]}
  */
 

@@ -6,10 +6,10 @@ import { readDate, readRequiredText } from '@/core/lib/forms/values'
 import { notify } from '@/core/services/system/NotificationService'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { formatDay } from '@/utils/format/time/dates'
-import type { FormValues } from '@/types/forms'
+import type { FormValues } from '@/types/content/forms'
 
 /**
- * Responsables anchored on the creators of a member
+ * Responsables anchored on member creators
  * @param {string[]} youtuberIds - Creators of the member
  * @return {Promise<string[]>} - Responsable identifiers
  */
@@ -24,7 +24,7 @@ export const responsablesOf = async (youtuberIds: string[]): Promise<string[]> =
 }
 
 /**
- * Tell the responsables of a member that a meeting is wanted
+ * Tell responsables meeting wanted
  * @param {Object} member - Signed-in member
  * @param {string} member.id - Account identifier
  * @param {string[]} member.youtuberIds - Creators of the member
@@ -38,7 +38,7 @@ export const requestMeeting = async (
 ): Promise<void> => {
   const recipients = await responsablesOf(member.youtuberIds)
 
-  // Nobody to ask is told on the form, not swallowed
+  // Nobody to ask on form
   if (recipients.length === 0) {
     throw invalidInput([{ field: 'subject', message: CALENDAR_COPY.requestNoLead }])
   }

@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react'
 import { subscribeTo } from '@/utils/subscribeTo'
 
 /**
- * What the left sidebar shows while a course is open
+ * What left sidebar shows in course
  * @typedef {Object} CourseRailState
  * @property {string} courseName - Course title
  * @property {string} surfaceLabel - Surface it is about
@@ -37,7 +37,7 @@ let rail: CourseRailState | null = null
 const listeners = new Set<() => void>()
 
 /**
- * Hands the open course to the sidebar
+ * Open course to sidebar
  * @param {CourseRailState | null} next - Course state
  * @return {void}
  */

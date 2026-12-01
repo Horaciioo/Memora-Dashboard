@@ -9,10 +9,10 @@ import { useLivecon } from '@/core/hooks/data/lives/useLivecon'
 import { levelOfCreator } from '@/declarations/livecon/levels'
 import { LIVECON_COPY } from '@/declarations/livecon/copy'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
-import { accentVars } from '@/declarations/ui/theme'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import { LIVECON_TITLE } from '@/declarations/ui/variants'
-import type { FieldDefinition } from '@/types/forms'
-import type { LiveconLevelView, LiveconStateView } from '@/types/livecon'
+import type { FieldDefinition } from '@/types/content/forms'
+import type { LiveconLevelView, LiveconStateView } from '@/types/live/livecon'
 import { cn } from '@/utils/classnames'
 
 export interface LiveconTitleProps {
@@ -25,7 +25,7 @@ export interface LiveconTitleProps {
 }
 
 /**
- * The livecon in force as a glyph and its name
+ * Livecon glyph & name
  * @param {LiveconTitleProps} props - Creator
  * @return {JSX.Element}
  */

@@ -8,13 +8,13 @@ import {
   replaceRoleGrants,
 } from '@/core/services/auth/GrantsService'
 import { saveRoleAppearance } from '@/core/services/auth/RolesService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { ACCESS_EDITABLE } from '@/declarations/access/editing'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import { ENCADREMENT_ROLES, ROLE_REGISTRY } from '@/declarations/access/roles'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
-import { optionalText } from '@/utils/format/strings'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { optionalText } from '@/utils/format/text/strings'
 
 export const GET = createProtectedRoute({
   permission: Permissions.AccessManage,
@@ -37,12 +37,12 @@ export const PUT = createProtectedRoute({
     const functionId = raw.functionId === undefined ? null : String(raw.functionId)
     const youtuberId = readLayer(raw)
 
-    // An encadrement level is what a whole perimeter hangs off
+    // Encadrement level anchors perimeter
     if (role && ENCADREMENT_ROLES.includes(role as MemberRoleName) && !access.isAdmin) {
       throw forbidden()
     }
 
-    // An appearance edit carries a colour and a glyph rather than an overwrite list
+    // Appearance edit carries colour & glyph
     if (role && ROLE_REGISTRY.has(role) && raw.appearance === true) {
       await saveRoleAppearance(role as MemberRoleName, {
         accent: optionalText(raw.accent),

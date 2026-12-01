@@ -23,10 +23,10 @@ import {
   deleteRun,
 } from '@/core/lib/assistant/scenarios/live/delete'
 import { LIVE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/live'
-import type { Scenario, ScenarioStep } from '@/types/scenario'
+import type { Scenario, ScenarioStep } from '@/types/organisation/scenario'
 
 /**
- * The offer from a button: plan, remove or leave
+ * Button offer plan
  * @return {Promise<ScenarioMove>} - Three ways
  */
 
@@ -37,7 +37,7 @@ const offer: ScenarioStep = async () => ({
     choices: [
       { value: 'create', label: COPY.create },
       { value: 'delete', label: COPY.remove },
-      { value: 'no', label: COPY.leave },
+      { value: 'no', label: COPY.leave, tone: 'quiet' },
     ],
   },
   next: 'offerAnswer',

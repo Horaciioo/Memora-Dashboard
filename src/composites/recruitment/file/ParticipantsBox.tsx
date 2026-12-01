@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
 import { Section } from '@/components/structures/page/Section'
 import { useSeatActions } from '@/core/hooks/data/people/useSeatActions'
@@ -13,20 +13,20 @@ import type { SeatAction } from '@/declarations/members/seats'
 import { PARTICIPATION_BOX } from '@/declarations/ui/blocks'
 import { EMPTY_VALUE } from '@/declarations/ui/variants'
 import type { MenuItem } from '@/managers/front-end'
-import type { SessionParticipant } from '@/types/recruitment'
+import type { SessionParticipant } from '@/types/organisation/recruitment'
 import { cn } from '@/utils/classnames'
 
 export interface ParticipantsBoxProps {
   sessionId: string
   participants: SessionParticipant[]
-  // Responsable and above take access back or delete archives
+  // Responsables take access or delete archives
   canManage: boolean
 }
 
 /**
- * Facts under the name of one participant
+ * Facts under participant name
  * @param {SessionParticipant} entry - Participant
- * @return {[string, string][]} - Label and value of each fact
+ * @return {[string, string][]} - Label & value of each fact
  */
 
 const factsOf = (entry: SessionParticipant): [string, string][] => [
@@ -43,7 +43,7 @@ const factsOf = (entry: SessionParticipant): [string, string][] => [
 ]
 
 /**
- * One member of the session, a right click for their seat
+ * One member of the session
  * @param {Object} props - Component props
  * @param {SessionParticipant} props.entry - Participant
  * @param {boolean} props.canManage - Viewer may act on the seat
@@ -110,7 +110,7 @@ const ParticipantLine = ({
 }
 
 /**
- * Everyone affiliated to the session: responsables, recruiters and observers
+ * Session affiliated responsables
  * @param {ParticipantsBoxProps} props - Component props
  * @return {JSX.Element}
  */

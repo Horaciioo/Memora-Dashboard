@@ -4,14 +4,14 @@ import { Button } from '@/components/elements/actions/Button'
 import { Status } from '@/components/elements/display/Status'
 import { ScrollCard } from '@/components/structures/data/ScrollCard'
 import { useJuniorState } from '@/composites/academy/junior/JuniorFileContext'
-import { objectivesUnlocked } from '@/core/lib/academy/objectives'
+import { objectivesUnlocked } from '@/core/lib/academy/training/objectives'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { FSI_TABS } from '@/declarations/academy/guides'
 import { OBJECTIVE_STATUS_REGISTRY } from '@/declarations/academy/registries'
 import { OBJECTIVES_CARD } from '@/declarations/ui/variants'
 
 /**
- * Personal objectives of the junior, small beside their information box
+ * Personal objectives of the junior
  * @return {JSX.Element}
  */
 

@@ -7,7 +7,7 @@ import { syrupHole } from '@/declarations/play/golf/courses/candy/syrup'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Candy Kingdom, six sweet classics
+ * Candy Kingdom
  * @type {GolfHoleLayout[]}
  */
 

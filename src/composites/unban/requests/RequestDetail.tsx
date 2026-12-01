@@ -2,15 +2,15 @@
 
 import { useState } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { CreatorLabel } from '@/components/elements/display/RecordLabel'
 import { Status } from '@/components/elements/display/Status'
 import { Button } from '@/components/elements/actions/Button'
-import { FileTabs } from '@/components/structures/page/FileTabs'
+import { FileTabs } from '@/components/structures/page/file/FileTabs'
 import { CandidateBack } from '@/composites/recruitment/candidate/CandidateBack'
 import { Section } from '@/components/structures/page/Section'
-import { ActivityTimeline } from '@/components/structures/data/ActivityTimeline'
-import type { DetailEntry } from '@/components/structures/data/DetailGrid'
+import { ActivityTimeline } from '@/components/structures/data/timelines/ActivityTimeline'
+import type { DetailEntry } from '@/components/structures/data/lists/DetailGrid'
 import { UnbanAnswers } from '@/composites/unban/detail/UnbanAnswers'
 import { UnbanVotes } from '@/composites/unban/requests/UnbanVotes'
 import { DecisionDrawer } from '@/composites/unban/requests/DecisionDrawer'
@@ -28,8 +28,8 @@ import { MEMBER_FILE } from '@/declarations/ui/blocks'
 import { DATE_COPY } from '@/declarations/ui/dates'
 import { UNBAN_DESK_STYLES } from '@/declarations/ui/variants'
 import type { ButtonVariant } from '@/declarations/ui/variants'
-import type { FieldOption } from '@/types/forms'
-import { UnbanStatuses } from '@/utils/constants/unban'
+import type { FieldOption } from '@/types/content/forms'
+import { UnbanStatuses } from '@/utils/constants/live/unban'
 import { formatDay, formatDayTime } from '@/utils/format/time/dates'
 
 export interface RequestDetailProps {
@@ -37,7 +37,7 @@ export interface RequestDetailProps {
   creators: FieldOption[]
 }
 
-// Decisions that ask for a word first, and the action each one runs
+// Decisions asking a word first
 const DRAWER_ACTIONS: Record<DecisionKind, UnbanActionName> = {
   accept: UnbanActions.Accept,
   refuse: UnbanActions.Refuse,
@@ -51,7 +51,7 @@ interface ActionButton {
   kind?: DecisionKind
 }
 
-// Actions that close the file, shown at its foot
+// Actions that close the file
 const DECISIONS: UnbanActionName[] = [UnbanActions.Accept, UnbanActions.Refuse]
 
 // Buttons in display order
@@ -77,8 +77,8 @@ const BUTTONS: ActionButton[] = [
 ]
 
 /**
- * File of one request: who, what they wrote, what the team did
- * @param {RequestDetailProps} props - Request and perimeter
+ * Request file who & what
+ * @param {RequestDetailProps} props - Request & perimeter
  * @return {JSX.Element | null}
  */
 
@@ -92,7 +92,7 @@ export const RequestDetail = ({ id, creators }: RequestDetailProps) => {
 
   const status = UNBAN_STATUS_REGISTRY.get(detail.status)
   const creator = creators.find((option) => option.value === detail.youtuberId)
-  // The server only lists what it would accept
+  // Server lists only accepted items
   const allowed = new Set<UnbanActionName>(detail.actions)
 
   const run = ({ action, kind }: ActionButton) => {

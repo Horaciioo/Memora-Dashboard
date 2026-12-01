@@ -6,11 +6,11 @@ import { apiDelete, apiPatch, apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { entityFeedback } from '@/declarations/ui/copy'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import type { MemberSummary } from '@/types/members'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import type { MemberSummary } from '@/types/people/members'
 
 /**
- * Moderator list state and mutations
+ * Moderator list state & mutations
  * @typedef {Object} MembersCollection
  * @property {MemberSummary[]} members - Current rows
  * @property {boolean} isSaving - Mutation in flight
@@ -34,7 +34,7 @@ export interface MembersCollection {
 /**
  * Drive the moderator list
  * @param {MemberSummary[]} initialMembers - Rows resolved server-side
- * @return {MembersCollection} - State and mutations
+ * @return {MembersCollection} - State & mutations
  */
 
 export const useMembers = (initialMembers: MemberSummary[]): MembersCollection => {

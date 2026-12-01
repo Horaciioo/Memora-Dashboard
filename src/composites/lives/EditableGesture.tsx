@@ -7,11 +7,11 @@ import { useActionMenu } from '@/core/hooks/interaction/layout/overlay/useAction
 import { useLiveData } from '@/core/hooks/data/lives/useLiveData'
 import { LIVE_REPORT_COPY, MODERATION_KINDS } from '@/declarations/lives/moderation'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
-import type { LiveLogLine } from '@/types/lives'
+import type { LiveLogLine } from '@/types/live/moderation'
 
 /**
- * Line of a gesture, corrected from its right click menu
- * @param {Object} props - Line, live and content
+ * Line of a gesture
+ * @param {Object} props - Line
  * @return {JSX.Element}
  */
 
@@ -57,8 +57,8 @@ export const GestureItem = ({
 }
 
 /**
- * Viewer, length and reason of a gesture, each edited where it stands
- * @param {Object} props - Line and live
+ * Viewer
+ * @param {Object} props - Line & live
  * @return {JSX.Element}
  */
 

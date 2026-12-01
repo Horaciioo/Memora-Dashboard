@@ -1,10 +1,10 @@
 import type { CSSProperties } from 'react'
 
-import { GROUND_FINISH } from '@/declarations/play/groundFinish'
+import { GROUND_FINISH } from '@/declarations/play/endgame/groundFinish'
 import { PLAY_HUB } from '@/declarations/ui/variants'
 
 /**
- * Print finish over a hub banner: lit corner, vignette and grain, so the vector reads as a made piece
+ * Print finish banner grain
  * @param {Object} props - Finish
  * @param {string} props.ground - Ground class of the game
  * @return {JSX.Element | null}

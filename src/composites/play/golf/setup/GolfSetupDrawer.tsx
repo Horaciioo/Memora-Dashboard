@@ -15,7 +15,7 @@ import { GOLF_POWERS } from '@/declarations/play/golf/powers'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 import { GOLF_SETUP_TABS } from '@/declarations/play/golf/setup'
 import { GOLF_SETUP } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 // Tabs of the drawer
 const TABS = [...GOLF_SETUP_TABS]
@@ -39,8 +39,8 @@ const CEILINGS = [
 ]
 
 /**
- * Game, powers and rules of a golf game, format and course are voted at launch
- * @param {PlaySetupProps} props - Drawer state and handlers
+ * Game
+ * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */
 

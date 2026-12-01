@@ -1,15 +1,15 @@
 import 'server-only'
 
-import { findPage } from '@/core/lib/assistant/intents'
-import { tokenize } from '@/core/lib/assistant/normalize'
-import { gateOf } from '@/core/services/assistant/navigation'
+import { findPage } from '@/core/lib/assistant/language/intents'
+import { tokenize } from '@/core/lib/assistant/language/normalize'
+import { gateOf } from '@/core/services/assistant/actions/navigation'
 import { fill, speak } from '@/core/services/assistant/reply'
 import type { Resolver } from '@/core/services/assistant/reply'
 import { ASSISTANT_COPY } from '@/declarations/assistant/copy'
-import { permissionMeta } from '@/utils/constants/permissions'
+import { permissionMeta } from '@/utils/constants/access/permissions'
 
 /**
- * Say why a page is shut, in the words of the right it asks
+ * Say why a page is shut
  * @type {Resolver}
  */
 

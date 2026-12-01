@@ -3,10 +3,10 @@ import { parseFormValues } from '@/core/lib/forms'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { createTask, listTasks, lockTaskValues, taskFields } from '@/core/services/work/TaskService'
 import { assertProjectVisible, workViewer } from '@/core/services/work/visibility'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { notify } from '@/core/services/system/NotificationService'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.TaskRead,
@@ -27,7 +27,7 @@ export const POST = createProtectedRoute({
     })
     if (!parsed.ok) throw invalidInput(parsed.issues)
 
-    // A member without the lead writes inside a project naming them
+    // Member without lead writes in projects
     const canManage = access.can(Permissions.TaskManage)
     const projectId = typeof parsed.values.projectId === 'string' ? parsed.values.projectId : ''
     if (!canManage) {

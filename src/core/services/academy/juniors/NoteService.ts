@@ -4,10 +4,10 @@ import { decryptField, encryptField } from '@/core/lib/crypto'
 import { prisma } from '@/core/lib/db'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { readText } from '@/core/lib/forms/values'
-import type { JuniorNoteView } from '@/types/academy'
-import type { FormValues } from '@/types/forms'
-import { AcademyStages, NoteKinds } from '@/utils/constants/hierarchy'
-import type { AcademyStageName, NoteKindName } from '@/utils/constants/hierarchy'
+import type { JuniorNoteView } from '@/types/training/academy'
+import type { FormValues } from '@/types/content/forms'
+import { AcademyStages, NoteKinds } from '@/utils/constants/training/academy'
+import type { AcademyStageName, NoteKindName } from '@/utils/constants/access/hierarchy'
 import { juniorInScope, noteInScope } from '@/core/services/academy/lookups'
 
 /**
@@ -35,7 +35,7 @@ const toJuniorNote = (row: {
 })
 
 /**
- * Read the notes kept on a junior's FSI
+ * Read notes on junior FSI
  * @param {string} juniorId - Junior identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<JuniorNoteView[]>} - Notes
@@ -57,7 +57,7 @@ export const listJuniorNotes = async (
 }
 
 /**
- * Turn parsed values into a note payload
+ * Parsed values as note payload
  * @param {FormValues} values - Parsed body
  * @return {object} - Database payload
  */
@@ -69,7 +69,7 @@ const toJuniorNoteData = (values: FormValues) => ({
 })
 
 /**
- * Write a trace on a junior's FSI
+ * Write trace on junior FSI
  * @param {string} juniorId - Junior identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @param {string} authorId - Who wrote it
@@ -90,7 +90,7 @@ export const createJuniorNote = async (
 }
 
 /**
- * Edit a trace kept on a junior's FSI
+ * Edit junior FSI trace
  * @param {string} id - Note identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @param {FormValues} values - Parsed body
@@ -109,7 +109,7 @@ export const updateJuniorNote = async (
 }
 
 /**
- * Drop a trace kept on a junior's FSI
+ * Drop trace of junior FSI
  * @param {string} id - Note identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<JuniorNoteView[]>} - Notes

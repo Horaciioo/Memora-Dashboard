@@ -4,7 +4,7 @@ import { CONCORDAT_BANNER } from '@/declarations/play/concordat/banner'
 const STEPS = 96
 
 /**
- * Closed contour line of a massif, wobbling the same way at every height
+ * Closed contour line of a massif
  * @param {number} x - Centre x
  * @param {number} y - Centre y
  * @param {number} radius - Ring radius

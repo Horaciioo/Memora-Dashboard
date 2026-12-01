@@ -2,15 +2,15 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import { readText } from '@/core/lib/forms/values'
-import type { TrainingChapterView } from '@/types/academy'
-import type { FormValues } from '@/types/forms'
+import type { TrainingChapterView } from '@/types/training/courses'
+import type { FormValues } from '@/types/content/forms'
 import {
   CONTENT_SHAPE,
   toChapter,
 } from '@/core/services/academy/training/TrainingContentService/shape'
 
 /**
- * Read the full editor content of a training
+ * Read full training editor content
  * @param {string} trainingId - Training identifier
  * @return {Promise<TrainingChapterView[]>} - Chapters in display order
  */
@@ -25,7 +25,7 @@ export const readTrainingContent = async (trainingId: string): Promise<TrainingC
 }
 
 /**
- * Read the next free position of a training's chapters
+ * Read next free training chapter position
  * @param {string} trainingId - Training identifier
  * @return {Promise<number>} - Next position
  */
@@ -106,7 +106,7 @@ export const removeChapter = async (id: string): Promise<TrainingChapterView[]> 
 }
 
 /**
- * Apply a new order to a training's chapters
+ * New order for training chapters
  * @param {string} trainingId - Training identifier
  * @param {string[]} ids - Identifiers in their new order
  * @return {Promise<TrainingChapterView[]>} - Chapters

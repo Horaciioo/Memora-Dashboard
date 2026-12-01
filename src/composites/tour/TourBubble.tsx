@@ -7,25 +7,25 @@ import { useViewportSize } from '@/core/hooks/interaction/layout/measure/useView
 import { placeBubble } from '@/core/lib/tour/placement'
 import { TOUR_SETTINGS } from '@/declarations/configurations/settings'
 import { TOUR_COPY } from '@/declarations/tour/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { TOUR_SPOTLIGHT } from '@/declarations/ui/variants'
-import type { TourRect } from '@/types/tour'
+import type { TourRect } from '@/types/organisation/tour'
 import { cn } from '@/utils/classnames'
 
 export interface TourBubbleProps {
-  // Part the bubble speaks about, none sits at the bottom of the screen
+  // Part the bubble speaks about
   rect: TourRect | null
   title: string
   body: string
-  // Position among the steps of the page
+  // Position among page steps
   progress?: { index: number; total: number }
   // Buttons under the words
   children: ReactNode
 }
 
 /**
- * Words of the tour, set beside the part they speak about
- * @param {TourBubbleProps} props - Part, words and buttons
+ * Words of the tour
+ * @param {TourBubbleProps} props - Part
  * @return {JSX.Element | null}
  */
 

@@ -10,7 +10,7 @@ import { prefersReducedMotion } from '@/utils/motion'
  * @typedef {Object} ChatReplay
  * @property {number} shown - Lines on screen
  * @property {boolean} playing - Replay running
- * @property {() => void} replay - Empties the chat and fills it line by line
+ * @property {() => void} replay - Empties chat fills line by line
  */
 
 export interface ChatReplay {
@@ -20,7 +20,7 @@ export interface ChatReplay {
 }
 
 /**
- * Play a chat back like a short clip: the lines arrive one after the other. At rest the whole chat is on screen
+ * Chat playback as short clip
  * @param {number} total - Lines of the chat
  * @param {boolean} [autoplay] - Starts playing on arrival
  * @param {number} [delayMs] - Gap between lines

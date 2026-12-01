@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { composeDeparture, periodOfStage } from '@/core/lib/academy/derank'
+import { composeDeparture, periodOfStage } from '@/core/lib/academy/journey/derank'
 import { prisma } from '@/core/lib/db'
 import { conflict } from '@/core/lib/errors'
 import { endParkour } from '@/core/services/academy/parkour/ParkourService'
@@ -11,18 +11,18 @@ import { notify } from '@/core/services/system/NotificationService'
 import { DEPARTURE_EMOJIS } from '@/declarations/academy/parkour'
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
 import { tradeOfFunction } from '@/declarations/reference/fixed'
-import type { MemberDeparture } from '@/types/members'
+import type { MemberDeparture } from '@/types/people/members'
+import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
 import {
-  AcademyJuniorStatuses,
   DepartureKinds,
   GONE_MEMBER_STATUSES,
-  LegacyStatuses,
   MemberRoles,
   MemberStatuses,
-} from '@/utils/constants/hierarchy'
-import type { DepartureKindName } from '@/utils/constants/hierarchy'
-import { LiveStatuses } from '@/utils/constants/lives'
-import { FunctionKinds } from '@/utils/constants/workflow'
+} from '@/utils/constants/access/hierarchy'
+import { LegacyStatuses } from '@/utils/constants/training/legacy'
+import type { DepartureKindName } from '@/utils/constants/access/hierarchy'
+import { LiveStatuses } from '@/utils/constants/live/lives'
+import { FunctionKinds } from '@/utils/constants/access/functions'
 import type { DepartureNotice } from '@prisma/client'
 
 /**
@@ -38,9 +38,9 @@ const toDeparture = (notice: DepartureNotice): MemberDeparture => ({
 })
 
 /**
- * Trades a member holds as a main function
+ * Trades member holds as main
  * @param {TargetRow} row - Target
- * @return {string[]} - Trade names, each once
+ * @return {string[]} - Trade names
  */
 
 const tradesOf = (row: TargetRow): string[] => [
@@ -67,7 +67,7 @@ export const readDeparture = async (accountId: string): Promise<MemberDeparture 
 }
 
 /**
- * Let a member go: access cut, personal data erased, announcement drafted
+ * Let member go & erase data
  * @param {string} id - Account identifier
  * @param {DepartureKindName} kind - Dismissal or resignation
  * @param {AdminActor} actor - Who is acting
@@ -82,7 +82,7 @@ export const departMember = async (
   const row = await loadTarget(id, actor)
   if (GONE_MEMBER_STATUSES.includes(row.status)) throw conflict()
 
-  // A PIM in course closes through its own path
+  // PIM closes by own path
   const junior = await prisma.academyJunior.findFirst({
     where: { accountId: id, status: AcademyJuniorStatuses.Active },
     select: { id: true, stage: true },
@@ -97,7 +97,7 @@ export const departMember = async (
   const now = new Date()
   const trades = tradesOf(row)
 
-  // Nothing still to come counts on them
+  // Nothing to come counts on them
   const creators = await prisma.youtuber.findMany({
     where: { accounts: { some: { id } } },
     select: { id: true },
@@ -146,7 +146,7 @@ export const departMember = async (
     }),
   ])
 
-  // The announcement waits in the responsables' tasks
+  // Announcement waits in responsables tasks
   const label = trades.length > 0 ? trades.join(' et ') : ROLE_REGISTRY.label(row.role)
   const dismissed = kind === DepartureKinds.Dismissal
   const entry = {
@@ -154,7 +154,7 @@ export const departMember = async (
     discordId: row.discordId,
     trade: label,
     emoji: trades.map((trade) => DEPARTURE_EMOJIS[trade] ?? '').join(' '),
-    // Dropped in the academy before the end of a period
+    // Dropped in academy before period end
     period: dismissed && junior ? periodOfStage(junior.stage) : null,
   }
   const notice = await prisma.departureNotice.create({

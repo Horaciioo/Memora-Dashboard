@@ -16,7 +16,7 @@ import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
  * @typedef {Object} FreshRelease
  * @property {ChangelogRelease | null} release - Latest readable note
  * @property {boolean} isFresh - Not read yet
- * @property {boolean} isNewVersion - Version never met, a new snapshot of it does not count
+ * @property {boolean} isNewVersion - Version never met
  * @property {() => void} markSeen - Store as read
  */
 
@@ -29,7 +29,7 @@ export interface FreshRelease {
 
 /**
  * Latest unread note
- * @return {FreshRelease} - Note and handler
+ * @return {FreshRelease} - Note & handler
  */
 
 export const useFreshRelease = (): FreshRelease => {

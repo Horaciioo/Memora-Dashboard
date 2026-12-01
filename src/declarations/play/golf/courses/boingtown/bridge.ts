@@ -2,7 +2,7 @@ import { boosted, slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Le Pont suspendu: a lane that climbs and a lane that dives round a void, meeting on a cushioned square
+ * Le Pont suspendu lanes
  * @return {GolfHoleLayout} - Hole
  */
 

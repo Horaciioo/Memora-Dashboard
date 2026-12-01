@@ -1,8 +1,8 @@
 import { createStreamRoute } from '@/core/lib/http/route'
-import { liveStreamOf } from '@/core/lib/lives/stream'
+import { liveStreamOf } from '@/core/lib/lives/chat/stream'
 import { ACCESS_SIGNAL } from '@/declarations/system/signals'
 
-// Event alone, nothing private crosses it
+// Event alone
 const openStream = liveStreamOf(() => `event: ${ACCESS_SIGNAL.event}\ndata: {}\n\n`)
 
 export const GET = createStreamRoute({

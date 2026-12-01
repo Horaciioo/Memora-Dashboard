@@ -1,5 +1,6 @@
 import { PROGRESS_STYLES } from '@/declarations/ui/variants'
-import { TONES, type Tone } from '@/declarations/ui/theme'
+import { TONES } from '@/declarations/ui/theme/tones'
+import { type Tone } from '@/declarations/ui/theme/shared'
 import { cn } from '@/utils/classnames'
 
 export interface ProgressProps {
@@ -7,7 +8,7 @@ export interface ProgressProps {
   max?: number
   tone?: Tone
   label?: string
-  // Halves the track height and drops the caption row
+  // Halves track height & drops caption
   compact?: boolean
   className?: string
 }
@@ -31,7 +32,7 @@ export const Progress = ({
   compact,
   className,
 }: ProgressProps) => {
-  // A malformed bound never renders a broken bar
+  // Malformed bound never breaks the bar
   const bound = max > 0 ? max : 100
   const current = Math.min(Math.max(value, 0), bound)
   const ratio = Math.round((current / bound) * 100)

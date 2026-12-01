@@ -1,17 +1,17 @@
 'use client'
 
-import { Dotted } from '@/components/elements/display/Dotted'
+import { Dotted } from '@/components/elements/display/text/Dotted'
 import { useState } from 'react'
 
 import { Status } from '@/components/elements/display/Status'
 import { StarRating } from '@/components/elements/forms/inputs/StarRating'
-import { groupSkills } from '@/core/lib/academy/skillGroups'
-import { percentToStars, starsToPercent } from '@/core/lib/academy/skillStars'
+import { groupSkills } from '@/core/lib/academy/training/skillGroups'
+import { percentToStars, starsToPercent } from '@/core/lib/academy/training/skillStars'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { SKILL_GRID } from '@/declarations/ui/variants'
-import type { JuniorSkillView } from '@/types/academy'
+import type { JuniorSkillView } from '@/types/training/academy'
 import { cn } from '@/utils/classnames'
 import { formatDay } from '@/utils/format/time/dates'
 
@@ -22,7 +22,7 @@ export interface SkillGridProps {
 }
 
 /**
- * Competencies in one box per category, each graded in stars
+ * Competencies in one box per category
  * @param {JuniorSkillView[]} skills - Competency grades
  * @param {boolean} canWrite - Member may grade
  * @param {(skillId: string, percent: number) => void} onGrade - Called with a new grade

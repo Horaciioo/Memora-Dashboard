@@ -13,9 +13,9 @@ import { PlayHubMenu } from '@/composites/play/hub/PlayHubMenu'
 import { PlayLeaderboard } from '@/composites/play/hub/leaderboard/PlayLeaderboard'
 import { PlayLiveTables } from '@/composites/play/hub/lobby/PlayLiveTables'
 import { PlaySignal } from '@/composites/play/hub/notices/PlaySignal'
-import { PlayHubTabs } from '@/composites/play/mobile/PlayHubTabs'
+import { PlayHubTabs } from '@/composites/play/mobile/navigation/PlayHubTabs'
 import { PlayHubStats } from '@/composites/play/hub/PlayHubStats'
-import { PLAY_TOPICS } from '@/declarations/play/topics'
+import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
 import {
   listLobbies,
   openGameOfSlug,
@@ -24,7 +24,7 @@ import {
   readPlayProfile,
 } from '@/core/services/play'
 import { requirePermission } from '@/core/wrappers/requireUser'
-import { PLAY_CONCEPT_COPY } from '@/declarations/play/concept'
+import { PLAY_CONCEPT_COPY } from '@/declarations/play/art/concept'
 import {
   fillPlayMessage,
   PLAY_MOBILE_COPY,
@@ -34,8 +34,8 @@ import {
 } from '@/declarations/play'
 import { PLAY_HUB, PLAY_HUB_TABS } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { Permissions } from '@/utils/constants/permissions'
-import { PlayGames } from '@/utils/constants/play'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { PlayGames } from '@/utils/constants/games/play'
 
 interface PlayGamePageProps {
   params: Promise<{ slug: string }>

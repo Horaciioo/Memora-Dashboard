@@ -1,5 +1,5 @@
 /**
- * Symbols of the Echo deck, the position is the symbol id
+ * Symbols of the Echo deck
  * @type {{ key: string, label: string }[]}
  */
 

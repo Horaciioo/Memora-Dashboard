@@ -1,9 +1,9 @@
 import { slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
-import { GolfSurfaces } from '@/utils/constants/play'
+import { GolfSurfaces } from '@/utils/constants/games/golf'
 
 /**
- * Le Glaçage: ten metres of ice ending on three marshmallows round the cup
+ * Le Glaçage ice to marshmallows
  * @return {GolfHoleLayout} - Hole
  */
 

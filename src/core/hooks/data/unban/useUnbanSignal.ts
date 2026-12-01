@@ -8,7 +8,7 @@ import { listenRealtime } from '@/core/lib/realtime/socket'
 import { UNBAN_SIGNAL } from '@/declarations/system/signals'
 
 /**
- * Read again every Deban. view when another member writes
+ * Reread Deban views on write
  * @return {void}
  */
 

@@ -6,12 +6,12 @@ import {
   readNode,
   readNumber,
 } from '@/declarations/configurations/readers'
-import { readRange } from '@/declarations/play/settings'
+import { readRange } from '@/declarations/play/shared/range'
 
 // Raw nodes
 const scoring = readNode(jumble.scoring, 'play/jumble.scoring')
 
-// Word length band of each level, shorter words are easier
+// Word length band of each level
 const LEVEL_FALLBACKS = {
   easy: { min: 3, max: 6 },
   medium: { min: 4, max: 7 },
@@ -76,20 +76,20 @@ export const JUMBLE_SETTINGS = {
     min: 0.1,
     max: 0.9,
   }),
-  // Word length a bot reads at its base pace
+  // Bot base pace word length
   paceLength: readInteger(jumble.paceLength, {
     path: 'play/jumble.paceLength',
     fallback: 5,
     min: 1,
   }),
-  // Extra share of the round time per letter above the pace length
+  // Extra round time per letter
   lengthSecondsStep: readNumber(jumble.lengthSecondsStep, {
     path: 'play/jumble.lengthSecondsStep',
     fallback: 0.08,
     min: 0,
     max: 0.5,
   }),
-  // Smallest share of the round time a short word keeps
+  // Smallest round share for short word
   lengthSecondsFloor: readNumber(jumble.lengthSecondsFloor, {
     path: 'play/jumble.lengthSecondsFloor',
     fallback: 0.7,
@@ -134,7 +134,7 @@ export const JUMBLE_SETTINGS = {
       fallback: 3,
       min: 0,
     }),
-    // Points per letter from this length on
+    // Points per letter from length
     lengthBonus: readInteger(scoring.lengthBonus, {
       path: 'play/jumble.scoring.lengthBonus',
       fallback: 1,

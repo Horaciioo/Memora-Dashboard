@@ -7,9 +7,9 @@ import {
 } from '@/declarations/configurations/readers'
 import { NAVAL_MAPS } from '@/declarations/play/naval/maps'
 import { NAVAL_WEAPONS } from '@/declarations/play/naval/weapons'
-import { readRange } from '@/declarations/play/settings'
-import { NavalModes } from '@/utils/constants/play'
-import type { NavalModeName } from '@/utils/constants/play'
+import { readRange } from '@/declarations/play/shared/range'
+import { NavalModes } from '@/utils/constants/games/naval'
+import type { NavalModeName } from '@/utils/constants/games/play'
 
 // Raw nodes
 const modes = readNode(naval.modes, 'play/naval.modes')

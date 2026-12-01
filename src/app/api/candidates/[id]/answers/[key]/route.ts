@@ -1,14 +1,14 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { signalAnswer } from '@/core/lib/recruitment/signal'
+import { signalAnswer } from '@/core/lib/recruitment/candidates/signal'
 import {
   assertInterviewOpen,
   readAnswerPatch,
   saveAnswer,
-} from '@/core/services/recruitment/InterviewService'
-import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/FileJournal'
+} from '@/core/services/recruitment/interviews/InterviewService'
+import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/files/FileJournal'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
-import { Permissions } from '@/utils/constants/permissions'
-import { assertFileOpen } from '@/core/services/recruitment/BanService'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { assertFileOpen } from '@/core/services/recruitment/candidates/BanService'
 
 export const PUT = createProtectedRoute({
   permission: Permissions.RecruitmentCandidateWrite,
@@ -26,10 +26,10 @@ export const PUT = createProtectedRoute({
       patch,
       await scope()
     )
-    // Readers first, the journal can wait
+    // Readers first
     await signalAnswer({ sessionId, candidateId: params.id, key: params.key, answer })
 
-    // Only the first note of a question reaches the journal
+    // Only first question note reaches journal
     if (created) {
       await recordFileEvent({
         eventType: 'InterviewNoted',

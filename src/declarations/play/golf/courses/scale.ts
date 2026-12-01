@@ -1,7 +1,7 @@
 import type { GolfHoleLayout, GolfPoint } from '@/core/lib/play/golf/types'
 
 /**
- * Layout with every length scaled, heights and winds kept
+ * Layout with every length scaled
  * @param {GolfHoleLayout} layout - Drawn hole
  * @param {number} k - Scale
  * @return {GolfHoleLayout} - Narrower hole

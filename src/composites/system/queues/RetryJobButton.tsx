@@ -6,7 +6,7 @@ import { Button } from '@/components/elements/actions/Button'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
 import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import { QUEUES_COPY } from '@/declarations/system/queues'
+import { QUEUES_COPY } from '@/declarations/system/infrastructure/queues'
 
 export interface RetryJobButtonProps {
   name: string

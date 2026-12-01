@@ -1,10 +1,10 @@
-/* Softened apple green of the Focus, one place to retune it */
+/* Softened apple green focus */
 :root {
   --focus-tone: color-mix(in srgb, var(--color-apple-green) 72%, var(--color-surface));
   --focus-tone-soft: color-mix(in srgb, var(--color-apple-green) 36%, var(--color-surface));
 }
 
-/* Flame drawn around the page from the top, then flickering, while following a moderator */
+/* Flame round page while following */
 .focus-line {
   fill: none;
   stroke: url(#focus-flame);
@@ -17,7 +17,7 @@
     focus-heat 1.8s ease-in-out infinite alternate;
 }
 
-/* Heat bleeding inward once the line has gone round */
+/* Heat bleeds inward after line */
 .focus-glow {
   box-shadow: inset 0 0 24px 2px color-mix(in srgb, var(--focus-tone) 22%, transparent);
   opacity: 0;
@@ -72,7 +72,7 @@
   }
 }
 
-/* Creator name: gold with a band of light crossing it */
+/* Creator name gold & light band */
 .gold-shimmer {
   background: linear-gradient(
     100deg,
@@ -92,7 +92,7 @@
   }
 }
 
-/* Admin name: red with the same band of light */
+/* Admin name red light band */
 .danger-shimmer {
   background: linear-gradient(
     100deg,
@@ -106,7 +106,7 @@
   animation: gold-sweep 3.5s linear infinite;
 }
 
-/* Team name: its own bright tone, a band of light and a soft halo */
+/* Team name bright tone & halo */
 .team-shimmer {
   background: linear-gradient(
     100deg,
@@ -121,7 +121,7 @@
   animation: gold-sweep 3.5s linear infinite;
 }
 
-/* Team glyph: the same tone, twinkling */
+/* Team glyph twinkles */
 .team-glyph {
   color: var(--shine);
   filter: drop-shadow(0 0 4px color-mix(in srgb, var(--shine) 55%, transparent));

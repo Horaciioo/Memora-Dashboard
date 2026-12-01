@@ -14,12 +14,12 @@ import type { RoleActor } from '@/core/services/members/MemberService'
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { MEMBER_COPY } from '@/declarations/members/copy'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import type { PermissionHelpers, SessionUser } from '@/types/auth'
-import type { FieldDefinition, FormValues } from '@/types/forms'
-import type { MemberNote, MemberSocial } from '@/types/members'
-import { Permissions, isPermissionName } from '@/utils/constants/permissions'
-import { PermissionEffects } from '@/utils/constants/workflow'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
+import type { PermissionHelpers, SessionUser } from '@/types/people/auth'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
+import type { MemberNote, MemberSocial } from '@/types/people/members'
+import { Permissions, isPermissionName } from '@/utils/constants/access/permissions'
+import { PermissionEffects } from '@/utils/constants/access/effects'
 
 /**
  * Declarations of the private note form
@@ -38,14 +38,14 @@ export const NOTE_FIELDS: FieldDefinition[] = [
 ]
 
 /**
- * Row shape every note reader maps from
+ * Row shape of note reader
  * @type {Prisma.AccountNoteGetPayload}
  */
 
 type NoteRow = Prisma.AccountNoteGetPayload<{ include: { author: true } }>
 
 /**
- * Map a note row to its display shape
+ * Map note row to display shape
  * @param {NoteRow} note - Note row with its author
  * @return {MemberNote} - Display note
  */
@@ -90,7 +90,7 @@ export const noteWriter = (
 })
 
 /**
- * Add a private note to a member
+ * Add private note to member
  * @param {string} accountId - Account identifier
  * @param {string} authorId - Author identifier
  * @param {FormValues} values - Parsed body
@@ -140,7 +140,7 @@ export const assertNoteSubject = async (
   if (ROLE_REGISTRY.get(subject.role).rank >= ROLE_REGISTRY.get(actor.role).rank) throw notFound()
 }
 
-// Note subject, guarded
+// Note subject
 const reachNote = async (noteId: string, writer: NoteWriter): Promise<void> => {
   const note = await prisma.accountNote.findUnique({
     where: { id: noteId },
@@ -250,7 +250,7 @@ export const socialFormFields = async (): Promise<FieldDefinition[]> => {
 }
 
 /**
- * Link row written from the picked network
+ * Link row from network choice
  * @param {FormValues} values - Parsed body
  * @return {Promise<{ networkId: string, label: string, handle: string, url: string, accent: string | null }>} - Row data
  */
@@ -289,7 +289,7 @@ const toSocial = (row: SocialLink): MemberSocial => ({
 })
 
 /**
- * Add a social profile to a member
+ * Add social profile to member
  * @param {string} accountId - Account identifier
  * @param {FormValues} values - Parsed body
  * @return {Promise<MemberSocial>} - Created profile
@@ -339,7 +339,7 @@ export const removeSocial = async (linkId: string): Promise<void> => {
 }
 
 /**
- * Read the account a social profile belongs to
+ * Read account of social profile
  * @param {string} linkId - Link identifier
  * @return {Promise<string>} - Owner identifier
  */
@@ -356,7 +356,7 @@ export const socialOwner = async (linkId: string): Promise<string> => {
 }
 
 /**
- * Read every overwrite layer of one member
+ * Overwrite layers of member
  * @param {string} accountId - Account identifier
  * @return {Promise<PermissionLayers>} - Overwrites per layer
  */
@@ -381,7 +381,7 @@ export const readOverrides = async (accountId: string): Promise<PermissionLayers
 }
 
 /**
- * Replace the overwrites of one member on a single layer
+ * Replace overwrites of member layer
  * @param {string} accountId - Account identifier
  * @param {PermissionOverwrite[]} overwrites - Wanted overwrites
  * @param {string | null} youtuberId - Creator the layer belongs to
@@ -399,7 +399,7 @@ export const replaceOverrides = async (
   })
   if (!account) throw notFound()
 
-  // An overwrite only ever lands on a creator the member is actually attached to
+  // Overwrite lands only on attached creator
   if (youtuberId !== null && !account.youtubers.some((entry) => entry.id === youtuberId)) {
     throw notFound()
   }

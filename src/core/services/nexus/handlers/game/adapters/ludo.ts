@@ -5,7 +5,7 @@ import { COMMON_CAPABILITIES } from '@/core/services/nexus/handlers/game/adapter
 import type { GameAdapter } from '@/core/services/nexus/handlers/game/adapters/types'
 
 /**
- * Ludo, the board is public
+ * Ludo
  * @type {GameAdapter}
  */
 

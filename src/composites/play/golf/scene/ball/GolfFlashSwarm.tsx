@@ -12,7 +12,7 @@ import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 
 const { swarm } = GOLF_SCENE
 
-// Spot of the ball at a moment
+// Ball spot at a moment
 interface Waypoint {
   x: number
   y: number
@@ -21,8 +21,8 @@ interface Waypoint {
 }
 
 /**
- * Rainbow cubes streaming behind a flashed ball for the whole stroke
- * @param {Object} props - Ball and motion
+ * Rainbow cubes behind ball
+ * @param {Object} props - Ball & motion
  * @param {RefObject<Group | null>} props.target - Ball group
  * @param {RefObject<GolfMotion>} props.motionRef - Motion
  * @param {string} props.id - Ball account
@@ -75,7 +75,7 @@ export const GolfFlashSwarm = ({
       }
     }
 
-    // Each cube sits further back, circling the path
+    // Each cube sits further back
     let waypoint = path.current.length - 1
     for (let index = 0; index < swarm.count; index += 1) {
       const share = index / swarm.count

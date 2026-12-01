@@ -1,0 +1,40 @@
+import catalogue from './emojis.json'
+
+/**
+ * One glyph & its two languages
+ * @typedef {Object} EmojiEntry
+ * @property {string} glyph - Rendered character
+ * @property {string} fr - French name
+ * @property {string} en - English name
+ * @property {string[]} tags - Keywords of both languages
+ */
+
+export interface EmojiEntry {
+  glyph: string
+  fr: string
+  en: string
+  tags: string[]
+}
+
+/**
+ * Family of keyboard glyph groups
+ * @typedef {Object} EmojiGroup
+ * @property {string} key - Family identifier
+ * @property {string} fr - French family name
+ * @property {string} en - English family name
+ * @property {EmojiEntry[]} emojis - Glyphs of the family
+ */
+
+export interface EmojiGroup {
+  key: string
+  fr: string
+  en: string
+  emojis: EmojiEntry[]
+}
+
+/**
+ * Glyphs offered by the picker
+ * @type {EmojiGroup[]}
+ */
+
+export const EMOJI_GROUPS: EmojiGroup[] = catalogue.groups

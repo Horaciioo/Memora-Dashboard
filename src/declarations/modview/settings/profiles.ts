@@ -1,0 +1,85 @@
+import { createRegistry } from '@/core/lib/registry'
+import type { ColumnSpec } from '@/core/lib/modview/view/layout'
+import type { ModViewWindow } from '@/types/live/modview'
+
+/**
+ * Mod View seat arrangement
+ * @type {Record<string, string>}
+ */
+
+export const ModViewProfiles = {
+  Moderator: 'moderator',
+  Referent: 'referent',
+  Lead: 'lead',
+  Admin: 'admin',
+} as const
+
+export type ModViewProfileName = (typeof ModViewProfiles)[keyof typeof ModViewProfiles]
+
+/**
+ * One seat of the Mod View
+ * @typedef {Object} ModViewProfileOption
+ * @property {string} label - Seat name
+ * @property {ModViewWindow[]} windows - Windows the seat may open
+ * @property {ColumnSpec[]} columns - Starting arrangement
+ * @property {number[]} widths - Starting width of each column
+ * @property {Partial<Record<ModViewWindow, number>>} sizes - Starting height share of a window
+ * @property {ModViewWindow[]} hidden - Windows closed at first
+ */
+
+interface ModViewProfileOption {
+  label: string
+  windows: ModViewWindow[]
+  columns: ColumnSpec[]
+  widths: number[]
+  sizes: Partial<Record<ModViewWindow, number>>
+  hidden: ModViewWindow[]
+}
+
+const FLOOR: ModViewWindow[] = ['stream', 'chat', 'automod', 'modActions', 'community']
+
+// Stream & chat get room first
+const SIZES: Partial<Record<ModViewWindow, number>> = { stream: 1.6 }
+
+// The audience is a sidebar glyph
+const FLOOR_COLUMNS: ColumnSpec[] = [['stream', ['modActions', 'automod']], ['chat']]
+
+const PROFILE_MAP: Record<ModViewProfileName, ModViewProfileOption> = {
+  moderator: {
+    label: 'Modérateur',
+    windows: FLOOR,
+    columns: FLOOR_COLUMNS,
+    widths: [1.7, 1],
+    sizes: SIZES,
+    hidden: ['community'],
+  },
+  referent: {
+    label: 'Référent',
+    windows: FLOOR,
+    columns: FLOOR_COLUMNS,
+    widths: [1.7, 1],
+    sizes: SIZES,
+    hidden: ['community'],
+  },
+  lead: {
+    label: 'Responsable',
+    windows: [...FLOOR, 'inspect'],
+    columns: [
+      ['stream', ['modActions', 'automod']],
+      ['chat', 'inspect'],
+    ],
+    widths: [1.7, 1],
+    sizes: SIZES,
+    hidden: [],
+  },
+  admin: {
+    label: 'Admin',
+    windows: [...FLOOR, 'inspect'],
+    columns: [['stream', ['modActions', 'automod']], ['chat'], ['inspect']],
+    widths: [1.7, 1, 0.8],
+    sizes: SIZES,
+    hidden: [],
+  },
+}
+
+export const MODVIEW_PROFILES = createRegistry(PROFILE_MAP)

@@ -1,5 +1,8 @@
-import { FINISHED_RECRUITMENT_STATUSES, RecruitmentStatuses } from '@/utils/constants/recruitment'
-import type { RecruitmentStatusName } from '@/utils/constants/recruitment'
+import {
+  FINISHED_RECRUITMENT_STATUSES,
+  RecruitmentStatuses,
+} from '@/utils/constants/organisation/recruitment'
+import type { RecruitmentStatusName } from '@/utils/constants/organisation/recruitment'
 
 /**
  * Whether accepted candidates may be admitted
@@ -12,7 +15,7 @@ export const isAdmissionOpen = (status: string, isClosing: boolean): boolean =>
   isClosing || FINISHED_RECRUITMENT_STATUSES.includes(status as RecruitmentStatusName)
 
 /**
- * Whether an edit tries to close without the closure
+ * Whether edit closes without closure
  * @param {string | undefined} next - Wanted status
  * @param {string} current - Status held
  * @return {boolean} - Closing by hand

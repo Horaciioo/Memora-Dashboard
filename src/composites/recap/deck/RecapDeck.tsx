@@ -14,12 +14,12 @@ import { useRecapStore } from '@/core/store/recap'
 import { RECAP_COPY } from '@/declarations/recap/copy'
 import { RECAP_DECK } from '@/declarations/ui/variants'
 import { useFeatures } from '@/managers/front-end/FeaturesManager'
-import { fillTemplate } from '@/utils/format/strings'
+import { fillTemplate } from '@/utils/format/text/strings'
 
-// Cards a list shows at once, the rest comes on demand
+// Cards a list shows at once
 const LIST_STEP = 6
 
-// Time the "all done" line stays before the deck leaves
+// Time all done line stays
 const DONE_MS = 4000
 
 const cardOf = (card: DeckCard, isCompact = false) =>
@@ -30,7 +30,7 @@ const cardOf = (card: DeckCard, isCompact = false) =>
   )
 
 /**
- * What the member missed, one card per point, on top of the Home until it is handled
+ * What the member missed
  * @return {JSX.Element | null}
  */
 
@@ -50,7 +50,7 @@ export const RecapDeck = () => {
 
   const isDone = Boolean(recap) && isShown && cards.length === 0
 
-  // Everything handled, the deck says so then leaves and the kept window goes with it
+  // Everything handled
   useEffect(() => {
     if (!isDone) return
 

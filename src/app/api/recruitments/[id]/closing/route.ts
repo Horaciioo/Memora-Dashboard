@@ -1,10 +1,10 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { signalSession } from '@/core/lib/recruitment/signal'
+import { signalSession } from '@/core/lib/recruitment/candidates/signal'
 import { closeSession } from '@/core/services/recruitment'
 import { afterRecruitmentClosed } from '@/core/services/academy/parkour/ParkourService'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import { JOURNAL_FILES } from '@/core/services/system/FileJournal'
-import { Permissions } from '@/utils/constants/permissions'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import { JOURNAL_FILES } from '@/core/services/system/files/FileJournal'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.RecruitmentManage,

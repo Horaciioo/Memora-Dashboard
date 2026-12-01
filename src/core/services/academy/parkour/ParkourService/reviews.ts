@@ -1,5 +1,5 @@
 import 'server-only'
-import { readyForSecondPeriod, stageForLives } from '@/core/lib/academy/parkour'
+import { readyForSecondPeriod, stageForLives } from '@/core/lib/academy/journey/parkour'
 import { prisma } from '@/core/lib/db'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import {
@@ -19,27 +19,31 @@ import {
   AcademySessionStatuses,
   AcademyStages,
   ReviewStatuses,
-} from '@/utils/constants/hierarchy'
-import type { AcademyStageName } from '@/utils/constants/hierarchy'
-import { CalendarKinds, EventPurposes, EventVisibilities } from '@/utils/constants/workflow'
+} from '@/utils/constants/training/academy'
+import type { AcademyStageName } from '@/utils/constants/access/hierarchy'
+import {
+  CalendarKinds,
+  EventPurposes,
+  EventVisibilities,
+} from '@/utils/constants/organisation/calendar'
 import { addDays, startOfDay } from '@/utils/format/time/days'
 import { loadJunior, responsablesOf } from '@/core/services/academy/parkour/ParkourService/shared'
 import type { ParkourRow } from '@/core/services/academy/parkour/ParkourService/shared'
 
-// Column holding the moment a junior entered each check-in
+// Column with moment junior entered check-in
 const DUE_COLUMNS = {
   [AcademyStages.ReviewOne]: 'reviewOneDueAt',
   [AcademyStages.ReviewFinal]: 'reviewFinalDueAt',
 } as const
 
-// Calendar template each check-in is planned from
+// Calendar template plans each check-in
 const REVIEW_PURPOSES_BY_STAGE = {
   [AcademyStages.ReviewOne]: EventPurposes.ReviewOne,
   [AcademyStages.ReviewFinal]: EventPurposes.ReviewFinal,
 } as const
 
 /**
- * Put a check-in falling due in its referent's calendar
+ * Check-in due in referent calendar
  * @param {ParkourRow} row - Junior row
  * @param {AcademyStageName} stage - Check-in stage entered
  * @return {Promise<void>} - Planned
@@ -77,7 +81,7 @@ const planReview = async (row: ParkourRow, stage: AcademyStageName): Promise<voi
 }
 
 /**
- * Move juniors whose lives count reached a threshold
+ * Move juniors past lives threshold
  * @param {string[]} juniorIds - Juniors whose count moved
  * @return {Promise<void>} - Moved
  */
@@ -90,7 +94,7 @@ export const syncStages = async (juniorIds: string[]): Promise<void> => {
     const next = stageForLives(row.stage as AcademyStageName, row.liveCount, thresholds())
     if (next === row.stage) continue
 
-    // The moment a check-in falls due bounds its window on the calendar
+    // Check-in due moment bounds calendar window
     const dueColumn = DUE_COLUMNS[next as keyof typeof DUE_COLUMNS]
     await prisma.academyJunior.update({
       where: { id: juniorId },
@@ -101,7 +105,7 @@ export const syncStages = async (juniorIds: string[]): Promise<void> => {
 }
 
 /**
- * Refuse a check-in deposit while its account or its grades are missing
+ * Refuse deposit missing account grades
  * @param {string} reviewId - Check-in
  * @return {Promise<void>} - Throws when incomplete
  */
@@ -119,7 +123,7 @@ export const assertReviewComplete = async (reviewId: string): Promise<void> => {
   if (!review) throw notFound()
   if (review.summary.trim() === '') throw conflict(PARKOUR_COPY.submitIncomplete)
 
-  // The first check-in also needs every competency graded once
+  // First check-in needs competencies graded
   if (review.stage !== AcademyStages.ReviewOne) return
 
   const [skills, graded] = await Promise.all([
@@ -143,7 +147,7 @@ export const assertReviewComplete = async (reviewId: string): Promise<void> => {
 }
 
 /**
- * Tell the responsables a check-in waits on their decision
+ * Tell responsables check-in waits
  * @param {string} reviewId - Check-in
  * @param {string} actorId - Referent who deposited it
  * @return {Promise<void>} - Told
@@ -167,7 +171,7 @@ export const afterReviewSubmitted = async (reviewId: string, actorId: string): P
 }
 
 /**
- * Read the third period deadline a decision carries
+ * Read third period deadline
  * @param {Record<string, unknown>} raw - Request body
  * @return {Date} - Deadline
  */
@@ -196,7 +200,7 @@ export const readThirdPeriodDeadline = (raw: Record<string, unknown>): Date => {
 }
 
 /**
- * Open the second period for a whole promotion
+ * Open second period for promotion
  * @param {string} sessionId - Promotion
  * @param {string | null} actorId - Who opened it
  * @return {Promise<void>} - Opened
@@ -206,7 +210,7 @@ const openSecondPeriod = async (sessionId: string, actorId: string | null): Prom
   const now = new Date()
   await prisma.academySession.update({ where: { id: sessionId }, data: { secondPeriodAt: now } })
 
-  // Juniors whose passage was granted enter it together
+  // Juniors granted passage enter together
   const granted = await prisma.academyJunior.findMany({
     where: {
       sessionId,
@@ -233,7 +237,7 @@ const openSecondPeriod = async (sessionId: string, actorId: string | null): Prom
 }
 
 /**
- * Open the second period once every junior of the promotion is decided
+ * Open second period once decided
  * @param {string} sessionId - Promotion
  * @return {Promise<void>} - Opened when ready
  */

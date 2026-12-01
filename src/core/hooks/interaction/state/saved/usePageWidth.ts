@@ -4,7 +4,7 @@ import { usePersistedFlag } from '@/core/hooks/interaction/state/saved/usePersis
 
 /**
  * Page column width
- * @return {{ isWide: boolean, setWide: (wide: boolean) => void }} - Width and setter
+ * @return {{ isWide: boolean, setWide: (wide: boolean) => void }} - Width & setter
  */
 
 export const usePageWidth = () => {

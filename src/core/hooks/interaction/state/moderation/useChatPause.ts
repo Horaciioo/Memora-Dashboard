@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-import type { ChatMessage } from '@/types/modview'
+import type { ChatMessage } from '@/types/live/chat'
 
-// Pixels from the bottom still read as following
+// Pixels from bottom mean following
 const FOLLOW_SLACK = 48
 
 /**
@@ -15,10 +15,10 @@ const FOLLOW_SLACK = 48
 export type ChatPause = 'scroll' | 'hover' | 'manual' | null
 
 /**
- * Chat that stands still under the reader: scrolled up or hovered, lines freeze until resumed
+ * Chat still under reader when scrolled
  * @param {ChatMessage[]} messages - Live lines
  * @param {boolean} pauseOnHover - Hover freezes
- * @return {Object} - Lines shown, pause and handlers
+ * @return {Object} - Lines shown
  */
 
 export const useChatPause = (messages: ChatMessage[], pauseOnHover: boolean) => {
@@ -62,7 +62,7 @@ export const useChatPause = (messages: ChatMessage[], pauseOnHover: boolean) => 
     setHovered(true)
   }
 
-  // Frozen while a key is held, back to the live and its end on release
+  // Frozen while a key is held
   const hold = (isHeld: boolean) => {
     if (isHeld) {
       if (!pause) setFrozen(messages)

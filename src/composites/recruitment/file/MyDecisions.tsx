@@ -5,16 +5,16 @@ import { useState } from 'react'
 import { FloatingLayer } from '@/components/structures/overlays/FloatingLayer'
 import { DECISION_OUTCOMES } from '@/declarations/reference/fixed'
 import { MY_STATS_COPY } from '@/declarations/recruitment/copy'
-import { accentColour } from '@/declarations/ui/theme'
+import { accentColour } from '@/declarations/ui/theme/accents'
 import { MY_DAY, MY_STATS, TIP } from '@/declarations/ui/variants'
-import type { RecruitmentOutcomeView } from '@/types/recruitment'
+import type { RecruitmentOutcomeView } from '@/types/organisation/recruitment'
 
 export interface MyDecisionsProps {
   outcomes: RecruitmentOutcomeView[]
   verdicts: Record<string, number>
 }
 
-// Ring geometry, one ring per decision from the outside in, each starting a little further
+// Ring geometry
 const OUTER_RADIUS = 16.2
 const RING_STEP = 3.6
 const RING_WIDTH = 2.4
@@ -30,7 +30,7 @@ const RING_COLOURS: Record<string, string> = {
 
 /**
  * Concentric rings of the decisions given
- * @param {MyDecisionsProps} props - Outcomes and their counts
+ * @param {MyDecisionsProps} props - Outcomes & their counts
  * @return {JSX.Element}
  */
 

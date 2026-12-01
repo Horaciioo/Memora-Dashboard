@@ -1,10 +1,10 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { addDays } from '@/core/lib/assistant/dates'
+import { addDays } from '@/core/lib/assistant/language/dates'
 import type { StatMeasureId } from '@/declarations/assistant/stats'
-import type { PeriodMatch } from '@/core/lib/assistant/period'
-import { WorkflowPhases } from '@/utils/constants/workflow'
+import type { PeriodMatch } from '@/core/lib/assistant/language/period'
+import { WorkflowPhases } from '@/utils/constants/organisation/workflow'
 import { wallToInstant } from '@/utils/format/time/zone'
 
 /**
@@ -21,17 +21,17 @@ export interface ReadInput {
   today: string
 }
 
-// Instants a window covers, the end day included
+// Instants a window covers
 const spanOf = ({ start, end }: PeriodMatch) => ({
   gte: wallToInstant(`${start}T00:00`),
   lt: wallToInstant(`${addDays(end, 1)}T00:00`),
 })
 
-// A task is open until its state is a done one
+// Task open until done state
 const OPEN_TASK = { archived: false, state: { phase: { not: WorkflowPhases.Done } } } as const
 
 /**
- * One reader per figure, each a bounded indexed query
+ * One reader per figure
  * @type {Record<StatMeasureId, (input: ReadInput) => Promise<number>>}
  */
 

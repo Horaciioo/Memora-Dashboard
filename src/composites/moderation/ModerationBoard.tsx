@@ -3,36 +3,40 @@
 import Link from '@/components/elements/navigation/AppLink'
 import { useMemo, useState } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
 import { SegmentedControl } from '@/components/elements/actions/SegmentedControl'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import { BrandLoader } from '@/components/elements/feedback/BrandLoader'
 import { Skeleton } from '@/components/elements/feedback/Skeleton'
 import { Input } from '@/components/elements/forms/inputs/Input'
-import { PageOptions, type PageOption } from '@/components/structures/page/PageOptions'
+import { PageOptions, type PageOption } from '@/components/structures/page/header/PageOptions'
 import { Drawer } from '@/components/structures/overlays/Drawer'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
 import { LiveconTitle } from '@/composites/moderation/LiveconTitle'
 import { SanctionLegend } from '@/composites/moderation/SanctionLegend'
 import { OffenseGroups } from '@/composites/moderation/OffenseGroups'
 import { OffenseSheet } from '@/composites/moderation/OffenseSheet'
-import { useSanctions } from '@/core/hooks/data/lives/useSanctions'
+import { useSanctions } from '@/core/hooks/data/lives/viewer/useSanctions'
 import { groupOffenses } from '@/core/lib/sanctions/groups'
 import { ROUTES } from '@/declarations/navigation'
 import { SANCTION_COPY } from '@/declarations/sanctions/copy'
 import { PAGE_OPTIONS_COPY } from '@/declarations/ui/copy'
 import { TOUR_BEACONS } from '@/declarations/tour/beacons'
-import { beaconProps } from '@/declarations/ui/beacons'
+import { beaconProps } from '@/declarations/ui/decor/beacons'
 import { SANCTION_PANEL_REGISTRY } from '@/declarations/sanctions/registries'
 import { measureSeed } from '@/declarations/sanctions/measures'
 import { SANCTION_TEMPLATES } from '@/declarations/sanctions/template'
 import { LIVECON_TITLE, SANCTION_PANEL } from '@/declarations/ui/variants'
-import type { FieldDefinition, FieldOption } from '@/types/forms'
-import type { LiveconLevelView, LiveconStateView } from '@/types/livecon'
-import type { SanctionMeasureView, SanctionOffenseCard, SanctionPanelView } from '@/types/sanctions'
-import { SanctionPanels } from '@/utils/constants/moderation'
-import type { SanctionPanelName } from '@/utils/constants/moderation'
+import type { FieldDefinition, FieldOption } from '@/types/content/forms'
+import type { LiveconLevelView, LiveconStateView } from '@/types/live/livecon'
+import type {
+  SanctionMeasureView,
+  SanctionOffenseCard,
+  SanctionPanelView,
+} from '@/types/live/sanctions'
+import { SanctionPanels } from '@/utils/constants/live/moderation'
+import type { SanctionPanelName } from '@/utils/constants/live/moderation'
 
 export interface ModerationBoardProps {
   creatorId: string
@@ -49,8 +53,7 @@ export interface ModerationBoardProps {
 }
 
 /**
- * Sanction panel of the creator the member works for: the livecon in force on top, then every
- * offence of the member's surface as a box, each opening its full sheet
+ * Creator sanction panel with livecon
  * @param {ModerationBoardProps} props - Creator
  * @return {JSX.Element}
  */
@@ -83,7 +86,7 @@ export const ModerationBoard = ({
     [search, sanctions.panel.offenses]
   )
 
-  // A ladder only offers its surface's measures
+  // Ladder offers surface measures only
   const panelMeasures = useMemo(
     () => measures.filter((measure) => measureSeed(measure.name)?.panels?.includes(panel) ?? true),
     [measures, panel]

@@ -1,4 +1,4 @@
-// Score of a place, above any performance
+// Score of a place
 const PLACE_WEIGHT = 1000
 
 // Points for a ship sunk
@@ -7,7 +7,7 @@ const SUNK_POINTS = 20
 /**
  * Final score of a captain
  * @param {Object} input - Standing
- * @param {number} input.place - Place won, 1 is best
+ * @param {number} input.place - Place won
  * @param {number} input.players - Players at the table
  * @param {number} input.sunk - Ships sunk
  * @param {number} input.hits - Squares hit

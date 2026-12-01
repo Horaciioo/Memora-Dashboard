@@ -11,7 +11,7 @@ import {
   standing,
 } from '@/core/services/play/naval/NavalTable'
 import type { NavalTable } from '@/core/services/play/naval/NavalTable'
-import { NavalModes, NavalPhases, NavalResults } from '@/utils/constants/play'
+import { NavalModes, NavalPhases, NavalResults } from '@/utils/constants/games/naval'
 
 /**
  * Rounds of the bracket in play
@@ -25,10 +25,10 @@ export const roundsOf = (table: NavalTable): number =>
   )
 
 /**
- * Put a captain out of the fight
+ * Captain out of fight
  * @param {NavalTable} table - Table
  * @param {string} accountId - Captain
- * @param {number} [place] - Place won, the standing count by default
+ * @param {number} [place] - Place won
  * @return {Promise<void>} - Written
  */
 
@@ -47,7 +47,7 @@ export const eliminate = async (
 }
 
 /**
- * Close a match, the beaten of a bracket fall out
+ * Close a match
  * @param {NavalTable} table - Table
  * @param {NavalMatch} match - Match
  * @param {string} winnerId - Winner
@@ -71,7 +71,7 @@ export const finishMatch = async (
 }
 
 /**
- * Shots of one captain, as the score reads them
+ * Shots of one captain
  * @param {NavalTable} table - Table
  * @param {string} accountId - Shooter
  * @return {{ sunk: number; hits: number }} - Counters
@@ -87,7 +87,7 @@ const tallyOf = (table: NavalTable, accountId: string) => {
 }
 
 /**
- * End the battle, places and scores written
+ * End the battle
  * @param {NavalTable} table - Table
  * @param {string | null} winnerId - Last captain afloat
  * @return {Promise<void>} - Written
@@ -98,7 +98,7 @@ export const closeBattle = async (table: NavalTable, winnerId: string | null): P
   const { captains } = table
 
   for (const captain of captains) {
-    // Whoever is left without a place shares the last one
+    // Lone leftover place shares last one
     const place = captain.place ?? captains.length
     await table.tx.playSeat.update({
       where: {

@@ -1,6 +1,6 @@
 'use client'
 
-import { PlayCountdown } from '@/composites/play/baccalaureat/PlayCountdown'
+import { PlayCountdown } from '@/composites/play/baccalaureat/hud/PlayCountdown'
 import { secondsTo } from '@/composites/play/baccalaureat/types'
 import { SuspensGallows } from '@/composites/play/suspens/SuspensGallows'
 import { SuspensHud } from '@/composites/play/suspens/SuspensHud'
@@ -12,26 +12,27 @@ import { SuspensWordForm } from '@/composites/play/suspens/SuspensWordForm'
 import type { SuspensBoardView, SuspensFace } from '@/composites/play/suspens/types'
 import { useLetterKeys } from '@/composites/play/suspens/useLetterKeys'
 import { useSuspensSounds } from '@/composites/play/suspens/useSuspensSounds'
-import { usePlainBoard } from '@/core/hooks/data/play/usePlainBoard'
+import { usePlainBoard } from '@/core/hooks/data/play/games/usePlainBoard'
 import { usePlayAct } from '@/core/hooks/data/play/usePlayAct'
 import { useServerNow } from '@/core/hooks/interaction/state/time/useServerNow'
 import { fillPlayMessage, SUSPENS_BOARD_COPY, SUSPENS_SETTINGS } from '@/declarations/play'
 import { SUSPENS_BOARD } from '@/declarations/ui/variants'
-import { PlayGames, SuspensPhases } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
+import { SuspensPhases } from '@/utils/constants/games/suspens'
 import { SECOND_MS } from '@/utils/constants/time'
 
 export interface SuspensBoardProps {
   sessionId: string
   board: SuspensBoardView
-  // Every seat, with its face
+  // Every seat
   faces: { accountId: string; name: string; avatarUrl: string | null }[]
   viewerId: string
   isSeated: boolean
 }
 
 /**
- * Suspens screen: the gallows beside the word, the keys or the setter's field, live
- * @param {SuspensBoardProps} props - Board and table
+ * Suspens screen gallows & keys
+ * @param {SuspensBoardProps} props - Board & table
  * @return {JSX.Element}
  */
 
@@ -96,7 +97,7 @@ export const SuspensBoard = ({
         isSeated={isSeated}
         isReveal={Boolean(board.reveal)}
         clock={{
-          // New turn, new bar
+          // New turn
           key: `clock-${board.round}-${board.turnNo}-${board.phase}`,
           startsAt: start,
           endsAt: isPicking ? board.pickEndsAt : (board.turnEndsAt ?? board.pickEndsAt),

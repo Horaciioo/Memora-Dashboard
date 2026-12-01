@@ -1,13 +1,10 @@
 import { createRegistry } from '@/core/lib/registry'
-import type { IconName } from '@/declarations/ui/icons'
-import {
-  AbsenceStatuses,
-  AttendeeKinds,
-  EventVisibilities,
-  FunctionKinds,
-  WorkflowPhases,
-  WorkflowScopes,
-} from '@/utils/constants/workflow'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
+import { AttendeeKinds } from '@/utils/constants/organisation/meetings'
+import { EventVisibilities } from '@/utils/constants/organisation/calendar'
+import { FunctionKinds } from '@/utils/constants/access/functions'
+import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/organisation/workflow'
 import type {
   AbsenceStatusName,
   AttendeeKindName,
@@ -15,7 +12,7 @@ import type {
   FunctionKindName,
   WorkflowPhaseName,
   WorkflowScopeName,
-} from '@/utils/constants/workflow'
+} from '@/utils/constants/organisation/workflow'
 
 /**
  * Labelled option

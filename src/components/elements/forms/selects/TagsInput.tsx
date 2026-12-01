@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { TAGS_STYLES } from '@/declarations/ui/variants'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { ACTION_COPY } from '@/declarations/ui/copy'
 import { cn } from '@/utils/classnames'
 
@@ -41,7 +41,7 @@ export const TagsInput = ({
     const entry = draft.trim()
     setDraft('')
 
-    // Duplicates and overflow are dropped silently
+    // Duplicates & overflow are dropped silently
     if (entry.length === 0 || value.includes(entry)) return
     if (maxItems !== undefined && value.length >= maxItems) return
 
@@ -77,7 +77,7 @@ export const TagsInput = ({
             return
           }
 
-          // Backspace on an empty draft removes the last entry
+          // Backspace removes last draft entry
           if (event.key === 'Backspace' && draft.length === 0 && value.length > 0) {
             onChange(value.slice(0, -1))
           }

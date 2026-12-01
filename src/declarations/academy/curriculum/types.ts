@@ -1,14 +1,13 @@
 import type { MaturityName } from '@/declarations/maturity/registries'
-// Read by the seed on plain node
-import type { ModViewScene, SceneStep } from '@/core/lib/modview/scene'
-import type { IconName } from '@/declarations/ui/icons'
-import type { ModViewTarget, ModViewWindow } from '@/types/modview'
-import type { SanctionGravityName } from '@/utils/constants/moderation'
-import type { DiscordAuthor, DiscordScene, DiscordSceneStep } from '@/types/replicas'
+// Read by seed on node
+import type { ModViewScene, SceneStep } from '@/core/lib/modview/view/scene'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { ModViewTarget, ModViewWindow } from '@/types/live/modview'
+import type { SanctionGravityName } from '@/utils/constants/live/moderation'
+import type { DiscordAuthor, DiscordScene, DiscordSceneStep } from '@/types/system/replicas'
 
 /**
- * Track a course belongs to: indispensable during the first period, secondary from the second,
- * or a module of the Legacy track
+ * Track key in first period
  * @typedef {'indispensable' | 'secondary' | 'legacy'} CourseTrack
  */
 
@@ -45,7 +44,7 @@ export interface ChatLine {
 export type CourseTone = 'neutral' | 'brand' | 'info' | 'success' | 'caution' | 'danger'
 
 /**
- * One card of a key points block
+ * One card of key points
  * @typedef {Object} KeyPoint
  * @property {IconName} glyph - Drawing on the card
  * @property {string} title - Two or three words
@@ -77,7 +76,7 @@ export interface DiagramNode {
 }
 
 /**
- * One side of a do and don't comparison
+ * One side of do & don't
  * @typedef {Object} CompareSide
  * @property {string} title - Heading of the column
  * @property {string[]} items - Short lines
@@ -89,13 +88,13 @@ export interface CompareSide {
 }
 
 /**
- * One step of a guided demonstration of the moderator view
+ * One guided moderator view step
  * @typedef {Object} DemoStep
- * @property {string} caption - What the coach says at this step
- * @property {number} [target] - Index of the line the step is about
+ * @property {string} caption - What the coach says here
+ * @property {number} [target] - Index of the line in question
  * @property {'delete' | 'warn' | 'timeout' | 'ban' | 'command'} [act] - Gesture played on it
  * @property {string} [detail] - Duration of a timeout
- * @property {ChatLine} [say] - Line that arrives in the chat at this step
+ * @property {ChatLine} [say] - Line arriving in the chat
  */
 
 export interface DemoStep {
@@ -107,7 +106,7 @@ export interface DemoStep {
 }
 
 /**
- * One stop of a guided tour of the Mod View
+ * One Mod View tour stop
  * @typedef {Object} TourStop
  * @property {ModViewTarget} target - Part lit
  * @property {string} label - Name in the side list
@@ -121,7 +120,7 @@ export interface TourStop {
 }
 
 /**
- * One part of the Mod View opened on its own
+ * One Mod View part opened alone
  * @typedef {Object} FocusItem
  * @property {string} key - Stable key
  * @property {string} label - Button label
@@ -155,7 +154,7 @@ export interface HierarchyRung {
 }
 
 /**
- * One livecon level as the course tells it
+ * One livecon level as course tells
  * @typedef {Object} LiveconStop
  * @property {number} level - Level number
  * @property {string} text - What it means
@@ -169,10 +168,10 @@ export interface LiveconStop {
 }
 
 /**
- * How an offence of the panel is handled at one Livecon level
+ * Offence handling per Livecon level
  * @typedef {Object} SanctionBoxLevel
  * @property {number} level - Livecon level
- * @property {{ condition: string, measures: string[] }[]} tiers - What applies on sight, then at each repeat
+ * @property {{ condition: string, measures: string[] }[]} tiers - What applies on sight
  */
 
 export interface SanctionBoxLevel {
@@ -181,13 +180,13 @@ export interface SanctionBoxLevel {
 }
 
 /**
- * One part of the decision chart, centred on a grid of 160 by 100
+ * One part of the decision chart
  * @typedef {Object} OrgNode
  * @property {string} key - Stable key
  * @property {string} label - Who it is
- * @property {number} x - Centre, left to right
- * @property {number} y - Centre, top to bottom
- * @property {OrgRole} role - Who it is in the chain, which gives its colour
+ * @property {number} x - Centre
+ * @property {number} y - Centre
+ * @property {OrgRole} role - Who it is in the chain
  */
 
 export type OrgRole = 'owner' | 'admin' | 'lead' | 'moderation' | 'outside'
@@ -205,7 +204,7 @@ export interface OrgNode {
  * @typedef {Object} OrgLink
  * @property {string} from - Node it leaves
  * @property {string} to - Node it reaches
- * @property {boolean} [turns] - Leaves upright, then turns into the side of the target
+ * @property {boolean} [turns] - Leaves upright
  */
 
 export interface OrgLink {
@@ -215,7 +214,7 @@ export interface OrgLink {
 }
 
 /**
- * Words said beside a part of the decision chart
+ * Decision chart words
  * @typedef {Object} OrgBubble
  * @property {string} node - Node it sits beside
  * @property {string} text - What is said
@@ -227,7 +226,7 @@ export interface OrgBubble {
 }
 
 /**
- * One level and its instruction in a table of rules
+ * One level & its rule row
  * @typedef {Object} LiveconRule
  * @property {number} level - Level number
  * @property {string} text - What the moderation does
@@ -239,7 +238,7 @@ export interface LiveconRule {
 }
 
 /**
- * One example message drawn in the Discord replica
+ * One example message in replica
  * @typedef {Object} DiscordExampleLine
  * @property {DiscordAuthor} author - Who writes
  * @property {string} text - Message
@@ -251,7 +250,7 @@ export interface DiscordExampleLine {
 }
 
 /**
- * One step of the support guide shown beside a simulation
+ * One support guide step beside sim
  * @typedef {Object} GuideStep
  * @property {string} title - Step name
  * @property {string[]} tips - Its advice
@@ -284,7 +283,7 @@ export interface ReplicaRun {
  * @property {string} key - Stable key
  * @property {DiscordSceneStep[]} steps - Beats played on reaching it
  * @property {string} [prompt] - Question asked once played
- * @property {{ key: string, label: string, next: string }[]} [options] - Choices and where they lead
+ * @property {{ key: string, label: string, next: string }[]} [options] - Choices & where they lead
  * @property {{ good: boolean, title: string, body: string }} [ending] - Verdict of a leaf
  */
 
@@ -317,7 +316,7 @@ export interface PanelCard {
  * @property {IconName} icon - Glyph
  * @property {string} label - What it measures
  * @property {string} value - What the file says
- * @property {boolean} [blink] - Flashes when the learner is asked to look again
+ * @property {boolean} [blink] - Flashes when asked to look again
  */
 
 export interface JudgementFact {
@@ -329,18 +328,18 @@ export interface JudgementFact {
 }
 
 /**
- * A case where the learner weighs the panel against the person
+ * Learner weighs panel against person
  * @typedef {Object} JudgementCase
  * @property {string} context - Said before the scene plays
- * @property {ChatLine[]} chat - Chat played first, the flagged line is the offence
- * @property {string} viewer - Who it is about, as named in the chat
+ * @property {ChatLine[]} chat - Chat played first
+ * @property {string} viewer - Who it is about
  * @property {JudgementFact[]} facts - Their file
- * @property {Object} panel - Livecon level and offence as the panel shows them
+ * @property {Object} panel - Livecon level & offence
  * @property {string} question - Asked once the file is open
  * @property {{ yes: string, no: string }} answers - The two replies
  * @property {{ title: string, text: string }} doubt - Said to whoever answers yes
  * @property {{ title: string, text: string, action: string }} reveal - The human judgement
- * @property {Object} warn - The warning typed, its reply in the chat and its trace
+ * @property {Object} warn - The warning typed
  */
 
 export interface JudgementCase {
@@ -362,7 +361,7 @@ export interface JudgementCase {
 }
 
 /**
- * Where a role's box sits on the page
+ * Role box page position
  * @typedef {'left' | 'center' | 'right'} RoleSide
  */
 
@@ -461,7 +460,7 @@ export type ReadBlock =
       key: string
       title: string
       surface: 'twitch' | 'youtube' | 'discord'
-      // Chat as it stands before the first step
+      // Chat before first step
       lines: ChatLine[]
       steps: DemoStep[]
     }
@@ -490,7 +489,7 @@ export type ReadBlock =
       page: { icon: IconName; label: string }
       intro: string
       outro: string
-      // The panel as that page shows it: the level, offences by gravity, the one opened
+      // Panel as page shows level
       panel: {
         level: number
         levelAccent: string
@@ -634,9 +633,9 @@ export type ExerciseBlock =
       title: string
       // Said before the scene plays
       context: string
-      // Handover told first, the scene plays once it is over
+      // Handover told first
       conversation?: ConversationLine[]
-      // Updates played once the handover is over
+      // Updates played after handover
       reaction?: SceneStep[]
       scene: ModViewScene
       // Asked once it has played
@@ -662,7 +661,7 @@ export type ExerciseBlock =
       // Button the game waits for
       startLabel?: string
       guide?: GuideStep[]
-      // Decor and first beats
+      // Decor & first beats
       opening: DiscordScene
       root: string
       nodes: BranchNode[]

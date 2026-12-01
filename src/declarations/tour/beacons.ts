@@ -1,5 +1,5 @@
 /**
- * Parts of the pages the first visit lights up
+ * Page parts first visit lights up
  * @type {Record<string, string>}
  */
 

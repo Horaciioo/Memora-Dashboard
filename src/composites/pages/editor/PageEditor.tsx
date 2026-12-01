@@ -29,7 +29,7 @@ import { cn } from '@/utils/classnames'
 export interface PageEditorProps {
   pageId: string
   shared: SharedDoc
-  // Name and caret colour of this member
+  // Name & caret colour of this member
   user: { name: string; image: string | null; tint: number }
   editable: boolean
   onReady: (editor: Editor | null) => void
@@ -39,7 +39,7 @@ export interface PageEditorProps {
 
 /**
  * Block editor of a private page
- * @param {PageEditorProps} props - Document, rights and gestures
+ * @param {PageEditorProps} props - Document
  * @return {JSX.Element}
  */
 

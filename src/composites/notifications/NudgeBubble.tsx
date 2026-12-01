@@ -33,7 +33,7 @@ export const NudgeBubble = ({ onGone, children }: NudgeBubbleProps) => {
 
   const fold = useCallback(() => setClosing(true), [])
 
-  // Hold, paused under the pointer
+  // Hold
   useEffect(() => {
     if (isHeld) return
 

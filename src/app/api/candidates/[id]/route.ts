@@ -1,7 +1,7 @@
 import { forbidden, invalidInput } from '@/core/lib/errors'
 import { parseFormValues } from '@/core/lib/forms'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { signalCandidate, signalCandidateRemoved } from '@/core/lib/recruitment/signal'
+import { signalCandidate, signalCandidateRemoved } from '@/core/lib/recruitment/candidates/signal'
 import {
   candidateFields,
   candidateSession,
@@ -11,16 +11,16 @@ import {
   updateCandidate,
 } from '@/core/services/recruitment'
 import { recruitmentModeOf } from '@/core/services/recruitment/access'
-import { readCandidate } from '@/core/services/recruitment/CandidateService'
+import { readCandidate } from '@/core/services/recruitment/candidates/CandidateService'
 import { maskForObserver } from '@/core/services/recruitment/observers/ObserverMask'
 import { candidateSessionId } from '@/core/services/recruitment/reach'
-import { applyFirstSlot } from '@/core/services/recruitment/SlotRules'
-import { assertInterviewOpen } from '@/core/services/recruitment/InterviewService'
-import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/FileJournal'
+import { applyFirstSlot } from '@/core/services/recruitment/interviews/SlotRules'
+import { assertInterviewOpen } from '@/core/services/recruitment/interviews/InterviewService'
+import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/files/FileJournal'
 import { notify } from '@/core/services/system/NotificationService'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
-import { Permissions } from '@/utils/constants/permissions'
-import { assertFileOpen } from '@/core/services/recruitment/BanService'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { assertFileOpen } from '@/core/services/recruitment/candidates/BanService'
 
 export const GET = createProtectedRoute({
   descriptor: { summary: 'Read a candidate as the session shows it', tags: ['recruitment'] },
@@ -69,7 +69,7 @@ export const PATCH = createProtectedRoute({
 
     await notify({
       kind: 'CandidateAssigned',
-      // Only the recruiters just put on the interview hear about it
+      // Only just-put recruiters hear
       recipients: candidate.recruiters.map((seat) => seat.id).filter((id) => !before.includes(id)),
       actorId: session.id,
       target: 'recruitment',

@@ -10,8 +10,12 @@ import {
   requestRealtime,
   watchRealtime,
 } from '@/core/lib/realtime/socket'
-import { REALTIME_EVENTS, REALTIME_OPS, REALTIME_SETTINGS } from '@/declarations/system/realtime'
-import type { PresenceMember } from '@/types/presence'
+import {
+  REALTIME_EVENTS,
+  REALTIME_OPS,
+  REALTIME_SETTINGS,
+} from '@/declarations/system/infrastructure/realtime'
+import type { PresenceMember } from '@/types/people/presence'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
@@ -34,7 +38,7 @@ export interface PresenceView {
 const isClosedOnServer = () => false
 
 /**
- * Seat this tab in a room and read who else is there
+ * Seat tab in room
  * @param {string} topic - Room
  * @param {string | null} place - Where this tab is
  * @return {PresenceView} - Room view
@@ -44,13 +48,13 @@ export const usePresence = (topic: string, place: string | null): PresenceView =
   const accountId = useAuthContext().session?.id
   const activity = usePresenceActivity()
   const isLive = useSyncExternalStore(watchRealtime, isRealtimeOpen, isClosedOnServer)
-  // Snapshot of its own room, none before the first
+  // Snapshot of its own room
   const [snapshot, setSnapshot] = useState<{ topic: string; members: PresenceMember[] } | null>(
     null
   )
   const [isDown, setDown] = useState(false)
   const reported = useRef({ activity, place })
-  // First snapshot after an open reports again
+  // First snapshot after open reports again
   const isSeatPending = useRef(true)
 
   const send = useCallback(() => {
@@ -75,7 +79,7 @@ export const usePresence = (topic: string, place: string | null): PresenceView =
     })
   }, [topic, send])
 
-  // Report changes, bursts merged
+  // Report changes
   useEffect(() => {
     reported.current = { activity, place }
     if (!isLive) return
@@ -84,7 +88,7 @@ export const usePresence = (topic: string, place: string | null): PresenceView =
     return () => window.clearTimeout(timer)
   }, [activity, place, isLive, send])
 
-  // Beat, reopen, grace before down
+  // Beat
   useEffect(() => {
     if (!isLive) {
       const timer = window.setTimeout(() => setDown(true), REALTIME_SETTINGS.reconnectMaxMs * 2)

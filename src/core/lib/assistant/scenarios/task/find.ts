@@ -3,8 +3,8 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { editableProps, hintOf, readTaskFile } from '@/core/lib/assistant/scenarios/task/data'
 import { TASK_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/task'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
-import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/scenario'
-import { fillTemplate } from '@/utils/format/strings'
+import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate } from '@/utils/format/text/strings'
 import { fileOfferStep, filePropsStep } from '@/core/lib/assistant/scenarios/fileSteps'
 
 // One task found by the search
@@ -34,8 +34,8 @@ const picked = (found: { taskId: string; name: string }): ScenarioMove => ({
 })
 
 /**
- * Search the words, one hit goes straight on
- * @param {ScenarioContext} context - Member and data
+ * Search the words
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -62,8 +62,8 @@ export const whoAnswer: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * One of the hits, or another search
- * @param {ScenarioContext} context - Member and data
+ * One of the hits
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Choice
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -74,7 +74,7 @@ export const whoPick: ScenarioStep = async (context, answer) =>
     : picked({ taskId: answer.value, name: answer.label })
 
 /**
- * Properties of the task with their value, the likely ones first
+ * Task properties with value
  * @param {string} id - Task identifier
  * @return {Promise<ScenarioChoice[]>} - Properties
  */
@@ -82,7 +82,7 @@ export const whoPick: ScenarioStep = async (context, answer) =>
 const propertyChoices = async (id: string): Promise<ScenarioChoice[]> => {
   const file = await readTaskFile(id)
   const { task } = file
-  // A late task needs its date and state, an orphan its owner
+  // Late task needs date & state
   const first = task.isOverdue
     ? ['dueDate', 'stateId']
     : task.owner
@@ -100,7 +100,7 @@ const propertyChoices = async (id: string): Promise<ScenarioChoice[]> => {
 
 /**
  * What can change on the task
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Menu
  */
 
@@ -114,8 +114,8 @@ export const menu: ScenarioStep = async (context) => ({
 })
 
 /**
- * Go to the property picked, or finish
- * @param {ScenarioContext} context - Member and data
+ * Go to the property picked
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Property
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -126,7 +126,7 @@ export const menuAnswer: ScenarioStep = async (context, answer) =>
     : { say: [], next: 'askProp', data: { prop: answer.value } }
 
 /**
- * On the file of a task, Memora offers to update before anything is said
+ * On the file of a task
  * @return {Promise<ScenarioMove>} - Oui or non
  */
 
@@ -134,9 +134,9 @@ export const fileOffer: ScenarioStep = fileOfferStep(COPY.fileAsk)
 
 /**
  * Oui lists the properties to tick
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Oui or non
- * @return {Promise<ScenarioMove>} - Properties, or a goodbye
+ * @return {Promise<ScenarioMove>} - Properties
  */
 
 export const fileAnswer: ScenarioStep = async (context, answer) =>
@@ -149,18 +149,18 @@ export const fileAnswer: ScenarioStep = async (context, answer) =>
     : { say: [COPY.fileNo] }
 
 /**
- * The ticked properties become a queue, asked one after the other
- * @param {ScenarioContext} context - Member and data
- * @param {ScenarioAnswer | null} answer - Properties, comma separated
+ * The ticked properties become a queue
+ * @param {ScenarioContext} context - Member & data
+ * @param {ScenarioAnswer | null} answer - Properties
  * @return {Promise<ScenarioMove>} - First of the queue
  */
 
 export const fileProps: ScenarioStep = filePropsStep(COPY.fileGo)
 
 /**
- * Next property of the queue, or the end
- * @param {ScenarioContext} context - Member and data
- * @return {Promise<ScenarioMove>} - Its question, or the end
+ * Next property of the queue
+ * @param {ScenarioContext} context - Member & data
+ * @return {Promise<ScenarioMove>} - Its question
  */
 
 export const nextProp: ScenarioStep = async (context) => {

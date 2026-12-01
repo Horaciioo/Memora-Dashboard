@@ -63,7 +63,7 @@ export const LUDO_DUEL = {
 } as const
 
 /**
- * Joker card and its chip
+ * Joker card & its chip
  * @type {Record<string, string>}
  */
 

@@ -1,11 +1,11 @@
 import { boosted, slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
-import { GolfSurfaces } from '@/utils/constants/play'
+import { GolfSurfaces } from '@/utils/constants/games/golf'
 
 const water = { surface: GolfSurfaces.Water }
 
 /**
- * Le Lac de sirop: a syrup lake, a short sugar bridge ending on a marshmallow and a long one with a boost
+ * Le Lac de sirop syrup lake
  * @return {GolfHoleLayout} - Hole
  */
 

@@ -1,0 +1,12 @@
+{
+  "name": "Live Twitch",
+  "kind": "EVENT",
+  "summary": "Live programmé du créateur sur Twitch.",
+  "accent": "#8a63d2",
+  "visibility": "EVERYONE",
+  "defaultMinutes": 180,
+  "allDay": false,
+  "icon": "twitch",
+  "platform": "TWITCH",
+  "category": "Lives"
+}

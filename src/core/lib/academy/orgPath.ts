@@ -1,7 +1,7 @@
 import type { OrgNode } from '@/declarations/academy/curriculum/types'
 
 /**
- * Point on the grid of the chart
+ * Point on chart grid
  * @typedef {Object} OrgPoint
  */
 
@@ -11,21 +11,21 @@ export interface OrgPoint {
 }
 
 /**
- * Size of a part of the chart, on its grid of 160 by 100
+ * Size of chart part
  * @type {{ width: number, height: number }}
  */
 
 export const ORG_NODE_SIZE = { width: 36, height: 11 }
 
 /**
- * Radius of the turns of an arrow
+ * Radius of arrow turns
  * @type {number}
  */
 
 export const ORG_TURN_RADIUS = 5
 
 /**
- * Room left between an arrow and the part at either end of it
+ * Room between arrow & part
  * @type {number}
  */
 
@@ -34,8 +34,8 @@ export const ORG_ARROW_GAP = 2.5
 const distance = (from: OrgPoint, to: OrgPoint): number => Math.hypot(to.x - from.x, to.y - from.y)
 
 /**
- * Path through points, each turn rounded
- * @param {OrgPoint[]} points - Start, turns, end
+ * Path through points
+ * @param {OrgPoint[]} points - Start
  * @param {number} radius - Largest radius of a turn
  * @return {string} - SVG path
  */
@@ -50,7 +50,7 @@ export const roundedPath = (points: OrgPoint[], radius: number): string => {
     const before = points[index]!
     const after = rest[index + 1]
 
-    // Last point ends the line, any other one is a turn
+    // Last point ends the line
     if (!after) {
       path += ` L ${point.x} ${point.y}`
       return
@@ -72,10 +72,10 @@ export const roundedPath = (points: OrgPoint[], radius: number): string => {
 }
 
 /**
- * Pull both ends of a line in, so it stops short of what it joins
- * @param {OrgPoint[]} points - Start, turns, end
+ * Pull both line ends in
+ * @param {OrgPoint[]} points - Start
  * @param {number} gap - Room to leave at each end
- * @return {OrgPoint[]} - The same line, shorter at both ends
+ * @return {OrgPoint[]} - The same line
  */
 
 const stopShort = (points: OrgPoint[], gap: number): OrgPoint[] => {
@@ -100,12 +100,11 @@ const stopShort = (points: OrgPoint[], gap: number): OrgPoint[] => {
 }
 
 /**
- * Points an arrow goes through between two parts, stopping short of both: straight when they line
- * up, otherwise it leaves upright and turns into the side of the target
+ * Points arrow goes through
  * @param {OrgNode} from - Part it leaves
  * @param {OrgNode} to - Part it reaches
- * @param {boolean} [turns] - Leaves upright, then turns
- * @return {OrgPoint[]} - Start, turns, end
+ * @param {boolean} [turns] - Leaves upright
+ * @return {OrgPoint[]} - Start
  */
 
 export const linkPoints = (from: OrgNode, to: OrgNode, turns = false): OrgPoint[] => {

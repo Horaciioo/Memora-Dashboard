@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { applyDiscordEvent } from '@/core/lib/replicas/discordScene'
 import type { SceneControls } from '@/core/hooks/interaction/scenes/useModViewScene'
-import type { DiscordReplicaState, DiscordSceneStep } from '@/types/replicas'
+import type { DiscordReplicaState, DiscordSceneStep } from '@/types/system/replicas'
 
 /**
  * Play a Discord scene
@@ -12,7 +12,7 @@ import type { DiscordReplicaState, DiscordSceneStep } from '@/types/replicas'
  * @param {DiscordSceneStep[]} steps - Beats in time order
  * @param {Object} [options] - Playback options
  * @param {boolean} [options.autoplay] - Starts on mount
- * @return {{ state: DiscordReplicaState, controls: SceneControls }} - State and controls
+ * @return {{ state: DiscordReplicaState, controls: SceneControls }} - State & controls
  */
 
 export const useDiscordScene = (

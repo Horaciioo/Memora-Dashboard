@@ -4,7 +4,7 @@ import { LevelFrame } from '@/composites/play/skin/LevelFrame'
 import { playTime } from '@/composites/play/member/stats/playTime'
 import { fillPlayMessage, PLAY_HUB_COPY, PLAY_PROFILE_COPY, tierOf } from '@/declarations/play'
 import { PLAY_PROFILE_HERO } from '@/declarations/ui/variants'
-import type { PlayTileTotals } from '@/types/play'
+import type { PlayTileTotals } from '@/types/games/play/profile'
 
 export interface PlayProfileHeroProps {
   totals: PlayTileTotals
@@ -16,8 +16,8 @@ export interface PlayProfileHeroProps {
 }
 
 /**
- * Profile card: portrait, level progress, gestures, and the figures worth showing
- * @param {PlayProfileHeroProps} props - Totals, player, presence, gestures
+ * Profile card figures
+ * @param {PlayProfileHeroProps} props - Totals
  * @return {JSX.Element}
  */
 
@@ -28,7 +28,7 @@ export const PlayProfileHero = ({ totals, player, badge, actions }: PlayProfileH
   const rate = Math.round(
     (totals.winRate ?? (totals.played ? totals.wins / totals.played : 0)) * 100
   )
-  // Zeroes say nothing: only what exists is shown
+  // Zeroes show only existing items
   const stats = [
     { label: PLAY_HUB_COPY.statPlayed, value: totals.played },
     { label: PLAY_HUB_COPY.recordWins, value: totals.wins },

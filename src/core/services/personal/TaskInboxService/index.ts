@@ -1,7 +1,7 @@
 import 'server-only'
-import type { PermissionHelpers, SessionUser } from '@/types/auth'
-import type { HomeTask } from '@/types/personal'
-import { Permissions } from '@/utils/constants/permissions'
+import type { PermissionHelpers, SessionUser } from '@/types/people/auth'
+import type { HomeTask } from '@/types/people/personal'
+import { Permissions } from '@/utils/constants/access/permissions'
 import { syncSystemTasks } from '@/core/services/personal/SystemTaskService'
 import {
   candidateReviewTasks,
@@ -17,7 +17,7 @@ import {
 import { unbanTasks } from '@/core/services/personal/TaskInboxService/unban'
 
 /**
- * Everything waiting on the signed-in member: what the parkour asks of their seat
+ * Parkour asks of signed-in seat
  * @param {SessionUser} viewer - Signed-in member
  * @param {PermissionHelpers} access - Permission helpers
  * @return {Promise<HomeTask[]>} - Tasks
@@ -42,7 +42,7 @@ export const myTasks = async (
   const timeline = [...preparation, ...reviews, ...trainings, ...interviews, ...requests]
   if (!access.can(Permissions.TaskRead)) return [...mentions, ...reports, ...timeline, ...play]
 
-  // The timeline opens its tasks on the board, ticking one there takes it off the home
+  // Timeline opens its tasks on board
   const [done, board] = await Promise.all([
     syncSystemTasks(viewer.id, timeline),
     boardTasks(viewer.id),

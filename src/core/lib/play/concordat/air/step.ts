@@ -8,18 +8,18 @@ import { nextRandom } from '@/core/lib/play/concordat/sim/rng'
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { weaponsOn } from '@/core/lib/play/concordat/weapons/rules'
 import { CONCORDAT, CONCORDAT_TICKS_PER_SECOND } from '@/declarations/play/concordat/rules'
-import type { ConcordatAircraft, ConcordatState } from '@/types/concordat'
+import type { ConcordatAircraft, ConcordatState } from '@/types/games/concordat'
 import {
   ConcordatBuildingKinds,
   ConcordatScarKinds,
   ConcordatTerrains,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 const { air, weapons } = CONCORDAT
 
 const widthOf = (state: ConcordatState): number => state.map.width
 
-// Tile under a point of the sky, clamped to the map
+// Tile under point of sky
 const tileUnder = (state: ConcordatState, x: number, y: number): number => {
   const { width, height } = state.map
   const column = Math.min(width - 1, Math.max(0, Math.floor(x)))
@@ -28,14 +28,14 @@ const tileUnder = (state: ConcordatState, x: number, y: number): number => {
   return row * width + column
 }
 
-// Hit one point of life, the shooter and the shot are noted for the screens
+// Hit one point of life
 const hurt = (state: ConcordatState, target: ConcordatAircraft, from: number): void => {
   target.shotAt = state.tick
   target.shotFrom = from
   target.hp--
 }
 
-// Ground fire of the batteries and the defense posts on hostile aircraft
+// Ground fire of batteries & posts
 const fireFromGround = (state: ConcordatState, flying: Map<number, [number, number]>): void => {
   const guns = state.buildings.filter(
     (building) =>
@@ -80,7 +80,7 @@ const fireFromGround = (state: ConcordatState, flying: Map<number, [number, numb
   }
 }
 
-// Odds that a shot of one kind of aircraft lands on another
+// Odds of aircraft landing on another
 const dogfightChance = (shooter: ConcordatAircraft, target: ConcordatAircraft): number => {
   if (shooter.kind === 'fighter') {
     return target.kind === 'fighter' ? air.dogfight.fighterVsFighter : air.dogfight.fighterVsHeli
@@ -89,7 +89,7 @@ const dogfightChance = (shooter: ConcordatAircraft, target: ConcordatAircraft): 
   return target.kind === 'fighter' ? air.dogfight.heliVsFighter : air.dogfight.heliVsHeli
 }
 
-// Every pair of hostile aircraft close enough trades fire
+// Hostile aircraft pairs trade fire
 const dogfight = (state: ConcordatState, flying: Map<number, [number, number]>): void => {
   const radius = air.dogfight.radius
   const list = state.aircraft
@@ -118,7 +118,7 @@ const dogfight = (state: ConcordatState, flying: Map<number, [number, number]>):
   }
 }
 
-// An aircraft that fell: a wreck on the ground and a line in the journal
+// Fallen aircraft wreck & journal line
 const wreck = (
   state: ConcordatState,
   aircraft: ConcordatAircraft,
@@ -132,7 +132,7 @@ const wreck = (
   emit(state, { tick: state.tick, kind: 'shotDown', actor: shooter, victim: aircraft.owner, tile })
 }
 
-// Fighters rake the ground under them, a little each second
+// Fighters rake the ground under them
 const strafe = (state: ConcordatState, aircraft: ConcordatAircraft, isArrival: boolean): void => {
   const holder = state.owner[aircraft.tile]
   if (!holder || !areHostile(state, aircraft.owner, holder)) return
@@ -153,7 +153,7 @@ const strafe = (state: ConcordatState, aircraft: ConcordatAircraft, isArrival: b
 }
 
 /**
- * Add the helicopters on guard to the defenses of their nation
+ * Add helicopters to nation defenses
  * @param {ConcordatState} state - Game
  * @return {void}
  */
@@ -171,7 +171,7 @@ export const applyAirGuards = (state: ConcordatState): void => {
 }
 
 /**
- * Air phase of a tick: landings, strafing, ground fire and dogfights
+ * Air phase of tick
  * @param {ConcordatState} state - Game
  * @return {void}
  */

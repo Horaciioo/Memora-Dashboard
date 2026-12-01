@@ -3,7 +3,7 @@ import { UNBAN_SETTINGS } from '@/declarations/configurations/settings'
 import { MINUTE_MS } from '@/utils/constants/time'
 
 /**
- * Discord account a person proved they hold
+ * Discord account proved held
  * @typedef {Object} UnbanIdentity
  * @property {string} discordId - Discord identifier
  * @property {string} name - Display name
@@ -17,11 +17,11 @@ export interface UnbanIdentity {
 }
 
 /**
- * What the cookie carries between the link and the server
+ * What cookie carries to server
  * @typedef {Object} UnbanTicket
  * @property {string} creator - Creator slug the ticket belongs to
- * @property {UnbanIdentity} [identity] - Account proven, absent while the round trip is open
- * @property {number} at - Moment it was issued, in ms
+ * @property {UnbanIdentity} [identity] - Account proven
+ * @property {number} at - Moment it was issued
  */
 
 export interface UnbanTicket {
@@ -42,12 +42,12 @@ export const packUnbanTicket = (
   now: number = Date.now()
 ): string => seal({ ...ticket, at: now })
 
-// Text of a sealed field, none when absent or of another type
+// Text of a sealed field
 const textOf = (value: unknown): string | null =>
   typeof value === 'string' && value.length > 0 ? value : null
 
 /**
- * Identity read back from a sealed ticket
+ * Identity read from sealed ticket
  * @param {unknown} raw - Sealed content
  * @return {UnbanIdentity | undefined} - Identity
  */
@@ -62,7 +62,7 @@ const readIdentity = (raw: unknown): UnbanIdentity | undefined => {
 }
 
 /**
- * Read a ticket back from its cookie, a stale or tampered one is nothing
+ * Ticket read back from cookie
  * @param {string | undefined} packed - Cookie value
  * @param {number} [now] - Moment of the reading
  * @return {UnbanTicket | null} - Ticket
@@ -76,14 +76,14 @@ export const unpackUnbanTicket = (
   const creator = textOf(content?.creator)
   if (!content || !creator || typeof content.at !== 'number') return null
 
-  // The identity outlives the sign-in round trip, but not the filling
+  // Identity outlives sign-in round trip
   if (now - content.at > UNBAN_SETTINGS.ticketMinutes * MINUTE_MS) return null
 
   return { creator, identity: readIdentity(content.identity), at: content.at }
 }
 
 /**
- * Identity a ticket proves for one creator, none for another creator's ticket
+ * Identity a ticket proves
  * @param {UnbanTicket | null} ticket - Ticket
  * @param {string} creator - Creator slug opened
  * @return {UnbanIdentity | null} - Proven account

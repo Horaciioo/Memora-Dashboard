@@ -3,7 +3,7 @@ import { useId } from 'react'
 import { PLAY_MEDAL } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Colour stops per place, light to deep
+// Colour stops per place
 const TONES = {
   1: { light: 'var(--play-medal-first)', ribbon: 'var(--play-live)' },
   2: { light: 'var(--play-medal-second)', ribbon: 'var(--play-baccalaureat)' },
@@ -20,8 +20,8 @@ export interface PlayMedalProps {
 }
 
 /**
- * Hexagon medal with its number and ribbon tails
- * @param {PlayMedalProps} props - Place and size
+ * Hexagon medal with tails
+ * @param {PlayMedalProps} props - Place & size
  * @return {JSX.Element}
  */
 

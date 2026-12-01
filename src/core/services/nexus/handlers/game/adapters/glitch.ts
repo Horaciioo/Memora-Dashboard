@@ -5,7 +5,7 @@ import { COMMON_CAPABILITIES, strip } from '@/core/services/nexus/handlers/game/
 import type { GameAdapter } from '@/core/services/nexus/handlers/game/adapters/types'
 
 /**
- * Glitch, the seed of the pictures is hidden
+ * Glitch
  * @type {GameAdapter}
  */
 

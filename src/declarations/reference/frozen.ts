@@ -17,14 +17,14 @@ export interface FrozenRow {
 }
 
 /**
- * Rows a collection carries but never lets anyone write
+ * Collection rows nobody may write
  * @type {Partial<Record<ReferenceKey, FrozenRow[]>>}
  */
 
 export const FROZEN_REFERENCE_ROWS: Partial<Record<ReferenceKey, FrozenRow[]>> = {}
 
 /**
- * Read the frozen rows of a collection
+ * Frozen rows of a collection
  * @param {ReferenceKey} key - Collection key
  * @return {FrozenRow[]} - Frozen rows
  */

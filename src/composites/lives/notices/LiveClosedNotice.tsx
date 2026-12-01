@@ -3,7 +3,7 @@ import AppLink from '@/components/elements/navigation/AppLink'
 import { LIVE_PAGE_COPY } from '@/declarations/lives/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { MODVIEW_PAGE } from '@/declarations/ui/variants'
-import type { LiveView } from '@/types/lives'
+import type { LiveView } from '@/types/live/lives'
 import { formatDayTime } from '@/utils/format/time/dates'
 
 export interface LiveClosedNoticeProps {
@@ -11,7 +11,7 @@ export interface LiveClosedNoticeProps {
 }
 
 /**
- * Screen of a live that cannot be entered: too early, or over
+ * Live screen too early
  * @param {LiveView} live - Live
  * @return {JSX.Element}
  */

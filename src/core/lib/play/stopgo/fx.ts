@@ -1,21 +1,21 @@
 import type { StopGoCardKey } from '@/declarations/play/stopgo/cards'
-import { StopGoMoveKinds } from '@/utils/constants/play'
+import { StopGoMoveKinds } from '@/utils/constants/games/stopgo'
 
 /**
- * Moment of a race worth an animation and a sound
+ * Race moment worth animation
  * @typedef {Object} StopGoFx
  */
 
 export interface StopGoFx {
   // Key of STOPGO_FX
   type: string
-  // Player acting, or the one it happens to
+  // Player acting
   accountId: string
   targetIds: string[]
   card: StopGoCardKey | null
   // Hazard posed or lifted
   hazard: string | null
-  // Same read as the attack that threw it
+  // Same read as throwing attack
   isThrown: boolean
 }
 
@@ -30,7 +30,7 @@ export interface StopGoFxSnapshot {
 }
 
 /**
- * Part of a board the animations read
+ * Board part read by animations
  * @typedef {Object} StopGoFxBoard
  */
 
@@ -75,7 +75,7 @@ export const snapshotOf = (board: StopGoFxBoard): StopGoFxSnapshot => ({
 })
 
 /**
- * Moments between a snapshot and a newer board, nothing for a board already seen or the first one
+ * Moments between snapshot & board
  * @param {StopGoFxSnapshot | null} previous - Snapshot held
  * @param {StopGoFxBoard} board - Board read
  * @return {StopGoFx[]} - Moments in the order they happened

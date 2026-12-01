@@ -11,11 +11,11 @@ import type {
   QuestionStep,
   SpeechLine,
 } from '@/declarations/recruitment/questionnaire'
-import type { AnswerState } from '@/types/recruitment'
-import type { RecruitmentPlatformName } from '@/utils/constants/recruitment'
+import type { AnswerState } from '@/types/organisation/recruitment'
+import type { RecruitmentPlatformName } from '@/utils/constants/organisation/recruitment'
 
 /**
- * Question with its words resolved for one session
+ * Question words resolved for session
  * @typedef {Object} ResolvedQuestion
  * @property {string} key - Stable identifier
  */
@@ -111,7 +111,7 @@ export const resolveQuestion = (
 }
 
 /**
- * Questions a platform can ask, in asking order
+ * Questions a platform can ask
  * @param {RecruitmentPlatformName} platform - Platform of the session
  * @param {string} creator - Creator recruited for
  * @param {boolean} [formal] - Read with « vous »
@@ -128,7 +128,7 @@ export const bankFor = (
   ).map((question) => resolveQuestion(question, platform, creator, formal))
 
 /**
- * Keys of the suggested pick: what is mandatory plus what is recommended
+ * Keys of suggested pick
  * @param {RecruitmentPlatformName} platform - Platform of the session
  * @return {string[]} - Question keys
  */
@@ -141,7 +141,7 @@ export const recommendedKeys = (platform: RecruitmentPlatformName): string[] =>
   ).map((question) => question.key)
 
 /**
- * Keys that exist for a platform, unknown ones dropped and the mandatory ones always kept
+ * Keys that exist for a platform
  * @param {string[]} keys - Keys submitted
  * @param {RecruitmentPlatformName} platform - Platform of the session
  * @return {string[]} - Valid keys in bank order
@@ -158,7 +158,7 @@ export const validKeys = (keys: string[], platform: RecruitmentPlatformName): st
 }
 
 /**
- * Questions split by part, empty parts left out
+ * Questions split by part
  * @param {ResolvedQuestion[]} questions - Questions in asking order
  * @return {{ part: QuestionPartKey, questions: ResolvedQuestion[] }[]} - Parts in order
  */
@@ -187,18 +187,18 @@ export const BLANK_ANSWER: AnswerState = { branch: null, appreciation: null, ski
  * Whether a question was handled
  * @param {AnswerState | undefined} answer - What was written
  * @param {boolean} [isCommented] - A comment sits under it
- * @return {boolean} - Comment, reaction or skip present
+ * @return {boolean} - Comment
  */
 
 export const isHandled = (answer: AnswerState | undefined, isCommented = false): boolean =>
   isCommented || Boolean(answer && (answer.appreciation || answer.skipped))
 
 /**
- * Question sharing its turn of phrase with one already played
+ * Question sharing phrase with played
  * @param {ResolvedQuestion} question - Question looked at
  * @param {ResolvedQuestion[]} asked - Questions of the interview
- * @param {Record<string, AnswerState>} answers - What was written, by key
- * @param {ReadonlySet<string>} commented - Keys of the questions carrying a comment
+ * @param {Record<string, AnswerState>} answers - What was written
+ * @param {ReadonlySet<string>} commented - Keys of commented questions
  * @return {ResolvedQuestion | null} - Sibling already played
  */
 
@@ -224,7 +224,7 @@ export const playedSibling = (
 }
 
 /**
- * Question or sub-question carrying its own reaction
+ * Question with own reaction
  * @typedef {Object} AskEntry
  * @property {string} key - Answer key
  * @property {string} prompt - What is asked
@@ -236,7 +236,7 @@ export interface AskEntry {
 }
 
 /**
- * Answer key of one way to go deeper
+ * Answer key to go deeper
  * @param {string} questionKey - Question of the bank
  * @param {string} askKey - Key of the dig
  * @return {string} - Key
@@ -246,7 +246,7 @@ export const digKey = (questionKey: string, askKey: string): string =>
   `${questionKey}:dig:${askKey}`
 
 /**
- * Answer key of one follow-up of a branch
+ * Answer key of follow-up branch
  * @param {string} questionKey - Question of the bank
  * @param {string} branch - Key of the branch
  * @param {string} askKey - Key of the follow-up
@@ -257,7 +257,7 @@ export const branchKey = (questionKey: string, branch: string, askKey: string): 
   `${questionKey}:branch:${branch}:${askKey}`
 
 /**
- * Keys of the sub-questions a question carries
+ * Keys of sub-questions in question
  * @param {{ key: string, digs?: QuestionAsk[], branches?: QuestionBranch[] }} question - Question of the bank
  * @return {string[]} - Dig then branch keys
  */
@@ -274,7 +274,7 @@ export const secondaryKeys = (question: {
 ]
 
 /**
- * Every question and sub-question of an interview, flat
+ * Every question & sub-question of an interview
  * @param {ResolvedQuestion[]} questions - Questions played
  * @return {AskEntry[]} - Entries in asking order
  */
@@ -292,9 +292,9 @@ export const askEntries = (questions: ResolvedQuestion[]): AskEntry[] =>
   ])
 
 /**
- * Keys of the follow-ups of branches left aside, counted as passed
+ * Keys of branch follow-ups aside
  * @param {ResolvedQuestion} question - Question played
- * @param {AnswerState | undefined} answer - Its answer, carrying the branch chosen
+ * @param {AnswerState | undefined} answer - Its answer
  * @return {string[]} - Follow-up keys of the other branches
  */
 
@@ -309,9 +309,9 @@ export const struckKeys = (
     : []
 
 /**
- * One drawn unit of a part: a question alone or a family of folds
+ * Drawn unit of a part
  * @typedef {Object} PartBlock
- * @property {ResolvedQuestion[]} questions - One question, or the folds of a family
+ * @property {ResolvedQuestion[]} questions - One question
  * @property {boolean} isFolds - Drawn as folds
  */
 
@@ -321,7 +321,7 @@ export interface PartBlock {
 }
 
 /**
- * Questions of a part gathered into drawn units, a fold family staying together
+ * Part questions drawn units
  * @param {ResolvedQuestion[]} questions - Questions of the part
  * @return {PartBlock[]} - Blocks in asking order
  */

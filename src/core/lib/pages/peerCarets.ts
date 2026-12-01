@@ -3,11 +3,11 @@ import { relativePositionToAbsolutePosition, ySyncPluginKey } from '@tiptap/y-ti
 import * as Y from 'yjs'
 import type { Awareness } from 'y-protocols/awareness'
 
-// Portraits served by Memora or over https
+// Portraits by Memora or over https
 const SAFE_IMAGE = /^(\/|https:\/\/)/
 
 /**
- * Collaborator caret, in pixels from the frame
+ * Collaborator caret
  * @typedef {Object} PeerCaret
  */
 

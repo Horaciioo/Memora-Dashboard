@@ -1,26 +1,26 @@
 /**
- * Powers, orbs and cheers, sizes in metres
+ * Powers
  * @type {Object}
  */
 
 export const GOLF_SCENE_POWERS = {
-  // Power card: rainbow card swinging over a soft ground shade, pop-in on return
+  // Power rainbow card over shade
   orb: {
     bob: 0.025,
     bobSpeed: 1.6,
     phase: 2.1,
     spin: 1.3,
-    // Card size in orb radii, swing in radians
+    // Card size in orb radii
     card: { width: 1.7, height: 2.3, depth: 0.12, swing: 0.8 },
     shade: { size: 2.1, opacity: 0.32, shrink: 0.45, lift: 0.004 },
     popMs: 420,
-    // Taken: swells a little then implodes
+    // Taken swells then implodes
     implodeMs: 260,
     implodeSwell: 0.35,
     popOvershoot: 1.5,
     handFullMs: 1600,
   },
-  // Tornado: funnel of turning layers, debris, dust at the foot, cloud on top, grow and fade seconds
+  // Tornado funnel of layers
   tornado: {
     height: 2.7,
     layers: 12,
@@ -42,7 +42,7 @@ export const GOLF_SCENE_POWERS = {
     dust: { discs: 3, radius: 0.95, opacity: 0.45, spin: 2.4, lift: 0.012, pulse: 0.12 },
     cloud: { puffs: 6, radius: 1.05, size: 0.62, squash: 0.42, opacity: 0.5, spin: 0.5 },
   },
-  // Ventilo: upright propeller on a post, translucent blades, motion ghost, wind squares
+  // Ventilo upright propeller
   propeller: {
     radius: 0.4,
     height: 0.5,
@@ -61,7 +61,7 @@ export const GOLF_SCENE_POWERS = {
     fade: 0.6,
     wind: { squares: 7, size: 0.045, length: 1.8, speed: 0.9, height: 0.14, spread: 0.3 },
   },
-  // Ice sheet: sparkle count and size, freeze front speed and glow band, melt seconds, texture
+  // Ice sheet sparkle & freeze timing
   ice: {
     front: 7,
     band: 0.5,
@@ -87,11 +87,11 @@ export const GOLF_SCENE_POWERS = {
     spin: 14,
     size: 0.1,
     seconds: 2.6,
-    // Light pillar and ground ring over the cup
+    // Light pillar over cup
     beam: { radius: 0.26, height: 5, seconds: 1.3, opacity: 0.55 },
     ring: { reach: 3, seconds: 0.9, width: 0.18, opacity: 0.9 },
   },
-  // Words floating over the cup: ms, rise above the flag, sway, stack gap, canvas and world sizes
+  // Words over cup timing
   cupCheer: {
     ms: 2200,
     lift: 0.35,

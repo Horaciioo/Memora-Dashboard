@@ -1,12 +1,12 @@
 import 'server-only'
 
 import { listReviewQueue } from '@/core/services/absences/AbsenceService'
-import type { RecapContext, RecapDraft } from '@/types/recap'
-import { Permissions } from '@/utils/constants/permissions'
+import type { RecapContext, RecapDraft } from '@/types/organisation/recap'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Requests waiting on the member's decision, for the ones holding that right
- * @param {RecapContext} context - Member and rights
+ * Requests waiting on the member's decision
+ * @param {RecapContext} context - Member & rights
  * @return {Promise<RecapDraft[]>} - Beats
  */
 

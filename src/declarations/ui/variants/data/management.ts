@@ -1,5 +1,5 @@
 /**
- * Management boards: grouped rows under a filter bar
+ * Management boards with filter bar
  * @type {Record<string, string>}
  */
 

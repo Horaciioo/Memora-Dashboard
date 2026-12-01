@@ -1,5 +1,6 @@
 {
   "installHintVisits": 3,
+  "appTalkLaterHours": 12,
   "updateCheckMs": 1800000,
   "dockSlots": 3,
   "pushTtlSeconds": 86400,

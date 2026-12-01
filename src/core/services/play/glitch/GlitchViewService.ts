@@ -4,15 +4,15 @@ import { prisma } from '@/core/lib/db'
 import { glitchSettingsOf, roundScene, secondsLabel } from '@/core/lib/play/glitch'
 import type { GlitchScene } from '@/core/lib/play/glitch'
 import { GLITCH_SETTINGS } from '@/declarations/play'
-import type { EngineSession } from '@/types/play'
+import type { EngineSession } from '@/types/games/play/engine'
 
 // Pictures before the first round opens
 const NO_SCENE: GlitchScene = { theme: '', left: [], right: [], marks: [] }
 
 /**
- * Everything a reader needs, the differences kept back until the reveal
+ * Everything a reader needs
  * @param {EngineSession} session - Game
- * @return {Promise<Object>} - Shared board and the hidden parts
+ * @return {Promise<Object>} - Shared board & the hidden parts
  */
 
 const readTable = async (session: EngineSession) => {
@@ -28,7 +28,7 @@ const readTable = async (session: EngineSession) => {
   const scene = game ? roundScene(game.seed, round, settings) : NO_SCENE
   const current = rows.filter((entry) => entry.round === round)
 
-  // Everyone seated, plus whoever scored and left
+  // Everyone seated
   const accounts = [...new Set([...session.players, ...rows.map((entry) => entry.accountId)])]
   const players = accounts.map((accountId) => {
     const mine = current.find((entry) => entry.accountId === accountId)
@@ -62,7 +62,7 @@ const readTable = async (session: EngineSession) => {
     total: scene.marks.length,
     left: scene.left,
     right: scene.right,
-    // Spots of every difference, once the round is over
+    // Spots of every difference
     marks: revealUntil ? scene.marks : null,
     players,
     feed: rows
@@ -86,7 +86,7 @@ const readTable = async (session: EngineSession) => {
 }
 
 /**
- * Board of a Glitch game: the same pictures for all, the own finds for each
+ * Glitch board same for all
  * @param {EngineSession} session - Game
  * @return {Promise<(viewerId: string) => object>} - Board of each reader
  */
@@ -108,7 +108,7 @@ export const glitchBoards = async (session: EngineSession) => {
 }
 
 /**
- * Board of a Glitch game, as seen by one reader
+ * Board of a Glitch game
  * @param {EngineSession} session - Game
  * @param {string} viewerId - Reader
  * @return {Promise<object>} - Board
@@ -118,7 +118,7 @@ export const glitchView = async (session: EngineSession, viewerId: string) =>
   (await glitchBoards(session))(viewerId)
 
 /**
- * Board read by the bots: the pictures and every difference with who found what
+ * Bots read pictures & differences
  * @param {EngineSession} session - Game
  * @return {Promise<object>} - Board with its secret
  */

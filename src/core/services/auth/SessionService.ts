@@ -9,8 +9,8 @@ import { AUTH_SETTINGS } from '@/declarations/configurations/settings'
 import { discordAvatarUrl, discordBannerUrl } from '@/declarations/access/discord'
 import { ROOT_IDENTITY, isRootIdentity } from '@/declarations/access/identity'
 import type { DiscordIdentity } from '@/core/services/auth/DiscordService'
-import { MemberRoles, MemberStatuses } from '@/utils/constants/hierarchy'
-import type { AccountSession } from '@/types/preferences'
+import { MemberRoles, MemberStatuses } from '@/utils/constants/access/hierarchy'
+import type { AccountSession } from '@/types/people/preferences'
 import type { Account } from '@prisma/client'
 import { DAY_MS } from '@/utils/constants/time'
 
@@ -53,20 +53,20 @@ export const ensureRootAccount = async (discordId: string): Promise<Account> =>
   })
 
 /**
- * Resolve the account allowed to sign in
+ * Resolve account allowed to sign in
  * @param {string} discordId - Submitted identifier
  * @return {Promise<Account | null>} - Account or null
  */
 
 export const resolveSignInAccount = async (discordId: string): Promise<Account | null> => {
-  // The root identifier always gets an account
+  // Root identifier always gets account
   if (isRootIdentity(discordId)) return ensureRootAccount(discordId)
 
   return prisma.account.findUnique({ where: { discordId } })
 }
 
 /**
- * Resolve the account behind a Discord identity
+ * Resolve account behind Discord identity
  * @param {DiscordIdentity} identity - Identity read from Discord
  * @return {Promise<Account | null>} - Account or null
  */
@@ -75,7 +75,7 @@ export const resolveDiscordAccount = async (identity: DiscordIdentity): Promise<
   const existing = await resolveSignInAccount(identity.id)
   if (!existing) return null
 
-  // Discord owns the handle and the portrait
+  // Discord owns the handle & the portrait
   return prisma.account.update({
     where: { id: existing.id },
     data: {
@@ -83,14 +83,14 @@ export const resolveDiscordAccount = async (identity: DiscordIdentity): Promise<
       discordAvatarHash: identity.avatar,
       discordSyncedAt: new Date(),
       avatarUrl: discordAvatarUrl(identity.id, identity.avatar) ?? existing.avatarUrl,
-      // Dropped on Discord, dropped here
+      // Dropped on Discord
       bannerUrl: discordBannerUrl(identity.id, identity.banner),
     },
   })
 }
 
 /**
- * Drop the oldest sessions once a member holds too many
+ * Drop oldest sessions over limit
  * @param {string} accountId - Account identifier
  * @return {Promise<void>} - Trimmed
  */
@@ -149,7 +149,7 @@ export const closeSession = async (token: string): Promise<void> => {
 }
 
 /**
- * List the sessions still open for one member
+ * Sessions open for one member
  * @param {string} accountId - Account identifier
  * @param {string} [currentToken] - Token of the session on screen
  * @return {Promise<AccountSession[]>} - Open sessions
@@ -175,7 +175,7 @@ export const readSessions = async (
 }
 
 /**
- * Cut one session of the signed-in member
+ * Cut one session of member
  * @param {string} accountId - Account identifier
  * @param {string} sessionId - Session identifier
  * @return {Promise<void>} - Revoked
@@ -187,7 +187,7 @@ export const revokeSession = async (accountId: string, sessionId: string): Promi
 }
 
 /**
- * Cut every session but the one on screen
+ * Cut every session but on screen
  * @param {string} accountId - Account identifier
  * @param {string} currentToken - Token of the session on screen
  * @return {Promise<number>} - Revoked count

@@ -14,7 +14,7 @@ export interface CasesExerciseProps extends Omit<RunExerciseProps, 'question'> {
 }
 
 /**
- * Case studies on offer, one played at a time
+ * Case studies on offer
  * @param {CasesExerciseProps} props - Component props
  * @return {JSX.Element}
  */

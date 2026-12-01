@@ -1,6 +1,6 @@
 import { RESPONSIVE_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
-import type { Environment } from '@/types/infrastructure'
+import type { Environment } from '@/types/system/infrastructure'
 
 /**
  * Named breakpoints
@@ -25,7 +25,7 @@ export const MEDIA: Record<BreakpointName, string> = {
 }
 
 /**
- * True while the mobile shell (top bar, dock) is the one on screen
+ * Mobile shell on screen
  * @type {string}
  */
 
@@ -46,7 +46,7 @@ export const SHELL_DIMENSIONS = {
 } as const
 
 /**
- * Characters a trail may span in the top bar before it folds to its last page
+ * Trail span before folding
  * @type {number}
  */
 
@@ -75,7 +75,7 @@ export const TOAST_VISIBLE = {
 } as const
 
 /**
- * Areas held back while a screen is too small for them, shown as in development
+ * Areas held back on small screens
  * @typedef {Object} HeldRoutes
  * @property {readonly string[]} phone - Held below md
  * @property {readonly string[]} laptop - Held below 2xl
@@ -93,22 +93,22 @@ export interface HeldRoutes {
  */
 
 export const heldRoutes = (environment: Environment): HeldRoutes =>
-  // Only the dev branch exposes the trainings on a phone, Play and Lives open everywhere
+  // Dev branch shows trainings on phone
   environment === 'dev' ? { phone: [], laptop: [] } : { phone: [ROUTES.trainings], laptop: [] }
 
 /**
- * Hold that stands for a right click on a touch screen
+ * Hold for right click on touch
  * @type {{ delay: number, slop: number }}
  */
 
 export const LONG_PRESS = {
   delay: RESPONSIVE_SETTINGS.longPressMs,
-  // Travel in pixels that turns a hold into a scroll
+  // Hold turns to scroll travel
   slop: 10,
 } as const
 
 /**
- * True while a finger, not a mouse, drives the page
+ * True while a finger
  * @type {string}
  */
 

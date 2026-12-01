@@ -1,14 +1,14 @@
 import { LaurelLeaf } from '@/composites/play/skin/laurel/LaurelLeaf'
 import { shadeUrl } from '@/composites/play/skin/laurel/LaurelDefs'
-import { sparklePath, wreathOf } from '@/core/lib/play/laurel'
-import type { LeafPair } from '@/core/lib/play/laurel'
-import { LAUREL } from '@/declarations/play/laurel'
+import { sparklePath, wreathOf } from '@/core/lib/play/progress/laurel'
+import type { LeafPair } from '@/core/lib/play/progress/laurel'
+import { LAUREL } from '@/declarations/play/progress/laurel'
 
 export interface LaurelWreathProps {
   stage: number
   id: string
   rich: boolean
-  // Silhouette only, for the light sweep
+  // Silhouette only
   flat?: boolean
 }
 
@@ -17,8 +17,8 @@ interface PairProps extends LaurelWreathProps {
 }
 
 /**
- * Two leaves, berry and glint of one slot
- * @param {PairProps} props - Slot and paint
+ * Two leaves
+ * @param {PairProps} props - Slot & paint
  * @return {JSX.Element}
  */
 
@@ -64,7 +64,7 @@ const LaurelPair = ({ pair, stage, id, rich, flat }: PairProps) => {
 
 /**
  * Both branches of the laurel
- * @param {LaurelWreathProps} props - Stage and paint
+ * @param {LaurelWreathProps} props - Stage & paint
  * @return {JSX.Element | null}
  */
 

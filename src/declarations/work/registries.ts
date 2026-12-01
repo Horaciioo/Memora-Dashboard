@@ -1,10 +1,10 @@
 import { FunctionNames } from '@/declarations/reference/fixed'
 import { createRegistry } from '@/core/lib/registry'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { ROUTES } from '@/declarations/navigation'
-import type { OverdueFlags } from '@/types/work'
-import { MeetingAudiences } from '@/utils/constants/workflow'
-import type { MeetingAudienceName } from '@/utils/constants/workflow'
+import type { OverdueFlags } from '@/types/organisation/work'
+import { MeetingAudiences } from '@/utils/constants/organisation/meetings'
+import type { MeetingAudienceName } from '@/utils/constants/organisation/workflow'
 
 /**
  * Meeting audience metadata
@@ -64,7 +64,7 @@ const MEETING_AUDIENCE_MAP: Record<MeetingAudienceName, MeetingAudienceOption> =
 export const MEETING_AUDIENCE_REGISTRY = createRegistry(MEETING_AUDIENCE_MAP)
 
 /**
- * Rail entry lit by each late-item flag
+ * Rail entry lit by late flags
  * @type {Record<keyof OverdueFlags, string>}
  */
 

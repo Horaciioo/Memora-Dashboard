@@ -1,4 +1,4 @@
-// Gradient stops by shade, light to dark
+// Gradient stops by shade
 const SHADES = {
   old: ['--laurel-b', '--laurel-c'],
   mid: ['--laurel-a', '--laurel-b'],

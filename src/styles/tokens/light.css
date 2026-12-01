@@ -1,8 +1,8 @@
-/* Light tokens: warm cream ground, white-warm cards, never a pure #fff or #000 */
+/* Warm tokens no pure black */
 
 :root {
   --color-background: #ececf0;
-  /* The page window laid on the gradient, lighter than the ground */
+  /* Page window over gradient */
   --color-page: #f7f7f9;
   --color-surface: #fdfdfe;
   --color-surface-raised: #ffffff;
@@ -15,13 +15,13 @@
   --color-selection: #f6bfd2;
   --color-on-selection: #2a1620;
   --color-hover: #f0f0f4;
-  /* Keyboard focus and selection ring, soft and neutral */
+  /* Soft neutral focus ring */
   --color-focus: rgb(29 29 31 / 0.45);
-  /* Ring of a picked element, lighter than keyboard focus */
+  /* Picked element ring lighter */
   --color-pick: rgb(29 29 31 / 0.22);
   --color-focus-halo: rgb(29 29 31 / 0.1);
 
-  /* Rose: action fill (600) with a dark label, deep ink (800) for pink text */
+  /* Rose action fill & dark label */
   --color-brand-50: #fff4f7;
   --color-brand-100: #ffe6ed;
   --color-brand-200: #fdcfdc;
@@ -38,7 +38,7 @@
   /* Label over a deep solid fill */
   --color-on-solid: #ffffff;
 
-  /* Mauve violet: the second voice of the palette */
+  /* Mauve violet second palette voice */
   --color-mauve-50: #f7f3fe;
   --color-mauve-100: #efe8fd;
   --color-mauve-200: #e1d6fb;
@@ -50,7 +50,7 @@
   --color-mauve-800: #5f3f9c;
   --color-mauve-900: #43296f;
 
-  /* Sky blue: soft, never a dark saturated blue */
+  /* Soft sky blue not dark */
   --color-sky-50: #f3f8fd;
   --color-sky-100: #e4effa;
   --color-sky-200: #cbe0f5;
@@ -68,9 +68,9 @@
   --color-xmas-gold: #e8b320;
   --color-xmas-trunk: #7a4a24;
 
-  /* Status tones, flat and laid down, never neon */
-  --color-success: #2e7d4f;
-  /* Star grades, red to bright green */
+  /* Flat status tones never neon */
+  --color-success: #2b764b;
+  /* Star grades red to green */
   --color-star-low: #ef4444;
   --color-star-medium: #f59e0b;
   --color-star-good: #a3d12a;
@@ -89,22 +89,22 @@
   --color-info: #2f6496;
   --color-neutral: #636368;
   --color-success-soft: #e8f3ec;
-  /* Fills drawn as graphics, brighter than the tones that carry text */
+  /* Graphic fills brighter than text tones */
   --color-ring-success: #4cae7a;
   --color-ring-caution: var(--color-gold-400);
   --color-ring-danger: var(--color-live-400);
   --color-ring-neutral: #a1a1a6;
-  /* Angelic gold, same in both modes, ink stays black */
+  /* Angelic gold black ink stays */
   --color-gold-100: #fff3c4;
   --color-gold-300: #fbd45a;
   --color-gold-400: #f2b705;
-  /* Gold readable as text on the page */
+  /* Gold readable as page text */
   --color-gold-ink: #946a00;
-  /* Same ramp as the gold, in red, for a live on air */
+  /* Gold ramp red for live */
   --color-live-100: #ffe3e0;
   --color-live-300: #ff9c94;
   --color-live-400: #f0625a;
-  /* Same ramp, in violet, for a Twitch live */
+  /* Violet ramp for Twitch live */
   --color-youtube-ink: #b30e12;
   --color-twitch-100: #efe6ff;
   --color-twitch-300: #bb9bff;
@@ -122,7 +122,7 @@
   --color-apple-orange: #ff9500;
   --color-apple-green: #34c759;
 
-  /* Typed fields: a tint below the card, no outline until focus */
+  /* Typed fields tint below card */
   --color-field: #f0f0f4;
   --color-field-border: #e6e6eb;
   --color-field-border-strong: #d3d3da;
@@ -131,18 +131,18 @@
   --color-picker-wash: rgb(20 20 40 / 0.055);
   --color-picker-wash-strong: rgb(20 20 40 / 0.09);
 
-  /* Fixed grounds, identical in both themes */
+  /* Fixed grounds same in both themes */
   --color-scan-ground: #ffffff;
-  /* Over photos, heroes and dark media: fixed in both themes */
+  /* Photos & heroes fixed in both */
   --color-on-media: #fafafc;
   --color-media-shade: #14141c;
   --color-track-off: #d1d1d6;
   --color-knob: #ffffff;
 
-  /* Dimmer behind overlays and spotlights */
+  /* Dimmer behind overlays & spotlights */
   --color-scrim: rgb(20 20 28 / 0.4);
 
-  /* Authority, reserved to the two Administration roles */
+  /* Reserved to two Administration roles */
   --color-authority-admin: #b83a3a;
   --color-authority-lead: #964f08;
   --color-authority-admin-soft: #fde5e6;
@@ -152,6 +152,6 @@
 :root {
   /* Label over a full-colour fill */
   --color-on-accent: #1d1d1f;
-  /* Hairline where the page meets its frame */
+  /* Hairline where page meets frame */
   --color-frame-edge: rgb(20 20 40 / 0.08);
 }

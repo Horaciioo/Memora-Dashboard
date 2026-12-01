@@ -1,9 +1,9 @@
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
 import { VIEW_ROLES } from '@/declarations/access/views'
 import type { NavigationViewName } from '@/declarations/navigation'
-import type { ActualIdentity, SessionUser } from '@/types/auth'
-import { GLOBAL_ROLES, MemberRoles } from '@/utils/constants/hierarchy'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
+import type { ActualIdentity, SessionUser } from '@/types/people/auth'
+import { GLOBAL_ROLES, MemberRoles } from '@/utils/constants/access/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Rank of a level
@@ -15,7 +15,7 @@ const rankOf = ({ role, isRoot }: ActualIdentity): number =>
   ROLE_REGISTRY.get(isRoot ? MemberRoles.Admin : role).rank
 
 /**
- * Role a view makes a member wear
+ * Role view makes member wear
  * @param {NavigationViewName | null} view - View chosen
  * @param {ActualIdentity} actual - Real identity
  * @return {MemberRoleName | null} - Null when nothing is simulated

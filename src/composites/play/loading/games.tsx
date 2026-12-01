@@ -11,10 +11,10 @@ import { LudoLoading } from '@/composites/play/ludo/loading/LudoLoading'
 import { NavalLoading } from '@/composites/play/naval/loading/NavalLoading'
 import { StopGoLoading } from '@/composites/play/stopgo/loading/StopGoLoading'
 import { SuspensLoading } from '@/composites/play/suspens/loading/SuspensLoading'
-import { PlayGames } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
-// Loading of each game, living in its own folder; the others wear the shared frame
+// Loading of each game
 export const PLAY_LOADINGS: Partial<
   Record<PlayGameName, (props: PlayLoadingProps) => ReactElement>
 > = {

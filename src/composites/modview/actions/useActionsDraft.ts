@@ -3,15 +3,15 @@
 import { useState } from 'react'
 
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
-import { moveById } from '@/core/lib/modview/order'
+import { moveById } from '@/core/lib/modview/view/order'
 import {
   MODVIEW_ACTION_KINDS,
   MODVIEW_ACTION_LIMITS,
   MODVIEW_DEFAULT_ACTIONS,
-} from '@/declarations/modview/actions'
-import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actionCopy'
+} from '@/declarations/modview/actions/actions'
+import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actions/actionCopy'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
-import type { ModActionConfig, ModActionKind } from '@/types/modview'
+import type { ModActionConfig, ModActionKind } from '@/types/live/actions'
 
 // Fresh action of a kind
 const newAction = (kind: ModActionKind): ModActionConfig => ({
@@ -26,8 +26,8 @@ const newAction = (kind: ModActionKind): ModActionConfig => ({
 })
 
 /**
- * Draft of the custom actions, every edit shown live in the chat until saved
- * @return {Object} - Draft and the gestures that change it
+ * Draft of the custom actions
+ * @return {Object} - Draft & the gestures that change it
  */
 
 export const useActionsDraft = () => {
@@ -47,7 +47,7 @@ export const useActionsDraft = () => {
     patch: (id: string, values: Partial<ModActionConfig>) =>
       change(draft.map((entry) => (entry.id === id ? { ...entry, ...values } : entry))),
     move: (from: string, to: string) => change(moveById(draft, from, to)),
-    // Returns the fresh action so it can open at once
+    // Returns fresh action to open now
     add: (kind: ModActionKind): ModActionConfig => {
       const fresh = newAction(kind)
       change([...draft, fresh])

@@ -6,11 +6,11 @@ import type { GolfBoardState } from '@/core/lib/play/golf'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 import { GOLF_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { GolfPowers } from '@/utils/constants/play'
+import { GolfPowers } from '@/utils/constants/games/golf'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Frost creeping in from the screen edges while the course is iced over
+ * Frost creeping from edges
  * @param {Object} props - Board
  * @param {GolfBoardState} props.board - Board
  * @return {JSX.Element | null}

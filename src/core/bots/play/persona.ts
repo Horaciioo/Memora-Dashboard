@@ -6,7 +6,7 @@ import { seeded } from '@/core/bots/play/random'
  */
 
 export interface BotPersona {
-  // Share of the writing time, early or late
+  // Share of the writing time
   pace: number
   // Multiplier on typos
   sloppy: number
@@ -19,7 +19,7 @@ export interface BotPersona {
 }
 
 /**
- * Stable habits drawn from the bot id
+ * Stable habits from bot id
  * @param {string} botId - Bot
  * @return {BotPersona} - Persona
  */
@@ -33,7 +33,7 @@ export const personaOf = (botId: string): BotPersona => ({
 })
 
 /**
- * Word with a slip, first letter kept
+ * Word with a slip
  * @param {string} word - Clean word
  * @return {string} - Typo version
  */

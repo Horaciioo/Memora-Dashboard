@@ -24,6 +24,7 @@ export {
   openLive,
   syncLiveWithEntry,
   cancelLivesOfEntries,
+  detachAnnouncedLive,
   reopenLive,
   moveLive,
   moveLiveFromPlatform,

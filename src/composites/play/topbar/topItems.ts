@@ -1,10 +1,10 @@
-import { PLAY_TAB_LABELS } from '@/composites/play/mobile/tabs'
-import type { PlayTabGlyphName } from '@/composites/play/mobile/PlayTabGlyphs'
+import { PLAY_TAB_LABELS } from '@/composites/play/mobile/navigation/tabs'
+import type { PlayTabGlyphName } from '@/composites/play/mobile/navigation/PlayTabGlyphs'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_SECTION_COPY } from '@/declarations/play'
 import { PLAY_BOARD_ADMIN_COPY } from '@/declarations/play/admin'
 import { PLAY_CONFIG_COPY } from '@/declarations/play/config'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 export interface PlayPage {
   key: PlayTabGlyphName
@@ -20,7 +20,7 @@ export interface PlaySection {
 }
 
 /**
- * Pages of Play under category titles, each page its own tab
+ * Pages of Play under category titles
  * @type {PlaySection[]}
  */
 
@@ -84,7 +84,7 @@ export interface PlayAdminPage {
 }
 
 /**
- * Administration pages, the sidebar of its room
+ * Administration pages
  * @type {PlayAdminPage[]}
  */
 
@@ -128,7 +128,7 @@ export const PLAY_ADMIN_PAGES: PlayAdminPage[] = [
 ]
 
 /**
- * Administration page a path belongs to, a player file counting as the players page
+ * Administration page a path belongs to
  * @param {string} path - Current path
  * @return {PlayAdminPage['key'] | undefined}
  */

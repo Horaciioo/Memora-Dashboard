@@ -5,7 +5,7 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { JOURNAL_SIGNAL } from '@/declarations/system/signals'
 
 /**
- * Re-read the logs each time a fact is written
+ * Logs reread on write
  * @return {null}
  */
 

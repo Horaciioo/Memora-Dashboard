@@ -7,11 +7,11 @@ import { SplitHandle } from '@/composites/modview/workspace/SplitHandle'
 import { WindowChromeProvider } from '@/composites/modview/workspace/WindowChrome'
 import type { WindowChrome } from '@/composites/modview/workspace/WindowChrome'
 import type { useModLayout } from '@/core/hooks/interaction/layout/useModLayout'
-import { SCALE_STEP, rowsOf, shownColumns } from '@/core/lib/modview/layout'
-import type { DropSpot } from '@/core/lib/modview/layout'
+import { SCALE_STEP, rowsOf, shownColumns } from '@/core/lib/modview/view/layout'
+import type { DropSpot } from '@/core/lib/modview/view/layout'
 import { MODVIEW_WORKSPACE_COPY } from '@/declarations/modview/workspace'
 import { MODVIEW_WORKSPACE } from '@/declarations/ui/variants'
-import type { ModViewWindow } from '@/types/modview'
+import type { ModViewWindow } from '@/types/live/modview'
 import { cn } from '@/utils/classnames'
 
 export interface ModWorkspaceProps {
@@ -19,11 +19,11 @@ export interface ModWorkspaceProps {
   render: (id: ModViewWindow) => ReactNode
 }
 
-// Share of a window's width that opens a column instead of a row
+// Window width share opening column
 const EDGE_SHARE = 0.2
 
 /**
- * Where a pointer over a window would drop
+ * Window drop pointer spot
  * @param {DragEvent} event - Drag event
  * @param {ModViewWindow} id - Window under the pointer
  * @param {ReturnType<typeof useModLayout>['layout']} layout - Layout
@@ -42,7 +42,7 @@ const spotOver = (
   const column = layout.columns[columnIndex]
   if (!column) return null
 
-  // Above or below the whole row, never between two side by side
+  // Above or below the whole row
   const rows = rowsOf(column.windows)
   const rowIndex = rows.findIndex((row) => row.some((entry) => entry.id === id))
   const start = rows.slice(0, rowIndex).reduce((sum, row) => sum + row.length, 0)
@@ -57,8 +57,8 @@ const spotOver = (
 }
 
 /**
- * Windows in columns, stretched by handles, moved by drag and drop
- * @param {ReturnType<typeof useModLayout>} model - Layout and its gestures
+ * Windows in columns
+ * @param {ReturnType<typeof useModLayout>} model - Layout & its gestures
  * @param {(id: ModViewWindow) => ReactNode} render - Window content
  * @return {JSX.Element}
  */

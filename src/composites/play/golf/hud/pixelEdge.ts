@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 
-import { GOLF_PIXEL_EDGE } from '@/declarations/play/golf/ornament'
+import { GOLF_PIXEL_EDGE } from '@/declarations/play/golf/look/ornament'
 
 const SIDES = ['top', 'bottom', 'left', 'right'] as const
 

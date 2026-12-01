@@ -1,10 +1,10 @@
 import { Tip } from '@/components/elements/feedback/Tip'
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
 import { ROLE_EMBLEMS, functionGlyph, roleTone } from '@/declarations/members/profiles'
-import { ICONS } from '@/declarations/ui/icons'
-import type { MemberSummary } from '@/types/members'
-import { MemberRoles } from '@/utils/constants/hierarchy'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { MemberSummary } from '@/types/people/members'
+import { MemberRoles } from '@/utils/constants/access/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 import { cn } from '@/utils/classnames'
 
 export interface RoleGlyphProps {
@@ -77,7 +77,7 @@ export interface FunctionEmblemsProps {
 }
 
 /**
- * Glyphs of every function a member holds
+ * Glyphs of every held function
  * @param {MemberSummary} member - Member to describe
  * @param {string} [className] - Row classes
  * @param {string} [glyphClassName] - Sizing classes of each glyph

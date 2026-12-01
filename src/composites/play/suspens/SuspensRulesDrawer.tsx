@@ -16,8 +16,8 @@ export interface SuspensRulesDrawerProps {
 }
 
 /**
- * Rules chosen for a Suspens game, read only
- * @param {SuspensRulesDrawerProps} props - Drawer state and rules
+ * Rules chosen for a Suspens game
+ * @param {SuspensRulesDrawerProps} props - Drawer state & rules
  * @return {JSX.Element}
  */
 

@@ -3,7 +3,7 @@
 import { filterBlocks, PAGE_BLOCKS } from '@/declarations/pages/blocks'
 import type { PageBlockKind } from '@/declarations/pages/blocks'
 import { PAGE_EDITOR_COPY } from '@/declarations/pages/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BLOCK_EDITOR } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -18,13 +18,13 @@ export interface SlashMenuProps {
 
 /**
  * Filterable block menu under the caret
- * @param {SlashMenuProps} props - Query, lit row and handlers
+ * @param {SlashMenuProps} props - Query
  * @return {JSX.Element}
  */
 
 export const PageSlashMenu = ({ query, activeIndex, rect, onPick, onHover }: SlashMenuProps) => {
   const kinds = filterBlocks(query)
-  // Opens upward near the bottom of the screen
+  // Opens upward near screen bottom
   const isUp = rect.bottom > window.innerHeight * 0.6
 
   return (

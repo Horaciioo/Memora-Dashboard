@@ -2,11 +2,11 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { logger } from '@/core/lib/logger'
 import { notify } from '@/core/services/system/NotificationService'
-import { AttendanceStatuses } from '@/utils/constants/workflow'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import { NOTIFY } from '@/core/services/calendar/attendance/shared'
 
 /**
- * Read the accounts still owing an answer
+ * Read accounts owing answer
  * @param {string} eventId - Roll-call event
  * @return {Promise<string[]>} - Account identifiers
  */
@@ -21,12 +21,12 @@ const pendingIds = async (eventId: string): Promise<string[]> => {
 }
 
 /**
- * Ping the members still owing an answer
+ * Ping members owing answer
  * @param {Object} event - Roll-call event
  * @param {string} event.id - Event identifier
  * @param {string} event.title - Event title
  * @param {string | null} event.ownerId - Who posted it
- * @param {string | null} [actorId] - Who pressed the reminder, defaults to the poster
+ * @param {string | null} [actorId] - Who pressed the reminder
  * @return {Promise<void>} - Pinged
  */
 
@@ -43,13 +43,13 @@ export const notifyPending = async (
     actorId: actorId ?? event.ownerId,
     targetId: event.id,
     subject: event.title,
-    // A pressed reminder always lands, the automatic one stays quiet while one waits unread
+    // A pressed reminder always lands
     once: actorId === undefined,
   })
 }
 
 /**
- * Ping the members still owing an answer and mark the reminder as fired
+ * Ping owing members & mark fired
  * @param {Object} event - Roll-call event
  * @param {string} event.id - Event identifier
  * @param {string} event.title - Event title
@@ -70,11 +70,11 @@ export const remindPending = async (
   })
 }
 
-// Flipped by the runtime once a worker owns the sweep
+// Runtime flips once worker owns sweep
 let isScheduled = false
 
 /**
- * Tell the request path a worker now owns the sweep
+ * Tell request path worker owns sweep
  * @return {void}
  */
 
@@ -105,11 +105,17 @@ const claimReminder = async (eventId: string): Promise<boolean> => {
 export const runReminderSweep = async (): Promise<void> => {
   try {
     const due = await prisma.calendarEvent.findMany({
-      where: { rollCall: true, remindAt: { lte: new Date() }, remindedAt: null },
+      where: {
+        rollCall: true,
+        remindAt: { lte: new Date() },
+        remindedAt: null,
+        // Nothing to ask once over
+        OR: [{ endsAt: { gt: new Date() } }, { endsAt: null, startsAt: { gt: new Date() } }],
+      },
       select: { id: true, title: true, ownerId: true },
     })
 
-    // Claiming before notifying is what makes a parallel sweep harmless
+    // Claiming before notifying keeps sweep harmless
     const claimed = await Promise.all(
       due.map(async (event) => ((await claimReminder(event.id)) ? event : null))
     )
@@ -120,7 +126,7 @@ export const runReminderSweep = async (): Promise<void> => {
         .map((event) => notifyPending(event))
     )
   } catch (error) {
-    // A missed sweep is caught by the next read
+    // Missed sweep caught by next read
     logger.warn('[calendar] reminder sweep failed', error)
   }
 }
@@ -137,7 +143,7 @@ export const sweepDueReminders = async (): Promise<void> => {
 }
 
 /**
- * Notify a fresh set of convened members
+ * Notify fresh convened members
  * @param {Object} event - Roll-call event
  * @param {string} event.id - Event identifier
  * @param {string} event.title - Event title
@@ -152,7 +158,7 @@ export const notifyConvened = async (
 ): Promise<void> => {
   if (recipients.length === 0) return
 
-  // Whoever was settled absent is not asked
+  // Whoever settled absent is not asked
   const waiting = await prisma.eventAttendance.findMany({
     where: { eventId: event.id, accountId: { in: recipients }, status: AttendanceStatuses.Pending },
     select: { accountId: true },

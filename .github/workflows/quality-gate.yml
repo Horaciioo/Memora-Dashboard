@@ -1,6 +1,6 @@
 name: Quality Gate
 
-# Guards the dev -> staging -> release -> main promotion circuit
+# Guards dev to main promotion
 on:
   workflow_dispatch:
   push:
@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 20
 
     env:
-      # Real datasource, so a migration that breaks fails here rather than on deploy
+      # Real datasource catches broken migrations
       DATABASE_URL: postgresql://memora:memora@localhost:5432/memora_ci?schema=public
       APP_ENV: dev
 
@@ -57,18 +57,18 @@ jobs:
       - name: Install dependencies
         run: yarn install --immutable
 
-      # Readers fall back silently, CI must not
+      # Readers fall back silently
       - name: Validate configuration JSON
         run: find src/configurations -name '*.json' -exec jq empty {} +
 
       - name: Validate Prisma schema
         run: yarn db:validate
 
-      # Type-check and build need the client
+      # Type-check & build need the client
       - name: Generate Prisma Client
         run: yarn db:generate
 
-      # A migration that fails to apply never reaches a deployment
+      # Failed migration never deploys
       - name: Apply migrations
         run: yarn db:migrate
 

@@ -6,15 +6,15 @@ import { useRailEntries } from '@/core/hooks/interaction/layout/useRailEntries'
 import { dockCandidatesOf, resolveDock, splitDock } from '@/core/lib/pwa/dock'
 import { APPLICATION_SETTINGS } from '@/declarations/configurations/settings'
 import type { NavigationItem } from '@/declarations/navigation'
-import { FAVORITE_COPY } from '@/declarations/ui/favorites'
+import { FAVORITE_COPY } from '@/declarations/ui/glyphs/favorites'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
-import type { ViewContext } from '@/types/access'
+import type { ViewContext } from '@/types/people/access'
 
 /**
- * Pages beside Home in the dock, split around it
+ * Pages beside Home in the dock
  * @param {ViewContext} viewContext - View on screen
  * @param {readonly string[]} held - Pages held back on a phone
- * @return {{ left: NavigationItem[], right: NavigationItem[] }} - Pages left and right of Home
+ * @return {{ left: NavigationItem[], right: NavigationItem[] }} - Pages left & right of Home
  */
 
 export const useDockEntries = (

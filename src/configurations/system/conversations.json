@@ -1,0 +1,10 @@
+{
+  "archiveHours": 6,
+  "listed": 10,
+  "maxTurns": 300,
+  "maxBytes": 200000,
+  "textMaxLength": 4000,
+  "titleMaxLength": 60,
+  "titleMinLength": 15,
+  "saveDelayMs": 800
+}

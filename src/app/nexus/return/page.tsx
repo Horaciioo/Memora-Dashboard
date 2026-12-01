@@ -16,7 +16,7 @@ export default async function NexusReturnPage({
 }: {
   searchParams: Promise<{ status?: string }>
 }) {
-  // The page does not exist for anyone else
+  // Page exists for nobody else
   const session = await getSession()
   if (!session?.isRoot || !isNexusConfigured()) notFound()
 

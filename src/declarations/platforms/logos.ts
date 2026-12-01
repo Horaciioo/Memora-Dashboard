@@ -1,5 +1,5 @@
 import config from '@/configurations/system/platforms.json'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
  * Logo of a platform
@@ -7,8 +7,8 @@ import type { IconName } from '@/declarations/ui/icons'
  * @property {string} key - Lowercase name
  * @property {string} label - Platform name
  * @property {string | null} path - 24 grid mark
- * @property {string} paint - Brand colour, ink or gradient
- * @property {IconName} [glyph] - Glyph standing in for a missing mark
+ * @property {string} paint - Brand colour
+ * @property {IconName} [glyph] - Glyph standing in for a mark
  */
 
 export interface PlatformLogoOption {

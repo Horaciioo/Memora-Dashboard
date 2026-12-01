@@ -1,18 +1,18 @@
 import { createRegistry } from '@/core/lib/registry'
-import type { Tone } from '@/declarations/ui/theme'
-import type { IconName } from '@/declarations/ui/icons'
+import type { Tone } from '@/declarations/ui/theme/shared'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import type { NotificationKindName } from '@/utils/constants/notifications'
 
 /**
  * How one notification reads on screen
  * @typedef {Object} NotificationKindOption
  * @property {string} label - Tag drawn on the full listing
- * @property {Tone} tone - Colour of the tag and the glyph
+ * @property {Tone} tone - Colour of the tag & the glyph
  * @property {IconName} icon - Glyph drawn on the portrait
- * @property {string} lead - Words between the actor and the verb
+ * @property {string} lead - Words between the actor & the verb
  * @property {string} verb - Past participle
  * @property {string} trail - What the act landed on
- * @property {boolean} [addressed] - Reads to the member alone, no actor, the subject filling {subject}
+ * @property {boolean} [addressed] - Reads to member alone
  */
 
 export interface NotificationKindOption {
@@ -26,7 +26,7 @@ export interface NotificationKindOption {
 }
 
 /*
- * Every sentence reads "<actor> <lead> <verb> <trail>"
+ * Sentence template for notifications
  */
 
 const NOTIFICATION_KIND_MAP: Record<NotificationKindName, NotificationKindOption> = {
@@ -202,6 +202,33 @@ const NOTIFICATION_KIND_MAP: Record<NotificationKindName, NotificationKindOption
     lead: 'Ton service de Modération est sur le point de',
     verb: 'commencer',
     trail: '!',
+    addressed: true,
+  },
+  EventPosted: {
+    label: 'Calendrier',
+    tone: 'info',
+    icon: 'meetings',
+    lead: '« {subject} » est',
+    verb: 'au calendrier',
+    trail: '',
+    addressed: true,
+  },
+  EventMoved: {
+    label: 'Calendrier',
+    tone: 'caution',
+    icon: 'meetings',
+    lead: '« {subject} » a été',
+    verb: 'déplacé',
+    trail: '',
+    addressed: true,
+  },
+  EventCancelled: {
+    label: 'Calendrier',
+    tone: 'neutral',
+    icon: 'meetings',
+    lead: '« {subject} » est',
+    verb: 'annulé',
+    trail: '',
     addressed: true,
   },
   CreatorLive: {

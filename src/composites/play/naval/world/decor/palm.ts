@@ -9,8 +9,8 @@ const FRONDS = 8
 /**
  * Palm standing on the sand
  * @typedef {Object} PalmStand
- * @property {number} size - Crown radius, squares
- * @property {[number, number]} [lean] - Trunk bend, squares
+ * @property {number} size - Crown radius
+ * @property {[number, number]} [lean] - Trunk bend
  * @property {boolean} [hasNuts] - Coconuts at the heart
  */
 
@@ -24,9 +24,9 @@ export interface PalmStand {
 }
 
 /**
- * Palm seen from above: shadow, curved trunk, swaying crown
+ * Palm shadow & crown
  * @param {DecorScene} scene - Scene
- * @param {PalmStand} palm - Foot and size
+ * @param {PalmStand} palm - Foot & size
  * @return {void}
  */
 

@@ -7,16 +7,16 @@ import { createPortal } from 'react-dom'
 
 import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
 import { findVisibleBeacon } from '@/core/lib/beacons'
-import { routeBeacon } from '@/declarations/ui/beacons'
+import { routeBeacon } from '@/declarations/ui/decor/beacons'
 import { DEADLINE_BUBBLE } from '@/declarations/ui/variants'
 
-// Room between the entry and the bubble
+// Room between the entry & the bubble
 const BUBBLE_GAP = 12
 
 // Time before the pill leaves
 const BUBBLE_LIFETIME = 5000
 
-// Pills already shown, so a remount never brings them back
+// Pills already shown
 const dismissedHrefs = new Set<string>()
 
 export interface RailDeadlineBubble {
@@ -81,14 +81,14 @@ export interface RailDeadlineBubblesProps {
 }
 
 /**
- * Pills beside the rail entries warning of late items, stacked apart
- * @param {RailDeadlineBubble[]} bubbles - Entry and words of each pill
+ * Pills warning of late items
+ * @param {RailDeadlineBubble[]} bubbles - Entry & words of each pill
  * @return {JSX.Element | null}
  */
 
 export const RailDeadlineBubbles = ({ bubbles }: RailDeadlineBubblesProps) => {
   const pathname = usePathname()
-  // Pills point at rail entries, a phone has none
+  // Pills point at rail entries
   const isMobile = useIsMobileShell()
   const [, setTick] = useState(0)
 
@@ -99,20 +99,20 @@ export const RailDeadlineBubbles = ({ bubbles }: RailDeadlineBubblesProps) => {
     () => false
   )
 
-  // A pill leaves for good, after a while or once hovered
+  // A pill leaves for good
   const dismiss = (href: string) => {
     if (dismissedHrefs.has(href)) return
     dismissedHrefs.add(href)
     setTick((tick) => tick + 1)
   }
 
-  // A pill leaves once its page is open
+  // Pill leaves once page opens
   const shown = (isMobile ? [] : bubbles).filter(
     ({ href }) => !dismissedHrefs.has(href) && pathname !== href && !pathname.startsWith(`${href}/`)
   )
   const anchors = useAnchors(shown.map(({ href }) => href))
 
-  // Each pill sits level with its entry
+  // Pill level with its entry
   const placed = shown.filter(({ href }) => anchors[href])
 
   if (!isMounted) return null
@@ -141,8 +141,8 @@ interface PillProps extends RailDeadlineBubble {
 }
 
 /**
- * One pill, leaving after its lifetime or a hover
- * @param {PillProps} props - Words, place and exit
+ * One pill
+ * @param {PillProps} props - Words
  * @return {JSX.Element}
  */
 

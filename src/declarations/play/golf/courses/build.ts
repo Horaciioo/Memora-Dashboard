@@ -1,5 +1,5 @@
 import type { GolfPadLayout, GolfPoint, GolfRailLayout } from '@/core/lib/play/golf/types'
-import { GolfSurfaces } from '@/utils/constants/play'
+import { GolfSurfaces } from '@/utils/constants/games/golf'
 
 /**
  * Slab running along z
@@ -8,8 +8,8 @@ import { GolfSurfaces } from '@/utils/constants/play'
  * @param {number} width - Along x
  * @param {number} depth - Along z
  * @param {number} [from] - Height at the south edge
- * @param {number} [to] - Height at the north edge, flat when omitted
- * @param {Partial<GolfPadLayout>} [extra] - Surface, push, edges
+ * @param {number} [to] - Height at the north edge
+ * @param {Partial<GolfPadLayout>} [extra] - Surface
  * @return {GolfPadLayout} - Slab
  */
 
@@ -99,8 +99,8 @@ export const railBetween = (from: GolfPoint, to: GolfPoint, out: GolfPoint): Gol
  * @param {number} width - Along x
  * @param {number} depth - Along z
  * @param {number} [from] - Height at the west edge
- * @param {number} [to] - Height at the east edge, flat when omitted
- * @param {Partial<GolfPadLayout>} [extra] - Surface, push, edges
+ * @param {number} [to] - Height at the east edge
+ * @param {Partial<GolfPadLayout>} [extra] - Surface
  * @return {GolfPadLayout} - Slab
  */
 
@@ -136,7 +136,7 @@ export const cushion = (from: GolfPoint, to: GolfPoint, out: GolfPoint): GolfRai
 })
 
 /**
- * Rail closing a bay behind a hole
+ * Rail closing a bay behind hole
  * @param {GolfPoint} from - Start
  * @param {GolfPoint} to - End
  * @param {GolfPoint} out - Side away from the floor
@@ -153,10 +153,10 @@ export const pane = (from: GolfPoint, to: GolfPoint, out: GolfPoint): GolfRailLa
 /**
  * Options of a track
  * @typedef {Object} TrackOptions
- * @property {number} [plate] - Length of the boost laid at the start of each leg listed in plates
+ * @property {number} [plate] - Boost length per leg in plates
  * @property {number[]} [plates] - Legs starting with a boost
- * @property {number[]} [bouncy] - Corners (waypoint indexes) with a cushion bevel
- * @property {number[]} [square] - Corners left square, no bevel
+ * @property {number[]} [bouncy] - Corner indexes with a cushion bevel
+ * @property {number[]} [square] - Corners left square
  * @property {Record<number, Partial<GolfPadLayout>>} [legs] - Extra of a leg
  */
 
@@ -181,12 +181,12 @@ const heading = (from: GolfPoint, to: GolfPoint): GolfPoint => [
 ]
 
 /**
- * Leg slab between two squares, tilted along its axis
+ * Leg slab between two squares
  * @param {GolfPoint} start - Start of the leg
  * @param {GolfPoint} dir - Direction
  * @param {number} length - Length
  * @param {number} width - Width
- * @param {[number, number]} heights - Heights at the start and at the end
+ * @param {[number, number]} heights - Heights at start & end
  * @param {Partial<GolfPadLayout>} extra - Extra of the slab
  * @return {GolfPadLayout} - Slab
  */
@@ -227,12 +227,12 @@ const leg = (
 }
 
 /**
- * Corridor of flat squares at the waypoints joined by tilted legs
- * @param {GolfPoint[]} points - Waypoints, each leg along an axis
+ * Flat squares at waypoints
+ * @param {GolfPoint[]} points - Waypoints
  * @param {number} width - Corridor width
  * @param {number[]} heights - Floor height at each waypoint
- * @param {TrackOptions} [options] - Boosts, cushions, extras
- * @return {{ pads: GolfPadLayout[], rails: GolfRailLayout[] }} - Slabs and walls
+ * @param {TrackOptions} [options] - Boosts
+ * @return {{ pads: GolfPadLayout[], rails: GolfRailLayout[] }} - Slabs & walls
  */
 
 export const track = (
@@ -262,7 +262,7 @@ export const track = (
       pads.push(leg(start, dir, length, width, [h0, h1], extra))
       continue
     }
-    // Boost at the start, the rest follows the slope
+    // Boost at the start
     const split = h0 + ((h1 - h0) * plate) / length
     const next: GolfPoint = [start[0] + dir[0] * plate, start[1] + dir[1] * plate]
     pads.push(boosted(leg(start, dir, plate, width, [h0, split], extra), dir))
@@ -296,9 +296,9 @@ export const track = (
  * @param {number} x0 - West edge
  * @param {number} z0 - South edge
  * @param {number} width - Along x
- * @param {number} depth - Along z, both slopes
+ * @param {number} depth - Along z
  * @param {number} sink - Height lost down the valley
- * @param {Partial<GolfPadLayout>} [extra] - Surface, edges
+ * @param {Partial<GolfPadLayout>} [extra] - Surface
  * @return {GolfPadLayout[]} - Two slabs
  */
 
@@ -321,8 +321,8 @@ const SQRT_HALF = Math.SQRT1_2
  * Mirror cutting a corner
  * @param {GolfPoint} centre - Middle of the corner box
  * @param {number} half - Half side of the box
- * @param {1 | -1} slope - Diagonal rising (1) or falling (-1) along x
- * @param {1 | -1} side - Side of the diagonal holding the floor
+ * @param {1 | -1} slope - Diagonal rising or falling
+ * @param {1 | -1} side - Diagonal side holding the floor
  * @return {GolfRailLayout} - Rail
  */
 

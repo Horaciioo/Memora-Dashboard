@@ -28,7 +28,7 @@ export const ACADEMY_COPY = {
   glossaryEmpty: 'Aucun mot ne correspond.',
   tabGlossary: 'Lexique',
   sessionAdd: 'Ouvrir une session',
-  // {function} and {number} fill in
+  // {function} & {number} fill in
   sessionTitle: 'Mod. {function} #{number}',
   attachedRecruitment: 'Recrutement rattaché',
   emptyTitle: 'Aucune session',
@@ -451,14 +451,14 @@ export const TRAINING_FEEDBACK_COPY = {
 } as const
 
 /**
- * Wording of the toast naming a session
+ * Session toast wording
  * @type {{ label: string, gender: 'feminine' }}
  */
 
 export const ACADEMY_ENTITY = { label: 'Session', gender: 'feminine' } as const
 
 /**
- * Wording of the toast naming a voice check-in
+ * Voice check-in toast wording
  * @type {{ label: string, gender: 'masculine' }}
  */
 

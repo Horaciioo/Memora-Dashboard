@@ -3,7 +3,7 @@ import { readInteger } from '@/declarations/configurations/readers'
 
 /**
  * Assistant behaviour
- * @type {{ debounceMs: number, maxChoices: number, idempotencyMinutes: number, nudgeFirstSeconds: number, nudgeEverySeconds: number, nudgeShowSeconds: number, typingMsPerChar: number, typingLeadMs: number, typingMinMs: number, typingMaxMs: number, eraseMsPerChar: number, draftPauseMs: number, handoffSeconds: number, maxPicks: number, paletteAsks: number, pickStaggerMs: number, thinkingMs: number, remindGapMinutes: number, liveAskEverySeconds: number, serviceLeadMinutes: number, bubbleGrowMs: number, bubbleExpandMs: number, liveDefaultHours: number, bubbleOpenMs: number, bubbleStaySeconds: number, bubbleReloadMs: number, closeSeconds: number, undoSeconds: number, pointLines: number, statsMaxDays: number, memoryTurns: number, maxBatch: number }}
+ * @type {{ debounceMs: number, maxChoices: number, idempotencyMinutes: number, nudgeFirstSeconds: number, nudgeEverySeconds: number, nudgeShowSeconds: number, typingMsPerChar: number, typingBurstMin: number, typingBurstMax: number, typingLeadMs: number, typingMinMs: number, typingMaxMs: number, eraseMsPerChar: number, draftPauseMs: number, handoffSeconds: number, maxPicks: number, paletteAsks: number, pickStaggerMs: number, thinkingMs: number, remindGapMinutes: number, liveAskEverySeconds: number, serviceLeadMinutes: number, bubbleGrowMs: number, bubbleExpandMs: number, liveDefaultHours: number, bubbleOpenMs: number, bubbleStaySeconds: number, bubbleReloadMs: number, closeSeconds: number, undoSeconds: number, pointLines: number, statsMaxDays: number, memoryTurns: number, maxBatch: number }}
  */
 
 export const ASSISTANT_SETTINGS = {
@@ -40,10 +40,21 @@ export const ASSISTANT_SETTINGS = {
   }),
   typingMsPerChar: readInteger(assistant.typingMsPerChar, {
     path: 'system/assistant.typingMsPerChar',
-    fallback: 5,
+    fallback: 12,
     min: 0,
   }),
-  // Pause on the dots before a line starts to be written
+  // Letters landing together
+  typingBurstMin: readInteger(assistant.typingBurstMin, {
+    path: 'system/assistant.typingBurstMin',
+    fallback: 2,
+    min: 1,
+  }),
+  typingBurstMax: readInteger(assistant.typingBurstMax, {
+    path: 'system/assistant.typingBurstMax',
+    fallback: 5,
+    min: 1,
+  }),
+  // Pause on dots before line
   typingLeadMs: readInteger(assistant.typingLeadMs, {
     path: 'system/assistant.typingLeadMs',
     fallback: 150,
@@ -59,7 +70,7 @@ export const ASSISTANT_SETTINGS = {
     fallback: 450,
     min: 0,
   }),
-  // A drafted line is read, then wiped
+  // A drafted line is read
   eraseMsPerChar: readInteger(assistant.eraseMsPerChar, {
     path: 'system/assistant.eraseMsPerChar',
     fallback: 5,
@@ -70,7 +81,7 @@ export const ASSISTANT_SETTINGS = {
     fallback: 300,
     min: 0,
   }),
-  // A creation asked elsewhere opens on landing
+  // Creation asked elsewhere opens
   handoffSeconds: readInteger(assistant.handoffSeconds, {
     path: 'system/assistant.handoffSeconds',
     fallback: 10,
@@ -82,7 +93,7 @@ export const ASSISTANT_SETTINGS = {
     fallback: 6,
     min: 1,
   }),
-  // Proposals under Ask Memora in the palette
+  // Proposals under Ask Memora
   paletteAsks: readInteger(assistant.paletteAsks, {
     path: 'system/assistant.paletteAsks',
     fallback: 3,
@@ -99,37 +110,37 @@ export const ASSISTANT_SETTINGS = {
     fallback: 350,
     min: 0,
   }),
-  // Two reminders on a roll-call never come closer than this
+  // Roll-call reminders spacing
   remindGapMinutes: readInteger(assistant.remindGapMinutes, {
     path: 'system/assistant.remindGapMinutes',
     fallback: 30,
     min: 1,
   }),
-  // The lives asking the member are looked up this often
+  // Lives asking member looked up
   liveAskEverySeconds: readInteger(assistant.liveAskEverySeconds, {
     path: 'system/assistant.liveAskEverySeconds',
     fallback: 60,
     min: 10,
   }),
-  // The service push goes out this long before it starts
+  // Service push before start
   serviceLeadMinutes: readInteger(assistant.serviceLeadMinutes, {
     path: 'system/assistant.serviceLeadMinutes',
     fallback: 10,
     min: 1,
   }),
-  // The bubble opens for this long, the sentence is written after it
+  // The bubble opens for this long
   bubbleOpenMs: readInteger(assistant.bubbleOpenMs, {
     path: 'system/assistant.bubbleOpenMs',
     fallback: 450,
     min: 0,
   }),
-  // A bubble nobody touches folds away after this long
+  // Idle bubble folds away
   bubbleStaySeconds: readInteger(assistant.bubbleStaySeconds, {
     path: 'system/assistant.bubbleStaySeconds',
     fallback: 45,
     min: 5,
   }),
-  // The answers are read again this long after the bubble was entered
+  // Answers read again after bubble
   bubbleReloadMs: readInteger(assistant.bubbleReloadMs, {
     path: 'system/assistant.bubbleReloadMs',
     fallback: 4000,
@@ -141,44 +152,44 @@ export const ASSISTANT_SETTINGS = {
     fallback: 320,
     min: 0,
   }),
-  // The bubble grows over the page for this long before the page opens
+  // Bubble over page before opening
   bubbleExpandMs: readInteger(assistant.bubbleExpandMs, {
     path: 'system/assistant.bubbleExpandMs',
     fallback: 550,
     min: 0,
   }),
-  // A live with no planned end is taken to last this many hours
+  // Live without end lasts hours
   liveDefaultHours: readInteger(assistant.liveDefaultHours, {
     path: 'system/assistant.liveDefaultHours',
     fallback: 5,
     min: 1,
   }),
-  // A closed talk keeps its window this long
+  // Closed talk window
   closeSeconds: readInteger(assistant.closeSeconds, {
     path: 'system/assistant.closeSeconds',
     fallback: 10,
     min: 1,
-  }), // A gesture can be taken back for this long
+  }), // Gesture taken back window
   undoSeconds: readInteger(assistant.undoSeconds, {
     path: 'system/assistant.undoSeconds',
     fallback: 10,
     min: 1,
-  }), // A point names this many items of a kind, the rest is counted
+  }), // Point names items per kind
   pointLines: readInteger(assistant.pointLines, {
     path: 'system/assistant.pointLines',
     fallback: 6,
     min: 1,
-  }), // A figure is never read over more days than this
+  }), // Figure days read cap
   statsMaxDays: readInteger(assistant.statsMaxDays, {
     path: 'system/assistant.statsMaxDays',
     fallback: 366,
     min: 7,
-  }), // A reference is forgotten after this many of the member's sentences
+  }), // Forgotten after member sentences
   memoryTurns: readInteger(assistant.memoryTurns, {
     path: 'system/assistant.memoryTurns',
     fallback: 3,
     min: 1,
-  }), // A series never runs more gestures than this
+  }), // Series gesture cap
   maxBatch: readInteger(assistant.maxBatch, {
     path: 'system/assistant.maxBatch',
     fallback: 20,

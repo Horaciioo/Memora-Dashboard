@@ -7,10 +7,10 @@ import { usePlayOnline } from '@/composites/play/mobile/PlayOnline'
 import { ROUTES } from '@/declarations/navigation'
 import { fillPlayMessage, PLAY_GROUP_COPY } from '@/declarations/play'
 import { PLAY_GROUP } from '@/declarations/ui/variants'
-import type { PlayGroupView } from '@/types/play'
+import type { PlayGroupView } from '@/types/games/play/group'
 
 /**
- * Group card: name, faces and who is online, opens its own page
+ * Group card faces & online
  * @param {Object} props - Group
  * @param {PlayGroupView} props.group - Group
  * @return {JSX.Element}

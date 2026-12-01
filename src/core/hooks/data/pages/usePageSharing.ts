@@ -8,8 +8,8 @@ import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import type { GrantableLevelName, PageShareScopeName } from '@/declarations/pages/access'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
-import type { PageSharing } from '@/types/pages'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
+import type { PageSharing } from '@/types/content/pages'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Audience of a new share
@@ -23,7 +23,7 @@ export interface ShareTarget {
 }
 
 /**
- * Sharing state and gestures
+ * Sharing state & gestures
  * @typedef {Object} PageSharingState
  */
 
@@ -36,7 +36,7 @@ export interface PageSharingState {
 }
 
 /**
- * Who reaches a page, and the gestures to change it
+ * Who reaches a page
  * @param {string} pageId - Page id
  * @param {boolean} enabled - Panel open
  * @return {PageSharingState} - Sharing

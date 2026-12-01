@@ -6,16 +6,21 @@ import { invalidInput, notFound } from '@/core/lib/errors'
 import { readProgress } from '@/core/lib/curriculum/progress'
 import { outcomeOf, scoreModule } from '@/core/lib/legacy/scoring'
 import { readDate, readText } from '@/core/lib/forms/values'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { exercisesOf } from '@/declarations/academy/curriculum'
 import { LEGACY_COPY, LEGACY_FIELD_COPY } from '@/declarations/academy/legacy/copy'
 import { LEGACY_TRADES, modulesForTrade } from '@/declarations/academy/legacy'
 import { LEGACY_SETTINGS } from '@/declarations/configurations/settings'
 import { LEGACY_FUNCTION_OF } from '@/declarations/reference/fixed'
-import type { FieldDefinition, FormValues } from '@/types/forms'
-import type { LegacyModuleView, LegacyTrackDetail, LegacyTrackSummary } from '@/types/legacy'
-import { LegacyStatuses, MemberRoles, MemberStatuses } from '@/utils/constants/hierarchy'
-import type { LegacyStatusName } from '@/utils/constants/hierarchy'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
+import type {
+  LegacyModuleView,
+  LegacyTrackDetail,
+  LegacyTrackSummary,
+} from '@/types/training/legacy'
+import { LegacyStatuses } from '@/utils/constants/training/legacy'
+import { MemberRoles, MemberStatuses } from '@/utils/constants/access/hierarchy'
+import type { LegacyStatusName } from '@/utils/constants/access/hierarchy'
 import type { Prisma } from '@prisma/client'
 import { WEEK_MS } from '@/utils/constants/time'
 
@@ -30,7 +35,7 @@ const TRACK_INCLUDE = {
 type TrackRow = Prisma.LegacyTrackGetPayload<{ include: typeof TRACK_INCLUDE }>
 
 /**
- * Modules of a track with what each earned
+ * Track modules & what each earned
  * @param {TrackRow} row - Track row
  * @return {LegacyModuleView[]} - Modules in order
  */
@@ -60,7 +65,7 @@ const toModules = (row: TrackRow): LegacyModuleView[] =>
 /**
  * Shape one track
  * @param {TrackRow} row - Track row
- * @return {LegacyTrackDetail} - Track and its modules
+ * @return {LegacyTrackDetail} - Track & its modules
  */
 
 const toDetail = (row: TrackRow): LegacyTrackDetail => {
@@ -85,7 +90,7 @@ const toDetail = (row: TrackRow): LegacyTrackDetail => {
 }
 
 /**
- * Read the function a track holder wears while it runs
+ * Read track holder function while runs
  * @param {string | null} trade - Trade the future Responsable leads
  * @return {Promise<string | null>} - Function identifier
  */
@@ -191,8 +196,7 @@ export const readTrack = async (id: string): Promise<LegacyTrackDetail> => {
 }
 
 /**
- * Open a track: a moderator, the trade they will lead, and the period they are released from
- * their events
+ * Open track with moderator & trade
  * @param {FormValues} values - Parsed body
  * @param {string} actorId - Who opens it
  * @return {Promise<LegacyTrackDetail>} - Track
@@ -258,7 +262,7 @@ export const openTrack = async (
     include: TRACK_INCLUDE,
   })
 
-  // Worn for as long as the track runs
+  // Worn while track runs
   const juniorId = await legacyFunctionId(trade.name)
   if (juniorId) {
     await prisma.accountFunction.upsert({
@@ -282,7 +286,7 @@ export const openTrack = async (
 }
 
 /**
- * Give the evaluator's note of one module
+ * Evaluator note of module
  * @param {string} trackId - Track identifier
  * @param {string} moduleKey - Module key
  * @param {number} score - Note out of the module maximum
@@ -365,7 +369,7 @@ const readTrackRow = async (id: string): Promise<TrackRow> => {
 }
 
 /**
- * Decide a running track. A success needs both thresholds and makes the member a Responsable
+ * Decide running track thresholds
  * @param {string} trackId - Track identifier
  * @param {LegacyStatusName} decision - Passed
  * @param {string} actorId - Administrator who decides

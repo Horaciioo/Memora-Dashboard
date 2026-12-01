@@ -12,7 +12,7 @@ import { ROUTES } from '@/declarations/navigation'
 import { MINUTE_SECONDS } from '@/utils/constants/time'
 
 /**
- * Deban. round trip still waiting for its identity
+ * Deban round trip awaiting identity
  * @param {string | undefined} packed - Cookie value
  * @return {UnbanTicket | null} - Ticket without an identity
  */
@@ -24,7 +24,7 @@ export const readOpenUnban = (packed: string | undefined): UnbanTicket | null =>
 }
 
 /**
- * Cookie of a round trip that just left for Discord, short lived
+ * Cookie of round trip leaving Discord
  * @param {string} slug - Creator the round trip belongs to
  * @return {Promise<void>}
  */
@@ -40,7 +40,7 @@ export const openUnbanRoundTrip = async (slug: string): Promise<void> => {
 }
 
 /**
- * Seal the proven identity into the ticket, the Discord access is thrown away by the caller
+ * Seal proven identity into ticket
  * @param {UnbanTicket} open - Ticket of the round trip
  * @param {DiscordIdentity} identity - Account Discord returned
  * @return {Promise<string>} - Public page to come back to

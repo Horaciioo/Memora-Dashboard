@@ -3,14 +3,14 @@
 import { useEffect, useRef } from 'react'
 
 import type { GlitchBoardView } from '@/composites/play/glitch/types'
-import { playSound, preloadSounds } from '@/core/lib/play/sounds'
+import { playSound, preloadSounds } from '@/core/lib/play/visuals/sounds'
 import { playLevelOf } from '@/core/store/play/playSound'
 import { GLITCH_SOUNDS } from '@/declarations/play'
 import type { GlitchSoundName } from '@/declarations/play'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * Sound of what changed between two boards
+ * Sound of board changes
  * @param {GlitchBoardView} before - Previous board
  * @param {GlitchBoardView} board - Current board
  * @param {string} viewerId - Reader
@@ -31,7 +31,7 @@ const soundOf = (
 }
 
 /**
- * Play the sounds of a Glitch game as the board moves
+ * Glitch sounds per move
  * @param {GlitchBoardView} board - Latest board
  * @param {string} viewerId - Reader
  * @return {void}

@@ -4,12 +4,12 @@ import type { CommandInput, NexusCommand } from '@/declarations/nexus/commands/t
 
 const USER_ARG: ArgSpec = { name: 'user', type: 'id' }
 
-// Client read, audited as a diagnostic
+// Client read
 const client = (input: Omit<CommandInput, 'category' | 'level'>): NexusCommand =>
   defineCommand({ category: 'client', level: 'diagnostic', args: [USER_ARG], ...input })
 
 /**
- * Client and realtime commands
+ * Client & realtime commands
  * @type {NexusCommand[]}
  */
 

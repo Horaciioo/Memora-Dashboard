@@ -3,7 +3,7 @@ const seedOf = (value: string): number =>
   [...value].reduce((seed, char) => (seed * 31 + char.charCodeAt(0)) >>> 0, 7)
 
 /**
- * Shuffle the same way on the server and in the browser
+ * Same shuffle on server & browser
  * @param {T[]} items - Items in the right order
  * @param {string} salt - Text seeding the shuffle
  * @return {T[]} - Items shuffled
@@ -20,7 +20,7 @@ export const shuffled = <T>(items: T[], salt: string): T[] => {
     ;[result[index], result[pick]] = [result[pick]!, result[index]!]
   }
 
-  // A shuffle landing on the original order is rotated once
+  // Shuffle on original order rotated once
   const unchanged = result.every((item, index) => item === items[index])
   if (unchanged && result.length > 1) result.push(result.shift()!)
 

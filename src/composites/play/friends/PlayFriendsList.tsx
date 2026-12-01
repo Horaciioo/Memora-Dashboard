@@ -6,24 +6,25 @@ import { PlayFriendAdd } from '@/composites/play/friends/PlayFriendAdd'
 import { PlayFriendRequests } from '@/composites/play/friends/PlayFriendRequests'
 import { PlayFriendRow } from '@/composites/play/friends/PlayFriendRow'
 import { usePlayOnline } from '@/composites/play/mobile/PlayOnline'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { useScrollFade } from '@/core/hooks/interaction/state/play/useScrollFade'
 import { PLAY_FRIENDS_COPY } from '@/declarations/play'
 import { PLAY_FRIENDS } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { PlayFriendsState, PlayLobbyCard, PlayPresence } from '@/types/play'
+import type { PlayFriendsState } from '@/types/games/play/friends'
+import type { PlayLobbyCard, PlayPresence } from '@/types/games/play/lobby'
 
 export interface PlayFriendsListProps {
   state: PlayFriendsState
   tables: PlayLobbyCard[]
   presence: PlayPresence | null
-  // Phone sheet: the sheet scrolls, not the box
+  // Phone sheet scrolls
   isSheet?: boolean
 }
 
 /**
- * Friends box: search, requests, who is here, who is away
- * @param {PlayFriendsListProps} props - Friends and tables
+ * Friends box search & requests
+ * @param {PlayFriendsListProps} props - Friends & tables
  * @return {JSX.Element}
  */
 

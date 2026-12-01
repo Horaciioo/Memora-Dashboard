@@ -7,7 +7,7 @@ import { currentWorkViewer } from '@/core/services/work/visibility'
 type WorkViewer = NonNullable<Awaited<ReturnType<typeof currentWorkViewer>>>
 
 /**
- * Title of a work file, hidden files lend none
+ * Title of a work file
  * @param {string} fallback - Generic title
  * @param {(viewer: WorkViewer) => Promise<string>} read - Checked title read
  * @return {Promise<Metadata>} - Page metadata

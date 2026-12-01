@@ -1,11 +1,11 @@
 import { NEXUS_OBSERVABILITY } from '@/declarations/nexus/observability'
 
 /**
- * Browser error as the server keeps it
+ * Browser error as server keeps
  * @typedef {Object} ClientErrorReport
  * @property {string} message - First line
  * @property {string} stack - Frames
- * @property {string} path - Page path, no query
+ * @property {string} path - Page path
  */
 
 export interface ClientErrorReport {
@@ -17,7 +17,7 @@ export interface ClientErrorReport {
 // Most reports in one call
 const BATCH_MAX = 5
 
-// Clip a field that arrived as anything
+// Clip field arriving as anything
 const clip = (value: unknown, max: number): string =>
   typeof value === 'string' ? value.slice(0, max) : ''
 
@@ -25,7 +25,7 @@ const clip = (value: unknown, max: number): string =>
 const pathOf = (value: unknown): string => clip(value, 200).split(/[?#]/)[0] || '/'
 
 /**
- * Read a browser report, nothing unknown is kept
+ * Read a browser report
  * @param {unknown} raw - Body
  * @param {number} size - Declared body size in bytes
  * @return {ClientErrorReport[] | null} - Reports or null when unreadable

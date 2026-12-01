@@ -5,13 +5,13 @@ import { padByArea, padHeight, padUnder } from '@/core/lib/play/golf/physics/ter
 import type { GolfFan, GolfHazard, GolfHole, GolfPoint } from '@/core/lib/play/golf/types'
 import type { GolfWorld } from '@/core/lib/play/golf/physics/world'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfPowers, GolfSurfaces } from '@/utils/constants/play'
+import { GolfPowers, GolfSurfaces } from '@/utils/constants/games/golf'
 import { SECOND_MS } from '@/utils/constants/time'
 
 const { obstacles, powers } = GOLF_SETTINGS
 
 /**
- * Spot of a laid power, tornados drift and weave since laid
+ * Spot of a laid power
  * @param {GolfHazard} hazard - Laid power
  * @param {number} at - Server ms
  * @return {{ x: number, z: number }} - Spot
@@ -33,7 +33,7 @@ export const hazardSpot = (hazard: GolfHazard, at: number): { x: number; z: numb
 }
 
 /**
- * Fan blowing at a moment of the hole clock, always when it has no cycle
+ * Fan blowing at hole clock moment
  * @param {GolfFan} fan - Fan
  * @param {number} seconds - Hole clock
  * @return {boolean} - Blowing
@@ -43,7 +43,7 @@ export const isFanBlowing = (fan: GolfFan, seconds: number): boolean =>
   !fan.period || Math.sin((2 * Math.PI * seconds) / fan.period + (fan.phase ?? 0)) > 0
 
 /**
- * Pull of the vortexes and push of the fans
+ * Vortex pull & fan push
  * @param {GolfBody} body - Body
  * @param {GolfHole} hole - Hole
  * @param {number} [seconds] - Hole clock
@@ -76,7 +76,7 @@ export const obstaclePull = (body: GolfBody, hole: GolfHole, seconds = 0): [numb
 const FAN_SPOTS = new WeakMap<GolfHazard, GolfPoint[]>()
 
 /**
- * Number in [0, 1) from a seed
+ * Number in zero to one
  * @param {string} seed - Seed
  * @param {number} index - Draw index
  * @return {number} - Number
@@ -92,7 +92,7 @@ const unitOf = (seed: string, index: number): number => {
 }
 
 /**
- * Fans of a gust, spread over the slabs by area
+ * Fans of a gust
  * @param {GolfHazard} hazard - Gust
  * @param {GolfHole} hole - Hole
  * @return {GolfPoint[]} - Fan spots
@@ -118,7 +118,7 @@ export const gustFans = (hazard: GolfHazard, hole: GolfHole): GolfPoint[] => {
 }
 
 /**
- * Push of the gusts on a ball, the layer's own ball spared, stronger by a fan
+ * Gusts push on ball
  * @param {GolfBody} body - Body
  * @param {GolfHazard[]} hazards - Laid powers
  * @param {GolfHole} hole - Hole
@@ -152,7 +152,7 @@ export const gustPush = (
 }
 
 /**
- * Course frozen by an ice power still running
+ * Course frozen by ice power
  * @param {GolfHazard[]} hazards - Laid powers
  * @param {number} at - Server ms
  * @return {boolean} - Frozen
@@ -162,7 +162,7 @@ export const isIced = (hazards: GolfHazard[], at: number): boolean =>
   hazards.some((hazard) => hazard.power === GolfPowers.Ice && isEffectActive(hazard, at))
 
 /**
- * Body set on a new spot of the ground
+ * Body set on new ground spot
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Body
  * @param {number} x - Spot x
@@ -178,7 +178,7 @@ const placeBody = (world: GolfWorld, body: GolfBody, x: number, z: number): void
 }
 
 /**
- * Rings send the ball out of their pair, speed kept
+ * Rings send ball out of pair
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Body
  * @return {void}
@@ -207,7 +207,7 @@ const passPortals = (world: GolfWorld, body: GolfBody): void => {
 }
 
 /**
- * Vortex core sends the ball back to its stroke spot
+ * Vortex core sends ball back
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Body
  * @return {void}
@@ -224,7 +224,7 @@ const swallow = (world: GolfWorld, body: GolfBody): void => {
 }
 
 /**
- * Rings and vortexes under a rolling ball
+ * Rings & vortexes under a rolling ball
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Body
  * @return {void}

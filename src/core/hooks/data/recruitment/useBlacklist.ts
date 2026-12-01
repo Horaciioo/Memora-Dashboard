@@ -8,8 +8,8 @@ import { apiDelete, apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { HISTORY_COPY } from '@/declarations/recruitment/historyCopy'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import type { BanView } from '@/types/recruitment'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import type { BanView } from '@/types/organisation/recruitment'
 import { QUERY_KEYS } from '@/core/lib/api/keys'
 
 /**
@@ -34,8 +34,8 @@ export interface Blacklist {
 }
 
 /**
- * Drive the blacklist, the history and the open file follow
- * @return {Blacklist} - State and mutations
+ * Drive the blacklist
+ * @return {Blacklist} - State & mutations
  */
 
 export const useBlacklist = (): Blacklist => {

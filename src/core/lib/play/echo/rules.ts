@@ -2,7 +2,7 @@ import { buildDeck, commonSymbol } from '@/core/lib/play/echo/deck'
 import type { EchoCard } from '@/core/lib/play/echo/deck'
 import { ECHO_SETTINGS } from '@/declarations/play'
 
-// Deck of the game, built once
+// Deck of the game
 export const ECHO_DECK: EchoCard[] = buildDeck(ECHO_SETTINGS.order)
 
 /**
@@ -20,9 +20,9 @@ export interface EchoDeal {
 }
 
 /**
- * Deal the center and one card to each player
+ * Deal center & card per player
  * @param {string[]} players - Seated players
- * @param {() => number} [random] - Source in [0, 1)
+ * @param {() => number} [random] - Source from zero to one
  * @return {EchoDeal} - Deal
  */
 
@@ -41,7 +41,7 @@ export const dealRound = (players: string[], random: () => number = Math.random)
  * Symbol a player has to find
  * @param {EchoDeal} deal - Round deal
  * @param {string} accountId - Player
- * @return {number} - Symbol id, -1 without a card
+ * @return {number} - Symbol id
  */
 
 export const answerOf = (deal: EchoDeal, accountId: string): number => {
@@ -55,7 +55,7 @@ export const answerOf = (deal: EchoDeal, accountId: string): number => {
  * @param {Object} input - Find
  * @param {number} input.elapsedMs - Time since the round opened
  * @param {number} input.totalMs - Time of the round
- * @param {number} input.rank - Place among the finders, from one
+ * @param {number} input.rank - Place among the finders
  * @return {number} - Points
  */
 

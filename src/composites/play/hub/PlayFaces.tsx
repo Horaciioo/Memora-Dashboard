@@ -1,12 +1,12 @@
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { PLAY_FEATURE } from '@/declarations/ui/variants'
-import type { PlayPerson } from '@/types/play'
+import type { PlayPerson } from '@/types/games/play/friends'
 
 // Faces drawn before the rest
 const SHOWN = 4
 
 /**
- * Players sitting at a game, overlapped
+ * Players sitting at a game
  * @param {Object} props - Faces
  * @param {PlayPerson[]} props.people - Players
  * @param {string} [props.className] - Row style

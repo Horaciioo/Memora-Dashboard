@@ -8,13 +8,13 @@ import {
   PLAY_SETTINGS,
   playGameOfSlug,
 } from '@/declarations/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 import { PLAY_ENGINES } from '@/core/engines/play'
 import { isFeatureOn, isFeatureOpen } from '@/core/services/features'
 import { gameFeatureKey } from '@/declarations/features'
 
 /**
- * Games and their choices, for the lobby screens, the ones switched off left out
+ * Games & their choices
  * @param {boolean} [isAdmin] - Viewer holds the system
  * @return {Promise<object>} - Catalogue
  */
@@ -51,7 +51,7 @@ export const readCatalog = async (isAdmin = false) => ({
 /**
  * Shipped game behind a URL segment
  * @param {string} slug - URL segment
- * @return {PlayGameName | null} - Game, or nothing for a secret one
+ * @return {PlayGameName | null} - Game
  */
 
 export const openGameOfSlug = (slug: string): PlayGameName | null => {
@@ -61,7 +61,7 @@ export const openGameOfSlug = (slug: string): PlayGameName | null => {
 }
 
 /**
- * Every game with its state for the admin page
+ * Every game state for admin page
  * @return {Promise<{ game: PlayGameName, isOpen: boolean, playable: boolean }[]>} - Games in catalogue order
  */
 

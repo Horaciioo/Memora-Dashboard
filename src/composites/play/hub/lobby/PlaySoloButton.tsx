@@ -9,7 +9,7 @@ import { PLAY_SETUP_DRAWERS } from '@/composites/play/registry'
 import { usePlayMoves } from '@/core/hooks/data/play/usePlayMoves'
 import { PLAY_GAMES, PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_HUB } from '@/declarations/ui/variants'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlaySoloButtonProps {
   game: PlayGameName
@@ -21,7 +21,7 @@ export interface PlaySoloButtonProps {
 }
 
 /**
- * Start a private table alone, the map picked first when the game has a setup
+ * Start a private table alone
  * @param {PlaySoloButtonProps} props - Game
  * @return {JSX.Element}
  */
@@ -34,9 +34,9 @@ export const PlaySoloButton = ({
 }: PlaySoloButtonProps) => {
   const moves = usePlayMoves()
   const [isSetting, setSetting] = useState(false)
-  // Bot-filled games let the player pick the map before starting
+  // Bot games let player pick map
   const Setup = PLAY_GAMES.get(game).soloBots ? PLAY_SETUP_DRAWERS[game] : undefined
-  // Games that need a second player wait for the bots to wake up
+  // Two-player games wait for bots
   const needsOthers = PLAY_GAMES.get(game).minPlayers > 1 && !PLAY_GAMES.get(game).soloBots
   const reason = lockedReason ?? (needsOthers ? PLAY_HUB_COPY.soloNeedsPlayers : null)
   const isLocked = disabled || needsOthers

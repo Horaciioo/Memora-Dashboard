@@ -1,12 +1,12 @@
 /**
- * Header carrying the per-request nonce from the proxy to the document
+ * Header carrying the request nonce
  * @type {string}
  */
 
 export const NONCE_HEADER = 'x-nonce'
 
 /**
- * Request header carrying the path the proxy saw, read by layouts
+ * Request header with proxy path
  * @type {string}
  */
 
@@ -35,7 +35,7 @@ export const STATIC_SECURITY_HEADERS = [
 ]
 
 /**
- * Headers of the service worker script, never kept by a browser or a proxy
+ * Headers of the service worker script
  * @type {{ key: string, value: string }[]}
  */
 

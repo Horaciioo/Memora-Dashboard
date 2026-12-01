@@ -2,12 +2,12 @@
 
 import { CalendarEntryFace } from '@/composites/calendar/CalendarEntryFace'
 import { CALENDAR_COPY, WEEKDAY_LABELS } from '@/declarations/calendar/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { CALENDAR_AGENDA, HOME_PLAN } from '@/declarations/ui/variants'
-import type { CalendarEntry } from '@/types/calendar'
+import type { CalendarEntry } from '@/types/organisation/calendar'
 import { cn } from '@/utils/classnames'
-import type { CalendarDay } from '@/utils/format/calendar'
-import { coversDay, timeOf, weekdayOf } from '@/utils/format/calendar'
+import type { CalendarDay } from '@/utils/format/domains/calendar'
+import { coversDay, timeOf, weekdayOf } from '@/utils/format/domains/calendar'
 import { monthLabel, parseDay } from '@/utils/format/time/days'
 
 export interface CalendarAgendaProps {
@@ -15,7 +15,7 @@ export interface CalendarAgendaProps {
   entries: CalendarEntry[]
   selection: string[]
   onOpen: (entry: CalendarEntry, additive: boolean) => void
-  // Day heads dropped when the frame already names the day
+  // Day heads dropped when named
   headless?: boolean
 }
 

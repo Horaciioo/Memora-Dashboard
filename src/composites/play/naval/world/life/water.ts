@@ -1,13 +1,13 @@
 import type { ActorPainter } from '@/composites/play/naval/world/life/types'
 
-// Seconds of one bubble, from the floor to its pop
+// Seconds of one bubble
 const BUBBLE_S = 2.6
 const BUBBLES = 4
-// Turns per second of a school around its reef
+// Turns per second school round reef
 const SCHOOL_SPEED = 0.16
 
 /**
- * School of fish circling under the surface, each one wagging its tail
+ * Fish school under surface
  * @type {ActorPainter<'fish'>}
  */
 
@@ -17,7 +17,7 @@ export const paintFish: ActorPainter<'fish'> = (pen, school, seconds) => {
   pen.save()
   pen.globalAlpha = 0.85
   for (let fish = 0; fish < count; fish += 1) {
-    // Fish trail one another along the ring, a little scattered
+    // Fish trail along the ring
     const angle = turn - fish * 0.16
     const spread = 1 + Math.sin(fish * 2.7 + seed) * 0.14
     const fx = x + Math.cos(angle) * rx * spread
@@ -43,7 +43,7 @@ export const paintFish: ActorPainter<'fish'> = (pen, school, seconds) => {
 }
 
 /**
- * Bubbles reaching the surface: small rings that widen and fade
+ * Rising bubble rings
  * @type {ActorPainter<'bubbles'>}
  */
 
@@ -65,7 +65,7 @@ export const paintBubbles: ActorPainter<'bubbles'> = (pen, spot, seconds) => {
 }
 
 /**
- * Sun sparkles dancing on the water, each one flaring and fading
+ * Sun sparkles dancing on the water
  * @type {ActorPainter<'glints'>}
  */
 
@@ -96,7 +96,7 @@ export const paintGlints: ActorPainter<'glints'> = (pen, field, seconds) => {
 }
 
 /**
- * Buoy bobbing on its ripple, a pale band round its belly
+ * Buoy bobbing on its ripple
  * @type {ActorPainter<'buoy'>}
  */
 

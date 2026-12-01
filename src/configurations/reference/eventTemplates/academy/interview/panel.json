@@ -1,0 +1,13 @@
+{
+  "name": "Entrevue Junior <> Référents <> Responsables",
+  "purpose": "PANEL_INTERVIEW",
+  "kind": "EVENT",
+  "summary": "Point entre un Junior, un Référent et des Responsables.",
+  "accent": "#e3c25a",
+  "visibility": "RESPONSABLES",
+  "defaultMinutes": 45,
+  "allDay": false,
+  "icon": "teams",
+  "category": "Academy",
+  "linksTo": "ACADEMY"
+}

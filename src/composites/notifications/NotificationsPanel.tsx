@@ -12,10 +12,10 @@ import { NOTIFICATION_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
 import { NOTIFICATION_COPY } from '@/declarations/notifications/copy'
 import { NESTED_BOX, RAIL_POPOVER } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { NOTIFICATION_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { NotificationEntry } from '@/types/notifications'
+import type { NotificationEntry } from '@/types/content/notifications'
 
 export interface NotificationsPanelProps {
   entries: NotificationEntry[]
@@ -27,13 +27,13 @@ export interface NotificationsPanelProps {
 }
 
 /**
- * Box raised by the bell beside the rail
+ * Box raised by bell
  * @param {NotificationEntry[]} entries - Notifications
  * @param {number} unread - Unopened count
  * @param {boolean} isLoading - First page still in flight
  * @param {(id: string) => void} onOpen - Called once a row is settled
  * @param {() => void} onReadAll - Settle every row
- * @param {() => void} onLeave - Called when navigating out of the panel
+ * @param {() => void} onLeave - Called when leaving panel
  * @return {JSX.Element}
  */
 
@@ -106,8 +106,8 @@ export const NotificationsPanel = ({
         )}
       </div>
 
-      {entries.length > 0 && <div className={cn(NESTED_BOX.group, 'm-1.5 mt-0')}>{seeAll}</div>}
-      <div className={cn(NESTED_BOX.group, 'm-1.5 mt-0 empty:hidden')}>
+      {entries.length > 0 && <div className={cn(NESTED_BOX.group, 'm-2.5 mt-0')}>{seeAll}</div>}
+      <div className={cn(NESTED_BOX.group, 'm-2.5 mt-0 empty:hidden')}>
         <RecapMenuRows onLeave={onLeave} />
       </div>
     </div>

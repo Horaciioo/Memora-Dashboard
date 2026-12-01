@@ -10,8 +10,8 @@ import { APP_NAME } from '@/declarations/app'
 import { captureException } from '@/core/lib/sentry'
 import type Sharding from '@/managers/infrastructure/Core/Sharding'
 import type TelemetryManager from '@/managers/infrastructure/Monitoring/TelemetryManager'
-import { LOG_LEVELS } from '@/types/infrastructure'
-import type { LoggerConfig, LogLevel } from '@/types/infrastructure'
+import { LOG_LEVELS } from '@/types/system/infrastructure'
+import type { LoggerConfig, LogLevel } from '@/types/system/infrastructure'
 import { DAY_MS } from '@/utils/constants/time'
 
 // Latest log file path

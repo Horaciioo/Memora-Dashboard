@@ -4,20 +4,19 @@ import { useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
 import { Dialog } from '@/components/structures/overlays/Dialog'
-import { DiscordMessage } from '@/components/elements/display/DiscordMessage'
+import { DiscordMessage } from '@/components/elements/display/text/DiscordMessage'
 import { ChatFeed } from '@/composites/academy/course/player/ChatFeed'
 import { ExerciseFrame } from '@/composites/academy/course/exercises/ExerciseFrame'
 import { asRecord } from '@/composites/academy/course/types'
 import type { ExerciseViewProps } from '@/composites/academy/course/types'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import type { ExerciseBlock, SimulationStepSeed } from '@/declarations/academy/curriculum/types'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_EXERCISE, DISCORD_MESSAGE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * One situation of a simulation: its scene plays out, then the moves appear, and the pick is
- * answered on the spot with the reason
+ * Simulation situation scene
  * @param {Object} props - Step
  * @return {JSX.Element}
  */
@@ -102,8 +101,7 @@ const SimulationStep = ({
 }
 
 /**
- * Simulation: a button opens it over the blurred page, then a scene at a time, each ending on a
- * decision answered at once. Situations already played stay above, the next one opening below
+ * Simulation blurred page scenes
  * @param {ExerciseViewProps} props - Block
  * @return {JSX.Element}
  */
@@ -120,7 +118,7 @@ export const SimulationExercise = ({
   const record = asRecord(answer) as Record<string, string>
   const [open, setOpen] = useState(false)
 
-  // Situations opened so far: every answered one and the first not answered
+  // Opened situations & first unanswered
   const answered = block.steps.filter((step) => record[step.key] !== undefined).length
   const opened = Math.min(answered + 1, block.steps.length)
   const lastDone = answered === block.steps.length
@@ -140,7 +138,7 @@ export const SimulationExercise = ({
       autoCheck
       onCheck={finish}
       onRetry={() => {
-        // A miss replays the whole scene from its first situation
+        // Miss replays whole scene
         onAnswer({})
         onRetry()
         setOpen(true)

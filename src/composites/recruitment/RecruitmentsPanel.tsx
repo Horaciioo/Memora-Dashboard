@@ -6,10 +6,10 @@ import { Button } from '@/components/elements/actions/Button'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import { AddRow } from '@/components/structures/inline/AddRow'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
-import { PageOptions, type PageOption } from '@/components/structures/page/PageOptions'
+import { PageOptions, type PageOption } from '@/components/structures/page/header/PageOptions'
 import { FormDrawer } from '@/components/structures/overlays/FormDrawer'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { SessionTiles, type SessionTileGroup } from '@/components/structures/data/SessionTiles'
 import { useRecruitments } from '@/core/hooks/data/recruitment/useRecruitments'
 import { ROUTES } from '@/declarations/navigation'
@@ -19,9 +19,12 @@ import { ACTION_COPY, PAGE_OPTIONS_COPY } from '@/declarations/ui/copy'
 import { GROUP_STYLES } from '@/declarations/ui/variants'
 import { CloseRecruitmentDialog } from '@/composites/recruitment/CloseRecruitmentDialog'
 import type { MenuItem } from '@/managers/front-end'
-import type { FieldDefinition } from '@/types/forms'
-import type { RecruitmentSummary } from '@/types/recruitment'
-import { FINISHED_RECRUITMENT_STATUSES, RecruitmentStatuses } from '@/utils/constants/recruitment'
+import type { FieldDefinition } from '@/types/content/forms'
+import type { RecruitmentSummary } from '@/types/organisation/recruitment'
+import {
+  FINISHED_RECRUITMENT_STATUSES,
+  RecruitmentStatuses,
+} from '@/utils/constants/organisation/recruitment'
 import { formatDay, formatDayRange } from '@/utils/format/time/dates'
 
 // Display order of the states
@@ -45,7 +48,7 @@ const periodOf = (entry: RecruitmentSummary): string | undefined => {
   return entry.opensAt ? formatDay(entry.opensAt) : undefined
 }
 
-// Left for later, nobody sits in on a session yet
+// Left for later
 const CREATION_SKIPPED = ['observerIds']
 
 export interface RecruitmentsPanelProps {
@@ -58,7 +61,7 @@ export interface RecruitmentsPanelProps {
  * Recruitment sessions
  * @param {RecruitmentSummary[]} initialSessions - Sessions resolved server-side
  * @param {FieldDefinition[]} fields - Declarations of the session form
- * @param {boolean} canManage - Member may open and close sessions
+ * @param {boolean} canManage - Member may open & close sessions
  * @return {JSX.Element}
  */
 
@@ -109,7 +112,7 @@ export const RecruitmentsPanel = ({
     },
   ]
 
-  // Heaviest state first, finished ones only on request
+  // Heaviest state first
   const groups: SessionTileGroup[] = STATUS_ORDER.filter(
     (status) => showFinished || !FINISHED_RECRUITMENT_STATUSES.includes(status)
   )
@@ -175,7 +178,7 @@ export const RecruitmentsPanel = ({
         issues={issues}
         isSaving={isSaving}
         onSubmit={async (values) => {
-          // Closing asks first, the rest saves as it is
+          // Closing asks first
           const isClosing =
             values.status === RecruitmentStatuses.Closed &&
             editing!.status !== RecruitmentStatuses.Closed

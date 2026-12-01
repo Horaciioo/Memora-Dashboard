@@ -2,9 +2,9 @@
 
 import { SelectMenu } from '@/components/elements/forms/selects/SelectMenu'
 import { useReasonChoices } from '@/composites/modview/reasons/useReasonChoices'
-import { REASON_COPY, REASON_SOURCES } from '@/declarations/modview/reasons'
+import { REASON_COPY, REASON_SOURCES } from '@/declarations/modview/actions/reasons'
 import { MODVIEW_REASONS } from '@/declarations/ui/variants'
-import type { ModReasonChoice, ModReasonKind } from '@/types/modview'
+import type { ModReasonChoice, ModReasonKind } from '@/types/live/actions'
 
 export interface ReasonMenusProps {
   kind: ModReasonKind
@@ -14,8 +14,8 @@ export interface ReasonMenusProps {
 }
 
 /**
- * Every reason in one menu, the panel ones in another
- * @param {ReasonMenusProps} props - Sanction, value and pick handler
+ * Every reason in one menu
+ * @param {ReasonMenusProps} props - Sanction
  * @return {JSX.Element}
  */
 

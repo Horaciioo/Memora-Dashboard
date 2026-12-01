@@ -1,7 +1,7 @@
 /**
  * Comparable form of a word
  * @param {string} word - Written word
- * @return {string} - Lowercase, unaccented, single spaced
+ * @return {string} - Lowercase
  */
 
 export const normalizeWord = (word: string): string =>
@@ -28,7 +28,7 @@ export const fitsLetter = (word: string, letter: string): boolean => {
 }
 
 /**
- * Answers sharing a word inside a category
+ * Answers sharing a word in category
  * @param {{ id: string, category: string, word: string }[]} answers - Answers compared
  * @return {Set<string>} - Ids written twice
  */

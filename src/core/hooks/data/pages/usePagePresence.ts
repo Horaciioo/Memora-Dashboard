@@ -9,7 +9,7 @@ import { BLOCK_ID_ATTRIBUTE } from '@/core/lib/pages/schema/extensions'
 import { revealElement } from '@/core/lib/realtime/reveal'
 import { PAGE_TOPICS } from '@/declarations/pages/topics'
 import { PRESENCE_COPY } from '@/declarations/system/presence'
-import { REALTIME_SETTINGS } from '@/declarations/system/realtime'
+import { REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
 
 /**
  * Page presence with block positions
@@ -17,7 +17,7 @@ import { REALTIME_SETTINGS } from '@/declarations/system/realtime'
  */
 
 export interface PagePresence extends PresenceView {
-  // Block in words, null when gone
+  // Block in words
   describe: (place: string) => string | null
   jump: (place: string) => void
 }
@@ -48,10 +48,10 @@ const blockElementOf = (editor: Editor | null, blockId: string): HTMLElement | n
   ) ?? null
 
 /**
- * Who reads the page and where
+ * Who reads the page & where
  * @param {string} pageId - Page id
  * @param {Editor | null} editor - Editor once ready
- * @return {PagePresence} - Presence and gestures
+ * @return {PagePresence} - Presence & gestures
  */
 
 export const usePagePresence = (pageId: string, editor: Editor | null): PagePresence => {

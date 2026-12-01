@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from '@/components/elements/navigation/AppLink'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
-import { PageBanner } from '@/components/structures/page/PageBanner'
+import { PageBanner } from '@/components/structures/page/banner/PageBanner'
 import { PageView } from '@/composites/pages/view/PageView'
 import { readPage, viewerOf } from '@/core/services/pages'
 import { optionalUser, requireUser } from '@/core/wrappers/requireUser'
@@ -11,7 +11,7 @@ import { BUTTON_STYLES, PAGE_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Name the tab after the page, only for who may read it
+ * Name the tab after the page
  * @param {Object} context - Route context
  * @param {Promise<{ id: string }>} context.params - Dynamic segments
  * @return {Promise<Metadata>} - Page metadata

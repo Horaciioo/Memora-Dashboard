@@ -6,20 +6,20 @@ import { Button } from '@/components/elements/actions/Button'
 import { PlayGameArt } from '@/composites/play/brand/PlayGameArt'
 import { PlayGameLogo } from '@/composites/play/brand/PlayGameLogo'
 import { PlayInviteSentence } from '@/composites/play/invites/PlayInviteSentence'
-import { usePlayNoticeAnswer } from '@/core/hooks/data/play/usePlayNoticeAnswer'
+import { usePlayNoticeAnswer } from '@/core/hooks/data/play/social/usePlayNoticeAnswer'
 import { useBellSpot } from '@/core/hooks/interaction/layout/measure/useBellSpot'
-import { noticeLabels } from '@/core/lib/play/notices'
+import { noticeLabels } from '@/core/lib/play/hub/notices'
 import { playKeysOf } from '@/declarations/play/games'
-import { PLAY_INVITE_COPY, PLAY_INVITE_SETTINGS } from '@/declarations/play/invites'
+import { PLAY_INVITE_COPY, PLAY_INVITE_SETTINGS } from '@/declarations/play/social/invites'
 import { PLAY_INVITE_CALL } from '@/declarations/ui/variants'
-import type { PlayNoticeView } from '@/types/play'
+import type { PlayNoticeView } from '@/types/games/play/notices'
 import { cn } from '@/utils/classnames'
 
 /**
- * Invitation springing from the notifications bell, accept to go straight to the game
+ * Invitation springing from the notifications bell
  * @param {Object} props - Bubble
  * @param {PlayNoticeView} props.invite - Invitation
- * @param {string} [props.beacon] - Key aimed at, the bell by default
+ * @param {string} [props.beacon] - Key aimed at
  * @param {string} [props.className] - Extra classes
  * @return {JSX.Element | null}
  */
@@ -36,7 +36,7 @@ export const PlayInviteBubble = ({
   const spot = useBellSpot(true, beacon)
   const { isSaving, accept, decline } = usePlayNoticeAnswer(invite)
   const labels = noticeLabels(invite)
-  // Without a bell on screen (fullscreen game), pinned top centre
+  // No bell on fullscreen game
   const place: Record<string, string | number> = spot
     ? {
         left: spot.left,

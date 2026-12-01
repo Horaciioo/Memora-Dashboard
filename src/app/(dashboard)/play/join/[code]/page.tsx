@@ -7,7 +7,7 @@ import { requirePermission } from '@/core/wrappers/requireUser'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_ROOM } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: PLAY_HUB_COPY.codeTitle }
 
@@ -16,9 +16,9 @@ interface PlayJoinPageProps {
 }
 
 /**
- * Invitation link: takes the seat the code opens, or says why not
+ * Invitation link takes its seat
  * @param {PlayJoinPageProps} props - Code segment
- * @return {Promise<JSX.Element>} - Page, or a redirect to the game
+ * @return {Promise<JSX.Element>} - Page
  */
 
 export default async function PlayJoinPage({ params }: PlayJoinPageProps) {

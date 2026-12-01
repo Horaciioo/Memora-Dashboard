@@ -2,10 +2,10 @@
 
 import { useMemo, useState } from 'react'
 
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { ModView } from '@/composites/modview/ModView'
 import { useModViewScene } from '@/core/hooks/interaction/scenes/useModViewScene'
-import { previewPermissions } from '@/core/lib/modview/preview'
+import { previewPermissions } from '@/core/lib/modview/view/preview'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import type { FocusItem, ReadBlock } from '@/declarations/academy/curriculum/types'
 import { COURSE_FOCUS, COURSE_READ, COURSE_TOUR } from '@/declarations/ui/variants'
@@ -17,8 +17,7 @@ export interface FocusBlockProps {
 }
 
 /**
- * Parts of the Mod View one by one: tabs on the left, the picked part floating beside them and
- * its words under it
+ * Mod View tabs on left
  * @param {FocusBlockProps} props - Parts declared in code
  * @return {JSX.Element}
  */
@@ -80,7 +79,7 @@ export const FocusBlock = ({ block }: FocusBlockProps) => {
 }
 
 /**
- * The picked part of the Mod View, played on its scene
+ * Picked Mod View part
  * @param {{ item: FocusItem }} props - Part
  * @return {JSX.Element}
  */

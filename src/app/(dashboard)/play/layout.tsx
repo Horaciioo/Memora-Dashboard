@@ -13,10 +13,10 @@ import {
   readTrophyNotice,
 } from '@/core/services/play'
 import { requirePermission } from '@/core/wrappers/requireUser'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Memora Play wears its own room, the dock at its foot
+ * Memora Play wears its own room
  * @param {Object} props - Layout props
  * @param {ReactNode} props.children - Play page
  * @return {Promise<JSX.Element>}
@@ -24,7 +24,7 @@ import { Permissions } from '@/utils/constants/permissions'
 
 export default async function PlayLayout({ children }: { children: ReactNode }) {
   const { session, access } = await requirePermission(Permissions.PlayAccess)
-  // Trophies won before they paid, once
+  // Trophies won before they paid
   await claimTrophies(session.id)
   const [profile, invites, presence, group, trophyNotice, levelNotice, friends, lobbies] =
     await Promise.all([

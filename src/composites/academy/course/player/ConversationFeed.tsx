@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { CONVERSATION_ROLES } from '@/declarations/academy/conversation'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import type { ConversationLine } from '@/declarations/academy/curriculum/types'
@@ -16,7 +16,7 @@ export interface ConversationFeedProps {
 }
 
 /**
- * Handover as chat bubbles, scrolling up as new ones arrive
+ * Handover as chat bubbles
  * @param {ConversationFeedProps} props - Lines
  * @return {JSX.Element}
  */

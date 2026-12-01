@@ -7,13 +7,13 @@ import { SESSION_COOKIE } from '@/core/lib/auth/session'
 import { revokeOtherSessions } from '@/core/services/auth/SessionService'
 import { unlinkPlatform } from '@/core/services/platforms/PlatformAccountService'
 import { resetGuides } from '@/core/services/preferences/GuideService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { requireUser } from '@/core/wrappers/requireUser'
 import { PREFERENCES_COPY } from '@/declarations/preferences/copy'
-import { LivePlatforms } from '@/utils/constants/lives'
+import { LivePlatforms } from '@/utils/constants/live/lives'
 
 /**
- * Close every session of the signed-in member but the one in use
+ * Close other member sessions
  * @return {Promise<void>} - Sessions closed
  */
 
@@ -46,7 +46,7 @@ export async function replayGuides(): Promise<void> {
 }
 
 /**
- * Unlink the member's account on a platform
+ * Unlink member account from platform
  * @param {string} platform - Platform to leave
  * @return {Promise<void>} - Unlinked
  */
@@ -54,7 +54,7 @@ export async function replayGuides(): Promise<void> {
 export async function unlinkPlatformAccount(platform: string): Promise<void> {
   const { session } = await requireUser()
 
-  // A server action takes any string a browser sends
+  // Server action takes any string
   const known = Object.values(LivePlatforms).find((value) => value === platform)
   if (!known) return
 

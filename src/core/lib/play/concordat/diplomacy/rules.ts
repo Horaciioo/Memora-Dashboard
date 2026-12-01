@@ -1,21 +1,21 @@
 import { alliesOf, tieKindOf } from '@/core/lib/play/concordat/diplomacy/ties'
 import { tradeRefusal } from '@/core/lib/play/concordat/trade/open'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent, ConcordatState } from '@/types/concordat'
-import { ConcordatOfferKinds, ConcordatTies } from '@/utils/constants/concordat'
+import type { ConcordatIntent, ConcordatState } from '@/types/games/concordat'
+import { ConcordatOfferKinds, ConcordatTies } from '@/utils/constants/games/concordat'
 
 const { diplomacy } = CONCORDAT
 
 type Propose = Extract<ConcordatIntent, { kind: 'propose' }>
 
-// Nation in play other than the sender
+// Nation in play besides sender
 const livePeer = (state: ConcordatState, from: number, to: number): boolean => {
   const peer = state.players[to - 1]
 
   return Boolean(peer && peer.alive && to !== from)
 }
 
-// A pending offer between the same two nations of the same kind
+// Pending offer between same nations
 const hasTwin = (state: ConcordatState, intent: Propose): boolean =>
   state.offers.some(
     (offer) =>
@@ -24,7 +24,7 @@ const hasTwin = (state: ConcordatState, intent: Propose): boolean =>
         (offer.from === intent.to && offer.to === intent.playerId))
   )
 
-// What the kind of an offer needs from the current tie
+// What offer kind needs from tie
 const kindRefusal = (state: ConcordatState, intent: Propose): string | null => {
   const tie = tieKindOf(state, intent.playerId, intent.to)
 
@@ -53,7 +53,7 @@ const kindRefusal = (state: ConcordatState, intent: Propose): string | null => {
 }
 
 /**
- * Why a proposal is refused, null when it goes out
+ * Why a proposal is refused
  * @param {ConcordatState} state - Game
  * @param {Propose} intent - Proposal
  * @return {string | null} - Reason
@@ -72,7 +72,7 @@ export const proposeRefusal = (state: ConcordatState, intent: Propose): string |
 }
 
 /**
- * Why the sender cannot answer an offer, null when they can
+ * Why sender cannot answer offer
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Answering nation
  * @param {number} offerId - Offer

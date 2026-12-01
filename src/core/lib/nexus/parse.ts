@@ -6,7 +6,7 @@
 export type ParsedArgs = Record<string, string | string[] | true>
 
 /**
- * Command split into its path and arguments
+ * Command split into its path & arguments
  * @typedef {Object} ParsedCommand
  * @property {string[]} path - Dotted segments
  * @property {ParsedArgs} args - Arguments by name
@@ -46,10 +46,10 @@ export interface ParseLimits {
 // Argument name
 const NAME_PATTERN = /^[a-z][a-zA-Z0-9-]*$/
 
-// Path segment, a trailing name may start in capitals
+// Path segment
 const SEGMENT_PATTERN = /^[a-zA-Z][a-zA-Z0-9-]*$/
 
-// Control characters, line breaks included
+// Control characters
 const CONTROL_PATTERN = /[\u0000-\u001f\u007f]/
 
 const fail = (message: string, column: number): ParseResult => ({
@@ -61,7 +61,7 @@ const fail = (message: string, column: number): ParseResult => ({
  * Read one double quoted value
  * @param {string} text - Whole command
  * @param {number} start - Index of the opening quote
- * @return {{ value: string, end: number } | null} - Value and index after the closing quote
+ * @return {{ value: string, end: number } | null} - Value & index after the closing quote
  */
 
 const readQuoted = (text: string, start: number): { value: string; end: number } | null => {
@@ -83,7 +83,7 @@ const readQuoted = (text: string, start: number): { value: string; end: number }
 }
 
 /**
- * Store a value, a repeated name becomes a list
+ * Store a value
  * @param {ParsedArgs} args - Arguments so far
  * @param {string} name - Argument name
  * @param {string | true} value - Argument value
@@ -146,7 +146,7 @@ const readArguments = (text: string, from: number, maxArguments: number): ParseR
       index = valueEnd
     }
 
-    // A quote must end on a space
+    // Quote must end on space
     if (index < text.length && text[index] !== ' ') return fail('Espace attendu', index)
   }
 
@@ -154,7 +154,7 @@ const readArguments = (text: string, from: number, maxArguments: number): ParseR
 }
 
 /**
- * Split a typed command, nothing is ever evaluated
+ * Split a typed command
  * @param {string} input - Typed text
  * @param {ParseLimits} limits - Text bounds
  * @return {ParseResult} - Command or positioned failure

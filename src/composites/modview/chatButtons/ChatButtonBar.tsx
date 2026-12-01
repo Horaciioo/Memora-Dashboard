@@ -7,10 +7,13 @@ import type { GateCheck } from '@/composites/modview/types'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
 import { fillChatButton, shownChatButtons } from '@/core/lib/modview/chatButtons'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
-import { CHAT_BUTTON_COPY, CHAT_BUTTON_VARIABLES } from '@/declarations/modview/chatButtons'
-import type { ChatButtonVariable } from '@/declarations/modview/chatButtons'
+import {
+  CHAT_BUTTON_COPY,
+  CHAT_BUTTON_VARIABLES,
+} from '@/declarations/modview/settings/chatButtons'
+import type { ChatButtonVariable } from '@/declarations/modview/settings/chatButtons'
 import { MODVIEW_CHAT_BUTTONS } from '@/declarations/ui/variants'
-import type { ChatModes } from '@/types/modview'
+import type { ChatModes } from '@/types/live/chat'
 
 // Why a variable stays empty
 const lackingReason = (message: string, values: ChatButtonBarProps['values']): string =>
@@ -26,8 +29,8 @@ export interface ChatButtonBarProps {
 }
 
 /**
- * The moderator's buttons above the chat box, channel ones last
- * @param {ChatButtonBarProps} props - Modes, variables, gate and sender
+ * Moderator buttons above chat
+ * @param {ChatButtonBarProps} props - Modes
  * @return {JSX.Element | null}
  */
 

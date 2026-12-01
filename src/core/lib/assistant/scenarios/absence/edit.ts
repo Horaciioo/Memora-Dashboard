@@ -13,10 +13,10 @@ import {
 import { ABSENCE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/absence'
 import { SCENARIO_COPY } from '@/declarations/assistant/scenarios/shared'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
-import type { ScenarioStep } from '@/types/scenario'
-import type { MemberAbsence } from '@/types/members'
-import { AbsenceStatuses } from '@/utils/constants/workflow'
-import { fillTemplate } from '@/utils/format/strings'
+import type { ScenarioStep } from '@/types/organisation/scenario'
+import type { MemberAbsence } from '@/types/people/members'
+import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 // Words that empty the reason
 const NO_REASON = ['aucune', 'aucun', 'rien', 'non', 'supprime', 'enleve']
@@ -27,8 +27,8 @@ const findEdited = async (accountId: string, id: string): Promise<MemberAbsence 
 
 /**
  * Find which absence to edit
- * @param {ScenarioContext} context - Member and data
- * @return {Promise<ScenarioMove>} - Move picking it, or saying there is none
+ * @param {ScenarioContext} context - Member & data
+ * @return {Promise<ScenarioMove>} - Move picking it
  */
 
 export const editPick: ScenarioStep = async (context) => {
@@ -62,7 +62,7 @@ export const editPick: ScenarioStep = async (context) => {
 
 /**
  * The absence is picked
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Absence identifier
  * @return {Promise<ScenarioMove>} - Move asking what to change
  */
@@ -93,7 +93,7 @@ export const editWhat: ScenarioStep = async () => ({
 
 /**
  * Dates or reason
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - What to change
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -114,7 +114,7 @@ export const editWhatAnswer: ScenarioStep = async (context, answer) => {
 
 /**
  * The new reason is typed
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Text
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -138,15 +138,15 @@ export const editReasonText: ScenarioStep = async (context, answer) => {
 
 /**
  * Write the change
- * @param {ScenarioContext} context - Member and data
- * @return {Promise<ScenarioMove>} - Done, or why not
+ * @param {ScenarioContext} context - Member & data
+ * @return {Promise<ScenarioMove>} - Done
  */
 
 export const saveEdit: ScenarioStep = async (context) => {
   const edited = await findEdited(context.accountId, context.data.editId)
   if (!edited) return { say: [SCENARIO_COPY.notUnderstood] }
 
-  // The form asks for the days even when only the reason moves
+  // Form asks days if reason moves
   const isDates = context.data.part === 'dates'
   const start = isDates ? context.data.start : dayOf(edited.startDate)
   const end = isDates ? context.data.end : dayOf(edited.endDate)
@@ -162,7 +162,7 @@ export const saveEdit: ScenarioStep = async (context) => {
 
   context.refresh()
 
-  // New dates on a taken-into-account absence go back for review
+  // New dates back to review
   const reopens = isDates && edited.status === AbsenceStatuses.Approved
 
   return { say: [absenceLine(COPY.editDone, start, end), ...(reopens ? [COPY.editReopened] : [])] }

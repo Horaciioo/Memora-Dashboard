@@ -1,7 +1,7 @@
 import { NAVIGATION } from '@/declarations/navigation'
 import { PAGES_COPY } from '@/declarations/pages/copy'
-import type { IconName } from '@/declarations/ui/icons'
-import type { PageSummary } from '@/types/pages'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { PageSummary } from '@/types/content/pages'
 
 /**
  * Line of the home favorites box
@@ -39,11 +39,11 @@ export const pageLine = (page: PageSummary): FavoriteLine => ({
 })
 
 /**
- * Line of a path, a page or a rail entry
+ * Line of a path
  * @param {string} path - Path visited or starred
  * @param {Map<string, PageSummary>} pages - Pages known by id
  * @param {string} [fallback] - Name kept with a star
- * @return {FavoriteLine | null} - Line, null when the path is unknown
+ * @return {FavoriteLine | null} - Line
  */
 
 export const pathLine = (

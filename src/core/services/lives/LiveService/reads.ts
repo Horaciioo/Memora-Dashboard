@@ -5,22 +5,22 @@ import { scopedWhere } from '@/core/services/auth/ScopeService'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { liveStartedKey } from '@/declarations/academy/welcome'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
-import type { LiveBeacon, LiveView } from '@/types/lives'
-import { LiveStatuses, OPEN_LIVE_STATUSES } from '@/utils/constants/lives'
-import type { LiveStatusName } from '@/utils/constants/lives'
-import type { PermissionName } from '@/utils/constants/permissions'
+import type { LiveBeacon, LiveView } from '@/types/live/lives'
+import { LiveStatuses, OPEN_LIVE_STATUSES } from '@/utils/constants/live/lives'
+import type { LiveStatusName } from '@/utils/constants/live/lives'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 import type { Prisma } from '@prisma/client'
 import { HOUR_MS } from '@/utils/constants/time'
 import { readLiveTemplates } from '@/core/services/lives/LiveService/forms'
 import { LIVE_SHAPE, toView } from '@/core/services/lives/LiveService/shape'
 
 /**
- * Only whoever announces lives may post, edit or drop one on the calendar
+ * Only whoever announces lives may post
  * @param {Object} input - What is touched
  * @param {boolean} input.canAnnounce - Viewer holds the announce permission
  * @param {string | null} [input.templateId] - Template an entry is posted under
  * @param {string[]} [input.entryIds] - Entries edited or dropped
- * @return {Promise<void>} - Throws when a live is touched without the permission
+ * @return {Promise<void>} - Throws when live touched without permission
  */
 
 export const assertLiveAccess = async ({
@@ -42,7 +42,7 @@ export const assertLiveAccess = async ({
 }
 
 /**
- * Read the lives still announced or running
+ * Read lives announced or running
  * @param {AccessScope} scope - Creator perimeter
  * @param {string} viewerId - Signed-in member
  * @param {PermissionName[]} held - Permissions held
@@ -65,11 +65,11 @@ export const listOpenLives = async (
 }
 
 /**
- * Read the lives closed within the last day
+ * Read lives closed in last day
  * @param {AccessScope} scope - Creator perimeter
  * @param {string} viewerId - Signed-in member
  * @param {PermissionName[]} held - Permissions held
- * @return {Promise<LiveView[]>} - Lives closed lately, latest first
+ * @return {Promise<LiveView[]>} - Lives closed lately
  */
 
 export const listRecentLives = async (
@@ -142,7 +142,7 @@ export const readLive = async (
 }
 
 /**
- * Status of one live, without the rest a heartbeat never reads
+ * Status of one live
  * @param {string} id - Live identifier
  * @param {AccessScope} scope - Creator perimeter
  * @return {Promise<LiveStatusName>} - Status
@@ -159,7 +159,7 @@ export const readLiveStatus = async (id: string, scope: AccessScope): Promise<Li
 }
 
 /**
- * Read what the rail and the home show
+ * Read rail & home show
  * @param {AccessScope} scope - Creator perimeter
  * @param {string} viewerId - Signed-in member
  * @param {boolean} seesAll - Reads every live of the perimeter
@@ -171,7 +171,7 @@ export const readBeacon = async (
   viewerId: string,
   seesAll: boolean
 ): Promise<LiveBeacon | null> => {
-  // A moderator only sees the lives they are called on
+  // Moderator sees only called lives
   const seat: Prisma.LiveWhereInput = seesAll ? {} : { members: { some: { accountId: viewerId } } }
 
   const rows = await prisma.live.findMany({

@@ -1,10 +1,10 @@
 import { createRegistry } from '@/core/lib/registry'
 import { NavigationViews } from '@/declarations/navigation'
 import type { NavigationViewName } from '@/declarations/navigation'
-import type { IconName } from '@/declarations/ui/icons'
-import { MemberRoles } from '@/utils/constants/hierarchy'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import type { Tone } from '@/declarations/ui/theme'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import { MemberRoles } from '@/utils/constants/access/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
+import type { Tone } from '@/declarations/ui/theme/shared'
 
 /**
  * Rail view metadata
@@ -58,7 +58,7 @@ const NAVIGATION_VIEW_MAP: Record<NavigationViewName, NavigationViewOption> = {
 export const NAVIGATION_VIEW_REGISTRY = createRegistry(NAVIGATION_VIEW_MAP)
 
 /**
- * Role whose glyph stands for each view on the switch
+ * Role glyph per switch view
  * @type {Record<NavigationViewName, MemberRoleName>}
  */
 
@@ -70,7 +70,7 @@ export const VIEW_ROLES: Record<NavigationViewName, MemberRoleName> = {
 }
 
 /**
- * Colour each view takes on the switch: mauve, blue, orange, red
+ * Colour per view on switch
  * @type {Record<NavigationViewName, string>}
  */
 
@@ -82,14 +82,14 @@ export const VIEW_TINTS: Record<NavigationViewName, string> = {
 }
 
 /**
- * Colour of the frame around the page
+ * Colour of frame around page
  * @typedef {'junior' | 'moderator' | 'lead' | 'admin'} ShellTone
  */
 
 export type ShellTone = 'junior' | 'moderator' | 'lead' | 'admin'
 
 /**
- * Frame tone of each view: the Junior deep orchid, the Moderator pink, lead orange, admin red
+ * Frame tone per view
  * @type {Record<NavigationViewName, ShellTone>}
  */
 

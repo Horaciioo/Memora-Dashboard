@@ -3,7 +3,7 @@ import { createProtectedRoute } from '@/core/lib/http/route'
 import { unbanCaller } from '@/core/services/unban/caller'
 import { voteOnRequest } from '@/core/services/unban/UnbanRequestService'
 import { UNBAN_VOTE_FIELDS } from '@/declarations/unban/fields'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.UnbanHandle,

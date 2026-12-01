@@ -12,9 +12,9 @@ import { GOLF_BOT } from '@/core/bots/play/golf'
 import { JUMBLE_BOT } from '@/core/bots/play/jumble'
 import { LUDO_BOT } from '@/core/bots/play/ludo'
 import { NAVAL_BOT } from '@/core/bots/play/naval'
-import type { PlayBotStrategy } from '@/types/play'
-import { PlayGames } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayBotStrategy } from '@/types/games/play/bots'
+import { PlayGames } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Bot strategy per game

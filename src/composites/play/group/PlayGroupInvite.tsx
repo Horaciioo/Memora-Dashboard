@@ -5,12 +5,12 @@ import { useMemo, useState } from 'react'
 import { Button } from '@/components/elements/actions/Button'
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { usePlayOnline } from '@/composites/play/mobile/PlayOnline'
-import { usePlayGroup } from '@/core/hooks/data/play/usePlayGroup'
+import { usePlayGroup } from '@/core/hooks/data/play/social/usePlayGroup'
 import { fillPlayMessage, PLAY_GROUP_COPY } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_BOX, PLAY_GROUP } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { foldText } from '@/utils/format/strings'
+import { foldText } from '@/utils/format/text/strings'
 
 export interface PlayGroupPeopleProps {
   candidates: { id: string; displayName: string; avatarUrl: string | null }[]
@@ -19,8 +19,8 @@ export interface PlayGroupPeopleProps {
 }
 
 /**
- * Search field: nobody listed until something is typed, tick several
- * @param {PlayGroupPeopleProps} props - People who can be called and the ticked ones
+ * Search lists nobody until typed
+ * @param {PlayGroupPeopleProps} props - People callable & ticked ones
  * @return {JSX.Element}
  */
 
@@ -98,8 +98,8 @@ export interface PlayGroupInviteProps {
 }
 
 /**
- * Invite from a group: pick several, one send
- * @param {PlayGroupInviteProps} props - Group and people who can be called
+ * Group invite picks several
+ * @param {PlayGroupInviteProps} props - Group & people who can be called
  * @return {JSX.Element}
  */
 

@@ -1,10 +1,10 @@
 import type { CSSProperties } from 'react'
 
-import { CHAT_BUTTON_COPY } from '@/declarations/modview/chatButtons'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { CHAT_BUTTON_COPY } from '@/declarations/modview/settings/chatButtons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_CHAT_BUTTONS } from '@/declarations/ui/variants'
-import type { ModChatButton } from '@/types/modview'
+import type { ModChatButton } from '@/types/live/preferences'
 
 /**
  * Name read aloud for a button
@@ -23,8 +23,8 @@ export interface ChatButtonFaceProps {
 }
 
 /**
- * One chat button as the bar draws it
- * @param {ChatButtonFaceProps} props - Button and press handler
+ * Chat button as bar draws
+ * @param {ChatButtonFaceProps} props - Button & press handler
  * @return {JSX.Element}
  */
 

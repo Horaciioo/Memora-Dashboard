@@ -12,8 +12,9 @@ import { FORM_GROUPS } from '@/declarations/ui/copy'
 import { MEETING_FIELD_COPY, MEETING_FIELD_INFO } from '@/declarations/work/copy'
 import { MEETING_AUDIENCE_REGISTRY } from '@/declarations/work/registries'
 import { toOptions } from '@/core/lib/forms/options'
-import type { FieldDefinition } from '@/types/forms'
-import { MeetingAudiences, WorkflowScopes } from '@/utils/constants/workflow'
+import type { FieldDefinition } from '@/types/content/forms'
+import { MeetingAudiences } from '@/utils/constants/organisation/meetings'
+import { WorkflowScopes } from '@/utils/constants/organisation/workflow'
 
 /**
  * Build the meeting form declarations
@@ -58,7 +59,7 @@ export const meetingFields = async (
       info: MEETING_FIELD_INFO.youtubers,
       placeholder: MEETING_FIELD_COPY.youtubersEmpty,
       preset: 'default',
-      // The creator the member is viewing leads
+      // Creator viewed by member leads
       options: youtubers.map((option) => ({
         ...option,
         isDefault: option.value === scope?.activeYoutuberId,

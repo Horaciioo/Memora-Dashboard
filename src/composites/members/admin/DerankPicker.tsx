@@ -1,12 +1,12 @@
 'use client'
 
 import { useState } from 'react'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
 import { Dialog } from '@/components/structures/overlays/Dialog'
 import { DERANK_COPY } from '@/declarations/academy/derank'
 import { ACTION_COPY } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { DERANK_PICKER } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 import { withToggled } from '@/utils/format/arrays'
@@ -34,7 +34,7 @@ export interface DerankPickerProps {
 
 /**
  * Pick several people for one gesture
- * @param {DerankPickerProps} props - Options and handlers
+ * @param {DerankPickerProps} props - Options & handlers
  * @return {JSX.Element}
  */
 

@@ -5,14 +5,14 @@ import { useRouter } from 'next/navigation'
 import { MemberCard } from '@/composites/members/MemberCard'
 import { ROUTES } from '@/declarations/navigation'
 import { LIST_STYLES } from '@/declarations/ui/variants'
-import type { MemberSummary } from '@/types/members'
+import type { MemberSummary } from '@/types/people/members'
 
 export interface PrivilegedMembersProps {
   members: MemberSummary[]
 }
 
 /**
- * Cards of the Admins and the Employés, each opening its full file
+ * Cards of the Admins & the Employés
  * @param {MemberSummary[]} members - Accounts to list
  * @return {JSX.Element}
  */

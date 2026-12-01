@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 
 import { Button } from '@/components/elements/actions/Button'
 import { ROUTES } from '@/declarations/navigation'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 export interface BackButtonProps {
   label: string
@@ -13,7 +13,7 @@ export interface BackButtonProps {
 }
 
 /**
- * Sends the viewer back where they came from
+ * Sends viewer back where they came
  * @param {string} label - Button label
  * @param {IconName} [icon] - Leading glyph
  * @param {string} [className] - Extra classes merged onto the button

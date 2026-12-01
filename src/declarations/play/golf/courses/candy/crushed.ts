@@ -1,11 +1,11 @@
 import { slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
-import { GolfSurfaces } from '@/utils/constants/play'
+import { GolfSurfaces } from '@/utils/constants/games/golf'
 
 const sand = { surface: GolfSurfaces.Sand }
 
 /**
- * La Montagne de glace pilée: a hill with a spinner on top, ringed by icing sugar
+ * La Montagne spinner hill
  * @return {GolfHoleLayout} - Hole
  */
 

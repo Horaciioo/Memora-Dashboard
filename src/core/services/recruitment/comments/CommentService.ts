@@ -5,11 +5,11 @@ import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import { readText } from '@/core/lib/forms/values'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
-import type { FormValues } from '@/types/forms'
-import type { CandidateView } from '@/types/recruitment'
+import type { FormValues } from '@/types/content/forms'
+import type { CandidateView } from '@/types/organisation/recruitment'
 import { sessionScope, reachableCandidate } from '@/core/services/recruitment/reach'
-import { readCandidate } from '@/core/services/recruitment/CandidateService'
-import { QUESTION_KEYS } from '@/core/services/recruitment/InterviewService'
+import { readCandidate } from '@/core/services/recruitment/candidates/CandidateService'
+import { QUESTION_KEYS } from '@/core/services/recruitment/interviews/InterviewService'
 
 /**
  * Leave a remark on a candidate
@@ -92,7 +92,7 @@ export const pinComment = async (
 }
 
 /**
- * Read what a remark was left on
+ * Read remark was left on
  * @param {string} id - Comment identifier
  * @return {Promise<'candidate' | 'session'>} - Kind of subject
  */
@@ -109,9 +109,9 @@ export const commentSubject = async (id: string): Promise<'candidate' | 'session
 }
 
 /**
- * Read the session a remark of the session itself belongs to
+ * Read session of session remark
  * @param {string} id - Comment identifier
- * @return {Promise<string | null>} - Session identifier, null for a candidate remark
+ * @return {Promise<string | null>} - Session identifier
  */
 
 export const commentSessionId = async (id: string): Promise<string | null> => {

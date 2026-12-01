@@ -1,8 +1,8 @@
-import { claimStart } from '@/core/lib/play/concordat/sim/create'
-import type { ConcordatState } from '@/types/concordat'
+import { claimStart } from '@/core/lib/play/concordat/sim/state/create'
+import type { ConcordatState } from '@/types/games/concordat'
 
 /**
- * Tribes form their first land when their moment comes, a start taken meanwhile is lost
+ * Tribes form first land at moment
  * @param {ConcordatState} state - Game
  * @return {void}
  */

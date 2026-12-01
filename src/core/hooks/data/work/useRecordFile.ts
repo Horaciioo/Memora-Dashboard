@@ -7,11 +7,11 @@ import { apiPatch } from '@/core/lib/api/client'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { feedbackTitle } from '@/declarations/ui/copy'
 import { BOARD_ENTITY_COPY } from '@/declarations/work/copy'
-import type { FieldIssue, FieldValue, FormValues } from '@/types/forms'
-import type { WorkflowScopeName } from '@/utils/constants/workflow'
+import type { FieldIssue, FieldValue, FormValues } from '@/types/content/forms'
+import type { WorkflowScopeName } from '@/utils/constants/organisation/workflow'
 
 /**
- * Wording of the toast naming a record
+ * Wording of toast naming record
  * @typedef {Object} EntityCopy
  * @property {string} label - Singular label
  * @property {'masculine' | 'feminine'} gender - Grammatical gender
@@ -23,7 +23,7 @@ export interface EntityCopy {
 }
 
 /**
- * File state and inline mutations of one work record
+ * Work record file & mutations
  * @typedef {Object} RecordFile
  * @property {FormValues} values - Current field values
  * @property {boolean} isSaving - Mutation in flight
@@ -47,9 +47,9 @@ export interface RecordFile {
  * @param {Object} input - File context
  * @param {string} input.path - Item route of the record
  * @param {WorkflowScopeName} [input.scope] - Board scope
- * @param {EntityCopy} [input.entity] - Toast wording when there is no board scope
+ * @param {EntityCopy} [input.entity] - Toast wording without board scope
  * @param {FormValues} input.initialValues - Values resolved server-side
- * @return {RecordFile} - State and mutations
+ * @return {RecordFile} - State & mutations
  */
 
 export const useRecordFile = ({
@@ -66,7 +66,7 @@ export const useRecordFile = ({
   const router = useRouter()
   // Kept in sync with every commit
   const [values, setValues] = useState<FormValues>(initialValues)
-  // A refreshed page hands over the values as the server now holds them
+  // Refreshed page hands server values
   const [served, setServed] = useState(initialValues)
   if (served !== initialValues) {
     setServed(initialValues)
@@ -84,7 +84,7 @@ export const useRecordFile = ({
         feedbackTitle(entity.label, 'saved', entity.gender, name)
       )
 
-      // A saved record re-records the journal event
+      // Saved record re-records journal event
       if (saved !== null) {
         setValues(next)
         router.refresh()

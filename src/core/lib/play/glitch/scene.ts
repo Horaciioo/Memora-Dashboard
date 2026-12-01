@@ -8,13 +8,13 @@ import {
 import type { GlitchKindName, GlitchTheme } from '@/declarations/play'
 
 /**
- * Element of a picture, a shape or a label
+ * Element of a picture
  * @typedef {Object} GlitchItem
  * @property {number} id - Place in the picture
- * @property {string} shape - Shape key, empty for a label
- * @property {string} label - Figure or capital, empty for a shape
- * @property {number} x - Centre, in picture units
- * @property {number} y - Centre, in picture units
+ * @property {string} shape - Shape key
+ * @property {string} label - Figure or capital
+ * @property {number} x - Centre
+ * @property {number} y - Centre
  * @property {number} size - Radius
  * @property {number} angle - Turn in degrees
  * @property {number} color - Palette index
@@ -44,7 +44,7 @@ export interface GlitchMark {
 }
 
 /**
- * Both pictures of a round and where they differ
+ * Both pictures & differences
  * @typedef {Object} GlitchScene
  */
 
@@ -55,16 +55,16 @@ export interface GlitchScene {
   marks: GlitchMark[]
 }
 
-// Turn added by an angle difference, in degrees
+// Turn added by an angle difference
 const TURN = 35
-// Growth and shrink of a size difference
+// Growth & shrink of a size difference
 const GROW = 1.3
 const SHRINK = 0.68
-// Distance an item slides in a shift difference
+// Distance item slides in shift
 const SLIDE = 4.4
-// Slack kept inside a cell, in picture units
+// Slack kept inside a cell
 const PAD = 0.8
-// Slide directions tried, in degrees
+// Slide directions tried
 const SLIDES = [0, 45, 90, 135, 180, 225, 270, 315]
 // Resting angles of a plain item
 const ANGLES = [-24, -12, 0, 0, 12, 24]
@@ -79,7 +79,7 @@ interface Cell {
 }
 
 /**
- * Stream of numbers in [0, 1) fixed by a seed
+ * Stream of numbers from seed
  * @param {number} seed - Seed
  * @return {Random} - Source
  */
@@ -110,8 +110,8 @@ const shuffle = <T>(items: readonly T[], random: Random): T[] => {
 }
 
 /**
- * Theme of a round, one after the other
- * @param {number} round - Round, from one
+ * Theme of a round
+ * @param {number} round - Round
  * @return {GlitchTheme} - Theme
  */
 
@@ -136,7 +136,7 @@ const gridCells = (): Cell[] => {
 }
 
 /**
- * Item dropped in a cell, a little off centre
+ * Item dropped in a cell
  * @param {Object} input - Item
  * @param {number} input.id - Place in the picture
  * @param {Cell} input.cell - Cell
@@ -175,7 +175,7 @@ const itemIn = ({
 }
 
 /**
- * Label that stands for another, the nastier the more it looks like it
+ * Label that stands for another
  * @param {string} label - Label
  * @param {readonly string[]} pool - Labels of the theme
  * @param {Random} random - Source
@@ -193,7 +193,7 @@ const otherLabel = (label: string, pool: readonly string[], random: Random): str
 }
 
 /**
- * Item seen from the second picture, changed the way a difference says
+ * Item seen from the second picture
  * @param {GlitchItem} item - Item of the first picture
  * @param {GlitchKindName} kind - Difference
  * @param {GlitchItem[]} around - Items of the first picture
@@ -261,12 +261,12 @@ const fits = (item: GlitchItem, kind: GlitchKindName, theme: GlitchTheme) => {
 }
 
 /**
- * Both pictures of a round, drawn from a seed
+ * Both pictures of a round
  * @param {number} seed - Seed of the round
  * @param {number} differences - Differences wanted
- * @param {number} round - Round, from one
+ * @param {number} round - Round
  * @param {number} rounds - Rounds in the game
- * @return {GlitchScene} - Pictures and differences
+ * @return {GlitchScene} - Pictures & differences
  */
 
 export const buildScene = (
@@ -308,7 +308,7 @@ export const buildScene = (
       }
     }
 
-    // No room for an extra, one goes missing instead
+    // No room for an extra
     const wanted: GlitchKindName = kind === 'extra' ? 'missing' : kind
     const open = base.filter((item) => !used.has(item.id))
     const apart = open.filter((item) => isApart(item.x, item.y))
@@ -344,11 +344,11 @@ export const buildScene = (
 }
 
 /**
- * Difference under a click, found or not
+ * Difference under a click
  * @param {GlitchMark[]} marks - Differences of the round
- * @param {number} x - Click, in picture units
- * @param {number} y - Click, in picture units
- * @return {number} - Index of the nearest difference in reach, -1 for none
+ * @param {number} x - Click
+ * @param {number} y - Click
+ * @return {number} - Index of nearest difference in reach
  */
 
 export const markAt = (marks: GlitchMark[], x: number, y: number): number => {
@@ -370,9 +370,9 @@ export const markAt = (marks: GlitchMark[], x: number, y: number): number => {
 /**
  * Pictures of a stored round
  * @param {number} seed - Seed of the round
- * @param {number} round - Round, from one
+ * @param {number} round - Round
  * @param {{ differences: number; rounds: number }} settings - Game settings
- * @return {GlitchScene} - Pictures and differences
+ * @return {GlitchScene} - Pictures & differences
  */
 
 export const roundScene = (

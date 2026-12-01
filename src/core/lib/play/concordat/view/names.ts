@@ -1,11 +1,11 @@
 import type { ConcordatBoardPlayer } from '@/core/lib/play/concordat/wire/board'
 
 /**
- * Display name of every nation, a fallback for the unnamed
+ * Display name of every nation
  * @param {ConcordatBoardPlayer[]} players - Nations
  * @param {{ id: string; name: string }[]} faces - Seated people
  * @param {(id: number) => string} fallback - Name of an unnamed nation
- * @return {string[]} - Index is the nation id, zero is empty
+ * @return {string[]} - Index is the nation id
  */
 
 export const nationNamesOf = (

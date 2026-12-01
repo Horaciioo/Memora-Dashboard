@@ -1,4 +1,4 @@
-import { BEACON_ATTRIBUTE } from '@/declarations/ui/beacons'
+import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 
 /**
  * First visible element carrying a beacon

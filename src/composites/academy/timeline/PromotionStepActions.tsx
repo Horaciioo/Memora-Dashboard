@@ -8,16 +8,16 @@ import type { SessionFileState } from '@/composites/academy/session/SessionFileC
 import { reviewQueue } from '@/core/lib/academy/queues'
 import { PARKOUR_COPY } from '@/declarations/academy/parkour'
 import { PARKOUR_STEP } from '@/declarations/ui/variants'
-import { AcademySessionStatuses } from '@/utils/constants/hierarchy'
+import { AcademySessionStatuses } from '@/utils/constants/training/academy'
 
 /**
- * Gesture of a moment, given the juniors standing on it
+ * Gesture of a moment
  * @typedef {(state: SessionFileState, here: string[]) => ReactNode} PromotionGesture
  */
 
 type Gesture = (state: SessionFileState, here: string[]) => ReactNode
 
-// The referent writes the check-ins of their own juniors standing here
+// Referent writes own juniors check-ins
 const reviewGesture: Gesture = ({ session, can, setFlow }, here) =>
   can.writeReviews &&
   reviewQueue(session.juniors, can.viewerId).some((junior) => here.includes(junior.id)) ? (
@@ -26,7 +26,7 @@ const reviewGesture: Gesture = ({ session, can, setFlow }, here) =>
     </Button>
   ) : null
 
-// A responsable keeps an outcome on the check-ins waiting here
+// Responsable keeps outcome on waiting check-ins
 const decisionGesture: Gesture = ({ can, setFlow }, here) =>
   can.validateReviews && here.length > 0 ? (
     <Button variant="primary" icon="confirm" onClick={() => setFlow('decisions')}>
@@ -35,7 +35,7 @@ const decisionGesture: Gesture = ({ can, setFlow }, here) =>
   ) : null
 
 /**
- * Gestures each moment of the promotion offers to whoever stands to act on it
+ * Promotion gestures per actor
  * @type {Record<string, PromotionGesture>}
  */
 
@@ -64,7 +64,7 @@ const STEP_GESTURES: Record<string, Gesture> = {
 }
 
 /**
- * Gestures of a moment the promotion stands on, none for the others
+ * Promotion moment gestures
  * @param {Object} props - Component props
  * @param {string} props.stepKey - Moment of the journey
  * @param {string[]} props.here - Juniors standing on it

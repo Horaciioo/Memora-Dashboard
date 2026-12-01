@@ -4,7 +4,7 @@ import { Fragment, useEffect, useRef, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 
 import AppLink from '@/components/elements/navigation/AppLink'
-import { playTabIndexOf, PLAY_TAB_ORDER } from '@/composites/play/mobile/tabs'
+import { playTabIndexOf, PLAY_TAB_ORDER } from '@/composites/play/mobile/navigation/tabs'
 import { PlayActivityKeys } from '@/composites/play/topbar/PlayActivityKeys'
 import { PlayAppMenu } from '@/composites/play/topbar/PlayAppMenu'
 import { PlayBrand } from '@/composites/play/topbar/PlayBrand'
@@ -18,12 +18,13 @@ import { useGlidePill } from '@/core/hooks/interaction/layout/useGlidePill'
 import { useOutsideDismiss } from '@/core/hooks/interaction/layout/overlay/useOutsideDismiss'
 import { ROUTES } from '@/declarations/navigation'
 import { isPlayGameHubPath, PLAY_HOME_COPY } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_TOPBAR } from '@/declarations/ui/variants'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
-import type { PlayNoticeView, PlayPresence } from '@/types/play'
+import type { PlayNoticeView } from '@/types/games/play/notices'
+import type { PlayPresence } from '@/types/games/play/lobby'
 import { cn } from '@/utils/classnames'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export interface PlayDeskBarProps {
   invites: PlayNoticeView[]
@@ -32,7 +33,7 @@ export interface PlayDeskBarProps {
 }
 
 /**
- * Top bar: app switch, history arrows, page tabs
+ * Top bar app switch & tabs
  * @param {PlayDeskBarProps} props - Waiting calls
  * @return {JSX.Element | null}
  */
@@ -53,7 +54,7 @@ export const PlayDeskBar = ({ invites, presence, groupCalls }: PlayDeskBarProps)
   const ForwardIcon = ICONS.next
   const Chevron = ICONS.expand
 
-  // Tab widths change with the screen, the pill follows
+  // Tab widths change with the screen
   useEffect(() => {
     const node = strip.current
     if (!node) return
@@ -64,7 +65,7 @@ export const PlayDeskBar = ({ invites, presence, groupCalls }: PlayDeskBarProps)
     return () => observer.disconnect()
   }, [])
 
-  // Games and their hubs fill the room
+  // Games & their hubs fill the room
   if (path.startsWith(ROUTES.playSession('')) || isPlayGameHubPath(path)) return null
 
   const hasCall: Partial<Record<string, boolean>> = {

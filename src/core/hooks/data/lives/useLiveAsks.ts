@@ -5,9 +5,9 @@ import { useCallback, useEffect, useState } from 'react'
 import { apiGet } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
-import type { LiveAsksPayload } from '@/types/liveAsks'
+import type { LiveAsksPayload } from '@/types/live/liveAsks'
 
-// Questions the member already opened, kept in their browser only
+// Questions the member already opened
 const SEEN_KEY = 'memora.live-asks.seen'
 
 const readSeen = (): string[] => {
@@ -22,13 +22,13 @@ const writeSeen = (keys: string[]) => {
   try {
     window.localStorage.setItem(SEEN_KEY, JSON.stringify(keys.slice(-100)))
   } catch {
-    // Seen only lasts as long as the page, nothing breaks
+    // Seen lasts as long as page
   }
 }
 
 /**
- * Lives that ask the member, looked up while the tab is open
- * @return {{ payload: LiveAsksPayload, seen: string[], markSeen: (key: string) => void, reload: () => void }} - Lookup and gestures
+ * Lives that ask the member
+ * @return {{ payload: LiveAsksPayload, seen: string[], markSeen: (key: string) => void, reload: () => void }} - Lookup & gestures
  */
 
 export const useLiveAsks = () => {

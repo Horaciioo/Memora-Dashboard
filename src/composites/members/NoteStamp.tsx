@@ -1,7 +1,7 @@
-import { Byline } from '@/components/elements/display/Byline'
+import { Byline } from '@/components/elements/display/avatars/Byline'
 import { Status } from '@/components/elements/display/Status'
 import { MEMBER_COPY } from '@/declarations/members/copy'
-import type { MemberNote } from '@/types/members'
+import type { MemberNote } from '@/types/people/members'
 import { formatDayTime } from '@/utils/format/time/dates'
 
 export interface NoteStampProps {
@@ -9,7 +9,7 @@ export interface NoteStampProps {
 }
 
 /**
- * Who wrote a note and when, a note of the system carries its red tag beside the time
+ * Who wrote a note & when
  * @param {NoteStampProps} props - Note
  * @return {JSX.Element}
  */

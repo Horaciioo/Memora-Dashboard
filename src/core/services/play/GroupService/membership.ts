@@ -4,7 +4,7 @@ import { prisma } from '@/core/lib/db'
 import { conflict, forbidden, notFound } from '@/core/lib/errors'
 import { readBodyList, readBodyText } from '@/core/lib/play'
 import { logger } from '@/core/lib/logger'
-import { signalGroups } from '@/core/lib/play/signal'
+import { signalGroups } from '@/core/lib/play/visuals/signal'
 import { notify } from '@/core/services/system/NotificationService'
 import {
   fillPlayMessage,
@@ -12,7 +12,7 @@ import {
   PLAY_GROUP_ERRORS,
   PLAY_SETTINGS,
 } from '@/declarations/play'
-import type { PlayGroupState } from '@/types/play'
+import type { PlayGroupState } from '@/types/games/play/group'
 import {
   GROUP_INCLUDE,
   PERSON,
@@ -25,7 +25,7 @@ import {
 import { readGroupQuest } from '@/core/services/play/GroupService/quests'
 
 /**
- * Groups and invitations of a member
+ * Groups & invitations of a member
  * @param {string} accountId - Member
  * @return {Promise<PlayGroupState>} - State of the group tab
  */
@@ -60,9 +60,9 @@ export const readPlayGroup = async (accountId: string): Promise<PlayGroupState> 
 }
 
 /**
- * Open a group led by a member
+ * Open group led by member
  * @param {string} accountId - Future host
- * @param {Record<string, unknown>} raw - Body, optional name
+ * @param {Record<string, unknown>} raw - Body
  * @return {Promise<{ id: string }>} - Created group
  */
 
@@ -91,7 +91,7 @@ export const createPlayGroup = async (
 }
 
 /**
- * Hand the group over to another member
+ * Group handed to other member
  * @param {string} accountId - Current host
  * @param {string} groupId - Group
  * @param {Record<string, unknown>} raw - Body with the new host
@@ -152,7 +152,7 @@ export const invitePlayGroup = async (
     throw conflict(PLAY_GROUP_ERRORS.full)
   }
 
-  // Real members only, bots and gone accounts are filtered out
+  // Real members only
   const people = await prisma.account.findMany({
     where: { id: { in: ids }, leftAt: null, anonymisedAt: null, frozenAt: null },
     select: { id: true },
@@ -212,8 +212,8 @@ export const answerGroupInvite = async (
 }
 
 /**
- * Take a member out of the group, or let one leave it
- * @param {string} actorId - Host removing, or the member leaving
+ * Take member out of group
+ * @param {string} actorId - Host removing
  * @param {string} groupId - Group
  * @param {string} memberId - Member going
  * @return {Promise<void>} - Done
@@ -239,7 +239,7 @@ export const removeFromGroup = async (
     })
     await tx.playGroupProposal.deleteMany({ where: { groupId: group.id, accountId: memberId } })
     if (rest.length === 0) await tx.playGroup.delete({ where: { id: group.id } })
-    // The oldest member takes over when the host goes
+    // Oldest member takes over host exit
     else if (memberId === group.hostId) {
       await tx.playGroup.update({ where: { id: group.id }, data: { hostId: rest[0].accountId } })
     }
@@ -261,7 +261,7 @@ export const dissolvePlayGroup = async (accountId: string, groupId: string): Pro
 }
 
 /**
- * Everyone a new group can call, the viewer left out
+ * Everyone a new group can call
  * @param {string} accountId - Viewer
  * @return {Promise<{ id: string; displayName: string; avatarUrl: string | null }[]>} - People
  */
@@ -274,7 +274,7 @@ export const listInvitablePeople = (accountId: string) =>
   })
 
 /**
- * Members a host can still call into each of the groups they lead
+ * Members host can still call
  * @param {string} accountId - Host
  * @return {Promise<Record<string, { id: string; displayName: string; avatarUrl: string | null }[]>>} - People per group
  */

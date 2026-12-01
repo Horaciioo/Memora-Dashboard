@@ -5,7 +5,7 @@ import type { BombBoardView, BombFace } from '@/composites/play/bomb/types'
 import { PlayHud } from '@/composites/play/hud/PlayHud'
 import { BOMB_HUD_COPY } from '@/declarations/play'
 import { BOMB_BOARD } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 export interface BombHudProps {
   sessionId: string
@@ -13,19 +13,19 @@ export interface BombHudProps {
   seats: BombFace[]
   viewerId: string
   isSeated: boolean
-  // Fuse burnt, zero to one
+  // Fuse burnt
   heat: number
 }
 
 /**
- * Bomb HUD: turn, syllable, fuse, players and bonus letters
- * @param {BombHudProps} props - Board and table
+ * Bomb HUD turn & fuse
+ * @param {BombHudProps} props - Board & table
  * @return {JSX.Element}
  */
 
 export const BombHud = ({ sessionId, board, seats, viewerId, isSeated, heat }: BombHudProps) => {
   const holder = seats.find((seat) => seat.accountId === board.turnId)
-  // Viewer's letters, the holder's when watching
+  // Viewer's letters
   const reader = seats.find((seat) => seat.accountId === viewerId) ?? holder
   const ranked = seats.toSorted(
     (left, right) => right.lives - left.lives || right.words - left.words

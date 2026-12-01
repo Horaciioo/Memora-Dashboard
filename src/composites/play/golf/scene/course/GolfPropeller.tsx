@@ -11,7 +11,7 @@ import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 const { propeller } = GOLF_SCENE
 
 /**
- * One petal blade along +x, drawn flat
+ * One petal blade along +x
  * @return {ShapeGeometry} - Geometry
  */
 
@@ -32,14 +32,14 @@ const BLADES = Array.from({ length: propeller.blades }, (_, index) => ({
 }))
 
 /**
- * Upright ventilator blowing along a heading: post, cage, green translucent blades, a ghost turn for speed
+ * Ventilator blowing green blades
  * @param {Object} props - Ventilator
  * @param {[number, number, number]} props.position - Foot on the ground
  * @param {GolfPaint} props.paint - Colours
- * @param {number} [props.heading] - Wind angle, zero toward +z
+ * @param {number} [props.heading] - Wind angle
  * @param {number} [props.size] - Radius gain
  * @param {number} [props.direction] - Turn sign
- * @param {() => number} [props.presence] - Zero to one, grows and fades
+ * @param {() => number} [props.presence] - Zero to one growth
  * @return {JSX.Element}
  */
 
@@ -74,7 +74,7 @@ export const GolfPropeller = ({
   return (
     <group ref={root} position={position} scale={size}>
       <group rotation={[0, heading, 0]}>
-        {/* Foot and post */}
+        {/* Foot & post */}
         <mesh position={[0, propeller.foot / 2, 0]}>
           <cylinderGeometry
             args={[propeller.radius * 0.32, propeller.radius * 0.4, propeller.foot, 20]}
@@ -85,7 +85,7 @@ export const GolfPropeller = ({
           <cylinderGeometry args={[propeller.post, propeller.post, propeller.height, 10]} />
           <meshToonMaterial color={paint['propeller-edge']} />
         </mesh>
-        {/* Head standing upright, disc facing the wind */}
+        {/* Head standing upright */}
         <group position={[0, propeller.height, 0]}>
           <mesh>
             <torusGeometry

@@ -2,14 +2,14 @@ import 'server-only'
 
 import { prisma } from '@/core/lib/db'
 import { APPLICATION_SETTINGS } from '@/declarations/configurations/settings'
-import type { PushJournalPage } from '@/types/push'
+import type { PushJournalPage } from '@/types/system/push'
 import { NOTIFICATION_KINDS } from '@/utils/constants/notifications'
-import { PUSH_DELIVERY_STATUSES } from '@/utils/constants/push'
+import { PUSH_DELIVERY_STATUSES } from '@/utils/constants/platform/push'
 
 /**
- * Read one page of the push journal, newest first
+ * Push journal page
  * @param {string} [after] - Last line already held
- * @return {Promise<PushJournalPage>} - Lines and the cursor of the next page
+ * @return {Promise<PushJournalPage>} - Lines & cursor of next page
  */
 
 export const readPushJournal = async (after?: string): Promise<PushJournalPage> => {
@@ -17,7 +17,7 @@ export const readPushJournal = async (after?: string): Promise<PushJournalPage> 
   const rows = await prisma.pushDelivery.findMany({
     include: { account: { select: { displayName: true } } },
     orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-    // One more tells whether another page waits
+    // One more tells if page waits
     take: take + 1,
     ...(after ? { cursor: { id: after }, skip: 1 } : {}),
   })

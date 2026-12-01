@@ -6,16 +6,15 @@ import { ROLE_REGISTRY } from '@/declarations/access/roles'
 import { VIEW_TINTS } from '@/declarations/access/views'
 import { ROLE_EMBLEMS } from '@/declarations/members/profiles'
 import type { NavigationViewName } from '@/declarations/navigation'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
-import type { ViewContext } from '@/types/access'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
+import type { ViewContext } from '@/types/people/access'
 
 export interface RoleSwitchProps {
   viewContext: ViewContext
 }
 
 /**
- * Switch between the views a member reaches: blue moderator, orange lead, red admin, one stop
- * per reachable view
+ * Views blue orange red stop
  * @param {ViewContext} viewContext - View resolved server-side
  * @return {JSX.Element | null}
  */

@@ -1,7 +1,7 @@
 import { PRESENCE_TINTS } from '@/declarations/system/presence'
 
 /**
- * Stable caret colour slot of a member
+ * Stable caret colour of member
  * @param {string} accountId - Account
  * @return {number} - Index in the tints
  */
@@ -14,7 +14,7 @@ export const tintOf = (accountId: string): number => {
 }
 
 /**
- * Colour of a tint slot, any peer input clamped
+ * Colour of a tint slot
  * @param {unknown} slot - Index sent by a peer
  * @return {string} - Colour token
  */

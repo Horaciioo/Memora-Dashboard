@@ -3,25 +3,25 @@
 import Link from '@/components/elements/navigation/AppLink'
 import { useMemo, useState } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import { Button } from '@/components/elements/actions/Button'
 import { AddRow } from '@/components/structures/inline/AddRow'
 import { FormDrawer } from '@/components/structures/overlays/FormDrawer'
-import { PageOptions, type PageOption } from '@/components/structures/page/PageOptions'
+import { PageOptions, type PageOption } from '@/components/structures/page/header/PageOptions'
 import { Section } from '@/components/structures/page/Section'
 import { useLegacy } from '@/core/hooks/data/academy/useLegacy'
 import { LEGACY_COPY } from '@/declarations/academy/legacy/copy'
 import { LEGACY_STATUS_REGISTRY } from '@/declarations/academy/registries'
 import { ROUTES } from '@/declarations/navigation'
 import { PAGE_OPTIONS_COPY } from '@/declarations/ui/copy'
-import { accentPaint } from '@/declarations/ui/theme'
+import { accentPaint } from '@/declarations/ui/theme/accents'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 import { LEGACY_BOARD } from '@/declarations/ui/variants'
-import type { FieldDefinition } from '@/types/forms'
-import type { LegacyTrackSummary } from '@/types/legacy'
+import type { FieldDefinition } from '@/types/content/forms'
+import type { LegacyTrackSummary } from '@/types/training/legacy'
 import { cn } from '@/utils/classnames'
-import { LegacyStatuses } from '@/utils/constants/hierarchy'
+import { LegacyStatuses } from '@/utils/constants/training/legacy'
 import { formatDay } from '@/utils/format/time/dates'
 
 export interface LegacyBoardProps {
@@ -31,7 +31,7 @@ export interface LegacyBoardProps {
 }
 
 /**
- * One track as a row: who, the points against the threshold on a bar, where it stands
+ * Track row points on bar
  * @param {Object} props - Track
  * @return {JSX.Element}
  */

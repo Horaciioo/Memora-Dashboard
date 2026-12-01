@@ -1,6 +1,6 @@
 import type { ludoView } from '@/core/services/play/ludo/LudoViewService'
 
-// Board as the server sends it, dates as text once read
+// Board as the server sends it
 export type LudoBoardView = Awaited<ReturnType<typeof ludoView>>
 
 export type LudoLineView = LudoBoardView['lines'][number]
@@ -8,7 +8,7 @@ export type LudoLineView = LudoBoardView['lines'][number]
 export type LudoPlayerView = LudoBoardView['players'][number]
 
 /**
- * Board held by a screen, times in milliseconds
+ * Board held by a screen
  * @typedef {Object} LudoBoardState
  */
 
@@ -22,7 +22,7 @@ export interface LudoBoardState extends Omit<
 }
 
 /**
- * Board read, times as numbers
+ * Board read
  * @param {LudoBoardView} board - Board read
  * @return {LudoBoardState} - Held board
  */
@@ -47,22 +47,22 @@ export const isNewerLudo = (next: LudoBoardState, current: LudoBoardState | unde
   (next.rev === current.rev && next.serverTime > current.serverTime)
 
 /**
- * Lines a screen has not played yet, oldest first
- * @param {LudoLineView[]} lines - Lines, newest first
+ * Lines screen has not played
+ * @param {LudoLineView[]} lines - Lines
  * @param {number} shownRev - Last revision played
- * @return {LudoLineView[] | null} - Lines, null when some are missing
+ * @return {LudoLineView[] | null} - Lines
  */
 
 export const linesSince = (lines: LudoLineView[], shownRev: number): LudoLineView[] | null => {
   const fresh = lines.filter((line) => line.rev > shownRev).toReversed()
   if (!fresh.length) return []
 
-  // A gap means the screen slept, it jumps to the board
+  // A gap means the screen slept
   return fresh[0].rev === shownRev + 1 ? fresh : null
 }
 
 /**
- * Pawns of each colour, by player
+ * Pawns of each colour
  * @param {LudoPlayerView[]} players - Colours
  * @return {Record<string, number[]>} - Steps
  */
@@ -81,7 +81,7 @@ export interface LudoGhostView {
 }
 
 /**
- * Phantom pairs by player, the real pawn known to its owner only
+ * Phantom pairs by player
  * @param {LudoPlayerView[]} players - Colours
  * @return {Record<string, LudoGhostView>} - Pairs
  */

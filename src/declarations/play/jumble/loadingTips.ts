@@ -1,5 +1,5 @@
 /**
- * Tips read on the Jumble loading screen
+ * Jumble loading tips
  * @type {readonly string[]}
  */
 

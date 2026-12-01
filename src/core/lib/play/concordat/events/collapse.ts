@@ -2,14 +2,14 @@ import { emit } from '@/core/lib/play/concordat/sim/emit'
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { transferTile } from '@/core/lib/play/concordat/sim/tiles'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
 
 const { events } = CONCORDAT
 
-// Tick of the last breakup of each nation, per game
+// Tick of last breakup per nation
 const crumbled = new WeakMap<ConcordatState, Map<number, number>>()
 
-// Tile of a new capital: the start when still held, else a border tile
+// New capital tile if held
 const refoundSite = (state: ConcordatState, holder: number): number => {
   const nation = state.players[holder - 1]
   if (state.owner[nation.start] === holder) return nation.start
@@ -18,7 +18,7 @@ const refoundSite = (state: ConcordatState, holder: number): number => {
   return -1
 }
 
-// Provinces held, the smallest hold first
+// Provinces held
 const smallestHeld = (state: ConcordatState, holder: number): number[] => {
   const stride = state.map.provinces.length + 1
 
@@ -32,7 +32,7 @@ const smallestHeld = (state: ConcordatState, holder: number): number[] => {
     .map((entry) => entry.id)
 }
 
-// A nation breaks into neutral provinces, never past the cap
+// A nation breaks into neutral provinces
 const crumble = (state: ConcordatState, holder: number): void => {
   const nation = state.players[holder - 1]
   const stride = state.map.provinces.length + 1
@@ -56,7 +56,7 @@ const crumble = (state: ConcordatState, holder: number): void => {
 }
 
 /**
- * A nation without capital and without calm splits, the gauge warns first
+ * Nation without capital & calm splits
  * @param {ConcordatState} state - Game
  * @return {void}
  */
@@ -65,7 +65,7 @@ export const runCollapse = (state: ConcordatState): void => {
   for (const nation of state.players) {
     if (!nation.alive) continue
 
-    // A calm nation without capital founds a new one
+    // Calm nation without capital founds one
     if (nation.capital < 0 && nation.tiles > 0 && nation.stability >= events.refoundAt) {
       nation.capital = refoundSite(state, nation.id)
       state.isSystemsDirty = true
@@ -83,7 +83,7 @@ export const runCollapse = (state: ConcordatState): void => {
     }
     if (nation.stability > events.collapseBelow) continue
 
-    // One breakup per nation per cooldown, else a conquering nation without capital shatters again and again
+    // One breakup per nation per cooldown
     const last = crumbled.get(state)?.get(nation.id) ?? -Infinity
     if (state.tick - last < ticksOf(events.crumbleCooldownSeconds)) {
       nation.stability = events.collapseBelow + 1

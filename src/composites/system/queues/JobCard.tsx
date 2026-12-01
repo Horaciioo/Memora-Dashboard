@@ -1,10 +1,10 @@
 import { Status } from '@/components/elements/display/Status'
-import { Dotted } from '@/components/elements/display/Dotted'
+import { Dotted } from '@/components/elements/display/text/Dotted'
 import { RetryJobButton } from '@/composites/system/queues/RetryJobButton'
-import type { JobReport } from '@/core/services/system/QueueReportService'
-import { QUEUES_COPY } from '@/declarations/system/queues'
+import type { JobReport } from '@/core/services/system/monitoring/QueueReportService'
+import { QUEUES_COPY } from '@/declarations/system/infrastructure/queues'
 import { CONSOLE_BLOCK } from '@/declarations/ui/blocks'
-import type { Tone } from '@/declarations/ui/theme'
+import type { Tone } from '@/declarations/ui/theme/shared'
 import { formatDayTime } from '@/utils/format/time/dates'
 
 export interface JobCardProps {
@@ -20,7 +20,7 @@ const RUN_TONES: Record<'completed' | 'failed' | 'active', Tone> = {
 }
 
 /**
- * One job with its counters and latest runs
+ * Job counters & runs
  * @param {JobReport} job - Job report
  * @param {boolean} canRetry - Viewer may relaunch failures
  * @return {JSX.Element}

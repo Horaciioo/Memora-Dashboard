@@ -1,5 +1,5 @@
 /**
- * Tips read on the Suspens loading screen
+ * Suspens loading tips
  * @type {readonly string[]}
  */
 

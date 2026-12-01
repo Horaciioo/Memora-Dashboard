@@ -1,8 +1,8 @@
-import { PlayGames } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Copy of the Play news on the home
+ * Copy of Play news on home
  * @type {Record<string, string>}
  */
 
@@ -18,7 +18,7 @@ export const HOME_PLAY_COPY = {
 } as const
 
 /**
- * Games to show as the latest additions, newest first
+ * Latest game additions shown
  * @type {PlayGameName[]}
  */
 

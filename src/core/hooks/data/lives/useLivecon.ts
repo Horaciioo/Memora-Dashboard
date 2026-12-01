@@ -6,11 +6,11 @@ import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { entityFeedback } from '@/declarations/ui/copy'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import type { LiveconStateView } from '@/types/livecon'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import type { LiveconStateView } from '@/types/live/livecon'
 
 /**
- * Livecon state and mutations
+ * Livecon state & mutations
  * @typedef {Object} LiveconCollection
  * @property {LiveconStateView[]} state - Levels in force
  * @property {boolean} isSaving - Mutation in flight
@@ -30,7 +30,7 @@ export interface LiveconCollection {
 /**
  * Drive the livecon switches
  * @param {LiveconStateView[]} initialState - Levels resolved server-side
- * @return {LiveconCollection} - State and mutations
+ * @return {LiveconCollection} - State & mutations
  */
 
 export const useLivecon = (initialState: LiveconStateView[]): LiveconCollection => {

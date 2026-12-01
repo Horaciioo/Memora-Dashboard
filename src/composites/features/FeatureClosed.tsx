@@ -13,7 +13,7 @@ import { FEATURE_COPY } from '@/declarations/features/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
 import { useFeatures } from '@/managers/front-end/FeaturesManager'
-import type { ClosedFeatures } from '@/types/features'
+import type { ClosedFeatures } from '@/types/content/features'
 
 export interface FeatureClosedProps {
   featureKey: string
@@ -21,9 +21,9 @@ export interface FeatureClosedProps {
 }
 
 /**
- * Screen standing in for a page whose feature is switched off
+ * Screen for switched-off page
  * @param {string} featureKey - Closed feature
- * @param {ClosedFeatures[string]} verdict - Position and message
+ * @param {ClosedFeatures[string]} verdict - Position & message
  * @return {JSX.Element}
  */
 
@@ -33,7 +33,7 @@ export const FeatureClosed = ({ featureKey, verdict }: FeatureClosedProps) => {
   const { canSwitch } = useFeatures()
   const isAdminsOnly = verdict.mode === FeatureModes.Admins
 
-  // Only the root administrator sees the switch
+  // Only root admin sees switch
   const enable = () =>
     run(
       () => apiPatch(API_ROUTES.features, { keys: [featureKey], mode: FeatureModes.On }),

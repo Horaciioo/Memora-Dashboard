@@ -13,11 +13,11 @@ import { useFocusTrap } from '@/core/hooks/interaction/layout/overlay/useFocusTr
 import { useScrollLock } from '@/core/hooks/interaction/layout/overlay/useScrollLock'
 import { usePlayCardStore } from '@/core/store/play/playCard'
 import { PLAY_CARD_COPY as COPY, tierOf } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_CARD } from '@/declarations/ui/variants'
 
 /**
- * Card of the player whose portrait was clicked
+ * Card of clicked player
  * @param {Object} props - Card
  * @param {string} props.accountId - Player
  * @return {JSX.Element | null}

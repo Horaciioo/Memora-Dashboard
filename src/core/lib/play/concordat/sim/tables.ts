@@ -1,5 +1,5 @@
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import { CONCORDAT_TERRAIN_KEYS } from '@/utils/constants/concordat'
+import { CONCORDAT_TERRAIN_KEYS } from '@/utils/constants/games/concordat'
 
 /**
  * Defense factor by terrain id
@@ -18,7 +18,7 @@ export const TERRAIN_DEFENSE = Float64Array.from(
 export const INCOME_SCALE = 1_000_000
 
 /**
- * Scaled gold per second by terrain id
+ * Scaled gold per second by terrain
  * @type {Float64Array}
  */
 

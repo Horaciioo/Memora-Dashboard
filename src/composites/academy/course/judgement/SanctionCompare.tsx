@@ -3,19 +3,19 @@
 import { SanctionChip } from '@/composites/academy/course/judgement/SanctionChip'
 import { useLevelLook } from '@/composites/academy/course/useLevelLook'
 import type { ReadBlock } from '@/declarations/academy/curriculum/types'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_COMPARE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 export interface SanctionCompareProps {
   block: Extract<ReadBlock, { kind: 'sanctionCompare' }>
-  // Inside the box of a subject, so no box of its own
+  // Inside the box of a subject
   isNested?: boolean
 }
 
 /**
- * One offence of the panel side by side at every level: the sanctions harden as the Livecon falls
- * @param {SanctionCompareProps} props - Offence and its levels declared in code
+ * Panel offence per level
+ * @param {SanctionCompareProps} props - Offence & its levels declared in code
  * @return {JSX.Element}
  */
 

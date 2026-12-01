@@ -2,7 +2,7 @@ import { useId } from 'react'
 
 export interface FavoriteStarProps {
   className?: string
-  // Outline only, in the current text colour
+  // Outline only
   isOutline?: boolean
   // Base colour replacing the gold
   color?: string
@@ -16,7 +16,7 @@ const STAR =
 
 /**
  * Gold star of the favorites
- * @param {FavoriteStarProps} props - Sizing class, outline, colour, sheen
+ * @param {FavoriteStarProps} props - Sizing class
  * @return {JSX.Element}
  */
 

@@ -1,11 +1,11 @@
 import { labelComponents, neighborsOf, NEIGHBOR_SLOTS } from '@/core/lib/play/concordat/map/grid'
-import type { SeededRng } from '@/core/lib/play/seeded'
+import type { SeededRng } from '@/core/lib/play/room/seeded'
 import { CONCORDAT_PLACE_NAMES, CONCORDAT_PLACE_NOUNS } from '@/declarations/play/concordat/places'
-import type { ConcordatProvince } from '@/types/concordat'
-import { ConcordatResources, ConcordatTerrains } from '@/utils/constants/concordat'
-import type { ConcordatResourceName, ConcordatTerrainId } from '@/utils/constants/concordat'
+import type { ConcordatProvince } from '@/types/games/concordat'
+import { ConcordatResources, ConcordatTerrains } from '@/utils/constants/games/concordat'
+import type { ConcordatResourceName, ConcordatTerrainId } from '@/utils/constants/games/concordat'
 
-// Seed tiles, one per jittered cell and one per island
+// Seed tiles
 const pickSeeds = (
   land: Uint8Array,
   width: number,
@@ -65,7 +65,7 @@ const resourceOf = (counts: number[], rng: SeededRng): ConcordatResourceName => 
 const nameOf = (terrain: ConcordatTerrainId, used: Set<string>, rng: SeededRng): string => {
   const nouns = CONCORDAT_PLACE_NOUNS[terrain]
 
-  // Retry a few times then accept a repeat
+  // Retry few times then accept repeat
   let name = ''
   for (let attempt = 0; attempt < 24; attempt++) {
     const noun = nouns[Math.floor(rng() * nouns.length)]
@@ -80,7 +80,7 @@ const nameOf = (terrain: ConcordatTerrainId, used: Set<string>, rng: SeededRng):
 }
 
 /**
- * Province per land tile and their descriptions
+ * Province per land tile & their descriptions
  * @param {Object} input - Map layers
  * @param {Uint8Array} input.land - Land mask
  * @param {Uint8Array} input.terrain - Terrain ids

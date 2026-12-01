@@ -1,11 +1,14 @@
 'use client'
 
-import { AvatarStack } from '@/components/elements/display/Avatar'
+import { AvatarStack } from '@/components/elements/display/avatars/Avatar'
 import { RecordId } from '@/components/elements/display/RecordId'
 import { Status } from '@/components/elements/display/Status'
-import { CommentThread } from '@/components/structures/data/CommentThread'
+import { CommentThread } from '@/components/structures/data/comments/CommentThread'
 import type { EditableEntry } from '@/components/structures/inline/EditableDetailGrid'
-import { FileOverview, type FileOverviewGroup } from '@/components/structures/page/FileOverview'
+import {
+  FileOverview,
+  type FileOverviewGroup,
+} from '@/components/structures/page/file/FileOverview'
 import { SessionDesk } from '@/composites/academy/session/SessionDesk'
 import { useSessionState } from '@/composites/academy/session/SessionFileContext'
 import { useRecordFile } from '@/core/hooks/data/work/useRecordFile'
@@ -13,10 +16,10 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { pickedOptions } from '@/core/lib/forms/options'
 import { ACADEMY_ENTITY } from '@/declarations/academy/copy'
 import { SESSION_FILE_COPY } from '@/declarations/ui/copy'
-import { ICONS, isIconName } from '@/declarations/ui/icons'
+import { ICONS, isIconName } from '@/declarations/ui/glyphs/icons'
 import { FILE_BOX } from '@/declarations/ui/variants'
-import type { WorkPerson } from '@/types/work'
-import { sessionState } from '@/utils/format/academy'
+import type { WorkPerson } from '@/types/organisation/work'
+import { sessionState } from '@/utils/format/domains/academy'
 import { formatDayRange } from '@/utils/format/time/dates'
 
 // Portraits drawn side by side
@@ -24,8 +27,7 @@ const people = (list: WorkPerson[]) =>
   list.length > 0 ? <AvatarStack size="sm" people={list} /> : null
 
 /**
- * Overview of an academy session: its information beside the work waiting for the viewer, the
- * team, then the remarks left on it
+ * Academy session overview
  * @return {JSX.Element}
  */
 

@@ -7,14 +7,14 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { useAppearanceStore } from '@/core/store/appearance/appearance'
 import { useColorVisionStore } from '@/core/store/appearance/colorVision'
 import { useThemeStore } from '@/core/store/appearance/theme'
-import type { DisplayPreferences } from '@/types/auth'
+import type { DisplayPreferences } from '@/types/people/auth'
 
 export interface DisplayPreferencesManagerProps {
   preferences: DisplayPreferences | null
 }
 
 /**
- * Carry the display preferences between the account and the browser stores
+ * Display preferences across stores
  * @param {DisplayPreferences | null} preferences - Preferences stored on the account
  * @return {null} - No render
  */
@@ -27,14 +27,14 @@ export const DisplayPreferencesManager = ({ preferences }: DisplayPreferencesMan
   const colorVisionMode = useColorVisionStore((state) => state.colorVisionMode)
   const setColorVisionMode = useColorVisionStore((state) => state.setColorVisionMode)
 
-  // What the account is known to hold
+  // Account known holdings
   const persisted = useRef<DisplayPreferences | null>(null)
   const settled = useRef(false)
 
   useEffect(() => {
     if (persisted.current || !preferences) return
 
-    // The account wins on a browser that never chose
+    // Account wins unset browser
     if (preferences.theme) setTheme(preferences.theme)
     if (preferences.fontScale) setFontScale(preferences.fontScale)
     if (preferences.colorVision) setColorVisionMode(preferences.colorVision)
@@ -55,7 +55,7 @@ export const DisplayPreferencesManager = ({ preferences }: DisplayPreferencesMan
       known.fontScale === fontScale &&
       known.colorVision === colorVisionMode
 
-    // A seeded value must land before a later change can be told apart from it
+    // Seeded value lands before later changes
     if (!settled.current) {
       settled.current = matches
       return
@@ -65,7 +65,7 @@ export const DisplayPreferencesManager = ({ preferences }: DisplayPreferencesMan
 
     persisted.current = { theme, fontScale, colorVision: colorVisionMode }
 
-    // A failed write only costs this browser its carry-over
+    // Failed write costs only carry-over
     void apiPatch(API_ROUTES.displayPreferences, {
       theme,
       fontScale,

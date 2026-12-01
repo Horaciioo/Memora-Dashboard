@@ -1,4 +1,4 @@
-/* Exercise title takes the whole window then steps aside */
+/* Exercise title fills then steps aside */
 .exercise-reveal {
   animation: exercise-reveal var(--reveal-ms, 1600ms) var(--motion-ease-out) both;
 }
@@ -64,7 +64,7 @@
   }
 }
 
-/* Bar draining over the length of a question */
+/* Bar drains over question */
 .exercise-drain {
   transform-origin: left;
   animation: exercise-drain var(--drain-ms, 5000ms) linear forwards;

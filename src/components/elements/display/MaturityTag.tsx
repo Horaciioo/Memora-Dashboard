@@ -9,15 +9,15 @@ import { cn } from '@/utils/classnames'
 
 export interface MaturityTagProps {
   maturity: MaturityName
-  // Renders a plain badge instead of a link when the tag already sits inside a link or button
+  // Plain badge instead of link
   interactive?: boolean
-  // Smaller, for the rail
+  // Smaller
   compact?: boolean
   className?: string
 }
 
 /**
- * Lifecycle tag: a solid box of the stage's colour, its word in white and a star on the right
+ * Lifecycle tag in the stage colour
  * @param {MaturityName} maturity - Lifecycle stage of the feature
  * @param {boolean} [interactive] - Links to the explainer page
  * @param {boolean} [compact] - Rail size

@@ -1,6 +1,10 @@
 import 'server-only'
 
-import { isReviewOpen, REVIEW_PURPOSES, reviewOpensAt } from '@/core/lib/academy/reviewTemplates'
+import {
+  isReviewOpen,
+  REVIEW_PURPOSES,
+  reviewOpensAt,
+} from '@/core/lib/academy/training/reviewTemplates'
 import { prisma } from '@/core/lib/db'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { sessionNumbers } from '@/core/services/academy/AcademyService'
@@ -9,20 +13,20 @@ import { ACADEMY_EVENT_COPY, CALENDAR_FIELD_COPY } from '@/declarations/calendar
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
 import { REFERENT_FUNCTION } from '@/declarations/reference/fixed'
 import { FORM_GROUPS } from '@/declarations/ui/copy'
-import type { FieldDefinition, FieldOption } from '@/types/forms'
+import type { FieldDefinition, FieldOption } from '@/types/content/forms'
 import {
   AcademyJuniorStatuses,
   AcademySessionStatuses,
   AcademyStages,
-} from '@/utils/constants/hierarchy'
-import type { AcademyStageName, ReviewStatusName } from '@/utils/constants/hierarchy'
-import { EventPurposes } from '@/utils/constants/workflow'
-import type { EventPurposeName } from '@/utils/constants/workflow'
-import { sessionTitle } from '@/utils/format/academy'
+} from '@/utils/constants/training/academy'
+import type { AcademyStageName, ReviewStatusName } from '@/utils/constants/access/hierarchy'
+import { EventPurposes } from '@/utils/constants/organisation/calendar'
+import type { EventPurposeName } from '@/utils/constants/organisation/workflow'
+import { sessionTitle } from '@/utils/format/domains/academy'
 import { formatDay } from '@/utils/format/time/dates'
 
 /**
- * Junior as the calendar form offers them
+ * Junior as calendar form offers
  * @typedef {Object} FormJunior
  */
 
@@ -32,7 +36,7 @@ export interface FormJunior {
   avatar: string | null
   sessionId: string
   referentId: string | null
-  // End of each period of the junior
+  // End of each junior period
   dueOne: Date | null
   dueFinal: Date | null
   promotion: string
@@ -41,7 +45,7 @@ export interface FormJunior {
 }
 
 /**
- * What the calendar form needs to know of the academy
+ * What calendar form needs of academy
  * @typedef {Object} AcademyFormContext
  * @property {Map<string, EventPurposeName>} purposes - Purpose of each academy template
  * @property {FormJunior[]} juniors - Juniors in reach
@@ -53,9 +57,9 @@ export interface AcademyFormContext {
 }
 
 /**
- * Read the academy templates and the juniors a member may plan something for
+ * Read academy templates & juniors
  * @param {AcademyScope} scope - Visibility fragment
- * @return {Promise<AcademyFormContext>} - Templates and juniors
+ * @return {Promise<AcademyFormContext>} - Templates & juniors
  */
 
 export const readAcademyForm = async (scope: AcademyScope): Promise<AcademyFormContext> => {
@@ -108,10 +112,10 @@ export const readAcademyForm = async (scope: AcademyScope): Promise<AcademyFormC
 }
 
 /**
- * Whether a check-in is still before the week it is declared in
+ * Whether check-in is before declared week
  * @param {EventPurposeName} purpose - Template purpose
  * @param {FormJunior} junior - Junior read
- * @return {boolean} - The period of the junior ends in more than a week
+ * @return {boolean} - Junior period ends after a week
  */
 
 const isBeforeWindow = (purpose: EventPurposeName, junior: FormJunior): boolean => {
@@ -122,8 +126,8 @@ const isBeforeWindow = (purpose: EventPurposeName, junior: FormJunior): boolean 
 }
 
 /**
- * Whether a template has no junior left to be planned for
- * @param {AcademyFormContext} context - Templates and juniors
+ * Whether template has no junior left
+ * @param {AcademyFormContext} context - Templates & juniors
  * @param {string} templateId - Template identifier
  * @return {boolean} - Greyed out
  */
@@ -138,7 +142,7 @@ export const isTemplateGreyed = (context: AcademyFormContext, templateId: string
 }
 
 /**
- * Reason a check-in is shut for a junior
+ * Reason check-in shut for junior
  * @param {EventPurposeName} purpose - Template purpose
  * @param {FormJunior} junior - Junior read
  * @return {string} - Hint shown under the greyed junior
@@ -151,9 +155,9 @@ const closedHint = (purpose: EventPurposeName, junior: FormJunior): string =>
     : ACADEMY_EVENT_COPY.reviewDone
 
 /**
- * Juniors offered by each academy template, greyed when its check-in no longer applies
- * @param {AcademyFormContext} context - Templates and juniors
- * @return {FieldOption[]} - One option per junior and template
+ * Juniors offered by each academy template
+ * @param {AcademyFormContext} context - Templates & juniors
+ * @return {FieldOption[]} - One option per junior & template
  */
 
 const juniorOptions = (context: AcademyFormContext): FieldOption[] =>
@@ -175,7 +179,7 @@ const juniorOptions = (context: AcademyFormContext): FieldOption[] =>
         disabled: !open,
         owner: templateId,
         alsoOwner: junior.sessionId,
-        // Picking the junior hands over their own referent
+        // Picking junior hands over own referent
         sets: junior.referentId ? { referentId: junior.referentId } : undefined,
       }
     })
@@ -183,7 +187,7 @@ const juniorOptions = (context: AcademyFormContext): FieldOption[] =>
 
 /**
  * Templates standing for a purpose
- * @param {AcademyFormContext} context - Templates and juniors
+ * @param {AcademyFormContext} context - Templates & juniors
  * @param {EventPurposeName[]} purposes - Purposes looked for
  * @return {string[]} - Template identifiers
  */
@@ -192,10 +196,10 @@ const templatesOf = (context: AcademyFormContext, purposes: EventPurposeName[]):
   [...context.purposes].filter(([, purpose]) => purposes.includes(purpose)).map(([id]) => id)
 
 /**
- * Fields the academy templates add to the calendar form
- * @param {AcademyFormContext} context - Templates and juniors
+ * Academy templates calendar fields
+ * @param {AcademyFormContext} context - Templates & juniors
  * @param {string} actorId - Member filling the form
- * @return {Promise<FieldDefinition[]>} - Junior, referent and responsables
+ * @return {Promise<FieldDefinition[]>} - Junior
  */
 
 export const academyFields = async (
@@ -210,7 +214,7 @@ export const academyFields = async (
       where: { id: actorId },
       select: { displayName: true, avatarUrl: true },
     }),
-    // Promotions still to come or under way, never the closed ones
+    // Promotions still to come
     prisma.academySession.findMany({
       where: {
         status: { notIn: [AcademySessionStatuses.Closed, AcademySessionStatuses.Archived] },
@@ -222,7 +226,7 @@ export const academyFields = async (
     sessionNumbers(),
   ])
 
-  // A referent is offered under the promotions they train
+  // Referent offered under trained promotions
   const sessionsOf = new Map<string, string[]>()
   for (const seat of seats) {
     sessionsOf.set(seat.accountId, [...(sessionsOf.get(seat.accountId) ?? []), seat.sessionId])
@@ -232,7 +236,7 @@ export const academyFields = async (
     owners: sessionsOf.get(option.value) ?? [],
   }))
 
-  // The author is always a choice, whatever function they hold
+  // The author is always a choice
   const authors =
     actor && !referents.some((option) => option.value === actorId)
       ? [
@@ -295,14 +299,14 @@ export const academyFields = async (
 }
 
 /**
- * What a member may plan for one junior
+ * What member plans for junior
  * @typedef {Object} PlanOption
  * @property {string} templateId - Template identifier
  * @property {string} name - Template name
  * @property {EventPurposeName} purpose - What the template stands for
  * @property {number | null} defaultMinutes - Usual length
  * @property {boolean} isOpen - Can be planned now
- * @property {string} hint - Why it cannot, empty when it can
+ * @property {string} hint - Why it cannot
  */
 
 export interface PlanOption {
@@ -315,7 +319,7 @@ export interface PlanOption {
 }
 
 /**
- * Academy templates for one junior, each open or shut with its reason
+ * Academy templates for one junior
  * @param {AcademyScope} scope - Visibility fragment
  * @param {string} juniorId - Junior identifier
  * @return {Promise<PlanOption[]>} - One option per template

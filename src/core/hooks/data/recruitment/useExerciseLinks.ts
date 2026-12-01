@@ -9,7 +9,7 @@ import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { EXERCISE_SETTINGS } from '@/declarations/configurations/settings'
 import { EXERCISE_COPY } from '@/declarations/recruitment/exerciseCopy'
-import type { ExerciseLinkView } from '@/types/recruitment'
+import type { ExerciseLinkView } from '@/types/organisation/recruitment'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
@@ -29,10 +29,10 @@ export interface ExerciseLinks {
 }
 
 /**
- * Drive the links of one candidate, status refreshed while the page is open
+ * Drive the links of one candidate
  * @param {string} candidateId - Candidate identifier
- * @param {boolean} [isEnabled] - Reads the links, false for an observer
- * @return {ExerciseLinks} - State and mutations
+ * @param {boolean} [isEnabled] - Reads the links
+ * @return {ExerciseLinks} - State & mutations
  */
 
 export const useExerciseLinks = (candidateId: string, isEnabled = true): ExerciseLinks => {

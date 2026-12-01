@@ -2,13 +2,13 @@ import { invalidInput } from '@/core/lib/errors'
 import { parseFormValues } from '@/core/lib/forms'
 import { readText } from '@/core/lib/forms/values'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { banIdentifier, liftBan } from '@/core/services/recruitment/BanService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { banIdentifier, liftBan } from '@/core/services/recruitment/candidates/BanService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { reachableSession } from '@/core/services/recruitment/reach'
-import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/FileJournal'
+import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/files/FileJournal'
 import { BAN_FIELDS } from '@/declarations/recruitment/banForm'
 import { HISTORY_COPY } from '@/declarations/recruitment/historyCopy'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.RecruitmentManage,
@@ -20,7 +20,7 @@ export const POST = createProtectedRoute({
 
     const discordId = readText(parsed.values, 'discordId') ?? ''
     const sessionId = readText(parsed.values, 'sessionId')
-    // The decision is taken on a session in reach
+    // Decision taken on reachable session
     if (sessionId) await reachableSession(sessionId, await scope())
 
     const ban = await banIdentifier({
@@ -60,7 +60,7 @@ export const DELETE = createProtectedRoute({
       summary: HISTORY_COPY.logUnbanned(ban.name ?? discordId),
     } as const
 
-    // On the session it was decided on, else alone
+    // On the session decided on
     if (ban.sessionId)
       await recordFileEvent({ ...event, file: JOURNAL_FILES.Recruitment, fileId: ban.sessionId })
     else await recordEvent(event)

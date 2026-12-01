@@ -1,7 +1,7 @@
 import { defineDomain } from '@/declarations/assistant/domains/types'
 import { GLOSSARY } from '@/declarations/assistant/help/glossary'
 
-// A question outranks the action words it quotes
+// Question beats quoted action
 const QUESTION_BOOST = 40
 
 /**

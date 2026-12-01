@@ -20,7 +20,7 @@ import { levelAllows } from '@/core/lib/pages'
 import { tintOf } from '@/core/lib/realtime/tint'
 import { PAGES_COPY } from '@/declarations/pages/copy'
 import { PAGE_VIEW_STYLES } from '@/declarations/ui/variants'
-import type { PageDetail, PageDocument } from '@/types/pages'
+import type { PageDetail, PageDocument } from '@/types/content/pages'
 import { cn } from '@/utils/classnames'
 
 export interface PageViewProps {
@@ -31,8 +31,8 @@ export interface PageViewProps {
 }
 
 /**
- * Page edited together: heading, shared block editor, presence and discussion
- * @param {PageViewProps} props - Page and signed-in member
+ * Page edited together
+ * @param {PageViewProps} props - Page & signed-in member
  * @return {JSX.Element}
  */
 

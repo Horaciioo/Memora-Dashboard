@@ -5,7 +5,7 @@ import type { JumbleBoardView, JumbleFace } from '@/composites/play/jumble/types
 import { PlayHud } from '@/composites/play/hud/PlayHud'
 import { JUMBLE_HUD_COPY } from '@/declarations/play'
 import { JUMBLE_BOARD } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 export interface JumbleHudProps {
   sessionId: string
@@ -18,8 +18,8 @@ export interface JumbleHudProps {
 }
 
 /**
- * Jumble HUD: round, clock, place, players
- * @param {JumbleHudProps} props - Board and table
+ * Jumble HUD round & clock
+ * @param {JumbleHudProps} props - Board & table
  * @return {JSX.Element}
  */
 
@@ -47,7 +47,7 @@ export const JumbleHud = ({
           {isReveal ? (
             <span className={JUMBLE_BOARD.clockTrack} />
           ) : (
-            // New round, new bar
+            // New round
             <JumbleClock
               key={board.round}
               startsAt={board.startsAt}

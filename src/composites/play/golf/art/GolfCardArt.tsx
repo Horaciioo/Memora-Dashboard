@@ -1,9 +1,9 @@
 import { GolfLinks } from '@/composites/play/golf/art/golfLinks'
-import type { GameArtFrame } from '@/declarations/play/artFrames'
-import { GOLF_BANNER } from '@/declarations/play/golf/banner'
+import type { GameArtFrame } from '@/declarations/play/art/artFrames'
+import { GOLF_BANNER } from '@/declarations/play/golf/look/banner'
 
 /**
- * Game card of Golf, the links at sunset with the shot traced in the sky
+ * Game card of Golf
  * @param {object} props - Frame
  * @return {JSX.Element}
  */

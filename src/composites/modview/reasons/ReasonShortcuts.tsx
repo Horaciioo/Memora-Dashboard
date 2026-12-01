@@ -2,9 +2,13 @@
 
 import { OptionTagWord } from '@/components/elements/forms/selects/OptionTagWord'
 import { useReasonChoices } from '@/composites/modview/reasons/useReasonChoices'
-import { REASON_COPY, REASON_LAST_COPY, REASON_SOURCES } from '@/declarations/modview/reasons'
+import {
+  REASON_COPY,
+  REASON_LAST_COPY,
+  REASON_SOURCES,
+} from '@/declarations/modview/actions/reasons'
 import { MODVIEW_REASONS } from '@/declarations/ui/variants'
-import type { ModReasonKind } from '@/types/modview'
+import type { ModReasonKind } from '@/types/live/actions'
 import { cn } from '@/utils/classnames'
 
 export interface ReasonShortcutsProps {
@@ -15,8 +19,8 @@ export interface ReasonShortcutsProps {
 }
 
 /**
- * Favorites and the last reason sent, one click from the field
- * @param {ReasonShortcutsProps} props - Sanction, value and pick handler
+ * Favorites & the last reason sent
+ * @param {ReasonShortcutsProps} props - Sanction
  * @return {JSX.Element}
  */
 

@@ -63,7 +63,7 @@ const availabilitySet: NexusHandler = async (context) => {
 }
 
 /**
- * Handlers of Memora and console reads
+ * Handlers of Memora & console reads
  * @type {Record<string, NexusHandler>}
  */
 

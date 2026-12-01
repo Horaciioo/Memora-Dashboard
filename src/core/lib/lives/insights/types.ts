@@ -21,7 +21,7 @@ export interface InsightAction {
 }
 
 /**
- * One viewer count read on the platform
+ * Viewer count read on platform
  * @typedef {Object} InsightSample
  */
 
@@ -72,7 +72,7 @@ export interface LiveInsights {
 }
 
 /**
- * Average of the lives before this one
+ * Average of lives before this one
  * @typedef {Object} LiveBaseline
  * @property {number} lives - Lives averaged
  * @property {number} actions - Gestures per live

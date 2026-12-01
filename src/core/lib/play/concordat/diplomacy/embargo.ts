@@ -1,6 +1,6 @@
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
 
 const { diplomacy } = CONCORDAT
 
@@ -8,7 +8,7 @@ const { diplomacy } = CONCORDAT
 const isLive = (state: ConcordatState, until: number): boolean => until === 0 || until > state.tick
 
 /**
- * A trade ban stands between two nations, whoever laid it
+ * Trade ban between two nations
  * @param {ConcordatState} state - Game
  * @param {number} first - Nation
  * @param {number} second - Nation
@@ -23,11 +23,11 @@ export const isEmbargoed = (state: ConcordatState, first: number, second: number
   )
 
 /**
- * Lay a ban, a longer one replaces a shorter one, zero seconds holds it until lifted
+ * Lay a ban
  * @param {ConcordatState} state - Game
  * @param {number} from - Nation refusing to trade
  * @param {number} to - Nation refused
- * @param {number} seconds - Length, zero for no end
+ * @param {number} seconds - Length
  * @return {void}
  */
 
@@ -61,7 +61,7 @@ export const liftEmbargo = (state: ConcordatState, from: number, to: number): vo
 }
 
 /**
- * Mark a nation that broke a treaty: weaker for a while, shunned by its former partner
+ * Mark nation that broke treaty
  * @param {ConcordatState} state - Game
  * @param {number} traitor - Nation
  * @param {number} victim - Nation betrayed
@@ -75,7 +75,7 @@ export const markTraitor = (state: ConcordatState, traitor: number, victim: numb
 }
 
 /**
- * A traitor mark still weighs on a nation
+ * Traitor mark weighs on nation
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Nation
  * @return {boolean} - Marked
@@ -85,7 +85,7 @@ export const isTraitor = (state: ConcordatState, playerId: number): boolean =>
   (state.traitors[playerId - 1] ?? 0) > state.tick
 
 /**
- * Drop the bans that ran out, a few times a second at most
+ * Drop the bans that ran out
  * @param {ConcordatState} state - Game
  * @return {void}
  */
@@ -101,7 +101,7 @@ export const runEmbargoes = (state: ConcordatState): void => {
 }
 
 /**
- * Why a nation cannot lay or lift a ban, null when it can
+ * Why nation cannot lay ban
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Nation
  * @param {number} other - Nation targeted

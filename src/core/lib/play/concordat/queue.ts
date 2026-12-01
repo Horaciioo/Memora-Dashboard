@@ -1,5 +1,5 @@
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent } from '@/types/concordat'
+import type { ConcordatIntent } from '@/types/games/concordat'
 
 const { sim } = CONCORDAT
 
@@ -29,7 +29,7 @@ export const createQueue = (): ConcordatQueue => ({
 })
 
 /**
- * Queue a command, a flood is refused
+ * Queue a command
  * @param {ConcordatQueue} queue - Queue
  * @param {ConcordatIntent} intent - Command
  * @param {number} now - Clock in ms
@@ -59,7 +59,7 @@ export const offerIntent = (
 }
 
 /**
- * Take every queued command, in arrival order
+ * Take every queued command
  * @param {ConcordatQueue} queue - Queue
  * @return {ConcordatIntent[]} - Commands
  */

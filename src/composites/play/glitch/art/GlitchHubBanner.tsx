@@ -5,11 +5,11 @@ import { PLAY_HUB } from '@/declarations/ui/variants'
 const ID = 'glitch-hub'
 const DUR = `${GLITCH_BANNER.cycle}s`
 const [FIRST, SECOND] = GLITCH_BANNER.frames.banner.scenes
-// Jolt moments across one loop, short and uneven
+// Jolt moments across one loop
 const JOLT_TIMES = '0;0.31;0.32;0.335;0.35;0.62;0.64;1'
 
 /**
- * Tube content, drawn once and reused by every torn band
+ * Tube content
  * @return {JSX.Element}
  */
 
@@ -38,7 +38,7 @@ const Picture = () => (
 )
 
 /**
- * Hub ground of Glitch: a VHS tube showing twin scenes, bands tearing sideways and the colours splitting
+ * Glitch VHS tube twin scenes
  * @return {JSX.Element}
  */
 

@@ -5,14 +5,14 @@ import { Section } from '@/components/structures/page/Section'
 import { HOME_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
 import { PERSONAL_COPY } from '@/declarations/personal/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { HOME_PLAN } from '@/declarations/ui/variants'
-import type { HomePlanned as PlannedEntry } from '@/types/personal'
+import type { HomePlanned as PlannedEntry } from '@/types/people/personal'
 import { cn } from '@/utils/classnames'
 import { formatClock, formatShortDay } from '@/utils/format/time/dates'
 import { startOfDay } from '@/utils/format/time/days'
 
-// Already started entries are ongoing, not dated in the past
+// Already started entries are ongoing
 const dayLabel = (iso: string): string =>
   new Date(iso) < startOfDay(new Date()) ? PERSONAL_COPY.plannedOngoing : formatShortDay(iso)
 
@@ -21,15 +21,15 @@ export interface HomePlannedProps {
 }
 
 /**
- * What the calendar plans next, one line after the other, the rest left to the calendar
- * @param {PlannedEntry[]} entries - Coming entries, one more than shown at most
+ * What the calendar plans next
+ * @param {PlannedEntry[]} entries - Coming entries
  * @return {JSX.Element}
  */
 
 export const HomePlanned = ({ entries }: HomePlannedProps) => {
   const shown = entries.slice(0, HOME_SETTINGS.plannedMax)
   const next = entries[HOME_SETTINGS.plannedMax]
-  // Same day, same small label above
+  // Same day
   const groups = shown.reduce<{ label: string; items: PlannedEntry[] }[]>((acc, entry) => {
     const label = dayLabel(entry.startsAt)
     const last = acc[acc.length - 1]

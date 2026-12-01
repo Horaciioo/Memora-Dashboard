@@ -1,7 +1,7 @@
 'use client'
 
 import { CopyValue } from '@/components/elements/actions/CopyValue'
-import { DetailGrid } from '@/components/structures/data/DetailGrid'
+import { DetailGrid } from '@/components/structures/data/lists/DetailGrid'
 import { RoleGlyph } from '@/composites/members/MemberBadges'
 import { AccountsSection } from '@/composites/preferences/AccountsSection'
 import type { AccountsSectionProps } from '@/composites/preferences/AccountsSection'
@@ -10,15 +10,15 @@ import { MEMBER_FIELD_COPY } from '@/declarations/members/copy'
 import { PREFERENCES_COPY } from '@/declarations/preferences/copy'
 import { FIELD_COPY } from '@/declarations/ui/copy'
 import { PREFERENCE_STYLES } from '@/declarations/ui/variants'
-import type { ProfileDetail } from '@/types/preferences'
+import type { ProfileDetail } from '@/types/people/preferences'
 
 export interface ConnectionsTabProps extends Omit<AccountsSectionProps, 'discord'> {
   profile: ProfileDetail
 }
 
 /**
- * Accounts: how Memora knows you, then the platforms linked to it
- * @param {ConnectionsTabProps} props - Profile and linked platforms
+ * Accounts how Memora knows you
+ * @param {ConnectionsTabProps} props - Profile & linked platforms
  * @return {JSX.Element}
  */
 

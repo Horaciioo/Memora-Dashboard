@@ -1,6 +1,7 @@
 'use client'
 
 import { InstallHint } from '@/composites/pwa/InstallHint'
+import { PushAsk } from '@/composites/pwa/PushAsk'
 import {
   useAppBadge,
   useInstallOffer,
@@ -15,7 +16,7 @@ export interface PwaHostProps {
 }
 
 /**
- * Installed application wiring: worker, updates, badge, network, install hint
+ * Installed app wiring
  * @param {boolean} isPushReady - Pushes configured on the server
  * @return {JSX.Element}
  */
@@ -31,6 +32,7 @@ export const PwaHost = ({ isPushReady }: PwaHostProps) => {
   return (
     <>
       <InstallHint />
+      {isPushReady && <PushAsk />}
     </>
   )
 }

@@ -54,7 +54,7 @@ export const SUSPENS_FEED_COPY = {
 } as const
 
 /**
- * Setup drawer of a new Suspens game
+ * New Suspens setup drawer
  * @type {Record<string, string>}
  */
 
@@ -104,13 +104,13 @@ export const SUSPENS_RULES_COPY = {
 export const SUSPENS_HUB = {
   ground: 'play-suspens',
   letters: ['S', 'U', 'S', 'P', 'E', 'N', 'S', 'A', 'B', 'C', 'T', 'L', 'M', 'R'],
-  // Seconds of one rise, and the gap between two letters
+  // Seconds of one rise
   rise: 14,
   gap: 1.2,
 } as const
 
 /**
- * Sound files of Suspens, borrowed from Bomb Party
+ * Sound files of Suspens
  * @type {Record<string, string>}
  */
 

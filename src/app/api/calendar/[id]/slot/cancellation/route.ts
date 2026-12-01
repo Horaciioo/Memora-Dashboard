@@ -3,7 +3,7 @@ import { createProtectedRoute } from '@/core/lib/http/route'
 import { assertSeriesInScope, cancelSlot } from '@/core/services/calendar/AnnualSlotService'
 import { getEntries } from '@/core/services/calendar/CalendarService'
 import { readCalendarScope } from '@/core/services/calendar/visibility'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.CalendarManage,

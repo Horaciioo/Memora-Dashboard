@@ -5,12 +5,12 @@ import { PLAY_HUB } from '@/declarations/ui/variants'
 const ID = 'bomb-hub'
 const { bomb, fuse, cycle, rays, stamps } = BOMB_PRINT.banner
 const DUR = `${cycle}s`
-// Burn, shake, blast and rebirth along one cycle
+// Burn
 const TIMES = { burnt: 0.84, shake: [0.82, 0.88], blast: [0.88, 0.95], back: 0.97 }
 const STAR = 'M0 -26L6 -6L26 0L6 6L0 26L-6 6L-26 0L-6 -6Z'
 
 /**
- * Hub ground of Bomb Party: a two-ink concert poster whose fuse burns down to a blast
+ * Bomb Party concert poster
  * @return {JSX.Element}
  */
 
@@ -40,7 +40,7 @@ export const BombHubBanner = () => (
       strokeDasharray="2 14"
       strokeLinecap="round"
     />
-    {/* Cord, shortened from its loose end */}
+    {/* Cord */}
     <path
       d={fuse}
       pathLength="1000"
@@ -96,7 +96,7 @@ export const BombHubBanner = () => (
       <BombBody id={ID} {...bomb} />
     </g>
 
-    {/* Spark riding the cord towards the cap */}
+    {/* Spark rides cord to cap */}
     <g>
       <animateMotion
         dur={DUR}
@@ -127,7 +127,7 @@ export const BombHubBanner = () => (
       </path>
     </g>
 
-    {/* Blast: a printed shockwave */}
+    {/* Blast printed shockwave */}
     <circle
       cx={bomb.x}
       cy={bomb.y}

@@ -3,14 +3,14 @@
 import { useEffect, useRef } from 'react'
 
 import type { CroquisBoardView } from '@/composites/play/croquis/types'
-import { playSound, preloadSounds } from '@/core/lib/play/sounds'
+import { playSound, preloadSounds } from '@/core/lib/play/visuals/sounds'
 import { playLevelOf } from '@/core/store/play/playSound'
 import { CROQUIS_SOUNDS } from '@/declarations/play'
 import type { CroquisSoundName } from '@/declarations/play'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * Sound of what changed between two boards
+ * Sound of board changes
  * @param {CroquisBoardView} before - Previous board
  * @param {CroquisBoardView} board - Current board
  * @param {string} viewerId - Reader
@@ -38,7 +38,7 @@ const soundOf = (
 }
 
 /**
- * Play the sounds of a Croquis game as the board moves
+ * Croquis sounds per move
  * @param {CroquisBoardView} board - Latest board
  * @param {string} viewerId - Reader
  * @return {void}

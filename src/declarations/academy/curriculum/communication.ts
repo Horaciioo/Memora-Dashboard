@@ -2,7 +2,7 @@ import { FunctionNames } from '@/declarations/reference/fixed'
 import type { Course } from '@/declarations/academy/curriculum/types'
 
 /**
- * Communication and posture course
+ * Communication & posture course
  * @type {Course}
  */
 

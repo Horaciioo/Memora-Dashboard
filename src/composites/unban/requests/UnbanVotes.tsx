@@ -6,19 +6,19 @@ import { Section } from '@/components/structures/page/Section'
 import { Button } from '@/components/elements/actions/Button'
 import { UNBAN_DESK_STYLES } from '@/declarations/ui/variants'
 import { UNBAN_COPY } from '@/declarations/unban/copy'
-import type { UnbanVoteSummary } from '@/types/unban'
+import type { UnbanVoteSummary } from '@/types/live/unban'
 
 export interface UnbanVotesProps {
   votes: UnbanVoteSummary
   isSaving: boolean
   onVote: (choice: 'FOR' | 'AGAINST') => void
-  // Decision buttons of the lead, under the opinions
+  // Decision buttons of the lead
   footer?: ReactNode
 }
 
 /**
- * Pour / Contre of the moderators, the one who decides only sees how many voted
- * @param {UnbanVotesProps} props - Votes and the vote writer
+ * Pour / Contre of the moderators
+ * @param {UnbanVotesProps} props - Votes & the vote writer
  * @return {JSX.Element | null}
  */
 

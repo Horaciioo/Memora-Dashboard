@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/elements/actions/Button'
 import { TermInput } from '@/composites/moderation/offense/TermInput'
-import { PHRASE_SEPARATOR, addTerms } from '@/core/lib/modview/terms'
+import { PHRASE_SEPARATOR, addTerms } from '@/core/lib/modview/moderation/terms'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { SANCTION_COPY } from '@/declarations/sanctions/copy'
 import { DETECTION_PANEL } from '@/declarations/ui/variants'
@@ -19,8 +19,8 @@ export interface PhraseListProps {
 }
 
 /**
- * Chat lines to moderate or to leave
- * @param {PhraseListProps} props - Lines and handler
+ * Chat lines to moderate
+ * @param {PhraseListProps} props - Lines & handler
  * @return {JSX.Element}
  */
 

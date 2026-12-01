@@ -14,14 +14,14 @@ import { useNotificationFeed } from '@/core/hooks/data/system/useNotificationFee
 import { NOTIFICATION_SETTINGS } from '@/declarations/configurations/settings'
 import { NOTIFICATION_COPY } from '@/declarations/notifications/copy'
 import { NOTIFICATION_STYLES } from '@/declarations/ui/variants'
-import type { NotificationFeed } from '@/types/notifications'
+import type { NotificationFeed } from '@/types/content/notifications'
 
 export interface NotificationsBoardProps {
   feed: NotificationFeed
 }
 
 /**
- * Full listing of what reached the signed-in member
+ * Full listing for member
  * @param {NotificationFeed} feed - Feed resolved server-side
  * @return {JSX.Element}
  */
@@ -32,7 +32,7 @@ export const NotificationsBoard = ({ feed }: NotificationsBoardProps) => {
   const [onlyUnread, setOnlyUnread] = useState(false)
   const [requestedPage, setRequestedPage] = useState(1)
 
-  // Landing here is seeing everything, rows keep their mark for this visit only
+  // Landing here is seeing everything
   useEffect(() => {
     if (feed.unread === 0) return
 
@@ -43,13 +43,13 @@ export const NotificationsBoard = ({ feed }: NotificationsBoardProps) => {
 
   const matching = onlyUnread ? entries.filter((entry) => !entry.isRead) : entries
   const listSize = NOTIFICATION_SETTINGS.listSize
-  // One page past the loaded rows while older ones wait on the server
+  // Page past loaded rows waits server
   const loadedPages = Math.max(1, Math.ceil(matching.length / listSize))
   const totalPages = loadedPages + (hasMore ? 1 : 0)
   const page = Math.min(requestedPage, totalPages)
   const shown = matching.slice((page - 1) * listSize, page * listSize)
 
-  // Reaching past the loaded rows fetches the next batch
+  // Past loaded rows fetches next batch
   const goTo = (next: number) => {
     if (next > loadedPages && hasMore) loadMore()
     setRequestedPage(next)

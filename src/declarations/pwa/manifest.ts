@@ -1,7 +1,7 @@
 import { ROUTES } from '@/declarations/navigation'
-import { APP_ENVIRONMENT } from '@/declarations/system/environments'
+import { APP_ENVIRONMENT } from '@/declarations/system/infrastructure/environments'
 
-// Dev wears a black and white logo, told apart from the real app
+// Dev wears a black & white logo
 const ICONS_DIR = APP_ENVIRONMENT === 'dev' ? '/icons/dev' : '/icons'
 
 /**
@@ -19,7 +19,7 @@ export const MANIFEST_PATH = '/manifest.webmanifest'
 export const PWA_ICONS = {
   small: `${ICONS_DIR}/icon-192.png`,
   large: `${ICONS_DIR}/icon-512.png`,
-  // White glyph, tinted by the system
+  // White glyph
   badge: '/icons/badge-96.png',
 } as const
 
@@ -31,7 +31,7 @@ export const PWA_ICONS = {
 export const PWA_ICON_SIZES = { small: 192, large: 512 } as const
 
 /**
- * Pages offered on a long press of the home screen icon
+ * Pages on long press
  * @type {readonly string[]}
  */
 

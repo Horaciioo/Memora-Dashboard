@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { publishLive } from '@/core/lib/lives/bus'
+import { publishLive } from '@/core/lib/lives/chat/bus'
 import { logger } from '@/core/lib/logger'
 import { queuePushes } from '@/core/services/push'
 import { NOTIFICATION_TOPICS } from '@/declarations/notifications/topics'
@@ -12,9 +12,9 @@ import { LEAVE_PROOF_KINDS, NOTIFICATION_KINDS } from '@/utils/constants/notific
 import type { NotificationKindName } from '@/utils/constants/notifications'
 import { toEntry } from '@/core/lib/notifications/entry'
 import { stillUnread } from '@/core/lib/notifications/expiry'
-import type { NotificationEntry, NotificationFeed } from '@/types/notifications'
+import type { NotificationEntry, NotificationFeed } from '@/types/content/notifications'
 import type { Prisma } from '@prisma/client'
-import type { MentionMark } from '@/types/mentions'
+import type { MentionMark } from '@/types/people/mentions'
 import { readMentions } from '@/utils/format/chat/mentions'
 
 /**
@@ -26,7 +26,7 @@ import { readMentions } from '@/utils/format/chat/mentions'
  * @property {NotificationTargetName} [target] - Kind of record it points at
  * @property {string} [targetId] - Record identifier
  * @property {string} [subject] - Title of that record
- * @property {boolean} [once] - Stays silent while an identical one is unread
+ * @property {boolean} [once] - Silent while identical unread
  */
 
 export interface NotificationInput {
@@ -53,7 +53,7 @@ export const notify = async (input: NotificationInput): Promise<void> => {
 
   if (recipients.length === 0) return
 
-  // Members on approved leave get no ping, the row waits for their recap
+  // Approved leave gets no ping
   let onLeave = new Set<string>()
   if (!LEAVE_PROOF_KINDS.includes(input.kind)) {
     const away = await prisma.absence.findMany({
@@ -64,7 +64,7 @@ export const notify = async (input: NotificationInput): Promise<void> => {
   }
 
   /*
-   * An edit fires as often as it is saved. Under the once flag
+   * Edit fires per save
    */
 
   if (input.once) {
@@ -103,7 +103,7 @@ export const notify = async (input: NotificationInput): Promise<void> => {
 }
 
 /**
- * Hand fresh rows to open pages and devices, a lost push never fails the write that raised it
+ * Fresh rows to open pages
  * @param {Prisma.NotificationGetPayload<object>[]} rows - Rows just written
  * @param {string | null} actorId - Who caused them
  * @return {Promise<void>} - Pushed
@@ -129,14 +129,14 @@ const pushNotifications = async (
     )
   )
 
-  // Phones and closed tabs hear it through their push service
+  // Phones hear via push
   await queuePushes(rows.map((row) => row.id)).catch((error: unknown) =>
     logger.warn('[push] queueing failed', error)
   )
 }
 
 /**
- * Raise a mention for every member named in a body
+ * Raise mention for members in body
  * @param {string | null | undefined} body - Written text
  * @param {Omit<NotificationInput, 'kind' | 'recipients'>} input - Where the mention sits
  * @param {(ids: string[]) => Promise<string[]>} [allow] - Keeps who may read the record
@@ -183,11 +183,11 @@ export const countUnread = (accountId: string): Promise<number> =>
   prisma.notification.count({ where: { recipientId: accountId, ...stillUnread() } })
 
 /**
- * Read one page of notifications and its badge in a single round trip
+ * Notifications page & badge
  * @param {string} accountId - Account identifier
  * @param {number} [take] - Entry count
- * @param {string} [before] - Identifier of the last entry already held, the page follows it
- * @return {Promise<NotificationFeed>} - Entries, unopened count and whether more wait
+ * @param {string} [before] - Identifier of last held entry
+ * @return {Promise<NotificationFeed>} - Entries
  */
 
 export const readNotifications = async (
@@ -200,7 +200,7 @@ export const readNotifications = async (
       where: { recipientId: accountId },
       include: { actor: { select: { displayName: true, avatarUrl: true } } },
       orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-      // One more than asked tells whether another page waits
+      // Waiting page after asked
       take: take + 1,
       ...(before ? { cursor: { id: before }, skip: 1 } : {}),
     }),
@@ -225,7 +225,7 @@ export const markRead = async (id: string, accountId: string): Promise<void> => 
 }
 
 /**
- * Turn an opened notification back into an unread one
+ * Opened notification back unread
  * @param {string} id - Notification identifier
  * @param {string} accountId - Account identifier
  * @return {Promise<void>} - Marked
@@ -239,10 +239,10 @@ export const markUnread = async (id: string, accountId: string): Promise<void> =
 }
 
 /**
- * Mentions of a member not yet seen, on one kind of record or on any
+ * Mentions of unseen member
  * @param {string} accountId - Account identifier
  * @param {NotificationTargetName} [target] - Kind of record
- * @return {Promise<NotificationEntry[]>} - Unopened mentions, newest first
+ * @return {Promise<NotificationEntry[]>} - Unopened mentions
  */
 
 export const unreadMentions = async (
@@ -264,9 +264,9 @@ export const unreadMentions = async (
 }
 
 /**
- * Reports of closed lives the member has not opened yet
+ * Reports of closed lives unopened
  * @param {string} accountId - Member
- * @return {Promise<NotificationEntry[]>} - Unopened report alerts, newest first
+ * @return {Promise<NotificationEntry[]>} - Unopened report alerts
  */
 
 export const unreadReports = async (accountId: string): Promise<NotificationEntry[]> => {
@@ -285,7 +285,7 @@ export const unreadReports = async (accountId: string): Promise<NotificationEntr
 }
 
 /**
- * Mark the report alert of one live as seen, the report being open
+ * Mark report alert of live seen
  * @param {string} accountId - Member
  * @param {string} liveId - Live whose report is open
  * @return {Promise<void>} - Marked
@@ -305,11 +305,11 @@ export const markReportRead = async (accountId: string, liveId: string): Promise
 }
 
 /**
- * Take the mentions of one record, the record being open
+ * Take the mentions of one record
  * @param {string} accountId - Account identifier
  * @param {NotificationTargetName} target - Kind of record
  * @param {string} targetId - Record identifier
- * @return {Promise<MentionMark[]>} - Mentions that were unseen, now marked as seen
+ * @return {Promise<MentionMark[]>} - Mentions that were unseen
  */
 
 export const takeMentionMarks = async (

@@ -1,13 +1,13 @@
 import { seaPath } from '@/core/lib/play/concordat/navy/path'
 import { sailRoute, warRoute } from '@/core/lib/play/concordat/navy/route'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent, ConcordatState } from '@/types/concordat'
-import { ConcordatShipKinds } from '@/utils/constants/concordat'
+import type { ConcordatIntent, ConcordatState } from '@/types/games/concordat'
+import { ConcordatShipKinds } from '@/utils/constants/games/concordat'
 
 const { navy } = CONCORDAT
 
 /**
- * Buy a warship: it leaves the nearest own coast and sails to the aimed sea tile
+ * Buy warship sails to aimed tile
  * @param {ConcordatState} state - Game
  * @param {Extract<ConcordatIntent, { kind: 'buildShip' }>} intent - Order
  * @return {void}
@@ -59,7 +59,7 @@ export const moveShip = (
 }
 
 /**
- * Load troops on a transport and let it sail
+ * Load troops on transport
  * @param {ConcordatState} state - Game
  * @param {Extract<ConcordatIntent, { kind: 'sail' }>} intent - Order
  * @return {void}

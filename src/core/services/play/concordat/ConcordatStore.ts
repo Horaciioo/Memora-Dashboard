@@ -5,13 +5,13 @@ import { promisify } from 'node:util'
 
 import { prisma } from '@/core/lib/db'
 import type { ConcordatSnapshot } from '@/core/lib/play/concordat'
-import type { ConcordatEvent } from '@/types/concordat'
-import { ConcordatBotLevels } from '@/utils/constants/concordat'
-import type { ConcordatBotLevelName } from '@/utils/constants/concordat'
-import { PlayBotKinds, PlayStatuses } from '@/utils/constants/play'
-import type { PlayBotKindName } from '@/utils/constants/play'
+import type { ConcordatEvent } from '@/types/games/concordat'
+import { ConcordatBotLevels } from '@/utils/constants/games/concordat'
+import type { ConcordatBotLevelName } from '@/utils/constants/games/concordat'
+import { PlayBotKinds, PlayStatuses } from '@/utils/constants/games/play'
+import type { PlayBotKindName } from '@/utils/constants/games/play'
 
-// Sharpness of a bot by its account level
+// Bot sharpness by account level
 const LEVEL_OF_KIND: Record<PlayBotKindName, ConcordatBotLevelName> = {
   [PlayBotKinds.Easy]: ConcordatBotLevels.Recruit,
   [PlayBotKinds.Medium]: ConcordatBotLevels.Strategist,
@@ -20,7 +20,7 @@ const LEVEL_OF_KIND: Record<PlayBotKindName, ConcordatBotLevelName> = {
 
 const deflateLater = promisify(deflate)
 
-// Heartbeat older than this means the owner is gone
+// Heartbeat older than this means gone
 const OWNER_TIMEOUT_MS = 30_000
 
 /**
@@ -41,7 +41,7 @@ export interface ConcordatNewGame {
 }
 
 /**
- * Snapshot bytes, deflated JSON
+ * Snapshot bytes
  * @param {ConcordatSnapshot} snapshot - Snapshot
  * @return {Uint8Array} - Bytes
  */
@@ -50,7 +50,7 @@ export const packSnapshot = (snapshot: ConcordatSnapshot): Uint8Array<ArrayBuffe
   new Uint8Array(deflateSync(Buffer.from(JSON.stringify(snapshot))))
 
 /**
- * Snapshot bytes deflated off the event loop, so a tick never waits for it
+ * Snapshot bytes deflated off loop
  * @param {ConcordatSnapshot} snapshot - Snapshot
  * @return {Promise<Uint8Array<ArrayBuffer>>} - Bytes
  */
@@ -70,7 +70,7 @@ export const unpackSnapshot = (bytes: Uint8Array): ConcordatSnapshot =>
   JSON.parse(inflateSync(bytes).toString()) as ConcordatSnapshot
 
 /**
- * Write the rows of a new game
+ * Write rows of new game
  * @param {ConcordatNewGame} game - New game
  * @param {string} ownerId - Process that runs it
  * @return {Promise<void>} - Written
@@ -114,7 +114,7 @@ export const loadGameRow = (sessionId: string) =>
   prisma.concordatGame.findUnique({ where: { sessionId } })
 
 /**
- * Take or renew the game, refused while another process keeps it
+ * Take or renew the game
  * @param {string} sessionId - Game
  * @param {string} ownerId - Process
  * @return {Promise<boolean>} - Owned
@@ -138,7 +138,7 @@ export const claimGame = async (sessionId: string, ownerId: string): Promise<boo
 }
 
 /**
- * Game still running on the Play side
+ * Game still running on Play
  * @param {string} sessionId - Game
  * @return {Promise<boolean>} - Running
  */
@@ -153,7 +153,7 @@ export const isSessionRunning = async (sessionId: string): Promise<boolean> => {
 }
 
 /**
- * Keep the latest snapshot, refused once another process owns the game
+ * Keep the latest snapshot
  * @param {Object} input - Snapshot input
  * @param {string} input.sessionId - Game
  * @param {string} input.ownerId - Process
@@ -208,7 +208,7 @@ export const saveEventRows = async (sessionId: string, events: ConcordatEvent[])
 }
 
 /**
- * Final ranks and scores of a game
+ * Final ranks & scores of a game
  * @param {string} sessionId - Game
  * @param {{ accountId: string; rank: number; score: number }[]} results - Results
  * @return {Promise<void>} - Written
@@ -233,7 +233,7 @@ export const saveResultRows = async (
 }
 
 /**
- * Level of each bot account among these
+ * Level of bot accounts here
  * @param {string[]} accountIds - Seated accounts
  * @return {Promise<Map<string, ConcordatBotLevelName>>} - Level per bot account
  */

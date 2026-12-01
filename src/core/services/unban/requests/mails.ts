@@ -5,7 +5,7 @@ import { prisma } from '@/core/lib/db'
 import { contestPath } from '@/core/lib/unban/slug'
 import { noteSkippedMail, sendMail } from '@/core/services/mail/MailService'
 import { MAIL_CONFIG } from '@/declarations/mail/config'
-import type { MailKindName } from '@/utils/constants/mail'
+import type { MailKindName } from '@/utils/constants/platform/mail'
 import type { UnbanRequest } from '@prisma/client'
 
 /**
@@ -19,10 +19,10 @@ export type MailedRequest = Pick<
 >
 
 /**
- * Tell the requester where their request stands, never throws and never waits for the provider
+ * Tell requester where it stands
  * @param {MailKindName} kind - Mail to send
  * @param {MailedRequest} request - Request concerned
- * @param {string | null} [note] - Message of the team, for a decision
+ * @param {string | null} [note] - Message of the team
  * @return {void} - Sent in the background
  */
 
@@ -58,7 +58,7 @@ export const mailRequester = (
 
       await sendMail({ ...input, to })
     } catch {
-      // The request never depends on its mail
+      // Request never depends on mail
     }
   })()
 }

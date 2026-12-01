@@ -1,5 +1,5 @@
 /**
- * Header that tells the journal a gesture came from Memora
+ * Header marking Memora gesture
  * @type {string}
  */
 

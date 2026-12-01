@@ -8,16 +8,16 @@ import { AvailabilityPicker } from '@/composites/shell/account/AvailabilityPicke
 import { useOutsideDismiss } from '@/core/hooks/interaction/layout/overlay/useOutsideDismiss'
 import { availabilityOf } from '@/declarations/system/availability'
 import { AVAILABILITY_PICKER as STYLES } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import { cn } from '@/utils/classnames'
 import { FLYOUT_WIDTH, flyoutPosition } from '@/utils/flyout'
 
-// Pause before the side menu leaves, so the pointer can cross the gap
+// Pause before the side menu leaves
 const LEAVE_DELAY_MS = 160
 
 /**
- * Current status on one row with a caret, the choices opening beside it like Discord
+ * Current status row caret
  * @param {Object} props - Menu
  * @param {string} [props.rowClassName] - Row style
  * @param {string} [props.optionClassName] - Choice style

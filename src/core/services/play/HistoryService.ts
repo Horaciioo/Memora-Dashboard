@@ -1,11 +1,11 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { engineOf } from '@/core/services/play/PlaySessionService'
+import { engineOf } from '@/core/services/play/room/PlaySessionService'
 import { PLAY_SETTINGS, pickHistoryFact } from '@/declarations/play'
-import type { PlayHistoryPage } from '@/types/play'
-import { PlayStatuses } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayHistoryPage } from '@/types/games/play/history'
+import { PlayStatuses } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
 
 interface PlayHistoryQuery {
@@ -15,9 +15,9 @@ interface PlayHistoryQuery {
 }
 
 /**
- * Games the player finished, newest first, one page at a time
+ * Games the player finished
  * @param {string} accountId - Player
- * @param {PlayHistoryQuery} [options] - Game filter, resume point and page size
+ * @param {PlayHistoryQuery} [options] - Game filter
  * @return {Promise<PlayHistoryPage>} - Page of history
  */
 

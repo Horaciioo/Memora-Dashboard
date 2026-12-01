@@ -1,10 +1,10 @@
 import type { Prisma } from '@prisma/client'
 
-import { clampToRange, readBodyInteger } from '@/core/lib/play/parse'
+import { clampToRange, readBodyInteger } from '@/core/lib/play/words/parse'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
 
 /**
- * Host choices of a Stop & Go race
+ * Stop & Go host choices
  * @typedef {Object} StopGoGameSettings
  * @property {number} target - Distance to reach
  * @property {number} turnSeconds - Clock of a turn
@@ -29,7 +29,7 @@ export const stopGoDefaults = (): StopGoGameSettings => ({
 })
 
 /**
- * Stored settings, typed
+ * Stored settings
  * @param {Prisma.JsonValue} stored - Stored settings
  * @return {StopGoGameSettings} - Settings
  */

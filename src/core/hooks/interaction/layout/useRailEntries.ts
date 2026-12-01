@@ -1,21 +1,21 @@
 'use client'
 
 import { visibleNavGroups } from '@/declarations/navigation'
-import { FAVORITE_COPY } from '@/declarations/ui/favorites'
+import { FAVORITE_COPY } from '@/declarations/ui/glyphs/favorites'
 import { useFeatures } from '@/managers/front-end/FeaturesManager'
 import { useTour } from '@/managers/front-end/TourManager'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
-import type { ViewContext } from '@/types/access'
+import type { ViewContext } from '@/types/people/access'
 
 /**
- * Shortcuts and groups the rail and the phone sheet both draw
+ * Shortcuts & groups for rail
  * @param {ViewContext} viewContext - View resolved server-side
  * @return {{ shortcuts: ShortcutEntry[], groups: ReturnType<typeof visibleNavGroups> }} - Entries on screen
  */
 
 export const useRailEntries = (viewContext: ViewContext) => {
   const { can, session } = useAuthContext()
-  // The first visit shows pages as it explains them
+  // First visit shows pages as explained
   const { isUnlocked } = useTour()
   const { isPathOpen } = useFeatures()
 

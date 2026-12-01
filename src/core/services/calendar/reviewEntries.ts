@@ -1,15 +1,15 @@
 import 'server-only'
 
-import { DECLARED_DAYS_BEFORE, isReviewOpen } from '@/core/lib/academy/reviewTemplates'
+import { DECLARED_DAYS_BEFORE, isReviewOpen } from '@/core/lib/academy/training/reviewTemplates'
 import { prisma } from '@/core/lib/db'
-import { AcademyJuniorStatuses, AcademySessionStatuses } from '@/utils/constants/hierarchy'
-import type { AcademyStageName, ReviewStatusName } from '@/utils/constants/hierarchy'
-import { CalendarKinds, EventPurposes } from '@/utils/constants/workflow'
-import type { EventPurposeName } from '@/utils/constants/workflow'
+import { AcademyJuniorStatuses, AcademySessionStatuses } from '@/utils/constants/training/academy'
+import type { AcademyStageName, ReviewStatusName } from '@/utils/constants/access/hierarchy'
+import { CalendarKinds, EventPurposes } from '@/utils/constants/organisation/calendar'
+import type { EventPurposeName } from '@/utils/constants/organisation/workflow'
 import { DAY_MS } from '@/utils/constants/time'
 
 /**
- * Declare the check-ins of the periods about to end, one week ahead, for the referents and responsables
+ * Declare check-ins of ending periods
  * @return {Promise<void>} - Entries created where missing
  */
 
@@ -68,7 +68,7 @@ export const openDueReviews = async (): Promise<void> => {
       await prisma.calendarEvent.create({
         data: {
           title: `${template.name} - ${junior.account.displayName}`,
-          // A period: the week before the end of the junior's period, when the check-in is declared
+          // Period week before junior period end
           kind: CalendarKinds.Period,
           allDay: true,
           templateId: template.id,

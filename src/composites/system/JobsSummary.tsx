@@ -1,5 +1,5 @@
 import { Status } from '@/components/elements/display/Status'
-import type { QueueReport } from '@/core/services/system/QueueReportService'
+import type { QueueReport } from '@/core/services/system/monitoring/QueueReportService'
 import { CONSOLE_COPY } from '@/declarations/system/monitoring/console'
 import { CONSOLE_BLOCK } from '@/declarations/ui/blocks'
 import { formatDayTime } from '@/utils/format/time/dates'
@@ -9,7 +9,7 @@ export interface JobsSummaryProps {
 }
 
 /**
- * One line per job: last run and failures
+ * Job line last run
  * @param {QueueReport} report - Queue report
  * @return {JSX.Element}
  */

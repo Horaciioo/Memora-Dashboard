@@ -4,10 +4,10 @@ import { prisma } from '@/core/lib/db'
 import { bombSettingsOf, isTableOver } from '@/core/lib/play/bomb'
 import { BOMB_SETTINGS } from '@/declarations/play'
 import type { BombMissReason } from '@/declarations/play'
-import type { EngineSession } from '@/types/play'
+import type { EngineSession } from '@/types/games/play/engine'
 
 /**
- * Boards of a Bomb Party game read once, the fuse kept secret
+ * Bomb Party boards read once
  * @param {EngineSession} session - Game
  * @return {Promise<(viewerId: string) => object>} - Board of each reader
  */
@@ -70,7 +70,7 @@ export const bombBoards = async (session: EngineSession) => {
 }
 
 /**
- * Board of a Bomb Party game for one reader
+ * Bomb Party board for one reader
  * @param {EngineSession} session - Game
  * @param {string} viewerId - Reader
  * @return {Promise<object>} - Board

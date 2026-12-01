@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_BOX } from '@/declarations/ui/variants'
 
 export interface PlayBoxSummaryProps {
@@ -8,14 +8,14 @@ export interface PlayBoxSummaryProps {
   note?: string
   label: string
   showExpandIcon?: boolean
-  // Faces or marks shown before the opener
+  // Faces or marks before opener
   aside?: ReactNode
   onOpen: () => void
 }
 
 /**
- * Folded box: the whole box opens it
- * @param {PlayBoxSummaryProps} props - Title, note, aside and opener
+ * Folded box opens whole
+ * @param {PlayBoxSummaryProps} props - Title
  * @return {JSX.Element}
  */
 

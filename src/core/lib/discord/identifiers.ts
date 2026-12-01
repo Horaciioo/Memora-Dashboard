@@ -1,9 +1,9 @@
 import { DISCORD_ID_KIND_REGISTRY, identifierToken } from '@/declarations/discord/registries'
-import type { DiscordIdentifierView } from '@/types/discord'
-import { DiscordIdKinds } from '@/utils/constants/discord'
-import type { MentionEntry } from '@/utils/format/discord'
+import type { DiscordIdentifierView } from '@/types/content/discord'
+import { DiscordIdKinds } from '@/utils/constants/platform/discord'
+import type { MentionEntry } from '@/utils/format/domains/discord'
 
-// Any token Discord turns into a name
+// Any token Discord turns into name
 const TOKEN_PATTERN = /<@&\d+>|<@!?\d+>|<#\d+>/g
 
 /**
@@ -18,7 +18,7 @@ const displayOf = (identifier: DiscordIdentifierView): string =>
 /**
  * Mentions the stored identifiers answer to
  * @param {DiscordIdentifierView[]} identifiers - Stored identifiers
- * @return {MentionEntry[]} - Token and name pairs
+ * @return {MentionEntry[]} - Token & name pairs
  */
 
 export const identifierEntries = (identifiers: DiscordIdentifierView[]): MentionEntry[] =>
@@ -29,7 +29,7 @@ export const identifierEntries = (identifiers: DiscordIdentifierView[]): Mention
   })
 
 /**
- * Token of the waiting role of one creator
+ * Token of waiting role per creator
  * @param {DiscordIdentifierView[]} identifiers - Stored identifiers
  * @param {string} youtuberId - Creator identifier
  * @return {string | null} - Role token
@@ -48,10 +48,10 @@ export const waitingRoleToken = (
 }
 
 /**
- * Tokens of a text no stored identifier answers to
+ * Tokens of text no identifier answers
  * @param {string} text - Text as typed
  * @param {MentionEntry[]} entries - Known mentions
- * @return {string[]} - Unknown tokens, once each
+ * @return {string[]} - Unknown tokens
  */
 
 export const unknownTokens = (text: string, entries: MentionEntry[]): string[] => {

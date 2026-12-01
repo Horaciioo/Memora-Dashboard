@@ -1,11 +1,11 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { readTarget } from '@/app/api/sanctions/target'
 import { instantiatePanel, readPanel } from '@/core/services/sanctions/SanctionService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { assertInScope } from '@/core/services/auth/ScopeService'
 import { SANCTION_PARAMS } from '@/declarations/sanctions/params'
 import { SANCTION_PANEL_REGISTRY } from '@/declarations/sanctions/registries'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: [Permissions.SanctionRead, Permissions.SanctionDiscordRead],

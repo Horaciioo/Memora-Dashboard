@@ -2,17 +2,17 @@
 
 import { Button } from '@/components/elements/actions/Button'
 import { PlayMenuKey } from '@/composites/play/session/PlayMenuKey'
-import { PlayVolumeKey } from '@/composites/play/session/PlayVolumeKey'
+import { PlayVolumeKey } from '@/composites/play/session/sound/PlayVolumeKey'
 import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
 import { usePlayStageStore } from '@/core/store/play/playStage'
 import { PLAY_HUB_COPY } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BAC_SESSION } from '@/declarations/ui/variants'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
 /**
- * Menu key, sound key, full screen key, and the chat key once the table fills the screen
+ * Menu key
  * @param {Object} props - Game
  * @param {PlayGameName} props.game - Game played
  * @param {string} props.sessionId - Session id
@@ -42,7 +42,7 @@ export const PlayStageKeys = ({
   const isMobile = useIsMobileShell()
   const FullscreenIcon = isScreen ? ICONS.playWindowed : ICONS.playFullscreen
   const ChatIcon = ICONS.playChat
-  // Phone: the gear holds them
+  // Phone gear holds them
   if (isMobile) return null
 
   return (

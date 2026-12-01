@@ -10,10 +10,10 @@ import { MANAGEMENT_SETTINGS } from '@/declarations/configurations/settings'
 import type { ManagedSocials } from '@/types/management'
 
 /**
- * Read the profiles declared in the perimeter
+ * Read declared profiles in perimeter
  * @param {AccessScope} scope - Perimeter
  * @param {boolean} isAdmin - Viewer sits at admin level
- * @return {Promise<ManagedSocials>} - Profiles and the networks they live on
+ * @return {Promise<ManagedSocials>} - Profiles & the networks they live on
  */
 
 export const listManagedSocials = async (

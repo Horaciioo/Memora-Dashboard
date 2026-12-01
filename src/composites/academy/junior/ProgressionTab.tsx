@@ -7,21 +7,21 @@ import { JuniorAbsences } from '@/composites/academy/junior/JuniorAbsences'
 import { useJuniorState } from '@/composites/academy/junior/JuniorFileContext'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { GUIDE_BEACONS } from '@/declarations/academy/guides'
-import { BEACON_ATTRIBUTE } from '@/declarations/ui/beacons'
+import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 import { SECTION_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { TrainingStatuses } from '@/utils/constants/hierarchy'
+import { TrainingStatuses } from '@/utils/constants/training/courses'
 import { formatDay } from '@/utils/format/time/dates'
 
 /**
- * Progression of the junior: finished courses and absences
+ * Junior progression courses
  * @return {JSX.Element}
  */
 
 export const ProgressionTab = () => {
   const { file, can, courses } = useJuniorState()
   const done = courses.filter((course) => course.status === TrainingStatuses.Done)
-  // Trainings with no course behind them are ticked by a responsable
+  // Trainings ticked by responsable
   const manual = file.junior.trainings.filter((training) => training.exercises === null)
 
   return (
@@ -30,7 +30,7 @@ export const ProgressionTab = () => {
         <div className="flex flex-col gap-10">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <DoneCourses courses={done} />
-            {/* The junior reads theirs on the Absences page */}
+            {/* Junior reads theirs on Absences */}
             {file.junior.accountId !== can.viewerId && (
               <div className="lg:col-span-2">
                 <JuniorAbsences />

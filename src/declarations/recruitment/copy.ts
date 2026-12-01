@@ -1,5 +1,5 @@
 import { DATE_COPY } from '@/declarations/ui/dates'
-import type { CandidateSort } from '@/core/lib/recruitment/candidateList'
+import type { CandidateSort } from '@/core/lib/recruitment/candidates/candidateList'
 
 /**
  * Copy of the recruitment space
@@ -225,17 +225,17 @@ export const CANDIDATE_SORT_ICONS: Record<CandidateSort, string> = {
 }
 
 /**
- * Wording of the toast naming a session
+ * Session toast wording
  * @type {{ label: string, gender: 'feminine' }}
  */
 
 export const RECRUITMENT_ENTITY = { label: 'Session', gender: 'feminine' } as const
 
-// Where the stored waiting role slips in
+// Stored waiting role slips in
 export const WAITING_ROLE_PLACEHOLDER = '{waitingRole}'
 
 /**
- * Copy and layout of the weekly interview planning
+ * Weekly interview planning copy
  * @type {Record<string, string>}
  */
 
@@ -327,7 +327,7 @@ export const MY_STATS_COPY = {
 } as const
 
 /**
- * Sentence of a metric, plain words and emphasised figures
+ * Sentence of a metric
  * @typedef {(string | { figure: string | number, tone?: 'success' | 'danger' } | { person: { label: string, image?: string | null } })[]} MetricSentence
  */
 

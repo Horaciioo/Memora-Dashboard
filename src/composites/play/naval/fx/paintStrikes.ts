@@ -12,7 +12,7 @@ import type { NavalShotView, NavalStrikeView } from '@/core/lib/play/naval/state
 import { NAVAL_BURSTS } from '@/declarations/play/naval/choreographies'
 
 /**
- * Strike on screen, laid on the clock
+ * Strike on screen
  * @typedef {Object} OceanStrike
  * @property {number} entry - Screen angle of the shooter
  */
@@ -25,7 +25,7 @@ export interface OceanStrike {
 }
 
 /**
- * Effects kept by one sea between frames
+ * Sea effects kept between frames
  * @typedef {Object} StrikeStage
  * @property {Map<number, number>} landed - Bursts thrown per revision
  */
@@ -35,13 +35,13 @@ export interface StrikeStage {
   landed: Map<number, number>
 }
 
-// Screen shake after a hit, in milliseconds
+// Screen shake after a hit
 const SHAKE_MS = 320
-// Distance of the shooter off the sea, in sea widths
+// Shooter distance off sea
 const OFF_SEA = 0.75
 
 /**
- * Actor scene of a strike: where it comes from
+ * Strike actor scene origin
  * @param {OceanFrame} frame - Frame
  * @param {OceanStrike} playing - Strike
  * @return {ActorScene} - Scene
@@ -59,7 +59,7 @@ const sceneOf = (frame: OceanFrame, { strike, startedAt, timeline, entry }: Ocea
 }
 
 /**
- * Burst of a square, none for a flare
+ * Burst of a square
  * @param {NavalShotView} cell - Square
  * @return {(typeof NAVAL_BURSTS)['hit'] | null} - Counts
  */
@@ -72,7 +72,7 @@ const burstOf = (cell: NavalShotView) => {
 }
 
 /**
- * Landings of a strike: impacts, their particles once, the shake they give
+ * Strike landings & shake
  * @param {ActorScene} scene - Scene
  * @param {StrikeStage} stage - Sea effects
  * @return {number} - Shake share
@@ -90,7 +90,7 @@ const paintLandings = (scene: ActorScene, stage: StrikeStage): number => {
     if (since < timeline.impactMs) paintImpact(frame, cell, since, timeline)
     if (isHitCode(cell.code)) shake = Math.max(shake, 1 - clamp01(since / SHAKE_MS))
 
-    // Particles once per square, none in the leanest tier
+    // Particles once per square
     const burst = burstOf(cell)
     if (index < thrown || !burst || frame.life <= 0) return
     emitBurst(stage.pool, burst, { x: cell.x + 0.5, y: cell.y + 0.5, scale })
@@ -102,11 +102,11 @@ const paintLandings = (scene: ActorScene, stage: StrikeStage): number => {
 }
 
 /**
- * Every strike on a sea: actors on their tracks, then the landings
+ * Strike actors on tracks
  * @param {OceanFrame} frame - Frame
  * @param {OceanStrike[]} playing - Strikes on screen
  * @param {StrikeStage} stage - Sea effects
- * @return {number} - Screen shake share, zero to one
+ * @return {number} - Screen shake share
  */
 
 export const paintStrikes = (

@@ -1,6 +1,6 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { eraseViewerChat, viewerChatHistory } from '@/core/services/lives/ChatHistoryService'
-import { Permissions } from '@/utils/constants/permissions'
+import { eraseViewerChat, viewerChatHistory } from '@/core/services/lives/chat/ChatHistoryService'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.LiveRead,

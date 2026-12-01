@@ -5,15 +5,15 @@ import { useFrame } from '@react-three/fiber'
 import { trackSpot } from '@/core/lib/play/golf'
 import type { GolfMotion } from '@/core/lib/play/golf'
 
-// Reach beyond the obstacle that wakes it, metres
+// Reach beyond wake obstacle
 const REACH = 0.3
 
 /**
- * Obstacle unseen until a ball touches or passes close to it
- * @param {RefObject<GolfMotion>} motionRef - Ball tracks and hit pulses
+ * Hidden obstacle near ball
+ * @param {RefObject<GolfMotion>} motionRef - Ball tracks & hit pulses
  * @param {{ x0: number, x1: number, z0: number, z1: number }} zone - Obstacle footprint
- * @param {string} [id] - Bumper id, also woken by its hit pulse
- * @return {boolean} - Revealed, for good once true
+ * @param {string} [id] - Bumper id
+ * @return {boolean} - Revealed
  */
 
 export const useReveal = (

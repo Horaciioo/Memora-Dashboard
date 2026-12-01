@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { DivisionLogo } from '@/components/elements/display/marks/DivisionLogo'
 import { divisionTier } from '@/declarations/members/divisions'
 import { NetworkLogo, hasNetworkLogo } from '@/components/elements/display/marks/NetworkLogo'
@@ -23,13 +23,13 @@ import { REFERENCE_COPY, REFERENCE_FIELD_COPY } from '@/declarations/reference/c
 import { frozenRows } from '@/declarations/reference/frozen'
 import type { ReferenceSection } from '@/declarations/reference/sections'
 import { ACTION_COPY } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { GROUP_STYLES, LIST_STYLES, SECTION_STYLES } from '@/declarations/ui/variants'
 
 import { useEditGestures } from '@/core/hooks/interaction/gestures/useEditGestures'
 import { useMenu, type MenuItem } from '@/managers/front-end'
-import type { FieldDefinition } from '@/types/forms'
-import type { ReferenceRow } from '@/types/reference'
+import type { FieldDefinition } from '@/types/content/forms'
+import type { ReferenceRow } from '@/types/content/reference'
 import { cn } from '@/utils/classnames'
 
 export interface ReferenceManagerProps {
@@ -37,7 +37,7 @@ export interface ReferenceManagerProps {
   fields: FieldDefinition[]
   initialRows: ReferenceRow[]
   canManage: boolean
-  // Admin may erase a creator with all their data
+  // Admin may erase creator data
   canErase?: boolean
 }
 
@@ -53,7 +53,7 @@ const CONTAINER = 'reference'
  * @param {FieldDefinition[]} fields - Field declarations
  * @param {ReferenceRow[]} initialRows - Rows resolved server-side
  * @param {boolean} canManage - Member may write
- * @param {boolean} [canErase] - Admin may erase a creator with their data
+ * @param {boolean} [canErase] - Admin may erase creator
  * @return {JSX.Element}
  */
 
@@ -75,7 +75,7 @@ export const ReferenceManager = ({
   const [isCreating, setCreating] = useState(false)
   const [pendingDeletion, setPendingDeletion] = useState<ReferenceRow | null>(null)
 
-  // A brand-new row has nothing to archive yet
+  // New row has nothing to archive
   const creationFields = fields.filter((field) => field.name !== 'archived')
 
   const { over, itemProps, containerProps } = useDragAndDrop((item, _container, index) => {
@@ -121,7 +121,7 @@ export const ReferenceManager = ({
         setEditing(row)
       },
     },
-    // A creator goes with everything of theirs, however much they are used
+    // Creator goes with all theirs
     section.key === 'creators'
       ? {
           id: 'delete',

@@ -2,9 +2,9 @@
 
 import { MODVIEW_MOBILE_COPY as COPY } from '@/declarations/modview/mobile'
 import { MODVIEW_MOBILE } from '@/declarations/ui/variants'
-import type { ViewerSanction } from '@/types/lives'
+import type { ViewerSanction } from '@/types/live/viewers'
 import { cn } from '@/utils/classnames'
-import { formatDuration } from '@/utils/format/modview'
+import { formatDuration } from '@/utils/format/domains/modview'
 
 export interface ViewerHighlightsProps {
   // Null while loading
@@ -12,7 +12,7 @@ export interface ViewerHighlightsProps {
 }
 
 /**
- * Timeouts first, then the other measures a viewer got, big enough to read at a glance
+ * Timeouts first
  * @param {ViewerHighlightsProps} props - Sanctions of the viewer
  * @return {JSX.Element | null}
  */

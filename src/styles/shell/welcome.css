@@ -1,6 +1,4 @@
-/* Tab of the welcome window: it leaves the window on its left edge and lies over the portrait,
-   carrying the title. The rail spans the window height so the tab sits on its middle, a soft
-   shadow follows the whole shape and is cut at the window edge so it never falls on the page */
+/* Welcome tab over portrait */
 .welcome-tab-rail {
   --welcome-tab: 3.75rem;
   --welcome-tab-round: 1.25rem;
@@ -23,7 +21,7 @@
   }
 }
 
-/* 2px into the window, over its edge, so the seam never shows */
+/* 2px overlap hides seam */
 .welcome-tab {
   position: relative;
   display: flex;
@@ -35,7 +33,7 @@
   background-color: var(--color-page);
 }
 
-/* The page colour curves joining the tab to the window */
+/* Page colour curves joining tab */
 .welcome-tab::before,
 .welcome-tab::after {
   content: '';
@@ -64,7 +62,7 @@
   );
 }
 
-/* Mini windows of the theme picker, painted with the page, card and ink of each theme */
+/* Theme picker mini windows */
 .tour-theme {
   --pv-page: #f7f7f9;
   --pv-card: #fdfdfe;
@@ -104,7 +102,7 @@
   --pv-line: #3c3c43;
 }
 
-/* Half and half: the device decides */
+/* Half & half device decides */
 .tour-theme-system {
   background: linear-gradient(115deg, #f7f7f9 50%, #131315 50%);
 }

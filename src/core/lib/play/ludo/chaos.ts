@@ -8,16 +8,16 @@ import { LUDO_BONUSES, LUDO_CHAOS, LUDO_MALUSES } from '@/declarations/play/ludo
 import type { LudoEffectName } from '@/declarations/play/ludo/chaos'
 
 /**
- * What a landing on an action square gives
+ * What landing on action square gives
  * @typedef {Object} ChaosOutcome
  */
 
 export interface ChaosOutcome<T extends ChaosSeat> {
   seats: T[]
   lines: LudoLine[]
-  // Malus held back for a joker answer
+  // Malus held for joker answer
   malus: LudoEffectName | null
-  // Duel to play: the others throw their own die
+  // Duel others throw own die
   isDuel?: boolean
 }
 
@@ -41,7 +41,7 @@ const patch = <T extends ChaosSeat>(seats: T[], accountId: string, change: (seat
   seats.map((seat) => (seat.accountId === accountId ? change(seat) : seat))
 
 /**
- * Die face under the effects of its thrower
+ * Die face under thrower effects
  * @param {LudoEffects} effects - Effects
  * @param {() => number} [random] - Random source
  * @return {number} - Face
@@ -55,7 +55,7 @@ export const faceOf = (effects: LudoEffects, random: () => number = Math.random)
 }
 
 /**
- * Second die of a double throw, never the face of the first
+ * Second die of a double throw
  * @param {LudoEffects} effects - Effects
  * @param {number} first - First face
  * @param {() => number} [random] - Random source
@@ -70,7 +70,7 @@ export const otherFaceOf = (
   const face = faceOf(effects, random)
   if (face !== first) return face
 
-  // Draw again until another face shows, the last try takes the next one up
+  // Draw again until another face shows
   for (let attempt = 0; attempt < 8; attempt += 1) {
     const next = faceOf(effects, random)
     if (next !== first) return next
@@ -80,14 +80,14 @@ export const otherFaceOf = (
 }
 
 /**
- * Duel of dice settled: a lone best thrower among the others pushes the trigger back
+ * Duel settled lone best thrower
  * @param {Object} input - Duel
  * @param {LudoMap} input.map - Board
  * @param {T[]} input.seats - Board
  * @param {string} input.moverId - Player who triggered it
  * @param {number} input.pawn - Pawn on the square
  * @param {{ accountId: string; dice: number }[]} input.rolls - Faces thrown by the others
- * @return {Object} - Lines and seats
+ * @return {Object} - Lines & seats
  */
 
 export const duelRecoil = <T extends ChaosSeat>({
@@ -144,7 +144,7 @@ export const duelRecoil = <T extends ChaosSeat>({
   }
 }
 
-// Effects set by a malus, per name
+// Effects set by a malus
 const MALUS_PATCH: Partial<Record<LudoEffectName, () => Partial<LudoEffects>>> = {
   faulty: () => ({ faulty: LUDO_CHAOS.faultyTurns }),
   stall: () => ({ skip: true }),
@@ -155,7 +155,7 @@ const MALUS_PATCH: Partial<Record<LudoEffectName, () => Partial<LudoEffects>>> =
  * Malus at work
  * @param {LudoEffectName} malus - Malus
  * @param {ChaosContext} context - Context
- * @return {Object} - Lines and seats
+ * @return {Object} - Lines & seats
  */
 
 export const applyMalus = <T extends ChaosSeat>(
@@ -175,7 +175,7 @@ export const applyMalus = <T extends ChaosSeat>(
 }
 
 /**
- * Colour a chameleon takes, among the others of the board
+ * Colour a chameleon takes
  * @param {LudoMap} map - Board
  * @param {ChaosSeat[]} seats - Board
  * @param {ChaosSeat} mover - Chameleon
@@ -204,7 +204,7 @@ const colourFor = (
  * Bonus at work
  * @param {LudoEffectName} bonus - Bonus
  * @param {ChaosContext} context - Context
- * @return {Object} - Lines, seats and the rev the phantom starts on
+ * @return {Object} - Lines
  */
 
 export const applyBonus = <T extends ChaosSeat>(
@@ -228,7 +228,7 @@ export const applyBonus = <T extends ChaosSeat>(
     }
   }
 
-  // Ghost, a second pair never starts over the first
+  // Ghost
   if (mover.effects.ghost) return { seats, lines: [] as LudoLine[] }
   const born = spawnGhost({ map, seats, moverId, pawn, random })
 
@@ -295,7 +295,7 @@ export const landOnSquare = <T extends ChaosSeat>({
     }
   }
 
-  // A joker holder is asked before the malus lands
+  // Joker holder asked before malus lands
   if (mover.joker > 0) return { seats, lines: [head, { ...head, kind: 'OFFER' }], malus: effect }
   if (effect === 'duel') return { seats, lines: [head], malus: null, isDuel: true }
   const malus = applyMalus(effect, context)
@@ -304,10 +304,10 @@ export const landOnSquare = <T extends ChaosSeat>({
 }
 
 /**
- * Turn over: every timed effect loses a turn
+ * Timed effects lose a turn
  * @param {ChaosSeat} seat - Colour whose turn ended
  * @param {number} count - Pawns per colour
- * @return {Object} - Effects left and the lines of those ended
+ * @return {Object} - Effects left & ended lines
  */
 
 export const tickEffects = (seat: ChaosSeat, count: number) => {
@@ -316,7 +316,7 @@ export const tickEffects = (seat: ChaosSeat, count: number) => {
   const next: LudoEffects = { ...effects }
   const end = (effect: string) => lines.push({ kind: 'EXPIRE', accountId: seat.accountId, effect })
 
-  // Each counter steps down, the last one ends
+  // Each counter steps down
   for (const key of ['faulty', 'blind'] as const) {
     const left = (effects[key] ?? 0) - 1
     if (!effects[key]) continue

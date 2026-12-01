@@ -6,9 +6,9 @@ import { sessionNumbers } from '@/core/services/academy/AcademyService'
 import { notFound } from '@/core/lib/errors'
 import { logger } from '@/core/lib/logger'
 import { VERDICT_OUTCOMES } from '@/declarations/reference/fixed'
-import { STEP_ORDER } from '@/core/lib/recruitment/stepState'
+import { STEP_ORDER } from '@/core/lib/recruitment/candidates/stepState'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
-import { readPortraits } from '@/core/services/recruitment/CandidatePortraits'
+import { readPortraits } from '@/core/services/recruitment/candidates/CandidatePortraits'
 import { readActivation } from '@/core/services/onboarding/AccountActivationService'
 import { recommendedKeys } from '@/core/lib/recruitment/questionnaire'
 import type {
@@ -16,12 +16,12 @@ import type {
   RecruitmentOutcomeView,
   RecruitmentStepView,
   RecruitmentSummary,
-} from '@/types/recruitment'
+} from '@/types/organisation/recruitment'
 import { COMMENT_SHAPE, toComment } from '@/core/services/academy/juniors/CommentService'
 import { SUMMARY_INCLUDE, toSummary, toCandidate } from '@/core/services/recruitment/shape'
 import { sessionScope } from '@/core/services/recruitment/reach'
 import { readParticipants } from '@/core/services/recruitment/readers/ParticipantReader'
-import { hiddenLabels } from '@/core/services/recruitment/SeatLabels'
+import { hiddenLabels } from '@/core/services/recruitment/interviews/SeatLabels'
 
 /**
  * Read every session in perimeter
@@ -38,7 +38,7 @@ export const listSessions = async (scope: AccessScope): Promise<RecruitmentSumma
 
   const numbers = await sessionNumbers()
 
-  // One grouped count rather than one query per session
+  // One grouped count per session
   const attended = await prisma.recruitmentCandidate.groupBy({
     by: ['sessionId'],
     where: { sessionId: { in: rows.map((row) => row.id) }, verdictAt: { not: null } },
@@ -51,7 +51,7 @@ export const listSessions = async (scope: AccessScope): Promise<RecruitmentSumma
 }
 
 /**
- * Warn when a verdict has no outcome to land in
+ * Warn when verdict has no outcome
  * @param {RecruitmentOutcomeView[]} outcomes - Issues of the session
  * @return {void}
  */
@@ -99,7 +99,7 @@ export const readSession = async (id: string, scope: AccessScope): Promise<Recru
       where: { archived: false },
       orderBy: { position: 'asc' },
     }),
-    // The Discord identifier is the only bridge to a moderator file
+    // Discord identifier bridges moderator file
     prisma.account.findMany({
       where: { discordId: { in: row.candidates.map((candidate) => candidate.discordId) } },
       select: { id: true, discordId: true, displayName: true },
@@ -141,7 +141,7 @@ export const readSession = async (id: string, scope: AccessScope): Promise<Recru
       toCandidate(candidate, byDiscordId, portraits, hidden)
     ),
     steps,
-    // A session nobody configured asks the suggested pick
+    // Unconfigured session asks suggested pick
     questionKeys: row.questionKeys.length > 0 ? row.questionKeys : recommendedKeys(row.platform),
     outcomes: outcomeViews,
     activation: await readActivation(id),

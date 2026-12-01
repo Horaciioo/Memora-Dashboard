@@ -6,17 +6,20 @@ import { prisma } from '@/core/lib/db'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { sessionNumbers } from '@/core/services/academy/sessionView'
 import { RECRUITMENT_SETTINGS } from '@/declarations/configurations/recruitment'
-import type { AcademyHistoryPage } from '@/types/academy'
-import type { AcademyJuniorStatusName, AcademySessionStatusName } from '@/utils/constants/hierarchy'
-import { sessionTitle } from '@/utils/format/academy'
+import type { AcademyHistoryPage } from '@/types/training/history'
+import type {
+  AcademyJuniorStatusName,
+  AcademySessionStatusName,
+} from '@/utils/constants/access/hierarchy'
+import { sessionTitle } from '@/utils/format/domains/academy'
 
 /**
  * Filters of the Academy history
  * @typedef {Object} AcademyHistoryQuery
  * @property {string} search - Junior name
- * @property {string} status - Session phase wanted, empty for all
- * @property {string} juniorStatus - Junior outcome wanted, empty for all
- * @property {string} referentId - Referent wanted, empty for all
+ * @property {string} status - Session phase wanted
+ * @property {string} juniorStatus - Junior outcome wanted
+ * @property {string} referentId - Referent wanted
  * @property {number} page - Page index
  */
 
@@ -29,10 +32,10 @@ export interface AcademyHistoryQuery {
 }
 
 /**
- * Read one page of the sessions with the juniors that went through them
+ * Read sessions page with juniors
  * @param {AcademyScope} scope - Perimeter
- * @param {AcademyHistoryQuery} query - Filters and page
- * @return {Promise<AcademyHistoryPage>} - Sessions, with the referents on the first page
+ * @param {AcademyHistoryQuery} query - Filters & page
+ * @return {Promise<AcademyHistoryPage>} - Sessions
  */
 
 export const readAcademyHistory = async (

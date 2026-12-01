@@ -2,7 +2,7 @@ import { boosted, slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * La Dune: straight over the hump at speed, or the side lane with two plates
+ * La Dune over the hump
  * @return {GolfHoleLayout} - Hole
  */
 

@@ -7,10 +7,10 @@ import { PlayStatsLive } from '@/composites/play/admin/stats/PlayStatsLive'
 import { PlayStatsRanking } from '@/composites/play/admin/stats/PlayStatsRanking'
 import { PlayStatsShare } from '@/composites/play/admin/stats/PlayStatsShare'
 import { PlayStatsSummary } from '@/composites/play/admin/stats/PlayStatsSummary'
-import { shareByGame } from '@/core/lib/play/adminStats'
-import { PLAY_STAT_RANGES } from '@/declarations/play/statsView'
+import { shareByGame } from '@/core/lib/play/hub/adminStats'
+import { PLAY_STAT_RANGES } from '@/declarations/play/progress/statsView'
 import { PLAY_HEALTH } from '@/declarations/ui/variants'
-import type { PlayAdminBoard, PlayAdminStats } from '@/types/play'
+import type { PlayAdminBoard, PlayAdminStats } from '@/types/games/play/admin'
 
 export interface PlayAdminStatsViewProps {
   stats: PlayAdminStats
@@ -18,8 +18,8 @@ export interface PlayAdminStatsViewProps {
 }
 
 /**
- * Figures of Play: live, summary, daily activity over a chosen period, share per game, best of the week
- * @param {PlayAdminStatsViewProps} props - Stats and totals
+ * Play figures over chosen period
+ * @param {PlayAdminStatsViewProps} props - Stats & totals
  * @return {JSX.Element}
  */
 

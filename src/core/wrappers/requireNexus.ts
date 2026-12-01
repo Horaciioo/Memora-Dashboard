@@ -15,8 +15,8 @@ import type { HostSession, NexusCaller } from '@/core/services/nexus/NexusSessio
 import { NEXUS_COPY } from '@/declarations/nexus/copy'
 import { NEXUS_PATHS } from '@/declarations/nexus/paths'
 import { isNexusConfigured } from '@/declarations/nexus/owner'
-import type { SessionUser } from '@/types/auth'
-import { cookieName } from '@/utils/constants/cookies'
+import type { SessionUser } from '@/types/people/auth'
+import { cookieName } from '@/utils/constants/access/cookies'
 import type { NexusSession } from '@prisma/client'
 
 /**
@@ -36,7 +36,7 @@ export interface NexusGuard {
 }
 
 /**
- * Owner and sign-in, the console never exists for anyone else
+ * Owner & sign-in
  * @param {SessionUser | null} session - Signed-in member
  * @param {NextRequest} request - Incoming request
  * @return {Promise<{ host: HostSession, caller: NexusCaller }>} - Host session
@@ -46,7 +46,7 @@ export const requireOwner = async (
   session: SessionUser | null,
   request: NextRequest
 ): Promise<{ host: HostSession; caller: NexusCaller }> => {
-  // Everyone but the owner gets a plain 404
+  // Everyone but owner gets plain 404
   if (!session?.isRoot || !isNexusConfigured()) throw notFound()
 
   assertSameOrigin(request)
@@ -60,7 +60,7 @@ export const requireOwner = async (
 /**
  * Require an unlocked console session
  * @param {ProtectedRouteContext} context - Route context
- * @param {{ allowMovedAddress?: boolean }} [options] - Reauthentication route lets a moved address in
+ * @param {{ allowMovedAddress?: boolean }} [options] - Reauth route allows moved address
  * @return {Promise<NexusGuard>} - Proven session
  */
 

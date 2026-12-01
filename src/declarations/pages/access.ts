@@ -1,9 +1,9 @@
 import { createRegistry } from '@/core/lib/registry'
 import { PAGE_ACCESS_COPY } from '@/declarations/pages/copy'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
- * Gesture a level may perform on a page
+ * Gesture a level may perform
  * @type {Record<string, string>}
  */
 
@@ -19,7 +19,7 @@ export const PageCapabilities = {
 export type PageCapability = (typeof PageCapabilities)[keyof typeof PageCapabilities]
 
 /**
- * Level a member holds on a page
+ * Level held on a page
  * @type {Record<string, string>}
  */
 
@@ -90,7 +90,7 @@ const PAGE_LEVEL_MAP: Record<PageLevelName, PageLevelOption> = {
 export const PAGE_LEVELS = createRegistry<PageLevelName, PageLevelOption>(PAGE_LEVEL_MAP)
 
 /**
- * Levels a share offers, strongest first
+ * Levels a share offers
  * @type {GrantableLevelName[]}
  */
 
@@ -117,7 +117,7 @@ export const PageShareScopes = {
 export type PageShareScopeName = (typeof PageShareScopes)[keyof typeof PageShareScopes]
 
 /**
- * Capability labels, read as the permission matrix
+ * Capability labels
  * @type {Record<PageCapability, { label: string, icon: IconName }>}
  */
 

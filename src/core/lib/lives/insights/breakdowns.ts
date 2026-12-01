@@ -52,7 +52,7 @@ export const repeatTargets = (
 }
 
 /**
- * Heat rows, one per moderator
+ * Heat rows
  * @param {InsightAction[]} done - Gestures done
  * @param {number} slices - Slice count
  * @param {(action: InsightAction) => number} indexOf - Slice of a gesture

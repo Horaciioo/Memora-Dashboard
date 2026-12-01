@@ -1,4 +1,4 @@
-// Handle as the composer writes it: bracketed whole name, or a one word name
+// Handle as written by the composer
 const HANDLE_PATTERN = /@(?:\[([^\]\n]+)\]|([\p{L}\p{N}._-]+(?:\s+[\p{L}\p{N}._-]+)?))/gu
 
 // Name made of a single word
@@ -19,20 +19,20 @@ export interface Mentions {
   discordIds: string[]
 }
 
-// Handle as it is lit up when read
+// Handle as lit up when read
 const LIT_PATTERN = /(@\[[^\]\n]+\]|@[\p{L}\p{N}._-]+)/gu
 
 /**
- * Write a member the way the readers find them back
+ * Member written so readers find them
  * @param {string} name - Display name
- * @return {string} - Handle, bracketed when the name holds several words
+ * @return {string} - Handle
  */
 
 export const formatMention = (name: string): string =>
   SINGLE_WORD_PATTERN.test(name) ? `@${name}` : `@[${name}]`
 
 /**
- * Piece of a text, lit when it names someone
+ * Piece of a text
  * @typedef {Object} MentionPiece
  * @property {string} text - Words of the piece
  * @property {boolean} isMention - Names a member
@@ -44,7 +44,7 @@ export interface MentionPiece {
 }
 
 /**
- * Cut a text so every handle stands alone
+ * Cut text per handle
  * @param {string} body - Written text
  * @return {MentionPiece[]} - Pieces in reading order
  */
@@ -61,7 +61,7 @@ export const splitMentions = (body: string): MentionPiece[] =>
     })
 
 /**
- * Letters a text shows once its handles are lit
+ * Letters lit once handles are shown
  * @param {string} body - Written text
  * @return {number} - Visible length
  */
@@ -70,7 +70,7 @@ export const mentionLength = (body: string): number =>
   splitMentions(body).reduce((total, piece) => total + piece.text.length, 0)
 
 /**
- * First letters of a text, a handle cut midway stays whole
+ * First letters of a text
  * @param {string} body - Written text
  * @param {number} length - Visible letters kept
  * @return {string} - Text a reader sees growing
@@ -93,13 +93,13 @@ export const mentionPrefix = (body: string, length: number): string => {
  * Collect the members a text names
  * @param {string} body - Written text
  * @param {number} limit - Most entries kept in each list
- * @return {Mentions} - Handles and Discord identifiers
+ * @return {Mentions} - Handles & Discord identifiers
  */
 
 export const readMentions = (body: string, limit: number): Mentions => {
   const discordIds = new Set<string>()
 
-  // A tag holds digits that must not be read as a handle
+  // Tag digits are not a handle
   const plain = body.replace(MEMBER_TAG_PATTERN, (_, id: string) => {
     discordIds.add(id)
 
@@ -117,7 +117,7 @@ export const readMentions = (body: string, limit: number): Mentions => {
 
     handles.add(loose!)
 
-    // A two word handle also stands for the first word alone
+    // Handle first word alone
     const [first] = loose!.split(/\s+/)
     if (first && first !== loose) handles.add(first)
   }

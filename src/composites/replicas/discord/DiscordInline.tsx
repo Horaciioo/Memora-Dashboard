@@ -7,11 +7,11 @@ export interface DiscordInlineProps {
   roles: Record<string, { name: string; colour: string }>
 }
 
-// Bold runs and role mentions
+// Bold runs & role mentions
 const TOKEN = /(\*\*[^*]+\*\*|<@&[\w-]+>)/g
 
 /**
- * Discord inline markdown: bold and role mentions
+ * Discord bold & role mentions
  * @param {string} source - Message text
  * @param {Record<string, { name: string, colour: string }>} roles - Known roles
  * @return {JSX.Element}

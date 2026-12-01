@@ -1,18 +1,18 @@
 import 'server-only'
 
-import { readActivityWhere, recordEvent } from '@/core/services/system/ActivityService'
-import type { ActivityEntry } from '@/core/services/system/ActivityService'
+import { readActivityWhere, recordEvent } from '@/core/services/system/activity/ActivityService'
+import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
 import { fillPlayMessage, PLAY_GAMES, PLAY_GLOBAL_LABEL, PLAY_TARGET } from '@/declarations/play'
-import type { EventTypeName } from '@/utils/constants/events'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { EventTypeName } from '@/utils/constants/organisation/events'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * One Play line of a member's journal
+ * Play line of member journal
  * @typedef {Object} PlayJournalInput
  * @property {EventTypeName} eventType - Event kind
  * @property {string} subjectId - Member it lands on
- * @property {string | null} [actorId] - Who did it, the member by default
- * @property {PlayGameName} [game] - Game, the global line when absent
+ * @property {string | null} [actorId] - Who did it
+ * @property {PlayGameName} [game] - Game
  * @property {string} template - Journal line
  * @property {Record<string, number | string>} [values] - Placeholders
  * @property {string} [sessionId] - Game played
@@ -29,7 +29,7 @@ export interface PlayJournalInput {
 }
 
 /**
- * Write Play lines, never failing the move
+ * Write Play lines
  * @param {PlayJournalInput[]} inputs - Lines
  * @return {Promise<void>} - Written
  */

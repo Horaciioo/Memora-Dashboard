@@ -3,13 +3,13 @@
 import { useMemo } from 'react'
 import { WEEKDAY_LABELS } from '@/declarations/calendar/copy'
 import { PICKER_COPY } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { DATE_PICKER_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { monthGrid, periodLabel, shiftAnchor } from '@/utils/format/calendar'
+import { monthGrid, periodLabel, shiftAnchor } from '@/utils/format/domains/calendar'
 
 export interface DayGridProps {
-  // Any day of the month on screen
+  // Any day of month on screen
   cursor: string
   onCursor: (cursor: string) => void
   // Single value
@@ -19,17 +19,17 @@ export interface DayGridProps {
   // Highlighted span
   span: [string, string] | null
   range: boolean
-  // Plain click, or first click of a range
+  // Plain click
   onPick: (day: string) => void
   onHover: (day: string) => void
   isAnchored: boolean
-  // Opens the month and year wheels
+  // Opens the month & year wheels
   onTitle: () => void
 }
 
 /**
  * Month grid with its header
- * @param {DayGridProps} props - Month, selection and gestures
+ * @param {DayGridProps} props - Month
  * @return {JSX.Element}
  */
 

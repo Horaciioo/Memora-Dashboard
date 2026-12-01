@@ -5,16 +5,16 @@ import { useState } from 'react'
 import AppLink from '@/components/elements/navigation/AppLink'
 import { PlayCurrentGame } from '@/composites/play/brand/PlayCurrentGame'
 import { PlayGameLogo } from '@/composites/play/brand/PlayGameLogo'
-import { PlayLeaveDialog } from '@/composites/play/mobile/PlayLeaveDialog'
+import { PlayLeaveDialog } from '@/composites/play/mobile/game/PlayLeaveDialog'
 import { usePlayMoves } from '@/core/hooks/data/play/usePlayMoves'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_HUB_COPY, PLAY_MOBILE_COPY } from '@/declarations/play'
 import { BUTTON_STYLES, PLAY_DOCK } from '@/declarations/ui/variants'
-import type { PlayPresence } from '@/types/play'
+import type { PlayPresence } from '@/types/games/play/lobby'
 import { cn } from '@/utils/classnames'
 
 /**
- * Session row of the game the player sits in: logo, line, quit, resume
+ * Game session row logo & resume
  * @param {Object} props - Row
  * @param {PlayPresence} props.presence - Current game
  * @return {JSX.Element}

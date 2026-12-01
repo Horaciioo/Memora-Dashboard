@@ -1,6 +1,6 @@
 import croquis from '@/configurations/play/croquis.json'
 import { readInteger, readNode, readNumber } from '@/declarations/configurations/readers'
-import { readRange } from '@/declarations/play/settings'
+import { readRange } from '@/declarations/play/shared/range'
 
 // Raw nodes
 const scoring = readNode(croquis.scoring, 'play/croquis.scoring')
@@ -31,7 +31,7 @@ export const CROQUIS_SETTINGS = {
     fallback: 3,
     min: 0,
   }),
-  // Turns of the table, everyone draws once per lap
+  // Turns of the table
   laps: readRange(croquis.laps, 'play/croquis.laps', { initial: 1, min: 1, max: 3 }),
   roundSeconds: readRange(croquis.roundSeconds, 'play/croquis.roundSeconds', {
     initial: 75,
@@ -43,7 +43,7 @@ export const CROQUIS_SETTINGS = {
     fallback: 4,
     min: 1,
   }),
-  // Share of the round after which the first letter shows
+  // Round share before first letter
   hintRatio: readNumber(croquis.hintRatio, {
     path: 'play/croquis.hintRatio',
     fallback: 0.5,
@@ -78,7 +78,7 @@ export const CROQUIS_SETTINGS = {
       min: 0,
     }),
   },
-  // Logical drawing surface, strokes live inside it
+  // Logical drawing surface
   canvas: {
     width: readInteger(canvas.width, {
       path: 'play/croquis.canvas.width',

@@ -14,7 +14,7 @@ import { ACTION_COPY } from '@/declarations/ui/copy'
 import { DETAIL_BLOCK } from '@/declarations/ui/blocks'
 import { PREFERENCE_STYLES } from '@/declarations/ui/variants'
 import { useSeal } from '@/managers/infrastructure/Security/SealManager'
-import type { FieldDefinition, FieldValue, FormValues } from '@/types/forms'
+import type { FieldDefinition, FieldValue, FormValues } from '@/types/content/forms'
 
 export interface ProfileTabProps {
   state: ProfileState
@@ -23,8 +23,8 @@ export interface ProfileTabProps {
 }
 
 /**
- * Own file: the sealed details, then the editable fields by category
- * @param {ProfileState} state - File and its mutation
+ * Own file sealed details
+ * @param {ProfileState} state - File & its mutation
  * @param {FieldDefinition[]} fields - Declarations of the editable fields
  * @param {FormValues} initialValues - Values feeding the form
  * @return {JSX.Element}
@@ -37,7 +37,7 @@ export const ProfileTab = ({ state, fields, initialValues }: ProfileTabProps) =>
   const change = (name: string, value: FieldValue) =>
     setDraft((current) => ({ ...current, [name]: value }))
 
-  // A sealed value never reaches the form engine
+  // Sealed value never reaches form
   const isSealed = !factor.seal.isUnsealed
   const ownedFields = fields.filter((field) => !(isSealed && isSensitiveField(field.name)))
   const sealedNames = isSealed

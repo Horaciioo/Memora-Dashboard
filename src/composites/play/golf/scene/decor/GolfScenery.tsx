@@ -9,13 +9,13 @@ import type { GolfPaint } from '@/composites/play/golf/scene/decor/paint'
 import { holeSeed, seededRandom } from '@/composites/play/golf/scene/random'
 import type { GolfHole } from '@/core/lib/play/golf'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
-import { GOLF_THEMES } from '@/declarations/play/golf/themes'
-import type { GolfThemeName } from '@/declarations/play/golf/themes'
+import { GOLF_THEMES } from '@/declarations/play/golf/look/themes'
+import type { GolfThemeName } from '@/declarations/play/golf/look/themes'
 
 const { sky, stars } = GOLF_SCENE
 
 /**
- * Sky dome, horizon band fading to the sky
+ * Sky dome
  * @param {GolfPaint} paint - Colours
  * @return {SphereGeometry} - Dome
  */
@@ -26,7 +26,7 @@ const skyDome = (paint: GolfPaint): SphereGeometry => {
   const shade = new Color()
   const colors: number[] = []
   for (let index = 0; index < positions.count; index += 1) {
-    // Horizon on the equator, sky above and below
+    // Horizon on the equator
     const share = Math.abs(positions.getY(index) / sky.radius)
     shade.lerpColors(paint.horizon, paint.sky, Math.sqrt(share))
     colors.push(shade.r, shade.g, shade.b)
@@ -37,7 +37,7 @@ const skyDome = (paint: GolfPaint): SphereGeometry => {
 }
 
 /**
- * Plain straight block standing by the course, axis aligned, foot on the ground
+ * Plain block by course
  * @param {Object} props - Block
  * @param {GolfBlock} props.block - Layout
  * @param {GolfPaint} props.paint - Colours
@@ -97,8 +97,8 @@ const Stars = ({ hole }: { hole: GolfHole }) => {
 }
 
 /**
- * Sky and floating islets around the course
- * @param {Object} props - Hole and colours
+ * Sky & floating islets around the course
+ * @param {Object} props - Hole & colours
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours
  * @param {GolfThemeName} props.theme - Map theme

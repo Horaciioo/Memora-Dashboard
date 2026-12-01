@@ -11,10 +11,10 @@ import { STATS } from '@/declarations/assistant/domains/stats'
 import { WORK } from '@/declarations/assistant/domains/work'
 import { TASKS } from '@/declarations/assistant/domains/tasks'
 import type { DomainDef, IntentDef } from '@/declarations/assistant/domains/types'
-import type { PermissionName } from '@/utils/constants/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
- * Domains, in the order examples are offered
+ * Domains
  * @type {DomainDef[]}
  */
 
@@ -71,7 +71,7 @@ export const ASSISTANT_INTENT_ORDER = Object.keys(ASSISTANT_INTENTS) as Assistan
 export const ruleOf = (intent: AssistantIntentName): IntentDef => ASSISTANT_INTENTS[intent]
 
 /**
- * One sentence per domain, offered when nothing was understood
+ * One sentence per domain
  * @type {string[]}
  */
 
@@ -82,10 +82,10 @@ export const ASSISTANT_EXAMPLES: readonly string[] = ASSISTANT_DOMAINS.flatMap((
 }).slice(0, 5)
 
 /**
- * Sentences of the page on screen, for those the member may say
+ * Sentences of the page on screen
  * @param {string} pathname - Page on screen
- * @param {(right: PermissionName) => boolean} [can] - Rights the member holds, all when omitted
- * @return {string[]} - First example of each intent of the page
+ * @param {(right: PermissionName) => boolean} [can] - Rights held all if omitted
+ * @return {string[]} - First example of each intent
  */
 
 export const onPageExamples = (
@@ -100,10 +100,10 @@ export const onPageExamples = (
   })
 
 /**
- * Sentences worth trying on a page, then the general ones
+ * Sentences worth trying on a page
  * @param {string} pathname - Page on screen
- * @param {(right: PermissionName) => boolean} [can] - Rights the member holds, all when omitted
- * @return {string[]} - At most as many as the general list
+ * @param {(right: PermissionName) => boolean} [can] - Rights held all if omitted
+ * @return {string[]} - At most the general list size
  */
 
 export const examplesFor = (pathname: string, can?: (right: PermissionName) => boolean): string[] =>

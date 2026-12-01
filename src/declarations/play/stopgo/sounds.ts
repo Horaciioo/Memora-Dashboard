@@ -1,4 +1,4 @@
-// Sound folder, credits in CREDITS.md
+// Sound folder
 const STOPGO = '/play/sons/stopgo'
 
 /**

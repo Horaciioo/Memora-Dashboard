@@ -16,11 +16,11 @@ import { NAVAL_HUD, NAVAL_PLACE } from '@/declarations/ui/variants/games/naval'
 import { cn } from '@/utils/classnames'
 
 /**
- * Placement screen: drag the fleet onto the sea, lock it, wait for the others
+ * Fleet placement screen
  * @param {Object} props - Placement
  * @param {string} props.sessionId - Game
  * @param {NavalBoardState} props.board - Board
- * @param {number} props.viewer - Seat of the viewer, minus one when watching
+ * @param {number} props.viewer - Seat of the viewer
  * @return {JSX.Element}
  */
 

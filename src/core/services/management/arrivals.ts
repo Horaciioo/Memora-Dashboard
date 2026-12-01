@@ -13,7 +13,7 @@ import type { ManagedArrival } from '@/types/management'
  * Read when each member arrived
  * @param {AccessScope} scope - Perimeter
  * @param {boolean} isAdmin - Viewer sits at admin level
- * @return {Promise<ManagedArrival[]>} - Arrivals, latest first
+ * @return {Promise<ManagedArrival[]>} - Arrivals
  */
 
 export const listManagedArrivals = async (

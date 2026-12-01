@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { orderKeys } from '@/utils/format/calendar'
+import { orderKeys } from '@/utils/format/domains/calendar'
 
 export interface RangePickOptions {
   isOpen: boolean
@@ -13,8 +13,8 @@ export interface RangePickOptions {
 
 /**
  * Two-click or drag range selection
- * @param {RangePickOptions} options - Panel state and handler
- * @return {Object} - Highlighted span and gestures
+ * @param {RangePickOptions} options - Panel state & handler
+ * @return {Object} - Highlighted span & gestures
  */
 
 export const useRangePick = ({ isOpen, enabled, committed, onCommit }: RangePickOptions) => {
@@ -34,7 +34,7 @@ export const useRangePick = ({ isOpen, enabled, committed, onCommit }: RangePick
     [onCommit, reset]
   )
 
-  // First click anchors, the second commits
+  // First click anchors
   const step = (day: string): boolean => {
     if (anchor !== null) {
       commit(anchor, day)
@@ -47,7 +47,7 @@ export const useRangePick = ({ isOpen, enabled, committed, onCommit }: RangePick
     return true
   }
 
-  // A drag across days commits on release
+  // Drag across days commits on release
   useEffect(() => {
     if (!isOpen || !enabled) return
 

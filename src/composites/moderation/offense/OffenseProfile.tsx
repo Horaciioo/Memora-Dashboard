@@ -1,7 +1,7 @@
 'use client'
 
 import { Button } from '@/components/elements/actions/Button'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { EditableDetailGrid } from '@/components/structures/inline/EditableDetailGrid'
 import { InlineArea } from '@/components/structures/inline/InlineArea'
 import { InlineMarkdown } from '@/components/structures/inline/InlineMarkdown'
@@ -12,12 +12,12 @@ import {
   SANCTION_GRAVITY_OPTIONS,
   SANCTION_GRAVITY_REGISTRY,
 } from '@/declarations/sanctions/registries'
-import { accentPaint } from '@/declarations/ui/theme'
+import { accentPaint } from '@/declarations/ui/theme/accents'
 import { OFFENSE_SHEET } from '@/declarations/ui/variants'
-import type { LiveconLevelView } from '@/types/livecon'
-import type { SanctionOffenseDetail, SanctionRungInput } from '@/types/sanctions'
-import { SanctionGravities } from '@/utils/constants/moderation'
-import type { SanctionGravityName } from '@/utils/constants/moderation'
+import type { LiveconLevelView } from '@/types/live/livecon'
+import type { SanctionOffenseDetail, SanctionRungInput } from '@/types/live/sanctions'
+import { SanctionGravities } from '@/utils/constants/live/moderation'
+import type { SanctionGravityName } from '@/utils/constants/live/moderation'
 import { cn } from '@/utils/classnames'
 
 export interface OffenseProfileProps {
@@ -36,8 +36,8 @@ export interface OffenseProfileProps {
 }
 
 /**
- * Gravity, description and suggested reason
- * @param {OffenseProfileProps} props - Offence and handlers
+ * Gravity
+ * @param {OffenseProfileProps} props - Offence & handlers
  * @return {JSX.Element}
  */
 

@@ -6,8 +6,8 @@ import type { PlayLoadingProps } from '@/composites/play/loading/PlayLoadingScre
 import { LUDO_LOADING_TIPS } from '@/declarations/play/ludo/loadingTips'
 
 /**
- * Ludo loading: its scene and its tips on the shared frame
- * @param {PlayLoadingProps} props - Placement and progress
+ * Ludo loading shared frame
+ * @param {PlayLoadingProps} props - Placement & progress
  * @return {JSX.Element}
  */
 

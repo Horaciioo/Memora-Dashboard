@@ -10,8 +10,8 @@ import { decodeKey, readPushSupport } from '@/core/lib/pwa/platform'
 import { restoreSubscription, writePushOptOut } from '@/core/lib/pwa/restoreSubscription'
 import { readSubscriptionBody } from '@/core/lib/pwa/subscription'
 import { PUSH_COPY } from '@/declarations/pwa/copy'
-import type { PushDeviceView } from '@/types/push'
-import type { PushSupport } from '@/types/pwa'
+import type { PushDeviceView } from '@/types/system/push'
+import type { PushSupport } from '@/types/system/pwa'
 
 /**
  * This browser as a push device
@@ -20,8 +20,8 @@ import type { PushSupport } from '@/types/pwa'
  * @property {string | null} endpoint - Subscription of this browser
  * @property {boolean} isChecked - Browser answered
  * @property {boolean} isBusy - Request in flight
- * @property {() => Promise<PushDeviceView | null>} enable - Asks, subscribes, records
- * @property {() => Promise<boolean>} disable - Unsubscribes, forgets
+ * @property {() => Promise<PushDeviceView | null>} enable - Asks subscribes & records
+ * @property {() => Promise<boolean>} disable - Unsubscribes & forgets
  */
 
 export interface PushDeviceState {
@@ -34,9 +34,9 @@ export interface PushDeviceState {
 }
 
 /**
- * Turn pushes on or off for this browser
- * @param {string | null} publicKey - Server key, null when pushes are not set up
- * @return {PushDeviceState} - State and gestures
+ * Pushes on or off here
+ * @param {string | null} publicKey - Server key
+ * @return {PushDeviceState} - State & gestures
  */
 
 export const usePushDevice = (publicKey: string | null): PushDeviceState => {
@@ -58,7 +58,7 @@ export const usePushDevice = (publicKey: string | null): PushDeviceState => {
       .finally(() => setIsResolved(true))
   }, [publicKey])
 
-  // Permission is asked inside the tap, iOS refuses it otherwise
+  // Permission is asked inside the tap
   const enable = useCallback(async () => {
     if (!publicKey) return null
 

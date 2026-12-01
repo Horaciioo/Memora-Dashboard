@@ -7,8 +7,8 @@ import { apiDelete, apiGet, apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { MEMBER_ADMIN_COPY } from '@/declarations/members/admin'
-import type { MemberAdminState, MemberDeparture } from '@/types/members'
-import type { DepartureKindName } from '@/utils/constants/hierarchy'
+import type { MemberAdminState, MemberDeparture } from '@/types/people/members'
+import type { DepartureKindName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Heavy gestures of one moderator file
@@ -35,10 +35,10 @@ export interface MemberAdmin {
 }
 
 /**
- * Drive the Admin tab of a moderator file
+ * Admin tab of moderator file
  * @param {string} memberId - Account identifier
  * @param {MemberAdminState} initial - State resolved server-side
- * @return {MemberAdmin} - State and gestures
+ * @return {MemberAdmin} - State & gestures
  */
 
 export const useMemberAdmin = (memberId: string, initial: MemberAdminState): MemberAdmin => {

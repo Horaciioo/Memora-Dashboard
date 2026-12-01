@@ -5,7 +5,7 @@ import { UNBAN_COPY } from '@/declarations/unban/copy'
 export const metadata: Metadata = { title: UNBAN_COPY.title }
 
 /**
- * One Déban. request, opened from a task or a notification
+ * One Déban. request
  * @param {Object} props - Address params
  * @return {Promise<JSX.Element>} - Moderation page
  */

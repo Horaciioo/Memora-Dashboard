@@ -1,16 +1,16 @@
-import type { ScenarioLink } from '@/types/scenario'
+import type { ScenarioLink } from '@/types/organisation/scenario'
 
 /**
- * One subject Memora can chat about without any data
+ * One subject chat without data
  * @typedef {Object} ChatTopic
  * @property {string} id - Stable name
  * @property {string[]} [phrases] - Fixed wordings
- * @property {string[][]} [groups] - Every group needs one of its words
+ * @property {string[][]} [groups] - Each group needs one word
  * @property {string[]} [words] - Single words that settle the subject
  * @property {string[]} [exact] - Whole sentences that settle it
  * @property {boolean} [strict] - Words must be typed exactly
  * @property {string[][]} replies - Wordings of the same answer
- * @property {string[]} [next] - Sentences offered as clickable answers,
+ * @property {string[]} [next] - Sentences offered as clickable answers
  * @property {ScenarioLink} [link] - Page the last line points at
  */
 

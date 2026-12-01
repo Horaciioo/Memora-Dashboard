@@ -7,19 +7,19 @@ import AppLink from '@/components/elements/navigation/AppLink'
 import { PlayAdminLogs } from '@/composites/play/admin/PlayAdminLogs'
 import { PlayPageTitle } from '@/composites/play/hub/PlayPageTitle'
 import { PlayAdminPanel } from '@/composites/play/member/PlayAdminPanel'
-import { PlayCareerCounters } from '@/composites/play/member/stats/PlayCareerCounters'
-import { PlayCareerHero } from '@/composites/play/member/stats/PlayCareerHero'
-import { PlayCareerRecord } from '@/composites/play/member/stats/PlayCareerRecord'
-import { playPresenceLabel } from '@/core/lib/play/presence'
+import { PlayCareerCounters } from '@/composites/play/member/stats/career/PlayCareerCounters'
+import { PlayCareerHero } from '@/composites/play/member/stats/career/PlayCareerHero'
+import { PlayCareerRecord } from '@/composites/play/member/stats/career/PlayCareerRecord'
+import { playPresenceLabel } from '@/core/lib/play/room/presence'
 import { PLAY_GAMES } from '@/declarations/play'
 import { PLAY_BOARD_ADMIN_COPY as COPY, PLAY_MEMBER_COPY } from '@/declarations/play/admin'
 import { ROUTES } from '@/declarations/navigation'
 import { ACTION_COPY } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_ADMIN, PLAY_BOX, PLAY_PAGE } from '@/declarations/ui/variants'
-import type { PlayAdminState } from '@/types/play'
+import type { PlayAdminState } from '@/types/games/play/admin'
 
-// Scope of the figures: every game together
+// Figures scope all games together
 const SCOPE_GLOBAL = ''
 
 export interface PlayAdminFileProps {
@@ -28,8 +28,8 @@ export interface PlayAdminFileProps {
 }
 
 /**
- * File of one player: rank card, figures, progression, gestures, journal, all in Play colours
- * @param {PlayAdminFileProps} props - Player and Play state
+ * Player file in Play colours
+ * @param {PlayAdminFileProps} props - Player & Play state
  * @return {JSX.Element}
  */
 

@@ -1,10 +1,10 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { LiveStatuses } from '@/utils/constants/lives'
+import { LiveStatuses } from '@/utils/constants/live/lives'
 
 /**
- * Keep a running live on what Twitch shows: title and category
+ * Keep live Twitch title & category
  * @param {Object} input - Stream read
  * @param {string} input.liveId - Live
  * @param {string} input.title - Title on Twitch
@@ -28,7 +28,7 @@ export const syncStreamState = async (input: {
   })
   if (!live || live.status !== LiveStatuses.Live) return
 
-  // The Twitch title is the one the logs keep
+  // Twitch title kept in logs
   const title = input.title.trim()
   if (title && title !== live.title) {
     await prisma.live.update({ where: { id: input.liveId }, data: { title } })

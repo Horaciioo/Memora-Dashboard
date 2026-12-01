@@ -4,15 +4,13 @@ import { apiGet, apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useRecapStore } from '@/core/store/recap'
 import { RECAP_SETTINGS } from '@/declarations/configurations/settings'
-import type { Recap } from '@/types/recap'
+import type { Recap } from '@/types/organisation/recap'
 import { DAY_MS } from '@/utils/constants/time'
 
 /**
- * Ask what moved while the member was not looking, told each time they come to the dashboard
- * and something waits. A reload is not a visit. The dev build falls back to the made-up recap
- * when a visit has nothing to tell
+ * Ask what moved while away
  * @param {Object} [visit] - How the member got here
- * @param {boolean} [visit.isArrival] - The page was just loaded, not a return to it
+ * @param {boolean} [visit.isArrival] - The page was just loaded
  * @param {boolean} [visit.isReload] - The page was only refreshed
  * @return {Promise<void>} - Settled
  */
@@ -36,14 +34,14 @@ export const checkRecap = async ({ isArrival = false, isReload = false } = {}): 
     return
   }
 
-  // The deck keeps the window, so the clock can restart without losing it
+  // The deck keeps the window
   store.show(recap)
   deferRecap(recap.since)
   await markPresent()
 }
 
 /**
- * Read the window on screen again, what came in since joins it without Memora speaking up
+ * Read the window on screen again
  * @return {Promise<void>} - Settled
  */
 
@@ -52,16 +50,16 @@ export const refreshRecap = async (): Promise<void> => {
   if (!current || current.isDemo) return
 
   const again = await apiGet<Recap>(API_ROUTES.recap({ from: current.since }))
-  // Another window opened meanwhile keeps its place
+  // Window opened meanwhile keeps place
   if (useRecapStore.getState().recap?.since === current.since) {
     useRecapStore.getState().refresh(again)
   }
 }
 
 /**
- * Open a recap by hand, the window just seen or the last days, or the made-up one
- * @param {boolean} [demo] - Ask for the made-up recap of the dev build
- * @param {string} [since] - Start of the window, a recap put off picks up from there
+ * Open a recap by hand
+ * @param {boolean} [demo] - Ask for the made-up recap
+ * @param {string} [since] - Start of the window
  * @return {Promise<void>} - Settled
  */
 
@@ -86,7 +84,7 @@ export const openRecap = async (demo = false, since?: string): Promise<void> => 
 }
 
 /**
- * Tell the server the member is around
+ * Tell server member is around
  * @return {Promise<void>} - Settled
  */
 
@@ -95,7 +93,7 @@ export const markPresent = async (): Promise<void> => {
 }
 
 /**
- * Close the sheet, the member has seen it
+ * Close the sheet
  * @return {Promise<void>} - Settled
  */
 
@@ -104,18 +102,18 @@ export const dismissRecap = async (): Promise<void> => {
   await markPresent().catch(() => undefined)
 }
 
-// Where a recap put off waits, until the member does it from the Home
+// Where a recap put off waits
 const PENDING_KEY = 'memora:recap-pending'
 
 /**
- * Event fired on window when the recap put off appears or goes
+ * Window event recap put off
  * @type {string}
  */
 
 export const PENDING_EVENT = 'memora:recap-pending-changed'
 
 /**
- * Start of the recap the member put off, null when none waits
+ * Start of recap member put off
  * @return {string | null} - ISO start
  */
 
@@ -128,7 +126,7 @@ export const pendingRecap = (): string | null => {
 }
 
 /**
- * Keep a recap for later, it stays on the Home until the member does it
+ * Keep a recap for later
  * @param {string} since - Start of its window
  * @return {void}
  */
@@ -138,12 +136,12 @@ export const deferRecap = (since: string): void => {
     window.localStorage.setItem(PENDING_KEY, since)
     window.dispatchEvent(new Event(PENDING_EVENT))
   } catch {
-    // Without storage the recap is simply lost
+    // Without storage recap is lost
   }
 }
 
 /**
- * Forget the recap put off, the member took it
+ * Forget the recap put off
  * @return {void}
  */
 
@@ -152,6 +150,6 @@ export const clearPendingRecap = (): void => {
     window.localStorage.removeItem(PENDING_KEY)
     window.dispatchEvent(new Event(PENDING_EVENT))
   } catch {
-    // Nothing kept, nothing to forget
+    // Nothing kept
   }
 }

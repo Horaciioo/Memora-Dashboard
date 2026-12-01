@@ -3,7 +3,7 @@ import crypto from 'crypto'
 import { DISCORD_PKCE } from '@/declarations/access/discord'
 
 /**
- * What the start of the flow hands to its callback
+ * What flow start hands to callback
  * @typedef {Object} OauthHandshake
  * @property {string} state - Anti-forgery token
  * @property {string} codeVerifier - Proof key secret
@@ -38,7 +38,7 @@ export const sameOriginPath = (asked: unknown): string | undefined => {
 
   try {
     const url = new URL(asked, PATH_BASE)
-    // Backslashes and // escape the origin
+    // Backslashes & // escape the origin
     return url.origin === PATH_BASE ? `${url.pathname}${url.search}${url.hash}` : undefined
   } catch {
     return undefined
@@ -46,7 +46,7 @@ export const sameOriginPath = (asked: unknown): string | undefined => {
 }
 
 /**
- * Open a handshake for one sign-in attempt
+ * Open handshake for sign-in attempt
  * @param {string} [returnTo] - Path asked for before signing in
  * @return {OauthHandshake} - Handshake
  */
@@ -58,7 +58,7 @@ export const createHandshake = (returnTo?: string): OauthHandshake => ({
 })
 
 /**
- * Derive the challenge Discord stores against the verifier
+ * Derive Discord challenge from verifier
  * @param {string} codeVerifier - Proof key secret
  * @return {string} - Code challenge
  */
@@ -76,7 +76,7 @@ export const packHandshake = (handshake: OauthHandshake): string =>
   Buffer.from(JSON.stringify(handshake)).toString('base64url')
 
 /**
- * Read a handshake back from its cookie
+ * Handshake read from cookie
  * @param {string | undefined} packed - Cookie value
  * @return {OauthHandshake | null} - Handshake
  */
@@ -100,7 +100,7 @@ export const unpackHandshake = (packed: string | undefined): OauthHandshake | nu
 }
 
 /**
- * Compare two tokens without leaking their difference through timing
+ * Compare two tokens without timing leak
  * @param {string} left - Expected token
  * @param {string} right - Received token
  * @return {boolean} - Tokens match

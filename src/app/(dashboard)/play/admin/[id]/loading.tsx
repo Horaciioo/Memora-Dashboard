@@ -1,6 +1,6 @@
 import { PLAY_ADMIN } from '@/declarations/ui/variants'
 
-// Boxes drawn grey while a page loads
+// Boxes grey while page loads
 const BOXES = 4
 
 export default function Loading() {

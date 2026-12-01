@@ -1,7 +1,7 @@
 import type { navalView } from '@/core/services/play/naval/NavalViewService'
 import type { NavalShip } from '@/core/lib/play/naval/fleet'
 
-// Board as the server sends it, dates as text once read
+// Board as the server sends it
 export type NavalBoardView = Awaited<ReturnType<typeof navalView>>
 
 export type NavalPlayerView = NavalBoardView['players'][number]
@@ -9,7 +9,7 @@ export type NavalPlayerView = NavalBoardView['players'][number]
 export type NavalMatchView = NavalBoardView['matches'][number]
 
 /**
- * Shot of the board, read from its tuple
+ * Shot of the board
  * @typedef {Object} NavalShotView
  */
 
@@ -25,7 +25,7 @@ export interface NavalShotView {
   orientation: number
 }
 
-// Miss, hit, sunk, then the two flare marks
+// Miss
 export type NavalShotCode = 0 | 1 | 2 | 3 | 4
 
 /**
@@ -54,7 +54,7 @@ export const isFlareCode = (code: number): boolean =>
   code === NavalCodes.Spotted || code === NavalCodes.Clear
 
 /**
- * Board held by a screen, times in milliseconds
+ * Board held by a screen
  * @typedef {Object} NavalBoardState
  */
 
@@ -75,7 +75,7 @@ export interface NavalBoardState extends Omit<
 }
 
 /**
- * Board read, times as numbers
+ * Board read
  * @param {NavalBoardView} board - Board read
  * @return {NavalBoardState} - Held board
  */
@@ -128,11 +128,11 @@ export const shotViewsOf = (shots: NavalBoardView['shots']): NavalShotView[] =>
   }))
 
 /**
- * Squares fired at one captain in one match
+ * Squares fired at captain in match
  * @param {Pick<NavalBoardView, 'shots'>} board - Board
  * @param {number} match - Match
  * @param {number} target - Captain fired at
- * @return {Array<[number, number, number]>} - Column, row and result code
+ * @return {Array<[number, number, number]>} - Column
  */
 
 export const shotsToward = (
@@ -145,7 +145,7 @@ export const shotsToward = (
     .map((shot) => [shot[4], shot[5], shot[6]])
 
 /**
- * Ships sunk in one sea of one match
+ * Ships sunk in one sea
  * @param {Pick<NavalBoardView, 'sunk'>} board - Board
  * @param {number} match - Match
  * @param {number} target - Captain
@@ -160,7 +160,7 @@ export const sunkToward = (
   board.sunk.filter((entry) => entry.match === match && entry.target === target).map((e) => e.ship)
 
 /**
- * Strike of one turn: every square it touched
+ * Strike of turn squares touched
  * @typedef {Object} NavalStrikeView
  */
 
@@ -175,7 +175,7 @@ export interface NavalStrikeView {
 }
 
 /**
- * Shots gathered by strike, one revision each
+ * Shots gathered by strike
  * @param {NavalShotView[]} shots - Shots in order
  * @return {NavalStrikeView[]} - Strikes in order
  */

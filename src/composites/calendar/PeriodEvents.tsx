@@ -4,11 +4,11 @@ import { CalendarEntryFace } from '@/composites/calendar/CalendarEntryFace'
 import { BrandLoader } from '@/components/elements/feedback/BrandLoader'
 import { usePeriodEvents } from '@/core/hooks/data/work/usePeriodEvents'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
-import { accentPaint } from '@/declarations/ui/theme'
+import { accentPaint } from '@/declarations/ui/theme/accents'
 import { CALENDAR_DETAIL, SECTION_STYLES } from '@/declarations/ui/variants'
-import type { CalendarEntry } from '@/types/calendar'
+import type { CalendarEntry } from '@/types/organisation/calendar'
 import { cn } from '@/utils/classnames'
-import { periodLabel, timeOf, toDayKey } from '@/utils/format/calendar'
+import { periodLabel, timeOf, toDayKey } from '@/utils/format/domains/calendar'
 
 export interface PeriodEventsProps {
   period: CalendarEntry
@@ -17,7 +17,7 @@ export interface PeriodEventsProps {
 }
 
 /**
- * Events held by a period, grouped by day
+ * Events held by a period
  * @param {CalendarEntry} period - Opened period
  * @param {string} [sessionId] - Academy session on screen
  * @param {(entry: CalendarEntry) => void} onOpen - Open one event
@@ -29,7 +29,7 @@ export const PeriodEvents = ({ period, sessionId, onOpen }: PeriodEventsProps) =
   const firstDay = toDayKey(period.startsAt)
   const days = new Map<string, CalendarEntry[]>()
 
-  // Started earlier, listed on the first day
+  // Started earlier
   for (const event of events) {
     const opening = toDayKey(event.startsAt)
     const day = opening < firstDay ? firstDay : opening

@@ -1,12 +1,12 @@
 import { CROQUIS_COLORS, CROQUIS_SETTINGS, CROQUIS_SIZES } from '@/declarations/play'
 
 /**
- * One line of the drawing: pen, nib and the flat list of x, y points
+ * Drawing pen nib & points
  * @typedef {Object} CroquisStroke
  * @property {number} c - Index of the pen
  * @property {number} w - Index of the nib
- * @property {number[]} p - Points x0, y0, x1, y1, ...
- * @property {1} [f] - Set on a background change, the colour is the new paper
+ * @property {number[]} p - Points x0
+ * @property {1} [f] - Set on a background change
  */
 
 export interface CroquisStroke {
@@ -17,9 +17,9 @@ export interface CroquisStroke {
 }
 
 /**
- * Stroke read from a raw body, clamped into the surface
+ * Stroke read from a raw body
  * @param {unknown} raw - Sent stroke
- * @return {CroquisStroke | null} - Stroke, null when not one
+ * @return {CroquisStroke | null} - Stroke
  */
 
 export const readStroke = (raw: unknown): CroquisStroke | null => {
@@ -49,11 +49,11 @@ export const readStroke = (raw: unknown): CroquisStroke | null => {
 }
 
 /**
- * Drawing with a stroke put at its place: appended, or replacing the one being drawn
+ * Stroke put at its place appended
  * @param {CroquisStroke[]} strokes - Strokes so far
  * @param {number} index - Place of the stroke
  * @param {CroquisStroke} stroke - New version of the stroke
- * @return {CroquisStroke[] | null} - New drawing, null when over the limits
+ * @return {CroquisStroke[] | null} - New drawing
  */
 
 export const putStroke = (

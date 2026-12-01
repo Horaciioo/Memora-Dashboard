@@ -16,10 +16,10 @@ export const contentType = 'image/png'
 const fontOf = (file: string) => readFile(path.join(process.cwd(), 'public', 'fonts', file))
 
 /**
- * One window of the app, its loading bars drawn in colour
+ * One window of the app
  * @param {Object} props - Window shape
  * @param {string} props.title - Window name
- * @param {Record<string, string | number>} props.place - Position and turn
+ * @param {Record<string, string | number>} props.place - Position & turn
  * @param {number[]} props.bars - Bar widths in percent
  * @param {number} props.tint - Index of the first bar colour
  * @return {JSX.Element}
@@ -67,7 +67,7 @@ const AppWindow = ({
 )
 
 /**
- * Picture of the site address: three windows of the app over the brand
+ * Site picture three app windows
  * @return {Promise<ImageResponse>} - Site image
  */
 

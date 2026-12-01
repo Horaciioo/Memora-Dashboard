@@ -1,5 +1,5 @@
-import { isSimilar } from '@/core/lib/assistant/normalize'
-import type { AssistantToken } from '@/core/lib/assistant/normalize'
+import { isSimilar } from '@/core/lib/assistant/language/normalize'
+import type { AssistantToken } from '@/core/lib/assistant/language/normalize'
 import { ASSISTANT_ABSENCE_MODES } from '@/declarations/assistant/lexicon'
 import type { AssistantAbsenceMode } from '@/types/assistant'
 
@@ -7,9 +7,9 @@ import type { AssistantAbsenceMode } from '@/types/assistant'
 const ORDER = ['delete', 'edit', 'list'] as const
 
 /**
- * Way into the absence talk a sentence asks for
+ * Way into absence talk
  * @param {AssistantToken[]} tokens - Sentence words
- * @return {AssistantAbsenceMode} - Mode, creation by default
+ * @return {AssistantAbsenceMode} - Mode
  */
 
 export const readAbsenceMode = (tokens: AssistantToken[]): AssistantAbsenceMode => {

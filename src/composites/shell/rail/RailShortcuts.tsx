@@ -4,13 +4,13 @@ import Link from '@/components/elements/navigation/AppLink'
 import { usePathname } from 'next/navigation'
 import { useFreshRelease } from '@/core/hooks/data/system/useFreshRelease'
 import { ROUTES } from '@/declarations/navigation'
-import { BEACON_ATTRIBUTE, routeBeacon } from '@/declarations/ui/beacons'
+import { BEACON_ATTRIBUTE, routeBeacon } from '@/declarations/ui/decor/beacons'
 import { LEFT_SIDEBAR } from '@/declarations/ui/blocks'
-import type { IconName } from '@/declarations/ui/icons'
-import { railIcon } from '@/declarations/ui/railIcons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import { railIcon } from '@/declarations/ui/glyphs/railIcons'
 import { TOUR_RAIL } from '@/declarations/ui/variants'
-import { LiveStatuses } from '@/utils/constants/lives'
-import type { LiveBeacon } from '@/types/lives'
+import { LiveStatuses } from '@/utils/constants/live/lives'
+import type { LiveBeacon } from '@/types/live/lives'
 import { cn } from '@/utils/classnames'
 
 export interface RailShortcut {
@@ -20,11 +20,11 @@ export interface RailShortcut {
 }
 
 /**
- * Glyph boxes under the search, an unread note shines gold
+ * Glyph boxes under the search
  * @param {Object} props - Shortcuts
  * @param {RailShortcut[]} props.items - Destinations
- * @param {boolean} [props.isUnlocking] - The first visit is adding them one by one
- * @param {LiveBeacon | null} [props.live] - Open lives, the Live box turns red while one is on air
+ * @param {boolean} [props.isUnlocking] - First visit adds one by one
+ * @param {LiveBeacon | null} [props.live] - Open lives
  * @param {(href: string) => void} [props.onSelect] - A box was chosen
  * @return {JSX.Element}
  */

@@ -1,15 +1,15 @@
 import { ROUTES } from '@/declarations/navigation'
-import type { ScenarioId } from '@/types/scenario'
-import { WorkflowScopes } from '@/utils/constants/workflow'
-import type { WorkflowScopeName } from '@/utils/constants/workflow'
+import type { ScenarioId } from '@/types/organisation/scenario'
+import { WorkflowScopes } from '@/utils/constants/organisation/workflow'
+import type { WorkflowScopeName } from '@/utils/constants/organisation/workflow'
 
 /**
  * What Memora offers on a page
  * @typedef {Object} AssistantOffer
  * @property {string} ask - Button question
  * @property {string} href - Page holding the creation
- * @property {string[]} nudges - Lines dropped now and then
- * @property {ScenarioId} [scenario] - Guided talk the chat opens instead of the page
+ * @property {string[]} nudges - Lines dropped now & then
+ * @property {ScenarioId} [scenario] - Guided talk the chat opens
  */
 
 export interface AssistantOffer {

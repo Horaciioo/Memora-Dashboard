@@ -4,9 +4,9 @@ import { featureSectionId } from '@/composites/system/features/FeatureSectionNav
 import { FeatureModes } from '@/declarations/features'
 import type { FeatureDefinition, FeatureModeName } from '@/declarations/features'
 import { FEATURE_COPY, FEATURE_SECTIONS } from '@/declarations/features/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { FEATURE_STYLES } from '@/declarations/ui/variants'
-import type { FeatureRow } from '@/types/features'
+import type { FeatureRow } from '@/types/content/features'
 
 export interface FeatureSectionBlockProps {
   section: (typeof FEATURE_SECTIONS)[number]
@@ -20,7 +20,7 @@ export interface FeatureSectionBlockProps {
 
 /**
  * One category of the console
- * @param {FeatureSectionBlockProps} props - Section, its roots and handlers
+ * @param {FeatureSectionBlockProps} props - Section
  * @return {JSX.Element}
  */
 

@@ -13,7 +13,7 @@ import { APP_COMPANY, APP_DESCRIPTION, APP_FONTS, APP_NAME } from '@/declaration
 import { DRAWER_DIMENSIONS, SHELL_DIMENSIONS } from '@/declarations/ui/responsive'
 
 /**
- * Title, description and the card a pasted address turns into
+ * Title
  * @return {Promise<Metadata>} - Site metadata
  */
 
@@ -30,11 +30,11 @@ export const generateMetadata = async (): Promise<Metadata> => ({
   twitter: { card: 'summary_large_image', title: APP_NAME, description: APP_DESCRIPTION },
 })
 
-// Link preview crawlers, the only readers of the card colour
+// Link preview crawlers
 const PREVIEW_BOTS = /discordbot|twitterbot|slackbot|facebookexternalhit|telegrambot|whatsapp/i
 
 /**
- * Safe-area fit for the floating mobile nav pill, the card colour for crawlers only: browsers tint their toolbar with it
+ * Mobile nav pill safe area
  * @return {Promise<Viewport>} - Viewport
  */
 

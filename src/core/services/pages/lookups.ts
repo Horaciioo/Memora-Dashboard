@@ -5,13 +5,13 @@ import type { Prisma } from '@prisma/client'
 import { prisma } from '@/core/lib/db'
 import type { AccessNode, PageViewer } from '@/core/lib/pages'
 import { PAGE_SETTINGS } from '@/declarations/configurations/pages'
-import type { SessionUser } from '@/types/auth'
-import type { PageCrumb, PageSummary } from '@/types/pages'
+import type { SessionUser } from '@/types/people/auth'
+import type { PageCrumb, PageSummary } from '@/types/content/pages'
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 /**
- * Raw id looks like a page id
+ * Raw id looks like page id
  * @param {string} id - Candidate
  * @return {boolean} - Well formed
  */
@@ -49,7 +49,7 @@ export const ACCESS_SELECT = {
 export type ChainRow = Prisma.PageGetPayload<{ select: typeof ACCESS_SELECT }>
 
 /**
- * Page then its ancestors, closest first
+ * Page then its ancestors
  * @param {string} pageId - Page id
  * @return {Promise<ChainRow[]>} - Ancestry
  */
@@ -58,7 +58,7 @@ export const loadChain = async (pageId: string): Promise<ChainRow[]> => {
   const chain: ChainRow[] = []
   let nextId: string | null = pageId
 
-  // Bounded climb, a cycle never loops
+  // Bounded climb
   while (nextId && chain.length < PAGE_SETTINGS.treeMaxDepth) {
     const row: ChainRow | null = await prisma.page.findUnique({
       where: { id: nextId },
@@ -74,7 +74,7 @@ export const loadChain = async (pageId: string): Promise<ChainRow[]> => {
 }
 
 /**
- * Chain row as the resolver reads it
+ * Chain row as resolver reads
  * @param {ChainRow} row - Chain row
  * @return {AccessNode} - Access node
  */

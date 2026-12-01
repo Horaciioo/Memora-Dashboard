@@ -4,10 +4,10 @@ import { instantToWall, wallToInstant } from '@/utils/format/time/zone'
 const END_OF_MINUTE = 59_999
 
 /**
- * Stretch a span over the whole days it touches
+ * Stretch span over touched days
  * @param {Date} startsAt - First moment
  * @param {Date | null} endsAt - Last moment
- * @return {{ startsAt: Date, endsAt: Date }} - Midnight to the end of the last day
+ * @return {{ startsAt: Date, endsAt: Date }} - Midnight to end of last day
  */
 
 export const wholeDays = (

@@ -9,15 +9,15 @@ import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_CARD_COPY, PLAY_FRIENDS_COPY } from '@/declarations/play'
 import { PLAY_CARD } from '@/declarations/ui/variants'
-import type { PlayCardView } from '@/types/play'
-import { Permissions } from '@/utils/constants/permissions'
-import { PlayStatuses } from '@/utils/constants/play'
+import type { PlayCardView } from '@/types/games/play/profile'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { PlayStatuses } from '@/utils/constants/games/play'
 
-// Keys of the card, the main one filled
+// Keys of the card
 const KEYS = { base: PLAY_CARD.keyGhost, main: PLAY_CARD.key }
 
 /**
- * Keys under the card: friendship, join or watch, profile
+ * Card keys friendship join profile
  * @param {Object} props - Actions
  * @param {PlayCardView} props.card - Player
  * @param {() => void} props.onClose - Close the card
@@ -31,7 +31,7 @@ export const PlayCardActions = ({ card, onClose }: { card: PlayCardView; onClose
   const isSelf = card.relation === 'self'
   const seat = card.presence
   const isFriend = card.relation === 'friend'
-  // A tie to answer comes before the profile
+  // Tie to answer before profile
   const isAsking = card.relation === 'none' || card.relation === 'incoming'
   const relationKey = (
     <PlayRelationKey

@@ -5,21 +5,21 @@ import { upcomingPlans } from '@/core/services/personal/HomePlanService'
 import { myTasks } from '@/core/services/personal/TaskInboxService'
 import { AGENDA_DAYS } from '@/core/lib/assistant/agenda/compose'
 import type { ResolverContext } from '@/core/services/assistant/reply'
-import type { AgendaFacts, AgendaSpan } from '@/types/agenda'
-import { Permissions } from '@/utils/constants/permissions'
+import type { AgendaFacts, AgendaSpan } from '@/types/organisation/agenda'
+import { Permissions } from '@/utils/constants/access/permissions'
 import { instantToWall } from '@/utils/format/time/zone'
 
 // Wall day of a moment
 const dayOf = (moment: string): string => instantToWall(moment).slice(0, 10)
 
-// Entries read for a window, more than a day holds
+// Entries read for a window
 const PLAN_LIMIT = 50
 
 /**
- * Read what a point is made of, each source under the member's own rights
+ * Read what point is made of
  * @param {ResolverContext} context - Resolver context
  * @param {AgendaSpan} span - Window told
- * @return {Promise<AgendaFacts>} - Facts, nothing the member may not read
+ * @return {Promise<AgendaFacts>} - Facts
  */
 
 export const readAgendaFacts = async (

@@ -9,7 +9,7 @@ import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { PARKOUR_COPY } from '@/declarations/academy/parkour'
 
 /**
- * Gestures a responsable makes on a whole promotion
+ * Responsable gestures on promotion
  * @typedef {Object} PromotionActions
  * @property {boolean} isSaving - Gesture in flight
  * @property {() => Promise<boolean>} launch - Launch the promotion without waiting
@@ -23,7 +23,7 @@ export interface PromotionActions {
 }
 
 /**
- * Gestures a responsable makes on the journey of one junior
+ * Responsable gestures junior journey
  * @typedef {Object} JuniorActions
  * @property {boolean} isSaving - Gesture in flight
  * @property {() => Promise<boolean>} resign - Record their resignation
@@ -35,7 +35,7 @@ export interface JuniorActions {
 }
 
 /**
- * Post one gesture, then reread the page
+ * Post one gesture
  * @return {{ isSaving: boolean, act: (path: string, body: object, success: string) => Promise<boolean> }} - Runner
  */
 
@@ -57,7 +57,7 @@ const useGesture = () => {
 }
 
 /**
- * Drive the gestures a responsable makes on a promotion
+ * Responsable gestures on promotion
  * @param {string} sessionId - Promotion identifier
  * @return {PromotionActions} - Gestures
  */
@@ -74,7 +74,7 @@ export const usePromotionActions = (sessionId: string): PromotionActions => {
 }
 
 /**
- * Drive the gestures a responsable makes on the journey of one junior
+ * Responsable gestures on junior journey
  * @param {string} juniorId - Junior identifier
  * @return {JuniorActions} - Gestures
  */

@@ -1,19 +1,19 @@
 /**
- * Where a nation sits on the map
+ * Where nation sits on map
  * @typedef {Object} ConcordatPlace
  */
 
 export interface ConcordatPlace {
-  // Mean tile column and row
+  // Mean tile column & row
   x: number
   y: number
   tiles: number
-  // Widest side of its box in tiles
+  // Widest side of box in tiles
   span: number
 }
 
 /**
- * Centre and size of every nation in one pass
+ * Centre & size of every nation
  * @param {Uint8Array} owner - Owner layer
  * @param {number} width - Map width
  * @param {number} count - Nation count
@@ -21,7 +21,7 @@ export interface ConcordatPlace {
  */
 
 export const placesOf = (owner: Uint8Array, width: number, count: number): ConcordatPlace[] => {
-  // Typed sums, a row at a time: the map holds millions of tiles
+  // Typed sums
   const tiles = new Float64Array(count + 1)
   const sumX = new Float64Array(count + 1)
   const sumY = new Float64Array(count + 1)

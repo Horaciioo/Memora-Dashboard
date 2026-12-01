@@ -5,7 +5,7 @@ import type { Editor } from '@tiptap/core'
 
 import { startBlockDrag } from '@/composites/pages/editor/blockMenu'
 import { PAGE_EDITOR_COPY } from '@/declarations/pages/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PAGE_EDITOR_UI } from '@/declarations/ui/variants'
 
 export interface BlockHandleProps {
@@ -17,7 +17,7 @@ export interface BlockHandleProps {
 }
 
 /**
- * Block an element belongs to, an item before its own paragraph
+ * Block an element belongs to
  * @param {EventTarget | null} target - Hovered element
  * @param {HTMLElement} root - Editable root
  * @return {HTMLElement | null} - Block element
@@ -32,8 +32,8 @@ const hoveredBlock = (target: EventTarget | null, root: HTMLElement): HTMLElemen
 }
 
 /**
- * Hover handle beside a block: drag to move, click for its menu
- * @param {BlockHandleProps} props - Editor, frame and gestures
+ * Hover handle drag to move
+ * @param {BlockHandleProps} props - Editor
  * @return {JSX.Element | null}
  */
 

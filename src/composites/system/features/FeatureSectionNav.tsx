@@ -1,8 +1,8 @@
 import { sectionHoldsSwitch } from '@/core/lib/features/filter'
 import { FEATURE_COPY, FEATURE_SECTIONS } from '@/declarations/features/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { FEATURE_STYLES } from '@/declarations/ui/variants'
-import type { FeatureRow } from '@/types/features'
+import type { FeatureRow } from '@/types/content/features'
 
 /**
  * Anchor of a console section
@@ -13,7 +13,7 @@ import type { FeatureRow } from '@/types/features'
 export const featureSectionId = (key: string): string => `feature-section-${key}`
 
 /**
- * Jump list of the console, cut sections marked
+ * Jump list of the console
  * @param {Object} props - Nav
  * @param {ReadonlyMap<string, FeatureRow>} props.rows - Rows by key
  * @return {JSX.Element}

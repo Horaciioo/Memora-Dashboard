@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/elements/actions/Button'
 import { THEME_REGISTRY } from '@/declarations/access/preferences'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { useThemeStore } from '@/core/store/appearance/theme'
 
 export interface ThemeIconButtonProps {
@@ -10,7 +10,7 @@ export interface ThemeIconButtonProps {
 }
 
 /**
- * One glyph showing the theme in force, a click moves on to the next one
+ * One glyph showing the theme
  * @param {string} [className] - Extra classes
  * @return {JSX.Element}
  */

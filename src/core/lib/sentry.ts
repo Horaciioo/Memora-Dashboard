@@ -1,6 +1,6 @@
 import * as Sentry from '@sentry/nextjs'
 
-import { APP_ENVIRONMENT } from '@/declarations/system/environments'
+import { APP_ENVIRONMENT } from '@/declarations/system/infrastructure/environments'
 import { SENTRY_SETTINGS, SCRUBBED_KEYS } from '@/declarations/system/monitoring/reporting'
 
 /**
@@ -13,7 +13,7 @@ export const isSentryEnabled = Boolean(process.env.NEXT_PUBLIC_SENTRY_DSN)
 let started = false
 
 /**
- * Whether one key names something that must never leave the server
+ * Whether key names secret server only
  * @param {string} key - Property name
  * @return {boolean} - Key carries personal data
  */
@@ -25,7 +25,7 @@ const isSensitive = (key: string): boolean => {
 }
 
 /**
- * Replace every sensitive value of one payload
+ * Replace sensitive values of payload
  * @param {unknown} value - Payload
  * @param {number} [depth] - Remaining depth
  * @return {unknown} - Scrubbed payload

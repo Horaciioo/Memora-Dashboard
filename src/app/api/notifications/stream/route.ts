@@ -1,5 +1,5 @@
 import { createStreamRoute } from '@/core/lib/http/route'
-import { liveStreamOf } from '@/core/lib/lives/stream'
+import { liveStreamOf } from '@/core/lib/lives/chat/stream'
 import {
   NOTIFICATION_STREAM_EVENTS,
   NOTIFICATION_TOPICS,
@@ -21,7 +21,7 @@ export const GET = createStreamRoute({
   rateLimit: false,
   descriptor: { summary: 'Receive my notifications as they arrive', tags: ['notifications'] },
   open: async ({ request, session }) =>
-    // Only what is addressed to this member
+    // Only what is addressed to member
     openStream(request, NOTIFICATION_TOPICS.fresh, {
       accept: (payload) => (payload as FreshSignal).recipientId === session.id,
     }),

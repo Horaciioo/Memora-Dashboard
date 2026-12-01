@@ -11,13 +11,13 @@ import type { DiscordIdentity } from '@/core/services/auth/DiscordService'
 import { isFeatureOn } from '@/core/services/features/FeatureService'
 import { ROUTES } from '@/declarations/navigation'
 import { UNBAN_FAILURE_PARAM, UNBAN_FAILURES } from '@/declarations/unban/failures'
-import { ErrorCodes } from '@/utils/constants/errors'
-import { UNBAN_INTAKE_FEATURE } from '@/utils/constants/unban'
-import type { IntegrationCreator } from '@/types/onboarding'
+import { ErrorCodes } from '@/utils/constants/platform/errors'
+import { UNBAN_INTAKE_FEATURE } from '@/utils/constants/live/unban'
+import type { IntegrationCreator } from '@/types/people/onboarding'
 import type { UnbanIdentity } from '@/core/lib/unban/ticket'
 
 /**
- * Creator a sign-in may start on, an unknown one never reaches Discord
+ * Creator a sign-in may start on
  * @param {string} slug - Creator segment from the address
  * @return {Promise<IntegrationCreator>} - Creator
  */
@@ -32,7 +32,7 @@ export const resolveSignInCreator = async (slug: string): Promise<IntegrationCre
 }
 
 /**
- * Hold the account Discord returned as the one filing
+ * Hold account Discord returned
  * @param {string} slug - Creator the round trip started on
  * @param {DiscordIdentity} identity - Account Discord returned
  * @return {Promise<UnbanIdentity>} - Identity to seal in the ticket
@@ -66,7 +66,7 @@ export const unbanFailure = async (
   const ticket = unpackUnbanTicket(cookieStore.get(UNBAN_TICKET_COOKIE)?.value)
   const slug = params.creator ?? ticket?.creator
 
-  // Without a creator there is nowhere to go back to
+  // Without creator nowhere to go back
   if (!slug) return ROUTES.login
 
   const reason =

@@ -3,16 +3,16 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-import { CalendarLayers } from '@/utils/constants/workflow'
-import type { CalendarKindName, CalendarLayerName } from '@/utils/constants/workflow'
-import type { CalendarUnit } from '@/utils/format/calendar'
+import { CalendarLayers } from '@/utils/constants/organisation/calendar'
+import type { CalendarKindName, CalendarLayerName } from '@/utils/constants/organisation/workflow'
+import type { CalendarUnit } from '@/utils/format/domains/calendar'
 
 /**
  * Calendar filter store
  * @typedef {Object} CalendarFiltersStore
  * @property {CalendarLayerName[]} hiddenLayers - Calendars switched off
  * @property {string[]} hiddenCreators - Creators switched off
- * @property {CalendarKindName[]} hiddenKinds - Shapes switched off: zones, periods or entries
+ * @property {CalendarKindName[]} hiddenKinds - Shapes switched off zones
  * @property {CalendarUnit} unit - Span the grid was left on
  * @property {(unit: CalendarUnit) => void} setUnit - Change the span
  * @property {(layers: CalendarLayerName[]) => void} setHiddenLayers - Replace the switched off calendars
@@ -43,7 +43,7 @@ const flip = <T extends string>(list: T[], item: T): T[] =>
 export const useCalendarFiltersStore = create<CalendarFiltersStore>()(
   persist(
     (set) => ({
-      // Absences stay out of the way until asked for
+      // Absences stay out until asked
       hiddenLayers: [CalendarLayers.Absences],
       hiddenCreators: [],
       hiddenKinds: [],
@@ -57,7 +57,7 @@ export const useCalendarFiltersStore = create<CalendarFiltersStore>()(
       setHiddenCreators: (creatorIds) => set({ hiddenCreators: creatorIds }),
       setHiddenKinds: (kinds) => set({ hiddenKinds: kinds }),
     }),
-    // Read after mount, the span always opens on the month
+    // Read after mount
     {
       name: 'calendarFilters',
       skipHydration: true,

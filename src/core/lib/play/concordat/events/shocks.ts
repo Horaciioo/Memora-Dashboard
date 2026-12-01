@@ -6,14 +6,14 @@ import { transferTile } from '@/core/lib/play/concordat/sim/tiles'
 import { largest, richest } from '@/core/lib/play/concordat/events/rules'
 import { addZone } from '@/core/lib/play/concordat/zones'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatShock, ConcordatState } from '@/types/concordat'
+import type { ConcordatShock, ConcordatState } from '@/types/games/concordat'
 import {
   CONCORDAT_WORLD_ORDER,
   ConcordatTies,
   ConcordatWorldKinds,
   ConcordatZoneKinds,
-} from '@/utils/constants/concordat'
-import type { ConcordatWorldKind, ConcordatZoneKind } from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
+import type { ConcordatWorldKind, ConcordatZoneKind } from '@/utils/constants/games/concordat'
 
 const { events } = CONCORDAT
 const DISASTERS: ConcordatZoneKind[] = [
@@ -21,7 +21,7 @@ const DISASTERS: ConcordatZoneKind[] = [
   ConcordatZoneKinds.Flood,
   ConcordatZoneKinds.Storm,
 ]
-// Tiles tried to find the centre of a disaster
+// Tiles tried to find disaster centre
 const CENTRE_TRIES = 60
 
 const shock = (kind: ConcordatWorldKind, state: ConcordatState, length: number): ConcordatShock => {
@@ -39,7 +39,7 @@ const shock = (kind: ConcordatWorldKind, state: ConcordatState, length: number):
   }
 }
 
-// Province of the leader that can leave without costing it over the cap
+// Leader province leaves without costing cap
 const provinceToFree = (state: ConcordatState, holder: number): number => {
   const nation = state.players[holder - 1]
   const stride = state.map.provinces.length + 1
@@ -57,7 +57,7 @@ const provinceToFree = (state: ConcordatState, holder: number): number => {
   return best
 }
 
-// Centre of a disaster inside the land of the leader
+// Disaster centre inside leader land
 const centreIn = (state: ConcordatState, holder: number): number => {
   for (let attempt = 0; attempt < CENTRE_TRIES; attempt++) {
     const tile = Math.floor(nextRandom(state) * state.owner.length)
@@ -68,7 +68,7 @@ const centreIn = (state: ConcordatState, holder: number): number => {
 }
 
 /**
- * Draw the shock to come, null when nothing suits
+ * Draw the shock to come
  * @param {ConcordatState} state - Game
  * @return {ConcordatShock | null} - Shock
  */
@@ -151,7 +151,7 @@ const partnersOf = (state: ConcordatState, holder: number): number[] =>
     .map((tie) => (tie.a === holder ? tie.b : tie.a))
 
 /**
- * Apply the one-off part of a shock when its time comes
+ * One-off shock part at its time
  * @param {ConcordatState} state - Game
  * @param {ConcordatShock} active - Shock
  * @return {void}
@@ -161,7 +161,7 @@ export const applyShock = (state: ConcordatState, active: ConcordatShock): void 
   active.isApplied = true
 
   if (active.kind === ConcordatWorldKinds.Revolt) {
-    // The province leaves, the rest of the nation stays
+    // The province leaves
     for (let tile = 0; tile < state.owner.length; tile++) {
       if (state.map.province[tile] === active.province && state.owner[tile] === active.targets[0]) {
         transferTile(state, tile, 0)
@@ -182,7 +182,7 @@ export const applyShock = (state: ConcordatState, active: ConcordatShock): void 
       until: active.endsAt,
     })
   } else if (active.kind === ConcordatWorldKinds.Tension) {
-    // The leader and its partners lose credit
+    // The leader & its partners lose credit
     adjustTrust(state, active.targets[0], -events.tensionTrust)
     for (const partner of partnersOf(state, active.targets[0])) {
       adjustTrust(state, partner, -events.tensionTrust / 2)

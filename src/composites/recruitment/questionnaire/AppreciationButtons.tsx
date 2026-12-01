@@ -1,9 +1,9 @@
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { QUESTIONNAIRE_COPY } from '@/declarations/recruitment/questionnaireCopy'
 import { INTERVIEW } from '@/declarations/ui/variants'
-import type { AnswerState } from '@/types/recruitment'
-import { AnswerAppreciations } from '@/utils/constants/recruitment'
+import type { AnswerState } from '@/types/organisation/recruitment'
+import { AnswerAppreciations } from '@/utils/constants/organisation/recruitment'
 import { cn } from '@/utils/classnames'
 
 export interface AppreciationButtonsProps {
@@ -40,7 +40,7 @@ const REACTIONS: {
 ]
 
 /**
- * Green, grey and red glyphs on an answer, a second press takes it back
+ * Green
  * @param {AnswerState['appreciation']} value - Reaction in force
  * @param {boolean} [disabled] - Blocks the glyphs
  * @param {(next: AnswerState['appreciation']) => void} onChange - Called with the new reaction
@@ -78,7 +78,7 @@ export const AppreciationButtons = ({ value, disabled, onChange }: AppreciationB
 
 export interface SkipGlyphProps {
   disabled?: boolean
-  // Already left aside, a press brings it back
+  // Already left aside
   isOn?: boolean
   onSkip: () => void
 }

@@ -7,13 +7,13 @@ export interface ScenerySet {
   far: ReactNode
   // Sharp layer at the screen corners
   near: ReactNode
-  // Layer pinned to the top edge, never cropped by the window ratio
+  // Layer pinned to the top edge
   top?: ReactNode
-  // Halo token, the tone when absent
+  // Halo token
   halo?: string
 }
 
-// Set of each hub ground, on a 1600 × 900 canvas
+// Set of each hub ground
 export const SCENERY_SETS: Record<string, ScenerySet> = {
   stopgo: STOPGO_SET,
 }

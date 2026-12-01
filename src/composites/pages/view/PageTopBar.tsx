@@ -12,10 +12,10 @@ import { useBannerHost } from '@/core/hooks/interaction/layout/useBannerHost'
 import { useCopy } from '@/core/hooks/interaction/state/useCopy'
 import { ROUTES } from '@/declarations/navigation'
 import { PAGE_SHARE_COPY } from '@/declarations/pages/copy'
-import { PAGE_OPTIONS_HOST_ID } from '@/declarations/ui/banners'
-import { ICONS } from '@/declarations/ui/icons'
+import { PAGE_OPTIONS_HOST_ID } from '@/declarations/ui/decor/banners/hosts'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PAGE_VIEW_STYLES } from '@/declarations/ui/variants'
-import type { PageDetail } from '@/types/pages'
+import type { PageDetail } from '@/types/content/pages'
 import { cn } from '@/utils/classnames'
 
 export interface PageTopBarProps {
@@ -27,8 +27,8 @@ export interface PageTopBarProps {
 }
 
 /**
- * Banner bar of a page: who is here, save state, share, link
- * @param {PageTopBarProps} props - Page, sync and presence
+ * Page banner save & share
+ * @param {PageTopBarProps} props - Page
  * @return {JSX.Element | null}
  */
 

@@ -39,7 +39,7 @@ export const baccalaureatStats = async (
     stats.set(accountId, entry)
   }
 
-  // Valid words and their points
+  // Valid words & their points
   for (const answer of answers) {
     add(answer.accountId, STAT_KEYS.words, 1)
     if (answer.points >= BACCALAUREAT_SETTINGS.points.unique)

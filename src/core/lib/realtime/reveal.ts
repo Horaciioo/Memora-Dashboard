@@ -1,8 +1,8 @@
-import { REALTIME_SETTINGS } from '@/declarations/system/realtime'
+import { REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
 import { PRESENCE_STYLES } from '@/declarations/ui/variants'
 
 /**
- * Scroll to an element and mark it briefly
+ * Scroll to element & mark briefly
  * @param {HTMLElement | null} element - Target
  * @return {boolean} - Found
  */

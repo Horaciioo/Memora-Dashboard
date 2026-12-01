@@ -2,8 +2,8 @@ import { settleBuildingOnCapture } from '@/core/lib/play/concordat/buildings/cap
 import { neighborsOf, NEIGHBOR_SLOTS } from '@/core/lib/play/concordat/map'
 import { TERRAIN_INCOME } from '@/core/lib/play/concordat/sim/tables'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 const near = new Int32Array(NEIGHBOR_SLOTS)
 const ring = new Int32Array(NEIGHBOR_SLOTS)
@@ -26,7 +26,7 @@ const refreshFront = (state: ConcordatState, tile: number): void => {
   else front.delete(tile)
 }
 
-// Province count and held share of one player
+// Province count & held share
 const countProvince = (state: ConcordatState, player: number, tile: number, step: 1 | -1): void => {
   const province = state.map.province[tile]
   if (!province) return
@@ -45,7 +45,7 @@ const countProvince = (state: ConcordatState, player: number, tile: number, step
 }
 
 /**
- * Give a tile to a player, zero for none
+ * Give a tile to a player
  * @param {ConcordatState} state - Game
  * @param {number} tile - Tile
  * @param {number} to - New owner
@@ -77,7 +77,7 @@ export const transferTile = (state: ConcordatState, tile: number, to: number): v
     countProvince(state, to, tile, 1)
   }
 
-  // Borders of the tile and around it
+  // Borders of the tile & around it
   refreshFront(state, tile)
   const count = neighborsOf(tile, state.map.width, state.map.height, ring)
   for (let slot = 0; slot < count; slot++) refreshFront(state, ring[slot])
@@ -85,7 +85,7 @@ export const transferTile = (state: ConcordatState, tile: number, to: number): v
 }
 
 /**
- * Rebuild counters and borders from the owner layer
+ * Rebuild counters from owner layer
  * @param {ConcordatState} state - Game
  * @return {void}
  */

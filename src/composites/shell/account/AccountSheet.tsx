@@ -12,10 +12,10 @@ import { AccountBadges } from '@/composites/shell/account/AccountBadges'
 import { ROUTES } from '@/declarations/navigation'
 import { ACCOUNT_SHEET, NESTED_BOX } from '@/declarations/ui/blocks'
 import { AUTH_COPY } from '@/declarations/ui/copy/auth'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
-import { ICONS } from '@/declarations/ui/icons'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BOTTOM_SHEET } from '@/declarations/ui/variants'
-import type { ViewContext } from '@/types/access'
+import type { ViewContext } from '@/types/people/access'
 import { cn } from '@/utils/classnames'
 
 export interface AccountSheetProps {
@@ -27,7 +27,7 @@ export interface AccountSheetProps {
 }
 
 /**
- * Account sheet rising from the bottom: creator on screen, theme, settings and sign out, all centred
+ * Account sheet from bottom
  * @param {boolean} open - Sheet is mounted
  * @param {ViewContext} viewContext - View resolved server-side
  * @param {string} displayName - Member name

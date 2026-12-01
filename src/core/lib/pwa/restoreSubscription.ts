@@ -40,7 +40,7 @@ export const restoreSubscription = async (publicKey: string | null): Promise<str
   if (existing) return existing.endpoint
   if (!publicKey || Notification.permission !== 'granted' || hasOptedOut()) return null
 
-  // Permission kept, subscription lost
+  // Permission kept
   const subscription = await registration.pushManager.subscribe({
     userVisibleOnly: true,
     applicationServerKey: decodeKey(publicKey),

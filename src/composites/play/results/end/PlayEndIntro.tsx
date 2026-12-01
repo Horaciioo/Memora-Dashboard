@@ -2,14 +2,14 @@ import { PlayEndFinale } from '@/composites/play/results/end/PlayEndFinale'
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { PLAY_END_COPY } from '@/declarations/play'
 import { PLAY_END_PAGE } from '@/declarations/ui/variants'
-import type { PlayEndReport } from '@/types/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayEndReport } from '@/types/games/play/endgame'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Announcement before the page builds: the title slams in, then the winner is named
- * @param {Object} props - Game and winner
+ * Title slams in before page
+ * @param {Object} props - Game & winner
  * @param {PlayGameName} props.game - Game that ended
- * @param {PlayEndReport['winner']} props.winner - First of the game, null when nobody won
+ * @param {PlayEndReport['winner']} props.winner - First of the game
  * @return {JSX.Element}
  */
 

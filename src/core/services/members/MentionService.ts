@@ -4,13 +4,13 @@ import { prisma } from '@/core/lib/db'
 import { coveringAbsenceFilter } from '@/core/services/absences/AbsenceService/shape'
 import { ABSENCE_COPY } from '@/declarations/absences/copy'
 import { NOTIFICATION_SETTINGS } from '@/declarations/configurations/settings'
-import type { MentionOption } from '@/types/mentions'
-import { AbsenceKinds } from '@/utils/constants/workflow'
+import type { MentionOption } from '@/types/people/mentions'
+import { AbsenceKinds } from '@/utils/constants/organisation/absences'
 
 /**
- * Members a remark can name, the closest names first
+ * Members a remark can name
  * @param {string} term - Letters typed after the at sign
- * @param {string} viewerId - Who writes, never offered
+ * @param {string} viewerId - Who writes
  * @return {Promise<MentionOption[]>} - Members matching
  */
 
@@ -36,15 +36,15 @@ export const searchMentionable = async (
       },
     },
     orderBy: { displayName: 'asc' },
-    // Room to put the closest names first
+    // Room to put closest names first
     take: NOTIFICATION_SETTINGS.mentionResults * 4,
   })
 
-  // A name starting with the letters outranks one that merely holds them
+  // Name starting with letters outranks holding
   const lower = query.toLowerCase()
   const rank = (name: string) => (name.toLowerCase().startsWith(lower) ? 0 : 1)
 
-  // Partly away comes last, whatever the name
+  // Partly away comes last
   const away = (row: (typeof rows)[number]) => (row._count.absences > 0 ? 1 : 0)
 
   return rows

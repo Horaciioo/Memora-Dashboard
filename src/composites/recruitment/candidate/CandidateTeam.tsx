@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 
 import { Button } from '@/components/elements/actions/Button'
-import { AvatarStack } from '@/components/elements/display/Avatar'
+import { AvatarStack } from '@/components/elements/display/avatars/Avatar'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
 import { EditableDetailGrid } from '@/components/structures/inline/EditableDetailGrid'
 import type { EditableEntry } from '@/components/structures/inline/EditableDetailGrid'
@@ -15,12 +15,12 @@ import { useClock } from '@/core/hooks/interaction/state/time/useClock'
 import { useObserving } from '@/core/hooks/data/recruitment/useObserving'
 import type { RecordFile } from '@/core/hooks/data/work/useRecordFile'
 import { pickedOptions } from '@/core/lib/forms/options'
-import { candidateStates, progressOf } from '@/core/lib/recruitment/candidateTimeline'
-import { isInterviewLocked } from '@/core/lib/recruitment/interviewLock'
+import { candidateStates, progressOf } from '@/core/lib/recruitment/candidates/candidateTimeline'
+import { isInterviewLocked } from '@/core/lib/recruitment/interviews/interviewLock'
 import { CANDIDATE_COPY } from '@/declarations/recruitment/candidateCopy'
 import { ROUTES } from '@/declarations/navigation'
 import { RECRUITMENT_COPY, RECRUITMENT_FIELD_COPY } from '@/declarations/recruitment/copy'
-import type { CandidateView } from '@/types/recruitment'
+import type { CandidateView } from '@/types/organisation/recruitment'
 
 export interface CandidateTeamProps {
   candidate: CandidateView
@@ -28,7 +28,7 @@ export interface CandidateTeamProps {
 }
 
 /**
- * Recruiters and observers, with the way to sit in
+ * Recruiters & observers
  * @param {CandidateView} candidate - Applicant followed
  * @param {RecordFile} record - Inline state of their fields
  * @return {JSX.Element}
@@ -39,10 +39,10 @@ export const CandidateTeam = ({ candidate, record }: CandidateTeamProps) => {
   const { detail, file, fields, can } = useRecruitmentState()
   const startInterview = useStartInterview()
   const observe = useObserving()
-  // Read from the card, a seat given in the picker counts too
+  // Read from the card
   const joined = candidate.observers.some((seat) => seat.id === can.viewerId)
 
-  // Once the verdict is given, only a manager or its recruiter moves the observers
+  // Once the verdict is given
   const isLocked = isInterviewLocked(
     candidate.verdictAt !== null,
     candidate.recruiters.map((seat) => seat.id),
@@ -80,12 +80,12 @@ export const CandidateTeam = ({ candidate, record }: CandidateTeamProps) => {
     },
   ]
 
-  // A recruiter of the candidate leads the interview
+  // Candidate recruiter leads interview
   const isRecruiter = candidate.recruiters.some((seat) => seat.id === can.viewerId)
-  // A barred candidate is never taken in interview
+  // Barred candidate never taken in
   const isBarred = detail.bannedIds.includes(candidate.discordId)
   const now = useClock()
-  // The timeline decides the button: review once at the final moment, else start
+  // Timeline decides button at final moment
   const states = candidateStates(
     progressOf(candidate, record.values),
     detail.outcomes,
@@ -103,7 +103,7 @@ export const CandidateTeam = ({ candidate, record }: CandidateTeamProps) => {
           run: () => startInterview(candidate.id),
         }
 
-  // The animation plays on the gesture, not each time the file opens
+  // The animation plays on the gesture
   const [justJoined, setJustJoined] = useState(false)
   const [isAsking, setIsAsking] = useState(false)
 

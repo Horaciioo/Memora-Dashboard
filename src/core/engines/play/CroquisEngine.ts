@@ -15,7 +15,7 @@ import {
   croquisView,
 } from '@/core/services/play/croquis/CroquisViewService'
 import { PLAY_ERRORS } from '@/declarations/play'
-import type { EngineSession, EngineStep, PlayEngine } from '@/types/play'
+import type { EngineSession, EngineStep, PlayEngine } from '@/types/games/play/engine'
 
 // Player actions
 const ACTIONS: Record<

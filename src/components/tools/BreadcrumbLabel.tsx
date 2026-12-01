@@ -8,7 +8,7 @@ export interface BreadcrumbLabelProps {
 }
 
 /**
- * Names the current page in the trail
+ * Names the current page in trail
  * @param {string} label - Record name
  * @return {null}
  */

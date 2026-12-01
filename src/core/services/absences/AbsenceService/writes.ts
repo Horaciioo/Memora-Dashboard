@@ -5,11 +5,15 @@ import { forbidden, invalidInput, notFound } from '@/core/lib/errors'
 import { readDateRange, readText } from '@/core/lib/forms/values'
 import { ABSENCE_SETTINGS, PAGINATION_SETTINGS } from '@/declarations/configurations/settings'
 import { ABSENCE_COPY } from '@/declarations/absences/copy'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import type { FormValues } from '@/types/forms'
-import type { MemberAbsence } from '@/types/members'
-import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/workflow'
-import { AbsenceKinds, AbsenceStatuses, AbsenceThemes } from '@/utils/constants/workflow'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
+import type { FormValues } from '@/types/content/forms'
+import type { MemberAbsence } from '@/types/people/members'
+import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/organisation/workflow'
+import {
+  AbsenceKinds,
+  AbsenceStatuses,
+  AbsenceThemes,
+} from '@/utils/constants/organisation/absences'
 import { countDays } from '@/utils/format/time/dates'
 import {
   ABSENCE_INCLUDE,
@@ -60,7 +64,7 @@ const readSpan = (values: FormValues): { startDate: Date; endDate: Date; dayCoun
     throw invalidInput([{ field: 'dates', message: FORM_COPY.endBeforeStart }])
   }
 
-  // Below the threshold there is nothing to declare
+  // Below threshold nothing to declare
   const dayCount = countDays(startDate, endDate)
 
   if (dayCount <= ABSENCE_SETTINGS.thresholdDays) {
@@ -85,7 +89,7 @@ const readSpan = (values: FormValues): { startDate: Date; endDate: Date; dayCoun
 }
 
 /**
- * Type and theme sent, an unsent one stays as it is
+ * Type & theme sent
  * @param {FormValues} values - Parsed body
  * @return {{ kind?: AbsenceKindName, theme?: AbsenceThemeName }} - Sent choices
  */
@@ -96,7 +100,7 @@ const readChoices = (values: FormValues) => ({
 })
 
 /**
- * Refuse a span that crosses an absence still counting
+ * Refuse span crossing absence
  * @param {string} accountId - Owner of the absence
  * @param {Date} startDate - First day
  * @param {Date} endDate - Last day
@@ -170,7 +174,7 @@ export const createAbsence = async (
 }
 
 /**
- * Edit the dates and the reason of a current absence, by its owner or a responsable
+ * Edit dates & reason of absence
  * @param {string} id - Absence identifier
  * @param {string} reviewerId - Editing member identifier
  * @param {boolean} isAdmin - Editor holds the admin level
@@ -187,7 +191,7 @@ export const updateAbsence = async (
   const current = await prisma.absence.findUnique({ where: { id } })
   if (!current) throw notFound()
 
-  // The owner moves their own, anyone else needs a review right
+  // The owner moves their own
   const isOwner = current.accountId === reviewerId
   if (!isOwner && !(await canReviewAbsence(reviewerId, current.accountId, isAdmin))) {
     throw forbidden()
@@ -216,7 +220,7 @@ export const updateAbsence = async (
       ...readChoices(values),
       // Unsent reason stays
       ...('reason' in values ? { reason: encryptField(readText(values, 'reason')) } : {}),
-      // New dates need a new look from the responsables
+      // New dates need new review
       ...(isOwner && !isAdmin && current.status === AbsenceStatuses.Approved
         ? {
             status: AbsenceStatuses.Pending,
@@ -225,7 +229,7 @@ export const updateAbsence = async (
             reviewNote: null,
           }
         : {}),
-      // A responsable saving a pending request settles it
+      // Responsable saving pending request settles
       ...(!isOwner && current.status === AbsenceStatuses.Pending
         ? { status: AbsenceStatuses.Approved, reviewerId, reviewedAt: new Date() }
         : {}),
@@ -256,7 +260,7 @@ export const removeAbsence = async (
   const row = await prisma.absence.findUnique({ where: { id } })
   if (!row) throw notFound()
 
-  // A member always withdraws their own request
+  // Member always withdraws own request
   if (row.accountId === requesterId) {
     await prisma.absence.delete({ where: { id } })
     return

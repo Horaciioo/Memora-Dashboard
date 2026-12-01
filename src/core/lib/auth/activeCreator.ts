@@ -6,7 +6,7 @@ import { cookies } from 'next/headers'
 import { AUTH_SETTINGS } from '@/declarations/configurations/settings'
 import { isNavigationView } from '@/declarations/navigation'
 import type { NavigationViewName } from '@/declarations/navigation'
-import { cookieName } from '@/utils/constants/cookies'
+import { cookieName } from '@/utils/constants/access/cookies'
 import { DAY_SECONDS } from '@/utils/constants/time'
 
 /**
@@ -59,7 +59,7 @@ export const writeActiveCreator = async (
 ): Promise<void> => {
   const store = await cookies()
 
-  // A hand pick is kept on return
+  // Hand pick kept on return
   if (isAuto) store.set(AUTO_CREATOR_COOKIE, '1', COOKIE_OPTIONS)
   else store.delete(AUTO_CREATOR_COOKIE)
 

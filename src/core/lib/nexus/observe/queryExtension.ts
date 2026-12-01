@@ -10,27 +10,27 @@ import { NEXUS_OBSERVABILITY } from '@/declarations/nexus/observability'
 // Table the report itself writes to
 const SELF_MODEL = 'ErrorEvent'
 
-// Reports go out late so a slow query never waits on them
+// Reports sent late for slow query
 const report = (model: string, operation: string, elapsed: number): void => {
   const requestId = readRequestId()
   logger.warn(
     `[prisma] slow ${model}.${operation} ${Math.round(elapsed)}ms request=${requestId ?? '-'}`
   )
 
-  void import('@/core/services/system/ErrorEventService').then(({ recordError }) =>
+  void import('@/core/services/system/monitoring/ErrorEventService').then(({ recordError }) =>
     recordError({
       severity: 'WARNING',
       source: 'PRISMA',
       message: `Slow query ${model}.${operation}`,
       route: `${model}.${operation}`,
-      // Names and time only, never the values
+      // Names & time only
       context: { model, operation, durationMs: Math.round(elapsed) },
     })
   )
 }
 
 /**
- * Time each query, flag slow ones and class failures
+ * Time each query
  * @type {ReturnType<typeof Prisma.defineExtension>}
  */
 
@@ -46,14 +46,15 @@ export const nexusQueryExtension = Prisma.defineExtension({
           return await query(args)
         } catch (error) {
           OBSERVABILITY.prisma.add(`${model}.${operation}`, performance.now() - startedAt, true)
-          void import('@/core/services/system/ErrorEventService').then(({ recordError }) =>
-            recordError({
-              severity: 'ERROR',
-              source: 'PRISMA',
-              error,
-              route: `${model}.${operation}`,
-              context: { model, operation },
-            })
+          void import('@/core/services/system/monitoring/ErrorEventService').then(
+            ({ recordError }) =>
+              recordError({
+                severity: 'ERROR',
+                source: 'PRISMA',
+                error,
+                route: `${model}.${operation}`,
+                context: { model, operation },
+              })
           )
           throw error
         } finally {

@@ -1,19 +1,19 @@
 import { isCondemned } from '@/core/lib/play/concordat/diplomacy'
 import { alliesOf } from '@/core/lib/play/concordat/diplomacy/ties'
 import { troopCap } from '@/core/lib/play/concordat/sim/economy'
-import { intentRefusal } from '@/core/lib/play/concordat/sim/intents'
+import { intentRefusal } from '@/core/lib/play/concordat/sim/combat/intents'
 import { isOpenTarget } from '@/core/lib/play/concordat/bots/view'
 import { isPushing, zoneTileOf } from '@/core/lib/play/concordat/bots/zone'
 import type { ConcordatBotContext } from '@/core/lib/play/concordat/bots/view'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent, ConcordatState } from '@/types/concordat'
+import type { ConcordatIntent, ConcordatState } from '@/types/games/concordat'
 import { hegemonOf } from '@/core/lib/play/concordat/victory/hegemony'
-import { ConcordatBotLevels } from '@/utils/constants/concordat'
+import { ConcordatBotLevels } from '@/utils/constants/games/concordat'
 
 const { bots } = CONCORDAT
 
 /**
- * A rival that others are already breaking
+ * Rival others already breaking
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Observer
  * @param {number} target - Rival
@@ -37,7 +37,7 @@ const attackersOf = (state: ConcordatState, playerId: number): Set<number> =>
     state.corps.filter((corps) => corps.target === playerId && !corps.feint).map((c) => c.owner)
   )
 
-// Rival with the best odds, null when none is worth the risk
+// Rival with the best odds
 const pickRival = (context: ConcordatBotContext): { id: number; ratio: number } | null => {
   const { state, profile, view } = context
   const attackers = attackersOf(state, view.me.id)
@@ -53,7 +53,7 @@ const pickRival = (context: ConcordatBotContext): { id: number; ratio: number } 
         ? 0.6
         : 1
     const revenge = attackers.has(id) ? 0.7 : 1
-    // Odds matter less and less as the game ages, a weak rival is still a target
+    // Odds matter less as game ages
     const patience = 1 - 0.95 * context.pressure
     const need = (profile.needRatio / Math.max(0.3, profile.aggression)) * edge * revenge * patience
     if (ratio >= need && (!best || ratio > best.ratio)) best = { id, ratio }
@@ -62,7 +62,7 @@ const pickRival = (context: ConcordatBotContext): { id: number; ratio: number } 
   return best
 }
 
-// Share of the troops a push may use, the reserve stays home
+// Share of troops push may use
 const sendable = (context: ConcordatBotContext, wanted: number): number => {
   const base = context.isCaretaker ? bots.caretaker.reserve : context.profile.reserve
   const reserve = base * (1 - 0.8 * context.pressure)
@@ -71,7 +71,7 @@ const sendable = (context: ConcordatBotContext, wanted: number): number => {
 }
 
 /**
- * Pushes of one decision: free land first, then the best rival
+ * Decision pushes free land first
  * @param {ConcordatBotContext} context - Decision
  * @return {ConcordatIntent[]} - Commands
  */
@@ -81,11 +81,11 @@ export const militaryMoves = (context: ConcordatBotContext): ConcordatIntent[] =
   const moves: ConcordatIntent[] = []
   const playerId = view.me.id
 
-  // Troops pile up to the trigger before any push
+  // Troops pile to trigger before push
   if (view.me.troops < troopCap(view.me) * profile.trigger * (1 - 0.7 * context.pressure))
     return moves
 
-  // A push on a zone runs to its end before the next one opens
+  // Zone push runs to end first
   const freeTile =
     view.freeContact && !isPushing(state, playerId, 0) ? zoneTileOf(state, playerId, 0) : -1
   if (freeTile >= 0) {
@@ -101,7 +101,7 @@ export const militaryMoves = (context: ConcordatBotContext): ConcordatIntent[] =
   }
   if (isCaretaker) return moves
 
-  // A recruit keeps to free land while any is left
+  // Recruit keeps to free land
   if (profile.level === ConcordatBotLevels.Recruit && view.freeContact && context.pressure < 0.3) {
     return moves
   }
@@ -127,7 +127,7 @@ export const militaryMoves = (context: ConcordatBotContext): ConcordatIntent[] =
   return moves
 }
 
-// Rare strike on an ally in contact, the less loyal the likelier
+// Rare strike on ally in contact
 const allyBetrayal = (context: ConcordatBotContext): ConcordatIntent | null => {
   const { state, profile, view, roll } = context
   if (roll(9) >= bots.allyBetrayChance * (1 - profile.loyalty)) return null
@@ -149,7 +149,7 @@ const allyBetrayal = (context: ConcordatBotContext): ConcordatIntent | null => {
 }
 
 /**
- * A treaty partner worth betraying: everyone turns on the hegemon, the loyal never else, the late game itches
+ * Treaty partner worth betraying
  * @param {ConcordatBotContext} context - Decision
  * @return {ConcordatIntent | null} - Break order
  */
@@ -168,7 +168,7 @@ export const betrayalMove = (context: ConcordatBotContext): ConcordatIntent | nu
   for (const { id } of view.neighbours) {
     if (isOpenTarget(state, view.me.id, id)) continue
 
-    // The whole world breaks its treaties with the hegemon
+    // Whole world breaks treaties with hegemon
     if (id === hegemon && hegemon !== view.me.id && roll(6) < bots.hegemonBreak) {
       return { kind: 'break', playerId: view.me.id, with: id }
     }

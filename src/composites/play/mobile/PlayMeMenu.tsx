@@ -1,24 +1,24 @@
 'use client'
 
 import AppLink from '@/components/elements/navigation/AppLink'
-import { PLAY_TAB_LABELS } from '@/composites/play/mobile/tabs'
-import { PlayTabGlyph } from '@/composites/play/mobile/PlayTabGlyphs'
+import { PLAY_TAB_LABELS } from '@/composites/play/mobile/navigation/tabs'
+import { PlayTabGlyph } from '@/composites/play/mobile/navigation/PlayTabGlyphs'
 import { AvailabilityMenu } from '@/composites/shell/account/AvailabilityMenu'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_ME_COPY } from '@/declarations/play'
 import { PLAY_BOARD_ADMIN_COPY } from '@/declarations/play/admin'
 import { NESTED_BOX } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_TABS, PLAY_TOPBAR } from '@/declarations/ui/variants'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import { cn } from '@/utils/classnames'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Box under the portrait, three groups: status and admin, own pages, way out
+ * Box under the portrait
  * @param {Object} props - Menu
  * @param {() => void} props.onClose - Fold the menu
- * @param {boolean} [props.hasLeave] - Way back to the dashboard, the phone has no app switch
+ * @param {boolean} [props.hasLeave] - Way back to the dashboard
  * @param {string} [props.menuClassName] - Placement override
  * @return {JSX.Element}
  */
@@ -53,13 +53,11 @@ export const PlayMeMenu = ({
               <PlayTabGlyph name="group" className={PLAY_TABS.menuIcon} />
               <span className={PLAY_TABS.menuText}>{PLAY_ME_COPY.open}</span>
             </button>
-            <span className={NESTED_BOX.rule} aria-hidden="true" />
           </>
         )}
         <AvailabilityMenu rowClassName={PLAY_TABS.menuItem} optionClassName={PLAY_TABS.menuItem} />
         {can(Permissions.PlayManage) && (
           <>
-            <span className={NESTED_BOX.rule} aria-hidden="true" />
             <AppLink
               role="menuitem"
               href={ROUTES.playAdmin}

@@ -5,10 +5,10 @@ import { PlayGameArt } from '@/composites/play/brand/PlayGameArt'
 import { PlayFaces } from '@/composites/play/hub/PlayFaces'
 import { ROUTES } from '@/declarations/navigation'
 import { fillPlayMessage, PLAY_GAMES, PLAY_HUB_COPY } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_HOME } from '@/declarations/ui/variants'
-import type { PlayPerson } from '@/types/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayPerson } from '@/types/games/play/friends'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlayGameTileProps {
   game: PlayGameName
@@ -19,7 +19,7 @@ export interface PlayGameTileProps {
 }
 
 /**
- * Game tile: art edge to edge, name over it, a play key on hover
+ * Game tile art edge to edge
  * @param {PlayGameTileProps} props - Game
  * @return {JSX.Element}
  */

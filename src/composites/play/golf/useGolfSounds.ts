@@ -4,10 +4,10 @@ import { useEffect, useRef } from 'react'
 
 import { playGolfSound, playPowerChime } from '@/composites/play/golf/sound'
 import type { GolfCue, GolfCueKind } from '@/core/hooks/interaction/golf/useGolfPowerCue'
-import { preloadSounds } from '@/core/lib/play/sounds'
+import { preloadSounds } from '@/core/lib/play/visuals/sounds'
 import type { GolfBoardState } from '@/core/lib/play/golf'
-import { GOLF_POWER_SOUNDS, GOLF_SOUNDS } from '@/declarations/play/golf/sounds'
-import type { GolfSoundName } from '@/declarations/play/golf/sounds'
+import { GOLF_POWER_SOUNDS, GOLF_SOUNDS } from '@/declarations/play/golf/look/sounds'
+import type { GolfSoundName } from '@/declarations/play/golf/look/sounds'
 
 // Played powers sound when used
 const CUE_SOUNDS: Record<GolfCueKind, GolfSoundName | null> = {
@@ -17,7 +17,7 @@ const CUE_SOUNDS: Record<GolfCueKind, GolfSoundName | null> = {
 }
 
 /**
- * Power cues, rival powers
+ * Power cues
  * @param {Object} input - Table
  * @param {GolfBoardState} input.board - Board
  * @param {string} input.viewerId - Screen owner
@@ -34,7 +34,7 @@ export const useGolfSounds = ({
   viewerId: string
   cue: GolfCue | null
 }): void => {
-  // Lines already heard, none at first render
+  // Lines already heard
   const heard = useRef<Set<string> | null>(null)
 
   // Files ready before the first shot

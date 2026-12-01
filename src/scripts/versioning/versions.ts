@@ -3,10 +3,10 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { RELEASE_STAGES } from '../../utils/format/version.ts'
-import type { ReleaseStage } from '../../utils/format/version.ts'
+import { RELEASE_STAGES } from '../../utils/format/domains/version.ts'
+import type { ReleaseStage } from '../../utils/format/domains/version.ts'
 
-export { compareVersions, parseVersion } from '../../utils/format/version.ts'
+export { compareVersions, parseVersion } from '../../utils/format/domains/version.ts'
 
 // Repository root
 export const ROOT = dirname(dirname(dirname(dirname(fileURLToPath(import.meta.url)))))
@@ -244,7 +244,7 @@ const PR_TITLE_EMOJIS: Record<string, string> = {
 /**
  * PR changelog from commits
  * @param {string[]} subjects - Commit subjects
- * @return {{ body: string, emoji: string }} - Body and emoji
+ * @return {{ body: string, emoji: string }} - Body & emoji
  */
 
 export const pullRequestChangelog = (subjects: string[]): { body: string; emoji: string } => {

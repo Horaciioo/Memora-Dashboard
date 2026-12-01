@@ -5,11 +5,11 @@ import { isHomeStep, YARD_STEP } from '@/core/lib/play/ludo/track'
 import { LudoEndings } from '@/declarations/play/ludo/settings'
 import type { LudoEndingName } from '@/declarations/play/ludo/settings'
 
-// Score of a place, above any distance walked
+// Score of a place
 const PLACE_WEIGHT = 1000
 
 /**
- * Colour as stored, its race and place
+ * Colour as stored
  * @typedef {Object} LudoStanding
  */
 
@@ -21,7 +21,7 @@ export interface LudoStanding {
 }
 
 /**
- * Step kept for a pawn reaching the goal: the goal plus the pawns already there, the arrival order
+ * Step for pawn reaching goal
  * @param {LudoMap} map - Board
  * @param {number[]} pawns - Steps before the move
  * @return {number} - Step
@@ -31,7 +31,7 @@ export const arrivalStep = (map: LudoMap, pawns: number[]): number =>
   map.goal + pawns.filter((step) => isHomeStep(map, step)).length
 
 /**
- * Seats after a move, the taken pawns back in their yard
+ * Seats after a move
  * @param {T[]} seats - Seats before
  * @param {Object} move - Move
  * @param {LudoMap} move.map - Board
@@ -88,7 +88,7 @@ export const isBoardOver = ({
 }
 
 /**
- * Final score, places first then distance
+ * Final score
  * @param {LudoMap} map - Board
  * @param {LudoStanding} seat - Colour
  * @param {number} seatCount - Places possible

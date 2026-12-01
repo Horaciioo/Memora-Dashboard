@@ -1,28 +1,28 @@
 import { useState } from 'react'
 
-import { Avatar, AvatarStack } from '@/components/elements/display/Avatar'
+import { Avatar, AvatarStack } from '@/components/elements/display/avatars/Avatar'
 import { AddRow } from '@/components/structures/inline/AddRow'
 import { LiveCoordinatorsEditor } from '@/composites/lives/coordination/LiveCoordinatorsEditor'
 import { LIVE_COPY, LIVE_COORDINATION_COPY } from '@/declarations/lives/copy'
 import { LIVE_COORDINATOR } from '@/declarations/lives/registries'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { LIVE_BOARD, LIVE_COORDINATION } from '@/declarations/ui/variants'
-import type { LiveCoordinatorSeat, LiveGap } from '@/types/lives'
+import type { LiveCoordinatorSeat, LiveGap } from '@/types/live/coordination'
 import { cn } from '@/utils/classnames'
-import { CoordinationStatuses } from '@/utils/constants/lives'
+import { CoordinationStatuses } from '@/utils/constants/live/lives'
 import { formatClock } from '@/utils/format/time/dates'
 
 export interface LiveCoordinatorProps {
   seats: LiveCoordinatorSeat[]
   gaps: LiveGap[]
-  // Several coordinators pile their portraits, no names
+  // Several coordinators pile their portraits
   stacked?: boolean
-  // Live whose Coordinators the viewer may change
+  // Live viewer may change coordinators
   editLiveId?: string
 }
 
 /**
- * What a seat says under the name
+ * Seat name answer
  * @param {LiveCoordinatorSeat} seat - Coordinator asked
  * @return {string} - Window or answer
  */
@@ -39,7 +39,7 @@ export const seatNote = (seat: LiveCoordinatorSeat): string => {
 }
 
 /**
- * Line under a seat name: the answer, or the agreed window in small grey italics
+ * Seat name answer line
  * @param {LiveCoordinatorSeat} seat - Coordinator asked
  * @return {JSX.Element}
  */
@@ -56,11 +56,11 @@ export const SeatNote = ({ seat }: { seat: LiveCoordinatorSeat }) => (
 )
 
 /**
- * Coordinators with their agreed hours, and the hours nobody covers
+ * Coordinators with their agreed hours
  * @param {LiveCoordinatorSeat[]} seats - Members asked
  * @param {LiveGap[]} gaps - Uncovered stretches
- * @param {boolean} [stacked] - Pile the portraits when several are asked
- * @param {string} [editLiveId] - Live the viewer may change the Coordinators of
+ * @param {boolean} [stacked] - Pile portraits when several asked
+ * @param {string} [editLiveId] - Live whose coordinators change
  * @return {JSX.Element}
  */
 
@@ -73,7 +73,7 @@ export const LiveCoordinator = ({
   const [isEditing, setEditing] = useState(false)
   const Icon = ICONS[LIVE_COORDINATOR.icon]
 
-  // One window for all: first agreed start to last agreed end
+  // Window for agreed start & end
   const agreed = seats.filter(
     (seat) => seat.status === CoordinationStatuses.Accepted && seat.startsAt && seat.endsAt
   )
@@ -91,7 +91,7 @@ export const LiveCoordinator = ({
         )
     : LIVE_COORDINATION_COPY.seatAsked
 
-  // Drawer and its dashed row, only for who may change the seats
+  // Drawer & its dashed row
   const editor = editLiveId && (
     <>
       <AddRow

@@ -7,7 +7,7 @@ import { loadState, saveState } from './store.ts'
 
 const state = loadState()
 
-// Deploy window, checks ignored until then
+// Deploy window ignores checks
 let pausedUntil = 0
 
 // One round of checks
@@ -43,7 +43,7 @@ const server = createServer((request, response) => {
     return
   }
 
-  // Internal only, Caddy never routes here
+  // Internal only not routed by Caddy
   if (request.method === 'POST' && request.url?.startsWith('/api/pause')) {
     const minutes = Number(new URL(request.url, 'http://x').searchParams.get('minutes') ?? 0)
     const bounded = Math.min(Math.max(minutes, 0), SETTINGS.maxPauseMinutes)

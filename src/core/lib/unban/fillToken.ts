@@ -28,7 +28,7 @@ export interface FillCheck {
 }
 
 /**
- * Token signed when the form is shown
+ * Token signed when form shown
  * @param {string} youtuberId - Creator opened
  * @param {string} formVersionId - Version served
  * @param {number} [now] - Moment of issue
@@ -45,11 +45,11 @@ export const issueFillToken = (
 const refuse = (refusal: FillRefusalName): FillCheck => ({ formVersionId: null, refusal })
 
 /**
- * Check a fill token against the creator being filed
+ * Check fill token against creator
  * @param {string | undefined} token - Value of the hidden field
  * @param {string} youtuberId - Creator being filed
  * @param {number} [now] - Moment of the submission
- * @return {FillCheck} - Version served, or the refusal
+ * @return {FillCheck} - Version served
  */
 
 export const checkFillToken = (
@@ -68,7 +68,7 @@ export const checkFillToken = (
     return refuse(FILL_REFUSALS.Invalid)
   }
 
-  // A robot answers before a person could read
+  // Robot answers before human could read
   if (now - issuedAt < UNBAN_SETTINGS.minFillSeconds * SECOND_MS)
     return refuse(FILL_REFUSALS.TooFast)
   if (now - issuedAt > UNBAN_SETTINGS.ticketMinutes * MINUTE_MS) return refuse(FILL_REFUSALS.Stale)

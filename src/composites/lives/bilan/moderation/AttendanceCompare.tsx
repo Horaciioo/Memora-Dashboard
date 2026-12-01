@@ -1,19 +1,19 @@
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Section } from '@/components/structures/page/Section'
 import { BILAN_COPY } from '@/declarations/lives/bilan'
 import { LIVE_REPORT_COPY } from '@/declarations/lives/moderation'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
-import type { LiveModTime } from '@/types/lives'
+import type { LiveModTime } from '@/types/live/moderation'
 import { formatHourMark } from '@/utils/format/time/dates'
-import { formatSpan } from '@/utils/format/modview'
+import { formatSpan } from '@/utils/format/domains/modview'
 
 export interface AttendanceCompareProps {
   team: LiveModTime[]
 }
 
 /**
- * Hours given on the roll-call against the hours done, with the extra time
+ * Roll-call hours given & done
  * @param {LiveModTime[]} team - Who moderated
  * @return {JSX.Element}
  */
@@ -23,7 +23,7 @@ export const AttendanceCompare = ({ team }: AttendanceCompareProps) => {
   const CrossIcon = ICONS.failure
   const CheckIcon = ICONS.picked
 
-  // "De 20h à 22h" with the hours as the bilan says them
+  // "De 20h à 22h" bilan wording
   const range = (from: string, to: string) =>
     LIVE_REPORT_COPY.spanRange
       .replace('{from}', formatHourMark(from))

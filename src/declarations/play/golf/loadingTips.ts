@@ -1,5 +1,5 @@
 /**
- * Tips read on the Golf loading screen
+ * Golf loading tips
  * @type {readonly string[]}
  */
 

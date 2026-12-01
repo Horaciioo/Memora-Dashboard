@@ -11,12 +11,12 @@ import { ROUTES } from '@/declarations/navigation'
 import { PAGE_MENU_COPY } from '@/declarations/pages/copy'
 import type { PageTemplateName } from '@/declarations/pages/templates'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
-import type { PageSummary } from '@/types/pages'
+import type { PageSummary } from '@/types/content/pages'
 
 /**
  * Where a page lands
  * @typedef {Object} PageMoveTarget
- * @property {string | null} parentId - New parent, null for the root
+ * @property {string | null} parentId - New parent
  * @property {string | null} categoryId - Category of a root page
  * @property {number} position - Index among the new siblings
  */
@@ -46,7 +46,7 @@ export interface PageActions {
 }
 
 /**
- * Create, move and remove pages
+ * Create
  * @return {PageActions} - Gestures
  */
 

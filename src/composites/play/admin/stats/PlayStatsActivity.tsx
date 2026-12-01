@@ -7,16 +7,16 @@ import { PlayBars } from '@/composites/play/admin/stats/PlayCharts'
 import { PlayMetricCard } from '@/composites/play/admin/stats/PlayMetricCard'
 import { PlayStatCard } from '@/composites/play/admin/stats/PlayStatCard'
 import { PlayPageTitle } from '@/composites/play/hub/PlayPageTitle'
-import { peakHour } from '@/core/lib/play/adminStats'
+import { peakHour } from '@/core/lib/play/hub/adminStats'
 import { fillPlayMessage } from '@/declarations/play'
 import { PLAY_BOARD_ADMIN_COPY as COPY } from '@/declarations/play/admin'
 import {
   PLAY_STAT_CARDS,
   PLAY_STAT_HOUR_AXIS,
   PLAY_STAT_RANGES,
-} from '@/declarations/play/statsView'
+} from '@/declarations/play/progress/statsView'
 import { PLAY_HEALTH } from '@/declarations/ui/variants'
-import type { PlayAdminDay, PlayAdminStats } from '@/types/play'
+import type { PlayAdminDay, PlayAdminStats } from '@/types/games/play/admin'
 import { formatNumber } from '@/utils/format/numbers'
 
 const hourText = (hour: number): string => fillPlayMessage(COPY.statsHour, { hour })
@@ -30,8 +30,8 @@ export interface PlayStatsActivityProps {
 }
 
 /**
- * Daily series over the period, then the busy hours
- * @param {PlayStatsActivityProps} props - Stats, days and period switch
+ * Daily series over the period
+ * @param {PlayStatsActivityProps} props - Stats
  * @return {JSX.Element}
  */
 

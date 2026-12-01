@@ -9,18 +9,18 @@ import { useJuniorState } from '@/composites/academy/junior/JuniorFileContext'
 import type { JuniorFileContextState } from '@/composites/academy/junior/JuniorFileContext'
 import { PARKOUR_COPY } from '@/declarations/academy/parkour'
 import { GUIDE_BEACONS } from '@/declarations/academy/guides'
-import { BEACON_ATTRIBUTE } from '@/declarations/ui/beacons'
+import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 import { PARKOUR_STEP } from '@/declarations/ui/variants'
 
 type Gestures = (state: JuniorFileContextState) => ReactNode
 
-// Lives bar of a period in course
+// Lives bar of period in course
 const livesBar: Gestures = ({ parkour }) =>
   parkour && parkour.livesNeeded !== null ? (
     <LiveProgress count={parkour.liveCount} needed={parkour.livesNeeded} />
   ) : null
 
-// The referent of the junior writes the check-in
+// Junior referent writes check-in
 const reviewGesture: Gestures = ({ file, can, setFlow }) =>
   file.junior.referent?.id === can.viewerId && can.writeReviews ? (
     <Button variant="primary" icon="sheet" onClick={() => setFlow('reviews')}>
@@ -28,7 +28,7 @@ const reviewGesture: Gestures = ({ file, can, setFlow }) =>
     </Button>
   ) : null
 
-// A responsable keeps an outcome on the check-in
+// Responsable keeps check-in outcome
 const decisionGesture: Gestures = ({ can, setFlow }) =>
   can.validateReviews ? (
     <Button variant="primary" icon="confirm" onClick={() => setFlow('decisions')}>
@@ -37,7 +37,7 @@ const decisionGesture: Gestures = ({ can, setFlow }) =>
   ) : null
 
 /**
- * Gestures each moment of the journey offers while it is the one in course
+ * Journey moment gestures in course
  * @type {Record<string, (state: JuniorFileContextState) => ReactNode>}
  */
 
@@ -90,7 +90,7 @@ const STEP_GESTURES: Record<string, Gestures> = {
 }
 
 /**
- * Gestures of the moment in course, none for the others
+ * Gestures of the moment in course
  * @param {Object} props - Component props
  * @param {string} props.stepKey - Moment of the journey
  * @return {JSX.Element | null}

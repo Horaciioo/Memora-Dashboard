@@ -1,18 +1,18 @@
 'use client'
 
 import { ModView } from '@/composites/modview/ModView'
-import { useReread } from '@/composites/lives/LiveGate'
+import { useReread } from '@/composites/lives/gate/LiveGate'
 import type { ModViewLiveTools } from '@/composites/modview/ModView'
-import { AvatarProvider } from '@/core/hooks/data/lives/useAvatars'
-import { SharedWordsProvider } from '@/core/hooks/data/lives/useSharedWords'
+import { AvatarProvider } from '@/core/hooks/data/lives/chat/useAvatars'
+import { SharedWordsProvider } from '@/core/hooks/data/lives/chat/useSharedWords'
 import { useLivePanel } from '@/core/hooks/data/lives/useLivePanel'
 import { useLiveModView } from '@/core/hooks/data/lives/useLiveModView'
 import { useModViewPresence } from '@/core/hooks/interaction/scenes/useModViewPresence'
-import type { IconName } from '@/declarations/ui/icons'
-import type { LiveView, ModViewCreator } from '@/types/lives'
-import type { SanctionPanelView } from '@/types/sanctions'
-import { LiveStatuses } from '@/utils/constants/lives'
-import { Permissions } from '@/utils/constants/permissions'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { LiveView, ModViewCreator } from '@/types/live/lives'
+import type { SanctionPanelView } from '@/types/live/sanctions'
+import { LiveStatuses } from '@/utils/constants/live/lives'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export interface LiveModViewProps {
   live: LiveView
@@ -26,7 +26,7 @@ export interface LiveModViewProps {
 /**
  * Mod View of one real live
  * @param {LiveView} live - Live
- * @param {SanctionPanelView | null} panel - Creator panel at the level in force, kept fresh
+ * @param {SanctionPanelView | null} panel - Creator panel at level in force
  * @param {ModViewLiveTools} tools - History
  * @param {{ name: string, icon: IconName | null } | null} fallbackLevel - Creator level
  * @return {JSX.Element}

@@ -4,12 +4,11 @@ import { groupByPage } from '@/declarations/changelog/helpers'
 import type { ChangelogCategory as CategoryLines } from '@/declarations/changelog/helpers'
 import { CHANGELOG_TAGS } from '@/declarations/changelog/releases'
 import { CHANGELOG_BOARD } from '@/declarations/ui/blocks'
-import { TONES } from '@/declarations/ui/theme'
+import { TONES } from '@/declarations/ui/theme/tones'
 import { cn } from '@/utils/classnames'
 
 /**
- * One note category: its title over a card, pages apart by a hairline, one line per change
- * behind a dot of the category's colour
+ * Note category card title
  * @param {CategoryLines} props - Category lines
  * @return {JSX.Element}
  */

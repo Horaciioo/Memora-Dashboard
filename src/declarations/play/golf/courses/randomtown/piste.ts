@@ -2,7 +2,7 @@ import { boosted, slab } from '@/declarations/play/golf/courses/build'
 import { cupField } from '@/declarations/play/golf/courses/randomtown/field'
 import type { GolfHoleLayout, GolfPadLayout, GolfPoint } from '@/core/lib/play/golf/types'
 
-// Push of each cell, rows of three columns, null for plain turf
+// Push of each cell
 const CELLS: (GolfPoint | null)[][] = [
   [null, [0, 1], null],
   [[0.4, 1], null, [-0.4, 1]],
@@ -15,7 +15,7 @@ const COLUMN = 7 / 3
 const LEFT = -3.5
 
 /**
- * La Piste des accélérateurs: a slight climb buried in plates, a col, then the drop
+ * La Piste des accélérateurs buried plates
  * @return {GolfHoleLayout} - Hole
  */
 

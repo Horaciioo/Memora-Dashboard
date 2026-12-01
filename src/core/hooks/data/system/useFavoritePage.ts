@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 
 import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import { FAVORITE_LIMIT } from '@/declarations/ui/favorites'
+import { FAVORITE_LIMIT } from '@/declarations/ui/glyphs/favorites'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 
 /**
@@ -26,7 +26,7 @@ export interface FavoriteState {
  * Favorite star of a page
  * @param {string} path - Page path
  * @param {string} label - Page name
- * @return {FavoriteState} - State and handler
+ * @return {FavoriteState} - State & handler
  */
 
 export const useFavoritePage = (path: string, label: string): FavoriteState => {

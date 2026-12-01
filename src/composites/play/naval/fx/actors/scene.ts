@@ -9,7 +9,7 @@ export type Point = { x: number; y: number }
 /**
  * What an actor paints from
  * @typedef {Object} ActorScene
- * @property {Point} origin - Off-sea start, toward the shooter
+ * @property {Point} origin - Off-sea start
  * @property {number} heading - Angle into the sea
  */
 
@@ -39,7 +39,7 @@ export const cellPoint = ({ frame, strike }: ActorScene, index: number): Point =
 }
 
 /**
- * Departure of one projectile, spread along the shooter's edge
+ * Departure of one projectile
  * @param {ActorScene} scene - Scene
  * @param {number} index - Square order
  * @return {Point} - Pixels
@@ -55,12 +55,12 @@ export const launchPoint = ({ origin, heading, frame }: ActorScene, index: numbe
 }
 
 /**
- * Point of an arc above the sea
+ * Arc point above sea
  * @param {Point} from - Start
  * @param {Point} to - End
  * @param {number} step - Zero to one
  * @param {number} lift - Height share
- * @return {{ x: number; ground: number; height: number }} - Ground and height
+ * @return {{ x: number; ground: number; height: number }} - Ground & height
  */
 
 export const arcPoint = (from: Point, to: Point, step: number, lift: number) => ({

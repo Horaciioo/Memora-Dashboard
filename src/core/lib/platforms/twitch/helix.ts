@@ -1,19 +1,12 @@
-import type { HelixPoll } from '@/core/lib/modview/poll'
-import type { HelixPrediction } from '@/core/lib/modview/prediction'
+import type { HelixPoll } from '@/core/lib/modview/votes/poll'
+import type { HelixPrediction } from '@/core/lib/modview/votes/prediction'
 import { PlatformError, platformRequest } from '@/core/lib/platforms/http'
 import { helixHeaders, readTwitchAppToken } from '@/core/lib/platforms/twitch/oauth'
 import { HELIX_PATHS, TWITCH_ENDPOINTS, TWITCH_LIMITS } from '@/declarations/platforms/twitch'
 import { fragmentsOf } from '@/core/lib/platforms/twitch/fragments'
-import type {
-  ChatBadge,
-  ChatModes,
-  BanDetail,
-  Chatter,
-  ModViewIntent,
-  PinnedMessage,
-  TwitchEmote,
-  UnbanRequest,
-} from '@/types/modview'
+import type { ChatBadge, ChatModes, Chatter, PinnedMessage, TwitchEmote } from '@/types/live/chat'
+import type { BanDetail, UnbanRequest } from '@/types/live/actions'
+import type { ModViewIntent } from '@/types/live/modview'
 
 /**
  * Who acts
@@ -34,7 +27,7 @@ export interface TwitchSeat {
  * @typedef {Object} HelixCall
  * @property {'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'} method - Verb
  * @property {string} path - Helix path
- * @property {Record<string, string | string[]>} query - Query string, a list repeats its key
+ * @property {Record<string, string | string[]>} query - Query string
  * @property {unknown} [body] - JSON body
  */
 
@@ -46,7 +39,7 @@ export interface HelixCall {
 }
 
 /**
- * Clip a reason to what Twitch accepts
+ * Clip reason to Twitch limit
  * @param {string | null} reason - Reason
  * @return {string | undefined} - Clipped reason
  */
@@ -55,7 +48,7 @@ const reasonOf = (reason: string | null): string | undefined =>
   reason ? reason.slice(0, TWITCH_LIMITS.maxReasonLength) : undefined
 
 /**
- * Translate a gesture into its Helix call. Removing a blocked term needs its identifier
+ * Translate gesture into Helix call
  * @param {ModViewIntent} intent - Gesture
  * @param {TwitchSeat} seat - Who acts where
  * @param {string} [termId] - Blocked term identifier
@@ -250,7 +243,7 @@ export const helixCallOf = (
 }
 
 /**
- * Chat settings body of a mode change
+ * Chat settings of mode change
  * @param {Extract<ModViewIntent, { kind: 'mode' }>} intent - Mode change
  * @return {Record<string, unknown>} - Settings patch
  */
@@ -262,7 +255,7 @@ const settingsOf = (intent: Extract<ModViewIntent, { kind: 'mode' }>): Record<st
     case 'followers':
       return {
         follower_mode: intent.enabled,
-        // Twitch counts the follow age in minutes
+        // Twitch counts follow age in minutes
         ...(intent.enabled
           ? {
               follower_mode_duration: Math.min(
@@ -290,7 +283,7 @@ const settingsOf = (intent: Extract<ModViewIntent, { kind: 'mode' }>): Record<st
 }
 
 /**
- * Run one Helix call with the seat's token
+ * Run Helix call with seat token
  * @param {TwitchSeat} seat - Who acts
  * @param {HelixCall} call - Call
  * @return {Promise<T | null>} - Answer
@@ -325,7 +318,7 @@ export const runHelix = <T>(
  */
 
 export const performOnTwitch = async (intent: ModViewIntent, seat: TwitchSeat): Promise<void> => {
-  // A blocked term is removed by its identifier
+  // Blocked term removed by identifier
   let termId: string | undefined
   if (intent.kind === 'term' && intent.remove && intent.list === 'blocked') {
     const terms = await readBlockedTerms(seat)
@@ -337,7 +330,7 @@ export const performOnTwitch = async (intent: ModViewIntent, seat: TwitchSeat): 
 }
 
 /**
- * Whether the seat's account moderates the channel
+ * Whether seat account moderates channel
  * @param {TwitchSeat} seat - Seat
  * @return {Promise<boolean>} - Moderates
  */
@@ -436,7 +429,7 @@ export const readUnbanRequests = async (seat: TwitchSeat): Promise<UnbanRequest[
   const rows: Row[] = []
   let cursor: string | undefined
 
-  // Pages of pending requests, as many as a busy channel stacks up
+  // Pages of pending requests
   for (let page = 0; page < MAX_REQUEST_PAGES; page += 1) {
     const answer = await runHelix<{ data: Row[]; pagination?: { cursor?: string } }>(seat, {
       method: 'GET',
@@ -463,10 +456,10 @@ export const readUnbanRequests = async (seat: TwitchSeat): Promise<UnbanRequest[
 }
 
 /**
- * Account and ban of one viewer, as the unban desk shows them
+ * Account & ban of one viewer
  * @param {TwitchSeat} seat - Seat
  * @param {string} userId - Viewer
- * @return {Promise<BanDetail>} - Detail, empty fields when Twitch has none
+ * @return {Promise<BanDetail>} - Detail
  */
 
 export const readBanDetail = async (seat: TwitchSeat, userId: string): Promise<BanDetail> => {
@@ -505,9 +498,9 @@ export const readBanDetail = async (seat: TwitchSeat, userId: string): Promise<B
 }
 
 /**
- * Profile pictures of several accounts in one call
+ * Profile pictures of accounts in call
  * @param {TwitchSeat} seat - Seat
- * @param {string[]} userIds - Accounts, a hundred at most
+ * @param {string[]} userIds - Accounts
  * @return {Promise<Map<string, string>>} - Picture address by account
  */
 
@@ -529,7 +522,7 @@ export const readAvatars = async (
 }
 
 /**
- * Identifiers of everyone connected to the chat, page after page
+ * Identifiers of everyone in chat
  * @param {TwitchSeat} seat - Seat
  * @return {Promise<Set<string>>} - Twitch user identifiers
  */
@@ -608,7 +601,7 @@ export const readCommunity = async (
 }
 
 /**
- * Title and category of the stream
+ * Title & category of the stream
  * @param {TwitchSeat} seat - Seat
  * @return {Promise<{ title: string, category: string | null, startedAt: string } | null>} - Stream
  */
@@ -648,8 +641,8 @@ export const readStream = async (
 }
 
 /**
- * Streams running now among channels, with the application token
- * @param {string[]} channelIds - Twitch channels, 100 at most
+ * Streams running now among channels
+ * @param {string[]} channelIds - Twitch channels
  * @return {Promise<{ channelId: string, id: string, title: string, startedAt: string }[]>} - Running streams
  */
 
@@ -680,9 +673,9 @@ export const readRunningStreams = async (
 }
 
 /**
- * Emotes of Twitch and of the channel, none locked yet
+ * Emotes of Twitch & of the channel
  * @param {TwitchSeat} seat - Seat
- * @return {Promise<{ global: TwitchEmote[], channel: TwitchEmote[] }>} - Emotes, the channel's empty when Twitch refuses them
+ * @return {Promise<{ global: TwitchEmote[], channel: TwitchEmote[] }>} - Emotes
  */
 
 export const readEmotes = async (
@@ -716,16 +709,16 @@ export const readEmotes = async (
   }
 }
 
-// Pages read of the pending unban requests
+// Pages read of pending unban requests
 const MAX_REQUEST_PAGES = 5
 
-// Pages read of the emotes a member owns
+// Pages read of emotes member owns
 const MAX_EMOTE_PAGES = 10
 
 /**
- * Identifiers of the emotes the seat's account may use on the channel
+ * Emote identifiers the account may use
  * @param {TwitchSeat} seat - Seat
- * @return {Promise<Set<string> | null>} - Identifiers, none when the link lacks the right to read them
+ * @return {Promise<Set<string> | null>} - Identifiers
  */
 
 export const readOwnedEmoteIds = async (seat: TwitchSeat): Promise<Set<string> | null> => {
@@ -751,7 +744,7 @@ export const readOwnedEmoteIds = async (seat: TwitchSeat): Promise<Set<string> |
       if (!cursor) break
     }
   } catch (error) {
-    // A link made before the right existed is simply not checked
+    // Link before right existed not checked
     if (error instanceof PlatformError && [400, 401, 403].includes(error.status)) return null
     throw error
   }
@@ -760,9 +753,9 @@ export const readOwnedEmoteIds = async (seat: TwitchSeat): Promise<Set<string> |
 }
 
 /**
- * Message pinned at the top of the chat
+ * Message pinned atop chat
  * @param {TwitchSeat} seat - Seat
- * @return {Promise<PinnedMessage | null>} - Pin, none when nothing is pinned
+ * @return {Promise<PinnedMessage | null>} - Pin
  */
 
 export const readPin = async (seat: TwitchSeat): Promise<PinnedMessage | null> => {
@@ -796,7 +789,7 @@ export const readPin = async (seat: TwitchSeat): Promise<PinnedMessage | null> =
 }
 
 /**
- * Latest poll of the channel, read with its owner's token
+ * Latest poll of the channel
  * @param {TwitchSeat} seat - Channel owner's seat
  * @return {Promise<HelixPoll | null>} - Poll
  */
@@ -812,7 +805,7 @@ export const readLatestPoll = async (seat: TwitchSeat): Promise<HelixPoll | null
 }
 
 /**
- * Latest prediction of the channel, read with its owner's token
+ * Latest prediction of the channel
  * @param {TwitchSeat} seat - Channel owner's seat
  * @return {Promise<HelixPrediction | null>} - Prediction
  */
@@ -843,17 +836,17 @@ export const readChannelTags = async (seat: TwitchSeat): Promise<string[]> => {
   return answer?.data[0]?.tags ?? []
 }
 
-// Box art kept per category, it never changes
+// Box art kept per category
 const boxArt = new Map<string, string | null>()
 
-// Size asked of the box art, twice what the window draws
+// Size asked of the box art
 const BOX_ART_SIZE = '144x192'
 
 /**
  * Cover picture of a category
  * @param {TwitchSeat} seat - Seat
  * @param {string} categoryId - Category identifier
- * @return {Promise<string | null>} - Picture address, none when Twitch has none
+ * @return {Promise<string | null>} - Picture address
  */
 
 export const readCategoryArt = async (

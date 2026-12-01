@@ -3,17 +3,17 @@
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-import { useLiveFeed } from '@/core/hooks/data/lives/useLiveFeed'
+import { useLiveFeed } from '@/core/hooks/data/lives/chat/useLiveFeed'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import { blankModView } from '@/core/lib/modview/feed'
+import { blankModView } from '@/core/lib/modview/chat/feed'
 import { TWITCH_ENDPOINTS } from '@/declarations/platforms/twitch'
-import type { LiveView } from '@/types/lives'
-import type { ActContext, ModViewDriver, ModViewIntent, ModViewState } from '@/types/modview'
+import type { LiveView } from '@/types/live/lives'
+import type { ActContext, ModViewDriver, ModViewIntent, ModViewState } from '@/types/live/modview'
 
 /**
- * Empty Mod View shown until the snapshot lands
+ * Empty Mod View until snapshot
  * @param {LiveView} live - Live
  * @return {ModViewState} - State
  */
@@ -46,8 +46,7 @@ const playerUrl = (login: string): string => {
 }
 
 /**
- * Drive the Mod View of a real live: snapshot first, then the live feed, gestures sent with the
- * member's own Twitch account
+ * Mod View of real live first
  * @param {LiveView} live - Live
  * @return {ModViewDriver} - Driver
  */
@@ -66,7 +65,7 @@ export const useLiveModView = (live: LiveView): ModViewDriver => {
   )
   const reload = useLiveFeed(live.id, setState, shape)
 
-  // Level name and panel come from the page, reread once the level moved, once per level
+  // Level name & panel from page
   const router = useRouter()
   const reread = useRef<number | null | undefined>(undefined)
   const shown = live.liveconLevel?.level ?? null
@@ -76,12 +75,12 @@ export const useLiveModView = (live: LiveView): ModViewDriver => {
     router.refresh()
   }, [state.liveconLevel, shown, router])
 
-  // Gestures still on their way, a second click on the same one is dropped
+  // Gestures still on their way
   const inFlight = useRef(new Set<string>())
   const act = useCallback(
     async (intent: ModViewIntent, context?: ActContext) => {
       const signature = JSON.stringify(intent)
-      // Already on its way, not refused
+      // Already on its way
       if (inFlight.current.has(signature)) return true
 
       inFlight.current.add(signature)

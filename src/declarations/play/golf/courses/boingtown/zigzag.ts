@@ -2,7 +2,7 @@ import { slabX, track } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Zigzag ou raccourci: four stepped branches with cushioned bends, or a big ramp over the void to the high platform
+ * Zigzag shortcut branches
  * @return {GolfHoleLayout} - Hole
  */
 

@@ -8,19 +8,19 @@ import { APPLICATION_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
 import { WORKER_FILE, WORKER_MESSAGES, WORKER_PARAMS } from '@/declarations/pwa/worker'
 
-// Hashed chunks only exist in a production build
+// Hashed chunks in production only
 const IS_CACHING = process.env.NODE_ENV === 'production'
 
-// This tab asked for the new version
+// This tab asked for new version
 let isRequested = false
 
-// Where the last automatic swap is noted, and the gap before another one may run
+// Where last automatic swap noted
 const AUTO_KEY = 'memora:auto-update'
 const AUTO_GAP_MS = 30_000
 
 /**
- * Whether a reload may let the new version in by itself, once per gap so a bad deploy never loops
- * @return {boolean} - Allowed, and now noted
+ * Whether reload lets new version in
+ * @return {boolean} - Allowed
  */
 
 const claimAutoUpdate = (): boolean => {
@@ -36,7 +36,7 @@ const claimAutoUpdate = (): boolean => {
 }
 
 /**
- * Worker address carrying its settings, a new version being a new address
+ * Worker address carrying its settings
  * @return {string} - Script address
  */
 
@@ -51,24 +51,24 @@ const workerUrl = (): string => {
 }
 
 /**
- * Follow a worker until it waits for the page to let it in
+ * Follow worker until page lets in
  * @param {ServiceWorkerRegistration} registration - Registration
  * @return {void}
  */
 
 const watchWaiting = (registration: ServiceWorkerRegistration): void => {
   const { setWaiting } = usePwaStore.getState()
-  // A reload keeps the old worker in charge, so the new one is let in as soon as it waits, even late
+  // Reload keeps old worker in charge
   const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
   const isReload = navigation?.type === 'reload'
 
-  // Only an update waits, a first install takes over at once
+  // Only an update waits
   const flag = () => {
     if (registration.waiting && navigator.serviceWorker.controller) {
       setWaiting(registration.waiting)
       if (isReload && performance.now() < AUTO_GAP_MS && claimAutoUpdate()) applyUpdate()
     }
-    // A newer deploy replaced the one on offer, the banner would answer nothing
+    // Newer deploy replaced offered one
     else if (usePwaStore.getState().waiting?.state === 'redundant') setWaiting(null)
   }
 
@@ -79,7 +79,7 @@ const watchWaiting = (registration: ServiceWorkerRegistration): void => {
 }
 
 /**
- * Let the new version in, the page reloads once it leads
+ * Let the new version in
  * @return {void}
  */
 
@@ -96,7 +96,7 @@ export const applyUpdate = (): void => {
 }
 
 /**
- * Register the service worker, look for updates on return and reload once the new one leads
+ * Register the service worker
  * @return {void}
  */
 
@@ -106,12 +106,12 @@ export const useServiceWorker = (): void => {
 
     let lastCheck = Date.now()
 
-    // Reload once the version asked for leads
+    // Reload once asked version leads
     const swap = () => {
       if (isRequested) window.location.reload()
     }
 
-    // Back in front, at most once per gap
+    // Back in front
     const check = () => {
       const { registration } = usePwaStore.getState()
       if (document.visibilityState !== 'visible' || !registration) return

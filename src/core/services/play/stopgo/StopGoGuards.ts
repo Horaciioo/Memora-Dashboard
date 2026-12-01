@@ -1,16 +1,16 @@
 import 'server-only'
 
 import { conflict } from '@/core/lib/errors'
-import { readBodyInteger } from '@/core/lib/play/parse'
+import { readBodyInteger } from '@/core/lib/play/words/parse'
 import { isStale } from '@/core/lib/play/stopgo'
 import type { StopGoLockedTable } from '@/core/services/play/stopgo/StopGoTable'
 import { STOPGO_ERRORS } from '@/declarations/play/stopgo/copy'
 import { StopGoRefusals } from '@/declarations/play/stopgo/refusals'
 import type { StopGoRefusal } from '@/declarations/play/stopgo/refusals'
-import { StopGoPhases } from '@/utils/constants/play'
+import { StopGoPhases } from '@/utils/constants/games/stopgo'
 
 /**
- * Refuse a move with the message of a refusal
+ * Refuse move with refusal message
  * @param {StopGoRefusal} refusal - Why
  * @return {never} - Always throws
  */
@@ -20,7 +20,7 @@ export const refuse = (refusal: StopGoRefusal): never => {
 }
 
 /**
- * Guards of any move: race running and turn seen
+ * Guards of any move race turn
  * @param {StopGoLockedTable} table - Table
  * @param {Record<string, unknown>} raw - Body
  * @return {void}
@@ -34,7 +34,7 @@ export const requireLive = (table: StopGoLockedTable, raw: Record<string, unknow
 }
 
 /**
- * Guards of a move on the player's own turn
+ * Guards of move on own turn
  * @param {StopGoLockedTable} table - Table
  * @param {string} accountId - Player
  * @param {Record<string, unknown>} raw - Body

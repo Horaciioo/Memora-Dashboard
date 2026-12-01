@@ -4,13 +4,13 @@ import { prisma } from '@/core/lib/db'
 import { readText } from '@/core/lib/forms/values'
 import { TEMPORARY_KINDS, TEMPORARY_SEATS } from '@/declarations/members/seats'
 import type { TemporaryKind } from '@/declarations/members/seats'
-import type { FormValues } from '@/types/forms'
+import type { FormValues } from '@/types/content/forms'
 
-// Seat rows a member holds in a session, whatever the kind
+// Seat rows member holds in session
 const LIVE_SEAT = { revokedAt: null, forgottenAt: null }
 
 /**
- * Session each temporary function of a member currently points at
+ * Session temporary function points at
  * @param {string} accountId - Member
  * @return {Promise<Record<string, string | null>>} - Session identifier by form field
  */
@@ -43,11 +43,11 @@ export const readTemporaryValues = async (
 }
 
 /**
- * Seat a member in the sessions picked for the temporary functions they hold
+ * Seat member in temporary function sessions
  * @param {string} accountId - Member
  * @param {Set<string>} heldNames - Names of the functions held
  * @param {FormValues} values - Parsed body
- * @return {Promise<void>} - Seats written, a seat already there is left as it is
+ * @return {Promise<void>} - Seats written
  */
 
 export const syncTemporarySeats = async (

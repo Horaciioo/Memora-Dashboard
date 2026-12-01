@@ -7,11 +7,11 @@ import {
   removeMeeting,
   updateMeeting,
 } from '@/core/services/work/MeetingService'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import { summariseChange } from '@/core/services/system/changes'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import { summariseChange } from '@/core/services/system/activity/changes'
 import { notify } from '@/core/services/system/NotificationService'
 import { assertMeetingVisible, workViewer } from '@/core/services/work/visibility'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const PATCH = createProtectedRoute({
   permission: Permissions.MeetingUpdate,

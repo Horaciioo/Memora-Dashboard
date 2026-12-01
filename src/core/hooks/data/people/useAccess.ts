@@ -7,12 +7,12 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { feedbackTitle } from '@/declarations/ui/copy'
 import type { PermissionOverwrite } from '@/core/lib/permissions'
-import type { AccessConsole, AccessSimulation } from '@/types/access'
-import type { AccessCategoryName, MemberRoleName } from '@/utils/constants/hierarchy'
-import type { FunctionKindName } from '@/utils/constants/workflow'
+import type { AccessConsole, AccessSimulation } from '@/types/people/access'
+import type { AccessCategoryName, MemberRoleName } from '@/utils/constants/access/hierarchy'
+import type { FunctionKindName } from '@/utils/constants/organisation/workflow'
 
 /**
- * Colour and glyph of a role or function
+ * Colour & glyph of role
  * @typedef {Object} AppearancePatch
  * @property {string | null} accent - Stored colour
  * @property {string | null} icon - Glyph key
@@ -44,7 +44,7 @@ export interface FunctionInput {
 }
 
 /**
- * Access console state and mutations
+ * Access console state & mutations
  * @typedef {Object} AccessCollection
  * @property {AccessConsole} console - Roles
  * @property {boolean} isSaving - Mutation in flight
@@ -62,7 +62,7 @@ export interface FunctionInput {
  */
 
 /**
- * Role or function a set of accounts is seated on
+ * Role set accounts seated on
  * @typedef {Object} MemberTarget
  * @property {MemberRoleName} [role] - Hierarchy level
  * @property {string} [functionId] - Function identifier
@@ -119,7 +119,7 @@ export interface AccessCollection {
 /**
  * Drive the access console
  * @param {AccessConsole} initial - Console resolved server-side
- * @return {AccessCollection} - State and mutations
+ * @return {AccessCollection} - State & mutations
  */
 
 export const useAccess = (initial: AccessConsole): AccessCollection => {
@@ -143,7 +143,7 @@ export const useAccess = (initial: AccessConsole): AccessCollection => {
     [run]
   )
 
-  // The open layer travels with every write
+  // Open layer travels with every write
   const layer = data.youtuberId
 
   return {

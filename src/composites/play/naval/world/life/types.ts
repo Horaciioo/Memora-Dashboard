@@ -6,7 +6,7 @@ export interface CrownFrond {
 }
 
 /**
- * Things of the decor that move, painted every frame
+ * Things of the decor that move
  * @typedef {Object} DecorActor
  */
 
@@ -76,7 +76,7 @@ export type DecorActor =
 
 export type DecorActorKind = DecorActor['kind']
 
-// Painter of one moving thing, seconds zero when still
+// Painter of one moving thing
 export type ActorPainter<Kind extends DecorActorKind> = (
   pen: CanvasRenderingContext2D,
   actor: Extract<DecorActor, { kind: Kind }>,

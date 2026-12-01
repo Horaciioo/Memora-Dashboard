@@ -1,5 +1,5 @@
 /**
- * Query key carrying why an identity check failed
+ * Query key for identity check failure
  * @type {string}
  */
 

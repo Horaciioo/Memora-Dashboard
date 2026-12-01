@@ -1,13 +1,13 @@
 import 'server-only'
 
-import { promotionPeriods, toPeriodInput } from '@/core/lib/academy/periods'
+import { promotionPeriods, toPeriodInput } from '@/core/lib/academy/periods/periods'
 import { prisma } from '@/core/lib/db'
-import type { PeriodView } from '@/types/academy'
+import type { PeriodView } from '@/types/training/parkour'
 
 /**
- * Read the dated periods of a promotion
+ * Read dated periods of promotion
  * @param {string} sessionId - Promotion identifier
- * @return {Promise<PeriodView[]>} - Periods that exist, in order
+ * @return {Promise<PeriodView[]>} - Periods that exist
  */
 
 export const readPeriods = async (sessionId: string): Promise<PeriodView[]> => {

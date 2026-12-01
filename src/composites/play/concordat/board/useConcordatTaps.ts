@@ -8,17 +8,17 @@ import { tieOfRows } from '@/core/lib/play/concordat'
 import type { ConcordatClientState } from '@/core/lib/play/concordat'
 import { reachOf } from '@/core/lib/play/concordat/sim/area'
 import { baseFor, batteryFor } from '@/core/lib/play/concordat/view/arsenal'
-import { useConcordatViewStore } from '@/core/store/play/concordatView'
+import { useConcordatViewStore } from '@/core/store/play/games/concordatView'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import { ConcordatBuildingKinds } from '@/utils/constants/concordat'
-import type { ConcordatBombName, ConcordatLaunchWeapon } from '@/utils/constants/concordat'
+import { ConcordatBuildingKinds } from '@/utils/constants/games/concordat'
+import type { ConcordatBombName, ConcordatLaunchWeapon } from '@/utils/constants/games/concordat'
 import {
   ConcordatIntents,
   ConcordatShipKinds,
   ConcordatPhases,
   ConcordatTerrains,
   ConcordatTies,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 export interface ConcordatStrike {
   tile: number
@@ -30,7 +30,7 @@ export interface ConcordatStrike {
   y: number
 }
 
-// Silo level a launch tool asks for
+// Silo level launch tool asks
 const siloLevelOf = (tool: { isHeavy: boolean; weapon?: ConcordatLaunchWeapon }): number => {
   if (tool.weapon === 'mirv') return CONCORDAT.weapons.mirv.siloLevel
   if (tool.weapon && tool.weapon in CONCORDAT.weapons.bombs)
@@ -39,11 +39,11 @@ const siloLevelOf = (tool: { isHeavy: boolean; weapon?: ConcordatLaunchWeapon })
   return tool.isHeavy ? CONCORDAT.weapons.heavyLevel : 0
 }
 
-// Pointer travel that moves the tooltip within one nation
+// Pointer travel moves tooltip in nation
 const TIP_TRAVEL = 18
-// Tiles within which a tap picks an own warship
+// Tiles where tap picks own warship
 const SHIP_PICK = 2
-// Two taps closer than this in time and space make a double tap
+// Two close taps are double tap
 const DOUBLE_MS = 380
 const DOUBLE_TRAVEL = 28
 
@@ -67,9 +67,9 @@ export interface ConcordatTapsProps {
 }
 
 /**
- * Hover and tap on the map: tooltip, wash, start picking, expansion and target menu
- * @param {ConcordatTapsProps} props - Game and setters
- * @return {Object} - Hover state and the two handlers
+ * Map hover & tap
+ * @param {ConcordatTapsProps} props - Game & setters
+ * @return {Object} - Hover state & the two handlers
  */
 
 export const useConcordatTaps = ({
@@ -110,7 +110,7 @@ export const useConcordatTaps = ({
     setHover(last.current)
   }
 
-  // Armed tool on a tile: a building goes down at once, a strike asks to be confirmed
+  // Armed tool builds at once
   const applyTool = (tile: number, x: number, y: number) => {
     const { tool } = useConcordatViewStore.getState()
     if (!tool) return
@@ -170,7 +170,7 @@ export const useConcordatTaps = ({
         reachOf(ship.tile, tile, client.map.width) <= SHIP_PICK
     )
 
-  // Fleet tool: pick a warship, send the picked one, or buy a new one at the aimed sea tile
+  // Fleet tool picks or buys warship
   const applyFleet = (tile: number) => {
     const { fleetShip, setFleetShip } = useConcordatViewStore.getState()
     const near = shipNear(tile)
@@ -227,7 +227,7 @@ export const useConcordatTaps = ({
         if (!isDone) mark(tile, 'refused')
       })
     }
-    // On a phone a tap opens the choices, a double tap attacks
+    // On phone tap opens choices
     if (isMobile) {
       const now = Date.now()
       const before = lastTap.current
@@ -241,12 +241,12 @@ export const useConcordatTaps = ({
 
       return setMenu({ holder, tile, x, y })
     }
-    // Hostile land is hit at once, each tap sends the share again
+    // Hostile land is hit at once
     if (tieOfRows(client.systems.ties, client.me, holder) === ConcordatTies.Hostile) return attack()
     setMenu({ holder, tile, x, y })
   }
 
-  // Right click opens the gestures of a nation
+  // Right click opens nation gestures
   const onMenu = (tile: number, x: number, y: number) => {
     const holder = tile < 0 ? 0 : client.owner[tile]
     if (!isSeated || !holder || holder === client.me) return

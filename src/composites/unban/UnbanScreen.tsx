@@ -1,10 +1,10 @@
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { UnbanBoard } from '@/composites/unban/UnbanBoard'
 import { youtuberOptions } from '@/core/services/work/shared'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
 import { UNBAN_COPY } from '@/declarations/unban/copy'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export interface UnbanScreenProps {
   // Request opened by the address
@@ -12,7 +12,7 @@ export interface UnbanScreenProps {
 }
 
 /**
- * Déban. page of the moderators: requests and form
+ * Déban. moderator page requests
  * @param {string} [requestId] - Request opened first
  * @return {Promise<JSX.Element>} - Screen
  */

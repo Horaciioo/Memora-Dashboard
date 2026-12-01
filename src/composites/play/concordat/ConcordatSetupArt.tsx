@@ -2,8 +2,8 @@ import { CONCORDAT_SIZE_DOTS, concordatRegionArt } from '@/declarations/play/con
 import { CONCORDAT_SETUP_ART } from '@/declarations/ui/variants'
 import { CONCORDAT_SETUP_COPY } from '@/declarations/play/concordat/copy'
 import { cn } from '@/utils/classnames'
-import { CONCORDAT_RANDOM_STYLE, ConcordatStyles } from '@/utils/constants/concordat'
-import type { ConcordatSizeName, ConcordatStyleChoice } from '@/utils/constants/concordat'
+import { CONCORDAT_RANDOM_STYLE, ConcordatStyles } from '@/utils/constants/games/concordat'
+import type { ConcordatSizeName, ConcordatStyleChoice } from '@/utils/constants/games/concordat'
 
 /**
  * Silhouette of a map region
@@ -34,7 +34,7 @@ export const ConcordatRegionArt = ({ style }: { style: ConcordatStyleChoice }) =
 }
 
 /**
- * Grid of dots, denser on a bigger map
+ * Grid of dots
  * @param {Object} props - Size
  * @param {ConcordatSizeName} props.size - Size
  * @return {JSX.Element}

@@ -1,7 +1,7 @@
 import { STOPGO_CARDS, StopGoTargets } from '@/declarations/play/stopgo/cards'
 import type { StopGoCardKey } from '@/declarations/play/stopgo/cards'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
-import { StopGoPhases } from '@/utils/constants/play'
+import { StopGoPhases } from '@/utils/constants/games/stopgo'
 
 import { hazardOf, windowOf } from '@/core/lib/play/stopgo/attack'
 import { aimableOf, canPlay, counterOf, isMoving } from '@/core/lib/play/stopgo/rules'
@@ -16,7 +16,7 @@ import { isPicking, needsDraw, sealedOf } from '@/core/lib/play/stopgo/special'
 import { carOf, isOpenCard, raceOf } from '@/core/lib/play/stopgo/turn'
 
 /**
- * Everything one read of a race holds
+ * Everything one race read holds
  * @typedef {Object} StopGoViewInput
  */
 
@@ -30,11 +30,11 @@ export interface StopGoViewInput {
 }
 
 /**
- * Opponents a card may aim at, null when it cannot be played
+ * Opponents a card may aim at
  * @param {StopGoCardKey} key - Card
  * @param {string} accountId - Player on turn
  * @param {StopGoTable} race - Race
- * @return {string[] | null} - Targets, empty for a card without one
+ * @return {string[] | null} - Targets
  */
 
 const targetsFor = (
@@ -47,7 +47,7 @@ const targetsFor = (
   if (!isOpenCard(key)) return null
   if (spec.target === StopGoTargets.None) return canPlay(key, accountId, [], race) ? null : []
 
-  // Opponents who can take the malus, none carrying a sealed card for a mystery
+  // Opponents who can take the malus
   const aimable = aimableOf(spec, race, accountId).filter(
     (id) =>
       key !== 'mystery' || (!carrying.has(id) && race.cars[id].km >= STOPGO_SETTINGS.mysteryCost)
@@ -58,7 +58,7 @@ const targetsFor = (
 }
 
 /**
- * Hand of the reader with the moves each card allows
+ * Reader hand with card moves
  * @param {StopGoViewInput} input - One read of the race
  * @param {StopGoSeatState} seat - Seat of the reader
  * @return {object} - Private part of the board
@@ -77,20 +77,20 @@ const privateOf = ({ game, seats, settings }: StopGoViewInput, seat: StopGoSeatS
   const mustDraw = needsDraw(seat.hand.length, sealedOf(seat.sealed).length)
 
   return {
-    // Safety of the hand that stops the attack aimed at the reader, null without one
+    // Safety of hand stopping reader attack
     counterId:
       isLive && window?.waiting.includes(seat.accountId)
         ? (counterOf(seat.hand, hazardOf(window.card))?.id ?? null)
         : null,
-    // Attack aimed at the reader, whatever the hand holds
+    // Attack aimed at the reader
     isAimed: isLive && !!window?.targets.includes(seat.accountId),
-    // The card of the turn waits on the pile until the player takes it
+    // Turn card waits on pile
     canDraw: isTurn && mustDraw,
     canReveal: isTurn && sealedOf(seat.sealed).length > 0,
-    // Slots taken by sealed cards, nothing of their content
+    // Slots taken by sealed cards
     sealedCount: sealedOf(seat.sealed).length,
     hand: seat.hand.map((card) => ({ id: card.id, key: card.key, isPicking: !!card.isPicking })),
-    // Card id to the targets it may aim at
+    // Card id to aimable targets
     playable: Object.fromEntries(
       isTurn && !mustDraw
         ? seat.hand
@@ -103,7 +103,7 @@ const privateOf = ({ game, seats, settings }: StopGoViewInput, seat: StopGoSeatS
 }
 
 /**
- * Boards of a race, one per reader, built field by field
+ * Boards of a race
  * @param {StopGoViewInput} input - One read of the race
  * @return {(viewerId: string) => object} - Board of a reader
  */
@@ -147,7 +147,7 @@ export const buildBoards = (input: StopGoViewInput) => {
     turnSeconds: settings.turnSeconds,
     mapKm: STOPGO_SETTINGS.mapKm,
     signKm: STOPGO_SETTINGS.signKm,
-    // Attack waiting, nothing of who holds a safety: a table without one waits as long
+    // Attack waiting
     window: window
       ? {
           card: window.card,
@@ -156,7 +156,7 @@ export const buildBoards = (input: StopGoViewInput) => {
           endsAt: game.pendingEndsAt,
         }
       : null,
-    // Player choosing a card, others see no card
+    // Player choosing a card
     pickerId: isPicking(game.pending) ? game.turnId : null,
     pickEndsAt: isPicking(game.pending) ? game.pendingEndsAt : null,
     pileCount: game.drawPile.length,
@@ -177,13 +177,13 @@ export const buildBoards = (input: StopGoViewInput) => {
   return (viewerId: string) => {
     const seat = seats.find((entry) => entry.accountId === viewerId)
 
-    // Spectators and admins read the public part only
+    // Spectators & admins read public part
     return { ...board, you: seat ? privateOf(input, seat) : null }
   }
 }
 
 /**
- * Board of a race as a reader gets it
+ * Race board as reader gets
  * @typedef {Object} StopGoBoardView
  */
 

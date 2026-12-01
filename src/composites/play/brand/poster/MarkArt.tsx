@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 
 import { HERO, Sparks, Stage, tint } from '@/composites/play/brand/poster/stage'
-import type { GameArtFrame } from '@/declarations/play/artFrames'
-import { GAME_ART_FRAMES } from '@/declarations/play/artFrames'
+import type { GameArtFrame } from '@/declarations/play/art/artFrames'
+import { GAME_ART_FRAMES } from '@/declarations/play/art/artFrames'
 
-// Centre of the hero on the wide tile
+// Hero centre on wide tile
 const CENTER = { x: 470, y: 160 }
 
 // Sparks on the wide tile
@@ -20,16 +20,16 @@ export interface MarkArtProps {
   id: string
   // Colour token of the game
   tone: string
-  // Logo mark drawn on the 64 grid
+  // Logo mark on 64 grid
   mark: ReactNode
   scale: number
-  // Replaces the mark on the wide tile
+  // Replaces mark on wide tile
   tile?: ReactNode
 }
 
 /**
- * Card or tile of a game built from its logo mark on the game gradient
- * @param {MarkArtProps} props - Frame, tone, mark and scale
+ * Game tile from logo mark
+ * @param {MarkArtProps} props - Frame
  * @return {JSX.Element}
  */
 

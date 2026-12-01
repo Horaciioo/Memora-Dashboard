@@ -3,12 +3,12 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { BannerSlots, DesignKinds } from '@/declarations/reference/design'
 import type { BannerSlotName, DesignKindName } from '@/declarations/reference/design'
-import type { CreatorDesign } from '@/types/design'
+import type { CreatorDesign } from '@/types/content/design'
 
 /**
  * Read the pictures of one creator
  * @param {string} youtuberId - Creator identifier
- * @return {Promise<CreatorDesign>} - Banners, avatar and logo
+ * @return {Promise<CreatorDesign>} - Banners
  */
 
 export const readDesign = async (youtuberId: string): Promise<CreatorDesign> => {
@@ -59,7 +59,7 @@ const syncLeadBanner = async (youtuberId: string): Promise<void> => {
 }
 
 /**
- * Put a picture in place: a banner joins the bank or replaces one, avatar and logo are swapped
+ * Picture banner bank or replace
  * @param {string} youtuberId - Creator identifier
  * @param {DesignKindName} kind - Picture kind
  * @param {string} url - Stored picture route
@@ -120,7 +120,7 @@ export const dropDesignImage = async (
 }
 
 /**
- * Give a banner a place, or free it
+ * Give a banner a place
  * @param {string} youtuberId - Creator identifier
  * @param {string} bannerId - Banner to move
  * @param {BannerSlotName | null} slot - New place

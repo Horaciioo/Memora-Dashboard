@@ -1,4 +1,4 @@
-import type { FieldCondition, FieldDefinition, FormValues } from '@/types/forms'
+import type { FieldCondition, FieldDefinition, FormValues } from '@/types/content/forms'
 
 /**
  * Check one display rule
@@ -47,7 +47,7 @@ export const visibleFields = (fields: FieldDefinition[], values: FormValues): Fi
   fields.filter((field) => isFieldVisible(field, values))
 
 /**
- * Narrow owned options to the picked owners
+ * Narrow owned options to picked owners
  * @param {FieldDefinition} field - Field declaration
  * @param {FormValues} values - Current values
  * @return {FieldDefinition} - Field with its reachable options
@@ -60,7 +60,7 @@ export const narrowOptions = (field: FieldDefinition, values: FormValues): Field
   const second = field.alsoOwnedBy ? values[field.alsoOwnedBy] : null
   if (!narrowed.options || typeof second !== 'string' || second === '') return narrowed
 
-  // Options tied to a second owner show only under the one picked
+  // Second owner options show under pick
   return {
     ...narrowed,
     options: narrowed.options.filter(
@@ -70,7 +70,7 @@ export const narrowOptions = (field: FieldDefinition, values: FormValues): Field
 }
 
 /**
- * Narrow owned options to the owners picked in the first owner field
+ * Narrow owned options to first owner
  * @param {FieldDefinition} field - Field declaration
  * @param {FormValues} values - Current values
  * @return {FieldDefinition} - Field with its reachable options
@@ -83,7 +83,7 @@ const narrowByOwner = (field: FieldDefinition, values: FormValues): FieldDefinit
   const owners = Array.isArray(picked) ? picked : picked ? [String(picked)] : []
   if (owners.length === 0) return field
 
-  // Inverse reading, whoever belongs to the owners is already covered
+  // Inverse reading
   if (field.excludeOwned) {
     return {
       ...field,
@@ -125,7 +125,7 @@ export const collectMissingRequired = (fields: FieldDefinition[], values: FormVa
     .map((field) => field.name)
 
 /**
- * Settle the fields owned by a field that just changed: defaults are picked, stale picks dropped
+ * Settle fields owned by changed field
  * @param {FieldDefinition[]} fields - Field declarations
  * @param {FormValues} values - Values after the change
  * @param {string} owner - Name of the field that changed
@@ -151,7 +151,7 @@ export const settleOwned = (
 
     if (field.defaultFromOwner) next[field.name] = values[owner] ? [...reachable] : []
     else if (field.defaultPicks && field.ownerField === owner) {
-      // The picks proposed for the owner just chosen, the ones still reachable
+      // Picks proposed for chosen owner
       const proposed = field.defaultPicks[String(values[owner] ?? '')] ?? []
       next[field.name] = proposed.filter((value) => reachable.has(value))
     } else if (Array.isArray(current))

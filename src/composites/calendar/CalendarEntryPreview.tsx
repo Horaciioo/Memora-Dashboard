@@ -4,9 +4,9 @@ import { createPortal } from 'react-dom'
 
 import { CalendarEntryFace } from '@/composites/calendar/CalendarEntryFace'
 import { CALENDAR_SOURCE_REGISTRY } from '@/declarations/calendar/registries'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { CALENDAR_STYLES } from '@/declarations/ui/variants'
-import type { CalendarEntry } from '@/types/calendar'
+import type { CalendarEntry } from '@/types/organisation/calendar'
 import { entrySpan } from '@/utils/format/time/entrySpan'
 
 export interface CalendarEntryPreviewProps {
@@ -17,11 +17,11 @@ export interface CalendarEntryPreviewProps {
 // Width of the card
 const CARD_WIDTH = 288
 
-// Gap between the chip and the card
+// Gap between the chip & the card
 const OFFSET = 14
 
 /**
- * Floating read-only glance at a calendar entry
+ * Floating calendar entry glance
  * @param {CalendarEntry} entry - Entry under the pointer
  * @param {DOMRect} anchor - Bounding box of the chip
  * @return {JSX.Element | null}
@@ -40,7 +40,7 @@ export const CalendarEntryPreview = ({ entry, anchor }: CalendarEntryPreviewProp
   const above = anchor.top > 220
   const top = above ? anchor.top - OFFSET : anchor.bottom + OFFSET
 
-  // Tip lands on the middle of the chip
+  // Tip lands on chip middle
   const tip = Math.max(16, Math.min(anchor.left + anchor.width / 2 - left, CARD_WIDTH - 16))
 
   return createPortal(

@@ -25,7 +25,7 @@ export interface EditableHeadingProps {
 const HEADING_ANCHOR = 'heading'
 
 /**
- * Page title that swaps for an input on click
+ * Page title that turns into input
  * @param {string} value - Current title
  * @param {ReactNode} [lead] - Stands in for the emoji
  * @param {string | null} [glyph] - Emoji of the record

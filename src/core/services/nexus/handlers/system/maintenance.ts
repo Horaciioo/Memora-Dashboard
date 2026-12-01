@@ -2,7 +2,10 @@ import 'server-only'
 
 import { conflict } from '@/core/lib/errors'
 import type { NexusHandler } from '@/core/services/nexus/handlers/types'
-import { readMaintenance, setMaintenance } from '@/core/services/system/MaintenanceModeService'
+import {
+  readMaintenance,
+  setMaintenance,
+} from '@/core/services/system/monitoring/MaintenanceModeService'
 import { SYSTEM_COPY } from '@/declarations/nexus/modulesCopy'
 
 const status: NexusHandler = async () => {

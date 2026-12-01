@@ -1,7 +1,7 @@
 import { ApiClientError } from '@/core/lib/api/client'
 import { SCENARIO_COPY } from '@/declarations/assistant/scenarios/shared'
-import type { ScenarioMove } from '@/types/scenario'
-import { fillTemplate } from '@/utils/format/strings'
+import type { ScenarioMove } from '@/types/organisation/scenario'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 /**
  * Words of a failed save
@@ -18,7 +18,7 @@ export const failure = (error: unknown): ScenarioMove => ({
 })
 
 /**
- * Line of a failure met in a chat
+ * Failure line met in chat
  * @param {unknown} error - Thrown error
  * @return {string} - Readable line
  */

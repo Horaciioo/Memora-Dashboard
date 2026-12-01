@@ -1,9 +1,9 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { academyScope } from '@/core/services/academy/AcademyScope'
 import { openSecondPeriodAnyway } from '@/core/services/academy/parkour/ParkourService'
-import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/FileJournal'
+import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/files/FileJournal'
 import { PARKOUR_COPY } from '@/declarations/academy/parkour'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.AcademyManage,

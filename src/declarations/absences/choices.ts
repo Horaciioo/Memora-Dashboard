@@ -1,5 +1,5 @@
-import { AbsenceKinds, AbsenceThemes } from '@/utils/constants/workflow'
-import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/workflow'
+import { AbsenceKinds, AbsenceThemes } from '@/utils/constants/organisation/absences'
+import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/organisation/workflow'
 
 /**
  * One answer of a declaration step
@@ -16,7 +16,7 @@ export interface AbsenceChoice<Value extends string = string> {
 }
 
 /**
- * Types of absence, in reading order
+ * Types of absence
  * @type {AbsenceChoice[]}
  */
 
@@ -36,7 +36,7 @@ export const ABSENCE_KIND_CHOICES: AbsenceChoice<AbsenceKindName>[] = [
 ]
 
 /**
- * Themes of an absence, in reading order
+ * Themes of an absence
  * @type {AbsenceChoice[]}
  */
 

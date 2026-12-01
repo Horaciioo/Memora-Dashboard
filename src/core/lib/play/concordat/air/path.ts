@@ -1,10 +1,10 @@
 import { CONCORDAT, CONCORDAT_TICKS_PER_SECOND } from '@/declarations/play/concordat/rules'
-import type { ConcordatAirKind } from '@/utils/constants/concordat'
+import type { ConcordatAirKind } from '@/utils/constants/games/concordat'
 
 const { air } = CONCORDAT
 
 /**
- * Fields a flight is worked out from
+ * Fields flight is worked from
  * @typedef {Object} AirFlight
  */
 
@@ -17,7 +17,7 @@ export interface AirFlight {
 }
 
 /**
- * Point of the sky in tiles, with the way the aircraft faces
+ * Point of the sky in tiles
  * @typedef {Object} AirPoint
  */
 
@@ -29,14 +29,14 @@ export interface AirPoint {
   isOrbit: boolean
 }
 
-// Tiles of the centre of a tile
+// Tiles of tile centre
 const centreOf = (tile: number, width: number): [number, number] => [
   (tile % width) + 0.5,
   Math.floor(tile / width) + 0.5,
 ]
 
 /**
- * Ticks an aircraft needs to reach its target
+ * Ticks aircraft need to target
  * @param {ConcordatAirKind} kind - Kind
  * @param {number} base - Airbase tile
  * @param {number} tile - Target tile
@@ -57,7 +57,7 @@ export const legTicks = (
   return Math.max(1, Math.ceil((Math.hypot(tx - bx, ty - by) / speed) * CONCORDAT_TICKS_PER_SECOND))
 }
 
-// Position at a tick, without the heading
+// Position at a tick
 const rawPoint = (
   flight: AirFlight,
   tick: number,
@@ -71,7 +71,7 @@ const rawPoint = (
   const stay = Math.max(0, flight.until - flight.launchedAt - 2 * leg)
   const time = Math.min(Math.max(0, tick - flight.launchedAt), flight.until - flight.launchedAt)
 
-  // The circle opens on the side facing the base
+  // Circle opens on side facing base
   const start = Math.atan2(by - ty, bx - tx)
   const circle = (spent: number): [number, number] => [
     tx + Math.cos(start + turn * spent) * orbit,
@@ -96,9 +96,9 @@ const rawPoint = (
 }
 
 /**
- * Where an aircraft is at a tick, the same on the server and on every screen
+ * Where aircraft is at tick
  * @param {AirFlight} flight - Flight
- * @param {number} tick - Clock, may be fractional
+ * @param {number} tick - Clock
  * @param {number} width - Map width
  * @return {AirPoint} - Point
  */
@@ -112,7 +112,7 @@ export const airPoint = (flight: AirFlight, tick: number, width: number): AirPoi
 }
 
 /**
- * Is the aircraft circling over its target
+ * Aircraft circling its target
  * @param {AirFlight} flight - Flight
  * @param {number} tick - Clock
  * @param {number} width - Map width

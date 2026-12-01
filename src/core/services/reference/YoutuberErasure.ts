@@ -3,7 +3,7 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 
-// A creator owns a lot of rows, the transaction gets time
+// Creator owns many rows
 const ERASE_TIMEOUT_MS = 120_000
 
 /**
@@ -27,9 +27,7 @@ export interface ErasureReport {
 }
 
 /**
- * Erase a creator and everything that belongs to them, nothing that belongs to another creator:
- * the rows that point at the creator alone go, the ones shared with another creator stay and only
- * lose their link to this one, members are never touched
+ * Erase creator & their items
  * @param {string} id - Creator
  * @return {Promise<ErasureReport>} - What went
  */
@@ -38,7 +36,7 @@ export const eraseYoutuber = async (id: string): Promise<ErasureReport> => {
   const youtuber = await prisma.youtuber.findUnique({ where: { id }, select: { id: true } })
   if (!youtuber) throw notFound()
 
-  // Shared with another creator: kept
+  // Shared with another creator kept
   const onlyThis = { youtubers: { some: { id }, every: { id } } }
 
   return prisma.$transaction(
@@ -48,13 +46,13 @@ export const eraseYoutuber = async (id: string): Promise<ErasureReport> => {
       const tasks = await tx.task.deleteMany({ where: onlyThis })
       const projects = await tx.project.deleteMany({ where: onlyThis })
 
-      // Rows that only point softly at the creator would stay orphaned
+      // Rows softly pointing at creator orphaned
       const events = await tx.calendarEvent.deleteMany({ where: { youtuberId: id } })
       const teams = await tx.team.deleteMany({ where: { youtuberId: id } })
       await tx.discordIdentifier.deleteMany({ where: { youtuberId: id } })
       await tx.integrationInvite.deleteMany({ where: { youtuberId: id } })
 
-      // The rest follows by cascade: lives, panels, comments, channels, rights, recruitment
+      // Cascade lives panels comments channels
       await tx.youtuber.delete({ where: { id } })
 
       return {

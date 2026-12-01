@@ -5,14 +5,14 @@ import { PlayAdminFile } from '@/composites/play/admin/PlayAdminFile'
 import { readPlayAdmin, readPlayAdminPlayer } from '@/core/services/play'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { PLAY_BOARD_ADMIN_COPY } from '@/declarations/play/admin'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 interface PlayAdminPlayerProps {
   params: Promise<{ id: string }>
 }
 
 /**
- * Name the browser tab after the player
+ * Name browser tab after player
  * @param {PlayAdminPlayerProps} props - Route context
  * @return {Promise<Metadata>} - Page metadata
  */
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PlayAdminPlayerProps): Promis
 }
 
 /**
- * File of one player: rank card, figures, gestures and journal
+ * Player file rank card & journal
  * @param {PlayAdminPlayerProps} props - Route context
  * @return {Promise<JSX.Element>} - File page
  */

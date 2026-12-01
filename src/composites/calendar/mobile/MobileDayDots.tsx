@@ -1,16 +1,16 @@
 import type { CSSProperties } from 'react'
 
 import { mobileToneOfEntry } from '@/declarations/calendar/registries'
-import { accentColour } from '@/declarations/ui/theme'
+import { accentColour } from '@/declarations/ui/theme/accents'
 import { CALENDAR_MOBILE } from '@/declarations/ui/variants'
-import type { CalendarEntry } from '@/types/calendar'
+import type { CalendarEntry } from '@/types/organisation/calendar'
 
 export interface MobileDayDotsProps {
   entries: CalendarEntry[]
 }
 
 /**
- * Entries of a phone month day as coloured dots, the day itself opens the list
+ * Phone month day coloured dots
  * @param {CalendarEntry[]} entries - Entries to stand for
  * @return {JSX.Element | null}
  */

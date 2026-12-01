@@ -2,8 +2,8 @@ import 'server-only'
 
 import { randomBytes } from 'node:crypto'
 
-import { REALTIME_SETTINGS } from '@/declarations/system/realtime'
-import type { SessionUser } from '@/types/auth'
+import { REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
+import type { SessionUser } from '@/types/people/auth'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
@@ -16,13 +16,13 @@ interface HeldTicket {
   expiresAt: number
 }
 
-// Survives dev hot reloads, shared with the upgrade
+// Survives dev hot reloads
 const globalForTickets = globalThis as unknown as { realtimeTickets?: Map<string, HeldTicket> }
 
 const tickets = (globalForTickets.realtimeTickets ??= new Map())
 
 /**
- * Hand a one-time socket ticket to a signed-in member
+ * One-time socket ticket for member
  * @param {SessionUser} session - Member
  * @return {string} - Ticket
  */
@@ -38,9 +38,9 @@ export const issueTicket = (session: SessionUser): string => {
 }
 
 /**
- * Spend a ticket, once
+ * Spend a ticket
  * @param {string | null} ticket - Ticket from the socket address
- * @return {SessionUser | null} - Member, null when unknown or stale
+ * @return {SessionUser | null} - Member
  */
 
 export const redeemTicket = (ticket: string | null): SessionUser | null => {

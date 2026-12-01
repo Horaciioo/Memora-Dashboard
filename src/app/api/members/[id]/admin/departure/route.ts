@@ -1,11 +1,11 @@
 import { invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { departMember, resolveActor } from '@/core/services/members/admin'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import { DepartureKinds } from '@/utils/constants/hierarchy'
-import type { DepartureKindName } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
+import { DepartureKinds } from '@/utils/constants/access/hierarchy'
+import type { DepartureKindName } from '@/utils/constants/access/hierarchy'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.MemberUpdate,

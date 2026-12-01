@@ -3,7 +3,7 @@
 import Link from '@/components/elements/navigation/AppLink'
 import { useState } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
 import { Checkbox } from '@/components/elements/forms/inputs/Toggle'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
@@ -15,7 +15,7 @@ import { ACCESS_CONSOLE } from '@/declarations/ui/blocks'
 import { ACTION_COPY } from '@/declarations/ui/copy'
 import type { AccessCollection } from '@/core/hooks/data/people/useAccess'
 import type { AccessSelection } from '@/composites/access/AccessConsole'
-import type { AccessMemberView } from '@/types/access'
+import type { AccessMemberView } from '@/types/people/access'
 
 export interface RoleMembersTabProps {
   selection: AccessSelection
@@ -23,9 +23,9 @@ export interface RoleMembersTabProps {
 }
 
 /**
- * Members tab — the accounts carrying the selected role or function
+ * Members tab by role or function
  * @param {AccessSelection} selection - Role or function on screen
- * @param {AccessCollection} access - Console state and mutations
+ * @param {AccessCollection} access - Console state & mutations
  * @return {JSX.Element}
  */
 
@@ -41,7 +41,7 @@ export const RoleMembersTab = ({ selection, access }: RoleMembersTabProps) => {
 
   const members = roster.filter(holds)
 
-  // Neither a leader nor the administration is seated from this tab
+  // Tab seats no leader or admin
   const candidates = roster.filter((account) => account.role === FLOOR_ROLE && !holds(account))
 
   const confirm = async () => {

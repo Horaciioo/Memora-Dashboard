@@ -3,7 +3,7 @@ import { APP_FONTS } from '@/declarations/app'
 import { TWITCH_ENDPOINTS } from '@/declarations/platforms/twitch'
 
 /**
- * Read the origin of one declared URL
+ * Origin of a declared URL
  * @param {string} url - Absolute URL
  * @return {string} - Origin
  */
@@ -33,23 +33,23 @@ const optionalOrigin = (url?: string): string[] => {
 
 const ALLOWED_ORIGINS = {
   images: [originOf(DISCORD_ENDPOINTS.cdn), originOf(TWITCH_ENDPOINTS.images)],
-  // The Twitch player of a live's Mod View
+  // Twitch player of Mod View
   frames: [originOf(TWITCH_ENDPOINTS.player)],
   fonts: [...APP_FONTS.preconnect],
   styles: [originOf(APP_FONTS.stylesheet)],
-  // The client SDK posts crash reports straight to the Sentry ingest host
+  // Client SDK posts to Sentry ingest
   connect: optionalOrigin(process.env.NEXT_PUBLIC_SENTRY_DSN),
 }
 
 /**
- * Build the content security policy of one request
+ * Content security policy per request
  * @param {string} nonce - Per-request nonce
  * @param {boolean} isDevelopment - Development server running
  * @return {string} - Policy header value
  */
 
 export const buildContentSecurityPolicy = (nonce: string, isDevelopment: boolean): string => {
-  // The dev server evaluates its own refresh runtime
+  // Dev server runs refresh runtime
   const scriptSources = [
     "'self'",
     `'nonce-${nonce}'`,
@@ -70,12 +70,12 @@ export const buildContentSecurityPolicy = (nonce: string, isDevelopment: boolean
     ['form-action', "'self'"],
     ['object-src', "'none'"],
     ['manifest-src', "'self'"],
-    // The service worker, never governed by the script nonce
+    // The service worker
     ['worker-src', "'self'"],
   ]
 
   const policy = directives.map((parts) => parts.join(' ')).join('; ')
 
-  // Upgrading only makes sense once the deployment actually serves HTTPS
+  // Upgrade needs HTTPS deployment
   return isDevelopment ? policy : `${policy}; upgrade-insecure-requests`
 }

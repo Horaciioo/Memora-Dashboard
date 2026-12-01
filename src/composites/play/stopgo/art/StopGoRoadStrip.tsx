@@ -3,13 +3,13 @@ export interface StopGoRoadStripProps {
   path: string
   // Tarmac width
   width: number
-  // Kerb stripe colour, the hub keeps the game red
+  // Kerb stripe colour
   color?: string
 }
 
 /**
- * Road strip with coloured and white kerbs and a dashed centre line
- * @param {StopGoRoadStripProps} props - Centre line and width
+ * Road strip kerbs & dashes
+ * @param {StopGoRoadStripProps} props - Centre line & width
  * @return {JSX.Element}
  */
 

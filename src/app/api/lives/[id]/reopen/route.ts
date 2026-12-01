@@ -1,9 +1,9 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { reopenLive } from '@/core/services/lives/LiveService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { LIVE_STATUS_REGISTRY } from '@/declarations/lives/registries'
-import { LiveStatuses } from '@/utils/constants/lives'
-import { Permissions } from '@/utils/constants/permissions'
+import { LiveStatuses } from '@/utils/constants/live/lives'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.LiveRead,

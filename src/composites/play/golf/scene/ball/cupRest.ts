@@ -12,7 +12,7 @@ const { physics } = GOLF_SETTINGS
 const { stack } = GOLF_SCENE
 
 /**
- * Resting spot of a holed ball inside the cup, one per arrival order
+ * Holed ball resting in cup
  * @param {number} seat - Order it fell in
  * @return {[number, number, number]} - Offset from the cup centre
  */
@@ -24,8 +24,8 @@ const stackSpot = (seat: number): [number, number, number] => {
 }
 
 /**
- * Places a holed ball at its stacked resting spot, popping it away once free
- * @param {Object} args - Ball refs and timing
+ * Holed ball resting spot
+ * @param {Object} args - Ball refs & timing
  * @return {void}
  */
 
@@ -52,7 +52,7 @@ export const applyCupRest = ({
   spots: Map<string, Vector3>
   id: string
   hole: GolfHole
-  // Where the ball sleeps, picks the cup
+  // Where the ball sleeps
   at: { x: number; z: number }
   seat: number
   isWaiting: boolean

@@ -1,22 +1,22 @@
 import { API_ROUTES } from '@/core/lib/api/routes'
-import { Permissions } from '@/utils/constants/permissions'
-import type { PermissionName } from '@/utils/constants/permissions'
-import { AbsenceStatuses } from '@/utils/constants/workflow'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
+import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
 import type { AssistantCall, AssistantEntityKind, AssistantRisk } from '@/types/assistant'
 
 /**
- * One thing Memora does in the member's place, through a route that already exists
+ * One gesture Memora does for member
  * @typedef {Object} GestureDef
  * @property {AssistantRisk} risk - Confirmation level
- * @property {AssistantEntityKind | null} target - What it acts on, none for a global gesture
- * @property {PermissionName} [permission] - Right the route asks, none for a personal gesture
- * @property {string} ask - Question, {name} is the target
- * @property {string} done - Sentence once done, {name} is the target
+ * @property {AssistantEntityKind | null} target - What it acts on
+ * @property {PermissionName} [permission] - Right the route asks
+ * @property {string} ask - Question
+ * @property {string} done - Sentence once done
  * @property {string} [sure] - Second question of a strong gesture
  * @property {string} confirmLabel - Button that runs it
  * @property {(id: string, values: Record<string, unknown>) => AssistantCall} call - Request built from the target
- * @property {string} [undo] - Gesture that takes it back, a registry key
- * @property {AssistantEntityKind} [remember] - Kind the answer of the route names
+ * @property {string} [undo] - Gesture that takes it back
+ * @property {AssistantEntityKind} [remember] - Kind the answer names
  */
 
 export interface GestureDef {
@@ -33,7 +33,7 @@ export interface GestureDef {
 }
 
 /**
- * Gestures, the chat never goes beyond this list
+ * Gestures
  * @type {Record<string, GestureDef>}
  */
 
@@ -211,12 +211,12 @@ export const GESTURES = {
 export type GestureId = keyof typeof GESTURES
 
 /**
- * One series of a gesture, run on every item
+ * One series of a gesture
  * @typedef {Object} BatchDef
  * @property {GestureId} each - Gesture run on every item
  * @property {AssistantRisk} risk - Confirmation level
  * @property {PermissionName} [permission] - Right the route asks
- * @property {string} ask - Question, {count} is the number of items
+ * @property {string} ask - Question
  * @property {string} done - Sentence once done
  * @property {string} confirmLabel - Button that runs it
  */
@@ -231,7 +231,7 @@ export interface BatchDef {
 }
 
 /**
- * Series, never taken back as a whole
+ * Series
  * @type {Record<string, BatchDef>}
  */
 

@@ -2,11 +2,11 @@
 
 import { useRouter } from 'next/navigation'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import { AddRow } from '@/components/structures/inline/AddRow'
-import { RowList, type RowListGroup } from '@/components/structures/data/RowList'
+import { RowList, type RowListGroup } from '@/components/structures/data/lists/RowList'
 import { Section } from '@/components/structures/page/Section'
 import { useSessionState } from '@/composites/academy/session/SessionFileContext'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
@@ -14,10 +14,10 @@ import { GUIDE_BEACONS } from '@/declarations/academy/guides'
 import { PARKOUR_PHASES } from '@/declarations/academy/parkour'
 import { ACADEMY_JUNIOR_STATUS_REGISTRY } from '@/declarations/academy/registries'
 import { ROUTES } from '@/declarations/navigation'
-import { BEACON_ATTRIBUTE } from '@/declarations/ui/beacons'
+import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 
 /**
- * Juniors of the session, under the outcome each one reached
+ * Juniors of the session
  * @return {JSX.Element}
  */
 
@@ -26,7 +26,7 @@ export const JuniorsTab = () => {
   const { detail, session, can, hasCandidates, juniorForm, juniorMenu, openJunior } =
     useSessionState()
 
-  // One heading per outcome, where the junior stands on the right
+  // One heading per outcome
   const groups: RowListGroup[] = ACADEMY_JUNIOR_STATUS_REGISTRY.keys
     .map((status) => ({
       id: status,
@@ -45,7 +45,7 @@ export const JuniorsTab = () => {
     }))
     .filter((group) => group.items.length > 0)
 
-  // Accepted, no file yet
+  // Accepted
   if (detail.awaiting.length > 0) {
     groups.push({
       id: 'awaiting',

@@ -7,7 +7,7 @@ import { completeInput } from '@/core/lib/nexus/terminal/complete'
 import { searchHistory, stepHistory } from '@/core/lib/nexus/terminal/history'
 import { NEXUS_TERMINAL_COPY } from '@/declarations/nexus/terminal'
 import { NEXUS_STYLES } from '@/declarations/ui/variants'
-import type { NexusPromptMode, RegistryView } from '@/types/nexus'
+import type { NexusPromptMode, RegistryView } from '@/types/system/nexus'
 
 export interface NexusPromptProps {
   mode: NexusPromptMode
@@ -28,7 +28,7 @@ const PLACEHOLDERS: Record<NexusPromptMode, string> = {
 }
 
 /**
- * Command line with history and completion
+ * Command line with history & completion
  * @param {NexusPromptProps} props - Prompt props
  * @return {JSX.Element}
  */
@@ -44,14 +44,14 @@ export const NexusPrompt = ({
 }: NexusPromptProps) => {
   const [text, setText] = useState(preset)
   const [cursor, setCursor] = useState(history.length)
-  // A lock empties the history under the cursor
+  // Lock empties history under cursor
   const position = Math.min(cursor, history.length)
   const [options, setOptions] = useState<string[]>([])
   const [search, setSearch] = useState<string | null>(null)
   const field = useRef<HTMLInputElement>(null)
   const isSecret = mode === 'password' || mode === 'reauth'
 
-  // Focus on open and after each step
+  // Focus on open & after each step
   useEffect(() => {
     field.current?.focus()
   }, [mode, isBusy])

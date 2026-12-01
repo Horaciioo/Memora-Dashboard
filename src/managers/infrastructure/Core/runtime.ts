@@ -3,20 +3,20 @@ import 'server-only'
 import { bindSecretCipher } from '@/core/lib/crypto'
 import { bindRateLimitStore } from '@/core/lib/http/rateLimit'
 import { logger } from '@/core/lib/logger'
-import { bindLiveTransport, deliverLive } from '@/core/lib/lives/bus'
-import type { LiveEnvelope } from '@/core/lib/lives/bus'
+import { bindLiveTransport, deliverLive } from '@/core/lib/lives/chat/bus'
+import type { LiveEnvelope } from '@/core/lib/lives/chat/bus'
 import { LIVE_TOPICS } from '@/declarations/lives/topics'
 import { readPushIds } from '@/core/lib/push'
-import { runServiceStartSweep } from '@/core/services/lives/ServiceStartService'
+import { runServiceStartSweep } from '@/core/services/lives/team/ServiceStartService'
 import { markRemindersScheduled, runReminderSweep } from '@/core/services/calendar/attendance'
 import { runBirthdayNotices } from '@/core/services/members/BirthdayNoticeService'
-// Satellite on purpose, the push central reaches back into this file
+// Satellite on purpose
 import { deliverPushes, PushRetryError } from '@/core/services/push/DeliveryService'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import { runMaintenance } from '@/core/services/system/MaintenanceService'
-import { startLiveWatcher } from '@/core/services/lives/LiveWatcher'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import { runMaintenance } from '@/core/services/system/monitoring/MaintenanceService'
+import { startLiveWatcher } from '@/core/services/lives/monitoring/LiveWatcher'
 import { LIVE_WORKER_MODES, liveWorkerMode } from '@/declarations/lives/worker'
-import { JOB_REGISTRY } from '@/declarations/system/jobs'
+import { JOB_REGISTRY } from '@/declarations/system/infrastructure/jobs'
 import Sharding from '@/managers/infrastructure/Core/Sharding'
 
 // Survives dev hot reloads
@@ -25,7 +25,7 @@ const globalForRuntime = globalThis as unknown as { sharding?: Sharding }
 let starting: Promise<Sharding> | null = null
 
 /**
- * Back the rate limiter with Redis so every instance shares one counter
+ * Back the rate limiter with Redis
  * @param {Sharding} container - Infrastructure container
  * @return {void}
  */
@@ -34,13 +34,13 @@ const wireRateLimiter = (container: Sharding): void => {
   const cache = container.redis.cache
   if (!container.redis.isReady() || !cache) return
 
-  // The declared prefix may already end with its separator
+  // Declared prefix may end with separator
   const namespace = container.redis.prefix.replace(/:+$/, '')
 
   bindRateLimitStore({
     hit: async (key, windowSeconds) => {
       const namespaced = namespace ? `${namespace}:${key}` : key
-      // Count and lifetime together
+      // Count & lifetime together
       const replies = await cache
         .multi()
         .incr(namespaced)
@@ -60,7 +60,7 @@ const wireRateLimiter = (container: Sharding): void => {
 }
 
 /**
- * Carry live signals through Redis so every instance hears them
+ * Live signals through Redis
  * @param {Sharding} container - Infrastructure container
  * @return {Promise<void>} - Wired
  */
@@ -70,7 +70,7 @@ const wireLiveBus = async (container: Sharding): Promise<void> => {
 
   const channel = `${container.redis.prefix}${LIVE_TOPICS.channel}`
 
-  // Every message of the channel lands on the local bus
+  // Channel messages on the bus
   container.redis.on('message', (heard: string, message: string) => {
     if (heard !== channel) return
 
@@ -92,7 +92,7 @@ const wireLiveBus = async (container: Sharding): Promise<void> => {
 }
 
 /**
- * Let stored secrets be encrypted at rest
+ * Encrypt stored secrets at rest
  * @param {Sharding} container - Infrastructure container
  * @return {void}
  */
@@ -100,7 +100,7 @@ const wireLiveBus = async (container: Sharding): Promise<void> => {
 const wireCipher = (container: Sharding): void => {
   if (!container.config.isEnabled('encryption')) return
 
-  // A switched on subject without its key must not look active
+  // Keyless active subject
   if (!container.encryption.isReady()) {
     logger.error('[runtime] encryption is enabled but not ready, check ENCRYPTION_KEY')
 
@@ -136,7 +136,7 @@ const journalFailure = async (name: string, run: () => Promise<unknown>): Promis
 }
 
 /**
- * Push one batch, a busy push service retried without filling the journal
+ * Push one batch
  * @param {Record<string, unknown>} payload - Job payload
  * @return {Promise<void>} - Delivered
  */
@@ -145,7 +145,7 @@ const runPushJob = async (payload: Record<string, unknown>): Promise<void> => {
   try {
     await deliverPushes(readPushIds(payload))
   } catch (error) {
-    // A busy push service is worth a retry, not a journal line
+    // Busy push service worth a retry
     if (error instanceof PushRetryError) throw error
 
     await journalFailure('push', () => Promise.reject(error))
@@ -153,7 +153,7 @@ const runPushJob = async (payload: Record<string, unknown>): Promise<void> => {
 }
 
 /**
- * Declare what each queue runs. Handlers are registered before the queues load
+ * Queue handlers registered before loading
  * @param {Sharding} container - Infrastructure container
  * @return {void} - Registered
  */
@@ -185,7 +185,7 @@ const registerJobs = (container: Sharding): void => {
 }
 
 /**
- * Put every recurring job on its cron
+ * Every recurring job on its cron
  * @param {Sharding} container - Infrastructure container
  * @return {Promise<void>} - Scheduled
  */
@@ -229,7 +229,7 @@ export const startRuntime = async (): Promise<Sharding> => {
       await wireLiveBus(container)
       await scheduleJobs(container)
 
-      // Platform sessions live here unless a separate worker keeps them
+      // Platform sessions live here
       if (liveWorkerMode() === LIVE_WORKER_MODES.inline) startLiveWatcher()
 
       return container

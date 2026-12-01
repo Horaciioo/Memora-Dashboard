@@ -1,26 +1,26 @@
 import type { Metadata } from 'next'
 import { LiveClosedNotice } from '@/composites/lives/notices/LiveClosedNotice'
 import { LiveDeniedNotice } from '@/composites/lives/notices/LiveDeniedNotice'
-import { LiveGate } from '@/composites/lives/LiveGate'
+import { LiveGate } from '@/composites/lives/gate/LiveGate'
 import { LiveModView } from '@/composites/modview/LiveModView'
 import { activeCoordinatorIds } from '@/core/lib/lives/coordination'
-import { focusableMembers } from '@/core/services/lives/FocusService'
-import { readPanelMemory } from '@/core/services/lives/LiveInsightService'
+import { focusableMembers } from '@/core/services/lives/modview/FocusService'
+import { readPanelMemory } from '@/core/services/lives/monitoring/LiveInsightService'
 import { readLive } from '@/core/services/lives/LiveService'
-import { channelAccess, listModViewCreators } from '@/core/services/lives/ModViewService'
+import { channelAccess, listModViewCreators } from '@/core/services/lives/modview/ModViewService'
 import { listLevels, readCurrentState } from '@/core/services/livecon/LiveconService'
 import { readPanel } from '@/core/services/sanctions/SanctionService'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { levelOfCreator } from '@/declarations/livecon/levels'
 import { LIVE_COPY } from '@/declarations/lives/copy'
 import { MODVIEW_PAGE } from '@/declarations/ui/variants'
-import { MemberRoles } from '@/utils/constants/hierarchy'
-import { LivePlatforms } from '@/utils/constants/lives'
-import { SanctionPanels } from '@/utils/constants/moderation'
-import { Permissions } from '@/utils/constants/permissions'
+import { MemberRoles } from '@/utils/constants/access/hierarchy'
+import { LivePlatforms } from '@/utils/constants/live/lives'
+import { SanctionPanels } from '@/utils/constants/live/moderation'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Name the browser tab after the creator
+ * Name browser tab after creator
  * @param {Object} context - Route context
  * @param {Promise<{ id: string }>} context.params - Live identifier
  * @return {Promise<Metadata>} - Page metadata
@@ -41,7 +41,7 @@ export async function generateMetadata({
       title: LIVE_COPY.modViewTab.replace('{name}', youtuber.name),
     }
   } catch {
-    // A live out of reach keeps the page's own title
+    // Out-of-reach live keeps its title
     return { title: LIVE_COPY.title }
   }
 }
@@ -70,7 +70,7 @@ export default async function LivePage({ params }: { params: Promise<{ id: strin
     )
   }
 
-  // Only a moderator of the channel enters
+  // Only a channel moderator enters
   const verdict = await channelAccess(session.id, live)
   if (!verdict.allowed) {
     return (
@@ -81,7 +81,7 @@ export default async function LivePage({ params }: { params: Promise<{ id: strin
     )
   }
 
-  // Panel of the creator at the level in force
+  // Creator panel at level in force
   const [levels, state, creators] = await Promise.all([
     listLevels(),
     readCurrentState(perimeter),

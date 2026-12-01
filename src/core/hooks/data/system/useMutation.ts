@@ -6,10 +6,10 @@ import { useMutation as useQueryMutation } from '@tanstack/react-query'
 import { ApiClientError, messageOf } from '@/core/lib/api/client'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
 import type { FeedbackTitle } from '@/declarations/ui/copy'
-import type { FieldIssue } from '@/types/forms'
+import type { FieldIssue } from '@/types/content/forms'
 
 /**
- * Shared mutation state of every domain hook
+ * Shared mutation state of hooks
  * @typedef {Object} MutationState
  * @property {boolean} isSaving - Request in flight
  * @property {FieldIssue[]} issues - Field rejections of the last attempt
@@ -26,7 +26,7 @@ export interface MutationState {
 
 /**
  * Wrap a mutation with its loading
- * @return {MutationState} - Mutation state and runner
+ * @return {MutationState} - Mutation state & runner
  */
 
 export const useMutation = (): MutationState => {

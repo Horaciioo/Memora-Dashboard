@@ -20,7 +20,7 @@ export interface NavalFoeChip {
 }
 
 /**
- * Chips of the captains facing the viewer: pick the sea to aim at
+ * Captain chips pick sea
  * @param {Object} props - Foes
  * @param {NavalFoeChip[]} props.chips - Captains
  * @param {number} props.total - Ships per fleet

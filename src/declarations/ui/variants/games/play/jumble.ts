@@ -1,4 +1,4 @@
-import { setupStyles } from '@/declarations/ui/variants/games/play/boards'
+import { setupStyles } from '@/declarations/ui/variants/games/play/setupStyles'
 import { RESULT, SETUP_VIOLET } from '@/declarations/ui/variants/games/play/shared'
 
 /**
@@ -14,7 +14,7 @@ export const JUMBLE_BOARD = {
   clockTrack: 'h-3 w-full overflow-hidden rounded-full bg-[var(--play-chip)]',
   clock: 'play-jumble-clock h-full w-full rounded-full',
   lead: 'text-center text-sm text-[var(--play-ink-soft)]',
-  // Tiles and slots
+  // Tiles & slots
   tiles: 'flex w-full max-w-3xl flex-wrap items-center justify-center gap-2 sm:gap-3',
   tile: 'play-jumble-tile w-[clamp(2.6rem,min(13vw,9dvh),4.6rem)] text-[clamp(1.5rem,min(6.5vw,5.6dvh),2.8rem)] uppercase',
   tileFlip: 'play-jumble-flip',
@@ -23,10 +23,9 @@ export const JUMBLE_BOARD = {
   slots: 'flex flex-wrap items-end justify-center gap-1.5',
   slot: 'play-jumble-slot w-[clamp(1.2rem,min(4.2vw,4.4dvh),2.2rem)] text-[clamp(1rem,min(3vw,3.2dvh),1.6rem)] leading-tight',
   slotHint: 'play-jumble-slot-hint',
-  // Fixed height, the board never jumps between phases
+  // Fixed height
   zone: 'flex min-h-[min(14rem,22dvh)] w-full flex-col items-center justify-start gap-4',
-  // Answer field
-  // Phone: the key under the field, full width
+  // Phone key under field
   form: 'flex w-full max-w-md flex-col items-stretch gap-2 sm:flex-row sm:items-center',
   input:
     'min-w-0 flex-1 rounded-xl bg-[var(--play-chip)] px-4 py-3 text-center text-lg font-extrabold tracking-widest text-[var(--play-ink)] uppercase placeholder:font-normal placeholder:tracking-normal placeholder:normal-case placeholder:text-[var(--play-ink-faint)] focus:bg-[var(--play-panel-strong)] focus:outline-none',
@@ -46,7 +45,7 @@ export const JUMBLE_BOARD = {
 } as const
 
 /**
- * Setup drawer of a new Jumble game
+ * New Jumble setup drawer
  * @type {PlaySetupStyles}
  */
 

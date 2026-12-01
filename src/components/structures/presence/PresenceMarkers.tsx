@@ -6,7 +6,7 @@ import { PresenceAvatar } from '@/components/structures/presence/PresenceAvatar'
 import { useAnchorElements } from '@/core/hooks/data/realtime/useAnchorElements'
 import { anchorOfPlace } from '@/core/lib/realtime/anchors'
 import { PRESENCE_STYLES } from '@/declarations/ui/variants'
-import type { PresenceMember } from '@/types/presence'
+import type { PresenceMember } from '@/types/people/presence'
 
 export interface PresenceMarkersProps {
   members: PresenceMember[]
@@ -16,7 +16,7 @@ export interface PresenceMarkersProps {
 
 /**
  * Portraits sitting on the touched elements
- * @param {PresenceMarkersProps} props - Members and route
+ * @param {PresenceMarkersProps} props - Members & route
  * @return {JSX.Element[]}
  */
 

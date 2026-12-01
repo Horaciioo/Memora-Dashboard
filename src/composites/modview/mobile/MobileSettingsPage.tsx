@@ -2,12 +2,12 @@
 
 import { useState } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
 import { Toggle } from '@/components/elements/forms/inputs/Toggle'
-import type { PageOption } from '@/components/structures/page/PageOptions'
+import type { PageOption } from '@/components/structures/page/header/PageOptions'
 import { ChatButtonsPanel } from '@/composites/modview/chatButtons/ChatButtonsPanel'
-import { EndLiveButton } from '@/composites/modview/EndLiveButton'
+import { EndLiveButton } from '@/composites/modview/stream/EndLiveButton'
 import { MobileActionsPanel } from '@/composites/modview/mobile/MobileActionsPanel'
 import { PageOrderPanel } from '@/composites/modview/mobile/PageOrderPanel'
 import { MobileUnbanDesk } from '@/composites/modview/mobile/MobileUnbanDesk'
@@ -16,24 +16,24 @@ import { ReasonsPanel } from '@/composites/modview/reasons/ReasonsPanel'
 import type { ActRunner, GateCheck } from '@/composites/modview/types'
 import { useOwnLiveFigures } from '@/core/hooks/data/lives/useOwnLiveFigures'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
-import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actionCopy'
+import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actions/actionCopy'
 import { LIVE_HUB_METRICS } from '@/declarations/lives/hub'
-import { CHAT_BUTTON_COPY } from '@/declarations/modview/chatButtons'
-import { REASON_COPY } from '@/declarations/modview/reasons'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { CHAT_BUTTON_COPY } from '@/declarations/modview/settings/chatButtons'
+import { REASON_COPY } from '@/declarations/modview/actions/reasons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_MOBILE_COPY as COPY } from '@/declarations/modview/mobile'
 import { LIVE_HUB_STYLES, MODVIEW_MOBILE, MODVIEW_SETTINGS } from '@/declarations/ui/variants'
 import { useFeatures } from '@/managers/front-end/FeaturesManager'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
-import type { ModViewState } from '@/types/modview'
+import type { ModViewState } from '@/types/live/modview'
 import { minutesDuration } from '@/utils/format/time/hours'
 import { cn } from '@/utils/classnames'
 
 type SettingsSection =
   'preferences' | 'actions' | 'reasons' | 'chatButtons' | 'windows' | 'pages' | 'unban'
 
-// Entries of the home list, same pages as the desktop box
+// Entries of the home list
 const SECTIONS: { key: SettingsSection; label: string; icon: IconName }[] = [
   { key: 'preferences', label: MODVIEW_ACTION_COPY.preferences, icon: 'settingsLine' },
   { key: 'actions', label: MODVIEW_ACTION_COPY.actionsPage, icon: 'modActions' },
@@ -45,10 +45,10 @@ const SECTIONS: { key: SettingsSection; label: string; icon: IconName }[] = [
 ]
 
 export interface MobileSettingsPageProps {
-  // Gestures of the page options, the window switches stay on the desktop
+  // Gestures of the page options
   options: PageOption[]
   endLiveId?: string
-  // Live the unban requests are read on
+  // Live unban requests read on
   liveId: string | null
   state: ModViewState
   gate: GateCheck
@@ -56,7 +56,7 @@ export interface MobileSettingsPageProps {
 }
 
 /**
- * What can be tuned from a phone: chat display, stream and the page gestures
+ * Phone display tuning
  * @param {MobileSettingsPageProps} props - Page props
  * @return {JSX.Element}
  */

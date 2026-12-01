@@ -5,7 +5,7 @@ import type { RecapChapterName } from '@/declarations/recap/chapters'
 import { RECAP_TIER_ORDER } from '@/declarations/recap/tiers'
 import { NOTIFICATION_TARGETS } from '@/declarations/notifications/targets'
 import { ROUTES } from '@/declarations/navigation'
-import type { Recap, RecapThread } from '@/types/recap'
+import type { Recap, RecapThread } from '@/types/organisation/recap'
 
 /**
  * One card of the deck
@@ -13,7 +13,7 @@ import type { Recap, RecapThread } from '@/types/recap'
  * @property {string} key - Thread key
  * @property {RecapChapterName} chapter - Chapter it belongs to
  * @property {RecapThread} thread - What moved
- * @property {boolean} isAbsences - The absences waiting for the member's word
+ * @property {boolean} isAbsences - Absences waiting for member word
  */
 
 export interface DeckCard {
@@ -24,7 +24,7 @@ export interface DeckCard {
 }
 
 /**
- * Cards still to handle, what asks for the member first, what was skipped last
+ * Cards still to handle
  * @param {Recap | null} recap - Recap on screen
  * @param {string[]} done - Threads handled
  * @param {string[]} skipped - Threads put at the bottom
@@ -61,9 +61,9 @@ export const cardsOf = (recap: Recap | null, done: string[], skipped: string[]):
 }
 
 /**
- * Where the guide takes the member for a card, and which record it lights
+ * Where guide takes member for card
  * @param {DeckCard} card - Card
- * @return {{ href: string, record: string | null }} - Page and record route
+ * @return {{ href: string, record: string | null }} - Page & record route
  */
 
 export const guideOf = (card: DeckCard): { href: string; record: string | null } => {

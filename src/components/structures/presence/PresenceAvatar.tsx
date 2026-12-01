@@ -1,10 +1,10 @@
 'use client'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Tip } from '@/components/elements/feedback/Tip'
 import { PRESENCE_COPY, PRESENCE_STATUS_COPY } from '@/declarations/system/presence'
 import { PRESENCE_STYLES } from '@/declarations/ui/variants'
-import type { PresenceMember } from '@/types/presence'
+import type { PresenceMember } from '@/types/people/presence'
 import { cn } from '@/utils/classnames'
 import { MINUTE_MS } from '@/utils/constants/time'
 import { formatSince } from '@/utils/format/time/dates'
@@ -12,20 +12,20 @@ import { formatSince } from '@/utils/format/time/dates'
 export interface PresenceAvatarProps {
   member: PresenceMember
   isLive: boolean
-  // Where they are, in words
+  // Where they are
   position: string | null
   onJump?: (place: string) => void
 }
 
-// Idle wording, elapsed after a minute
+// Idle wording
 const statusOf = (member: PresenceMember): string =>
   member.status === 'idle' && Date.now() - member.seenAt >= MINUTE_MS
     ? formatSince(new Date(member.seenAt))
     : PRESENCE_STATUS_COPY[member.status]
 
 /**
- * One collaborator: portrait, status by shade, position on hover
- * @param {PresenceAvatarProps} props - Member and gestures
+ * One collaborator with status shade
+ * @param {PresenceAvatarProps} props - Member & gestures
  * @return {JSX.Element}
  */
 

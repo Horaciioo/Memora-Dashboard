@@ -2,7 +2,7 @@ import type { GolfBallInput, GolfEffect } from '@/core/lib/play/golf/types'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 
 /**
- * Ball as both the server and the screens know it
+ * Ball as server & screens know
  * @typedef {Object} GolfStrokeBall
  */
 
@@ -20,11 +20,11 @@ export interface GolfStrokeBall {
 }
 
 /**
- * Balls a stroke can meet: the one hit, then those at rest on the course
+ * Balls a stroke can meet
  * @param {GolfStrokeBall[]} balls - Present balls
  * @param {string} shooterId - Player hitting
  * @param {number} at - Server ms
- * @param {number} handRoom - Hand size, none without orbs
+ * @param {number} handRoom - Hand size
  * @return {GolfBallInput[]} - Simulation balls
  */
 
@@ -48,8 +48,7 @@ export const strokeBalls = (
     }))
 
 /**
- * Server ms a stroke is played at: the screen's own instant, so both replay the same
- * moving obstacles, kept within the network delay allowed
+ * Server ms stroke plays at
  * @param {unknown} asked - Instant sent by the screen
  * @param {number} now - Server ms
  * @param {number} restsAt - Server ms the ball stopped

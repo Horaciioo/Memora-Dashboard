@@ -13,14 +13,14 @@ import type { ReferenceResource } from '@/core/services/reference/ReferenceServi
 import { DISCORD_ID_COPY } from '@/declarations/discord/copy'
 import { DISCORD_ID_KIND_REGISTRY } from '@/declarations/discord/registries'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
-import { DiscordIdKinds } from '@/utils/constants/discord'
-import type { DiscordIdKindName } from '@/utils/constants/discord'
-import type { FormValues } from '@/types/forms'
-import type { ReferenceRow } from '@/types/reference'
+import { DiscordIdKinds } from '@/utils/constants/platform/discord'
+import type { DiscordIdKindName } from '@/utils/constants/platform/discord'
+import type { FormValues } from '@/types/content/forms'
+import type { ReferenceRow } from '@/types/content/reference'
 import type { DiscordIdentifier, Youtuber } from '@prisma/client'
 
 /**
- * Map a row to the console list
+ * Map row to console list
  * @param {DiscordIdentifier & { youtuber: Youtuber | null }} row - Stored row
  * @return {ReferenceRow} - Console row
  */
@@ -44,7 +44,7 @@ const toRow = (row: DiscordIdentifier & { youtuber: Youtuber | null }): Referenc
 /**
  * Read the kind submitted
  * @param {FormValues} values - Parsed body
- * @return {DiscordIdKindName} - Kind, role by default
+ * @return {DiscordIdKindName} - Kind
  */
 
 const readKind = (values: FormValues): DiscordIdKindName => {
@@ -107,7 +107,7 @@ export const discordIdentifiers: ReferenceResource = {
     await collectKnownIdentifiers()
     const rows = await prisma.discordIdentifier.findMany({ include, orderBy: { name: 'asc' } })
 
-    // Members last, they are the many
+    // Members last
     const isMember = (row: DiscordIdentifier) => row.kind === DiscordIdKinds.Member
 
     return [...rows.filter((row) => !isMember(row)), ...rows.filter(isMember)].map(toRow)

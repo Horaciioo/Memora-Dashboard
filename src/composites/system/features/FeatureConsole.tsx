@@ -17,7 +17,7 @@ import { FeatureModes, rootsOfSection } from '@/declarations/features'
 import type { FeatureModeName } from '@/declarations/features'
 import { FEATURE_COPY, FEATURE_SECTIONS } from '@/declarations/features/copy'
 import { FEATURE_STYLES } from '@/declarations/ui/variants'
-import type { FeatureRow } from '@/types/features'
+import type { FeatureRow } from '@/types/content/features'
 
 export interface FeatureConsoleProps {
   initialRows: FeatureRow[]
@@ -31,7 +31,7 @@ const FILTER_OPTIONS: { value: FeatureFilter; label: string }[] = [
 ]
 
 /**
- * Every page, game and system with its switch
+ * Every page
  * @param {FeatureRow[]} initialRows - Rows read server-side
  * @return {JSX.Element}
  */
@@ -47,7 +47,7 @@ export const FeatureConsole = ({ initialRows }: FeatureConsoleProps) => {
   const isSearching = needle !== '' || filter !== 'all'
   const isShown = (key: string) => showsFeature(key, byKey, needle, filter)
 
-  // Server answers with every row, parents' switches already counted
+  // Server answers with every row
   const apply = async (keys: string[], mode: FeatureModeName, note?: string) => {
     const result = await run(
       () => apiPatch<{ rows: FeatureRow[] }>(API_ROUTES.features, { keys, mode, note }),

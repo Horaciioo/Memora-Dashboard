@@ -1,4 +1,4 @@
-import { playSound, preloadSounds } from '@/core/lib/play/sounds'
+import { playSound, preloadSounds } from '@/core/lib/play/visuals/sounds'
 import type { NavalTimeline } from '@/core/lib/play/naval/choreography'
 import { isFlareCode, isHitCode, NavalCodes } from '@/core/lib/play/naval/state'
 import type { NavalStrikeView } from '@/core/lib/play/naval/state'
@@ -6,10 +6,11 @@ import { playLevelOf } from '@/core/store/play/playSound'
 import { NAVAL_MIX, NAVAL_SOUNDS, NAVAL_TAKES } from '@/declarations/play/naval/sounds'
 import type { NavalSoundName, NavalTakeName } from '@/declarations/play/naval/sounds'
 import { NAVAL_WEAPONS } from '@/declarations/play/naval/weapons'
-import { NavalWeapons, PlayGames } from '@/utils/constants/play'
+import { NavalWeapons } from '@/utils/constants/games/naval'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * Naval sample at the player's level, later if asked
+ * Naval sample at the player's level
  * @param {NavalSoundName} sound - Sample
  * @param {number} [level] - Zero to one
  * @param {number} [delayMs] - Wait
@@ -23,7 +24,7 @@ export const playNaval = (sound: NavalSoundName, level = 1, delayMs = 0): void =
 }
 
 /**
- * One take of a sample heard often
+ * Sample sound often heard
  * @param {NavalTakeName} take - Sample
  * @param {number} [level] - Zero to one
  * @param {number} [delayMs] - Wait
@@ -39,7 +40,7 @@ export const playNavalTake = (take: NavalTakeName, level = 1, delayMs = 0): void
 }
 
 /**
- * Departure of a strike: guns, planes, helicopter, submarine or flare
+ * Strike departure guns & planes
  * @param {string} weapon - Weapon
  * @param {number} level - Zero to one
  * @return {void}
@@ -51,16 +52,16 @@ const launch = (weapon: string, level: number): void => {
   if (weapon === NavalWeapons.Torpedo) return playNaval('torpedo', level)
   if (weapon === NavalWeapons.Flare) return playNaval('flare', level)
 
-  // Guns that fire several times in a row
+  // Guns firing several times
   const rounds = weapon === NavalWeapons.Volley ? 3 : weapon === NavalWeapons.Pair ? 2 : 1
   for (let round = 0; round < rounds; round += 1)
     playNavalTake('cannon', level, round * NAVAL_MIX.chainMs)
 }
 
 /**
- * Sound of a whole strike, on the landings of its animation
+ * Sound of a whole strike
  * @param {NavalStrikeView} strike - Strike
- * @param {boolean} isNear - Aimed at or fired by the viewer
+ * @param {boolean} isNear - Aimed at or fired by viewer
  * @param {NavalTimeline} timeline - Strike timeline
  * @return {void}
  */
@@ -80,7 +81,7 @@ export const cueStrike = (
     return
   }
 
-  // A few blasts on their landings, the hits first
+  // A few blasts on their landings
   const heard = strike.cells
     .map((cell, index) => ({ cell, at: landingOf(index) }))
     .toSorted((a, b) => Number(isHitCode(b.cell.code)) - Number(isHitCode(a.cell.code)))

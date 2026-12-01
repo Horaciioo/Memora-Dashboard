@@ -1,6 +1,6 @@
 'use client'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
 import { ScrollCard } from '@/components/structures/data/ScrollCard'
 import { useSessionState } from '@/composites/academy/session/SessionFileContext'
@@ -8,7 +8,7 @@ import { decisionQueue, reviewQueue } from '@/core/lib/academy/queues'
 import { PARKOUR_COPY } from '@/declarations/academy/parkour'
 import { PARKOUR_PHASES } from '@/declarations/academy/parkour'
 import { SESSION_DESK } from '@/declarations/ui/variants'
-import type { JuniorView } from '@/types/academy'
+import type { JuniorView } from '@/types/training/academy'
 
 interface DeskCardProps {
   title: string
@@ -20,8 +20,8 @@ interface DeskCardProps {
 }
 
 /**
- * One box of work waiting for the viewer, started in one click
- * @param {DeskCardProps} props - What waits and how to start it
+ * Work box waiting for viewer
+ * @param {DeskCardProps} props - What waits & how to start it
  * @return {JSX.Element}
  */
 
@@ -52,7 +52,7 @@ const DeskCard = ({ title, empty, action, count, juniors, onStart }: DeskCardPro
 )
 
 /**
- * Check-ins a referent owes and decisions a responsable owes, beside the information box
+ * Referent check-ins owed
  * @return {JSX.Element | null}
  */
 

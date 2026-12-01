@@ -6,7 +6,7 @@ import { PLAY_BOARD_ADMIN_COPY as COPY, PLAY_MEMBER_COPY } from '@/declarations/
 import { ACTION_COPY } from '@/declarations/ui/copy'
 import { PLAY_ADMIN } from '@/declarations/ui/variants'
 import { useMenu } from '@/managers/front-end'
-import type { PlayAdminRow } from '@/types/play'
+import type { PlayAdminRow } from '@/types/games/play/admin'
 import { cn } from '@/utils/classnames'
 import { formatNumber } from '@/utils/format/numbers'
 
@@ -14,15 +14,15 @@ export interface PlayAdminCardProps {
   player: PlayAdminRow
   isOnline: boolean
   isChosen: boolean
-  // The admin level may choose several players
+  // Admin level may choose players
   canChoose: boolean
   onOpen: () => void
   onChoose: () => void
 }
 
 /**
- * Player row: portrait, name, level and XP, state
- * @param {PlayAdminCardProps} props - Member, Play figures and gestures
+ * Player row state
+ * @param {PlayAdminCardProps} props - Member
  * @return {JSX.Element}
  */
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { ExerciseFrame } from '@/composites/academy/course/exercises/ExerciseFrame'
 import { asRecord } from '@/composites/academy/course/types'
 import type { ExerciseViewProps } from '@/composites/academy/course/types'
@@ -10,7 +10,7 @@ import type {
   ExerciseBlock,
   QuizQuestionSeed,
 } from '@/declarations/academy/curriculum/types'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_EXERCISE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -24,8 +24,7 @@ export const picksOf = (value: string | string[] | undefined): string[] =>
   Array.isArray(value) ? value : typeof value === 'string' && value ? [value] : []
 
 /**
- * One closed question: radios when a single answer is right, boxes when several are. Once
- * checked, right choices turn green, a wrong pick red, and the reason opens under it
+ * Closed question radios or boxes
  * @param {Object} props - Question
  * @return {JSX.Element}
  */
@@ -143,8 +142,7 @@ export const QuizExercise = ({
 }
 
 /**
- * Case study: a situation, then closed questions and open ones, the expert's own answer to
- * an open one revealed once it is sent
+ * Case study with closed questions
  * @param {ExerciseViewProps} props - Block
  * @return {JSX.Element}
  */

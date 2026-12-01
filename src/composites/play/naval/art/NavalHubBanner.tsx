@@ -6,11 +6,11 @@ const ID = 'naval-hub'
 const CHART = NAVAL_BANNER.frames.banner
 const { x, y } = CHART.rose
 const SWEEP = NAVAL_BANNER.sweep
-// Trace width behind the beam, in radians
+// Trace width behind the beam
 const TRAIL = 0.9
 
 /**
- * Hub ground of Bataille navale: a brass night chart, a sonar beam turning and ships pinging as it passes
+ * Bataille navale brass chart
  * @return {JSX.Element}
  */
 
@@ -54,7 +54,7 @@ export const NavalHubBanner = () => (
     <rect width="1600" height="900" fill={`url(#${ID}-swell)`} />
     <NavalRose {...CHART} />
 
-    {/* Beam and its fading trace */}
+    {/* Beam & its fading trace */}
     <g>
       <animateTransform
         attributeName="transform"
@@ -76,7 +76,7 @@ export const NavalHubBanner = () => (
       />
     </g>
 
-    {/* A ship lights up as the beam crosses it, then sinks back into the dark */}
+    {/* Ship lights as beam crosses */}
     {CHART.ships.map((ship) => {
       const angle = (Math.atan2(ship.y - y, ship.x - x) * 180) / Math.PI
       const begin = ((((angle % 360) + 360) % 360) / 360) * SWEEP

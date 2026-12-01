@@ -7,21 +7,21 @@ import { PLAY_LOADING_STYLES } from '@/declarations/ui/variants'
 
 const { columns, rows, waveMs } = PLAY_LOADING.curtain
 
-// Same shuffle every render, no random in render
+// Same shuffle every render
 const delayOf = (index: number, seed: number): number => (((index + seed) * 7919) % 97) / 97
 
 /**
- * Two salves of squares: a light one covers the screen, a deep one lands on it; leaving, the deep one goes first
+ * Salves of squares light & deep
  * @param {Object} props - Curtain
  * @param {boolean} props.isOpen - Squares leaving
- * @param {boolean} props.isInstant - Already covering, no entrance
+ * @param {boolean} props.isInstant - Already covering
  * @return {JSX.Element}
  */
 
 export const PlayLoadCurtain = ({ isOpen, isInstant }: { isOpen: boolean; isInstant: boolean }) => (
   <>
     {[0, 1].map((salve) => {
-      // Light salve first coming, last going
+      // Light salve first coming
       const start = isOpen ? (1 - salve) * waveMs : salve * waveMs
 
       return (

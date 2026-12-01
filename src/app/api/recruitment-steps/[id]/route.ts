@@ -1,11 +1,11 @@
 import { invalidInput } from '@/core/lib/errors'
 import { parseFormValues } from '@/core/lib/forms'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { signalSession } from '@/core/lib/recruitment/signal'
+import { signalSession } from '@/core/lib/recruitment/candidates/signal'
 import { removeStep, stepFields, stepSession, updateStep } from '@/core/services/recruitment'
-import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/FileJournal'
+import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/files/FileJournal'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const PATCH = createProtectedRoute({
   permission: Permissions.RecruitmentManage,

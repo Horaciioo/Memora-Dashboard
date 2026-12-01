@@ -9,17 +9,17 @@ import { tileNoise } from '@/core/lib/play/concordat/sim/rng'
 import { levelOf, researchCost, researchRefusal, tiersOf } from '@/core/lib/play/concordat/tech'
 import type { ConcordatBotContext } from '@/core/lib/play/concordat/bots/view'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent, ConcordatState } from '@/types/concordat'
+import type { ConcordatIntent, ConcordatState } from '@/types/games/concordat'
 import {
   CONCORDAT_TECH_ORDER,
   ConcordatBuildingKinds,
   ConcordatTerrains,
-} from '@/utils/constants/concordat'
-import type { ConcordatBuildingKind } from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
+import type { ConcordatBuildingKind } from '@/utils/constants/games/concordat'
 
 const { bots } = CONCORDAT
 
-// Tile of the nation's land that takes the building, null when none was found
+// Nation land tile taking building
 const siteFor = (
   state: ConcordatState,
   playerId: number,
@@ -49,13 +49,13 @@ const siteFor = (
   return null
 }
 
-// The kind to raise next, ports first while the nation has fewer than it wants
+// The kind to raise next
 const nextKind = (context: ConcordatBotContext, owned: number): ConcordatBuildingKind => {
   const { profile, state, view } = context
   const ports = state.buildings.filter(
     (b) => b.owner === view.me.id && b.kind === ConcordatBuildingKinds.Port
   ).length
-  // Income first: a market, then a second one, before anything else
+  // Income first market then second
   const markets = state.buildings.filter(
     (b) => b.owner === view.me.id && b.kind === ConcordatBuildingKinds.Market
   ).length
@@ -68,11 +68,11 @@ const nextKind = (context: ConcordatBotContext, owned: number): ConcordatBuildin
   return profile.build[owned % profile.build.length]
 }
 
-// Buildings that pay gold, upgraded first
+// Buildings that pay gold
 const isIncome = (kind: ConcordatBuildingKind): boolean =>
   kind === ConcordatBuildingKinds.Market || kind === ConcordatBuildingKinds.Port
 
-// Best upgrade within reach, null when none
+// Best upgrade within reach
 const upgradeMove = (context: ConcordatBotContext): ConcordatIntent | null => {
   const { state, view } = context
   const playerId = view.me.id
@@ -92,7 +92,7 @@ const upgradeMove = (context: ConcordatBotContext): ConcordatIntent | null => {
     : null
 }
 
-// A new building: a silo first once rich, then the personality list
+// New building silo first when rich
 const raiseMove = (
   context: ConcordatBotContext,
   owned: number,
@@ -120,7 +120,7 @@ const raiseMove = (
   return null
 }
 
-// A new building, or an upgrade once the roster is full, a rich bot keeps raising more
+// A new building
 const buildMove = (context: ConcordatBotContext): ConcordatIntent | null => {
   const { state, view, profile, isCaretaker, roll } = context
   const playerId = view.me.id
@@ -131,7 +131,7 @@ const buildMove = (context: ConcordatBotContext): ConcordatIntent | null => {
     : Math.min(bots.rich.maxExtra, Math.floor(view.me.gold / bots.rich.step))
   const isRich = extra > 0
 
-  // The rich alternate between raising and upgrading, the others fill their roster first
+  // The rich alternate between raising & upgrading
   if (isRich && roll(3) < bots.rich.upgradeChance) {
     const upgrade = upgradeMove(context)
     if (upgrade) return upgrade
@@ -141,13 +141,13 @@ const buildMove = (context: ConcordatBotContext): ConcordatIntent | null => {
   return upgradeMove(context)
 }
 
-// Next tier of the favourite path, then the others
+// Next tier of the favourite path
 const researchMove = (context: ConcordatBotContext): ConcordatIntent | null => {
   const { state, view, profile, isCaretaker } = context
   if (isCaretaker || !profile.researches) return null
 
   const playerId = view.me.id
-  // Two economy tiers first, they pay for everything after
+  // Two economy tiers first
   const lead = levelOf(state, playerId, 'economy') < 2 ? 'economy' : profile.techPath
   const paths = [lead, ...CONCORDAT_TECH_ORDER.filter((p) => p !== lead)]
   const path = paths.find(
@@ -163,7 +163,7 @@ const researchMove = (context: ConcordatBotContext): ConcordatIntent | null => {
 }
 
 /**
- * Spending of one decision: one building, one research
+ * Spending of decision one building
  * @param {ConcordatBotContext} context - Decision
  * @return {ConcordatIntent[]} - Commands
  */

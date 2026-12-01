@@ -33,7 +33,7 @@ export const jumbleDefaults = (): JumbleGameSettings => ({
 })
 
 /**
- * Stored settings, typed
+ * Stored settings
  * @param {Prisma.JsonValue} stored - Stored settings
  * @return {JumbleGameSettings} - Settings
  */

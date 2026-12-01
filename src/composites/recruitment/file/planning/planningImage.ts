@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 
 import { RangePlanning, planningSize } from '@/composites/recruitment/file/planning/RangePlanning'
-import type { RangePlan } from '@/core/lib/recruitment/rangePlanning'
+import type { RangePlan } from '@/core/lib/recruitment/interviews/rangePlanning'
 import { PLANNING_LAYOUT, PLANNING_TOKENS } from '@/declarations/recruitment/planning'
 import type { PlanningPalette } from '@/declarations/recruitment/planning'
 
@@ -15,7 +15,7 @@ export const LIVE_PALETTE = Object.fromEntries(
 ) as PlanningPalette
 
 /**
- * Paint as the values now in force
+ * Paint values in force
  * @return {PlanningPalette} - Resolved colours
  */
 

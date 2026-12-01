@@ -1,7 +1,7 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { lockTaskFields, readTask, taskFields } from '@/core/services/work/TaskService'
 import { assertTaskVisible, workViewer } from '@/core/services/work/visibility'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.TaskUpdate,
@@ -13,7 +13,7 @@ export const GET = createProtectedRoute({
     await assertTaskVisible(params.id, viewer)
 
     return {
-      // Owner, state and deadline are a manager's to move
+      // Owner
       fields: access.can(Permissions.TaskManage) ? fields : lockTaskFields(fields),
       task: await readTask(params.id),
     }

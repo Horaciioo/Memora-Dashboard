@@ -8,14 +8,14 @@ import { CourseCarousel } from '@/composites/academy/course/catalog/CourseCarous
 import { CourseCeremony } from '@/composites/academy/course/player/CourseCeremony'
 import { CourseStage } from '@/composites/academy/course/player/CourseStage'
 import { CourseUnlockBubble } from '@/composites/academy/course/catalog/CourseUnlockBubble'
-import { groupCourses } from '@/core/lib/academy/courseGroups'
+import { groupCourses } from '@/core/lib/academy/training/courseGroups'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { TOUR_BEACONS } from '@/declarations/tour/beacons'
-import { beaconProps } from '@/declarations/ui/beacons'
+import { beaconProps } from '@/declarations/ui/decor/beacons'
 import { COURSE_CATALOG } from '@/declarations/ui/variants'
-import type { CourseCard } from '@/types/academy'
-import { TrainingStatuses } from '@/utils/constants/hierarchy'
+import type { CourseCard } from '@/types/training/courses'
+import { TrainingStatuses } from '@/utils/constants/training/courses'
 
 export interface CourseCatalogProps {
   courses: CourseCard[]
@@ -26,8 +26,7 @@ export interface CourseCatalogProps {
 }
 
 /**
- * Catalogue of the interactive courses: the one to take next on the stage, every course in a
- * carousel to pick from
+ * Interactive courses catalogue
  * @param {CourseCatalogProps} props - Courses of the member
  * @return {JSX.Element}
  */
@@ -39,7 +38,7 @@ export const CourseCatalog = ({ courses, celebrate, showUnlock }: CourseCatalogP
     celebrate && courses.some((course) => course.id === celebrate) ? celebrate : null
   )
 
-  // Indispensable courses lead, then the specialisations
+  // Indispensable courses lead
   const ordered = useMemo(
     () => [
       ...courses.filter((course) => course.track === 'indispensable'),
@@ -52,10 +51,10 @@ export const CourseCatalog = ({ courses, celebrate, showUnlock }: CourseCatalogP
     [ordered]
   )
   const next = open.find((course) => course.status !== TrainingStatuses.Done) ?? null
-  // The most fitting course sits on the stage
+  // Best course sits on stage
   const selected = next ?? open[0]
 
-  // Bring a chosen card into view in its row
+  // Bring chosen card into view
   const reveal = useCallback((courseId: string) => {
     document
       .querySelector(`[data-course-tile="${courseId}"]`)

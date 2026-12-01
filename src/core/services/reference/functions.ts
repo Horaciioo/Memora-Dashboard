@@ -1,5 +1,5 @@
-import { FunctionKinds } from '@/utils/constants/workflow'
-import type { MemberFunction } from '@/types/members'
+import { FunctionKinds } from '@/utils/constants/access/functions'
+import type { MemberFunction } from '@/types/people/members'
 import type { JobFunction } from '@prisma/client'
 
 // Held functions with their reference row
@@ -40,7 +40,7 @@ export const toMemberFunctions = (rows: { jobFunction: JobFunction }[]): MemberF
     }))
 
 /**
- * Names of the held functions of one kind
+ * Held functions of one kind
  * @param {MemberFunction[]} functions - Functions in display order
  * @param {string} kind - Principal or secondary
  * @return {string | null} - Joined names

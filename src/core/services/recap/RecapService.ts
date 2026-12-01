@@ -7,16 +7,16 @@ import { buildDemoRecap } from '@/core/lib/recap/demo'
 import { RECAP_SOURCES } from '@/core/services/recap/sources'
 import { resolveWindow } from '@/core/services/recap/window'
 import { RECAP_SETTINGS } from '@/declarations/configurations/settings'
-import { OFFERS_DEMO_RECAP } from '@/declarations/system/environments'
-import type { PermissionHelpers } from '@/types/auth'
-import type { Recap, RecapContext, RecapDraft, RecapPerson } from '@/types/recap'
+import { OFFERS_DEMO_RECAP } from '@/declarations/system/infrastructure/environments'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { Recap, RecapContext, RecapDraft, RecapPerson } from '@/types/organisation/recap'
 
 /**
  * What a recap is asked for
  * @typedef {Object} RecapRequest
  * @property {string} accountId - Member
  * @property {PermissionHelpers} access - Rights of the member
- * @property {Date | null} from - Start picked by hand, null for the member's own absence
+ * @property {Date | null} from - Start picked by hand
  * @property {boolean} demo - Made-up recap asked for
  */
 
@@ -27,7 +27,7 @@ export interface RecapRequest {
   demo: boolean
 }
 
-// A source that fails leaves its own movements out and nothing else
+// Failed source leaves own movements out
 const readSources = async (context: RecapContext): Promise<RecapDraft[]> => {
   const settled = await Promise.allSettled(RECAP_SOURCES.map((source) => source(context)))
 
@@ -40,7 +40,7 @@ const readSources = async (context: RecapContext): Promise<RecapDraft[]> => {
   })
 }
 
-// Members behind the movements, in one read
+// Members behind the movements
 const readDirectory = async (drafts: RecapDraft[]): Promise<Map<string, RecapPerson>> => {
   const ids = [...new Set(drafts.flatMap((draft) => draft.actorIds))]
   const rows = await prisma.account.findMany({
@@ -54,8 +54,8 @@ const readDirectory = async (drafts: RecapDraft[]): Promise<Map<string, RecapPer
 }
 
 /**
- * Read what happened around one member while they were away
- * @param {RecapRequest} request - Who asks, from when
+ * Read member events while away
+ * @param {RecapRequest} request - Who asks
  * @return {Promise<Recap>} - Recap
  */
 
@@ -78,7 +78,7 @@ export const readRecap = async ({
     threads: [],
   }
 
-  // A first visit has nothing behind it
+  // First visit has nothing behind it
   if (!window) return empty
 
   const drafts = await readSources({ accountId, access, since: window.since, until: window.until })

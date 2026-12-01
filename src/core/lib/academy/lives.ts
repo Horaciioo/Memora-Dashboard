@@ -1,10 +1,10 @@
-import { LiveStatuses } from '@/utils/constants/lives'
-import type { LiveStatusName } from '@/utils/constants/lives'
-import { AttendanceStatuses } from '@/utils/constants/workflow'
-import type { AttendanceStatusName } from '@/utils/constants/workflow'
+import { LiveStatuses } from '@/utils/constants/live/lives'
+import type { LiveStatusName } from '@/utils/constants/live/lives'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
+import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 
 /**
- * One live as a junior's count reads it
+ * Live as junior count reads
  * @typedef {Object} AccompaniedLive
  * @property {LiveStatusName} status - Live status
  * @property {Date | null} startedAt - Real start
@@ -18,7 +18,7 @@ export interface AccompaniedLive {
 }
 
 /**
- * Count the lives a junior really accompanied since their PIM started
+ * Count lives junior accompanied since PIM
  * @param {AccompaniedLive[]} lives - Lives the junior was called on
  * @param {Date} since - Junior's own start
  * @return {number} - Lives counted

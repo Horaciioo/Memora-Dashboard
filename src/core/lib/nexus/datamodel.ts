@@ -16,14 +16,14 @@ export interface DataRelation {
  * Column or relation of a model
  * @typedef {Object} DataField
  * @property {string} name - Field name
- * @property {string} type - Scalar, enum or model
+ * @property {string} type - Scalar
  * @property {boolean} list - Array field
  * @property {boolean} optional - Nullable
  * @property {boolean} id - Primary key
  * @property {boolean} unique - Single column unique
  * @property {boolean} updatedAt - Maintained by Prisma
  * @property {boolean} hasDefault - Has a default value
- * @property {DataRelation} [relation] - Set on the side holding the key
+ * @property {DataRelation} [relation] - Set on side holding key
  */
 
 export interface DataField {
@@ -112,7 +112,7 @@ const readField = (line: string): DataField | null => {
   }
 }
 
-// Block attribute such as @@index([a, b])
+// Block attribute like index
 const readBlock = (line: string, kind: string): string[] | null => {
   const match = new RegExp(`^@@${kind}\\(\\[([^\\]]*)\\]`).exec(line)
 
@@ -147,7 +147,7 @@ const readModel = (name: string, body: string[]): DataModel => {
 }
 
 /**
- * Read the models of a schema text
+ * Read models of schema text
  * @param {string} text - Schema file content
  * @return {DataModel[]} - Models in file order
  */
@@ -171,7 +171,7 @@ export const primaryOf = (model: DataModel): string[] =>
   model.primary.length > 0 ? model.primary : model.fields.filter((f) => f.id).map((f) => f.name)
 
 /**
- * Foreign keys other models hold towards one model
+ * Foreign keys toward one model
  * @param {DataModel[]} models - Every model
  * @param {string} target - Model name
  * @return {{ model: DataModel, field: DataField }[]} - Incoming keys

@@ -3,14 +3,14 @@
 import { PlayLauncherTile } from '@/composites/play/hub/launcher/PlayLauncherTile'
 import { PlayNote } from '@/composites/play/hub/notices/PlayNote'
 import { usePlayNote } from '@/core/hooks/interaction/state/play/usePlayNote'
-import type { PlayHubGame } from '@/core/lib/play/hubGames'
-import { boostPercentOf, isFeatured } from '@/core/lib/play/boost'
-import { filterGames } from '@/core/lib/play/launcherView'
-import type { PlayGameLive } from '@/core/lib/play/launcherView'
+import type { PlayHubGame } from '@/core/lib/play/hub/hubGames'
+import { boostPercentOf, isFeatured } from '@/core/lib/play/progress/boost'
+import { filterGames } from '@/core/lib/play/hub/launcherView'
+import type { PlayGameLive } from '@/core/lib/play/hub/launcherView'
 import { PLAY_HUB_COPY, PLAY_LAUNCHER_COPY } from '@/declarations/play'
 import { PLAY_LAUNCH } from '@/declarations/ui/variants'
-import type { PlayConfigView } from '@/types/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayConfigView } from '@/types/games/play/admin'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlayLauncherLibraryProps {
   games: PlayHubGame[]
@@ -24,7 +24,7 @@ export interface PlayLauncherLibraryProps {
 
 /**
  * Every game as a tile
- * @param {PlayLauncherLibraryProps} props - Catalogue and actions
+ * @param {PlayLauncherLibraryProps} props - Catalogue & actions
  * @return {JSX.Element}
  */
 

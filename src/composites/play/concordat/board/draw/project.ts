@@ -1,7 +1,7 @@
 import type { ConcordatScene } from '@/composites/play/concordat/board/draw/types'
 
 /**
- * Screen point of a point given in tiles, fractional allowed
+ * Screen point from tiles
  * @param {ConcordatScene} scene - Frame data
  * @param {number} x - Column in tiles
  * @param {number} y - Row in tiles
@@ -14,7 +14,7 @@ export const pointOf = (scene: ConcordatScene, x: number, y: number): [number, n
 ]
 
 /**
- * Screen point of the centre of a tile
+ * Screen point of tile centre
  * @param {ConcordatScene} scene - Frame data
  * @param {number} tile - Tile
  * @return {[number, number]} - Pixels
@@ -27,7 +27,7 @@ export const centreOf = (scene: ConcordatScene, tile: number): [number, number] 
 }
 
 /**
- * A point is far enough outside the screen not to be drawn
+ * Point far off screen
  * @param {ConcordatScene} scene - Frame data
  * @param {number} x - Pixels
  * @param {number} y - Pixels

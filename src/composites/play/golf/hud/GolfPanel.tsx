@@ -4,7 +4,7 @@ import { GolfRoundTable } from '@/composites/play/golf/hud/results/GolfRoundTabl
 import type { GolfFace } from '@/composites/play/golf/types'
 import type { GolfBoardState } from '@/core/lib/play/golf'
 import { GOLF_BOARD_COPY } from '@/declarations/play/golf/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { GOLF_PANEL } from '@/declarations/ui/variants'
 
 export interface GolfPanelProps {
@@ -16,8 +16,8 @@ export interface GolfPanelProps {
 }
 
 /**
- * Score card bottom left: feed, round table, ranking key
- * @param {GolfPanelProps} props - Board and view
+ * Score card feed & ranking
+ * @param {GolfPanelProps} props - Board & view
  * @return {JSX.Element}
  */
 

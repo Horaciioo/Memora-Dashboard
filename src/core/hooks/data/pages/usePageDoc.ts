@@ -11,23 +11,22 @@ import { linkDoc } from '@/core/lib/realtime/docLink'
 import { createSharedDoc, holdSharedDoc } from '@/core/lib/realtime/sharedDoc'
 import type { DocLinkStatus } from '@/core/lib/realtime/docLink'
 import { PAGE_TOPICS } from '@/declarations/pages/topics'
-import { REALTIME_SETTINGS } from '@/declarations/system/realtime'
-import type { PageDetail, PageDocument } from '@/types/pages'
+import { REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
+import type { PageDetail, PageDocument } from '@/types/content/pages'
 
 // Origin of the device copy
 const DEVICE = 'device'
 
 /**
- * Open the shared document, keep a device copy, link it to the socket
+ * Open the shared document
  * @param {PageDetail} page - Page opened
  * @param {string} accountId - Signed-in account
  * @param {boolean} canWrite - Sends its changes
- * @return {{ shared: SharedDoc, status: DocLinkStatus }} - Document and save state
+ * @return {{ shared: SharedDoc, status: DocLinkStatus }} - Document & save state
  */
 
 export const usePageDoc = (page: PageDetail, accountId: string, canWrite: boolean) => {
-  // One document per page, server state first
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // One document per page
   const shared = useMemo(() => createSharedDoc(fromBase64(page.yState)), [page.id])
   const [status, setStatus] = useState<DocLinkStatus>('saved')
   const isPending = useRef(false)
@@ -37,7 +36,7 @@ export const usePageDoc = (page: PageDetail, accountId: string, canWrite: boolea
   // Freed once nothing holds it
   useEffect(() => holdSharedDoc(shared), [shared])
 
-  // Unsent changes of this device join in
+  // Unsent changes of device join in
   useEffect(() => {
     let isLive = true
     void readOfflinePage(accountId, page.id).then((entry) => {
@@ -65,7 +64,7 @@ export const usePageDoc = (page: PageDetail, accountId: string, canWrite: boolea
     })
   }, [shared, canWrite, page.id])
 
-  // Device copy, debounced
+  // Device copy
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | null = null
     const save = () => {
@@ -93,7 +92,7 @@ export const usePageDoc = (page: PageDetail, accountId: string, canWrite: boolea
     }
   }, [shared, accountId])
 
-  // Acknowledged, the copy stops waiting
+  // Acknowledged
   useEffect(() => {
     if (status === 'saved') scheduleSave.current()
   }, [status])

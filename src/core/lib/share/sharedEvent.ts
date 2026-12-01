@@ -1,18 +1,18 @@
 import { SHARE_COPY } from '@/declarations/share/copy'
 
-// Address of the showcase ticket, the only one that shows details
+// Address of the showcase ticket
 export const DEMO_EVENT_ID = 'demonstration'
 
 // Record identifier shape
 export const EVENT_ID_PATTERN = /^c[a-z0-9]{24}$/
 
 /**
- * What a shared event card shows, nothing a stranger should not read
+ * What a shared event card shows
  * @typedef {Object} SharedEvent
  * @property {string} title - Card title
  * @property {string} when - One line of when
  * @property {{ month: string, day: string, weekday: string } | null} date - Stub of the ticket
- * @property {string | null} hours - Opening and closing times
+ * @property {string | null} hours - Opening & closing times
  * @property {string} scope - Who the event is for
  */
 
@@ -24,7 +24,7 @@ export interface SharedEvent {
   scope: string
 }
 
-// Made up ticket shown on the showcase link
+// Made up ticket on showcase link
 const DEMO_EVENT: SharedEvent = {
   title: SHARE_COPY.demoTitle,
   when: SHARE_COPY.demoWhen,
@@ -33,7 +33,7 @@ const DEMO_EVENT: SharedEvent = {
   scope: SHARE_COPY.scopeAll,
 }
 
-// Shown for any real record until its owner chooses what to share
+// Shown for real records until shared
 const GENERIC_EVENT: SharedEvent = {
   title: SHARE_COPY.genericTitle,
   when: SHARE_COPY.genericWhen,
@@ -45,7 +45,7 @@ const GENERIC_EVENT: SharedEvent = {
 /**
  * Card content of one shared address
  * @param {string} id - Address segment
- * @return {SharedEvent | null} - Card, null when the address is not a share link
+ * @return {SharedEvent | null} - Card
  */
 
 export const readSharedEvent = (id: string): SharedEvent | null => {

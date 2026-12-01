@@ -1,9 +1,9 @@
 import { slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
-import { GolfSurfaces } from '@/utils/constants/play'
+import { GolfSurfaces } from '@/utils/constants/games/golf'
 
 /**
- * La Fourche des portails: three rings, a bumper strip, a slope and a sand fan, all ending on one platform
+ * La Fourche des portails three rings
  * @return {GolfHoleLayout} - Hole
  */
 

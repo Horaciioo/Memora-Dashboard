@@ -5,14 +5,14 @@ import { seatPaint } from '@/composites/play/golf/types'
 import type { GolfPlayerState } from '@/core/lib/play/golf'
 import { GOLF_BOARD_COPY } from '@/declarations/play/golf/copy'
 import { GOLF_PANEL_ROWS } from '@/declarations/play/golf/scene'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { GOLF_PANEL } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 export interface GolfRoundTableProps {
   players: GolfPlayerState[]
   faces: GolfFace[]
-  // Hole being played, from zero
+  // Hole being played
   hole: number
   viewerId: string
   // Ball the camera follows
@@ -20,8 +20,8 @@ export interface GolfRoundTableProps {
 }
 
 /**
- * Strokes of every player on the hole being played
- * @param {GolfRoundTableProps} props - Players and view
+ * Player strokes on hole
+ * @param {GolfRoundTableProps} props - Players & view
  * @return {JSX.Element}
  */
 

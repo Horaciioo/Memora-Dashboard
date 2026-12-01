@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { Section } from '@/components/structures/page/Section'
 import { ConsoleMetrics } from '@/composites/system/ConsoleMetrics'
 import { LargestFiles } from '@/composites/system/LargestFiles'
@@ -9,7 +9,7 @@ import {
   readRuntimeReport,
   readStorageReport,
   subjectState,
-} from '@/core/services/system/ConsoleService'
+} from '@/core/services/system/monitoring/ConsoleService'
 import { requireSystem } from '@/core/wrappers/requireUser'
 import { SYSTEM_COPY } from '@/declarations/system/copy'
 import { PAGE_STYLES } from '@/declarations/ui/variants'

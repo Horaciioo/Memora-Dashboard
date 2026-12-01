@@ -1,5 +1,5 @@
 /**
- * More words to draw by level, merged with the base lists
+ * More words to draw by level
  * @type {Record<'EASY' | 'MEDIUM' | 'HARD', readonly string[]>}
  */
 

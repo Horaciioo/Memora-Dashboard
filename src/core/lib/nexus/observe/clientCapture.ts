@@ -3,14 +3,14 @@ import { NEXUS_PATHS } from '@/declarations/nexus/paths'
 // Distinct errors sent per page load
 const SENT_MAX = 10
 
-// Wait that lets a burst travel together
+// Wait lets burst travel together
 const BATCH_DELAY_MS = 2000
 
 const seen = new Set<string>()
 let queue: { message: string; stack: string; path: string }[] = []
 let timer: ReturnType<typeof setTimeout> | undefined
 
-// One call, never retried
+// One call
 const flush = (): void => {
   timer = undefined
   const errors = queue
@@ -31,13 +31,13 @@ const report = (message: string, stack: string): void => {
   if (seen.has(key) || seen.size >= SENT_MAX) return
   seen.add(key)
 
-  // Pathname only, a query may carry a name
+  // Pathname only
   queue.push({ message, stack, path: window.location.pathname })
   timer ??= setTimeout(flush, BATCH_DELAY_MS)
 }
 
 /**
- * Catch script errors and unhandled rejections, no form content
+ * Catch script errors & unhandled rejections
  * @return {void}
  */
 

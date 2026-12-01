@@ -1,25 +1,25 @@
 import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { failure } from '@/core/lib/assistant/scenarios/failure'
-import { varied } from '@/core/lib/assistant/variants'
+import { varied } from '@/core/lib/assistant/language/variants'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import { LIVE_VARIANTS } from '@/declarations/assistant/variants/live'
 import { SCENARIO_COPY } from '@/declarations/assistant/scenarios/shared'
 import { LIVE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/live'
-import type { AttendanceHours, AttendancePerson } from '@/types/calendar'
-import type { ScenarioGroup, ScenarioStep } from '@/types/scenario'
+import type { AttendanceHours, AttendancePerson } from '@/types/organisation/calendar'
+import type { ScenarioGroup, ScenarioStep } from '@/types/organisation/scenario'
 import { HOUR_MS } from '@/utils/constants/time'
-import { fillTemplate } from '@/utils/format/strings'
+import { fillTemplate } from '@/utils/format/text/strings'
 import { formatClock } from '@/utils/format/time/dates'
 import { instantToWall, wallToInstant } from '@/utils/format/time/zone'
-import { AttendanceStatuses } from '@/utils/constants/workflow'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 
 // Answers of the question
 const YES = 'yes'
 const NO = 'no'
 const MAYBE = 'maybe'
 
-// Day and hour spoken in a sentence, in the member's zone
+// Day & hour spoken in a sentence
 const whenOf = (iso: string): string => {
   const wall = instantToWall(iso)
   const today = instantToWall(new Date()).slice(0, 10)
@@ -29,7 +29,7 @@ const whenOf = (iso: string): string => {
   return `${day} à ${wall.slice(11, 13)}h${wall.slice(14, 16) === '00' ? '' : wall.slice(14, 16)}`
 }
 
-// Live or event calling the roll, the member is asked whether they come
+// Live or event calling the roll
 export const liveAsk: ScenarioStep = async ({ data }) => ({
   say: [data.question],
   topic: data.title,
@@ -44,7 +44,7 @@ export const liveAsk: ScenarioStep = async ({ data }) => ({
   next: 'liveAskAnswer',
 })
 
-// A live asks for the hours, the end planned (or a few hours after the start) is already set
+// A live asks for the hours
 export const liveAskAnswer: ScenarioStep = async ({ data }, answer) => {
   if (answer?.value === MAYBE) return { say: [varied('live.undecided', LIVE_VARIANTS.undecided)] }
 
@@ -79,7 +79,7 @@ export const liveAskAnswer: ScenarioStep = async ({ data }, answer) => {
   }
 }
 
-// The hours picked are sent with the presence
+// Picked hours sent with presence
 export const liveAskHours: ScenarioStep = async ({ data }, answer) => {
   const [from, to] = (answer?.value ?? '').split('/')
   if (!from || !to) return failure(new Error(SCENARIO_COPY.notUnderstood))
@@ -104,21 +104,21 @@ export const liveAskHours: ScenarioStep = async ({ data }, answer) => {
   }
 }
 
-// What a person's hours say, when they gave any
+// What a person's hours say
 const hoursOf = (hours: AttendanceHours | null): string =>
   hours ? ` (de ${formatClock(hours.from)} à ${formatClock(hours.to)})` : ''
 
 export const linesOf = (people: AttendancePerson[], withHours: boolean): string[] =>
   people.map((person) => `${person.name}${withHours ? hoursOf(person.hours) : ''}`)
 
-// One group, left out when nobody is in it
+// One group
 export const group = (
   tone: ScenarioGroup['tone'],
   title: string,
   items: string[]
 ): ScenarioGroup[] => (items.length > 0 ? [{ tone, title, items }] : [])
 
-// The members who did not answer get their push
+// Non-answerers get push
 export const liveRemind: ScenarioStep = async ({ data }, answer) => {
   if (answer?.value !== YES) return { say: [] }
 
@@ -127,7 +127,7 @@ export const liveRemind: ScenarioStep = async ({ data }, answer) => {
 
     return { say: [varied('live.reminded', LIVE_VARIANTS.reminded)] }
   } catch {
-    // The same people were pinged a moment ago
+    // Same people pinged moment ago
     return { say: [varied('live.tooSoon', LIVE_VARIANTS.tooSoon)] }
   }
 }

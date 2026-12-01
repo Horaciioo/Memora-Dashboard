@@ -14,7 +14,7 @@ export const contentType = 'image/png'
 // Fonts shipped with the app
 const fontOf = (file: string) => readFile(path.join(process.cwd(), 'public', 'fonts', file))
 
-// Notch cut out of the ticket on the tear line
+// Notch cut from ticket tear line
 const NOTCH = 44
 const STUB_WIDTH = 300
 

@@ -7,7 +7,7 @@ import type { ExerciseResult } from '@/core/lib/curriculum/scoring'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import { COURSE_KIND_REGISTRY } from '@/declarations/academy/registries'
 import type { ExerciseBlock } from '@/declarations/academy/curriculum/types'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_EXERCISE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -20,7 +20,7 @@ export interface ExerciseFrameProps {
   isSaving: boolean
   // Checked by the exercise itself
   autoCheck?: boolean
-  // Drawn as a heading and its parts, no card
+  // Drawn as a heading & its parts
   isBare?: boolean
   onCheck: () => void
   onRetry: () => void
@@ -28,8 +28,7 @@ export interface ExerciseFrameProps {
 }
 
 /**
- * Shared frame of an exercise: its kind and title, the inputs, then the check button or the
- * verdict with the way to try again
+ * Exercise shared frame inputs
  * @param {ExerciseFrameProps} props - Kind
  * @return {JSX.Element}
  */

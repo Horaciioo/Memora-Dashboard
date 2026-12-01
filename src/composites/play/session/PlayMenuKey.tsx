@@ -3,16 +3,16 @@
 import { useCallback, useRef, useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
-import { PlayGameActions } from '@/composites/play/mobile/PlayGameActions'
-import type { PlayGameActionsProps } from '@/composites/play/mobile/PlayGameActions'
+import { PlayGameActions } from '@/composites/play/mobile/game/PlayGameActions'
+import type { PlayGameActionsProps } from '@/composites/play/mobile/game/PlayGameActions'
 import { useOutsideDismiss } from '@/core/hooks/interaction/layout/overlay/useOutsideDismiss'
 import { PLAY_HUD_COPY } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BAC_SESSION } from '@/declarations/ui/variants'
 
 /**
- * Exit key opening the exits card: hub, all games, give up or end
- * @param {Omit<PlayGameActionsProps, 'itemClass' | 'iconClass'>} props - Session, seat and state
+ * Exit key opens exits card
+ * @param {Omit<PlayGameActionsProps, 'itemClass' | 'iconClass'>} props - Session
  * @return {JSX.Element}
  */
 

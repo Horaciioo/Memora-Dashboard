@@ -6,7 +6,7 @@ import { TableOutput } from '@/composites/nexus/NexusOutput/TableOutput'
 import { TimelineOutput } from '@/composites/nexus/NexusOutput/TimelineOutput'
 import { TreeOutput } from '@/composites/nexus/NexusOutput/TreeOutput'
 import { NEXUS_STYLES } from '@/declarations/ui/variants'
-import type { NexusForm } from '@/types/nexus'
+import type { NexusForm } from '@/types/system/nexus'
 
 // One drawing per form
 const FORMS: Record<NexusForm, (props: { value: unknown }) => React.ReactNode> = {
@@ -20,7 +20,7 @@ const FORMS: Record<NexusForm, (props: { value: unknown }) => React.ReactNode> =
 }
 
 /**
- * Draw a reply in its form, text when the shape is unknown
+ * Draw a reply in its form
  * @param {Object} props - Props
  * @param {NexusForm} props.form - Declared form
  * @param {unknown} props.value - Reply value

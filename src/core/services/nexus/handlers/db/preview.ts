@@ -9,10 +9,10 @@ import { NEXUS_COMMANDS } from '@/declarations/nexus/settings'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Refuse when the row moved since its preview
+ * Refuse when row moved since preview
  * @param {HandlerContext} context - Handler context
- * @param {string} target - Entity and identifier
- * @param {Record<string, unknown>} current - Row now, plain
+ * @param {string} target - Entity & identifier
+ * @param {Record<string, unknown>} current - Row now
  * @return {Promise<void>} - Throws when changed
  */
 

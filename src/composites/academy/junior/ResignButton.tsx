@@ -5,11 +5,11 @@ import { useState } from 'react'
 import { Button } from '@/components/elements/actions/Button'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
 import { useJuniorState } from '@/composites/academy/junior/JuniorFileContext'
-import { RESIGNABLE_PHASES } from '@/core/lib/academy/parkour'
+import { RESIGNABLE_PHASES } from '@/core/lib/academy/journey/parkour'
 import { PARKOUR_COPY } from '@/declarations/academy/parkour'
 
 /**
- * Records the resignation of the junior, offered to a responsable and above while the PIM runs
+ * Records the resignation of the junior
  * @return {JSX.Element | null}
  */
 

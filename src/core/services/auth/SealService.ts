@@ -6,8 +6,8 @@ import { cookies } from 'next/headers'
 import { SESSION_COOKIE } from '@/core/lib/auth/session'
 import { readUnlockWindow } from '@/core/services/auth/TwoFactorService'
 import { isSensitiveField } from '@/declarations/access/sensitive'
-import type { FieldDefinition, FormValues } from '@/types/forms'
-import type { SealState } from '@/types/security'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
+import type { SealState } from '@/types/system/security'
 
 /**
  * Read the session token
@@ -36,7 +36,7 @@ export const readSealState = cache(async (): Promise<SealState> => {
 
 /**
  * Blank sealed values
- * @param {FormValues} values - Record on its way to the client
+ * @param {FormValues} values - Record on its way to client
  * @param {boolean} isUnsealed - Window still open
  * @return {FormValues} - Record without its sealed content
  */
@@ -74,7 +74,7 @@ export const withoutSealedWrites = async <T extends object>(data: T): Promise<Pa
   const { isUnsealed } = await readSealState()
   if (isUnsealed) return data
 
-  // A redacted value must never travel back and erase the column it stood in for
+  // Redacted value never erases column
   return Object.fromEntries(
     Object.entries(data).filter(([name]) => !isSensitiveField(name))
   ) as Partial<T>

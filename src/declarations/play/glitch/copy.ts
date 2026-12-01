@@ -36,7 +36,7 @@ export const GLITCH_FEED_COPY = {
 } as const
 
 /**
- * Setup drawer of a new Glitch game
+ * New Glitch setup drawer
  * @type {Record<string, string>}
  */
 
@@ -72,7 +72,7 @@ export const GLITCH_RULES_COPY = {
 } as const
 
 /**
- * Shapes and figures rising up the hub like bubbles
+ * Shapes rising like bubbles
  * @type {Object}
  */
 
@@ -97,7 +97,7 @@ export const GLITCH_HUB = {
 } as const
 
 /**
- * Sound files of Glitch, borrowed from Bomb Party
+ * Sound files of Glitch
  * @type {Record<string, string>}
  */
 

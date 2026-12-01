@@ -13,14 +13,14 @@ import type { HoursInput } from '@/utils/format/time/hours'
 export interface AttendanceHoursDialogProps {
   initial: HoursInput
   isSaving?: boolean
-  // Step may be passed, on by default
+  // Step may be passed
   canSkip?: boolean
   onConfirm: (hours?: { from: string; to: string }) => void
   onClose: () => void
 }
 
 /**
- * Hours given after saying they will be there, skippable, mounted only while asked
+ * Hours given after saying present
  * @param {HoursInput} initial - Hours first shown
  * @param {boolean} [isSaving] - Answer in flight
  * @param {boolean} [canSkip] - Offer to pass the step
@@ -56,7 +56,7 @@ export const AttendanceHoursDialog = ({
             </Button>
           )}
           <Button
-            variant="primary"
+            variant="success"
             isLoading={isSaving}
             disabled={!hours.from || !hours.to}
             onClick={() => onConfirm(hoursPayload(hours))}

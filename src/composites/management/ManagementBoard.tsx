@@ -4,15 +4,15 @@ import { useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Button } from '@/components/elements/actions/Button'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
-import { FilterBar, type FilterDefinition } from '@/components/structures/data/FilterBar'
+import { FilterBar, type FilterDefinition } from '@/components/structures/data/lists/FilterBar'
 import { ManagementMember } from '@/composites/management/ManagementMember'
 import { matchesBoard, YOUTUBER_FILTER, type BoardMatchable } from '@/core/lib/management/board'
 import { MANAGEMENT_COPY } from '@/declarations/management/copy'
 import { ACTION_COPY } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IllustrationName } from '@/declarations/ui/illustrations'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IllustrationName } from '@/declarations/ui/decor/illustrations'
 import { GROUP_STYLES, MANAGEMENT_BOARD } from '@/declarations/ui/variants'
-import type { FieldOption } from '@/types/forms'
+import type { FieldOption } from '@/types/content/forms'
 import { cn } from '@/utils/classnames'
 import { withToggled } from '@/utils/format/arrays'
 
@@ -48,11 +48,11 @@ export interface BoardRow extends BoardMatchable {
 
 export interface ManagementBoardProps {
   rows: BoardRow[]
-  // Boxes in reading order, empty ones are left out
+  // Boxes in reading order
   groups: BoardGroup[]
   youtubers: FieldOption[]
   searchLabel: string
-  // Dropdowns of the page, the creator one comes with the board
+  // Dropdowns of the page
   filters?: FilterDefinition[]
   figure: IllustrationName
   emptyTitle: string
@@ -60,7 +60,7 @@ export interface ManagementBoardProps {
 }
 
 /**
- * Searchable, filterable rows sorted into boxes
+ * Searchable
  * @param {BoardRow[]} rows - Every row
  * @param {BoardGroup[]} groups - Boxes in reading order
  * @param {FieldOption[]} youtubers - Creator filter options

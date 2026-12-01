@@ -1,17 +1,17 @@
 import type { Metadata } from 'next'
 
-import { PageHeader } from '@/components/structures/page/PageHeader'
-import { CreatorBilan } from '@/composites/lives/CreatorBilan'
-import { readLiveReport } from '@/core/services/lives/LiveReportService'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
+import { CreatorBilan } from '@/composites/lives/bilan/CreatorBilan'
+import { readLiveReport } from '@/core/services/lives/monitoring/LiveReportService'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { LIVE_REPORT_COPY } from '@/declarations/lives/moderation'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: LIVE_REPORT_COPY.creatorTitle }
 
 /**
- * Report of one live for its creator
+ * Report of one live for creator
  * @param {Object} props - Route props
  * @param {Promise<{ id: string }>} props.params - Live identifier
  * @return {Promise<JSX.Element>} - Creator report page

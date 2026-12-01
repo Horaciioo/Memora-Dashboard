@@ -1,21 +1,21 @@
 import type { Metadata } from 'next'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { Section } from '@/components/structures/page/Section'
 import { JobCard } from '@/composites/system/queues/JobCard'
 import { SubjectBadges } from '@/composites/system/SubjectBadges'
-import { readQueueReport } from '@/core/services/system/QueueReportService'
-import { readRuntimeReport, subjectState } from '@/core/services/system/ConsoleService'
+import { readQueueReport } from '@/core/services/system/monitoring/QueueReportService'
+import { readRuntimeReport, subjectState } from '@/core/services/system/monitoring/ConsoleService'
 import { requireSystem } from '@/core/wrappers/requireUser'
 import { SYSTEM_COPY } from '@/declarations/system/copy'
-import { QUEUES_COPY } from '@/declarations/system/queues'
+import { QUEUES_COPY } from '@/declarations/system/infrastructure/queues'
 import { CONSOLE_BLOCK } from '@/declarations/ui/blocks'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
 
 export const metadata: Metadata = { title: SYSTEM_COPY.queuesTitle }
 
 /**
- * Background jobs, their runs and failures
+ * Background jobs
  * @return {Promise<JSX.Element>} - Queues page
  */
 

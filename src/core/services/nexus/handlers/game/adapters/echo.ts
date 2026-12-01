@@ -5,7 +5,7 @@ import { COMMON_CAPABILITIES } from '@/core/services/nexus/handlers/game/adapter
 import type { GameAdapter } from '@/core/services/nexus/handlers/game/adapters/types'
 
 /**
- * Echo, every card is public
+ * Echo
  * @type {GameAdapter}
  */
 

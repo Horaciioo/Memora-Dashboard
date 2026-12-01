@@ -5,10 +5,10 @@ import { useEffect, useState } from 'react'
 
 import { matchesShortcut, parseShortcut } from '@/core/lib/nexus/terminal/shortcut'
 import { NEXUS_OPEN_EVENT } from '@/declarations/nexus/unlock'
-import type { NexusPreset } from '@/types/nexus'
+import type { NexusPreset } from '@/types/system/nexus'
 import { NEXUS_WINDOW } from '@/declarations/nexus/window'
 
-// Not a byte of it loads before the first use
+// No byte loads before first use
 const NexusWindow = dynamic(() => import('@/composites/nexus/NexusWindow'), { ssr: false })
 
 const SHORTCUT = parseShortcut(NEXUS_WINDOW.shortcut)
@@ -18,7 +18,7 @@ const isEditing = (target: EventTarget | null): boolean =>
   target instanceof HTMLElement && target.closest('.ProseMirror, [contenteditable="true"]') !== null
 
 /**
- * Listens for the shortcut, draws nothing until used
+ * Listens for the shortcut
  * @return {JSX.Element | null}
  */
 
@@ -31,7 +31,7 @@ export const NexusLauncher = () => {
   useEffect(() => {
     const isMac = /mac|iphone|ipad/i.test(navigator.userAgent)
 
-    // Capture phase, before component listeners
+    // Capture phase
     const onKey = (event: KeyboardEvent) => {
       if (!SHORTCUT || isEditing(event.target) || !matchesShortcut(event, SHORTCUT, isMac)) return
       event.preventDefault()
@@ -40,7 +40,7 @@ export const NexusLauncher = () => {
       setOpen((current) => !current)
     }
 
-    // Command handed over by the search palette
+    // Command from search palette
     const onOpen = (event: Event) => {
       setPreset((current) => ({
         text: (event as CustomEvent<{ input?: string }>).detail?.input ?? '',

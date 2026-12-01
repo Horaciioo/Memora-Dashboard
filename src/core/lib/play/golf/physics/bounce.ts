@@ -6,7 +6,7 @@ import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 const { bumperMan, boingBoing } = GOLF_SETTINGS.powers
 
 /**
- * Bumper ball of a touching pair, still able to send back
+ * Bumper ball of a touching pair
  * @param {GolfBody} left - First
  * @param {GolfBody} right - Second
  * @return {[GolfBody, GolfBody] | null} - Bumper then the ball sent back
@@ -20,7 +20,7 @@ export const bouncerOf = (left: GolfBody, right: GolfBody): [GolfBody, GolfBody]
 }
 
 /**
- * Ball sent back by a bumper ball: a strong kick or a jump, the bumper unmoved
+ * Ball sent back by bumper kick
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} bumper - Bumper ball
  * @param {GolfBody} ball - Ball touching it
@@ -45,7 +45,7 @@ export const bounceBack = (
     ball.vx = nx * bumperMan.kick
     ball.vz = nz * bumperMan.kick
   } else {
-    // Thrown in an arc, landing by the usual flight
+    // Thrown in an arc
     const speed = Math.max(speedOf(ball), boingBoing.hop) * boingBoing.keep
     ball.vx = nx * speed
     ball.vz = nz * speed

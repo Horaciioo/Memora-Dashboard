@@ -9,7 +9,7 @@ import { usePageActions, usePageTrash } from '@/core/hooks/data/pages'
 import { ROUTES } from '@/declarations/navigation'
 import { PAGES_COPY } from '@/declarations/pages/copy'
 import { BUTTON_STYLES, PAGES_HOME_STYLES } from '@/declarations/ui/variants'
-import type { TrashedPage } from '@/types/pages'
+import type { TrashedPage } from '@/types/content/pages'
 import { cn } from '@/utils/classnames'
 import { formatDay } from '@/utils/format/time/dates'
 
@@ -18,7 +18,7 @@ export interface PageTrashProps {
 }
 
 /**
- * Trashed pages with restore and erase
+ * Trashed pages with restore & erase
  * @param {TrashedPage[]} initial - Server rendered trash
  * @return {JSX.Element}
  */

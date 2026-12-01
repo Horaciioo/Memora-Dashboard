@@ -12,21 +12,21 @@ import {
   settleEntry,
   unsettleEntry,
 } from '@/core/lib/notifications/feed'
-import type { NotificationEntry, NotificationFeed } from '@/types/notifications'
+import type { NotificationEntry, NotificationFeed } from '@/types/content/notifications'
 
 /**
- * Notifications shared by the bell, the full page and the bubbles
+ * Notifications shared by the bell
  * @typedef {Object} NotificationsStore
- * @property {NotificationFeed} feed - Entries newest first, badge, whether older ones wait
- * @property {NotificationEntry[]} nudges - Arrived during the visit, waiting for their bubble
- * @property {number} arrivals - New unread notifications received while the page is open
+ * @property {NotificationFeed} feed - Entries newest first
+ * @property {NotificationEntry[]} nudges - Arrived during the visit
+ * @property {number} arrivals - New unread notifications while open
  * @property {boolean} isSeeded - Server state received once
  */
 
 interface NotificationsStore {
   feed: NotificationFeed
   nudges: NotificationEntry[]
-  // Counts each new unread notification that reached the open page
+  // Counts new unread on open page
   arrivals: number
   isSeeded: boolean
   seed: (feed: NotificationFeed) => void
@@ -47,7 +47,7 @@ export const useNotificationsStore = create<NotificationsStore>()((set) => ({
   nudges: [],
   arrivals: 0,
   isSeeded: false,
-  // A listing replaces the badge-only start, a badge-only start never empties a listing
+  // A listing replaces the badge-only start
   seed: (feed) =>
     set((state) =>
       !state.isSeeded || feed.entries.length > 0

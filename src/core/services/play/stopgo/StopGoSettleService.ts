@@ -6,11 +6,11 @@ import { resolveWindow } from '@/core/services/play/stopgo/StopGoAttackService'
 import { closeRace, passTurn } from '@/core/services/play/stopgo/StopGoFlowService'
 import { racing, saveSeat, seatOf } from '@/core/services/play/stopgo/StopGoTable'
 import type { StopGoLockedTable } from '@/core/services/play/stopgo/StopGoTable'
-import type { EngineStep } from '@/types/play'
-import { StopGoMoveKinds, StopGoPhases } from '@/utils/constants/play'
+import type { EngineStep } from '@/types/games/play/engine'
+import { StopGoMoveKinds, StopGoPhases } from '@/utils/constants/games/stopgo'
 
 /**
- * Clock ran out on the player's turn
+ * Clock ran out on player turn
  * @param {StopGoLockedTable} table - Table
  * @return {Promise<EngineStep>} - Step
  */
@@ -28,7 +28,7 @@ const timeOut = async (table: StopGoLockedTable): Promise<EngineStep> => {
 }
 
 /**
- * Play every overdue move of the race
+ * Play overdue race moves
  * @param {StopGoLockedTable} table - Table
  * @return {Promise<EngineStep>} - Step
  */
@@ -41,7 +41,7 @@ export const advance = async (table: StopGoLockedTable): Promise<EngineStep> => 
   const road = racing(table)
   if (road.length < 2) return closeRace(table, road[0]?.accountId ?? null)
 
-  // Good draw choice: the first card is kept when time runs out
+  // Good draw first card kept
   if (isPicking(game.pending)) {
     const isWaiting = game.pendingEndsAt && now < game.pendingEndsAt
     const isHere = road.some((seat) => seat.accountId === game.turnId)
@@ -51,7 +51,7 @@ export const advance = async (table: StopGoLockedTable): Promise<EngineStep> => 
     return resolvePick(table)
   }
 
-  // Attack waiting for answers: the window clock rules, not the turn clock
+  // Attack waiting for answers rules
   const window = windowOf(game.pending)
   if (window) {
     if (game.pendingEndsAt && now < game.pendingEndsAt) {

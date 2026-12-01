@@ -4,19 +4,19 @@ import { prisma } from '@/core/lib/db'
 import { platformRequest } from '@/core/lib/platforms/http'
 import { helixHeaders, readTwitchAppToken } from '@/core/lib/platforms/twitch/oauth'
 import { HELIX_PATHS, TWITCH_ENDPOINTS, isTwitchConfigured } from '@/declarations/platforms/twitch'
-import { LivePlatforms } from '@/utils/constants/lives'
+import { LivePlatforms } from '@/utils/constants/live/lives'
 import { HOUR_MS } from '@/utils/constants/time'
 
-// Helix answers a hundred accounts at most
+// Helix answers a hundred accounts
 const BATCH = 100
 
 // Banner kept by Twitch account
 const cache = new Map<string, { url: string | null; at: number }>()
 
 /**
- * Twitch banners of creators, from their linked channel
+ * Twitch banners of creators
  * @param {string[]} youtuberIds - Creators
- * @return {Promise<Map<string, string>>} - Banner by creator, none when Twitch has no picture
+ * @return {Promise<Map<string, string>>} - Banner by creator
  */
 
 export const readTwitchBanners = async (youtuberIds: string[]): Promise<Map<string, string>> => {
@@ -37,7 +37,7 @@ export const readTwitchBanners = async (youtuberIds: string[]): Promise<Map<stri
     ),
   ]
 
-  // Twitch down keeps the pictures already known
+  // Twitch down keeps known pictures
   try {
     const token = await readTwitchAppToken()
     for (let start = 0; start < stale.length; start += BATCH) {
@@ -53,7 +53,7 @@ export const readTwitchBanners = async (youtuberIds: string[]): Promise<Map<stri
       for (const id of ids) cache.set(id, { url: found.get(id) || null, at: Date.now() })
     }
   } catch {
-    // Fall back to what the cache holds
+    // Fall back to cached value
   }
 
   for (const channel of channels) {
@@ -65,9 +65,9 @@ export const readTwitchBanners = async (youtuberIds: string[]): Promise<Map<stri
 }
 
 /**
- * Creator rows whose banners come from their Twitch channel, their own kept when Twitch has none
+ * Creator rows banners from Twitch channel
  * @param {T[]} rows - Creators
- * @return {Promise<T[]>} - Same rows, banners replaced
+ * @return {Promise<T[]>} - Same rows
  */
 
 export const withTwitchBanners = async <

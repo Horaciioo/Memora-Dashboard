@@ -1,8 +1,8 @@
 /**
- * Camera over a sea, in squares
+ * Camera over a sea
  * @typedef {Object} NavalCamera
- * @property {number} x - Square at the centre, column
- * @property {number} y - Square at the centre, row
+ * @property {number} x - Square at the centre
+ * @property {number} y - Square at the centre
  * @property {number} span - Squares across the view
  */
 
@@ -23,7 +23,7 @@ export interface NavalPoint {
 }
 
 /**
- * Camera on arrival, centred
+ * Camera on arrival
  * @param {number} size - Sea size
  * @param {number} startSpan - Squares across
  * @return {NavalCamera} - Camera
@@ -36,11 +36,11 @@ export const firstCamera = (size: number, startSpan: number): NavalCamera => ({
 })
 
 /**
- * Camera over a sea and its decor: a few squares more, leaning towards the deeper bands
+ * Camera over sea & decor
  * @param {number} size - Sea size
  * @param {Record<'north' | 'east' | 'south' | 'west', number>} band - Decor squares on each side
  * @param {number} margin - Squares added to the view
- * @return {NavalCamera} - Camera, the whole sea always in view
+ * @return {NavalCamera} - Camera
  */
 
 export const stageCamera = (
@@ -59,11 +59,11 @@ export const stageCamera = (
 }
 
 /**
- * Square under a point of the view
+ * Square under view point
  * @param {NavalCamera} camera - Camera
- * @param {NavalPoint} point - Point, in pixels from the top left
+ * @param {NavalPoint} point - Point
  * @param {number} width - View width in pixels
- * @return {NavalPoint} - Position in squares, not rounded
+ * @return {NavalPoint} - Position in squares
  */
 
 export const seaPointOf = (camera: NavalCamera, point: NavalPoint, width: number): NavalPoint => {
@@ -76,11 +76,11 @@ export const seaPointOf = (camera: NavalCamera, point: NavalPoint, width: number
 }
 
 /**
- * Point of a tilted board, back to the flat board
- * @param {NavalPoint} point - Point from the box centre, as seen
+ * Point of a tilted board
+ * @param {NavalPoint} point - Point from the box centre
  * @param {number} tiltDeg - Board tilt
  * @param {number} perspective - Eye distance
- * @return {NavalPoint} - Point from the box centre, flat
+ * @return {NavalPoint} - Point from the box centre
  */
 
 export const untilt = (point: NavalPoint, tiltDeg: number, perspective: number): NavalPoint => {

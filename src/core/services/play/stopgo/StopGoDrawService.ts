@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { after } from '@/core/lib/play/clock'
+import { after } from '@/core/lib/play/visuals/clock'
 import {
   drawCards,
   drawFor,
@@ -25,11 +25,11 @@ import {
 import type { StopGoLockedTable, StopGoMoveInput } from '@/core/services/play/stopgo/StopGoTable'
 import { StopGoRefusals } from '@/declarations/play/stopgo/refusals'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
-import type { EngineSession, EngineStep } from '@/types/play'
-import { StopGoMoveKinds } from '@/utils/constants/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
+import { StopGoMoveKinds } from '@/utils/constants/games/stopgo'
 
 /**
- * Play the Good draw: two cards drawn, one to keep
+ * Play Good draw two cards
  * @param {StopGoLockedTable} table - Table
  * @param {string} accountId - Player on turn
  * @param {StopGoHandCard} card - Good draw from the hand
@@ -57,14 +57,14 @@ export const openGoodDraw = async (
   game.reshuffles = found.piles.reshuffles
   const seat = seatOf(table, accountId)!
 
-  // Nothing to choose from: keep what was found
+  // Nothing to choose keeps found
   if (found.cards.length < 2) {
     await saveSeat(table, accountId, { hand: [...seat.hand, ...found.cards] })
 
     return passTurn(table, accountId, [line])
   }
 
-  // Both cards wait in the hand, flagged
+  // Both cards wait in the hand
   await saveSeat(table, accountId, {
     hand: [...seat.hand, ...found.cards.map((entry) => ({ ...entry, isPicking: true }))],
   })
@@ -76,9 +76,9 @@ export const openGoodDraw = async (
 }
 
 /**
- * Keep one drawn card, throw the other face up
+ * Keep one drawn card
  * @param {StopGoLockedTable} table - Table
- * @param {string | undefined} keepId - Kept card, the first when missing
+ * @param {string | undefined} keepId - Kept card
  * @return {Promise<EngineStep>} - Step after the turn passed
  */
 
@@ -105,7 +105,7 @@ export const resolvePick = async (
  * Choose the card to keep
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player on turn
- * @param {Record<string, unknown>} raw - Body with turnNo and cardId
+ * @param {Record<string, unknown>} raw - Body with turnNo & cardId
  * @return {Promise<EngineStep>} - Step
  */
 
@@ -127,7 +127,7 @@ export const pickCard = (
   })
 
 /**
- * Take the card of the turn from the pile, on the player's own click
+ * Take turn card from pile
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player on turn
  * @param {Record<string, unknown>} raw - Body with turnNo
@@ -148,7 +148,7 @@ export const takeCard = (
     }
     const found = drawFor(game.drawPile, game.discard, game.reshuffles, secureRandom)
 
-    // Pile and discard both spent: the race ends on distance
+    // Pile & discard spent ends race
     if (!found.card) return closeRace(table, null)
     const isShuffled = found.piles.reshuffles > game.reshuffles
     game.drawPile = found.piles.pile

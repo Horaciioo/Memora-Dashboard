@@ -12,7 +12,7 @@ import type { NavalBoardState } from '@/core/lib/play/naval/state'
 import { NAVAL_HUD_COPY } from '@/declarations/play'
 import { NAVAL_HUD } from '@/declarations/ui/variants/games/naval'
 import { cn } from '@/utils/classnames'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 export interface NavalHudProps {
   sessionId: string
@@ -22,13 +22,13 @@ export interface NavalHudProps {
   call: string
   tone: 'mine' | 'danger' | 'calm'
   clock: { serverTime: number; endsAt: number; totalSeconds: number; alertSeconds: number } | null
-  // Actions of the phase, set in the bridge
+  // Actions of the phase
   actions?: ReactNode
 }
 
 /**
- * Naval HUD: three quiet glass pills on the top edge, captains, call and clock, keys
- * @param {NavalHudProps} props - Board and turn
+ * Naval HUD glass pills & keys
+ * @param {NavalHudProps} props - Board & turn
  * @return {JSX.Element}
  */
 

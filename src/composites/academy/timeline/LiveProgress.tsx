@@ -2,7 +2,7 @@ import { PARKOUR_COPY } from '@/declarations/academy/parkour'
 import { PARKOUR_STEP } from '@/declarations/ui/variants'
 
 /**
- * Lives a junior was present on out of those the period asks
+ * Lives junior present for period
  * @param {Object} props - Component props
  * @param {number} props.count - Lives counted
  * @param {number} props.needed - Lives before the check-in

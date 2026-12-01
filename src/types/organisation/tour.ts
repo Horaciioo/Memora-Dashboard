@@ -1,0 +1,49 @@
+import type { FieldDefinition } from '@/types/content/forms'
+
+/**
+ * Creator shown by the visit
+ * @typedef {Object} TourCreator
+ * @property {string} name - Creator name
+ * @property {string | null} avatarUrl - Logo
+ * @property {string | null} bannerUrl - Tall banner
+ */
+
+export interface TourCreator {
+  name: string
+  avatarUrl: string | null
+  bannerUrl: string | null
+}
+
+/**
+ * Member first-visit stage
+ * @typedef {Object} TourState
+ * @property {boolean} isIntroSeen - Admission & presentation done
+ * @property {string[]} routes - Pages the member is walked through
+ * @property {string[]} seen - Pages already explained
+ * @property {TourCreator | null} creator - Creator of the member's team
+ * @property {FieldDefinition[]} socialFields - Social form the welcome asks
+ */
+
+export interface TourState {
+  isIntroSeen: boolean
+  routes: string[]
+  seen: string[]
+  creator: TourCreator | null
+  socialFields: FieldDefinition[]
+}
+
+/**
+ * Box of a lit part
+ * @typedef {Object} TourRect
+ * @property {number} top - Top edge
+ * @property {number} left - Left edge
+ * @property {number} width - Width
+ * @property {number} height - Height
+ */
+
+export interface TourRect {
+  top: number
+  left: number
+  width: number
+  height: number
+}

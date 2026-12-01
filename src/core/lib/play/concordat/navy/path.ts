@@ -2,13 +2,13 @@ import { neighborsOf, NEIGHBOR_SLOTS, watersOf } from '@/core/lib/play/concordat
 import { popTile, pushTile } from '@/core/lib/play/concordat/navy/heap'
 import type { TileHeap } from '@/core/lib/play/concordat/navy/heap'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatMap } from '@/types/concordat'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import type { ConcordatMap } from '@/types/games/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 const { navy } = CONCORDAT
 const near = new Int32Array(NEIGHBOR_SLOTS)
 
-// Search costs in tenths of a tile, a diagonal is about 1.4 straight steps
+// Search costs in tenths of tile
 const STRAIGHT_COST = 10
 const DIAGONAL_COST = 14
 const STEPS = [
@@ -40,11 +40,11 @@ export const seaAround = (map: ConcordatMap, tile: number): number[] => {
 }
 
 /**
- * Land tiles of one holder that touch the sea, nearest to a tile first, the walk never leaves the holder
+ * Land tiles of holder touching sea
  * @param {ConcordatMap} map - Map
  * @param {Uint8Array} owner - Holder of every tile
  * @param {number} tile - Land tile to start from
- * @return {number[]} - Shore tiles, the tile itself first when it is one
+ * @return {number[]} - Shore tiles
  */
 
 export const shoresNear = (map: ConcordatMap, owner: Uint8Array, tile: number): number[] => {
@@ -53,7 +53,7 @@ export const shoresNear = (map: ConcordatMap, owner: Uint8Array, tile: number): 
   const queue = [tile]
   const shores: number[] = []
 
-  // Breadth first over land, bounded
+  // Breadth first over land
   for (
     let head = 0;
     head < queue.length && queue.length < navy.shoreSteps && shores.length < navy.shoreCandidates;
@@ -76,7 +76,7 @@ export const shoresNear = (map: ConcordatMap, owner: Uint8Array, tile: number): 
   return shores
 }
 
-// Search memory shared by every search of a map size: a round number tells fresh cells from stale ones
+// Search memory per map size
 const scratch = {
   round: 0,
   seen: new Uint32Array(0),
@@ -86,7 +86,7 @@ const scratch = {
 }
 const heap: TileHeap = { tiles: [], scores: [] }
 
-// Tiles from the start to a goal
+// Tiles from start to goal
 const unwind = (goal: number): number[] => {
   const path: number[] = []
   for (let tile = goal; tile !== -1; tile = scratch.parent[tile]) path.push(tile)
@@ -94,7 +94,7 @@ const unwind = (goal: number): number[] => {
   return path.reverse()
 }
 
-// Straight run of sea tiles between two tiles, null when land or a pinched corner is in the way
+// Straight sea run between two tiles
 const straightRun = (map: ConcordatMap, from: number, to: number): number[] | null => {
   const { width, terrain } = map
   let x = from % width
@@ -121,7 +121,7 @@ const straightRun = (map: ConcordatMap, from: number, to: number): number[] | nu
       y += stepY
     }
 
-    // A diagonal step may not squeeze between two land corners
+    // Diagonal step never squeezes corners
     const tile = y * width + x
     if (terrain[tile] !== ConcordatTerrains.Sea) return null
     if (moveX && moveY) {
@@ -134,7 +134,7 @@ const straightRun = (map: ConcordatMap, from: number, to: number): number[] | nu
   return run
 }
 
-// Pulls a stepped path taut: longest straight runs, so a boat sails lines, not staircases
+// Pulls stepped path taut straight runs
 const straighten = (map: ConcordatMap, path: number[]): number[] => {
   const result = [path[0]]
   let anchor = 0
@@ -156,12 +156,12 @@ const straighten = (map: ConcordatMap, path: number[]): number[] => {
 }
 
 /**
- * Shortest way over water between two sets of sea tiles, A* so a crossing of the whole map stays cheap
+ * Shortest water way between sea sets
  * @param {ConcordatMap} map - Map
  * @param {number[]} from - Start sea tiles
  * @param {number[]} to - Goal sea tiles
- * @param {number} [limit] - Tiles the search may read, a landing may cross the map, a trade run stays near
- * @return {number[] | null} - Tiles from a start to a goal, null when none is reachable
+ * @param {number} [limit] - Tiles the search may read
+ * @return {number[] | null} - Tiles from start to goal
  */
 
 export const seaPath = (
@@ -172,14 +172,14 @@ export const seaPath = (
 ): number[] | null => {
   if (!from.length || !to.length) return null
 
-  // Goals on a body of water no start touches can never be reached, no need to search
+  // Goals on unreachable water
   const { width, height, terrain } = map
   const waters = watersOf(map)
   const reached = new Set(from.map((start) => waters[start]))
   const goals = new Set(to.filter((goal) => reached.has(waters[goal])))
   if (!goals.size) return null
 
-  // A few goals steer the search, a long list is sampled
+  // A few goals steer the search
   const stride = Math.max(1, Math.ceil(goals.size / navy.aimGoals))
   const aims = [...goals].filter((_, index) => index % stride === 0)
   const aimX = aims.map((aim) => aim % width)
@@ -213,7 +213,7 @@ export const seaPath = (
     pushTile(heap, start, heuristic(start))
   }
 
-  // Cheapest guess first, bounded
+  // Cheapest guess first
   for (let reads = 0; heap.tiles.length && reads < limit; reads++) {
     const tile = popTile(heap)
     if (goals.has(tile)) return straighten(map, unwind(tile))
@@ -223,7 +223,7 @@ export const seaPath = (
     const tileX = tile % width
     const tileY = (tile - tileX) / width
 
-    // Eight directions, a diagonal costs more and never cuts a land corner
+    // Eight directions
     for (let slot = 0; slot < STEPS.length; slot++) {
       const [moveX, moveY] = STEPS[slot]
       const nextX = tileX + moveX

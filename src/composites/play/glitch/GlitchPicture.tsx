@@ -13,17 +13,17 @@ export interface GlitchPictureProps {
   width: number
   height: number
   caption: string
-  // Differences the viewer found, ringed in gold
+  // Differences the viewer found
   found: GlitchMark[]
-  // Differences nobody found, shown once the round is over
+  // Differences nobody found
   missed: GlitchMark[]
   isLocked: boolean
-  // Click handler, absent when the picture is shut
+  // Click handler
   onSpot?: (x: number, y: number) => void
 }
 
 /**
- * One of the two pictures: its elements, the rings and the clicks
+ * One picture elements
  * @param {GlitchPictureProps} props - Picture
  * @return {JSX.Element}
  */

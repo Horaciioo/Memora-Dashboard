@@ -1,7 +1,7 @@
 import { nameColour } from '@/declarations/academy/chat'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import type { JudgementFact } from '@/declarations/academy/curriculum/types'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_CHAT, COURSE_JUDGEMENT } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -10,12 +10,12 @@ export interface JudgementFileProps {
   facts: JudgementFact[]
   // The facts flash
   isBlinking: boolean
-  // Warning written in the history, with who wrote it
+  // Warning written in the history
   warning: { text: string; actor: string } | null
 }
 
 /**
- * The viewer file: who they are, what they did, and the moderation history that keeps the warning
+ * Viewer file & history
  * @param {JudgementFileProps} props - File
  * @return {JSX.Element}
  */

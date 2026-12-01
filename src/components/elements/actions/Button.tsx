@@ -1,14 +1,14 @@
 import type { ButtonHTMLAttributes } from 'react'
 import { BrandLoader } from '@/components/elements/feedback/BrandLoader'
 import { BUTTON_STYLES, isArcadeVariant, type ButtonVariant } from '@/declarations/ui/variants'
-import { ICONS, type IconName } from '@/declarations/ui/icons'
+import { ICONS, type IconName } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant
   icon?: IconName
   iconAfter?: IconName
-  // Waiting on the server: locked
+  // Waiting on server locked
   isLoading?: boolean
 }
 
@@ -35,9 +35,9 @@ export const Button = ({
   const Leading = noLabel && icon ? ICONS[icon] : null
   const Trailing = noLabel && iconAfter ? ICONS[iconAfter] : null
   const isGlyphOnly = Boolean(Leading || Trailing)
-  // Arcade keys dim instead of showing the mark
+  // Arcade keys dim with no mark
   const showsMark = isLoading && !isArcadeVariant(variant)
-  // Coloured fills carry the white mark as is
+  // Coloured fills keep white mark
   const onFill = variant === 'primary' || variant === 'success' || variant === 'danger'
 
   return (

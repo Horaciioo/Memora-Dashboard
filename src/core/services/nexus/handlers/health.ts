@@ -8,19 +8,19 @@ import { notFound } from '@/core/lib/errors'
 import { realtimeSocketCount } from '@/core/lib/realtime/server'
 import { OBSERVABILITY } from '@/core/lib/nexus/observe/registry'
 import { listFeatureRows } from '@/core/services/features'
-import { readHealthReport } from '@/core/services/system/HealthService'
-import { readRuntimeReport } from '@/core/services/system/ConsoleService'
+import { readHealthReport } from '@/core/services/system/monitoring/HealthService'
+import { readRuntimeReport } from '@/core/services/system/monitoring/ConsoleService'
 import type { NexusHandler } from '@/core/services/nexus/handlers/types'
 import { FEATURE_MAP, FEATURES } from '@/declarations/features'
 import { isNexusConfigured } from '@/declarations/nexus/owner'
 import { NEXUS_OBSERVABILITY } from '@/declarations/nexus/observability'
 import { BACKGROUND_SERVICES, SERVICE_INVENTORY } from '@/declarations/nexus/inventory'
 
-// Event loop delay sampled since the process started
+// Event loop delay since process start
 const loop = monitorEventLoopDelay({ resolution: 20 })
 loop.enable()
 
-// Window asked for, default the shortest
+// Window asked for
 const windowOf = (value: unknown): number =>
   NEXUS_OBSERVABILITY.windowsMinutes.includes(Number(value))
     ? Number(value)
@@ -80,7 +80,7 @@ const metrics: NexusHandler = async ({ args }) => {
   }
 }
 
-// Rows of one series, busiest first
+// Rows of one series
 const rowsOf = (series: Record<string, unknown>, filter: string | undefined, limit = 50) =>
   Object.entries(
     series as Record<string, { count: number; errors: number; p50: number; p95: number }>
@@ -195,7 +195,7 @@ const feature: NexusHandler = async ({ args }) => {
 }
 
 /**
- * Handlers of health, metrics and features
+ * Handlers of health
  * @type {Record<string, NexusHandler>}
  */
 

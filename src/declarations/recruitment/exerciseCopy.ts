@@ -47,7 +47,7 @@ export const EXERCISE_COPY = {
 } as const
 
 /**
- * Copy of the public page the candidate opens
+ * Copy of candidate public page
  * @type {Record<string, string>}
  */
 

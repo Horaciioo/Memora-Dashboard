@@ -1,15 +1,16 @@
-import type { ParkourPhase } from '@/core/lib/academy/parkour'
+import type { ParkourPhase } from '@/core/lib/academy/journey/parkour'
 import { ACADEMY_FIELD_COPY } from '@/declarations/academy/copy'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
-import type { IconName } from '@/declarations/ui/icons'
-import type { Tone } from '@/declarations/ui/theme'
-import type { FieldDefinition } from '@/types/forms'
-import { AcademyStages, DepartureKinds, ReviewAdvices } from '@/utils/constants/hierarchy'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { Tone } from '@/declarations/ui/theme/shared'
+import type { FieldDefinition } from '@/types/content/forms'
+import { AcademyStages, ReviewAdvices } from '@/utils/constants/training/academy'
+import { DepartureKinds } from '@/utils/constants/access/hierarchy'
 import type {
   AcademyStageName,
   DepartureKindName,
   ReviewAdviceName,
-} from '@/utils/constants/hierarchy'
+} from '@/utils/constants/access/hierarchy'
 
 /**
  * Name of the PIM automation
@@ -26,7 +27,7 @@ export const PARKOUR_NAME = 'PIM'
 export const GRADUATE_DIVISION_RANK = 1
 
 /**
- * How one phase reads on the junior's file
+ * One phase on the junior file
  * @typedef {Object} ParkourPhaseOption
  * @property {string} label - Phase name
  * @property {string} lead - What happens now
@@ -232,7 +233,7 @@ export const PARKOUR_COPY = {
 } as const
 
 /**
- * Copy of a member whose data was erased
+ * Copy of erased member
  * @type {Record<string, string>}
  */
 

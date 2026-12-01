@@ -1,11 +1,11 @@
 import Link from '@/components/elements/navigation/AppLink'
 import { Button } from '@/components/elements/actions/Button'
-import { SystemScreen } from '@/components/structures/page/SystemScreen'
+import { SystemScreen } from '@/components/structures/page/states/SystemScreen'
 import { ROUTES } from '@/declarations/navigation'
 import { ERROR_PAGE_COPY } from '@/declarations/ui/copy'
 
 /**
- * Shown when a route or a record does not exist
+ * Shown when route or record missing
  * @return {JSX.Element}
  */
 

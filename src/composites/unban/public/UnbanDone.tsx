@@ -1,7 +1,7 @@
 import { UNBAN_PUBLIC_COPY } from '@/declarations/unban/copy'
 import { UNBAN_PUBLIC_STYLES } from '@/declarations/ui/variants'
 import { ONBOARDING_STYLES } from '@/declarations/ui/variants'
-import type { SubmitOutcome } from '@/types/unban'
+import type { SubmitOutcome } from '@/types/live/unban'
 
 export interface UnbanDoneProps {
   outcome: SubmitOutcome
@@ -9,7 +9,7 @@ export interface UnbanDoneProps {
 
 /**
  * Confirmation once the request is filed
- * @param {SubmitOutcome} outcome - Reference and expiry returned by the server
+ * @param {SubmitOutcome} outcome - Reference & expiry returned by the server
  * @return {JSX.Element}
  */
 

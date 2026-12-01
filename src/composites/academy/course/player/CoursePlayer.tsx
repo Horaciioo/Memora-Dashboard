@@ -4,8 +4,8 @@ import Link from '@/components/elements/navigation/AppLink'
 import { useCallback, useEffect, useMemo, useState, ViewTransition } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
-import { PageHeader } from '@/components/structures/page/PageHeader'
-import { PageOptions, type PageOption } from '@/components/structures/page/PageOptions'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
+import { PageOptions, type PageOption } from '@/components/structures/page/header/PageOptions'
 import { CourseRail } from '@/composites/academy/course/player/CourseRail'
 import { CourseComplete } from '@/composites/academy/course/player/CourseComplete'
 import {
@@ -18,16 +18,16 @@ import { CourseScreen } from '@/composites/academy/course/player/CourseScreen'
 import { useCourse } from '@/core/hooks/data/academy/useCourse'
 import type { CourseRailState } from '@/core/hooks/interaction/scenes/useCourseRail'
 import { publishCourseRail } from '@/core/hooks/interaction/scenes/useCourseRail'
-import { stepsOf } from '@/core/lib/academy/courseSteps'
+import { stepsOf } from '@/core/lib/academy/training/courseSteps'
 import { fillCreator } from '@/core/lib/academy/creator'
-import { moveSteps, STEP_TRANSITION } from '@/core/lib/academy/stepTransition'
+import { moveSteps, STEP_TRANSITION } from '@/core/lib/academy/journey/stepTransition'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import { isExercise } from '@/declarations/academy/curriculum'
 import type { Course } from '@/declarations/academy/curriculum/types'
 import { COURSE_SURFACE_REGISTRY } from '@/declarations/academy/registries'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_PLAYER } from '@/declarations/ui/variants'
-import type { CourseContext, CourseProgress } from '@/types/academy'
+import type { CourseContext, CourseProgress } from '@/types/training/courses'
 
 export interface CoursePlayerProps {
   // Where each exercise is sent
@@ -57,7 +57,7 @@ export const CoursePlayer = ({
   context,
 }: CoursePlayerProps) => {
   const creator = (context ?? EMPTY_COURSE_CONTEXT).creator
-  // The name of the creator it is about goes where the course left its token
+  // Creator name where course token was
   const course = useMemo(() => fillCreator(source, creator), [source, creator])
   const run = useCourse(submitPath, course, initialProgress)
   const surface = COURSE_SURFACE_REGISTRY.get(course.surface)
@@ -72,7 +72,7 @@ export const CoursePlayer = ({
     [course.chapters, run.progress.blocks]
   )
 
-  // Reopens on the first chapter still to clear
+  // Reopens first chapter to clear
   const [current, setCurrent] = useState(() => {
     const open = course.chapters.findIndex((_, index) => !clearedAt(index))
 
@@ -91,10 +91,10 @@ export const CoursePlayer = ({
   const steps = useMemo(() => stepsOf(chapter), [chapter])
   const screen = steps[Math.min(step, steps.length - 1)]!
   const isLastStep = step >= steps.length - 1
-  // The welcome question has its own buttons
+  // Welcome question own buttons
   const hasQuestion = screen.blocks.some((block) => block.kind === 'ask')
 
-  // A screen clears once its exercises pass
+  // Screen clears once exercises pass
   const screenExercises = screen.blocks.filter(isExercise)
   const stepCleared = screenExercises.every((block) => run.progress.blocks[block.key]?.passed)
 
@@ -170,7 +170,7 @@ export const CoursePlayer = ({
 
   const reviewed = Boolean(trainingId)
 
-  // Where the reader stands, on a phone
+  // Where the reader stands
   const pageOptions: PageOption[] = [
     {
       id: 'progress',
@@ -199,7 +199,7 @@ export const CoursePlayer = ({
             course={course}
             intro={course.intro}
             onStart={() => {
-              // The opening button always leads to chapter 1
+              // Opening button leads to chapter 1
               setCurrent(0)
               open('chapters')
             }}

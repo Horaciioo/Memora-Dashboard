@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { forbidden, notFound } from 'next/navigation'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { MemberFileTabs } from '@/composites/members/MemberFileTabs'
-import { readMemberModeration } from '@/core/services/lives/MemberModerationService'
+import { readMemberModeration } from '@/core/services/lives/modview/MemberModerationService'
 import {
   NOTE_FIELDS,
   socialFormFields,
@@ -18,18 +18,18 @@ import { BELOW_LEAD_ROLES, memberFields, readMember } from '@/core/services/memb
 import { readMemberParticipation } from '@/core/services/members/ParticipationService'
 import { readAdminState } from '@/core/services/members/admin'
 import { findCandidateFile } from '@/core/services/recruitment'
-import { readMemberActivity } from '@/core/services/system/ActivityService'
+import { readMemberActivity } from '@/core/services/system/activity/ActivityService'
 import { readPlayActivity, readPlayAdmin, readPlayPresence } from '@/core/services/play'
 import { PLAY_TARGET } from '@/declarations/play'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { MEMBER_COPY } from '@/declarations/members/copy'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import type { MemberTag } from '@/types/members'
-import { Permissions } from '@/utils/constants/permissions'
-import type { PermissionName } from '@/utils/constants/permissions'
+import type { MemberTag } from '@/types/people/members'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
- * Name the browser tab after the moderator
+ * Name browser tab after moderator
  * @param {Object} context - Route context
  * @param {Promise<{ id: string }>} context.params - Dynamic segments
  * @return {Promise<Metadata>} - Page metadata
@@ -52,7 +52,7 @@ export async function generateMetadata({
 }
 
 /**
- * Resolve what inheritance grants a member on each layer they can be overridden on
+ * Inherited grants per layer
  * @param {string} id - Account identifier
  * @param {MemberTag[]} youtubers - Creators the member is attached to
  * @return {Promise<Record<string, PermissionName[]>>} - Baseline per layer
@@ -79,7 +79,7 @@ export default async function MemberPage({ params }: { params: Promise<{ id: str
   const { id } = await params
   const { session, access, scope } = await requirePermission(Permissions.MemberRead)
 
-  // Responsables open a file, only the admin level its own
+  // Responsables open a file
   if (!access.isResponsable || (id === session.id && !access.isAdmin)) forbidden()
 
   const canManageAccess = access.can(Permissions.AccessManage)
@@ -92,7 +92,7 @@ export default async function MemberPage({ params }: { params: Promise<{ id: str
     .catch(nullIfMissing)
   if (!detail) notFound()
 
-  // A Responsable reads only those below them
+  // Responsable reads only lower ones
   if (!access.isAdmin && !BELOW_LEAD_ROLES.includes(detail.summary.role)) forbidden()
 
   // Only the responsables of their creators
@@ -101,7 +101,7 @@ export default async function MemberPage({ params }: { params: Promise<{ id: str
     detail.summary.youtubers.some((tag) => perimeter.youtuberIds.includes(tag.id))
   const canReadModeration = access.can(Permissions.LiveLogRead) && isConcerned
 
-  // Heavy gestures reach the members below, never oneself nor the root
+  // Heavy gestures reach the members below
   const canLead =
     access.isResponsable &&
     id !== session.id &&
@@ -144,7 +144,7 @@ export default async function MemberPage({ params }: { params: Promise<{ id: str
     readMemberParticipation(id, access),
   ])
 
-  // Sensitive values never leave the server while the window is shut
+  // Sensitive values stay server side
   const sealed = {
     ...detail,
     values: sealValues(detail.values, seal.isUnsealed),

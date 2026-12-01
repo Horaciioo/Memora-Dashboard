@@ -5,7 +5,7 @@ import { APP_DESCRIPTION } from '@/declarations/app'
 import { ROUTES, SEGMENT_LABELS } from '@/declarations/navigation'
 import { INSTALL_COPY } from '@/declarations/pwa/copy'
 import { DOCK_HOME_PATH } from '@/declarations/pwa/dock'
-import { APP_ENVIRONMENT } from '@/declarations/system/environments'
+import { APP_ENVIRONMENT } from '@/declarations/system/infrastructure/environments'
 import { PWA_ICONS, PWA_ICON_SIZES, PWA_SHORTCUTS } from '@/declarations/pwa/manifest'
 
 const IS_DEV = APP_ENVIRONMENT === 'dev'
@@ -41,7 +41,7 @@ export default function manifest(): MetadataRoute.Manifest {
       icon(PWA_ICONS.large, PWA_ICON_SIZES.large, 'any'),
       icon(PWA_ICONS.large, PWA_ICON_SIZES.large, 'maskable'),
     ],
-    // Long press on the home screen icon
+    // Long press on home icon
     shortcuts: PWA_SHORTCUTS.map((url) => ({
       name: SEGMENT_LABELS[url.slice(1)] ?? url,
       url,

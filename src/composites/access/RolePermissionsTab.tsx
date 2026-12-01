@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
-import { PermissionBoard } from '@/components/structures/data/PermissionBoard'
+import { PermissionBoard } from '@/components/structures/data/lists/PermissionBoard'
 import { countChanges, fromDraft, toDraft } from '@/core/lib/permissions'
 import { ACCESS_COPY } from '@/declarations/access/copy'
 import { ACTION_COPY } from '@/declarations/ui/copy'
@@ -20,11 +20,11 @@ export interface RolePermissionsTabProps {
 }
 
 /**
- * Permissions tab — the page-by-page switch board of the selected role or function
+ * Permissions page switch board
  * @param {AccessSelection} selection - Role or function on screen
- * @param {AccessCollection} access - Console state and mutations
- * @param {boolean} sealed - The second factor still has to be opened before writing
- * @param {() => void} onSealed - Asks for the code rather than attempting the write
+ * @param {AccessCollection} access - Console state & mutations
+ * @param {boolean} sealed - Second factor still to open
+ * @param {() => void} onSealed - Asks for the code first
  * @return {JSX.Element}
  */
 
@@ -43,7 +43,7 @@ export const RolePermissionsTab = ({
   const pending = countChanges(draft, saved)
 
   const save = () => {
-    // Only an administrator writes permissions without opening the second factor first
+    // Only admin writes permissions first
     if (sealed) {
       onSealed()
 

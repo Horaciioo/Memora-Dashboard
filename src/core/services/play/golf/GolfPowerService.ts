@@ -37,13 +37,13 @@ import type { GolfTable } from '@/core/services/play/golf/lookups'
 import { PLAY_ERRORS } from '@/declarations/play'
 import { GOLF_POWERS, GolfPowerTargets } from '@/declarations/play/golf/powers'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import type { EngineSession, EngineStep } from '@/types/play'
-import { GolfPowers } from '@/utils/constants/play'
-import type { GolfPowerName } from '@/utils/constants/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
+import { GolfPowers } from '@/utils/constants/games/golf'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Lasting part of a power, from the settings
+ * Lasting part of a power
  * @param {GolfPowerName} power - Power
  * @param {number} at - Server ms
  * @return {Pick<GolfEffect, 'until' | 'shots'> & { lives?: number }} - Duration
@@ -57,13 +57,13 @@ const lastingOf = (power: GolfPowerName, at: number) => {
   return {
     until: tuning.seconds === undefined ? undefined : at + tuning.seconds * SECOND_MS,
     shots: tuning.shots,
-    // Boing Boing shares its bounces as lives
+    // Boing Boing shares bounces as lives
     lives: tuning.lives ?? tuning.bounces,
   }
 }
 
 /**
- * Orbs picked during a stroke turn into powers in hand, a full hand takes none
+ * Orbs picked turn into powers
  * @param {GolfTable} table - Locked course
  * @param {GolfPlayer[]} players - Players after the stroke
  * @param {GolfShotResult} result - Played stroke
@@ -123,7 +123,7 @@ const readSpot = (table: GolfTable, raw: Record<string, unknown>) => {
 }
 
 /**
- * Ball moved to a spot near it, no stroke counted
+ * Ball moved to near spot
  * @param {GolfTable} table - Locked course
  * @param {GolfPlayer} player - Player
  * @param {Record<string, unknown>} raw - Body
@@ -140,7 +140,7 @@ const teleport = async (table: GolfTable, player: GolfPlayer, raw: Record<string
 }
 
 /**
- * Drift of a tornado or blow of a gust
+ * Tornado drift or gust blow
  * @param {GolfPlayer} player - Player laying it
  * @param {GolfPowerName} power - Power
  * @param {{ x: number, z: number }} spot - Point touched
@@ -155,7 +155,7 @@ const motionOf = (player: GolfPlayer, power: GolfPowerName, spot: { x: number; z
     return { vx: Math.sin(angle) * drift, vz: Math.cos(angle) * drift }
   }
   if (power !== GolfPowers.Gust) return {}
-  // Blows from the ball toward the point
+  // Blows from ball toward point
   const dx = spot.x - player.x
   const dz = spot.z - player.z
   const length = Math.hypot(dx, dz) || 1
@@ -164,7 +164,7 @@ const motionOf = (player: GolfPlayer, power: GolfPowerName, spot: { x: number; z
 }
 
 /**
- * Lay a power on the course, a frozen course renewing the one running
+ * Lay a power on the course
  * @param {GolfTable} table - Locked course
  * @param {GolfPlayer} player - Player
  * @param {Object} laid - Power laid
@@ -207,7 +207,7 @@ const layPower = async (
 }
 
 /**
- * Put a power on balls, the player's or the others'
+ * Put a power on balls
  * @param {GolfTable} table - Locked course
  * @param {GolfPlayer[]} targets - Balls touched
  * @param {GolfEffect} effect - Effect
@@ -225,7 +225,7 @@ const castOn = async (table: GolfTable, targets: GolfPlayer[], effect: GolfEffec
 }
 
 /**
- * Balls a rolling malus reaches, a cloud pushing them aside
+ * Balls a rolling malus reaches
  * @param {GolfTable} table - Locked course
  * @param {string} casterId - Power played by
  * @param {GolfPowerName} power - Power
@@ -247,7 +247,7 @@ const rollingReach = (
 }
 
 /**
- * Push every other ball at rest to a spot nearby
+ * Push balls at rest to spot
  * @param {GolfTable} table - Locked course
  * @param {GolfPlayer[]} targets - Balls touched
  * @return {Promise<void>} - Pushed
@@ -265,7 +265,7 @@ const scatter = async (table: GolfTable, targets: GolfPlayer[]): Promise<void> =
 }
 
 /**
- * Slot of the hand asked, the oldest by default
+ * Slot of the hand asked
  * @param {GolfPlayer} player - Player
  * @param {Record<string, unknown>} raw - Body
  * @return {number} - Slot
@@ -280,11 +280,11 @@ const slotOf = (player: GolfPlayer, raw: Record<string, unknown>): number => {
 }
 
 /**
- * Cast context of the player, refused on the last hole for a bonus
+ * Cast context of the player
  * @param {GolfTable} table - Locked course
  * @param {GolfPlayer} player - Player
  * @param {GolfPowerName} power - Power
- * @return {GolfArming | undefined} - Arming, none when it acts now
+ * @return {GolfArming | undefined} - Arming
  */
 
 const armingFor = (table: GolfTable, player: GolfPlayer, power: GolfPowerName) => {
@@ -306,7 +306,7 @@ const armingFor = (table: GolfTable, player: GolfPlayer, power: GolfPowerName) =
   return armsOn
 }
 
-// Malus that change a rolling ball's course
+// Malus changing rolling ball course
 const ROLLING_POWERS = new Set<GolfPowerName>([
   GolfPowers.Tornado,
   GolfPowers.Sticky,
@@ -316,7 +316,7 @@ const ROLLING_POWERS = new Set<GolfPowerName>([
 ])
 
 /**
- * Apply a power to the course or the balls
+ * Apply power to course or balls
  * @param {GolfTable} table - Locked course
  * @param {GolfPlayer} player - Player
  * @param {GolfPowerName} power - Power
@@ -347,7 +347,7 @@ const applyPower = async (
   )
 
   if (power === GolfPowers.Teleport) return teleport(table, player, raw)
-  // The whole course freezes from the ball
+  // Whole course freezes from ball
   if (power === GolfPowers.Ice) {
     return layPower(table, player, { power, spot: { x: player.x, z: player.z } })
   }
@@ -363,7 +363,7 @@ const applyPower = async (
  * Play a power from the hand
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
- * @param {Record<string, unknown>} raw - Body: slot, point for a laid power
+ * @param {Record<string, unknown>} raw - Body slot value
  * @return {Promise<EngineStep>} - Step
  */
 
@@ -378,7 +378,7 @@ export const playPower = (
     const power = player.powers[slot] as GolfPowerName
     await applyPower(table, player, power, raw)
 
-    // Hand, journal, then rolling balls replayed
+    // Hand
     await table.tx.golfPlayer.update({
       where: { id: player.id },
       data: { powers: player.powers.filter((_, index) => index !== slot) },

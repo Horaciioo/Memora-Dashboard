@@ -4,10 +4,10 @@ import { forbidden } from '@/core/lib/errors'
 import { joinPresence } from '@/core/lib/realtime/server/presence'
 import type { RealtimeTopic } from '@/core/lib/realtime/server/types'
 import { resolvePermissions } from '@/core/services/auth/PermissionsService'
-import { SECTION_TOPICS } from '@/declarations/system/sections'
+import { SECTION_TOPICS } from '@/declarations/system/navigation/sections'
 
 /**
- * Section rooms, the section's own permission checked
+ * Section rooms
  * @type {RealtimeTopic[]}
  */
 

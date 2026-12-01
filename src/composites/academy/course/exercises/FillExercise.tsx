@@ -2,7 +2,7 @@
 
 import { Fragment } from 'react'
 
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { ExerciseFrame } from '@/composites/academy/course/exercises/ExerciseFrame'
 import { asList } from '@/composites/academy/course/types'
 import type { ExerciseViewProps } from '@/composites/academy/course/types'
@@ -14,7 +14,7 @@ import { COURSE_EXERCISE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Gap text: a sentence with holes to fill
+ * Gap text sentence with holes
  * @param {ExerciseViewProps} props - Block
  * @return {JSX.Element}
  */

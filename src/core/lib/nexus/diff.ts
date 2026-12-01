@@ -8,7 +8,7 @@
 export const pick = (row: Record<string, unknown>, keys: string[]): Record<string, unknown> =>
   Object.fromEntries(keys.filter((key) => key in row).map((key) => [key, row[key]]))
 
-// Sorted JSON, key order never matters
+// Sorted JSON
 const canonical = (value: unknown): string =>
   JSON.stringify(value, (_, entry) =>
     entry && typeof entry === 'object' && !Array.isArray(entry)

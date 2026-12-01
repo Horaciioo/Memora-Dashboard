@@ -1,12 +1,12 @@
 import { Status } from '@/components/elements/display/Status'
-import { DataTable } from '@/components/structures/data/DataTable'
-import type { DataTableColumn } from '@/components/structures/data/DataTable'
+import { DataTable } from '@/components/structures/data/lists/DataTable'
+import type { DataTableColumn } from '@/components/structures/data/lists/DataTable'
 import type { MailJournalEntry } from '@/core/services/mail/JournalService'
 import { MAIL_STATUS_TONES } from '@/declarations/mail/status'
 import { MAIL_CONSOLE_COPY, MAIL_TEMPLATES } from '@/declarations/mail/copy'
 import { MAIL_STYLES } from '@/declarations/ui/variants'
 import { formatDayTime } from '@/utils/format/time/dates'
-import type { MailKindName } from '@/utils/constants/mail'
+import type { MailKindName } from '@/utils/constants/platform/mail'
 
 // Journal columns
 const COLUMNS: DataTableColumn<MailJournalEntry>[] = [
@@ -47,7 +47,7 @@ export interface MailJournalProps {
 }
 
 /**
- * Mails handed to the provider, newest first
+ * Mails handed to the provider
  * @param {MailJournalEntry[]} entries - Lines
  * @return {JSX.Element}
  */

@@ -4,27 +4,27 @@ import { PlayMedal } from '@/composites/play/shared/PlayMedal'
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { fillPlayMessage, PLAY_LEADER_METRICS } from '@/declarations/play'
 import type { PlayLeaderMetric } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_LEADER_BLOCKS, PLAY_LEADER_PODIUM } from '@/declarations/ui/variants'
-import type { PlayLeader } from '@/types/play'
+import type { PlayLeader } from '@/types/games/play/profile'
 import { cn } from '@/utils/classnames'
 
-// Places left to right, the winner in the middle
+// Places left to right
 const PODIUM_ORDER = [2, 1, 3] as const
-// Moment each step rises in ms, third first
+// Moment each step rises in ms
 const RISE_AT: Record<number, number> = { 3: 0, 2: 250, 1: 500 }
 const WINNER = 1
 
 export interface PlayLeaderPodiumProps {
-  // Best first, at least one
+  // Best first
   leaders: PlayLeader[]
   metric: PlayLeaderMetric
   meId: string
 }
 
 /**
- * Top three on animated steps, rising when the ranking shows
- * @param {PlayLeaderPodiumProps} props - Leaders, measure and reader
+ * Top three on animated steps
+ * @param {PlayLeaderPodiumProps} props - Leaders
  * @return {JSX.Element}
  */
 

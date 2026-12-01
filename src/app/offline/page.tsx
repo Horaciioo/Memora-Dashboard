@@ -9,7 +9,7 @@ import { PWA_STYLES } from '@/declarations/ui/variants'
 export const metadata: Metadata = { title: LIFECYCLE_COPY.offlineTitle }
 
 /**
- * Page the service worker serves when the network fails
+ * Page served when network fails
  * @return {JSX.Element} - Fallback page
  */
 

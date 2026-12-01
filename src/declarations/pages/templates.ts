@@ -1,5 +1,5 @@
 import { createRegistry } from '@/core/lib/registry'
-import type { PageDocument } from '@/types/pages'
+import type { PageDocument } from '@/types/content/pages'
 
 /**
  * Starting point of a new page

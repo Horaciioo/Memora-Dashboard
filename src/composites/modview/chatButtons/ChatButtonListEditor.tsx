@@ -6,8 +6,8 @@ import { ChatButtonCard } from '@/composites/modview/chatButtons/ChatButtonCard'
 import { useChatButtonsDraft } from '@/composites/modview/chatButtons/useChatButtonsDraft'
 import { usePointerSort } from '@/composites/modview/chatButtons/usePointerSort'
 import type { ChatButtonList } from '@/composites/modview/chatButtons/useChatButtonsDraft'
-import { CHAT_BUTTON_COPY } from '@/declarations/modview/chatButtons'
-import { ICONS } from '@/declarations/ui/icons'
+import { CHAT_BUTTON_COPY } from '@/declarations/modview/settings/chatButtons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import {
   MODVIEW_ACTION_EDITOR,
   MODVIEW_CHAT_BUTTONS,
@@ -16,7 +16,7 @@ import {
 import { cn } from '@/utils/classnames'
 
 /**
- * One list of buttons and its add box
+ * Button list & add box
  * @param {Object} props - List props
  * @param {ChatButtonList} props.list - Preference name
  * @param {string} props.title - Section title

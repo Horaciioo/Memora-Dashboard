@@ -1,9 +1,9 @@
 import type { CSSProperties } from 'react'
 
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * Suspens loading scene, chalk plates swinging from a beam
+ * Suspens loading scene
  * @return {JSX.Element}
  */
 

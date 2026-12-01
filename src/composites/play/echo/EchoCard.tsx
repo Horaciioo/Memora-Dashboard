@@ -12,19 +12,19 @@ import { cn } from '@/utils/classnames'
 export interface EchoCardProps {
   card: number[]
   seed: number
-  // Symbol ringed once the round is over
+  // Symbol ringed after round
   answer?: number | null
-  // Cards without a handler are only shown
+  // Cards without handler only shown
   onPick?: (symbol: number) => void
   isLocked?: boolean
   isSmall?: boolean
-  // Rim colour: the table center, the viewer, or any other hand
+  // Rim colour by table viewer hand
   tone?: 'center' | 'mine'
 }
 
 /**
- * Playing card with its symbols at their own size and tilt
- * @param {EchoCardProps} props - Card and handlers
+ * Playing card symbols
+ * @param {EchoCardProps} props - Card & handlers
  * @return {JSX.Element}
  */
 

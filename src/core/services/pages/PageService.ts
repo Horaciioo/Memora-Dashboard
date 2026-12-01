@@ -11,8 +11,8 @@ import { emptyDocument, mediaIdOf, validateDocument } from '@/core/lib/pages/doc
 import { toBase64 } from '@/core/lib/realtime/codec'
 import { canOwnPages, reachesOthers } from '@/core/lib/pages'
 import type { PageViewer } from '@/core/lib/pages'
-import { requireCategory } from '@/core/services/pages/CategoryService'
-import { reachablePageIds, requirePage } from '@/core/services/pages/AccessService'
+import { requireCategory } from '@/core/services/pages/access/CategoryService'
+import { reachablePageIds, requirePage } from '@/core/services/pages/access/AccessService'
 import { journalPage } from '@/core/services/pages/journal'
 import {
   SUMMARY_SELECT,
@@ -21,17 +21,17 @@ import {
   toCrumb,
   toSummary,
 } from '@/core/services/pages/lookups'
-import { pageSharedState } from '@/core/services/pages/PageDocService'
+import { pageSharedState } from '@/core/services/pages/content/PageDocService'
 import { signalPage } from '@/core/services/pages/signal'
 import { PAGE_SETTINGS } from '@/declarations/configurations/pages'
 import { PAGE_DOCUMENT_COPY } from '@/declarations/pages/copy'
 import { PAGE_STREAM_EVENTS } from '@/declarations/pages/topics'
 import { PAGE_TEMPLATES, templateDocument } from '@/declarations/pages/templates'
 import type { PageTemplateName } from '@/declarations/pages/templates'
-import type { PageDetail, PageDocument, PageSummary } from '@/types/pages'
+import type { PageDetail, PageDocument, PageSummary } from '@/types/content/pages'
 
 /**
- * Every page a member may open, for the rail
+ * Every page a member may open
  * @param {PageViewer} viewer - Member asking
  * @return {Promise<PageSummary[]>} - Reachable pages
  */
@@ -50,7 +50,7 @@ export const listPages = async (viewer: PageViewer): Promise<PageSummary[]> => {
 }
 
 /**
- * Create a page, under a parent the member may write in
+ * Create a page
  * @param {PageViewer} viewer - Member creating
  * @param {Object} input - Page start
  * @param {unknown} [input.parentId] - Parent page
@@ -63,15 +63,15 @@ export const createPage = async (
   viewer: PageViewer,
   input: { parentId?: unknown; categoryId?: unknown; template?: unknown }
 ): Promise<PageSummary> => {
-  // Guests only add under a page they may write
+  // Guests add under writable pages
   if (!input.parentId && !canOwnPages(viewer)) throw forbidden()
 
-  // A sub page needs write access on its parent
+  // Sub page needs write on parent
   const parentId = input.parentId
     ? (await requirePage(input.parentId, viewer, 'write')).page.id
     : null
 
-  // Only a root page sits in a category
+  // Only root page sits in category
   const categoryId =
     !parentId && input.categoryId ? (await requireCategory(input.categoryId, viewer)).id : null
 
@@ -113,7 +113,7 @@ export const createPage = async (
 }
 
 /**
- * Open a page with its trail and children
+ * Open page with trail & children
  * @param {string} pageId - Page id
  * @param {PageViewer} viewer - Member reading
  * @return {Promise<PageDetail>} - Page
@@ -186,7 +186,7 @@ const readIcon = (value: unknown): string | null => {
   if (value === null || value === '') return null
 
   const icon = typeof value === 'string' ? value.trim() : ''
-  // One grapheme, no letters
+  // One grapheme
   const graphemes = [...new Intl.Segmenter().segment(icon)]
   if (graphemes.length !== 1 || /[\p{L}\p{N}<>]/u.test(icon)) {
     throw invalidInput([{ field: 'icon', message: PAGE_DOCUMENT_COPY.icon }])
@@ -196,7 +196,7 @@ const readIcon = (value: unknown): string | null => {
 }
 
 /**
- * Change title, icon or cover
+ * Change title
  * @param {string} pageId - Page id
  * @param {PageViewer} viewer - Member editing
  * @param {Record<string, unknown>} raw - Changed fields
@@ -221,7 +221,7 @@ export const updatePageMeta = async (
 
   if ('icon' in raw) data.icon = readIcon(raw.icon)
 
-  // A cover is a picture of this page
+  // Cover is picture of this page
   if ('coverUrl' in raw) data.coverMediaId = await readCover(page.id, raw.coverUrl)
 
   const row = await prisma.page.update({ where: { id: page.id }, data, select: SUMMARY_SELECT })

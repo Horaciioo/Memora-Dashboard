@@ -6,7 +6,7 @@ import { checkOwnerPassword } from '@/core/services/nexus/NexusAuthService'
 import { openPendingSession } from '@/core/services/nexus/NexusSessionService'
 import { NEXUS_PATHS } from '@/declarations/nexus/paths'
 import { NEXUS_SESSION } from '@/declarations/nexus/settings'
-import { cookieName } from '@/utils/constants/cookies'
+import { cookieName } from '@/utils/constants/access/cookies'
 
 export const POST = createProtectedRoute({
   rateLimit: 'signIn',
@@ -22,7 +22,7 @@ export const POST = createProtectedRoute({
     )
     const pending = await openPendingSession(host, caller)
 
-    // Lax so Discord can send the member back with it
+    // Lax so Discord returns the member
     ;(await cookies()).set(cookieName('nexusPending'), pending.token, {
       httpOnly: true,
       sameSite: 'lax',

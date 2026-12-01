@@ -4,7 +4,7 @@ import Link from '@/components/elements/navigation/AppLink'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { Input } from '@/components/elements/forms/inputs/Input'
 import { MarshaDetail, type MarshaViewer } from '@/composites/moderation/MarshaDetail'
 import { useMediaQuery } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
@@ -18,13 +18,13 @@ import {
 import { MEDIA } from '@/declarations/ui/responsive'
 import { MARSHA_COPY } from '@/declarations/marsha/copy'
 import { TOUR_BEACONS } from '@/declarations/tour/beacons'
-import { beaconProps } from '@/declarations/ui/beacons'
-import { ICONS } from '@/declarations/ui/icons'
+import { beaconProps } from '@/declarations/ui/decor/beacons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MARSHA_GUIDE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { foldText } from '@/utils/format/strings'
+import { foldText } from '@/utils/format/text/strings'
 
-// Section holding the rules of talking to the bot
+// Section of rules for the bot
 const START = 'start'
 
 export interface MarshaGuideProps {
@@ -33,9 +33,7 @@ export interface MarshaGuideProps {
 }
 
 /**
- * Marsha Bot handbook in three columns: the families, the commands of the one open, and the
- * detail of the one picked. A search looks across every family, the rules of talking to the bot
- * take the place of the commands under "Bien démarrer"
+ * Marsha Bot handbook columns
  * @param {string | null} trainingHref - The Marsha training
  * @param {MarshaViewer} viewer - Member reading the page
  * @return {JSX.Element}
@@ -51,7 +49,7 @@ export const MarshaGuide = ({ trainingHref, viewer }: MarshaGuideProps) => {
 
   const category = MARSHA_CATEGORIES.find((entry) => entry.key === section)
 
-  // A search lists matches grouped by family
+  // Search lists matches by family
   const groups = useMemo(
     () =>
       MARSHA_CATEGORIES.filter((entry) => needle || entry.key === section)
@@ -77,7 +75,7 @@ export const MarshaGuide = ({ trainingHref, viewer }: MarshaGuideProps) => {
 
   const Training = ICONS.academy
 
-  // Below xl the detail sits under the list, so a pick scrolls down to it
+  // Below xl detail sits under list
   const isSplit = useMediaQuery(MEDIA.xl)
   const detailRef = useRef<HTMLDivElement>(null)
   useEffect(() => {

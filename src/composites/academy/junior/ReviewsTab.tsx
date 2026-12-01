@@ -8,7 +8,7 @@ import { useJuniorState } from '@/composites/academy/junior/JuniorFileContext'
 import { ReviewCard } from '@/composites/academy/review/ReviewCard'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { GUIDE_BEACONS } from '@/declarations/academy/guides'
-import { BEACON_ATTRIBUTE } from '@/declarations/ui/beacons'
+import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 
 /**
  * Voice check-ins held with the junior

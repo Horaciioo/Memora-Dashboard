@@ -6,10 +6,10 @@ import { marksOf, shipsDown } from '@/core/lib/play/naval/sea'
 import type { SeaMark } from '@/core/lib/play/naval/sea'
 import { NavalCodes, sunkToward } from '@/core/lib/play/naval/state'
 import type { NavalBoardState, NavalShotView } from '@/core/lib/play/naval/state'
-import { NavalPhases } from '@/utils/constants/play'
+import { NavalPhases } from '@/utils/constants/games/naval'
 
 /**
- * Marks of one sea in one match, from the shots shown
+ * Sea marks in match
  * @param {NavalBoardState} board - Board
  * @param {NavalShotView[]} shown - Shots shown
  * @param {number} match - Match
@@ -31,7 +31,7 @@ export const marksToward = (
   )
 
 /**
- * Ships a sea shows: the wrecks once down, every ship when the battle is over
+ * Ships wrecks once down
  * @param {NavalBoardState} board - Board
  * @param {SeaMark[]} marks - Marks shown
  * @param {number} match - Match
@@ -72,10 +72,10 @@ export const afloatToward = (
   board.sea.fleet.length - shipsDown(sunkToward(board, match, target), marks, board.sea.size).length
 
 /**
- * Match on screen: the one picked, the viewer's own, or a live one
+ * Match on screen
  * @param {NavalBoardState} board - Board
  * @param {number | null} picked - Match picked by the viewer
- * @return {number} - Match index, minus one when none
+ * @return {number} - Match index
  */
 
 export const watchedMatch = (board: NavalBoardState, picked: number | null): number => {
@@ -88,7 +88,7 @@ export const watchedMatch = (board: NavalBoardState, picked: number | null): num
 }
 
 /**
- * Clock a wreck starts down, from the strike sinking it
+ * Clock a wreck starts down
  * @param {SeaShip} entry - Ship
  * @param {OceanStrike[]} playing - Strikes on this sea
  * @return {SeaShip} - Ship with its clock
@@ -108,7 +108,7 @@ const withSinkClock = (entry: SeaShip, playing: OceanStrike[]): SeaShip => {
 }
 
 /**
- * What one sea shows: marks in flight included, ships, strikes on it
+ * Sea marks ships & strikes
  * @param {Object} input - Sea
  * @param {NavalBoardState} input.board - Board
  * @param {NavalPlayback} input.playback - Playback

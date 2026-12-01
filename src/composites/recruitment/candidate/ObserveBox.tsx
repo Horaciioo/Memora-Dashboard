@@ -8,14 +8,14 @@ import { OBSERVE_SUCCESS } from '@/declarations/ui/blocks'
 import { cn } from '@/utils/classnames'
 
 export interface ObserveBoxProps {
-  // Seat just taken, the check and the box play their entrance
+  // Seat just taken
   justJoined: boolean
   onStop: () => void
   onQuestionnaire: () => void
 }
 
 /**
- * Green card of an observer: stop observing, and below a divider the questionnaire
+ * Observer green card stop
  * @param {boolean} justJoined - Plays the entrance
  * @param {() => void} onStop - Asks to leave the seat
  * @param {() => void} onQuestionnaire - Opens the questions
@@ -23,7 +23,7 @@ export interface ObserveBoxProps {
  */
 
 export const ObserveBox = ({ justJoined, onStop, onQuestionnaire }: ObserveBoxProps) => {
-  // Opens a frame after mounting so the box grows instead of appearing
+  // Frame after mount so box grows
   const [isOpen, setOpen] = useState(!justJoined)
 
   useEffect(() => {

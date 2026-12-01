@@ -2,11 +2,11 @@
 
 import { useCourseContext } from '@/composites/academy/course/player/CourseContextProvider'
 import { COURSE_COPY } from '@/declarations/academy/copy'
-import type { IconName } from '@/declarations/ui/icons'
-import { isIconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import { isIconName } from '@/declarations/ui/glyphs/icons'
 
 /**
- * Name and glyph the app gives each Livecon level
+ * Name & glyph per Livecon level
  * @return {(level: number) => { name: string, icon: IconName }} - Look of a level
  */
 

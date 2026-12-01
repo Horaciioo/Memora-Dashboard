@@ -8,7 +8,7 @@ const TICK_MS = 15_000
 /**
  * Current time in ms
  * @param {number} [tickMs] - Refresh period
- * @return {number} - Now, refreshed every few seconds
+ * @return {number} - Now
  */
 
 export const useClock = (tickMs: number = TICK_MS): number => {

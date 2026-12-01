@@ -1,4 +1,4 @@
 import { register } from 'node:module'
 
-// Lets plain node read the app declarations through their @/ aliases
+// Plain node reads declarations via aliases
 register('./resolve-hook.mjs', import.meta.url)

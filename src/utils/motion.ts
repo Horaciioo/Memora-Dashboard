@@ -23,7 +23,7 @@ export const glideDurationMs = (): number => {
   const parsed = Number.parseFloat(raw)
   if (!Number.isFinite(parsed)) return GLIDE_FALLBACK_MS
 
-  // The build may rewrite 260ms as .26s
+  // Build may rewrite 260ms as .26s
   return raw.endsWith('ms') ? parsed : parsed * 1000
 }
 

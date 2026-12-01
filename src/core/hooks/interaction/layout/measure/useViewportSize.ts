@@ -5,8 +5,8 @@ import { useEffect, useState } from 'react'
 import type { TourSize } from '@/core/lib/tour/placement'
 
 /**
- * Screen size, known once the page is in the browser
- * @return {TourSize | null} - Size or null while rendering on the server
+ * Screen size
+ * @return {TourSize | null} - Size or null on server
  */
 
 export const useViewportSize = (): TourSize | null => {

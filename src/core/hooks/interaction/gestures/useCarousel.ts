@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 /**
  * Horizontal scroll track with paging arrows
- * @return {{ track: RefObject<HTMLDivElement | null>, canPrevious: boolean, canNext: boolean, page: (direction: -1 | 1) => void }} - Track ref, arrow states and pager
+ * @return {{ track: RefObject<HTMLDivElement | null>, canPrevious: boolean, canNext: boolean, page: (direction: -1 | 1) => void }} - Track ref arrow states & pager
  */
 
 export const useCarousel = () => {
@@ -36,7 +36,7 @@ export const useCarousel = () => {
     }
   }, [measure])
 
-  // A page is most of the visible width
+  // Page is most of visible width
   const page = useCallback((direction: -1 | 1) => {
     const node = track.current
     node?.scrollBy({ left: direction * node.clientWidth * 0.85 })

@@ -4,10 +4,10 @@ import { GOLF_SETUP_COPY } from '@/declarations/play/golf/copy'
 import { GOLF_COURSES, GOLF_RANDOM_COURSE } from '@/declarations/play/golf/courses'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 import { GOLF_MODE_ICONS, GOLF_VOTE_COPY } from '@/declarations/play/golf/vote'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { GOLF_VOTE } from '@/declarations/ui/variants'
-import { GolfModes } from '@/utils/constants/play'
-import type { GolfModeName } from '@/utils/constants/play'
+import { GolfModes } from '@/utils/constants/games/golf'
+import type { GolfModeName } from '@/utils/constants/games/play'
 
 // Label of each format
 const MODE_LABELS: Record<GolfModeName, string> = {
@@ -16,7 +16,7 @@ const MODE_LABELS: Record<GolfModeName, string> = {
   [GolfModes.Chaos]: GOLF_SETUP_COPY.modeChaos,
 }
 
-// One line on what each format plays like
+// Line on each format play
 export const MODE_HINTS: Record<GolfModeName, string> = {
   [GolfModes.Casual]: GOLF_VOTE_COPY.casualHint,
   [GolfModes.Tournament]: GOLF_VOTE_COPY.tournamentHint,
@@ -52,7 +52,7 @@ export const roundCards = (): PlayVoteCard[] =>
   }))
 
 /**
- * Cards of the courses, the random draw last
+ * Cards of the courses
  * @param {Map<string, string>} shots - Thumbnails drawn so far
  * @return {PlayVoteCard[]} - Cards
  */

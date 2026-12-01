@@ -1,0 +1,13 @@
+{
+  "name": "Bilan de fin de période 2",
+  "purpose": "REVIEW_FINAL",
+  "kind": "PERIOD",
+  "summary": "Bilan vocal qui clôt la période 2.",
+  "accent": "#d98ba6",
+  "visibility": "RESPONSABLES",
+  "defaultMinutes": null,
+  "allDay": true,
+  "icon": "academy",
+  "category": "Academy",
+  "linksTo": "ACADEMY"
+}

@@ -1,4 +1,4 @@
-# Standalone status page, no dependency, no build
+# Standalone status page
 FROM node:22-bookworm-slim
 WORKDIR /app
 COPY status/ ./

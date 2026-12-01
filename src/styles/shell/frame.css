@@ -1,4 +1,4 @@
-/* Background around the page: the role gradient pinned to the viewport from md, flat below */
+/* Role gradient pinned to viewport */
 .page-ground {
   background-color: var(--color-background);
 }
@@ -8,7 +8,7 @@
     isolation: isolate;
   }
 
-  /* Own layer, a fixed background repaints on every trackpad scroll tick */
+  /* Own layer avoids trackpad repaints */
   .page-ground::before {
     content: '';
     position: fixed;
@@ -19,7 +19,7 @@
   }
 }
 
-/* Room the flush mobile dock takes from the bottom edge, on body where its height is set */
+/* Room mobile dock takes bottom */
 body {
   --shell-dock-gap: 0rem;
   --shell-dock-clearance: calc(
@@ -27,7 +27,7 @@ body {
   );
 }
 
-/* Clearance under the routed page for the floating mobile dock */
+/* Clearance for floating dock */
 .shell-page {
   padding-bottom: calc(var(--shell-dock-clearance) + 1rem);
 }
@@ -39,12 +39,12 @@ body {
   }
 }
 
-/* One gap everywhere: between windows, around them and beside the sidebar */
+/* Even gap between windows & sidebar */
 :root {
   --modview-gap: 0.5rem;
 }
 
-/* Mod View page drops the banner room and the width cap, it fits the screen and never scrolls */
+/* Mod View fits screen no scroll */
 .shell-page:has(.modview-bleed) {
   min-width: 0;
   max-width: none;
@@ -53,7 +53,7 @@ body {
   padding: var(--modview-gap);
 }
 
-/* Calendar page drops the width cap and tightens its margins, the grid fits under the banner */
+/* Calendar drops width cap */
 @media (width >= 768px) {
   .shell-page:has(.calendar-bleed) {
     max-width: none;
@@ -63,12 +63,12 @@ body {
   }
 }
 
-/* Live windows: no grey text on grey, every text takes the ink */
+/* No grey text on grey */
 .modview-bleed {
   --color-ink-subtle: var(--color-ink);
 }
 
-/* Black ground of the live page, in the dark theme only */
+/* Black live ground dark only */
 :root.dark .page-wash:has(.modview-bleed) {
   background-color: var(--twitch-ground);
 }
@@ -77,7 +77,7 @@ html:has(.modview-bleed) {
   overflow: hidden;
 }
 
-/* Page tokens, so anything inside the rail can take them back */
+/* Page tokens for rail content */
 :root {
   --page-ink: var(--color-ink);
   --page-ink-subtle: var(--color-ink-subtle);
@@ -96,13 +96,13 @@ html:has(.modview-bleed) {
   --page-brand-800: var(--color-brand-800);
 }
 
-/* Rounded window the page shows through (src/components/structures/WindowFrame.tsx) */
+/* Rounded window page shows through */
 .app-frame {
   border-radius: var(--radius-window);
   box-shadow: inset 0 0 0 1px var(--color-frame-edge);
 }
 
-/* The page casts its shadow on the frame, drawn after the frame or it would hide under it */
+/* Page shadow on frame */
 .app-frame::after {
   content: '';
   position: absolute;
@@ -112,7 +112,7 @@ html:has(.modview-bleed) {
   box-shadow: var(--shadow-page);
 }
 
-/* Rim of the same gradient hides what scrolls past the window, so the cream page stands out */
+/* Gradient rim hides scroll under window */
 .app-frame::before {
   content: '';
   position: absolute;
@@ -129,7 +129,7 @@ html:has(.modview-bleed) {
     linear-gradient(var(--color-ink) 0 0);
 }
 
-/* The framed page draws its own scrollbar */
+/* Framed page draws scrollbar */
 @media (width >= 768px) {
   :root:has(.app-frame) {
     scrollbar-width: none;

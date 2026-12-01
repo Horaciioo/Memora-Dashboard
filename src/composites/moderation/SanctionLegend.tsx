@@ -1,8 +1,8 @@
 import { SANCTION_COPY } from '@/declarations/sanctions/copy'
 import { legendOf } from '@/declarations/sanctions/measures'
-import { accentVars } from '@/declarations/ui/theme'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import { SANCTION_LEGEND } from '@/declarations/ui/variants'
-import type { SanctionPanelName } from '@/utils/constants/moderation'
+import type { SanctionPanelName } from '@/utils/constants/live/moderation'
 
 export interface SanctionLegendProps {
   panel: SanctionPanelName

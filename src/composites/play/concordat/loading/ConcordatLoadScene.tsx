@@ -1,7 +1,7 @@
 import { CONCORDAT_LAND } from '@/composites/play/brand/logo/concordatLand'
 
 /**
- * Concordat loading scene: the logo globe spinning on its axis
+ * Concordat loading globe
  * @return {JSX.Element}
  */
 

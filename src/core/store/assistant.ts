@@ -6,12 +6,12 @@ import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import type { AssistantEntityKind, AssistantMemory } from '@/types/assistant'
 
 /**
- * Assistant store, never persisted
+ * Assistant store
  * @typedef {Object} AssistantStore
  * @property {AssistantMemory} memory - References still fresh
  * @property {Partial<Record<AssistantEntityKind, number>>} ages - Sentences since each was named
- * @property {(memory: AssistantMemory) => void} remember - Merge references, they are fresh again
- * @property {() => void} tick - A sentence went by, old references are forgotten
+ * @property {(memory: AssistantMemory) => void} remember - Merge references fresh again
+ * @property {() => void} tick - A sentence passed & references forgotten
  * @property {() => void} forget - Start from nothing
  */
 

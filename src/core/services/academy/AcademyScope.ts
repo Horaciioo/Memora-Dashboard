@@ -1,12 +1,12 @@
 import 'server-only'
 
 import { notFound } from '@/core/lib/errors'
-import { Permissions } from '@/utils/constants/permissions'
-import type { PermissionHelpers, SessionUser } from '@/types/auth'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { PermissionHelpers, SessionUser } from '@/types/people/auth'
 import type { Prisma } from '@prisma/client'
 
 /**
- * Promotions and juniors a member is allowed to see
+ * Promotions & juniors member sees
  * @typedef {Object} AcademyScope
  * @property {Prisma.AcademySessionWhereInput} session - Promotions in reach
  * @property {Prisma.AcademyJuniorWhereInput} juniors - Juniors in reach inside them
@@ -18,14 +18,14 @@ export interface AcademyScope {
 }
 
 /**
- * Everything a member is allowed to see
+ * Everything member may see
  * @type {AcademyScope}
  */
 
 export const OPEN_SCOPE: AcademyScope = { session: {}, juniors: {} }
 
 /**
- * Sessions and juniors a member is allowed to see
+ * Sessions & juniors member may see
  * @param {SessionUser} viewer - Signed-in member
  * @param {PermissionHelpers} access - Permission helpers
  * @return {AcademyScope} - Where clauses
@@ -55,7 +55,7 @@ export const academyScope = (viewer: SessionUser, access: PermissionHelpers): Ac
  * @param {SessionUser} viewer - Signed-in member
  * @param {PermissionHelpers} access - Permission helpers
  * @param {{ accountId: string }} junior - Junior being read
- * @return {void} - Throws when neither broad nor self access applies
+ * @return {void} - Throws when no access applies
  */
 
 export const assertJuniorViewer = (
@@ -64,7 +64,7 @@ export const assertJuniorViewer = (
   junior: { accountId: string }
 ): void => {
   if (access.can(Permissions.AcademyRead)) return
-  // A junior with only self access never reaches a file other than their own
+  // Self-access junior reaches only own file
   if (access.can(Permissions.AcademySelfRead) && junior.accountId === viewer.id) return
 
   throw notFound()

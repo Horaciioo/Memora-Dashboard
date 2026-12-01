@@ -4,7 +4,7 @@ import { JUMBLE_BOARD_COPY, fillPlayMessage } from '@/declarations/play'
 import { JUMBLE_BOARD } from '@/declarations/ui/variants'
 
 /**
- * Best score first on a podium under confetti
+ * Best score podium confetti
  * @param {Object} props - Result
  * @param {JumbleFace[]} props.seats - Players
  * @return {JSX.Element}

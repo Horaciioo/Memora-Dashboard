@@ -3,8 +3,8 @@
 import { useSearchParams } from 'next/navigation'
 import { useState } from 'react'
 
-import { ActivityPanel } from '@/components/structures/data/ActivityPanel'
-import { FileTabs } from '@/components/structures/page/FileTabs'
+import { ActivityPanel } from '@/components/structures/data/timelines/ActivityPanel'
+import { FileTabs } from '@/components/structures/page/file/FileTabs'
 import { CandidateBilanTab } from '@/composites/recruitment/candidate/CandidateBilanTab'
 import { CandidateComments } from '@/composites/recruitment/candidate/CandidateComments'
 import { CandidateBack } from '@/composites/recruitment/candidate/CandidateBack'
@@ -22,19 +22,23 @@ import {
 import { usePageFocus } from '@/core/hooks/data/system/usePageFocus'
 import { useClock } from '@/core/hooks/interaction/state/time/useClock'
 import { useCandidateRecord } from '@/core/hooks/data/recruitment/useCandidateRecord'
-import type { CandidateStage } from '@/core/lib/recruitment/candidateTimeline'
-import { candidateStates, progressOf } from '@/core/lib/recruitment/candidateTimeline'
+import type { CandidateStage } from '@/core/lib/recruitment/candidates/candidateTimeline'
+import { candidateStates, progressOf } from '@/core/lib/recruitment/candidates/candidateTimeline'
 import { ROUTES } from '@/declarations/navigation'
 import { CANDIDATE_COPY, CANDIDATE_TAB_PARAM } from '@/declarations/recruitment/candidateCopy'
 import { SESSION_FILE_COPY } from '@/declarations/ui/copy'
 import { MEMBER_FILE } from '@/declarations/ui/blocks'
 import { useMenu } from '@/managers/front-end'
 import { cn } from '@/utils/classnames'
-import type { ActivityEntry } from '@/core/services/system/ActivityService'
-import type { RecruitmentDetail, RecruitmentFields, RecruitmentRights } from '@/types/recruitment'
+import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
+import type {
+  RecruitmentDetail,
+  RecruitmentFields,
+  RecruitmentRights,
+} from '@/types/organisation/recruitment'
 
 /**
- * Body of the open candidate: rail, then the tabs
+ * Open candidate body rail
  * @param {Object} props - Component props
  * @param {string} props.candidateId - Candidate identifier
  * @param {ActivityEntry[]} props.activity - Journal of the candidate
@@ -49,7 +53,7 @@ const CandidateBody = ({
 }: {
   candidateId: string
   activity: ActivityEntry[]
-  // Viewer is a recruiter or above, whatever the file allows now
+  // Viewer is a recruiter or above
   canManageFile: boolean
 }) => {
   const [tab, setTab] = useState(useSearchParams().get(CANDIDATE_TAB_PARAM) ?? 'overview')
@@ -58,7 +62,7 @@ const CandidateBody = ({
   const candidate = file.candidates.find((entry) => entry.id === candidateId)!
   const record = useCandidateRecord(candidate)
 
-  // Memora offers to update this candidate when the chat opens
+  // Memora offers candidate update on open
   usePageFocus(
     can.writeCandidates ? { kind: 'candidate', id: candidate.id, label: candidate.name } : null
   )
@@ -78,7 +82,7 @@ const CandidateBody = ({
   return (
     <div className={MEMBER_FILE.layout}>
       <CandidateBack label={CANDIDATE_COPY.back} href={back} />
-      {/* On a phone the rail belongs to the overview alone */}
+      {/* Phone rail overview only */}
       <div
         className={cn(MEMBER_FILE.railStack, tab !== 'overview' && 'hidden md:flex')}
         onContextMenu={
@@ -169,7 +173,7 @@ export const CandidateFile = ({
   const candidate = detail.candidates.find((entry) => entry.id === candidateId)
   const isLocked = !can.manage && detail.bannedIds.includes(candidate?.discordId ?? '')
 
-  // A barred file is changed by the responsables and above alone
+  // Barred file changed by managers
   const rights = isLocked ? { ...can, writeCandidates: false, canObserve: false } : can
 
   return (

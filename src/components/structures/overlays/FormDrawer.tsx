@@ -23,14 +23,14 @@ import { toInstantValues } from '@/core/lib/forms'
 import type { PresetContext } from '@/core/lib/forms'
 import { ACTION_COPY, DRAWER_COPY, FORM_COPY } from '@/declarations/ui/copy'
 import type { FormSubject } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { useTabSlide } from '@/core/hooks/interaction/layout/useTabSlide'
 import { DRAWER_ACTIONS, DRAWER_STYLES, FIELD_STYLES } from '@/declarations/ui/variants'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
-import type { FieldDefinition, FieldIssue, FieldValue, FormValues } from '@/types/forms'
+import type { FieldDefinition, FieldIssue, FieldValue, FormValues } from '@/types/content/forms'
 import { cn } from '@/utils/classnames'
-import { toDayKey, toFieldValue } from '@/utils/format/calendar'
-import { aimedPhrase } from '@/utils/format/grammar'
+import { toDayKey, toFieldValue } from '@/utils/format/domains/calendar'
+import { aimedPhrase } from '@/utils/format/text/grammar'
 import { shiftToZone } from '@/utils/format/time/zone'
 
 export interface FormDrawerProps {
@@ -40,7 +40,7 @@ export interface FormDrawerProps {
   // Record written
   subject: FormSubject
   description?: string
-  // Visible context line shown above the fields
+  // Context line shown above fields
   note?: string
   fields: FieldDefinition[]
   initialValues?: FormValues
@@ -59,13 +59,13 @@ export interface FormDrawerProps {
 }
 
 /**
- * Actor and clock a blank form presets from
+ * Actor & clock presets
  * @param {string | null} actorId - Signed-in member
  * @return {PresetContext} - Preset context
  */
 
 const presetContext = (actorId: string | null): PresetContext => {
-  // The clock reads in the member's zone
+  // Clock reads in member zone
   const now = shiftToZone(new Date())
   now.setSeconds(0, 0)
 
@@ -112,7 +112,7 @@ export const FormDrawer = ({
   const { session } = useAuthContext()
   const actorId = session?.id ?? null
 
-  // Presets fill only what the caller left out
+  // Presets fill what caller left out
   const startValues = () =>
     toInstantValues(fields, presetValues(fields, presetContext(actorId), initialValues))
 
@@ -122,10 +122,10 @@ export const FormDrawer = ({
     missing: [] as FieldIssue[],
   }))
 
-  // Phone shows the result in place of the fields
+  // Phone shows result not fields
   const [showAside, setShowAside] = useState(false)
 
-  // Reopening always starts from the record being edited
+  // Reopening starts from the edited record
   if (draft.open !== open) {
     setShowAside(false)
     setDraft({ open, values: open ? startValues() : draft.values, missing: [] })
@@ -134,7 +134,7 @@ export const FormDrawer = ({
   const values = draft.values
   const shownIssues = [...issues, ...draft.missing]
 
-  // A touched field drops its local flag
+  // Touched field drops local flag
   const change = (name: string, value: FieldValue) =>
     setDraft((current) => ({
       ...current,
@@ -197,7 +197,7 @@ export const FormDrawer = ({
 
   const goTo = (group: string) => setTrail({ issues, open, group })
 
-  // Required fields of the section hold the arrow
+  // Required fields hold the arrow
   const advance = () => {
     if (!current || !next) return
 
@@ -219,7 +219,7 @@ export const FormDrawer = ({
     if (accepted) onClose()
   }
 
-  // A form with a live result needs the width, its actions shrink to glyphs
+  // Live result form needs width
   const isSlim = Boolean(aside)
 
   const NextIcon = ICONS.forward

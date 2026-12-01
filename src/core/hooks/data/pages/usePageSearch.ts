@@ -7,10 +7,10 @@ import { apiGet } from '@/core/lib/api/client'
 import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { SEARCH_SETTINGS } from '@/declarations/configurations/settings'
-import type { PageSearchHit } from '@/types/pages'
+import type { PageSearchHit } from '@/types/content/pages'
 
 /**
- * Search among the pages the member may open
+ * Search pages member may open
  * @param {string} term - Typed words
  * @return {{ hits: PageSearchHit[], isSearching: boolean }} - Hits
  */

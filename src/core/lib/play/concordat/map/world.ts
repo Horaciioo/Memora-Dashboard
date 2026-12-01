@@ -3,11 +3,11 @@ import { inflateSync } from 'node:zlib'
 import world from '@/configurations/play/concordatWorld.json'
 import { CONCORDAT_WINDOWS } from '@/declarations/play/concordat/world'
 import type { ConcordatWindow } from '@/declarations/play/concordat/world'
-import type { ConcordatStyleName } from '@/utils/constants/concordat'
+import type { ConcordatStyleName } from '@/utils/constants/games/concordat'
 
 let master: Uint8Array | null = null
 
-// Real land mask, 1 land, decoded once
+// Real land mask
 const masterMask = (): Uint8Array => {
   if (master) return master
   const bytes = inflateSync(Buffer.from(world.data, 'base64'))
@@ -16,7 +16,7 @@ const masterMask = (): Uint8Array => {
   let head = 0
   let value = 0
 
-  // Alternating runs, sea first
+  // Alternating runs
   while (head < bytes.length) {
     let size = 0
     let shift = 0
@@ -36,7 +36,7 @@ const masterMask = (): Uint8Array => {
 }
 
 /**
- * Tile size and window of a style
+ * Tile size & window of a style
  * @param {number} ppd - World pixels per degree
  * @param {ConcordatStyleName} style - Style
  * @return {{ window: ConcordatWindow, pixels: number, width: number, height: number }} - Frame
@@ -58,7 +58,7 @@ export const frameOf = (
 }
 
 /**
- * Land mask of a window, by majority over each tile
+ * Land mask of a window
  * @param {number} ppd - World pixels per degree
  * @param {ConcordatStyleName} style - Style
  * @return {{ land: Uint8Array, width: number, height: number, pixels: number }} - Land
@@ -75,7 +75,7 @@ export const sampleLand = (
   const offsetX = (window.lonMin - world.lonMin) * world.ppd
   const offsetY = (world.latMax - window.latMax) * world.ppd
 
-  // Column bounds once, they do not change from row to row
+  // Column bounds once
   const edges = new Int32Array(width + 1)
   for (let x = 0; x <= width; x++) edges[x] = Math.min(world.width, Math.floor(offsetX + x * step))
 

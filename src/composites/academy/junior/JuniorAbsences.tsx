@@ -1,6 +1,6 @@
 'use client'
 
-import { DotMark } from '@/components/elements/display/Dotted'
+import { DotMark } from '@/components/elements/display/text/Dotted'
 import { Status } from '@/components/elements/display/Status'
 import { useJuniorState } from '@/composites/academy/junior/JuniorFileContext'
 import { ABSENCE_COPY } from '@/declarations/absences/copy'
@@ -11,7 +11,7 @@ import { endOfDay } from '@/utils/format/time/days'
 import { formatDayRange } from '@/utils/format/time/dates'
 
 /**
- * Absences the junior declared, for their referent
+ * Absences the junior declared
  * @return {JSX.Element}
  */
 

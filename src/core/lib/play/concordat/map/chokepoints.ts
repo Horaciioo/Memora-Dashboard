@@ -1,11 +1,11 @@
 import { labelComponents } from '@/core/lib/play/concordat/map/grid'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatChokepoints } from '@/types/concordat'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import type { ConcordatChokepoints } from '@/types/games/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 type Kind = keyof ConcordatChokepoints
 
-// Scan runs of a flag along rows then columns
+// Scan flag along rows then columns
 const scanRuns = (
   width: number,
   height: number,
@@ -45,7 +45,7 @@ const scanRuns = (
 }
 
 /**
- * Straits, isthmuses and passes of a map
+ * Straits
  * @param {Uint8Array} terrain - Terrain ids
  * @param {number} width - Width
  * @param {number} height - Height

@@ -12,7 +12,7 @@ import {
 } from '@/declarations/play'
 import { PLAY_FRIENDS } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { PlayLobbyCard, PlayPresence } from '@/types/play'
+import type { PlayLobbyCard, PlayPresence } from '@/types/games/play/lobby'
 
 export interface PlayLiveBoxProps {
   tables: PlayLobbyCard[]
@@ -21,8 +21,8 @@ export interface PlayLiveBoxProps {
 }
 
 /**
- * Public games going on now, an empty state when there are none
- * @param {PlayLiveBoxProps} props - Tables, own game, lock
+ * Public games going on now
+ * @param {PlayLiveBoxProps} props - Tables
  * @return {JSX.Element}
  */
 

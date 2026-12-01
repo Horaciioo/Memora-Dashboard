@@ -8,12 +8,12 @@ import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { REFERENCE_COPY } from '@/declarations/reference/copy'
 import { referenceSection } from '@/declarations/reference/sections'
 import { feedbackTitle } from '@/declarations/ui/copy'
-import type { FieldIssue, FormValues } from '@/types/forms'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
 import type { ReferenceKey } from '@/declarations/reference/sections'
-import type { ReferenceRow } from '@/types/reference'
+import type { ReferenceRow } from '@/types/content/reference'
 
 /**
- * Reference collection state and mutations
+ * Reference collection state & mutations
  * @typedef {Object} ReferenceCollection
  * @property {ReferenceRow[]} rows - Current rows
  * @property {boolean} isSaving - Mutation in flight
@@ -37,10 +37,10 @@ export interface ReferenceCollection {
 }
 
 /**
- * Drive one reference collection from the admin console
+ * Reference collection from admin console
  * @param {ReferenceKey} section - Collection key
  * @param {ReferenceRow[]} initialRows - Rows resolved server-side
- * @return {ReferenceCollection} - State and mutations
+ * @return {ReferenceCollection} - State & mutations
  */
 
 export const useReference = (

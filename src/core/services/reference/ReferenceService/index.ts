@@ -3,7 +3,7 @@ import { discordIdentifiers } from '@/core/services/reference/discordIdentifiers
 import { notFound } from '@/core/lib/errors'
 import { readDate, readList } from '@/core/lib/forms/values'
 import type { ReferenceKey } from '@/declarations/reference/sections'
-import type { FormValues } from '@/types/forms'
+import type { FormValues } from '@/types/content/forms'
 import type { ReferenceResource } from '@/core/services/reference/ReferenceService/resources/shared'
 import { youtubers } from '@/core/services/reference/ReferenceService/resources/youtubers'
 import { divisions } from '@/core/services/reference/ReferenceService/resources/divisions'
@@ -48,7 +48,7 @@ const RESOURCES: Record<ReferenceKey, ReferenceResource> = {
 }
 
 /**
- * Read the operations of a reference collection
+ * Read reference collection operations
  * @param {ReferenceKey} key - Collection key
  * @return {ReferenceResource} - Collection operations
  */
@@ -61,7 +61,7 @@ export const referenceResource = (key: ReferenceKey): ReferenceResource => {
 }
 
 /**
- * Read the identifiers submitted for a reorder
+ * Read identifiers of reorder
  * @param {FormValues} values - Parsed body
  * @return {string[]} - Identifiers in their new order
  */
@@ -69,7 +69,7 @@ export const referenceResource = (key: ReferenceKey): ReferenceResource => {
 export const readOrder = (values: FormValues): string[] => readList(values, 'ids')
 
 /**
- * Read a date value of a reference form
+ * Date value of reference form
  * @param {FormValues} values - Parsed body
  * @param {string} name - Field name
  * @return {Date | null} - Date or null

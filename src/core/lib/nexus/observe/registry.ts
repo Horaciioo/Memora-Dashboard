@@ -10,7 +10,7 @@ import { NEXUS_OBSERVABILITY } from '@/declarations/nexus/observability'
  * Everything counted in this process
  * @typedef {Object} ObservabilityStore
  * @property {MetricSeries} http - Requests by route
- * @property {MetricSeries} prisma - Queries by model and operation
+ * @property {MetricSeries} prisma - Queries by model & operation
  * @property {MetricSeries} websocket - Requests by operation
  * @property {MetricSeries} jobs - Jobs by queue
  * @property {LogRing} logs - Recent technical lines

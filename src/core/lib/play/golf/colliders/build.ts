@@ -7,7 +7,7 @@ import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 const BUILT = new WeakMap<GolfHole, GolfColliders>()
 
 /**
- * Static shapes of a hole and their grid
+ * Static shapes of hole & grid
  * @param {GolfHole} hole - Hole
  * @return {GolfColliders} - Colliders
  */

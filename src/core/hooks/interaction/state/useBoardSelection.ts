@@ -19,15 +19,15 @@ export interface BoardSelection {
 }
 
 /**
- * Track the cards picked on a board
+ * Track cards picked on board
  * @param {{ id: string }[]} cards - Cards on screen
- * @return {BoardSelection} - Selection and its gestures
+ * @return {BoardSelection} - Selection & its gestures
  */
 
 export const useBoardSelection = (cards: { id: string }[]): BoardSelection => {
   const [picked, setPicked] = useState<string[]>([])
 
-  // A card leaving the screen leaves the selection
+  // Card leaving screen leaves selection
   const ids = useMemo(() => {
     const shown = new Set(cards.map((card) => card.id))
 

@@ -1,17 +1,17 @@
 import { prisma } from '@/core/lib/db'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { decisionEffect } from '@/core/lib/academy/parkour'
+import { decisionEffect } from '@/core/lib/academy/journey/parkour'
 import { decideReview } from '@/core/services/academy/AcademyService'
 import { academyScope } from '@/core/services/academy/AcademyScope'
 import {
   applyDecision,
   readThirdPeriodDeadline,
 } from '@/core/services/academy/parkour/ParkourService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { notify } from '@/core/services/system/NotificationService'
-import { ReviewAdvices, ReviewStatuses } from '@/utils/constants/hierarchy'
-import type { AcademyStageName, ReviewAdviceName } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
+import { ReviewAdvices, ReviewStatuses } from '@/utils/constants/training/academy'
+import type { AcademyStageName, ReviewAdviceName } from '@/utils/constants/access/hierarchy'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.AcademyReviewValidate,
@@ -20,7 +20,7 @@ export const POST = createProtectedRoute({
     const scope = academyScope(session, access)
     const decision = typeof raw.decision === 'string' ? raw.decision : null
 
-    // A third period needs its deadline before anything is written
+    // Third period needs deadline first
     const pending = await prisma.academyReview.findUnique({
       where: { id: params.id },
       select: { stage: true },
@@ -55,7 +55,7 @@ export const POST = createProtectedRoute({
       summary: decided.stage,
     })
 
-    // The junior hears of it before a dismissal closes their access
+    // Junior hears before dismissal closes access
     await notify({
       kind: 'ReviewDecided',
       recipients: [row?.junior.accountId],

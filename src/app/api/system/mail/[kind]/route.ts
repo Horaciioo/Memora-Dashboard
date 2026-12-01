@@ -4,9 +4,9 @@ import { createProtectedRoute } from '@/core/lib/http/route'
 import { sendTrialMail } from '@/core/services/mail/TrialService'
 import { MAIL_CONSOLE_COPY, MAIL_TEMPLATES } from '@/declarations/mail/copy'
 import { MAIL_TEST_FIELDS } from '@/declarations/mail/fields'
-import { EMAIL_PATTERN } from '@/utils/constants/mail'
-import type { MailKindName } from '@/utils/constants/mail'
-import { Permissions } from '@/utils/constants/permissions'
+import { EMAIL_PATTERN } from '@/utils/constants/platform/mail'
+import type { MailKindName } from '@/utils/constants/platform/mail'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.AccessManage,

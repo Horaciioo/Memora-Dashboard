@@ -14,11 +14,11 @@ import { ROUTES } from '@/declarations/navigation'
 import { fillPlayMessage } from '@/declarations/play'
 import { PLAY_BOARD_ADMIN_COPY as COPY } from '@/declarations/play/admin'
 import { ACTION_COPY } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_ADMIN, PLAY_BOX } from '@/declarations/ui/variants'
-import type { PlayAdminBoard } from '@/types/play'
+import type { PlayAdminBoard } from '@/types/games/play/admin'
 import { withToggled } from '@/utils/format/arrays'
-import { foldText } from '@/utils/format/strings'
+import { foldText } from '@/utils/format/text/strings'
 import { formatNumber } from '@/utils/format/numbers'
 
 // States a player is filtered by
@@ -31,13 +31,13 @@ const PLAY_STATES = [
 
 export interface PlayAdminPlayersProps {
   board: PlayAdminBoard
-  // The admin level chooses and wipes several players
+  // Admin level chooses & wipes players
   canBulk: boolean
 }
 
 /**
- * Player list of the Play admin: figures, search and menus, one box per creator, sections inside
- * @param {PlayAdminPlayersProps} props - Board and reach
+ * Play admin player list
+ * @param {PlayAdminPlayersProps} props - Board & reach
  * @return {JSX.Element}
  */
 
@@ -50,14 +50,14 @@ export const PlayAdminPlayers = ({ board, canBulk }: PlayAdminPlayersProps) => {
   )
   const [search, setSearch] = useState('')
   const [filters, setFilters] = useState<Record<string, string>>({})
-  // Boxes flipped from their default, creators folded
+  // Boxes flipped from their default
   const [flipped, setFlipped] = useState<Set<string>>(new Set())
   const [chosen, setChosen] = useState<Set<string>>(new Set())
   const [form, setForm] = useState<BulkMode | null>(null)
 
   const isFiltered =
     search.trim().length > 0 || Object.values(filters).some((value) => value.length > 0)
-  // Matching boxes open by default while searching
+  // Matching boxes open while searching
   const isOpenByDefault = isFiltered
 
   const shown = useMemo(() => {
@@ -75,7 +75,7 @@ export const PlayAdminPlayers = ({ board, canBulk }: PlayAdminPlayersProps) => {
     })
   }, [board.players, search, filters, online])
 
-  // One box per creator, a player with several sits in each
+  // One box per creator
   const groups = useMemo(() => {
     const known = new Set(board.youtubers.map((youtuber) => youtuber.id))
     const boxes = board.youtubers.map((youtuber) => ({
@@ -106,7 +106,7 @@ export const PlayAdminPlayers = ({ board, canBulk }: PlayAdminPlayersProps) => {
     setFilters({})
   }
 
-  // Once some are chosen, a click chooses rather than opens
+  // Once some are chosen
   const activate = (accountId: string) =>
     chosen.size > 0
       ? setChosen((current) => withToggled(current, accountId))

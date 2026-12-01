@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { PlayGameLevels } from '@/composites/play/member/stats/PlayGameLevels'
+import { PlayGameLevels } from '@/composites/play/member/stats/levels/PlayGameLevels'
 import { PlayPageTitle } from '@/composites/play/hub/PlayPageTitle'
 import { PlaySignal } from '@/composites/play/hub/notices/PlaySignal'
 import { PlayProfileHero } from '@/composites/play/member/profile/PlayProfileHero'
@@ -10,7 +10,7 @@ import {
   PlayPresenceBadge,
 } from '@/composites/play/member/stats/PlayPlayerPresence'
 import { PlayProfileSections } from '@/composites/play/member/stats/PlayProfileSections'
-import { PlayPinnedTrophies } from '@/composites/play/member/stats/PlayPinnedTrophies'
+import { PlayPinnedTrophies } from '@/composites/play/member/stats/trophies/PlayPinnedTrophies'
 import { PlayRelationKey } from '@/composites/play/friends/PlayRelationKey'
 import {
   readPlayPlayer,
@@ -20,10 +20,10 @@ import {
 } from '@/core/services/play'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { PLAY_HEAD_COPY, PLAY_HUB_COPY } from '@/declarations/play'
-import { PLAY_TOPICS } from '@/declarations/play/topics'
+import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
 import { PLAY_PAGE, PLAY_PROFILE, PLAY_PROFILE_HERO } from '@/declarations/ui/variants'
-import { PlayStatuses } from '@/utils/constants/play'
-import { Permissions } from '@/utils/constants/permissions'
+import { PlayStatuses } from '@/utils/constants/games/play'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: PLAY_HUB_COPY.pageTitle }
 
@@ -32,7 +32,7 @@ interface PlayPlayerPageProps {
 }
 
 /**
- * Stats of another player, read only
+ * Stats of another player
  * @param {PlayPlayerPageProps} props - Player id
  * @return {Promise<JSX.Element>} - Player stats page
  */

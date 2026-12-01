@@ -10,10 +10,10 @@ import { fillPlayMessage } from '@/declarations/play/copy'
 import { GOLF_BOARD_COPY } from '@/declarations/play/golf/copy'
 import { GOLF_POWERS } from '@/declarations/play/golf/powers'
 import { GOLF_BOARD } from '@/declarations/ui/variants'
-import type { GolfPowerName } from '@/utils/constants/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 export interface GolfFooterProps {
-  // Own power slot, none for spectators
+  // Own power slot
   slot: GolfPowerSlotProps | null
   status: string
   panel: GolfPanelProps
@@ -22,8 +22,8 @@ export interface GolfFooterProps {
 }
 
 /**
- * Bottom of the course: score card, aim gauge or status, power hand
- * @param {GolfFooterProps} props - Player and gestures
+ * Course bottom score & power
+ * @param {GolfFooterProps} props - Player & gestures
  * @return {JSX.Element}
  */
 

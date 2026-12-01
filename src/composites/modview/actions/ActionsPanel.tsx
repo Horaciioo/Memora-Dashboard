@@ -9,20 +9,20 @@ import { ActionPreview } from '@/composites/modview/actions/ActionPreview'
 import { ActionRowEditor } from '@/composites/modview/actions/ActionRowEditor'
 import { useActionsDraft } from '@/composites/modview/actions/useActionsDraft'
 import { actionLabel } from '@/core/lib/modview/actions'
-import { formatDuration } from '@/core/lib/modview/commands'
-import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actionCopy'
+import { formatDuration } from '@/core/lib/modview/chat/commands'
+import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actions/actionCopy'
 import {
   MODVIEW_ACTION_KINDS,
   MODVIEW_ACTION_KIND_NAMES,
   MODVIEW_ACTION_LIMITS,
-} from '@/declarations/modview/actions'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+} from '@/declarations/modview/actions/actions'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_ACTION_EDITOR, OFFENSE_SHEET } from '@/declarations/ui/variants'
 import { useMenu } from '@/managers/front-end'
 import { cn } from '@/utils/classnames'
 
-// Glyph of a row, in the tone of its kind
+// Glyph of a row
 const KindIcon = ({
   icon,
   colour,
@@ -44,7 +44,7 @@ const KindIcon = ({
 }
 
 /**
- * Settings page where a moderator composes their sanction buttons
+ * Sanction buttons settings page
  * @return {JSX.Element}
  */
 

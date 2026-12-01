@@ -25,13 +25,13 @@ export interface StopGoFlight {
 }
 
 /**
- * Mark a car wears for a moment
+ * Car wears mark briefly
  * @typedef {Object} StopGoMark
  */
 
 export interface StopGoMark {
   kind: StopGoMarkKind
-  // New for each moment so the animation restarts
+  // New for each moment restarts
   key: number
   hazard: string | null
   // Wait for the card to land
@@ -46,7 +46,7 @@ interface FxState {
 }
 
 /**
- * Cards flying for a batch of moments
+ * Cards flying for moments
  * @param {StopGoFx[]} batch - Moments
  * @param {number} batchNo - Batch number
  * @return {StopGoFlight[]} - Flights
@@ -68,10 +68,10 @@ const flightsOf = (batch: StopGoFx[], batchNo: number): StopGoFlight[] =>
   })
 
 /**
- * Animations and sounds of a race, drawn from the difference between two boards so a board seen twice plays nothing
+ * Animations & sounds of a race
  * @param {StopGoBoardView} board - Newest board
- * @param {boolean} [isFlying] - Flights are shown, none is kept otherwise so none piles up
- * @return {Object} - Flights, marks per car and the landing of a flight
+ * @param {boolean} [isFlying] - Flights are shown
+ * @return {Object} - Flights
  */
 
 export const useStopGoFx = (board: StopGoBoardView, isFlying = true) => {
@@ -85,7 +85,7 @@ export const useStopGoFx = (board: StopGoBoardView, isFlying = true) => {
   const timers = useRef<number[]>([])
   const counter = useRef(0)
 
-  // A newer board turns into moments, the first one into none
+  // A newer board turns into moments
   const next = snapshotOf(board)
   if (next.rev > state.snapshot.rev) {
     const batch = fxBetween(state.snapshot, board)

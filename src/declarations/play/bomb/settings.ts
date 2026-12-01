@@ -6,7 +6,7 @@ import {
   readNode,
   readString,
 } from '@/declarations/configurations/readers'
-import { readRange } from '@/declarations/play/settings'
+import { readRange } from '@/declarations/play/shared/range'
 
 // Raw nodes
 const lives = readNode(bomb.lives, 'play/bomb.lives')
@@ -25,7 +25,7 @@ const alphabet = readString(bomb.alphabet, {
   fallback: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
 }).toUpperCase()
 
-// Fallback thresholds, easiest first
+// Fallback thresholds
 const LEVEL_FALLBACKS = {
   beginner: 10000,
   easy: 5000,
@@ -35,7 +35,7 @@ const LEVEL_FALLBACKS = {
 } as const
 
 /**
- * Words a prompt must fit, per level
+ * Words a prompt must fit
  * @type {Record<BombLevel, number>}
  */
 

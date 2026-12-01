@@ -6,7 +6,7 @@ import { conflict } from '@/core/lib/errors'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 
 /**
- * Whether a promotion still waits for its recruitment to end
+ * Whether promotion waits for recruitment
  * @param {string} sessionId - Promotion identifier
  * @return {Promise<boolean>} - Waiting on the campaign
  */
@@ -21,7 +21,7 @@ export const awaitsRecruitment = async (sessionId: string): Promise<boolean> => 
 }
 
 /**
- * Refuse to launch a promotion while its recruitment runs
+ * Refuse promotion launch during recruitment
  * @param {string} sessionId - Promotion identifier
  * @return {Promise<void>} - Throws while the campaign runs
  */

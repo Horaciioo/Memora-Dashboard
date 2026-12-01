@@ -15,7 +15,7 @@ export interface ModActionToolsProps {
 
 /**
  * Custom buttons wired to the runner
- * @param {ModActionToolsProps} props - Target and runner
+ * @param {ModActionToolsProps} props - Target & runner
  * @return {JSX.Element}
  */
 

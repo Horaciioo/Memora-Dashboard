@@ -8,7 +8,7 @@ import { isSameValue } from '@/core/lib/forms/compare'
 import { presenceAnchor } from '@/core/lib/realtime/anchors'
 import { DETAIL_BLOCK } from '@/declarations/ui/blocks'
 import { DATE_COPY } from '@/declarations/ui/dates'
-import type { FieldDefinition, FieldIssue, FieldValue, FormValues } from '@/types/forms'
+import type { FieldDefinition, FieldIssue, FieldValue, FormValues } from '@/types/content/forms'
 import { cn } from '@/utils/classnames'
 
 // Kinds running edge to edge
@@ -37,34 +37,34 @@ export interface EditableDetailGridProps {
   disabled?: boolean
   // One column
   stacked?: boolean
-  // Stacked from md, two columns before
+  // Stacked from md
   paired?: boolean
-  // Three properties on one line from md
+  // Three properties on one line
   inline?: boolean
   onCommit: (name: string, value: FieldValue) => Promise<boolean>
 }
 
-// Kinds that save themselves as soon as a choice is made
+// Kinds saving on the first choice
 const AUTO_SAVE_KINDS = ['select', 'date', 'datetime', 'daterange', 'multiselect', 'tags', 'image']
 
-// Timed pickers wait for the panel to close, so editing the hour doesn't save mid-way
+// Timed pickers wait for panel close
 const isDeferred = (field: FieldDefinition) =>
   field.kind === 'datetime' || (field.kind === 'date' && Boolean(field.withTime))
 
 // Kinds opening a panel on entry
 const OPEN_KINDS = ['select', 'date', 'datetime', 'daterange', 'multiselect']
 
-// Kinds that keep taking more entries after a save instead of closing straight away
+// Kinds still taking entries after save
 const STAY_OPEN_KINDS = ['multiselect', 'tags']
 
 /**
- * Two column sheet where every declared value doubles as its own editor — a click swaps the read rendering for the field's real control
+ * Two column sheet with inline values
  * @param {EditableEntry[]} entries - Labelled entries in display order
  * @param {FormValues} values - Current values
  * @param {FieldIssue[]} issues - Rejections returned by the server
  * @param {boolean} [disabled] - Blocks every entry
  * @param {boolean} [stacked] - One column layout
- * @param {boolean} [paired] - Two columns on a phone, one from md
+ * @param {boolean} [paired] - Two columns on a phone
  * @param {boolean} [inline] - Three columns from md
  * @param {(name: string, value: FieldValue) => Promise<boolean>} onCommit - Persists one field
  * @return {JSX.Element}
@@ -87,14 +87,14 @@ export const EditableDetailGrid = ({
 
   const errorOf = (name: string) => issues.find((issue) => issue.field === name)?.message
 
-  // Entering edit mode always hands focus straight to the freshly mounted control
+  // Edit mode focuses the mounted control
   useEffect(() => {
     if (!editing) return
 
     const control = cellRef.current?.querySelector<HTMLElement>('input, button')
     control?.focus({ preventScroll: true })
 
-    // A picker shows its choices straight away
+    // Picker shows choices at once
     const field = entries.find((entry) => entry.field?.name === editing)?.field
     if (field && OPEN_KINDS.includes(field.kind)) control?.click()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -115,7 +115,7 @@ export const EditableDetailGrid = ({
     if (ok && closeAfter) setEditing(null)
   }
 
-  // Pickers live in a layer outside the cell
+  // Pickers live outside the cell
   useEffect(() => {
     const field = entries.find((entry) => entry.field?.name === editing)?.field
     if (!field || !AUTO_SAVE_KINDS.includes(field.kind)) return
@@ -138,7 +138,7 @@ export const EditableDetailGrid = ({
   const startEditing = (field: FieldDefinition) => {
     if (disabled || field.readOnly) return
 
-    // A toggle flips on the spot, its read rendering stays
+    // A toggle flips on the spot
     if (field.kind === 'toggle') {
       void commit(field.name, !values[field.name], false)
 
@@ -167,7 +167,7 @@ export const EditableDetailGrid = ({
             ? DETAIL_BLOCK.entryWide
             : DETAIL_BLOCK.entry
 
-        // A static entry (no field) never leaves its read rendering
+        // Static entry never leaves read view
         if (!field) {
           return (
             <div key={label} className={entryClass}>
@@ -184,12 +184,12 @@ export const EditableDetailGrid = ({
         const deferred = isDeferred(field)
         const autoSaves = AUTO_SAVE_KINDS.includes(field.kind) && !deferred
         const error = errorOf(field.name)
-        // A locked entry keeps its read rendering
+        // Locked entry keeps read rendering
         const isLocked = Boolean(disabled) || Boolean(field.readOnly)
 
         const onBlur = (event: FocusEvent<HTMLElement>) => {
           if (event.currentTarget.contains(event.relatedTarget as Node)) return
-          // A picker taking the focus must not unmount its own control
+          // Focused picker keeps its control mounted
           if (autoSaves || deferred) return
           void commit(field.name, draft, true)
         }
@@ -206,7 +206,7 @@ export const EditableDetailGrid = ({
           }
         }
 
-        // Pickers keep the read rendering in place and carry their panel from a ghost control
+        // Pickers keep read view & ghost
         const isGhost = isEditing && OPEN_KINDS.includes(field.kind)
         const readClass = cn(
           display ? DETAIL_BLOCK.value : DETAIL_BLOCK.empty,

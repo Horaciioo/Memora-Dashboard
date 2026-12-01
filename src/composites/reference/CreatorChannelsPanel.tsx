@@ -15,9 +15,9 @@ import { CHANNEL_BLOCK, SECURITY_LIST } from '@/declarations/ui/blocks'
 import { ACTION_COPY } from '@/declarations/ui/copy'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 import { useMenu } from '@/managers/front-end'
-import type { FieldDefinition, FormValues } from '@/types/forms'
-import type { CreatorChannelView } from '@/types/platforms'
-import { LivePlatforms } from '@/utils/constants/lives'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
+import type { CreatorChannelView } from '@/types/content/platforms'
+import { LivePlatforms } from '@/utils/constants/live/lives'
 
 // Name shown for each platform
 const PLATFORM_LABELS = {

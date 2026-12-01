@@ -5,7 +5,7 @@ import {
   createJuniorNote,
   listJuniorNotes,
 } from '@/core/services/academy/AcademyService'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.AcademyNoteRead,

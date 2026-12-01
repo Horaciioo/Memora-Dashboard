@@ -2,8 +2,8 @@ import 'server-only'
 
 import { prisma } from '@/core/lib/db'
 import { SEAT_COPY } from '@/declarations/members/seats'
-import type { ParticipationRole } from '@/types/members'
-import type { SessionParticipant } from '@/types/recruitment'
+import type { ParticipationRole } from '@/types/people/members'
+import type { SessionParticipant } from '@/types/organisation/recruitment'
 
 // Person a seat names
 interface Person {
@@ -13,9 +13,9 @@ interface Person {
 }
 
 /**
- * Everyone affiliated to a session: its responsables, its recruiters, its observers, and those who sat in an interview
+ * Everyone affiliated to session
  * @param {string} sessionId - Session identifier
- * @return {Promise<SessionParticipant[]>} - One line per member, archives deleted shown unidentified
+ * @return {Promise<SessionParticipant[]>} - One line per member
  */
 
 export const readParticipants = async (sessionId: string): Promise<SessionParticipant[]> => {

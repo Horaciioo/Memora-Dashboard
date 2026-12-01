@@ -6,16 +6,16 @@ import { readCheck } from '@/core/services/identity/IdentityCheckService'
 import { notify } from '@/core/services/system/NotificationService'
 import { AUTH_SETTINGS, FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { IDENTITY_COPY } from '@/declarations/onboarding/welcome'
-import { MemberRoles, MemberStatuses } from '@/utils/constants/hierarchy'
-import { IdentityCheckStatuses } from '@/utils/constants/identity'
+import { MemberRoles, MemberStatuses } from '@/utils/constants/access/hierarchy'
+import { IdentityCheckStatuses } from '@/utils/constants/access/identity'
 
-// Separates the pseudonyms typed one after the other
+// Separates pseudonyms typed in turn
 const NAME_SEPARATOR = ' / '
 
 /**
- * Applications an accepted pseudonym may point at
+ * Pseudonym application targets
  * @param {string[]} names - Pseudonyms typed
- * @return {Promise<{ id: string, sessionId: string }[]>} - Accepted, still unconfirmed
+ * @return {Promise<{ id: string, sessionId: string }[]>} - Accepted
  */
 
 const matchCandidates = async (names: string[]): Promise<{ id: string; sessionId: string }[]> =>
@@ -30,13 +30,13 @@ const matchCandidates = async (names: string[]): Promise<{ id: string; sessionId
   })
 
 /**
- * Members who must hear about an identifier to correct
+ * Members to hear identifier fix
  * @param {string | null} sessionId - Recruitment session the application belongs to
  * @return {Promise<string[]>} - Recipients
  */
 
 const responsablesOf = async (sessionId: string | null): Promise<string[]> => {
-  // Only the campaigns that opened their accounts can have this problem
+  // Only campaigns opening accounts
   const sessions = sessionId
     ? [sessionId]
     : (
@@ -52,7 +52,7 @@ const responsablesOf = async (sessionId: string | null): Promise<string[]> => {
   })
   if (rows.length > 0) return [...new Set(rows.map((row) => row.accountId))]
 
-  // Nobody carries the campaign, administration steps in
+  // Nobody carries the campaign
   const admins = await prisma.account.findMany({
     where: { role: MemberRoles.Admin, status: MemberStatuses.Active, frozenAt: null },
     select: { id: true },
@@ -70,7 +70,7 @@ const responsablesOf = async (sessionId: string | null): Promise<string[]> => {
 
 const escalate = async (id: string, names: string[]): Promise<void> => {
   const matches = await matchCandidates(names)
-  // Several applications under one pseudonym are left to the responsable
+  // Pseudonym applications go responsable
   const candidate = matches.length === 1 ? matches[0] : null
 
   await prisma.identityCheck.update({
@@ -91,10 +91,10 @@ const escalate = async (id: string, names: string[]): Promise<void> => {
 }
 
 /**
- * Take the pseudonym someone types after saying the account is not theirs
+ * Take pseudonym typed when not theirs
  * @param {string} id - Check identifier
  * @param {string} typed - Pseudonym
- * @return {Promise<'retry' | 'escalated'>} - Asked again, or a responsable called
+ * @return {Promise<'retry' | 'escalated'>} - Asked again
  */
 
 export const submitPseudo = async (id: string, typed: string): Promise<'retry' | 'escalated'> => {
@@ -118,7 +118,7 @@ export const submitPseudo = async (id: string, typed: string): Promise<'retry' |
     data: { attempts, typedName: names.join(NAME_SEPARATOR) },
   })
 
-  // The same answer is not asked for forever
+  // Same answer not asked forever
   if (attempts < AUTH_SETTINGS.identityAttempts) return 'retry'
 
   await escalate(id, names)

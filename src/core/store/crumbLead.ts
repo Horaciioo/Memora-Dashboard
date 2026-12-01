@@ -4,9 +4,9 @@ import type { ReactNode } from 'react'
 import { create } from 'zustand'
 
 /**
- * Portrait the page hands to the phone trail
+ * Portrait for phone trail
  * @typedef {Object} CrumbLeadStore
- * @property {ReactNode} lead - Glyph or portrait before the last crumb
+ * @property {ReactNode} lead - Glyph or portrait before last crumb
  * @property {(lead: ReactNode) => void} set - Hand a lead over
  */
 

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Status } from '@/components/elements/display/Status'
 import { SelectMenu } from '@/components/elements/forms/selects/SelectMenu'
 import { apiPatch } from '@/core/lib/api/client'
@@ -10,8 +10,8 @@ import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { ADMINISTRATION_ROLES, ROLE_REGISTRY } from '@/declarations/access/roles'
 import { REFERENCE_FIELD_COPY } from '@/declarations/reference/copy'
 import { CREATOR_FILE, LEAD_BLOCK } from '@/declarations/ui/blocks'
-import type { LeadAnchor } from '@/types/access'
-import type { FieldOption } from '@/types/forms'
+import type { LeadAnchor } from '@/types/people/access'
+import type { FieldOption } from '@/types/content/forms'
 
 // Levels an anchor can sit at
 const ROLE_OPTIONS: FieldOption[] = ADMINISTRATION_ROLES.map((role) => ({
@@ -23,12 +23,12 @@ export interface CreatorLeadsPanelProps {
   youtuberId: string
   initialAnchors: LeadAnchor[]
   canManage: boolean
-  // One row per line, for a narrow column
+  // One row per line
   isStacked?: boolean
 }
 
 /**
- * Anchored responsables: bare rows, the level of each a menu for an admin
+ * Anchored responsables bare rows
  * @param {string} youtuberId - Creator identifier
  * @param {LeadAnchor[]} initialAnchors - Anchors resolved server-side
  * @param {boolean} canManage - Viewer sits at admin level

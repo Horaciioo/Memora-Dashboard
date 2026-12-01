@@ -1,7 +1,7 @@
 'use client'
 
 import { OriginMark } from '@/composites/lives/bilan/OriginMark'
-import { Dotted } from '@/components/elements/display/Dotted'
+import { Dotted } from '@/components/elements/display/text/Dotted'
 import { useState } from 'react'
 
 import { Pagination } from '@/components/elements/navigation/Pagination'
@@ -9,14 +9,14 @@ import { SelectMenu } from '@/components/elements/forms/selects/SelectMenu'
 import { GestureFields, GestureItem } from '@/composites/lives/EditableGesture'
 import { useLiveEdit } from '@/composites/lives/LiveEditContext'
 import { Section } from '@/components/structures/page/Section'
-import type { LiveReport } from '@/core/lib/lives/report'
+import type { LiveReport } from '@/core/lib/lives/reports/report'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import { LIVE_REPORT_COPY, MODERATION_KINDS } from '@/declarations/lives/moderation'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { LIVE_REPORT, MODVIEW_VERDICT } from '@/declarations/ui/variants'
-import type { LiveLogLine } from '@/types/lives'
+import type { LiveLogLine } from '@/types/live/moderation'
 import { cn } from '@/utils/classnames'
-import { formatClock, formatDuration } from '@/utils/format/modview'
+import { formatClock, formatDuration } from '@/utils/format/domains/modview'
 
 export interface BilanLogProps {
   log: LiveLogLine[]
@@ -27,7 +27,7 @@ export interface BilanLogProps {
 const EVERYONE = ''
 
 /**
- * Full log of the live, filtered by moderator
+ * Full log of the live
  * @param {LiveLogLine[]} log - Lines
  * @param {LiveReport['moderators']} moderators - Moderators
  * @return {JSX.Element}

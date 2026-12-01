@@ -6,7 +6,7 @@ import { Button } from '@/components/elements/actions/Button'
 import type { ButtonProps } from '@/components/elements/actions/Button'
 
 /**
- * Submit button of a server action form
+ * Submit button of server action form
  * @param {ButtonProps} props - Any button prop
  * @return {JSX.Element}
  */

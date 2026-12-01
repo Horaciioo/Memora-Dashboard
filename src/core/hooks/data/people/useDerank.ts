@@ -7,10 +7,10 @@ import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { DERANK_COPY } from '@/declarations/academy/derank'
-import type { MemberDeparture } from '@/types/members'
+import type { MemberDeparture } from '@/types/people/members'
 
 /**
- * Gestures that put several departures under one announcement
+ * Gestures group departures notice
  * @typedef {Object} Derank
  * @property {boolean} isSaving - Request in flight
  * @property {(ids: string[]) => Promise<MemberDeparture | null>} derank - Dismiss several members

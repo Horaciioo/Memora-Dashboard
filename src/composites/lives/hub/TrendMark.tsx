@@ -10,7 +10,7 @@ export interface TrendMarkProps {
 }
 
 /**
- * Arrow up or down with the share of the change, like the viewer files
+ * Arrow with change share
  * @param {number} value - Latest period
  * @param {number} previous - Period before
  * @return {JSX.Element | null}

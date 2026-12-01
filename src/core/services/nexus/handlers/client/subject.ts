@@ -20,7 +20,7 @@ export interface Subject {
 }
 
 /**
- * Resolve the owner or the member named by --user
+ * Resolve owner or named member
  * @param {HandlerContext} context - Handler context
  * @return {Promise<Subject>} - Member
  */

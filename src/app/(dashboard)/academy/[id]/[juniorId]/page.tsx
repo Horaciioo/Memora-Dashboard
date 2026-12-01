@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
-import { PageBanner } from '@/components/structures/page/PageBanner'
+import { PageBanner } from '@/components/structures/page/banner/PageBanner'
 import { BreadcrumbLabel } from '@/components/tools/BreadcrumbLabel'
 import { JuniorFile } from '@/composites/academy/JuniorFile'
 import { academyScope, assertJuniorViewer } from '@/core/services/academy/AcademyScope'
@@ -23,9 +23,9 @@ import { juniorLives } from '@/core/services/academy/parkour/PresenceService'
 import { readParkour } from '@/core/services/academy/parkour/ParkourService'
 import { readPeriods } from '@/core/services/academy/parkour/PeriodService'
 import { readTimeline } from '@/core/services/academy/parkour/PimTimelineService'
-import { readRecordActivity } from '@/core/services/system/ActivityService'
+import { readRecordActivity } from '@/core/services/system/activity/ActivityService'
 import { commentFields } from '@/core/lib/forms'
-import { sessionTitle } from '@/utils/format/academy'
+import { sessionTitle } from '@/utils/format/domains/academy'
 import { MentionMarks } from '@/composites/notifications/MentionMarks'
 import { juniorTargetId } from '@/declarations/notifications/targets'
 import { requireUser } from '@/core/wrappers/requireUser'
@@ -33,10 +33,10 @@ import { GUIDE_PARAMS } from '@/declarations/academy/guides'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Name the browser tab after the junior
+ * Name browser tab after junior
  * @param {Object} context - Route context
  * @param {Promise<{ juniorId: string }>} context.params - Dynamic segments
  * @return {Promise<Metadata>} - Page metadata
@@ -87,13 +87,13 @@ export default async function JuniorPage({
   const found = await readJunior(juniorId, scope).catch(() => null)
   if (!found) notFound()
 
-  // A self-read only viewer never reaches a file other than their own
+  // Self-read viewer reaches own file
   assertJuniorViewer(session, access, found.junior)
 
   const canReadReviews = access.can(Permissions.AcademyReviewRead)
   const canReadNotes = access.can(Permissions.AcademyNoteRead)
 
-  // A junior never reads their own objectives nor the parkour behind them
+  // Junior never reads objectives or parkour
   const isOwnFile = found.junior.accountId === session.id
   const canReadObjectives = canReadAny && !isOwnFile
   const canReadLogs = access.can(Permissions.WorkLogRead)
@@ -126,7 +126,7 @@ export default async function JuniorPage({
     canReadNotes ? listJuniorComments(juniorId, scope) : Promise.resolve([]),
     canReadLogs ? readRecordActivity('junior', juniorId) : Promise.resolve([]),
     access.can(Permissions.RecruitmentRead) ? juniorCandidate(juniorId) : Promise.resolve(null),
-    // Their own are on the Absences page
+    // Own ones on Absences page
     isOwnFile ? Promise.resolve([]) : listJuniorAbsences(juniorId, scope),
   ])
 

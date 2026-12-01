@@ -2,7 +2,7 @@
 
 import { TOGGLE_STYLES, TRI_TOGGLE_STYLES } from '@/declarations/ui/variants'
 import { ACCESS_COPY } from '@/declarations/access/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
 import type { PermissionState } from '@/core/lib/permissions'
 
@@ -12,9 +12,9 @@ export interface ToggleProps {
   onChange: (checked: boolean) => void
   label: string
   disabled?: boolean
-  // Drops the framed row and the visible label
+  // Drops framed row & visible label
   bare?: boolean
-  // Track paints green/red and the knob carries a check/cross
+  // Track green red knob check cross
   binary?: boolean
 }
 
@@ -87,7 +87,7 @@ export interface CheckboxProps {
 }
 
 /**
- * Checkbox row used inside permission and selection lists
+ * Checkbox row in permission lists
  * @param {string} [id] - Identifier of the control
  * @param {boolean} checked - Current state
  * @param {(checked: boolean) => void} onChange - State handler

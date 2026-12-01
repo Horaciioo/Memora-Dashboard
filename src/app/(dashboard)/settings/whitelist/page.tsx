@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { WhitelistPanel } from '@/composites/reference/WhitelistPanel'
 import { readWhitelist } from '@/core/services/intelligence/WhitelistService'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { WHITELIST_COPY } from '@/declarations/intelligence/whitelist'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: WHITELIST_COPY.title }
 

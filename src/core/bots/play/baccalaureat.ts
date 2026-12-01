@@ -9,8 +9,8 @@ import type { BaccalaureatCategoryKey } from '@/declarations/play/baccalaureat/c
 import { BACCALAUREAT_BOT_LEXICON } from '@/declarations/play/baccalaureat/lexicon'
 import { BACCALAUREAT_BOT_EXTRA } from '@/declarations/play/baccalaureat/lexiconExtra'
 import { PLAY_BOT_SETTINGS } from '@/declarations/play/bots'
-import type { PlayBotKindName } from '@/utils/constants/play'
-import type { PlayBotMove, PlayBotStrategy } from '@/types/play'
+import type { PlayBotKindName } from '@/utils/constants/games/play'
+import type { PlayBotMove, PlayBotStrategy } from '@/types/games/play/bots'
 
 // Latest writing moment
 const MAX_SHARE = 0.97
@@ -22,8 +22,8 @@ type BacBoardView = Awaited<ReturnType<typeof baccalaureatView>>
 type BacRound = NonNullable<BacBoardView['round']>
 
 /**
- * Word this bot likes, its own order
- * @param {Object} pick - Category and letter
+ * Word this bot likes
+ * @param {Object} pick - Category & letter
  * @param {string} pick.botId - Bot
  * @param {BaccalaureatCategoryKey} pick.id - Category
  * @param {string} pick.letter - Round letter
@@ -44,7 +44,7 @@ const favouriteWord = ({
     .filter((entry) => fitsLetter(entry, letter))
     .sort((left, right) => seeded(`${botId}:${id}:${left}`) - seeded(`${botId}:${id}:${right}`))
 
-  // Mostly its first choice, sometimes a later one
+  // Mostly its first choice
   return fitting[Math.floor(Math.random() ** 2 * fitting.length)]
 }
 
@@ -59,7 +59,7 @@ const wrongWord = (id: BaccalaureatCategoryKey, letter: string): string | undefi
   pickOne(BACCALAUREAT_BOT_LEXICON[id].filter((entry) => !fitsLetter(entry, letter)))
 
 /**
- * Words of a round, holes and slips included
+ * Words of a round
  * @param {BacBoardView} board - Board
  * @param {Object} turn - Bot
  * @param {string} turn.botId - Bot
@@ -80,12 +80,12 @@ const answersFor = (
     if (!isBaccalaureatCategory(id)) continue
     if (Math.random() < holeRate) continue
 
-    // Wrong letter, rarely
+    // Wrong letter
     const isBlunder = Math.random() < settings.blunderRate[level] * persona.sloppy
     const word = isBlunder ? wrongWord(id, letter) : favouriteWord({ botId, id, letter })
     if (!word) continue
 
-    // Typo, sometimes
+    // Typo
     answers[id] = Math.random() < settings.typoRate[level] * persona.sloppy ? withTypo(word) : word
   }
 
@@ -93,7 +93,7 @@ const answersFor = (
 }
 
 /**
- * Write once, late in the round
+ * Write once
  * @param {BacBoardView} board - Board
  * @param {Object} turn - Bot
  * @param {string} turn.botId - Bot
@@ -149,7 +149,7 @@ const voteMove = (board: BacBoardView, botId: string, now: Date): PlayBotMove | 
 }
 
 /**
- * Baccalaureat bot, lexicon with holes
+ * Baccalaureat bot
  * @type {PlayBotStrategy}
  */
 

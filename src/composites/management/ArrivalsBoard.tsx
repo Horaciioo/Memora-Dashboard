@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { Status } from '@/components/elements/display/Status'
-import type { FilterDefinition } from '@/components/structures/data/FilterBar'
+import type { FilterDefinition } from '@/components/structures/data/lists/FilterBar'
 import {
   ManagementBoard,
   type BoardGroup,
@@ -14,7 +14,7 @@ import { MEMBER_STATUS_REGISTRY, ROLE_REGISTRY } from '@/declarations/access/rol
 import { MANAGEMENT_SETTINGS } from '@/declarations/configurations/settings'
 import { MANAGEMENT_BOARD_COPY } from '@/declarations/management/copy'
 import { MANAGEMENT_BOARD } from '@/declarations/ui/variants'
-import type { FieldOption } from '@/types/forms'
+import type { FieldOption } from '@/types/content/forms'
 import type { ManagedArrival } from '@/types/management'
 import { formatDay } from '@/utils/format/time/dates'
 
@@ -22,7 +22,7 @@ const COPY = MANAGEMENT_BOARD_COPY.arrivals
 
 const DAY_MS = 86_400_000
 
-// Days in a month and in a year, for the wording only
+// Days in month & year
 const MONTH_DAYS = 30
 const YEAR_DAYS = 365
 
@@ -51,7 +51,7 @@ const FILTERS: FilterDefinition[] = [
 ]
 
 /**
- * Words telling how long a member has been here
+ * Words for member presence time
  * @param {number} days - Days since the arrival
  * @return {string} - Tenure
  */
@@ -69,14 +69,14 @@ export interface ArrivalsBoardProps {
 }
 
 /**
- * Arrivals of the whole team, sorted by tenure
+ * Arrivals of the whole team
  * @param {ManagedArrival[]} arrivals - Members read server-side
  * @param {FieldOption[]} youtubers - Creator filter options
  * @return {JSX.Element}
  */
 
 export const ArrivalsBoard = ({ arrivals, youtubers }: ArrivalsBoardProps) => {
-  // Read once, the tenures stay steady between renders
+  // Read once
   const [now] = useState(() => Date.now())
 
   const rows: BoardRow[] = arrivals.map((arrival) => {

@@ -13,15 +13,15 @@ import type { NavigationItem } from '@/declarations/navigation'
 import { DOCK_COPY } from '@/declarations/pwa/copy'
 import { DOCK_HOME_PATH } from '@/declarations/pwa/dock'
 import { MOBILE_DOCK } from '@/declarations/ui/blocks'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { ROUTES } from '@/declarations/navigation'
-import { ICONS } from '@/declarations/ui/icons'
-import { railIcon } from '@/declarations/ui/railIcons'
-import type { LucideIcon } from '@/declarations/ui/icons'
-import type { ViewContext } from '@/types/access'
-import type { SessionUser } from '@/types/auth'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import { railIcon } from '@/declarations/ui/glyphs/railIcons'
+import type { LucideIcon } from '@/declarations/ui/glyphs/icons'
+import type { ViewContext } from '@/types/people/access'
+import type { SessionUser } from '@/types/people/auth'
 import { cn } from '@/utils/classnames'
-import { LiveStatuses } from '@/utils/constants/lives'
+import { LiveStatuses } from '@/utils/constants/live/lives'
 
 export interface MobileDockProps {
   session: SessionUser
@@ -68,7 +68,7 @@ const DockLink = ({
 }
 
 /**
- * Phone navigation: chosen pages around Home, the full menu last
+ * Phone navigation pages
  * @param {SessionUser} session - Signed-in member
  * @param {ViewContext} viewContext - View resolved server-side
  * @param {number} unreadCount - Unopened notifications resolved server-side
@@ -97,7 +97,7 @@ export const MobileDock = ({ session, viewContext, unreadCount, held }: MobileDo
     <DockLink
       key={item.href}
       item={item}
-      // A creator on air turns the glyph into the live dot
+      // On-air creator glyph becomes live dot
       Icon={railIcon(
         item.onLive && viewContext.live?.status === LiveStatuses.Live ? 'liveDot' : item.icon
       )}
@@ -108,7 +108,7 @@ export const MobileDock = ({ session, viewContext, unreadCount, held }: MobileDo
 
   return (
     <>
-      {/* The keyboard covers the bottom edge, the dock steps aside */}
+      {/* The keyboard covers the bottom edge */}
       {!isTyping && !isPlay && (
         <nav aria-label={DOCK_COPY.label} className={MOBILE_DOCK.bar}>
           {left.map(linkOf)}

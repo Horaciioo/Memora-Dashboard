@@ -1,5 +1,5 @@
 /**
- * Copy shared by every thread of remarks
+ * Copy shared by remark threads
  * @type {Record<string, string>}
  */
 

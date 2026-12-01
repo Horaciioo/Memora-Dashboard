@@ -8,13 +8,13 @@ import type { VoteLook } from '@/declarations/ui/variants/games/golf'
 import { MINUTE_MS } from '@/utils/constants/time'
 import { cn } from '@/utils/classnames'
 
-// Seconds left where the number starts to pulse
+// Seconds left when number pulses
 const LOW_SECONDS = 5
-// Wait before the first retry, doubled each time
+// Wait before the first retry
 const RETRY_MS = 1000
 // Longest wait between two tries
 const RETRY_MAX_MS = 16000
-// Tries before giving up on a step
+// Tries before giving up step
 const MAX_TRIES = 6
 // Screen refresh of the number
 const TICK_MS = 250
@@ -24,14 +24,14 @@ export interface PlayVoteTimerProps {
   endsAt: number
   // Server ms at the page render
   serverTime: number
-  // Step ran out, anyone may close it
+  // Step ran out
   onExpire: () => void
-  // Classes of the screen, Golf's by default
+  // Classes of the screen
   look?: VoteLook
 }
 
 /**
- * Seconds left to vote, read against the server clock, closing the step at zero
+ * Seconds left to vote
  * @param {PlayVoteTimerProps} props - Deadline
  * @return {JSX.Element}
  */
@@ -45,7 +45,7 @@ export const PlayVoteTimer = ({
   const [left, setLeft] = useState(endsAt - serverTime)
   const expire = useEffectEvent(onExpire)
 
-  // Tries survive a new board of the same step, so the backoff holds
+  // Tries survive new board same step
   const attempts = useRef({ tries: 0, lastTry: 0 })
 
   useEffect(() => {

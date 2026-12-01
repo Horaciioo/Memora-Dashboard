@@ -7,7 +7,7 @@ const MAP = CONCORDAT_BANNER.frames.banner
 const DUR = `${CONCORDAT_BANNER.cycle}s`
 
 /**
- * Hub ground of Concordat: an engraved staff map where three factions spread over the land
+ * Concordat engraved staff map
  * @return {JSX.Element}
  */
 
@@ -20,7 +20,7 @@ export const ConcordatHubBanner = () => (
   >
     <ConcordatPlate id={ID} width={1600} height={900} frame={MAP} />
 
-    {/* Each faction claims land ring by ring, then the map is wiped clean */}
+    {/* Faction claims land ring */}
     <g clipPath={`url(#${ID}-land)`}>
       {MAP.factions.map((faction, index) => {
         const start = faction.delay / CONCORDAT_BANNER.cycle

@@ -6,7 +6,8 @@ import type { KeyboardEvent } from 'react'
 import { EditableLine } from '@/components/elements/forms/editor/EditableLine'
 import { FormatBar } from '@/components/elements/forms/editor/FormatBar'
 import { SlashMenu } from '@/components/elements/forms/editor/SlashMenu'
-import { EDITOR_COPY, FORM_COPY } from '@/declarations/ui/copy/forms'
+import { EDITOR_COPY } from '@/declarations/ui/copy/forms/editor'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import { SLASH_COMMANDS } from '@/declarations/ui/editor'
 import type { SlashCommand } from '@/declarations/ui/editor'
 import { BLOCK_EDITOR, BLOCK_EDITOR_INLINE } from '@/declarations/ui/variants'
@@ -27,9 +28,9 @@ export interface MarkdownEditorProps {
   placeholder?: string
   maxLength?: number
   invalid?: boolean
-  // Caret lands at the end on mount
+  // Caret at end on mount
   autoFocus?: boolean
-  // Bare, takes the size of the surrounding text
+  // Bare
   inline?: boolean
 }
 
@@ -92,7 +93,7 @@ const filterCommands = (query: string): SlashCommand[] => {
  * @param {string} [placeholder] - Empty hint
  * @param {number} [maxLength] - Longest markdown
  * @param {boolean} [invalid] - Rejection border
- * @param {boolean} [autoFocus] - Caret lands at the end on mount
+ * @param {boolean} [autoFocus] - Caret at end on mount
  * @param {boolean} [inline] - Bare frame
  * @return {JSX.Element}
  */

@@ -42,7 +42,7 @@ const probeHttp = async (target: string): Promise<boolean> => {
 export const probe = async (component: ProbeTarget): Promise<ProbeOutcome> => {
   const startedAt = Date.now()
 
-  // Never throws, a failure is an answer
+  // Never throws failures are answers
   const reachable = await (
     component.kind === 'tcp' ? probeTcp(component.target) : probeHttp(component.target)
   ).catch(() => false)

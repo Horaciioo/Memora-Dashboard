@@ -9,8 +9,8 @@ import {
 } from '@/core/services/calendar/AnnualSlotService'
 import { getEntries } from '@/core/services/calendar/CalendarService'
 import { readCalendarScope } from '@/core/services/calendar/visibility'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import { Permissions } from '@/utils/constants/permissions'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.CalendarManage,
@@ -46,7 +46,7 @@ export const POST = createProtectedRoute({
       changed = await takeSlot(params.id, session.id)
     }
 
-    // Once everyone said they come, the slots nobody took go
+    // Once everyone said they come
     const removed = await closeSeriesIfComplete(params.id)
 
     return {

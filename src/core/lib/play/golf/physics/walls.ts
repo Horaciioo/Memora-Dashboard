@@ -14,12 +14,12 @@ type Span = [number, number]
  */
 
 interface PadSide {
-  // Fixed coordinate, x for e and w, z for n and s
+  // Fixed coordinate
   line: number
   span: Span
-  // Point of the side at a position along it
+  // Side point along position
   point: (along: number) => [number, number]
-  // Neighbour touching this side, its span
+  // Neighbour touching this side
   facing: (other: GolfPad) => Span | null
   // Outward direction
   normal: [number, number]
@@ -56,7 +56,7 @@ const sideOf = (pad: GolfPad, edge: GolfEdge): PadSide => {
 }
 
 /**
- * Spans left once others are cut out
+ * Spans left after cuts
  * @param {Span[]} spans - Kept spans
  * @param {Span} cut - Removed span
  * @return {Span[]} - Spans left
@@ -74,7 +74,7 @@ const cutSpan = (spans: Span[], [from, to]: Span): Span[] =>
  * @param {GolfPad} pad - Slab guarded
  * @param {PadSide} side - Side
  * @param {Span} span - Part of the side
- * @param {number | null} cliff - Height of the slab above, rail when null
+ * @param {number | null} cliff - Height of the slab above
  * @param {boolean} [isGlass] - Rail made of glass
  * @param {boolean} [isBouncy] - Rail kicking the ball back
  * @return {GolfWall} - Wall
@@ -111,7 +111,7 @@ const wallOn = (
 }
 
 /**
- * Walls of one side: rails where nothing touches, cliffs under higher slabs
+ * Walls rails where nothing touches
  * @param {GolfPad[]} pads - Every slab
  * @param {number} index - Slab guarded
  * @param {GolfEdge} edge - Side
@@ -134,7 +134,7 @@ const sideWalls = (
   let free: Span[] = [side.span]
   const cliffs: GolfWall[] = []
 
-  // Neighbours cut the rail, higher ones raise a cliff
+  // Neighbours cut the rail
   pads.forEach((other, otherIndex) => {
     const span = otherIndex === index ? null : side.facing(other)
     if (!span) return
@@ -151,7 +151,7 @@ const sideWalls = (
 }
 
 /**
- * Every rail and cliff of a hole
+ * Every rail & cliff of a hole
  * @param {GolfPadLayout[]} layouts - Drawn slabs
  * @param {GolfPad[]} pads - Compiled slabs
  * @return {GolfWall[]} - Walls

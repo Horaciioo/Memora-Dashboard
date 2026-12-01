@@ -2,13 +2,13 @@ import 'server-only'
 
 import adminIdentity from '@/configurations/system/admin-identity.json'
 import { readBoolean, readString } from '@/declarations/configurations/readers'
-import { MemberRoles, type MemberRoleName } from '@/utils/constants/hierarchy'
+import { MemberRoles, type MemberRoleName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Root administrator profile
  * @typedef {Object} RootIdentity
  * @property {string | null} discordId - Identifier from the environment
- * @property {string | null} seedName - Name written on the very first sign-in
+ * @property {string | null} seedName - Name written on first sign-in
  * @property {MemberRoleName} role - Hierarchy level
  * @property {boolean} immutable - Never editable nor deletable
  */
@@ -20,7 +20,7 @@ export interface RootIdentity {
   immutable: boolean
 }
 
-// Neither the identifier nor the name is ever written in a configuration file
+// Identifier never in config file
 const discordId = process.env.ADMIN_DISCORD_ID?.trim() ?? ''
 
 const displayNameVariable = readString(adminIdentity.displayNameVariable, {

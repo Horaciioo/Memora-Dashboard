@@ -1,8 +1,8 @@
 'use client'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { LevelFrame } from '@/composites/play/skin/LevelFrame'
-import { usePlayLevels } from '@/core/hooks/data/play/usePlayLevels'
+import { usePlayLevels } from '@/core/hooks/data/play/progress/usePlayLevels'
 import type { AvatarSize } from '@/declarations/ui/variants/surfaces'
 
 export interface PlayAvatarProps {
@@ -12,13 +12,13 @@ export interface PlayAvatarProps {
   size?: Exclude<AvatarSize, 'hero'>
   className?: string
   title?: string
-  // Click stays with the parent, no card
+  // Click stays with the parent
   isInert?: boolean
 }
 
 /**
- * Portrait of a player in the frame of their level, plain for a bot
- * @param {PlayAvatarProps} props - Player and size
+ * Player portrait level frame
+ * @param {PlayAvatarProps} props - Player & size
  * @return {JSX.Element}
  */
 

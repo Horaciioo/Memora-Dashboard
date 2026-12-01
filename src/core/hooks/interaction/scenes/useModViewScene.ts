@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { applySceneEvent, applySceneIntent } from '@/core/lib/modview/scene'
-import type { ModViewScene, SceneState } from '@/core/lib/modview/scene'
-import type { ModViewDriver, ModViewIntent } from '@/types/modview'
+import { applySceneEvent, applySceneIntent } from '@/core/lib/modview/view/scene'
+import type { ModViewScene, SceneState } from '@/core/lib/modview/view/scene'
+import type { ModViewDriver, ModViewIntent } from '@/types/live/modview'
 
 /**
  * Playback of a scene
@@ -25,12 +25,12 @@ export interface SceneControls {
 }
 
 /**
- * Drive the Mod View from a scripted scene
+ * Mod View from scripted scene
  * @param {ModViewScene} scene - Scene to play
  * @param {Object} options - Playback options
  * @param {string} options.actorName - Name the learner acts under
  * @param {boolean} [options.autoplay] - Starts on mount
- * @return {{ driver: ModViewDriver, controls: SceneControls }} - Driver and controls
+ * @return {{ driver: ModViewDriver, controls: SceneControls }} - Driver & controls
  */
 
 export const useModViewScene = (

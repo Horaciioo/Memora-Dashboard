@@ -20,8 +20,8 @@ import type { GolfFace } from '@/composites/play/golf/types'
 import { playGolfSound } from '@/composites/play/golf/sound'
 import { useGolfSounds } from '@/composites/play/golf/useGolfSounds'
 import { useGolfTable } from '@/composites/play/golf/useGolfTable'
-import { useGolfBoard } from '@/core/hooks/data/play/useGolfBoard'
-import { useGolfStroke } from '@/core/hooks/data/play/useGolfStroke'
+import { useGolfBoard } from '@/core/hooks/data/play/games/useGolfBoard'
+import { useGolfStroke } from '@/core/hooks/data/play/games/useGolfStroke'
 import { useGolfPowerCue } from '@/core/hooks/interaction/golf/useGolfPowerCue'
 import { useGolfPhase } from '@/core/hooks/interaction/golf/useGolfPhase'
 import { useGolfWatch } from '@/core/hooks/interaction/golf/useGolfWatch'
@@ -40,18 +40,18 @@ import type { GolfBoardState, GolfBoardView } from '@/core/lib/play/golf'
 import { fillPlayMessage } from '@/declarations/play/copy'
 import { GOLF_BOARD_COPY } from '@/declarations/play/golf/copy'
 import { GOLF_COURSES } from '@/declarations/play/golf/courses'
-import { golfHudTones } from '@/declarations/play/golf/paint'
+import { golfHudTones } from '@/declarations/play/golf/look/paint'
 import { GOLF_POWERS, GolfPowerTargets } from '@/declarations/play/golf/powers'
-import { GOLF_POWER_SOUNDS } from '@/declarations/play/golf/sounds'
+import { GOLF_POWER_SOUNDS } from '@/declarations/play/golf/look/sounds'
 import { GOLF_BOARD } from '@/declarations/ui/variants'
-import { GolfPhases, GolfPowers } from '@/utils/constants/play'
-import type { GolfPowerName } from '@/utils/constants/play'
+import { GolfPhases, GolfPowers } from '@/utils/constants/games/golf'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
-// Three loaded only on a golf table
+// Three loaded only on golf table
 const GolfScene = dynamic(() => import('@/composites/play/golf/scene/GolfScene'), {
   ssr: false,
-  // The session screen stays up while the scene loads
+  // Session screen up while scene loads
   loading: () => <PlayLoadHold name="golf-scene" />,
 })
 
@@ -61,12 +61,12 @@ export interface GolfBoardProps {
   faces: GolfFace[]
   viewerId: string
   isSeated: boolean
-  // Hitboxes and ground spots in the free view
+  // Hitboxes & spots in free view
   canInspect?: boolean
 }
 
 /**
- * Board whose balls count as holed once they have stopped, not when the stroke is struck
+ * Balls holed once stopped
  * @param {GolfBoardState} board - Newest board
  * @return {GolfBoardState} - Board as the screen tells it
  */
@@ -88,8 +88,8 @@ const useSettledBall = (board: GolfBoardState): GolfBoardState => {
 }
 
 /**
- * Golf course screen: the 3D hole with its cards, the scorecard between holes, the podium at the end
- * @param {GolfBoardProps} props - Board and table
+ * Golf 3D hole & cards
+ * @param {GolfBoardProps} props - Board & table
  * @return {JSX.Element}
  */
 
@@ -119,7 +119,7 @@ export const GolfBoard = ({
   const offset = board.serverTime - board.receivedAt
   const me = isSeated ? board.players.find((player) => player.accountId === viewerId) : undefined
   const isOpen = phase === GolfPhases.Playing && Boolean(me && !me.isDone)
-  // Own ball first, then anyone still playing
+  // Own ball first
   const ownFocusId =
     me && !me.isDone
       ? viewerId
@@ -130,7 +130,7 @@ export const GolfBoard = ({
     !isSeated && !table.isFree
   )
   const focusId = isSeated ? ownFocusId : watch.focusId
-  // Course spot under the screen centre, for admins fixing a course
+  // Course spot under the screen centre
   const [probe, setProbe] = useState<[number, number] | null>(null)
   const card = {
     players: board.players,
@@ -150,7 +150,7 @@ export const GolfBoard = ({
     playGolfSound(GOLF_POWER_SOUNDS[power] ?? 'power')
     void stroke.power({ slot })
   }
-  // Teleporter lands near the ball, the server waits for the stop
+  // Teleporter lands near the ball
   const isTeleport = table.placing?.power === GolfPowers.Teleport
   const canPlace = (x: number, z: number) =>
     isTeleport ? me !== undefined && canTeleportTo(hole, me, { x, z }) : canPlaceAt(hole, x, z)

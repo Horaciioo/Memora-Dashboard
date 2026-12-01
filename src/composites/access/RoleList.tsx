@@ -9,11 +9,11 @@ import { Dialog } from '@/components/structures/overlays/Dialog'
 import { ACCESS_COPY } from '@/declarations/access/copy'
 import { ACCESS_CATEGORY_ORDER, ACCESS_CATEGORY_REGISTRY } from '@/declarations/access/categories'
 import { ACCESS_CONSOLE } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
-import { accentVars } from '@/declarations/ui/theme'
-import { FunctionKinds } from '@/utils/constants/workflow'
-import { MemberRoles } from '@/utils/constants/hierarchy'
-import type { AccessCategoryName } from '@/utils/constants/hierarchy'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import { accentVars } from '@/declarations/ui/theme/accents'
+import { FunctionKinds } from '@/utils/constants/access/functions'
+import { MemberRoles } from '@/utils/constants/access/hierarchy'
+import type { AccessCategoryName } from '@/utils/constants/access/hierarchy'
 import { cn } from '@/utils/classnames'
 import type { AccessCollection } from '@/core/hooks/data/people/useAccess'
 import type { AccessSelection } from '@/composites/access/AccessConsole'
@@ -42,12 +42,12 @@ const RowIcon = ({ icon }: { icon: string | null }) => {
 }
 
 /**
- * Discord-style role rail — one section per declared category
+ * Discord role rail per category
  * @param {AccessConsole['roles']} roles - Hierarchy levels
  * @param {AccessConsole['functions']} functions - Every function
  * @param {string | null} selectedId - Row on screen
- * @param {boolean} canManageEncadrement - Viewer may add to the leader tier
- * @param {AccessCollection} access - Console state and mutations
+ * @param {boolean} canManageEncadrement - Viewer may add leaders
+ * @param {AccessCollection} access - Console state & mutations
  * @param {(selection: AccessSelection) => void} onPick - Row handler
  * @return {JSX.Element}
  */

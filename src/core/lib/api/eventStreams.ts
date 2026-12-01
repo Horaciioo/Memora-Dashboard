@@ -1,5 +1,5 @@
 /**
- * Stream shared by every listener of a tab
+ * Stream shared by tab listeners
  * @typedef {Object} SharedStream
  */
 
@@ -12,15 +12,15 @@ interface SharedStream {
 const streams = new Map<string, SharedStream>()
 
 /**
- * Listen to a stream event, the connection shared and closed with its last listener
+ * Listen to a stream event
  * @param {string} url - Stream route
- * @param {string} event - Event name, open included
+ * @param {string} event - Event name
  * @param {() => void} handler - Listener
  * @return {() => void} - Stop listening
  */
 
 export const listenStream = (url: string, event: string, handler: () => void): (() => void) => {
-  // The browser reconnects on its own after a drop
+  // Browser reconnects after drop
   const stream = streams.get(url) ?? { source: new EventSource(url), listeners: 0 }
   streams.set(url, stream)
   stream.listeners += 1

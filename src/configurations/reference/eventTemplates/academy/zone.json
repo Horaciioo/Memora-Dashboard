@@ -1,0 +1,12 @@
+{
+  "name": "Zone Academy",
+  "kind": "ZONE",
+  "summary": "Un fond posé sur une plage de jours de l’Academy.",
+  "accent": "#7a8fd6",
+  "visibility": "RESPONSABLES",
+  "defaultMinutes": null,
+  "allDay": true,
+  "icon": "academy",
+  "category": "Academy",
+  "linksTo": "ACADEMY"
+}

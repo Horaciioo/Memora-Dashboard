@@ -9,11 +9,11 @@ import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { useSyncedState } from '@/core/hooks/interaction/state/saved/useSyncedState'
 import { feedbackTitle } from '@/declarations/ui/copy'
 import { MEETING_TOPIC_ENTITY } from '@/declarations/work/copy'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import type { MeetingTopicEntry } from '@/types/work'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import type { MeetingTopicEntry } from '@/types/organisation/meetings'
 
 /**
- * Topic state and mutations of one meeting
+ * Topic state & mutations of one meeting
  * @typedef {Object} MeetingTopicCollection
  * @property {MeetingTopicEntry[]} entries - Current topics
  * @property {boolean} isSaving - Mutation in flight
@@ -38,7 +38,7 @@ export interface MeetingTopicCollection {
  * Drive the topics of one meeting
  * @param {string} meetingId - Meeting identifier
  * @param {MeetingTopicEntry[]} initialEntries - Topics resolved server-side
- * @return {MeetingTopicCollection} - State and mutations
+ * @return {MeetingTopicCollection} - State & mutations
  */
 
 export const useMeetingTopics = (

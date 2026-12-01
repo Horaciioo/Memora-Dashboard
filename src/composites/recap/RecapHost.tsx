@@ -3,18 +3,22 @@
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 
+import { RecapBubble } from '@/composites/recap/RecapBubble'
+
 import { RecapGuideHost } from '@/composites/recap/RecapGuideHost'
 import { useRecapPresence } from '@/core/hooks/data/system/useRecapPresence'
-import { varied } from '@/core/lib/assistant/variants'
+import { varied } from '@/core/lib/assistant/language/variants'
 import { useAssistantDock } from '@/core/store/assistantDock'
 import { useRecapStore } from '@/core/store/recap'
 import { RECAP_VARIANTS } from '@/declarations/assistant/variants/recap'
+import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
+import { Permissions } from '@/utils/constants/access/permissions'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import { ROUTES } from '@/declarations/navigation'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Welcomes the member back, the recap waits as a deck on Memora Intelligence
+ * Welcomes the member back
  * @return {JSX.Element}
  */
 
@@ -23,8 +27,10 @@ export const RecapHost = () => {
   const router = useRouter()
   const pathname = usePathname()
   const shownCount = useRecapStore((state) => state.shownCount)
+  const { can } = useAuthContext()
+  const hasPage = can(Permissions.IntelligenceUse)
 
-  // A recap asked by hand leads to the page, one met on arrival is only told about
+  // Recap by hand leads to page
   useEffect(() => {
     if (shownCount === 0 || pathname === ROUTES.intelligence) return
 
@@ -34,6 +40,9 @@ export const RecapHost = () => {
       return
     }
 
+    // Bubble speaks for them
+    if (hasPage) return
+
     const say = useAssistantDock.getState().say
     say(varied('recap.waiting', RECAP_VARIANTS.waiting))
     const timer = window.setTimeout(
@@ -42,9 +51,13 @@ export const RecapHost = () => {
     )
 
     return () => window.clearTimeout(timer)
-    // Only a new recap speaks, a refresh or moving about the app does not
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // Only a new recap speaks
   }, [shownCount])
 
-  return <RecapGuideHost />
+  return (
+    <>
+      <RecapGuideHost />
+      <RecapBubble />
+    </>
+  )
 }

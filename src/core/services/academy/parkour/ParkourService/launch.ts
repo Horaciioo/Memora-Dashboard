@@ -1,5 +1,5 @@
 import 'server-only'
-import { readyToLaunch } from '@/core/lib/academy/parkour'
+import { readyToLaunch } from '@/core/lib/academy/journey/parkour'
 import { prisma } from '@/core/lib/db'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { toParkourJunior, toParkourSession } from '@/core/services/academy/parkour/phases'
@@ -13,12 +13,12 @@ import {
   AcademyJuniorStatuses,
   AcademySessionStatuses,
   AcademyStages,
-} from '@/utils/constants/hierarchy'
+} from '@/utils/constants/training/academy'
 import { startOfDay } from '@/utils/format/time/days'
 import { loadJunior } from '@/core/services/academy/parkour/ParkourService/shared'
 
 /**
- * Tell the juniors and their referents a promotion is running
+ * Tell juniors promotion running
  * @param {string} sessionId - Promotion
  * @param {string | null} actorId - Who launched it
  * @return {Promise<void>} - Told
@@ -85,7 +85,7 @@ export const launchAnyway = async (
 }
 
 /**
- * Start a promotion once every live seat is confirmed
+ * Start promotion with seats confirmed
  * @param {string} sessionId - Promotion
  * @return {Promise<boolean>} - Launched now
  */
@@ -112,7 +112,7 @@ export const launchWhenReady = async (sessionId: string): Promise<boolean> => {
 }
 
 /**
- * Free the promotion a campaign feeds once the campaign ends
+ * Free campaign promotion when ends
  * @param {string} recruitmentId - Campaign identifier
  * @return {Promise<void>} - Followed up
  */
@@ -137,7 +137,7 @@ export const afterReferentAssigned = async (sessionId: string): Promise<void> =>
 }
 
 /**
- * Follow up a confirmed integration form: a late seat starts alone
+ * Follow up confirmed form late seat
  * @param {string} juniorId - Junior whose form came back
  * @return {Promise<void>} - Followed up
  */

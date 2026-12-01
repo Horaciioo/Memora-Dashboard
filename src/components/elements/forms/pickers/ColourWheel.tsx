@@ -5,8 +5,8 @@ import type { PointerEvent } from 'react'
 
 import { COLOUR_COPY } from '@/declarations/ui/copy'
 import { COLOUR_WHEEL_STYLES } from '@/declarations/ui/variants'
-import { hexToHsv, hsvToHex, isHexColour } from '@/utils/format/colour'
-import type { Hsv } from '@/utils/format/colour'
+import { hexToHsv, hsvToHex, isHexColour } from '@/utils/format/visual/colour'
+import type { Hsv } from '@/utils/format/visual/colour'
 
 export interface ColourWheelProps {
   value: string
@@ -15,8 +15,8 @@ export interface ColourWheelProps {
 }
 
 /**
- * Free colour wheel: hue around, saturation from the centre, brightness below
- * @param {ColourWheelProps} props - Stored colour and handler
+ * Free colour wheel by hue
+ * @param {ColourWheelProps} props - Stored colour & handler
  * @return {JSX.Element}
  */
 
@@ -29,7 +29,7 @@ export const ColourWheel = ({ value, onChange, disabled }: ColourWheelProps) => 
     onChange(hsvToHex(next))
   }
 
-  // Pointer to hue and saturation
+  // Pointer to hue & saturation
   const pick = (event: PointerEvent<HTMLDivElement>) => {
     const box = wheelRef.current?.getBoundingClientRect()
     if (!box || disabled) return

@@ -13,8 +13,8 @@ import { WELCOME_CHAT } from '@/declarations/tour/chat'
 import type { ChatStage } from '@/declarations/tour/chat'
 import { TOUR_COPY, TOUR_STAGES } from '@/declarations/tour/copy'
 import { TOUR_CHAT } from '@/declarations/ui/variants'
-import type { FieldDefinition } from '@/types/forms'
-import type { TourCreator } from '@/types/tour'
+import type { FieldDefinition } from '@/types/content/forms'
+import type { TourCreator } from '@/types/organisation/tour'
 
 export interface WelcomeChatProps {
   name: string
@@ -25,8 +25,8 @@ export interface WelcomeChatProps {
 }
 
 /**
- * Welcome as one conversation: the creator's portrait on the left, Memora talking on the right, every question asked in the thread
- * @param {WelcomeChatProps} props - Member, creator and exit
+ * Welcome as one conversation
+ * @param {WelcomeChatProps} props - Member
  * @return {JSX.Element}
  */
 
@@ -44,7 +44,7 @@ export const WelcomeChat = ({
   )
   const follow = useRef<HTMLDivElement>(null)
   const [isReady, setReady] = useState(false)
-  // A done part a member went back to read, forgotten once the talk moves on
+  // Done part a member reread
   const [looking, setLooking] = useState<{ from: ChatStage; index: number } | null>(null)
   const markReady = useCallback(() => setReady(true), [])
 
@@ -64,7 +64,7 @@ export const WelcomeChat = ({
         onShow={(index) => setLooking({ from: stage, index })}
       />
 
-      {/* Each part is its own conversation, the next one slides in from the right */}
+      {/* Each part is its own conversation */}
       <div className={TOUR_CHAT.viewport}>
         <div
           className={TOUR_CHAT.track}

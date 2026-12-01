@@ -1,8 +1,8 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { MAIL_LIMITS } from '@/utils/constants/mail'
-import type { MailStatusName } from '@/utils/constants/mail'
+import { MAIL_LIMITS } from '@/utils/constants/platform/mail'
+import type { MailStatusName } from '@/utils/constants/platform/mail'
 
 /**
  * One line of the mail journal
@@ -27,7 +27,7 @@ export interface MailJournalEntry {
 }
 
 /**
- * Latest mails handed to the provider, newest first
+ * Latest mails handed to the provider
  * @return {Promise<MailJournalEntry[]>} - Lines
  */
 

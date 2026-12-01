@@ -18,7 +18,7 @@ const glsl = (value: number): string => value.toFixed(4)
 const VERTEX_HEAD = 'attribute vec4 shore;\nvarying vec4 vShore;\nvarying vec2 vGround;'
 const VERTEX_BODY = 'vShore = shore;\nvGround = position.xz;'
 
-// Time and colours
+// Time & colours
 const FRAGMENT_HEAD = `
 uniform float uTime;
 uniform vec3 uDeep;
@@ -28,7 +28,7 @@ varying vec2 vGround;
 float waterHash(vec2 cell) { return fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453); }
 `
 
-// Depth tint, crest bands, glints, shore foam
+// Depth tint
 const FRAGMENT_BODY = `
 float edge = min(min(vShore.x, vShore.y), min(vShore.z, vShore.w));
 vec2 ground = vGround;
@@ -44,8 +44,8 @@ diffuseColor.rgb = tint;
 `
 
 /**
- * Pond: depth tint, crest bands, glints and foam, still toon lit
- * @param {Object} props - Water geometry and colours
+ * Pond depth & foam
+ * @param {Object} props - Water geometry & colours
  * @param {BufferGeometry} props.geometry - Water tops
  * @param {GolfPaint} props.paint - Colours
  * @return {JSX.Element}
@@ -71,7 +71,7 @@ export const GolfWater = ({ geometry, paint }: { geometry: BufferGeometry; paint
     shader.uniforms.uCrest.value = uniforms.uCrest.value
   })
 
-  // Hook the waves into the toon shader
+  // Waves hook into toon shader
   const patch = (shader: WebGLProgramParametersWithUniforms) => {
     shader.uniforms.uTime = { value: 0 }
     Object.assign(shader.uniforms, uniforms)

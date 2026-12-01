@@ -1,19 +1,19 @@
 import { LIVE_HUB } from '@/declarations/lives/hub'
-import type { MemberLiveSummary } from '@/types/lives'
+import type { MemberLiveSummary } from '@/types/live/moderation'
 
 export type TrendDirection = 'up' | 'down' | 'flat'
 
 export interface Trend {
   direction: TrendDirection
-  // Share of the change, null when there was nothing to compare to
+  // Share of the change
   percent: number | null
 }
 
 /**
- * Way a figure moved against the period before
+ * Figure moved against period before
  * @param {number} value - Latest period
  * @param {number} previous - Period before
- * @return {Trend} - Direction and share
+ * @return {Trend} - Direction & share
  */
 
 export const trendOf = (value: number, previous: number): Trend => {
@@ -47,7 +47,7 @@ export const historyFiguresOf = (
       return {
         sanctions: figures.sanctions + gestures - messages,
         messages: figures.messages + messages,
-        // Moderation time is the stretches, gestures included, never the Mod View alone
+        // Moderation time is the stretches
         time: figures.time + (live.span?.seconds ?? live.activeSeconds),
       }
     },

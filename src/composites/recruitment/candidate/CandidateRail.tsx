@@ -1,11 +1,11 @@
 'use client'
 
-import { Byline } from '@/components/elements/display/Byline'
+import { Byline } from '@/components/elements/display/avatars/Byline'
 import type { ReactNode } from 'react'
 
 import { CopyValue } from '@/components/elements/actions/CopyValue'
-import { Avatar } from '@/components/elements/display/Avatar'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { InlineText } from '@/components/structures/inline/InlineText'
 import { CandidateTeam } from '@/composites/recruitment/candidate/CandidateTeam'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
@@ -14,10 +14,10 @@ import { formatDayTime } from '@/utils/format/time/dates'
 import { CANDIDATE_COPY } from '@/declarations/recruitment/candidateCopy'
 import { HISTORY_COPY } from '@/declarations/recruitment/historyCopy'
 import { RECRUITMENT_FIELD_COPY } from '@/declarations/recruitment/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MEMBER_FILE } from '@/declarations/ui/blocks'
 import { CANDIDATE_RAIL } from '@/declarations/ui/variants'
-import type { CandidateView } from '@/types/recruitment'
+import type { CandidateView } from '@/types/organisation/recruitment'
 import { cn } from '@/utils/classnames'
 
 export interface CandidateRailProps {
@@ -66,7 +66,7 @@ export const CandidateRail = ({ candidate, record, footer }: CandidateRailProps)
                 <Alert className={CANDIDATE_RAIL.alert} aria-label={HISTORY_COPY.banned} />
               )}
             </span>
-            {/* An observer never reads how to reach a candidate */}
+            {/* Observer never reads candidate reach */}
             {!can.observing && (
               <span className="flex items-center gap-3">
                 <CopyValue value={candidate.discordId} />

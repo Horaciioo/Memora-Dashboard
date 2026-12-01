@@ -7,11 +7,11 @@ import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useDebouncedValue } from '@/core/hooks/interaction/state/useDebouncedValue'
 import { SEARCH_SETTINGS } from '@/declarations/configurations/settings'
-import type { MentionOption } from '@/types/mentions'
+import type { MentionOption } from '@/types/people/mentions'
 
 /**
  * Members a remark can name
- * @param {string | null} term - Letters typed after the at sign, null while none is open
+ * @param {string | null} term - Letters typed after the at sign
  * @return {MentionOption[]} - Members matching
  */
 

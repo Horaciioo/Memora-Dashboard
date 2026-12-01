@@ -5,14 +5,17 @@ import type LoggerManager from '@/managers/infrastructure/Core/LoggerManager'
 import { SUBJECT_READERS } from '@/declarations/configurations/infrastructure'
 import { readNode } from '@/declarations/configurations/readers'
 import { CONFIG_SOURCES } from '@/declarations/configurations/sources'
-import { APP_ENVIRONMENT, ENVIRONMENT_MANIFESTS } from '@/declarations/system/environments'
-import { CONFIG_SUBJECTS } from '@/types/infrastructure'
+import {
+  APP_ENVIRONMENT,
+  ENVIRONMENT_MANIFESTS,
+} from '@/declarations/system/infrastructure/environments'
+import { CONFIG_SUBJECTS } from '@/types/system/infrastructure'
 import type {
   ConfigShapes,
   ConfigSubject,
   Environment,
   EnvironmentManifest,
-} from '@/types/infrastructure'
+} from '@/types/system/infrastructure'
 
 // Environment variable placeholder pattern
 const PLACEHOLDER = /^\$\{([A-Z0-9_]+)\}$/
@@ -162,7 +165,7 @@ export default class ConfigManager {
 
     const template = readNode(CONFIG_SOURCES.template[subject], `template/${subject}.template.json`)
 
-    // Layer order: default, environment, template
+    // Layer order default env template
     const merged = this._merge(this._merge(defaults, overrides), template)
 
     // Freeze to prevent consumer writes

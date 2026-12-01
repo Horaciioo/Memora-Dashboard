@@ -1,7 +1,7 @@
 import type { NavalStrikeView } from '@/core/lib/play/naval/state'
 
 /**
- * Strikes to start, to drop and to keep waiting
+ * Strikes to start
  * @typedef {Object} NavalPlan
  */
 
@@ -14,7 +14,7 @@ export interface NavalPlan {
 /**
  * Plan of the strike queue
  * @typedef {Object} NavalPlanInput
- * @property {NavalStrikeView[]} queue - Waiting, oldest first
+ * @property {NavalStrikeView[]} queue - Waiting
  * @property {NavalStrikeView[]} playing - On screen
  * @property {number} viewer - Viewer's seat
  * @property {number} lanes - Strikes at once
@@ -42,8 +42,8 @@ export const isNearStrike = (strike: NavalStrikeView, viewer: number): boolean =
   viewer >= 0 && (strike.shooter === viewer || strike.target === viewer)
 
 /**
- * Which strikes start now: one per match, a few at once, far ones short when crowded
- * @param {NavalPlanInput} input - Queue and screen
+ * Which strikes start now
+ * @param {NavalPlanInput} input - Queue & screen
  * @return {NavalPlan} - Plan
  */
 
@@ -57,7 +57,7 @@ export const planStrikes = ({
 }: NavalPlanInput): NavalPlan => {
   const plan: NavalPlan = { start: [], skip: [], wait: [] }
 
-  // Far behind in a match: jump to its newest
+  // Far behind jumps to newest
   const byMatch = Map.groupBy(queue, (strike) => strike.match)
   const kept = new Set<NavalStrikeView>()
   for (const strikes of byMatch.values()) {
@@ -66,7 +66,7 @@ export const planStrikes = ({
     held.forEach((strike) => kept.add(strike))
   }
 
-  // Oldest head of each free match, within the lanes
+  // Oldest head of each free match
   const busy = new Set(playing.map((strike) => strike.match))
   for (const strike of queue) {
     if (!kept.has(strike)) continue
@@ -85,11 +85,11 @@ export const planStrikes = ({
 }
 
 /**
- * Screen angle the shooter fires from, seats fanned below the sea
+ * Screen angle the shooter fires from
  * @param {number} shooter - Shooter's seat
  * @param {number} target - Target's seat
  * @param {number} seats - Captains at the table
- * @return {number} - Radians, down is a half pi
+ * @return {number} - Radians
  */
 
 export const entryAngle = (shooter: number, target: number, seats: number): number => {

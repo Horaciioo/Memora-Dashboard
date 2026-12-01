@@ -9,10 +9,10 @@ import type { StopGoBoardView } from '@/core/lib/play/stopgo'
 type Player = StopGoBoardView['players'][number]
 
 /**
- * Words telling why an attack has nobody to aim at
+ * Words for attack without target
  * @param {StopGoCardKey} key - Attack or mystery card
  * @param {Player[]} rivals - Other cars of the race
- * @return {string} - Reason, the common one when every rival is blocked alike
+ * @return {string} - Reason
  */
 
 const aimReason = (key: StopGoCardKey, rivals: Player[]): string => {
@@ -24,7 +24,7 @@ const aimReason = (key: StopGoCardKey, rivals: Player[]): string => {
     return isShort ? STOPGO_ERRORS.tooShort : STOPGO_ERRORS.alreadySealed
   }
 
-  // One refusal per rival, shared or not
+  // One refusal per rival
   const reasons = new Set(
     rivals.map((rival) => {
       const verdict = aimVerdict(hazard, rival)
@@ -37,7 +37,7 @@ const aimReason = (key: StopGoCardKey, rivals: Player[]): string => {
 }
 
 /**
- * Words telling why a card waits, the server stays the only judge
+ * Words telling why a card waits
  * @param {StopGoCardKey} key - Card
  * @param {Player} me - Player's own car
  * @param {number} target - Race distance

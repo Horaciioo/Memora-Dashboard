@@ -4,13 +4,13 @@ import { personaOf } from '@/core/bots/play/persona'
 import { latest, pauseAfter, seeded } from '@/core/bots/play/random'
 import type { croquisBotView } from '@/core/services/play/croquis/CroquisViewService'
 import { PLAY_BOT_SETTINGS } from '@/declarations/play/bots'
-import type { PlayBotStrategy } from '@/types/play'
+import type { PlayBotStrategy } from '@/types/games/play/bots'
 import { SECOND_MS } from '@/utils/constants/time'
 
 type CroquisBotBoard = Awaited<ReturnType<typeof croquisBotView>>
 
 /**
- * Croquis bot, guesses once the drawing had time to show, never draws
+ * Croquis bot
  * @type {PlayBotStrategy}
  */
 
@@ -21,7 +21,7 @@ export const CROQUIS_BOT: PlayBotStrategy = {
     if (board.isOver || board.reveal || !me || me.isDrawer || me.rank !== null) return null
     if (!board.secret.word) return null
 
-    // Blank on this drawing, the bot lets it go
+    // Blank on this drawing
     const turn = `${board.round}`
     const persona = personaOf(botId)
     if (seeded(`${botId}:${turn}`) < PLAY_BOT_SETTINGS.croquis.failRate[level] * persona.sloppy)

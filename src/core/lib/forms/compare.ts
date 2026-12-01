@@ -1,4 +1,4 @@
-import type { FieldValue } from '@/types/forms'
+import type { FieldValue } from '@/types/content/forms'
 
 /**
  * Value counts as blank

@@ -10,10 +10,14 @@ import { discordAvatarUrl } from '@/declarations/access/discord'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
 import { IDENTITY_COPY } from '@/declarations/onboarding/welcome'
-import type { IdentityCandidate, IdentityEscalation, IdentityPreview } from '@/types/identity'
-import { GLOBAL_ROLES } from '@/utils/constants/hierarchy'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import { IdentityCheckStatuses } from '@/utils/constants/identity'
+import type {
+  IdentityCandidate,
+  IdentityEscalation,
+  IdentityPreview,
+} from '@/types/people/identity'
+import { GLOBAL_ROLES } from '@/utils/constants/access/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
+import { IdentityCheckStatuses } from '@/utils/constants/access/identity'
 import { DAY_MS } from '@/utils/constants/time'
 
 // A Discord identifier is a snowflake
@@ -35,7 +39,7 @@ export interface Resolver {
 }
 
 /**
- * Applications a responsable carries, accepted and not yet confirmed
+ * Applications a responsable carries
  * @param {Resolver} actor - Member asking
  * @return {Prisma.RecruitmentCandidateWhereInput} - Filter
  */
@@ -52,7 +56,7 @@ const reachable = (actor: Resolver): Prisma.RecruitmentCandidateWhereInput => ({
 })
 
 /**
- * Read an escalation with the applications one may attach
+ * Escalation with applications
  * @param {string} id - Check identifier
  * @param {Resolver} actor - Member asking
  * @return {Promise<IdentityEscalation>} - Case
@@ -86,11 +90,11 @@ export const readEscalation = async (id: string, actor: Resolver): Promise<Ident
 }
 
 /**
- * Show who an identifier would be, as far as the application knows
+ * Show who an identifier would be
  * @param {string} id - Check identifier
  * @param {string} discordId - Identifier typed
  * @param {Resolver} actor - Member asking
- * @return {Promise<IdentityPreview>} - Name and portrait to show
+ * @return {Promise<IdentityPreview>} - Name & portrait to show
  */
 
 export const previewIdentity = async (
@@ -117,9 +121,9 @@ export const previewIdentity = async (
 }
 
 /**
- * Put the right identifier on the application and hand out the one link that accepts it
+ * Identifier on application & link
  * @param {string} id - Check identifier
- * @param {{ discordId: string, candidateId: string }} input - Identifier and application
+ * @param {{ discordId: string, candidateId: string }} input - Identifier & application
  * @param {Resolver} actor - Member asking
  * @return {Promise<string>} - Path of the single-use link
  */
@@ -137,14 +141,14 @@ export const resolveCheck = async (
   const check = await prisma.identityCheck.findUnique({ where: { id } })
   if (!check || check.status !== IdentityCheckStatuses.Escalated) throw notFound()
 
-  // The application must be one this member carries
+  // Application must be one member carries
   const candidate = await prisma.recruitmentCandidate.findFirst({
     where: { ...reachable(actor), id: input.candidateId },
     select: { id: true, sessionId: true, admission: { select: { accountId: true } } },
   })
   if (!candidate) throw forbidden()
 
-  // Another member's identifier is never taken over
+  // Other member identifier never taken
   const holder = await prisma.account.findUnique({
     where: { discordId: typed },
     select: { id: true },

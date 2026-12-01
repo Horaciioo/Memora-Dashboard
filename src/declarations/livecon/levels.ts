@@ -1,7 +1,7 @@
-import type { LiveconStateView } from '@/types/livecon'
+import type { LiveconStateView } from '@/types/live/livecon'
 
 /**
- * Read the level in force for one creator
+ * Level in force per creator
  * @param {LiveconStateView[]} state - Open entries
  * @param {string} youtuberId - Creator
  * @return {LiveconStateView | null} - Entry in force

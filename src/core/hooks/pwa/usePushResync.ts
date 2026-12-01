@@ -7,7 +7,7 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { readSubscriptionBody } from '@/core/lib/pwa/subscription'
 
 /**
- * Hand the browser subscription back to the server on each start, a new sign-in relinks it
+ * Browser subscription to server
  * @param {boolean} isEnabled - Pushes configured on the server
  * @return {void}
  */

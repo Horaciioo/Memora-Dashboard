@@ -5,9 +5,9 @@ import { useRouter } from 'next/navigation'
 import { SelectMenu } from '@/components/elements/forms/selects/SelectMenu'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_GAMES, PLAY_MOBILE_COPY } from '@/declarations/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
-// Page of one game for each filtered page, no slug for all of them
+// Page of one game per filter
 const PAGES = {
   ranking: (slug?: string) => ROUTES.playRanking(slug),
   history: (slug?: string) => ROUTES.playHistory(slug),
@@ -15,21 +15,21 @@ const PAGES = {
 } as const
 
 export interface PlayGameSelectProps {
-  // Null: every game together
+  // Null every game together
   current: PlayGameName | null
-  // Games offered, the playable ones when left out
+  // Games offered
   games?: PlayGameName[]
   // Page filtered by the menu
   page: keyof typeof PAGES
-  // Run before leaving, to reset a sibling filter
+  // Run before leaving
   onPick?: () => void
   // Extra classes on the trigger
   className?: string
 }
 
 /**
- * Game menu shared by every Play page that filters by game
- * @param {PlayGameSelectProps} props - Current game, offered games, filtered page
+ * Game menu shared by Play pages
+ * @param {PlayGameSelectProps} props - Current game
  * @return {JSX.Element}
  */
 

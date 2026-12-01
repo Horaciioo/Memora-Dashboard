@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Button } from '@/components/elements/actions/Button'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import AppLink from '@/components/elements/navigation/AppLink'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { Section } from '@/components/structures/page/Section'
 import { ConsoleMetrics } from '@/composites/system/ConsoleMetrics'
 import { JournalFilters } from '@/composites/system/journal/JournalFilters'
@@ -10,7 +10,10 @@ import { JournalSignalListener } from '@/composites/system/journal/JournalSignal
 import { JournalPager } from '@/composites/system/journal/JournalPager'
 import { JournalRow } from '@/composites/system/journal/JournalRow'
 import { parseActivityFilters } from '@/core/lib/system/activityFilters'
-import { readActivityPage, readActivityStats } from '@/core/services/system/ActivityQueryService'
+import {
+  readActivityPage,
+  readActivityStats,
+} from '@/core/services/system/activity/ActivityQueryService'
 import { requireSystem } from '@/core/wrappers/requireUser'
 import { ROUTES } from '@/declarations/navigation'
 import { RETENTION_SETTINGS } from '@/declarations/configurations/settings'

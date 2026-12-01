@@ -1,4 +1,4 @@
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { ChatFeed } from '@/composites/academy/course/player/ChatFeed'
 import type { ChatLine } from '@/declarations/academy/curriculum/types'
 import { EXERCISE_PUBLIC_COPY } from '@/declarations/recruitment/exerciseCopy'
@@ -9,7 +9,7 @@ export interface TwitchStageProps {
 }
 
 /**
- * Whole Twitch page: the stream on the left, the chat playing on the right
+ * Whole Twitch page stream left
  * @param {TwitchStageProps} props - Component props
  * @return {JSX.Element}
  */

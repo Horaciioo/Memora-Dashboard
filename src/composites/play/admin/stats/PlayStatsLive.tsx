@@ -2,13 +2,13 @@ import { PlayStatCard } from '@/composites/play/admin/stats/PlayStatCard'
 import { PlayPageTitle } from '@/composites/play/hub/PlayPageTitle'
 import { fillPlayMessage } from '@/declarations/play'
 import { PLAY_BOARD_ADMIN_COPY as COPY } from '@/declarations/play/admin'
-import { PLAY_STAT_CARDS } from '@/declarations/play/statsView'
+import { PLAY_STAT_CARDS } from '@/declarations/play/progress/statsView'
 import { PLAY_HEALTH } from '@/declarations/ui/variants'
-import type { PlayAdminStats } from '@/types/play'
+import type { PlayAdminStats } from '@/types/games/play/admin'
 import { formatNumber } from '@/utils/format/numbers'
 
 /**
- * Tables open, games running and finished today
+ * Tables open
  * @param {Object} props - Live figures
  * @param {PlayAdminStats} props.stats - Stats of Play
  * @return {JSX.Element}

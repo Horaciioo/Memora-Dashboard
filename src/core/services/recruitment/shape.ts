@@ -2,36 +2,36 @@ import 'server-only'
 
 import { decryptField } from '@/core/lib/crypto'
 import { prisma } from '@/core/lib/db'
-import { conflict, invalidInput } from '@/core/lib/errors'
+import { invalidInput, nameTaken } from '@/core/lib/errors'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
-import type { CommentView } from '@/types/comments'
+import type { CommentView } from '@/types/content/comments'
 import type {
   AnswerState,
   CandidateView,
   RecruitmentRef,
   RecruitmentStepView,
   RecruitmentSummary,
-} from '@/types/recruitment'
-import { sessionTitle } from '@/utils/format/academy'
-import type { RecruitmentOwnerName } from '@/utils/constants/recruitment'
+} from '@/types/organisation/recruitment'
+import { sessionTitle } from '@/utils/format/domains/academy'
+import type { RecruitmentOwnerName } from '@/utils/constants/organisation/recruitment'
 import { PART_BANNER_SLOTS } from '@/declarations/reference/design'
 
 /**
- * Reject a duplicate session name or a candidate already held
+ * Reject duplicate session or candidate
  * @param {unknown} error - Caught value
  * @return {never} - Always throws
  */
 
 export const rethrow = (error: unknown): never => {
   if (typeof error === 'object' && error !== null && 'code' in error) {
-    if ((error as { code: unknown }).code === 'P2002') throw conflict()
+    if ((error as { code: unknown }).code === 'P2002') throw nameTaken()
   }
 
   throw error
 }
 
 /**
- * Reject a candidate whose identifier the session already holds
+ * Reject candidate with held identifier
  * @param {unknown} error - Caught value
  * @return {never} - Always throws
  */
@@ -47,7 +47,7 @@ export const rethrowCandidate = (error: unknown): never => {
 }
 
 /**
- * Map a reference row to the shape a session header renders
+ * Map reference row to session header
  * @param {{ id: string, name: string, accent: string | null, avatarUrl?: string | null }} row - Reference row
  * @return {RecruitmentRef} - Named row
  */
@@ -85,7 +85,7 @@ export const SUMMARY_INCLUDE = {
 } as const
 
 /**
- * Session row as the list renders it
+ * Session row as list renders
  * @typedef {Object} SummaryRow
  */
 
@@ -111,7 +111,7 @@ export const toPersonRef = (account: {
 })
 
 /**
- * Map a session row to its summary
+ * Map session row to summary
  * @param {SummaryRow} row - Session row
  * @param {Map<string, number>} numbers - Promotion ranks
  * @param {number} interviewedCount - Applicants who attended
@@ -173,11 +173,11 @@ export const toSummary = (
 }
 
 /**
- * Map a candidate row to the shape the board renders
+ * Map candidate row to board shape
  * @param {object} row - Candidate row with its relations
  * @param {Map<string, { id: string, displayName: string }>} members - Moderators by Discord identifier
  * @param {Map<string, string>} portraits - Discord portraits by identifier
- * @param {ReadonlyMap<string, string>} [hidden] - Unidentified label of each member whose archives were deleted
+ * @param {ReadonlyMap<string, string>} [hidden] - Unidentified label of deleted archives
  * @return {CandidateView} - Candidate card
  */
 
@@ -220,7 +220,7 @@ export const toCandidate = (
 ): CandidateView => {
   const member = members.get(row.discordId) ?? null
 
-  // Deleted archives lose their name and portrait everywhere in the session
+  // Deleted archives lose name everywhere
   const person = (account: { id: string; displayName: string; avatarUrl: string | null }) =>
     hidden.has(account.id)
       ? { id: '', label: hidden.get(account.id) as string, accent: null, image: null }
@@ -284,7 +284,7 @@ export const CANDIDATE_INCLUDE = {
 } as const
 
 /**
- * Map a step row to the shape the timeline renders
+ * Map step row to timeline shape
  * @param {object} row - Step row
  * @return {RecruitmentStepView} - Timeline moment
  */

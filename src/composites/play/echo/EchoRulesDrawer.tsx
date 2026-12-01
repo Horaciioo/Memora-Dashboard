@@ -17,8 +17,8 @@ export interface EchoRulesDrawerProps {
 }
 
 /**
- * Rules chosen for an Echo game, read only
- * @param {EchoRulesDrawerProps} props - Drawer state and rules
+ * Rules chosen for an Echo game
+ * @param {EchoRulesDrawerProps} props - Drawer state & rules
  * @return {JSX.Element}
  */
 

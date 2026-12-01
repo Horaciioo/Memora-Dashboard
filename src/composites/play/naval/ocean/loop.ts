@@ -1,9 +1,9 @@
 /**
  * Frame loop of a sea
  * @typedef {Object} OceanLoopHooks
- * @property {(now: number) => void} tick - One frame, decides itself whether to paint
- * @property {() => void} wake - Called back on resize and on return to sight
- * @property {() => void} rest - Called back when the loop stops, hidden or out of sight
+ * @property {(now: number) => void} tick - Paints one frame itself
+ * @property {() => void} wake - Called back on resize & sight
+ * @property {() => void} rest - Called back when loop stops
  */
 
 export interface OceanLoopHooks {
@@ -13,10 +13,10 @@ export interface OceanLoopHooks {
 }
 
 /**
- * Frame loop that runs only while the tab is shown and the sea is on screen
+ * Frame loop while tab shown
  * @param {HTMLElement} element - Painted element
- * @param {OceanLoopHooks} hooks - Frame and wake-ups
- * @return {() => void} - Stops the loop and its watchers
+ * @param {OceanLoopHooks} hooks - Frame & wake-ups
+ * @return {() => void} - Stops the loop & its watchers
  */
 
 export const oceanLoop = (element: HTMLElement, { tick, wake, rest }: OceanLoopHooks) => {

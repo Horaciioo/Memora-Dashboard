@@ -10,17 +10,20 @@ import { PlayPosterArt } from '@/composites/play/brand/PlayPosterArt'
 import { PlayFaces } from '@/composites/play/hub/PlayFaces'
 import { PlayLinkLabel } from '@/composites/play/loading/PlayLoadingLabel'
 import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
-import { boostPercentOf } from '@/core/lib/play/boost'
-import type { PlayGameLive } from '@/core/lib/play/launcherView'
+import { boostPercentOf } from '@/core/lib/play/progress/boost'
+import type { PlayGameLive } from '@/core/lib/play/hub/launcherView'
 import { ROUTES } from '@/declarations/navigation'
 import { fillPlayMessage, PLAY_GAMES, PLAY_HUB_COPY, PLAY_LAUNCHER_COPY } from '@/declarations/play'
 import { PLAY_CONFIG_COPY } from '@/declarations/play/config'
-import { PLAY_LAUNCHER_SLIDE_SECONDS, PLAY_LAUNCHER_SWIPE_PX } from '@/declarations/play/launcher'
-import { ICONS } from '@/declarations/ui/icons'
+import {
+  PLAY_LAUNCHER_SLIDE_SECONDS,
+  PLAY_LAUNCHER_SWIPE_PX,
+} from '@/declarations/play/hubs/launcher'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_LAUNCH } from '@/declarations/ui/variants'
-import type { PlayConfigView } from '@/types/play'
+import type { PlayConfigView } from '@/types/games/play/admin'
 import { cn } from '@/utils/classnames'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlayLauncherHeroProps {
   games: PlayGameName[]
@@ -31,8 +34,8 @@ export interface PlayLauncherHeroProps {
 }
 
 /**
- * Full-frame banner turning through the featured games
- * @param {PlayLauncherHeroProps} props - Games, activity and actions
+ * Full banner through featured games
+ * @param {PlayLauncherHeroProps} props - Games
  * @return {JSX.Element | null}
  */
 
@@ -49,7 +52,7 @@ export const PlayLauncherHero = ({
   const PlayIcon = ICONS.playResume
   const StarIcon = ICONS.playStar
 
-  // Next banner once the bar is full
+  // Next banner once bar full
   useEffect(() => {
     if (games.length < 2) return
     const timer = window.setTimeout(
@@ -62,7 +65,7 @@ export const PlayLauncherHero = ({
 
   if (games.length === 0) return null
 
-  // A finger slide turns the banner, the page tabs keep still
+  // A finger slide turns the banner
   const onPointerDown = (event: PointerEvent) => {
     event.stopPropagation()
     pressX.current = event.clientX
@@ -74,7 +77,7 @@ export const PlayLauncherHero = ({
     setIndex((value) => (value + (travel < 0 ? 1 : games.length - 1)) % games.length)
   }
 
-  // Thumbs of the featured games, under the banner on a phone
+  // Thumbs of the featured games
   const strip = games.length > 1 && (
     <div className={PLAY_LAUNCH.strip}>
       {games.map((game, position) => {

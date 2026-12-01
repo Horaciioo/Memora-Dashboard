@@ -1,7 +1,7 @@
-import { LudoPawn } from '@/composites/play/ludo/LudoPawn'
+import { LudoPawn } from '@/composites/play/ludo/board/LudoPawn'
 
 /**
- * Ludo loading scene, the board pawn hopping over its shadow
+ * Ludo loading scene
  * @return {JSX.Element}
  */
 

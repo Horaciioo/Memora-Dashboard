@@ -1,6 +1,6 @@
 'use client'
 
-import { Dotted, DotMark } from '@/components/elements/display/Dotted'
+import { Dotted, DotMark } from '@/components/elements/display/text/Dotted'
 import { useState } from 'react'
 
 import { ChartLegend } from '@/components/structures/charts/ChartLegend'
@@ -19,12 +19,12 @@ export interface StackedBarsProps {
   title: string
   // Words after a count
   unit: string
-  // Left and right end of the axis
+  // Left & right end of the axis
   axis: [string, string]
 }
 
 /**
- * Bars stacked by family, one per slice of the live
+ * Bars stacked by family
  * @param {StackedColumn[]} columns - Slices
  * @param {string} title - Spoken name
  * @param {string} unit - Count word

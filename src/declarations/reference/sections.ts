@@ -1,12 +1,12 @@
 import { WHITELIST_COPY } from '@/declarations/intelligence/whitelist'
 import { ROUTES } from '@/declarations/navigation'
-import { Permissions } from '@/utils/constants/permissions'
-import type { IconName } from '@/declarations/ui/icons'
-import type { IllustrationName } from '@/declarations/ui/illustrations'
-import type { PermissionName } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { IllustrationName } from '@/declarations/ui/decor/illustrations'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
- * Every reference collection managed from the admin console
+ * Reference collections in admin
  * @type {readonly string[]}
  */
 
@@ -95,7 +95,7 @@ export const REFERENCE_GROUPS: ReferenceGroup[] = [
  * @property {IconName} icon - Icon key
  * @property {IllustrationName} figure - Empty state figure
  * @property {boolean} reorderable - Rows can be dragged into order
- * @property {boolean} [openable] - Rows open a file of their own
+ * @property {boolean} [openable] - Rows open their own file
  * @property {boolean} [fixed] - Declared in code
  * @property {boolean} [noUsage] - Rows carry no usage count
  * @property {string} emptyTitle - Empty state headline
@@ -377,7 +377,7 @@ export const isReferenceKey = (key: string): key is ReferenceKey =>
   SECTION_INDEX.has(key as ReferenceKey)
 
 /**
- * Check a collection is fixed in code
+ * Collection fixed in code
  * @param {string} key - Collection key
  * @return {boolean} - Read only
  */
@@ -394,7 +394,7 @@ export const referenceSectionsOfGroup = (key: ReferenceGroupKey): ReferenceSecti
   REFERENCE_SECTIONS.filter((section) => section.group === key && !section.fixed)
 
 /**
- * Managed screen shown in the console beside the reference collections
+ * Console screen beside reference collections
  * @typedef {Object} ReferenceScreen
  * @property {ReferenceGroupKey} group - Console group
  * @property {string} href - Destination
@@ -414,7 +414,7 @@ export interface ReferenceScreen {
 }
 
 /**
- * Screens the console opens that are not reference collections
+ * Console screens outside collections
  * @type {ReferenceScreen[]}
  */
 

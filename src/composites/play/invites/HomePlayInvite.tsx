@@ -4,17 +4,17 @@ import type { CSSProperties } from 'react'
 
 import { PlayGameLogo } from '@/composites/play/brand/PlayGameLogo'
 import { PlayInviteSentence } from '@/composites/play/invites/PlayInviteSentence'
-import { usePlayNoticeAnswer } from '@/core/hooks/data/play/usePlayNoticeAnswer'
-import { noticeLabels } from '@/core/lib/play/notices'
+import { usePlayNoticeAnswer } from '@/core/hooks/data/play/social/usePlayNoticeAnswer'
+import { noticeLabels } from '@/core/lib/play/hub/notices'
 import { usePendingNotice } from '@/core/store/play/playNotices'
 import { playKeysOf } from '@/declarations/play/games'
-import { PLAY_INVITE_COPY } from '@/declarations/play/invites'
-import { ICONS } from '@/declarations/ui/icons'
+import { PLAY_INVITE_COPY } from '@/declarations/play/social/invites'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { HOME_PLAY_INVITE } from '@/declarations/ui/variants'
-import type { PlayNoticeView } from '@/types/play'
+import type { PlayNoticeView } from '@/types/games/play/notices'
 
 /**
- * The box itself, for one invitation
+ * The box itself
  * @param {Object} props - Box
  * @param {PlayNoticeView} props.invite - Invitation
  * @return {JSX.Element}
@@ -60,7 +60,7 @@ const InviteBox = ({ invite }: { invite: PlayNoticeView }) => {
 }
 
 /**
- * Home page box: « name t'invite à jouer au jeu », an arrow to join
+ * Home box invite to play
  * @return {JSX.Element | null}
  */
 

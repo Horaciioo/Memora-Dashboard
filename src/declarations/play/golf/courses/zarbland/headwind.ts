@@ -2,7 +2,7 @@ import { boosted, slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Le Vent de face: a plate to break through the gale, the hole just before the void
+ * Le Vent de face plate
  * @return {GolfHoleLayout} - Hole
  */
 

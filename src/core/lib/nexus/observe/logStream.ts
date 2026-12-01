@@ -8,8 +8,8 @@ const encoder = new TextEncoder()
 const POLL_MS = 1000
 
 /**
- * Stream new technical lines to the console window
- * @param {Request} request - Open request, its abort ends the stream
+ * Stream technical lines to console
+ * @param {Request} request - Open request
  * @param {{ level?: string, grep?: string }} filter - Lines wanted
  * @return {ReadableStream<Uint8Array>} - Event stream
  */

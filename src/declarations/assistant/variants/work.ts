@@ -1,5 +1,5 @@
 /**
- * Words Memora uses to tell meetings, projects, announcements and requests
+ * Words Memora uses to tell meetings
  * @type {Record<string, string>}
  */
 

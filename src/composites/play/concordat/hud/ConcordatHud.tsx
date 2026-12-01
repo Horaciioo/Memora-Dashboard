@@ -2,15 +2,15 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-import { ConcordatFronts } from '@/composites/play/concordat/hud/ConcordatFronts'
-import { ConcordatAlerts } from '@/composites/play/concordat/hud/ConcordatAlerts'
-import { ConcordatThreats } from '@/composites/play/concordat/hud/ConcordatThreats'
-import { ConcordatOffers } from '@/composites/play/concordat/hud/ConcordatOffers'
+import { ConcordatFronts } from '@/composites/play/concordat/hud/military/ConcordatFronts'
+import { ConcordatAlerts } from '@/composites/play/concordat/hud/alerts/ConcordatAlerts'
+import { ConcordatThreats } from '@/composites/play/concordat/hud/military/ConcordatThreats'
+import { ConcordatOffers } from '@/composites/play/concordat/hud/alerts/ConcordatOffers'
 import { ConcordatPanels } from '@/composites/play/concordat/hud/ConcordatPanels'
-import { ConcordatMeter } from '@/composites/play/concordat/hud/ConcordatMeter'
-import { ConcordatZones } from '@/composites/play/concordat/hud/ConcordatZones'
-import { ConcordatPill } from '@/composites/play/concordat/hud/ConcordatPill'
-import { ConcordatNotices } from '@/composites/play/concordat/hud/ConcordatNotices'
+import { ConcordatMeter } from '@/composites/play/concordat/hud/parts/ConcordatMeter'
+import { ConcordatZones } from '@/composites/play/concordat/hud/military/ConcordatZones'
+import { ConcordatPill } from '@/composites/play/concordat/hud/parts/ConcordatPill'
+import { ConcordatNotices } from '@/composites/play/concordat/hud/alerts/ConcordatNotices'
 import { PlayHud } from '@/composites/play/hud/PlayHud'
 import { usePlayPref } from '@/core/store/play/playPrefs'
 import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
@@ -27,14 +27,14 @@ import { fillPlayMessage } from '@/declarations/play/copy'
 import { CONCORDAT_TICKS_PER_SECOND } from '@/declarations/play/concordat/rules'
 import { CONCORDAT_HUD_COPY } from '@/declarations/play/concordat/hudCopy'
 import { CONCORDAT_HUD } from '@/declarations/ui/variants'
-import { ConcordatPhases, ConcordatTerrains } from '@/utils/constants/concordat'
-import { PlayGames } from '@/utils/constants/play'
+import { ConcordatPhases, ConcordatTerrains } from '@/utils/constants/games/concordat'
+import { PlayGames } from '@/utils/constants/games/play'
 
-// Smallest jump shown as a gain, and how long it stays
+// Smallest jump shown as a gain
 const GAIN_FLOOR = 800
 const GAIN_MS = 2000
 
-// Nations listed in the ranking, tribes never
+// Nations listed in the ranking
 const SCOREBOARD_SIZE = 12
 
 export interface ConcordatHudProps {
@@ -46,7 +46,7 @@ export interface ConcordatHudProps {
 }
 
 /**
- * Concordat HUD: clock on top, one pill below, ranking on demand
+ * Concordat HUD clock top
  * @param {ConcordatHudProps} props - Game
  * @return {JSX.Element}
  */
@@ -59,18 +59,18 @@ export const ConcordatHud = ({ sessionId, client, names, act, isSeated }: Concor
     [client.map.terrain]
   )
   const isPicking = client.phase === ConcordatPhases.Picking
-  // No time limit, the clock counts up from the start
+  // No time limit
   const isCountingUp = !isPicking && client.endTick === 0
   const lastTick = isPicking ? client.pickEnd : client.endTick
   const seconds =
     (isCountingUp ? client.tick - client.pickEnd : lastTick - client.tick) /
     CONCORDAT_TICKS_PER_SECOND
 
-  // Clock under the keys, never on a phone
+  // Clock under the keys
   const hasClock = usePlayPref(PlayGames.Concordat, 'clock') && !isMobile
   const economy = client.systems.figures[client.me - 1]
 
-  // A jump of gold well above the income, spoils or a gift, pops for two seconds
+  // Gold jump above income
   const [gain, setGain] = useState(0)
   const gold = me?.gold ?? 0
   const income = economy?.income ?? 0

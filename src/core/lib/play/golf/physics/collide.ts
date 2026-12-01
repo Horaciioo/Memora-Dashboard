@@ -3,17 +3,17 @@ import { wake } from '@/core/lib/play/golf/physics/body'
 import type { GolfCircle, GolfSpinner, GolfTotem, GolfWall } from '@/core/lib/play/golf/types'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 
-// Below this a contact has no direction
+// Below this contact has no direction
 const TINY = 1e-9
 
-// Height a ball must clear a wall top by
+// Height ball clears wall top by
 const CLEAR = 1e-3
 
 /**
  * Closest point of a segment
  * @param {GolfBody} body - Ball
- * @param {number[]} segment - ax, az, bx, bz
- * @return {{ x: number, z: number, t: number }} - Point and position along
+ * @param {number[]} segment - ax
+ * @return {{ x: number, z: number, t: number }} - Point & position along
  */
 
 const closestOn = (body: GolfBody, [ax, az, bx, bz]: number[]) => {
@@ -27,13 +27,13 @@ const closestOn = (body: GolfBody, [ax, az, bx, bz]: number[]) => {
 }
 
 /**
- * Push a ball out of a point and bounce it
+ * Push ball out & bounce
  * @param {GolfBody} body - Ball
  * @param {{ x: number, z: number }} point - Contact
  * @param {number} reach - Contact distance
  * @param {number} bounce - Restitution
  * @param {{ vx: number, vz: number }} [surface] - Moving surface speed
- * @return {number} - Impact speed, zero without contact
+ * @return {number} - Impact speed
  */
 
 const bounceOff = (
@@ -75,7 +75,7 @@ export const wallBounce = (wall: GolfWall): number =>
   wall.isBouncy ? GOLF_SETTINGS.physics.cushionBounce : GOLF_SETTINGS.physics.wallBounce
 
 /**
- * Cushion leaving the ball with a minimum speed away from it
+ * Cushion leaves ball with minimum speed
  * @param {GolfBody} body - Ball
  * @param {GolfWall} wall - Cushion
  * @return {void}
@@ -90,7 +90,7 @@ export const kickAway = (body: GolfBody, wall: GolfWall): void => {
 }
 
 /**
- * Ball against a rail, a cliff or a box side
+ * Ball against a rail
  * @param {GolfBody} body - Ball
  * @param {GolfWall} wall - Wall
  * @return {number} - Impact speed
@@ -118,7 +118,7 @@ export const isWallFacing = (body: GolfBody, wall: GolfWall, along?: number): bo
   const t = along ?? closestOn(body, [wall.ax, wall.az, wall.bx, wall.bz]).t
   const floor = wall.fa + (wall.fb - wall.fa) * t
 
-  // Another floor, or clear over the top
+  // Another floor
   return body.y >= floor - GOLF_SETTINGS.physics.stepUp && body.y < floor + wall.top - CLEAR
 }
 
@@ -141,7 +141,7 @@ export const reflectOff = (body: GolfBody, nx: number, nz: number, bounce: numbe
 }
 
 /**
- * Ball against a bumper, kicked away
+ * Ball against a bumper
  * @param {GolfBody} body - Ball
  * @param {GolfCircle & { floor: number }} bumper - Bumper
  * @return {number} - Impact speed
@@ -177,7 +177,7 @@ export const isTotemUp = (totem: GolfTotem, seconds: number): boolean =>
   Math.sin((2 * Math.PI * seconds) / totem.period + totem.phase) > 0
 
 /**
- * Ball against a totem while it stands
+ * Ball against standing totem
  * @param {GolfBody} body - Ball
  * @param {GolfTotem} totem - Totem
  * @param {number} seconds - Hole clock
@@ -223,7 +223,7 @@ export const collideSpinner = (body: GolfBody, spinner: GolfSpinner, seconds: nu
 }
 
 /**
- * Two balls meeting, momentum shared by mass
+ * Two balls meeting
  * @param {GolfBody} left - First ball
  * @param {GolfBody} right - Second ball
  * @return {number} - Impact speed
@@ -236,7 +236,7 @@ export const collideBalls = (left: GolfBody, right: GolfBody): number => {
   const reach = left.radius + right.radius
   if (distance >= reach || distance < TINY || Math.abs(left.y - right.y) > reach) return 0
 
-  // Apart, the lighter moves more
+  // Apart
   const nx = dx / distance
   const nz = dz / distance
   const total = left.mass + right.mass

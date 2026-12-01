@@ -4,23 +4,23 @@ import { CourseTileInfo } from '@/composites/academy/course/catalog/CourseTileIn
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import { COURSE_SURFACE_REGISTRY } from '@/declarations/academy/registries'
 import { COURSE_CATALOG, COURSE_STAMP } from '@/declarations/ui/variants'
-import type { CourseCard } from '@/types/academy'
+import type { CourseCard } from '@/types/training/courses'
 import { cn } from '@/utils/classnames'
-import { TrainingStatuses } from '@/utils/constants/hierarchy'
+import { TrainingStatuses } from '@/utils/constants/training/courses'
 
 export interface CourseTileProps {
   course: CourseCard
   isSelected: boolean
   // Waiting for its ceremony
   isPending: boolean
-  // Shown to someone else: no way in, the progress in place of the invitation
+  // Someone else sees no way in
   isReadOnly?: boolean
   onSelect: () => void
 }
 
 /**
- * One course of the carousel, picked to put it on the stage
- * @param {CourseTileProps} props - Course and state
+ * One course of the carousel
+ * @param {CourseTileProps} props - Course & state
  * @return {JSX.Element}
  */
 
@@ -32,7 +32,7 @@ export const CourseTile = ({
   onSelect,
 }: CourseTileProps) => {
   const surface = COURSE_SURFACE_REGISTRY.get(course.surface)
-  // A card waiting for its ceremony keeps its colours until the stamp lands
+  // Ceremony card keeps colours
   const isDone = course.status === TrainingStatuses.Done && !isPending
   const isInert = Boolean(course.isTour) || Boolean(isReadOnly)
   const state = course.isUnavailable

@@ -11,15 +11,15 @@ import { PlayAdminCell } from '@/composites/play/admin/PlayAdminCell'
 import { PlayAdminProgress } from '@/composites/play/admin/PlayAdminProgress'
 import { PlayPageTitle } from '@/composites/play/hub/PlayPageTitle'
 import { PlayProgressCards } from '@/composites/play/member/PlayProgressCards'
-import { usePlayAdmin } from '@/core/hooks/data/play/usePlayAdmin'
-import { playPresenceLabel } from '@/core/lib/play/presence'
+import { usePlayAdmin } from '@/core/hooks/data/play/admin/usePlayAdmin'
+import { playPresenceLabel } from '@/core/lib/play/room/presence'
 import { fillPlayMessage } from '@/declarations/play'
 import { PLAY_ADMIN_FIELDS, PLAY_MEMBER_COPY } from '@/declarations/play/admin'
 import type { PlayAdminDrawer } from '@/declarations/play/admin'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 import { MEMBER_ADMIN, PLAY_ADMIN, PLAY_MEMBER } from '@/declarations/ui/variants'
-import type { PlayAdminState } from '@/types/play'
-import type { FormValues } from '@/types/forms'
+import type { PlayAdminState } from '@/types/games/play/admin'
+import type { FormValues } from '@/types/content/forms'
 import { formatDay } from '@/utils/format/time/dates'
 
 type Confirm = 'remove' | 'wipe'
@@ -30,9 +30,9 @@ export type PlayAdminSection = 'progress' | 'actions' | 'game' | 'access'
 export interface PlayAdminPanelProps {
   memberId: string
   initial: PlayAdminState
-  // Blocks drawn, every one without
+  // Blocks drawn
   only?: PlayAdminSection | PlayAdminSection[]
-  // Play colours instead of the dashboard ones
+  // Play colours not dashboard
   isPlay?: boolean
 }
 
@@ -58,7 +58,7 @@ const CONFIRMS: Record<Confirm, { title: string; description: string }> = {
 }
 
 /**
- * Titled block of the panel, a ribbon box in Play colours or a raised section
+ * Titled block of the panel
  * @param {Object} props - Block
  * @return {JSX.Element}
  */
@@ -83,8 +83,8 @@ const Block = ({
   )
 
 /**
- * Play view of the Admin tab: levels, current game, access, gestures
- * @param {PlayAdminPanelProps} props - Member and resolved state
+ * Admin tab play view
+ * @param {PlayAdminPanelProps} props - Member & resolved state
  * @return {JSX.Element}
  */
 
@@ -100,7 +100,7 @@ export const PlayAdminPanel = ({ memberId, initial, only, isPlay }: PlayAdminPan
   const cells = isPlay ? PLAY_ADMIN.cells : MEMBER_ADMIN.split
   const emptyClass = isPlay ? PLAY_ADMIN.note : PLAY_MEMBER.empty
 
-  // Gesture behind each drawer and confirmation
+  // Gesture behind each drawer & confirmation
   const submit: Record<PlayAdminDrawer, (values: FormValues) => Promise<boolean>> = {
     xp: play.adjustXp,
     level: play.setLevel,
@@ -113,7 +113,7 @@ export const PlayAdminPanel = ({ memberId, initial, only, isPlay }: PlayAdminPan
     wipe: play.wipe,
   }
 
-  // A game card opens with its own record
+  // Game card opens with own record
   const statsOf = (game: string): FormValues => {
     const entry = play.state.games.find((item) => item.game === game)
 

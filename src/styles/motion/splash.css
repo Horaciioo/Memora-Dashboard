@@ -1,5 +1,4 @@
-/* First visit: the lobes of a brain fly in from afar and lock together, the membranes keep stretching while the app loads, then they burst outward and an iris opens on the app */
-/* Armed by the head script, hidden otherwise */
+/* Brain lobes lock on load */
 .splash {
   position: fixed;
   inset: 0;
@@ -16,7 +15,7 @@ html[data-splash] .splash {
   pointer-events: none;
 }
 
-/* Ground, the page gradient with colour drifting over it */
+/* Page gradient with drifting colour */
 .splash-ground {
   background: var(--gradient-page), var(--color-background);
   animation: splash-fade-in 500ms ease-out both;
@@ -73,7 +72,7 @@ html[data-splash] .splash {
   }
 }
 
-/* An iris opens from the centre of the brain and uncovers the app */
+/* Iris opens from brain centre */
 @property --iris {
   syntax: '<percentage>';
   inherits: false;
@@ -103,7 +102,7 @@ html[data-splash] .splash {
   }
 }
 
-/* Halo behind the brain, swells as the lobes lock then keeps pulsing */
+/* Brain halo swells then pulses */
 .splash-halo {
   position: absolute;
   inset: 0;
@@ -135,7 +134,7 @@ html[data-splash] .splash {
   }
 }
 
-/* The brain, breathing */
+/* Breathing brain */
 .splash-brain {
   width: min(44vmin, 26rem);
   animation: splash-breathe 4.5s ease-in-out infinite alternate;
@@ -147,7 +146,7 @@ html[data-splash] .splash {
   }
 }
 
-/* Each lobe flies in from afar with a spin, overshoots, locks, then its membrane keeps stretching and folding back */
+/* Lobes fly in & lock */
 .splash-piece {
   animation:
     splash-piece-in 1300ms cubic-bezier(0.22, 1.25, 0.4, 1) calc(250ms + var(--o) * 650ms) both,
@@ -189,7 +188,7 @@ html[data-splash] .splash {
   }
 }
 
-/* The membranes burst outward from the centre, left to right, and dissolve */
+/* Membranes burst outward & dissolve */
 .splash[data-phase='exit'] .splash-piece {
   animation: splash-burst 1400ms cubic-bezier(0.5, 0, 0.7, 0.4) calc(var(--o) * 280ms) forwards;
 }
@@ -222,7 +221,7 @@ html[data-splash] .splash {
   }
 }
 
-/* The app builds itself as the brain evaporates, only during the exit */
+/* App builds as brain evaporates */
 html[data-splash='exit'] .rail-ground > * {
   animation: splash-from-left 820ms cubic-bezier(0.22, 1.2, 0.4, 1) calc(500ms + var(--n, 0) * 70ms)
     both;
@@ -252,7 +251,7 @@ html[data-splash='exit'] .rail-ground > :nth-child(n + 7) {
   --n: 6;
 }
 
-/* A transform on the header would drag the banner it holds, so it only fades */
+/* Header only fades */
 html[data-splash='exit'] .shell-page > * > header {
   animation: splash-fade-in 900ms ease-out 450ms both;
 }

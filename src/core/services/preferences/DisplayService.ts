@@ -4,13 +4,13 @@ import {
   THEME_REGISTRY,
 } from '@/declarations/access/preferences'
 import type { ColorVisionMode, FontScale, ThemePreference } from '@/declarations/access/preferences'
-import type { DisplayPreferences } from '@/types/auth'
-import type { FieldDefinition } from '@/types/forms'
+import type { DisplayPreferences } from '@/types/people/auth'
+import type { FieldDefinition } from '@/types/content/forms'
 import { ONBOARDING_FIELD_COPY } from '@/declarations/onboarding/copy'
 import { toOptions } from '@/core/lib/forms/options'
 
 /**
- * Keep a stored preference only when it still names a declared option
+ * Keep stored preference still declared
  * @param {string | null} stored - Stored value
  * @param {{ has: (key: string) => boolean }} registry - Registry the value must belong to
  * @return {T | null} - Declared preference
@@ -22,7 +22,7 @@ const declared = <T extends string>(
 ): T | null => (stored && registry.has(stored) ? (stored as T) : null)
 
 /**
- * Read the display preferences a member carries between browsers
+ * Read display preferences across browsers
  * @param {Object} account - Stored columns
  * @param {string | null} account.theme - Stored theme
  * @param {string | null} account.colorVision - Stored colour vision mode

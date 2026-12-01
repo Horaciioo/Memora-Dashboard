@@ -1,9 +1,9 @@
-# Build, migrate, restart, from files already sent with rsync
+# Build migrate restart from rsync files
 set -euo pipefail
 
 cd "$(dirname "$0")"
 
-# Deploy window, status ignores checks (tolerated if status is older)
+# Deploy window ignores status checks
 pause_status() {
   docker compose exec -T status node -e "fetch('http://127.0.0.1:3001/api/pause?minutes=$1',{method:'POST'})" >/dev/null 2>&1 || true
 }

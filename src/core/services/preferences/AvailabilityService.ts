@@ -4,8 +4,8 @@ import { prisma } from '@/core/lib/db'
 import { invalidInput } from '@/core/lib/errors'
 import { applyAvailability } from '@/core/lib/realtime/server/presence'
 import { AVAILABILITY_COPY } from '@/declarations/system/availability'
-import { Availabilities } from '@/utils/constants/availability'
-import type { AvailabilityName } from '@/utils/constants/availability'
+import { Availabilities } from '@/utils/constants/organisation/availability'
+import type { AvailabilityName } from '@/utils/constants/organisation/availability'
 
 // Values a member can pick
 const CHOICES: string[] = Object.values(Availabilities)
@@ -25,7 +25,7 @@ export const readAvailabilityChoice = (value: unknown): AvailabilityName => {
 }
 
 /**
- * Show a member online, offline or unreachable
+ * Show a member online
  * @param {string} accountId - Member
  * @param {AvailabilityName} choice - Availability
  * @return {Promise<AvailabilityName>} - Stored value

@@ -13,14 +13,14 @@ import {
   scoreAnswers,
 } from '@/core/lib/play/baccalaureat'
 import { BACCALAUREAT_SETTINGS, PLAY_ERRORS } from '@/declarations/play'
-import type { EngineSession, EngineStep } from '@/types/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
 import { latestRound } from '@/core/services/play/baccalaureat/BaccalaureatRoundService'
 
 /**
  * Judge someone else's word
  * @param {EngineSession} session - Game
  * @param {string} accountId - Voter
- * @param {Record<string, unknown>} raw - Body with answerId and accepted
+ * @param {Record<string, unknown>} raw - Body with answerId & accepted
  * @return {Promise<EngineStep>} - Step
  */
 
@@ -54,7 +54,7 @@ export const castVote = async (
 }
 
 /**
- * Count the round once nobody has anything left to judge
+ * Count round once nothing to judge
  * @param {EngineSession} session - Game
  * @param {string} roundId - Round
  * @return {Promise<boolean>} - Counted by this call
@@ -71,7 +71,7 @@ export const scoreIfJudged = async (session: EngineSession, roundId: string): Pr
 }
 
 /**
- * Count the round, once
+ * Count the round
  * @param {EngineSession} session - Game
  * @param {string} roundId - Round
  * @return {Promise<boolean>} - Counted by this call

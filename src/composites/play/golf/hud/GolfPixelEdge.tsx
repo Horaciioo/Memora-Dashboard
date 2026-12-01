@@ -4,7 +4,7 @@ import { pixelEdgeSquares } from '@/composites/play/golf/hud/pixelEdge'
 import { GOLF_SCORECARD } from '@/declarations/ui/variants'
 
 /**
- * Stray squares, each its own tone
+ * Stray squares
  * @return {JSX.Element}
  */
 

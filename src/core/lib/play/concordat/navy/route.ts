@@ -1,13 +1,13 @@
 import { distanceBetween } from '@/core/lib/play/concordat/map'
 import { seaAround, seaPath, shoresNear } from '@/core/lib/play/concordat/navy/path'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 const { navy } = CONCORDAT
 
 /**
- * Sea way of a landing: where it starts, the shore it reaches and the straight distance
+ * Sea way of landing start
  * @typedef {Object} ConcordatSailRoute
  */
 
@@ -17,7 +17,7 @@ export interface ConcordatSailRoute {
   distance: number
 }
 
-// Own coast tiles of a nation, read again every two seconds: bots ask for many routes, the shore moves slowly
+// Own coast tiles of a nation
 const COAST_TICKS = 20
 const coastCache = new WeakMap<ConcordatState, { tick: number; coasts: Map<number, number[]> }>()
 
@@ -44,7 +44,7 @@ const coastsOf = (state: ConcordatState, playerId: number): number[] => {
   return coasts
 }
 
-// Own coast tiles nearest to a tile, closest first
+// Own coast tiles nearest to tile
 const nearestCoasts = (
   state: ConcordatState,
   playerId: number,
@@ -55,7 +55,7 @@ const nearestCoasts = (
   for (const index of coastsOf(state, playerId)) {
     if (state.owner[index] !== playerId) continue
 
-    // A full list only takes a tile that beats its farthest
+    // Full list takes tile beating farthest
     const distance = distanceBetween(index, tile, state.map.width)
     if (best.length >= navy.starts && distance >= best[best.length - 1].distance) continue
 
@@ -69,11 +69,11 @@ const nearestCoasts = (
 }
 
 /**
- * Sea way from the own coast nearest to a landing, whatever the distance, no building needed. The tile may lie anywhere inland: the boat makes for the nearest shore of the same holder
+ * Sea way from nearest own coast
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Sender
  * @param {number} tile - Land tile aimed at
- * @return {ConcordatSailRoute | null} - Way, shore to land on and straight distance, null when none
+ * @return {ConcordatSailRoute | null} - Way
  */
 
 export const sailRoute = (
@@ -98,11 +98,11 @@ export const sailRoute = (
 }
 
 /**
- * Land tile of a nation to head for when no tile was named: the one nearest to the capital, or to the start
+ * Land tile to head for
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Sender
  * @param {number} target - Nation aimed at
- * @return {number} - Tile, minus one when the nation holds none
+ * @return {number} - Tile
  */
 
 export const aimTileOf = (state: ConcordatState, playerId: number, target: number): number => {
@@ -126,11 +126,11 @@ export const aimTileOf = (state: ConcordatState, playerId: number, target: numbe
 }
 
 /**
- * Sea way of a new warship: from the own coast nearest to the aimed sea tile
+ * Sea way of new warship
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Owner
  * @param {number} target - Sea tile aimed at
- * @return {number[] | null} - Way, its first tile is the launch tile, null when none
+ * @return {number[] | null} - Way
  */
 
 export const warRoute = (

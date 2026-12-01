@@ -11,7 +11,7 @@ import { readViewContext } from '@/core/services/auth/ViewService'
 import { needsHistoryConsent } from '@/core/services/preferences/ConsentService'
 import { readTourState } from '@/core/services/tour/TourService'
 import { readClosedFeatures } from '@/core/services/features'
-import { maintenanceFor } from '@/core/services/system/MaintenanceModeService'
+import { maintenanceFor } from '@/core/services/system/monitoring/MaintenanceModeService'
 import { requireUser } from '@/core/wrappers/requireUser'
 import { LogoutButton } from '@/composites/auth/LogoutButton'
 import { VisitTracker } from '@/composites/shell/VisitTracker'
@@ -21,17 +21,17 @@ import { FeaturesProvider } from '@/managers/front-end/FeaturesManager'
 import { isPathOpenIn } from '@/declarations/features'
 import { NavigationViews, visibleNavGroups } from '@/declarations/navigation'
 import { PATH_HEADER } from '@/declarations/system/security/securityHeaders'
-import { APP_ENVIRONMENT } from '@/declarations/system/environments'
+import { APP_ENVIRONMENT } from '@/declarations/system/infrastructure/environments'
 import { heldRoutes } from '@/declarations/ui/responsive'
 import { isNexusConfigured } from '@/declarations/nexus/owner'
 import { isPushConfigured } from '@/declarations/pwa/vapid'
 import { PENDING_ACCOUNT_COPY } from '@/declarations/onboarding/copy'
 import { MAINTENANCE_COPY } from '@/declarations/system/maintenanceCopy'
 import { CONSENT_COPY } from '@/declarations/ui/copy/privacy'
-import { MemberStatuses } from '@/utils/constants/hierarchy'
+import { MemberStatuses } from '@/utils/constants/access/hierarchy'
 
 /**
- * Dashboard shell shared by every route in this group
+ * Dashboard shell of this group
  * @param {Object} props - Layout props
  * @param {ReactNode} props.children - Routed page content
  * @return {Promise<JSX.Element>} - App shell
@@ -40,7 +40,7 @@ import { MemberStatuses } from '@/utils/constants/hierarchy'
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
   const { session, access } = await requireUser()
 
-  // Members wait outside while the owner works
+  // Members wait outside while owner works
   const maintenance = await maintenanceFor(session.discordId)
   if (maintenance) {
     return (
@@ -57,7 +57,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     )
   }
 
-  // Nothing of the dashboard opens before the agreement is on record
+  // Dashboard waits for agreement
   if (needsHistoryConsent(session)) {
     return (
       <AuthShell title={CONSENT_COPY.title} subtitle={CONSENT_COPY.lead}>
@@ -66,7 +66,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     )
   }
 
-  // An account opened by a link waits for a responsable before the shell opens
+  // Link account waits for responsable
   if (session.status === MemberStatuses.Pending) {
     return (
       <AuthShell title={PENDING_ACCOUNT_COPY.title} subtitle={PENDING_ACCOUNT_COPY.lead}>
@@ -78,14 +78,14 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     )
   }
 
-  // The visit covers what the member's role and functions open, whatever the view on screen
+  // Visit covers role & function opens
   const closed = await readClosedFeatures(access.isSystem)
   const open = openRoutes(
     visibleNavGroups(NavigationViews.Moderation, session, access.can, (path) =>
       isPathOpenIn(closed, path)
     )
   )
-  // A hard load never runs a page whose feature is off, the gate covers soft navigation
+  // Hard load skips a feature-off page
   const hardPath = (await headers()).get(PATH_HEADER) ?? ''
   const isHeld = !isPathOpenIn(closed, hardPath)
 

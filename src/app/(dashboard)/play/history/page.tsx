@@ -3,15 +3,15 @@ import type { Metadata } from 'next'
 import AppLink from '@/components/elements/navigation/AppLink'
 import { PlayPageTitle } from '@/composites/play/hub/PlayPageTitle'
 import { PlaySignal } from '@/composites/play/hub/notices/PlaySignal'
-import { PlayHistory } from '@/composites/play/mobile/PlayHistory'
-import { PlayHistoryFilter } from '@/composites/play/mobile/PlayHistoryFilter'
+import { PlayHistory } from '@/composites/play/mobile/history/PlayHistory'
+import { PlayHistoryFilter } from '@/composites/play/mobile/history/PlayHistoryFilter'
 import { listPlayHistory } from '@/core/services/play'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_GAMES, PLAY_HISTORY_COPY, playGameOfSlug } from '@/declarations/play'
-import { PLAY_TOPICS } from '@/declarations/play/topics'
+import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
 import { PLAY_HISTORY, PLAY_PAGE } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: PLAY_HISTORY_COPY.title }
 
@@ -20,8 +20,8 @@ interface PlayHistoryPageProps {
 }
 
 /**
- * Games the player finished, filtered by game, paged by cursor
- * @param {PlayHistoryPageProps} props - Query with game and cursor
+ * Games the player finished
+ * @param {PlayHistoryPageProps} props - Query with game & cursor
  * @return {Promise<JSX.Element>} - History page
  */
 

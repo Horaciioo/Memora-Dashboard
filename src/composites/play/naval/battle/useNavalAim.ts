@@ -7,9 +7,9 @@ import type { OceanZone } from '@/composites/play/naval/ocean/paint/zone'
 import type { OceanCell } from '@/composites/play/naval/ocean/useOceanGestures'
 import { usePlayAct } from '@/core/hooks/data/play/usePlayAct'
 import { turnsOf, weaponOf, zoneOf } from '@/core/lib/play/naval/weapons'
-import type { NavalWeaponName } from '@/utils/constants/play'
+import type { NavalWeaponName } from '@/utils/constants/games/play'
 
-// Longest wait for the board pushed after a strike, in milliseconds
+// Longest board wait after strike
 const PUSH_WAIT_MS = 3000
 
 /**
@@ -21,7 +21,7 @@ interface NavalAimInput {
   sessionId: string
   rev: number
   size: number
-  // Target account, none when nothing can be fired at
+  // Target account
   target: string | null
   canFire: boolean
   // Weapon drawn for this turn
@@ -33,7 +33,7 @@ interface NavalAimInput {
 }
 
 /**
- * Pointer that hovers: a click fires at once
+ * Hover click fires at once
  * @return {boolean} - Mouse-like
  */
 
@@ -41,9 +41,9 @@ const isHoverPointer = (): boolean =>
   typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches
 
 /**
- * Weapon, orientation and aim of the viewer, with the keys and the fire
+ * Weapon
  * @param {NavalAimInput} input - Table state
- * @return {Object} - Aim and its handlers
+ * @return {Object} - Aim & its handlers
  */
 
 export const useNavalAim = ({
@@ -114,7 +114,7 @@ export const useNavalAim = ({
     onHover: (cell: OceanCell | null) => setHover(cell),
     onTap: (cell: OceanCell) => {
       if (!isOpen) return
-      // Mouse fires on click, a finger aims then confirms on the same square
+      // Mouse fires on click
       if (isHoverPointer() || (aim?.x === cell.x && aim.y === cell.y)) return void fire(cell)
       playNaval('tick', 0.5)
       setHeld({ ...cell, key: resetKey })

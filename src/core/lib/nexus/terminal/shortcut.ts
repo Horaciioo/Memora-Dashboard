@@ -1,10 +1,10 @@
 /**
  * Keys of a shortcut
  * @typedef {Object} Shortcut
- * @property {boolean} mod - Command on Mac, Control elsewhere
+ * @property {boolean} mod - Command on Mac
  * @property {boolean} shift - Shift held
  * @property {boolean} alt - Alt held
- * @property {string} key - Letter, lower case
+ * @property {string} key - Letter
  */
 
 export interface Shortcut {
@@ -15,7 +15,7 @@ export interface Shortcut {
 }
 
 /**
- * Keyboard event as the match sees it
+ * Keyboard event as match sees
  * @typedef {Object} KeyInput
  */
 

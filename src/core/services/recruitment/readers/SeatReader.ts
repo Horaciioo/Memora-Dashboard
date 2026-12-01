@@ -1,16 +1,16 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { FINISHED_RECRUITMENT_STATUSES } from '@/utils/constants/recruitment'
-import type { RecruitmentStatusName } from '@/utils/constants/recruitment'
+import { FINISHED_RECRUITMENT_STATUSES } from '@/utils/constants/organisation/recruitment'
+import type { RecruitmentStatusName } from '@/utils/constants/organisation/recruitment'
 
 /**
- * What a member holds in one recruitment session
+ * What member holds in recruitment
  * @typedef {Object} SeatState
- * @property {boolean} recruiting - Leads interviews and keeps the page
- * @property {boolean} observing - Sits in on interviews and keeps the page
- * @property {boolean} archived - Took part in an interview of a finished session, read only
- * @property {boolean} hidden - Archives deleted, nothing is held anymore
+ * @property {boolean} recruiting - Leads interviews & keeps the page
+ * @property {boolean} observing - Sits in interviews keeps page
+ * @property {boolean} archived - Took part in finished session interview
+ * @property {boolean} hidden - Archives deleted
  */
 
 export interface SeatState {
@@ -20,7 +20,7 @@ export interface SeatState {
   hidden: boolean
 }
 
-// Rows read before they settle into a state
+// Rows read before settling state
 interface SeatDraft {
   isFinished: boolean
   recruiter: 'on' | 'off' | null
@@ -38,7 +38,7 @@ interface SeatRow {
 }
 
 /**
- * Whether the page of a session stays open to a seat
+ * Whether session stays open to seat
  * @param {SeatDraft} draft - Rows read
  * @param {'recruiter' | 'observer'} key - Seat looked at
  * @param {number} ties - Interviews tied to the member
@@ -48,12 +48,12 @@ interface SeatRow {
 const holds = (draft: SeatDraft, key: 'recruiter' | 'observer', ties: number): boolean => {
   if (draft.hidden) return false
 
-  // A named seat decides, an interview alone opens the session until it ends
+  // A named seat decides
   return draft[key] ? draft[key] === 'on' : ties > 0 && !draft.isFinished
 }
 
 /**
- * Seats a member holds, session by session
+ * Seats a member holds
  * @param {string} accountId - Member
  * @param {string} [sessionId] - Narrows the read to one session
  * @return {Promise<Map<string, SeatState>>} - State by session identifier
@@ -128,7 +128,7 @@ export const readSeatStates = async (
 }
 
 /**
- * Sessions whose page a member keeps open
+ * Sessions page member keeps open
  * @param {string} accountId - Member
  * @return {Promise<string[]>} - Session identifiers
  */
@@ -142,7 +142,7 @@ export const readSeatSessionIds = async (accountId: string): Promise<string[]> =
 }
 
 /**
- * Members whose archives were deleted from a session
+ * Members with deleted session archives
  * @param {string} sessionId - Session identifier
  * @return {Promise<Map<string, 'recruiter' | 'observer'>>} - Seat kind by account
  */

@@ -45,7 +45,7 @@ const condition = (operator: Operator, column: ColumnInfo, raw: string) => {
 }
 
 /**
- * Turn champ,op,valeur into a Prisma condition
+ * Champ op value as Prisma condition
  * @param {string} raw - Typed filter
  * @param {Record<string, ColumnInfo>} columns - Readable columns
  * @return {Built} - Where clause or reason
@@ -69,7 +69,7 @@ export const buildWhere = (raw: string, columns: Record<string, ColumnInfo>): Bu
 }
 
 /**
- * Turn champ or champ:desc into an orderBy
+ * Champ as orderBy
  * @param {string} raw - Typed order
  * @param {string[]} readable - Readable columns
  * @return {Record<string, 'asc' | 'desc'> | null} - Order or null

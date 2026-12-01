@@ -18,7 +18,7 @@ const { panorama, light, sun } = GOLF_SCENE
 const clock = (): number => performance.now() / SECOND_MS
 
 /**
- * Camera high over the whole map, swaying and pushing in slowly unless still
+ * Camera high over the whole map
  * @param {Object} props - Framing
  * @param {Vector3} props.center - Middle of the map
  * @param {number} props.distance - Closest distance from the middle
@@ -43,7 +43,7 @@ const PanoramaCamera = ({
     }
     const seconds = isStill ? 0 : time.elapsedTime
     const yaw = panorama.yaw + Math.sin(seconds * panorama.swingSpeed) * panorama.swing
-    // Eased push-in, from far to close
+    // Eased push-in
     const left = isStill
       ? 0
       : Math.max(0, 1 - seconds / (panorama.seconds + panorama.fadeMs / SECOND_MS))
@@ -60,7 +60,7 @@ const PanoramaCamera = ({
 }
 
 /**
- * Every hole of a course laid out side by side, lit and framed from above
+ * Course holes side by side
  * @param {Object} props - Course
  * @param {string} props.course - Course key
  * @param {boolean} [props.isStill] - Fixed view
@@ -100,7 +100,7 @@ export const GolfPanoramaStage = ({
     }
   }, [meta.holes, holes])
   const distance = (reach * panorama.zoom) / Math.tan((panorama.fov * Math.PI) / 360)
-  // Flight starts where the sway would stand
+  // Flight starts where sway stands
   const start = useMemo(
     () =>
       new Vector3(

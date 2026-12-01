@@ -1,13 +1,13 @@
 'use client'
 
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { GOLF_BOARD_COPY } from '@/declarations/play/golf/copy'
 import { GOLF_BOARD } from '@/declarations/ui/variants'
 
 /**
- * Pink arch with a trophy over the winner's name
+ * Pink arch trophy winner
  * @param {Object} props - Winners
- * @param {string[]} props.names - Names, tied ones together
+ * @param {string[]} props.names - Names
  * @return {JSX.Element | null}
  */
 

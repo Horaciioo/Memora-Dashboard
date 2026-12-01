@@ -1,4 +1,4 @@
-/* Play surfaces: ink mixed into the panel, every skin and theme follows */
+/* Play surfaces with mixed ink */
 @utility bg-play-nest {
   background-color: color-mix(
     in srgb,
@@ -23,17 +23,17 @@
   );
 }
 
-/* Column and page ground, darker than the room */
+/* Column & page ground darker */
 @utility bg-play-shade {
   background-color: color-mix(in srgb, var(--play-night) 45%, transparent);
 }
 
-/* Veil under a dialog or an overlay */
+/* Veil under dialogs & overlays */
 @utility bg-play-veil {
   background-color: color-mix(in srgb, var(--play-night) 72%, transparent);
 }
 
-/* Raised card of a panel: ink mixed into the panel, tinted by the game when asked */
+/* Raised card with mixed ink */
 .play-raised {
   border-radius: var(--radius-lg);
   background: color-mix(
@@ -43,7 +43,7 @@
   );
 }
 
-/* Window over a hub: thick glass, lit rim, inner halo, no hairline box */
+/* Hub window thick glass */
 .play-pane {
   background:
     radial-gradient(120% 80% at 50% -10%, rgb(255 255 255 / 0.1), transparent 60%),
@@ -65,7 +65,7 @@
   }
 }
 
-/* Hub banner finish: a lit corner drifting slowly, vignette, film grain */
+/* Hub banner lit corner & grain */
 .play-finish-light {
   background: radial-gradient(
     60% 60% at var(--finish-x) var(--finish-y),

@@ -6,11 +6,11 @@ import { apiDelete, apiPatch, apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { feedbackTitle } from '@/declarations/ui/copy'
-import type { TrainingChapterView } from '@/types/academy'
-import type { FieldIssue, FormValues } from '@/types/forms'
+import type { TrainingChapterView } from '@/types/training/courses'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
 
 /**
- * Training content editor state and mutations
+ * Training content editor state & mutations
  * @typedef {Object} TrainingContentState
  * @property {TrainingChapterView[]} chapters - Chapters in display order
  * @property {boolean} isSaving - Mutation in flight
@@ -45,7 +45,7 @@ export interface TrainingContentState {
  * Drive the chapter
  * @param {string} trainingId - Training identifier
  * @param {TrainingChapterView[]} initialChapters - Chapters resolved server-side
- * @return {TrainingContentState} - State and mutations
+ * @return {TrainingContentState} - State & mutations
  */
 
 export const useTrainingContent = (
@@ -55,7 +55,7 @@ export const useTrainingContent = (
   const [chapters, setChapters] = useState(initialChapters)
   const { isSaving, issues, clearIssues, run } = useMutation()
 
-  // One mutation shape shared by every level: post or patch
+  // One mutation shape for every level
   const post = useCallback(
     async (path: string, values: FormValues, name?: string) => {
       const next = await run(

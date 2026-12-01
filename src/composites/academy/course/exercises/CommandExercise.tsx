@@ -3,7 +3,7 @@
 import { useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { ExerciseFrame } from '@/composites/academy/course/exercises/ExerciseFrame'
 import type { ExerciseViewProps } from '@/composites/academy/course/types'
 import { COURSE_COPY } from '@/declarations/academy/copy'
@@ -11,8 +11,7 @@ import type { ExerciseBlock } from '@/declarations/academy/curriculum/types'
 import { COURSE_EXERCISE } from '@/declarations/ui/variants'
 
 /**
- * Command exercise: the exact command to type, compared without case nor spaces, with a hint
- * on demand and the reason once checked
+ * Command exercise exact type
  * @param {ExerciseViewProps} props - Block
  * @return {JSX.Element}
  */

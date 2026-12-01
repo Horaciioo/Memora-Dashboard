@@ -1,6 +1,6 @@
 'use client'
 
-import { DotMark } from '@/components/elements/display/Dotted'
+import { DotMark } from '@/components/elements/display/text/Dotted'
 import { useId, useState } from 'react'
 
 import { linePath, niceCeiling } from '@/core/lib/ui/chartScale'
@@ -25,7 +25,7 @@ const WIDTH = 100
 const HEIGHT = 40
 
 /**
- * One line over time, filled underneath
+ * One line over time
  * @param {AreaPoint[]} points - Values left to right
  * @param {string} title - Spoken name
  * @param {string} unit - Value word
@@ -75,7 +75,7 @@ export const AreaChart = ({ points, title, unit, colour, axis }: AreaChartProps)
           preserveAspectRatio="none"
           aria-hidden="true"
         >
-          {/* The fill fades out as it falls */}
+          {/* Fill fades out falling */}
           <defs>
             <linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={colour} stopOpacity="0.38" />

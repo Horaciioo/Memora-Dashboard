@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { DIRECTION_MARKS } from '@/composites/play/brand/logo/directionMarks'
 import { PLAY_GAMES } from '@/declarations/play/games'
 import { PLAY_BRAND } from '@/declarations/ui/variants'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
 /**
@@ -14,7 +14,7 @@ import { cn } from '@/utils/classnames'
 
 const tint = (token: string) => ({ style: { fill: `var(${token})` } })
 
-// Pictogram of each logo key, drawn on a 64 grid
+// Pictogram of each logo key
 const MARKS: Record<string, ReactNode> = {
   playBomb: (
     <>
@@ -63,7 +63,7 @@ const MARKS: Record<string, ReactNode> = {
   ...DIRECTION_MARKS,
 }
 
-// Logos drawn bare, without their tile
+// Logos drawn bare
 const BARE = new Set([
   'playBaccalaureat',
   'playBomb',
@@ -98,7 +98,7 @@ export interface PlayGameLogoProps {
 
 /**
  * Logo tile of a game
- * @param {PlayGameLogoProps} props - Game, secrecy and size
+ * @param {PlayGameLogoProps} props - Game
  * @return {JSX.Element}
  */
 

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { ExerciseFrame } from '@/composites/academy/course/exercises/ExerciseFrame'
 import { JudgementChat } from '@/composites/academy/course/judgement/JudgementChat'
 import { JudgementFile } from '@/composites/academy/course/judgement/JudgementFile'
@@ -22,8 +22,7 @@ import { cn } from '@/utils/classnames'
 type Phase = 'watch' | 'inspect' | 'doubt' | 'reveal' | 'warn'
 
 /**
- * Case where the panel says one thing and the person another: the chat plays, the file and the
- * panel open, a second look is asked for, then the human answer is a warning typed and sent
+ * Panel & person disagree case
  * @param {ExerciseViewProps} props - Block
  * @return {JSX.Element}
  */
@@ -40,13 +39,13 @@ export const JudgementExercise = ({
   const actor = session?.displayName ?? COURSE_COPY.you
   const [step, setPhase] = useState<Phase>('watch')
   const talk = useChatReplay(block.chat.length, true, ACADEMY_SETTINGS.judgementLineMs)
-  // The file opens once the chat is played
+  // File opens after chat played
   const phase: Phase = step === 'watch' && !talk.playing ? 'inspect' : step
   const isSent = useRef(false)
   const isOpen = phase !== 'watch'
   const warn = useWarnSequence(phase === 'warn', block.warn.command)
 
-  // The case ends once the warning is kept
+  // Case ends once warning kept
   useEffect(() => {
     if (warn.stage < 4 || result || isSaving || isSent.current) return
     isSent.current = true
@@ -54,7 +53,7 @@ export const JudgementExercise = ({
     onCheck('done')
   }, [warn.stage, result, isSaving, onAnswer, onCheck])
 
-  // A first yes asks for a second look, anything else goes to the judgement
+  // First yes asks second look
   const answer = (isYes: boolean) => setPhase(isYes && phase === 'inspect' ? 'doubt' : 'reveal')
 
   const entering = (delay: number) => ({ '--delay': `${delay}ms` }) as React.CSSProperties

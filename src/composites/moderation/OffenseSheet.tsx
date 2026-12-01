@@ -11,15 +11,15 @@ import { OffenseLadderTab } from '@/composites/moderation/offense/OffenseLadderT
 import { OffenseProfile } from '@/composites/moderation/offense/OffenseProfile'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { SANCTION_DETECTION_COPY } from '@/declarations/sanctions/detection'
-import type { FormValues } from '@/types/forms'
-import type { LiveconLevelView } from '@/types/livecon'
+import type { FormValues } from '@/types/content/forms'
+import type { LiveconLevelView } from '@/types/live/livecon'
 import type {
   SanctionMeasureView,
   SanctionOffenseDetail,
   SanctionPanelView,
   SanctionRungInput,
-} from '@/types/sanctions'
-import type { SanctionGravityName } from '@/utils/constants/moderation'
+} from '@/types/live/sanctions'
+import type { SanctionGravityName } from '@/utils/constants/live/moderation'
 
 export interface OffenseSheetProps {
   offense: SanctionOffenseDetail
@@ -46,8 +46,7 @@ const TABS: TabItem[] = [
 ]
 
 /**
- * One offence opened in full: profile, ladder and detection in three tabs. A manager rewrites any
- * of it by clicking it, nothing carries an edit button
+ * Offence three tabs profile ladder
  * @param {OffenseSheetProps} props - Offence
  * @return {JSX.Element}
  */
@@ -66,7 +65,7 @@ export const OffenseSheet = ({
 }: OffenseSheetProps) => {
   const [tab, setTab] = useState('profile')
   const [levelId, setLevelId] = useState(startLevel.id)
-  // Livecon the sheet reads, any of them
+  // Livecon the sheet reads
   const level = levels.find((entry) => entry.id === levelId) ?? startLevel
 
   const saveField = (name: string) => (value: string) =>

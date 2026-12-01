@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { chaosIdle, playChaosLine } from '@/composites/play/ludo/chaosMotion'
-import type { LudoChaosMotion } from '@/composites/play/ludo/chaosMotion'
+import { chaosIdle, playChaosLine } from '@/composites/play/ludo/chaos/chaosMotion'
+import type { LudoChaosMotion } from '@/composites/play/ludo/chaos/chaosMotion'
 import { playLudoSound, playLudoTake, preloadLudoSounds } from '@/composites/play/ludo/sound'
 import {
   arrivalStep,
@@ -18,11 +18,11 @@ import {
   YARD_STEP,
 } from '@/core/lib/play/ludo'
 import type { LudoBoardState, LudoLineView } from '@/core/lib/play/ludo'
-import { useLudoPlayedStore } from '@/core/store/play/ludoPlayed'
+import { useLudoPlayedStore } from '@/core/store/play/games/ludoPlayed'
 import { LUDO_SETTINGS } from '@/declarations/play/ludo/settings'
 import { LUDO_MIX } from '@/declarations/play/ludo/sounds'
 
-// Pauses after a beat, in steps
+// Pauses after a beat
 const BEATS = { exit: 2, hit: 1.5, fly: 2.5, penalty: 3, finish: 4 }
 
 /**
@@ -36,7 +36,7 @@ export interface LudoWalker {
 }
 
 /**
- * Pawn being eaten: struck where it stood, then sent flying home
+ * Eaten pawn struck
  * @typedef {Object} LudoStrike
  */
 
@@ -67,25 +67,25 @@ export interface LudoMotion extends LudoChaosMotion {
   isBusy: boolean
   // Pawn landing on its square
   hop: { accountId: string; pawn: number; key: number } | null
-  // Pawn still on its way, not stopped yet
+  // Pawn still on its way
   walking: LudoWalker | null
   // Pawn being eaten
   strike: LudoStrike | null
-  // Last revision the screen has finished playing
+  // Last revision screen finished
   settledRev: number
 }
 
 /**
  * Last roll on the table
- * @param {LudoLineView[]} lines - Lines, newest first
- * @return {Object} - Faces and thrower
+ * @param {LudoLineView[]} lines - Lines
+ * @return {Object} - Faces & thrower
  */
 
 const lastRoll = (lines: LudoLineView[]) => {
   const roll = lines.find((line) => line.kind === 'ROLL')
   if (!roll) return { dice: null, rollerId: null, dice2: null, kept: null }
 
-  // A double throw adds a second die and a kept one
+  // Double throw adds a kept die
   const newer = lines.filter((line) => line.rev > roll.rev && line.accountId === roll.accountId)
   const pick = newer.find((line) => line.kind === 'PICK')
 
@@ -106,10 +106,10 @@ const lastRoll = (lines: LudoLineView[]) => {
 const wait = (ms: number): Promise<void> => new Promise((done) => window.setTimeout(done, ms))
 
 /**
- * Board played line by line: the die tumbles, pawns hop square by square, sounds on each beat
+ * Board played line by line
  * @param {LudoBoardState} board - Newest board
  * @param {string} viewerId - Player watching
- * @param {string} sessionId - Game, told how far the screen played
+ * @param {string} sessionId - Game
  * @return {LudoMotion} - Board on screen
  */
 
@@ -156,14 +156,14 @@ export const useLudoMotion = (
     })
   }, [])
 
-  // Every line of the queue, in order, a failing beat never freezes the table
+  // Every line of the queue
   const run = useCallback(async () => {
     isRunning.current = true
     setMotion((current) => ({ ...current, isBusy: true }))
     try {
       while (queue.current.length && isAlive.current) {
         const line = queue.current.shift()!
-        // Its feed line is told as its beat starts
+        // Feed line told as beat starts
         setPlayed(sessionId, line.rev)
         await playLine({
           line,
@@ -194,7 +194,7 @@ export const useLudoMotion = (
     }))
   }, [place, viewerId, sessionId, setPlayed])
 
-  // New board, its lines queued
+  // New board
   useEffect(() => {
     latest.current = board
     const fresh = linesSince(board.lines, shown.current)
@@ -227,7 +227,7 @@ export const useLudoMotion = (
     }
   }, [board, run, sessionId, setPlayed])
 
-  // Busy from the render that brings a newer board, not one effect later
+  // Busy from render of newer board
   return { ...motion, isBusy: motion.isBusy || board.rev > motion.settledRev }
 }
 
@@ -272,7 +272,7 @@ const playLine = async ({
   })
   if (isChaos) return
 
-  // Die tumbles, lands, maybe nothing to move
+  // Die tumbles
   if (line.kind === 'ROLL' && line.dice) {
     setMotion((current) => ({
       ...current,
@@ -293,7 +293,7 @@ const playLine = async ({
     return
   }
 
-  // Pawn out of its yard, or hopping square by square
+  // Pawn out of its yard
   if (line.kind === 'MOVE' && line.pawn !== null && line.from !== null && line.to !== null) {
     const { pawn, from, to } = line
     if (from <= YARD_STEP) {
@@ -338,7 +338,7 @@ const playLine = async ({
     return
   }
 
-  // Taken pawn struck where it stood, then sent flying home
+  // Taken pawn struck where it stood
   if (line.kind === 'CAPTURE' && line.victimId && line.pawn !== null && line.from !== null) {
     const strike = {
       accountId: line.victimId,
@@ -350,7 +350,7 @@ const playLine = async ({
     setMotion((current) => ({ ...current, strike: { ...strike, phase: 'hit' } }))
     playLudoSound(line.victimId === viewerId ? 'eaten' : 'eat')
     await wait(stepMs * BEATS.hit)
-    // A phantom's real pawn leaves the others' screens too
+    // Phantom pawn leaves other screens
     place(
       line.victimId,
       line.pawn,
@@ -362,7 +362,7 @@ const playLine = async ({
     return
   }
 
-  // Last pawn home, the run done
+  // Last pawn home
   if (line.kind === 'FINISH') {
     playLudoSound('finish')
     await wait(stepMs * BEATS.finish)

@@ -4,11 +4,11 @@ import { useEffect } from 'react'
 import type { RefObject } from 'react'
 
 /**
- * Close a floating surface on a pointer landing outside it
+ * Close floating surface on outside pointer
  * @param {boolean} active - Surface is open
  * @param {RefObject<HTMLElement | null> | RefObject<HTMLElement | null>[]} boundary - Elements the pointer may stay inside
  * @param {() => void} onDismiss - Close handler
- * @param {string} [keep] - Selector of portaled surfaces that never dismiss
+ * @param {string} [keep] - Selector of surfaces never dismissed
  * @return {void}
  */
 
@@ -25,7 +25,7 @@ export const useOutsideDismiss = (
       const target = event.target as Element
       const bounds = Array.isArray(boundary) ? boundary : [boundary]
       if (bounds.some((ref) => ref.current?.contains(target))) return
-      // Select panels lifted to the body never dismiss
+      // Select panels never dismiss
       if (target.closest?.('[data-floating-layer]')) return
       if (keep && target.closest?.(keep)) return
 

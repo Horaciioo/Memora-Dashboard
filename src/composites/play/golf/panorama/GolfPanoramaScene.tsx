@@ -8,7 +8,7 @@ import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 const { panorama } = GOLF_SCENE
 
 /**
- * Live panorama of one course, for the hub backdrop
+ * Live panorama of one course
  * @param {Object} props - Course
  * @param {string} props.course - Course key
  * @return {JSX.Element}

@@ -2,7 +2,7 @@ import { LUDO_LAYOUT, LUDO_SEATING, LUDO_VIEWER_CORNER } from '@/declarations/pl
 import type { LudoCell } from '@/declarations/play/ludo/board'
 
 /**
- * A board a game is played on
+ * Board a game is played on
  * @typedef {Object} LudoMap
  */
 
@@ -11,21 +11,21 @@ export interface LudoMap {
   corners: number
   // Cells per side of the drawing
   size: number
-  // Squares of one corner's quarter, and around the board
+  // Squares of one corner's quarter
   quarter: number
   length: number
-  // Steps on the track before the lane, and the step of a pawn at home
+  // Steps on track before lane
   lap: number
   goal: number
   // Star square after each start
   starOffset: number
   // Track square centres
   track: readonly LudoCell[]
-  // First corner's lane, yard spots and home pile, cell units
+  // First corner's lane
   lane: readonly LudoCell[]
   yardSpots: readonly LudoCell[]
   goalSpot: LudoCell
-  // Corners dealt for each table size, and the one the viewer is turned to
+  // Corners dealt for each table size
   seating: Record<number, readonly number[]>
   viewerCorner: number
   // Squares nobody is taken on
@@ -33,7 +33,7 @@ export interface LudoMap {
 }
 
 /**
- * Cell turned a quarter clockwise, whole cells
+ * Cell turned a quarter clockwise
  * @param {LudoCell} cell - Grid cell
  * @param {number} quarters - Quarter turns
  * @return {LudoCell} - Turned cell
@@ -48,7 +48,7 @@ const turnCell = ([row, column]: LudoCell, quarters: number): LudoCell => {
 }
 
 /**
- * Squares nobody is taken on, starts and stars
+ * Squares nobody is taken on
  * @param {number} corners - Colours
  * @param {number} quarter - Squares per quarter
  * @param {number} starOffset - Star square after a start
@@ -64,7 +64,7 @@ const safeOf = (corners: number, quarter: number, starOffset: number): Set<numbe
   )
 
 /**
- * Classic cross, four corners on an eleven cell grid
+ * Classic cross
  * @return {LudoMap} - Map
  */
 

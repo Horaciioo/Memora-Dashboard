@@ -31,7 +31,7 @@ export interface RateLimitPolicy {
 }
 
 /**
- * Build one policy from its declared default
+ * Build policy from default
  * @param {string} name - Policy name
  * @param {string} label - Display name
  * @param {RateLimitScope} scope - Counted identity
@@ -58,15 +58,24 @@ const RATE_LIMIT_MAP = {
   export: policy('export', 'Export', RATE_LIMIT_SCOPES.Account, DAY_SECONDS, 5),
   twoFactor: policy('twoFactor', 'Second factor', RATE_LIMIT_SCOPES.Account, 300, 10),
   lookup: policy('lookup', 'Account lookup', RATE_LIMIT_SCOPES.Address, 60, 30),
-  // A busy live calls for many gestures a minute
+  // Busy live gesture rate
   moderation: policy('moderation', 'Mod View gesture', RATE_LIMIT_SCOPES.Account, 60, 240),
   nexus: policy('nexus', 'Console command', RATE_LIMIT_SCOPES.Account, 60, 60),
   nexusWrite: policy('nexusWrite', 'Console change', RATE_LIMIT_SCOPES.Account, 60, 10),
   clientErrors: policy('clientErrors', 'Browser errors', RATE_LIMIT_SCOPES.Account, 60, 20),
-  // Strangers filing requests, counted per address
+  // Free tier budget of language model
+  mistralMember: policy(
+    'mistralMember',
+    'Memora model',
+    RATE_LIMIT_SCOPES.Account,
+    DAY_SECONDS,
+    20
+  ),
+  mistralTeam: policy('mistralTeam', 'Memora model', RATE_LIMIT_SCOPES.Account, DAY_SECONDS, 200),
+  // Strangers filing requests
   unbanSubmit: policy('unbanSubmit', 'Unban request', RATE_LIMIT_SCOPES.Address, HOUR_SECONDS, 5),
   unbanPublic: policy('unbanPublic', 'Unban page', RATE_LIMIT_SCOPES.Address, 60, 30),
-  // Autosave fires on every pause in typing
+  // Autosave on each typing pause
 } satisfies Record<string, RateLimitPolicy>
 
 /**
@@ -81,7 +90,7 @@ export const RATE_LIMIT_REGISTRY = createRegistry<keyof typeof RATE_LIMIT_MAP, R
 export type RateLimitName = keyof typeof RATE_LIMIT_MAP
 
 /**
- * Policy applied to a method when a route declares none
+ * Policy for a method without one
  * @type {Record<string, RateLimitName>}
  */
 

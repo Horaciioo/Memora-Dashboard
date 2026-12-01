@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { LegacyTrackView } from '@/composites/legacy/LegacyTrackView'
 import { readTrack } from '@/core/services/academy/legacy/LegacyService'
 import { requireUser } from '@/core/wrappers/requireUser'
 import { LEGACY_COPY } from '@/declarations/academy/legacy/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 interface LegacyTrackPageProps {
   params: Promise<{ id: string }>

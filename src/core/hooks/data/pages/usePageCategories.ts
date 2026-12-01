@@ -7,10 +7,10 @@ import { apiDelete, apiGet, apiPatch, apiPost, messageOf } from '@/core/lib/api/
 import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
-import type { PageCategoryView } from '@/types/pages'
+import type { PageCategoryView } from '@/types/content/pages'
 
 /**
- * Categories and their gestures
+ * Categories & their gestures
  * @typedef {Object} PageCategories
  * @property {PageCategoryView[]} categories - Categories in order
  */
@@ -26,7 +26,7 @@ export interface PageCategories {
 /**
  * Categories of the private rail
  * @param {boolean} [enabled] - Load at all
- * @return {PageCategories} - Categories and gestures
+ * @return {PageCategories} - Categories & gestures
  */
 
 export const usePageCategories = (enabled = true): PageCategories => {
@@ -38,7 +38,7 @@ export const usePageCategories = (enabled = true): PageCategories => {
     enabled,
   })
 
-  // Pages carry their category, both reload
+  // Pages carry their category
   const attempt = useCallback(
     async (action: () => Promise<unknown>): Promise<boolean> => {
       try {

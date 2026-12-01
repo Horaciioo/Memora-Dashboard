@@ -9,7 +9,7 @@ import { GOLF_SETUP_COPY } from '@/declarations/play/golf/copy'
 import { GOLF_POWER_KINDS, GOLF_POWERS } from '@/declarations/play/golf/powers'
 import { GOLF_SETUP } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { GolfPowerName } from '@/utils/constants/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 /**
  * Powers of one kind
@@ -38,10 +38,10 @@ const QuickActions = ({ actions }: { actions: { label: string; onClick: () => vo
 )
 
 /**
- * Powers the orbs may give, by kind, each one on or off
+ * Powers the orbs may give
  * @param {Object} props - Picker
  * @param {GolfPowerName[]} props.value - Powers on
- * @param {boolean} props.collisions - Balls meet, else collision powers are greyed
+ * @param {boolean} props.collisions - Balls meet
  * @param {(powers: GolfPowerName[]) => void} props.onChange - New pick
  * @return {JSX.Element}
  */

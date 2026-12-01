@@ -9,11 +9,11 @@ import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBre
 const BOTTOM_GAP = 16
 
 /**
- * Height that ends a box at the bottom of the window
+ * Height ending box at window bottom
  * @param {RefObject<HTMLElement | null>} ref - Box measured
  * @param {boolean} isActive - Fits only when asked
- * @param {boolean} isBleeding - Reaches the top of the page too
- * @return {{ height: number, bleed: number } | null} - Pixels, null while unknown
+ * @param {boolean} isBleeding - Reaches top of page too
+ * @return {{ height: number, bleed: number } | null} - Pixels
  */
 
 export const useFitHeight = (
@@ -32,7 +32,7 @@ export const useFitHeight = (
       return
     }
 
-    // Top of the box in the page, then what is left under it
+    // Top of box in page
     const measure = () => {
       const top = box.getBoundingClientRect().top + window.scrollY
       const bleed = isBleeding ? Math.round(top) : 0

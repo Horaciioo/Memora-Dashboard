@@ -1,7 +1,7 @@
 import type { ChatTopic } from '@/declarations/assistant/chat/types'
 
 /**
- * Serious subjects, they come before everything else
+ * Serious subjects
  * @type {ChatTopic[]}
  */
 

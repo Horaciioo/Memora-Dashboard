@@ -1,5 +1,5 @@
 /**
- * Kinds of decor a map lays in its band
+ * Decor kinds in a map band
  * @type {Record<string, string>}
  */
 
@@ -28,7 +28,7 @@ export const NavalDecorKinds = {
 export type NavalDecorKind = (typeof NavalDecorKinds)[keyof typeof NavalDecorKinds]
 
 /**
- * Sides and corners of a board
+ * Sides & corners of a board
  * @type {readonly string[]}
  */
 
@@ -46,7 +46,7 @@ export const NavalSides = [
 export type NavalSide = (typeof NavalSides)[number]
 
 /**
- * Slow growth of strong weapons over a game
+ * Slow growth of strong weapons
  * @typedef {Object} NavalRamp
  * @property {number} everyTurns - Turns between two steps
  * @property {number} step - Weight added per step
@@ -60,7 +60,7 @@ export interface NavalRamp {
 }
 
 /**
- * What the combat knows of a map
+ * Combat knowledge of a map
  * @typedef {Object} NavalTheatre
  * @property {number} size - Squares per side
  * @property {number[]} fleet - Ship lengths
@@ -81,8 +81,8 @@ export type NavalBand = Record<'north' | 'east' | 'south' | 'west', number>
 /**
  * One decor piece in the band
  * @typedef {Object} NavalDecor
- * @property {number} at - Place along the side, 0 to 1
- * @property {number} depth - Place across the band, 0 at the grid
+ * @property {number} at - Place along the side
+ * @property {number} depth - Place across the band
  * @property {number} scale - Size multiplier
  */
 
@@ -95,22 +95,22 @@ export interface NavalDecor {
 }
 
 /**
- * What the drawing knows of a map
+ * Drawing knowledge of a map
  * @typedef {Object} NavalMapLook
  */
 
 export interface NavalMapLook {
   band: NavalBand
-  // Light direction, x then y
+  // Light direction
   sun: [number, number]
   light: Record<string, string>
   water: Record<string, string>
   land: Record<string, string>
   decor: NavalDecor[]
   life: Record<string, number>
-  // Decor squares added around the sea in a game
+  // Decor squares round sea
   stage: number
-  // Thumbnail framing: squares shown, pull towards the first piece
+  // Thumbnail squares shown
   preview: { span: number; focus: number }
   // Fleet skin key
   fleet: string

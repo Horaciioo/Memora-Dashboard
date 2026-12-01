@@ -10,7 +10,7 @@ import { apiGet, apiPut } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { LIVE_FIELD_COPY, LIVE_COORDINATION_COPY } from '@/declarations/lives/copy'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
-import type { FieldDefinition, FieldOption, FormValues } from '@/types/forms'
+import type { FieldDefinition, FieldOption, FormValues } from '@/types/content/forms'
 import { QUERY_KEYS } from '@/core/lib/api/keys'
 
 export interface LiveCoordinatorsEditorProps {
@@ -20,7 +20,7 @@ export interface LiveCoordinatorsEditorProps {
 }
 
 /**
- * Drawer where the Responsables and above pick the Coordinators of an open live
+ * Drawer picks live coordinators
  * @param {string} liveId - Live
  * @param {boolean} open - Drawer is mounted
  * @param {() => void} onClose - Dismiss handler

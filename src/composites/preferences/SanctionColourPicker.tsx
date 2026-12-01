@@ -1,7 +1,7 @@
 'use client'
 
 import { useSanctionColoursStore } from '@/core/store/appearance/sanctionColours'
-import { COLOUR_SETTINGS } from '@/declarations/configurations/settings/forms'
+import { COLOUR_SETTINGS } from '@/declarations/configurations/settings/forms/colours'
 import { MODERATION_KINDS } from '@/declarations/lives/moderation'
 import {
   SANCTION_COLOUR_COPY,

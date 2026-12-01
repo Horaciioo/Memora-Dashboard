@@ -1,7 +1,7 @@
 /**
  * Sort rows by one column
  * @param {Record<string, unknown>[]} rows - Rows
- * @param {string | null} column - Column or null for the given order
+ * @param {string | null} column - Column or null for given order
  * @param {boolean} descending - Reverse order
  * @return {Record<string, unknown>[]} - Sorted copy
  */
@@ -28,7 +28,7 @@ export const sortRows = (
 }
 
 /**
- * Column names across rows, first seen first
+ * Column names across rows
  * @param {Record<string, unknown>[]} rows - Rows
  * @return {string[]} - Columns
  */

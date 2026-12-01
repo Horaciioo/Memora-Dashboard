@@ -1,11 +1,11 @@
 import { isArmed } from '@/core/lib/play/golf/powers/arming'
 import type { GolfEffect, GolfHazard } from '@/core/lib/play/golf/types'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfPowers } from '@/utils/constants/play'
-import type { GolfPowerName } from '@/utils/constants/play'
+import { GolfPowers } from '@/utils/constants/games/golf'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 /**
- * Effect running, not armed nor worn off
+ * Effect running
  * @param {GolfEffect | GolfHazard} effect - Effect
  * @param {number} at - Server ms
  * @return {boolean} - Running
@@ -18,7 +18,7 @@ export const isEffectActive = (effect: GolfEffect | GolfHazard, at: number): boo
   (!('lives' in effect) || effect.lives === undefined || effect.lives > 0)
 
 /**
- * Effect worth keeping, armed or running
+ * Effect worth keeping
  * @param {GolfEffect | GolfHazard} effect - Effect
  * @param {number} at - Server ms
  * @return {boolean} - Kept
@@ -53,7 +53,7 @@ export const ballScale = (powers: Set<GolfPowerName>): number => {
 }
 
 /**
- * Effects kept after a shot, one ghost shot spent
+ * Effects kept after a shot
  * @param {GolfEffect[]} effects - Effects
  * @param {number} at - Server ms
  * @return {GolfEffect[]} - Effects left
@@ -73,7 +73,7 @@ export const spendShot = (effects: GolfEffect[], at: number): GolfEffect[] =>
 export const BOUNCE_POWERS: GolfPowerName[] = [GolfPowers.BumperMan, GolfPowers.BoingBoing]
 
 /**
- * Bumper ball effects worn by its hits, all gone once holed
+ * Bumper effects worn by hits
  * @param {GolfEffect[]} effects - Effects
  * @param {number} hits - Balls sent back
  * @param {boolean} isHoled - Ball holed
@@ -94,7 +94,7 @@ export const wearBounces = (effects: GolfEffect[], hits: number, isHoled: boolea
 const SIZE_POWERS: GolfPowerName[] = [GolfPowers.Giant, GolfPowers.Mini, ...BOUNCE_POWERS]
 
 /**
- * Add an effect, replacing the same power or size
+ * Add an effect
  * @param {GolfEffect[]} effects - Effects
  * @param {GolfEffect} effect - New effect
  * @param {number} at - Server ms

@@ -7,29 +7,29 @@ import { FloatingAdd } from '@/composites/search/assistant/FloatingAdd'
 import { ASSISTANT_OFFERS, WORK_OFFERS } from '@/declarations/assistant/offers'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
-import { DataTable, type DataTableColumn } from '@/components/structures/data/DataTable'
-import { FilterBar, type FilterDefinition } from '@/components/structures/data/FilterBar'
+import { DataTable, type DataTableColumn } from '@/components/structures/data/lists/DataTable'
+import { FilterBar, type FilterDefinition } from '@/components/structures/data/lists/FilterBar'
 import { FormDrawer } from '@/components/structures/overlays/FormDrawer'
 import { WORK_SUBJECTS } from '@/declarations/ui/subjects'
 import {
   KanbanBoard,
   type BoardColumn,
   type BoardItem,
-} from '@/components/structures/data/KanbanBoard'
+} from '@/components/structures/data/lists/KanbanBoard'
 import { BoardSelection } from '@/composites/work/BoardSelection'
-import { PageOptions, type PageOption } from '@/components/structures/page/PageOptions'
+import { PageOptions, type PageOption } from '@/components/structures/page/header/PageOptions'
 import { Section } from '@/components/structures/page/Section'
 import { useBoard, type BoardEndpoints, type BoardEntity } from '@/core/hooks/data/work/useBoard'
 import { filledValues } from '@/core/lib/forms'
 import { useBoardSelection } from '@/core/hooks/interaction/state/useBoardSelection'
 import { BOARD_FILTER_COPY, SELECTION_COPY } from '@/declarations/work/copy'
 import { ACTION_COPY, PAGE_OPTIONS_COPY } from '@/declarations/ui/copy'
-import type { IllustrationName } from '@/declarations/ui/illustrations'
+import type { IllustrationName } from '@/declarations/ui/decor/illustrations'
 import type { MenuItem } from '@/managers/front-end'
-import type { FieldDefinition, FormValues } from '@/types/forms'
-import type { FormSubject } from '@/declarations/ui/copy/forms'
-import { WorkflowPhases } from '@/utils/constants/workflow'
-import type { WorkflowScopeName } from '@/utils/constants/workflow'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
+import type { FormSubject } from '@/declarations/ui/copy/forms/form'
+import { WorkflowPhases } from '@/utils/constants/organisation/workflow'
+import type { WorkflowScopeName } from '@/utils/constants/organisation/workflow'
 
 /**
  * Copy of one board surface
@@ -43,7 +43,7 @@ import type { WorkflowScopeName } from '@/utils/constants/workflow'
  * @property {string} filterDescription - Filtered empty supporting line
  * @property {string} deleteTitle - Confirmation headline
  * @property {string} deleteDescription - Confirmation supporting line
- * @property {string} missingStates - Line shown when no column exists yet
+ * @property {string} missingStates - Line shown when no column
  */
 
 export interface BoardCopy {
@@ -60,11 +60,11 @@ export interface BoardCopy {
 }
 
 export interface WorkBoardProps<T extends BoardItem> {
-  // Null for a board living outside the workflows, entity and subject then stand in
+  // Null for board outside workflows
   scope: WorkflowScopeName | null
   entity?: BoardEntity
   subject?: FormSubject
-  // Live result drawn beside the form fields
+  // Live result beside form fields
   aside?: { label: string; render: (values: FormValues) => ReactNode }
   endpoints: BoardEndpoints
   initialCards: T[]
@@ -80,30 +80,30 @@ export interface WorkBoardProps<T extends BoardItem> {
   valuesOf: (card: T) => FormValues
   labelOf: (card: T) => string
   onOpen?: (card: T) => void
-  // Cards without a page of their own open their edit form on click
+  // Pageless card opens edit form
   hasPage?: (card: T) => boolean
   extraMenu?: (card: T) => MenuItem[]
   canCreate: boolean
   canUpdate: boolean
   canDelete: boolean
   tintByColumn?: boolean
-  // Page options drawn after the view and the finished switch
+  // Page options after view & switch
   extraOptions?: PageOption[]
-  // Columns folded away on top of the finished ones
+  // Folded columns above finished ones
   hiddenColumns?: string[]
-  // Cards the member may edit, move and drop, all by default
+  // Cards the member may edit
   isEditable?: (card: T) => boolean
   isRemovable?: (card: T) => boolean
-  // Extra line on the confirmation of a card that takes other things down with it
+  // Extra line on card confirmation
   deleteNote?: (card: T) => string | null
   // Filters set when the board opens
   initialFilters?: Record<string, string>
 }
 
-// Time a done column takes to fold away, matches the board-column animations
+// Time done column takes to fold
 const DONE_COLUMN_MS = 520
 
-// Two ways of reading the same cards
+// Two ways to read same cards
 const VIEWS = [
   { value: 'board', label: BOARD_FILTER_COPY.board },
   { value: 'list', label: BOARD_FILTER_COPY.list },
@@ -111,15 +111,15 @@ const VIEWS = [
 
 /**
  * Board surface shared by projects
- * @param {WorkflowScopeName | null} scope - Board scope, null outside the workflows
- * @param {BoardEntity} [entity] - Toast label when there is no scope
- * @param {FormSubject} [subject] - Drawer subject when there is no scope
+ * @param {WorkflowScopeName | null} scope - Board scope
+ * @param {BoardEntity} [entity] - Toast label without scope
+ * @param {FormSubject} [subject] - Drawer subject without scope
  * @param {{ label: string, render: (values: FormValues) => ReactNode }} [aside] - Live result beside the fields
  * @param {BoardEndpoints} endpoints - Paths of the resource
  * @param {T[]} initialCards - Cards resolved server-side
  * @param {BoardColumn[]} columns - Columns in display order
  * @param {FieldDefinition[]} fields - Field declarations of the form
- * @param {string} columnField - Field carrying the column on the form
+ * @param {string} columnField - Field with column on form
  * @param {BoardCopy} copy - Copy of the surface
  * @param {IllustrationName} figure - Empty state figure
  * @param {(card: T) => ReactNode} renderCard - Card renderer
@@ -128,18 +128,18 @@ const VIEWS = [
  * @param {(card: T, search: string, filters: Record<string, string>) => boolean} matches - Filter predicate
  * @param {(card: T) => FormValues} valuesOf - Values feeding the edit form
  * @param {(card: T) => string} labelOf - Display label of a card
- * @param {(card: T) => void} [onOpen] - Called on click and on Enter
- * @param {(card: T) => boolean} [hasPage] - Card leads to a page, edit form otherwise
+ * @param {(card: T) => void} [onOpen] - Called on click & on Enter
+ * @param {(card: T) => boolean} [hasPage] - Card leads to a page
  * @param {(card: T) => MenuItem[]} [extraMenu] - Extra right click entries
  * @param {boolean} canCreate - Member may add a card
  * @param {boolean} canUpdate - Member may edit a card
  * @param {boolean} canDelete - Member may drop a card
- * @param {boolean} [tintByColumn] - Washes the board in the column accents
- * @param {PageOption[]} [extraOptions] - Page options added to the view and finished ones
+ * @param {boolean} [tintByColumn] - Washes board in column accents
+ * @param {PageOption[]} [extraOptions] - Extra page options
  * @param {string[]} [hiddenColumns] - Columns folded away
- * @param {(card: T) => boolean} [isEditable] - Cards the member may edit, move and drop
+ * @param {(card: T) => boolean} [isEditable] - Cards member may edit
  * @param {(card: T) => boolean} [isRemovable] - Cards that may be dropped
- * @param {(card: T) => string | null} [deleteNote] - Warning added to the confirmation of a card
+ * @param {(card: T) => string | null} [deleteNote] - Warning on card confirmation
  * @param {Record<string, string>} [initialFilters] - Filters set when the board opens
  * @return {JSX.Element}
  */
@@ -188,9 +188,9 @@ export const WorkBoard = <T extends BoardItem>({
   const isFiltered =
     search.trim().length > 0 || Object.values(filterValues).some((value) => value.length > 0)
 
-  // Finished work stays out until the page options ask for it
+  // Finished work out until asked
   const [showDone, setShowDone] = useState(false)
-  // Done columns stay drawn while they fold away
+  // Done columns drawn while folding
   const [doneMounted, setDoneMounted] = useState(false)
   const foldTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -216,7 +216,7 @@ export const WorkBoard = <T extends BoardItem>({
           (column) =>
             !hiddenColumns.includes(column.id) && (doneMounted || !doneColumnIds.has(column.id))
         )
-        // A revealed column grows in and a folded one shrinks away rather than popping
+        // Revealed column grows in
         .map((column) =>
           doneColumnIds.has(column.id)
             ? { ...column, entering: showDone, leaving: !showDone }
@@ -253,7 +253,7 @@ export const WorkBoard = <T extends BoardItem>({
     return done
   }
 
-  // The system keeps some cards, they are skipped
+  // The system keeps some cards
   const removable = selected.filter((card) => isRemovable?.(card) ?? true)
 
   const deleteSelection = async () => {
@@ -261,7 +261,7 @@ export const WorkBoard = <T extends BoardItem>({
     selection.clear()
   }
 
-  // A card resting in a done column is finished work
+  // Done column card is finished
   const hasContent = useMemo(
     () =>
       board.cards.some(
@@ -309,7 +309,7 @@ export const WorkBoard = <T extends BoardItem>({
 
   const canEdit = (card: T): boolean => canUpdate && (isEditable?.(card) ?? true)
 
-  // A card without a page opens its form, so a click always leads somewhere
+  // Card without page opens its form
   const openCard = (card: T) => {
     if (onOpen && (hasPage?.(card) ?? true)) return onOpen(card)
     if (!canEdit(card)) return
@@ -368,7 +368,7 @@ export const WorkBoard = <T extends BoardItem>({
       : []),
   ]
 
-  // The drawn figure and the dashed creation rows are alternatives
+  // Drawn figure & creation rows alternate
   const showEmptyState =
     columns.length === 0 || (isFiltered ? visibleCards.length === 0 : !hasContent)
 

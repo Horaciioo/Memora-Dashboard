@@ -5,11 +5,11 @@ import {
   ConcordatOfferKinds,
   ConcordatTargetActions,
   ConcordatTies,
-} from '@/utils/constants/concordat'
-import type { ConcordatTargetAction, ConcordatTieKind } from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
+import type { ConcordatTargetAction, ConcordatTieKind } from '@/utils/constants/games/concordat'
 
 /**
- * Tie between two nations, hostile when none is written
+ * Tie between two nations
  * @param {ConcordatTieRow[]} ties - Ties
  * @param {number} first - Nation
  * @param {number} second - Nation
@@ -27,7 +27,7 @@ export const tieOfRows = (
   return ties.find((tie) => tie.a === low && tie.b === high)?.kind ?? ConcordatTies.Hostile
 }
 
-// Gestures per tie, the first is the main one
+// Gestures per tie
 const ACTIONS: Record<ConcordatTieKind, ConcordatTargetAction[]> = {
   [ConcordatTies.Hostile]: [ConcordatTargetActions.Attack, ConcordatTargetActions.Alliance],
   [ConcordatTies.Alliance]: [
@@ -57,8 +57,8 @@ export const actionsFor = (tie: ConcordatTieKind, isEmbargoed = false): Concorda
  * @param {ConcordatTargetAction} action - Gesture
  * @param {number} target - Nation
  * @param {number} percent - Share of troops
- * @param {number} [tile] - Tile clicked, used for a landing
- * @param {number} [gold] - Gold held, the share of a donation
+ * @param {number} [tile] - Tile clicked
+ * @param {number} [gold] - Gold held
  * @return {Record<string, unknown>} - Body
  */
 

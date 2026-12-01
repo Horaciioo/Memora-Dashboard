@@ -13,13 +13,13 @@ export interface UnbanLinkBarProps {
   creatorName: string
 }
 
-// Origin is only known in the browser, nothing to watch
+// Origin known only in browser
 const noWatch = () => () => {}
 const browserOrigin = () => window.location.origin
 const serverOrigin = () => ''
 
 /**
- * Permanent public link of the creator in view, written out in full and copied in one tap
+ * Creator public link
  * @param {string} creatorName - Creator named by the link
  * @return {JSX.Element | null}
  */

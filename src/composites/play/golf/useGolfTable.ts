@@ -5,17 +5,17 @@ import { useEffect, useRef, useState } from 'react'
 import { createRig, teeYaw } from '@/composites/play/golf/scene/camera/rig'
 import { createMotion, syncShots } from '@/core/lib/play/golf'
 import type { GolfBoardState, GolfHole } from '@/core/lib/play/golf'
-import { GolfPhases } from '@/utils/constants/play'
-import type { GolfPhaseName, GolfPowerName } from '@/utils/constants/play'
+import { GolfPhases } from '@/utils/constants/games/golf'
+import type { GolfPhaseName, GolfPowerName } from '@/utils/constants/games/play'
 
 /**
- * Screen state of a golf table: replays, camera, view and placement, reset at each hole
+ * Golf table screen state
  * @param {Object} input - Table
  * @param {GolfBoardState} input.board - Board
  * @param {GolfHole} input.hole - Hole
  * @param {GolfPhaseName} input.phase - Stage
  * @param {string} input.viewerId - Screen owner
- * @return {Object} - Motion, rig and view state
+ * @return {Object} - Motion
  */
 
 export const useGolfTable = ({
@@ -34,12 +34,12 @@ export const useGolfTable = ({
   const rigRef = useRef(seed.rig)
   const [shownHole, setShownHole] = useState(hole)
   const [isOverview, setOverview] = useState(phase === GolfPhases.Countdown)
-  // Power waiting for a spot, with its slot in hand
+  // Power waiting for a spot
   const [placing, setPlacing] = useState<{ power: GolfPowerName; slot: number } | null>(null)
   const [isStatsOpen, setStatsOpen] = useState(false)
   const [isFree, setFreeState] = useState(false)
 
-  // A new hole drops the view and the placement
+  // New hole drops view & placement
   if (shownHole !== hole) {
     setShownHole(hole)
     setOverview(false)
@@ -65,7 +65,7 @@ export const useGolfTable = ({
     motionRef.current.tracks.clear()
   }, [hole])
 
-  // Whole hole shown before the start, then down to the tee
+  // Whole hole shown before the start
   useEffect(() => {
     rigRef.current.isOverview = phase === GolfPhases.Countdown
   }, [phase])
@@ -79,7 +79,7 @@ export const useGolfTable = ({
     isStatsOpen,
     setStatsOpen,
     isFree,
-    // Spectators fly anywhere or follow a player
+    // Spectators fly or follow player
     setFree: (on: boolean) => {
       rigRef.current.isFree = on
       rigRef.current.free.move.set(0, 0, 0)

@@ -7,10 +7,10 @@ import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { SANCTION_COPY } from '@/declarations/sanctions/copy'
 import { SANCTION_DETECTION_COPY } from '@/declarations/sanctions/detection'
 import { SANCTION_GRAVITY_REGISTRY } from '@/declarations/sanctions/registries'
-import { ICONS } from '@/declarations/ui/icons'
-import { accentPaint, accentVars } from '@/declarations/ui/theme'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import { accentPaint, accentVars } from '@/declarations/ui/theme/accents'
 import { SANCTION_PANEL } from '@/declarations/ui/variants'
-import type { SanctionOffenseCard } from '@/types/sanctions'
+import type { SanctionOffenseCard } from '@/types/live/sanctions'
 import { cn } from '@/utils/classnames'
 
 export interface OffenseBoxProps {
@@ -22,7 +22,7 @@ export interface OffenseBoxProps {
 }
 
 /**
- * First step of the ladder and a quiet note when nothing detects the offence
+ * Ladder first step quiet note
  * @param {Object} props - Offence
  * @param {SanctionOffenseCard} props.offense - Offence
  * @return {JSX.Element}
@@ -101,7 +101,7 @@ export const OffenseBox = ({ offense, canManage, onOpen, onRename, onRemove }: O
     setRenaming(false)
   }
 
-  // A box being renamed holds a field
+  // Box being renamed holds a field
   if (renaming) {
     return (
       <div className={SANCTION_PANEL.card} style={accentVars(gravity.accent)}>

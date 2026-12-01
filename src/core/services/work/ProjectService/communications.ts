@@ -10,12 +10,12 @@ import {
   COMMUNICATION_STATUSES,
 } from '@/declarations/work/announcements'
 import { PROJECT_FIELD_COPY } from '@/declarations/work/copy'
-import type { FieldDefinition, FieldOption, FormValues } from '@/types/forms'
-import type { CommunicationEntry } from '@/types/work'
+import type { FieldDefinition, FieldOption, FormValues } from '@/types/content/forms'
+import type { CommunicationEntry } from '@/types/organisation/work'
 import type { CommunicationStatus, Prisma } from '@prisma/client'
 
 /**
- * Map a communication row to its display shape
+ * Map communication row to display
  * @param {Prisma.CommunicationGetPayload<{ include: { author: true, platform: true } }>} row - Communication row
  * @return {CommunicationEntry} - Announcement
  */
@@ -106,7 +106,7 @@ export const communicationFields = async (
 }
 
 /**
- * Fields an announcement form writes, shared by every surface
+ * Fields an announcement form writes
  * @param {FormValues} values - Parsed body
  * @return {Pick<Prisma.CommunicationUncheckedCreateInput, 'title' | 'body' | 'platformId' | 'status' | 'publishedAt'>} - Row data
  */
@@ -121,14 +121,14 @@ export const communicationData = (values: FormValues) => {
     body: readText(values, 'body') ?? '',
     platformId: readText(values, 'platformId'),
     status,
-    // Published today unless a date says otherwise
+    // Published today unless date says otherwise
     publishedAt: readDate(values, 'publishedAt') ?? (status === 'PUBLISHED' ? new Date() : null),
   }
 }
 
 /**
- * Write an announcement, on a project or on its own
- * @param {string | null} projectId - Project identifier, null when free
+ * Write an announcement
+ * @param {string | null} projectId - Project identifier
  * @param {string} authorId - Author identifier
  * @param {FormValues} values - Parsed body
  * @param {AccessScope} scope - Creator perimeter
@@ -140,7 +140,7 @@ export const addCommunication = async (
   authorId: string,
   values: FormValues
 ): Promise<CommunicationEntry> => {
-  // Announcements keep their own order inside the project
+  // Announcements keep order in project
   const last = await prisma.communication.aggregate({
     where: { projectId },
     _max: { position: true },
@@ -196,7 +196,7 @@ export const updateCommunication = async (
 }
 
 /**
- * Read who wrote an announcement and where
+ * Read who wrote an announcement & where
  * @param {string} id - Announcement identifier
  * @return {Promise<{ projectId: string | null, authorId: string | null }>} - Ownership
  */

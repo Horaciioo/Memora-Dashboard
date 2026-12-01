@@ -14,11 +14,11 @@ import type {
   SanctionOffenseDetail,
   SanctionRungInput,
   SanctionRungView,
-} from '@/types/sanctions'
-import { fillCommand, writeDuration } from '@/utils/format/sanctions'
+} from '@/types/live/sanctions'
+import { fillCommand, writeDuration } from '@/utils/format/domains/sanctions'
 
 /**
- * Commands of one step on the surface of its panel
+ * Step commands on panel
  * @param {Object} props - Step
  * @return {JSX.Element | null}
  */
@@ -80,7 +80,7 @@ const RungCommands = ({
 }
 
 /**
- * Handlers turning the staircase into its own editor
+ * Staircase editor handlers
  * @typedef {Object} LadderEdit
  * @property {SanctionMeasureView[]} measures - Measures a step picks from
  * @property {(steps: SanctionRungInput[]) => Promise<boolean>} onSave - Persists the whole ladder
@@ -95,8 +95,8 @@ const toSteps = (rungs: SanctionRungView[]): SanctionRungInput[] =>
   rungs.map((rung) => ({ condition: rung.condition, measureIds: rung.measures.map((m) => m.id) }))
 
 /**
- * One step of the staircase, read as is and edited where it stands
- * @param {Object} props - Step, its place and editing handlers
+ * One step of the staircase
+ * @param {Object} props - Step
  * @return {JSX.Element}
  */
 
@@ -160,8 +160,8 @@ const Rung = ({
 }
 
 /**
- * The ladder of one level as a staircase
- * @param {Object} props - Steps, their offence and, when editable, the handlers
+ * Level ladder staircase
+ * @param {Object} props - Steps
  * @return {JSX.Element}
  */
 

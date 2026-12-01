@@ -8,7 +8,7 @@ import { FILE_COPY } from '@/declarations/ui/copy'
 import { FILE_SETTINGS } from '@/declarations/configurations/settings'
 import { FILE_INPUT_STYLES } from '@/declarations/ui/variants'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
-import type { StorageBucket } from '@/types/storage'
+import type { StorageBucket } from '@/types/system/storage'
 import { cn } from '@/utils/classnames'
 
 export interface FileInputProps {
@@ -50,7 +50,7 @@ export const FileInput = ({ id, value, bucket, disabled, invalid, onChange }: Fi
       notifyError(error)
     } finally {
       setUploading(false)
-      // Picking the very same file again still fires a change
+      // Same file again still fires change
       if (inputRef.current) inputRef.current.value = ''
     }
   }

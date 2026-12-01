@@ -1,11 +1,11 @@
 import { readDate, readFlag, readList, readText } from '@/core/lib/forms/values'
 import { parseAudience, audienceYoutuberId } from '@/core/services/calendar/audience'
-import type { FormValues } from '@/types/forms'
-import { CalendarKinds, EventVisibilities } from '@/utils/constants/workflow'
-import type { CalendarKindName } from '@/utils/constants/workflow'
+import type { FormValues } from '@/types/content/forms'
+import { CalendarKinds, EventVisibilities } from '@/utils/constants/organisation/calendar'
+import type { CalendarKindName } from '@/utils/constants/organisation/workflow'
 
 /**
- * Turn parsed values into an entry payload
+ * Parsed values as entry payload
  * @param {FormValues} values - Parsed body
  * @return {object} - Database payload
  */
@@ -20,7 +20,7 @@ export const toEntryData = (values: FormValues) => ({
   ...parseAudience(values),
   startsAt: readDate(values, 'startsAt') ?? new Date(),
   endsAt: readDate(values, 'endsAt'),
-  // Zones and periods span whole days
+  // Zones & periods span whole days
   allDay:
     readFlag(values, 'allDay') ||
     [CalendarKinds.Zone, CalendarKinds.Period].some((kind) => kind === readText(values, 'kind')),

@@ -9,8 +9,8 @@ import {
   toTag,
   YOUTUBERS_INCLUDE,
 } from '@/core/services/work/shared'
-import type { TaskSummary } from '@/types/work'
-import { WorkflowPhases } from '@/utils/constants/workflow'
+import type { TaskSummary } from '@/types/organisation/tasks'
+import { WorkflowPhases } from '@/utils/constants/organisation/workflow'
 import type { Prisma } from '@prisma/client'
 
 // Relations every task card needs
@@ -26,7 +26,7 @@ export const TASK_INCLUDE = {
 type TaskRow = Prisma.TaskGetPayload<{ include: typeof TASK_INCLUDE }>
 
 /**
- * Map a task row to its card shape
+ * Map task row to card shape
  * @param {TaskRow} row - Task row with its references
  * @return {TaskSummary} - Board card
  */

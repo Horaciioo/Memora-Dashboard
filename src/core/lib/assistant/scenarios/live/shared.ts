@@ -1,20 +1,20 @@
 import { apiGet } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { LIVE_PLATFORM_REGISTRY } from '@/declarations/lives/registries'
-import type { LivePlanning, LiveView } from '@/types/lives'
-import type { LivePlatformName } from '@/utils/constants/lives'
-import { LiveStatuses } from '@/utils/constants/lives'
+import type { LivePlanning, LiveView } from '@/types/live/lives'
+import type { LivePlatformName } from '@/utils/constants/live/lives'
+import { LiveStatuses } from '@/utils/constants/live/lives'
 
 /**
- * Platforms and creators a live can be planned on
- * @return {Promise<LivePlanning>} - Models and creators
+ * Platforms & creators for live
+ * @return {Promise<LivePlanning>} - Models & creators
  */
 
 export const readPlanning = (): Promise<LivePlanning> =>
   apiGet<LivePlanning>(API_ROUTES.livePlanning)
 
 /**
- * Lives announced and not started
+ * Lives announced & not started
  * @return {Promise<LiveView[]>} - Soonest first
  */
 
@@ -33,7 +33,7 @@ export const platformName = (platform: string): string =>
   LIVE_PLATFORM_REGISTRY.label(platform as LivePlatformName)
 
 /**
- * Moment in words, read as written
+ * Moment in words
  * @param {string} moment - Wall clock "YYYY-MM-DDTHH:mm" or ISO moment
  * @return {string} - Spoken moment
  */

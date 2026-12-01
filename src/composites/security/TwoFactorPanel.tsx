@@ -18,7 +18,7 @@ export interface TwoFactorPanelProps {
 
 /**
  * Second factor form
- * @param {'enrol' | 'unlock'} mode - Whether a factor is being posed or spent
+ * @param {'enrol' | 'unlock'} mode - Factor posed or spent
  * @param {() => void} [onDone] - Called once the code lands
  * @return {JSX.Element}
  */
@@ -39,7 +39,7 @@ export const TwoFactorPanel = ({ mode, onDone }: TwoFactorPanelProps) => {
     onDone?.()
   }
 
-  // Nothing to type against until an enrolment has been opened
+  // Nothing typed until enrolment open
   if (isEnrolling && !enrolment) {
     return (
       <EmptyState
@@ -67,7 +67,7 @@ export const TwoFactorPanel = ({ mode, onDone }: TwoFactorPanelProps) => {
         <div className={TWO_FACTOR_BLOCK.layout}>
           <div
             className={TWO_FACTOR_BLOCK.qr}
-            // The QR is an inline SVG built server-side from the otpauth URI
+            // QR inline SVG from URI
             dangerouslySetInnerHTML={{ __html: enrolment.qrCode }}
           />
           <div className={TWO_FACTOR_BLOCK.aside}>

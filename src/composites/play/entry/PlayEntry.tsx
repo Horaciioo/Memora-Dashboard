@@ -5,13 +5,13 @@ import type { CSSProperties } from 'react'
 import { usePathname } from 'next/navigation'
 
 import { buildEntryPixels, pixelMotion } from '@/composites/play/entry/entryPixels'
-import { PLAY_ENTRY, PLAY_ENTRY_BAR, PLAY_ENTRY_TIMING } from '@/declarations/play/entry'
+import { PLAY_ENTRY, PLAY_ENTRY_BAR, PLAY_ENTRY_TIMING } from '@/declarations/play/endgame/entry'
 
 // Entering Play from anywhere else
 const PLAY_PREFIX = '/play'
 
 /**
- * Arcade entry: the square logo drops in block by block, a bar fills, the blocks pop away
+ * Arcade logo drops in blocks
  * @return {JSX.Element | null}
  */
 

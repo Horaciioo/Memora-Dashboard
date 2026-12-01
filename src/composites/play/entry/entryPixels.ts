@@ -1,6 +1,6 @@
-import { pixelWordRows } from '@/core/lib/play/pixelWord'
-import { PLAY_ENTRY_STAGGER as STAGGER, PLAY_ENTRY_WORD } from '@/declarations/play/entry'
-import { PIXEL_BRAIN } from '@/declarations/play/pixelArt'
+import { pixelWordRows } from '@/core/lib/play/words/pixelWord'
+import { PLAY_ENTRY_STAGGER as STAGGER, PLAY_ENTRY_WORD } from '@/declarations/play/endgame/entry'
+import { PIXEL_BRAIN } from '@/declarations/play/art/pixelArt'
 
 // One square of the logo
 export type EntryPixel = { x: number; y: number; tone: 'brain' | 'word'; shade: number }
@@ -9,8 +9,8 @@ const BRAIN_BANDS = 4
 const WORD_GAP = 2
 
 /**
- * Squares of the Memora brain with the word under it
- * @return {{ pixels: EntryPixel[], cols: number, rows: number }} - Squares and grid size
+ * Memora brain squares & word
+ * @return {{ pixels: EntryPixel[], cols: number, rows: number }} - Squares & grid size
  */
 
 export const buildEntryPixels = () => {
@@ -44,7 +44,7 @@ export const buildEntryPixels = () => {
 }
 
 /**
- * Delays and flight of one square, scattered from its place
+ * Delays & flight of one square
  * @param {number} x - Column
  * @param {number} y - Row
  * @return {Record<string, number | string>} - Custom properties of the square

@@ -1,12 +1,12 @@
 import { forbidden, invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { decideTrack, readTrack } from '@/core/services/academy/legacy/LegacyService'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import { LegacyStatuses } from '@/utils/constants/hierarchy'
-import type { LegacyStatusName } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
+import { LegacyStatuses } from '@/utils/constants/training/legacy'
+import type { LegacyStatusName } from '@/utils/constants/access/hierarchy'
+import { Permissions } from '@/utils/constants/access/permissions'
 
-// Outcomes a running track can be closed on
+// Outcomes a running track closes on
 const DECISIONS: LegacyStatusName[] = [
   LegacyStatuses.Passed,
   LegacyStatuses.Failed,
@@ -23,7 +23,7 @@ export const PATCH = createProtectedRoute({
   permission: Permissions.LegacyManage,
   descriptor: { summary: 'Decide a Legacy track', tags: ['legacy'] },
   handler: async ({ params, raw, session, access }) => {
-    // The role change is an administrator's call
+    // Role change is an admin call
     if (!access.isAdmin) throw forbidden()
 
     const decision = typeof raw.decision === 'string' ? raw.decision : ''

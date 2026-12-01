@@ -6,7 +6,7 @@ import { Input } from '@/components/elements/forms/inputs/Input'
 import { Dialog } from '@/components/structures/overlays/Dialog'
 import { ACCESS_COPY } from '@/declarations/access/copy'
 import { COLOUR_FIELD_STYLES, EMOJI_DIALOG_STYLES } from '@/declarations/ui/variants'
-import { ICON_NAMES, ICONS } from '@/declarations/ui/icons'
+import { ICON_NAMES, ICONS } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
 
 export interface IconPickerProps {

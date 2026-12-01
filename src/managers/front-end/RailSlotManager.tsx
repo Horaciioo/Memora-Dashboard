@@ -10,7 +10,7 @@ import type { ReactNode } from 'react'
  * @property {(node: HTMLElement | null) => void} setSlot - Slot ref callback
  * @property {boolean} isClaimed - A page holds the rail
  * @property {() => () => void} claim - Take the rail
- * @property {boolean} isBare - A page wants no rail at all
+ * @property {boolean} isBare - Page wants no rail
  * @property {() => () => void} claimBare - Drop the rail
  */
 

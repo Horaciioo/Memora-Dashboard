@@ -5,8 +5,8 @@ import { create } from 'zustand'
 /**
  * Play gestures waiting on the server
  * @typedef {Object} PlayBusyStore
- * @property {string[]} labels - Running gestures, latest last
- * @property {(label: string) => () => void} begin - Start one, returns its end
+ * @property {string[]} labels - Running gestures
+ * @property {(label: string) => () => void} begin - Start one & return its end
  */
 
 interface PlayBusyStore {

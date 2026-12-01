@@ -22,7 +22,7 @@ export interface InlineAreaProps {
  * @param {string} placeholder - Line shown while blank
  * @param {boolean} [disabled] - Blocks editing
  * @param {number} [maxLength] - Longest accepted text
- * @param {string} [className] - Classes shared by the text and the textarea
+ * @param {string} [className] - Classes shared by text & textarea
  * @param {(value: string) => Promise<boolean>} onCommit - Persists the new text
  * @return {JSX.Element}
  */

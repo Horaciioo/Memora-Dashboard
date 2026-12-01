@@ -1,8 +1,8 @@
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_MODES } from '@/declarations/ui/variants'
 
 /**
- * One titled choice of the chat preferences
+ * Titled chat preference choice
  * @param {string} title - Section title
  * @param {readonly T[]} keys - Choices
  * @param {T} value - Choice held

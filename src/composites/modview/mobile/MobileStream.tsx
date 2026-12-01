@@ -2,22 +2,22 @@
 
 import { useState } from 'react'
 
-import { StreamTimers } from '@/composites/modview/StreamTimers'
-import { WindowEmpty } from '@/composites/modview/ModWindow'
+import { StreamTimers } from '@/composites/modview/stream/StreamTimers'
+import { WindowEmpty } from '@/composites/modview/layout/ModWindow'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import { MODVIEW_COPY } from '@/declarations/modview/copy'
 import { MODVIEW_MOBILE_COPY as COPY } from '@/declarations/modview/mobile'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_MOBILE } from '@/declarations/ui/variants'
-import type { ModViewState } from '@/types/modview'
-import { fillTemplate } from '@/utils/format/strings'
+import type { ModViewState } from '@/types/live/modview'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 export interface MobileStreamProps {
   state: ModViewState
 }
 
 /**
- * Stream alone on top of the page, a touch brings its title, category and audience
+ * Stream alone on top
  * @param {MobileStreamProps} props - Stream props
  * @return {JSX.Element}
  */

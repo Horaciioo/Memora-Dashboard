@@ -12,7 +12,7 @@ const PLACE = SUSPENS_BANNER.frames.banner
 const DUR = `${SUSPENS_BANNER.cycle}s`
 
 /**
- * Buzzing switch-on of a tube: stutters, then holds until the show resets
+ * Buzzing tube switch-on
  * @param {number} at - Cycle share where it starts
  * @return {JSX.Element}
  */
@@ -33,7 +33,7 @@ const SwitchOn = ({ at }: { at: number }) => {
 }
 
 /**
- * Hub ground of Suspens: a cabaret brick wall, the neon gallows buzzing on, the figure lighting limb by limb
+ * Suspens cabaret wall
  * @return {JSX.Element}
  */
 

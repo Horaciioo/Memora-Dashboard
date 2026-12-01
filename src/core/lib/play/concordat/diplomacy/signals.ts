@@ -1,13 +1,13 @@
 import { tieKindOf } from '@/core/lib/play/concordat/diplomacy/ties'
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent, ConcordatState } from '@/types/concordat'
-import { ConcordatTies } from '@/utils/constants/concordat'
+import type { ConcordatIntent, ConcordatState } from '@/types/games/concordat'
+import { ConcordatTies } from '@/utils/constants/games/concordat'
 
 const { diplomacy } = CONCORDAT
 
 /**
- * Why a nation cannot be marked as the target, null when it can
+ * Why nation cannot be marked target
  * @param {ConcordatState} state - Game
  * @param {Extract<ConcordatIntent, { kind: 'target' }>} intent - Order
  * @return {string | null} - Reason
@@ -27,7 +27,7 @@ export const targetRefusal = (
 }
 
 /**
- * Mark a nation as the target of the marker and its allies for a few seconds
+ * Mark nation as marker target
  * @param {ConcordatState} state - Game
  * @param {Extract<ConcordatIntent, { kind: 'target' }>} intent - Order
  * @return {void}
@@ -48,7 +48,7 @@ export const markTarget = (
 }
 
 /**
- * Why an emoji cannot go out, null when it can: a burst of five per window, no more
+ * Why an emoji cannot go out
  * @param {ConcordatState} state - Game
  * @param {Extract<ConcordatIntent, { kind: 'emoji' }>} intent - Order
  * @return {string | null} - Reason
@@ -69,7 +69,7 @@ export const emojiRefusal = (
 }
 
 /**
- * Throw an emoji, it lives a few seconds over the thrower
+ * Throw an emoji
  * @param {ConcordatState} state - Game
  * @param {Extract<ConcordatIntent, { kind: 'emoji' }>} intent - Order
  * @return {void}
@@ -89,7 +89,7 @@ export const sendEmoji = (
 }
 
 /**
- * Drop the marks and emojis that ran out
+ * Drop used-up marks & emojis
  * @param {ConcordatState} state - Game
  * @return {void}
  */

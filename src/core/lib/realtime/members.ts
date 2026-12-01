@@ -1,9 +1,9 @@
-import type { PresenceMember, PresenceSeat, PresenceStatus } from '@/types/presence'
+import type { PresenceMember, PresenceSeat, PresenceStatus } from '@/types/people/presence'
 
 // Display order of statuses
 const STATUS_RANK: Record<PresenceStatus, number> = { active: 0, idle: 1, left: 2 }
 
-// Active first, then by name
+// Active first
 const orderMembers = (members: PresenceMember[]): PresenceMember[] =>
   members.toSorted(
     (left, right) =>
@@ -11,16 +11,16 @@ const orderMembers = (members: PresenceMember[]): PresenceMember[] =>
   )
 
 /**
- * One member per account, tabs merged
+ * One member per account
  * @param {PresenceSeat[]} seats - Open tabs
  * @param {PresenceMember[]} departed - Recently gone
- * @return {PresenceMember[]} - Members, active first
+ * @return {PresenceMember[]} - Members
  */
 
 export const membersOf = (seats: PresenceSeat[], departed: PresenceMember[]): PresenceMember[] => {
   const byAccount = new Map<string, PresenceMember>()
 
-  // Any active tab wins, latest block kept
+  // Any active tab wins
   for (const seat of seats) {
     const known = byAccount.get(seat.accountId)
     const isLatest = !known || seat.at >= known.at

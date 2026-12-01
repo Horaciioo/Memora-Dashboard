@@ -7,7 +7,7 @@ import type { Redis, RedisOptions } from 'ioredis'
 
 import type Sharding from '@/managers/infrastructure/Core/Sharding'
 import type LoggerManager from '@/managers/infrastructure/Core/LoggerManager'
-import type { RedisConfig } from '@/types/infrastructure'
+import type { RedisConfig } from '@/types/system/infrastructure'
 
 /**
  * Scan options
@@ -338,8 +338,7 @@ export default class RedisManager extends EventEmitter {
       // Create publisher if needed
       if (!this.redisPublisher) this.redisPublisher = await this._createClient('publisher')
 
-      // Publish
-      // Never logged, the live bus fires constantly
+      // Unlogged publish
       return await this.redisPublisher.publish(channel, payload)
     } catch (error) {
       this.logger.error(`Publish to channel ${channel} failed`, error)

@@ -1,9 +1,9 @@
-import { PlayCareerCounters } from '@/composites/play/member/stats/PlayCareerCounters'
-import { PlayCareerHero } from '@/composites/play/member/stats/PlayCareerHero'
-import { PlayCareerRecord } from '@/composites/play/member/stats/PlayCareerRecord'
+import { PlayCareerCounters } from '@/composites/play/member/stats/career/PlayCareerCounters'
+import { PlayCareerHero } from '@/composites/play/member/stats/career/PlayCareerHero'
+import { PlayCareerRecord } from '@/composites/play/member/stats/career/PlayCareerRecord'
 import { PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_HEAD, PLAY_HUB } from '@/declarations/ui/variants'
-import type { PlayTileTotals } from '@/types/play'
+import type { PlayTileTotals } from '@/types/games/play/profile'
 
 export interface PlayHubStatsProps {
   totals: PlayTileTotals
@@ -11,8 +11,8 @@ export interface PlayHubStatsProps {
 }
 
 /**
- * Own stats of a game: rank card, figures, record
- * @param {PlayHubStatsProps} props - Totals and player
+ * Own game stats rank card
+ * @param {PlayHubStatsProps} props - Totals & player
  * @return {JSX.Element}
  */
 

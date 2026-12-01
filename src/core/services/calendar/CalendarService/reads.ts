@@ -5,6 +5,7 @@ import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { wholeDays } from '@/core/lib/calendar/wholeDays'
 import {
   buildRoster,
+  closedRollCalls,
   eventsAskingHours,
   reinforcedByEvent,
   readRosterFor,
@@ -27,22 +28,26 @@ import {
   sweepAnnualReminders,
   syncAnnualProjectStates,
 } from '@/core/services/calendar/AnnualSlotService'
-import { dashedTitle } from '@/utils/format/calendar'
+import { dashedTitle } from '@/utils/format/domains/calendar'
 import { instantToWall } from '@/utils/format/time/zone'
 import { openDueReviews } from '@/core/services/calendar/reviewEntries'
 import { workViewerOf } from '@/core/services/work/visibility'
 import { ANNUAL_REVIEW_COPY } from '@/declarations/calendar/copy'
 import { ROUTES } from '@/declarations/navigation'
-import type { PermissionHelpers } from '@/types/auth'
-import type { AttendanceRoster, CalendarEntry } from '@/types/calendar'
-import type { FieldCondition } from '@/types/forms'
-import { Permissions } from '@/utils/constants/permissions'
-import { CalendarKinds, CalendarSources, EventVisibilities } from '@/utils/constants/workflow'
-import type { CalendarKindName, EventVisibilityName } from '@/utils/constants/workflow'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { AttendanceRoster, CalendarEntry } from '@/types/organisation/calendar'
+import type { FieldCondition } from '@/types/content/forms'
+import { Permissions } from '@/utils/constants/access/permissions'
+import {
+  CalendarKinds,
+  CalendarSources,
+  EventVisibilities,
+} from '@/utils/constants/organisation/calendar'
+import type { CalendarKindName, EventVisibilityName } from '@/utils/constants/organisation/workflow'
 import { MINUTE_MS } from '@/utils/constants/time'
 
 /**
- * Add a rule at the end of the chain of a display rule
+ * Add rule to display rule chain
  * @param {FieldCondition | undefined} condition - Rule held
  * @param {FieldCondition} extra - Rule that must hold too
  * @return {FieldCondition} - Both rules
@@ -53,7 +58,7 @@ export const andAlso = (
   extra: FieldCondition
 ): FieldCondition => (condition ? { ...condition, and: andAlso(condition.and, extra) } : extra)
 
-// Everything an entry row needs to become a view
+// Everything entry row needs for view
 export const ENTRY_SHAPE = {
   template: true,
   youtuber: { select: { name: true, accent: true, avatarUrl: true } },
@@ -140,7 +145,7 @@ export const toEntry = (
     templateId: row.templateId,
     templateName: row.template?.name ?? null,
     category: row.template?.category ?? null,
-    // A slot of the annual reviews is open until a Moderator takes it
+    // Annual review slot open until taken
     slot: !row.template?.slotMinutes
       ? null
       : row.kind === CalendarKinds.Period
@@ -150,17 +155,18 @@ export const toEntry = (
           : 'open',
     accent: row.youtuber?.accent ?? null,
     youtuberId: row.youtuberId,
+    youtuberName: row.youtuber?.name ?? null,
     muted: false,
-    // The entry may tighten what its template allows
+    // Entry may tighten template limits
     visibility: row.visibility ?? row.template?.visibility ?? EventVisibilities.Everyone,
-    // A whole day saved with stray hours still reads as the whole day
+    // Whole day ignores stray hours
     startsAt: bounds.startsAt.toISOString(),
     endsAt: bounds.endsAt?.toISOString() ?? null,
     allDay: row.allDay,
     ownerName: row.owner?.displayName ?? null,
     subjectName: row.subject?.displayName ?? null,
     face,
-    // A posted entry standing for a meeting still points at the file that owns its content
+    // Posted meeting entry points at file
     href: row.live
       ? ROUTES.live(row.live.id)
       : row.meetingId
@@ -178,7 +184,7 @@ export const toEntry = (
       kind: row.kind,
       templateId: row.templateId,
       accountId: row.accountId,
-      // The days, hours and team a series of slots was opened with
+      // The days
       ...(row.template?.slotMinutes && row.kind === CalendarKinds.Period
         ? {
             slotDays: [
@@ -205,7 +211,7 @@ export const toEntry = (
       sessionId: row.sessionId,
       juniorId: row.juniorId,
       referentId: row.referentId,
-      // Whoever is convened beside the junior and their referent
+      // Whoever convened beside junior & referent
       responsableIds: row.juniorId
         ? row.attendances
             .map((seat) => seat.accountId)
@@ -216,7 +222,7 @@ export const toEntry = (
 }
 
 /**
- * Resolve every roll-call roster of a window in one round trip
+ * Resolve roll-call rosters in one trip
  * @param {{ id: string, rollCall: boolean }[]} rows - Window rows
  * @param {string} viewerId - Signed-in member identifier
  * @param {boolean} canManage - Viewer holds the manage permission
@@ -240,6 +246,8 @@ const rollCallRosters = async (
 
   const reinforced = await reinforcedByEvent(rollCalls.map((row) => row.id))
 
+  const over = await closedRollCalls(rollCalls.map((row) => row.id))
+
   return new Map(
     rollCalls.map((row) => [
       row.id,
@@ -249,18 +257,19 @@ const rollCallRosters = async (
         viewerId,
         canManage,
         asksHours: asking.has(row.id),
+        isOver: over.has(row.id),
       }),
     ])
   )
 }
 
-// Sweeps cost, a read stays light
+// Sweeps cost
 const SWEEP_EVERY_MS = MINUTE_MS
 
 let sweptAt = 0
 
 /**
- * Lazy calendar chores, once per minute
+ * Lazy calendar chores
  * @return {Promise<void>} - Swept
  */
 
@@ -268,7 +277,7 @@ const runCalendarSweeps = async (): Promise<void> => {
   if (Date.now() - sweptAt < SWEEP_EVERY_MS) return
   sweptAt = Date.now()
 
-  // Reminders, then check-ins of periods about to end
+  // Reminders
   await sweepDueReminders()
   await openDueReviews().catch((error: unknown) => logger.error('calendar.reviews', error))
   await sweepAnnualReminders().catch((error: unknown) => logger.error('calendar.annual', error))
@@ -283,7 +292,7 @@ const runCalendarSweeps = async (): Promise<void> => {
  * @param {string} input.viewerId - Signed-in member identifier
  * @param {PermissionHelpers} input.access - Permission helpers
  * @param {AccessScope} input.scope - Creator perimeter
- * @param {string} [input.sessionId] - Bounds the window to one academy session
+ * @param {string} [input.sessionId] - Bounds window to one session
  * @return {Promise<CalendarEntry[]>} - Visible entries
  */
 
@@ -310,7 +319,7 @@ export const listEntries = async ({
       ...(sessionId ? { sessionId } : {}),
       AND: [
         {
-          // A band or a zone is still on screen when it merely overlaps the window
+          // Band on screen when only overlapping
           OR: [{ endsAt: { gte: from } }, { endsAt: null, startsAt: { gte: from } }],
         },
         await visibleWhere({ viewerId, access, scope }),
@@ -330,7 +339,7 @@ export const listEntries = async ({
     viewer: workViewerOf(viewerId, access),
   }
 
-  // A session board only ever shows its own rows and its own zones
+  // Session board shows own rows
   const projections = sessionId
     ? await academyZoneEntries(context, sessionId)
     : (
@@ -354,11 +363,11 @@ export const listEntries = async ({
 }
 
 /**
- * Hide who holds a taken slot of the annual reviews from the members it does not concern
+ * Hide taken annual slot holder
  * @param {CalendarEntry} entry - Entry read
  * @param {string} viewerId - Signed-in member
  * @param {boolean} seesNames - Viewer sits at responsable level
- * @return {CalendarEntry} - Entry, anonymised when the slot belongs to someone else
+ * @return {CalendarEntry} - Entry
  */
 
 const maskTakenSlot = (
@@ -381,7 +390,7 @@ const maskTakenSlot = (
 }
 
 /**
- * Read several entries as the viewer sees them
+ * Read entries as viewer sees
  * @param {string[]} ids - Entry identifiers
  * @param {string} viewerId - Signed-in member identifier
  * @param {PermissionHelpers} access - Permission helpers

@@ -1,6 +1,6 @@
 'use client'
 
-import type { SessionUser } from '@/types/auth'
+import type { SessionUser } from '@/types/people/auth'
 
 /**
  * Session user result
@@ -21,6 +21,6 @@ interface SessionUserResult {
  */
 
 export const useSessionUser = (initialSession?: SessionUser | null): SessionUserResult => {
-  // Follows the server, so a refresh brings new stars and settings
+  // Follows the server
   return { data: initialSession ?? null, isLoading: false }
 }

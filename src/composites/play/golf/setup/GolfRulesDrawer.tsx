@@ -7,9 +7,9 @@ import { fillPlayMessage } from '@/declarations/play/copy'
 import { GOLF_RULES_COPY, GOLF_SETUP_COPY } from '@/declarations/play/golf/copy'
 import { GOLF_COURSES, GOLF_RANDOM_COURSE } from '@/declarations/play/golf/courses'
 import { GOLF_POWERS } from '@/declarations/play/golf/powers'
-import { GolfModes } from '@/utils/constants/play'
+import { GolfModes } from '@/utils/constants/games/golf'
 
-// Label of each format played on one map
+// Label of each format
 const MODE_LABELS = {
   [GolfModes.Casual]: GOLF_SETUP_COPY.modeCasual,
   [GolfModes.Tournament]: GOLF_SETUP_COPY.modeTournament,
@@ -23,8 +23,8 @@ export interface GolfRulesDrawerProps {
 }
 
 /**
- * Rules chosen for a golf game, read only
- * @param {GolfRulesDrawerProps} props - Drawer state and rules
+ * Rules chosen for a golf game
+ * @param {GolfRulesDrawerProps} props - Drawer state & rules
  * @return {JSX.Element}
  */
 

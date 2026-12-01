@@ -9,20 +9,19 @@ import { useInView } from '@/core/hooks/interaction/layout/measure/useInView'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import type { ReadBlock } from '@/declarations/academy/curriculum/types'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_CHAT, COURSE_SANCTIONBOX } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 export interface SanctionBoxProps {
   block: Extract<ReadBlock, { kind: 'sanctionBox' }>
-  // Inside the box of a subject, so no box of its own
+  // Inside the box of a subject
   isNested?: boolean
 }
 
 /**
- * The sanctions box of the panel for one offence: the Livecon laid over the table falls level by
- * level, slowly, and the table hardens under it. Clicking the Livecon moves it on by hand
- * @param {SanctionBoxProps} props - Offence and its levels declared in code
+ * Sanctions box per offence
+ * @param {SanctionBoxProps} props - Offence & its levels declared in code
  * @return {JSX.Element}
  */
 
@@ -34,7 +33,7 @@ export const SanctionBox = ({ block, isNested = false }: SanctionBoxProps) => {
   // Calmest level first
   const levels = [...block.levels].sort((first, second) => second.level - first.level)
 
-  // The level falls on its own once on screen, then starts over
+  // Level falls once on screen
   useEffect(() => {
     if (!isSeen || isPinned || levels.length === 0) return
 

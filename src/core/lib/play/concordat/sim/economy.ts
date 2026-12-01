@@ -1,11 +1,15 @@
 import { INCOME_SCALE, TICK_SECONDS } from '@/core/lib/play/concordat/sim/tables'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatEffects, ConcordatPlayerState, ConcordatState } from '@/types/concordat'
+import type {
+  ConcordatEffects,
+  ConcordatPlayerState,
+  ConcordatState,
+} from '@/types/games/concordat'
 
 const { sim } = CONCORDAT
 
 /**
- * Troop ceiling of a nation, sublinear in its size so a giant stays attackable
+ * Troop ceiling of a nation
  * @param {ConcordatPlayerState} player - Nation
  * @return {number} - Ceiling
  */
@@ -14,7 +18,7 @@ export const troopCap = (player: ConcordatPlayerState, bonus = 0): number =>
   (sim.capBase + sim.capPerTile * player.tiles ** sim.capExponent + bonus) * player.capShare
 
 /**
- * Output factor from civil calm, 1 at full stability
+ * Output factor from civil calm
  * @param {ConcordatPlayerState} player - Nation
  * @return {number} - Factor
  */
@@ -32,7 +36,7 @@ export const upkeepOf = (player: ConcordatPlayerState, cut = 0): number =>
   sim.upkeepPerTile * player.tiles * (1 + player.tiles / sim.upkeepScale) * (1 - Math.min(1, cut))
 
 /**
- * Gold per second from a flat base and the land, before buildings and trade
+ * Gold per second from base
  * @param {ConcordatPlayerState} player - Nation
  * @return {number} - Gold per second
  */
@@ -41,7 +45,7 @@ export const grossOf = (player: ConcordatPlayerState): number =>
   sim.baseGold + sim.landGold * (player.income / INCOME_SCALE) ** sim.goldExponent
 
 /**
- * Net troops per second, negative when over the ceiling
+ * Net troops per second
  * @param {ConcordatPlayerState} player - Nation
  * @param {ConcordatEffects} effects - Bonuses
  * @param {number} committed - Troops out in the field
@@ -64,14 +68,14 @@ export const troopRateOf = (
   return rate * (1 - total / cap) * calmFactor(player)
 }
 
-// One nation for one tick, troops out in the field count against the ceiling
+// One nation for one tick
 const grow = (
   player: ConcordatPlayerState,
   effects: ConcordatEffects,
   dt: number,
   committed: number
 ): void => {
-  // Troops climb to the ceiling, then melt back
+  // Troops climb to the ceiling
   player.troops = Math.max(0, player.troops + troopRateOf(player, effects, committed) * dt)
 
   const calm = calmFactor(player)

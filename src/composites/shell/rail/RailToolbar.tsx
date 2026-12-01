@@ -5,9 +5,9 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { ROUTES } from '@/declarations/navigation'
 import { LEFT_SIDEBAR } from '@/declarations/ui/blocks'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
-import type { IconName } from '@/declarations/ui/icons'
-import { railIcon } from '@/declarations/ui/railIcons'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import { railIcon } from '@/declarations/ui/glyphs/railIcons'
 import { cn } from '@/utils/classnames'
 
 // Loaded on first search
@@ -22,7 +22,7 @@ export interface RailToolbarProps {
 }
 
 /**
- * Bare glyphs above the search: walk the history, fold the rail
+ * Bare glyphs above search
  * @param {boolean} isCompact - Rail is folded to its glyphs
  * @param {() => void} onToggle - Folds or unfolds the rail
  * @return {JSX.Element}
@@ -41,7 +41,7 @@ export const RailToolbar = ({ isCompact, onToggle }: RailToolbarProps) => {
       onClick: router.forward,
       className: 'rail-fold',
     },
-    // Search, status and fold sit at the far end, centred once the rail is folded
+    // Search
     {
       icon: 'search',
       label: NAV_COPY.searchTitle,

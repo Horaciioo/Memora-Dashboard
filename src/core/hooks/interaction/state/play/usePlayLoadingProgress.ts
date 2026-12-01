@@ -5,8 +5,8 @@ import { useEffect, useState } from 'react'
 import { PLAY_LOADING } from '@/declarations/play'
 
 /**
- * Bar that eases toward its ceiling while a game loads, never claims it is done
- * @return {number} - Progress, 0 to 100
+ * Bar eases toward ceiling on load
+ * @return {number} - Progress
  */
 
 export const usePlayLoadingProgress = (): number => {

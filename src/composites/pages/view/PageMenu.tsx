@@ -3,8 +3,8 @@
 import { useRef } from 'react'
 import { useRouter } from 'next/navigation'
 
-import { PageOptions } from '@/components/structures/page/PageOptions'
-import type { PageOption } from '@/components/structures/page/PageOptions'
+import { PageOptions } from '@/components/structures/page/header/PageOptions'
+import type { PageOption } from '@/components/structures/page/header/PageOptions'
 import { usePageActions, usePageMeta } from '@/core/hooks/data/pages'
 import { usePageWidth } from '@/core/hooks/interaction/state/saved/usePageWidth'
 import { usePageCommentsShown } from '@/core/hooks/interaction/state/saved/usePageCommentsShown'
@@ -18,7 +18,7 @@ import {
   PAGE_SHARE_COPY,
   PAGE_HISTORY_COPY,
 } from '@/declarations/pages/copy'
-import type { PageDetail } from '@/types/pages'
+import type { PageDetail } from '@/types/content/pages'
 import { formatDay } from '@/utils/format/time/dates'
 
 export interface PageMenuProps {

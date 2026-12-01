@@ -2,15 +2,15 @@ import { fillPlayMessage } from '@/declarations/play/copy'
 import { parName } from '@/core/lib/play/golf'
 import type { GolfPlayerState } from '@/core/lib/play/golf'
 import { GOLF_BOARD_COPY } from '@/declarations/play/golf/copy'
-import { GolfPhases } from '@/utils/constants/play'
-import type { GolfPhaseName } from '@/utils/constants/play'
+import { GolfPhases } from '@/utils/constants/games/golf'
+import type { GolfPhaseName } from '@/utils/constants/games/play'
 
 /**
- * Line under the course for the viewer
- * @param {Object} input - Viewer and hole
- * @param {GolfPlayerState | undefined} input.me - Own ball, none when watching
+ * Course line for viewer
+ * @param {Object} input - Viewer & hole
+ * @param {GolfPlayerState | undefined} input.me - Own ball
  * @param {GolfPhaseName} input.phase - Stage
- * @return {string} - Status, empty when there is nothing to say
+ * @return {string} - Status
  */
 
 export const golfStatus = ({
@@ -20,7 +20,7 @@ export const golfStatus = ({
 }: {
   me: GolfPlayerState | undefined
   phase: GolfPhaseName
-  // Par of the hole, none in points
+  // Par of the hole
   par?: number | null
 }): string => {
   if (!me) return GOLF_BOARD_COPY.spectating

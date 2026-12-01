@@ -3,9 +3,9 @@ import { neighborsOf, NEIGHBOR_SLOTS } from '@/core/lib/play/concordat/map'
 import { seaAround } from '@/core/lib/play/concordat/navy/path'
 import { isTileBlocked } from '@/core/lib/play/concordat/zones/rules'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatBuilding, ConcordatState } from '@/types/concordat'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
-import type { ConcordatBuildingKind } from '@/utils/constants/concordat'
+import type { ConcordatBuilding, ConcordatState } from '@/types/games/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
+import type { ConcordatBuildingKind } from '@/utils/constants/games/concordat'
 
 const { buildings } = CONCORDAT
 const near = new Int32Array(NEIGHBOR_SLOTS)
@@ -60,14 +60,14 @@ export const buildingById = (state: ConcordatState, id: number): ConcordatBuildi
  * Does the building work now
  * @param {ConcordatBuilding} building - Building
  * @param {number} tick - Clock
- * @return {boolean} - Built and repaired
+ * @return {boolean} - Built & repaired
  */
 
 export const isWorking = (building: ConcordatBuilding, tick: number): boolean =>
   building.readyAt <= tick
 
 /**
- * Gold to raise a new building, each one already held makes it dearer
+ * Gold to raise a new building
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Owner
  * @param {ConcordatBuildingKind} kind - Kind
@@ -87,7 +87,7 @@ export const buildCost = (
 }
 
 /**
- * Gold to raise a building one level
+ * Gold to raise building level
  * @param {ConcordatState} state - Game
  * @param {ConcordatBuilding} building - Building
  * @return {number} - Gold
@@ -102,7 +102,7 @@ export const upgradeCost = (state: ConcordatState, building: ConcordatBuilding):
     ).length
   )
 
-// Tiles near another building of the same kind
+// Tiles near same kind building
 const isCrowded = (state: ConcordatState, kind: ConcordatBuildingKind, tile: number): boolean => {
   const { width } = state.map
   const x = tile % width
@@ -117,7 +117,7 @@ const isCrowded = (state: ConcordatState, kind: ConcordatBuildingKind, tile: num
   )
 }
 
-// Own land tile touching the sea nearest to a tile, walking own land only
+// Own land tile touching sea nearest
 const shoreOf = (state: ConcordatState, playerId: number, tile: number): number => {
   const { width, height, terrain } = state.map
   const seen = new Set<number>([tile])
@@ -149,7 +149,7 @@ const shoreOf = (state: ConcordatState, playerId: number, tile: number): number 
 }
 
 /**
- * Tile a build order lands on: a coastal building named on land near the shore slides to the nearest own shore tile
+ * Tile build order lands on
  * @param {ConcordatState} state - Game
  * @param {{ playerId: number, building: ConcordatBuildingKind, tile: number }} order - Build order
  * @return {number} - Tile
@@ -171,7 +171,7 @@ export const placeTileOf = (
 }
 
 /**
- * Why a building cannot go there, null when it can
+ * Why a building cannot go there
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Builder
  * @param {ConcordatBuildingKind} kind - Kind
@@ -203,7 +203,7 @@ export const placeRefusal = (
 }
 
 /**
- * Why a building cannot rise a level, null when it can
+ * Why building cannot rise level
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Owner
  * @param {number} id - Building

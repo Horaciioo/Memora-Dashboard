@@ -1,26 +1,26 @@
 /**
- * Query key a refused link comes back with
+ * Query key refused link returns with
  * @type {string}
  */
 
 export const WELCOME_ERROR_PARAM = 'error'
 
 /**
- * Value of that query for a refused identity
+ * Query value for refused identity
  * @type {string}
  */
 
 export const WELCOME_REFUSED = 'refused'
 
 /**
- * Query a refused link comes back with
+ * Query refused link returns with
  * @type {string}
  */
 
 export const WELCOME_REFUSED_QUERY = `${WELCOME_ERROR_PARAM}=${WELCOME_REFUSED}`
 
 /**
- * What Memora says to a candidate whose Discord account she checks
+ * Memora's Discord check line
  * @type {Record<string, string | string[]>}
  */
 
@@ -68,7 +68,7 @@ export const WELCOME_COPY = {
 } as const
 
 /**
- * Words of the server side of an identity check
+ * Identity check server words
  * @type {Record<string, string>}
  */
 

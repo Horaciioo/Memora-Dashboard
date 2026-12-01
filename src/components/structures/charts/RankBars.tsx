@@ -14,7 +14,7 @@ export interface RankBarsProps {
 }
 
 /**
- * Horizontal bars, longest first
+ * Horizontal bars
  * @param {RankRow[]} rows - Rows
  * @param {string} empty - Said without rows
  * @return {JSX.Element}

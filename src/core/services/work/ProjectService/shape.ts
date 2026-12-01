@@ -9,7 +9,7 @@ import {
   YOUTUBERS_INCLUDE,
 } from '@/core/services/work/shared'
 import { PROJECT_COPY } from '@/declarations/work/copy'
-import type { ProjectSummary } from '@/types/work'
+import type { ProjectSummary } from '@/types/organisation/projects'
 import type { Prisma } from '@prisma/client'
 
 // Relations every project card needs
@@ -27,7 +27,7 @@ export const PROJECT_INCLUDE = {
 type ProjectRow = Prisma.ProjectGetPayload<{ include: typeof PROJECT_INCLUDE }>
 
 /**
- * Map a project row to its card shape
+ * Map project row to card shape
  * @param {ProjectRow} row - Project row with its references
  * @return {ProjectSummary} - Board card
  */

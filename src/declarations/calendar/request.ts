@@ -1,9 +1,9 @@
 import { CALENDAR_FIELD_COPY } from '@/declarations/calendar/copy'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
-import type { FieldDefinition } from '@/types/forms'
+import type { FieldDefinition } from '@/types/content/forms'
 
 /**
- * Declarations of the meeting request a moderator sends to their responsables
+ * Meeting request declarations
  * @type {FieldDefinition[]}
  */
 

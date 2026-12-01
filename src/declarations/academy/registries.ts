@@ -8,10 +8,9 @@ import {
   ObjectiveStatuses,
   ReviewAdvices,
   ReviewStatuses,
-  TrainingStatuses,
-  TrainingBlockKinds,
-  LegacyStatuses,
-} from '@/utils/constants/hierarchy'
+} from '@/utils/constants/training/academy'
+import { TrainingStatuses, TrainingBlockKinds } from '@/utils/constants/training/courses'
+import { LegacyStatuses } from '@/utils/constants/training/legacy'
 import type {
   AcademyJuniorStatusName,
   AcademySessionStatusName,
@@ -24,16 +23,16 @@ import type {
   TrainingStatusName,
   TrainingBlockKindName,
   LegacyStatusName,
-} from '@/utils/constants/hierarchy'
+} from '@/utils/constants/access/hierarchy'
 import type {
   CourseSurface,
   CourseTrack,
   ExerciseBlock,
 } from '@/declarations/academy/curriculum/types'
-import type { IconName } from '@/declarations/ui/icons'
-import type { Tone } from '@/declarations/ui/theme'
-import { PresenceOutcomes } from '@/utils/constants/workflow'
-import type { PresenceOutcomeName } from '@/utils/constants/workflow'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { Tone } from '@/declarations/ui/theme/shared'
+import { PresenceOutcomes } from '@/utils/constants/organisation/meetings'
+import type { PresenceOutcomeName } from '@/utils/constants/organisation/workflow'
 
 /**
  * Labelled option carrying a colour token
@@ -61,7 +60,7 @@ const SESSION_STATUS_MAP: Record<AcademySessionStatusName, AcademyOption> = {
 export const ACADEMY_SESSION_STATUS_REGISTRY = createRegistry(SESSION_STATUS_MAP)
 
 /**
- * State of a planned promotion held back by its campaign
+ * Promotion state held by campaign
  * @type {AcademyOption}
  */
 
@@ -140,7 +139,7 @@ const TRAINING_STATUS_MAP: Record<TrainingStatusName, AcademyOption> = {
 
 export const TRAINING_STATUS_REGISTRY = createRegistry(TRAINING_STATUS_MAP)
 
-// Label, colour and glyph of a block
+// Label
 interface BlockKindOption {
   label: string
   accent: string
@@ -230,7 +229,7 @@ const LEGACY_STATUS_MAP: Record<LegacyStatusName, AcademyOption> = {
 export const LEGACY_STATUS_REGISTRY = createRegistry(LEGACY_STATUS_MAP)
 
 /**
- * Outcome of a live for a junior as it reads on screen
+ * Junior live outcome on screen
  * @typedef {Object} PresenceOutcomeOption
  * @property {string} label - Display label
  * @property {Tone} tone - Colour

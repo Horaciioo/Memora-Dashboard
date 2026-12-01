@@ -25,11 +25,11 @@ export interface GolfWatch {
 }
 
 /**
- * Pick a player by arrows, keys or swipe
+ * Pick a player by arrows
  * @param {string[]} ids - Followable players
  * @param {string} fallbackId - Default player
  * @param {boolean} isEnabled - Spectating
- * @return {GolfWatch} - Followed ball and gestures
+ * @return {GolfWatch} - Followed ball & gestures
  */
 
 export const useGolfWatch = (ids: string[], fallbackId: string, isEnabled: boolean): GolfWatch => {

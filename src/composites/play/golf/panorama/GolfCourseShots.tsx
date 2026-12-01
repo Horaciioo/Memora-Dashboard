@@ -11,7 +11,7 @@ import { GOLF_SETUP } from '@/declarations/ui/variants'
 const { panorama, shot } = GOLF_SCENE
 
 /**
- * Grabs the canvas once the course had its frames
+ * Canvas grabbed after frames
  * @param {Object} props - Grab
  * @param {(url: string) => void} props.onShot - Receives the image
  * @return {null}
@@ -30,7 +30,7 @@ const Grab = ({ onShot }: { onShot: (url: string) => void }) => {
 }
 
 /**
- * One hidden canvas drawing every course in turn, then leaving
+ * Hidden canvas drawing courses
  * @param {Object} props - Thumbnails
  * @param {string[]} props.missing - Courses without a thumbnail
  * @param {(course: string, url: string) => void} props.onShot - Receives an image

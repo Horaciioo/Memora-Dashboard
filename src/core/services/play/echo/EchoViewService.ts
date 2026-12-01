@@ -4,10 +4,10 @@ import { prisma } from '@/core/lib/db'
 import { ECHO_DECK, answerOf, echoSettingsOf } from '@/core/lib/play/echo'
 import type { EchoDeal } from '@/core/lib/play/echo'
 import { ECHO_SETTINGS, ECHO_SYMBOLS } from '@/declarations/play'
-import type { EngineSession } from '@/types/play'
+import type { EngineSession } from '@/types/games/play/engine'
 
 /**
- * Board of an Echo game, cards are public so every reader sees the same
+ * Board of an Echo game
  * @param {EngineSession} session - Game
  * @return {Promise<(viewerId: string) => object>} - Board of each reader
  */
@@ -26,7 +26,7 @@ export const echoBoards = async (session: EngineSession) => {
   const round = game?.round ?? 1
   const current = finds.filter((entry) => entry.round === round)
 
-  // Everyone seated, plus whoever scored and left
+  // Everyone seated
   const accounts = [...new Set([...session.players, ...finds.map((entry) => entry.accountId)])]
   const players = accounts.map((accountId) => {
     const mine = finds.filter((entry) => entry.accountId === accountId)
@@ -58,7 +58,7 @@ export const echoBoards = async (session: EngineSession) => {
     hands: Object.entries(deal.hands).map(([accountId, card]) => ({
       accountId,
       card: ECHO_DECK[card],
-      // Symbol shared with the center, named once the round is over
+      // Symbol shared with the center
       answer: revealUntil ? answerOf(deal, accountId) : null,
     })),
     players,
@@ -82,7 +82,7 @@ export const echoBoards = async (session: EngineSession) => {
 }
 
 /**
- * Board of an Echo game, the same for every reader
+ * Board of an Echo game
  * @param {EngineSession} session - Game
  * @return {Promise<object>} - Board
  */

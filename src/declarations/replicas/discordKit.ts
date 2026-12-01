@@ -4,7 +4,7 @@ import type {
   DiscordReplicaState,
   DiscordSceneEvent,
   DiscordSceneStep,
-} from '@/types/replicas'
+} from '@/types/system/replicas'
 
 // Typing speed of the composer
 const DRAFT_MS_PER_CHAR = 32
@@ -13,7 +13,7 @@ const DRAFT_MS_PER_CHAR = 32
 const DRAFT_MIN_MS = 700
 
 /**
- * One beat waiting after the previous one
+ * One beat after the previous
  * @typedef {[number, DiscordSceneEvent]} Beat
  */
 
@@ -68,7 +68,7 @@ export const say = (
 ]
 
 /**
- * The learner's seat types in the composer
+ * Learner seat types in composer
  * @param {DiscordReplicaMessage} message - Message sent
  * @param {number} [before] - Pause before typing
  * @return {Beat[]} - Beats
@@ -83,7 +83,7 @@ export const write = (message: DiscordReplicaMessage, before: number = 900): Bea
 ]
 
 /**
- * Light a step of the support guide
+ * Light one support guide step
  * @param {number | null} step - Step index
  * @param {number} [before] - Pause before
  * @return {Beat} - Beat
@@ -113,7 +113,7 @@ export const message = (
 ): DiscordReplicaMessage => ({ id, author: by, time, content, ...extra })
 
 /**
- * Empty server a ticket scene starts from
+ * Empty server ticket start
  * @param {Partial<DiscordReplicaState>} [over] - Parts set by the scene
  * @return {DiscordReplicaState} - State
  */

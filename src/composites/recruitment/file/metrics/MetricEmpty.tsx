@@ -1,9 +1,9 @@
 import { MY_STATS_COPY } from '@/declarations/recruitment/copy'
-import { ILLUSTRATIONS } from '@/declarations/ui/illustrations'
+import { ILLUSTRATIONS } from '@/declarations/ui/decor/illustrations'
 import { MY_STATS } from '@/declarations/ui/variants'
 
 /**
- * Drawn figure shown when a metric has no day yet
+ * Drawn figure for empty metric
  * @return {JSX.Element}
  */
 

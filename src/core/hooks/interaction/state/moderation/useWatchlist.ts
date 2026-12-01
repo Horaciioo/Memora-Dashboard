@@ -2,14 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-import type { ChatMessage, Chatter } from '@/types/modview'
+import type { ChatMessage, Chatter } from '@/types/live/chat'
 
 /**
- * Viewers under watch and the lines they write
+ * Watched viewers & their lines
  * @typedef {Object} Watchlist
  * @property {Chatter[]} watched - Viewers followed
- * @property {ChatMessage[]} lines - Their lines, oldest first
- * @property {number} unseen - Lines written since the tab was last looked at
+ * @property {ChatMessage[]} lines - Their lines
+ * @property {number} unseen - Lines written since tab looked
  * @property {(chatter: Chatter) => void} watch - Start watching
  * @property {(chatterId: string) => void} unwatch - Stop watching
  * @property {() => void} markSeen - The tab was looked at
@@ -25,7 +25,7 @@ export interface Watchlist {
 }
 
 /**
- * Isolate the lines of the viewers a moderator keeps an eye on
+ * Isolate lines of watched viewers
  * @param {ChatMessage[]} messages - Chat lines
  * @return {Watchlist} - Watchlist
  */

@@ -1,14 +1,14 @@
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Status } from '@/components/elements/display/Status'
-import type { DataTableColumn } from '@/components/structures/data/DataTable'
+import type { DataTableColumn } from '@/components/structures/data/lists/DataTable'
 import { PAGE_LEVELS } from '@/declarations/pages/access'
 import { PAGE_REGISTRY_COPY, PAGES_COPY } from '@/declarations/pages/copy'
 import { PAGE_REGISTRY_STYLES } from '@/declarations/ui/variants'
-import type { PageRegistryRow } from '@/types/pages'
+import type { PageRegistryRow } from '@/types/content/pages'
 import { formatDay } from '@/utils/format/time/dates'
 
 /**
- * Columns of the page registry, titles and access only
+ * Columns of the page registry
  * @type {DataTableColumn<PageRegistryRow>[]}
  */
 

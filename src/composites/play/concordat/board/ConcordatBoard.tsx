@@ -2,7 +2,7 @@
 
 import { ConcordatTable } from '@/composites/play/concordat/board/ConcordatTable'
 import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
-import { useConcordatGame } from '@/core/hooks/data/play/useConcordatGame'
+import { useConcordatGame } from '@/core/hooks/data/play/games/useConcordatGame'
 import type { ConcordatBoard as ConcordatBoardView } from '@/core/lib/play/concordat'
 import { CONCORDAT_HUD_COPY } from '@/declarations/play/concordat/hudCopy'
 import { CONCORDAT_BOARD } from '@/declarations/ui/variants'
@@ -16,7 +16,7 @@ export interface ConcordatBoardProps {
 
 /**
  * Concordat screen
- * @param {ConcordatBoardProps} props - Game and readers
+ * @param {ConcordatBoardProps} props - Game & readers
  * @return {JSX.Element}
  */
 

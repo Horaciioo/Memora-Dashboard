@@ -3,10 +3,10 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { conflict, notFound } from '@/core/lib/errors'
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
-import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
-import { PermissionEffects } from '@/utils/constants/workflow'
-import type { WhitelistState } from '@/types/access'
+import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { PermissionEffects } from '@/utils/constants/access/effects'
+import type { WhitelistState } from '@/types/people/access'
 
 // Rows a whitelisted member holds
 const HELD = {
@@ -19,8 +19,8 @@ const HELD = {
 const AUTOMATIC_RANK = ROLE_REGISTRY.get(MemberRoles.Responsable).rank
 
 /**
- * Read the whitelist and the members that could join it
- * @return {Promise<WhitelistState>} - Admitted members and candidates
+ * Read whitelist & joining members
+ * @return {Promise<WhitelistState>} - Admitted members & candidates
  */
 
 export const readWhitelist = async (): Promise<WhitelistState> => {
@@ -48,7 +48,7 @@ export const readWhitelist = async (): Promise<WhitelistState> => {
   return {
     entries: rows
       .filter((row) => row.isAutomatic || row.isListed)
-      // Ranks first, then the listed members
+      // Ranks first
       .sort((a, b) => Number(b.isAutomatic) - Number(a.isAutomatic))
       .map(({ accountId, displayName, avatarUrl, role, isAutomatic }) => ({
         accountId,

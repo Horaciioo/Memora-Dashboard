@@ -1,10 +1,10 @@
-// Squares of the chart, a side
+// Squares of the chart
 const CELLS = 8
 const STEP = 20
 const SIZE = CELLS * STEP
 const MIDDLE = SIZE / 2
 
-// Ships showing up on the sweep, in chart squares
+// Ships showing up on the sweep
 const BLIPS = [
   { x: 2, y: 2, delay: '0s' },
   { x: 5, y: 3, delay: '0.9s' },
@@ -14,7 +14,7 @@ const BLIPS = [
 const LINES = Array.from({ length: CELLS + 1 }, (_, index) => index * STEP)
 
 /**
- * Naval loading scene: a chart under a sonar sweep, tinted by the map being played
+ * Naval loading sonar chart
  * @return {JSX.Element}
  */
 

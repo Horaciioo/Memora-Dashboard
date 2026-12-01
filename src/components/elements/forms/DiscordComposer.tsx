@@ -4,30 +4,30 @@ import { useMemo, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { BROADCAST_MENTIONS } from '@/declarations/discord/registries'
-import { accentPaint } from '@/declarations/ui/theme'
+import { accentPaint } from '@/declarations/ui/theme/accents'
 import { DISCORD_MESSAGE } from '@/declarations/ui/variants'
 import { WORK_DISCORD_COPY } from '@/declarations/work/copy'
-import type { FieldOption } from '@/types/forms'
+import type { FieldOption } from '@/types/content/forms'
 import { cn } from '@/utils/classnames'
-import type { MentionEntry } from '@/utils/format/discord'
-import { toDisplay, toRaw } from '@/utils/format/discord'
+import type { MentionEntry } from '@/utils/format/domains/discord'
+import { toDisplay, toRaw } from '@/utils/format/domains/discord'
 import { caretSpot } from '@/utils/format/chat/caret'
-import { foldText } from '@/utils/format/strings'
+import { foldText } from '@/utils/format/text/strings'
 
-// Menu footprint, width and the room it needs
+// Menu footprint
 const MENU_WIDTH = 288
 const MENU_ROOM = 232
 const MENU_GAP = 10
 const MENU_EDGE = 8
-// Arrow stays clear of the menu corners
+// Arrow clear of the menu corners
 const ARROW_EDGE = 20
 
-// Longest name a mention query may run over
+// Longest mention query name
 const QUERY_MAX = 32
 
-// A sigil and the name typed after it
+// Sigil & typed name
 const QUERY_PATTERN = new RegExp(`(^|\\s)([@#])([^\\n@#]{0,${QUERY_MAX}})$`, 'u')
 
 /**
@@ -69,19 +69,19 @@ export interface DiscordComposerProps {
   options: FieldOption[]
   disabled?: boolean
   maxLength?: number
-  // Drawn over the message it edits, without frame
+  // Drawn over the message it edits
   inline?: boolean
 }
 
 /**
- * Announcement written in Discord's message bar, mentions picked by typing @ or #
+ * Announcement written in Discord's message bar
  * @param {string} id - Field identifier
  * @param {string} value - Markdown
  * @param {(value: string) => void} onChange - Markdown handler
  * @param {FieldOption[]} options - Members
  * @param {boolean} [disabled] - Blocks the bar
  * @param {number} [maxLength] - Longest message
- * @param {boolean} [inline] - Bare bar standing in for a message
+ * @param {boolean} [inline] - Bare bar for a message
  * @return {JSX.Element}
  */
 
@@ -117,7 +117,7 @@ export const DiscordComposer = ({
     )
   }, [choices, query])
 
-  // Read the mention being typed right before the caret
+  // Mention read right before caret
   const readQuery = (field: HTMLTextAreaElement) => {
     const caret = field.selectionStart
     const match = QUERY_PATTERN.exec(field.value.slice(0, caret))
@@ -125,9 +125,9 @@ export const DiscordComposer = ({
 
     const start = caret - (match[3]?.length ?? 0) - 1
     const spot = caretSpot(field, start)
-    // The arrow aims at the middle of the sigil
+    // Arrow aims at sigil middle
     const centre = (spot.left + caretSpot(field, start + 1).left) / 2
-    // Opens under the sigil, above it when the screen runs out below
+    // Opens under the sigil
     const spaceBelow = window.innerHeight - spot.top - spot.height
     const above = spaceBelow < MENU_ROOM && spot.top > spaceBelow
     const left = Math.min(
@@ -162,7 +162,7 @@ export const DiscordComposer = ({
     onChange(toRaw(next, choices))
     setQuery(null)
 
-    // Caret lands right after the inserted mention
+    // Caret right after inserted mention
     const position = query.start + choice.display.length + 1
     requestAnimationFrame(() => {
       node.focus()

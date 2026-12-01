@@ -1,10 +1,10 @@
 import 'server-only'
 import { prisma } from '@/core/lib/db'
-import { conflict } from '@/core/lib/errors'
+import { nameTaken } from '@/core/lib/errors'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { REFERENCE_FIELD_COPY } from '@/declarations/reference/copy'
-import type { FieldDefinition, FormValues } from '@/types/forms'
-import type { ReferenceRow } from '@/types/reference'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
+import type { ReferenceRow } from '@/types/content/reference'
 
 /**
  * Operations backing one reference collection
@@ -28,7 +28,7 @@ export interface ReferenceResource {
 
 export const { shortTextMaxLength, longTextMaxLength, markdownMaxLength } = FORM_SETTINGS
 
-// Shared shape of the name field of every collection
+// Shared name field shape of collections
 export const nameField: FieldDefinition = {
   name: 'name',
   kind: 'text',
@@ -37,7 +37,7 @@ export const nameField: FieldDefinition = {
   maxLength: shortTextMaxLength,
 }
 
-// Shared shape of the colour field of every collection
+// Shared colour field shape of collections
 export const accentField: FieldDefinition = {
   name: 'accent',
   kind: 'colour',
@@ -52,14 +52,14 @@ export const accentField: FieldDefinition = {
 
 export const rethrow = (error: unknown): never => {
   if (typeof error === 'object' && error !== null && 'code' in error) {
-    if ((error as { code: unknown }).code === 'P2002') throw conflict()
+    if ((error as { code: unknown }).code === 'P2002') throw nameTaken()
   }
 
   throw error
 }
 
 /**
- * Read the next free position of a collection
+ * Read next free collection position
  * @param {{ aggregate: (args: object) => Promise<{ _max: { position: number | null } }> }} model - Prisma delegate
  * @return {Promise<number>} - Next position
  */
@@ -73,7 +73,7 @@ export const nextPosition = async (model: {
 }
 
 /**
- * Apply an explicit order to a collection
+ * Explicit order for collection
  * @param {(id: string, position: number) => Promise<unknown>} write - Row updater
  * @param {string[]} ids - Identifiers in their new order
  * @return {Promise<void>} - Applied
@@ -87,7 +87,7 @@ export const applyOrder = async (
 }
 
 /**
- * Reject reordering on a collection ordered by another column
+ * Reject reordering by other column
  * @return {Promise<void>} - Never reorders
  */
 

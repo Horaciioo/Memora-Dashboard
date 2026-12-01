@@ -7,12 +7,12 @@ import type { GolfPaint } from '@/composites/play/golf/scene/decor/paint'
 import type { GolfCup } from '@/core/lib/play/golf'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GOLF_WHITE } from '@/declarations/play/golf/palette'
+import { GOLF_WHITE } from '@/declarations/play/golf/look/palette'
 
 const { points } = GOLF_SCENE
 
 /**
- * Round badge with the points of a hole
+ * Round badge hole points
  * @param {number} value - Points
  * @param {string} color - Disc colour
  * @return {CanvasTexture} - Texture
@@ -46,7 +46,7 @@ const badgeTexture = (value: number, color: string): CanvasTexture => {
 
 /**
  * Badge floating above a scoring hole
- * @param {Object} props - Hole and colours
+ * @param {Object} props - Hole & colours
  * @param {GolfCup} props.spot - Hole
  * @param {GolfPaint} props.paint - Colours
  * @return {JSX.Element}

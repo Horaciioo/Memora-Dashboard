@@ -1,5 +1,5 @@
 /**
- * Buttons Memora puts on the absences and on the page she lights
+ * Buttons on absences & her page
  * @type {Record<string, string>}
  */
 

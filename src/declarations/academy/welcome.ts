@@ -1,4 +1,4 @@
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
  * One-time guides a member sees once
@@ -17,14 +17,14 @@ export type GuideKey =
   (typeof GUIDE_KEYS)[keyof typeof GUIDE_KEYS] | `live-started:${string}` | `tour-page:${string}`
 
 /**
- * Identifier of the first visit in the course catalogue
+ * First visit id in course catalogue
  * @type {string}
  */
 
 export const TOUR_COURSE_ID = 'tour-memora'
 
 /**
- * One-time bubble key of a live that started
+ * One-time key of a started live
  * @param {string} liveId - Live
  * @return {GuideKey} - Guide key
  */
@@ -32,7 +32,7 @@ export const TOUR_COURSE_ID = 'tour-memora'
 export const liveStartedKey = (liveId: string): GuideKey => `live-started:${liveId}`
 
 /**
- * One-time key of a page the first visit explained
+ * One-time key of first visit
  * @param {string} route - Page route
  * @return {GuideKey} - Guide key
  */

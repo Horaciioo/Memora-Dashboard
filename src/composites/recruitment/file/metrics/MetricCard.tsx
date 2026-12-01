@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { MY_STATS } from '@/declarations/ui/variants'
 import type { MetricSentence } from '@/declarations/recruitment/copy'
 
@@ -18,8 +18,8 @@ const FIGURES = {
 } as const
 
 /**
- * Metric box, a title, one sentence, a divider and a chart
- * @param {MetricCardProps} props - Title, sentence and chart
+ * Metric box
+ * @param {MetricCardProps} props - Title
  * @return {JSX.Element}
  */
 

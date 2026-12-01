@@ -1,8 +1,13 @@
-import { varied } from '@/core/lib/assistant/variants'
+import { varied } from '@/core/lib/assistant/language/variants'
 import { AGENDA_COPY, AGENDA_VARIANTS } from '@/declarations/assistant/variants/agenda'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import { ROUTES } from '@/declarations/navigation'
-import type { AgendaFacts, AgendaFocus, AgendaPerson, AgendaSpan } from '@/types/agenda'
+import type {
+  AgendaFacts,
+  AgendaFocus,
+  AgendaPerson,
+  AgendaSpan,
+} from '@/types/organisation/agenda'
 import type { AssistantSayLine } from '@/types/assistant'
 import { formatWeekday, formatWeekdayTime } from '@/utils/format/time/dates'
 
@@ -13,7 +18,7 @@ import { formatWeekday, formatWeekdayTime } from '@/utils/format/time/dates'
 
 export const AGENDA_DAYS: Record<AgendaSpan, number> = { day: 1, week: 7 }
 
-// Noon, so a zone never moves a bare day to its neighbour
+// Noon
 const noon = (day: string): string => `${day}T12:00:00Z`
 
 /**
@@ -30,7 +35,7 @@ export const lastDayOf = (today: string, span: AgendaSpan): string => {
   return end.toISOString().slice(0, 10)
 }
 
-// A day told as the member would say it
+// Day told as member says it
 const dayWord = (day: string, today: string): string =>
   day === today ? AGENDA_COPY.today : formatWeekday(noon(day))
 
@@ -43,7 +48,7 @@ const namesOf = (people: AgendaPerson[]): string =>
         .join(AGENDA_COPY.nameSeparator)}${AGENDA_COPY.nameJoin}${people.at(-1)?.name}`
     : (people[0]?.name ?? '')
 
-// Wording of a task by how late it is
+// Wording of task by how late
 const taskKey = (
   dueDay: string | null,
   today: string
@@ -55,7 +60,7 @@ const taskKey = (
 }
 
 /**
- * What a point says, ready to be spoken
+ * What a point says
  * @typedef {Object} Agenda
  * @property {number} count - Subjects told
  * @property {AssistantSayLine[]} lines - One idea per line
@@ -71,11 +76,11 @@ export interface Agenda {
 }
 
 /**
- * Turn what waits for a member into the lines of a point
- * @param {AgendaFacts} facts - Tasks, plans, absences, birthdays
+ * Waiting member items as point lines
+ * @param {AgendaFacts} facts - Tasks
  * @param {string} today - Wall day
  * @param {AgendaSpan} span - Window told
- * @return {Agenda} - Lines and the way on
+ * @return {Agenda} - Lines & the way on
  */
 
 export const composeAgenda = (
@@ -84,7 +89,7 @@ export const composeAgenda = (
   span: AgendaSpan,
   focus: AgendaFocus | null = null
 ): Agenda => {
-  // A focus keeps one kind of fact and every date it has
+  // Focus keeps one fact kind
   const facts: AgendaFacts = focus
     ? {
         tasks:
@@ -102,7 +107,7 @@ export const composeAgenda = (
   const isDay = span === 'day'
   const cap = ASSISTANT_SETTINGS.pointLines
 
-  // Late first, then what is due soonest, then what has no day
+  // Late first
   const rank = (day: string | null) => (day === null ? '9999' : day)
   const tasks = facts.tasks
     .filter((task) => task.dueDay === null || task.dueDay <= last)

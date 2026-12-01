@@ -5,10 +5,10 @@ import { forwardTopic } from '@/core/lib/realtime/server/frames'
 import type { RealtimeTopic } from '@/core/lib/realtime/server/types'
 import { resolvePermissions } from '@/core/services/auth/PermissionsService'
 import { UNBAN_SIGNAL } from '@/declarations/system/signals'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Change signal of Deban., only for members who read the requests
+ * Change signal of Deban.
  * @type {RealtimeTopic[]}
  */
 

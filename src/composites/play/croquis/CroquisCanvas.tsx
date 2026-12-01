@@ -18,9 +18,9 @@ import { cn } from '@/utils/classnames'
 
 export interface CroquisCanvasProps {
   strokes: CroquisStroke[]
-  // Pen in hand, none for a reader
+  // Pen in hand
   pen: CroquisPen | null
-  // A stroke started or grew, the last call of a stroke is final
+  // A stroke started or grew
   onStroke?: (index: number, stroke: CroquisStroke, isFinal: boolean) => void
 }
 
@@ -29,8 +29,8 @@ const pointsIn = (strokes: CroquisStroke[]): number =>
   strokes.reduce((sum, entry) => sum + entry.p.length / 2, 0)
 
 /**
- * Paper of the table: shows the strokes and, with a pen, takes new ones
- * @param {CroquisCanvasProps} props - Drawing and pen
+ * Table paper takes strokes
+ * @param {CroquisCanvasProps} props - Drawing & pen
  * @return {JSX.Element}
  */
 
@@ -45,7 +45,7 @@ export const CroquisCanvas = ({ strokes, pen, onStroke }: CroquisCanvasProps) =>
     if (canvas.current) paintDrawing(canvas.current, strokes)
   }, [strokes])
 
-  // Position of a pointer in drawing units
+  // Pointer position in drawing units
   const pointOf = (event: PointerEvent<HTMLCanvasElement>): [number, number] => {
     const box = event.currentTarget.getBoundingClientRect()
 
@@ -110,5 +110,5 @@ export const CroquisCanvas = ({ strokes, pen, onStroke }: CroquisCanvasProps) =>
   )
 }
 
-// Eraser pen, the paper colour
+// Eraser pen
 export const eraserPen = (size: number): CroquisPen => ({ color: CROQUIS_PAPER, size })

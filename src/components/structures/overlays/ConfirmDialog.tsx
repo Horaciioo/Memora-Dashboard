@@ -4,7 +4,7 @@ import { Button } from '@/components/elements/actions/Button'
 import type { ButtonVariant } from '@/declarations/ui/variants'
 import { Dialog } from '@/components/structures/overlays/Dialog'
 import { ACTION_COPY } from '@/declarations/ui/copy'
-import type { Tone } from '@/declarations/ui/theme'
+import type { Tone } from '@/declarations/ui/theme/shared'
 
 export interface ConfirmDialogProps {
   open: boolean
@@ -22,7 +22,7 @@ export interface ConfirmDialogProps {
 }
 
 /**
- * Two button overlay guarding a gesture that cannot be taken back
+ * Two button overlay guarding a gesture
  * @param {boolean} open - Overlay is mounted
  * @param {string} title - What is about to happen
  * @param {string} [description] - Consequence of confirming
@@ -30,7 +30,7 @@ export interface ConfirmDialogProps {
  * @param {string} [cancelLabel] - Name of the dismissing button
  * @param {ButtonVariant} [cancelVariant] - Look of the dismissing button
  * @param {Tone} [tone] - Weight of the gesture
- * @param {boolean} [pending] - Blocks both buttons while the action runs
+ * @param {boolean} [pending] - Blocks buttons while running
  * @param {() => void} onConfirm - Confirm handler
  * @param {() => void} onCancel - Dismiss handler
  * @return {JSX.Element}

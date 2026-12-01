@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import { prefersReducedMotion } from '@/utils/motion'
 
 /**
- * Reveal a text one character at a time
+ * Reveal text letter by letter
  * @param {string} text - Full text
  * @param {number} [stepMs] - Delay per character
  * @return {string} - Part shown so far

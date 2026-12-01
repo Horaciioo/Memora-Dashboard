@@ -3,17 +3,17 @@ import type { MouseEvent } from 'react'
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { PLAY_CHAT_EVENTS } from '@/declarations/play'
 import { PLAY_CHAT_UI, PLAY_CHAT_VERBS } from '@/declarations/ui/variants'
-import type { PlayMessageView } from '@/types/play'
+import type { PlayMessageView } from '@/types/games/play/chat'
 import { cn } from '@/utils/classnames'
-import { PlayMessageKinds } from '@/utils/constants/play'
+import { PlayMessageKinds } from '@/utils/constants/games/play'
 import { MINUTE_MS } from '@/utils/constants/time'
-import { formatClock } from '@/utils/format/modview'
+import { formatClock } from '@/utils/format/domains/modview'
 
-// Lines from one author within this gap share a header
+// Same author lines share header
 const GROUP_GAP_MS = 5 * MINUTE_MS
 
 /**
- * Same author shortly after, drawn without header
+ * Same author shortly after
  * @param {PlayMessageView} message - Line
  * @param {PlayMessageView} [previous] - Line before
  * @return {boolean} - Follows
@@ -27,7 +27,7 @@ const follows = (message: PlayMessageView, previous?: PlayMessageView): boolean 
   Date.parse(message.createdAt) - Date.parse(previous.createdAt) < GROUP_GAP_MS
 
 /**
- * One chat line: a table event, a follow up, or a line with its author
+ * Chat line event or author
  * @param {Object} props - Line
  * @param {PlayMessageView} props.message - Line
  * @param {PlayMessageView} [props.previous] - Chat line just above
@@ -45,10 +45,10 @@ export const PlayChatLine = ({
   message: PlayMessageView
   previous?: PlayMessageView
   onMenu: (event: MouseEvent) => void
-  // Compact HUD chat: one line per message
+  // Compact HUD chat one line each
   isHud?: boolean
 }) => {
-  // Table event: who, and what happened
+  // Table event who
   if (message.kind !== PlayMessageKinds.Text) {
     return (
       <div className={cn(PLAY_CHAT_UI.event, isHud && PLAY_CHAT_UI.lineHud)} onContextMenu={onMenu}>

@@ -3,13 +3,13 @@
 import { useRouter } from 'next/navigation'
 import { useMemo, useState } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Status } from '@/components/elements/display/Status'
 import { Button } from '@/components/elements/actions/Button'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
-import { FilterBar } from '@/components/structures/data/FilterBar'
-import type { FilterDefinition } from '@/components/structures/data/FilterBar'
-import { RowList } from '@/components/structures/data/RowList'
+import { FilterBar } from '@/components/structures/data/lists/FilterBar'
+import type { FilterDefinition } from '@/components/structures/data/lists/FilterBar'
+import { RowList } from '@/components/structures/data/lists/RowList'
 import { useUnbanRequests } from '@/core/hooks/data/unban/useUnbanRequests'
 import { useCopy } from '@/core/hooks/interaction/state/useCopy'
 import { useDebouncedValue } from '@/core/hooks/interaction/state/useDebouncedValue'
@@ -20,8 +20,8 @@ import { UNBAN_COPY } from '@/declarations/unban/copy'
 import { UNBAN_STATUS_REGISTRY } from '@/declarations/unban/registries'
 import { UNBAN_PERIOD_DAYS, UNBAN_SCREEN_COPY } from '@/declarations/unban/screen'
 import type { MenuItem } from '@/managers/front-end'
-import type { FieldOption } from '@/types/forms'
-import type { UnbanRequestItem } from '@/types/unban'
+import type { FieldOption } from '@/types/content/forms'
+import type { UnbanRequestItem } from '@/types/live/unban'
 import { periodStart } from '@/core/lib/unban/requestFilter'
 
 // Filters the address keeps
@@ -32,7 +32,7 @@ export interface RequestsTabProps {
 }
 
 /**
- * Filters and the plain list of requests, a row opens the person's page
+ * Filters & the plain list of requests
  * @param {RequestsTabProps} props - Perimeter
  * @return {JSX.Element}
  */
@@ -44,7 +44,7 @@ export const RequestsTab = ({ creators }: RequestsTabProps) => {
   const copyReference = useCopy(UNBAN_SCREEN_COPY.referenceCopied)
   const q = useDebouncedValue(search.trim(), 300)
 
-  // Start of the period, stable until the period changes
+  // Start of the period
   const periodDays = Number(values.period) || 0
   const from = useMemo(() => periodStart(periodDays), [periodDays])
   const filters = useMemo(

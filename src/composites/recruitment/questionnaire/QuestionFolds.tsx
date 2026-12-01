@@ -4,10 +4,10 @@ import { InterviewQuestion } from '@/composites/recruitment/questionnaire/Interv
 import { QuestionFold } from '@/composites/recruitment/questionnaire/QuestionFold'
 import type { ResolvedQuestion } from '@/core/lib/recruitment/questionnaire'
 import { INTERVIEW } from '@/declarations/ui/variants'
-import type { AnswerState } from '@/types/recruitment'
+import type { AnswerState } from '@/types/organisation/recruitment'
 
 export interface QuestionFoldsProps {
-  // Questions of one family drawn as folds
+  // Questions of family drawn as folds
   questions: ResolvedQuestion[]
   candidateId: string
   answers: Record<string, AnswerState>
@@ -16,10 +16,10 @@ export interface QuestionFoldsProps {
 }
 
 /**
- * Folds of which one is chosen, the others read as passed
+ * Folds of which one is chosen
  * @param {ResolvedQuestion[]} questions - Questions of the family
  * @param {string} candidateId - Applicant interviewed
- * @param {Record<string, AnswerState>} answers - What was written, by key
+ * @param {Record<string, AnswerState>} answers - What was written
  * @param {boolean} [disabled] - Blocks writing
  * @param {(key: string, patch: Partial<AnswerState>) => void} onAnswer - Called with what changed
  * @return {JSX.Element}
@@ -35,7 +35,7 @@ export const QuestionFolds = ({
   const isStruck = (question: ResolvedQuestion) => answers[question.key]?.skipped === true
   const hasChoice = questions.some(isStruck)
 
-  // Opening one chooses it, closing it gives all three back
+  // Opening one chooses it
   const toggle = (chosen: ResolvedQuestion) => {
     if (disabled) return
 

@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { AbsencesPanel } from '@/composites/absences/AbsencesPanel'
 import { ABSENCE_FIELDS, listOwnAbsences } from '@/core/services/absences/AbsenceService'
 import { requireUser } from '@/core/wrappers/requireUser'
 import { ABSENCE_COPY } from '@/declarations/absences/copy'
 import { ABSENCE_SETTINGS } from '@/declarations/configurations/settings'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: ABSENCE_COPY.title }
 

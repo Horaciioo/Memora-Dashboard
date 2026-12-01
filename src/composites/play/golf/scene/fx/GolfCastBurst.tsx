@@ -9,10 +9,10 @@ import type { Group, InstancedMesh, Mesh, MeshBasicMaterial } from 'three'
 import { fxStage } from '@/composites/play/golf/scene/fx/stage'
 import type { GolfPowerClock } from '@/composites/play/golf/scene/fx/stage'
 import type { GolfPaint } from '@/composites/play/golf/scene/decor/paint'
-import { GOLF_POWER_FX } from '@/declarations/play/golf/fx'
+import { GOLF_POWER_FX } from '@/declarations/play/golf/look/fx'
 import { GOLF_POWERS } from '@/declarations/play/golf/powers'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
-import type { GolfPowerName } from '@/utils/constants/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 const { castBurst } = GOLF_SCENE
 
@@ -23,7 +23,7 @@ const TURN = 2.39996
 const dummy = new Object3D()
 
 /**
- * Power changing right now on a ball, newest first
+ * Ball power now
  * @param {GolfPowerClock} clock - Power times
  * @param {number} now - Local ms
  * @return {{ power: GolfPowerName, isEnd: boolean, t: number } | null} - Change
@@ -42,8 +42,8 @@ const changeOf = (clock: GolfPowerClock, now: number) => {
 }
 
 /**
- * Squares bursting out of a ball a power lands on, a smaller puff when it wears off, tinted bonus or malus
- * @param {Object} props - Ball and colours
+ * Squares burst from ball
+ * @param {Object} props - Ball & colours
  * @param {RefObject<Group | null>} props.target - Ball drawn
  * @param {RefObject<GolfPowerClock>} props.clockRef - Power times of the ball
  * @param {GolfPaint} props.paint - Colours

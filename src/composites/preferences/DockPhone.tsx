@@ -1,10 +1,10 @@
 import type { NavigationItem } from '@/declarations/navigation'
 import { DOCK_COPY } from '@/declarations/pwa/copy'
 import { MOBILE_DOCK } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
-import type { LucideIcon } from '@/declarations/ui/icons'
-import { railIcon } from '@/declarations/ui/railIcons'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { LucideIcon } from '@/declarations/ui/glyphs/icons'
+import { railIcon } from '@/declarations/ui/glyphs/railIcons'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { DOCK_PHONE, SKELETON_BASE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -28,7 +28,7 @@ const Bone = ({ className }: { className: string }) => (
 )
 
 /**
- * One dock page, not clickable
+ * One dock page
  * @param {Object} props - Entry
  * @param {NavigationItem} props.item - Destination
  * @param {LucideIcon} props.Icon - Glyph
@@ -42,7 +42,7 @@ const PhoneEntry = ({ item, Icon }: { item: NavigationItem; Icon: LucideIcon }) 
 )
 
 /**
- * iPhone showing the dock as it will be
+ * iPhone showing the dock
  * @param {NavigationItem[]} left - Pages left of Home
  * @param {NavigationItem[]} right - Pages right of Home
  * @return {JSX.Element}

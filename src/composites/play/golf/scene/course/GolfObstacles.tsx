@@ -12,7 +12,7 @@ import type { GolfPaint } from '@/composites/play/golf/scene/decor/paint'
 import type { GolfHole, GolfMotion } from '@/core/lib/play/golf'
 import type { RefObject } from 'react'
 
-// Pair colours, one per portal pair
+// Pair colours
 const PAIR_PAINT = ['portal', 'portal-exit', 'boost', 'ice'] as const
 
 interface ObstacleProps {
@@ -20,13 +20,13 @@ interface ObstacleProps {
   paint: GolfPaint
   // Seconds since the hole opened
   clock: () => number
-  // Missing on neighbouring holes, hidden blocks stay hidden
+  // Missing on neighbouring holes
   motionRef?: RefObject<GolfMotion>
 }
 
 /**
- * Rail caps, ground bands, rounded blocks, portals, black holes, fans and totems of a hole
- * @param {ObstacleProps} props - Hole and clock
+ * Rail caps
+ * @param {ObstacleProps} props - Hole & clock
  * @return {JSX.Element}
  */
 

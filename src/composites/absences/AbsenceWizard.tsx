@@ -13,13 +13,13 @@ import { ABSENCE_KIND_CHOICES, ABSENCE_THEME_CHOICES } from '@/declarations/abse
 import { ABSENCE_COPY, ABSENCE_FIELD_COPY } from '@/declarations/absences/copy'
 import type { AbsenceAutopilot } from '@/declarations/absences/demo'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { ABSENCE_WIZARD } from '@/declarations/ui/variants'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import { AbsenceThemes } from '@/utils/constants/workflow'
-import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/workflow'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import { AbsenceThemes } from '@/utils/constants/organisation/absences'
+import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/organisation/workflow'
 import { cn } from '@/utils/classnames'
-import { absenceSentence } from '@/utils/format/absences'
+import { absenceSentence } from '@/utils/format/domains/absences'
 import { countDays } from '@/utils/format/time/dates'
 
 // Steps of a declaration
@@ -33,19 +33,19 @@ const STEPS = [
 
 export interface AbsenceWizardProps {
   booked: AbsenceSpan[]
-  // Days an absence must exceed to be declared
+  // Days absence must exceed
   thresholdDays: number
   isSaving: boolean
   issues: FieldIssue[]
   onSubmit: (values: FormValues) => Promise<boolean>
   onEdit: () => void
   onClose: () => void
-  // Fills the declaration by itself, to show how it is done
+  // Fills the declaration by itself
   autopilot?: AbsenceAutopilot
 }
 
 /**
- * Declaring an absence in five steps drawn as a vertical timeline
+ * Absence five steps timeline
  * @param {AbsenceWizardProps} props - Absences in the way
  * @return {JSX.Element}
  */
@@ -85,7 +85,7 @@ export const AbsenceWizard = ({
     }
   }
 
-  // The example's days, picked on the calendar by Memora
+  // The example's days
   const span = useMemo(
     () => (autopilot ? demoSpan(new Date(), thresholdDays, autopilot) : null),
     [autopilot, thresholdDays]

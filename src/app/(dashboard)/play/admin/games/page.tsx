@@ -6,12 +6,12 @@ import { readAdminGames, readPlayConfig } from '@/core/services/play'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { PLAY_CONFIG_COPY } from '@/declarations/play/config'
 import { PLAY_PAGE } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: PLAY_CONFIG_COPY.titleGames }
 
 /**
- * Play administration: games open or closed, featured games
+ * Play admin games open or closed
  * @return {Promise<JSX.Element>} - Games page
  */
 

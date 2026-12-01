@@ -3,9 +3,9 @@
 import { useCallback, useState } from 'react'
 
 /**
- * Scale fitting a fixed width in its box
+ * Scale fitting fixed width
  * @param {number} designWidth - Width drawn at
- * @return {{ ref: (node: HTMLElement | null) => void, scale: number }} - Box ref and scale
+ * @return {{ ref: (node: HTMLElement | null) => void, scale: number }} - Box ref & scale
  */
 
 export const useFitScale = (designWidth: number) => {

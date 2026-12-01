@@ -12,7 +12,7 @@ import { prefersReducedMotion } from '@/utils/motion'
  * @typedef {Object} MemoraSpeech
  * @property {ChatLine[]} thread - Entries so far
  * @property {boolean} isTyping - Memora is writing
- * @property {(texts: string[]) => Promise<void>} say - Memora writes lines one after the other
+ * @property {(texts: string[]) => Promise<void>} say - Memora writes lines in turn
  * @property {(text: string) => void} hear - The person's line
  * @property {() => void} show - Draw the identity in the thread
  */
@@ -31,8 +31,8 @@ const SPEECH_STAGE = 'presentation'
 const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
 
 /**
- * Memora writing line by line after her typing dots
- * @return {MemoraSpeech} - Thread and gestures
+ * Memora writes after typing dots
+ * @return {MemoraSpeech} - Thread & gestures
  */
 
 export const useMemoraSpeech = (): MemoraSpeech => {
@@ -40,7 +40,7 @@ export const useMemoraSpeech = (): MemoraSpeech => {
   const [isTyping, setTyping] = useState(false)
   const isAlive = useRef(true)
 
-  // Stops writing once the page is left
+  // Stops writing once page left
   useEffect(() => {
     isAlive.current = true
 

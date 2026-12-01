@@ -13,7 +13,7 @@ import { MOTION_TIMERS } from '@/declarations/ui/motion'
  */
 
 export const LoadingBar = () => {
-  // First loads and saves only
+  // First loads & saves only
   const loading = useIsFetching({ predicate: (query) => query.state.data === undefined })
   const saving = useIsMutating()
   const isBusy = loading + saving > 0

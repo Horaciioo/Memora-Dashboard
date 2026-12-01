@@ -1,7 +1,7 @@
 'use client'
 
 import { GolfEmptyOrb, GolfPowerOrb } from '@/composites/play/golf/GolfPowerOrb'
-import { useGolfHandStore } from '@/core/store/play/golfHand'
+import { useGolfHandStore } from '@/core/store/play/games/golfHand'
 import { canCastPower, handSize } from '@/core/lib/play/golf'
 import type { GolfGameSettings } from '@/core/lib/play/golf/settings'
 import type { GolfPlayerState } from '@/core/lib/play/golf'
@@ -9,23 +9,23 @@ import { GOLF_BOARD_COPY } from '@/declarations/play/golf/copy'
 import { GOLF_POWER_KINDS, GOLF_POWERS } from '@/declarations/play/golf/powers'
 import { GOLF_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { GolfPowerName } from '@/utils/constants/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 export interface GolfPowerSlotProps {
   me: GolfPlayerState
-  // Format, sets the hand size
+  // Format
   settings: Pick<GolfGameSettings, 'mode'>
   // Hole in play
   canUse: boolean
-  // No hole after, a finished player keeps the bonus
+  // No hole after
   isLastHole: boolean
   isSaving: boolean
   onUse: (power: GolfPowerName, slot: number) => void
 }
 
 /**
- * One case of the hand, empty or holding a power
- * @param {Object} props - Power, slot and gesture
+ * One case of the hand
+ * @param {Object} props - Power
  * @return {JSX.Element}
  */
 
@@ -75,8 +75,8 @@ const GolfHandCase = ({
 }
 
 /**
- * Hand of cases, effects worn
- * @param {GolfPowerSlotProps} props - Player and gesture
+ * Hand of cases
+ * @param {GolfPowerSlotProps} props - Player & gesture
  * @return {JSX.Element}
  */
 

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 import { isSafeHref } from '@/core/lib/pages'
 import { PAGE_EDITOR_COPY, PAGES_COPY } from '@/declarations/pages/copy'
-import type { PageDocument } from '@/types/pages'
+import type { PageDocument } from '@/types/content/pages'
 
 // Mark to wrapping tag
 const MARK_TAGS: Record<string, string> = {
@@ -34,7 +34,7 @@ const renderText = (node: PageDocument, key: string): ReactNode =>
     return tag ? createElement(tag, { key: `${key}-${index}` }, inner) : inner
   }, node.text ?? '')
 
-// Block to element, children rendered inside
+// Block to element
 const BLOCKS: Record<string, (node: PageDocument, children: ReactNode) => ReactNode> = {
   doc: (_node, children) => children,
   paragraph: (_node, children) => createElement('p', null, children),
@@ -91,7 +91,7 @@ export interface PageDocumentViewProps {
 }
 
 /**
- * Read-only render of a stored document, no editor needed
+ * Read-only render of a stored document
  * @param {PageDocument} content - Document
  * @return {JSX.Element}
  */

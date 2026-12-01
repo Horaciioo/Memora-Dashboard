@@ -30,13 +30,13 @@ import {
   concordatStyleChoicesOf,
 } from '@/declarations/play/concordat/settings'
 import { CONCORDAT_SETUP } from '@/declarations/ui/variants'
-import { CONCORDAT_RANDOM_STYLE } from '@/utils/constants/concordat'
-import type { ConcordatSizeName } from '@/utils/constants/concordat'
-import { CONCORDAT_WEAPONS } from '@/utils/constants/concordat'
+import { CONCORDAT_RANDOM_STYLE } from '@/utils/constants/games/concordat'
+import type { ConcordatSizeName } from '@/utils/constants/games/concordat'
+import { CONCORDAT_WEAPONS } from '@/utils/constants/games/concordat'
 
 import { hasTeams } from '@/core/lib/play/concordat/modes/rules'
 import { DATE_LOCALE } from '@/declarations/ui/dates'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 const TABS = [
   { value: 'game', label: CONCORDAT_SETUP_COPY.tabGame, icon: 'playPlayers' as const },
@@ -68,8 +68,8 @@ const LIMITS = [
 ]
 
 /**
- * Map, clock and weapons, picked before a Concordat game opens
- * @param {PlaySetupProps} props - Drawer state and handlers
+ * Map
+ * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */
 
@@ -87,7 +87,7 @@ export const ConcordatSetupDrawer = ({
     <K extends keyof ConcordatGameSettings>(key: K) =>
     (value: ConcordatGameSettings[K]) =>
       setSettings((previous) => ({ ...previous, [key]: value }))
-  // A new size keeps the region only when it fits
+  // New size keeps region if fits
   const setSize = (size: ConcordatSizeName) =>
     setSettings((previous) => ({
       ...previous,

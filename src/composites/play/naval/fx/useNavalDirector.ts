@@ -24,16 +24,16 @@ import type { NavalBoardState, NavalShotView, NavalStrikeView } from '@/core/lib
 import { NAVAL_CHOREOGRAPHIES, NAVAL_DIRECTION } from '@/declarations/play/naval/choreographies'
 import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
 import { NAVAL_WEAPONS } from '@/declarations/play/naval/weapons'
-import { NavalQualities, NavalWeapons } from '@/utils/constants/play'
+import { NavalQualities, NavalWeapons } from '@/utils/constants/games/naval'
 import { prefersReducedMotion } from '@/utils/motion'
 
-// Callout lifetime, in milliseconds
+// Callout lifetime
 const CALLOUT_MS = 1700
 
 /**
- * What a strike just did, for a callout
+ * What a strike just did
  * @typedef {Object} NavalCallout
- * @property {number} shipLength - Ship sent down, zero otherwise
+ * @property {number} shipLength - Ship sent down
  */
 
 export interface NavalCallout {
@@ -59,7 +59,7 @@ export interface NavalPlayback {
 }
 
 /**
- * Ship sent down by a strike and whether its whole fleet is gone
+ * Strike sinks ship fleet check
  * @param {NavalBoardState} board - Board
  * @param {NavalStrikeView} strike - Strike
  * @return {Omit<NavalCallout, 'id' | 'strike'>} - Outcome
@@ -79,7 +79,7 @@ const sinkingOf = (board: NavalBoardState, strike: NavalStrikeView) => {
 }
 
 /**
- * Strike laid on the clock from now
+ * Strike laid on clock
  * @param {NavalBoardState} board - Board
  * @param {NavalStrikeView} strike - Strike
  * @param {boolean} isShort - Impact only
@@ -107,9 +107,9 @@ const staged = (board: NavalBoardState, strike: NavalStrikeView, isShort: boolea
 }
 
 /**
- * Direct the strikes of each new board: a queue, a few at once, a jump when far behind
+ * Strikes queue for new board
  * @param {NavalBoardState} board - Board
- * @param {number} viewer - Seat of the viewer, minus one when watching
+ * @param {number} viewer - Seat of the viewer
  * @return {NavalPlayback} - Playback
  */
 
@@ -128,7 +128,7 @@ export const useNavalDirector = (board: NavalBoardState, viewer: number): NavalP
     timers: new Set<number>(),
   })
 
-  // Start what the lanes allow, settle each strike at its end
+  // Start what the lanes allow
   const pump = () => {
     const state = store.current
     const isCalm = prefersReducedMotion() || currentTier().name === NavalQualities.Minimal
@@ -157,7 +157,7 @@ export const useNavalDirector = (board: NavalBoardState, viewer: number): NavalP
     setScreen({ queue: state.queue, playing: state.playing })
   }
 
-  // New strikes of each board join the queue
+  // Board strikes join the queue
   useEffect(() => {
     const state = store.current
     state.latest = board

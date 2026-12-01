@@ -13,7 +13,7 @@ import { BOMB_BOARD_COPY, BOMB_MISS_COPY, fillPlayMessage } from '@/declarations
 import type { BombMissReason } from '@/declarations/play'
 import { BOMB_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 export interface BombTableProps {
   seats: BombFace[]
@@ -21,7 +21,7 @@ export interface BombTableProps {
   turnId: string | null
   draft: string
   miss: { word: string; reason: BombMissReason } | null
-  // Player the bomb just went off on
+  // Player bomb went off on
   blastId: string | null
   // Zero to one
   heat: number
@@ -29,8 +29,8 @@ export interface BombTableProps {
 }
 
 /**
- * The bomb in the middle, the players around it, an arrow on whoever must answer
- * @param {BombTableProps} props - Seats and turn
+ * The bomb in the middle
+ * @param {BombTableProps} props - Seats & turn
  * @return {JSX.Element}
  */
 

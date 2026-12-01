@@ -15,7 +15,7 @@ export interface GlossaryEntry {
 }
 
 /**
- * Words of the team, explained
+ * Words of the team
  * @type {GlossaryEntry[]}
  */
 
@@ -25,7 +25,7 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
     keywords: ['livecon'],
     lines: [
       'Le Livecon est le niveau de tension d’un live, de 3 (calme) à 1 (crise).',
-      // The levels are read where they are decided
+      // Levels read where decided
       ...FIXED_LIVECON_LEVELS.map((level) => `${level.name} : ${level.summary}`),
     ],
   },

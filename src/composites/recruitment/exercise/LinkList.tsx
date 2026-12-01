@@ -10,7 +10,7 @@ import { EXERCISE_COPY } from '@/declarations/recruitment/exerciseCopy'
 import { WRITTEN_CONTEXT_BY_KEY } from '@/declarations/recruitment/questionnaire/contexts'
 import type { ContextLevel } from '@/declarations/recruitment/questionnaire'
 import { EXERCISE_STYLES } from '@/declarations/ui/variants'
-import type { ExerciseLinkView } from '@/types/recruitment'
+import type { ExerciseLinkView } from '@/types/organisation/recruitment'
 import { cn } from '@/utils/classnames'
 
 // Label before each link
@@ -55,7 +55,7 @@ const statusOf = (link: ExerciseLinkView): string => {
 }
 
 /**
- * Links handed to the candidate, one per difficulty
+ * Links handed to the candidate
  * @param {LinkListProps} props - Component props
  * @return {JSX.Element}
  */

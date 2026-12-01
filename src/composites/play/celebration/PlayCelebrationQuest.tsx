@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 
 import { fillPlayMessage, PLAY_CELEBRATION, PLAY_CELEBRATION_COPY } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_CELEBRATION_UI } from '@/declarations/ui/variants'
 
 const SPARKS = Array.from({ length: PLAY_CELEBRATION.sparks }, (_, index) => index)
@@ -9,7 +9,7 @@ const RINGS = [0, 1]
 const FULL_TURN = 360
 
 /**
- * Quest done: a gold seal stamps in, rings and sparks leave it
+ * Quest gold seal stamp
  * @param {Object} props - Quest
  * @param {number} props.xp - XP paid
  * @return {JSX.Element}

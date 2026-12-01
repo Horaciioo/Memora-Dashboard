@@ -1,23 +1,23 @@
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { APP_ASSETS, APP_COMPANY, APP_NAME } from '@/declarations/app'
 import { PAGE_BANNER, PAGE_STYLES, UNBAN_SHELL_STYLES } from '@/declarations/ui/variants'
-import type { IntegrationCreator } from '@/types/onboarding'
+import type { IntegrationCreator } from '@/types/people/onboarding'
 
 export interface UnbanShellProps {
   title: string
   creator: IntegrationCreator | null
-  // Drawn inside a page of the dashboard rather than as the page itself
+  // Drawn inside dashboard page
   isPreview?: boolean
   children: ReactNode
 }
 
 /**
- * Frame of the public Deban. pages, built like the dashboard pages: photograph with the title over its foot, creator portrait on its lower edge
+ * Frame of the public Deban. pages
  * @param {string} title - Page title
- * @param {IntegrationCreator | null} creator - Creator the banner and portrait come from
+ * @param {IntegrationCreator | null} creator - Creator the banner & portrait come from
  * @param {boolean} [isPreview] - Drawn inside the dashboard
  * @param {ReactNode} children - Content under the heading
  * @return {JSX.Element}

@@ -6,13 +6,13 @@ import { scopedWhere } from '@/core/services/auth/ScopeService'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { youtuberOptions } from '@/core/services/work/shared'
 import { AUDIENCE_COPY } from '@/declarations/calendar/copy'
-import type { FieldOption, FormValues } from '@/types/forms'
-import { AcademySessionStatuses } from '@/utils/constants/hierarchy'
-import { EventVisibilities } from '@/utils/constants/workflow'
-import type { EventVisibilityName } from '@/utils/constants/workflow'
+import type { FieldOption, FormValues } from '@/types/content/forms'
+import { AcademySessionStatuses } from '@/utils/constants/training/academy'
+import { EventVisibilities } from '@/utils/constants/organisation/calendar'
+import type { EventVisibilityName } from '@/utils/constants/organisation/workflow'
 import type { Prisma } from '@prisma/client'
 
-// Form values naming a team or a promotion
+// Form values naming team or promotion
 const TEAM_PREFIX = 'team:'
 const SESSION_PREFIX = 'session:'
 const YOUTUBER_PREFIX = 'youtuber:'
@@ -23,7 +23,7 @@ const YOUTUBER_PREFIX = 'youtuber:'
  * @property {EventVisibilityName | null} visibility - Stored level
  * @property {string | null} audienceTeamId - Team shown to
  * @property {string | null} audienceSessionId - Promotion shown to
- * @property {string | null} youtuberId - Creator whose whole team it is shown to
+ * @property {string | null} youtuberId - Creator whose team sees it
  */
 
 interface AudienceColumns {
@@ -34,7 +34,7 @@ interface AudienceColumns {
 }
 
 /**
- * Read the teams and promotions an entry may be shown to
+ * Read teams & promotions for entry
  * @param {AccessScope} [scope] - Creator perimeter
  * @return {Promise<FieldOption[]>} - Select options
  */
@@ -62,7 +62,7 @@ export const audienceOptions = async (scope?: AccessScope): Promise<FieldOption[
   ])
 
   return [
-    // The whole team of the creator comes first, under the whole of Memora
+    // Whole creator team comes first
     ...youtubers.map((youtuber) => ({
       value: `${YOUTUBER_PREFIX}${youtuber.value}`,
       label: `${AUDIENCE_COPY.youtuberTeam} ${youtuber.label}`,
@@ -90,7 +90,7 @@ export const audienceOptions = async (scope?: AccessScope): Promise<FieldOption[
 }
 
 /**
- * Read the form value an entry's audience stands for
+ * Read form value of entry audience
  * @param {AudienceColumns} row - Entry columns
  * @return {string | null} - Select value
  */
@@ -106,7 +106,7 @@ export const audienceValue = (row: AudienceColumns): string | null => {
 }
 
 /**
- * Split the visibility pick into stored columns
+ * Split visibility pick into columns
  * @param {FormValues} values - Parsed body
  * @return {object} - Audience columns
  */
@@ -130,7 +130,7 @@ export const parseAudience = (values: FormValues) => {
 }
 
 /**
- * Form value standing for the whole team of a creator
+ * Form value for team of creator
  * @param {string} youtuberId - Creator identifier
  * @return {string} - Select value
  */
@@ -139,9 +139,9 @@ export const youtuberAudienceValue = (youtuberId: string): string =>
   `${YOUTUBER_PREFIX}${youtuberId}`
 
 /**
- * Creator whose whole team the visibility pick stands for
+ * Creator whose team visibility stands for
  * @param {FormValues} values - Parsed body
- * @return {string | null} - Creator identifier, none for any other pick
+ * @return {string | null} - Creator identifier
  */
 
 export const audienceYoutuberId = (values: FormValues): string | null => {
@@ -151,7 +151,7 @@ export const audienceYoutuberId = (values: FormValues): string | null => {
 }
 
 /**
- * Whether a visibility pick stands for the whole team of a creator
+ * Whether visibility pick is whole team
  * @param {string} value - Select value
  * @return {boolean} - True for a creator team
  */
@@ -159,7 +159,7 @@ export const audienceYoutuberId = (values: FormValues): string | null => {
 export const isYoutuberAudience = (value: string): boolean => value.startsWith(YOUTUBER_PREFIX)
 
 /**
- * Clauses opening the entries bound to a viewer's own teams
+ * Clauses opening bound team entries
  * @param {string} viewerId - Signed-in member identifier
  * @return {Promise<Prisma.CalendarEventWhereInput[]>} - Clauses to OR
  */
@@ -192,14 +192,14 @@ export const audienceClauses = async (
   const bound = { visibility: EventVisibilities.Team }
 
   return [
-    // Everyone of a team, its lead included
+    // Everyone of a team
     {
       ...bound,
       audienceLeadsOnly: false,
       audienceTeamId: { in: teams.map((team) => team.id) },
     },
     { ...bound, audienceLeadsOnly: true, audienceTeamId: { in: ledTeamIds } },
-    // Juniors and referents of a promotion
+    // Juniors & referents of a promotion
     {
       ...bound,
       audienceLeadsOnly: false,
@@ -208,3 +208,12 @@ export const audienceClauses = async (
     { ...bound, audienceLeadsOnly: true, audienceSessionId: { in: trainedIds } },
   ]
 }
+
+/**
+ * Audience of a live entry
+ * @param {EventVisibilityName | null} visibility - Level picked
+ * @return {EventVisibilityName} - Level stored
+ */
+
+export const liveVisibility = (visibility: EventVisibilityName | null): EventVisibilityName =>
+  !visibility || visibility === EventVisibilities.Everyone ? EventVisibilities.Youtuber : visibility

@@ -17,10 +17,10 @@ export * from '@/declarations/play/naval/maps/types'
 export const NAVAL_RANDOM_MAP = 'random'
 
 /**
- * Map read from its file, the words kept here
+ * Map read from its file
  * @param {string} id - Map key
  * @param {Record<string, unknown>} raw - File
- * @param {Object} words - Name and pitch
+ * @param {Object} words - Name & pitch
  * @return {NavalMapMeta} - Map
  */
 
@@ -36,7 +36,7 @@ const mapOf = (
 })
 
 /**
- * Maps of the naval battle, smallest first
+ * Maps of the naval battle
  * @type {Registry<string, NavalMapMeta>}
  */
 
@@ -72,7 +72,7 @@ export const NAVAL_MAPS = createRegistry<string, NavalMapMeta>({
 })
 
 /**
- * Name and size of a map, as shown everywhere
+ * Name & size of a map
  * @param {string} id - Map key
  * @return {string} - Like "Archipel tropical · 20x20"
  */
@@ -96,10 +96,10 @@ export const navalMapSize = (id: string): string => {
 }
 
 /**
- * What a sea of a game shows: its camera, and the map drawn around it when it fits the sea
+ * Game sea camera
  * @param {string | undefined} id - Map key
  * @param {number} size - Sea size
- * @return {{ camera: NavalCamera; mapId: string | null }} - Stage, no map for a sea of another size
+ * @return {{ camera: NavalCamera; mapId: string | null }} - Stage
  */
 
 export const navalStageOf = (

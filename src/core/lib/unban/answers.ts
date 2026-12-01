@@ -3,12 +3,12 @@ import { parseFormValues } from '@/core/lib/forms/parse'
 import { UNBAN_FORM_COPY } from '@/declarations/unban/copy'
 import { toFieldDefinitions } from '@/declarations/unban/form'
 import { formatDay } from '@/utils/format/time/dates'
-import { UnbanQuestionTypes } from '@/utils/constants/unban'
-import type { FieldIssue, FieldValue } from '@/types/forms'
+import { UnbanQuestionTypes } from '@/utils/constants/live/unban'
+import type { FieldIssue, FieldValue } from '@/types/content/forms'
 import type { UnbanAnswer, UnbanFormSnapshot, UnbanQuestion } from '@/declarations/unban/form'
 
 /**
- * Labels of the options a value picked
+ * Labels of picked value options
  * @param {UnbanQuestion} question - Question answered
  * @param {FieldValue} value - Answer
  * @return {string[] | undefined} - Picked labels
@@ -39,7 +39,7 @@ const toAnswer = (question: UnbanQuestion, value: FieldValue): UnbanAnswer => ({
 })
 
 /**
- * Answers, or why they were refused
+ * Answers
  * @typedef {Object} SubmissionCheck
  * @property {UnbanAnswer[]} answers - Kept answers
  * @property {FieldIssue[]} issues - Rejections
@@ -51,10 +51,10 @@ export interface SubmissionCheck {
 }
 
 /**
- * Validate a submission against the form it was served
+ * Submission checked against form served
  * @param {UnbanFormSnapshot} snapshot - Form served
  * @param {Record<string, unknown>} body - Raw answers by question
- * @return {SubmissionCheck} - Answers and rejections
+ * @return {SubmissionCheck} - Answers & rejections
  */
 
 export const checkSubmission = (
@@ -79,7 +79,7 @@ export const checkSubmission = (
 /**
  * Answer as a line of text
  * @param {UnbanAnswer} answer - Stored answer
- * @return {string | null} - Text, null when blank
+ * @return {string | null} - Text
  */
 
 export const answerText = (answer: UnbanAnswer): string | null => {
@@ -91,7 +91,7 @@ export const answerText = (answer: UnbanAnswer): string | null => {
 }
 
 /**
- * Answers as they are stored, through the cipher
+ * Answers as they are stored
  * @param {UnbanAnswer[]} answers - Kept answers
  * @return {string} - Stored text
  */
@@ -100,7 +100,7 @@ export const sealAnswers = (answers: UnbanAnswer[]): string =>
   encryptSecret(JSON.stringify(answers))
 
 /**
- * Answers back from their stored text, none when unreadable
+ * Answers back from their stored text
  * @param {string} stored - Stored text
  * @return {UnbanAnswer[]} - Answers
  */

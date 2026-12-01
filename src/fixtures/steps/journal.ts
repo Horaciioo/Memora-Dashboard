@@ -1,4 +1,4 @@
-import { EVENT_TYPES, type EventTypeName } from '@/utils/constants/events'
+import { EVENT_TYPES, type EventTypeName } from '@/utils/constants/organisation/events'
 import { NOTIFICATION_KINDS, type NotificationKindName } from '@/utils/constants/notifications'
 import { prisma, fx, FIXTURE_PREFIX } from '../lib/client.ts'
 import { day, plusMinutes } from '../lib/dates.ts'
@@ -14,7 +14,7 @@ type Origin = 'User' | 'System' | 'Automation' | 'Scheduler'
 const ORIGINS: Record<Origin, number> = { User: 0, System: 1, Automation: 2, Scheduler: 3 }
 
 /**
- * One journal line waiting to be written
+ * One journal line waiting
  * @typedef {Object} LogLine
  */
 
@@ -46,7 +46,7 @@ interface NoticeLine {
 }
 
 /**
- * Journal and notifications of everything the fixtures wrote
+ * Journal of everything fixtures wrote
  * @param {Cast} cast - People
  * @return {Promise<{ logs: number, notifications: number }>} - Counts
  */
@@ -58,7 +58,7 @@ export const seedJournal = async (cast: Cast) => {
   const leads = [...cast.responsables, cast.admins[1]]
   const byId = new Map(cast.everyone.map((person) => [person.id, person]))
 
-  // People: arrival, consent, edits of their file, logins
+  // Member activity log
   for (const person of cast.everyone) {
     const author = pick(leads.filter((lead) => lead.id !== person.id))
     logs.push(
@@ -573,7 +573,7 @@ export const seedJournal = async (cast: Cast) => {
     origin: 'System',
   })
 
-  // Loose mentions and access changes
+  // Loose mentions & access changes
   for (let count = 0; count < 30; count += 1) {
     const recipient = count % 2 === 0 ? cast.root : pick(cast.everyone)
     notices.push(
@@ -596,7 +596,7 @@ export const seedJournal = async (cast: Cast) => {
     )
   }
 
-  // The root admin also hears about what the responsables do
+  // Root admin hears what responsables do
   for (const project of projects.slice(0, 6)) {
     notices.push({
       kind: 'ProjectAssigned',

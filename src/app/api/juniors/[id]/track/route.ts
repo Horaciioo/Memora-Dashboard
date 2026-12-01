@@ -3,10 +3,10 @@ import { createProtectedRoute } from '@/core/lib/http/route'
 import { academyScope } from '@/core/services/academy/AcademyScope'
 import { juniorAccount } from '@/core/services/academy/AcademyService'
 import { readParkour, resignJunior } from '@/core/services/academy/parkour/ParkourService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { PARKOUR_COPY } from '@/declarations/academy/parkour'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import { Permissions } from '@/utils/constants/permissions'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.AcademyRead,
@@ -26,7 +26,7 @@ export const POST = createProtectedRoute({
     const { accountId } = await juniorAccount(params.id, scope)
 
     if (raw.action === 'resign') {
-      // Only a responsable or above records a departure
+      // Only responsable or above records departure
       if (!access.isResponsable) throw forbidden()
 
       await resignJunior(params.id, scope, session.id)

@@ -10,15 +10,15 @@ import { GUIDE_COPY } from '@/declarations/academy/copy'
 import { GUIDE_PARAMS, PIM_DESTINATION_REGISTRY } from '@/declarations/academy/guides'
 import { GUIDE_TOUR } from '@/declarations/ui/variants'
 
-// Room around the control and between the ring and the bubble
+// Room round control & bubble
 const RING_PADDING = 6
 const BUBBLE_GAP = 12
 
-// Frames a control may take to appear
+// Frames control may take to appear
 const SEARCH_FRAMES = 120
 
 /**
- * Where the ring and the bubble sit
+ * Where the ring & the bubble sit
  * @typedef {Object} TourSpot
  * @property {DOMRect} rect - Control box
  * @property {boolean} above - Bubble goes above the control
@@ -46,7 +46,7 @@ export const GuideHost = () => {
   const [spot, setSpot] = useState<TourSpot | null>(null)
   const mark = destination?.marks[index] ?? null
 
-  // Follow the control while the page moves
+  // Control follows page while moving
   useEffect(() => {
     if (!mark) return
 

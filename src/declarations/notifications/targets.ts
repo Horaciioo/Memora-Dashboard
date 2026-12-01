@@ -2,7 +2,7 @@ import { createRegistry } from '@/core/lib/registry'
 import { ROUTES } from '@/declarations/navigation'
 
 /**
- * Kind of record a notification points at
+ * Record kind a notification points at
  * @type {string}
  */
 
@@ -41,7 +41,7 @@ interface NotificationTargetOption {
 }
 
 /*
- * A notification stores its target as a kind and an identifier
+ * Notification target as kind & id
  */
 
 const NOTIFICATION_TARGET_MAP: Record<NotificationTargetName, NotificationTargetOption> = {
@@ -65,7 +65,7 @@ const NOTIFICATION_TARGET_MAP: Record<NotificationTargetName, NotificationTarget
     route: (id) => (id ? ROUTES.session(id) : ROUTES.academy),
   },
   home: { label: 'tes tâches', route: () => ROUTES.home },
-  // Opened by Memora, never a page
+  // Opened by Memora
   identity: { label: 'l’identifiant', route: () => null },
   playGame: { label: 'la partie', route: (id) => (id ? ROUTES.playSession(id) : ROUTES.play) },
   playGroup: { label: 'le groupe', route: () => ROUTES.play },
@@ -85,7 +85,7 @@ const NOTIFICATION_TARGET_MAP: Record<NotificationTargetName, NotificationTarget
 export const NOTIFICATION_TARGETS = createRegistry(NOTIFICATION_TARGET_MAP)
 
 /**
- * Page whose rail entry lights up on an unseen mention
+ * Rail entry lit by unseen mention
  * @type {Partial<Record<NotificationTargetName, string>>}
  */
 

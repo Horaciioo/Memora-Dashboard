@@ -7,12 +7,12 @@ import {
   topicFields,
   touchMeeting,
 } from '@/core/services/work/MeetingService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { CHANGE_COPY } from '@/declarations/activity/changes'
 import { ACTIVITY_COPY } from '@/declarations/activity/copy'
 import { notifyMentions } from '@/core/services/system/NotificationService'
 import { assertMeetingVisible, workViewer } from '@/core/services/work/visibility'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.MeetingContentRead,

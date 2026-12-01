@@ -15,7 +15,7 @@ import type {
 import { DB_COPY } from '@/declarations/nexus/modulesCopy'
 import { NEXUS_COPY } from '@/declarations/nexus/copy'
 
-// Stored line as the rollback reads it
+// Stored line as rollback reads
 interface Line {
   id: string
   commandId: string | null
@@ -24,11 +24,11 @@ interface Line {
   after: Row
 }
 
-// Json column back to a plain record
+// Json column back to plain record
 const asRow = (value: unknown): Row =>
   value && typeof value === 'object' && !Array.isArray(value) ? (value as Row) : {}
 
-// Stored text back to the column type
+// Stored text back to column type
 const fromStored = (handle: EntityHandle, stored: Row): Row =>
   Object.fromEntries(
     Object.entries(stored).map(([name, value]) => {
@@ -63,7 +63,7 @@ const loadLine = async (context: HandlerContext, auditId: string): Promise<Line>
   return line
 }
 
-// Row now, null when gone
+// Row now
 const readNow = async (client: DbClient, handle: EntityHandle, id: string) => {
   const row = await delegateOf(client, handle.key).findUnique({
     where: { id },
@@ -73,7 +73,7 @@ const readNow = async (client: DbClient, handle: EntityHandle, id: string) => {
   return row ? plain(row) : null
 }
 
-// Current state must still be the audit's after
+// Audit state must still hold after
 const assertStill = (current: Row | null, expected: Row): Row => {
   if (!current || !sameValue(pick(current, Object.keys(expected)), expected)) {
     throw conflict(DB_COPY.stateMoved)
@@ -83,7 +83,7 @@ const assertStill = (current: Row | null, expected: Row): Row => {
 }
 
 /**
- * Describe and optionally undo one audit line
+ * Describe & optionally undo one audit line
  * @param {HandlerContext} context - Handler context
  * @param {boolean} apply - Write the undo
  * @param {string} [auditId] - Line to undo

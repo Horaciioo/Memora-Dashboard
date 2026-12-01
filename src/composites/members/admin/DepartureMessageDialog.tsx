@@ -1,7 +1,7 @@
 'use client'
 
 import { Button } from '@/components/elements/actions/Button'
-import { DiscordMessage } from '@/components/elements/display/DiscordMessage'
+import { DiscordMessage } from '@/components/elements/display/text/DiscordMessage'
 import { Dialog } from '@/components/structures/overlays/Dialog'
 import { useCopy } from '@/core/hooks/interaction/state/useCopy'
 import { MEMBER_ADMIN_COPY } from '@/declarations/members/admin'
@@ -16,7 +16,7 @@ export interface DepartureMessageDialogProps {
 }
 
 /**
- * Departure message drawn as Discord shows it, with a button to copy it
+ * Departure message as Discord
  * @param {boolean} open - Overlay is mounted
  * @param {string} body - Discord markdown
  * @param {() => void} onClose - Dismiss handler

@@ -14,7 +14,7 @@ import {
 import { storeImage, creatorPortrait, creatorBanner } from './images.ts'
 
 /**
- * Reference rows every later step points at
+ * Reference rows later steps point at
  * @typedef {Object} Reference
  */
 
@@ -91,7 +91,7 @@ const seedCreators = async (): Promise<Reference['creators']> => {
 }
 
 /**
- * Write a named reference row only when no row carries that name yet
+ * Named reference row if absent
  * @template TRow - Row shape
  * @param {() => Promise<TRow | null>} find - Lookup by name
  * @param {() => Promise<TRow>} create - Creation
@@ -104,7 +104,7 @@ const ensure = async <TRow>(
 ): Promise<TRow> => (await find()) ?? create()
 
 /**
- * Write every reference collection the fixtures need
+ * Every reference collection fixtures need
  * @return {Promise<Reference>} - Reference rows
  */
 
@@ -312,7 +312,7 @@ export const seedReference = async (): Promise<Reference> => {
     }
   }
 
-  // Each creator opens the trades it recruits for
+  // Each creator opens its recruiting trades
   for (const creator of creators) {
     for (const [position, key] of (Object.keys(functions) as FunctionKey[]).entries()) {
       if (key === 'functionAnimator' && !chance(0.5)) continue
@@ -370,7 +370,7 @@ export const seedReference = async (): Promise<Reference> => {
 }
 
 /**
- * Clone the reference sanction panels onto every creator that has none yet
+ * Clone reference sanction panels
  * @param {Reference['creators']} creators - Creators
  * @param {Reference['levels']} levels - Livecon levels
  * @return {Promise<void>} - Written

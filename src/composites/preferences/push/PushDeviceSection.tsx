@@ -4,7 +4,7 @@ import { Section } from '@/components/structures/page/Section'
 import { PushDeviceCard } from '@/composites/preferences/push/PushDeviceCard'
 import { PUSH_COPY } from '@/declarations/pwa/copy'
 import type { PushDeviceState } from '@/core/hooks/pwa'
-import type { PushSupport } from '@/types/pwa'
+import type { PushSupport } from '@/types/system/pwa'
 
 export interface PushDeviceSectionProps {
   device: PushDeviceState
@@ -22,7 +22,7 @@ const BLOCKED_COPY: Record<Exclude<PushSupport, 'available'>, string> = {
 }
 
 /**
- * Pushes on this browser: state and switch
+ * Browser pushes switch
  * @param {PushDeviceState} device - This browser
  * @param {boolean} isConfigured - Server holds its keys
  * @param {() => void} onEnable - Turns pushes on

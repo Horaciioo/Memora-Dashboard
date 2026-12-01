@@ -2,7 +2,7 @@ import 'server-only'
 
 import { commentFields } from '@/core/lib/forms/commentFields'
 
-import { bannedIdentifiers } from '@/core/services/recruitment/BanService'
+import { bannedIdentifiers } from '@/core/services/recruitment/candidates/BanService'
 import { isObserver } from '@/core/services/recruitment/observers/ObserverReader'
 import { maskForObserver } from '@/core/services/recruitment/observers/ObserverMask'
 import {
@@ -12,16 +12,20 @@ import {
   sessionFields,
   stepFields,
 } from '@/core/services/recruitment'
-import { readRecordTreeActivity } from '@/core/services/system/ActivityService'
-import type { ActivityEntry } from '@/core/services/system/ActivityService'
-import { JOURNAL_FILES } from '@/core/services/system/FileJournal'
+import { readRecordTreeActivity } from '@/core/services/system/activity/ActivityService'
+import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
+import { JOURNAL_FILES } from '@/core/services/system/files/FileJournal'
 import type { RecruitmentGuard } from '@/core/wrappers/requireRecruitment'
-import type { RecruitmentDetail, RecruitmentFields, RecruitmentRights } from '@/types/recruitment'
-import { LEADERSHIP_ROLES } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
+import type {
+  RecruitmentDetail,
+  RecruitmentFields,
+  RecruitmentRights,
+} from '@/types/organisation/recruitment'
+import { LEADERSHIP_ROLES } from '@/utils/constants/access/hierarchy'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * One recruitment file as a page renders it
+ * Recruitment file as page renders
  * @typedef {Object} LoadedRecruitment
  * @property {RecruitmentDetail} detail - Session in full
  * @property {RecruitmentFields} fields - Declarations of the forms
@@ -39,10 +43,10 @@ export interface LoadedRecruitment {
 }
 
 /**
- * Load a recruitment file with its forms and rights
+ * Load recruitment file with rights
  * @param {string} id - Session identifier
  * @param {RecruitmentGuard} guard - Guarded viewer
- * @return {Promise<LoadedRecruitment | null>} - File, or null when out of reach
+ * @return {Promise<LoadedRecruitment | null>} - File
  */
 
 export const loadRecruitment = async (
@@ -52,21 +56,21 @@ export const loadRecruitment = async (
   const read = await readSession(id, perimeter).catch(() => null)
   if (!read) return null
 
-  // An observer never gets a way to reach a candidate, nor reads the remarks
+  // Observer never reaches candidate
   const detail = observing
     ? { ...read, comments: [], participants: [], candidates: read.candidates.map(maskForObserver) }
     : read
 
-  // An observer never writes nor reads the journal
+  // Observer never writes or reads journal
   const allowed = (permission: Parameters<typeof access.can>[0]) =>
     !observing && access.can(permission)
-  // Responsables and above only
+  // Responsables & above only
   const canReadLogs =
     allowed(Permissions.WorkLogRead) && (session.isRoot || LEADERSHIP_ROLES.includes(session.role))
 
   const seated = await isObserver(id, session.id)
 
-  // Anyone already seated stays valid and shown, whatever their function now
+  // Anyone already seated stays valid & shown
   const keptObservers = [
     ...(detail.summary.values.observerIds as string[]),
     ...detail.candidates.flatMap((candidate) => candidate.observers.map((seat) => seat.id)),
@@ -90,7 +94,7 @@ export const loadRecruitment = async (
   ])
 
   return {
-    // Those who manage read every barred identifier, recruiters the ones of this session
+    // Managers read every barred identifier
     detail: allowed(Permissions.RecruitmentManage)
       ? { ...detail, bannedIds: await bannedIdentifiers() }
       : allowed(Permissions.RecruitmentCandidateWrite)

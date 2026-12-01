@@ -3,7 +3,7 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import { FORM_SETTINGS, TIMEOUT_SETTINGS } from '@/declarations/configurations/settings'
-import type { HandleLookupResult } from '@/types/social'
+import type { HandleLookupResult } from '@/types/content/social'
 
 // Characters a handle may hold
 const HANDLE_PATTERN = /^[A-Za-z0-9._-]+$/
@@ -11,7 +11,7 @@ const HANDLE_PATTERN = /^[A-Za-z0-9._-]+$/
 // Only the document head is read
 const HEAD_END = '</head>'
 
-// Title and meta contents of a page head
+// Title & meta of page head
 const HEAD_TEXT = /<title[^>]*>([^<]*)<\/title>|<meta[^>]+content="([^"]*)"/gi
 
 /**
@@ -26,7 +26,7 @@ const isProbeable = (handle: string): boolean =>
   HANDLE_PATTERN.test(handle)
 
 /**
- * Title and meta text of a page
+ * Title & meta text of a page
  * @param {string} html - Page source
  * @return {string} - Lowered head text
  */
@@ -43,7 +43,7 @@ const headText = (html: string): string => {
 const PAGE_TITLE =
   /<meta[^>]+property="og:title"[^>]+content="([^"]*)"|<title[^>]*>([^<]*)<\/title>/i
 
-// Where a title stops naming the profile and starts naming the site
+// Where title stops naming profile
 const TITLE_SEPARATORS = /\s[-|·•]\s/
 
 /**
@@ -63,10 +63,10 @@ const profileLabel = (html: string, handle: string): string => {
 }
 
 /**
- * Probe whether an account exists on a declared network
+ * Account on declared network probe
  * @param {string} networkId - Network identifier
  * @param {string} handle - Typed handle
- * @return {Promise<HandleLookupResult>} - Verdict and the accounts to pick from
+ * @return {Promise<HandleLookupResult>} - Verdict & the accounts to pick from
  */
 
 export const lookupHandle = async (
@@ -80,7 +80,7 @@ export const lookupHandle = async (
 
   if (!isProbeable(handle)) return { verdict: 'missing', matches: [] }
 
-  // The probe never leaves the network's own host
+  // Probe never leaves network host
   const base = new URL(network.urlPrefix)
   const target = new URL(`${network.urlPrefix}${handle}`)
   if (target.host !== base.host || target.protocol !== 'https:') {
@@ -99,7 +99,7 @@ export const lookupHandle = async (
       return { verdict: 'missing', matches: [] }
     if (response.status !== 200) return { verdict: 'unknown', matches: [] }
 
-    // A page naming the handle is theirs
+    // Page naming handle is theirs
     const html = await response.text()
     if (!headText(html).includes(handle.toLowerCase())) return { verdict: 'unknown', matches: [] }
 

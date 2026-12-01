@@ -19,7 +19,7 @@ const WelcomeFlow = dynamic(
 )
 
 /**
- * Whatever the first visit shows right now
+ * First visit now shows
  * @return {JSX.Element | null}
  */
 

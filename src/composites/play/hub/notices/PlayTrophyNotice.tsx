@@ -7,7 +7,7 @@ import { dismissTrophyNoticeAction } from '@/app/(dashboard)/play/actions'
 import { Button } from '@/components/elements/actions/Button'
 import { useFocusTrap } from '@/core/hooks/interaction/layout/overlay/useFocusTrap'
 import { PLAY_TROPHY_NOTICE } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_HUB, PLAY_TROPHY_UI } from '@/declarations/ui/variants'
 import type { TrophyNotice } from '@/core/services/play'
 import { cn } from '@/utils/classnames'
@@ -17,7 +17,7 @@ import { formatNumber } from '@/utils/format/numbers'
 const format = (value: number): string => formatNumber(value)
 
 /**
- * Box telling what the trophy change paid
+ * Box showing trophy payment
  * @param {Object} props - Notice
  * @param {TrophyNotice | null} props.notice - Sum to announce
  * @return {JSX.Element | null}

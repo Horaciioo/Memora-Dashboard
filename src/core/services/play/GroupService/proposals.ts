@@ -2,15 +2,15 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { forbidden, notFound } from '@/core/lib/errors'
 import { readBodyText } from '@/core/lib/play'
-import { createSession } from '@/core/services/play/LobbyService'
-import { inviteToSession } from '@/core/services/play/PlayInviteService'
+import { createSession } from '@/core/services/play/room/LobbyService'
+import { inviteToSession } from '@/core/services/play/social/PlayInviteService'
 import { PLAY_GAMES, PLAY_GROUP_COPY, PLAY_GROUP_ERRORS } from '@/declarations/play'
-import { PlayInviteRoles, PlayVisibilities } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import { PlayInviteRoles, PlayVisibilities } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 import { requireGroup, tellGroup } from '@/core/services/play/GroupService/shared'
 
 /**
- * Propose a game to the group, or take the proposal back
+ * Propose a game to the group
  * @param {string} accountId - Member
  * @param {string} groupId - Group
  * @param {Record<string, unknown>} raw - Body with the game
@@ -34,7 +34,7 @@ export const proposeGroupGame = async (
 }
 
 /**
- * Game named in a body, playable only
+ * Game named in a body
  * @param {Record<string, unknown>} raw - Body
  * @return {PlayGameName} - Game
  */
@@ -48,7 +48,7 @@ const gameOf = (raw: Record<string, unknown>): PlayGameName => {
 }
 
 /**
- * Drop a proposal, by its author or the host
+ * Drop a proposal
  * @param {string} accountId - Member
  * @param {string} groupId - Group
  * @param {string} proposalId - Proposal
@@ -71,7 +71,7 @@ export const dropGroupProposal = async (
 }
 
 /**
- * Open a private table for the group, call everyone in and post it in the chat
+ * Open private table for group
  * @param {string} accountId - Member
  * @param {string} groupId - Group
  * @param {Record<string, unknown>} raw - Body with the game

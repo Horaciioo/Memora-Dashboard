@@ -1,15 +1,15 @@
 'use client'
 
 import { ModActionTools } from '@/composites/modview/actions/ModActionTools'
-import { FlaggedText } from '@/composites/modview/FlaggedText'
-import { WindowEmpty } from '@/composites/modview/ModWindow'
+import { FlaggedText } from '@/composites/modview/automod/FlaggedText'
+import { WindowEmpty } from '@/composites/modview/layout/ModWindow'
 import type { ActRunner, GateCheck } from '@/composites/modview/types'
 import type { Watchlist } from '@/core/hooks/interaction/state/moderation/useWatchlist'
-import { MODVIEW_WATCH_COPY as COPY } from '@/declarations/modview/watch'
-import { ICONS } from '@/declarations/ui/icons'
+import { MODVIEW_WATCH_COPY as COPY } from '@/declarations/modview/settings/watch'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_WATCH } from '@/declarations/ui/variants'
-import type { Chatter } from '@/types/modview'
-import { formatClock } from '@/utils/format/modview'
+import type { Chatter } from '@/types/live/chat'
+import { formatClock } from '@/utils/format/domains/modview'
 
 export interface WatchPanelProps {
   watchlist: Watchlist
@@ -19,7 +19,7 @@ export interface WatchPanelProps {
 }
 
 /**
- * Lines of the viewers under watch, apart from the chat
+ * Lines of the viewers under watch
  * @param {WatchPanelProps} props - Panel props
  * @return {JSX.Element}
  */

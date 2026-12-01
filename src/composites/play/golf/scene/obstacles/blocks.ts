@@ -10,13 +10,13 @@ import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 
 const { block } = GOLF_SCENE
 
-// Normal height from which a face counts as the top
+// Normal height counts as top
 const TOP = 0.7
 
 /**
- * Rounded box filling exactly the collider of a level block
+ * Rounded box level collider
  * @param {GolfBlock} entry - Block
- * @return {BufferGeometry} - Geometry, placed
+ * @return {BufferGeometry} - Geometry
  */
 
 export const roundBlockGeometry = (entry: GolfBlock): BufferGeometry => {
@@ -35,11 +35,11 @@ export const roundBlockGeometry = (entry: GolfBlock): BufferGeometry => {
 }
 
 /**
- * Every level block of a hole in one geometry, the top lighter than the sides
+ * Hole level blocks one geometry
  * @param {GolfBlock[]} blocks - Blocks
  * @param {Color} side - Side colour
  * @param {Color} top - Top colour
- * @return {BufferGeometry | null} - Geometry, none without level blocks
+ * @return {BufferGeometry | null} - Geometry
  */
 
 export const roundBlocks = (

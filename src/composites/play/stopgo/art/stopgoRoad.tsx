@@ -9,8 +9,8 @@ interface Place {
 }
 
 /**
- * Dusk sky, grass and the road running to the horizon
- * @param {object} props - Id prefix, size, vanishing point and lane slot
+ * Dusk sky
+ * @param {object} props - Id prefix
  * @return {JSX.Element}
  */
 
@@ -77,7 +77,7 @@ export const StopGoRoad = ({
 }
 
 /**
- * French kilometre stone: white body, red cap, road and distance
+ * French kilometre stone
  * @param {object} props - Place
  * @return {JSX.Element}
  */
@@ -102,7 +102,7 @@ export const StopGoStone = ({ place }: { place: Place }) => (
 )
 
 /**
- * Danger sign on its pole, a car skidding inside
+ * Danger sign on its pole
  * @param {object} props - Place
  * @return {JSX.Element}
  */
@@ -135,8 +135,8 @@ export const StopGoSign = ({ place }: { place: Place }) => (
 )
 
 /**
- * Traffic light housing; lamps given as children so the banner can cycle them
- * @param {object} props - Place and lamp states
+ * Traffic light housing lamps
+ * @param {object} props - Place & lamp states
  * @return {JSX.Element}
  */
 

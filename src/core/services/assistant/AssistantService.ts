@@ -1,9 +1,9 @@
 import 'server-only'
 
-import { readPageContext } from '@/core/lib/assistant/context'
+import { readPageContext } from '@/core/lib/assistant/talk/context'
 import { isNexusInput } from '@/core/lib/nexus/intercept'
-import { parseCommand } from '@/core/lib/assistant/parse'
-import { resolveAbsence } from '@/core/services/assistant/absences'
+import { parseCommand } from '@/core/lib/assistant/language/parse'
+import { resolveAbsence } from '@/core/services/assistant/topics/absences'
 import {
   resolveAway,
   resolveBirthdays,
@@ -23,26 +23,30 @@ import {
   resolveProjectPoint,
 } from '@/core/services/assistant/work'
 import { resolveBatch } from '@/core/services/assistant/batches'
-import { resolveTopic } from '@/core/services/assistant/meetingEdits'
+import { resolveTopic } from '@/core/services/assistant/actions/meetingEdits'
 import { resolveNeverDo } from '@/core/services/assistant/forbidden'
-import { resolveGesture } from '@/core/services/assistant/gestures'
+import { resolveGesture } from '@/core/services/assistant/actions/gestures'
 import {
   resolveAssign,
   resolveComment,
   resolvePostpone,
   resolvePriority,
-} from '@/core/services/assistant/taskEdits'
+} from '@/core/services/assistant/actions/taskEdits'
 import { resolveWhy } from '@/core/services/assistant/access'
-import { resolveWhatsNew } from '@/core/services/assistant/news'
-import { resolveCapabilities, resolveGuide, resolveWhere } from '@/core/services/assistant/help'
-import { resolveLive } from '@/core/services/assistant/lives'
-import { resolveLogs } from '@/core/services/assistant/logs'
-import { resolveNavigation } from '@/core/services/assistant/navigation'
-import { resolveRecord } from '@/core/services/assistant/records'
-import { chatReply } from '@/core/services/assistant/chat'
+import { resolveWhatsNew } from '@/core/services/assistant/topics/news'
+import {
+  resolveCapabilities,
+  resolveGuide,
+  resolveWhere,
+} from '@/core/services/assistant/topics/help'
+import { resolveLive } from '@/core/services/assistant/topics/lives'
+import { resolveLogs } from '@/core/services/assistant/topics/logs'
+import { resolveNavigation } from '@/core/services/assistant/actions/navigation'
+import { resolveRecord } from '@/core/services/assistant/actions/records'
+import { freeReply } from '@/core/services/assistant/free'
 import { askChoice, notUnderstood, refuse } from '@/core/services/assistant/reply'
 import type { Resolver, ResolverContext } from '@/core/services/assistant/reply'
-import { resolveCreateTask } from '@/core/services/assistant/tasks'
+import { resolveCreateTask } from '@/core/services/assistant/topics/tasks'
 import { ruleOf } from '@/declarations/assistant/domains'
 import type { AssistantIntentName } from '@/declarations/assistant/domains'
 import { ASSISTANT_COPY } from '@/declarations/assistant/copy'
@@ -104,14 +108,14 @@ const RESOLVERS: Record<AssistantIntentName, Resolver> = {
  * Interpret a sentence
  * @param {AssistantRequest} request - Palette request
  * @param {Omit<ResolverContext, 'parsed' | 'request' | 'page'>} context - Signed-in member
- * @return {Promise<AssistantProposal>} - Proposal, never run
+ * @return {Promise<AssistantProposal>} - Proposal
  */
 
 export const interpret = async (
   request: AssistantRequest,
   context: Omit<ResolverContext, 'parsed' | 'request' | 'page'>
 ): Promise<AssistantProposal> => {
-  // The console has its own door only
+  // Console has own door only
   if (isNexusInput(request.text)) return notUnderstood()
 
   // Today in the member zone
@@ -120,10 +124,10 @@ export const interpret = async (
     pathname: request.pathname,
     intent: request.filled.intent,
   })
-  // No intent: she chats instead of giving up
-  if (!parsed.intent) return chatReply(request.text, request.pathname, context.session.displayName)
+  // No intent she chats instead
+  if (!parsed.intent) return freeReply(request.text, request.pathname, context.session)
 
-  // Two readings too close: the member picks one
+  // Close readings member picks
   if (parsed.rivals.length > 0) {
     return askChoice({
       intent: parsed.intent,
@@ -136,7 +140,7 @@ export const interpret = async (
     })
   }
 
-  // The right is checked before anything is read
+  // Right checked before anything read
   const permission = ruleOf(parsed.intent).permission
   if (permission && !context.access.can(permission)) return refuse(parsed.intent)
 

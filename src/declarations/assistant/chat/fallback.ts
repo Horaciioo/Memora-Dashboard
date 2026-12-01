@@ -1,5 +1,5 @@
 /**
- * What she says when no subject fits, the suggestions follow the line
+ * Memora's no-subject line
  * @type {Record<'lost' | 'outside' | 'short', readonly string[]>}
  */
 
@@ -21,7 +21,7 @@ export const CHAT_FALLBACK = {
     'Là, je ne peux pas t’aider, je reste dans l’univers de Memora. Par exemple :',
     'Je préfère ne pas inventer, ça ne fait pas partie de ce que je sais. Je peux faire :',
   ],
-  // A word or two, nothing to hold on to
+  // A word or two
   short: [
     'Je t’écoute, mais je n’ai pas saisi. Précise un peu, ou essaie :',
     'Un peu court pour moi. Dis-m’en plus, ou choisis :',

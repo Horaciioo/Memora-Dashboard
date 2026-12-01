@@ -11,7 +11,7 @@ import { DISCORD_ID_COPY } from '@/declarations/discord/copy'
 import { DISCORD_ID_KIND_REGISTRY, kindOfToken } from '@/declarations/discord/registries'
 import { PLANNING_COPY } from '@/declarations/recruitment/copy'
 import { ANNOUNCEMENT_DRAWER } from '@/declarations/ui/variants'
-import type { FormValues } from '@/types/forms'
+import type { FormValues } from '@/types/content/forms'
 
 const KIND_OPTIONS = toOptions(DISCORD_ID_KIND_REGISTRY)
 

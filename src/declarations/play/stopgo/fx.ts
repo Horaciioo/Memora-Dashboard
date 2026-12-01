@@ -1,7 +1,7 @@
 import type { StopGoSoundName } from '@/declarations/play/stopgo/sounds'
 
 /**
- * Mark worn by a car for a moment
+ * Mark a car wears briefly
  * @type {readonly string[]}
  */
 
@@ -19,7 +19,7 @@ export const STOPGO_FLIGHTS = ['toTargets', 'toSelf', 'toDiscard'] as const
 export type StopGoFlightKind = (typeof STOPGO_FLIGHTS)[number]
 
 /**
- * What a moment of the race shows and plays
+ * Race moment shows & plays
  * @typedef {Object} StopGoFxSpec
  */
 
@@ -32,7 +32,7 @@ export interface StopGoFxSpec {
 }
 
 /**
- * One entry per moment, durations live in stopgo.json
+ * One entry per moment
  * @type {Record<string, StopGoFxSpec>}
  */
 

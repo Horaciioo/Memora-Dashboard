@@ -6,7 +6,7 @@ import type { MouseEvent, ReactNode } from 'react'
 import { MenuLayer } from '@/managers/front-end/MenuLayer'
 import { useLongPress } from '@/core/hooks/interaction/gestures/useLongPress'
 import { isKeyboardShift } from '@/core/lib/ui/keyboard'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
  * Entry of a floating menu
@@ -75,7 +75,7 @@ interface MenuContextValue {
 
 const MenuContext = createContext<MenuContextValue | null>(null)
 
-// Room kept so the panel never overflows the viewport
+// Room so the panel never overflows
 const EDGE_MARGIN = 12
 const ESTIMATED_WIDTH = 224
 const ITEM_HEIGHT = 32
@@ -98,7 +98,7 @@ export const MenuProvider = ({ children }: { children: ReactNode }) => {
     (items: MenuItem[], origin: { x: number; y: number }, title?: string, searchable?: boolean) => {
       if (items.length === 0) return
 
-      // Flip the panel back inside the viewport when it would overflow
+      // Flip panel back inside the viewport
       const height = items.length * ITEM_HEIGHT + (title ? ITEM_HEIGHT : 0)
       const x = Math.min(origin.x, window.innerWidth - ESTIMATED_WIDTH - EDGE_MARGIN)
       const y = Math.min(origin.y, window.innerHeight - height - EDGE_MARGIN)
@@ -128,9 +128,9 @@ export const MenuProvider = ({ children }: { children: ReactNode }) => {
 
     const width = window.innerWidth
     const dismiss = (event: Event) => {
-      // A feed that scrolls by itself never closes a menu
+      // Scrolling feed never closes a menu
       if (event.target instanceof Element && event.target.closest('[data-keep-menu]')) return
-      // A keyboard opening is not a move away
+      // Keyboard opening is not a move
       if (!isKeyboardShift(event, width)) closeMenu()
     }
     const onKeyDown = (event: KeyboardEvent) => {

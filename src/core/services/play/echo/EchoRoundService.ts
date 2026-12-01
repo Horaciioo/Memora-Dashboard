@@ -5,13 +5,13 @@ import type { EchoGame, Prisma } from '@prisma/client'
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import { readBodyInteger } from '@/core/lib/play'
-import { after, openingEnd } from '@/core/lib/play/clock'
+import { after, openingEnd } from '@/core/lib/play/visuals/clock'
 import { answerOf, dealRound, echoSettingsOf, pointsOf } from '@/core/lib/play/echo'
 import type { EchoDeal, EchoGameSettings } from '@/core/lib/play/echo'
 import { IDLE_STEP } from '@/core/engines/play/steps'
-import { holdSession } from '@/core/services/play/PlaySessionService'
+import { holdSession } from '@/core/services/play/room/PlaySessionService'
 import { ECHO_SETTINGS, PLAY_ERRORS } from '@/declarations/play'
-import type { EngineSession, EngineStep } from '@/types/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
 import { SECOND_MS } from '@/utils/constants/time'
 
 // Locked table of a game
@@ -23,11 +23,11 @@ interface EchoTable {
   now: Date
 }
 
-// Moment each locked player may try again
+// Moment each locked player retries
 type Locks = Record<string, string>
 
 /**
- * Next moment the table has to move
+ * Next table move moment
  * @param {EchoGame} game - Table
  * @return {Date} - Deadline
  */
@@ -54,7 +54,7 @@ const withTable = (
   })
 
 /**
- * Seat the table, open the first round
+ * Seat the table
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -100,7 +100,7 @@ const closeTable = async ({ tx, session }: EchoTable): Promise<EngineStep> => {
 }
 
 /**
- * Round over: the answers stay on screen for a while
+ * Round over answers stay shown
  * @param {EchoTable} table - Locked table
  * @return {Promise<EngineStep>} - Step
  */
@@ -137,7 +137,7 @@ const nextRound = async ({ tx, session, settings, game, now }: EchoTable): Promi
 }
 
 /**
- * Play every overdue move of the table
+ * Play overdue table moves
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -154,7 +154,7 @@ export const settleTable = (session: EngineSession): Promise<EngineStep> =>
   })
 
 /**
- * Try a symbol on the own card, the right one scores
+ * Try symbol on own card
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
  * @param {Record<string, unknown>} raw - Body with the symbol id
@@ -174,7 +174,7 @@ export const pickSymbol = (
     const locks = game.locks as Locks
     const isOpen = now >= game.startsAt && !game.revealUntil && now < game.endsAt
     const isLocked = new Date(locks[accountId] ?? 0) > now
-    // Late, locked or foreign picks fall silently
+    // Late
     if (symbol === undefined || !isOpen || isLocked || deal.hands[accountId] === undefined) {
       return IDLE_STEP
     }
@@ -184,7 +184,7 @@ export const pickSymbol = (
     })
     if (done.some((find) => find.accountId === accountId)) return IDLE_STEP
 
-    // Wrong symbol locks the card for a moment
+    // Wrong symbol locks card briefly
     if (symbol !== answerOf(deal, accountId)) {
       const locked = await tx.echoGame.update({
         where: { sessionId: session.id },

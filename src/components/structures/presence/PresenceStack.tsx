@@ -3,24 +3,24 @@
 import { Tip } from '@/components/elements/feedback/Tip'
 import { PresenceAvatar } from '@/components/structures/presence/PresenceAvatar'
 import { PRESENCE_COPY } from '@/declarations/system/presence'
-import { REALTIME_SETTINGS } from '@/declarations/system/realtime'
-import { ICONS } from '@/declarations/ui/icons'
+import { REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { AVATAR_STYLES, PRESENCE_STYLES } from '@/declarations/ui/variants'
-import type { PresenceMember } from '@/types/presence'
+import type { PresenceMember } from '@/types/people/presence'
 import { cn } from '@/utils/classnames'
 
 export interface PresenceStackProps {
   members: PresenceMember[]
   isLive: boolean
   isDown: boolean
-  // Place in words, null when unknown
+  // Place in words
   describe?: (place: string) => string | null
   onJump?: (place: string) => void
 }
 
 /**
- * Stacked portraits of who else is here, quiet when alone
- * @param {PresenceStackProps} props - Members, socket state, gestures
+ * Stacked portraits of who is here
+ * @param {PresenceStackProps} props - Members
  * @return {JSX.Element | null}
  */
 
@@ -33,7 +33,7 @@ export const PresenceStack = ({
 }: PresenceStackProps) => {
   const DownIcon = ICONS.unsynced
 
-  // Alone: nothing, or the lost link
+  // Alone means nothing
   if (!members.length) {
     return isDown ? (
       <Tip label={PRESENCE_COPY.down} floating below>

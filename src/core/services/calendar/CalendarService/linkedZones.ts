@@ -6,15 +6,15 @@ import { readText } from '@/core/lib/forms/values'
 import { projected } from '@/core/services/calendar/projections'
 import { ROUTES } from '@/declarations/navigation'
 import { FORM_COPY } from '@/declarations/ui/copy'
-import type { CalendarEntry } from '@/types/calendar'
-import type { FormValues } from '@/types/forms'
-import { AcademySessionStatuses } from '@/utils/constants/hierarchy'
-import { CalendarKinds, CalendarSources } from '@/utils/constants/workflow'
+import type { CalendarEntry } from '@/types/organisation/calendar'
+import type { FormValues } from '@/types/content/forms'
+import { AcademySessionStatuses } from '@/utils/constants/training/academy'
+import { CalendarKinds, CalendarSources } from '@/utils/constants/organisation/calendar'
 import { toEntryData } from '@/core/services/calendar/CalendarService/entryData'
 import { ACTIVE_RECRUITMENTS } from '@/core/services/calendar/CalendarService/fields'
 
 /**
- * Zone model tied to a session kind
+ * Zone model tied to session kind
  * @typedef {Object} LinkedZone
  * @property {string} name - Model name
  * @property {'RECRUITMENT' | 'ACADEMY'} linksTo - Session kind it follows
@@ -26,9 +26,9 @@ interface LinkedZone {
 }
 
 /**
- * Read the zone model an entry starts from, when it follows a session
+ * Read zone model entry starts from
  * @param {string | null} templateId - Model of the entry
- * @return {Promise<LinkedZone | null>} - Zone model, none for any other
+ * @return {Promise<LinkedZone | null>} - Zone model
  */
 
 export const readLinkedZone = async (templateId: string | null): Promise<LinkedZone | null> => {
@@ -41,7 +41,7 @@ export const readLinkedZone = async (templateId: string | null): Promise<LinkedZ
 }
 
 /**
- * Put a zone on the calendar through its session: a recruitment takes the dates given, the academy keeps its timeline
+ * Zone on calendar through session
  * @param {LinkedZone} zone - Zone model
  * @param {ReturnType<typeof toEntryData>} base - Payload read off the form
  * @param {FormValues} values - Parsed body
@@ -64,7 +64,7 @@ export const fileLinkedZone = async (
     })
     if (!session) throw invalidInput([{ field, message: FORM_COPY.notAnOption }])
 
-    // The campaign follows the dates given, its zone follows the campaign
+    // The campaign follows the dates given
     const closesAt = base.endsAt ?? session.closesAt
     await prisma.recruitmentSession.update({
       where: { id: sessionId },
@@ -96,7 +96,7 @@ export const fileLinkedZone = async (
   })
   if (!session) throw invalidInput([{ field, message: FORM_COPY.notAnOption }])
 
-  // The timeline draws the zones itself, nothing is stored
+  // The timeline draws the zones itself
   return projected({
     source: CalendarSources.AcademyPeriod,
     id: `${sessionId}:zone`,

@@ -3,22 +3,22 @@ import { tileNoise } from '@/core/lib/play/concordat/sim/rng'
 import { isOpenTarget } from '@/core/lib/play/concordat/bots/view'
 import type { ConcordatBotContext } from '@/core/lib/play/concordat/bots/view'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent } from '@/types/concordat'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import type { ConcordatIntent } from '@/types/games/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 const { bots } = CONCORDAT
 
-// Share of decisions that try a landing while land is left
+// Share of decisions trying landing
 const LATE_CHANCE = 0.08
 const LATE_SAMPLES = 4
 const SEA_SAMPLES = 10
 const SEA_CHANCE = 0.3
 
-// Share of the troops a landing carries
+// Share of troops landing carries
 const LANDING_PERCENT = 40
 
 /**
- * A landing for a nation with no land to take: free shore or an open rival, from any own coast
+ * Landing for nation without land
  * @param {ConcordatBotContext} context - Decision
  * @return {ConcordatIntent[]} - Commands
  */
@@ -26,8 +26,7 @@ const LANDING_PERCENT = 40
 export const seaMoves = (context: ConcordatBotContext): ConcordatIntent[] => {
   const { state, profile, view, isCaretaker, pressure } = context
   if (isCaretaker || !profile.sails) return []
-  // Late in the game a landing is tried even with land left to push on
-  // A search over the water is dear, tried now and then
+  // Search over water is dear
   if (context.roll(79) > SEA_CHANCE) return []
 
   const isBusy = view.freeContact || view.neighbours.length > 0

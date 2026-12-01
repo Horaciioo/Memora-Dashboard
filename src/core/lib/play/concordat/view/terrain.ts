@@ -1,9 +1,9 @@
 import { neighborsOf, NEIGHBOR_SLOTS } from '@/core/lib/play/concordat/map/grid'
-import type { ConcordatMap } from '@/types/concordat'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import type { ConcordatMap } from '@/types/games/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 /**
- * Colours and steps of a painted map
+ * Colours & steps of a painted map
  * @typedef {Object} ConcordatTerrainLook
  */
 
@@ -18,14 +18,14 @@ export interface ConcordatTerrainLook {
   warp: number
 }
 
-// Deterministic value in 0..1 from a lattice point
+// Deterministic value from lattice point
 const hashOf = (x: number, y: number): number => {
   const mixed = Math.imul(x * 374761393 + y * 668265263, 1274126177)
 
   return ((mixed ^ (mixed >>> 13)) >>> 0) / 4294967295
 }
 
-// Smooth noise in 0..1, one lattice cell per `cell` tiles
+// Smooth noise in 0..1
 const noiseOf = (x: number, y: number, cell: number): number => {
   const gx = x / cell
   const gy = y / cell
@@ -41,7 +41,7 @@ const noiseOf = (x: number, y: number, cell: number): number => {
   return top * (1 - sy) + bottom * sy
 }
 
-// Tiles from the nearest land for every sea tile, capped at `reach`
+// Nearest land tiles per sea tile
 const depthOf = (map: ConcordatMap, reach: number): Uint8Array => {
   const { width, height, terrain } = map
   const depth = new Uint8Array(terrain.length).fill(reach)
@@ -75,7 +75,7 @@ const depthOf = (map: ConcordatMap, reach: number): Uint8Array => {
 }
 
 /**
- * Land tile touching the sea, or sea tile touching land
+ * Land tile touching the sea
  * @param {ConcordatMap} map - Map
  * @param {number} tile - Tile
  * @return {boolean} - On the shore
@@ -94,7 +94,7 @@ export const isShore = (map: ConcordatMap, tile: number): boolean => {
 }
 
 /**
- * Colour of every tile: flat sea, white line along the shore
+ * Colour of every tile flat sea
  * @param {ConcordatMap} map - Map
  * @param {ConcordatTerrainLook} look - Colours
  * @return {ImageData} - One pixel per tile
@@ -112,7 +112,7 @@ export const paintTerrain = (map: ConcordatMap, look: ConcordatTerrainLook): Ima
     const isSea = kind === ConcordatTerrains.Sea
     let rgb: readonly number[] = land[kind]
     if (isSea) {
-      // Depth steps from shallow to deep, edges bent by two scales of noise
+      // Depth steps from shallow to deep
       const x = tile % width
       const y = Math.floor(tile / width)
       const bend = noiseOf(x, y, 14) * 0.7 + noiseOf(x, y, 5) * 0.3 - 0.5

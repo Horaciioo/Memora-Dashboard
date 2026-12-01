@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { PageRegistry } from '@/composites/system/pages/PageRegistry'
 import { listPageRegistry } from '@/core/services/pages'
 import { requireSystem } from '@/core/wrappers/requireUser'
@@ -9,7 +9,7 @@ import { PAGE_STYLES } from '@/declarations/ui/variants'
 export const metadata: Metadata = { title: PAGE_REGISTRY_COPY.title }
 
 /**
- * Every private page, titles and access only
+ * Every private page
  * @return {Promise<JSX.Element>} - Registry
  */
 

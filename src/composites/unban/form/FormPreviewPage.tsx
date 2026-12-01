@@ -8,16 +8,16 @@ import { useUnbanForm } from '@/core/hooks/data/unban/useUnbanForm'
 import { ROUTES } from '@/declarations/navigation'
 import { UNBAN_DESK_STYLES } from '@/declarations/ui/variants'
 import { UNBAN_SCREEN_COPY } from '@/declarations/unban/screen'
-import type { FieldOption } from '@/types/forms'
+import type { FieldOption } from '@/types/content/forms'
 
 export interface FormPreviewPageProps {
   creator: FieldOption | undefined
-  // Creator filter the form tab comes back with
+  // Creator filter form tab returns
   backQuery?: string
 }
 
 /**
- * Page of the preview, the draft drawn as the public page with a way back to the editor
+ * Page of the preview
  * @param {FormPreviewPageProps} props - Component props
  * @return {JSX.Element | null}
  */

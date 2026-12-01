@@ -4,13 +4,13 @@ import { useEffect, useState } from 'react'
 
 import { apiGet } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import type { PublicRequestView } from '@/types/unban'
+import type { PublicRequestView } from '@/types/live/unban'
 
 /**
- * Follow-up kept fresh by reading it again whenever the person comes back to the tab
+ * Follow-up reread on tab return
  * @param {string} slug - Creator segment
  * @param {PublicRequestView} initial - View the server rendered
- * @return {{ view: PublicRequestView, hasFailed: boolean }} - Latest view and whether the last refresh failed
+ * @return {{ view: PublicRequestView, hasFailed: boolean }} - Latest view & failed refresh
  */
 
 export const useFollowUp = (

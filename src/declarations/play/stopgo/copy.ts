@@ -2,7 +2,7 @@ import type { StopGoCardKey } from '@/declarations/play/stopgo/cards'
 import type { StopGoRefusal } from '@/declarations/play/stopgo/refusals'
 
 /**
- * Card names and phrases
+ * Card names & phrases
  * @type {Record<StopGoCardKey, { name: string, hint: string }>}
  */
 
@@ -75,7 +75,7 @@ export const STOPGO_ERRORS: Record<StopGoRefusal, string> = {
 }
 
 /**
- * Setup drawer of a new Stop & Go race
+ * New Stop & Go setup drawer
  * @type {Record<string, string>}
  */
 
@@ -99,7 +99,7 @@ export const STOPGO_SETUP_COPY = {
 } as const
 
 /**
- * Rules drawer of a Stop & Go race
+ * Stop & Go rules drawer
  * @type {Record<string, string>}
  */
 
@@ -144,7 +144,7 @@ export const STOPGO_RULES_COPY = {
 } as const
 
 /**
- * Hand, targets and answers
+ * Hand
  * @type {Record<string, string>}
  */
 
@@ -213,7 +213,7 @@ export const STOPGO_HUD_COPY = {
 } as const
 
 /**
- * Feed templates per log kind, the player's name leads and the verb between stars is coloured
+ * Feed templates per log kind
  * @type {Record<string, string>}
  */
 
@@ -234,7 +234,7 @@ export const STOPGO_FEED_COPY = {
 } as const
 
 /**
- * Result screen of a Stop & Go race
+ * Stop & Go race result screen
  * @type {Record<string, string>}
  */
 

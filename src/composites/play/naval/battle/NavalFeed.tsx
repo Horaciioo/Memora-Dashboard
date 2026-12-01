@@ -3,17 +3,17 @@
 import { useState } from 'react'
 
 import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
-import { PlaySessionFeed } from '@/composites/play/session/PlaySessionFeed'
-import type { PlayFeedLine } from '@/composites/play/session/PlaySessionFeed'
-import { useNavalBoard } from '@/core/hooks/data/play/useNavalBoard'
+import { PlaySessionFeed } from '@/composites/play/session/chat/PlaySessionFeed'
+import type { PlayFeedLine } from '@/composites/play/session/chat/PlaySessionFeed'
+import { useNavalBoard } from '@/core/hooks/data/play/games/useNavalBoard'
 import { NavalCodes, strikesOf } from '@/core/lib/play/naval/state'
 import type { NavalBoardView } from '@/core/lib/play/naval/state'
-import { useNavalPlayedStore } from '@/core/store/play/navalPlayed'
+import { useNavalPlayedStore } from '@/core/store/play/games/navalPlayed'
 import { NAVAL_FEED_COPY } from '@/declarations/play/naval/copy'
 import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
 
 /**
- * Naval feed, a line per strike once it has landed
+ * Naval feed
  * @param {Object} props - Feed
  * @param {string} props.sessionId - Game
  * @param {NavalBoardView} props.board - Board of the page render
@@ -36,7 +36,7 @@ export const NavalFeed = ({
   // Moment each strike was first told
   const [told, setTold] = useState<Record<string, Date>>({})
   const strikes = strikesOf((played?.shots ?? []).filter((shot) => shot.match === played?.match))
-  // Strikes told since the last render are stamped now
+  // Strikes told since render stamped
   const missing = strikes.filter(({ match: m, rev }) => !told[`${m}:${rev}`])
   if (missing.length) {
     const now = new Date()

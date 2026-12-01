@@ -6,8 +6,7 @@ import { checkRecap, markPresent, refreshRecap } from '@/core/lib/recap/client'
 import { RECAP_SETTINGS } from '@/declarations/configurations/settings'
 
 /**
- * Tell the recap each time the member comes back in sight of the dashboard, the absence
- * counting from the moment it left their screen
+ * Tell recap when member returns
  * @return {void}
  */
 
@@ -19,7 +18,7 @@ export const useRecapPresence = (): void => {
       void checkRecap(visit).catch(() => undefined)
     const [navigation] = performance.getEntriesByType('navigation')
     const isReload = (navigation as PerformanceNavigationTiming | undefined)?.type === 'reload'
-    // A page loaded out of sight is visited the first time it is looked at
+    // Out-of-sight page visited first look
     let isUnseen = !isHere()
 
     const beat = () => {
@@ -30,7 +29,7 @@ export const useRecapPresence = (): void => {
     }
     const onVisibility = () => {
       if (!isHere()) {
-        // Never seen yet, the absence still runs
+        // Never seen yet
         if (!isUnseen) stamp()
 
         return

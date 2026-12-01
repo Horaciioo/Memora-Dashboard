@@ -13,8 +13,8 @@ import { TRAINING_STATUS_REGISTRY } from '@/declarations/academy/registries'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
 
 import { LIST_STYLES } from '@/declarations/ui/variants'
-import type { MyTrainingView } from '@/types/academy'
-import { TrainingStatuses } from '@/utils/constants/hierarchy'
+import type { MyTrainingView } from '@/types/training/courses'
+import { TrainingStatuses } from '@/utils/constants/training/courses'
 
 export interface TrainingsPanelProps {
   initialTrainings: MyTrainingView[]
@@ -125,7 +125,7 @@ const TrainingRow = ({
 }
 
 /**
- * A junior's own training progression — list
+ * Junior own training progression
  * @param {MyTrainingView[]} initialTrainings - Trainings resolved server-side
  * @return {JSX.Element}
  */

@@ -5,7 +5,7 @@ import type { GolfFace } from '@/composites/play/golf/types'
 import type { GolfWatch } from '@/core/hooks/interaction/golf/useGolfWatch'
 import { fillPlayMessage } from '@/declarations/play/copy'
 import { GOLF_BOARD_COPY } from '@/declarations/play/golf/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { GOLF_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -14,7 +14,7 @@ export interface GolfWatchPickerProps {
   watch: GolfWatch
   isFree: boolean
   onFree: (on: boolean) => void
-  // Held up or down, zero on release
+  // Held up or down
   onRise: (sign: number) => void
 }
 
@@ -45,8 +45,8 @@ const RiseKey = ({ sign, onRise }: { sign: 1 | -1; onRise: (sign: number) => voi
 }
 
 /**
- * Spectator picks the followed ball, or flies freely
- * @param {GolfWatchPickerProps} props - Players and gestures
+ * Spectator picks the followed ball
+ * @param {GolfWatchPickerProps} props - Players & gestures
  * @return {JSX.Element}
  */
 
@@ -78,7 +78,7 @@ export const GolfWatchPicker = ({ faces, watch, isFree, onFree, onRise }: GolfWa
     </div>
   )
 
-  // Free flight: avatars float over the balls, only height keys here
+  // Free flight avatars float over balls
   if (isFree) {
     return (
       <div className={GOLF_BOARD.watch}>

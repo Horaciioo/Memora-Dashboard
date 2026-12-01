@@ -4,7 +4,7 @@ import { Button } from '@/components/elements/actions/Button'
 import { LIFECYCLE_COPY } from '@/declarations/pwa/copy'
 
 /**
- * Reload the page the network failed on
+ * Failed network page reload
  * @return {JSX.Element}
  */
 

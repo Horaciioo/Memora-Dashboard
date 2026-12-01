@@ -1,0 +1,112 @@
+{
+  "specialiseAt": 2,
+  "surcharge": 0.3,
+  "feintSeconds": 25,
+  "feintLoss": 0.4,
+  "paths": {
+    "economy": {
+      "tiers": [
+        {
+          "cost": 300000,
+          "seconds": 60,
+          "income": 0.08
+        },
+        {
+          "cost": 600000,
+          "seconds": 90,
+          "income": 0.12
+        },
+        {
+          "cost": 1000000,
+          "seconds": 120,
+          "income": 0.05,
+          "upkeepCut": 0.35
+        }
+      ]
+    },
+    "army": {
+      "tiers": [
+        {
+          "cost": 300000,
+          "seconds": 60,
+          "cap": 40,
+          "growth": 0.08
+        },
+        {
+          "cost": 600000,
+          "seconds": 90,
+          "cap": 70,
+          "growth": 0.1
+        },
+        {
+          "cost": 1000000,
+          "seconds": 120,
+          "cap": 40,
+          "feint": 1
+        }
+      ]
+    },
+    "defense": {
+      "tiers": [
+        {
+          "cost": 300000,
+          "seconds": 60,
+          "defense": 0.25
+        },
+        {
+          "cost": 600000,
+          "seconds": 90,
+          "defense": 0.35,
+          "intercept": 0.1
+        },
+        {
+          "cost": 1000000,
+          "seconds": 120,
+          "defense": 0.2,
+          "intercept": 0.1,
+          "calm": 0.3
+        }
+      ]
+    },
+    "navy": {
+      "tiers": [
+        {
+          "cost": 300000,
+          "seconds": 60,
+          "shipSpeed": 0.2
+        },
+        {
+          "cost": 600000,
+          "seconds": 90,
+          "shipSpeed": 0.2,
+          "ships": 1
+        },
+        {
+          "cost": 1000000,
+          "seconds": 120,
+          "shipSpeed": 0.1,
+          "blockade": 6
+        }
+      ]
+    },
+    "diplomacy": {
+      "tiers": [
+        {
+          "cost": 300000,
+          "seconds": 60,
+          "trustGain": 0.5
+        },
+        {
+          "cost": 600000,
+          "seconds": 90,
+          "trustGain": 0.5
+        },
+        {
+          "cost": 1000000,
+          "seconds": 120,
+          "trustGain": 0.5
+        }
+      ]
+    }
+  }
+}

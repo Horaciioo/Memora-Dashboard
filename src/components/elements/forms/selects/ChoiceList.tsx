@@ -1,7 +1,7 @@
 'use client'
 
 import { CHOICE_LIST_STYLES } from '@/declarations/ui/variants'
-import type { FieldOption } from '@/types/forms'
+import type { FieldOption } from '@/types/content/forms'
 import { cn } from '@/utils/classnames'
 
 export interface ChoiceListProps {

@@ -1,0 +1,14 @@
+{
+  "grabRadius": 1.1,
+  "grabPixels": 56,
+  "pullScreen": 0.3,
+  "previewMeters": 3.2,
+  "wobble": 0.35,
+  "wobbleHz": 0.8,
+  "guideMeters": 6,
+  "guideBounce": 1.4,
+  "curve": 0.75,
+  "fullMeters": 16.2,
+  "shortPull": 0.02,
+  "shortMeters": 0.06
+}

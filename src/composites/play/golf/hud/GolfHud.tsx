@@ -14,21 +14,21 @@ import type { GolfBoardState } from '@/core/lib/play/golf'
 import { fillPlayMessage } from '@/declarations/play/copy'
 import { GOLF_BOARD_COPY } from '@/declarations/play/golf/copy'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { GOLF_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 import { formatCountdown } from '@/utils/format/time/countdown'
-import { GolfPhases } from '@/utils/constants/play'
-import type { GolfPhaseName } from '@/utils/constants/play'
+import { GolfPhases } from '@/utils/constants/games/golf'
+import type { GolfPhaseName } from '@/utils/constants/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
 
 export interface GolfHudProps {
   board: GolfBoardState
   faces: GolfFace[]
   phase: GolfPhaseName
-  // Own strokes, none for spectators
+  // Own strokes
   strokes: number | null
-  // Par of the hole, none for points holes
+  // Par of the hole
   par?: number | null
   maxStrokes: number
   isOverview: boolean
@@ -38,8 +38,8 @@ export interface GolfHudProps {
 }
 
 /**
- * Top of the course: hole and clock, every player's strokes, view and sound keys
- * @param {GolfHudProps} props - Board and view
+ * Course top hole & clock
+ * @param {GolfHudProps} props - Board & view
  * @return {JSX.Element}
  */
 
@@ -60,7 +60,7 @@ export const GolfHud = ({
   useGolfClockSound(left)
   const DoneIcon = ICONS.golfFlag
   const isHidden = usePlayPrefsStore((state) => state.isHudHidden)
-  // The clock never fits the phone row
+  // Clock never fits phone row
   const hasClock = !useIsMobileShell()
   const keys = (
     <GolfViewKeys
@@ -71,7 +71,7 @@ export const GolfHud = ({
     />
   )
 
-  // Only the keys stay, to bring the HUD back
+  // Only the keys stay
   if (isHidden) {
     return (
       <div className={GOLF_BOARD.top}>

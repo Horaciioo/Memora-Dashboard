@@ -10,35 +10,35 @@ import { usePlayLoadingProgress } from '@/core/hooks/interaction/state/play/useP
 import { APP_ASSETS } from '@/declarations/app'
 import { PLAY_GAMES, PLAY_LOADING, PLAY_LOADING_TIPS_DEFAULT } from '@/declarations/play'
 import { PLAY_LOADING_STYLES } from '@/declarations/ui/variants'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
 export interface PlayLoadingScreenProps {
-  // Covers its parent instead of the window
+  // Covers parent not window
   isFill?: boolean
   // Game dressing the screen
   game?: PlayGameName | null
-  // Animated scene of the game, its logo when absent
+  // Animated scene of the game
   Scene?: ComponentType
-  // Tips of the game, the shared ones when absent
+  // Tips of the game
   tips?: readonly string[]
-  // Real progress, the bar eases on its own when absent
+  // Real progress
   percent?: number
-  // Game loaded: the squares leave
+  // Game loaded squares leave
   isDone?: boolean
-  // Chat column stays visible beside the screen
+  // Chat column visible beside screen
   hasChat?: boolean
-  // Already covering when it mounts, no squares entrance
+  // Already covering when it mounts
   isInstant?: boolean
   onExited?: () => void
 }
 
-// What a game's own loading receives, the dressing is its job
+// What a game's own loading receives
 export type PlayLoadingProps = Omit<PlayLoadingScreenProps, 'Scene' | 'tips'>
 
 /**
- * Shared frame of a loading screen: squares cover the window
- * @param {PlayLoadingScreenProps} props - Placement, game, dressing and progress
+ * Loading shared squares frame
+ * @param {PlayLoadingScreenProps} props - Placement
  * @return {JSX.Element | null}
  */
 
@@ -67,7 +67,7 @@ export const PlayLoadingScreen = ({
     return () => window.clearInterval(timer)
   }, [])
 
-  // Once the squares have left the screen is removed
+  // Squares gone leave screen removed
   useEffect(() => {
     if (!isDone) return
     const timer = window.setTimeout(

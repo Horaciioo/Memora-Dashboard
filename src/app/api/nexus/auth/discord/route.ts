@@ -2,7 +2,7 @@ import { cookies } from 'next/headers'
 
 import { getSession } from '@/core/lib/auth/getSession'
 import { createHandshake, packHandshake } from '@/core/lib/auth/oauthState'
-import { ErrorCodes } from '@/utils/constants/errors'
+import { ErrorCodes } from '@/utils/constants/platform/errors'
 import { createRedirectRoute } from '@/core/lib/http/route'
 import { buildAuthorizationUrl } from '@/core/services/auth/DiscordService'
 import { assertDiscordOpen, nexusCallbackUri } from '@/core/services/nexus/NexusAuthService'
@@ -13,7 +13,7 @@ import { NEXUS_COPY } from '@/declarations/nexus/copy'
 import { NEXUS_PATHS } from '@/declarations/nexus/paths'
 import { NEXUS_SESSION } from '@/declarations/nexus/settings'
 import { ROUTES } from '@/declarations/navigation'
-import { cookieName } from '@/utils/constants/cookies'
+import { cookieName } from '@/utils/constants/access/cookies'
 
 export const GET = createRedirectRoute({
   rateLimit: 'signIn',
@@ -23,7 +23,7 @@ export const GET = createRedirectRoute({
     const { host, caller } = await requireOwner(await getSession(), request)
     const cookieStore = await cookies()
 
-    // The password must have been given a moment ago
+    // Password given moments ago
     const pending = await findNexusSession(
       cookieStore.get(cookieName('nexusPending'))?.value,
       host,
@@ -34,7 +34,7 @@ export const GET = createRedirectRoute({
 
     await assertDiscordOpen(host.accountId, caller)
 
-    // Proof key and state of this attempt only
+    // Proof key & state of attempt
     const handshake = createHandshake()
     cookieStore.set(cookieName('nexusVerifier'), packHandshake(handshake), {
       httpOnly: true,

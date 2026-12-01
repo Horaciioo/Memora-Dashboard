@@ -1,0 +1,53 @@
+import type { CSSProperties } from 'react'
+
+import { LudoPawn } from '@/composites/play/ludo/board/LudoPawn'
+import { pawnPoint, turnPoint, walkSteps } from '@/core/lib/play/ludo'
+import type { LudoMap } from '@/core/lib/play/ludo'
+import { LUDO_CORNERS } from '@/declarations/play/ludo/board'
+import { LUDO_PIECES } from '@/declarations/ui/variants'
+
+export interface LudoPathProps {
+  map: LudoMap
+  corner: number
+  pawn: number
+  from: number
+  to: number
+  // View turn
+  turns: number
+  // Player face on ghost
+  avatarUrl?: string | null
+}
+
+/**
+ * Footprints from aimed pawn
+ * @param {LudoPathProps} props - Move
+ * @return {JSX.Element}
+ */
+
+export const LudoPath = ({ map, corner, pawn, from, to, turns, avatarUrl }: LudoPathProps) => {
+  const steps = walkSteps(from, to)
+  const colour = LUDO_CORNERS[corner]
+
+  return (
+    <>
+      {steps.map((step, index) => {
+        const [y, x] = turnPoint(map, pawnPoint(map, corner, step, pawn), turns)
+        const isLast = step === to
+        const place = {
+          '--x': x,
+          '--y': y,
+          '--rank': index,
+          '--pawn-tone': `var(--play-ludo-${colour})`,
+        } as CSSProperties
+
+        return isLast ? (
+          <span key={step} className={LUDO_PIECES.ghost} style={place}>
+            <LudoPawn colour={colour} avatarUrl={avatarUrl} />
+          </span>
+        ) : (
+          <span key={step} className={LUDO_PIECES.trail} style={place} />
+        )
+      })}
+    </>
+  )
+}

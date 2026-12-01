@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { Section } from '@/components/structures/page/Section'
 import { ConsoleRow } from '@/composites/system/ConsoleRow'
 import { requireSystem } from '@/core/wrappers/requireUser'
 import { ROUTES } from '@/declarations/navigation'
 import { SYSTEM_COPY } from '@/declarations/system/copy'
-import { SYSTEM_GROUPS, systemScreensOfGroup } from '@/declarations/system/screens'
+import { SYSTEM_GROUPS, systemScreensOfGroup } from '@/declarations/system/navigation/screens'
 import { GROUP_STYLES, HOME_STYLES, PAGE_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 

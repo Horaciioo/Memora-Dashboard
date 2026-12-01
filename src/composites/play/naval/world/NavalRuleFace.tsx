@@ -1,6 +1,6 @@
 import { NAVAL_VOTE_FACE } from '@/declarations/ui/variants/games/naval'
 
-// Cells of the sea drawn on the card, a ship lying across two of them
+// Sea cells drawn on card
 const SEA = Array.from({ length: 9 }, (_, index) => ({
   x: 6 + (index % 3) * 18,
   y: 6 + Math.floor(index / 3) * 18,
@@ -36,7 +36,7 @@ const Crosshair = ({ cell, className }: { cell: number; className: string }) => 
 }
 
 /**
- * Face of the "hit, shoot again" card: a first shot hits, then a second one follows or the turn leaves
+ * Hit again card first shot
  * @param {Object} props - Card
  * @param {boolean} props.isOn - The rule is on
  * @return {JSX.Element}
@@ -73,7 +73,7 @@ export const NavalReplayFace = ({ isOn }: { isOn: boolean }) => (
   </svg>
 )
 
-// Fleets as dots: a bracket merges pairs, a melee all aim at the middle
+// Fleets as dots merge in pairs
 const BRACKET = 'M8 12h10v12H8M18 18h12M8 36h10v12H8M18 42h12M30 18v24M30 30h22'
 const MELEE = ['M10 10l16 16', 'M50 10L34 26', 'M10 50l16-16', 'M50 50L34 34']
 

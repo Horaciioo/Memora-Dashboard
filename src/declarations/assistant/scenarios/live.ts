@@ -1,5 +1,5 @@
 /**
- * What Memora says while she plans or removes a live with a member
+ * Memora's live plan line
  * @type {Record<string, string>}
  */
 

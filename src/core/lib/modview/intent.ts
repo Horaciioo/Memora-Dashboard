@@ -1,7 +1,8 @@
-import { POLL_LIMITS } from '@/declarations/modview/polls'
-import { PREDICTION_LIMITS } from '@/declarations/modview/predictions'
+import { POLL_LIMITS } from '@/declarations/modview/votes/polls'
+import { PREDICTION_LIMITS } from '@/declarations/modview/votes/predictions'
 import { CHAT_MODES } from '@/declarations/modview/registries'
-import type { ChatModeName, ModViewIntent } from '@/types/modview'
+import type { ChatModeName } from '@/types/live/chat'
+import type { ModViewIntent } from '@/types/live/modview'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 
 /**
@@ -29,7 +30,7 @@ const answersOf = (value: unknown, length: number): string[] =>
   Array.isArray(value) ? value.flatMap((entry) => textOf(entry)?.slice(0, length) ?? []) : []
 
 /**
- * Whether a vote's size and time fit Twitch
+ * Whether vote fits Twitch
  * @param {number} count - Answers
  * @param {number} seconds - Time open
  * @param {Object} bounds - Twitch bounds
@@ -48,7 +49,7 @@ const fitsVote = (
   seconds <= bounds.maxSeconds
 
 /**
- * Read a prediction sent by the browser
+ * Prediction sent by browser
  * @param {Record<string, unknown>} raw - Body
  * @return {ModViewIntent | null} - Prediction
  */
@@ -83,7 +84,7 @@ const readPredictionEnd = (raw: Record<string, unknown>): ModViewIntent | null =
 }
 
 /**
- * Read a poll sent by the browser
+ * Poll sent by browser
  * @param {Record<string, unknown>} raw - Body
  * @return {ModViewIntent | null} - Poll
  */
@@ -107,7 +108,7 @@ const readPoll = (raw: Record<string, unknown>): ModViewIntent | null => {
 }
 
 /**
- * Read a gesture sent by the browser
+ * Gesture sent by browser
  * @param {Record<string, unknown>} raw - Body
  * @return {ModViewIntent | null} - Gesture
  */

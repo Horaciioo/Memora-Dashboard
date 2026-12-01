@@ -29,7 +29,7 @@ export interface RememberedTab {
   label: string
 }
 
-// Open tab per strip, per page path
+// Open tab per strip
 export type BreadcrumbTabs = Record<string, Record<string, RememberedTab>>
 
 const BreadcrumbContext = createContext<BreadcrumbContextValue | null>(null)

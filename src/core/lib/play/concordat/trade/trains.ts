@@ -6,12 +6,12 @@ import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { railsOf } from '@/core/lib/play/concordat/trade/rails'
 import { canShip } from '@/core/lib/play/concordat/trade/ships'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatBuilding, ConcordatShip, ConcordatState } from '@/types/concordat'
+import type { ConcordatBuilding, ConcordatShip, ConcordatState } from '@/types/games/concordat'
 import {
   ConcordatBuildingKinds,
   ConcordatShipKinds,
   ConcordatTies,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 const { trains } = CONCORDAT.trade
 
@@ -20,7 +20,7 @@ const runningFrom = (state: ConcordatState, factory: ConcordatBuilding): number 
   state.ships.filter((ship) => ship.kind === ConcordatShipKinds.Train && ship.port === factory.id)
     .length
 
-// Rail the train takes: one of the factory rails to a market or port of mine, or an ally
+// Factory rail to my market
 const stationFor = (
   state: ConcordatState,
   factory: ConcordatBuilding
@@ -50,7 +50,7 @@ const stationFor = (
 }
 
 /**
- * Factories send trains to the markets within reach, as many as the level allows
+ * Factories send trains to markets
  * @param {ConcordatState} state - Game
  * @return {void}
  */
@@ -84,7 +84,7 @@ export const spawnTrains = (state: ConcordatState): void => {
 }
 
 /**
- * Pay a train at its station, drop it when the station is gone
+ * Pay a train at its station
  * @param {ConcordatState} state - Game
  * @param {ConcordatShip} ship - Train
  * @return {boolean} - Train is gone
@@ -101,7 +101,7 @@ export const settleTrain = (state: ConcordatState, ship: ConcordatShip): boolean
   }
   if (ship.path.length) return false
 
-  // Worth a few seconds of the owner's income, friends pay more
+  // Worth seconds of owner income
   const tie = tieKindOf(state, ship.owner, station.owner)
   const kind =
     station.owner === ship.owner ? 'self' : tie === ConcordatTies.Alliance ? 'ally' : 'other'

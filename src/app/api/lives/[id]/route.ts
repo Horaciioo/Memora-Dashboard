@@ -1,13 +1,13 @@
 import { forbidden, invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { renameLive } from '@/core/services/lives/LiveDataService'
+import { renameLive } from '@/core/services/lives/monitoring/LiveDataService'
 import { deleteLive, moveLive, readLive } from '@/core/services/lives/LiveService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { LIVE_STATUS_REGISTRY } from '@/declarations/lives/registries'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import { Permissions } from '@/utils/constants/permissions'
-import { LiveStatuses } from '@/utils/constants/lives'
-import type { LiveStatusName } from '@/utils/constants/lives'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { LiveStatuses } from '@/utils/constants/live/lives'
+import type { LiveStatusName } from '@/utils/constants/live/lives'
 
 export const GET = createProtectedRoute({
   permission: Permissions.LiveRead,
@@ -20,7 +20,7 @@ export const PATCH = createProtectedRoute({
   permission: Permissions.LiveRead,
   descriptor: { summary: 'Start, end or cancel a live', tags: ['lives'] },
   handler: async ({ params, raw, session, access, scope }) => {
-    // A title alone renames a finished live
+    // Title alone renames finished live
     if (typeof raw.title === 'string' && raw.status === undefined) {
       if (!access.isResponsable) throw forbidden()
       await readLive(params.id, await scope(), session.id, session.permissions)
@@ -34,7 +34,7 @@ export const PATCH = createProtectedRoute({
       throw invalidInput([{ field: 'status', message: FORM_COPY.notAnOption }])
     }
 
-    // Announcers move a live, coordinators only start or end it
+    // Announcers move a live
     const perimeter = await scope()
     const live = await readLive(params.id, perimeter, session.id, session.permissions)
     const canAnnounce = access.can(Permissions.LiveAnnounce)

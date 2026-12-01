@@ -5,14 +5,14 @@ import { forbidden, notFound } from '@/core/lib/errors'
 import { requestWhere } from '@/core/lib/unban/requestFilter'
 import { scopedWhere } from '@/core/services/auth/ScopeService'
 import { readActive } from '@/core/services/unban/UnbanFormService'
-import { readRecordTreeActivity } from '@/core/services/system/ActivityService'
-import type { ActivityEntry } from '@/core/services/system/ActivityService'
+import { readRecordTreeActivity } from '@/core/services/system/activity/ActivityService'
+import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
 import { PAGINATION_SETTINGS } from '@/declarations/configurations/settings'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 import { DETAIL_INCLUDE, ITEM_INCLUDE, toDetail, toItem } from './views'
 import type { RequestFilters } from '@/core/lib/unban/requestFilter'
-import type { UnbanCaller } from '@/core/services/unban/requests/caller'
-import type { UnbanRequestDetail, UnbanRequestPage } from '@/types/unban'
+import type { UnbanCaller } from '@/core/services/unban/requests/submission/caller'
+import type { UnbanRequestDetail, UnbanRequestPage } from '@/types/live/unban'
 
 /**
  * Refuse anyone who cannot read requests
@@ -25,7 +25,7 @@ export const assertCanRead = ({ access }: UnbanCaller): void => {
 }
 
 /**
- * Page size asked for, held between one and the maximum
+ * Page size asked for
  * @param {number | undefined} limit - Size asked for
  * @return {number} - Size used
  */
@@ -34,7 +34,7 @@ const pageSize = (limit: number | undefined): number =>
   Math.min(Math.max(1, limit ?? PAGINATION_SETTINGS.defaultPerPage), PAGINATION_SETTINGS.maxPerPage)
 
 /**
- * Requests of the perimeter, newest first, cut by a cursor
+ * Requests of the perimeter
  * @param {RequestFilters} filters - Narrowing
  * @param {UnbanCaller} caller - Who acts
  * @return {Promise<UnbanRequestPage>} - One page
@@ -64,7 +64,7 @@ export const listRequests = async (
 }
 
 /**
- * File of one request, hidden when it is out of the perimeter
+ * File of one request
  * @param {string} id - Request identifier
  * @param {UnbanCaller} caller - Who acts
  * @return {Promise<UnbanRequestDetail>} - Detail
@@ -85,7 +85,7 @@ export const readRequest = async (id: string, caller: UnbanCaller): Promise<Unba
 }
 
 /**
- * Journal of a request and of its link, newest first
+ * Journal of request & its link
  * @param {string} id - Request identifier
  * @param {UnbanCaller} caller - Who acts
  * @return {Promise<ActivityEntry[]>} - Entries

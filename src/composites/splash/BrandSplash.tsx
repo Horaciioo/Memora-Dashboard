@@ -4,11 +4,11 @@ import Image from 'next/image'
 import type { CSSProperties } from 'react'
 
 import { useSplash } from '@/core/hooks/interaction/layout/useSplash'
-import { BRAIN_PIECES, BRAIN_RATIO, BRAIN_REACH } from '@/declarations/ui/brain'
+import { BRAIN_PIECES, BRAIN_RATIO, BRAIN_REACH } from '@/declarations/ui/decor/brain'
 import { SPLASH } from '@/declarations/ui/blocks'
 
 /**
- * Brand screen over the first load: the lobes fly in and lock, the membranes stretch while it loads, then they burst and an iris opens on the app
+ * Brand screen lobes locking
  * @return {JSX.Element | null}
  */
 

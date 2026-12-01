@@ -13,8 +13,8 @@ export interface HealthRefreshProps {
 }
 
 /**
- * Measure moment with a manual refresh and a live mode
- * @param {string} takenAt - ISO moment of the measure on screen
+ * Measure refresh & live mode
+ * @param {string} takenAt - ISO moment of measure
  * @return {JSX.Element}
  */
 

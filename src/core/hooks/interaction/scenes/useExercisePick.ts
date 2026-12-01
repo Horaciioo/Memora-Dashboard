@@ -6,7 +6,7 @@ import { pickAtRandom } from '@/core/lib/recruitment/exercises'
 import type { ExerciseKey } from '@/declarations/recruitment/questionnaire'
 
 /**
- * Title on screen while the page arrives
+ * Title on screen while page arrives
  * @typedef {Object} ExerciseReveal
  * @property {ExerciseKey} exercise - Exercise landing
  * @property {ExerciseKey[]} [shuffle] - Titles flickering by first
@@ -38,9 +38,9 @@ export interface ExercisePick {
 }
 
 /**
- * Drive the choice of an exercise among those on offer
+ * Exercise choice on offer
  * @param {ExerciseKey[]} offered - Exercises on offer
- * @return {ExercisePick} - State and gestures
+ * @return {ExercisePick} - State & gestures
  */
 
 export const useExercisePick = (offered: ExerciseKey[]): ExercisePick => {

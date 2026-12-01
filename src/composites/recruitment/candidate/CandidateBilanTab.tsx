@@ -11,14 +11,14 @@ import { CANDIDATE_COPY } from '@/declarations/recruitment/candidateCopy'
 import { QUESTIONNAIRE_COPY } from '@/declarations/recruitment/questionnaireCopy'
 import { BILAN, FILE_BOX } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { CandidateView } from '@/types/recruitment'
+import type { CandidateView } from '@/types/organisation/recruitment'
 
 export interface CandidateBilanTabProps {
   candidate: CandidateView
 }
 
 /**
- * Bilan, verdict, tally, notes and exercises
+ * Bilan
  * @param {CandidateView} candidate - Applicant interviewed
  * @return {JSX.Element}
  */

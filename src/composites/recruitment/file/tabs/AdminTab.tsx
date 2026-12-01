@@ -3,14 +3,14 @@
 import { ParticipantsBox } from '@/composites/recruitment/file/ParticipantsBox'
 import { RecordId } from '@/components/elements/display/RecordId'
 import type { EditableEntry } from '@/components/structures/inline/EditableDetailGrid'
-import { FileOverview } from '@/components/structures/page/FileOverview'
+import { FileOverview } from '@/components/structures/page/file/FileOverview'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
 import { useSessionRecord } from '@/composites/recruitment/file/useSessionRecord'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import { SESSION_FILE_COPY } from '@/declarations/ui/copy'
 
 /**
- * Session identifier and the people around it, for those who manage
+ * Session identifier & the people around it
  * @return {JSX.Element}
  */
 

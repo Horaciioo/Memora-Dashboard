@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { StopGoMoveKinds } from '@/utils/constants/play'
+import { StopGoMoveKinds } from '@/utils/constants/games/stopgo'
 
 // Counters of one player
 const EMPTY = {
@@ -15,7 +15,7 @@ const EMPTY = {
 }
 
 /**
- * Game counters per player, read from the public log
+ * Game counters per player
  * @param {string} sessionId - Game
  * @return {Promise<Map<string, Record<string, number>>>} - Counters
  */

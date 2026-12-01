@@ -1,5 +1,5 @@
 /**
- * Tips read on the Ludo loading screen
+ * Ludo loading tips
  * @type {readonly string[]}
  */
 

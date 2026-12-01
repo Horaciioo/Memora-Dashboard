@@ -6,7 +6,7 @@ const SLOPE = 0.45
 const TOP = 12
 
 /**
- * ZigzagLand: two tubes swapping sides on a crossing, then the six holes
+ * ZigzagLand tube swap
  * @return {GolfHoleLayout} - Hole
  */
 

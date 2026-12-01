@@ -1,5 +1,5 @@
 /**
- * Hub and room ground of Stop & Go
+ * Hub & room ground of Stop & Go
  * @type {Object}
  */
 
@@ -8,7 +8,7 @@ export const STOPGO_HUB = {
 } as const
 
 /**
- * Car colour, one per seat
+ * Car colour
  * @type {string}
  */
 

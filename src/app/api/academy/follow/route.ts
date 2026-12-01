@@ -2,7 +2,7 @@ import { forbidden } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { academyScope } from '@/core/services/academy/AcademyScope'
 import { followReferent } from '@/core/services/academy/FollowUpService'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.AcademyRead,
@@ -11,7 +11,7 @@ export const GET = createProtectedRoute({
     const canFollow = access.isResponsable || access.isAdmin
     const referentId = query.get('referent') ?? session.id
 
-    // Another referent's file is read by a responsable only
+    // Referent's file read by responsable only
     if (referentId !== session.id && !canFollow) throw forbidden()
 
     return {

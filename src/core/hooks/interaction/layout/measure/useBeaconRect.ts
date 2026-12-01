@@ -4,14 +4,14 @@ import { useEffect, useRef, useState } from 'react'
 
 import { findVisibleBeacon } from '@/core/lib/beacons'
 import { TOUR_SETTINGS } from '@/declarations/configurations/settings'
-import { LOADING_SELECTOR } from '@/declarations/ui/beacons'
-import type { TourRect } from '@/types/tour'
+import { LOADING_SELECTOR } from '@/declarations/ui/decor/beacons'
+import type { TourRect } from '@/types/organisation/tour'
 
 /**
- * Where a beacon is, and whether it is worth waiting for
+ * Where a beacon is
  * @typedef {Object} BeaconRect
- * @property {TourRect | null} rect - Box of the element while it shows
- * @property {boolean} isAbsent - Nothing carries it and the page has stopped loading
+ * @property {TourRect | null} rect - Box of element while shown
+ * @property {boolean} isAbsent - Nothing carries it & page stopped
  */
 
 export interface BeaconRect {
@@ -19,15 +19,15 @@ export interface BeaconRect {
   isAbsent: boolean
 }
 
-// What a beacon yields before it is looked for
+// What beacon yields before looked for
 const NOT_FOUND: BeaconRect = { rect: null, isAbsent: false }
 
-// A reading remembers whose it is, so a new beacon never inherits the last one
+// A reading remembers whose it is
 interface Reading extends BeaconRect {
   beacon: string
 }
 
-// Moved less than this is not a move
+// Less than this is no move
 const SAME_PX = 0.5
 
 /**
@@ -47,11 +47,11 @@ const isSameRect = (left: TourRect | null, right: TourRect | null): boolean =>
     Math.abs(left.height - right.height) < SAME_PX)
 
 /**
- * Follow the element carrying a beacon while the page moves around it
- * @param {string | null} beacon - Beacon name, none follows nothing
- * @param {boolean} [shouldScroll] - Bring the element to the middle once found
+ * Follow beacon element on page move
+ * @param {string | null} beacon - Beacon name
+ * @param {boolean} [shouldScroll] - Bring element to middle once found
  * @param {() => void} [onAbsent] - Called once when nothing shows it
- * @return {BeaconRect} - Box and absence
+ * @return {BeaconRect} - Box & absence
  */
 
 export const useBeaconRect = (
@@ -93,7 +93,7 @@ export const useBeaconRect = (
             : { beacon, rect, isAbsent: false }
         )
       } else {
-        // A page still drawing its skeleton is not a page without the part
+        // Skeleton page not missing the part
         if (document.querySelector(LOADING_SELECTOR)) calmSince = now
 
         const isAbsent = now - calmSince > TOUR_SETTINGS.graceMs

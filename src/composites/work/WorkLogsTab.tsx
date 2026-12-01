@@ -2,9 +2,9 @@
 
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import { Status } from '@/components/elements/display/Status'
-import { ActivityTimeline } from '@/components/structures/data/ActivityTimeline'
+import { ActivityTimeline } from '@/components/structures/data/timelines/ActivityTimeline'
 import { Section } from '@/components/structures/page/Section'
-import type { ActivityEntry } from '@/core/services/system/ActivityService'
+import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
 import { SECTION_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -15,7 +15,7 @@ export interface WorkLogsTabProps {
 
 /**
  * Journal tab of a work file
- * @param {WorkLogsTabProps} props - Copy and entries
+ * @param {WorkLogsTabProps} props - Copy & entries
  * @return {JSX.Element}
  */
 

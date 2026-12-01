@@ -6,7 +6,8 @@ import { useServerNow } from '@/core/hooks/interaction/state/time/useServerNow'
 import type { StopGoBoardView } from '@/core/lib/play/stopgo'
 import { fillPlayMessage } from '@/declarations/play/copy'
 import { STOPGO_HUD_COPY } from '@/declarations/play/stopgo/copy'
-import { PlayGames, StopGoPhases } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
+import { StopGoPhases } from '@/utils/constants/games/stopgo'
 import { SECOND_MS } from '@/utils/constants/time'
 
 export interface StopGoHudProps {
@@ -18,7 +19,7 @@ export interface StopGoHudProps {
 }
 
 /**
- * Race HUD: whose turn, the distance, the turn clock, and the ranking by kilometres behind a trophy key
+ * Race HUD turn & ranking
  * @param {StopGoHudProps} props - Race
  * @return {JSX.Element}
  */

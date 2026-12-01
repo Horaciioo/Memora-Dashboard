@@ -1,8 +1,8 @@
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { TEAM_COPY } from '@/declarations/teams/copy'
 import { CREATOR_FILE } from '@/declarations/ui/blocks'
-import type { FieldOption } from '@/types/forms'
-import type { CreatorTeamMember } from '@/types/teams'
+import type { FieldOption } from '@/types/content/forms'
+import type { CreatorTeamMember } from '@/types/people/teams'
 
 export interface CreatorMemberBoxProps {
   member: CreatorTeamMember
@@ -10,7 +10,7 @@ export interface CreatorMemberBoxProps {
 }
 
 /**
- * Moderator box, the functions they hold at this creator
+ * Moderator box
  * @param {CreatorTeamMember} member - Moderator shown
  * @param {FieldOption[]} options - Functions open for the creator
  * @return {JSX.Element}

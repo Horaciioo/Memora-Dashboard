@@ -2,7 +2,7 @@ import { boosted, slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Le Pur-sang: a long lane with a soft S, two boosts, then a bumper triangle
+ * Le Pur-sang long lane with S
  * @return {GolfHoleLayout} - Hole
  */
 

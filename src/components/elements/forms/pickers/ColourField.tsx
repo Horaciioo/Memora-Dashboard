@@ -7,7 +7,7 @@ import { Dialog } from '@/components/structures/overlays/Dialog'
 import { COLOUR_COPY } from '@/declarations/ui/copy'
 import { COLOUR_FIELD_STYLES, FIELD_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { isHexColour } from '@/utils/format/colour'
+import { isHexColour } from '@/utils/format/visual/colour'
 
 export interface ColourFieldProps {
   id: string

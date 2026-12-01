@@ -1,11 +1,11 @@
 import { useId } from 'react'
 
 import { GRADIENT_STOPS, platformLogoOf } from '@/declarations/platforms/logos'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
 
 export interface NetworkLogoProps {
-  // Platform as declared in the reference list
+  // Platform as listed in reference
   network: string
   className?: string
 }
@@ -19,7 +19,7 @@ export interface NetworkLogoProps {
 export const hasNetworkLogo = (network: string): boolean => platformLogoOf(network) !== null
 
 /**
- * Official logo of a platform, drawn from the platform configuration
+ * Official logo of a platform
  * @param {string} network - Declared platform name
  * @param {string} [className] - Sizing classes
  * @return {JSX.Element | null} - Nothing for an unknown platform
@@ -31,7 +31,7 @@ export const NetworkLogo = ({ network, className }: NetworkLogoProps) => {
 
   if (!logo) return null
 
-  // Missing mark falls back to its glyph
+  // Missing mark falls back to glyph
   if (!logo.path) {
     const Glyph = logo.glyph ? ICONS[logo.glyph] : null
 

@@ -1,10 +1,10 @@
 /**
- * Spiral sketchbook of the Croquis hub, card and tile
+ * Spiral sketchbook of the Croquis hub
  * @type {object}
  */
 
 export const CROQUIS_BANNER = {
-  // Rocket drawn live, one pen path around 0 0
+  // Rocket drawn live
   rocket:
     'M0 -120C40 -80 50 -10 40 60H-40C-50 -10 -40 -80 0 -120ZM18 -40A18 18 0 1 1 -18 -40A18 18 0 1 1 18 -40ZM-40 24L-78 82L-40 62M40 24L78 82L40 62M-22 62Q-12 120 0 92Q12 120 22 62',
   // Doodles already on the page
@@ -14,7 +14,7 @@ export const CROQUIS_BANNER = {
     'M-60 10C-80 10 -80 -20 -58 -20C-56 -44 -20 -48 -10 -28C0 -50 40 -46 40 -20C64 -22 70 10 46 10Z',
   // Spiral loop spacing along the top
   loop: 46,
-  // Seconds to draw, to admire, then to erase
+  // Seconds to draw
   cycle: 16,
   drawn: 0.62,
   frames: {

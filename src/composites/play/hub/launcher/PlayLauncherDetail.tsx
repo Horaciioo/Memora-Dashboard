@@ -9,15 +9,15 @@ import { PlayGameArt } from '@/composites/play/brand/PlayGameArt'
 import { PlayGameLogo } from '@/composites/play/brand/PlayGameLogo'
 import { PlayFaces } from '@/composites/play/hub/PlayFaces'
 import { PlayLinkLabel } from '@/composites/play/loading/PlayLoadingLabel'
-import type { PlayGameLive } from '@/core/lib/play/launcherView'
+import type { PlayGameLive } from '@/core/lib/play/hub/launcherView'
 import { ROUTES } from '@/declarations/navigation'
 import { fillPlayMessage, PLAY_GAMES, PLAY_HUB_COPY, PLAY_LAUNCHER_COPY } from '@/declarations/play'
-import { PLAY_CONCEPT } from '@/declarations/play/concept'
-import { ICONS } from '@/declarations/ui/icons'
+import { PLAY_CONCEPT } from '@/declarations/play/art/concept'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_LAUNCH } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { PlayStatuses } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import { PlayStatuses } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlayLauncherDetailProps {
   game: PlayGameName
@@ -29,8 +29,8 @@ export interface PlayLauncherDetailProps {
 }
 
 /**
- * Game sheet flush to the right, lifted above the room: pitch, how it plays, open tables
- * @param {PlayLauncherDetailProps} props - Game and actions
+ * Game sheet flush to the right
+ * @param {PlayLauncherDetailProps} props - Game & actions
  * @return {JSX.Element}
  */
 

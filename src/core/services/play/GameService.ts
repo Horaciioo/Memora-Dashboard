@@ -3,41 +3,41 @@ import 'server-only'
 import { PlayNoticeKind } from '@prisma/client'
 
 import { prisma } from '@/core/lib/db'
-import { readEndReport } from '@/core/services/play/EndReportService'
-import { readReward } from '@/core/services/play/RewardViewService'
-import { seatBoundsOf } from '@/core/lib/play/seats'
+import { readEndReport } from '@/core/services/play/room/EndReportService'
+import { readReward } from '@/core/services/play/progress/RewardViewService'
+import { seatBoundsOf } from '@/core/lib/play/room/seats'
 import { conflict, notFound, toAppError } from '@/core/lib/errors'
-import { mayEnter, mayOversee } from '@/core/lib/play/access'
-import { signalFailed, signalPlay, signalStarted } from '@/core/lib/play/signal'
+import { mayEnter, mayOversee } from '@/core/lib/play/room/access'
+import { signalFailed, signalPlay, signalStarted } from '@/core/lib/play/visuals/signal'
 import {
   clearSessionTimers,
   isSettled,
   markSettled,
   scheduleDeadline,
-} from '@/core/lib/play/timers'
+} from '@/core/lib/play/room/timers'
 import { PLAY_ERRORS } from '@/declarations/play'
 import { areBotsAwake } from '@/declarations/play/bots'
 import type { EngineStep } from '@/core/engines/play'
 import { driveBots, forgetBots, isDriven } from '@/core/engines/play/players/BotDriver'
 import { logger } from '@/core/lib/logger'
-import { forgetIdle, noteAction } from '@/core/services/play/PlayIdleService'
-import { tellFollowers } from '@/core/services/play/PlayFollowService'
-import { finishSession } from '@/core/services/play/RewardService'
-import { tournamentStandings } from '@/core/services/play/TournamentService'
+import { forgetIdle, noteAction } from '@/core/services/play/room/PlayIdleService'
+import { tellFollowers } from '@/core/services/play/social/PlayFollowService'
+import { finishSession } from '@/core/services/play/progress/RewardService'
+import { tournamentStandings } from '@/core/services/play/progress/TournamentService'
 import {
   engineOf,
   loadSession,
   lockSession,
   requireHost,
   requireSeat,
-} from '@/core/services/play/PlaySessionService'
-import { isPresent, toEngineSession } from '@/core/lib/play/session'
-import type { LoadedSession } from '@/core/lib/play/session'
-import { toSessionView } from '@/core/lib/play/views'
-import { recordError } from '@/core/services/system/ErrorEventService'
-import { ErrorCodes } from '@/utils/constants/errors'
-import { PlayStatuses } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+} from '@/core/services/play/room/PlaySessionService'
+import { isPresent, toEngineSession } from '@/core/lib/play/room/session'
+import type { LoadedSession } from '@/core/lib/play/room/session'
+import { toSessionView } from '@/core/lib/play/room/views'
+import { recordError } from '@/core/services/system/monitoring/ErrorEventService'
+import { ErrorCodes } from '@/utils/constants/platform/errors'
+import { PlayStatuses } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Follow up an engine move
@@ -61,13 +61,13 @@ const applyStep = async (
     scheduleDeadline(sessionId, step.deadline, () => settleSession(sessionId))
     markSettled(sessionId, step.deadline)
   } else if (step.changed && !step.isCosmetic) {
-    // Next move unknown, the next read settles
+    // Next move unknown
     markSettled(sessionId, null)
   }
 
-  // A running table draws from its board alone, the page moves at the end
+  // Running table draws from its board
   if (step.changed || step.finished) await signalPlay(sessionId, step.finished, !step.finished)
-  // Bots answer the new board, a typed draft aside
+  // Bots answer the new board
   if (step.changed && !step.finished && !step.isCosmetic) {
     void driveBots(sessionId, game, playMove).catch((error: unknown) =>
       logger.warn('[play] bots stalled', error)
@@ -76,7 +76,7 @@ const applyStep = async (
 }
 
 /**
- * Play every overdue timed move of a game
+ * Play overdue timed game moves
  * @param {string} sessionId - Game
  * @return {Promise<LoadedSession>} - Game afterwards
  */
@@ -84,7 +84,7 @@ const applyStep = async (
 export const settleSession = async (sessionId: string): Promise<LoadedSession> => {
   const session = await loadSession(sessionId)
   if (session.status !== PlayStatuses.Running) return session
-  // Bots lost with a restart move again
+  // Bots lost on restart move again
   if (!isDriven(sessionId) && session.seats.some((seat) => isPresent(seat) && seat.account.botKind))
     wakeBots(sessionId, session.game)
 
@@ -95,7 +95,7 @@ export const settleSession = async (sessionId: string): Promise<LoadedSession> =
 }
 
 /**
- * Game read for a page or a move, the locked settle skipped when nothing is due
+ * Game read for page or move
  * @param {string} sessionId - Game
  * @return {Promise<LoadedSession>} - Game
  */
@@ -104,7 +104,7 @@ const freshSession = (sessionId: string): Promise<LoadedSession> =>
   isSettled(sessionId) ? loadSession(sessionId) : settleSession(sessionId)
 
 /**
- * Next game of a finished tournament game
+ * Next game of tournament
  * @param {LoadedSession} session - Game
  * @return {Promise<string | null>} - Next game
  */
@@ -123,16 +123,16 @@ const nextGameId = async (session: LoadedSession): Promise<string | null> => {
 }
 
 /**
- * Read a game as one of its players
+ * Game read as player
  * @param {string} sessionId - Game
  * @param {string} viewerId - Reader
- * @param {boolean} [canManage] - Play management right, opens running golf games
+ * @param {boolean} [canManage] - Play management right
  * @return {Promise<object>} - View
  */
 
 export const readSession = async (sessionId: string, viewerId: string, canManage = false) => {
   const session = await freshSession(sessionId)
-  // Private games stay shut to the uninvited, admins aside
+  // Private games shut to uninvited
   const isAllowed = mayOversee(session, canManage) || (await mayEnter(prisma, session, viewerId))
   if (!isAllowed) throw notFound(PLAY_ERRORS.sessionMissing)
   const isStarted = session.status !== PlayStatuses.Lobby
@@ -186,7 +186,7 @@ export const startSession = async (sessionId: string, hostId: string): Promise<v
     return locked
   })
 
-  // A table that failed to open goes back to the lobby, never stuck running
+  // Table failed to open returns lobby
   try {
     await applyStep(
       sessionId,
@@ -225,7 +225,7 @@ export const actInSession = async (
   try {
     await playMove(sessionId, accountId, raw)
   } catch (error) {
-    // Expected refusals stay out of the console
+    // Expected refusals stay out of console
     if (toAppError(error).code === ErrorCodes.SystemFailure) {
       void recordError({
         severity: 'ERROR',
@@ -241,7 +241,7 @@ export const actInSession = async (
 }
 
 /**
- * Checked engine move, bots included
+ * Checked engine move
  * @param {string} sessionId - Game
  * @param {string} accountId - Player
  * @param {Record<string, unknown>} raw - Action body
@@ -265,7 +265,7 @@ const playMove = async (
 }
 
 /**
- * Let the bots of a game move again
+ * Let game bots move again
  * @param {string} sessionId - Game
  * @param {PlayGameName} game - Game kind
  * @return {void} - Started

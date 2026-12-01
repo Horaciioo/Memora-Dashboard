@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Status } from '@/components/elements/display/Status'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { TrainingContentEditor } from '@/composites/academy/TrainingContentEditor'
 import { TrainingFeedbackPanel } from '@/composites/academy/TrainingFeedbackPanel'
 import { prisma } from '@/core/lib/db'
@@ -11,10 +11,10 @@ import { requirePermission } from '@/core/wrappers/requireUser'
 import { ACADEMY_PERIOD_REGISTRY } from '@/declarations/access/roles'
 import { TRAINING_CONTENT_COPY } from '@/declarations/academy/copy'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Read the training a chapter list belongs to
+ * Training of a chapter list
  * @param {string} id - Training identifier
  * @return {Promise<{ id: string, name: string, summary: string | null, period: string | null } | null>} - Training row
  */
@@ -26,7 +26,7 @@ const readTraining = (id: string) =>
   })
 
 /**
- * Name the browser tab after the training
+ * Name browser tab after training
  * @param {Object} context - Route context
  * @param {Promise<{ id: string }>} context.params - Dynamic segments
  * @return {Promise<Metadata>} - Page metadata
@@ -57,7 +57,7 @@ export default async function TrainingContentPage({ params }: { params: Promise<
   const training = await readTraining(id)
   if (!training) notFound()
 
-  // Reviews stay with the Administration and the Responsables
+  // Reviews stay with admins & responsables
   const [chapters, feedback] = await Promise.all([
     readTrainingContent(id),
     access.isResponsable ? readFeedbackSummary(id) : null,

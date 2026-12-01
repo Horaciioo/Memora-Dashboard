@@ -1,7 +1,7 @@
 import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { readAnchors } from '@/core/services/auth/LeadService'
-import { closeLivePresences } from '@/core/services/lives/PresenceService'
+import { closeLivePresences } from '@/core/services/lives/team/PresenceService'
 import { conflict, forbidden, notFound } from '@/core/lib/errors'
 import { readList, readText } from '@/core/lib/forms/values'
 import { syncJuniorLives } from '@/core/services/academy/parkour/LiveCountService'
@@ -9,18 +9,18 @@ import { scopedWhere } from '@/core/services/auth/ScopeService'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { syncRoster } from '@/core/services/calendar/attendance'
 import { notify } from '@/core/services/system/NotificationService'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import { publishLive } from '@/core/lib/lives/bus'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import { publishLive } from '@/core/lib/lives/chat/bus'
 import type { CoordinationSeat } from '@/core/lib/lives/coordination'
 import { LIVE_TOPICS } from '@/declarations/lives/topics'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { LIVE_FIELD_COPY, LIVE_INSTRUCTIONS_DEFAULT } from '@/declarations/lives/copy'
-import type { FormValues } from '@/types/forms'
-import type { LiveView } from '@/types/lives'
-import { CoordinationStatuses, LivePlatforms, LiveStatuses } from '@/utils/constants/lives'
-import type { LiveStatusName } from '@/utils/constants/lives'
-import type { PermissionName } from '@/utils/constants/permissions'
-import { Permissions } from '@/utils/constants/permissions'
+import type { FormValues } from '@/types/content/forms'
+import type { LiveView } from '@/types/live/lives'
+import { CoordinationStatuses, LivePlatforms, LiveStatuses } from '@/utils/constants/live/lives'
+import type { LiveStatusName } from '@/utils/constants/live/lives'
+import type { PermissionName } from '@/utils/constants/access/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 import type { LiveInput } from '@/core/services/lives/LiveService/forms'
 import { conveneWithLeave } from '@/core/services/lives/LiveService/convene'
 import { assertCoordinators } from '@/core/services/lives/LiveService/coordinators'
@@ -28,11 +28,11 @@ import { findDetectedLive, mergeEntries } from '@/core/services/lives/LiveServic
 import { readLive } from '@/core/services/lives/LiveService/reads'
 
 /**
- * Open the live behind a calendar entry: convene the team and ask the Coordinators
- * @param {Object} input - Entry and live fields
+ * Open live behind calendar entry
+ * @param {Object} input - Entry & live fields
  * @param {{ id: string, title: string, startsAt: Date, endsAt: Date | null }} input.entry - Calendar entry
  * @param {LiveInput} input.live - Live fields
- * @param {string | null} input.actorId - Who posts it, none when Memora repairs it
+ * @param {string | null} input.actorId - Who posts it
  * @param {AccessScope} input.scope - Creator perimeter
  * @return {Promise<string>} - New live identifier
  */
@@ -48,7 +48,7 @@ export const openLive = async ({
   actorId: string | null
   scope: AccessScope
 }): Promise<string> => {
-  // Planned end is the one typed, none is invented, closing the live stays manual
+  // Planned end is the one typed
   const { endsAt } = entry
 
   const { convened, onLeave } = await conveneWithLeave({
@@ -60,10 +60,10 @@ export const openLive = async ({
   })
   const memberIds = [...new Set([...input.coordinatorIds, ...convened])]
   await syncRoster(entry.id, memberIds)
-  // Moderators on leave sit in the roll as absent, never asked
+  // Moderators on leave sit as absent
   await syncRoster(entry.id, onLeave)
 
-  // A stream Memora already opened is this live: it keeps its stats under the planned entry
+  // Memora stream is this live stats
   const detected = await findDetectedLive({
     youtuberId: input.youtuberId,
     platform: input.platform,
@@ -110,7 +110,7 @@ export const openLive = async ({
     status: LiveStatuses.Announced,
   })
 
-  // Coordinators are asked, never assigned
+  // Coordinators are asked
   await notify({
     kind: 'LiveCoordinatorAsked',
     recipients: input.coordinatorIds,
@@ -140,9 +140,9 @@ export const openLive = async ({
 }
 
 /**
- * Keep an announced live in step with its calendar entry
+ * Keep announced live with calendar entry
  * @param {string} entryId - Calendar entry
- * @param {FormValues} [values] - Form values when the entry was edited by hand
+ * @param {FormValues} [values] - Form values when edited by hand
  * @param {string} [actorId] - Who edited it
  * @return {Promise<void>} - Live updated
  */
@@ -156,7 +156,7 @@ export const syncLiveWithEntry = async (
     where: { calendarEventId: entryId },
     include: { coordinations: { select: { accountId: true } } },
   })
-  // A live under way or closed keeps its own record
+  // Live under way keeps own record
   if (!live || live.status !== LiveStatuses.Announced) return
 
   const entry = await prisma.calendarEvent.findUnique({ where: { id: entryId } })
@@ -203,26 +203,75 @@ export const syncLiveWithEntry = async (
 }
 
 /**
- * Call off the announced lives behind calendar entries about to be dropped
+ * Cancel announced lives & tell teams
  * @param {string[]} entryIds - Calendar entries
+ * @param {string} actorId - Who calls them off
+ * @return {Promise<void>} - Cancelled
+ */
+
+const callOff = async (entryIds: string[], actorId: string): Promise<void> => {
+  const announced = await prisma.live.findMany({
+    where: { calendarEventId: { in: entryIds }, status: LiveStatuses.Announced },
+    select: { id: true, title: true, youtuberId: true, members: { select: { accountId: true } } },
+  })
+
+  for (const live of announced) {
+    const moved = await prisma.live.updateMany({
+      where: { id: live.id, status: LiveStatuses.Announced },
+      data: { status: LiveStatuses.Cancelled },
+    })
+    if (moved.count === 0) continue
+
+    await publishLive(LIVE_TOPICS.lives, {
+      liveId: live.id,
+      youtuberId: live.youtuberId,
+      status: LiveStatuses.Cancelled,
+    })
+    await notify({
+      kind: 'LiveCancelled',
+      recipients: live.members.map((seat) => seat.accountId),
+      actorId,
+      target: 'live',
+      targetId: live.id,
+      subject: live.title,
+    })
+  }
+}
+
+/**
+ * Cancel lives behind dropped entries
+ * @param {string[]} entryIds - Calendar entries
+ * @param {string} actorId - Who drops them
  * @return {Promise<void>} - Lives cancelled
  */
 
-export const cancelLivesOfEntries = async (entryIds: string[]): Promise<void> => {
+export const cancelLivesOfEntries = async (entryIds: string[], actorId: string): Promise<void> => {
   // A running live keeps its roll-call
   const running = await prisma.live.count({
     where: { calendarEventId: { in: entryIds }, status: LiveStatuses.Live },
   })
   if (running > 0) throw conflict(LIVE_FIELD_COPY.runningEntry)
 
+  await callOff(entryIds, actorId)
+}
+
+/**
+ * Detach entry from live
+ * @param {string} entryId - Entry no longer a live
+ * @param {string} actorId - Who edited it
+ * @return {Promise<void>} - Parted
+ */
+
+export const detachAnnouncedLive = async (entryId: string, actorId: string): Promise<void> => {
+  await callOff([entryId], actorId)
   await prisma.live.updateMany({
-    where: { calendarEventId: { in: entryIds }, status: LiveStatuses.Announced },
-    data: { status: LiveStatuses.Cancelled },
+    where: { calendarEventId: entryId, status: LiveStatuses.Cancelled },
+    data: { calendarEventId: null },
   })
 }
 
 /**
- * Give the calendar entry back the planned end the closing replaced
+ * Calendar entry gets planned end back
  * @param {string} id - Live identifier
  * @return {Promise<void>} - Restored
  */
@@ -232,7 +281,7 @@ const restorePlannedEnd = async (id: string): Promise<void> => {
     where: { id },
     select: { calendarEventId: true, plannedEndAt: true },
   })
-  if (!row?.calendarEventId || !row.plannedEndAt) return
+  if (!row?.calendarEventId) return
 
   await prisma.calendarEvent.update({
     where: { id: row.calendarEventId },
@@ -241,7 +290,7 @@ const restorePlannedEnd = async (id: string): Promise<void> => {
 }
 
 /**
- * Put back a live closed by mistake
+ * Put back live closed by mistake
  * @param {string} id - Live identifier
  * @param {string} viewerId - Signed-in member
  * @param {PermissionName[]} held - Permissions held
@@ -283,7 +332,7 @@ const syncEntryWithStatus = async (
 ): Promise<void> => {
   if (!entryId) return
 
-  // Cancelled: no roll-call left
+  // Cancelled with no roll-call left
   if (next === LiveStatuses.Cancelled) {
     await prisma.calendarEvent.update({
       where: { id: entryId },
@@ -299,7 +348,7 @@ const syncEntryWithStatus = async (
 }
 
 /**
- * Move a live to its next status
+ * Move live to next status
  * @param {Object} live - Live row
  * @param {LiveStatusName} next - Next status
  * @param {string | null} actorId - Who moves it
@@ -332,7 +381,7 @@ const applyLiveStatus = async (
   }
   if (!allowed[live.status].includes(next)) throw conflict()
 
-  // Only a started live takes the platform title
+  // Only started live takes platform title
   const title = next === LiveStatuses.Live ? streamTitle?.trim() : undefined
 
   // Only from the status read
@@ -349,7 +398,7 @@ const applyLiveStatus = async (
   })
   if (moved.count === 0) throw conflict()
 
-  // The platform title replaces the planned one
+  // Platform title replaces planned one
   if (title) live.title = title
   if (title && live.calendarEventId) {
     await prisma.calendarEvent
@@ -364,11 +413,11 @@ const applyLiveStatus = async (
     status: next,
   })
 
-  // The end closes every Mod View presence
+  // End closes every Mod View presence
   if (next === LiveStatuses.Ended) {
     await closeLivePresences(live.id).catch(() => null)
 
-    // The creator's responsables and the coordinator get the report
+    // Creator responsables & coordinator get report
     const anchors = await readAnchors(live.youtuberId)
     await notify({
       kind: 'LiveReportReady',
@@ -385,13 +434,13 @@ const applyLiveStatus = async (
     })
   }
 
-  // A closed live moves the PIM count of the juniors present
+  // Closed live moves junior PIM count
   const recipients = live.members.map((seat) => seat.accountId)
   if (next === LiveStatuses.Ended || next === LiveStatuses.Cancelled) {
     await syncJuniorLives(recipients)
   }
 
-  // Team told of the start or the cancel
+  // Team told of start or cancel
   if (next === LiveStatuses.Live) {
     await notify({
       kind: 'LiveStarted',
@@ -415,7 +464,7 @@ const applyLiveStatus = async (
 }
 
 /**
- * Move a live within the actor's perimeter
+ * Move live within actor perimeter
  * @param {string} id - Live identifier
  * @param {LiveStatusName} next - Next status
  * @param {string} actorId - Who moves it
@@ -439,7 +488,7 @@ export const moveLive = async (
 }
 
 /**
- * Move a live because the platform said so: online starts it
+ * Move live by platform start
  * @param {string} id - Live identifier
  * @param {LiveStatusName} next - Next status
  * @param {string} [streamExternalId] - Platform stream
@@ -464,7 +513,7 @@ export const moveLiveFromPlatform = async (
 
     return true
   } catch {
-    // A live closed by hand meanwhile stays closed
+    // Live closed by hand stays closed
     return false
   }
 }
@@ -505,7 +554,7 @@ export const saveInstructions = async ({
 }
 
 /**
- * Erase a finished live with everything tied to it: gestures, presences, samples, level changes and its calendar entry
+ * Erase finished live & ties
  * @param {string} id - Live
  * @return {Promise<void>}
  */

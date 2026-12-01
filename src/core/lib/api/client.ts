@@ -2,17 +2,17 @@ import { TAB_HEADER, TAB_ID } from '@/core/lib/api/tab'
 import type { ApiEnvelope } from '@/core/lib/http/response'
 import { TIMEOUT_SETTINGS } from '@/declarations/configurations/settings'
 import { FEEDBACK_COPY } from '@/declarations/ui/copy/feedback'
-import { ERROR_MESSAGES, ErrorCodes } from '@/utils/constants/errors'
+import { ERROR_MESSAGES, ErrorCodes } from '@/utils/constants/platform/errors'
 
 /**
- * Event fired on window once a change is saved
+ * Window event once change saved
  * @type {string}
  */
 
 export const MUTATION_EVENT = 'memora:mutated'
 
 /**
- * Field level failure sent back by the API
+ * Field failure sent by API
  * @typedef {Object} ApiClientErrorIssue
  * @property {string} [field] - Field name
  * @property {string} message - Display message
@@ -43,14 +43,14 @@ export class ApiClientError extends Error {
 }
 
 /**
- * Send a request and unwrap its envelope
+ * Send a request & unwrap its envelope
  * @param {string} path - API path
  * @param {RequestInit} [init] - Fetch options
  * @return {Promise<T>} - Payload
  */
 
 const request = async <T>(path: string, init?: RequestInit): Promise<T> => {
-  // Form data carries its own multipart boundary
+  // Form data has multipart boundary
   const isFormData = init?.body instanceof FormData
 
   // Reads give up sooner
@@ -81,7 +81,7 @@ const request = async <T>(path: string, init?: RequestInit): Promise<T> => {
     throw new ApiClientError(envelope.error, envelope.code, envelope.issues)
   }
 
-  // A saved change is told to whoever waits for it, Memora's guided stops
+  // Saved change told to waiters
   if (!isRead && typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent(MUTATION_EVENT, { detail: { path } }))
   }
@@ -178,7 +178,7 @@ export const apiUpload = <T>(path: string, form: FormData): Promise<T> =>
   request<T>(path, { method: 'POST', body: form })
 
 /**
- * Read the message of an unknown throw
+ * Read message of unknown throw
  * @param {unknown} error - Caught value
  * @return {string} - Display message
  */

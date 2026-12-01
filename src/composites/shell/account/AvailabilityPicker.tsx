@@ -8,7 +8,7 @@ import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import { cn } from '@/utils/classnames'
 
 /**
- * Online, offline or do not disturb, shared by the rail and Play
+ * Online
  * @param {Object} props - Picker
  * @param {string} [props.optionClassName] - Row style
  * @param {() => void} [props.onChosen] - Called once a pick settled

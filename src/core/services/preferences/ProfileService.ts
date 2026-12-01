@@ -7,10 +7,10 @@ import { readDate, readFlag, readList, readText } from '@/core/lib/forms/values'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { PROFILE_FIELD_COPY } from '@/declarations/preferences/copy'
 import { LANGUAGE_OPTIONS, timezoneOptions } from '@/declarations/system/locales'
-import type { FieldDefinition, FormValues } from '@/types/forms'
-import type { ProfileDetail } from '@/types/preferences'
-import { AcademyJuniorStatuses } from '@/utils/constants/hierarchy'
-import { FunctionKinds } from '@/utils/constants/workflow'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
+import type { ProfileDetail } from '@/types/people/preferences'
+import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
+import { FunctionKinds } from '@/utils/constants/access/functions'
 import {
   HELD_FUNCTIONS,
   joinFunctionNames,
@@ -18,7 +18,7 @@ import {
 } from '@/core/services/reference/functions'
 import type { Prisma } from '@prisma/client'
 
-// Relations the read-only half of the page shows
+// Relations of the read-only page
 const PROFILE_INCLUDE = {
   division: true,
   youtubers: true,
@@ -32,7 +32,7 @@ const PROFILE_INCLUDE = {
 } satisfies Prisma.AccountInclude
 
 /**
- * Build the declarations of the fields a member owns on their own file
+ * Build member field declarations
  * @return {FieldDefinition[]} - Field declarations
  */
 
@@ -77,7 +77,7 @@ export const profileFields = (): FieldDefinition[] => [
 ]
 
 /**
- * Read the file of the signed-in member
+ * Read signed-in member file
  * @param {string} accountId - Account identifier
  * @return {Promise<ProfileDetail>} - Own file
  */
@@ -119,7 +119,7 @@ export const readProfile = async (accountId: string): Promise<ProfileDetail> => 
 }
 
 /**
- * Write the fields a member owns on their own file
+ * Write member fields on file
  * @param {string} accountId - Account identifier
  * @param {FormValues} values - Parsed body
  * @return {Promise<ProfileDetail>} - Updated file

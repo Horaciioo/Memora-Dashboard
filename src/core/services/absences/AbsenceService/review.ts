@@ -5,10 +5,10 @@ import { forbidden, notFound } from '@/core/lib/errors'
 import { readText } from '@/core/lib/forms/values'
 import { settleMemberLeave } from '@/core/services/calendar/attendance/leave'
 import { readLedCreatorIds } from '@/core/services/auth/LeadService'
-import type { FormValues } from '@/types/forms'
-import type { MemberAbsence } from '@/types/members'
-import { AbsenceStatuses } from '@/utils/constants/workflow'
-import type { AbsenceStatusName } from '@/utils/constants/workflow'
+import type { FormValues } from '@/types/content/forms'
+import type { MemberAbsence } from '@/types/people/members'
+import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
+import type { AbsenceStatusName } from '@/utils/constants/organisation/workflow'
 import type { Prisma } from '@prisma/client'
 import { ABSENCE_INCLUDE, toAbsence } from '@/core/services/absences/AbsenceService/shape'
 
@@ -54,7 +54,7 @@ const reviewedAccounts = async (reviewerId: string): Promise<Prisma.AccountWhere
 }
 
 /**
- * Check a reviewer may act on one account's absences
+ * Check reviewer acts on absences
  * @param {string} reviewerId - Reviewer account identifier
  * @param {string} accountId - Absence owner identifier
  * @param {boolean} isAdmin - Reviewer holds the admin level
@@ -80,7 +80,7 @@ export const canReviewAbsence = async (
 }
 
 /**
- * Read the pending requests one reviewer may settle
+ * Read pending requests reviewer settles
  * @param {string} reviewerId - Reviewer account identifier
  * @param {boolean} isAdmin - Reviewer holds the admin level
  * @return {Promise<MemberAbsence[]>} - Pending absences
@@ -149,7 +149,7 @@ export const reviewAbsence = async (
     include: ABSENCE_INCLUDE,
   })
 
-  // A granted leave settles the coming roll-calls
+  // Granted leave settles roll-calls
   if (status === AbsenceStatuses.Approved) await settleMemberLeave(row.accountId)
 
   return toAbsence(row, row.account.displayName)

@@ -1,0 +1,54 @@
+{
+  "difficulties": {
+    "easy": {
+      "troops": 90,
+      "cap": 0.6,
+      "growth": 0.95,
+      "level": "strategist",
+      "tempo": 1.2,
+      "push": 1
+    },
+    "normal": {
+      "troops": 112,
+      "cap": 0.75,
+      "growth": 0.95,
+      "level": "strategist",
+      "tempo": 1,
+      "push": 1.2
+    },
+    "hard": {
+      "troops": 150,
+      "cap": 1,
+      "growth": 1,
+      "level": "raptor",
+      "tempo": 0.5,
+      "push": 1.8
+    }
+  },
+  "country": {
+    "tiles": 60,
+    "gap": 14,
+    "snapRadius": 40,
+    "gold": 1
+  },
+  "tribe": {
+    "troops": 60,
+    "tiles": 24,
+    "spawnSeconds": [4, 120],
+    "cap": 0.34,
+    "growth": 0.5,
+    "gold": 0.5,
+    "gap": 30,
+    "freeLoss": 0.5,
+    "hitLoss": 0.7,
+    "thinkTicks": [40, 80],
+    "trigger": [0.5, 0.6],
+    "reserve": [0.3, 0.4],
+    "expand": [10, 20],
+    "counts": {
+      "small": 150,
+      "medium": 300,
+      "large": 400
+    }
+  }
+}

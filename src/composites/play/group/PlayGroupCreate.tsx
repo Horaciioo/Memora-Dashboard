@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { Button } from '@/components/elements/actions/Button'
 import { PlayGroupPeople } from '@/composites/play/group/PlayGroupInvite'
 import { PlayGroupTimeline } from '@/composites/play/group/PlayGroupTimeline'
-import { usePlayGroup } from '@/core/hooks/data/play/usePlayGroup'
+import { usePlayGroup } from '@/core/hooks/data/play/social/usePlayGroup'
 import { fillPlayMessage, PLAY_GROUP_COPY, PLAY_SETTINGS } from '@/declarations/play'
 import { PLAY_BOX, PLAY_GROUP } from '@/declarations/ui/variants'
 
@@ -17,8 +17,8 @@ export interface PlayGroupCreateProps {
 }
 
 /**
- * Creation in three steps: name, people to invite, recap
- * @param {PlayGroupCreateProps} props - People who can be called and close handler
+ * Creation in three steps
+ * @param {PlayGroupCreateProps} props - People callable & close handler
  * @return {JSX.Element}
  */
 

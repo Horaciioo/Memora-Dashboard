@@ -1,16 +1,16 @@
 import { notFound } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { signalCandidate, signalSession } from '@/core/lib/recruitment/signal'
+import { signalCandidate, signalSession } from '@/core/lib/recruitment/candidates/signal'
 import { commentSubject, pinComment, removeComment } from '@/core/services/recruitment'
 import { commentSessionId } from '@/core/services/recruitment/comments/CommentService'
 import { removeSessionComment } from '@/core/services/recruitment/comments/SessionCommentService'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const PATCH = createProtectedRoute({
   permission: Permissions.RecruitmentCandidateWrite,
   descriptor: { summary: 'Pin or unpin a remark of a candidate', tags: ['recruitment'] },
   handler: async ({ params, raw, scope }) => {
-    // Only a candidate remark rides the rail
+    // Only candidate remark rides rail
     if ((await commentSubject(params.id)) !== 'candidate') throw notFound()
 
     const candidate = await pinComment(params.id, raw.pinned === true, await scope())

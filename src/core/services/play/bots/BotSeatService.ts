@@ -3,21 +3,21 @@ import 'server-only'
 import type { Prisma } from '@prisma/client'
 
 import { prisma } from '@/core/lib/db'
-import { botRoomOf, seatBoundsOf } from '@/core/lib/play/seats'
+import { botRoomOf, seatBoundsOf } from '@/core/lib/play/room/seats'
 import { conflict } from '@/core/lib/errors'
 import { pickSeatColor } from '@/core/lib/play'
-import { isPresent } from '@/core/lib/play/session'
-import type { LoadedSession } from '@/core/lib/play/session'
-import { signalPlay } from '@/core/lib/play/signal'
+import { isPresent } from '@/core/lib/play/room/session'
+import type { LoadedSession } from '@/core/lib/play/room/session'
+import { signalPlay } from '@/core/lib/play/visuals/signal'
 import { botLevelsOf, PLAY_BOT_SETTINGS, PLAY_ERRORS } from '@/declarations/play'
 import { areBotsAwake, botAvatarOf } from '@/declarations/play/bots'
-import { announceInChat } from '@/core/services/play/PlayChatService'
-import { lockSession, requireHost } from '@/core/services/play/PlaySessionService'
-import { PlayMessageKinds, PlayStatuses } from '@/utils/constants/play'
-import type { PlayBotKindName } from '@/utils/constants/play'
+import { announceInChat } from '@/core/services/play/social/PlayChatService'
+import { lockSession, requireHost } from '@/core/services/play/room/PlaySessionService'
+import { PlayMessageKinds, PlayStatuses } from '@/utils/constants/games/play'
+import type { PlayBotKindName } from '@/utils/constants/games/play'
 
 /**
- * Bot account of a level and callsign, made once
+ * Bot account of a level & callsign
  * @param {Prisma.TransactionClient} tx - Transaction
  * @param {PlayBotKindName} level - Level
  * @param {number} index - Callsign index
@@ -45,7 +45,7 @@ const findOrCreateBot = async (
 }
 
 /**
- * Level asked, one allowed for the game
+ * Level asked
  * @param {LoadedSession} session - Game
  * @param {unknown} level - Asked level
  * @return {PlayBotKindName} - Level

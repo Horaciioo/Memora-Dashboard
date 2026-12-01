@@ -60,7 +60,7 @@
   display: none;
 }
 
-/* Painted plate, cover-fitted to the screen whatever its ratio */
+/* Painted plate cover-fitted */
 .play-scene-banner {
   container-type: size;
 }
@@ -84,7 +84,7 @@
   }
 }
 
-/* Mist stays in the middle depth, never over the framing pines */
+/* Mist stays mid-depth */
 .play-scene-mists {
   position: absolute;
   inset: 0;
@@ -94,7 +94,7 @@
   opacity: 0.7;
 }
 
-/* Mist strips, one plate wide each, doubled and slid by exactly one plate */
+/* Mist strips doubled & slid */
 .play-scene-mist {
   position: absolute;
   inset-block: 0;

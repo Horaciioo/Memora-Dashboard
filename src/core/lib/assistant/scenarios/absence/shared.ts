@@ -3,14 +3,14 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { ABSENCE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/absence'
 import { SCENARIO_COPY } from '@/declarations/assistant/scenarios/shared'
 import { ROUTES } from '@/declarations/navigation'
-import type { ScenarioChoice, ScenarioLine, ScenarioSpan } from '@/types/scenario'
-import type { MemberAbsence } from '@/types/members'
-import { AbsenceStatuses } from '@/utils/constants/workflow'
-import type { AbsenceStatusName } from '@/utils/constants/workflow'
-import { absenceRange } from '@/utils/format/absences'
-import { capitalizeFirstLetter } from '@/utils/format/strings'
+import type { ScenarioChoice, ScenarioLine, ScenarioSpan } from '@/types/organisation/scenario'
+import type { MemberAbsence } from '@/types/people/members'
+import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
+import type { AbsenceStatusName } from '@/utils/constants/organisation/workflow'
+import { absenceRange } from '@/utils/format/domains/absences'
+import { capitalizeFirstLetter } from '@/utils/format/text/strings'
 
-// Statuses of an absence that still counts
+// Statuses of absence still counting
 const COUNTING: AbsenceStatusName[] = [AbsenceStatuses.Pending, AbsenceStatuses.Approved]
 
 // Words of each status
@@ -30,7 +30,7 @@ const STATUS_WORDS: Record<AbsenceStatusName, string> = {
 export const dayOf = (moment: string): string => moment.slice(0, 10)
 
 /**
- * Own absences, newest first
+ * Own absences
  * @param {string} accountId - Signed-in member
  * @return {Promise<MemberAbsence[]>} - Absences
  */
@@ -41,10 +41,10 @@ export const ownAbsences = async (accountId: string): Promise<MemberAbsence[]> =
   )
 
 /**
- * Absences running or still to come that count
+ * Absences running or to come
  * @param {MemberAbsence[]} absences - Own absences
  * @param {string} today - ISO day
- * @return {MemberAbsence[]} - Current ones, soonest first
+ * @return {MemberAbsence[]} - Current ones
  */
 
 export const currentOf = (absences: MemberAbsence[], today: string): MemberAbsence[] =>
@@ -53,7 +53,7 @@ export const currentOf = (absences: MemberAbsence[], today: string): MemberAbsen
     .sort((left, right) => left.startDate.localeCompare(right.startDate))
 
 /**
- * Absences that still take days, one left out
+ * Absences that still take days
  * @param {MemberAbsence[]} absences - Own absences
  * @param {string} [exceptId] - Absence being edited
  * @return {MemberAbsence[]} - Absences taking days
@@ -63,7 +63,7 @@ export const takingDays = (absences: MemberAbsence[], exceptId?: string): Member
   absences.filter((absence) => COUNTING.includes(absence.status) && absence.id !== exceptId)
 
 /**
- * Days already taken, as spans for the calendar
+ * Days already taken
  * @param {MemberAbsence[]} absences - Own absences
  * @param {string} [exceptId] - Absence being edited
  * @return {ScenarioSpan[]} - Taken spans
@@ -85,7 +85,7 @@ export const rangeOfAbsence = (absence: MemberAbsence): string =>
   absenceRange(dayOf(absence.startDate), dayOf(absence.endDate))
 
 /**
- * Status of an absence in a word
+ * Status of absence in a word
  * @param {MemberAbsence} absence - Absence
  * @return {string} - Status word
  */
@@ -93,7 +93,7 @@ export const rangeOfAbsence = (absence: MemberAbsence): string =>
 export const statusOf = (absence: MemberAbsence): string => STATUS_WORDS[absence.status]
 
 /**
- * Oui and non
+ * Oui & non
  * @return {ScenarioChoice[]} - Both answers
  */
 
@@ -103,7 +103,7 @@ export const yesNo = (): ScenarioChoice[] => [
 ]
 
 /**
- * An absence as an answer to pick
+ * Absence answer to pick
  * @param {MemberAbsence} absence - Absence
  * @return {ScenarioChoice} - Choice
  */

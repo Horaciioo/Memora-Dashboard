@@ -4,8 +4,8 @@ import { useRouter } from 'next/navigation'
 import { createPortal } from 'react-dom'
 
 import { useBannerHost } from '@/core/hooks/interaction/layout/useBannerHost'
-import { PAGE_TABS_HOST_ID } from '@/declarations/ui/banners'
-import { ICONS } from '@/declarations/ui/icons'
+import { PAGE_TABS_HOST_ID } from '@/declarations/ui/decor/banners/hosts'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { CANDIDATE_RAIL } from '@/declarations/ui/variants'
 
 export interface CandidateBackProps {
@@ -14,8 +14,8 @@ export interface CandidateBackProps {
 }
 
 /**
- * Way back, level with the tabs from md, under them on a phone
- * @param {CandidateBackProps} props - Label and target
+ * Way back
+ * @param {CandidateBackProps} props - Label & target
  * @return {JSX.Element}
  */
 

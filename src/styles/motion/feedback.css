@@ -12,7 +12,7 @@
   animation: skeleton-shimmer-sweep var(--motion-duration-moderate) linear infinite;
 }
 
-/* Loader mark: the lobes stretch away from the centre and fold back, a wave of light runs left to right */
+/* Loader lobes stretch & fold */
 .brain-mark {
   position: relative;
   display: inline-block;
@@ -26,7 +26,7 @@
   animation: brain-lobe-stretch 1.9s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--o) * -0.7s) infinite;
 }
 
-/* Inside a filled button: white silhouette */
+/* White silhouette inside filled button */
 .brain-mark-white {
   filter: brightness(0) invert(1);
 }
@@ -47,12 +47,12 @@
   }
 }
 
-/* Idle mark: the membranes stretch once in a while, then rest */
+/* Idle membranes stretch occasionally */
 .brain-mark[data-motion='idle'] .brain-lobe {
   animation: brain-lobe-idle 7s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--o) * 0.35s) infinite;
 }
 
-/* Hovered or thinking: the membranes keep stretching */
+/* Hovered membranes keep stretching */
 .brain-wake:hover .brain-mark[data-motion='idle'] .brain-lobe,
 .brain-wake:focus-visible .brain-mark[data-motion='idle'] .brain-lobe {
   animation: brain-lobe-stretch 1.9s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--o) * -0.7s) infinite;
@@ -96,7 +96,7 @@
   }
 }
 
-/* Toast pile, older ones tucked behind the front */
+/* Toast pile tucked behind */
 .toast-pile {
   --toast-direction: 1;
   --toast-peek: 0.5rem;
@@ -120,7 +120,7 @@
     opacity var(--motion-duration-panel) var(--motion-ease-out);
 }
 
-/* Gathered, a back toast is cut to the front one's height */
+/* Back toast cut to front height */
 .toast-pile:not(.toast-pile-spread) > [data-toast]:not([data-front]) {
   height: var(--toast-front);
   overflow: hidden;
@@ -158,7 +158,7 @@
   }
 }
 
-/* Ongoing toast: a bar travelling along the bottom edge */
+/* Ongoing toast bar along bottom */
 .toast-running {
   animation: toast-running 1.4s ease-in-out infinite;
 }
@@ -216,7 +216,7 @@
   }
 }
 
-/* Height fold of a collapsible body (CollapsiblePanel, sidebar groups) */
+/* Collapsible body height fold */
 .fold {
   display: grid;
   grid-template-rows: 0fr;
@@ -231,7 +231,7 @@
   opacity: 1;
 }
 
-/* Open from tablets up whatever the state */
+/* Open from tablets up */
 @media (width >= 768px) {
   .fold-wide {
     grid-template-rows: 1fr;
@@ -244,7 +244,7 @@
   overflow: hidden;
 }
 
-/* Runner of the top loading bar (src/components/tools/LoadingBar.tsx) */
+/* Top loading bar runner */
 .loading-bar-run {
   animation: loading-bar-run var(--motion-duration-moderate) var(--motion-ease-out) infinite;
 }
@@ -258,7 +258,7 @@
   }
 }
 
-/* Live dot breathing while a live runs */
+/* Live dot breathes while live */
 @keyframes live-pulse {
   0%,
   100% {
@@ -276,7 +276,7 @@
   transform-origin: center;
 }
 
-/* Wave leaving a button outline, grows by the same distance on every side */
+/* Button outline wave grows evenly */
 @keyframes mod-wave {
   0% {
     opacity: 0.7;
@@ -301,7 +301,7 @@
   }
 }
 
-/* Slow wave leaving a portrait on air */
+/* Slow wave leaves portrait */
 @keyframes live-ring-wave {
   0% {
     opacity: 0.5;
@@ -326,7 +326,7 @@
   }
 }
 
-/* Label of a live destination glowing softly */
+/* Destination label glows softly */
 @keyframes live-glow {
   0%,
   100% {
@@ -341,7 +341,7 @@
   animation: live-glow var(--motion-duration-pulse) ease-in-out infinite;
 }
 
-/* Today's pill blinking softly in the mini calendar */
+/* Today pill blinks softly */
 @keyframes day-blink {
   0%,
   100% {
@@ -364,7 +364,7 @@
   }
 }
 
-/* Live card: a halo breathing around the logo and a band of light crossing the card */
+/* Live card halo & light band */
 .live-halo {
   animation: live-halo 2.4s ease-out infinite;
 }
@@ -402,7 +402,7 @@
   }
 }
 
-/* Bell ringing when a notification arrives, hinged at its crown */
+/* Bell rings hinged at crown */
 .bell-ring {
   transform-origin: 50% 10%;
   animation: bell-ring-swing 1.2s ease-in-out;
@@ -439,7 +439,7 @@
   }
 }
 
-/* Sparkles beside a glyph, three beats so they never flash together */
+/* Glyph sparkles staggered beats */
 .glyph-twinkle {
   transform-box: fill-box;
   transform-origin: center;
@@ -466,7 +466,7 @@
   }
 }
 
-/* Light sweeping across a glyph, then a long rest */
+/* Light sweeps glyph then rests */
 .glyph-shine {
   opacity: 0;
   animation: glyph-shine 3.4s ease-in-out infinite;
@@ -491,7 +491,7 @@
   }
 }
 
-/* Glossy highlights breathing, one beat apart */
+/* Glossy highlights breathe in turn */
 .glyph-gloss {
   transform-box: fill-box;
   transform-origin: center;
@@ -518,7 +518,7 @@
   }
 }
 
-/* Completed legendary card: light sweeping across, then a long rest */
+/* Legendary card light sweep */
 .trophy-legend {
   overflow: hidden;
 }
@@ -576,7 +576,7 @@
   }
 }
 
-/* Flame crackling from its base, with embers popping beside it */
+/* Flame crackling with embers */
 .glyph-flicker {
   transform-box: fill-box;
   transform-origin: 50% 100%;
@@ -642,7 +642,7 @@
   }
 }
 
-/* Push invite: rings leave the bell, the bell rings now and then */
+/* Push invite rings leave bell */
 .push-orb-ring {
   animation: push-orb-ring 2.4s ease-out infinite;
 }
@@ -717,7 +717,7 @@
   }
 }
 
-/* Full grade, stars hop in turn then share one soft sheen */
+/* Full grade stars hop */
 .star-hop {
   animation: star-hop 420ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--star-i) * var(--star-step))
     backwards;
@@ -750,7 +750,7 @@
   }
 }
 
-/* Observing: the check pops, then the words unroll */
+/* Observing check pops then words unroll */
 .observe-pop {
   animation: observe-pop var(--motion-duration-slow) var(--motion-ease-spring) both;
 }
@@ -815,7 +815,7 @@
   animation: hub-swap var(--motion-duration-slow) cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-/* Banner swapping to another creator, opacity only so it stays anchored to the page */
+/* Opacity only banner swap */
 @keyframes hub-fade {
   from {
     opacity: 0;
@@ -829,14 +829,14 @@
   animation: hub-fade var(--motion-duration-slow) ease-out both;
 }
 
-/* Timeline of lives: open chevron beside the rule, pointing at the date */
+/* Lives timeline open chevron */
 .history-arrow {
   background: var(--color-brand-600);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 5l7 7-7 7' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     center / contain no-repeat;
 }
 
-/* Rule draws down, boxes appear one by one */
+/* Rule draws down boxes appear */
 @keyframes history-card {
   from {
     opacity: 0;
@@ -929,8 +929,7 @@
   }
 }
 
-/* Memora's chat flies back to its button */
-/* Page switch when Memora takes the member somewhere */
+/* Chat flies back */
 @keyframes recap-switch {
   from {
     opacity: 0;
@@ -961,7 +960,7 @@
   }
 }
 
-/* Memora's chat grows out of its button, slowly enough to follow */
+/* Memora chat grows from button */
 @keyframes chat-enter {
   from {
     opacity: 0;
@@ -985,14 +984,14 @@
   }
 }
 
-/* The composer box is the field, the textarea inside keeps no edge, halo or outline */
+/* Composer box is the field */
 .composer-field.composer-field:focus-visible {
   outline: none;
   border-color: transparent;
   box-shadow: none;
 }
 
-/* A card of the recap deck comes up from the one under it */
+/* Recap card rises from below */
 @keyframes deck-card-in {
   from {
     opacity: 0;
@@ -1010,7 +1009,7 @@
   }
 }
 
-/* Letters light up one after the other, then the wave starts again */
+/* Letters light up in turn */
 @keyframes wave-letter {
   0%,
   60%,
@@ -1036,7 +1035,7 @@
   }
 }
 
-/* Soft ring on the box Memora lights, breathing slowly */
+/* Soft ring on lit box */
 @keyframes recap-ring {
   0%,
   100% {
@@ -1065,7 +1064,7 @@
   }
 }
 
-/* Memora's asking bubble opens from the left, closes back to it */
+/* Memora bubble opens from left */
 @keyframes memora-bubble-open {
   from {
     clip-path: inset(0 100% 0 0 round 2rem);
@@ -1098,7 +1097,7 @@
   }
 }
 
-/* Memora's bubble settles beside what she shows */
+/* Bubble settles beside shown content */
 @keyframes recap-bubble-in {
   from {
     opacity: 0;

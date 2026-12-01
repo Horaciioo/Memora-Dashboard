@@ -22,18 +22,18 @@ import { useNavalCues } from '@/composites/play/naval/battle/useNavalCues'
 import { useNavalDirector } from '@/composites/play/naval/fx/useNavalDirector'
 import { NavalCodes } from '@/core/lib/play/naval/state'
 import type { NavalBoardState } from '@/core/lib/play/naval/state'
-import { useNavalPlayedStore } from '@/core/store/play/navalPlayed'
+import { useNavalPlayedStore } from '@/core/store/play/games/navalPlayed'
 import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
 import { NAVAL_BOARD } from '@/declarations/ui/variants/games/naval'
-import { NavalModes, NavalPhases, NavalWeapons } from '@/utils/constants/play'
+import { NavalModes, NavalPhases, NavalWeapons } from '@/utils/constants/games/naval'
 
 /**
- * Battle screen: foes, the sea aimed at, the arsenal and the viewer's own fleet
+ * Battle screen foes & fleet
  * @param {Object} props - Battle
  * @param {string} props.sessionId - Game
  * @param {NavalBoardState} props.board - Board
  * @param {NavalCaptainView[]} props.captains - Captains
- * @param {number} props.viewer - Seat of the viewer, minus one when watching
+ * @param {number} props.viewer - Seat of the viewer
  * @return {JSX.Element}
  */
 
@@ -54,7 +54,7 @@ export const NavalBattle = ({
   const matchIndex = watchedMatch(board, pickedMatch)
   const match = board.matches[matchIndex]
   const { shown, playing, callout } = playback
-  // The chat feed tells what has landed
+  // Chat feed tells what landed
   const setPlayed = useNavalPlayedStore((state) => state.setPlayed)
   useEffect(
     () => setPlayed(sessionId, matchIndex, shown),
@@ -108,11 +108,11 @@ export const NavalBattle = ({
   }
 
   const { call, tone } = callOf({ board, match: matchIndex, viewer, captains, playback })
-  // Attacked or waiting for the turn: the viewer's own sea, else the sea aimed at
+  // Attacked or waiting sea of viewer
   const isIncoming = playing.some(
     ({ strike }) => strike.match === matchIndex && strike.target === viewer
   )
-  // Sea another captain is firing at, followed while it plays
+  // Sea another captain is firing at
   const struck = playing.find(({ strike }) => strike.match === matchIndex)?.strike.target ?? -1
   const isOwnShown =
     isFighter && match?.status === 'LIVE' && (isIncoming || (!isMyTurn && struck < 0))

@@ -1,5 +1,5 @@
 /**
- * Real country placed at its position, latitude then longitude of its heart
+ * Real country placed at its position
  * @typedef {Object} ConcordatCountry
  */
 
@@ -10,7 +10,7 @@ export interface ConcordatCountry {
 }
 
 /**
- * Countries of the world map, west to east so neighbours get unlike colours
+ * Countries of the world map
  * @type {ConcordatCountry[]}
  */
 

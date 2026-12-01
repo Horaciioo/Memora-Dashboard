@@ -4,12 +4,12 @@ import pkg from '@/../package.json'
 import { prisma } from '@/core/lib/db'
 import { realtimeSocketCount } from '@/core/lib/realtime/server'
 import type { NexusHandler } from '@/core/services/nexus/handlers/types'
-import { readHealthReport } from '@/core/services/system/HealthService'
-import { readMaintenance } from '@/core/services/system/MaintenanceModeService'
-import { readRuntimeReport } from '@/core/services/system/ConsoleService'
+import { readHealthReport } from '@/core/services/system/monitoring/HealthService'
+import { readMaintenance } from '@/core/services/system/monitoring/MaintenanceModeService'
+import { readRuntimeReport } from '@/core/services/system/monitoring/ConsoleService'
 import { runtime } from '@/managers/infrastructure/Core/runtime'
 
-// Process start, as a date
+// Process start
 const STARTED_AT = new Date(Date.now() - process.uptime() * 1000).toISOString()
 
 const status: NexusHandler = async () => {

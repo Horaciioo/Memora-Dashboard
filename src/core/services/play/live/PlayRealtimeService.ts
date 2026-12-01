@@ -14,10 +14,10 @@ import { actInSession } from '@/core/services/play/GameService'
 import { joinPlayRoom } from '@/core/services/play/live/PlayRoomService'
 import { VIEW_COPY } from '@/declarations/access/copy'
 import { PLAY_ERRORS } from '@/declarations/play'
-import { PLAY_TOPICS } from '@/declarations/play/topics'
-import { REALTIME_OPS } from '@/declarations/system/realtime'
-import type { SessionUser } from '@/types/auth'
-import { Permissions } from '@/utils/constants/permissions'
+import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
+import { REALTIME_OPS } from '@/declarations/system/infrastructure/realtime'
+import type { SessionUser } from '@/types/people/auth'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * Refuse a member without Play
@@ -70,7 +70,7 @@ export const PLAY_REALTIME_TOPICS: RealtimeTopic[] = [
   playTopic(
     (topic) => topic === PLAY_TOPICS.lobbies,
     (topic, connection) => {
-      // Signals, and the members standing in Play
+      // Signals
       const stopSignals = forwardTopic(topic, connection)
       const leavePresence = joinPresence(topic, connection)
 
@@ -102,7 +102,7 @@ export const PLAY_REALTIME_TOPICS: RealtimeTopic[] = [
  */
 
 export const PLAY_REALTIME_REQUESTS: Record<string, RealtimeRequest> = {
-  // A move without the HTTP round of auth
+  // Move without HTTP auth round
   [REALTIME_OPS.playAct]: async (session, data) => {
     requirePlay(session)
     if (isSimulated(session)) throw forbidden(VIEW_COPY.simulatedBlocked)

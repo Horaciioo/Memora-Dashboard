@@ -36,7 +36,7 @@ const commonStart = (words: string[]): string =>
     return common.slice(0, at)
   })
 
-// Choices for the path segment under the cursor
+// Choices for path segment under cursor
 const segmentOptions = (view: RegistryView, typed: string[], partial: string): string[] => {
   const found = new Set<string>()
 
@@ -59,7 +59,7 @@ const segmentOptions = (view: RegistryView, typed: string[], partial: string): s
   return [...found].sort()
 }
 
-// Commands whose path is exactly the typed words
+// Command path is exactly typed words
 const matchPath = (view: RegistryView, words: string[]): CommandProjection | undefined =>
   view.commands.find(
     (command) =>
@@ -74,10 +74,10 @@ const matchPath = (view: RegistryView, words: string[]): CommandProjection | und
   )
 
 /**
- * Complete the text up to the cursor at its end
+ * Complete text to cursor at end
  * @param {string} input - Typed text
- * @param {RegistryView} view - Known commands and values
- * @return {Completion} - Filled text and choices
+ * @param {RegistryView} view - Known commands & values
+ * @return {Completion} - Filled text & choices
  */
 
 export const completeInput = (input: string, view: RegistryView): Completion => {
@@ -96,7 +96,7 @@ export const completeInput = (input: string, view: RegistryView): Completion => 
     const filled = commonStart(options)
     const prefix = `$${words.map((word) => `${word}.`).join('')}`
 
-    // A lone choice with deeper segments invites the next dot
+    // Lone choice with segments invites dot
     const isDeeper =
       options.length === 1 &&
       view.commands.some(
@@ -108,7 +108,7 @@ export const completeInput = (input: string, view: RegistryView): Completion => 
     return { text: prefix + filled + (isDeeper ? '.' : ''), options }
   }
 
-  // Argument names, values are never completed for identifiers
+  // Argument names
   const command = matchPath(view, head.slice(1).split('.'))
   if (!command) return { text: input, options: [] }
 

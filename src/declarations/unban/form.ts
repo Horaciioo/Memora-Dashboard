@@ -1,16 +1,16 @@
 import { UNBAN_SETTINGS } from '@/declarations/configurations/settings'
 import { UNBAN_PUBLIC_COPY } from '@/declarations/unban/copy'
 import { UNBAN_QUESTION_TYPE_REGISTRY } from '@/declarations/unban/registries'
-import type { FieldDefinition, FieldValue } from '@/types/forms'
-import { UNBAN_FORM_FIELDS } from '@/utils/constants/unban'
-import type { UnbanQuestionTypeName } from '@/utils/constants/unban'
+import type { FieldDefinition, FieldValue } from '@/types/content/forms'
+import { UNBAN_FORM_FIELDS } from '@/utils/constants/live/unban'
+import type { UnbanQuestionTypeName } from '@/utils/constants/live/unban'
 
 /**
  * Choice of a question
  * @typedef {Object} UnbanOption
  * @property {string} id - Stable identifier
  * @property {string} label - Display label
- * @property {string} [redirectUrl] - Address a pick of this option leads to
+ * @property {string} [redirectUrl] - Address a pick leads to
  */
 
 export interface UnbanOption {
@@ -20,7 +20,7 @@ export interface UnbanOption {
 }
 
 /**
- * Bounds and captions of a scale
+ * Bounds & captions of a scale
  * @typedef {Object} UnbanScale
  * @property {number} min - Lowest step
  * @property {number} max - Highest step
@@ -41,8 +41,8 @@ export interface UnbanScale {
  * @property {string} id - Stable identifier
  * @property {UnbanQuestionTypeName} type - Kind of question
  * @property {string} label - Question text
- * @property {string} [hint] - Optional description under the question, markdown
- * @property {string} [pageId] - Page the question sits on, the first one when absent
+ * @property {string} [hint] - Optional description under the question
+ * @property {string} [pageId] - Page the question sits on
  * @property {boolean} required - Must be answered
  * @property {UnbanOption[]} [options] - Choices
  * @property {number} [maxLength] - Longest text answer
@@ -74,10 +74,10 @@ export interface UnbanPage {
 }
 
 /**
- * Whole form as frozen in a version
+ * Frozen form version
  * @typedef {Object} UnbanFormSnapshot
- * @property {UnbanQuestion[]} questions - Questions, ordered by page
- * @property {UnbanPage[]} [pages] - Pages, one implicit page when absent
+ * @property {UnbanQuestion[]} questions - Questions
+ * @property {UnbanPage[]} [pages] - Pages
  * @property {string} [intro] - Text above the questions
  * @property {string} [outro] - Text below the questions
  */
@@ -90,12 +90,12 @@ export interface UnbanFormSnapshot {
 }
 
 /**
- * Answer kept with the question it answered
+ * Answer kept with its question
  * @typedef {Object} UnbanAnswer
  * @property {string} questionId - Question identifier
  * @property {string} label - Question text at the time
  * @property {UnbanQuestionTypeName} type - Kind of question
- * @property {FieldValue} value - Answer, option identifiers for a choice
+ * @property {FieldValue} value - Answer
  * @property {string[]} [optionLabels] - Labels of the picked options
  */
 
@@ -108,7 +108,7 @@ export interface UnbanAnswer {
 }
 
 /**
- * Longest text a question of this kind takes
+ * Longest text of this question kind
  * @param {UnbanQuestion} question - Question
  * @return {number} - Character limit
  */
@@ -181,7 +181,7 @@ export interface UnbanPageGroup {
 }
 
 /**
- * Fields of a form cut into its pages, a single page when none is declared
+ * Form fields cut into pages
  * @param {UnbanFormSnapshot} snapshot - Frozen form
  * @return {UnbanPageGroup[]} - One group per page
  */
@@ -202,7 +202,7 @@ export const toPageGroups = (snapshot: UnbanFormSnapshot): UnbanPageGroup[] => {
 }
 
 /**
- * Fields a person types when the Discord proof is off
+ * Fields typed without Discord proof
  * @type {FieldDefinition[]}
  */
 
@@ -226,7 +226,7 @@ export const TYPED_IDENTITY_FIELDS: FieldDefinition[] = [
 ]
 
 /**
- * Field every request carries, the address the mails go to
+ * Field every request carries
  * @type {FieldDefinition[]}
  */
 

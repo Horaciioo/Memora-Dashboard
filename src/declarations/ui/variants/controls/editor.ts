@@ -1,12 +1,12 @@
 /**
- * Editor laid over the read rendering of the same markdown: same sizes, same spacing
+ * Editor over read markdown
  * @type {object}
  */
 
 export const BLOCK_EDITOR_INLINE = {
   page: 'flex flex-col',
   base: 'flex items-start',
-  // Blocks sit 0.75em apart, list items touch
+  // Blocks sit 0.75em apart
   gap: 'mt-[0.75em]',
   row: {
     paragraph: '',

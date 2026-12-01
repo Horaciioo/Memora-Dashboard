@@ -6,7 +6,7 @@ import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFi
 import { ROUTES } from '@/declarations/navigation'
 
 /**
- * Start an interview then open its page
+ * Start interview then open page
  * @return {(candidateId: string) => void} - Starter
  */
 

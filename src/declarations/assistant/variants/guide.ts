@@ -1,5 +1,5 @@
 /**
- * Ways Memora says she waits while the member handles a point on the page
+ * Memora's waiting lines
  * @type {Record<string, readonly string[]>}
  */
 

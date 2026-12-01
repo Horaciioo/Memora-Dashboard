@@ -1,8 +1,9 @@
 'use client'
 
 import { PlayLauncher } from '@/composites/play/hub/launcher/PlayLauncher'
-import type { PlayHubGame } from '@/core/lib/play/hubGames'
-import type { PlayConfigView, PlayLobbyCard } from '@/types/play'
+import type { PlayHubGame } from '@/core/lib/play/hub/hubGames'
+import type { PlayConfigView } from '@/types/games/play/admin'
+import type { PlayLobbyCard } from '@/types/games/play/lobby'
 
 export interface PlayHomeProps {
   games: PlayHubGame[]
@@ -13,7 +14,7 @@ export interface PlayHomeProps {
 
 /**
  * Launcher home
- * @param {PlayHomeProps} props - Catalogue and tables
+ * @param {PlayHomeProps} props - Catalogue & tables
  * @return {JSX.Element}
  */
 

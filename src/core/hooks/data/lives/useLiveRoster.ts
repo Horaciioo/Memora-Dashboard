@@ -8,12 +8,12 @@ import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
-import type { LiveRoster } from '@/types/lives'
-import type { AttendanceStatusName } from '@/utils/constants/workflow'
+import type { LiveRoster } from '@/types/live/lives'
+import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Roll-call state and its one move
+ * Roll-call state & its one move
  * @typedef {Object} LiveRosterState
  * @property {LiveRoster | null} roster - Roll-call
  * @property {boolean} isSaving - Move in flight
@@ -30,7 +30,7 @@ export interface LiveRosterState {
  * Drive the roll-call of one live
  * @param {string} liveId - Live identifier
  * @param {boolean} [isLive] - Poll who is connected
- * @return {LiveRosterState} - State and move
+ * @return {LiveRosterState} - State & move
  */
 
 export const useLiveRoster = (liveId: string, isLive = false): LiveRosterState => {

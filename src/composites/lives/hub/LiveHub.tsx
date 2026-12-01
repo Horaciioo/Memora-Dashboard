@@ -2,10 +2,10 @@
 
 import { useState } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { SelectMenu } from '@/components/elements/forms/selects/SelectMenu'
-import { PageBanner } from '@/components/structures/page/PageBanner'
-import { LivesBoard } from '@/composites/lives/LivesBoard'
+import { PageBanner } from '@/components/structures/page/banner/PageBanner'
+import { LivesBoard } from '@/composites/lives/board/LivesBoard'
 import { ModViewDock } from '@/composites/lives/hub/ModViewDock'
 import { LiveRing } from '@/composites/lives/hub/LiveRing'
 import { LiveHubBubble } from '@/composites/lives/hub/LiveHubBubble'
@@ -13,7 +13,7 @@ import { LiveHistory } from '@/composites/lives/hub/LiveHistory'
 import { LiveHubStats } from '@/composites/lives/hub/LiveHubStats'
 import { LIVE_HUB_COPY } from '@/declarations/lives/hub'
 import { LIVE_HUB_STYLES } from '@/declarations/ui/variants'
-import type { LiveHubCreator, LiveView } from '@/types/lives'
+import type { LiveHubCreator, LiveView } from '@/types/live/lives'
 
 export interface LiveHubProps {
   creators: LiveHubCreator[]
@@ -51,7 +51,7 @@ export const LiveHub = ({
 
   return (
     <div className={LIVE_HUB_STYLES.wrapper}>
-      {/* Banner and body replay their entrance when the creator changes */}
+      {/* Banner & body replay entrance */}
       <div key={creator.id} className={LIVE_HUB_STYLES.fade}>
         <PageBanner
           isBare

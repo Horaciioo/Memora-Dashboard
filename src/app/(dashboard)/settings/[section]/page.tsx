@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { ReferenceManager } from '@/composites/reference/ReferenceManager'
 import { applyRestrictions } from '@/core/lib/forms/restrictions'
 import { referenceResource } from '@/core/services/reference/ReferenceService'
@@ -12,10 +12,10 @@ import {
   referenceSection,
 } from '@/declarations/reference/sections'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Name the browser tab after the collection
+ * Name browser tab after collection
  * @param {Object} context - Route context
  * @param {Promise<{ section: string }>} context.params - Dynamic segments
  * @return {Promise<Metadata>} - Page metadata

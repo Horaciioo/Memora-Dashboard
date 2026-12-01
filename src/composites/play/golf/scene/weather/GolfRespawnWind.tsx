@@ -20,8 +20,8 @@ const TURN = 2.39996
 const dummy = new Object3D()
 
 /**
- * Air rushing up while a ball drops back, dust ring on impact, one draw call
- * @param {Object} props - Pose and colours
+ * Air rushing as ball drops
+ * @param {Object} props - Pose & colours
  * @param {RefObject<GolfRespawnPose | null>} props.poseRef - Ball coming back
  * @param {GolfPaint} props.paint - Colours
  * @return {JSX.Element}
@@ -57,7 +57,7 @@ export const GolfRespawnWind = ({
         )
         dummy.scale.set(1, wind.streak * (1 - share * 0.5), 1)
       } else {
-        // Ring of dust spreading on the ground
+        // Dust ring spreading on ground
         const radius = wind.spread + wind.reach * pose.progress * (0.7 + share * 0.3)
         dummy.position.set(
           pose.x + Math.cos(angle) * radius,

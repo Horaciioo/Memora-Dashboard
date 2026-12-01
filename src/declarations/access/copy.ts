@@ -128,10 +128,10 @@ export const TWO_FACTOR_COPY = {
  */
 
 export const VIEW_COPY = {
-  // Toast once a view is in force, its last word in bold
+  // Toast once view in force
   switchedEmphasis: 'mise',
   switched: (name: string) => `La vue "${name}" a bien été mise.`,
-  // Simulated view, read-only
+  // Simulated view
   simulatedBanner: (name: string) => `Tu vois Memora en tant que ${name}, en lecture seule.`,
   simulatedLeave: 'Revenir à ma vue',
   simulatedBlocked: 'Tu es en vue simulée, repasse sur ta vue pour modifier.',
@@ -139,7 +139,7 @@ export const VIEW_COPY = {
   // Creator select with nobody picked
   normalView: 'Vue normale',
   activeCreator: 'YouTubeur en cours',
-  // Creator option, {name} filled in
+  // Creator option
   creatorView: 'Vue du {name}',
   adminTitle: 'Console admin',
   adminLead: 'L’état réel du back-end, des accès et des données de Memora.',

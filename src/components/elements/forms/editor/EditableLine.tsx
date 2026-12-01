@@ -33,7 +33,7 @@ export interface EditableLineProps {
 
 /**
  * One editable block line
- * @param {EditableLineProps} props - Value and handlers
+ * @param {EditableLineProps} props - Value & handlers
  * @return {JSX.Element}
  */
 
@@ -64,7 +64,7 @@ export const EditableLine = ({
   }, [value, isRich])
 
   const read = (line: HTMLDivElement) => {
-    // Stray break blocks :empty
+    // Stray break blocks empty
     if (!line.textContent) line.innerHTML = ''
 
     const next = isRich ? htmlToLine(line) : (line.textContent ?? '')

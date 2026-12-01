@@ -5,23 +5,23 @@ import type { MouseEventHandler } from 'react'
 import { Button } from '@/components/elements/actions/Button'
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { botSeatNote, PLAY_HUB_COPY } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_ROOM } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 import type { PlayLobbySeat } from '@/composites/play/hub/lobby/PlayLobby'
 
 export interface PlaySeatCardProps {
   seat: PlayLobbySeat
-  // Position, staggers the entrance
+  // Position
   index: number
   isLobby: boolean
   isMine: boolean
   isMobile: boolean
   // Host still choosing the rules
   isConfiguring: boolean
-  // The host may send this player away
+  // Host sends player away
   canKick: boolean
-  // Own ready key lives on the own card
+  // Own ready key on own card
   onToggleReady: (() => void) | null
   isSaving: boolean
   onKick: () => void
@@ -29,8 +29,8 @@ export interface PlaySeatCardProps {
 }
 
 /**
- * One player card: avatar, name, then ready or not yet
- * @param {PlaySeatCardProps} props - Seat and gestures
+ * Player card avatar & ready
+ * @param {PlaySeatCardProps} props - Seat & gestures
  * @return {JSX.Element}
  */
 

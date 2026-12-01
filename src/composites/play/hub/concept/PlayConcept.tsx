@@ -1,14 +1,14 @@
-import { PLAY_CONCEPT, PLAY_CONCEPT_COPY } from '@/declarations/play/concept'
+import { PLAY_CONCEPT, PLAY_CONCEPT_COPY } from '@/declarations/play/art/concept'
 import { playKeysOf } from '@/declarations/play/games'
 import { GOLF_POWERS } from '@/declarations/play/golf/powers'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_CONCEPT_UI } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { PlayGames } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
- * Golf powers, one card each
+ * Golf powers
  * @return {JSX.Element}
  */
 
@@ -49,7 +49,7 @@ const GolfPowerList = () => (
 )
 
 /**
- * How a game plays, numbered steps then the golf powers
+ * How a game plays
  * @param {Object} props - Concept
  * @param {PlayGameName} props.game - Game
  * @return {JSX.Element}

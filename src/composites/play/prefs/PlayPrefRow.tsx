@@ -11,8 +11,8 @@ export interface PlayPrefRowProps {
 }
 
 /**
- * One setting: its name and hint, the switch on the right
- * @param {PlayPrefRowProps} props - Name, hint and switch
+ * Setting name & hint
+ * @param {PlayPrefRowProps} props - Name
  * @return {JSX.Element}
  */
 

@@ -1,15 +1,15 @@
 import { nextTrophies } from '@/core/lib/play'
-import { PlayLevelBar } from '@/composites/play/member/stats/PlayLevelBar'
+import { PlayLevelBar } from '@/composites/play/member/stats/levels/PlayLevelBar'
 import { PlayEmpty } from '@/composites/play/shared/PlayEmpty'
 import { fillPlayMessage, PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_DOCK } from '@/declarations/ui/variants'
-import type { PlayProfileView } from '@/types/play'
+import type { PlayProfileView } from '@/types/games/play/profile'
 
 // Trophies shown in the bubble
 const SHOWN = 5
 
 /**
- * Five closest trophies, nearest first
+ * Five closest trophies
  * @param {Object} props - Stats
  * @param {PlayProfileView['games']} props.games - Stats per game
  * @return {JSX.Element}

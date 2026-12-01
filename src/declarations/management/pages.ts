@@ -1,5 +1,5 @@
-import { Permissions } from '@/utils/constants/permissions'
-import type { PermissionName } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 // Root of the management area
 export const MANAGEMENT_BASE = '/management'
@@ -23,7 +23,7 @@ export type ManagementPageName = (typeof ManagementPages)[keyof typeof Managemen
 /**
  * Sub-page of the management area
  * @typedef {Object} ManagementPage
- * @property {ManagementPageName} key - Page key, also its path segment
+ * @property {ManagementPageName} key - Page key
  * @property {string} label - Rail label
  * @property {PermissionName} permission - Permission opening the page
  */
@@ -35,7 +35,7 @@ export interface ManagementPage {
 }
 
 /**
- * Sub-pages, in rail order
+ * Sub-pages
  * @type {ManagementPage[]}
  */
 

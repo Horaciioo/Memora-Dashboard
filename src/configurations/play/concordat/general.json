@@ -1,0 +1,10 @@
+{
+  "minPlayers": 1,
+  "maxPlayers": 24,
+  "maxActors": 250,
+  "tickMs": 100,
+  "diffMs": 100,
+  "snapshotSeconds": 10,
+  "pickSeconds": 30,
+  "protectionSeconds": 180
+}

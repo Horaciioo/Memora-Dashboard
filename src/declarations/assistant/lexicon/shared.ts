@@ -1,6 +1,6 @@
 import { PriorityNames } from '@/declarations/reference/fixed'
 import type { JournalPeriod } from '@/declarations/system/monitoring/journal'
-import type { LogLevelName } from '@/utils/constants/events'
+import type { LogLevelName } from '@/utils/constants/organisation/events'
 
 // Verbs that make something
 export const CREATE_VERBS = [
@@ -21,14 +21,14 @@ export const CREATE_VERBS = [
 
 export const TASK_NOUNS = ['tache', 'taches', 'todo', 'task'] as const
 
-// Words that say a thing is done, they stand for the noun
+// Words that say done
 export const DONE_WORDS = ['faite', 'faites', 'terminee', 'terminees', 'finie', 'finies'] as const
 
 // Words that name an absence
 export const ABSENCE_NOUNS = ['absence', 'absences', 'conge', 'conges', 'vacances'] as const
 
 /**
- * Words that steer an absence talk, per way in
+ * Words that steer an absence talk
  * @type {Record<'edit' | 'delete' | 'list', string[]>}
  */
 
@@ -115,7 +115,7 @@ export const ASSISTANT_FILLERS = [
 ] as const
 
 /**
- * Articles and joiners
+ * Articles & joiners
  * @type {string[]}
  */
 
@@ -251,7 +251,7 @@ export const ASSISTANT_PERIOD_UNITS: Record<string, number> = {
 }
 
 /**
- * Month names and their short forms
+ * Month names & their short forms
  * @type {Record<string, number>}
  */
 
@@ -279,7 +279,7 @@ export const ASSISTANT_MONTHS: Record<string, number> = {
 }
 
 /**
- * Answers read as yes, no or a stop
+ * Answers read as yes
  * @type {{ yes: string[], no: string[], stop: string[] }}
  */
 

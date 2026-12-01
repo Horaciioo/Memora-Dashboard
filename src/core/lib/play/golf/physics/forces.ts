@@ -5,12 +5,12 @@ import { isEffectActive } from '@/core/lib/play/golf/powers/effects'
 import { gustPush, hazardSpot, isIced, obstaclePull } from '@/core/lib/play/golf/physics/obstacles'
 import type { GolfHazard, GolfHole, GolfPad } from '@/core/lib/play/golf/types'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfPowers } from '@/utils/constants/play'
+import { GolfPowers } from '@/utils/constants/games/golf'
 
 const { physics, surfaces } = GOLF_SETTINGS
 
 /**
- * Friction factor of a slab, never above the grip of a frozen course
+ * Friction factor of a slab
  * @param {GolfPad | null} pad - Slab
  * @param {boolean} iced - Course frozen
  * @return {number} - Factor
@@ -32,7 +32,7 @@ const slopePull = (pad: GolfPad | null): number =>
   pad ? physics.gravity * Math.hypot(pad.gx, pad.gz) : 0
 
 /**
- * Steepest pull a ball still rests on
+ * Steepest pull ball rests on
  * @param {GolfPad | null} pad - Slab
  * @param {boolean} iced - Course frozen
  * @return {number} - Acceleration
@@ -45,7 +45,7 @@ const restPull = (pad: GolfPad | null, iced: boolean): number => {
 }
 
 /**
- * Body able to stop where it is
+ * Body able to stop
  * @param {GolfBody} body - Body
  * @param {boolean} iced - Course frozen
  * @return {boolean} - Can rest
@@ -60,7 +60,7 @@ export const canRest = (body: GolfBody, iced: boolean): boolean =>
   slopePull(body.pad) <= restPull(body.pad, iced)
 
 /**
- * Swirl of the tornados met: spun fast round the eye, drawn in outside it, thrown out inside
+ * Swirl of tornados met spun fast
  * @param {GolfBody} body - Body
  * @param {GolfHazard[]} hazards - Laid powers
  * @param {number} at - Server ms
@@ -80,7 +80,7 @@ const tornadoPull = (body: GolfBody, hazards: GolfHazard[], at: number): [number
     const dz = body.z - spot.z
     const distance = Math.hypot(dx, dz)
     if (distance >= radius || distance < 1e-3) continue
-    // Fastest at the eye wall, fading to the edge
+    // Fastest at the eye wall
     const fade = 1 - distance / radius
     const wind = distance < eye ? distance / eye : eye / distance
     const radial = distance < eye ? push * (1 - distance / eye) : -pull * fade
@@ -92,7 +92,7 @@ const tornadoPull = (body: GolfBody, hazards: GolfHazard[], at: number): [number
 }
 
 /**
- * One step of slopes, boosts, winds, vortexes, funnel and friction
+ * One step of slopes
  * @param {GolfBody} body - Body
  * @param {Object} context - Course state
  * @param {GolfHazard[]} context.hazards - Laid powers
@@ -115,7 +115,7 @@ export const pushBody = (
 ): void => {
   const pad = body.pad
   const cup = hole.cups[body.cupIndex] ?? hole.cups[0]
-  // Gravity alone in the air or the pit
+  // Gravity alone in air or pit
   if (body.isAirborne || body.cupStage === 'falling') return
   const [swirlX, swirlZ] = body.isGhost ? [0, 0] : tornadoPull(body, hazards, at)
   const [cupX, cupZ] = funnelPull(body, cup)
@@ -141,7 +141,7 @@ export const pushBody = (
       gustZ) *
     dt
 
-  // Rolling friction, never reversing
+  // Rolling friction
   const speed = speedOf(body)
   if (speed < 1e-9) return
   const isIcy = isIced(hazards, at)

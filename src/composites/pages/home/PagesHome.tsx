@@ -16,7 +16,7 @@ import { BUTTON_STYLES, PAGES_HOME_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Private space index: search, templates, pages
+ * Private space index
  * @return {JSX.Element}
  */
 
@@ -26,7 +26,7 @@ export const PagesHome = () => {
   const { hits } = usePageSearch(term)
   const { create } = usePageActions()
   const { session } = useAuthContext()
-  // Guests only open what is shared with them
+  // Guests open only shared items
   const canOwn = canOwnPages(session)
 
   const known = new Set(pages.map((page) => page.id))

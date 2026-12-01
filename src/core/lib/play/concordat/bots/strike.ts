@@ -1,14 +1,14 @@
-import { intentRefusal } from '@/core/lib/play/concordat/sim/intents'
+import { intentRefusal } from '@/core/lib/play/concordat/sim/combat/intents'
 import { silosOf } from '@/core/lib/play/concordat/weapons/rules'
 import { isOpenTarget } from '@/core/lib/play/concordat/bots/view'
 import type { ConcordatBotContext } from '@/core/lib/play/concordat/bots/view'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent } from '@/types/concordat'
-import { ConcordatBotLevels } from '@/utils/constants/concordat'
+import type { ConcordatIntent } from '@/types/games/concordat'
+import { ConcordatBotLevels } from '@/utils/constants/games/concordat'
 
 const { bots, weapons } = CONCORDAT
 
-// Border tile of a rival picked by a roll between 0 and 1
+// Border tile of rival by roll
 const borderTileOf = (front: Set<number>, roll: number): number => {
   let remaining = Math.floor(roll * front.size)
   for (const tile of front) {
@@ -19,7 +19,7 @@ const borderTileOf = (front: Set<number>, roll: number): number => {
 }
 
 /**
- * A missile on the border of the strongest rival, once the bot is rich and has a silo ready
+ * Missile on strongest rival border
  * @param {ConcordatBotContext} context - Decision
  * @return {ConcordatIntent[]} - Commands
  */

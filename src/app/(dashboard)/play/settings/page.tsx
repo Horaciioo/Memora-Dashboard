@@ -5,12 +5,12 @@ import { PlaySettings } from '@/composites/play/prefs/PlaySettings'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_PAGE } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: PLAY_HUB_COPY.settingsTitle }
 
 /**
- * Settings of Play alone: sound, animations, display of each game
+ * Play settings for sound & display
  * @return {Promise<JSX.Element>} - Settings page
  */
 

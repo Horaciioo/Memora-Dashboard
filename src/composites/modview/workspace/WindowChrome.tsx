@@ -3,10 +3,10 @@
 import { createContext, useContext } from 'react'
 import type { DragEventHandler } from 'react'
 
-import type { ModViewWindow } from '@/types/modview'
+import type { ModViewWindow } from '@/types/live/modview'
 
 /**
- * What the workspace hands each window to move and size itself
+ * Workspace window move & size
  * @typedef {Object} WindowChrome
  * @property {ModViewWindow} id - Window
  * @property {boolean} isFolded - Reduced to its heading
@@ -33,7 +33,7 @@ const WindowChromeContext = createContext<WindowChrome | null>(null)
 export const WindowChromeProvider = WindowChromeContext.Provider
 
 /**
- * Chrome of the window it sits in, none outside the workspace
+ * Window chrome
  * @return {WindowChrome | null}
  */
 

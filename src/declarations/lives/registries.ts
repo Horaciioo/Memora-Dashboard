@@ -1,11 +1,11 @@
 import { FunctionNames } from '@/declarations/reference/fixed'
 import { createRegistry } from '@/core/lib/registry'
 import { DEFAULT_ZONE } from '@/declarations/ui/dates'
-import type { IconName } from '@/declarations/ui/icons'
-import type { Tone } from '@/declarations/ui/theme'
-import { LivePlatforms, LiveStatuses } from '@/utils/constants/lives'
-import type { LivePlatformName, LiveStatusName } from '@/utils/constants/lives'
-import { Permissions } from '@/utils/constants/permissions'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { Tone } from '@/declarations/ui/theme/shared'
+import { LivePlatforms, LiveStatuses } from '@/utils/constants/live/lives'
+import type { LivePlatformName, LiveStatusName } from '@/utils/constants/live/lives'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * How a platform reads on screen
@@ -37,14 +37,14 @@ const LIVE_PLATFORM_MAP: Record<LivePlatformName, LivePlatformOption> = {
 export const LIVE_PLATFORM_REGISTRY = createRegistry(LIVE_PLATFORM_MAP)
 
 /**
- * Platforms whose lives Memora cannot hold yet
+ * Platforms with lives not held yet
  * @type {readonly LivePlatformName[]}
  */
 
 export const LIVE_PLATFORMS_SOON: readonly LivePlatformName[] = [LivePlatforms.YouTube]
 
 /**
- * How a live status reads on screen
+ * Live status on screen
  * @typedef {Object} LiveStatusOption
  * @property {string} label - Status name
  * @property {Tone} tone - Colour family
@@ -65,7 +65,7 @@ const LIVE_STATUS_MAP: Record<LiveStatusName, LiveStatusOption> = {
 export const LIVE_STATUS_REGISTRY = createRegistry(LIVE_STATUS_MAP)
 
 /**
- * Zone the team reads clock times in
+ * Zone the team reads
  * @type {string}
  */
 
@@ -90,7 +90,7 @@ export const LIVE_COORDINATOR = {
 } as const
 
 /**
- * Functions whose holders a live convenes by default
+ * Functions convened by default
  * @type {readonly string[]}
  */
 
@@ -100,7 +100,7 @@ export const LIVE_FUNCTIONS: readonly string[] = [FunctionNames.Lives, FunctionN
 export const DISCORD_FUNCTIONS: string[] = [FunctionNames.Discord, FunctionNames.JuniorDiscord]
 
 /**
- * How the bilan names a moderator who is not from the Live team, by function held
+ * Bilan name for non-Live moderators
  * @type {Record<string, string>}
  */
 
@@ -110,21 +110,21 @@ export const LIVE_OUTSIDE_LABELS: Record<string, string> = {
 }
 
 /**
- * Name given to any other moderator from outside the Live team
+ * Name of non-Live moderators
  * @type {string}
  */
 
 export const LIVE_OUTSIDE_DEFAULT = 'Hors équipe Live'
 
 /**
- * Focus reaches disconnected members too, for the visual checks of a dev build
+ * Focus reaches disconnected members too
  * @type {boolean}
  */
 
 export const FOCUS_OFFLINE_ALLOWED = process.env.NODE_ENV !== 'production'
 
 /**
- * Calendar preset opening the form on the Live template
+ * Calendar preset on Live template
  * @type {string}
  */
 

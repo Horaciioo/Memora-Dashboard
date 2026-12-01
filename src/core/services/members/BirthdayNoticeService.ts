@@ -4,11 +4,11 @@ import { prisma } from '@/core/lib/db'
 import { birthdaysBetween } from '@/core/services/calendar/projections/people'
 import { notify } from '@/core/services/system/NotificationService'
 import type { Prisma } from '@prisma/client'
-import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/hierarchy'
+import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
 import { NOTIFICATION_KINDS } from '@/utils/constants/notifications'
 import { endOfDay, startOfDay } from '@/utils/format/time/days'
 
-// People still around, bots aside
+// People still around
 const PRESENT = {
   leftAt: null,
   anonymisedAt: null,
@@ -17,7 +17,7 @@ const PRESENT = {
 } satisfies Prisma.AccountWhereInput
 
 /**
- * Responsables and moderators sharing a creator
+ * Responsables & moderators sharing a creator
  * @param {string[]} youtuberIds - Creators of the celebrated member
  * @return {Promise<string[]>} - Account identifiers
  */
@@ -35,7 +35,7 @@ const readAudience = async (youtuberIds: string[]): Promise<string[]> => {
         { role: MemberRoles.Moderateur, ...attached },
         {
           role: MemberRoles.Responsable,
-          // A responsable also reaches the creators they lead
+          // Responsable reaches creators they lead
           OR: [
             attached,
             { ledYoutubers: { some: shared } },
@@ -51,7 +51,7 @@ const readAudience = async (youtuberIds: string[]): Promise<string[]> => {
 }
 
 /**
- * Members already told about one birthday today
+ * Members told about birthday today
  * @param {string} celebratedId - Celebrated member
  * @param {Date} now - Moment of the run
  * @return {Promise<Set<string>>} - Account identifiers
@@ -71,7 +71,7 @@ const alreadyTold = async (celebratedId: string, now: Date): Promise<Set<string>
 }
 
 /**
- * Tell the teams about today's birthdays, a retried run telling nobody twice
+ * Tell the teams about today's birthdays
  * @param {Date} [now] - Moment of the run
  * @return {Promise<void>} - Told
  */
@@ -96,7 +96,7 @@ export const runBirthdayNotices = async (now: Date = new Date()): Promise<void> 
       alreadyTold(member.id, now),
     ])
 
-    // As actor, the member lends their portrait and is never a recipient
+    // As actor
     await notify({
       kind: 'BirthdayToday',
       recipients: audience.filter((id) => !told.has(id)),

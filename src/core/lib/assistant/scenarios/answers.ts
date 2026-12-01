@@ -1,15 +1,15 @@
-import { isSimilar, tokenize } from '@/core/lib/assistant/normalize'
+import { isSimilar, tokenize } from '@/core/lib/assistant/language/normalize'
 import { ASSISTANT_ANSWERS } from '@/declarations/assistant/lexicon'
-import type { ScenarioChoice } from '@/types/scenario'
-import { foldText } from '@/utils/format/strings'
+import type { ScenarioChoice } from '@/types/organisation/scenario'
+import { foldText } from '@/utils/format/text/strings'
 
-// Longest sentence still read as a stop
+// Longest sentence still read as stop
 const STOP_WORDS_MAX = 3
 
 /**
- * First yes or no word of a sentence
+ * First yes or no word
  * @param {string} text - Typed answer
- * @return {'yes' | 'no' | null} - Reading, or nothing
+ * @return {'yes' | 'no' | null} - Reading
  */
 
 const readYesNo = (text: string): 'yes' | 'no' | null => {
@@ -22,17 +22,17 @@ const readYesNo = (text: string): 'yes' | 'no' | null => {
 }
 
 /**
- * Typed text read as one of the offered answers
+ * Typed text as offered answer
  * @param {string} text - Typed answer
  * @param {ScenarioChoice[]} choices - Offered answers
- * @return {ScenarioChoice | null} - Answer picked, or nothing
+ * @return {ScenarioChoice | null} - Answer picked
  */
 
 export const matchChoice = (text: string, choices: ScenarioChoice[]): ScenarioChoice | null => {
   const folded = foldText(text).trim()
   if (!folded) return null
 
-  // Oui and non first, when offered
+  // Oui & non first
   const yesNo = readYesNo(text)
   const byWord = yesNo && choices.find((choice) => choice.value === yesNo)
   if (byWord) return byWord
@@ -47,7 +47,7 @@ export const matchChoice = (text: string, choices: ScenarioChoice[]): ScenarioCh
 }
 
 /**
- * A short sentence made of stop words only
+ * Short sentence of stop words
  * @param {string} text - Typed answer
  * @return {boolean} - The member wants out
  */

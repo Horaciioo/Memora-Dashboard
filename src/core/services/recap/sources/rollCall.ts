@@ -3,19 +3,19 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { RECAP_SETTINGS } from '@/declarations/configurations/settings'
 import type { RecapBeatName } from '@/declarations/recap/beats'
-import type { RecapContext, RecapDraft } from '@/types/recap'
-import { AttendanceStatuses } from '@/utils/constants/workflow'
+import type { RecapContext, RecapDraft } from '@/types/organisation/recap'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 
-// One beat per answer, so "present" and "absent" are told apart
+// One beat per answer
 const BEAT_OF_STATUS: Record<string, RecapBeatName> = {
   [AttendanceStatuses.Present]: 'rollCallPresent',
   [AttendanceStatuses.Absent]: 'rollCallAbsent',
 }
 
 /**
- * Answers given to the roll-calls the member runs, present and absent apart
- * @param {RecapContext} context - Member and window
- * @return {Promise<RecapDraft[]>} - Beats, one per roll-call and per answer
+ * Answers to member roll-calls
+ * @param {RecapContext} context - Member & window
+ * @return {Promise<RecapDraft[]>} - Beats
  */
 
 export const readRollCallBeats = async ({

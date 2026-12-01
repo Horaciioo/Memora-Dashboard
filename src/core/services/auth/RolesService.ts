@@ -2,17 +2,17 @@ import { syncFunctionTeams } from '@/core/services/teams/FunctionTeamService'
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { conflict, notFound } from '@/core/lib/errors'
+import { conflict, notFound, nameTaken } from '@/core/lib/errors'
 import { FLOOR_ROLE } from '@/declarations/access/roles'
-import { isIconName } from '@/declarations/ui/icons'
-import { GONE_MEMBER_STATUSES } from '@/utils/constants/hierarchy'
-import type { AccessCategoryName, MemberRoleName } from '@/utils/constants/hierarchy'
-import { FunctionKinds } from '@/utils/constants/workflow'
-import type { FunctionKindName } from '@/utils/constants/workflow'
+import { isIconName } from '@/declarations/ui/glyphs/icons'
+import { GONE_MEMBER_STATUSES } from '@/utils/constants/access/hierarchy'
+import type { AccessCategoryName, MemberRoleName } from '@/utils/constants/access/hierarchy'
+import { FunctionKinds } from '@/utils/constants/access/functions'
+import type { FunctionKindName } from '@/utils/constants/organisation/workflow'
 import type { Prisma } from '@prisma/client'
 
 /**
- * Colour and glyph override of a hierarchy level
+ * Colour & glyph override of level
  * @typedef {Object} RoleAppearanceView
  * @property {string | null} accent - Stored colour
  * @property {string | null} icon - Glyph key
@@ -24,7 +24,7 @@ export interface RoleAppearanceView {
 }
 
 /**
- * Account shown in a role or function roster
+ * Account shown in roster
  * @typedef {Object} AccessMember
  * @property {string} id - Account identifier
  * @property {string} displayName - Display name
@@ -93,7 +93,7 @@ const cleanIcon = (value: string | null | undefined): string | null =>
   value && isIconName(value) ? value : null
 
 /**
- * Read the appearance override of every hierarchy level
+ * Read appearance override per level
  * @return {Promise<Partial<Record<MemberRoleName, RoleAppearanceView>>>} - Overrides per level
  */
 
@@ -106,9 +106,9 @@ export const readRoleAppearances = async (): Promise<
 }
 
 /**
- * Save the appearance override of one hierarchy level
+ * Save appearance override of level
  * @param {MemberRoleName} role - Hierarchy level
- * @param {RoleAppearanceView} patch - New colour and glyph
+ * @param {RoleAppearanceView} patch - New colour & glyph
  * @return {Promise<void>} - Saved
  */
 
@@ -143,9 +143,9 @@ export const createJobFunction = async (draft: FunctionDraft): Promise<string> =
       },
     })
     .catch((error: unknown) => {
-      // A name already taken by another function
+      // Name taken by another function
       if (error && typeof error === 'object' && 'code' in error && error.code === 'P2002') {
-        throw conflict()
+        throw nameTaken()
       }
 
       throw error
@@ -172,13 +172,13 @@ export const updateJobFunction = async (
     summary: patch.summary,
   }
 
-  // Colour and glyph are nullable
+  // Colour & glyph are nullable
   if ('accent' in patch) data.accent = patch.accent
   if ('icon' in patch) data.icon = cleanIcon(patch.icon)
 
   await prisma.jobFunction.update({ where: { id }, data }).catch((error: unknown) => {
     if (error && typeof error === 'object' && 'code' in error && error.code === 'P2002') {
-      throw conflict()
+      throw nameTaken()
     }
 
     throw error
@@ -197,14 +197,14 @@ export const deleteJobFunction = async (id: string): Promise<void> => {
     include: { _count: { select: { holders: true } } },
   })
 
-  // A held function keeps its holders consistent
+  // Held function keeps holders consistent
   if (row && row._count.holders > 0) throw conflict()
 
   await prisma.jobFunction.delete({ where: { id } })
 }
 
 /**
- * Read the roster feeding the members tab
+ * Read roster feeding members tab
  * @return {Promise<AccessMember[]>} - Active accounts
  */
 
@@ -228,7 +228,7 @@ export const readAccessRoster = async (): Promise<AccessMember[]> => {
 }
 
 /**
- * Read every creator with the functions it opens
+ * Creator with functions it opens
  * @return {Promise<CreatorPerimeter[]>} - Creators
  */
 
@@ -254,7 +254,7 @@ export const readCreatorPerimeter = async (): Promise<CreatorPerimeter[]> => {
 }
 
 /**
- * Fallback holder slot when a raw value is not a function kind
+ * Fallback holder slot unknown kind
  * @param {string} value - Raw kind
  * @return {FunctionKindName} - Known kind
  */
@@ -263,7 +263,7 @@ export const readKind = (value: string): FunctionKindName =>
   value === FunctionKinds.Secondary ? value : FunctionKinds.Primary
 
 /**
- * Move a set of accounts onto one hierarchy level
+ * Move accounts onto one level
  * @param {string[]} accountIds - Accounts to move
  * @param {MemberRoleName} role - Hierarchy level
  * @return {Promise<void>} - Moved
@@ -277,7 +277,7 @@ export const assignRoleMembers = async (
 }
 
 /**
- * Seat a set of accounts on one function
+ * Seat accounts on one function
  * @param {string[]} accountIds - Accounts to seat
  * @param {string} functionId - Function identifier
  * @return {Promise<void>} - Seated
@@ -295,7 +295,7 @@ export const assignFunctionMembers = async (
 }
 
 /**
- * Take one account off a role or function
+ * Take account off role or function
  * @param {string} accountId - Account identifier
  * @param {string | null} functionId - Function to clear
  * @return {Promise<void>} - Removed

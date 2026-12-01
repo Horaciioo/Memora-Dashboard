@@ -10,7 +10,7 @@ import { Textarea } from '@/components/elements/forms/inputs/Textarea'
 import { Drawer } from '@/components/structures/overlays/Drawer'
 import { MEMBER_ADMIN_COPY } from '@/declarations/members/admin'
 import { ACTION_COPY } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { DRAWER_ACTIONS, DRAWER_STYLES, MEMBER_ADMIN } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -31,7 +31,7 @@ export interface SanctionDrawerProps {
 
 /**
  * Sanction form in a page drawer
- * @param {SanctionDrawerProps} props - State and handlers
+ * @param {SanctionDrawerProps} props - State & handlers
  * @return {JSX.Element}
  */
 

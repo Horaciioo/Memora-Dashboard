@@ -1,4 +1,4 @@
-/* Sign-in showcase: photograph settles once on load, scrims keep text readable */
+/* Sign-in photo settles once */
 .showcase-photo {
   animation: showcase-settle 2400ms var(--motion-ease-spring, ease-out) both;
 }
@@ -15,7 +15,7 @@
     linear-gradient(to top, rgb(18 12 28 / 0.55), transparent 40%);
 }
 
-/* Links over a photograph: they gain presence on hover */
+/* Photo links gain presence on hover */
 .link-media {
   color: var(--color-on-media);
   opacity: 0.85;

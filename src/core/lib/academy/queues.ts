@@ -1,5 +1,5 @@
-import { DECISION_PHASES, REVIEW_DUE_PHASES } from '@/core/lib/academy/parkour'
-import type { ParkourPhase } from '@/core/lib/academy/parkour'
+import { DECISION_PHASES, REVIEW_DUE_PHASES } from '@/core/lib/academy/journey/parkour'
+import type { ParkourPhase } from '@/core/lib/academy/journey/parkour'
 import { PARKOUR_COPY } from '@/declarations/academy/parkour'
 
 /**
@@ -18,7 +18,7 @@ export interface QueueJunior {
  * Juniors a referent owes a check-in
  * @param {T[]} juniors - Juniors in reach
  * @param {string} viewerId - Member looking
- * @return {T[]} - Their own juniors whose check-in falls due
+ * @return {T[]} - Own juniors whose check-in falls due
  */
 
 export const reviewQueue = <T extends QueueJunior>(juniors: T[], viewerId: string): T[] =>
@@ -27,7 +27,7 @@ export const reviewQueue = <T extends QueueJunior>(juniors: T[], viewerId: strin
   )
 
 /**
- * Juniors whose check-in waits on a responsable
+ * Juniors waiting on responsable
  * @param {T[]} juniors - Juniors in reach
  * @return {T[]} - Juniors with a decision to give
  */
@@ -36,8 +36,8 @@ export const decisionQueue = <T extends QueueJunior>(juniors: T[]): T[] =>
   juniors.filter((junior) => DECISION_PHASES.includes(junior.phase))
 
 /**
- * Wording of a position in a queue
- * @param {number} index - Position, from zero
+ * Wording of queue position
+ * @param {number} index - Position
  * @param {number} total - Length of the queue
  * @return {string} - Position as read aloud
  */

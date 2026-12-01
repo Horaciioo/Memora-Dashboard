@@ -7,15 +7,15 @@ import { RailPageNode } from '@/composites/shell/rail/RailPageNode'
 import { CATEGORY_ORIGIN } from '@/core/hooks/data/pages'
 import type { PageCategories } from '@/core/hooks/data/pages'
 import type { DragAndDrop } from '@/core/hooks/interaction/gestures/useDragAndDrop'
-import type { PageSummary } from '@/types/pages'
+import type { PageSummary } from '@/types/content/pages'
 import { useMenu } from '@/managers/front-end'
 import { PAGE_MENU_COPY, PAGES_COPY } from '@/declarations/pages/copy'
 import { PAGE_SETTINGS } from '@/declarations/configurations/pages'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { LEFT_SIDEBAR } from '@/declarations/ui/blocks'
 import { PAGE_RAIL_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { PageCategoryView } from '@/types/pages'
+import type { PageCategoryView } from '@/types/content/pages'
 
 export interface RailPageCategoryProps {
   category: PageCategoryView
@@ -26,8 +26,8 @@ export interface RailPageCategoryProps {
 }
 
 /**
- * One category of the rail, a drop target holding its pages
- * @param {RailPageCategoryProps} props - Category, pages and gestures
+ * One category of the rail
+ * @param {RailPageCategoryProps} props - Category
  * @return {JSX.Element}
  */
 

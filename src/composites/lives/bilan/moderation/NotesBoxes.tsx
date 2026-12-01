@@ -1,9 +1,9 @@
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Section } from '@/components/structures/page/Section'
 import type { ModeratorOption } from '@/composites/lives/bilan/moderation/ModeratorPicker'
 import { BILAN_COPY } from '@/declarations/lives/bilan'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
-import type { LiveNote } from '@/types/lives'
+import type { LiveNote } from '@/types/live/team'
 import { formatHourMark } from '@/utils/format/time/dates'
 
 export interface NotesBoxesProps {
@@ -12,9 +12,9 @@ export interface NotesBoxesProps {
 }
 
 /**
- * Notes left on viewers during the live: the total, then one box per author
+ * Viewer notes total during live
  * @param {LiveNote[]} notes - Notes
- * @param {ModeratorOption[]} options - Moderators, for the portraits
+ * @param {ModeratorOption[]} options - Moderators
  * @return {JSX.Element}
  */
 

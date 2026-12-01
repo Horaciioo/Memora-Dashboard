@@ -1,24 +1,24 @@
 import { isArmed } from '@/core/lib/play/golf/powers/arming'
 import { isEffectActive, isEffectKept } from '@/core/lib/play/golf/powers/effects'
 import type { GolfEffect, GolfHazard } from '@/core/lib/play/golf/types'
-import type { GolfPowerName } from '@/utils/constants/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 export type GolfActiveState = 'active' | 'armed' | 'queued'
 
 /**
- * Power acting now, shown in the active column
+ * Power acting now
  * @typedef {Object} GolfActiveEntry
  */
 
 export interface GolfActiveEntry {
   key: string
   power: GolfPowerName
-  // Caster, none when unknown
+  // Caster
   fromId: string | null
   state: GolfActiveState
-  // Server ms it was played, newest first
+  // Server ms it was played
   at: number
-  // Server ms it wears off, or shots and lives left
+  // Server ms it wears off
   until?: number
   shots?: number
   lives?: number
@@ -39,7 +39,7 @@ const stateOf = (effect: GolfEffect | GolfHazard, now: number): GolfActiveState 
 }
 
 /**
- * Powers acting on a viewer's ball and on the map, newest first, one per power and caster
+ * Powers on viewer ball & map
  * @param {Object} view - Board
  * @param {{ accountId: string, effects: GolfEffect[] }[]} view.players - Balls
  * @param {GolfHazard[]} view.hazards - Map powers
@@ -84,7 +84,7 @@ export const activeList = (
         isMap: true,
       })),
   ]
-  // Same power from the same caster shows once, the newest
+  // Same caster power shows once
   const newest = new Map<string, GolfActiveEntry>()
   for (const entry of entries) {
     const known = newest.get(entry.key)

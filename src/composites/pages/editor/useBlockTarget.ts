@@ -6,7 +6,7 @@ import type { Editor } from '@tiptap/core'
 import { BLOCK_HASH_PREFIX, PAGE_TARGET_SETTINGS } from '@/declarations/pages/editor'
 
 /**
- * Scroll to and light the block a deep link names
+ * Scroll to deep link block
  * @param {Editor | null} editor - Editor
  * @return {void}
  */

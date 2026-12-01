@@ -2,7 +2,7 @@
 const ROOT = '/play/sons/naval'
 
 /**
- * Naval samples played once, one file each
+ * Naval samples played once
  * @type {Record<string, string>}
  */
 
@@ -21,7 +21,7 @@ export const NAVAL_SOUNDS = {
 export type NavalSoundName = keyof typeof NAVAL_SOUNDS
 
 /**
- * Samples with several takes, one picked at random
+ * Samples with several takes
  * @type {Record<string, string[]>}
  */
 
@@ -34,14 +34,14 @@ export const NAVAL_TAKES = {
 export type NavalTakeName = keyof typeof NAVAL_TAKES
 
 /**
- * Levels of the mix, zero to one
+ * Levels of the mix
  * @type {Object}
  */
 
 export const NAVAL_MIX = {
-  // Sound of a strike not aimed at or from the viewer
+  // Strike sound not from viewer
   distant: 0.55,
-  // Gap between the blasts of one strike, in milliseconds
+  // Gap between one strike's blasts
   chainMs: 110,
   // Most blasts heard for one strike
   chainMax: 6,

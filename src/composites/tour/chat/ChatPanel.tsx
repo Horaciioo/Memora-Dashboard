@@ -2,7 +2,7 @@
 
 import type { ReactNode, Ref } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { MemoraMark } from '@/components/elements/display/marks/MemoraMark'
 import { NotifyDemo } from '@/composites/tour/NotifyDemo'
 import { PrivacyNote } from '@/composites/tour/choices/PrivacyNote'
@@ -18,9 +18,9 @@ export interface ChatPanelProps {
   avatarUrl: string | null
   // Memora is writing in this part
   isTyping: boolean
-  // Out of sight, so out of reach
+  // Out of sight
   isHidden: boolean
-  // Follows the newest message while it is the part under way
+  // Follows newest part under way
   scrollRef?: Ref<HTMLDivElement>
   onReady: () => void
   // Drawn by the scene named identity
@@ -30,8 +30,8 @@ export interface ChatPanelProps {
 }
 
 /**
- * One part of the welcome as its own conversation
- * @param {ChatPanelProps} props - Lines, member, scenes and what waits at the end
+ * Welcome part as conversation
+ * @param {ChatPanelProps} props - Lines
  * @return {JSX.Element}
  */
 
@@ -46,7 +46,7 @@ export const ChatPanel = ({
   identity,
   children,
 }: ChatPanelProps) => {
-  // Messages of the same speaker stand under one name
+  // Same speaker under one name
   const groups = lines.reduce<{ from: ChatLine['from']; lines: ChatLine[] }[]>((runs, line) => {
     const last = runs.at(-1)
     if (last?.from === line.from) last.lines.push(line)

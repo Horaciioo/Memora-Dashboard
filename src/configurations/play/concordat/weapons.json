@@ -1,0 +1,91 @@
+{
+  "unlockMinutes": 0,
+  "range": 210,
+  "missileCost": 180000,
+  "heavyCost": 1000000,
+  "heavyLevel": 3,
+  "heavyMax": 1,
+  "stockSeconds": 50,
+  "stockPerLevel": 1,
+  "stockUpkeep": 2,
+  "flightMin": 5,
+  "flightMax": 12,
+  "heavyExtra": 3,
+  "radius": {
+    "missile": 8,
+    "heavy": 17,
+    "shell": 4,
+    "rocket": 6,
+    "mirv": 1,
+    "warhead": 5,
+    "bombSmall": 5,
+    "bombLarge": 12,
+    "bombHuge": 24
+  },
+  "lossFactor": {
+    "missile": 1,
+    "heavy": 1,
+    "shell": 0.45,
+    "rocket": 0.75,
+    "mirv": 0,
+    "warhead": 0.4,
+    "bombSmall": 0.7,
+    "bombLarge": 1.2,
+    "bombHuge": 1.6
+  },
+  "falloutFactor": {
+    "missile": 1,
+    "heavy": 1,
+    "shell": 0.2,
+    "rocket": 0.35,
+    "mirv": 0,
+    "warhead": 0.3,
+    "bombSmall": 0.5,
+    "bombLarge": 1,
+    "bombHuge": 1.5
+  },
+  "bombs": {
+    "bombSmall": {
+      "cost": 80000,
+      "siloLevel": 1,
+      "cooldownSeconds": 20,
+      "extraSeconds": 0,
+      "trust": 15
+    },
+    "bombLarge": {
+      "cost": 600000,
+      "siloLevel": 2,
+      "cooldownSeconds": 45,
+      "extraSeconds": 1,
+      "trust": 30
+    },
+    "bombHuge": {
+      "cost": 3000000,
+      "siloLevel": 3,
+      "cooldownSeconds": 120,
+      "extraSeconds": 4,
+      "trust": 60
+    }
+  },
+  "troopLoss": 2,
+  "maxLoss": 0.25,
+  "impactStability": 10,
+  "falloutSeconds": 120,
+  "interceptCap": 0.7,
+  "strikeTrust": 30,
+  "heavyTrust": 45,
+  "mirv": {
+    "cost": 6000000,
+    "extraPerLaunch": 2500000,
+    "siloLevel": 3,
+    "zones": 18,
+    "unlockMinutes": 0,
+    "warheads": 9,
+    "spread": 22,
+    "warheadSeconds": 5,
+    "extraSeconds": 4,
+    "cooldownSeconds": 90,
+    "samShare": 0.8,
+    "trust": 60
+  }
+}

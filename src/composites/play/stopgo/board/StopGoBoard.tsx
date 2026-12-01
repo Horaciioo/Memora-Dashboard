@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useRef } from 'react'
 
-import { StopGoDock } from '@/composites/play/stopgo/cards/StopGoDock'
+import { StopGoDock } from '@/composites/play/stopgo/cards/hand/StopGoDock'
 import { StopGoFlights } from '@/composites/play/stopgo/fx/StopGoFlights'
 import { useStopGoFx } from '@/composites/play/stopgo/fx/useStopGoFx'
 import { StopGoResult } from '@/composites/play/stopgo/result/StopGoResult'
@@ -15,30 +15,31 @@ import { StopGoProgress } from '@/composites/play/stopgo/board/StopGoProgress'
 import { StopGoTrack } from '@/composites/play/stopgo/board/StopGoTrack'
 import { useTrackCamera } from '@/composites/play/stopgo/board/useTrackCamera'
 import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
-import { usePlainBoard } from '@/core/hooks/data/play/usePlainBoard'
+import { usePlainBoard } from '@/core/hooks/data/play/games/usePlainBoard'
 import { pointAt, trackOf } from '@/core/lib/play/stopgo'
 import type { StopGoBoardView } from '@/core/lib/play/stopgo'
 import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
 import type { StopGoCarColor } from '@/declarations/play/stopgo/art'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
 import { STOPGO_TRACK } from '@/declarations/play/stopgo/track'
-import { PlayGames, StopGoPhases } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
+import { StopGoPhases } from '@/utils/constants/games/stopgo'
 import { usePlayPref } from '@/core/store/play/playPrefs'
 
 export interface StopGoBoardProps {
   sessionId: string
-  // Board of the page render, the live one follows
+  // Board of the page render
   board: StopGoBoardView
   faces: PlayFace[]
   viewerId: string
   isSeated: boolean
 }
 
-// Maps kept in the page around the one in view
+// Maps kept around view page
 const NEIGHBOURS = 1
 
 /**
- * Track of a race with every car, only the maps near the view are in the page
+ * Race track every car
  * @param {StopGoBoardProps} props - Board
  * @return {JSX.Element}
  */
@@ -58,7 +59,7 @@ export const StopGoBoard = ({
   const { players, target } = board
   const lanes = players.length
   const plan = useMemo(() => trackOf(target, lanes), [target, lanes])
-  // Same arrays between two boards so the road and the signs are not drawn again
+  // Same arrays between boards reused
   const slotKey = players.map(({ slot }) => slot).join()
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const colors = useMemo(
@@ -69,11 +70,11 @@ export const StopGoBoard = ({
     [slotKey]
   )
   const mine = players.find(({ accountId }) => accountId === viewerId)
-  // The camera rides the car on turn, the own one while nobody plays
+  // Camera rides car on turn
   const holder = players.find(({ accountId }) => accountId === board.turnId) ?? mine
   const focusKm = holder?.km ?? Math.max(...players.map(({ km }) => km))
   const focusMap = Math.min(plan.maps.length - 1, Math.floor(focusKm / STOPGO_SETTINGS.mapKm))
-  // Road and signs are cheap, scenery only near the car
+  // Road & signs are cheap
   const allMaps = useMemo(() => plan.maps.map((_, index) => index), [plan])
   const maps = allMaps.filter((index) => Math.abs(index - focusMap) <= NEIGHBOURS)
   const scroller = useRef<HTMLDivElement>(null)
@@ -86,7 +87,7 @@ export const StopGoBoard = ({
     const box = scroller.current
     if (!box) return 0
     const { y } = pointAt(plan, focusKm, 0)
-    // The phone dock covers the foot of the track, the camera centres on what stays visible
+    // Phone dock covers track foot
     const covered = isMobile ? Number.parseFloat(getComputedStyle(box).paddingBottom) || 0 : 0
 
     const { focusShare, phoneFocusShare } = STOPGO_TRACK.camera

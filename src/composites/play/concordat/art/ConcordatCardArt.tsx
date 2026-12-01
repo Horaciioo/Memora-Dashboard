@@ -1,9 +1,9 @@
 import { MarkArt } from '@/composites/play/brand/poster/MarkArt'
 import { DIRECTION_MARKS } from '@/composites/play/brand/logo/directionMarks'
-import type { GameArtFrame } from '@/declarations/play/artFrames'
+import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 
 /**
- * Game card of Concordat, the globe on its stand
+ * Game card of Concordat
  * @param {object} props - Frame
  * @return {JSX.Element}
  */

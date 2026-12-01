@@ -6,11 +6,11 @@ import {
   putDesignImage,
   readDesign,
 } from '@/core/services/reference/CreatorDesignService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { BannerSlots, DESIGN_COPY, DesignKinds } from '@/declarations/reference/design'
 import type { BannerSlotName, DesignKindName } from '@/declarations/reference/design'
-import { Permissions } from '@/utils/constants/permissions'
-import { fileUrl } from '@/core/services/system/FileService'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { fileUrl } from '@/core/services/system/files/FileService'
 
 /**
  * Read the submitted picture kind

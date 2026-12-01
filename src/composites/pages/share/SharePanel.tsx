@@ -14,7 +14,7 @@ import { DEFAULT_GRANT_LEVEL, PAGE_LEVELS, PageShareScopes } from '@/declaration
 import { PAGE_ACCESS_COPY, PAGE_SHARE_COPY, PAGES_COPY } from '@/declarations/pages/copy'
 import { SHARE_PANEL_STYLES } from '@/declarations/ui/variants'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
-import type { PageDetail, PageShare } from '@/types/pages'
+import type { PageDetail, PageShare } from '@/types/content/pages'
 
 export interface SharePanelProps {
   page: PageDetail
@@ -33,8 +33,8 @@ const shareHint = (share: PageShare): string | null =>
     : null
 
 /**
- * Share popover: invite, general access, who has access
- * @param {SharePanelProps} props - Page and close handler
+ * Share popover access list
+ * @param {SharePanelProps} props - Page & close handler
  * @return {JSX.Element}
  */
 

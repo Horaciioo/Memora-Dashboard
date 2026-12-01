@@ -1,10 +1,10 @@
 import { GlitchDefs, GlitchFound, GlitchScene } from '@/composites/play/glitch/art/glitchTube'
-import { GAME_ART_FRAMES } from '@/declarations/play/artFrames'
-import type { GameArtFrame } from '@/declarations/play/artFrames'
+import { GAME_ART_FRAMES } from '@/declarations/play/art/artFrames'
+import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 import { GLITCH_BANNER } from '@/declarations/play/glitch/banner'
 
 /**
- * Game card of Glitch, the twin scenes on a still tube
+ * Game card of Glitch
  * @param {object} props - Frame
  * @return {JSX.Element}
  */

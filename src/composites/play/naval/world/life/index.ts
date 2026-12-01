@@ -30,7 +30,7 @@ const ACTOR_PAINTERS: { [Kind in DecorActorKind]: ActorPainter<Kind> } = {
 }
 
 /**
- * Height of each kind: under the water first, the crowns last
+ * Height of kinds under water
  * @type {Record<DecorActorKind, number>}
  */
 
@@ -56,7 +56,7 @@ const paintActor = (pen: CanvasRenderingContext2D, actor: DecorActor, seconds: n
   (ACTOR_PAINTERS[actor.kind] as ActorPainter<DecorActorKind>)(pen, actor, seconds)
 
 /**
- * Lives under the water, may swim under the grid
+ * Lives under the water
  * @param {DecorActor} actor - Thing
  * @return {boolean} - Underwater
  */
@@ -73,9 +73,9 @@ export const orderActors = (actors: DecorActor[]): DecorActor[] =>
   actors.toSorted((a, b) => ACTOR_LAYERS[a.kind] - ACTOR_LAYERS[b.kind] || a.y - b.y)
 
 /**
- * Moving things of a frame, fewer fish when the sea is calmed
+ * Moving things of a frame
  * @param {CanvasRenderingContext2D} pen - Pen in squares
- * @param {Object} beat - Things, clock and share of life
+ * @param {Object} beat - Things
  * @return {void}
  */
 
@@ -93,7 +93,7 @@ export const paintActors = (
 }
 
 /**
- * Hands a moving thing to the living layer, or paints it still when there is none
+ * Moving thing to living layer
  * @param {DecorScene} scene - Scene
  * @param {DecorActor} actor - Thing
  * @return {void}

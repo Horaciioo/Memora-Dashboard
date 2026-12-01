@@ -3,11 +3,11 @@
 import Link from '@/components/elements/navigation/AppLink'
 import { usePathname } from 'next/navigation'
 import type { CSSProperties } from 'react'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { ROUTES } from '@/declarations/navigation'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { LEFT_SIDEBAR } from '@/declarations/ui/blocks'
-import type { LiveBeacon } from '@/types/lives'
+import type { LiveBeacon } from '@/types/live/lives'
 import { cn } from '@/utils/classnames'
 
 export interface RailLiveBranchesProps {
@@ -15,7 +15,7 @@ export interface RailLiveBranchesProps {
 }
 
 /**
- * Mod View of each live on air, hanging under Lives
+ * Mod View per live on air
  * @param {LiveBeacon['lives']} lives - Lives on air
  * @return {JSX.Element | null}
  */

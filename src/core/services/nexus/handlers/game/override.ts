@@ -2,14 +2,14 @@ import 'server-only'
 
 import { prisma } from '@/core/lib/db'
 import { conflict } from '@/core/lib/errors'
-import { signalPlay } from '@/core/lib/play/signal'
+import { signalPlay } from '@/core/lib/play/visuals/signal'
 import { undo } from '@/core/services/nexus/handlers/db/rollback'
 import { assertCapable, gameOf } from '@/core/services/nexus/handlers/game/shared'
 import type { NexusHandler } from '@/core/services/nexus/handlers/types'
-import { kickPlayer } from '@/core/services/play/LobbyService'
+import { kickPlayer } from '@/core/services/play/room/LobbyService'
 import { GAME_COPY } from '@/declarations/nexus/modulesCopy'
 
-// Seat of a player at a game
+// Seat of player at game
 const seatOf = async (sessionId: string, accountId: string) => {
   const seat = await prisma.playSeat.findUnique({
     where: { sessionId_accountId: { sessionId, accountId } },
@@ -27,7 +27,7 @@ const kick: NexusHandler = async (context) => {
   const output = { game: game.id, player, seat: seat.id }
   if (context.dryRun) return { output, level: 'warning' }
 
-  // The host's own identifier opens the gate
+  // Host own identifier opens gate
   await kickPlayer(game.id, game.hostId, player)
 
   return { output, target: `playSeat:${seat.id}`, level: 'warning' }
@@ -48,7 +48,7 @@ const score: NexusHandler = async (context) => {
   return { output: { before, after }, target, before, after, reversible: true }
 }
 
-// Lines of a game that can still be undone
+// Lines of game still undoable
 const reversibleLines = (gameId: string, accountId: string) =>
   prisma.nexusAudit.findMany({
     where: {
@@ -95,7 +95,7 @@ const clear: NexusHandler = async (context) => {
   if (context.dryRun)
     return { output: lines.map((line) => ({ audit: line.id, command: line.commandId })) }
 
-  // Newest first, each one undone in the same transaction
+  // Newest first
   for (const line of lines) await undo(context, true, line.id)
   await signalPlay(game.id, true)
 

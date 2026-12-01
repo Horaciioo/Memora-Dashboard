@@ -1,9 +1,9 @@
 import { forbidden } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { readAdministration, replaceAnchors, setLeadRole } from '@/core/services/auth/LeadService'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * Read submitted teams
@@ -32,7 +32,7 @@ export const PUT = createProtectedRoute({
   permission: Permissions.ReferenceManage,
   descriptor: { summary: 'Replace the responsables anchored on a creator', tags: ['reference'] },
   handler: async ({ params, raw, session, access }) => {
-    // An anchor is what a whole perimeter is read from
+    // Anchor reads whole perimeter
     if (!access.isAdmin) throw forbidden()
 
     const accountIds = Array.isArray(raw.accountIds) ? raw.accountIds.map(String) : []

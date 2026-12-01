@@ -32,7 +32,7 @@ export const useComfortStore = create<ComfortStore>()(
     }),
     {
       name: 'comfort',
-      // A value dropped from its setting falls back to the default
+      // Dropped value falls back to default
       merge: (stored, current) => {
         const saved = (stored as Partial<ComfortStore> | undefined)?.values ?? {}
         const values = { ...COMFORT_DEFAULTS }

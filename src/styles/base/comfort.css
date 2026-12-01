@@ -1,6 +1,6 @@
-/* Interface settings of the member, each set as a data attribute on the page */
+/* Member settings as data attributes */
 
-/* Radius: the whole scale moves together */
+/* Radius scale moves together */
 :root[data-radius='soft'],
 [data-radius-preview='soft'] {
   --radius-xs: 0.375rem;
@@ -27,7 +27,7 @@
   --radius-xl: 2rem;
 }
 
-/* Cards: solid instead of glass */
+/* Solid cards not glass */
 :root[data-glass='solid'] .card-surface,
 :root[data-glass='solid'] .glass-thick {
   background: var(--color-surface);
@@ -35,14 +35,14 @@
   backdrop-filter: none;
 }
 
-/* Frame: one flat ground instead of the gradient */
+/* Flat frame ground */
 :root[data-frame='calm'],
 :root[data-frame='calm'] .app-tone,
 [data-frame-preview='calm'] {
   --gradient-page: linear-gradient(var(--page-base), var(--page-base));
 }
 
-/* Leading: longer lines breathe */
+/* Longer lines breathe */
 :root[data-leading='relaxed'] :where(body, .markdown-body) {
   line-height: 1.8;
 }
@@ -53,7 +53,7 @@
   text-underline-offset: 3px;
 }
 
-/* Motion: every animation collapses to its end state */
+/* Motion collapses to end state */
 :root[data-motion='reduced'] *,
 :root[data-motion='reduced'] ::before,
 :root[data-motion='reduced'] ::after {
@@ -68,7 +68,7 @@
   display: none;
 }
 
-/* Keyboard focus: a thicker ring */
+/* Thicker keyboard focus ring */
 :root[data-focus='strong']
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 3px solid var(--color-focus);

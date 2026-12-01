@@ -3,7 +3,7 @@
 import { usePlayXpFill } from '@/core/hooks/interaction/state/play/usePlayXpFill'
 import { PLAY_XP_TIMING } from '@/declarations/play'
 import { PLAY_END_PAGE } from '@/declarations/ui/variants'
-import type { PlayRewardLadder } from '@/types/play'
+import type { PlayRewardLadder } from '@/types/games/play/endgame'
 import { cn } from '@/utils/classnames'
 
 // Ring geometry in its own box
@@ -13,9 +13,9 @@ const RADIUS = (SIZE - STROKE) / 2
 const LENGTH = 2 * Math.PI * RADIUS
 
 /**
- * Level of the game inside a ring that fills with the XP, through the level up when there is one
+ * Game level ring with XP
  * @param {Object} props - Standing
- * @param {PlayRewardLadder} props.ladder - Standing before and after
+ * @param {PlayRewardLadder} props.ladder - Standing before & after
  * @param {string} props.caption - Word under the level
  * @return {JSX.Element}
  */

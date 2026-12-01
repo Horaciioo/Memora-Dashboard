@@ -1,16 +1,17 @@
 import { firstTier, lowerTier, slowWatch } from '@/core/lib/play/naval/quality'
 import type { NavalDevice, NavalTier } from '@/core/lib/play/naval/quality'
 import { NAVAL_QUALITY } from '@/declarations/play/naval/quality'
-import { NavalQualities } from '@/utils/constants/play'
-import type { NavalQualityName, NavalTierName } from '@/utils/constants/play'
+import { NavalQualities } from '@/utils/constants/games/naval'
+import type { NavalQualityName } from '@/utils/constants/games/play'
+import type { NavalTierName } from '@/utils/constants/games/naval'
 
-// Shared by every sea of the page: one drop lowers them all, never back up
+// Shared sea drops lower all
 let picked: NavalTierName | null = null
 let forced: NavalQualityName = NavalQualities.Auto
 const isSlow = slowWatch(NAVAL_QUALITY.slow)
 
 /**
- * Device traits, unknown ones read as capable
+ * Device traits
  * @return {NavalDevice} - Device
  */
 
@@ -26,7 +27,7 @@ const deviceOf = (): NavalDevice => {
 }
 
 /**
- * Tier in use, the forced choice first
+ * Tier in use
  * @return {{ name: NavalTierName; tier: NavalTier }} - Tier
  */
 
@@ -38,7 +39,7 @@ export const currentTier = (): { name: NavalTierName; tier: NavalTier } => {
 }
 
 /**
- * Forced choice from the settings, auto by default
+ * Forced choice from the settings
  * @param {NavalQualityName} quality - Choice
  * @return {void}
  */
@@ -48,7 +49,7 @@ export const forceQuality = (quality: NavalQualityName): void => {
 }
 
 /**
- * Frame time at full pace, a long slow spell drops the auto tier
+ * Frame time at full pace
  * @param {number} ms - Time since the previous frame
  * @param {number} now - Clock
  * @return {boolean} - Tier dropped

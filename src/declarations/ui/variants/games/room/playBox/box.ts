@@ -1,0 +1,48 @@
+import { PLAY_PANEL } from '@/declarations/ui/variants/games/play'
+
+/**
+ * Empty Play box glyph & line
+ * @type {Record<string, string>}
+ */
+
+export const PLAY_EMPTY = {
+  root: 'flex flex-col items-center gap-3 rounded-[var(--radius-lg)] bg-play-nest px-6 py-8 text-center',
+  // Inside a card box
+  compact: 'bg-transparent px-2 py-4',
+  icon: 'text-[var(--play-ink-faint)]',
+  glyph: 'size-8',
+  text: 'max-w-sm text-sm text-[var(--play-ink-soft)]',
+} as const
+
+/**
+ * Play box page blocks in one
+ * @type {Record<string, string>}
+ */
+
+export const PLAY_BOX = {
+  groupGrid: 'grid w-full grid-cols-1 gap-3',
+  root: `${PLAY_PANEL} flex flex-col gap-4 p-4 shadow-[var(--shadow-sm)] sm:p-5`,
+  // Content already inside a scroll box
+  flat: 'flex flex-col gap-4',
+  // Dashed box that opens another one
+  add: 'w-full',
+  addIcon: 'size-5',
+  // Folded group
+  summary:
+    'flex w-full items-center gap-3 rounded-[var(--radius-lg)] bg-play-nest p-4 text-left transition-colors hover:bg-play-lift focus-visible:outline-2 focus-visible:outline-[var(--play-key)]',
+  summaryNote: 'text-xs font-semibold text-[var(--play-ink-soft)]',
+  summaryText: 'flex min-w-0 flex-1 flex-col',
+  summaryName: 'truncate text-xl font-bold tracking-tight text-[var(--play-ink)] sm:text-2xl',
+  keys: 'flex items-center justify-end gap-2',
+  keyIcon: 'size-4',
+  title: 'min-w-0',
+  body: 'flex min-h-40 flex-col gap-3',
+  search: 'relative',
+  searchIcon:
+    'pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[var(--play-ink-faint)]',
+  searchInput:
+    'min-h-11 w-full rounded-xl bg-play-lift pr-3 pl-9 text-sm text-[var(--play-ink)] outline-none placeholder:text-[var(--play-ink-faint)]',
+  input:
+    'min-h-11 w-full rounded-xl bg-play-lift px-3 text-sm text-[var(--play-ink)] outline-none placeholder:text-[var(--play-ink-faint)]',
+  hint: 'text-sm text-[var(--play-ink-soft)]',
+} as const

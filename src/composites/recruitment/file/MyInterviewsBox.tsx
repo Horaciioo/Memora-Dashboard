@@ -2,17 +2,25 @@
 
 import { useRouter } from 'next/navigation'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
-import { RowList, type RowListGroup, type RowListItem } from '@/components/structures/data/RowList'
+import {
+  RowList,
+  type RowListGroup,
+  type RowListItem,
+} from '@/components/structures/data/lists/RowList'
 import { Section } from '@/components/structures/page/Section'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
 import { useStartInterview } from '@/composites/recruitment/file/useStartInterview'
-import { isQuestionnaireOpen, oldestFirst, type MySeat } from '@/core/lib/recruitment/mySchedule'
+import {
+  isQuestionnaireOpen,
+  oldestFirst,
+  type MySeat,
+} from '@/core/lib/recruitment/interviews/mySchedule'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import { ROUTES } from '@/declarations/navigation'
-import type { CandidateView } from '@/types/recruitment'
+import type { CandidateView } from '@/types/organisation/recruitment'
 import { formatDayTime } from '@/utils/format/time/dates'
 
 export interface MyInterviewsBoxProps {
@@ -24,8 +32,8 @@ export interface MyInterviewsBoxProps {
 }
 
 /**
- * Interviews of the viewer, by status then by time
- * @param {MyInterviewsBoxProps} props - Seat and interviews
+ * Interviews of the viewer
+ * @param {MyInterviewsBoxProps} props - Seat & interviews
  * @return {JSX.Element}
  */
 
@@ -35,7 +43,7 @@ export const MyInterviewsBox = ({ title, empty, seat, candidates, now }: MyInter
   const startInterview = useStartInterview()
   const isLead = seat === 'recruiters'
   const label = isLead ? RECRUITMENT_COPY.openQuestionnaire : RECRUITMENT_COPY.joinObservation
-  // Leads start the questionnaire, observers join it
+  // Leads start the questionnaire
   const open = (candidateId: string) =>
     isLead
       ? startInterview(candidateId)
@@ -67,7 +75,7 @@ export const MyInterviewsBox = ({ title, empty, seat, candidates, now }: MyInter
     }
   }
 
-  // One heading per status, interviews in time order under each
+  // One heading per status
   const groups: RowListGroup[] = detail.outcomes
     .map((outcome) => ({
       id: outcome.id,

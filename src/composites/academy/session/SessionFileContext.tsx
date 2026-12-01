@@ -15,13 +15,14 @@ import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { ACTION_COPY } from '@/declarations/ui/copy'
 import type { MenuItem } from '@/managers/front-end'
-import type { JuniorView, PeriodView, PresenceTally, SessionDetail } from '@/types/academy'
-import type { CalendarEntry } from '@/types/calendar'
-import type { CommentView } from '@/types/comments'
-import type { FieldDefinition } from '@/types/forms'
+import type { JuniorView, SessionDetail } from '@/types/training/academy'
+import type { PeriodView, PresenceTally } from '@/types/training/parkour'
+import type { CalendarEntry } from '@/types/organisation/calendar'
+import type { CommentView } from '@/types/content/comments'
+import type { FieldDefinition } from '@/types/content/forms'
 
 /**
- * Declarations of the forms of a session file
+ * Session file form declarations
  * @typedef {Object} SessionFields
  */
 
@@ -34,7 +35,7 @@ export interface SessionFields {
 }
 
 /**
- * What the viewer may do on the file
+ * Viewer file actions
  * @typedef {Object} SessionRights
  */
 
@@ -69,14 +70,14 @@ export interface SessionCalendar {
 export type SessionDialog = 'junior' | null
 
 /**
- * Flow of check-ins or decisions standing open
+ * Open check-ins or decisions
  * @typedef {'reviews' | 'decisions' | null} SessionFlow
  */
 
 export type SessionFlow = 'reviews' | 'decisions' | null
 
 /**
- * Everything the tabs of a session file share
+ * Session file shared tabs
  * @typedef {Object} SessionFileState
  */
 
@@ -106,7 +107,7 @@ export interface SessionFileState {
 const FileContext = createContext<SessionFileState | null>(null)
 
 /**
- * Read the state of the open session file
+ * Open session file state
  * @return {SessionFileState} - Shared state
  */
 
@@ -130,16 +131,16 @@ export interface SessionFileProviderProps {
 }
 
 /**
- * Hold the state of an academy session file for its tabs
+ * Academy session state for tabs
  * @param {SessionDetail} detail - File resolved server-side
  * @param {SessionFields} fields - Declarations of the forms
  * @param {SessionRights} can - What the viewer may do
  * @param {SessionCalendar} calendar - Calendar window
  * @param {PeriodView[]} periods - Dated periods of the promotion
- * @param {PresenceTally[]} presences - Answers of each junior on the lives
+ * @param {PresenceTally[]} presences - Answers of each junior
  * @param {CommentView[]} comments - Remarks left on the promotion
- * @param {boolean} hasCandidates - A moderator may still be taken in
- * @param {ReactNode} children - Tabs and drawers
+ * @param {boolean} hasCandidates - Moderator still to take in
+ * @param {ReactNode} children - Tabs & drawers
  * @return {JSX.Element}
  */
 

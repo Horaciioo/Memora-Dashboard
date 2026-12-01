@@ -1,26 +1,26 @@
-import type { ParkourPhase } from '@/core/lib/academy/parkour'
+import type { ParkourPhase } from '@/core/lib/academy/journey/parkour'
 import { createRegistry } from '@/core/lib/registry'
 import type { PimDestinationName } from '@/declarations/academy/guides'
-import type { IconName } from '@/declarations/ui/icons'
-import type { Tone } from '@/declarations/ui/theme'
-import { StepOwners } from '@/utils/constants/hierarchy'
-import type { StepOwnerName } from '@/utils/constants/hierarchy'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { Tone } from '@/declarations/ui/theme/shared'
+import { StepOwners } from '@/utils/constants/training/academy'
+import type { StepOwnerName } from '@/utils/constants/access/hierarchy'
 
 /**
- * Stretch of the PIM a moment belongs to
+ * PIM stretch of a moment
  * @typedef {'preparation' | 'periodOne' | 'periodTwo' | 'periodThree' | 'official'} PimPeriodName
  */
 
 export type PimPeriodName = 'preparation' | 'periodOne' | 'periodTwo' | 'periodThree' | 'official'
 
 /**
- * How one period reads on a timeline and on the calendar
+ * One period on timeline & calendar
  * @typedef {Object} PimPeriodOption
  * @property {string} label - Period name
  * @property {string} lead - What the period is for
  * @property {IconName} icon - Glyph
  * @property {Tone} tone - Colour family
- * @property {boolean} hasTrainings - Draws a trainings zone before its check-ins
+ * @property {boolean} hasTrainings - Draws trainings zone first
  */
 
 export interface PimPeriodOption {
@@ -72,15 +72,15 @@ const PIM_PERIOD_MAP: Record<PimPeriodName, PimPeriodOption> = {
 export const PIM_PERIOD_REGISTRY = createRegistry(PIM_PERIOD_MAP)
 
 /**
- * Moment of the PIM journey every junior goes through
+ * PIM journey moment for every junior
  * @typedef {Object} ParkourMilestone
  * @property {string} key - Stable identifier
  * @property {PimPeriodName} period - Stretch it belongs to
  * @property {IconName} icon - Glyph
  * @property {string} label - Moment name
  * @property {string} lead - What happens
- * @property {StepOwnerName | null} owner - Who moves it forward, nobody when automatic
- * @property {ParkourPhase[]} phases - Phases during which this moment is in course
+ * @property {StepOwnerName | null} owner - Who moves it forward
+ * @property {ParkourPhase[]} phases - Phases where this moment runs
  * @property {PimDestinationName} [destination] - Where its owner acts
  * @property {boolean} [optional] - Only reached after a 3rd period
  */
@@ -98,7 +98,7 @@ export interface ParkourMilestone {
 }
 
 /**
- * Moments of the PIM in running order, fixed in code
+ * PIM moments in running order
  * @type {readonly ParkourMilestone[]}
  */
 
@@ -246,7 +246,7 @@ export const PARKOUR_MILESTONES: readonly ParkourMilestone[] = [
 ]
 
 /**
- * How the last moment reads when the journey ends badly
+ * Last moment of bad journey
  * @type {Partial<Record<ParkourPhase, { label: string, icon: IconName, lead: string }>>}
  */
 

@@ -3,9 +3,9 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useBannerHost } from '@/core/hooks/interaction/layout/useBannerHost'
-import { PAGE_TABS_HOST_ID } from '@/declarations/ui/banners'
+import { PAGE_TABS_HOST_ID } from '@/declarations/ui/decor/banners/hosts'
 import { TABS_PLAY, TABS_STYLES } from '@/declarations/ui/variants'
-import { ICONS, type IconName } from '@/declarations/ui/icons'
+import { ICONS, type IconName } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
 import { glideDurationMs, prefersReducedMotion } from '@/utils/motion'
 
@@ -15,7 +15,7 @@ export interface TabItem {
   icon?: IconName
   // Holds at least one rejection
   flagged?: boolean
-  // Administration tab, painted red
+  // Administration tab
   danger?: boolean
 }
 
@@ -26,24 +26,24 @@ export interface TabsProps {
   label: string
   // Strip centred over its panel
   centered?: boolean
-  // Carried under the banner when the page has one
+  // Under banner if page has one
   inBanner?: boolean
-  // Longer glide and a pulse on arrival
+  // Longer glide & a pulse on arrival
   emphasis?: boolean
-  // Dressed for Memora Play, the pill violet
+  // Dressed for Memora Play
   isPlay?: boolean
-  // Phone: spans the row, tabs sharing it evenly
+  // Phone spans the row
   isFull?: boolean
 }
 
-// Last box drawn per strip, survives a remount
+// Last box drawn per strip
 const LAST_DRAWN = new Map<string, { left: number; width: number }>()
 
 // Glide length factor
 const EMPHASIS_FACTOR = 1.5
 
 /**
- * Horizontal tab strip driving a single panel below it
+ * Horizontal tab strip driving one panel
  * @param {TabItem[]} items - Tabs in display order
  * @param {string} value - Selected tab value
  * @param {(value: string) => void} onChange - Selection handler
@@ -73,7 +73,7 @@ export const Tabs = ({
   const listRef = useRef<HTMLDivElement | null>(null)
   const ruleRef = useRef<HTMLSpanElement | null>(null)
 
-  // The rule glides toward the open tab, from where this strip last drew it
+  // Rule glides to the open tab
   useLayoutEffect(() => {
     const rule = ruleRef.current
     if (!rule) return
@@ -104,7 +104,7 @@ export const Tabs = ({
 
     if (!from || prefersReducedMotion()) place(end, 0)
     else {
-      // Start where the strip left off, then move once that is painted
+      // Start where the strip left off
       place(from, 0)
       void rule.offsetWidth
       place(end, duration)
@@ -118,7 +118,7 @@ export const Tabs = ({
     }
     LAST_DRAWN.set(label, end)
 
-    // Later layout changes snap the rule back on its tab
+    // Layout change snaps rule back
     const observer = new ResizeObserver(() => {
       const next = target()
       const last = LAST_DRAWN.get(label)
@@ -133,7 +133,7 @@ export const Tabs = ({
     return () => observer.disconnect()
   }, [value, items.length, emphasis, label])
 
-  // A tab opened from off screen scrolls the strip, never the page
+  // Off-screen tab scrolls the strip
   useEffect(() => {
     const list = listRef.current
     const tab = tabsRef.current.get(value)

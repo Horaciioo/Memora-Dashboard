@@ -9,11 +9,11 @@ import { prefersReducedMotion } from '@/utils/motion'
 
 export interface SlideSwitchOption {
   value: string
-  // Accessible name and tooltip
+  // Accessible name & tooltip
   label: string
   // Colour of the lit dots
   tint: string
-  // Small mark on the stop while the thumb is elsewhere
+  // Small mark while thumb away
   glyph?: ComponentType<{ className?: string }>
 }
 
@@ -24,7 +24,7 @@ export interface SlideSwitchProps {
   label: string
 }
 
-// Thumb size and inset, as drawn in switch.css
+// Thumb size & inset
 const THUMB = 26
 const INSET = 1
 
@@ -34,7 +34,7 @@ const DAMPING = 21
 
 /**
  * Nearest stop of a thumb position
- * @param {number} ratio - Position along the rail, 0 to 1
+ * @param {number} ratio - Position along the rail
  * @param {number} count - Stops on the rail
  * @return {number} - Stop index
  */
@@ -43,9 +43,8 @@ const stopAt = (ratio: number, count: number): number =>
   Math.round(Math.min(Math.max(ratio, 0), 1) * (count - 1))
 
 /**
- * Level selector in the dotted slider style: dots lighting up and fading toward a white thumb
- * that springs between the stops, by click, drag or arrow keys
- * @param {SlideSwitchOption[]} options - Stops, left to right
+ * Dotted slider level selector
+ * @param {SlideSwitchOption[]} options - Stops
  * @param {string} value - Stop in force
  * @param {(value: string) => void} onChange - Choice handler
  * @param {string} label - Accessible name
@@ -71,7 +70,7 @@ export const SlideSwitch = ({ options, value, onChange, label }: SlideSwitchProp
   // Travel of the thumb in pixels
   const travelOf = (width: number) => Math.max(width - THUMB - INSET * 2, 0)
 
-  // Spring, tint and dot field run in one frame loop
+  // Spring
   useEffect(() => {
     const rail = railRef.current
     const field = fieldRef.current
@@ -80,12 +79,12 @@ export const SlideSwitch = ({ options, value, onChange, label }: SlideSwitchProp
     const context = field?.getContext('2d')
     if (!rail || !field || !thumb || !swatch || !context) return
 
-    // Spring and slide stand still for those who ask, the dots keep their flicker
+    // Spring & slide for reduced motion
     const calm = prefersReducedMotion()
     const state = { x: -1, v: 0, tint: null as Rgb | null, last: performance.now(), frame: 0 }
     let size = { width: 0, height: 0 }
 
-    // Canvas follows the rail at device resolution
+    // Canvas follows rail at device pixels
     const fit = () => {
       const box = rail.getBoundingClientRect()
       const ratio = window.devicePixelRatio || 1
@@ -99,7 +98,7 @@ export const SlideSwitch = ({ options, value, onChange, label }: SlideSwitchProp
       const step = Math.min((now - state.last) / 1000, 0.05)
       state.last = now
 
-      // Thumb position, spring or straight
+      // Thumb position
       const target = goal.current.x
       if (state.x < 0 || calm) state.x = target
       else if (goal.current.drag) {
@@ -110,11 +109,11 @@ export const SlideSwitch = ({ options, value, onChange, label }: SlideSwitchProp
         state.x += state.v * step
       }
 
-      // Tint eases toward the stop in force
+      // Tint eases toward stop
       const wanted = parseRgb(getComputedStyle(swatch).color)
       state.tint = state.tint ? mixRgb(state.tint, wanted, Math.min(step * 9, 1)) : wanted
 
-      // Thumb stretches and tilts with its speed
+      // Thumb stretches & tilts with its speed
       const speed = Math.min(Math.abs(state.v) / 700, 1)
       const flow = goal.current.drag ? Math.min(Math.abs(target - state.x) / 40, 1) : speed
       thumb.style.transform = `translateX(${state.x}px) scale(${1 + flow * 0.2}, ${1 - flow * 0.08})`
@@ -141,7 +140,7 @@ export const SlideSwitch = ({ options, value, onChange, label }: SlideSwitchProp
     }
   }, [])
 
-  // Goal of the thumb follows the stop shown
+  // Thumb goal follows the shown stop
   useEffect(() => {
     const rail = railRef.current
     if (!rail || goal.current.drag) return

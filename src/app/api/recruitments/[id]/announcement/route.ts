@@ -3,8 +3,8 @@ import { parseFormValues } from '@/core/lib/forms'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { announceSession } from '@/core/services/work/AnnouncementService'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
-import type { FieldDefinition } from '@/types/forms'
-import { Permissions } from '@/utils/constants/permissions'
+import type { FieldDefinition } from '@/types/content/forms'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 // Wording as posted
 const FIELDS: FieldDefinition[] = [

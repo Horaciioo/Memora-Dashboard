@@ -1,21 +1,21 @@
 'use client'
 
 import { PlayInviteSentence } from '@/composites/play/invites/PlayInviteSentence'
-import { usePlayNoticeAnswer } from '@/core/hooks/data/play/usePlayNoticeAnswer'
-import { noticeLabels } from '@/core/lib/play/notices'
+import { usePlayNoticeAnswer } from '@/core/hooks/data/play/social/usePlayNoticeAnswer'
+import { noticeLabels } from '@/core/lib/play/hub/notices'
 import { usePendingNotice } from '@/core/store/play/playNotices'
-import { PLAY_INVITE_COPY } from '@/declarations/play/invites'
+import { PLAY_INVITE_COPY } from '@/declarations/play/social/invites'
 import { RELEASE_NOTICE } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_INVITE_NOTICE } from '@/declarations/ui/variants'
-import type { PlayNoticeView } from '@/types/play'
+import type { PlayNoticeView } from '@/types/games/play/notices'
 import { cn } from '@/utils/classnames'
 
 /**
- * The card itself, for one invitation
+ * The card itself
  * @param {Object} props - Card
  * @param {PlayNoticeView} props.invite - Invitation
- * @param {number} [props.pointedAt] - Share of the shortcut row, 0 to 1
+ * @param {number} [props.pointedAt] - Share of the shortcut row
  * @return {JSX.Element}
  */
 
@@ -75,9 +75,9 @@ const InviteCard = ({ invite, pointedAt }: { invite: PlayNoticeView; pointedAt?:
 }
 
 /**
- * Rail card like the release note: « name t'a invité à jouer au jeu », an arrow to join
+ * Rail card invite to play
  * @param {Object} props - Card
- * @param {number} [props.pointedAt] - Share of the shortcut row, 0 to 1
+ * @param {number} [props.pointedAt] - Share of the shortcut row
  * @return {JSX.Element | null}
  */
 

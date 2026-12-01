@@ -1,6 +1,6 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { dropGroupProposal } from '@/core/services/play'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const DELETE = createProtectedRoute({
   permission: Permissions.PlayAccess,

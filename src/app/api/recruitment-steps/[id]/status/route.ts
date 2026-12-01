@@ -1,10 +1,10 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { signalSession } from '@/core/lib/recruitment/signal'
+import { signalSession } from '@/core/lib/recruitment/candidates/signal'
 import { setStepDone, stepSession } from '@/core/services/recruitment'
-import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/FileJournal'
-import { Permissions } from '@/utils/constants/permissions'
+import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/files/FileJournal'
+import { Permissions } from '@/utils/constants/access/permissions'
 
-// Whether the step is being cleared or reopened
+// Step cleared or reopened
 const DONE_FIELD = 'done'
 
 export const PATCH = createProtectedRoute({

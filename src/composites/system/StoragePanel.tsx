@@ -1,11 +1,11 @@
 import { Status } from '@/components/elements/display/Status'
-import { Dotted } from '@/components/elements/display/Dotted'
+import { Dotted } from '@/components/elements/display/text/Dotted'
 import { SYSTEM_COPY } from '@/declarations/system/copy'
-import { MEDIA_VISIBILITIES, STORAGE_BUCKETS } from '@/declarations/system/storage'
+import { MEDIA_VISIBILITIES, STORAGE_BUCKETS } from '@/declarations/system/infrastructure/storage'
 import { CONSOLE_BLOCK } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { formatBytes, formatNumber } from '@/utils/format/numbers'
-import type { StorageReport } from '@/core/services/system/ConsoleService'
+import type { StorageReport } from '@/core/services/system/monitoring/ConsoleService'
 
 export interface StoragePanelProps {
   report: StorageReport

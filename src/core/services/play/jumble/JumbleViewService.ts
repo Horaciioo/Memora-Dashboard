@@ -3,11 +3,11 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { jumbleSettingsOf, secondsLabel } from '@/core/lib/play/jumble'
 import { JUMBLE_SETTINGS } from '@/declarations/play'
-import type { EngineSession } from '@/types/play'
+import type { EngineSession } from '@/types/games/play/engine'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Board of a Jumble game, the answer kept back until the reveal
+ * Board of a Jumble game
  * @param {EngineSession} session - Game
  * @return {Promise<(viewerId: string) => object>} - Board of each reader
  */
@@ -25,7 +25,7 @@ export const jumbleBoards = async (session: EngineSession) => {
   const totalMs = game ? game.endsAt.getTime() - game.startsAt.getTime() : SECOND_MS
   const current = rounds.find((entry) => entry.round === game?.round)
 
-  // Everyone seated, plus whoever scored and left
+  // Everyone seated
   const accounts = [
     ...new Set([...session.players, ...rounds.flatMap((entry) => entry.solverId ?? [])]),
   ]
@@ -89,7 +89,7 @@ export const jumbleBoards = async (session: EngineSession) => {
 }
 
 /**
- * Board of a Jumble game, the same for every reader
+ * Board of a Jumble game
  * @param {EngineSession} session - Game
  * @return {Promise<object>} - Board
  */

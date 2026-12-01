@@ -3,22 +3,21 @@
 import { CreatorLabel } from '@/components/elements/display/RecordLabel'
 import { RecordId } from '@/components/elements/display/RecordId'
 import { Status } from '@/components/elements/display/Status'
-import { CommentThread } from '@/components/structures/data/CommentThread'
+import { CommentThread } from '@/components/structures/data/comments/CommentThread'
 import type { EditableEntry } from '@/components/structures/inline/EditableDetailGrid'
-import { FileOverview } from '@/components/structures/page/FileOverview'
+import { FileOverview } from '@/components/structures/page/file/FileOverview'
 import { ObjectivesCard } from '@/composites/academy/junior/ObjectivesCard'
 import { useJuniorState } from '@/composites/academy/junior/JuniorFileContext'
 import { ACADEMY_COPY, ACADEMY_FIELD_COPY } from '@/declarations/academy/copy'
-import { AcademyStages } from '@/utils/constants/hierarchy'
+import { AcademyStages } from '@/utils/constants/training/academy'
 import { ACADEMY_JUNIOR_STATUS_REGISTRY } from '@/declarations/academy/registries'
 import { SESSION_FILE_COPY } from '@/declarations/ui/copy'
 import { FILE_BOX } from '@/declarations/ui/variants'
-import type { FieldValue } from '@/types/forms'
+import type { FieldValue } from '@/types/content/forms'
 import { formatDay } from '@/utils/format/time/dates'
 
 /**
- * Overview of a junior's file: what is known of them with their objectives beside it, then the
- * remarks left on them
+ * Junior file overview objectives
  * @return {JSX.Element}
  */
 

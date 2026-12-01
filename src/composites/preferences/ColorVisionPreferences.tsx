@@ -7,7 +7,7 @@ import { PREFERENCES_COPY } from '@/declarations/preferences/copy'
 import { PICKER_CARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Tones a vision mode redraws, shown as its palette
+// Tones a vision mode redraws
 const VISION_TONES = [
   'bg-[var(--color-success)]',
   'bg-[var(--color-caution)]',
@@ -16,7 +16,7 @@ const VISION_TONES = [
 ]
 
 /**
- * Colour vision modes with their palette and background
+ * Colour vision palettes
  * @return {JSX.Element}
  */
 

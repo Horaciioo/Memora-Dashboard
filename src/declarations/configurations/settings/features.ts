@@ -1,7 +1,7 @@
 import features from '@/configurations/system/features.json'
 
 /**
- * Feature keys switched off in the file
+ * Feature keys switched off
  * @type {ReadonlySet<string>}
  */
 

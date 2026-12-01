@@ -7,7 +7,7 @@ import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useDebouncedValue } from '@/core/hooks/interaction/state/useDebouncedValue'
 import { SEARCH_SETTINGS } from '@/declarations/configurations/settings'
-import type { SearchSection } from '@/types/search'
+import type { SearchSection } from '@/types/content/search'
 
 /**
  * Search state
@@ -24,7 +24,7 @@ interface SearchResult {
 /**
  * Query the global search
  * @param {string} term - Raw search term
- * @return {SearchResult} - Results and loading state
+ * @return {SearchResult} - Results & loading state
  */
 
 export const useSearch = (term: string): SearchResult => {

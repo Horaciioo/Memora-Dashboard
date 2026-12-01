@@ -13,7 +13,7 @@ import {
 // Gap between two recruitment steps
 const POSITION_STEP = 1000
 
-// Prisma 7 no longer loads .env on its own
+// Prisma 7 skips .env loading
 try {
   process.loadEnvFile()
 } catch {
@@ -107,7 +107,7 @@ const syncFixedReferences = async (prisma: PrismaClient): Promise<void> => {
 }
 
 /**
- * Write the root administrator and the collections fixed in code
+ * Write root admin & fixed collections
  * @return {Promise<void>} - Seeded
  */
 
@@ -118,7 +118,7 @@ const seed = async (): Promise<void> => {
   const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
   const prisma = new PrismaClient({ adapter })
 
-  // The name is refreshed on every seed
+  // Name refreshed on each seed
   await prisma.account.upsert({
     where: { discordId },
     update: {

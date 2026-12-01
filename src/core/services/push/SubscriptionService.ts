@@ -8,7 +8,7 @@ import { SESSION_COOKIE } from '@/core/lib/auth/session'
 import { digestSessionToken } from '@/core/lib/auth/sessionDigest'
 import { PUSH_CATEGORY_REGISTRY } from '@/declarations/notifications/categories'
 import type { PushCategoryName } from '@/declarations/notifications/categories'
-import type { PushDeviceView, PushSettingsView, PushSubscriptionInput } from '@/types/push'
+import type { PushDeviceView, PushSettingsView, PushSubscriptionInput } from '@/types/system/push'
 
 // Columns a device shows
 const DEVICE_SELECT = {
@@ -20,7 +20,7 @@ const DEVICE_SELECT = {
 } as const
 
 /**
- * Map a subscription row to its view
+ * Map subscription row to view
  * @param {Object} row - Stored subscription
  * @return {PushDeviceView} - Device
  */
@@ -38,7 +38,7 @@ const toDevice = (row: {
 })
 
 /**
- * Session the request was signed in with
+ * Session request signed in with
  * @param {string} accountId - Signed-in member
  * @return {Promise<string>} - Session identifier
  */
@@ -57,7 +57,7 @@ const currentSessionId = async (accountId: string): Promise<string> => {
 }
 
 /**
- * Record the browser of this session as a push device
+ * Record browser as push device
  * @param {string} accountId - Signed-in member
  * @param {PushSubscriptionInput} input - Subscription handed by the browser
  * @param {string | null} device - User agent
@@ -72,7 +72,7 @@ export const savePushSubscription = async (
   const sessionId = await currentSessionId(accountId)
   const owned = { accountId, sessionId, p256dh: input.p256dh, auth: input.auth, device }
 
-  // A browser handed from one member to another changes hands with it
+  // Browser changes hands with its member
   const row = await prisma.pushSubscription.upsert({
     where: { endpoint: input.endpoint },
     create: { endpoint: input.endpoint, ...owned },
@@ -110,9 +110,9 @@ export const removePushDevice = async (accountId: string, id: string): Promise<v
 }
 
 /**
- * Read the push settings of a member
+ * Read member push settings
  * @param {string} accountId - Signed-in member
- * @return {Promise<PushSettingsView>} - Silenced families and devices
+ * @return {Promise<PushSettingsView>} - Silenced families & devices
  */
 
 export const readPushSettings = async (accountId: string): Promise<PushSettingsView> => {
@@ -133,7 +133,7 @@ export const readPushSettings = async (accountId: string): Promise<PushSettingsV
 /**
  * Store the families a member silenced
  * @param {string} accountId - Signed-in member
- * @param {string[]} muted - Silenced families, unknown ones dropped
+ * @param {string[]} muted - Silenced families
  * @return {Promise<PushCategoryName[]>} - Stored families
  */
 

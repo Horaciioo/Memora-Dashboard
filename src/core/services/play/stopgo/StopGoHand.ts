@@ -5,7 +5,7 @@ import { saveSeat, seatOf } from '@/core/services/play/stopgo/StopGoTable'
 import type { StopGoLockedTable } from '@/core/services/play/stopgo/StopGoTable'
 
 /**
- * Hand and discard after a card leaves
+ * Hand & discard after a card leaves
  * @param {StopGoLockedTable} table - Table
  * @param {string} accountId - Player
  * @param {StopGoHandCard} card - Card leaving
@@ -26,7 +26,7 @@ export const releaseCard = async (
 }
 
 /**
- * Hand after a safety is laid down, it stays on the car and never reaches the discard
+ * Hand after safety laid down
  * @param {StopGoLockedTable} table - Table
  * @param {string} accountId - Player
  * @param {StopGoHandCard} card - Safety leaving the hand

@@ -28,7 +28,7 @@ export const pauseSeconds = (pause: string | undefined): number | null => {
 export const stepKey = (questionKey: string, index: number): string => `${questionKey}:${index}`
 
 /**
- * Exercises the pick holds, in showing order
+ * Exercises the pick holds
  * @param {ResolvedQuestion[]} questions - Questions of the part
  * @return {ExerciseKey[]} - Exercises on offer
  */
@@ -51,7 +51,7 @@ export const exerciseQuestions = (
 /**
  * One entry picked at random
  * @param {T[]} options - Entries to draw from
- * @param {() => number} [random] - Source in [0, 1)
+ * @param {() => number} [random] - Source from zero to one
  * @return {T | undefined} - Entry drawn
  */
 

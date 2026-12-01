@@ -7,7 +7,7 @@ export interface PlayRecordProps {
   losses: number
 }
 
-// Figure classes and units, in order
+// Figure classes & units
 const PARTS = [
   { key: 'wins', figure: PLAY_MEMBER.win, unit: PLAY_MEMBER_COPY.wins },
   { key: 'draws', figure: PLAY_MEMBER.draw, unit: PLAY_MEMBER_COPY.draws },
@@ -15,7 +15,7 @@ const PARTS = [
 ] as const
 
 /**
- * Wins, draws and losses in colour
+ * Wins
  * @param {PlayRecordProps} props - Counters
  * @return {JSX.Element}
  */

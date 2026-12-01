@@ -1,15 +1,15 @@
-import { setupStyles } from '@/declarations/ui/variants/games/play/boards'
+import { setupStyles } from '@/declarations/ui/variants/games/play/setupStyles'
 import { SETUP_INDIGO } from '@/declarations/ui/variants/games/play/shared'
 
 /**
- * Setup drawer of a new Concordat game
+ * New Concordat setup drawer
  * @type {PlaySetupStyles}
  */
 
 export const CONCORDAT_SETUP = setupStyles(SETUP_INDIGO)
 
 /**
- * Pictures of the setup tiles: region silhouette and size dots
+ * Setup tile pictures with size dots
  * @type {Record<string, string>}
  */
 
@@ -31,7 +31,7 @@ const BUTTON =
 const ON_BRASS = 'text-[var(--concordat-plate)]'
 
 /**
- * Concordat map layer: table, canvas, tooltip and target menu
+ * Concordat map layer tooltip
  * @type {Record<string, string>}
  */
 
@@ -55,12 +55,12 @@ export const CONCORDAT_BOARD = {
 } as const
 
 /**
- * Concordat HUD blocks laid over the map
+ * Concordat HUD over the map
  * @type {Record<string, string>}
  */
 
 export const CONCORDAT_HUD = {
-  // Bottom centre: one pill with figures, engagement and corps
+  // Bottom centre figures pill
   dock: 'pointer-events-none absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2 max-md:bottom-1.5',
   pill: `${BLOCK} pointer-events-auto relative flex w-[min(56rem,calc(100vw-1rem))] flex-col gap-3 px-5 py-3.5 opacity-90 max-md:gap-1.5 max-md:px-2.5 max-md:py-2 transition-opacity hover:opacity-100`,
   troopRow: 'flex items-stretch gap-2',
@@ -82,11 +82,11 @@ export const CONCORDAT_HUD = {
   row: 'flex items-center gap-3 max-md:gap-2',
   minimap: `${BLOCK} pointer-events-auto relative overflow-hidden p-1.5`,
   minimapCanvas: 'block cursor-pointer rounded-[0.1rem]',
-  // Top right: clock under the keys
+  // Top right clock under keys
   clock: `${BLOCK} pointer-events-none absolute top-[4.75rem] right-5 z-20 flex items-baseline gap-3 px-4 py-2`,
   clockCaption: 'text-[0.6rem] font-black tracking-[0.2em] text-[var(--play-ink-faint)] uppercase',
   clockFigure: 'text-2xl leading-none font-black tabular-nums text-[var(--play-accent)]',
-  // Top left: standings table
+  // Top left standings table
   standings:
     'pointer-events-none absolute top-4 left-5 z-20 flex max-w-[calc(100vw-2.5rem)] flex-col gap-1.5 max-md:hidden',
   standTable: `${BLOCK} pointer-events-auto flex flex-col overflow-hidden`,
@@ -132,20 +132,20 @@ export const CONCORDAT_HUD = {
     'pointer-events-none absolute top-0.5 right-1 text-[0.6rem] leading-none font-extrabold tabular-nums',
   armNote: 'text-[0.6rem] max-md:text-[0.5rem] leading-none font-bold tabular-nums opacity-70',
   toolBar: `${BLOCK} pointer-events-auto flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-[var(--play-ink)]`,
-  // Under the keys, top right
+  // Under the keys
   meter: `${BLOCK} pointer-events-none absolute top-[4.25rem] right-5 z-[5] flex w-44 flex-col gap-1 px-3 py-2 max-md:top-[calc(4.5rem+env(safe-area-inset-top))] max-md:right-3`,
   meterRow: 'flex items-baseline justify-between gap-3',
   meterFigure: 'text-sm leading-none font-bold tabular-nums text-[var(--play-ink)]',
   meterSlow: 'text-[var(--play-accent)]',
   meterNote: 'text-[0.65rem] leading-tight font-bold text-[var(--play-ink-soft)]',
-  // Under the info card, centred
+  // Under the info card
   notice:
     'pointer-events-none absolute top-[5.75rem] left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1.5 max-md:top-[calc(0.75rem+env(safe-area-inset-top))] max-md:left-3 max-md:translate-x-0 max-md:items-start',
   shield: `${BLOCK} flex items-center gap-1.5 px-2 py-1 text-[0.65rem] leading-none font-bold tabular-nums text-[var(--play-ink)]`,
-  // Attacks against me, under the info card
+  // Attacks against me
   alarm: 'concordat-alarm pointer-events-none absolute inset-0 z-10',
   alarmFlash: 'concordat-alarm-flash pointer-events-none absolute inset-0 z-10',
-  // Glued to the pill, icon keys only
+  // Glued to the pill
   lines:
     'pointer-events-none flex max-w-[calc(100vw-1.5rem)] flex-wrap items-center justify-center gap-1.5',
   threats: 'contents',
@@ -155,17 +155,17 @@ export const CONCORDAT_HUD = {
   threatKey:
     'grid size-6 place-items-center rounded-[0.15rem] bg-[var(--play-chip)] text-[var(--play-ink)] active:bg-[var(--concordat-alarm)] active:text-white',
   threatIcon: 'size-3.5',
-  // Start timer: a thin bar across the top, a line under the info card
+  // Start timer thin top bar
   timerBar: 'pointer-events-none fixed inset-x-0 top-0 z-30 h-1.5 bg-[var(--play-chip)]/60',
   timerFill: 'h-full bg-[var(--play-accent)] transition-[width] duration-200 ease-linear',
-  // Outgoing pushes, a strip above the pill
+  // Outgoing pushes
   fronts: 'contents',
   front: `${BLOCK} pointer-events-auto flex items-center gap-2 bg-[color-mix(in_srgb,var(--concordat-push)_24%,var(--concordat-plate))]! px-2.5 py-1.5 text-xs font-bold text-[#a9d0ff] shadow-[0_0_0_0.1rem_var(--concordat-push)]`,
   frontName: 'max-w-28 truncate',
   frontTroops: 'min-w-8 text-right tabular-nums',
   frontCancel: `${BUTTON} bg-[var(--play-chip)] px-1.5 py-0.5 text-[var(--play-ink)]`,
   gain: 'concordat-alert-in ml-1 text-sm font-bold tabular-nums text-[var(--play-value)]',
-  // Zone won, centred above the board, small top left on mobile
+  // Zone won
   zones:
     'pointer-events-none absolute top-[32%] left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2 max-md:top-[calc(3.5rem+env(safe-area-inset-top))] max-md:left-3 max-md:max-w-[calc(100vw-8rem)] max-md:translate-x-0 max-md:items-start max-md:gap-1',
   zone: `${BLOCK} concordat-zone-pop flex flex-col items-center gap-0.5 px-6 py-3 text-center max-md:items-start max-md:px-2 max-md:py-1 max-md:text-left`,
@@ -176,7 +176,7 @@ export const CONCORDAT_HUD = {
   pick: `${BLOCK} flex max-w-[18rem] flex-col items-center gap-0.5 px-3 py-1.5 text-center`,
   pickTitle: 'text-sm font-bold text-[var(--play-ink)]',
   pickHint: 'text-xs font-bold text-[var(--play-ink-faint)] max-md:text-[0.6rem]',
-  // Bottom right above the chat: one tinted card per proposal, the tone says the kind
+  // Proposal cards above chat
   offers:
     'pointer-events-none absolute right-5 bottom-[15.5rem] z-30 flex w-72 flex-col gap-2 max-md:right-3 max-md:bottom-[9rem] max-md:w-60',
   offer: `${BLOCK} concordat-offer-in pointer-events-auto relative flex flex-col gap-2.5 overflow-hidden bg-[color-mix(in_srgb,var(--tone)_22%,var(--concordat-plate))]! px-3.5 py-3 shadow-[0_0_0_0.12rem_var(--tone),0_0.4rem_1rem_rgb(8_16_18/0.5)]!`,
@@ -191,7 +191,7 @@ export const CONCORDAT_HUD = {
 } as const
 
 /**
- * Concordat result: podium
+ * Concordat result podium
  * @type {Record<string, string>}
  */
 
@@ -200,7 +200,7 @@ export const CONCORDAT_RESULT = {
 } as const
 
 /**
- * Card of the nation under the pointer, centred under the clock
+ * Nation card under pointer
  * @type {Record<string, string>}
  */
 

@@ -1,9 +1,9 @@
 import { OriginMark } from '@/composites/lives/bilan/OriginMark'
-import { Avatar } from '@/components/elements/display/Avatar'
-import { Dotted } from '@/components/elements/display/Dotted'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
+import { Dotted } from '@/components/elements/display/text/Dotted'
 import { Section } from '@/components/structures/page/Section'
 import type { ModeratorOption } from '@/composites/lives/bilan/moderation/ModeratorPicker'
-import type { ModStat } from '@/core/lib/lives/modStats'
+import type { ModStat } from '@/core/lib/lives/reports/modStats'
 import { BILAN_COPY } from '@/declarations/lives/bilan'
 import { MODERATION_KINDS } from '@/declarations/lives/moderation'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
@@ -17,7 +17,7 @@ export interface SanctionRankingProps {
 const SANCTIONS = ['TIMEOUT', 'BAN', 'WARN']
 
 /**
- * Who sanctioned the most, one box each with what they sanctioned with
+ * Who sanctioned the most
  * @param {ModeratorOption[]} options - Moderators
  * @param {Map<string, ModStat>} stats - Figures per moderator
  * @return {JSX.Element}

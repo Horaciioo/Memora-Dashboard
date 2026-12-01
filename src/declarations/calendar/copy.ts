@@ -69,7 +69,7 @@ export const CALENDAR_COPY = {
   answeredPresentEnd: ' !',
   // Words around the two bold hours
   hoursSpan: [' de ', ' à '],
-  // A live sends the member to its page once they said they come
+  // Live opens page on coming
   answeredLive: ['Tu as ', 'notifié', ' être présent'],
   liveLink: 'Le lien : ',
   liveLinkLabel: 'Live en cours',
@@ -85,6 +85,8 @@ export const CALENDAR_COPY = {
   badHours: 'Choisis une heure de fin après l’heure de début.',
   nobody: 'Personne',
   noAnswerYet: 'Tu n’as pas encore répondu.',
+  rollCallClosed: 'Le live est terminé, l’appel de présence est clos.',
+  reminderTooSoon: 'Un rappel vient déjà de partir, patiente un peu.',
   remindPending: 'Relancer les sans-réponse',
   reminderSent: 'Rappel envoyé aux sans-réponse',
 } as const
@@ -127,7 +129,7 @@ export const CALENDAR_FIELD_COPY = {
 } as const
 
 /**
- * Wording of the academy templates of the calendar
+ * Academy calendar template wording
  * @type {Record<string, string>}
  */
 
@@ -200,7 +202,7 @@ export const CALENDAR_FIELD_INFO = {
 } as const
 
 /**
- * Titles given to the entries read from another domain
+ * Titles for other-domain entries
  * @type {Record<string, string>}
  */
 
@@ -272,7 +274,7 @@ export const ANNUAL_REVIEW_COPY = {
 } as const
 
 /**
- * Themes the model picker files the models under, in order
+ * Model picker themes
  * @type {readonly string[]}
  */
 

@@ -5,11 +5,11 @@ import { conflict, forbidden, notFound } from '@/core/lib/errors'
 import { readSeatStates } from '@/core/services/recruitment/readers/SeatReader'
 
 /**
- * Observer sits in on, or leaves, one interview
+ * Observer sits in on
  * @param {string} candidateId - Candidate identifier
  * @param {string} accountId - Observer
  * @param {boolean} joined - Wanted state
- * @param {boolean} canManage - Manages recruitment, follows every session
+ * @param {boolean} canManage - Manages recruitment
  * @return {Promise<string>} - Session identifier
  */
 
@@ -25,18 +25,18 @@ export const setObserving = async (
   })
   if (!candidate) throw notFound()
 
-  // Leaving always works, a seat given by a manager included
+  // Leaving always works
   if (!joined) {
     await prisma.recruitmentSeat.deleteMany({ where: { candidateId, accountId } })
 
     return candidate.sessionId
   }
 
-  // A seat of the session keeps the page open, managers follow any of them
+  // Session seat keeps page open
   const state = (await readSeatStates(accountId, candidate.sessionId)).get(candidate.sessionId)
   if (!canManage && !state?.observing && !state?.recruiting) throw forbidden()
 
-  // The recruiter of a candidate never observes the same interview
+  // Recruiter never observes own candidate interview
   const leads = await prisma.candidateRecruiter.findUnique({
     where: { candidateId_accountId: { candidateId, accountId } },
   })

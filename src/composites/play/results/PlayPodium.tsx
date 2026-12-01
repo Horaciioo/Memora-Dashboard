@@ -1,18 +1,18 @@
 import type { CSSProperties } from 'react'
 
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
-import { PlayConfetti } from '@/composites/play/baccalaureat/PlayConfetti'
+import { PlayConfetti } from '@/composites/play/baccalaureat/review/PlayConfetti'
 import { PlayMedal } from '@/composites/play/shared/PlayMedal'
-import { PLAY_END_TIMING } from '@/declarations/play/end'
-import { ICONS } from '@/declarations/ui/icons'
+import { PLAY_END_TIMING } from '@/declarations/play/endgame/end'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BAC_BOARD, PLAY_PODIUM, PLAY_PODIUM_BLOCKS } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Places on the podium, the winner in the middle
+// Places on the podium
 const PODIUM_ORDER = [2, 1, 3]
 const PODIUM_SIZE = PODIUM_ORDER.length
 const WINNER = 1
-// Moment each place rises, third first
+// Moment each place rises
 const RISE_AT: Record<number, number> = {
   1: PLAY_END_TIMING.first,
   2: PLAY_END_TIMING.second,
@@ -33,10 +33,10 @@ export interface PlayPodiumEntry {
 }
 
 /**
- * Final ranking: the first three on a podium under confetti, the others listed below
+ * Top three podium confetti
  * @param {Object} props - Ranking
- * @param {PlayPodiumEntry[]} props.ranked - Players, best first
- * @param {boolean} props.hasWinner - Crown and confetti
+ * @param {PlayPodiumEntry[]} props.ranked - Players
+ * @param {boolean} props.hasWinner - Crown & confetti
  * @return {JSX.Element}
  */
 

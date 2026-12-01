@@ -5,11 +5,11 @@ import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { peopleInScope } from '@/core/services/work/shared'
 import { LIVE_FUNCTIONS } from '@/declarations/lives/registries'
 import { activeAbsenceFilter } from '@/core/services/absences/AbsenceService'
-import { GONE_MEMBER_STATUSES } from '@/utils/constants/hierarchy'
+import { GONE_MEMBER_STATUSES } from '@/utils/constants/access/hierarchy'
 import type { Prisma } from '@prisma/client'
 
 /**
- * Members on approved leave over a window
+ * Members on approved leave
  * @param {string[]} accountIds - Candidates
  * @param {Date} startsAt - Window start
  * @param {Date} endsAt - Window end
@@ -31,14 +31,14 @@ const absentOver = async (accountIds: string[], startsAt: Date, endsAt: Date) =>
 }
 
 /**
- * Members a live convenes, and the ones kept off it by their leave
+ * Members a live convenes
  * @param {Object} input - Roster context
  * @param {string} input.youtuberId - Creator
- * @param {string[]} input.picked - Members named on top of the live team
+ * @param {string[]} input.picked - Named beyond live team
  * @param {Date} input.startsAt - Planned start
  * @param {Date} input.endsAt - Planned end
  * @param {AccessScope} input.scope - Creator perimeter
- * @return {Promise<{ convened: string[], onLeave: string[] }>} - Convened accounts and members on leave
+ * @return {Promise<{ convened: string[], onLeave: string[] }>} - Convened accounts & members on leave
  */
 
 export const conveneWithLeave = async ({
@@ -54,7 +54,7 @@ export const conveneWithLeave = async ({
   endsAt: Date
   scope: AccessScope
 }): Promise<{ convened: string[]; onLeave: string[] }> => {
-  // The creator's live team is always convened, the members named come on top
+  // Creator live team always convened
   const where: Prisma.AccountWhereInput = {
     OR: [
       {
@@ -71,7 +71,7 @@ export const conveneWithLeave = async ({
   })
   const ids = accounts.map((account) => account.id)
 
-  // Absent or released members are never called
+  // Absent or released members never called
   const [absent, released] = await Promise.all([
     absentOver(ids, startsAt, endsAt),
     releasedFrom(ids, startsAt),
@@ -79,7 +79,7 @@ export const conveneWithLeave = async ({
 
   return {
     convened: ids.filter((id) => !absent.has(id) && !released.has(id)),
-    // Only the live crew shows as absent
+    // Only live crew shows absent
     onLeave: accounts
       .filter((account) =>
         account.functions.some((held) => LIVE_FUNCTIONS.includes(held.jobFunction.name))

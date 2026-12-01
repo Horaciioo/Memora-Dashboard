@@ -6,14 +6,18 @@ import { spawnTrains } from '@/core/lib/play/concordat/trade/trains'
 import { spawnCargo } from '@/core/lib/play/concordat/trade/ships'
 import { tradeIncomesOf } from '@/core/lib/play/concordat/trade/income'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatRoute, ConcordatState } from '@/types/concordat'
-import { ConcordatRouteKinds, ConcordatShipKinds, ConcordatTies } from '@/utils/constants/concordat'
+import type { ConcordatRoute, ConcordatState } from '@/types/games/concordat'
+import {
+  ConcordatRouteKinds,
+  ConcordatShipKinds,
+  ConcordatTies,
+} from '@/utils/constants/games/concordat'
 
 const { trade, navy } = CONCORDAT
-// One path tile in this many is checked for a blockade
+// One path tile checked for blockade
 const PATH_STEP = 4
 
-// Both ends still stand and still belong to the parties
+// Both ends still stand for parties
 const isStanding = (state: ConcordatState, route: ConcordatRoute): boolean => {
   const first = buildingById(state, route.buildingA)
   const second = buildingById(state, route.buildingB)
@@ -31,7 +35,7 @@ const isStanding = (state: ConcordatState, route: ConcordatRoute): boolean => {
   )
 }
 
-// A warship of a nation at war with a party sits on the way
+// War ally warship on the way
 const isBlockaded = (state: ConcordatState, route: ConcordatRoute): boolean => {
   if (route.kind !== ConcordatRouteKinds.Sea) return false
 
@@ -58,14 +62,14 @@ const isBlockaded = (state: ConcordatState, route: ConcordatRoute): boolean => {
   return false
 }
 
-// War between the parties or a blockade cuts a route
+// War or blockade cuts route
 const isCut = (state: ConcordatState, route: ConcordatRoute): boolean =>
   tieKindOf(state, route.a, route.b) === ConcordatTies.Hostile ||
   isEmbargoed(state, route.a, route.b) ||
   isBlockaded(state, route)
 
 /**
- * Trade phase of a tick: routes checked now and then, income handed out
+ * Trade phase of tick routes
  * @param {ConcordatState} state - Game
  * @return {void}
  */
@@ -83,7 +87,7 @@ export const runTrade = (state: ConcordatState): void => {
     state.isSystemsDirty = true
   }
 
-  // A cut route starts its climb again when it reopens
+  // Cut route climbs again when reopened
   const cut = new Set<number>()
   for (const route of state.routes) {
     const isNowCut = isCut(state, route)

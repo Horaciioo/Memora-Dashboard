@@ -1,13 +1,13 @@
-import type { FieldOption } from '@/types/forms'
+import type { FieldOption } from '@/types/content/forms'
 import { FunctionNames } from '@/declarations/reference/fixed'
 import { createRegistry } from '@/core/lib/registry'
-import type { IconName } from '@/declarations/ui/icons'
-import { SanctionGravities, SanctionKinds, SanctionPanels } from '@/utils/constants/moderation'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import { SanctionGravities, SanctionKinds, SanctionPanels } from '@/utils/constants/live/moderation'
 import type {
   SanctionGravityName,
   SanctionKindName,
   SanctionPanelName,
-} from '@/utils/constants/moderation'
+} from '@/utils/constants/live/moderation'
 
 /**
  * Sanction nature metadata
@@ -34,7 +34,7 @@ const SANCTION_KIND_MAP: Record<SanctionKindName, SanctionKindOption> = {
 export const SANCTION_KIND_REGISTRY = createRegistry(SANCTION_KIND_MAP)
 
 /**
- * How one measure is carried out on a surface
+ * One measure on a surface
  * @typedef {Object} SanctionCommand
  * @property {string | null} command - Command to paste
  * @property {string} how - Where to do it by hand
@@ -60,7 +60,7 @@ export type DurationFormat = 'seconds' | 'marsha'
  * @property {string} label - Display name
  * @property {string} functionName - Principal function working it
  * @property {IconName} icon - Glyph
- * @property {string} userPlaceholder - What stands for the member in a command
+ * @property {string} userPlaceholder - What stands for the member
  * @property {DurationFormat} durationFormat - How a duration is written
  * @property {Partial<Record<SanctionKindName, SanctionCommand>>} commands - Tool per measure
  * @property {boolean} written - Its reference panel exists
@@ -185,7 +185,7 @@ const SANCTION_GRAVITY_MAP: Record<SanctionGravityName, SanctionGravityOption> =
 export const SANCTION_GRAVITY_REGISTRY = createRegistry(SANCTION_GRAVITY_MAP)
 
 /**
- * Gravities as select options, drawn with the priority bars
+ * Gravities as select options
  * @type {FieldOption[]}
  */
 

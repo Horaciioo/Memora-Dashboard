@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { Section } from '@/components/structures/page/Section'
 import { MailCatalogue } from '@/composites/system/mail/MailCatalogue'
 import { MailJournal } from '@/composites/system/mail/MailJournal'
@@ -14,7 +14,7 @@ import { GROUP_STYLES, PAGE_STYLES } from '@/declarations/ui/variants'
 export const metadata: Metadata = { title: MAIL_CONSOLE_COPY.title }
 
 /**
- * Every mail as a person reads it, and the journal of those sent
+ * Every mail as read
  * @return {Promise<JSX.Element>} - Mail console
  */
 

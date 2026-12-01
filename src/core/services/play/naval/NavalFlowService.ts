@@ -22,11 +22,11 @@ import {
 } from '@/core/services/play/naval/NavalTable'
 import type { NavalTable } from '@/core/services/play/naval/NavalTable'
 import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
-import type { EngineStep } from '@/types/play'
-import { NavalModes, NavalPhases } from '@/utils/constants/play'
+import type { EngineStep } from '@/types/games/play/engine'
+import { NavalModes, NavalPhases } from '@/utils/constants/games/naval'
 import { SECOND_MS } from '@/utils/constants/time'
 
-// Passes before the table is left as it is
+// Passes before table left as is
 const MAX_PASSES = 200
 
 /**
@@ -101,7 +101,7 @@ const beginBattle = async (table: NavalTable): Promise<void> => {
 }
 
 /**
- * Fighters who walked away or ran out of patience leave the match
+ * Fighters who left match
  * @param {NavalTable} table - Table
  * @param {NavalMatch} match - Match
  * @return {Promise<boolean>} - Someone left
@@ -115,7 +115,7 @@ const dropAbsent = async (table: NavalTable, match: NavalMatch): Promise<boolean
   )
   if (!gone.length) return false
 
-  // Weakest first, the last one afloat stays
+  // Weakest first
   const weakest = gone.toSorted((a, b) => afloatIn(table, match, a) - afloatIn(table, match, b))
   const place =
     table.settings.mode === NavalModes.Bracket
@@ -130,7 +130,7 @@ const dropAbsent = async (table: NavalTable, match: NavalMatch): Promise<boolean
 }
 
 /**
- * Round done: next matches or the end
+ * Round done next matches or end
  * @param {NavalTable} table - Table
  * @return {Promise<boolean>} - Table moved
  */
@@ -208,7 +208,7 @@ const pass = async (table: NavalTable): Promise<boolean> => {
     return leavers.length > 0
   }
 
-  // Every live match, then the round
+  // Every live match
   let moved = false
   for (const match of table.matches.filter((entry) => entry.status === 'LIVE')) {
     moved = (await settleMatch(table, match)) || moved

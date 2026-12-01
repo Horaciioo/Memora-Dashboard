@@ -12,14 +12,16 @@ import { LevelFrame } from '@/composites/play/skin/LevelFrame'
 import { useOutsideDismiss } from '@/core/hooks/interaction/layout/overlay/useOutsideDismiss'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_HISTORY_COPY, PLAY_HUB_COPY } from '@/declarations/play'
-import { beaconProps, PLAY_FEED_BEACON } from '@/declarations/ui/beacons'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { beaconProps, PLAY_FEED_BEACON } from '@/declarations/ui/decor/beacons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { PLAY_DOCK } from '@/declarations/ui/variants'
-import type { PlayNoticeView, PlayPresence, PlayProfileView } from '@/types/play'
+import type { PlayNoticeView } from '@/types/games/play/notices'
+import type { PlayPresence } from '@/types/games/play/lobby'
+import type { PlayProfileView } from '@/types/games/play/profile'
 import { cn } from '@/utils/classnames'
 
-// Thought bubbles down to the key, on a slight arc, shrinking
+// Thought bubbles down to the key
 const TRAIL = [
   { x: 14, y: 10, size: 16 },
   { x: 6, y: 32, size: 11 },
@@ -29,7 +31,7 @@ const TRAIL = [
 // Keys whose arc is mirrored
 const MIRRORED: string[] = ['feed']
 
-// Gap kept between a bubble and the screen side
+// Gap kept between bubble & edge
 const SCREEN_EDGE = 16
 
 // Delay between two bubbles popping
@@ -57,8 +59,8 @@ interface DockEntry {
 }
 
 /**
- * Bottom dock: trophies, stats, the player, the feed, then the way back
- * @param {PlayDockProps} props - Profile, player and invitations
+ * Bottom dock trophies & feed
+ * @param {PlayDockProps} props - Profile
  * @return {JSX.Element}
  */
 
@@ -92,7 +94,7 @@ export const PlayDock = ({ profile, player, invites, presence }: PlayDockProps) 
     },
   }
 
-  // Bubble centred on its key, kept inside the screen, placed again when the screen turns
+  // Bubble centred on its key
   useLayoutEffect(() => {
     if (!open) return
     const place = () => {
@@ -146,7 +148,7 @@ export const PlayDock = ({ profile, player, invites, presence }: PlayDockProps) 
   }
 
   const entry = open && entries[open]
-  // Keys right of the avatar bend the arc the other way
+  // Keys right of avatar bend arc
   const arc = open && MIRRORED.includes(open) ? -1 : 1
   const OpenIcon = ICONS.playOpen
   const HistoryIcon = ICONS.playHistory

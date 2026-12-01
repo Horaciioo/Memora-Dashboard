@@ -1,8 +1,8 @@
 import { PUSH_INPUT_LIMITS, PUSH_KEY_PATTERN, PUSH_SERVICE_HOSTS } from '@/declarations/pwa/push'
-import type { PushSubscriptionInput } from '@/types/push'
+import type { PushSubscriptionInput } from '@/types/system/push'
 
 /**
- * Whether an address belongs to a known push service
+ * Whether address is push service
  * @param {string} endpoint - Subscription address
  * @return {boolean} - Known service over HTTPS
  */
@@ -13,7 +13,7 @@ export const isPushServiceEndpoint = (endpoint: string): boolean => {
   try {
     const url = new URL(endpoint)
 
-    // The server posts there, an unknown host would make it a relay
+    // The server posts there
     return (
       url.protocol === 'https:' &&
       PUSH_SERVICE_HOSTS.some((host) => url.hostname === host || url.hostname.endsWith(`.${host}`))

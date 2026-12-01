@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { redirect } from 'next/navigation'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { HomeAssistantWelcome } from '@/composites/personal/HomeAssistantWelcome'
 import { HomeBirthdays } from '@/composites/personal/HomeBirthdays'
 import { HomePlanned } from '@/composites/personal/HomePlanned'
@@ -8,25 +9,27 @@ import { HomeNews } from '@/composites/personal/HomeNews'
 import { HomeQueue } from '@/composites/personal/HomeQueue'
 import { HomePlay } from '@/composites/personal/play/HomePlay'
 import { CourseUnlockBubble } from '@/composites/academy/course/catalog/CourseUnlockBubble'
-import { HomeLiveCall } from '@/composites/lives/HomeLiveCall'
+import { HomeLiveCall } from '@/composites/lives/board/HomeLiveCall'
 import { HomePushInvite } from '@/composites/personal/HomePushInvite'
 import { HomePlayInvite } from '@/composites/play/invites/HomePlayInvite'
-import { myCoordinationRequests } from '@/core/services/lives/CoordinationService'
+import { myCoordinationRequests } from '@/core/services/lives/team/CoordinationService'
 import { readBeacon } from '@/core/services/lives/LiveService'
 import { hasNewSpecialisations } from '@/core/services/academy/training/CurriculumService'
-import { REVIEW_FIELDS, listReviewQueue } from '@/core/services/absences/AbsenceService'
+import { listReviewQueue } from '@/core/services/absences/AbsenceService'
 import { myRollCalls } from '@/core/services/calendar/attendance'
+import { isAppTalkDue, lacksPushDevice } from '@/core/services/push/appTalk'
 import { upcomingBirthdays } from '@/core/services/personal/HomeService'
 import { upcomingPlans } from '@/core/services/personal/HomePlanService'
 import { myTasks } from '@/core/services/personal/TaskInboxService'
 import { requireUser } from '@/core/wrappers/requireUser'
 import { isPushConfigured, VAPID_KEYS } from '@/declarations/pwa/vapid'
 import { TOUR_BEACONS } from '@/declarations/tour/beacons'
-import { beaconProps } from '@/declarations/ui/beacons'
+import { beaconProps } from '@/declarations/ui/decor/beacons'
 import { PERSONAL_COPY } from '@/declarations/personal/copy'
+import { ROUTES } from '@/declarations/navigation'
 import { HOME_BOARD, HOME_FLOW } from '@/declarations/ui/variants'
-import { AbsenceStatuses } from '@/utils/constants/workflow'
-import { Permissions } from '@/utils/constants/permissions'
+import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: PERSONAL_COPY.title }
 
@@ -37,24 +40,36 @@ export const metadata: Metadata = { title: PERSONAL_COPY.title }
 
 export default async function DashboardPage() {
   const { session, access, scope } = await requireUser()
+  // Unreachable members talk first
+  if (await isAppTalkDue(session)) redirect(ROUTES.intelligenceApp)
   const perimeter = await scope()
 
   const canReview = access.can(Permissions.AbsenceReview)
   const canPlay = access.can(Permissions.PlayAccess)
 
-  const [tasks, rollCalls, planned, birthdays, requests, beacon, hasUnlock, coordination] =
-    await Promise.all([
-      myTasks(session, access),
-      myRollCalls(session.id),
-      upcomingPlans(session, access),
-      upcomingBirthdays(perimeter),
-      canReview ? listReviewQueue(session.id, access.isAdmin) : Promise.resolve([]),
-      access.can(Permissions.LiveRead)
-        ? readBeacon(perimeter, session.id, access.can(Permissions.LiveAnnounce))
-        : Promise.resolve(null),
-      hasNewSpecialisations(session.id),
-      myCoordinationRequests(session.id),
-    ])
+  const [
+    tasks,
+    rollCalls,
+    planned,
+    birthdays,
+    requests,
+    beacon,
+    hasUnlock,
+    coordination,
+    needsApp,
+  ] = await Promise.all([
+    myTasks(session, access),
+    myRollCalls(session.id),
+    upcomingPlans(session, access),
+    upcomingBirthdays(perimeter),
+    canReview ? listReviewQueue(session.id, access.isAdmin) : Promise.resolve([]),
+    access.can(Permissions.LiveRead)
+      ? readBeacon(perimeter, session.id, access.can(Permissions.LiveAnnounce))
+      : Promise.resolve(null),
+    hasNewSpecialisations(session.id),
+    myCoordinationRequests(session.id),
+    lacksPushDevice(session),
+  ])
 
   // Pending requests
   const pending = requests.filter((absence) => absence.status === AbsenceStatuses.Pending)
@@ -65,7 +80,7 @@ export default async function DashboardPage() {
       {hasUnlock && <CourseUnlockBubble />}
       {canPlay && <HomePlayInvite />}
       <PageHeader title={PERSONAL_COPY.title} heroDescription={PERSONAL_COPY.heroDescription} />
-      {/* Empty once the note is read, so it leaves no gap */}
+      {/* Empty once the note is read */}
       <div className="empty:hidden" {...beaconProps(TOUR_BEACONS.homeNews)}>
         <HomeNews />
       </div>
@@ -78,10 +93,10 @@ export default async function DashboardPage() {
         <div className={HOME_BOARD.col} {...beaconProps(TOUR_BEACONS.homeQueue)}>
           <HomeQueue
             absences={pending}
-            reviewFields={REVIEW_FIELDS}
             tasks={tasks}
             rollCalls={rollCalls}
             coordination={coordination}
+            needsApp={needsApp}
           />
         </div>
         <div className={HOME_BOARD.col} {...beaconProps(TOUR_BEACONS.homePlanned)}>

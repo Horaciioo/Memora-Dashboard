@@ -8,8 +8,8 @@ export interface AbsenceReasonProps {
 }
 
 /**
- * Reason of an absence, italic in a small box
- * @param {string | null} reason - Reason written, if any
+ * Reason of an absence
+ * @param {string | null} reason - Reason written
  * @param {string} [className] - Extra classes
  * @return {JSX.Element}
  */

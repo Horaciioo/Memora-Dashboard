@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 import { APP_ASSETS, APP_COMPANY, APP_NAME } from '@/declarations/app'
 import { ONBOARDING_STYLES } from '@/declarations/ui/variants'
-import type { IntegrationCreator } from '@/types/onboarding'
+import type { IntegrationCreator } from '@/types/people/onboarding'
 
 export interface OnboardingShellProps {
   title: string
@@ -14,7 +14,7 @@ export interface OnboardingShellProps {
 }
 
 /**
- * Public integration chrome — the creator's banner standing the full height on the left
+ * Integration banner at full height
  * @param {string} title - Page title
  * @param {IntegrationCreator | null} creator - Creator the banner comes from
  * @param {ReactNode} children - Form content

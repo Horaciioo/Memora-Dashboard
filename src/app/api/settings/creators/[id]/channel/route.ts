@@ -1,11 +1,11 @@
 import { forbidden, invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { addChannel, readChannels, removeChannel } from '@/core/services/platforms/ChannelService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { CHANNEL_COPY } from '@/declarations/platforms/copy'
-import { LivePlatforms } from '@/utils/constants/lives'
-import type { LivePlatformName } from '@/utils/constants/lives'
-import { Permissions } from '@/utils/constants/permissions'
+import { LivePlatforms } from '@/utils/constants/live/lives'
+import type { LivePlatformName } from '@/utils/constants/live/lives'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.ReferenceRead,
@@ -17,7 +17,7 @@ export const POST = createProtectedRoute({
   permission: Permissions.ReferenceManage,
   descriptor: { summary: 'Add a channel to a creator', tags: ['reference'] },
   handler: async ({ params, raw, session, access }) => {
-    // The channel decides whose chat the Mod View acts on
+    // Channel decides Mod View acts
     if (!access.isAdmin) throw forbidden()
 
     const platform = Object.values(LivePlatforms).find((known) => known === raw.platform)

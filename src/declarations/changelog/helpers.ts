@@ -13,9 +13,9 @@ import type {
   ChangelogTag,
 } from '@/declarations/changelog/releases'
 import { NAVIGATION, SEGMENT_LABELS } from '@/declarations/navigation'
-import type { IconName } from '@/declarations/ui/icons'
-import type { PermissionHelpers } from '@/types/auth'
-import type { PermissionName } from '@/utils/constants/permissions'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 export { changelogPath, isVersionSeen, releaseSeenKey } from '@/declarations/changelog/versions'
 
@@ -42,7 +42,7 @@ export interface ChangelogPageMeta {
 /**
  * Page of a line
  * @param {ChangelogPage} [page] - Concerned page
- * @return {ChangelogPageMeta} - Name and glyph
+ * @return {ChangelogPageMeta} - Name & glyph
  */
 
 export const changelogPage = (page?: ChangelogPage): ChangelogPageMeta => {
@@ -58,7 +58,7 @@ export const changelogPage = (page?: ChangelogPage): ChangelogPageMeta => {
 
 /**
  * Notes a member may read
- * @param {Pick<PermissionHelpers, 'can' | 'isResponsable'>} access - Permission check and level
+ * @param {Pick<PermissionHelpers, 'can' | 'isResponsable'>} access - Permission check & level
  * @return {ChangelogRelease[]} - Filtered notes
  */
 

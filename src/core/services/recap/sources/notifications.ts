@@ -5,12 +5,12 @@ import { RECAP_SKIPPED } from '@/declarations/recap/tiers'
 import { RECAP_SETTINGS } from '@/declarations/configurations/settings'
 import { NOTIFICATION_TARGETS } from '@/declarations/notifications/targets'
 import type { NotificationTargetName } from '@/declarations/notifications/targets'
-import type { RecapContext, RecapDraft } from '@/types/recap'
+import type { RecapContext, RecapDraft } from '@/types/organisation/recap'
 import { NOTIFICATION_KINDS } from '@/utils/constants/notifications'
 
 /**
- * Alerts raised for the member, one beat per kind and record
- * @param {RecapContext} context - Member and window
+ * Alerts raised for the member
+ * @param {RecapContext} context - Member & window
  * @return {Promise<RecapDraft[]>} - Beats
  */
 
@@ -41,7 +41,7 @@ export const readAlertBeats = async ({
   const groups = Map.groupBy(known, (row) => `${row.name}|${row.targetType}|${row.targetId}`)
 
   return [...groups.values()].map((group) => {
-    // Newest first, so the head speaks for the group
+    // Newest first
     const [head] = group
     const target = head.targetType ?? ''
 

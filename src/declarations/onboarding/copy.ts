@@ -137,7 +137,7 @@ export const INTEGRATION_LINK_COPY = {
 } as const
 
 /**
- * Words of the step that opens the accounts
+ * Accounts step words
  * @type {Record<string, string>}
  */
 
@@ -167,7 +167,7 @@ export const INTEGRATION_LINK_FIELD_COPY = {
 } as const
 
 /**
- * Copy of the screen a pending account lands on
+ * Copy of pending account screen
  * @type {Record<string, string>}
  */
 

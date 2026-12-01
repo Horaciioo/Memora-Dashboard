@@ -8,17 +8,17 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { entityFeedback } from '@/declarations/ui/copy'
 import type { PermissionLayers, PermissionOverwrite } from '@/core/lib/permissions'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import type { MemberAbsence, MemberDetail, MemberNote, MemberSocial } from '@/types/members'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import type { MemberAbsence, MemberDetail, MemberNote, MemberSocial } from '@/types/people/members'
 
 /**
- * Moderator file state and mutations
+ * Moderator file state & mutations
  * @typedef {Object} MemberFile
  * @property {MemberNote[]} notes - Private remarks
  * @property {MemberSocial[]} socials - Social profiles
  * @property {MemberAbsence[]} absences - Absences
  * @property {(values: FormValues) => Promise<boolean>} addAbsence - Post an absence
- * @property {(id: string, values: FormValues) => Promise<boolean>} updateAbsence - Edit dates and reason
+ * @property {(id: string, values: FormValues) => Promise<boolean>} updateAbsence - Edit dates & reason
  * @property {(id: string) => Promise<void>} removeAbsence - Delete an absence
  * @property {PermissionLayers} overrides - Permission overwrites
  * @property {boolean} isSaving - Mutation in flight
@@ -59,7 +59,7 @@ export interface MemberFile {
  * Drive one moderator file
  * @param {MemberDetail} detail - File resolved server-side
  * @param {PermissionLayers} initialOverrides - Permission overwrites resolved server-side
- * @return {MemberFile} - State and mutations
+ * @return {MemberFile} - State & mutations
  */
 
 export const useMemberFile = (
@@ -81,7 +81,7 @@ export const useMemberFile = (
         entityFeedback('note', 'created')
       )
 
-      // Pinned remarks always stay on top of the list
+      // Pinned remarks stay on top
       if (note) setNotes((current) => sortNotes([note, ...current]))
 
       return note !== null
@@ -161,7 +161,7 @@ export const useMemberFile = (
       if (!done) return
 
       setAbsences((current) => current.filter((entry) => entry.id !== id))
-      // Absent flag lives on the server summary
+      // Absent flag lives on server summary
       router.refresh()
     },
     [router, run]

@@ -5,10 +5,10 @@ import { useCallback, useEffect, useState } from 'react'
 import { apiGet } from '@/core/lib/api/client'
 import { NEXUS_PATHS } from '@/declarations/nexus/paths'
 import { NEXUS_WINDOW } from '@/declarations/nexus/window'
-import type { NexusSessionView, NexusStage } from '@/types/nexus'
+import type { NexusSessionView, NexusStage } from '@/types/system/nexus'
 
 /**
- * Stage of a session at a given time
+ * Stage of session at time
  * @param {NexusSessionView | null} session - Session read
  * @param {number} now - Current time in ms
  * @return {NexusStage} - Stage
@@ -24,9 +24,9 @@ export const stageOf = (session: NexusSessionView | null, now: number): NexusSta
 }
 
 /**
- * Console session, read once open and then on a slow beat
+ * Console session
  * @param {boolean} isOpen - Window is open
- * @return {{ session: NexusSessionView | null, stage: NexusStage, refresh: () => Promise<NexusSessionView> }} - Session and refresh
+ * @return {{ session: NexusSessionView | null, stage: NexusStage, refresh: () => Promise<NexusSessionView> }} - Session & refresh
  */
 
 export const useNexusSession = (isOpen: boolean) => {

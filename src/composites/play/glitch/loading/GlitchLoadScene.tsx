@@ -1,8 +1,8 @@
 import { PlayGameLogo } from '@/composites/play/brand/PlayGameLogo'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * Glitch loading scene, its logo
+ * Glitch loading scene
  * @return {JSX.Element}
  */
 

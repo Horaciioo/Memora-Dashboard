@@ -17,7 +17,7 @@ export interface BaselineRow {
 }
 
 /**
- * Compare a live to the average before it
+ * Compare live to average before
  * @param {Object} current - This live
  * @param {number} current.actions - Gestures
  * @param {number} current.durationSeconds - Length

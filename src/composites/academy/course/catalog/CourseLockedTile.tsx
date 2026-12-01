@@ -2,14 +2,14 @@ import { CourseTileInfo } from '@/composites/academy/course/catalog/CourseTileIn
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import { COURSE_PERIODS } from '@/declarations/academy/registries'
 import type { CourseTrack } from '@/declarations/academy/curriculum/types'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_CATALOG } from '@/declarations/ui/variants'
 
 // Question marks on the banner
 const MARKS = [0, 1, 2]
 
 /**
- * A specialisation still hidden: nothing but question marks
+ * Hidden specialisation question marks
  * @param {Object} props - Track of the course
  * @return {JSX.Element}
  */

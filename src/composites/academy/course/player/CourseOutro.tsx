@@ -59,7 +59,7 @@ const Scale = ({ label, low, high, value, onPick }: ScaleProps) => (
 )
 
 /**
- * Closing page: the end, the review out of ten, the way back
+ * Closing page review out of ten
  * @param {string} trainingId - Training identifier
  * @return {JSX.Element}
  */

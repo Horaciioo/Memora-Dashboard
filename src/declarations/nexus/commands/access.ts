@@ -1,7 +1,7 @@
 import { defineCommand } from '@/declarations/nexus/commands/types'
 
 /**
- * Access and session commands
+ * Access & session commands
  * @type {NexusCommand[]}
  */
 

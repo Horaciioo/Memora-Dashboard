@@ -6,15 +6,15 @@ import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react'
 import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
 import type { Notification } from '@/managers/infrastructure/Network/NotificationsManager'
-import { TONE_ICON, TONES } from '@/declarations/ui/theme'
+import { TONE_ICON, TONES } from '@/declarations/ui/theme/tones'
 import { TOAST_STYLES } from '@/declarations/ui/variants'
 import { TOAST_VISIBLE } from '@/declarations/ui/responsive'
 import { ACTION_COPY } from '@/declarations/ui/copy'
 import { APP_ASSETS } from '@/declarations/app'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
 
-// Horizontal drag past this many pixels dismisses the toast instead of snapping back
+// Horizontal drag past pixels dismisses toast
 const SWIPE_DISMISS_PX = 80
 
 /**
@@ -95,7 +95,7 @@ const Toast = ({
   }, [notification.id, onMeasure])
 
   const startDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
-    // Capturing the pointer would swallow the click on the close button
+    // Pointer capture would eat close click
     if ((event.target as HTMLElement).closest('button')) return
 
     startXRef.current = event.clientX
@@ -192,7 +192,7 @@ const Toast = ({
 }
 
 /**
- * Toast pile: newest in front
+ * Toast pile with newest in front
  * @return {JSX.Element | null}
  */
 

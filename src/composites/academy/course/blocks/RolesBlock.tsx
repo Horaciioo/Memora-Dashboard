@@ -1,6 +1,6 @@
 'use client'
 
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { useInView } from '@/core/hooks/interaction/layout/measure/useInView'
 import type { ReadBlock, RoleRule, RoleSide } from '@/declarations/academy/curriculum/types'
 import { COURSE_READ, COURSE_RULES, COURSE_TONES } from '@/declarations/ui/variants'
@@ -10,11 +10,11 @@ export interface RolesBlockProps {
   block: Extract<ReadBlock, { kind: 'roles' }>
 }
 
-// Where a box is centred, in percent of the width
+// Where a box is centred
 const SIDE_CENTRES: Record<RoleSide, number> = { left: 27.5, center: 50, right: 72.5 }
 
 /**
- * One box and the line that leads to it
+ * Box & line to it
  * @param {Object} props - Row
  * @return {JSX.Element}
  */
@@ -56,7 +56,7 @@ export const RoleStep = ({ row, from }: { row: RoleRule; from?: RoleSide }) => {
 }
 
 /**
- * What each role does: boxes stepping down the page, each shown once reached
+ * Role boxes stepping down page
  * @param {RolesBlockProps} props - Rows declared in code
  * @return {JSX.Element}
  */

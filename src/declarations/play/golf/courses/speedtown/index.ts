@@ -7,7 +7,7 @@ import { thoroughbredHole } from '@/declarations/play/golf/courses/speedtown/tho
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * SpeedTown, six holes played on boosts
+ * SpeedTown
  * @type {GolfHoleLayout[]}
  */
 

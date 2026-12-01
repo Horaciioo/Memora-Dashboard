@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { ExerciseFrame } from '@/composites/academy/course/exercises/ExerciseFrame'
 import { asRecord } from '@/composites/academy/course/types'
 import type { ExerciseViewProps } from '@/composites/academy/course/types'
@@ -98,7 +98,7 @@ const BranchingStage = ({ block, picks, isChecked, onPick, onEnd }: BranchingSta
 }
 
 /**
- * Choice game in the Discord replica: at each turn the learner decides
+ * Choice game Discord replica
  * @param {ExerciseViewProps} props - Block
  * @return {JSX.Element}
  */
@@ -113,7 +113,7 @@ export const BranchingExercise = ({
   onRetry,
 }: ExerciseViewProps<BranchingBlock>) => {
   const picks = asRecord(answer)
-  // A new attempt replays from the first beat
+  // New attempt replays from first beat
   const [attempt, setAttempt] = useState(0)
   // Waits for its button
   const [started, setStarted] = useState(!block.startLabel || answer !== undefined)

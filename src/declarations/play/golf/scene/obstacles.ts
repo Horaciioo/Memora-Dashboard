@@ -1,19 +1,19 @@
 /**
- * Obstacles of the 3D course, sizes in metres
+ * Obstacles of the 3D course
  * @type {Object}
  */
 
 export const GOLF_SCENE_OBSTACLES = {
   bumper: {
     segments: 32,
-    // Hit bounce: ms, size gain, squash share, half turns, glow
+    // Hit bounce timing & glow
     pulseMs: 450,
     pulse: 0.3,
     squash: 0.55,
     bounces: 2.5,
     glow: 1.1,
     roughness: 0.35,
-    // Profiles as radius then height factors: white plate, straight puck with a bevel and a sunk tray
+    // Profiles radius & height factors
     skin: {
       plate: [
         [0, 0],
@@ -31,7 +31,7 @@ export const GOLF_SCENE_OBSTACLES = {
         [0.82, 0.86],
         [0, 0.86],
       ],
-      // Domed cap of a course bumper, a tapered drum under a rounded crown
+      // Domed cap of a course bumper
       dome: [
         [0, 0.1],
         [1, 0.1],
@@ -42,21 +42,21 @@ export const GOLF_SCENE_OBSTACLES = {
         [0.3, 0.98],
         [0, 1],
       ],
-      // Bounce band round the side, tray rim and avatar disc
+      // Bounce band round the side
       ring: { across: 1, up: 0.5, tube: 0.05 },
       tray: { inner: 0.8, outer: 0.88, up: 0.87, avatar: 0.78, lift: 0.005 },
     },
-    // Rise out of the ground: ms and overshoot
+    // Rise out of ground timing
     riseMs: 380,
     riseOvershoot: 1.4,
-    // Hearts under it, pixels below the foot
+    // Hearts under it
     heartsDrop: 0.05,
-    // Floor samples round the foot, to stand on the lowest
+    // Floor samples round the foot
     foot: { samples: 8 },
   },
-  // Rail: rounded cap tone toward the cloud, points per round
+  // Rail rounded cap tone
   rail: { cap: 0.35, segments: 12 },
-  // Dark band at a cliff foot and along an open edge, light rim around sand: width, tone, opacity
+  // Dark band at cliff foot
   edge: {
     lift: 0.006,
     step: 0.05,
@@ -64,9 +64,9 @@ export const GOLF_SCENE_OBSTACLES = {
     open: { width: 0.16, shade: 0.85, opacity: 0.6 },
     sand: { width: 0.05, shade: 0.35, opacity: 0.9 },
   },
-  // Block edge rounding, tilted blocks keep sharp edges
+  // Block edge rounding
   block: { radius: 0.05, segments: 3 },
-  // Bar, its pivot inside the bar width and the ground ring of its reach
+  // Bar
   spinner: {
     height: 0.24,
     stripe: 0.04,
@@ -81,12 +81,12 @@ export const GOLF_SCENE_OBSTACLES = {
     pulseSpeed: 4,
     opacity: 0.45,
     lift: 0.012,
-    // Exit arrow ahead of the ring: gap, length, width
+    // Exit arrow timing
     arrow: { gap: 0.12, length: 0.3, width: 0.26, opacity: 0.85 },
-    // Sparks flying from the entry to the exit: count, size, seconds per trip, arc height
+    // Sparks entry to exit
     sparks: { count: 6, size: 0.035, trip: 1.6, arc: 0.35, peak: 1.2 },
   },
-  // Spiral arms, turns per arm, outline width, core share of the zone
+  // Spiral arms
   vortex: {
     arms: 3,
     twist: 2.2,
@@ -99,9 +99,9 @@ export const GOLF_SCENE_OBSTACLES = {
   },
   fan: {
     lift: 0.015,
-    // Zone frame on the ground: width, opacity
+    // Zone frame ground width
     frame: { width: 0.04, opacity: 0.5, fill: 0.12 },
-    // Wind streaks: count, length, width, height above ground, trips per second
+    // Wind streaks count & length
     streaks: {
       count: 24,
       length: 0.42,
@@ -112,7 +112,7 @@ export const GOLF_SCENE_OBSTACLES = {
       spread: 0.85,
     },
   },
-  // Post: rise, height, segments, taper, lowest scale, ground shadow lead share and opacities
+  // Post rise height & taper
   totem: {
     rise: 3,
     height: 1.7,
@@ -121,6 +121,6 @@ export const GOLF_SCENE_OBSTACLES = {
     floor: 0.02,
     shadow: { lead: 0.15, low: 0.15, high: 0.55, ring: 0.03 },
   },
-  // Splash on a ball lost in water: ms, ring reach, drops, drop height
+  // Splash on ball lost in water
   splash: { ms: 650, reach: 0.55, drops: 10, rise: 0.5, drop: 0.04 },
 } as const

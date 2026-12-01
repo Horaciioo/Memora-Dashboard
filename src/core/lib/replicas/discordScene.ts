@@ -3,7 +3,7 @@ import type {
   DiscordScene,
   DiscordSceneEvent,
   DiscordSceneStep,
-} from '@/types/replicas'
+} from '@/types/system/replicas'
 
 /**
  * Apply one Discord scene event

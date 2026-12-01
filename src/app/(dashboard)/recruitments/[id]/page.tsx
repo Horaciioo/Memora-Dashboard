@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { PageBanner } from '@/components/structures/page/PageBanner'
+import { PageBanner } from '@/components/structures/page/banner/PageBanner'
 import { BreadcrumbLabel } from '@/components/tools/BreadcrumbLabel'
 import { MentionMarks } from '@/composites/notifications/MentionMarks'
 import { RecruitmentFile } from '@/composites/recruitment/RecruitmentFile'
@@ -11,7 +11,7 @@ import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
 
 /**
- * Name the browser tab after the session
+ * Name browser tab after session
  * @param {Object} context - Route context
  * @param {Promise<{ id: string }>} context.params - Dynamic segments
  * @return {Promise<Metadata>} - Page metadata

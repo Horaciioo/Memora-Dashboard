@@ -1,5 +1,5 @@
 /**
- * What Memora says while she updates a task with a member
+ * Memora's task update line
  * @type {Record<string, string>}
  */
 

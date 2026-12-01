@@ -3,14 +3,14 @@
 import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
 import { ReinforcementTag } from '@/composites/lives/coordination/ReinforcementTag'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { useDragAndDrop } from '@/core/hooks/interaction/gestures/useDragAndDrop'
 import { ATTENDANCE_STATUS_REGISTRY } from '@/declarations/calendar/registries'
-import { ICONS } from '@/declarations/ui/icons'
-import { accentVars } from '@/declarations/ui/theme'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import {
   BOARD_STYLES,
   CALENDAR_DETAIL,
@@ -19,9 +19,9 @@ import {
 } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 import { formatClock } from '@/utils/format/time/dates'
-import type { AttendancePerson, CalendarEntry } from '@/types/calendar'
-import { AttendanceStatuses } from '@/utils/constants/workflow'
-import type { AttendanceStatusName } from '@/utils/constants/workflow'
+import type { AttendancePerson, CalendarEntry } from '@/types/organisation/calendar'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
+import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 
 export interface AttendanceRosterProps {
   entry: CalendarEntry
@@ -38,7 +38,7 @@ const GROUPS: AttendanceStatusName[] = [
 ]
 
 /**
- * Roll-call standings, names landing one after the other
+ * Roll-call standings
  * @param {CalendarEntry} entry - Roll-call entry on screen
  * @param {boolean} pending - A mutation is in flight
  * @param {(accountId: string, status: AttendanceStatusName) => void} onMove - Move a name to another column
@@ -47,7 +47,7 @@ const GROUPS: AttendanceStatusName[] = [
  */
 
 export const AttendanceRoster = ({ entry, pending, onMove, onRemind }: AttendanceRosterProps) => {
-  // Flips on arrival so the names can land
+  // Flips on arrival for names
   const [isReady, setReady] = useState(false)
   const { dragged, over, itemProps, containerProps } = useDragAndDrop((item, container) => {
     if (item.from !== container) onMove(item.id, container as AttendanceStatusName)
@@ -68,7 +68,7 @@ export const AttendanceRoster = ({ entry, pending, onMove, onRemind }: Attendanc
     [AttendanceStatuses.Pending]: roster.pending,
   }
 
-  // Each group starts its stagger after the previous one
+  // Group stagger after previous one
   const starts = GROUPS.map((_, group) =>
     GROUPS.slice(0, group).reduce(
       (total, status) => total + 1 + Math.max(people[status].length, 1),

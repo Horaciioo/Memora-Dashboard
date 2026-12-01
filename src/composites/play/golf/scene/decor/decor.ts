@@ -5,11 +5,11 @@ import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 
 const { clouds, blocks } = GOLF_SCENE
 
-// Spot in the sky, metres
+// Spot in the sky
 type Spot = [number, number, number]
 
 /**
- * Puffy cloud, a few round lumps
+ * Puffy cloud
  * @typedef {Object} GolfCloud
  */
 
@@ -19,22 +19,22 @@ export interface GolfCloud {
 }
 
 /**
- * Plain straight block butted against one edge of the course, axis aligned
+ * Plain block against course edge
  * @typedef {Object} GolfBlock
  */
 
 export interface GolfBlock {
-  // Foot of the block, on the ground
+  // Foot of the block
   at: Spot
   width: number
   depth: number
   height: number
-  // Picks a paint tone, not a rotation: blocks stay axis aligned
+  // Picks a paint tone
   tone: number
 }
 
 /**
- * Point on a ring around the course
+ * Course ring point
  * @param {() => number} random - Random source
  * @param {Object} ring - Ring
  * @param {number} ring.reach - Course reach
@@ -49,7 +49,7 @@ const ringPoint = (
   { reach, near, far }: { reach: number; near: number; far: number },
   index: number
 ): [number, number] => {
-  // Golden angle, even spread
+  // Golden angle
   const angle = index * 2.39996 + random() * 0.6
   const distance = reach * (near + random() * (far - near))
 
@@ -57,11 +57,11 @@ const ringPoint = (
 }
 
 /**
- * Block butted against one side of the course rectangle, foot on the ground
+ * Block against course side
  * @param {() => number} random - Random source
  * @param {GolfHole['bounds']} bounds - Course rectangle
- * @param {number} edge - Which side, 0 to 3 going round
- * @return {GolfBlock} - Block, flush against that edge
+ * @param {number} edge - Which side
+ * @return {GolfBlock} - Block
  */
 
 const edgeBlock = (random: () => number, bounds: GolfHole['bounds'], edge: number): GolfBlock => {
@@ -69,7 +69,7 @@ const edgeBlock = (random: () => number, bounds: GolfHole['bounds'], edge: numbe
   const width = span(blocks.minSize, blocks.maxSize)
   const depth = span(blocks.minSize, blocks.maxSize)
   const height = span(blocks.minHeight, blocks.maxHeight)
-  // Sunk in, so its face meets the course wall with no gap
+  // Sunk in
   const sink = blocks.overlap
   const alongX = bounds.x0 + span(0, bounds.x1 - bounds.x0)
   const alongZ = bounds.z0 + span(0, bounds.z1 - bounds.z0)
@@ -96,9 +96,9 @@ const isUnder = ({ at: [x, , z], width, depth }: GolfBlock, rect: GolfHole['boun
   Math.abs(z - (rect.z0 + rect.z1) / 2) < (depth + rect.z1 - rect.z0) / 2
 
 /**
- * Clouds and plain blocks around a hole, the same on every screen
+ * Clouds & plain blocks around a hole
  * @param {GolfHole} hole - Hole
- * @param {GolfHole['bounds'][]} taken - Other holes around, kept clear
+ * @param {GolfHole['bounds'][]} taken - Other holes around
  * @return {{ center: Spot, clouds: GolfCloud[], blocks: GolfBlock[] }} - Scenery
  */
 
@@ -115,7 +115,7 @@ export const sceneryOf = (
     clouds: Array.from({ length: clouds.count }, (_, index) => {
       const [x, z] = ringPoint(random, { reach, near: clouds.near, far: clouds.far }, index)
       return {
-        // Around the centre, it turns there
+        // Around the centre
         at: [x, span(clouds.low, clouds.high), z],
         lumps: Array.from(
           { length: Math.round(span(clouds.minLumps, clouds.maxLumps)) },
@@ -126,7 +126,7 @@ export const sceneryOf = (
         ),
       }
     }),
-    // Most holes get none at all, at most one when they do
+    // Most holes get none at all
     blocks: (random() < blocks.chance
       ? [edgeBlock(random, hole.bounds, Math.floor(random() * 4))]
       : []

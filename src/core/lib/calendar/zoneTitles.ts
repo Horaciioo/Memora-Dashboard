@@ -1,14 +1,14 @@
-import type { CalendarEntry } from '@/types/calendar'
+import type { CalendarEntry } from '@/types/organisation/calendar'
 
 /**
  * Where a zone title is drawn
  * @typedef {Object} ZoneTitleSpot
  * @property {CalendarEntry} zone - Zone it names
- * @property {number} row - Index of the row it sits in
- * @property {number} from - First column, from zero
+ * @property {number} row - Index of row it sits in
+ * @property {number} from - First column
  * @property {number} to - Last column
  * @property {string[]} ids - Every zone the title names
- * @property {string} title - Titles of the zones sharing these days, joined
+ * @property {string} title - Titles of zones sharing days
  */
 
 export interface ZoneTitleSpot {
@@ -21,8 +21,8 @@ export interface ZoneTitleSpot {
 }
 
 /**
- * Pick, for every zone, the widest run of days it fills in one row, so its title is drawn once
- * @param {string[][]} rows - Day keys of each row of the grid
+ * Pick
+ * @param {string[][]} rows - Day keys of each grid row
  * @param {(dayKey: string) => CalendarEntry[]} zonesOn - Zones running under a day
  * @return {ZoneTitleSpot[]} - One spot per zone on screen
  */
@@ -53,7 +53,7 @@ export const zoneTitleSpots = (
           })
       }
 
-      // A zone that stopped closes its run
+      // Stopped zone closes its run
       for (const [id, run] of open) {
         if (here.some((zone) => zone.id === id)) continue
 
@@ -69,7 +69,7 @@ export const zoneTitleSpots = (
 }
 
 /**
- * Join the titles of zones sharing days into one, so they never print over each other
+ * Join titles of zones sharing days
  * @param {ZoneTitleSpot[]} spots - One title per zone
  * @return {ZoneTitleSpot[]} - One title per cluster of zones
  */
@@ -93,7 +93,7 @@ const mergeSpots = (spots: ZoneTitleSpot[]): ZoneTitleSpot[] => {
 }
 
 /**
- * Keep a run when it is wider than the one held for its zone
+ * Keep run wider than zone run
  * @param {Map<string, ZoneTitleSpot>} best - Runs held
  * @param {ZoneTitleSpot} run - Candidate
  * @return {void}
@@ -105,23 +105,23 @@ const keepWidest = (best: Map<string, ZoneTitleSpot>, run: ZoneTitleSpot): void 
 }
 
 /**
- * Font size filling a run of days with a title, in container units
+ * Font size fills days with title
  * @param {string} title - Zone title
- * @param {string} cap - Largest size, as a CSS length
+ * @param {string} cap - Largest size
  * @return {string} - CSS font size
  */
 
 export const zoneTitleSize = (title: string, cap: string): string => {
   const longest = Math.max(...title.split(/\s+/).map((word) => word.length), 1)
-  // At most two lines, wider titles shrink
+  // At most two lines
   const budget = Math.max(longest, Math.ceil(title.length / 2), 3)
 
   return `min(${cap}, ${(150 / budget).toFixed(1)}cqw)`
 }
 
 /**
- * Cut a month grid into its weeks
- * @param {T[]} days - Days of the grid, whole weeks
+ * Cut month grid into weeks
+ * @param {T[]} days - Days of the grid
  * @return {T[][]} - Rows of seven
  */
 

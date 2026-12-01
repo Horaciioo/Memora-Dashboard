@@ -10,17 +10,17 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { MEETING_REQUEST_FIELDS } from '@/declarations/calendar/request'
 import { TOUR_BEACONS } from '@/declarations/tour/beacons'
-import { beaconProps } from '@/declarations/ui/beacons'
+import { beaconProps } from '@/declarations/ui/decor/beacons'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
-import type { FormValues } from '@/types/forms'
+import type { FormValues } from '@/types/content/forms'
 
 export interface MeetingRequestProps {
-  // Icon alone, for the phone header
+  // Icon alone
   compact?: boolean
 }
 
 /**
- * The one thing a moderator does on the calendar: ask their responsables for a meeting
+ * Moderator calendar meeting request
  * @param {boolean} [compact] - Icon alone
  * @return {JSX.Element}
  */

@@ -6,12 +6,12 @@ import { apiDelete, apiPatch, apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { entityFeedback } from '@/declarations/ui/copy'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import type { MemberAbsence } from '@/types/members'
-import type { AbsenceStatusName } from '@/utils/constants/workflow'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import type { MemberAbsence } from '@/types/people/members'
+import type { AbsenceStatusName } from '@/utils/constants/organisation/workflow'
 
 /**
- * Absence state and mutations
+ * Absence state & mutations
  * @typedef {Object} AbsenceCollection
  * @property {MemberAbsence[]} absences - Current requests
  * @property {boolean} isSaving - Mutation in flight
@@ -35,7 +35,7 @@ export interface AbsenceCollection {
 /**
  * Drive the absence requests
  * @param {MemberAbsence[]} initialAbsences - Requests resolved server-side
- * @return {AbsenceCollection} - State and mutations
+ * @return {AbsenceCollection} - State & mutations
  */
 
 export const useAbsences = (initialAbsences: MemberAbsence[]): AbsenceCollection => {

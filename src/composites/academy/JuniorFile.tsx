@@ -2,10 +2,10 @@
 
 import Link from '@/components/elements/navigation/AppLink'
 
-import { Avatar } from '@/components/elements/display/Avatar'
-import { ActivityPanel } from '@/components/structures/data/ActivityPanel'
-import { FileHead } from '@/components/structures/page/FileHead'
-import { FileTabs } from '@/components/structures/page/FileTabs'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
+import { ActivityPanel } from '@/components/structures/data/timelines/ActivityPanel'
+import { FileHead } from '@/components/structures/page/file/FileHead'
+import { FileTabs } from '@/components/structures/page/file/FileTabs'
 import { usePageFocus } from '@/core/hooks/data/system/usePageFocus'
 import { JuniorDrawers } from '@/composites/academy/junior/JuniorDrawers'
 import {
@@ -27,14 +27,14 @@ import { ReviewsTab } from '@/composites/academy/junior/ReviewsTab'
 import { SkillsTab } from '@/composites/academy/junior/SkillsTab'
 import { DecisionFlow } from '@/composites/academy/review/DecisionFlow'
 import { ReviewFlow } from '@/composites/academy/review/ReviewFlow'
-import type { ActivityEntry } from '@/core/services/system/ActivityService'
+import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { FSI_TABS, GUIDE_BEACONS } from '@/declarations/academy/guides'
-import { BEACON_ATTRIBUTE } from '@/declarations/ui/beacons'
+import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 import { SESSION_FILE_COPY } from '@/declarations/ui/copy'
 
 /**
- * Head, tabs and flows of the open junior
+ * Head
  * @param {Object} props - Component props
  * @param {ActivityEntry[]} props.activity - Journal entries
  * @return {JSX.Element}
@@ -45,7 +45,7 @@ const JuniorBody = ({ activity }: { activity: ActivityEntry[] }) => {
   const { junior } = file
   const closeFlow = () => setFlow(null)
 
-  // Memora offers to help with this Junior when the chat opens, never on one's own file
+  // Memora offers Junior help on open
   usePageFocus(
     junior.accountId !== can.viewerId && (can.manage || can.lead || can.writeNotes)
       ? { kind: 'junior', id: junior.id, label: junior.displayName }
@@ -155,7 +155,7 @@ export interface JuniorFileProps {
 /**
  * Individual follow-up file of one junior
  * @param {JuniorRows} rows - Rows resolved server-side
- * @param {JuniorSurroundings} surroundings - Promotion, timeline, periods, lives and courses
+ * @param {JuniorSurroundings} surroundings - Promotion
  * @param {JuniorFields} fields - Declarations of the forms
  * @param {JuniorRights} can - What the viewer may do
  * @param {ActivityEntry[]} activity - Journal entries

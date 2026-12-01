@@ -1,19 +1,26 @@
-import { drawBoardBase } from '@/composites/play/concordat/board/draw/drawBase'
-import { drawEchoes } from '@/composites/play/concordat/board/draw/drawEchoes'
-import { drawArrows, drawPick } from '@/composites/play/concordat/board/draw/drawFront'
-import { drawNationNames } from '@/composites/play/concordat/board/draw/drawLabels'
-import { drawRoutes } from '@/composites/play/concordat/board/draw/drawRoutes'
-import { drawBuildings } from '@/composites/play/concordat/board/draw/drawBuildings'
-import { drawAim, drawStrikes, drawZones } from '@/composites/play/concordat/board/draw/drawStrikes'
-import { drawPawns, drawStructures } from '@/composites/play/concordat/board/draw/drawMarks'
-import { drawAir } from '@/composites/play/concordat/board/draw/drawAir'
-import { drawGroundMood, drawSkyMood } from '@/composites/play/concordat/board/draw/drawAtmosphere'
-import { drawBlasts, drawScars } from '@/composites/play/concordat/board/draw/drawBlasts'
+import { drawBoardBase } from '@/composites/play/concordat/board/draw/map/drawBase'
+import { drawEchoes } from '@/composites/play/concordat/board/draw/effects/drawEchoes'
+import { drawArrows, drawPick } from '@/composites/play/concordat/board/draw/units/drawFront'
+import { drawNationNames } from '@/composites/play/concordat/board/draw/map/drawLabels'
+import { drawRoutes } from '@/composites/play/concordat/board/draw/units/drawRoutes'
+import { drawBuildings } from '@/composites/play/concordat/board/draw/map/drawBuildings'
+import {
+  drawAim,
+  drawStrikes,
+  drawZones,
+} from '@/composites/play/concordat/board/draw/effects/drawStrikes'
+import { drawPawns, drawStructures } from '@/composites/play/concordat/board/draw/map/drawMarks'
+import { drawAir } from '@/composites/play/concordat/board/draw/units/drawAir'
+import {
+  drawGroundMood,
+  drawSkyMood,
+} from '@/composites/play/concordat/board/draw/effects/drawAtmosphere'
+import { drawBlasts, drawScars } from '@/composites/play/concordat/board/draw/effects/drawBlasts'
 import type { ConcordatScene } from '@/composites/play/concordat/board/draw/types'
 import { updateWar } from '@/composites/play/concordat/board/draw/warState'
 
 /**
- * One frame of the map, layer by layer
+ * One frame of the map
  * @param {CanvasRenderingContext2D} context - Canvas
  * @param {ConcordatScene} scene - Frame data
  * @return {boolean} - War still moves
@@ -22,7 +29,7 @@ import { updateWar } from '@/composites/play/concordat/board/draw/warState'
 export const drawBoard = (context: CanvasRenderingContext2D, scene: ConcordatScene): boolean => {
   const isWar = updateWar(scene.war, scene)
   context.clearRect(0, 0, scene.width, scene.height)
-  // A blast shakes the whole map a moment
+  // Blast shakes the whole map
   const shake = scene.war.shake
   context.save()
   if (shake > 0.05)

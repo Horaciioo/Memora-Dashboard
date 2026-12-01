@@ -2,19 +2,19 @@ import { ensureFixedFunctions } from '@/core/services/reference/FixedFunctions'
 import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { GRANT_ADDITIONS } from '@/declarations/access/grants'
-import { MemberRoles } from '@/utils/constants/hierarchy'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import { PermissionEffects } from '@/utils/constants/workflow'
+import { MemberRoles } from '@/utils/constants/access/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
+import { PermissionEffects } from '@/utils/constants/access/effects'
 import type { Account } from '@prisma/client'
 
-// Account row carrying the functions it holds
+// Account row with held functions
 export type HolderAccount = Account & { functions: { functionId: string }[] }
 
 // Applied once per process
 let synced = false
 
 /**
- * Levels a batch aimed at one role lands on, the employee follows the Responsable
+ * Levels batch aimed at one role
  * @param {MemberRoleName} role - Level the batch names
  * @return {MemberRoleName[]} - Levels receiving it
  */
@@ -23,7 +23,7 @@ const withEmployee = (role: MemberRoleName): MemberRoleName[] =>
   role === MemberRoles.Responsable ? [MemberRoles.Responsable, MemberRoles.Employe] : [role]
 
 /**
- * Land every grant batch the database has not seen yet
+ * Land grant batches unseen
  * @return {Promise<void>} - Synchronised
  */
 
@@ -34,7 +34,7 @@ export const syncRoleGrants = async (): Promise<void> => {
   const known = new Set(applied.map((entry) => entry.key))
   const pending = GRANT_ADDITIONS.filter((addition) => !known.has(addition.key))
 
-  // A grant by function needs the function to exist, a new one is written first
+  // Function grant needs function to exist
   if (pending.length > 0) await ensureFixedFunctions()
 
   // One transaction per batch
@@ -92,7 +92,7 @@ export const syncRoleGrants = async (): Promise<void> => {
           effect: PermissionEffects.Deny,
         })),
       ])
-      // A grant already held is not written twice
+      // Grant already held not written twice
       .filter((row) => !isHeld(row))
 
     // Function permissions taken back
@@ -107,7 +107,7 @@ export const syncRoleGrants = async (): Promise<void> => {
       })
     )
 
-    // Global role rows only, creator overrides stay
+    // Global role rows only
     const revoked = Object.entries(addition.revokes ?? {}).map(([role, permissions]) =>
       prisma.rolePermission.deleteMany({
         where: {
@@ -127,7 +127,7 @@ export const syncRoleGrants = async (): Promise<void> => {
         prisma.grantMigration.create({ data: { key: addition.key } }),
       ])
     } catch (error) {
-      // A concurrent request already recorded this key
+      // Concurrent request already recorded key
       const isDuplicateKey =
         typeof error === 'object' && error !== null && 'code' in error && error.code === 'P2002'
       if (!isDuplicateKey) throw error

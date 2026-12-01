@@ -2,8 +2,8 @@ import { hasTreaty } from '@/core/lib/play/concordat/diplomacy/ties'
 import { seaPath } from '@/core/lib/play/concordat/navy/path'
 import { sailRoute, warRoute } from '@/core/lib/play/concordat/navy/route'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent, ConcordatState } from '@/types/concordat'
-import { ConcordatShipKinds, ConcordatTerrains } from '@/utils/constants/concordat'
+import type { ConcordatIntent, ConcordatState } from '@/types/games/concordat'
+import { ConcordatShipKinds, ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 const { navy, sim } = CONCORDAT
 
@@ -19,7 +19,7 @@ export const fleetOf = (state: ConcordatState, playerId: number): number =>
     .length
 
 /**
- * Why a warship cannot be bought, null when it can: it is a weapon, launched from the nearest own coast
+ * Why a warship cannot be bought
  * @param {ConcordatState} state - Game
  * @param {Extract<ConcordatIntent, { kind: 'buildShip' }>} intent - Order
  * @return {string | null} - Reason
@@ -43,7 +43,7 @@ export const buildShipRefusal = (
 }
 
 /**
- * Why a warship cannot move there, null when it can
+ * Why a warship cannot move there
  * @param {ConcordatState} state - Game
  * @param {Extract<ConcordatIntent, { kind: 'moveShip' }>} intent - Order
  * @return {string | null} - Reason
@@ -62,7 +62,7 @@ export const moveShipRefusal = (
 }
 
 /**
- * Why a landing cannot sail, null when it can
+ * Why a landing cannot sail
  * @param {ConcordatState} state - Game
  * @param {Extract<ConcordatIntent, { kind: 'sail' }>} intent - Order
  * @return {string | null} - Reason
@@ -94,6 +94,6 @@ export const sailRefusal = (
   ).length
   if (inFlight >= navy.maxTransports) return 'fleetFull'
 
-  // No building needed, the nearest own coast sends it
+  // No building needed
   return sailRoute(state, me.id, tile) ? null : 'noWay'
 }

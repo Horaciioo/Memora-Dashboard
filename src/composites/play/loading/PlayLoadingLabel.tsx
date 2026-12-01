@@ -7,14 +7,14 @@ import { PlayPixelBrain } from '@/composites/play/brand/PlayPixelBrain'
 import { PLAY_HUB_LOADING } from '@/declarations/play'
 
 export interface PlayLoadingLabelProps {
-  // Loading: moving logo and words replace the children
+  // Loading logo & words replace children
   isLoading: boolean
   children: ReactNode
 }
 
 /**
- * Button content swapped for Memora Play's own loader
- * @param {PlayLoadingLabelProps} props - State and resting content
+ * Button shows Play loader
+ * @param {PlayLoadingLabelProps} props - State & resting content
  * @return {JSX.Element}
  */
 
@@ -29,7 +29,7 @@ export const PlayLoadingLabel = ({ isLoading, children }: PlayLoadingLabelProps)
   )
 
 /**
- * Same swap inside a Link, driven by the navigation itself
+ * Same swap inside a Link
  * @param {{ children: ReactNode }} props - Resting content
  * @return {JSX.Element}
  */

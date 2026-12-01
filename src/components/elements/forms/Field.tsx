@@ -1,17 +1,17 @@
 import type { ReactNode } from 'react'
-import { InlineMarkdown, Markdown } from '@/components/elements/display/Markdown'
+import { InlineMarkdown, Markdown } from '@/components/elements/display/text/Markdown'
 import { MaturityTag } from '@/components/elements/display/MaturityTag'
 import { InfoHint } from '@/components/elements/feedback/InfoHint'
 import type { MaturityName } from '@/declarations/maturity/registries'
 import { FIELD_STYLES } from '@/declarations/ui/variants'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
 
 export interface FieldProps {
   id: string
   label: string
   hint?: string
-  // Label and hint written in markdown
+  // Label & hint written in markdown
   rich?: boolean
   // Explanation behind the info glyph
   info?: string
@@ -29,7 +29,7 @@ export interface FieldProps {
  * @param {string} id - Identifier of the wrapped control
  * @param {string} label - Field label
  * @param {string} [hint] - Helper line below the control
- * @param {boolean} [rich] - Label and hint written in markdown
+ * @param {boolean} [rich] - Label & hint written in markdown
  * @param {string} [info] - Explanation behind the info glyph
  * @param {string} [error] - Rejection message replacing the hint
  * @param {string} [notice] - Warning shown under the control

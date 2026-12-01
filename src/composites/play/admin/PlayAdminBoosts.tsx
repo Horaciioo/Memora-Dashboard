@@ -7,19 +7,19 @@ import { Toggle } from '@/components/elements/forms/inputs/Toggle'
 import { FormDrawer } from '@/components/structures/overlays/FormDrawer'
 import { PlayGameLogo } from '@/composites/play/brand/PlayGameLogo'
 import { PlayPageTitle } from '@/composites/play/hub/PlayPageTitle'
-import { usePlayAdminConfig } from '@/core/hooks/data/play/usePlayAdminConfig'
-import { isBoostLive } from '@/core/lib/play/boost'
+import { usePlayAdminConfig } from '@/core/hooks/data/play/admin/usePlayAdminConfig'
+import { isBoostLive } from '@/core/lib/play/progress/boost'
 import { fillPlayMessage, PLAY_GAMES } from '@/declarations/play'
 import { PLAY_BOOST_FIELDS, PLAY_CONFIG_COPY } from '@/declarations/play/config'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 import { PLAY_ADMIN } from '@/declarations/ui/variants'
-import type { PlayConfigView } from '@/types/play'
+import type { PlayConfigView } from '@/types/games/play/admin'
 import { formatDay } from '@/utils/format/time/dates'
 
 type BoostKind = 'featured' | 'global'
 
 /**
- * Fields of the config each boost writes
+ * Boost config fields
  * @type {Record<BoostKind, { on: string, percent: string, until: string }>}
  */
 
@@ -29,7 +29,7 @@ const KEYS: Record<BoostKind, { on: string; percent: string; until: string }> = 
 }
 
 /**
- * Boosts of XP: on the featured games, on every game
+ * XP boosts on featured games
  * @param {{ initial: PlayConfigView }} props - Settings
  * @return {JSX.Element}
  */

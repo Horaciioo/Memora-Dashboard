@@ -2,9 +2,9 @@ import { createProtectedRoute } from '@/core/lib/http/route'
 import {
   readCoordinatorChoices,
   setLiveCoordinators,
-} from '@/core/services/lives/CoordinatorEditService'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import { Permissions } from '@/utils/constants/permissions'
+} from '@/core/services/lives/team/CoordinatorEditService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.LiveAnnounce,
@@ -35,7 +35,7 @@ export const PUT = createProtectedRoute({
       summary: String(accountIds.length),
     })
 
-    // A null answer reads as a failure client side
+    // Null answer reads as failure
     return { saved: true }
   },
 })

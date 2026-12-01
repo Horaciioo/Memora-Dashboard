@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { Status } from '@/components/elements/display/Status'
 import { StatusBars } from '@/composites/system/status/StatusBars'
-import type { StatusReport } from '@/core/services/system/StatusService'
+import type { StatusReport } from '@/core/services/system/monitoring/StatusService'
 import { APP_ASSETS, APP_VERSION_LABEL } from '@/declarations/app'
 import { STATUS_COPY } from '@/declarations/system/monitoring/status'
 import {
@@ -9,7 +9,7 @@ import {
   PUBLIC_STATUS_STYLES,
   STATUS_HISTORY_STYLES,
 } from '@/declarations/ui/variants'
-import type { Tone } from '@/declarations/ui/theme'
+import type { Tone } from '@/declarations/ui/theme/shared'
 import { cn } from '@/utils/classnames'
 import { formatDayTime } from '@/utils/format/time/dates'
 
@@ -21,7 +21,7 @@ const HEALTH_TONES: Record<'up' | 'degraded' | 'down', Tone> = {
 }
 
 /**
- * Status of Memora for anyone, with nothing private on it
+ * Status of Memora for anyone
  * @param {StatusReport} report - Status report
  * @param {boolean} isEmbedded - Inside the app shell
  * @return {JSX.Element}

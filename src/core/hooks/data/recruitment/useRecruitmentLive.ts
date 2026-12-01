@@ -10,8 +10,8 @@ import { coalesce } from '@/core/lib/realtime/coalesce'
 import { queueRefresh } from '@/core/lib/realtime/refresh'
 import { listenRealtime } from '@/core/lib/realtime/socket'
 import { RECRUITMENT_STREAM_EVENTS, RECRUITMENT_TOPICS } from '@/declarations/recruitment/topics'
-import { REALTIME_EVENTS, REALTIME_SETTINGS } from '@/declarations/system/realtime'
-import type { AnswerState, CandidateView } from '@/types/recruitment'
+import { REALTIME_EVENTS, REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
+import type { AnswerState, CandidateView } from '@/types/organisation/recruitment'
 
 /**
  * What a recruitment signal carries
@@ -26,7 +26,7 @@ interface RecruitmentSignal {
 }
 
 /**
- * What the file does with each signal
+ * What file does with each signal
  * @typedef {Object} RecruitmentLiveHandlers
  * @property {(candidate: CandidateView) => void} onCandidate - A candidate read again
  * @property {(id: string) => void} onRemoved - A candidate dropped
@@ -40,7 +40,7 @@ export interface RecruitmentLiveHandlers {
 }
 
 /**
- * Follow a session over the socket, what other tabs and members do lands without a reload
+ * Follow a session over the socket
  * @param {string} sessionId - Session
  * @param {RecruitmentLiveHandlers} handlers - Reactions
  * @return {void}
@@ -48,14 +48,14 @@ export interface RecruitmentLiveHandlers {
 
 export const useRecruitmentLive = (sessionId: string, handlers: RecruitmentLiveHandlers): void => {
   const router = useRouter()
-  // Latest reactions, the socket stays put
+  // Latest reactions
   const latest = useRef(handlers)
   useEffect(() => {
     latest.current = handlers
   })
 
   useEffect(() => {
-    // First signal reads at once, a burst once more
+    // First signal reads at once
     const reads = new Map<string, ReturnType<typeof coalesce>>()
     const read = (id: string) => {
       const reader =
@@ -83,7 +83,7 @@ export const useRecruitmentLive = (sessionId: string, handlers: RecruitmentLiveH
 
     const stop = listenRealtime(RECRUITMENT_TOPICS.session(sessionId), (event, data) => {
       const signal = (data ?? {}) as RecruitmentSignal
-      // What this tab wrote is on screen already
+      // What this tab wrote on screen
       if (signal.tab === TAB_ID) return
       reactions[event]?.(signal)
     })

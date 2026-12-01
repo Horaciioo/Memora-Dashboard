@@ -1,18 +1,18 @@
 import { distanceBetween, neighborsOf, NEIGHBOR_SLOTS } from '@/core/lib/play/concordat/map/grid'
 import { tileNoise } from '@/core/lib/play/concordat/sim/rng'
-import type { SeededRng } from '@/core/lib/play/seeded'
+import type { SeededRng } from '@/core/lib/play/room/seeded'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 /**
- * Land tiles a start claims, a round disc around the origin
+ * Land tiles a start claims
  * @param {number} origin - Start tile
  * @param {Uint8Array} terrain - Terrain ids
  * @param {number} width - Width
  * @param {number} height - Height
  * @param {(tile: number) => boolean} [isFree] - Tile still claimable
  * @param {number} [wanted] - Tiles wanted
- * @return {number[]} - Claimed tiles, short when the land is small
+ * @return {number[]} - Claimed tiles
  */
 
 export const startTerritory = (
@@ -28,7 +28,7 @@ export const startTerritory = (
   const frontier: number[] = []
   const near = new Int32Array(NEIGHBOR_SLOTS)
 
-  // Candidate neighbours of a tile joined to the area
+  // Neighbour tiles joined to area
   const open = (tile: number): void => {
     const count = neighborsOf(tile, width, height, near)
     for (let slot = 0; slot < count; slot++) {
@@ -39,7 +39,7 @@ export const startTerritory = (
     }
   }
 
-  // Grow from the nearest tile outwards so the land is a round disc
+  // Grow from nearest tile outward
   const originX = origin % width
   const originY = Math.floor(origin / width)
   open(origin)
@@ -67,7 +67,7 @@ export const startTerritory = (
   return claimed
 }
 
-// Land tiles that can host a start
+// Land tiles that host a start
 const hostTiles = (terrain: Uint8Array, width: number, height: number): number[] => {
   const hosts: number[] = []
   const margin = 4
@@ -90,7 +90,7 @@ const spread = (candidates: number[], count: number, width: number, rng: SeededR
   const chosen = [candidates[Math.floor(rng() * candidates.length)]]
   const gap = candidates.map((tile) => distanceBetween(tile, chosen[0], width))
 
-  // Each pick is the tile farthest from all chosen
+  // Pick is tile farthest from chosen
   while (chosen.length < count) {
     let best = 0
     for (let index = 1; index < candidates.length; index++) if (gap[index] > gap[best]) best = index
@@ -104,13 +104,13 @@ const spread = (candidates: number[], count: number, width: number, rng: SeededR
 }
 
 /**
- * Fair start tiles, spread over the land
+ * Fair start tiles
  * @param {Uint8Array} terrain - Terrain ids
  * @param {number} width - Width
  * @param {number} height - Height
  * @param {number} count - Starts wanted
  * @param {SeededRng} rng - Random source
- * @return {number[]} - Start tiles, fewer when the land is too small
+ * @return {number[]} - Start tiles
  */
 
 export const pickStarts = (
@@ -123,7 +123,7 @@ export const pickStarts = (
   const { start } = CONCORDAT.map
   const hosts = hostTiles(terrain, width, height)
 
-  // Keep tiles whose land holds a full start
+  // Keep tiles with full start land
   const sample: number[] = []
   const step = Math.max(1, Math.floor(hosts.length / start.candidates))
   for (let index = Math.floor(rng() * step); index < hosts.length; index += step) {

@@ -1,8 +1,8 @@
-import { ConcordatSizes, ConcordatStyles } from '@/utils/constants/concordat'
-import type { ConcordatSizeName, ConcordatStyleName } from '@/utils/constants/concordat'
+import { ConcordatSizes, ConcordatStyles } from '@/utils/constants/games/concordat'
+import type { ConcordatSizeName, ConcordatStyleName } from '@/utils/constants/games/concordat'
 
 /**
- * View window on the world, in degrees
+ * View window on the world
  * @typedef {Object} ConcordatWindow
  */
 
@@ -31,7 +31,7 @@ export const CONCORDAT_WINDOWS: Record<ConcordatStyleName, ConcordatWindow> = {
 }
 
 /**
- * Mountain chain, points in lon/lat, reach and height in 0 to 1
+ * Mountain chain
  * @typedef {Object} ConcordatRange
  */
 
@@ -42,7 +42,7 @@ export interface ConcordatRange {
 }
 
 /**
- * Real ranges, they raise the relief around their line
+ * Real ranges
  * @type {ConcordatRange[]}
  */
 
@@ -262,7 +262,7 @@ export const CONCORDAT_RANGES: ConcordatRange[] = [
 ]
 
 /**
- * Climate patch, an ellipse that dries (negative) or waters (positive) the land
+ * Climate patch
  * @typedef {Object} ConcordatPatch
  */
 
@@ -319,7 +319,7 @@ export const concordatRegionArt = (style: ConcordatStyleName): string =>
   `/play/concordat/regions/${style}.svg`
 
 /**
- * Dots per side drawn for each map size
+ * Dots per side per map size
  * @type {Record<ConcordatSizeName, number>}
  */
 

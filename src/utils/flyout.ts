@@ -1,4 +1,4 @@
-// Width of a side menu in pixels
+// Side menu width in pixels
 export const FLYOUT_WIDTH = 256
 
 // Space left around it
@@ -8,7 +8,7 @@ const GAP = 8
 const FLYOUT_TOP_ROOM = 200
 
 /**
- * Where a side menu lands: right of its row, left if the right is short, else under the row
+ * Side menu placement rule
  * @param {DOMRect} row - Row it hangs from
  * @param {number} viewportWidth - Window width
  * @param {number} viewportHeight - Window height

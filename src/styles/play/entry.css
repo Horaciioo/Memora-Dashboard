@@ -1,4 +1,4 @@
-/* Arcade entry: square logo drops in block by block in steps, a bar fills, blocks pop away */
+/* Arcade logo drops in blocks */
 .play-entry {
   --px: min(2vw, 1.55vmin);
   position: fixed;
@@ -118,7 +118,7 @@
   }
 }
 
-/* Rail box: arcade bevel, scanlines, squares trailing the pointer */
+/* Rail box arcade bevel */
 .play-notice {
   background:
     radial-gradient(

@@ -1,6 +1,6 @@
 import { FunctionNames } from '@/declarations/reference/fixed'
 import { RECRUITMENT_FIELD_COPY } from '@/declarations/recruitment/copy'
-import type { ParticipationRole } from '@/types/members'
+import type { ParticipationRole } from '@/types/people/members'
 
 /**
  * Copy of the moderator surfaces
@@ -200,7 +200,7 @@ export const HANDLE_LOOKUP_COPY = {
 } as const
 
 /**
- * Labels of the parts played in a session
+ * Parts played in session
  * @type {Record<ParticipationRole, string>}
  */
 
@@ -212,7 +212,7 @@ export const PARTICIPATION_ROLE_COPY: Record<ParticipationRole, string> = {
 }
 
 /**
- * Tabs of the participation box, each shown to the holders of its functions
+ * Tabs of the participation box
  * @type {readonly ParticipationTab[]}
  */
 

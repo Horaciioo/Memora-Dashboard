@@ -1,21 +1,21 @@
 import type { Metadata } from 'next'
 
 import AppLink from '@/components/elements/navigation/AppLink'
-import { PlayFold } from '@/composites/play/mobile/PlayFold'
+import { PlayFold } from '@/composites/play/mobile/game/PlayFold'
 import { PlayPageTitle } from '@/composites/play/hub/PlayPageTitle'
 import { PlaySignal } from '@/composites/play/hub/notices/PlaySignal'
-import { PlayCareerPanels } from '@/composites/play/member/stats/PlayCareerPanels'
-import { PlayCareerHero } from '@/composites/play/member/stats/PlayCareerHero'
-import { PlayGamePicker } from '@/composites/play/member/stats/PlayGamePicker'
-import { PlayMastery } from '@/composites/play/member/stats/PlayMastery'
-import { PlayPinnedTrophies } from '@/composites/play/member/stats/PlayPinnedTrophies'
+import { PlayCareerPanels } from '@/composites/play/member/stats/career/PlayCareerPanels'
+import { PlayCareerHero } from '@/composites/play/member/stats/career/PlayCareerHero'
+import { PlayGamePicker } from '@/composites/play/member/stats/levels/PlayGamePicker'
+import { PlayMastery } from '@/composites/play/member/stats/levels/PlayMastery'
+import { PlayPinnedTrophies } from '@/composites/play/member/stats/trophies/PlayPinnedTrophies'
 import { readPlayProfile } from '@/core/services/play'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_HEAD_COPY, PLAY_HUB_COPY, playGameOfSlug } from '@/declarations/play'
-import { PLAY_TOPICS } from '@/declarations/play/topics'
+import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
 import { PLAY_HEAD, PLAY_PAGE } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: PLAY_HUB_COPY.statsTitle }
 
@@ -24,7 +24,7 @@ interface PlayStatsPageProps {
 }
 
 /**
- * Own progression, one ribbon and box per topic
+ * Own progression
  * @param {PlayStatsPageProps} props - Query with the game slug
  * @return {Promise<JSX.Element>} - Stats page
  */
@@ -34,7 +34,7 @@ export default async function PlayStatsPage({ searchParams }: PlayStatsPageProps
   const query = await searchParams
   const asked = typeof query.game === 'string' ? playGameOfSlug(query.game) : null
   const profile = await readPlayProfile(session.id)
-  // No game asked: every game together
+  // No game asked all games together
   const entry = profile.games.find((item) => item.game === asked)
   const game = entry ? asked : null
   const totals = entry ?? profile.global

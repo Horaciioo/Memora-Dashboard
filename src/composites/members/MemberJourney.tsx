@@ -2,9 +2,9 @@ import { Button } from '@/components/elements/actions/Button'
 import { Section } from '@/components/structures/page/Section'
 import { MEMBER_COPY } from '@/declarations/members/copy'
 import { STAGE_LIST } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
-import type { MemberSummary } from '@/types/members'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { MemberSummary } from '@/types/people/members'
 import { cn } from '@/utils/classnames'
 
 export interface MemberJourneyProps {
@@ -24,9 +24,7 @@ interface Stage {
 }
 
 /**
- * Journey of a moderator as two stages in the order they were lived through: the
- * application, the Academy follow-up. A stage they never went through
- * stays drawn as an empty dashed step, so the path always reads end to end
+ * Moderator journey two stages
  * @param {MemberSummary} summary - Row of the moderator
  * @param {(href: string) => void} onOpen - Navigates to a stage file
  * @param {Object} hrefs - Destination of each stage

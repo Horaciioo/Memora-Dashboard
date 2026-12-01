@@ -33,7 +33,7 @@ export const FILE_SIGNATURES: FileSignature[] = [
 export const BINARY_MIME_TYPE = 'application/octet-stream'
 
 /**
- * Read the real type of some bytes
+ * Real type of bytes
  * @param {Uint8Array<ArrayBufferLike>} data - Raw bytes
  * @return {string} - Detected type
  */

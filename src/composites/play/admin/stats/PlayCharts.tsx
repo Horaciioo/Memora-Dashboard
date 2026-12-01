@@ -5,10 +5,10 @@ import { cn } from '@/utils/classnames'
 
 export interface PlayChartProps {
   values: number[]
-  // Index under the pointer, none at rest
+  // Index under the pointer
   active: number | null
   onActive: (index: number | null) => void
-  // Name of each point, read by assistive technology
+  // Name of each point
   labels: string[]
 }
 
@@ -17,8 +17,8 @@ const WIDTH = 100
 const HEIGHT = 40
 
 /**
- * Column chart, the pointer lights one column and dims the others
- * @param {PlayChartProps} props - Values and scrubbing
+ * Column chart
+ * @param {PlayChartProps} props - Values & scrubbing
  * @return {JSX.Element}
  */
 
@@ -50,8 +50,8 @@ export const PlayBars = ({ values, active, onActive, labels }: PlayChartProps) =
 }
 
 /**
- * Area line chart, a dot follows the pointer
- * @param {PlayChartProps} props - Values and scrubbing
+ * Area line chart
+ * @param {PlayChartProps} props - Values & scrubbing
  * @return {JSX.Element}
  */
 

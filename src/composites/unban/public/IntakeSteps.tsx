@@ -1,11 +1,11 @@
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
-import { InlineMarkdown, Markdown } from '@/components/elements/display/Markdown'
+import { InlineMarkdown, Markdown } from '@/components/elements/display/text/Markdown'
 import { Toggle } from '@/components/elements/forms/inputs/Toggle'
 import { UNBAN_COPY, UNBAN_PUBLIC_COPY } from '@/declarations/unban/copy'
 import { ONBOARDING_STYLES, UNBAN_PUBLIC_STYLES, UNBAN_SHELL_STYLES } from '@/declarations/ui/variants'
-import type { FieldDefinition, FieldValue, FormValues } from '@/types/forms'
-import type { UnbanIdentityView } from '@/types/unban'
+import type { FieldDefinition, FieldValue, FormValues } from '@/types/content/forms'
+import type { UnbanIdentityView } from '@/types/live/unban'
 
 export interface IntakeIntroProps {
   intro?: string
@@ -13,7 +13,7 @@ export interface IntakeIntroProps {
 }
 
 /**
- * First step, the words of the team and the account the request is filed with
+ * First step
  * @param {string} [intro] - Text of the form
  * @param {UnbanIdentityView | null} identity - Account proven by Discord
  * @return {JSX.Element}
@@ -56,7 +56,7 @@ export interface IntakeReviewProps {
   goTo: (id: string) => void
 }
 
-// Text an answer shows, none when left blank
+// Text an answer shows
 const textOf = (field: FieldDefinition, value: FieldValue | undefined): string | null => {
   const labels = field.options
     ?.filter((option) => (Array.isArray(value) ? value : [value]).includes(option.value))
@@ -67,7 +67,7 @@ const textOf = (field: FieldDefinition, value: FieldValue | undefined): string |
 }
 
 /**
- * Last step, everything the person typed, a way back to each part, the confirmation
+ * Last step
  * @param {IntakeReviewProps} props - Component props
  * @return {JSX.Element}
  */

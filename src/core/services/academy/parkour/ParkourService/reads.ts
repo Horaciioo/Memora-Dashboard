@@ -1,6 +1,6 @@
 import 'server-only'
-import { livesBeforeReview, resolvePhase } from '@/core/lib/academy/parkour'
-import type { ParkourPhase } from '@/core/lib/academy/parkour'
+import { livesBeforeReview, resolvePhase } from '@/core/lib/academy/journey/parkour'
+import type { ParkourPhase } from '@/core/lib/academy/journey/parkour'
 import { prisma } from '@/core/lib/db'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import {
@@ -9,13 +9,13 @@ import {
   toParkourSession,
 } from '@/core/services/academy/parkour/phases'
 import { ROUTES } from '@/declarations/navigation'
-import type { ParkourView } from '@/types/academy'
+import type { ParkourView } from '@/types/training/parkour'
 import {
   AcademyJuniorStatuses,
   AcademySessionStatuses,
   AcademyStages,
-} from '@/utils/constants/hierarchy'
-import type { AcademyStageName } from '@/utils/constants/hierarchy'
+} from '@/utils/constants/training/academy'
+import type { AcademyStageName } from '@/utils/constants/access/hierarchy'
 import type { Prisma } from '@prisma/client'
 import {
   PARKOUR_SHAPE,
@@ -24,7 +24,7 @@ import {
 } from '@/core/services/academy/parkour/ParkourService/shared'
 
 /**
- * Read where a junior stands on the parkour
+ * Read junior parkour position
  * @param {string} juniorId - Junior identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<ParkourView>} - Parkour view
@@ -90,7 +90,7 @@ export interface ParkourStanding {
 }
 
 /**
- * Phase of every running junior matching a filter
+ * Running junior phases by filter
  * @param {Prisma.AcademyJuniorWhereInput} where - Juniors concerned
  * @return {Promise<ParkourStanding[]>} - Standings
  */

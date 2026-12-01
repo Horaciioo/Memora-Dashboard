@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = { title: WELCOME_COPY.title }
 
 /**
- * Page of the single link a Responsable generated
+ * Single link page of a responsable
  * @param {Object} context - Route context
  * @param {Promise<{ token: string }>} context.params - Dynamic segments
  * @param {Promise<Record<string, string | string[] | undefined>>} context.searchParams - Query

@@ -8,14 +8,14 @@ import {
   SANCTION_GRAVITY_REGISTRY,
 } from '@/declarations/sanctions/registries'
 import { OFFENSE_SHEET } from '@/declarations/ui/variants'
-import type { LiveconLevelView } from '@/types/livecon'
+import type { LiveconLevelView } from '@/types/live/livecon'
 import type {
   SanctionMeasureView,
   SanctionOffenseDetail,
   SanctionRungInput,
-} from '@/types/sanctions'
-import { SanctionGravities } from '@/utils/constants/moderation'
-import type { SanctionGravityName } from '@/utils/constants/moderation'
+} from '@/types/live/sanctions'
+import { SanctionGravities } from '@/utils/constants/live/moderation'
+import type { SanctionGravityName } from '@/utils/constants/live/moderation'
 
 export interface OffenseLadderTabProps {
   offense: SanctionOffenseDetail
@@ -33,7 +33,7 @@ export interface OffenseLadderTabProps {
 
 /**
  * Ladder of the level in force
- * @param {OffenseLadderTabProps} props - Offence and handlers
+ * @param {OffenseLadderTabProps} props - Offence & handlers
  * @return {JSX.Element}
  */
 

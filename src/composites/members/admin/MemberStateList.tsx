@@ -1,7 +1,7 @@
 import { MEMBER_ADMIN_COPY } from '@/declarations/members/admin'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MEMBER_ADMIN } from '@/declarations/ui/variants'
-import type { MemberAdminState } from '@/types/members'
+import type { MemberAdminState } from '@/types/people/members'
 import { cn } from '@/utils/classnames'
 import { formatDay } from '@/utils/format/time/dates'
 
@@ -15,7 +15,7 @@ interface StateLine {
   key: string
   tone: StateTone
   icon: keyof typeof ICONS
-  // Before, emphasis, after
+  // Before
   words: readonly [string, string, string]
   date?: string
 }

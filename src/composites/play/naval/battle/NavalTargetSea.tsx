@@ -27,7 +27,7 @@ export interface NavalTargetSeaProps {
 }
 
 /**
- * Sea shown: the enemy's with the aim zone lit, or the viewer's own when attacked
+ * Enemy sea with aim zone
  * @param {NavalTargetSeaProps} props - Sea aimed at
  * @return {JSX.Element}
  */

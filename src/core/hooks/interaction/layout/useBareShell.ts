@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 import { useRailSlot } from '@/managers/front-end/RailSlotManager'
 
 /**
- * Take the sidebar away and go dark while a page is open
+ * Take sidebar away while page open
  * @param {boolean} isActive - The page wants no sidebar
  * @return {void}
  */
@@ -17,7 +17,7 @@ export const useBareShell = (isActive: boolean): void => {
     if (!isActive) return
 
     const { style } = document.body
-    // Restored, not removed: the layout set it inline and React won't set it again
+    // Restored
     const previous = style.getPropertyValue('--shell-sidebar-w')
     style.setProperty('--shell-sidebar-w', '0px')
     const release = claimBare()

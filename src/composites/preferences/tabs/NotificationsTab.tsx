@@ -2,15 +2,15 @@
 
 import { PushPreferences } from '@/composites/preferences/push/PushPreferences'
 import { PREFERENCE_STYLES } from '@/declarations/ui/variants'
-import type { PushSettingsView } from '@/types/push'
+import type { PushSettingsView } from '@/types/system/push'
 
 export interface NotificationsTabProps {
   push: { publicKey: string | null; settings: PushSettingsView }
 }
 
 /**
- * Notifications: this device, families, subscribed browsers
- * @param {Object} push - Server key and push settings
+ * Notifications device & browsers
+ * @param {Object} push - Server key & push settings
  * @return {JSX.Element}
  */
 

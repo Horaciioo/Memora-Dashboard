@@ -4,13 +4,13 @@ import { useEffect, useState } from 'react'
 
 import { apiGet } from '@/core/lib/api/client'
 import { NEXUS_PATHS } from '@/declarations/nexus/paths'
-import type { RegistryView } from '@/types/nexus'
+import type { RegistryView } from '@/types/system/nexus'
 
 // Nothing known while locked
 const EMPTY: RegistryView = { commands: [], values: {} }
 
 /**
- * Commands the console knows, read after unlock only
+ * Commands the console knows
  * @param {boolean} isUnlocked - Console is unlocked
  * @return {RegistryView} - Listing
  */

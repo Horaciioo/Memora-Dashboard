@@ -32,7 +32,7 @@ import { readPaint, seatColor } from '@/composites/play/golf/scene/decor/paint'
 import type { GolfRig } from '@/composites/play/golf/scene/camera/rig'
 import type { GolfFace } from '@/composites/play/golf/types'
 import { activePowers, courseAt, floorHeight } from '@/core/lib/play/golf'
-import { useGolfPrefsStore } from '@/core/store/play/golfPrefs'
+import { useGolfPrefsStore } from '@/core/store/play/games/golfPrefs'
 import type {
   GolfBoardState,
   GolfHazard,
@@ -43,13 +43,13 @@ import type {
 } from '@/core/lib/play/golf'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import type { GolfThemeName } from '@/declarations/play/golf/themes'
+import type { GolfThemeName } from '@/declarations/play/golf/look/themes'
 import { GOLF_SCENE_UI } from '@/declarations/ui/variants'
-import { GolfPowers } from '@/utils/constants/play'
+import { GolfPowers } from '@/utils/constants/games/golf'
 
 const { camera, physics, render } = GOLF_SETTINGS
 
-// Ice power laid, if any
+// Ice power laid
 const iceOf = (hazards: GolfHazard[]): GolfHazard | null =>
   hazards.find((hazard) => hazard.power === GolfPowers.Ice) ?? null
 const { light, fog } = GOLF_SCENE
@@ -57,14 +57,14 @@ const { light, fog } = GOLF_SCENE
 // Hole outside any map
 const ORIGIN: GolfPoint = [0, 0]
 
-// Wait before a canvas with no frame is redrawn, and how many times
+// Wait before redrawing empty canvas
 const BLANK_CHECK_MS = 2500
 const BLANK_RETRIES = 3
 
 export interface GolfSceneProps {
   board: GolfBoardState
   hole: GolfHole
-  // Holes of the map, the played one at mapIndex
+  // Holes of the map
   mapHoles: GolfHoleLayout[]
   mapIndex: number
   mapKey: string
@@ -75,9 +75,9 @@ export interface GolfSceneProps {
   focusId: string | null
   motionRef: RefObject<GolfMotion>
   rigRef: RefObject<GolfRig>
-  // Hole open, own ball still to play
+  // Hole open
   canShoot: boolean
-  // Power being placed, its reach
+  // Power being placed
   placeRadius: number | null
   // Teleporter square half side
   placeSquare: number | null
@@ -88,14 +88,14 @@ export interface GolfSceneProps {
   onPlace: (x: number, z: number) => void
   onCancel: () => void
   onOverview: () => void
-  // Admin free view: hitboxes and the ground spot looked at
+  // Admin free view hitboxes
   isInspecting?: boolean
   onProbe?: (spot: [number, number] | null) => void
 }
 
 /**
  * The course in 3D
- * @param {GolfSceneProps} props - Board and handlers
+ * @param {GolfSceneProps} props - Board & handlers
  * @return {JSX.Element}
  */
 
@@ -132,9 +132,9 @@ const GolfScene = ({
   )
   const { showPlayers, hasMist, hasSpecks, isLight } = useGolfPrefsStore()
   const isLite = isSlow || isLight
-  // Frame rate too low, drawn at fewer pixels
+  // Frame rate too low
   const [isStruggling, setStruggling] = useState(false)
-  // Bumped to draw a fresh canvas after a lost graphics context
+  // Bumped to redraw canvas after loss
   const [epoch, setEpoch] = useState(0)
   const retries = useRef(0)
   const lawn = useRef<Group>(null)
@@ -150,7 +150,7 @@ const GolfScene = ({
   const origin = courseMap(mapHoles)[mapIndex] ?? ORIGIN
   const neighbours = useMemo(() => neighboursOf(mapHoles, mapIndex), [mapHoles, mapIndex])
   const taken = useMemo(() => takenRects(neighbours), [neighbours])
-  // Tee of the next hole when it stands on this map
+  // Next hole tee when on map
   const nextTee = useMemo(() => {
     const isSameMap =
       board.hole + 1 < board.holes && courseAt(board.settings, board.hole + 1) === mapKey
@@ -165,7 +165,7 @@ const GolfScene = ({
   const myColor = useMemo(() => seatColor(seatOf(viewerId)), [seatOf, viewerId])
   const myPowers = () => activePowers(me?.effects ?? [], serverNow())
   const myId = me ? viewerId : null
-  // Hole open and the own ball at rest
+  // Hole open & own ball rest
   const canShootNow = () =>
     canShoot &&
     Boolean(me) &&
@@ -176,12 +176,12 @@ const GolfScene = ({
     <Canvas
       key={`${isLite}-${epoch}`}
       onCreated={({ gl }) => {
-        // Lost context stays blank, so redraw on a new canvas
+        // Lost context stays blank
         gl.domElement.addEventListener('webglcontextlost', (event) => {
           event.preventDefault()
           setEpoch((value) => value + 1)
         })
-        // A canvas that never drew a frame is redrawn, a few times at most
+        // Canvas never drawn is redrawn
         window.setTimeout(() => {
           const isBlank = gl.info.render.frame === 0 || gl.getContext().isContextLost()
           if (isBlank && retries.current < BLANK_RETRIES) {

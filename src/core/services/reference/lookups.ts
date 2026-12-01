@@ -4,11 +4,11 @@ import { cache } from 'react'
 
 import { prisma } from '@/core/lib/db'
 import { ADMINISTRATION_ROLES } from '@/declarations/access/roles'
-import { GONE_MEMBER_STATUSES } from '@/utils/constants/hierarchy'
+import { GONE_MEMBER_STATUSES } from '@/utils/constants/access/hierarchy'
 import type { Account, Division, JobFunction, Priority, Youtuber } from '@prisma/client'
 
 /**
- * Read the functions a member can be given
+ * Read functions member can get
  * @return {Promise<JobFunction[]>} - Active functions
  */
 
@@ -17,7 +17,7 @@ export const activeFunctions = cache(async (): Promise<JobFunction[]> =>
 )
 
 /**
- * Read the creators still being worked for
+ * Read creators still worked for
  * @return {Promise<Youtuber[]>} - Active creators
  */
 
@@ -27,7 +27,7 @@ export const activeYoutubers = cache(async (): Promise<Youtuber[]> =>
 
 /**
  * Read encadrement accounts
- * @return {Promise<Account[]>} - Responsables and admins
+ * @return {Promise<Account[]>} - Responsables & admins
  */
 
 export const encadrementAccounts = cache(async (): Promise<Account[]> =>

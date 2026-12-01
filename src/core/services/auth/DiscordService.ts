@@ -50,7 +50,7 @@ export interface DiscordIdentity {
 }
 
 /**
- * Read the credentials or refuse to start the flow
+ * Read credentials or refuse start
  * @return {{ clientId: string, clientSecret: string, redirectUri: string }} - Credentials
  */
 
@@ -74,7 +74,7 @@ export interface FlowOptions {
 }
 
 /**
- * Build the screen a member is sent to
+ * Build screen for member
  * @param {string} state - Anti-forgery token
  * @param {string} codeVerifier - Proof key secret
  * @param {FlowOptions} [options] - Flow variation
@@ -119,7 +119,7 @@ interface TokenPayload {
 }
 
 /**
- * Read a token response or refuse the sign-in
+ * Token response or refused sign-in
  * @param {Response} response - Discord answer
  * @return {Promise<DiscordGrant>} - Grant
  */
@@ -143,7 +143,7 @@ const readGrant = async (response: Response): Promise<DiscordGrant> => {
 }
 
 /**
- * Trade an authorization code for a grant
+ * Trade authorization code for grant
  * @param {string} code - Authorization code
  * @param {string} codeVerifier - Proof key secret
  * @param {string} [callback] - Callback used to ask
@@ -215,7 +215,7 @@ export const readDiscordUser = async (accessToken: string): Promise<DiscordIdent
   const payload = (await response.json()) as Record<string, unknown>
   const id = typeof payload.id === 'string' ? payload.id : ''
 
-  // A malformed identifier never reaches an account lookup
+  // Malformed identifier never looked up
   if (!isDiscordId(id)) throw notAuthenticated(SIGN_IN_ERRORS.Refused)
 
   return {
@@ -259,7 +259,7 @@ export const readAccessToken = async (accountId: string): Promise<string | null>
   const stored = await prisma.discordToken.findUnique({ where: { accountId } })
   if (!stored) return null
 
-  // A live token is handed back as it is
+  // Live token handed back as is
   if (stored.expiresAt > new Date()) return decryptSecret(stored.accessToken)
 
   const refreshToken = decryptSecret(stored.refreshToken)

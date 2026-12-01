@@ -19,7 +19,7 @@ const { physics } = GOLF_SETTINGS
 const MAX_SUBSTEPS = 16
 
 /**
- * Substeps keeping each move under half a radius
+ * Substeps keep move under half radius
  * @param {GolfBody[]} moving - Moving bodies
  * @param {number} dt - Step seconds
  * @return {number} - Substeps
@@ -33,13 +33,13 @@ const substepsOf = (moving: GolfBody[], dt: number): number => {
 }
 
 /**
- * Write every body's spot on the frame track
+ * Write body spots on frame track
  * @param {GolfWorld} world - Simulation
  * @return {void}
  */
 
 const record = (world: GolfWorld): void => {
-  // A probe only needs where balls end
+  // Probe needs only where balls end
   if (world.input.isProbe) return
   for (const body of world.bodies) body.path.push(...pathPoint(body.x, body.y, body.z))
   world.frames += 1
@@ -64,7 +64,7 @@ const advance = (world: GolfWorld, step: number): void => {
   const moving = world.bodies.filter((body) => body.isMoving)
   for (const body of moving) pushBody(body, context, dt)
 
-  // Small moves, contacts after each
+  // Small moves
   const substeps = substepsOf(moving, dt)
   for (let index = 0; index < substeps; index += 1) {
     for (const body of world.bodies) {
@@ -112,7 +112,7 @@ const outcomesOf = (world: GolfWorld): GolfShotResult['outcomes'] =>
   )
 
 /**
- * Balls already rolling carry on, a replay
+ * Balls already rolling carry on
  * @param {GolfWorld} world - Simulation
  * @return {void}
  */
@@ -139,7 +139,7 @@ const carryOn = (world: GolfWorld): void => {
 /**
  * Play one stroke to the end
  * @param {GolfShotInput} input - Shot
- * @return {GolfShotResult} - Tracks and outcomes
+ * @return {GolfShotResult} - Tracks & outcomes
  */
 
 export const simulateShot = (input: GolfShotInput): GolfShotResult => {
@@ -150,7 +150,7 @@ export const simulateShot = (input: GolfShotInput): GolfShotResult => {
   carryOn(world)
   const shooter = world.bodies.find((body) => body.id === input.shooterId)
   if (shooter) {
-    // Stroke speed, angle zero toward +z
+    // Stroke speed
     const speed = shotSpeed(input.power, shooter.powerScale)
     shooter.vx = Math.sin(input.angle) * speed
     shooter.vz = Math.cos(input.angle) * speed

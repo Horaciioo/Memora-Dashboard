@@ -1,4 +1,4 @@
-// Sound folder, credits in CREDITS.md
+// Sound folder
 const LUDO = '/play/sons/ludo'
 
 /**
@@ -24,7 +24,7 @@ export const LUDO_SOUNDS = {
 export type LudoSoundName = keyof typeof LUDO_SOUNDS
 
 /**
- * Takes of a sound heard often, one drawn each time
+ * Takes of a sound heard often
  * @type {Record<string, readonly string[]>}
  */
 
@@ -36,7 +36,7 @@ export const LUDO_TAKES = {
 export type LudoTakeName = keyof typeof LUDO_TAKES
 
 /**
- * Sound levels, zero to one
+ * Sound levels
  * @type {Record<string, number>}
  */
 

@@ -1,5 +1,5 @@
 import { MODVIEW_VERB } from '@/declarations/ui/variants'
-import type { ModActTone } from '@/types/modview'
+import type { ModActTone } from '@/types/live/actions'
 
 export interface ActSentenceProps {
   text: string

@@ -5,20 +5,20 @@ import { PlayPrefRow } from '@/composites/play/prefs/PlayPrefRow'
 import { usePlayPrefsStore } from '@/core/store/play/playPrefs'
 import { PLAY_PREFS, PLAY_PREFS_COPY, playPrefId, playPrefInitial } from '@/declarations/play/prefs'
 import { PLAY_HUD } from '@/declarations/ui/variants'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlayPrefSwitchesProps {
-  // None: the HUD switch alone
+  // None means HUD switch alone
   game?: PlayGameName
-  // Rows for the HUD card, sections for the settings sheets
+  // Rows for the HUD card
   isHud?: boolean
   // Leaves out the HUD switch
   hasHudSwitch?: boolean
 }
 
 /**
- * HUD switch then the switches of one game
- * @param {PlayPrefSwitchesProps} props - Game and layout
+ * HUD switch then game switches
+ * @param {PlayPrefSwitchesProps} props - Game & layout
  * @return {JSX.Element}
  */
 

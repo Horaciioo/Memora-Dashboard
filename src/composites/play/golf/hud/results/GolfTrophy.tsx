@@ -1,6 +1,6 @@
 import { useId } from 'react'
 
-import { GOLF_TROPHY_STARS } from '@/declarations/play/golf/ornament'
+import { GOLF_TROPHY_STARS } from '@/declarations/play/golf/look/ornament'
 import { GOLF_SCORECARD } from '@/declarations/ui/variants'
 
 const CUP = 'M16 9H48V24C48 34 41 41 32 41C23 41 16 34 16 24Z'
@@ -14,7 +14,7 @@ const paint = (token: string) => ({ stopColor: `var(--play-golf-gold-${token})` 
 /**
  * Gold trophy gleaming
  * @param {Object} props - Trophy
- * @param {string} [props.className] - Placement, over the scorecard by default
+ * @param {string} [props.className] - Placement
  * @return {JSX.Element}
  */
 
@@ -44,7 +44,7 @@ export const GolfTrophy = ({ className = GOLF_SCORECARD.trophy }: { className?: 
         <path d={HANDLE_LEFT} />
         <path d={HANDLE_RIGHT} />
       </g>
-      {/* Stem and base */}
+      {/* Stem & base */}
       <g fill={`url(#${body})`}>
         <rect x="28" y="40" width="8" height="9" />
         <rect x="22" y="48" width="20" height="6" rx="1" />

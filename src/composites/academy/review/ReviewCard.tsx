@@ -1,16 +1,16 @@
 'use client'
 
-import { Byline } from '@/components/elements/display/Byline'
-import { Dotted } from '@/components/elements/display/Dotted'
+import { Byline } from '@/components/elements/display/avatars/Byline'
+import { Dotted } from '@/components/elements/display/text/Dotted'
 import { Button } from '@/components/elements/actions/Button'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { Status } from '@/components/elements/display/Status'
 import { EditableDetailGrid } from '@/components/structures/inline/EditableDetailGrid'
 import type { EditableEntry } from '@/components/structures/inline/EditableDetailGrid'
 import { DecisionPanel } from '@/composites/academy/review/DecisionPanel'
 import { useJuniorState } from '@/composites/academy/junior/JuniorFileContext'
 import { useRecordFile } from '@/core/hooks/data/work/useRecordFile'
-import { advicesFor } from '@/core/lib/academy/parkour'
+import { advicesFor } from '@/core/lib/academy/journey/parkour'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import {
   ACADEMY_COPY,
@@ -27,8 +27,8 @@ import {
 import { REVIEW_CARD } from '@/declarations/ui/variants'
 import { ACTION_COPY } from '@/declarations/ui/copy'
 import { useMenu } from '@/managers/front-end'
-import type { AcademyReviewView } from '@/types/academy'
-import { AcademyStages, ReviewAdvices, ReviewStatuses } from '@/utils/constants/hierarchy'
+import type { AcademyReviewView } from '@/types/training/academy'
+import { AcademyStages, ReviewAdvices, ReviewStatuses } from '@/utils/constants/training/academy'
 import { formatDay } from '@/utils/format/time/dates'
 
 export interface ReviewCardProps {
@@ -36,7 +36,7 @@ export interface ReviewCardProps {
 }
 
 /**
- * One voice check-in: every value is written in place while it is a draft
+ * Voice check-in draft values
  * @param {AcademyReviewView} review - Check-in rendered
  * @return {JSX.Element}
  */

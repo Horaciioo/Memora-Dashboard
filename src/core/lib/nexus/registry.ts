@@ -13,7 +13,7 @@ export interface ResolvedCommand {
 }
 
 /**
- * What the owner's screen may know of a command
+ * What owner screen knows of command
  * @typedef {Object} CommandProjection
  * @property {string} id - Name
  * @property {string} syntax - Usage
@@ -37,7 +37,7 @@ export interface CommandProjection {
 }
 
 /**
- * Checks a variable segment against the inventory
+ * Check variable segment in inventory
  * @type {Record<string, (value: string) => boolean>}
  */
 
@@ -60,12 +60,12 @@ export interface CommandRegistry {
 // Variable segment such as <entity>
 const VARIABLE = /^<([a-zA-Z]+)>$/
 
-// Two segments that could match the same text
+// Two segments matching same text
 const overlaps = (left: string, right: string): boolean =>
   left === right || VARIABLE.test(left) || VARIABLE.test(right)
 
 /**
- * Refuse a declaration that breaks the rules
+ * Refuse declaration breaking rules
  * @param {NexusCommand[]} commands - Declared commands
  * @param {string[]} handlers - Keys of the available handlers
  * @return {void} - Throws on the first problem
@@ -75,7 +75,7 @@ const assertValid = (commands: NexusCommand[], handlers: string[]): void => {
   commands.forEach((command, index) => {
     if (!handlers.includes(command.handler)) throw new Error(`${command.id}: no handler`)
 
-    // A change always leaves a full trace and asks twice
+    // Change always leaves full trace
     const changes = command.level === 'write' || command.level === 'dangerous'
     if (changes && (command.audit !== 'full' || command.confirm === 'none')) {
       throw new Error(`${command.id}: a change needs a full audit and a confirmation`)
@@ -92,7 +92,7 @@ const assertValid = (commands: NexusCommand[], handlers: string[]): void => {
 }
 
 /**
- * Load commands, a broken declaration stops the loading
+ * Load commands
  * @param {NexusCommand[]} commands - Declared commands
  * @param {string[]} handlers - Keys of the available handlers
  * @param {VariableCheckers} checkers - Variable segment checks

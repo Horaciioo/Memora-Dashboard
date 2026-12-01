@@ -2,7 +2,7 @@ import { Donut } from '@/components/structures/charts/Donut'
 import { RankBars } from '@/components/structures/charts/RankBars'
 import { Section } from '@/components/structures/page/Section'
 import type { LiveInsights } from '@/core/lib/lives/insights'
-import type { LiveReport } from '@/core/lib/lives/report'
+import type { LiveReport } from '@/core/lib/lives/reports/report'
 import { BILAN_COPY } from '@/declarations/lives/bilan'
 import { MODERATION_KINDS } from '@/declarations/lives/moderation'
 import { REPORT_GROUPS, REPORT_GROUP_META } from '@/declarations/lives/reportGroups'
@@ -11,15 +11,15 @@ import { CHART } from '@/declarations/ui/variants'
 export interface BilanBreakdownProps {
   insights: LiveInsights
   byKind: LiveReport['byKind']
-  // Viewer pseudonyms and reasons stay with the team
+  // Pseudonyms & reasons stay internal
   withDetail: boolean
 }
 
 /**
- * Where the gestures went: families, origin, reasons, repeat offenders
+ * Gestures families & reasons
  * @param {LiveInsights} insights - Insights
  * @param {LiveReport['byKind']} byKind - Gestures per kind
- * @param {boolean} withDetail - Reasons and pseudonyms shown
+ * @param {boolean} withDetail - Reasons & pseudonyms shown
  * @return {JSX.Element}
  */
 

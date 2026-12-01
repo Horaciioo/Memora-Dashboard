@@ -2,14 +2,14 @@ import 'server-only'
 
 import { readModels } from '@/core/lib/nexus/schema'
 import { ENTITY_INVENTORY, GAME_INVENTORY, SERVICE_INVENTORY } from '@/declarations/nexus/inventory'
-import { JOB_REGISTRY } from '@/declarations/system/jobs'
-import { PlayGames } from '@/utils/constants/play'
+import { JOB_REGISTRY } from '@/declarations/system/infrastructure/jobs'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * Counters and gaps of the inventory
+ * Counters & gaps of the inventory
  * @typedef {Object} InventoryReport
  * @property {Record<string, number>} counts - Items per family
- * @property {string[]} unranged - Items found in the code but not ranged
+ * @property {string[]} unranged - Items in code not ranged
  * @property {string[]} stale - Entries pointing at nothing
  */
 
@@ -21,7 +21,7 @@ export interface InventoryReport {
 
 /**
  * Compare the inventory with the code
- * @return {InventoryReport} - Counters and gaps
+ * @return {InventoryReport} - Counters & gaps
  */
 
 export const buildInventoryReport = (): InventoryReport => {

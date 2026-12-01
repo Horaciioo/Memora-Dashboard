@@ -1,13 +1,13 @@
 'use client'
 
-import { Avatar } from '@/components/elements/display/Avatar'
-import { Dotted } from '@/components/elements/display/Dotted'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
+import { Dotted } from '@/components/elements/display/text/Dotted'
 import Link from '@/components/elements/navigation/AppLink'
 import { useState } from 'react'
 
 import { Pagination } from '@/components/elements/navigation/Pagination'
 import { Section } from '@/components/structures/page/Section'
-import { LiveRemovalDialog, RemovableLive } from '@/composites/lives/RemovableLive'
+import { LiveRemovalDialog, RemovableLive } from '@/composites/lives/board/RemovableLive'
 import { GestureFields, GestureItem } from '@/composites/lives/EditableGesture'
 import { InlineText } from '@/components/structures/inline/InlineText'
 import { useLiveData } from '@/core/hooks/data/lives/useLiveData'
@@ -23,11 +23,16 @@ import {
   MODERATION_KINDS,
 } from '@/declarations/lives/moderation'
 import { ROUTES } from '@/declarations/navigation'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { LIVE_REPORT, MEMBER_MODERATION } from '@/declarations/ui/variants'
-import type { MemberModerationView as View } from '@/types/lives'
+import type { MemberModerationView as View } from '@/types/live/moderation'
 import { formatDay } from '@/utils/format/time/dates'
-import { formatClock, formatDuration, formatExactSpan, formatSpan } from '@/utils/format/modview'
+import {
+  formatClock,
+  formatDuration,
+  formatExactSpan,
+  formatSpan,
+} from '@/utils/format/domains/modview'
 
 // Words around the time
 const [TIME_BEFORE, TIME_AFTER] = MEMBER_MODERATION_COPY.activeTime.split('{time}')
@@ -43,10 +48,10 @@ export interface MemberModerationViewProps {
 }
 
 /**
- * Moderation of one member: time spent, then live by live, the detail on click
+ * Member moderation time per live
  * @param {View | null} view - History
  * @param {boolean} canOpenReports - Report links shown
- * @param {boolean} canDelete - Lives erased and their data corrected
+ * @param {boolean} canDelete - Lives erased & their data corrected
  * @param {string} accountId - Member
  * @return {JSX.Element}
  */

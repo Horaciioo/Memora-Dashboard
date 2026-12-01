@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { PageBanner } from '@/components/structures/page/PageBanner'
+import { PageBanner } from '@/components/structures/page/banner/PageBanner'
 import { BreadcrumbLabel } from '@/components/tools/BreadcrumbLabel'
-import { ProjectFileTabs } from '@/composites/work/ProjectFileTabs'
-import { readRecordActivity } from '@/core/services/system/ActivityService'
+import { ProjectFileTabs } from '@/composites/work/projects/ProjectFileTabs'
+import { readRecordActivity } from '@/core/services/system/activity/ActivityService'
 import { meetingFields } from '@/core/services/work/MeetingService'
 import {
   communicationFields,
@@ -19,12 +19,12 @@ import { MentionMarks } from '@/composites/notifications/MentionMarks'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
 import { PROJECT_COPY } from '@/declarations/work/copy'
-import { Permissions } from '@/utils/constants/permissions'
-import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/workflow'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/organisation/workflow'
 import { workFileMetadata } from '@/core/wrappers/workFileMetadata'
 
 /**
- * Name the browser tab after the project
+ * Name browser tab after project
  * @param {Object} context - Route context
  * @param {Promise<{ id: string }>} context.params - Dynamic segments
  * @return {Promise<Metadata>} - Page metadata

@@ -14,11 +14,11 @@ import { GOLF_POWERS } from '@/declarations/play/golf/powers'
 import { GOLF_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Most dots drawn for shots or lives
+// Most dots for shots or lives
 const MAX_DOTS = 5
 
 /**
- * Share of time left, null without a known length
+ * Share of time left
  * @param {GolfActiveEntry} entry - Entry
  * @param {number} now - Server ms
  * @return {number | null} - Zero to one
@@ -31,7 +31,7 @@ const leftOf = (entry: GolfActiveEntry, now: number): number | null =>
 
 /**
  * One power acting
- * @param {Object} props - Entry and caster
+ * @param {Object} props - Entry & caster
  * @return {JSX.Element}
  */
 
@@ -98,8 +98,8 @@ const ActiveItem = ({
 }
 
 /**
- * Powers acting on the viewer's ball and on the map, caster photo on each
- * @param {Object} props - Board and players
+ * Powers on ball & map
+ * @param {Object} props - Board & players
  * @param {GolfBoardState} props.board - Board
  * @param {GolfFace[]} props.faces - Players
  * @param {string} props.viewerId - Own or watched ball

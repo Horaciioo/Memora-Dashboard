@@ -1,10 +1,10 @@
-/* Memora Play palette, outside the Memora pink */
+/* Play palette outside Memora pink */
 :root {
   --play-baccalaureat: #3b6fd8;
   --play-baccalaureat-deep: #1c3b8f;
   --play-baccalaureat-glow: #8fb4ff;
   --play-baccalaureat-ink: #14275f;
-  /* Seyès exam sheet: paper, rulings, red margin */
+  /* Seyès exam sheet paper */
   --bac-paper: #fbf8ef;
   --bac-rule: #c9d8f2;
   --bac-rule-strong: #9bb3e6;
@@ -12,7 +12,7 @@
   --play-golf: #3f9d5c;
   --play-golf-deep: #1d5b33;
   --play-golf-glow: #a6e8a0;
-  /* Links at sunset: sky, dune layers, tracer */
+  /* Sunset links sky & dunes */
   --golf-dusk-top: #2b2350;
   --golf-dusk-mid: #b85a6a;
   --golf-dusk-low: #f6a65a;
@@ -22,7 +22,7 @@
   --golf-dune-near: #2c2847;
   --golf-dune-front: #17162a;
   --golf-tracer: #fff3c4;
-  /* Golf courses, read by the 3D scene */
+  /* Golf courses for 3D scene */
   --play-golf-randomtown-turf: #ff9a3d;
   --play-golf-randomtown-speck: #1fb8b0;
   --play-golf-randomtown-side: #159c96;
@@ -122,7 +122,7 @@
   --play-golf-candy-wall: #fff6fb;
   --play-golf-candy-orb: #ffe0ee;
   --play-golf-candy-orb-deep: #e0407a;
-  /* Golf themes, one ground per world */
+  /* Golf grounds one per world */
   --play-golf-trunk: #8a5a3b;
   --play-golf-cloud: #ffffff;
   --play-golf-block: #e6d7c3;
@@ -168,7 +168,7 @@
   --play-golf-gold-deep: #c98a14;
   --play-golf-gold-rim: #8a5a0a;
   --play-golf-gold-shine: #fffbe0;
-  /* Bonus green, malus red */
+  /* Bonus green malus red */
   --play-golf-hud: #d65fc4;
   --play-golf-hud-light: #ec8fdd;
   --play-golf-hud-deep: #a53b96;
@@ -179,7 +179,7 @@
   --play-golf-hud-shadow: #5fd3e3;
   --play-golf-bonus: #46a758;
   --play-golf-malus: #e5484d;
-  /* One colour per power orb, cool for bonus and warm for malus */
+  /* Power orbs cool bonus warm malus */
   --play-power-antiCollision: #3d8bff;
   --play-power-bumper: #14b8a6;
   --play-power-ghost: #8f9dfa;
@@ -199,7 +199,7 @@
   --play-power-twist: #e2427a;
   --play-power-mirror: #7f8da6;
   --play-power-blind: #4a3f5c;
-  /* Score card, Putt Party violet with its lavender rows */
+  /* Score card in Putt violet */
   --play-golf-card: #3b2266;
   --play-golf-card-log: rgb(8 6 20 / 0.62);
   --play-golf-card-faint: rgb(255 255 255 / 0.6);
@@ -216,14 +216,14 @@
   --play-bomb-deep: #7a2a12;
   --play-bomb-red: #e5251f;
   --play-bomb-glow: #ffd08a;
-  /* The drawn bomb: iron shell, brass cap, cord, spark */
+  /* Drawn bomb iron shell & brass */
   --play-bomb-shell: #2a2236;
   --play-bomb-shell-deep: #07050c;
   --play-bomb-shine: rgb(255 255 255 / 0.4);
   --play-bomb-cap: #6d6578;
   --play-bomb-cap-deep: #34303d;
   --play-bomb-cord: #d8b77a;
-  /* Screen-print poster: black stock, two inks */
+  /* Screen-print poster two inks */
   --play-bomb-stock: #171010;
   --play-bomb-cream: #f4e4c4;
   --play-suspens: #a8702f;
@@ -231,7 +231,7 @@
   --play-suspens-glow: #f5e1c4;
   --play-suspens-night: #1a0f06;
   --play-suspens-dusk: #3b2410;
-  /* Suspens gallows, rope and keys */
+  /* Suspens gallows & rope */
   --suspens-wood: #b98650;
   --suspens-rope: #e9d3a3;
   --suspens-chalk: #fff6e3;
@@ -241,7 +241,7 @@
   --suspens-miss: #e5483f;
   --suspens-key: #f3e4c9;
   --suspens-key-ink: #3a2410;
-  /* Cabaret wall and neon tubes */
+  /* Cabaret wall & neon tubes */
   --suspens-brick: #2a1810;
   --suspens-mortar: #120a06;
   --suspens-neon: #ffb35c;
@@ -283,7 +283,7 @@
   --concordat-trade: #3cc4c4;
   --concordat-gold: #f6c443;
   --concordat-ask: #b58cf0;
-  /* Staff map of the hub: three hatched factions */
+  /* Hub staff map & hatched factions */
   --concordat-faction-a: #d64c40;
   --concordat-faction-b: #cfae5c;
   --concordat-faction-c: #6fb0c9;
@@ -292,7 +292,7 @@
   --play-stopgo-glow: #ffd9d2;
   --play-stopgo-night: #163a1a;
   --play-stopgo-dusk: #2c6e2f;
-  /* Stop & Go circuit: warm asphalt, red and white kerbs, bright grass, day sky */
+  /* Stop & Go asphalt circuit */
   --stopgo-asphalt: #4a4541;
   --stopgo-asphalt-lit: #625c56;
   --stopgo-asphalt-deep: #2b2825;
@@ -302,7 +302,7 @@
   --stopgo-grass-deep: #2f7a33;
   --stopgo-sky: #bfe3f4;
   --stopgo-gold: #f4c64a;
-  /* Road at dusk: sky, signs, lights */
+  /* Dusk road & signs */
   --stopgo-dusk-top: #2a3550;
   --stopgo-dusk-low: #e98b5a;
   --stopgo-sign: #fbf6ef;
@@ -312,7 +312,7 @@
   --stopgo-car-blue: var(--play-ludo-blue);
   --stopgo-car-green: var(--play-ludo-green);
   --stopgo-car-yellow: var(--play-ludo-yellow);
-  /* Stop & Go cards: warm paper face, one family colour on the head */
+  /* Stop & Go warm paper cards */
   --stopgo-card: #fffaf0;
   --stopgo-card-ink: #2b2825;
   --stopgo-card-back: #3b3632;
@@ -326,7 +326,7 @@
   --play-croquis-glow: #ffe9b0;
   --play-croquis-night: #1f1604;
   --play-croquis-dusk: #46300a;
-  /* Croquis pens and paper */
+  /* Croquis pens & paper */
   --croquis-paper: #fffdf6;
   --croquis-black: #26222e;
   --croquis-red: #e5483f;
@@ -345,7 +345,7 @@
   --croquis-sand: #e3c08f;
   --croquis-skin: #f2c29b;
   --croquis-grey: #8b8793;
-  /* Spiral sketchbook: graphite, wire, smudges */
+  /* Spiral sketchbook & graphite */
   --croquis-graphite: #4a4652;
   --croquis-graphite-soft: rgb(74 70 82 / 0.35);
   --croquis-wire: #9aa0ab;
@@ -359,11 +359,11 @@
   --echo-glass: rgb(255 255 255 / 0.07);
   --echo-glass-edge: rgb(201 243 247 / 0.35);
   --echo-etch: rgb(201 243 247 / 0.42);
-  /* Echo card: cream face, soft edge */
+  /* Echo card cream face */
   --echo-card: #fffaf0;
   --echo-card-edge: #cfe3e6;
   --echo-card-shade: #efe2c8;
-  /* Rim of the center card (gold) and of the own card (pink) */
+  /* Gold centre rim pink own */
   --echo-rim-center: #f7c85a;
   --echo-rim-center-deep: #d98a2b;
   --echo-rim-mine: #ff8cc0;
@@ -385,11 +385,11 @@
   --play-jumble-glow: #e2d6ff;
   --play-jumble-night: #0f0a24;
   --play-jumble-dusk: #2a1466;
-  /* Letter tiles: cream face, gold edge */
+  /* Letter tiles cream & gold edge */
   --play-jumble-tile: #fff4d6;
   --play-jumble-tile-deep: #d9b45a;
   --play-jumble-tile-ink: #2a1466;
-  /* Printer's type case and lead sorts */
+  /* Printer's type case & lead sorts */
   --jumble-wood: #3b2a1f;
   --jumble-wood-lit: #5b4230;
   --jumble-wood-deep: #22180f;
@@ -401,15 +401,15 @@
   --play-glitch-glow: #ffd3ec;
   --play-glitch-night: #200614;
   --play-glitch-dusk: #4d0f35;
-  /* Picture of a round: warm paper, soft edge */
+  /* Round picture on warm paper */
   --glitch-paper: #fff8f1;
   --glitch-edge: #f3c4de;
   --glitch-ink: #2b1432;
-  /* VHS tube: scanlines and colour split */
+  /* VHS tube scanlines & colour split */
   --glitch-red: #ff3b5c;
   --glitch-cyan: #36e3f0;
   --glitch-screen: #12060e;
-  /* Palette of the shapes and figures */
+  /* Palette of the shapes & figures */
   --glitch-c0: #e5484d;
   --glitch-c1: #ff8a2b;
   --glitch-c2: #f5c518;
@@ -419,7 +419,7 @@
   --glitch-c6: #475069;
   --play-heart: #ff4d5e;
   --play-heart-gold: #ffc53d;
-  /* Bomb difficulty buttons, easiest to hardest */
+  /* Bomb difficulty easy to hard */
   --play-level-beginner: #2f7de1;
   --play-level-easy: #2e9e5b;
   --play-level-medium: #f2c230;
@@ -430,12 +430,12 @@
   /* Ember night of the bomb hub */
   --play-ember-night: #160906;
   --play-ember-dusk: #3a1206;
-  /* Naval battle: steel sea at dusk, fire and smoke */
+  /* Naval steel sea with fire */
   --play-naval: #1f7aa8;
   --play-naval-deep: #07253d;
   --play-naval-glow: #8fd8ff;
   --play-naval-night: #04111d;
-  /* Night sea chart engraved in brass, sonar trace */
+  /* Brass engraved night chart */
   --naval-brass: #d9b56a;
   --naval-brass-faint: rgb(217 181 106 / 0.22);
   --naval-sonar: #6ff0c4;
@@ -461,7 +461,7 @@
   --play-ludo: #c9425a;
   --play-ludo-deep: #6b1631;
   --play-ludo-glow: #ffb0c0;
-  /* Ludo board, the classic four colours on charcoal felt */
+  /* Ludo board four classic colours */
   --play-ludo-blue: #4189d8;
   --play-ludo-blue-deep: #3a6bcd;
   --play-ludo-blue-hole: #27458f;
@@ -504,7 +504,7 @@
   --play-ludo-online: #5ad15a;
   --play-ludo-away: #8a8f98;
   --play-ludo-crown: #f5a524;
-  /* Chaos mode: bonus violet, malus pink, dark glass cards */
+  /* Chaos bonus violet malus pink */
   --play-ludo-bonus: #a58bff;
   --play-ludo-bonus-deep: #5a3fd0;
   --play-ludo-malus: #ff6b9a;
@@ -531,8 +531,7 @@
   --play-seat-13: #f2a1c6;
   --play-seat-14: #7ce2fe;
   --play-seat-15: #bdee63;
-  /* Arcade room, the same in light and dark */
-  /* Fixed glow of the room, whatever the tone of the view */
+  /* Glow fixed in any tone */
   --play-aurora: #c9708f;
   --play-night: #141518;
   --play-dusk: #1e2024;
@@ -558,14 +557,14 @@
   /* Unread dot */
   --play-alert: #f0384a;
   --play-gold-deep: #b37a00;
-  /* Gold and blue as text */
+  /* Gold & blue as text */
   --play-gold-ink: var(--play-gold);
   --play-blue-ink: #8fb4ff;
   --play-accent: var(--play-gold-ink);
   /* Squared notebook */
   --play-paper: #ffffff;
   --play-paper-line: #d6e1f5;
-  /* Session side column, open and folded; bar height above it */
+  /* Session column open or folded */
   --play-side-open: 22rem;
   --play-lobby-top: 3.5rem;
   --play-lobby-h: calc(100dvh - 5rem);
@@ -573,7 +572,7 @@
   --play-bar-h: 3.5rem;
   /* One square of the notebook */
   --play-paper-cell: 1.5rem;
-  /* Trophy rarity: fill, then text */
+  /* Trophy rarity fill then text */
   --play-rarity-common: #c7d0dc;
   --play-rarity-rare: #8fb4ff;
   --play-rarity-legendary: #ffcf4a;
@@ -589,10 +588,10 @@
   --play-medal-third: #d08a52;
   /* Live tables */
   --play-live: #ff4f7b;
-  /* Hard drop under keys and cards, and the gloss above them */
+  /* Hard drop under keys & cards */
   --play-drop: rgb(0 0 0 / 0.3);
   --play-gloss: rgb(255 255 255 / 0.4);
-  /* Pieces of the tab glyphs: navy outline, ivory, rose and gold faces over their lips */
+  /* Tab glyph navy outline */
   --play-glyph-ink: #14213d;
   --play-glyph-ivory: #f7f2e8;
   --play-glyph-ivory-lip: #c8bca7;

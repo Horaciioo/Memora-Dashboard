@@ -1,15 +1,15 @@
-import type { Tone } from '@/declarations/ui/theme'
-import type { PushDeliveryStatusName } from '@/utils/constants/push'
+import type { Tone } from '@/declarations/ui/theme/shared'
+import type { PushDeliveryStatusName } from '@/utils/constants/platform/push'
 
 /**
- * Hosts a browser subscription may point at, anything else is refused
+ * Browser subscription hosts
  * @type {readonly string[]}
  */
 
 export const PUSH_SERVICE_HOSTS: readonly string[] = [
-  // Chrome, Edge on Android, Opera
+  // Chrome
   'fcm.googleapis.com',
-  // Safari on iOS, iPadOS and macOS
+  // Safari on iOS
   'push.apple.com',
   // Firefox
   'push.services.mozilla.com',
@@ -25,7 +25,7 @@ export const PUSH_SERVICE_HOSTS: readonly string[] = [
 export const PUSH_INPUT_LIMITS = { endpoint: 1024, key: 256 } as const
 
 /**
- * Shape of a browser key, base64url
+ * Shape of a browser key
  * @type {RegExp}
  */
 
@@ -46,7 +46,7 @@ export const PUSH_TOPIC_LENGTH = 32
 export const PUSH_OPT_OUT_KEY = 'memora:push-off'
 
 /**
- * Query key of the journal page cursor
+ * Query key of journal cursor
  * @type {string}
  */
 

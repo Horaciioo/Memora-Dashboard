@@ -6,31 +6,31 @@ import { actionMenuItems } from '@/composites/modview/actions/actionMenu'
 import type { GateCheck } from '@/composites/modview/types'
 import { actionFace, actionIntent, actionLabel } from '@/core/lib/modview/actions'
 import type { ActionTarget } from '@/core/lib/modview/actions'
-import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actionCopy'
-import { MODVIEW_ACTION_KINDS, MODVIEW_ACTION_LIMITS } from '@/declarations/modview/actions'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actions/actionCopy'
+import { MODVIEW_ACTION_KINDS, MODVIEW_ACTION_LIMITS } from '@/declarations/modview/actions/actions'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_ACTION } from '@/declarations/ui/variants'
 import { useMenu } from '@/managers/front-end'
-import type { ModActionConfig } from '@/types/modview'
+import type { ModActionConfig } from '@/types/live/actions'
 
 export interface ModActionBarProps {
   actions: ModActionConfig[]
   target: ActionTarget
   gate: GateCheck
   run: (action: ModActionConfig) => void
-  // Buttons stay inert, for the preview
+  // Buttons stay inert
   isStatic?: boolean
 }
 
-// Ink of one button: the chosen colour, else the tone of its kind
+// Button ink is chosen colour
 const styleOf = (action: ModActionConfig): CSSProperties => ({
   color: action.colour ?? MODVIEW_ACTION_KINDS[action.kind].tone,
 })
 
 /**
- * The moderator's own buttons, the same everywhere a viewer is sanctioned
- * @param {ModActionBarProps} props - Actions, target and runner
+ * The moderator's own buttons
+ * @param {ModActionBarProps} props - Actions
  * @return {JSX.Element | null}
  */
 

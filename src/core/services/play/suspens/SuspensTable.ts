@@ -4,13 +4,13 @@ import type { Prisma, SuspensGame } from '@prisma/client'
 
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
-import { after } from '@/core/lib/play/clock'
+import { after } from '@/core/lib/play/visuals/clock'
 import { nextGuesser, phaseOf, setterPoints, suspensSettingsOf } from '@/core/lib/play/suspens'
 import type { SuspensGameSettings } from '@/core/lib/play/suspens'
-import { holdSession } from '@/core/services/play/PlaySessionService'
+import { holdSession } from '@/core/services/play/room/PlaySessionService'
 import { PLAY_ERRORS, SUSPENS_SETTINGS } from '@/declarations/play'
-import type { EngineSession, EngineStep } from '@/types/play'
-import { SuspensPhases } from '@/utils/constants/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
+import { SuspensPhases } from '@/utils/constants/games/suspens'
 
 // Locked table of a game
 export interface SuspensTable {
@@ -22,7 +22,7 @@ export interface SuspensTable {
 }
 
 /**
- * Next moment the table has to move
+ * Next table move moment
  * @param {SuspensGame} game - Table
  * @return {Date} - Deadline
  */
@@ -61,7 +61,7 @@ export const withTable = (
   })
 
 /**
- * Table moved, the next deadline read back
+ * Table moved
  * @param {SuspensGame} game - Table after the change
  * @return {EngineStep} - Step
  */
@@ -73,7 +73,7 @@ export const movedStep = (game: SuspensGame): EngineStep => ({
 })
 
 /**
- * Hand the turn to the next guesser
+ * Turn to next guesser
  * @param {SuspensTable} table - Locked table
  * @param {Prisma.SuspensGameUpdateInput} data - Table changes of the move
  * @return {Promise<EngineStep>} - Step
@@ -103,7 +103,7 @@ export const passTurn = async (
 }
 
 /**
- * Round over: its line is written, the word stays on screen for a while
+ * Round over line written
  * @param {SuspensTable} table - Locked table
  * @param {{ errors: number, isSolved: boolean, solverId: string | null }} outcome - How it ended
  * @param {Prisma.SuspensGameUpdateInput} [data] - Table changes of the last move

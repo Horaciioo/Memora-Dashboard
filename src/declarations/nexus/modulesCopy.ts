@@ -66,7 +66,7 @@ export const GAME_COPY = {
 } as const
 
 /**
- * Realtime and client wording
+ * Realtime & client wording
  * @type {Record<string, string>}
  */
 

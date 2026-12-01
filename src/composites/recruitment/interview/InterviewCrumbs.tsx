@@ -1,7 +1,7 @@
 import Link from '@/components/elements/navigation/AppLink'
 
 import { INTERVIEW } from '@/declarations/ui/variants'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 
 /**
  * One step of the trail
@@ -18,7 +18,7 @@ export interface Crumb {
 }
 
 /**
- * Trail above the title, the last step being where the recruiter stands
+ * Trail above the title
  * @param {Object} props - Component props
  * @param {Crumb[]} props.crumbs - Steps in order
  * @return {JSX.Element}

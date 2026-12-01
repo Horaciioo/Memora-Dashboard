@@ -1,10 +1,10 @@
 /**
- * How each scopable model reaches its creator
+ * Scopable model reach to creator
  * @type {Record<string, 'direct' | 'required' | 'relation' | 'shared'>}
  */
 
 export const SCOPE_TARGETS = {
-  // Several creators, or none
+  // Several creators
   project: 'shared',
   task: 'shared',
   meeting: 'shared',

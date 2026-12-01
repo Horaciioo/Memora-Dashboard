@@ -10,12 +10,12 @@ import {
   selectProfile,
   subscribePreferences,
   updatePreferences,
-} from '@/core/lib/modview/preferenceStore'
-import { MODVIEW_DEFAULTS } from '@/core/lib/modview/preferences'
+} from '@/core/lib/modview/view/preferenceStore'
+import { MODVIEW_DEFAULTS } from '@/core/lib/modview/view/preferences'
 
 /**
- * Moderator preferences, shared by every window and kept on the server
- * @return {Object} - Applied values and their three gestures
+ * Moderator preferences
+ * @return {Object} - Applied values & their three gestures
  */
 
 export const useModPreferences = () => ({
@@ -28,7 +28,7 @@ export const useModPreferences = () => ({
 
 /**
  * Load the profile of a live
- * @param {string | null} liveId - Live, null for the account
+ * @param {string | null} liveId - Live
  * @return {void}
  */
 

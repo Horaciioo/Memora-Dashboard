@@ -1,10 +1,10 @@
-import type { NotificationEntry, NotificationFeed } from '@/types/notifications'
+import type { NotificationEntry, NotificationFeed } from '@/types/content/notifications'
 
 /**
- * Put a notification at the head of the feed, once
+ * Notification at feed head
  * @param {NotificationFeed} feed - Feed held
  * @param {NotificationEntry} entry - Notification received
- * @return {NotificationFeed} - Feed with the entry first and the badge raised if unread
+ * @return {NotificationFeed} - Feed with entry first & badge
  */
 
 export const receiveEntry = (
@@ -39,7 +39,7 @@ export const settleEntry = (feed: NotificationFeed, id: string): NotificationFee
 }
 
 /**
- * Turn one read notification back into an unread one
+ * Read notification back unread
  * @param {NotificationFeed} feed - Feed held
  * @param {string} id - Notification identifier
  * @return {NotificationFeed} - Feed with the entry unread
@@ -72,7 +72,7 @@ export const settleAll = (feed: NotificationFeed): NotificationFeed => ({
  * Drop one notification
  * @param {NotificationFeed} feed - Feed held
  * @param {string} id - Notification removed
- * @return {NotificationFeed} - Feed without it, badge lowered if it was unread
+ * @return {NotificationFeed} - Feed without it
  */
 
 export const dropEntry = (feed: NotificationFeed, id: string): NotificationFeed => {
@@ -98,10 +98,10 @@ export const dropRead = (feed: NotificationFeed): NotificationFeed => ({
 })
 
 /**
- * Add an older page behind the feed
+ * Add older page behind feed
  * @param {NotificationFeed} feed - Feed held
  * @param {NotificationFeed} page - Older page just read
- * @return {NotificationFeed} - Feed extended, entries never doubled
+ * @return {NotificationFeed} - Feed extended
  */
 
 export const appendPage = (feed: NotificationFeed, page: NotificationFeed): NotificationFeed => {
@@ -115,16 +115,16 @@ export const appendPage = (feed: NotificationFeed, page: NotificationFeed): Noti
 }
 
 /**
- * Fold a fresh first page into the feed without losing the older entries already loaded
+ * Fold fresh page into feed
  * @param {NotificationFeed} feed - Feed held
  * @param {NotificationFeed} page - First page just read
- * @return {NotificationFeed} - Newest page on top, older held entries behind it
+ * @return {NotificationFeed} - Newest page on top
  */
 
 export const refreshFeed = (feed: NotificationFeed, page: NotificationFeed): NotificationFeed => {
   const fresh = new Set(page.entries.map((row) => row.id))
   const oldest = page.entries.at(-1)?.createdAt ?? ''
-  // Held entries older than the page stay, newer ones missing from it were removed meanwhile
+  // Held entries older than page stay
   const kept = feed.entries.filter((row) => !fresh.has(row.id) && row.createdAt < oldest)
 
   return {

@@ -2,12 +2,12 @@ import { SCENERY_SETS } from '@/composites/play/hub/scenery/sets'
 import { PLAY_HUB } from '@/declarations/ui/variants'
 
 export interface PlayHubSceneryProps {
-  // Set key, also the tone suffix
+  // Set key
   set: 'stopgo'
 }
 
 /**
- * Painted ground of a game hub: the set at the corners over the room gradient
+ * Game hub painted corners
  * @param {PlayHubSceneryProps} props - Set
  * @return {JSX.Element}
  */

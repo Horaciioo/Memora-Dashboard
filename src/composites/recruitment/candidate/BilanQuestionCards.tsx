@@ -1,24 +1,24 @@
 'use client'
 
-import { Byline } from '@/components/elements/display/Byline'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Byline } from '@/components/elements/display/avatars/Byline'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
 import { useQuestionnaire } from '@/core/hooks/data/recruitment/useQuestionnaire'
 import { groupByPart } from '@/core/lib/recruitment/questionnaire'
 import { CANDIDATE_COPY } from '@/declarations/recruitment/candidateCopy'
 import { QUESTION_PARTS } from '@/declarations/recruitment/questionnaire'
-import { ICONS } from '@/declarations/ui/icons'
-import { ILLUSTRATIONS } from '@/declarations/ui/illustrations'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import { ILLUSTRATIONS } from '@/declarations/ui/decor/illustrations'
 import { BILAN, INTERVIEW } from '@/declarations/ui/variants'
-import type { CandidateView } from '@/types/recruitment'
+import type { CandidateView } from '@/types/organisation/recruitment'
 import { cn } from '@/utils/classnames'
 import { formatDayTime } from '@/utils/format/time/dates'
-import { AnswerAppreciations } from '@/utils/constants/recruitment'
+import { AnswerAppreciations } from '@/utils/constants/organisation/recruitment'
 
 // Prompt longer than this folds
 const LONG_PROMPT = 90
 
-// Glyph and colour of each reaction
+// Glyph & colour of each reaction
 const REACTIONS = {
   [AnswerAppreciations.Like]: { icon: 'like', tone: INTERVIEW.liked },
   [AnswerAppreciations.Neutral]: { icon: 'neutral', tone: INTERVIEW.neutral },
@@ -30,7 +30,7 @@ export interface BilanQuestionCardsProps {
 }
 
 /**
- * Commented questions of the interview, by part, as a grid of cards
+ * Commented questions of the interview
  * @param {CandidateView} candidate - Applicant interviewed
  * @return {JSX.Element[]}
  */
@@ -40,7 +40,7 @@ export const BilanQuestionCards = ({ candidate }: BilanQuestionCardsProps) => {
   const { youtuber, platform } = detail.summary
   const { picked } = useQuestionnaire(platform, youtuber.label, file.questionKeys, candidate.formal)
 
-  // Questions with nothing under them stay out
+  // Questions with nothing under out
   const commented = new Set(candidate.comments.map((entry) => entry.questionKey))
   const parts = groupByPart(picked.filter((question) => commented.has(question.key)))
 

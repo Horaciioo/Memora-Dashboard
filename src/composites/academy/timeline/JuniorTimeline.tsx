@@ -1,7 +1,7 @@
 'use client'
 
 import { Status } from '@/components/elements/display/Status'
-import { PeriodTimeline } from '@/components/structures/data/PeriodTimeline'
+import { PeriodTimeline } from '@/components/structures/data/timelines/PeriodTimeline'
 import { JuniorStepActions } from '@/composites/academy/timeline/JuniorStepActions'
 import { toPeriodGroups } from '@/composites/academy/timeline/toPeriodGroups'
 import { useJuniorState } from '@/composites/academy/junior/JuniorFileContext'
@@ -9,10 +9,10 @@ import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { GUIDE_BEACONS } from '@/declarations/academy/guides'
 import { STEP_OWNER_REGISTRY } from '@/declarations/academy/registries'
 import { TIMELINE_COPY } from '@/declarations/academy/timeline'
-import { BEACON_ATTRIBUTE } from '@/declarations/ui/beacons'
+import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 
 /**
- * Journey of the junior cut into periods, the gestures sitting in the moment in course
+ * Junior journey in periods
  * @return {JSX.Element}
  */
 

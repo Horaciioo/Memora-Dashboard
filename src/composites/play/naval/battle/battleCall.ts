@@ -6,11 +6,11 @@ import { fillPlayMessage } from '@/declarations/play/copy'
 import { NAVAL_BOARD_COPY, NAVAL_SHIP_NAMES } from '@/declarations/play/naval/copy'
 
 /**
- * Sentence of the turn and its tone
+ * Sentence of the turn & its tone
  * @param {Object} input - Table
  * @param {NavalBoardState} input.board - Board
  * @param {number} input.match - Match on screen
- * @param {number} input.viewer - Seat of the viewer, minus one when watching
+ * @param {number} input.viewer - Seat of the viewer
  * @param {NavalCaptainView[]} input.captains - Captains
  * @param {NavalPlayback} input.playback - Playback
  * @return {{ call: string; tone: 'mine' | 'danger' | 'calm' }} - Call

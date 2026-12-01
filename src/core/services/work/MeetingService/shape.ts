@@ -9,9 +9,10 @@ import {
   toTag,
   YOUTUBERS_INCLUDE,
 } from '@/core/services/work/shared'
-import type { MeetingSummary, WorkPerson } from '@/types/work'
-import { AttendeeKinds } from '@/utils/constants/workflow'
-import type { AttendeeKindName } from '@/utils/constants/workflow'
+import type { MeetingSummary } from '@/types/organisation/meetings'
+import type { WorkPerson } from '@/types/organisation/work'
+import { AttendeeKinds } from '@/utils/constants/organisation/meetings'
+import type { AttendeeKindName } from '@/utils/constants/organisation/workflow'
 import type { Prisma } from '@prisma/client'
 
 // Relations every meeting card needs
@@ -26,7 +27,7 @@ export const MEETING_INCLUDE = {
 type MeetingRow = Prisma.MeetingGetPayload<{ include: typeof MEETING_INCLUDE }>
 
 /**
- * Keep the attendees holding one seat kind
+ * Keep attendees holding one seat kind
  * @param {MeetingRow} row - Meeting row with its attendees
  * @param {AttendeeKindName} kind - Seat kind
  * @return {WorkPerson[]} - Attendees
@@ -39,7 +40,7 @@ const seats = (row: MeetingRow, kind: AttendeeKindName): WorkPerson[] =>
     .filter((person) => person !== null)
 
 /**
- * Map a meeting row to its card shape
+ * Map meeting row to card shape
  * @param {MeetingRow} row - Meeting row with its references
  * @return {MeetingSummary} - Board card
  */

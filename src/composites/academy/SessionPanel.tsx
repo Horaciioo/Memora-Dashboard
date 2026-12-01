@@ -1,9 +1,9 @@
 'use client'
 
 import Link from '@/components/elements/navigation/AppLink'
-import { ActivityPanel } from '@/components/structures/data/ActivityPanel'
-import { FileHead } from '@/components/structures/page/FileHead'
-import { FileTabs } from '@/components/structures/page/FileTabs'
+import { ActivityPanel } from '@/components/structures/data/timelines/ActivityPanel'
+import { FileHead } from '@/components/structures/page/file/FileHead'
+import { FileTabs } from '@/components/structures/page/file/FileTabs'
 import { LaunchPimButton } from '@/composites/academy/LaunchPimButton'
 import { DecisionFlow } from '@/composites/academy/review/DecisionFlow'
 import { ReviewFlow } from '@/composites/academy/review/ReviewFlow'
@@ -23,20 +23,21 @@ import {
 } from '@/composites/academy/session/SessionFileContext'
 import { CopyInviteLink } from '@/composites/onboarding/CopyInviteLink'
 import { decisionQueue, reviewQueue } from '@/core/lib/academy/queues'
-import type { ActivityEntry } from '@/core/services/system/ActivityService'
+import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { SESSION_FILE_COPY } from '@/declarations/ui/copy'
-import { ICONS, isIconName } from '@/declarations/ui/icons'
-import { accentVars } from '@/declarations/ui/theme'
+import { ICONS, isIconName } from '@/declarations/ui/glyphs/icons'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import { FILE_HEAD } from '@/declarations/ui/variants'
-import type { PeriodView, PresenceTally, SessionDetail } from '@/types/academy'
-import type { CommentView } from '@/types/comments'
-import { AcademySessionStatuses } from '@/utils/constants/hierarchy'
-import { sessionTitle } from '@/utils/format/academy'
+import type { PeriodView, PresenceTally } from '@/types/training/parkour'
+import type { SessionDetail } from '@/types/training/academy'
+import type { CommentView } from '@/types/content/comments'
+import { AcademySessionStatuses } from '@/utils/constants/training/academy'
+import { sessionTitle } from '@/utils/format/domains/academy'
 
 /**
- * Head, tabs and flows of the open session
+ * Head
  * @param {Object} props - Component props
  * @param {ActivityEntry[]} props.activity - Journal entries
  * @return {JSX.Element}
@@ -160,15 +161,15 @@ export interface SessionPanelProps {
 }
 
 /**
- * Academy session file: its head, then its tabs
+ * Academy session file head
  * @param {SessionDetail} detail - Session resolved server-side
  * @param {SessionFields} fields - Declarations of the forms
  * @param {SessionRights} can - What the viewer may do
  * @param {SessionCalendar} calendar - Calendar window
  * @param {PeriodView[]} periods - Dated periods of the promotion
- * @param {PresenceTally[]} presences - Answers of each junior on the lives
+ * @param {PresenceTally[]} presences - Answers of each junior
  * @param {CommentView[]} comments - Remarks left on the promotion
- * @param {boolean} hasCandidates - A moderator may still be taken in
+ * @param {boolean} hasCandidates - Moderator still to take in
  * @param {ActivityEntry[]} activity - Journal entries
  * @return {JSX.Element}
  */

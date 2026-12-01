@@ -5,7 +5,7 @@ import {
   type SegmentedOption,
 } from '@/components/elements/actions/SegmentedControl'
 import { FONT_SCALE_REGISTRY, type FontScale } from '@/declarations/access/preferences'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { useAppearanceStore } from '@/core/store/appearance/appearance'
 
 // Compact captions
@@ -15,7 +15,7 @@ const OPTIONS: SegmentedOption<FontScale>[] = FONT_SCALE_REGISTRY.keys.map((key)
 }))
 
 /**
- * Three-way switch for the text size preference
+ * Three-way text size switch
  * @return {JSX.Element}
  */
 

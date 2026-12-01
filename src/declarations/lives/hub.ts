@@ -1,5 +1,5 @@
 /**
- * Days a figure of the Live hub covers, and how many lives are listed
+ * Days a Live hub figure covers
  * @type {{ periodDays: number, recentCount: number }}
  */
 
@@ -58,4 +58,4 @@ export const LIVE_HUB_COPY = {
   historyEmpty: 'Aucun live terminé pour l’instant.',
   reinforcement: 'Renfort',
 } as const
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'

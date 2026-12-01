@@ -8,7 +8,7 @@ import { bulkFieldsOf } from '@/core/lib/forms'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 import { SELECTION_COPY } from '@/declarations/work/copy'
 import type { MenuItem } from '@/managers/front-end'
-import type { FieldDefinition, FieldIssue, FormValues } from '@/types/forms'
+import type { FieldDefinition, FieldIssue, FormValues } from '@/types/content/forms'
 
 export interface BoardSelectionProps {
   count: number
@@ -24,7 +24,7 @@ export interface BoardSelectionProps {
 }
 
 /**
- * Bar and dialogs acting on the selected cards
+ * Bar on selected cards
  * @param {number} count - Selected cards
  * @param {FieldDefinition[]} fields - Declarations of the record form
  * @param {boolean} canUpdate - Member may edit cards

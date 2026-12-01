@@ -7,7 +7,7 @@ export interface SanctionChipProps {
 }
 
 /**
- * One measure of a sanction, coloured from cold to hot by how heavy it is
+ * One measure of a sanction
  * @param {SanctionChipProps} props - Name of the measure
  * @return {JSX.Element}
  */

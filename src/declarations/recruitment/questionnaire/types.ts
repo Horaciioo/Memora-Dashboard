@@ -1,4 +1,4 @@
-import type { RecruitmentPlatformName } from '@/utils/constants/recruitment'
+import type { RecruitmentPlatformName } from '@/utils/constants/organisation/recruitment'
 
 /**
  * Part of the interview
@@ -22,10 +22,10 @@ export type ExerciseKey = 'sixty' | 'written' | 'dictation' | 'cases' | 'documen
 export type QuestionKind = 'open' | 'choice' | 'exercise' | 'speech'
 
 /**
- * Paragraph of a speech read out loud
+ * Speech paragraph read aloud
  * @typedef {Object} SpeechLine
  * @property {string} text - What is said or done
- * @property {boolean} [aside] - Stage direction, not spoken
+ * @property {boolean} [aside] - Stage direction
  */
 
 export interface SpeechLine {
@@ -34,7 +34,7 @@ export interface SpeechLine {
 }
 
 /**
- * Sub-question with a key that survives edits and reordering
+ * Sub-question with stable key
  * @typedef {Object} QuestionAsk
  * @property {string} key - Stable identifier inside its question
  * @property {string} text - What is asked
@@ -97,18 +97,18 @@ export interface QuestionDocument {
  * @property {boolean} [mandatory] - Cannot be left out
  * @property {boolean} [recommended] - Part of the suggested pick
  * @property {string} [say] - Line read out loud
- * @property {SpeechLine[]} [speech] - Paragraphs of a speech, no answer expected
+ * @property {SpeechLine[]} [speech] - Paragraphs of a speech
  * @property {string} [hint] - Indication for the recruiter
  * @property {QuestionAsk[]} [digs] - Ways to go deeper
- * @property {QuestionBranch[]} [branches] - Answers and their follow-ups
+ * @property {QuestionBranch[]} [branches] - Answers & their follow-ups
  * @property {QuestionStep[]} [steps] - Timed asks of an exercise
  * @property {string} [scenario] - Text read or shared
  * @property {QuestionDocument[]} [documents] - Documents handed out
  * @property {ExerciseKey} [exercise] - Exercise it is played in
  * @property {string} [family] - Questions sharing a turn of phrase
- * @property {'fold'} [display] - Family drawn as folds, one chosen and the others struck
+ * @property {'fold'} [display] - Family drawn as folds
  * @property {number} [minutes] - Time it takes
- * @property {RecruitmentPlatformName[]} [platforms] - Platforms it fits, both when absent
+ * @property {RecruitmentPlatformName[]} [platforms] - Platforms it fits
  */
 
 export interface QuestionDefinition {
@@ -157,7 +157,7 @@ export interface ContextLine {
 }
 
 /**
- * Situation the candidate watches then answers in writing
+ * Candidate watches then answers
  * @typedef {Object} WrittenContext
  * @property {string} key - Stable identifier
  * @property {ContextLevel} level - Difficulty

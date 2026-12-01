@@ -29,8 +29,8 @@ export interface QuestionnaireBoxProps {
 }
 
 /**
- * Box of the questions, cut into pages
- * @param {QuestionnaireBoxProps} props - Form and the edits it can ask for
+ * Box of the questions
+ * @param {QuestionnaireBoxProps} props - Form & its edits
  * @return {JSX.Element}
  */
 

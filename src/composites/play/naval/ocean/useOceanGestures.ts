@@ -25,7 +25,7 @@ export interface OceanCell {
 export interface OceanHandlers {
   onHover?: (cell: OceanCell | null) => void
   onTap?: (cell: OceanCell) => void
-  // A press on a square may grab it, then the drag moves it instead of the camera
+  // Press on square may grab it
   onGrab?: (cell: OceanCell) => boolean
   onDrag?: (cell: OceanCell | null) => void
   onDrop?: (cell: OceanCell | null) => void
@@ -44,11 +44,11 @@ interface OceanGestureInput extends OceanHandlers {
 }
 
 /**
- * Square under a screen point, through the tilt and the camera
+ * Square under a screen point
  * @param {HTMLDivElement} box - Untilted box of the sea
  * @param {NavalPoint} client - Screen point
- * @param {Object} view - Camera, size and tilt
- * @return {{ px: NavalPoint; cell: OceanCell | null }} - Flat pixel and square
+ * @param {Object} view - Camera
+ * @return {{ px: NavalPoint; cell: OceanCell | null }} - Flat pixel & square
  */
 
 export const locate = (
@@ -72,8 +72,8 @@ export const locate = (
 }
 
 /**
- * Pointers on a sea: hover, tap and drag a ship
- * @param {OceanGestureInput} input - Sea and handlers
+ * Sea pointers hover
+ * @param {OceanGestureInput} input - Sea & handlers
  * @return {Object} - Pointer handlers for the box
  */
 

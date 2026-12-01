@@ -2,7 +2,7 @@ import { Button } from '@/components/elements/actions/Button'
 import { FEATURE_MAP, FeatureModes } from '@/declarations/features'
 import { FEATURE_COPY, FEATURE_MODE_COPY } from '@/declarations/features/copy'
 import { FEATURE_STYLES } from '@/declarations/ui/variants'
-import type { FeatureRow } from '@/types/features'
+import type { FeatureRow } from '@/types/content/features'
 
 export interface FeatureNowListProps {
   rows: FeatureRow[]
@@ -11,7 +11,7 @@ export interface FeatureNowListProps {
 }
 
 /**
- * What is not open to everyone right now
+ * Not open to everyone
  * @param {FeatureRow[]} rows - Every row
  * @param {boolean} isBusy - A change is on its way
  * @param {(key: string) => void} onResume - Switch back on

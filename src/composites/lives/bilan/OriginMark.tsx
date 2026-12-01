@@ -9,8 +9,8 @@ export interface OriginMarkProps {
 }
 
 /**
- * Where someone moderated: the Memora logo, or Twitch when outside Memora
- * @param {boolean} onMemora - On Memora, else Twitch
+ * Moderated where Memora logo
+ * @param {boolean} onMemora - On Memora
  * @return {JSX.Element}
  */
 

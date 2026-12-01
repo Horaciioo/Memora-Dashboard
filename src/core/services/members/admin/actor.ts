@@ -6,7 +6,7 @@ import { assertAccountInScope } from '@/core/services/auth/ScopeService'
 import type { AdminActor } from '@/core/services/members/admin/guards'
 
 /**
- * Who acts on a file, refused unless they lead and see the file
+ * Who acts on a file
  * @param {Pick<ProtectedRouteContext, 'params' | 'session' | 'access' | 'scope'>} context - Route context
  * @return {Promise<AdminActor>} - Actor
  */

@@ -1,4 +1,4 @@
-// Hero centre on the 360 × 480 canvas
+// Hero centre on canvas
 export const HERO = { x: 180, y: 290 }
 
 // Rays behind the hero
@@ -56,7 +56,7 @@ export const Sparks = () => (
 )
 
 /**
- * Rays, halo and floor shared by every poster
+ * Rays
  * @param {object} props - Tone token
  * @return {JSX.Element}
  */
@@ -74,7 +74,7 @@ export const Stage = ({ tone }: { tone: string }) => (
 )
 
 /**
- * Hero of a game not announced yet
+ * Hero of unannounced game
  * @type {JSX.Element}
  */
 

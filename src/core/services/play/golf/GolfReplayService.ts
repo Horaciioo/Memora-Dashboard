@@ -42,7 +42,7 @@ interface GolfRolling {
 }
 
 /**
- * Strokes that may still roll, newest first
+ * Strokes that may still roll
  * @param {GolfTable} table - Locked course
  * @return {Promise<(GolfRunningShot & { accountId: string })[]>} - Strokes
  */
@@ -68,7 +68,7 @@ const runningShots = async (table: GolfTable) => {
 }
 
 /**
- * Balls rolling now, read off their tracks
+ * Balls rolling now
  * @param {GolfTable} table - Locked course
  * @param {GolfPlayer[]} players - Fresh players
  * @param {(player: GolfPlayer) => boolean} isTouched - Balls the power reaches
@@ -99,11 +99,11 @@ const rollingBalls = async (
 }
 
 /**
- * End of one replayed ball, its void penalty following the new end
+ * End of one replayed ball
  * @param {GolfTable} table - Locked course
  * @param {GolfRolling} ball - Replayed ball
  * @param {GolfBallOutcome} outcome - New end
- * @param {Object} timing - Stop and old news
+ * @param {Object} timing - Stop & old news
  * @param {Date} timing.restsAt - Ball stops
  * @param {boolean} timing.fellBefore - Fall told before
  * @return {Promise<void>} - Written
@@ -130,7 +130,7 @@ const writeBallEnd = async (
     },
   })
 
-  // Hole and fall told when it stops
+  // Hole & fall told when it stops
   const landed = { sessionId: session.id, hole: game.hole, createdAt: restsAt }
   const { accountId } = player
   if (outcome.isHoled) {
@@ -142,7 +142,7 @@ const writeBallEnd = async (
 }
 
 /**
- * Write the replayed ends and the replay track
+ * Write replayed ends & track
  * @param {GolfTable} table - Locked course
  * @param {GolfRolling[]} rolling - Replayed balls
  * @param {GolfShotResult} result - Replay
@@ -198,7 +198,7 @@ const writeReplay = async (
 }
 
 /**
- * Replay every ball a malus reaches while it rolls, from where it is now
+ * Replay balls a malus reaches
  * @param {GolfTable} table - Locked course
  * @param {string} casterId - Power played by
  * @param {Object} [reach] - Balls reached
@@ -227,7 +227,7 @@ export const replayRolling = async (
   const rollingIds = new Set(rolling.map((ball) => ball.player.accountId))
   const ceiling = strokeCeiling(table.settings)
 
-  // Rolling balls from their spot, resting ones as obstacles
+  // Rolling balls from their spot
   const balls: GolfBallInput[] = [
     ...rolling.map((ball) => ({
       id: ball.player.accountId,

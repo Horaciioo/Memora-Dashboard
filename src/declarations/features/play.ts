@@ -2,7 +2,7 @@ import { PLAY_GAMES } from '@/declarations/play/games'
 import type { FeatureDefinition } from '@/declarations/features/types'
 
 /**
- * Key of the feature behind one game
+ * Feature key behind one game
  * @param {string} slug - Game URL segment
  * @return {string} - Feature key
  */
@@ -10,7 +10,7 @@ import type { FeatureDefinition } from '@/declarations/features/types'
 export const gameFeatureKey = (slug: string): string => `play.games.${slug}`
 
 /**
- * One feature per game, from the catalogue
+ * One feature per game
  * @type {FeatureDefinition[]}
  */
 
@@ -25,7 +25,7 @@ const GAME_FEATURES: FeatureDefinition[] = PLAY_GAMES.list.map((game) => ({
 }))
 
 /**
- * Memora Play: the hub, its games, sub-pages and systems
+ * Memora Play hub games & systems
  * @type {FeatureDefinition[]}
  */
 

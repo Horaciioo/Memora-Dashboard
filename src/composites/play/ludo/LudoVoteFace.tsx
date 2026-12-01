@@ -1,17 +1,17 @@
 import type { CSSProperties } from 'react'
 
-import { LudoPawn } from '@/composites/play/ludo/LudoPawn'
+import { LudoPawn } from '@/composites/play/ludo/board/LudoPawn'
 import type { PlayVoteFace } from '@/composites/play/vote/PlayStartVote'
 import { LUDO_CORNERS } from '@/declarations/play/ludo/board'
 import { LUDO_SETTINGS } from '@/declarations/play/ludo/settings'
 import type { LudoExitRule } from '@/declarations/play/ludo/settings'
 import { LUDO_VOTE } from '@/declarations/ui/variants'
 
-// Squares crossed by the pawn leaving its base
+// Squares crossed by leaving pawn
 const CROSSING = 3
 
 /**
- * Pawns on a row of squares, each square holding its pawn or one pawn crossing them all
+ * Pawns on a row of squares
  * @param {Object} props - Row
  * @param {number} props.squares - Squares on the row
  * @param {boolean} props.isCrossing - One pawn hops over every square
@@ -41,7 +41,7 @@ const Track = ({ squares, isCrossing }: { squares: number; isCrossing: boolean }
 )
 
 /**
- * Pictures of the Ludo cards: dice that free a pawn with a pawn hopping out, and as many pawns as asked
+ * Ludo card pictures
  * @type {PlayVoteFace}
  */
 

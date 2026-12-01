@@ -6,12 +6,12 @@ import type { NextRequest } from 'next/server'
 import { SESSION_COOKIE } from '@/core/lib/auth/session'
 import { readAddress } from '@/core/lib/http/rateLimit'
 import { openSession } from '@/core/services/auth/SessionService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { ROUTES } from '@/declarations/navigation'
 import { AUTH_COPY } from '@/declarations/ui/copy/auth'
 
 /**
- * Open a session and hand its cookie to the browser
+ * Open session & hand cookie
  * @param {string} accountId - Account signing in
  * @param {NextRequest} request - Request carrying the origin
  * @return {Promise<void>} - Signed in

@@ -4,11 +4,11 @@ import { Button } from '@/components/elements/actions/Button'
 import { Section } from '@/components/structures/page/Section'
 import { useInstallState } from '@/core/hooks/pwa'
 import { INSTALL_COPY, INSTALL_ROUTE_COPY } from '@/declarations/pwa/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { GUIDES_CARD } from '@/declarations/ui/variants'
 
 /**
- * Install Memora on this device, or how to
+ * Install Memora on this device
  * @return {JSX.Element | null}
  */
 

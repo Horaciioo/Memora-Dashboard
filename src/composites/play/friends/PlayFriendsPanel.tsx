@@ -12,7 +12,8 @@ import { PLAY_COLUMNS } from '@/declarations/play/columns'
 import { usePlayPrefsStore } from '@/core/store/play/playPrefs'
 import { PLAY_FRIENDS_COPY, isPlayGameHubPath } from '@/declarations/play'
 import { PLAY_FRIENDS } from '@/declarations/ui/variants'
-import type { PlayFriendsState, PlayLobbyCard, PlayPresence } from '@/types/play'
+import type { PlayFriendsState } from '@/types/games/play/friends'
+import type { PlayLobbyCard, PlayPresence } from '@/types/games/play/lobby'
 
 export interface PlayFriendsPanelProps {
   state: PlayFriendsState
@@ -22,8 +23,8 @@ export interface PlayFriendsPanelProps {
 }
 
 /**
- * Friends column: own box, games going on, friends
- * @param {PlayFriendsPanelProps} props - Friends and tables
+ * Friends column own box
+ * @param {PlayFriendsPanelProps} props - Friends & tables
  * @return {JSX.Element | null}
  */
 
@@ -31,7 +32,7 @@ export const PlayFriendsPanel = ({ state, tables, presence, isLocked }: PlayFrie
   const path = usePathname()
   const width = usePlayPrefsStore((store) => store.friendsWidth)
   const setWidth = usePlayPrefsStore((store) => store.setFriendsWidth)
-  // Games and their hubs fill the room
+  // Games & their hubs fill the room
   if (path.startsWith(ROUTES.playSession('')) || isPlayGameHubPath(path)) return null
 
   return (

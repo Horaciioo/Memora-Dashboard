@@ -3,14 +3,14 @@ import { prisma } from '@/core/lib/db'
 import { resolveGrants } from '@/core/lib/permissions'
 import type { PermissionGroup, PermissionOverwrite } from '@/core/lib/permissions'
 import { FLOOR_ROLE } from '@/declarations/access/roles'
-import { PermissionEffects } from '@/utils/constants/workflow'
-import { isPermissionName } from '@/utils/constants/permissions'
-import type { PermissionName } from '@/utils/constants/permissions'
+import { PermissionEffects } from '@/utils/constants/access/effects'
+import { isPermissionName } from '@/utils/constants/access/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 import { syncRoleGrants } from '@/core/services/auth/GrantsService/sync'
 import type { HolderAccount } from '@/core/services/auth/GrantsService/sync'
 
 /**
- * Keep the rows that carry a declared permission
+ * Keep rows with declared permission
  * @param {Array<{ permission: string, effect: string }>} rows - Stored grants
  * @return {PermissionOverwrite[]} - Known overwrites
  */
@@ -27,7 +27,7 @@ export const toOverwrites = (
     }))
 
 /**
- * Build the clause reading the global layer plus
+ * Build clause reading global layer
  * @param {string | null} youtuberId - Creator the perimeter is narrowed to
  * @return {{ OR: { youtuberId: string | null }[] }} - Scope clause
  */
@@ -37,7 +37,7 @@ export const onLayers = (youtuberId: string | null) => ({
 })
 
 /**
- * Read what the floor role grants every account
+ * Read floor role grants
  * @return {Promise<PermissionName[]>} - Floor permissions
  */
 
@@ -52,8 +52,8 @@ export const readFloor = async (): Promise<PermissionName[]> => {
 }
 
 /**
- * Resolve every permission an account holds on one creator
- * @param {HolderAccount} account - Account row with the functions it holds
+ * Resolve permissions on one creator
+ * @param {HolderAccount} account - Account row with its functions
  * @param {string | null} youtuberId - Creator the perimeter is narrowed to
  * @param {boolean} ownOverwrites - Member's own rows count
  * @return {Promise<PermissionName[]>} - Granted permissions
@@ -86,7 +86,7 @@ export const resolveAccountPermissions = async (
   const scopedOf = <T extends { youtuberId: string | null }>(rows: T[]): T[] =>
     rows.filter((row) => row.youtuberId !== null)
 
-  // The floor role already stands in the base
+  // Floor role already in base
   const holderGlobal: PermissionGroup = [
     account.role === FLOOR_ROLE ? [] : toOverwrites(globalOf(roleRows)),
     toOverwrites(globalOf(functionRows)),
@@ -106,7 +106,7 @@ export const resolveAccountPermissions = async (
 }
 
 /**
- * Read what everything but an account's own overrides grants it
+ * Read account grants beyond overrides
  * @param {string} accountId - Account identifier
  * @param {string | null} youtuberId - Creator the perimeter is narrowed to
  * @return {Promise<PermissionName[]>} - Inherited permissions

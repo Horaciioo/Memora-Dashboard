@@ -6,11 +6,11 @@ import { pipeHole } from '@/declarations/play/golf/courses/slidetown/pipe'
 import { trioHole } from '@/declarations/play/golf/courses/slidetown/trio'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
-// Points won by the first ball holed
+// Points from first ball holed
 const TIME_BONUS = 2
 
 /**
- * SlideTown, six slides ending on six holes worth 3, 2, 1, 0, 2, 3 points
+ * SlideTown
  * @type {GolfHoleLayout[]}
  */
 

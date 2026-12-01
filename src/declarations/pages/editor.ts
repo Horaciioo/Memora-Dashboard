@@ -1,4 +1,4 @@
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import type { PageBlockKind } from '@/declarations/pages/blocks'
 
 /**
@@ -15,7 +15,7 @@ export const PAGE_FORMAT_MARKS: { name: string; label: string; icon: IconName }[
 ]
 
 /**
- * Blocks the phone toolbar turns the line into
+ * Blocks the phone toolbar uses
  * @type {PageBlockKind[]}
  */
 
@@ -45,7 +45,7 @@ export const TURN_INTO_BLOCKS: PageBlockKind[] = [
 ]
 
 /**
- * Hash prefix of a block deep link
+ * Hash prefix of block link
  * @type {string}
  */
 

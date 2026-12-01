@@ -7,9 +7,9 @@ import {
   readCurrentState,
   switchLevel,
 } from '@/core/services/livecon/LiveconService'
-import { announceLivecon } from '@/core/services/lives/LiveconSignalService'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import { Permissions } from '@/utils/constants/permissions'
+import { announceLivecon } from '@/core/services/lives/monitoring/LiveconSignalService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.LiveconRead,

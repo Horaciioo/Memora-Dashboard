@@ -1,5 +1,5 @@
 /**
- * Copy of the Bilan charts and exports
+ * Copy of the Bilan charts & exports
  * @type {Record<string, string>}
  */
 

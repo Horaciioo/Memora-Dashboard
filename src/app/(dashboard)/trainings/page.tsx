@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { CourseCatalog } from '@/composites/academy/course/catalog/CourseCatalog'
 import { TrainingsWelcome } from '@/composites/academy/course/catalog/TrainingsWelcome'
 import { hasSeenGuide } from '@/core/services/preferences/GuideService'
@@ -17,7 +17,7 @@ import { ACADEMY_COPY, COURSE_COPY } from '@/declarations/academy/copy'
 import { isEncadrement } from '@/declarations/access/roles'
 import { ROUTES, TRAININGS_DONE_PARAM } from '@/declarations/navigation'
 import { COURSE_CATALOG, PAGE_STYLES } from '@/declarations/ui/variants'
-import { MemberStatuses } from '@/utils/constants/hierarchy'
+import { MemberStatuses } from '@/utils/constants/access/hierarchy'
 
 export const metadata: Metadata = { title: ACADEMY_COPY.myTrainingsTitle }
 
@@ -52,7 +52,7 @@ export default async function TrainingsPage({
   const showWelcome = !seen
   const trade = COURSE_SURFACE_REGISTRY.get(mandatory[0]?.surface ?? 'twitch').label
 
-  // A course already sits in the catalogue above
+  // Course already in catalogue
   const courseIds = new Set(courses.map((course) => course.id))
   const trainings = junior
     ? (await myTrainings(session.id, junior.session.functionId, junior.dispositifId)).filter(

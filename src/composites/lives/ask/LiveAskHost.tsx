@@ -3,9 +3,9 @@
 import { usePathname, useRouter } from 'next/navigation'
 import { useMemo, useState } from 'react'
 
-import { MemoraBubble } from '@/composites/search/assistant/MemoraBubble'
+import { MemoraBubble } from '@/composites/search/assistant/chat/MemoraBubble'
 import { useLiveAsks } from '@/core/hooks/data/lives/useLiveAsks'
-import { varied } from '@/core/lib/assistant/variants'
+import { varied } from '@/core/lib/assistant/language/variants'
 import { useAssistantDock } from '@/core/store/assistantDock'
 import type { DockFocus } from '@/core/store/assistantDock'
 import { LIVE_VARIANTS } from '@/declarations/assistant/variants/live'
@@ -13,7 +13,7 @@ import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import { ROUTES } from '@/declarations/navigation'
 
 /**
- * Memora asks in a bubble when a live needs the member, the arrow grows it over the page, then the talk goes on her page
+ * Memora bubble for live need
  * @return {JSX.Element | null}
  */
 
@@ -21,9 +21,9 @@ export const LiveAskHost = () => {
   const router = useRouter()
   const { payload, seen, markSeen, reload } = useLiveAsks()
   const isChatOpen = useAssistantDock((state) => state.greeting !== null)
-  // Memora Intelligence is where the talk goes on, no bubble over it
-  const isIntelligence = usePathname() === ROUTES.intelligence
-  // Sent away by the cross: gone for this visit, the answer still waits in the recap
+  // Memora Intelligence talk continues
+  const isIntelligence = usePathname().startsWith(ROUTES.intelligence)
+  // Sent away by cross for visit
   const [sentAway, setSentAway] = useState<string[]>([])
   const gone = (key: string) => seen.includes(key) || sentAway.includes(key)
 
@@ -46,7 +46,7 @@ export const LiveAskHost = () => {
 
   if (isChatOpen || isIntelligence || !ask) return null
 
-  // Talk handed to the Memora Intelligence page, which continues it
+  // Talk handed to Memora Intelligence
   const enter = () => {
     const focus: DockFocus = {
       scenario: 'live',
@@ -65,11 +65,11 @@ export const LiveAskHost = () => {
     markSeen(`ask:${ask.eventId}`)
     useAssistantDock.getState().carry(focus)
     router.push(ROUTES.intelligence)
-    // The answer is read again so the bubble goes away
+    // Answer reread so bubble goes away
     window.setTimeout(reload, ASSISTANT_SETTINGS.bubbleReloadMs)
   }
 
-  // A question put away can come back on the next visit
+  // Put away question returns next visit
   const dismiss = () => setSentAway((keys) => [...keys, `ask:${ask.eventId}`])
 
   return <MemoraBubble key={ask.eventId} text={asked} onEnter={enter} onDismiss={dismiss} />

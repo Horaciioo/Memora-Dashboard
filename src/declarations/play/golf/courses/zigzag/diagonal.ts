@@ -2,7 +2,7 @@ import { slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Le Saut de diagonale: a ring in front of the tee drops the ball on a far strip, cup straight ahead
+ * Le Saut ring drops ball
  * @return {GolfHoleLayout} - Hole
  */
 

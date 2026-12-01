@@ -3,11 +3,12 @@ import {
   CHAT_BUTTON_LIMITS,
   CHAT_BUTTON_LOOKS,
   CHAT_BUTTON_VARIABLES,
-} from '@/declarations/modview/chatButtons'
-import type { ChatButtonVariable } from '@/declarations/modview/chatButtons'
+} from '@/declarations/modview/settings/chatButtons'
+import type { ChatButtonVariable } from '@/declarations/modview/settings/chatButtons'
 import { CHAT_MODES } from '@/declarations/modview/registries'
-import type { ChatModes, ModChatButton } from '@/types/modview'
-import { normaliseHex } from '@/utils/format/colour'
+import type { ChatModes } from '@/types/live/chat'
+import type { ModChatButton } from '@/types/live/preferences'
+import { normaliseHex } from '@/utils/format/visual/colour'
 
 // Safe key of a button
 const ID_PATTERN = /^[\w-]+$/
@@ -70,7 +71,7 @@ export const shownChatButtons = (buttons: ModChatButton[], modes: ChatModes): Mo
  * Replace the variables of a message
  * @param {string} message - Button message
  * @param {Record<ChatButtonVariable, string | null>} values - Known values
- * @return {string | null} - Line, null when a value lacks
+ * @return {string | null} - Line
  */
 
 export const fillChatButton = (

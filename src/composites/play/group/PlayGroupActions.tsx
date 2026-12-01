@@ -1,7 +1,7 @@
 import { fillPlayMessage, PLAY_GAMES, PLAY_GROUP_COPY } from '@/declarations/play'
 import { PLAY_CREW } from '@/declarations/ui/variants'
-import type { PlayGroupActionView } from '@/types/play'
-import { formatClock, formatShortDay } from '@/utils/format/modview'
+import type { PlayGroupActionView } from '@/types/games/play/group'
+import { formatClock, formatShortDay } from '@/utils/format/domains/modview'
 
 const SENTENCES = {
   joined: PLAY_GROUP_COPY.actionJoined,
@@ -11,7 +11,7 @@ const SENTENCES = {
 } as const
 
 /**
- * Actions tab: what happened in the group, newest first
+ * Group actions tab
  * @param {Object} props - Journal
  * @param {PlayGroupActionView[]} props.actions - Lines
  * @return {JSX.Element}

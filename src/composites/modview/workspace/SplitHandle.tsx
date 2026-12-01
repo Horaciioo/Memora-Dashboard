@@ -7,7 +7,7 @@ import { MODVIEW_WORKSPACE } from '@/declarations/ui/variants'
 export interface SplitHandleProps {
   orientation: 'vertical' | 'horizontal'
   label: string
-  // Pixels moved since the last call, positive towards the end
+  // Pixels moved since the last call
   onMove: (pixels: number) => void
 }
 
@@ -15,7 +15,7 @@ export interface SplitHandleProps {
 const KEY_STEP = 24
 
 /**
- * Handle between two columns or two windows
+ * Handle between columns
  * @param {'vertical' | 'horizontal'} orientation - Line the handle draws
  * @param {string} label - Spoken name
  * @param {(pixels: number) => void} onMove - Movement handler
@@ -32,7 +32,7 @@ export const SplitHandle = ({ orientation, label, onMove }: SplitHandleProps) =>
     let last = isColumn ? event.clientX : event.clientY
 
     const move = (next: globalThis.PointerEvent) => {
-      // A release missed outside the window ends the drag
+      // Missed release ends drag
       if (next.buttons === 0) return stop()
       const point = isColumn ? next.clientX : next.clientY
       onMove(point - last)

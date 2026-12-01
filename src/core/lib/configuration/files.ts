@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import {
@@ -12,10 +12,10 @@ import type { ConfigurationFolder } from '@/declarations/nexus/inventory/configu
 /**
  * Category of a configuration file
  * @typedef {Object} ConfigCategory
- * @property {string} id - Folder and file joined by a hyphen
+ * @property {string} id - Folder & file joined by a hyphen
  * @property {ConfigurationFolder} folder - Folder
  * @property {string} file - File name
- * @property {string} category - Folder/file, the reader path prefix
+ * @property {string} category - Folder/file
  */
 
 export interface ConfigCategory {
@@ -49,7 +49,7 @@ export const categoryOf = (id: string): ConfigCategory | undefined =>
   CONFIG_CATEGORIES.find((entry) => entry.id === id)
 
 /**
- * Leaf values of a file by dotted key
+ * Leaf values of file by key
  * @param {unknown} value - Parsed JSON
  * @param {string} [prefix] - Key so far
  * @return {Record<string, unknown>} - Leaves
@@ -70,6 +70,28 @@ export const flattenLeaves = (value: unknown, prefix = ''): Record<string, unkno
 }
 
 /**
+ * Parsed JSON of a file
+ * @param {string} path - Path without extension
+ * @return {unknown} - Parsed content
+ */
+
+const readShipped = (path: string): unknown => {
+  if (existsSync(`${path}.json`)) return JSON.parse(readFileSync(`${path}.json`, 'utf8'))
+
+  const entries = readdirSync(path)
+    .sort()
+    .map((entry) => entry.replace(/\.json$/, ''))
+
+  // Keys of general.json at folder root
+  return Object.fromEntries(
+    entries.flatMap((entry) => {
+      const content = readShipped(join(path, entry))
+      return entry === 'general' ? Object.entries(content as object) : [[entry, content]]
+    })
+  )
+}
+
+/**
  * Leaves of a file as shipped
  * @param {ConfigCategory} category - Category
  * @return {Record<string, unknown>} - Leaves by dotted key
@@ -77,10 +99,5 @@ export const flattenLeaves = (value: unknown, prefix = ''): Record<string, unkno
 
 export const readFileLeaves = (category: ConfigCategory): Record<string, unknown> =>
   flattenLeaves(
-    JSON.parse(
-      readFileSync(
-        join(process.cwd(), 'src', 'configurations', category.folder, `${category.file}.json`),
-        'utf8'
-      )
-    )
+    readShipped(join(process.cwd(), 'src', 'configurations', category.folder, category.file))
   )

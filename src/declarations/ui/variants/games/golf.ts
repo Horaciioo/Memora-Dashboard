@@ -1,6 +1,6 @@
 import { setupStyles } from '@/declarations/ui/variants/games/play'
 
-// Putt Party pixel slab over the course
+// Putt Party pixel slab
 const GLASS = 'golf-block'
 const CAPTION = 'text-xs leading-none font-black tracking-wide text-[var(--play-ink)] uppercase'
 const FIGURE = 'text-2xl leading-none font-black tabular-nums text-[var(--play-ink-soft)]'
@@ -8,7 +8,7 @@ const ROUND =
   'grid size-9 place-items-center rounded-full text-[var(--play-ink)] transition-transform hover:-translate-y-0.5 hover:bg-[var(--play-chip)]'
 
 /**
- * Golf course screen: the 3D stage and the cards laid over it
+ * Golf 3D stage with cards
  * @type {Record<string, string>}
  */
 
@@ -16,10 +16,10 @@ export const GOLF_BOARD = {
   board: 'flex flex-col gap-4 pb-16',
   stage:
     'golf-hud-theme relative h-[min(72dvh,46rem)] min-h-[24rem] w-full overflow-hidden rounded-[0.7rem_1.1rem_0.8rem_1rem] border-b-[0.4rem] border-[var(--play-golf-deep)] bg-[var(--play-golf-deep)] ring-1 ring-[var(--play-line)] select-none',
-  // Flex fill, iOS drops percent heights
+  // Flex fill
   stageFull: 'h-auto! min-h-0! flex-1 rounded-none! border-b-0! ring-0!',
   boardFull: 'min-h-0 flex-1 pb-0!',
-  // Top row: hole card, players, view keys
+  // Top row hole card & players
   top: 'golf-block-drop pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-3 max-md:items-stretch md:inset-x-5 md:top-4 max-md:top-[calc(0.75rem+env(safe-area-inset-top))] max-md:pr-[3.75rem]',
   hole: `${GLASS} pointer-events-auto flex w-[32rem] max-w-full items-center gap-3 px-5 py-2.5 max-md:w-auto max-md:flex-1 max-md:gap-2 max-md:px-3 max-md:py-2.5 md:order-2`,
   holeBlock:
@@ -34,10 +34,9 @@ export const GOLF_BOARD = {
   view: ROUND,
   viewOn: 'text-[var(--play-accent)]',
   viewIcon: 'size-4',
-  // Phone: the gear and the chat bar hold these
+  // Phone gear & chat bar
   viewDesktop: 'max-md:hidden',
-  // Keys and the settings card hanging under them
-  // Phone: as tall as the hole card beside it
+  // Phone as tall as hole card
   keys: 'pointer-events-auto relative flex max-md:ml-auto md:order-3',
   settings: `${GLASS} absolute top-full right-0 z-10 mt-2 flex w-64 max-w-[calc(100vw-1.5rem)] flex-col gap-0.5 p-2.5`,
   setting:
@@ -50,7 +49,7 @@ export const GOLF_BOARD = {
   watchFaceOn: 'opacity-100 ring-[3px] ring-[var(--play-accent)]',
   watchModes: 'flex items-center gap-1 border-r border-[var(--play-line)] pr-1',
   watchMode: ROUND,
-  // Admin read of the ground spot looked at
+  // Admin ground spot read
   probe: `${GLASS} pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 px-3 py-1 font-mono text-sm font-bold text-[var(--play-ink)] tabular-nums`,
   // Players strip
   players: `${GLASS} pointer-events-auto hidden items-center gap-2.5 px-2.5 py-1.5 md:order-1 md:flex`,
@@ -61,40 +60,40 @@ export const GOLF_BOARD = {
     'absolute -top-1 -right-1 grid size-5 place-items-center bg-[var(--play-golf-bonus)] text-[var(--play-on-art)] ring-2 ring-[var(--play-golf-hud-deep)]',
   playerMarkIcon: 'size-3',
   playerGone: 'opacity-40 grayscale',
-  // Bottom row: power slot, status and gauge, strokes
+  // Bottom row power & gauge
   bottom:
     'golf-block-drop pointer-events-none absolute inset-x-3 bottom-3 flex flex-wrap items-end justify-between gap-3 md:inset-x-5 md:bottom-5 md:gap-3',
-  // Hand: rounded cases, bottom right
+  // Rounded hand cases
   handBox: 'pointer-events-auto flex flex-col items-end gap-2',
   hand: 'flex items-end gap-2 md:gap-3',
-  // Powers acting now, right column under the top bar, a row on phones
+  // Powers acting now
   activeStack:
     'pointer-events-auto absolute top-24 right-3 flex flex-col items-end gap-2 md:right-7 md:top-28 max-md:top-[calc(6.5rem+env(safe-area-inset-top))] max-md:flex-row-reverse max-md:flex-wrap max-md:gap-1.5',
   activeItem: 'golf-active-in group/active relative grid size-11 place-items-center md:size-12',
   activeOrb: 'size-9 md:size-10',
-  // Seconds left, a ring emptying around the orb
+  // Seconds left
   activeRing:
     'pointer-events-none absolute inset-0 rounded-full [background:conic-gradient(var(--play-ink)_calc(var(--left)*1turn),transparent_0)] [mask:radial-gradient(farthest-side,transparent_calc(100%-3px),black_calc(100%-2px))]',
-  // Caster stuck to the top left of the orb, ringed in its seat colour
+  // Caster at orb top left
   activeCaster: 'absolute -top-1 -left-1 ring-2 ring-[var(--seat)]',
   activeDots: 'absolute -bottom-1 left-1/2 flex -translate-x-1/2 gap-0.5',
   activeDot: 'size-1.5 rounded-full bg-[var(--play-ink)]',
   activeWaiting: 'opacity-55 grayscale-[40%]',
   activeTag: `${GLASS} absolute top-1/2 right-full mr-2 -translate-y-1/2 px-2 py-0.5 text-[0.65rem] font-extrabold whitespace-nowrap text-[var(--play-ink)] max-md:hidden`,
   activeTip: `${GLASS} pointer-events-none absolute top-full right-0 z-10 mt-2 w-48 p-2 text-xs font-bold text-[var(--play-ink)] opacity-0 transition-opacity group-hover/active:opacity-100 group-focus-visible/active:opacity-100`,
-  // Family read from the orb ground, never an outline
+  // Family read from the orb ground
   activeBonus: 'rounded-full bg-[color-mix(in_srgb,var(--play-golf-bonus)_30%,transparent)]',
   activeMalus: 'rounded-full bg-[color-mix(in_srgb,var(--play-golf-malus)_35%,transparent)]',
   // Bonus waiting to act
   armed: 'opacity-55 grayscale-[40%]',
-  // Full hand nudge and its word
+  // Full hand nudge & its word
   handFull: 'golf-hand-full',
   handFullTip: `${GLASS} px-3 py-1 text-xs font-extrabold text-[var(--play-ink)]`,
   slot: 'group/slot pointer-events-auto relative grid size-14 place-items-center md:size-[4.75rem] text-[var(--play-on-art)] transition-transform hover:-translate-y-1 disabled:cursor-not-allowed disabled:opacity-60',
-  // Grey cube, nothing to play
+  // Grey cube
   slotEmpty: 'cursor-default opacity-60 hover:translate-y-0',
   slotOrb: 'size-14 md:size-[4.75rem]',
-  // Name and effect, on hover only
+  // Name & effect
   slotTip: `${GLASS} pointer-events-none absolute right-0 bottom-full mb-3 flex w-56 flex-col gap-1 p-3 text-left opacity-0 transition-opacity group-hover/slot:opacity-100 group-focus-visible/slot:opacity-100`,
   slotKind:
     'self-start px-1.5 py-0.5 text-[0.65rem] leading-none font-black tracking-wide text-white uppercase',
@@ -122,7 +121,7 @@ export const GOLF_BOARD = {
   introCard: `${GLASS} play-tick flex flex-col items-center gap-1 px-10 py-6`,
   introHole: 'text-4xl font-extrabold tracking-tight text-[var(--play-ink)]',
   introCourse: 'text-xs font-extrabold tracking-widest text-[var(--play-ink-soft)] uppercase',
-  // Power revealed, used or ended
+  // Power revealed
   cue: 'pointer-events-none absolute inset-x-0 bottom-40 grid place-items-center',
   cueCard: 'golf-cue flex flex-col items-center gap-2',
   cueOrb: 'size-28',
@@ -141,11 +140,11 @@ export const GOLF_BOARD = {
     'play-figure play-figure-golf text-[11rem] leading-none font-black tabular-nums sm:text-[14rem]',
 } as const
 
-// Tone of a column header and its cells
+// Column header tone & cells
 const CARD_CELL = 'border-l-2 border-[var(--play-golf-card-line)] px-2 py-2.5 text-center'
 
 /**
- * Score card bottom left: feed, round table, game stats key
+ * Score card feed & stats
  * @type {Record<string, string>}
  */
 
@@ -181,7 +180,7 @@ export const GOLF_PANEL = {
 } as const
 
 /**
- * Scorecard between two holes and at the end
+ * Scorecard between holes
  * @type {Record<string, string>}
  */
 
@@ -189,7 +188,7 @@ export const GOLF_SCORECARD = {
   overlay:
     'absolute inset-0 z-10 grid place-items-center overflow-y-auto bg-[var(--play-night)]/55 p-4 backdrop-blur-md',
   card: `${GLASS} flex w-full max-w-3xl flex-col gap-4 p-5`,
-  // Card with its stray squares and trophy
+  // Card with its stray squares & trophy
   frame: 'relative mt-16 w-full max-w-3xl',
   frameCard: `${GLASS} flex w-full flex-col gap-4 px-5 pt-8 pb-5`,
   edge: 'pointer-events-none absolute inset-0',
@@ -210,7 +209,7 @@ export const GOLF_SCORECARD = {
   name: 'flex min-w-36 items-center gap-2 px-2 py-2 font-extrabold',
   cell: 'px-2 py-2 text-center font-bold',
   cellPending: 'text-[var(--play-ink-faint)]',
-  // Score against par: under, over
+  // Score against par under
   cellUnder: 'text-[var(--play-golf-glow)]',
   cellOver: 'text-[var(--play-ink-soft)]',
   parRow: 'text-[var(--play-ink-faint)]',
@@ -221,15 +220,15 @@ export const GOLF_SCORECARD = {
 } as const
 
 /**
- * Blurred course panorama behind the golf hub
+ * Blurred course panorama for golf
  * @type {Record<string, string>}
  */
 
 export const GOLF_PANORAMA = {
   root: 'pointer-events-none fixed inset-0 z-0 overflow-hidden',
-  // Oversized so the blur never shows its edge
+  // Oversized so blur hides edge
   stage: 'absolute -inset-[3%] blur-[5px] brightness-[0.85] saturate-[0.7]',
-  // Each course fades in over the last one
+  // Course fades over last
   layer: 'golf-panorama-in absolute inset-0',
   mist: 'absolute inset-0 bg-[linear-gradient(180deg,rgb(255_255_255/0.18)_0%,transparent_30%,transparent_65%,rgb(255_255_255/0.15)_100%)]',
   scrim: 'absolute inset-0 bg-[var(--play-night)]/40',
@@ -249,7 +248,7 @@ const SETUP_TURF =
   'border-[var(--play-golf)] bg-[var(--play-golf)] text-white hover:border-[var(--play-golf)]'
 
 /**
- * Power orb: a lit cube holding the glyph, a kind badge on its corner
+ * Power orb lit cube with glyph
  * @type {Record<string, string>}
  */
 
@@ -262,13 +261,13 @@ export const GOLF_ORB = {
 } as const
 
 /**
- * Setup drawer of a new golf game
+ * New golf setup drawer
  * @type {PlaySetupStyles}
  */
 
 export const GOLF_SETUP = {
   ...setupStyles(SETUP_TURF),
-  // Course cards: the map seen from above, no text
+  // Course cards top view
   courses: 'grid grid-cols-2 gap-3',
   course:
     'group relative aspect-video overflow-hidden rounded-[var(--radius-md)] bg-[var(--color-field)] transition-[opacity,filter] hover:brightness-105',
@@ -287,11 +286,11 @@ export const GOLF_SETUP = {
   powerGroupHead: 'flex flex-wrap items-center justify-between gap-2',
   powerGroupTitle: 'text-xs font-extrabold tracking-wide uppercase',
   powerList: 'grid grid-cols-1 gap-2 min-[30rem]:grid-cols-2 lg:grid-cols-3',
-  // Orb card: tinted by its power, fixed height, dull when off
+  // Orb card tinted by power
   power:
     'relative flex h-20 items-center gap-3 overflow-hidden rounded-[var(--radius-md)] bg-[color-mix(in_srgb,var(--power)_14%,var(--color-field))] px-3 text-left transition-[filter,opacity] hover:brightness-95',
   powerOff: 'opacity-50 grayscale',
-  // Without collisions: greyed, locked, the reason in place of the effect
+  // No collisions greyed & locked
   powerMoot: 'cursor-not-allowed opacity-40 grayscale hover:brightness-100',
   powerOrb: 'size-11 shrink-0',
   powerText: 'flex min-w-0 flex-1 flex-col gap-0.5',
@@ -303,7 +302,7 @@ export const GOLF_SETUP = {
 } as const
 
 /**
- * Vote after the rules: format, tournament length, course
+ * Vote after rules
  * @type {Record<string, string>}
  */
 
@@ -315,7 +314,7 @@ export const GOLF_VOTE = {
   title:
     'golf-plate golf-vote-title px-8 pt-2 pb-1 text-5xl leading-tight font-black tracking-tight text-[var(--play-golf-gold-light)] uppercase [text-shadow:0_3px_0_rgb(0_0_0/0.4)] sm:text-6xl',
   lead: 'golf-plate golf-vote-title px-8 py-2.5 text-center text-sm font-bold tracking-wide text-white uppercase sm:px-12 sm:text-xl',
-  // Dark band behind the cards, flush to the screen
+  // Dark band behind the cards
   deck: 'relative flex w-full flex-col items-center py-7 [--vote-card:clamp(6rem,11vw,11rem)] [--vote-gap:clamp(0.75rem,2.6vw,3.5rem)]',
   band: 'golf-vote-band absolute inset-x-0 inset-y-0 bg-[rgb(24_20_36/0.66)]',
   row: 'relative flex flex-wrap items-start justify-center gap-x-[var(--vote-gap)] gap-y-8 px-4',
@@ -342,7 +341,7 @@ export const GOLF_VOTE = {
     'golf-plate grid min-w-12 place-items-center px-3 py-1 text-2xl leading-none font-black tabular-nums text-[var(--play-golf-gold-light)] sm:min-w-20 sm:px-5 sm:text-4xl',
   timerLow: 'animate-pulse text-white',
   hint: 'golf-plate max-w-xl px-6 py-2 text-center text-sm font-bold text-white/90 sm:text-base',
-  // Hint and keys, close together
+  // Hint & keys
   foot: 'flex flex-col items-center gap-3',
   actions: 'flex items-center justify-center gap-2 sm:gap-3',
   button:
@@ -351,19 +350,19 @@ export const GOLF_VOTE = {
 } as const
 
 /**
- * Classes of a vote screen, one look per game family
+ * Classes of a vote screen
  * @typedef {Record<string, string>} VoteLook
  */
 
 export type VoteLook = Record<keyof typeof GOLF_VOTE, string>
 
 /**
- * Tournament draw: course cards piled, dealt in play order
+ * Tournament course card pile
  * @type {Record<string, string>}
  */
 
 export const GOLF_DECK = {
-  // Scrolls across on a phone when the deal is wider than the screen
+  // Scrolls across when deal too wide
   scroller: 'w-full overflow-x-auto overflow-y-visible px-4 pb-10',
   stage:
     'relative mx-auto [--deck-card:max(min(9rem,calc((100vw-4rem)/var(--deck-span))),min(6rem,calc((100vw-3rem)/3.7)))]',
@@ -378,7 +377,7 @@ export const GOLF_DECK = {
 } as const
 
 /**
- * Free flight over a whole map, opened from the hub
+ * Free flight over a whole map
  * @type {Record<string, string>}
  */
 

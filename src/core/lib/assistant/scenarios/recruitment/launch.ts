@@ -5,13 +5,13 @@ import { RECRUITMENT_SCENARIO_COPY as COPY } from '@/declarations/assistant/scen
 import { RECRUITMENT_PERIOD_TIMES } from '@/declarations/recruitment/registries'
 import { ROUTES } from '@/declarations/navigation'
 import { IDEMPOTENCY_HEADER } from '@/declarations/system/security/idempotency'
-import type { ScenarioStep } from '@/types/scenario'
-import type { RecruitmentSummary } from '@/types/recruitment'
-import { RecruitmentStatuses } from '@/utils/constants/recruitment'
+import type { ScenarioStep } from '@/types/organisation/scenario'
+import type { RecruitmentSummary } from '@/types/organisation/recruitment'
+import { RecruitmentStatuses } from '@/utils/constants/organisation/recruitment'
 
 /**
- * Launch, or start the questions over
- * @param {ScenarioContext} context - Member and data
+ * Launch
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Lancer or changer
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -22,9 +22,9 @@ export const recapAnswer: ScenarioStep = async (context, answer) =>
     : { say: [], next: 'askCreator' }
 
 /**
- * Open the recruitment, as a draft
- * @param {ScenarioContext} context - Member and data
- * @return {Promise<ScenarioMove>} - Done, or why not
+ * Open the recruitment
+ * @param {ScenarioContext} context - Member & data
+ * @return {Promise<ScenarioMove>} - Done
  */
 
 export const launch: ScenarioStep = async (context) => {

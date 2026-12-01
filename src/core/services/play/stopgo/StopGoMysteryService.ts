@@ -26,15 +26,15 @@ import {
 import type { StopGoLockedTable } from '@/core/services/play/stopgo/StopGoTable'
 import { StopGoRefusals } from '@/declarations/play/stopgo/refusals'
 import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
-import type { EngineSession, EngineStep } from '@/types/play'
-import { StopGoMoveKinds } from '@/utils/constants/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
+import { StopGoMoveKinds } from '@/utils/constants/games/stopgo'
 
 /**
- * Play the Mystery draw: top card sealed on a target
+ * Play Mystery draw sealed card
  * @param {StopGoLockedTable} table - Table
  * @param {string} accountId - Player on turn
  * @param {StopGoHandCard} card - Mystery draw from the hand
- * @param {string[]} targets - One opponent, already checked
+ * @param {string[]} targets - One opponent
  * @return {Promise<EngineStep>} - Step
  */
 
@@ -50,7 +50,7 @@ export const sealMystery = async (
   const verdict = canSeal(sealed)
   if (verdict) refuse(verdict)
 
-  // Top of the pile, hidden from every board
+  // Top of the pile
   const found = drawCards(
     { pile: game.drawPile, discard: game.discard, reshuffles: game.reshuffles },
     1,
@@ -73,7 +73,7 @@ export const sealMystery = async (
 }
 
 /**
- * Pay to turn the sealed card into a normal one
+ * Pay turn sealed card normal
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player on turn
  * @param {Record<string, unknown>} raw - Body with turnNo
@@ -92,7 +92,7 @@ export const revealMystery = (
     const verdict = canReveal(sealed)
     if (verdict) refuse(verdict)
 
-    // Distance paid, never below zero
+    // Distance paid
     const race = raceOf(racing(table), table.settings.target)
     const next = applyMysteryReveal(race, accountId)
     const paid = seat.km - next.cars[accountId].km

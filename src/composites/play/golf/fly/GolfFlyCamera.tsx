@@ -16,7 +16,7 @@ const { freeCamera } = GOLF_SETTINGS
 const look = new Vector3()
 
 /**
- * Keys held, read by physical code
+ * Keys held
  * @param {Set<string>} held - Codes held
  * @param {readonly string[]} keys - Codes of an action
  * @return {number} - One when held
@@ -26,7 +26,7 @@ const pressed = (held: Set<string>, keys: readonly string[]): number =>
   keys.some((key) => held.has(key)) ? 1 : 0
 
 /**
- * Free flight over the whole map: keys move, a drag looks, the wheel sets the speed
+ * Free flight whole map keys
  * @param {Object} props - Start
  * @param {Vector3} props.start - Camera spot
  * @param {Vector3} props.target - Spot looked at first

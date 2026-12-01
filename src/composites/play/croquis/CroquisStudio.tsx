@@ -17,20 +17,20 @@ import type { CroquisTool } from '@/declarations/play'
 import { CROQUIS_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Pens and nibs offered, the paper itself is the eraser
+// Pens & nibs offered
 const PENS = CROQUIS_COLORS.map((color, index) => ({ ...color, index })).slice(CROQUIS_FIRST_PEN)
 
-// Every colour, the paper included, for a background change
+// Every colour
 const SWATCHES = CROQUIS_COLORS.map((color, index) => ({ ...color, index }))
 
-// Nibs from thin to thick, kept with their stored index
+// Nibs from thin to thick
 const NIBS = CROQUIS_SIZES.map((nib, index) => ({ nib, index })).sort((a, b) => a.nib - b.nib)
 
-// Drawing size of a nib dot in the picker, in rem
+// Nib dot size in picker
 const dotRem = (size: number): string => `${0.2 + size * 0.03}rem`
 
 /**
- * Drawer's side of the paper: the strokes live here first, then travel to the table
+ * Drawer paper side strokes
  * @param {Object} props - Studio
  * @param {string} props.sessionId - Game
  * @param {CroquisStroke[]} props.initial - Strokes already on the paper

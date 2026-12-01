@@ -1,11 +1,11 @@
-import { playSound, preloadSounds } from '@/core/lib/play/sounds'
+import { playSound, preloadSounds } from '@/core/lib/play/visuals/sounds'
 import { playLevelOf } from '@/core/store/play/playSound'
 import { BOMB_SOUNDS, BOMB_TAKES } from '@/declarations/play/bomb/sounds'
 import type { BombSoundName, BombTakeName } from '@/declarations/play/bomb/sounds'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * Bomb Party sound at the player's level
+ * Bomb Party sound level
  * @param {BombSoundName} sound - Sound
  * @param {number} [level] - Zero to one
  * @return {void}
@@ -16,7 +16,7 @@ export const playBombSound = (sound: BombSoundName, level = 1): void => {
 }
 
 /**
- * One take of a sound heard often
+ * Sound often heard
  * @param {BombTakeName} take - Sound
  * @param {number} [level] - Zero to one
  * @return {void}

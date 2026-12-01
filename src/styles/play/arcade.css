@@ -1,4 +1,4 @@
-/* Play corners, tight like a desktop launcher: every rounded-* in the room, and its portaled modals, reads these */
+/* Play corners tight like launcher */
 :root:has(.play-room, .play-sky),
 .play-room,
 .play-sky {
@@ -9,7 +9,7 @@
   --radius-3xl: 0.625rem;
 }
 
-/* Memora Play room: night sky, neon haze, a floor grid running to the horizon, whatever the theme */
+/* Play room night sky & grid */
 .play-sky,
 .play-room {
   background:
@@ -27,7 +27,7 @@
   color: var(--play-ink);
 }
 
-/* Starfield, two layers of dots */
+/* Starfield with two dot layers */
 .play-room::before {
   content: '';
   position: fixed;
@@ -98,14 +98,14 @@
     inset 0 0 0 1px var(--play-line);
 }
 
-/* Hero key, same depth, just larger */
+/* Larger hero key same depth */
 .play-key-hero:disabled {
   background: var(--play-panel-strong);
   color: var(--play-ink-faint);
   box-shadow: inset 0 0 0 1px var(--play-line);
 }
 
-/* Invite key, orange with the same depth */
+/* Orange invite key same depth */
 .play-key-orange {
   background: var(--play-bomb);
   color: var(--play-on-art);
@@ -124,7 +124,7 @@
   box-shadow: 0 0.05rem 0 var(--play-bomb-deep);
 }
 
-/* Destructive key, same depth as the others */
+/* Destructive key same depth */
 .play-key-danger {
   background: var(--color-danger);
   color: var(--color-on-solid);
@@ -143,7 +143,7 @@
   box-shadow: 0 0.05rem 0 color-mix(in srgb, var(--color-danger) 62%, black);
 }
 
-/* Game card lifts and its art drifts */
+/* Game card lifts & its art drifts */
 .play-card {
   transition:
     transform var(--motion-duration-panel) var(--motion-ease-out),
@@ -184,7 +184,7 @@
   }
 }
 
-/* A hub on paper: dark ink, no sky */
+/* Paper hub dark ink */
 .play-room:has(.play-paper),
 .play-room:has(.play-ground-sheet) {
   --play-ink: var(--play-night);
@@ -226,7 +226,7 @@
   display: none;
 }
 
-/* Frosted glass, opaque enough to read what sits on it */
+/* Opaque frosted glass */
 .play-glass {
   background: var(--play-glass);
   backdrop-filter: blur(18px) saturate(160%);
@@ -238,7 +238,7 @@
 }
 
 @layer components {
-  /* Golf HUD takes the tones of the map: the stage sets hud, shadow and accent */
+  /* Golf HUD takes map tones */
   .golf-hud-theme {
     --play-golf-hud-light: color-mix(in srgb, var(--play-golf-hud) 70%, white);
     --play-golf-hud-deep: color-mix(in srgb, var(--play-golf-hud) 70%, black);
@@ -249,7 +249,7 @@
     --play-golf-card-ink: color-mix(in srgb, var(--play-golf-hud) 40%, black);
   }
 
-  /* Golf block: Putt Party slab, flat magenta, stepped pixel corners, hard cyan drop */
+  /* Golf block flat magenta */
   .golf-block {
     --play-ink: var(--play-golf-hud-ink);
     --play-ink-soft: var(--play-golf-hud-value);
@@ -288,7 +288,7 @@
       inset 0 -0.35rem 0 var(--play-golf-hud-deep);
   }
 
-  /* Dark pixel plate of the vote screens */
+  /* Dark pixel plate for vote screens */
   .golf-plate {
     background: rgb(30 22 40 / 0.8);
     clip-path: polygon(
@@ -315,12 +315,12 @@
     );
   }
 
-  /* Pixel slab sits on a hard cyan offset */
+  /* Pixel slab on hard cyan offset */
   .golf-block-drop {
     filter: drop-shadow(0.3rem 0.3rem 0 var(--play-golf-hud-shadow));
   }
 
-  /* Power orb: a cube lit from above, one tone per power */
+  /* Power orb cube lit from above */
   .golf-orb {
     --orb-top: color-mix(in srgb, var(--power) 55%, white);
     --orb-side: color-mix(in srgb, var(--power) 66%, black);
@@ -343,7 +343,7 @@
     animation: golf-orb-rainbow 2.4s linear infinite;
   }
 
-  /* Inner chip of a block, square-ish too */
+  /* Inner chip of block */
   .golf-chip {
     border-radius: 0;
     box-shadow:
@@ -352,7 +352,7 @@
   }
 }
 
-/* Trophy gleam: glow, sheen sweep, twinkling stars */
+/* Trophy gleam with sheen sweep */
 .golf-trophy {
   filter: drop-shadow(0 0 0.5rem color-mix(in srgb, var(--play-golf-gold) 65%, transparent));
   animation: golf-glow 2.4s ease-in-out infinite alternate;
@@ -396,7 +396,7 @@
   }
 }
 
-/* Vote: cards pop in one by one, leave on a pick, the band and titles wipe in */
+/* Vote cards pop in turn */
 .golf-vote-card {
   animation: golf-vote-in 460ms cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--i, 0) * 70ms) backwards;
 }
@@ -470,7 +470,7 @@
   }
 }
 
-/* Half circle: slow at the top, quick at both ends */
+/* Half circle slow top quick ends */
 @keyframes golf-vote-arc {
   0% {
     translate: 0 0;
@@ -491,7 +491,7 @@
   }
 }
 
-/* Frost on the screen edges while the course is iced */
+/* Frost on screen edges */
 .golf-frost {
   background: radial-gradient(
     ellipse at center,
@@ -554,7 +554,7 @@
   }
 }
 
-/* Dock bubble grows from the bottom, its content rising after it */
+/* Dock bubble grows from bottom */
 .play-rise {
   transform-origin: bottom center;
   animation: play-rise var(--motion-duration-panel) var(--motion-ease-out) backwards;
@@ -568,12 +568,12 @@
   animation-delay: 160ms;
 }
 
-/* Each phase of a round rises in */
+/* Each phase rises in */
 .play-phase {
   animation: play-rise-content var(--motion-duration-panel) var(--motion-ease-out) backwards;
 }
 
-/* Score rows rise in turn, their bar grows from the old total */
+/* Score rows rise in turn */
 .play-score-row {
   animation: play-rise-content var(--motion-duration-panel) var(--motion-ease-out) backwards;
   animation-delay: calc(var(--row, 0) * 90ms);
@@ -589,7 +589,7 @@
   }
 }
 
-/* Thought bubbles pop from the key upwards */
+/* Thought bubbles pop upward */
 .play-pop {
   animation: play-pop 220ms var(--motion-ease-out) backwards;
 }
@@ -625,7 +625,7 @@
   }
 }
 
-/* Seat cards rise in when someone joins, the tick pops when someone is ready */
+/* Seat cards rise when someone joins */
 .play-seat {
   animation: play-seat-in 360ms var(--motion-ease-out) backwards;
 }
@@ -648,7 +648,7 @@
   }
 }
 
-/* Side chat slides in from the right edge, and back out when folded */
+/* Side chat slides from right */
 .play-side-in {
   animation: play-side-in 300ms var(--motion-ease-out) backwards;
 }
@@ -702,7 +702,7 @@
   }
 }
 
-/* Chunky 3D figure, stacked shadows for depth */
+/* Chunky figure stacked shadows */
 .play-figure {
   color: var(--play-ink);
   text-shadow:
@@ -721,7 +721,7 @@
   --play-key: var(--play-baccalaureat);
 }
 
-/* Each new number drops in and settles */
+/* Each new number drops in & settles */
 .play-tick {
   animation: play-tick 700ms var(--motion-ease-out) backwards;
 }
@@ -749,7 +749,7 @@
   }
 }
 
-/* XP won drifts up slowly, sways a little and fades the higher it goes */
+/* XP drifts up sways & fades */
 .play-xp {
   animation:
     play-xp 5600ms cubic-bezier(0.25, 0.6, 0.3, 1) backwards,
@@ -794,7 +794,7 @@
   }
 }
 
-/* Power icon spins up and fades out */
+/* Power icon spins up & fades out */
 .golf-cue {
   animation: golf-cue 1600ms var(--motion-ease-out) backwards;
 }
@@ -869,7 +869,7 @@
   }
 }
 
-/* Confetti pieces fall once, each with its own drift and spin */
+/* Confetti falls once with spin */
 .play-confetti {
   left: var(--x);
   width: var(--w);
@@ -894,7 +894,7 @@
   }
 }
 
-/* Bomb Party ground: ember night, a fire glow rising from the floor */
+/* Ember night with fire glow */
 .play-room:has(.play-fuse) {
   background:
     radial-gradient(
@@ -920,7 +920,7 @@
     );
 }
 
-/* Écho hub: a sound ring spreading from the pointer */
+/* Écho hub sound ring */
 .echo-ripple {
   position: absolute;
   top: var(--y);
@@ -958,7 +958,7 @@
   --play-arrow-reach: 27cqi;
 }
 
-/* Seat on the orbit, kept upright */
+/* Orbit seat kept upright */
 .play-bomb-seat {
   position: absolute;
   top: 50%;
@@ -982,7 +982,7 @@
   filter: blur(0.4px);
 }
 
-/* Arrow from the bomb to the player on turn */
+/* Arrow from bomb to player */
 .play-bomb-arrow {
   position: absolute;
   top: 50%;
@@ -1005,7 +1005,7 @@
   filter: drop-shadow(0 0 0.5rem var(--play-bomb));
 }
 
-/* The bomb breathes, faster and wider as it heats */
+/* Bomb breathes faster when hot */
 .play-bomb {
   animation: play-bomb-breathe calc(1.6s - 1.15s * var(--heat, 0)) ease-in-out infinite;
 }
@@ -1016,7 +1016,7 @@
   }
 }
 
-/* Shell glowing hot, orange turning red */
+/* Shell glows hot orange */
 .play-bomb-heat {
   fill: color-mix(in srgb, var(--play-bomb-red) calc(var(--heat, 0) * 100%), var(--play-bomb));
   opacity: calc(var(--heat, 0) * 0.85);
@@ -1030,7 +1030,7 @@
   transition: scale 200ms linear;
 }
 
-/* Last stretch: the shell shivers */
+/* Last stretch shell shivers */
 .play-bomb-tremble {
   animation: play-bomb-tremble 90ms linear infinite alternate;
 }
@@ -1065,7 +1065,7 @@
   }
 }
 
-/* Blast: a flash ring and a kick */
+/* Flash ring & kick */
 .play-bomb-blast {
   animation: play-bomb-kick 520ms var(--motion-ease-out);
 }
@@ -1107,7 +1107,7 @@
   }
 }
 
-/* Shockwave ring and flying sparks */
+/* Shockwave ring & flying sparks */
 .play-bomb-shockwave,
 .play-bomb-shockwave::after {
   content: '';
@@ -1183,7 +1183,7 @@
   }
 }
 
-/* Heart won: pop, ring and a floating tag */
+/* Heart won pop & floating tag */
 .play-heart-gain {
   animation: play-heart-pop 900ms var(--motion-ease-out);
 }
@@ -1262,7 +1262,7 @@
   }
 }
 
-/* Ceiling reached: golden hearts, glowing */
+/* Golden glowing hearts at ceiling */
 .play-hearts-max svg,
 .play-hearts-max .play-heart-tag {
   color: var(--play-heart-gold);
@@ -1321,7 +1321,7 @@
   }
 }
 
-/* Selected row, outline fading from grey to white */
+/* Selected row outline fades in */
 .play-pick {
   position: relative;
 }
@@ -1343,7 +1343,7 @@
     linear-gradient(#000 0 0);
 }
 
-/* Golf hub ground: dusk over a rolling green */
+/* Golf hub dusk over green */
 .play-room:has(.play-turf) {
   background:
     radial-gradient(
@@ -1372,7 +1372,7 @@
     );
 }
 
-/* Golf hub panorama: next course fades in over the last */
+/* Golf panorama next course fades */
 .golf-panorama-in {
   animation: golf-panorama-in var(--panorama-fade, 1800ms) ease-in-out backwards;
 }
@@ -1392,7 +1392,7 @@
   --play-key: var(--play-golf);
 }
 
-/* Golf logo: a ball hopping on the spot, its shadow breathing */
+/* Golf logo ball hops */
 .play-bounce,
 .play-bounce-shadow {
   transform-box: fill-box;
@@ -1441,7 +1441,7 @@
   }
 }
 
-/* Phone tab change: the page slides from the tab side */
+/* Phone tab change slides page */
 @utility play-slide-right {
   --play-slide-from: 30%;
   @media (prefers-reduced-motion: no-preference) {
@@ -1473,12 +1473,12 @@
   }
 }
 
-/* Heavy decor cut from the Play settings */
+/* Heavy decor cut from settings */
 .play-room[data-light] :is(.play-floor, .play-floor *, .play-art, .play-art *) {
   animation: none !important;
 }
 
-/* Hub scenery: rays turn slowly, set pieces bob and sway */
+/* Hub rays turn & pieces sway */
 .play-scenery-rays {
   animation: play-scenery-turn 160s linear infinite;
 }
@@ -1523,7 +1523,7 @@
   }
 }
 
-/* Server busy: the brain hops and leans */
+/* Server busy brain hops */
 .play-busy-in {
   animation: play-busy-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
 }
@@ -1544,7 +1544,7 @@
   animation-delay: 300ms;
 }
 
-/* Loading screen: drifting glow, hopping logo, step fading in */
+/* Loading glow & hopping logo */
 .play-loading-glow {
   animation: play-loading-drift 7s ease-in-out infinite alternate;
 }
@@ -1557,7 +1557,7 @@
   animation: play-loading-step 360ms var(--motion-ease-out) both;
 }
 
-/* Squares of the loading screen: they pop in at random, then pop out the same way */
+/* Loading squares pop in & out */
 .play-square-in {
   animation: play-square-in 260ms var(--motion-ease-out) var(--square-delay, 0ms) both;
 }
@@ -1721,7 +1721,7 @@
   animation: play-launch-panel 350ms var(--motion-ease-out) both;
 }
 
-/* Phone: the game sheet rises from the bottom */
+/* Phone game sheet rises from bottom */
 @utility play-launch-sheet {
   animation: play-launch-sheet 350ms var(--motion-ease-out) both;
 }
@@ -1777,7 +1777,7 @@
   }
 }
 
-/* Memora Play own loader: the pixel brain beats while a hub loads */
+/* Play pixel brain beats */
 .play-brain-load {
   animation: play-brain-beat 0.9s ease-in-out infinite;
 }

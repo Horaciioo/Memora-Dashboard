@@ -1,9 +1,9 @@
 import type { ModerationKind } from '@prisma/client'
 
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
- * How each gesture of the log reads
+ * Each gesture log reads
  * @type {Record<ModerationKind, { label: string, icon: IconName }>}
  */
 
@@ -128,7 +128,7 @@ export const LIVE_REPORT_COPY = {
 } as const
 
 /**
- * Colour of each Livecon level on the report frise
+ * Colour of each Livecon level
  * @type {Record<number, string>}
  */
 
@@ -139,7 +139,7 @@ export const LIVECON_FRISE_COLOURS: Record<number, string> = {
 }
 
 /**
- * Copy of the moderation view of a member's file
+ * Copy of member moderation view
  * @type {Record<string, string>}
  */
 

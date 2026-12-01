@@ -7,7 +7,7 @@ import { useAssistantDock } from '@/core/store/assistantDock'
 import { ASSISTANT_COPY } from '@/declarations/assistant/copy'
 import { ASSISTANT_KEYS } from '@/declarations/assistant/settings'
 import { SEARCH_LAUNCHER } from '@/declarations/ui/blocks'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { BUTTON_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -30,7 +30,7 @@ export interface SearchLauncherProps {
 }
 
 /**
- * Memora bar opening the chat, Cmd K opens the palette
+ * Memora bar opening the chat
  * @param {string} [className] - Classes overriding the standard glyph button
  * @param {string} [iconClassName] - Classes overriding the standard glyph size
  * @param {boolean} [expanded] - Renders the full bar
@@ -53,7 +53,7 @@ export const SearchLauncher = ({
     if (!shortcut) return
 
     const onKeyDown = (event: KeyboardEvent) => {
-      // Cmd or Ctrl plus K opens the palette, plus J the chat, from anywhere
+      // Ctrl or Cmd plus K palette
       const key = event.key?.toLowerCase()
       if (
         !(event.metaKey || event.ctrlKey) ||

@@ -2,27 +2,27 @@
 
 import { useState } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import Link from '@/components/elements/navigation/AppLink'
 import { LIVE_COPY } from '@/declarations/lives/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { RELEASE_NOTICE } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { LIVE_NOTICE } from '@/declarations/ui/variants'
-import type { LiveBeacon } from '@/types/lives'
+import type { LiveBeacon } from '@/types/live/lives'
 import { cn } from '@/utils/classnames'
-import { LiveStatuses } from '@/utils/constants/lives'
+import { LiveStatuses } from '@/utils/constants/live/lives'
 
 export interface LiveRailNoticeProps {
   live: LiveBeacon | null
-  // Share of the shortcut row, 0 to 1
+  // Share of the shortcut row
   pointedAt?: number
 }
 
 /**
  * Live rail notice
  * @param {LiveBeacon | null} live - Open lives
- * @param {number} [pointedAt] - Draws the point under this share of the row
+ * @param {number} [pointedAt] - Point drawn under row share
  * @return {JSX.Element | null}
  */
 

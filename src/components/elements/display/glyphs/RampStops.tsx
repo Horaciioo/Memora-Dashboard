@@ -1,11 +1,11 @@
-import { visionSafe } from '@/utils/format/colour'
+import { visionSafe } from '@/utils/format/visual/colour'
 
 export interface RampStopsProps {
   colours: (string | undefined)[]
 }
 
 /**
- * Evenly spaced gradient stops, the middle one optional
+ * Evenly spaced gradient stops
  * @param {RampStopsProps} props - Colours from start to end
  * @return {JSX.Element[]}
  */

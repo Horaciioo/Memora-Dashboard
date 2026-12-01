@@ -1,5 +1,5 @@
 import { createRegistry } from '@/core/lib/registry'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
  * Block offered by the slash menu
@@ -9,7 +9,7 @@ import type { IconName } from '@/declarations/ui/icons'
  * @property {IconName} icon - Menu glyph
  * @property {string[]} keywords - Filter words
  * @property {string} [shortcut] - Markdown typed at line start
- * @property {boolean} convertible - A text block may turn into it
+ * @property {boolean} convertible - Text block may turn into it
  */
 
 interface PageBlockOption {
@@ -168,7 +168,7 @@ export const filterBlocks = (query: string): PageBlockKind[] => {
   const needle = query.trim().toLowerCase()
   if (!needle) return PAGE_BLOCKS.keys
 
-  // Label beats keyword, start beats middle
+  // Label beats keyword
   const score = (kind: PageBlockKind): number => {
     const { label, keywords } = PAGE_BLOCKS.get(kind)
     const name = label.toLowerCase()

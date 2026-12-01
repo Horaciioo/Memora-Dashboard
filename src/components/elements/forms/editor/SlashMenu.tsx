@@ -1,8 +1,8 @@
 'use client'
 
-import { EDITOR_COPY } from '@/declarations/ui/copy/forms'
+import { EDITOR_COPY } from '@/declarations/ui/copy/forms/editor'
 import type { SlashCommand } from '@/declarations/ui/editor'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BLOCK_EDITOR } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -17,7 +17,7 @@ export interface SlashMenuProps {
 
 /**
  * Block menu above the caret
- * @param {SlashMenuProps} props - Commands and handlers
+ * @param {SlashMenuProps} props - Commands & handlers
  * @return {JSX.Element}
  */
 

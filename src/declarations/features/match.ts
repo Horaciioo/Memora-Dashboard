@@ -1,7 +1,7 @@
 import type { FeatureDefinition } from '@/declarations/features/types'
 
 /**
- * Segments of a path, empty ones dropped
+ * Segments of a path
  * @param {string} path - Path
  * @return {string[]} - Segments
  */
@@ -9,7 +9,7 @@ import type { FeatureDefinition } from '@/declarations/features/types'
 const segmentsOf = (path: string): string[] => path.split('/').filter(Boolean)
 
 /**
- * Pattern covers a path, as a prefix where * stands for one segment
+ * Pattern covers a path
  * @param {string[]} pattern - Pattern segments
  * @param {string[]} path - Path segments
  * @return {boolean} - Covered
@@ -32,7 +32,7 @@ interface FeaturePattern {
 }
 
 /**
- * Longest pattern first, so a sub-page beats its page
+ * Longest pattern first
  * @param {FeatureDefinition[]} features - Registry
  * @param {'routes' | 'api'} side - Screens or endpoints
  * @return {FeaturePattern[]} - Sorted patterns
@@ -51,7 +51,7 @@ export const buildPatterns = (
 /**
  * Feature owning a path
  * @param {FeaturePattern[]} patterns - Sorted patterns
- * @param {string} path - Path, query ignored
+ * @param {string} path - Path
  * @return {string | null} - Feature key
  */
 

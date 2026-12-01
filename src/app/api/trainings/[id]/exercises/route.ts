@@ -2,7 +2,7 @@ import { invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import type { ExerciseAnswer } from '@/core/lib/curriculum/scoring'
 import { submitExercise } from '@/core/services/academy/training/CurriculumService'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 
 export const POST = createProtectedRoute({
   descriptor: { summary: 'Answer one exercise of an interactive course', tags: ['academy'] },

@@ -2,12 +2,12 @@ import 'server-only'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import type { WorkViewer } from '@/core/services/work/visibility'
 import { CALENDAR_SOURCE_REGISTRY } from '@/declarations/calendar/registries'
-import type { PermissionHelpers } from '@/types/auth'
-import type { CalendarEntry, CalendarFace } from '@/types/calendar'
-import { CalendarKinds, EventVisibilities } from '@/utils/constants/workflow'
-import { dashedTitle } from '@/utils/format/calendar'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { CalendarEntry, CalendarFace } from '@/types/organisation/calendar'
+import { CalendarKinds, EventVisibilities } from '@/utils/constants/organisation/calendar'
+import { dashedTitle } from '@/utils/format/domains/calendar'
 import { byHierarchy } from '@/core/services/reference/functions'
-import type { CalendarKindName, CalendarSourceName } from '@/utils/constants/workflow'
+import type { CalendarKindName, CalendarSourceName } from '@/utils/constants/organisation/workflow'
 
 /**
  * Window a projection is read for
@@ -26,7 +26,7 @@ export interface ProjectionContext {
   viewer: WorkViewer
 }
 
-// The creator a member works for carries the colour of everything they appear in
+// Creator colour on all member appearances
 export const FUNCTION_SHAPE = {
   select: {
     displayName: true,
@@ -85,7 +85,7 @@ export const memberFunction = (
 }
 
 /**
- * Read the creator colour a member lends to an entry
+ * Read creator colour of entry
  * @param {ProjectedMember | null | undefined} member - Member the entry is about
  * @return {string | null} - Colour to draw
  */
@@ -94,7 +94,7 @@ export const creatorAccent = (member: ProjectedMember | null | undefined): strin
   member?.youtubers[0]?.accent ?? null
 
 /**
- * Read the creator a member works for
+ * Read creator member works for
  * @param {ProjectedMember | null | undefined} member - Member the entry is about
  * @return {string | null} - Creator identifier
  */
@@ -172,7 +172,7 @@ export const projected = ({
   return {
     id: `${source.toLowerCase()}:${id}`,
     source,
-    // Anything spanning whole days reads as a band
+    // Whole-day span reads as band
     kind: kind ?? (allDay ? CalendarKinds.Period : CalendarKinds.Event),
     title: dashedTitle(title, face?.name),
     emoji: emoji ?? null,

@@ -1,5 +1,5 @@
 import { LaurelWreath } from '@/composites/play/skin/laurel/LaurelWreath'
-import { LAUREL } from '@/declarations/play/laurel'
+import { LAUREL } from '@/declarations/play/progress/laurel'
 
 export interface LaurelSweepProps {
   stage: number
@@ -8,7 +8,7 @@ export interface LaurelSweepProps {
 
 /**
  * Light passing over the leaves
- * @param {LaurelSweepProps} props - Stage and frame id
+ * @param {LaurelSweepProps} props - Stage & frame id
  * @return {JSX.Element}
  */
 

@@ -6,7 +6,7 @@ import type { PointerEvent } from 'react'
 /**
  * Rows reordered by mouse or finger
  * @param {(from: string, to: string) => void} move - Reorder gesture
- * @return {Object} - Held row and handlers
+ * @return {Object} - Held row & handlers
  */
 
 export const usePointerSort = (move: (from: string, to: string) => void) => {

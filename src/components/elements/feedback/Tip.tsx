@@ -7,13 +7,13 @@ import { FloatingLayer } from '@/components/structures/overlays/FloatingLayer'
 import { TIP } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Space between anchor and bubble
+// Space between anchor & bubble
 const TIP_GAP = 8
 
 export interface TipProps {
   label: string
   className?: string
-  // Bubble lifted to the body, never clipped by a panel
+  // Bubble lifted to the body
   floating?: boolean
   // Floating bubble under its anchor
   below?: boolean
@@ -21,7 +21,7 @@ export interface TipProps {
 }
 
 /**
- * Instant label above a glyph, arrow pointing at it
+ * Instant label above a glyph
  * @param {string} label - Name shown
  * @param {string} [className] - Wrapper classes
  * @param {boolean} [floating] - Bubble lifted out of clipping parents

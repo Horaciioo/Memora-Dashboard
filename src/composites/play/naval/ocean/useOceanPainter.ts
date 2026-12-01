@@ -12,14 +12,14 @@ import { currentTier, reportFrame } from '@/composites/play/naval/ocean/tier'
 import { NAVAL_QUALITY } from '@/declarations/play/naval/quality'
 import { NAVAL_SHAKE, NAVAL_VIEW } from '@/declarations/play/naval/view'
 import { NAVAL_WEAPONS } from '@/declarations/play/naval/weapons'
-import { NavalQualities } from '@/utils/constants/play'
+import { NavalQualities } from '@/utils/constants/games/naval'
 import { SECOND_MS } from '@/utils/constants/time'
 import { prefersReducedMotion } from '@/utils/motion'
 
 export type { OceanScene } from '@/composites/play/naval/ocean/paintOcean'
 
 /**
- * Latest scene and whether it still has to be painted
+ * Latest scene paint state
  * @typedef {Object} OceanFeed
  */
 
@@ -29,7 +29,7 @@ interface OceanFeed {
 }
 
 /**
- * Canvas sized to its box at the tier density
+ * Canvas sized at tier density
  * @param {HTMLCanvasElement} element - Canvas
  * @param {OceanPen} pen - Pen
  * @param {number} ceiling - Tier pixel ceiling
@@ -45,10 +45,10 @@ const fitCanvas = (element: HTMLCanvasElement, pen: OceanPen, ceiling: number): 
 }
 
 /**
- * Screen shake of the strike under way, scaled by the tier
+ * Strike screen shake
  * @param {OceanScene} scene - Scene
  * @param {number} share - Strike shake share
- * @param {number} tierShake - Tier shake share, zero under reduced motion
+ * @param {number} tierShake - Tier shake share
  * @return {string} - Translate value
  */
 
@@ -60,11 +60,11 @@ const shakeOf = ({ playing }: OceanScene, share: number, tierShake: number): str
 }
 
 /**
- * Paint loop of a canvas: full pace during a strike, idle pace otherwise, none out of sight
+ * Canvas paint loop pace
  * @param {HTMLCanvasElement} element - Canvas
  * @param {CanvasRenderingContext2D} ctx - Pen
  * @param {OceanFeed} feed - Scene feed
- * @return {() => void} - Stops and frees the layers
+ * @return {() => void} - Stops & frees the layers
  */
 
 const startOcean = (element: HTMLCanvasElement, ctx: CanvasRenderingContext2D, feed: OceanFeed) => {
@@ -74,7 +74,7 @@ const startOcean = (element: HTMLCanvasElement, ctx: CanvasRenderingContext2D, f
   let busyAt: number | null = null
   const tick = (now: number) => {
     const { name, tier: picked } = currentTier()
-    // Reduced motion: still sea, flash and mark only
+    // Reduced motion still sea
     const tier = isCalm ? { ...picked, life: 0, follow: false, shake: 0 } : picked
     const scene = feed.scene.current
     const fps = name === NavalQualities.Minimal ? NAVAL_QUALITY.ecoFps : NAVAL_VIEW.idleFps
@@ -108,9 +108,9 @@ const startOcean = (element: HTMLCanvasElement, ctx: CanvasRenderingContext2D, f
 }
 
 /**
- * Paint loop of a sea on a canvas
+ * Sea canvas paint loop
  * @param {RefObject<HTMLCanvasElement | null>} canvas - Canvas
- * @param {OceanScene} scene - Scene, read on every frame
+ * @param {OceanScene} scene - Scene
  * @return {void}
  */
 
@@ -119,7 +119,7 @@ export const useOceanPainter = (
   scene: OceanScene
 ): void => {
   const latest = useRef(scene)
-  // A new scene paints on the next frame, whatever the pace
+  // New scene paints next frame
   const isDirty = useRef(true)
   useEffect(() => {
     latest.current = scene

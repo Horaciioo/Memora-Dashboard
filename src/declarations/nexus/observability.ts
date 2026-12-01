@@ -7,7 +7,7 @@ const node = readNode(nexus.observability, 'system/nexus.observability')
 const count = (key: string, fallback: number, min: number, max: number): number =>
   readInteger(node[key], { path: `system/nexus.observability.${key}`, fallback, min, max })
 
-// Share between 0 and 1
+// Share between 0 & 1
 const share = (key: string, fallback: number): number => {
   const value = node[key]
 
@@ -26,7 +26,7 @@ const windows = (): number[] => {
 }
 
 /**
- * Error journal, logs and metrics bounds
+ * Error journal
  * @type {Record<string, number | number[]>}
  */
 

@@ -1,12 +1,12 @@
 import { invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { setMyTraining } from '@/core/services/academy/AcademyService'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import { Permissions } from '@/utils/constants/permissions'
-import type { MyTrainingAction } from '@/types/academy'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { MyTrainingAction } from '@/types/training/courses'
 
-// Moves a junior may apply to their own attendance
+// Junior moves for own attendance
 const ACTIONS: MyTrainingAction[] = ['start', 'resume', 'restart', 'abandon', 'complete']
 
 export const PATCH = createProtectedRoute({

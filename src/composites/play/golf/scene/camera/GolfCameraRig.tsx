@@ -20,14 +20,14 @@ import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 const { camera } = GOLF_SETTINGS
 
 /**
- * Camera following a ball, or over the whole hole
+ * Camera following a ball
  * @param {Object} props - Rig
  * @param {RefObject<GolfRig>} props.rigRef - Shared rig
  * @param {GolfHole} props.hole - Hole
  * @param {string | null} props.focusId - Ball followed
  * @param {string} props.map - Map of the hole
  * @param {GolfPoint} props.origin - Hole spot on its map
- * @param {GolfHole['bounds'][]} props.taken - Other holes of the map, in the flight box
+ * @param {GolfHole['bounds'][]} props.taken - Other holes of the map
  * @return {null}
  */
 
@@ -47,23 +47,23 @@ export const GolfCameraRig = ({
   taken: GolfHole['bounds'][]
 }) => {
   const before = useRef({ map, origin })
-  // Map shift still to apply to the view
+  // Map shift still to apply
   const shift = useRef<GolfPoint>([0, 0])
 
-  // Same map: the view keeps its spot and flies to the next hole
+  // Same map keeps spot
   useEffect(() => {
     const last = before.current
     before.current = { map, origin }
     if (last.map !== map) return
     shift.current = [origin[0] - last.origin[0], origin[1] - last.origin[1]]
   }, [map, origin])
-  // Free flight reaches every hole of the map
+  // Free flight reaches every hole
   useEffect(() => {
     rigRef.current.free.box = freeBox([hole.bounds, ...taken])
   }, [rigRef, hole, taken])
   const overview = useMemo(() => overviewOf(hole), [hole])
   const tee = useMemo(() => new Vector3(hole.tee[0], 0, hole.tee[1]), [hole])
-  // Share of the overview framing, eased so only the switch glides
+  // Share of the overview framing
   const overviewMix = useRef(0)
 
   useFrame(({ camera: view }, delta) => {
@@ -78,13 +78,13 @@ export const GolfCameraRig = ({
       rig.free.position.z -= dz
       shift.current = [0, 0]
     }
-    // Held keys turn and zoom
+    // Held keys turn & zoom
     rig.yaw += rig.turn * camera.turnSpeed * delta
     rig.distance = clampDistance(rig.distance * Math.exp(rig.zoom * camera.keyZoom * delta))
     rig.pitch = clampPitch(rig.pitch + rig.climb * camera.keyPitch * delta)
 
     const followed = focusId ? rig.spots.get(focusId) : undefined
-    // The end of hole sequence frames the balls, else the overview the hole
+    // End of hole frames balls
     const frame = rig.pin ?? (rig.isOverview ? overview : null)
     const focus = frame ? frame.center : (followed ?? tee)
     const blend = 1 - Math.exp(-camera.follow * delta)
@@ -97,7 +97,7 @@ export const GolfCameraRig = ({
     )
     const pitch = MathUtils.lerp(rig.pitch, camera.overviewPitch, overviewMix.current)
     if (flyFree(rig, view, delta, { distance, pitch })) return
-    // Turns and drags land on the very frame, only the followed point eases
+    // Turns & drags land on frame
     cameraSpot(rig.target, rig.yaw, distance, pitch, view.position)
     view.lookAt(rig.target)
   })

@@ -4,18 +4,18 @@ import { Tip } from '@/components/elements/feedback/Tip'
 import { useState, type MouseEvent } from 'react'
 import { BottomSheet } from '@/components/structures/overlays/BottomSheet'
 import { RailSwitch } from '@/components/elements/actions/RailSwitch'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { CalendarMiniMonth } from '@/composites/calendar/CalendarMiniMonth'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { CALENDAR_KIND_REGISTRY, CALENDAR_LAYER_REGISTRY } from '@/declarations/calendar/registries'
 import { CALENDAR_RAIL_TABS, type CalendarRailTab } from '@/declarations/calendar/switches'
-import { ICONS } from '@/declarations/ui/icons'
-import { railIcon } from '@/declarations/ui/railIcons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import { railIcon } from '@/declarations/ui/glyphs/railIcons'
 import { BOTTOM_SHEET, CALENDAR_SIDEBAR, FILTER_STYLES } from '@/declarations/ui/variants'
-import type { FieldOption } from '@/types/forms'
+import type { FieldOption } from '@/types/content/forms'
 import { cn } from '@/utils/classnames'
-import type { CalendarUnit } from '@/utils/format/calendar'
-import type { CalendarKindName, CalendarLayerName } from '@/utils/constants/workflow'
+import type { CalendarUnit } from '@/utils/format/domains/calendar'
+import type { CalendarKindName, CalendarLayerName } from '@/utils/constants/organisation/workflow'
 
 export interface CalendarSidebarProps {
   cursor: string
@@ -24,12 +24,12 @@ export interface CalendarSidebarProps {
   onCursor: (dayKey: string) => void
   search: string
   onSearch: (value: string) => void
-  // Calendars the viewer may read at all
+  // Calendars viewer may read
   layers: CalendarLayerName[]
   hiddenLayers: CalendarLayerName[]
   onToggleLayer: (layer: CalendarLayerName) => void
   onIsolateLayer: (layer: CalendarLayerName) => void
-  // Shapes switched off: zones, periods, entries
+  // Zones periods entries off
   hiddenKinds: CalendarKindName[]
   onToggleKind: (kind: CalendarKindName) => void
   onIsolateKind: (kind: CalendarKindName) => void
@@ -40,7 +40,7 @@ export interface CalendarSidebarProps {
 }
 
 /**
- * Filters button lifting the rail from the bottom
+ * Filters button lifts rail
  * @param {CalendarSidebarProps} props - Cursor
  * @return {JSX.Element}
  */
@@ -78,10 +78,10 @@ export const CalendarSidebar = (props: CalendarSidebarProps) => {
   )
 }
 
-// Glyph a selected row shows in place of its own
+// Glyph in place of row glyph
 const Tick = railIcon('check')
 
-// Double or right click, same gesture
+// Double or right click
 const isolateGestures = (isolate: () => void) => ({
   onDoubleClick: isolate,
   onContextMenu: (event: MouseEvent) => {
@@ -117,7 +117,7 @@ export const CalendarRailBody = ({
   onToggleCreator,
   onIsolateCreator,
 }: CalendarSidebarProps & { withSearch?: boolean; hideMonth?: boolean }) => {
-  // What is filtered: the shapes drawn, or the calendars read
+  // Filtered shapes drawn
   const [tab, setTab] = useState<CalendarRailTab>('types')
 
   return (
@@ -209,7 +209,7 @@ export const CalendarRailBody = ({
             })}
           </div>
 
-          {/* One creator leaves nothing to choose from */}
+          {/* One creator nothing to choose */}
           {youtubers.length > 1 && (
             <div className={CALENDAR_SIDEBAR.group}>
               <h2 className={CALENDAR_SIDEBAR.groupTitle}>{CALENDAR_COPY.sidebarCreators}</h2>

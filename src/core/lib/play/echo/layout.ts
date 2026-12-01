@@ -1,13 +1,13 @@
-import { seededRng } from '@/core/lib/play/seeded'
+import { seededRng } from '@/core/lib/play/room/seeded'
 import { ECHO_SETTINGS } from '@/declarations/play'
 
 /**
- * Symbol placed on a card, offsets in half card sizes from the center
+ * Symbol placed on a card
  * @typedef {Object} EchoPlacement
  * @property {number} symbol - Symbol id
- * @property {number} x - Offset to the right, -1 to 1
- * @property {number} y - Offset down, -1 to 1
- * @property {number} radius - Size in half card widths, 0 to 1
+ * @property {number} x - Offset to the right
+ * @property {number} y - Offset down
+ * @property {number} radius - Size in half card widths
  * @property {number} angle - Tilt in degrees
  */
 
@@ -19,13 +19,13 @@ export interface EchoPlacement {
   angle: number
 }
 
-// Card width over height, playing card proportions
+// Card width over height
 export const ECHO_CARD_RATIO = 5 / 7
 
 // Card height in half widths
 const HEIGHT = 1 / ECHO_CARD_RATIO
 
-// Edge gap, spacing and tries before the symbols shrink
+// Edge gap
 const EDGE = 0.07
 const GAP = 0.035
 const TRIES = 48
@@ -35,10 +35,10 @@ const START_RADIUS = 0.62
 const TILT = 65
 
 /**
- * Place the circles in the card without overlap, each one where the room is widest
- * @param {number[]} radii - Radii, largest first
- * @param {() => number} random - Source in [0, 1)
- * @return {{ x: number, y: number }[] | null} - Centers, null when stuck
+ * Circles in card without overlap
+ * @param {number[]} radii - Radii
+ * @param {() => number} random - Source from zero to one
+ * @return {{ x: number, y: number }[] | null} - Centers
  */
 
 const settle = (radii: number[], random: () => number): { x: number; y: number }[] | null => {
@@ -73,7 +73,7 @@ const settle = (radii: number[], random: () => number): { x: number; y: number }
 }
 
 /**
- * Where each symbol of a card sits: sizes differ, tilts differ, nothing overlaps
+ * Where each card symbol sits
  * @param {number[]} symbols - Symbol ids of the card
  * @param {number} seed - Seed of the card
  * @return {EchoPlacement[]} - Placements

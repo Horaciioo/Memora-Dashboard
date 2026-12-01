@@ -7,7 +7,7 @@ import { captainOf, saveCaptain } from '@/core/services/play/naval/NavalTable'
 import type { NavalTable } from '@/core/services/play/naval/NavalTable'
 
 /**
- * Strikes a captain already fired in a match, one revision per strike
+ * Strikes captain already fired
  * @param {NavalTable} table - Table
  * @param {NavalMatch} match - Match
  * @param {string} accountId - Captain
@@ -22,7 +22,7 @@ const strikesFired = (table: NavalTable, match: NavalMatch, accountId: string): 
   ).size
 
 /**
- * Draw the weapon a captain fires next, strong weapons slowly more frequent
+ * Weapon captain fires next
  * @param {NavalTable} table - Table
  * @param {NavalMatch} match - Match being fought
  * @param {string} accountId - Captain

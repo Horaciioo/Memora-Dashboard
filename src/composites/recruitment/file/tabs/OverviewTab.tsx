@@ -3,11 +3,14 @@
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
-import { CommentThread } from '@/components/structures/data/CommentThread'
+import { CommentThread } from '@/components/structures/data/comments/CommentThread'
 import { CreatorLabel } from '@/components/elements/display/RecordLabel'
 import { Status } from '@/components/elements/display/Status'
 import type { EditableEntry } from '@/components/structures/inline/EditableDetailGrid'
-import { FileOverview, type FileOverviewGroup } from '@/components/structures/page/FileOverview'
+import {
+  FileOverview,
+  type FileOverviewGroup,
+} from '@/components/structures/page/file/FileOverview'
 import { CloseRecruitmentDialog } from '@/composites/recruitment/CloseRecruitmentDialog'
 import { SessionTimelineCard } from '@/composites/recruitment/file/SessionTimelineCard'
 import { useSessionRecord } from '@/composites/recruitment/file/useSessionRecord'
@@ -15,12 +18,12 @@ import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFi
 import { RECRUITMENT_STATUS_REGISTRY } from '@/declarations/recruitment/registries'
 import { SESSION_FILE_COPY } from '@/declarations/ui/copy'
 import { FILE_BOX } from '@/declarations/ui/variants'
-import { ICONS, isIconName } from '@/declarations/ui/icons'
-import { RecruitmentStatuses } from '@/utils/constants/recruitment'
+import { ICONS, isIconName } from '@/declarations/ui/glyphs/icons'
+import { RecruitmentStatuses } from '@/utils/constants/organisation/recruitment'
 import { formatDayTime } from '@/utils/format/time/dates'
 
 /**
- * Overview of a recruitment session: boxes of what it is, who carries it
+ * Recruitment session overview
  * @return {JSX.Element}
  */
 
@@ -67,7 +70,7 @@ export const OverviewTab = () => {
   const team: EditableEntry[] = [
     teamEntry(SESSION_FILE_COPY.responsables, 'responsableIds'),
     teamEntry(SESSION_FILE_COPY.recruiters, 'recruiterIds'),
-    // An observer never reads who else sits in
+    // Observer never reads who sits in
     ...(can.observing ? [] : [teamEntry(SESSION_FILE_COPY.observers, 'observerIds')]),
   ]
 
@@ -78,7 +81,7 @@ export const OverviewTab = () => {
       entries: session,
       side: <SessionTimelineCard />,
     },
-    // Managers read the team in the administration tab
+    // Managers read team in admin tab
     ...(can.manage ? [] : [{ id: 'team', title: SESSION_FILE_COPY.team, entries: team }]),
   ]
 

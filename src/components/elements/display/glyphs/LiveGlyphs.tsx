@@ -3,7 +3,7 @@ import type { GlyphProps } from '@/components/elements/display/glyphs/BrandGlyph
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 
 /**
- * Dot following the colour of its words
+ * Dot in its words colour
  * @param {GlyphProps} props - Sizing class
  * @return {JSX.Element}
  */
@@ -56,7 +56,7 @@ export const TwitchGlyph = ({ className }: GlyphProps) => (
 )
 
 /**
- * YouTube play button, raised on a dark plinth
+ * YouTube play button
  * @param {GlyphProps} props - Sizing class
  * @return {JSX.Element}
  */
@@ -125,7 +125,7 @@ export const CoordinatorGlyph = ({ className }: GlyphProps) => (
 )
 
 /**
- * Twitch moderator badge, the green sword
+ * Twitch moderator badge
  * @param {GlyphProps} props - Sizing class
  * @return {JSX.Element}
  */

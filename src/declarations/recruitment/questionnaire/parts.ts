@@ -1,5 +1,5 @@
-import { RecruitmentPlatforms } from '@/utils/constants/recruitment'
-import type { RecruitmentPlatformName } from '@/utils/constants/recruitment'
+import { RecruitmentPlatforms } from '@/utils/constants/organisation/recruitment'
+import type { RecruitmentPlatformName } from '@/utils/constants/organisation/recruitment'
 import type { QuestionPartKey } from '@/declarations/recruitment/questionnaire/types'
 
 /**
@@ -49,7 +49,7 @@ export interface QuestionPartOption {
 }
 
 /**
- * Parts of the interview, in asking order
+ * Parts of the interview
  * @type {Record<QuestionPartKey, QuestionPartOption>}
  */
 

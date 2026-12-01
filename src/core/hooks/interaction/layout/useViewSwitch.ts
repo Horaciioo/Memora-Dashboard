@@ -5,14 +5,14 @@ import { switchView } from '@/app/(dashboard)/actions'
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
 import { VIEW_COPY } from '@/declarations/access/copy'
 import type { NavigationViewName } from '@/declarations/navigation'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
 
 /**
- * Change of view with its toast: the view shown at once, the server following
+ * View change with toast shown now
  * @param {NavigationViewName} view - View in force
  * @param {Record<NavigationViewName, MemberRoleName>} roles - Role standing for each view
- * @return {{ shown: NavigationViewName, isSwitching: boolean, switchTo: (next: NavigationViewName) => void }} - State and trigger
+ * @return {{ shown: NavigationViewName, isSwitching: boolean, switchTo: (next: NavigationViewName) => void }} - State & trigger
  */
 
 export const useViewSwitch = (

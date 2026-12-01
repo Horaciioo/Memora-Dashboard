@@ -1,0 +1,12 @@
+{
+  "name": "Zone de recrutement",
+  "kind": "ZONE",
+  "summary": "Fenêtre de candidatures.",
+  "accent": "#6fc0b5",
+  "visibility": "RESPONSABLES",
+  "defaultMinutes": null,
+  "allDay": true,
+  "icon": "recruitment",
+  "category": "Recrutement",
+  "linksTo": "RECRUITMENT"
+}

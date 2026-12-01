@@ -6,7 +6,7 @@ import { NEXUS_STYLES } from '@/declarations/ui/variants'
 /**
  * Dated events
  * @param {Object} props - Props
- * @param {unknown} props.value - Rows with at and label
+ * @param {unknown} props.value - Rows with at & label
  * @return {JSX.Element}
  */
 

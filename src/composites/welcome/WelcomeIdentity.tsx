@@ -1,4 +1,4 @@
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { WELCOME_STYLES } from '@/declarations/ui/variants'
 
 /**
@@ -16,7 +16,7 @@ export interface ThreadIdentity {
 }
 
 /**
- * Avatar on the left, name and identifier under it on the right
+ * Avatar on the left
  * @param {ThreadIdentity} identity - Identity shown
  * @return {JSX.Element}
  */

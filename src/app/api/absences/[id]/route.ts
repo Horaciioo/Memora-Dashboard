@@ -7,13 +7,14 @@ import {
   reviewAbsence,
   updateAbsence,
 } from '@/core/services/absences/AbsenceService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { notify } from '@/core/services/system/NotificationService'
 import { ABSENCE_STATUS_REGISTRY } from '@/declarations/reference/registries'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import { Permissions } from '@/utils/constants/permissions'
-import { AbsenceStatuses, type AbsenceStatusName } from '@/utils/constants/workflow'
-import { absenceSentence } from '@/utils/format/absences'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
+import { type AbsenceStatusName } from '@/utils/constants/organisation/workflow'
+import { absenceSentence } from '@/utils/format/domains/absences'
 import { formatDayRange } from '@/utils/format/time/dates'
 
 export const PATCH = createProtectedRoute({
@@ -21,7 +22,7 @@ export const PATCH = createProtectedRoute({
   partial: true,
   descriptor: { summary: 'Settle or edit an absence', tags: ['absences'] },
   handler: async ({ params, raw, body, session, access }) => {
-    // Without an outcome the request edits dates and reason, the owner's included
+    // No outcome dates & reason edit
     if (raw.status === undefined) {
       const edited = await updateAbsence(params.id, session.id, access.isAdmin, body)
 
@@ -37,7 +38,7 @@ export const PATCH = createProtectedRoute({
       return edited
     }
 
-    // Settling an absence is a responsable's gesture
+    // Settling absence is responsable gesture
     if (!access.can(Permissions.AbsenceReview)) throw forbidden()
 
     const status = String(raw.status)
@@ -62,7 +63,7 @@ export const PATCH = createProtectedRoute({
       summary: ABSENCE_STATUS_REGISTRY.label(status),
     })
 
-    // Taken into account reads as a sentence of its own
+    // Taken into account reads own sentence
     const isApproved = status === AbsenceStatuses.Approved
 
     await notify({

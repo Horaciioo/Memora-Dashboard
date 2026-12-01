@@ -29,10 +29,10 @@ import type { GolfRig } from '@/composites/play/golf/scene/camera/rig'
 import type { GolfFace } from '@/composites/play/golf/types'
 import { activePowers, floorHeight, trackSpot } from '@/core/lib/play/golf'
 import type { GolfHole, GolfMotion, GolfPlayerState } from '@/core/lib/play/golf'
-import { useGolfPrefsStore } from '@/core/store/play/golfPrefs'
+import { useGolfPrefsStore } from '@/core/store/play/games/golfPrefs'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfPowers } from '@/utils/constants/play'
+import { GolfPowers } from '@/utils/constants/games/golf'
 
 const { physics } = GOLF_SETTINGS
 const { ball, avatar } = GOLF_SCENE
@@ -46,21 +46,21 @@ export interface GolfBallProps {
   paint: GolfPaint
   isMine: boolean
   serverNow: () => number
-  // Order it fell in, for its resting spot in the cup
+  // Order it fell in
   seat: number
-  // False once every player has holed and the cup can empty
+  // False once cup empties
   isWaiting: boolean
-  // Drawn at all, hidden others stay out of sight
+  // Drawn at all
   isShown: boolean
-  // More than one player, avatars show
+  // More than one player
   isCrowd: boolean
-  // Rink laid, trails turn dark
+  // Rink laid
   isFrozen: boolean
 }
 
 /**
- * One ball, on its track while it rolls, sinking in the cup or the void
- * @param {GolfBallProps} props - Ball and course
+ * One ball
+ * @param {GolfBallProps} props - Ball & course
  * @return {JSX.Element}
  */
 
@@ -122,7 +122,7 @@ const GolfBall = ({
     const track = motionRef.current.tracks.get(id)
     const restsInCup = player.isHoled && !track
 
-    // End of the hole: hop, then fly to the next tee
+    // End of hole hop
     const { stage } = rigRef.current
     const from = stage?.from.get(id)
     if (stage && from) {
@@ -153,7 +153,7 @@ const GolfBall = ({
     }
 
     restedAt.current = null
-    // Lost in the void or the water, it flies back
+    // Lost in void or water
     const lost = lossOf(track, id, now)
     if (lost) loss.current = { at: now - lost.ageMs, from: lost.from, to: lost.to }
     const back = respawnAt(loss.current, now, isReduced)
@@ -204,7 +204,7 @@ const GolfBall = ({
     spots.set(id, (spots.get(id) ?? new Vector3()).set(spot.x, center, spot.z))
   })
 
-  // Ball turned into a bumper, hitbox scale kept by the group
+  // Ball turned into a bumper
   const bouncer = player.effects.find(
     (effect) =>
       (effect.power === GolfPowers.BumperMan || effect.power === GolfPowers.BoingBoing) &&
@@ -266,7 +266,7 @@ const GolfBall = ({
 
 /**
  * Every ball of the table
- * @param {Omit<GolfBallProps, 'player' | 'face' | 'isMine'> & Object} props - Balls and course
+ * @param {Omit<GolfBallProps, 'player' | 'face' | 'isMine'> & Object} props - Balls & course
  * @return {JSX.Element}
  */
 

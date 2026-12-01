@@ -1,13 +1,14 @@
-import { formatDuration } from '@/core/lib/modview/commands'
+import { formatDuration } from '@/core/lib/modview/chat/commands'
 import {
   MODVIEW_ACTION_ICONS,
   MODVIEW_ACTION_KINDS,
   MODVIEW_ACTION_LIMITS,
   MODVIEW_ACTION_LOOKS,
   MODVIEW_LEGACY_LOOKS,
-} from '@/declarations/modview/actions'
-import type { ModActionConfig, ModActionKind, ModViewIntent } from '@/types/modview'
-import { normaliseHex } from '@/utils/format/colour'
+} from '@/declarations/modview/actions/actions'
+import type { ModActionConfig, ModActionKind } from '@/types/live/actions'
+import type { ModViewIntent } from '@/types/live/modview'
+import { normaliseHex } from '@/utils/format/visual/colour'
 
 // Safe key of an action
 const ID_PATTERN = /^[\w-]+$/
@@ -64,7 +65,7 @@ const readAction = (raw: unknown): ModActionConfig | null => {
 /**
  * Keep the actions the registry accepts
  * @param {unknown} raw - Untrusted list
- * @return {ModActionConfig[] | null} - Clean list, null when it is not one
+ * @return {ModActionConfig[] | null} - Clean list
  */
 
 export const sanitizeActions = (raw: unknown): ModActionConfig[] | null => {
@@ -100,9 +101,9 @@ export const actionLabel = (action: ModActionConfig): string => {
 }
 
 /**
- * Text a button wears beside its glyph
+ * Text button wears beside glyph
  * @param {ModActionConfig} action - Action
- * @return {string | null} - Length or full label, null for the glyph alone
+ * @return {string | null} - Length or full label
  */
 
 export const actionFace = (action: ModActionConfig): string | null => {
@@ -114,9 +115,9 @@ export const actionFace = (action: ModActionConfig): string | null => {
 /**
  * Gesture of an action
  * @param {ModActionConfig} action - Action
- * @param {ActionTarget} target - Viewer and line
+ * @param {ActionTarget} target - Viewer & line
  * @param {boolean} [deleteMessage] - A warning also removes the line
- * @return {ModViewIntent | null} - Gesture, null when the target lacks a line
+ * @return {ModViewIntent | null} - Gesture
  */
 
 export const actionIntent = (
@@ -155,7 +156,7 @@ export const actionIntent = (
 }
 
 /**
- * Whether a warning still needs its reason
+ * Whether warning needs its reason
  * @param {ModActionConfig} action - Action
  * @return {boolean} - True when none was filled in
  */
@@ -164,9 +165,9 @@ export const needsReason = (action: ModActionConfig): boolean =>
   action.kind === 'warn' && !action.reason
 
 /**
- * Whether an action asks before it goes out
+ * Whether action asks before going out
  * @param {ModActionConfig} action - Action
- * @return {boolean} - True for a ban or a long timeout
+ * @return {boolean} - True for ban or long timeout
  */
 
 export const isHarsh = (action: ModActionConfig): boolean =>

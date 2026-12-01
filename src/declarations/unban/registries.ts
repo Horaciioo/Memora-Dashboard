@@ -1,12 +1,12 @@
 import { createRegistry } from '@/core/lib/registry'
-import { UnbanQuestionTypes, UnbanStatuses } from '@/utils/constants/unban'
-import type { IconName } from '@/declarations/ui/icons'
-import type { Tone } from '@/declarations/ui/theme'
-import type { FieldKind } from '@/types/forms'
-import type { UnbanQuestionTypeName, UnbanStatusName } from '@/utils/constants/unban'
+import { UnbanQuestionTypes, UnbanStatuses } from '@/utils/constants/live/unban'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { Tone } from '@/declarations/ui/theme/shared'
+import type { FieldKind } from '@/types/content/forms'
+import type { UnbanQuestionTypeName, UnbanStatusName } from '@/utils/constants/live/unban'
 
 /**
- * Labelled state with its glyph and colour
+ * Labelled state with its glyph & colour
  * @typedef {Object} UnbanStateOption
  * @property {string} label - Display label
  * @property {IconName} icon - Glyph
@@ -29,7 +29,7 @@ const STATUS_MAP: Record<UnbanStatusName, UnbanStateOption> = {
 export const UNBAN_STATUS_REGISTRY = createRegistry(STATUS_MAP)
 
 /**
- * Question type with the field kind that renders it
+ * Question type with field kind
  * @typedef {Object} UnbanQuestionTypeOption
  * @property {string} label - Display label
  * @property {IconName} icon - Glyph

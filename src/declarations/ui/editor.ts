@@ -1,5 +1,5 @@
-import { EDITOR_COPY } from '@/declarations/ui/copy/forms'
-import type { IconName } from '@/declarations/ui/icons'
+import { EDITOR_COPY } from '@/declarations/ui/copy/forms/editor'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import type { EditorBlockKind } from '@/utils/editor/markdownBlocks'
 
 /**

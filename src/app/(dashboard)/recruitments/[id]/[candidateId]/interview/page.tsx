@@ -4,13 +4,13 @@ import { BreadcrumbLabel } from '@/components/tools/BreadcrumbLabel'
 import { InterviewFlow } from '@/composites/recruitment/interview/InterviewFlow'
 import { loadRecruitment } from '@/core/services/recruitment/readers/FileLoader'
 import { requireRecruitment } from '@/core/wrappers/requireRecruitment'
-import { APP_ENVIRONMENT } from '@/declarations/system/environments'
+import { APP_ENVIRONMENT } from '@/declarations/system/infrastructure/environments'
 import { CANDIDATE_COPY } from '@/declarations/recruitment/candidateCopy'
 
 export const metadata: Metadata = { title: CANDIDATE_COPY.interview }
 
 /**
- * Interview of one candidate, part by part
+ * Interview of one candidate
  * @param {Object} context - Route context
  * @param {Promise<{ id: string, candidateId: string }>} context.params - Dynamic segments
  * @return {Promise<JSX.Element>} - Interview page

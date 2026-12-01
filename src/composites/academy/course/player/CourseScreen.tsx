@@ -19,7 +19,7 @@ import { SceneExercise } from '@/composites/academy/course/exercises/SceneExerci
 import { SimulationExercise } from '@/composites/academy/course/exercises/SimulationExercise'
 import type { ExerciseViewProps } from '@/composites/academy/course/types'
 import type { CourseRun } from '@/core/hooks/data/academy/useCourse'
-import type { CourseStep } from '@/core/lib/academy/courseSteps'
+import type { CourseStep } from '@/core/lib/academy/training/courseSteps'
 import { isExercise } from '@/declarations/academy/curriculum'
 import type {
   ExerciseBlock,
@@ -28,7 +28,7 @@ import type {
 import { COURSE_PLAYER } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Blocks written ahead of the visual, in the wide reading column
+// Blocks written ahead of the visual
 const LEAD_KINDS = new Set<string>([
   'text',
   'callout',
@@ -41,7 +41,7 @@ const LEAD_KINDS = new Set<string>([
   'rules',
 ])
 
-// Blocks that go inside the box of the titled text before them
+// Blocks inside the titled text box
 const IN_BOX_KINDS = new Set<string>([
   'callout',
   'outline',
@@ -62,7 +62,7 @@ const WIDE_KINDS = new Set<string>([
 
 /**
  * Exercise view of a block
- * @param {ExerciseViewProps} props - Block and its state
+ * @param {ExerciseViewProps} props - Block & its state
  * @return {JSX.Element}
  */
 
@@ -100,21 +100,21 @@ export interface CourseScreenProps {
   run: CourseRun
   // Goes on to the next screen
   onNext: () => void
-  // Chapters of the course, for the plan
+  // Chapters of the course
   chapters: { key: string; title: string }[]
 }
 
 /**
  * Blocks of the screen on display
- * @param {CourseScreenProps} props - Screen, the run of the course and the way on
+ * @param {CourseScreenProps} props - Screen
  * @return {JSX.Element}
  */
 
 export const CourseScreen = ({ step, run, onNext, chapters }: CourseScreenProps) => {
-  // A note, a plan or a visual right after a titled text sits inside that text's box
+  // A note
   const asides = new Map<string, ReactNode>()
   const kept = new Set<string>()
-  // An animation right after a titled text stands to the right of its box
+  // Animation after titled text
   const sides = new Map<string, ReactNode>()
   step.blocks.forEach((block, index) => {
     const following = step.blocks[index + 1]

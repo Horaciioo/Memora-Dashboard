@@ -2,14 +2,14 @@ import type { ExerciseAnswer, ExerciseResult } from '@/core/lib/curriculum/scori
 import type { ExerciseBlock } from '@/declarations/academy/curriculum/types'
 
 /**
- * What every exercise view receives from the player
+ * Exercise view player input
  * @typedef {Object} ExerciseViewProps
  * @property {ExerciseBlock} block - Exercise declared in code
  * @property {ExerciseAnswer | undefined} answer - What sits in it
  * @property {ExerciseResult | undefined} result - Last check
  * @property {boolean} isSaving - Check being saved
  * @property {(answer: ExerciseAnswer) => void} onAnswer - Change the answer
- * @property {(answer?: ExerciseAnswer) => void} onCheck - Score and save
+ * @property {(answer?: ExerciseAnswer) => void} onCheck - Score & save
  * @property {() => void} onRetry - Reopen after a miss
  */
 
@@ -35,7 +35,7 @@ export const asRecord = (answer: ExerciseAnswer | undefined): Record<string, str
     : {}
 
 /**
- * Read an answer made of a list
+ * Read list answer
  * @param {ExerciseAnswer | undefined} answer - Raw answer
  * @return {string[]} - List
  */

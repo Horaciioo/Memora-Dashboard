@@ -17,8 +17,8 @@ import type { GolfPaint } from '@/composites/play/golf/scene/decor/paint'
 import type { GolfCup as GolfCupSpot, GolfHazard, GolfHole } from '@/core/lib/play/golf'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfSurfaces } from '@/utils/constants/play'
-import type { GolfSurfaceName } from '@/utils/constants/play'
+import { GolfSurfaces } from '@/utils/constants/games/golf'
+import type { GolfSurfaceName } from '@/utils/constants/games/play'
 
 const { render } = GOLF_SETTINGS
 const { cup, pole, flag, glass } = GOLF_SCENE
@@ -32,7 +32,7 @@ const SURFACE_PAINT: Partial<Record<GolfSurfaceName, keyof GolfPaint>> = {
 
 /**
  * Waving flag of the cup
- * @param {Object} props - Hole and colours
+ * @param {Object} props - Hole & colours
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours
  * @return {JSX.Element}
@@ -86,22 +86,22 @@ const GolfCup = ({ spot, paint }: { spot: GolfCupSpot; paint: GolfPaint }) => {
 export interface GolfCourseProps {
   hole: GolfHole
   paint: GolfPaint
-  // Lawn group, aimed at by placements
+  // Lawn group
   lawnRef: Ref<Group>
-  // Ice laid over the played hole, with the server clock
+  // Ice laid over the played hole
   ice?: GolfHazard | null
   serverNow?: () => number
 }
 
 /**
- * Floating course of one hole: lawn, slab sides, rails, tilted boxes, cup
- * @param {GolfCourseProps} props - Hole and colours
+ * Floating course of one hole
+ * @param {GolfCourseProps} props - Hole & colours
  * @return {JSX.Element}
  */
 
 export const GolfCourse = ({ hole, paint, lawnRef, ice, serverNow }: GolfCourseProps) => {
   const geometry = useMemo(() => courseGeometry(hole), [hole])
-  // Everything the rink covers: every dry slab, rail tops and block tops
+  // Rink covered dry slabs
   const iceTops = useMemo(() => iceSurfaces(geometry), [geometry])
   // Cubic colour patches of the walls
   const patches = useMemo(() => patchTexture(seededRandom(holeSeed(hole))), [hole])
@@ -109,7 +109,7 @@ export const GolfCourse = ({ hole, paint, lawnRef, ice, serverNow }: GolfCourseP
   // Grain of the sand
   const grain = useMemo(() => sandTexture(seededRandom(holeSeed(hole))), [hole])
   useEffect(() => () => grain.dispose(), [grain])
-  // Funnel and wall, the lawn in shade
+  // Funnel & wall
   const shades = useMemo(
     () => ({
       funnel: paint.turf.clone().lerp(paint.shade, cup.shade.funnel),

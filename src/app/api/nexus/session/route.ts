@@ -3,7 +3,7 @@ import { cookies } from 'next/headers'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { csrfOf, findNexusSession } from '@/core/services/nexus/NexusSessionService'
 import { requireOwner } from '@/core/wrappers/requireNexus'
-import { cookieName } from '@/utils/constants/cookies'
+import { cookieName } from '@/utils/constants/access/cookies'
 
 export const GET = createProtectedRoute({
   handler: async (context) => {

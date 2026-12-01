@@ -1,12 +1,12 @@
 /**
- * Revision of the installed icon, raised whenever the pictures change
+ * Revision of the installed icon
  * @type {string}
  */
 
 export const ICON_REVISION = '2026-11-16-sunset'
 
 /**
- * Where the revision a device last saw is kept
+ * Device revision kept
  * @type {string}
  */
 

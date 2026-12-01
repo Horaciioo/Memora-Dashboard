@@ -22,10 +22,10 @@ export const LOOSE_CONTAINER = 'loose'
 export const CATEGORY_ORIGIN = 'categories'
 
 /**
- * Drag pages between categories, and categories among themselves
+ * Drag pages between categories
  * @param {PageCategories} categories - Category gestures
  * @param {PageActions['move']} move - Page move
- * @return {DragAndDrop} - Drag state and props
+ * @return {DragAndDrop} - Drag state & props
  */
 
 export const usePageDrop = (
@@ -34,7 +34,7 @@ export const usePageDrop = (
 ): DragAndDrop => {
   const onMove = useCallback(
     (item: DraggedItem, container: string, index: number) => {
-      // A category lands where the target one stands
+      // Category lands where target stands
       if (item.from === CATEGORY_ORIGIN) {
         const position = categories.findIndex((category) => category.id === container)
         if (position >= 0 && container !== item.id) void reorder(item.id, position)
@@ -42,7 +42,7 @@ export const usePageDrop = (
         return
       }
 
-      // A page joins the category, or leaves them all
+      // A page joins the category
       const categoryId = container === LOOSE_CONTAINER ? null : container
       void move(item.id, { parentId: null, categoryId, position: index })
     },

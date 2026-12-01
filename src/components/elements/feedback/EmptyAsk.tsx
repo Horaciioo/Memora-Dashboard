@@ -5,12 +5,12 @@ import { usePathname } from 'next/navigation'
 import { useAssistantDock } from '@/core/store/assistantDock'
 import { ASSISTANT_COPY } from '@/declarations/assistant/copy'
 import { onPageExamples } from '@/declarations/assistant/domains'
-import { fillTemplate } from '@/utils/format/strings'
-import { Permissions } from '@/utils/constants/permissions'
+import { fillTemplate } from '@/utils/format/text/strings'
+import { Permissions } from '@/utils/constants/access/permissions'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 
 /**
- * Line offering to ask Memora what the page can do
+ * Line asking Memora about the page
  * @return {JSX.Element | null}
  */
 
@@ -19,7 +19,7 @@ export const EmptyAsk = () => {
   const { can } = useAuthContext()
   const ask = useAssistantDock((state) => state.ask)
 
-  // Only where Memora has something to do
+  // Only where Memora has work
   const sentence = can(Permissions.IntelligenceUse) ? onPageExamples(pathname, can)[0] : undefined
   if (!sentence) return null
 

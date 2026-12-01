@@ -2,8 +2,8 @@ import 'server-only'
 
 import type { Prisma } from '@prisma/client'
 import { prisma } from '@/core/lib/db'
-import { FAVORITE_LIMIT } from '@/declarations/ui/favorites'
-import type { FavoritePage } from '@/types/favorites'
+import { FAVORITE_LIMIT } from '@/declarations/ui/glyphs/favorites'
+import type { FavoritePage } from '@/types/content/favorites'
 
 /**
  * Read the stored stars
@@ -23,7 +23,7 @@ export const toFavorites = (stored: unknown): FavoritePage[] =>
  * Star or unstar a page
  * @param {string} accountId - Account identifier
  * @param {FavoritePage} page - Page to toggle
- * @return {Promise<FavoritePage[] | null>} - Stars now held, null when full
+ * @return {Promise<FavoritePage[] | null>} - Stars now held
  */
 
 export const toggleFavoritePage = async (

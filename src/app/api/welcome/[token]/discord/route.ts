@@ -13,7 +13,7 @@ import { holdCheck } from '@/core/services/identity/signIn'
 import { AUTH_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
 import { WELCOME_REFUSED_QUERY } from '@/declarations/onboarding/welcome'
-import { IdentityCheckStatuses } from '@/utils/constants/identity'
+import { IdentityCheckStatuses } from '@/utils/constants/access/identity'
 
 export const GET = createRedirectRoute({
   rateLimit: 'signIn',
@@ -23,11 +23,11 @@ export const GET = createRedirectRoute({
   handler: async ({ params, query }) => {
     const { token } = params
 
-    // A dead link never reaches Discord at all
+    // Dead link never reaches Discord
     const row = await prisma.identityCheck.findUnique({ where: { linkToken: token } })
     if (!row || row.status !== IdentityCheckStatuses.Resolved) throw notFound()
 
-    // Tests skip Discord, "as" names the identity to play
+    // Tests skip Discord
     if (SKIPS_DISCORD && query.has('as')) {
       return holdCheck(await claimCheckLink(token, devIdentity(query.get('as'))))
     }
@@ -43,7 +43,7 @@ export const GET = createRedirectRoute({
     }
 
     cookieStore.set(OAUTH_STATE_COOKIE, packHandshake(handshake), shared)
-    // The shared callback reads this to know the round trip answers a link
+    // Shared callback reads link answers
     cookieStore.set(IDENTITY_CHECK_COOKIE, packWelcomeLink(token), shared)
 
     return buildAuthorizationUrl(handshake.state, handshake.codeVerifier)

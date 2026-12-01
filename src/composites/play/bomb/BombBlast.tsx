@@ -7,7 +7,7 @@ const DEBRIS = Array.from({ length: 12 }, (_, index) => index)
 const TURN = 360
 
 /**
- * Shockwave and sparks of a blast
+ * Shockwave & sparks of a blast
  * @return {JSX.Element}
  */
 

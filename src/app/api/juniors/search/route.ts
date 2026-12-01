@@ -1,10 +1,10 @@
 import { prisma } from '@/core/lib/db'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { academyScope } from '@/core/services/academy/AcademyScope'
-import { AcademyJuniorStatuses } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
+import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
+import { Permissions } from '@/utils/constants/access/permissions'
 
-// Longest search and longest answer
+// Longest search & longest answer
 const SEARCH_MAX_LENGTH = 100
 const HITS_MAX = 20
 
@@ -18,7 +18,7 @@ export const GET = createProtectedRoute({
         status: AcademyJuniorStatuses.Active,
         session: scope.session,
         ...scope.juniors,
-        // A junior never opens the file of another
+        // Junior never opens another file
         accountId: access.isResponsable || access.isAdmin ? undefined : { not: session.id },
         account: {
           displayName: {

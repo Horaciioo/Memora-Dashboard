@@ -15,8 +15,8 @@ const listeners = new Set<() => void>()
 const subscribe = subscribeTo(listeners)
 
 /**
- * Last searches, kept in the browser per account
- * @return {{ recents: string[], remember: (term: string) => void }} - Terms and recorder
+ * Last searches
+ * @return {{ recents: string[], remember: (term: string) => void }} - Terms & recorder
  */
 
 export const useRecentSearches = () => {
@@ -41,7 +41,7 @@ export const useRecentSearches = () => {
       const clean = term.trim()
       if (!session || clean.length < SEARCH_SETTINGS.minLength) return
 
-      // Newest first, no duplicates
+      // Newest first
       const current = parseStringList(readRaw())
       const next = [clean, ...current.filter((item) => item.toLowerCase() !== clean.toLowerCase())]
 

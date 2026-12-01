@@ -8,18 +8,17 @@ import { peopleInScope } from '@/core/services/work/shared'
 import { LIVE_FIELD_COPY } from '@/declarations/lives/copy'
 import { DISCORD_FUNCTIONS, LIVE_FUNCTIONS } from '@/declarations/lives/registries'
 import { COORDINATOR_FUNCTION } from '@/declarations/reference/fixed'
-import type { FieldOption } from '@/types/forms'
+import type { FieldOption } from '@/types/content/forms'
 import { activeAbsenceFilter } from '@/core/services/absences/AbsenceService'
-import { GLOBAL_ROLES, GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/hierarchy'
+import { GLOBAL_ROLES, GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
 import type { Prisma } from '@prisma/client'
 
 /**
- * Holders of the Coordinator function, never a Junior
- * @param {string} [youtuberId] - Creator the live is for, every creator when absent
+ * Discord Coordinators & no live trade
+ * @param {string} [youtuberId] - Creator the live is for
  * @return {Prisma.AccountWhereInput} - Account filter
  */
 
-// Discord only, no live trade
 const DISCORD_ONLY: Prisma.AccountWhereInput = {
   functions: { some: { jobFunction: { name: { in: DISCORD_FUNCTIONS } } } },
   NOT: { functions: { some: { jobFunction: { name: { in: [...LIVE_FUNCTIONS] } } } } },
@@ -34,8 +33,8 @@ const holderWhere = (youtuberId?: string): Prisma.AccountWhereInput => ({
 })
 
 /**
- * Who may coordinate a live: the Coordinators, the Responsables of the creator and every Admin
- * @param {string} [youtuberId] - Creator the live is for, every creator when absent
+ * Who may coordinate a live
+ * @param {string} [youtuberId] - Creator the live is for
  * @return {Prisma.AccountWhereInput} - Account filter
  */
 
@@ -52,7 +51,7 @@ const coordinatorWhere = (youtuberId?: string): Prisma.AccountWhereInput => ({
   ],
 })
 
-// Order the picker lists them in: Coordinators, Responsables, Admins, anyone already seated
+// Picker order coordinators responsables admins
 const COORDINATOR_RANKS: Record<string, number> = {
   [MemberRoles.Responsable]: 1,
   [MemberRoles.Employe]: 2,
@@ -60,9 +59,9 @@ const COORDINATOR_RANKS: Record<string, number> = {
 }
 
 /**
- * Members offered as Coordinators, each tied to the creators they cover
+ * Members offered as Coordinators
  * @param {AccessScope} [scope] - Creator perimeter
- * @param {string[]} [seated] - Members already asked, kept in the list so editing never drops them
+ * @param {string[]} [seated] - Members already asked
  * @return {Promise<FieldOption[]>} - Select options
  */
 
@@ -81,7 +80,7 @@ export const coordinatorOptions = async (
     include: { ...HELD_FUNCTIONS, youtubers: { select: { id: true } } },
   })
 
-  // An Admin stays an Admin, the function never moves one up
+  // An Admin stays an Admin
   const holds = (row: (typeof rows)[number]) =>
     !GLOBAL_ROLES.includes(row.role) &&
     row.functions.some((held) => held.jobFunction.name === COORDINATOR_FUNCTION)
@@ -98,7 +97,7 @@ export const coordinatorOptions = async (
       label: row.displayName,
       image: row.avatarUrl,
       group: holds(row) ? LIVE_FIELD_COPY.coordinatorGroup : ROLE_REGISTRY.get(row.role).plural,
-      // An Admin is proposed whichever creator is picked
+      // Admin proposed for any creator picked
       owners: GLOBAL_ROLES.includes(row.role)
         ? undefined
         : row.youtubers.map((youtuber) => youtuber.id),
@@ -110,8 +109,8 @@ export const coordinatorOptions = async (
 const PROPOSED_COORDINATORS = 2
 
 /**
- * Members proposed as Coordinators for each creator: the holders of the function who coordinated the least recently, nobody absent
- * @param {FieldOption[]} coordinators - Members offered, tied to the creators they cover
+ * Members proposed as coordinators
+ * @param {FieldOption[]} coordinators - Members offered
  * @return {Promise<Record<string, string[]>>} - Proposed member identifiers by creator
  */
 
@@ -126,7 +125,7 @@ export const coordinatorPicks = async (
       where: {
         AND: [
           holderWhere(youtuberId),
-          // Admins are never asked on their own
+          // Admins never asked on own
           { role: { notIn: GLOBAL_ROLES } },
           { absences: { none: activeAbsenceFilter() } },
         ],
@@ -159,10 +158,10 @@ export const coordinatorPicks = async (
 }
 
 /**
- * Coordinators the creator's live team may name
+ * Coordinators creator live team may name
  * @param {string} youtuberId - Creator
  * @param {string[]} picked - Members named
- * @return {Promise<void>} - Throws on a member that cannot coordinate
+ * @return {Promise<void>} - Throws on member cannot coordinate
  */
 
 export const assertCoordinators = async (youtuberId: string, picked: string[]): Promise<void> => {

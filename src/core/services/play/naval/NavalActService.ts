@@ -3,18 +3,18 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { conflict } from '@/core/lib/errors'
 import { isFleetValid, navalSettingsOf, readWeaponName } from '@/core/lib/play/naval'
-import { readBodyInteger } from '@/core/lib/play/parse'
+import { readBodyInteger } from '@/core/lib/play/words/parse'
 import { advance } from '@/core/services/play/naval/NavalFlowService'
 import { checkShot, fireShot } from '@/core/services/play/naval/NavalFireService'
 import { captainOf, saveCaptain, withTable } from '@/core/services/play/naval/NavalTable'
 import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
 import { PLAY_ERRORS } from '@/declarations/play/copy'
-import type { EngineSession, EngineStep } from '@/types/play'
-import { NavalPhases } from '@/utils/constants/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
+import { NavalPhases } from '@/utils/constants/games/naval'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Lay out the table: captains in a random order, placement open
+ * Lay out table with random captains
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -42,7 +42,7 @@ export const openBattle = async (session: EngineSession): Promise<EngineStep> =>
 }
 
 /**
- * Validate and lock a fleet
+ * Validate & lock a fleet
  * @param {EngineSession} session - Game
  * @param {string} accountId - Captain
  * @param {Record<string, unknown>} raw - Body with the ships
@@ -72,7 +72,7 @@ export const placeFleet = (
   })
 
 /**
- * Take the fleet back to change it
+ * Take fleet back to change
  * @param {EngineSession} session - Game
  * @param {string} accountId - Captain
  * @return {Promise<EngineStep>} - Step
@@ -90,7 +90,7 @@ export const retractFleet = (session: EngineSession, accountId: string): Promise
  * Fire one shell
  * @param {EngineSession} session - Game
  * @param {string} accountId - Shooter
- * @param {Record<string, unknown>} raw - Body with square and target
+ * @param {Record<string, unknown>} raw - Body with square & target
  * @return {Promise<EngineStep>} - Step
  */
 
@@ -107,7 +107,7 @@ export const fire = (
     )
     if (!match || !captainOf(table, accountId)) throw conflict(PLAY_ERRORS.notYourTurn)
 
-    // Square and target checked
+    // Square & target checked
     const cell = { x: readBodyInteger(raw, 'x') ?? -1, y: readBodyInteger(raw, 'y') ?? -1 }
     const ask = {
       shooterId: accountId,

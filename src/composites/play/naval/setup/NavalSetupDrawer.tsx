@@ -15,17 +15,17 @@ import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
 import type { NavalRuleName } from '@/declarations/play/naval/settings'
 import { FIELD_STYLES } from '@/declarations/ui/variants'
 import { NAVAL_SETUP } from '@/declarations/ui/variants/games/naval'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 // Tabs of the drawer
 const TABS = [{ value: 'game', label: NAVAL_SETUP_COPY.tabGame, icon: 'playPawn' as const }]
 
-// Mode, map and hit replay are voted at launch, spaced ships stay here
+// Mode
 const RULE: NavalRuleName = 'spacedShips'
 
 /**
- * Choices made before a naval battle opens
- * @param {PlaySetupProps} props - Drawer state and handlers
+ * Choices before naval battle
+ * @param {PlaySetupProps} props - Drawer state & handlers
  * @return {JSX.Element}
  */
 

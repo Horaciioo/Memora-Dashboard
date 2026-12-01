@@ -6,7 +6,7 @@ import { QuestionFolds } from '@/composites/recruitment/questionnaire/QuestionFo
 import { partBlocks, playedSibling } from '@/core/lib/recruitment/questionnaire'
 import type { ResolvedQuestion } from '@/core/lib/recruitment/questionnaire'
 import { INTERVIEW } from '@/declarations/ui/variants'
-import type { AnswerState, CandidateView } from '@/types/recruitment'
+import type { AnswerState, CandidateView } from '@/types/organisation/recruitment'
 
 export interface InterviewPartProps {
   questions: ResolvedQuestion[]
@@ -16,7 +16,7 @@ export interface InterviewPartProps {
 }
 
 /**
- * Questions of one part, speeches and fold families included
+ * Questions of one part
  * @param {ResolvedQuestion[]} questions - Questions of the part
  * @param {CandidateView} candidate - Applicant interviewed
  * @param {boolean} [disabled] - Blocks writing

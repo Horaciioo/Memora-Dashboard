@@ -2,8 +2,8 @@
 
 import type { DocLinkStatus as SyncStatusName } from '@/core/lib/realtime/docLink'
 import { PAGE_SYNC_COPY, PAGES_COPY } from '@/declarations/pages/copy'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { PAGE_VIEW_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 import { formatSince } from '@/utils/format/time/dates'
@@ -14,7 +14,7 @@ export interface SyncStatusProps {
   onRetry: () => void
 }
 
-// Glyph and wording per state
+// Glyph & wording per state
 const STATES: Record<SyncStatusName, { icon: IconName; label: string; isAlert?: boolean }> = {
   saved: { icon: 'synced', label: PAGE_SYNC_COPY.saved },
   pending: { icon: 'syncing', label: PAGE_SYNC_COPY.pending },
@@ -24,8 +24,8 @@ const STATES: Record<SyncStatusName, { icon: IconName; label: string; isAlert?: 
 }
 
 /**
- * Quiet save state, the last edit time once saved
- * @param {SyncStatusProps} props - State and retry
+ * Quiet save state
+ * @param {SyncStatusProps} props - State & retry
  * @return {JSX.Element}
  */
 

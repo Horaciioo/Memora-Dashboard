@@ -1,8 +1,8 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { readPortraits } from '@/core/services/recruitment/CandidatePortraits'
-import type { AwaitingCandidate } from '@/types/academy'
+import { readPortraits } from '@/core/services/recruitment/candidates/CandidatePortraits'
+import type { AwaitingCandidate } from '@/types/training/academy'
 
 /**
  * Accepted candidates without file

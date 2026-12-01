@@ -7,7 +7,7 @@ import { PlayGroupBox } from '@/composites/play/group/PlayGroupBox'
 import { PlayGroupCreate } from '@/composites/play/group/PlayGroupCreate'
 import { PlayGroupInvitations } from '@/composites/play/group/PlayGroupInvitations'
 import { PLAY_BOX, PLAY_GROUP } from '@/declarations/ui/variants'
-import type { PlayGroupState } from '@/types/play'
+import type { PlayGroupState } from '@/types/games/play/group'
 
 export interface PlayGroupPanelProps {
   state: PlayGroupState
@@ -15,8 +15,8 @@ export interface PlayGroupPanelProps {
 }
 
 /**
- * Group page: one card per group, a dashed box of the same size opens the creation steps
- * @param {PlayGroupPanelProps} props - State and people who can be called
+ * Group page card per group
+ * @param {PlayGroupPanelProps} props - State & people who can be called
  * @return {JSX.Element}
  */
 

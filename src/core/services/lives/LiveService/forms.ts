@@ -6,12 +6,12 @@ import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { LIVE_FIELD_COPY } from '@/declarations/lives/copy'
 import { LIVE_PLATFORMS_SOON } from '@/declarations/lives/registries'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import type { FieldDefinition, FormValues } from '@/types/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
 import { youtuberOptions } from '@/core/services/work/shared'
-import type { LivePlanning } from '@/types/lives'
-import { LivePlatforms } from '@/utils/constants/lives'
-import type { LivePlatformName } from '@/utils/constants/lives'
+import type { LivePlanning } from '@/types/live/lives'
+import { LivePlatforms } from '@/utils/constants/live/lives'
+import type { LivePlatformName } from '@/utils/constants/live/lives'
 import {
   assertCoordinators,
   coordinatorOptions,
@@ -19,7 +19,7 @@ import {
 } from '@/core/services/lives/LiveService/coordinators'
 
 /**
- * Calendar templates a live is filed under, one per platform
+ * Calendar templates live filed under
  * @return {Promise<Map<string, LivePlatformName>>} - Platform of each live template
  */
 
@@ -33,7 +33,7 @@ export const readLiveTemplates = async (): Promise<Map<string, LivePlatformName>
 }
 
 /**
- * Template the Live button of "Live en cours" opens the form on
+ * Template Live button opens form on
  * @return {Promise<string | null>} - First live template
  */
 
@@ -43,7 +43,7 @@ export const readLiveTemplateId = async (): Promise<string | null> =>
   )?.[0] ?? null
 
 /**
- * Hand a live entry the platform of its template
+ * Live entry takes template platform
  * @param {FormValues} values - Parsed body
  * @param {Map<string, LivePlatformName>} templates - Live templates
  * @return {FormValues} - Values holding the platform
@@ -59,7 +59,7 @@ export const withTemplatePlatform = (
 }
 
 /**
- * Live fields the calendar form shows once the Live template is picked
+ * Live calendar form fields
  * @param {AccessScope} [scope] - Creator perimeter
  * @param {string[]} templateIds - Live templates
  * @return {Promise<FieldDefinition[]>} - Field declarations
@@ -79,7 +79,7 @@ export const liveFormFields = async (
       label: LIVE_FIELD_COPY.coordinator,
       options: coordinators,
       ownerField: 'youtuberId',
-      // Two holders of the Coordinator function who coordinated the least recently, nobody absent
+      // Two holders least recently coordinating
       defaultPicks: await coordinatorPicks(coordinators),
       mark: 'avatar',
       visibleWhen,
@@ -96,7 +96,7 @@ export const liveFormFields = async (
 }
 
 /**
- * Read the platform picked on the form
+ * Read platform picked on form
  * @param {FormValues} values - Parsed body
  * @return {LivePlatformName} - Platform
  */
@@ -115,12 +115,12 @@ const readPlatform = (values: FormValues): LivePlatformName => {
 }
 
 /**
- * What the Live template adds to a calendar entry
+ * What Live template adds to entry
  * @typedef {Object} LiveInput
  * @property {string} youtuberId - Creator
  * @property {LivePlatformName} platform - Platform
  * @property {string[]} coordinatorIds - Members asked to coordinate
- * @property {string[]} pickedIds - Members convened on top of the live team
+ * @property {string[]} pickedIds - Members convened on top of team
  * @property {string | null} instructions - Notes for the team
  */
 
@@ -133,7 +133,7 @@ export interface LiveInput {
 }
 
 /**
- * Read and check what the Live template needs, before anything is written
+ * Check Live template needs
  * @param {FormValues} values - Parsed body
  * @return {Promise<LiveInput>} - Live fields
  */
@@ -152,16 +152,16 @@ export const readLiveInput = async (values: FormValues): Promise<LiveInput> => {
     youtuberId,
     platform,
     coordinatorIds,
-    // The creator's live team is convened, nobody else is named
+    // The creator's live team is convened
     pickedIds: [],
     instructions: readText(values, 'instructions'),
   }
 }
 
 /**
- * Platforms and creators a live can be planned on
+ * Platforms & creators for live
  * @param {AccessScope} scope - Creator perimeter
- * @return {Promise<LivePlanning>} - Models and creators
+ * @return {Promise<LivePlanning>} - Models & creators
  */
 
 export const readLivePlanning = async (scope: AccessScope): Promise<LivePlanning> => {

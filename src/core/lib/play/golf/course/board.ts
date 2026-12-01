@@ -7,7 +7,7 @@ export type GolfBoardView = Awaited<ReturnType<typeof golfView>>
 type Timed<T, K extends keyof T> = Omit<T, K> & Record<K, number>
 
 /**
- * Board with every moment in server ms
+ * Board with server ms moments
  * @typedef {Object} GolfBoardState
  */
 
@@ -38,7 +38,7 @@ const msOf = (date: Date | string | null): number | null =>
 
 /**
  * Board with its dates read
- * @param {GolfBoardView} board - Raw board, dates as dates or text
+ * @param {GolfBoardView} board - Raw board
  * @return {GolfBoardState} - Board
  */
 

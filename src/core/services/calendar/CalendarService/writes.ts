@@ -8,19 +8,25 @@ import {
   notifyConvened,
   pruneRoster,
   readRosterFor,
+  settleEventLeave,
   syncRoster,
 } from '@/core/services/calendar/attendance'
 import {
   cancelLivesOfEntries,
+  detachAnnouncedLive,
   openLive,
   readLiveInput,
   readLiveTemplates,
   withTemplatePlatform,
   syncLiveWithEntry,
 } from '@/core/services/lives/LiveService'
-import { assertLiveSlotFree, assertNoLiveClash } from '@/core/services/lives/LiveClashService'
-import { audienceYoutuberId } from '@/core/services/calendar/audience'
+import {
+  assertLiveSlotFree,
+  assertNoLiveClash,
+} from '@/core/services/lives/monitoring/LiveClashService'
+import { audienceYoutuberId, liveVisibility } from '@/core/services/calendar/audience'
 import { emojiOrRandom } from '@/core/lib/work'
+import { tellCancelled, tellMoved, tellPosted } from '@/core/services/calendar/notices'
 import { reshapeSeries } from '@/core/services/calendar/AnnualSlotService'
 import { instantToWall, wallToInstant } from '@/utils/format/time/zone'
 import { CALENDAR_FIELD_INFO } from '@/declarations/calendar/copy'
@@ -28,9 +34,9 @@ import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { resolveAcademyEntry } from '@/core/services/calendar/academyEntries'
 import { CALENDAR_SETTINGS } from '@/declarations/configurations/settings'
 import { FORM_COPY } from '@/declarations/ui/copy'
-import type { CalendarEntry } from '@/types/calendar'
-import type { FormValues } from '@/types/forms'
-import { CalendarKinds, EventVisibilities } from '@/utils/constants/workflow'
+import type { CalendarEntry } from '@/types/organisation/calendar'
+import type { FormValues } from '@/types/content/forms'
+import { CalendarKinds, EventVisibilities } from '@/utils/constants/organisation/calendar'
 import { DAY_MS } from '@/utils/constants/time'
 import { ENTRY_SHAPE, toEntry } from '@/core/services/calendar/CalendarService/reads'
 import { toEntryData } from '@/core/services/calendar/CalendarService/entryData'
@@ -50,9 +56,9 @@ import {
 } from '@/core/services/calendar/CalendarService/meetingCards'
 
 /**
- * Refuse an entry ending before it starts
+ * Refuse entry ending before start
  * @param {ReturnType<typeof toEntryData>} data - Payload read off the form
- * @return {void} - Throws on an end behind the start
+ * @return {void} - Throws on end behind start
  */
 
 const assertEndAfterStart = (data: ReturnType<typeof toEntryData>): void => {
@@ -104,10 +110,29 @@ const rearm = (remindAt: Date | null, current: { remindAt: Date | null } | null)
     : { remindAt, remindedAt: null }
 
 /**
- * Apply new days and hours to a series of slots
+ * Reminder following a moved start
+ * @param {{ startsAt: Date, remindAt: Date | null }} next - Values sent
+ * @param {{ startsAt: Date, remindAt: Date | null }} stored - Row before
+ * @return {Date | null} - Reminder picked or shifted
+ */
+
+const followedReminder = (
+  next: { startsAt: Date; remindAt: Date | null },
+  stored: { startsAt: Date; remindAt: Date | null }
+): Date | null => {
+  // A newly picked moment wins
+  if (!next.remindAt || next.remindAt.getTime() !== stored.remindAt?.getTime()) {
+    return next.remindAt
+  }
+
+  return new Date(next.remindAt.getTime() + next.startsAt.getTime() - stored.startsAt.getTime())
+}
+
+/**
+ * New days hours for series
  * @param {string} periodId - Period of the series
  * @param {FormValues} values - Parsed body
- * @return {Promise<CalendarEntry>} - The period, new slots in `siblings`, dropped ones in `dropped`
+ * @return {Promise<CalendarEntry>} - The period
  */
 
 const reshapeEntry = async (periodId: string, values: FormValues): Promise<CalendarEntry> => {
@@ -158,13 +183,13 @@ export const createEntry = async (
   const base = toEntryData(values)
   assertEndAfterStart(base)
 
-  // A model that opens slots makes a whole series, not one entry
+  // Model opening slots makes series
   const slotTemplate = base.templateId
     ? await prisma.eventTemplate.findUnique({ where: { id: base.templateId } })
     : null
   if (slotTemplate?.slotMinutes) return openSeries(slotTemplate.id, values, ownerId)
 
-  // A zone tied to a session is never typed in by hand, the session carries it
+  // Session zone never typed by hand
   const linkedZone = await readLinkedZone(base.templateId)
   if (linkedZone) return fileLinkedZone(linkedZone, base, values)
 
@@ -175,15 +200,22 @@ export const createEntry = async (
     academy
   )
   const applied = await applyTemplate({ ...base, ...fixed })
-  // Nobody picked a glyph, one is drawn at random
+  // Nobody picked a glyph
   applied.emoji = emojiOrRandom(applied.emoji)
 
-  // A live is checked before anything is written, and always calls the roll
+  // Live checked before any write
   const liveTemplates = await readLiveTemplates()
   const isLive = applied.templateId !== null && liveTemplates.has(applied.templateId)
   const live = isLive ? await readLiveInput(withTemplatePlatform(values, liveTemplates)) : null
   if (live) await assertNoLiveClash({ ...live, startsAt: applied.startsAt, endsAt: applied.endsAt })
-  const data = live ? { ...applied, rollCall: true, youtuberId: live.youtuberId } : applied
+  const data = live
+    ? {
+        ...applied,
+        rollCall: true,
+        youtuberId: live.youtuberId,
+        visibility: liveVisibility(applied.visibility),
+      }
+    : applied
 
   const row = await prisma.calendarEvent.create({
     data: {
@@ -195,7 +227,7 @@ export const createEntry = async (
   })
 
   if (live) {
-    // The live convenes its team and asks its Coordinators itself, its entry goes with it
+    // Live convenes team & asks coordinators
     await openLive({
       entry: row,
       live: {
@@ -217,9 +249,13 @@ export const createEntry = async (
     return toEntry(fresh ?? row, await readRosterFor(row.id, ownerId, true))
   }
 
-  if (!data.rollCall) return toEntry(row)
+  if (!data.rollCall) {
+    await tellPosted(row.id, ownerId)
 
-  // Fan the roll-call out to its convened members
+    return toEntry(row)
+  }
+
+  // Fan roll-call to convened members
   const memberIds = await expandRoster(
     data.rollCallTeamIds,
     convened ?? readList(values, 'memberIds'),
@@ -262,7 +298,7 @@ export const updateEntry = async (
   canManage: boolean,
   academy: AcademyScope
 ): Promise<CalendarEntry> => {
-  // A series of slots is reshaped through its days and hours, the entry itself holds none of the usual fields
+  // Series reshaped by days hours
   const stored = await prisma.calendarEvent.findUnique({ where: { id }, include: ENTRY_SHAPE })
   if (!stored) throw notFound()
   if (stored.template?.slotMinutes && stored.kind === CalendarKinds.Period) {
@@ -283,23 +319,40 @@ export const updateEntry = async (
   // A live always calls the roll
   const liveTemplates = await readLiveTemplates()
   const isLive = applied.templateId !== null && liveTemplates.has(applied.templateId)
-  const data = isLive ? { ...applied, rollCall: true } : applied
+  const data = isLive
+    ? {
+        ...applied,
+        rollCall: true,
+        // Picked creator beats stale audience
+        youtuberId: readText(values, 'youtuberId') ?? applied.youtuberId,
+        visibility: liveVisibility(applied.visibility),
+      }
+    : applied
   if (isLive) await assertLiveSlotFree(id, data.startsAt, data.endsAt)
 
   const row = await prisma.calendarEvent.update({
     where: { id },
     data: {
       ...data,
-      ...rearm(data.rollCall ? resolveRemindAt(data.startsAt, data.remindAt) : null, stored),
+      ...rearm(
+        data.rollCall ? resolveRemindAt(data.startsAt, followedReminder(data, stored)) : null,
+        stored
+      ),
     },
     include: ENTRY_SHAPE,
   })
+  // A former live is called off
+  if (!isLive && liveTemplates.has(stored.templateId ?? '')) {
+    await detachAnnouncedLive(id, viewerId)
+  }
   await syncLiveWithEntry(id, withTemplatePlatform(values, liveTemplates), viewerId)
 
-  // The card of the Réunions page follows its entry
+  if (row.startsAt.getTime() !== stored.startsAt.getTime()) await tellMoved(id, viewerId)
+
+  // Réunions card follows its entry
   await syncMeetingCard(row)
 
-  // A live keeps the team it convened, its audience never widens the roll
+  // Live keeps team it convened
   if (isLive) return toEntry(row, await readRosterFor(id, viewerId, canManage))
   if (!data.rollCall) return toEntry(row)
 
@@ -342,10 +395,15 @@ export const updateEntry = async (
  * Move an entry to another moment
  * @param {string} id - Entry identifier
  * @param {Date} startsAt - New start
+ * @param {string} actorId - Who moves it
  * @return {Promise<CalendarEntry>} - Moved entry
  */
 
-export const moveEntry = async (id: string, startsAt: Date): Promise<CalendarEntry> => {
+export const moveEntry = async (
+  id: string,
+  startsAt: Date,
+  actorId: string
+): Promise<CalendarEntry> => {
   const current = await prisma.calendarEvent.findUnique({ where: { id } })
   if (!current) throw notFound()
 
@@ -362,12 +420,16 @@ export const moveEntry = async (id: string, startsAt: Date): Promise<CalendarEnt
   })
   await syncLiveWithEntry(id)
   await syncMeetingCard(row)
+  // A new day may meet leave
+  if (row.rollCall) await settleEventLeave(id)
+
+  if (shift !== 0) await tellMoved(id, actorId)
 
   return toEntry(row)
 }
 
 /**
- * Stretch an entry to a new end
+ * Stretch entry to new end
  * @param {string} id - Entry identifier
  * @param {Date} endsAt - New end
  * @return {Promise<CalendarEntry>} - Resized entry
@@ -395,11 +457,13 @@ export const resizeEntry = async (id: string, endsAt: Date): Promise<CalendarEnt
 /**
  * Drop an entry
  * @param {string} id - Entry identifier
+ * @param {string} actorId - Who drops it
  * @return {Promise<void>} - Removed
  */
 
-export const removeEntry = async (id: string): Promise<void> => {
-  await cancelLivesOfEntries([id])
+export const removeEntry = async (id: string, actorId: string): Promise<void> => {
+  await cancelLivesOfEntries([id], actorId)
+  await tellCancelled([id], actorId)
   await dropMeetingCards([id])
   await prisma.calendarEvent.delete({ where: { id } })
 }
@@ -417,7 +481,7 @@ export const updateEntries = async (
   values: FormValues,
   { scope, viewerId, canManage, academy }: EntryWriter
 ): Promise<CalendarEntry[]> => {
-  // A live is posted one at a time, it needs its platform and its Coordinators
+  // Live posted one at a time
   if ((await readLiveTemplates()).has(readText(values, 'templateId') ?? '')) {
     throw invalidInput([{ field: 'templateId', message: CALENDAR_FIELD_INFO.liveAlone }])
   }
@@ -434,11 +498,13 @@ export const updateEntries = async (
 /**
  * Drop a whole selection
  * @param {string[]} ids - Selected entries
+ * @param {string} actorId - Who drops it
  * @return {Promise<void>} - Removed
  */
 
-export const removeEntries = async (ids: string[]): Promise<void> => {
-  await cancelLivesOfEntries(ids)
+export const removeEntries = async (ids: string[], actorId: string): Promise<void> => {
+  await cancelLivesOfEntries(ids, actorId)
+  await tellCancelled(ids, actorId)
   await dropMeetingCards(ids)
   await prisma.calendarEvent.deleteMany({ where: { id: { in: ids } } })
 }

@@ -1,8 +1,8 @@
 import { forbidden, notFound } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { retryFailedJobs } from '@/core/services/system/QueueReportService'
-import { JOB_REGISTRY } from '@/declarations/system/jobs'
-import { Permissions } from '@/utils/constants/permissions'
+import { retryFailedJobs } from '@/core/services/system/monitoring/QueueReportService'
+import { JOB_REGISTRY } from '@/declarations/system/infrastructure/jobs'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.AccessManage,

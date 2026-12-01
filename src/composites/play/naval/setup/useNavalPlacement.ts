@@ -18,19 +18,19 @@ interface NavalDrag {
   id: number
   length: number
   isHorizontal: boolean
-  // Square under the finger, and the ship square it holds
+  // Square under the finger
   cell: OceanCell | null
   grip: number
-  // Where it was, to put it back or turn it on a tap
+  // Where it was
   from: NavalShip | null
   start: OceanCell | null
 }
 
 /**
- * Ship laid from a drag, pushed back inside the sea
+ * Ship laid from a drag
  * @param {NavalDrag} drag - Drag
  * @param {number} size - Sea size
- * @return {NavalShip | null} - Ship, none off the sea
+ * @return {NavalShip | null} - Ship
  */
 
 const shipOf = (drag: NavalDrag, size: number): NavalShip | null => {
@@ -48,10 +48,10 @@ const shipOf = (drag: NavalDrag, size: number): NavalShip | null => {
 }
 
 /**
- * Placement by drag: from the sea, a tap turns, R turns the ship in hand
+ * Placement by drag & tap
  * @param {NavalLayoutSea} sea - Sea
  * @param {NavalShip[]} start - Fleet to start from
- * @return {Object} - Placement and handlers
+ * @return {Object} - Placement & handlers
  */
 
 export const useNavalPlacement = (sea: NavalLayoutSea, start: NavalShip[]) => {

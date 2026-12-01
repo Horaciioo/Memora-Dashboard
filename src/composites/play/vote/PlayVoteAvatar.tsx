@@ -4,7 +4,7 @@ import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { GOLF_VOTE } from '@/declarations/ui/variants'
 import type { VoteLook } from '@/declarations/ui/variants/games/golf'
 
-// Hops above which a jump stops climbing higher
+// Hops limit where jump stops climbing
 const MAX_LIFT = 4
 
 export interface PlayVoter {
@@ -16,10 +16,10 @@ export interface PlayVoter {
 }
 
 /**
- * Avatar of a voter, arcing from its old card to the new one
- * @param {Object} props - Voter and distance
+ * Avatar of a voter
+ * @param {Object} props - Voter & distance
  * @param {PlayVoter} props.voter - Who voted
- * @param {number} props.hops - Cards crossed, signed
+ * @param {number} props.hops - Cards crossed
  * @param {VoteLook} [props.look] - Screen classes
  * @return {JSX.Element}
  */

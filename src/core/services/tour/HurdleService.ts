@@ -7,7 +7,7 @@ import { responsablesOf } from '@/core/services/calendar/MeetingRequestService'
 import { notify } from '@/core/services/system/NotificationService'
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { TOUR_COPY } from '@/declarations/tour/copy'
-import type { FieldDefinition, FormValues } from '@/types/forms'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
 
 /**
  * Declaration of the hurdle form
@@ -25,7 +25,7 @@ export const HURDLE_FIELDS: FieldDefinition[] = [
 ]
 
 /**
- * Keep what the member shared as a note of the system on their file and tell their responsables
+ * Keep shared note on member file
  * @param {Object} member - Signed-in member
  * @param {string} member.id - Account identifier
  * @param {string[]} member.youtuberIds - Creators of the member

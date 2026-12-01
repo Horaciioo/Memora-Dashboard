@@ -18,21 +18,21 @@ export interface StopGoRulesDrawerProps {
   settings: StopGoGameSettings
 }
 
-// Cards of one family in catalogue order
+// Family cards in catalogue order
 const keysOf = (family: string) =>
   (Object.keys(STOPGO_CARDS) as StopGoCardKey[]).filter(
     (key) => STOPGO_CARDS[key].family === family
   )
 
-// Card names of one family, as a list
+// Card names of one family
 const namesOf = (family: string) =>
   keysOf(family)
     .map((key) => STOPGO_CARD_COPY[key].name)
     .join(', ')
 
 /**
- * Rules chosen for a Stop & Go race, read only
- * @param {StopGoRulesDrawerProps} props - Drawer state and rules
+ * Stop & Go rules chosen
+ * @param {StopGoRulesDrawerProps} props - Drawer state & rules
  * @return {JSX.Element}
  */
 

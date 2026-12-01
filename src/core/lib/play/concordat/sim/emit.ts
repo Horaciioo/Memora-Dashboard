@@ -1,7 +1,7 @@
-import type { ConcordatEvent, ConcordatState } from '@/types/concordat'
-import { ConcordatPowers } from '@/utils/constants/concordat'
+import type { ConcordatEvent, ConcordatState } from '@/types/games/concordat'
+import { ConcordatPowers } from '@/utils/constants/games/concordat'
 
-// Lines nobody reads when only countries and tribes are in them
+// Lines unread when only countries in
 const AI_NOISE: readonly ConcordatEvent['kind'][] = [
   'built',
   'researched',
@@ -10,10 +10,10 @@ const AI_NOISE: readonly ConcordatEvent['kind'][] = [
   'zoneWon',
 ]
 
-// Lines of countries and tribes nobody reads, the bulk of a big game's journal
+// Lines of countries & tribes nobody reads
 const AI_SILENT: readonly ConcordatEvent['kind'][] = ['built', 'researched', 'zoneWon']
 
-// Journal line kept for a seat, or a country at war, never for tribes alone
+// Journal line kept for a seat
 const isWorthKeeping = (state: ConcordatState, event: ConcordatEvent): boolean => {
   const parties = [event.actor, event.victim]
     .filter((id) => id > 0)
@@ -26,7 +26,7 @@ const isWorthKeeping = (state: ConcordatState, event: ConcordatEvent): boolean =
 }
 
 /**
- * Write a journal line, kept for the wire and for the timeline
+ * Write a journal line
  * @param {ConcordatState} state - Game
  * @param {ConcordatEvent} event - Line
  * @return {void}

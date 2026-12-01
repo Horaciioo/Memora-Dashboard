@@ -9,26 +9,26 @@ import { CroquisStudio } from '@/composites/play/croquis/CroquisStudio'
 import { CroquisWord } from '@/composites/play/croquis/CroquisWord'
 import type { CroquisBoardView, CroquisFace } from '@/composites/play/croquis/types'
 import { useCroquisSounds } from '@/composites/play/croquis/useCroquisSounds'
-import { PlayCountdown } from '@/composites/play/baccalaureat/PlayCountdown'
+import { PlayCountdown } from '@/composites/play/baccalaureat/hud/PlayCountdown'
 import { secondsTo } from '@/composites/play/baccalaureat/types'
-import { usePlainBoard } from '@/core/hooks/data/play/usePlainBoard'
+import { usePlainBoard } from '@/core/hooks/data/play/games/usePlainBoard'
 import { useServerNow } from '@/core/hooks/interaction/state/time/useServerNow'
 import { CROQUIS_BOARD_COPY, CROQUIS_SETTINGS, fillPlayMessage } from '@/declarations/play'
 import { CROQUIS_BOARD } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 export interface CroquisBoardProps {
   sessionId: string
   board: CroquisBoardView
-  // Every seat, with its face
+  // Every seat
   faces: { accountId: string; name: string; avatarUrl: string | null }[]
   viewerId: string
   isSeated: boolean
 }
 
 /**
- * Croquis screen: the word line, the paper with its tools, the answer field and the scores, live
- * @param {CroquisBoardProps} props - Board and table
+ * Croquis screen word line
+ * @param {CroquisBoardProps} props - Board & table
  * @return {JSX.Element}
  */
 
@@ -87,7 +87,7 @@ export const CroquisBoard = ({
 
       {isDrawer ? (
         <CroquisStudio
-          // New round, clean paper
+          // New round
           key={`studio-${board.round}`}
           sessionId={sessionId}
           initial={board.strokes}

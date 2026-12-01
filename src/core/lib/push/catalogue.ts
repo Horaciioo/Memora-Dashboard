@@ -2,15 +2,15 @@ import { buildPushPayload } from '@/core/lib/push/payload'
 import { PUSH_CATEGORY_OF_KIND } from '@/declarations/notifications/categories'
 import { PUSH_CONSOLE_COPY } from '@/declarations/pwa/copy'
 import type { PushPayload } from '@/declarations/pwa/worker'
-import type { PushCatalogueEntry } from '@/types/push'
+import type { PushCatalogueEntry } from '@/types/system/push'
 import { NOTIFICATION_KINDS } from '@/utils/constants/notifications'
 import type { NotificationKindName } from '@/utils/constants/notifications'
 
-// Tag of a catalogue push, never a stored row
+// Tag of a catalogue push
 const SAMPLE_TAG = 'essai-'
 
 /**
- * Push of one kind, filled with sample words
+ * Push of one kind
  * @param {NotificationKindName} kind - Notification kind
  * @param {string} actorName - Who appears to act
  * @return {PushPayload | null} - Payload
@@ -37,7 +37,7 @@ export const samplePushPayload = (
   })
 
 /**
- * Every kind still raised, as it lands on a phone
+ * Every kind still raised
  * @param {string} actorName - Who appears to act
  * @return {PushCatalogueEntry[]} - Catalogue in kind order
  */

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react'
 
-import { readPeriod } from '@/core/lib/assistant/period'
+import { readPeriod } from '@/core/lib/assistant/language/period'
 import { ABSENCE_SCENARIO } from '@/core/lib/assistant/scenarios/absence'
 import { CANDIDATE_SCENARIO } from '@/core/lib/assistant/scenarios/candidate'
 import { IDENTITY_SCENARIO } from '@/core/lib/assistant/scenarios/identity'
@@ -11,6 +11,7 @@ import { LIVE_SCENARIO } from '@/core/lib/assistant/scenarios/live'
 import { POINT_SCENARIO } from '@/core/lib/assistant/scenarios/point'
 import { RECAP_SCENARIO } from '@/core/lib/assistant/scenarios/recap'
 import { TASK_SCENARIO } from '@/core/lib/assistant/scenarios/task'
+import { TODO_SCENARIO } from '@/core/lib/assistant/scenarios/todo'
 import { RECRUITMENT_SCENARIO } from '@/core/lib/assistant/scenarios/recruitment'
 import { isStop, matchChoice } from '@/core/lib/assistant/scenarios/answers'
 import { failureOf } from '@/core/lib/assistant/scenarios/failure'
@@ -29,7 +30,7 @@ import type {
   ScenarioGroup,
   ScenarioLine,
   ScenarioLink,
-} from '@/types/scenario'
+} from '@/types/organisation/scenario'
 import { prefersReducedMotion } from '@/utils/motion'
 import { instantToWall } from '@/utils/format/time/zone'
 
@@ -48,12 +49,13 @@ const SCENARIOS: Record<ScenarioId, Scenario> = {
   live: LIVE_SCENARIO,
   recap: RECAP_SCENARIO,
   point: POINT_SCENARIO,
+  todo: TODO_SCENARIO,
 }
 
 export type { ScenarioId }
 
 /**
- * What Memora is doing between two answers
+ * What Memora does between answers
  * @type {'idle' | 'typing' | 'thinking' | 'writing'}
  */
 
@@ -66,7 +68,7 @@ export type ScenarioStatus = 'idle' | 'typing' | 'thinking' | 'writing'
  * @property {ScenarioStatus} status - Memora typing or thinking
  * @property {string | null} preparing - Line shown while a step loads
  * @property {boolean} isActive - A talk is on
- * @property {boolean} isClosed - The talk reached its end by itself
+ * @property {boolean} isClosed - Talk reached its end by itself
  * @property {(id: ScenarioId, entry: string, data?: Record<string, string>) => void} start - Open a talk
  * @property {(answer: ScenarioAnswer) => void} answer - Answer by button
  * @property {(text: string) => void} reply - Answer by typing
@@ -86,7 +88,7 @@ export interface ScenarioRunner {
 }
 
 /**
- * What the runner needs from the chat
+ * What runner needs from chat
  * @typedef {Object} ScenarioDeps
  * @property {(from: 'me' | 'memora', text: string, link?: ScenarioLink, card?: ScenarioCard, recap?: RecapChapter, items?: string[]) => void} say - Writes a line
  * @property {(topic: string) => void} begin - Opens a conversation of its own
@@ -110,9 +112,9 @@ export interface ScenarioDeps {
 const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
 
 /**
- * Lead a guided talk step by step
- * @param {ScenarioDeps} deps - Chat writer and page refresh
- * @return {ScenarioRunner} - Talk state and gestures
+ * Lead guided talk step by step
+ * @param {ScenarioDeps} deps - Chat writer & page refresh
+ * @return {ScenarioRunner} - Talk state & gestures
  */
 
 export const useAssistantScenario = ({ say, begin, refresh }: ScenarioDeps): ScenarioRunner => {
@@ -126,7 +128,7 @@ export const useAssistantScenario = ({ say, begin, refresh }: ScenarioDeps): Sce
   const data = useRef<Record<string, string>>({})
   // Step the next answer goes to
   const waiting = useRef<string | null>(null)
-  // A new talk or a stop drops the one running
+  // New talk drops running one
   const generation = useRef(0)
   const isRunning = useRef(false)
 
@@ -141,7 +143,7 @@ export const useAssistantScenario = ({ say, begin, refresh }: ScenarioDeps): Sce
     setActive(false)
   }
 
-  // A line Memora writes: a short pause on the dots, then the letters come one after the other
+  // Memora's line short pause on dots
   const write = async (line: ScenarioLine, turn: number): Promise<boolean> => {
     const text = typeof line === 'string' ? line : line.text
     setStatus('typing')
@@ -160,7 +162,7 @@ export const useAssistantScenario = ({ say, begin, refresh }: ScenarioDeps): Sce
         'groups' in line ? line.groups : undefined
       )
 
-    // The next line waits until this one is fully written
+    // Next line waits until fully written
     if (!prefersReducedMotion()) {
       setStatus('writing')
       await wait(
@@ -297,7 +299,7 @@ export const useAssistantScenario = ({ say, begin, refresh }: ScenarioDeps): Sce
       return
     }
 
-    // Hours are picked with the fields, never typed
+    // Hours are picked with the fields
     if (ask.kind === 'hours') return
 
     const period = readPeriod(typed, today())

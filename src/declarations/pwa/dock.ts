@@ -1,21 +1,21 @@
 import { ROUTES } from '@/declarations/navigation'
 
 /**
- * Page fixed in the middle of the dock
+ * Page fixed in dock middle
  * @type {string}
  */
 
 export const DOCK_HOME_PATH = ROUTES.dashboard
 
 /**
- * Pages beside Home until the member picks their own, left to right
+ * Pages beside Home until chosen
  * @type {readonly string[]}
  */
 
 export const DOCK_DEFAULTS: readonly string[] = [ROUTES.lives, ROUTES.tasks, ROUTES.calendar]
 
 /**
- * Pages taking a slot the member cannot open, first allowed one wins
+ * Pages a member cannot open
  * @type {readonly string[]}
  */
 

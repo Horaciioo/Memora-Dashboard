@@ -28,19 +28,19 @@ export interface GolfControlsProps extends GolfPointerInput {
   lawn: RefObject<Group | null>
   // Reach of the power being placed
   placeRadius: number
-  // Teleporter square half side around the own ball
+  // Teleporter square half side
   placeSquare: number | null
-  // Spot allowed for the power being placed
+  // Spot allowed for power placed
   canPlace: (x: number, z: number) => boolean
   onOverview: () => void
   onCancel: () => void
-  // Rink laid, the guide turns dark
+  // Rink laid
   isFrozen: boolean
 }
 
 /**
- * Gestures of the course and what they draw: the aim arrow, the placement marker
- * @param {GolfControlsProps} props - Course and handlers
+ * Course gestures aim arrow
+ * @param {GolfControlsProps} props - Course & handlers
  * @return {JSX.Element}
  */
 

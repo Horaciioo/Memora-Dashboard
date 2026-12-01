@@ -15,14 +15,14 @@ import { LINK_RESULT, accountPageOf } from '@/declarations/platforms/link'
 import { ACCOUNT_NAME_COPY, PLATFORM_ACCOUNT_COPY } from '@/declarations/platforms/copy'
 import { platformLogoOf } from '@/declarations/platforms/logos'
 import { SECURITY_LIST } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BUTTON_STYLES } from '@/declarations/ui/variants'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
 import type { MenuItem } from '@/managers/front-end'
-import type { PlatformLinkView } from '@/types/platforms'
+import type { PlatformLinkView } from '@/types/content/platforms'
 import { cn } from '@/utils/classnames'
-import { LivePlatforms } from '@/utils/constants/lives'
-import type { LivePlatformName } from '@/utils/constants/lives'
+import { LivePlatforms } from '@/utils/constants/live/lives'
+import type { LivePlatformName } from '@/utils/constants/live/lives'
 
 // Where each platform starts its link
 const LINK_ROUTES: Record<LivePlatformName, string> = {
@@ -31,17 +31,17 @@ const LINK_ROUTES: Record<LivePlatformName, string> = {
 }
 
 export interface AccountsSectionProps {
-  // Discord account the member signed in with
+  // Discord account member signed in with
   discord: { id: string; username: string }
   links: PlatformLinkView[]
-  // Platforms whose application is declared on this server
+  // Platforms declared on this server
   available: Record<LivePlatformName, boolean>
-  // Outcome of the link the member just came back from
+  // Outcome of link just returned from
   returned: { platform: LivePlatformName; result: string } | null
 }
 
 /**
- * Name of a platform as the member reads it
+ * Platform name as read
  * @param {string} key - Logo key
  * @return {string} - Label
  */
@@ -63,7 +63,7 @@ export const AccountsSection = ({ discord, links, available, returned }: Account
   const [leaving, setLeaving] = useState<LivePlatformName | null>(null)
   const StatusOff = ICONS.warning
 
-  // Say how the link ended, then clean the address
+  // Say how the link ended
   useEffect(() => {
     if (!returned) return
 
@@ -93,7 +93,7 @@ export const AccountsSection = ({ discord, links, available, returned }: Account
           ? label
           : PLATFORM_ACCOUNT_COPY.unconfigured.replace('{platform}', label),
         disabled: !available[platform],
-        // The flow leaves for the platform and comes back
+        // Flow leaves for platform & back
         onSelect: () => window.location.assign(LINK_ROUTES[platform]),
       }
     })

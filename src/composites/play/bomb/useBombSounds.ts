@@ -4,23 +4,23 @@ import { useEffect, useRef } from 'react'
 
 import { playBombSound, playBombTake, preloadBombSounds } from '@/composites/play/bomb/sound'
 import type { BombBoardView } from '@/composites/play/bomb/types'
-import { loopSound } from '@/core/lib/play/sounds'
-import type { SoundLoop } from '@/core/lib/play/sounds'
+import { loopSound } from '@/core/lib/play/visuals/sounds'
+import type { SoundLoop } from '@/core/lib/play/visuals/sounds'
 import { usePlaySoundStore, volumeOf } from '@/core/store/play/playSound'
 import { BOMB_MIX, BOMB_SOUNDS } from '@/declarations/play/bomb/sounds'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
  * Time of the latest blast
  * @param {BombBoardView} board - Board
- * @return {number} - Milliseconds, zero without one
+ * @return {number} - Milliseconds
  */
 
 export const blastOf = (board: BombBoardView): number =>
   board.blast ? new Date(board.blast.at).getTime() : 0
 
 /**
- * Sounds of what changed between two boards
+ * Sound of board changes
  * @param {BombBoardView} before - Previous board
  * @param {BombBoardView} board - Current board
  * @return {void}
@@ -42,7 +42,7 @@ const playChanges = (before: BombBoardView, board: BombBoardView): void => {
 }
 
 /**
- * Fuse crackling for the holder only, faster as it heats
+ * Fuse crackling for the holder only
  * @param {boolean} isLive - Bomb lit
  * @param {boolean} isMine - Viewer holds it
  * @param {number} heat - Zero to one
@@ -60,7 +60,7 @@ const useFuse = (isLive: boolean, isMine: boolean, heat: number): void => {
     return () => fuse.current?.stop()
   }, [])
 
-  // Silent unless the bomb is in the viewer's hands
+  // Silent unless bomb in viewer hands
   useEffect(() => {
     const level = BOMB_MIX.fuseMine + heat * BOMB_MIX.fuseHeat
     fuse.current?.set(
@@ -71,7 +71,7 @@ const useFuse = (isLive: boolean, isMine: boolean, heat: number): void => {
 }
 
 /**
- * Every Bomb Party sound, read off the live board
+ * Every Bomb Party sound
  * @param {BombBoardView} board - Board
  * @param {number} countdown - Seconds before the start
  * @param {number} heat - Bomb heat
@@ -87,7 +87,7 @@ export const useBombSounds = (board: BombBoardView, countdown: number, heat: num
   useEffect(() => preloadBombSounds(), [])
   useFuse(isLive, isMine, heat)
 
-  // Ticks, then the start
+  // Ticks
   useEffect(() => {
     if (countdown > 0) playBombSound('clock', BOMB_MIX.clock)
     else if (counted.current > 0) playBombSound('go')

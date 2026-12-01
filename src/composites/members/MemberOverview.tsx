@@ -4,14 +4,14 @@ import type { ParticipantIdentity } from '@/composites/members/MemberParticipati
 import { Section } from '@/components/structures/page/Section'
 import { MEMBER_COPY } from '@/declarations/members/copy'
 import { MEMBER_FILE } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { HOME_STYLES, TASK_LIST } from '@/declarations/ui/variants'
-import type { MemberAbsence, MemberParticipation as Participation } from '@/types/members'
-import { playPresenceLabel } from '@/core/lib/play/presence'
-import type { PlayPresence } from '@/types/play'
+import type { MemberAbsence, MemberParticipation as Participation } from '@/types/people/members'
+import { playPresenceLabel } from '@/core/lib/play/room/presence'
+import type { PlayPresence } from '@/types/games/play/lobby'
 import { cn } from '@/utils/classnames'
-import { absenceReasonText } from '@/utils/format/absences'
-import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/workflow'
+import { absenceReasonText } from '@/utils/format/domains/absences'
+import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/organisation/absences'
 import { formatDay, formatDayRange } from '@/utils/format/time/dates'
 
 export interface MemberOverviewProps {
@@ -25,10 +25,9 @@ export interface MemberOverviewProps {
 }
 
 /**
- * Where a moderator stands right now: available or away, what
- * they did last. Everything links to the tab holding the whole story
+ * Moderator available or away
  * @param {ParticipantIdentity} member - Member the file belongs to
- * @param {boolean} canManageSeats - Viewer may act on their temporary seats
+ * @param {boolean} canManageSeats - Viewer may act on temporary seats
  * @param {MemberAbsence[]} absences - Time off
  * @param {Participation[]} participations - Sessions joined
  * @param {string[]} functions - Names of the functions held

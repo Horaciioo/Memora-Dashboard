@@ -5,9 +5,9 @@ import { readSkills } from '@/core/lib/assistant/scenarios/junior/data'
 import { JUNIOR_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/junior'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
-import type { JuniorSkillView } from '@/types/academy'
-import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/scenario'
-import { fillTemplate } from '@/utils/format/strings'
+import type { JuniorSkillView } from '@/types/training/academy'
+import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 const asChoice = (skill: JuniorSkillView): ScenarioChoice => ({
   value: skill.skillId,
@@ -16,9 +16,9 @@ const asChoice = (skill: JuniorSkillView): ScenarioChoice => ({
 })
 
 /**
- * Ask the competency, by category first when the list is long
- * @param {ScenarioContext} context - Member and data
- * @return {Promise<ScenarioMove>} - Categories, or competencies
+ * Ask the competency
+ * @param {ScenarioContext} context - Member & data
+ * @return {Promise<ScenarioMove>} - Categories
  */
 
 export const skillStart: ScenarioStep = async (context) => {
@@ -72,8 +72,8 @@ export const skillCategory: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * The slider starts from the percentage the junior has now
- * @param {ScenarioContext} context - Member and data
+ * Junior slider starts from percent
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Competency
  * @return {Promise<ScenarioMove>} - Slider
  */
@@ -93,10 +93,10 @@ export const skillPick: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * Write the percentage, then ask if another one follows
- * @param {ScenarioContext} context - Member and data
+ * Write the percentage
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Percentage
- * @return {Promise<ScenarioMove>} - Done, or why not
+ * @return {Promise<ScenarioMove>} - Done
  */
 
 export const skillSave: ScenarioStep = async (context, answer): Promise<ScenarioMove> => {

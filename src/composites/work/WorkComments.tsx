@@ -2,14 +2,14 @@
 
 import { useQuery } from '@tanstack/react-query'
 
-import { CommentThread } from '@/components/structures/data/CommentThread'
+import { CommentThread } from '@/components/structures/data/comments/CommentThread'
 import { useComments } from '@/core/hooks/data/work/useComments'
 import { apiGet } from '@/core/lib/api/client'
 import { QUERY_KEYS } from '@/core/lib/api/keys'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { commentFields } from '@/core/lib/forms/commentFields'
 import type { WorkCommentKind } from '@/declarations/work/comments'
-import type { CommentView } from '@/types/comments'
+import type { CommentView } from '@/types/content/comments'
 
 export interface WorkCommentsProps {
   kind: WorkCommentKind
@@ -26,7 +26,7 @@ const FIELDS = commentFields()
 
 /**
  * Thread once loaded
- * @param {Object} props - Remarks and their record
+ * @param {Object} props - Remarks & their record
  * @return {JSX.Element}
  */
 
@@ -64,7 +64,7 @@ const Thread = ({
 }
 
 /**
- * Remarks left on a project, task, communication or meeting
+ * Remarks left on a project
  * @param {WorkCommentsProps} props - Record to comment
  * @return {JSX.Element | null}
  */

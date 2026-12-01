@@ -9,7 +9,7 @@ import type { Group, InstancedMesh } from 'three'
 import { GRID_UNIFORMS, gridCellOf } from '@/composites/play/golf/scene/decor/grid'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GOLF_WHITE } from '@/declarations/play/golf/palette'
+import { GOLF_WHITE } from '@/declarations/play/golf/look/palette'
 
 const { trail } = GOLF_SCENE
 const { physics } = GOLF_SETTINGS
@@ -32,11 +32,11 @@ interface TrailStore {
 }
 
 /**
- * Ground cells lit under a rolling ball, fading out behind it
- * @param {Object} props - Ball and colour
+ * Ground cells under ball
+ * @param {Object} props - Ball & colour
  * @param {RefObject<Group | null>} props.target - Ball group
  * @param {Color} props.color - Player colour
- * @param {Color | null} props.frozen - Ink over a rink, none otherwise
+ * @param {Color | null} props.frozen - Ink over a rink
  * @return {JSX.Element}
  */
 
@@ -85,7 +85,7 @@ export const GolfTrail = ({
     const rate = 1 - Math.exp(-step / trail.easeSeconds)
     state.speed += ((isLost ? 0 : moved / step) - state.speed) * rate
 
-    // Light every cell crossed since the last frame
+    // Light each cell crossed last frame
     if (state.speed >= trail.restSpeed && ball.visible && !isLost) {
       const hops = Math.max(1, Math.ceil(moved / (CELL / 2)))
       for (let hop = 1; hop <= hops; hop += 1) {
@@ -101,7 +101,7 @@ export const GolfTrail = ({
     state.hasLast = ball.visible
     state.last.copy(head)
 
-    // Pose the lit cells, each shrinking out as it ages
+    // Pose the lit cells
     let count = 0
     for (const [key, cell] of state.cells) {
       const age = (state.time - cell.born) / trail.seconds

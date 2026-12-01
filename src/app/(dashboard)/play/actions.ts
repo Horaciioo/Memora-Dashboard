@@ -6,12 +6,12 @@ import {
   dismissLevelNotice,
   dismissTrophyNotice,
 } from '@/core/services/play'
-import type { PlayTrophy } from '@/declarations/play/trophies'
+import type { PlayTrophy } from '@/declarations/play/progress/trophies'
 import { requirePermission } from '@/core/wrappers/requireUser'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Mark the trophy back payment as read
+ * Mark trophy back payment as read
  * @return {Promise<void>} - Written
  */
 
@@ -22,7 +22,7 @@ export async function dismissTrophyNoticeAction(): Promise<void> {
 }
 
 /**
- * Mark the level ladder change as read
+ * Mark ladder change as read
  * @return {Promise<void>} - Written
  */
 
@@ -33,7 +33,7 @@ export async function dismissLevelNoticeAction(): Promise<void> {
 }
 
 /**
- * Take the reward of a finished quest
+ * Take reward of finished quest
  * @param {string} slot - Quest slot or bonus key
  * @return {Promise<number>} - XP paid
  */
@@ -45,7 +45,7 @@ export async function claimQuestAction(slot: string): Promise<number> {
 }
 
 /**
- * Trophies to cheer now, each handed out once
+ * Trophies to cheer now
  * @return {Promise<PlayTrophy[]>} - Trophies not cheered yet
  */
 

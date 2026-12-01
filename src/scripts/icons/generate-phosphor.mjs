@@ -2,9 +2,9 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 
-// Registry read, data written
-const REGISTRY = 'src/declarations/ui/icons.ts'
-const OUTPUT = 'src/declarations/ui/phosphor.ts'
+// Registry read
+const REGISTRY = 'src/declarations/ui/glyphs/icons.ts'
+const OUTPUT = 'src/declarations/ui/glyphs/phosphor.ts'
 const DEFS = 'node_modules/@phosphor-icons/react/dist/defs'
 const DEFAULT_WEIGHT = 'regular'
 
@@ -36,7 +36,7 @@ for (const [, name, look] of source.matchAll(/phosphor\((\w+)(?:,\s*([^)]*))?\)/
 /**
  * Shapes of one drawn weight
  * @param {{ props: { children: unknown } }} drawing - Weight fragment
- * @return {Array<[string, Record<string, unknown>]>} - Tag and attributes
+ * @return {Array<[string, Record<string, unknown>]>} - Tag & attributes
  */
 
 const shapesOf = (drawing) =>

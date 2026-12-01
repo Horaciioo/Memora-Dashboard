@@ -4,7 +4,7 @@ import { SECOND_MS } from '@/utils/constants/time'
 const TURN = 360
 
 /**
- * Angle of a seat around the bomb, the first on top
+ * Seat angle around bomb
  * @param {number} index - Seat place
  * @param {number} total - Seats
  * @return {number} - Degrees
@@ -14,7 +14,7 @@ export const seatAngle = (index: number, total: number): number =>
   total > 0 ? (index * TURN) / total : 0
 
 /**
- * Next arrow angle, always turning forward
+ * Next arrow angle
  * @param {number} previous - Current angle
  * @param {number} target - Seat angle
  * @return {number} - Unwrapped angle
@@ -30,7 +30,7 @@ export const forwardAngle = (previous: number, target: number): number => {
 const HEAT_CURVE = 0.7
 
 /**
- * How dangerous the bomb looks, never the real fuse
+ * How dangerous the bomb looks
  * @param {number} elapsedMs - Time since lit
  * @param {number} longestSeconds - Longest possible fuse
  * @return {number} - Zero to one

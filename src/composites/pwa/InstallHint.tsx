@@ -11,7 +11,7 @@ import { PWA_ICONS, PWA_ICON_SIZES } from '@/declarations/pwa/manifest'
 import { PWA_STYLES } from '@/declarations/ui/variants'
 
 /**
- * One-time suggestion to install Memora on a phone, after a few visits
+ * One-time phone install suggestion
  * @return {JSX.Element | null}
  */
 

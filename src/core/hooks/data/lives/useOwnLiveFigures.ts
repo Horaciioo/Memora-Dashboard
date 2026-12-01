@@ -9,7 +9,7 @@ import type { LiveHistoryFigures } from '@/core/lib/lives/hub'
 
 /**
  * Moderation figures of the signed-in member
- * @return {LiveHistoryFigures | null} - Figures, none while loading
+ * @return {LiveHistoryFigures | null} - Figures
  */
 
 export const useOwnLiveFigures = (): LiveHistoryFigures | null => {

@@ -22,8 +22,8 @@ export interface GolfGridGlowProps {
 }
 
 /**
- * Feeds resting balls to the ground grid, cells light up round them
- * @param {GolfGridGlowProps} props - Balls and rig
+ * Feeds resting balls to grid
+ * @param {GolfGridGlowProps} props - Balls & rig
  * @return {null}
  */
 
@@ -41,7 +41,7 @@ export const GolfGridGlow = ({
   useEffect(() => {
     GRID_UNIFORMS.uGridOrigin.value.set(origin[0], origin[1])
   }, [origin])
-  // Nothing left lit once the scene goes
+  // Nothing lit once scene goes
   useEffect(
     () => () => {
       for (const slot of GRID_UNIFORMS.uBalls.value) slot.set(0, 0, 0, 0)

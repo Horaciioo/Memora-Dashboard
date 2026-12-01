@@ -1,0 +1,16 @@
+{
+  "name": "Réunion d’équipe Lives",
+  "kind": "EVENT",
+  "summary": "Réunion de l’équipe Lives du créateur, avec ses Responsables.",
+  "accent": "#6a9bd1",
+  "visibility": "RESPONSABLES",
+  "defaultMinutes": 60,
+  "allDay": false,
+  "icon": "functionLive",
+  "rollCall": true,
+  "functionName": "Lives",
+  "weekday": 6,
+  "startTime": "18:30",
+  "category": "Réunions",
+  "meetingAudience": "TWITCH"
+}

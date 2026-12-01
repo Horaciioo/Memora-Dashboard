@@ -3,13 +3,13 @@ import { createProtectedRoute } from '@/core/lib/http/route'
 import { readAccessConsole } from '@/core/services/auth/AccessConsoleService'
 import { readLayer } from '@/core/services/auth/AccessGuard'
 import { createJobFunction, readKind } from '@/core/services/auth/RolesService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { ACCESS_EDITABLE } from '@/declarations/access/editing'
 import { ACCESS_CATEGORY_REGISTRY, readCategory } from '@/declarations/access/categories'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import { MemberRoles } from '@/utils/constants/hierarchy'
-import { Permissions } from '@/utils/constants/permissions'
-import { optionalText } from '@/utils/format/strings'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
+import { MemberRoles } from '@/utils/constants/access/hierarchy'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { optionalText } from '@/utils/format/text/strings'
 
 export const POST = createProtectedRoute({
   permission: Permissions.AccessManage,
@@ -24,7 +24,7 @@ export const POST = createProtectedRoute({
 
     const category = readCategory(String(raw.category ?? ''))
 
-    // A section sitting at admin level anchors a whole perimeter
+    // Admin-level section anchors perimeter
     if (ACCESS_CATEGORY_REGISTRY.get(category).tier === MemberRoles.Admin && !access.isAdmin) {
       throw forbidden()
     }

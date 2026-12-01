@@ -9,7 +9,7 @@ import { NAVAL_MAPS, NavalDecorKinds } from '@/declarations/play/naval/maps'
 import type { NavalMapLook } from '@/declarations/play/naval/maps'
 
 /**
- * Seed of a map, the same picture every time
+ * Seed of a map
  * @param {string} id - Map key
  * @return {number} - Seed
  */
@@ -18,7 +18,7 @@ const seedOf = (id: string): number =>
   [...id].reduce((sum, char) => sum * 31 + char.charCodeAt(0), 7) | 0
 
 /**
- * Grid lines over the playable water and its frame
+ * Grid lines over water
  * @param {Pen} pen - Pen in squares
  * @param {WorldBoard} board - Board
  * @param {NavalMapLook} look - Look
@@ -45,7 +45,7 @@ const paintGrid = (pen: Pen, board: WorldBoard, look: NavalMapLook): void => {
 }
 
 /**
- * Mist drifting over the bands, light over the grid
+ * Mist drifting over the bands
  * @param {Pen} pen - Pen in squares
  * @param {WorldBoard} board - Board
  * @param {NavalMapLook} look - Look
@@ -78,8 +78,8 @@ const paintMist = (pen: Pen, board: WorldBoard, look: NavalMapLook, seed: number
 }
 
 /**
- * Light of the hour and a soft vignette over the whole picture
- * @param {Pen} pen - Pen, no transform
+ * Hour light & vignette
+ * @param {Pen} pen - Pen
  * @param {NavalMapLook} look - Look
  * @return {void}
  */
@@ -112,7 +112,7 @@ const paintAir = (pen: Pen, look: NavalMapLook): void => {
 }
 
 /**
- * Pixels per square and offset of the board on a pen without transform
+ * Board offset on pen
  * @typedef {Object} WorldFit
  */
 
@@ -125,9 +125,9 @@ export interface WorldFit {
 /**
  * How a map is painted
  * @typedef {Object} WorldPaint
- * @property {DecorPainters} painters - Painters of its pieces, a missing one is left out
- * @property {boolean} [isGame] - Inside a game: the grid is the game's and no piece covers it
- * @property {number} [step] - Pixels per worked out pixel of the bed
+ * @property {DecorPainters} painters - Painters of its pieces
+ * @property {boolean} [isGame] - Inside game grid is game's
+ * @property {number} [step] - Pixels per pixel of bed
  * @property {(light: DecorLight) => void} [light] - Keeps the living lights
  * @property {(actor: DecorActor) => void} [live] - Keeps the moving things
  */
@@ -143,9 +143,9 @@ export interface WorldPaint {
 }
 
 /**
- * Pieces of the decor, the farthest first, kept off the sea in a game
+ * Pieces of the decor
  * @param {Pen} pen - Pen in squares
- * @param {Object} view - Board, map and how it is painted
+ * @param {Object} view - Board
  * @return {void}
  */
 
@@ -177,7 +177,7 @@ const paintPieces = (
     })
     pen.restore()
   }
-  // The sea floor lies under the grid too
+  // Sea floor under grid too
   pieces.filter(({ piece }) => piece.kind === NavalDecorKinds.Seabed).forEach(paintOne)
   pen.save()
   if (paint.isGame) {
@@ -191,9 +191,9 @@ const paintPieces = (
 }
 
 /**
- * Whole map drawn on a pen without transform: water, decor, grid, light
- * @param {Pen} pen - Pen, sized already
- * @param {WorldPaint} paint - Map and how
+ * Whole map on pen
+ * @param {Pen} pen - Pen
+ * @param {WorldPaint} paint - Map & how
  * @return {void}
  */
 
@@ -215,8 +215,8 @@ export const paintWorld = (pen: Pen, paint: WorldPaint): void => {
 }
 
 /**
- * Picture of a map, the board covering it
- * @param {HTMLCanvasElement} canvas - Target, sized already
+ * Picture of a map
+ * @param {HTMLCanvasElement} canvas - Target
  * @param {string} id - Map key
  * @param {DecorPainters} painters - Painters of its pieces
  * @return {void}

@@ -7,14 +7,14 @@ import { listGroupCandidates, readGroupOverview, readPlayGroup } from '@/core/se
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_GROUP_COPY } from '@/declarations/play'
-import { PLAY_TOPICS } from '@/declarations/play/topics'
+import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
 import { PLAY_PAGE } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: PLAY_GROUP_COPY.title }
 
 /**
- * One group as a full page: chat, games, members
+ * Group as a full page
  * @param {Object} props - Route
  * @param {Promise<{ groupId: string }>} props.params - Group id
  * @return {Promise<JSX.Element>} - Group room

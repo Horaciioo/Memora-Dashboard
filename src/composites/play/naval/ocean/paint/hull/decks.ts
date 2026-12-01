@@ -4,7 +4,7 @@ import type { NavalSkin } from '@/declarations/play/naval/skins'
 
 type Pen = CanvasRenderingContext2D
 
-// Deck texture, clipped to the deck, in squares
+// Deck texture
 type DeckPainter = (ctx: Pen, skin: NavalSkin, length: number, half: number) => void
 
 // Squares between two plates or facets
@@ -59,11 +59,11 @@ const DECKS: Record<NavalDeck, DeckPainter | null> = {
 }
 
 /**
- * Texture of a deck, already clipped
+ * Texture of a deck
  * @param {Pen} ctx - Pen
  * @param {NavalSkin} skin - Skin
  * @param {NavalDeck} deck - Texture
- * @param {number[]} size - Length and half beam
+ * @param {number[]} size - Length & half beam
  * @return {void}
  */
 

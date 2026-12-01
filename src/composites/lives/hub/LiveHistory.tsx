@@ -2,19 +2,20 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import AppLink from '@/components/elements/navigation/AppLink'
 import { InlineText } from '@/components/structures/inline/InlineText'
-import { LiveRemovalDialog, RemovableLive } from '@/composites/lives/RemovableLive'
+import { LiveRemovalDialog, RemovableLive } from '@/composites/lives/board/RemovableLive'
 import { useLiveData } from '@/core/hooks/data/lives/useLiveData'
 import { useLiveRemoval } from '@/core/hooks/data/lives/useLiveRemoval'
 import { historyFiguresOf } from '@/core/lib/lives/hub'
 import { LIVE_HUB_COPY, LIVE_HUB_METRICS } from '@/declarations/lives/hub'
 import { LIVE_REPORT_COPY } from '@/declarations/lives/moderation'
 import { ROUTES } from '@/declarations/navigation'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BUTTON_STYLES, LIVE_HUB_STYLES } from '@/declarations/ui/variants'
-import type { LiveView, MemberLiveSummary } from '@/types/lives'
+import type { LiveView } from '@/types/live/lives'
+import type { MemberLiveSummary } from '@/types/live/moderation'
 import { cn } from '@/utils/classnames'
 import { formatDay } from '@/utils/format/time/dates'
 import { minutesDuration } from '@/utils/format/time/hours'
@@ -29,8 +30,8 @@ export interface LiveHistoryProps {
 }
 
 /**
- * Finished lives of a creator, newest first, with the member's figures
- * @param {LiveHistoryProps} props - Past lives and the ones the member moderated
+ * Finished lives of a creator
+ * @param {LiveHistoryProps} props - Past lives & moderated ones
  * @return {JSX.Element}
  */
 
@@ -48,7 +49,7 @@ export const LiveHistory = ({
   const summaries = new Map(moderated.map((live) => [live.liveId, live]))
   const known = new Set(past.map((live) => live.id))
 
-  // Past lives first, then the moderated ones the list does not hold
+  // Past lives first
   const entries = [
     ...past.map((live) => ({
       id: live.id,
@@ -72,7 +73,7 @@ export const LiveHistory = ({
     .sort((a, b) => Date.parse(b.day) - Date.parse(a.day))
     .slice(0, LIVE_SETTINGS.hubHistoryLimit)
 
-  // Timeline draws itself once it scrolls into view
+  // Timeline draws once scrolled in
   useEffect(() => {
     const node = listRef.current
     if (!node) return

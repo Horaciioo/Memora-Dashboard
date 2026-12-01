@@ -9,7 +9,7 @@ import { requirePermission } from '@/core/wrappers/requireUser'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_BOARD_ADMIN_COPY } from '@/declarations/play/admin'
 import { PLAY_PAGE } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: PLAY_BOARD_ADMIN_COPY.title }
 
@@ -18,7 +18,7 @@ interface PlayAdminPageProps {
 }
 
 /**
- * Play administration: the players
+ * Play admin players
  * @param {PlayAdminPageProps} props - Player opened from an old link
  * @return {Promise<JSX.Element>} - Players page
  */
@@ -27,7 +27,7 @@ export default async function PlayAdminPage({ searchParams }: PlayAdminPageProps
   const { access } = await requirePermission(Permissions.PlayManage)
   const { player } = await searchParams
 
-  // Links made before the file had its own page
+  // Links made before page
   if (player) redirect(ROUTES.playAdminPlayer(player))
 
   const board = await readPlayAdminBoard()

@@ -5,7 +5,7 @@ import { create } from 'zustand'
 /**
  * Player whose card is open
  * @typedef {Object} PlayCardStore
- * @property {string | null} openId - Player, none when closed
+ * @property {string | null} openId - Player
  */
 
 interface PlayCardStore {

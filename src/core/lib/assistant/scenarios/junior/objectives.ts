@@ -1,22 +1,22 @@
 import { apiPatch, apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import { extractDue } from '@/core/lib/assistant/dates'
-import { tokenize } from '@/core/lib/assistant/normalize'
+import { extractDue } from '@/core/lib/assistant/language/dates'
+import { tokenize } from '@/core/lib/assistant/language/normalize'
 import { failure } from '@/core/lib/assistant/scenarios/failure'
 import { readDossier, readObjectives } from '@/core/lib/assistant/scenarios/junior/data'
 import { JUNIOR_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/junior'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
-import { ObjectiveStatuses } from '@/utils/constants/hierarchy'
-import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/scenario'
-import { fillTemplate, foldText } from '@/utils/format/strings'
+import { ObjectiveStatuses } from '@/utils/constants/training/academy'
+import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate, foldText } from '@/utils/format/text/strings'
 
 // Words that leave the date empty
 const NONE = new Set(['aucune', 'aucun', 'rien', 'non', 'pas'])
 
 /**
- * Objectives wait for the second period, Memora says it before anything else
- * @param {ScenarioContext} context - Member and data
- * @return {Promise<ScenarioMove>} - The reason, or the choices
+ * Objectives wait for the second period
+ * @param {ScenarioContext} context - Member & data
+ * @return {Promise<ScenarioMove>} - The reason
  */
 
 export const objectiveMenu: ScenarioStep = async (context) => {
@@ -74,10 +74,10 @@ export const objectiveTitle: ScenarioStep = async (context, answer) => ({
 })
 
 /**
- * Read the date, then write the objective as one in course
- * @param {ScenarioContext} context - Member and data
+ * Read the date
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Words typed
- * @return {Promise<ScenarioMove>} - Done, or why not
+ * @return {Promise<ScenarioMove>} - Done
  */
 
 export const objectiveDue: ScenarioStep = async (context, answer): Promise<ScenarioMove> => {
@@ -147,10 +147,10 @@ export const objectiveEditWhat: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * Write the change, the form replaces everything so the rest is sent back as it is
- * @param {ScenarioContext} context - Member and data
+ * Write the change
+ * @param {ScenarioContext} context - Member & data
  * @param {Record<string, unknown>} change - Values replaced
- * @return {Promise<ScenarioMove>} - Done, or why not
+ * @return {Promise<ScenarioMove>} - Done
  */
 
 const saveObjective = async (

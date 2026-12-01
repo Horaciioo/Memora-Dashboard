@@ -1,4 +1,4 @@
-import { LAUREL } from '@/declarations/play/laurel'
+import { LAUREL } from '@/declarations/play/progress/laurel'
 
 // Digits shrink from three on
 const WIDE_DIGITS = 3

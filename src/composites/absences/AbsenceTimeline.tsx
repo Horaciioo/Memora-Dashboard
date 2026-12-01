@@ -1,14 +1,14 @@
 import type { CSSProperties } from 'react'
 
 import { ABSENCE_COPY } from '@/declarations/absences/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { ABSENCE_WIZARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 // Half the height of a chip
 const CHIP_REACH = '1.25rem'
 
-// One chip, placed down the rail in percent
+// One chip
 export interface AbsenceTimelineStep {
   number: number
   label: string
@@ -17,13 +17,13 @@ export interface AbsenceTimelineStep {
 
 export interface AbsenceTimelineProps {
   steps: readonly AbsenceTimelineStep[]
-  // Current step, the last one is the thanks
+  // Current step
   step: number
 }
 
 /**
- * Chips and dashed runs of a declaration
- * @param {AbsenceTimelineProps} props - Steps and the current one
+ * Chips & dashed runs of a declaration
+ * @param {AbsenceTimelineProps} props - Steps & the current one
  * @return {JSX.Element}
  */
 

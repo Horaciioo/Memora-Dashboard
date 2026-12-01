@@ -2,9 +2,9 @@ import 'server-only'
 
 import { randomUUID } from 'node:crypto'
 
-import { publishLive } from '@/core/lib/lives/bus'
+import { publishLive } from '@/core/lib/lives/chat/bus'
 import { standingsOf } from '@/core/lib/play/concordat'
-import { signalPlay } from '@/core/lib/play/signal'
+import { signalPlay } from '@/core/lib/play/visuals/signal'
 import { toBase64 } from '@/core/lib/realtime/codec'
 import { loopOf } from '@/core/services/play/concordat/ConcordatLoop'
 import type { ConcordatHost } from '@/core/services/play/concordat/ConcordatLoop'
@@ -15,14 +15,14 @@ import {
   saveResultRows,
   saveSnapshotRow,
 } from '@/core/services/play/concordat/ConcordatStore'
-import { PLAY_STREAM_EVENTS, PLAY_TOPICS } from '@/declarations/play/topics'
-import type { ConcordatState } from '@/types/concordat'
+import { PLAY_STREAM_EVENTS, PLAY_TOPICS } from '@/declarations/play/progress/topics'
+import type { ConcordatState } from '@/types/games/concordat'
 
-// One identity per process, kept over hot reloads
+// One identity per process
 const globalForOwner = globalThis as unknown as { concordatOwner?: string }
 
 /**
- * Identity of this process as a game owner
+ * Identity of process as game owner
  * @type {string}
  */
 
@@ -40,7 +40,7 @@ const nationsOf = (sessionId: string, state: ConcordatState) =>
     }))
 
 /**
- * Outside world of one game, backed by the database and the bus
+ * Outside world of one game
  * @param {string} sessionId - Game
  * @param {() => ConcordatState} stateOf - Live state
  * @return {ConcordatHost} - Host
@@ -66,13 +66,13 @@ export const databaseHost = (sessionId: string, stateOf: () => ConcordatState): 
     }),
   signalOffers: () => signalPlay(sessionId, false, true),
   connectedAccounts: async () => {
-    // Loaded late, the room service reaches the engines that reach this file
+    // Loaded late
     const { connectedAccountIds } = await import('@/core/services/play/live/PlayRoomService')
 
     return connectedAccountIds(sessionId)
   },
   finish: async (state) => {
-    // Ranks written, then the Play side pays and closes
+    // Ranks written
     const results = standingsOf(state).map((standing) => ({
       accountId: state.players[standing.playerId - 1].accountId ?? '',
       rank: standing.rank,

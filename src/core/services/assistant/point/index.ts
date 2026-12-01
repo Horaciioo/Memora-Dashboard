@@ -4,11 +4,11 @@ import { composeAgenda } from '@/core/lib/assistant/agenda/compose'
 import { readAgendaFacts } from '@/core/services/assistant/point/sources'
 import { speak } from '@/core/services/assistant/reply'
 import type { Resolver } from '@/core/services/assistant/reply'
-import type { AgendaFocus, AgendaSpan } from '@/types/agenda'
+import type { AgendaFocus, AgendaSpan } from '@/types/organisation/agenda'
 import { instantToWall } from '@/utils/format/time/zone'
 
 /**
- * Tell where the member stands over a window
+ * Tell member standing over window
  * @param {AgendaSpan} span - Window told
  * @return {Resolver} - Resolver of that point
  */
@@ -31,7 +31,7 @@ const pointOf =
 export const resolveDayPoint = pointOf('day')
 export const resolveWeekPoint = pointOf('week')
 
-// One kind of fact asked for alone
+// One kind of fact asked alone
 export const resolveTodo = pointOf('week', 'tasks')
 export const resolveLate = pointOf('week', 'late')
 export const resolveNextPlans = pointOf('week', 'plans')

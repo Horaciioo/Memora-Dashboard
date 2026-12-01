@@ -2,7 +2,7 @@ import { normalizeWord } from '@/core/lib/play/baccalaureat/words'
 import type { BombMissReason } from '@/declarations/play'
 
 /**
- * Seat as the turn order reads it
+ * Seat as turn order reads
  * @typedef {Object} BombSeat
  */
 
@@ -13,7 +13,7 @@ export interface BombSeat {
 }
 
 /**
- * Why a word fails, null when it holds
+ * Why a word fails
  * @param {Object} input - Attempt
  * @param {string} input.word - Comparable word
  * @param {string} input.prompt - Syllable
@@ -44,7 +44,7 @@ export const missOf = ({
  * @param {string} collected - Letters gathered
  * @param {string} word - Word played
  * @param {string[]} alphabet - Bonus letters
- * @return {{ letters: string, isComplete: boolean }} - Gathered, full set
+ * @return {{ letters: string, isComplete: boolean }} - Gathered
  */
 
 export const gatherLetters = (
@@ -60,7 +60,7 @@ export const gatherLetters = (
 }
 
 /**
- * Next living player after the current one
+ * Next living player
  * @param {BombSeat[]} alive - Living seats
  * @param {BombSeat | undefined} current - Seat on turn
  * @return {string | null} - Next player

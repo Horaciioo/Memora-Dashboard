@@ -1,5 +1,5 @@
 import type { ArgSpec } from '@/core/lib/nexus/args'
-import type { Environment } from '@/types/infrastructure'
+import type { Environment } from '@/types/system/infrastructure'
 
 /**
  * Families of commands
@@ -20,7 +20,7 @@ export const NEXUS_CATEGORIES = [
 export type NexusCategory = (typeof NEXUS_CATEGORIES)[number]
 
 /**
- * Levels a command asks for, each armed apart
+ * Levels a command asks for
  * @type {readonly string[]}
  */
 
@@ -51,14 +51,14 @@ export type NexusOutputForm = (typeof NEXUS_OUTPUTS)[number]
  * Declared command
  * @typedef {Object} NexusCommand
  * @property {string} id - Unique name
- * @property {string[]} pattern - Fixed segments and <variables>
+ * @property {string[]} pattern - Fixed segments & <variables>
  * @property {string} syntax - Usage shown to the owner
  * @property {string} description - One line
  * @property {NexusCategory} category - Family
  * @property {NexusLevel} level - Mode it needs
  * @property {ArgSpec[]} args - Arguments
  * @property {string} handler - Key of the server handler
- * @property {Object} limits - Timeout and rows
+ * @property {Object} limits - Timeout & rows
  * @property {'never' | 'recent' | 'always'} reauth - Password freshness needed
  * @property {NexusRisk} risk - Danger
  * @property {'none' | 'preview' | 'double'} confirm - Confirmation steps

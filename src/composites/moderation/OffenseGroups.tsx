@@ -6,16 +6,16 @@ import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { SANCTION_COPY } from '@/declarations/sanctions/copy'
 import { SANCTION_GRAVITY_REGISTRY } from '@/declarations/sanctions/registries'
 import { TOUR_BEACONS } from '@/declarations/tour/beacons'
-import { beaconProps } from '@/declarations/ui/beacons'
-import { accentVars } from '@/declarations/ui/theme'
+import { beaconProps } from '@/declarations/ui/decor/beacons'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import { SANCTION_PANEL } from '@/declarations/ui/variants'
 import type { OffenseGroup } from '@/core/lib/sanctions/groups'
-import type { SanctionOffenseCard } from '@/types/sanctions'
+import type { SanctionOffenseCard } from '@/types/live/sanctions'
 
 export interface OffenseGroupsProps {
   groups: OffenseGroup[]
   canManage: boolean
-  // Search is empty, so a new box fits at the end
+  // Search is empty
   canCreate: boolean
   onOpen: (id: string) => void
   onRename: (id: string, name: string) => Promise<boolean>
@@ -25,7 +25,7 @@ export interface OffenseGroupsProps {
 
 /**
  * Offences as boxes under their gravity
- * @param {OffenseGroupsProps} props - Groups and handlers
+ * @param {OffenseGroupsProps} props - Groups & handlers
  * @return {JSX.Element}
  */
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { Dotted } from '@/components/elements/display/Dotted'
+import { Dotted } from '@/components/elements/display/text/Dotted'
 import { useState } from 'react'
 import Link from '@/components/elements/navigation/AppLink'
 
@@ -11,7 +11,7 @@ import { changelogPath, groupByMonth } from '@/declarations/changelog/helpers'
 import type { ChangelogMonth } from '@/declarations/changelog/helpers'
 import type { ChangelogRelease } from '@/declarations/changelog/releases'
 import { CHANGELOG_BOARD } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { dayMonthLabel, monthLabel } from '@/utils/format/time/days'
 
 // Mid-month avoids timezone drift

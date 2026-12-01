@@ -1,5 +1,5 @@
 /**
- * Integer hash of a lattice point, 0 to 1
+ * Integer hash of a lattice point
  * @param {number} x - Column
  * @param {number} y - Row
  * @param {number} seed - Seed
@@ -17,9 +17,9 @@ const hashOf = (x: number, y: number, seed: number): number => {
 const ease = (t: number): number => t * t * (3 - 2 * t)
 
 /**
- * Smooth value noise, 0 to 1
- * @param {number} x - Column, any scale
- * @param {number} y - Row, any scale
+ * Smooth value noise
+ * @param {number} x - Column
+ * @param {number} y - Row
  * @param {number} seed - Seed
  * @return {number} - Value
  */
@@ -37,7 +37,7 @@ export const valueNoise = (x: number, y: number, seed: number): number => {
 }
 
 /**
- * Layered noise, finer layers weaker, 0 to 1
+ * Layered noise
  * @param {number} x - Column
  * @param {number} y - Row
  * @param {number} seed - Seed
@@ -61,9 +61,9 @@ export const fbm = (x: number, y: number, seed: number, octaves = 4): number => 
 }
 
 /**
- * Seeded random source for a decor piece
+ * Seeded random decor source
  * @param {number} seed - Seed
- * @return {() => number} - Random source, 0 to 1
+ * @return {() => number} - Random source zero to one
  */
 
 export const pieceRng = (seed: number): (() => number) => {

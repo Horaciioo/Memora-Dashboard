@@ -1,7 +1,7 @@
 'use client'
 
 import { OriginMark } from '@/composites/lives/bilan/OriginMark'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { BILAN_COPY } from '@/declarations/lives/bilan'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
@@ -23,9 +23,9 @@ export interface ModeratorPickerProps {
 }
 
 /**
- * Chips to look at the whole team or at one moderator
+ * Team or moderator chips
  * @param {ModeratorOption[]} options - Moderators
- * @param {string} value - Picked key, empty for everyone
+ * @param {string} value - Picked key
  * @param {(key: string) => void} onChange - Pick handler
  * @return {JSX.Element}
  */

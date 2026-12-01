@@ -1,11 +1,11 @@
 import { isWorking, kindOf } from '@/core/lib/play/concordat/buildings/rules'
 import { applyPactEffects } from '@/core/lib/play/concordat/diplomacy/aid'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
-import { ConcordatShipKinds } from '@/utils/constants/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
+import { ConcordatShipKinds } from '@/utils/constants/games/concordat'
 
 /**
- * Rebuild what the buildings give, their upkeep and the fleets
+ * Rebuild what the buildings give
  * @param {ConcordatState} state - Game
  * @return {void}
  */
@@ -30,7 +30,7 @@ export const refreshEffects = (state: ConcordatState): void => {
     effects.malus = 0
   }
 
-  // Buildings of a kind already counted per owner, each extra one yields less
+  // Buildings of kind counted per owner
   const rank = new Map<string, number>()
 
   for (const building of state.buildings) {
@@ -69,11 +69,11 @@ export const refreshEffects = (state: ConcordatState): void => {
 }
 
 /**
- * Defense a tile gets from the fortresses of its holder
+ * Defense from holder fortresses
  * @param {ConcordatState} state - Game
  * @param {number} holder - Defender
  * @param {number} tile - Tile attacked
- * @return {number} - Extra factor, zero when none near
+ * @return {number} - Extra factor
  */
 
 export const fortressBonus = (state: ConcordatState, holder: number, tile: number): number => {

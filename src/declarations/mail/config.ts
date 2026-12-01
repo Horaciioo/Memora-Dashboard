@@ -1,10 +1,10 @@
 import { readSecret } from '@/declarations/platforms/credentials'
 
 /**
- * Mail provider settings, read from the environment
+ * Mail provider settings
  * @typedef {Object} MailConfig
- * @property {string | null} apiKey - Resend key, server only
- * @property {string | null} from - Sender, "Name <address>"
+ * @property {string | null} apiKey - Resend key
+ * @property {string | null} from - Sender
  * @property {string | null} replyTo - Address answers go to
  * @property {string | null} origin - Public address of the application
  */
@@ -16,7 +16,7 @@ export interface MailConfig {
   origin: string | null
 }
 
-// Origin of the sign-in callback, the fallback when no public address is set
+// Origin of the sign-in callback
 const callbackOrigin = (): string | null => {
   const callback = readSecret(process.env.DISCORD_REDIRECT_URI)
   if (!callback) return null
@@ -42,7 +42,7 @@ export const MAIL_CONFIG: MailConfig = {
 
 /**
  * Whether mails can leave the server
- * @return {boolean} - Key and sender are set
+ * @return {boolean} - Key & sender are set
  */
 
 export const isMailConfigured = (): boolean => Boolean(MAIL_CONFIG.apiKey && MAIL_CONFIG.from)
@@ -55,7 +55,7 @@ export const isMailConfigured = (): boolean => Boolean(MAIL_CONFIG.apiKey && MAI
 export const MAIL_ENDPOINT = 'https://api.resend.com/emails'
 
 /**
- * Colours of a mail, literal because a mail client knows no token
+ * Colours of a mail
  * @type {Record<string, string>}
  */
 

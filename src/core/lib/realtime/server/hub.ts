@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto'
 
 import { logger } from '@/core/lib/logger'
 import { noteSocketEvent } from '@/core/lib/realtime/server/journal'
-import { recordError } from '@/core/services/system/ErrorEventService'
+import { recordError } from '@/core/services/system/monitoring/ErrorEventService'
 import { NEXUS_REALTIME } from '@/declarations/nexus/modulesSettings'
 import { dispatchFrame, spendFrame, unfollow } from '@/core/lib/realtime/server/dispatch'
 import type {
@@ -16,8 +16,8 @@ import type {
   RealtimeRegistry,
 } from '@/core/lib/realtime/server/dispatch'
 import { redeemTicket } from '@/core/lib/realtime/server/tickets'
-import { REALTIME_CLOSE, REALTIME_SETTINGS } from '@/declarations/system/realtime'
-import type { RealtimeFrame } from '@/declarations/system/realtime'
+import { REALTIME_CLOSE, REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
+import type { RealtimeFrame } from '@/declarations/system/infrastructure/realtime'
 import { MINUTE_MS, SECOND_MS } from '@/utils/constants/time'
 
 /**
@@ -51,7 +51,7 @@ export interface SocketSnapshot {
 }
 
 /**
- * Sockets and topics of this process
+ * Sockets & topics of this process
  * @typedef {Object} HubSnapshot
  */
 
@@ -61,7 +61,7 @@ export interface HubSnapshot {
 }
 
 /**
- * Hub the HTTP server hands its upgrades to
+ * Hub for HTTP upgrades
  * @typedef {Object} RealtimeHub
  */
 
@@ -74,7 +74,7 @@ export interface RealtimeHub {
 }
 
 /**
- * Writer of a socket, dropping readers too far behind
+ * Writer of a socket
  * @param {WebSocket} socket - Socket
  * @return {(frame: string) => void} - Writer
  */
@@ -94,7 +94,7 @@ const writerOf =
 /**
  * Read one browser frame
  * @param {RawData} raw - Bytes
- * @return {RealtimeFrame | null} - Frame, null when unreadable
+ * @return {RealtimeFrame | null} - Frame
  */
 
 const readFrame = (raw: RawData): RealtimeFrame | null => {
@@ -113,7 +113,7 @@ const readFrame = (raw: RawData): RealtimeFrame | null => {
  * Wire one accepted socket
  * @param {HeldSocket} held - Socket
  * @param {Set<HeldSocket>} sockets - Open sockets
- * @param {RealtimeRegistry} registry - Reachable topics and requests
+ * @param {RealtimeRegistry} registry - Reachable topics & requests
  * @return {void}
  */
 
@@ -123,7 +123,7 @@ const wireSocket = (
   registry: RealtimeRegistry
 ): void => {
   const { socket } = held
-  // Rights read again with a fresh ticket
+  // Rights read again with fresh ticket
   const expiry = setTimeout(
     () => socket.close(REALTIME_CLOSE.expired),
     REALTIME_SETTINGS.sessionMaxMinutes * MINUTE_MS
@@ -155,7 +155,7 @@ const wireSocket = (
 
 /**
  * Socket hub of this process
- * @param {RealtimeRegistry} registry - Reachable topics and requests
+ * @param {RealtimeRegistry} registry - Reachable topics & requests
  * @return {RealtimeHub} - Hub
  */
 
@@ -196,7 +196,7 @@ export const createHub = (registry: RealtimeRegistry): RealtimeHub => {
       sockets.add(held)
       wireSocket(held, sockets, registry)
 
-      // A loop of reconnections is worth a line
+      // Reconnection loop worth a line
       const opens = noteSocketEvent(session.id, 'open')
       if (opens > NEXUS_REALTIME.reconnectPerMinute) {
         void recordError({

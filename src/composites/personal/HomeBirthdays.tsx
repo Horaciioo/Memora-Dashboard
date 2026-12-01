@@ -3,10 +3,10 @@ import Link from '@/components/elements/navigation/AppLink'
 import { Section } from '@/components/structures/page/Section'
 import { ROUTES } from '@/declarations/navigation'
 import { PERSONAL_COPY } from '@/declarations/personal/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { HOME_PLAN } from '@/declarations/ui/variants'
-import type { HomeBirthday } from '@/types/personal'
-import { CalendarLayers } from '@/utils/constants/workflow'
+import type { HomeBirthday } from '@/types/people/personal'
+import { CalendarLayers } from '@/utils/constants/organisation/calendar'
 import { formatShortDay } from '@/utils/format/time/dates'
 
 export interface HomeBirthdaysProps {
@@ -14,7 +14,7 @@ export interface HomeBirthdaysProps {
 }
 
 /**
- * Coming birthdays one after the other, each leading to the calendar with only birthdays on
+ * Coming birthdays one after the other
  * @param {HomeBirthday[]} birthdays - Coming birthdays
  * @return {JSX.Element}
  */

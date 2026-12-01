@@ -1,25 +1,25 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { useDebouncedValue } from '@/core/hooks/interaction/state/useDebouncedValue'
 import { apiGet } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { SEARCH_SETTINGS } from '@/declarations/configurations/settings'
 import { HANDLE_LOOKUP_COPY } from '@/declarations/members/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { HANDLE_LOOKUP_STYLES } from '@/declarations/ui/variants'
-import type { HandleLookupResult } from '@/types/social'
+import type { HandleLookupResult } from '@/types/content/social'
 import { cn } from '@/utils/classnames'
 
 export interface HandleLookupProps {
   network: string
   handle: string
-  // Called with the handle of the account picked from the list
+  // Called with picked account handle
   onPick: (handle: string) => void
 }
 
-// Glyph and tone per verdict
+// Glyph & tone per verdict
 const VERDICT_LOOK = {
   found: { icon: ICONS.success, tone: HANDLE_LOOKUP_STYLES.found },
   missing: { icon: ICONS.failure, tone: HANDLE_LOOKUP_STYLES.missing },
@@ -27,7 +27,7 @@ const VERDICT_LOOK = {
 } as const
 
 /**
- * Whether a typed handle exists on its network
+ * Whether a handle exists on network
  * @param {string} network - Network identifier
  * @param {string} handle - Typed handle
  * @param {(handle: string) => void} onPick - Called with the account picked
@@ -68,7 +68,7 @@ export const HandleLookup = ({ network, handle, onPick }: HandleLookupProps) => 
 
   const { verdict, matches } = result.answer
 
-  // Accounts found are chosen by a click
+  // Accounts found picked by click
   if (verdict === 'found' && matches.length > 0) {
     return (
       <ul className={HANDLE_LOOKUP_STYLES.list} aria-live="polite">

@@ -5,7 +5,7 @@ import { COMMON_CAPABILITIES, strip } from '@/core/services/nexus/handlers/game/
 import type { GameAdapter } from '@/core/services/nexus/handlers/game/adapters/types'
 
 /**
- * Jumble, the answer is hidden
+ * Jumble
  * @type {GameAdapter}
  */
 

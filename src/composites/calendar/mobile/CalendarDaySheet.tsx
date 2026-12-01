@@ -6,15 +6,15 @@ import { CalendarAgenda } from '@/composites/calendar/CalendarAgenda'
 import { MeetingRequest } from '@/composites/calendar/MeetingRequest'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { CALENDAR_MOBILE } from '@/declarations/ui/variants'
-import type { CalendarEntry } from '@/types/calendar'
-import { coversDay, periodLabel, unitGrid } from '@/utils/format/calendar'
+import type { CalendarEntry } from '@/types/organisation/calendar'
+import { coversDay, periodLabel, unitGrid } from '@/utils/format/domains/calendar'
 
 export interface CalendarDaySheetProps {
-  // ISO day opened, null when closed
+  // ISO day opened
   dayKey: string | null
   entries: CalendarEntry[]
   selection: string[]
-  // Managers add events, moderators ask for a meeting
+  // Managers add events
   canManage: boolean
   onOpen: (entry: CalendarEntry, additive: boolean) => void
   onCreate: (dayKey: string) => void
@@ -22,7 +22,7 @@ export interface CalendarDaySheetProps {
 }
 
 /**
- * Events of a day touched on the phone month, a sunset button below to add one
+ * Phone month day events
  * @param {string | null} dayKey - Day opened
  * @param {CalendarEntry[]} entries - Entries on screen
  * @param {string[]} selection - Selected entry identifiers

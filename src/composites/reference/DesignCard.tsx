@@ -10,7 +10,7 @@ import { useMenu } from '@/managers/front-end'
 import type { MenuItem } from '@/managers/front-end'
 import { cn } from '@/utils/classnames'
 
-// Frame and picture classes of each kind
+// Frame & picture classes of each kind
 const SHAPES = {
   [DesignKinds.Banner]: [CREATOR_FILE.designBanner, CREATOR_FILE.designImage],
   [DesignKinds.Avatar]: [CREATOR_FILE.designAvatar, CREATOR_FILE.designAvatarImage],
@@ -35,13 +35,13 @@ export interface DesignCardProps {
 }
 
 /**
- * One picture of the gallery, or the empty slot that takes it
+ * One picture of the gallery
  * @param {DesignKindName} kind - Picture kind
  * @param {string | null} url - Stored picture route
  * @param {boolean} disabled - Blocks the card
  * @param {boolean} canRemove - Right click offers the options
  * @param {string} [caption] - Usage shown below
- * @param {MenuItem[]} [slotItems] - Placement entries, click opens the menu
+ * @param {MenuItem[]} [slotItems] - Placement entries
  * @param {(file: File) => void} onFile - Picked file
  * @param {() => void} onRemove - Drop the picture
  * @return {JSX.Element}

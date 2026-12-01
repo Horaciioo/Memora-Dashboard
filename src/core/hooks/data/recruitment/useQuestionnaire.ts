@@ -4,13 +4,13 @@ import { useMemo } from 'react'
 
 import { bankFor } from '@/core/lib/recruitment/questionnaire'
 import type { ResolvedQuestion } from '@/core/lib/recruitment/questionnaire'
-import type { RecruitmentPlatformName } from '@/utils/constants/recruitment'
+import type { RecruitmentPlatformName } from '@/utils/constants/organisation/recruitment'
 
 /**
  * Questions of a session
  * @typedef {Object} Questionnaire
  * @property {ResolvedQuestion[]} bank - Every question the platform can ask
- * @property {ResolvedQuestion[]} picked - The ones the recruiters kept, in asking order
+ * @property {ResolvedQuestion[]} picked - The ones the recruiters kept
  */
 
 export interface Questionnaire {
@@ -19,12 +19,12 @@ export interface Questionnaire {
 }
 
 /**
- * Resolve the bank and the pick of a session
+ * Resolve bank & session pick
  * @param {RecruitmentPlatformName} platform - Platform of the session
  * @param {string} creator - Creator recruited for
  * @param {string[]} keys - Keys picked
  * @param {boolean} [formal] - Read with « vous »
- * @return {Questionnaire} - Bank and pick
+ * @return {Questionnaire} - Bank & pick
  */
 
 export const useQuestionnaire = (
@@ -36,7 +36,7 @@ export const useQuestionnaire = (
   useMemo(() => {
     const bank = bankFor(platform, creator, formal)
     const wanted = new Set(keys)
-    // A fold family comes whole, whichever of its members was kept
+    // A fold family comes whole
     const families = new Set(
       bank.flatMap((question) =>
         wanted.has(question.key) && question.family ? [question.family] : []

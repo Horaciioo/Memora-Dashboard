@@ -3,15 +3,15 @@
 import { useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
-import { usePlayGroup } from '@/core/hooks/data/play/usePlayGroup'
+import { usePlayGroup } from '@/core/hooks/data/play/social/usePlayGroup'
 import { fillPlayMessage, PLAY_GROUP_COPY } from '@/declarations/play'
 import { PLAY_CREW } from '@/declarations/ui/variants'
-import type { PlayGroupView } from '@/types/play'
+import type { PlayGroupView } from '@/types/games/play/group'
 import { cn } from '@/utils/classnames'
 
 /**
- * Settings of the group: leave it, hand it over or dissolve it for the host
- * @param {Object} props - Group and viewer
+ * Group settings leave
+ * @param {Object} props - Group & viewer
  * @param {PlayGroupView} props.group - Group
  * @param {string} props.viewerId - Viewer
  * @return {JSX.Element}

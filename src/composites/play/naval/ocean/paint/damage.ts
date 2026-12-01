@@ -4,16 +4,16 @@ import { HEAVY_SHARE } from '@/core/lib/play/naval/events'
 import type { NavalShip } from '@/core/lib/play/naval/fleet'
 import { NAVAL_WATER } from '@/declarations/play/naval/skins'
 
-// List of a heavily hit ship, in radians
+// List of a heavily hit ship
 const LIST_MIN = (2 * Math.PI) / 180
 const LIST_MAX = (6 * Math.PI) / 180
 // Debris floating around a heavy wreck
 const DEBRIS = 5
-// Jolt of a ship just hit, in milliseconds
+// Jolt of a ship just hit
 const JOLT_MS = 420
 
 /**
- * Heavily hit, half the squares or more
+ * Heavily hit
  * @param {number} share - Hit share
  * @return {boolean} - Heavy
  */
@@ -21,7 +21,7 @@ const JOLT_MS = 420
 export const isHeavy = (share: number): boolean => share >= HEAVY_SHARE
 
 /**
- * List of a damaged ship, growing with the damage
+ * List of a damaged ship
  * @param {number} share - Hit share
  * @return {number} - Radians
  */
@@ -32,7 +32,7 @@ export const listOf = (share: number): number =>
     : 0
 
 /**
- * Shove of a ship just hit, fading out
+ * Shove of a ship just hit
  * @param {number} since - Milliseconds since the hit
  * @param {number} cell - Square in pixels
  * @return {number} - Pixel offset
@@ -42,7 +42,7 @@ export const joltOf = (since: number, cell: number): number =>
   since < 0 || since > JOLT_MS ? 0 : Math.sin(since / 30) * (1 - since / JOLT_MS) * cell * 0.06
 
 /**
- * Scorched holes, a darker hull and floating debris, ctx at the ship centre
+ * Scorched holes
  * @param {OceanFrame} frame - Frame
  * @param {NavalShip} ship - Ship
  * @param {number[]} holes - Hit squares along the hull
@@ -63,7 +63,7 @@ export const paintDamage = (frame: OceanFrame, ship: NavalShip, holes: number[])
   }
   if (!isHeavy(holes.length / ship.length)) return
 
-  // Darker hull, debris drifting off
+  // Darker hull
   ctx.fillStyle = NAVAL_WATER.hullDark
   ctx.fillRect(-span / 2 + cell * 0.1, -cell * 0.38, span - cell * 0.2, cell * 0.76)
   ctx.fillStyle = frame.skin.dark

@@ -3,11 +3,11 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { memberToken } from '@/declarations/discord/registries'
 import { WORK_DISCORD_COPY } from '@/declarations/work/copy'
-import type { FieldOption } from '@/types/forms'
-import { MemberStatuses } from '@/utils/constants/hierarchy'
+import type { FieldOption } from '@/types/content/forms'
+import { MemberStatuses } from '@/utils/constants/access/hierarchy'
 
 /**
- * Members an announcement of some creators may mention
+ * Members of creator announcements may mention
  * @param {string[]} youtuberIds - Creators the announcement is written for
  * @return {Promise<FieldOption[]>} - Mentions
  */

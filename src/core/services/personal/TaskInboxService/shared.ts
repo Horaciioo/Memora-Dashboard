@@ -7,10 +7,10 @@ import {
 } from '@/declarations/academy/guides'
 import type { PimDestinationName } from '@/declarations/academy/guides'
 import { ROUTES } from '@/declarations/navigation'
-import type { HomeTask } from '@/types/personal'
+import type { HomeTask } from '@/types/people/personal'
 
 /**
- * Build a task pointing at a declared destination
+ * Task pointing at declared destination
  * @param {Object} input - Task input
  * @param {string} input.key - Stable identifier
  * @param {HomeTask['kind']} input.kind - Where it comes from
@@ -55,7 +55,7 @@ export const guidedTask = ({
 })
 
 /**
- * Link to one tab of a junior's file
+ * Link to junior file tab
  * @param {ParkourStanding} standing - Junior
  * @param {string} tab - File tab
  * @return {string} - Address

@@ -10,28 +10,28 @@ const read = (key: keyof typeof recap, fallback: number, min: number, max?: numb
  */
 
 export const RECAP_SETTINGS = {
-  // Quiet time between two signs of life
+  // Quiet time between life signs
   heartbeatMs: read('heartbeatMs', 300_000, 10_000),
-  // Time between two readings of the recap on screen
+  // Recap reading time on screen
   refreshMs: read('refreshMs', 20_000, 5_000),
   maxWindowDays: read('maxWindowDays', 30, 1, 365),
-  // Window of a recap opened by hand
+  // Recap window opened by hand
   manualWindowDays: read('manualWindowDays', 7, 1, 30),
   maxThreads: read('maxThreads', 40, 1, 200),
   // Lines a thread may hold
   maxBeats: read('maxBeats', 1, 1, 10),
   maxPeople: read('maxPeople', 50, 1, 100),
-  // Lines a chapter shows before folding the rest
+  // Lines shown before chapter folds
   chapterLines: read('chapterLines', 6, 1, 30),
-  // Rows a source reads before folding them
+  // Rows read before folding
   sourceTake: read('sourceTake', 200, 10, 1000),
-  // Wait after a click on a lit part before the next stop
+  // Wait after lit part click
   guideWaitMs: read('guideWaitMs', 1200, 500, 60_000),
-  // Pages loaded ahead, long enough to read what Memora says
+  // Pages loaded ahead
   warmMs: read('warmMs', 2400, 500, 20_000),
-  // Page fading out before the next one comes in
+  // Page fades before next
   switchOutMs: read('switchOutMs', 320, 50, 2000),
-  // Time given to find the lit part before the whole page is lit
+  // Time to find lit part
   guideFindMs: read('guideFindMs', 4000, 500, 20_000),
   // Page switch animation
   switchMs: read('switchMs', 600, 100, 3000),

@@ -5,24 +5,24 @@ import type { ReactNode } from 'react'
 import AppLink from '@/components/elements/navigation/AppLink'
 import { usePlayOnline } from '@/composites/play/mobile/PlayOnline'
 import { presenceSentence } from '@/composites/play/mobile/presenceSentence'
-import { PlayPlaceStates, readPlayPlace } from '@/core/lib/play/presenceState'
+import { PlayPlaceStates, readPlayPlace } from '@/core/lib/play/room/presenceState'
 import { ROUTES } from '@/declarations/navigation'
 import { fillPlayMessage, PLAY_MOBILE_COPY, PLAY_PROFILE_COPY } from '@/declarations/play'
 import { PLAY_PROFILE, PLAY_PROFILE_HERO } from '@/declarations/ui/variants'
-import type { PlayPresence } from '@/types/play'
+import type { PlayPresence } from '@/types/games/play/lobby'
 import { cn } from '@/utils/classnames'
-import { PlayStatuses } from '@/utils/constants/play'
+import { PlayStatuses } from '@/utils/constants/games/play'
 import { formatSince } from '@/utils/format/time/dates'
 
 interface PlaceProps {
   playerId: string
-  // Table the player sits at, read on the server
+  // Table the player sits at
   seat: PlayPresence | null
 }
 
 /**
- * Where a player is: a seat is the surest sign, the room tells the rest
- * @param {PlaceProps} props - Player and seat
+ * Player seat sign
+ * @param {PlaceProps} props - Player & seat
  * @return {Object}
  */
 
@@ -39,8 +39,8 @@ const usePlayerPlace = ({ playerId, seat }: PlaceProps) => {
 }
 
 /**
- * Presence line of the hero: online and where, or last seen
- * @param {PlaceProps & {lastSeenAt: string | null}} props - Player, seat, last visit
+ * Hero presence line
+ * @param {PlaceProps & {lastSeenAt: string | null}} props - Player
  * @return {JSX.Element}
  */
 
@@ -62,8 +62,8 @@ export const PlayPresenceBadge = ({
 }
 
 /**
- * Gestures of the hero: the main key, watch or join, then the tie keys
- * @param {PlaceProps} props - Player, seat, viewer lobby, tie keys
+ * Hero keys & tie keys
+ * @param {PlaceProps} props - Player
  * @return {JSX.Element}
  */
 
@@ -72,7 +72,7 @@ export const PlayPresenceActions = ({
   children,
   ...place
 }: PlaceProps & {
-  // Lobby the viewer sits in, where an invitation can go
+  // Lobby the viewer sits in
   viewerLobbyId: string | null
   children?: ReactNode
 }) => {

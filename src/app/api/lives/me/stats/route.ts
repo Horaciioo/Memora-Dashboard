@@ -1,7 +1,7 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { historyFiguresOf } from '@/core/lib/lives/hub'
-import { readMemberModeration } from '@/core/services/lives/MemberModerationService'
-import { Permissions } from '@/utils/constants/permissions'
+import { readMemberModeration } from '@/core/services/lives/modview/MemberModerationService'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.LiveRead,

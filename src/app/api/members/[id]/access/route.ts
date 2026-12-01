@@ -2,10 +2,10 @@ import { forbidden } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { assertUnsealed, readLayer, readOverwrites } from '@/core/services/auth/AccessGuard'
 import { readOverrides, replaceOverrides } from '@/core/services/members/MemberFileService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { notify } from '@/core/services/system/NotificationService'
 import { ACCESS_EDITABLE } from '@/declarations/access/editing'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.AccessManage,

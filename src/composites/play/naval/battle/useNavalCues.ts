@@ -6,7 +6,7 @@ import { playNaval, preloadNavalSounds } from '@/composites/play/naval/sound'
 import type { NavalCallout } from '@/composites/play/naval/fx/useNavalDirector'
 
 /**
- * The bell when the turn comes round and when a captain goes down
+ * Bell on turn & captain down
  * @param {Object} input - Table
  * @param {boolean} input.isMyTurn - The viewer may fire
  * @param {NavalCallout | null} input.callout - Last strike shown
@@ -28,7 +28,7 @@ export const useNavalCues = ({
   // Files fetched ahead
   useEffect(() => preloadNavalSounds(), [])
 
-  // Bell once, when the turn comes round
+  // Bell once
   useEffect(() => {
     if (isMyTurn && !wasMine.current) playNaval('bell', 0.6)
     wasMine.current = isMyTurn

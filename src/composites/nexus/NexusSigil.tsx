@@ -11,7 +11,7 @@ const CORNERS = [
 ] as const
 
 /**
- * Hand drawn mark of the locked console
+ * Hand drawn locked console mark
  * @return {JSX.Element}
  */
 

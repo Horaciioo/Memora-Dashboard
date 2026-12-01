@@ -10,7 +10,7 @@ import { LUDO_MIX } from '@/declarations/play/ludo/sounds'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Turn chime once the board is still, clock ticks in the last seconds
+ * Turn chime when still
  * @param {Object} input - Table
  * @param {LudoBoardState} input.board - Board
  * @param {LudoMotion} input.motion - Board on screen
@@ -34,12 +34,12 @@ export const useLudoCues = ({
   const isMyRoll = isStill && board.isMyTurn && board.dice === null
   const secondsLeft = Math.ceil((board.turnEndsAt - now) / SECOND_MS)
 
-  // A new holder of the die starts a new turn, bonus throws stay in the same one
+  // New die holder starts turn
   useEffect(() => {
     turns.current += 1
   }, [board.turnId])
 
-  // Chime once when the turn comes to the viewer
+  // Chime once when turn comes
   useEffect(() => {
     if (!isMyRoll || called.current === turns.current) return
     called.current = turns.current

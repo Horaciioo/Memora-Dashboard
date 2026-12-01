@@ -9,49 +9,49 @@ import { FloatingLayer } from '@/components/structures/overlays/FloatingLayer'
 import { useAnchoredPanel } from '@/core/hooks/interaction/layout/overlay/useAnchoredPanel'
 import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
 import { PICKER_COPY } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import {
   DATE_PICKER_STYLES,
   SELECT_MENU_SIZES,
   SELECT_MENU_STYLES,
 } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { periodLabel, toDayKey } from '@/utils/format/calendar'
+import { periodLabel, toDayKey } from '@/utils/format/domains/calendar'
 import { formatDay, formatDayRange, formatWallDayTime } from '@/utils/format/time/dates'
 
 export interface DatePickerProps {
   id?: string
-  // ISO day (or ISO minute with withTime); a two-day tuple with range
+  // ISO day or minute tuple
   value: string | string[]
   onChange: (value: string | string[]) => void
   label: string
   // The value always carries an hour
   withTime?: boolean
-  // The first pick carries an hour, the toggle can still drop it
+  // The first pick carries an hour
   startsTimed?: boolean
   // The hour cannot be added
   dayOnly?: boolean
   // Picks two ordered days
   range?: boolean
-  // Hours a timed range starts and ends on while none is chosen
+  // Hours of timed range
   defaultTimes?: [string, string]
   disabled?: boolean
   invalid?: boolean
   describedBy?: string
-  // Year the calendar opens on while empty
+  // Year calendar opens on when empty
   startYear?: number
-  // Earliest moment accepted, ISO day or minute
+  // Earliest moment accepted
   min?: string
-  // The hour is frozen off, the day alone counts
+  // The hour is frozen off
   hoursLocked?: boolean
 }
 
-// Time of day a datetime lands on when the day is picked first
+// Time of day when picked first
 const DEFAULT_TIME = '09:00'
 
 /**
  * Drawn calendar
- * @param {DatePickerProps} props - Value, handler and flags
+ * @param {DatePickerProps} props - Value
  * @return {JSX.Element}
  */
 
@@ -77,7 +77,7 @@ export const DatePicker = ({
   const [day = '', clock = ''] = single.split('T')
   const time = clock.slice(0, 5)
 
-  // A timed range carries an hour on each end
+  // Timed range has an hour
   const [startDay = '', startStamp = ''] = rangeStart.split('T')
   const [endDay = '', endStamp = ''] = rangeEnd.split('T')
   const clocks = [
@@ -85,9 +85,9 @@ export const DatePicker = ({
     endStamp.slice(0, 5) || defaultTimes[1],
   ]
 
-  // The hour shows once forced, once the value has one, or once asked for
+  // The hour shows once forced
   const [wantTime, setWantTime] = useState(Boolean(startsTimed))
-  // Typed hour kept while below the bound
+  // Typed hour kept below bound
   const [draft, setDraft] = useState<string | null>(null)
   const hasValue = range ? startDay !== '' : day !== ''
   const timed =
@@ -115,7 +115,7 @@ export const DatePicker = ({
 
   const CalendarIcon = ICONS.meetings
 
-  // Reopening lands on the month of the current value
+  // Reopening lands on current value month
   const open = () => {
     if (disabled) return
 
@@ -125,11 +125,11 @@ export const DatePicker = ({
     setOpen(true)
   }
 
-  // Nothing earlier than the bound can be picked
+  // Nothing before bound pickable
   const minDay = min?.slice(0, 10)
   const clamp = (moment: string) => (min && moment < min ? min : moment)
 
-  // A datetime keeps the time already chosen
+  // Datetime keeps its chosen time
   const pick = (nextDay: string) => {
     if (minDay && nextDay < minDay) return
     if (timed) return onChange(clamp(`${nextDay}T${time || defaultTimes[0]}`))
@@ -138,7 +138,7 @@ export const DatePicker = ({
     if (!isWheel) close()
   }
 
-  // Adding the hour keeps the days, dropping it keeps them too
+  // Adding the hour keeps the days
   const toggleTime = () => {
     const next = !timed
     setWantTime(next)

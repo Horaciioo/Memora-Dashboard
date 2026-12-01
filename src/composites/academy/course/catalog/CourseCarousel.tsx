@@ -4,9 +4,9 @@ import { CourseLockedTile } from '@/composites/academy/course/catalog/CourseLock
 import { CourseTile } from '@/composites/academy/course/catalog/CourseTile'
 import { useCarousel } from '@/core/hooks/interaction/gestures/useCarousel'
 import { COURSE_COPY } from '@/declarations/academy/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_CATALOG } from '@/declarations/ui/variants'
-import type { CourseCard } from '@/types/academy'
+import type { CourseCard } from '@/types/training/courses'
 
 export interface CourseCarouselProps {
   title: string
@@ -14,14 +14,14 @@ export interface CourseCarouselProps {
   courses: CourseCard[]
   selectedId: string
   pendingId: string | null
-  // Shown to someone else: the tiles open nothing
+  // Someone else tiles open nothing
   isReadOnly?: boolean
   onSelect: (courseId: string) => void
 }
 
 /**
- * Row of course cards to pick from, paged by two arrows
- * @param {CourseCarouselProps} props - Courses and selection
+ * Course cards row
+ * @param {CourseCarouselProps} props - Courses & selection
  * @return {JSX.Element}
  */
 

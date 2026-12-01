@@ -6,7 +6,7 @@ import { createPortal } from 'react-dom'
 import { ModalHeader } from '@/components/structures/overlays/ModalHeader'
 import { useFocusTrap } from '@/core/hooks/interaction/layout/overlay/useFocusTrap'
 import { useScrollLock } from '@/core/hooks/interaction/layout/overlay/useScrollLock'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { DRAWER_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -23,15 +23,15 @@ export interface DrawerProps {
   isWide?: boolean
   // Whole screen on a phone
   isFullScreen?: boolean
-  // Own head in place of the centred title, given the id the dialog is named by
+  // Own head replaces centred title
   hero?: (head: { titleId: string; onClose: () => void }) => ReactNode
-  // Skin of the panel, classes and variables
+  // Skin of the panel
   skin?: { className: string; style?: CSSProperties }
   children: ReactNode
 }
 
 /**
- * Drawer unfolding from the right edge of the page
+ * Drawer unfolding from the right edge
  * @param {boolean} open - Drawer is mounted
  * @param {() => void} onClose - Dismiss handler
  * @param {ReactNode} title - Action carried
@@ -41,8 +41,8 @@ export interface DrawerProps {
  * @param {ReactNode} [footer] - Controls pinned to the bottom
  * @param {boolean} [isWide] - Wider panel from md
  * @param {boolean} [isFullScreen] - Whole screen on a phone
- * @param {Function} [hero] - Own head, replaces the centred title
- * @param {Object} [skin] - Panel classes and variables
+ * @param {Function} [hero] - Own head
+ * @param {Object} [skin] - Panel classes & variables
  * @param {ReactNode} children - Drawer content
  * @return {JSX.Element | null}
  */

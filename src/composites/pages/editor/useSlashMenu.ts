@@ -28,7 +28,7 @@ export interface SlashMenuState {
  * Slash menu following the caret
  * @param {Editor | null} editor - Editor
  * @param {BlockCommandContext} context - Command gestures
- * @return {Object} - Menu state and handlers
+ * @return {Object} - Menu state & handlers
  */
 
 export const useSlashMenu = (editor: Editor | null, context: BlockCommandContext) => {
@@ -59,7 +59,7 @@ export const useSlashMenu = (editor: Editor | null, context: BlockCommandContext
     [context, editor, menu]
   )
 
-  // Arrows, Enter and Escape while open
+  // Arrows
   const onKey = useCallback(
     (event: KeyboardEvent): boolean => {
       if (!menu) return false

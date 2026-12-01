@@ -9,7 +9,7 @@ import { seedPipeline } from './steps/pipeline.ts'
 import { seedJournal } from './steps/journal.ts'
 
 /**
- * Replace the fixture dataset with a fresh one
+ * Replace fixtures with a fresh set
  * @return {Promise<void>} - Seeded
  */
 

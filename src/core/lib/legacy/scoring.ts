@@ -1,13 +1,13 @@
 import { exercisesOf } from '@/declarations/academy/curriculum'
 import type { Course } from '@/declarations/academy/curriculum/types'
 import { LEGACY_SETTINGS } from '@/declarations/configurations/settings'
-import type { CourseProgress } from '@/types/academy'
+import type { CourseProgress } from '@/types/training/courses'
 
 /**
- * Points of one module and whether it clears
+ * Points of module & clearing
  * @typedef {Object} ModuleScore
  * @property {number} auto - Points earned by the exercises
- * @property {number} total - Points once the evaluator's note is in
+ * @property {number} total - Points once evaluator note in
  * @property {boolean} passed - Total reaches the pass mark
  */
 
@@ -18,7 +18,7 @@ export interface ModuleScore {
 }
 
 /**
- * Points the exercises of a module earned
+ * Points module exercises earned
  * @param {Course} course - Module
  * @param {CourseProgress} progress - Saved exercises
  * @return {number} - Points out of the module maximum
@@ -40,9 +40,9 @@ export const autoScoreOf = (course: Course, progress: CourseProgress): number =>
 }
 
 /**
- * Total of a module: the exercises alone until the evaluator gives a note
+ * Total of module until evaluator note
  * @param {number} auto - Points from the exercises
- * @param {number | null} evaluator - Evaluator's note out of the module maximum
+ * @param {number | null} evaluator - Evaluator note out of module maximum
  * @return {number} - Total out of the module maximum
  */
 
@@ -59,7 +59,7 @@ export const moduleTotal = (auto: number, evaluator: number | null): number => {
  * @param {Course} course - Module
  * @param {CourseProgress} progress - Saved exercises
  * @param {number | null} evaluator - Evaluator's note
- * @return {ModuleScore} - Points and verdict
+ * @return {ModuleScore} - Points & verdict
  */
 
 export const scoreModule = (
@@ -94,7 +94,7 @@ export interface LegacyOutcome {
 }
 
 /**
- * Standing of a track: enough modules cleared AND enough points overall
+ * Track standing with modules & points
  * @param {{ total: number, passed: boolean }[]} modules - Result of each module
  * @return {LegacyOutcome} - Standing
  */

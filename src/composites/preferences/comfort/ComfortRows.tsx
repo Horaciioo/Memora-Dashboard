@@ -12,7 +12,7 @@ export interface ComfortRowsProps {
 }
 
 /**
- * One row per interface setting, its values as a segmented control
+ * One row per interface setting
  * @param {ComfortKey[]} keys - Settings to list
  * @return {JSX.Element}
  */

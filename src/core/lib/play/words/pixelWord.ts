@@ -1,0 +1,12 @@
+import { PIXEL_LETTERS } from '@/declarations/play/art/pixelArt'
+
+/**
+ * Pixel rows of a word
+ * @param {string} text - Uppercase word
+ * @return {string[]} - Five rows of X & dots
+ */
+
+export const pixelWordRows = (text: string): string[] =>
+  Array.from({ length: 5 }, (_, row) =>
+    [...text].map((letter) => PIXEL_LETTERS[letter]?.[row] ?? PIXEL_LETTERS[' '][row]).join('.')
+  )

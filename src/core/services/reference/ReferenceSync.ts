@@ -17,7 +17,7 @@ import {
 let synced: Promise<void> | null = null
 
 /**
- * Resolve a name to its row identifier
+ * Resolve name to row identifier
  * @param {Map<string, string>} ids - Identifiers by name
  * @param {string | null} name - Name to resolve
  * @return {string | null} - Row identifier
@@ -27,12 +27,12 @@ const idOf = (ids: Map<string, string>, name: string | null): string | null =>
   name === null ? null : (ids.get(name) ?? null)
 
 /**
- * Write the collections fixed in code onto their rows
+ * Write code collections onto rows
  * @return {Promise<void>} - Written
  */
 
 const writeLibrary = async (): Promise<void> => {
-  // Functions fixed in code, a new one opens everywhere and the teams follow the functions held
+  // Functions fixed in code
   await ensureFixedFunctions()
   await openNewFunctions()
   await syncFunctionTeams()
@@ -126,7 +126,7 @@ const writeLibrary = async (): Promise<void> => {
       position,
     }
 
-    // An academy template is found by what it stands for, its name may have been edited
+    // Academy template by purpose
     await prisma.eventTemplate.upsert({
       where: entry.purpose ? { purpose: entry.purpose } : { name: entry.name },
       update: entry.purpose ? { ...data, name: entry.name } : data,
@@ -134,7 +134,7 @@ const writeLibrary = async (): Promise<void> => {
     })
   }
 
-  // Retired models leave the form, the entries filed under them stay
+  // Retired models leave the form
   await prisma.eventTemplate.updateMany({
     where: { name: { in: [...RETIRED_EVENT_TEMPLATES] } },
     data: { archived: true },
@@ -171,7 +171,7 @@ const writeLibrary = async (): Promise<void> => {
 }
 
 /**
- * Make sure the collections declared in code sit in the database
+ * Collections in code sit in database
  * @return {Promise<void>} - Synced
  */
 

@@ -2,8 +2,8 @@ import type { ReactNode } from 'react'
 
 import { MaturityTag } from '@/components/elements/display/MaturityTag'
 import type { MaturityName } from '@/declarations/maturity/registries'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { PREFERENCE_STYLES, SETTINGS_GROUP } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -16,7 +16,7 @@ export interface SettingRowProps {
 }
 
 /**
- * One setting: glyph tile, name, line, and its control on the right
+ * Setting glyph name & control
  * @param {IconName} icon - Glyph of the setting
  * @param {string} name - Name of the setting
  * @param {string} description - What it changes

@@ -1,4 +1,4 @@
-import type { StorageBucket } from '@/types/storage'
+import type { StorageBucket } from '@/types/system/storage'
 
 /**
  * Picture kinds of a creator
@@ -29,7 +29,7 @@ export const BannerSlots = {
 export type BannerSlotName = (typeof BannerSlots)[keyof typeof BannerSlots]
 
 /**
- * Banner of each interview part that has its own
+ * Banner of each interview part
  * @type {Record<number, BannerSlotName>}
  */
 

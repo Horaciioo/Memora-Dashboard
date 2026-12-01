@@ -1,9 +1,9 @@
 import { walkBranches } from '@/core/lib/curriculum/branching'
 import type { ExerciseBlock } from '@/declarations/academy/curriculum/types'
-import { foldText } from '@/utils/format/strings'
+import { foldText } from '@/utils/format/text/strings'
 
 /**
- * What a learner sent for one exercise
+ * What learner sent for exercise
  * @typedef {Object} ExerciseAnswer
  */
 
@@ -34,7 +34,7 @@ export interface ExerciseResult {
 const HOLE = /\[\[([^\]]+)\]\]/g
 
 /**
- * Read the holes of a gap text
+ * Read holes of gap text
  * @param {string} text - Gap text
  * @return {string[][]} - Accepted answers per hole
  */
@@ -43,7 +43,7 @@ export const holesOf = (text: string): string[][] =>
   [...text.matchAll(HOLE)].map((match) => (match[1] ?? '').split('|').map((part) => part.trim()))
 
 /**
- * Split a gap text around its holes
+ * Split gap text around holes
  * @param {string} text - Gap text
  * @return {string[]} - Text runs
  */

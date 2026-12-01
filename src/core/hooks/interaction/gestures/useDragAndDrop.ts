@@ -19,7 +19,7 @@ export interface DraggedItem {
 }
 
 /**
- * Handlers wiring one board to drag and drop
+ * Handlers wiring board drag & drop
  * @typedef {Object} DragAndDrop
  * @property {DraggedItem | null} dragged - Item being moved
  * @property {string | null} over - Container under the pointer
@@ -43,9 +43,9 @@ export interface DragAndDrop {
 }
 
 /**
- * Wire drag and drop between containers
+ * Wire drag & drop between containers
  * @param {(item: DraggedItem, container: string, index: number) => void} onMove - Drop handler
- * @return {DragAndDrop} - Drag state and props
+ * @return {DragAndDrop} - Drag state & props
  */
 
 export const useDragAndDrop = (
@@ -90,7 +90,7 @@ export const useDragAndDrop = (
 
         if (!item) return
 
-        // Position is derived from the card the pointer landed on
+        // Position from card pointer landed on
         const target = (event.target as HTMLElement).closest('[data-drop-index]')
         const index = target
           ? Number(target.getAttribute('data-drop-index'))

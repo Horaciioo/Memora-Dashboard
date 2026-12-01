@@ -1,15 +1,15 @@
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Tip } from '@/components/elements/feedback/Tip'
 import { RECAP_COPY } from '@/declarations/recap/copy'
 import { RECAP_STYLES } from '@/declarations/ui/variants'
-import type { RecapPerson } from '@/types/recap'
+import type { RecapPerson } from '@/types/organisation/recap'
 
 export interface RecapWhoProps {
   people: RecapPerson[]
 }
 
 /**
- * Who acted, every portrait, name on hover
+ * Who acted
  * @param {RecapPerson[]} people - Members shown
  * @return {JSX.Element}
  */

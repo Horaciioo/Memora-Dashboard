@@ -13,7 +13,7 @@ import {
   type RecruitmentFile,
 } from '@/core/hooks/data/recruitment/useRecruitmentFile'
 import type { BanTarget } from '@/composites/recruitment/history/BanDrawer'
-import { canMoveStep } from '@/core/lib/recruitment/stepState'
+import { canMoveStep } from '@/core/lib/recruitment/candidates/stepState'
 import { ROUTES } from '@/declarations/navigation'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import { HISTORY_COPY } from '@/declarations/recruitment/historyCopy'
@@ -26,7 +26,7 @@ import type {
   RecruitmentFields,
   RecruitmentRights,
   RecruitmentStepView,
-} from '@/types/recruitment'
+} from '@/types/organisation/recruitment'
 
 /**
  * Form or dialog standing open
@@ -36,7 +36,7 @@ import type {
 export type RecruitmentDialog = 'candidate' | 'step' | null
 
 /**
- * Everything the tabs of a recruitment file share
+ * Recruitment file shared tabs
  * @typedef {Object} RecruitmentFileState
  */
 
@@ -63,7 +63,7 @@ export interface RecruitmentFileState {
   stepForm: (step: RecruitmentStepView | null) => void
   candidateMenu: (candidate: CandidateView) => MenuItem[]
   stepMenu: (step: RecruitmentStepView) => MenuItem[]
-  // Clearing asks first, reopening goes straight
+  // Clearing asks first
   toggleStep: (step: RecruitmentStepView) => void
   isStepMovable: (step: RecruitmentStepView) => boolean
 }
@@ -71,7 +71,7 @@ export interface RecruitmentFileState {
 const FileContext = createContext<RecruitmentFileState | null>(null)
 
 /**
- * Read the state of the open recruitment file
+ * Open recruitment file state
  * @return {RecruitmentFileState} - Shared state
  */
 
@@ -90,11 +90,11 @@ export interface RecruitmentFileProviderProps {
 }
 
 /**
- * Hold the state of a recruitment file for its tabs
+ * Recruitment file state for tabs
  * @param {RecruitmentDetail} detail - File resolved server-side
  * @param {RecruitmentFields} fields - Declarations of the forms
  * @param {RecruitmentRights} can - What the viewer may do
- * @param {ReactNode} children - Tabs and drawers
+ * @param {ReactNode} children - Tabs & drawers
  * @return {JSX.Element}
  */
 
@@ -133,7 +133,7 @@ export const RecruitmentFileProvider = ({
     openDialog('step')
   }
 
-  // Only the next step is cleared, only the last one reopens
+  // Only the next step is cleared
   const isStepMovable = (step: RecruitmentStepView) =>
     can.manage && canMoveStep(file.steps, step.id, step.doneAt === null)
 
@@ -170,7 +170,7 @@ export const RecruitmentFileProvider = ({
       disabled: candidate.memberId === null,
       onSelect: () => router.push(ROUTES.member(candidate.memberId!)),
     },
-    // Responsables and above only
+    // Responsables & above only
     ...(can.manage
       ? [
           {

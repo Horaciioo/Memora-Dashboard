@@ -2,8 +2,8 @@
 
 import type { ReactNode } from 'react'
 
-import { AvatarStack } from '@/components/elements/display/Avatar'
-import { accentVars } from '@/declarations/ui/theme'
+import { AvatarStack } from '@/components/elements/display/avatars/Avatar'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import { SESSION_TILE } from '@/declarations/ui/variants'
 import { useMenu } from '@/managers/front-end'
 import type { MenuItem } from '@/managers/front-end'
@@ -34,8 +34,8 @@ export interface SessionTilesProps {
 }
 
 /**
- * Sessions as long cards under a heading each
- * @param {SessionTileGroup[]} groups - Headings and their tiles
+ * Sessions as long cards
+ * @param {SessionTileGroup[]} groups - Headings & their tiles
  * @return {JSX.Element}
  */
 

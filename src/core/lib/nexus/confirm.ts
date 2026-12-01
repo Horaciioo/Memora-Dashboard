@@ -2,10 +2,10 @@ import crypto from 'node:crypto'
 
 import { matchesToken } from '@/core/lib/auth/oauthState'
 
-// Tokens already spent, until they would have expired anyway
+// Tokens already spent
 const spent = new Map<string, number>()
 
-// The confirmation argument never belongs to the command itself
+// Confirmation argument belongs to command not
 const CONFIRM_ARGUMENT = /\s--confirm=("[^"]*"|\S+)/
 
 /**
@@ -25,7 +25,7 @@ const sign = (secret: string, input: string, expires: number, nonce: string): st
     .digest('base64url')
 
 /**
- * Value typed to confirm a risky change
+ * Value typed to confirm risky change
  * @param {string} input - Typed command
  * @return {string | null} - Confirmation text or null
  */
@@ -37,7 +37,7 @@ export const readConfirmArgument = (input: string): string | null => {
 }
 
 /**
- * Sign a preview for one exact command
+ * Sign preview for exact command
  * @param {string} secret - Server side secret of the session
  * @param {string} input - Typed command
  * @param {number} now - Current time in ms
@@ -53,19 +53,19 @@ export const issueConfirmToken = (
 ): string => {
   const expires = now + ttlSeconds * 1000
 
-  // Two previews of one text never share a token
+  // Two text previews never share token
   const nonce = crypto.randomBytes(8).toString('base64url')
 
   return `${expires}.${nonce}.${sign(secret, input, expires, nonce)}`
 }
 
 /**
- * Check a token and spend it
+ * Check a token & spend it
  * @param {string} secret - Server side secret of the session
  * @param {string} input - Typed command
  * @param {string} token - Token received
  * @param {number} now - Current time in ms
- * @return {boolean} - Token is good and fresh
+ * @return {boolean} - Token is good & fresh
  */
 
 export const spendConfirmToken = (
@@ -74,7 +74,7 @@ export const spendConfirmToken = (
   token: string,
   now: number
 ): boolean => {
-  // Forget what could not be replayed anymore
+  // Forget what cannot be replayed
   for (const [key, expires] of spent) if (expires < now) spent.delete(key)
 
   const [expiresText, nonce = '', signature = ''] = token.split('.')

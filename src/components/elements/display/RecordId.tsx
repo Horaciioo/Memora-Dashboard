@@ -10,8 +10,8 @@ export interface RecordIdProps {
 }
 
 /**
- * Record identifier in mono, a click copies it
- * @param {RecordIdProps} props - Identifier, a "source:" prefix is dropped
+ * Record identifier in mono
+ * @param {RecordIdProps} props - Identifier
  * @return {JSX.Element}
  */
 

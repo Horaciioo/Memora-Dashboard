@@ -1,6 +1,6 @@
 'use client'
 
-import { ConcordatGlyph } from '@/composites/play/concordat/hud/ConcordatGlyph'
+import { ConcordatGlyph } from '@/composites/play/concordat/hud/parts/ConcordatGlyph'
 import {
   clockText,
   compactFigure,
@@ -13,7 +13,7 @@ import {
 } from '@/core/lib/play/concordat'
 import type { ConcordatClientState } from '@/core/lib/play/concordat'
 import { CONCORDAT_ART } from '@/declarations/play/concordat/art'
-import { ConcordatCoin } from '@/composites/play/concordat/hud/ConcordatCoin'
+import { ConcordatCoin } from '@/composites/play/concordat/hud/parts/ConcordatCoin'
 import { CONCORDAT_STAT_GLYPHS } from '@/declarations/play/concordat/glyphs'
 import {
   CONCORDAT_BUILDING_TITLES,
@@ -24,9 +24,13 @@ import {
 import { CONCORDAT_TICKS_PER_SECOND } from '@/declarations/play/concordat/rules'
 import { fillPlayMessage } from '@/declarations/play/copy'
 import { CONCORDAT_HOVER } from '@/declarations/ui/variants'
-import { ConcordatPowers, ConcordatShipKinds, ConcordatTerrains } from '@/utils/constants/concordat'
+import {
+  ConcordatPowers,
+  ConcordatShipKinds,
+  ConcordatTerrains,
+} from '@/utils/constants/games/concordat'
 
-// Counted buildings, always shown even at zero
+// Counted buildings
 const CONCORDAT_HOVER_BUILDINGS = ['market', 'barracks', 'port', 'silo', 'sam'] as const
 
 export interface ConcordatHoverCardProps {
@@ -36,9 +40,8 @@ export interface ConcordatHoverCardProps {
 }
 
 /**
- * Nation under the pointer, pinned at the top of the screen: gold, troops against the ceiling,
- * the troops it is sending, how it stands with me and what it has built
- * @param {ConcordatHoverCardProps} props - Tile and holder
+ * Nation under the pointer
+ * @param {ConcordatHoverCardProps} props - Tile & holder
  * @return {JSX.Element | null}
  */
 

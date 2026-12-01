@@ -1,18 +1,18 @@
 import Link from '@/components/elements/navigation/AppLink'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { isIdentityAlert } from '@/core/hooks/interaction/state/recruitment/useIdentityAlert'
 import { useAssistantDock } from '@/core/store/assistantDock'
 import { NOTIFICATION_COPY } from '@/declarations/notifications/copy'
 import { NOTIFICATION_KIND_REGISTRY } from '@/declarations/notifications/registries'
 import { NOTIFICATION_TARGETS } from '@/declarations/notifications/targets'
-import { ICONS } from '@/declarations/ui/icons'
-import { TONES } from '@/declarations/ui/theme'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import { TONES } from '@/declarations/ui/theme/tones'
 import { NOTIFICATION_STYLES } from '@/declarations/ui/variants'
 import { formatSince } from '@/utils/format/time/dates'
-import { notificationSentence } from '@/utils/format/notifications'
+import { notificationSentence } from '@/utils/format/domains/notifications'
 import { cn } from '@/utils/classnames'
-import type { NotificationEntry } from '@/types/notifications'
+import type { NotificationEntry } from '@/types/content/notifications'
 
 export interface NotificationItemProps {
   entry: NotificationEntry
@@ -20,7 +20,7 @@ export interface NotificationItemProps {
   onOpen: (id: string) => void
   // Dismisses the row for good
   onRemove?: (id: string) => void
-  // Turns an opened row back to unread
+  // Turns opened row back unread
   onMarkUnread?: (id: string) => void
 }
 
@@ -30,7 +30,7 @@ export interface NotificationItemProps {
  * @param {boolean} withAction - Carries the way in
  * @param {(id: string) => void} onOpen - Called once the row is settled
  * @param {(id: string) => void} [onRemove] - Dismisses the row
- * @param {(id: string) => void} [onMarkUnread] - Turns an opened row back to unread
+ * @param {(id: string) => void} [onMarkUnread] - Turns an opened row unread
  * @return {JSX.Element}
  */
 

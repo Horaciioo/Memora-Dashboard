@@ -1,52 +1,52 @@
-import type { GolfPowerName, GolfSurfaceName } from '@/utils/constants/play'
+import type { GolfPowerName, GolfSurfaceName } from '@/utils/constants/games/play'
 
-// Point on the course, x then z
+// Point on the course
 export type GolfPoint = readonly [number, number]
 
-// Course edges, north is toward +z
+// Course edges
 export type GolfEdge = 'n' | 'e' | 's' | 'w'
 
-// Wind blowing half of every period seconds
+// Wind blowing half of period seconds
 export interface GolfCycle {
   period: number
   phase?: number
 }
 
 /**
- * Walkable slab of a hole, a ramp when it rises
+ * Walkable slab of a hole
  * @typedef {Object} GolfPadLayout
  */
 
 export interface GolfPadLayout {
   // South west corner
   at: GolfPoint
-  // Width along x, depth along z
+  // Width along x
   size: GolfPoint
   height?: number
-  // Height reached on the far edge of the axis
+  // Height on far axis edge
   rise?: { axis: 'x' | 'z'; to: number }
   surface?: GolfSurfaceName
-  // Edges without a rail, letters of nesw
+  // Edges without a rail
   open?: string
   // Boost direction
   push?: GolfPoint
-  // Edges walled with glass, letters of nesw
+  // Edges walled with glass
   glass?: string
-  // Edges walled with a cushion that kicks the ball back, letters of nesw
+  // Cushioned edges kick ball back
   bouncy?: string
-  // Floor and walls unseen
+  // Floor & walls unseen
   hidden?: boolean
 }
 
 /**
- * Free standing wall, glass or rail
+ * Free standing wall
  * @typedef {Object} GolfRailLayout
  */
 
 export interface GolfRailLayout {
   from: GolfPoint
   to: GolfPoint
-  // Side the ball stays on is the opposite of the outward one
+  // Ball side opposite of outward
   out: GolfPoint
   isGlass?: boolean
   isBouncy?: boolean
@@ -63,7 +63,7 @@ export interface GolfCupLayout {
 }
 
 /**
- * One hole as drawn in the course file
+ * Hole as drawn in course file
  * @typedef {Object} GolfHoleLayout
  */
 
@@ -71,21 +71,21 @@ export interface GolfHoleLayout {
   tee: GolfPoint
   cup: GolfPoint
   pads: GolfPadLayout[]
-  // Strokes expected, worked out from the distance when missing
+  // Strokes expected
   par?: number
-  // Scoring holes, the cup being the middle one
+  // Scoring holes
   cups?: GolfCupLayout[]
-  // Points won by the first ball holed, scoring holes only
+  // Points won by first ball holed
   timeBonus?: number
   rails?: GolfRailLayout[]
   blocks?: { at: GolfPoint; size: GolfPoint; isHidden?: boolean }[]
   bumpers?: { at: GolfPoint; radius: number; isHidden?: boolean }[]
   spinners?: { at: GolfPoint; length: number; speed: number; phase?: number }[]
   orbs?: GolfPoint[]
-  // Ring in, ring out, exit heading in radians
+  // Ring in
   portals?: { from: GolfPoint; to: GolfPoint; heading?: number }[]
   vortexes?: { at: GolfPoint; radius: number }[]
-  // Blowing zone, push is the wind direction, a cycle lets it blow half of every period
+  // Blowing zone
   fans?: { at: GolfPoint; size: GolfPoint; push: GolfPoint; cycle?: GolfCycle }[]
   // Post rising every period seconds
   totems?: { at: GolfPoint; radius: number; period: number; phase?: number }[]
@@ -102,7 +102,7 @@ export interface GolfPad {
   x1: number
   z0: number
   z1: number
-  // Height at the south west corner, then slope per metre
+  // Height at the south west corner
   h: number
   gx: number
   gz: number
@@ -111,7 +111,7 @@ export interface GolfPad {
 }
 
 /**
- * Solid segment, guarding the floor it stands on
+ * Solid segment
  * @typedef {Object} GolfWall
  */
 
@@ -125,18 +125,18 @@ export interface GolfWall {
   fb: number
   // Height above the floor
   top: number
-  // Rail, slab side or box side
+  // Rail
   kind: 'rail' | 'cliff' | 'block'
   // Outward of the slab guarded
   nx: number
   nz: number
-  // See through, same collision
+  // See through
   isGlass?: boolean
   // Kicks the ball back faster
   isBouncy?: boolean
   // Unseen with its floor
   isHidden?: boolean
-  // End opening onto a neighbour, no corner to close
+  // End opening onto a neighbour
   cutA?: boolean
   cutB?: boolean
 }
@@ -151,7 +151,7 @@ export interface GolfCircle {
   x: number
   z: number
   r: number
-  // Shown only once a ball comes close
+  // Shown only when ball comes close
   isHidden?: boolean
 }
 
@@ -184,7 +184,7 @@ export interface GolfSpinner {
 }
 
 /**
- * Pair of rings, the ball comes out of the second
+ * Pair of rings
  * @typedef {Object} GolfPortal
  */
 
@@ -192,7 +192,7 @@ export interface GolfPortal {
   id: string
   from: GolfPoint
   to: GolfPoint
-  // Exit heading, the entry heading kept when null
+  // Exit heading
   heading: number | null
 }
 
@@ -208,7 +208,7 @@ export interface GolfFan {
   z1: number
   // Unit wind
   push: GolfPoint
-  // Blows half of every period, always when missing
+  // Blows half of every period
   period?: number
   phase?: number
 }
@@ -235,26 +235,26 @@ export interface GolfBlock {
   z0: number
   z1: number
   floor: number
-  // Ground at each corner, x0z0 x1z0 x1z1 x0z1, ramps tilt it
+  // Ground at each corner
   corners: number[]
   isHidden?: boolean
 }
 
 /**
- * Hole ready for physics and drawing
+ * Hole ready for physics & drawing
  * @typedef {Object} GolfHole
  */
 
 export interface GolfHole {
   tee: GolfPoint
   cup: GolfPoint
-  // Every hole, one when the hole scores in strokes
+  // Every hole
   cups: GolfCup[]
   // Holes worth points rather than strokes
   isScoring: boolean
-  // Points won by the first ball holed
+  // Points won by first ball holed
   timeBonus?: number
-  // Strokes expected, none when scoring in points
+  // Strokes expected
   par: number | null
   pads: GolfPad[]
   walls: GolfWall[]
@@ -280,16 +280,16 @@ export interface GolfEffect {
   until?: number
   // Shots left
   shots?: number
-  // Balls a bumper ball can still send back
+  // Balls a bumper can send back
   lives?: number
   from?: string
   // Server ms it was played
   castAt?: number
-  // Waits for this, acts once met
+  // Waits for this
   armsOn?: GolfArming
 }
 
-// Ball stopping at a server ms, or a later hole
+// Ball stopping at a server ms
 export type GolfArming = { at: number } | { hole: number }
 
 /**
@@ -305,16 +305,16 @@ export interface GolfHazard {
   ownerId: string
   until?: number
   lives?: number
-  // Server ms laid, drifting ones move from there
+  // Server ms laid
   laidAt?: number
-  // Drift or wind, metres per second or unit
+  // Drift or wind
   vx?: number
   vz?: number
   armsOn?: GolfArming
 }
 
 /**
- * Ball already rolling when a shot is replayed
+ * Ball already rolling on replay
  * @typedef {Object} GolfBallMotion
  */
 
@@ -348,7 +348,7 @@ export interface GolfShotInput {
   hole: GolfHole
   // Server ms of the stroke
   at: number
-  // Server ms the hole opened, the spinner clock
+  // Server ms the hole opened
   holeStart: number
   shooterId: string
   angle: number
@@ -358,13 +358,13 @@ export interface GolfShotInput {
   // Server ms each orb is back
   orbs: number[]
   collisions: boolean
-  // Balls rolling on, a replay
+  // Balls rolling on
   motions?: Record<string, GolfBallMotion>
-  // Outcome only, no frame track, a bot probe
+  // Outcome only
   isProbe?: boolean
 }
 
-// What a shot can make heard or seen
+// What shot makes heard or seen
 export type GolfEventKind =
   | 'hit'
   | 'wall'
@@ -393,7 +393,7 @@ export interface GolfShotEvent {
   f: number
   kind: GolfEventKind
   id: string
-  // Impact speed, sound volume
+  // Impact speed
   strength: number
 }
 
@@ -417,11 +417,11 @@ export interface GolfBallOutcome {
 export interface GolfShotResult {
   frameMs: number
   frames: number
-  // Centimetre x, z pairs per moved ball
+  // Centimetre x
   paths: Record<string, number[]>
   outcomes: Record<string, GolfBallOutcome>
   events: GolfShotEvent[]
-  // Hits per laid bumper or bumper ball
+  // Hits per laid bumper
   bumperHits: Record<string, number>
   pickups: { id: string; orb: number; at: number }[]
   // Ball sent off by a flash

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { ExerciseFrame } from '@/composites/academy/course/exercises/ExerciseFrame'
 import { asList, asRecord } from '@/composites/academy/course/types'
 import type { ExerciseViewProps } from '@/composites/academy/course/types'
@@ -14,11 +14,11 @@ import type { ExerciseBlock } from '@/declarations/academy/curriculum/types'
 import { COURSE_EXERCISE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Container of the items not placed yet
+// Container of unplaced items
 const POOL = 'pool'
 
 /**
- * Sort exercise: items go into their column by dragging
+ * Sort exercise by drag
  * @param {ExerciseViewProps} props - Block
  * @return {JSX.Element}
  */
@@ -65,7 +65,7 @@ export const SortExercise = ({
           mark === false && COURSE_EXERCISE.chipWrong
         )}
         onClick={(event) => {
-          // The column under the chip keeps its own touch
+          // Column under chip keeps touch
           event.stopPropagation()
           setHeld(held === itemKey ? null : itemKey)
         }}
@@ -131,7 +131,7 @@ export const SortExercise = ({
 }
 
 /**
- * Order exercise: items shuffled on screen
+ * Order exercise shuffled items
  * @param {ExerciseViewProps} props - Block
  * @return {JSX.Element}
  */
@@ -156,7 +156,7 @@ export const OrderExercise = ({
   const move = (from: number, to: number) => {
     if (to < 0) return
 
-    // Dropped below the last row lands on it
+    // Row dropped below lands on last
     const target = Math.min(to, current.length - 1)
     const next = [...current]
     const [taken] = next.splice(from, 1)
@@ -177,7 +177,7 @@ export const OrderExercise = ({
       title={block.title}
       result={result}
       isSaving={isSaving}
-      // The shuffled start already is an answer
+      // Shuffled start is already answer
       canCheck
       onCheck={() => onCheck(current)}
       onRetry={onRetry}

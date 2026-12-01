@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { AcademyView } from '@/composites/academy/AcademyView'
 import { academyScope } from '@/core/services/academy/AcademyScope'
 import { listSessions, sessionFields } from '@/core/services/academy/AcademyService'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: ACADEMY_COPY.title }
 

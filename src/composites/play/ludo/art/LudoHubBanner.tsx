@@ -5,12 +5,12 @@ import { PLAY_HUB } from '@/declarations/ui/variants'
 const ID = 'ludo-hub'
 const VIEW = LUDO_BANNER.frames.banner
 const DUR = `${LUDO_BANNER.cycle}s`
-// Share of the loop the die tumbles before the walk
+// Loop share die tumbles before walk
 const ROLL = 0.18
 const WALK = 0.8
 
 /**
- * Hop keyframes: each cell reached through a lifted midpoint
+ * Hop keyframes with midpoint
  * @return {{ values: string; keyTimes: string }} - SMIL values
  */
 
@@ -34,7 +34,7 @@ const hopPath = () => {
 }
 
 /**
- * Hub ground of Ludo: a lacquered board on a wooden table, the die tumbling then a pawn hopping its count
+ * Ludo lacquered board
  * @return {JSX.Element}
  */
 
@@ -79,7 +79,7 @@ export const LudoHubBanner = () => {
         <LudoPawnArt x={0} y={0} token="--play-ludo-red" cell={VIEW.cell * 1.15} />
       </g>
 
-      {/* Die thrown on the table, tumbling then settling */}
+      {/* Die thrown on the table */}
       <g transform={`translate(${VIEW.die.x} ${VIEW.die.y})`}>
         <ellipse
           cy={VIEW.cell * 1.6}

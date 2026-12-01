@@ -3,26 +3,26 @@
 import { useCallback, useState } from 'react'
 import { useRouter } from 'next/navigation'
 
-import { isOpenLive } from '@/core/lib/lives/permissions'
+import { isOpenLive } from '@/core/lib/lives/rules/permissions'
 import { apiPatch, apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { entityFeedback } from '@/declarations/ui/copy'
-import type { LiveView } from '@/types/lives'
+import type { LiveView } from '@/types/live/lives'
 import { LIVE_COPY } from '@/declarations/lives/copy'
-import { LiveStatuses } from '@/utils/constants/lives'
-import type { LiveStatusName } from '@/utils/constants/lives'
+import { LiveStatuses } from '@/utils/constants/live/lives'
+import type { LiveStatusName } from '@/utils/constants/live/lives'
 
 /**
- * Live state and mutations
+ * Live state & mutations
  * @typedef {Object} LiveCollection
  * @property {LiveView[]} lives - Open lives
  * @property {LiveView[]} recent - Lives closed within the day
  * @property {boolean} isSaving - Mutation in flight
- * @property {string | null} endedId - Live just closed, its report is offered
+ * @property {string | null} endedId - Live just closed
  * @property {() => void} dismissEnded - Leave the report for later
  * @property {(id: string, status: LiveStatusName) => Promise<boolean>} move - Change its status
- * @property {(id: string) => Promise<boolean>} reopen - Put back a live closed too soon
+ * @property {(id: string) => Promise<boolean>} reopen - Reopen a live closed early
  */
 
 export interface LiveCollection {
@@ -39,7 +39,7 @@ export interface LiveCollection {
  * Drive the open lives
  * @param {LiveView[]} initialLives - Lives resolved server-side
  * @param {LiveView[]} initialRecent - Lives closed within the day
- * @return {LiveCollection} - State and mutations
+ * @return {LiveCollection} - State & mutations
  */
 
 export const useLives = (initialLives: LiveView[], initialRecent: LiveView[]): LiveCollection => {
@@ -57,7 +57,7 @@ export const useLives = (initialLives: LiveView[], initialRecent: LiveView[]): L
       )
       if (!live) return false
 
-      // A closed live moves to the past ones, a cancelled one leaves
+      // Closed live moves to past ones
       setLives((current) =>
         isOpenLive(live.status)
           ? current.map((entry) => (entry.id === id ? live : entry))

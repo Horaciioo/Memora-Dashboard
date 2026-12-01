@@ -3,7 +3,7 @@ import { GOLF_VOTE_TIMING } from '@/declarations/play/golf/vote'
 const TIMING = GOLF_VOTE_TIMING.deck
 
 /**
- * One pose of a card on the draw timeline, in card widths from the stage centre
+ * Card pose on draw timeline
  * @typedef {Object} GolfDeckPose
  * @property {number} at - Ms from the start
  * @property {number} x - Across
@@ -28,7 +28,7 @@ export interface GolfDeckPose {
  * Whole draw of a tournament
  * @typedef {Object} GolfDeckPlan
  * @property {GolfDeckPose[][]} pile - Poses of each catalogue card
- * @property {GolfDeckPose[][]} dealt - Poses of each dealt card, in play order
+ * @property {GolfDeckPose[][]} dealt - Poses of each dealt card
  * @property {number} total - Ms of the whole draw
  * @property {{ width: number, height: number }} stage - Size in card widths
  */
@@ -41,7 +41,7 @@ export interface GolfDeckPlan {
 }
 
 /**
- * Seeded random source, same seed same draw on every screen
+ * Seeded random source
  * @param {string} seed - Game id
  * @return {() => number} - Zero to one
  */
@@ -62,9 +62,9 @@ export const seededRandom = (seed: string): (() => number) => {
 }
 
 /**
- * Grid slot of each card, half the cards rounded up on top
+ * Grid slot of each card
  * @param {number} count - Cards
- * @return {{ x: number, y: number, row: number }[]} - Slots, in card widths from the centre
+ * @return {{ x: number, y: number, row: number }[]} - Slots
  */
 
 export const deckGrid = (count: number) => {
@@ -98,7 +98,7 @@ export const deckDuration = (cards: number, dealt: number): number =>
   TIMING.rest
 
 /**
- * Every pose of the draw: grid, crooked pile, top left corner, deal, fade
+ * Every pose of the draw
  * @param {number} cards - Catalogue cards
  * @param {number} dealt - Courses of the plan
  * @param {string} seed - Game id

@@ -8,20 +8,20 @@ import { GROUND_LAYERS } from '@/composites/play/hub/groundLayers'
 import { PlayLobbyFeed } from '@/composites/play/hub/lobby/PlayLobbyFeed'
 import { PlayLobby } from '@/composites/play/hub/lobby/PlayLobby'
 import { PlaySignal } from '@/composites/play/hub/notices/PlaySignal'
-import { PlayChatBubble } from '@/composites/play/session/PlayChatBubble'
+import { PlayChatBubble } from '@/composites/play/session/chat/PlayChatBubble'
 import { PlaySessionRoom } from '@/composites/play/session/PlaySessionRoom'
 import { PLAY_SETUP_DRAWERS } from '@/composites/play/registry'
 import { PLAY_SESSION_TABLES } from '@/composites/play/session/sessionTables'
-import { PLAY_TOPICS } from '@/declarations/play/topics'
+import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
 import { inviteCandidates, listMessages, listSpectators, readSession } from '@/core/services/play'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { nullIfMissing } from '@/core/lib/errors'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_GAMES, PLAY_HUB_COPY, hudSkinOf, lobbySkinOf, playKeysOf } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BAC_SESSION, PLAY_HUB, PLAY_ROOM } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
-import { PLAY_OPEN_STATUSES, PlayStatuses } from '@/utils/constants/play'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { PLAY_OPEN_STATUSES, PlayStatuses } from '@/utils/constants/games/play'
 
 export const metadata: Metadata = { title: PLAY_HUB_COPY.pageTitle }
 
@@ -29,14 +29,14 @@ interface PlaySessionPageProps {
   params: Promise<{ id: string }>
 }
 
-// Heading under the title, by stage
+// Heading under the title
 const STAGE_COPY: Record<string, string> = {
   [PlayStatuses.Lobby]: PLAY_HUB_COPY.lobbyWaiting,
   [PlayStatuses.Running]: PLAY_HUB_COPY.lobbyRunning,
 }
 
 /**
- * One game: logo and stage, divider, then its table
+ * Game logo & table
  * @param {PlaySessionPageProps} props - Game id
  * @return {Promise<JSX.Element>} - Game page
  */
@@ -44,7 +44,7 @@ const STAGE_COPY: Record<string, string> = {
 export default async function PlaySessionPage({ params }: PlaySessionPageProps) {
   const { session, access } = await requirePermission(Permissions.PlayAccess)
   const { id } = await params
-  // Chat read beside the game, shown only once the game lets the reader in, a breakdown shows the retry page
+  // Chat read beside the game
   const [game, messages] = await Promise.all([
     readSession(id, session.id, access.can(Permissions.PlayManage)).catch(nullIfMissing),
     listMessages(id).catch(() => []),
@@ -74,7 +74,7 @@ export default async function PlaySessionPage({ params }: PlaySessionPageProps) 
     },
     invite: canInvite ? { candidates, canSeat: isLobby } : null,
   }
-  // The lobby feed opens with its creator and the way to configure the table
+  // Lobby feed with creator & setup
   const hostSeat = game.seats.find((seat) => seat.isHost)
   const lobbyFeed =
     isLobby && hostSeat ? (
@@ -94,7 +94,7 @@ export default async function PlaySessionPage({ params }: PlaySessionPageProps) 
       />
     ) : undefined
 
-  // Finished single games can be replayed, tournament ones lead to the next game
+  // Finished single games can be replayed
   const { tournament } = game
   const replay =
     game.status === PlayStatuses.Finished

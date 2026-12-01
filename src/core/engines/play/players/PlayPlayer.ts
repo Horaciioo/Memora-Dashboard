@@ -1,9 +1,9 @@
-import { isPresent } from '@/core/lib/play/session'
-import type { LoadedSession } from '@/core/lib/play/session'
-import type { PlayPlayer } from '@/types/play'
+import { isPresent } from '@/core/lib/play/room/session'
+import type { LoadedSession } from '@/core/lib/play/room/session'
+import type { PlayPlayer } from '@/types/games/play/lobby'
 
 /**
- * Seated players, bots marked
+ * Seated players
  * @param {LoadedSession} session - Game
  * @return {PlayPlayer[]} - Players
  */

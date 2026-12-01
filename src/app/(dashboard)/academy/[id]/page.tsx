@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { PageBanner } from '@/components/structures/page/PageBanner'
+import { PageBanner } from '@/components/structures/page/banner/PageBanner'
 import { BreadcrumbLabel } from '@/components/tools/BreadcrumbLabel'
 import { SessionPanel } from '@/composites/academy/SessionPanel'
 import { academyScope } from '@/core/services/academy/AcademyScope'
@@ -23,13 +23,13 @@ import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
 import { readSessionActivity } from '@/core/services/academy/SessionActivity'
 import { workViewer } from '@/core/services/work/visibility'
-import { Permissions } from '@/utils/constants/permissions'
-import { sessionTitle } from '@/utils/format/academy'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { sessionTitle } from '@/utils/format/domains/academy'
 import { formatDay } from '@/utils/format/time/dates'
-import { gridRange, monthGrid, toDayKey } from '@/utils/format/calendar'
+import { gridRange, monthGrid, toDayKey } from '@/utils/format/domains/calendar'
 
 /**
- * Name the browser tab after the session
+ * Name browser tab after session
  * @param {Object} context - Route context
  * @param {Promise<{ id: string }>} context.params - Dynamic segments
  * @return {Promise<Metadata>} - Page metadata

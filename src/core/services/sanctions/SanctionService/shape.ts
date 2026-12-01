@@ -1,8 +1,8 @@
 import 'server-only'
-import type { SanctionMeasureView, SanctionRungView } from '@/types/sanctions'
+import type { SanctionMeasureView, SanctionRungView } from '@/types/live/sanctions'
 import type { Prisma } from '@prisma/client'
 
-// A measure row with the fields every view reads
+// Measure row with every view fields
 type MeasureRow = Prisma.SanctionMeasureGetPayload<object>
 
 // Steps with their measures
@@ -13,7 +13,7 @@ export const TIER_INCLUDE = {
 export type TierRow = Prisma.SanctionTierGetPayload<{ include: typeof TIER_INCLUDE }>
 
 /**
- * Split a multi-line field into its cases
+ * Split multi-line field into cases
  * @param {string | null} value - Stored text
  * @return {string[]} - One case per line
  */

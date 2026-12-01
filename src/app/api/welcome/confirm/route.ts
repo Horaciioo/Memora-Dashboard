@@ -19,7 +19,7 @@ export const POST = createPublicRoute({
 
     const { accountId, sessionName } = await confirmCheck(checkId)
 
-    // The check is spent, the member signs in
+    // The check is spent
     cookieStore.delete(IDENTITY_CHECK_COOKIE)
     await startSession(accountId, request)
 

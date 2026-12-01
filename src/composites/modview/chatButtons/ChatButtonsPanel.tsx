@@ -3,7 +3,7 @@
 import { ChatButtonFace } from '@/composites/modview/chatButtons/ChatButtonFace'
 import { ChatButtonListEditor } from '@/composites/modview/chatButtons/ChatButtonListEditor'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
-import { CHAT_BUTTON_COPY } from '@/declarations/modview/chatButtons'
+import { CHAT_BUTTON_COPY } from '@/declarations/modview/settings/chatButtons'
 import {
   MODVIEW_ACTION_EDITOR,
   MODVIEW_CHAT_BUTTONS,
@@ -11,7 +11,7 @@ import {
 } from '@/declarations/ui/variants'
 
 /**
- * Settings page where a moderator composes their chat buttons
+ * Chat buttons settings page
  * @param {Object} props - Page props
  * @param {string | null} props.channel - Live channel
  * @return {JSX.Element}

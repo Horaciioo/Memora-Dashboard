@@ -1,6 +1,6 @@
 import { SettingsGroup } from '@/composites/preferences/SettingsGroup'
 import { SECURITY_COPY } from '@/declarations/preferences/settings'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { SECURITY_SCORE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -22,12 +22,12 @@ export interface ProtectionScoreProps {
   checks: ProtectionCheck[]
 }
 
-// Circumference of the ring, in the 36 unit square of its svg
+// Circumference of the ring
 const RING_RADIUS = 15.9155
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS
 
 /**
- * Ring and checklist telling how well the account is kept
+ * Account keeping ring
  * @param {ProtectionCheck[]} checks - Points checked
  * @return {JSX.Element}
  */

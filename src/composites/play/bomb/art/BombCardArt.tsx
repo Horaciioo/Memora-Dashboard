@@ -1,5 +1,5 @@
 import { BombBody, BombPrintDefs, BombRays, BombStamp } from '@/composites/play/bomb/art/bombPrint'
-import type { GameArtFrame } from '@/declarations/play/artFrames'
+import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 import { BOMB_PRINT } from '@/declarations/play/bomb/art'
 
 const ID = 'bomb-card'
@@ -10,7 +10,7 @@ export interface BombCardArtProps {
 }
 
 /**
- * Game card of Bomb Party, the hub poster reframed
+ * Game card of Bomb Party
  * @param {BombCardArtProps} props - Frame
  * @return {JSX.Element}
  */

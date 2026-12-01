@@ -5,18 +5,18 @@ import { scopedWhere } from '@/core/services/auth/ScopeService'
 import { CALENDAR_PROJECTION_COPY } from '@/declarations/calendar/copy'
 import { CANDIDATE_COPY } from '@/declarations/recruitment/candidateCopy'
 import { ROUTES } from '@/declarations/navigation'
-import type { CalendarEntry } from '@/types/calendar'
-import { Permissions } from '@/utils/constants/permissions'
-import { CalendarKinds, CalendarSources } from '@/utils/constants/workflow'
+import type { CalendarEntry } from '@/types/organisation/calendar'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { CalendarKinds, CalendarSources } from '@/utils/constants/organisation/calendar'
 import { creatorFace } from '@/core/services/calendar/faces'
 import { projected } from '@/core/services/calendar/projections/shared'
 import type { ProjectionContext } from '@/core/services/calendar/projections/shared'
 import { WRITTEN_PHASE_DAYS } from '@/core/services/calendar/projections/academy'
 
 /**
- * Project the recruitment campaigns open in the window
- * @param {ProjectionContext} context - Window and permissions
- * @return {Promise<CalendarEntry[]>} - Projected sessions and interviews
+ * Recruitment campaigns open in window
+ * @param {ProjectionContext} context - Window & permissions
+ * @return {Promise<CalendarEntry[]>} - Projected sessions & interviews
  */
 
 export const recruitmentEntries = async ({
@@ -35,7 +35,7 @@ export const recruitmentEntries = async ({
   }
 
   const [sessions, candidates] = await Promise.all([
-    // Everyone sees the campaign zones, only readers open them
+    // Everyone sees the campaign zones
     prisma.recruitmentSession.findMany({
       where: scopedWhere('recruitmentSession', scope, {
         opensAt: { not: null, lte: to },
@@ -47,7 +47,7 @@ export const recruitmentEntries = async ({
     prisma.recruitmentCandidate.findMany({
       where: {
         interviewAt: { gte: from, lte: to },
-        // Anyone else sees the interviews they sit in
+        // Anyone else sees sat-in interviews
         ...(canRead ? { session: scopedWhere('recruitmentSession', scope) } : seated),
       },
       include: {
@@ -65,7 +65,7 @@ export const recruitmentEntries = async ({
     }),
   ])
 
-  // The first week reads the written interviews, the rest of the campaign the oral ones
+  // First week reads written interviews
   const campaigns = sessions.flatMap((row) => {
     const opensAt = row.opensAt as Date
     const writtenEnd = endOfDay(addDays(opensAt, WRITTEN_PHASE_DAYS - 1))
@@ -108,7 +108,7 @@ export const recruitmentEntries = async ({
   })
 
   const interviews = candidates.map((row) => {
-    // A reader's own interviews are told apart, an observer never sees who it is
+    // Reader own interviews told apart
     const name = canRead
       ? (row.displayName ?? row.discordId)
       : (row.displayName ?? CANDIDATE_COPY.anonymous)

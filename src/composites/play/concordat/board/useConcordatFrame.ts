@@ -5,13 +5,13 @@ import type { RefObject } from 'react'
 
 import { CONCORDAT_ART } from '@/declarations/play/concordat/art'
 
-// Draws one frame, true while something keeps moving
+// Draws one frame
 export type ConcordatDraw = (now: number) => boolean
 
 const FRAME_MS = 1000 / CONCORDAT_ART.fps
 
 /**
- * Redraw on request only: a frame runs when asked, and again while a draw says it moves
+ * Frame on request only
  * @param {RefObject<ConcordatDraw>} draw - Latest draw
  * @return {() => void} - Request a frame
  */
@@ -21,7 +21,7 @@ export const useConcordatFrame = (draw: RefObject<ConcordatDraw>): (() => void) 
   const last = useRef(0)
   const isDirty = useRef(false)
 
-  // Strict mode remounts: a cancelled frame must not stay pending
+  // Strict mode cancelled frame pending
   useEffect(
     () => () => {
       window.cancelAnimationFrame(handle.current)
@@ -36,7 +36,7 @@ export const useConcordatFrame = (draw: RefObject<ConcordatDraw>): (() => void) 
 
     const tick = (now: number) => {
       handle.current = 0
-      // A moving scene is capped, a request is drawn at once
+      // A moving scene is capped
       if (!isDirty.current && now - last.current < FRAME_MS) {
         handle.current = window.requestAnimationFrame(tick)
 

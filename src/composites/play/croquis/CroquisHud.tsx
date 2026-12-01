@@ -5,7 +5,7 @@ import type { CroquisBoardView, CroquisFace } from '@/composites/play/croquis/ty
 import { PlayHud } from '@/composites/play/hud/PlayHud'
 import { CROQUIS_HUD_COPY } from '@/declarations/play'
 import { CROQUIS_BOARD } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 export interface CroquisHudProps {
   sessionId: string
@@ -18,8 +18,8 @@ export interface CroquisHudProps {
 }
 
 /**
- * Croquis HUD: round, clock, drawer, place, players
- * @param {CroquisHudProps} props - Board and table
+ * Croquis HUD round & clock
+ * @param {CroquisHudProps} props - Board & table
  * @return {JSX.Element}
  */
 
@@ -48,7 +48,7 @@ export const CroquisHud = ({
           {isReveal ? (
             <span className={CROQUIS_BOARD.clockTrack} />
           ) : (
-            // New round, new bar
+            // New round
             <CroquisClock
               key={board.round}
               startsAt={board.startsAt}

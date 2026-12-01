@@ -2,13 +2,13 @@
 
 import { create } from 'zustand'
 
-// Where the deck keeps what was done, so a reload finds it as left
+// Where deck keeps what was done
 const KEY = 'memora:recap-deck'
 
 /**
- * What the member did with the cards of one window
+ * What member did with window cards
  * @typedef {Object} DeckSaved
- * @property {string} since - Start of the window the cards come from
+ * @property {string} since - Start of cards window
  * @property {string[]} done - Threads handled
  * @property {string[]} skipped - Threads put at the bottom
  * @property {boolean} isFolded - Deck folded to one row
@@ -37,7 +37,7 @@ const write = (saved: DeckSaved): void => {
   try {
     window.localStorage.setItem(KEY, JSON.stringify(saved))
   } catch {
-    // Without storage the deck simply starts over
+    // Without storage deck starts over
   }
 }
 
@@ -70,7 +70,7 @@ export const useRecapDeck = create<RecapDeckStore>()((set, get) => {
       try {
         window.localStorage.removeItem(KEY)
       } catch {
-        // Nothing kept, nothing to forget
+        // Nothing kept
       }
     },
   }

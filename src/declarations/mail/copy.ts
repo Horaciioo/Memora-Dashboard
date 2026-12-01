@@ -1,16 +1,16 @@
-import { MailKinds } from '@/utils/constants/mail'
-import type { MailKindName } from '@/utils/constants/mail'
+import { MailKinds } from '@/utils/constants/platform/mail'
+import type { MailKindName } from '@/utils/constants/platform/mail'
 
 /**
- * Words of one mail, {name} {creator} {reference} are filled at render
+ * Words of one mail
  * @typedef {Object} MailTemplate
  * @property {string} label - Name in the console
- * @property {string} when - Moment it leaves, for the console
+ * @property {string} when - Moment it leaves
  * @property {string} subject - Subject line
  * @property {string} preheader - Line shown beside the subject
  * @property {string} title - Heading of the body
  * @property {string[]} paragraphs - Body
- * @property {string} noteTitle - Heading of the team message, shown when there is one
+ * @property {string} noteTitle - Heading of the team message
  * @property {string} action - Button label
  */
 
@@ -102,7 +102,7 @@ export const MAIL_SHARED_COPY = {
 } as const
 
 /**
- * Words of the mail console and its errors
+ * Mail console & error words
  * @type {Record<string, string>}
  */
 

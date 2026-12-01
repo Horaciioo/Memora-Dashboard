@@ -6,10 +6,10 @@ import { INTEGRATION_TICKET_COOKIE, unpackTicket } from '@/core/lib/auth/integra
 import type { AppError } from '@/core/lib/errors'
 import { ROUTES } from '@/declarations/navigation'
 import { INTEGRATION_ERROR_PARAM, INTEGRATION_ERRORS } from '@/declarations/onboarding/failures'
-import { ErrorCodes } from '@/utils/constants/errors'
+import { ErrorCodes } from '@/utils/constants/platform/errors'
 
 /**
- * Build the destination of a refused identity check
+ * Destination of refused identity
  * @param {AppError} error - Caught failure
  * @param {Record<string, string>} params - Dynamic segments
  * @return {Promise<string>} - Integration path
@@ -23,10 +23,10 @@ export const integrationFailure = async (
   const ticket = unpackTicket(cookieStore.get(INTEGRATION_TICKET_COOKIE)?.value)
   const token = params.token ?? ticket?.token
 
-  // Without a token there is no form to send anyone back to
+  // No token no form return
   if (!token) return ROUTES.login
 
-  // A known account and an unadmitted identity are the refusals worth naming
+  // Known account & unadmitted identity refused
   const reason =
     error.code === ErrorCodes.ResourceConflict
       ? INTEGRATION_ERRORS.Taken

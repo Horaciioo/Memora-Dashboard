@@ -9,10 +9,10 @@ import { useMutation } from '@/core/hooks/data/system/useMutation'
 import type { SeatAction, SeatFamily } from '@/declarations/members/seats'
 
 /**
- * Gestures on the temporary seat of a member
+ * Gestures on member temporary seat
  * @typedef {Object} SeatActions
  * @property {boolean} isSaving - Gesture in flight
- * @property {(input: { accountId: string, family: SeatFamily, sessionId: string, action: SeatAction }) => Promise<boolean>} act - Take back, give back or delete a seat
+ * @property {(input: { accountId: string, family: SeatFamily, sessionId: string, action: SeatAction }) => Promise<boolean>} act - Retake return or delete seat
  */
 
 export interface SeatActions {
@@ -26,8 +26,8 @@ export interface SeatActions {
 }
 
 /**
- * Drive the participation gestures, the page reads again once one landed
- * @return {SeatActions} - State and gesture
+ * Drive the participation gestures
+ * @return {SeatActions} - State & gesture
  */
 
 export const useSeatActions = (): SeatActions => {

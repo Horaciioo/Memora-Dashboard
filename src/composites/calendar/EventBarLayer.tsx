@@ -15,8 +15,8 @@ export interface EventBarLayerProps {
 }
 
 /**
- * Events of several days as bars running across their columns
- * @param {LanedRun[]} placed - Runs of the row with their line
+ * Multi-day bars across columns
+ * @param {LanedRun[]} placed - Runs of the row with line
  * @param {number} columns - Columns of the row
  * @param {(run: PeriodRun) => ReactNode} renderBar - Draw one bar
  * @param {string} [className] - Placement of the layer

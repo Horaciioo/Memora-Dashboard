@@ -1,21 +1,21 @@
 import type { ReactNode } from 'react'
 
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { INTERVIEW, QUESTION_BODY } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 export interface QuestionFoldProps {
   title: string
-  // Driven from outside when given, the browser decides otherwise
+  // Driven from outside when given
   isOpen?: boolean
-  // Left aside, the title is struck
+  // Left aside
   isStruck?: boolean
   onToggle?: () => void
   children: ReactNode
 }
 
 /**
- * One folded line, opened to read what hides under it
+ * One folded line
  * @param {string} title - Line shown while folded
  * @param {boolean} [isOpen] - Open state when driven
  * @param {boolean} [isStruck] - Title struck through

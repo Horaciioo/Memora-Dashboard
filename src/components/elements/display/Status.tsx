@@ -1,7 +1,7 @@
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
-import { accentPaint } from '@/declarations/ui/theme'
-import type { Tone } from '@/declarations/ui/theme'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import { accentPaint } from '@/declarations/ui/theme/accents'
+import type { Tone } from '@/declarations/ui/theme/shared'
 import { STATUS_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -17,8 +17,8 @@ export interface StatusProps {
 }
 
 /**
- * Status read by the colour of its words
- * @param {StatusProps} props - Label and colour
+ * Status read by its word colour
+ * @param {StatusProps} props - Label & colour
  * @return {JSX.Element}
  */
 

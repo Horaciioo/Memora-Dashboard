@@ -1,7 +1,7 @@
 import { StopGoCarShape } from '@/composites/play/stopgo/art/StopGoCarShape'
 
 /**
- * Logo mark of Stop & Go, a lone red single-seater
+ * Logo mark of Stop & Go
  * @type {JSX.Element}
  */
 

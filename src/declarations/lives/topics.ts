@@ -15,12 +15,12 @@ export const LIVE_TOPICS = {
   connection: (id: string) => `live:${id}:connection`,
   // Instance that watches the lives
   watchLease: 'lives:watcher',
-  // Livecon switches, heard by every instance
+  // Livecon switches
   livecon: 'lives:livecon',
   // Internal chat of a live
   team: (id: string) => `live:${id}:team`,
   teamLiveIdOf: (topic: string): string | null => /^live:([^:]+):team$/.exec(topic)?.[1] ?? null,
-  // Private room of the internal chat, referents or responsables
+  // Private room of the internal chat
   privateRoom: (id: string, scope: string) => `live:${id}:team:${scope}`,
   scopedOf: (topic: string): { liveId: string; scope: string } | null => {
     const found = /^live:([^:]+):team:([a-z]+)$/.exec(topic)

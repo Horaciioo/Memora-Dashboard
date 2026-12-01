@@ -4,7 +4,8 @@ import { createProtectedRoute } from '@/core/lib/http/route'
 import { readRosterFor, remindPending } from '@/core/services/calendar/attendance'
 import { assertEntriesReachable, calendarViewer } from '@/core/services/calendar/visibility'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
-import { Permissions } from '@/utils/constants/permissions'
+import { CALENDAR_COPY } from '@/declarations/calendar/copy'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.CalendarManage,
@@ -19,12 +20,12 @@ export const POST = createProtectedRoute({
     })
     if (!event) throw notFound()
 
-    // The same people are not pinged twice in a row
+    // Same people not pinged twice
     const gap = ASSISTANT_SETTINGS.remindGapMinutes * 60_000
     const recent = await prisma.calendarEvent.count({
       where: { id: event.id, remindedAt: { gte: new Date(Date.now() - gap) } },
     })
-    if (recent > 0) throw conflict()
+    if (recent > 0) throw conflict(CALENDAR_COPY.reminderTooSoon)
 
     await remindPending(event, session.id)
 

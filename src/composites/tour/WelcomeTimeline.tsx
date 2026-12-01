@@ -1,5 +1,5 @@
 import { TOUR_COPY, TOUR_STAGES } from '@/declarations/tour/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { TOUR_TIMELINE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -12,8 +12,8 @@ export interface WelcomeTimelineProps {
 }
 
 /**
- * The parts of the conversation in a row, the one under way lit, the done ones ticked and reachable
- * @param {WelcomeTimelineProps} props - Part under way, part on screen and the way back
+ * Conversation parts in row
+ * @param {WelcomeTimelineProps} props - Part under way
  * @return {JSX.Element}
  */
 

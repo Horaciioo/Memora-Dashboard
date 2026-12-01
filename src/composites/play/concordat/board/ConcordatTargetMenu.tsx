@@ -8,7 +8,7 @@ import {
   CONCORDAT_TIE_LABELS,
 } from '@/declarations/play/concordat/hudCopy'
 import { CONCORDAT_BOARD } from '@/declarations/ui/variants'
-import type { ConcordatTargetAction, ConcordatTieKind } from '@/utils/constants/concordat'
+import type { ConcordatTargetAction, ConcordatTieKind } from '@/utils/constants/games/concordat'
 
 const { menu } = CONCORDAT_ART
 
@@ -26,8 +26,8 @@ export interface ConcordatTargetMenuProps {
 }
 
 /**
- * Gestures on a nation, floating at the click and never a modal
- * @param {ConcordatTargetMenuProps} props - Target and place
+ * Gestures on a nation
+ * @param {ConcordatTargetMenuProps} props - Target & place
  * @return {JSX.Element}
  */
 

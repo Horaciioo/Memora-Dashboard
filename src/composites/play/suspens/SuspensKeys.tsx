@@ -3,10 +3,10 @@ import { SUSPENS_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Alphabet keys: green when the letter was in the word, red when it was not
+ * Alphabet keys green when in word
  * @param {Object} props - Keys
  * @param {string[]} props.tried - Letters tried
- * @param {string[]} props.wrong - Letters tried that the word does not hold
+ * @param {string[]} props.wrong - Letters tried not in word
  * @param {boolean} props.isOpen - The viewer may play a letter
  * @param {(letter: string) => void} props.onPick - Letter chosen
  * @return {JSX.Element}

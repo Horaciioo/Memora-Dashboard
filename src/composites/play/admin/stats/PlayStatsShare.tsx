@@ -1,16 +1,16 @@
 import { PlayGameLogo } from '@/composites/play/brand/PlayGameLogo'
 import { PlayPageTitle } from '@/composites/play/hub/PlayPageTitle'
 import { PlayEmpty } from '@/composites/play/shared/PlayEmpty'
-import type { PlayGameShare } from '@/core/lib/play/adminStats'
+import type { PlayGameShare } from '@/core/lib/play/hub/adminStats'
 import { fillPlayMessage, PLAY_GAMES } from '@/declarations/play'
 import { PLAY_BOARD_ADMIN_COPY as COPY } from '@/declarations/play/admin'
 import { PLAY_HEALTH } from '@/declarations/ui/variants'
 import { formatPercent } from '@/utils/format/numbers'
 
 /**
- * One bar cut per game, then a line each
+ * One bar cut per game
  * @param {Object} props - Share of each game
- * @param {PlayGameShare[]} props.rows - Games, most played first
+ * @param {PlayGameShare[]} props.rows - Games
  * @return {JSX.Element}
  */
 

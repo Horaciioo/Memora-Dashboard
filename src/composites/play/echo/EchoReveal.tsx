@@ -4,7 +4,7 @@ import { ECHO_BOARD_COPY, ECHO_SYMBOLS, fillPlayMessage } from '@/declarations/p
 import { ECHO_BOARD } from '@/declarations/ui/variants'
 
 /**
- * Round verdict for the viewer: the symbol, the rank and the gain
+ * Round verdict symbol
  * @param {Object} props - Banner
  * @param {number | null} props.answer - Symbol of the viewer
  * @param {EchoFace | undefined} props.me - Seat of the viewer

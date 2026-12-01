@@ -1,11 +1,11 @@
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { fillPlayMessage, PLAY_GAMES, PLAY_GROUP_COPY } from '@/declarations/play'
 import { PLAY_CREW } from '@/declarations/ui/variants'
-import type { PlayGroupOverview, PlayGroupView } from '@/types/play'
+import type { PlayGroupOverview, PlayGroupView } from '@/types/games/play/group'
 
 /**
- * Statistics tab: the group's totals, then each member's share
- * @param {Object} props - Group and its overview
+ * Group statistics totals
+ * @param {Object} props - Group & its overview
  * @param {PlayGroupView} props.group - Group
  * @param {PlayGroupOverview} props.overview - Statistics
  * @return {JSX.Element}

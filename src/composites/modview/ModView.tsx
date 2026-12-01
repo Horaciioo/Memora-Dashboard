@@ -4,69 +4,64 @@ import { ModSettings } from '@/composites/modview/actions/ModSettings'
 import { PanelReasonsProvider } from '@/composites/modview/reasons/PanelReasons'
 import { useEffect, useMemo, useState } from 'react'
 
-import type { PageOption } from '@/components/structures/page/PageOptions'
-import { AutoModWindow } from '@/composites/modview/AutoModWindow'
-import { ChatWindow } from '@/composites/modview/ChatWindow'
-import { CommunityWindow } from '@/composites/modview/CommunityWindow'
-import { FocusBanner } from '@/composites/modview/FocusBanner'
-import { InspectWindow } from '@/composites/modview/InspectWindow'
+import type { PageOption } from '@/components/structures/page/header/PageOptions'
+import { AutoModWindow } from '@/composites/modview/automod/AutoModWindow'
+import { ChatWindow } from '@/composites/modview/chat/ChatWindow'
+import { CommunityWindow } from '@/composites/modview/chat/CommunityWindow'
+import { FocusBanner } from '@/composites/modview/chat/FocusBanner'
+import { InspectWindow } from '@/composites/modview/viewer/InspectWindow'
 import type { TeamTools } from '@/composites/modview/memberMenu'
-import { ModActionsWindow } from '@/composites/modview/ModActionsWindow'
-import { VoteDialogs } from '@/composites/modview/VoteDialogs'
+import { ModActionsWindow } from '@/composites/modview/sanctions/ModActionsWindow'
+import { VoteDialogs } from '@/composites/modview/votes/VoteDialogs'
 import { MobileModView } from '@/composites/modview/mobile/MobileModView'
-import { ModViewSidebar } from '@/composites/modview/ModViewSidebar'
-import { SanctionsDrawer } from '@/composites/modview/SanctionsDrawer'
-import { StreamWindow } from '@/composites/modview/StreamWindow'
-import { UnbanDesk } from '@/composites/modview/UnbanDesk'
-import { ViewerCard } from '@/composites/modview/ViewerCard'
+import { ModViewSidebar } from '@/composites/modview/layout/ModViewSidebar'
+import { SanctionsDrawer } from '@/composites/modview/sanctions/SanctionsDrawer'
+import { StreamWindow } from '@/composites/modview/stream/StreamWindow'
+import { UnbanDesk } from '@/composites/modview/unban/UnbanDesk'
+import { ViewerCard } from '@/composites/modview/viewer/ViewerCard'
 import { ModWorkspace } from '@/composites/modview/workspace/ModWorkspace'
-import { useLiveFocus } from '@/core/hooks/data/lives/useLiveFocus'
+import { useLiveFocus } from '@/core/hooks/data/lives/chat/useLiveFocus'
 import { SplitHandle } from '@/composites/modview/workspace/SplitHandle'
 import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
 import { useSideWidth } from '@/core/hooks/interaction/layout/rail/useSideWidth'
 import { useBareShell } from '@/core/hooks/interaction/layout/useBareShell'
 import { useModPreferenceProfile } from '@/core/hooks/interaction/state/moderation/useModPreferences'
 import { useModLayout } from '@/core/hooks/interaction/layout/useModLayout'
-import { recentChatters } from '@/core/lib/modview/compose'
+import { recentChatters } from '@/core/lib/modview/chat/compose'
 import { useModViewActions } from '@/core/hooks/interaction/state/moderation/useModViewActions'
 import { useSuggestions } from '@/core/hooks/interaction/state/moderation/useSuggestions'
 import { useWatchlist } from '@/core/hooks/interaction/state/moderation/useWatchlist'
-import type { PanelMemory } from '@/core/lib/modview/commands'
-import { colourLookup } from '@/core/lib/modview/chatterColours'
+import type { PanelMemory } from '@/core/lib/modview/chat/commands'
+import { colourLookup } from '@/core/lib/modview/chat/chatterColours'
 import { windowsOf } from '@/core/lib/modview/gate'
 import { actsOn, sanctionsOn } from '@/core/lib/modview/viewer'
 import { profileOfPermissions } from '@/core/lib/modview/profile'
-import type { Suggestion } from '@/core/lib/modview/suggest'
+import type { Suggestion } from '@/core/lib/modview/moderation/suggest'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import { LIVE_PAGE_COPY } from '@/declarations/lives/copy'
 import { MODVIEW_COPY } from '@/declarations/modview/copy'
 import { MODVIEW_WORKSPACE_COPY } from '@/declarations/modview/workspace'
-import { MODVIEW_WATCH_COPY } from '@/declarations/modview/watch'
-import { roleOf } from '@/declarations/modview/roles'
+import { MODVIEW_WATCH_COPY } from '@/declarations/modview/settings/watch'
+import { roleOf } from '@/declarations/modview/settings/roles'
 import { MODVIEW_WINDOWS } from '@/declarations/modview/registries'
-import type { ModViewProfileName } from '@/declarations/modview/profiles'
-import type { IconName } from '@/declarations/ui/icons'
+import type { ModViewProfileName } from '@/declarations/modview/settings/profiles'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_FRAME, MODVIEW_SPOTLIGHT, MODVIEW_WORKSPACE } from '@/declarations/ui/variants'
-import type { LivePerson, ModViewCreator } from '@/types/lives'
-import type {
-  ActContext,
-  ModViewDriver,
-  ModAct,
-  ModViewIntent,
-  ModViewWindow,
-} from '@/types/modview'
-import type { SanctionPanelView } from '@/types/sanctions'
+import type { LivePerson, ModViewCreator } from '@/types/live/lives'
+import type { ActContext, ModViewDriver, ModViewIntent, ModViewWindow } from '@/types/live/modview'
+import type { ModAct } from '@/types/live/actions'
+import type { SanctionPanelView } from '@/types/live/sanctions'
 import { cn } from '@/utils/classnames'
-import { LivePlatforms } from '@/utils/constants/lives'
-import { SanctionKinds } from '@/utils/constants/moderation'
-import { twitchViewerCardUrl } from '@/utils/format/modview'
-import { Permissions } from '@/utils/constants/permissions'
-import type { PermissionName } from '@/utils/constants/permissions'
+import { LivePlatforms } from '@/utils/constants/live/lives'
+import { SanctionKinds } from '@/utils/constants/live/moderation'
+import { twitchViewerCardUrl } from '@/utils/format/domains/modview'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
-// Room the viewer card takes in the right column, wide enough for its tabs and its messages
+// Viewer card room in right column
 const CARD_MIN_WIDTH = 384
 
-// Time the card takes to grow or shrink, as its width transition
+// Card time to grow or shrink
 const CARD_TRANSITION_MS = 300
 
 // Panel measure a gesture carries out
@@ -77,7 +72,7 @@ const SUGGESTED_KIND: Partial<Record<ModViewIntent['kind'], string>> = {
 }
 
 /**
- * What a real live adds to the Mod View: history, team, Inspect Mod, Focus
+ * Real live adds to Mod View
  * @typedef {Object} ModViewLiveTools
  * @property {string} id - Live identifier
  * @property {string} viewerId - Signed-in member
@@ -85,7 +80,7 @@ const SUGGESTED_KIND: Partial<Record<ModViewIntent['kind'], string>> = {
  * @property {string[]} focusable - Members the viewer may follow
  * @property {string[]} coordinatorIds - Members coordinating right now
  * @property {boolean} [canEnd] - Viewer may close the live
- * @property {PanelMemory} initialMemory - Rungs already applied to the creator's viewers
+ * @property {PanelMemory} initialMemory - Rungs already applied to viewers
  */
 
 export interface ModViewLiveTools {
@@ -96,22 +91,22 @@ export interface ModViewLiveTools {
   coordinatorIds: string[]
   // Viewer may close the live
   canEnd?: boolean
-  // Junior seat, locks say nothing
+  // Junior seat
   isJunior?: boolean
   initialMemory: PanelMemory
 }
 
 export interface ModViewProps {
   driver: ModViewDriver
-  // Everything shown, nothing playable: no live on air
+  // Everything shown
   watchOnly?: boolean
   permissions: PermissionName[]
   panel: SanctionPanelView | null
   levelName: string | null
   levelIcon?: IconName | null
-  // Inside a course: no bar, sanctions folded away
+  // Inside course no bar
   embedded?: boolean
-  // Shown off on a page: no bar
+  // Page shows no bar
   showcase?: boolean
   // Windows kept
   only?: ModViewWindow[]
@@ -119,7 +114,7 @@ export interface ModViewProps {
   live?: ModViewLiveTools
   // Other creator workspaces
   creators?: ModViewCreator[]
-  // Seat the arrangement is made for, read from the permissions when absent
+  // Seat the arrangement is made for
   profile?: ModViewProfileName
   // Brings the live instructions back
   onReread?: (() => void) | null
@@ -163,7 +158,7 @@ export const ModView = ({
   const [inspected, setInspected] = useState<string | null>(null)
   const [actInPlace, setActInPlace] = useState(false)
   const [isSettingsOpen, setSettingsOpen] = useState(false)
-  // Unban requests desk filling the stage, with the request opened first
+  // Unban requests desk filling the stage
   const [unbanDesk, setUnbanDesk] = useState<{ initialId: string | null } | null>(null)
   const focus = useLiveFocus(live?.id ?? null)
   useModPreferenceProfile(live?.id ?? null)
@@ -180,7 +175,7 @@ export const ModView = ({
   })
   const { gate, picked, setPicked, memory } = actions
   const watchlist = useWatchlist(state.messages)
-  // Speakers first, then the rest of the room
+  // Speakers first
   const candidates = useMemo(() => {
     const { moderators, vips, viewers } = state.community
     const all = [...recentChatters(state.messages), ...viewers, ...vips, ...moderators]
@@ -189,7 +184,7 @@ export const ModView = ({
   }, [state.messages, state.community])
   const { suggestions, dismiss } = useSuggestions(state, panel, memory, actions.acted)
 
-  // A sanction by hand counts on the rung the viewer's suggestion stood for
+  // Hand sanction counts on suggestion rung
   const act = (intent: ModViewIntent, context: ActContext = {}) => {
     const chatterId = 'chatterId' in intent ? intent.chatterId : null
     const kind = SUGGESTED_KIND[intent.kind]
@@ -212,19 +207,19 @@ export const ModView = ({
     )
   }
 
-  // Windows this platform and seat can open
+  // Windows this platform & seat can open
   const seat = profile ?? profileOfPermissions(permissions)
   const canInspect = permissions.includes(Permissions.LiveInspect)
   const canFocus = permissions.includes(Permissions.LiveFocus)
-  // Inspect Mod only opens on a real live, for the seats holding the right
+  // Inspect Mod only on real live
   const available = useMemo(
     () =>
       windowsOf(state.platform).filter(
         (id) =>
           (id !== 'inspect' || (live !== undefined && canInspect)) &&
-          // The audience is a sidebar glyph on the page
+          // Audience sidebar glyph on page
           (id !== 'community' || !isWorkspace) &&
-          // The queue is Twitch's, the watch list lives in the sanctions panel
+          // The queue is Twitch's
           (id !== 'automod' || !isWorkspace || state.platform === LivePlatforms.Twitch)
       ),
     [state.platform, live, canInspect, isWorkspace]
@@ -232,7 +227,7 @@ export const ModView = ({
   const model = useModLayout(seat, available)
   useBareShell(isWorkspace)
 
-  // Every seat sees the team, the gestures follow the rights
+  // Every seat sees the team
   const team: TeamTools | undefined = live
     ? {
         members: live.members.filter((member) => member.id !== live.viewerId),
@@ -253,14 +248,14 @@ export const ModView = ({
     : undefined
 
   const lit = (target: string) => spotlight === target
-  // Act target, in chat or not
+  // Act target
   const pickByAct = (act: ModAct) => {
     if (!act.target) return
     const found = actions.findChatter(act.target)
     if (found) return setPicked(found)
     if (!act.targetId) return
 
-    // Gone from the chat, rebuilt from the act
+    // Gone from the chat
     setPicked({
       id: act.targetId,
       login: act.target.toLowerCase(),
@@ -270,7 +265,7 @@ export const ModView = ({
     })
   }
 
-  // The panel line a suggestion stands for
+  // Panel line a suggestion stands for
   const useSuggestion = (suggestion: Suggestion) => {
     if (!suggestion.command) return
     actions.useLine(
@@ -366,14 +361,14 @@ export const ModView = ({
     }
   }
 
-  // The card grows from the column it replaces and shrinks back, so the chat never jumps
+  // Card grows from replaced column
   const [shownCard, setShownCard] = useState(picked)
   const [isCardGrown, setCardGrown] = useState(false)
   useEffect(() => {
     if (picked) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setShownCard(picked)
-      // One frame at the column's width, then the card takes its own
+      // One frame at the column's width
       const frame = requestAnimationFrame(() => requestAnimationFrame(() => setCardGrown(true)))
 
       return () => cancelAnimationFrame(frame)
@@ -389,7 +384,7 @@ export const ModView = ({
     ? state.messages.filter((message) => message.author.id === shownCard.id)
     : []
 
-  // One switch per window in the page options
+  // Page options switch per window
   const pageOptions: PageOption[] = [
     ...available.map((id) => ({
       id,
@@ -407,7 +402,7 @@ export const ModView = ({
     ...(onReread ? [{ id: 'reread', label: LIVE_PAGE_COPY.reread, onSelect: onReread }] : []),
   ]
 
-  // Legacy grid of the courses and showcases
+  // Legacy grid of the courses & showcases
   const shows = (id: ModViewWindow) =>
     windowsOf(state.platform).includes(id) && (!only || only.includes(id))
 
@@ -555,7 +550,7 @@ export const ModView = ({
                 ? {
                     requests: state.unbanRequests,
                     onClose: () => setUnbanDesk(null),
-                    // The glyph clicked again puts the desk away
+                    // Glyph clicked again puts desk away
                     onOpen: (requestId) =>
                       setUnbanDesk((current) =>
                         requestId === null && current ? null : { initialId: requestId }

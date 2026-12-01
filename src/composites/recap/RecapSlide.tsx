@@ -18,7 +18,7 @@ export interface RecapSlideProps {
  */
 
 export const RecapSlide = ({ chapter, onNavigate }: RecapSlideProps) => {
-  // Lines are written one after the other, each waits for the letters before it
+  // Lines written one after other
   const offsets = new Map<string, number>()
   let before = 0
   for (const group of chapter.groups) {
@@ -28,7 +28,7 @@ export const RecapSlide = ({ chapter, onNavigate }: RecapSlideProps) => {
     }
   }
 
-  // One list under Memora's line, one bullet per sentence
+  // One list under Memora's line
   return (
     <div className={RECAP_STYLES.slide}>
       {chapter.groups.map((group) => {

@@ -1,14 +1,14 @@
-import type { CalendarEntry } from '@/types/calendar'
+import type { CalendarEntry } from '@/types/organisation/calendar'
 
 /**
- * Stretch of a period inside one row of the grid
+ * Stretch of period in grid row
  * @typedef {Object} PeriodRun
  * @property {CalendarEntry} entry - Period
  * @property {number} row - Index of the row
- * @property {number} from - First column, from zero
+ * @property {number} from - First column
  * @property {number} to - Last column
- * @property {boolean} opens - The period starts on the first day of the run
- * @property {boolean} closes - The period ends on the last day of the run
+ * @property {boolean} opens - Period starts on first run day
+ * @property {boolean} closes - Period ends on last run day
  */
 
 export interface PeriodRun {
@@ -21,12 +21,12 @@ export interface PeriodRun {
 }
 
 /**
- * Cut every period into the runs it makes in each row of the grid
+ * Cut periods into grid row runs
  * @param {string[][]} rows - Day keys of each row
  * @param {(dayKey: string) => CalendarEntry[]} periodsOn - Periods running under a day
  * @param {(entry: CalendarEntry) => string} firstDay - First ISO day of a period
  * @param {(entry: CalendarEntry) => string} lastDay - Last ISO day of a period
- * @return {PeriodRun[]} - Runs, in reading order
+ * @return {PeriodRun[]} - Runs
  */
 
 export const periodRuns = (

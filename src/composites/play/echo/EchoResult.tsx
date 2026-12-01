@@ -4,7 +4,7 @@ import { ECHO_BOARD_COPY, fillPlayMessage } from '@/declarations/play'
 import { ECHO_BOARD } from '@/declarations/ui/variants'
 
 /**
- * Best score first on a podium under confetti
+ * Best score podium confetti
  * @param {Object} props - Result
  * @param {EchoFace[]} props.seats - Players
  * @return {JSX.Element}

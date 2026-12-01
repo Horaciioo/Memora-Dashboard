@@ -1,14 +1,14 @@
 /**
- * Seyès exam sheet of the Baccalauréat hub, card and tile
+ * Baccalauréat hub exam sheet
  * @type {object}
  */
 
 export const BAC_BANNER = {
-  // Big ruling, small rulings inside, red margin
+  // Big ruling
   ruling: 32,
   margin: 150,
   categories: ['Pays', 'Animal', 'Prénom', 'Métier', 'Fruit'],
-  // Rows of the round, one letter each
+  // Rows of the round
   rows: [
     { letter: 'B', y: 224, words: ['Belgique', 'Baleine', 'Bastien', 'Boulanger', 'Banane'] },
     { letter: 'M', y: 736, words: ['Maroc', 'Mouton', 'Margot', 'Médecin', 'Mangue'] },
@@ -18,7 +18,7 @@ export const BAC_BANNER = {
   header: 128,
   columnStart: 230,
   columnStep: 270,
-  // Seconds of one sheet, and the pen speed per word
+  // Seconds of one sheet
   cycle: 22,
   write: 0.9,
   card: {

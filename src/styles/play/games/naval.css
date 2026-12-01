@@ -1,0 +1,293 @@
+/* Naval night sea horizon glow */
+.play-room:has(.play-sea) {
+  background:
+    radial-gradient(
+      70rem 26rem at 50% 108%,
+      color-mix(in srgb, var(--play-naval-hit) 26%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(180deg, var(--play-naval-night) 0%, var(--play-naval-deep) 100%);
+}
+
+.play-room:has(.play-sea)::before,
+.play-room:has(.play-sea) .play-floor {
+  display: none;
+}
+
+/* Tilted canvas sea */
+.naval-ocean {
+  perspective: var(--eye);
+}
+
+.naval-ocean-canvas {
+  transform: rotateX(var(--tilt));
+  transform-origin: 50% 50%;
+  box-shadow:
+    0 0 0 0.18rem rgb(255 255 255 / 0.08),
+    0 1.6rem 3rem rgb(0 0 0 / 0.5);
+  transition: filter 0.3s ease;
+}
+
+/* Off-turn sea goes grey */
+.naval-ocean-dim .naval-ocean-canvas {
+  filter: grayscale(0.7) brightness(0.75);
+}
+
+.naval-callout {
+  animation: naval-callout 1.6s ease-out forwards;
+}
+
+/* Clock bar empties */
+.naval-clock-fill {
+  transform-origin: left;
+  transform: scaleX(var(--left));
+  transition: transform 0.25s linear;
+}
+
+.naval-chip-turn {
+  box-shadow: 0 0 0 0.13rem var(--play-naval-glow);
+}
+
+.naval-chip-hit {
+  animation: naval-chip-hit 0.6s ease-out;
+}
+
+.naval-draw {
+  animation: naval-draw 0.55s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.naval-dock-ship {
+  touch-action: none;
+}
+
+/* Turn call slides in on change */
+.naval-call {
+  animation: naval-call 0.4s ease-out;
+}
+
+/* Melee sea fades in */
+.naval-sea-in {
+  animation: naval-fade 0.35s ease-out;
+}
+
+/* Result light brightens on win */
+.naval-result-glow {
+  animation: naval-fade 1.4s ease-out both;
+}
+
+.naval-result-win {
+  background: radial-gradient(ellipse at 50% 20%, rgb(255 226 150 / 0.28), transparent 65%);
+}
+
+.naval-result-lose {
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.2));
+}
+
+@keyframes naval-fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes naval-call {
+  0% {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes naval-callout {
+  0% {
+    opacity: 0;
+    transform: translateY(0.8rem) scale(0.85);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1.05);
+  }
+  25% {
+    transform: scale(1);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-0.6rem);
+  }
+}
+
+@keyframes naval-draw {
+  0% {
+    opacity: 0;
+    transform: translateY(0.9rem) rotate(-4deg) scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes naval-chip-hit {
+  0% {
+    background: rgb(255 59 59 / 0.55);
+  }
+  100% {
+    background: var(--play-naval-panel);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .naval-callout,
+  .naval-call,
+  .naval-sea-in,
+  .naval-result-glow,
+  .naval-draw,
+  .naval-chip-hit {
+    animation: none;
+  }
+}
+
+/* Vote cards in sequence */
+.naval-vote-first {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: naval-vote-shot 2.4s ease-in infinite;
+}
+
+.naval-vote-again {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: naval-vote-shot 2.4s ease-in 1s infinite;
+}
+
+.naval-vote-pass {
+  animation: naval-vote-slide 2.4s ease-in-out 1s infinite;
+}
+
+.naval-vote-pulse {
+  animation: naval-vote-slide 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes naval-vote-shot {
+  0% {
+    scale: 2.4;
+    opacity: 0;
+  }
+  18%,
+  70% {
+    scale: 1;
+    opacity: 1;
+  }
+  100% {
+    scale: 1;
+    opacity: 0;
+  }
+}
+
+@keyframes naval-vote-slide {
+  0% {
+    opacity: 0.4;
+    translate: -3px 0;
+  }
+  100% {
+    opacity: 1;
+    translate: 3px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .naval-vote-first,
+  .naval-vote-again,
+  .naval-vote-pass,
+  .naval-vote-pulse {
+    animation: none;
+  }
+}
+
+/* Naval loader ship rocks */
+.play-scene-ship {
+  transform-origin: 80px 82px;
+  animation: play-scene-ship 2.6s ease-in-out infinite;
+}
+
+.play-scene-wave {
+  animation: play-scene-wave 3.2s linear infinite;
+}
+
+.play-scene-wave-front {
+  animation-duration: 2.2s;
+  animation-direction: reverse;
+}
+
+@keyframes play-scene-ship {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+
+@keyframes play-scene-wave {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play-scene-ship,
+  .play-scene-wave {
+    animation: none;
+  }
+}
+
+/* Chart sweep with blinking ships */
+.naval-sonar-sweep {
+  animation: naval-sonar-turn 3.6s linear infinite;
+}
+
+.naval-sonar-blip {
+  animation: naval-sonar-blip 3.6s ease-out infinite;
+  opacity: 0;
+}
+
+@keyframes naval-sonar-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes naval-sonar-blip {
+  0%,
+  8% {
+    opacity: 1;
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .naval-sonar-sweep {
+    animation: none;
+  }
+
+  .naval-sonar-blip {
+    animation: none;
+    opacity: 0.8;
+  }
+}

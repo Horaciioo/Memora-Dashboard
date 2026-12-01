@@ -4,7 +4,7 @@ import { fillPlayMessage, SUSPENS_BOARD_COPY } from '@/declarations/play'
 import { SUSPENS_BOARD } from '@/declarations/ui/variants'
 
 /**
- * How the round ended, the word and what it paid the setter
+ * How the round ended
  * @param {Object} props - Banner
  * @param {NonNullable<SuspensBoardView['reveal']>} props.reveal - Round result
  * @param {SuspensFace[]} props.seats - Players

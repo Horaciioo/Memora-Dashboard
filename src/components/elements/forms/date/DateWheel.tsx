@@ -5,7 +5,7 @@ import { PICKER_COPY } from '@/declarations/ui/copy'
 import { DATE_LOCALE } from '@/declarations/ui/dates'
 import { DATE_WHEEL } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { toDayKey } from '@/utils/format/calendar'
+import { toDayKey } from '@/utils/format/domains/calendar'
 
 interface WheelItem {
   value: number
@@ -20,8 +20,8 @@ interface WheelColumnProps {
 }
 
 /**
- * One scrolling column that snaps its centre row
- * @param {WheelColumnProps} props - Rows and selection
+ * Scrolling column snapping its centre row
+ * @param {WheelColumnProps} props - Rows & selection
  * @return {JSX.Element}
  */
 
@@ -31,14 +31,14 @@ export const WheelColumn = ({ items, value, label, onSelect }: WheelColumnProps)
 
   const rowHeight = () => columnRef.current?.querySelector('[role="option"]')?.clientHeight ?? 0
 
-  // Land the current value on the centre row
+  // Current value lands on centre row
   useEffect(() => {
     const column = columnRef.current
     const index = items.findIndex((item) => item.value === value)
     if (column && index >= 0) column.scrollTop = index * rowHeight()
   }, [items, value])
 
-  // Read the centre row once the scroll settles
+  // Centre row read after scroll settles
   const settle = () => {
     window.clearTimeout(timerRef.current)
     timerRef.current = window.setTimeout(() => {
@@ -79,13 +79,13 @@ export interface DateWheelProps {
   // ISO day
   value: string
   onChange: (day: string) => void
-  // Month and year only
+  // Month & year only
   period?: boolean
 }
 
 /**
- * iOS-style day, month and year wheels
- * @param {DateWheelProps} props - ISO day and handler
+ * iOS-style day
+ * @param {DateWheelProps} props - ISO day & handler
  * @return {JSX.Element}
  */
 
@@ -123,7 +123,7 @@ export const DateWheel = ({ value, onChange, period }: DateWheelProps) => {
     [lastDay]
   )
 
-  // A shorter month pulls the day back
+  // Shorter month pulls the day back
   const write = (next: { year?: number; month?: number; day?: number }) => {
     const nextYear = next.year ?? year
     const nextMonth = next.month ?? month

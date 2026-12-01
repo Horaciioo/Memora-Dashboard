@@ -3,7 +3,7 @@ import type { GolfBallMotion, GolfShotResult } from '@/core/lib/play/golf/types'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Stroke still rolling, as stored
+ * Stroke still rolling
  * @typedef {Object} GolfRunningShot
  */
 
@@ -14,11 +14,11 @@ export interface GolfRunningShot {
 }
 
 /**
- * Spot and speed of a ball on its running track
+ * Spot & speed of ball
  * @param {GolfRunningShot} shot - Stroke
  * @param {string} id - Ball
  * @param {number} at - Server ms
- * @return {{ x: number, z: number, motion: GolfBallMotion } | null} - State, none once stopped
+ * @return {{ x: number, z: number, motion: GolfBallMotion } | null} - State
  */
 
 export const motionAt = (
@@ -32,7 +32,7 @@ export const motionAt = (
   const frame = (at - shot.at) / shot.track.frameMs
   if (frame < 0 || frame >= last) return null
 
-  // Central difference, one frame each side
+  // Central difference
   const spot = pathAt(path, frame)
   const before = Math.max(0, frame - 1)
   const after = Math.min(last, frame + 1)
@@ -54,7 +54,7 @@ export const motionAt = (
 
 /**
  * Latest running stroke carrying a ball
- * @param {T[]} shots - Strokes, newest first
+ * @param {T[]} shots - Strokes
  * @param {string} id - Ball
  * @return {T | undefined} - Stroke
  */

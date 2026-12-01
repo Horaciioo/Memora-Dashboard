@@ -4,7 +4,7 @@ import { DISCORD_WEBHOOK } from '@/declarations/access/discord'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Wrap a raw public key in the DER header an Ed25519 verifier expects
+ * Wrap public key in DER header
  * @param {string} publicKey - Hex encoded public key
  * @return {crypto.KeyObject} - Key object
  */
@@ -20,13 +20,13 @@ const toKeyObject = (publicKey: string): crypto.KeyObject =>
   })
 
 /**
- * Check that a payload really comes from Discord and is not a replay
+ * Check payload from Discord not replay
  * @param {Object} input - Received request
  * @param {string} input.body - Raw body
  * @param {string | null} input.signature - Ed25519 signature header
  * @param {string | null} input.timestamp - Timestamp header
  * @param {string | null} input.publicKey - Application public key
- * @return {boolean} - Payload is authentic and fresh
+ * @return {boolean} - Payload is authentic & fresh
  */
 
 export const isSignedByDiscord = ({

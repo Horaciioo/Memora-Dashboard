@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url'
 
 import { defineConfig } from 'vite'
 
-// Service worker bundle, served from public/
+// Service worker bundle
 export default defineConfig({
   resolve: { tsconfigPaths: true },
   publicDir: false,

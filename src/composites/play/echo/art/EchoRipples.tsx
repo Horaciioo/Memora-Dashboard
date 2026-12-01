@@ -13,7 +13,7 @@ interface Ripple {
 }
 
 /**
- * Sound rings born under the pointer as it walks the hub
+ * Sound rings under pointer
  * @return {JSX.Element}
  */
 
@@ -21,7 +21,7 @@ export const EchoRipples = () => {
   const [ripples, setRipples] = useState<Ripple[]>([])
   const last = useRef({ x: 0, y: 0, id: 0 })
 
-  // Pointer walk, quiet under reduced motion
+  // Pointer walk
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const { step, life, max } = ECHO_BANNER.ripple

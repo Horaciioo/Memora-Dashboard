@@ -5,14 +5,14 @@ import { EXERCISE_STYLES } from '@/declarations/ui/variants'
 
 export interface ExerciseBriefProps {
   question: ResolvedQuestion
-  // Button closing the brief, absent once the exercise moved on
+  // Button closing the brief
   actionLabel: string | null
   isActionDisabled?: boolean
   onAction: () => void
 }
 
 /**
- * What to say and what to dig, always in sight, then the way into the exercise
+ * What to say & what to dig
  * @param {ExerciseBriefProps} props - Component props
  * @return {JSX.Element}
  */

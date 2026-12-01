@@ -1,16 +1,16 @@
 import 'server-only'
 import { myTrainings, resolveOwnJunior } from '@/core/services/academy/AcademyService'
 import { parkourStandings } from '@/core/services/academy/parkour/ParkourService'
-import { REVIEW_DUE_PHASES, reviewStageOf } from '@/core/lib/academy/parkour'
+import { REVIEW_DUE_PHASES, reviewStageOf } from '@/core/lib/academy/journey/parkour'
 import { ROUTES } from '@/declarations/navigation'
 import { PERSONAL_TASK_COPY } from '@/declarations/personal/copy'
-import type { IconName } from '@/declarations/ui/icons'
-import type { HomeTask } from '@/types/personal'
-import { AcademyStages } from '@/utils/constants/hierarchy'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { HomeTask } from '@/types/people/personal'
+import { AcademyStages } from '@/utils/constants/training/academy'
 import { fileTab } from '@/core/services/personal/TaskInboxService/shared'
 
 /**
- * Build a parkour task on a junior's file
+ * Build parkour task on junior file
  * @param {Object} input - Task input
  * @param {string} input.key - Stable identifier
  * @param {HomeTask['kind']} input.kind - Where it comes from
@@ -80,7 +80,7 @@ export const reviewTasks = async (referentId: string): Promise<HomeTask[]> => {
 }
 
 /**
- * Read the mandatory trainings a junior still has to finish
+ * Read mandatory junior trainings
  * @param {string} accountId - Signed-in junior
  * @return {Promise<HomeTask[]>} - Training tasks
  */

@@ -1,5 +1,5 @@
 /**
- * Buttons of the gestures Memora does in the member's place
+ * Buttons for gestures Memora does
  * @type {Record<string, string>}
  */
 

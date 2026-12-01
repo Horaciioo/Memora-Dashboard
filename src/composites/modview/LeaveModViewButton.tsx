@@ -10,7 +10,7 @@ import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { MODVIEW_COPY } from '@/declarations/modview/copy'
 import { ROUTES } from '@/declarations/navigation'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_SIDEBAR } from '@/declarations/ui/variants'
 
 export interface LeaveModViewButtonProps {
@@ -18,7 +18,7 @@ export interface LeaveModViewButtonProps {
 }
 
 /**
- * Exit glyph asking whether the member stops moderating before leaving
+ * Exit glyph before stop moderating
  * @param {string} liveId - Live left
  * @return {JSX.Element}
  */
@@ -29,7 +29,7 @@ export const LeaveModViewButton = ({ liveId }: LeaveModViewButtonProps) => {
   const router = useRouter()
   const ExitIcon = ICONS.signOut
 
-  // Leave, still moderating
+  // Leave
   const leave = () => router.push(ROUTES.dashboard)
 
   // Stop moderating then leave

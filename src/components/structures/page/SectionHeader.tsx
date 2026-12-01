@@ -9,7 +9,7 @@ export interface SectionHeaderProps {
 }
 
 /**
- * Section title with an optional right-aligned action
+ * Section title with right action
  * @param {string} [title] - Section title
  * @param {ReactNode} [action] - Control rendered on the right
  * @return {JSX.Element}

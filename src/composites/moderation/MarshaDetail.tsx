@@ -1,10 +1,10 @@
 'use client'
 
 import { Button } from '@/components/elements/actions/Button'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { MARSHA_COPY } from '@/declarations/marsha/copy'
 import type { MarshaCommand } from '@/declarations/marsha/commands'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MARSHA_GUIDE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -32,7 +32,7 @@ const syntaxOf = (command: MarshaCommand): string =>
   ].join(' ')
 
 /**
- * Example as it looks once typed in Discord: the command
+ * Command as typed in Discord
  * @param {string} example - Text of the example
  * @return {JSX.Element}
  */
@@ -60,9 +60,8 @@ const TypedLine = ({ example }: { example: string }) => {
 }
 
 /**
- * Everything about one command: what it does, how it is written, what each part takes, what
- * it looks like typed, and what to know before using it
- * @param {MarshaDetailProps} props - Command, viewer and the copy handler
+ * One command what & how
+ * @param {MarshaDetailProps} props - Command
  * @return {JSX.Element}
  */
 
@@ -72,7 +71,7 @@ export const MarshaDetail = ({ command, viewer, onCopy }: MarshaDetailProps) => 
   const notes = command.presence ? [MARSHA_COPY.presence, ...command.notes] : command.notes
 
   return (
-    // The key restarts the entrance each time another command is picked
+    // Key restarts entrance per command
     <article key={command.key} className={MARSHA_GUIDE.detail}>
       <div className={MARSHA_GUIDE.detailHead}>
         <h2 className={MARSHA_GUIDE.detailName}>{command.name}</h2>

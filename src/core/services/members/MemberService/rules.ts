@@ -4,12 +4,12 @@ import { conflict, forbidden } from '@/core/lib/errors'
 import { readList, readText } from '@/core/lib/forms/values'
 import { MEMBER_COPY } from '@/declarations/members/copy'
 import { LEGACY_FUNCTION_OF } from '@/declarations/reference/fixed'
-import type { FormValues } from '@/types/forms'
-import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/hierarchy'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
+import type { FormValues } from '@/types/content/forms'
+import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 
 /**
- * Reject a division move the viewer is not allowed to make
+ * Reject division move not allowed
  * @param {FormValues} values - Parsed body
  * @param {boolean} isAdmin - Viewer sits at admin level
  * @param {string | null} [current] - Division the member already sits in
@@ -23,7 +23,7 @@ export const assertDivisionAssignable = async (
 ): Promise<void> => {
   const divisionId = readText(values, 'divisionId')
 
-  // Leaving a member where they already are is never a move
+  // Leaving member is no move
   if (isAdmin || !divisionId || divisionId === current) return
 
   const division = await prisma.division.findUnique({
@@ -34,7 +34,7 @@ export const assertDivisionAssignable = async (
   if (!division?.leadAssignable) throw forbidden()
 }
 
-// Levels below a Responsable, the only ones a Responsable sees and hands out
+// Levels below a Responsable
 export const BELOW_LEAD_ROLES: MemberRoleName[] = [MemberRoles.Moderateur, MemberRoles.Junior]
 
 // Functions only an Admin hands out
@@ -57,7 +57,7 @@ export interface RoleActor {
 }
 
 /**
- * Reject a role or a Junior Responsable function beyond what the viewer may hand out
+ * Reject role beyond viewer hand out
  * @param {FormValues} values - Parsed body
  * @param {RoleActor} actor - Who edits
  * @param {string} [currentId] - Member being edited
@@ -78,7 +78,7 @@ export const assertMemberAssignable = async (
       })
     : null
 
-  // A Responsable never touches a peer or a superior
+  // Responsable never touches peers or superiors
   if (current && !BELOW_LEAD_ROLES.includes(current.role)) throw forbidden()
 
   const role = (readText(values, 'role') ?? MemberRoles.Moderateur) as MemberRoleName
@@ -95,14 +95,14 @@ export const assertMemberAssignable = async (
     ...readList(values, 'secondaryFunctionIds'),
   ].filter((id) => legacyIds.has(id))
 
-  // Neither a new one nor a removed one
+  // Neither new nor removed one
   const added = asked.some((id) => !held.has(id))
   const removed = [...held].some((id) => legacyIds.has(id) && !asked.includes(id))
   if (added || removed) throw forbidden()
 }
 
 /**
- * Refuse an identifier another file already holds
+ * Refuse identifier another file holds
  * @param {string} discordId - Identifier to give
  * @param {string} [currentId] - File being edited
  * @return {Promise<void>} - Throws when taken
@@ -118,7 +118,7 @@ export const assertIdentifierFree = async (
   })
   if (!holder || holder.id === currentId) return
 
-  // A departed file keeps its identifier until it is deleted
+  // Departed file keeps identifier until deleted
   throw conflict(
     GONE_MEMBER_STATUSES.includes(holder.status)
       ? MEMBER_COPY.identifierHeldByGone

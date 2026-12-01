@@ -11,11 +11,11 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { GUIDE_BEACONS } from '@/declarations/academy/guides'
-import { BEACON_ATTRIBUTE } from '@/declarations/ui/beacons'
+import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 
 export interface LaunchPimButtonProps {
   sessionId: string
-  // The campaign feeding the promotion still runs
+  // Campaign feeding promotion still runs
   awaitingRecruitment?: boolean
 }
 
@@ -31,7 +31,7 @@ export const LaunchPimButton = ({ sessionId, awaitingRecruitment }: LaunchPimBut
   const [confirming, setConfirming] = useState(false)
   const { isSaving, run } = useMutation()
 
-  // Greyed, and says why
+  // Greyed
   if (awaitingRecruitment) {
     return (
       <Tip label={ACADEMY_COPY.launchAwaitingRecruitment}>

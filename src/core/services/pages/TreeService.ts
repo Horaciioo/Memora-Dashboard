@@ -3,19 +3,19 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { forbidden, invalidInput } from '@/core/lib/errors'
 import type { PageViewer } from '@/core/lib/pages'
-import { requirePage } from '@/core/services/pages/AccessService'
-import { requireCategory } from '@/core/services/pages/CategoryService'
+import { requirePage } from '@/core/services/pages/access/AccessService'
+import { requireCategory } from '@/core/services/pages/access/CategoryService'
 import { journalPage } from '@/core/services/pages/journal'
 import { SUMMARY_SELECT, loadChain, toSummary } from '@/core/services/pages/lookups'
 import { PAGE_DOCUMENT_COPY } from '@/declarations/pages/copy'
-import type { PageSummary } from '@/types/pages'
+import type { PageSummary } from '@/types/content/pages'
 
 /**
- * Move a page under another, or to the root, at a position
+ * Move a page under another
  * @param {string} pageId - Page moved
  * @param {PageViewer} viewer - Member moving
  * @param {Object} input - Destination
- * @param {unknown} input.parentId - New parent, null for the root
+ * @param {unknown} input.parentId - New parent
  * @param {unknown} [input.categoryId] - Category of a root page
  * @param {unknown} input.position - Index among the new siblings
  * @return {Promise<PageSummary>} - Moved page
@@ -32,7 +32,7 @@ export const movePage = async (
     select: { ownerId: true },
   })
 
-  // The destination takes writes from the mover
+  // Destination takes writes from mover
   const parentId = input.parentId
     ? (await requirePage(input.parentId, viewer, 'write')).page.id
     : null
@@ -40,7 +40,7 @@ export const movePage = async (
     throw invalidInput([{ field: 'parentId', message: PAGE_DOCUMENT_COPY.moveLoop }])
   }
 
-  // A category holds root pages of its owner
+  // Category holds root pages of owner
   const categoryId =
     !parentId && input.categoryId ? (await requireCategory(input.categoryId, viewer)).id : null
   if (categoryId && owner.ownerId !== viewer.id) throw forbidden()

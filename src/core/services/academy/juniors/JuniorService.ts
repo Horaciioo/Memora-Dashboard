@@ -8,21 +8,22 @@ import { resolveBoth } from '@/core/services/academy/parkour/phases'
 import { toPerson } from '@/core/services/work/shared'
 import { countCleared } from '@/core/lib/curriculum/progress'
 import { courseByKey } from '@/declarations/academy/curriculum'
-import type { JuniorTraining, JuniorView, SessionSummary } from '@/types/academy'
-import type { FormValues } from '@/types/forms'
-import { AcademyJuniorStatuses, TrainingStatuses } from '@/utils/constants/hierarchy'
+import type { JuniorTraining, JuniorView, SessionSummary } from '@/types/training/academy'
+import type { FormValues } from '@/types/content/forms'
+import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
+import { TrainingStatuses } from '@/utils/constants/training/courses'
 import type {
   AcademyStageName,
   AcademyJuniorStatusName,
   ReviewStatusName,
-} from '@/utils/constants/hierarchy'
+} from '@/utils/constants/access/hierarchy'
 import { holdTrainingFunction } from '@/core/services/academy/AdmissionService'
 import { handOverJunior } from '@/core/services/academy/juniors/referentHandover'
 import { juniorInScope, sessionInScope, sessionTrainings } from '@/core/services/academy/lookups'
 import { SESSION_SHAPE, sessionNumbers, toSummary } from '@/core/services/academy/sessionView'
 
 /**
- * Shape one junior row with its progression
+ * Shape junior row with progression
  * @param {object} row - Junior row
  * @param {object[]} trainings - Trainings of the programme
  * @return {JuniorView} - Junior view
@@ -110,7 +111,7 @@ const toJunior = (
   }
 }
 
-// Everything a junior row needs to become a view
+// Everything junior row needs for view
 const JUNIOR_SHAPE = {
   account: { include: { trainingRecords: { include: { validator: true } } } },
   referent: true,
@@ -145,7 +146,7 @@ export const listJuniors = async (
   return rows.map((row) =>
     toJunior(
       row,
-      // Each junior keeps only the trainings open to their own dispositif
+      // Each junior keeps own dispositif trainings
       trainings.filter(
         (training) => training.dispositifId === null || training.dispositifId === row.dispositifId
       ),
@@ -155,7 +156,7 @@ export const listJuniors = async (
 }
 
 /**
- * Turn parsed values into a junior payload
+ * Parsed values as junior payload
  * @param {FormValues} values - Parsed body
  * @return {object} - Database payload
  */
@@ -194,7 +195,7 @@ export const createJunior = async (
 }
 
 /**
- * Read only what a self-read authorisation check needs
+ * Read self-read authorisation needs
  * @param {string} id - Junior identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<{ accountId: string }>} - Owning account
@@ -247,7 +248,7 @@ export const updateJunior = async (
 }
 
 /**
- * Take a junior out of a session
+ * Take junior out of session
  * @param {string} id - Junior identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<JuniorView[]>} - Juniors
@@ -262,7 +263,7 @@ export const removeJunior = async (id: string, scope: AcademyScope): Promise<Jun
 }
 
 /**
- * Validate or revoke one training of a junior
+ * Validate or revoke junior training
  * @param {string} juniorId - Junior identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @param {string} trainingId - Training identifier
@@ -280,7 +281,7 @@ export const setTrainingRecord = async (
 ): Promise<JuniorView[]> => {
   const junior = await juniorInScope(juniorId, scope)
 
-  // A clearance moves the record to done
+  // Clearance moves record to done
   const status = validated ? TrainingStatuses.Done : TrainingStatuses.InProgress
 
   await prisma.trainingRecord.upsert({
@@ -309,7 +310,7 @@ export const setTrainingRecord = async (
  * Read one junior on their own
  * @param {string} id - Junior identifier
  * @param {AcademyScope} scope - Visibility fragment
- * @return {Promise<{ junior: JuniorView, session: SessionSummary }>} - Junior and its session
+ * @return {Promise<{ junior: JuniorView, session: SessionSummary }>} - Junior & its session
  */
 
 export const readJunior = async (
@@ -333,7 +334,7 @@ export const readJunior = async (
 }
 
 /**
- * Resolve the FSI a signed-in junior acts on
+ * Resolve FSI junior acts on
  * @param {string} accountId - Signed-in member identifier
  * @return {Promise<{ id: string, sessionId: string, dispositifId: string, session: { functionId: string } } | null>} - Active FSI
  */
@@ -356,7 +357,7 @@ export const resolveOwnJunior = async (
 /**
  * Recruitment session a junior came from
  * @param {string} id - Junior identifier
- * @return {Promise<{ id: string, sessionId: string, sessionName: string } | null>} - Candidate, none when unlinked
+ * @return {Promise<{ id: string, sessionId: string, sessionName: string } | null>} - Candidate
  */
 
 export const juniorCandidate = async (

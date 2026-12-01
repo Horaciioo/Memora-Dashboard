@@ -25,11 +25,11 @@ const parseValue = (raw: string): unknown => {
   }
 }
 
-// Same JSON shape as the file value
+// Same JSON shape as file value
 const sameKind = (shipped: unknown, next: unknown): boolean =>
   Array.isArray(shipped) ? Array.isArray(next) : typeof shipped === typeof next
 
-// Bounds the reader declared, when it ran in this process
+// Bounds the reader declared
 const withinReader = (spec: ReaderSpec | undefined, next: unknown): boolean => {
   if (!spec) return true
   if (typeof next === 'number') {
@@ -94,7 +94,7 @@ const update: NexusHandler = async (context) => {
   const category = categoryOfContext(context)
   if (!isEditable(category)) throw forbidden(SYSTEM_COPY.notEditable)
 
-  // Key and value
+  // Key & value
   const raw = String(context.args.set)
   const comma = raw.indexOf(',')
   const key = comma === -1 ? raw : raw.slice(0, comma)

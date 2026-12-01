@@ -2,15 +2,15 @@
 
 import { useEffect, useRef } from 'react'
 
-import { ConcordatGlyph } from '@/composites/play/concordat/hud/ConcordatGlyph'
-import { useConcordatViewStore } from '@/core/store/play/concordatView'
+import { ConcordatGlyph } from '@/composites/play/concordat/hud/parts/ConcordatGlyph'
+import { useConcordatViewStore } from '@/core/store/play/games/concordatView'
 import { CONCORDAT_HUD } from '@/declarations/ui/variants'
 
-// Half of the ghost side in pixels, centres it on the pointer
+// Half ghost side px
 const HALF = 24
 
 /**
- * Pictogram of the armed tool, it follows the pointer until it is set down
+ * Pictogram of the armed tool
  * @return {JSX.Element | null}
  */
 

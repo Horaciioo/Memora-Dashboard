@@ -16,7 +16,7 @@ const axis = new Vector3()
 const turn = new Quaternion()
 
 /**
- * Turn a ball by the ground it covered
+ * Ball turned by ground
  * @param {Mesh} roller - Ball mesh
  * @param {RefObject<Vector3 | null>} last - Previous centre
  * @param {Vector3} now - Centre now

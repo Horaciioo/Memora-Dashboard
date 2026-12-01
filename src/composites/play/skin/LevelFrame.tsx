@@ -1,22 +1,22 @@
 import { useId } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { LaurelDefs } from '@/composites/play/skin/laurel/LaurelDefs'
 import { LaurelAura, LaurelFx } from '@/composites/play/skin/laurel/LaurelFx'
 import { LaurelLevel } from '@/composites/play/skin/laurel/LaurelLevel'
 import { LaurelSweep } from '@/composites/play/skin/laurel/LaurelSweep'
 import { LaurelWreath } from '@/composites/play/skin/laurel/LaurelWreath'
-import { laurelStageOf, swayOf } from '@/core/lib/play/laurel'
-import { skinOf } from '@/core/lib/play/skins'
-import { LAUREL } from '@/declarations/play/laurel'
+import { laurelStageOf, swayOf } from '@/core/lib/play/progress/laurel'
+import { skinOf } from '@/core/lib/play/visuals/skins'
+import { LAUREL } from '@/declarations/play/progress/laurel'
 import type { AvatarSize } from '@/declarations/ui/variants/surfaces'
 import { LEVEL_FRAME_VIEW } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Portrait pixels by size, the wreath grows around them
+// Portrait pixels by size
 const FACE_PX: Partial<Record<AvatarSize, number>> = { xs: 24, sm: 32, md: 40, lg: 64, xl: 96 }
 
-// Sizes wearing veins, light and level
+// Sizes wearing veins
 const RICH_SIZES: AvatarSize[] = ['lg', 'xl']
 
 export interface LevelFrameProps {
@@ -25,13 +25,13 @@ export interface LevelFrameProps {
   src: string | null
   size: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
   className?: string
-  // Keeps the height of the plain portrait, the wreath takes its width and spills only above and below
+  // Plain portrait height kept
   bleed?: boolean
 }
 
 /**
- * Portrait inside a laurel that grows with the level
- * @param {LevelFrameProps} props - Portrait and level
+ * Level laurel portrait
+ * @param {LevelFrameProps} props - Portrait & level
  * @return {JSX.Element}
  */
 

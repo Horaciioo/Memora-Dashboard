@@ -1,7 +1,7 @@
 import { NotificationItem } from '@/composites/notifications/NotificationItem'
 import { NOTIFICATION_SETTINGS } from '@/declarations/configurations/settings'
 import { NOTIFICATION_STYLES } from '@/declarations/ui/variants'
-import type { NotificationEntry } from '@/types/notifications'
+import type { NotificationEntry } from '@/types/content/notifications'
 
 export interface NotificationsListProps {
   entries: NotificationEntry[]
@@ -11,11 +11,11 @@ export interface NotificationsListProps {
 }
 
 /**
- * Stack of notifications separated by an inset rule
+ * Notification stack inset rule
  * @param {NotificationEntry[]} entries - Notifications
  * @param {(id: string) => void} onOpen - Called once a row is settled
  * @param {(id: string) => void} [onRemove] - Dismisses a row
- * @param {(id: string) => void} [onMarkUnread] - Turns an opened row back to unread
+ * @param {(id: string) => void} [onMarkUnread] - Turns an opened row unread
  * @return {JSX.Element}
  */
 

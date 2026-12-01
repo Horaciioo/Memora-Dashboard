@@ -23,18 +23,18 @@ import { isNavigationView } from '@/declarations/navigation'
 export async function switchView(view: string): Promise<void> {
   const { session } = await requireUser()
 
-  // A view outside what the level unlocks is never written
+  // View outside level unlocks not written
   if (!isNavigationView(view) || !reachableViews(session).includes(view)) throw forbidden()
 
   await writeNavigationView(view)
 
-  // A lower view needs a creator to look through
+  // Lower view needs a creator
   const isLower = Boolean(simulatedRoleOf(view, session.actual))
   if (isLower && !(await readActiveCreator())) {
     const [first] = await pickableCreators(session)
     if (first) await writeActiveCreator(first.id, true)
   }
-  // Back home, the borrowed creator goes
+  // Back home
   if (!isLower) await dropAutoCreator()
 
   refresh()
@@ -52,7 +52,7 @@ export async function pickCreator(youtuberId: string | null): Promise<void> {
   if (youtuberId !== null) {
     const creators = await pickableCreators(session)
 
-    // A creator outside the perimeter never becomes the one on screen
+    // Creator outside perimeter never shows
     if (!creators.some((creator) => creator.id === youtuberId)) throw forbidden()
   }
 

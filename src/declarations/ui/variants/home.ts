@@ -28,7 +28,7 @@ export const HOME_STYLES = {
   empty: 'px-4 py-6 text-sm text-[var(--color-ink-subtle)] italic',
   // Rows without a frame
   rows: 'flex flex-col',
-  // Hairline under each line but the last
+  // Hairline under each line but last
   item: 'relative after:absolute after:inset-x-0 after:bottom-0 after:mx-auto after:h-px after:w-3/5 after:bg-[var(--color-border)] last:after:hidden',
   line: 'flex w-full items-center gap-4 rounded-[var(--radius-lg)] px-3 py-3 text-left transition-colors',
   lineLink:
@@ -55,14 +55,14 @@ export const HOME_STYLES = {
 } as const
 
 /**
- * Home flow: the lives strip, the one thing to do now, what follows, what is coming
+ * Home flow lives & next steps
  * @type {Record<string, string>}
  */
 
 export const HOME_FLOW = {
-  // Reaches into the shell gutters, a little further where the shell caps its width
+  // Reaches into the shell gutters
   page: 'flex flex-col gap-12 md:gap-16 md:-mx-5 min-[1700px]:-mx-10',
-  // Latest note, one gold line
+  // Latest note
   news: 'group/news relative isolate flex items-center gap-4 overflow-hidden rounded-[var(--radius-lg)] bg-gradient-to-br from-[var(--color-gold-100)] via-[var(--color-gold-300)] to-[var(--color-gold-400)] px-4 py-3 text-black shadow-[var(--shadow-md)] ring-1 ring-white/40 ring-inset transition-shadow hover:shadow-[var(--shadow-lg)]',
   newsSheen:
     'pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-linear-to-r from-transparent via-white/55 to-transparent transition-[left] duration-[var(--motion-duration-celebrate)] ease-out group-hover/news:left-full motion-reduce:transition-none',
@@ -75,7 +75,7 @@ export const HOME_FLOW = {
 } as const
 
 /**
- * Planned entries and coming birthdays
+ * Planned entries & coming birthdays
  * @type {Record<string, string>}
  */
 
@@ -99,7 +99,7 @@ export const HOME_PLAN = {
 } as const
 
 /**
- * Big cards leading to the main areas
+ * Big cards for main areas
  * @type {Record<string, string>}
  */
 
@@ -124,7 +124,7 @@ export const HOME_CARDS = {
 export const HOME_LIVE = {
   list: 'flex flex-col gap-6',
   card: 'live-card group relative isolate flex min-h-0 flex-col items-start gap-3 overflow-hidden sm:min-h-72 sm:flex-row sm:items-center sm:gap-10 rounded-[var(--radius-xl)] bg-gradient-to-br px-5 py-4 text-black shadow-[var(--shadow-lg)] ring-1 ring-white/40 ring-inset sm:px-14 sm:py-14',
-  // Violet on Twitch, red on YouTube
+  // Violet on Twitch
   tone: {
     TWITCH:
       'from-[var(--color-twitch-100)] via-[var(--color-twitch-300)] to-[var(--color-twitch-400)]',
@@ -134,7 +134,7 @@ export const HOME_LIVE = {
     TWITCH: 'text-[var(--color-twitch-100)]',
     YOUTUBE: 'text-[var(--color-live-100)]',
   },
-  // Deepened so the name reads on its own gradient
+  // Deep name on own gradient
   platformTone: {
     TWITCH: 'text-[color-mix(in_oklab,var(--color-twitch-400)_45%,black)]',
     YOUTUBE: 'text-[var(--color-youtube-ink)]',
@@ -148,7 +148,7 @@ export const HOME_LIVE = {
   text: 'text-lg leading-tight font-semibold tracking-tight text-balance sm:text-5xl',
   strong: 'font-bold',
   actions: 'flex flex-wrap items-center gap-3 sm:pt-2',
-  // Whole card is a link, the button stays above it
+  // Whole card is a link
   cover: 'absolute inset-0 z-10 rounded-[inherit]',
   join: 'relative z-20 inline-flex items-center gap-2 rounded-full bg-black px-5 py-2.5 text-sm font-bold sm:px-7 sm:py-3.5 sm:text-base shadow-[var(--shadow-md)] transition-transform hover:-translate-y-0.5',
   joinGlyph: 'h-4 w-4',
@@ -176,18 +176,18 @@ export const HOME_TASKS = {
 } as const
 
 /**
- * The three columns of the home in one central box
+ * Home columns in one box
  * @type {Record<string, string>}
  */
 
 export const HOME_BOARD = {
   card: 'card-surface grid grid-cols-1 rounded-[var(--radius-xl)] border border-[var(--color-border)] shadow-[var(--shadow-sm)] xl:grid-cols-3',
-  // The vertical divider stops short of the top and the bottom edges
+  // Vertical divider stops short of edges
   col: 'relative flex min-w-0 flex-col border-t border-[var(--color-border)] px-4 py-6 first:border-t-0 xl:border-t-0 sm:px-5 xl:px-6 xl:py-8 xl:before:absolute xl:before:inset-y-8 xl:before:left-0 xl:before:w-px xl:before:bg-[var(--color-border)] xl:first:before:hidden',
 } as const
 
 /**
- * Play news of the home: latest games, tables, own games, leaders
+ * Play news on home
  * @type {Record<string, string>}
  */
 

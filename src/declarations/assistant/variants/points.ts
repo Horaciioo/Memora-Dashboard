@@ -1,10 +1,10 @@
 /**
- * Ways Memora tells one point of the recap, drawn so the talk never repeats itself
+ * Memora's recap point lines
  * @type {Record<string, readonly string[]>}
  */
 
 export const POINT_VARIANTS = {
-  // Between two points, so the talk reads as one thread
+  // Between two points
   next: [
     'Passons au suivant.',
     'On continue.',

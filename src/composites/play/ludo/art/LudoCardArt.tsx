@@ -1,10 +1,10 @@
 import { iso, LudoDieArt, LudoPawnArt, LudoTable } from '@/composites/play/ludo/art/ludoBoard'
-import { GAME_ART_FRAMES } from '@/declarations/play/artFrames'
-import type { GameArtFrame } from '@/declarations/play/artFrames'
+import { GAME_ART_FRAMES } from '@/declarations/play/art/artFrames'
+import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 import { LUDO_BANNER } from '@/declarations/play/ludo/banner'
 
 /**
- * Game card of Ludo, the lacquered board with its pawns and die
+ * Game card of Ludo
  * @param {object} props - Frame
  * @return {JSX.Element}
  */

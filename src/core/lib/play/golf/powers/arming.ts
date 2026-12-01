@@ -1,6 +1,6 @@
 import type { GolfArming, GolfEffect, GolfHazard } from '@/core/lib/play/golf/types'
 import { GOLF_POWERS } from '@/declarations/play/golf/powers'
-import type { GolfPowerName } from '@/utils/constants/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 /**
  * Ball a power is played from
@@ -8,7 +8,7 @@ import type { GolfPowerName } from '@/utils/constants/play'
  */
 
 export interface GolfCastContext {
-  // Server ms now, then the ball stops
+  // Server ms now
   at: number
   restsAt: number
   isDone: boolean
@@ -16,12 +16,12 @@ export interface GolfCastContext {
   holes: number
 }
 
-// Played now, armed, or kept in hand
+// Played now
 export type GolfCastOutcome =
   { kind: 'now' } | { kind: 'armed'; armsOn: GolfArming } | { kind: 'refused' }
 
 /**
- * Power playable from the hand, a bonus needs a hole left
+ * Power playable from the hand
  * @param {GolfPowerName} power - Power
  * @param {boolean} isDone - Hole finished
  * @param {boolean} isLastHole - No hole after
@@ -85,7 +85,7 @@ export const releaseArmed = <T extends GolfEffect | GolfHazard>(
   })
 
 /**
- * Effects carried to a new hole, only the ones queued for it, their clock restarted
+ * Effects carried to a new hole
  * @param {GolfEffect[]} effects - Effects
  * @param {number} hole - Hole opening
  * @param {number} startsAt - Server ms it starts

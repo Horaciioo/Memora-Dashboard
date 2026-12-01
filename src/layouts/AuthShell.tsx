@@ -12,7 +12,7 @@ export interface AuthShellProps {
 }
 
 /**
- * Gradient figure and card shared by every screen reachable without a session
+ * Shared gradient figure & card
  * @param {string} title - Card title
  * @param {ReactNode} children - Card content
  * @return {JSX.Element}

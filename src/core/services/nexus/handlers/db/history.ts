@@ -11,7 +11,7 @@ const history: NexusHandler = async (context) => {
   const id = String(idValue(handle, String(context.args.id)))
   const take = NEXUS_GAME.eventRows
 
-  // Three sources, one timeline
+  // Three sources
   const [audits, logs, revisions] = await Promise.all([
     prisma.nexusAudit.findMany({
       where: { target: `${handle.key}:${id}`, status: 'OK' },

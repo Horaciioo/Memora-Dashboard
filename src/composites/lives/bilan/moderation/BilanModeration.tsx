@@ -6,12 +6,13 @@ import { ModerationOverview } from '@/composites/lives/bilan/moderation/Moderati
 import { ModeratorDetail } from '@/composites/lives/bilan/moderation/ModeratorDetail'
 import { EVERYONE, ModeratorPicker } from '@/composites/lives/bilan/moderation/ModeratorPicker'
 import type { ModeratorOption } from '@/composites/lives/bilan/moderation/ModeratorPicker'
-import { modStats } from '@/core/lib/lives/modStats'
-import type { ModStat } from '@/core/lib/lives/modStats'
-import type { LiveReport } from '@/core/lib/lives/report'
+import { modStats } from '@/core/lib/lives/reports/modStats'
+import type { ModStat } from '@/core/lib/lives/reports/modStats'
+import type { LiveReport } from '@/core/lib/lives/reports/report'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
-import type { LiveLogLine, LiveModTime, LiveNote } from '@/types/lives'
-import { formatClock } from '@/utils/format/modview'
+import type { LiveLogLine, LiveModTime } from '@/types/live/moderation'
+import type { LiveNote } from '@/types/live/team'
+import { formatClock } from '@/utils/format/domains/modview'
 import { SECOND_MS } from '@/utils/constants/time'
 
 export interface BilanModerationProps {
@@ -25,8 +26,8 @@ export interface BilanModerationProps {
 }
 
 /**
- * Moderation side of the bilan: the whole team, or one moderator picked on top
- * @param {BilanModerationProps} props - Team, report and log
+ * Moderation side of the bilan
+ * @param {BilanModerationProps} props - Team
  * @return {JSX.Element}
  */
 
@@ -41,7 +42,7 @@ export const BilanModeration = ({
 }: BilanModerationProps) => {
   const [picked, setPicked] = useState(EVERYONE)
 
-  // Whoever has time on the live or an action in its log
+  // Time on live or logged action
   const options = useMemo<ModeratorOption[]>(() => {
     const seen = new Set(team.map((member) => member.accountId))
 

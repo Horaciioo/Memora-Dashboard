@@ -67,12 +67,12 @@ export type NavalFleetSide = (typeof NavalFleetSides)[keyof typeof NavalFleetSid
 
 export interface NavalPiece {
   kind: NavalPieceKind
-  // Share of the length from the stern
+  // Length share from the stern
   at: number
   // Squares
   size: number
   barrels: number
-  // Share of the half beam, starboard positive
+  // Share of the half beam
   across: number
 }
 
@@ -86,11 +86,11 @@ export interface NavalHull {
   // Squares across
   beam: number
   deck: NavalDeck
-  // Rocking speed, one is a cruiser
+  // Rocking speed
   sway: number
   // Only the sail above water
   isSubmerged: boolean
-  // Livery stripes, share of the length
+  // Livery stripes
   bands: number[]
   pieces: NavalPiece[]
 }
@@ -115,12 +115,12 @@ export interface NavalFleetColours {
 }
 
 /**
- * One fleet: colours and classes by length
+ * One fleet colours by length
  * @typedef {Object} NavalFleet
  */
 
 export interface NavalFleet {
   colours: NavalFleetColours
-  // Length to its classes, second ship of a length takes the second
+  // Length to its classes
   classes: Record<number, NavalHull[]>
 }

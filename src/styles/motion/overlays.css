@@ -10,7 +10,7 @@ body {
   --drawer-page-right: calc(0.75rem + var(--drawer-gap));
 }
 
-/* Dialog, drawer, menu, palette */
+/* Dialog drawer menu palette */
 .surface-enter {
   animation: surface-enter var(--motion-duration-panel) var(--motion-ease-spring);
 }
@@ -75,7 +75,7 @@ body {
   animation: drawer-rise var(--motion-duration-panel) var(--motion-ease-spring);
 }
 
-/* Fields of a new section glide in from the side, slowly */
+/* New section fields glide in */
 .drawer-section-enter {
   animation: section-arrive var(--motion-duration-celebrate) var(--motion-ease-out);
 }
@@ -91,7 +91,7 @@ body {
   }
 }
 
-/* Ring spreading from the tab just opened */
+/* Ring spreads from new tab */
 .tab-arrive {
   animation: tab-arrive calc(var(--motion-duration-slow) * 2) var(--motion-ease-out);
 }
@@ -105,7 +105,7 @@ body {
   }
 }
 
-/* Content of a page slides in when its tab changes */
+/* Page content slides on tab change */
 .page-swap {
   animation: page-swap var(--motion-duration-slow) var(--motion-ease-out) both;
 }
@@ -127,7 +127,7 @@ body {
   }
 }
 
-/* Unban requests turn like a carousel, the old one leaves as the new one comes */
+/* Unban requests turn like carousel */
 .unban-enter-next {
   animation: unban-enter-next var(--motion-duration-carousel) var(--motion-ease-settle) both;
 }
@@ -200,7 +200,7 @@ body {
   }
 }
 
-/* Information banner of the phone Mod View, the message runs right to left */
+/* Phone Mod View info banner */
 .info-ticker-run {
   animation: info-ticker var(--ticker-duration, 16s) linear infinite;
 }
@@ -220,7 +220,7 @@ body {
   }
 }
 
-/* Floating listbox of the select menu and the date picker */
+/* Floating listbox for select & date */
 .popover-enter {
   animation: popover-enter var(--motion-duration-fast) var(--motion-ease-out);
 }
@@ -236,7 +236,7 @@ body {
   }
 }
 
-/* Pill gliding under the open tab, transition written by Tabs (src/components/elements/navigation/Tabs.tsx) */
+/* Pill gliding under open tab */
 .tab-indicator {
   will-change: transform, width;
 }
@@ -248,7 +248,7 @@ body {
     opacity var(--motion-duration-panel) var(--motion-ease-out);
 }
 
-/* Drag and drop feedback — set by useDragAndDrop (src/core/hooks/interaction/useDragAndDrop.ts) */
+/* Drag & drop feedback useDragAndDrop */
 .is-dragging {
   opacity: 0.45;
   cursor: grabbing;
@@ -260,7 +260,7 @@ body {
   background: var(--color-hover);
 }
 
-/* A board column revealed grows in and the others make room, its content shows once there */
+/* Column revealed grows in */
 .board-column-grow {
   animation: board-column-grow-down 520ms cubic-bezier(0.32, 0.72, 0, 1) both;
 }
@@ -269,7 +269,7 @@ body {
   animation: board-column-content-in 260ms ease-out 260ms both;
 }
 
-/* Folded away, the content leaves first then the column closes */
+/* Folded content leaves first */
 .board-column-leave {
   pointer-events: none;
   animation: board-column-leave-down 520ms cubic-bezier(0.32, 0.72, 0, 1) both;
@@ -338,7 +338,7 @@ body {
     animation-name: board-column-leave-side;
   }
 
-  /* The share of the row opens up from nothing, the others narrow along with it */
+  /* Share row opens from nothing */
   @keyframes board-column-grow-side {
     from {
       flex-grow: 0;
@@ -385,7 +385,7 @@ body {
   }
 }
 
-/* Filter dropdowns arrive one after the other */
+/* Filter dropdowns arrive in turn */
 .filter-arrive {
   animation: filter-arrive var(--motion-duration-slow) var(--motion-ease-out) both;
 }
@@ -407,7 +407,7 @@ body {
   }
 }
 
-/* Folded lines of a question glide open and shut */
+/* Folded question lines glide */
 .question-fold {
   interpolate-size: allow-keywords;
 }
@@ -433,7 +433,7 @@ body {
   }
 }
 
-/* Panel gliding in from the side of the tab just opened */
+/* Panel glides from tab side */
 .tab-slide-next {
   animation: tab-slide-next var(--motion-duration-panel) var(--motion-ease-out);
 }
@@ -471,7 +471,7 @@ body {
   }
 }
 
-/* Console window, rises from its corner then a line sweeps the title bar */
+/* Console window rise & sweep */
 .nexus-enter {
   transform-origin: bottom right;
   animation: nexus-open var(--motion-duration-panel) var(--motion-ease-out);
@@ -525,12 +525,12 @@ body {
   }
 }
 
-/* Progress lines are written by the component, only the prompt mark is drawn here */
+/* Progress lines drawn by component */
 .nexus-line::before {
   content: '> ';
 }
 
-/* Locked mark, the outline draws itself once */
+/* Locked mark draws outline once */
 .nexus-sigil-ring {
   stroke-dasharray: 1;
   animation: nexus-draw 900ms var(--motion-ease-out) 200ms both;

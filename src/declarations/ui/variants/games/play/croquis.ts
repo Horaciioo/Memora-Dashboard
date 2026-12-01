@@ -1,4 +1,4 @@
-import { setupStyles } from '@/declarations/ui/variants/games/play/boards'
+import { setupStyles } from '@/declarations/ui/variants/games/play/setupStyles'
 import { NOTE, RESULT, SETUP_AMBER } from '@/declarations/ui/variants/games/play/shared'
 
 /**
@@ -11,11 +11,11 @@ export const CROQUIS_BOARD = {
     'relative flex size-full flex-col items-center justify-center gap-[min(2dvh,1rem)] overflow-hidden px-4 pt-24 pb-28 max-md:pb-20',
   figure:
     'play-figure play-figure-croquis text-[11rem] leading-none font-black tabular-nums sm:text-[14rem]',
-  // Clock bar, shown in the HUD
+  // Clock bar
   clockTrack: 'h-3 w-full overflow-hidden rounded-full bg-[var(--play-chip)]',
   clock: 'play-croquis-clock h-full w-full rounded-full',
   lead: 'text-center text-sm text-[var(--play-ink-soft)]',
-  // Word line, slots for the guessers and the word itself for the drawer
+  // Word line
   word: 'flex min-h-16 w-full max-w-3xl flex-col items-center justify-center gap-1',
   wordKicker: 'text-xs font-extrabold tracking-widest text-[var(--play-ink-soft)] uppercase',
   wordBig:
@@ -24,8 +24,7 @@ export const CROQUIS_BOARD = {
   slotGroup: 'flex items-end gap-1.5',
   slot: 'play-croquis-slot w-[clamp(1.3rem,4.2vw,2.2rem)] text-[clamp(1rem,3vw,1.6rem)] leading-tight',
   slotHint: 'play-croquis-slot-hint',
-  // Paper and its tools
-  // Paper sized on the window height, tools beside it
+  // Paper sized on window height
   stage: 'relative w-[min(100%,48rem,calc((100dvh-23rem)*4/3))]',
   paper: 'play-croquis-paper relative w-full overflow-hidden rounded-2xl',
   canvas: 'block aspect-[4/3] w-full touch-none select-none',
@@ -46,10 +45,9 @@ export const CROQUIS_BOARD = {
   action:
     'rounded-xl bg-[var(--play-chip)] px-2 py-2 text-xs font-extrabold tracking-wide text-[var(--play-ink)] uppercase transition-colors hover:bg-[var(--play-panel-strong)] disabled:opacity-40',
   actionOn: 'ring-2 ring-[var(--play-ink-soft)]',
-  // Fixed height, the board never jumps between phases
+  // Fixed height
   zone: 'flex min-h-16 w-full flex-col items-center justify-center gap-3',
-  // Answer field
-  // Phone: the key under the field, full width
+  // Phone key under field
   form: 'flex w-full max-w-md flex-col items-stretch gap-2 sm:flex-row sm:items-center',
   input:
     'min-w-0 flex-1 rounded-xl bg-[var(--play-chip)] px-4 py-3 text-center text-lg font-extrabold tracking-widest text-[var(--play-ink)] uppercase placeholder:font-normal placeholder:tracking-normal placeholder:normal-case placeholder:text-[var(--play-ink-faint)] focus:bg-[var(--play-panel-strong)] focus:outline-none',
@@ -67,7 +65,7 @@ export const CROQUIS_BOARD = {
 } as const
 
 /**
- * Setup drawer of a new Croquis game
+ * New Croquis setup drawer
  * @type {PlaySetupStyles}
  */
 

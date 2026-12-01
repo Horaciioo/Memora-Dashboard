@@ -4,7 +4,7 @@ import type { GlitchItem } from '@/core/lib/play/glitch'
 import type { GlitchShapeName } from '@/declarations/play'
 import { GLITCH_BOARD } from '@/declarations/ui/variants'
 
-// Shapes drawn around the origin, ten units from the centre to the edge
+// Shapes drawn around the origin
 export const GLITCH_PATHS: Record<GlitchShapeName, ReactNode> = {
   circle: <circle r="10" />,
   square: <rect x="-9" y="-9" width="18" height="18" rx="2.5" />,
@@ -21,9 +21,9 @@ export const GLITCH_PATHS: Record<GlitchShapeName, ReactNode> = {
 }
 
 /**
- * Shape or label on the same ten unit scale
+ * Shape on ten unit scale
  * @param {Object} props - Mark
- * @param {string} props.shape - Shape key, empty for a label
+ * @param {string} props.shape - Shape key
  * @param {string} props.label - Figure or capital
  * @return {JSX.Element}
  */
@@ -45,7 +45,7 @@ export const GlitchMarkArt = ({ shape, label }: { shape: string; label: string }
   )
 
 /**
- * Element of a picture, placed, turned and sized
+ * Element of a picture
  * @param {Object} props - Element
  * @param {GlitchItem} props.item - Element
  * @return {JSX.Element}

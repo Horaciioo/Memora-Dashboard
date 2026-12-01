@@ -2,18 +2,18 @@
 
 import { Button } from '@/components/elements/actions/Button'
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
-import { usePlayGroup } from '@/core/hooks/data/play/usePlayGroup'
+import { usePlayGroup } from '@/core/hooks/data/play/social/usePlayGroup'
 import { fillPlayMessage } from '@/declarations/play'
 import {
   PLAY_GROUP_QUEST_BOOST,
   PLAY_GROUP_QUEST_COPY,
   PLAY_GROUP_QUESTS,
-} from '@/declarations/play/groupQuests'
+} from '@/declarations/play/progress/groupQuests'
 import { PLAY_CREW, PLAY_GROUP_QUEST } from '@/declarations/ui/variants'
-import type { PlayGroupView } from '@/types/play'
+import type { PlayGroupView } from '@/types/games/play/group'
 
 /**
- * Quests box: the running quest with each member's feats, or the choice of the next one
+ * Quests box feats
  * @param {Object} props - Group
  * @param {PlayGroupView} props.group - Group
  * @return {JSX.Element}

@@ -7,24 +7,24 @@ import { Drawer } from '@/components/structures/overlays/Drawer'
 import { FormDrawer } from '@/components/structures/overlays/FormDrawer'
 import { SkillGrid } from '@/composites/academy/junior/SkillGrid'
 import { useReviewDesk } from '@/core/hooks/data/academy/useReviewDesk'
-import { reviewStageOf } from '@/core/lib/academy/parkour'
+import { reviewStageOf } from '@/core/lib/academy/journey/parkour'
 import { flowStep } from '@/core/lib/academy/queues'
 import { PARKOUR_COPY } from '@/declarations/academy/parkour'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
-import type { JuniorView } from '@/types/academy'
-import type { FieldDefinition, FormValues } from '@/types/forms'
-import { ReviewStatuses } from '@/utils/constants/hierarchy'
-import { toDayKey } from '@/utils/format/calendar'
+import type { JuniorView } from '@/types/training/academy'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
+import { ReviewStatuses } from '@/utils/constants/training/academy'
+import { toDayKey } from '@/utils/format/domains/calendar'
 
 export interface ReviewFlowProps {
-  // Juniors owing a check-in, one after the other
+  // Juniors owing a check-in
   queue: JuniorView[]
   fields: FieldDefinition[]
   onClose: () => void
 }
 
 /**
- * The check-ins a referent owes, written one junior after the other
+ * The check-ins a referent owes
  * @param {JuniorView[]} queue - Juniors owing a check-in
  * @param {FieldDefinition[]} fields - Declarations of the check-in form
  * @param {() => void} onClose - Leaves the flow
@@ -58,8 +58,8 @@ interface ReviewStepProps {
 }
 
 /**
- * The check-in of one junior, its competencies beside the form
- * @param {ReviewStepProps} props - Junior and where the queue stands
+ * The check-in of one junior
+ * @param {ReviewStepProps} props - Junior & where the queue stands
  * @return {JSX.Element | null}
  */
 
@@ -114,7 +114,7 @@ const ReviewStep = ({ junior, step, fields, onClose, onFiled }: ReviewStepProps)
         ),
       }}
       onSubmit={async (values) => {
-        // The queue moves on by itself, the drawer stays for the next one
+        // The queue moves on by itself
         if (await desk.fileReview({ ...values, stage })) onFiled()
 
         return false

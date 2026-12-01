@@ -5,9 +5,9 @@ import type { Prisma } from '@prisma/client'
 import { prisma } from '@/core/lib/db'
 import { conflict, invalidInput } from '@/core/lib/errors'
 import { readBodyText } from '@/core/lib/play'
-import { after, openingEnd } from '@/core/lib/play/clock'
+import { after, openingEnd } from '@/core/lib/play/visuals/clock'
 import { shuffle } from '@/core/lib/play/croquis'
-import { frenchWords } from '@/core/lib/play/dictionary'
+import { frenchWords } from '@/core/lib/play/words/dictionary'
 import {
   checkWord,
   drawWord,
@@ -23,11 +23,11 @@ import { expireTurn } from '@/core/services/play/suspens/SuspensGuessService'
 import { deadlineOf, movedStep, withTable } from '@/core/services/play/suspens/SuspensTable'
 import type { SuspensTable } from '@/core/services/play/suspens/SuspensTable'
 import { PLAY_ERRORS, SUSPENS_SETTINGS } from '@/declarations/play'
-import type { EngineSession, EngineStep } from '@/types/play'
-import { SuspensPhases } from '@/utils/constants/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
+import { SuspensPhases } from '@/utils/constants/games/suspens'
 
 /**
- * Words already played, capital form
+ * Words already played
  * @param {Prisma.TransactionClient | typeof prisma} client - Database
  * @param {string} sessionId - Game
  * @return {Promise<Set<string>>} - Words
@@ -43,7 +43,7 @@ const playedWords = async (
 }
 
 /**
- * Seat the table, open the first round on the choice of the first setter
+ * Seat the table
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -95,7 +95,7 @@ const closeTable = async ({ tx, session }: SuspensTable): Promise<EngineStep> =>
 }
 
 /**
- * The word is set: the first guesser after the setter takes the turn
+ * Word set first guesser takes turn
  * @param {SuspensTable} table - Locked table
  * @param {SuspensWord} entry - Word chosen
  * @return {Promise<EngineStep>} - Step
@@ -118,7 +118,7 @@ const startWord = async (table: SuspensTable, entry: SuspensWord): Promise<Engin
 }
 
 /**
- * Next setter and a table waiting for a word
+ * Next setter & waiting table
  * @param {SuspensTable} table - Locked table
  * @return {Promise<EngineStep>} - Step
  */
@@ -148,7 +148,7 @@ const nextRound = async (table: SuspensTable): Promise<EngineStep> => {
 }
 
 /**
- * Turn of a guesser who left, handed on without an error
+ * Turn of a guesser who left
  * @param {SuspensTable} table - Locked table
  * @return {Promise<EngineStep>} - Step
  */
@@ -165,7 +165,7 @@ const passGone = async (table: SuspensTable): Promise<EngineStep> => {
 }
 
 /**
- * Play every overdue move of the table
+ * Play overdue table moves
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -176,7 +176,7 @@ export const settleTable = (session: EngineSession): Promise<EngineStep> =>
     const phase = phaseOf(game)
     const seated = session.players
 
-    // The setter or the guesser walked away
+    // Setter or guesser walked away
     const isGone =
       (phase === SuspensPhases.Pick && !seated.includes(game.setterId)) ||
       (phase === SuspensPhases.Play && game.turnId !== null && !seated.includes(game.turnId))
@@ -190,7 +190,7 @@ export const settleTable = (session: EngineSession): Promise<EngineStep> =>
       return startWord(table, drawWord(await playedWords(tx, session.id)))
     }
 
-    // No penalty for a guesser who left
+    // No penalty for guesser who left
     return isGone && now < deadline ? passGone(table) : expireTurn(table)
   })
 
@@ -238,7 +238,7 @@ export const pickWord = (
 }
 
 /**
- * The setter lets the game draw the word
+ * Setter lets game draw word
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
  * @return {Promise<EngineStep>} - Step

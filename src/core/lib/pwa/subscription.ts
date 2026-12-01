@@ -1,9 +1,9 @@
-import type { PushSubscriptionInput } from '@/types/push'
+import type { PushSubscriptionInput } from '@/types/system/push'
 
 /**
- * Body the server expects from a browser subscription
+ * Body expected from browser subscription
  * @param {PushSubscription} subscription - Browser subscription
- * @return {PushSubscriptionInput} - Endpoint and keys
+ * @return {PushSubscriptionInput} - Endpoint & keys
  */
 
 export const readSubscriptionBody = (subscription: PushSubscription): PushSubscriptionInput => {

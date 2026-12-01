@@ -10,16 +10,16 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { COURSE_COPY } from '@/declarations/academy/copy'
 import { GUIDE_KEYS } from '@/declarations/academy/welcome'
 import { ROUTES } from '@/declarations/navigation'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_UNLOCK } from '@/declarations/ui/variants'
 
 export interface CourseUnlockBubbleProps {
-  // Runs on the catalogue itself, otherwise the bubble leads there
+  // Runs on the catalogue itself
   onOpen?: () => void
 }
 
 /**
- * Bubble beside the page announcing the specialisations that just opened
+ * Bubble for new specialisations
  * @param {CourseUnlockBubbleProps} props - Optional opener
  * @return {JSX.Element | null}
  */
@@ -34,7 +34,7 @@ export const CourseUnlockBubble = ({ onOpen }: CourseUnlockBubbleProps) => {
 
   if (isMobile || isClosed) return null
 
-  // Seen once, wherever it is closed
+  // Seen once
   const dismiss = async (open: boolean) => {
     const saved = await run(() =>
       apiPost(API_ROUTES.seenGuide, { key: GUIDE_KEYS.specialisations })

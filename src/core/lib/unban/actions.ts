@@ -1,11 +1,11 @@
 import { canTransition, TransitionGates } from '@/core/lib/unban/transitions'
-import { Permissions } from '@/utils/constants/permissions'
-import { UnbanStatuses } from '@/utils/constants/unban'
-import type { PermissionHelpers } from '@/types/auth'
-import type { UnbanStatusName } from '@/utils/constants/unban'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { UnbanStatuses } from '@/utils/constants/live/unban'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { UnbanStatusName } from '@/utils/constants/live/unban'
 
 /**
- * Things a member can do to a request
+ * Things member does to request
  * @type {Record<string, string>}
  */
 
@@ -22,7 +22,7 @@ export const UnbanActions = {
 export type UnbanActionName = (typeof UnbanActions)[keyof typeof UnbanActions]
 
 /**
- * What a rule needs to know of a request and of who acts
+ * What rule needs of request
  * @typedef {Object} ActionContext
  * @property {UnbanStatusName} status - Status of the request
  * @property {string | null} assigneeId - Member it is assigned to
@@ -41,8 +41,8 @@ const { Pending, InReview, Accepted, Refused } = UnbanStatuses
 const { Status, Decision } = TransitionGates
 
 /**
- * An assigned request answers to its assignee, a manager can step in
- * @param {ActionContext} context - Request and caller
+ * Assigned request answers to assignee
+ * @param {ActionContext} context - Request & caller
  * @return {boolean} - Allowed
  */
 
@@ -50,12 +50,12 @@ const ownsRequest = ({ assigneeId, actorId, access }: ActionContext): boolean =>
   assigneeId === null || assigneeId === actorId || access.can(Permissions.UnbanManage)
 
 const RULES: Record<UnbanActionName, (context: ActionContext) => boolean> = {
-  // A decided request is reopened, never taken
+  // A decided request is reopened
   [UnbanActions.Take]: (c) =>
     c.status === Pending && canTransition(c.status, InReview, c.access, Status) && ownsRequest(c),
   [UnbanActions.Release]: (c) =>
     canTransition(c.status, Pending, c.access, Status) && ownsRequest(c),
-  // Moderators vote, the Discord lead decides
+  // Moderators vote
   [UnbanActions.Accept]: (c) =>
     canTransition(c.status, Accepted, c.access, Decision) && c.access.can(Permissions.UnbanManage),
   [UnbanActions.Refuse]: (c) =>
@@ -67,9 +67,9 @@ const RULES: Record<UnbanActionName, (context: ActionContext) => boolean> = {
 }
 
 /**
- * Whether the member may do something to the request
+ * Whether member may act on request
  * @param {UnbanActionName} action - Thing to do
- * @param {ActionContext} context - Request and caller
+ * @param {ActionContext} context - Request & caller
  * @return {boolean} - Allowed
  */
 
@@ -77,8 +77,8 @@ export const canAct = (action: UnbanActionName, context: ActionContext): boolean
   RULES[action](context)
 
 /**
- * Everything the member may do to the request, in display order
- * @param {ActionContext} context - Request and caller
+ * Everything member may do on request
+ * @param {ActionContext} context - Request & caller
  * @return {UnbanActionName[]} - Allowed actions
  */
 

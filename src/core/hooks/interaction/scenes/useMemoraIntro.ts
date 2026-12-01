@@ -10,7 +10,7 @@ import { prefersReducedMotion } from '@/utils/motion'
 /**
  * Memora's welcome so far
  * @typedef {Object} MemoraIntro
- * @property {string[]} lines - Lines written, the last one may be partial
+ * @property {string[]} lines - Lines written
  * @property {boolean} isTyping - Dots before a line
  * @property {boolean} isDone - Every line written
  */
@@ -25,7 +25,7 @@ export interface MemoraIntro {
  * Line Memora writes
  * @typedef {Object} IntroLine
  * @property {string} text - Line kept
- * @property {string} [draft] - Typed first, wiped, then the line is typed
+ * @property {string} [draft] - Typed first
  */
 
 export interface IntroLine {
@@ -36,8 +36,8 @@ export interface IntroLine {
 const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
 
 /**
- * Memora types her welcome, dots then letter by letter
- * @param {readonly IntroLine[]} script - Lines to write, kept stable
+ * Memora types her welcome
+ * @param {readonly IntroLine[]} script - Lines to write
  * @return {MemoraIntro} - Welcome state
  */
 

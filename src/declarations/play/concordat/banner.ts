@@ -1,20 +1,20 @@
 /**
- * Staff map of the Concordat hub, card and tile
+ * Staff map of the Concordat hub
  * @type {object}
  */
 
 export const CONCORDAT_BANNER = {
-  // Ring count of a massif, and the wobble of its outline
+  // Ring count of a massif
   rings: 8,
   wobble: [
     { wave: 3, depth: 0.13 },
     { wave: 5, depth: 0.07 },
     { wave: 9, depth: 0.025 },
   ],
-  // Grid step and its edge labels
+  // Grid step & its edge labels
   grid: 100,
   columns: 'ABCDEFGHIJKLMNOP',
-  // Seconds of one conquest, from first border to full hold
+  // Seconds of one conquest
   cycle: 26,
   frames: {
     banner: {

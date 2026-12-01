@@ -1,6 +1,6 @@
-import type { CandidateStage } from '@/core/lib/recruitment/candidateTimeline'
+import type { CandidateStage } from '@/core/lib/recruitment/candidates/candidateTimeline'
 
-// Search parameter naming the tab to open
+// Search parameter for tab to open
 export const CANDIDATE_TAB_PARAM = 'tab'
 
 /**
@@ -42,7 +42,7 @@ export const CANDIDATE_COPY = {
 } as const
 
 /**
- * Moments of a candidate, by key
+ * Moments of a candidate
  * @type {Record<CandidateStage, string>}
  */
 

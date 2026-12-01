@@ -1,0 +1,13 @@
+{
+  "name": "Administration entière",
+  "kind": "EVENT",
+  "summary": "Réunion de tous les Responsables.",
+  "accent": "#e9a15c",
+  "visibility": "RESPONSABLES",
+  "defaultMinutes": 60,
+  "allDay": false,
+  "icon": "shield",
+  "rollCall": true,
+  "category": "Réunions",
+  "meetingAudience": "ADMINISTRATION"
+}

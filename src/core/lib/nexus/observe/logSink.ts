@@ -24,7 +24,7 @@ const textOf = (args: unknown[]): string =>
     .slice(0, 500)
 
 /**
- * Keep a log line in the console buffer, info lines sampled
+ * Keep log line in console buffer
  * @param {string} level - Level
  * @param {unknown[]} args - Log arguments
  * @return {void}

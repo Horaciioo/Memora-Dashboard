@@ -4,7 +4,7 @@ import { UNBAN_TICKET_COOKIE } from '@/core/lib/auth/unbanTicket'
 import { createPublicRoute } from '@/core/lib/http/route'
 import { unpackUnbanTicket } from '@/core/lib/unban/ticket'
 import { submitRequest } from '@/core/services/unban/UnbanRequestService'
-import type { SubmitOutcome } from '@/types/unban'
+import type { SubmitOutcome } from '@/types/live/unban'
 
 export const POST = createPublicRoute({
   rateLimit: 'unbanSubmit',

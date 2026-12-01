@@ -5,15 +5,15 @@ import type { NavalSkin } from '@/declarations/play/naval/skins'
  * One painted frame of a sea
  * @typedef {Object} OceanFrame
  * @property {CanvasRenderingContext2D} ctx - Pen
- * @property {number} width - Pixels across, the sea is square
+ * @property {number} width - Pixels across
  * @property {number} cell - Pixels per square
  * @property {number} left - Pixel of column zero
  * @property {number} top - Pixel of row zero
  * @property {number} size - Squares per side
  * @property {number} now - Clock in milliseconds
- * @property {NavalSkin} skin - Ships and shells
+ * @property {NavalSkin} skin - Ships & shells
  * @property {number} ratio - Pixel density
- * @property {number} life - Share of the living sea, zero is still
+ * @property {number} life - Share of the living sea
  */
 
 export interface OceanFrame {
@@ -31,7 +31,7 @@ export interface OceanFrame {
 
 /**
  * Frame laid over a camera
- * @param {Omit<OceanFrame, 'cell' | 'left' | 'top'>} base - Pen and clock
+ * @param {Omit<OceanFrame, 'cell' | 'left' | 'top'>} base - Pen & clock
  * @param {NavalCamera} camera - Camera
  * @return {OceanFrame} - Frame
  */
@@ -64,9 +64,9 @@ export const centreOf = (frame: OceanFrame, x: number, y: number) => ({
 })
 
 /**
- * Squares in sight, one square of margin
+ * Squares in sight
  * @param {OceanFrame} frame - Frame
- * @return {{ x0: number; x1: number; y0: number; y1: number }} - Bounds, inclusive
+ * @return {{ x0: number; x1: number; y0: number; y1: number }} - Bounds
  */
 
 export const sightOf = ({ left, top, cell, width, size }: OceanFrame) => ({
@@ -91,7 +91,7 @@ export const isSeen = (frame: OceanFrame, x: number, y: number): boolean => {
 }
 
 /**
- * Stable noise from a seed, zero to one
+ * Stable noise from a seed
  * @param {number} seed - Seed
  * @return {number} - Noise
  */

@@ -2,19 +2,19 @@
 
 import { useCallback, useRef, useState } from 'react'
 
-import { PlayGameActions } from '@/composites/play/mobile/PlayGameActions'
+import { PlayGameActions } from '@/composites/play/mobile/game/PlayGameActions'
 import { GolfSettings } from '@/composites/play/golf/hud/GolfSettings'
 import { useOutsideDismiss } from '@/core/hooks/interaction/layout/overlay/useOutsideDismiss'
 import { usePlayStageStore } from '@/core/store/play/playStage'
 import { PLAY_GAMES, PLAY_HUD_COPY } from '@/declarations/play'
 import { GOLF_BOARD_COPY } from '@/declarations/play/golf/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { GOLF_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * View, settings and exit keys opening a card under them
+ * View
  * @param {Object} props - View
  * @param {boolean} props.isOverview - Whole hole shown
  * @param {() => void} props.onOverview - Switch view

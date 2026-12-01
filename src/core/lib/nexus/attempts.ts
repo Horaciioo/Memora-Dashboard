@@ -25,8 +25,8 @@ export interface AttemptPolicy {
 }
 
 /**
- * Judge the next attempt from recent failures
- * @param {Date[]} failures - Failures inside the window, any order
+ * Judge next attempt from failures
+ * @param {Date[]} failures - Failures inside the window
  * @param {Date} now - Current time
  * @param {AttemptPolicy} policy - Failure policy
  * @return {AttemptVerdict} - Verdict

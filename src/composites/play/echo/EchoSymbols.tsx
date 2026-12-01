@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 import type { EchoSymbolKey } from '@/declarations/play'
 
-// Flat fill with the shared ink outline
+// Flat fill with shared ink outline
 const paint = (color: string) => ({
   fill: `var(--echo-${color})`,
   stroke: 'var(--echo-ink)',
@@ -15,7 +15,7 @@ const paint = (color: string) => ({
 const line = { ...paint('ink'), fill: 'none' }
 
 /**
- * Drawings of the Echo symbols on a 64 box, one per deck key
+ * Echo symbols on 64 box
  * @type {Record<EchoSymbolKey, ReactNode>}
  */
 

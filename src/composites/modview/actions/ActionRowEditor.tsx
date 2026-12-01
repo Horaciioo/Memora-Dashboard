@@ -6,8 +6,8 @@ import { Button } from '@/components/elements/actions/Button'
 import { ColourField } from '@/components/elements/forms/pickers/ColourField'
 import { Input } from '@/components/elements/forms/inputs/Input'
 import { SelectMenu } from '@/components/elements/forms/selects/SelectMenu'
-import { formatDuration, parseDuration } from '@/core/lib/modview/commands'
-import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actionCopy'
+import { formatDuration, parseDuration } from '@/core/lib/modview/chat/commands'
+import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actions/actionCopy'
 import {
   MODVIEW_ACTION_ICONS,
   MODVIEW_ACTION_ICON_NAMES,
@@ -15,10 +15,10 @@ import {
   MODVIEW_ACTION_KIND_NAMES,
   MODVIEW_ACTION_LIMITS,
   MODVIEW_ACTION_LOOKS,
-} from '@/declarations/modview/actions'
-import { ICONS } from '@/declarations/ui/icons'
+} from '@/declarations/modview/actions/actions'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_ACTION_EDITOR } from '@/declarations/ui/variants'
-import type { ModActionConfig, ModActionKind } from '@/types/modview'
+import type { ModActionConfig, ModActionKind } from '@/types/live/actions'
 import { cn } from '@/utils/classnames'
 
 const KIND_OPTIONS = MODVIEW_ACTION_KIND_NAMES.map((value) => ({
@@ -32,8 +32,8 @@ export interface ActionRowEditorProps {
 }
 
 /**
- * Settings of one action: type, length, reason, glyph, look, colour
- * @param {ActionRowEditorProps} props - Action and change handler
+ * Action settings type & reason
+ * @param {ActionRowEditorProps} props - Action & change handler
  * @return {JSX.Element}
  */
 
@@ -42,11 +42,11 @@ export const ActionRowEditor = ({ action, onChange }: ActionRowEditorProps) => {
   const seconds = parseDuration(length)
   const isLengthValid = seconds !== null && seconds <= MODVIEW_ACTION_LIMITS.maxSeconds
   const { needsLength } = MODVIEW_ACTION_KINDS[action.kind]
-  // Without a length, that look shows the glyph alone
+  // Without a length
   const looks = MODVIEW_ACTION_LOOKS.filter((look) => needsLength || look !== 'length')
   const shownLook = needsLength || action.look !== 'length' ? action.look : 'icon'
 
-  // A new type brings its own glyph and length
+  // New type brings glyph & length
   const changeKind = (kind: ModActionKind) => {
     const nextSeconds =
       kind === 'timeout' ? (action.seconds ?? MODVIEW_ACTION_LIMITS.newSeconds) : null

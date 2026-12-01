@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation'
 
 import { Button } from '@/components/elements/actions/Button'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import type { ReadBlock } from '@/declarations/academy/curriculum/types'
 import { ROUTES } from '@/declarations/navigation'
 import { COURSE_READ } from '@/declarations/ui/variants'
@@ -14,8 +14,8 @@ export interface AskBlockProps {
 }
 
 /**
- * Question closing a welcome screen: one answer goes on, the other leaves to the home page
- * @param {AskBlockProps} props - Question and what the yes does
+ * Welcome closing question
+ * @param {AskBlockProps} props - Question & what the yes does
  * @return {JSX.Element}
  */
 

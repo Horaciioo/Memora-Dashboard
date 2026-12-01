@@ -3,13 +3,13 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-import type { PlayNoticeView } from '@/types/play'
+import type { PlayNoticeView } from '@/types/games/play/notices'
 
 /**
  * Invitations waiting on this screen
  * @typedef {Object} PlayNoticeStore
  * @property {PlayNoticeView[]} invites - Newest first
- * @property {string[]} dismissed - Closed here, kept per browser
+ * @property {string[]} dismissed - Closed here
  * @property {(invites: PlayNoticeView[]) => void} receive - Fresh list
  * @property {(id: string) => void} dismiss - Close one
  */
@@ -39,7 +39,7 @@ export const usePlayNoticeStore = create<PlayNoticeStore>()(
 )
 
 /**
- * Invitation to show, the newest still open
+ * Invitation to show
  * @return {PlayNoticeView | null} - Invitation
  */
 

@@ -1,16 +1,16 @@
 import { OriginMark } from '@/composites/lives/bilan/OriginMark'
 import { Section } from '@/components/structures/page/Section'
-import type { LiveReport } from '@/core/lib/lives/report'
+import type { LiveReport } from '@/core/lib/lives/reports/report'
 import { LIVE_REPORT_COPY } from '@/declarations/lives/moderation'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
-import { formatSpan } from '@/utils/format/modview'
+import { formatSpan } from '@/utils/format/domains/modview'
 
 export interface BilanTeamProps {
   report: LiveReport
 }
 
 /**
- * Moderators of the live: gestures and time
+ * Live moderators gestures & time
  * @param {LiveReport} report - Report
  * @return {JSX.Element}
  */
@@ -36,7 +36,7 @@ export const BilanTeam = ({ report }: BilanTeamProps) => {
         ) : (
           <ul className={LIVE_REPORT.rows}>
             {report.moderators.map((row) => {
-              // The sentence is cut at its figures so each one gets its colour
+              // Sentence cut at figures for colour
               const [before, afterActive] = LIVE_REPORT_COPY.modSentence.split('{active}')
               const [between, afterVisible] = afterActive.split('{visible}')
               const [middle, end] = afterVisible.split('{actions}')

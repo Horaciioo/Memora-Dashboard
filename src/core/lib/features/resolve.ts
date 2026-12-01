@@ -2,10 +2,10 @@ import { FEATURE_MAP, FEATURES, FeatureModes } from '@/declarations/features'
 import type { FeatureModeName, FeatureState } from '@/declarations/features'
 
 /**
- * Switch in force on a feature, and the feature holding it
+ * Switch in force on a feature
  * @typedef {Object} FeatureVerdict
  * @property {FeatureModeName} mode - Position in force
- * @property {string | null} source - Feature whose switch decides, itself or an ancestor
+ * @property {string | null} source - Feature whose switch decides
  * @property {string | null} note - Words members read
  */
 
@@ -25,7 +25,7 @@ const STRICTNESS: Record<FeatureModeName, number> = {
 const OPEN: FeatureVerdict = { mode: FeatureModes.On, source: null, note: null }
 
 /**
- * Position in force on a feature, its parents counted
+ * Position in force on a feature
  * @param {string} key - Feature key
  * @param {ReadonlyMap<string, FeatureState>} overrides - Switches away from default
  * @return {FeatureVerdict} - Verdict
@@ -36,7 +36,7 @@ export const verdictOf = (
   overrides: ReadonlyMap<string, FeatureState>
 ): FeatureVerdict => {
   const feature = FEATURE_MAP.get(key)
-  // Unknown or locked stays open whatever sits above it
+  // Unknown or locked stays open above
   if (!feature || feature.locked) return OPEN
 
   const own = overrides.get(key)
@@ -49,7 +49,7 @@ export const verdictOf = (
 }
 
 /**
- * Verdict closes the feature to a viewer
+ * Verdict closes feature for viewer
  * @param {FeatureVerdict} verdict - Verdict
  * @param {boolean} isAdmin - Viewer holds the system
  * @return {boolean} - Closed
@@ -59,7 +59,7 @@ export const isClosed = (verdict: FeatureVerdict, isAdmin: boolean): boolean =>
   verdict.mode === FeatureModes.Off || (verdict.mode === FeatureModes.Admins && !isAdmin)
 
 /**
- * Every feature closed to a viewer, parents' switches included
+ * Every feature closed to a viewer
  * @param {ReadonlyMap<string, FeatureState>} overrides - Switches away from default
  * @param {boolean} isAdmin - Viewer holds the system
  * @return {string[]} - Closed keys

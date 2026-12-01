@@ -1,11 +1,11 @@
-import type { ActivityEntry } from '@/core/services/system/ActivityService'
+import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
 import { JOURNAL_COPY } from '@/declarations/system/monitoring/journal'
-import { EVENT_TYPES, LOG_LEVELS } from '@/utils/constants/events'
+import { EVENT_TYPES, LOG_LEVELS } from '@/utils/constants/organisation/events'
 
-// Leading characters a spreadsheet reads as a formula
+// Leading characters read as formula
 const FORMULA_START = /^[=+\-@\t\r]/
 
-// One quoted, neutralised cell
+// One quoted
 const cell = (value: string | null): string => {
   const text = value ?? ''
   const safe = FORMULA_START.test(text) ? `'${text}` : text

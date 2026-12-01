@@ -8,29 +8,29 @@ import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { WEEK_GRID_DAYS, addDays, startOfDay } from '@/utils/format/time/days'
 import { conflict, notFound } from '@/core/lib/errors'
 import { readDateRange, readList, readText } from '@/core/lib/forms/values'
-import { milestoneIndex } from '@/core/lib/academy/parkourTimeline'
-import type { ParkourPhase } from '@/core/lib/academy/parkour'
+import { milestoneIndex } from '@/core/lib/academy/journey/parkourTimeline'
+import type { ParkourPhase } from '@/core/lib/academy/journey/parkour'
 import { resolveBoth } from '@/core/services/academy/parkour/phases'
 import { assertRecruitmentOver } from '@/core/services/academy/recruitmentGate'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { PARKOUR_COPY } from '@/declarations/academy/parkour'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
-import type { SessionDetail, SessionSummary } from '@/types/academy'
-import type { FormValues } from '@/types/forms'
+import type { SessionDetail, SessionSummary } from '@/types/training/academy'
+import type { FormValues } from '@/types/content/forms'
 import {
   AcademyJuniorStatuses,
   AcademySessionStatuses,
   AcademyStages,
-} from '@/utils/constants/hierarchy'
-import type { AcademySessionStatusName } from '@/utils/constants/hierarchy'
-import { IntegrationLinkKinds } from '@/utils/constants/integration'
+} from '@/utils/constants/training/academy'
+import type { AcademySessionStatusName } from '@/utils/constants/access/hierarchy'
+import { IntegrationLinkKinds } from '@/utils/constants/platform/integration'
 import { listJuniors } from '@/core/services/academy/juniors/JuniorService'
 import { sessionInScope } from '@/core/services/academy/lookups'
 import { listAwaiting } from '@/core/services/academy/awaiting'
 import { SESSION_SHAPE, sessionNumbers, toSummary } from '@/core/services/academy/sessionView'
 
 /**
- * Phase of every junior of the given sessions, furthest along first
+ * Junior phases of sessions
  * @param {string[]} sessionIds - Session identifiers
  * @return {Promise<Map<string, ParkourPhase[]>>} - Phases by session
  */
@@ -85,7 +85,7 @@ const proposedEnd = (startsAt: Date): Date =>
   addDays(startsAt, ACADEMY_SETTINGS.weeksMin * WEEK_GRID_DAYS)
 
 /**
- * Turn parsed values into a session payload
+ * Parsed values as session payload
  * @param {FormValues} values - Parsed body
  * @return {object} - Database payload
  */
@@ -98,15 +98,15 @@ const toSessionData = (values: FormValues) => {
     status: (readText(values, 'status') ??
       AcademySessionStatuses.Draft) as AcademySessionStatusName,
     startsAt,
-    // An unset end date lands on the shortest run the settings allow
+    // Unset end lands on shortest run
     endsAt: endsAt ?? proposedEnd(startsAt),
   }
 }
 
 /**
- * Open the integration link of a session once it starts taking applications
+ * Open integration link on session start
  * @param {string} sessionId - Session identifier
- * @param {AcademySessionStatusName} status - Status the session was just set to
+ * @param {AcademySessionStatusName} status - Status the session was set to
  * @return {Promise<void>} - Applied
  */
 
@@ -116,7 +116,7 @@ const ensureSessionInvite = async (
 ): Promise<void> => {
   if (status !== AcademySessionStatuses.Open) return
 
-  // A campaign hands out its own link
+  // Campaign hands out its own link
   const fed = await prisma.recruitmentSession.count({ where: { academySessionId: sessionId } })
   if (fed > 0) return
 
@@ -218,7 +218,7 @@ export const launchPromotion = async (id: string): Promise<void> => {
 }
 
 /**
- * Refuse to launch a promotion while a confirmed junior still has no Référent
+ * Refuse promotion launch with no referent
  * @param {string} id - Session identifier
  * @return {Promise<void>} - Throws when a referent is missing
  */
@@ -245,7 +245,7 @@ const ensureLaunchable = async (id: string): Promise<void> => {
 }
 
 /**
- * Start a promotion for real: its day starts now
+ * Start promotion for real now
  * @param {string} id - Session identifier
  * @return {Promise<void>} - Launched
  */
@@ -255,7 +255,7 @@ const launchSession = async (id: string): Promise<void> => {
 
   await prisma.$transaction([
     prisma.academySession.update({ where: { id }, data: { startsAt } }),
-    // Only the seats whose form came back leave
+    // Only seats with form back leave
     prisma.academyJunior.updateMany({
       where: {
         sessionId: id,
@@ -269,7 +269,7 @@ const launchSession = async (id: string): Promise<void> => {
 }
 
 /**
- * Close and drop a session
+ * Close & drop a session
  * @param {string} id - Session identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<SessionSummary[]>} - Sessions

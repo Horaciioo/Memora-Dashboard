@@ -8,7 +8,7 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { useSyncedState } from '@/core/hooks/interaction/state/saved/useSyncedState'
 import { TWO_FACTOR_COPY } from '@/declarations/access/copy'
-import type { SealState, TwoFactorEnrolment, TwoFactorState } from '@/types/security'
+import type { SealState, TwoFactorEnrolment, TwoFactorState } from '@/types/system/security'
 
 /**
  * Second factor collection
@@ -40,14 +40,14 @@ export interface TwoFactorCollection {
   dismiss: () => void
 }
 
-// Shape both the enrolment and the drop routes answer with
+// Enrolment & drop routes shape
 type FactorPayload = TwoFactorState & { seal: SealState }
 
 /**
  * Drive the second factor
  * @param {TwoFactorState} initialState - Enrolment state resolved server-side
  * @param {SealState} initialSeal - Unlock window resolved server-side
- * @return {TwoFactorCollection} - State and mutations
+ * @return {TwoFactorCollection} - State & mutations
  */
 
 export const useTwoFactor = (
@@ -56,12 +56,12 @@ export const useTwoFactor = (
 ): TwoFactorCollection => {
   const router = useRouter()
   const { isSaving, issues, clearIssues, run } = useMutation()
-  // The server owns both: a window that ran out is resealed on the next render
+  // Ran-out window resealed on render
   const [state, setState] = useSyncedState(initialState)
   const [seal, setSeal] = useSyncedState(initialSeal)
   const [enrolment, setEnrolment] = useState<TwoFactorEnrolment | null>(null)
 
-  // Every sealed value on screen was rendered on the server
+  // Sealed values rendered on server
   const replay = useCallback(() => router.refresh(), [router])
 
   const enrol = useCallback(async () => {

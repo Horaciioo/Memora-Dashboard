@@ -1,9 +1,9 @@
-// Weekdays offered by default, Monday to Saturday
+// Weekdays offered by default
 const OPEN_WEEKDAYS = [1, 2, 3, 4, 5, 6]
 
 /**
- * Minutes since midnight of a wall clock
- * @param {string} time - Wall clock, HH:MM
+ * Minutes since midnight
+ * @param {string} time - Wall clock
  * @return {number} - Minutes
  */
 
@@ -23,7 +23,7 @@ export const clockOf = (minutes: number): string =>
   `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`
 
 /**
- * Slot starts of one day, every step from the opening to the last slot that still ends in time
+ * Slot starts of one day
  * @param {string} from - Opening wall clock
  * @param {string} to - Closing wall clock
  * @param {number} step - Slot length in minutes
@@ -41,10 +41,10 @@ export const slotClocks = (from: string, to: string, step: number): string[] => 
 }
 
 /**
- * Days of a range that a period opens on
+ * Days range period opens on
  * @param {string} fromDay - First ISO day
  * @param {string} toDay - Last ISO day
- * @param {number[]} [weekdays] - Weekdays kept, 1 for Monday
+ * @param {number[]} [weekdays] - Weekdays kept
  * @return {string[]} - ISO days
  */
 

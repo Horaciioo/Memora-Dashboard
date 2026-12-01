@@ -12,7 +12,7 @@ export interface ScrollCardProps {
 }
 
 /**
- * Card that never outgrows its box, scrolling with a shadow where more lies below
+ * Card that never outgrows its box
  * @param {string} [title] - Small heading
  * @param {ReactNode} children - Card content
  * @return {JSX.Element}
@@ -22,7 +22,7 @@ export const ScrollCard = ({ title, children }: ScrollCardProps) => {
   const area = useRef<HTMLDivElement>(null)
   const [hasMore, setHasMore] = useState(false)
 
-  // Watch the scroll position and the size
+  // Watch the scroll position & the size
   useEffect(() => {
     const node = area.current
     if (!node) return

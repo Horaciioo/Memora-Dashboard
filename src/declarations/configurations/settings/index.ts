@@ -1,44 +1,39 @@
+export { PAGINATION_SETTINGS } from '@/declarations/configurations/settings/forms/pagination'
+export { FORM_SETTINGS } from '@/declarations/configurations/settings/forms/fields'
+export { SEARCH_SETTINGS } from '@/declarations/configurations/settings/forms/search'
+export { FILE_SETTINGS } from '@/declarations/configurations/settings/forms/files'
+export { EMOJI_SETTINGS } from '@/declarations/configurations/settings/forms/emojis'
+export { COLOUR_SETTINGS } from '@/declarations/configurations/settings/forms/colours'
+export { ABSENCE_SETTINGS } from '@/declarations/configurations/settings/work/absences'
 export {
-  PAGINATION_SETTINGS,
-  FORM_SETTINGS,
-  SEARCH_SETTINGS,
-  FILE_SETTINGS,
-  EMOJI_SETTINGS,
-  COLOUR_SETTINGS,
-} from '@/declarations/configurations/settings/forms'
-export {
-  ABSENCE_SETTINGS,
   NOTIFICATION_SETTINGS,
-  CALENDAR_SETTINGS,
   NUDGE_SETTINGS,
-  GESTURE_SETTINGS,
-  AGENDA_SETTINGS,
-  HOME_SETTINGS,
-  TOUR_SETTINGS,
-  MANAGEMENT_SETTINGS,
-} from '@/declarations/configurations/settings/work'
+} from '@/declarations/configurations/settings/work/notifications'
+export { CALENDAR_SETTINGS } from '@/declarations/configurations/settings/work/calendar'
+export { GESTURE_SETTINGS } from '@/declarations/configurations/settings/work/gestures'
+export { AGENDA_SETTINGS } from '@/declarations/configurations/settings/work/agenda'
+export { HOME_SETTINGS } from '@/declarations/configurations/settings/work/home'
+export { TOUR_SETTINGS } from '@/declarations/configurations/settings/work/tour'
+export { MANAGEMENT_SETTINGS } from '@/declarations/configurations/settings/work/management'
+export { LIVECON_SETTINGS } from '@/declarations/configurations/settings/lives/livecon'
+export { LIVE_SETTINGS } from '@/declarations/configurations/settings/lives/lives'
+export { SANCTION_SETTINGS } from '@/declarations/configurations/settings/lives/sanctions'
+export { SCOPE_SETTINGS } from '@/declarations/configurations/settings/security/perimeter'
+export { AUTH_SETTINGS } from '@/declarations/configurations/settings/security/authentication'
+export { TWO_FACTOR_SETTINGS } from '@/declarations/configurations/settings/security/twoFactor'
+export { RETENTION_SETTINGS } from '@/declarations/configurations/settings/security/retention'
+export { TIMEOUT_SETTINGS } from '@/declarations/configurations/settings/security/timeouts'
+export { CACHE_SETTINGS } from '@/declarations/configurations/settings/security/cache'
+export { FAILURE_SETTINGS } from '@/declarations/configurations/settings/security/failures'
 export {
-  LIVECON_SETTINGS,
-  LIVE_SETTINGS,
-  SANCTION_SETTINGS,
-} from '@/declarations/configurations/settings/lives'
-export {
-  SCOPE_SETTINGS,
-  AUTH_SETTINGS,
-  TWO_FACTOR_SETTINGS,
+  RATE_LIMIT_FILES,
   readRateLimitWindow,
-  RETENTION_SETTINGS,
-  TIMEOUT_SETTINGS,
-  CACHE_SETTINGS,
-  FAILURE_SETTINGS,
-} from '@/declarations/configurations/settings/security'
-export type { RateLimitWindow } from '@/declarations/configurations/settings/security'
-export {
-  ACADEMY_SETTINGS,
-  LEGACY_SETTINGS,
-  EXERCISE_SETTINGS,
-  APPLICATION_SETTINGS,
-} from '@/declarations/configurations/settings/academy'
+} from '@/declarations/configurations/settings/security/rateLimits'
+export type { RateLimitWindow } from '@/declarations/configurations/settings/security/rateLimits'
+export { ACADEMY_SETTINGS } from '@/declarations/configurations/settings/academy/academy'
+export { LEGACY_SETTINGS } from '@/declarations/configurations/settings/academy/legacy'
+export { EXERCISE_SETTINGS } from '@/declarations/configurations/settings/academy/exercises'
+export { APPLICATION_SETTINGS } from '@/declarations/configurations/settings/academy/application'
 export { UNBAN_SETTINGS } from '@/declarations/configurations/settings/unban'
 export { RESPONSIVE_SETTINGS } from '@/declarations/configurations/settings/responsive'
 export { RECAP_SETTINGS } from '@/declarations/configurations/settings/recap'

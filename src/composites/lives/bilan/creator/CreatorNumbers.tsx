@@ -1,4 +1,4 @@
-import type { BilanFigure, BilanFigureId } from '@/core/lib/lives/bilanFigures'
+import type { BilanFigure, BilanFigureId } from '@/core/lib/lives/reports/bilanFigures'
 import { CREATOR_BILAN } from '@/declarations/ui/variants'
 
 export interface CreatorNumbersProps {
@@ -13,7 +13,7 @@ const say = (value: string): string =>
   /^\d{4,}$/.test(value) ? Number(value).toLocaleString('fr-FR') : value
 
 /**
- * By the numbers: six giant figures, labels kept short
+ * Six giant figures
  * @param {BilanFigure[]} figures - Figures of the bilan
  * @return {JSX.Element}
  */

@@ -1,14 +1,14 @@
 import { actionIntent, actionLabel } from '@/core/lib/modview/actions'
 import type { ActionTarget } from '@/core/lib/modview/actions'
-import { MODVIEW_ACTION_ICONS } from '@/declarations/modview/actions'
+import { MODVIEW_ACTION_ICONS } from '@/declarations/modview/actions/actions'
 import type { MenuItem } from '@/managers/front-end'
 import type { GateCheck } from '@/composites/modview/types'
-import type { ModActionConfig } from '@/types/modview'
+import type { ModActionConfig } from '@/types/live/actions'
 
 /**
- * Menu entries of some actions, the same list as the buttons
+ * Menu entries of some actions
  * @param {ModActionConfig[]} actions - Actions to list
- * @param {ActionTarget} target - Viewer and line
+ * @param {ActionTarget} target - Viewer & line
  * @param {GateCheck} gate - Permission check
  * @param {(action: ModActionConfig) => void} run - Action runner
  * @return {MenuItem[]} - Entries

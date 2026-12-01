@@ -1,12 +1,13 @@
-import type { PermissionHelpers } from '@/types/auth'
-import type { MeetingDetail, MeetingSummary, ProjectDetail } from '@/types/work'
-import { Permissions } from '@/utils/constants/permissions'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { MeetingDetail, MeetingSummary } from '@/types/organisation/meetings'
+import type { ProjectDetail } from '@/types/organisation/projects'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Strip the written content of a meeting
+ * Strip written content of meeting
  * @param {MeetingSummary} meeting - Meeting card
  * @param {boolean} readsContent - Viewer may read what was written
- * @return {MeetingSummary} - Card without introduction, outro and minutes
+ * @return {MeetingSummary} - Card without introduction
  */
 
 export const hideMeetingContent = (
@@ -24,7 +25,7 @@ export const hideMeetingContent = (
       }
 
 /**
- * Strip a meeting file down to what the viewer may read
+ * Strip meeting file to viewer read
  * @param {MeetingDetail} detail - Meeting file
  * @param {PermissionHelpers} access - Permission helpers
  * @return {MeetingDetail} - Redacted file
@@ -40,7 +41,7 @@ export const redactMeeting = (detail: MeetingDetail, access: PermissionHelpers):
 }
 
 /**
- * Strip a project file down to what the viewer may read
+ * Strip project file to viewer read
  * @param {ProjectDetail} detail - Project file
  * @param {PermissionHelpers} access - Permission helpers
  * @return {ProjectDetail} - Redacted file

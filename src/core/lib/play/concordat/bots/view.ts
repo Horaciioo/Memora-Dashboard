@@ -1,12 +1,16 @@
 import { alliesOf, hasTreaty } from '@/core/lib/play/concordat/diplomacy'
 import { neighborsOf, NEIGHBOR_SLOTS } from '@/core/lib/play/concordat/map'
-import type { ConcordatBotProfile, ConcordatPlayerState, ConcordatState } from '@/types/concordat'
-import { ConcordatTerrains } from '@/utils/constants/concordat'
+import type {
+  ConcordatBotProfile,
+  ConcordatPlayerState,
+  ConcordatState,
+} from '@/types/games/concordat'
+import { ConcordatTerrains } from '@/utils/constants/games/concordat'
 
 const near = new Int32Array(NEIGHBOR_SLOTS)
 
 /**
- * What a bot may know: public figures of the nations it touches
+ * What bot may know of nations
  * @typedef {Object} ConcordatBotView
  */
 
@@ -14,7 +18,7 @@ export interface ConcordatBotView {
   me: ConcordatPlayerState
   // Free land touches the border
   freeContact: boolean
-  // Nations on the border, with their border tile count
+  // Nations on the border
   neighbours: { id: number; contact: number }[]
   allies: number
   corpsOut: number
@@ -29,16 +33,16 @@ export interface ConcordatBotContext {
   state: ConcordatState
   profile: ConcordatBotProfile
   view: ConcordatBotView
-  // Human away from the game, played prudently
+  // Human away from the game
   isCaretaker: boolean
-  // Stable noise of this decision, 0 to 1
+  // Stable noise of this decision
   roll: (salt: number) => number
-  // Urge to strike, 0 at the start to 1 once the game is old
+  // Urge to strike
   pressure: number
 }
 
 /**
- * Light view of a nation from its front
+ * Light view of nation from front
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Nation
  * @return {ConcordatBotView} - View
@@ -72,7 +76,7 @@ export const botViewOf = (state: ConcordatState, playerId: number): ConcordatBot
 }
 
 /**
- * A rival can be attacked: alive, bound by no treaty
+ * Rival can be attacked alive
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Attacker
  * @param {number} target - Rival

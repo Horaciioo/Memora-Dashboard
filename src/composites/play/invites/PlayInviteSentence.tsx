@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 
-import { noticeParts } from '@/core/lib/play/notices'
-import type { PlayNoticeView } from '@/types/play'
+import { noticeParts } from '@/core/lib/play/hub/notices'
+import type { PlayNoticeView } from '@/types/games/play/notices'
 
 /**
- * « Name t'invite à jouer au jeu », the name in bold
+ * « Name t'invite à jouer au jeu »
  * @param {Object} props - Sentence
  * @param {PlayNoticeView} props.notice - News
  * @param {string} props.nameClassName - Name classes

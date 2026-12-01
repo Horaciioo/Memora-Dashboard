@@ -7,16 +7,17 @@ import { PlatformError } from '@/core/lib/platforms/http'
 import type { PlatformGrant, PlatformIdentity } from '@/core/lib/platforms/grant'
 import { PLATFORM_LINKERS } from '@/core/lib/platforms/linkers'
 import { refreshTwitchGrant } from '@/core/lib/platforms/twitch/oauth'
-import { rankOfRole } from '@/core/lib/modview/tier'
-import { attributePlatformGestures } from '@/core/services/lives/ModerationLogService'
+import { rankOfRole } from '@/core/lib/modview/moderation/tier'
+import { attributePlatformGestures } from '@/core/services/lives/modview/ModerationLogService'
 import type { TwitchSeat } from '@/core/lib/platforms/twitch/helix'
 import { isTwitchConfigured } from '@/declarations/platforms/twitch'
-import { LivePlatforms } from '@/utils/constants/lives'
-import type { LivePlatformName } from '@/utils/constants/lives'
+import { LivePlatforms } from '@/utils/constants/live/lives'
+import type { LivePlatformName } from '@/utils/constants/live/lives'
 import { HELD_FUNCTIONS, toMemberFunctions } from '@/core/services/reference/functions'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import type { MemoraRank, SeatEmblem } from '@/types/modview'
-import type { PlatformLinkView } from '@/types/platforms'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
+import type { MemoraRank } from '@/types/live/chat'
+import type { SeatEmblem } from '@/types/live/modview'
+import type { PlatformLinkView } from '@/types/content/platforms'
 import { MINUTE_MS } from '@/utils/constants/time'
 
 // Renew this long before expiry
@@ -32,7 +33,7 @@ export type SeatLookup =
   | { ok: false; reason: 'notLinked' | 'revoked' | 'notConfigured' }
 
 /**
- * Seat of the channel owner, when linked with the right asked
+ * Seat of the channel owner
  * @param {string} broadcasterId - Channel
  * @param {string} scope - Twitch right needed
  * @return {Promise<{ accountId: string, seat: TwitchSeat } | null>} - Seat
@@ -83,7 +84,7 @@ export const storePlatformGrant = async (
     revokedAt: null,
   }
 
-  // A platform account belongs to one member at a time
+  // Platform account belongs to one member
   await prisma.$transaction([
     prisma.platformAccount.deleteMany({
       where: { platform, externalUserId: identity.id, NOT: { accountId } },
@@ -95,12 +96,12 @@ export const storePlatformGrant = async (
     }),
   ])
 
-  // Gestures made before the link now belong to the member
+  // Gestures before link belong to member
   await attributePlatformGestures(accountId, platform, identity.id).catch(() => null)
 }
 
 /**
- * Read a usable Twitch token of a member
+ * Usable Twitch token of member
  * @param {string} accountId - Member
  * @return {Promise<SeatLookup>} - Seat or reason
  */
@@ -144,7 +145,7 @@ export const readTwitchSeat = async (accountId: string): Promise<SeatLookup> => 
       login: stored.login,
     }
   } catch (error) {
-    // A refused refresh means the member revoked or Twitch expired the grant
+    // Refused refresh means revoked grant
     if (error instanceof PlatformError && error.status >= 400 && error.status < 500) {
       await prisma.platformAccount.update({
         where: { id: stored.id },
@@ -160,7 +161,7 @@ export const readTwitchSeat = async (accountId: string): Promise<SeatLookup> => 
 }
 
 /**
- * Mark a member's Twitch access as refused
+ * Mark member Twitch access refused
  * @param {string} accountId - Member
  * @return {Promise<void>} - Marked
  */
@@ -193,7 +194,7 @@ export const listPlatformLinks = async (accountId: string): Promise<PlatformLink
 }
 
 /**
- * Unlink a member's account on a platform
+ * Unlink member account on platform
  * @param {string} accountId - Member
  * @param {LivePlatformName} platform - Platform to leave
  * @return {Promise<void>} - Unlinked
@@ -216,7 +217,7 @@ export const unlinkPlatform = async (
 }
 
 /**
- * Memora ranks of the linked Twitch accounts
+ * Memora ranks linked Twitch accounts
  * @return {Promise<Record<string, MemoraRank>>} - Rank by Twitch user
  */
 
@@ -236,7 +237,7 @@ export const readTwitchRoster = async (): Promise<Record<string, MemoraRank>> =>
 }
 
 /**
- * Role and functions of the linked Twitch accounts, for the glyphs of the chat
+ * Role of linked Twitch accounts
  * @return {Promise<Record<string, SeatEmblem>>} - Emblem by Twitch user
  */
 

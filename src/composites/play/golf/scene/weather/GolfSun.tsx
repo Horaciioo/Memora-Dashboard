@@ -10,7 +10,7 @@ import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 const { light, sun } = GOLF_SCENE
 
 /**
- * Sun over the hole, its shadows framing the course
+ * Sun over the hole
  * @param {Object} props - Hole
  * @param {GolfHole} props.hole - Hole
  * @param {boolean} props.hasShadows - Shadows drawn

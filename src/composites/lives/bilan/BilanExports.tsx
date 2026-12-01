@@ -3,13 +3,13 @@
 import { DownloadButton } from '@/components/elements/actions/DownloadButton'
 import { PrintButton } from '@/components/elements/actions/PrintButton'
 import { Section } from '@/components/structures/page/Section'
-import type { BilanFigure } from '@/core/lib/lives/bilanFigures'
-import { bilanJson, logCsv, summaryCsv, timelineCsv } from '@/core/lib/lives/bilanExport'
+import type { BilanFigure } from '@/core/lib/lives/reports/bilanFigures'
+import { bilanJson, logCsv, summaryCsv, timelineCsv } from '@/core/lib/lives/reports/bilanExport'
 import type { LiveInsights } from '@/core/lib/lives/insights'
 import { BILAN_COPY } from '@/declarations/lives/bilan'
 import { LIVE_REPORT_COPY } from '@/declarations/lives/moderation'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
-import type { LiveLogLine } from '@/types/lives'
+import type { LiveLogLine } from '@/types/live/moderation'
 
 export interface BilanExportsProps {
   // File name stem

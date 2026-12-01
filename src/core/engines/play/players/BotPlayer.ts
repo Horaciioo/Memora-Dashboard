@@ -1,24 +1,25 @@
 import 'server-only'
 
 import { PLAY_BOTS } from '@/core/bots/play'
-import { toEngineSession } from '@/core/lib/play/session'
-import type { LoadedSession } from '@/core/lib/play/session'
-import { engineOf } from '@/core/services/play/PlaySessionService'
-import type { PlayBotMove, PlayPlayer } from '@/types/play'
+import { toEngineSession } from '@/core/lib/play/room/session'
+import type { LoadedSession } from '@/core/lib/play/room/session'
+import { engineOf } from '@/core/services/play/room/PlaySessionService'
+import type { PlayBotMove } from '@/types/games/play/bots'
+import type { PlayPlayer } from '@/types/games/play/lobby'
 
 /**
  * Board shared by a table's bots
  * @param {LoadedSession} session - Game
- * @return {Promise<unknown>} - Board, undefined when private
+ * @return {Promise<unknown>} - Board
  */
 
 export const sharedBotView = (session: LoadedSession): Promise<unknown> =>
   engineOf(session.game).botView?.(toEngineSession(session)) ?? Promise.resolve(undefined)
 
 /**
- * Board of each bot of a pass, read once when the game can
+ * Board of each bot in pass
  * @param {LoadedSession} session - Game
- * @return {Promise<(botId: string) => unknown>} - Board of a bot, undefined to read its own
+ * @return {Promise<(botId: string) => unknown>} - Bot board or undefined
  */
 
 export const botBoards = async (session: LoadedSession): Promise<(botId: string) => unknown> => {
@@ -31,7 +32,7 @@ export const botBoards = async (session: LoadedSession): Promise<(botId: string)
 }
 
 /**
- * Next move of a bot, read from its own view
+ * Next move of a bot
  * @param {LoadedSession} session - Game
  * @param {PlayPlayer} bot - Bot seat
  * @param {unknown} shared - Board shared by bots

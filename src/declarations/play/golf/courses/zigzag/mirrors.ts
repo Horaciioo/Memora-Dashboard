@@ -2,7 +2,7 @@ import { slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Le Labyrinthe de miroirs: four cells, a ring in each sending the ball clockwise to the next
+ * Le Labyrinthe de miroirs four cells
  * @return {GolfHoleLayout} - Hole
  */
 

@@ -10,7 +10,7 @@ import {
 import type { ReferenceResource } from '@/core/services/reference/ReferenceService/resources/shared'
 
 /**
- * Read the next free rank of the divisions
+ * Read next free division rank
  * @return {Promise<number>} - Next rank
  */
 
@@ -81,7 +81,7 @@ export const divisions: ReferenceResource = {
         data: {
           name: readText(values, 'name') ?? undefined,
           imagePath: readText(values, 'imagePath'),
-          // Only an administrator ever reaches this key
+          // Only administrator reaches this key
           ...('leadAssignable' in values
             ? { leadAssignable: readFlag(values, 'leadAssignable') }
             : {}),

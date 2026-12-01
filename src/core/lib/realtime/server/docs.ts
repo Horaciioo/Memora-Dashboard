@@ -14,7 +14,11 @@ import { fromBase64, toBase64 } from '@/core/lib/realtime/codec'
 import { eventFrame } from '@/core/lib/realtime/server/frames'
 import type { RealtimeConnection, RealtimeRequest } from '@/core/lib/realtime/server/types'
 import { PRESENCE_COPY } from '@/declarations/system/presence'
-import { REALTIME_EVENTS, REALTIME_OPS, REALTIME_SETTINGS } from '@/declarations/system/realtime'
+import {
+  REALTIME_EVENTS,
+  REALTIME_OPS,
+  REALTIME_SETTINGS,
+} from '@/declarations/system/infrastructure/realtime'
 
 /**
  * Where a shared document lives
@@ -40,7 +44,7 @@ interface DocSeat {
 }
 
 /**
- * Document open in memory while someone reads it
+ * Document open while someone reads
  * @typedef {Object} DocRoom
  */
 
@@ -77,7 +81,7 @@ const broadcast = (room: DocRoom, frame: string, except: unknown): void => {
 }
 
 /**
- * Write the document, one write at a time
+ * Write the document
  * @param {DocRoom} room - Room
  * @param {string} topic - Room topic
  * @return {Promise<void>} - Written
@@ -105,7 +109,7 @@ const persist = (room: DocRoom, topic: string): Promise<void> => {
 }
 
 /**
- * Debounced write, never later than the cap
+ * Debounced write
  * @param {DocRoom} room - Room
  * @param {string} topic - Room topic
  * @return {void}
@@ -123,7 +127,7 @@ const schedule = (room: DocRoom, topic: string): void => {
 }
 
 /**
- * Load a document once, however many open it together
+ * Load a document once
  * @param {string} topic - Room topic
  * @param {DocStore} store - Storage
  * @return {Promise<DocRoom>} - Room
@@ -151,7 +155,7 @@ const openRoom = (topic: string, store: DocStore): Promise<DocRoom> => {
         saving: Promise.resolve(),
       }
 
-      // Changes go out at once, the database later
+      // Changes go out at once
       doc.on('update', (update: Uint8Array, origin: unknown) => {
         broadcast(room, eventFrame(topic, REALTIME_EVENTS.doc, { u: toBase64(update) }), origin)
         const seat = room.seats.get(origin as RealtimeConnection)
@@ -159,7 +163,7 @@ const openRoom = (topic: string, store: DocStore): Promise<DocRoom> => {
         schedule(room, topic)
       })
 
-      // Carets relayed, owners tracked
+      // Carets relayed
       awareness.on(
         'update',
         (changes: Record<'added' | 'updated' | 'removed', number[]>, origin: unknown) => {
@@ -198,7 +202,7 @@ const unloadIfAlone = (room: DocRoom, topic: string): void => {
 }
 
 /**
- * Seat removal, document written and freed once alone
+ * Seat removal
  * @param {string} topic - Room topic
  * @param {RealtimeConnection} connection - Socket
  * @return {Promise<void>} - Left
@@ -219,7 +223,7 @@ const leaveDoc = async (topic: string, connection: RealtimeConnection): Promise<
 }
 
 /**
- * Seat a socket on a shared document, its access already checked
+ * Seat socket on shared document
  * @param {string} topic - Room topic
  * @param {RealtimeConnection} connection - Socket
  * @param {Object} options - Seat
@@ -235,14 +239,14 @@ export const joinDoc = async (
 ): Promise<() => void> => {
   const room = await openRoom(topic, store)
   room.seats.set(connection, { canWrite, clientIds: new Set() })
-  // Seated, the tab may sync now
+  // Seated
   connection.send(eventFrame(topic, REALTIME_EVENTS.docReady, null))
 
   return () => void leaveDoc(topic, connection)
 }
 
 /**
- * Change what a seated socket may do
+ * Change what seated socket may do
  * @param {string} topic - Room topic
  * @param {RealtimeConnection} connection - Socket
  * @param {boolean} canWrite - May change it
@@ -259,7 +263,7 @@ export const setDocWrite = (
 }
 
 /**
- * Seat of a socket on a document, refused when missing
+ * Seat of socket on document
  * @param {unknown} data - Raw body
  * @param {RealtimeConnection} connection - Socket
  * @return {{ room: DocRoom, seat: DocSeat, body: Record<string, unknown> }} - Seat
@@ -275,7 +279,7 @@ const seatOf = (data: unknown, connection: RealtimeConnection) => {
 }
 
 /**
- * Bytes of a body field, bounded
+ * Bytes of a body field
  * @param {unknown} value - Base64 field
  * @return {Uint8Array} - Bytes
  */
@@ -290,12 +294,12 @@ const bytesOf = (value: unknown): Uint8Array => {
 }
 
 /**
- * Shared document requests, a seat is the authorisation
+ * Shared document requests
  * @type {Record<string, RealtimeRequest>}
  */
 
 export const DOC_REALTIME_REQUESTS: Record<string, RealtimeRequest> = {
-  // What the tab misses, what the server holds
+  // What the tab misses
   [REALTIME_OPS.docSync]: async (_session, data, connection) => {
     const { room, body } = seatOf(data, connection)
     const vector = typeof body.sv === 'string' ? fromBase64(body.sv) : undefined
@@ -323,7 +327,7 @@ export const DOC_REALTIME_REQUESTS: Record<string, RealtimeRequest> = {
 }
 
 /**
- * Change a document from the server, seats see it at once
+ * Change a document from the server
  * @param {Object} input - Change
  * @param {string} input.topic - Room topic
  * @param {DocStore} input.store - Storage
@@ -351,7 +355,7 @@ export const editDoc = async ({
 }
 
 /**
- * Write every open document, on shutdown
+ * Write every open document
  * @return {Promise<void>} - Written
  */
 

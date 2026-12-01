@@ -1,13 +1,13 @@
 import { invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { replaceLadder } from '@/core/services/sanctions/SanctionService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { SANCTION_SETTINGS } from '@/declarations/configurations/settings'
 import { SANCTION_GRAVITY_REGISTRY } from '@/declarations/sanctions/registries'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import type { SanctionRungInput } from '@/types/sanctions'
-import type { SanctionGravityName } from '@/utils/constants/moderation'
-import { Permissions } from '@/utils/constants/permissions'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
+import type { SanctionRungInput } from '@/types/live/sanctions'
+import type { SanctionGravityName } from '@/utils/constants/live/moderation'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * Read the ordered steps

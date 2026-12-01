@@ -1,21 +1,21 @@
 'use client'
 
 import type { PeriodRun } from '@/core/lib/calendar/periodRuns'
-import { accentPaint } from '@/declarations/ui/theme'
+import { accentPaint } from '@/declarations/ui/theme/accents'
 import { CALENDAR_STYLES } from '@/declarations/ui/variants'
-import type { CalendarEntry } from '@/types/calendar'
+import type { CalendarEntry } from '@/types/organisation/calendar'
 import { cn } from '@/utils/classnames'
 
 export interface PeriodFrameLayerProps {
   runs: PeriodRun[]
-  // Columns of the row it sits over
+  // Columns of row it sits over
   columns: number
   onOpen: (entry: CalendarEntry) => void
   className?: string
 }
 
 /**
- * Rounded frames drawn around everything inside a period, its title written across the top
+ * Rounded frames inside period
  * @param {PeriodRun[]} runs - Runs of this row
  * @param {number} columns - Columns of the row
  * @param {(entry: CalendarEntry) => void} onOpen - Open a period

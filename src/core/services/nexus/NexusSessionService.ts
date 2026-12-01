@@ -41,7 +41,7 @@ export interface NexusCaller {
 }
 
 /**
- * Token a cookie carries and the hash stored for it
+ * Token cookie carries & hash
  * @typedef {Object} IssuedToken
  * @property {string} token - Cookie value
  * @property {Date} expiresAt - Expiry
@@ -55,7 +55,7 @@ export interface IssuedToken {
 /**
  * Outcome of a session lookup
  * @typedef {Object} SessionLookup
- * @property {'ok' | 'reauth' | 'none'} state - Usable, address moved, absent
+ * @property {'ok' | 'reauth' | 'none'} state - Usable
  * @property {NexusSession} [session] - Row when found
  */
 
@@ -83,7 +83,7 @@ export const csrfOf = (token: string): string =>
   crypto.createHash('sha256').update(`csrf:${token}`).digest('hex')
 
 /**
- * Compare an anti-forgery header with its token
+ * Compare anti-forgery header with token
  * @param {string} token - Cookie value
  * @param {string | null} header - Header value
  * @return {boolean} - Header is right
@@ -93,7 +93,7 @@ export const matchesCsrf = (token: string, header: string | null): boolean =>
   header !== null && matchesToken(csrfOf(token), header)
 
 /**
- * Read the sign-in session of this request
+ * Read sign-in session of request
  * @param {string} accountId - Expected owner
  * @return {Promise<HostSession | null>} - Live session or null
  */
@@ -128,7 +128,7 @@ export const revokeNexusSession = async (id: string, reason: string): Promise<vo
 }
 
 /**
- * Close every console session of a member
+ * Close every console session of member
  * @param {string} accountId - Member
  * @param {string} reason - Why they closed
  * @return {Promise<number>} - Sessions closed
@@ -147,7 +147,7 @@ export const revokeAllNexusSessions = async (
 }
 
 /**
- * Open the stage that waits for Discord
+ * Open stage waiting for Discord
  * @param {HostSession} host - Sign-in session
  * @param {NexusCaller} caller - Who is calling
  * @return {Promise<IssuedToken>} - Pending token
@@ -185,7 +185,7 @@ export const openPendingSession = async (
 }
 
 /**
- * Find a console session and judge it against its caller
+ * Find console session & judge
  * @param {string | undefined} token - Cookie value
  * @param {HostSession} host - Sign-in session
  * @param {NexusCaller} caller - Who is calling
@@ -215,12 +215,12 @@ export const findNexusSession = async (
 
   if (!session || !bound) return { state: 'none' }
 
-  // A moved address asks for the password again
+  // Moved address asks password again
   return { state: session.address === caller.address ? 'ok' : 'reauth', session }
 }
 
 /**
- * Turn a pending stage into a console session
+ * Pending stage as console session
  * @param {NexusSession} pending - Pending row
  * @param {HostSession} host - Sign-in session
  * @param {NexusCaller} caller - Who is calling
@@ -235,10 +235,10 @@ export const unlockNexusSession = async (
   const now = new Date()
   const token = randomToken()
 
-  // Rotation, the pending token dies
+  // Rotation
   await revokeNexusSession(pending.id, 'rotated')
 
-  // Lives as long as the sign-in itself
+  // Lives as long as sign-in itself
   await prisma.nexusSession.create({
     data: {
       tokenHash: hashNexusToken(token),
@@ -258,7 +258,7 @@ export const unlockNexusSession = async (
 }
 
 /**
- * Record a fresh password check on a console session
+ * Record console session password check
  * @param {NexusSession} session - Console session
  * @param {NexusCaller} caller - Who is calling
  * @return {Promise<void>}

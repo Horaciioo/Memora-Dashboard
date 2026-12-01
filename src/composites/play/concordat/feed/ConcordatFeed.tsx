@@ -3,9 +3,9 @@
 import { useState } from 'react'
 
 import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
-import { PlaySessionFeed } from '@/composites/play/session/PlaySessionFeed'
-import type { PlayFeedLine } from '@/composites/play/session/PlaySessionFeed'
-import { useConcordatGame } from '@/core/hooks/data/play/useConcordatGame'
+import { PlaySessionFeed } from '@/composites/play/session/chat/PlaySessionFeed'
+import type { PlayFeedLine } from '@/composites/play/session/chat/PlaySessionFeed'
+import { useConcordatGame } from '@/core/hooks/data/play/games/useConcordatGame'
 import type { ConcordatBoard } from '@/core/lib/play/concordat'
 import { CONCORDAT_FEED_COPY } from '@/declarations/play/concordat/hudCopy'
 
@@ -15,7 +15,7 @@ export interface ConcordatFeedProps {
   players: PlayFace[]
 }
 
-// A line read once, kept even when the thing it tells is gone
+// A line read once
 interface Told {
   kind: string
   actor: number
@@ -25,7 +25,7 @@ interface Told {
   at: Date
 }
 
-// Journal kinds with a line, announce is split by what it announces
+// Journal kinds with a line
 const lineKindOf = (kind: string, actor: number, victim: number): string => {
   if (kind === 'landed' && victim === 0) return 'landedFree'
   if (kind === 'announce') return actor === 5 ? 'warning' : 'worldAnnounce'
@@ -34,14 +34,14 @@ const lineKindOf = (kind: string, actor: number, victim: number): string => {
 }
 
 /**
- * Concordat feed, a line per event the chat can tell, attacks included, offers go to the popup
- * @param {ConcordatFeedProps} props - Game and faces
+ * Concordat feed
+ * @param {ConcordatFeedProps} props - Game & faces
  * @return {JSX.Element | null}
  */
 
 export const ConcordatFeed = ({ sessionId, board, players }: ConcordatFeedProps) => {
   const { client } = useConcordatGame(sessionId, board)
-  // Lines in the order they were first read
+  // Lines in first read order
   const [told, setTold] = useState<Record<string, Told>>({})
   if (!client) return null
 
@@ -61,7 +61,7 @@ export const ConcordatFeed = ({ sessionId, board, players }: ConcordatFeedProps)
       }
     }
   })
-  // An attack tells once, again when it comes back after a stop
+  // An attack tells once
   const attackers = new Set(
     client.me ? client.corps.filter((row) => row.target === client.me).map((row) => row.owner) : []
   )

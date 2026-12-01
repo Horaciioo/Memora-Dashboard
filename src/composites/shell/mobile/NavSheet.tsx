@@ -3,19 +3,19 @@
 import Link from '@/components/elements/navigation/AppLink'
 import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { BottomSheet } from '@/components/structures/overlays/BottomSheet'
 import { RailNav } from '@/composites/shell/rail/RailNav'
 import { RailShortcuts } from '@/composites/shell/rail/RailShortcuts'
 import { useRailEntries } from '@/core/hooks/interaction/layout/useRailEntries'
 import { ROUTES } from '@/declarations/navigation'
 import { NAV_SHEET } from '@/declarations/ui/blocks'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
-import { ICONS } from '@/declarations/ui/icons'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BOTTOM_SHEET } from '@/declarations/ui/variants'
 import { useTour } from '@/managers/front-end/TourManager'
-import type { ViewContext } from '@/types/access'
-import type { SessionUser } from '@/types/auth'
+import type { ViewContext } from '@/types/people/access'
+import type { SessionUser } from '@/types/people/auth'
 
 export interface NavSheetProps {
   open: boolean
@@ -28,7 +28,7 @@ export interface NavSheetProps {
 }
 
 /**
- * The rail's pages in a sheet rising from the bottom: account, the shortcuts and every group
+ * Rail pages sheet from bottom
  * @param {boolean} open - Sheet is mounted
  * @param {ViewContext} viewContext - View resolved server-side
  * @param {number} unreadCount - Unopened notifications resolved server-side
@@ -51,7 +51,7 @@ export const NavSheet = ({
   const { shortcuts, groups } = useRailEntries(viewContext)
   const BellIcon = ICONS.bell
 
-  // A page reached by the sheet closes it
+  // Page reached closes sheet
   useEffect(() => {
     onClose()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -71,7 +71,7 @@ export const NavSheet = ({
         </>
       }
     >
-      {/* A tap on any link leaves the sheet, even on the page already open */}
+      {/* Link tap leaves sheet */}
       <div
         className={NAV_SHEET.stack}
         onClick={(event) => {

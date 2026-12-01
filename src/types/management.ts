@@ -1,6 +1,6 @@
-import type { MemberAbsence, MemberTag } from '@/types/members'
-import type { MemberRoleName, MemberStatusName } from '@/utils/constants/hierarchy'
-import type { FunctionKindName } from '@/utils/constants/workflow'
+import type { MemberAbsence, MemberTag } from '@/types/people/members'
+import type { MemberRoleName, MemberStatusName } from '@/utils/constants/access/hierarchy'
+import type { FunctionKindName } from '@/utils/constants/organisation/workflow'
 
 /**
  * Member a management row speaks about
@@ -19,9 +19,9 @@ export interface ManagedMember {
 }
 
 /**
- * Absences of the perimeter and who they belong to
+ * Absences of the perimeter
  * @typedef {Object} ManagedAbsences
- * @property {MemberAbsence[]} absences - Requests, latest first
+ * @property {MemberAbsence[]} absences - Requests
  * @property {ManagedMember[]} members - Owners of the requests
  */
 
@@ -67,10 +67,10 @@ export interface ManagedNetwork {
 }
 
 /**
- * Networks of the perimeter and the profiles on them
+ * Perimeter networks & profiles
  * @typedef {Object} ManagedSocials
  * @property {ManagedSocial[]} socials - Profiles
- * @property {ManagedNetwork[]} networks - Declared networks, in display order
+ * @property {ManagedNetwork[]} networks - Declared networks
  */
 
 export interface ManagedSocials {
@@ -79,7 +79,7 @@ export interface ManagedSocials {
 }
 
 /**
- * Private remark and who it concerns
+ * Private remark & who it concerns
  * @typedef {Object} ManagedNote
  * @property {string} id - Note identifier
  * @property {ManagedMember} member - Whom it concerns
@@ -107,7 +107,7 @@ export interface ManagedNote {
  * @typedef {Object} ManagedBirthday
  * @property {string} id - Account identifier
  * @property {ManagedMember} member - Whose birthday
- * @property {string} birthday - ISO date, only month and day matter
+ * @property {string} birthday - ISO date
  */
 
 export interface ManagedBirthday {
@@ -135,7 +135,7 @@ export interface ManagedArrival {
 }
 
 /**
- * Function held by a member, null when none
+ * Function held by a member
  * @typedef {Object} ManagedFunction
  * @property {string} id - Row identifier
  * @property {ManagedMember} member - Who holds it
@@ -153,7 +153,7 @@ export interface ManagedFunction {
 /**
  * Functions of the perimeter
  * @typedef {Object} ManagedFunctions
- * @property {ManagedFunction[]} rows - One per member and function
+ * @property {ManagedFunction[]} rows - One per member & function
  * @property {{ id: string, label: string }[]} functions - Active functions in display order
  */
 

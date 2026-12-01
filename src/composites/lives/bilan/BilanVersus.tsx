@@ -4,7 +4,7 @@ import type { BaselineRow, LiveBaseline, LiveInsights } from '@/core/lib/lives/i
 import { BILAN_COPY } from '@/declarations/lives/bilan'
 import { CHART, LIVE_REPORT } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { formatSpan } from '@/utils/format/modview'
+import { formatSpan } from '@/utils/format/domains/modview'
 
 export interface BilanVersusProps {
   insights: LiveInsights
@@ -27,7 +27,7 @@ const say = (id: BaselineRow['id'], value: number): string =>
   id === 'duration' ? formatSpan(value) : String(Math.round(value * 10) / 10)
 
 /**
- * Share of a change as a signed percentage
+ * Signed change percentage
  * @param {number | null} change - Ratio
  * @return {string} - Spoken change
  */
@@ -40,7 +40,7 @@ const sayChange = (change: number | null): string => {
 }
 
 /**
- * This live against the creator's previous ones
+ * Live against previous ones
  * @param {LiveInsights} insights - Insights
  * @param {LiveBaseline | null} baseline - Average before
  * @param {number} actions - Gestures of this live

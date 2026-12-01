@@ -10,7 +10,7 @@ import {
   resolveInvite,
   submitIntegration,
 } from '@/core/services/onboarding/IntegrationService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 
 export const POST = createPublicRoute({
   status: 201,
@@ -20,7 +20,7 @@ export const POST = createPublicRoute({
     const cookieStore = await cookies()
     const ticket = unpackTicket(cookieStore.get(INTEGRATION_TICKET_COOKIE)?.value)
 
-    // The identity is the one the server itself resolved
+    // Identity is the one resolved
     if (!ticket || ticket.token !== params.token) throw notFound()
 
     const invite = await resolveInvite(params.token)

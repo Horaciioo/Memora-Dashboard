@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Button } from '@/components/elements/actions/Button'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import AppLink from '@/components/elements/navigation/AppLink'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { Section } from '@/components/structures/page/Section'
 import { PrivilegedMembers } from '@/composites/system/PrivilegedMembers'
 import { listMembers } from '@/core/services/members/MemberService'
@@ -10,12 +10,12 @@ import { requireSystem } from '@/core/wrappers/requireUser'
 import { ROUTES } from '@/declarations/navigation'
 import { SYSTEM_COPY } from '@/declarations/system/copy'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
-import { GLOBAL_ROLES } from '@/utils/constants/hierarchy'
+import { GLOBAL_ROLES } from '@/utils/constants/access/hierarchy'
 
 export const metadata: Metadata = { title: SYSTEM_COPY.privilegedTitle }
 
 /**
- * Admins and Employés, listed apart from the moderators and editable in full
+ * Admins & Employés
  * @return {Promise<JSX.Element>} - Privileged accounts page
  */
 

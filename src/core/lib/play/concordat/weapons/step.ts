@@ -7,13 +7,13 @@ import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { addZone } from '@/core/lib/play/concordat/zones'
 import { silosOf, stockCap, weaponsOn } from '@/core/lib/play/concordat/weapons/rules'
 import { CONCORDAT, CONCORDAT_TICKS_PER_SECOND } from '@/declarations/play/concordat/rules'
-import type { ConcordatBuilding, ConcordatState, ConcordatStrike } from '@/types/concordat'
+import type { ConcordatBuilding, ConcordatState, ConcordatStrike } from '@/types/games/concordat'
 import {
   ConcordatBuildingKinds,
   ConcordatScarKinds,
   ConcordatTerrains,
   ConcordatZoneKinds,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 const { weapons, air } = CONCORDAT
 
@@ -22,7 +22,7 @@ const interceptChance = (state: ConcordatState, strike: ConcordatStrike): number
   const holder = state.owner[strike.tile]
   if (!holder || strike.kind === 'shell' || strike.kind === 'mirv') return 0
 
-  // Fortresses stop no strike, only research and SAM batteries do
+  // Fortresses stop no strike
   return Math.min(weapons.interceptCap, state.effects[holder - 1].intercept)
 }
 
@@ -38,7 +38,7 @@ const detonate = (state: ConcordatState, strike: ConcordatStrike): void => {
       hits.set(holder, (hits.get(holder) ?? 0) + 1)
   })
 
-  // Troops are emptied from the tiles hit, nothing is conquered
+  // Troops emptied from hit tiles
   let main = 0
   const factor = weapons.lossFactor[strike.kind]
   for (const [holder, count] of hits) {
@@ -52,7 +52,7 @@ const detonate = (state: ConcordatState, strike: ConcordatStrike): void => {
     if (count > (hits.get(main) ?? 0)) main = holder
   }
 
-  // Buildings in the disc fall, ships at sea go down
+  // Buildings in the disc fall
   const reaches = (tile: number): boolean => reachOf(tile, strike.tile, width) <= radius
   state.buildings = state.buildings.filter((building) => !reaches(building.tile))
   state.ships = state.ships.filter((ship) => !reaches(ship.tile))
@@ -73,7 +73,7 @@ const detonate = (state: ConcordatState, strike: ConcordatStrike): void => {
   })
 }
 
-// A multi-warhead missile splits over the land of its target, each warhead falls on its own
+// Multi-warhead splits over target land
 const split = (state: ConcordatState, carrier: ConcordatStrike): void => {
   const { width, height, terrain } = state.map
   const holder = state.owner[carrier.tile]
@@ -82,7 +82,7 @@ const split = (state: ConcordatState, carrier: ConcordatStrike): void => {
   const cy = Math.floor(carrier.tile / width)
 
   for (let index = 0; index < warheads; index++) {
-    // A few draws to find ground of the same nation, the centre when none
+    // Few draws find same ground
     let tile = carrier.tile
     for (let attempt = 0; attempt < 6; attempt++) {
       const x = Math.min(
@@ -115,7 +115,7 @@ const split = (state: ConcordatState, carrier: ConcordatStrike): void => {
   state.isSystemsDirty = true
 }
 
-// Strikes that reach their target or are shot down on the way
+// Strikes reaching target or shot down
 const land = (state: ConcordatState): void => {
   const due = state.strikes.filter(
     (strike) => strike.impactAt <= state.tick || (strike.killAt && strike.killAt <= state.tick)
@@ -144,7 +144,7 @@ const land = (state: ConcordatState): void => {
   }
 }
 
-// Chance a battery of this level stops the strike
+// Battery chance to stop strike
 const samChance = (level: number, strike: ConcordatStrike): number => {
   const base = air.samMissile[Math.min(level, air.samMissile.length) - 1]
 
@@ -153,7 +153,7 @@ const samChance = (level: number, strike: ConcordatStrike): number => {
   return strike.kind === 'heavy' || strike.kind === 'bombHuge' ? base * air.samHeavy : base
 }
 
-// Nearest ready anti-missile battery of a nation that covers a tile
+// Nearest ready anti-missile battery covering tile
 const readySam = (
   state: ConcordatState,
   holder: number,
@@ -180,7 +180,7 @@ const readySam = (
   return best
 }
 
-// Anti-missile batteries fire on the strikes about to land on their ground
+// Anti-missile batteries fire on incoming
 const defend = (state: ConcordatState): void => {
   const lead = ticksOf(air.samLeadSeconds)
   const flight = ticksOf(air.interceptSeconds)
@@ -224,7 +224,7 @@ const restock = (state: ConcordatState): void => {
 }
 
 /**
- * Add the upkeep of the stock to the effects
+ * Add stock upkeep to effects
  * @param {ConcordatState} state - Game
  * @return {void}
  */

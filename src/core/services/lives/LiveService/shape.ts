@@ -1,23 +1,24 @@
 import 'server-only'
-import { rankOfRole } from '@/core/lib/modview/tier'
+import { rankOfRole } from '@/core/lib/modview/moderation/tier'
 import { activeCoordinatorIds, coordinationGaps } from '@/core/lib/lives/coordination'
-import { isReopenable, liveAccess } from '@/core/lib/lives/access'
-import { livePermissions } from '@/core/lib/lives/permissions'
+import { isReopenable, liveAccess } from '@/core/lib/lives/rules/access'
+import { livePermissions } from '@/core/lib/lives/rules/permissions'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
-import { isIconName } from '@/declarations/ui/icons'
+import { isIconName } from '@/declarations/ui/glyphs/icons'
 import { HELD_FUNCTIONS, toMemberFunctions } from '@/core/services/reference/functions'
-import type { LivePerson, LiveView } from '@/types/lives'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import { AcademyJuniorStatuses, LEADERSHIP_ROLES } from '@/utils/constants/hierarchy'
-import { CoordinationStatuses } from '@/utils/constants/lives'
-import type { LiveStatusName } from '@/utils/constants/lives'
-import type { PermissionName } from '@/utils/constants/permissions'
-import { Permissions } from '@/utils/constants/permissions'
-import type { AttendanceStatusName } from '@/utils/constants/workflow'
+import type { LivePerson, LiveView } from '@/types/live/lives'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
+import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
+import { LEADERSHIP_ROLES } from '@/utils/constants/access/hierarchy'
+import { CoordinationStatuses } from '@/utils/constants/live/lives'
+import type { LiveStatusName } from '@/utils/constants/live/lives'
+import type { PermissionName } from '@/utils/constants/access/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 import type { Prisma } from '@prisma/client'
 import { MINUTE_MS } from '@/utils/constants/time'
 
-// Roles that run a live on the floor
+// Roles that run live on floor
 const RESPONSABLE_ROLES: string[] = LEADERSHIP_ROLES
 
 // Person shape every seat reads
@@ -76,7 +77,7 @@ const toPerson = (
   account ? { id: account.id, name: account.displayName, avatar: account.avatarUrl } : null
 
 /**
- * Map a live row to its view
+ * Map live row to its view
  * @param {LiveRow} row - Live row
  * @param {string} viewerId - Signed-in member
  * @param {PermissionName[]} held - Permissions held

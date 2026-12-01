@@ -12,7 +12,7 @@ export function formatNumber(num: number): string {
 
 /**
  * Format a ratio as a percentage
- * @param {number} ratio - Ratio, one for the whole
+ * @param {number} ratio - Ratio
  * @return {string} - Rounded percentage
  */
 
@@ -60,7 +60,7 @@ const BYTE_STEP = 1000
 /**
  * Format a byte count
  * @param {number} bytes - Byte count
- * @return {string} - Count and its unit
+ * @return {string} - Count & its unit
  */
 
 export function formatBytes(bytes: number): string {

@@ -1,6 +1,6 @@
 import { useLevelLook } from '@/composites/academy/course/useLevelLook'
 import type { ReadBlock } from '@/declarations/academy/curriculum/types'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_READ, COURSE_RULES } from '@/declarations/ui/variants'
 
 export interface RulesBlockProps {
@@ -8,7 +8,7 @@ export interface RulesBlockProps {
 }
 
 /**
- * What the moderation does at each Livecon level: one box each, the level laid over its top edge
+ * Moderation per Livecon level
  * @param {RulesBlockProps} props - Rows declared in code
  * @return {JSX.Element}
  */

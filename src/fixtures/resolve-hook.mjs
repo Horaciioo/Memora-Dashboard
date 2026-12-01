@@ -4,7 +4,7 @@ const SOURCE = new URL('../', import.meta.url)
 const EXTENSIONS = ['.ts', '/index.ts']
 
 /**
- * First file a bare module path points at
+ * Module path first file
  * @param {URL} base - Path without extension
  * @return {string | null} - File URL
  */
@@ -21,7 +21,7 @@ const withExtension = (base) => {
 }
 
 /**
- * Resolve @/ aliases and extensionless relative imports inside src
+ * Resolve aliases & relative imports
  * @param {string} specifier - Imported path
  * @param {object} context - Resolution context
  * @param {Function} next - Default resolver

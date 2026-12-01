@@ -1,8 +1,8 @@
-import { playSound, preloadSounds } from '@/core/lib/play/sounds'
+import { playSound, preloadSounds } from '@/core/lib/play/visuals/sounds'
 import { playLevelOf } from '@/core/store/play/playSound'
 import { LUDO_SOUNDS, LUDO_TAKES } from '@/declarations/play/ludo/sounds'
 import type { LudoSoundName, LudoTakeName } from '@/declarations/play/ludo/sounds'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
  * Ludo sound at the player's level
@@ -16,7 +16,7 @@ export const playLudoSound = (sound: LudoSoundName, level = 1): void => {
 }
 
 /**
- * One take of a sound heard often
+ * Sound often heard
  * @param {LudoTakeName} take - Sound
  * @param {number} [level] - Zero to one
  * @return {void}

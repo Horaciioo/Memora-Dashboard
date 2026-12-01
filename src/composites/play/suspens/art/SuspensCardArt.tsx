@@ -4,12 +4,12 @@ import {
   SuspensWall,
   SuspensWord,
 } from '@/composites/play/suspens/art/suspensNeon'
-import { GAME_ART_FRAMES } from '@/declarations/play/artFrames'
-import type { GameArtFrame } from '@/declarations/play/artFrames'
+import { GAME_ART_FRAMES } from '@/declarations/play/art/artFrames'
+import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 import { SUSPENS_BANNER } from '@/declarations/play/suspens/banner'
 
 /**
- * Game card of Suspens, the neon gallows half lit
+ * Game card of Suspens
  * @param {object} props - Frame
  * @return {JSX.Element}
  */

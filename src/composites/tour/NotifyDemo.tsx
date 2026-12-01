@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { MemoraMark } from '@/components/elements/display/marks/MemoraMark'
 import { TOUR_SETTINGS } from '@/declarations/configurations/settings'
 import { NOTIFY_DEMO } from '@/declarations/tour/deck'
@@ -11,7 +11,7 @@ import { TOUR_DECK } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Someone tries to notify a member in absence on a task, and Memora says no
+ * Member absent task notify
  * @return {JSX.Element}
  */
 

@@ -31,12 +31,13 @@ import type { NavalTable } from '@/core/services/play/naval/NavalTable'
 import { NAVAL_CHOREOGRAPHIES, NAVAL_DIRECTION } from '@/declarations/play/naval/choreographies'
 import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
 import { PLAY_ERRORS } from '@/declarations/play/copy'
-import { NavalModes, NavalResults, NavalWeapons, PlayBotKinds } from '@/utils/constants/play'
-import type { NavalWeaponName } from '@/utils/constants/play'
+import { NavalModes, NavalResults, NavalWeapons } from '@/utils/constants/games/naval'
+import { PlayBotKinds } from '@/utils/constants/games/play'
+import type { NavalWeaponName } from '@/utils/constants/games/play'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Milliseconds the screens need to play a strike
+ * Milliseconds for strike play
  * @param {NavalWeaponName} weapon - Weapon
  * @param {number} count - Squares struck
  * @param {boolean} isSunk - A ship went down
@@ -48,7 +49,7 @@ const playbackMs = (weapon: NavalWeaponName, count: number, isSunk: boolean): nu
   (isSunk ? NAVAL_SETTINGS.sunkMs : 0)
 
 /**
- * Clock of the next shooter, the last shot left to play out first
+ * Clock of the next shooter
  * @param {NavalTable} table - Table
  * @param {number} [animationMs] - Playback left
  * @return {Date} - End of the turn
@@ -60,7 +61,7 @@ const clockFrom = ({ now, settings }: NavalTable, animationMs = 0): Date =>
   )
 
 /**
- * Hand the turn to the next fighter afloat
+ * Turn to next fighter afloat
  * @param {NavalTable} table - Table
  * @param {NavalMatch} match - Match
  * @return {Promise<void>} - Written
@@ -87,7 +88,7 @@ export interface NavalStrikeAsk {
 }
 
 /**
- * Squares a strike would resolve on its target
+ * Squares strike resolves on target
  * @param {NavalTable} table - Table
  * @param {NavalMatch} match - Match
  * @param {NavalStrikeAsk} ask - Strike
@@ -110,7 +111,7 @@ const strikeCells = (
   })
 
 /**
- * Write a strike, the target out when its last ship sinks
+ * Write a strike
  * @param {NavalTable} table - Table
  * @param {NavalMatch} match - Match
  * @param {NavalStrikeAsk} ask - Strike
@@ -126,7 +127,7 @@ export const fireShot = async (
   const cells = strikeCells(table, match, ask)
   const fleet = captainOf(table, targetId)?.fleet ?? []
 
-  // One revision per strike, every square shares it
+  // One revision per strike
   table.game.rev += 1
   const shots = await table.tx.navalShot.createManyAndReturn({
     data: cells.map(({ x, y, result }) => ({
@@ -145,11 +146,11 @@ export const fireShot = async (
   table.shots.push(...shots)
   table.isDirty = true
 
-  // A sunk fleet leaves the fight, a bracket waits for its match to close
+  // A sunk fleet leaves the fight
   const isFleetDown = shipsAfloat(fleet, shotsAt(table, match.id, targetId)).length === 0
   if (isFleetDown && table.settings.mode !== NavalModes.Bracket) await eliminate(table, targetId)
 
-  // Turn goes on, or the match ends
+  // Turn goes on
   const alive = aliveIn(table, match)
   if (alive.length <= 1) {
     await finishMatch(table, match, alive[0] ?? shooterId)
@@ -172,7 +173,7 @@ export const fireShot = async (
 }
 
 /**
- * Squares a captain knows about one sea
+ * Squares captain knows of one sea
  * @param {NavalTable} table - Table
  * @param {NavalMatch} match - Match
  * @param {string} targetId - Target
@@ -204,7 +205,7 @@ const knowledgeOf = (table: NavalTable, match: NavalMatch, targetId: string): Na
 }
 
 /**
- * Shot played for a captain who let the clock run out
+ * Shot for captain clock ran out
  * @param {NavalTable} table - Table
  * @param {NavalMatch} match - Match
  * @return {Promise<void>} - Written
@@ -241,7 +242,7 @@ export const autoFire = async (table: NavalTable, match: NavalMatch): Promise<vo
 }
 
 /**
- * Check a strike a player asks for
+ * Check strike player asks for
  * @param {NavalTable} table - Table
  * @param {NavalMatch} match - Match
  * @param {Omit<NavalStrikeAsk, 'targetId'> & { targetId: string | null }} ask - Strike asked
@@ -260,13 +261,13 @@ export const checkShot = (
   const target = targetId ?? (enemies.length === 1 ? enemies[0] : null)
   if (!target || !enemies.includes(target)) throw conflict(PLAY_ERRORS.badTarget)
 
-  // Weapon drawn and turned a valid way
+  // Weapon drawn & turned a valid way
   const shooter = captainOf(table, shooterId)
   const isTurned =
     Number.isInteger(orientation) && orientation >= 0 && orientation < turnsOf(weaponOf(weapon))
   if (!shooter || shooter.weapon !== weapon || !isTurned) throw conflict(PLAY_ERRORS.badWeapon)
 
-  // Inside the sea, something left to strike
+  // Inside the sea
   const isAimed = isInside(cell.x, cell.y, table.sea.size)
   if (!isAimed || !strikeCells(table, match, { ...ask, targetId: target }).length)
     throw conflict(PLAY_ERRORS.badSquare)

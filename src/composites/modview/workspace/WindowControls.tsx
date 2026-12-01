@@ -6,7 +6,7 @@ import type { WindowChrome } from '@/composites/modview/workspace/WindowChrome'
 import { useMenu } from '@/managers/front-end'
 import type { MenuItem } from '@/managers/front-end'
 import { MODVIEW_WORKSPACE_COPY } from '@/declarations/modview/workspace'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_WINDOW } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -16,7 +16,7 @@ export interface WindowControlsProps {
 }
 
 /**
- * Menu of a window: sizes, fold, full screen, hide
+ * Window menu sizes & fold
  * @param {WindowChrome} chrome - Window chrome
  * @return {MenuItem[]} - Entries
  */

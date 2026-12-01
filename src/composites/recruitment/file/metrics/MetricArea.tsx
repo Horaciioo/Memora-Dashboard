@@ -18,7 +18,7 @@ export interface MetricAreaProps {
 const FULL = 100
 
 /**
- * Curve through the points, flat at each one so it never overshoots
+ * Curve through the points
  * @param {{ x: number, y: number }[]} points - Points in the 0-100 box
  * @return {string} - Path data
  */
@@ -35,8 +35,8 @@ const curve = (points: { x: number; y: number }[]): string =>
     .join(' ')
 
 /**
- * Metric as a soft area under a line, one dot per day
- * @param {MetricAreaProps} props - Days and spoken name
+ * Metric soft area under line
+ * @param {MetricAreaProps} props - Days & spoken name
  * @return {JSX.Element}
  */
 

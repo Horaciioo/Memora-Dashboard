@@ -16,9 +16,9 @@ import { CONCORDAT_ART } from '@/declarations/play/concordat/art'
 
 const { zoom, maxDpr } = CONCORDAT_ART
 
-// Pixels a pointer may drift and still tap
+// Pointer drift px still taps
 const TAP_SLOP = 6
-// Free margin around the map in pixels
+// Free margin around map px
 const SLACK = 48
 const ARROWS: Record<string, [number, number]> = {
   ArrowLeft: [1, 0],
@@ -36,7 +36,7 @@ export interface ConcordatCameraProps {
   canvas: RefObject<HTMLCanvasElement | null>
   mapWidth: number
   mapHeight: number
-  // Tile the first view lands on, none shows the whole map
+  // Tile the first view lands on
   focusTile: number
   // Redraw request
   invalidate: () => void
@@ -46,9 +46,9 @@ export interface ConcordatCameraProps {
 }
 
 /**
- * Camera of the map: size of the canvas, drag, wheel, pinch and arrow keys
- * @param {ConcordatCameraProps} props - Elements and callbacks
- * @return {Object} - Camera and size refs, recentre on a tile
+ * Map camera controls
+ * @param {ConcordatCameraProps} props - Elements & callbacks
+ * @return {Object} - Camera & size refs
  */
 
 export const useConcordatCamera = ({
@@ -65,7 +65,7 @@ export const useConcordatCamera = ({
   const camera = useRef<ConcordatCamera>({ x: 0, y: 0, scale: 1 })
   const size = useRef({ width: 0, height: 0 })
   const [view, setView] = useState({ width: 0, height: 0 })
-  // Stays on the whole map until the player moves it
+  // Stays on whole map until moved
   const isFitted = useRef(true)
   const isLanded = useRef(false)
   const taps = useRef({ onTap, onHover, onMenu })
@@ -88,7 +88,7 @@ export const useConcordatCamera = ({
     [frameOf]
   )
 
-  // Zoom target, eased toward frame by frame
+  // Zoom target
   const goal = useRef<{ scale: number; x: number; y: number } | null>(null)
   const loop = useRef(0)
 
@@ -145,7 +145,7 @@ export const useConcordatCamera = ({
     [frameOf, place, stopGlide]
   )
 
-  // Canvas follows its box, pixel ratio capped
+  // Canvas follows its box
   useEffect(() => {
     const box = wrap.current
     const target = canvas.current
@@ -155,7 +155,7 @@ export const useConcordatCamera = ({
       const ratio = Math.min(maxDpr, window.devicePixelRatio || 1)
       size.current = { width: box.clientWidth, height: box.clientHeight }
       setView(size.current)
-      // Hidden box, nothing to frame yet
+      // Hidden box
       if (!size.current.width || !size.current.height) return
 
       target.width = Math.round(box.clientWidth * ratio)
@@ -163,7 +163,7 @@ export const useConcordatCamera = ({
       const frame = frameOf()
       if (!isLanded.current && focusTile >= 0) {
         isLanded.current = true
-        // A camera the player already placed stays where it is
+        // Placed camera stays where it is
         if (!isFitted.current) {
           place(camera.current)
 
@@ -188,7 +188,7 @@ export const useConcordatCamera = ({
     return () => observer.disconnect()
   }, [wrap, canvas, frameOf, place, focusTile])
 
-  // Wheel, drag, pinch and taps
+  // Wheel
   useEffect(() => {
     const box = wrap.current
     if (!box) return
@@ -206,7 +206,7 @@ export const useConcordatCamera = ({
       const [x, y] = local(event)
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 100 : 1
       const raw = event.deltaY * unit
-      // Trackpad residue is dropped, a pinch is amplified
+      // Trackpad residue is dropped
       if (!event.ctrlKey && Math.abs(raw) < zoom.deadZone) return
       const delta = Math.max(-300, Math.min(300, raw * (event.ctrlKey ? zoom.pinchBoost : 1)))
       stopGlide()
@@ -217,7 +217,7 @@ export const useConcordatCamera = ({
       if (event.button > 0) return
       const [x, y] = local(event)
       stopGlide()
-      // A lost release must not leave a ghost finger
+      // Lost release leaves no ghost finger
       if (event.pointerType === 'mouse') pointers.clear()
       pointers.set(event.pointerId, { x, y })
       box.setPointerCapture(event.pointerId)
@@ -292,7 +292,7 @@ export const useConcordatCamera = ({
     }
   }, [wrap, frameOf, limitsOf, place, stopGlide])
 
-  // Arrow keys pan, plus and minus zoom
+  // Arrow keys pan
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null

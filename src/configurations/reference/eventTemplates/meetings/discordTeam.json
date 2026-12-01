@@ -1,0 +1,16 @@
+{
+  "name": "Réunion d’équipe Discord",
+  "kind": "EVENT",
+  "summary": "Réunion de l’équipe Discord du créateur, avec ses Responsables.",
+  "accent": "#7a8fd6",
+  "visibility": "RESPONSABLES",
+  "defaultMinutes": 60,
+  "allDay": false,
+  "icon": "functionDiscord",
+  "rollCall": true,
+  "functionName": "Discord",
+  "weekday": 6,
+  "startTime": "17:30",
+  "category": "Réunions",
+  "meetingAudience": "DISCORD"
+}

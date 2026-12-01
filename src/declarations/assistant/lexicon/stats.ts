@@ -1,5 +1,5 @@
 /**
- * Period a figure can be asked over
+ * Period a figure can ask over
  * @typedef {Object} StatsPeriodDef
  * @property {string} id - Window id
  * @property {string[]} phrases - Folded runs of words
@@ -13,7 +13,7 @@ export interface StatsPeriodDef {
 }
 
 /**
- * Windows of time, the longest names are tried first
+ * Windows of time
  * @type {StatsPeriodDef[]}
  */
 
@@ -32,7 +32,7 @@ export const STATS_PERIODS: readonly StatsPeriodDef[] = [
 ]
 
 /**
- * Words that follow a number in « les 30 derniers jours »
+ * Words after thirty days
  * @type {{ last: string[], days: string[] }}
  */
 

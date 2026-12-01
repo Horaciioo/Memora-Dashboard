@@ -7,7 +7,7 @@ import { courseByKey } from '@/declarations/academy/curriculum'
 import { tradeOfFunction } from '@/declarations/reference/fixed'
 
 /**
- * Load a session inside scope or fail
+ * Load session in scope
  * @param {string} id - Session identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<{ id: string, functionId: string }>} - Session row
@@ -24,7 +24,7 @@ export const sessionInScope = async (id: string, scope: AcademyScope) => {
 }
 
 /**
- * Load a junior inside scope or fail
+ * Load junior in scope
  * @param {string} id - Junior identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<{ id: string, sessionId: string, accountId: string, session: { functionId: string } }>} - Junior row
@@ -41,7 +41,7 @@ export const juniorInScope = async (id: string, scope: AcademyScope) => {
 }
 
 /**
- * Load a review inside scope or fail
+ * Load review in scope
  * @param {string} id - Review identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<{ id: string, juniorId: string, status: ReviewStatusName, stage: AcademyStageName, advice: ReviewAdviceName }>} - Review row
@@ -57,7 +57,7 @@ export const reviewInScope = async (id: string, scope: AcademyScope) => {
 }
 
 /**
- * Load a note inside scope or fail
+ * Load note in scope
  * @param {string} id - Note identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<{ id: string, juniorId: string }>} - Note row
@@ -73,7 +73,7 @@ export const noteInScope = async (id: string, scope: AcademyScope) => {
 }
 
 /**
- * Load an objective inside scope or fail
+ * Load objective in scope
  * @param {string} id - Objective identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<{ id: string, juniorId: string }>} - Objective row
@@ -110,7 +110,7 @@ export const sessionTrainings = async (functionId: string, dispositifId?: string
   ])
   const trade = fn ? tradeOfFunction(fn.name) : null
 
-  // A course for other trades is ignored
+  // Course for other trades ignored
   return rows.filter((row) => {
     const course = row.curriculumKey ? courseByKey(row.curriculumKey) : undefined
 

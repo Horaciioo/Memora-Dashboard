@@ -2,7 +2,7 @@ import 'server-only'
 
 import { Prisma } from '@prisma/client'
 
-import { publishLive } from '@/core/lib/lives/bus'
+import { publishLive } from '@/core/lib/lives/chat/bus'
 import { CHANGE_SIGNALS } from '@/declarations/system/signals'
 import type { ChangeSignal } from '@/declarations/system/signals'
 
@@ -10,7 +10,7 @@ import type { ChangeSignal } from '@/declarations/system/signals'
 const timers = new Map<string, ReturnType<typeof setTimeout>>()
 
 /**
- * Tell every open session a signal was raised, writes landing together send one
+ * Tell open sessions signal raised
  * @param {ChangeSignal} signal - Signal raised
  * @return {void}
  */
@@ -51,7 +51,7 @@ const raises = (signal: ChangeSignal, model: string, operation: string, args: un
 }
 
 /**
- * Client extension raising the signals after any write that moves them
+ * Client extension raises signals after write
  * @type {ReturnType<typeof Prisma.defineExtension>}
  */
 

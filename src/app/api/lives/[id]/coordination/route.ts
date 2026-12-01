@@ -1,6 +1,6 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { answerCoordination } from '@/core/services/lives/CoordinationService'
-import { Permissions } from '@/utils/constants/permissions'
+import { answerCoordination } from '@/core/services/lives/team/CoordinationService'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 // Valid moment or nothing
 const readMoment = (value: unknown): Date | null => {

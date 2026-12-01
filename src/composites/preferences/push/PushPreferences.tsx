@@ -5,7 +5,7 @@ import { PushDeviceSection } from '@/composites/preferences/push/PushDeviceSecti
 import { PushDevicesSection } from '@/composites/preferences/push/PushDevicesSection'
 import { usePushDevice, usePushSettings } from '@/core/hooks/pwa'
 import { PREFERENCE_STYLES } from '@/declarations/ui/variants'
-import type { PushSettingsView } from '@/types/push'
+import type { PushSettingsView } from '@/types/system/push'
 
 export interface PushPreferencesProps {
   publicKey: string | null
@@ -13,8 +13,8 @@ export interface PushPreferencesProps {
 }
 
 /**
- * Notifications tab: this device, families and subscribed browsers
- * @param {string | null} publicKey - Server push key, null when not set up
+ * Notifications tab this device
+ * @param {string | null} publicKey - Server push key
  * @param {PushSettingsView} initial - Settings resolved server-side
  * @return {JSX.Element}
  */
@@ -23,7 +23,7 @@ export const PushPreferences = ({ publicKey, initial }: PushPreferencesProps) =>
   const device = usePushDevice(publicKey)
   const settings = usePushSettings(initial)
 
-  // Switching this browser updates its line below
+  // Switching browser updates line below
   const enable = async () => {
     const added = await device.enable()
     if (added) settings.keep(added)
@@ -34,7 +34,7 @@ export const PushPreferences = ({ publicKey, initial }: PushPreferencesProps) =>
     if ((await device.disable()) && endpoint) settings.drop(endpoint)
   }
 
-  // This browser forgotten from the list unsubscribes too, or it would sign back in
+  // Forgotten browser also unsubscribes
   const forget = (id: string) => {
     const isCurrent = settings.devices.some(
       (entry) => entry.id === id && entry.endpoint === device.endpoint

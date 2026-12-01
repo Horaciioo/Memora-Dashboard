@@ -3,12 +3,12 @@ import 'server-only'
 import { readNumberValue } from '@/core/lib/forms/values'
 import type { ProtectedRouteContext, RouteContext } from '@/core/lib/http/route'
 import type { ReviewTarget } from '@/core/services/unban/UnbanRequestService'
-import type { UnbanCaller } from '@/core/services/unban/requests/caller'
+import type { UnbanCaller } from '@/core/services/unban/requests/submission/caller'
 
 /**
- * Caller behind a protected route, with the perimeter resolved
+ * Caller behind a protected route
  * @param {Pick<ProtectedRouteContext, 'session' | 'access' | 'scope'>} context - Route context
- * @return {Promise<UnbanCaller>} - Rights, perimeter and member
+ * @return {Promise<UnbanCaller>} - Rights
  */
 
 export const unbanCaller = async ({
@@ -22,7 +22,7 @@ export const unbanCaller = async ({
 })
 
 /**
- * Request and counter a review route acts on
+ * Request & counter review acts on
  * @param {Pick<RouteContext, 'params' | 'body'>} context - Route context
  * @return {ReviewTarget} - Target
  */

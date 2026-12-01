@@ -3,7 +3,7 @@
 import { openRecap } from '@/core/lib/recap/client'
 import { useRecapStore } from '@/core/store/recap'
 import { RECAP_COPY } from '@/declarations/recap/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { RECAP_STYLES } from '@/declarations/ui/variants'
 import { useFeatures } from '@/managers/front-end/FeaturesManager'
 
@@ -12,7 +12,7 @@ export interface RecapMenuRowsProps {
 }
 
 /**
- * Rows that bring the recap back by hand, plus the made-up one of the dev build
+ * Rows bring recap back
  * @param {() => void} onLeave - Called once a row is chosen
  * @return {JSX.Element | null}
  */

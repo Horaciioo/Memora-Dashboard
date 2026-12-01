@@ -8,10 +8,11 @@ import { activeAbsenceFilter, toAbsence } from '@/core/services/absences/Absence
 import { toMemberNote } from '@/core/services/members/MemberFileService'
 import { PAGINATION_SETTINGS } from '@/declarations/configurations/settings'
 import { ABSENCE_STATUS_REGISTRY } from '@/declarations/reference/registries'
-import type { MemberAbsence, MemberDetail, MemberSummary } from '@/types/members'
-import { MemberRoles, MemberStatuses } from '@/utils/constants/hierarchy'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import { AbsenceKinds, AbsenceStatuses, FunctionKinds } from '@/utils/constants/workflow'
+import type { MemberAbsence, MemberDetail, MemberSummary } from '@/types/people/members'
+import { MemberRoles, MemberStatuses } from '@/utils/constants/access/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
+import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/organisation/absences'
+import { FunctionKinds } from '@/utils/constants/access/functions'
 import { BELOW_LEAD_ROLES } from '@/core/services/members/MemberService/rules'
 import { SUMMARY_INCLUDE, toSummary } from '@/core/services/members/MemberService/shape'
 
@@ -23,10 +24,10 @@ const AWAITING_PIM = {
 }
 
 /**
- * Read every moderator, a Responsable only reads those below them
+ * Read every moderator
  * @param {AccessScope} scope - Perimeter
  * @param {boolean} [isAdmin] - Viewer sits at admin level
- * @param {MemberRoleName[]} [roles] - Only these levels, whoever asks
+ * @param {MemberRoleName[]} [roles] - Only these levels
  * @return {Promise<MemberSummary[]>} - List rows
  */
 
@@ -85,7 +86,7 @@ export const readMember = async (id: string, canReadNotes = false): Promise<Memb
 
   if (!row) throw notFound()
 
-  // Never queried at all when the reader may not open them
+  // Never queried when reader cannot open
   const notes = canReadNotes
     ? await prisma.accountNote.findMany({
         where: { accountId: id },

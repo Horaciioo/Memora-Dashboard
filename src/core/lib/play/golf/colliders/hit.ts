@@ -1,12 +1,12 @@
 import type { GolfSweepHit } from '@/core/lib/play/golf/colliders/types'
 
-// Below this a length has no direction
+// Below this length has no direction
 const TINY = 1e-9
 
 /**
- * Distance from a point to a segment
- * @param {number[]} point - x, z
- * @param {number[]} segment - ax, az, bx, bz
+ * Distance from point to segment
+ * @param {number[]} point - x
+ * @param {number[]} segment - ax
  * @return {number} - Distance
  */
 
@@ -20,9 +20,9 @@ export const segmentDistance = ([px, pz]: number[], [ax, az, bx, bz]: number[]):
 }
 
 /**
- * First time a moving point meets a circle
- * @param {number[]} move - From x, from z, step x, step z
- * @param {number[]} circle - Centre x, centre z, radius
+ * First time point meets circle
+ * @param {number[]} move - From x
+ * @param {number[]} circle - Centre x
  * @return {GolfSweepHit | null} - Contact within the step
  */
 
@@ -48,9 +48,9 @@ export const sweepCircle = (
 }
 
 /**
- * First time a moving circle meets a segment, faces then ends
- * @param {number[]} move - From x, from z, step x, step z
- * @param {number[]} segment - ax, az, bx, bz
+ * First time circle meets segment
+ * @param {number[]} move - From x
+ * @param {number[]} segment - ax
  * @param {number} radius - Ball radius
  * @return {GolfSweepHit | null} - Contact within the step
  */
@@ -68,7 +68,7 @@ export const sweepSegment = (
   const length = Math.hypot(ux, uz)
   let best: GolfSweepHit | null = null
 
-  // Face, from the side the ball stands
+  // Face
   if (length > TINY) {
     const side = ((px - ax) * -uz + (pz - az) * ux) / length
     const nx = (-uz / length) * Math.sign(side)

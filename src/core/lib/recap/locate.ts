@@ -1,17 +1,17 @@
-// Row or card that holds an element
+// Row or card holding element
 const BOX = 'a, li, tr, article, [role="row"], [role="listitem"]'
 
-// Part taller than this share of the screen is a section, never the box asked for
+// Part taller than share of screen
 const MAX_SHARE = 0.5
 
-// The box around an element, none when it is really a whole section
+// The box around an element
 const boxOf = (element: Element): Element | null => {
   const box = element.closest(BOX) ?? element
 
   return box.getBoundingClientRect().height > window.innerHeight * MAX_SHARE ? null : box
 }
 
-// First text of the page that names the record
+// First page text names record
 const byLabel = (label: string): Element | null => {
   const main = document.querySelector('main')
   if (!main) return null
@@ -34,10 +34,10 @@ const byLabel = (label: string): Element | null => {
 }
 
 /**
- * The box of a record on the open page, found by its link, its marker or its title
+ * Record box on open page
  * @param {string | null} key - Route of the record
  * @param {string | null} label - Title of the record
- * @return {Element | null} - Box to ring, none when the page does not show it
+ * @return {Element | null} - Box to ring
  */
 
 export const locateBox = (key: string | null, label: string | null): Element | null => {

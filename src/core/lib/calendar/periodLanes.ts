@@ -4,7 +4,7 @@ import type { PeriodRun } from '@/core/lib/calendar/periodRuns'
  * Run seated on a lane
  * @typedef {Object} LanedRun
  * @property {PeriodRun} run - Stretch of a period
- * @property {number} lane - Line it sits on, from zero
+ * @property {number} lane - Line it sits on
  */
 
 export interface LanedRun {
@@ -13,9 +13,9 @@ export interface LanedRun {
 }
 
 /**
- * Seat the runs of one row on lines so none covers another
+ * Seat runs of row on lines
  * @param {PeriodRun[]} runs - Runs of one row
- * @return {{ placed: LanedRun[], lanes: number }} - Runs with their line and the lines used
+ * @return {{ placed: LanedRun[], lanes: number }} - Runs with lines used
  */
 
 export const seatRuns = (runs: PeriodRun[]): { placed: LanedRun[]; lanes: number } => {
@@ -37,7 +37,7 @@ export const seatRuns = (runs: PeriodRun[]): { placed: LanedRun[]; lanes: number
 
 /**
  * Lines taken over one column
- * @param {LanedRun[]} placed - Runs of one row with their line
+ * @param {LanedRun[]} placed - Runs of one row with line
  * @param {number} column - Day of the row
  * @return {number} - Lines to leave free
  */

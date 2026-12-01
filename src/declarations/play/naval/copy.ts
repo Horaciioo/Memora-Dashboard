@@ -1,5 +1,5 @@
-import { NavalModes, NavalWeapons } from '@/utils/constants/play'
-import type { NavalModeName, NavalWeaponName } from '@/utils/constants/play'
+import { NavalModes, NavalWeapons } from '@/utils/constants/games/naval'
+import type { NavalModeName, NavalWeaponName } from '@/utils/constants/games/play'
 
 /**
  * Hub ground of the naval battle
@@ -162,7 +162,7 @@ export const NAVAL_SETUP_COPY = {
 } as const
 
 /**
- * House rules, label and hint
+ * House rules
  * @type {Record<string, { label: string; hint: string }>}
  */
 

@@ -19,8 +19,8 @@ export interface StepsTourProps {
 }
 
 /**
- * Lights the parts of a page one after the other, skipping those the member does not have
- * @param {StepsTourProps} props - Page and exits
+ * Page parts light in turn
+ * @param {StepsTourProps} props - Page & exits
  * @return {JSX.Element | null}
  */
 
@@ -29,7 +29,7 @@ export const StepsTour = ({ page, onFinish, onSkip }: StepsTourProps) => {
   const { playScene } = useTour()
   const [index, setIndex] = useState(0)
 
-  // Only what belongs to the member's access
+  // Only member access items
   const steps = useMemo(
     () =>
       page.steps.filter(
@@ -41,14 +41,14 @@ export const StepsTour = ({ page, onFinish, onSkip }: StepsTourProps) => {
   const step = steps[index]
   const isLast = index >= steps.length - 1
 
-  // A part the page does not show is passed over
+  // Hidden part is passed over
   const { rect } = useBeaconRect(
     step?.beacon ?? null,
     true,
     isLast ? onFinish : () => setIndex((current) => current + 1)
   )
 
-  // The page plays its example while the step is on
+  // Page plays example while step on
   const scene = step?.scene ?? null
   useEffect(() => {
     playScene(scene)

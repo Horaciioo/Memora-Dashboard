@@ -6,7 +6,7 @@ import { guessWord, openTable, settleTable } from '@/core/services/play/jumble/J
 import { jumbleStats } from '@/core/services/play/jumble/JumbleStatsService'
 import { jumbleBoards, jumbleView } from '@/core/services/play/jumble/JumbleViewService'
 import { PLAY_ERRORS } from '@/declarations/play'
-import type { EngineSession, EngineStep, PlayEngine } from '@/types/play'
+import type { EngineSession, EngineStep, PlayEngine } from '@/types/games/play/engine'
 
 // Player actions
 const ACTIONS: Record<

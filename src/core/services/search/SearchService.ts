@@ -3,7 +3,7 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { SEARCH_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
-import { SEARCH_GROUPS } from '@/declarations/ui/copy/navigation'
+import { SEARCH_GROUPS } from '@/declarations/ui/copy/navigation/search'
 import { resolvePermissions } from '@/core/services/auth/PermissionsService'
 import { readScope, scopedWhere } from '@/core/services/auth/ScopeService'
 import { BELOW_LEAD_ROLES } from '@/core/services/members/MemberService'
@@ -16,9 +16,9 @@ import {
 import { searchPages, viewerOf } from '@/core/services/pages'
 import { PAGES_COPY } from '@/declarations/pages/copy'
 import { formatDay } from '@/utils/format/time/dates'
-import type { SessionUser } from '@/types/auth'
-import type { SearchHit, SearchSection } from '@/types/search'
-import { Permissions } from '@/utils/constants/permissions'
+import type { SessionUser } from '@/types/people/auth'
+import type { SearchHit, SearchSection } from '@/types/content/search'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
  * Run the global search
@@ -38,8 +38,7 @@ export const search = async (term: string, session: SessionUser): Promise<Search
   const contains = { contains: query, mode: 'insensitive' } as const
   const sections: SearchSection[] = []
 
-  // Every family is gated by the permission that opens its page
-  // Same gate as the moderator file
+  // Same gate as moderator file
   if (access.isResponsable && access.can(Permissions.MemberRead)) {
     const rows = await prisma.account.findMany({
       where: scopedWhere('account', scope, {
@@ -173,7 +172,7 @@ export const search = async (term: string, session: SessionUser): Promise<Search
     })
   }
 
-  // Pages the member may open, nothing else
+  // Pages the member may open
   const pages = await searchPages(viewerOf(session), query)
   sections.push({
     group: 'pages',

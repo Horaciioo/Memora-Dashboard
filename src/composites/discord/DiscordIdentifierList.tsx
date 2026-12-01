@@ -11,7 +11,7 @@ import { DISCORD_ID_COPY } from '@/declarations/discord/copy'
 import { DISCORD_ID_GROUPS } from '@/declarations/discord/registries'
 import { LIST_STYLES } from '@/declarations/ui/variants'
 import { useMenu, type MenuItem } from '@/managers/front-end'
-import type { ReferenceRow } from '@/types/reference'
+import type { ReferenceRow } from '@/types/content/reference'
 
 export interface DiscordIdentifierListProps {
   rows: ReferenceRow[]
@@ -26,7 +26,7 @@ export interface DiscordIdentifierListProps {
 const ALL = 'all'
 
 /**
- * Identifiers searchable, filtered and grouped by family
+ * Identifiers searchable
  * @param {ReferenceRow[]} rows - Stored identifiers
  * @param {boolean} canManage - Member may write
  * @param {string} addLabel - Label of the add row
@@ -49,7 +49,7 @@ export const DiscordIdentifierList = ({
   const [query, setQuery] = useState('')
   const [group, setGroup] = useState(ALL)
 
-  // Families holding rows, matching the search
+  // Families holding rows
   const sections = useMemo(() => {
     const needle = query.trim().toLowerCase()
     const matches = (row: ReferenceRow) =>

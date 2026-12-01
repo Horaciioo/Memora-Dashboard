@@ -15,7 +15,7 @@ export interface StepClockProps {
 }
 
 /**
- * Seconds left on the question, with a bar draining beneath
+ * Seconds left on the question
  * @param {StepClockProps} props - Component props
  * @return {JSX.Element}
  */

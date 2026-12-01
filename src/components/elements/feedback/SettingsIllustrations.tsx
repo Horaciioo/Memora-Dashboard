@@ -6,7 +6,7 @@ import {
   type EmptyStateIllustrationProps,
 } from '@/components/elements/feedback/EmptyStateIllustration'
 
-// Paper tone drawn over the gradient bodies
+// Paper tone over gradient bodies
 const PAPER = 'var(--color-surface-raised)'
 
 // Round stroke of a drawn line
@@ -41,7 +41,7 @@ export const ShieldLockFigure: FC<EmptyStateIllustrationProps> = ({ className })
 )
 
 /**
- * Laptop and phone side by side
+ * Laptop & phone side by side
  * @param {string} [className] - Classes merged onto the svg
  * @return {JSX.Element}
  */

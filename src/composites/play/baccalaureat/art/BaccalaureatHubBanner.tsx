@@ -6,11 +6,11 @@ const ID = 'bac-hub'
 const { categories, rows, crossed, header, columnStart, columnStep, cycle, write } = BAC_BANNER
 const DUR = `${cycle}s`
 const WORD_WIDTH = columnStep - 20
-// Pen slots: every word, then the strike, then the fix
+// Pen slots word strike & fix
 const SLOTS = rows.length * categories.length + 2
 
 /**
- * Cycle fraction where a pen slot starts, the last tenth erases the sheet
+ * Cycle fraction pen slot
  * @param {number} slot - Slot index
  * @return {number} - Fraction
  */
@@ -19,8 +19,8 @@ const at = (slot: number) => Number(((slot / SLOTS) * 0.82).toFixed(4))
 const SPAN = Number(((write / cycle) * 1).toFixed(4))
 
 /**
- * Wipe revealing a word left to right like a pen stroke
- * @param {object} props - Clip id, place and slot
+ * Word wipe like pen stroke
+ * @param {object} props - Clip id
  * @return {JSX.Element}
  */
 
@@ -39,7 +39,7 @@ const Wipe = ({ id, x, y, slot }: { id: string; x: number; y: number; slot: numb
 )
 
 /**
- * Hub ground of Baccalauréat: an exam sheet the round fills in by hand, one slip crossed out
+ * Baccalauréat hub exam sheet
  * @return {JSX.Element}
  */
 
@@ -117,7 +117,7 @@ export const BaccalaureatHubBanner = () => {
         </g>
       ))}
 
-      {/* Slip crossed out, the right word written under it */}
+      {/* Slip crossed out */}
       <path
         d={`M${columnX(crossed.column) - 4} ${target.y - 10}c40 -6 80 4 ${WORD_WIDTH - 110} -4`}
         pathLength="100"

@@ -55,7 +55,7 @@ export const assertMigratable = async (
 }
 
 /**
- * Rewrite an identifier and its loose references
+ * Rewrite an identifier & its loose references
  * @param {DbClient} client - Client or transaction
  * @param {EntityHandle} handle - Entity
  * @param {string} oldId - Current identifier
@@ -74,7 +74,7 @@ export const migrateIdentifier = async (
   const references = MIGRATABLE_ENTITIES[handle.key] ?? []
   const followed = (await dependentsOf(handle.key, oldId)).reduce((sum, item) => sum + item.rows, 0)
 
-  // Key columns follow through ON UPDATE CASCADE
+  // Key columns follow ON UPDATE CASCADE
   if (apply)
     await delegateOf(client, handle.key).update({ where: { id: oldId }, data: { id: newId } })
 

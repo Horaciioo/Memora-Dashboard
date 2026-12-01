@@ -4,26 +4,26 @@ import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 
 import { Button } from '@/components/elements/actions/Button'
-import { BacPodium } from '@/composites/play/baccalaureat/BacPodium'
-import { BacHud } from '@/composites/play/baccalaureat/BacHud'
-import { BacRoundLine } from '@/composites/play/baccalaureat/BacRoundLine'
-import { BacStopBanner } from '@/composites/play/baccalaureat/BacStopBanner'
-import { BacReview } from '@/composites/play/baccalaureat/BacReview'
-import { BacVoteStatus } from '@/composites/play/baccalaureat/BacVoteStatus'
+import { BacPodium } from '@/composites/play/baccalaureat/review/BacPodium'
+import { BacHud } from '@/composites/play/baccalaureat/hud/BacHud'
+import { BacRoundLine } from '@/composites/play/baccalaureat/hud/BacRoundLine'
+import { BacStopBanner } from '@/composites/play/baccalaureat/hud/BacStopBanner'
+import { BacReview } from '@/composites/play/baccalaureat/review/BacReview'
+import { BacVoteStatus } from '@/composites/play/baccalaureat/hud/BacVoteStatus'
 import { BacWriting } from '@/composites/play/baccalaureat/BacWriting'
-import { PlayCountdown } from '@/composites/play/baccalaureat/PlayCountdown'
+import { PlayCountdown } from '@/composites/play/baccalaureat/hud/PlayCountdown'
 import { secondsTo, spanSeconds } from '@/composites/play/baccalaureat/types'
 import type { BacBoardView, BacPlayer } from '@/composites/play/baccalaureat/types'
-import { usePlainBoard } from '@/core/hooks/data/play/usePlainBoard'
+import { usePlainBoard } from '@/core/hooks/data/play/games/usePlainBoard'
 import { usePlayAct } from '@/core/hooks/data/play/usePlayAct'
 import { useServerNow } from '@/core/hooks/interaction/state/time/useServerNow'
 import { BaccalaureatPhases } from '@/core/lib/play/baccalaureat/phase'
 import { BAC_BOARD_COPY, BACCALAUREAT_SETTINGS } from '@/declarations/play'
 import { BAC_BOARD } from '@/declarations/ui/variants'
 import { RESULT } from '@/declarations/ui/variants/games/play/shared'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
-// Read again until the server has moved on, grace included
+// Reread until server moves on
 const DEADLINE_REFRESH_MS = 2500
 
 export interface BaccalaureatBoardProps {
@@ -35,8 +35,8 @@ export interface BaccalaureatBoardProps {
 }
 
 /**
- * Baccalaureat screen on the notebook sheet: countdown, writing, review table, final ranking
- * @param {BaccalaureatBoardProps} props - Board and table
+ * Baccalaureat notebook screen
+ * @param {BaccalaureatBoardProps} props - Board & table
  * @return {JSX.Element | null}
  */
 
@@ -53,7 +53,7 @@ export const BaccalaureatBoard = ({
   const { act, isSaving } = usePlayAct(sessionId)
   const { round } = board
 
-  // Next deadline of the phase on screen
+  // Next phase deadline on screen
   const deadline =
     round?.phase === BaccalaureatPhases.Countdown
       ? round.startsAt
@@ -64,7 +64,7 @@ export const BaccalaureatBoard = ({
           : null
   const left = deadline ? secondsTo(deadline, now) : null
 
-  // The server moves on at the deadline, read it again then
+  // Server moves on at deadline
   useEffect(() => {
     if (left !== 0) return
     const timer = window.setInterval(() => router.refresh(), DEADLINE_REFRESH_MS)

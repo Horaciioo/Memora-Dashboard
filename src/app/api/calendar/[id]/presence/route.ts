@@ -4,10 +4,10 @@ import { readHours } from '@/core/lib/calendar/hours'
 import { closeSeriesIfComplete } from '@/core/services/calendar/AnnualSlotService'
 import { moveOnRollCall, respondToRollCall } from '@/core/services/calendar/attendance'
 import { assertEntriesReachable, calendarViewer } from '@/core/services/calendar/visibility'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import { Permissions } from '@/utils/constants/permissions'
-import { AttendanceStatuses } from '@/utils/constants/workflow'
-import type { AttendanceStatusName } from '@/utils/constants/workflow'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
+import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 
 // Answers a member may send
 const ANSWERS: AttendanceStatusName[] = [AttendanceStatuses.Present, AttendanceStatuses.Absent]
@@ -21,7 +21,7 @@ export const POST = createProtectedRoute({
       throw invalidInput([{ field: 'status', message: FORM_COPY.required }])
     }
 
-    // The convened row authorises the answer, the perimeter does not apply
+    // The convened row authorises the answer
     const roster = await respondToRollCall({
       eventId: params.id,
       accountId: session.id,
@@ -29,7 +29,7 @@ export const POST = createProtectedRoute({
       canManage: access.can(Permissions.CalendarManage),
       hours: readHours(raw),
     })
-    // The last Moderator to say they come closes the slots nobody took
+    // Last moderator closes empty slots
     await closeSeriesIfComplete(params.id)
 
     return roster

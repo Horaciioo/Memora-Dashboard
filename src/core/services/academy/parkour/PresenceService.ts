@@ -1,28 +1,28 @@
 import 'server-only'
 
-import { presenceOutcome, tallyPresences } from '@/core/lib/academy/presences'
+import { presenceOutcome, tallyPresences } from '@/core/lib/academy/periods/presences'
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { absenceDay } from '@/core/services/absences/AbsenceService'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
-import type { JuniorLiveView, PresenceTally } from '@/types/academy'
-import { LiveStatuses } from '@/utils/constants/lives'
-import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/workflow'
-import type { AttendanceStatusName } from '@/utils/constants/workflow'
+import type { JuniorLiveView, PresenceTally } from '@/types/training/parkour'
+import { LiveStatuses } from '@/utils/constants/live/lives'
+import { AbsenceKinds, AbsenceStatuses } from '@/utils/constants/organisation/absences'
+import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 
-// Lives of a period: announced or held, never cancelled
+// Lives of period announced or held
 const periodLives = (from: Date, to: Date) => ({
   status: { not: LiveStatuses.Cancelled },
   plannedStartAt: { gte: from, lte: to },
 })
 
 /**
- * Proof of presence and leave of some members over some lives
+ * Presence & leave of members
  * @param {string[]} accountIds - Members
  * @param {string[]} liveIds - Lives
  * @param {Date} from - Start of the window
- * @return {Promise<{ moderated: Set<string>, leave: Map<string, { start: number, end: number }[]> }>} - Gestures and leave
+ * @return {Promise<{ moderated: Set<string>, leave: Map<string, { start: number, end: number }[]> }>} - Gestures & leave
  */
 
 const readSignals = async (accountIds: string[], liveIds: string[], from: Date) => {
@@ -72,9 +72,9 @@ const readSignals = async (accountIds: string[], liveIds: string[], from: Date) 
 type Signals = Awaited<ReturnType<typeof readSignals>>
 
 /**
- * Outcome of one live for one member
- * @param {Signals} signals - Gestures and leave
- * @param {{ liveId: string, accountId: string, startsAt: Date, attendance: AttendanceStatusName | null }} live - Live and answer
+ * Outcome of live for member
+ * @param {Signals} signals - Gestures & leave
+ * @param {{ liveId: string, accountId: string, startsAt: Date, attendance: AttendanceStatusName | null }} live - Live & answer
  * @return {PresenceOutcomeName} - Outcome
  */
 
@@ -99,10 +99,10 @@ const outcomeOf = (
 }
 
 /**
- * Every live of a junior's period with what they said about it
+ * Every junior period live
  * @param {string} juniorId - Junior seat
  * @param {AcademyScope} scope - Visibility fragment
- * @return {Promise<JuniorLiveView[]>} - Lives of the period, newest first
+ * @return {Promise<JuniorLiveView[]>} - Lives of the period
  */
 
 export const juniorLives = async (
@@ -166,10 +166,10 @@ export const juniorLives = async (
 }
 
 /**
- * Present, absent and silent lives of each junior of a session
+ * Present
  * @param {string} sessionId - Session identifier
  * @param {AcademyScope} scope - Visibility fragment
- * @return {Promise<PresenceTally[]>} - One tally per running or finished junior
+ * @return {Promise<PresenceTally[]>} - One tally per junior
  */
 
 export const sessionPresences = async (

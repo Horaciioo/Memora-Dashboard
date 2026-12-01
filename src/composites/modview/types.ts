@@ -1,5 +1,5 @@
 import type { IntentGate } from '@/core/lib/modview/gate'
-import type { ActContext, ModViewIntent } from '@/types/modview'
+import type { ActContext, ModViewIntent } from '@/types/live/modview'
 
 /**
  * Gate check handed to every window

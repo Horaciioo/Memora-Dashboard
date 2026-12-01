@@ -1,8 +1,8 @@
-import { LivePlatforms } from '@/utils/constants/lives'
-import type { LivePlatformName } from '@/utils/constants/lives'
+import { LivePlatforms } from '@/utils/constants/live/lives'
+import type { LivePlatformName } from '@/utils/constants/live/lives'
 
 /**
- * Link start of a channel on each platform
+ * Channel link start per platform
  * @type {Record<LivePlatformName, string>}
  */
 

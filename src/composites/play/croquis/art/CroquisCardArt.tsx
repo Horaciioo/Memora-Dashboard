@@ -1,10 +1,10 @@
 import { CroquisDoodle, CroquisPage } from '@/composites/play/croquis/art/croquisPage'
-import { GAME_ART_FRAMES } from '@/declarations/play/artFrames'
-import type { GameArtFrame } from '@/declarations/play/artFrames'
+import { GAME_ART_FRAMES } from '@/declarations/play/art/artFrames'
+import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 import { CROQUIS_BANNER } from '@/declarations/play/croquis/banner'
 
 /**
- * Game card of Croquis, the sketchbook page with its finished rocket
+ * Game card of Croquis
  * @param {object} props - Frame
  * @return {JSX.Element}
  */

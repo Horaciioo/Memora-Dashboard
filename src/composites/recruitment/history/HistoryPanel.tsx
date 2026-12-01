@@ -3,14 +3,14 @@
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Status } from '@/components/elements/display/Status'
-import { accentVars } from '@/declarations/ui/theme'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import { PASTEL_TAG } from '@/declarations/ui/variants'
 import { Button } from '@/components/elements/actions/Button'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
-import { FilterBar, type FilterDefinition } from '@/components/structures/data/FilterBar'
-import { RowList, type RowListGroup } from '@/components/structures/data/RowList'
+import { FilterBar, type FilterDefinition } from '@/components/structures/data/lists/FilterBar'
+import { RowList, type RowListGroup } from '@/components/structures/data/lists/RowList'
 import { BanDrawer, type BanTarget } from '@/composites/recruitment/history/BanDrawer'
 import {
   useRecruitmentHistory,
@@ -20,10 +20,10 @@ import { RECRUITMENT_STATUS_REGISTRY } from '@/declarations/recruitment/registri
 import { ROUTES } from '@/declarations/navigation'
 import { HISTORY_COPY } from '@/declarations/recruitment/historyCopy'
 import type { MenuItem } from '@/managers/front-end'
-import type { HistoryCandidate } from '@/types/recruitment'
+import type { HistoryCandidate } from '@/types/organisation/recruitment'
 import { formatDay } from '@/utils/format/time/dates'
 
-// No search, no filter
+// No search
 const NO_FILTERS: HistoryFilters = {
   search: '',
   bannedOnly: false,
@@ -35,14 +35,14 @@ const NO_FILTERS: HistoryFilters = {
 // Value of the blacklist filter
 const BANNED = 'banned'
 
-// Phases a session of the history can be in
+// History session phases
 const STATUS_OPTIONS = RECRUITMENT_STATUS_REGISTRY.keys.map((value) => ({
   value,
   label: RECRUITMENT_STATUS_REGISTRY.label(value),
 }))
 
 /**
- * Sessions with their candidates, found again by name or Discord identity
+ * Sessions with their candidates
  * @return {JSX.Element}
  */
 
@@ -107,7 +107,7 @@ export const HistoryPanel = () => {
       ...(name === 'blacklist' ? { bannedOnly: value === BANNED } : {}),
     }))
 
-  // Barring and freeing share one menu entry
+  // Barring & freeing share one menu entry
   const banMenu = (
     entry: Pick<HistoryCandidate, 'discordId' | 'ban'>,
     passage?: { sessionId: string; candidateId: string }

@@ -11,8 +11,7 @@ const eslintConfig = defineConfig([
   {
     plugins: { local: commentStyle },
     rules: {
-      'local/no-decorative-separators': 'error',
-      'local/jsdoc-structure': 'warn',
+      'local/convention': 'error',
     },
   },
   // Rules the code-style skill promises
@@ -35,7 +34,7 @@ const eslintConfig = defineConfig([
       ],
     },
   },
-  // The console runs nothing it was not written to run
+  // Console runs only written commands
   {
     files: [
       'src/**/nexus/**/*.{ts,tsx}',

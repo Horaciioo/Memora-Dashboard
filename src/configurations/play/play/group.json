@@ -1,0 +1,7 @@
+{
+  "nameMax": 40,
+  "sizeMax": 12,
+  "perPlayerMax": 5,
+  "messageMax": 500,
+  "messagesShown": 60
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Bilans annuels",
+  "kind": "PERIOD",
+  "summary": "Une période de créneaux que chaque Modérateur choisit.",
+  "accent": "#6fc0b5",
+  "visibility": "EVERYONE",
+  "defaultMinutes": null,
+  "allDay": true,
+  "icon": "objective",
+  "category": "Réunions",
+  "slotMinutes": 15
+}

@@ -11,24 +11,24 @@ import { SECOND_MS } from '@/utils/constants/time'
 
 const { panorama } = GOLF_SCENE
 
-// Three loaded only on the golf hub
+// Three loaded only on golf hub
 const GolfPanoramaScene = dynamic(
   () => import('@/composites/play/golf/panorama/GolfPanoramaScene'),
   { ssr: false }
 )
 
 /**
- * Blurred map from above, a new course fading in every few seconds or the one held
+ * Blurred map from above
  * @param {Object} props - Panorama
- * @param {string} [props.course] - Course to hold, none cycles
+ * @param {string} [props.course] - Course to hold
  * @return {JSX.Element}
  */
 
 export const GolfPanorama = ({ course: held }: { course?: string }) => {
-  // Newest layer last, the one before leaves once covered
+  // Newest layer last
   const [layers, setLayers] = useState([{ id: 0, course: held ?? GOLF_COURSES.keys[0] }])
 
-  // Held course fades in over the last
+  // Held course fades in last
   if (held && held !== layers[layers.length - 1].course) {
     setLayers((current) => [
       ...current.slice(-1),
@@ -55,7 +55,7 @@ export const GolfPanorama = ({ course: held }: { course?: string }) => {
     return () => clearInterval(tick)
   }, [held])
 
-  // Old layer dropped once the new one is opaque
+  // Old layer dropped once opaque
   useEffect(() => {
     if (layers.length < 2) return
     const drop = setTimeout(() => setLayers((current) => current.slice(-1)), panorama.fadeMs + 200)

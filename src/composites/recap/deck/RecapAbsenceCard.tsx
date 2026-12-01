@@ -12,13 +12,13 @@ import { useRecapDeck } from '@/core/store/recapDeck'
 import { RECAP_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/recap'
 import { RECAP_CHAPTERS } from '@/declarations/recap/chapters'
 import { RECAP_COPY } from '@/declarations/recap/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { ASSISTANT_STYLES, RECAP_DECK } from '@/declarations/ui/variants'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
-import type { MemberAbsence } from '@/types/members'
+import type { MemberAbsence } from '@/types/people/members'
 import { cn } from '@/utils/classnames'
-import { absenceRange } from '@/utils/format/absences'
-import { AbsenceStatuses } from '@/utils/constants/workflow'
+import { absenceRange } from '@/utils/format/domains/absences'
+import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
 
 export interface RecapAbsenceCardProps {
   card: DeckCard
@@ -26,7 +26,7 @@ export interface RecapAbsenceCardProps {
 }
 
 /**
- * The absences waiting for the member's word, ticked then validated or refused in one go
+ * Absences waiting for member
  * @param {DeckCard} card - Point
  * @return {JSX.Element | null}
  */
@@ -41,7 +41,7 @@ export const RecapAbsenceCard = ({ card, isCompact = false }: RecapAbsenceCardPr
   const [isFailed, setFailed] = useState(false)
   const CheckGlyph = ICONS.check
 
-  // Read again each time the member settled some
+  // Reread after each member settlement
   const [round, setRound] = useState(0)
 
   useEffect(() => {
@@ -64,7 +64,7 @@ export const RecapAbsenceCard = ({ card, isCompact = false }: RecapAbsenceCardPr
     }
   }, [session, round, finish, card.key])
 
-  // Said once for the list read, so the line does not change under the member's eyes
+  // Said once for the list read
   const voice = useMemo(
     () => (pending && pending.length > 0 ? waitingLines(pending) : []),
     [pending]

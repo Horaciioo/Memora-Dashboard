@@ -3,11 +3,11 @@
 import { SelectMenu } from '@/components/elements/forms/selects/SelectMenu'
 import { toOptions } from '@/core/lib/forms/options'
 import { COLOR_VISION_REGISTRY, type ColorVisionMode } from '@/declarations/access/preferences'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { useColorVisionStore } from '@/core/store/appearance/colorVision'
 
 /**
- * Selector for the color vision simulation mode
+ * Colour vision simulation selector
  * @return {JSX.Element}
  */
 

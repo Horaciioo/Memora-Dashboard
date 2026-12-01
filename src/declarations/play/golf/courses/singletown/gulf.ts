@@ -1,12 +1,12 @@
 import { boosted, slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
-import { GolfSurfaces } from '@/utils/constants/play'
+import { GolfSurfaces } from '@/utils/constants/games/golf'
 
-// Gulf between the lip and the island of the hole
+// Gulf between lip & island
 const GULF = 6
 
 /**
- * La Ligne et le gouffre: a plate, a lip, six metres of void and the hole on a sand island
+ * La Ligne plate & void
  * @return {GolfHoleLayout} - Hole
  */
 

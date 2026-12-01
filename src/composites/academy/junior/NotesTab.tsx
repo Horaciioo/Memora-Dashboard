@@ -1,6 +1,6 @@
 'use client'
 
-import { Byline } from '@/components/elements/display/Byline'
+import { Byline } from '@/components/elements/display/avatars/Byline'
 import { Button } from '@/components/elements/actions/Button'
 import { Status } from '@/components/elements/display/Status'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
@@ -11,7 +11,7 @@ import { useEditGestures } from '@/core/hooks/interaction/gestures/useEditGestur
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { GUIDE_BEACONS } from '@/declarations/academy/guides'
 import { ACADEMY_STAGE_REGISTRY, NOTE_KIND_REGISTRY } from '@/declarations/academy/registries'
-import { BEACON_ATTRIBUTE } from '@/declarations/ui/beacons'
+import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 import { MEMBER_FILE } from '@/declarations/ui/blocks'
 import { cn } from '@/utils/classnames'
 import { formatDayTime } from '@/utils/format/time/dates'

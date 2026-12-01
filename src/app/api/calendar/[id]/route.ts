@@ -12,29 +12,29 @@ import {
 import { assertPlannable } from '@/core/services/calendar/academyEntries'
 import { assertLiveAccess } from '@/core/services/lives/LiveService'
 import { assertEntriesReachable, calendarViewer } from '@/core/services/calendar/visibility'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import { workViewer } from '@/core/services/work/visibility'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const PATCH = createProtectedRoute({
   descriptor: { summary: 'Edit or move a calendar entry', tags: ['calendar'] },
   handler: async ({ params, raw, session, access }) => {
     const viewer = await calendarViewer(session, access)
     const perimeter = viewer.scope
-    // A referent reaches their own entries only
+    // Referent reaches own entries only
     const canManage = access.can(Permissions.CalendarManage) && access.isResponsable
     await assertEntriesReachable([params.id], viewer, canManage)
     const canAnnounceLive = access.can(Permissions.LiveAnnounce)
     await assertLiveAccess({ canAnnounce: canAnnounceLive, entryIds: [params.id] })
 
-    // A lone start only drags the entry
+    // Lone start only drags entry
     if (typeof raw.startsAt === 'string' && Object.keys(raw).length === 1) {
       const startsAt = new Date(raw.startsAt)
       if (Number.isNaN(startsAt.getTime())) {
         throw invalidInput([{ field: 'startsAt', message: FORM_COPY.notADate }])
       }
 
-      return moveEntry(params.id, startsAt)
+      return moveEntry(params.id, startsAt, session.id)
     }
 
     // A lone end only stretches it
@@ -85,7 +85,7 @@ export const DELETE = createProtectedRoute({
       canAnnounce: access.can(Permissions.LiveAnnounce),
       entryIds: [params.id],
     })
-    await removeEntry(params.id)
+    await removeEntry(params.id, session.id)
 
     return { id: params.id }
   },

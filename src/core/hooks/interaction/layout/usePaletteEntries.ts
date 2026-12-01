@@ -13,7 +13,7 @@ import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import { SEARCH_SETTINGS } from '@/declarations/configurations/settings'
 import { NavigationViews, visibleNavGroups } from '@/declarations/navigation'
 import type { NavigationItem } from '@/declarations/navigation'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 import { useFeatures } from '@/managers/front-end/FeaturesManager'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 
@@ -25,7 +25,7 @@ export interface PaletteEntries {
 }
 
 /**
- * Creations and shortcuts the member reaches
+ * Creations & shortcuts the member reaches
  * @return {PaletteEntries} - Entries of the empty palette
  */
 
@@ -46,7 +46,7 @@ export const usePaletteEntries = (): PaletteEntries => {
     return icon ? [{ offer, icon }] : []
   })
 
-  // The page the member stands on is no use as a way back
+  // Page on member's way back useless
   const byId = new Map(pages.map((page) => [page.id, page]))
   const recents = visited
     .filter((path) => path !== pathname)

@@ -1,14 +1,14 @@
 import { areTeamMates } from '@/core/lib/play/concordat/modes/rules'
-import type { ConcordatRelation, ConcordatState } from '@/types/concordat'
-import { ConcordatTies } from '@/utils/constants/concordat'
-import type { ConcordatTieKind } from '@/utils/constants/concordat'
+import type { ConcordatRelation, ConcordatState } from '@/types/games/concordat'
+import { ConcordatTies } from '@/utils/constants/games/concordat'
+import type { ConcordatTieKind } from '@/utils/constants/games/concordat'
 
 /**
  * Tie between two nations
  * @param {ConcordatState} state - Game
  * @param {number} first - Nation
  * @param {number} second - Nation
- * @return {ConcordatRelation | undefined} - Tie, none when neutral
+ * @return {ConcordatRelation | undefined} - Tie
  */
 
 export const tieBetween = (
@@ -23,11 +23,11 @@ export const tieBetween = (
 }
 
 /**
- * Kind of the tie between two nations
+ * Kind of tie between nations
  * @param {ConcordatState} state - Game
  * @param {number} first - Nation
  * @param {number} second - Nation
- * @return {ConcordatTieKind | null} - Kind, null when neutral
+ * @return {ConcordatTieKind | null} - Kind
  */
 
 export const tieKindOf = (
@@ -54,7 +54,7 @@ export const hasTreaty = (state: ConcordatState, first: number, second: number):
 }
 
 /**
- * Set the tie of two nations, replacing the old one
+ * Set the tie of two nations
  * @param {ConcordatState} state - Game
  * @param {Object} tie - New tie
  * @param {number} tie.a - Nation

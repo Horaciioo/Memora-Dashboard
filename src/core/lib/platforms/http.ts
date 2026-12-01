@@ -11,7 +11,7 @@ import { SECOND_MS } from '@/utils/constants/time'
 export class PlatformError extends Error {
   readonly status: number
   readonly detail: string
-  // When a rate limit lifts, epoch ms
+  // When a rate limit lifts
   readonly resetAt: number | null
 
   constructor(status: number, detail: string, resetAt: number | null = null) {
@@ -44,7 +44,7 @@ const MAX_RETRIES = 2
 // First retry delay
 const BACKOFF_MS = 400
 
-// Longest wait for a refill before giving up
+// Longest wait before giving up
 const MAX_REFILL_WAIT_MS = 15000
 
 /**
@@ -52,7 +52,7 @@ const MAX_REFILL_WAIT_MS = 15000
  * @typedef {Object} PlatformRequest
  * @property {string} url - Absolute URL
  * @property {'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'} [method] - Verb
- * @property {Record<string, string>} headers - Authorization and client headers
+ * @property {Record<string, string>} headers - Authorization & client headers
  * @property {unknown} [body] - JSON body
  * @property {string} bucket - Rate limit key
  */
@@ -69,7 +69,7 @@ export interface PlatformRequest {
 const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
 
 /**
- * Remember what the platform says is left
+ * Remember what platform says left
  * @param {string} key - Bucket key
  * @param {Headers} headers - Response headers
  * @return {void}
@@ -84,7 +84,7 @@ const readBucket = (key: string, headers: Headers): void => {
 }
 
 /**
- * Wait for a refill when the bucket is empty
+ * Wait for refill when bucket empty
  * @param {string} key - Bucket key
  * @return {Promise<void>} - Ready
  */
@@ -101,7 +101,7 @@ const awaitRefill = async (key: string): Promise<void> => {
 }
 
 /**
- * Call a platform: timeout, retry on server failure, wait on the rate limit
+ * Platform call with timeout & retry
  * @param {PlatformRequest} request - Call
  * @return {Promise<T | null>} - JSON answer
  */
@@ -132,7 +132,7 @@ export const platformRequest = async <T>(request: PlatformRequest): Promise<T | 
 
     readBucket(request.bucket, response.headers)
 
-    // Rate limited: wait for the refill once
+    // Rate limit retry on refill
     if (response.status === 429 && attempt < MAX_RETRIES) {
       buckets.set(request.bucket, {
         remaining: 0,

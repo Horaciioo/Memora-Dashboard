@@ -5,7 +5,7 @@ import type { EchoBoardView, EchoFace } from '@/composites/play/echo/types'
 import { PlayHud } from '@/composites/play/hud/PlayHud'
 import { ECHO_HUD_COPY } from '@/declarations/play'
 import { ECHO_BOARD } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 export interface EchoHudProps {
   sessionId: string
@@ -18,8 +18,8 @@ export interface EchoHudProps {
 }
 
 /**
- * Echo HUD: round, clock, place, players
- * @param {EchoHudProps} props - Board and table
+ * Echo HUD round & clock
+ * @param {EchoHudProps} props - Board & table
  * @return {JSX.Element}
  */
 
@@ -47,7 +47,7 @@ export const EchoHud = ({
           {isReveal ? (
             <span className={ECHO_BOARD.clockTrack} />
           ) : (
-            // New round, new bar
+            // New round
             <EchoClock
               key={board.round}
               startsAt={board.startsAt}

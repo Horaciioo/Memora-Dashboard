@@ -1,18 +1,18 @@
 import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { PriorityNames } from '@/declarations/reference/fixed'
-import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/hierarchy'
+import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
 
-// Priority and platform every project of the annual reviews starts with
+// Priority & platform of review projects
 export const PROJECT_PRIORITY = PriorityNames.Normal
 
 export const PROJECT_PLATFORM = 'Discord'
 
-// Key every project of the annual reviews is filed under, followed by its number
+// Key of annual review project
 export const PROJECT_KEY = 'annual-reviews:'
 
 /**
- * What opening a series of slots made
+ * What opening slot series made
  * @typedef {Object} OpenedSlots
  * @property {string} projectId - Project of the series
  * @property {number} number - Number of the series
@@ -44,7 +44,7 @@ export const moderatorsOfTeam = async (teamId: string): Promise<string[]> =>
   ).map((row) => row.id)
 
 /**
- * Responsables of the teams a Moderator sits in, empty when they have none
+ * Responsables of moderator teams
  * @param {string} accountId - Moderator
  * @return {Promise<string[]>} - Account identifiers
  */
@@ -59,7 +59,7 @@ export const leadsOf = async (accountId: string): Promise<string[]> => {
 }
 
 /**
- * Every Responsable, told when a Moderator without a team takes a slot
+ * Every Responsable
  * @return {Promise<string[]>} - Account identifiers
  */
 

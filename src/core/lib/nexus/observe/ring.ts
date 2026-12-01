@@ -2,7 +2,7 @@
  * Line kept in the technical log
  * @typedef {Object} LogLine
  * @property {number} at - Time in ms
- * @property {string} level - warn, error or sampled info
+ * @property {string} level - warn
  * @property {string} text - Message
  * @property {string | null} requestId - Request that wrote it
  */
@@ -55,11 +55,11 @@ export const createRing = (capacity: number): LogRing => {
 }
 
 /**
- * Decide whether an info line is kept
+ * Info line kept or not
  * @param {number} seenThisMinute - Info lines already seen this minute
  * @param {number} floor - Lines always kept per minute
  * @param {number} rate - Share kept past the floor
- * @param {number} roll - Random number between 0 and 1
+ * @param {number} roll - Random number between 0 & 1
  * @return {boolean} - Keep the line
  */
 

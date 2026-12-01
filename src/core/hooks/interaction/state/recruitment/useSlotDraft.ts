@@ -3,10 +3,10 @@
 import { useCallback, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 
-import { orderKeys } from '@/utils/format/calendar'
+import { orderKeys } from '@/utils/format/domains/calendar'
 
 /**
- * Stretch of the grid the pointer is drawing
+ * Stretch of grid pointer draws
  * @typedef {Object} SlotDraft
  * @property {string} from - Key the pointer went down on
  * @property {string} to - Key the pointer is currently over
@@ -18,7 +18,7 @@ export interface SlotDraft {
 }
 
 /**
- * Handlers wiring one grid to click-and-slide creation
+ * Handlers wiring grid click slide
  * @typedef {Object} SlotDrafting
  * @property {SlotDraft | null} draft - Stretch being drawn
  * @property {(key: string) => boolean} covers - Key sits inside the stretch
@@ -35,10 +35,10 @@ export interface SlotDrafting {
 }
 
 /**
- * Draw a stretch of the grid with the pointer
+ * Draw grid stretch with pointer
  * @param {(from: string, to: string) => void} onDrawn - Handler of the released stretch
  * @param {boolean} enabled - Drafting is allowed
- * @return {SlotDrafting} - Draft state and props
+ * @return {SlotDrafting} - Draft state & props
  */
 
 export const useSlotDraft = (
@@ -47,7 +47,7 @@ export const useSlotDraft = (
 ): SlotDrafting => {
   const [draft, setDraft] = useState<SlotDraft | null>(null)
 
-  // The gesture is mirrored outside React state
+  // Gesture mirrored outside React state
   const pending = useRef<SlotDraft | null>(null)
 
   const slotProps = useCallback(

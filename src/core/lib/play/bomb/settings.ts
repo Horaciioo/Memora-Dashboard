@@ -6,7 +6,7 @@ import { BOMB_SETTINGS, PLAY_ERRORS } from '@/declarations/play'
 import type { BombDifficulty } from '@/declarations/play'
 
 /**
- * Host choices of a Bomb Party game
+ * Bomb Party host choices
  * @typedef {Object} BombGameSettings
  */
 
@@ -52,7 +52,7 @@ export const bombDefaults = (): BombGameSettings => ({
 })
 
 /**
- * Stored settings, typed
+ * Stored settings
  * @param {Prisma.JsonValue} stored - Stored settings
  * @return {BombGameSettings} - Settings
  */
@@ -74,16 +74,16 @@ export const wordsNeeded = (settings: BombGameSettings): number =>
     : BOMB_SETTINGS.wordsPerPrompt[settings.difficulty]
 
 /**
- * Words a prompt may fit, levels never overlap
+ * Words a prompt may fit
  * @param {BombGameSettings} settings - Game settings
- * @return {{ min: number, max: number }} - Bounds, max excluded
+ * @return {{ min: number, max: number }} - Bounds
  */
 
 export const wordsRange = (settings: BombGameSettings): { min: number; max: number } => {
   const min = wordsNeeded(settings)
   if (settings.difficulty === 'custom') return { min, max: Infinity }
 
-  // Next easier level opens the band above
+  // Next easier level opens band above
   const easier = Object.values(BOMB_SETTINGS.wordsPerPrompt).filter((count) => count > min)
 
   return { min, max: Math.min(...easier) }
@@ -104,7 +104,7 @@ export const readBombSettings = (
   const ranged = (field: keyof typeof BOMB_RANGES) =>
     clampToRange(readBodyInteger(raw, field), current[field], BOMB_RANGES[field])
 
-  // Known letters only, alphabet order
+  // Known letters only
   const asked = readBodyList(raw, 'bonusAlphabet')?.map((letter) => letter.toUpperCase())
   const bonusAlphabet = asked
     ? BOMB_SETTINGS.alphabet.filter((letter) => asked.includes(letter))

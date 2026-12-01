@@ -1,6 +1,6 @@
 import 'server-only'
 import { prisma } from '@/core/lib/db'
-import { publishLive } from '@/core/lib/lives/bus'
+import { publishLive } from '@/core/lib/lives/chat/bus'
 import { logger } from '@/core/lib/logger'
 import { readRunningStreams } from '@/core/lib/platforms/twitch/helix'
 import { syncRoster } from '@/core/services/calendar/attendance'
@@ -8,19 +8,19 @@ import { convene } from '@/core/services/lives/LiveService/convene'
 import { moveLiveFromPlatform } from '@/core/services/lives/LiveService/lifecycle'
 import { findPlannedEntry } from '@/core/services/lives/LiveService/adopt'
 import { missedBefore } from '@/core/services/lives/LiveService/recovery'
-import { readLiveTemplateId, readLiveTemplates } from '@/core/services/lives/LiveService/forms'
+import { readLiveTemplates } from '@/core/services/lives/LiveService/forms'
+import { fileStreamEntry } from '@/core/services/lives/LiveService/streamEntry'
 import { notify } from '@/core/services/system/NotificationService'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { LIVE_UNPLANNED_TITLE } from '@/declarations/lives/copy'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import { MINUTE_MS } from '@/utils/constants/time'
 import { LIVE_TOPICS } from '@/declarations/lives/topics'
-import { LivePlatforms, LiveStatuses } from '@/utils/constants/lives'
+import { LivePlatforms, LiveStatuses } from '@/utils/constants/live/lives'
 import { TWITCH_LIMITS } from '@/declarations/platforms/twitch'
 
 /**
- * Open the live of a running stream nobody planned: calendar entry titled after the stream,
- * no Coordinator, the creator's team convened and told
+ * Open live of unplanned stream
  * @param {Object} stream - Running stream
  * @param {string} stream.youtuberId - Creator
  * @param {string} stream.id - Platform stream
@@ -46,16 +46,15 @@ const openFromStream = async (
     scope: { isGlobal: true, youtuberIds: [], activeYoutuberId: null },
   })
 
-  const entry = plannedEntryId
-    ? await prisma.calendarEvent.update({
-        where: { id: plannedEntryId },
-        data: { title },
-      })
-    : await prisma.calendarEvent.create({
-        data: { title, templateId, youtuberId: stream.youtuberId, startsAt },
-      })
+  const entry = await fileStreamEntry({
+    title,
+    templateId,
+    youtuberId: stream.youtuberId,
+    startsAt,
+    plannedEntryId,
+  })
 
-  // An entry is never left without its live
+  // Entry never left without its live
   const live = await createStreamLive({ entryId: entry.id, stream, title, memberIds }).catch(
     async (error: unknown) => {
       if (!plannedEntryId) await prisma.calendarEvent.deleteMany({ where: { id: entry.id } })
@@ -86,7 +85,7 @@ const openFromStream = async (
 }
 
 /**
- * Write the roll and the running live of an opened entry
+ * Write roll & live of entry
  * @param {Object} input - Live to write
  * @param {string} input.entryId - Calendar entry
  * @param {{ youtuberId: string, id: string, startedAt: string }} input.stream - Running stream
@@ -124,16 +123,16 @@ const createStreamLive = async ({
   })
 }
 
-// Streams already announced to the team, survives dev hot reloads
+// Streams already announced to the team
 const globalForTold = globalThis as unknown as { creatorLiveTold?: Set<string> }
 const told = (globalForTold.creatorLiveTold ??= new Set<string>())
 
 /**
- * Tell the creator's live team the stream is on, once per stream
+ * Tell creator live team stream on
  * @param {Object} stream - Running stream
  * @param {string} stream.youtuberId - Creator
  * @param {string} stream.id - Platform stream
- * @param {string | null} liveId - Live already planned, if any
+ * @param {string | null} liveId - Live already planned
  * @return {Promise<void>} - Told
  */
 
@@ -168,7 +167,7 @@ const tellCreatorLive = async (
 }
 
 /**
- * Open a live for every Twitch stream running with no live or live entry on its slot, tell the team otherwise
+ * Open live for running stream
  * @return {Promise<void>} - Opened
  */
 
@@ -177,7 +176,7 @@ export const openUnplannedLives = async (): Promise<void> => {
     where: { platform: LivePlatforms.Twitch, youtuber: { archived: false } },
     select: { externalId: true, youtuberId: true },
   })
-  // Same rule as the watcher, never a guess between channels
+  // Same rule as the watcher
   const count = new Map<string, number>()
   for (const channel of channels)
     count.set(channel.youtuberId, (count.get(channel.youtuberId) ?? 0) + 1)
@@ -192,7 +191,7 @@ export const openUnplannedLives = async (): Promise<void> => {
   }
   if (running.length === 0) return
 
-  // A stream already carried is left alone
+  // Carried stream left alone
   const known = await prisma.live.findMany({
     where: {
       platform: LivePlatforms.Twitch,
@@ -201,15 +200,17 @@ export const openUnplannedLives = async (): Promise<void> => {
     select: { streamExternalId: true },
   })
   const seen = new Set(known.map((live) => live.streamExternalId))
-  const templateId = await readLiveTemplateId()
-  const liveTemplates = [...(await readLiveTemplates()).keys()]
+  const templates = await readLiveTemplates()
+  const liveTemplates = [...templates.keys()]
+  // Only the Twitch model fits
+  const templateId = liveTemplates.find((id) => templates.get(id) === LivePlatforms.Twitch) ?? null
   const to = new Date(Date.now() + LIVE_SETTINGS.watchLeadMinutes * MINUTE_MS)
 
   for (const stream of running) {
     const youtuberId = byChannel.get(stream.channelId)
     if (!youtuberId || seen.has(stream.id)) continue
 
-    // Already on air: only the creator's team is told
+    // On air only creator team told
     const running = await prisma.live.findFirst({
       where: { youtuberId, platform: LivePlatforms.Twitch, status: LiveStatuses.Live },
       select: { id: true },
@@ -219,7 +220,7 @@ export const openUnplannedLives = async (): Promise<void> => {
       continue
     }
 
-    // The announced live takes the stream, however late it starts
+    // The announced live takes the stream
     const announced = await prisma.live.findFirst({
       where: {
         youtuberId,
@@ -237,7 +238,7 @@ export const openUnplannedLives = async (): Promise<void> => {
       continue
     }
 
-    // The responsables' entry takes the stream, the roll stays on it
+    // The responsables' entry takes the stream
     const entry = await findPlannedEntry({ youtuberId, liveTemplates })
     if (entry?.hasLive) {
       await tellCreatorLive({ ...stream, youtuberId }, null)

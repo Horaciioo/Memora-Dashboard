@@ -1,9 +1,9 @@
 import { invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { readIntent } from '@/core/lib/modview/intent'
-import { actOnLive, openModView } from '@/core/services/lives/ModViewService'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import { Permissions } from '@/utils/constants/permissions'
+import { actOnLive, openModView } from '@/core/services/lives/modview/ModViewService'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.LiveRead,
@@ -23,7 +23,7 @@ export const POST = createProtectedRoute({
     const key = typeof raw.key === 'string' ? raw.key.slice(0, 64) : ''
     if (!intent || !key) throw invalidInput([{ field: 'intent', message: FORM_COPY.notAnOption }])
 
-    // Panel rung and Focus target
+    // Panel rung & Focus target
     const rawContext =
       typeof raw.context === 'object' && raw.context ? (raw.context as Record<string, unknown>) : {}
     const context = {

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { EmojiDialog } from '@/components/elements/forms/pickers/EmojiDialog'
 import { EMOJI_COPY } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { EMOJI_PICKER_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -18,7 +18,7 @@ export interface EmojiPickerProps {
 }
 
 /**
- * Chosen glyph standing alone beside a title
+ * Chosen glyph beside a title
  * @param {string} id - Identifier of the control
  * @param {string} label - Accessible name of the picker
  * @param {string} value - Stored glyph

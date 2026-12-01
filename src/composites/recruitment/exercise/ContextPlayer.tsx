@@ -9,20 +9,20 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { EXERCISE_PUBLIC_COPY } from '@/declarations/recruitment/exerciseCopy'
 import type { WrittenContext } from '@/declarations/recruitment/questionnaire'
 import { EXERCISE_PUBLIC } from '@/declarations/ui/variants'
-import type { RecruitmentPlatformName } from '@/utils/constants/recruitment'
+import type { RecruitmentPlatformName } from '@/utils/constants/organisation/recruitment'
 
 export interface ContextPlayerProps {
   token: string
   context: WrittenContext
   platform: RecruitmentPlatformName
-  // Brief and lead with the platform words filled in
+  // Brief with platform words filled
   brief: string
   lead: string
   playsLeft: number
 }
 
 /**
- * The situation the candidate watches, a few times, then writes about
+ * The situation the candidate watches
  * @param {ContextPlayerProps} props - Component props
  * @return {JSX.Element}
  */

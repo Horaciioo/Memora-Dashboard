@@ -1,7 +1,7 @@
 import 'server-only'
 
-import { resolveReference } from '@/core/lib/assistant/context'
-import { lookupName } from '@/core/lib/assistant/matching'
+import { resolveReference } from '@/core/lib/assistant/talk/context'
+import { lookupName } from '@/core/lib/assistant/language/matching'
 import { askChoice, fill, missing, speak } from '@/core/services/assistant/reply'
 import type { Resolver } from '@/core/services/assistant/reply'
 import { listReviewQueue } from '@/core/services/absences/AbsenceService'
@@ -16,14 +16,14 @@ import { WORK_COPY } from '@/declarations/assistant/variants/work'
 import { ROUTES } from '@/declarations/navigation'
 import type { AssistantSayLine } from '@/types/assistant'
 import { DAY_MS } from '@/utils/constants/time'
-import { UnbanStatuses } from '@/utils/constants/unban'
+import { UnbanStatuses } from '@/utils/constants/live/unban'
 import { formatWeekday, formatWeekdayTime } from '@/utils/format/time/dates'
 
-// What a list says at most, the rest is counted
+// What a list says at most
 const cap = () => ASSISTANT_SETTINGS.pointLines
 
 /**
- * Meeting of the member that comes next
+ * Next meeting of member
  * @type {Resolver}
  */
 
@@ -94,7 +94,7 @@ export const resolveLateProjects: Resolver = async ({ session, access, scope, pa
 }
 
 /**
- * Where a project stands: state, leads, load and deadline
+ * Where project stands & deadline
  * @type {Resolver}
  */
 
@@ -159,7 +159,7 @@ export const resolveProjectPoint: Resolver = async (context) => {
   })
 }
 
-// Days an announcement stays « of the week »
+// Days announcement stays of the week
 const WEEK_DAYS = 7
 
 /**

@@ -1,7 +1,7 @@
 import { PrismaPg } from '@prisma/adapter-pg'
 import { PrismaClient } from '@prisma/client'
 
-// Prisma 7 no longer loads .env on its own
+// Prisma 7 skips .env
 try {
   process.loadEnvFile()
 } catch {
@@ -9,7 +9,7 @@ try {
 }
 
 /**
- * Refuse to run anywhere but a development database on this machine
+ * Refuse outside a dev database
  * @return {void} - Throws otherwise
  */
 
@@ -40,13 +40,13 @@ export const prisma = new PrismaClient({
 // Every fixture row carries this prefix
 export const FIXTURE_PREFIX = 'fx-'
 
-// Discord identifiers of fixture accounts and candidates start here
+// Discord ids of fixtures start here
 export const FIXTURE_DISCORD_PREFIX = '9900'
 
 const counters = new Map<string, number>()
 
 /**
- * Next stable identifier of one kind of row
+ * Next id of a row kind
  * @param {string} kind - Short name of the table
  * @return {string} - Identifier
  */

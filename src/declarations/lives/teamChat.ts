@@ -2,11 +2,11 @@ import type { ComponentType } from 'react'
 
 import { ReferentFunctionGlyph } from '@/components/elements/display/glyphs/BrandGlyphs'
 import { ROLE_EMBLEMS } from '@/declarations/members/profiles'
-import { ICONS } from '@/declarations/ui/icons'
-import { MemberRoles } from '@/utils/constants/hierarchy'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import { MemberRoles } from '@/utils/constants/access/hierarchy'
 
 /**
- * Internal chat shown to the team, off by the responsables' call
+ * Internal chat shown to the team
  * @type {boolean}
  */
 
@@ -21,7 +21,7 @@ export type TeamMentionKind =
   'everyone' | 'team' | 'coordinator' | 'responsables' | 'admins' | 'designated'
 
 /**
- * Mention targets, the label is what the author types after @
+ * Mention targets
  * @type {Record<TeamMentionKind, { label: string }>}
  */
 
@@ -59,7 +59,7 @@ export type TeamChatScope = 'all' | 'referents' | 'responsables'
 export const TEAM_CHAT_SCOPES: TeamChatScope[] = ['all', 'referents', 'responsables']
 
 /**
- * Groups each room can call, the referents room never reaches outsiders
+ * Groups each room can call
  * @type {Record<TeamChatScope, TeamMentionKind[]>}
  */
 
@@ -81,17 +81,17 @@ export const TEAM_CHAT_SCOPE_LABELS: Record<TeamChatScope, string> = {
 }
 
 /**
- * Emoji offered as a reaction, Discord style
+ * Emoji offered as a reaction
  * @type {string[]}
  */
 
 export const TEAM_CHAT_REACTIONS = ['👍', '❤️', '😂', '😮', '😢', '🙏', '🔥', '👀']
 
-// Emoji one click away on the floating bar
+// Emoji one click away
 export const TEAM_CHAT_QUICK = ['❤️', '👍', '🔥']
 
 /**
- * Glyph of each room tab, the label only serves screen readers
+ * Glyph of each room tab
  * @type {Record<TeamChatScope, ComponentType<{ className?: string }>>}
  */
 
@@ -102,7 +102,7 @@ export const TEAM_CHAT_SCOPE_ICONS: Record<TeamChatScope, ComponentType<{ classN
 }
 
 /**
- * Tint of each room, the one of its tab glyph, read as --room
+ * Tint of each room
  * @type {Record<TeamChatScope, 'DIVISION' | 'REFERENT' | 'RESPONSABLE'>}
  */
 

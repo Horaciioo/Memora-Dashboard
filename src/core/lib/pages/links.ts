@@ -15,7 +15,7 @@ export const isSafeHref = (href: string): boolean => {
   const value = href.trim()
   if (!value) return false
 
-  // Memora path, never protocol relative
+  // Memora path
   if (value.startsWith('/')) return !value.startsWith('//') && !value.startsWith('/\\')
 
   try {
@@ -26,7 +26,7 @@ export const isSafeHref = (href: string): boolean => {
 }
 
 /**
- * Turn a typed address into a link
+ * Typed address as link
  * @param {string} input - Typed address
  * @return {string | null} - Usable address
  */

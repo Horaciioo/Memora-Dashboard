@@ -1,5 +1,5 @@
 /**
- * Detached canvas painted only when its key changes
+ * Canvas painted when key changes
  * @typedef {Object} OceanLayer
  */
 
@@ -21,11 +21,11 @@ export const blankLayer = (): OceanLayer => {
 }
 
 /**
- * Layer brought up to date, repainted only on a new key
+ * Layer brought up to date
  * @param {OceanLayer} layer - Layer
  * @param {string} key - What the content depends on
- * @param {{ width: number; ratio: number }} size - Pixels across and density
- * @param {(ctx: CanvasRenderingContext2D) => void} paint - Painter, in CSS pixels
+ * @param {{ width: number; ratio: number }} size - Pixels across & density
+ * @param {(ctx: CanvasRenderingContext2D) => void} paint - Painter in CSS pixels
  * @return {HTMLCanvasElement} - Canvas to copy
  */
 

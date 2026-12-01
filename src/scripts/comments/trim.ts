@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { extname, join } from 'node:path'
 import ts from 'typescript'
 
-// Usage: trim.ts [--write] [--shrink] [--audit] [--diff] [--max-text=8] [--max-tag=6] [paths...]
+// Trim usage with flags
 const args = process.argv.slice(2)
 const flag = (name: string): boolean => args.includes(`--${name}`)
 const option = (name: string, fallback: number): number => {
@@ -58,7 +58,7 @@ const FRENCH = /[éèàùçêâîôû]|\b(le|la|les|des|une|pour|avec|dans|sans|
 type Range = { pos: number; end: number; block: boolean }
 type Edit = { pos: number; end: number; text: string }
 
-// Cut position at the first prose comma
+// Cut at the first prose comma
 const commaIndex = (text: string): number => {
   let depth = 0
   let tick = false
@@ -154,7 +154,7 @@ const reduce = (body: string, max: number): string => {
   return out.trim()
 }
 
-// Tag head and description split
+// Tag head & description split
 const splitTag = (line: string): { head: string; body: string } | null => {
   const tag = TAG_WITH_DESC.exec(line)
   if (!tag) return null
@@ -347,7 +347,7 @@ const plan = (text: string, ranges: Range[]): Edit[] => {
     const kept = rewriteLines(bodies)
     if (!kept) continue
 
-    // Kept lines rebuilt with their own prefix and indent
+    // Kept lines rebuilt with their prefix
     const indent = text.slice(text.lastIndexOf('\n', run[0].pos - 1) + 1, run[0].pos)
     const rebuilt = kept.map(
       (body, i) => `${i === 0 ? '' : indent}${prefixes[Math.min(i, prefixes.length - 1)]}${body}`
@@ -400,7 +400,7 @@ const emitted = (name: string, text: string): string =>
     },
   }).outputText
 
-// Code identical before and after
+// Code identical before & after
 const identical = (name: string, before: string, after: string): boolean =>
   skeleton(name, before) === skeleton(name, after) && emitted(name, before) === emitted(name, after)
 

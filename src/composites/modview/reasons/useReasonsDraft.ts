@@ -3,9 +3,9 @@
 import { useState } from 'react'
 
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
-import { moveById } from '@/core/lib/modview/order'
-import { REASON_LIMITS } from '@/declarations/modview/reasons'
-import type { ModReasonKind, ModSavedReason } from '@/types/modview'
+import { moveById } from '@/core/lib/modview/view/order'
+import { REASON_LIMITS } from '@/declarations/modview/actions/reasons'
+import type { ModReasonKind, ModSavedReason } from '@/types/live/actions'
 
 const newReason = (kind: ModReasonKind): ModSavedReason => ({
   id: `r-${crypto.randomUUID().slice(0, 8)}`,
@@ -16,8 +16,8 @@ const newReason = (kind: ModReasonKind): ModSavedReason => ({
 })
 
 /**
- * Draft of the saved reasons, kept on save
- * @return {Object} - Draft and gestures
+ * Draft of the saved reasons
+ * @return {Object} - Draft & gestures
  */
 
 export const useReasonsDraft = () => {

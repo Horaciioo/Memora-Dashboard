@@ -3,9 +3,9 @@ import { StopGoRoadStrip } from '@/composites/play/stopgo/art/StopGoRoadStrip'
 import type { StopGoCarColor } from '@/declarations/play/stopgo/art'
 
 export interface StopGoCircuit {
-  // Centre line, in at one edge and out at another
+  // Centre line
   path: string
-  // Cars driving it, with their lap length and head start
+  // Cars driving it
   cars: { color: StopGoCarColor; seconds: number; delay: number }[]
   // Trees along the road
   trees: { x: number; y: number; r: number }[]
@@ -14,7 +14,7 @@ export interface StopGoCircuit {
 // Tarmac width of a hub road
 const ROAD = 46
 
-// Bottom circuits, in the sharp layer
+// Bottom circuits
 export const NEAR_CIRCUITS: StopGoCircuit[] = [
   {
     path: 'M-60 790H170A56 56 0 0 1 226 846V960',
@@ -41,7 +41,7 @@ export const NEAR_CIRCUITS: StopGoCircuit[] = [
   },
 ]
 
-// Top circuits, pinned under the bunting
+// Top circuits
 export const TOP_CIRCUITS: StopGoCircuit[] = [
   {
     path: 'M120 -40V90A50 50 0 0 1 70 140H-60',
@@ -63,7 +63,7 @@ export const TOP_CIRCUITS: StopGoCircuit[] = [
 
 /**
  * Round tree seen from above
- * @param {object} props - Place and radius
+ * @param {object} props - Place & radius
  * @return {JSX.Element}
  */
 
@@ -87,7 +87,7 @@ const Tree = ({ x, y, r }: { x: number; y: number; r: number }) => (
 )
 
 /**
- * Small circuits with their trees and cars driving them in a loop
+ * Small circuits with cars
  * @param {object} props - Circuits
  * @return {JSX.Element}
  */

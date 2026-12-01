@@ -12,8 +12,8 @@ const subscribe = subscribeTo(listeners)
 const readCompact = () => readStoredFlag(STORAGE_KEY)
 
 /**
- * Compact state of the rail, kept in the browser
- * @return {[boolean, () => void]} - Compact flag and its toggle
+ * Compact state of the rail
+ * @return {[boolean, () => void]} - Compact flag & its toggle
  */
 
 export const useRailCompact = (): [boolean, () => void] => {

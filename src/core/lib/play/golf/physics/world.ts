@@ -10,7 +10,7 @@ import type {
   GolfShotResult,
 } from '@/core/lib/play/golf/types'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfPowers } from '@/utils/constants/play'
+import { GolfPowers } from '@/utils/constants/games/golf'
 
 // Frames between two same sounds
 const EVENT_GAP = 2
@@ -22,7 +22,7 @@ const EVENT_GAP = 2
 
 export interface GolfBumper extends GolfCircle {
   floor: number
-  // Laid by a player, worn by hits
+  // Laid by a player
   hazard: GolfHazard | null
 }
 
@@ -39,11 +39,11 @@ export interface GolfWorld {
   orbs: number[]
   // Ground height under each orb
   orbFloors: number[]
-  // Ball and orb pairs a full hand already met
+  // Ball & orb pairs already met
   fullHands: Set<string>
   // Lost below this height
   voidFloor: number
-  // Pairs overlapping at the start, ignored until apart
+  // Pairs overlapping at the start
   exempt: Set<string>
   // Boost slab each ball rolls on
   boosting: Map<string, GolfPad | null>
@@ -84,7 +84,7 @@ const overlapping = (bodies: GolfBody[]): Set<string> => {
 }
 
 /**
- * Fixed and laid bumpers
+ * Fixed & laid bumpers
  * @param {GolfShotInput} input - Shot
  * @param {GolfHazard[]} hazards - Laid powers
  * @return {GolfBumper[]} - Bumpers

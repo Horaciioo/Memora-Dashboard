@@ -5,7 +5,7 @@ import { createContext, useContext, useMemo } from 'react'
 import { useAuth } from '@/core/hooks/auth/useAuth'
 import { useSessionUser } from '@/core/hooks/auth/useSessionUser'
 import { resolvePermissions } from '@/core/services/auth/PermissionsService'
-import type { PermissionHelpers, SessionUser } from '@/types/auth'
+import type { PermissionHelpers, SessionUser } from '@/types/people/auth'
 import { setActiveZone } from '@/utils/format/time/zone'
 
 /**
@@ -58,7 +58,7 @@ export const AuthProvider = ({ children, initialSession }: AuthProviderProps) =>
   const permissions = useMemo(() => resolvePermissions(session), [session])
   const auth = useAuth()
 
-  // Every clock time reads in the member's zone
+  // Clock times in member zone
   setActiveZone(session?.timezone)
 
   const value = useMemo<AuthContextValue>(
@@ -77,7 +77,7 @@ export const AuthProvider = ({ children, initialSession }: AuthProviderProps) =>
 
 /**
  * Use auth context
- * @return {AuthContextValue} - Auth state and mutations
+ * @return {AuthContextValue} - Auth state & mutations
  */
 
 export const useAuthContext = (): AuthContextValue => {

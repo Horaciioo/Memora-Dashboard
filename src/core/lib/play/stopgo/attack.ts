@@ -5,15 +5,15 @@ import { counterOf } from '@/core/lib/play/stopgo/rules'
 import type { StopGoCard, StopGoTable } from '@/core/lib/play/stopgo/state'
 
 /**
- * Attack waiting for a safety played out of turn (coup fourré)
+ * Attack waiting safety out of turn
  * @typedef {Object} StopGoWindow
  * @property {'counter'} kind - Window type
- * @property {string} cardId - Attack card, consumed once the window closes
+ * @property {string} cardId - Attack card
  * @property {StopGoCardKey} card - Attack kind
  * @property {string} fromId - Attacker
  * @property {string[]} targets - Players aimed at
- * @property {string[]} waiting - Targets holding the matching safety who have not answered
- * @property {string[]} saved - Targets who played it, in order
+ * @property {string[]} waiting - Targets holding safety not answered
+ * @property {string[]} saved - Targets who played it
  */
 
 export interface StopGoWindow {
@@ -27,9 +27,9 @@ export interface StopGoWindow {
 }
 
 /**
- * Stored window, typed
+ * Stored window
  * @param {unknown} pending - Stored pending choice
- * @return {StopGoWindow | null} - Window, null when none is open
+ * @return {StopGoWindow | null} - Window
  */
 
 export const windowOf = (pending: unknown): StopGoWindow | null => {
@@ -48,7 +48,7 @@ export const hazardOf = (card: StopGoCardKey): StopGoHazard =>
   STOPGO_CARDS[card].hazard as StopGoHazard
 
 /**
- * Targets who hold the matching safety in hand
+ * Targets holding matching safety
  * @param {string[]} targets - Players aimed at
  * @param {StopGoCardKey} card - Attack
  * @param {Record<string, StopGoCard[]>} hands - Hand per player
@@ -80,10 +80,10 @@ export const answerWindow = (
 })
 
 /**
- * Targets who suffer the attack once the window closes
+ * Targets suffering attack after window
  * @param {StopGoWindow} window - Window
  * @param {StopGoTable} table - Race
- * @return {string[]} - Targets without a played safety, still racing
+ * @return {string[]} - Targets without a played safety
  */
 
 export const hitBy = (window: StopGoWindow, table: StopGoTable): string[] =>

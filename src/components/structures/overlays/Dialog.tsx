@@ -9,7 +9,7 @@ import { useScrollLock } from '@/core/hooks/interaction/layout/overlay/useScroll
 import { DIALOG_SIZES, DIALOG_STYLES, type DialogSize } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// False while the server renders and during hydration, true once mounted
+// False during server render & hydration
 const subscribeNothing = () => () => {}
 const useIsMounted = () =>
   useSyncExternalStore(
@@ -33,7 +33,7 @@ export interface DialogProps {
 }
 
 /**
- * Centred overlay trapping focus until it closes
+ * Centred overlay trapping focus
  * @param {boolean} open - Overlay is mounted
  * @param {() => void} onClose - Dismiss handler
  * @param {string} title - Overlay title

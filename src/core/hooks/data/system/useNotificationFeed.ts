@@ -7,18 +7,18 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { useNotificationsStore } from '@/core/store/notifications'
 import { NOTIFICATION_SETTINGS } from '@/declarations/configurations/settings'
-import type { NotificationEntry, NotificationFeed } from '@/types/notifications'
+import type { NotificationEntry, NotificationFeed } from '@/types/content/notifications'
 
 /**
- * Notification state and gestures
+ * Notification state & gestures
  * @typedef {Object} NotificationCollection
  * @property {NotificationEntry[]} entries - Newest first
  * @property {number} unread - Unopened count
  * @property {boolean} hasMore - Older entries wait
  * @property {boolean} isLoading - First page still in flight
- * @property {() => void} load - Fetch the page, skipped while fresh
- * @property {() => void} loadMore - Fetch the page after the last one held
- * @property {(id: string) => void} markUnread - Turn an opened notification back to unread
+ * @property {() => void} load - Fetch page skipped while fresh
+ * @property {() => void} loadMore - Fetch page after last one held
+ * @property {(id: string) => void} markUnread - Turn opened notification back unread
  * @property {(id: string) => void} open - Mark one as read
  * @property {() => void} readAll - Mark every one as read
  * @property {(id: string) => void} remove - Delete one
@@ -40,10 +40,10 @@ export interface NotificationCollection {
 }
 
 /**
- * Drive the personal notifications, shared by every surface that shows them
+ * Drive the personal notifications
  * @param {NotificationFeed} initial - Feed resolved server-side
  * @param {number} [size] - Entry count asked for
- * @return {NotificationCollection} - State and gestures
+ * @return {NotificationCollection} - State & gestures
  */
 
 export const useNotificationFeed = (
@@ -57,7 +57,7 @@ export const useNotificationFeed = (
   // Stamp of the last fetch
   const loadedAt = useRef(0)
 
-  // The first surface to mount hands the server state over
+  // First surface mounted hands server state
   useEffect(() => {
     useNotificationsStore.getState().seed(initial)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -89,7 +89,7 @@ export const useNotificationFeed = (
     )
   }, [run, size])
 
-  // Each gesture settles on screen at once, the server follows
+  // Each gesture settles on screen
   const open = useCallback(
     (id: string) => {
       useNotificationsStore.getState().settle(id)

@@ -6,9 +6,9 @@ import { PlaySignal } from '@/composites/play/hub/notices/PlaySignal'
 import { readCatalog, readLeaderboards } from '@/core/services/play'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { PLAY_MOBILE_COPY, playGameOfSlug } from '@/declarations/play'
-import { PLAY_TOPICS } from '@/declarations/play/topics'
+import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
 import { PLAY_PAGE } from '@/declarations/ui/variants'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const metadata: Metadata = { title: PLAY_MOBILE_COPY.rankingTitle }
 
@@ -17,7 +17,7 @@ interface PlayRankingPageProps {
 }
 
 /**
- * Leaderboard of one game, the game picked from a menu
+ * Leaderboard of one game
  * @param {PlayRankingPageProps} props - Query with the game slug
  * @return {Promise<JSX.Element>} - Ranking page
  */
@@ -29,7 +29,7 @@ export default async function PlayRankingPage({ searchParams }: PlayRankingPageP
     .filter((entry) => entry.playable)
     .map((entry) => entry.game)
   const asked = typeof query.game === 'string' ? playGameOfSlug(query.game) : null
-  // No game asked: every game together
+  // No game asked all games together
   const game = games.find((entry) => entry === asked) ?? null
   const leaders = await readLeaderboards(game)
 

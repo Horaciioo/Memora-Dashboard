@@ -4,7 +4,7 @@ import { BrandLoader } from '@/components/elements/feedback/BrandLoader'
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { Status } from '@/components/elements/display/Status'
-import { Markdown } from '@/components/elements/display/Markdown'
+import { Markdown } from '@/components/elements/display/text/Markdown'
 import { Button } from '@/components/elements/actions/Button'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import { SkeletonList } from '@/components/elements/feedback/Skeleton'
@@ -18,9 +18,9 @@ import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { LIST_STYLES } from '@/declarations/ui/variants'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
-import type { ContentChapterView } from '@/types/academy'
-import type { FieldDefinition, FormValues } from '@/types/forms'
-import { TrainingBlockKinds } from '@/utils/constants/hierarchy'
+import type { ContentChapterView } from '@/types/training/courses'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
+import { TrainingBlockKinds } from '@/utils/constants/training/courses'
 
 export interface TrainingContentViewerProps {
   trainingId: string | null
@@ -40,10 +40,10 @@ interface QuizScore {
 }
 
 /**
- * Quiz block taken through a form dialog
+ * Quiz block form dialog
  * @param {string | null} blockId - Block identifier
  * @param {() => void} onClose - Dismiss handler
- * @param {() => void} onScored - Called once the quiz is graded, to refresh the outline
+ * @param {() => void} onScored - Called once quiz is graded
  * @return {JSX.Element}
  */
 

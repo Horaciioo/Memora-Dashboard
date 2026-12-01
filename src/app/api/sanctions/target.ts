@@ -1,13 +1,13 @@
 import { invalidInput } from '@/core/lib/errors'
 import { SANCTION_PARAMS } from '@/declarations/sanctions/params'
 import { SANCTION_PANEL_REGISTRY } from '@/declarations/sanctions/registries'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
-import type { SanctionPanelName } from '@/utils/constants/moderation'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
+import type { SanctionPanelName } from '@/utils/constants/live/moderation'
 
 /**
- * Read the creator and the surface a request is about
+ * Creator & surface of a request
  * @param {URLSearchParams} query - Request query
- * @return {{ youtuberId: string, panel: SanctionPanelName }} - Creator and surface
+ * @return {{ youtuberId: string, panel: SanctionPanelName }} - Creator & surface
  */
 
 export const readTarget = (query: URLSearchParams) => {

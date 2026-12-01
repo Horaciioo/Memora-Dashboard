@@ -8,7 +8,7 @@ export { gameFeatureKey } from '@/declarations/features/play'
 export * from '@/declarations/features/types'
 
 /**
- * Everything that can be switched, parents before children
+ * Everything that can be switched
  * @type {FeatureDefinition[]}
  */
 
@@ -51,7 +51,7 @@ export const childrenOf = (key: string): FeatureDefinition[] =>
   FEATURES.filter((feature) => feature.parent === key)
 
 /**
- * Parent chain of a feature, nearest first
+ * Parent chain of a feature
  * @param {string} key - Feature key
  * @return {string[]} - Ancestor keys
  */
@@ -63,7 +63,7 @@ export const ancestorsOf = (key: string): string[] => {
 }
 
 /**
- * A feature and everything under it
+ * A feature & everything under it
  * @param {string} key - Feature key
  * @return {string[]} - Keys
  */
@@ -83,7 +83,7 @@ export const rootsOfSection = (section: FeatureSection): FeatureDefinition[] =>
   FEATURES.filter((feature) => feature.section === section)
 
 /**
- * Screen open to a viewer, given the features closed to them
+ * Screen open to a viewer
  * @param {Record<string, unknown>} closed - Closed features by key
  * @param {string} pathname - Path of the screen
  * @return {boolean} - Open

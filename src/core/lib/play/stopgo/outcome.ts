@@ -5,7 +5,7 @@ import type { StopGoTable } from '@/core/lib/play/stopgo/state'
  * @typedef {Object} StopGoStanding
  * @property {string} accountId - Player
  * @property {number} km - Distance
- * @property {number} rank - 1 is best, ties share
+ * @property {number} rank - 1 is best
  */
 
 export interface StopGoStanding {
@@ -41,13 +41,13 @@ export const rankByKm = (table: StopGoTable): StopGoStanding[] => {
   }))
 }
 
-// Weight of a place over any distance in the stored score
+// Place weight over any stored distance
 const PLACE_WEIGHT = 10000
 
 /**
  * Places once the race is over
  * @param {StopGoTable} table - Race with every car
- * @param {string | null} winnerId - Player who won, if any
+ * @param {string | null} winnerId - Player who won
  * @return {Record<string, number>} - Place per player
  */
 
@@ -56,7 +56,7 @@ export const placesOf = (table: StopGoTable, winnerId: string | null): Record<st
   if (winnerId) delete rest.cars[winnerId]
   const offset = winnerId ? 1 : 0
 
-  // The winner leads, the others rank by distance
+  // The winner leads
   return Object.fromEntries([
     ...(winnerId ? [[winnerId, 1]] : []),
     ...rankByKm(rest).map(({ accountId, rank }) => [accountId, rank + offset]),
@@ -64,7 +64,7 @@ export const placesOf = (table: StopGoTable, winnerId: string | null): Record<st
 }
 
 /**
- * Score stored on a seat, place first then distance
+ * Score stored on a seat
  * @param {number} place - Final place
  * @param {number} players - Players in the race
  * @param {number} km - Distance reached

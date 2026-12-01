@@ -3,14 +3,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 
-import { PlayGameChatBar } from '@/composites/play/mobile/PlayGameChatBar'
-import { PlayGameMenu } from '@/composites/play/mobile/PlayGameMenu'
+import { PlayGameChatBar } from '@/composites/play/mobile/game/PlayGameChatBar'
+import { PlayGameMenu } from '@/composites/play/mobile/game/PlayGameMenu'
 import type { PlayFace } from '@/composites/play/session/BacSessionCrowd'
 import { PlaySpectatorBar } from '@/composites/play/session/PlaySpectatorBar'
 import { PlayStageKeys } from '@/composites/play/session/PlayStageKeys'
 import { PlayLoading } from '@/composites/play/loading/PlayLoading'
-import { PlayChat } from '@/composites/play/session/PlayChat'
-import type { PlayChatProps } from '@/composites/play/session/PlayChat'
+import { PlayChat } from '@/composites/play/session/chat/PlayChat'
+import type { PlayChatProps } from '@/composites/play/session/chat/PlayChat'
 import { PlayEndBackdrop } from '@/composites/play/results/end/PlayEndBackdrop'
 import { PlayEndFacts } from '@/composites/play/results/end/PlayEndFacts'
 import { PlayEndHeader } from '@/composites/play/results/end/PlayEndHeader'
@@ -18,8 +18,8 @@ import { PlayEndMe } from '@/composites/play/results/end/PlayEndMe'
 import { PlayEndIntro } from '@/composites/play/results/end/PlayEndIntro'
 import { PlayEndActions } from '@/composites/play/session/PlayEndActions'
 import type { PlayRematchState, PlayTournamentStep } from '@/composites/play/session/PlayEndActions'
-import type { PlayEndReport, PlayRewardView } from '@/types/play'
-import { usePlayCrowd } from '@/core/hooks/data/play/usePlayCrowd'
+import type { PlayEndReport, PlayRewardView } from '@/types/games/play/endgame'
+import { usePlayCrowd } from '@/core/hooks/data/play/social/usePlayCrowd'
 import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
 import { useHeightVar } from '@/core/hooks/interaction/layout/measure/useHeightVar'
 import { usePlaySessionLoad } from '@/core/hooks/interaction/state/play/usePlaySessionLoad'
@@ -34,7 +34,7 @@ import {
   PLAY_HUD_SKINS,
 } from '@/declarations/play'
 import { BAC_SESSION, PLAY_END_PAGE, PLAY_GAME_BAR, PLAY_ROOM } from '@/declarations/ui/variants'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
 export interface PlaySessionRoomProps {
@@ -61,8 +61,8 @@ export interface PlaySessionRoomProps {
 }
 
 /**
- * Running game: the table fills the page, chat laid over it, a column flush right for the games without a HUD
- * @param {PlaySessionRoomProps} props - Game, crowd and chat
+ * Running game table page
+ * @param {PlaySessionRoomProps} props - Game
  * @return {JSX.Element}
  */
 
@@ -81,10 +81,10 @@ export const PlaySessionRoom = ({
 }: PlaySessionRoomProps) => {
   const isMobile = useIsMobileShell()
   const load = usePlaySessionLoad()
-  // Screen covers the table until it is loaded, or has failed and the feed says why
+  // Screen covers table until loaded
   const [isCovered, setCovered] = useState(true)
   const setCover = usePlaySessionLoadStore((state) => state.setCover)
-  // Boards hold their countdown until the screen has left
+  // Boards hold countdown until leave
   useEffect(() => {
     setCover(isCovered)
 
@@ -99,9 +99,9 @@ export const PlaySessionRoom = ({
   const { isChatOpen, toggleChat } = usePlayStageStore()
   const chatRef = useHeightVar('--play-chat-h')
   usePlayFullscreen()
-  // Every game opens on the whole page
+  // Game opens on whole page
   useEffect(() => usePlayStageStore.getState().enter(), [])
-  // These games keep their keys and chat in their own HUD
+  // Games keep keys in HUD
   const isHud = PLAY_HUD_GAMES.has(game)
   const hasKeys = !isHud
   const { ground, tone } = PLAY_GAMES.get(game)
@@ -109,7 +109,7 @@ export const PlaySessionRoom = ({
 
   return (
     <div data-play-stage className={BAC_SESSION.pageFull}>
-      {/* Own room, the game ground marked inside it */}
+      {/* Own room */}
       {ground && <i className={cn(ground, BAC_SESSION.groundMark)} aria-hidden="true" />}
       {isCovered && (
         <PlayLoading
@@ -117,7 +117,7 @@ export const PlaySessionRoom = ({
           percent={load.percent}
           isDone={load.status !== 'loading'}
           isInstant
-          // Only a column beside the table is left uncovered, the HUD chat is covered too
+          // Only column beside table uncovered
           hasChat={!isMobile && !isHud && isChatOpen}
           onExited={() => setCovered(false)}
         />
@@ -220,7 +220,7 @@ export const PlaySessionRoom = ({
           <PlayGameChatBar chat={{ ...chat, load }} crowd={crowdFaces} feed={feed} game={game} />
         </>
       ) : isHud ? (
-        // Last lines only, in the HUD corner, kept mounted so the lines keep coming
+        // Last lines only
         <div
           ref={chatRef}
           data-hud={game.toLowerCase()}

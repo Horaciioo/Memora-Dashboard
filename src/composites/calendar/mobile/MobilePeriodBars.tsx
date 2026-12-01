@@ -4,9 +4,9 @@ import type { CSSProperties } from 'react'
 
 import type { LanedRun } from '@/core/lib/calendar/periodLanes'
 import { mobileToneOfEntry } from '@/declarations/calendar/registries'
-import { accentColour } from '@/declarations/ui/theme'
+import { accentColour } from '@/declarations/ui/theme/accents'
 import { CALENDAR_MOBILE } from '@/declarations/ui/variants'
-import type { CalendarEntry } from '@/types/calendar'
+import type { CalendarEntry } from '@/types/organisation/calendar'
 import { cn } from '@/utils/classnames'
 
 export interface MobilePeriodBarsProps {
@@ -16,8 +16,8 @@ export interface MobilePeriodBarsProps {
 }
 
 /**
- * Periods of one week of the month as bars running across their days, each week titled
- * @param {LanedRun[]} placed - Runs of the week with their line
+ * Month week bars across days
+ * @param {LanedRun[]} placed - Runs of the week with line
  * @param {number} columns - Days of the week
  * @param {(entry: CalendarEntry) => void} onOpen - Open a period
  * @return {JSX.Element | null}

@@ -1,19 +1,19 @@
 'use client'
 
-import { PlayCountdown } from '@/composites/play/baccalaureat/PlayCountdown'
+import { PlayCountdown } from '@/composites/play/baccalaureat/hud/PlayCountdown'
 import { secondsTo } from '@/composites/play/baccalaureat/types'
 import { useServerNow } from '@/core/hooks/interaction/state/time/useServerNow'
 import { NAVAL_BOARD_COPY } from '@/declarations/play/naval/copy'
 import { navalMapTitle } from '@/declarations/play/naval/maps'
 import { NAVAL_SETTINGS } from '@/declarations/play/naval/settings'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * Count before the first shot of a match, nothing once it has begun
+ * Count before first shot
  * @param {Object} props - Count
- * @param {number} props.startsAt - First shot, server milliseconds
+ * @param {number} props.startsAt - First shot
  * @param {number} props.serverTime - Server time of the board
- * @param {string} props.map - Map fought on, named during the count
+ * @param {string} props.map - Map fought on
  * @return {JSX.Element | null}
  */
 

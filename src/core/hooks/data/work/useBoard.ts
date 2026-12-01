@@ -7,16 +7,16 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { feedbackTitle } from '@/declarations/ui/copy'
 import { BOARD_ENTITY_COPY, SELECTION_ENTITY } from '@/declarations/work/copy'
-import type { BoardItem } from '@/components/structures/data/KanbanBoard'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import type { WorkflowScopeName } from '@/utils/constants/workflow'
+import type { BoardItem } from '@/components/structures/data/lists/KanbanBoard'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import type { WorkflowScopeName } from '@/utils/constants/organisation/workflow'
 
 /**
  * Endpoints backing one board
  * @typedef {Object} BoardEndpoints
  * @property {string} collection - Collection path
  * @property {(id: string) => string} item - Item path
- * @property {(id: string) => string} [move] - Path moving a card, replaces the shared board route
+ * @property {(id: string) => string} [move] - Path moving a card
  */
 
 export interface BoardEndpoints {
@@ -38,7 +38,7 @@ export interface BoardEntity {
 }
 
 /**
- * Board state and mutations
+ * Board state & mutations
  * @typedef {Object} BoardCollection
  * @property {T[]} cards - Current cards
  * @property {boolean} isSaving - Mutation in flight
@@ -72,12 +72,12 @@ export interface BoardCollection<T extends BoardItem> {
 
 /**
  * Drive one board
- * @param {WorkflowScopeName | null} scope - Board scope, null for a board outside the workflows
+ * @param {WorkflowScopeName | null} scope - Board scope
  * @param {BoardEndpoints} endpoints - Paths of the resource
  * @param {T[]} initialCards - Cards resolved server-side
  * @param {(card: T) => string} labelOf - Display label of a card
- * @param {BoardEntity} [entityOverride] - Toast label, defaults to the scope one
- * @return {BoardCollection<T>} - State and mutations
+ * @param {BoardEntity} [entityOverride] - Toast label
+ * @return {BoardCollection<T>} - State & mutations
  */
 
 export const useBoard = <T extends BoardItem>(
@@ -88,7 +88,7 @@ export const useBoard = <T extends BoardItem>(
   entityOverride?: BoardEntity
 ): BoardCollection<T> => {
   const [cards, setCards] = useState(initialCards)
-  // A refreshed page hands over the cards as the server now holds them
+  // Refreshed page hands server cards
   const [served, setServed] = useState(initialCards)
   if (served !== initialCards) {
     setServed(initialCards)
@@ -161,7 +161,7 @@ export const useBoard = <T extends BoardItem>(
     [scope, endpoints, run]
   )
 
-  // Settled writes keep the cards that went through
+  // Settled writes keep cards played
   const updateMany = useCallback(
     async (updates: BoardUpdate[]) => {
       const saved = await run(

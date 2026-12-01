@@ -4,12 +4,12 @@ import { personaOf } from '@/core/bots/play/persona'
 import { latest, pauseAfter, seeded } from '@/core/bots/play/random'
 import type { glitchBotView } from '@/core/services/play/glitch/GlitchViewService'
 import { PLAY_BOT_SETTINGS } from '@/declarations/play/bots'
-import type { PlayBotStrategy } from '@/types/play'
+import type { PlayBotStrategy } from '@/types/games/play/bots'
 
 type GlitchBotBoard = Awaited<ReturnType<typeof glitchBotView>>
 
 /**
- * Glitch bot, spots the differences one by one in an order of its own, stalling on some
+ * Glitch bot
  * @type {PlayBotStrategy}
  */
 
@@ -22,11 +22,11 @@ export const GLITCH_BOT: PlayBotStrategy = {
     const found = board.secret.found[botId] ?? []
     const turn = `${board.round}:${found.length}`
     const persona = personaOf(botId)
-    // Stuck on this one, the bot lets the round run
+    // Stuck on this one
     if (seeded(`${botId}:${turn}`) < PLAY_BOT_SETTINGS.glitch.failRate[level] * persona.sloppy)
       return null
 
-    // Order of its own, so bots do not all start at the same corner
+    // Order of its own
     const next = board.secret.marks
       .map((mark, index) => ({ mark, index }))
       .filter(({ index }) => !found.includes(index))
@@ -39,7 +39,7 @@ export const GLITCH_BOT: PlayBotStrategy = {
 
     const { min, max } = PLAY_BOT_SETTINGS.glitch.thinkMs
     const reach = seeded(`${botId}:${turn}:pace`)
-    // A click close to the middle of the difference
+    // Click near middle of difference
     const aim = (axis: string) => (seeded(`${botId}:${turn}:${axis}`) - 0.5) * next.mark.r * 0.7
 
     return {

@@ -1,9 +1,9 @@
 import { adjustTrust, isCondemned } from '@/core/lib/play/concordat/diplomacy/trust'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
 
 /**
- * Close every route with a partner, closing costs a little credit
+ * Close every route with a partner
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Closing nation
  * @param {number} other - Partner

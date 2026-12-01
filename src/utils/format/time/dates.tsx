@@ -55,7 +55,7 @@ export function formatDateToISO(dateString: string): string {
  */
 
 export function formatDate(date: Date | string, utc: boolean = true): ReactNode {
-  // Format date and time
+  // Format date & time
   const parsed = new Date(date)
   const formattedDate = parsed.toLocaleDateString(DATE_LOCALE, {
     day: '2-digit',
@@ -65,7 +65,7 @@ export function formatDate(date: Date | string, utc: boolean = true): ReactNode 
   })
   const formattedHour = timeLabel(shiftToZone(parsed))
 
-  // Offset the zone stands at on that day
+  // Offset of the zone that day
   const minute = Math.floor(parsed.getTime() / MINUTE_MS) * MINUTE_MS
   const timezoneOffset = (Date.parse(`${instantToWall(parsed)}:00Z`) - minute) / HOUR_MS
 
@@ -98,8 +98,8 @@ export function formatDay(date: Date | string | null | undefined): string {
 /**
  * Format a day without its year
  * @param {Date | string} date - Date to format
- * @param {string} [timeZone] - Zone the day is read in, local by default
- * @return {string} - Day and short month
+ * @param {string} [timeZone] - Zone the day is read in
+ * @return {string} - Day & short month
  */
 
 export function formatShortDay(date: Date | string, timeZone?: string): string {
@@ -113,7 +113,7 @@ export function formatShortDay(date: Date | string, timeZone?: string): string {
 /**
  * Format a day with its weekday
  * @param {Date | string} date - Date to format
- * @return {string} - Weekday, day and month
+ * @return {string} - Weekday
  */
 
 export function formatWeekday(date: Date | string): string {
@@ -126,9 +126,9 @@ export function formatWeekday(date: Date | string): string {
 }
 
 /**
- * Format a day and its time
+ * Format a day & its time
  * @param {Date | string | null | undefined} date - Date to format
- * @return {string} - Day and time
+ * @return {string} - Day & time
  */
 
 export function formatDayTime(date: Date | string | null | undefined): string {
@@ -144,9 +144,9 @@ export function formatDayTime(date: Date | string | null | undefined): string {
 }
 
 /**
- * Format a weekday, its day and its time
+ * Format a weekday
  * @param {Date | string | null | undefined} date - Date to format
- * @return {string} - Weekday, day, month and time
+ * @return {string} - Weekday
  */
 
 export function formatWeekdayTime(date: Date | string | null | undefined): string {
@@ -162,15 +162,15 @@ export function formatWeekdayTime(date: Date | string | null | undefined): strin
 }
 
 /**
- * Format a wall clock as written, the zone never moves it
+ * Format a wall clock as written
  * @param {string | null | undefined} wall - "YYYY-MM-DDTHH:mm"
- * @return {string} - Day and time
+ * @return {string} - Day & time
  */
 
 export function formatWallDayTime(wall: string | null | undefined): string {
   if (!wall) return DATE_COPY.none
 
-  // A bare wall clock parses on the local clock, read back there
+  // Bare wall clock parses locally
   const parsed = new Date(wall)
   const day = parsed.toLocaleDateString(DATE_LOCALE, {
     day: '2-digit',
@@ -244,7 +244,7 @@ export function isOverdue(date: Date | string | null | undefined): boolean {
 }
 
 /**
- * Format a day for a date input
+ * Day format for date input
  * @param {Date | string | null | undefined} date - Date to format
  * @return {string} - ISO day
  */
@@ -256,7 +256,7 @@ export function toDateInput(date: Date | string | null | undefined): string {
 }
 
 /**
- * Format a moment for a datetime input
+ * Format a moment for datetime input
  * @param {Date | string | null | undefined} date - Date to format
  * @return {string} - ISO minute
  */
@@ -268,7 +268,7 @@ export function toDateTimeInput(date: Date | string | null | undefined): string 
 }
 
 /**
- * Describe how long ago a moment passed
+ * Time elapsed since a moment
  * @param {Date | string} date - Past moment
  * @return {string} - Elapsed wording
  */
@@ -276,7 +276,7 @@ export function toDateTimeInput(date: Date | string | null | undefined): string 
 export function formatSince(date: Date | string): string {
   const elapsed = Date.now() - new Date(date).getTime()
 
-  // Anything under a minute reads as immediate
+  // Under a minute reads as immediate
   if (elapsed < MINUTE_MS) return DATE_COPY.justNow
   if (elapsed < HOUR_MS) {
     return DATE_COPY.minutesAgo.replace('{count}', String(Math.floor(elapsed / MINUTE_MS)))
@@ -291,7 +291,7 @@ export function formatSince(date: Date | string): string {
 /**
  * Format a time of day
  * @param {Date | string | null | undefined} date - Date to format
- * @return {string} - Hours and minutes
+ * @return {string} - Hours & minutes
  */
 
 export function formatClock(date: Date | string | null | undefined): string {
@@ -305,7 +305,7 @@ export function formatClock(date: Date | string | null | undefined): string {
 }
 
 /**
- * Format a time of day as 20h30
+ * Format a time of day
  * @param {Date | string} date - Moment
  * @return {string} - Hour mark
  */
@@ -326,7 +326,7 @@ export function formatHourMark(date: Date | string): string {
  * Format the gap between two dates
  * @param {Date | string} start - Start
  * @param {Date | string} end - End
- * @return {string} - Hours and minutes
+ * @return {string} - Hours & minutes
  */
 
 export function formatSpan(start: Date | string, end: Date | string): string {

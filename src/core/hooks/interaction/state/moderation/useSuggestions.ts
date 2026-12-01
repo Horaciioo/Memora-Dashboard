@@ -3,26 +3,28 @@
 import { useMemo, useState } from 'react'
 
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
-import type { PanelMemory } from '@/core/lib/modview/commands'
-import { repeatCounts, repeatKey } from '@/core/lib/modview/duplicates'
-import { isWatched, matchBadwords } from '@/core/lib/modview/personal'
-import { isActionable, suggestFor } from '@/core/lib/modview/suggest'
-import type { SuggestionSource } from '@/core/lib/modview/suggest'
-import { MODVIEW_PERSONAL_COPY, REPEAT_CATEGORY } from '@/declarations/modview/personal'
-import { CHAT_FLAG_CATEGORY } from '@/declarations/modview/suggestions'
-import type { ChatMessage, ModActKind, ModViewState } from '@/types/modview'
-import type { SanctionPanelView } from '@/types/sanctions'
+import type { PanelMemory } from '@/core/lib/modview/chat/commands'
+import { repeatCounts, repeatKey } from '@/core/lib/modview/moderation/duplicates'
+import { isWatched, matchBadwords } from '@/core/lib/modview/moderation/personal'
+import { isActionable, suggestFor } from '@/core/lib/modview/moderation/suggest'
+import type { SuggestionSource } from '@/core/lib/modview/moderation/suggest'
+import { MODVIEW_PERSONAL_COPY, REPEAT_CATEGORY } from '@/declarations/modview/settings/personal'
+import { CHAT_FLAG_CATEGORY } from '@/declarations/modview/settings/suggestions'
+import type { ChatMessage } from '@/types/live/chat'
+import type { ModActKind } from '@/types/live/actions'
+import type { ModViewState } from '@/types/live/modview'
+import type { SanctionPanelView } from '@/types/live/sanctions'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 
 // Acts that settle a suggestion
 const SETTLING_ACTS: ModActKind[] = ['delete', 'warn', 'timeout', 'ban']
 
 /**
- * Commands ready to paste for what the AutoMod holds and the chat flags
+ * Commands ready to paste for AutoMod
  * @param {ModViewState} state - Mod View state
  * @param {SanctionPanelView | null} panel - Panel at the level in force
  * @param {PanelMemory} memory - Rungs already applied
- * @param {Record<string, string>} acted - Viewers sanctioned from here, with the moment
+ * @param {Record<string, string>} acted - Viewers sanctioned from here
  * @return {{ suggestions: Suggestion[], dismiss: (id: string) => void }} - Suggestions
  */
 
@@ -57,7 +59,7 @@ export const useSuggestions = (
       at: message.sentAt,
     })
 
-    // Own badwords that ask for a sanction join the words caught
+    // Own badwords asking sanction join caught
     const matchSuggested = matchBadwords(
       preferences.badwords.filter((badword) => badword.isSuggested)
     )
@@ -85,7 +87,7 @@ export const useSuggestions = (
         isRepeat: true,
       }))
 
-    // Latest sanction per identifier or name, as a timestamp
+    // Latest sanction per identifier or name
     const settledAt = new Map<string, number>()
     const settle = (key: string | null | undefined, at: number) => {
       if (key && Number.isFinite(at) && (settledAt.get(key) ?? 0) < at) settledAt.set(key, at)
@@ -116,7 +118,7 @@ export const useSuggestions = (
         .sort((left, right) => right.at.localeCompare(left.at))
         .slice(0, LIVE_SETTINGS.suggestionsMax)
         .map((source) => suggestFor(source, panel, memory, state.acts))
-        // Nothing to do, nothing proposed
+        // Nothing to do
         .filter(isActionable)
     )
   }, [state, panel, memory, dismissed, acted, preferences.badwords, preferences.repeatWords])

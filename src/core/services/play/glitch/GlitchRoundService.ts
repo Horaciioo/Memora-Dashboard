@@ -4,7 +4,7 @@ import type { GlitchGame, Prisma } from '@prisma/client'
 
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
-import { after, openingEnd } from '@/core/lib/play/clock'
+import { after, openingEnd } from '@/core/lib/play/visuals/clock'
 import {
   finishPoints,
   findPoints,
@@ -14,9 +14,9 @@ import {
 } from '@/core/lib/play/glitch'
 import type { GlitchGameSettings } from '@/core/lib/play/glitch'
 import { IDLE_STEP } from '@/core/engines/play/steps'
-import { holdSession } from '@/core/services/play/PlaySessionService'
+import { holdSession } from '@/core/services/play/room/PlaySessionService'
 import { GLITCH_SETTINGS, PLAY_ERRORS } from '@/declarations/play'
-import type { EngineSession, EngineStep } from '@/types/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
 import { SECOND_MS } from '@/utils/constants/time'
 
 // Locked table of a game
@@ -29,7 +29,7 @@ interface GlitchTable {
 }
 
 /**
- * Next moment the table has to move
+ * Next table move moment
  * @param {GlitchGame} game - Table
  * @return {Date} - Deadline
  */
@@ -69,7 +69,7 @@ const withTable = (
   })
 
 /**
- * Seat the table, open the first round
+ * Seat the table
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -115,7 +115,7 @@ const closeTable = async ({ tx, session }: GlitchTable): Promise<EngineStep> => 
 }
 
 /**
- * Round over: the missed differences stay on screen for a while
+ * Round over missed differences stay
  * @param {GlitchTable} table - Locked table
  * @return {Promise<EngineStep>} - Step
  */
@@ -130,7 +130,7 @@ const endRound = async ({ tx, session, now }: GlitchTable): Promise<EngineStep> 
 }
 
 /**
- * Next pair of pictures on the table
+ * Next pair of pictures
  * @param {GlitchTable} table - Locked table
  * @return {Promise<EngineStep>} - Step
  */
@@ -157,7 +157,7 @@ const nextRound = async ({
 }
 
 /**
- * Play every overdue move of the table
+ * Play overdue table moves
  * @param {EngineSession} session - Game
  * @return {Promise<EngineStep>} - Step
  */
@@ -174,11 +174,11 @@ export const settleTable = (session: EngineSession): Promise<EngineStep> =>
   })
 
 /**
- * Coordinate of a click, kept inside the picture
+ * Coordinate of a click
  * @param {Record<string, unknown>} raw - Body
  * @param {string} field - Field name
- * @param {number} max - Size of the picture on that axis
- * @return {number | undefined} - Position, undefined when not a number
+ * @param {number} max - Size of picture on that axis
+ * @return {number | undefined} - Position
  */
 
 const readSpot = (raw: Record<string, unknown>, field: string, max: number): number | undefined => {
@@ -190,7 +190,7 @@ const readSpot = (raw: Record<string, unknown>, field: string, max: number): num
 }
 
 /**
- * Click on a picture: a difference is found, a miss freezes the picture for a moment
+ * Click picture finds difference
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
  * @param {Record<string, unknown>} raw - Body with the click position
@@ -209,7 +209,7 @@ export const pickSpot = (
   return withTable(session, async (table) => {
     const { tx, game, settings, now } = table
     const isOpen = now >= game.startsAt && !game.revealUntil && now < game.endsAt
-    // Late, foreign or lost clicks fall silently
+    // Late
     if (x === undefined || y === undefined || !isOpen || !session.players.includes(accountId)) {
       return IDLE_STEP
     }

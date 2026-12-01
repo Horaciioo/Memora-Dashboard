@@ -2,13 +2,13 @@
 
 import { Status } from '@/components/elements/display/Status'
 import type { EditableEntry } from '@/components/structures/inline/EditableDetailGrid'
-import { FileOverview } from '@/components/structures/page/FileOverview'
+import { FileOverview } from '@/components/structures/page/file/FileOverview'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
 import type { RecordFile } from '@/core/hooks/data/work/useRecordFile'
 import { CANDIDATE_COPY } from '@/declarations/recruitment/candidateCopy'
 import { RECRUITMENT_COPY, RECRUITMENT_FIELD_COPY } from '@/declarations/recruitment/copy'
 import { COMMENT_COPY } from '@/declarations/ui/copy'
-import { accentVars } from '@/declarations/ui/theme'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import { PASTEL_TAG } from '@/declarations/ui/variants'
 import { formatWeekdayTime } from '@/utils/format/time/dates'
 import type { ReactNode } from 'react'
@@ -17,12 +17,12 @@ export interface CandidateOverviewProps {
   record: RecordFile
   // Remarks box content
   comments: ReactNode
-  // Timeline body, read under the information on a phone
+  // Timeline body
   timeline: ReactNode
 }
 
 /**
- * Interview and remarks of a candidate, each value edited in place
+ * Interview & remarks of a candidate
  * @param {RecordFile} record - Inline state of their fields
  * @param {ReactNode} comments - Remarks box content
  * @param {ReactNode} timeline - Timeline body

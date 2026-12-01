@@ -16,11 +16,11 @@ export interface StopGoCard {
 /**
  * One player's car
  * @typedef {Object} StopGoCar
- * @property {number} km - Distance, never negative
+ * @property {number} km - Distance
  * @property {boolean} isGreen - Cleared to go
- * @property {StopGoHazard[]} hazards - Suffered, one per type
+ * @property {StopGoHazard[]} hazards - Suffered
  * @property {StopGoSafety[]} shields - Safeties laid down for good
- * @property {StopGoHazard | null} lastHazard - Last malus suffered, it cannot hit again at once
+ * @property {StopGoHazard | null} lastHazard - Last malus suffered
  */
 
 export interface StopGoCar {
@@ -59,7 +59,7 @@ export const freshCar = (): StopGoCar => ({
 /**
  * Card in a hand
  * @typedef {Object} StopGoHandCard
- * @property {boolean} [isPicking] - One of two cards of a Good draw still to choose
+ * @property {boolean} [isPicking] - One of two cards to choose
  */
 
 export interface StopGoHandCard extends StopGoCard {
@@ -77,7 +77,7 @@ export interface StopGoSeatState {
   slot: number
   km: number
   hand: StopGoHandCard[]
-  // Mystery cards, read by the mystery service only
+  // Mystery cards
   sealed: unknown
   isGreen: boolean
   hazards: StopGoHazard[]
@@ -89,7 +89,7 @@ export interface StopGoSeatState {
 }
 
 /**
- * Race clock and piles as stored
+ * Race clock & piles as stored
  * @typedef {Object} StopGoGameState
  */
 

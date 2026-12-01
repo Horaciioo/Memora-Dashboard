@@ -1,5 +1,5 @@
 /**
- * Lines Memora says when she tells a point one subject at a time
+ * Lines when Memora tells one point
  * @type {Record<string, string>}
  */
 

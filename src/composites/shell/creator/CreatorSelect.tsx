@@ -2,11 +2,11 @@
 
 import { useTransition, type ReactNode } from 'react'
 import { pickCreator } from '@/app/(dashboard)/actions'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { VIEW_COPY } from '@/declarations/access/copy'
 import { CREATOR_VIEW } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
-import type { ViewContext } from '@/types/access'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { ViewContext } from '@/types/people/access'
 import { cn } from '@/utils/classnames'
 
 export interface CreatorPickerButtonProps {
@@ -39,7 +39,7 @@ export const CreatorPickerButton = ({ isOpen, onToggle }: CreatorPickerButtonPro
 }
 
 /**
- * Block unrolling in height, its rule included
+ * Block unrolling in height
  * @param {boolean} isOpen - Block is shown
  * @param {ReactNode} children - Block content
  * @return {JSX.Element}
@@ -61,8 +61,7 @@ export interface CreatorViewPanelProps {
 }
 
 /**
- * Creator on screen: the list unrolls above the account row, once one is chosen the view line
- * stays there under a rule
+ * Creator list above account row
  * @param {ViewContext} viewContext - View resolved server-side
  * @param {boolean} isOpen - List is unrolled
  * @param {() => void} onClose - Fold after a pick

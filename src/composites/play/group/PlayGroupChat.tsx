@@ -6,22 +6,25 @@ import AppLink from '@/components/elements/navigation/AppLink'
 import { PlayGameArt } from '@/composites/play/brand/PlayGameArt'
 import { PlayGroupGames } from '@/composites/play/group/PlayGroupGames'
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
-import { usePlayGroup } from '@/core/hooks/data/play/usePlayGroup'
+import { usePlayGroup } from '@/core/hooks/data/play/social/usePlayGroup'
 import { ROUTES } from '@/declarations/navigation'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { fillPlayMessage, PLAY_GAMES, PLAY_GROUP_COPY, PLAY_SETTINGS } from '@/declarations/play'
-import { PLAY_GROUP_QUEST_BOOST, PLAY_GROUP_QUEST_COPY } from '@/declarations/play/groupQuests'
+import {
+  PLAY_GROUP_QUEST_BOOST,
+  PLAY_GROUP_QUEST_COPY,
+} from '@/declarations/play/progress/groupQuests'
 import { BUTTON_STYLES, PLAY_CREW, PLAY_GROUP, PLAY_GROUP_CHEER } from '@/declarations/ui/variants'
-import type { PlayGroupView } from '@/types/play'
+import type { PlayGroupView } from '@/types/games/play/group'
 import { cn } from '@/utils/classnames'
 import { MINUTE_MS } from '@/utils/constants/time'
-import { formatClock } from '@/utils/format/modview'
+import { formatClock } from '@/utils/format/domains/modview'
 
-// Lines from one author within this gap share a head
+// Same author lines share a head
 const FOLLOW_GAP_MS = 5 * MINUTE_MS
 
 /**
- * Conversation as bubbles on the page, then a floating composer with a game tray
+ * Conversation as bubbles on the page
  * @param {Object} props - Group
  * @param {PlayGroupView} props.group - Group
  * @return {JSX.Element}
@@ -33,7 +36,7 @@ export const PlayGroupChat = ({ group }: { group: PlayGroupView }) => {
   const [isTray, setTray] = useState(false)
   const endRef = useRef<HTMLDivElement | null>(null)
   const AddIcon = ICONS[isTray ? 'close' : 'add']
-  // The quest card sits after the last line sent before it was done
+  // Quest card after last line sent
   const doneAt = group.quest?.completedAt ? Date.parse(group.quest.completedAt) : null
   const cheerAt =
     doneAt === null

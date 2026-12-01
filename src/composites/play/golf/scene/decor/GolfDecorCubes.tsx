@@ -15,7 +15,7 @@ import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 const { decorCubes: look } = GOLF_SCENE
 
 /**
- * Rounded box, centred on a spot
+ * Rounded box
  * @param {[number, number, number]} size - Sides
  * @param {[number, number, number]} at - Centre
  * @return {BufferGeometry} - Box
@@ -25,7 +25,7 @@ const rounded = (size: [number, number, number], at: [number, number, number]): 
   new RoundedBoxGeometry(...size, 3, look.corner * Math.min(...size)).translate(...at)
 
 /**
- * Unit shapes: plain, chipped corner with a shifted face, holed through
+ * Unit shapes plain chipped holed
  * @return {BufferGeometry[]} - One geometry per shape
  */
 
@@ -49,8 +49,8 @@ const unitShapes = (): BufferGeometry[] => {
 }
 
 /**
- * Every cube of one shape, one draw call
- * @param {Object} props - Shape and cubes
+ * Every cube of one shape
+ * @param {Object} props - Shape & cubes
  * @param {BufferGeometry} props.geometry - Unit shape
  * @param {GolfDecorCube[]} props.cubes - Cubes of that shape
  * @param {GolfPaint} props.paint - Colours
@@ -99,8 +99,8 @@ const Shape = ({
 }
 
 /**
- * Big rounded building cubes around and under the course
- * @param {Object} props - Hole and colours
+ * Big building cubes around course
+ * @param {Object} props - Hole & colours
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours
  * @param {GolfHole['bounds'][]} props.taken - Other holes around

@@ -5,8 +5,12 @@ import {
   JOURNAL_PERIODS,
 } from '@/declarations/system/monitoring/journal'
 import type { JournalPeriod } from '@/declarations/system/monitoring/journal'
-import { EVENT_ORIGINS, EVENT_TYPES, LOG_LEVELS } from '@/utils/constants/events'
-import type { EventOriginName, EventTypeName, LogLevelName } from '@/utils/constants/events'
+import { EVENT_ORIGINS, EVENT_TYPES, LOG_LEVELS } from '@/utils/constants/organisation/events'
+import type {
+  EventOriginName,
+  EventTypeName,
+  LogLevelName,
+} from '@/utils/constants/organisation/events'
 
 /**
  * Filters of the journal
@@ -30,7 +34,7 @@ export interface ActivityFilters {
   page: number
 }
 
-// Value kept only when it names a member of the set
+// Value kept only if in set
 const pick = <T extends string>(value: string | null, names: readonly T[]): T | null =>
   names.find((name) => name === value) ?? null
 

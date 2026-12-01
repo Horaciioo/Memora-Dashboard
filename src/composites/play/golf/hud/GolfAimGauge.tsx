@@ -2,7 +2,7 @@
 
 import type { CSSProperties, ReactNode } from 'react'
 
-import { useGolfAimStore } from '@/core/store/play/golfAim'
+import { useGolfAimStore } from '@/core/store/play/games/golfAim'
 import { GOLF_BOARD_COPY } from '@/declarations/play/golf/copy'
 import { GOLF_BOARD } from '@/declarations/ui/variants'
 
@@ -10,7 +10,7 @@ import { GOLF_BOARD } from '@/declarations/ui/variants'
 const PERCENT = 100
 
 /**
- * Power of the pull being aimed, what is given otherwise
+ * Power of the pull being aimed
  * @param {Object} props - Fallback
  * @param {ReactNode} props.children - Shown when not aiming
  * @return {JSX.Element}

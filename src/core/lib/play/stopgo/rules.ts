@@ -25,7 +25,7 @@ type Verdict = StopGoRefusal | null
 /**
  * Car can gain distance
  * @param {StopGoCar} car - Car
- * @return {boolean} - Green (or siren) and unblocked
+ * @return {boolean} - Green (or siren) & unblocked
  */
 
 export const isMoving = (car: StopGoCar): boolean =>
@@ -43,7 +43,7 @@ export const isShielded = (car: StopGoCar, hazard: StopGoHazard): boolean =>
   car.shields.some((shield) => (STOPGO_SAFETIES[shield] as readonly string[]).includes(hazard))
 
 /**
- * Card of a hand that stops a hazard right away
+ * Hand card stops hazard now
  * @param {{ id: string, key: StopGoCardKey }[]} hand - Hand
  * @param {StopGoHazard} hazard - Attack key
  * @return {{ id: string, key: StopGoCardKey } | undefined} - Safety held
@@ -104,7 +104,7 @@ const distanceVerdict = (spec: StopGoCardSpec, car: StopGoCar, targetKm: number)
 const remedyVerdict = (spec: StopGoCardSpec, car: StopGoCar): Verdict => {
   const hazard = spec.hazard as StopGoHazard
 
-  // Green lifts a red light or starts a car never cleared, not one stopped by a breakdown
+  // Green lifts red or starts car
   if (hazard === 'red') {
     const isStarting = !car.isGreen && !car.shields.includes('siren')
 
@@ -115,7 +115,7 @@ const remedyVerdict = (spec: StopGoCardSpec, car: StopGoCar): Verdict => {
 }
 
 /**
- * Why a malus cannot land on a car
+ * Why malus cannot land on car
  * @param {StopGoHazard} hazard - Malus
  * @param {StopGoCar} car - Opponent car
  * @return {Verdict} - Refusal or null
@@ -125,14 +125,14 @@ export const aimVerdict = (hazard: StopGoHazard, car: StopGoCar): Verdict => {
   if (isShielded(car, hazard)) return StopGoRefusals.Shielded
   if (car.hazards.includes(hazard)) return StopGoRefusals.AlreadyHit
 
-  // A stopped car takes no second stop, only the speed limit stacks on it
+  // Stopped car takes no second stop
   const isStop = STOPGO_HAZARDS[hazard].kind !== StopGoHazardKinds.Limit
   const isStopped = car.hazards.some(
     (held) => STOPGO_HAZARDS[held].kind !== StopGoHazardKinds.Limit
   )
   if (isStop && isStopped) return StopGoRefusals.AlreadyStopped
 
-  // The malus a car just suffered cannot come twice in a row
+  // Malus suffered never twice in row
   return car.lastHazard === hazard ? StopGoRefusals.SameMalus : null
 }
 
@@ -141,7 +141,7 @@ export const aimVerdict = (hazard: StopGoHazard, car: StopGoCar): Verdict => {
  * @param {StopGoCardSpec} spec - Card
  * @param {StopGoTable} table - Race
  * @param {string} accountId - Player
- * @return {string[]} - Opponent ids that can take the malus
+ * @return {string[]} - Opponent ids able to take malus
  */
 
 export const aimableOf = (spec: StopGoCardSpec, table: StopGoTable, accountId: string): string[] =>
@@ -167,7 +167,7 @@ const targetVerdict = (
   const opponents = opponentsOf(table, accountId)
   if (!opponents.length) return StopGoRefusals.NoOpponent
 
-  // A wide attack needs only as many as can take it
+  // Wide attack needs only capable ones
   const needed = Math.min(
     minTargetsOf(spec, opponents.length),
     Math.max(1, aimableOf(spec, table, accountId).length)
@@ -224,7 +224,7 @@ export const canPlay = (
   const verdict = targetVerdict(spec, targets, table, accountId)
   if (verdict || key !== 'mystery') return verdict
 
-  // The reveal is paid in km, a car without them cannot be sealed
+  // The reveal is paid in km
   return targets.some((id) => table.cars[id].km < STOPGO_SETTINGS.mysteryCost)
     ? StopGoRefusals.TooShort
     : null

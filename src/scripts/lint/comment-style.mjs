@@ -1,65 +1,36 @@
-const TAG_PATTERN = /@(param|return|returns|type|typedef|property)\b/
-const SEPARATOR_PATTERN = /^\s*[=\-*_]{4,}\s*$/
+import { checkComments, MESSAGES } from './comment-rules.mjs'
 
-const isDecorative = (value) => SEPARATOR_PATTERN.test(value.trim())
-const isJsDocBlock = (comment) => comment.type === 'Block' && comment.value.startsWith('*')
+// ESLint view of the comment
+const describe = (sourceCode, comment) => {
+  const before = sourceCode.lines[comment.loc.start.line - 1].slice(0, comment.loc.start.column)
+  const next = sourceCode.getTokenAfter(comment, { includeComments: true })
+
+  return {
+    type: comment.type,
+    value: comment.value,
+    line: comment.loc.start.line,
+    endLine: comment.loc.end.line,
+    ownLine: /^\s*\{?\s*$/.test(before),
+    nextCodeLine: next && next.type !== 'Line' && next.type !== 'Block' ? next.loc.start.line : 0,
+  }
+}
 
 const commentStyle = {
   rules: {
-    'no-decorative-separators': {
-      meta: {
-        type: 'problem',
-        schema: [],
-        messages: { decorative: 'Decorative comment separators are banned.' },
-      },
+    convention: {
+      meta: { type: 'problem', schema: [], messages: MESSAGES },
       create(context) {
-        return {
-          Program() {
-            const sourceCode = context.sourceCode ?? context.getSourceCode()
-
-            for (const comment of sourceCode.getAllComments()) {
-              if (isDecorative(comment.value))
-                context.report({ loc: comment.loc, messageId: 'decorative' })
-            }
-          },
-        }
-      },
-    },
-    'jsdoc-structure': {
-      meta: {
-        type: 'problem',
-        schema: [],
-        messages: {
-          tagless: 'JSDoc block needs @param, @return, @type or @typedef, or use // instead.',
-          stacked: 'Never combine a JSDoc block with a // comment on the same declaration.',
-          noBlankLine: 'Leave one blank line between a JSDoc block and its declaration.',
-        },
-      },
-      create(context) {
-        const sourceCode = context.sourceCode ?? context.getSourceCode()
+        const { sourceCode } = context
 
         return {
           Program() {
-            for (const comment of sourceCode.getAllComments()) {
-              if (!isJsDocBlock(comment)) continue
+            const comments = sourceCode
+              .getAllComments()
+              .filter((comment) => comment.type !== 'Shebang')
+              .map((comment) => describe(sourceCode, comment))
 
-              if (!TAG_PATTERN.test(comment.value)) {
-                context.report({ loc: comment.loc, messageId: 'tagless' })
-                continue
-              }
-
-              const next = sourceCode.getTokenAfter(comment, { includeComments: true })
-              if (!next) continue
-
-              if (next.type === 'Line') {
-                context.report({ loc: next.loc, messageId: 'stacked' })
-                continue
-              }
-
-              if (next.loc.start.line - comment.loc.end.line < 2) {
-                context.report({ loc: comment.loc, messageId: 'noBlankLine' })
-              }
-            }
+            for (const { id, line } of checkComments(comments))
+              context.report({ loc: { line, column: 0 }, messageId: id })
           },
         }
       },

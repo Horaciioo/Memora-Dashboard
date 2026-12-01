@@ -4,11 +4,16 @@ import crypto from 'crypto'
 
 import { prisma } from '@/core/lib/db'
 import { sniffMimeType } from '@/declarations/system/security/signatures'
-import { STORAGE_BUCKETS } from '@/declarations/system/storage'
+import { STORAGE_BUCKETS } from '@/declarations/system/infrastructure/storage'
 import type Sharding from '@/managers/infrastructure/Core/Sharding'
 import type LoggerManager from '@/managers/infrastructure/Core/LoggerManager'
-import type { StorageConfig, StorageDriver } from '@/types/infrastructure'
-import type { StorageInfo, StorageLocation, StorageObject, StorageWrite } from '@/types/storage'
+import type { StorageConfig, StorageDriver } from '@/types/system/infrastructure'
+import type {
+  StorageInfo,
+  StorageLocation,
+  StorageObject,
+  StorageWrite,
+} from '@/types/system/storage'
 
 /**
  * Cache entry
@@ -296,7 +301,7 @@ export default class StorageManager {
     const byteSize = write.data.byteLength
     const metadata = write.metadata ? { metadata: write.metadata } : {}
 
-    // Unique buckets keep one object per key
+    // Unique buckets one per key
     if (STORAGE_BUCKETS.get(location.bucket).unique) {
       const stored = await prisma.storageEntry.upsert({
         where: { bucket_key: { bucket: location.bucket, key: location.key } },

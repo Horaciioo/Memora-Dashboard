@@ -32,7 +32,7 @@ export interface CoralHead {
 }
 
 /**
- * Round fill lit from the sun side
+ * Round fill sun side
  * @param {Pen} pen - Pen
  * @param {CoralHead} head - Head
  * @param {number} radius - Squares
@@ -56,7 +56,7 @@ const domeOf = (pen: Pen, { x, y, colour, sun }: CoralHead, radius: number): Can
 }
 
 /**
- * Brain coral: lit dome, meandering grooves
+ * Brain coral lit dome
  * @param {Pen} pen - Pen
  * @param {CoralHead} head - Head
  * @return {void}
@@ -90,7 +90,7 @@ const paintBrain = (pen: Pen, head: CoralHead): void => {
 }
 
 /**
- * Staghorn: tapered forking branches, pale growing tips
+ * Tapered staghorn branches
  * @param {Pen} pen - Pen
  * @param {CoralHead} head - Head
  * @return {void}
@@ -123,7 +123,7 @@ const paintStaghorn = (pen: Pen, { x, y, size, colour, turn, seed }: CoralHead):
 }
 
 /**
- * Table coral: a raised plate, its shadow on the sand, rays and a pale rim
+ * Table coral raised plate
  * @param {Pen} pen - Pen
  * @param {CoralHead} head - Head
  * @return {void}
@@ -156,7 +156,7 @@ const paintTable = (pen: Pen, head: CoralHead): void => {
 }
 
 /**
- * Sea fan: a lacy fan, veins and cross mesh
+ * Lacy sea fan
  * @param {Pen} pen - Pen
  * @param {CoralHead} head - Head
  * @return {void}
@@ -190,7 +190,7 @@ const paintFan = (pen: Pen, { x, y, size, colour, turn }: CoralHead): void => {
 }
 
 /**
- * Tube sponges: a bunch of hollow tubes, dark mouths
+ * Tube sponges hollow bunch
  * @param {Pen} pen - Pen
  * @param {CoralHead} head - Head
  * @return {void}
@@ -216,7 +216,7 @@ const paintTubes = (pen: Pen, head: CoralHead): void => {
 }
 
 /**
- * Anemone: tentacles fading to pale tips around an oral disc
+ * Anemone tentacles fading to tips
  * @param {Pen} pen - Pen
  * @param {CoralHead} head - Head
  * @return {void}
@@ -251,7 +251,7 @@ const paintAnemone = (pen: Pen, { x, y, size, colour, turn }: CoralHead): void =
 }
 
 /**
- * Soft coral: a ruffled cushion, paler at its heart
+ * Soft coral cushion
  * @param {Pen} pen - Pen
  * @param {CoralHead} head - Head
  * @return {void}

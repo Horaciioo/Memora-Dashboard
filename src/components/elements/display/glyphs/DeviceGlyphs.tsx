@@ -4,7 +4,7 @@ import type { GlyphProps } from '@/components/elements/display/glyphs/BrandGlyph
 import { APP_ASSETS } from '@/declarations/app'
 
 /**
- * Phone whose screen shows the Memora brain
+ * Phone screen showing the Memora brain
  * @param {GlyphProps} props - Sizing class
  * @return {JSX.Element}
  */

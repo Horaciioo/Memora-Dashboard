@@ -1,11 +1,11 @@
 import AppLink from '@/components/elements/navigation/AppLink'
 import { LIVE_HUB_COPY } from '@/declarations/lives/hub'
 import { ROUTES } from '@/declarations/navigation'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { LIVE_HUB_STYLES } from '@/declarations/ui/variants'
-import { accentVars } from '@/declarations/ui/theme'
-import type { LiveView } from '@/types/lives'
-import { LiveStatuses } from '@/utils/constants/lives'
+import { accentVars } from '@/declarations/ui/theme/accents'
+import type { LiveView } from '@/types/live/lives'
+import { LiveStatuses } from '@/utils/constants/live/lives'
 
 export interface ModViewDockProps {
   creatorId: string
@@ -18,15 +18,15 @@ export interface ModViewDockProps {
 }
 
 /**
- * Glass button floating bottom right, Memora's slot on the Lives page
- * @param {ModViewDockProps} props - Creator shown and the open lives
+ * Glass button floating bottom right
+ * @param {ModViewDockProps} props - Creator shown & the open lives
  * @return {JSX.Element}
  */
 
 export const ModViewDock = ({ creatorId, accent, backdrop, isOnAir, lives }: ModViewDockProps) => {
   const Icon = ICONS.modActions
   const own = lives.filter((live) => live.youtuber.id === creatorId)
-  // The running live first, else one open to enter
+  // The running live first
   const target =
     own.find((live) => live.status === LiveStatuses.Live) ??
     own.find((live) => live.access === 'open')

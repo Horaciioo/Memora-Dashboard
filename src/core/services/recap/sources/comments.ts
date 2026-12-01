@@ -3,10 +3,10 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { RECAP_SETTINGS } from '@/declarations/configurations/settings'
 import type { NotificationTargetName } from '@/declarations/notifications/targets'
-import type { RecapContext, RecapDraft } from '@/types/recap'
+import type { RecapContext, RecapDraft } from '@/types/organisation/recap'
 import type { Prisma } from '@prisma/client'
 
-// Records the member is close to, each reached the way its page reaches it
+// Records the member is close to
 const closeTo = (accountId: string): Prisma.WorkCommentWhereInput[] => [
   { task: { is: { ownerId: accountId } } },
   {
@@ -37,7 +37,7 @@ const PLACE_INCLUDE = {
   communication: { select: { project: { select: { id: true, title: true } } } },
 } satisfies Prisma.WorkCommentInclude
 
-// Where a remark sits, a communication leading to its project
+// Where a remark sits
 const placeOf = (row: CommentRow): Place | null => {
   if (row.task) return { target: 'task', targetId: row.task.id, subject: row.task.title }
   if (row.meeting)
@@ -56,9 +56,9 @@ const placeOf = (row: CommentRow): Place | null => {
 }
 
 /**
- * Remarks left by others on what the member is close to
- * @param {RecapContext} context - Member and window
- * @return {Promise<RecapDraft[]>} - Beats, one per record
+ * Remarks by others on member
+ * @param {RecapContext} context - Member & window
+ * @return {Promise<RecapDraft[]>} - Beats
  */
 
 export const readCommentBeats = async ({

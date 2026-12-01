@@ -16,25 +16,25 @@ import type {
   ConcordatStandingColumn,
   ConcordatStandingRow,
 } from '@/core/lib/play/concordat'
-import { useConcordatViewStore } from '@/core/store/play/concordatView'
+import { useConcordatViewStore } from '@/core/store/play/games/concordatView'
 import { CONCORDAT_ART } from '@/declarations/play/concordat/art'
 import { CONCORDAT_STANDINGS_COPY } from '@/declarations/play/concordat/hudCopy'
 import { CONCORDAT_TICKS_PER_SECOND } from '@/declarations/play/concordat/rules'
 import { fillPlayMessage } from '@/declarations/play/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { CONCORDAT_HUD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
-// Rows seen at once before the list scrolls, the player's own row hangs below beyond them
+// Rows seen before list scrolls
 const WINDOW_ROWS = 5
-// Nations listed at most, the rest only through the sort
+// Nations listed at most
 const LIST_LIMIT = 60
 // Track widths of the fixed columns
 const RANK_WIDTH = '1.5rem'
 const NAME_WIDTH = 'minmax(6.5rem, 9rem)'
 const CELL_WIDTH = 'minmax(2.6rem, auto)'
 
-// Colour of a figure: land green, gold gold, troops red
+// Figure colour land green gold troops
 const COLUMN_TONES: Partial<Record<ConcordatStandingColumn, string>> = {
   tiles: 'var(--concordat-ok)',
   gold: 'var(--concordat-gold)',
@@ -50,7 +50,7 @@ export interface ConcordatPanelsProps {
   land: number
 }
 
-// Text of a figure in its column
+// Figure text in column
 const figureText = (column: ConcordatStandingColumn, value: number): string => {
   if (column === 'tiles') return `${landShareText(value, 100)} %`
   if (column === 'income')
@@ -63,7 +63,7 @@ const figureText = (column: ConcordatStandingColumn, value: number): string => {
   return String(value)
 }
 
-// Hint of a header, the long name when the short one is cut
+// Hint of a header
 const hintOf = (column: ConcordatStandingColumn): string => {
   const key =
     `hint${column[0].toUpperCase()}${column.slice(1)}` as keyof typeof CONCORDAT_STANDINGS_COPY
@@ -72,8 +72,7 @@ const hintOf = (column: ConcordatStandingColumn): string => {
 }
 
 /**
- * Standings sidebar of the top left: a key row, then a sortable table of the living nations
- * with the own row pinned below the window when it ranks lower
+ * Standings sidebar key row
  * @param {ConcordatPanelsProps} props - Game
  * @return {JSX.Element | null}
  */
@@ -86,7 +85,7 @@ export const ConcordatPanels = ({ client, names, land }: ConcordatPanelsProps) =
   const jumpTo = useConcordatViewStore((state) => state.jumpTo)
   const ArrowIcon = ICONS.expand
 
-  // Refreshed every second, the sort is cheap but the eye needs no more
+  // Refreshed every second
   const second = Math.floor(client.tick / CONCORDAT_TICKS_PER_SECOND)
   const rows = useMemo(
     () => standingRowsOf(client, land, sort, isDesc),

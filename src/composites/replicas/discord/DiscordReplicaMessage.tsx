@@ -1,8 +1,8 @@
 import { DiscordInline } from '@/composites/replicas/discord/DiscordInline'
 import { DISCORD_REPLICA_COPY } from '@/declarations/replicas/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { DISCORD_REPLICA } from '@/declarations/ui/variants'
-import type { DiscordAuthor, DiscordReplicaMessage as Message } from '@/types/replicas'
+import type { DiscordAuthor, DiscordReplicaMessage as Message } from '@/types/system/replicas'
 import { cn } from '@/utils/classnames'
 
 export interface DiscordReplicaMessageProps {

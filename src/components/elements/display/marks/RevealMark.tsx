@@ -1,7 +1,7 @@
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
-import { TONES } from '@/declarations/ui/theme'
-import type { Tone } from '@/declarations/ui/theme'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import { TONES } from '@/declarations/ui/theme/tones'
+import type { Tone } from '@/declarations/ui/theme/shared'
 import { REVEAL_MARK } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -14,7 +14,7 @@ export interface RevealMarkProps {
 /**
  * Glyph whose words unfold on hover
  * @param {IconName} icon - Glyph key
- * @param {Tone} tone - Colour of glyph and words
+ * @param {Tone} tone - Colour of glyph & words
  * @param {string} label - Words revealed
  * @return {JSX.Element}
  */

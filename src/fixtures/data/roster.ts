@@ -7,7 +7,7 @@ export interface CreatorSeed {
   name: string
   handle: string
   accent: string
-  // Colours of the generated portrait and banner
+  // Colours of the generated portrait & banner
   palette: [string, string]
 }
 
@@ -170,7 +170,7 @@ export const MODERATOR_NAMES = [
   'Cumin',
 ]
 
-// Pseudos of the candidates of recruitment campaigns
+// Pseudos of recruitment candidates
 export const CANDIDATE_NAMES = [
   'Arkos',
   'Belka',

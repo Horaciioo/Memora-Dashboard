@@ -6,7 +6,7 @@ import { loadTarget } from '@/core/services/members/admin/guards'
 import type { AdminActor } from '@/core/services/members/admin/guards'
 import { LIVE_SETTINGS } from '@/declarations/configurations/settings'
 import { MEMBER_ADMIN_COPY } from '@/declarations/members/admin'
-import type { MemberSuspension } from '@/types/members'
+import type { MemberSuspension } from '@/types/people/members'
 import { addDays, startOfDay } from '@/utils/format/time/days'
 
 /**
@@ -40,10 +40,10 @@ const endOfChosenDay = (day: string): Date => {
 }
 
 /**
- * Pause a member's live moderation until a day
+ * Pause member live moderation
  * @param {string} id - Account identifier
  * @param {Object} input - Pause
- * @param {string} input.until - Last day, ISO
+ * @param {string} input.until - Last day
  * @param {string | null} input.reason - Why
  * @param {AdminActor} actor - Who is acting
  * @return {Promise<MemberSuspension>} - Pause laid

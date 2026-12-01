@@ -7,7 +7,7 @@ import { WebSocketServer } from 'ws'
 
 import realtime from './src/configurations/system/realtime.json' with { type: 'json' }
 
-// Hub handed over by instrumentation, inside the Next bundle
+// Hub handed over by instrumentation
 const HUB_WAIT_MS = 5000
 const HUB_POLL_MS = 50
 
@@ -17,7 +17,7 @@ const { values } = parseArgs({
 })
 const dev = process.env.NODE_ENV !== 'production'
 const port = Number(values.port ?? process.env.PORT ?? 3000)
-// Dev answers this Mac only, whatever the flags say
+// Dev answers this Mac only
 const hostname = dev ? 'localhost' : (values.hostname ?? process.env.HOSTNAME ?? '0.0.0.0')
 const LOOPBACK_ADDRESSES = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1'])
 
@@ -29,13 +29,13 @@ const handle = app.getRequestHandler()
 const upgradeNext = app.getUpgradeHandler()
 const sockets = new WebSocketServer({
   noServer: true,
-  // Small frames, compression costs more than it saves
+  // Small frames not worth compressing
   perMessageDeflate: false,
   maxPayload: realtime.maxPayloadKilobytes * 1024,
 })
 
 /**
- * Hub of the bundle, waited for on a cold dev start
+ * Bundle hub awaited on dev start
  * @return {Promise<object | null>} - Hub
  */
 
@@ -50,7 +50,7 @@ const hubOf = async () => {
 
 const server = createServer((request, response) => handle(request, response))
 
-// Dev drops any connection that does not come from this Mac
+// Dev drops outside connections
 if (dev) {
   server.on('connection', (socket) => {
     if (!LOOPBACK_ADDRESSES.has(socket.remoteAddress ?? '')) socket.destroy()
@@ -72,7 +72,7 @@ server.listen(port, hostname, () => {
   const url = `http://${hostname}:${port}`
   console.log(`> Memora on ${url} (${dev ? 'dev' : 'production'})`)
   if (dev && process.platform === 'darwin' && !process.env.NO_BROWSER) {
-    // Clipboard + Chrome, dev only
+    // Clipboard + Chrome dev only
     const copy = execFile('pbcopy')
     copy.on('error', () => {})
     copy.stdin?.end(url)
@@ -85,8 +85,7 @@ server.listen(port, hostname, () => {
 for (const signal of ['SIGTERM', 'SIGINT']) {
   process.once(signal, () => {
     globalThis.memoraRealtime?.close()
-    // Games kept in memory are saved before the exit
-    // The watching lease goes to the next instance at once
+    // Saves games & frees lease
     Promise.resolve(globalThis.liveWatcherRelease?.())
       .catch(() => {})
       .then(() => globalThis.concordatFlush?.())

@@ -13,7 +13,7 @@ export const PATCH = createProtectedRoute({
   partial: true,
   descriptor: { summary: 'Carry the display preferences to the account', tags: ['preferences'] },
   handler: async ({ body, session }) => {
-    // A value outside its registry is dropped rather than stored
+    // Value outside registry is dropped
     const keep = (name: string, registry: { has: (key: string) => boolean }): string | null => {
       const picked = readText(body, name)
 

@@ -13,13 +13,13 @@ import type {
   JuniorObjectiveView,
   JuniorSkillView,
   JuniorView,
-} from '@/types/academy'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import { ReviewStatuses } from '@/utils/constants/hierarchy'
-import type { ReviewAdviceName } from '@/utils/constants/hierarchy'
+} from '@/types/training/academy'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import { ReviewStatuses } from '@/utils/constants/training/academy'
+import type { ReviewAdviceName } from '@/utils/constants/access/hierarchy'
 
 /**
- * What a responsable sends on a check-in
+ * What responsable sends on check-in
  * @typedef {Object} ReviewDecisionInput
  * @property {ReviewAdviceName} [decision] - Outcome kept
  * @property {boolean} [bounce] - Sent back to the referent
@@ -35,7 +35,7 @@ export interface ReviewDecisionInput {
 }
 
 /**
- * Individual follow-up file state and mutations
+ * Individual follow-up file state & mutations
  * @typedef {Object} JuniorFileState
  * @property {JuniorView} junior - Junior being followed
  * @property {JuniorSkillView[]} skills - Competency grades
@@ -95,7 +95,7 @@ export interface JuniorFileState {
  * @param {JuniorNoteView[]} initialNotes - Notes resolved server-side
  * @param {JuniorObjectiveView[]} initialObjectives - Objectives resolved server-side
  * @param {AcademyReviewView[]} initialReviews - Check-ins resolved server-side
- * @return {JuniorFileState} - State and mutations
+ * @return {JuniorFileState} - State & mutations
  */
 
 export const useJuniorFile = (
@@ -112,7 +112,7 @@ export const useJuniorFile = (
   const [reviews, setReviews] = useSyncedState(initialReviews)
   const { isSaving, issues, clearIssues, run } = useMutation()
 
-  // Every junior mutation answers with the whole session
+  // Every junior change answers with session
   const pickSelf = useCallback(
     (rows: JuniorView[] | null, id: string) => {
       const mine = rows?.find((row) => row.id === id)

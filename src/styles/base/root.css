@@ -7,7 +7,7 @@
   font-size: 18px;
 }
 
-/* Below md, a control under 16px makes Safari iOS zoom in on focus */
+/* Under 16px stops iOS zoom */
 @media (width < 768px) {
   input,
   select,
@@ -16,7 +16,7 @@
   }
 }
 
-/* Touch: no grey flash on tap, no double-tap zoom, no callout on a hold */
+/* No grey tap flash or zoom */
 html {
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
@@ -30,6 +30,13 @@ html {
   :where(a, img, [role='button'], article) {
     -webkit-touch-callout: none;
   }
+}
+
+/* No lone word ending a paragraph */
+p,
+li,
+blockquote {
+  text-wrap: pretty;
 }
 
 body {
@@ -57,7 +64,7 @@ h4,
   border-radius: var(--radius-sm);
 }
 
-/* Fields: a darker edge and a faint halo, no outline */
+/* Fields darker edge & halo */
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
@@ -66,7 +73,7 @@ textarea:focus-visible {
   box-shadow: 0 0 0 3px var(--color-focus-halo);
 }
 
-/* Scrollbars follow the surface tokens instead of the OS default */
+/* Scrollbars follow surface tokens */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--color-border-strong) transparent;
@@ -84,13 +91,13 @@ textarea:focus-visible {
   background-clip: content-box;
 }
 
-/* Smallest comfortable tap area for a compact control */
+/* Smallest comfortable tap area */
 .touch-target {
   min-height: 2.75rem;
   min-width: 2.75rem;
 }
 
-/* Clickable elements show the hand, utilities still override it */
+/* Clickable shows hand cursor */
 @layer base {
   a[href],
   button,

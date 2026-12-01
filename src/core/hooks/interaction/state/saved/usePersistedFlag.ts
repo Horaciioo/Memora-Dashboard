@@ -18,7 +18,7 @@ const subscribe = (listener: () => void): (() => void) => {
  * Yes/no kept per browser
  * @param {string} key - Storage key
  * @param {boolean} fallback - Value until one is saved
- * @return {[boolean, (value: boolean) => void]} - Value and setter
+ * @return {[boolean, (value: boolean) => void]} - Value & setter
  */
 
 export const usePersistedFlag = (

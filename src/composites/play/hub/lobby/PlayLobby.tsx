@@ -14,23 +14,23 @@ import { PlayLobbyExtras } from '@/composites/play/hub/PlayLobbyExtras'
 import { PlayLobbyLink } from '@/composites/play/hub/lobby/PlayLobbyLink'
 import { PlaySeatCard } from '@/composites/play/hub/lobby/PlaySeatCard'
 import { PlayLoading } from '@/composites/play/loading/PlayLoading'
-import { PlayInviteSlot } from '@/composites/play/session/PlayInviteSlot'
+import { PlayInviteSlot } from '@/composites/play/session/invite/PlayInviteSlot'
 import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
 import { usePlayMoves } from '@/core/hooks/data/play/usePlayMoves'
 import { usePlayLobbyStore } from '@/core/store/play/playLobby'
-import { usePlayLiveVote } from '@/core/hooks/data/play/usePlayLiveVote'
+import { usePlayLiveVote } from '@/core/hooks/data/play/social/usePlayLiveVote'
 import { usePlayStarting } from '@/core/hooks/data/play/usePlayStarting'
 import { usePlayPeopleMenu } from '@/core/hooks/interaction/state/play/usePlayPeopleMenu'
 import { fillPlayMessage, PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_ROOM } from '@/declarations/ui/variants'
-import type { PlayInviteCandidate } from '@/types/play'
-import { PLAY_OPEN_STATUSES, PlayStatuses, PlayVisibilities } from '@/utils/constants/play'
+import type { PlayInviteCandidate } from '@/types/games/play/chat'
+import { PLAY_OPEN_STATUSES, PlayStatuses, PlayVisibilities } from '@/utils/constants/games/play'
 import type {
   PlayBotKindName,
   PlayGameName,
   PlayStatusName,
   PlayVisibilityName,
-} from '@/utils/constants/play'
+} from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
 // Empty seats drawn at most
@@ -70,16 +70,16 @@ export interface PlayLobbyProps {
   rules: PlayRulesValue
   // Host has chosen the rules
   isConfigured: boolean
-  // Server ms at the page render, clock of the vote
+  // Server ms at the page render
   serverTime: number
   visibility: PlayVisibilityName
   joinCode: string | null
-  // Block skin of the game, the arcade look when empty
+  // Block skin of the game
   skin?: string
 }
 
 /**
- * Players of a game under their title, then the gestures open to the reader
+ * Game players under title
  * @param {PlayLobbyProps} props - Game
  * @return {JSX.Element}
  */
@@ -107,7 +107,7 @@ export const PlayLobby = ({
   const isPrivate = visibility === PlayVisibilities.Private
   const isRulesOpen = usePlayLobbyStore((state) => state.isSetupOpen)
   const setRulesOpen = usePlayLobbyStore((state) => state.setSetupOpen)
-  // A table never inherits the drawer of the previous one
+  // Table never inherits old drawer
   useEffect(() => () => setRulesOpen(false), [setRulesOpen])
   const isMobile = useIsMobileShell()
   const menuOf = usePlayPeopleMenu({
@@ -117,7 +117,7 @@ export const PlayLobby = ({
     viewerId,
     isViewerHost: me.isHost,
   })
-  // Own ready shown at once, the server read confirms it
+  // Own ready shown at once
   const [readyWish, setReadyWish] = useState<boolean | null>(null)
   const serverReady = rawSeats.find((seat) => seat.accountId === viewerId)?.isReady
   if (readyWish !== null && serverReady === readyWish) setReadyWish(null)
@@ -133,7 +133,7 @@ export const PlayLobby = ({
   const isLobby = status === PlayStatuses.Lobby
   const waiting = present.filter((seat) => !seat.isReady).length
   const Setup = PLAY_SETUP_DRAWERS[game]
-  // Games without choices are configured from the start
+  // Choiceless games configured at start
   const hasChosen = isConfigured || !Setup
   const canStart = hasChosen && present.length >= minPlayers && waiting === 0
   const freeSeats = Math.max(0, Math.min(maxPlayers, EMPTY_SEATS_MAX) - present.length)
@@ -151,10 +151,10 @@ export const PlayLobby = ({
         : PLAY_HUB_COPY.lobbyAllReady
   const Rules = PLAY_RULES_DRAWERS[game]
   const Vote = PLAY_START_VOTES[game]
-  // The host edits, the others read
+  // The host edits
   const canEdit = isLobby && me.isHost && Boolean(Setup)
   const closeRules = () => setRulesOpen(false)
-  // Loading screen from the start click, or the host's signal, until the game replaces the lobby
+  // Loading screen from the start click
   const isStarting = usePlayStarting(id)
   const voteSettings = usePlayLiveVote(id, rules.settings)
   const [isLaunching, setLaunching] = useState(false)
@@ -165,7 +165,7 @@ export const PlayLobby = ({
 
   return (
     <div className={PLAY_ROOM.middle}>
-      {/* Running without its table yet: never an empty page */}
+      {/* Running without table never empty */}
       {(isLobby ? isLaunching || isStarting : status === PlayStatuses.Running) && (
         <PlayLoading game={game} hasChat />
       )}

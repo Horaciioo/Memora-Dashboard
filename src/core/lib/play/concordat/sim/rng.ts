@@ -1,7 +1,7 @@
-import type { ConcordatState } from '@/types/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
 
 /**
- * Next random number of the game, 0 to 1
+ * Next random number of the game
  * @param {ConcordatState} state - Game
  * @return {number} - Random value
  */
@@ -15,10 +15,10 @@ export const nextRandom = (state: ConcordatState): number => {
 }
 
 /**
- * Stable pseudo-random value of a tile and tick
+ * Stable pseudo-random of tile & tick
  * @param {number} tile - Tile
  * @param {number} tick - Tick
- * @return {number} - Value, 0 to 1
+ * @return {number} - Value
  */
 
 export const tileNoise = (tile: number, tick: number): number => {

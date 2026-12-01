@@ -1,5 +1,5 @@
-import { PlayGames } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Games with their own screen HUD
@@ -22,7 +22,7 @@ export const PLAY_HUD_GAMES: ReadonlySet<PlayGameName> = new Set([
 ])
 
 /**
- * Block skin of the chat laid over a HUD table, the one of the game's own blocks
+ * Block skin over HUD table
  * @type {ReadonlyMap<PlayGameName, string>}
  */
 
@@ -42,7 +42,7 @@ export const PLAY_HUD_SKINS: ReadonlyMap<PlayGameName, string> = new Map([
 ])
 
 /**
- * Block skin of a lobby surface, the one of the game's own HUD blocks
+ * Block skin of a lobby surface
  * @param {PlayGameName} game - Game
  * @return {string | undefined}
  */
@@ -65,116 +65,10 @@ export const PLAY_HUD_COPY = {
 } as const
 
 /**
- * Echo HUD copy
- * @type {Record<string, string>}
- */
-
-export const ECHO_HUD_COPY = {
-  card: 'Manche',
-  clock: 'Temps',
-  place: 'Place',
-  score: 'Score',
-} as const
-
-/**
- * Bomb HUD copy
- * @type {Record<string, string>}
- */
-
-export const BOMB_HUD_COPY = {
-  turn: 'Tour',
-  prompt: 'Syllabe',
-  fuse: 'Mèche',
-  lives: 'Vies',
-} as const
-
-/**
- * Ludo HUD copy
- * @type {Record<string, string>}
- */
-
-export const LUDO_HUD_COPY = {
-  turn: 'Tour',
-  home: 'Maison',
-  time: 'Temps',
-  goal: 'Objectif',
-} as const
-
-/**
- * Glitch HUD copy
- * @type {Record<string, string>}
- */
-
-export const GLITCH_HUD_COPY = {
-  round: 'Manche',
-  clock: 'Temps',
-  found: 'Trouvées',
-} as const
-
-/**
- * Jumble HUD copy
- * @type {Record<string, string>}
- */
-
-export const JUMBLE_HUD_COPY = {
-  round: 'Manche',
-  clock: 'Temps',
-  place: 'Place',
-} as const
-
-/**
- * Suspens HUD copy
- * @type {Record<string, string>}
- */
-
-export const SUSPENS_HUD_COPY = {
-  round: 'Manche',
-  clock: 'Temps',
-  setter: 'Meneur',
-  place: 'Place',
-} as const
-
-/**
- * Croquis HUD copy
- * @type {Record<string, string>}
- */
-
-export const CROQUIS_HUD_COPY = {
-  round: 'Manche',
-  clock: 'Temps',
-  drawer: 'Dessine',
-  you: 'Toi',
-  place: 'Place',
-} as const
-
-/**
- * Baccalaureat HUD copy
- * @type {Record<string, string>}
- */
-
-export const BAC_HUD_COPY = {
-  round: 'Manche',
-  letter: 'Lettre',
-  clock: 'Temps',
-  written: 'Prêts',
-  voted: 'Votes',
-} as const
-
-/**
- * Naval HUD copy
- * @type {Record<string, string>}
- */
-
-export const NAVAL_HUD_COPY = {
-  crew: 'Capitaines',
-  sunk: 'Navires coulés',
-} as const
-
-/**
- * Skin variant of a game's HUD, read from its board: the naval map
+ * Skin variant of a game's HUD
  * @param {PlayGameName} game - Game
  * @param {unknown} board - Board view
- * @return {string | undefined} - Variant, none when the HUD has one look
+ * @return {string | undefined} - Variant
  */
 
 export const hudSkinOf = (game: PlayGameName, board: unknown): string | undefined => {
@@ -185,7 +79,7 @@ export const hudSkinOf = (game: PlayGameName, board: unknown): string | undefine
 }
 
 /**
- * Skin variant of a launch vote: the naval map being picked, or already chosen
+ * Naval map skin variant
  * @param {PlayGameName} game - Game
  * @param {{ step: string; chosen: Record<string, string> }} vote - Vote
  * @param {string} leader - Choice leading the current step
@@ -199,5 +93,5 @@ export const voteSkinOf = (
 ): string | undefined =>
   game === PlayGames.Naval ? (vote.step === 'map' ? leader : vote.chosen.map) : undefined
 
-// Time blocks left out of the HUD on a phone, they never fit the top row
+// Time blocks out of phone HUD
 export const PLAY_HUD_PHONE_HIDDEN: ReadonlySet<string> = new Set(['clock', 'fuse', 'time'])

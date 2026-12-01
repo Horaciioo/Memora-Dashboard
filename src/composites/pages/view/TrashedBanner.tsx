@@ -15,7 +15,7 @@ export interface TrashedBannerProps {
 }
 
 /**
- * Trashed page notice with restore and erase
+ * Trashed page notice with restore & erase
  * @param {string} pageId - Page id
  * @return {JSX.Element}
  */

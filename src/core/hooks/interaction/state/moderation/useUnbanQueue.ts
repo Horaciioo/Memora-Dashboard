@@ -2,9 +2,9 @@
 
 import { useMemo, useState } from 'react'
 
-import type { UnbanRequest } from '@/types/modview'
+import type { UnbanRequest } from '@/types/live/actions'
 
-// Requests per page, as Twitch lists them
+// Requests per page
 export const UNBAN_PAGE_SIZE = 25
 
 /**
@@ -15,9 +15,9 @@ export const UNBAN_PAGE_SIZE = 25
 export type UnbanOrder = 'recent' | 'old'
 
 /**
- * Requests sorted and cut in pages
+ * Requests sorted & cut in pages
  * @param {UnbanRequest[]} requests - Pending requests
- * @return {Object} - Page shown and the gestures to move around
+ * @return {Object} - Page shown & gestures
  */
 
 export const useUnbanQueue = (requests: UnbanRequest[]) => {

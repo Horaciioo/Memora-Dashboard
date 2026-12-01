@@ -40,7 +40,7 @@ export const useAnchorElements = (anchors: string[]): Map<string, HTMLElement> =
     resolve()
     if (!wanted.length) return
 
-    // Tabs and edits swap elements
+    // Tabs & edits swap elements
     const observer = new MutationObserver(() => {
       frame ||= window.requestAnimationFrame(resolve)
     })

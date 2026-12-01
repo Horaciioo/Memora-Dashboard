@@ -1,7 +1,7 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { requestMeeting } from '@/core/services/calendar/MeetingRequestService'
 import { MEETING_REQUEST_FIELDS } from '@/declarations/calendar/request'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.CalendarRead,

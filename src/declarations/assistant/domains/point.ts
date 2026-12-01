@@ -1,12 +1,12 @@
 import { defineDomain } from '@/declarations/assistant/domains/types'
 import { ROUTES } from '@/declarations/navigation'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
-// A specific window outranks the plain point
+// Specific window beats point
 const WINDOW_BOOST = 20
 
 /**
- * Points on the day and the week
+ * Points on the day & the week
  * @type {DomainDef}
  */
 

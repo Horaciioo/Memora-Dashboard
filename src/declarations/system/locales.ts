@@ -1,5 +1,5 @@
-import type { FieldOption } from '@/types/forms'
-import { capitalizeFirstLetter } from '@/utils/format/strings'
+import type { FieldOption } from '@/types/content/forms'
+import { capitalizeFirstLetter } from '@/utils/format/text/strings'
 
 // Locale every label is drawn in
 const DISPLAY_LOCALE = 'fr'
@@ -44,7 +44,7 @@ const LANGUAGE_CODES: string[] = [
   'eu',
 ]
 
-// Country whose flag stands for each language
+// Country flag per language
 export const LANGUAGE_COUNTRIES: Record<string, string> = {
   fr: 'FR',
   en: 'GB',
@@ -86,7 +86,7 @@ export const LANGUAGE_COUNTRIES: Record<string, string> = {
 const languageNames = new Intl.DisplayNames([DISPLAY_LOCALE], { type: 'language' })
 
 /**
- * Languages the team speaks most, listed first and in this order
+ * Languages the team speaks most
  * @type {{ code: string, label?: string }[]}
  */
 
@@ -99,7 +99,7 @@ const PRIORITY_LANGUAGES: { code: string; label?: string }[] = [
 /**
  * One language as a picker option
  * @param {string} code - Language code
- * @param {string} [label] - Name when the locale data has none that fits
+ * @param {string} [label] - Name when locale has none
  * @return {FieldOption} - Option
  */
 
@@ -111,7 +111,7 @@ const toLanguageOption = (code: string, label?: string): FieldOption => ({
 })
 
 /**
- * Choices of the spoken languages field: the usual ones, a line, then the rest by name
+ * Spoken languages field choices
  * @type {FieldOption[]}
  */
 
@@ -126,7 +126,7 @@ export const LANGUAGE_OPTIONS: FieldOption[] = [
 ]
 
 /**
- * Read the offset a zone stands at right now
+ * Zone offset right now
  * @param {string} zone - IANA zone
  * @return {string} - Offset label
  */

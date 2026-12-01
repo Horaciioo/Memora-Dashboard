@@ -4,8 +4,8 @@ import type { ReactNode } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
 import { ACTION_COPY } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODAL_HEADER } from '@/declarations/ui/variants'
 
 export interface ModalHeaderProps {
@@ -13,14 +13,14 @@ export interface ModalHeaderProps {
   title: ReactNode
   // Glyph beside the title
   icon?: IconName
-  // Drawn above the title in place of a glyph
+  // Drawn above title not glyph
   lead?: ReactNode
   onClose: () => void
 }
 
 /**
- * Centred title of a modal, glyph above it
- * @param {ModalHeaderProps} props - Title and close handler
+ * Centred title of a modal
+ * @param {ModalHeaderProps} props - Title & close handler
  * @return {JSX.Element}
  */
 

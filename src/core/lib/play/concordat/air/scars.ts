@@ -1,11 +1,11 @@
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
-import type { ConcordatScarKind } from '@/utils/constants/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
+import type { ConcordatScarKind } from '@/utils/constants/games/concordat'
 
 const { scars } = CONCORDAT.air
 
 /**
- * Leave a scar on the ground, the oldest fade from the record
+ * Leave a scar on the ground
  * @param {ConcordatState} state - Game
  * @param {number} tile - Centre
  * @param {number} radius - Radius in tiles

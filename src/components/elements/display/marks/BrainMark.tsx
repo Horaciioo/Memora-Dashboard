@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 
-import { BRAIN_PIECES, BRAIN_REACH } from '@/declarations/ui/brain'
+import { BRAIN_PIECES, BRAIN_REACH } from '@/declarations/ui/decor/brain'
 import { cn } from '@/utils/classnames'
 
 /**
@@ -12,12 +12,12 @@ export type BrainMotion = 'loop' | 'idle'
 
 export interface BrainMarkProps {
   className?: string
-  // Stretches nonstop or now and then
+  // Stretches nonstop or now & then
   motion?: BrainMotion
 }
 
 /**
- * Memora brain, lobe by lobe
+ * Memora brain
  * @param {string} [className] - Size classes
  * @param {BrainMotion} [motion] - Lobe motion
  * @return {JSX.Element}

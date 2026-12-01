@@ -15,9 +15,9 @@ import { ROUTES } from '@/declarations/navigation'
 import { HOUR_SECONDS } from '@/utils/constants/time'
 
 /**
- * Open the file of an identity accepted in Recruitment whose account is not open yet
+ * Open file of accepted identity
  * @param {string} discordId - Discord identifier
- * @return {Promise<string | null>} - Account identifier, or nothing when nobody accepted it
+ * @return {Promise<string | null>} - Account identifier
  */
 
 const admitAccepted = async (discordId: string): Promise<string | null> => {
@@ -33,7 +33,7 @@ const admitAccepted = async (discordId: string): Promise<string | null> => {
   })
   if (!candidate) return null
 
-  // The acceptance already stands, the file follows it
+  // The acceptance already stands
   await syncAdmission(candidate.id, true)
   const account = await prisma.account.findUnique({ where: { discordId }, select: { id: true } })
 
@@ -41,26 +41,26 @@ const admitAccepted = async (discordId: string): Promise<string | null> => {
 }
 
 /**
- * Open a check when the identity Discord proved must be verified before anything opens
+ * Open check before identity verified
  * @param {DiscordIdentity} identity - Identity returned by Discord
- * @param {Account | null} account - Account behind it, nobody when unknown
- * @return {Promise<string | null>} - Check identifier, or nothing to check
+ * @param {Account | null} account - Account behind it
+ * @return {Promise<string | null>} - Check identifier
  */
 
 export const checkIdentity = async (
   identity: DiscordIdentity,
   account: Account | null
 ): Promise<string | null> => {
-  // An accepted candidate confirms who they are before the first session
+  // Accepted candidate confirms identity first
   if (account) {
     return (await findPendingSeat(account.id)) ? openCheck(identity, account.id) : null
   }
 
-  // An accepted candidate is known before the accounts are opened
+  // Accepted candidate known before accounts open
   const acceptedId = await admitAccepted(identity.id)
   if (acceptedId) return openCheck(identity, acceptedId)
 
-  // A stranger is only heard while a campaign has opened its accounts
+  // Stranger heard while campaign opened
   const campaigns = await prisma.recruitmentSession.count({
     where: { accountsActivatedAt: { not: null } },
   })
@@ -69,7 +69,7 @@ export const checkIdentity = async (
 }
 
 /**
- * Keep the check in a cookie and name the welcome
+ * Keep check in cookie with welcome
  * @param {string} checkId - Check identifier
  * @return {Promise<string>} - Welcome path
  */

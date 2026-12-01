@@ -26,11 +26,11 @@ import {
 } from '@/core/lib/assistant/scenarios/absence/edit'
 import { listAbsences, menuAnswer, noneOffer } from '@/core/lib/assistant/scenarios/absence/list'
 import { ABSENCE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/absence'
-import type { Scenario, ScenarioStep } from '@/types/scenario'
+import type { Scenario, ScenarioStep } from '@/types/organisation/scenario'
 import { yesNo } from '@/core/lib/assistant/scenarios/absence/shared'
 
 /**
- * The offer from a button: Memora asks before she starts
+ * Button offer Memora asks first
  * @return {Promise<ScenarioMove>} - Oui or non
  */
 
@@ -41,8 +41,8 @@ const offer: ScenarioStep = async () => ({
 })
 
 /**
- * Oui starts the talk, non lets go
- * @param {ScenarioContext} context - Member and data
+ * Oui starts the talk
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Oui or non
  * @return {Promise<ScenarioMove>} - Next move
  */

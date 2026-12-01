@@ -1,14 +1,14 @@
 import type { ManagedMember } from '@/types/management'
-import { foldText } from '@/utils/format/strings'
+import { foldText } from '@/utils/format/text/strings'
 
-// Filter every board shares, creators a member works for
+// Filter every board shares
 export const YOUTUBER_FILTER = 'youtuber'
 
 /**
- * What a board filters a row on
+ * What a board filters on
  * @typedef {Object} BoardMatchable
  * @property {ManagedMember} member - Whom the row concerns
- * @property {string[]} haystack - Texts the search reads, besides the member name
+ * @property {string[]} haystack - Texts the search reads
  * @property {Record<string, string[]>} facets - Values the row holds per filter
  */
 
@@ -29,10 +29,10 @@ export const memberFacets = (member: ManagedMember): Record<string, string[]> =>
 })
 
 /**
- * Tell whether a row survives the search and the filters
+ * Tell row survives search & filters
  * @param {BoardMatchable} row - Row under test
  * @param {string} search - Free text typed
- * @param {Record<string, string>} values - Selected value per filter, empty for none
+ * @param {Record<string, string>} values - Selected value per filter
  * @return {boolean} - Row stays on the board
  */
 

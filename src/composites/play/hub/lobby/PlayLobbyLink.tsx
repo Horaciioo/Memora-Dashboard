@@ -4,12 +4,12 @@ import { Button } from '@/components/elements/actions/Button'
 import { useCopy } from '@/core/hooks/interaction/state/useCopy'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_HUB_COPY } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_ROOM } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * One tap copies the way into the game: a share card with the code when private, a quiet row when public
+ * Tap copies game share card
  * @param {Object} props - Game
  * @param {string} props.sessionId - Game
  * @param {string | null} props.joinCode - Code of a private game

@@ -7,7 +7,7 @@ const PAGE_PREFIX = 'page:'
  */
 
 export const PAGE_TOPICS = {
-  // Any share or trash move, every open page checks again
+  // Any share or trash move
   access: 'pages:access',
   page: (id: string) => `${PAGE_PREFIX}${id}`,
   pageIdOf: (topic: string): string | null =>
@@ -22,7 +22,7 @@ export const PAGE_TOPICS = {
 export const PAGE_STREAM_EVENTS = {
   // New content version saved
   saved: 'saved',
-  // Title, icon or cover moved
+  // Title
   meta: 'meta',
   // Discussion moved
   comments: 'comments',

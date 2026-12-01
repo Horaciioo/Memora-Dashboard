@@ -1,8 +1,8 @@
 import type { MaturityName } from '@/declarations/maturity/registries'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
- * One interface setting kept in this browser
+ * One interface setting in browser
  * @typedef {Object} ComfortSetting
  * @property {string} label - Name of the setting
  * @property {string} description - Line under its name
@@ -22,7 +22,7 @@ interface ComfortSetting {
 }
 
 /**
- * Interface settings, each projected on the page as a data attribute
+ * Interface settings
  * @type {Record<string, ComfortSetting>}
  */
 
@@ -87,7 +87,7 @@ export type ComfortValues = {
 }
 
 /**
- * Settings of each group of the tabs
+ * Tab group settings
  * @type {Record<string, ComfortKey[]>}
  */
 
@@ -98,7 +98,7 @@ export const COMFORT_GROUPS = {
 } as const satisfies Record<string, readonly ComfortKey[]>
 
 /**
- * Value of every setting before the member chooses
+ * Setting values before choice
  * @type {ComfortValues}
  */
 
@@ -107,7 +107,7 @@ export const COMFORT_DEFAULTS = Object.fromEntries(
 ) as ComfortValues
 
 /**
- * Keep a stored value only when its setting still declares it
+ * Stored value kept while declared
  * @param {ComfortKey} key - Setting
  * @param {unknown} value - Stored value
  * @return {boolean} - Declared value

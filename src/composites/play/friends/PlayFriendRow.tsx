@@ -5,18 +5,19 @@ import { useRouter } from 'next/navigation'
 import { usePlayOnline } from '@/composites/play/mobile/PlayOnline'
 import { presenceSentence } from '@/composites/play/mobile/presenceSentence'
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
-import { usePlayFriends } from '@/core/hooks/data/play/usePlayFriends'
-import { usePlayInvites } from '@/core/hooks/data/play/usePlayInvites'
+import { usePlayFriends } from '@/core/hooks/data/play/social/usePlayFriends'
+import { usePlayInvites } from '@/core/hooks/data/play/social/usePlayInvites'
 import { usePlayMoves } from '@/core/hooks/data/play/usePlayMoves'
 import { useActionMenu } from '@/core/hooks/interaction/layout/overlay/useActionMenu'
-import { readPlayPlace } from '@/core/lib/play/presenceState'
+import { readPlayPlace } from '@/core/lib/play/room/presenceState'
 import { usePlayCardStore } from '@/core/store/play/playCard'
 import { ROUTES } from '@/declarations/navigation'
 import { fillPlayMessage, PLAY_FRIENDS_COPY } from '@/declarations/play'
 import { PLAY_FRIENDS } from '@/declarations/ui/variants'
-import type { PlayFriendView, PlayLobbyCard, PlayPresence } from '@/types/play'
+import type { PlayFriendView } from '@/types/games/play/friends'
+import type { PlayLobbyCard, PlayPresence } from '@/types/games/play/lobby'
 import { cn } from '@/utils/classnames'
-import { PlayInviteRoles, PlayStatuses } from '@/utils/constants/play'
+import { PlayInviteRoles, PlayStatuses } from '@/utils/constants/games/play'
 import { formatSince } from '@/utils/format/time/dates'
 
 export interface PlayFriendRowProps {
@@ -27,8 +28,8 @@ export interface PlayFriendRowProps {
 }
 
 /**
- * Friend: what they do now, and the key that brings you together
- * @param {PlayFriendRowProps} props - Friend and tables
+ * Friend current action
+ * @param {PlayFriendRowProps} props - Friend & tables
  * @return {JSX.Element}
  */
 

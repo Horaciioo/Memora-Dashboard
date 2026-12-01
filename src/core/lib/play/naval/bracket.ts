@@ -1,14 +1,14 @@
 /**
  * Match of a bracket round
  * @typedef {Object} BracketPair
- * @property {string[]} fighters - One fighter for a bye, two otherwise
+ * @property {string[]} fighters - One fighter for a bye
  */
 
 export interface BracketPair {
   fighters: string[]
 }
 
-// Room of the bracket, a power of two
+// Room of the bracket
 const bracketSize = (count: number): number => 2 ** Math.max(1, Math.ceil(Math.log2(count)))
 
 /**
@@ -20,7 +20,7 @@ const bracketSize = (count: number): number => 2 ** Math.max(1, Math.ceil(Math.l
 export const roundsFor = (count: number): number => Math.log2(bracketSize(count))
 
 /**
- * First round, empty seats given as byes
+ * First round
  * @param {string[]} order - Players in seeding order
  * @return {BracketPair[]} - Matches
  */
@@ -42,7 +42,7 @@ export const firstRound = (order: string[]): BracketPair[] => {
 }
 
 /**
- * Next round from the winners, in match order
+ * Next round from the winners
  * @param {string[]} winners - Winners by match slot
  * @return {BracketPair[]} - Matches
  */
@@ -53,16 +53,16 @@ export const nextRound = (winners: string[]): BracketPair[] =>
   }))
 
 /**
- * Final place of a player beaten in a round
- * @param {number} round - Round lost, from zero
+ * Final place of beaten player
+ * @param {number} round - Round lost
  * @param {number} rounds - Rounds of the bracket
- * @return {number} - Place, shared by the beaten of a round
+ * @return {number} - Place
  */
 
 export const placeOfLoser = (round: number, rounds: number): number => 2 ** (rounds - round - 1) + 1
 
 /**
- * Next holder of the turn, skipping the out
+ * Next holder of the turn
  * @param {string[]} order - Fighters in seat order
  * @param {Set<string>} alive - Fighters still afloat
  * @param {string | null} current - Holder now

@@ -19,7 +19,7 @@ const { chevron, boost } = GOLF_SCENE
 const WHITE = new Color('white')
 
 /**
- * Chevron strip moved up its plate, toward the push
+ * Chevron strip moved up its plate
  * @param {CanvasTexture} strip - Shared strip
  * @param {number} step - Tiles
  * @return {void}
@@ -40,7 +40,7 @@ interface GolfBoostProps {
 }
 
 /**
- * Boost slab decal, chevrons scrolling along the push, flashing when a ball rolls on
+ * Boost slab decal
  * @param {GolfBoostProps} props - Slab
  * @return {JSX.Element}
  */
@@ -78,8 +78,8 @@ const GolfBoost = ({ hole, pad, index, plate, chevrons, tint, motionRef }: GolfB
 }
 
 /**
- * Boost plate decal on each boost slab
- * @param {Object} props - Hole and colours
+ * Boost plate decal
+ * @param {Object} props - Hole & colours
  * @param {GolfHole} props.hole - Hole
  * @param {GolfPaint} props.paint - Colours
  * @param {RefObject<GolfMotion>} props.motionRef - Motion
@@ -96,7 +96,7 @@ export const GolfBoosts = ({
   motionRef: RefObject<GolfMotion>
 }) => {
   const plate = useMemo(() => boostTexture(paint.obstacle, paint['obstacle-top']), [paint])
-  // One strip for every plate, scrolled once a frame
+  // One strip for every plate
   const chevrons = useMemo(() => {
     const texture = chevronTileTexture()
     texture.repeat.set(1, chevron.tiles)

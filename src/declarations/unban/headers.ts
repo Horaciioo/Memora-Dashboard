@@ -1,12 +1,12 @@
 /**
- * Public address of a creator's Deban. form, /<creator>/contest
+ * Public creator Déban. form address
  * @type {RegExp}
  */
 
 export const UNBAN_CONTEST_PATH = /^\/[a-z0-9-]+\/contest$/
 
 /**
- * Pages a stranger opens, never cached nor leaking the origin
+ * Pages a stranger opens
  * @type {{ prefix: string, headers: Record<string, string> }}
  */
 

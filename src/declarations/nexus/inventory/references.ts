@@ -42,7 +42,7 @@ export interface SoftReference {
 const COMMON_REFERENCES: SoftReference[] = [{ entity: 'activityLog', column: 'targetId' }]
 
 /**
- * Entities whose identifier may be rewritten, with their loose references
+ * Entities whose identifier may be rewritten
  * @type {Record<string, SoftReference[]>}
  */
 

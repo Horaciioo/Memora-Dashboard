@@ -11,7 +11,7 @@ export const DERANK_PERIODS = {
 export type DerankPeriodName = keyof typeof DERANK_PERIODS
 
 /**
- * Function names as the announcement writes them
+ * Function names in announcement
  * @type {Readonly<Record<string, string>>}
  */
 
@@ -21,7 +21,7 @@ export const DERANK_FUNCTIONS: Readonly<Record<string, string>> = {
 }
 
 /**
- * Wording of the derank announcement, singular and plural
+ * Wording of the derank announcement
  * @type {Record<string, string>}
  */
 

@@ -3,16 +3,16 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { UNBAN_COPY } from '@/declarations/unban/copy'
 import { UNBAN_STATUS_REGISTRY } from '@/declarations/unban/registries'
-import type { ChangeLine, ChangeSummary } from '@/core/services/system/changes'
-import type { EventInput } from '@/core/services/system/ActivityService'
-import type { UnbanStatusName } from '@/utils/constants/unban'
+import type { ChangeLine, ChangeSummary } from '@/core/services/system/activity/changes'
+import type { EventInput } from '@/core/services/system/activity/ActivityService'
+import type { UnbanStatusName } from '@/utils/constants/live/unban'
 import type { UnbanRequest } from '@prisma/client'
 
-// What a journal line needs of a request
+// What journal line needs of request
 type Subject = Pick<UnbanRequest, 'discordName' | 'discordId' | 'reference'>
 
 /**
- * Sentence ending naming the person, their identifier and the file
+ * Sentence ending naming the person
  * @param {Subject} row - Request
  * @return {string} - Remainder of the sentence
  */
@@ -37,8 +37,8 @@ export const statusLine = (before: UnbanStatusName, after: UnbanStatusName): Cha
 })
 
 /**
- * Names of members, by identifier
- * @param {(string | null)[]} ids - Identifiers, none for nobody
+ * Names of members
+ * @param {(string | null)[]} ids - Identifiers
  * @return {Promise<Map<string, string>>} - Display names
  */
 
@@ -53,7 +53,7 @@ export const memberNames = async (ids: (string | null)[]): Promise<Map<string, s
 }
 
 /**
- * Journal event worded as a full sentence about the request, with the facts that moved under it
+ * Journal sentence about request
  * @param {string} eventType - Registered event
  * @param {string} verb - Past participle after the actor
  * @param {Subject} row - Request the line is about

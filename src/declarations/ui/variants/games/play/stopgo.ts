@@ -1,15 +1,15 @@
-import { setupStyles } from '@/declarations/ui/variants/games/play/boards'
+import { setupStyles } from '@/declarations/ui/variants/games/play/setupStyles'
 import { SETUP_ROAD } from '@/declarations/ui/variants/games/play/shared'
 
 /**
- * Setup drawer of a new Stop & Go race
+ * New Stop & Go setup drawer
  * @type {PlaySetupStyles}
  */
 
 export const STOPGO_SETUP = setupStyles(SETUP_ROAD)
 
 /**
- * Card face and its states
+ * Card face & its states
  * @type {Record<string, string>}
  */
 
@@ -34,7 +34,7 @@ export const STOPGO_CARD = {
 } as const
 
 /**
- * Hand, tray, panels and invites
+ * Hand
  * @type {Record<string, string>}
  */
 
@@ -112,7 +112,7 @@ export const STOPGO_FX_ANCHORS = {
 } as const
 
 /**
- * Result screen: podium, then the race strip and the sealed cards
+ * Result screen podium
  * @type {Record<string, string>}
  */
 

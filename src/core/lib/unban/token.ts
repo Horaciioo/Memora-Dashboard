@@ -1,6 +1,6 @@
 import { randomInt } from 'node:crypto'
 
-import { UNBAN_TOKEN } from '@/utils/constants/unban'
+import { UNBAN_TOKEN } from '@/utils/constants/live/unban'
 
 /**
  * Short readable code of a request

@@ -7,14 +7,14 @@ import { levelAllows } from '@/core/lib/pages'
 import { ROUTES } from '@/declarations/navigation'
 import { PAGES_COPY } from '@/declarations/pages/copy'
 import { PAGE_VIEW_STYLES } from '@/declarations/ui/variants'
-import type { PageDetail } from '@/types/pages'
+import type { PageDetail } from '@/types/content/pages'
 
 export interface PageHeadingProps {
   page: PageDetail
 }
 
 /**
- * Trail, emoji and title of a page
+ * Trail
  * @param {PageDetail} page - Page
  * @return {JSX.Element}
  */

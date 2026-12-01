@@ -23,7 +23,7 @@ const MAX_SIZE = 90
 const EDGES = ['north', 'east', 'south', 'west'] as const
 
 /**
- * Colours of a node, strings only
+ * Colours of a node
  * @param {unknown} raw - Node
  * @param {string} path - Config path
  * @return {Record<string, string>} - Colours
@@ -54,7 +54,7 @@ const readRamp = (raw: unknown, path: string): NavalRamp => {
 }
 
 /**
- * What the combat reads of a map
+ * Combat reads of a map
  * @param {unknown} raw - Node
  * @param {string} path - Config path
  * @return {NavalTheatre} - Theatre
@@ -128,7 +128,7 @@ const readDecor = (raw: unknown, path: string): NavalDecor => {
 }
 
 /**
- * What the drawing reads of a map
+ * Drawing reads of a map
  * @param {Record<string, unknown>} node - Map node
  * @param {string} path - Config path
  * @return {NavalMapLook} - Look

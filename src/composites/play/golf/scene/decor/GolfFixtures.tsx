@@ -15,7 +15,7 @@ import { seatColor } from '@/composites/play/golf/scene/decor/paint'
 import { isEffectActive } from '@/core/lib/play/golf'
 import type { GolfHazard, GolfHole, GolfMotion } from '@/core/lib/play/golf'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfPowers } from '@/utils/constants/play'
+import { GolfPowers } from '@/utils/constants/games/golf'
 
 const { powers } = GOLF_SETTINGS
 
@@ -33,8 +33,8 @@ interface FixtureProps {
 }
 
 /**
- * Bumper of the course, born only once a ball finds it when hidden
- * @param {Object} props - Bumper and hole
+ * Bumper of the course
+ * @param {Object} props - Bumper & hole
  * @return {JSX.Element | null}
  */
 
@@ -71,8 +71,8 @@ const GolfFixedBumper = ({
 }
 
 /**
- * Bumpers, bars, orbs and laid powers of a hole
- * @param {FixtureProps & Object} props - Hole and its state
+ * Bumpers
+ * @param {FixtureProps & Object} props - Hole & its state
  * @return {JSX.Element}
  */
 

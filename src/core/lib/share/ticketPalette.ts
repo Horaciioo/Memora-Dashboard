@@ -1,5 +1,5 @@
 /**
- * Colours of the shared ticket image, drawn outside the theme so written as values
+ * Colours of the shared ticket image
  * @type {Record<string, string>}
  */
 
@@ -16,7 +16,7 @@ export const TICKET_PALETTE = {
 } as const
 
 /**
- * Colours of the site picture, skeleton bars in the brand tints
+ * Colours of the site picture
  * @type {Record<string, string>}
  */
 

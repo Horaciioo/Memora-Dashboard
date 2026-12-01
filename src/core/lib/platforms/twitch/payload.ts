@@ -19,9 +19,9 @@ export type AutomodStatus = 'approved' | 'denied' | 'expired'
 const AUTOMOD_STATUSES: AutomodStatus[] = ['approved', 'denied', 'expired']
 
 /**
- * Status of a held message update, whatever its casing
+ * Status of a held message update
  * @param {Record<string, unknown>} event - Event payload
- * @return {AutomodStatus | null} - Status, none when unknown
+ * @return {AutomodStatus | null} - Status
  */
 
 export const automodStatusOf = (event: Record<string, unknown>): AutomodStatus | null => {

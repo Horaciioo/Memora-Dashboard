@@ -11,7 +11,7 @@ import { PLAY_CELEBRATION } from '@/declarations/play'
 import { PLAY_CELEBRATION_UI } from '@/declarations/ui/variants'
 
 /**
- * Overlay celebrating a quest, a trophy or a level, one scene at a time
+ * Overlay celebrating a quest
  * @return {JSX.Element | null}
  */
 
@@ -19,7 +19,7 @@ export const PlayCelebration = () => {
   const entry = usePlayCelebrationStore((state) => state.queue[0])
   const next = usePlayCelebrationStore((state) => state.next)
 
-  // Gone after its time, the next one follows
+  // Gone after its time
   useEffect(() => {
     if (!entry) return
     const timer = window.setTimeout(next, PLAY_CELEBRATION.shownMs)

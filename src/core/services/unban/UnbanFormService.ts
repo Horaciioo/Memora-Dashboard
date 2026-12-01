@@ -4,13 +4,13 @@ import { prisma } from '@/core/lib/db'
 import { forbidden, immutable, invalidInput, notFound } from '@/core/lib/errors'
 import { diffSnapshots, hasChanged } from '@/core/lib/unban/formDiff'
 import { parseDraftSnapshot, readStoredSnapshot } from '@/core/lib/unban/formSnapshot'
-import { recordEvent } from '@/core/services/system/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { UNBAN_COPY, UNBAN_FORM_COPY } from '@/declarations/unban/copy'
 import { UNBAN_SEED_FORM } from '@/declarations/unban/seed'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 import type { UnbanFormSnapshot } from '@/declarations/unban/form'
-import type { PermissionHelpers } from '@/types/auth'
-import type { UnbanFormVersionView } from '@/types/unban'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { UnbanFormVersionView } from '@/types/live/unban'
 import type { Prisma, UnbanFormVersion } from '@prisma/client'
 
 // First published version
@@ -30,7 +30,7 @@ const toView = (row: UnbanFormVersion): UnbanFormVersionView => ({
 })
 
 /**
- * Refuse anyone who cannot edit the form
+ * Refuse who cannot edit form
  * @param {PermissionHelpers} access - Caller rights
  * @return {void}
  */
@@ -57,7 +57,7 @@ const lastNumber = async (
 }
 
 /**
- * Latest published row, the seed when none exists
+ * Latest published row
  * @return {Promise<UnbanFormVersion>} - Active row
  */
 
@@ -86,7 +86,7 @@ const ensureActive = async (): Promise<UnbanFormVersion> => {
 export const readActive = async (): Promise<UnbanFormVersionView> => toView(await ensureActive())
 
 /**
- * Any version, whatever its age
+ * Any version
  * @param {string} id - Version identifier
  * @return {Promise<UnbanFormVersionView>} - Version
  */
@@ -99,7 +99,7 @@ export const readVersion = async (id: string): Promise<UnbanFormVersionView> => 
 }
 
 /**
- * Published versions, newest first, for the read-only history
+ * Published versions
  * @param {PermissionHelpers} access - Caller rights
  * @return {Promise<UnbanFormVersionView[]>} - Published versions
  */
@@ -130,7 +130,7 @@ export const readDraft = async (
 }
 
 /**
- * Write the draft, born from nothing when absent
+ * Write the draft
  * @param {PermissionHelpers} access - Caller rights
  * @param {unknown} raw - Raw form
  * @return {Promise<UnbanFormVersionView>} - Saved draft
@@ -145,7 +145,7 @@ export const saveDraft = async (
   const fields = snapshot as unknown as Prisma.InputJsonValue
   await ensureActive()
 
-  // Only a row without publication date may change
+  // Only row without publication date changes
   const updated = await prisma.unbanFormVersion.updateMany({
     where: { publishedAt: null },
     data: { fields },
@@ -170,7 +170,7 @@ export const discardDraft = async (access: PermissionHelpers): Promise<void> => 
 }
 
 /**
- * Freeze the draft as the next version
+ * Freeze draft as next version
  * @param {Prisma.TransactionClient} tx - Transaction
  * @param {string} actorId - Who publishes
  * @return {Promise<{ version: UnbanFormVersion, before: UnbanFormSnapshot }>} - Published row
@@ -205,7 +205,7 @@ const freezeDraft = async (
 }
 
 /**
- * Publish the draft and journal what changed
+ * Publish the draft & journal what changed
  * @param {PermissionHelpers} access - Caller rights
  * @param {string} actorId - Who publishes
  * @return {Promise<UnbanFormVersionView>} - New active version

@@ -4,13 +4,13 @@ import { setTie, tieBetween } from '@/core/lib/play/concordat/diplomacy/ties'
 import { emit } from '@/core/lib/play/concordat/sim/emit'
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent, ConcordatState } from '@/types/concordat'
-import { ConcordatPowers, ConcordatTies } from '@/utils/constants/concordat'
+import type { ConcordatIntent, ConcordatState } from '@/types/games/concordat'
+import { ConcordatPowers, ConcordatTies } from '@/utils/constants/games/concordat'
 
 const { diplomacy } = CONCORDAT
 
 /**
- * Why a break is refused, null when it holds
+ * Why a break is refused
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Breaker
  * @param {number} other - Partner
@@ -29,7 +29,7 @@ export const breakRefusal = (
 }
 
 /**
- * Break an alliance, it ends after a notice
+ * Break an alliance
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Breaker
  * @param {number} other - Partner
@@ -40,7 +40,7 @@ export const breakTie = (state: ConcordatState, playerId: number, other: number)
   const tie = tieBetween(state, playerId, other)
   if (!tie) return
 
-  // A fallen partner is left without a penalty
+  // Fallen partner left without penalty
   const isFree = isCondemned(state, other)
   tie.breakAt = state.tick + ticksOf(diplomacy.breakNoticeSeconds)
   state.isSystemsDirty = true
@@ -49,7 +49,7 @@ export const breakTie = (state: ConcordatState, playerId: number, other: number)
 }
 
 /**
- * Why a gift is refused, null when it goes
+ * Why a gift is refused
  * @param {ConcordatState} state - Game
  * @param {Extract<ConcordatIntent, { kind: 'gift' }>} intent - Gift
  * @return {string | null} - Reason
@@ -89,17 +89,17 @@ export const sendGift = (
 }
 
 /**
- * Credit effects of an attack on a nation, called when troops are sent
+ * Credit effects of attack on nation
  * @param {ConcordatState} state - Game
  * @param {number} attacker - Attacking nation
- * @param {number} target - Attacked nation, zero for free land
+ * @param {number} target - Attacked nation
  * @return {void}
  */
 
 export const noteAttack = (state: ConcordatState, attacker: number, target: number): void => {
   if (!target || !CONCORDAT.features.diplomacy) return
 
-  // Striking a nation lifts the start shield of the one who strikes
+  // Striking nation lifts start shield
   const striker = state.players[attacker - 1]
   if (state.tick < striker.protectedUntil) {
     striker.protectedUntil = 0
@@ -121,24 +121,24 @@ export const noteAttack = (state: ConcordatState, attacker: number, target: numb
   } else if (!tie && !isSpared) {
     adjustTrust(state, attacker, -diplomacy.surprise)
   }
-  // The attacked refuse the attacker's trade for a short while
+  // Attacked refuse attacker trade briefly
   if (state.players[target - 1].kind !== ConcordatPowers.Tribe)
     layEmbargo(state, target, attacker, diplomacy.embargoAttackSeconds)
   setTie(state, { a: attacker, b: target, kind: ConcordatTies.Hostile })
 }
 
 /**
- * Cost factor an attacker gets against a defender from joint pushes
+ * Cost factor from joint pushes
  * @param {ConcordatState} state - Game
  * @param {number} attacker - Attacking nation
  * @param {number} defender - Defending nation
- * @return {number} - Factor on the defender cost, one for none
+ * @return {number} - Factor on the defender cost
  */
 
 export const attackFactor = (state: ConcordatState, attacker: number, defender: number): number => {
   if (!defender) return 1
 
-  // Allies pushing the same nation at once
+  // Allies pushing same nation at once
   const joint = new Set(
     state.corps
       .filter(

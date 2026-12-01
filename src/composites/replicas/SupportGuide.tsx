@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import type { GuideStep } from '@/declarations/academy/curriculum/types'
 import { DISCORD_REPLICA_COPY } from '@/declarations/replicas/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { SUPPORT_GUIDE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -15,7 +15,7 @@ export interface SupportGuideProps {
 }
 
 /**
- * Notch on the left of a simulation
+ * Simulation notch on left
  * @param {GuideStep[]} steps - Steps of the guide
  * @param {number | null} current - Step in force
  * @return {JSX.Element}
@@ -26,7 +26,7 @@ export const SupportGuide = ({ steps, current }: SupportGuideProps) => {
   const Open = ICONS.forward
   const Close = ICONS.close
   const reached = current ?? -1
-  // Rail filled up to the middle of the step in force
+  // Rail filled to middle of step
   const fill = steps.length > 1 ? Math.max(0, reached) / (steps.length - 1) : 0
 
   if (!isOpen) {

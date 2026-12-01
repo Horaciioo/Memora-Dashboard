@@ -26,7 +26,7 @@ export interface GlyphTint {
   cut: string
 }
 
-// Original ramps, before the moderator pass
+// Original ramps
 const BASE_TINTS = {
   // Discord
   DISCORD: {
@@ -38,7 +38,7 @@ const BASE_TINTS = {
     deepTo: '#173f94',
     cut: '#f4f9ff',
   },
-  // Live, the green of the Twitch moderator sword
+  // Live
   LIVE: {
     fillFrom: '#6ee36a',
     fillTo: '#00ad03',
@@ -84,7 +84,7 @@ const BASE_TINTS = {
     deepTo: '#352c78',
     cut: '#f6f4ff',
   },
-  // Employee, indigo between the red admin and the orange responsable
+  // Employee
   EMPLOYE: {
     fillFrom: '#a5b4fc',
     fillTo: '#4f46e5',
@@ -94,7 +94,7 @@ const BASE_TINTS = {
     deepTo: '#312e81',
     cut: '#eef2ff',
   },
-  // Division escutcheons, orchid for Junior, violet for the squads, gold for the responsables
+  // Division escutcheons
   DIVISION_JUNIOR: {
     fillFrom: '#d9bff7',
     fillTo: '#8e5bd4',
@@ -183,10 +183,10 @@ const BASE_TINTS = {
 } satisfies Record<string, GlyphTint>
 
 /**
- * Copy of a ramp with every stop mixed toward one colour
+ * Ramp copy mixed toward one colour
  * @param {GlyphTint} tint - Ramp to shift
  * @param {string} target - Colour to mix toward
- * @param {number} amount - Share of target, 0 to 100
+ * @param {number} amount - Share of target
  * @return {GlyphTint} - Shifted ramp
  */
 
@@ -224,7 +224,7 @@ export const lighten = (tint: GlyphTint): GlyphTint => shift(tint, 'white', 55)
 export const deepen = (tint: GlyphTint): GlyphTint => shift(tint, 'black', 16)
 
 /**
- * Colours of the role and function glyphs, moderator pass slightly deeper
+ * Colours of the role & function glyphs
  * @type {Record<string, GlyphTint>}
  */
 
@@ -236,7 +236,7 @@ export const GLYPH_TINTS = {
 } satisfies Record<string, GlyphTint>
 
 /**
- * Junior cord tints, vivid on a black cap
+ * Junior cord tints
  * @type {Record<string, GlyphTint>}
  */
 

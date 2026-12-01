@@ -25,7 +25,7 @@ export const loadState = (): StatusState => {
  */
 
 export const saveState = (state: StatusState): void => {
-  // Write then rename, never half a file
+  // Write then rename atomically
   mkdirSync(dirname(SETTINGS.dataFile), { recursive: true })
   const temporary = `${SETTINGS.dataFile}.tmp`
   writeFileSync(temporary, JSON.stringify(state))

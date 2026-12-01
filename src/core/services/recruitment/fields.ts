@@ -21,9 +21,9 @@ import {
   RECRUITMENT_OWNER_REGISTRY,
   RECRUITMENT_STATUS_REGISTRY,
 } from '@/declarations/recruitment/registries'
-import type { FieldDefinition, FieldOption } from '@/types/forms'
-import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/hierarchy'
-import { RecruitmentStatuses } from '@/utils/constants/recruitment'
+import type { FieldDefinition, FieldOption } from '@/types/content/forms'
+import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
+import { RecruitmentStatuses } from '@/utils/constants/organisation/recruitment'
 
 const { shortTextMaxLength, longTextMaxLength, markdownMaxLength, noteMaxLength } = FORM_SETTINGS
 
@@ -83,7 +83,7 @@ export const sessionFields = async (
       kind: 'select',
       label: RECRUITMENT_FIELD_COPY.jobFunction,
       required: true,
-      // A campaign looks for a trade, the recruits join as Junior of it afterwards
+      // A campaign looks for a trade
       options: functionOptions(
         functions.filter((row) => Object.hasOwn(JUNIOR_FUNCTION_OF, row.name))
       ).map((option) => ({
@@ -129,7 +129,7 @@ export const sessionFields = async (
       name: 'recruiterIds',
       kind: 'multiselect',
       label: RECRUITMENT_FIELD_COPY.recruiters,
-      // Recruiters lend a hand across creators, no team narrowing
+      // Recruiters lend a hand across creators
       options: recruiters,
       mark: 'avatar',
     },
@@ -150,7 +150,7 @@ export const sessionFields = async (
 }
 
 /**
- * Members seated on a session as recruiter or responsable, whatever their creators
+ * Members seated on session
  * @param {string} sessionId - Session identifier
  * @return {Promise<FieldOption[]>} - Select options
  */
@@ -178,9 +178,9 @@ const seatedOptions = async (sessionId: string): Promise<FieldOption[]> => {
 }
 
 /**
- * Members who may lead an interview of a session: its recruiters and its responsables
+ * Members who lead interview
  * @param {string} youtuberId - Creator of the session
- * @param {string} [sessionId] - Session whose seated members qualify without belonging to the creator
+ * @param {string} [sessionId] - Session whose members qualify
  * @return {Promise<FieldOption[]>} - Select options
  */
 
@@ -205,9 +205,9 @@ const sessionRecruiterOptions = async (
 
 /**
  * Declarations of the candidate form
- * @param {string} [youtuberId] - Creator of the session, narrowing the recruiters to its team
- * @param {string[]} [keptObservers] - Observers already seated, kept valid
- * @param {string} [sessionId] - Session, whose seated recruiters qualify too
+ * @param {string} [youtuberId] - Creator of the session
+ * @param {string[]} [keptObservers] - Observers already seated
+ * @param {string} [sessionId] - Session
  * @return {Promise<FieldDefinition[]>} - Field declarations
  */
 
@@ -228,7 +228,7 @@ export const candidateFields = async (
     youtuberId ? sessionRecruiterOptions(youtuberId, sessionId) : null,
   ])
 
-  // Observers may sit in even while absent
+  // Observers sit in even while absent
   const seats: FieldOption[] = observers.map((option) => ({
     value: option.value,
     label: option.label,
@@ -262,7 +262,7 @@ export const candidateFields = async (
       name: 'recruiterIds',
       kind: 'multiselect',
       label: RECRUITMENT_FIELD_COPY.recruiters,
-      // Anyone already in the file stays valid when the team moves on
+      // Anyone in file stays valid
       options: recruiters ?? members,
       mark: 'avatar',
     },

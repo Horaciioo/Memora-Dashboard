@@ -4,7 +4,7 @@ import { academyScope } from '@/core/services/academy/AcademyScope'
 import { addJuniorComment } from '@/core/services/academy/juniors/CommentService'
 import { notifyMentions } from '@/core/services/system/NotificationService'
 import { juniorTargetId } from '@/declarations/notifications/targets'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.AcademyNoteWrite,

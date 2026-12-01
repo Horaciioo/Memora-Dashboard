@@ -1,11 +1,11 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import { conflict, invalidInput } from '@/core/lib/errors'
+import { invalidInput, nameTaken } from '@/core/lib/errors'
 import { DISCORD_ID_COPY, SNOWFLAKE_LENGTH } from '@/declarations/discord/copy'
-import type { DiscordIdentifierView } from '@/types/discord'
-import { DiscordIdKinds } from '@/utils/constants/discord'
-import type { DiscordIdKindName } from '@/utils/constants/discord'
+import type { DiscordIdentifierView } from '@/types/content/discord'
+import { DiscordIdKinds } from '@/utils/constants/platform/discord'
+import type { DiscordIdKindName } from '@/utils/constants/platform/discord'
 import type { DiscordIdentifier } from '@prisma/client'
 import { MINUTE_MS } from '@/utils/constants/time'
 
@@ -29,14 +29,14 @@ export const toIdentifierView = (row: DiscordIdentifier): DiscordIdentifierView 
 })
 
 /**
- * Turn a duplicate identifier into a conflict
+ * Duplicate identifier as conflict
  * @param {unknown} error - Caught value
  * @return {never} - Always throws
  */
 
 export const rethrowDuplicate = (error: unknown): never => {
   if (typeof error === 'object' && error !== null && 'code' in error) {
-    if ((error as { code: unknown }).code === 'P2002') throw conflict()
+    if ((error as { code: unknown }).code === 'P2002') throw nameTaken()
   }
 
   throw error
@@ -58,7 +58,7 @@ export const readSnowflake = (value: string): string => {
 }
 
 /**
- * Store every member and candidate identifier already collected
+ * Store member & candidate identifiers
  * @return {Promise<void>} - Stored
  */
 
@@ -85,7 +85,7 @@ export const collectKnownIdentifiers = async (): Promise<void> => {
 /**
  * Identifiers a creator announcement can name
  * @param {string} youtuberId - Creator identifier
- * @return {Promise<DiscordIdentifierView[]>} - Shared ones and the creator's own
+ * @return {Promise<DiscordIdentifierView[]>} - Shared ones & the creator's own
  */
 
 export const identifiersForCreator = async (

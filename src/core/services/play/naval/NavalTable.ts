@@ -7,9 +7,9 @@ import { notFound } from '@/core/lib/errors'
 import type { NavalShip } from '@/core/lib/play/naval'
 import { isDamage, navalSea, navalSettingsOf, shipsAfloat } from '@/core/lib/play/naval'
 import type { NavalGameSettings, NavalSea } from '@/core/lib/play/naval'
-import { holdSession } from '@/core/services/play/PlaySessionService'
+import { holdSession } from '@/core/services/play/room/PlaySessionService'
 import { PLAY_ERRORS } from '@/declarations/play/copy'
-import type { EngineSession } from '@/types/play'
+import type { EngineSession } from '@/types/games/play/engine'
 
 /**
  * Captain with a typed fleet
@@ -118,7 +118,7 @@ export const standing = (table: NavalTable): NavalCaptain[] =>
   table.captains.filter((captain) => !captain.eliminatedAt)
 
 /**
- * Ships of a captain still afloat in a match
+ * Captain ships afloat in match
  * @param {NavalTable} table - Table
  * @param {NavalMatch} match - Match
  * @param {string} accountId - Captain
@@ -129,7 +129,7 @@ export const afloatIn = (table: NavalTable, match: NavalMatch, accountId: string
   shipsAfloat(captainOf(table, accountId)?.fleet ?? [], shotsAt(table, match.id, accountId)).length
 
 /**
- * Fighters of a match still in the fight
+ * Fighters still in match
  * @param {NavalTable} table - Table
  * @param {NavalMatch} match - Match
  * @return {string[]} - Accounts
@@ -144,7 +144,7 @@ export const aliveIn = (table: NavalTable, match: NavalMatch): string[] =>
   })
 
 /**
- * Squares a match struck on one captain, flares apart
+ * Squares match struck on captain
  * @param {NavalTable} table - Table
  * @param {string} matchId - Match
  * @param {string} targetId - Captain fired at
@@ -157,7 +157,7 @@ export const shotsAt = (table: NavalTable, matchId: string, targetId: string): N
   )
 
 /**
- * Squares a match lit on one captain
+ * Squares match lit on captain
  * @param {NavalTable} table - Table
  * @param {string} matchId - Match
  * @param {string} targetId - Captain lit
@@ -170,7 +170,7 @@ export const seenAt = (table: NavalTable, matchId: string, targetId: string): Na
   )
 
 /**
- * Write a captain and keep the table in step
+ * Write captain & keep table
  * @param {NavalTable} table - Table
  * @param {string} accountId - Captain
  * @param {Partial<NavalCaptain>} patch - Changes
@@ -197,7 +197,7 @@ export const saveCaptain = async (
 }
 
 /**
- * Write a match and keep the table in step
+ * Write match & keep table
  * @param {NavalTable} table - Table
  * @param {NavalMatch} match - Match
  * @param {Partial<NavalMatch>} patch - Changes

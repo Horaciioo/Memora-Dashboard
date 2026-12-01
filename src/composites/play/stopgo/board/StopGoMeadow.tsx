@@ -19,7 +19,7 @@ export interface StopGoMeadowProps {
 const Piece = ({ kind, x, y, size, tilt }: StopGoMeadowItem) => {
   const place = `translate(${x.toFixed(1)} ${y.toFixed(1)})`
 
-  // Darker, softer patch of grass
+  // Darker
   if (kind === 'patch') {
     return (
       <ellipse
@@ -32,7 +32,7 @@ const Piece = ({ kind, x, y, size, tilt }: StopGoMeadowItem) => {
     )
   }
 
-  // Flower: petals around a gold heart
+  // Flower petals round gold heart
   if (kind === 'flower') {
     const petal = STOPGO_MEADOW.petals[Math.floor(tilt * STOPGO_MEADOW.petals.length)]
 
@@ -52,7 +52,7 @@ const Piece = ({ kind, x, y, size, tilt }: StopGoMeadowItem) => {
     )
   }
 
-  // Tuft: three curved blades
+  // Tuft three curved blades
   const lean = (tilt - 0.5) * size * 0.8
 
   return (
@@ -74,8 +74,8 @@ const Piece = ({ kind, x, y, size, tilt }: StopGoMeadowItem) => {
 }
 
 /**
- * Hand-drawn meadow of one map: grass patches, tufts and little flowers
- * @param {StopGoMeadowProps} props - Track, seed and map
+ * Hand drawn meadow patches
+ * @param {StopGoMeadowProps} props - Track
  * @return {JSX.Element}
  */
 

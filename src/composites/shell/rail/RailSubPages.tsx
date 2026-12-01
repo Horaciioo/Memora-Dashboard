@@ -11,11 +11,11 @@ import { LEFT_SIDEBAR } from '@/declarations/ui/blocks'
 import { cn } from '@/utils/classnames'
 
 interface ChainProps {
-  // Last labels seen, so a closing level keeps its text while it folds
+  // Last labels seen
   pages: RailSubPage[]
-  // Levels from the top still on the page
+  // Levels from top on page
   depth: number
-  // First level, tucked under the destination
+  // First level
   isRoot?: boolean
 }
 
@@ -24,7 +24,7 @@ const Chain = ({ pages, depth, isRoot }: ChainProps) => {
   const [isReady, setReady] = useState(false)
   const [page, ...rest] = pages
 
-  // Mounted shut, so the first paint can unfold
+  // Mounted shut
   useEffect(() => {
     const frame = requestAnimationFrame(() => setReady(true))
 
@@ -38,7 +38,7 @@ const Chain = ({ pages, depth, isRoot }: ChainProps) => {
 
   return (
     <div
-      // A closed level keeps no pull, it would crowd the next destination
+      // A closed level keeps no pull
       className={cn('fold', isRoot && isOpen && LEFT_SIDEBAR.subPageRoot)}
       data-open={isOpen}
       inert={!isOpen}
@@ -64,7 +64,7 @@ export interface RailSubPagesProps {
 }
 
 /**
- * Pages opened under a destination, each nested in the last
+ * Pages opened under a destination
  * @param {string} base - Destination path
  * @return {JSX.Element | null}
  */
@@ -73,7 +73,7 @@ export const RailSubPages = ({ base }: RailSubPagesProps) => {
   const pages = useRailSubPages(base)
   const [seen, setSeen] = useState<RailSubPage[]>(pages)
 
-  // Levels that left stay in place, closed
+  // Levels that left stay in place
   const merged = [...pages, ...seen.slice(pages.length)]
   const isStale = merged.some(
     (page, i) => page.href !== seen[i]?.href || page.label !== seen[i]?.label

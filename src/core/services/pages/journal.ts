@@ -2,8 +2,8 @@ import 'server-only'
 
 import type { Prisma } from '@prisma/client'
 
-import { recordEvent } from '@/core/services/system/ActivityService'
-import type { EventTypeName } from '@/utils/constants/events'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import type { EventTypeName } from '@/utils/constants/organisation/events'
 
 /**
  * Target type of page events
@@ -13,7 +13,7 @@ import type { EventTypeName } from '@/utils/constants/events'
 export const PAGE_TARGET = 'page'
 
 /**
- * Keep one page fact in the journal, never its content
+ * Keep one page fact in journal
  * @param {Object} input - Event
  * @param {EventTypeName} input.eventType - Event kind
  * @param {string} input.actorId - Who did it

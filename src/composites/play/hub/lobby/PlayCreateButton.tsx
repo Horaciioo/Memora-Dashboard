@@ -9,22 +9,22 @@ import { PLAY_SETUP_DRAWERS } from '@/composites/play/registry'
 import { usePlayMoves } from '@/core/hooks/data/play/usePlayMoves'
 import { PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_HUB } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 export interface PlayCreateButtonProps {
   game: PlayGameName
-  // Busy, banned or not shipped
+  // Busy
   disabled: boolean
   // Said on hover while locked
   lockedReason?: string | null
   className?: string
-  // Words of the button, create by default
+  // Words of the button
   label?: string
 }
 
 /**
- * Open a table of this game, the rules rail first except for Golf
+ * Open a table of this game
  * @param {PlayCreateButtonProps} props - Game
  * @return {JSX.Element}
  */

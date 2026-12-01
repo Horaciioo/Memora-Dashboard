@@ -8,8 +8,8 @@ import { PRESENCE_REALTIME_REQUESTS } from '@/core/lib/realtime/server/presence'
 import {
   TEAM_CHAT_REALTIME_REQUESTS,
   TEAM_CHAT_REALTIME_TOPICS,
-} from '@/core/services/lives/TeamChatRealtimeService'
-import { PAGE_REALTIME_TOPICS } from '@/core/services/pages/PageRealtimeService'
+} from '@/core/services/lives/team/TeamChatRealtimeService'
+import { PAGE_REALTIME_TOPICS } from '@/core/services/pages/content/PageRealtimeService'
 import {
   PLAY_REALTIME_REQUESTS,
   PLAY_REALTIME_TOPICS,
@@ -25,7 +25,7 @@ export type { RealtimeHub } from '@/core/lib/realtime/server/hub'
 const globalForHub = globalThis as unknown as { memoraRealtime?: RealtimeHub }
 
 /**
- * Open the socket hub of this process, replacing a hot reloaded one
+ * Open socket hub of process
  * @return {void}
  */
 
@@ -47,7 +47,7 @@ export const wireRealtime = (): void => {
       ...TEAM_CHAT_REALTIME_REQUESTS,
     },
   })
-  // Open documents written before the sockets go
+  // Open documents written before sockets go
   globalForHub.memoraRealtime = {
     ...hub,
     close: () => {
@@ -66,7 +66,7 @@ export const wireRealtime = (): void => {
 export const realtimeSocketCount = (): number => globalForHub.memoraRealtime?.count() ?? 0
 
 /**
- * Sockets and topics of this process
+ * Sockets & topics of this process
  * @return {HubSnapshot} - Read only picture
  */
 

@@ -1,4 +1,4 @@
-// Light helpers only, the schema modules stay out of the rail bundle
+// Light helpers only
 export {
   canHandOut,
   grantReaches,

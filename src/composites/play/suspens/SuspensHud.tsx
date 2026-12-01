@@ -5,7 +5,7 @@ import { SuspensClock } from '@/composites/play/suspens/SuspensClock'
 import type { SuspensFace } from '@/composites/play/suspens/types'
 import { SUSPENS_HUD_COPY } from '@/declarations/play'
 import { SUSPENS_BOARD } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 export interface SuspensHudProps {
   sessionId: string
@@ -16,13 +16,13 @@ export interface SuspensHudProps {
   viewerId: string
   isSeated: boolean
   isReveal: boolean
-  // Turn window, the bar drains from start to end
+  // Turn window
   clock: { key: string; startsAt: Date | string; endsAt: Date | string | null; now: number }
 }
 
 /**
- * Suspens HUD: round, clock, setter, place, players
- * @param {SuspensHudProps} props - Board and table
+ * Suspens HUD round & clock
+ * @param {SuspensHudProps} props - Board & table
  * @return {JSX.Element}
  */
 
@@ -53,7 +53,7 @@ export const SuspensHud = ({
           {isReveal || !clock.endsAt ? (
             <span className={SUSPENS_BOARD.clockTrack} />
           ) : (
-            // New turn, new bar
+            // New turn
             <SuspensClock
               key={clock.key}
               startsAt={clock.startsAt}

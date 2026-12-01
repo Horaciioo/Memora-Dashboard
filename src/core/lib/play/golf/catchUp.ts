@@ -1,12 +1,12 @@
 import { GOLF_POWERS } from '@/declarations/play/golf/powers'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import type { GolfPowerName } from '@/utils/constants/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 /**
  * Standing of a player
  * @param {number[]} totals - Strokes of everyone
  * @param {number} own - Strokes of the player
- * @return {number} - 0 leads, 1 last
+ * @return {number} - 0 leads
  */
 
 export const standingShare = (totals: number[], own: number): number => {
@@ -19,7 +19,7 @@ export const standingShare = (totals: number[], own: number): number => {
  * Power drawn from an orb
  * @param {GolfPowerName[]} pool - Powers of the game
  * @param {number} share - Standing share
- * @param {number} roll - Random in [0, 1[
+ * @param {number} roll - Random in zero to one
  * @param {number} [malus] - Malus weight multiplier
  * @return {GolfPowerName} - Power
  */

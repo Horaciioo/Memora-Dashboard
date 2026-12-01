@@ -1,7 +1,7 @@
 import Link from '@/components/elements/navigation/AppLink'
-import { ICONS } from '@/declarations/ui/icons'
-import { RAIL_ICONS } from '@/declarations/ui/railIcons'
-import type { IconName } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import { RAIL_ICONS } from '@/declarations/ui/glyphs/railIcons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { HOME_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -12,7 +12,7 @@ export interface ConsoleRowProps {
 }
 
 /**
- * Row opening one console destination: its icon, its name, nothing else
+ * Console destination row
  * @param {string} href - Destination
  * @param {IconName} icon - Icon key
  * @param {string} label - Row title

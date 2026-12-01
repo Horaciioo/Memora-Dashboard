@@ -11,7 +11,7 @@ export type ChatAsk =
   | 'hurdle'
   | 'hurdleDetail'
   | 'hurdleNote'
-  // Same, once the examples were shown
+  // Same
   | 'hurdleWrite'
   | 'colorBlind'
   | 'colorVision'
@@ -22,21 +22,21 @@ export type ChatAsk =
   | 'question'
 
 /**
- * Something Memora plays inside the thread between two messages
+ * Memora's inline play between messages
  * @typedef {'notify' | 'privacy' | 'loading' | 'identity'} ChatScene
  */
 
 export type ChatScene = 'notify' | 'privacy' | 'loading' | 'identity'
 
 /**
- * Part of the welcome a turn belongs to
+ * Welcome part a turn belongs to
  * @typedef {'presentation' | 'information' | 'preferences'} ChatStage
  */
 
 export type ChatStage = 'presentation' | 'information' | 'preferences'
 
 /**
- * Answer a turn waits for before it is played
+ * Answer a turn waits for
  * @typedef {'birthday' | 'colorBlind' | 'notColorBlind' | 'colorFit' | 'colorNoFit' | 'noInstagram' | 'hurdle' | 'detail' | 'examples' | 'written' | 'passed'} ChatGate
  */
 
@@ -54,14 +54,14 @@ export type ChatGate =
   | 'passed'
 
 /**
- * Memora's lines, then what she plays and the question she waits on
+ * Memora's lines
  * @typedef {Object} ChatTurn
- * @property {ChatStage} stage - Part of the welcome it belongs to
- * @property {string[]} say - Messages sent one after the other, `{name}` is the member and `{creator}` their creator, a line naming a missing creator is left out
- * @property {ChatScene} [scene] - Played in the thread once the messages are sent
- * @property {ChatAsk | null} ask - Question asked afterwards, none goes straight on
- * @property {string} [question] - What the member asks, typed and sent for him when the turn asks 'question'
- * @property {ChatGate} [requires] - Answer the turn only makes sense after
+ * @property {ChatStage} stage - Welcome part it belongs to
+ * @property {string[]} say - Messages sent one after the other
+ * @property {ChatScene} [scene] - Scene played after messages sent
+ * @property {ChatAsk | null} ask - Question asked afterwards
+ * @property {string} [question] - What the member asks
+ * @property {ChatGate} [requires] - Answer the turn needs first
  */
 
 export interface ChatTurn {
@@ -74,7 +74,7 @@ export interface ChatTurn {
 }
 
 /**
- * The welcome as Memora tells it: who she is, what she is for, then the questions asked where they belong
+ * Memora's welcome speech
  * @type {ChatTurn[]}
  */
 

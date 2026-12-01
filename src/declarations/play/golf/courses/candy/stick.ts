@@ -2,7 +2,7 @@ import { track } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Le Bâton de sucre: a long L with a candy cane across the bend and a cushioned corner for the bold
+ * Le Bâton de sucre candy L
  * @return {GolfHoleLayout} - Hole
  */
 

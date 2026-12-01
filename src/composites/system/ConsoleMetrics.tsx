@@ -6,7 +6,7 @@ import { formatNumber } from '@/utils/format/numbers'
  * @typedef {Object} ConsoleMetric
  * @property {string} label - What is counted
  * @property {number | string} value - Count
- * @property {string} [max] - Ceiling the value is read against, shown small after it
+ * @property {string} [max] - Ceiling the value is read against
  * @property {string} [hint] - Supporting line
  */
 

@@ -1,18 +1,18 @@
 import 'server-only'
 import { prisma } from '@/core/lib/db'
-import { groupQuestOf } from '@/declarations/play/groupQuests'
-import type { PlayGroupActionView, PlayGroupOverview } from '@/types/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import { groupQuestOf } from '@/declarations/play/progress/groupQuests'
+import type { PlayGroupActionView, PlayGroupOverview } from '@/types/games/play/group'
+import type { PlayGameName } from '@/utils/constants/games/play'
 import { requireGroup } from '@/core/services/play/GroupService/shared'
 
 // Lines kept in the journal
 const JOURNAL_SIZE = 40
 
 /**
- * Statistics and journal of a group, counted since it opened
- * @param {string} accountId - Reader, a member
+ * Statistics & journal of a group
+ * @param {string} accountId - Reader
  * @param {string} groupId - Group
- * @return {Promise<PlayGroupOverview>} - Statistics and journal
+ * @return {Promise<PlayGroupOverview>} - Statistics & journal
  */
 
 export const readGroupOverview = async (

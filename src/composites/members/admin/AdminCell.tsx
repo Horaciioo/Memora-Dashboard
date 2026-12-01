@@ -10,8 +10,8 @@ export interface AdminCellProps {
 }
 
 /**
- * Filled gesture and its note
- * @param {AdminCellProps} props - Label, note and handler
+ * Filled gesture & its note
+ * @param {AdminCellProps} props - Label
  * @return {JSX.Element}
  */
 

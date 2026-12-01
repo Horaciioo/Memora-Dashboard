@@ -9,14 +9,14 @@ import {
   CHAT_BUTTON_ICON_NAMES,
   CHAT_BUTTON_LIMITS,
   CHAT_BUTTON_LOOKS,
-} from '@/declarations/modview/chatButtons'
-import { ICONS } from '@/declarations/ui/icons'
+} from '@/declarations/modview/settings/chatButtons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_ACTION_EDITOR } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Text or icon face of a button
- * @param {ChatButtonEditorProps} props - Button and change handler
+ * Button text or icon
+ * @param {ChatButtonEditorProps} props - Button & change handler
  * @return {JSX.Element}
  */
 

@@ -20,7 +20,7 @@ export const DISCORD_ID_COPY = {
 } as const
 
 /**
- * Longest and shortest snowflake
+ * Longest & shortest snowflake
  * @type {{ min: number, max: number }}
  */
 

@@ -2,7 +2,7 @@
 const CHUNK = 0x8000
 
 /**
- * Bytes as text for a JSON frame
+ * Bytes as text for JSON frame
  * @param {Uint8Array} bytes - Raw bytes
  * @return {string} - Base64
  */

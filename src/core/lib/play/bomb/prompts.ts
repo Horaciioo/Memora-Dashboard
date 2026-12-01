@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { frenchWords } from '@/core/lib/play/dictionary'
+import { frenchWords } from '@/core/lib/play/words/dictionary'
 import { BOMB_SETTINGS } from '@/declarations/play'
 
 // Survives dev hot reloads
@@ -10,7 +10,7 @@ const globalForPrompts = globalThis as unknown as {
 }
 
 /**
- * Words holding each syllable, counted once per word
+ * Words holding each syllable
  * @param {Set<string>} words - Dictionary
  * @return {Map<string, number>} - Count per syllable
  */
@@ -19,7 +19,7 @@ const countSyllables = (words: Set<string>): Map<string, number> => {
   const counts = new Map<string, number>()
   for (const word of words) {
     const seen = new Set<string>()
-    // Every slice of every length, spaces excluded
+    // Every slice of every length
     for (const length of BOMB_SETTINGS.promptLengths) {
       for (let start = 0; start + length <= word.length; start += 1) {
         const slice = word.slice(start, start + length)
@@ -65,7 +65,7 @@ const poolOf = async ({ min, max }: PromptRange): Promise<string[]> => {
 }
 
 /**
- * Draw a syllable other than the last one
+ * Draw syllable other than last
  * @param {PromptRange} range - Word band
  * @param {string} [previous] - Prompt to avoid
  * @return {Promise<string>} - Syllable
@@ -74,7 +74,7 @@ const poolOf = async ({ min, max }: PromptRange): Promise<string[]> => {
 export const drawPrompt = async (range: PromptRange, previous?: string): Promise<string> => {
   const pool = await poolOf(range)
   const choices = pool.length > 1 ? pool.filter((slice) => slice !== previous) : pool
-  // Any syllable when the band is empty
+  // Any syllable when band empty
   if (!choices.length) return (await poolOf({ min: 1, max: Infinity }))[0]
 
   return choices[Math.floor(Math.random() * choices.length)]

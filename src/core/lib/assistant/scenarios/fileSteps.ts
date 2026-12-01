@@ -1,9 +1,9 @@
 import { SCENARIO_COPY } from '@/declarations/assistant/scenarios/shared'
-import type { ScenarioStep } from '@/types/scenario'
-import { fillTemplate } from '@/utils/format/strings'
+import type { ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 /**
- * Oui or non offer on an open file
+ * Oui or non on open file
  * @param {string} question - Question template
  * @return {ScenarioStep} - Step
  */

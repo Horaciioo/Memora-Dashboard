@@ -1,6 +1,6 @@
 'use client'
 
-import { PlayCountdown } from '@/composites/play/baccalaureat/PlayCountdown'
+import { PlayCountdown } from '@/composites/play/baccalaureat/hud/PlayCountdown'
 import { secondsTo } from '@/composites/play/baccalaureat/types'
 import { BombInput } from '@/composites/play/bomb/BombInput'
 import { BombHud } from '@/composites/play/bomb/BombHud'
@@ -8,25 +8,25 @@ import { BombResult } from '@/composites/play/bomb/BombResult'
 import { BombTable } from '@/composites/play/bomb/BombTable'
 import type { BombBoardView, BombFace } from '@/composites/play/bomb/types'
 import { blastOf, useBombSounds } from '@/composites/play/bomb/useBombSounds'
-import { usePlainBoard } from '@/core/hooks/data/play/usePlainBoard'
+import { usePlainBoard } from '@/core/hooks/data/play/games/usePlainBoard'
 import { useServerNow } from '@/core/hooks/interaction/state/time/useServerNow'
 import { bombHeat } from '@/core/lib/play/bomb/table'
 import { BOMB_SETTINGS } from '@/declarations/play'
 import { BOMB_BOARD } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 export interface BombBoardProps {
   sessionId: string
   board: BombBoardView
-  // Every seat, with its face
+  // Every seat
   faces: { accountId: string; name: string; avatarUrl: string | null }[]
   viewerId: string
   isSeated: boolean
 }
 
 /**
- * Bomb Party screen: bonus letters on the left, the bomb and its players in the middle, live
- * @param {BombBoardProps} props - Board and table
+ * Bomb Party screen bonus letters
+ * @param {BombBoardProps} props - Board & table
  * @return {JSX.Element}
  */
 
@@ -95,7 +95,7 @@ export const BombBoard = ({
 
         {isMyTurn && (
           <BombInput
-            // Same key whether the board came as a page or a push
+            // Same key page or push
             key={`${board.prompt}:${blastOf(board) || ''}`}
             sessionId={sessionId}
             initial={board.draft}

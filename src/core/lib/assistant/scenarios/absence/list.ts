@@ -6,10 +6,10 @@ import {
 } from '@/core/lib/assistant/scenarios/absence/shared'
 import { ABSENCE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/absence'
 import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
-import type { ScenarioChoice, ScenarioStep } from '@/types/scenario'
-import { capitalizeFirstLetter, fillTemplate } from '@/utils/format/strings'
+import type { ScenarioChoice, ScenarioStep } from '@/types/organisation/scenario'
+import { capitalizeFirstLetter, fillTemplate } from '@/utils/format/text/strings'
 
-// Next gestures, the ones that need an absence only when there is one
+// Next gestures
 const menuOf = (hasAbsence: boolean): ScenarioChoice[] => [
   { value: 'create', label: COPY.menuCreate },
   ...(hasAbsence
@@ -23,7 +23,7 @@ const menuOf = (hasAbsence: boolean): ScenarioChoice[] => [
 
 /**
  * Read out the absences to come
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Lines then the menu
  */
 
@@ -57,7 +57,7 @@ export const listAbsences: ScenarioStep = async (context) => {
 
 /**
  * Where the menu leads
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Menu entry
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -71,8 +71,8 @@ export const menuAnswer: ScenarioStep = async (context, answer) => {
 }
 
 /**
- * Oui to a creation offered after an empty edit
- * @param {ScenarioContext} context - Member and data
+ * Oui to creation after empty edit
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Oui or non
  * @return {Promise<ScenarioMove>} - Next move
  */

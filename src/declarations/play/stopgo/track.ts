@@ -1,5 +1,5 @@
 /**
- * Track measures, in board units
+ * Track measures
  * @type {Object}
  */
 
@@ -7,33 +7,33 @@ export const STOPGO_TRACK = {
   // Centre to centre of two roads
   laneGap: 120,
   roadWidth: 64,
-  // Tightest bend radius, kept on the inner road
+  // Tightest bend radius
   innerRadius: 44,
-  // Straight run before and after a bend
+  // Straight run before & after a bend
   lead: 100,
   run: 100,
-  // Length added to each long straight of a map
+  // Length added to long straights
   stretch: 500,
   // Grass kept beside the outer kerb
   pad: 120,
-  // Grass above the finish and below the start
+  // Grass above finish below start
   capHeight: 260,
   // Kerb width over the road width
   kerbRatio: 1.3,
-  // Portions in a map, bend portions then straights
+  // Portions in a map
   portions: 4,
-  // Sign post clearance beside the outer kerb
+  // Sign post beside outer kerb
   signClear: 34,
-  // Car move over a gap of km
+  // Car move over a gap
   move: { perKm: 24, minMs: 1500, maxMs: 5500 },
-  // Screen pixels per board unit at most, the track never grows past it
+  // Screen pixels per board unit
   zoom: 1.9,
-  // Camera glide, key steps and page share
+  // Camera glide
   camera: { glideMs: 3000, step: 120, pageShare: 0.8, focusShare: 0.5, phoneFocusShare: 0.5 },
 } as const
 
 /**
- * Road features, an esse crosses the road, a kink goes out and back, a snake is two tight esses
+ * Road features
  * @type {readonly string[]}
  */
 
@@ -42,7 +42,7 @@ export const STOPGO_FEATURES = ['esse', 'kink', 'snake'] as const
 export type StopGoFeature = (typeof STOPGO_FEATURES)[number]
 
 /**
- * Circuit per race distance, the longer the race the fuller the circuit
+ * Circuit per race distance
  * @type {Record<number, { maps: StopGoFeature[][], landmarks: number, scatter: number }>}
  */
 
@@ -85,7 +85,7 @@ export const STOPGO_CIRCUITS: Record<
 }
 
 /**
- * Circuit of a distance, the nearest one below when none is written for it
+ * Circuit of a distance
  * @param {number} target - Distance to reach
  * @return {{ maps: StopGoFeature[][], landmarks: number, scatter: number }} - Circuit
  */
@@ -109,7 +109,7 @@ export const STOPGO_DECOR_KINDS = ['tree', 'bush', 'rock', 'stand', 'pit', 'lake
 export type StopGoDecorKind = (typeof STOPGO_DECOR_KINDS)[number]
 
 /**
- * Scenery recipe, scattered pieces and one-off landmarks
+ * Scenery recipe
  * @type {Object}
  */
 
@@ -136,7 +136,7 @@ export const STOPGO_DECOR = {
 }
 
 /**
- * Meadow drawn under the road: tufts, flowers and darker patches, per map
+ * Meadow tufts & flowers
  * @type {Object}
  */
 

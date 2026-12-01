@@ -1,15 +1,15 @@
 /**
- * Run at once, then at most once more per window
+ * Run at once
  * @param {() => void} run - Work to do
  * @param {number} waitMs - Window
- * @return {{ request: () => void, cancel: () => void }} - Trigger and stop
+ * @return {{ request: () => void, cancel: () => void }} - Trigger & stop
  */
 
 export const coalesce = (run: () => void, waitMs: number) => {
   let timer: ReturnType<typeof setTimeout> | null = null
   let isDirty = false
 
-  // Window closed, one trailing run if asked meanwhile
+  // Window closed
   const settle = () => {
     timer = null
     if (!isDirty) return

@@ -5,14 +5,14 @@ import { drawHalo, haloSprite } from '@/composites/play/naval/ocean/sprites'
 import type { NavalShip } from '@/core/lib/play/naval/fleet'
 import { NAVAL_WATER } from '@/declarations/play/naval/skins'
 
-// Length of the sinking, in milliseconds
+// Length of the sinking
 export const SINK_MS = 1800
-// What is left of a wreck once down
+// Wreck remains once down
 const REST_ALPHA = 0.42
 // Blasts along a carrier deck
 const CHAIN_BLASTS = 4
 
-// One way of going down, ctx at the ship centre along its length
+// One way of going down
 type SinkPainter = (frame: OceanFrame, ship: NavalShip, sunk: number) => void
 
 /**
@@ -46,7 +46,7 @@ const flood = ({ ctx, cell }: OceanFrame, ship: NavalShip, share: number): void 
 }
 
 /**
- * Patrol boat: rolls over fast and shows its keel
+ * Patrol boat keel
  * @type {SinkPainter}
  */
 
@@ -62,7 +62,7 @@ const capsize: SinkPainter = (frame, ship, sunk) => {
 }
 
 /**
- * Destroyer: breaks in the middle, halves lean apart
+ * Destroyer breaks in middle
  * @type {SinkPainter}
  */
 
@@ -84,7 +84,7 @@ const breakMiddle: SinkPainter = (frame, ship, sunk) => {
 }
 
 /**
- * Battleship: the stern goes under first, the bow rises
+ * Battleship stern sinks first
  * @type {SinkPainter}
  */
 
@@ -104,7 +104,7 @@ const sternFirst: SinkPainter = (frame, ship, sunk) => {
 }
 
 /**
- * Carrier: settles flat, blasts running along the deck
+ * Carrier settles flat
  * @type {SinkPainter}
  */
 
@@ -125,7 +125,7 @@ const flatChain: SinkPainter = (frame, ship, sunk) => {
   flood(frame, ship, sunk)
 }
 
-// Way down by length, the destroyer's for the rest
+// Way down by length
 const SINKING: Record<number, SinkPainter> = {
   2: capsize,
   3: breakMiddle,
@@ -134,10 +134,10 @@ const SINKING: Record<number, SinkPainter> = {
 }
 
 /**
- * A ship going down by its class
+ * Ship going down by class
  * @param {OceanFrame} frame - Frame
  * @param {NavalShip} ship - Ship
- * @param {number} sunk - Zero to one, one is the wreck at rest
+ * @param {number} sunk - Zero to one
  * @return {void}
  */
 

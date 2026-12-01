@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 
-import { ActionRow } from '@/components/structures/data/ActionRow'
+import { ActionRow } from '@/components/structures/data/lists/ActionRow'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
 import { Section } from '@/components/structures/page/Section'
 import { Button } from '@/components/elements/actions/Button'
@@ -14,14 +14,14 @@ import type { MemberAdmin } from '@/core/hooks/data/people/useMemberAdmin'
 import { MEMBER_ADMIN_COPY } from '@/declarations/members/admin'
 import { ROUTES } from '@/declarations/navigation'
 import { MEMBER_ADMIN } from '@/declarations/ui/variants'
-import { DepartureKinds } from '@/utils/constants/hierarchy'
-import type { DepartureKindName } from '@/utils/constants/hierarchy'
+import { DepartureKinds } from '@/utils/constants/access/hierarchy'
+import type { DepartureKindName } from '@/utils/constants/access/hierarchy'
 
 type Gesture = 'freeze' | 'dismiss' | 'resign' | 'delete'
 
 export interface MemberAdminTabProps {
   admin: MemberAdmin
-  // Departure and its message
+  // Departure & its message
   onDepart: (kind: DepartureKindName) => Promise<boolean>
   onShowMessage: (body: string) => void
   // Open the sanction drawer
@@ -31,7 +31,7 @@ export interface MemberAdminTabProps {
   roleSection?: ReactNode
 }
 
-// Copy of the confirmation behind each gesture
+// Copy of confirmation per gesture
 const CONFIRMS: Record<Gesture, { title: string; description: string }> = {
   freeze: {
     title: MEMBER_ADMIN_COPY.freezeConfirmTitle,
@@ -49,8 +49,8 @@ const CONFIRMS: Record<Gesture, { title: string; description: string }> = {
 }
 
 /**
- * Heavy gestures on a moderator: let go, freeze, erase. Each one lands in the base at once
- * @param {MemberAdmin} admin - Gestures and state
+ * Heavy moderator gestures
+ * @param {MemberAdmin} admin - Gestures & state
  * @param {(kind: DepartureKindName) => Promise<boolean>} onDepart - Let them go
  * @param {(body: string) => void} onShowMessage - Open the departure message
  * @param {() => void} onSanction - Open the sanction drawer

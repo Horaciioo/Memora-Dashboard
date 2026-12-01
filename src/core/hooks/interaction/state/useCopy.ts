@@ -5,7 +5,7 @@ import { useCallback } from 'react'
 import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
 
 /**
- * Copy a text and say so
+ * Copy a text & say so
  * @param {string} confirmation - Toast shown once copied
  * @return {(text: string) => Promise<void>} - Copier
  */

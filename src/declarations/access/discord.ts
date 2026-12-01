@@ -1,8 +1,8 @@
 import { AUTH_SETTINGS } from '@/declarations/configurations/settings'
-import { optionalText } from '@/utils/format/strings'
+import { optionalText } from '@/utils/format/text/strings'
 
 /**
- * Discord endpoints the sign-in flow talks to
+ * Discord endpoints of sign-in
  * @type {Record<string, string>}
  */
 
@@ -32,7 +32,7 @@ export const DISCORD_PKCE = {
 }
 
 /**
- * What an incoming Discord webhook is checked against
+ * Discord webhook check value
  * @type {{ signatureHeader: string, timestampHeader: string, toleranceSeconds: number, derPrefix: string }}
  */
 
@@ -40,7 +40,7 @@ export const DISCORD_WEBHOOK = {
   signatureHeader: 'x-signature-ed25519',
   timestampHeader: 'x-signature-timestamp',
   toleranceSeconds: 300,
-  // SubjectPublicKeyInfo header of a raw Ed25519 key
+  // Raw Ed25519 key header
   derPrefix: '302a300506032b6570032100',
 }
 
@@ -70,7 +70,7 @@ export const DISCORD_CREDENTIALS: DiscordCredentials = {
 }
 
 /**
- * Public key the application verifies incoming webhooks with
+ * Public key for webhook checks
  * @type {string | null}
  */
 
@@ -87,7 +87,7 @@ export const isDiscordConfigured = (): boolean =>
   DISCORD_CREDENTIALS.redirectUri !== null
 
 /**
- * Build the portrait served by the Discord CDN
+ * Portrait from Discord CDN
  * @param {string} discordId - Member identifier
  * @param {string | null} avatarHash - Portrait hash
  * @return {string | null} - Portrait URL
@@ -103,7 +103,7 @@ export const discordAvatarUrl = (discordId: string, avatarHash: string | null): 
 }
 
 /**
- * Build the profile banner served by the Discord CDN
+ * Profile banner from Discord CDN
  * @param {string} discordId - Member identifier
  * @param {string | null} bannerHash - Banner hash
  * @return {string | null} - Banner URL

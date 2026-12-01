@@ -13,7 +13,7 @@ import { cn } from '@/utils/classnames'
 
 const stop = (token: string) => ({ style: { stopColor: `var(${token})` } })
 
-// Spark rest position at the cord tip
+// Spark rest at cord tip
 const SPARK_HOME = { x: 168, y: 54 }
 
 // Heat from which the bomb trembles
@@ -22,7 +22,7 @@ const TREMBLE_HEAT = 0.75
 export interface BombDrawingProps {
   // Syllable written on the shell
   prompt: string
-  // Zero to one, grows with the time
+  // Zero to one
   heat: number
   // Bomb went off just now
   isBlasting: boolean
@@ -30,8 +30,8 @@ export interface BombDrawingProps {
 }
 
 /**
- * Round iron bomb that glows hotter, the syllable on its belly
- * @param {BombDrawingProps} props - Prompt, heat and blast
+ * Round iron bomb that glows hotter
+ * @param {BombDrawingProps} props - Prompt
  * @return {JSX.Element}
  */
 
@@ -43,7 +43,7 @@ export const BombDrawing = ({ prompt, heat, isBlasting, className }: BombDrawing
   const cord = useRef<SVGPathElement>(null)
   const [tip, setTip] = useState({ x: 0, y: 0 })
 
-  // Spark rides the burning end of the cord
+  // Spark rides burning cord end
   useLayoutEffect(() => {
     const path = cord.current
     if (!path) return

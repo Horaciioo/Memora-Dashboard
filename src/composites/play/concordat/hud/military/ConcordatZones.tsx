@@ -1,0 +1,68 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+
+import type { ConcordatClientState } from '@/core/lib/play/concordat'
+import { ConcordatGold } from '@/composites/play/concordat/hud/parts/ConcordatGold'
+import { fillPlayMessage } from '@/declarations/play/copy'
+import { CONCORDAT_HUD_COPY } from '@/declarations/play/concordat/hudCopy'
+import { CONCORDAT_HUD } from '@/declarations/ui/variants'
+
+// Time a banner stays up
+const BANNER_MS = 2600
+
+interface Banner {
+  id: number
+  title: string
+  gold: number
+}
+
+/**
+ * Nation banner after elimination
+ * @param {Object} props - Game
+ * @param {ConcordatClientState} props.client - Live game
+ * @return {JSX.Element}
+ */
+
+export const ConcordatZones = ({
+  client,
+  names,
+}: {
+  client: ConcordatClientState
+  names: string[]
+}) => {
+  const [banners, setBanners] = useState<Banner[]>([])
+  const seen = useRef(client.log.length)
+  const next = useRef(0)
+
+  // New journal lines only
+  useEffect(() => {
+    const fresh = client.log.slice(seen.current)
+    seen.current = client.log.length
+    const won = fresh.filter((event) => event.kind === 'eliminated' && event.actor === client.me)
+    if (!won.length) return
+
+    const added = won.map((event) => ({
+      id: next.current++,
+      title: fillPlayMessage(CONCORDAT_HUD_COPY.killed, { name: names[event.victim] ?? '' }),
+      gold: Math.max(0, event.tile),
+    }))
+    setBanners((current) => [...current, ...added].slice(-3))
+    const ids = new Set(added.map((banner) => banner.id))
+    window.setTimeout(
+      () => setBanners((current) => current.filter((banner) => !ids.has(banner.id))),
+      BANNER_MS
+    )
+  }, [client.log, client.me, names])
+
+  return (
+    <div className={CONCORDAT_HUD.zones} role="status">
+      {banners.map((banner) => (
+        <div key={banner.id} className={CONCORDAT_HUD.zone}>
+          <span className={CONCORDAT_HUD.zoneTitle}>{banner.title}</span>
+          <ConcordatGold amount={banner.gold} prefix="+" className={CONCORDAT_HUD.zoneGold} />
+        </div>
+      ))}
+    </div>
+  )
+}

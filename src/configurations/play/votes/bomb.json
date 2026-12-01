@@ -1,0 +1,4 @@
+{
+  "lives": [1, 2, 3],
+  "minTurnSeconds": [2, 5, 10]
+}

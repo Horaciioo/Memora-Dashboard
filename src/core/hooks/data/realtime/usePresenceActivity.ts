@@ -2,15 +2,15 @@
 
 import { useEffect, useState } from 'react'
 
-import { REALTIME_SETTINGS } from '@/declarations/system/realtime'
-import type { PresenceActivity } from '@/types/presence'
+import { REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
+import type { PresenceActivity } from '@/types/people/presence'
 import { SECOND_MS } from '@/utils/constants/time'
 
 // Gestures that prove someone is there
 const GESTURES = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'] as const
 
 /**
- * Active while touched, idle after a quiet spell or a hidden tab
+ * Active while touched
  * @return {PresenceActivity} - Activity
  */
 
@@ -21,7 +21,7 @@ export const usePresenceActivity = (): PresenceActivity => {
     let timer = 0
     const doze = () => setActivity('idle')
 
-    // Any gesture wakes, quiet spell dozes
+    // Any gesture wakes
     const wake = () => {
       window.clearTimeout(timer)
       if (document.visibilityState === 'hidden') return doze()

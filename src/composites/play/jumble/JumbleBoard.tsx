@@ -7,26 +7,26 @@ import { JumbleReveal } from '@/composites/play/jumble/JumbleReveal'
 import { JumbleSlots, JumbleTiles } from '@/composites/play/jumble/JumbleTiles'
 import type { JumbleBoardView, JumbleFace } from '@/composites/play/jumble/types'
 import { useJumbleSounds } from '@/composites/play/jumble/useJumbleSounds'
-import { PlayCountdown } from '@/composites/play/baccalaureat/PlayCountdown'
+import { PlayCountdown } from '@/composites/play/baccalaureat/hud/PlayCountdown'
 import { secondsTo } from '@/composites/play/baccalaureat/types'
-import { usePlainBoard } from '@/core/hooks/data/play/usePlainBoard'
+import { usePlainBoard } from '@/core/hooks/data/play/games/usePlainBoard'
 import { useServerNow } from '@/core/hooks/interaction/state/time/useServerNow'
 import { JUMBLE_BOARD_COPY, JUMBLE_SETTINGS } from '@/declarations/play'
 import { JUMBLE_BOARD } from '@/declarations/ui/variants'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 export interface JumbleBoardProps {
   sessionId: string
   board: JumbleBoardView
-  // Every seat, with its face
+  // Every seat
   faces: { accountId: string; name: string; avatarUrl: string | null }[]
   viewerId: string
   isSeated: boolean
 }
 
 /**
- * Jumble screen: the mixed letters, the clock, the field and the scores, live
- * @param {JumbleBoardProps} props - Board and table
+ * Jumble screen letters & scores
+ * @param {JumbleBoardProps} props - Board & table
  * @return {JSX.Element}
  */
 

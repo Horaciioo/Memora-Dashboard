@@ -1,10 +1,10 @@
 import { BacLetter, BacSheet } from '@/composites/play/baccalaureat/art/bacSheet'
-import { GAME_ART_FRAMES } from '@/declarations/play/artFrames'
-import type { GameArtFrame } from '@/declarations/play/artFrames'
+import { GAME_ART_FRAMES } from '@/declarations/play/art/artFrames'
+import type { GameArtFrame } from '@/declarations/play/art/artFrames'
 import { BAC_BANNER } from '@/declarations/play/baccalaureat/banner'
 
 /**
- * Game card of Baccalauréat, a corner of the filled sheet
+ * Game card of Baccalauréat
  * @param {object} props - Frame
  * @return {JSX.Element}
  */

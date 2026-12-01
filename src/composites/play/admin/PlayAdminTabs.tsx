@@ -5,7 +5,7 @@ import { PLAY_ADMIN } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Pages of the administration on a phone, where the rail is hidden
+ * Administration pages on phone
  * @param {Object} props - Open page
  * @param {PlayAdminPage['key']} props.page - Page shown
  * @return {JSX.Element}

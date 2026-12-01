@@ -7,7 +7,7 @@ import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMentionMarksStore } from '@/core/store/mentionMarks'
 import type { NotificationTargetName } from '@/declarations/notifications/targets'
-import type { MentionMark } from '@/types/mentions'
+import type { MentionMark } from '@/types/people/mentions'
 
 export interface MentionMarksProps {
   target: NotificationTargetName
@@ -15,7 +15,7 @@ export interface MentionMarksProps {
 }
 
 /**
- * Take the mentions of the open record and hand them to its threads
+ * Mentions to open threads
  * @param {NotificationTargetName} target - Kind of record
  * @param {string} targetId - Record identifier
  * @return {null}
@@ -28,14 +28,14 @@ export const MentionMarks = ({ target, targetId }: MentionMarksProps) => {
   useEffect(() => {
     let isLive = true
 
-    // Opening the record is seeing what named the viewer
+    // Opening record shows the viewer's name
     apiPost<MentionMark[]>(API_ROUTES.mentionsRead, { target, targetId })
       .then((marks) => {
         if (!isLive || marks.length === 0) return
 
         receive(marks)
 
-        // The rail forgets its badge now that they are read
+        // Rail forgets badge once read
         router.refresh()
       })
       .catch(() => undefined)

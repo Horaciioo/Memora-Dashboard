@@ -1,5 +1,5 @@
 import { createRegistry } from '@/core/lib/registry'
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 export type ColorVisionMode =
   'NONE' | 'PROTANOPIA' | 'DEUTERANOPIA' | 'TRITANOPIA' | 'ACHROMATOPSIA'
@@ -9,7 +9,7 @@ export type ThemePreference = 'SYSTEM' | 'LIGHT' | 'DARK'
 export type FontScale = 'sm' | 'md' | 'lg'
 
 /**
- * Display preference carrying a compact caption beside its full label
+ * Compact caption beside label
  * @typedef {Object} PreferenceOption
  * @property {string} label - Full label
  * @property {string} short - Caption of the segmented control

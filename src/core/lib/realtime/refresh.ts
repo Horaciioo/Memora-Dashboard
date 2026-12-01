@@ -1,16 +1,16 @@
 import { startTransition } from 'react'
 
 import { coalesce } from '@/core/lib/realtime/coalesce'
-import { REALTIME_SETTINGS } from '@/declarations/system/realtime'
+import { REALTIME_SETTINGS } from '@/declarations/system/infrastructure/realtime'
 
 // Latest page read handed in
 let latest: () => void = () => undefined
 
-// First signal reads at once, a burst once more
+// First signal reads at once
 const refresher = coalesce(() => startTransition(latest), REALTIME_SETTINGS.refreshCoalesceMs)
 
 /**
- * Read the page again, signals close together merged into one read
+ * Read the page again
  * @param {() => void} refresh - Page read
  * @return {void}
  */

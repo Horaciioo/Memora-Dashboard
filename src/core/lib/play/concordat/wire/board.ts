@@ -18,33 +18,33 @@ import type {
   ConcordatMap,
   ConcordatSample,
   ConcordatState,
-} from '@/types/concordat'
-import { CONCORDAT_WEAPONS } from '@/utils/constants/concordat'
+} from '@/types/games/concordat'
+import { CONCORDAT_WEAPONS } from '@/utils/constants/games/concordat'
 import type {
   ConcordatPhaseName,
   ConcordatPowerName,
   ConcordatWeaponName,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 // Protocol version of a board
 export const BOARD_VERSION = 3
 
 /**
- * Nation as the board first shows it
+ * Nation as board first shows
  * @typedef {Object} ConcordatBoardPlayer
  */
 
 export interface ConcordatBoardPlayer extends ConcordatPlayerRow {
   accountId: string | null
   kind: ConcordatPowerName
-  // Country or tribe name, empty for a seat
+  // Country or tribe name
   name: string
-  // Packed RGB, zero for the palette
+  // Packed RGB
   color: number
 }
 
 /**
- * Full picture sent on arrival and on reconnection
+ * Full picture on arrival & reconnect
  * @typedef {Object} ConcordatBoard
  */
 
@@ -56,13 +56,13 @@ export interface ConcordatBoard {
   endTick: number
   pickEnd: number
   speed: number
-  // Weapons allowed, missing on an old board
+  // Weapons allowed
   weapons?: ConcordatWeaponName[]
-  // Nation of the reader, zero for a spectator
+  // Nation of the reader
   me: number
   // Base64 of the encoded map
   map: string
-  // Base64 of the run-length coded owner layer
+  // Base64 of owner layer run-length
   owner: string
   players: ConcordatBoardPlayer[]
   corps: ConcordatCorpsRow[]
@@ -70,7 +70,7 @@ export interface ConcordatBoard {
   systems: ConcordatSystemsRows
   // Offers of the reader only
   offers: ConcordatOfferRow[]
-  // Territory over time and every journal line, for the timeline
+  // Territory over time & every journal line
   history: ConcordatSample[]
   log: ConcordatEvent[]
 }
@@ -85,7 +85,7 @@ export const encodeOwner = (owner: Uint8Array): Uint8Array => {
   const bytes: number[] = []
   let run = 1
 
-  // One owner byte then its run length
+  // One owner byte then run length
   for (let tile = 1; tile <= owner.length; tile++) {
     if (tile < owner.length && owner[tile] === owner[tile - 1]) {
       run++
@@ -121,11 +121,11 @@ export const decodeOwner = (bytes: Uint8Array, length: number): Uint8Array => {
   return owner
 }
 
-// The map never changes, encode it once
+// The map never changes
 const mapTexts = new WeakMap<ConcordatMap, string>()
 
 /**
- * Parts of a board shared by every reader
+ * Board parts shared by readers
  * @param {ConcordatState} state - Game
  * @param {number} rev - Revision
  * @return {Omit<ConcordatBoard, 'me' | 'offers'>} - Shared part
@@ -170,10 +170,10 @@ export const sharedBoardOf = (
 }
 
 /**
- * Board of one reader from the shared part
+ * Board of reader from shared part
  * @param {ConcordatState} state - Game
  * @param {Omit<ConcordatBoard, 'me' | 'offers'>} shared - Shared part
- * @param {number} playerId - Nation of the reader, zero for a spectator
+ * @param {number} playerId - Nation of the reader
  * @return {ConcordatBoard} - Board
  */
 
@@ -184,7 +184,7 @@ export const boardFor = (
 ): ConcordatBoard => ({ ...shared, me: playerId, offers: offersFor(state, playerId) })
 
 /**
- * What a client keeps and redraws from
+ * What a client keeps & redraws from
  * @typedef {Object} ConcordatClientState
  */
 
@@ -207,11 +207,11 @@ export interface ConcordatClientState {
   history: ConcordatSample[]
   log: ConcordatEvent[]
   feed: ConcordatEvent[]
-  // Tiles changed since a screen last painted
+  // Tiles changed since screen painted
   touched: number[]
 }
 
-// Last map decoded, the map never changes so a new board of the same game reuses it
+// Last map decoded
 let lastMap: { text: string; map: ConcordatMap } | null = null
 
 const mapOf = (text: string): ConcordatMap => {
@@ -256,8 +256,8 @@ export const clientFromBoard = (board: ConcordatBoard): ConcordatClientState => 
 }
 
 /**
- * Apply a diff, a missed one asks for a new board
- * @param {ConcordatClientState} client - State, changed in place
+ * Apply a diff
+ * @param {ConcordatClientState} client - State
  * @param {ConcordatDiff} diff - Diff
  * @return {'ok' | 'gap'} - Outcome
  */
@@ -266,7 +266,7 @@ export const applyDiff = (client: ConcordatClientState, diff: ConcordatDiff): 'o
   if (diff.rev <= client.rev) return 'ok'
   if (diff.baseRev !== client.rev) return 'gap'
 
-  // Tiles, kept until a screen has painted them
+  // Tiles
   for (const run of diff.runs) {
     client.owner.fill(run.owner, run.start, run.start + run.length)
     for (let tile = run.start; tile < run.start + run.length; tile++) client.touched.push(tile)
@@ -290,8 +290,8 @@ export const applyDiff = (client: ConcordatClientState, diff: ConcordatDiff): 'o
 }
 
 /**
- * Tiles changed since the last call, handed to the screen once
- * @param {ConcordatClientState} client - State, emptied of its touched tiles
+ * Tiles changed since the last call
+ * @param {ConcordatClientState} client - State
  * @return {number[]} - Tiles
  */
 

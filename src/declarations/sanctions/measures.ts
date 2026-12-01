@@ -1,4 +1,4 @@
-import type { SanctionKindName, SanctionPanelName } from '@/utils/constants/moderation'
+import type { SanctionKindName, SanctionPanelName } from '@/utils/constants/live/moderation'
 
 /**
  * One measure of the graduated ladder
@@ -9,7 +9,7 @@ import type { SanctionKindName, SanctionPanelName } from '@/utils/constants/mode
  * @property {boolean} permanent - Never lifts on its own
  * @property {number} weight - Position on the severity scale
  * @property {string} accent - Tone driving the badge colour
- * @property {readonly SanctionPanelName[]} [panels] - Surfaces using it, all when absent
+ * @property {readonly SanctionPanelName[]} [panels] - Surfaces using it
  */
 
 export interface SanctionMeasureSeed {
@@ -291,7 +291,7 @@ export const measureSeed = (name: string): SanctionMeasureSeed | undefined =>
   MEASURE_INDEX.get(name)
 
 /**
- * Measures a surface lists in its legend
+ * Measures a surface lists in legend
  * @param {SanctionPanelName} panel - Surface
  * @return {SanctionMeasureSeed[]} - Measures by severity
  */

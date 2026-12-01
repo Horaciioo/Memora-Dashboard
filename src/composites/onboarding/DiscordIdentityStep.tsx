@@ -1,14 +1,14 @@
 'use client'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { ONBOARDING_DISCORD_COPY } from '@/declarations/onboarding/copy'
 import { INTEGRATION_ERRORS, type IntegrationErrorName } from '@/declarations/onboarding/failures'
 import { ONBOARDING_STYLES } from '@/declarations/ui/variants'
-import type { IntegrationClaimView } from '@/types/onboarding'
+import type { IntegrationClaimView } from '@/types/people/onboarding'
 
-// Heading and body of each refusal
+// Heading & body of each refusal
 const FAILURE_COPY: Record<IntegrationErrorName, { title: string; body: string }> = {
   [INTEGRATION_ERRORS.Refused]: {
     title: ONBOARDING_DISCORD_COPY.failureTitle,
@@ -33,7 +33,7 @@ export interface DiscordIdentityStepProps {
 }
 
 /**
- * Identity gate of the integration form — Discord itself proves the account is theirs
+ * Integration form identity gate
  * @param {string} token - Link token
  * @param {IntegrationClaimView | null} claim - Identity the server resolved
  * @param {IntegrationErrorName | null} failure - Why the last attempt was refused
@@ -58,7 +58,7 @@ export const DiscordIdentityStep = ({
     </div>
   )
 
-  // A refused round trip owes the person a reason and a way back in
+  // Refused round trip gives way back
   if (failure) {
     const reason = FAILURE_COPY[failure]
 

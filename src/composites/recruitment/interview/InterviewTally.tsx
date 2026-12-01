@@ -2,25 +2,25 @@
 
 import { useState } from 'react'
 
-import { tallyAppreciations } from '@/core/lib/recruitment/interviewTally'
+import { tallyAppreciations } from '@/core/lib/recruitment/interviews/interviewTally'
 import type { ResolvedQuestion } from '@/core/lib/recruitment/questionnaire'
 import { QUESTIONNAIRE_COPY } from '@/declarations/recruitment/questionnaireCopy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { INTERVIEW } from '@/declarations/ui/variants'
-import type { CommentView } from '@/types/comments'
-import type { AnswerState } from '@/types/recruitment'
+import type { CommentView } from '@/types/content/comments'
+import type { AnswerState } from '@/types/organisation/recruitment'
 import { cn } from '@/utils/classnames'
-import { AnswerAppreciations } from '@/utils/constants/recruitment'
-import type { AnswerAppreciationName } from '@/utils/constants/recruitment'
+import { AnswerAppreciations } from '@/utils/constants/organisation/recruitment'
+import type { AnswerAppreciationName } from '@/utils/constants/organisation/recruitment'
 
 export interface InterviewTallyProps {
   questions: ResolvedQuestion[]
   answers: Record<string, AnswerState>
-  // Remarks of the candidate, shown under their question
+  // Remarks of the candidate
   comments: CommentView[]
 }
 
-// Order, wording, glyph, colour and wash of each reaction
+// Order
 const GROUPS = [
   {
     appreciation: AnswerAppreciations.Like,
@@ -46,9 +46,9 @@ const GROUPS = [
 ] as const
 
 /**
- * Questions of the interview counted by reaction, each group unfolding in place
+ * Interview questions by reaction
  * @param {ResolvedQuestion[]} questions - Questions played
- * @param {Record<string, AnswerState>} answers - What was written, by key
+ * @param {Record<string, AnswerState>} answers - What was written
  * @param {CommentView[]} comments - Remarks of the candidate
  * @return {JSX.Element}
  */

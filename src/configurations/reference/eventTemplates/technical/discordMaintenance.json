@@ -1,0 +1,11 @@
+{
+  "name": "Maintenance Discord",
+  "kind": "EVENT",
+  "summary": "Serveur en travaux.",
+  "accent": "#9fa8b3",
+  "visibility": "ADMINS",
+  "defaultMinutes": 120,
+  "allDay": false,
+  "icon": "settings",
+  "category": "Technique"
+}

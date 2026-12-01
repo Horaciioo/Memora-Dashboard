@@ -6,10 +6,10 @@ import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
 
 const { cup, physics } = GOLF_SETTINGS
 
-// Where a ball stands toward the cup
+// Where ball stands toward cup
 export type GolfCupStage = 'none' | 'rim' | 'falling' | 'holed'
 
-// Opening of the pit, inside the funnel
+// Opening of the pit
 export const CUP_HOLE = cup.radius - cup.funnel
 
 /**
@@ -21,7 +21,7 @@ export const CUP_HOLE = cup.radius - cup.funnel
 export const fitsCup = (body: GolfBody): boolean => body.radius < CUP_HOLE
 
 /**
- * Hole the ball is over, the first one when none
+ * Hole the ball is over
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Ball
  * @return {GolfCup} - Hole
@@ -44,7 +44,7 @@ const cupDistance = (spot: GolfCup, body: GolfBody): number =>
   Math.hypot(body.x - spot.x, body.z - spot.z)
 
 /**
- * Pull of the funnel slope toward the centre
+ * Funnel slope pull toward centre
  * @param {GolfBody} body - Ball
  * @param {GolfCup} centre - Cup
  * @return {[number, number]} - Acceleration
@@ -62,7 +62,7 @@ export const funnelPull = (body: GolfBody, { x: cupX, z: cupZ }: GolfCup): [numb
 }
 
 /**
- * Rolling ball on the funnel, dropping once over the opening
+ * Rolling ball on the funnel
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Ball
  * @return {void}
@@ -84,7 +84,7 @@ export const rollCup = (world: GolfWorld, body: GolfBody): void => {
   }
   body.cupIndex = near
 
-  // Down the slope, flat over the pit for a ball too big
+  // Down the slope
   const depth = Math.min(1, (cup.radius - distance) / cup.funnel) * cup.drop
   body.y = spot.floor - depth
   body.cupStage = distance >= CUP_HOLE ? 'rim' : 'none'
@@ -94,7 +94,7 @@ export const rollCup = (world: GolfWorld, body: GolfBody): void => {
 }
 
 /**
- * Falling ball in the pit: the far wall bounces it, a high one lips out
+ * Falling ball in pit bounces
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Ball
  * @param {number} dt - Seconds
@@ -108,7 +108,7 @@ export const fallCup = (world: GolfWorld, body: GolfBody, dt: number): void => {
   body.vy -= physics.fall * dt
   body.y += body.vy * dt
 
-  // Bottom reached, holed here
+  // Bottom reached
   if (body.y <= spot.floor - cup.depth) {
     body.y = spot.floor - cup.depth
     body.cupStage = 'holed'
@@ -127,7 +127,7 @@ export const fallCup = (world: GolfWorld, body: GolfBody, dt: number): void => {
   const nx = dx / distance
   const nz = dz / distance
   const outward = body.vx * nx + body.vz * nz
-  // Only the far side, moving out
+  // Only the far side
   if (outward <= 0) return
   if (body.y > neck - body.radius * cup.lipHold) return lipOut(world, body)
   body.x = cupX + nx * reach
@@ -137,7 +137,7 @@ export const fallCup = (world: GolfWorld, body: GolfBody, dt: number): void => {
 }
 
 /**
- * Ball too high still, it rides over the lip
+ * Ball too high still
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Ball
  * @return {void}

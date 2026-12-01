@@ -55,9 +55,9 @@ export const HELIX_PATHS = {
   subscriptions: '/eventsub/subscriptions',
 } as const
 
-// Held by the channel owner to run polls
+// Held by channel owner for polls
 export const TWITCH_POLL_SCOPE = 'channel:manage:polls'
-// Held by the channel owner to run predictions
+// Held by channel owner for predictions
 export const TWITCH_PREDICTION_SCOPE = 'channel:manage:predictions'
 
 /**
@@ -86,7 +86,7 @@ export const TWITCH_SCOPES: readonly string[] = [
 ]
 
 /**
- * Whose identifier a subscription condition carries next to the channel
+ * Subscription identifier by channel
  * @typedef {'user' | 'moderator' | 'none'} ConditionHolder
  */
 
@@ -128,7 +128,7 @@ export const TWITCH_SUBSCRIPTIONS: readonly TwitchSubscription[] = [
   { type: 'stream.offline', version: '1', holder: 'none' },
 ]
 
-// Revocations that mean the watching seat lost its rights
+// Revocations remove watching rights
 export const TWITCH_SEAT_REVOCATIONS: readonly string[] = [
   'authorization_revoked',
   'moderator_removed',
@@ -143,7 +143,7 @@ export const TWITCH_SEAT_REVOCATIONS: readonly string[] = [
 export const TWITCH_LIMITS = {
   // Channels read in one streams call
   streamsBatch: 100,
-  // Seconds left to subscribe once the welcome arrived
+  // Subscribe seconds after welcome
   subscribeWindowSeconds: 10,
   // Longest timeout Twitch accepts
   maxTimeoutSeconds: 1209600,
@@ -153,7 +153,7 @@ export const TWITCH_LIMITS = {
   maxReasonLength: 500,
   // Chatters fetched per page
   chattersPage: 1000,
-  // Longest follow age asked of a chatter, in minutes
+  // Longest chatter follow age
   maxFollowMinutes: 129_600,
   // Pin length window
   minPinSeconds: 30,
@@ -186,7 +186,7 @@ export const TWITCH_CREDENTIALS: TwitchCredentials = {
 }
 
 /**
- * Whether the Twitch link can be offered
+ * Twitch link offer check
  * @return {boolean} - Configured
  */
 

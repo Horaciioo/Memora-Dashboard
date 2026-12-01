@@ -5,7 +5,7 @@ import type {
   FeatureModeName,
   FeatureSection,
 } from '@/declarations/features'
-import type { FeatureRow } from '@/types/features'
+import type { FeatureRow } from '@/types/content/features'
 
 /**
  * Console filter
@@ -15,7 +15,7 @@ import type { FeatureRow } from '@/types/features'
 export type FeatureFilter = 'all' | FeatureModeName
 
 /**
- * A feature or anything under it matches the search and the filter
+ * Feature matches search & filter
  * @param {string} key - Feature key
  * @param {ReadonlyMap<string, FeatureRow>} rows - Rows by key
  * @param {string} term - Lowercased search term
@@ -40,7 +40,7 @@ export const showsFeature = (
   })
 
 /**
- * A feature has a child whose position is not the default
+ * Feature child not default position
  * @param {string} key - Feature key
  * @param {ReadonlyMap<string, FeatureRow>} rows - Rows by key
  * @return {boolean} - Holds a switch away from default
@@ -52,7 +52,7 @@ export const holdsSwitch = (key: string, rows: ReadonlyMap<string, FeatureRow>):
   )
 
 /**
- * A section holds a switch away from default
+ * Section holds switch away from default
  * @param {FeatureSection} section - Section
  * @param {ReadonlyMap<string, FeatureRow>} rows - Rows by key
  * @return {boolean} - Holds one
@@ -67,7 +67,7 @@ export const sectionHoldsSwitch = (
   )
 
 /**
- * Siblings split by family, in reading order
+ * Siblings split by family
  * @param {FeatureDefinition[]} features - Siblings
  * @return {{ group: FeatureGroup | null, features: FeatureDefinition[] }[]} - Families
  */

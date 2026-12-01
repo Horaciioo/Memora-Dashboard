@@ -2,7 +2,7 @@ import { slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Le Moulin: a great bar turning across the lane, a fan on each side bringing the ball back to the middle
+ * Le Moulin turning bar
  * @return {GolfHoleLayout} - Hole
  */
 

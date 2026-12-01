@@ -1,19 +1,19 @@
 /**
- * Screen-print poster of Bomb Party: hub banner and game card
+ * Bomb Party screen-print poster
  * @type {object}
  */
 
 export const BOMB_PRINT = {
   // Wedge ink strength
   rayOpacity: 0.09,
-  // Orange plate offset, share of the radius
+  // Orange plate offset
   register: 0.035,
   banner: {
     bomb: { x: 1270, y: 650, r: 230 },
     rays: 36,
-    // Cord from the cap to its loose end across the top
+    // Cord from cap to loose end
     fuse: 'M1335 418C1390 330 1340 230 1200 196S900 150 760 178S470 250 330 150S120 90 60 130',
-    // One lit fuse, shake, blast, new bomb, in seconds
+    // One lit fuse
     cycle: 18,
     stamps: [
       { x: 230, y: 250, angle: -9, size: 120, text: 'QU' },
@@ -30,7 +30,7 @@ export const BOMB_PRINT = {
     spark: { x: 336, y: 128 },
     stamp: { x: 128, y: 112, angle: -10, size: 64, text: 'BOUM' },
   },
-  // Wide tile of the launcher, the title sits bottom left
+  // Wide tile of the launcher
   tile: {
     size: { width: 640, height: 320 },
     bomb: { x: 470, y: 200, r: 106 },

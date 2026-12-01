@@ -4,11 +4,11 @@ import { prisma } from '@/core/lib/db'
 import { logger } from '@/core/lib/logger'
 import { defaultState } from '@/core/services/work/shared'
 import { SYSTEM_TASK_KINDS } from '@/declarations/personal/groups'
-import type { HomeTask } from '@/types/personal'
-import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/workflow'
+import type { HomeTask } from '@/types/people/personal'
+import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/organisation/workflow'
 
 /**
- * Identifier a mirrored task is stored under
+ * Identifier of mirrored task
  * @param {string} accountId - Owner
  * @param {string} key - Key of the home task
  * @return {string} - Unique system key
@@ -17,11 +17,10 @@ import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/workflow'
 const systemKeyOf = (accountId: string, key: string): string => `${accountId}:${key}`
 
 /**
- * Open, refresh and close the tasks the timeline asks of a member, with no gesture from anyone.
- * The ones ticked done by hand are returned so the home leaves them out
+ * Open
  * @param {string} accountId - Owner
  * @param {HomeTask[]} tasks - What the timeline asks right now
- * @return {Promise<Set<string>>} - Keys of the home tasks already done
+ * @return {Promise<Set<string>>} - Keys of home tasks done
  */
 
 export const syncSystemTasks = async (
@@ -86,7 +85,7 @@ export const syncSystemTasks = async (
       }
     }
 
-    // Closed once the timeline no longer asks for it
+    // Closed once timeline stops asking
     const closing = stored.filter(
       (row) =>
         row.systemKey && !currentKeys.has(row.systemKey) && row.state?.phase !== WorkflowPhases.Done
@@ -98,7 +97,7 @@ export const syncSystemTasks = async (
       })
     }
   } catch (error) {
-    // The home keeps working from the timeline alone
+    // Home works from timeline alone
     logger.error('[system-tasks]', error)
   }
 
@@ -106,8 +105,8 @@ export const syncSystemTasks = async (
 }
 
 /**
- * Close at once the open tasks carrying a fragment in their key, the owner kept aside stays open
- * @param {string} fragment - Part of the system key shared by the tasks
+ * Close open tasks with fragment key
+ * @param {string} fragment - System key part for tasks
  * @param {string | null} [keepAccountId] - Owner whose task stays open
  * @return {Promise<void>} - Closed
  */
@@ -132,7 +131,7 @@ export const closeSystemTasks = async (
       data: { stateId: doneState.id },
     })
   } catch (error) {
-    // The next read of the home closes it anyway
+    // Next home read closes it anyway
     logger.error('[system-tasks]', error)
   }
 }

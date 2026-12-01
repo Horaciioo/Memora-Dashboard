@@ -1,8 +1,8 @@
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
-import { COURSE_PANEL } from '@/declarations/ui/variants/courses/course'
+import { COURSE_PANEL } from '@/declarations/ui/variants/courses/course/player'
 
 /**
- * Case where the learner weighs the panel against the person
+ * Learner weighs panel against person
  * @type {Record<string, string>}
  */
 
@@ -10,7 +10,7 @@ export const COURSE_JUDGEMENT = {
   flow: 'flex flex-col gap-10',
   stage:
     'grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1fr)] lg:items-start',
-  // Arrives one after the other once the scene is played
+  // Items arrive in turn
   enter:
     'transition-[opacity,translate] duration-[var(--motion-duration-celebrate)] ease-[var(--motion-ease-spring)] [transition-delay:var(--delay)]',
   hidden: 'pointer-events-none translate-y-8 opacity-0',
@@ -43,7 +43,7 @@ export const COURSE_JUDGEMENT = {
   entryIcon: 'mt-0.5 size-5 shrink-0 text-[var(--color-caution)]',
   entryTitle: 'font-bold',
   entryMeta: 'text-xs text-[var(--color-ink-subtle)]',
-  // The panel of the level in force
+  // Panel of level in force
   panel: `flex flex-col gap-5 ${COURSE_PANEL} p-5`,
   panelHead: `flex items-center gap-2 ${PROPERTY_LABEL}`,
   panelHeadIcon: 'size-5 text-[var(--color-ink-accent)]',
@@ -51,7 +51,7 @@ export const COURSE_JUDGEMENT = {
   levelName: 'text-3xl font-bold tracking-tight',
   offense: 'text-lg font-bold tracking-tight',
   recommended: 'text-xs font-bold tracking-wide text-[var(--color-danger)] uppercase',
-  // Question, doubt and judgement
+  // Question
   decision: `flex flex-col gap-5 ${COURSE_PANEL} mx-auto w-full max-w-4xl p-6 sm:p-8`,
   decisionTitle: 'text-2xl font-bold tracking-tight',
   decisionText: 'text-lg leading-relaxed',

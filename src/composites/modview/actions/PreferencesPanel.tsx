@@ -5,7 +5,7 @@ import { Fragment } from 'react'
 import { Toggle } from '@/components/elements/forms/inputs/Toggle'
 import { SelectMenu } from '@/components/elements/forms/selects/SelectMenu'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
-import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actionCopy'
+import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actions/actionCopy'
 import { MODVIEW_COPY, MODVIEW_USER_COPY } from '@/declarations/modview/copy'
 import {
   CHAT_OPTIONS,
@@ -15,7 +15,7 @@ import {
   TOOLS_POSITIONS,
 } from '@/declarations/modview/registries'
 import { MODVIEW_SETTINGS } from '@/declarations/ui/variants'
-import type { ModPreferences } from '@/types/modview'
+import type { ModPreferences } from '@/types/live/preferences'
 
 // Options of a choice menu
 const optionsOf = (registry: {
@@ -30,14 +30,14 @@ const SIZE_OPTIONS = optionsOf(TEXT_SIZES)
 const DENSITY_OPTIONS = optionsOf(DENSITIES)
 
 /**
- * Display choices of the chat, tried live until saved
+ * Display choices of the chat
  * @return {JSX.Element}
  */
 
 export const PreferencesPanel = () => {
   const { preferences, preview } = useModPreferences()
 
-  // A choice menu sits at the end of its row
+  // Choice menu at row end
   const choice = (
     label: string,
     options: { value: string; label: string }[],

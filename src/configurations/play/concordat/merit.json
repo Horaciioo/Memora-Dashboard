@@ -1,0 +1,17 @@
+{
+  "zones": {
+    "market": 0,
+    "barracks": 1,
+    "port": 1,
+    "silo": 6,
+    "post": 0,
+    "sam": 2,
+    "airbase": 4,
+    "battery": 3,
+    "factory": 1,
+    "mirv": 18
+  },
+  "warship": 3,
+  "heavy": 12,
+  "tech": [0, 3, 6]
+}

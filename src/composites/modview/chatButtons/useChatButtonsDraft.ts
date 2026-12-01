@@ -3,9 +3,9 @@
 import { useState } from 'react'
 
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
-import { moveById } from '@/core/lib/modview/order'
-import { CHAT_BUTTON_LIMITS } from '@/declarations/modview/chatButtons'
-import type { ModChatButton } from '@/types/modview'
+import { moveById } from '@/core/lib/modview/view/order'
+import { CHAT_BUTTON_LIMITS } from '@/declarations/modview/settings/chatButtons'
+import type { ModChatButton } from '@/types/live/preferences'
 
 export type ChatButtonList = 'chatButtons' | 'channelChatButtons'
 
@@ -20,9 +20,9 @@ const newButton = (): ModChatButton => ({
 })
 
 /**
- * Draft of one list, shown live above the chat until saved
+ * Draft of one list
  * @param {ChatButtonList} list - Preference name
- * @return {Object} - Draft and gestures
+ * @return {Object} - Draft & gestures
  */
 
 export const useChatButtonsDraft = (list: ChatButtonList) => {

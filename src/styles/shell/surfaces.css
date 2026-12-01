@@ -1,4 +1,4 @@
-/* Light glass, floating surfaces only */
+/* Light glass on floating surfaces */
 .glass-panel {
   background: var(--glass-fill);
   -webkit-backdrop-filter: blur(var(--glass-blur));
@@ -7,7 +7,7 @@
   box-shadow: var(--glass-shadow);
 }
 
-/* Frosted soft grey over a blurred backdrop, the navbar and Play floats */
+/* Frosted grey over blur */
 .mist {
   background: var(--mist-fill);
   -webkit-backdrop-filter: blur(var(--mist-blur)) saturate(var(--mist-saturate));
@@ -16,7 +16,7 @@
   box-shadow: var(--mist-shadow);
 }
 
-/* Phone dock, clear glass: the page shows through, blurred and richer in colour */
+/* Phone dock clear glass */
 .dock-glass {
   background: color-mix(in srgb, var(--color-surface-raised) 66%, transparent);
   -webkit-backdrop-filter: blur(36px) saturate(2);
@@ -43,7 +43,7 @@
   }
 }
 
-/* Thick inZOI glass over the sunset halos, in a layer so a hover or tint still wins */
+/* Thick glass over sunset halos */
 @layer components {
   .card-surface,
   .glass-thick {
@@ -55,14 +55,14 @@
   }
 }
 
-/* Card utilities resolve to the lit rim and glass shadow, the content inside keeps the page ones */
+/* Card utilities take lit rim */
 .card-surface {
   --color-border: var(--glass-thick-line);
   --shadow-sm: var(--glass-thick-shadow);
   --shadow-md: var(--glass-thick-shadow), var(--shadow-lg);
 }
 
-/* Same glass turned red, a taken back access */
+/* Red glass for revoked access */
 .card-danger {
   background:
     linear-gradient(
@@ -89,7 +89,7 @@
   }
 }
 
-/* GTA VI dusk seen through thick glass: creation buttons, highlighted boxes */
+/* GTA VI dusk glass buttons */
 .glass-sunset {
   background:
     linear-gradient(150deg, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0) 60%),
@@ -109,7 +109,7 @@
     var(--shadow-sunset);
 }
 
-/* Polish sweep, a soft glint crossing the box on hover */
+/* Polish sweep glint on hover */
 .sunset-polish {
   position: relative;
   overflow: hidden;
@@ -154,7 +154,7 @@
   }
 }
 
-/* Urgent talk: the sunset turns red and the bubble becomes red glass */
+/* Urgent talk sunset turns red */
 .dock-alert {
   --color-sunset-dusk: var(--color-danger);
   --color-sunset-pink: var(--color-danger);
@@ -173,7 +173,7 @@
   border-color: color-mix(in srgb, var(--color-danger) 42%, transparent);
 }
 
-/* Memora speech bubble, its tail pointing at the button */
+/* Memora bubble tail points at button */
 .speech-bubble {
   background: var(--color-surface-raised);
   border: 1px solid var(--color-border);
@@ -204,7 +204,7 @@
   transform: rotate(45deg);
 }
 
-/* Left-pointing tail of a box, sliding along its edge */
+/* Left pointing box tail */
 .bubble-tail {
   position: absolute;
   left: 0;
@@ -235,7 +235,7 @@
   background: var(--color-surface);
 }
 
-/* Soft green and rose glow in the corners of a hero card */
+/* Soft green & rose hero corners */
 .card-glow {
   position: relative;
   isolation: isolate;
@@ -253,7 +253,7 @@
   pointer-events: none;
 }
 
-/* Thick glass strip, for the tab bars */
+/* Thick glass strip for tabs */
 .glass-soft {
   background: var(--glass-thick-fill);
   -webkit-backdrop-filter: blur(var(--glass-thick-blur)) saturate(var(--glass-thick-saturate));
@@ -262,7 +262,7 @@
   box-shadow: var(--glass-thick-shadow);
 }
 
-/* Lit glass pill under the open tab */
+/* Lit glass pill under tab */
 .glass-pill {
   background: var(--glass-pill-fill);
   -webkit-backdrop-filter: blur(16px) saturate(1.6);
@@ -279,12 +279,12 @@
   }
 }
 
-/* Box with a stepped bite out of its bottom right corner */
+/* Box with stepped bottom right bite */
 .notch-bite {
   clip-path: polygon(0 0, 100% 0, 100% 52%, 62% 52%, 62% 100%, 0 100%);
 }
 
-/* Apple liquid glass: clear body, bright rim, specular edges */
+/* Liquid glass bright rim */
 .glass-strong {
   background: linear-gradient(135deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04));
   -webkit-backdrop-filter: blur(12px) saturate(1.9) brightness(1.04);
@@ -295,4 +295,45 @@
     inset -1px -1px 0 rgb(255 255 255 / 0.1),
     0 10px 30px -8px rgb(0 0 0 / 0.22),
     0 2px 6px rgb(0 0 0 / 0.08);
+}
+
+/* Nested box rows with hairline */
+.nest-rows > :not(p, span) + * {
+  position: relative;
+}
+
+.nest-rows > :not(p, span) + *::before {
+  content: '';
+  position: absolute;
+  top: -1.5px;
+  inset-inline: var(--space-3);
+  height: 1px;
+  background: color-mix(in srgb, var(--color-ink) 10%, transparent);
+  pointer-events: none;
+}
+
+/* One highlight per list */
+.glide-host {
+  position: relative;
+  isolation: isolate;
+}
+
+.glide-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-ink) 9%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--motion-duration-glide-row) var(--motion-ease-settle),
+    width var(--motion-duration-glide-row) var(--motion-ease-settle),
+    height var(--motion-duration-glide-row) var(--motion-ease-settle),
+    opacity var(--motion-duration-exit-fast) linear;
+}
+
+.glide-highlight[data-danger] {
+  background: color-mix(in srgb, var(--color-danger) 14%, transparent);
 }

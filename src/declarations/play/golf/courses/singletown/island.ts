@@ -2,7 +2,7 @@ import { boosted, slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * L'Ile: two launch lanes at a right angle to each other over a ring of void, the hole on a rimmed island
+ * L'Ile two lanes round ring
  * @return {GolfHoleLayout} - Hole
  */
 

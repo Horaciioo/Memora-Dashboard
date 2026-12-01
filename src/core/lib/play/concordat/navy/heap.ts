@@ -12,7 +12,7 @@ export interface TileHeap {
  * Add a tile
  * @param {TileHeap} heap - Heap
  * @param {number} tile - Tile
- * @param {number} score - Priority, lowest first
+ * @param {number} score - Priority
  * @return {void}
  */
 
@@ -36,7 +36,7 @@ export const pushTile = (heap: TileHeap, tile: number, score: number): void => {
 
 /**
  * Take the lowest score
- * @param {TileHeap} heap - Heap, not empty
+ * @param {TileHeap} heap - Heap
  * @return {number} - Tile
  */
 

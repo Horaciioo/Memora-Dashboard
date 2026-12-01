@@ -1,8 +1,8 @@
-import type { IconName } from '@/declarations/ui/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { GOLF_SETUP_COPY } from '@/declarations/play/golf/copy'
 
 /**
- * Tabs of the new golf game drawer, in order
+ * Golf drawer tabs
  * @type {{ value: string, label: string, icon: IconName }[]}
  */
 

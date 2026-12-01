@@ -2,7 +2,7 @@ import { boosted, slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Les Deux voies et le carré: a bare narrow lane straight at the hole, a safe lane with a plate
+ * Les Deux voies narrow lane
  * @return {GolfHoleLayout} - Hole
  */
 

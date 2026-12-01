@@ -3,7 +3,7 @@ import type { NexusGameCapability } from '@/declarations/nexus/inventory/games'
 export type Row = Record<string, unknown>
 
 /**
- * What the console can read and do on one game
+ * What console reads on game
  * @typedef {Object} GameAdapter
  * @property {NexusGameCapability[]} capabilities - Powers with a handler
  * @property {(sessionId: string, reveal: boolean) => Promise<Row>} state - Server side state
@@ -24,7 +24,7 @@ export interface GameAdapter {
 export const COMMON_CAPABILITIES: NexusGameCapability[] = ['pause', 'resume', 'kick', 'setScore']
 
 /**
- * Drop hidden keys of rows unless asked
+ * Drop hidden row keys unless asked
  * @param {Row[]} rows - Rows read
  * @param {string[]} hidden - Keys only a reveal shows
  * @param {boolean} reveal - Show them

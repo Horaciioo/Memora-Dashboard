@@ -1,18 +1,18 @@
 import AppLink from '@/components/elements/navigation/AppLink'
-import { PlayRecords } from '@/composites/play/member/stats/PlayRecords'
-import { PlayTopGames } from '@/composites/play/member/stats/PlayTopGames'
-import { PlayFold } from '@/composites/play/mobile/PlayFold'
-import { PlayHistory } from '@/composites/play/mobile/PlayHistory'
+import { PlayRecords } from '@/composites/play/member/stats/career/PlayRecords'
+import { PlayTopGames } from '@/composites/play/member/stats/levels/PlayTopGames'
+import { PlayFold } from '@/composites/play/mobile/game/PlayFold'
+import { PlayHistory } from '@/composites/play/mobile/history/PlayHistory'
 import { ROUTES } from '@/declarations/navigation'
 import { PLAY_PROFILE_COPY } from '@/declarations/play'
 import { PLAY_PROFILE } from '@/declarations/ui/variants'
-import type { PlaySheetView } from '@/types/play'
+import type { PlaySheetView } from '@/types/games/play/profile'
 
 /**
- * Most played games, records and last games of a player
+ * Most played games
  * @param {Object} props - Sheet
  * @param {PlaySheetView} props.sheet - Player sheet
- * @param {string} [props.playerId] - Another player, none for the viewer
+ * @param {string} [props.playerId] - Another player
  * @return {JSX.Element}
  */
 

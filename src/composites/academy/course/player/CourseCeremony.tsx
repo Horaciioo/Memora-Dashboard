@@ -22,7 +22,7 @@ export interface CourseCeremonyProps {
 }
 
 /**
- * Course done: congratulation, the stamp slams with confetti, then flies onto its card
+ * Course done stamp & confetti
  * @param {string} courseId - Course celebrated
  * @param {() => void} onDone - Ceremony over
  * @return {JSX.Element | null}

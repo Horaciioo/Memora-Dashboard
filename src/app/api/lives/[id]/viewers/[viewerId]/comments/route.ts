@@ -3,8 +3,8 @@ import {
   VIEWER_COMMENT_FIELDS,
   addViewerComment,
   viewerComments,
-} from '@/core/services/lives/ViewerCommentService'
-import { Permissions } from '@/utils/constants/permissions'
+} from '@/core/services/lives/modview/ViewerCommentService'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.LiveRead,

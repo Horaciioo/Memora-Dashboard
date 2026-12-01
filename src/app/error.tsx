@@ -1,9 +1,9 @@
 'use client'
 
-import { ErrorBoundaryScreen } from '@/components/structures/page/ErrorBoundaryScreen'
+import { ErrorBoundaryScreen } from '@/components/structures/page/states/ErrorBoundaryScreen'
 
 /**
- * Fallback of any route without a closer boundary
+ * Fallback of any route
  * @param {Object} props - Boundary props
  * @param {Error & { digest?: string }} props.error - Caught exception
  * @param {() => void} props.retry - Re-renders the failed segment

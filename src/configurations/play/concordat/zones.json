@@ -1,0 +1,22 @@
+{
+  "fallout": {
+    "cut": 0.8,
+    "blocksBuilding": 1,
+    "blocksSea": 0
+  },
+  "quake": {
+    "cut": 0.5,
+    "blocksBuilding": 0,
+    "blocksSea": 0
+  },
+  "flood": {
+    "cut": 0.6,
+    "blocksBuilding": 0,
+    "blocksSea": 0
+  },
+  "storm": {
+    "cut": 0.3,
+    "blocksBuilding": 0,
+    "blocksSea": 1
+  }
+}

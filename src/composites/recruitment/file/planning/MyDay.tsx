@@ -1,12 +1,12 @@
 'use client'
 
-import { Avatar, AvatarStack } from '@/components/elements/display/Avatar'
+import { Avatar, AvatarStack } from '@/components/elements/display/avatars/Avatar'
 import { Section } from '@/components/structures/page/Section'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
 import { PAST_INTERVIEW_OUTCOMES } from '@/declarations/reference/fixed'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import { MY_DAY } from '@/declarations/ui/variants'
-import type { CandidateView } from '@/types/recruitment'
+import type { CandidateView } from '@/types/organisation/recruitment'
 import { cn } from '@/utils/classnames'
 import { formatClock } from '@/utils/format/time/dates'
 import { formatDayKey } from '@/utils/format/time/days'
@@ -18,7 +18,7 @@ export interface MyDayProps {
 
 /**
  * Interviews of today in time order
- * @param {MyDayProps} props - Interviews and server time
+ * @param {MyDayProps} props - Interviews & server time
  * @return {JSX.Element}
  */
 

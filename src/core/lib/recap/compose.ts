@@ -3,7 +3,7 @@ import { CHAPTER_OF_TARGET, SECTION_OF_TARGET } from '@/declarations/recap/chapt
 import type { RecapChapterName, RecapSectionName } from '@/declarations/recap/chapters'
 import { RECAP_TIER_ORDER, tierOfKind } from '@/declarations/recap/tiers'
 import type { RecapTierName } from '@/declarations/recap/tiers'
-import type { RecapBeat, RecapDraft, RecapPerson, RecapThread } from '@/types/recap'
+import type { RecapBeat, RecapDraft, RecapPerson, RecapThread } from '@/types/organisation/recap'
 import { formatDayKey } from '@/utils/format/time/days'
 
 /**
@@ -22,21 +22,21 @@ export interface ComposeLimits {
 
 const tierRank = (tier: RecapTierName): number => RECAP_TIER_ORDER.indexOf(tier)
 
-// What a draft weighs, an alert by its notification kind
+// What a draft weighs
 const tierOf = (draft: RecapDraft): RecapTierName =>
   draft.alert ? tierOfKind(draft.alert) : RECAP_BEATS[draft.beat].tier
 
-// Records share a thread, a draft with no record stands alone
+// Records share a thread
 const threadKeyOf = (draft: RecapDraft): string => {
   if (!draft.target) return `${draft.beat}:${draft.alert ?? ''}`
 
-  // A line that stands alone keeps a thread of its own
+  // Standalone line keeps own thread
   const alone = RECAP_BEATS[draft.beat].alone ? `:${draft.beat}` : ''
 
   return `${draft.target}:${draft.targetId ?? ''}${alone}`
 }
 
-// An edit made by the very hand that just asked something says nothing more
+// Own edit says nothing more
 const isEchoOfAsk = (draft: RecapDraft, thread: RecapDraft[]): boolean =>
   draft.beat === 'edited' &&
   thread.some(
@@ -47,7 +47,7 @@ const isEchoOfAsk = (draft: RecapDraft, thread: RecapDraft[]): boolean =>
   )
 
 /**
- * Dress one draft with the portraits of who acted
+ * Draft portraits of who acted
  * @param {RecapDraft} draft - Draft
  * @param {Map<string, RecapPerson>} directory - Members by identifier
  * @param {number} shown - Portraits kept
@@ -74,11 +74,11 @@ const toBeat = (
 }
 
 /**
- * Fold drafts into threads, one per record, the ones that ask for something first
+ * Fold drafts into threads
  * @param {RecapDraft[]} drafts - Movements from every source
  * @param {Map<string, RecapPerson>} directory - Members by identifier
  * @param {ComposeLimits} limits - What to keep
- * @return {RecapThread[]} - Threads, heaviest then newest first
+ * @return {RecapThread[]} - Threads
  */
 
 export const composeThreads = (
@@ -112,7 +112,7 @@ export const composeThreads = (
 }
 
 /**
- * Chapter of Memora a thread is told in
+ * Chapter Memora thread is told in
  * @param {RecapThread} thread - Thread
  * @return {RecapChapterName} - Chapter
  */
@@ -121,10 +121,10 @@ const chapterOf = (thread: RecapThread): RecapChapterName =>
   thread.target ? CHAPTER_OF_TARGET[thread.target] : 'around'
 
 /**
- * Lines of a chapter told under one small title
+ * Chapter lines under small title
  * @typedef {Object} RecapGroup
- * @property {string | null} day - Day key when the chapter spans several days
- * @property {RecapSectionName | null} section - Part of the chapter, null for the plain lines
+ * @property {string | null} day - Day key when chapter spans days
+ * @property {RecapSectionName | null} section - Part of the chapter
  * @property {RecapThread[]} threads - Lines
  */
 
@@ -138,7 +138,7 @@ export interface RecapGroup {
  * One chapter of the recap
  * @typedef {Object} RecapChapter
  * @property {RecapChapterName} chapter - Place of Memora it speaks about
- * @property {RecapGroup[]} groups - Lines, by section
+ * @property {RecapGroup[]} groups - Lines
  * @property {number} hidden - Threads folded away
  */
 
@@ -148,17 +148,17 @@ export interface RecapChapter {
   hidden: number
 }
 
-// Part of its chapter a thread is told in, its first beat deciding before its record
+// Chapter part thread is told in
 const sectionOf = (thread: RecapThread): RecapSectionName | null =>
   RECAP_BEATS[thread.beats[0].beat].section ??
   (thread.target ? (SECTION_OF_TARGET[thread.target] ?? null) : null)
 
-// Day a thread is told under, the one its line shows
+// Day a thread is told under
 const dayOf = (thread: RecapThread): string => formatDayKey(thread.beats[0].at)
 
 /**
- * Threads told chapter by chapter, the chapter holding the heaviest and newest thread first
- * @param {RecapThread[]} threads - Threads, heaviest then newest first
+ * Threads told chapter by chapter
+ * @param {RecapThread[]} threads - Threads
  * @param {number} lines - Threads a chapter shows
  * @return {RecapChapter[]} - Chapters
  */
@@ -168,7 +168,7 @@ export const chaptersOf = (threads: RecapThread[], lines: number): RecapChapter[
     const kept = group.slice(0, lines)
     const days = Map.groupBy(kept, dayOf)
 
-    // Several days split the chapter by day, newest first, one day keeps its sections
+    // Several days split chapter by day
     const groups: RecapGroup[] =
       days.size > 1
         ? [...days]

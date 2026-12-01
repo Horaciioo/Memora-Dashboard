@@ -7,21 +7,21 @@ import { hullOf, NavalPieces } from '@/declarations/play/naval/fleets'
 import type { NavalHull } from '@/declarations/play/naval/fleets'
 import type { NavalSkin } from '@/declarations/play/naval/skins'
 
-// Gap left at each end, in squares
+// Gap left at each end
 const END_GAP = 0.06
 // Outline width in squares
 const LINE = 0.035
-// Squares of a livery or side band
+// Squares of livery band
 const BAND = 0.12
 // Side band from the stern
 const SIDE_BAND_AT = 0.1
-// Hull share seen above water on a submarine
+// Hull share above water on submarine
 const SUBMERGED_ALPHA = 0.5
 
 type Pen = CanvasRenderingContext2D
 
 /**
- * Rim and deck shaded across the beam
+ * Rim & deck shaded across the beam
  * @param {Pen} ctx - Pen
  * @param {Path2D} path - Shape
  * @param {string[]} colours - Lit then shaded
@@ -38,7 +38,7 @@ const shade = (ctx: Pen, path: Path2D, [lit, shaded]: string[], half: number): v
 }
 
 /**
- * Livery stripes and the side band
+ * Livery stripes & the side band
  * @param {Pen} ctx - Pen
  * @param {NavalSkin} skin - Skin
  * @param {NavalHull} hull - Class
@@ -55,11 +55,11 @@ const paintBands = (ctx: Pen, skin: NavalSkin, hull: NavalHull, length: number):
 }
 
 /**
- * Hull body: rim, bands, deck
+ * Hull body rim & deck
  * @param {Pen} ctx - Pen
  * @param {NavalSkin} skin - Skin
  * @param {NavalHull} hull - Class
- * @param {number[]} size - Length and outline width
+ * @param {number[]} size - Length & outline width
  * @return {void}
  */
 
@@ -67,7 +67,7 @@ const paintBody = (ctx: Pen, skin: NavalSkin, hull: NavalHull, [length, line]: n
   const half = hull.beam / 2
   const { rim, deck } = hullPathsOf(hull, length)
 
-  // Rim and its bands
+  // Rim & its bands
   shade(ctx, rim, [skin.rim, skin.rimDark], half)
   ctx.save()
   ctx.clip(rim)
@@ -77,7 +77,7 @@ const paintBody = (ctx: Pen, skin: NavalSkin, hull: NavalHull, [length, line]: n
   ctx.lineWidth = line
   ctx.stroke(rim)
 
-  // Deck and its texture
+  // Deck & its texture
   shade(ctx, deck, [skin.deck, skin.deckDark], half)
   ctx.save()
   ctx.clip(deck)
@@ -87,7 +87,7 @@ const paintBody = (ctx: Pen, skin: NavalSkin, hull: NavalHull, [length, line]: n
 }
 
 /**
- * One ship drawn in its local frame, stern at zero, bow to the right
+ * Ship in local frame
  * @param {OceanFrame} frame - Frame
  * @param {NavalShip} ship - Ship
  * @return {void}
@@ -102,7 +102,7 @@ export const paintHull = ({ ctx, cell, skin }: OceanFrame, ship: NavalShip): voi
   ctx.scale(cell, cell)
   ctx.translate(END_GAP, 0)
 
-  // Body, faded under water
+  // Body
   if (hull.isSubmerged) ctx.globalAlpha = alpha * SUBMERGED_ALPHA
   paintBody(ctx, skin, hull, [length, line])
   const place = (at: number, across: number) => ({

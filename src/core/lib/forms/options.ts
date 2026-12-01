@@ -2,9 +2,9 @@ import type { Registry } from '@/core/lib/registry'
 import { ACCESS_CATEGORY_REGISTRY } from '@/declarations/access/categories'
 import { ROLE_REGISTRY, byRoleRank } from '@/declarations/access/roles'
 import { FUNCTION_KIND_REGISTRY } from '@/declarations/reference/registries'
-import type { AccessCategoryName, MemberRoleName } from '@/utils/constants/hierarchy'
-import type { FunctionKindName } from '@/utils/constants/workflow'
-import type { FieldDefinition, FieldOption, FieldValue } from '@/types/forms'
+import type { AccessCategoryName, MemberRoleName } from '@/utils/constants/access/hierarchy'
+import type { FunctionKindName } from '@/utils/constants/organisation/workflow'
+import type { FieldDefinition, FieldOption, FieldValue } from '@/types/content/forms'
 
 /**
  * Turn a registry into select options
@@ -52,7 +52,7 @@ export const rowsToOptions = (
   }))
 
 /**
- * Function options headed by category, principal ones before secondary ones
+ * Function options headed by category
  * @param {Array<{ id: string, name: string, kind: FunctionKindName, category: AccessCategoryName }>} rows - Function rows
  * @return {FieldOption[]} - Select options
  */
@@ -101,7 +101,7 @@ export interface PersonRow {
 }
 
 /**
- * People options sorted and headed by role
+ * People options sorted & headed by role
  * @param {TRow[]} rows - Account rows
  * @param {(row: TRow) => Partial<FieldOption>} [extra] - Per-row additions
  * @return {FieldOption[]} - Select options
@@ -125,7 +125,7 @@ export const roleGroupedOptions = <TRow extends PersonRow>(
     }))
 
 /**
- * Options a select or multiselect value points at
+ * Options of select value
  * @param {FieldDefinition} field - Select declaration
  * @param {FieldValue | undefined} value - Picked identifier or identifiers
  * @return {FieldOption[]} - Picked options in the field order

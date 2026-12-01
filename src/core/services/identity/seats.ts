@@ -1,16 +1,16 @@
 import 'server-only'
 
 import { prisma } from '@/core/lib/db'
-import type { PendingSeat } from '@/types/identity'
-import { AcademyJuniorStatuses } from '@/utils/constants/hierarchy'
+import type { PendingSeat } from '@/types/people/identity'
+import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
 
-// What the welcome shows of the creator
+// What welcome shows of creator
 export const CREATOR_SHAPE = {
   select: { id: true, name: true, accent: true, avatarUrl: true, bannerUrl: true },
 }
 
 /**
- * Seat an accepted candidate still has to confirm
+ * Seat accepted candidate must confirm
  * @param {string} accountId - Pre-generated account
  * @return {Promise<PendingSeat | null>} - Seat or nothing
  */

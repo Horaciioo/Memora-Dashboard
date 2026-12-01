@@ -1,6 +1,6 @@
 import 'server-only'
-import type { CalendarFace } from '@/types/calendar'
-import { titleBeforeName } from '@/utils/format/calendar'
+import type { CalendarFace } from '@/types/organisation/calendar'
+import { titleBeforeName } from '@/utils/format/domains/calendar'
 
 /**
  * Read the face of a member
@@ -23,7 +23,7 @@ export const creatorFace = (
 ): CalendarFace | null => (creator ? { name: creator.name, image: creator.avatarUrl } : null)
 
 /**
- * Pick the face the title names, else the first one
+ * Pick the face the title names
  * @param {string} title - Entry title
  * @param {(CalendarFace | null)[]} faces - Candidates by priority
  * @return {CalendarFace | null} - Face

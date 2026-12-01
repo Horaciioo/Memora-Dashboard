@@ -14,9 +14,9 @@ import { TOUR_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
 import { WELCOME_COPY } from '@/declarations/onboarding/welcome'
 import { TOUR_CHAT } from '@/declarations/ui/variants'
-import type { IdentityCheckView } from '@/types/identity'
-import { IdentityCheckStatuses } from '@/utils/constants/identity'
-import { fillTemplate } from '@/utils/format/strings'
+import type { IdentityCheckView } from '@/types/people/identity'
+import { IdentityCheckStatuses } from '@/utils/constants/access/identity'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 type Phase = 'talking' | 'confirm' | 'pseudo' | 'done' | 'sealed'
 
@@ -25,8 +25,8 @@ export interface WelcomeCheckProps {
 }
 
 /**
- * Memora checks the Discord account of an accepted candidate before anything opens
- * @param {IdentityCheckView} view - What the server knows of the check
+ * Memora checks candidate Discord
+ * @param {IdentityCheckView} view - What the server knows of check
  * @return {JSX.Element}
  */
 
@@ -63,7 +63,7 @@ export const WelcomeCheck = ({ view }: WelcomeCheckProps) => {
     void open()
   }, [view, say, show, hello])
 
-  // The seal plays, then the dashboard opens on the visit
+  // The seal plays
   useEffect(() => {
     if (phase !== 'sealed') return
 

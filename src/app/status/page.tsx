@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { PublicStatus } from '@/composites/system/status/PublicStatus'
-import { readStatusReport } from '@/core/services/system/StatusService'
+import { readStatusReport } from '@/core/services/system/monitoring/StatusService'
 import { optionalUser } from '@/core/wrappers/requireUser'
 import { STATUS_COPY } from '@/declarations/system/monitoring/status'
 
@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: STATUS_COPY.brand }
 export const dynamic = 'force-dynamic'
 
 /**
- * Status page, in the app for a member and bare for anyone else
+ * Status page
  * @return {Promise<JSX.Element>} - Status page
  */
 

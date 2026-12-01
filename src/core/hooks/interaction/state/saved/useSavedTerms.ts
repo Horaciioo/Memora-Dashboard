@@ -2,13 +2,13 @@
 
 import { useState } from 'react'
 
-import { writeTerms } from '@/core/lib/modview/terms'
+import { writeTerms } from '@/core/lib/modview/moderation/terms'
 
 /**
  * Term list saved as it changes
  * @param {string[]} initial - Stored terms
  * @param {(text: string) => Promise<boolean>} save - Writes the field
- * @return {[string[], (next: string[]) => void]} - Terms and setter
+ * @return {[string[], (next: string[]) => void]} - Terms & setter
  */
 
 export const useSavedTerms = (
@@ -21,7 +21,7 @@ export const useSavedTerms = (
     const previous = terms
     setTerms(next)
 
-    // Back to the stored list on failure
+    // Back to stored list on failure
     void save(writeTerms(next)).then((done) => {
       if (!done) setTerms(previous)
     })

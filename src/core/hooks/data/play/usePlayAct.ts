@@ -4,10 +4,10 @@ import { apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { isRealtimeOpen, requestRealtime } from '@/core/lib/realtime/socket'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
-import { REALTIME_OPS } from '@/declarations/system/realtime'
+import { REALTIME_OPS } from '@/declarations/system/infrastructure/realtime'
 
 /**
- * Send one move, through the socket when open, the board then pushed back
+ * Send one move
  * @param {string} sessionId - Game
  * @param {Record<string, unknown>} body - Move
  * @return {Promise<boolean>} - Played
@@ -24,7 +24,7 @@ const sendMove = async (sessionId: string, body: Record<string, unknown>): Promi
 /**
  * Send one game move
  * @param {string} sessionId - Game
- * @return {Object} - act and pending flag
+ * @return {Object} - act & pending flag
  */
 
 export const usePlayAct = (sessionId: string) => {

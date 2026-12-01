@@ -1,77 +1,63 @@
 import Link from '@/components/elements/navigation/AppLink'
 
+import { AppInstallRow } from '@/composites/personal/app/AppInstallRow'
 import { HOME_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
 import { PERSONAL_COPY } from '@/declarations/personal/copy'
 import { BOARD_TASK_KINDS, TASK_GROUPS } from '@/declarations/personal/groups'
-import { cn } from '@/utils/classnames'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { HOME_TASKS } from '@/declarations/ui/variants'
-import type { HomeEntry } from '@/types/personal'
+import type { HomeEntry } from '@/types/people/personal'
 
 export interface HomeTaskGroupsProps {
   entries: HomeEntry[]
-  // Entries already treated, kept on the list struck through
-  doneKeys: Set<string>
-  // Opens the window walking one group
+  // No device hears Memora
+  needsApp: boolean
+  // Memora talks one group through
   onWalk: (group: string) => void
 }
 
 /**
- * One line per kind of task: "Tu as 3 absences à voir". A lone task leading only to a page
- * goes straight there, anything else opens a window to treat them in bulk
- * @param {HomeEntry[]} entries - Whole queue, treated ones included
- * @param {Set<string>} doneKeys - Treated entries
- * @param {(group: string) => void} onWalk - Opens one group
+ * Task kind line goes to page
+ * @param {HomeEntry[]} entries - Whole queue
+ * @param {boolean} needsApp - App still missing
+ * @param {(group: string) => void} onWalk - Talks one group through
  * @return {JSX.Element}
  */
 
-export const HomeTaskGroups = ({ entries, doneKeys, onWalk }: HomeTaskGroupsProps) => {
+export const HomeTaskGroups = ({ entries, needsApp, onWalk }: HomeTaskGroupsProps) => {
   const ChevronIcon = ICONS.next
-  const CheckIcon = ICONS.picked
   const groups = Object.entries(Object.groupBy(entries, (entry) => entry.group))
-  // Too many on the board: the rest is read there, on the tasks of the member
-  const onBoard = entries.filter(
-    (entry) =>
-      !doneKeys.has(entry.key) && (BOARD_TASK_KINDS as readonly string[]).includes(entry.group)
+  // Too many on board read there
+  const onBoard = entries.filter((entry) =>
+    (BOARD_TASK_KINDS as readonly string[]).includes(entry.group)
   ).length
 
   return (
     <div className={HOME_TASKS.list}>
+      {needsApp && <AppInstallRow />}
       {groups.map(([key, items = []]) => {
         const option = TASK_GROUPS[key]
         if (!option) return null
 
-        const pending = items.filter((item) => !doneKeys.has(item.key))
-        const isDone = pending.length === 0
-        const Icon = isDone ? CheckIcon : ICONS[option.icon]
-        const count = isDone ? items.length : pending.length
+        const Icon = ICONS[option.icon]
+        const count = items.length
         const sentence = (count === 1 ? option.one : option.other).split('{n}')
-        const direct =
-          pending.length === 1 && pending[0]?.actions.length === 1 ? pending[0].actions[0] : null
-        const href = direct?.href
+        const href = count === 1 ? items[0]?.href : null
 
         const body = (
           <>
             <Icon className={HOME_TASKS.glyph} aria-hidden="true" />
             <span className={HOME_TASKS.body}>
-              <span className={cn(HOME_TASKS.sentence, isDone && HOME_TASKS.sentenceDone)}>
+              <span className={HOME_TASKS.sentence}>
                 {sentence[0]}
                 <strong className={HOME_TASKS.number}>{count}</strong>
                 {sentence[1]}
               </span>
             </span>
-            {!isDone && <ChevronIcon className={HOME_TASKS.chevron} aria-hidden="true" />}
+            <ChevronIcon className={HOME_TASKS.chevron} aria-hidden="true" />
           </>
         )
-
-        if (isDone) {
-          return (
-            <div key={key} className={HOME_TASKS.row}>
-              {body}
-            </div>
-          )
-        }
 
         return href ? (
           <Link key={key} href={href} className={HOME_TASKS.row}>

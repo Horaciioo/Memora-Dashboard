@@ -3,17 +3,18 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
-import { ChatText } from '@/composites/modview/ChatText'
+import { ChatText } from '@/composites/modview/chat/ChatText'
 import type { ActRunner, GateCheck } from '@/composites/modview/types'
 import { MODVIEW_UNBAN_COPY as UNBAN_COPY } from '@/declarations/modview/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_MOBILE_COPY as COPY } from '@/declarations/modview/mobile'
 import { MODVIEW_MOBILE, MODVIEW_UNBAN } from '@/declarations/ui/variants'
-import type { ChatMessage, UnbanRequest } from '@/types/modview'
+import type { ChatMessage } from '@/types/live/chat'
+import type { UnbanRequest } from '@/types/live/actions'
 import { cn } from '@/utils/classnames'
-import { formatClock } from '@/utils/format/modview'
+import { formatClock } from '@/utils/format/domains/modview'
 
 export interface MobileUnbanDeskProps {
   requests: UnbanRequest[]
@@ -25,7 +26,7 @@ export interface MobileUnbanDeskProps {
 
 type Way = 'next' | 'previous'
 
-// Time the old request takes to leave, matches the carousel duration
+// Time old request takes to leave
 const TURN_MS = 750
 
 interface StackProps {
@@ -36,7 +37,7 @@ interface StackProps {
   children: (request: UnbanRequest) => ReactNode
 }
 
-// The request in view and the one leaving, turning around the same cell
+// Request in view & leaving one
 const Stack = ({ className, current, leaving, way, children }: StackProps) => (
   <div className={className}>
     {leaving && (
@@ -62,7 +63,7 @@ const Stack = ({ className, current, leaving, way, children }: StackProps) => (
 )
 
 /**
- * Unban requests on a phone, in one column: names, the viewer's chat, the reason, the actions
+ * Unban requests on a phone
  * @param {MobileUnbanDeskProps} props - Desk props
  * @return {JSX.Element}
  */
@@ -77,15 +78,15 @@ export const MobileUnbanDesk = ({ requests, messages, gate, onAct }: MobileUnban
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
-  // The first request stands in until one is picked, or when the picked one is handled
+  // First request stands in
   const request = requests.find((entry) => entry.id === picked) ?? requests[0] ?? null
   if (!request) return <p className={MODVIEW_UNBAN.empty}>{UNBAN_COPY.empty}</p>
 
   const at = requests.indexOf(request)
-  // Everyone reads, the gate lets the Responsables and above decide
+  // Everyone reads
   const decision = gate({ kind: 'unbanRequest', requestId: request.id, approve: true })
 
-  // The old request turns away while the new one comes
+  // Old request turns away for new
   const turn = (to: UnbanRequest | undefined, direction: Way) => {
     setWay(direction)
     setLeaving({ request, way: direction })

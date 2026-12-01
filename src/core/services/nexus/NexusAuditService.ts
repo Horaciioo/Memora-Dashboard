@@ -11,11 +11,11 @@ import type { NexusAuditStatus, Prisma } from '@prisma/client'
  * @property {string | null} nexusSessionId - Console session
  * @property {string} accountId - Owner
  * @property {string | null} commandId - Resolved command
- * @property {string} input - Typed text, secrets masked
+ * @property {string} input - Typed text
  * @property {string | null} level - Level of the command
  * @property {NexusAuditStatus} status - Outcome
  * @property {string} [refusal] - Pipeline step that refused
- * @property {string} [target] - Entity and identifier aimed at
+ * @property {string} [target] - Entity & identifier aimed at
  * @property {unknown} [before] - Masked value before
  * @property {unknown} [after] - Masked value after
  * @property {boolean} [reversible] - Can be undone
@@ -49,7 +49,7 @@ const asJson = (value: unknown): Prisma.InputJsonValue | undefined =>
   value === undefined ? undefined : (JSON.parse(JSON.stringify(value)) as Prisma.InputJsonValue)
 
 /**
- * Write one audit line, in the caller's transaction when given
+ * Write one audit line
  * @param {AuditEntry} entry - Line to write
  * @param {AuditClient} [client] - Transaction or default client
  * @return {Promise<void>}
@@ -83,9 +83,9 @@ export interface AuditFilter {
 }
 
 /**
- * Read a page of the audit, newest first
+ * Read a page of the audit
  * @param {AuditFilter} filter - Filters
- * @return {Promise<{ rows: object[], total: number }>} - Lines and count
+ * @return {Promise<{ rows: object[], total: number }>} - Lines & count
  */
 
 export const readAudit = async (filter: AuditFilter) => {
@@ -131,7 +131,7 @@ export const readAuditLine = (accountId: string, id: string) =>
   prisma.nexusAudit.findFirst({ where: { id, accountId } })
 
 /**
- * Drop console traces past their window, left out of the maintenance report
+ * Drop console traces past their window
  * @return {Promise<void>}
  */
 

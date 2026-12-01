@@ -58,7 +58,7 @@ export const createBlock = (kind: EditorBlockKind, text = ''): EditorBlock => {
 }
 
 /**
- * Kind and text of a line
+ * Kind & text of a line
  * @param {string} line - Markdown line
  * @return {{ kind: EditorBlockKind, text: string }} - Parsed line
  */

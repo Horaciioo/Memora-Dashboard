@@ -1,13 +1,13 @@
-import { MODVIEW_TEAM_COPY } from '@/declarations/modview/watch'
+import { MODVIEW_TEAM_COPY } from '@/declarations/modview/settings/watch'
 import type { MenuItem } from '@/managers/front-end'
-import type { LivePerson } from '@/types/lives'
+import type { LivePerson } from '@/types/live/lives'
 
 /**
- * What the Mod View may do with one teammate
+ * Mod View teammate actions
  * @typedef {Object} TeamTools
- * @property {LivePerson[]} members - Convened team, the viewer left out
+ * @property {LivePerson[]} members - Convened team
  * @property {boolean} canInspect - Viewer may inspect
- * @property {boolean} hasFocusRight - Viewer holds the Focus right at all
+ * @property {boolean} hasFocusRight - Viewer holds Focus right
  * @property {(accountId: string) => boolean} canFocus - Viewer may follow that member
  * @property {string | null} followingId - Member the viewer follows now
  * @property {(accountId: string) => void} onFocus - Follow a member
@@ -27,7 +27,7 @@ export interface TeamTools {
 }
 
 /**
- * Entries of the menu opened on a teammate
+ * Teammate menu entries
  * @param {LivePerson} member - Teammate
  * @param {TeamTools} tools - Gestures
  * @return {MenuItem[]} - Entries
@@ -45,7 +45,7 @@ export const memberMenu = (member: LivePerson, tools: TeamTools): MenuItem[] => 
       onSelect: tools.onStopFocus,
     })
   } else if (tools.hasFocusRight) {
-    // A seat without the right never sees the entry
+    // Seat without right never sees entry
     items.push({
       id: 'enter',
       label: MODVIEW_TEAM_COPY.enterFocus,
@@ -68,8 +68,8 @@ export const memberMenu = (member: LivePerson, tools: TeamTools): MenuItem[] => 
 }
 
 /**
- * Teammate behind a name seen in the actions window
- * @param {string} name - Moderator name as the log writes it
+ * Teammate name in actions
+ * @param {string} name - Moderator name as log writes
  * @param {LivePerson[]} members - Convened team
  * @return {LivePerson | null} - Teammate
  */

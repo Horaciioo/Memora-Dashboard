@@ -45,7 +45,7 @@ interface MemoryWindow {
 
 const windows = new Map<string, MemoryWindow>()
 
-// Sweeps at most once per this many hits
+// Sweeps at most once per hits
 const SWEEP_EVERY = 500
 
 let hitsSinceSweep = 0
@@ -90,7 +90,7 @@ const memoryStore: RateLimitStore = {
 let bound: RateLimitStore = memoryStore
 
 /**
- * Swap the counter for a shared one
+ * Swap counter for shared one
  * @param {RateLimitStore} store - Replacement store
  * @return {void}
  */
@@ -110,7 +110,7 @@ export const unbindRateLimitStore = (): void => {
 }
 
 /**
- * Build the counter key of one attempt
+ * Build counter key per attempt
  * @param {RateLimitName} name - Policy name
  * @param {string} identity - Address or account
  * @return {string} - Counter key
@@ -128,12 +128,12 @@ const keyOf = (name: RateLimitName, identity: string): string => `rate:${name}:$
 export const consume = async (name: RateLimitName, identity: string): Promise<RateLimitVerdict> => {
   const policy: RateLimitPolicy = RATE_LIMIT_REGISTRY.get(name)
 
-  // A missing identity would share one counter between everyone
+  // Missing identity shares one counter
   if (identity.length === 0) {
     return { allowed: true, remaining: policy.max, retryAfterSeconds: 0 }
   }
 
-  // Shared store down, count locally
+  // Shared store down
   const key = keyOf(name, identity)
   const { count, resetSeconds } = await bound
     .hit(key, policy.windowSeconds)
@@ -150,7 +150,7 @@ export const consume = async (name: RateLimitName, identity: string): Promise<Ra
 const ADDRESS_HEADERS = ['x-real-ip', 'x-forwarded-for'] as const
 
 /**
- * Read the caller address behind a proxy
+ * Read caller address behind proxy
  * @param {Headers} headers - Request headers
  * @return {string} - Client address
  */
@@ -160,7 +160,7 @@ export const readAddress = (headers: Headers): string => {
     const value = headers.get(header)
     if (!value) continue
 
-    // A forwarded chain names the client first
+    // Forwarded chain names client first
     const first = value.split(',')[0]?.trim()
     if (first) return first
   }
@@ -179,7 +179,7 @@ export const readAddress = (headers: Headers): string => {
 export const readIdentity = (name: RateLimitName, headers: Headers, accountId?: string): string => {
   const { scope } = RATE_LIMIT_REGISTRY.get(name)
 
-  // An account policy falls back to the address before a session exists
+  // Account policy falls back to address
   if (scope === RATE_LIMIT_SCOPES.Account && accountId) return accountId
 
   return readAddress(headers)

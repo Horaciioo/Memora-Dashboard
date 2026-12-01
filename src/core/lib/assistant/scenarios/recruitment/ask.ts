@@ -1,16 +1,16 @@
 import { apiGet } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import { spanDays } from '@/core/lib/assistant/period'
+import { spanDays } from '@/core/lib/assistant/language/period'
 import { RECRUITMENT_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/recruitment'
-import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/scenario'
-import type { FieldDefinition, FieldOption } from '@/types/forms'
-import { absenceRange } from '@/utils/format/absences'
-import { fillTemplate } from '@/utils/format/strings'
+import type { ScenarioChoice, ScenarioMove, ScenarioStep } from '@/types/organisation/scenario'
+import type { FieldDefinition, FieldOption } from '@/types/content/forms'
+import { absenceRange } from '@/utils/format/domains/absences'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 /**
- * Options of one field of the session form
+ * Options of session form field
  * @param {string} name - Field name
- * @return {Promise<FieldOption[]>} - Options, none when the field is missing
+ * @return {Promise<FieldOption[]>} - Options
  */
 
 const optionsOf = async (name: string): Promise<FieldOption[]> =>
@@ -24,13 +24,13 @@ const asChoice = (option: FieldOption): ScenarioChoice => ({
 })
 
 /**
- * Pick of a list: one option is taken for granted
+ * List pick taken for granted
  * @param {FieldOption[]} options - Options offered
  * @param {string} line - Question
  * @param {string} next - Step reading the answer
  * @param {string} keep - Data key of the value
- * @param {string} skip - Step run straight on when there is a single option
- * @return {ScenarioMove} - Question, or straight on
+ * @param {string} skip - Step run on with single option
+ * @return {ScenarioMove} - Question
  */
 
 const pickOf = (
@@ -50,7 +50,7 @@ const pickOf = (
 
 /**
  * Ask the creator
- * @return {Promise<ScenarioMove>} - Question, or why not
+ * @return {Promise<ScenarioMove>} - Question
  */
 
 export const askCreator: ScenarioStep = async () => {
@@ -62,7 +62,7 @@ export const askCreator: ScenarioStep = async () => {
 
 /**
  * Keep the creator picked
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Creator
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -74,9 +74,9 @@ export const creatorAnswer: ScenarioStep = async (context, answer) => ({
 })
 
 /**
- * Ask the post, among those the creator holds
- * @param {ScenarioContext} context - Member and data
- * @return {Promise<ScenarioMove>} - Question, or why not
+ * Ask the post
+ * @param {ScenarioContext} context - Member & data
+ * @return {Promise<ScenarioMove>} - Question
  */
 
 export const askJob: ScenarioStep = async (context) => {
@@ -92,7 +92,7 @@ export const askJob: ScenarioStep = async (context) => {
 
 /**
  * Keep the post picked
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Post
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -105,7 +105,7 @@ export const jobAnswer: ScenarioStep = async (context, answer) => ({
 
 /**
  * Ask the days of the campaign
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Calendar
  */
 
@@ -116,10 +116,10 @@ export const askPeriod: ScenarioStep = async (context) => ({
 })
 
 /**
- * Check the days, then recap
- * @param {ScenarioContext} context - Member and data
+ * Check the days
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - "start/end"
- * @return {Promise<ScenarioMove>} - Recap, or another try
+ * @return {Promise<ScenarioMove>} - Recap
  */
 
 export const periodAnswer: ScenarioStep = async (context, answer) => {

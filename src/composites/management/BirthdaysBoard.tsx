@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import type { FilterDefinition } from '@/components/structures/data/FilterBar'
+import type { FilterDefinition } from '@/components/structures/data/lists/FilterBar'
 import {
   ManagementBoard,
   type BoardGroup,
@@ -10,14 +10,14 @@ import {
 import { memberFacets } from '@/core/lib/management/board'
 import { MANAGEMENT_BOARD_COPY } from '@/declarations/management/copy'
 import { MANAGEMENT_BOARD } from '@/declarations/ui/variants'
-import type { FieldOption } from '@/types/forms'
+import type { FieldOption } from '@/types/content/forms'
 import type { ManagedBirthday } from '@/types/management'
 import {
   birthdayMonth,
   daysUntilBirthday,
   formatBirthday,
   monthOptions,
-} from '@/utils/format/birthdays'
+} from '@/utils/format/domains/birthdays'
 
 const COPY = MANAGEMENT_BOARD_COPY.birthdays
 
@@ -33,7 +33,7 @@ const FILTERS: FilterDefinition[] = [
 ]
 
 /**
- * Words telling how far a birthday is
+ * Birthday distance words
  * @param {number} days - Days left
  * @return {string} - Countdown
  */
@@ -47,14 +47,14 @@ export interface BirthdaysBoardProps {
 }
 
 /**
- * Birthdays of the whole team, the next one first
+ * Birthdays of the whole team
  * @param {ManagedBirthday[]} birthdays - Dates read server-side
  * @param {FieldOption[]} youtubers - Creator filter options
  * @return {JSX.Element}
  */
 
 export const BirthdaysBoard = ({ birthdays, youtubers }: BirthdaysBoardProps) => {
-  // Read once, the countdowns stay steady between renders
+  // Read once
   const [today] = useState(() => new Date())
 
   const rows: BoardRow[] = birthdays

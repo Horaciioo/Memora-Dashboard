@@ -1,0 +1,57 @@
+{
+  "unlockMinutes": 0,
+  "samLeadSeconds": 4,
+  "interceptSeconds": 2,
+  "samMissile": [0.45, 0.6, 0.75],
+  "samHeavy": 0.5,
+  "samAircraft": [0.28, 0.4, 0.52],
+  "samCooldown": [14, 11, 8],
+  "post": {
+    "range": 6,
+    "chance": 0.12,
+    "cooldown": 9
+  },
+  "slotsPerLevel": 1,
+  "heli": {
+    "cost": 120000,
+    "hp": 3,
+    "speed": 3,
+    "stay": 80,
+    "guard": 10,
+    "orbit": 6,
+    "slow": 0.5,
+    "max": 2
+  },
+  "fighter": {
+    "cost": 160000,
+    "hp": 2,
+    "speed": 2,
+    "stay": 10,
+    "orbit": 3,
+    "strafe": 5,
+    "loss": 0.1,
+    "stability": 0.4
+  },
+  "range": 190,
+  "dogfight": {
+    "radius": 7,
+    "fighterVsFighter": 0.4,
+    "fighterVsHeli": 0.5,
+    "heliVsFighter": 0.22,
+    "heliVsHeli": 0.3
+  },
+  "battery": {
+    "range": [60, 85, 110],
+    "cooldown": [18, 13, 9],
+    "shellCost": 25000,
+    "rocketCost": 60000,
+    "shellFlight": 3,
+    "rocketFlight": 2
+  },
+  "scars": {
+    "cap": 420,
+    "wreck": 3,
+    "strafe": 5,
+    "flak": 3
+  }
+}

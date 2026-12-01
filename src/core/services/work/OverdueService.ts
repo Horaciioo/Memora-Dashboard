@@ -2,22 +2,22 @@ import 'server-only'
 
 import { prisma } from '@/core/lib/db'
 import { behindDeadlineWhere } from '@/core/lib/work'
-import type { PermissionHelpers } from '@/types/auth'
-import type { OverdueFlags } from '@/types/work'
-import { Permissions } from '@/utils/constants/permissions'
+import type { PermissionHelpers } from '@/types/people/auth'
+import type { OverdueFlags } from '@/types/organisation/work'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Pages holding a late item of a member
+ * Pages holding member late item
  * @param {string} accountId - Account identifier
  * @param {PermissionHelpers} access - Permission helpers
- * @return {Promise<OverdueFlags>} - Late projects, tasks and meetings
+ * @return {Promise<OverdueFlags>} - Late projects
  */
 
 export const readOverdueFlags = async (
   accountId: string,
   access: PermissionHelpers
 ): Promise<OverdueFlags> => {
-  // Only what the member is named on counts
+  // Only named member counts
   const [project, task, meeting] = await Promise.all([
     access.can(Permissions.ProjectRead)
       ? prisma.project.findFirst({

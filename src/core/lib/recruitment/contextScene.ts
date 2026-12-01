@@ -4,7 +4,7 @@ import { EXERCISE_SETTINGS } from '@/declarations/configurations/settings'
 import { author, discordStage, message, say, timeline } from '@/declarations/replicas/discordKit'
 import type { Beat } from '@/declarations/replicas/discordKit'
 import type { ContextLine, WrittenContext } from '@/declarations/recruitment/questionnaire'
-import type { DiscordAuthor, DiscordReplicaState, DiscordSceneStep } from '@/types/replicas'
+import type { DiscordAuthor, DiscordReplicaState, DiscordSceneStep } from '@/types/system/replicas'
 
 // Share of a line spent typing
 const TYPING_SHARE = 0.6
@@ -32,7 +32,7 @@ const clockOf = (index: number): string => {
 }
 
 /**
- * Chat lines of a context for a Twitch chat
+ * Chat lines of context for Twitch
  * @param {WrittenContext} context - Context played
  * @return {ChatLine[]} - Lines in order
  */
@@ -41,7 +41,7 @@ export const twitchLines = (context: WrittenContext): ChatLine[] =>
   context.lines.map((line) => ({ author: line.author, text: line.text, role: line.role }))
 
 /**
- * Discord scene of a context, every line typed then posted
+ * Discord scene of a context
  * @param {WrittenContext} context - Context played
  * @param {string} server - Server name shown
  * @return {{ initial: DiscordReplicaState, steps: DiscordSceneStep[] }} - Scene

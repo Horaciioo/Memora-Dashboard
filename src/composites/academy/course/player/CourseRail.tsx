@@ -4,7 +4,7 @@ import Link from '@/components/elements/navigation/AppLink'
 
 import type { CourseRailState } from '@/core/hooks/interaction/scenes/useCourseRail'
 import { COURSE_COPY } from '@/declarations/academy/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COURSE_RAIL } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -13,8 +13,7 @@ export interface CourseRailProps {
 }
 
 /**
- * Left sidebar of an open course: the way back, then the chapters upright. Earlier chapters can
- * be reopened, later ones stay shut so none is skipped
+ * Open course left sidebar chapters
  * @param {CourseRailProps} props - Course open in the page
  * @return {JSX.Element}
  */

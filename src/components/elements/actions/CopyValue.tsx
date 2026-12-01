@@ -2,7 +2,7 @@
 
 import { useCopy } from '@/core/hooks/interaction/state/useCopy'
 import { ACTION_COPY } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { COPY_VALUE } from '@/declarations/ui/variants'
 
 export interface CopyValueProps {
@@ -10,8 +10,8 @@ export interface CopyValueProps {
 }
 
 /**
- * Value followed by a small copy glyph
- * @param {string} value - Text shown and copied
+ * Value followed by a copy glyph
+ * @param {string} value - Text shown & copied
  * @return {JSX.Element}
  */
 

@@ -3,10 +3,10 @@ import type { CourseSurface } from '@/declarations/academy/curriculum/types'
 /**
  * Photograph of a course surface
  * @typedef {Object} CoursePhoto
- * @property {string} image - Path of the optimised file in public/courses
+ * @property {string} image - Optimised file path in courses
  * @property {string} author - Photographer
  * @property {string} photo - Identifier of the photo on Unsplash
- * @property {string} position - Where the crop sits on the picture
+ * @property {string} position - Crop position on picture
  */
 
 export interface CoursePhoto {
@@ -17,7 +17,7 @@ export interface CoursePhoto {
 }
 
 /**
- * Real photograph behind each course, by the place it takes place in
+ * Real photograph behind each course
  * @type {Record<CourseSurface, CoursePhoto>}
  */
 

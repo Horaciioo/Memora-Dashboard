@@ -7,16 +7,16 @@ import { CalendarEntryFace } from '@/composites/calendar/CalendarEntryFace'
 import { CalendarEntryPreview } from '@/composites/calendar/CalendarEntryPreview'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
 import { mobileToneOfEntry } from '@/declarations/calendar/registries'
-import { ICONS } from '@/declarations/ui/icons'
-import { ACCENT_STYLES, accentColour, accentPaint } from '@/declarations/ui/theme'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import { ACCENT_STYLES, accentColour, accentPaint } from '@/declarations/ui/theme/accents'
 import { CALENDAR_STYLES } from '@/declarations/ui/variants'
-import type { CalendarEntry } from '@/types/calendar'
+import type { CalendarEntry } from '@/types/organisation/calendar'
 import { cn } from '@/utils/classnames'
-import { timeOf, titleBesideFace } from '@/utils/format/calendar'
+import { timeOf, titleBesideFace } from '@/utils/format/domains/calendar'
 
 export interface CalendarEntryChipProps {
   entry: CalendarEntry
-  // Draws a full width band instead of a card
+  // Full width band not card
   band?: boolean
   // Band reaches its own start
   opensBand?: boolean
@@ -32,11 +32,11 @@ export interface CalendarEntryChipProps {
   fill?: boolean
   // One line
   compact?: boolean
-  // Bullet and words on one line
+  // Bullet & words on one line
   line?: boolean
   // Overrides the start time
   timeLabel?: string
-  // Bar across several days, edges it reaches
+  // Bar across several days
   stretch?: { opens: boolean; closes: boolean }
 }
 
@@ -78,20 +78,19 @@ export const CalendarEntryChip = ({
   timeLabel,
   stretch,
 }: CalendarEntryChipProps) => {
-  // An entry wears the colour of its creator
-  // Annual review slots: grey while nobody took them, pink once someone did
+  // Annual slots grey while free
   const isFree = entry.slot === 'open' || entry.slot === 'range'
   const paint = accentPaint(
     entry.slot === 'taken' || isFree ? null : entry.accent,
     entry.muted || isFree ? 'neutral' : 'brand'
   )
-  // A stored colour is laid on the surface so nothing shows through
+  // Stored colour laid on surface
   const opaque = paint.soft === ACCENT_STYLES.soft ? 'accent-paper' : paint.soft
   const [anchor, setAnchor] = useState<DOMRect | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const RollCallIcon = ICONS.meetings
 
-  // Never leave a timer running once the chip is gone
+  // Timer ends once chip gone
   useEffect(
     () => () => {
       if (timer.current) clearTimeout(timer.current)
@@ -99,7 +98,7 @@ export const CalendarEntryChip = ({
     []
   )
 
-  // A trailing band segment carries no title
+  // Trailing band segment has no title
   const showsTitle = !band || opensBand || titled
   const previewable = showsTitle
   const title = titleBesideFace(entry.title, entry.face?.name)
@@ -107,7 +106,7 @@ export const CalendarEntryChip = ({
   const openPreview = (element: HTMLElement) => {
     if (!previewable) return
 
-    // Hover then focus must not stack two timers
+    // Hover & focus share one timer
     if (timer.current) clearTimeout(timer.current)
 
     const rect = element.getBoundingClientRect()
@@ -119,7 +118,7 @@ export const CalendarEntryChip = ({
     setAnchor(null)
   }
 
-  // A modifier key gathers a selection instead of opening the entry
+  // Modifier key gathers selection
   const open = (event: MouseEvent<HTMLButtonElement>) => {
     closePreview()
     onOpen(entry, event.shiftKey || event.metaKey || event.ctrlKey)
@@ -136,7 +135,10 @@ export const CalendarEntryChip = ({
         onClick={open}
         onMouseEnter={(event) => openPreview(event.currentTarget)}
         onMouseLeave={closePreview}
-        onFocus={(event) => openPreview(event.currentTarget)}
+        onFocus={(event) => {
+          // A closed dialog hands focus back
+          if (event.currentTarget.matches(':focus-visible')) openPreview(event.currentTarget)
+        }}
         onBlur={closePreview}
         style={
           {
@@ -163,7 +165,7 @@ export const CalendarEntryChip = ({
                 band ? CALENDAR_STYLES.bar : CALENDAR_STYLES.entry,
                 band && (opensBand ? CALENDAR_STYLES.barStart : CALENDAR_STYLES.barRunsIn),
                 band && (closesBand ? CALENDAR_STYLES.barEnd : CALENDAR_STYLES.barRunsOut),
-                // A period is a translucent tinted box with a coloured dashed edge
+                // Period is translucent tinted box
                 band
                   ? cn(paint.soft, paint.border)
                   : entry.muted

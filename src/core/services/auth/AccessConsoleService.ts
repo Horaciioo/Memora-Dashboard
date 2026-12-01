@@ -13,13 +13,13 @@ import {
 } from '@/core/services/auth/RolesService'
 import { ACCESS_CATEGORY_ORDER, ACCESS_CATEGORY_REGISTRY } from '@/declarations/access/categories'
 import { ENCADREMENT_ROLES, FLOOR_ROLE, ROLE_REGISTRY } from '@/declarations/access/roles'
-import type { AccessConsole, RoleGrantsView } from '@/types/access'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
+import type { AccessConsole, RoleGrantsView } from '@/types/people/access'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Build everything the access console renders
  * @param {boolean} canManageEncadrement - Viewer may write the encadrement levels
- * @param {string | null} youtuberId - Creator the open overwrite layer belongs to
+ * @param {string | null} youtuberId - Creator of overwrite layer
  * @return {Promise<AccessConsole>} - Console data
  */
 
@@ -35,7 +35,7 @@ export const readAccessConsole = async (
     readCreatorPerimeter(),
   ])
 
-  // Every category that heads a hierarchy level
+  // Every category heading hierarchy level
   const headed = ACCESS_CATEGORY_ORDER.map((category) => ({
     category,
     role: ACCESS_CATEGORY_REGISTRY.get(category).role,
@@ -64,7 +64,7 @@ export const readAccessConsole = async (
     }
   })
 
-  // One baseline read per category rather than per function
+  // One baseline read per category
   const categoryBaselines = new Map(
     await Promise.all(
       ACCESS_CATEGORY_ORDER.map(

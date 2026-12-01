@@ -1,9 +1,9 @@
 import { apiGet, apiPatch } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { TASK_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/task'
-import type { FieldDefinition, FieldOption } from '@/types/forms'
-import type { TaskSummary } from '@/types/work'
-import { fillTemplate } from '@/utils/format/strings'
+import type { FieldDefinition, FieldOption } from '@/types/content/forms'
+import type { TaskSummary } from '@/types/organisation/tasks'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 /**
  * Way a property is asked
@@ -34,9 +34,9 @@ export const TASK_PROPS: TaskProp[] = [
 ]
 
 /**
- * A task with the fields its viewer may edit
+ * Task with editable fields
  * @typedef {Object} TaskFile
- * @property {FieldDefinition[]} fields - Form fields, locked ones read only
+ * @property {FieldDefinition[]} fields - Form fields
  * @property {TaskSummary} task - Task as it is
  */
 
@@ -46,7 +46,7 @@ export interface TaskFile {
 }
 
 /**
- * Fresh task and its fields
+ * Fresh task & its fields
  * @param {string} id - Task identifier
  * @return {Promise<TaskFile>} - File
  */
@@ -55,8 +55,8 @@ export const readTaskFile = (id: string): Promise<TaskFile> =>
   apiGet<TaskFile>(API_ROUTES.taskFile(id))
 
 /**
- * Properties of the form the viewer may change
- * @param {TaskFile} file - Task and fields
+ * Form properties viewer may change
+ * @param {TaskFile} file - Task & fields
  * @return {TaskProp[]} - Editable properties
  */
 
@@ -69,7 +69,7 @@ export const editableProps = (file: TaskFile): TaskProp[] =>
 
 /**
  * Options of one field
- * @param {TaskFile} file - Task and fields
+ * @param {TaskFile} file - Task & fields
  * @param {string} key - Field name
  * @return {FieldOption[]} - Options one may pick
  */
@@ -80,7 +80,7 @@ export const optionsOf = (file: TaskFile, key: string): FieldOption[] =>
   )
 
 /**
- * Write one change, the form replaces everything so the rest is sent back as it is
+ * Write one change
  * @param {TaskSummary} task - Task before
  * @param {Record<string, unknown>} change - Values replaced
  * @return {Promise<TaskSummary>} - Task after
@@ -93,7 +93,7 @@ export const saveChange = (
   apiPatch<TaskSummary>(API_ROUTES.task(task.id), { ...task.values, ...change })
 
 /**
- * Current value of a property, in words
+ * Current value of a property
  * @param {TaskSummary} task - Task
  * @param {string} key - Property
  * @return {string} - Spoken value

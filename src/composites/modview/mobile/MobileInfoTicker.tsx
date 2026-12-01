@@ -2,10 +2,10 @@
 
 import type { CSSProperties } from 'react'
 
-import { isPredictionOpen } from '@/core/lib/modview/prediction'
+import { isPredictionOpen } from '@/core/lib/modview/votes/prediction'
 import { MODVIEW_MOBILE_COPY as COPY, MODVIEW_TICKER } from '@/declarations/modview/mobile'
 import { MODVIEW_MOBILE } from '@/declarations/ui/variants'
-import type { ModViewState } from '@/types/modview'
+import type { ModViewState } from '@/types/live/modview'
 
 export interface MobileInfoTickerProps {
   state: ModViewState
@@ -14,7 +14,7 @@ export interface MobileInfoTickerProps {
 }
 
 /**
- * Thin banner under the suggestions while something is pinned or voted on, its message runs right to left
+ * Thin banner under suggestions
  * @param {MobileInfoTickerProps} props - Banner props
  * @return {JSX.Element | null}
  */

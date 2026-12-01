@@ -38,7 +38,7 @@ export const JUMBLE_FEED_COPY = {
 } as const
 
 /**
- * Setup drawer of a new Jumble game
+ * New Jumble setup drawer
  * @type {Record<string, string>}
  */
 
@@ -89,20 +89,20 @@ export const JUMBLE_RULES_COPY = {
 } as const
 
 /**
- * Letters rising up the hub like bubbles
+ * Letters rising like bubbles
  * @type {Object}
  */
 
 export const JUMBLE_HUB = {
   ground: 'play-jumble',
   letters: ['J', 'U', 'M', 'B', 'L', 'E', 'M', 'O', 'T', 'S', 'Q', 'R', 'A', 'I'],
-  // Seconds of one rise, and the gap between two letters
+  // Seconds of one rise
   rise: 13,
   gap: 1,
 } as const
 
 /**
- * Sound files of Jumble, borrowed from Bomb Party
+ * Sound files of Jumble
  * @type {Record<string, string>}
  */
 

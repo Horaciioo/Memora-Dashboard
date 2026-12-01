@@ -23,7 +23,7 @@ declare global {
 }
 
 /**
- * Official embed script, loaded once
+ * Official embed script
  * @return {Promise<TwitchEmbed>} - Twitch embed API
  */
 
@@ -39,10 +39,10 @@ const loadEmbed = (): Promise<TwitchEmbed> =>
   })
 
 /**
- * Mount the Twitch player of a channel and read how far behind the live it plays
+ * Mount Twitch player behind live
  * @param {RefObject<HTMLElement | null>} target - Element that receives the player
  * @param {string | null} channel - Channel login
- * @return {{ lag: number | null, failed: boolean, round: number, reload: () => void }} - Delay and reload
+ * @return {{ lag: number | null, failed: boolean, round: number, reload: () => void }} - Delay & reload
  */
 
 export const useTwitchLatency = (target: RefObject<HTMLElement | null>, channel: string | null) => {

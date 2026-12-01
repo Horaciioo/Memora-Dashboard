@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { readBodyList } from '@/core/lib/play/parse'
+import { readBodyList } from '@/core/lib/play/words/parse'
 import { applyCard, canPlay, isOpenCard, needsDraw, raceOf, sealedOf } from '@/core/lib/play/stopgo'
 import type { StopGoHandCard } from '@/core/lib/play/stopgo'
 import { closeRace, giveTurn, passTurn } from '@/core/services/play/stopgo/StopGoFlowService'
@@ -13,11 +13,11 @@ import { racing, saveCars, seatOf, withTable } from '@/core/services/play/stopgo
 import type { StopGoLockedTable, StopGoMoveInput } from '@/core/services/play/stopgo/StopGoTable'
 import { STOPGO_CARDS, StopGoFamilies } from '@/declarations/play/stopgo/cards'
 import { StopGoRefusals } from '@/declarations/play/stopgo/refusals'
-import type { EngineSession, EngineStep } from '@/types/play'
-import { StopGoMoveKinds } from '@/utils/constants/play'
+import type { EngineSession, EngineStep } from '@/types/games/play/engine'
+import { StopGoMoveKinds } from '@/utils/constants/games/stopgo'
 
 /**
- * Card of the player's hand the move names, after every guard of a turn
+ * Card of hand the move names
  * @param {StopGoLockedTable} table - Table
  * @param {string} accountId - Player
  * @param {Record<string, unknown>} raw - Body
@@ -43,7 +43,7 @@ const cardOfTurn = (
 }
 
 /**
- * Line of the log for a card played face up
+ * Log line for face up card
  * @param {StopGoHandCard} card - Card
  * @param {string} accountId - Player
  * @param {string[]} targets - Players aimed at
@@ -72,7 +72,7 @@ const lineOf = (card: StopGoHandCard, accountId: string, targets: string[]): Sto
  * Play a card of the hand
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
- * @param {Record<string, unknown>} raw - Body with turnNo and cardId
+ * @param {Record<string, unknown>} raw - Body with turnNo & cardId
  * @return {Promise<EngineStep>} - Step
  */
 
@@ -86,12 +86,12 @@ export const playCard = (
     const targets = readBodyList(raw, 'targets') ?? []
     if (!isOpenCard(card.key)) refuse(StopGoRefusals.NotYet)
 
-    // The rules judge on the server's cars, never on a value from the client
+    // Rules judge on server cars
     const race = raceOf(racing(table), table.settings.target)
     const verdict = canPlay(card.key, accountId, targets, race)
     if (verdict) refuse(verdict)
 
-    // An attack waits for the answers of its targets
+    // Attack waits for target answers
     if (STOPGO_CARDS[card.key].family === StopGoFamilies.Attack) {
       return launchAttack(table, accountId, card, targets)
     }
@@ -101,7 +101,7 @@ export const playCard = (
     if (card.key === 'mystery') return sealMystery(table, accountId, card, targets)
     const after = applyCard(card.key, accountId, targets, race)
 
-    // A safety stays on the car and gives another turn
+    // Safety stays on car gives turn
     if (STOPGO_CARDS[card.key].family === StopGoFamilies.Safety) {
       await saveCars(table, race, after)
       await layCard(table, accountId, card)
@@ -123,10 +123,10 @@ export const playCard = (
   })
 
 /**
- * Throw a card away, always allowed on the player's turn
+ * Throw a card away
  * @param {EngineSession} session - Game
  * @param {string} accountId - Player
- * @param {Record<string, unknown>} raw - Body with turnNo and cardId
+ * @param {Record<string, unknown>} raw - Body with turnNo & cardId
  * @return {Promise<EngineStep>} - Step
  */
 

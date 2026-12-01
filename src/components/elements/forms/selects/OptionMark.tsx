@@ -1,27 +1,28 @@
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { CountryFlag } from '@/components/elements/display/marks/CountryFlag'
 import { DivisionLogo } from '@/components/elements/display/marks/DivisionLogo'
 import { NetworkLogo, hasNetworkLogo } from '@/components/elements/display/marks/NetworkLogo'
 import { PlayGameLogo } from '@/composites/play/brand/PlayGameLogo'
 import { ROLE_EMBLEMS } from '@/declarations/members/profiles'
 import { FIXED_PRIORITIES } from '@/declarations/reference/fixed'
-import { ICONS, isIconName } from '@/declarations/ui/icons'
-import { ACCENT_STYLES, TONES, accentVars, toTone } from '@/declarations/ui/theme'
+import { ICONS, isIconName } from '@/declarations/ui/glyphs/icons'
+import { ACCENT_STYLES, accentVars } from '@/declarations/ui/theme/accents'
+import { TONES, toTone } from '@/declarations/ui/theme/tones'
 import { OPTION_MARK_STYLES } from '@/declarations/ui/variants'
 import type { AvatarSize } from '@/declarations/ui/variants/surfaces'
-import type { FieldOption, OptionMark as OptionMarkKind } from '@/types/forms'
+import type { FieldOption, OptionMark as OptionMarkKind } from '@/types/content/forms'
 import { cn } from '@/utils/classnames'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
-import type { PlayGameName } from '@/utils/constants/play'
-import { isHexColour } from '@/utils/format/colour'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
+import type { PlayGameName } from '@/utils/constants/games/play'
+import { isHexColour } from '@/utils/format/visual/colour'
 
-// Bars drawn, rising left to right
+// Bars drawn
 const PRIORITY_BARS = [6, 10, 14] as const
 // Strength of each bar's tone
 const PRIORITY_TONES = [0.5, 0.75, 1] as const
 
 /**
- * Bars lit for a priority, the heaviest ones all three
+ * Bars lit for a priority
  * @param {string} label - Priority name
  * @return {number} - Lit bars
  */
@@ -33,7 +34,7 @@ const litBars = (label: string): number =>
   )
 
 /**
- * Three bars rising like a signal, lit up to the priority
+ * Three bars rising like a signal
  * @param {number} lit - Bars lit
  * @return {JSX.Element}
  */
@@ -48,7 +49,7 @@ const PriorityBars = ({ lit }: { lit: number }) => (
         width={3.5}
         height={height}
         rx={1}
-        // Three tones of the accent, the unlit bars stay grey
+        // Three tones of the accent
         fill={index < lit ? undefined : 'var(--color-border-strong)'}
         opacity={index < lit ? PRIORITY_TONES[index] : 1}
       />
@@ -65,7 +66,7 @@ export interface OptionMarkProps {
 /**
  * Glyph drawn before an option label
  * @param {OptionMarkKind} mark - Glyph shape to draw
- * @param {FieldOption} option - Option carrying the accent and the portrait
+ * @param {FieldOption} option - Option carrying the accent & the portrait
  * @param {AvatarSize} [size] - Portrait size
  * @return {JSX.Element | null}
  */
@@ -76,7 +77,7 @@ export const OptionMark = ({ mark, option, size = 'xs' }: OptionMarkProps) => {
     return <Avatar name={option.label} src={option.image} size={size} />
   }
 
-  // A glyph option carrying a portrait wears the portrait
+  // Glyph option with portrait wears it
   if (mark === 'glyph' && option.image) {
     return <Avatar name={option.label} src={option.image} size={size} />
   }
@@ -88,7 +89,7 @@ export const OptionMark = ({ mark, option, size = 'xs' }: OptionMarkProps) => {
     return Emblem ? <Emblem className="h-6 w-6 shrink-0" /> : null
   }
 
-  // Logo of a Play game, named by the option icon
+  // Logo of a Play game
   if (mark === 'playGame') {
     return option.icon ? (
       <PlayGameLogo game={option.icon as PlayGameName} className="size-6" />
@@ -123,7 +124,7 @@ export const OptionMark = ({ mark, option, size = 'xs' }: OptionMarkProps) => {
     ) : null
   }
 
-  // A dot gives way to the glyph an option names
+  // Dot gives way to option glyph
   const glyphName =
     option.icon && isIconName(option.icon) ? option.icon : mark === 'dot' ? 'statusDot' : null
   if (glyphName && (mark === 'glyph' || mark === 'dot')) {

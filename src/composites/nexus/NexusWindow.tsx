@@ -8,7 +8,7 @@ import { useNexusConsole } from '@/core/hooks/data/nexus/useNexusConsole'
 import { NEXUS_TERMINAL_COPY } from '@/declarations/nexus/terminal'
 import { NEXUS_WINDOW } from '@/declarations/nexus/window'
 import { NEXUS_STYLES } from '@/declarations/ui/variants'
-import type { NexusPreset, NexusStage } from '@/types/nexus'
+import type { NexusPreset, NexusStage } from '@/types/system/nexus'
 import { cn } from '@/utils/classnames'
 
 export interface NexusWindowProps {
@@ -19,7 +19,7 @@ export interface NexusWindowProps {
   onClose: () => void
 }
 
-// Label and colour of a stage
+// Label & colour of a stage
 const STAGES: Record<NexusStage, { label: string; style: string }> = {
   loading: { label: '', style: NEXUS_STYLES.state },
   locked: { label: NEXUS_TERMINAL_COPY.stateLocked, style: NEXUS_STYLES.state },
@@ -29,13 +29,13 @@ const STAGES: Record<NexusStage, { label: string; style: string }> = {
 }
 
 /**
- * Console window, loaded on first use
+ * Console window
  * @param {NexusWindowProps} props - Window props
  * @return {JSX.Element | null}
  */
 
 const NexusWindow = ({ isOpen, isFolded, preset, onFold, onClose }: NexusWindowProps) => {
-  // State survives a close, polling does not
+  // State survives a close
   const nexus = useNexusConsole(isOpen)
   const bounds = useMemo(
     () => ({

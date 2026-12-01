@@ -8,21 +8,21 @@ import { FunctionNames } from '@/declarations/reference/fixed'
 export type TemporaryKind = 'recruiter' | 'observer' | 'referent'
 
 /**
- * Gestures on the seat a temporary function holds
+ * Gestures on temporary function seat
  * @typedef {'revoke' | 'restore' | 'forget'} SeatAction
  */
 
 export type SeatAction = 'revoke' | 'restore' | 'forget'
 
 /**
- * Family of session a seat belongs to
+ * Family of session seat
  * @typedef {'recruitment' | 'academy'} SeatFamily
  */
 
 export type SeatFamily = 'recruitment' | 'academy'
 
 /**
- * Function and form field of each temporary seat
+ * Function & form field of seat
  * @type {Record<TemporaryKind, { functionName: string, field: string, family: SeatFamily }>}
  */
 

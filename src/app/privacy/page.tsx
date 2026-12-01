@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Dotted } from '@/components/elements/display/Dotted'
+import { Dotted } from '@/components/elements/display/text/Dotted'
 import Link from '@/components/elements/navigation/AppLink'
 import {
   AGE_POLICY,

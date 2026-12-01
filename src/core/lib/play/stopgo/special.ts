@@ -9,7 +9,7 @@ import type { StopGoCard, StopGoHandCard } from '@/core/lib/play/stopgo/state'
 /**
  * Mystery card kept apart
  * @typedef {Object} StopGoSealed
- * @property {StopGoCard} card - Hidden card, never sent
+ * @property {StopGoCard} card - Hidden card
  * @property {string} fromId - Sender
  * @property {string} at - ISO time
  */
@@ -21,14 +21,14 @@ export interface StopGoSealed {
 }
 
 /**
- * Good draw choice the turn waits on
+ * Good draw choice turn waits
  * @type {{ kind: 'pick' }}
  */
 
 export const PICK_PENDING = { kind: 'pick' } as const
 
 /**
- * Turn waits on a Good draw choice
+ * Turn waits on Good draw choice
  * @param {unknown} pending - Stored pending choice
  * @return {boolean} - Picking
  */
@@ -37,7 +37,7 @@ export const isPicking = (pending: unknown): boolean =>
   (pending as { kind?: string } | null)?.kind === PICK_PENDING.kind
 
 /**
- * Stored sealed cards, typed
+ * Stored sealed cards
  * @param {unknown} raw - Stored value
  * @return {StopGoSealed[]} - Sealed cards
  */
@@ -51,7 +51,7 @@ export const sealedOf = (raw: unknown): StopGoSealed[] =>
  * @param {number} count - Cards wanted
  * @param {number} maxReshuffles - Reshuffle cap
  * @param {Random} random - Random source
- * @return {{ cards: StopGoCard[], piles: StopGoPiles }} - Cards found and piles
+ * @return {{ cards: StopGoCard[], piles: StopGoPiles }} - Cards found & piles
  */
 
 export const drawCards = (
@@ -85,10 +85,10 @@ export const needsDraw = (handCount: number, sealedCount: number): boolean =>
   handCount + sealedCount <= STOPGO_SETTINGS.handSize
 
 /**
- * Hand once a card is kept out of two
+ * Hand once card kept out
  * @param {StopGoHandCard[]} hand - Hand with two cards to pick
- * @param {string | undefined} keepId - Kept card, the first when missing
- * @return {{ hand: StopGoHandCard[], dropped: StopGoHandCard | null }} - Hand and thrown card
+ * @param {string | undefined} keepId - Kept card
+ * @return {{ hand: StopGoHandCard[], dropped: StopGoHandCard | null }} - Hand & thrown card
  */
 
 export const keepPicked = (
@@ -107,7 +107,7 @@ export const keepPicked = (
 }
 
 /**
- * Why a mystery card cannot go to a target
+ * Why mystery card cannot target
  * @param {StopGoSealed[]} sealed - Cards already sealed there
  * @return {StopGoRefusal | null} - Refusal or null
  */
@@ -116,7 +116,7 @@ export const canSeal = (sealed: StopGoSealed[]): StopGoRefusal | null =>
   sealed.length ? StopGoRefusals.AlreadySealed : null
 
 /**
- * Why a sealed card cannot be revealed
+ * Why sealed card cannot be revealed
  * @param {StopGoSealed[]} sealed - Cards sealed on the player
  * @return {StopGoRefusal | null} - Refusal or null
  */
@@ -125,9 +125,9 @@ export const canReveal = (sealed: StopGoSealed[]): StopGoRefusal | null =>
   sealed.length ? null : StopGoRefusals.NoSealed
 
 /**
- * Hand and sealed cards after a reveal
+ * Hand & sealed cards after a reveal
  * @param {StopGoHandCard[]} hand - Hand
- * @param {StopGoSealed[]} sealed - Sealed cards, one at least
+ * @param {StopGoSealed[]} sealed - Sealed cards
  * @return {{ hand: StopGoHandCard[], sealed: StopGoSealed[] }} - Both after
  */
 

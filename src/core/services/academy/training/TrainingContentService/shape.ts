@@ -4,8 +4,8 @@ import type {
   QuizQuestionView,
   TrainingBlockView,
   TrainingChapterView,
-} from '@/types/academy'
-import type { TrainingBlockKindName } from '@/utils/constants/hierarchy'
+} from '@/types/training/courses'
+import type { TrainingBlockKindName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Shape one quiz choice
@@ -93,7 +93,7 @@ export const toChapter = (row: {
   values: { title: row.title },
 })
 
-// Everything a chapter needs to become a full editor view
+// Everything chapter needs for editor view
 export const CONTENT_SHAPE = {
   orderBy: { position: 'asc' as const },
   include: {

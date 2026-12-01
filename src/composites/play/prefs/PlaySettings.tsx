@@ -11,25 +11,25 @@ import { PlayGeneralPrefs } from '@/composites/play/prefs/PlayGeneralPrefs'
 import { PlayMotionToggle } from '@/composites/play/prefs/PlayMotionToggle'
 import { PlayResetPrefs } from '@/composites/play/prefs/PlayResetPrefs'
 import { PlayPrefSwitches } from '@/composites/play/prefs/PlayPrefSwitches'
-import { PlayVolume } from '@/composites/play/session/PlayVolume'
+import { PlayVolume } from '@/composites/play/session/sound/PlayVolume'
 import { PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_GAMES } from '@/declarations/play/games'
 import { PLAY_PREFS } from '@/declarations/play/prefs'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_SETTINGS } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { PlayGames } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 const GENERAL = 'general'
 
-// Games with a switch of their own
+// Games with own switch
 const GAMES = PLAY_GAMES.keys.filter(
   (game) => PLAY_PREFS[game] || game === PlayGames.Naval || game === PlayGames.Golf
 )
 
 /**
- * Settings of Play: a section list, one panel of grouped rows
+ * Play settings section list
  * @return {JSX.Element}
  */
 

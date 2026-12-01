@@ -4,12 +4,12 @@ export const PANEL =
 
 export const PLAY_PANEL = PANEL
 
-// Lift of the main boxes, as on the Memora sections
+// Lift of the main boxes
 export const LIFT = 'shadow-[var(--shadow-sm)]'
 
 export const HEADING = 'text-xl font-bold tracking-tight text-[var(--play-ink)] sm:text-2xl'
 
-// Final screen: fills the room, content centred
+// Final screen fills room
 export const RESULT = 'flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-6'
 
 export const NOTE = 'text-xs font-semibold tabular-nums text-[var(--play-ink-soft)]'
@@ -53,7 +53,7 @@ export const SETUP_FIRE =
   'border-[var(--play-bomb)] bg-[var(--play-bomb)] text-[var(--play-on-art)] hover:border-[var(--play-bomb)]'
 
 /**
- * Gold tile of a won trophy, black glyph, relief and glow
+ * Gold tile of a won trophy
  * @type {string}
  */
 

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 
 /**
- * Server clock read again only when one of the given moments comes
+ * Server clock read at given moments
  * @param {(number | null)[]} moments - Server ms to wake at
  * @param {number} offset - Server minus local ms
  * @param {number} since - Local ms the data was read
@@ -18,7 +18,7 @@ export const useServerAlarm = (
   const [woke, setWoke] = useState(since)
 
   useEffect(() => {
-    // Next moment not reached by the clock given, even if a timer fired a hair early
+    // Next moment not reached by clock
     const shown = Math.max(woke, since) + offset
     const next = moments
       .filter((at): at is number => at !== null && at > shown)

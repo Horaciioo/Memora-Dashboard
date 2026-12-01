@@ -7,7 +7,7 @@ import { requireUser } from '@/core/wrappers/requireUser'
 import type { GuardedSession } from '@/core/wrappers/requireUser'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 
-// Perimeter of an observer, the session id narrows it
+// Perimeter of an observer
 export const OBSERVER_SCOPE: AccessScope = {
   isGlobal: true,
   youtuberIds: [],
@@ -27,9 +27,9 @@ export interface RecruitmentGuard extends GuardedSession {
 }
 
 /**
- * Open one recruitment session as a reader or as an observer
+ * Open recruitment session as reader
  * @param {string} sessionId - Session identifier
- * @return {Promise<RecruitmentGuard>} - Session, helpers and perimeter
+ * @return {Promise<RecruitmentGuard>} - Session
  */
 
 export const requireRecruitment = async (sessionId: string): Promise<RecruitmentGuard> => {

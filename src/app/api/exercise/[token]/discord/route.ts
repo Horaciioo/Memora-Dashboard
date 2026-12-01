@@ -7,11 +7,11 @@ import { OAUTH_STATE_COOKIE } from '@/core/lib/auth/session'
 import { createRedirectRoute } from '@/core/lib/http/route'
 import { buildAuthorizationUrl } from '@/core/services/auth/DiscordService'
 import { devIdentity, SKIPS_DISCORD } from '@/core/services/auth/devIdentity'
-import { exerciseFailure } from '@/core/services/recruitment/exerciseRedirects'
+import { exerciseFailure } from '@/core/services/recruitment/interviews/exerciseRedirects'
 import {
   claimExerciseLink,
   resolveExerciseLink,
-} from '@/core/services/recruitment/ExerciseLinkService'
+} from '@/core/services/recruitment/interviews/ExerciseLinkService'
 import { AUTH_SETTINGS, EXERCISE_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
 
@@ -36,7 +36,7 @@ export const GET = createRedirectRoute({
       maxAge: AUTH_SETTINGS.stateTtlSeconds,
     }
 
-    // Tests skip Discord and play as the candidate the link was made for
+    // Tests skip Discord & play candidate
     if (SKIPS_DISCORD) {
       const claimToken = await claimExerciseLink(token, devIdentity(link.discordId))
       cookieStore.set(EXERCISE_TICKET_COOKIE, packTicket({ token, claimId: claimToken }), {
@@ -49,7 +49,7 @@ export const GET = createRedirectRoute({
 
     cookieStore.set(OAUTH_STATE_COOKIE, packHandshake(handshake), shared)
 
-    // The ticket tells the shared callback whose round trip this is
+    // Ticket tells callback whose trip
     cookieStore.set(EXERCISE_TICKET_COOKIE, packTicket({ token }), shared)
 
     return buildAuthorizationUrl(handshake.state, handshake.codeVerifier)

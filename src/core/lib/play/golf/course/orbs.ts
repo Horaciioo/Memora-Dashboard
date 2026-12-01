@@ -7,10 +7,10 @@ import { SECOND_MS } from '@/utils/constants/time'
 const { orbs, render } = GOLF_SETTINGS
 
 /**
- * Ground reach of a sphere contact at a height gap
+ * Ground reach of sphere contact
  * @param {number} gap - Height between both centres
  * @param {number} radius - Ball radius
- * @return {number} - Reach on the ground, below zero when out of reach
+ * @return {number} - Reach on the ground
  */
 
 export const orbReach = (gap: number, radius: number): number => {
@@ -20,9 +20,9 @@ export const orbReach = (gap: number, radius: number): number => {
 }
 
 /**
- * Ball sphere touched the orb sphere during its last move
+ * Ball touched orb last move
  * @param {GolfBody} body - Body
- * @param {number[]} orb - Orb x, z and floor
+ * @param {number[]} orb - Orb x
  * @return {boolean} - Touched
  */
 
@@ -30,12 +30,12 @@ export const touchesOrb = (body: GolfBody, [x, z, floor]: number[]): boolean => 
   const reach = orbReach(floor + render.orbHover - (body.y + body.radius), body.radius)
   if (reach < 0) return false
 
-  // Swept from the spot before the move
+  // Swept from spot before move
   return segmentDistance([x, z], [body.lastX, body.lastZ, body.x, body.z]) <= reach
 }
 
 /**
- * Free hand takes an orb it touches, a full hand says so once
+ * Free hand takes touched orb
  * @param {GolfWorld} world - Simulation
  * @param {GolfBody} body - Body
  * @param {number} at - Server ms

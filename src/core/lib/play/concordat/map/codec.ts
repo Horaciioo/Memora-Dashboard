@@ -1,6 +1,6 @@
 import { readerOf, writeVarint } from '@/core/lib/play/concordat/bytes'
-import type { ConcordatMap, ConcordatProvince } from '@/types/concordat'
-import type { ConcordatResourceName, ConcordatStyleName } from '@/utils/constants/concordat'
+import type { ConcordatMap, ConcordatProvince } from '@/types/games/concordat'
+import type { ConcordatResourceName, ConcordatStyleName } from '@/utils/constants/games/concordat'
 
 // Format version in the first byte
 const MAP_VERSION = 1
@@ -16,7 +16,7 @@ interface MapMeta {
 }
 
 /**
- * Compact binary map, run-length coded
+ * Compact binary map
  * @param {ConcordatMap} map - Map
  * @return {Uint8Array} - Bytes
  */
@@ -34,7 +34,7 @@ export const encodeMap = (map: ConcordatMap): Uint8Array => {
   const head = new TextEncoder().encode(JSON.stringify(meta))
   const body: number[] = []
 
-  // Runs of the same terrain and province
+  // Runs of the same terrain & province
   let run = 1
   for (let tile = 1; tile <= map.terrain.length; tile++) {
     const isSame =
@@ -51,7 +51,7 @@ export const encodeMap = (map: ConcordatMap): Uint8Array => {
     run = 1
   }
 
-  // Version, meta length, meta, runs
+  // Version
   const out = new Uint8Array(5 + head.length + body.length)
   out[0] = MAP_VERSION
   new DataView(out.buffer).setUint32(1, head.length)
@@ -89,7 +89,7 @@ export const decodeMap = (bytes: Uint8Array): ConcordatMap => {
     tile += size
   }
 
-  // Rebuild province sizes and centres
+  // Rebuild province sizes & centres
   const provinces: ConcordatProvince[] = meta.names.map((name, index) => ({
     id: index + 1,
     name,

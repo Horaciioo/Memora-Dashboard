@@ -1,0 +1,6 @@
+{
+  "maxXpChange": 2000000000,
+  "maxCounter": 100000,
+  "logSize": 150,
+  "maxSelection": 200
+}

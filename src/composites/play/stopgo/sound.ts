@@ -1,11 +1,11 @@
-import { playSound, preloadSounds } from '@/core/lib/play/sounds'
+import { playSound, preloadSounds } from '@/core/lib/play/visuals/sounds'
 import { playLevelOf } from '@/core/store/play/playSound'
 import { STOPGO_SOUNDS } from '@/declarations/play/stopgo/sounds'
 import type { StopGoSoundName } from '@/declarations/play/stopgo/sounds'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * Stop & Go sound at the player's level
+ * Stop & Go sound level
  * @param {StopGoSoundName} sound - Sound
  * @param {number} [level] - Zero to one
  * @return {void}

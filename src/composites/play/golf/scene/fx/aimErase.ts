@@ -1,17 +1,17 @@
 import { fxStage, tickPowers } from '@/composites/play/golf/scene/fx/stage'
 import type { GolfPowerClock } from '@/composites/play/golf/scene/fx/stage'
-import { fxTimingOf } from '@/declarations/play/golf/fx'
-import { GolfPowers } from '@/utils/constants/play'
-import type { GolfPowerName } from '@/utils/constants/play'
+import { fxTimingOf } from '@/declarations/play/golf/look/fx'
+import { GolfPowers } from '@/utils/constants/games/golf'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 /**
- * Share of the aim wiped by the blind pencil, drawn back once it wears off
+ * Blind pencil aim share
  * @param {GolfPowerClock} clock - Power times of the own ball
  * @param {Set<GolfPowerName>} powers - Running powers
  * @param {boolean} isFirst - First frame seen
  * @param {number} now - Local ms
  * @param {boolean} isReduced - Reduced motion asked
- * @return {number} - Zero whole, one gone
+ * @return {number} - Zero whole
  */
 
 export const aimErased = (

@@ -1,7 +1,7 @@
 import { invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { createLinks, listLinks } from '@/core/services/recruitment/ExerciseLinkService'
-import { Permissions } from '@/utils/constants/permissions'
+import { createLinks, listLinks } from '@/core/services/recruitment/interviews/ExerciseLinkService'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.RecruitmentRead,

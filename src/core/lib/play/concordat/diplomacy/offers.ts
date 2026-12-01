@@ -1,20 +1,20 @@
-import { disband } from '@/core/lib/play/concordat/sim/attack'
+import { disband } from '@/core/lib/play/concordat/sim/combat/attack'
 import { alliesOf, clearTie, setTie, tieKindOf } from '@/core/lib/play/concordat/diplomacy/ties'
 import { emit } from '@/core/lib/play/concordat/sim/emit'
 import { openTradeRoutes } from '@/core/lib/play/concordat/trade/open'
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatIntent, ConcordatOffer, ConcordatState } from '@/types/concordat'
+import type { ConcordatIntent, ConcordatOffer, ConcordatState } from '@/types/games/concordat'
 import {
   CONCORDAT_OFFER_ORDER,
   ConcordatOfferKinds,
   ConcordatTies,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 const { diplomacy } = CONCORDAT
 
 /**
- * Put an offer in the inbox of a nation
+ * Offer in nation inbox
  * @param {ConcordatState} state - Game
  * @param {Omit<ConcordatOffer, 'id' | 'expiresAt'>} offer - Offer
  * @return {void}
@@ -33,7 +33,7 @@ export const sendOffer = (
 }
 
 /**
- * Turn a proposal intent into an offer
+ * Proposal intent as offer
  * @param {ConcordatState} state - Game
  * @param {Extract<ConcordatIntent, { kind: 'propose' }>} intent - Proposal
  * @return {void}
@@ -51,7 +51,7 @@ export const propose = (
     about: intent.about,
   })
 
-// Troops between two nations that now hold a treaty go home
+// Troops between treaty nations go home
 const callBackCorps = (state: ConcordatState, first: number, second: number): void => {
   for (const corps of [...state.corps]) {
     const isPair =
@@ -104,7 +104,7 @@ export const answerOffer = (state: ConcordatState, offerId: number, isYes: boole
 }
 
 /**
- * Drop offers that waited too long or lost a party
+ * Drop offers waited too long
  * @param {ConcordatState} state - Game
  * @return {void}
  */

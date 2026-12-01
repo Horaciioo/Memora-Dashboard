@@ -1,8 +1,9 @@
-import type { SceneEvent } from '@/core/lib/modview/scene'
+import type { SceneEvent } from '@/core/lib/modview/view/scene'
 import { fragmentsOf } from '@/core/lib/platforms/twitch/fragments'
 import { twitchChatter } from '@/core/lib/platforms/twitch/helix'
 import { TWITCH_EVENT_COPY } from '@/declarations/platforms/copy'
-import type { ChatBadge, ChatReply, ModAct, ModActKind } from '@/types/modview'
+import type { ChatBadge, ChatReply } from '@/types/live/chat'
+import type { ModAct, ModActKind } from '@/types/live/actions'
 import { SECOND_MS } from '@/utils/constants/time'
 import { automodStatusOf, child } from '@/core/lib/platforms/twitch/payload'
 
@@ -69,7 +70,7 @@ const userOf = (payload: Payload, prefix: string) => ({
  */
 
 const wordsAt = (message: string, boundaries: unknown): string[] => {
-  // Twitch counts code points, never UTF-16 units
+  // Twitch counts code points
   const points = Array.from(message)
 
   return Array.isArray(boundaries)
@@ -116,7 +117,7 @@ const actOf = (
 /**
  * Line a chat message answers
  * @param {Payload} event - Chat message event
- * @return {{ reply?: ChatReply }} - Reply, none when the message stands alone
+ * @return {{ reply?: ChatReply }} - Reply
  */
 
 const replyOf = (event: Payload): { reply?: ChatReply } => {
@@ -265,7 +266,7 @@ const moderateSignals = (event: Payload, id: string, at: string): TwitchSignal[]
       const seconds = Number(detail.wait_time_seconds)
       const minutes = Number(detail.follow_duration_minutes)
       const label = TWITCH_EVENT_COPY.modeActions[action] ?? action
-      // Delay of the slow mode, age of the follower mode
+      // Delay of the slow mode
       const suffix =
         action === 'slow' && seconds > 0
           ? ` (${seconds} s)`
@@ -284,7 +285,7 @@ const moderateSignals = (event: Payload, id: string, at: string): TwitchSignal[]
 }
 
 /**
- * Translate one EventSub notification into what the Mod View and the live need
+ * Translate EventSub notification for live
  * @param {string} type - Subscription type
  * @param {Payload} event - Event payload
  * @param {Object} meta - Notification metadata
@@ -421,7 +422,7 @@ export const translateTwitchEvent = (
       const author = userOf(event, 'user')
       const heldId = text(event.message_id)
 
-      // Twitch let it lapse, the room keeps it as rejected
+      // Twitch let it lapse
       if (status === 'expired')
         return [scene({ kind: 'expire', heldId, by: TWITCH_EVENT_COPY.twitch, at: meta.at })]
 

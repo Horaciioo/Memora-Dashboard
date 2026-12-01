@@ -4,7 +4,7 @@ import { UNBAN_TICKET_COOKIE } from '@/core/lib/auth/unbanTicket'
 import { createPublicRoute } from '@/core/lib/http/route'
 import { identityFor, unpackUnbanTicket } from '@/core/lib/unban/ticket'
 import { readFollowUp } from '@/core/services/unban/UnbanRequestService'
-import type { PublicRequestView } from '@/types/unban'
+import type { PublicRequestView } from '@/types/live/unban'
 
 export const GET = createPublicRoute({
   rateLimit: 'unbanPublic',

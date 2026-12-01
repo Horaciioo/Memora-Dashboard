@@ -3,10 +3,10 @@
 import AppLink from '@/components/elements/navigation/AppLink'
 import { LeaveModViewButton } from '@/composites/modview/LeaveModViewButton'
 import { MODVIEW_MOBILE_COPY as COPY } from '@/declarations/modview/mobile'
-import { MODVIEW_TEAM_COPY as TEAM_COPY } from '@/declarations/modview/watch'
+import { MODVIEW_TEAM_COPY as TEAM_COPY } from '@/declarations/modview/settings/watch'
 import { ROUTES } from '@/declarations/navigation'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_MOBILE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
@@ -14,9 +14,9 @@ export interface MobileHeaderProps {
   title: string
   icon: IconName
   onTeam?: () => void
-  // Colour class of the team glyph, the viewer's role
+  // Colour class of the team glyph
   teamTone?: string
-  // Corner where the page in view puts its controls
+  // Corner where page puts controls
   slotRef: (element: HTMLElement | null) => void
   leaveLiveId?: string
 }

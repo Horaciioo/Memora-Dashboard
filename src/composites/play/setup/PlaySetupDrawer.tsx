@@ -11,9 +11,9 @@ import { Drawer } from '@/components/structures/overlays/Drawer'
 import { PlayGameArt } from '@/composites/play/brand/PlayGameArt'
 import { PlayGameLogo } from '@/composites/play/brand/PlayGameLogo'
 import { PLAY_GAMES, PLAY_HUB_COPY, playKeysOf } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { DRAWER_STYLES, PLAY_SETUP } from '@/declarations/ui/variants'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Words of a setup drawer
@@ -29,16 +29,16 @@ export interface PlaySetupCopy {
 
 export interface PlaySetupDrawerProps {
   open: boolean
-  // Game being set up, dresses the sheet
+  // Game being set up
   game: PlayGameName
   isSaving: boolean
-  // Rules of a waiting game, not a new one
+  // Rules of a waiting game
   isEditing: boolean
-  // Choices hold, the game may open
+  // Choices hold
   canSubmit: boolean
-  // Words of the last button when a step follows
+  // Last button words when step follows
   submitLabel?: string
-  // Single footer row, save and cancel on every tab
+  // Single footer row
   isCompact?: boolean
   copy: PlaySetupCopy
   tabs: TabItem[]
@@ -49,8 +49,8 @@ export interface PlaySetupDrawerProps {
 }
 
 /**
- * Sheet of a game's rules: the game's scene on top, one card per setting, then steps and create
- * @param {PlaySetupDrawerProps} props - Sheet state, tabs and body
+ * Game rules sheet cards
+ * @param {PlaySetupDrawerProps} props - Sheet state
  * @return {JSX.Element}
  */
 

@@ -1,7 +1,7 @@
-import { STORAGE_BUCKETS } from '@/declarations/system/storage'
-import { Dotted } from '@/components/elements/display/Dotted'
+import { STORAGE_BUCKETS } from '@/declarations/system/infrastructure/storage'
+import { Dotted } from '@/components/elements/display/text/Dotted'
 import { CONSOLE_BLOCK } from '@/declarations/ui/blocks'
-import type { LargeFile } from '@/core/services/system/ConsoleService'
+import type { LargeFile } from '@/core/services/system/monitoring/ConsoleService'
 import { formatDayTime } from '@/utils/format/time/dates'
 import { formatBytes } from '@/utils/format/numbers'
 
@@ -11,7 +11,7 @@ export interface LargestFilesProps {
 
 /**
  * Heaviest stored files
- * @param {LargeFile[]} files - Files, heaviest first
+ * @param {LargeFile[]} files - Files
  * @return {JSX.Element}
  */
 

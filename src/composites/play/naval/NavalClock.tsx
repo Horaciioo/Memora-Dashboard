@@ -8,10 +8,10 @@ import { cn } from '@/utils/classnames'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Bar and seconds of a clock running down to a deadline
+ * Clock bar counting to deadline
  * @param {Object} props - Clock
  * @param {number} props.serverTime - Server time of the board
- * @param {number} props.endsAt - Deadline, server milliseconds
+ * @param {number} props.endsAt - Deadline
  * @param {number} props.totalSeconds - Length of the full clock
  * @param {number} props.alertSeconds - Red under this
  * @return {JSX.Element}

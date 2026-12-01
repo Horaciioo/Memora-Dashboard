@@ -10,19 +10,19 @@ import { readSeatSessionIds } from '@/core/services/recruitment/readers/SeatRead
 import { SCOPE_SETTINGS } from '@/declarations/configurations/settings'
 import { SCOPE_TARGETS } from '@/declarations/access/scope'
 import type { ScopeTarget } from '@/declarations/access/scope'
-import type { PermissionHelpers, SessionUser } from '@/types/auth'
-import { OPEN_LIVE_STATUSES } from '@/utils/constants/lives'
-import { Permissions } from '@/utils/constants/permissions'
+import type { PermissionHelpers, SessionUser } from '@/types/people/auth'
+import { OPEN_LIVE_STATUSES } from '@/utils/constants/live/lives'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 /**
- * Creators a member is allowed to reach
+ * Creators member may reach
  * @typedef {Object} AccessScope
  * @property {boolean} isGlobal - Sees every creator
  * @property {string[]} youtuberIds - Creators in perimeter
  * @property {string | null} activeYoutuberId - Creator the perimeter is narrowed to
- * @property {string[]} [reinforcedLiveIds] - Open lives the member was called to as reinforcement
- * @property {string[]} [seatSessionIds] - Recruitment sessions a temporary seat opens, whatever the creator
- * @property {boolean} [bySeat] - Recruitment sessions are reached by seat alone
+ * @property {string[]} [reinforcedLiveIds] - Open lives member called as reinforcement
+ * @property {string[]} [seatSessionIds] - Recruitment sessions a temporary seat opens
+ * @property {boolean} [bySeat] - Recruitment reached by seat alone
  */
 
 export interface AccessScope {
@@ -34,7 +34,7 @@ export interface AccessScope {
   bySeat?: boolean
 }
 
-// Teams a responsable leads widen their perimeter to the whole creator
+// Responsable teams widen to creator
 const leadPerimeter = cache(async (accountId: string): Promise<string[]> => {
   const teams = await prisma.team.findMany({
     where: { leads: { some: { accountId } }, archived: false },
@@ -45,7 +45,7 @@ const leadPerimeter = cache(async (accountId: string): Promise<string[]> => {
 })
 
 /**
- * Open lives a member was called to as reinforcement, whatever their creators
+ * Open lives member was called to
  * @param {string} accountId - Member
  * @return {Promise<string[]>} - Live identifiers
  */
@@ -60,7 +60,7 @@ const reinforcedLives = async (accountId: string): Promise<string[]> => {
 }
 
 /**
- * Resolve the creators a member may read
+ * Resolve creators member may read
  * @param {SessionUser} viewer - Signed-in member
  * @param {PermissionHelpers} access - Permission helpers
  * @return {Promise<AccessScope>} - Perimeter
@@ -80,7 +80,7 @@ export const readScope = async (
 }
 
 /**
- * Recruitment sessions a member reaches through a temporary seat
+ * Recruitment sessions via temporary seat
  * @param {SessionUser} viewer - Signed-in member
  * @param {PermissionHelpers} access - Permission helpers
  * @return {Promise<Pick<AccessScope, 'seatSessionIds' | 'bySeat'>>} - Seat part of the perimeter
@@ -91,12 +91,12 @@ const readSeats = async (
   access: PermissionHelpers
 ): Promise<Pick<AccessScope, 'seatSessionIds' | 'bySeat'>> => ({
   seatSessionIds: await readSeatSessionIds(viewer.id),
-  // Those who manage recruitment keep their creators, the others keep their seats
+  // Recruitment managers keep their creators
   bySeat: !access.can(Permissions.RecruitmentManage),
 })
 
 /**
- * Creators a member may read, before any reinforcement
+ * Creators a member may read
  * @param {SessionUser} viewer - Signed-in member
  * @param {PermissionHelpers} access - Permission helpers
  * @return {Promise<AccessScope>} - Perimeter
@@ -108,7 +108,7 @@ const readBaseScope = async (
 ): Promise<AccessScope> => {
   const active = await readActiveCreator()
 
-  // An administrator or an employee always stays global
+  // Admin or employee stays global
   if (access.isGlobal) return { isGlobal: true, youtuberIds: [], activeYoutuberId: active }
 
   if (!access.isResponsable) {
@@ -154,10 +154,10 @@ export const readFullPerimeter = async (
 }
 
 /**
- * Whole perimeter as a scope, outside any request (sockets)
+ * Whole perimeter as a scope
  * @param {SessionUser} viewer - Signed-in member
  * @param {PermissionHelpers} access - Permission helpers
- * @return {Promise<AccessScope>} - Perimeter, never narrowed
+ * @return {Promise<AccessScope>} - Perimeter
  */
 
 export const readFullScope = async (
@@ -175,7 +175,7 @@ export const readFullScope = async (
 })
 
 /**
- * Narrow a query to the creators in perimeter
+ * Narrow query to perimeter creators
  * @param {ScopeTarget} target - Scopable model
  * @param {AccessScope} scope - Perimeter
  * @param {T} [where] - Clause the caller already built
@@ -205,7 +205,7 @@ export const scopedWhere = <T extends object>(
   const ids = scope.youtuberIds
   const reach = { youtubers: { some: { id: { in: ids } } } }
 
-  // Shared rows may carry no creator at all
+  // Shared rows may carry no creator
   const open = SCOPE_SETTINGS.includeUnassigned
   const filter =
     kind === 'relation'
@@ -220,7 +220,7 @@ export const scopedWhere = <T extends object>(
 
   const scoped = { AND: [base, filter] }
 
-  // A live the member was called to reinforce is theirs whatever the creator
+  // Reinforced live is theirs regardless
   const reinforced = target === 'live' ? (scope.reinforcedLiveIds ?? []) : []
   if (reinforced.length === 0) return scoped as unknown as T
 
@@ -248,7 +248,7 @@ export const assertInScope = (scope: AccessScope, youtuberId: string | null): vo
  * Guard a write naming several creators
  * @param {AccessScope} scope - Perimeter
  * @param {string[]} youtuberIds - Creators carried by the row
- * @return {void} - Throws when one is out of perimeter
+ * @return {void} - Throws when out of perimeter
  */
 
 export const assertAllInScope = (scope: AccessScope, youtuberIds: string[]): void => {
@@ -270,12 +270,12 @@ const single = (youtuberId: string | null | undefined): string[] => (youtuberId 
 // Creators a shared row carries
 const HELD_CREATORS = { youtubers: { select: { id: true } } } as const
 
-// Identifiers of the creators a row carries
+// Identifiers of creators in row
 const heldBy = (row: { youtubers: { id: string }[] } | null): string[] =>
   row?.youtubers.map((youtuber) => youtuber.id) ?? []
 
 /**
- * Where each scoped model keeps its creators
+ * Where each scoped model keeps creators
  * @type {Record<string, (id: string) => Promise<string[]>>}
  */
 
@@ -303,7 +303,7 @@ const SCOPE_LOOKUPS = {
 } as const
 
 /**
- * Model whose creator is reachable by identifier
+ * Model with creator by identifier
  * @type {keyof typeof SCOPE_LOOKUPS}
  */
 
@@ -324,7 +324,7 @@ export const assertRowInScope = async (
 ): Promise<void> => {
   if (scope.isGlobal) return
 
-  // One creator in perimeter is enough to reach a shared row
+  // One creator reaches shared row
   const creators = await SCOPE_LOOKUPS[target](id)
   if (creators.length === 0) return assertInScope(scope, null)
   if (creators.some((creator) => scope.youtuberIds.includes(creator))) return
@@ -360,7 +360,7 @@ export const assertAccountInScope = async (
  * @param {LookupTarget} target - Scopable model
  * @param {string[]} ids - Row identifiers
  * @param {AccessScope} scope - Perimeter
- * @return {Promise<void>} - Throws on the first row out of perimeter
+ * @return {Promise<void>} - Throws on row out of perimeter
  */
 
 export const assertRowsInScope = async (

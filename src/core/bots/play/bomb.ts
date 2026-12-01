@@ -2,10 +2,10 @@ import 'server-only'
 
 import { personaOf } from '@/core/bots/play/persona'
 import { latest, pauseAfter, pickOne, seeded } from '@/core/bots/play/random'
-import { frenchWords } from '@/core/lib/play/dictionary'
+import { frenchWords } from '@/core/lib/play/words/dictionary'
 import type { bombView } from '@/core/services/play/bomb/BombViewService'
 import { PLAY_BOT_SETTINGS } from '@/declarations/play/bots'
-import type { PlayBotStrategy } from '@/types/play'
+import type { PlayBotStrategy } from '@/types/games/play/bots'
 
 // Bots below this like short words
 const PICKY = 0.4
@@ -29,7 +29,7 @@ const wordFor = async (
     if (word.includes(prompt) && !word.includes(' ') && !used.has(word)) fitting.push(word)
   }
 
-  // Short words or long ones, by taste
+  // Short words or long ones
   fitting.sort((left, right) => left.length - right.length)
   const picked = pickOne(fitting)
 
@@ -39,7 +39,7 @@ const wordFor = async (
 }
 
 /**
- * Bomb Party bot, misses by level
+ * Bomb Party bot
  * @type {PlayBotStrategy}
  */
 
@@ -50,12 +50,12 @@ export const BOMB_BOT: PlayBotStrategy = {
 
     const persona = personaOf(botId)
 
-    // Blank on this syllable, the bomb blows
+    // Blank on this syllable
     const turn = `${board.prompt}:${board.feed[0]?.id ?? ''}`
     if (seeded(`${botId}:${turn}`) < PLAY_BOT_SETTINGS.bomb.failRate[level] * persona.sloppy)
       return null
 
-    // Words on screen and the refused one
+    // Words on screen & the refused one
     const used = new Set(board.feed.map((line) => line.values.word).filter(Boolean))
     if (board.miss) used.add(board.miss.word)
     const word = await wordFor(board.prompt, used, persona.taste)

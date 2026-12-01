@@ -4,9 +4,9 @@ import { captainsOf } from '@/composites/play/naval/setup/captains'
 import type { NavalFace } from '@/composites/play/naval/setup/captains'
 import { NavalBattle } from '@/composites/play/naval/battle/NavalBattle'
 import { NavalPlacement } from '@/composites/play/naval/setup/NavalPlacement'
-import { useNavalBoard } from '@/core/hooks/data/play/useNavalBoard'
+import { useNavalBoard } from '@/core/hooks/data/play/games/useNavalBoard'
 import type { NavalBoardView } from '@/core/lib/play/naval/state'
-import { NavalPhases } from '@/utils/constants/play'
+import { NavalPhases } from '@/utils/constants/games/naval'
 
 export interface NavalBoardProps {
   sessionId: string
@@ -16,8 +16,8 @@ export interface NavalBoardProps {
 }
 
 /**
- * Naval table: placement first, then the battle and its result
- * @param {NavalBoardProps} props - Board and table
+ * Naval table placement first
+ * @param {NavalBoardProps} props - Board & table
  * @return {JSX.Element}
  */
 

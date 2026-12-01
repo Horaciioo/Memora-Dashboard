@@ -1,4 +1,4 @@
-import { leafPaths } from '@/core/lib/play/laurel'
+import { leafPaths } from '@/core/lib/play/progress/laurel'
 import { cn } from '@/utils/classnames'
 
 export interface LaurelLeafProps {
@@ -8,17 +8,17 @@ export interface LaurelLeafProps {
   length: number
   // Gradient url painting the blade
   fill: string
-  // Veins and reflections
+  // Veins & reflections
   rich: boolean
   // Plain white silhouette for masks
   flat?: boolean
-  // Sway delay in seconds, none when still
+  // Sway delay in seconds
   delay?: number
 }
 
 /**
  * One laurel leaf
- * @param {LaurelLeafProps} props - Placement and paint
+ * @param {LaurelLeafProps} props - Placement & paint
  * @return {JSX.Element}
  */
 

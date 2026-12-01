@@ -3,7 +3,7 @@ import { CUP_HOLE } from '@/core/lib/play/golf/course/cup'
 import type { GolfHazard, GolfHole } from '@/core/lib/play/golf'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 import { GOLF_SETTINGS } from '@/declarations/play/golf/settings'
-import { GolfPowers } from '@/utils/constants/play'
+import { GolfPowers } from '@/utils/constants/games/golf'
 
 // Polyline in 3D
 export type GolfHitboxLine = [number, number, number][]
@@ -25,7 +25,7 @@ const ringOf = (x: number, y: number, z: number, radius: number): GolfHitboxLine
   })
 
 /**
- * Wireframe of every collider of a hole, the cup disc included
+ * Hole collider wireframe
  * @param {GolfHole} hole - Hole
  * @param {GolfHazard[]} hazards - Laid powers
  * @param {number} at - Server ms
@@ -46,7 +46,7 @@ export const hitboxLines = (
     [wall.ax, wall.fa + lift, wall.az],
     [wall.bx, wall.fb + lift, wall.bz],
   ])
-  // Round shapes and the spinner reach
+  // Round shapes & the spinner reach
   const bumpers = [
     ...hole.bumpers,
     ...hazards

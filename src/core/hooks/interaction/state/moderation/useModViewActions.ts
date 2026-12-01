@@ -1,7 +1,7 @@
 'use client'
 
-import { resolveVoteCommand } from '@/core/lib/modview/votes'
-import type { VoteDialog } from '@/core/lib/modview/votes'
+import { resolveVoteCommand } from '@/core/lib/modview/votes/votes'
+import type { VoteDialog } from '@/core/lib/modview/votes/votes'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import {
@@ -9,19 +9,20 @@ import {
   parseChatCommand,
   rememberRung,
   writeRungCommand,
-} from '@/core/lib/modview/commands'
-import type { PanelMemory } from '@/core/lib/modview/commands'
+} from '@/core/lib/modview/chat/commands'
+import type { PanelMemory } from '@/core/lib/modview/chat/commands'
 import { gateIntent } from '@/core/lib/modview/gate'
 import { MODVIEW_COMMAND_COPY, MODVIEW_PANEL_COPY } from '@/declarations/modview/copy'
-import type { ActContext, Chatter, ModViewDriver, ModViewIntent } from '@/types/modview'
-import type { SanctionOffenseCard } from '@/types/sanctions'
-import { SanctionKinds } from '@/utils/constants/moderation'
-import type { PermissionName } from '@/utils/constants/permissions'
+import type { ActContext, ModViewDriver, ModViewIntent } from '@/types/live/modview'
+import type { Chatter } from '@/types/live/chat'
+import type { SanctionOffenseCard } from '@/types/live/sanctions'
+import { SanctionKinds } from '@/utils/constants/live/moderation'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
-// Gestures that settle what was suggested about a viewer
+// Gestures settle viewer suggestion
 const SETTLING_KINDS: ModViewIntent['kind'][] = ['delete', 'warn', 'timeout', 'ban']
 
-// Rung a prefilled line carries until it is sent
+// Rung prefilled line carries until sent
 interface PendingRung {
   chatterId: string
   offenseId: string
@@ -29,7 +30,7 @@ interface PendingRung {
 }
 
 /**
- * Take back a sanction mark Twitch refused, unless a later gesture replaced it
+ * Take back Twitch refused sanction
  * @param {Record<string, string>} acted - Marks
  * @param {string} chatterId - Viewer
  * @param {string} stamp - Mark refused
@@ -52,14 +53,14 @@ const undoActed = (
 }
 
 /**
- * Gestures of a Mod View: permission gate, acting, the chat line and the sanctions panel
+ * Mod View gestures & sanctions panel
  * @param {Object} input - Sources
  * @param {ModViewDriver} input.driver - Data source
  * @param {PermissionName[]} input.permissions - Held on this live
  * @param {PanelMemory} input.initialMemory - Rungs already applied
  * @param {string | null} input.onBehalfOfId - Member the gestures are made for
  * @param {boolean} [input.quiet] - Locks say nothing
- * @return {Object} - State and gestures
+ * @return {Object} - State & gestures
  */
 
 export const useModViewActions = (input: {
@@ -77,7 +78,7 @@ export const useModViewActions = (input: {
   const [pending, setPending] = useState<PendingRung | null>(null)
   const [voteDialog, setVoteDialog] = useState<VoteDialog | null>(null)
   const [memory, setMemory] = useState<PanelMemory>(initialMemory)
-  // Viewers sanctioned from here, with the moment
+  // Viewers sanctioned from here
   const [acted, setActed] = useState<Record<string, string>>({})
 
   // Every chatter on screen
@@ -132,12 +133,12 @@ export const useModViewActions = (input: {
     ]
   )
 
-  // A refused gesture never reaches the driver
+  // Refused gesture never reaches driver
   const act = useCallback(
     (intent: ModViewIntent, context: ActContext = {}) => {
       if (!gate(intent).allowed) return
 
-      // Shown at once, taken back if Twitch refuses
+      // Shown at once
       const chatterId = 'chatterId' in intent ? intent.chatterId : null
       const stamp = new Date().toISOString()
       const settles = chatterId !== null && SETTLING_KINDS.includes(intent.kind)
@@ -248,7 +249,7 @@ export const useModViewActions = (input: {
         return
       }
 
-      // The rung counts only for the viewer it was written for, act keeps it
+      // Rung counts only for written viewer
       const fromPanel = parsed.target && pending?.chatterId === parsed.target.id ? pending : null
       act(parsed.intent, {
         ...(parsed.target ? { targetLogin: parsed.target.login } : {}),
@@ -268,7 +269,7 @@ export const useModViewActions = (input: {
     if (!text.startsWith('/')) setPending(null)
   }
 
-  // A line a suggestion wrote, applied to the rung it stands for
+  // A line a suggestion wrote
   const useLine = (text: string, rung?: { chatterId: string; offenseId: string; rung: number }) => {
     setDraft(text)
     setHint(null)

@@ -84,7 +84,7 @@ const error: NexusHandler = async ({ args }) => {
   }
 }
 
-// A short code is the head of a request identifier
+// Short code is head of identifier
 const findByCode = async (code: string) => {
   const recent = await prisma.errorEvent.findMany({
     where: { requestId: { not: null } },
@@ -174,7 +174,7 @@ const trace: NexusHandler = async ({ args }) => {
 }
 
 /**
- * Handlers of the error journal and logs
+ * Handlers of the error journal & logs
  * @type {Record<string, NexusHandler>}
  */
 

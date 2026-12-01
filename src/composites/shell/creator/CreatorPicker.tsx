@@ -1,23 +1,23 @@
 'use client'
 
 import { useTransition, type ReactNode } from 'react'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { pickCreator } from '@/app/(dashboard)/actions'
 import { VIEW_COPY } from '@/declarations/access/copy'
 import { CREATOR_PICKER } from '@/declarations/ui/blocks'
-import { ICONS } from '@/declarations/ui/icons'
-import { accentVars } from '@/declarations/ui/theme'
-import type { CreatorLead } from '@/types/access'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import { accentVars } from '@/declarations/ui/theme/accents'
+import type { CreatorLead } from '@/types/people/access'
 import { cn } from '@/utils/classnames'
 
 export interface CreatorPickerProps {
   creators: CreatorLead[]
   activeYoutuberId: string | null
-  // A sheet has room for a heading
+  // Sheet has room for heading
   labelled?: boolean
   // Sits beside the heading
   labelSlot?: ReactNode
-  // Heading and portraits on the middle axis
+  // Heading & portraits on the middle axis
   isCentered?: boolean
   onPicked?: () => void
 }
@@ -28,7 +28,7 @@ export interface CreatorPickerProps {
  * @param {string | null} activeYoutuberId - Creator the view is narrowed to
  * @param {boolean} [labelled] - Renders the heading above the portraits
  * @param {ReactNode} [labelSlot] - Node placed next to the heading
- * @param {boolean} [isCentered] - Heading and portraits on the middle axis
+ * @param {boolean} [isCentered] - Heading & portraits on the middle axis
  * @param {() => void} [onPicked] - Called once a choice is made
  * @return {JSX.Element}
  */

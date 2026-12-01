@@ -7,14 +7,14 @@ import { findNexusSession, matchesCsrf } from '@/core/services/nexus/NexusSessio
 import { requireOwner } from '@/core/wrappers/requireNexus'
 import { NEXUS_COPY } from '@/declarations/nexus/copy'
 import { NEXUS_PATHS } from '@/declarations/nexus/paths'
-import { cookieName } from '@/utils/constants/cookies'
+import { cookieName } from '@/utils/constants/access/cookies'
 
 export const POST = createProtectedRoute({
   rateLimit: 'nexus',
   handler: async (context) => {
     const { host, caller } = await requireOwner(context.session, context.request)
 
-    // A locked console still answers its one opening command
+    // Locked console answers one command
     const token = (await cookies()).get(cookieName('nexus'))?.value
     const lookup = await findNexusSession(token, host, caller, 'UNLOCKED')
     if (lookup.state === 'reauth') throw notAuthenticated(NEXUS_COPY.reauthNeeded)

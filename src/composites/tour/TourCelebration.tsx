@@ -20,7 +20,7 @@ const CONFETTI_COLOURS = [
 ]
 
 /**
- * The visit is over: the stamp of a finished course slams in the middle of the screen
+ * Visit over course stamp
  * @return {JSX.Element}
  */
 

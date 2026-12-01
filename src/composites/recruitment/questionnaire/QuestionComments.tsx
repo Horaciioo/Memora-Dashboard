@@ -1,6 +1,6 @@
 'use client'
 
-import { CommentThread } from '@/components/structures/data/CommentThread'
+import { CommentThread } from '@/components/structures/data/comments/CommentThread'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
 
 export interface QuestionCommentsProps {
@@ -10,7 +10,7 @@ export interface QuestionCommentsProps {
 }
 
 /**
- * Remarks left under one question of the interview
+ * Remarks under interview question
  * @param {string} candidateId - Applicant interviewed
  * @param {string} questionKey - Question of the bank
  * @param {boolean} [disabled] - Blocks writing

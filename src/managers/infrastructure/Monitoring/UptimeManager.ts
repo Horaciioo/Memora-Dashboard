@@ -2,7 +2,7 @@ import 'server-only'
 
 import type Sharding from '@/managers/infrastructure/Core/Sharding'
 import type LoggerManager from '@/managers/infrastructure/Core/LoggerManager'
-import type { ProbeResult, ProbeStatus, UptimeConfig } from '@/types/infrastructure'
+import type { ProbeResult, ProbeStatus, UptimeConfig } from '@/types/system/infrastructure'
 
 /**
  * Uptime manager

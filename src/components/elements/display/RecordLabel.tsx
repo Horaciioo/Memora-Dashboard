@@ -1,4 +1,4 @@
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { RECORD_LABEL } from '@/declarations/ui/variants'
 import type { AvatarSize } from '@/declarations/ui/variants/surfaces'
 
@@ -9,7 +9,7 @@ export interface CreatorLabelProps {
 }
 
 /**
- * Creator shown by portrait and name
+ * Creator shown by portrait & name
  * @param {string} name - Creator name
  * @param {string | null} [image] - Portrait URL
  * @param {AvatarSize} [size] - Portrait size
@@ -48,7 +48,7 @@ export interface ProjectLabelProps {
 }
 
 /**
- * Project shown by glyph and title
+ * Project shown by glyph & title
  * @param {string} title - Project title
  * @param {string | null} [emoji] - Project glyph
  * @return {JSX.Element}

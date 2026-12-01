@@ -1,5 +1,5 @@
 /**
- * Read an environment secret, empty reads as absent
+ * Read an environment secret
  * @param {string | undefined} raw - Raw value
  * @return {string | null} - Value or nothing
  */

@@ -3,14 +3,14 @@ import type { Color } from 'three'
 
 /**
  * Round avatar with a seat ring
- * @param {Object} input - Player and look
+ * @param {Object} input - Player & look
  * @param {string} input.name - Player name
  * @param {string | null} input.url - Avatar picture
  * @param {Color} input.color - Seat colour
  * @param {Color} input.shade - Letter colour
  * @param {number} input.pixels - Canvas edge
  * @param {number} input.ring - Ring width
- * @return {CanvasTexture} - Texture, picture once loaded
+ * @return {CanvasTexture} - Texture
  */
 
 export const avatarTexture = ({

@@ -5,15 +5,15 @@ import { useState } from 'react'
 import { BottomSheet } from '@/components/structures/overlays/BottomSheet'
 import { LiveReinforcementEditor } from '@/composites/lives/coordination/LiveReinforcementEditor'
 import type { TeamTools } from '@/composites/modview/memberMenu'
-import { TeamChatPanel } from '@/composites/modview/TeamChatPanel'
-import { TeamPanel } from '@/composites/modview/TeamPanel'
-import { useTeamChatAlerts } from '@/core/hooks/data/lives/useTeamChatAlerts'
-import { canSeeScope } from '@/core/lib/lives/teamChat'
-import type { MentionSeats } from '@/core/lib/lives/teamChat'
+import { TeamChatPanel } from '@/composites/modview/team/TeamChatPanel'
+import { TeamPanel } from '@/composites/modview/team/TeamPanel'
+import { useTeamChatAlerts } from '@/core/hooks/data/lives/chat/useTeamChatAlerts'
+import { canSeeScope } from '@/core/lib/lives/chat/teamChat'
+import type { MentionSeats } from '@/core/lib/lives/chat/teamChat'
 import { TEAM_CHAT_COPY, TEAM_CHAT_ENABLED, TEAM_CHAT_SCOPES } from '@/declarations/lives/teamChat'
-import { MODVIEW_TEAM_COPY as TEAM_COPY } from '@/declarations/modview/watch'
+import { MODVIEW_TEAM_COPY as TEAM_COPY } from '@/declarations/modview/settings/watch'
 import { MODVIEW_MOBILE, MODVIEW_TEAM_CHAT } from '@/declarations/ui/variants'
-import type { LiveFocusView } from '@/types/lives'
+import type { LiveFocusView } from '@/types/live/lives'
 
 export interface MobileTeamPageProps {
   liveId: string
@@ -30,7 +30,7 @@ export interface MobileTeamPageProps {
 }
 
 /**
- * Internal chat of the team, with the members present one touch away
+ * Internal chat of the team
  * @param {MobileTeamPageProps} props - Page props
  * @return {JSX.Element}
  */
@@ -88,7 +88,7 @@ export const MobileTeamPage = ({
 }
 
 /**
- * Page shown when no real live holds the team
+ * Page when team has no live
  * @return {JSX.Element}
  */
 
@@ -101,7 +101,7 @@ export const MobileTeamOffline = () => (
 )
 
 /**
- * Team page while the internal chat is hidden: the roster alone
+ * Roster page hidden chat
  * @param {MobileTeamPageProps} props - Page props
  * @return {JSX.Element}
  */

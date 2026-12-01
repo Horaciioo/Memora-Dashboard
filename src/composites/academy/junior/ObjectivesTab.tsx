@@ -1,6 +1,6 @@
 'use client'
 
-import { Byline } from '@/components/elements/display/Byline'
+import { Byline } from '@/components/elements/display/avatars/Byline'
 import { Button } from '@/components/elements/actions/Button'
 import { Status } from '@/components/elements/display/Status'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
@@ -9,11 +9,11 @@ import { Section } from '@/components/structures/page/Section'
 import { useJuniorState } from '@/composites/academy/junior/JuniorFileContext'
 import { useDragAndDrop } from '@/core/hooks/interaction/gestures/useDragAndDrop'
 import { useEditGestures } from '@/core/hooks/interaction/gestures/useEditGestures'
-import { objectivesUnlocked } from '@/core/lib/academy/objectives'
+import { objectivesUnlocked } from '@/core/lib/academy/training/objectives'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { GUIDE_BEACONS } from '@/declarations/academy/guides'
 import { OBJECTIVE_STATUS_REGISTRY } from '@/declarations/academy/registries'
-import { BEACON_ATTRIBUTE } from '@/declarations/ui/beacons'
+import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
 import { LIST_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 import { formatDay } from '@/utils/format/time/dates'
@@ -22,7 +22,7 @@ import { formatDay } from '@/utils/format/time/dates'
 const CONTAINER = 'objectives'
 
 /**
- * Personal objectives, dragged into order once the practice has begun
+ * Personal objectives
  * @return {JSX.Element}
  */
 

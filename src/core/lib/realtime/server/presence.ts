@@ -3,22 +3,26 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { invalidInput } from '@/core/lib/errors'
 import { membersOf } from '@/core/lib/realtime/members'
-import { touchPlaySeen } from '@/core/services/play/SeenService'
+import { touchPlaySeen } from '@/core/services/play/progress/SeenService'
 import { eventFrame } from '@/core/lib/realtime/server/frames'
 import type { RealtimeConnection, RealtimeRequest } from '@/core/lib/realtime/server/types'
-import { PLAY_TOPICS } from '@/declarations/play/topics'
+import { PLAY_TOPICS } from '@/declarations/play/progress/topics'
 import { PRESENCE_COPY } from '@/declarations/system/presence'
-import { REALTIME_EVENTS, REALTIME_OPS, REALTIME_SETTINGS } from '@/declarations/system/realtime'
-import type { PresenceMember, PresenceSeat, PresenceState } from '@/types/presence'
-import { Availabilities } from '@/utils/constants/availability'
-import type { AvailabilityName } from '@/utils/constants/availability'
+import {
+  REALTIME_EVENTS,
+  REALTIME_OPS,
+  REALTIME_SETTINGS,
+} from '@/declarations/system/infrastructure/realtime'
+import type { PresenceMember, PresenceSeat, PresenceState } from '@/types/people/presence'
+import { Availabilities } from '@/utils/constants/organisation/availability'
+import type { AvailabilityName } from '@/utils/constants/organisation/availability'
 import { SECOND_MS } from '@/utils/constants/time'
 
 // Longest place accepted
 const MAX_PLACE_LENGTH = 160
 
 /**
- * Who stands in one topic, memory only
+ * Who stands in one topic
  * @typedef {Object} PresenceRoom
  */
 
@@ -37,19 +41,19 @@ const globalForPresence = globalThis as unknown as {
 }
 
 const rooms = (globalForPresence.presenceRooms ??= new Map())
-// Members showing offline, and members already read
+// Members showing offline
 const hidden = (globalForPresence.presenceHidden ??= new Set())
 const known = (globalForPresence.presenceKnown ??= new Set())
 
 /**
- * Seats and departures a room shows
+ * Seats & departures a room shows
  * @param {string} topic - Room
  * @param {PresenceRoom} room - Room
  * @return {PresenceMember[]} - Members
  */
 
 const shownMembers = (topic: string, room: PresenceRoom): PresenceMember[] => {
-  // A game needs its seated players, shown or not
+  // A game needs its seated players
   const isShown = (accountId: string) =>
     PLAY_TOPICS.sessionIdOf(topic) !== null || !hidden.has(accountId)
 
@@ -88,7 +92,7 @@ const schedule = (topic: string): void => {
 }
 
 /**
- * Seat removal, faded once the last tab goes
+ * Seat removal
  * @param {string} topic - Room
  * @param {RealtimeConnection} connection - Socket
  * @return {void}
@@ -100,18 +104,18 @@ const leave = (topic: string, connection: RealtimeConnection): void => {
   if (!room || !seat) return
   room.seats.delete(connection)
 
-  // Other tabs of the member keep them in
+  // Member tabs keep them in
   const isStill = [...room.seats.values()].some((other) => other.accountId === seat.accountId)
   if (!isStill) {
     room.departed.set(seat.accountId, { ...seat, status: 'left', at: Date.now() })
-    // Play remembers when a member left it
+    // Play remembers when member left
     if (topic === PLAY_TOPICS.lobbies) void touchPlaySeen(seat.accountId).catch(() => undefined)
   }
   schedule(topic)
 }
 
 /**
- * Drop silent seats and old departures
+ * Drop silent seats & old departures
  * @return {void}
  */
 
@@ -131,7 +135,7 @@ const sweep = (): void => {
 }
 
 /**
- * Show or hide a member in every room
+ * Show or hide member in rooms
  * @param {string} accountId - Member
  * @param {AvailabilityName} choice - Chosen availability
  * @return {void}
@@ -168,7 +172,7 @@ const learnAvailability = (accountId: string): void => {
 }
 
 /**
- * Seat a socket in a room, its access already checked
+ * Seat a socket in a room
  * @param {string} topic - Room
  * @param {RealtimeConnection} connection - Socket
  * @return {() => void} - Leaves
@@ -226,7 +230,7 @@ const readReport = (data: unknown): { topic: string; state: PresenceState } => {
 }
 
 /**
- * Presence requests, a seat is the authorisation
+ * Presence requests
  * @type {Record<string, RealtimeRequest>}
  */
 
@@ -234,10 +238,10 @@ export const PRESENCE_REALTIME_REQUESTS: Record<string, RealtimeRequest> = {
   [REALTIME_OPS.presenceSet]: async (_session, data, connection) => {
     const { topic, state } = readReport(data)
     const seat = rooms.get(topic)?.seats.get(connection)
-    // Not seated yet, the next beat retries
+    // Not seated yet
     if (!seat) return { isSeated: false }
 
-    // Idle reports keep the moment activity stopped
+    // Idle reports keep activity stop moment
     const now = Date.now()
     if (seat.activity === 'active' || state.activity === 'active') seat.seenAt = now
     Object.assign(seat, state, { at: now })

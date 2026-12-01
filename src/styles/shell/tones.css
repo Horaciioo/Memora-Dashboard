@@ -1,4 +1,4 @@
-/* Frame colours follow the level in force (AppShell sets data-tone), registered so a change is interpolated */
+/* Frame colours follow level tone */
 
 @property --color-frame-mauve {
   syntax: '<color>';
@@ -81,7 +81,7 @@
   transition-timing-function: var(--motion-ease-out);
 }
 
-/* Lead orange, eased */
+/* Lead orange eased */
 .app-tone[data-tone='lead'] {
   --color-frame-pink: #f7a14e;
   --color-frame-mauve: #f48f2c;
@@ -89,7 +89,7 @@
   --color-frame: #f48f2c;
 }
 
-/* Admin red, eased */
+/* Admin red eased */
 .app-tone[data-tone='admin'] {
   --color-frame-pink: #f2727a;
   --color-frame-mauve: #e95360;

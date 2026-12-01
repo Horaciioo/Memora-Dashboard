@@ -2,13 +2,13 @@
 
 import { Button } from '@/components/elements/actions/Button'
 import type { EditableEntry } from '@/components/structures/inline/EditableDetailGrid'
-import { FileOverview } from '@/components/structures/page/FileOverview'
+import { FileOverview } from '@/components/structures/page/file/FileOverview'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
 import type { RecordFile } from '@/core/hooks/data/work/useRecordFile'
 import { CANDIDATE_COPY } from '@/declarations/recruitment/candidateCopy'
 import { RECRUITMENT_FIELD_COPY } from '@/declarations/recruitment/copy'
 import { HISTORY_COPY } from '@/declarations/recruitment/historyCopy'
-import type { CandidateView } from '@/types/recruitment'
+import type { CandidateView } from '@/types/organisation/recruitment'
 
 export interface CandidateManagementTabProps {
   candidate: CandidateView
@@ -16,7 +16,7 @@ export interface CandidateManagementTabProps {
 }
 
 /**
- * Form identifier and blacklist of a candidate
+ * Form identifier & blacklist of a candidate
  * @param {CandidateView} candidate - Applicant followed
  * @param {RecordFile} record - Inline state of their fields
  * @return {JSX.Element}
@@ -33,7 +33,7 @@ export const CandidateManagementTab = ({ candidate, record }: CandidateManagemen
       field: fields.candidate.find((field) => field.name === 'formId')!,
       display: typeof formId === 'string' && formId !== '' ? formId : null,
     },
-    // Responsables and above only
+    // Responsables & above only
     ...(can.manage
       ? [
           {

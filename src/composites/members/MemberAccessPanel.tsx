@@ -5,7 +5,7 @@ import { Button } from '@/components/elements/actions/Button'
 import { MaturityTag } from '@/components/elements/display/MaturityTag'
 import { Field } from '@/components/elements/forms/Field'
 import { SelectMenu } from '@/components/elements/forms/selects/SelectMenu'
-import { PermissionBoard } from '@/components/structures/data/PermissionBoard'
+import { PermissionBoard } from '@/components/structures/data/lists/PermissionBoard'
 import { Section } from '@/components/structures/page/Section'
 import { countChanges, fromDraft, toDraft } from '@/core/lib/permissions'
 import { ACCESS_COPY } from '@/declarations/access/copy'
@@ -13,8 +13,8 @@ import { MEMBER_COPY } from '@/declarations/members/copy'
 import { ACTION_COPY } from '@/declarations/ui/copy'
 import { layerKey } from '@/core/lib/permissions'
 import type { PermissionDraft, PermissionLayers, PermissionOverwrite } from '@/core/lib/permissions'
-import type { MemberTag } from '@/types/members'
-import type { PermissionName } from '@/utils/constants/permissions'
+import type { MemberTag } from '@/types/people/members'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 export interface MemberAccessPanelProps {
   overrides: PermissionLayers
@@ -31,10 +31,10 @@ export interface MemberAccessPanelProps {
  * @param {PermissionLayers} overrides - Stored overwrites
  * @param {Record<string, PermissionName[]>} inherited - What inheritance grants
  * @param {MemberTag[]} youtubers - Creators the member is attached to
- * @param {boolean} sealed - The second factor still has to be opened before writing
+ * @param {boolean} sealed - Second factor still to open
  * @param {boolean} isSaving - Mutation in flight
  * @param {(next: PermissionOverwrite[], youtuberId: string | null) => Promise<boolean>} onSave - Save handler
- * @param {() => void} onSealed - Asks for the code rather than attempting the write
+ * @param {() => void} onSealed - Asks for the code first
  * @return {JSX.Element}
  */
 

@@ -8,8 +8,8 @@ import {
   paintMuzzle,
   paintShell,
 } from '@/composites/play/naval/fx/actors/shells'
-import { NavalActors } from '@/utils/constants/play'
-import type { NavalActorName } from '@/utils/constants/play'
+import { NavalActors } from '@/utils/constants/games/naval'
+import type { NavalActorName } from '@/utils/constants/games/play'
 
 export type { ActorScene } from '@/composites/play/naval/fx/actors/scene'
 

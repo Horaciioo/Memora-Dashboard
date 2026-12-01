@@ -6,10 +6,10 @@ import type { Reference } from './reference.ts'
 
 type Kind = 'DELETE' | 'TIMEOUT' | 'BAN' | 'WARN'
 
-// Gestures a moderator spreads over a stretch
+// Gestures a moderator spreads over time
 const KINDS: Kind[] = ['DELETE', 'DELETE', 'DELETE', 'TIMEOUT', 'TIMEOUT', 'WARN', 'BAN']
 const REASONS = ['Spam', 'Insulte', 'Pub non autorisée', 'Spoil', 'Flood', 'Provocation']
-// Notes a moderator leaves on a viewer
+// Moderator viewer notes
 const NOTES = [
   'Revient après chaque timeout, à surveiller.',
   'Compte créé hier, probablement un contournement de ban.',
@@ -27,15 +27,15 @@ const VIEWERS = [
   'zeroLag',
 ]
 
-// Anyone who can sit on a live, fixture or real account
+// Anyone able to sit live
 type Who = Pick<Person, 'id' | 'name'>
 
 /**
- * What one moderator did on a live
+ * Moderator's live actions
  * @typedef {Object} Appearance
  * @property {Person} who - Moderator
  * @property {[Date, Date][]} stints - Stretches spent moderating
- * @property {[Date, Date] | null} declared - Hours given on the roll-call, none when skipped
+ * @property {[Date, Date] | null} declared - Hours given on the roll-call
  * @property {'PRESENT' | 'ABSENT' | 'PENDING'} answer - Roll-call answer
  * @property {string | null} reinforcedBy - Responsable who called them in
  * @property {number} gestures - Gestures made
@@ -58,16 +58,16 @@ interface LiveSeed {
   endedAt: Date
   appearances: Appearance[]
   coordinators: { who: Who; from: Date; to: Date }[]
-  // Moderators followed in Focus mode by someone else
+  // Moderators followed in Focus mode
   focuses?: { watcher: Who; target: Who; from: Date; to: Date }[]
-  // Livecon levels in force along the live
+  // Livecon levels during live
   levels?: { level: number; from: Date; to: Date | null; actor: Who }[]
-  // Audience at the top of the bump
+  // Audience atop the bump
   peak?: number
 }
 
 /**
- * Write one finished live with its roll-call, time spent and gestures
+ * One finished live with roll-call
  * @param {Reference} reference - Reference rows
  * @param {Cast} cast - People
  * @param {Person} owner - Responsable who announced it
@@ -206,7 +206,7 @@ const writeLive = async (
         },
       })
 
-      // A note or two on viewers, the busy ones write more
+      // A note or two on viewers
       if (entry.gestures > 8) {
         for (let index = 0; index < (entry.gestures > 20 ? 2 : 1); index += 1) {
           await prisma.viewerComment.create({
@@ -217,7 +217,7 @@ const writeLive = async (
               platformUserId: `fx-viewer-${between(1, 7)}`,
               viewerLogin: pick(VIEWERS),
               authorAccountId: who.id,
-              // Plain values are read as they are on a dev database
+              // Plain values read as they are
               body: `plain:${pick(NOTES)}`,
               createdAt: new Date(+from + Math.random() * (+to - +from)),
             },
@@ -251,7 +251,7 @@ const writeLive = async (
     }
   }
 
-  // Viewers every five minutes, a bump in the middle
+  // Viewers every five minutes
   const minutes = Math.round((+seed.endedAt - +seed.startedAt) / 60_000)
   for (let at = 0; at <= minutes; at += 5) {
     const bump = Math.sin((at / Math.max(minutes, 1)) * Math.PI)
@@ -268,11 +268,11 @@ const writeLive = async (
   return { id: liveId, title: seed.title }
 }
 
-// Report alert of a closed live, still unopened: it reads as a task for who missed the live
+// Report alert of a closed live
 const RAISE_REPORT_KIND = 22
 
 /**
- * Raise the report alert of closed lives to members who were not in the Mod View
+ * Report alert for closed lives
  * @param {{ id: string, title: string }[]} lives - Lives closed
  * @param {Who[]} recipients - Members who missed them
  * @param {string} actorId - Member who closed them
@@ -309,20 +309,20 @@ interface OpenLiveSeed {
   plannedEnd: Date
   startedAt: Date | null
   endedAt: Date | null
-  // Roll-call and presence of the team
+  // Roll-call & presence of the team
   members: {
     who: Who
     answer: 'PRESENT' | 'ABSENT' | 'PENDING'
     declared: [Date, Date] | null
     reinforcedBy: string | null
-    // Stretch still running, the member is in the Mod View now
+    // Stretch still running
     since: Date | null
   }[]
   coordinators: { who: Who; status: 'ASKED' | 'ACCEPTED'; from: Date | null; to: Date | null }[]
 }
 
 /**
- * Write a live still to come or running, with who is asked and who is in the Mod View
+ * Live still to come or running
  * @param {Reference} reference - Reference rows
  * @param {Person} owner - Responsable who announced it
  * @param {OpenLiveSeed} seed - State of the live
@@ -426,12 +426,11 @@ const writeOpenLive = async (
   }
 }
 
-// Hour of the evening, past 24 it rolls over to the next day
+// Hour of the evening
 const evening = (hours: number): Date => plusMinutes(day(-2, 0), Math.round(hours * 60))
 
 /**
- * A long live with seventeen moderators: shifts, a coordinator, Focus, levels, absences,
- * reinforcements and a lot of gestures, the one that shows every block of the Bilan
+ * Live with reinforcements & gestures
  * @param {Reference} reference - Reference rows
  * @param {Cast} cast - People
  * @param {Person} owner - Responsable who announced it
@@ -456,7 +455,7 @@ const writeBigLive = async (
   const squad = [coordinator, ...crowd.slice(0, 16)]
   if (squad.length < 17) return null
 
-  // Shifts of the evening: [from, to, declared from, declared to]
+  // Evening shift hours
   const shifts: [number, number, number | null, number | null][] = [
     [19.95, 22.6, 19.5, 22.5],
     [21, 24, 21, 24],
@@ -476,7 +475,7 @@ const writeBigLive = async (
         stints: [[evening(19.9), evening(25.3)]],
       }
     }
-    // One said no, one said yes and never came, one never answered
+    // One said no
     if (index === 6) {
       return { who, declared: null, answer: 'ABSENT', reinforcedBy: null, gestures: 0, stints: [] }
     }
@@ -500,7 +499,7 @@ const writeBigLive = async (
         stints: [[evening(24), evening(25)]],
       }
     }
-    // The last ones were called in on the day
+    // Last called in on day
     if (index >= 13) {
       return {
         who,
@@ -557,7 +556,7 @@ const writeBigLive = async (
 }
 
 /**
- * Write finished lives that show every case of the bilan and of the moderation logs
+ * Finished lives covering all cases
  * @param {Reference} reference - Reference rows
  * @param {Cast} cast - People
  * @return {Promise<number>} - Lives written
@@ -585,7 +584,7 @@ export const seedLives = async (reference: Reference, cast: Cast): Promise<numbe
   const [one, two, three, four] = team
   const [helper, volunteer] = discord
 
-  // Yesterday evening: clean, overtime, no show, skipped hours, a reinforcement, a volunteer
+  // Yesterday evening recap
   const yesterday = await writeLive(reference, owner, {
     title: 'Terminal 2, Présentation des guests',
     plannedStart: day(-1, 20),
@@ -648,7 +647,7 @@ export const seedLives = async (reference: Reference, cast: Cast): Promise<numbe
     ],
   })
 
-  // A few days earlier: a quieter one, with a reinforcement
+  // Few days earlier a quieter one
   await writeLive(reference, owner, {
     title: 'Soirée entre potes',
     plannedStart: day(-4, 19),
@@ -684,7 +683,7 @@ export const seedLives = async (reference: Reference, cast: Cast): Promise<numbe
     ],
   })
 
-  // Closed before its planned end, a few minutes ago: it can be put back
+  // Closed before its planned end
   const now = new Date()
   await writeLive(reference, owner, {
     title: 'Live du jour, Test',
@@ -713,7 +712,7 @@ export const seedLives = async (reference: Reference, cast: Cast): Promise<numbe
     ],
   })
 
-  // Real administrators of this database, so the home and the lives page show something to them
+  // Real administrators of this database
   const admins: Who[] = await prisma.account
     .findMany({
       where: { role: 'ADMIN', NOT: { id: { startsWith: 'fx-' } } },
@@ -721,7 +720,7 @@ export const seedLives = async (reference: Reference, cast: Cast): Promise<numbe
     })
     .then((rows) => rows.map((row) => ({ id: row.id, name: row.displayName })))
 
-  // Closed today, ran to its end: nothing to put back
+  // Closed today
   const morning = await writeLive(reference, owner, {
     title: 'Live du matin, Réaction',
     plannedStart: plusMinutes(now, -400),
@@ -741,17 +740,17 @@ export const seedLives = async (reference: Reference, cast: Cast): Promise<numbe
     ],
   })
 
-  // The big one: seventeen moderators, a coordinator, Focus, levels, reinforcements
+  // Large live with coordinator
   const big = await writeBigLive(reference, cast, owner, one)
 
-  // Nobody from the Responsables was in the Mod View: each gets "Voir le bilan" in their tasks
+  // Bilan for absent responsables
   await raiseReports(
     big ? [big, morning, yesterday] : [morning, yesterday],
     [owner, ...admins],
     one.id
   )
 
-  // On air now: the team in the Mod View, reinforcements, hours planned for the Team window
+  // On air team & planned hours
   await writeOpenLive(reference, owner, {
     creatorIndex: 0,
     platform: 'TWITCH',
@@ -804,7 +803,7 @@ export const seedLives = async (reference: Reference, cast: Cast): Promise<numbe
     ],
   })
 
-  // Tonight: doors open in the preparation hour, nobody covers the first hours yet
+  // Tonight doors open in prep
   await writeOpenLive(reference, owner, {
     creatorIndex: 0,
     platform: 'TWITCH',
@@ -840,7 +839,7 @@ export const seedLives = async (reference: Reference, cast: Cast): Promise<numbe
     ],
   })
 
-  // Tomorrow: too early to enter, a YouTube live, the coordinators only asked
+  // Tomorrow too early for live
   await writeOpenLive(reference, owner, {
     creatorIndex: 1,
     platform: 'YOUTUBE',

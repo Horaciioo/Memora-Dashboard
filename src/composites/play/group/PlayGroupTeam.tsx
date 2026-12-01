@@ -5,11 +5,11 @@ import { useState } from 'react'
 import { Button } from '@/components/elements/actions/Button'
 import { PlayGroupInvite } from '@/composites/play/group/PlayGroupInvite'
 import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
-import { usePlayGroup } from '@/core/hooks/data/play/usePlayGroup'
+import { usePlayGroup } from '@/core/hooks/data/play/social/usePlayGroup'
 import { fillPlayMessage, PLAY_GROUP_COPY, PLAY_GROUP_STACK_MAX } from '@/declarations/play'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PLAY_BOX, PLAY_CREW } from '@/declarations/ui/variants'
-import type { PlayGroupView } from '@/types/play'
+import type { PlayGroupView } from '@/types/games/play/group'
 import { cn } from '@/utils/classnames'
 
 export interface PlayGroupTeamProps {
@@ -19,8 +19,8 @@ export interface PlayGroupTeamProps {
 }
 
 /**
- * Members box: the host first, a divider under each member, invitation field for the host
- * @param {PlayGroupTeamProps} props - Group, who is online, people the host can call
+ * Members box host first
+ * @param {PlayGroupTeamProps} props - Group
  * @return {JSX.Element}
  */
 

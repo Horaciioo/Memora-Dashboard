@@ -15,13 +15,13 @@ import type { ChatAsk } from '@/declarations/tour/chat'
 import { TOUR_COPY } from '@/declarations/tour/copy'
 import { TOUR_CHAT } from '@/declarations/ui/variants'
 import type { ButtonVariant } from '@/declarations/ui/variants'
-import type { FieldDefinition } from '@/types/forms'
+import type { FieldDefinition } from '@/types/content/forms'
 import { formatDay } from '@/utils/format/time/dates'
 
 export interface ChatComposerProps {
   ask: ChatAsk
   socialFields: FieldDefinition[]
-  // Waits for something before the click counts
+  // Waits before click counts
   isLocked?: boolean
   onAnswer: (text: string, patch?: IntakeAnswers) => void
 }
@@ -30,11 +30,11 @@ export interface ChatComposerProps {
  * One answer a click sends
  * @typedef {Object} Choice
  * @property {string} key - Identifier
- * @property {string} label - Button and reply
+ * @property {string} label - Button & reply
  * @property {IntakeAnswers} [patch] - Answers it records
  * @property {() => void} [apply] - Effect on the app
  * @property {ButtonVariant} [variant] - Tone of its button
- * @property {boolean} [wayOut] - A quiet way out, drawn under the others
+ * @property {boolean} [wayOut] - A quiet way out
  */
 
 interface Choice {
@@ -47,8 +47,8 @@ interface Choice {
 }
 
 /**
- * Where Memora is answered, in the thread: the control matching her question, then send
- * @param {ChatComposerProps} props - Question, social form, lock and handler
+ * Where Memora is answered
+ * @param {ChatComposerProps} props - Question
  * @return {JSX.Element}
  */
 
@@ -96,7 +96,7 @@ export const ChatComposer = ({
         wayOut: true,
       },
     ],
-    // The member can see examples first, and stay silent at any moment
+    // The member can see examples first
     hurdleNote: [
       {
         key: 'examples',

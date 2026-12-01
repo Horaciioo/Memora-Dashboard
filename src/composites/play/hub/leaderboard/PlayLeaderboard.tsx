@@ -15,11 +15,11 @@ import {
 import { PlayEmpty } from '@/composites/play/shared/PlayEmpty'
 import type { PlayLeaderMetric } from '@/declarations/play'
 import { PLAY_BOARD, PLAY_LEADER_PODIUM } from '@/declarations/ui/variants'
-import type { PlayLeader } from '@/types/play'
+import type { PlayLeader } from '@/types/games/play/profile'
 
 // Places on the podium
 const PODIUM_SIZE = 3
-// Rows slide in after the podium, then one by one
+// Rows slide in after the podium
 const RESTS_AT = 900
 const ROW_STEP = 60
 
@@ -27,13 +27,13 @@ export interface PlayLeaderboardProps {
   // One list per measure
   leaders: Record<PlayLeaderMetric, PlayLeader[]>
   meId: string
-  // Next to the measure switch, the game menu
+  // Next to the measure switch
   children?: ReactNode
 }
 
 /**
- * Best players: podium first, then the rest, the reader lit
- * @param {PlayLeaderboardProps} props - Leaders and reader
+ * Best players podium first
+ * @param {PlayLeaderboardProps} props - Leaders & reader
  * @return {JSX.Element}
  */
 
@@ -63,7 +63,7 @@ export const PlayLeaderboard = ({ leaders, meId, children }: PlayLeaderboardProp
       {list.length === 0 ? (
         <PlayEmpty icon="playCrown">{PLAY_HUB_COPY.noLeader}</PlayEmpty>
       ) : (
-        // Keyed by measure so the podium rises again on each switch
+        // Keyed by measure so podium rises
         <div key={metric} className={PLAY_LEADER_PODIUM.stage}>
           <div className={PLAY_LEADER_PODIUM.scene}>
             <PlayLeaderPodium leaders={list} metric={metric} meId={meId} />

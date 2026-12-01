@@ -1,10 +1,10 @@
-/* Hue shifts of stored colours, none until a mode turns them on */
+/* Stored hue shifts off by default */
 :root {
   --vision-shift-green: 0;
   --vision-shift-red: 0;
 }
 
-/* Colour vision modes: a hand-written palette, not a filter. Red and green leave the status tones, which keep apart by hue (Okabe-Ito axis) and by lightness, checked under both simulations */
+/* Colour-vision palette not filter */
 
 html[data-color-vision='protanopia'],
 html[data-color-vision='deuteranopia'],
@@ -30,7 +30,7 @@ html[data-color-vision='deuteranopia'],
   --color-authority-admin-soft: #f0e2eb;
   --color-authority-lead: #7a3300;
   --color-authority-lead-soft: #ede5e0;
-  /* Traffic-light fills: blue, yellow, reddish purple */
+  /* Traffic light fills blue purple */
   --color-apple-green: #0072b2;
   --color-apple-orange: #e69f00;
   --color-apple-red: #cc79a7;
@@ -38,7 +38,7 @@ html[data-color-vision='deuteranopia'],
   --color-live-100: #f6e4ee;
   --color-live-300: #dd9bc0;
   --color-live-400: #cc79a7;
-  /* Green drifts to blue, red to reddish purple */
+  /* Green drifts to blue */
   --vision-shift-green: 115;
   --vision-shift-red: -45;
 }
@@ -76,7 +76,7 @@ html[data-color-vision='deuteranopia'],
   --color-live-400: #e58fba;
 }
 
-/* Backgrounds: the frame ramp parts by lightness, blue to reddish purple */
+/* Frame ramp by lightness */
 html[data-color-vision='protanopia'],
 html[data-color-vision='deuteranopia'],
 [data-vision-preview='protanopia'],
@@ -104,7 +104,7 @@ html[data-color-vision='deuteranopia'] .app-tone[data-tone='lead'] {
   --color-frame: #e69f00;
 }
 
-/* Frame of the Administration levels: orange stays, red turns reddish purple */
+/* Admin frame red turns violet */
 html[data-color-vision='protanopia'] .app-tone[data-tone='admin'],
 html[data-color-vision='deuteranopia'] .app-tone[data-tone='admin'] {
   --color-frame-pink: #d58fb6;
@@ -113,7 +113,7 @@ html[data-color-vision='deuteranopia'] .app-tone[data-tone='admin'] {
   --color-frame: #b45a8e;
 }
 
-/* Blue leaves the info tone and the frame ramp */
+/* Blue leaves info tone */
 html[data-color-vision='tritanopia'],
 [data-vision-preview='tritanopia'] {
   --color-info: #8e4354;
@@ -133,7 +133,7 @@ html[data-color-vision='tritanopia'] .app-tone[data-tone='junior'] {
   --color-info-soft: #38252a;
 }
 
-/* No hue at all: the page reads by lightness, the card previews it too */
+/* Lightness only grey page */
 html[data-color-vision='achromatopsia'] {
   filter: grayscale(1);
 }

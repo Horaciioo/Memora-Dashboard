@@ -19,8 +19,8 @@ import { consume, readIdentity } from '@/core/lib/http/rateLimit'
 import { fail, succeed } from '@/core/lib/http/response'
 import { logger } from '@/core/lib/logger'
 import { runWithOrigin } from '@/core/lib/http/requestOrigin'
-import { recordError } from '@/core/services/system/ErrorEventService'
-import { reportFailure, reportRefusal } from '@/core/services/system/FailureReport'
+import { recordError } from '@/core/services/system/monitoring/ErrorEventService'
+import { reportFailure, reportRefusal } from '@/core/services/system/monitoring/FailureReport'
 import { isFeatureOpen } from '@/core/services/features'
 import { featureOfApi } from '@/declarations/features'
 import { FEATURE_COPY } from '@/declarations/features/copy'
@@ -29,21 +29,21 @@ import { readScope } from '@/core/services/auth/ScopeService'
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { VIEW_COPY } from '@/declarations/access/copy'
 import { FILE_SETTINGS } from '@/declarations/configurations/settings'
-import { FILE_COPY } from '@/declarations/ui/copy/forms'
+import { FILE_COPY } from '@/declarations/ui/copy/forms/file'
 import { SIMULATION_OPEN_PATHS, SIMULATION_SAFE_METHODS } from '@/declarations/access/simulation'
 import { DEFAULT_METHOD_POLICIES } from '@/declarations/system/security/rateLimits'
 import type { RateLimitName } from '@/declarations/system/security/rateLimits'
-import { MEDIA_HEADERS, MEDIA_VISIBILITIES } from '@/declarations/system/storage'
-import { STREAM_HEADERS } from '@/declarations/system/streams'
-import type { MediaVisibility } from '@/declarations/system/storage'
-import { assertNotInMaintenance } from '@/core/services/system/MaintenanceModeService'
-import type { PermissionHelpers, SessionUser } from '@/types/auth'
-import type { FieldDefinition, FormValues } from '@/types/forms'
-import { ErrorCodes } from '@/utils/constants/errors'
-import type { PermissionName } from '@/utils/constants/permissions'
+import { MEDIA_HEADERS, MEDIA_VISIBILITIES } from '@/declarations/system/infrastructure/storage'
+import { STREAM_HEADERS } from '@/declarations/system/infrastructure/streams'
+import type { MediaVisibility } from '@/declarations/system/infrastructure/storage'
+import { assertNotInMaintenance } from '@/core/services/system/monitoring/MaintenanceModeService'
+import type { PermissionHelpers, SessionUser } from '@/types/people/auth'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
+import { ErrorCodes } from '@/utils/constants/platform/errors'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
- * Route parameters resolved by the App Router
+ * Route parameters by App Router
  * @typedef {Object} RouteParams
  * @property {Promise<Record<string, string>>} params - Dynamic segments
  */
@@ -75,7 +75,7 @@ export interface RouteContext {
  * @typedef {Object} ProtectedRouteContext
  * @property {SessionUser} session - Signed-in member
  * @property {PermissionHelpers} access - Permission helpers
- * @property {() => Promise<AccessScope>} scope - Creator perimeter, resolved on demand
+ * @property {() => Promise<AccessScope>} scope - Creator perimeter resolved on demand
  */
 
 export interface ProtectedRouteContext extends RouteContext {
@@ -198,7 +198,7 @@ const guard = async (
 }
 
 /**
- * Read a request body whatever its encoding
+ * Request body any encoding
  * @param {NextRequest} request - Incoming request
  * @return {Promise<Record<string, unknown>>} - Raw values
  */
@@ -213,7 +213,7 @@ const readBody = async (request: NextRequest): Promise<Record<string, unknown>> 
 
   const contentType = request.headers.get('content-type') ?? ''
 
-  // Multipart and urlencoded arrive as form data
+  // Multipart & urlencoded arrive as form data
   if (contentType.includes('form')) {
     const form = await request.formData()
     return Object.fromEntries(form.entries())
@@ -230,7 +230,7 @@ const readBody = async (request: NextRequest): Promise<Record<string, unknown>> 
 }
 
 /**
- * Build the shared part of a route context
+ * Build shared route context
  * @param {NextRequest} request - Incoming request
  * @param {RouteParams} context - App Router context
  * @param {RouteOptions} options - Route options
@@ -245,7 +245,7 @@ const buildContext = async (
   const raw = await readBody(request)
   const params = await context.params
 
-  // Body declarations turn raw values into validated ones
+  // Body declarations validate raw values
   if (!options.fields) {
     return { request, params, query: request.nextUrl.searchParams, body: {}, raw }
   }
@@ -261,7 +261,7 @@ const buildContext = async (
 }
 
 /**
- * Reject a session that misses the permission
+ * Reject session missing permission
  * @param {PermissionHelpers} access - Permission helpers
  * @param {PermissionName | PermissionName[]} [permission] - Permission needed
  * @return {void} - Throws when missing
@@ -278,7 +278,7 @@ const assertPermission = (
 }
 
 /**
- * Refuse a write in a simulated view
+ * Refuse write in simulated view
  * @param {NextRequest} request - Incoming request
  * @param {SessionUser} session - Signed-in member
  * @return {void}
@@ -294,7 +294,7 @@ const assertWritable = (request: NextRequest, session: SessionUser): void => {
 }
 
 /**
- * Refuse an endpoint whose feature is switched off
+ * Refuse endpoint with feature off
  * @param {NextRequest} request - Incoming request
  * @param {boolean} isAdmin - Caller holds the system
  * @return {Promise<void>}
@@ -304,7 +304,7 @@ const assertFeatureOpen = async (request: NextRequest, isAdmin: boolean): Promis
   const key = featureOfApi(request.nextUrl.pathname)
   if (!key || (await isFeatureOpen(key, isAdmin))) return
 
-  // A cut feature that still gets called is worth a line
+  // Cut feature still called
   void recordError({
     severity: 'WARNING',
     source: 'FEATURE',
@@ -316,7 +316,7 @@ const assertFeatureOpen = async (request: NextRequest, isAdmin: boolean): Promis
 }
 
 /**
- * Resolve the session behind a guarded route
+ * Resolve session behind guarded route
  * @param {NextRequest} request - Incoming request
  * @param {RouteOptions} options - Route options
  * @param {PermissionName | PermissionName[]} [permission] - Permission needed
@@ -381,7 +381,7 @@ export const createPublicRoute = <T>(options: PublicRouteOptions<T>): RouteHandl
 }
 
 /**
- * Build a route behind session and permission checks
+ * Route behind session checks
  * @param {ProtectedRouteOptions<T>} options - Route options
  * @return {RouteHandler} - Route handler
  */
@@ -448,7 +448,7 @@ interface RedirectRouteOptions {
 }
 
 /**
- * Build a route that answers with a redirect rather than a payload
+ * Route answering with redirect
  * @param {RedirectRouteOptions} options - Route options
  * @return {RouteHandler} - Route handler
  */
@@ -466,7 +466,7 @@ export const createRedirectRoute = (options: RedirectRouteOptions): RouteHandler
     } catch (error) {
       const appError = toAppError(error)
 
-      // A browser flow never reads an envelope
+      // Browser flow never reads an envelope
       if (appError.code === ErrorCodes.SystemFailure) logger.error('[oauth]', error)
 
       const destination = await options.onFailure(appError, await context.params)
@@ -482,7 +482,7 @@ export const createRedirectRoute = (options: RedirectRouteOptions): RouteHandler
 }
 
 /**
- * What a media route knows before reading any byte
+ * What media route knows first
  * @typedef {Object} MediaDescriptor
  * @property {MediaVisibility} visibility - Reachable without a session
  * @property {string} mimeType - Stored content type
@@ -514,7 +514,7 @@ interface MediaRouteOptions {
 }
 
 /**
- * Build the cache directive of one visibility
+ * Build cache directive per visibility
  * @param {MediaVisibility} visibility - Reachable without a session
  * @return {string} - Cache-Control value
  */
@@ -525,7 +525,7 @@ const cacheDirective = (visibility: MediaVisibility): string =>
     : MEDIA_HEADERS.privateCacheControl
 
 /**
- * Build a route answering with stored bytes rather than the response envelope
+ * Route answering stored bytes
  * @param {MediaRouteOptions} options - Route options
  * @return {RouteHandler} - Route handler
  */
@@ -536,7 +536,7 @@ export const createMediaRoute = (options: MediaRouteOptions): RouteHandler => {
       const params = await context.params
       const media = await options.describe(params)
 
-      // A private object still costs a session
+      // Private object still costs session
       if (media.visibility === MEDIA_VISIBILITIES.Private) {
         const { session } = await authenticate(
           request,
@@ -555,7 +555,7 @@ export const createMediaRoute = (options: MediaRouteOptions): RouteHandler => {
         'x-content-type-options': MEDIA_HEADERS.contentTypeOptions,
       }
 
-      // A matching validator answers without ever reading the bytes
+      // Matching validator answers without bytes
       if (request.headers.get('if-none-match') === media.etag) {
         return new Response(null, { status: 304, headers: shared })
       }
@@ -591,7 +591,7 @@ interface StreamRouteOptions {
 }
 
 /**
- * Build a guarded route answering with server-sent events
+ * Build guarded server-sent route
  * @param {StreamRouteOptions} options - Route options
  * @return {RouteHandler} - Route handler
  */

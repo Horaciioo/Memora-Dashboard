@@ -16,7 +16,7 @@ export interface PrivacyActionsProps {
 }
 
 /**
- * Erase the private part of the data
+ * Erase private data part
  * @param {boolean} isBusy - A request is in flight
  * @param {() => Promise<boolean>} onErase - Erase handler
  * @return {JSX.Element}

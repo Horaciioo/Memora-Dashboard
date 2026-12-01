@@ -3,8 +3,8 @@ import { parseFormValues } from '@/core/lib/forms'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { academyScope } from '@/core/services/academy/AcademyScope'
 import { createJunior, juniorFields } from '@/core/services/academy/AcademyService'
-import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/FileJournal'
-import { Permissions } from '@/utils/constants/permissions'
+import { JOURNAL_FILES, recordFileEvent } from '@/core/services/system/files/FileJournal'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.AcademyManage,

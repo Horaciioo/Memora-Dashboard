@@ -1,17 +1,17 @@
-import { PermissionEffects } from '@/utils/constants/workflow'
-import type { PermissionEffectName } from '@/utils/constants/workflow'
-import { isPermissionName, prunePermissions } from '@/utils/constants/permissions'
-import type { PermissionName } from '@/utils/constants/permissions'
+import { PermissionEffects } from '@/utils/constants/access/effects'
+import type { PermissionEffectName } from '@/utils/constants/organisation/workflow'
+import { isPermissionName, prunePermissions } from '@/utils/constants/access/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
- * Where a permission stands on one holder
+ * Where permission stands on holder
  * @type {'inherited' | 'allowed' | 'denied'}
  */
 
 export type PermissionState = 'inherited' | 'allowed' | 'denied'
 
 /**
- * Draft of every permission whose state differs from plain inheritance
+ * Draft of permissions differing from inheritance
  * @type {Partial<Record<PermissionName, PermissionState>>}
  */
 
@@ -30,7 +30,7 @@ export interface PermissionOverwrite {
 }
 
 /**
- * Overwrites of every holder sharing one resolution step
+ * Overwrites sharing resolution step
  * @type {PermissionOverwrite[][]}
  */
 
@@ -58,7 +58,7 @@ const foldGroup = (granted: Set<PermissionName>, group: PermissionGroup): void =
 
 /**
  * Resolve what a member effectively holds
- * @param {Iterable<PermissionName>} base - Union of the role and function grants
+ * @param {Iterable<PermissionName>} base - Union of the role & function grants
  * @param {PermissionGroup[]} steps - Overwrite steps
  * @return {PermissionName[]} - Effective permissions
  */
@@ -71,7 +71,7 @@ export const resolveGrants = (
 
   for (const step of steps) foldGroup(granted, step)
 
-  // A refinement never survives without the page permission it refines
+  // Refinement needs page permission it refines
   return prunePermissions(granted)
 }
 
@@ -91,7 +91,7 @@ export type PermissionLayers = Record<string, PermissionOverwrite[]>
 export const layerKey = (youtuberId: string | null): string => youtuberId ?? ''
 
 /**
- * Read the state of one permission inside a draft
+ * Read state of permission in draft
  * @param {PermissionDraft} draft - Current draft
  * @param {PermissionName} permission - Permission key
  * @return {PermissionState} - Resolved state
@@ -101,7 +101,7 @@ export const stateOf = (draft: PermissionDraft, permission: PermissionName): Per
   draft[permission] ?? 'inherited'
 
 /**
- * Turn stored overwrites into a picker draft
+ * Stored overwrites as picker draft
  * @param {PermissionOverwrite[]} overwrites - Stored overwrites
  * @return {PermissionDraft} - Draft
  */
@@ -117,7 +117,7 @@ export const toDraft = (overwrites: PermissionOverwrite[]): PermissionDraft =>
   )
 
 /**
- * Read the overwrites back out of a draft
+ * Read overwrites out of draft
  * @param {PermissionDraft} draft - Current draft
  * @return {PermissionOverwrite[]} - Overwrites to persist
  */
@@ -131,7 +131,7 @@ export const fromDraft = (draft: PermissionDraft): PermissionOverwrite[] =>
     }))
 
 /**
- * Count the entries of a draft that differ from what the baseline already resolves to
+ * Count draft entries differing from baseline
  * @param {PermissionDraft} draft - Current draft
  * @param {PermissionDraft} saved - Draft as last stored
  * @return {number} - Change count

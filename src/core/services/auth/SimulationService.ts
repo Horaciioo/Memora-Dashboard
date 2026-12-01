@@ -2,7 +2,7 @@ import 'server-only'
 
 import { isActualGlobal } from '@/core/lib/auth/simulation'
 import { readLedCreators } from '@/core/services/auth/LeadService'
-import type { ActualIdentity } from '@/types/auth'
+import type { ActualIdentity } from '@/types/people/auth'
 
 /**
  * Creators a simulated level reaches
@@ -19,7 +19,7 @@ export const simulatedCreatorIds = async (
 ): Promise<string[]> => {
   if (!active) return actual.youtuberIds
 
-  // Only a creator the member truly reaches
+  // Only creator member truly reaches
   const led = isActualGlobal(actual) ? [] : await readLedCreators(accountId)
   const reachable = [...actual.youtuberIds, ...led.map((creator) => creator.id)]
 

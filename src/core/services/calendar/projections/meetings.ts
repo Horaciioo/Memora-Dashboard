@@ -3,9 +3,10 @@ import { prisma } from '@/core/lib/db'
 import { scopedWhere } from '@/core/services/auth/ScopeService'
 import { meetingVisibility } from '@/core/services/work/visibility'
 import { ROUTES } from '@/declarations/navigation'
-import type { CalendarEntry } from '@/types/calendar'
-import { Permissions } from '@/utils/constants/permissions'
-import { AttendeeKinds, CalendarSources } from '@/utils/constants/workflow'
+import type { CalendarEntry } from '@/types/organisation/calendar'
+import { Permissions } from '@/utils/constants/access/permissions'
+import { AttendeeKinds } from '@/utils/constants/organisation/meetings'
+import { CalendarSources } from '@/utils/constants/organisation/calendar'
 import { MINUTE_MS } from '@/utils/constants/time'
 import { creatorFace, memberFace, pickFace } from '@/core/services/calendar/faces'
 import {
@@ -17,8 +18,8 @@ import {
 import type { ProjectionContext } from '@/core/services/calendar/projections/shared'
 
 /**
- * Project the meetings of the window that were not already posted by hand
- * @param {ProjectionContext} context - Window and permissions
+ * Unposted meetings in window
+ * @param {ProjectionContext} context - Window & permissions
  * @return {Promise<CalendarEntry[]>} - Projected meetings
  */
 
@@ -36,7 +37,7 @@ export const meetingEntries = async ({
       AND: [
         scopedWhere('meeting', scope, {
           scheduledAt: { gte: from, lte: to },
-          // A meeting already posted on the calendar is drawn from its own row
+          // Posted meeting drawn from its row
           calendarEvents: { none: {} },
         }),
         // Only the meetings the member reaches
@@ -60,7 +61,7 @@ export const meetingEntries = async ({
   })
 
   return rows.flatMap((row) => {
-    // The range filter already left undated meetings out
+    // Range filter left undated meetings out
     if (!row.scheduledAt) return []
 
     const lead = row.attendees[0]?.account ?? null
@@ -77,7 +78,7 @@ export const meetingEntries = async ({
       allDay: false,
       accent: row.youtubers[0]?.accent ?? creatorAccent(lead),
       youtuberId: row.youtubers[0]?.id ?? creatorId(lead),
-      // A planned meeting shows nothing of its content
+      // Planned meeting shows no content
       description: null,
       subjectName: lead?.displayName ?? null,
       face: pickFace(row.title, [

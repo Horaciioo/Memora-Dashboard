@@ -3,8 +3,8 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { maskOf, phaseOf, suspensSettingsOf, wrongLetters } from '@/core/lib/play/suspens'
 import { SUSPENS_SETTINGS } from '@/declarations/play'
-import type { EngineSession } from '@/types/play'
-import { SuspensMoves, SuspensPhases } from '@/utils/constants/play'
+import type { EngineSession } from '@/types/games/play/engine'
+import { SuspensMoves, SuspensPhases } from '@/utils/constants/games/suspens'
 
 /**
  * Feed kind of a move
@@ -19,7 +19,7 @@ const kindOf = ({ kind, isHit }: { kind: string; isHit: boolean }): string => {
 }
 
 /**
- * Boards of a Suspens game read once, the word kept back from all but its setter
+ * Suspens boards read once
  * @param {EngineSession} session - Game
  * @return {Promise<(viewerId: string) => object>} - Board of each reader
  */
@@ -41,7 +41,7 @@ export const suspensBoards = async (session: EngineSession) => {
   const tried = game?.tried ?? []
   const closed = rounds.find((entry) => entry.round === round)
 
-  // Everyone seated, plus whoever scored and left
+  // Everyone seated
   const accounts = [
     ...new Set([
       ...session.players,
@@ -98,7 +98,7 @@ export const suspensBoards = async (session: EngineSession) => {
     errors: game?.errors ?? 0,
     allowed: settings.errors,
     length: Array.from(display).length,
-    // Cells with the letters found, hidden ones empty
+    // Cells with the letters found
     mask: word ? maskOf(word, display, tried) : [],
     tried,
     wrong: word ? wrongLetters(word, tried) : [],
@@ -120,14 +120,14 @@ export const suspensBoards = async (session: EngineSession) => {
 
   return (viewerId: string) => ({
     ...base,
-    // The setter alone reads the word while it is searched
+    // Setter alone reads word while searched
     word: viewerId === base.setterId && phase === SuspensPhases.Play ? display.toUpperCase() : null,
     isMyTurn: base.turnId === viewerId && phase === SuspensPhases.Play,
   })
 }
 
 /**
- * Board of a Suspens game for one reader
+ * Suspens board for one reader
  * @param {EngineSession} session - Game
  * @param {string} viewerId - Reader
  * @return {Promise<object>} - Board

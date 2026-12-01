@@ -6,12 +6,12 @@ import { ECHO_BOARD } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 /**
- * Every card of the table in small, each one sharing a symbol with the center
+ * Table cards in small
  * @param {Object} props - Hands
  * @param {EchoBoardView['hands']} props.hands - Cards dealt
  * @param {EchoFace[]} props.seats - Players with faces
  * @param {number} props.seed - Layout seed of the round
- * @param {string} props.viewerId - Reader, left out
+ * @param {string} props.viewerId - Reader
  * @return {JSX.Element | null}
  */
 

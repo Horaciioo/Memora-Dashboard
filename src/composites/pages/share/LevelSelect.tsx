@@ -18,8 +18,8 @@ export interface LevelSelectProps {
 const REMOVE = 'remove'
 
 /**
- * Level picker of one share, removal at the bottom
- * @param {LevelSelectProps} props - Level, bound and handlers
+ * Level picker of one share
+ * @param {LevelSelectProps} props - Level
  * @return {JSX.Element}
  */
 

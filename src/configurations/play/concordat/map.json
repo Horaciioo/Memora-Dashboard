@@ -1,0 +1,19 @@
+{
+  "octaves": 5,
+  "minIslet": 24,
+  "minLake": 30,
+  "mountain": 0.82,
+  "hill": 0.7,
+  "forestMoisture": 0.58,
+  "desertMoisture": 0.32,
+  "riverBand": 0,
+  "provinceSpacing": 14,
+  "chokeWidth": 3,
+  "start": {
+    "tiles": 80,
+    "placeGap": 20,
+    "minDistance": 45,
+    "relax": 0.9,
+    "candidates": 900
+  }
+}

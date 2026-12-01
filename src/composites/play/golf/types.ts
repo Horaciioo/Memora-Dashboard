@@ -1,5 +1,5 @@
 /**
- * Face of a player at the table
+ * Table player face
  * @typedef {Object} GolfFace
  */
 
@@ -20,7 +20,7 @@ export interface GolfFace {
 export const seatPaint = (color: string): string => `var(--play-${color})`
 
 /**
- * Power orb tone as a style value
+ * Power orb style tone
  * @param {string} power - Power key
  * @return {string} - CSS variable
  */

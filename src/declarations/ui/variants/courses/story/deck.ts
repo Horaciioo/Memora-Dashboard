@@ -1,0 +1,35 @@
+/**
+ * Story deck single progress column
+ * @type {Record<string, string>}
+ */
+
+export const STORY_DECK = {
+  root: 'overlay-enter fixed inset-0 z-[55] flex overflow-y-auto bg-[image:var(--gradient-page)] p-4',
+  column: 'm-auto flex w-full max-w-lg flex-col gap-4',
+  // Segments & skip button one line
+  top: 'flex items-center gap-3',
+  progress: 'flex flex-1 gap-1.5',
+  segment: 'h-1.5 flex-1 rounded-full',
+  segmentIdle: 'bg-[var(--color-on-frame)]/30',
+  segmentDone: 'bg-[var(--color-on-frame)]',
+  skip: 'text-[var(--color-on-frame)] hover:bg-[var(--color-on-frame-wash)]',
+  card: 'course-erase-in relative flex flex-col gap-5 rounded-[var(--radius-xl)] border border-[var(--color-border)] card-surface p-6 shadow-[var(--shadow-md)] sm:p-8',
+  // Buttons touch the card
+  actions: 'flex items-center justify-between gap-2',
+  next: 'h-auto min-w-0 shrink! py-2 text-center leading-tight whitespace-normal',
+  back: 'text-[var(--color-on-frame)] hover:bg-[var(--color-on-frame-wash)]',
+} as const
+
+/**
+ * Action row styles
+ * @type {Record<string, string>}
+ */
+
+export const ACTION_ROW = {
+  list: 'flex flex-col divide-y divide-[var(--color-border)]',
+  row: 'flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4 first:pt-0 last:pb-0',
+  body: 'min-w-0 flex-1',
+  title: 'text-sm font-semibold',
+  lead: 'text-xs text-[var(--color-ink-subtle)]',
+  action: 'shrink-0',
+} as const

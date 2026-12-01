@@ -8,7 +8,7 @@ import { cn } from '@/utils/classnames'
 export interface InlineCreateProps {
   label: string
   maxLength?: number
-  // Grid cell rather than a list row
+  // Grid cell not list row
   tile?: AddTileKind
   className?: string
   // Resolves true once the entry exists
@@ -16,7 +16,7 @@ export interface InlineCreateProps {
 }
 
 /**
- * Dashed creation row turning into a field on click
+ * Dashed row turning into a field
  * @param {string} label - Creation label
  * @param {number} [maxLength] - Longest accepted text
  * @param {AddTileKind} [tile] - Stacks the glyph above the label

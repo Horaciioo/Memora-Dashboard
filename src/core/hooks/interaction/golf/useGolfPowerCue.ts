@@ -6,19 +6,19 @@ import { useServerNow } from '@/core/hooks/interaction/state/time/useServerNow'
 import { activePowers } from '@/core/lib/play/golf'
 import type { GolfPlayerState } from '@/core/lib/play/golf'
 import { GOLF_SCENE } from '@/declarations/play/golf/scene'
-import type { GolfPowerName } from '@/utils/constants/play'
+import type { GolfPowerName } from '@/utils/constants/games/play'
 
 export type GolfCueKind = 'gained' | 'used' | 'ended'
 
 export interface GolfCue {
   power: GolfPowerName
   kind: GolfCueKind
-  // Changes with every cue, restarts the animation
+  // Changes with every cue
   at: number
 }
 
 /**
- * Cue for the own power: picked up, played or worn out
+ * Cue for own power picked up
  * @param {GolfPlayerState | undefined} me - Own ball
  * @param {number} serverTime - Server ms of the board
  * @return {GolfCue | null} - Cue on screen

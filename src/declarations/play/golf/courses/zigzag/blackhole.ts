@@ -2,7 +2,7 @@ import { slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
 /**
- * Le Trou noir: a vortex bending the shot, two rings beside it throwing the ball across to the cup
+ * Le Trou noir vortex
  * @return {GolfHoleLayout} - Hole
  */
 

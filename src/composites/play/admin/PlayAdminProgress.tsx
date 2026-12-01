@@ -3,7 +3,7 @@ import { levelShare } from '@/core/lib/play'
 import { fillPlayMessage, PLAY_GAMES } from '@/declarations/play'
 import { PLAY_ADMIN_TARGETS, PLAY_MEMBER_COPY } from '@/declarations/play/admin'
 import { PLAY_ADMIN } from '@/declarations/ui/variants'
-import type { PlayProfileView, PlayTotalsView } from '@/types/play'
+import type { PlayProfileView, PlayTotalsView } from '@/types/games/play/profile'
 import { cn } from '@/utils/classnames'
 
 export interface PlayAdminProgressProps {
@@ -11,7 +11,7 @@ export interface PlayAdminProgressProps {
   onSelect: (target: string) => void
 }
 
-// Wins, draws, losses in their colours
+// Wins
 const PARTS = [
   { key: 'wins', tone: PLAY_ADMIN.win, unit: PLAY_MEMBER_COPY.wins },
   { key: 'draws', tone: PLAY_ADMIN.draw, unit: PLAY_MEMBER_COPY.draws },
@@ -19,7 +19,7 @@ const PARTS = [
 ] as const
 
 /**
- * One line of progression: name, level, bar, record, XP, opening its gestures
+ * Progression line name & XP
  * @param {Object} props - Line
  * @return {JSX.Element}
  */
@@ -83,8 +83,8 @@ const Row = ({
 type PlayProgressGame = PlayProfileView['games'][number]['game']
 
 /**
- * Global then per game progression, each line opening its gestures
- * @param {PlayAdminProgressProps} props - State and handler
+ * Global then per game progression
+ * @param {PlayAdminProgressProps} props - State & handler
  * @return {JSX.Element}
  */
 

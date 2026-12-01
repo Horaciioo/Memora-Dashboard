@@ -1,8 +1,8 @@
 import { readTarget } from '@/app/api/sanctions/target'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { createOffense, offenseFields } from '@/core/services/sanctions/SanctionService'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import { Permissions } from '@/utils/constants/permissions'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.SanctionManage,

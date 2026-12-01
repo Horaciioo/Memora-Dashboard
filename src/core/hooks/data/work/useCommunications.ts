@@ -6,11 +6,11 @@ import { apiDelete, apiPost } from '@/core/lib/api/client'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useMutation } from '@/core/hooks/data/system/useMutation'
 import { entityFeedback } from '@/declarations/ui/copy'
-import type { FieldIssue, FormValues } from '@/types/forms'
-import type { CommunicationEntry } from '@/types/work'
+import type { FieldIssue, FormValues } from '@/types/content/forms'
+import type { CommunicationEntry } from '@/types/organisation/work'
 
 /**
- * Announcement state and mutations
+ * Announcement state & mutations
  * @typedef {Object} CommunicationCollection
  * @property {CommunicationEntry[]} entries - Current announcements
  * @property {boolean} isSaving - Mutation in flight
@@ -33,7 +33,7 @@ export interface CommunicationCollection {
  * Drive the announcements of one project
  * @param {string} projectId - Project identifier
  * @param {CommunicationEntry[]} initialEntries - Announcements resolved server-side
- * @return {CommunicationCollection} - State and mutations
+ * @return {CommunicationCollection} - State & mutations
  */
 
 export const useCommunications = (

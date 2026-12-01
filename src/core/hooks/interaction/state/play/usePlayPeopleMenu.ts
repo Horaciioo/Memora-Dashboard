@@ -7,15 +7,15 @@ import { ROUTES } from '@/declarations/navigation'
 import { PLAY_HUB_COPY } from '@/declarations/play'
 import { useMenu } from '@/managers/front-end'
 import type { MenuItem } from '@/managers/front-end'
-import { PlayInviteRoles, PlayStatuses } from '@/utils/constants/play'
-import type { PlayStatusName } from '@/utils/constants/play'
+import { PlayInviteRoles, PlayStatuses } from '@/utils/constants/games/play'
+import type { PlayStatusName } from '@/utils/constants/games/play'
 
 /**
  * Someone a menu opens on
  * @typedef {Object} PlayPerson
  * @property {string} accountId - Account
  * @property {boolean} isSeated - Holds a seat now
- * @property {boolean} hasSeat - Sat once, perhaps left
+ * @property {boolean} hasSeat - Sat once
  * @property {boolean} isHost - Hosts the game
  * @property {boolean} [isBot] - Play bot
  */
@@ -37,8 +37,8 @@ export interface PlayPeopleTable {
 }
 
 /**
- * Right-click menu on someone at a table: moves, stats, profile, split by dividers
- * @param {PlayPeopleTable} table - Game and reader
+ * Right-click menu at table
+ * @param {PlayPeopleTable} table - Game & reader
  * @return {(person: PlayPerson) => MenuItem[]} - Menu of a person
  */
 
@@ -109,7 +109,7 @@ export const usePlayPeopleMenu = ({
       },
     ]
 
-    // A divider opens each group after the first, a bot has no page
+    // Divider opens each group after first
     return (person.isBot ? [manage] : [manage, stats, profile])
       .filter((group) => group.length)
       .flatMap((group, index) =>

@@ -5,36 +5,63 @@ import { create } from 'zustand'
 import type { RecapChapterName } from '@/declarations/recap/chapters'
 
 /**
- * Subjects of the recap Memora tells, one at a time, in the order the member picks
+ * Subject of a talk
+ * @type {string}
+ */
+
+export type AgendaSubject = RecapChapterName | `${number}`
+
+/**
+ * Subjects Memora covers one by one
  * @typedef {Object} RecapAgendaStore
- * @property {RecapChapterName[]} chapters - Subjects to cover
- * @property {RecapChapterName[]} done - Subjects finished, struck through
- * @property {RecapChapterName | null} current - Subject being talked about
- * @property {boolean} isPoint - Told by a point, the subjects are not clickable
+ * @property {AgendaSubject[]} chapters - Subjects to cover
+ * @property {AgendaSubject[]} done - Subjects finished
+ * @property {AgendaSubject | null} current - Subject being talked about
+ * @property {boolean} isPoint - Told in order
+ * @property {string | null} heading - Title of a walk
+ * @property {Record<string, string>} labels - Names of the walked things
  */
 
 interface RecapAgendaStore {
-  chapters: RecapChapterName[]
-  done: RecapChapterName[]
-  current: RecapChapterName | null
+  chapters: AgendaSubject[]
+  done: AgendaSubject[]
+  current: AgendaSubject | null
   isPoint: boolean
+  heading: string | null
+  labels: Record<string, string>
   set: (chapters: RecapChapterName[], isPoint?: boolean) => void
-  focus: (chapter: RecapChapterName) => void
-  finish: (chapter: RecapChapterName) => void
+  walk: (heading: string, labels: string[]) => void
+  focus: (chapter: AgendaSubject | null) => void
+  finish: (chapter: AgendaSubject) => void
   clear: () => void
 }
 
-export const useRecapAgenda = create<RecapAgendaStore>((set) => ({
+const EMPTY = {
   chapters: [],
   done: [],
   current: null,
   isPoint: false,
-  set: (chapters, isPoint = false) => set({ chapters, done: [], current: null, isPoint }),
+  heading: null,
+  labels: {},
+}
+
+export const useRecapAgenda = create<RecapAgendaStore>((set) => ({
+  ...EMPTY,
+  set: (chapters, isPoint = false) => set({ ...EMPTY, chapters, isPoint }),
+  // Things taken in order
+  walk: (heading, labels) =>
+    set({
+      ...EMPTY,
+      heading,
+      isPoint: true,
+      chapters: labels.map((_, place) => `${place}` as AgendaSubject),
+      labels: Object.fromEntries(labels.map((label, place) => [`${place}`, label])),
+    }),
   focus: (current) => set({ current }),
   finish: (chapter) =>
     set((state) => ({
       done: state.done.includes(chapter) ? state.done : [...state.done, chapter],
       current: state.current === chapter ? null : state.current,
     })),
-  clear: () => set({ chapters: [], done: [], current: null, isPoint: false }),
+  clear: () => set(EMPTY),
 }))

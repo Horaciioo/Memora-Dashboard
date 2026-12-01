@@ -1,10 +1,10 @@
 import { forbidden, invalidInput } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
-import { signalSession } from '@/core/lib/recruitment/signal'
+import { signalSession } from '@/core/lib/recruitment/candidates/signal'
 import { applySeatAction } from '@/core/services/members/seats'
 import { reachableSession } from '@/core/services/recruitment/reach'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import { JOURNAL_FILES } from '@/core/services/system/FileJournal'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import { JOURNAL_FILES } from '@/core/services/system/files/FileJournal'
 import type { SeatAction, SeatFamily } from '@/declarations/members/seats'
 
 // Event written for each gesture
@@ -23,7 +23,7 @@ export const POST = createProtectedRoute({
     tags: ['members'],
   },
   handler: async ({ raw, session, access, scope }) => {
-    // Responsables and above only
+    // Responsables & above only
     if (!access.isResponsable) throw forbidden()
 
     const { accountId, family, sessionId, action } = raw as Record<string, string>

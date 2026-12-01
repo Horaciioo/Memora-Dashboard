@@ -6,10 +6,10 @@ import { Button } from '@/components/elements/actions/Button'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import { AddRow } from '@/components/structures/inline/AddRow'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
-import { PageOptions, type PageOption } from '@/components/structures/page/PageOptions'
+import { PageOptions, type PageOption } from '@/components/structures/page/header/PageOptions'
 import { FormDrawer } from '@/components/structures/overlays/FormDrawer'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { SessionTiles, type SessionTileGroup } from '@/components/structures/data/SessionTiles'
 import { useSessions } from '@/core/hooks/data/academy/useAcademy'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
@@ -17,26 +17,26 @@ import {
   ACADEMY_SESSION_STATUS_REGISTRY,
   AWAITING_RECRUITMENT_OPTION,
 } from '@/declarations/academy/registries'
-import { ICONS, isIconName } from '@/declarations/ui/icons'
-import { accentVars } from '@/declarations/ui/theme'
+import { ICONS, isIconName } from '@/declarations/ui/glyphs/icons'
+import { accentVars } from '@/declarations/ui/theme/accents'
 import { ROUTES } from '@/declarations/navigation'
 import { ACTION_COPY, PAGE_OPTIONS_COPY } from '@/declarations/ui/copy'
 
 import { GROUP_STYLES, SESSION_TILE } from '@/declarations/ui/variants'
 import type { MenuItem } from '@/managers/front-end'
-import type { SessionSummary } from '@/types/academy'
-import type { FieldDefinition } from '@/types/forms'
+import type { SessionSummary } from '@/types/training/academy'
+import type { FieldDefinition } from '@/types/content/forms'
 import {
   AcademySessionStatuses,
   FINISHED_ACADEMY_SESSION_STATUSES,
-} from '@/utils/constants/hierarchy'
-import { sessionTitle } from '@/utils/format/academy'
+} from '@/utils/constants/training/academy'
+import { sessionTitle } from '@/utils/format/domains/academy'
 import { formatDay, formatDayRange } from '@/utils/format/time/dates'
 
-// Key of the promotions held back by a campaign
+// Promotions held back by campaign key
 const AWAITING_KEY = 'AWAITING_RECRUITMENT'
 
-// Display order of the states, the wait on a campaign standing apart
+// Display order of the states
 const GROUP_ORDER = [
   AcademySessionStatuses.Running,
   AcademySessionStatuses.Open,
@@ -67,7 +67,7 @@ export interface SessionsPanelProps {
  * Academy board
  * @param {SessionSummary[]} initialSessions - Sessions resolved server-side
  * @param {FieldDefinition[]} fields - Declarations of the session form
- * @param {boolean} canManage - Member may open and close sessions
+ * @param {boolean} canManage - Member may open & close sessions
  * @return {JSX.Element}
  */
 
@@ -113,7 +113,7 @@ export const SessionsPanel = ({ initialSessions, fields, canManage }: SessionsPa
     },
   ]
 
-  // Heaviest state first, finished ones only on request
+  // Heaviest state first
   const groups: SessionTileGroup[] = GROUP_ORDER.filter(
     (key) =>
       showFinished ||
@@ -140,7 +140,7 @@ export const SessionsPanel = ({ initialSessions, fields, canManage }: SessionsPa
 
           return {
             id: session.id,
-            // The creator's portrait once a campaign feeds the promotion
+            // Creator portrait once campaign feeds
             lead: session.recruitment ? (
               <Avatar
                 name={session.recruitment.creator}

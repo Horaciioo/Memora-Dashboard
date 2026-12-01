@@ -4,7 +4,7 @@ import { usePersistedFlag } from '@/core/hooks/interaction/state/saved/usePersis
 
 /**
  * Comment rail shown beside pages
- * @return {{ isShown: boolean, setShown: (shown: boolean) => void }} - Visibility and setter
+ * @return {{ isShown: boolean, setShown: (shown: boolean) => void }} - Visibility & setter
  */
 
 export const usePageCommentsShown = () => {

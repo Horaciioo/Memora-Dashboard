@@ -2,7 +2,7 @@ import { forbidden } from '@/core/lib/errors'
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { readPushJournal } from '@/core/services/push'
 import { PUSH_JOURNAL_CURSOR } from '@/declarations/pwa/push'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const GET = createProtectedRoute({
   permission: Permissions.AccessManage,

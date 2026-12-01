@@ -1,0 +1,21 @@
+{
+  "minPlayers": 1,
+  "maxPlayers": 15,
+  "countdownSeconds": 5,
+  "holeIntroSeconds": 2,
+  "intermissionSeconds": 3,
+  "resultDelaySeconds": 3,
+  "holeSecondsPresets": [60, 90, 120, 180],
+  "missPenalty": 1,
+  "voidPenalty": 1,
+  "collisions": true,
+  "course": "randomtown",
+  "shotsKeptSeconds": 20,
+  "lateShotMs": 1200,
+  "shotLagMs": 800,
+  "restToleranceMs": 250,
+  "feedSize": 40,
+  "clockLowSeconds": 15,
+  "hand": 3,
+  "placementGap": 1.2
+}

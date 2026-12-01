@@ -11,8 +11,8 @@ import {
 import { EMOJI_SETTINGS, FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { FORM_GROUPS } from '@/declarations/ui/copy'
 import { PROJECT_FIELD_COPY, PROJECT_FIELD_INFO } from '@/declarations/work/copy'
-import type { FieldDefinition } from '@/types/forms'
-import { WorkflowScopes } from '@/utils/constants/workflow'
+import type { FieldDefinition } from '@/types/content/forms'
+import { WorkflowScopes } from '@/utils/constants/organisation/workflow'
 
 /**
  * Build the project form declarations

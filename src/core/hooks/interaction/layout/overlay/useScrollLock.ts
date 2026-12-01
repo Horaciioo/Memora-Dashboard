@@ -15,7 +15,7 @@ export const useScrollLock = (active: boolean): void => {
   useEffect(() => {
     if (!active) return
 
-    // First overlay stores and replaces the value
+    // First overlay stores & replaces the value
     if (freezeCount === 0) document.body.style.overflow = 'hidden'
     freezeCount += 1
 

@@ -1,9 +1,9 @@
 import { holds } from '@/core/lib/forms/visibility'
-import type { FieldDefinition, FormValues } from '@/types/forms'
+import type { FieldDefinition, FormValues } from '@/types/content/forms'
 import { MINUTE_MS } from '@/utils/constants/time'
 
 /**
- * Settle the date fields trailing a field that just changed: they move along while untouched
+ * Settle date fields trailing a field
  * @param {FieldDefinition[]} fields - Field declarations
  * @param {FormValues} before - Values before the change
  * @param {FormValues} after - Values after the change
@@ -29,7 +29,7 @@ export const settleFollowers = (
     const previous = Date.parse(String(before[changed] ?? ''))
     const current = Date.parse(String(after[field.name] ?? ''))
 
-    // Empty, behind the new start, or still on the old automatic value: it moves along
+    // Empty
     const isUntouched =
       Number.isNaN(current) ||
       current < start ||

@@ -1,15 +1,15 @@
 import { GolfLinks } from '@/composites/play/golf/art/golfLinks'
-import { GOLF_BANNER } from '@/declarations/play/golf/banner'
+import { GOLF_BANNER } from '@/declarations/play/golf/look/banner'
 import { PLAY_HUB } from '@/declarations/ui/variants'
 
 const ID = 'golf-hub'
 const DUR = `${GOLF_BANNER.cycle}s`
 const { flight, flag } = GOLF_BANNER
-// Flight, hold on the landing, fade, wait
+// Flight
 const LANDED = 0.42
 
 /**
- * Hub ground of Golf: sunset links, a TV shot tracer drawing the ball's arc onto the green
+ * Golf sunset links
  * @return {JSX.Element}
  */
 

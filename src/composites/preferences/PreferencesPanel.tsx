@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-import { FileTabs } from '@/components/structures/page/FileTabs'
+import { FileTabs } from '@/components/structures/page/file/FileTabs'
 import { ProfileCard } from '@/composites/preferences/ProfileCard'
 import type { AccountsSectionProps } from '@/composites/preferences/AccountsSection'
 import { AppearanceTab } from '@/composites/preferences/tabs/AppearanceTab'
@@ -18,9 +18,9 @@ import { PREFERENCES_COPY } from '@/declarations/preferences/copy'
 import { SETTINGS_TABS } from '@/declarations/preferences/settings'
 import type { SettingsTabName } from '@/declarations/preferences/settings'
 import { TABS_STYLES, PREFERENCE_STYLES } from '@/declarations/ui/variants'
-import type { FieldDefinition } from '@/types/forms'
-import type { ProfileDetail, AccountSession } from '@/types/preferences'
-import type { PushSettingsView } from '@/types/push'
+import type { FieldDefinition } from '@/types/content/forms'
+import type { ProfileDetail, AccountSession } from '@/types/people/preferences'
+import type { PushSettingsView } from '@/types/system/push'
 
 export interface PreferencesPanelProps extends Omit<AccountsSectionProps, 'discord'> {
   initialProfile: ProfileDetail
@@ -31,7 +31,7 @@ export interface PreferencesPanelProps extends Omit<AccountsSectionProps, 'disco
 }
 
 /**
- * Personal settings: the identity box beside seven tabs
+ * Personal settings identity box
  * @param {PreferencesPanelProps} props - Everything the page resolved server-side
  * @return {JSX.Element}
  */
@@ -50,7 +50,7 @@ export const PreferencesPanel = ({
   const { profile } = state
   const [tab, setTab] = useState<string>('information')
 
-  // One tab of the strip, its panel framed the same way
+  // One tab of the strip
   const entry = (name: SettingsTabName, render: () => React.ReactNode) => ({
     value: name,
     label: SETTINGS_TABS[name].label,
@@ -60,7 +60,7 @@ export const PreferencesPanel = ({
 
   return (
     <div className={PREFERENCE_STYLES.layout}>
-      {/* On a phone the identity box belongs to the first tab alone */}
+      {/* Phone identity box first tab */}
       <div className={tab === 'information' ? 'contents' : 'hidden md:contents'}>
         <ProfileCard profile={profile} />
       </div>

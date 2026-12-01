@@ -1,10 +1,10 @@
 import { NavalOutlines } from '@/declarations/play/naval/fleets'
 import type { NavalHull, NavalOutline } from '@/declarations/play/naval/fleets'
 
-// Traces a hull from its stern x, in squares
+// Traces hull from stern x
 type Trace = (path: Path2D, x: number, length: number, half: number) => void
 
-// Deck inside the rim: stern inset, length trimmed, share of the beam
+// Deck inside rim with inset
 type Inset = [number, number, number]
 
 /**
@@ -88,7 +88,7 @@ const INSETS: Record<NavalOutline, Inset> = {
 }
 
 /**
- * Hull and deck paths of a class
+ * Hull & deck paths of a class
  * @typedef {Object} HullPaths
  */
 
@@ -101,10 +101,10 @@ export interface HullPaths {
 const paths = new Map<string, HullPaths>()
 
 /**
- * Paths of a class at a length, cached
+ * Paths of a class
  * @param {NavalHull} hull - Class
- * @param {number} length - Squares, stern to bow
- * @return {HullPaths} - Rim and deck
+ * @param {number} length - Squares
+ * @return {HullPaths} - Rim & deck
  */
 
 export const hullPathsOf = ({ outline, beam }: NavalHull, length: number): HullPaths => {

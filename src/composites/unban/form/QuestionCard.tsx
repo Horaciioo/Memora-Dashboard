@@ -11,16 +11,16 @@ import { UNBAN_DESK_STYLES } from '@/declarations/ui/variants'
 import { UNBAN_QUESTION_TYPE_REGISTRY } from '@/declarations/unban/registries'
 import { UNBAN_SCREEN_COPY } from '@/declarations/unban/screen'
 import type { UnbanQuestion } from '@/declarations/unban/form'
-import { UnbanQuestionTypes } from '@/utils/constants/unban'
-import type { UnbanQuestionTypeName } from '@/utils/constants/unban'
+import { UnbanQuestionTypes } from '@/utils/constants/live/unban'
+import type { UnbanQuestionTypeName } from '@/utils/constants/live/unban'
 
-// Kinds of question, as a menu
+// Kinds of question
 const TYPE_OPTIONS = UNBAN_QUESTION_TYPE_REGISTRY.keys.map((value) => ({
   value,
   label: UNBAN_QUESTION_TYPE_REGISTRY.label(value),
 }))
 
-// An option list never drops below two
+// Option list never below two
 const MIN_OPTIONS = 2
 
 export interface QuestionCardProps {
@@ -30,7 +30,7 @@ export interface QuestionCardProps {
   total: number
   // Another question may still go
   canRemove: boolean
-  // Pages to send the question to, none when the form has one
+  // Pages to send the question to
   pages: { value: string; label: string }[]
   pageId: string
   isOpen: boolean
@@ -43,8 +43,8 @@ export interface QuestionCardProps {
 }
 
 /**
- * One question of the form, its settings open on the card in use
- * @param {QuestionCardProps} props - Question and the edits it can ask for
+ * One question of the form
+ * @param {QuestionCardProps} props - Question & its edits
  * @return {JSX.Element}
  */
 

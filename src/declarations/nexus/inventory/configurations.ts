@@ -24,6 +24,7 @@ export const CONFIGURATION_FILES: Record<ConfigurationFolder, string[]> = {
     'cache',
     'calendar',
     'colours',
+    'conversations',
     'emojis',
     'exercises',
     'failures',
@@ -96,7 +97,7 @@ export const CONFIGURATION_FILES: Record<ConfigurationFolder, string[]> = {
 }
 
 /**
- * Files an overlay may change, security and infrastructure ones stay out
+ * Files an overlay may change
  * @type {string[]}
  */
 

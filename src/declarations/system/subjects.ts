@@ -1,7 +1,7 @@
 import { createRegistry } from '@/core/lib/registry'
-import type { IconName } from '@/declarations/ui/icons'
-import type { ConfigSubject, ProbeStatus } from '@/types/infrastructure'
-import type { Tone } from '@/declarations/ui/theme'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
+import type { ConfigSubject, ProbeStatus } from '@/types/system/infrastructure'
+import type { Tone } from '@/declarations/ui/theme/shared'
 
 /**
  * Infrastructure subject metadata

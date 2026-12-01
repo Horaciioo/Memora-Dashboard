@@ -4,7 +4,7 @@ import { GOLF_SCENE } from '@/declarations/play/golf/scene'
 
 const { pop, reappear, drop } = GOLF_SCENE
 
-// Contact kinds and their gain
+// Contact kinds & their gain
 const POP_GAINS: Partial<Record<GolfEventKind, number>> = {
   wall: pop.wall,
   ball: pop.hit,
@@ -18,18 +18,18 @@ const POP_GAINS: Partial<Record<GolfEventKind, number>> = {
 const REAPPEAR_KINDS: GolfEventKind[] = ['portal', 'vortex']
 
 /**
- * Latest contact of a ball, still popping
+ * Latest contact of a ball
  * @param {GolfMotionTrack} track - Track
  * @param {string} id - Ball
  * @param {number} now - Local ms
- * @return {ReturnType<typeof recentEvent>} - Event and age
+ * @return {ReturnType<typeof recentEvent>} - Event & age
  */
 
 const recentContact = (track: GolfMotionTrack, id: string, now: number) =>
   recentEvent(track, id, Object.keys(POP_GAINS) as GolfEventKind[], now, pop.ms)
 
 /**
- * Size factor from the latest event of a ball
+ * Size factor from ball event
  * @param {GolfMotionTrack | undefined} track - Track
  * @param {string} id - Ball
  * @param {number} now - Local ms
@@ -43,7 +43,7 @@ export const eventScale = (track: GolfMotionTrack | undefined, id: string, now: 
   const moved = recentEvent(track, id, REAPPEAR_KINDS, now, reappear.ms)
   if (moved) return moved.ageMs / reappear.ms
 
-  // Contact pops, then settles
+  // Contact pops
   const hit = recentContact(track, id, now)
   if (!hit) return 1
   const gain = POP_GAINS[hit.event.kind] ?? 0
@@ -52,7 +52,7 @@ export const eventScale = (track: GolfMotionTrack | undefined, id: string, now: 
 }
 
 /**
- * Height above the tee while a ball falls on a new hole, bouncing
+ * Height above tee on new hole
  * @param {number} ageMs - Since the hole showed
  * @return {number} - Lift in metres
  */

@@ -5,10 +5,14 @@ import { discordAvatarUrl } from '@/declarations/access/discord'
 import { INTEGRATION_LINK_KIND_REGISTRY } from '@/declarations/onboarding/registries'
 import { findAdmission } from '@/core/services/academy/AdmissionService'
 import type { DiscordIdentity } from '@/core/services/auth/DiscordService'
-import type { FormValues } from '@/types/forms'
-import type { IntegrationAdmission, IntegrationClaimView, LiveInvite } from '@/types/onboarding'
+import type { FormValues } from '@/types/content/forms'
+import type {
+  IntegrationAdmission,
+  IntegrationClaimView,
+  LiveInvite,
+} from '@/types/people/onboarding'
 
-// Everything a live link needs to draw and answer its form
+// Everything live link needs for form
 const INVITE_SHAPE = {
   youtuber: { select: { id: true, name: true, accent: true, avatarUrl: true, bannerUrl: true } },
   session: { select: { id: true, functionId: true, startsAt: true } },
@@ -37,7 +41,7 @@ export const resolveInvite = async (token: string): Promise<LiveInvite> => {
 }
 
 /**
- * Record the Discord identity the server itself resolved for one link
+ * Record Discord identity for link
  * @param {string} token - Link token
  * @param {DiscordIdentity} identity - Identity returned by Discord
  * @return {Promise<string>} - Claim identifier
@@ -51,13 +55,13 @@ export const claimIdentity = async (token: string, identity: DiscordIdentity): P
   const admission = invite.session ? await findAdmission(invite.session.id, identity.id) : null
 
   if (mode.createsAccount && !admission) {
-    // A campaign link only opens its promotion to the candidates it admitted
+    // Campaign link opens to admitted candidates
     const fed = invite.session
       ? await prisma.recruitmentSession.count({ where: { academySessionId: invite.session.id } })
       : 0
     if (fed > 0 && mode.enrolsAcademy) throw forbidden()
 
-    // A mode that opens an account refuses an identity that already holds one
+    // Account mode refuses existing identity
     const known = await prisma.account.findUnique({ where: { discordId: identity.id } })
     if (known) throw conflict()
   }
@@ -81,7 +85,7 @@ export const claimIdentity = async (token: string, identity: DiscordIdentity): P
 }
 
 /**
- * Read what an admitted file already knows
+ * Read what admitted file knows
  * @param {string} accountId - Pre-generated account
  * @return {Promise<FormValues>} - Starting values
  */
@@ -110,7 +114,7 @@ const admissionPrefill = async (accountId: string): Promise<FormValues> => {
 }
 
 /**
- * Read back an identity already claimed on a link
+ * Identity claimed on link read back
  * @param {LiveInvite} invite - Live link
  * @param {string | undefined} claimId - Claim identifier held by the ticket
  * @return {Promise<IntegrationClaimView | null>} - Claimed identity

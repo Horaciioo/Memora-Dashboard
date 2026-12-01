@@ -2,26 +2,26 @@ import { FunctionNames } from '@/declarations/reference/fixed'
 import { GUIDE_BEACONS } from '@/declarations/academy/guides'
 import { ROUTES } from '@/declarations/navigation'
 import { TOUR_BEACONS } from '@/declarations/tour/beacons'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
-import { Permissions } from '@/utils/constants/permissions'
-import type { PermissionName } from '@/utils/constants/permissions'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
+import { Permissions } from '@/utils/constants/access/permissions'
+import type { PermissionName } from '@/utils/constants/access/permissions'
 
 /**
- * Something a page plays by itself while a step is on, in place of its usual content
+ * Page play during an active step
  * @typedef {'absence'} TourScene
  */
 
 export type TourScene = 'absence'
 
 /**
- * One lit part of a page and its words
+ * One lit page part & words
  * @typedef {Object} TourStep
  * @property {string} beacon - Part lit
  * @property {string} title - Part name
  * @property {string} body - What it does
  * @property {PermissionName} [permission] - Needed to be told about it
- * @property {PermissionName} [without] - Whoever holds it is not told about it
- * @property {TourScene} [scene] - What the page plays while the step is on
+ * @property {PermissionName} [without] - Holders are not told about it
+ * @property {TourScene} [scene] - What the page plays now
  */
 
 export interface TourStep {
@@ -37,8 +37,8 @@ export interface TourStep {
  * Page the first visit walks through
  * @typedef {Object} TourPage
  * @property {string} route - Page address
- * @property {string} [label] - Name when the rail does not carry it
- * @property {string[]} [functions] - Functions the page is for, any of them opens it
+ * @property {string} [label] - Name when rail lacks one
+ * @property {string[]} [functions] - Functions the page is for
  * @property {TourStep[]} steps - Parts lit one by one
  */
 
@@ -63,7 +63,7 @@ const SANCTION_STEPS: TourStep[] = [
 ]
 
 /**
- * Pages in the order the first visit unlocks them
+ * Pages in first visit unlock order
  * @type {TourPage[]}
  */
 

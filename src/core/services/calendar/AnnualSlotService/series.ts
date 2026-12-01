@@ -6,22 +6,19 @@ import { notify } from '@/core/services/system/NotificationService'
 import { defaultState } from '@/core/services/work/shared'
 import { ANNUAL_REVIEW_COPY } from '@/declarations/calendar/copy'
 import { ROUTES } from '@/declarations/navigation'
-import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/hierarchy'
-import {
-  AttendanceStatuses,
-  CalendarKinds,
-  WorkflowPhases,
-  WorkflowScopes,
-} from '@/utils/constants/workflow'
+import { GONE_MEMBER_STATUSES, MemberRoles } from '@/utils/constants/access/hierarchy'
+import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
+import { CalendarKinds } from '@/utils/constants/organisation/calendar'
+import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/organisation/workflow'
 import { wallToInstant } from '@/utils/format/time/zone'
 import { DAY_MS, MINUTE_MS } from '@/utils/constants/time'
 import { PROJECT_KEY } from '@/core/services/calendar/AnnualSlotService/shared'
 
-// Days before the end of a series a Moderator without a slot is reminded
+// Days before series end moderator reminded
 const REMINDER_DAYS = 2
 
 /**
- * Remind, once, the Moderators who still hold no slot when a series is two days from its end
+ * Remind
  * @return {Promise<void>} - Reminders sent
  */
 
@@ -75,7 +72,7 @@ export const sweepAnnualReminders = async (): Promise<void> => {
     )
     if (waiting.length === 0) continue
 
-    // The task is the mark that the reminder went out, it also stays in their list
+    // Task marks that reminder went out
     await prisma.task.createMany({
       skipDuplicates: true,
       data: waiting.map((moderator) => ({
@@ -98,7 +95,7 @@ export const sweepAnnualReminders = async (): Promise<void> => {
 }
 
 /**
- * Once every Moderator of the team holds a slot and said they come, the slots nobody took go
+ * Once moderators hold a slot
  * @param {string} eventId - Any entry of the series
  * @return {Promise<string[]>} - Slots removed
  */
@@ -132,7 +129,7 @@ export const closeSeriesIfComplete = async (eventId: string): Promise<string[]> 
   ])
   if (moderators.length === 0) return []
 
-  // A slot taken by the Moderator counts as a yes, a placed one waits for their answer
+  // Slot taken by moderator counts yes
   const isPresent = (accountId: string): boolean =>
     taken.some(
       (slot) =>
@@ -148,7 +145,7 @@ export const closeSeriesIfComplete = async (eventId: string): Promise<string[]> 
 }
 
 /**
- * Remove the slots of a series that nobody took
+ * Remove series slots nobody took
  * @param {string} projectId - Series
  * @return {Promise<string[]>} - Slots removed
  */
@@ -164,7 +161,7 @@ const removeOpenSlotsOf = async (projectId: string): Promise<string[]> => {
 }
 
 /**
- * A Responsable removes the slots nobody took
+ * Responsable removes unclaimed slots
  * @param {string} eventId - Any entry of the series
  * @return {Promise<string[]>} - Slots removed
  */
@@ -180,14 +177,14 @@ export const removeOpenSlots = async (eventId: string): Promise<string[]> => {
 }
 
 /**
- * Change the days and hours of a series: slots nobody took move with them, the ones taken stay where they are
+ * Change series days with slots
  * @param {string} periodId - Period of the series
- * @param {Object} input - New days and hours
+ * @param {Object} input - New days & hours
  * @param {string} input.firstDay - First ISO day
  * @param {string} input.lastDay - Last ISO day
  * @param {string} input.from - Opening wall clock
  * @param {string} input.to - Closing wall clock
- * @return {Promise<{ created: string[], removed: string[] }>} - Slots made and slots dropped
+ * @return {Promise<{ created: string[], removed: string[] }>} - Slots made & slots dropped
  */
 
 export const reshapeSeries = async (
@@ -218,7 +215,7 @@ export const reshapeSeries = async (
   })
   const heldKeys = new Set(existing.map((slot) => slot.startsAt.getTime()))
 
-  // Free slots outside the new days and hours go, taken ones are never moved under someone
+  // Free slots outside new days go
   const removed = existing
     .filter((slot) => !slot.accountId && !wantedKeys.has(slot.startsAt.getTime()))
     .map((slot) => slot.id)
@@ -250,7 +247,7 @@ export const reshapeSeries = async (
 }
 
 /**
- * Keep the state of each annual reviews project in step with its interviews: under way once the first one started, done once the last one ended
+ * Keep annual project state with interviews
  * @return {Promise<void>} - States settled
  */
 

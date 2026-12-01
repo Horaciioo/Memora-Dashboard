@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { PageHeader } from '@/components/structures/page/PageHeader'
+import { PageHeader } from '@/components/structures/page/header/PageHeader'
 import { FeatureConsole } from '@/composites/system/features/FeatureConsole'
 import { listFeatureRows } from '@/core/services/features'
 import { requireRoot } from '@/core/wrappers/requireUser'
@@ -9,7 +9,7 @@ import { PAGE_STYLES } from '@/declarations/ui/variants'
 export const metadata: Metadata = { title: FEATURE_COPY.title }
 
 /**
- * Switches of every page, game and system
+ * Switches of every page
  * @return {Promise<JSX.Element>} - Features console
  */
 

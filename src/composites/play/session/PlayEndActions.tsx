@@ -2,17 +2,17 @@
 
 import { Button } from '@/components/elements/actions/Button'
 import AppLink from '@/components/elements/navigation/AppLink'
-import { usePlayInvites } from '@/core/hooks/data/play/usePlayInvites'
+import { usePlayInvites } from '@/core/hooks/data/play/social/usePlayInvites'
 import { usePlayMoves } from '@/core/hooks/data/play/usePlayMoves'
 import { usePlayNoticeStore } from '@/core/store/play/playNotices'
 import { ROUTES } from '@/declarations/navigation'
 import { fillPlayMessage, PLAY_HUB_COPY } from '@/declarations/play'
 import { BUTTON_STYLES, PLAY_END } from '@/declarations/ui/variants'
-import type { PlayGameName } from '@/utils/constants/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 import { cn } from '@/utils/classnames'
 
 /**
- * Replay of a finished game and who answered it
+ * Finished game replay answers
  * @typedef {Object} PlayRematchState
  */
 
@@ -21,19 +21,19 @@ export interface PlayRematchState {
   isOpen: boolean
   hostId: string
   answers: { accountId: string; state: 'accepted' | 'pending' | 'declined' }[]
-  // Invitation the reader still has to answer
+  // Invitation reader must answer
   myInviteId: string | null
 }
 
 /**
- * Place of a finished game in its tournament
+ * Finished game tournament place
  * @typedef {Object} PlayTournamentStep
  */
 
 export interface PlayTournamentStep {
   index: number
   gamesCount: number
-  // Next game of the tournament, null after the last
+  // Next game of the tournament
   nextId: string | null
 }
 
@@ -49,8 +49,8 @@ export interface PlayEndActionsProps {
 }
 
 /**
- * End screen actions: replay with the same players, new game, back to the hub
- * @param {PlayEndActionsProps} props - Finished game and its replay
+ * End screen replay & hub
+ * @param {PlayEndActionsProps} props - Finished game & its replay
  * @return {JSX.Element}
  */
 

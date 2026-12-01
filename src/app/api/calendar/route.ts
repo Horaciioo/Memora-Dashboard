@@ -16,16 +16,16 @@ import {
   calendarViewer,
   readCalendarScope,
 } from '@/core/services/calendar/visibility'
-import { FORM_COPY } from '@/declarations/ui/copy/forms'
+import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import { workViewer } from '@/core/services/work/visibility'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 // Template named by a parsed form
 const templateOf = (values: Record<string, unknown>): string | null =>
   typeof values.templateId === 'string' ? values.templateId : null
 
 /**
- * Read the selected identifiers off a bulk body
+ * Selected identifiers of a bulk body
  * @param {Record<string, unknown>} raw - Untouched body
  * @return {string[]} - Selected identifiers
  */
@@ -42,16 +42,23 @@ const readIds = (raw: Record<string, unknown>): string[] => {
 export const GET = createProtectedRoute({
   permission: Permissions.CalendarRead,
   descriptor: { summary: 'Read the calendar window', tags: ['calendar'] },
-  handler: async ({ query, session, access, scope }) =>
-    listEntries({
-      from: new Date(query.get('from') ?? ''),
-      to: new Date(query.get('to') ?? ''),
+  handler: async ({ query, session, access, scope }) => {
+    const from = new Date(query.get('from') ?? '')
+    const to = new Date(query.get('to') ?? '')
+    if (Number.isNaN(+from) || Number.isNaN(+to)) {
+      throw invalidInput([{ field: 'from', message: FORM_COPY.notADate }])
+    }
+
+    return listEntries({
+      from,
+      to,
       viewerId: session.id,
       access,
-      // A session board keeps its own perimeter
+      // Session board keeps its perimeter
       scope: query.get('session') ? await scope() : await readCalendarScope(session, access),
       sessionId: query.get('session') ?? undefined,
-    }),
+    })
+  },
 })
 
 export const POST = createProtectedRoute({
@@ -94,7 +101,7 @@ export const PATCH = createProtectedRoute({
     await assertEntriesReachable(ids, viewer, canManage)
     await assertLiveAccess({ canAnnounce: access.can(Permissions.LiveAnnounce), entryIds: ids })
 
-    // Only the keys actually sent are validated
+    // Only sent keys are validated
     const academy = academyScope(session, access)
     const parsed = parseFormValues(
       await calendarFields(
@@ -132,7 +139,7 @@ export const DELETE = createProtectedRoute({
       access.can(Permissions.CalendarManage) && access.isResponsable
     )
     await assertLiveAccess({ canAnnounce: access.can(Permissions.LiveAnnounce), entryIds: ids })
-    await removeEntries(ids)
+    await removeEntries(ids, session.id)
 
     return { ids }
   },

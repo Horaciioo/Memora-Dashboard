@@ -16,7 +16,7 @@ export interface RecapWindow {
   until: Date
 }
 
-// The window never reaches further back than the setting allows
+// Window never reaches past setting
 const clampSince = (since: Date, now: Date): Date =>
   new Date(Math.max(+since, +now - RECAP_SETTINGS.maxWindowDays * DAY_MS))
 
@@ -31,11 +31,11 @@ export const stampPresence = async (accountId: string): Promise<void> => {
 }
 
 /**
- * Window of one member, from their last sign of life or from a start they picked
+ * Window of one member
  * @param {string} accountId - Account identifier
- * @param {Date | null} from - Start picked by hand, null to read the last sign of life
+ * @param {Date | null} from - Start picked by hand
  * @param {Date} now - Present moment
- * @return {Promise<RecapWindow | null>} - Window, or null for a member never seen before
+ * @return {Promise<RecapWindow | null>} - Window
  */
 
 export const resolveWindow = async (
@@ -50,7 +50,7 @@ export const resolveWindow = async (
     select: { recapSeenAt: true },
   })
 
-  // A first visit has nothing behind it, the clock starts now
+  // First visit has nothing behind it
   if (!account?.recapSeenAt) {
     await stampPresence(accountId)
 

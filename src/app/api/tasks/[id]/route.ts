@@ -9,10 +9,10 @@ import {
   updateTask,
 } from '@/core/services/work/TaskService'
 import { assertTaskVisible, workViewer } from '@/core/services/work/visibility'
-import { recordEvent } from '@/core/services/system/ActivityService'
-import { summariseChange } from '@/core/services/system/changes'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
+import { summariseChange } from '@/core/services/system/activity/changes'
 import { notify } from '@/core/services/system/NotificationService'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const PATCH = createProtectedRoute({
   permission: Permissions.TaskUpdate,
@@ -25,11 +25,11 @@ export const PATCH = createProtectedRoute({
     await assertTaskVisible(params.id, viewer)
     const before = await readTask(params.id)
 
-    // A field left out keeps its stored value
+    // Field left out keeps value
     const parsed = parseFormValues(fields, { ...before.values, ...raw }, { fillMissing: true })
     if (!parsed.ok) throw invalidInput(parsed.issues)
 
-    // Owner, state and deadline stay where a manager put them
+    // Owner
     const values = access.can(Permissions.TaskManage)
       ? parsed.values
       : lockTaskValues(parsed.values, before.values)

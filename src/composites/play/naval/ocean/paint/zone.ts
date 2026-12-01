@@ -3,7 +3,7 @@ import type { OceanFrame } from '@/composites/play/naval/ocean/paint/frame'
 import { NAVAL_WATER } from '@/declarations/play/naval/skins'
 
 /**
- * Squares lit for an aim or a placement
+ * Squares lit for aim
  * @typedef {Object} OceanZone
  * @property {Array<{ x: number; y: number }>} cells - Squares
  * @property {'aim' | 'good' | 'bad'} tone - Colour
@@ -14,11 +14,11 @@ export interface OceanZone {
   tone: 'aim' | 'good' | 'bad'
 }
 
-// Squares around the pointer that show the grid
+// Squares round pointer show grid
 const GRID_REACH = 2.5
 
 /**
- * Grid lines near the pointer only, fading out
+ * Grid lines near the pointer only
  * @param {OceanFrame} frame - Frame
  * @param {{ x: number; y: number }} hover - Square under the pointer
  * @return {void}
@@ -41,7 +41,7 @@ export const paintNearGrid = (frame: OceanFrame, hover: { x: number; y: number }
 }
 
 /**
- * Lit squares of an aim or a ship being placed
+ * Lit squares aim or ship
  * @param {OceanFrame} frame - Frame
  * @param {OceanZone} zone - Zone
  * @return {void}

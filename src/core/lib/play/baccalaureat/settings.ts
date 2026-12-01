@@ -36,10 +36,10 @@ export interface BaccalaureatGameSettings {
   rounds: number
   roundSeconds: number
   stop: boolean
-  // Stop called for the first player done
+  // Stop called for first player done
   autoStop: boolean
   flash: boolean
-  // Host choices set aside while flash mode runs
+  // Host choices set aside
   kept?: { categories: BaccalaureatCategory[]; roundSeconds: number }
   // Points of a word written twice
   sharedRule: BaccalaureatSharingKey
@@ -111,7 +111,7 @@ const readCategories = (
   const customs = readBodyList(raw, 'customCategories')
   if (!keys && !customs) return current
 
-  // Custom labels, deduplicated
+  // Custom labels
   const labels = [
     ...new Set(
       (
@@ -146,7 +146,7 @@ const readCategories = (
 }
 
 /**
- * Body with a pack spread into categories
+ * Body with pack in categories
  * @param {Record<string, unknown>} raw - Body
  * @param {boolean} isFlash - Flash mode asked
  * @return {Record<string, unknown>} - Body to read
@@ -192,11 +192,10 @@ export const readBaccalaureatSettings = (
     : current.letters
   if (letters.length < rounds) refuse('letters', PLAY_ERRORS.letterCount)
 
-  // Flash mode, short and light
-  // Categories picked by the host end flash mode unless it is asked again
+  // Flash mode
   const isPicked = raw.categories !== undefined || raw.customCategories !== undefined
   const flash = typeof raw.flash === 'boolean' ? raw.flash : isPicked ? false : current.flash
-  // Flash sets the host's choices aside, a normal game gets them back
+  // Flash sets the host's choices aside
   const source = !flash && current.flash && current.kept && !isPicked ? current.kept : current
   const kept = flash
     ? (current.kept ?? { categories: current.categories, roundSeconds: current.roundSeconds })
@@ -226,7 +225,7 @@ export const readBaccalaureatSettings = (
 }
 
 /**
- * Stored settings, typed
+ * Stored settings
  * @param {Prisma.JsonValue} stored - Stored settings
  * @return {BaccalaureatGameSettings} - Settings
  */

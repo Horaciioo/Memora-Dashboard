@@ -2,8 +2,8 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import { readFlag, readText } from '@/core/lib/forms/values'
-import type { TrainingChapterView } from '@/types/academy'
-import type { FormValues } from '@/types/forms'
+import type { TrainingChapterView } from '@/types/training/courses'
+import type { FormValues } from '@/types/content/forms'
 import {
   questionInScope,
   trainingOfBlock,
@@ -11,7 +11,7 @@ import {
 import { readTrainingContent } from '@/core/services/academy/training/TrainingContentService/chapters'
 
 /**
- * Read the next free position of a question's choices
+ * Read next free choice position
  * @param {string} questionId - Question identifier
  * @return {Promise<number>} - Next position
  */
@@ -114,7 +114,7 @@ export const removeChoice = async (id: string): Promise<TrainingChapterView[]> =
 }
 
 /**
- * Apply a new order to a question's choices
+ * New order for question choices
  * @param {string} questionId - Question identifier
  * @param {string[]} ids - Identifiers in their new order
  * @return {Promise<TrainingChapterView[]>} - Chapters

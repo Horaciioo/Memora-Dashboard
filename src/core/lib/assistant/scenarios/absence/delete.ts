@@ -9,13 +9,13 @@ import {
 } from '@/core/lib/assistant/scenarios/absence/shared'
 import { ABSENCE_SCENARIO_COPY as COPY } from '@/declarations/assistant/scenarios/absence'
 import { SCENARIO_COPY } from '@/declarations/assistant/scenarios/shared'
-import type { ScenarioStep } from '@/types/scenario'
-import { fillTemplate } from '@/utils/format/strings'
+import type { ScenarioStep } from '@/types/organisation/scenario'
+import { fillTemplate } from '@/utils/format/text/strings'
 
 /**
  * Find which absence to remove
- * @param {ScenarioContext} context - Member and data
- * @return {Promise<ScenarioMove>} - Move picking it, or saying there is none
+ * @param {ScenarioContext} context - Member & data
+ * @return {Promise<ScenarioMove>} - Move picking it
  */
 
 export const deletePick: ScenarioStep = async (context) => {
@@ -34,7 +34,7 @@ export const deletePick: ScenarioStep = async (context) => {
 
 /**
  * The absence is picked
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Absence identifier
  * @return {Promise<ScenarioMove>} - Move asking to confirm
  */
@@ -47,7 +47,7 @@ export const deleteChosen: ScenarioStep = async (context, answer) => ({
 
 /**
  * A removal is never silent
- * @param {ScenarioContext} context - Member and data
+ * @param {ScenarioContext} context - Member & data
  * @return {Promise<ScenarioMove>} - Move asking to confirm
  */
 
@@ -62,8 +62,8 @@ export const deleteConfirm: ScenarioStep = async (context) => {
     ask: {
       kind: 'choices',
       choices: [
-        { value: 'yes', label: COPY.deleteYes },
-        { value: 'no', label: COPY.deleteKeep },
+        { value: 'yes', label: COPY.deleteYes, tone: 'danger' },
+        { value: 'no', label: COPY.deleteKeep, tone: 'quiet' },
       ],
     },
     next: 'deleteAnswer',
@@ -71,8 +71,8 @@ export const deleteConfirm: ScenarioStep = async (context) => {
 }
 
 /**
- * Oui removes, non keeps
- * @param {ScenarioContext} context - Member and data
+ * Oui removes
+ * @param {ScenarioContext} context - Member & data
  * @param {ScenarioAnswer | null} answer - Oui or non
  * @return {Promise<ScenarioMove>} - Next move
  */
@@ -84,8 +84,8 @@ export const deleteAnswer: ScenarioStep = async (context, answer) =>
 
 /**
  * Remove the absence
- * @param {ScenarioContext} context - Member and data
- * @return {Promise<ScenarioMove>} - Done, or why not
+ * @param {ScenarioContext} context - Member & data
+ * @return {Promise<ScenarioMove>} - Done
  */
 
 export const deleteRun: ScenarioStep = async (context) => {

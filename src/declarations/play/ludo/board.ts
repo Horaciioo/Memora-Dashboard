@@ -6,7 +6,7 @@
 export type LudoCell = readonly [row: number, column: number]
 
 /**
- * Board drawn as the classic cross, the top left corner given, the others turned from it
+ * Board drawn as the classic cross
  * @type {Object}
  */
 
@@ -15,7 +15,7 @@ export const LUDO_LAYOUT = {
   size: 11,
   // Yard cells per side
   yard: 4,
-  // Track of the first corner, from its start square
+  // Track of the first corner
   quarter: [
     [4, 1],
     [4, 2],
@@ -37,19 +37,19 @@ export const LUDO_LAYOUT = {
   entry: [5, 0] as LudoCell,
   // Star squares after each start
   starOffset: 5,
-  // Pawn spots in the yard, cell units
+  // Pawn spots in the yard
   yardSpots: [
     [1.35, 1.35],
     [1.35, 2.65],
     [2.65, 1.35],
     [2.65, 2.65],
   ] as readonly LudoCell[],
-  // Foot of the pile of pawns at home, in the centre triangle
+  // Foot of pawns at home
   goalSpot: [5.5, 4.75] as LudoCell,
 } as const
 
 /**
- * Colour of each corner, clockwise from the top left
+ * Colour of each corner
  * @type {readonly string[]}
  */
 
@@ -58,7 +58,7 @@ export const LUDO_CORNERS = ['blue', 'red', 'green', 'yellow'] as const
 export type LudoCornerName = (typeof LUDO_CORNERS)[number]
 
 /**
- * Corners dealt for each table size, facing ones first
+ * Corners dealt for each table size
  * @type {Record<number, readonly number[]>}
  */
 
@@ -69,11 +69,11 @@ export const LUDO_SEATING: Record<number, readonly number[]> = {
   4: [0, 1, 2, 3],
 }
 
-// Corner the viewer is turned to, bottom right
+// Corner the viewer is turned to
 export const LUDO_VIEWER_CORNER = 2
 
 /**
- * Pips of each die face, cells of a 3 by 3 grid
+ * Pips of each die face
  * @type {Record<number, readonly number[]>}
  */
 
@@ -87,7 +87,7 @@ export const LUDO_PIPS: Record<number, readonly number[]> = {
 }
 
 /**
- * Spots of pawns sharing a square, cell units, by crowd
+ * Spots of pawns sharing a square
  * @type {Record<number, readonly LudoCell[]>}
  */
 
@@ -112,6 +112,6 @@ export const LUDO_CROWDS: Record<number, readonly LudoCell[]> = {
 
 // Pawn size when sharing a square
 export const LUDO_CROWD_SCALE = 0.72
-// Pawn size at home, and the rise of each pawn in the pile, cell units
+// Pawn size at home
 export const LUDO_GOAL_SCALE = 0.62
 export const LUDO_PILE_RISE = 0.2

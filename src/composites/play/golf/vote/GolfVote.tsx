@@ -25,10 +25,10 @@ import { GOLF_COURSES, GOLF_RANDOM_COURSE } from '@/declarations/play/golf/cours
 import { GOLF_VOTE_COPY, GolfVoteSteps } from '@/declarations/play/golf/vote'
 import { GOLF_VOTE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import { GolfModes } from '@/utils/constants/play'
-import type { GolfModeName } from '@/utils/constants/play'
+import { GolfModes } from '@/utils/constants/games/golf'
+import type { GolfModeName } from '@/utils/constants/games/play'
 
-// Three loaded only while the vote is open
+// Three loaded only while vote open
 const GolfCourseShots = dynamic(() => import('@/composites/play/golf/panorama/GolfCourseShots'), {
   ssr: false,
 })
@@ -37,7 +37,7 @@ const GolfCourseShots = dynamic(() => import('@/composites/play/golf/panorama/Go
 const SHOTS = new Map<string, string>()
 
 export interface GolfVoteProps {
-  // Game id, seeds the tournament deck
+  // Game id
   sessionId: string
   vote: GolfVoteState
   settings: GolfGameSettings
@@ -48,14 +48,13 @@ export interface GolfVoteProps {
   // Players of the table by account
   faces: Record<string, { name: string; avatarUrl: string | null }>
   isSaving: boolean
-  // Sends one action to the vote route
+  // Sends one action to vote route
   onSend: PlayVoteInput['onSend']
 }
 
 /**
- * Full screen vote of the lobby: the format, the tournament length, then the course over a map from above.
- * Every player picks within the time, the card most picked wins, the host may close a step early
- * @param {GolfVoteProps} props - Vote and gestures
+ * Full screen lobby vote
+ * @param {GolfVoteProps} props - Vote & gestures
  * @return {JSX.Element | null}
  */
 
@@ -87,7 +86,7 @@ export const GolfVote = ({
   )
   const maps = Number(vote.chosen.rounds ?? settings.maps)
 
-  // Words and cards of the step on screen
+  // Words & cards of step
   const screens = {
     [GolfVoteSteps.Mode]: () => ({
       title: GOLF_VOTE_COPY.modeTitle,
@@ -114,7 +113,7 @@ export const GolfVote = ({
       cards: courseCards(shots),
     }),
   }
-  // Only the step on screen is built, the leader belongs to its cards
+  // Only screen step is built
   const screen = screens[step]()
   const isDealing = Boolean(vote.dealtAt && settings.plan?.length)
 

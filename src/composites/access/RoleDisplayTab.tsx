@@ -17,10 +17,10 @@ import { ACTION_COPY } from '@/declarations/ui/copy'
 import { toOptions } from '@/core/lib/forms/options'
 import type { AccessCollection } from '@/core/hooks/data/people/useAccess'
 import type { AccessSelection } from '@/composites/access/AccessConsole'
-import { AccessCategories } from '@/utils/constants/hierarchy'
-import type { AccessCategoryName } from '@/utils/constants/hierarchy'
-import { FunctionKinds } from '@/utils/constants/workflow'
-import type { FunctionKindName } from '@/utils/constants/workflow'
+import { AccessCategories } from '@/utils/constants/access/hierarchy'
+import type { AccessCategoryName } from '@/utils/constants/access/hierarchy'
+import { FunctionKinds } from '@/utils/constants/access/functions'
+import type { FunctionKindName } from '@/utils/constants/organisation/workflow'
 
 export interface RoleDisplayTabProps {
   selection: AccessSelection
@@ -29,9 +29,9 @@ export interface RoleDisplayTabProps {
 }
 
 /**
- * Display tab — name
+ * Display tab name
  * @param {AccessSelection} selection - Role or function on screen
- * @param {AccessCollection} access - Console state and mutations
+ * @param {AccessCollection} access - Console state & mutations
  * @param {() => void} onDeleted - Called once a function is removed
  * @return {JSX.Element}
  */

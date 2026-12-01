@@ -8,21 +8,21 @@ import { findTwitchUser } from '@/core/lib/platforms/twitch/oauth'
 import { CHANNEL_LINK_PREFIX } from '@/declarations/platforms/channels'
 import { CHANNEL_COPY } from '@/declarations/platforms/copy'
 import { isTwitchConfigured } from '@/declarations/platforms/twitch'
-import type { CreatorChannelView } from '@/types/platforms'
-import { LivePlatforms } from '@/utils/constants/lives'
-import type { LivePlatformName } from '@/utils/constants/lives'
+import type { CreatorChannelView } from '@/types/content/platforms'
+import { LivePlatforms } from '@/utils/constants/live/lives'
+import type { LivePlatformName } from '@/utils/constants/live/lives'
 import { Prisma } from '@prisma/client'
 
 // Twitch page of a login
 const twitchUrl = (login: string) => `${CHANNEL_LINK_PREFIX[LivePlatforms.Twitch]}${login}`
 
-// Rows enough to tell one channel from several
+// Rows enough to tell channels apart
 const SEVERAL = 2
 
 /**
- * The one channel a live follows, never a guess between several
+ * The one channel a live follows
  * @param {T[]} channels - Channels of one platform
- * @return {T | 'several' | null} - Channel, or none
+ * @return {T | 'several' | null} - Channel
  */
 
 export const soleChannel = <T>(channels: T[]): T | 'several' | null =>
@@ -31,7 +31,7 @@ export const soleChannel = <T>(channels: T[]): T | 'several' | null =>
 /**
  * Twitch channel of a creator
  * @param {string} youtuberId - Creator
- * @return {Promise<{ externalId: string, login: string | null } | 'several' | null>} - Channel, or none
+ * @return {Promise<{ externalId: string, login: string | null } | 'several' | null>} - Channel
  */
 
 export const twitchChannelOf = async (youtuberId: string) =>
@@ -74,7 +74,7 @@ export const readChannels = async (youtuberId: string): Promise<CreatorChannelVi
  */
 
 const resolveTwitch = async (login: string) => {
-  // A pasted link or a bare login, the first path segment is the channel
+  // Pasted link or bare login
   const [trimmed = ''] = login
     .trim()
     .replace(/^(?:https?:\/\/)?(?:www\.)?twitch\.tv\//i, '')
@@ -111,7 +111,7 @@ const resolveYoutube = (value: string) => {
  * Attach a channel to a creator
  * @param {string} youtuberId - Creator
  * @param {LivePlatformName} platform - Platform
- * @param {string} value - Login, handle or link
+ * @param {string} value - Login
  * @return {Promise<CreatorChannelView[]>} - Channels
  */
 
@@ -123,7 +123,7 @@ export const addChannel = async (
   const identity =
     platform === LivePlatforms.Twitch ? await resolveTwitch(value) : resolveYoutube(value)
 
-  // One channel belongs to one creator, the unique key settles a race
+  // One channel belongs to one creator
   try {
     await prisma.youtuberChannel.create({ data: { youtuberId, platform, ...identity } })
   } catch (error) {

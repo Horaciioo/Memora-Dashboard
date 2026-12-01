@@ -2,11 +2,11 @@
 
 import { BrandLoader } from '@/components/elements/feedback/BrandLoader'
 import { SearchSuggestions } from '@/composites/search/SearchSuggestions'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
-import { ICONS } from '@/declarations/ui/icons'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PALETTE_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { SearchHit, SearchSection } from '@/types/search'
+import type { SearchHit, SearchSection } from '@/types/content/search'
 
 export interface SearchResultsProps {
   sections: SearchSection[]
@@ -15,7 +15,7 @@ export interface SearchResultsProps {
   isLoading: boolean
   // Memora answers instead
   isCommand: boolean
-  // Index of a hit under the cursor
+  // Hit index under cursor
   cursorOf: (hit: SearchHit) => number
   cursor: number
   onHover: (index: number) => void
@@ -26,7 +26,7 @@ export interface SearchResultsProps {
 
 /**
  * Search part of the palette
- * @param {SearchResultsProps} props - Results and cursor
+ * @param {SearchResultsProps} props - Results & cursor
  * @return {JSX.Element}
  */
 

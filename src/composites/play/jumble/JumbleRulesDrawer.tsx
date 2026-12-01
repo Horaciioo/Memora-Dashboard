@@ -17,8 +17,8 @@ export interface JumbleRulesDrawerProps {
 }
 
 /**
- * Rules chosen for a Jumble game, read only
- * @param {JumbleRulesDrawerProps} props - Drawer state and rules
+ * Rules chosen for a Jumble game
+ * @param {JumbleRulesDrawerProps} props - Drawer state & rules
  * @return {JSX.Element}
  */
 

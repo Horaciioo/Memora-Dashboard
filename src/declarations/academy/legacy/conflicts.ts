@@ -1,7 +1,7 @@
 import type { Course } from '@/declarations/academy/curriculum/types'
 
 /**
- * Common Legacy module about conflicts inside a team and the emotional load of moderation
+ * Legacy module on team conflicts
  * @type {Course}
  */
 

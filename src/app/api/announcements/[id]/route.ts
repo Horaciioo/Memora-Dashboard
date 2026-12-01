@@ -9,7 +9,7 @@ import {
 import { removeCommunication } from '@/core/services/work/ProjectService'
 import { projectOptions } from '@/core/services/work/shared'
 import { workViewer } from '@/core/services/work/visibility'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const PATCH = createProtectedRoute({
   permission: Permissions.CommunicationWrite,

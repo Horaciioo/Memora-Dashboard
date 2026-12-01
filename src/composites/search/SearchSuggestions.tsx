@@ -4,7 +4,7 @@ import { BrainMark } from '@/components/elements/display/marks/BrainMark'
 import { Glyph } from '@/components/elements/display/glyphs/Glyph'
 import { usePaletteEntries } from '@/core/hooks/interaction/layout/usePaletteEntries'
 import { ASSISTANT_COPY } from '@/declarations/assistant/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PALETTE_STYLES } from '@/declarations/ui/variants'
 
 export interface SearchSuggestionsProps {

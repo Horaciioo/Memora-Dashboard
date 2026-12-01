@@ -1,16 +1,16 @@
 import { LIVE_REPORT_COPY } from '@/declarations/lives/moderation'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { LIVE_REPORT } from '@/declarations/ui/variants'
-import type { LiveSpan } from '@/types/lives'
+import type { LiveSpan } from '@/types/live/moderation'
 import { formatHourMark } from '@/utils/format/time/dates'
-import { formatSpan } from '@/utils/format/modview'
+import { formatSpan } from '@/utils/format/domains/modview'
 
 export interface ModSpanProps {
   span: LiveSpan
 }
 
 /**
- * Hours of a span, each hour in bold
+ * Hours of a span
  * @param {string} from - ISO start
  * @param {string} to - ISO end
  * @return {JSX.Element}
@@ -32,7 +32,7 @@ const Hours = ({ from, to }: { from: string; to: string }) => {
 }
 
 /**
- * Time moderated in blue then the hours it ran between, in red when the hours given were missed
+ * Time moderated blue bar
  * @param {LiveSpan} span - Time moderated against the hours given
  * @return {JSX.Element}
  */

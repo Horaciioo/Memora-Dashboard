@@ -4,7 +4,7 @@ import { API_ROUTES } from '@/core/lib/api/routes'
 import { isSafeHref } from '@/core/lib/pages/links'
 import { BLOCK_ID_ATTRIBUTE, BLOCK_NODE_TYPES, PAGE_SCHEMA } from '@/core/lib/pages/schema'
 import { PAGE_SETTINGS } from '@/declarations/configurations/pages'
-import type { PageDocument } from '@/types/pages'
+import type { PageDocument } from '@/types/content/pages'
 
 /**
  * Why a document was refused
@@ -78,7 +78,7 @@ const parseTree = (raw: unknown): ProseNode | null => {
 }
 
 /**
- * Find the first rule a tree breaks
+ * Find first rule tree breaks
  * @param {ProseNode} tree - Parsed document
  * @param {DocumentContext} context - Allowed targets
  * @return {DocumentIssue | null} - Broken rule
@@ -92,7 +92,7 @@ const findIssue = (tree: ProseNode, context: DocumentContext): DocumentIssue | n
     if (issue) return false
     count += 1
 
-    // Size and nesting bounds
+    // Size & nesting bounds
     if (count > PAGE_SETTINGS.documentMaxNodes) issue = 'count'
     else if (tree.resolve(pos).depth >= PAGE_SETTINGS.documentMaxDepth) issue = 'depth'
     // Targets a block may point at
@@ -155,7 +155,7 @@ const assignIds = (json: PageDocument, newId: () => string): PageDocument => {
 }
 
 /**
- * Collect attribute values of one node type
+ * Collect attribute values of node type
  * @param {ProseNode} tree - Parsed document
  * @param {string} type - Node type
  * @param {(node: ProseNode) => string | null} read - Value reader
@@ -190,7 +190,7 @@ export const documentText = (tree: ProseNode): string =>
     .trim()
 
 /**
- * Check and normalise an untrusted document
+ * Check & normalise an untrusted document
  * @param {unknown} raw - Document sent by a client
  * @param {DocumentContext} context - Allowed targets
  * @return {DocumentCheck} - Normalised document or the broken rule

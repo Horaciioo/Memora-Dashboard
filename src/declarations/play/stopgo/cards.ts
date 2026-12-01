@@ -43,7 +43,7 @@ export const StopGoTargets = {
 export type StopGoTarget = (typeof StopGoTargets)[keyof typeof StopGoTargets]
 
 /**
- * Hazard pairs, name equals the attack card key
+ * Hazard pairs
  * @type {Object}
  */
 
@@ -140,7 +140,7 @@ export type StopGoCardKey = keyof typeof STOPGO_CARDS
 export const STOPGO_CARD_KEYS = Object.keys(STOPGO_CARDS) as StopGoCardKey[]
 
 /**
- * Safeties, kept in hand then laid down for good: hazards each one stops
+ * Safeties
  * @type {Object}
  */
 

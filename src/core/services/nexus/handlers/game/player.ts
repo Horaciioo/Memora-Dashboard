@@ -8,14 +8,14 @@ import {
   resetPlayGame,
   setPlayBan,
   setPlayLevel,
-} from '@/core/services/play/PlayAdminService'
+} from '@/core/services/play/admin/PlayAdminService'
 import { PLAY_ADMIN_TARGETS } from '@/declarations/play/admin'
 import type { NexusHandler } from '@/core/services/nexus/handlers/types'
 
 // Owner acts as an administrator
 const actorOf = (accountId: string) => ({ id: accountId, isAdmin: true })
 
-// Game as the admin service names it, the global line by default
+// Game as admin service names it
 export const targetArg = (value: unknown): string => {
   const text = String(value ?? PLAY_ADMIN_TARGETS.global).toLowerCase()
 

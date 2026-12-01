@@ -3,21 +3,21 @@
 import { RecordId } from '@/components/elements/display/RecordId'
 import { useState } from 'react'
 
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
 import { useLegacy } from '@/core/hooks/data/academy/useLegacy'
 import { LegacyGauge } from '@/composites/legacy/LegacyGauge'
 import { LEGACY_COPY } from '@/declarations/academy/legacy/copy'
 import { LEGACY_STATUS_REGISTRY } from '@/declarations/academy/registries'
-import { accentPaint } from '@/declarations/ui/theme'
-import { ICONS } from '@/declarations/ui/icons'
+import { accentPaint } from '@/declarations/ui/theme/accents'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { LEGACY_SETTINGS } from '@/declarations/configurations/settings'
 import { LEGACY_FUNCTION_OF } from '@/declarations/reference/fixed'
 import { INLINE_EDIT_STYLES, LEGACY_TRACK } from '@/declarations/ui/variants'
-import type { LegacyModuleView, LegacyTrackDetail } from '@/types/legacy'
-import { LegacyStatuses } from '@/utils/constants/hierarchy'
-import type { LegacyStatusName } from '@/utils/constants/hierarchy'
+import type { LegacyModuleView, LegacyTrackDetail } from '@/types/training/legacy'
+import { LegacyStatuses } from '@/utils/constants/training/legacy'
+import type { LegacyStatusName } from '@/utils/constants/access/hierarchy'
 import { formatDay } from '@/utils/format/time/dates'
 import { cn } from '@/utils/classnames'
 
@@ -30,8 +30,8 @@ export interface LegacyTrackViewProps {
 }
 
 /**
- * The evaluator's note of a module: a click on it turns it into a field
- * @param {Object} props - Note and handler
+ * Module note click to field
+ * @param {Object} props - Note & handler
  * @return {JSX.Element}
  */
 
@@ -102,9 +102,8 @@ const GradeCell = ({
 }
 
 /**
- * One module as a row: its name and score, a bar with the pass mark on it, the exercises and the
- * evaluator's note, and the way into the module for the member
- * @param {Object} props - Module and what the viewer may do
+ * Module row score & pass mark
+ * @param {Object} props - Module & what the viewer may do
  * @return {JSX.Element}
  */
 
@@ -165,8 +164,8 @@ const ModuleRow = ({
 }
 
 /**
- * One track opened: a dial of the points against the threshold beside the three modules
- * @param {LegacyTrackViewProps} props - Track and permissions
+ * Track dial beside modules
+ * @param {LegacyTrackViewProps} props - Track & permissions
  * @return {JSX.Element}
  */
 
@@ -199,7 +198,7 @@ export const LegacyTrackView = ({ detail, canGrade, canDecide }: LegacyTrackView
           <div>
             <h2 className={LEGACY_TRACK.name}>{summary.memberName}</h2>
             <p className={LEGACY_TRACK.trade}>
-              {/* The title worn while the track runs */}
+              {/* Title worn while track runs */}
               {(isRunning && summary.functionName
                 ? LEGACY_FUNCTION_OF[summary.functionName]
                 : null) ??

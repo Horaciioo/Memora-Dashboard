@@ -3,7 +3,7 @@
 import Link from '@/components/elements/navigation/AppLink'
 import { ROUTES } from '@/declarations/navigation'
 import { PAGES_COPY } from '@/declarations/pages/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { PAGES_HOME_STYLES } from '@/declarations/ui/variants'
 import { formatSince } from '@/utils/format/time/dates'
 

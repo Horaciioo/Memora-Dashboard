@@ -2,13 +2,13 @@
 
 import { usePanelReasons } from '@/composites/modview/reasons/PanelReasons'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
-import { personalChoices } from '@/core/lib/modview/reasons'
-import type { ModReasonKind } from '@/types/modview'
+import { personalChoices } from '@/core/lib/modview/moderation/reasons'
+import type { ModReasonKind } from '@/types/live/actions'
 
 /**
  * Everything a sanction box offers
  * @param {ModReasonKind} kind - Sanction at hand
- * @return {Object} - Choices, last reason sent and its keeper
+ * @return {Object} - Choices
  */
 
 export const useReasonChoices = (kind: ModReasonKind) => {
@@ -23,7 +23,7 @@ export const useReasonChoices = (kind: ModReasonKind) => {
     all,
     panel,
     favorites: personal.filter((choice) => choice.isFavorite),
-    // A typed reason is named by its own words
+    // Typed reason named by its words
     last: lastText
       ? { text: lastText, name: match?.name ?? lastText, source: match?.source }
       : null,

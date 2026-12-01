@@ -5,26 +5,26 @@ import type { ReactNode } from 'react'
 import { CalendarSidebar, type CalendarSidebarProps } from '@/composites/calendar/CalendarSidebar'
 import { CalendarSteps } from '@/composites/calendar/CalendarSteps'
 import { CALENDAR_COPY } from '@/declarations/calendar/copy'
-import { ICONS } from '@/declarations/ui/icons'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { CALENDAR_MOBILE, FILTER_STYLES } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
-import type { CalendarUnit } from '@/utils/format/calendar'
+import type { CalendarUnit } from '@/utils/format/domains/calendar'
 
 export interface CalendarMobileBarProps {
   title: string
   unit: CalendarUnit
-  // Views in the order the list shows them
+  // Views in list order
   units: { value: CalendarUnit; label: string }[]
   onUnit: (unit: CalendarUnit) => void
   onStep: (amount: number) => void
-  // Filters sheet, absent on a calendar bound to a session
+  // Filters sheet
   railProps?: CalendarSidebarProps
-  // Control only some members get, laid before the tools
+  // Control only some members get
   extra?: ReactNode
 }
 
 /**
- * Header of the calendar on a phone: arrows, period, views and filters
+ * Phone calendar header controls
  * @param {CalendarMobileBarProps} props - Header state
  * @return {JSX.Element}
  */

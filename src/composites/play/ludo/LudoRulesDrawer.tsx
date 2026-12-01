@@ -13,8 +13,8 @@ export interface LudoRulesDrawerProps {
 }
 
 /**
- * Rules chosen for a Ludo game, read only
- * @param {LudoRulesDrawerProps} props - Drawer state and rules
+ * Rules chosen for a Ludo game
+ * @param {LudoRulesDrawerProps} props - Drawer state & rules
  * @return {JSX.Element}
  */
 

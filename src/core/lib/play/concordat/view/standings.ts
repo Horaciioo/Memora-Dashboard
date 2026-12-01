@@ -1,8 +1,12 @@
 import type { ConcordatClientState } from '@/core/lib/play/concordat/wire/board'
-import { ConcordatBuildingKinds, ConcordatPowers, ConcordatTies } from '@/utils/constants/concordat'
+import {
+  ConcordatBuildingKinds,
+  ConcordatPowers,
+  ConcordatTies,
+} from '@/utils/constants/games/concordat'
 
 /**
- * Columns of the standings table, in display order
+ * Columns of the standings table
  * @type {readonly string[]}
  */
 
@@ -30,7 +34,7 @@ export const CONCORDAT_STANDING_COLUMNS = [
 export type ConcordatStandingColumn = (typeof CONCORDAT_STANDING_COLUMNS)[number]
 
 /**
- * Columns shown until the player picks others
+ * Columns shown until picks others
  * @type {ConcordatStandingColumn[]}
  */
 
@@ -42,7 +46,7 @@ export const CONCORDAT_STANDING_DEFAULTS: ConcordatStandingColumn[] = [
 ]
 
 /**
- * One nation of the standings with every figure a column may show
+ * Nation standings with all figures
  * @typedef {Object} ConcordatStandingRow
  */
 
@@ -52,14 +56,14 @@ export interface ConcordatStandingRow {
   figures: Record<ConcordatStandingColumn, number>
 }
 
-// Buildings of some kinds held by a nation
+// Buildings of some kinds held
 const countOf = (client: ConcordatClientState, owner: number, ...kinds: string[]): number =>
   client.systems.buildings.filter(
     (building) => building.owner === owner && kinds.includes(building.kind)
   ).length
 
 /**
- * Living countries and seats with their figures, sorted by a column
+ * Living countries & seats with their figures
  * @param {ConcordatClientState} client - Game
  * @param {number} land - Land tiles of the map
  * @param {ConcordatStandingColumn} sort - Column sorted on

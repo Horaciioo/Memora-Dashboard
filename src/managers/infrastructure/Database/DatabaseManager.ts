@@ -8,8 +8,8 @@ import { prisma } from '@/core/lib/db'
 import type Sharding from '@/managers/infrastructure/Core/Sharding'
 import type LoggerManager from '@/managers/infrastructure/Core/LoggerManager'
 import TableCache from '@/managers/infrastructure/Database/TableCache'
-import type { CachedTable } from '@/declarations/system/caches'
-import type { DatabaseConfig } from '@/types/infrastructure'
+import type { CachedTable } from '@/declarations/system/infrastructure/caches'
+import type { DatabaseConfig } from '@/types/system/infrastructure'
 
 /**
  * Mutation kinds

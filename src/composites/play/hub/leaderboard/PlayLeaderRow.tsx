@@ -2,7 +2,7 @@ import { PlayAvatar } from '@/composites/play/skin/PlayAvatar'
 import { fillPlayMessage, PLAY_LEADER_METRICS } from '@/declarations/play'
 import type { PlayLeaderMetric } from '@/declarations/play'
 import { PLAY_BOARD, PLAY_LEADER_PODIUM } from '@/declarations/ui/variants'
-import type { PlayLeader } from '@/types/play'
+import type { PlayLeader } from '@/types/games/play/profile'
 import { cn } from '@/utils/classnames'
 
 export interface PlayLeaderRowProps {
@@ -14,8 +14,8 @@ export interface PlayLeaderRowProps {
 }
 
 /**
- * One place under the podium, slides in
- * @param {PlayLeaderRowProps} props - Leader and measure
+ * One place under the podium
+ * @param {PlayLeaderRowProps} props - Leader & measure
  * @return {JSX.Element}
  */
 

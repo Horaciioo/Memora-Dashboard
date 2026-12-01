@@ -9,7 +9,7 @@ const { vortex } = GOLF_SCENE
 const SIZE = 256
 
 /**
- * Alpha fading across a band, solid at its line
+ * Alpha fading across a band
  * @return {CanvasTexture} - Alpha map
  */
 
@@ -24,7 +24,7 @@ export const bandTexture = (): CanvasTexture =>
   })
 
 /**
- * White spiral arms on clear, denser toward the centre
+ * White spiral arms on clear
  * @return {CanvasTexture} - Texture
  */
 
@@ -36,7 +36,7 @@ export const spiralTexture = (): CanvasTexture =>
     for (let arm = 0; arm < vortex.arms; arm += 1) {
       context.beginPath()
       for (let step = 0; step <= 60; step += 1) {
-        // Log spiral, from the rim to the core
+        // Log spiral
         const share = 1 - step / 60
         const radius = middle * (0.12 + 0.86 * share)
         const angle = (arm / vortex.arms) * Math.PI * 2 + Math.log(radius / middle) * vortex.twist
@@ -48,7 +48,7 @@ export const spiralTexture = (): CanvasTexture =>
       context.lineWidth = SIZE * 0.05
       context.stroke()
     }
-    // Faint at the rim, full at the core
+    // Faint at the rim
     context.globalCompositeOperation = 'destination-in'
     const fade = context.createRadialGradient(middle, middle, 0, middle, middle, middle)
     fade.addColorStop(0, 'rgba(0 0 0 / 1)')
@@ -58,8 +58,8 @@ export const spiralTexture = (): CanvasTexture =>
   })
 
 /**
- * One chevron pointing up on clear, tiling up the plate
- * @return {CanvasTexture} - White chevron, tinted by the material
+ * One chevron pointing up on clear
+ * @return {CanvasTexture} - White chevron
  */
 
 export const chevronTileTexture = (): CanvasTexture => {

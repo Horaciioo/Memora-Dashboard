@@ -6,9 +6,9 @@ import { readFullPerimeter, scopedWhere } from '@/core/services/auth/ScopeServic
 import type { AccessScope } from '@/core/services/auth/ScopeService'
 import { audienceClauses } from '@/core/services/calendar/audience'
 import { EVENT_VISIBILITY_REGISTRY } from '@/declarations/reference/registries'
-import type { PermissionHelpers, SessionUser } from '@/types/auth'
-import { EventVisibilities } from '@/utils/constants/workflow'
-import type { EventVisibilityName } from '@/utils/constants/workflow'
+import type { PermissionHelpers, SessionUser } from '@/types/people/auth'
+import { EventVisibilities } from '@/utils/constants/organisation/calendar'
+import type { EventVisibilityName } from '@/utils/constants/organisation/workflow'
 import type { Prisma } from '@prisma/client'
 
 /**
@@ -69,7 +69,7 @@ const allowedVisibilities = (access: PermissionHelpers): EventVisibilityName[] =
     : [EventVisibilities.Everyone]
 }
 
-// Team entries of the creators a Responsable leads, every team for a global reader
+// Team entries of creators Responsable leads
 const leadershipClauses = async (
   access: PermissionHelpers,
   scope: AccessScope

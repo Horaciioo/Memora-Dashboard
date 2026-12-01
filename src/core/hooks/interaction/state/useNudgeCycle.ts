@@ -6,7 +6,7 @@ import { ASSISTANT_SETTINGS } from '@/declarations/assistant/settings'
 import { SECOND_MS } from '@/utils/constants/time'
 
 /**
- * Drop a line now and then
+ * Drop a line now & then
  * @param {readonly string[]} lines - Lines to cycle
  * @param {boolean} isActive - Allowed to speak
  * @return {string | null} - Line shown
@@ -22,7 +22,7 @@ export const useNudgeCycle = (lines: readonly string[], isActive: boolean): stri
     let turn = 0
     let hide: ReturnType<typeof setTimeout> | undefined
 
-    // Speak, then fall silent
+    // Speak
     const speak = () => {
       setShown(lines[turn % lines.length])
       turn += 1

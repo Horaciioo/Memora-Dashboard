@@ -7,7 +7,7 @@ import { Button } from '@/components/elements/actions/Button'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
 import { MODVIEW_MOBILE_COPY as COPY, MODVIEW_MOBILE_PAGES } from '@/declarations/modview/mobile'
 import { MODVIEW_MOBILE } from '@/declarations/ui/variants'
-import type { MobilePageKey } from '@/types/modview'
+import type { MobilePageKey } from '@/types/live/preferences'
 import { cn } from '@/utils/classnames'
 
 // Name of each page
@@ -20,7 +20,7 @@ const TITLES: Record<MobilePageKey, string> = {
 
 interface Held {
   page: MobilePageKey
-  // Left edge of the block in the stage, in pixels
+  // Left block edge in stage
   left: number
   // Where the finger took the block
   grab: number
@@ -28,7 +28,7 @@ interface Held {
 }
 
 /**
- * Pages as dashed blocks laid along the swipe, dragged to where they should sit
+ * Dashed pages along swipe
  * @return {JSX.Element}
  */
 
@@ -57,7 +57,7 @@ export const PageOrderPanel = () => {
     if (!held || !box) return
     const slotWidth = box.width / held.order.length
     const left = Math.min(Math.max(event.clientX - box.left - held.grab, 0), box.width - slotWidth)
-    // The block takes the slot its middle lies over
+    // Block takes slot its middle covers
     const target = Math.min(
       held.order.length - 1,
       Math.max(0, Math.floor((left + slotWidth / 2) / slotWidth))
@@ -67,7 +67,7 @@ export const PageOrderPanel = () => {
     setHeld({ ...held, left, order: next })
   }
 
-  // The new order applies once the block is let go
+  // New order applies after release
   const drop = () => {
     if (held) preview({ pageOrder: held.order })
     setHeld(null)

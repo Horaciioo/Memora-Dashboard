@@ -6,7 +6,7 @@ import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFi
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 
 /**
- * Consignes of the session, written in place
+ * Consignes of the session
  * @return {JSX.Element}
  */
 

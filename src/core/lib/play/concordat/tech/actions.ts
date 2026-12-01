@@ -1,17 +1,17 @@
 import { noteAttack } from '@/core/lib/play/concordat/diplomacy/actions'
 import { emit } from '@/core/lib/play/concordat/sim/emit'
-import { disband } from '@/core/lib/play/concordat/sim/attack'
+import { disband } from '@/core/lib/play/concordat/sim/combat/attack'
 import { researchCost, tiersOf, levelOf } from '@/core/lib/play/concordat/tech/rules'
 import { ticksOf } from '@/core/lib/play/concordat/sim/tables'
 import { CONCORDAT } from '@/declarations/play/concordat/rules'
-import type { ConcordatState } from '@/types/concordat'
-import { CONCORDAT_TECH_ORDER } from '@/utils/constants/concordat'
-import type { ConcordatTechPath } from '@/utils/constants/concordat'
+import type { ConcordatState } from '@/types/games/concordat'
+import { CONCORDAT_TECH_ORDER } from '@/utils/constants/games/concordat'
+import type { ConcordatTechPath } from '@/utils/constants/games/concordat'
 
 const { tech } = CONCORDAT
 
 /**
- * Pay and start a research, one at a time
+ * Pay & start a research
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Nation
  * @param {ConcordatTechPath} path - Path
@@ -31,7 +31,7 @@ export const startResearch = (
 }
 
 /**
- * Close the research that ran its time
+ * Close research out of time
  * @param {ConcordatState} state - Game
  * @return {void}
  */
@@ -56,7 +56,7 @@ export const finishResearch = (state: ConcordatState): void => {
 }
 
 /**
- * Bring a feint home when its time is up
+ * Bring feint home at time up
  * @param {ConcordatState} state - Game
  * @return {void}
  */
@@ -68,7 +68,7 @@ export const endFeints = (state: ConcordatState): void => {
 }
 
 /**
- * Send a feint: a push that costs less and returns whole
+ * Feint push costs less
  * @param {ConcordatState} state - Game
  * @param {number} playerId - Nation
  * @param {number} target - Target nation

@@ -1,6 +1,6 @@
 'use client'
 
-import { FileTabs } from '@/components/structures/page/FileTabs'
+import { FileTabs } from '@/components/structures/page/file/FileTabs'
 import { HistoryPanel } from '@/composites/recruitment/history/HistoryPanel'
 import {
   RecruitmentsPanel,
@@ -9,8 +9,8 @@ import {
 import { HISTORY_COPY } from '@/declarations/recruitment/historyCopy'
 
 /**
- * Recruitment page: the sessions, then the history for those who manage
- * @param {RecruitmentsPanelProps} props - Sessions, forms and rights
+ * Recruitment sessions page
+ * @param {RecruitmentsPanelProps} props - Sessions
  * @return {JSX.Element}
  */
 

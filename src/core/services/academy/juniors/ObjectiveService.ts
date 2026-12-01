@@ -2,14 +2,14 @@ import 'server-only'
 
 import { prisma } from '@/core/lib/db'
 import { conflict } from '@/core/lib/errors'
-import { objectivesUnlocked } from '@/core/lib/academy/objectives'
+import { objectivesUnlocked } from '@/core/lib/academy/training/objectives'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { readDate, readText } from '@/core/lib/forms/values'
-import type { JuniorObjectiveView } from '@/types/academy'
-import type { FormValues } from '@/types/forms'
-import { ObjectiveStatuses } from '@/utils/constants/hierarchy'
-import type { ObjectiveStatusName } from '@/utils/constants/hierarchy'
+import type { JuniorObjectiveView } from '@/types/training/academy'
+import type { FormValues } from '@/types/content/forms'
+import { ObjectiveStatuses } from '@/utils/constants/training/academy'
+import type { ObjectiveStatusName } from '@/utils/constants/access/hierarchy'
 import { juniorInScope, objectiveInScope } from '@/core/services/academy/lookups'
 
 /**
@@ -44,7 +44,7 @@ const toJuniorObjective = (row: {
 })
 
 /**
- * Read the personal objectives of a junior
+ * Read junior personal objectives
  * @param {string} juniorId - Junior identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @return {Promise<JuniorObjectiveView[]>} - Objectives in display order
@@ -66,7 +66,7 @@ export const listJuniorObjectives = async (
 }
 
 /**
- * Read the next free position of a junior's objectives
+ * Read next free objective position
  * @param {string} juniorId - Junior identifier
  * @return {Promise<number>} - Next position
  */
@@ -81,7 +81,7 @@ const nextObjectivePosition = async (juniorId: string): Promise<number> => {
 }
 
 /**
- * Turn parsed values into an objective payload
+ * Parsed values as objective payload
  * @param {FormValues} values - Parsed body
  * @return {object} - Database payload
  */
@@ -109,7 +109,7 @@ export const createJuniorObjective = async (
   values: FormValues
 ): Promise<JuniorObjectiveView[]> => {
   const junior = await juniorInScope(juniorId, scope)
-  // The objectives open with the second period, whatever the way in
+  // Objectives open with second period
   if (!objectivesUnlocked(junior.status, junior.stage)) {
     throw conflict(ACADEMY_COPY.objectiveLockedDescription)
   }
@@ -159,7 +159,7 @@ export const removeJuniorObjective = async (
 }
 
 /**
- * Apply a new order to a junior's objectives
+ * New order for junior objectives
  * @param {string} juniorId - Junior identifier
  * @param {AcademyScope} scope - Visibility fragment
  * @param {string[]} ids - Identifiers in their new order

@@ -9,7 +9,7 @@ export const CROQUIS_LEVELS = ['EASY', 'MEDIUM', 'HARD'] as const
 
 export type CroquisLevel = (typeof CROQUIS_LEVELS)[number]
 
-// Base words, the extra lists come on top
+// Base words
 const BASE_WORDS: Record<CroquisLevel, readonly string[]> = {
   EASY: [
     'chat',
@@ -200,7 +200,7 @@ const BASE_WORDS: Record<CroquisLevel, readonly string[]> = {
 }
 
 /**
- * Words to draw by level, accents kept, always doable in a few strokes
+ * Words to draw by level
  * @type {Record<CroquisLevel, readonly string[]>}
  */
 

@@ -1,4 +1,4 @@
-// Sound folder, credits in CREDITS.md
+// Sound folder
 const BOMB = '/play/sons/bomb'
 
 /**
@@ -22,7 +22,7 @@ export const BOMB_SOUNDS = {
 export type BombSoundName = keyof typeof BOMB_SOUNDS
 
 /**
- * Takes of a sound heard often, one drawn each time
+ * Takes of a sound heard often
  * @type {Record<string, readonly string[]>}
  */
 
@@ -33,7 +33,7 @@ export const BOMB_TAKES = {
 export type BombTakeName = keyof typeof BOMB_TAKES
 
 /**
- * Sound levels, zero to one, and fuse speeds
+ * Sound levels
  * @type {Record<string, number>}
  */
 

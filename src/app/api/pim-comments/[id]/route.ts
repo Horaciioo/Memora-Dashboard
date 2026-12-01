@@ -1,7 +1,7 @@
 import { createProtectedRoute } from '@/core/lib/http/route'
 import { academyScope } from '@/core/services/academy/AcademyScope'
 import { removeAcademyComment } from '@/core/services/academy/juniors/CommentService'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const DELETE = createProtectedRoute({
   permission: Permissions.AcademyNoteWrite,

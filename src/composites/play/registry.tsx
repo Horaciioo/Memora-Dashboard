@@ -3,8 +3,8 @@
 import type { ComponentType } from 'react'
 import type { Prisma } from '@prisma/client'
 
-import { BacRulesDrawer } from '@/composites/play/baccalaureat/BacRulesDrawer'
-import { BacSetupDrawer } from '@/composites/play/baccalaureat/BacSetupDrawer'
+import { BacRulesDrawer } from '@/composites/play/baccalaureat/drawers/BacRulesDrawer'
+import { BacSetupDrawer } from '@/composites/play/baccalaureat/drawers/BacSetupDrawer'
 import { BombRulesDrawer } from '@/composites/play/bomb/BombRulesDrawer'
 import { BombSetupDrawer } from '@/composites/play/bomb/BombSetupDrawer'
 import { ConcordatRulesDrawer } from '@/composites/play/concordat/ConcordatRulesDrawer'
@@ -43,8 +43,8 @@ import { golfSettingsOf } from '@/core/lib/play/golf/settings'
 import { jumbleSettingsOf } from '@/core/lib/play/jumble/settings'
 import { ludoSettingsOf } from '@/core/lib/play/ludo/settings'
 import { navalSettingsOf } from '@/core/lib/play/naval/settings'
-import { PlayGames } from '@/utils/constants/play'
-import type { PlayGameName } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
+import type { PlayGameName } from '@/utils/constants/games/play'
 
 /**
  * Rules of a lobby
@@ -53,7 +53,7 @@ import type { PlayGameName } from '@/utils/constants/play'
 
 export interface PlayRulesValue {
   settings: Prisma.JsonValue
-  // Games in a tournament, null for a single game
+  // Games in a tournament
   tournamentGames: number | null
 }
 
@@ -67,12 +67,12 @@ export interface PlaySetupProps {
   isSaving: boolean
   onClose: () => void
   onSubmit: (setup: object) => void
-  // Rules being edited, none for a new game
+  // Rules being edited
   current?: PlayRulesValue
 }
 
 /**
- * What every start vote takes, asked of the host when the game launches
+ * What every start vote takes
  * @typedef {Object} PlayVoteProps
  */
 
@@ -98,7 +98,7 @@ export interface PlayRulesProps extends PlayRulesValue {
 }
 
 /**
- * Setup drawer per game, none opens straight away
+ * Setup drawer per game
  * @type {Partial<Record<PlayGameName, ComponentType<PlaySetupProps>>>}
  */
 
@@ -118,7 +118,7 @@ export const PLAY_SETUP_DRAWERS: Partial<Record<PlayGameName, ComponentType<Play
 }
 
 /**
- * Vote opened when the host launches, none starts straight away
+ * Vote opened when the host launches
  * @type {Partial<Record<PlayGameName, ComponentType<PlayVoteProps>>>}
  */
 

@@ -10,9 +10,9 @@ import { PlayEmpty } from '@/composites/play/shared/PlayEmpty'
 import { ROUTES } from '@/declarations/navigation'
 import { fillPlayMessage, PLAY_FOLLOW_COPY, PLAY_GAMES, PLAY_HUB_COPY } from '@/declarations/play'
 import { PLAY_LIVE } from '@/declarations/ui/variants'
-import type { PlayLobbyCard } from '@/types/play'
+import type { PlayLobbyCard } from '@/types/games/play/lobby'
 import { cn } from '@/utils/classnames'
-import { PlayStatuses } from '@/utils/constants/play'
+import { PlayStatuses } from '@/utils/constants/games/play'
 
 // Faces drawn before the +n
 const SHOWN_FACES = 4
@@ -24,15 +24,15 @@ export interface PlayLiveTablesProps {
   // Game the reader sits in
   mineId?: string | null
   isLocked: boolean
-  // Game hubs leave the game name out
+  // Game hubs omit game name
   hasGame?: boolean
-  // Inside a scroll box, no box nor title of its own
+  // Inside a scroll box
   isFlat?: boolean
   className?: string
 }
 
 /**
- * Tables being played: who sits there, join or watch
+ * Tables played & players
  * @param {PlayLiveTablesProps} props - Tables
  * @return {JSX.Element}
  */

@@ -1,11 +1,11 @@
 import { slab } from '@/declarations/play/golf/courses/build'
 import type { GolfHoleLayout } from '@/core/lib/play/golf/types'
 
-// Seconds of a whole turn of the wind
+// Wind turn seconds
 const TURN = 8
 
 /**
- * Four fans lit one after the other round the hole, clockwise
+ * Four fans lit round the hole
  * @param {number} index - Order in the turn
  * @return {{ period: number, phase: number }} - Cycle
  */
@@ -13,7 +13,7 @@ const TURN = 8
 const cycle = (index: number) => ({ period: TURN, phase: (-2 * Math.PI * index) / 4 })
 
 /**
- * Les Girouettes: a wind clock, the right moment lets a fan push the ball home
+ * Les Girouettes wind clock
  * @return {GolfHoleLayout} - Hole
  */
 

@@ -6,10 +6,10 @@ import { logout } from '@/app/login/actions'
 import { RoleSwitch } from '@/composites/shell/RoleSwitch'
 import { ROUTES } from '@/declarations/navigation'
 import { ACCOUNT_SHEET } from '@/declarations/ui/blocks'
-import { NAV_COPY } from '@/declarations/ui/copy/navigation'
+import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { AUTH_COPY } from '@/declarations/ui/copy/auth'
-import { ICONS } from '@/declarations/ui/icons'
-import type { ViewContext } from '@/types/access'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { ViewContext } from '@/types/people/access'
 import { cn } from '@/utils/classnames'
 
 export interface AccountActionsProps {
@@ -18,7 +18,7 @@ export interface AccountActionsProps {
 }
 
 /**
- * View switch, then settings, theme and sign out on one row
+ * View switch
  * @param {ViewContext} viewContext - View resolved server-side
  * @param {() => void} onNavigate - Close on leave
  * @return {JSX.Element}

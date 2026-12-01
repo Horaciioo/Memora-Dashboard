@@ -5,7 +5,7 @@ import { levelShare } from '@/core/lib/play'
 import { fillPlayMessage, PLAY_GAMES } from '@/declarations/play'
 import { PLAY_ADMIN_TARGETS, PLAY_MEMBER_COPY } from '@/declarations/play/admin'
 import { PLAY_MEMBER } from '@/declarations/ui/variants'
-import type { PlayProfileView, PlayTotalsView } from '@/types/play'
+import type { PlayProfileView, PlayTotalsView } from '@/types/games/play/profile'
 import { cn } from '@/utils/classnames'
 
 export interface PlayProgressCardsProps {
@@ -15,7 +15,7 @@ export interface PlayProgressCardsProps {
 }
 
 /**
- * Card, a button when it opens gestures
+ * Card
  * @param {Object} props - Card
  * @return {JSX.Element}
  */
@@ -43,7 +43,7 @@ const Card = ({
   )
 
 /**
- * Level bar and its caption
+ * Level bar & its caption
  * @param {Object} props - Totals
  * @param {PlayTotalsView} props.totals - Totals
  * @return {JSX.Element}
@@ -68,7 +68,7 @@ const LevelBar = ({ totals }: { totals: PlayTotalsView }) => {
 }
 
 /**
- * Win rate and streak line
+ * Win rate & streak line
  * @param {Object} props - Totals
  * @param {PlayTotalsView} props.totals - Totals
  * @return {JSX.Element | null}
@@ -89,8 +89,8 @@ const Facts = ({ totals }: { totals: PlayTotalsView }) =>
   ) : null
 
 /**
- * Global then per game progression, each card opening its gestures
- * @param {PlayProgressCardsProps} props - State and handler
+ * Global then per game progression
+ * @param {PlayProgressCardsProps} props - State & handler
  * @return {JSX.Element}
  */
 

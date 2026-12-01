@@ -5,7 +5,7 @@ import {
   ConcordatSizes,
   ConcordatSpeeds,
   ConcordatStyles,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 import type {
   ConcordatDifficultyName,
   ConcordatStyleChoice,
@@ -13,7 +13,7 @@ import type {
   ConcordatSizeName,
   ConcordatSpeedName,
   ConcordatStyleName,
-} from '@/utils/constants/concordat'
+} from '@/utils/constants/games/concordat'
 
 /**
  * Concordat setup drawer words
@@ -267,7 +267,7 @@ export const CONCORDAT_SPEED_HINTS: Record<ConcordatSpeedName, string> = {
 }
 
 /**
- * Concordat table words, until the real screen
+ * Concordat table words
  * @type {Record<string, string>}
  */
 

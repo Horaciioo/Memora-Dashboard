@@ -22,7 +22,7 @@ const DEBRIS_PAINT = ['turf', 'leaf', 'sand', 'trunk'] as const
 
 /**
  * Funnel radius at a height
- * @param {number} height - Share of the funnel, zero at the foot
+ * @param {number} height - Share of the funnel
  * @return {number} - Metres
  */
 
@@ -30,11 +30,11 @@ const funnelRadius = (height: number): number =>
   tornado.base + (tornado.top - tornado.base) * height ** tornado.curve
 
 /**
- * Sideways lean of the funnel, growing with height
+ * Sideways lean of the funnel
  * @param {number} height - Share of the funnel
  * @param {number} seconds - Scene seconds
  * @param {number} phase - Layer phase
- * @return {[number, number]} - Offset x, z
+ * @return {[number, number]} - Offset x
  */
 
 const lean = (height: number, seconds: number, phase: number): [number, number] => {
@@ -45,7 +45,7 @@ const lean = (height: number, seconds: number, phase: number): [number, number] 
 }
 
 /**
- * Growth then fade of the whole tornado
+ * Tornado growth then fade
  * @param {GolfHazard} hazard - Tornado
  * @param {number} now - Server ms
  * @return {number} - Zero to one
@@ -60,7 +60,7 @@ const presence = (hazard: GolfHazard, now: number): number => {
 }
 
 /**
- * Tornado laid by a player: turning funnel of wisps, debris thrown round it, dust at its foot and a cloud on top
+ * Tornado wisps & dust
  * @param {Object} props - Tornado
  * @param {GolfHazard} props.hazard - Laid power
  * @param {GolfHole} props.hole - Hole
@@ -100,7 +100,7 @@ export const GolfTornado = ({
     [streaks, puff]
   )
 
-  // Layers from the foot up, dusty then stormy
+  // Layers from the foot up
   const stack = useMemo(() => {
     const step = 1 / tornado.layers
 
@@ -157,11 +157,11 @@ export const GolfTornado = ({
     const now = serverNow()
     const { x, z } = hazardSpot(hazard, now)
     group.position.set(x, floorHeight(hole, x, z) ?? group.position.y, z)
-    // Wide first, tall as it settles
+    // Wide first
     const show = presence(hazard, now)
     group.scale.set(0.4 + 0.6 * show, show, 0.4 + 0.6 * show)
 
-    // Layers turn faster low, lean further high
+    // Layers turn faster low
     layers.current?.children.forEach((layer, index) => {
       const entry = stack[index]
       const [dx, dz] = lean(entry.low, seconds, entry.phase)
@@ -181,7 +181,7 @@ export const GolfTornado = ({
     // Cloud drifts round the top
     if (cloud.current) cloud.current.rotation.y = seconds * tornado.cloud.spin
 
-    // Debris climbs the wall of the funnel
+    // Debris climbs funnel wall
     const mesh = debris.current
     if (!mesh) return
     flakes.forEach((flake, index) => {

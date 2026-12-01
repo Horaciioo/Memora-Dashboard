@@ -1,4 +1,4 @@
-import { Avatar } from '@/components/elements/display/Avatar'
+import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { RoleGlyph } from '@/composites/members/MemberBadges'
 import { MEMBER_COPY } from '@/declarations/members/copy'
 import { MEMBER_BLOCK } from '@/declarations/ui/blocks'
@@ -6,9 +6,9 @@ import { PREFERENCES_COPY } from '@/declarations/preferences/copy'
 import { FIELD_COPY } from '@/declarations/ui/copy'
 import { DATE_COPY } from '@/declarations/ui/dates'
 import { PROFILE_CARD } from '@/declarations/ui/variants'
-import type { ProfileDetail } from '@/types/preferences'
+import type { ProfileDetail } from '@/types/people/preferences'
 import { cn } from '@/utils/classnames'
-import { MemberRoles } from '@/utils/constants/hierarchy'
+import { MemberRoles } from '@/utils/constants/access/hierarchy'
 import { formatDay, formatSince } from '@/utils/format/time/dates'
 
 export interface ProfileCardProps {
@@ -16,7 +16,7 @@ export interface ProfileCardProps {
 }
 
 /**
- * Who is signed in, with the facts of the file, beside every settings tab
+ * Who is signed in
  * @param {ProfileCardProps} props - Profile resolved server-side
  * @return {JSX.Element}
  */
@@ -29,7 +29,7 @@ export const ProfileCard = ({ profile }: ProfileCardProps) => {
     },
     {
       label: FIELD_COPY.division,
-      // A junior sits in no division yet
+      // Junior in no division yet
       value:
         profile.division ?? (profile.role === MemberRoles.Junior ? MEMBER_COPY.unofficial : null),
     },

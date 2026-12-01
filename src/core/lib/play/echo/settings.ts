@@ -24,7 +24,7 @@ export const echoDefaults = (): EchoGameSettings => ({
 })
 
 /**
- * Stored settings, typed
+ * Stored settings
  * @param {Prisma.JsonValue} stored - Stored settings
  * @return {EchoGameSettings} - Settings
  */

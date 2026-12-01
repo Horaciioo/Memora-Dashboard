@@ -1,0 +1,18 @@
+{
+  "distance": 9.8,
+  "minDistance": 2.6,
+  "maxDistance": 14,
+  "pitch": 1,
+  "minPitch": 0.3,
+  "maxPitch": 1.45,
+  "dragPitch": 0.004,
+  "keyPitch": 1.2,
+  "follow": 6,
+  "turnSpeed": 2.2,
+  "dragTurn": 0.006,
+  "zoomStep": 0.0018,
+  "overviewPitch": 1.15,
+  "overviewReach": 0.95,
+  "keyZoom": 1.4,
+  "fov": 50
+}

@@ -5,7 +5,7 @@ import type {
   PageLevelName,
   PageShareScopeName,
 } from '@/declarations/pages/access'
-import type { MemberRoleName } from '@/utils/constants/hierarchy'
+import type { MemberRoleName } from '@/utils/constants/access/hierarchy'
 
 /**
  * Member asking for a page
@@ -83,7 +83,7 @@ export const grantReaches = (grant: GrantRule, viewer: PageViewer): boolean => {
 }
 
 /**
- * Level of a member on a page, nothing by default
+ * Member level on page
  * @param {AccessNode[]} chain - Page then its ancestors
  * @param {PageViewer} viewer - Member asking
  * @return {PageLevelName | null} - Effective level
@@ -93,7 +93,7 @@ export const resolvePageLevel = (chain: AccessNode[], viewer: PageViewer): PageL
   let level: PageLevelName | null = null
 
   for (const [index, node] of chain.entries()) {
-    // Own page, an ancestor's owner gets full access
+    // Own page
     if (node.ownerId === viewer.id) {
       return strongerLevel(level, index === 0 ? PageLevels.Owner : PageLevels.Full)
     }
@@ -110,7 +110,7 @@ export const resolvePageLevel = (chain: AccessNode[], viewer: PageViewer): PageL
 }
 
 /**
- * Someone besides the page owner may open it
+ * Someone besides page owner may open
  * @param {AccessNode[]} chain - Page then its ancestors
  * @return {boolean} - Shared one way or another
  */
@@ -119,7 +119,7 @@ export const reachesOthers = (chain: AccessNode[]): boolean => {
   const ownerId = chain[0]?.ownerId
 
   for (const node of chain) {
-    // Grant or another owner up the climb
+    // Grant or owner up the climb
     if (node.grants.length > 0 || node.ownerId !== ownerId) return true
     if (!node.inheritAccess) break
   }

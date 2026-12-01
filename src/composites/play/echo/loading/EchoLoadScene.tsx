@@ -1,8 +1,8 @@
 import { PlayGameLogo } from '@/composites/play/brand/PlayGameLogo'
-import { PlayGames } from '@/utils/constants/play'
+import { PlayGames } from '@/utils/constants/games/play'
 
 /**
- * Echo loading scene, stars appearing and fading
+ * Echo loading scene
  * @return {JSX.Element}
  */
 

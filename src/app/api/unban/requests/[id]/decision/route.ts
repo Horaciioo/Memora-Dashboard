@@ -3,7 +3,7 @@ import { readText, readRequiredText } from '@/core/lib/forms/values'
 import { reviewTarget, unbanCaller } from '@/core/services/unban/caller'
 import { decideRequest } from '@/core/services/unban/UnbanRequestService'
 import { UNBAN_DECISION_FIELDS } from '@/declarations/unban/fields'
-import { Permissions } from '@/utils/constants/permissions'
+import { Permissions } from '@/utils/constants/access/permissions'
 
 export const POST = createProtectedRoute({
   permission: Permissions.UnbanHandle,

@@ -10,17 +10,20 @@ import { ActionPreview } from '@/composites/modview/actions/ActionPreview'
 import { ActionRowEditor } from '@/composites/modview/actions/ActionRowEditor'
 import { useActionsDraft } from '@/composites/modview/actions/useActionsDraft'
 import { actionLabel } from '@/core/lib/modview/actions'
-import { formatDuration } from '@/core/lib/modview/commands'
-import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actionCopy'
-import { MODVIEW_ACTION_KINDS, MODVIEW_ACTION_KIND_NAMES } from '@/declarations/modview/actions'
-import { ICONS } from '@/declarations/ui/icons'
-import type { IconName } from '@/declarations/ui/icons'
+import { formatDuration } from '@/core/lib/modview/chat/commands'
+import { MODVIEW_ACTION_COPY } from '@/declarations/modview/actions/actionCopy'
+import {
+  MODVIEW_ACTION_KINDS,
+  MODVIEW_ACTION_KIND_NAMES,
+} from '@/declarations/modview/actions/actions'
+import { ICONS } from '@/declarations/ui/glyphs/icons'
+import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_ACTION_EDITOR, MODVIEW_MOBILE, OFFENSE_SHEET } from '@/declarations/ui/variants'
 import { useMenu } from '@/managers/front-end'
 import { cn } from '@/utils/classnames'
 
 /**
- * Actions of a moderator on a phone: rows to toggle and drag, a sheet to edit one
+ * Moderator actions on phone
  * @return {JSX.Element}
  */
 
@@ -34,7 +37,7 @@ export const MobileActionsPanel = () => {
   const AddIcon = ICONS.add
   const opened = draft.find((entry) => entry.id === openId) ?? null
 
-  // The list keeps the pointer, so moving a row never drops the gesture
+  // The list keeps the pointer
   const drag = (event: PointerEvent<HTMLUListElement>) => {
     if (!heldId) return
     const over = [...rows.current].find(([, row]) => {
