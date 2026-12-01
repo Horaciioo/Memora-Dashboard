@@ -7,6 +7,7 @@ import { RecapBubble } from '@/composites/recap/RecapBubble'
 
 import { RecapGuideHost } from '@/composites/recap/RecapGuideHost'
 import { useRecapPresence } from '@/core/hooks/data/system/useRecapPresence'
+import { hasNews } from '@/core/lib/recap/worth'
 import { varied } from '@/core/lib/assistant/language/variants'
 import { useAssistantDock } from '@/core/store/assistantDock'
 import { useRecapStore } from '@/core/store/recap'
@@ -41,7 +42,7 @@ export const RecapHost = () => {
     }
 
     // Bubble speaks for them
-    if (hasPage) return
+    if (hasPage || !hasNews(useRecapStore.getState().recap)) return
 
     const say = useAssistantDock.getState().say
     say(varied('recap.waiting', RECAP_VARIANTS.waiting))
