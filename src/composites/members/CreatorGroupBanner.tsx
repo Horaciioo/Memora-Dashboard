@@ -1,6 +1,7 @@
 import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { CREATOR_GROUP } from '@/declarations/ui/blocks'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
+import { LIVE_STAGE } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 
 export interface CreatorGroupBannerProps {
@@ -40,9 +41,9 @@ export const CreatorGroupBanner = ({
     >
       {backdrop && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={backdrop} alt="" loading="lazy" className={CREATOR_GROUP.backdrop} />
+        <img src={backdrop} alt="" loading="lazy" className={LIVE_STAGE.backdrop} />
       )}
-      <span className={CREATOR_GROUP.wash} aria-hidden="true" />
+      <span className={LIVE_STAGE.wash} aria-hidden="true" />
       <Avatar name={name} src={avatarUrl} size="md" className={CREATOR_GROUP.portrait} />
       <span className={CREATOR_GROUP.name}>{name}</span>
       <Chevron
