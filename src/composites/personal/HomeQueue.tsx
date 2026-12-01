@@ -13,13 +13,16 @@ import { HOME_PLAN } from '@/declarations/ui/variants'
 import { useAuthContext } from '@/managers/infrastructure/Security/AuthManager'
 import { Permissions } from '@/utils/constants/access/permissions'
 
+// Queue plus the install task
+export type HomeQueueProps = HomeWaiting & { needsApp: boolean }
+
 /**
  * Everything waiting on the member
  * @param {HomeWaiting} waiting - Everything waiting on the member
  * @return {JSX.Element}
  */
 
-export const HomeQueue = (waiting: HomeWaiting) => {
+export const HomeQueue = ({ needsApp, ...waiting }: HomeQueueProps) => {
   const router = useRouter()
   const { can } = useAuthContext()
   const entries = homeEntries(waiting)
@@ -41,10 +44,10 @@ export const HomeQueue = (waiting: HomeWaiting) => {
 
   return (
     <Section title={PERSONAL_COPY.todoTitle} bare>
-      {entries.length === 0 ? (
+      {entries.length === 0 && !needsApp ? (
         <p className={HOME_PLAN.empty}>{PERSONAL_COPY.todoEmpty}</p>
       ) : (
-        <HomeTaskGroups entries={entries} onWalk={walk} />
+        <HomeTaskGroups entries={entries} needsApp={needsApp} onWalk={walk} />
       )}
     </Section>
   )

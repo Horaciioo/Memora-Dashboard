@@ -11,28 +11,37 @@ import { isPushConfigured } from '@/declarations/pwa/vapid'
 import type { SessionUser } from '@/types/people/auth'
 
 /**
- * Whether the dashboard hands over to the install talk
+ * Whether no device hears Memora
  * @param {SessionUser} session - Signed-in member
- * @return {Promise<boolean>} - No device hears them yet
+ * @return {Promise<boolean>} - Nothing subscribed
+ */
+
+export const lacksPushDevice = async (session: SessionUser): Promise<boolean> => {
+  // A borrowed view changes nothing
+  if (!isPushConfigured() || isSimulated(session)) return false
+
+  const devices = await prisma.pushSubscription.count({
+    where: { accountId: session.id, session: { expiresAt: { gt: new Date() } } },
+  })
+
+  return devices === 0
+}
+
+/**
+ * Whether install talk comes first
+ * @param {SessionUser} session - Signed-in member
+ * @return {Promise<boolean>} - Talk first
  */
 
 export const isAppTalkDue = async (session: SessionUser): Promise<boolean> => {
-  // A borrowed view changes nothing
-  if (!isPushConfigured() || isSimulated(session)) return false
-  if ((await cookies()).has(JOIN_LATER_COOKIE)) return false
+  const later = (await cookies()).has(JOIN_LATER_COOKIE)
+  if (later || !(await lacksPushDevice(session))) return false
 
   const account = await prisma.account.findUnique({
     where: { id: session.id },
-    select: {
-      seenGuides: true,
-      _count: {
-        select: {
-          pushSubscriptions: { where: { session: { expiresAt: { gt: new Date() } } } },
-        },
-      },
-    },
+    select: { seenGuides: true },
   })
-  if (!account || account._count.pushSubscriptions > 0) return false
+  if (!account) return false
 
   // The first visit goes first
   const { seenGuides } = account

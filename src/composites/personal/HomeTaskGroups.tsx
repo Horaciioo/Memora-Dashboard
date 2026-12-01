@@ -1,5 +1,6 @@
 import Link from '@/components/elements/navigation/AppLink'
 
+import { AppInstallRow } from '@/composites/personal/app/AppInstallRow'
 import { HOME_SETTINGS } from '@/declarations/configurations/settings'
 import { ROUTES } from '@/declarations/navigation'
 import { PERSONAL_COPY } from '@/declarations/personal/copy'
@@ -10,6 +11,8 @@ import type { HomeEntry } from '@/types/people/personal'
 
 export interface HomeTaskGroupsProps {
   entries: HomeEntry[]
+  // No device hears Memora
+  needsApp: boolean
   // Memora talks one group through
   onWalk: (group: string) => void
 }
@@ -17,11 +20,12 @@ export interface HomeTaskGroupsProps {
 /**
  * Task kind line goes to page
  * @param {HomeEntry[]} entries - Whole queue
+ * @param {boolean} needsApp - App still missing
  * @param {(group: string) => void} onWalk - Talks one group through
  * @return {JSX.Element}
  */
 
-export const HomeTaskGroups = ({ entries, onWalk }: HomeTaskGroupsProps) => {
+export const HomeTaskGroups = ({ entries, needsApp, onWalk }: HomeTaskGroupsProps) => {
   const ChevronIcon = ICONS.next
   const groups = Object.entries(Object.groupBy(entries, (entry) => entry.group))
   // Too many on board read there
@@ -31,6 +35,7 @@ export const HomeTaskGroups = ({ entries, onWalk }: HomeTaskGroupsProps) => {
 
   return (
     <div className={HOME_TASKS.list}>
+      {needsApp && <AppInstallRow />}
       {groups.map(([key, items = []]) => {
         const option = TASK_GROUPS[key]
         if (!option) return null

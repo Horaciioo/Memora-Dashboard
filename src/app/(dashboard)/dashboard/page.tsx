@@ -17,7 +17,7 @@ import { readBeacon } from '@/core/services/lives/LiveService'
 import { hasNewSpecialisations } from '@/core/services/academy/training/CurriculumService'
 import { listReviewQueue } from '@/core/services/absences/AbsenceService'
 import { myRollCalls } from '@/core/services/calendar/attendance'
-import { isAppTalkDue } from '@/core/services/push/appTalk'
+import { isAppTalkDue, lacksPushDevice } from '@/core/services/push/appTalk'
 import { upcomingBirthdays } from '@/core/services/personal/HomeService'
 import { upcomingPlans } from '@/core/services/personal/HomePlanService'
 import { myTasks } from '@/core/services/personal/TaskInboxService'
@@ -47,19 +47,29 @@ export default async function DashboardPage() {
   const canReview = access.can(Permissions.AbsenceReview)
   const canPlay = access.can(Permissions.PlayAccess)
 
-  const [tasks, rollCalls, planned, birthdays, requests, beacon, hasUnlock, coordination] =
-    await Promise.all([
-      myTasks(session, access),
-      myRollCalls(session.id),
-      upcomingPlans(session, access),
-      upcomingBirthdays(perimeter),
-      canReview ? listReviewQueue(session.id, access.isAdmin) : Promise.resolve([]),
-      access.can(Permissions.LiveRead)
-        ? readBeacon(perimeter, session.id, access.can(Permissions.LiveAnnounce))
-        : Promise.resolve(null),
-      hasNewSpecialisations(session.id),
-      myCoordinationRequests(session.id),
-    ])
+  const [
+    tasks,
+    rollCalls,
+    planned,
+    birthdays,
+    requests,
+    beacon,
+    hasUnlock,
+    coordination,
+    needsApp,
+  ] = await Promise.all([
+    myTasks(session, access),
+    myRollCalls(session.id),
+    upcomingPlans(session, access),
+    upcomingBirthdays(perimeter),
+    canReview ? listReviewQueue(session.id, access.isAdmin) : Promise.resolve([]),
+    access.can(Permissions.LiveRead)
+      ? readBeacon(perimeter, session.id, access.can(Permissions.LiveAnnounce))
+      : Promise.resolve(null),
+    hasNewSpecialisations(session.id),
+    myCoordinationRequests(session.id),
+    lacksPushDevice(session),
+  ])
 
   // Pending requests
   const pending = requests.filter((absence) => absence.status === AbsenceStatuses.Pending)
@@ -86,6 +96,7 @@ export default async function DashboardPage() {
             tasks={tasks}
             rollCalls={rollCalls}
             coordination={coordination}
+            needsApp={needsApp}
           />
         </div>
         <div className={HOME_BOARD.col} {...beaconProps(TOUR_BEACONS.homePlanned)}>

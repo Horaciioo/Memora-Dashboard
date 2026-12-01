@@ -133,3 +133,12 @@ export const JOIN_COPY = {
   askLead: 'Memora est installée, il ne manque que les notifications.',
   askAction: 'Activer',
 } as const
+
+/**
+ * Home row asking to install
+ * @type {{ label: string }}
+ */
+
+export const APP_ROW_COPY = {
+  label: 'Tu dois installer l’Application',
+} as const
