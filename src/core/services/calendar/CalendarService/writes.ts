@@ -8,10 +8,12 @@ import {
   notifyConvened,
   pruneRoster,
   readRosterFor,
+  settleEventLeave,
   syncRoster,
 } from '@/core/services/calendar/attendance'
 import {
   cancelLivesOfEntries,
+  detachAnnouncedLive,
   openLive,
   readLiveInput,
   readLiveTemplates,
@@ -107,7 +109,26 @@ const rearm = (remindAt: Date | null, current: { remindAt: Date | null } | null)
     : { remindAt, remindedAt: null }
 
 /**
- * Apply new days & hours to a series of slots
+ * Reminder following a moved start
+ * @param {{ startsAt: Date, remindAt: Date | null }} next - Values sent
+ * @param {{ startsAt: Date, remindAt: Date | null }} stored - Row before
+ * @return {Date | null} - Reminder picked or shifted
+ */
+
+const followedReminder = (
+  next: { startsAt: Date; remindAt: Date | null },
+  stored: { startsAt: Date; remindAt: Date | null }
+): Date | null => {
+  // A newly picked moment wins
+  if (!next.remindAt || next.remindAt.getTime() !== stored.remindAt?.getTime()) {
+    return next.remindAt
+  }
+
+  return new Date(next.remindAt.getTime() + next.startsAt.getTime() - stored.startsAt.getTime())
+}
+
+/**
+ * New days hours for series
  * @param {string} periodId - Period of the series
  * @param {FormValues} values - Parsed body
  * @return {Promise<CalendarEntry>} - The period
@@ -308,10 +329,17 @@ export const updateEntry = async (
     where: { id },
     data: {
       ...data,
-      ...rearm(data.rollCall ? resolveRemindAt(data.startsAt, data.remindAt) : null, stored),
+      ...rearm(
+        data.rollCall ? resolveRemindAt(data.startsAt, followedReminder(data, stored)) : null,
+        stored
+      ),
     },
     include: ENTRY_SHAPE,
   })
+  // A former live is called off
+  if (!isLive && liveTemplates.has(stored.templateId ?? '')) {
+    await detachAnnouncedLive(id, viewerId)
+  }
   await syncLiveWithEntry(id, withTemplatePlatform(values, liveTemplates), viewerId)
 
   // Réunions card follows its entry
@@ -380,6 +408,8 @@ export const moveEntry = async (id: string, startsAt: Date): Promise<CalendarEnt
   })
   await syncLiveWithEntry(id)
   await syncMeetingCard(row)
+  // A new day may meet leave
+  if (row.rollCall) await settleEventLeave(id)
 
   return toEntry(row)
 }
@@ -413,11 +443,12 @@ export const resizeEntry = async (id: string, endsAt: Date): Promise<CalendarEnt
 /**
  * Drop an entry
  * @param {string} id - Entry identifier
+ * @param {string} actorId - Who drops it
  * @return {Promise<void>} - Removed
  */
 
-export const removeEntry = async (id: string): Promise<void> => {
-  await cancelLivesOfEntries([id])
+export const removeEntry = async (id: string, actorId: string): Promise<void> => {
+  await cancelLivesOfEntries([id], actorId)
   await dropMeetingCards([id])
   await prisma.calendarEvent.delete({ where: { id } })
 }
@@ -443,7 +474,6 @@ export const updateEntries = async (
   // Same path as one edit
   const entries: CalendarEntry[] = []
   for (const id of ids) {
- * @param {string} actorId - Who drops it
     entries.push(await updateEntry(id, values, scope, viewerId, canManage, academy))
   }
 
@@ -453,12 +483,12 @@ export const updateEntries = async (
 /**
  * Drop a whole selection
  * @param {string[]} ids - Selected entries
+ * @param {string} actorId - Who drops it
  * @return {Promise<void>} - Removed
  */
 
-export const removeEntries = async (ids: string[]): Promise<void> => {
-  await cancelLivesOfEntries(ids)
+export const removeEntries = async (ids: string[], actorId: string): Promise<void> => {
+  await cancelLivesOfEntries(ids, actorId)
   await dropMeetingCards(ids)
   await prisma.calendarEvent.deleteMany({ where: { id: { in: ids } } })
 }
- * @param {string} actorId - Who drops it

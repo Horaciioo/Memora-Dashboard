@@ -205,19 +205,68 @@ export const syncLiveWithEntry = async (
 /**
  * Cancel announced lives & tell teams
  * @param {string[]} entryIds - Calendar entries
+ * @param {string} actorId - Who calls them off
+ * @return {Promise<void>} - Cancelled
+ */
+
+const callOff = async (entryIds: string[], actorId: string): Promise<void> => {
+  const announced = await prisma.live.findMany({
+    where: { calendarEventId: { in: entryIds }, status: LiveStatuses.Announced },
+    select: { id: true, title: true, youtuberId: true, members: { select: { accountId: true } } },
+  })
+
+  for (const live of announced) {
+    const moved = await prisma.live.updateMany({
+      where: { id: live.id, status: LiveStatuses.Announced },
+      data: { status: LiveStatuses.Cancelled },
+    })
+    if (moved.count === 0) continue
+
+    await publishLive(LIVE_TOPICS.lives, {
+      liveId: live.id,
+      youtuberId: live.youtuberId,
+      status: LiveStatuses.Cancelled,
+    })
+    await notify({
+      kind: 'LiveCancelled',
+      recipients: live.members.map((seat) => seat.accountId),
+      actorId,
+      target: 'live',
+      targetId: live.id,
+      subject: live.title,
+    })
+  }
+}
+
+/**
+ * Cancel lives behind dropped entries
+ * @param {string[]} entryIds - Calendar entries
+ * @param {string} actorId - Who drops them
  * @return {Promise<void>} - Lives cancelled
  */
 
-export const cancelLivesOfEntries = async (entryIds: string[]): Promise<void> => {
+export const cancelLivesOfEntries = async (entryIds: string[], actorId: string): Promise<void> => {
   // A running live keeps its roll-call
   const running = await prisma.live.count({
     where: { calendarEventId: { in: entryIds }, status: LiveStatuses.Live },
   })
   if (running > 0) throw conflict(LIVE_FIELD_COPY.runningEntry)
 
+  await callOff(entryIds, actorId)
+}
+
+/**
+ * Detach entry from live
+ * @param {string} entryId - Entry no longer a live
+ * @param {string} actorId - Who edited it
+ * @return {Promise<void>} - Parted
+ */
+
+export const detachAnnouncedLive = async (entryId: string, actorId: string): Promise<void> => {
+  await callOff([entryId], actorId)
   await prisma.live.updateMany({
-    where: { calendarEventId: { in: entryIds }, status: LiveStatuses.Announced },
-    data: { status: LiveStatuses.Cancelled },
+    where: { calendarEventId: entryId, status: LiveStatuses.Cancelled },
+    data: { calendarEventId: null },
   })
 }
 
@@ -232,7 +281,7 @@ const restorePlannedEnd = async (id: string): Promise<void> => {
     where: { id },
     select: { calendarEventId: true, plannedEndAt: true },
   })
-  if (!row?.calendarEventId || !row.plannedEndAt) return
+  if (!row?.calendarEventId) return
 
   await prisma.calendarEvent.update({
     where: { id: row.calendarEventId },

@@ -105,7 +105,13 @@ const claimReminder = async (eventId: string): Promise<boolean> => {
 export const runReminderSweep = async (): Promise<void> => {
   try {
     const due = await prisma.calendarEvent.findMany({
-      where: { rollCall: true, remindAt: { lte: new Date() }, remindedAt: null },
+      where: {
+        rollCall: true,
+        remindAt: { lte: new Date() },
+        remindedAt: null,
+        // Nothing to ask once over
+        OR: [{ endsAt: { gt: new Date() } }, { endsAt: null, startsAt: { gt: new Date() } }],
+      },
       select: { id: true, title: true, ownerId: true },
     })
 

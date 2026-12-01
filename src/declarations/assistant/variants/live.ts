@@ -6,8 +6,8 @@
 export const LIVE_VARIANTS = {
   // Live asks availability
   bubbleAsk: [
-    'Les Responsables ont besoin de connaître tes disponibilités pour le live {title}, tu es disponible ?',
-    'Pour le live {title}, les Responsables aimeraient savoir si tu es disponible, tu peux nous dire ?',
+    'Les Responsables ont besoin de connaître tes disponibilités pour « {title} », tu es disponible ?',
+    'Pour « {title} », les Responsables aimeraient savoir si tu es disponible, tu peux nous dire ?',
   ],
   // Other event that calls roll
   bubbleEvent: [

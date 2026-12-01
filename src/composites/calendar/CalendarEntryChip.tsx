@@ -135,7 +135,10 @@ export const CalendarEntryChip = ({
         onClick={open}
         onMouseEnter={(event) => openPreview(event.currentTarget)}
         onMouseLeave={closePreview}
-        onFocus={(event) => openPreview(event.currentTarget)}
+        onFocus={(event) => {
+          // A closed dialog hands focus back
+          if (event.currentTarget.matches(':focus-visible')) openPreview(event.currentTarget)
+        }}
         onBlur={closePreview}
         style={
           {

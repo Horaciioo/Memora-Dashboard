@@ -42,16 +42,23 @@ const readIds = (raw: Record<string, unknown>): string[] => {
 export const GET = createProtectedRoute({
   permission: Permissions.CalendarRead,
   descriptor: { summary: 'Read the calendar window', tags: ['calendar'] },
-  handler: async ({ query, session, access, scope }) =>
-    listEntries({
-      from: new Date(query.get('from') ?? ''),
-      to: new Date(query.get('to') ?? ''),
+  handler: async ({ query, session, access, scope }) => {
+    const from = new Date(query.get('from') ?? '')
+    const to = new Date(query.get('to') ?? '')
+    if (Number.isNaN(+from) || Number.isNaN(+to)) {
+      throw invalidInput([{ field: 'from', message: FORM_COPY.notADate }])
+    }
+
+    return listEntries({
+      from,
+      to,
       viewerId: session.id,
       access,
       // Session board keeps its perimeter
       scope: query.get('session') ? await scope() : await readCalendarScope(session, access),
       sessionId: query.get('session') ?? undefined,
-    }),
+    })
+  },
 })
 
 export const POST = createProtectedRoute({
@@ -132,7 +139,7 @@ export const DELETE = createProtectedRoute({
       access.can(Permissions.CalendarManage) && access.isResponsable
     )
     await assertLiveAccess({ canAnnounce: access.can(Permissions.LiveAnnounce), entryIds: ids })
-    await removeEntries(ids)
+    await removeEntries(ids, session.id)
 
     return { ids }
   },

@@ -148,9 +148,17 @@ export const myRollCalls = async (accountId: string): Promise<PendingRollCall[]>
       status: AttendanceStatuses.Pending,
       event: {
         rollCall: true,
-        startsAt: { gte: start },
-        // A closed live asks nothing
-        OR: [{ live: { is: null } }, { live: { is: { status: { in: [...OPEN_LIVE_STATUSES] } } } }],
+        AND: [
+          // A night live is still on
+          { OR: [{ startsAt: { gte: start } }, { endsAt: { gte: new Date() } }] },
+          // A closed live asks nothing
+          {
+            OR: [
+              { live: { is: null } },
+              { live: { is: { status: { in: [...OPEN_LIVE_STATUSES] } } } },
+            ],
+          },
+        ],
       },
     },
     include: {

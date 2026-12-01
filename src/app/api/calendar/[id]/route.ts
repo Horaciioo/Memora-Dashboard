@@ -85,7 +85,7 @@ export const DELETE = createProtectedRoute({
       canAnnounce: access.can(Permissions.LiveAnnounce),
       entryIds: [params.id],
     })
-    await removeEntry(params.id)
+    await removeEntry(params.id, session.id)
 
     return { id: params.id }
   },
