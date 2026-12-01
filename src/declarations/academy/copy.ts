@@ -119,18 +119,13 @@ export const ACADEMY_COPY = {
   quizQuestionCount: 'questions',
   quizQuestionCountOne: 'question',
   mandatoryPending: 'Une formation obligatoire n’est pas encore terminée.',
-  livesTitle: 'Lives de la période',
+  livesPeriodTitle: (period: string) => `Lives de la ${period}`,
   doneCoursesTitle: 'Formations réalisées',
   doneCoursesEmpty: 'Aucune formation terminée pour l’instant.',
-  livesTally: (present: number, absent: number, silent: number, excused: number) =>
-    [
-      `${present} ${present > 1 ? 'présents' : 'présent'}`,
-      `${absent} ${absent > 1 ? 'absents' : 'absent'}`,
-      excused > 0 ? `${excused} en absence déclarée` : null,
-      `${silent} sans réponse`,
-    ]
-      .filter(Boolean)
-      .join(', '),
+  livesTallyPresent: ['présent', 'présents'],
+  livesTallyAbsent: ['absent', 'absents'],
+  livesTallyExcused: ['en absence déclarée', 'en absence déclarée'],
+  livesTallySilent: ['sans réponse', 'sans réponse'],
   livesEmpty: 'Aucun live sur la période.',
   livesHours: (from: string, to: string) => `${from} à ${to}`,
   presencesSessionLead:

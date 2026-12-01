@@ -1,0 +1,12 @@
+/* Rows appear one by one */
+.reveal-row {
+  animation: reveal-row-in var(--motion-duration-panel) var(--motion-ease-out) both;
+  animation-delay: calc(var(--reveal-index, 0) * var(--reveal-step, 0ms));
+}
+
+@keyframes reveal-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}

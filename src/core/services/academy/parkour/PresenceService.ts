@@ -166,24 +166,14 @@ export const juniorLives = async (
 }
 
 /**
- * Present
- * @param {string} sessionId - Session identifier
- * @param {AcademyScope} scope - Visibility fragment
+ * Tally presences of juniors
+ * @param {{ id: string, accountId: string, startedAt: Date, leftAt: Date | null }[]} juniors - Junior seats
  * @return {Promise<PresenceTally[]>} - One tally per junior
  */
 
-export const sessionPresences = async (
-  sessionId: string,
-  scope: AcademyScope
+export const tallyJuniors = async (
+  juniors: { id: string; accountId: string; startedAt: Date; leftAt: Date | null }[]
 ): Promise<PresenceTally[]> => {
-  const juniors = await prisma.academyJunior.findMany({
-    where: {
-      sessionId,
-      session: scope.session,
-      ...scope.juniors,
-    },
-    select: { id: true, accountId: true, startedAt: true, leftAt: true },
-  })
   if (juniors.length === 0) return []
 
   const now = new Date()
@@ -230,3 +220,21 @@ export const sessionPresences = async (
     )
   })
 }
+
+/**
+ * Present
+ * @param {string} sessionId - Session identifier
+ * @param {AcademyScope} scope - Visibility fragment
+ * @return {Promise<PresenceTally[]>} - One tally per junior
+ */
+
+export const sessionPresences = async (
+  sessionId: string,
+  scope: AcademyScope
+): Promise<PresenceTally[]> =>
+  tallyJuniors(
+    await prisma.academyJunior.findMany({
+      where: { sessionId, session: scope.session, ...scope.juniors },
+      select: { id: true, accountId: true, startedAt: true, leftAt: true },
+    })
+  )

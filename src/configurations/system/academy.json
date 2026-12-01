@@ -36,5 +36,7 @@
   "juniorAbsencesLimit": 30,
   "formJuniorsLimit": 200,
   "thirdPeriodMinDays": 3,
-  "thirdPeriodMaxDays": 30
+  "thirdPeriodMaxDays": 30,
+  "revealStepMs": 70,
+  "revealMaxSteps": 12
 }

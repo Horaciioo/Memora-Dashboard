@@ -127,6 +127,28 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: '0.16.6',
+    date: '2026-12-01',
+    title: 'Les lives par période',
+    intro: 'La fiche d’un junior range ses lives période par période.',
+    description:
+      'Les lives d’un junior étaient listés d’un bloc, avec un décompte qui pouvait différer de celui de l’onglet des présences. Ils sont maintenant repliables par période, et le décompte est le même partout.',
+    items: [
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.academy,
+        permission: Permissions.AcademyRead,
+        text: 'Amélioration de la fiche d’un junior : ses lives sont rangés par période, la période en cours est ouverte et les autres se déplient d’un clic.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.academy,
+        permission: Permissions.AcademyRead,
+        text: 'Amélioration du décompte des lives d’un junior : il est calculé comme dans l’onglet des présences, pour afficher partout les mêmes chiffres.',
+      },
+    ],
+  },
+  {
     version: '0.16.5',
     date: '2026-12-01',
     title: 'Les Responsables hors des listes',

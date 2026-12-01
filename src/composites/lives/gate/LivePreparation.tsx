@@ -73,39 +73,39 @@ export const LivePreparation = ({ live, canEdit }: LivePreparationProps) => {
         <section className={LIVE_PREPARATION.card}>
           <LiveRosterBoard liveId={live.id} />
           {live.asksPresence && (
-          <div className={LIVE_GATE.presence}>
-            <h3 className={LIVE_GATE.label}>{LIVE_PAGE_COPY.presenceTitle}</h3>
-            <div className={LIVE_GATE.choices}>
-              <Button
-                variant={attendance === AttendanceStatuses.Present ? 'success' : 'secondary'}
-                disabled={isSaving}
-                onClick={() => setHoursOpen(true)}
-                aria-pressed={attendance === AttendanceStatuses.Present}
-              >
-                {LIVE_PAGE_COPY.presencePresent}
-              </Button>
-              <Button
-                variant={attendance === AttendanceStatuses.Absent ? 'danger' : 'secondary'}
-                disabled={isSaving}
-                onClick={() => void answer(AttendanceStatuses.Absent)}
-                aria-pressed={attendance === AttendanceStatuses.Absent}
-              >
-                {LIVE_PAGE_COPY.presenceAbsent}
-              </Button>
+            <div className={LIVE_GATE.presence}>
+              <h3 className={LIVE_GATE.label}>{LIVE_PAGE_COPY.presenceTitle}</h3>
+              <div className={LIVE_GATE.choices}>
+                <Button
+                  variant={attendance === AttendanceStatuses.Present ? 'success' : 'secondary'}
+                  disabled={isSaving}
+                  onClick={() => setHoursOpen(true)}
+                  aria-pressed={attendance === AttendanceStatuses.Present}
+                >
+                  {LIVE_PAGE_COPY.presencePresent}
+                </Button>
+                <Button
+                  variant={attendance === AttendanceStatuses.Absent ? 'danger' : 'secondary'}
+                  disabled={isSaving}
+                  onClick={() => void answer(AttendanceStatuses.Absent)}
+                  aria-pressed={attendance === AttendanceStatuses.Absent}
+                >
+                  {LIVE_PAGE_COPY.presenceAbsent}
+                </Button>
+              </div>
+              {hoursOpen && (
+                <AttendanceHoursDialog
+                  initial={initialHours(
+                    live.myHours,
+                    live.plannedStartAt,
+                    LIVE_SETTINGS.presenceSuggestHours
+                  )}
+                  isSaving={isSaving}
+                  onClose={() => setHoursOpen(false)}
+                  onConfirm={(hours) => void answer(AttendanceStatuses.Present, hours)}
+                />
+              )}
             </div>
-            {hoursOpen && (
-              <AttendanceHoursDialog
-                initial={initialHours(
-                  live.myHours,
-                  live.plannedStartAt,
-                  LIVE_SETTINGS.presenceSuggestHours
-                )}
-                isSaving={isSaving}
-                onClose={() => setHoursOpen(false)}
-                onConfirm={(hours) => void answer(AttendanceStatuses.Present, hours)}
-              />
-            )}
-          </div>
           )}
         </section>
 

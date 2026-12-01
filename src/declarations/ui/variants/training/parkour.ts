@@ -29,7 +29,15 @@ export const ERASED_VALUE = {
 
 export const ACCOMPANIED_LIVES = {
   root: 'flex flex-col gap-2',
+  rootUpcoming: 'opacity-50',
+  groups: 'flex flex-col gap-6',
   label: PROPERTY_LABEL,
+  head: 'flex w-full cursor-pointer flex-col disabled:cursor-default gap-0.5 text-left',
+  titleRow: 'flex items-center gap-2',
+  tally: 'text-caption text-[var(--color-ink-subtle)]',
+  tallyCount: 'font-bold tabular-nums',
+  chevron: 'size-4 shrink-0 text-[var(--color-ink-subtle)] transition-transform',
+  chevronOpen: 'rotate-180',
   empty: 'text-sm text-[var(--color-ink-subtle)] italic',
   glyph: 'h-5 w-5 shrink-0',
   body: 'flex min-w-0 flex-1 flex-col',

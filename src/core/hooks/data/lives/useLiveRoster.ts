@@ -66,9 +66,7 @@ export const useLiveRoster = (
         })
       }
 
-      const next = await run(() =>
-        apiPatch<LiveRoster>(path, { accountId, status })
-      )
+      const next = await run(() => apiPatch<LiveRoster>(path, { accountId, status }))
       client.setQueryData<LiveRoster | undefined>(key, next ?? previous)
 
       return next !== null
