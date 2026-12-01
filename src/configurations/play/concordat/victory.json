@@ -1,0 +1,38 @@
+{
+  "dominationShare": 0.8,
+  "dominationSeconds": 0,
+  "dominationEndShare": 0.25,
+  "rampShare": 0.85,
+  "dominationHoldSeconds": 45,
+  "rampStartMinutes": 6,
+  "rampFallbackMinutes": 20,
+  "hegemon": {
+    "share": 0.14,
+    "endShare": 0.06,
+    "lead": 1.35,
+    "startMinutes": 5,
+    "drain": 0.5,
+    "floor": 30
+  },
+  "annex": {
+    "startMinutes": 7,
+    "everySeconds": 5,
+    "dwarfShare": 0.005,
+    "dwarfEndShare": 0.03,
+    "maxPerPass": 3,
+    "seconds": 30,
+    "ratio": 3
+  },
+  "weights": {
+    "territory": 50,
+    "economy": 25,
+    "achievements": 25
+  },
+  "achievements": {
+    "capital": 10,
+    "alliance": 8,
+    "route": 6,
+    "rare": 5
+  },
+  "rare": ["spices", "metals"]
+}

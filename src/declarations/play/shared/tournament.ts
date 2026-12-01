@@ -1,4 +1,4 @@
-import play from '@/configurations/play/play.json'
+import play from '@/declarations/play/shared/file'
 import { readInteger, readNode } from '@/declarations/configurations/readers'
 
 export const tournament = readNode(play.tournament, 'play/play.tournament')

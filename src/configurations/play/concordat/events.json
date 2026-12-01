@@ -1,0 +1,20 @@
+{
+  "firstMinutes": 6,
+  "minMinutes": 4,
+  "maxMinutes": 6,
+  "announceSeconds": 30,
+  "maxLossShare": 0.1,
+  "crisisSeconds": 90,
+  "crisisCut": 0.35,
+  "crisisTargets": 1,
+  "harvestSeconds": 90,
+  "harvestBonus": 0.4,
+  "disasterSeconds": 75,
+  "disasterRadius": 9,
+  "tensionTrust": 18,
+  "collapseWarn": 35,
+  "collapseBelow": 12,
+  "crumbleCooldownSeconds": 90,
+  "refoundAt": 70,
+  "collapseRestore": 45
+}

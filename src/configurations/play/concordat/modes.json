@@ -1,0 +1,47 @@
+{
+  "free": {
+    "heavy": 1,
+    "events": 1,
+    "weapons": 1,
+    "protectionMinutes": 0,
+    "durationFactor": 1,
+    "teams": 0,
+    "rotateMinutes": 0
+  },
+  "teams": {
+    "heavy": 1,
+    "events": 1,
+    "weapons": 1,
+    "protectionMinutes": 0,
+    "durationFactor": 1,
+    "teams": 2,
+    "rotateMinutes": 0
+  },
+  "rotating": {
+    "heavy": 1,
+    "events": 1,
+    "weapons": 1,
+    "protectionMinutes": 0,
+    "durationFactor": 1,
+    "teams": 2,
+    "rotateMinutes": 8
+  },
+  "ranked": {
+    "heavy": 0,
+    "events": 0,
+    "weapons": 1,
+    "protectionMinutes": 0,
+    "durationFactor": 1,
+    "teams": 0,
+    "rotateMinutes": 0
+  },
+  "relaxed": {
+    "heavy": 0,
+    "events": 0,
+    "weapons": 0,
+    "protectionMinutes": 5,
+    "durationFactor": 1.5,
+    "teams": 0,
+    "rotateMinutes": 0
+  }
+}

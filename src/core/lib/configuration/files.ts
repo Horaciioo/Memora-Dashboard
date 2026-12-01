@@ -78,13 +78,16 @@ export const flattenLeaves = (value: unknown, prefix = ''): Record<string, unkno
 const readShipped = (path: string): unknown => {
   if (existsSync(`${path}.json`)) return JSON.parse(readFileSync(`${path}.json`, 'utf8'))
 
+  const entries = readdirSync(path)
+    .sort()
+    .map((entry) => entry.replace(/\.json$/, ''))
+
+  // Keys of general.json sit at the root of the folder
   return Object.fromEntries(
-    readdirSync(path)
-      .sort()
-      .map((entry) => [
-        entry.replace(/\.json$/, ''),
-        readShipped(join(path, entry.replace(/\.json$/, ''))),
-      ])
+    entries.flatMap((entry) => {
+      const content = readShipped(join(path, entry))
+      return entry === 'general' ? Object.entries(content as object) : [[entry, content]]
+    })
   )
 }
 

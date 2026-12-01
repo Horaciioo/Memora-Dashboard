@@ -1,0 +1,12 @@
+{
+  "maxDpr": 1.75,
+  "liteDpr": 1,
+  "liteCores": 4,
+  "adaptFlipflops": 3,
+  "floorDepth": 0.6,
+  "railHeight": 0.18,
+  "railWidth": 0.14,
+  "blockHeight": 0.28,
+  "flagHeight": 1.1,
+  "orbHover": 0.2
+}

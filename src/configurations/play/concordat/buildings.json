@@ -1,0 +1,352 @@
+{
+  "minGap": 0,
+  "repairSeconds": 60,
+  "snapSteps": 8,
+  "upgradeFactor": 1,
+  "yieldDecay": 0.5,
+  "priceCap": 1000000,
+  "kinds": {
+    "market": {
+      "cost": 125000,
+      "step": 1,
+      "buildSeconds": 20,
+      "needsCoast": 0,
+      "levels": [
+        {
+          "gold": 200,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 6
+        },
+        {
+          "gold": 450,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 12
+        },
+        {
+          "gold": 800,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 21
+        }
+      ]
+    },
+    "barracks": {
+      "cost": 150000,
+      "step": 1,
+      "buildSeconds": 25,
+      "needsCoast": 0,
+      "levels": [
+        {
+          "gold": 0,
+          "cap": 60,
+          "growth": 0.12,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 12
+        },
+        {
+          "gold": 0,
+          "cap": 130,
+          "growth": 0.22,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 24
+        },
+        {
+          "gold": 0,
+          "cap": 220,
+          "growth": 0.35,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 42
+        }
+      ]
+    },
+    "port": {
+      "cost": 125000,
+      "step": 1,
+      "buildSeconds": 30,
+      "needsCoast": 1,
+      "levels": [
+        {
+          "gold": 150,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 9
+        },
+        {
+          "gold": 350,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 18
+        },
+        {
+          "gold": 650,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 30
+        }
+      ]
+    },
+    "silo": {
+      "cost": 650000,
+      "step": 1,
+      "buildSeconds": 60,
+      "needsCoast": 0,
+      "levels": [
+        {
+          "gold": 0,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 30
+        },
+        {
+          "gold": 0,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 60
+        },
+        {
+          "gold": 0,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 105
+        }
+      ]
+    },
+    "post": {
+      "cost": 50000,
+      "step": 1,
+      "buildSeconds": 12,
+      "needsCoast": 0,
+      "levels": [
+        {
+          "gold": 0,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0.35,
+          "radius": 3,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 3
+        },
+        {
+          "gold": 0,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0.6,
+          "radius": 3,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 6
+        },
+        {
+          "gold": 0,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0.95,
+          "radius": 4,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 12
+        }
+      ]
+    },
+    "sam": {
+      "cost": 400000,
+      "step": 1,
+      "buildSeconds": 40,
+      "needsCoast": 0,
+      "levels": [
+        {
+          "gold": 0,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 20,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 21
+        },
+        {
+          "gold": 0,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 27,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 36
+        },
+        {
+          "gold": 0,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 35,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 60
+        }
+      ]
+    },
+    "airbase": {
+      "cost": 500000,
+      "step": 1,
+      "buildSeconds": 45,
+      "needsCoast": 0,
+      "levels": [
+        {
+          "gold": 0,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 24
+        },
+        {
+          "gold": 0,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 45
+        },
+        {
+          "gold": 0,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 75
+        }
+      ]
+    },
+    "battery": {
+      "cost": 350000,
+      "step": 1,
+      "buildSeconds": 35,
+      "needsCoast": 0,
+      "levels": [
+        {
+          "gold": 0,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 18
+        },
+        {
+          "gold": 0,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 33
+        },
+        {
+          "gold": 0,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 54
+        }
+      ]
+    },
+    "factory": {
+      "cost": 250000,
+      "step": 1,
+      "buildSeconds": 25,
+      "needsCoast": 0,
+      "levels": [
+        {
+          "gold": 0,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 12
+        },
+        {
+          "gold": 0,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 24
+        },
+        {
+          "gold": 0,
+          "cap": 0,
+          "growth": 0,
+          "defense": 0,
+          "radius": 0,
+          "calm": 0,
+          "ships": 0,
+          "upkeep": 42
+        }
+      ]
+    }
+  }
+}

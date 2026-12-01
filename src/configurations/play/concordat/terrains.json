@@ -1,0 +1,34 @@
+{
+  "sea": {
+    "defense": 1,
+    "income": 0
+  },
+  "coast": {
+    "defense": 1,
+    "income": 1.2
+  },
+  "plain": {
+    "defense": 1,
+    "income": 1
+  },
+  "forest": {
+    "defense": 1.4,
+    "income": 0.8
+  },
+  "hill": {
+    "defense": 1.7,
+    "income": 0.7
+  },
+  "mountain": {
+    "defense": 3,
+    "income": 0.3
+  },
+  "river": {
+    "defense": 1.5,
+    "income": 1
+  },
+  "desert": {
+    "defense": 1.1,
+    "income": 0.4
+  }
+}

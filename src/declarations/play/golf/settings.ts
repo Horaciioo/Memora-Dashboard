@@ -1,4 +1,4 @@
-import golf from '@/configurations/play/golf.json'
+import golf from '@/declarations/play/golf/file'
 import {
   readBoolean,
   readInteger,

@@ -1,0 +1,56 @@
+{
+  "maxRoutes": 4,
+  "landRange": 70,
+  "seaRange": 220,
+  "rampSeconds": 90,
+  "rampStart": 0.4,
+  "base": 880,
+  "refDistance": 60,
+  "maxDistanceFactor": 2.5,
+  "capShare": 0.7,
+  "capFloor": 300,
+  "condemnedMalus": 0.5,
+  "routeCost": 40000,
+  "checkTicks": 20,
+  "closeTrust": 4,
+  "linkTicks": 100,
+  "allyBonus": 0.6,
+  "pact": {
+    "growth": 0.3,
+    "capPerLine": 15,
+    "maxLines": 3,
+    "aidLoss": 0.1,
+    "aidMin": 10,
+    "aidCooldownSeconds": 20,
+    "aidTrust": 1
+  },
+  "ships": {
+    "pathLimit": 12000,
+    "checkTicks": 20,
+    "spawnSeconds": 7,
+    "maxPerPort": 6,
+    "maxSpawns": 8,
+    "minLength": 12,
+    "speed": 2.6,
+    "goldBase": 8000,
+    "goldPerTile": 280,
+    "goldCap": 72000,
+    "partnerShare": 1,
+    "captureShare": 0.5,
+    "pirateRadius": 6
+  },
+  "trains": {
+    "checkSeconds": 30,
+    "range": 45,
+    "speed": 8,
+    "maxPerLevel": 1,
+    "links": 20,
+    "seconds": {
+      "self": 6,
+      "other": 15,
+      "ally": 21
+    },
+    "minGold": 16000,
+    "partnerShare": 0.5
+  }
+}

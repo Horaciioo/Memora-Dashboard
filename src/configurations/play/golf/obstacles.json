@@ -1,0 +1,7 @@
+{
+  "portalRadius": 0.3,
+  "vortexPull": 9,
+  "vortexCore": 0.2,
+  "fanAccel": 12,
+  "totemBounce": 0.9
+}

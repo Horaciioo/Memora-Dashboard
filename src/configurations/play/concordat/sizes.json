@@ -1,0 +1,14 @@
+{
+  "small": {
+    "ppd": 12,
+    "provinces": 400
+  },
+  "medium": {
+    "ppd": 13,
+    "provinces": 1300
+  },
+  "large": {
+    "ppd": 14,
+    "provinces": 2000
+  }
+}

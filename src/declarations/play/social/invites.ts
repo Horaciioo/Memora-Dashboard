@@ -1,4 +1,4 @@
-import play from '@/configurations/play/play.json'
+import play from '@/declarations/play/shared/file'
 import { readInteger, readNode } from '@/declarations/configurations/readers'
 import { PlayGames, PlayNoticeKinds } from '@/utils/constants/games/play'
 import type { PlayGameName, PlayNoticeKindName } from '@/utils/constants/games/play'

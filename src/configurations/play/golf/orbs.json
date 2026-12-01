@@ -1,0 +1,5 @@
+{
+  "radius": 0.15,
+  "respawnSeconds": 10,
+  "catchUp": 1
+}

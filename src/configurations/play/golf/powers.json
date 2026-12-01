@@ -1,0 +1,85 @@
+{
+  "tornado": {
+    "seconds": 25,
+    "radius": 2.4,
+    "swirl": 10,
+    "push": 2.5,
+    "pull": 1.6,
+    "core": 0.3,
+    "drift": 0.25,
+    "meander": 0.9,
+    "sway": 0.8
+  },
+  "sticky": {},
+  "ice": {
+    "seconds": 30,
+    "grip": 0.2
+  },
+  "giant": {
+    "shots": 1,
+    "scale": 1.5
+  },
+  "mini": {
+    "shots": 1,
+    "scale": 0.6,
+    "power": 0.75
+  },
+  "antiCollision": {
+    "seconds": 45
+  },
+  "bumper": {
+    "lives": 3,
+    "radius": 0.38
+  },
+  "ghost": {
+    "shots": 1
+  },
+  "gust": {
+    "seconds": 9,
+    "accel": 4,
+    "fans": 6,
+    "radius": 1.2,
+    "boost": 6
+  },
+  "fart": {
+    "reach": 1.2,
+    "tries": 12
+  },
+  "flash": {
+    "shots": 1,
+    "power": 4
+  },
+  "steady": {
+    "shots": 1
+  },
+  "twist": {
+    "shots": 1,
+    "turn": 1.6
+  },
+  "mirror": {
+    "shots": 1
+  },
+  "blind": {
+    "shots": 1
+  },
+  "lob": {
+    "shots": 1,
+    "lift": 0.55
+  },
+  "bumperMan": {
+    "shots": 2,
+    "lives": 2,
+    "scale": 2,
+    "kick": 7
+  },
+  "boingBoing": {
+    "shots": 2,
+    "bounces": 6,
+    "scale": 2,
+    "hop": 3.2,
+    "keep": 0.6
+  },
+  "teleport": {
+    "cells": 50
+  }
+}

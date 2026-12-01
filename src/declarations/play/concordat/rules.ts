@@ -1,4 +1,4 @@
-import concordat from '@/configurations/play/concordat.json'
+import concordat from '@/declarations/play/concordat/file'
 
 // Every number must be finite and positive or zero
 const assertNumbers = (node: unknown, path: string): void => {

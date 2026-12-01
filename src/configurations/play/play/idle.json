@@ -1,0 +1,6 @@
+{
+  "gameMinutes": 15,
+  "emptyTableMinutes": 3,
+  "awaySeconds": 20,
+  "lostNoticeSeconds": 3
+}

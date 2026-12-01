@@ -1,0 +1,13 @@
+{
+  "speed": 6,
+  "minSpeed": 1.5,
+  "maxSpeed": 24,
+  "accel": 8,
+  "wheel": 0.0015,
+  "pan": 0.03,
+  "pinch": 0.04,
+  "margin": 6,
+  "minHeight": 0.6,
+  "maxHeight": 30,
+  "blend": 4
+}

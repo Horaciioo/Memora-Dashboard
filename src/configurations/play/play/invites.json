@@ -1,0 +1,5 @@
+{
+  "pollSeconds": 60,
+  "gapPx": 14,
+  "edgePx": 12
+}
