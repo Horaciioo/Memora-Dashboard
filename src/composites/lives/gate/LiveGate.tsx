@@ -59,6 +59,9 @@ export const LiveGate = ({ live, canEdit, children }: LiveGateProps) => {
     return saved !== null
   }
 
+  // Responsables owe no presence
+  const steps = live.asksPresence ? LIVE_PAGE_COPY.steps : LIVE_PAGE_COPY.steps.slice(0, -1)
+
   const enter = async () => {
     if (decision) {
       const hours = decision.to
@@ -91,7 +94,7 @@ export const LiveGate = ({ live, canEdit, children }: LiveGateProps) => {
     >
       <div className={LIVE_GATE.body}>
         <LiveGateStepper
-          steps={LIVE_PAGE_COPY.steps}
+          steps={steps}
           current={step}
           label={LIVE_PAGE_COPY.recapTitle}
         />
@@ -119,7 +122,7 @@ export const LiveGate = ({ live, canEdit, children }: LiveGateProps) => {
 
         {step === 1 && <LiveGateTeam live={live} />}
 
-        {step === 2 && (
+        {step === 2 && live.asksPresence && (
           <LivePresenceChoice live={live} decision={decision} onDecide={setDecision} />
         )}
 
@@ -133,7 +136,7 @@ export const LiveGate = ({ live, canEdit, children }: LiveGateProps) => {
               {PAGINATION_COPY.previous}
             </Button>
           )}
-          {step < LIVE_PAGE_COPY.steps.length - 1 ? (
+          {step < steps.length - 1 ? (
             <Button
               variant="primary"
               icon="forward"

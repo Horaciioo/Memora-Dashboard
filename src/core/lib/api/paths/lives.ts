@@ -107,6 +107,7 @@ export const LIVES_ROUTES = {
    */
 
   liveRoster: (id: string) => `/api/lives/${id}/roll-call`,
+  liveRosterWithLeadership: (id: string) => `/api/lives/${id}/roll-call?leadership=1`,
   /**
    * Live coordination path
    * @param id - Entity ID

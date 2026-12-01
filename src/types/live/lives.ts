@@ -61,6 +61,8 @@ export interface LiveView {
   isCoordinating: boolean
   // Instructions of the responsables
   instructions: string
+  // Responsables never answer a roll-call
+  asksPresence: boolean
   // Viewer's own answer to the roll-call
   myAttendance: AttendanceStatusName | null
   // Hours the viewer gave with Present

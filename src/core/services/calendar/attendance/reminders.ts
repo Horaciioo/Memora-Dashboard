@@ -2,6 +2,7 @@ import 'server-only'
 import { prisma } from '@/core/lib/db'
 import { logger } from '@/core/lib/logger'
 import { notify } from '@/core/services/system/NotificationService'
+import { LEADERSHIP_ROLES } from '@/utils/constants/access/hierarchy'
 import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import { NOTIFY } from '@/core/services/calendar/attendance/shared'
 
@@ -13,7 +14,11 @@ import { NOTIFY } from '@/core/services/calendar/attendance/shared'
 
 const pendingIds = async (eventId: string): Promise<string[]> => {
   const rows = await prisma.eventAttendance.findMany({
-    where: { eventId, status: AttendanceStatuses.Pending },
+    where: {
+      eventId,
+      status: AttendanceStatuses.Pending,
+      account: { role: { notIn: LEADERSHIP_ROLES } },
+    },
     select: { accountId: true },
   })
 
@@ -160,7 +165,12 @@ export const notifyConvened = async (
 
   // Whoever settled absent is not asked
   const waiting = await prisma.eventAttendance.findMany({
-    where: { eventId: event.id, accountId: { in: recipients }, status: AttendanceStatuses.Pending },
+    where: {
+      eventId: event.id,
+      accountId: { in: recipients },
+      status: AttendanceStatuses.Pending,
+      account: { role: { notIn: LEADERSHIP_ROLES } },
+    },
     select: { accountId: true },
   })
   if (waiting.length === 0) return

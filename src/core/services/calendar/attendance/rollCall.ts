@@ -4,6 +4,7 @@ import { conflict, forbidden, notFound } from '@/core/lib/errors'
 import { isOpenLive } from '@/core/lib/lives/rules/permissions'
 import { syncJuniorLives } from '@/core/services/academy/parkour/LiveCountService'
 import type { AttendanceRoster } from '@/types/organisation/calendar'
+import { LEADERSHIP_ROLES } from '@/utils/constants/access/hierarchy'
 import { AttendanceStatuses } from '@/utils/constants/organisation/meetings'
 import type { AttendanceStatusName } from '@/utils/constants/organisation/workflow'
 import { OPEN_LIVE_STATUSES } from '@/utils/constants/live/lives'
@@ -42,8 +43,11 @@ export const respondToRollCall = async ({
   // Only convened member holds answer row
   const row = await prisma.eventAttendance.findUnique({
     where: { eventId_accountId: { eventId, accountId } },
+    include: { account: { select: { role: true } } },
   })
   if (!row) throw forbidden()
+  // Leadership answers nothing
+  if (LEADERSHIP_ROLES.includes(row.account.role)) throw forbidden()
 
   // A closed live keeps its answers
   const live = await prisma.live.findUnique({
@@ -146,6 +150,8 @@ export const myRollCalls = async (accountId: string): Promise<PendingRollCall[]>
     where: {
       accountId,
       status: AttendanceStatuses.Pending,
+      // Leadership is never asked
+      account: { role: { notIn: LEADERSHIP_ROLES } },
       event: {
         rollCall: true,
         AND: [

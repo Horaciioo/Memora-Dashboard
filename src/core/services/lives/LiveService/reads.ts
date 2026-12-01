@@ -11,6 +11,7 @@ import type { LiveStatusName } from '@/utils/constants/live/lives'
 import type { PermissionName } from '@/utils/constants/access/permissions'
 import type { Prisma } from '@prisma/client'
 import { HOUR_MS } from '@/utils/constants/time'
+import { LEADERSHIP_ROLES } from '@/utils/constants/access/hierarchy'
 import { readLiveTemplates } from '@/core/services/lives/LiveService/forms'
 import { LIVE_SHAPE, toView } from '@/core/services/lives/LiveService/shape'
 
@@ -42,6 +43,21 @@ export const assertLiveAccess = async ({
 }
 
 /**
+ * Whether the viewer owes a presence
+ * @param {string} viewerId - Signed-in member
+ * @return {Promise<boolean>} - False for Responsables & above
+ */
+
+export const asksPresence = async (viewerId: string): Promise<boolean> => {
+  const account = await prisma.account.findUnique({
+    where: { id: viewerId },
+    select: { role: true },
+  })
+
+  return !account || !LEADERSHIP_ROLES.includes(account.role)
+}
+
+/**
  * Read lives announced or running
  * @param {AccessScope} scope - Creator perimeter
  * @param {string} viewerId - Signed-in member
@@ -61,7 +77,9 @@ export const listOpenLives = async (
     take: LIVE_SETTINGS.maxOpenLives,
   })
 
-  return rows.map((row) => toView(row, viewerId, held))
+  const asks = await asksPresence(viewerId)
+
+  return rows.map((row) => toView(row, viewerId, held, asks))
 }
 
 /**
@@ -85,7 +103,9 @@ export const listRecentLives = async (
     take: LIVE_SETTINGS.maxOpenLives,
   })
 
-  return rows.map((row) => toView(row, viewerId, held))
+  const asks = await asksPresence(viewerId)
+
+  return rows.map((row) => toView(row, viewerId, held, asks))
 }
 
 /**
@@ -114,7 +134,9 @@ export const listPastLives = async (
     take: limit,
   })
 
-  return rows.map((row) => toView(row, viewerId, held))
+  const asks = await asksPresence(viewerId)
+
+  return rows.map((row) => toView(row, viewerId, held, asks))
 }
 
 /**
@@ -138,7 +160,7 @@ export const readLive = async (
   })
   if (!row) throw notFound()
 
-  return toView(row, viewerId, held)
+  return toView(row, viewerId, held, await asksPresence(viewerId))
 }
 
 /**

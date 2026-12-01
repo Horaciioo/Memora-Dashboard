@@ -237,7 +237,9 @@ export const buildRoster = ({
   const mineRow = rows.find((row) => row.accountId === viewerId)
   // Leadership never shows on the roll-call
   const listed = rows.filter((row) => !LEADERSHIP_ROLES.includes(row.account.role))
-  const mine = (mineRow?.status as AttendanceStatusName | undefined) ?? null
+  // Leadership owes no answer
+  const isLeader = mineRow ? LEADERSHIP_ROLES.includes(mineRow.account.role) : false
+  const mine = isLeader ? null : ((mineRow?.status as AttendanceStatusName | undefined) ?? null)
   // Only Responsables & above read answers
   const visible = canManage
 
@@ -257,7 +259,7 @@ export const buildRoster = ({
   return {
     mine,
     asksHours,
-    myHours: mineRow ? hoursOf(mineRow) : null,
+    myHours: mineRow && !isLeader ? hoursOf(mineRow) : null,
     canManage,
     visible,
     // Running one may still correct
