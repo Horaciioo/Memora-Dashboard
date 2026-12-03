@@ -202,11 +202,13 @@ export const leadOptions = async (
  */
 
 export const youtuberOptions = async (scope?: AccessScope): Promise<FieldOption[]> => {
+  const where = scope?.activeYoutuberId
+    ? { archived: false, id: scope.activeYoutuberId }
+    : scope && !scope.isGlobal
+      ? { archived: false, id: { in: scope.youtuberIds } }
+      : { archived: false }
   const rows = await prisma.youtuber.findMany({
-    where:
-      scope && !scope.isGlobal
-        ? { archived: false, id: { in: scope.youtuberIds } }
-        : { archived: false },
+    where,
     orderBy: { position: 'asc' },
   })
 
