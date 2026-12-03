@@ -127,6 +127,36 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    version: '0.16.8',
+    date: '2026-12-03',
+    title: 'Corrections & améliorations mineures',
+    intro:
+      'Plusieurs corrections concernant les pages « Recrutements » et « Académie » ont été apportées.',
+    description:
+      'Une session annoncée pouvait manquer dans « Recrutements », et des événements du calendrier d’une séance de « Marsha Academy » pouvaient disparaître. Les formulaires respectent maintenant le créateur sélectionné.',
+    items: [
+      {
+        tag: ChangelogTags.Improved,
+        audience: ChangelogAudiences.Responsables,
+        text: 'Amélioration des formulaires : leurs choix de YouTubeur correspondent désormais au créateur sélectionné.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.recruitments,
+        permission: Permissions.RecruitmentManage,
+        audience: ChangelogAudiences.Responsables,
+        text: 'Correction d’un bug qui pouvait masquer une session annoncée dans « Recrutements ».',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.academy,
+        permission: Permissions.AcademyRead,
+        audience: ChangelogAudiences.Responsables,
+        text: 'Correction d’un bug qui pouvait masquer des événements du calendrier d’une séance de « Marsha Academy ».',
+      },
+    ],
+  },
+  {
     version: '0.16.7',
     date: '2026-12-02',
     title: 'La PIM se pilote',
