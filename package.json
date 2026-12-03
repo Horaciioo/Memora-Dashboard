@@ -1,6 +1,6 @@
 {
   "name": "memora-dashboard",
-  "version": "0.16.7",
+  "version": "0.16.8-snapshot.1",
   "private": true,
   "scripts": {
     "dev": "yarn worker:build && node server.mjs",
