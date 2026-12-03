@@ -4,7 +4,7 @@ import { cache } from 'react'
 
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
-import { readActiveCreator } from '@/core/lib/auth/activeCreator'
+import { readAvailableActiveCreator } from '@/core/services/auth/ActiveCreatorService'
 import { readLedCreatorIds } from '@/core/services/auth/LeadService'
 import { readSeatSessionIds } from '@/core/services/recruitment/readers/SeatReader'
 import { SCOPE_SETTINGS } from '@/declarations/configurations/settings'
@@ -106,7 +106,7 @@ const readBaseScope = async (
   viewer: SessionUser,
   access: PermissionHelpers
 ): Promise<AccessScope> => {
-  const active = await readActiveCreator()
+  const active = await readAvailableActiveCreator()
 
   // Admin or employee stays global
   if (access.isGlobal) return { isGlobal: true, youtuberIds: [], activeYoutuberId: active }
