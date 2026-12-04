@@ -1,4 +1,5 @@
 export { SECTION_STYLES, COLLAPSIBLE_PANEL } from '@/declarations/ui/variants/surfaces/page/section'
+export { BLURRED_BACKDROP } from '@/declarations/ui/variants/surfaces/media'
 export {
   PAGE_STYLES,
   PAGE_BANNER,

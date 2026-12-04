@@ -1,4 +1,5 @@
 export { FLOATING_HINT } from '@/declarations/ui/blocks/shell/surfaces/hint'
+export { CREATOR_BOX } from '@/declarations/ui/blocks/shared/creator'
 export { NESTED_BOX } from '@/declarations/ui/blocks/shell/surfaces/nestedBox'
 export { NUDGE } from '@/declarations/ui/blocks/shell/surfaces/nudge'
 export { SIMULATION_BLOCK } from '@/declarations/ui/blocks/shell/surfaces/simulation'

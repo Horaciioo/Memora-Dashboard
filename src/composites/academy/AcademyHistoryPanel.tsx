@@ -3,11 +3,10 @@
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
-import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Button } from '@/components/elements/actions/Button'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import { FilterBar, type FilterDefinition } from '@/components/structures/data/lists/FilterBar'
-import { RowList, type RowListGroup } from '@/components/structures/data/lists/RowList'
+import { CreatorBox } from '@/composites/shared/CreatorBox'
 import {
   useAcademyHistory,
   type AcademyHistoryFilters,
@@ -18,9 +17,7 @@ import {
   ACADEMY_SESSION_STATUS_REGISTRY,
 } from '@/declarations/academy/registries'
 import { ROUTES } from '@/declarations/navigation'
-import { accentVars } from '@/declarations/ui/theme/accents'
-import { PASTEL_TAG } from '@/declarations/ui/variants'
-import { formatDay } from '@/utils/format/time/dates'
+import { formatDayRange } from '@/utils/format/time/dates'
 
 // No search
 const NO_FILTERS: AcademyHistoryFilters = {
@@ -87,32 +84,6 @@ export const AcademyHistoryPanel = () => {
       ...(name === 'referent' ? { referentId: value } : {}),
     }))
 
-  const groups: RowListGroup[] = history.sessions.map((session) => ({
-    id: session.id,
-    label: `${session.title} · ${ACADEMY_SESSION_STATUS_REGISTRY.label(session.status)}`,
-    items: session.juniors.map((junior) => {
-      const status = ACADEMY_JUNIOR_STATUS_REGISTRY.get(junior.status)
-
-      return {
-        id: junior.id,
-        title: junior.name,
-        meta: junior.referent ?? ACADEMY_HISTORY_COPY.noReferent,
-        metaEmpty: junior.referent === null,
-        lead: <Avatar name={junior.name} src={junior.avatarUrl} size="md" />,
-        trail: (
-          <span className="flex items-center gap-3">
-            <span className={PASTEL_TAG} style={accentVars(status.accent)}>
-              {status.label}
-            </span>
-            <span>{formatDay(junior.startedAt)}</span>
-          </span>
-        ),
-        menu: [],
-        onOpen: () => router.push(ROUTES.junior(session.id, junior.id)),
-      }
-    }),
-  }))
-
   return (
     <div className="flex flex-col gap-6">
       <FilterBar
@@ -126,7 +97,7 @@ export const AcademyHistoryPanel = () => {
         isFiltered={isFiltered}
       />
 
-      {groups.length === 0 && !history.isLoading ? (
+      {history.sessions.length === 0 && !history.isLoading ? (
         <EmptyState
           variant={isFiltered ? 'filter' : 'start'}
           figure="members"
@@ -135,7 +106,19 @@ export const AcademyHistoryPanel = () => {
           action={null}
         />
       ) : (
-        <RowList groups={groups} />
+        <div className="flex flex-col gap-6">
+          {history.sessions.map((session) => (
+            <CreatorBox
+              key={session.id}
+              title={session.title}
+              subtitle={formatDayRange(session.startsAt, session.endsAt ?? session.startsAt)}
+              avatarName={session.creatorName ?? session.title}
+              avatarUrl={session.creatorAvatar}
+              bannerUrl={session.creatorBanner}
+              onClick={() => router.push(ROUTES.session(session.id))}
+            />
+          ))}
+        </div>
       )}
 
       {history.hasMore && (

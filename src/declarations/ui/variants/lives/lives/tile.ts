@@ -1,3 +1,5 @@
+import { BLURRED_BACKDROP } from '@/declarations/ui/variants/surfaces/media'
+
 /**
  * Live on air poster with banner
  * @type {Record<string, string>}
@@ -5,7 +7,7 @@
 
 export const LIVE_STAGE = {
   root: 'relative isolate flex min-h-[26rem] flex-col justify-between gap-10 overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-media-shade)] p-5 text-[var(--color-on-media)] shadow-[var(--shadow-lg)] sm:p-8',
-  backdrop: 'absolute inset-0 -z-20 h-full w-full scale-110 object-cover blur-2xl saturate-150',
+  backdrop: BLURRED_BACKDROP,
   wash: 'absolute inset-0 -z-10 bg-[radial-gradient(80%_70%_at_20%_30%,transparent,color-mix(in_srgb,var(--color-media-shade)_70%,transparent))]',
   halo: 'absolute -top-24 -left-24 -z-10 h-80 w-80 rounded-full bg-[var(--color-danger)] opacity-30 blur-3xl',
   hero: 'flex min-w-0 flex-col items-start gap-6 sm:flex-row sm:items-end',

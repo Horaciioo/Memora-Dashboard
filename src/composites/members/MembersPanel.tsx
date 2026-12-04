@@ -25,10 +25,10 @@ import { MEMBER_COPY, MEMBER_FILTER_COPY } from '@/declarations/members/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { ACTION_COPY } from '@/declarations/ui/copy'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
-import { CREATOR_GROUP } from '@/declarations/ui/blocks'
+import { CREATOR_BOX, CREATOR_GROUP } from '@/declarations/ui/blocks'
 import { FILTER_STYLES, GROUP_STYLES, LIST_STYLES } from '@/declarations/ui/variants'
 import { AcceptedCandidates } from '@/composites/members/AcceptedCandidates'
-import { CreatorGroupBanner } from '@/composites/members/CreatorGroupBanner'
+import { CreatorBox } from '@/composites/shared/CreatorBox'
 import { MemberCard } from '@/composites/members/MemberCard'
 import { RoleGlyph } from '@/composites/members/MemberBadges'
 import type { FieldDefinition, FieldOption } from '@/types/content/forms'
@@ -437,26 +437,17 @@ export const MembersPanel = ({
               // A creator is its banner
               if (!isFlat) {
                 return (
-                  <div key={key} className={cn(CREATOR_GROUP.root, index > 0 && 'mt-6')}>
-                    <CreatorGroupBanner
-                      name={group.label}
-                      avatarUrl={group.image}
-                      bannerUrl={group.banner}
-                      isOpen={isOpen}
-                      onToggle={() => toggleGroup(key)}
-                    />
-                    <div
-                      className={isOpen ? CREATOR_GROUP.foldOpen : CREATOR_GROUP.fold}
-                      aria-hidden={!isOpen}
-                      inert={!isOpen}
-                    >
-                      <div className={CREATOR_GROUP.foldClip}>
-                        <div className={isOpen ? CREATOR_GROUP.boxOpen : CREATOR_GROUP.box}>
-                          {cards}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  <CreatorBox
+                    key={key}
+                    className={index > 0 ? CREATOR_BOX.groupSpacing : undefined}
+                    title={group.label}
+                    avatarUrl={group.image}
+                    bannerUrl={group.banner}
+                    isExpanded={isOpen}
+                    onClick={() => toggleGroup(key)}
+                  >
+                    {cards}
+                  </CreatorBox>
                 )
               }
 

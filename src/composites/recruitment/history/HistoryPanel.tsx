@@ -5,13 +5,12 @@ import { useState } from 'react'
 
 import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { Status } from '@/components/elements/display/Status'
-import { accentVars } from '@/declarations/ui/theme/accents'
-import { PASTEL_TAG } from '@/declarations/ui/variants'
 import { Button } from '@/components/elements/actions/Button'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import { FilterBar, type FilterDefinition } from '@/components/structures/data/lists/FilterBar'
 import { RowList, type RowListGroup } from '@/components/structures/data/lists/RowList'
 import { BanDrawer, type BanTarget } from '@/composites/recruitment/history/BanDrawer'
+import { CreatorBox } from '@/composites/shared/CreatorBox'
 import {
   useRecruitmentHistory,
   type HistoryFilters,
@@ -21,7 +20,7 @@ import { ROUTES } from '@/declarations/navigation'
 import { HISTORY_COPY } from '@/declarations/recruitment/historyCopy'
 import type { MenuItem } from '@/managers/front-end'
 import type { HistoryCandidate } from '@/types/organisation/recruitment'
-import { formatDay } from '@/utils/format/time/dates'
+import { formatDayRange } from '@/utils/format/time/dates'
 
 // No search
 const NO_FILTERS: HistoryFilters = {
@@ -108,59 +107,22 @@ export const HistoryPanel = () => {
     }))
 
   // Barring & freeing share one menu entry
-  const banMenu = (
-    entry: Pick<HistoryCandidate, 'discordId' | 'ban'>,
-    passage?: { sessionId: string; candidateId: string }
-  ): MenuItem[] => [
-    ...(passage
-      ? [
-          {
-            id: 'open',
-            label: HISTORY_COPY.openFile,
-            icon: 'forward' as const,
-            onSelect: () => router.push(ROUTES.candidate(passage.sessionId, passage.candidateId)),
-          },
-        ]
-      : []),
+  const banMenu = (entry: Pick<HistoryCandidate, 'discordId' | 'ban'>): MenuItem[] => [
     {
       id: 'ban',
       label: entry.ban ? HISTORY_COPY.unban : HISTORY_COPY.ban,
       icon: 'remove',
       danger: !entry.ban,
-      separatorBefore: Boolean(passage),
       onSelect: () =>
         setTarget({
           discordId: entry.discordId,
-          sessionId: entry.ban?.sessionId ?? passage?.sessionId ?? null,
-          candidateId: passage?.candidateId,
+          sessionId: entry.ban?.sessionId ?? null,
         }),
     },
   ]
 
-  const groups: RowListGroup[] = [
-    ...history.sessions.map((session) => ({
-      id: session.id,
-      label: `${session.name} · ${session.youtuber} · ${RECRUITMENT_STATUS_REGISTRY.label(session.status)}`,
-      items: session.candidates.map((entry) => ({
-        id: entry.candidateId,
-        title: entry.name,
-        meta: entry.recruiters.map((member) => member.label).join(', ') || HISTORY_COPY.noRecruiter,
-        metaEmpty: entry.recruiters.length === 0,
-        lead: <Avatar name={entry.name} src={entry.avatarUrl} size="md" />,
-        trail: (
-          <span className="flex items-center gap-3">
-            {entry.ban && <Status label={HISTORY_COPY.banned} tone="danger" />}
-            <span className={PASTEL_TAG} style={accentVars(entry.outcome?.accent)}>
-              {entry.outcome?.label ?? HISTORY_COPY.noOutcome}
-            </span>
-            <span>{formatDay(entry.at)}</span>
-          </span>
-        ),
-        menu: banMenu(entry, { sessionId: session.id, candidateId: entry.candidateId }),
-        onOpen: () => router.push(ROUTES.candidate(session.id, entry.candidateId)),
-      })),
-    })),
-    ...(history.orphans.length > 0
+  const orphanGroup: RowListGroup[] =
+    history.orphans.length > 0
       ? [
           {
             id: 'orphans',
@@ -176,8 +138,7 @@ export const HistoryPanel = () => {
             })),
           },
         ]
-      : []),
-  ]
+      : []
 
   return (
     <div className="flex flex-col gap-6">
@@ -192,7 +153,7 @@ export const HistoryPanel = () => {
         isFiltered={isFiltered}
       />
 
-      {groups.length === 0 && !history.isLoading ? (
+      {history.sessions.length === 0 && history.orphans.length === 0 && !history.isLoading ? (
         <EmptyState
           variant={isFiltered ? 'filter' : 'start'}
           figure="members"
@@ -201,7 +162,25 @@ export const HistoryPanel = () => {
           action={null}
         />
       ) : (
-        <RowList groups={groups} />
+        <div className="flex flex-col gap-6">
+          {history.sessions.map((session) => {
+            const startsAt = session.opensAt ?? session.closesAt ?? session.createdAt
+            const endsAt = session.closesAt ?? startsAt
+
+            return (
+              <CreatorBox
+                key={session.id}
+                title={session.name}
+                subtitle={formatDayRange(startsAt, endsAt)}
+                avatarName={session.youtuber}
+                avatarUrl={session.youtuberAvatar}
+                bannerUrl={session.youtuberBanner}
+                onClick={() => router.push(ROUTES.recruitment(session.id))}
+              />
+            )
+          })}
+          {orphanGroup.length > 0 && <RowList groups={orphanGroup} />}
+        </div>
       )}
 
       {history.hasMore && (

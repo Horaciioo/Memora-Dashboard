@@ -195,7 +195,7 @@ export const readHistory = async (
     skip: query.page * size,
     take: size + 1,
     include: {
-      youtuber: { select: { name: true } },
+      youtuber: { select: { name: true, avatarUrl: true, bannerUrl: true } },
       candidates: {
         where: filter,
         orderBy: { updatedAt: 'desc' },
@@ -226,6 +226,10 @@ export const readHistory = async (
     name: row.name,
     status: row.status as RecruitmentStatusName,
     youtuber: row.youtuber.name,
+    youtuberAvatar: row.youtuber.avatarUrl,
+    youtuberBanner: row.youtuber.bannerUrl,
+    opensAt: row.opensAt?.toISOString() ?? null,
+    closesAt: row.closesAt?.toISOString() ?? null,
     createdAt: row.createdAt.toISOString(),
     candidates: row.candidates.map((entry) => ({
       candidateId: entry.id,

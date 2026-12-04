@@ -38,6 +38,10 @@ export interface AcademyHistorySession {
   title: string
   status: AcademySessionStatusName
   startsAt: string
+  endsAt: string | null
+  creatorName: string | null
+  creatorAvatar: string | null
+  creatorBanner: string | null
   juniors: AcademyHistoryJunior[]
 }
 
