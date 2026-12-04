@@ -128,7 +128,7 @@ export interface ChangelogRelease {
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
     version: '0.16.8',
-    date: '2026-12-03',
+    date: '2026-12-04',
     title: 'Corrections & améliorations mineures',
     intro:
       'Plusieurs corrections concernant les pages « Recrutements » et « Académie » ont été apportées.',
@@ -139,6 +139,24 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         tag: ChangelogTags.Improved,
         audience: ChangelogAudiences.Responsables,
         text: 'Amélioration des formulaires : leurs choix de YouTubeur correspondent désormais au créateur sélectionné.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        text: 'Amélioration des barres de page : leur fond est désormais noir et elles restent visibles pendant le défilement.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.recruitments,
+        permission: Permissions.RecruitmentManage,
+        audience: ChangelogAudiences.Responsables,
+        text: 'Amélioration de l’historique de « Recrutements » : chaque session a sa vignette, avec son nom et sa période sur le fond flouté de son créateur; un clic ouvre sa fiche.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.academy,
+        permission: Permissions.AcademyManage,
+        audience: ChangelogAudiences.Responsables,
+        text: 'Amélioration de l’historique d’« Academy » : chaque session a sa vignette, avec son nom et sa période sur le fond flouté du créateur; un clic ouvre sa fiche.',
       },
       {
         tag: ChangelogTags.Fixed,
