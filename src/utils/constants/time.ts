@@ -67,3 +67,10 @@ export const WEEK_MS = WEEK_SECONDS * SECOND_MS
  */
 
 export const MICROSECONDS_PER_MS = 1000
+
+/**
+ * Nanoseconds in a millisecond
+ * @type {number}
+ */
+
+export const NANOSECONDS_PER_MS = 1_000_000
