@@ -9,11 +9,13 @@ import { BOMB_BOARD_COPY, BOMB_SETTINGS } from '@/declarations/play'
 import { BOMB_BOARD } from '@/declarations/ui/variants'
 
 /**
- * Turn player word field
+ * Player word field
  * @param {Object} props - Field
  * @param {string} props.sessionId - Game
  * @param {string} props.initial - Text already typed
  * @param {string | null} props.refused - Word just refused
+ * @param {boolean} props.isMine - Viewer holds the bomb
+ * @param {string} props.turnKey - Changes at every turn
  * @return {JSX.Element}
  */
 
@@ -21,10 +23,14 @@ export const BombInput = ({
   sessionId,
   initial,
   refused,
+  isMine,
+  turnKey,
 }: {
   sessionId: string
   initial: string
   refused: string | null
+  isMine: boolean
+  turnKey: string
 }) => {
   const { act, isSaving } = usePlayAct(sessionId)
   // Typing runs apart
@@ -33,8 +39,18 @@ export const BombInput = ({
   const field = useRef<HTMLInputElement>(null)
   const pending = useRef<number | null>(null)
 
-  // Focus as the bomb lands
-  useEffect(() => field.current?.focus(), [])
+  // Fresh field every turn
+  const turn = `${turnKey}:${isMine}`
+  const [shownTurn, setShownTurn] = useState(turn)
+  if (turn !== shownTurn) {
+    setShownTurn(turn)
+    setText(initial)
+  }
+
+  // Takes focus back from chat
+  useEffect(() => {
+    if (isMine) field.current?.focus()
+  }, [isMine, turnKey])
 
   // Refused word wiped on landing
   const [wiped, setWiped] = useState<string | null>(null)
@@ -48,18 +64,19 @@ export const BombInput = ({
     if (refused) field.current?.focus()
   }, [refused])
 
-  // Drop the queued keystroke on leave
+  // Drop the queued keystroke
   useEffect(
     () => () => {
       if (pending.current) window.clearTimeout(pending.current)
+      pending.current = null
     },
-    []
+    [turn]
   )
 
   // Latest text
   const share = (next: string) => {
     setText(next)
-    if (pending.current) return
+    if (!isMine || pending.current) return
     pending.current = window.setTimeout(() => {
       pending.current = null
       void typing.act({ type: 'type', text: field.current?.value ?? next })
@@ -68,7 +85,7 @@ export const BombInput = ({
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
-    if (!text.trim() || isSaving) return
+    if (!isMine || !text.trim() || isSaving) return
     // Late keystroke wipes refusal
     if (pending.current) window.clearTimeout(pending.current)
     pending.current = null
@@ -89,7 +106,14 @@ export const BombInput = ({
         spellCheck={false}
         className={BOMB_BOARD.input}
       />
-      <Button type="submit" variant="arcade" isLoading={isSaving} disabled={!text.trim()}>
+      <Button
+        type="submit"
+        variant="arcade"
+        isLoading={isSaving}
+        disabled={!isMine || !text.trim()}
+        // Phone keyboard stays open
+        onPointerDown={(event) => event.preventDefault()}
+      >
         {BOMB_BOARD_COPY.submit}
       </Button>
     </form>

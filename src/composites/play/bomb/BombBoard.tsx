@@ -9,6 +9,7 @@ import { BombTable } from '@/composites/play/bomb/BombTable'
 import type { BombBoardView, BombFace } from '@/composites/play/bomb/types'
 import { blastOf, useBombSounds } from '@/composites/play/bomb/useBombSounds'
 import { usePlainBoard } from '@/core/hooks/data/play/games/usePlainBoard'
+import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
 import { useServerNow } from '@/core/hooks/interaction/state/time/useServerNow'
 import { bombHeat } from '@/core/lib/play/bomb/table'
 import { BOMB_SETTINGS } from '@/declarations/play'
@@ -39,6 +40,7 @@ export const BombBoard = ({
 }: BombBoardProps) => {
   const board = usePlainBoard(sessionId, initial)
   const now = useServerNow(board.serverTime)
+  const isMobile = useIsMobileShell()
   const seats: BombFace[] = board.players.map((player) => {
     const face = faces.find((entry) => entry.accountId === player.accountId)
 
@@ -59,6 +61,9 @@ export const BombBoard = ({
 
   const isBlasting = board.blast !== null && now - blastOf(board) < BOMB_SETTINGS.blastFlashMs
   const isMyTurn = board.isMyTurn && countdown === 0
+  // Phone keyboard survives between turns
+  const isAlive = seats.some((seat) => seat.accountId === viewerId && !seat.isOut && !seat.hasLeft)
+  const hasField = isMyTurn || (isMobile && isAlive)
 
   return (
     <div className={BOMB_BOARD.board}>
@@ -93,13 +98,14 @@ export const BombBoard = ({
           maxLives={board.settings.maxLives}
         />
 
-        {isMyTurn && (
+        {hasField && (
           <BombInput
-            // Same key page or push
-            key={`${board.prompt}:${blastOf(board) || ''}`}
             sessionId={sessionId}
-            initial={board.draft}
-            refused={board.miss?.word ?? null}
+            isMine={isMyTurn}
+            // Same key page or push
+            turnKey={`${board.prompt}:${blastOf(board) || ''}`}
+            initial={isMyTurn ? board.draft : ''}
+            refused={isMyTurn ? (board.miss?.word ?? null) : null}
           />
         )}
       </div>
