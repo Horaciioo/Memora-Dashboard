@@ -70,11 +70,11 @@ export const BOMB_BOARD = {
   ...PLAY_HEARTS,
   // Live typing under player
   draft:
-    'max-w-36 truncate rounded-lg bg-[var(--play-chip)] px-2 py-0.5 text-sm font-extrabold tracking-wide text-[var(--play-ink)] uppercase',
+    'max-w-full wrap-anywhere rounded-lg bg-[var(--play-chip)] px-2 py-0.5 text-sm font-extrabold tracking-wide text-[var(--play-ink)] uppercase',
   draftMiss: 'text-[var(--color-danger)] line-through',
   // Last word a player got through
   lastWord:
-    'max-w-36 truncate rounded-lg bg-[var(--play-chip)] px-2 py-0.5 text-sm font-extrabold tracking-wide text-[var(--play-ink-soft)] uppercase',
+    'max-w-full wrap-anywhere rounded-lg bg-[var(--play-chip)] px-2 py-0.5 text-sm font-extrabold tracking-wide text-[var(--play-ink-soft)] uppercase',
   missReason: 'text-[0.7rem] font-bold text-[var(--color-danger)]',
   // Phone key under field
   form: 'flex w-full max-w-md flex-col items-stretch gap-2 sm:flex-row sm:items-center',
