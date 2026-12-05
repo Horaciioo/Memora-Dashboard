@@ -18,8 +18,4 @@ export const BACCALAUREAT_PACKS = {
     label: 'Twitch',
     categories: ['streamer', 'emote', 'videoGame', 'hobby', 'adjective', 'verb'],
   },
-  flash: {
-    label: 'Éclair',
-    categories: ['firstName', 'animal', 'city'],
-  },
 } as const satisfies Record<string, { label: string; categories: BaccalaureatCategoryKey[] }>

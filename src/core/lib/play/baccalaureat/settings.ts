@@ -39,8 +39,8 @@ export interface BaccalaureatGameSettings {
   // Stop called for first player done
   autoStop: boolean
   flash: boolean
-  // Host choices set aside
-  kept?: { categories: BaccalaureatCategory[]; roundSeconds: number }
+  // Host clock set aside
+  keptSeconds?: number
   // Points of a word written twice
   sharedRule: BaccalaureatSharingKey
 }
@@ -148,12 +148,11 @@ const readCategories = (
 /**
  * Body with pack in categories
  * @param {Record<string, unknown>} raw - Body
- * @param {boolean} isFlash - Flash mode asked
  * @return {Record<string, unknown>} - Body to read
  */
 
-const withPack = (raw: Record<string, unknown>, isFlash: boolean): Record<string, unknown> => {
-  const name = isFlash ? BACCALAUREAT_SETTINGS.flash.pack : raw.pack
+const withPack = (raw: Record<string, unknown>): Record<string, unknown> => {
+  const name = raw.pack
   if (typeof name !== 'string' || !Object.hasOwn(BACCALAUREAT_PACKS, name) || raw.categories)
     return raw
 
@@ -195,29 +194,27 @@ export const readBaccalaureatSettings = (
   // Flash mode
   const isPicked = raw.categories !== undefined || raw.customCategories !== undefined
   const flash = typeof raw.flash === 'boolean' ? raw.flash : isPicked ? false : current.flash
-  // Flash sets the host's choices aside
-  const source = !flash && current.flash && current.kept && !isPicked ? current.kept : current
-  const kept = flash
-    ? (current.kept ?? { categories: current.categories, roundSeconds: current.roundSeconds })
-    : undefined
+  // Flash only shortens the clock
+  const restored = !flash && current.flash && !isPicked ? current.keptSeconds : undefined
+  const keptSeconds = flash ? (current.keptSeconds ?? current.roundSeconds) : undefined
   const askedSeconds =
     raw.flash === true
       ? BACCALAUREAT_SETTINGS.flash.roundSeconds
       : readBodyInteger(raw, 'roundSeconds')
 
   const settings: BaccalaureatGameSettings = {
-    categories: readCategories(withPack(raw, raw.flash === true), source.categories),
+    categories: readCategories(withPack(raw), current.categories),
     letters,
     rounds,
     roundSeconds: clampToRange(
       askedSeconds,
-      source.roundSeconds,
+      restored ?? current.roundSeconds,
       BACCALAUREAT_SETTINGS.roundSeconds
     ),
     stop: typeof raw.stop === 'boolean' ? raw.stop : current.stop,
     autoStop: typeof raw.autoStop === 'boolean' ? raw.autoStop : current.autoStop,
     flash,
-    ...(kept && { kept }),
+    ...(keptSeconds && { keptSeconds }),
     sharedRule: isSharingKey(raw.sharedRule) ? raw.sharedRule : current.sharedRule,
   }
 
