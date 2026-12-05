@@ -119,17 +119,17 @@ const CandidateBody = ({
               ),
             },
             {
+              value: 'report',
+              label: CANDIDATE_COPY.tabBilan,
+              icon: 'note',
+              render: () => <CandidateBilanTab candidate={candidate} />,
+            },
+            {
               value: 'management',
               label: CANDIDATE_COPY.tabManagement,
               icon: 'settings',
               visible: canManageFile,
               render: () => <CandidateManagementTab candidate={candidate} record={record} />,
-            },
-            {
-              value: 'report',
-              label: CANDIDATE_COPY.tabBilan,
-              icon: 'note',
-              render: () => <CandidateBilanTab candidate={candidate} />,
             },
             {
               value: 'logs',

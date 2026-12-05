@@ -26,7 +26,7 @@ export const CANDIDATE_COPY = {
   anonymous: 'Candidat',
   tabOverview: 'Aperçu',
   tabBilan: 'Bilan',
-  tabManagement: 'Gestion',
+  tabManagement: 'Admin',
   tabExercises: 'Exercices',
   tabTimeline: 'Timeline',
   pinned: 'Commentaire épinglé',
