@@ -2,28 +2,32 @@
 
 import { useState } from 'react'
 
-import { Button } from '@/components/elements/actions/Button'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
+import { Section } from '@/components/structures/page/Section'
 import { useJuniorState } from '@/composites/academy/junior/JuniorFileContext'
-import { RESIGNABLE_PHASES } from '@/core/lib/academy/journey/parkour'
+import { AdminCell } from '@/composites/shared/AdminCell'
 import { PARKOUR_COPY } from '@/declarations/academy/parkour'
+import { MEMBER_ADMIN } from '@/declarations/ui/variants'
 
 /**
- * Records the resignation of the junior
- * @return {JSX.Element | null}
+ * Administration of the junior path
+ * @return {JSX.Element}
  */
 
-export const ResignButton = () => {
-  const { file, can, actions } = useJuniorState()
+export const ResignTab = () => {
+  const { actions } = useJuniorState()
   const [isAsking, setAsking] = useState(false)
 
-  if (!can.lead || !RESIGNABLE_PHASES.includes(file.junior.phase)) return null
-
   return (
-    <>
-      <Button variant="ghost" icon="close" onClick={() => setAsking(true)}>
-        {PARKOUR_COPY.resign}
-      </Button>
+    <Section title={PARKOUR_COPY.departureTitle} raised>
+      <div className={MEMBER_ADMIN.split}>
+        <AdminCell
+          variant="danger"
+          label={PARKOUR_COPY.resign}
+          note={PARKOUR_COPY.resignNote}
+          onClick={() => setAsking(true)}
+        />
+      </div>
       <ConfirmDialog
         open={isAsking}
         title={PARKOUR_COPY.resignTitle}
@@ -36,6 +40,6 @@ export const ResignButton = () => {
           setAsking(false)
         }}
       />
-    </>
+    </Section>
   )
 }

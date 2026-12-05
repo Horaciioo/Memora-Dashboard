@@ -1,7 +1,6 @@
 import 'server-only'
 
-import { readActivityWhere, recordEvent } from '@/core/services/system/activity/ActivityService'
-import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
+import { recordEvent } from '@/core/services/system/activity/ActivityService'
 import { fillPlayMessage, PLAY_GAMES, PLAY_GLOBAL_LABEL, PLAY_TARGET } from '@/declarations/play'
 import type { EventTypeName } from '@/utils/constants/organisation/events'
 import type { PlayGameName } from '@/utils/constants/games/play'
@@ -51,12 +50,3 @@ export const journalPlay = async (...inputs: PlayJournalInput[]): Promise<void> 
     )
   )
 }
-
-/**
- * Play lines of a member's journal
- * @param {string} accountId - Member
- * @return {Promise<ActivityEntry[]>} - Journal entries
- */
-
-export const readPlayActivity = (accountId: string): Promise<ActivityEntry[]> =>
-  readActivityWhere({ targetType: PLAY_TARGET, subjectId: accountId })

@@ -64,6 +64,7 @@
 @import './content/page-editor.css';
 @import './content/inline-edit.css';
 @import './content/accents.css';
+@import './content/dash.css';
 
 /* Tone classes */
 @source inline(

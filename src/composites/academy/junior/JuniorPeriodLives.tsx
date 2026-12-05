@@ -5,6 +5,7 @@ import type { CSSProperties } from 'react'
 
 import { JuniorLivesTally } from '@/composites/academy/junior/JuniorLivesTally'
 import { DotMark } from '@/components/elements/display/text/Dotted'
+import { RecordCard } from '@/components/structures/data/lists/RecordCard'
 import { Status } from '@/components/elements/display/Status'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { PRESENCE_OUTCOME_REGISTRY } from '@/declarations/academy/registries'
@@ -12,7 +13,7 @@ import { PIM_PERIOD_REGISTRY } from '@/declarations/academy/timeline'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
 import { LIVE_PLATFORM_REGISTRY } from '@/declarations/lives/registries'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
-import { ACCOMPANIED_LIVES, LIST_STYLES } from '@/declarations/ui/variants'
+import { ACCOMPANIED_LIVES, RECORD_CARDS } from '@/declarations/ui/variants'
 import type { PeriodLives } from '@/core/lib/academy/periods/livePeriods'
 import { cn } from '@/utils/classnames'
 import { formatDay, formatHourMark } from '@/utils/format/time/dates'
@@ -55,7 +56,7 @@ export const JuniorPeriodLives = ({ group }: { group: PeriodLives }) => {
           <p className={ACCOMPANIED_LIVES.empty}>{ACADEMY_COPY.livesEmpty}</p>
         ) : (
           <ul
-            className={LIST_STYLES.stack}
+            className={RECORD_CARDS.grid}
             style={{ '--reveal-step': `${ACADEMY_SETTINGS.revealStepMs}ms` } as CSSProperties}
           >
             {group.lives.map((live, index) => {
@@ -65,31 +66,34 @@ export const JuniorPeriodLives = ({ group }: { group: PeriodLives }) => {
               return (
                 <li
                   key={live.liveId}
-                  className={cn(LIST_STYLES.item, 'reveal-row')}
+                  className="reveal-row"
                   style={
                     {
                       '--reveal-index': Math.min(index, ACADEMY_SETTINGS.revealMaxSteps),
                     } as CSSProperties
                   }
                 >
-                  <Glyph className={ACCOMPANIED_LIVES.glyph} aria-hidden="true" />
-                  <span className={ACCOMPANIED_LIVES.body}>
-                    <span className={ACCOMPANIED_LIVES.creator}>{live.creator}</span>
-                    <span className={ACCOMPANIED_LIVES.title}>{live.title}</span>
-                  </span>
-                  <span className={ACCOMPANIED_LIVES.date}>
-                    {formatDay(live.startsAt)}
-                    {live.availableFrom && live.availableTo && (
+                  <RecordCard
+                    glyph={<Glyph className={RECORD_CARDS.glyph} aria-hidden="true" />}
+                    title={live.creator}
+                    meta={[
+                      live.title,
                       <>
-                        <DotMark />
-                        {ACADEMY_COPY.livesHours(
-                          formatHourMark(live.availableFrom),
-                          formatHourMark(live.availableTo)
+                        {formatDay(live.startsAt)}
+                        {live.availableFrom && live.availableTo && (
+                          <>
+                            <DotMark />
+                            {ACADEMY_COPY.livesHours(
+                              formatHourMark(live.availableFrom),
+                              formatHourMark(live.availableTo)
+                            )}
+                          </>
                         )}
-                      </>
-                    )}
-                  </span>
-                  <Status label={outcome.label} tone={outcome.tone} icon={outcome.icon} />
+                      </>,
+                    ]}
+                  >
+                    <Status label={outcome.label} tone={outcome.tone} icon={outcome.icon} />
+                  </RecordCard>
                 </li>
               )
             })}

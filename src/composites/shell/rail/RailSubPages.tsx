@@ -1,7 +1,7 @@
 'use client'
 
 import Link from '@/components/elements/navigation/AppLink'
-import { usePathname } from 'next/navigation'
+import { usePagePath } from '@/core/hooks/interaction/layout/usePagePath'
 import { useEffect, useState } from 'react'
 import {
   useRailSubPages,
@@ -20,7 +20,7 @@ interface ChainProps {
 }
 
 const Chain = ({ pages, depth, isRoot }: ChainProps) => {
-  const pathname = usePathname()
+  const pathname = usePagePath()
   const [isReady, setReady] = useState(false)
   const [page, ...rest] = pages
 

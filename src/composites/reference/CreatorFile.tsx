@@ -86,6 +86,7 @@ export const CreatorFile = ({
     </div>
     <div className={MEMBER_FILE.main}>
       <FileTabs
+        surface="creator"
         label={name}
         tabs={[
           {

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
+import { readModeratingNow } from '@/core/services/lives/team/ModeratingNowService'
 import { PageBanner } from '@/components/structures/page/banner/PageBanner'
 import { BreadcrumbLabel } from '@/components/tools/BreadcrumbLabel'
 import { JuniorFile } from '@/composites/academy/JuniorFile'
@@ -29,7 +30,6 @@ import { sessionTitle } from '@/utils/format/domains/academy'
 import { MentionMarks } from '@/composites/notifications/MentionMarks'
 import { juniorTargetId } from '@/declarations/notifications/targets'
 import { requireUser } from '@/core/wrappers/requireUser'
-import { GUIDE_PARAMS } from '@/declarations/academy/guides'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
@@ -64,19 +64,11 @@ export async function generateMetadata({
  * Individual follow-up file of one junior
  * @param {Object} context - Route context
  * @param {Promise<{ juniorId: string }>} context.params - Dynamic segments
- * @param {Promise<Record<string, string | string[] | undefined>>} context.searchParams - Query
  * @return {Promise<JSX.Element>} - Follow-up file
  */
 
-export default async function JuniorPage({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ juniorId: string }>
-  searchParams: Promise<Record<string, string | string[] | undefined>>
-}) {
-  const [{ juniorId }, query] = await Promise.all([params, searchParams])
-  const requestedTab = query[GUIDE_PARAMS.tab]
+export default async function JuniorPage({ params }: { params: Promise<{ juniorId: string }> }) {
+  const { juniorId } = await params
   const { session, access } = await requireUser()
 
   const canReadAny = access.can(Permissions.AcademyRead)
@@ -112,6 +104,7 @@ export default async function JuniorPage({
     activity,
     candidate,
     absences,
+    moderating,
   ] = await Promise.all([
     juniorFields(found.junior.sessionId),
     listJuniorSkills(juniorId, scope),
@@ -128,6 +121,7 @@ export default async function JuniorPage({
     access.can(Permissions.RecruitmentRead) ? juniorCandidate(juniorId) : Promise.resolve(null),
     // Own ones on Absences page
     isOwnFile ? Promise.resolve([]) : listJuniorAbsences(juniorId, scope),
+    readModeratingNow(found.junior.accountId),
   ])
 
   return (
@@ -154,6 +148,7 @@ export default async function JuniorPage({
           lives,
           courses,
           absences,
+          moderating,
           recruitment: candidate
             ? { path: ROUTES.recruitment(candidate.sessionId), name: candidate.sessionName }
             : null,
@@ -180,7 +175,6 @@ export default async function JuniorPage({
           validateReviews: access.can(Permissions.AcademyReviewValidate),
         }}
         activity={activity}
-        initialTab={typeof requestedTab === 'string' ? requestedTab : undefined}
       />
     </div>
   )

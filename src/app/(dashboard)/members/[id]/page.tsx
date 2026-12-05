@@ -1,3 +1,4 @@
+import { readModeratingNow } from '@/core/services/lives/team/ModeratingNowService'
 import type { Metadata } from 'next'
 import { forbidden, notFound } from 'next/navigation'
 import { PageHeader } from '@/components/structures/page/header/PageHeader'
@@ -19,7 +20,7 @@ import { readMemberParticipation } from '@/core/services/members/ParticipationSe
 import { readAdminState } from '@/core/services/members/admin'
 import { findCandidateFile } from '@/core/services/recruitment'
 import { readMemberActivity } from '@/core/services/system/activity/ActivityService'
-import { readPlayActivity, readPlayAdmin, readPlayPresence } from '@/core/services/play'
+import { readPlayAdmin, readPlayPresence } from '@/core/services/play'
 import { PLAY_TARGET } from '@/declarations/play'
 import { requirePermission } from '@/core/wrappers/requireUser'
 import { MEMBER_COPY } from '@/declarations/members/copy'
@@ -120,9 +121,9 @@ export default async function MemberPage({ params }: { params: Promise<{ id: str
     moderation,
     adminState,
     playPresence,
-    playActivity,
     playAdmin,
     participations,
+    moderating,
   ] = await Promise.all([
     memberFields(access.isAdmin),
     canReadLogs ? readMemberActivity(id, undefined, [PLAY_TARGET]) : Promise.resolve([]),
@@ -139,9 +140,9 @@ export default async function MemberPage({ params }: { params: Promise<{ id: str
     canReadModeration ? readMemberModeration(id) : Promise.resolve(undefined),
     canLead ? readAdminState(id) : Promise.resolve(null),
     readPlayPresence(id),
-    canReadLogs ? readPlayActivity(id) : Promise.resolve([]),
     canLead && access.can(Permissions.PlayManage) ? readPlayAdmin(id) : Promise.resolve(null),
     readMemberParticipation(id, access),
+    readModeratingNow(id),
   ])
 
   // Sensitive values stay server side
@@ -176,7 +177,7 @@ export default async function MemberPage({ params }: { params: Promise<{ id: str
         canDelete={access.can(Permissions.MemberDelete)}
         participations={participations}
         playPresence={playPresence}
-        playActivity={playActivity}
+        moderating={moderating}
         playAdmin={playAdmin}
       />
     </div>

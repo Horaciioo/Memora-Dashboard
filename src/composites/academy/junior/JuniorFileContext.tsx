@@ -1,6 +1,8 @@
 'use client'
 
+import { useRoutedTab } from '@/core/hooks/interaction/layout/useRoutedTab'
 import { createContext, useContext, useState } from 'react'
+import type { ModeratingNowView } from '@/types/live/moderation'
 import type { ReactNode } from 'react'
 
 import { useComments, type CommentsState } from '@/core/hooks/data/work/useComments'
@@ -80,6 +82,7 @@ export interface JuniorSurroundings {
   lives: JuniorLiveView[]
   courses: CourseCard[]
   absences: JuniorAbsenceView[]
+  moderating: ModeratingNowView | null
   // Recruitment session the junior came from
   recruitment: { path: string; name: string } | null
 }
@@ -163,7 +166,6 @@ export interface JuniorFileProviderProps {
   surroundings: JuniorSurroundings
   fields: JuniorFields
   can: JuniorRights
-  initialTab?: string
   children: ReactNode
 }
 
@@ -173,7 +175,6 @@ export interface JuniorFileProviderProps {
  * @param {JuniorSurroundings} surroundings - Promotion
  * @param {JuniorFields} fields - Declarations of the forms
  * @param {JuniorRights} can - What the viewer may do
- * @param {string} [initialTab] - Tab a walkthrough opens on
  * @param {ReactNode} children - Tabs & drawers
  * @return {JSX.Element}
  */
@@ -183,7 +184,6 @@ export const JuniorFileProvider = ({
   surroundings,
   fields,
   can,
-  initialTab,
   children,
 }: JuniorFileProviderProps) => {
   const file = useJuniorFile(rows.junior, rows.skills, rows.notes, rows.objectives, rows.reviews)
@@ -194,7 +194,7 @@ export const JuniorFileProvider = ({
   )
   const actions = useJuniorActions(rows.junior.id)
   const promotion = usePromotionActions(rows.junior.sessionId)
-  const [tab, setTab] = useState(initialTab ?? FSI_TABS.informations)
+  const { tab = FSI_TABS.informations, setTab } = useRoutedTab('junior')
   const [dialog, setDialog] = useState<JuniorDialog>(null)
   const [flow, setFlow] = useState<JuniorFlow>(null)
   const [editingNote, setEditingNote] = useState<JuniorNoteView | null>(null)

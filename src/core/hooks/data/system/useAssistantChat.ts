@@ -1,5 +1,6 @@
 'use client'
 
+import { openTab } from '@/core/lib/navigation/tabPath'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
@@ -110,7 +111,7 @@ const failureOf = (error: unknown): string =>
 export const useAssistantChat = (onNavigate: (href: string) => void): AssistantChat => {
   const router = useRouter()
   const pathname = usePathname()
-  const tab = useSearchParams().get('tab') ?? ''
+  const tab = openTab(pathname, useSearchParams())
   const element = useAssistantDock((state) => state.focus?.element ?? null)
   const handoff = useNexusHandoff()
   const { memory, remember, tick, forget } = useAssistantStore()

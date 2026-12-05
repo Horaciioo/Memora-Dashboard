@@ -6,35 +6,35 @@ import { createPortal } from 'react-dom'
 import { useBannerHost } from '@/core/hooks/interaction/layout/useBannerHost'
 import { PAGE_TABS_HOST_ID } from '@/declarations/ui/decor/banners/hosts'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
-import { CANDIDATE_RAIL } from '@/declarations/ui/variants'
+import { FILE_RAIL } from '@/declarations/ui/variants'
 
-export interface CandidateBackProps {
+export interface FileBackProps {
   label: string
   href: string
 }
 
 /**
  * Way back
- * @param {CandidateBackProps} props - Label & target
+ * @param {FileBackProps} props - Label & target
  * @return {JSX.Element}
  */
 
-export const CandidateBack = ({ label, href }: CandidateBackProps) => {
+export const FileBack = ({ label, href }: FileBackProps) => {
   const router = useRouter()
   const host = useBannerHost(PAGE_TABS_HOST_ID)
   const Arrow = ICONS.back
 
-  const button = (className: string) => (
-    <button type="button" onClick={() => router.push(href)} className={className}>
+  const button = (className: string, labelClass?: string) => (
+    <button type="button" title={label} onClick={() => router.push(href)} className={className}>
       <Arrow className="size-4" aria-hidden="true" />
-      {label}
+      <span className={labelClass}>{label}</span>
     </button>
   )
 
   return (
     <>
-      {button(CANDIDATE_RAIL.backInline)}
-      {host && createPortal(button(CANDIDATE_RAIL.back), host)}
+      {button(FILE_RAIL.backInline)}
+      {host && createPortal(button(FILE_RAIL.back, FILE_RAIL.backLabel), host)}
     </>
   )
 }

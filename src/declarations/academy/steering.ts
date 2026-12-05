@@ -1,6 +1,5 @@
 import type { SteerKey } from '@/core/lib/academy/journey/steering'
 import { PARKOUR_COPY } from '@/declarations/academy/parkour'
-import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
  * Steering & admin copy
@@ -9,8 +8,6 @@ import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 export const STEERING_COPY = {
   tab: 'Admin',
-  title: 'Piloter la promotion',
-  lead: 'Ces gestes agissent sur toute la promotion. Les Juniors destitués, démissionnaires ou officialisés ne bougent jamais.',
   placed: 'Timeline mise à jour',
   placeHere: 'Placer ici',
   dropHere: 'Déposer ici',
@@ -21,6 +18,10 @@ export const STEERING_COPY = {
   placeNotAllowed: 'Cette étape ne se choisit pas à la main.',
   notRunning: 'La PIM n’est pas lancée.',
   confirm: 'Confirmer',
+  sectionState: 'État de la promotion',
+  sectionParkour: 'Parcours',
+  sectionFollow: 'Suivi',
+  sessionId: 'ID de la session',
   moves: (count: number) => `${count} ${count > 1 ? 'Juniors passent' : 'Junior passe'}`,
   waits: (count: number) =>
     `${count} ${count > 1 ? 'Juniors restent' : 'Junior reste'} en attente de la période précédente`,
@@ -47,9 +48,8 @@ export const STEERING_COPY = {
 
 export interface SteeringCard {
   key: SteerKey
-  icon: IconName
   title: string
-  lead: string
+  note: string
   button: string
   confirm: string
   // Line counting who it concerns
@@ -66,9 +66,8 @@ export interface SteeringCard {
 export const STEERING_CARDS: SteeringCard[] = [
   {
     key: 'secondPeriod',
-    icon: 'climb',
     title: 'Passage forcé à la Période 2',
-    lead: 'Ouvre la Période 2 pour la promotion sans attendre les autres. Seuls les Juniors dont le passage est accordé avancent.',
+    note: 'Sans attendre les passages restants',
     button: 'Forcer la Période 2',
     confirm: 'La Période 2 s’ouvre pour tous ceux dont le passage est accordé.',
     tally: STEERING_COPY.moves,
@@ -76,9 +75,8 @@ export const STEERING_CARDS: SteeringCard[] = [
   },
   {
     key: 'reviewOne',
-    icon: 'sheet',
     title: 'Bilans de Période 1 pour tous',
-    lead: 'Met chaque Junior de la Période 1 en attente de son bilan et prévient son Référent.',
+    note: 'Chaque Référent est prévenu',
     button: 'Lancer les bilans de Période 1',
     confirm: 'Tous les Juniors de la Période 1 passent en bilan.',
     tally: STEERING_COPY.moves,
@@ -86,9 +84,8 @@ export const STEERING_CARDS: SteeringCard[] = [
   },
   {
     key: 'reviewTwo',
-    icon: 'sheet',
     title: 'Bilans de Période 2 pour tous',
-    lead: 'Met chaque Junior de la Période 2 en attente de son bilan. La Période 1 doit déjà être validée.',
+    note: 'Après validation de la Période 1',
     button: 'Lancer les bilans de Période 2',
     confirm: 'Tous les Juniors de la Période 2 passent en bilan.',
     tally: STEERING_COPY.moves,
@@ -96,9 +93,8 @@ export const STEERING_CARDS: SteeringCard[] = [
   },
   {
     key: 'remind',
-    icon: 'bell',
     title: 'Relancer les Référents',
-    lead: 'Rappelle à chaque Référent les bilans qu’il doit encore déposer.',
+    note: 'Pour les bilans à déposer',
     button: 'Relancer',
     confirm: 'Chaque Référent concerné reçoit un rappel.',
     tally: STEERING_COPY.toRemind,
@@ -106,12 +102,31 @@ export const STEERING_CARDS: SteeringCard[] = [
   },
   {
     key: 'recount',
-    icon: 'refresh',
     title: 'Recompter les lives',
-    lead: 'Recalcule la période de chaque Junior à partir de ses lives, si un compte semble resté en arrière.',
+    note: 'Si un compte est resté en arrière',
     button: 'Recompter',
     confirm: 'Les Juniors ayant atteint leur seuil passent en bilan.',
     tally: STEERING_COPY.toRecount,
     done: () => STEERING_COPY.recounted,
   },
 ]
+
+/**
+ * Cards of each section
+ * @type {{ title: string, keys: SteerKey[] }[]}
+ */
+
+export const STEERING_SECTIONS: { title: string; keys: SteerKey[] }[] = [
+  { title: STEERING_COPY.sectionParkour, keys: ['secondPeriod', 'reviewOne', 'reviewTwo'] },
+  { title: STEERING_COPY.sectionFollow, keys: ['remind', 'recount'] },
+]
+
+/**
+ * Promotion state lines
+ * @type {Record<string, readonly [string, string, string]>}
+ */
+
+export const STEERING_STATE_COPY = {
+  running: ['La PIM est ', 'lancée', '.'],
+  stopped: ['La PIM n’est ', 'pas lancée', '.'],
+} as const

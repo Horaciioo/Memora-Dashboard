@@ -41,6 +41,8 @@ export interface EditableDetailGridProps {
   paired?: boolean
   // Three properties on one line
   inline?: boolean
+  // Four columns from lg
+  row?: boolean
   onCommit: (name: string, value: FieldValue) => Promise<boolean>
 }
 
@@ -66,6 +68,7 @@ const STAY_OPEN_KINDS = ['multiselect', 'tags']
  * @param {boolean} [stacked] - One column layout
  * @param {boolean} [paired] - Two columns on a phone
  * @param {boolean} [inline] - Three columns from md
+ * @param {boolean} [row] - Four columns from lg
  * @param {(name: string, value: FieldValue) => Promise<boolean>} onCommit - Persists one field
  * @return {JSX.Element}
  */
@@ -78,6 +81,7 @@ export const EditableDetailGrid = ({
   stacked,
   paired,
   inline,
+  row,
   onCommit,
 }: EditableDetailGridProps) => {
   const [editing, setEditing] = useState<string | null>(null)
@@ -156,15 +160,19 @@ export const EditableDetailGrid = ({
           ? DETAIL_BLOCK.stackPaired
           : stacked
             ? DETAIL_BLOCK.stack
-            : inline
-              ? DETAIL_BLOCK.gridInline
-              : DETAIL_BLOCK.grid
+            : row
+              ? DETAIL_BLOCK.gridRow
+              : inline
+                ? DETAIL_BLOCK.gridInline
+                : DETAIL_BLOCK.grid
       }
     >
       {entries.map(({ label, field, display, wide }) => {
         const entryClass =
           wide || (field && WIDE_KINDS.includes(field.kind))
-            ? DETAIL_BLOCK.entryWide
+            ? row
+              ? DETAIL_BLOCK.entryRowWide
+              : DETAIL_BLOCK.entryWide
             : DETAIL_BLOCK.entry
 
         // Static entry never leaves read view

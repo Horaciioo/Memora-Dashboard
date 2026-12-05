@@ -4,7 +4,7 @@ import { useSearchParams } from 'next/navigation'
 import { ANNOUNCEMENT_PARAM } from '@/declarations/work/announcements'
 import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import Link from '@/components/elements/navigation/AppLink'
-import { ActivityPanel } from '@/components/structures/data/timelines/ActivityPanel'
+import { HistoryLog } from '@/components/structures/page/file/HistoryLog'
 import { FileHead } from '@/components/structures/page/file/FileHead'
 import { FileTabs } from '@/components/structures/page/file/FileTabs'
 import { CalendarTab } from '@/composites/recruitment/file/tabs/CalendarTab'
@@ -18,7 +18,6 @@ import { RecruitmentFileProvider } from '@/composites/recruitment/file/Recruitme
 import { ResultsTab } from '@/composites/recruitment/file/tabs/ResultsTab'
 import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
 import { hasInterviewToday, myInterviews } from '@/core/lib/recruitment/interviews/mySchedule'
-import { CANDIDATE_TAB_PARAM } from '@/declarations/recruitment/candidateCopy'
 import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import { ROUTES } from '@/declarations/navigation'
 import { SESSION_FILE_COPY } from '@/declarations/ui/copy'
@@ -56,7 +55,6 @@ export const RecruitmentFile = ({
   const { summary } = detail
   const params = useSearchParams()
   const isFocused = params.has(ANNOUNCEMENT_PARAM)
-  const requested = params.get(CANDIDATE_TAB_PARAM)
   const mine = [
     ...myInterviews(detail.candidates, can.viewerId, 'recruiters'),
     ...myInterviews(detail.candidates, can.viewerId, 'observers'),
@@ -82,8 +80,9 @@ export const RecruitmentFile = ({
         />
 
         <FileTabs
+          surface="recruitment"
           label={RECRUITMENT_COPY.title}
-          initial={requested ?? (isFocused ? 'calendar' : hasToday ? 'me' : undefined)}
+          initial={isFocused ? 'calendar' : hasToday ? 'me' : undefined}
           tabs={[
             {
               value: 'me',
@@ -134,7 +133,13 @@ export const RecruitmentFile = ({
               label: SESSION_FILE_COPY.tabLogs,
               icon: 'history',
               visible: can.readLogs,
-              render: () => <ActivityPanel entries={activity} />,
+              render: () => (
+                <HistoryLog
+                  entries={activity}
+                  emptyTitle={SESSION_FILE_COPY.logsEmptyTitle}
+                  emptyDescription={SESSION_FILE_COPY.logsEmptyDescription}
+                />
+              ),
             },
           ]}
         />

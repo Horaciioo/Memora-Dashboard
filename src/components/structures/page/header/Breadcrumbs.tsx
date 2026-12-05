@@ -1,7 +1,7 @@
 'use client'
 
 import Link from '@/components/elements/navigation/AppLink'
-import { usePathname } from 'next/navigation'
+import { usePagePath } from '@/core/hooks/interaction/layout/usePagePath'
 import { useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { MobileCrumbs } from '@/components/structures/page/header/MobileCrumbs'
@@ -27,7 +27,7 @@ const subscribeNothing = () => () => {}
  */
 
 export const Breadcrumbs = ({ current }: BreadcrumbsProps) => {
-  const pathname = usePathname()
+  const pathname = usePagePath()
   const overrides = useBreadcrumbOverrides()
   // Phone top bar carries trail
   const host = useSyncExternalStore(

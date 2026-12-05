@@ -1,7 +1,7 @@
 'use client'
 
 import Link from '@/components/elements/navigation/AppLink'
-import { ActivityPanel } from '@/components/structures/data/timelines/ActivityPanel'
+import { HistoryLog } from '@/components/structures/page/file/HistoryLog'
 import { FileHead } from '@/components/structures/page/file/FileHead'
 import { FileTabs } from '@/components/structures/page/file/FileTabs'
 import { LaunchPimButton } from '@/composites/academy/LaunchPimButton'
@@ -13,7 +13,6 @@ import { GlossaryTab } from '@/composites/academy/session/GlossaryTab'
 import { JuniorsTab } from '@/composites/academy/session/JuniorsTab'
 import { PresencesTab } from '@/composites/academy/session/PresencesTab'
 import { OverviewTab } from '@/composites/academy/session/OverviewTab'
-import { TimelineTab } from '@/composites/academy/session/TimelineTab'
 import { SessionDrawers } from '@/composites/academy/session/SessionDrawers'
 import {
   SessionFileProvider,
@@ -32,7 +31,7 @@ import { SESSION_FILE_COPY } from '@/declarations/ui/copy'
 import { ICONS, isIconName } from '@/declarations/ui/glyphs/icons'
 import { accentVars } from '@/declarations/ui/theme/accents'
 import { FILE_HEAD } from '@/declarations/ui/variants'
-import type { PeriodView, PresenceTally } from '@/types/training/parkour'
+import type { PeriodView, PresenceTally, SessionAbsenceView } from '@/types/training/parkour'
 import type { SessionDetail } from '@/types/training/academy'
 import type { CommentView } from '@/types/content/comments'
 import { AcademySessionStatuses } from '@/utils/constants/training/academy'
@@ -87,6 +86,7 @@ const SessionBody = ({ activity }: { activity: ActivityEntry[] }) => {
       />
 
       <FileTabs
+        surface="session"
         label={ACADEMY_COPY.title}
         tabs={[
           {
@@ -94,12 +94,6 @@ const SessionBody = ({ activity }: { activity: ActivityEntry[] }) => {
             label: SESSION_FILE_COPY.tabOverview,
             icon: 'sheet',
             render: () => <OverviewTab />,
-          },
-          {
-            value: 'timeline',
-            label: ACADEMY_COPY.tabTimeline,
-            icon: 'clock',
-            render: () => <TimelineTab />,
           },
           {
             value: 'juniors',
@@ -137,7 +131,13 @@ const SessionBody = ({ activity }: { activity: ActivityEntry[] }) => {
             label: SESSION_FILE_COPY.tabLogs,
             icon: 'history',
             visible: can.readLogs,
-            render: () => <ActivityPanel entries={activity} />,
+            render: () => (
+              <HistoryLog
+                entries={activity}
+                emptyTitle={SESSION_FILE_COPY.logsEmptyTitle}
+                emptyDescription={SESSION_FILE_COPY.logsEmptyDescription}
+              />
+            ),
           },
         ]}
       />
@@ -164,6 +164,7 @@ export interface SessionPanelProps {
   calendar: SessionCalendar
   periods: PeriodView[]
   presences: PresenceTally[]
+  absences: SessionAbsenceView[]
   comments: CommentView[]
   hasCandidates: boolean
   activity: ActivityEntry[]
@@ -177,6 +178,7 @@ export interface SessionPanelProps {
  * @param {SessionCalendar} calendar - Calendar window
  * @param {PeriodView[]} periods - Dated periods of the promotion
  * @param {PresenceTally[]} presences - Answers of each junior
+ * @param {SessionAbsenceView[]} absences - Declared absences
  * @param {CommentView[]} comments - Remarks left on the promotion
  * @param {boolean} hasCandidates - Moderator still to take in
  * @param {ActivityEntry[]} activity - Journal entries
@@ -190,6 +192,7 @@ export const SessionPanel = ({
   calendar,
   periods,
   presences,
+  absences,
   comments,
   hasCandidates,
   activity,
@@ -201,6 +204,7 @@ export const SessionPanel = ({
     calendar={calendar}
     periods={periods}
     presences={presences}
+    absences={absences}
     comments={comments}
     hasCandidates={hasCandidates}
   >

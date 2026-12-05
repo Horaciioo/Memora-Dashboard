@@ -1,5 +1,6 @@
 'use client'
 
+import { pagePath } from '@/core/lib/navigation/tabPath'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
 
@@ -105,7 +106,7 @@ export const RecapGuideHost = () => {
 
     // Record box when page shows it
     const find = (): Element | null =>
-      window.location.pathname === pathOf(href) ? locateBox(key, label) : null
+      pagePath(window.location.pathname) === pagePath(pathOf(href)) ? locateBox(key, label) : null
 
     const follow = () => {
       if (target) setBox(toBox(target.getBoundingClientRect()))
@@ -115,7 +116,7 @@ export const RecapGuideHost = () => {
     const look = () => {
       // Opening page is whole stop
       if (isGoOnly) {
-        if (window.location.pathname === pathOf(href)) {
+        if (pagePath(window.location.pathname) === pagePath(pathOf(href))) {
           arrive()
           settling = window.setTimeout(() => end('handled'), GO_ONLY_MS)
         } else {

@@ -23,7 +23,7 @@ export const JuniorTimeline = () => {
   return (
     <div {...{ [BEACON_ATTRIBUTE]: GUIDE_BEACONS.fsiTimeline }}>
       <PeriodTimeline
-        label={ACADEMY_COPY.timelineTab}
+        label={ACADEMY_COPY.tabTimeline}
         groups={toPeriodGroups(
           timeline.steps,
           (step) => ({

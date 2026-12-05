@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
 import { Status } from '@/components/elements/display/Status'
-import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
+import { ActivateAccountsDialog } from '@/composites/onboarding/ActivateAccountsDialog'
 import { ACCOUNT_ACTIVATION_COPY } from '@/declarations/onboarding/copy'
 import { INTEGRATION_STEP_STYLES } from '@/declarations/ui/variants'
 import type { AccountActivationView } from '@/types/organisation/recruitment'
@@ -64,17 +64,11 @@ export const AccountActivationStep = ({
         </div>
       )}
 
-      <ConfirmDialog
+      <ActivateAccountsDialog
         open={isAsking}
-        title={ACCOUNT_ACTIVATION_COPY.confirmTitle}
-        description={ACCOUNT_ACTIVATION_COPY.confirmDescription}
-        confirmLabel={ACCOUNT_ACTIVATION_COPY.action}
-        pending={isSaving}
-        onConfirm={() => {
-          void onActivate()
-          setAsking(false)
-        }}
-        onCancel={() => setAsking(false)}
+        isSaving={isSaving}
+        onActivate={onActivate}
+        onClose={() => setAsking(false)}
       />
     </div>
   )

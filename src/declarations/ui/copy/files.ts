@@ -5,7 +5,8 @@
 
 export const SESSION_FILE_COPY = {
   tabOverview: 'Aperçu',
-  tabLogs: 'Logs',
+  tabLogs: 'Historique',
+  historyClose: 'Fermer l’historique',
   informations: 'Informations',
   team: 'Équipe',
   id: 'ID de session',

@@ -48,7 +48,6 @@ export const toPeriodGroups = <T extends { period: PimPeriodName; state: Milesto
       icon: option.icon,
       tone: option.tone,
       state: group.state,
-      done: group.done,
       items: group.items.map(toItem),
     }
   })

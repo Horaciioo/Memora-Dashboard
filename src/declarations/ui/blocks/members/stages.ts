@@ -8,6 +8,9 @@ export const STAGE_LIST = {
   // Thread running between two bare glyphs
   stageRail: 'absolute top-9 bottom-1 left-3 w-px -translate-x-1/2 bg-[var(--color-border-strong)]',
   stageRailDone: 'bg-[var(--color-success)]/50',
+  stageRailDashed:
+    'w-0 border-l-2 border-dashed border-[var(--color-border-strong)] bg-transparent',
+  stageRailDashedDone: 'dash-done',
   stageChip:
     'z-10 mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center text-[var(--color-info)]',
   stageChipDone:

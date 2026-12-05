@@ -53,6 +53,20 @@ export const TABS_PLAY = {
 } as const
 
 /**
+ * Underlined strip of a panel
+ * @type {Record<string, string>}
+ */
+
+export const TABS_UNDERLINE = {
+  ...TABS_STYLES,
+  list: 'relative flex w-full gap-5 overflow-x-auto border-b border-[var(--color-border)]',
+  tab: 'relative z-10 min-h-11 shrink-0 py-2.5 text-sm font-medium text-[var(--color-ink-subtle)] transition-colors hover:text-[var(--color-ink)] md:min-h-0',
+  active: 'font-semibold text-[var(--color-ink)]',
+  indicator:
+    'tab-indicator pointer-events-none absolute bottom-0 left-0 h-0.5 bg-[var(--color-ink)]',
+} as const
+
+/**
  * Corner ribbon styles
  * @type {Record<string, string>}
  */

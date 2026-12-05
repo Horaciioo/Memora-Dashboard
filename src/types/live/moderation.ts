@@ -99,3 +99,15 @@ export interface MemberModerationView {
   windowLives: number
   lives: MemberLiveSummary[]
 }
+
+/**
+ * Live being moderated
+ * @typedef {Object} ModeratingNowView
+ * @property {string} title - Live title
+ * @property {LivePlatformName} platform - Broadcasting platform
+ */
+
+export interface ModeratingNowView {
+  title: string
+  platform: LivePlatformName
+}

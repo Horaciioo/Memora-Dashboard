@@ -1,6 +1,6 @@
 'use client'
 
-import { usePathname } from 'next/navigation'
+import { usePagePath } from '@/core/hooks/interaction/layout/usePagePath'
 import { useBreadcrumbLabel } from '@/managers/front-end'
 
 export interface BreadcrumbLabelProps {
@@ -14,7 +14,7 @@ export interface BreadcrumbLabelProps {
  */
 
 export const BreadcrumbLabel = ({ label }: BreadcrumbLabelProps) => {
-  useBreadcrumbLabel(usePathname(), label)
+  useBreadcrumbLabel(usePagePath(), label)
 
   return null
 }

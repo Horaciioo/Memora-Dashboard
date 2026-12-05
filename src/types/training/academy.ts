@@ -259,7 +259,6 @@ export interface JuniorObjectiveView {
  * @property {string} id - Review identifier
  * @property {AcademyStageName} stage - Phase this check-in belongs to
  * @property {string} heldAt - ISO date
- * @property {number | null} durationMinutes - How long the call lasted
  * @property {string | null} authorName - Who held it
  * @property {string | null} authorAvatar - Portrait of who wrote it
  * @property {string | null} feeling - Overall feeling
@@ -276,7 +275,6 @@ export interface AcademyReviewView {
   id: string
   stage: AcademyStageName
   heldAt: string
-  durationMinutes: number | null
   authorName: string | null
   authorAvatar: string | null
   feeling: string | null

@@ -1,13 +1,14 @@
 import { useRouter } from 'next/navigation'
 
 import { FileTabs } from '@/components/structures/page/file/FileTabs'
+import { MemberModerationView } from '@/composites/lives/MemberModerationView'
 import { MemberAccessPanel } from '@/composites/members/MemberAccessPanel'
 import { MemberJourney } from '@/composites/members/MemberJourney'
 import { MemberOverview } from '@/composites/members/MemberOverview'
 import { AbsencesTab } from '@/composites/members/file/tabs/AbsencesTab'
 import { AdminTab } from '@/composites/members/file/tabs/AdminTab'
 import { IdentityTab } from '@/composites/members/file/tabs/IdentityTab'
-import { LogsTab } from '@/composites/members/file/tabs/LogsTab'
+import { HistoryLog } from '@/components/structures/page/file/HistoryLog'
 import { NotesTab } from '@/composites/members/file/tabs/NotesTab'
 import { SocialsTab } from '@/composites/members/file/tabs/SocialsTab'
 import type { MemberFileState } from '@/composites/members/file/hooks/useMemberFileState'
@@ -45,7 +46,7 @@ export const MemberFileTabList = ({ state }: { state: MemberFileState }) => {
             <MemberOverview
               member={{ id: summary.id, name: summary.displayName, avatarUrl: summary.avatarUrl }}
               canManageSeats={adminState !== null}
-              absences={file.absences}
+              moderating={state.moderating}
               participations={state.participations}
               functions={summary.functions.map((fn) => fn.label)}
               playPresence={state.playPresence}
@@ -146,6 +147,21 @@ export const MemberFileTabList = ({ state }: { state: MemberFileState }) => {
           ),
         },
         {
+          value: 'moderation',
+          label: MEMBER_COPY.tabModeration,
+          icon: 'shield',
+          visible: moderation !== undefined,
+          render: () =>
+            moderation !== undefined && (
+              <MemberModerationView
+                view={moderation}
+                canOpenReports={state.canOpenReports}
+                canDelete={state.canDeleteLives}
+                accountId={summary.id}
+              />
+            ),
+        },
+        {
           value: 'admin',
           label: MEMBER_ADMIN_COPY.tab,
           icon: 'alert',
@@ -181,18 +197,12 @@ export const MemberFileTabList = ({ state }: { state: MemberFileState }) => {
           value: 'logs',
           label: MEMBER_COPY.tabLogs,
           icon: 'history',
-          visible: state.canReadLogs || moderation !== undefined,
+          visible: state.canReadLogs,
           render: () => (
-            <LogsTab
-              view={state.logView}
-              onViewChange={state.setLogView}
-              accountId={summary.id}
-              activity={state.activity}
-              playActivity={state.playActivity}
-              moderation={moderation}
-              canReadLogs={state.canReadLogs}
-              canOpenReports={state.canOpenReports}
-              canDeleteLives={state.canDeleteLives}
+            <HistoryLog
+              entries={state.activity}
+              emptyTitle={MEMBER_COPY.logsEmptyTitle}
+              emptyDescription={MEMBER_COPY.logsEmptyDescription}
             />
           ),
         },

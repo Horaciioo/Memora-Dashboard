@@ -2,10 +2,9 @@
 
 import { Button } from '@/components/elements/actions/Button'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
-import { AddRow } from '@/components/structures/inline/AddRow'
 import { Section } from '@/components/structures/page/Section'
 import { useJuniorState } from '@/composites/academy/junior/JuniorFileContext'
-import { ReviewCard } from '@/composites/academy/review/ReviewCard'
+import { ReviewDesk } from '@/composites/academy/review/ReviewDesk'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { GUIDE_BEACONS } from '@/declarations/academy/guides'
 import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
@@ -49,16 +48,7 @@ export const ReviewsTab = () => {
             }
           />
         ) : (
-          <div className="flex flex-col gap-4">
-            {file.reviews.map((review) => (
-              <ReviewCard key={review.id} review={review} />
-            ))}
-            <AddRow
-              label={ACADEMY_COPY.reviewAdd}
-              disabled={!can.writeReviews}
-              onClick={() => reviewForm()}
-            />
-          </div>
+          <ReviewDesk />
         )}
       </Section>
     </div>

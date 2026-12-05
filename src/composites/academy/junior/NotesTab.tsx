@@ -12,7 +12,7 @@ import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { GUIDE_BEACONS } from '@/declarations/academy/guides'
 import { ACADEMY_STAGE_REGISTRY, NOTE_KIND_REGISTRY } from '@/declarations/academy/registries'
 import { BEACON_ATTRIBUTE } from '@/declarations/ui/decor/beacons'
-import { MEMBER_FILE } from '@/declarations/ui/blocks'
+import { REVIEW_DESK } from '@/declarations/ui/variants'
 import { cn } from '@/utils/classnames'
 import { formatDayTime } from '@/utils/format/time/dates'
 
@@ -56,40 +56,38 @@ export const NotesTab = () => {
             }
           />
         ) : (
-          <div className="flex flex-col gap-4">
-            {file.notes.map((note) => {
-              const kind = NOTE_KIND_REGISTRY.get(note.kind)
+          <div className="flex flex-col gap-3">
+            <div className={REVIEW_DESK.notes}>
+              {file.notes.map((note) => {
+                const kind = NOTE_KIND_REGISTRY.get(note.kind)
 
-              return (
-                <article
-                  key={note.id}
-                  className={cn(
-                    MEMBER_FILE.note,
-                    can.writeNotes &&
-                      'cursor-pointer transition-shadow hover:shadow-[var(--shadow-md)]'
-                  )}
-                  {...gestures({
-                    canEdit: can.writeNotes,
-                    label: kind.label,
-                    onEdit: () => noteForm(note),
-                    onRemove: () => setPendingNote(note),
-                  })}
-                >
-                  <header className="flex flex-wrap items-center gap-2">
-                    <Status label={kind.label} accent={kind.accent} />
-                    <span className="text-xs text-[var(--color-ink-subtle)]">
-                      <Byline
-                        name={note.authorName}
-                        avatar={note.authorAvatar}
-                        items={[ACADEMY_STAGE_REGISTRY.label(note.stage)]}
-                        date={formatDayTime(note.createdAt)}
-                      />
-                    </span>
-                  </header>
-                  <p className="text-sm whitespace-pre-wrap">{note.body}</p>
-                </article>
-              )
-            })}
+                return (
+                  <article
+                    key={note.id}
+                    className={cn(REVIEW_DESK.note, can.writeNotes && REVIEW_DESK.noteEditable)}
+                    {...gestures({
+                      canEdit: can.writeNotes,
+                      label: kind.label,
+                      onEdit: () => noteForm(note),
+                      onRemove: () => setPendingNote(note),
+                    })}
+                  >
+                    <header className="flex flex-wrap items-center gap-2">
+                      <Status label={kind.label} accent={kind.accent} />
+                      <span className="text-xs text-[var(--color-ink-subtle)]">
+                        <Byline
+                          name={note.authorName}
+                          avatar={note.authorAvatar}
+                          items={[ACADEMY_STAGE_REGISTRY.label(note.stage)]}
+                          date={formatDayTime(note.createdAt)}
+                        />
+                      </span>
+                    </header>
+                    <p className="text-sm whitespace-pre-wrap">{note.body}</p>
+                  </article>
+                )
+              })}
+            </div>
             <AddRow
               label={ACADEMY_COPY.noteAdd}
               disabled={!can.writeNotes}

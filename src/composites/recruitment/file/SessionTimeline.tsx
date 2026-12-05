@@ -1,7 +1,7 @@
 'use client'
 
-import { ScrollCard } from '@/components/structures/data/ScrollCard'
 import { Timeline, type TimelineItem } from '@/components/structures/data/timelines/Timeline'
+import { Section } from '@/components/structures/page/Section'
 import { AccountActivationStep } from '@/composites/onboarding/AccountActivationStep'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
 import { stepState } from '@/core/lib/recruitment/candidates/stepState'
@@ -10,11 +10,11 @@ import { RECRUITMENT_COPY } from '@/declarations/recruitment/copy'
 import { useMenu } from '@/managers/front-end'
 
 /**
- * Timeline of the session
+ * Session timeline across overview
  * @return {JSX.Element}
  */
 
-export const SessionTimelineCard = () => {
+export const SessionTimeline = () => {
   const { file, can, stepMenu, toggleStep, isStepMovable } = useRecruitmentState()
   const { contextMenu } = useMenu()
   const nextId = file.steps.find((step) => step.doneAt === null)?.id
@@ -37,8 +37,8 @@ export const SessionTimelineCard = () => {
   }))
 
   return (
-    <ScrollCard title={RECRUITMENT_COPY.timelineTitle}>
-      <Timeline compact label={RECRUITMENT_COPY.timelineTitle} items={items} />
-    </ScrollCard>
+    <Section title={RECRUITMENT_COPY.timelineTitle} raised>
+      <Timeline dashed label={RECRUITMENT_COPY.timelineTitle} items={items} />
+    </Section>
   )
 }

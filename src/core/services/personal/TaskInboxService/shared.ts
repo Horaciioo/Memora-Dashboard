@@ -1,10 +1,8 @@
+import { tabHref } from '@/core/lib/navigation/tabPath'
+import type { TabSlug } from '@/declarations/navigation/tabRoutes'
 import 'server-only'
 import type { ParkourStanding } from '@/core/services/academy/parkour/ParkourService'
-import {
-  destinationHref,
-  GUIDE_PARAMS,
-  PIM_DESTINATION_REGISTRY,
-} from '@/declarations/academy/guides'
+import { destinationHref, PIM_DESTINATION_REGISTRY } from '@/declarations/academy/guides'
 import type { PimDestinationName } from '@/declarations/academy/guides'
 import { ROUTES } from '@/declarations/navigation'
 import type { HomeTask } from '@/types/people/personal'
@@ -57,11 +55,9 @@ export const guidedTask = ({
 /**
  * Link to junior file tab
  * @param {ParkourStanding} standing - Junior
- * @param {string} tab - File tab
+ * @param {TabSlug<'junior'>} tab - File tab
  * @return {string} - Address
  */
 
-export const fileTab = (standing: ParkourStanding, tab: string): string =>
-  `${ROUTES.junior(standing.sessionId, standing.juniorId)}?${new URLSearchParams({
-    [GUIDE_PARAMS.tab]: tab,
-  })}`
+export const fileTab = (standing: ParkourStanding, tab: TabSlug<'junior'>): string =>
+  tabHref(ROUTES.junior(standing.sessionId, standing.juniorId), tab)

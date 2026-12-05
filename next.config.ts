@@ -9,6 +9,7 @@ import {
 } from './src/declarations/system/security/securityHeaders'
 import { NEXUS_PATHS } from './src/declarations/nexus/paths'
 import { WORKER_FILE } from './src/declarations/pwa/worker'
+import { tabRewrites } from './src/core/lib/navigation/tabPath'
 import { LEGACY_REDIRECTS } from './src/declarations/system/navigation/redirects'
 import { displayVersion } from './src/utils/format/domains/version'
 
@@ -34,6 +35,8 @@ const nextConfig: NextConfig = {
   rewrites: async () => [
     // Permanent Deban. creator address
     { source: '/:creator/contest', destination: '/unban/:creator' },
+    // One address per tab
+    ...tabRewrites(),
   ],
   // CSP carries per-request nonce
   headers: async () => [

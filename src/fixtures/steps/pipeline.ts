@@ -437,7 +437,6 @@ const writeJunior = async (
         authorId: referent?.id ?? null,
         stage: reviewStage,
         heldAt,
-        durationMinutes: pick([20, 30, 45]),
         feeling: pick(REVIEW_FEELINGS),
         summary: pick(REVIEW_SUMMARIES),
         advice,

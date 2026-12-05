@@ -2,6 +2,7 @@ import 'server-only'
 import { myTrainings, resolveOwnJunior } from '@/core/services/academy/AcademyService'
 import { parkourStandings } from '@/core/services/academy/parkour/ParkourService'
 import { REVIEW_DUE_PHASES, reviewStageOf } from '@/core/lib/academy/journey/parkour'
+import { FSI_TABS } from '@/declarations/academy/guides'
 import { ROUTES } from '@/declarations/navigation'
 import { PERSONAL_TASK_COPY } from '@/declarations/personal/copy'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
@@ -73,7 +74,7 @@ export const reviewTasks = async (referentId: string): Promise<HomeTask[]> => {
           PERSONAL_TASK_COPY.reviewDue.REVIEW_ONE,
         context: `${standing.name}, ${standing.sessionName}`,
         icon: 'sheet',
-        href: fileTab(standing, 'reviews'),
+        href: fileTab(standing, FSI_TABS.reviews),
         description: PERSONAL_TASK_COPY.reviewDueDescription,
       })
     })

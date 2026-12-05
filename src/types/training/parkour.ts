@@ -132,3 +132,13 @@ export interface JuniorAbsenceView {
   dayCount: number
   status: AbsenceStatusName
 }
+
+/**
+ * Absence within a promotion
+ * @typedef {Object} SessionAbsenceView
+ * @property {string} juniorId - Junior seat
+ */
+
+export interface SessionAbsenceView extends JuniorAbsenceView {
+  juniorId: string
+}

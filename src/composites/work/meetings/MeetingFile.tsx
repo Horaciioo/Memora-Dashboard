@@ -36,7 +36,7 @@ import { WorkComments } from '@/composites/work/WorkComments'
 import type { MeetingDetail, MeetingTopicEntry } from '@/types/organisation/meetings'
 import { WorkflowScopes } from '@/utils/constants/organisation/workflow'
 import { formatDayTime } from '@/utils/format/time/dates'
-import { WorkLogsTab } from '@/composites/work/WorkLogsTab'
+import { HistoryLog } from '@/components/structures/page/file/HistoryLog'
 
 export interface MeetingFileProps {
   detail: MeetingDetail
@@ -335,7 +335,13 @@ export const MeetingFile = ({
     </div>
   )
 
-  const logsTab = () => <WorkLogsTab copy={MEETING_COPY} activity={activity} />
+  const logsTab = () => (
+    <HistoryLog
+      entries={activity}
+      emptyTitle={MEETING_COPY.logsEmptyTitle}
+      emptyDescription={MEETING_COPY.logsEmptyDescription}
+    />
+  )
 
   return (
     <div className="flex flex-col gap-8">
@@ -348,6 +354,7 @@ export const MeetingFile = ({
       />
 
       <FileTabs
+        surface="meeting"
         label={MEETING_COPY.title}
         tabs={[
           {

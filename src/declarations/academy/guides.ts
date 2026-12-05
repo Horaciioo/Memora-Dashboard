@@ -1,15 +1,16 @@
+import { tabHref } from '@/core/lib/navigation/tabPath'
 import { createRegistry } from '@/core/lib/registry'
 import { ROUTES } from '@/declarations/navigation'
+import type { TabSlug } from '@/declarations/navigation/tabRoutes'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 
 /**
  * Query keys of walkthrough
- * @type {{ guide: string, tab: string }}
+ * @type {{ guide: string }}
  */
 
 export const GUIDE_PARAMS = {
   guide: 'guide',
-  tab: 'tab',
 } as const
 
 /**
@@ -66,21 +67,25 @@ export interface PimDestination {
   label: string
   icon: IconName
   surface: GuideSurface
-  tab?: string
+  tab?: TabSlug<'junior'>
   marks: GuideMark[]
 }
 
-// Tabs of follow-up file
+// Section to hosting tab
 export const FSI_TABS = {
-  informations: 'informations',
-  timeline: 'timeline',
-  trainings: 'trainings',
-  skills: 'skills',
-  notes: 'notes',
-  objectives: 'objectives',
-  reviews: 'reviews',
+  informations: 'overview',
+  timeline: 'overview',
+  sheet: 'sheet',
+  absences: 'presences',
   presences: 'presences',
-} as const
+  trainings: 'progress',
+  skills: 'progress',
+  objectives: 'objectives',
+  reviews: 'objectives',
+  notes: 'notes',
+  admin: 'admin',
+  logs: 'logs',
+} as const satisfies Record<string, TabSlug<'junior'>>
 
 const PIM_DESTINATION_MAP = {
   fsiTimeline: {
@@ -104,13 +109,13 @@ const PIM_DESTINATION_MAP = {
     marks: [
       {
         beacon: GUIDE_BEACONS.fsiTabs,
-        title: 'Tu es sur l’onglet Bilans',
+        title: 'Les bilans sont sous cet onglet',
         body: 'Chaque bilan vocal tenu avec le junior s’écrit ici, période par période.',
       },
       {
         beacon: GUIDE_BEACONS.fsiReviewAdd,
         title: 'Rédige le bilan juste après l’appel',
-        body: 'Durée, ressenti du junior, synthèse et ton avis : suite, période bonus ou arrêt. Enregistre en brouillon, puis soumets-le au Responsable.',
+        body: 'Ressenti du junior, synthèse et ton avis : suite, période bonus ou arrêt. Enregistre en brouillon, puis soumets-le au Responsable.',
       },
     ],
   },
@@ -229,7 +234,6 @@ export const destinationHref = (
 ): string => {
   const destination = PIM_DESTINATION_REGISTRY.get(name)
   const query = new URLSearchParams({ [GUIDE_PARAMS.guide]: name })
-  if (destination.tab) query.set(GUIDE_PARAMS.tab, destination.tab)
 
   const path =
     destination.surface === 'calendar'
@@ -238,5 +242,7 @@ export const destinationHref = (
         ? ROUTES.junior(target.sessionId, target.juniorId)
         : ROUTES.session(target.sessionId)
 
-  return `${path}?${query.toString()}`
+  const tab = destination.surface === 'junior' && target.juniorId ? destination.tab : undefined
+
+  return `${tab ? tabHref(path, tab) : path}?${query.toString()}`
 }

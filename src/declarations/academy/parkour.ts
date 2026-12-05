@@ -206,6 +206,8 @@ export const PARKOUR_COPY = {
   deadlineHint: 'Le bilan définitif tombe ce jour-là.',
   deadlineInvalid: 'Choisis une date entre {min} et {max} jours.',
   resign: 'Enregistrer sa démission',
+  departureTitle: 'Départ',
+  resignNote: 'Le junior quitte la PIM, son suivi reste consultable.',
   resignTitle: 'Enregistrer la démission ?',
   resignDescription:
     'Tout ce qu’il a en cours est annulé et ses données personnelles sont effacées pour toujours.',
@@ -221,14 +223,6 @@ export const PARKOUR_COPY = {
   reviewFlowTitle: 'Bilan de {name}',
   decisionFlowTitle: 'Décision pour {name}',
   flowStep: '{index} sur {total}',
-  reviewsDeskTitle: 'Mes bilans',
-  decisionsDeskTitle: 'Mes décisions',
-  reviewsDeskEmpty: 'Aucun bilan à réaliser pour le moment.',
-  decisionsDeskEmpty: 'Aucune décision n’attend.',
-  reviewsPending: (count: number) =>
-    `${count} ${count > 1 ? 'bilans à réaliser' : 'bilan à réaliser'}`,
-  decisionsPending: (count: number) =>
-    `${count} ${count > 1 ? 'décisions à donner' : 'décision à donner'}`,
   skillsLead: 'Note chaque compétence avant de déposer le bilan.',
 } as const
 

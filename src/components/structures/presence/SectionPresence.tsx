@@ -1,6 +1,6 @@
 'use client'
 
-import { usePathname } from 'next/navigation'
+import { usePagePath } from '@/core/hooks/interaction/layout/usePagePath'
 
 import { PresenceMarkers } from '@/components/structures/presence/PresenceMarkers'
 import { PresenceStack } from '@/components/structures/presence/PresenceStack'
@@ -65,7 +65,7 @@ const SectionRoom = ({ sectionId, pathname }: SectionRoomProps) => {
  */
 
 export const SectionPresence = () => {
-  const pathname = usePathname()
+  const pathname = usePagePath()
   const section = sectionOfPath(pathname)
 
   return section ? (
