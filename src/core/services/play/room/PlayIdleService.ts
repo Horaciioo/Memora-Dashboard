@@ -11,11 +11,15 @@ import { MINUTE_MS } from '@/utils/constants/time'
 // Survives dev hot reloads
 const globalForIdle = globalThis as unknown as {
   playActions?: Map<string, number>
+  playTouches?: Map<string, number>
   playSweptAt?: number
 }
 
 // Last action per running game
 const lastActions = (globalForIdle.playActions ??= new Map())
+
+// Last database touch per game
+const lastTouches = (globalForIdle.playTouches ??= new Map())
 
 // Database touch & sweep spacing
 const TOUCH_MS = MINUTE_MS
@@ -28,7 +32,7 @@ const TOUCH_MS = MINUTE_MS
 
 export const abandonRunning = async (sessionId: string): Promise<void> => {
   clearSessionTimers(sessionId)
-  lastActions.delete(sessionId)
+  forgetIdle(sessionId)
 
   // Only a running game stops
   const { count } = await prisma.playSession.updateMany({
@@ -59,6 +63,7 @@ export const abandonRunning = async (sessionId: string): Promise<void> => {
 
 export const forgetIdle = (sessionId: string): void => {
   lastActions.delete(sessionId)
+  lastTouches.delete(sessionId)
 }
 
 /**
@@ -84,13 +89,14 @@ const armIdle = (sessionId: string, at: number): void =>
 
 export const noteAction = (sessionId: string): void => {
   const now = Date.now()
-  const previous = lastActions.get(sessionId)
+  const isFirst = !lastActions.has(sessionId)
   lastActions.set(sessionId, now)
 
   // One timer per game
-  if (previous === undefined) armIdle(sessionId, now + PLAY_SETTINGS.idle.gameMinutes * MINUTE_MS)
+  if (isFirst) armIdle(sessionId, now + PLAY_SETTINGS.idle.gameMinutes * MINUTE_MS)
   // Persist at most once a minute
-  if (previous === undefined || now - previous >= TOUCH_MS) {
+  if (now - (lastTouches.get(sessionId) ?? 0) >= TOUCH_MS) {
+    lastTouches.set(sessionId, now)
     void prisma.playSession
       .update({ where: { id: sessionId }, data: { updatedAt: new Date() } })
       .catch((error: unknown) => logger.warn('[play] touch failed', error))
