@@ -129,7 +129,7 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
     version: '0.16.8',
     date: '2026-12-05',
-    title: 'Corrections & améliorations mineures',
+    title: 'Correctifs, améliorations et changements visuels',
     intro:
       'Les fiches, l’« Academy », les « Recrutements » et « Memora Play » reçoivent des ajouts et des corrections.',
     description:
