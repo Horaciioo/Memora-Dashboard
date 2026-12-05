@@ -1,11 +1,9 @@
 import 'server-only'
 
-import { cache } from 'react'
-
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import { readAvailableActiveCreator } from '@/core/services/auth/ActiveCreatorService'
-import { readLedCreatorIds } from '@/core/services/auth/LeadService'
+import { readPerimeter } from '@/core/services/auth/PerimeterService'
 import { readSeatSessionIds } from '@/core/services/recruitment/readers/SeatReader'
 import { SCOPE_SETTINGS } from '@/declarations/configurations/settings'
 import { SCOPE_TARGETS } from '@/declarations/access/scope'
@@ -33,16 +31,6 @@ export interface AccessScope {
   seatSessionIds?: string[]
   bySeat?: boolean
 }
-
-// Responsable teams widen to creator
-const leadPerimeter = cache(async (accountId: string): Promise<string[]> => {
-  const teams = await prisma.team.findMany({
-    where: { leads: { some: { accountId } }, archived: false },
-    select: { youtuberId: true },
-  })
-
-  return teams.map((team) => team.youtuberId).filter((id): id is string => id !== null)
-})
 
 /**
  * Open lives member was called to
@@ -115,12 +103,7 @@ const readBaseScope = async (
     return { isGlobal: false, youtuberIds: viewer.youtuberIds, activeYoutuberId: null }
   }
 
-  const [ledTeams, anchored] = await Promise.all([
-    leadPerimeter(viewer.id),
-    readLedCreatorIds(viewer.id),
-  ])
-
-  const perimeter = [...new Set([...viewer.youtuberIds, ...ledTeams, ...anchored])]
+  const perimeter = await readPerimeter(viewer.id, viewer.youtuberIds, true)
 
   // Holding several creators
   const narrowed = active !== null && perimeter.includes(active)
@@ -142,16 +125,7 @@ const readBaseScope = async (
 export const readFullPerimeter = async (
   viewer: SessionUser,
   access: PermissionHelpers
-): Promise<string[]> => {
-  if (!access.isResponsable) return viewer.youtuberIds
-
-  const [ledTeams, anchored] = await Promise.all([
-    leadPerimeter(viewer.id),
-    readLedCreatorIds(viewer.id),
-  ])
-
-  return [...new Set([...viewer.youtuberIds, ...ledTeams, ...anchored])]
-}
+): Promise<string[]> => readPerimeter(viewer.id, viewer.youtuberIds, access.isResponsable)
 
 /**
  * Whole perimeter as a scope
