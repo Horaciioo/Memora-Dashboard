@@ -127,16 +127,35 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
-    version: '0.16.9',
+    version: '0.16.8',
     date: '2026-12-05',
-    title: 'Des fiches plus claires',
-    intro: 'Chaque onglet a son adresse, et les fiches ont été réorganisées.',
+    title: 'Corrections & améliorations mineures',
+    intro:
+      'Les fiches, l’« Academy », les « Recrutements » et « Memora Play » reçoivent des ajouts et des corrections.',
     description:
-      'Les fiches mêlaient trop d’onglets et un lien ne menait pas à celui que tu regardais. L’« Academy » est réorganisée, et « Memora Play » reçoit des ajouts et des corrections.',
+      'Les fiches mêlaient trop d’onglets et un lien ne menait pas à celui que tu regardais. Elles sont réorganisées, et plusieurs bugs sont corrigés.',
     items: [
       {
         tag: ChangelogTags.Added,
         text: 'Ajout d’une adresse pour chaque onglet : un lien partagé ou une page rechargée t’y ramène directement.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.academy,
+        permission: Permissions.AcademyRead,
+        text: 'Ajout des absences des juniors dans l’onglet « Présences » d’une session.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.play,
+        permission: Permissions.PlayAccess,
+        text: 'Ajout du choix de la carte à la « Pioche mystère » de « Stop & Go » : tu en choisis une parmi trois avant de la glisser chez ton adversaire.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.play,
+        permission: Permissions.PlayAccess,
+        text: 'Ajout d’une animation dans « Stop & Go » quand les cartes jouées sont remélangées dans la pioche.',
       },
       {
         tag: ChangelogTags.Improved,
@@ -144,12 +163,6 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         permission: Permissions.LiveLogRead,
         audience: ChangelogAudiences.Responsables,
         text: 'Amélioration de la fiche d’un membre : sa modération a son propre onglet « Modération ».',
-      },
-      {
-        tag: ChangelogTags.Added,
-        page: ROUTES.academy,
-        permission: Permissions.AcademyRead,
-        text: 'Ajout des absences des juniors dans l’onglet « Présences » d’une session.',
       },
       {
         tag: ChangelogTags.Improved,
@@ -186,18 +199,6 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         permission: Permissions.RecruitmentManage,
         audience: ChangelogAudiences.Responsables,
         text: 'Amélioration de l’onglet « Admin » d’une session de recrutement : son état et les gestes possibles sont mieux présentés.',
-      },
-      {
-        tag: ChangelogTags.Added,
-        page: ROUTES.play,
-        permission: Permissions.PlayAccess,
-        text: 'Ajout du choix de la carte à la « Pioche mystère » de « Stop & Go » : tu en choisis une parmi trois avant de la glisser chez ton adversaire.',
-      },
-      {
-        tag: ChangelogTags.Added,
-        page: ROUTES.play,
-        permission: Permissions.PlayAccess,
-        text: 'Ajout d’une animation dans « Stop & Go » quand les cartes jouées sont remélangées dans la pioche.',
       },
       {
         tag: ChangelogTags.Improved,
@@ -242,6 +243,11 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         text: 'Amélioration de l’historique d’« Academy » : chaque session a sa vignette, avec son nom et sa période sur le fond flouté du créateur; un clic ouvre sa fiche.',
       },
       {
+        tag: ChangelogTags.Improved,
+        audience: ChangelogAudiences.Responsables,
+        text: 'Amélioration des formulaires : leurs choix de YouTubeur correspondent désormais au créateur sélectionné.',
+      },
+      {
         tag: ChangelogTags.Fixed,
         page: ROUTES.academy,
         permission: Permissions.AcademyRead,
@@ -282,22 +288,6 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         page: ROUTES.play,
         permission: Permissions.PlayAccess,
         text: 'Correction d’un bug dans « Concordat » où la vue restait bloquée sur les bords de la carte.',
-      },
-    ],
-  },
-  {
-    version: '0.16.8',
-    date: '2026-12-03',
-    title: 'Corrections & améliorations mineures',
-    intro:
-      'Plusieurs corrections concernant les pages « Recrutements » et « Académie » ont été apportées.',
-    description:
-      'Une session annoncée pouvait manquer dans « Recrutements », et des événements du calendrier d’une séance de « Marsha Academy » pouvaient disparaître. Les formulaires respectent maintenant le créateur sélectionné.',
-    items: [
-      {
-        tag: ChangelogTags.Improved,
-        audience: ChangelogAudiences.Responsables,
-        text: 'Amélioration des formulaires : leurs choix de YouTubeur correspondent désormais au créateur sélectionné.',
       },
       {
         tag: ChangelogTags.Fixed,
