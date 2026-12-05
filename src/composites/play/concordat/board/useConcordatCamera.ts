@@ -18,8 +18,6 @@ const { zoom, maxDpr } = CONCORDAT_ART
 
 // Pointer drift px still taps
 const TAP_SLOP = 6
-// Free margin around map px
-const SLACK = 48
 const ARROWS: Record<string, [number, number]> = {
   ArrowLeft: [1, 0],
   ArrowRight: [-1, 0],
@@ -94,7 +92,7 @@ export const useConcordatCamera = ({
 
   const place = useCallback(
     (next: ConcordatCamera) => {
-      camera.current = clampCamera(next, frameOf(), SLACK)
+      camera.current = clampCamera(next, frameOf(), zoom.overscroll)
       invalidate()
     },
     [frameOf, invalidate]

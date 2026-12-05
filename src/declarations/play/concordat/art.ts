@@ -24,6 +24,8 @@ export const CONCORDAT_ART = {
     deadZone: 2,
     keyStep: 0.4,
     pan: 80,
+    // View share pannable past map
+    overscroll: 0.5,
     glide: 110,
   },
   // Zoom steps that unlock details
