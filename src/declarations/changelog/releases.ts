@@ -127,22 +127,105 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
-    version: '0.16.8',
-    date: '2026-12-04',
-    title: 'Corrections & améliorations mineures',
-    intro:
-      'Plusieurs corrections concernant les pages « Recrutements » et « Académie » ont été apportées.',
+    version: '0.16.9',
+    date: '2026-12-05',
+    title: 'Des fiches plus claires',
+    intro: 'Chaque onglet a son adresse, et les fiches ont été réorganisées.',
     description:
-      'Une session annoncée pouvait manquer dans « Recrutements », et des événements du calendrier d’une séance de « Marsha Academy » pouvaient disparaître. Les formulaires respectent maintenant le créateur sélectionné.',
+      'Les fiches mêlaient trop d’onglets et un lien ne menait pas à celui que tu regardais. L’« Academy » est réorganisée, et « Memora Play » reçoit des ajouts et des corrections.',
     items: [
       {
-        tag: ChangelogTags.Improved,
-        audience: ChangelogAudiences.Responsables,
-        text: 'Amélioration des formulaires : leurs choix de YouTubeur correspondent désormais au créateur sélectionné.',
+        tag: ChangelogTags.Added,
+        text: 'Ajout d’une adresse pour chaque onglet : un lien partagé ou une page rechargée t’y ramène directement.',
       },
       {
         tag: ChangelogTags.Improved,
-        text: 'Amélioration des barres de page : leur fond est désormais noir et elles restent visibles pendant le défilement.',
+        page: ROUTES.members,
+        permission: Permissions.LiveLogRead,
+        audience: ChangelogAudiences.Responsables,
+        text: 'Amélioration de la fiche d’un membre : sa modération a son propre onglet « Modération ».',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.academy,
+        permission: Permissions.AcademyRead,
+        text: 'Ajout des absences des juniors dans l’onglet « Présences » d’une session.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        text: 'Amélioration de l’historique des fiches : il s’ouvre depuis le menu « Actions », dans un panneau sur le côté.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.academy,
+        permission: Permissions.AcademyRead,
+        text: 'Amélioration de la fiche d’un junior : ses onglets sont regroupés, avec « Fiche », « Progrès », les objectifs et les bilans.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.academy,
+        permission: Permissions.AcademyRead,
+        text: 'Amélioration des bilans : ils se déplient ligne par ligne, et la date et la durée du vocal ne sont plus demandées.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.members,
+        permission: Permissions.MemberRead,
+        text: 'Amélioration de la fiche d’un membre ou d’un junior : le live modéré en ce moment est affiché.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.academy,
+        permission: Permissions.AcademyManage,
+        audience: ChangelogAudiences.Responsables,
+        text: 'Amélioration de l’onglet « Admin » de la « PIM » : l’état de la session et les gestes sont mieux présentés.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.recruitments,
+        permission: Permissions.RecruitmentManage,
+        audience: ChangelogAudiences.Responsables,
+        text: 'Amélioration de l’onglet « Admin » d’une session de recrutement : son état et les gestes possibles sont mieux présentés.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.play,
+        permission: Permissions.PlayAccess,
+        text: 'Ajout du choix de la carte à la « Pioche mystère » de « Stop & Go » : tu en choisis une parmi trois avant de la glisser chez ton adversaire.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.play,
+        permission: Permissions.PlayAccess,
+        text: 'Ajout d’une animation dans « Stop & Go » quand les cartes jouées sont remélangées dans la pioche.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        text: 'Amélioration des barres de page : leur fond est désormais noir.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.academy,
+        permission: Permissions.AcademyRead,
+        text: 'Amélioration des onglets « Juniors » et « Présences » : une barre de filtres permet de chercher un junior, ou de trier par référent, statut, période, étape ou dispositif, et par réponse aux appels dans « Présences ».',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.academy,
+        permission: Permissions.AcademyRead,
+        text: 'Amélioration de l’onglet « Présences » : le décompte de chaque junior est aligné et coloré, les zéros restent discrets.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.play,
+        permission: Permissions.PlayAccess,
+        text: 'Amélioration des cartes de vote du « Baccalauréat » : les photos des votants s’affichent du côté choisi, et restent visibles avec les points après le décompte.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.play,
+        permission: Permissions.PlayAccess,
+        text: 'Amélioration du mode « Éclair » du « Baccalauréat » : il garde les catégories de la partie et raccourcit seulement les manches à trente secondes.',
       },
       {
         tag: ChangelogTags.Improved,
@@ -160,6 +243,64 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
       },
       {
         tag: ChangelogTags.Fixed,
+        page: ROUTES.academy,
+        permission: Permissions.AcademyRead,
+        text: 'Correction d’un bug où le texte du ressenti d’un bilan perdait ses retours à la ligne.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.academy,
+        permission: Permissions.AcademyRead,
+        text: 'Correction d’un bug où le nom d’une compétence trop longue était coupé sur la fiche d’un junior.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.play,
+        permission: Permissions.PlayAccess,
+        text: 'Correction d’un bug dans « Stop & Go » où l’encadré des scores était mal placé sur grand écran.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.play,
+        permission: Permissions.PlayAccess,
+        text: 'Correction d’un bug dans « Bomb Party » où le clavier du téléphone se refermait entre deux tours.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.play,
+        permission: Permissions.PlayAccess,
+        text: 'Correction d’un bug dans « Bomb Party » qui coupait les mots longs affichés sous les joueurs.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.play,
+        permission: Permissions.PlayAccess,
+        text: 'Correction d’un bug dans « Memora Play » où une longue partie pouvait être fermée pour inactivité alors qu’elle était en cours.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.play,
+        permission: Permissions.PlayAccess,
+        text: 'Correction d’un bug dans « Concordat » où la vue restait bloquée sur les bords de la carte.',
+      },
+    ],
+  },
+  {
+    version: '0.16.8',
+    date: '2026-12-03',
+    title: 'Corrections & améliorations mineures',
+    intro:
+      'Plusieurs corrections concernant les pages « Recrutements » et « Académie » ont été apportées.',
+    description:
+      'Une session annoncée pouvait manquer dans « Recrutements », et des événements du calendrier d’une séance de « Marsha Academy » pouvaient disparaître. Les formulaires respectent maintenant le créateur sélectionné.',
+    items: [
+      {
+        tag: ChangelogTags.Improved,
+        audience: ChangelogAudiences.Responsables,
+        text: 'Amélioration des formulaires : leurs choix de YouTubeur correspondent désormais au créateur sélectionné.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
         page: ROUTES.recruitments,
         permission: Permissions.RecruitmentManage,
         audience: ChangelogAudiences.Responsables,
@@ -171,52 +312,6 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         permission: Permissions.AcademyRead,
         audience: ChangelogAudiences.Responsables,
         text: 'Correction d’un bug qui pouvait masquer des événements du calendrier d’une séance de « Marsha Academy ».',
-      },
-    ],
-  },
-  {
-    version: '0.16.7',
-    date: '2026-12-02',
-    title: 'La PIM se pilote',
-    intro: 'Les Responsables pilotent toute la promotion, et les listes de juniors se filtrent.',
-    description:
-      'Les Responsables devaient intervenir junior par junior pour faire avancer la « PIM », et les listes de juniors n’offraient aucun moyen de s’y retrouver. Un onglet « Admin » agit maintenant sur toute la promotion, un junior se déplace dans sa timeline d’un glissement, et les listes se filtrent. Les lives d’un junior sont aussi rangés par période, avec le même décompte partout.',
-    items: [
-      {
-        tag: ChangelogTags.Added,
-        page: ROUTES.academy,
-        permission: Permissions.AcademyManage,
-        audience: ChangelogAudiences.Responsables,
-        text: 'Ajout d’un onglet « Admin » dans la session de la « PIM » : forcer la Période 2, passer toute la promotion en bilan, relancer les référents en retard et recompter les lives, avec confirmation avant chaque geste.',
-      },
-      {
-        tag: ChangelogTags.Added,
-        page: ROUTES.academy,
-        permission: Permissions.AcademyManage,
-        audience: ChangelogAudiences.Responsables,
-        text: 'Ajout de la possibilité de déplacer un junior dans sa timeline en le glissant sur une étape, ou d’un clic sur « Placer ici ».',
-      },
-      {
-        tag: ChangelogTags.Improved,
-        page: ROUTES.academy,
-        permission: Permissions.AcademyRead,
-        text: 'Amélioration des onglets « Juniors » et « Présences » : une barre de filtres permet de chercher un junior, ou de trier par référent, statut, période, étape ou dispositif.',
-      },
-      {
-        tag: ChangelogTags.Improved,
-        page: ROUTES.academy,
-        permission: Permissions.AcademyRead,
-        text: 'Amélioration de la fiche d’un junior : ses lives sont rangés par période, la période en cours est ouverte et les autres se déplient d’un clic.',
-      },
-      {
-        tag: ChangelogTags.Improved,
-        page: ROUTES.academy,
-        permission: Permissions.AcademyRead,
-        text: 'Amélioration du décompte des lives d’un junior : il est calculé comme dans l’onglet des présences, pour afficher partout les mêmes chiffres.',
-      },
-      {
-        tag: ChangelogTags.Fixed,
-        text: 'Correction d’un bug où la barre du haut d’une page défilait avec son contenu au lieu de rester en place.',
       },
     ],
   },
