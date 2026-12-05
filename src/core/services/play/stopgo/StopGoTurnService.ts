@@ -8,7 +8,7 @@ import { launchAttack } from '@/core/services/play/stopgo/StopGoAttackService'
 import { refuse, requireTurn } from '@/core/services/play/stopgo/StopGoGuards'
 import { layCard, releaseCard } from '@/core/services/play/stopgo/StopGoHand'
 import { openGoodDraw } from '@/core/services/play/stopgo/StopGoDrawService'
-import { sealMystery } from '@/core/services/play/stopgo/StopGoMysteryService'
+import { openMystery } from '@/core/services/play/stopgo/StopGoMysteryService'
 import { racing, saveCars, seatOf, withTable } from '@/core/services/play/stopgo/StopGoTable'
 import type { StopGoLockedTable, StopGoMoveInput } from '@/core/services/play/stopgo/StopGoTable'
 import { STOPGO_CARDS, StopGoFamilies } from '@/declarations/play/stopgo/cards'
@@ -98,7 +98,7 @@ export const playCard = (
 
     // Bonus cards
     if (card.key === 'goodDraw') return openGoodDraw(table, accountId, card)
-    if (card.key === 'mystery') return sealMystery(table, accountId, card, targets)
+    if (card.key === 'mystery') return openMystery(table, accountId, card, targets)
     const after = applyCard(card.key, accountId, targets, race)
 
     // Safety stays on car gives turn

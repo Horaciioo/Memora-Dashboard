@@ -46,7 +46,8 @@
     "seconds": 15
   },
   "mystery": {
-    "cost": 75
+    "cost": 75,
+    "choices": 3
   },
   "accident": {
     "minTargets": 2
@@ -68,7 +69,8 @@
     "markMs": 900,
     "drawMs": 450,
     "revealMs": 1000,
-    "dealGapMs": 1400
+    "dealGapMs": 1400,
+    "shuffleMs": 900
   },
   "colors": ["red", "blue", "green", "yellow"],
   "feedSize": 40

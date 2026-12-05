@@ -6,6 +6,7 @@ import type { CSSProperties } from 'react'
 import { StopGoLamp } from '@/composites/play/stopgo/art/StopGoLamp'
 import { StopGoCardBack } from '@/composites/play/stopgo/cards/StopGoCard'
 import { STOPGO_HAND_COPY } from '@/declarations/play/stopgo/copy'
+import { STOPGO_SETTINGS } from '@/declarations/play/stopgo/settings'
 import { STOPGO_HAND } from '@/declarations/ui/variants/games/play/stopgo'
 import { cn } from '@/utils/classnames'
 
@@ -21,6 +22,8 @@ const STACK = [0, 1, 2, 3]
 
 export interface StopGoDeckProps {
   pileCount: number
+  // Changes at each reshuffle
+  shuffleNo: number
   // The player owes a card
   isWaiting: boolean
   isSaving: boolean
@@ -39,6 +42,7 @@ export interface StopGoDeckProps {
 
 export const StopGoDeck = ({
   pileCount,
+  shuffleNo,
   isWaiting,
   isSaving,
   isTurn,
@@ -62,8 +66,10 @@ export const StopGoDeck = ({
   return (
     <div className={cn(STOPGO_HAND.deck, isWaiting && STOPGO_HAND.deckReady)}>
       <button
+        key={shuffleNo}
         type="button"
-        className={STOPGO_HAND.deckStack}
+        className={cn(STOPGO_HAND.deckStack, shuffleNo > 0 && STOPGO_HAND.deckShuffle)}
+        style={{ '--shuffle': `${STOPGO_SETTINGS.shuffleMs}ms` } as CSSProperties}
         disabled={!isWaiting || isSaving}
         aria-label={isWaiting ? STOPGO_HAND_COPY.draw : STOPGO_HAND_COPY.pile}
         title={isWaiting ? STOPGO_HAND_COPY.drawHint : undefined}

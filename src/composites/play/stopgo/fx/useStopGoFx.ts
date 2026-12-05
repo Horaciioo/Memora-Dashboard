@@ -43,6 +43,8 @@ interface FxState {
   batch: StopGoFx[]
   batchNo: number
   flights: StopGoFlight[]
+  // Batch of last reshuffle
+  shuffleNo: number
 }
 
 /**
@@ -80,6 +82,7 @@ export const useStopGoFx = (board: StopGoBoardView, isFlying = true) => {
     batch: [],
     batchNo: 0,
     flights: [],
+    shuffleNo: 0,
   }))
   const [marks, setMarks] = useState<Record<string, StopGoMark>>({})
   const timers = useRef<number[]>([])
@@ -95,6 +98,7 @@ export const useStopGoFx = (board: StopGoBoardView, isFlying = true) => {
       batch,
       batchNo,
       flights: isFlying ? [...state.flights, ...flightsOf(batch, batchNo)] : [],
+      shuffleNo: batch.some((fx) => fx.type === 'shuffle') ? batchNo : state.shuffleNo,
     })
   }
 
@@ -141,5 +145,5 @@ export const useStopGoFx = (board: StopGoBoardView, isFlying = true) => {
     []
   )
 
-  return { flights: state.flights, marks, land }
+  return { flights: state.flights, shuffleNo: state.shuffleNo, marks, land }
 }

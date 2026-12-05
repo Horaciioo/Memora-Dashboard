@@ -1,5 +1,6 @@
 import 'server-only'
 
+import { keepPiles } from '@/core/services/play/stopgo/StopGoHand'
 import {
   applyCard,
   answerWindow,
@@ -95,9 +96,7 @@ export const useCounter = (
     // Replacement card at once
     const { game } = table
     const drawn = drawFor(game.drawPile, game.discard, game.reshuffles, secureRandom)
-    game.drawPile = drawn.piles.pile
-    game.discard = drawn.piles.discard
-    game.reshuffles = drawn.piles.reshuffles
+    await keepPiles(table, accountId, drawn.piles)
     const rest = seat.hand.filter((entry) => entry.id !== safety!.id)
     await saveSeat(table, accountId, { hand: drawn.card ? [...rest, drawn.card] : rest })
 

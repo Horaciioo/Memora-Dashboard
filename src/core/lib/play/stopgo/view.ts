@@ -12,7 +12,7 @@ import type {
   StopGoSeatState,
   StopGoTable,
 } from '@/core/lib/play/stopgo/state'
-import { isPicking, needsDraw, sealedOf } from '@/core/lib/play/stopgo/special'
+import { isPicking, needsDraw, sealedOf, sealTargetOf } from '@/core/lib/play/stopgo/special'
 import { carOf, isOpenCard, raceOf } from '@/core/lib/play/stopgo/turn'
 
 /**
@@ -87,6 +87,8 @@ const privateOf = ({ game, seats, settings }: StopGoViewInput, seat: StopGoSeatS
     // Turn card waits on pile
     canDraw: isTurn && mustDraw,
     canReveal: isTurn && sealedOf(seat.sealed).length > 0,
+    // Opponent of own Mystery choice
+    sealTargetId: game.turnId === seat.accountId ? sealTargetOf(game.pending) : null,
     // Slots taken by sealed cards
     sealedCount: sealedOf(seat.sealed).length,
     hand: seat.hand.map((card) => ({ id: card.id, key: card.key, isPicking: !!card.isPicking })),

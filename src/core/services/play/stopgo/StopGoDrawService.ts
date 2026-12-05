@@ -9,12 +9,14 @@ import {
   needsDraw,
   PICK_PENDING,
   sealedOf,
+  sealTargetOf,
   secureRandom,
 } from '@/core/lib/play/stopgo'
 import type { StopGoHandCard } from '@/core/lib/play/stopgo'
 import { closeRace, passTurn } from '@/core/services/play/stopgo/StopGoFlowService'
 import { refuse, requireLive, requireTurn } from '@/core/services/play/stopgo/StopGoGuards'
-import { releaseCard } from '@/core/services/play/stopgo/StopGoHand'
+import { keepPiles, releaseCard } from '@/core/services/play/stopgo/StopGoHand'
+import { resolveSeal } from '@/core/services/play/stopgo/StopGoMysteryService'
 import {
   movedStep,
   saveSeat,
@@ -52,9 +54,7 @@ export const openGoodDraw = async (
     STOPGO_SETTINGS.reshuffles,
     secureRandom
   )
-  game.drawPile = found.piles.pile
-  game.discard = found.piles.discard
-  game.reshuffles = found.piles.reshuffles
+  await keepPiles(table, accountId, found.piles)
   const seat = seatOf(table, accountId)!
 
   // Nothing to choose keeps found
@@ -87,6 +87,8 @@ export const resolvePick = async (
   keepId?: string
 ): Promise<EngineStep> => {
   const { game } = table
+  const targetId = sealTargetOf(game.pending)
+  if (targetId) return resolveSeal(table, targetId, keepId)
   const seat = seatOf(table, game.turnId)!
   const { hand, dropped } = keepPicked(seat.hand, keepId)
   if (dropped) game.discard = [...game.discard, { id: dropped.id, key: dropped.key }]
@@ -150,13 +152,8 @@ export const takeCard = (
 
     // Pile & discard spent ends race
     if (!found.card) return closeRace(table, null)
-    const isShuffled = found.piles.reshuffles > game.reshuffles
-    game.drawPile = found.piles.pile
-    game.discard = found.piles.discard
-    game.reshuffles = found.piles.reshuffles
+    await keepPiles(table, accountId, found.piles)
     await saveSeat(table, accountId, { hand: [...seat.hand, found.card] })
-    if (isShuffled) await writeMoves(table, [{ kind: StopGoMoveKinds.Shuffle, accountId }])
-    table.isDirty = true
 
     return movedStep(table)
   })

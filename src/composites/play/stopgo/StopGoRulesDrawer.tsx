@@ -80,7 +80,10 @@ export const StopGoRulesDrawer = ({ open, onClose, settings }: StopGoRulesDrawer
     },
     {
       label: copy.mystery,
-      value: fillPlayMessage(copy.mysteryValue, { cost: STOPGO_SETTINGS.mysteryCost }),
+      value: fillPlayMessage(copy.mysteryValue, {
+        choices: STOPGO_SETTINGS.mysteryChoices,
+        cost: STOPGO_SETTINGS.mysteryCost,
+      }),
     },
     ...(settings.safeties
       ? [

@@ -27,14 +27,40 @@ export interface StopGoSealed {
 
 export const PICK_PENDING = { kind: 'pick' } as const
 
+// Pending kind of Mystery choice
+const SEAL_KIND = 'seal'
+
 /**
- * Turn waits on Good draw choice
+ * Turn waits on card choice
  * @param {unknown} pending - Stored pending choice
  * @return {boolean} - Picking
  */
 
 export const isPicking = (pending: unknown): boolean =>
-  (pending as { kind?: string } | null)?.kind === PICK_PENDING.kind
+  [PICK_PENDING.kind, SEAL_KIND].includes((pending as { kind?: string } | null)?.kind ?? '')
+
+/**
+ * Turn waits on Mystery card choice
+ * @param {string} targetId - Opponent to seal on
+ * @return {{ kind: string, targetId: string }} - Pending choice
+ */
+
+export const sealPending = (targetId: string): { kind: string; targetId: string } => ({
+  kind: SEAL_KIND,
+  targetId,
+})
+
+/**
+ * Opponent a Mystery choice aims
+ * @param {unknown} pending - Stored pending choice
+ * @return {string | null} - Target
+ */
+
+export const sealTargetOf = (pending: unknown): string | null => {
+  const stored = pending as { kind?: string; targetId?: string } | null
+
+  return stored?.kind === SEAL_KIND ? (stored.targetId ?? null) : null
+}
 
 /**
  * Stored sealed cards

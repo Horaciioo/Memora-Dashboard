@@ -32,7 +32,7 @@ export const STOPGO_CARD_COPY: Record<StopGoCardKey, { name: string; hint: strin
   ace: { name: 'Pilote d’élite', hint: 'Bloque les Accidents.' },
   mystery: {
     name: 'Pioche mystère',
-    hint: 'Scelle une carte chez un adversaire qui a de quoi la révéler.',
+    hint: 'Choisis une carte parmi plusieurs et scelle-la chez un adversaire.',
   },
 }
 
@@ -132,7 +132,7 @@ export const STOPGO_RULES_COPY = {
   goodDrawValue: 'Tu pioches deux cartes, tu en gardes une, {seconds} s pour choisir.',
   mystery: 'Pioche mystère',
   mysteryValue:
-    'Une carte scellée chez un adversaire qui a au moins {cost} km. Elle prend une place de sa main jusqu’à ce qu’il la révèle contre {cost} km.',
+    'Tu choisis une carte parmi {choices} et tu la scelles chez un adversaire qui a au moins {cost} km. Elle prend une place de sa main jusqu’à ce qu’il la révèle contre {cost} km.',
   safeties: 'Protections',
   safetiesValue:
     '{list}. Elles se piochent comme les autres cartes, toujours une seule de chaque. Posée à ton tour, une protection lève le malus qu’elle bloque, te protège pour toute la course et te fait repiocher puis rejouer.',
@@ -189,6 +189,9 @@ export const STOPGO_HAND_COPY = {
   revealAfter: 'Tu reculeras à {km} km.',
   pickLead: 'Bonne pioche',
   pickHint: 'Garde une carte, l’autre rejoint les cartes jouées.',
+  sealLead: 'Pioche mystère',
+  sealHint: 'Choisis la carte à glisser chez {name}.',
+  seal: 'Glisser',
   pickOther: '{name} choisit une carte.',
   keep: 'Garder',
   counterLead: 'Attaque sur toi',
