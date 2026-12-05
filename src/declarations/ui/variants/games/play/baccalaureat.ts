@@ -63,7 +63,7 @@ export const BAC_BOARD = {
   leadStrong: 'font-black text-white',
   // Review table row per category
   table:
-    'grid min-h-0 w-full grid-cols-[minmax(4.5rem,0.9fr)_repeat(var(--cols),minmax(0,1fr))] auto-rows-[minmax(3rem,min(4.2rem,7.5dvh))] items-stretch gap-1.5',
+    'grid min-h-0 w-full grid-cols-[minmax(4.5rem,0.9fr)_repeat(var(--cols),minmax(0,1fr))] auto-rows-[minmax(3.6rem,min(4.8rem,9dvh))] items-stretch gap-1.5',
   tableHead:
     'flex items-center justify-center gap-1.5 px-1 text-xs font-bold text-[var(--play-ink-soft)]',
   tableName: 'truncate',
@@ -77,21 +77,18 @@ export const BAC_BOARD = {
   cardWordOff: 'line-through opacity-50',
   cardEmpty: 'truncate text-xs italic text-[var(--play-ink-faint)]',
   cardTag: 'truncate text-[0.6rem] leading-none font-bold text-[var(--play-ink-soft)]',
-  // Check or cross under the avatar
-  verdict: 'grid size-6 place-items-center rounded-full',
-  verdictYes: 'bg-[var(--color-success)] text-white',
-  verdictNo: 'bg-[var(--color-danger)] text-white',
-  verdictNone: 'bg-[var(--play-panel-strong)] text-[var(--play-ink-faint)]',
-  verdictIcon: 'size-3.5',
-  // Ballot buttons
-  ballots: 'flex shrink-0 items-center gap-1',
+  // Checks & crosses side by side
+  ballots: 'flex w-full min-w-0 flex-wrap items-center justify-center gap-1',
+  side: 'flex items-center gap-1 rounded-full p-0.5',
+  sideYes: 'bg-[color-mix(in_srgb,var(--color-success)_28%,white)]',
+  sideNo: 'bg-[color-mix(in_srgb,var(--color-danger)_24%,white)]',
+  sideVoters: 'flex items-center -space-x-1.5 pr-0.5',
   ballot:
-    'grid size-6 place-items-center rounded-full bg-[var(--play-panel-strong)] text-[var(--play-ink-soft)] transition-transform hover:scale-110 disabled:opacity-50',
-  ballotYes: 'hover:bg-[var(--color-success)] hover:text-white',
-  ballotNo: 'hover:bg-[var(--color-danger)] hover:text-white',
+    'grid size-6 shrink-0 place-items-center rounded-full bg-[var(--play-panel-strong)] text-[var(--play-ink-soft)] transition-transform enabled:hover:scale-110 disabled:opacity-60 disabled:aria-pressed:opacity-100',
+  ballotYes: 'enabled:hover:bg-[var(--color-success)] enabled:hover:text-white',
+  ballotNo: 'enabled:hover:bg-[var(--color-danger)] enabled:hover:text-white',
   ballotOnYes: 'bg-[var(--color-success)] text-white',
   ballotOnNo: 'bg-[var(--color-danger)] text-white',
-  ballotOff: 'opacity-35 grayscale',
   ballotIcon: 'size-3.5',
   points:
     'shrink-0 rounded-full bg-[var(--play-baccalaureat)] px-2 py-0.5 text-xs font-black tabular-nums text-white',
