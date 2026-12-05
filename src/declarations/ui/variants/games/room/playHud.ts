@@ -57,7 +57,7 @@ export const PLAY_HUD = {
   lead: 'absolute top-1/2 left-3 -translate-y-1/2 max-md:hidden md:left-5',
   // Score card
   corner:
-    'absolute right-3 bottom-[calc(var(--play-chat-h,0px)+2rem)] flex w-64 max-w-[40%] flex-col items-end [&>*]:w-full max-md:hidden md:right-5',
+    'play-hud-corner absolute right-3 bottom-[calc(var(--play-chat-h,0px)+2rem)] flex w-64 max-w-[40%] flex-col items-end [&>*]:w-full max-md:hidden md:right-5',
   panel: `${BLOCK} pointer-events-auto flex w-60 max-w-full flex-col gap-1 overflow-hidden px-3 py-2`,
   title:
     'text-base leading-none font-black tracking-tight whitespace-nowrap text-[var(--play-ink)] uppercase',

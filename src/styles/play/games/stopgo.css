@@ -1200,7 +1200,8 @@
 
 /* Boxes sit left of track */
 @media (min-width: 768px) {
-  [data-hud='stopgo'] .play-hud-top {
+  [data-hud='stopgo'] .play-hud-top,
+  [data-hud='stopgo'] .play-hud-corner {
     right: 3.5rem;
   }
   .stopgo-chat.fixed {
