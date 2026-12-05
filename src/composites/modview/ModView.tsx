@@ -25,6 +25,7 @@ import { SplitHandle } from '@/composites/modview/workspace/SplitHandle'
 import { useIsMobileShell } from '@/core/hooks/interaction/layout/measure/useBreakpoint'
 import { useSideWidth } from '@/core/hooks/interaction/layout/rail/useSideWidth'
 import { useBareShell } from '@/core/hooks/interaction/layout/useBareShell'
+import { useStableCallback } from '@/core/hooks/interaction/state/useStableCallback'
 import { useModPreferenceProfile } from '@/core/hooks/interaction/state/moderation/useModPreferences'
 import { useModLayout } from '@/core/hooks/interaction/layout/useModLayout'
 import { recentChatters } from '@/core/lib/modview/chat/compose'
@@ -185,7 +186,7 @@ export const ModView = ({
   const { suggestions, dismiss } = useSuggestions(state, panel, memory, actions.acted)
 
   // Hand sanction counts on suggestion rung
-  const act = (intent: ModViewIntent, context: ActContext = {}) => {
+  const act = useStableCallback((intent: ModViewIntent, context: ActContext = {}) => {
     const chatterId = 'chatterId' in intent ? intent.chatterId : null
     const kind = SUGGESTED_KIND[intent.kind]
     const fit =
@@ -205,7 +206,7 @@ export const ModView = ({
         ? { ...context, offenseId: fit.offense.id, rung: fit.rung }
         : context
     )
-  }
+  })
 
   // Windows this platform & seat can open
   const seat = profile ?? profileOfPermissions(permissions)
