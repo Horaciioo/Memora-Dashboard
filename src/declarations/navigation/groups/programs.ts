@@ -18,7 +18,7 @@ export const PROGRAMS_NAVIGATION: NavigationGroup = {
     {
       href: ROUTES.academy,
       label: 'Academy',
-      icon: 'academy',
+      icon: 'skill',
       permission: Permissions.AcademyRead,
       maturity: 'beta',
     },

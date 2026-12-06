@@ -32,7 +32,7 @@ export const STEERING_NAVIGATION: NavigationGroup = {
     {
       href: ROUTES.meetings,
       label: 'Réunions',
-      icon: 'meetings',
+      icon: 'broadcaster',
       permission: Permissions.MeetingRead,
     },
     {
@@ -67,7 +67,7 @@ export const STEERING_NAVIGATION: NavigationGroup = {
     {
       href: ROUTES.academy,
       label: 'Academy',
-      icon: 'academy',
+      icon: 'skill',
       hiddenIn: [NavigationViews.Lead, NavigationViews.Administration],
       permission: Permissions.AcademyRead,
       maturity: 'beta',

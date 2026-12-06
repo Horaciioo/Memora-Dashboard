@@ -46,12 +46,13 @@ export const RailToolbar = ({ isCompact, onToggle }: RailToolbarProps) => {
       icon: 'search',
       label: NAV_COPY.searchTitle,
       onClick: () => setSearching(true),
-      className: isCompact ? undefined : 'ml-auto',
+      className: 'rail-fold ml-auto',
     },
     {
       icon: 'metrics',
       label: NAV_COPY.status,
       onClick: () => router.push(ROUTES.status),
+      className: 'rail-fold',
     },
     { icon: 'sidebar', label: foldLabel, onClick: onToggle },
   ]

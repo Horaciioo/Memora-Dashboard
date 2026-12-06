@@ -53,6 +53,9 @@ export const LEFT_SIDEBAR = {
   shortcuts: 'rail-shortcuts flex shrink-0 gap-2 px-4 pt-3',
   shortcut:
     'glass-panel flex h-11 flex-1 items-center justify-center rounded-[var(--radius-lg)] border text-[var(--color-ink)] transition-colors hover:text-[var(--color-ink-subtle)]',
+  // Folded rail matches destinations
+  shortcutBare:
+    'flex justify-center rounded-[var(--radius-lg)] py-2.5 text-[var(--color-ink)] aria-[current=page]:bg-[var(--color-surface)]',
   shortcutActive: 'shadow-[var(--shadow-md)]',
   // Unread note
   shortcutFresh: 'shortcut-fresh',

@@ -127,7 +127,8 @@ export const LeftSidebar = ({ viewContext }: LeftSidebarProps) => {
   const topBlock = (
     <>
       <RailShortcuts
-        items={rowShortcuts}
+        items={isCompact ? shortcuts : rowShortcuts}
+        isCompact={isCompact}
         isUnlocking={isTouring}
         live={viewContext.live}
         onSelect={(href) => setSection(href === ROUTES.pages ? 'private' : 'normal')}
@@ -136,7 +137,7 @@ export const LeftSidebar = ({ viewContext }: LeftSidebarProps) => {
       {!isCompact && !isCalendarMenu && liveRowAt >= 0 && (
         <LiveRailNotice live={viewContext.live} pointedAt={pointAt(liveRowAt)} />
       )}
-      {playShortcut && <PlayNotice isCompact={isCompact} />}
+      {!isCompact && playShortcut && <PlayNotice />}
       {!isCompact && !isCalendarMenu && hasInvite && <PlayInviteNotice pointedAt={0.5} />}
     </>
   )

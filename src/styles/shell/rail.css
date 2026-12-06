@@ -97,6 +97,11 @@
 
 .rail-ground[data-compact] .rail-shortcuts {
   flex-direction: column;
+  gap: 1px;
+  margin-inline: 1rem;
+  padding-inline: 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
 }
 
 /* Glyphs share box width */
