@@ -7,7 +7,7 @@ export type FeatureKind = 'page' | 'subpage' | 'game' | 'system'
 
 /**
  * Console sections
- * @type {'everyday' | 'team' | 'work' | 'twitch' | 'discord' | 'training' | 'play' | 'tools' | 'administration'}
+ * @type {'everyday' | 'team' | 'work' | 'twitch' | 'discord' | 'training' | 'play' | 'tools' | 'seasons' | 'administration'}
  */
 
 export type FeatureSection =
@@ -19,6 +19,7 @@ export type FeatureSection =
   | 'training'
   | 'play'
   | 'tools'
+  | 'seasons'
   | 'administration'
 
 /**

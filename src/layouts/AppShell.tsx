@@ -7,6 +7,7 @@ import { PlayEntry } from '@/composites/play/entry/PlayEntry'
 import { BrandSplash } from '@/composites/splash/BrandSplash'
 import { NudgeHost } from '@/composites/notifications/NudgeHost'
 import { RecapHost } from '@/composites/recap/RecapHost'
+import { FrameSnow, useChristmas } from '@/composites/season/christmas'
 import { PlayInviteHost } from '@/composites/play/invites/PlayInviteHost'
 import { AccessSignalListener } from '@/composites/access/AccessSignalListener'
 import { FeatureGate } from '@/composites/features/FeatureGate'
@@ -119,6 +120,7 @@ const AppShellFrame = ({
   const { session, can } = useAuthContext()
   const { isClaimed, isBare, setSlot } = useRailSlot()
   const { isOpen } = useFeatures()
+  const isFestive = useChristmas() && !isBare
 
   useAutoRefresh()
 
@@ -127,7 +129,9 @@ const AppShellFrame = ({
       <div
         className={isBare ? APP_SHELL.frameBare : APP_SHELL.frame}
         data-tone={frameToneOf(viewContext.view)}
+        data-season={isFestive ? 'christmas' : undefined}
       >
+        {isFestive && <FrameSnow />}
         {isBare ? null : isClaimed ? (
           <aside className={LEFT_SIDEBAR.rail}>
             <div ref={setSlot} className={LEFT_SIDEBAR.slot} />

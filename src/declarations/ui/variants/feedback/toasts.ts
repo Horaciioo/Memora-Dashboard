@@ -58,7 +58,7 @@ export const NOTIFICATION_STYLES = {
   // Rule stops short of edges
   footerRule: 'mx-3 block h-px bg-[var(--color-border)]',
   footerLink:
-    'flex min-h-12 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-brand-600)] px-5 py-3 text-base font-bold text-[var(--color-on-brand)] transition-colors hover:bg-[var(--color-brand-700)]',
+    'btn-primary flex min-h-12 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-brand-600)] px-5 py-3 text-base font-bold text-[var(--color-on-brand)] transition-colors hover:bg-[var(--color-brand-700)]',
   footerIcon: 'h-4 w-4',
   list: 'flex flex-col',
   // Inset rule between two rows

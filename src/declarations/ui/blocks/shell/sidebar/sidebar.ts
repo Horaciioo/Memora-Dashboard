@@ -69,7 +69,7 @@ export const LEFT_SIDEBAR = {
     'rail-fold group flex w-full items-center gap-1 px-3 pb-1 text-xs font-bold tracking-wide uppercase',
   // Greyed
   navGroupTitle:
-    'bg-gradient-to-b from-[color-mix(in_srgb,var(--color-ink-subtle)_75%,transparent)] from-30% to-[color-mix(in_srgb,var(--color-ink-subtle)_30%,transparent)] bg-clip-text text-transparent',
+    'rail-group-title bg-gradient-to-b from-[color-mix(in_srgb,var(--color-ink-subtle)_75%,transparent)] from-30% to-[color-mix(in_srgb,var(--color-ink-subtle)_30%,transparent)] bg-clip-text text-transparent',
   navGroupChevron:
     'h-4 w-4 shrink-0 opacity-70 transition-[transform,opacity] group-hover:opacity-100 group-focus-visible:opacity-100 md:h-3.5 md:w-3.5 md:opacity-0',
   navGroupChevronCollapsed: '-rotate-90',

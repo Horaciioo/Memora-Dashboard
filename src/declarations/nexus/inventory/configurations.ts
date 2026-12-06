@@ -51,6 +51,7 @@ export const CONFIGURATION_FILES: Record<ConfigurationFolder, string[]> = {
     'retention',
     'sanctions',
     'search',
+    'season',
     'timeouts',
     'tour',
     'two-factor',

@@ -36,4 +36,5 @@ export { EXERCISE_SETTINGS } from '@/declarations/configurations/settings/academ
 export { APPLICATION_SETTINGS } from '@/declarations/configurations/settings/academy/application'
 export { UNBAN_SETTINGS } from '@/declarations/configurations/settings/unban'
 export { RESPONSIVE_SETTINGS } from '@/declarations/configurations/settings/responsive'
+export { SEASON_SETTINGS } from '@/declarations/configurations/settings/season'
 export { RECAP_SETTINGS } from '@/declarations/configurations/settings/recap'

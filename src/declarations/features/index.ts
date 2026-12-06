@@ -1,9 +1,11 @@
 import { PAGE_FEATURES } from '@/declarations/features/pages'
 import { PLAY_FEATURES } from '@/declarations/features/play'
+import { SEASON_FEATURES } from '@/declarations/features/seasons'
 import { SHELL_FEATURES } from '@/declarations/features/shell'
 import { buildPatterns, matchPath } from '@/declarations/features/match'
 import type { FeatureDefinition, FeatureSection } from '@/declarations/features/types'
 
+export { CHRISTMAS_FEATURE } from '@/declarations/features/seasons'
 export { gameFeatureKey } from '@/declarations/features/play'
 export * from '@/declarations/features/types'
 
@@ -12,7 +14,12 @@ export * from '@/declarations/features/types'
  * @type {FeatureDefinition[]}
  */
 
-export const FEATURES: FeatureDefinition[] = [...PAGE_FEATURES, ...PLAY_FEATURES, ...SHELL_FEATURES]
+export const FEATURES: FeatureDefinition[] = [
+  ...PAGE_FEATURES,
+  ...PLAY_FEATURES,
+  ...SHELL_FEATURES,
+  ...SEASON_FEATURES,
+]
 
 /**
  * Features by key

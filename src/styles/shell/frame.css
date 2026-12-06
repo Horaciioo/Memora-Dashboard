@@ -119,7 +119,9 @@ html:has(.modview-bleed) {
   inset: -100vmax;
   border: 100vmax solid transparent;
   border-radius: calc(100vmax + var(--radius-window));
-  background: var(--gradient-page) border-box fixed;
+  background: var(--gradient-page);
+  background-attachment: fixed;
+  background-origin: border-box;
   -webkit-mask:
     linear-gradient(var(--color-ink) 0 0) padding-box,
     linear-gradient(var(--color-ink) 0 0);
