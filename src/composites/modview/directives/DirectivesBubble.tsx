@@ -18,7 +18,11 @@ export interface DirectivesBubbleProps {
  * @return {JSX.Element}
  */
 
-export const DirectivesBubble = ({ directives, onDismiss, className = STYLES.bubble }: DirectivesBubbleProps) => {
+export const DirectivesBubble = ({
+  directives,
+  onDismiss,
+  className = STYLES.bubble,
+}: DirectivesBubbleProps) => {
   const CloseIcon = ICONS.close
 
   return (

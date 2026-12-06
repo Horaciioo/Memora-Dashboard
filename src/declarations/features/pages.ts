@@ -205,7 +205,8 @@ export const PAGE_FEATURES: FeatureDefinition[] = [
   {
     key: 'lives.modview.info',
     label: 'Mod View mobile : Informations',
-    description: 'La page des consignes, de l’épinglé, des sondages et des prédictions sur téléphone.',
+    description:
+      'La page des consignes, de l’épinglé, des sondages et des prédictions sur téléphone.',
     kind: 'subpage',
     parent: 'lives.modview',
   },

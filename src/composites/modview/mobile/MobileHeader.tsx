@@ -22,12 +22,7 @@ export interface MobileHeaderProps {
  * @return {JSX.Element}
  */
 
-export const MobileHeader = ({
-  title,
-  icon,
-  slotRef,
-  leaveLiveId,
-}: MobileHeaderProps) => {
+export const MobileHeader = ({ title, icon, slotRef, leaveLiveId }: MobileHeaderProps) => {
   const ExitIcon = ICONS.signOut
   const PageIcon = ICONS[icon]
 
