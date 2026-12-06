@@ -127,14 +127,33 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
-    version: '0.16.8',
+    version: '0.17.0',
     date: '2026-12-06',
-    title: 'Correctifs, améliorations et changements visuels',
+    title: 'Onglet consignes, Noël & plein d’améliorations !',
     intro:
-      'Les fiches, l’« Academy », les « Recrutements » et « Memora Play » reçoivent des ajouts et des corrections.',
+      'Une tonne d’améliorations, de corrections ainsi que Noël arrivent sur le serveur, avec un petit cadeau en plus : l’onglet « Consignes » des lives.',
     description:
-      'Les fiches mêlaient trop d’onglets et un lien ne menait pas à celui que tu regardais. Elles sont réorganisées, et plusieurs bugs sont corrigés.',
+      'Les fiches mêlaient trop d’onglets, un lien ne menait pas à celui que tu regardais, et les consignes d’un live n’avaient pas de place. L’onglet « Consignes » est maintenant visible en live, sur téléphone comme sur ordinateur, et Noël s’installe dans Memora.',
     items: [
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.modView,
+        permission: Permissions.LiveRead,
+        text: 'Ajout de l’onglet « Consignes » dans un live : l’équipe y lit les consignes données pour le live, dans la « Mod View » sur ordinateur comme sur téléphone.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        page: ROUTES.modView,
+        permission: Permissions.LiveAnnounce,
+        audience: ChangelogAudiences.Responsables,
+        text: 'Ajout de la possibilité de donner une consigne à l’équipe d’un live : elle apparaît tout de suite chez les modérateurs connectés.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.modView,
+        permission: Permissions.LiveRead,
+        text: 'Amélioration de la « Mod View » sur téléphone : la page « Information » regroupe les consignes, l’épinglé, les sondages et les prédictions.',
+      },
       {
         tag: ChangelogTags.Added,
         text: 'Ajout d’un écran de chargement de Noël : une nuit enneigée et un bonnet posé sur le logo de « Memora ».',
