@@ -128,13 +128,25 @@ export interface ChangelogRelease {
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
     version: '0.16.8',
-    date: '2026-12-05',
+    date: '2026-12-06',
     title: 'Correctifs, améliorations et changements visuels',
     intro:
       'Les fiches, l’« Academy », les « Recrutements » et « Memora Play » reçoivent des ajouts et des corrections.',
     description:
       'Les fiches mêlaient trop d’onglets et un lien ne menait pas à celui que tu regardais. Elles sont réorganisées, et plusieurs bugs sont corrigés.',
     items: [
+      {
+        tag: ChangelogTags.Added,
+        text: 'Ajout d’un écran de chargement de Noël : une nuit enneigée et un bonnet posé sur le logo de « Memora ».',
+      },
+      {
+        tag: ChangelogTags.Added,
+        text: 'Ajout d’un décor de Noël : un village enneigé dans la bannière de chaque page, de la neige qui tombe et de la neige posée sur les encadrés.',
+      },
+      {
+        tag: ChangelogTags.Added,
+        text: 'Ajout de boutons de Noël : les actions principales sont emballées comme des cadeaux, avec un ruban et un nœud dorés.',
+      },
       {
         tag: ChangelogTags.Added,
         text: 'Ajout d’une adresse pour chaque onglet : un lien partagé ou une page rechargée t’y ramène directement.',
@@ -302,6 +314,26 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         permission: Permissions.AcademyRead,
         audience: ChangelogAudiences.Responsables,
         text: 'Correction d’un bug qui pouvait masquer des événements du calendrier d’une séance de « Marsha Academy ».',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        page: ROUTES.modView,
+        permission: Permissions.LiveRead,
+        text: 'Correction d’un bug qui ralentissait la « Mod View » quand le chat d’un live était très actif.',
+      },
+      {
+        tag: ChangelogTags.Fixed,
+        text: 'Correction d’un bug qui pouvait ralentir « Memora » pendant les lives très animés.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        page: ROUTES.members,
+        permission: Permissions.MemberRead,
+        text: 'Amélioration de la fiche d’un membre : le système des « Observateurs » est marqué « Déprécié » dans le choix des fonctions, et le sélectionner affiche un avertissement.',
+      },
+      {
+        tag: ChangelogTags.Improved,
+        text: 'Amélioration visuelle de « Memora » : l’icône de l’application revient au cerveau rose, et les boutons flottants passent au rose.',
       },
     ],
   },
