@@ -9,7 +9,7 @@ export const FLOATING_ADD_STYLES = {
   // Urgent talk corner turns red
   alert: 'dock-alert',
   // Hidden on a phone
-  root: 'group glass-sunset hidden h-14 min-w-14 cursor-pointer items-center justify-center rounded-full border px-4 text-[var(--color-on-sunset)] transition-transform duration-[var(--motion-duration-panel)] md:flex ease-[var(--motion-ease-spring)] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
+  root: 'group glass-accent hidden h-14 min-w-14 cursor-pointer items-center justify-center rounded-full border px-4 text-[var(--color-on-accent-glass)] transition-transform duration-[var(--motion-duration-panel)] md:flex ease-[var(--motion-ease-spring)] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-[var(--color-focus)]',
   // Chat above the button
   chat: 'flex max-w-[calc(100vw-2.5rem)] flex-col rounded-[var(--radius-xl)] transition-[width,height] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
   // Docked above the button
@@ -18,9 +18,9 @@ export const FLOATING_ADD_STYLES = {
   chatSize: 'h-[min(34rem,calc(100dvh-12rem))] w-[26rem]',
   // Memora's card
   chatHead:
-    'flex shrink-0 items-center gap-3 rounded-t-[var(--radius-xl)] border-b border-[var(--color-border)] bg-[linear-gradient(115deg,color-mix(in_srgb,var(--color-sunset-pink)_24%,transparent),color-mix(in_srgb,var(--color-sunset-amber)_18%,transparent))] py-3 pr-2 pl-4',
+    'flex shrink-0 items-center gap-3 rounded-t-[var(--radius-xl)] border-b border-[var(--color-border)] bg-[linear-gradient(115deg,color-mix(in_srgb,var(--color-accent-glass-from)_24%,transparent),color-mix(in_srgb,var(--color-accent-glass-to)_18%,transparent))] py-3 pr-2 pl-4',
   chatHeadMark:
-    'glass-sunset flex h-11 w-11 shrink-0 items-center justify-center rounded-full border',
+    'glass-accent flex h-11 w-11 shrink-0 items-center justify-center rounded-full border',
   chatHeadGlyph: 'brain-mark-white h-6',
   chatHeadText: 'flex min-w-0 flex-1 flex-col',
   chatHeadTitle: 'flex items-center gap-2',
@@ -35,7 +35,7 @@ export const FLOATING_ADD_STYLES = {
   // Questions dropped one after the other
   chatPicks: 'mt-2 flex flex-col items-start gap-2',
   chatAction:
-    'replica-message-in glass-sunset cursor-pointer rounded-full border px-4 py-2 text-left text-sm font-semibold text-[var(--color-on-sunset)] transition-transform duration-150 hover:-translate-y-0.5',
+    'replica-message-in glass-accent cursor-pointer rounded-full border px-4 py-2 text-left text-sm font-semibold text-[var(--color-on-accent-glass)] transition-transform duration-150 hover:-translate-y-0.5',
   chatIcons: 'flex flex-wrap gap-2',
   // Round icon
   chatPick:
@@ -51,7 +51,7 @@ export const FLOATING_ADD_STYLES = {
     'flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--color-ink)] transition-transform duration-150 hover:-translate-y-0.5',
   chatStopGlyph: 'size-3 rounded-[2px] bg-[var(--color-surface)]',
   chatSend:
-    'glass-sunset flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border text-[var(--color-on-sunset)] transition-transform duration-150 hover:-translate-y-0.5 disabled:cursor-default disabled:opacity-50 disabled:hover:translate-y-0',
+    'glass-accent flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border text-[var(--color-on-accent-glass)] transition-transform duration-150 hover:-translate-y-0.5 disabled:cursor-default disabled:opacity-50 disabled:hover:translate-y-0',
   chatSendGlyph: 'h-4 w-4',
   // Label
   label:

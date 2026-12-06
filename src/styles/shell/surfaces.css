@@ -43,7 +43,7 @@
   }
 }
 
-/* Thick glass over sunset halos */
+/* Thick glass over colour halos */
 @layer components {
   .card-surface,
   .glass-thick {
@@ -89,77 +89,20 @@
   }
 }
 
-/* GTA VI dusk glass buttons */
-.glass-sunset {
+/* Accent glass buttons */
+.glass-accent {
   background:
-    linear-gradient(150deg, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0) 60%),
-    linear-gradient(
-      115deg,
-      color-mix(in srgb, var(--color-sunset-dusk) 62%, transparent),
-      color-mix(in srgb, var(--color-sunset-pink) 72%, transparent) 30%,
-      color-mix(in srgb, var(--color-sunset-coral) 64%, transparent) 66%,
-      color-mix(in srgb, var(--color-sunset-amber) 60%, transparent)
-    );
-  -webkit-backdrop-filter: blur(var(--glass-thick-blur)) saturate(var(--glass-thick-saturate));
-  backdrop-filter: blur(var(--glass-thick-blur)) saturate(var(--glass-thick-saturate));
+    linear-gradient(150deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0) 60%),
+    var(--gradient-accent-glass);
   border-color: var(--glass-thick-line);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.75),
-    inset 0 0 18px rgb(255 255 255 / 0.3),
-    var(--shadow-sunset);
+  box-shadow: var(--shadow-accent-glass);
 }
 
-/* Polish sweep glint on hover */
-.sunset-polish {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.sunset-polish::after {
-  content: '';
-  position: absolute;
-  inset: -20% auto -20% 0;
-  width: 45%;
-  background: linear-gradient(
-    105deg,
-    transparent 0%,
-    rgb(255 255 255 / 0.55) 50%,
-    transparent 100%
-  );
-  transform: translateX(-130%) skewX(-18deg);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.sunset-polish:hover::after {
-  opacity: 1;
-  transform: translateX(300%) skewX(-18deg);
-  transition:
-    transform 700ms var(--ease-out, ease-out),
-    opacity 120ms ease-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sunset-polish::after {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .glass-sunset {
-    background: var(--gradient-sunset);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-
-/* Urgent talk sunset turns red */
+/* Urgent talk turns red */
 .dock-alert {
-  --color-sunset-dusk: var(--color-danger);
-  --color-sunset-pink: var(--color-danger);
-  --color-sunset-coral: color-mix(in srgb, var(--color-danger) 78%, var(--color-surface-raised));
-  --color-sunset-amber: color-mix(in srgb, var(--color-danger) 58%, var(--color-surface-raised));
+  --color-accent-glass-from: var(--color-danger);
+  --color-accent-glass-to: var(--color-danger);
+  --gradient-accent-glass: linear-gradient(var(--color-danger), var(--color-danger));
 }
 
 .dock-alert .speech-bubble {

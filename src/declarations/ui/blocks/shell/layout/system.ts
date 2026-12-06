@@ -27,7 +27,7 @@ export const SYSTEM_SCREEN = {
 export const UPDATE_BUTTON = {
   wrapper: 'flex min-w-0 flex-col gap-1.5',
   button:
-    'glass-sunset rail-fold w-full rounded-[var(--radius-xl)] border px-3 py-2 text-center text-sm font-semibold text-[var(--color-on-sunset)] transition-transform hover:brightness-105 active:scale-[0.98] motion-reduce:transition-none',
+    'glass-accent rail-fold w-full rounded-[var(--radius-xl)] border px-3 py-2 text-center text-sm font-semibold text-[var(--color-on-accent-glass)] transition-transform hover:brightness-105 active:scale-[0.98] motion-reduce:transition-none',
   note: 'glass-panel flex flex-col gap-2 rounded-[var(--radius-lg)] border px-3 py-2 text-xs text-[var(--color-ink-muted)]',
   actions: 'flex items-center justify-end gap-3',
   link: 'font-semibold text-[var(--color-ink)] transition-colors hover:text-[var(--color-ink-subtle)]',

@@ -22,24 +22,18 @@
   --page-wash: 9%;
   --page-base: #f4f2f7;
 
-  /* GTA VI dusk palette unofficial */
-  --color-sunset-dusk: #d447c0;
-  --color-sunset-pink: #ff3d8b;
-  --color-sunset-coral: #ff6f5e;
-  --color-sunset-amber: #ffb340;
-  --color-on-sunset: #2b1020;
-  --shadow-sunset: 0 6px 18px -6px rgb(255 61 139 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.45);
-  --gradient-sunset: linear-gradient(
+  /* Accent glass buttons */
+  --color-accent-glass-from: var(--color-brand-500);
+  --color-accent-glass-to: var(--color-brand-600);
+  --color-on-accent-glass: var(--color-on-brand);
+  --shadow-accent-glass:
+    0 6px 18px -6px color-mix(in srgb, var(--color-accent-glass-to) 55%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.45);
+  --gradient-accent-glass: linear-gradient(
     115deg,
-    var(--color-sunset-dusk) 0%,
-    var(--color-sunset-pink) 30%,
-    var(--color-sunset-coral) 66%,
-    var(--color-sunset-amber) 100%
+    var(--color-accent-glass-from),
+    var(--color-accent-glass-to)
   );
-}
-
-:root.dark {
-  --shadow-sunset: 0 6px 20px -6px rgb(255 61 139 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.35);
 }
 
 /* Rebuilt on app-tone for colour */
