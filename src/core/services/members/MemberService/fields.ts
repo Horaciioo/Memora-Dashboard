@@ -8,6 +8,7 @@ import { MEMBER_STATUS_REGISTRY, ROLE_REGISTRY } from '@/declarations/access/rol
 import { FORM_SETTINGS } from '@/declarations/configurations/settings'
 import { FORM_GROUPS } from '@/declarations/ui/copy'
 import { MEMBER_FIELD_COPY, MEMBER_FIELD_INFO } from '@/declarations/members/copy'
+import { DEPRECATED_FUNCTIONS } from '@/declarations/members/deprecations'
 import { LANGUAGE_OPTIONS, timezoneOptions } from '@/declarations/system/locales'
 import type { FieldDefinition } from '@/types/content/forms'
 import { MemberStatuses } from '@/utils/constants/access/hierarchy'
@@ -53,6 +54,7 @@ export const memberFields = async (isAdmin = false): Promise<FieldDefinition[]> 
       .flatMap((entry) =>
         rowsToOptions([entry]).map((option) => ({
           ...option,
+          ...DEPRECATED_FUNCTIONS[entry.name],
           // Secondary functions share one category
           group:
             kind === FunctionKinds.Secondary

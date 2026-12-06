@@ -111,6 +111,10 @@ export interface FieldOption {
   prefix?: string
   // Flat word trailing the label
   tag?: OptionTag
+  // Lifecycle tag after the label
+  maturity?: MaturityName
+  // Toast raised once picked
+  warning?: { title: string; description: string }
   group?: string
   // A line is drawn under it
   hasDividerAfter?: boolean
