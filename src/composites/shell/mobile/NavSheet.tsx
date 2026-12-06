@@ -7,9 +7,10 @@ import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { BottomSheet } from '@/components/structures/overlays/BottomSheet'
 import { RailNav } from '@/composites/shell/rail/RailNav'
 import { RailShortcuts } from '@/composites/shell/rail/RailShortcuts'
+import { SantaHat, useChristmas } from '@/composites/season/christmas'
 import { useRailEntries } from '@/core/hooks/interaction/layout/useRailEntries'
 import { ROUTES } from '@/declarations/navigation'
-import { NAV_SHEET } from '@/declarations/ui/blocks'
+import { CREATOR_MENU, NAV_SHEET } from '@/declarations/ui/blocks'
 import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { BOTTOM_SHEET } from '@/declarations/ui/variants'
@@ -50,6 +51,7 @@ export const NavSheet = ({
   const { isTouring } = useTour()
   const { shortcuts, groups } = useRailEntries(viewContext)
   const BellIcon = ICONS.bell
+  const isFestive = useChristmas()
 
   // Page reached closes sheet
   useEffect(() => {
@@ -85,7 +87,10 @@ export const NavSheet = ({
             onClick={onAccount}
             className={NAV_SHEET.account}
           >
-            <Avatar name={session.displayName} src={session.avatarUrl} size="sm" />
+            <span className={CREATOR_MENU.portrait}>
+              <Avatar name={session.displayName} src={session.avatarUrl} size="sm" />
+              {isFestive && <SantaHat className="xmas-hat-portrait" />}
+            </span>
             <span className={NAV_SHEET.accountName}>{session.displayName}</span>
           </button>
           <Link
