@@ -13,7 +13,7 @@ import { cn } from '@/utils/classnames'
 // Name of each page
 const TITLES: Record<MobilePageKey, string> = {
   settings: COPY.pageSettings,
-  team: COPY.pageTeam,
+  info: COPY.pageInfo,
   live: COPY.pageLive,
   feed: COPY.pageFeed,
 }

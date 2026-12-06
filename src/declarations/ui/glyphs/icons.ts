@@ -364,6 +364,7 @@ export const ICONS = {
   viewer: phosphor(Eye),
   chat: phosphor(ChatCircleText),
   teamChat: phosphor(Chats),
+  directives: phosphor(Scroll),
   stream: phosphor(Broadcast),
   streamOff: phosphor(VideoCameraSlash),
   modActions: phosphor(Gavel),

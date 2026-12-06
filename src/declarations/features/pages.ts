@@ -203,9 +203,9 @@ export const PAGE_FEATURES: FeatureDefinition[] = [
     parent: 'lives.modview.settings',
   },
   {
-    key: 'lives.modview.team',
-    label: 'Mod View mobile : Chat d’équipe',
-    description: 'La page du chat d’équipe de la Mod View sur téléphone.',
+    key: 'lives.modview.info',
+    label: 'Mod View mobile : Informations',
+    description: 'La page des consignes, de l’épinglé, des sondages et des prédictions sur téléphone.',
     kind: 'subpage',
     parent: 'lives.modview',
   },
@@ -230,6 +230,14 @@ export const PAGE_FEATURES: FeatureDefinition[] = [
     kind: 'subpage',
     parent: 'lives',
     api: ['/api/lives/*/team-chat'],
+  },
+  {
+    key: 'lives.directives',
+    label: 'Consignes',
+    description: 'Les consignes des responsables à l’équipe pendant un live.',
+    kind: 'subpage',
+    parent: 'lives',
+    api: ['/api/lives/*/directives'],
   },
   {
     key: 'lives.rollCall',

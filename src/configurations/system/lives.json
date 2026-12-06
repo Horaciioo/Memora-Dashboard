@@ -90,5 +90,8 @@
   "pollRefreshSeconds": 3,
   "pollResultSeconds": 30,
   "hubHistoryLimit": 4,
-  "teamChatEmojiMax": 16
+  "teamChatEmojiMax": 16,
+  "directiveBubbleSeconds": 20,
+  "directiveMaxLength": 500,
+  "directivesMax": 50
 }

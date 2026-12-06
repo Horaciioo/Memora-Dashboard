@@ -470,24 +470,8 @@ export const ModView = ({
           }}
           viewerCard={viewerCard}
           options={pageOptions}
-          team={
-            team && live
-              ? {
-                  liveId: live.id,
-                  viewerId: live.viewerId,
-                  seats: {
-                    members: live.members,
-                    coordinatorIds: live.coordinatorIds,
-                    designatedId: LIVE_SETTINGS.teamChatMentionAccountId,
-                  },
-                  isLocked: watchOnly,
-                  tools: team,
-                  focuses: focus.focuses,
-                  coordinatorIds: live.coordinatorIds,
-                  canReinforce: !watchOnly && permissions.includes(Permissions.LiveAnnounce),
-                }
-              : undefined
-          }
+          liveId={live?.id}
+          canDirect={!watchOnly && permissions.includes(Permissions.LiveAnnounce)}
           leaveLiveId={live?.id}
           endLiveId={live?.canEnd && !watchOnly ? live.id : undefined}
           isWatchOnly={watchOnly || !live}
@@ -529,6 +513,7 @@ export const ModView = ({
                       live.coordinatorIds.includes(live.viewerId)
                     ),
                     canReinforce: !watchOnly && permissions.includes(Permissions.LiveAnnounce),
+                    canDirect: !watchOnly && permissions.includes(Permissions.LiveAnnounce),
                     chat: {
                       viewerId: live.viewerId,
                       isLocked: watchOnly,

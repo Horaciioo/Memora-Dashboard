@@ -1,5 +1,6 @@
 'use client'
 
+import { MobileDirectivesBox } from '@/composites/modview/mobile/MobileDirectivesBox'
 import { PinnedBar } from '@/composites/modview/chat/PinnedBar'
 import { PollBar } from '@/composites/modview/votes/PollBar'
 import { PredictionBar } from '@/composites/modview/votes/PredictionBar'
@@ -13,6 +14,9 @@ export interface MobileInfoTabProps {
   state: ModViewState
   gate: GateCheck
   onAct: ActRunner
+  // Directives need a live
+  liveId?: string
+  canDirect: boolean
 }
 
 /**
@@ -21,8 +25,9 @@ export interface MobileInfoTabProps {
  * @return {JSX.Element}
  */
 
-export const MobileInfoTab = ({ state, gate, onAct }: MobileInfoTabProps) => (
+export const MobileInfoTab = ({ state, gate, onAct, liveId, canDirect }: MobileInfoTabProps) => (
   <div className={cn(MODVIEW_MOBILE.scroll, MODVIEW_MOBILE.scrollEven)}>
+    <MobileDirectivesBox liveId={liveId} canAdd={canDirect} />
     <section className={MODVIEW_MOBILE.box}>
       <h2 className={MODVIEW_MOBILE.boxTitle}>{COPY.pinned}</h2>
       {state.pinned ? (

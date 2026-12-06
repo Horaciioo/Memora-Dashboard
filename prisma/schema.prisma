@@ -424,6 +424,7 @@ model Account {
   livesAnnounced        Live[]                   @relation("LiveAnnouncer")
   liveCoordinations     LiveCoordination[]
   liveTeamMessages      LiveTeamMessage[]
+  liveDirectives        LiveDirective[]
   liveTeamReactions     LiveTeamReaction[]
   liveSeats             LiveMember[]
   playSessionsHosted    PlaySession[]            @relation("PlaySessionHost")
@@ -2037,6 +2038,7 @@ model Live {
   samples        LiveSample[]
   chatMessages   LiveChatMessage[]
   teamMessages   LiveTeamMessage[]
+  directives     LiveDirective[]
 
   @@unique([platform, streamExternalId])
   @@index([status])
@@ -2303,6 +2305,22 @@ model LiveTeamMessage {
 
   @@index([liveId, createdAt])
   @@map("live_team_messages")
+}
+
+// Instruction a responsable gave the team
+model LiveDirective {
+  id        String   @id @default(cuid())
+  liveId    String
+  authorId  String
+  // Encrypted at rest
+  body      String
+  createdAt DateTime @default(now())
+
+  live   Live    @relation(fields: [liveId], references: [id], onDelete: Cascade)
+  author Account @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([liveId, createdAt])
+  @@map("live_directives")
 }
 
 // Emoji a member left on message
