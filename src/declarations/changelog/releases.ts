@@ -141,6 +141,10 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
       },
       {
         tag: ChangelogTags.Added,
+        text: 'Ajout d’un bonnet de Noël sur ton portrait, dans la barre latérale et dans le menu sur téléphone.',
+      },
+      {
+        tag: ChangelogTags.Added,
         text: 'Ajout d’un décor de Noël : un village enneigé dans la bannière de chaque page, de la neige qui tombe et de la neige posée sur les encadrés.',
       },
       {
