@@ -82,7 +82,6 @@ export {
   markPlayActivitiesRead,
   readPlayActivities,
 } from '@/core/services/play/PlayActivityService'
-export { readPlayActivity } from '@/core/services/play/PlayJournalService'
 export {
   announceInChat,
   listMessages,

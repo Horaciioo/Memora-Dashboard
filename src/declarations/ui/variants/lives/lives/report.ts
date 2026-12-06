@@ -1,4 +1,5 @@
 import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
+import { BLURRED_BACKDROP } from '@/declarations/ui/variants/surfaces/media'
 
 /**
  * Creator bilan poster then lede
@@ -7,7 +8,7 @@ import { PROPERTY_LABEL } from '@/declarations/ui/variants/controls'
 
 export const CREATOR_BILAN = {
   hero: 'relative isolate flex min-h-[18rem] flex-col justify-end gap-4 overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-media-shade)] p-6 text-[var(--color-on-media)] shadow-[var(--shadow-lg)] sm:p-10',
-  backdrop: 'absolute inset-0 -z-20 h-full w-full scale-110 object-cover blur-2xl saturate-150',
+  backdrop: BLURRED_BACKDROP,
   wash: 'absolute inset-0 -z-10 bg-[radial-gradient(80%_70%_at_20%_30%,transparent,color-mix(in_srgb,var(--color-media-shade)_75%,transparent))]',
   heroRow: 'flex flex-wrap items-end gap-6',
   portrait: 'shrink-0 shadow-[var(--shadow-lg)] ring-4 ring-[var(--color-on-media)]',

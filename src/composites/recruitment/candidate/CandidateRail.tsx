@@ -16,7 +16,7 @@ import { HISTORY_COPY } from '@/declarations/recruitment/historyCopy'
 import { RECRUITMENT_FIELD_COPY } from '@/declarations/recruitment/copy'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { MEMBER_FILE } from '@/declarations/ui/blocks'
-import { CANDIDATE_RAIL } from '@/declarations/ui/variants'
+import { CANDIDATE_RAIL, FILE_RAIL } from '@/declarations/ui/variants'
 import type { CandidateView } from '@/types/organisation/recruitment'
 import { cn } from '@/utils/classnames'
 
@@ -44,14 +44,14 @@ export const CandidateRail = ({ candidate, record, footer }: CandidateRailProps)
   return (
     <>
       <aside className={MEMBER_FILE.rail}>
-        <div className={CANDIDATE_RAIL.head}>
+        <div className={FILE_RAIL.head}>
           <Avatar
             name={candidate.name}
             src={candidate.avatarUrl}
             size="lg"
             className="md:h-24 md:w-24 md:text-2xl"
           />
-          <div className={CANDIDATE_RAIL.identity}>
+          <div className={FILE_RAIL.identity}>
             <span className={CANDIDATE_RAIL.nameLine}>
               <InlineText
                 id="candidate-display-name"
@@ -59,7 +59,7 @@ export const CandidateRail = ({ candidate, record, footer }: CandidateRailProps)
                 disabled={!can.writeCandidates}
                 maxLength={80}
                 placeholder={RECRUITMENT_FIELD_COPY.displayName}
-                className={cn(CANDIDATE_RAIL.name, isBanned && CANDIDATE_RAIL.nameBanned)}
+                className={cn(FILE_RAIL.name, isBanned && CANDIDATE_RAIL.nameBanned)}
                 onCommit={(next) => record.saveField('displayName', next)}
               />
               {isBanned && (

@@ -31,7 +31,6 @@ export const TWITCH_FUNDAMENTALS: Course = {
   surface: 'twitch',
   functions: [FunctionNames.Lives],
   minutes: 35,
-  maturity: 'new',
   intro: {
     objective:
       'À l’issue de celle-ci, tu comprendras nos méthodologies d’application, notre politique de Modération ainsi que les bases de la Vue Modérateur.',

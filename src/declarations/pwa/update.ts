@@ -3,7 +3,7 @@
  * @type {string}
  */
 
-export const ICON_REVISION = '2026-11-16-sunset'
+export const ICON_REVISION = '2026-12-06-brain'
 
 /**
  * Device revision kept

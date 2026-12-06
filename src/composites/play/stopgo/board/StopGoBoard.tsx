@@ -55,7 +55,7 @@ export const StopGoBoard = ({
   const isMobile = useIsMobileShell()
   const hasFlights = usePlayPref(PlayGames.StopGo, 'flights')
   const isFollowing = usePlayPref(PlayGames.StopGo, 'follow')
-  const { flights, marks, land } = useStopGoFx(board, hasFlights)
+  const { flights, shuffleNo, marks, land } = useStopGoFx(board, hasFlights)
   const { players, target } = board
   const lanes = players.length
   const plan = useMemo(() => trackOf(target, lanes), [target, lanes])
@@ -170,6 +170,7 @@ export const StopGoBoard = ({
         names={Object.fromEntries(faces.map(({ id, name }) => [id, name]))}
         avatars={Object.fromEntries(faces.map(({ id, avatarUrl }) => [id, avatarUrl]))}
         colors={colors}
+        shuffleNo={shuffleNo}
       />
       <StopGoHud
         sessionId={sessionId}

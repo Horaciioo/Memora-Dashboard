@@ -1,13 +1,13 @@
 'use client'
 
-import { useSearchParams } from 'next/navigation'
-import { useState } from 'react'
+import { useRoutedTab } from '@/core/hooks/interaction/layout/useRoutedTab'
+import { tabHref } from '@/core/lib/navigation/tabPath'
 
-import { ActivityPanel } from '@/components/structures/data/timelines/ActivityPanel'
+import { HistoryLog } from '@/components/structures/page/file/HistoryLog'
 import { FileTabs } from '@/components/structures/page/file/FileTabs'
 import { CandidateBilanTab } from '@/composites/recruitment/candidate/CandidateBilanTab'
 import { CandidateComments } from '@/composites/recruitment/candidate/CandidateComments'
-import { CandidateBack } from '@/composites/recruitment/candidate/CandidateBack'
+import { FileBack } from '@/composites/shared/FileBack'
 import { CandidateRail } from '@/composites/recruitment/candidate/CandidateRail'
 import { CandidateManagementTab } from '@/composites/recruitment/candidate/CandidateManagementTab'
 import { CandidateOverview } from '@/composites/recruitment/candidate/CandidateOverview'
@@ -25,7 +25,7 @@ import { useCandidateRecord } from '@/core/hooks/data/recruitment/useCandidateRe
 import type { CandidateStage } from '@/core/lib/recruitment/candidates/candidateTimeline'
 import { candidateStates, progressOf } from '@/core/lib/recruitment/candidates/candidateTimeline'
 import { ROUTES } from '@/declarations/navigation'
-import { CANDIDATE_COPY, CANDIDATE_TAB_PARAM } from '@/declarations/recruitment/candidateCopy'
+import { CANDIDATE_COPY } from '@/declarations/recruitment/candidateCopy'
 import { SESSION_FILE_COPY } from '@/declarations/ui/copy'
 import { MEMBER_FILE } from '@/declarations/ui/blocks'
 import { useMenu } from '@/managers/front-end'
@@ -56,7 +56,7 @@ const CandidateBody = ({
   // Viewer is a recruiter or above
   canManageFile: boolean
 }) => {
-  const [tab, setTab] = useState(useSearchParams().get(CANDIDATE_TAB_PARAM) ?? 'overview')
+  const { tab = 'overview', setTab } = useRoutedTab('candidate')
   const { detail, file, can, candidateMenu } = useRecruitmentState()
   const { contextMenu } = useMenu()
   const candidate = file.candidates.find((entry) => entry.id === candidateId)!
@@ -70,7 +70,7 @@ const CandidateBody = ({
   const progress = progressOf(candidate, record.values)
   const states = candidateStates(progress, detail.outcomes, candidate.stageMarks, useClock())
 
-  const back = `${ROUTES.recruitment(detail.summary.id)}?${CANDIDATE_TAB_PARAM}=candidates`
+  const back = tabHref(ROUTES.recruitment(detail.summary.id), 'candidates')
 
   const timelineProps = {
     states,
@@ -81,7 +81,7 @@ const CandidateBody = ({
 
   return (
     <div className={MEMBER_FILE.layout}>
-      <CandidateBack label={CANDIDATE_COPY.back} href={back} />
+      <FileBack label={CANDIDATE_COPY.back} href={back} />
       {/* Phone rail overview only */}
       <div
         className={cn(MEMBER_FILE.railStack, tab !== 'overview' && 'hidden md:flex')}
@@ -119,6 +119,12 @@ const CandidateBody = ({
               ),
             },
             {
+              value: 'report',
+              label: CANDIDATE_COPY.tabBilan,
+              icon: 'note',
+              render: () => <CandidateBilanTab candidate={candidate} />,
+            },
+            {
               value: 'management',
               label: CANDIDATE_COPY.tabManagement,
               icon: 'settings',
@@ -126,17 +132,17 @@ const CandidateBody = ({
               render: () => <CandidateManagementTab candidate={candidate} record={record} />,
             },
             {
-              value: 'report',
-              label: CANDIDATE_COPY.tabBilan,
-              icon: 'note',
-              render: () => <CandidateBilanTab candidate={candidate} />,
-            },
-            {
               value: 'logs',
               label: SESSION_FILE_COPY.tabLogs,
               icon: 'history',
               visible: can.readLogs,
-              render: () => <ActivityPanel entries={activity} />,
+              render: () => (
+                <HistoryLog
+                  entries={activity}
+                  emptyTitle={SESSION_FILE_COPY.logsEmptyTitle}
+                  emptyDescription={SESSION_FILE_COPY.logsEmptyDescription}
+                />
+              ),
             },
           ]}
         />

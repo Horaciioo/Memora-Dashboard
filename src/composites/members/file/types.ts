@@ -1,3 +1,4 @@
+import type { ModeratingNowView } from '@/types/live/moderation'
 import type { PermissionLayers } from '@/core/lib/permissions'
 import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
 import type { FieldDefinition } from '@/types/content/forms'
@@ -33,6 +34,6 @@ export interface MemberFileTabsProps {
   // Memora Play
   participations: MemberParticipation[]
   playPresence: PlayPresence | null
-  playActivity: ActivityEntry[]
+  moderating: ModeratingNowView | null
   playAdmin: PlayAdminState | null
 }

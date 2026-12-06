@@ -1,5 +1,8 @@
 'use client'
 
+import { Section } from '@/components/structures/page/Section'
+import { PromotionTimeline } from '@/composites/academy/timeline/PromotionTimeline'
+import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { AvatarStack } from '@/components/elements/display/avatars/Avatar'
 import { RecordId } from '@/components/elements/display/RecordId'
 import { Status } from '@/components/elements/display/Status'
@@ -9,7 +12,6 @@ import {
   FileOverview,
   type FileOverviewGroup,
 } from '@/components/structures/page/file/FileOverview'
-import { SessionDesk } from '@/composites/academy/session/SessionDesk'
 import { useSessionState } from '@/composites/academy/session/SessionFileContext'
 import { useRecordFile } from '@/core/hooks/data/work/useRecordFile'
 import { API_ROUTES } from '@/core/lib/api/routes'
@@ -95,8 +97,7 @@ export const OverviewTab = () => {
     {
       id: 'session',
       title: SESSION_FILE_COPY.informations,
-      entries: [...entries, ...team],
-      side: can.writeReviews || can.validateReviews ? <SessionDesk /> : undefined,
+      rows: [entries, team],
     },
   ]
 
@@ -109,6 +110,9 @@ export const OverviewTab = () => {
       onCommit={record.saveField}
     >
       <div className={FILE_BOX.stack}>
+        <Section title={ACADEMY_COPY.tabTimeline} bare>
+          <PromotionTimeline />
+        </Section>
         {can.readNotes && (
           <CommentThread
             comments={comments.comments}

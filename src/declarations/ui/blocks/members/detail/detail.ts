@@ -16,6 +16,11 @@ export const DETAIL_BLOCK = {
   grid: `grid grid-cols-2 ${PROPERTY_SPACING.rows} ${PROPERTY_SPACING.columns}`,
   // Three on one line from md
   gridInline: `grid grid-cols-2 md:grid-cols-3 ${PROPERTY_SPACING.rows} ${PROPERTY_SPACING.columns}`,
+  // One subject per line
+  gridRow: `grid grid-cols-2 lg:grid-cols-4 ${PROPERTY_SPACING.rows} ${PROPERTY_SPACING.columns}`,
+  rows: 'flex flex-col divide-y divide-[var(--color-border)] *:py-4 *:first:pt-0 *:last:pb-0',
+  // Full width until lg
+  entryRowWide: `flex min-w-0 flex-col col-span-2 lg:col-span-1 ${PROPERTY_SPACING.within}`,
   entry: `flex min-w-0 flex-col ${PROPERTY_SPACING.within}`,
   stack: `flex flex-col ${PROPERTY_SPACING.rows}`,
   // Side by side on a phone

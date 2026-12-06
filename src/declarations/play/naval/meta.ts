@@ -15,4 +15,5 @@ export const NAVAL_META: PlayGameMeta = {
   minPlayers: NAVAL_SETTINGS.minPlayers,
   maxPlayers: NAVAL_SETTINGS.maxPlayers,
   playable: APP_ENVIRONMENT === 'dev' || APP_ENVIRONMENT === 'staging',
+  maturity: 'new',
 }

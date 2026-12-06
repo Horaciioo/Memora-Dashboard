@@ -243,7 +243,7 @@ const discardMove = (input: StopGoBotInput, me: Player, you: You): StopGoBotMove
 }
 
 /**
- * Card kept out of Good draw
+ * Card chosen out of offer
  * @param {StopGoBotInput} input - Bot & board
  * @param {Player} me - Bot
  * @param {You} you - Private part
@@ -252,11 +252,13 @@ const discardMove = (input: StopGoBotInput, me: Player, you: You): StopGoBotMove
 
 const pickMove = (input: StopGoBotInput, me: Player, you: You): StopGoBotMove => {
   const picks = you.hand.filter((card) => card.isPicking)
+  // Mystery hands over the weakest
+  const sign = you.sealTargetId ? -1 : 1
   const best =
     input.level === PlayBotKinds.Easy
       ? picks[0]
       : [...picks].sort(
-          (a, b) => worthOf(b.key, me, input.board) - worthOf(a.key, me, input.board)
+          (a, b) => sign * (worthOf(b.key, me, input.board) - worthOf(a.key, me, input.board))
         )[0]
 
   return move(input.board, 'pick', { cardId: best?.id })

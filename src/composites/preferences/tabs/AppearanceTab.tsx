@@ -34,7 +34,7 @@ export const AppearanceTab = () => (
     <SettingsGroup title={SANCTION_COLOUR_COPY.title}>
       <SanctionColourPicker />
     </SettingsGroup>
-    <SettingsGroup title={PREFERENCES_COPY.colorVisionTitle} maturity="beta">
+    <SettingsGroup title={PREFERENCES_COPY.colorVisionTitle}>
       <ColorVisionPreferences />
     </SettingsGroup>
   </div>

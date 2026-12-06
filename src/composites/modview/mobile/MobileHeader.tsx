@@ -3,19 +3,14 @@
 import AppLink from '@/components/elements/navigation/AppLink'
 import { LeaveModViewButton } from '@/composites/modview/LeaveModViewButton'
 import { MODVIEW_MOBILE_COPY as COPY } from '@/declarations/modview/mobile'
-import { MODVIEW_TEAM_COPY as TEAM_COPY } from '@/declarations/modview/settings/watch'
 import { ROUTES } from '@/declarations/navigation'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_MOBILE } from '@/declarations/ui/variants'
-import { cn } from '@/utils/classnames'
 
 export interface MobileHeaderProps {
   title: string
   icon: IconName
-  onTeam?: () => void
-  // Colour class of the team glyph
-  teamTone?: string
   // Corner where page puts controls
   slotRef: (element: HTMLElement | null) => void
   leaveLiveId?: string
@@ -27,17 +22,9 @@ export interface MobileHeaderProps {
  * @return {JSX.Element}
  */
 
-export const MobileHeader = ({
-  title,
-  icon,
-  onTeam,
-  teamTone,
-  slotRef,
-  leaveLiveId,
-}: MobileHeaderProps) => {
+export const MobileHeader = ({ title, icon, slotRef, leaveLiveId }: MobileHeaderProps) => {
   const ExitIcon = ICONS.signOut
   const PageIcon = ICONS[icon]
-  const TeamIcon = ICONS.sword
 
   return (
     <header className={MODVIEW_MOBILE.header}>
@@ -46,17 +33,6 @@ export const MobileHeader = ({
       </span>
       <h1 className={MODVIEW_MOBILE.headerTitle}>{title}</h1>
       <div ref={slotRef} className={MODVIEW_MOBILE.slot} />
-      {onTeam && (
-        <button
-          type="button"
-          className={MODVIEW_MOBILE.teamTab}
-          aria-label={TEAM_COPY.title}
-          title={TEAM_COPY.title}
-          onClick={onTeam}
-        >
-          <TeamIcon className={cn(MODVIEW_MOBILE.exitIcon, teamTone)} aria-hidden="true" />
-        </button>
-      )}
       {leaveLiveId ? (
         <LeaveModViewButton liveId={leaveLiveId} />
       ) : (

@@ -11,7 +11,7 @@ export const BAC_MODES = [
   {
     key: 'flash',
     label: 'Éclair',
-    hint: 'Trois catégories, des manches de trente secondes.',
+    hint: 'Les mêmes catégories, des manches de trente secondes.',
     icon: 'playClock' as IconName,
   },
 ]

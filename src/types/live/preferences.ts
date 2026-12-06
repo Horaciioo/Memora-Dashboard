@@ -27,10 +27,10 @@ import type { ChatModeName } from '@/types/live/chat'
 
 /**
  * Page of the phone Mod View
- * @typedef {'settings' | 'team' | 'live' | 'feed'} MobilePageKey
+ * @typedef {'settings' | 'info' | 'live' | 'feed'} MobilePageKey
  */
 
-export type MobilePageKey = 'settings' | 'team' | 'live' | 'feed'
+export type MobilePageKey = 'settings' | 'info' | 'live' | 'feed'
 
 export interface ModPreferences {
   timestamps: boolean

@@ -27,7 +27,6 @@ export const BAC_BOARD_COPY = {
   unknownWord: 'Hors dictionnaire',
   accepted: 'Validé',
   refused: 'Refusé',
-  undecided: 'Pas encore jugé',
   accept: 'Valider',
   reject: 'Refuser',
   empty: 'Rien écrit',

@@ -1,6 +1,6 @@
 'use client'
 
-import { usePathname } from 'next/navigation'
+import { usePagePath } from '@/core/hooks/interaction/layout/usePagePath'
 import { RECORD_LABELS, SEGMENT_LABELS } from '@/declarations/navigation'
 import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
 import { useBreadcrumbOverrides } from '@/managers/front-end'
@@ -17,7 +17,7 @@ export interface RailSubPage {
  */
 
 export const useRailSubPages = (base: string): RailSubPage[] => {
-  const pathname = usePathname()
+  const pathname = usePagePath()
   const overrides = useBreadcrumbOverrides()
 
   if (!pathname.startsWith(`${base}/`)) return []

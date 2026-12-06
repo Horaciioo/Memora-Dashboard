@@ -32,7 +32,7 @@ export const STEERING_NAVIGATION: NavigationGroup = {
     {
       href: ROUTES.meetings,
       label: 'Réunions',
-      icon: 'meetings',
+      icon: 'broadcaster',
       permission: Permissions.MeetingRead,
     },
     {
@@ -40,14 +40,12 @@ export const STEERING_NAVIGATION: NavigationGroup = {
       label: 'Communications',
       icon: 'communications',
       permission: Permissions.CommunicationRead,
-      maturity: 'new',
     },
     {
       href: ROUTES.management,
       label: NAV_COPY.management,
       icon: 'settingsLine',
       from: NavigationViews.Lead,
-      maturity: 'new',
       children: MANAGEMENT_PAGES.map((page) => ({
         href: managementHref(page.key),
         label: page.label,
@@ -67,7 +65,7 @@ export const STEERING_NAVIGATION: NavigationGroup = {
     {
       href: ROUTES.academy,
       label: 'Academy',
-      icon: 'academy',
+      icon: 'skill',
       hiddenIn: [NavigationViews.Lead, NavigationViews.Administration],
       permission: Permissions.AcademyRead,
       maturity: 'beta',

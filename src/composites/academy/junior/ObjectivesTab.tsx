@@ -27,7 +27,7 @@ const CONTAINER = 'objectives'
  */
 
 export const ObjectivesTab = () => {
-  const { file, can, setTab, objectiveForm, setPendingObjective } = useJuniorState()
+  const { file, can, objectiveForm, setPendingObjective } = useJuniorState()
   const gestures = useEditGestures()
 
   const unlocked = objectivesUnlocked(file.junior.status, file.junior.stage)
@@ -52,11 +52,6 @@ export const ObjectivesTab = () => {
             figure="start"
             title={ACADEMY_COPY.objectiveLockedTitle}
             description={ACADEMY_COPY.objectiveLockedDescription}
-            action={
-              <Button variant="primary" icon="history" onClick={() => setTab('reviews')}>
-                {ACADEMY_COPY.objectiveSeeReviews}
-              </Button>
-            }
           />
         ) : file.objectives.length === 0 ? (
           <EmptyState

@@ -8,20 +8,13 @@ import type { PageOption } from '@/components/structures/page/header/PageOptions
 import { MobileModProvider, MobileSlotProvider } from '@/composites/modview/mobile/MobileContext'
 import { MobileFeedPage } from '@/composites/modview/mobile/MobileFeedPage'
 import { MobileHeader } from '@/composites/modview/mobile/MobileHeader'
+import { MobileInfoTab } from '@/composites/modview/mobile/MobileInfoTab'
 import { MobileLivePage } from '@/composites/modview/mobile/MobileLivePage'
 import { MobileSettingsPage } from '@/composites/modview/mobile/MobileSettingsPage'
-import { TEAM_CHAT_ENABLED } from '@/declarations/lives/teamChat'
-import {
-  MobileRosterPage,
-  MobileTeamOffline,
-  MobileTeamPage,
-} from '@/composites/modview/mobile/MobileTeamPage'
-import type { MobileTeamPageProps } from '@/composites/modview/mobile/MobileTeamPage'
 import { useSnapPager } from '@/composites/modview/mobile/useSnapPager'
 import type { SuggestionListProps } from '@/composites/modview/suggestions/SuggestionList'
 import type { ActRunner, GateCheck } from '@/composites/modview/types'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
-import { roleOf, TEAM_ROLES } from '@/declarations/modview/settings/roles'
 import { MODVIEW_MOBILE_COPY as COPY } from '@/declarations/modview/mobile'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
 import { MODVIEW_MOBILE } from '@/declarations/ui/variants'
@@ -32,18 +25,16 @@ import type { ModViewState, ModViewWindow } from '@/types/live/modview'
 // Title & glyph of each page
 const PAGE_TITLES: Record<MobilePageKey, string> = {
   settings: COPY.pageSettings,
-  team: COPY.pageTeam,
+  info: COPY.pageInfo,
   live: COPY.pageLive,
   feed: COPY.pageFeed,
 }
 const PAGE_ICONS: Record<MobilePageKey, IconName> = {
   settings: 'settingsLine',
-  team: 'teamChat',
+  info: 'info',
   live: 'stream',
   feed: 'modActions',
 }
-
-const TeamPage = TEAM_CHAT_ENABLED ? MobileTeamPage : MobileRosterPage
 
 export interface MobileModViewProps {
   state: ModViewState
@@ -56,7 +47,10 @@ export interface MobileModViewProps {
   // Viewer dossier
   viewerCard: ReactNode
   options: PageOption[]
-  team?: Omit<MobileTeamPageProps, 'isOpen' | 'isRosterOpen' | 'onRosterClose'>
+  // Live holding the directives
+  liveId?: string
+  // Responsables may give directives
+  canDirect?: boolean
   leaveLiveId?: string
   endLiveId?: string
   // Nothing on air settings first
@@ -78,7 +72,8 @@ export const MobileModView = ({
   suggest,
   viewerCard,
   options,
-  team,
+  liveId,
+  canDirect = false,
   leaveLiveId,
   endLiveId,
   isWatchOnly,
@@ -94,13 +89,6 @@ export const MobileModView = ({
   const { ref, index, onScroll, goTo, jumpTo } = useSnapPager(
     Math.max(0, at(isWatchOnly ? 'settings' : 'live'))
   )
-  const [isRosterOpen, setRosterOpen] = useState(false)
-  const viewerRole = team
-    ? roleOf(
-        team.seats.members.find((member) => member.id === team.viewerId)?.rank,
-        team.coordinatorIds.includes(team.viewerId)
-      )
-    : null
   const [slot, setSlot] = useState<HTMLElement | null>(null)
 
   // New order keeps page in view
@@ -134,23 +122,21 @@ export const MobileModView = ({
         onAct={onAct}
       />
     ),
-    team: team ? (
-      <TeamPage
-        {...team}
-        isOpen={current === 'team'}
-        isRosterOpen={isRosterOpen}
-        onRosterClose={() => setRosterOpen(false)}
+    info: (
+      <MobileInfoTab
+        state={state}
+        gate={gate}
+        onAct={onAct}
+        liveId={liveId}
+        canDirect={canDirect}
       />
-    ) : (
-      <MobileTeamOffline />
     ),
     live: (
       <MobileLivePage
         state={state}
-        gate={gate}
-        onAct={onAct}
         suggest={suggest}
         chat={render('chat')}
+        onOpenInfo={() => goTo(at('info'))}
       />
     ),
     feed: <MobileFeedPage windows={feed} />,
@@ -162,10 +148,6 @@ export const MobileModView = ({
         <MobileHeader
           title={PAGE_TITLES[current] ?? COPY.pageLive}
           icon={PAGE_ICONS[current] ?? 'stream'}
-          onTeam={
-            team && TEAM_CHAT_ENABLED && current === 'team' ? () => setRosterOpen(true) : undefined
-          }
-          teamTone={viewerRole ? TEAM_ROLES[viewerRole].glyph : undefined}
           slotRef={setSlot}
           leaveLiveId={leaveLiveId}
         />

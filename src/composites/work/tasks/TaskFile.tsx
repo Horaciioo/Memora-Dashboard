@@ -1,5 +1,8 @@
 'use client'
 
+import { useState } from 'react'
+import { FileHistory } from '@/components/structures/page/file/FileHistory'
+import { HistoryLog } from '@/components/structures/page/file/HistoryLog'
 import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { RecordId } from '@/components/elements/display/RecordId'
 import { OptionMark } from '@/components/elements/forms/selects/OptionMark'
@@ -11,20 +14,16 @@ import { WorkComments } from '@/composites/work/WorkComments'
 import { OverdueMark } from '@/composites/work/tasks/OverdueMark'
 import { TaskCheck } from '@/composites/work/tasks/TaskCheck'
 import Link from '@/components/elements/navigation/AppLink'
-import { EmptyState } from '@/components/elements/feedback/EmptyState'
-import { ActivityTimeline } from '@/components/structures/data/timelines/ActivityTimeline'
 import {
   EditableDetailGrid,
   type EditableEntry,
 } from '@/components/structures/inline/EditableDetailGrid'
 import { EditableHeading } from '@/components/structures/inline/EditableHeading'
 import { InlineMarkdown } from '@/components/structures/inline/InlineMarkdown'
-import { Section } from '@/components/structures/page/Section'
 import { API_ROUTES } from '@/core/lib/api/routes'
 import { useRecordFile } from '@/core/hooks/data/work/useRecordFile'
 import { SECTION_STYLES } from '@/declarations/ui/variants'
 import { FIELD_COPY } from '@/declarations/ui/copy'
-import { cn } from '@/utils/classnames'
 import { TASK_COPY, TASK_FIELD_COPY } from '@/declarations/work/copy'
 import type { ActivityEntry } from '@/core/services/system/activity/ActivityService'
 import type { FieldDefinition } from '@/types/content/forms'
@@ -60,6 +59,7 @@ export const TaskFile = ({
   canReadLogs,
   viewerId,
 }: TaskFileProps) => {
+  const [isHistoryOpen, setHistoryOpen] = useState(false)
   // The system keeps its own tasks
   const canUpdate = mayUpdate && !task.isSystem
 
@@ -212,22 +212,18 @@ export const TaskFile = ({
       <WorkComments kind="task" id={task.id} label={task.title} />
 
       {canReadLogs && (
-        <Section title={TASK_COPY.logsTitle} bare>
-          <div className="flex flex-col gap-4">
-            {activity.length === 0 ? (
-              <EmptyState
-                figure="notes"
-                title={TASK_COPY.logsEmptyTitle}
-                description={TASK_COPY.logsEmptyDescription}
-                action={<Status label={TASK_COPY.logsTitle} tone="neutral" />}
-              />
-            ) : (
-              <div className={cn(SECTION_STYLES.panel, SECTION_STYLES.panelPadded)}>
-                <ActivityTimeline entries={activity} />
-              </div>
-            )}
-          </div>
-        </Section>
+        <FileHistory
+          label={TASK_COPY.logsTitle}
+          open={isHistoryOpen}
+          onOpen={() => setHistoryOpen(true)}
+          onClose={() => setHistoryOpen(false)}
+        >
+          <HistoryLog
+            entries={activity}
+            emptyTitle={TASK_COPY.logsEmptyTitle}
+            emptyDescription={TASK_COPY.logsEmptyDescription}
+          />
+        </FileHistory>
       )}
     </div>
   )

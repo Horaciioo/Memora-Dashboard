@@ -1,6 +1,5 @@
 'use client'
 
-import { MaturityTag } from '@/components/elements/display/MaturityTag'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
 import { KanbanBoard, type BoardColumn } from '@/components/structures/data/lists/KanbanBoard'
 import { Section } from '@/components/structures/page/Section'
@@ -46,7 +45,6 @@ export const ResultsTab = () => {
           figure="members"
           title={RECRUITMENT_COPY.outcomesEmptyTitle}
           description={RECRUITMENT_COPY.outcomesEmptyDescription}
-          action={<MaturityTag maturity="alpha" interactive={false} />}
         />
       ) : (
         <KanbanBoard

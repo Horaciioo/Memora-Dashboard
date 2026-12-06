@@ -7,7 +7,7 @@ import { CreatorLabel } from '@/components/elements/display/RecordLabel'
 import { Status } from '@/components/elements/display/Status'
 import { Button } from '@/components/elements/actions/Button'
 import { FileTabs } from '@/components/structures/page/file/FileTabs'
-import { CandidateBack } from '@/composites/recruitment/candidate/CandidateBack'
+import { FileBack } from '@/composites/shared/FileBack'
 import { Section } from '@/components/structures/page/Section'
 import { ActivityTimeline } from '@/components/structures/data/timelines/ActivityTimeline'
 import type { DetailEntry } from '@/components/structures/data/lists/DetailGrid'
@@ -193,7 +193,7 @@ export const RequestDetail = ({ id, creators }: RequestDetailProps) => {
 
   return (
     <div className={MEMBER_FILE.layout}>
-      <CandidateBack label={UNBAN_SCREEN_COPY.back} href={ROUTES.unban} />
+      <FileBack label={UNBAN_SCREEN_COPY.back} href={ROUTES.unban} />
       <div className={MEMBER_FILE.railStack}>
         <aside className={MEMBER_FILE.rail}>
           <div className={MEMBER_FILE.head}>
@@ -260,6 +260,7 @@ export const RequestDetail = ({ id, creators }: RequestDetailProps) => {
         )}
 
         <FileTabs
+          surface="unbanRequest"
           label={UNBAN_SCREEN_COPY.paneTabs}
           tabs={[
             { value: 'file', label: UNBAN_SCREEN_COPY.fileTab, icon: 'sheet', render: fileTab },

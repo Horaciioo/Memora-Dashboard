@@ -13,7 +13,6 @@ export const DISCORD_NAVIGATION: NavigationGroup = {
       label: 'Panel Discord',
       icon: 'liveconCrisis',
       permission: Permissions.SanctionDiscordRead,
-      maturity: 'new',
     },
     { href: ROUTES.marsha, label: 'Marsha Bots', icon: 'discord' },
     {
@@ -21,7 +20,7 @@ export const DISCORD_NAVIGATION: NavigationGroup = {
       label: 'Débannissement',
       icon: 'unlock',
       permission: Permissions.UnbanRead,
-      maturity: 'new',
+      maturity: 'beta',
     },
   ],
 }

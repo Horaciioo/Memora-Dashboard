@@ -20,6 +20,7 @@ export const RecruitmentsView = (props: RecruitmentsPanelProps) => {
 
   return (
     <FileTabs
+      surface="recruitments"
       label={HISTORY_COPY.tabsLabel}
       tabs={[
         {

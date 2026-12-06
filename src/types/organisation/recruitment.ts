@@ -385,6 +385,10 @@ export interface HistorySession {
   name: string
   status: RecruitmentStatusName
   youtuber: string
+  youtuberAvatar: string | null
+  youtuberBanner: string | null
+  opensAt: string | null
+  closesAt: string | null
   createdAt: string
   candidates: HistoryCandidate[]
 }

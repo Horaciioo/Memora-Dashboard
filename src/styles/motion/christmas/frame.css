@@ -1,0 +1,103 @@
+/* Loading screen at night */
+.splash[data-season='christmas'] .splash-ground {
+  background: var(--xmas-night);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow {
+    display: none;
+  }
+
+  .xmas-smoke,
+  .xmas-pom {
+    animation: none;
+  }
+}
+
+/* Loading screen ground on frame */
+html:root .app-tone[data-season='christmas'] {
+  --gradient-page:
+    radial-gradient(
+      70vmax 70vmax at 11vmax 5vmax,
+      color-mix(in srgb, var(--color-brand-400) 55%, transparent),
+      transparent 50%
+    ),
+    radial-gradient(
+      70vmax 70vmax at calc(100% - 5vmax) calc(100% - 1vmax),
+      color-mix(in srgb, var(--color-sky-300) 60%, transparent),
+      transparent 50%
+    ),
+    var(--xmas-night);
+}
+
+/* Festive frame colours */
+.app-tone[data-season='christmas'] {
+  --color-frame: #171a3a;
+  --color-on-frame: var(--xmas-ink);
+  --color-on-frame-subtle: var(--xmas-ink-subtle);
+  --color-on-frame-wash: var(--xmas-ink-wash);
+  --color-on-frame-raised: var(--xmas-ink-raised);
+  --color-on-frame-line: var(--xmas-ink-line);
+  --color-on-frame-line-strong: var(--xmas-ink-line);
+  --color-on-frame-tint: var(--xmas-ink);
+  --color-on-frame-blush: var(--xmas-ink);
+  --color-on-frame-deep: var(--xmas-ink);
+}
+
+:root:not(.dark) .app-tone[data-season='christmas'] {
+  --color-page: var(--xmas-page);
+}
+
+[data-season='christmas'] .rail-ground {
+  --rail-accent: var(--xmas-accent);
+  --rail-accent-deep: var(--xmas-accent);
+}
+
+[data-season='christmas'] .rail-ground [aria-current='page'] {
+  color: var(--xmas-ink-strong);
+  --color-ink: var(--xmas-ink-strong);
+  --color-ink-subtle: var(--xmas-ink-subtle);
+}
+
+/* Greeting card titles */
+[data-season='christmas'] .rail-ground .rail-group-title {
+  color: var(--xmas-title);
+  background-image: none;
+  font-family: var(--xmas-script);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* Phone snow behind content */
+@media (width < 768px) {
+  .app-tone[data-season='christmas'] {
+    isolation: isolate;
+    background-color: var(--color-page);
+  }
+
+  [data-season='christmas'] .page-wash {
+    background-color: transparent;
+  }
+
+  .xmas-snow-frame {
+    z-index: -1;
+  }
+
+  :root:not(.dark) .xmas-snow-frame .xmas-flake i {
+    background-color: var(--xmas-frost);
+  }
+}
+
+/* Desktop snow on frame only */
+@media (width >= 768px) {
+  .xmas-snow-frame {
+    z-index: 36;
+    mask:
+      linear-gradient(#000 0 0) var(--shell-sidebar-w) 0.75rem /
+        calc(100% - var(--shell-sidebar-w) - 0.75rem) calc(100% - 1.5rem) no-repeat exclude,
+      linear-gradient(#000 0 0);
+  }
+}

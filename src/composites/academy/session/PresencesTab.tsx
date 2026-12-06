@@ -4,8 +4,10 @@ import { useMemo } from 'react'
 
 import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import { EmptyState } from '@/components/elements/feedback/EmptyState'
+import { RecordCard } from '@/components/structures/data/lists/RecordCard'
 import { FilterBar } from '@/components/structures/data/lists/FilterBar'
 import { Section } from '@/components/structures/page/Section'
+import { AbsenceCards } from '@/composites/academy/presences/AbsenceCards'
 import { useSessionState } from '@/composites/academy/session/SessionFileContext'
 import { useRosterFilters } from '@/core/hooks/data/academy/useRosterFilters'
 import type { ExtraRosterFilter } from '@/core/hooks/data/academy/useRosterFilters'
@@ -13,7 +15,7 @@ import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { PRESENCE_OUTCOME_REGISTRY } from '@/declarations/academy/registries'
 import { ROSTER_COPY } from '@/declarations/academy/roster'
 import { TONES } from '@/declarations/ui/theme/tones'
-import { ACCOMPANIED_LIVES, LIST_STYLES } from '@/declarations/ui/variants'
+import { ACCOMPANIED_LIVES, RECORD_CARDS } from '@/declarations/ui/variants'
 import type { PresenceTally } from '@/types/training/parkour'
 import { cn } from '@/utils/classnames'
 import { PresenceOutcomes } from '@/utils/constants/organisation/meetings'
@@ -40,7 +42,7 @@ const TALLY_KEY: Record<(typeof OUTCOMES)[number], keyof Omit<PresenceTally, 'ju
  */
 
 export const PresencesTab = () => {
-  const { session, presences, openJunior } = useSessionState()
+  const { session, presences, absences, openJunior } = useSessionState()
 
   const outcomeFilter = useMemo<ExtraRosterFilter>(
     () => ({
@@ -69,9 +71,20 @@ export const PresencesTab = () => {
     return tally ? [{ junior, tally }] : []
   })
 
+  const away = roster.visible.flatMap((junior) =>
+    absences
+      .filter((absence) => absence.juniorId === junior.id)
+      .map((absence) => ({ ...absence, name: junior.displayName }))
+  )
+
   return (
     <Section description={ACADEMY_COPY.presencesSessionLead} bare>
       <FilterBar {...roster.bar} />
+      {away.length > 0 && (
+        <Section title={ACADEMY_COPY.absencesTitle} bare>
+          <AbsenceCards absences={away} />
+        </Section>
+      )}
       {rows.length === 0 ? (
         <EmptyState
           figure="academy"
@@ -80,19 +93,14 @@ export const PresencesTab = () => {
           description={roster.isFiltered ? undefined : ACADEMY_COPY.presencesSessionLead}
         />
       ) : (
-        <ul className={LIST_STYLES.stack}>
+        <ul className={RECORD_CARDS.grid}>
           {rows.map(({ junior, tally }) => (
             <li key={junior.id}>
-              <button
-                type="button"
-                className={`${LIST_STYLES.item} w-full text-left`}
-                onClick={() => openJunior(junior)}
-              >
-                <Avatar name={junior.displayName} src={junior.avatarUrl} size="sm" />
-                <span className={ACCOMPANIED_LIVES.body}>
-                  <span className={ACCOMPANIED_LIVES.creator}>{junior.displayName}</span>
-                </span>
-                <span className={ACCOMPANIED_LIVES.tallies}>
+              <button type="button" className="h-full w-full" onClick={() => openJunior(junior)}>
+                <RecordCard
+                  glyph={<Avatar name={junior.displayName} src={junior.avatarUrl} size="sm" />}
+                  title={junior.displayName}
+                >
                   {OUTCOMES.map((status) => {
                     const total = tally[TALLY_KEY[status]]
                     const option = PRESENCE_OUTCOME_REGISTRY.get(status)
@@ -111,7 +119,7 @@ export const PresencesTab = () => {
                       </span>
                     )
                   })}
-                </span>
+                </RecordCard>
               </button>
             </li>
           ))}

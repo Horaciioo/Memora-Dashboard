@@ -67,7 +67,8 @@ export const SharedWordsProvider = ({
 }) => {
   const client = useQueryClient()
   const { run, isSaving } = useMutation()
-  const key = QUERY_KEYS.liveSharedWords(liveId)
+  // Stable for the context
+  const key = useMemo(() => QUERY_KEYS.liveSharedWords(liveId), [liveId])
 
   const { data } = useQuery({
     queryKey: key,

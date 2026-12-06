@@ -8,7 +8,6 @@ import {
   readStringList,
 } from '@/declarations/configurations/readers'
 import { BACCALAUREAT_CATEGORIES } from '@/declarations/play/baccalaureat/categories'
-import { BACCALAUREAT_PACKS } from '@/declarations/play/baccalaureat/packs'
 import { BACCALAUREAT_SHARING } from '@/declarations/play/baccalaureat/sharing'
 import { readRange } from '@/declarations/play/shared/range'
 import { minGames } from '@/declarations/play/shared/tournament'
@@ -127,11 +126,6 @@ export const BACCALAUREAT_SETTINGS = {
       path: 'play/baccalaureat.flash.roundSeconds',
       fallback: 30,
       min: 1,
-    }),
-    pack: readChoice(flash.pack, {
-      path: 'play/baccalaureat.flash.pack',
-      fallback: 'flash',
-      allowed: Object.keys(BACCALAUREAT_PACKS) as (keyof typeof BACCALAUREAT_PACKS)[],
     }),
   },
   // Round clocks offered at setup

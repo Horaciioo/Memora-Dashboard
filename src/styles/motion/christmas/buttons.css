@@ -1,0 +1,58 @@
+/* Festive buttons & portals */
+:root:has([data-season='christmas']) {
+  --color-on-accent-glass: var(--xmas-snow);
+  --xmas-button-felt: linear-gradient(180deg, var(--xmas-felt), var(--xmas-felt-shade));
+  --xmas-button-bow: url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2044%2032%27%3E%3Cg%20fill%3D%27%23f2c25b%27%20stroke%3D%27%23a9761c%27%20stroke-width%3D%271.2%27%3E%3Cpath%20d%3D%27M22%2013C14%201%202%202%204%2011S16%2017%2022%2013Z%27/%3E%3Cpath%20d%3D%27M22%2013C30%201%2042%202%2040%2011S28%2017%2022%2013Z%27/%3E%3Cpath%20d%3D%27M20%2015L12%2030L18%2027L21%2031L23%2016Z%27/%3E%3Cpath%20d%3D%27M24%2015L32%2030L26%2027L23%2031L21%2016Z%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2713%27%20r%3D%274%27/%3E%3C/g%3E%3C/svg%3E');
+}
+
+/* Positioned buttons keep theirs */
+@layer components {
+  :where(:root:has([data-season='christmas']) :is(.btn-primary, .glass-accent)) {
+    position: relative;
+  }
+}
+
+/* Solid fills in felt */
+:root:has([data-season='christmas']) :is(.glass-accent, .btn-primary),
+:root:has([data-season='christmas'])
+  :where(button, a):where([class*='bg-[var(--color-brand-600)]']):where(
+    :not([class*=':bg-[var(--color-brand-600)]'])
+  )[class] {
+  background: var(--xmas-button-felt);
+  color: var(--xmas-snow);
+}
+
+/* Wrapped like a gift */
+:root:has([data-season='christmas']) :is(.btn-primary, .glass-accent:not(.w-11, .min-w-14)) {
+  padding-left: 2.25rem;
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(90deg, transparent 12px, var(--xmas-gold) 12px 20px, transparent 20px),
+    var(--xmas-button-felt);
+}
+
+:root:has([data-season='christmas']) :is(.btn-primary, .glass-accent:not(.w-11, .min-w-14))::after {
+  content: '';
+  position: absolute;
+  top: -13px;
+  left: -1px;
+  width: 34px;
+  height: 25px;
+  background: var(--xmas-button-bow) center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* Plain red outline */
+:root:has([data-season='christmas']) .btn-secondary {
+  border: 1px solid var(--xmas-felt);
+  border-radius: var(--radius-md);
+  color: var(--xmas-felt-shade);
+}
+
+:root.dark:has([data-season='christmas']) .btn-secondary {
+  color: var(--color-ink);
+}
+
+:root:has([data-season='christmas']) :is(.glass-accent, .btn-primary):hover {
+  filter: brightness(1.08);
+}

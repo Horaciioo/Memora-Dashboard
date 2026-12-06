@@ -7,6 +7,7 @@ import { AvailabilityMenu } from '@/composites/shell/account/AvailabilityMenu'
 import { AccountBadges } from '@/composites/shell/account/AccountBadges'
 import { AccountActions } from '@/composites/shell/account/AccountActions'
 import { AccountNotifications } from '@/composites/shell/account/AccountNotifications'
+import { SantaHat, useChristmas } from '@/composites/season/christmas'
 import { useOutsideDismiss } from '@/core/hooks/interaction/layout/overlay/useOutsideDismiss'
 import { ROLE_REGISTRY } from '@/declarations/access/roles'
 import {
@@ -39,6 +40,7 @@ export const CreatorAccountMenu = ({ viewContext, isCompact }: CreatorAccountMen
   const [isOpen, setOpen] = useState(false)
   const boundary = useRef<HTMLDivElement>(null)
   const Chevron = ICONS.expand
+  const isFestive = useChristmas()
   const unread = useNotificationsStore((state) => state.feed.unread)
 
   const shut = useCallback(() => setOpen(false), [])
@@ -74,6 +76,7 @@ export const CreatorAccountMenu = ({ viewContext, isCompact }: CreatorAccountMen
             src={session.avatarUrl}
             size={isCompact ? 'xs' : 'sm'}
           />
+          {isFestive && <SantaHat className="xmas-hat-portrait" />}
           {unread > 0 && <span className={CREATOR_MENU.dot} aria-hidden="true" />}
           {session.availability !== Availabilities.Online && (
             <span className={AVAILABILITY_PICKER.badge}>

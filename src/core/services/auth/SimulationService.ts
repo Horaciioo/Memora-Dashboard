@@ -1,7 +1,7 @@
 import 'server-only'
 
-import { isActualGlobal } from '@/core/lib/auth/simulation'
-import { readLedCreators } from '@/core/services/auth/LeadService'
+import { isActualGlobal, isActualLead } from '@/core/lib/auth/simulation'
+import { readPerimeter } from '@/core/services/auth/PerimeterService'
 import type { ActualIdentity } from '@/types/people/auth'
 
 /**
@@ -20,8 +20,9 @@ export const simulatedCreatorIds = async (
   if (!active) return actual.youtuberIds
 
   // Only creator member truly reaches
-  const led = isActualGlobal(actual) ? [] : await readLedCreators(accountId)
-  const reachable = [...actual.youtuberIds, ...led.map((creator) => creator.id)]
+  if (isActualGlobal(actual)) return [active]
 
-  return isActualGlobal(actual) || reachable.includes(active) ? [active] : actual.youtuberIds
+  const reachable = await readPerimeter(accountId, actual.youtuberIds, isActualLead(actual))
+
+  return reachable.includes(active) ? [active] : actual.youtuberIds
 }

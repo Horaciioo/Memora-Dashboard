@@ -480,6 +480,21 @@
   cursor: pointer;
   animation: stopgo-deck-pulse 1.4s ease-in-out infinite;
 }
+/* Reshuffled cards fan out */
+.stopgo-deck-shuffle .stopgo-deck-card {
+  animation: stopgo-deck-riffle var(--shuffle) ease-in-out;
+  animation-delay: calc(var(--layer) * 0.07s);
+}
+@keyframes stopgo-deck-riffle {
+  25% {
+    translate: calc((var(--layer) - 1.5) * 2.2rem) -1.2rem;
+    rotate: calc((var(--layer) - 1.5) * 18deg);
+  }
+  55% {
+    translate: calc((1.5 - var(--layer)) * 1.2rem) 0;
+    rotate: calc((1.5 - var(--layer)) * 10deg);
+  }
+}
 @keyframes stopgo-deck-float {
   50% {
     transform: translateY(-0.35rem);
@@ -492,6 +507,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .stopgo-deck,
+  .stopgo-deck-shuffle .stopgo-deck-card,
   .stopgo-deck-ready .stopgo-deck-stack {
     animation: none;
   }
@@ -1200,7 +1216,8 @@
 
 /* Boxes sit left of track */
 @media (min-width: 768px) {
-  [data-hud='stopgo'] .play-hud-top {
+  [data-hud='stopgo'] .play-hud-top,
+  [data-hud='stopgo'] .play-hud-corner {
     right: 3.5rem;
   }
   .stopgo-chat.fixed {

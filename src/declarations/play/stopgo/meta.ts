@@ -15,4 +15,5 @@ export const STOPGO_META: PlayGameMeta = {
   minPlayers: STOPGO_SETTINGS.minPlayers,
   maxPlayers: STOPGO_SETTINGS.maxPlayers,
   playable: true,
+  maturity: 'beta',
 }

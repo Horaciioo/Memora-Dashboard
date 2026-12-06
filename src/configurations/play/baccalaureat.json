@@ -41,7 +41,6 @@
     "rounds": 3
   },
   "flash": {
-    "roundSeconds": 30,
-    "pack": "flash"
+    "roundSeconds": 30
   }
 }

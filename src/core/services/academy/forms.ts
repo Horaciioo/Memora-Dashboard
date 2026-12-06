@@ -148,22 +148,6 @@ export const REVIEW_FIELDS: FieldDefinition[] = [
     span: 'half',
   },
   {
-    name: 'heldAt',
-    kind: 'date',
-    label: ACADEMY_FIELD_COPY.heldAt,
-    required: true,
-    span: 'half',
-  },
-  {
-    name: 'durationMinutes',
-    kind: 'number',
-    label: ACADEMY_FIELD_COPY.durationMinutes,
-    required: true,
-    min: FORM_SETTINGS.meetingMinDuration,
-    max: FORM_SETTINGS.meetingMaxDuration,
-    span: 'half',
-  },
-  {
     name: 'advice',
     kind: 'select',
     label: ACADEMY_FIELD_COPY.advice,

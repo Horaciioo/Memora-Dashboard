@@ -1,0 +1,34 @@
+/* Christmas season decor */
+:root {
+  --xmas-snow: #fff;
+  --xmas-frost: #b9d6f5;
+  --xmas-felt: #d7263d;
+  --xmas-gold: #f2c25b;
+  --xmas-title: #ff8089;
+  --xmas-script: 'Snell Roundhand', 'Great Vibes', cursive;
+  --xmas-felt-shade: #a81d31;
+  --xmas-fir: #3f7d63;
+  --xmas-trunk: #7a5442;
+  --xmas-night: linear-gradient(180deg, #171a3a, #3a2a55);
+  --xmas-ink: #f4f1ec;
+  --xmas-ink-strong: #fff;
+  --xmas-ink-subtle: rgb(244 241 236 / 0.72);
+  --xmas-ink-wash: rgb(255 255 255 / 0.1);
+  --xmas-ink-raised: rgb(255 255 255 / 0.16);
+  --xmas-ink-line: rgb(255 255 255 / 0.16);
+  --xmas-accent: #ffb3c7;
+  --xmas-page: #f3f8fd;
+  --xmas-snow-shade: #c3d6f1;
+  --xmas-snow-deep: #8fa9d4;
+  --xmas-wood: #8a5a3f;
+  --xmas-wood-dark: #5d3a2c;
+  --xmas-stone: #cfc6bd;
+  --xmas-stone-shade: #a59b95;
+  --xmas-roof: #53303a;
+  --xmas-glow: #ffd27a;
+  --xmas-glow-core: #fff1c4;
+  --xmas-moon: #fff3d6;
+  --xmas-silhouette: #1e163a;
+  --xmas-pine: #2f6b57;
+  --xmas-pine-dark: #17453a;
+}

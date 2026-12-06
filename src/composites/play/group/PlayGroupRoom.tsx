@@ -86,7 +86,7 @@ export const PlayGroupRoom = ({ group, viewerId, overview, candidates }: PlayGro
         />
       )}
       <Tabs
-        isPlay
+        skin="play"
         items={TABS}
         value={tab}
         onChange={(value) => setTab(value as GroupTab)}

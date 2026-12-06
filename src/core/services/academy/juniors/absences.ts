@@ -7,7 +7,7 @@ import { absenceDay } from '@/core/services/absences/AbsenceService'
 import { notify } from '@/core/services/system/NotificationService'
 import { ACADEMY_SETTINGS } from '@/declarations/configurations/settings'
 import { juniorTargetId } from '@/declarations/notifications/targets'
-import type { JuniorAbsenceView } from '@/types/training/parkour'
+import type { JuniorAbsenceView, SessionAbsenceView } from '@/types/training/parkour'
 import { AbsenceStatuses } from '@/utils/constants/organisation/absences'
 import { AcademyJuniorStatuses } from '@/utils/constants/training/academy'
 
@@ -46,6 +46,30 @@ export const listJuniorAbsences = async (
     dayCount: row.dayCount,
     status: row.status,
   }))
+}
+
+/**
+ * Absences of a promotion
+ * @param {string} sessionId - Session identifier
+ * @param {AcademyScope} scope - What the viewer may reach
+ * @return {Promise<SessionAbsenceView[]>} - Latest first
+ */
+
+export const listSessionAbsences = async (
+  sessionId: string,
+  scope: AcademyScope
+): Promise<SessionAbsenceView[]> => {
+  const juniors = await prisma.academyJunior.findMany({
+    where: { sessionId, session: scope.session, ...scope.juniors },
+    select: { id: true },
+  })
+  const lists = await Promise.all(
+    juniors.map(async ({ id }) =>
+      (await listJuniorAbsences(id, scope)).map((absence) => ({ ...absence, juniorId: id }))
+    )
+  )
+
+  return lists.flat().sort((left, right) => right.startDate.localeCompare(left.startDate))
 }
 
 /**

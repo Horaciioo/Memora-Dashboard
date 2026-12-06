@@ -16,7 +16,7 @@ import { ROUTES } from '@/declarations/navigation'
 import { ACTION_COPY } from '@/declarations/ui/copy'
 import type { MenuItem } from '@/managers/front-end'
 import type { JuniorView, SessionDetail } from '@/types/training/academy'
-import type { PeriodView, PresenceTally } from '@/types/training/parkour'
+import type { PeriodView, PresenceTally, SessionAbsenceView } from '@/types/training/parkour'
 import type { CalendarEntry } from '@/types/organisation/calendar'
 import type { CommentView } from '@/types/content/comments'
 import type { FieldDefinition } from '@/types/content/forms'
@@ -88,6 +88,7 @@ export interface SessionFileState {
   promotion: PromotionActions
   periods: PeriodView[]
   presences: PresenceTally[]
+  absences: SessionAbsenceView[]
   flow: SessionFlow
   setFlow: (flow: SessionFlow) => void
   fields: SessionFields
@@ -125,6 +126,7 @@ export interface SessionFileProviderProps {
   calendar: SessionCalendar
   periods: PeriodView[]
   presences: PresenceTally[]
+  absences: SessionAbsenceView[]
   comments: CommentView[]
   hasCandidates: boolean
   children: ReactNode
@@ -138,6 +140,7 @@ export interface SessionFileProviderProps {
  * @param {SessionCalendar} calendar - Calendar window
  * @param {PeriodView[]} periods - Dated periods of the promotion
  * @param {PresenceTally[]} presences - Answers of each junior
+ * @param {SessionAbsenceView[]} absences - Declared absences
  * @param {CommentView[]} comments - Remarks left on the promotion
  * @param {boolean} hasCandidates - Moderator still to take in
  * @param {ReactNode} children - Tabs & drawers
@@ -151,6 +154,7 @@ export const SessionFileProvider = ({
   calendar,
   periods,
   presences,
+  absences,
   comments: initialComments,
   hasCandidates,
   children,
@@ -209,6 +213,7 @@ export const SessionFileProvider = ({
     promotion,
     periods,
     presences,
+    absences,
     flow,
     setFlow,
     fields,

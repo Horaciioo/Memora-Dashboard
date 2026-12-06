@@ -190,6 +190,13 @@ export const LIVES_ROUTES = {
 
   liveFocus: (id: string) => `/api/lives/${id}/focus`,
   /**
+   * Live directives path
+   * @param id - Entity ID
+   * @return - Route path
+   */
+
+  liveDirectives: (id: string) => `/api/lives/${id}/directives`,
+  /**
    * Live team chat path
    * @param id - Entity ID
    * @param scope - Chat scope

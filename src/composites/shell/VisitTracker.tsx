@@ -1,6 +1,6 @@
 'use client'
 
-import { usePathname } from 'next/navigation'
+import { usePagePath } from '@/core/hooks/interaction/layout/usePagePath'
 import { useEffect } from 'react'
 
 import { useVisitedPaths } from '@/core/hooks/interaction/state/saved/useVisitedPaths'
@@ -12,7 +12,7 @@ import { ROUTES } from '@/declarations/navigation'
  */
 
 export const VisitTracker = () => {
-  const pathname = usePathname()
+  const pathname = usePagePath()
   const { remember } = useVisitedPaths()
 
   useEffect(() => {

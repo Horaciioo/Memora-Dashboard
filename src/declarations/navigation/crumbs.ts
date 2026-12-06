@@ -58,7 +58,7 @@ export const SEGMENT_LABELS: Record<string, string> = {
   access: 'Accès',
   system: 'Système',
   storage: 'Stockage',
-  logs: 'Logs',
+  logs: 'Historique',
   queues: 'Files de jobs',
   probes: 'Sondes',
   push: PUSH_CONSOLE_COPY.title,

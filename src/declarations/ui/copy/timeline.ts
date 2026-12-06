@@ -11,5 +11,4 @@ export const PERIOD_TIMELINE_COPY = {
   open: 'Déplier',
   close: 'Replier',
   since: (date: string) => `Depuis le ${date}`,
-  steps: (done: number, total: number) => `${done} sur ${total} étapes`,
 } as const

@@ -1,0 +1,31 @@
+/* Santa hat */
+.xmas-felt {
+  fill: var(--xmas-felt);
+}
+
+.xmas-felt-shade {
+  fill: var(--xmas-felt-shade);
+}
+
+.xmas-fur {
+  fill: var(--xmas-snow);
+}
+
+.xmas-pom {
+  animation: xmas-pom 2s ease-in-out infinite alternate;
+}
+
+@keyframes xmas-pom {
+  to {
+    transform: translateY(7px);
+  }
+}
+
+/* Worn on portrait */
+.xmas-hat-portrait {
+  top: -38%;
+  left: -8%;
+  width: 90%;
+  scale: -1 1;
+  rotate: -16deg;
+}

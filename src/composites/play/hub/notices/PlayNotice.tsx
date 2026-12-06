@@ -8,11 +8,7 @@ import { ROUTES } from '@/declarations/navigation'
 import { PLAY_HUB_COPY } from '@/declarations/play/hubs/hub'
 import { PLAY_HOME_COPY } from '@/declarations/play'
 import { PIXEL_BRAIN } from '@/declarations/play/art/pixelArt'
-import { railIcon } from '@/declarations/ui/glyphs/railIcons'
 import { PLAY_NOTICE } from '@/declarations/ui/variants'
-import { cn } from '@/utils/classnames'
-
-const PlayIcon = railIcon('play')
 
 // Wordmark rows
 const WORD = pixelWordRows(PLAY_HOME_COPY.brand.toUpperCase())
@@ -47,33 +43,27 @@ const sparkle = (event: PointerEvent<HTMLAnchorElement>) => {
 
 /**
  * Sunset box under the shortcuts
- * @param {Object} props - Box
- * @param {boolean} [props.isCompact] - Folded rail
  * @return {JSX.Element}
  */
 
-export const PlayNotice = ({ isCompact }: { isCompact?: boolean }) => {
+export const PlayNotice = () => {
   return (
     <div className={PLAY_NOTICE.wrap}>
       <Link
         href={ROUTES.play}
         aria-label={PLAY_HUB_COPY.noticeTitle}
         title={PLAY_HUB_COPY.noticeTitle}
-        onPointerMove={isCompact ? undefined : sparkle}
-        className={cn(PLAY_NOTICE.bubble, isCompact && PLAY_NOTICE.bubbleCompact)}
+        onPointerMove={sparkle}
+        className={PLAY_NOTICE.bubble}
       >
-        {isCompact ? (
-          <PlayIcon className={PLAY_NOTICE.icon} aria-hidden="true" />
-        ) : (
-          <span className={PLAY_NOTICE.text}>
-            <span className={PLAY_NOTICE.logo}>
-              <PixelArt rows={PIXEL_BRAIN} className={PLAY_NOTICE.brandMark} />
-              <span className={PLAY_NOTICE.title}>
-                <PixelArt rows={WORD} className={PLAY_NOTICE.brandName} />
-              </span>
+        <span className={PLAY_NOTICE.text}>
+          <span className={PLAY_NOTICE.logo}>
+            <PixelArt rows={PIXEL_BRAIN} className={PLAY_NOTICE.brandMark} />
+            <span className={PLAY_NOTICE.title}>
+              <PixelArt rows={WORD} className={PLAY_NOTICE.brandName} />
             </span>
           </span>
-        )}
+        </span>
       </Link>
     </div>
   )

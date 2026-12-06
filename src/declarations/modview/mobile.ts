@@ -1,4 +1,3 @@
-import { TEAM_CHAT_ENABLED } from '@/declarations/lives/teamChat'
 import type { MobilePageKey } from '@/types/live/preferences'
 
 /**
@@ -6,7 +5,7 @@ import type { MobilePageKey } from '@/types/live/preferences'
  * @type {readonly MobilePageKey[]}
  */
 
-export const MODVIEW_MOBILE_PAGES: readonly MobilePageKey[] = ['settings', 'team', 'live', 'feed']
+export const MODVIEW_MOBILE_PAGES: readonly MobilePageKey[] = ['settings', 'info', 'live', 'feed']
 
 /**
  * Pace of the scrolling information message
@@ -26,7 +25,7 @@ export const MODVIEW_TICKER = {
 
 export const MODVIEW_MOBILE_COPY = {
   pageSettings: 'Paramètres',
-  pageTeam: TEAM_CHAT_ENABLED ? 'Chat d’équipe' : 'Équipe',
+  pageInfo: 'Informations',
   pageLive: 'Live',
   pageFeed: 'Fil d’action',
   unbanPage: 'Débannissements',
@@ -46,8 +45,6 @@ export const MODVIEW_MOBILE_COPY = {
   pagesLast: 'Dernier écran',
   pagesLabel: 'Pages de la Mod. View',
   leave: 'Quitter la Mod. View',
-  tabChat: 'Chat principal',
-  tabInfo: 'Informations',
   streamInfo: 'Infos du live',
   viewers: '{count} viewers',
   pinned: 'Épinglé',
@@ -56,8 +53,6 @@ export const MODVIEW_MOBILE_COPY = {
   noPinned: 'Aucun message épinglé',
   noPoll: 'Aucun sondage en cours',
   noPrediction: 'Aucune prédiction en cours',
-  team: 'Équipe',
-  teamHere: 'Présents dans la Mod. View',
   feedAutomod: 'Auto-mod',
   feedActions: 'Actions de mod',
   showStream: 'Afficher le flux',

@@ -59,7 +59,7 @@ import type { ProjectDetail } from '@/types/organisation/projects'
 import type { TaskSummary } from '@/types/organisation/tasks'
 import { WorkflowPhases, WorkflowScopes } from '@/utils/constants/organisation/workflow'
 import { formatDay, formatDayTime } from '@/utils/format/time/dates'
-import { WorkLogsTab } from '@/composites/work/WorkLogsTab'
+import { HistoryLog } from '@/components/structures/page/file/HistoryLog'
 
 export interface ProjectFileTabsProps {
   detail: ProjectDetail
@@ -299,7 +299,6 @@ export const ProjectFileTabs = ({
     <Section
       title={PROJECT_COPY.communicationTitle}
       description={PROJECT_COPY.communicationLead}
-      maturity="beta"
       bare
     >
       {communications.entries.length === 0 ? (
@@ -526,7 +525,13 @@ export const ProjectFileTabs = ({
     </Section>
   )
 
-  const logsTab = () => <WorkLogsTab copy={PROJECT_COPY} activity={activity} />
+  const logsTab = () => (
+    <HistoryLog
+      entries={activity}
+      emptyTitle={PROJECT_COPY.logsEmptyTitle}
+      emptyDescription={PROJECT_COPY.logsEmptyDescription}
+    />
+  )
 
   return (
     <div className="flex flex-col gap-8">
@@ -539,6 +544,7 @@ export const ProjectFileTabs = ({
       />
 
       <FileTabs
+        surface="project"
         label={PROJECT_COPY.title}
         initial={focused && canReadCommunications ? 'communication' : undefined}
         tabs={[

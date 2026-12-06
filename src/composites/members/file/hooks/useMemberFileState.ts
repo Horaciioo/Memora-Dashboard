@@ -1,8 +1,8 @@
+import { useRoutedTab } from '@/core/hooks/interaction/layout/useRoutedTab'
 import { useState } from 'react'
 
 import { INLINE_FIELD_NAMES, memberEntries } from '@/composites/members/file/entries'
 import type { AdminView } from '@/composites/members/file/tabs/AdminTab'
-import type { LogView } from '@/composites/members/file/tabs/LogsTab'
 import type { MemberFileTabsProps } from '@/composites/members/file/types'
 import { useMemberDeparture } from '@/composites/members/file/hooks/useMemberDeparture'
 import { useMemberFileDialogs } from '@/composites/members/file/hooks/useMemberFileDialogs'
@@ -18,16 +18,13 @@ import type { FieldValue } from '@/types/content/forms'
  */
 
 export const useMemberFileState = (props: MemberFileTabsProps) => {
-  const { detail, overrides, memberFields, canUpdate, adminState, moderation } = props
+  const { detail, overrides, memberFields, canUpdate, adminState } = props
   const { session } = useAuthContext()
   const file = useMemberFile(detail, overrides)
   const dialogs = useMemberFileDialogs(file.clearIssues)
   const identity = useMemberIdentity(detail.values, file)
   const departure = useMemberDeparture(detail.summary.id, adminState)
-  const [tab, setTab] = useState('overview')
-  const [logView, setLogView] = useState<LogView>(
-    moderation === undefined ? 'activity' : 'moderation'
-  )
+  const { tab = 'overview', setTab } = useRoutedTab('member')
   const [adminView, setAdminView] = useState<AdminView>(adminState ? 'admin' : 'play')
 
   const { summary } = detail
@@ -49,8 +46,6 @@ export const useMemberFileState = (props: MemberFileTabsProps) => {
     departure,
     tab,
     setTab,
-    logView,
-    setLogView,
     adminView,
     setAdminView,
     isLocked,

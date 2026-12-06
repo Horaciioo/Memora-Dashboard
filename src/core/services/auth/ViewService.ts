@@ -1,8 +1,9 @@
 import 'server-only'
 
 import { readActiveCreator, readNavigationView } from '@/core/lib/auth/activeCreator'
-import { isActualGlobal } from '@/core/lib/auth/simulation'
+import { isActualGlobal, isActualLead } from '@/core/lib/auth/simulation'
 import { readLedCreators } from '@/core/services/auth/LeadService'
+import { readPerimeter } from '@/core/services/auth/PerimeterService'
 import { ROLE_REGISTRY, isEncadrement } from '@/declarations/access/roles'
 import { VIEW_ROLES } from '@/declarations/access/views'
 import { NAVIGATION_VIEW_ORDER, NavigationViews, viewDepth } from '@/declarations/navigation'
@@ -95,20 +96,23 @@ export const pickableCreators = async (viewer: SessionUser): Promise<CreatorLead
     return rows.map((row) => ({ ...row, teamId: null, teamName: null }))
   }
 
-  const led = await readLedCreators(viewer.id)
-  const ledIds = new Set(led.map((creator) => creator.id))
+  const [led, perimeter] = await Promise.all([
+    readLedCreators(viewer.id),
+    readPerimeter(viewer.id, viewer.actual.youtuberIds, isActualLead(viewer.actual)),
+  ])
+  const reachable = new Set(perimeter)
 
-  // Assigned creators sit in perimeter
-  const assigned = await prisma.youtuber.findMany({
-    where: {
-      archived: false,
-      id: { in: viewer.actual.youtuberIds.filter((id) => !ledIds.has(id)) },
-    },
+  // Anchors carry their team
+  const anchored = led.filter((creator) => reachable.has(creator.id))
+  const anchoredIds = new Set(anchored.map((creator) => creator.id))
+
+  const others = await prisma.youtuber.findMany({
+    where: { archived: false, id: { in: perimeter.filter((id) => !anchoredIds.has(id)) } },
     orderBy: { position: 'asc' },
     select,
   })
 
-  return [...led, ...assigned.map((row) => ({ ...row, teamId: null, teamName: null }))]
+  return [...anchored, ...others.map((row) => ({ ...row, teamId: null, teamName: null }))]
 }
 
 /**

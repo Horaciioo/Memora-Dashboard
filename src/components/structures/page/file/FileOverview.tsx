@@ -5,6 +5,7 @@ import {
   type EditableEntry,
 } from '@/components/structures/inline/EditableDetailGrid'
 import { InlineMarkdown } from '@/components/structures/inline/InlineMarkdown'
+import { DETAIL_BLOCK } from '@/declarations/ui/blocks'
 import { FILE_BOX } from '@/declarations/ui/variants'
 import { SESSION_FILE_COPY } from '@/declarations/ui/copy'
 import { SECTION_STYLES } from '@/declarations/ui/variants'
@@ -21,6 +22,7 @@ import type { FieldIssue, FieldValue, FormValues } from '@/types/content/forms'
  * @property {ReactNode} [side] - Frameless panel beside the box
  * @property {string} [className] - Classes of the section
  * @property {boolean} [inline] - Properties three to a line
+ * @property {EditableEntry[][]} [rows] - One line per subject
  */
 
 export interface FileOverviewGroup {
@@ -31,6 +33,7 @@ export interface FileOverviewGroup {
   side?: ReactNode
   className?: string
   inline?: boolean
+  rows?: EditableEntry[][]
 }
 
 export interface FileOverviewProps {
@@ -103,6 +106,22 @@ export const FileOverview = ({
                   disabled={disabled}
                   onCommit={onCommit}
                 />
+              )}
+              {box.rows && (
+                <div className={DETAIL_BLOCK.rows}>
+                  {box.rows.map((line) => (
+                    <div key={line[0]?.label}>
+                      <EditableDetailGrid
+                        row
+                        entries={line}
+                        values={values}
+                        issues={issues}
+                        disabled={disabled}
+                        onCommit={onCommit}
+                      />
+                    </div>
+                  ))}
+                </div>
               )}
               {box.node}
               {description && index === 0 && (

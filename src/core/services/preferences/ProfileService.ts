@@ -58,7 +58,6 @@ export const profileFields = (): FieldDefinition[] => [
     label: PROFILE_FIELD_COPY.timezone,
     options: timezoneOptions(),
     span: 'half',
-    maturity: 'beta',
   },
   {
     name: 'languages',

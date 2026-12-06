@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import type { CSSProperties } from 'react'
 
+import { MaturityTag } from '@/components/elements/display/MaturityTag'
 import AppLink from '@/components/elements/navigation/AppLink'
 import { FloatingLayer } from '@/components/structures/overlays/FloatingLayer'
 import { PlayGameArt } from '@/composites/play/brand/PlayGameArt'
@@ -83,6 +84,7 @@ export const PlayLauncherDetail = ({
             <PlayGameLogo game={game} className={PLAY_LAUNCH.panelLogo} />
             <div>
               <h2 className={PLAY_LAUNCH.panelName}>{meta.label}</h2>
+              <MaturityTag maturity={meta.maturity} compact interactive={false} />
               <p className={PLAY_LAUNCH.panelSeats}>
                 {fillPlayMessage(PLAY_HUB_COPY.seats, {
                   min: meta.minPlayers,

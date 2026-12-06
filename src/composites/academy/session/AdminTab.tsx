@@ -2,17 +2,22 @@
 
 import { useState } from 'react'
 
-import { Button } from '@/components/elements/actions/Button'
 import { Section } from '@/components/structures/page/Section'
 import { ConfirmDialog } from '@/components/structures/overlays/ConfirmDialog'
 import { useSessionState } from '@/composites/academy/session/SessionFileContext'
+import { AdminCell } from '@/composites/shared/AdminCell'
+import { SessionState } from '@/composites/shared/SessionState'
 import { useSteering } from '@/core/hooks/data/academy/useSteering'
 import { steerState } from '@/core/lib/academy/journey/steering'
 import type { SteerState } from '@/core/lib/academy/journey/steering'
-import { STEERING_CARDS, STEERING_COPY } from '@/declarations/academy/steering'
+import {
+  STEERING_CARDS,
+  STEERING_COPY,
+  STEERING_SECTIONS,
+  STEERING_STATE_COPY,
+} from '@/declarations/academy/steering'
 import type { SteeringCard } from '@/declarations/academy/steering'
-import { ICONS } from '@/declarations/ui/glyphs/icons'
-import { STEERING_STYLES } from '@/declarations/ui/variants'
+import { MEMBER_ADMIN } from '@/declarations/ui/variants'
 import { AcademySessionStatuses } from '@/utils/constants/training/academy'
 
 /**
@@ -31,48 +36,10 @@ const tallyLine = (
   if (!promotion.running) return STEERING_COPY.notRunning
   if (card.key === 'secondPeriod' && promotion.secondPeriodOpen) return STEERING_COPY.alreadyOpen
 
-  return state.moves > 0 ? card.tally(state.moves) : STEERING_COPY.nobody
-}
+  if (state.moves === 0) return STEERING_COPY.nobody
+  const moved = card.tally(state.moves)
 
-/**
- * One gesture of the admin tab
- * @param {Object} props - Component props
- * @param {SteeringCard} props.card - Gesture
- * @param {SteerState} props.state - Counts
- * @param {string} props.line - Who it concerns
- * @param {() => void} props.onPick - Asks to run it
- * @return {JSX.Element}
- */
-
-const AdminCard = ({
-  card,
-  state,
-  line,
-  onPick,
-}: {
-  card: SteeringCard
-  state: SteerState
-  line: string
-  onPick: () => void
-}) => {
-  const Glyph = ICONS[card.icon]
-
-  return (
-    <div className={STEERING_STYLES.card}>
-      <Glyph className={STEERING_STYLES.glyph} aria-hidden="true" />
-      <div className={STEERING_STYLES.body}>
-        <span className={STEERING_STYLES.title}>{card.title}</span>
-        <span className={STEERING_STYLES.lead}>{card.lead}</span>
-        <span className={STEERING_STYLES.tally}>{line}</span>
-        {state.waits > 0 && (
-          <span className={STEERING_STYLES.waiting}>{STEERING_COPY.waits(state.waits)}</span>
-        )}
-      </div>
-      <Button variant="secondary" disabled={!state.enabled} onClick={onPick}>
-        {card.button}
-      </Button>
-    </div>
-  )
+  return state.waits > 0 ? `${moved}, ${STEERING_COPY.waits(state.waits)}` : moved
 }
 
 /**
@@ -94,24 +61,38 @@ export const AdminTab = () => {
     secondPeriodOpen: detail.summary.secondPeriodAt !== null,
   }
 
-  return (
-    <Section title={STEERING_COPY.title} bare>
-      <p className={STEERING_STYLES.hint}>{STEERING_COPY.lead}</p>
-      <div className={STEERING_STYLES.list}>
-        {STEERING_CARDS.map((card) => {
-          const state = steerState(card.key, seats, promotion)
+  const renderCell = (card: SteeringCard) => {
+    const state = steerState(card.key, seats, promotion)
 
-          return (
-            <AdminCard
-              key={card.key}
-              card={card}
-              state={state}
-              line={tallyLine(card, state, promotion)}
-              onPick={() => setPending(card)}
-            />
-          )
-        })}
-      </div>
+    return (
+      <AdminCell
+        key={card.key}
+        label={card.button}
+        note={card.note}
+        detail={tallyLine(card, state, promotion)}
+        disabled={!state.enabled}
+        onClick={() => setPending(card)}
+      />
+    )
+  }
+
+  return (
+    <div className={MEMBER_ADMIN.stack}>
+      <Section title={STEERING_COPY.sectionState} raised>
+        <SessionState
+          sentence={STEERING_STATE_COPY[promotion.running ? 'running' : 'stopped']}
+          tone={promotion.running ? 'success' : 'caution'}
+          idLabel={STEERING_COPY.sessionId}
+          sessionId={detail.summary.id}
+        />
+      </Section>
+      {STEERING_SECTIONS.map((section) => (
+        <Section key={section.title} title={section.title} raised>
+          <div className={MEMBER_ADMIN.split}>
+            {STEERING_CARDS.filter((card) => section.keys.includes(card.key)).map(renderCell)}
+          </div>
+        </Section>
+      ))}
 
       <ConfirmDialog
         open={pending !== null}
@@ -124,6 +105,6 @@ export const AdminTab = () => {
           setPending(null)
         }}
       />
-    </Section>
+    </div>
   )
 }

@@ -1,5 +1,6 @@
 'use client'
 
+import { useRoutedTab } from '@/core/hooks/interaction/layout/useRoutedTab'
 import { useState } from 'react'
 
 import { FileTabs } from '@/components/structures/page/file/FileTabs'
@@ -48,7 +49,7 @@ export const PreferencesPanel = ({
 }: PreferencesPanelProps) => {
   const state = useProfile(initialProfile)
   const { profile } = state
-  const [tab, setTab] = useState<string>('information')
+  const { tab = 'information', setTab } = useRoutedTab('preferences')
 
   // One tab of the strip
   const entry = (name: SettingsTabName, render: () => React.ReactNode) => ({

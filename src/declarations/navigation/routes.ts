@@ -57,7 +57,7 @@ export const ROUTES = {
   candidate: (sessionId: string, candidateId: string) =>
     `/recruitments/${sessionId}/${candidateId}`,
   candidateBilan: (sessionId: string, candidateId: string) =>
-    `/recruitments/${sessionId}/${candidateId}?tab=report`,
+    `/recruitments/${sessionId}/${candidateId}/report`,
   interview: (sessionId: string, candidateId: string) =>
     `/recruitments/${sessionId}/${candidateId}/interview`,
   sanctions: '/moderation/sanctions',

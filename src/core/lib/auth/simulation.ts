@@ -50,3 +50,12 @@ export const isSimulated = (session: SessionUser): boolean =>
 
 export const isActualGlobal = ({ role, isRoot }: ActualIdentity): boolean =>
   isRoot || GLOBAL_ROLES.includes(role)
+
+/**
+ * Check a real lead level
+ * @param {ActualIdentity} actual - Real identity
+ * @return {boolean} - Responsable or above
+ */
+
+export const isActualLead = (actual: ActualIdentity): boolean =>
+  rankOf(actual) >= ROLE_REGISTRY.get(MemberRoles.Responsable).rank

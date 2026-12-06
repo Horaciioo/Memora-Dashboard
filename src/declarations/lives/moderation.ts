@@ -144,9 +144,6 @@ export const LIVECON_FRISE_COLOURS: Record<number, string> = {
  */
 
 export const MEMBER_MODERATION_COPY = {
-  viewActivity: 'Activité',
-  viewModeration: 'Modération',
-  views: 'Vue des logs',
   windowTitle: 'Sur les {days} derniers jours',
   windowVisible: 'Temps en Mod View',
   windowActive: 'Temps de modération',

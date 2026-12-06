@@ -4,7 +4,7 @@ import { decisionEffect, decisionsFor, reviewStageOf } from '@/core/lib/academy/
 import { prisma } from '@/core/lib/db'
 import type { AcademyScope } from '@/core/services/academy/AcademyScope'
 import { conflict, invalidInput } from '@/core/lib/errors'
-import { readDate, readNumberValue, readText } from '@/core/lib/forms/values'
+import { readText } from '@/core/lib/forms/values'
 import { ACADEMY_COPY } from '@/declarations/academy/copy'
 import { FORM_COPY } from '@/declarations/ui/copy/forms/form'
 import type { AcademyReviewView } from '@/types/training/academy'
@@ -27,7 +27,6 @@ const toReview = (row: {
   id: string
   stage: AcademyStageName
   heldAt: Date
-  durationMinutes: number | null
   feeling: string | null
   summary: string
   advice: ReviewAdviceName
@@ -41,7 +40,6 @@ const toReview = (row: {
   id: row.id,
   stage: row.stage,
   heldAt: row.heldAt.toISOString(),
-  durationMinutes: row.durationMinutes,
   authorName: row.author?.displayName ?? null,
   authorAvatar: row.author?.avatarUrl ?? null,
   feeling: row.feeling,
@@ -54,8 +52,6 @@ const toReview = (row: {
   decisionNote: row.decisionNote,
   values: {
     stage: row.stage,
-    heldAt: row.heldAt.toISOString().slice(0, 10),
-    durationMinutes: row.durationMinutes,
     feeling: row.feeling,
     summary: row.summary,
     advice: row.advice,
@@ -95,8 +91,6 @@ export const listReviews = async (
 
 const toReviewData = (values: FormValues) => ({
   stage: (readText(values, 'stage') ?? AcademyStages.ReviewOne) as AcademyStageName,
-  heldAt: readDate(values, 'heldAt') ?? new Date(),
-  durationMinutes: readNumberValue(values, 'durationMinutes'),
   feeling: readText(values, 'feeling'),
   summary: readText(values, 'summary') ?? '',
   advice: (readText(values, 'advice') ?? ReviewAdvices.Pass) as ReviewAdviceName,
@@ -131,7 +125,7 @@ export const createReview = async (
   const junior = await juniorInScope(juniorId, scope)
   const data = toReviewData(values)
   assertReviewStage(junior.stage, data.stage)
-  await prisma.academyReview.create({ data: { juniorId, authorId, ...data } })
+  await prisma.academyReview.create({ data: { juniorId, authorId, heldAt: new Date(), ...data } })
 
   return listReviews(juniorId, scope)
 }

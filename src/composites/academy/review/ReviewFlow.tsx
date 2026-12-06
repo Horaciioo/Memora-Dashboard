@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { BrandLoader } from '@/components/elements/feedback/BrandLoader'
 import { Drawer } from '@/components/structures/overlays/Drawer'
 import { FormDrawer } from '@/components/structures/overlays/FormDrawer'
-import { SkillGrid } from '@/composites/academy/junior/SkillGrid'
+import { SkillGrid } from '@/composites/academy/junior/progress/SkillGrid'
 import { useReviewDesk } from '@/core/hooks/data/academy/useReviewDesk'
 import { reviewStageOf } from '@/core/lib/academy/journey/parkour'
 import { flowStep } from '@/core/lib/academy/queues'
@@ -14,7 +14,6 @@ import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
 import type { JuniorView } from '@/types/training/academy'
 import type { FieldDefinition, FormValues } from '@/types/content/forms'
 import { ReviewStatuses } from '@/utils/constants/training/academy'
-import { toDayKey } from '@/utils/format/domains/calendar'
 
 export interface ReviewFlowProps {
   // Juniors owing a check-in
@@ -87,7 +86,7 @@ const ReviewStep = ({ junior, step, fields, onClose, onFiled }: ReviewStepProps)
   const draft = desk.reviews.find(
     (review) => review.status === ReviewStatuses.Draft && review.stage === stage
   )
-  const initial: FormValues = draft?.values ?? { stage, heldAt: toDayKey(new Date()) }
+  const initial: FormValues = draft?.values ?? { stage }
 
   return (
     <FormDrawer

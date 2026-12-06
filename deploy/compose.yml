@@ -12,6 +12,7 @@ services:
       DATABASE_URL: postgresql://memora:${POSTGRES_PASSWORD}@db:5432/memora?schema=public
       REDIS_URL: redis://redis:6379
       STATUS_URL: http://status:3001/api/status
+      DATABASE_POOL_SIZE: ${DATABASE_POOL_SIZE:-30}
     depends_on:
       db:
         condition: service_healthy

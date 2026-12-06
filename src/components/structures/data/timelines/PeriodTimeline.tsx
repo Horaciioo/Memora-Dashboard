@@ -3,15 +3,14 @@
 import { useState } from 'react'
 
 import { Status } from '@/components/elements/display/Status'
+import { PeriodStrip } from '@/components/structures/data/timelines/PeriodStrip'
 import { Timeline } from '@/components/structures/data/timelines/Timeline'
 import type { TimelineItem, TimelineState } from '@/components/structures/data/timelines/Timeline'
-import { PERIOD_TIMELINE_COPY } from '@/declarations/ui/copy'
-import { ICONS } from '@/declarations/ui/glyphs/icons'
+import { useTabSlide } from '@/core/hooks/interaction/layout/useTabSlide'
+import { PERIOD_STATES } from '@/declarations/ui/periodStates'
 import type { IconName } from '@/declarations/ui/glyphs/icons'
-import { TONES } from '@/declarations/ui/theme/tones'
 import type { Tone } from '@/declarations/ui/theme/shared'
 import { PERIOD_TIMELINE } from '@/declarations/ui/variants'
-import { cn } from '@/utils/classnames'
 
 /**
  * One period of a timeline
@@ -23,7 +22,6 @@ import { cn } from '@/utils/classnames'
  * @property {IconName} icon - Glyph
  * @property {Tone} tone - Colour family
  * @property {TimelineState} state - Where the period stands
- * @property {number} done - Moments done
  * @property {TimelineItem[]} items - Its moments
  */
 
@@ -35,7 +33,6 @@ export interface PeriodTimelineGroup {
   icon: IconName
   tone: Tone
   state: TimelineState
-  done: number
   items: TimelineItem[]
 }
 
@@ -44,85 +41,49 @@ export interface PeriodTimelineProps {
   label: string
 }
 
-// Wording & tone of each state
-const STATE_STATUS: Record<TimelineState, { label: string; tone: Tone }> = {
-  done: { label: PERIOD_TIMELINE_COPY.done, tone: 'success' },
-  current: { label: PERIOD_TIMELINE_COPY.current, tone: 'info' },
-  late: { label: PERIOD_TIMELINE_COPY.late, tone: 'danger' },
-  upcoming: { label: PERIOD_TIMELINE_COPY.upcoming, tone: 'neutral' },
-}
+/**
+ * Period opened by default
+ * @param {PeriodTimelineGroup[]} groups - Periods in running order
+ * @return {PeriodTimelineGroup | undefined} - Running one else next else last
+ */
+
+const runningOf = (groups: PeriodTimelineGroup[]) =>
+  groups.find((group) => group.state === 'current' || group.state === 'late') ??
+  groups.find((group) => group.state === 'upcoming') ??
+  groups.at(-1)
 
 /**
  * Timeline cut into periods
  * @param {PeriodTimelineGroup[]} groups - Periods in running order
  * @param {string} label - Accessible name
- * @return {JSX.Element}
+ * @return {JSX.Element | null}
  */
 
 export const PeriodTimeline = ({ groups, label }: PeriodTimelineProps) => {
-  // Periods behind start folded
-  const [folded, setFolded] = useState<Set<string>>(
-    () => new Set(groups.filter((group) => group.state === 'done').map((group) => group.id))
-  )
+  const [picked, setPicked] = useState<string | null>(null)
+  const group = groups.find((entry) => entry.id === picked) ?? runningOf(groups)
+  const slide = useTabSlide(group ? groups.indexOf(group) : 0)
 
-  const toggle = (id: string) =>
-    setFolded((current) => {
-      const next = new Set(current)
-      if (!next.delete(id)) next.add(id)
+  if (!group) return null
 
-      return next
-    })
+  const status = PERIOD_STATES[group.state]
 
   return (
-    <div className={PERIOD_TIMELINE.root} role="group" aria-label={label}>
-      {groups.map((group) => {
-        const Glyph = ICONS[group.icon]
-        const Chevron = ICONS.expand
-        const tone = TONES[group.tone]
-        const isOpen = !folded.has(group.id)
-        const status = STATE_STATUS[group.state]
-
-        return (
-          <section
-            key={group.id}
-            className={cn(
-              PERIOD_TIMELINE.card,
-              group.state === 'current' && PERIOD_TIMELINE.cardCurrent,
-              group.state === 'done' && PERIOD_TIMELINE.cardDone,
-              group.state === 'upcoming' && PERIOD_TIMELINE.cardUpcoming
-            )}
-          >
-            <button
-              type="button"
-              aria-expanded={isOpen}
-              onClick={() => toggle(group.id)}
-              className={cn(PERIOD_TIMELINE.head, PERIOD_TIMELINE.headButton)}
-            >
-              <Glyph className={cn(PERIOD_TIMELINE.badgeGlyph, tone.text)} aria-hidden="true" />
-              <span className={PERIOD_TIMELINE.title}>
-                <span className={PERIOD_TIMELINE.name}>{group.title}</span>
-                {group.dates && <span className={PERIOD_TIMELINE.dates}>{group.dates}</span>}
-                <span className={PERIOD_TIMELINE.lead}>{group.lead}</span>
-              </span>
-              <span className={PERIOD_TIMELINE.side}>
-                <Status label={status.label} tone={status.tone} />
-                <span className={PERIOD_TIMELINE.count}>
-                  {PERIOD_TIMELINE_COPY.steps(group.done, group.items.length)}
-                </span>
-              </span>
-              <Chevron
-                className={cn(PERIOD_TIMELINE.chevron, isOpen && PERIOD_TIMELINE.chevronOpen)}
-                aria-hidden="true"
-              />
-            </button>
-            {isOpen && (
-              <div className={PERIOD_TIMELINE.body}>
-                <Timeline items={group.items} label={group.title} />
-              </div>
-            )}
-          </section>
-        )
-      })}
-    </div>
+    <section className={PERIOD_TIMELINE.card}>
+      <PeriodStrip groups={groups} label={label} selected={group.id} onSelect={setPicked} />
+      <div key={group.id} className={slide}>
+        <header className={PERIOD_TIMELINE.head}>
+          <div className={PERIOD_TIMELINE.title}>
+            <h3 className={PERIOD_TIMELINE.name}>{group.title}</h3>
+            {group.dates && <span className={PERIOD_TIMELINE.dates}>{group.dates}</span>}
+            <span className={PERIOD_TIMELINE.lead}>{group.lead}</span>
+          </div>
+          <Status label={status.label} tone={status.tone} />
+        </header>
+        <div className={PERIOD_TIMELINE.body}>
+          <Timeline items={group.items} label={group.title} dashed />
+        </div>
+      </div>
+    </section>
   )
 }

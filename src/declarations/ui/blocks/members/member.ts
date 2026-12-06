@@ -36,10 +36,12 @@ export const MEMBER_BLOCK = {
  */
 
 export const MEMBER_FILE = {
-  layout: 'grid grid-cols-1 gap-8 lg:grid-cols-[21rem_minmax(0,1fr)] lg:items-start',
+  layout:
+    'grid grid-cols-1 gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start xl:grid-cols-[21rem_minmax(0,1fr)]',
   main: 'flex min-w-0 flex-col gap-6',
   // Rail follows scroll on wide
-  railStack: 'flex flex-col gap-3 lg:sticky lg:top-6',
+  railStack:
+    'flex flex-col gap-3 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto [&>*]:shrink-0',
   // Timeline of the rail
   railTimeline: 'hidden lg:block',
   rail: 'flex flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] card-surface shadow-[var(--shadow-sm)]',

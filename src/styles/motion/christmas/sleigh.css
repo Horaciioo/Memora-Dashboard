@@ -1,0 +1,64 @@
+/* Loading screen at night */
+.splash[data-season='christmas'] .splash-ground {
+  background: var(--xmas-night);
+}
+
+/* Moon above the brain */
+.xmas-sky {
+  --xmas-flight: 5.4s;
+  --xmas-moon-size: 23vmin;
+}
+
+.xmas-moon {
+  position: absolute;
+  top: 2vmin;
+  left: calc(50% - var(--xmas-moon-size) / 2);
+  width: var(--xmas-moon-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--xmas-moon);
+  box-shadow: 0 0 9vmin 3vmin color-mix(in srgb, var(--xmas-moon) 35%, transparent);
+  animation: splash-fade-in 900ms ease-out both;
+}
+
+/* Shadow crossing the moon */
+.xmas-sleigh {
+  position: absolute;
+  top: -3vmin;
+  left: 0;
+  width: 60vmin;
+  aspect-ratio: 2;
+  animation: xmas-cross var(--xmas-flight) linear -0.4s infinite both;
+}
+
+.xmas-sleigh > span {
+  position: absolute;
+  inset: 0;
+  background: var(--xmas-silhouette);
+  mask: url('/season/sleigh.png') center / contain no-repeat;
+  animation: xmas-ride 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes xmas-cross {
+  from {
+    transform: translate(-100%, 5vmin);
+  }
+  to {
+    transform: translate(100vw, -5vmin);
+  }
+}
+
+@keyframes xmas-ride {
+  from {
+    transform: translateY(0.8vmin) rotate(-5deg);
+  }
+  to {
+    transform: translateY(-0.8vmin) rotate(-8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-sleigh {
+    display: none;
+  }
+}

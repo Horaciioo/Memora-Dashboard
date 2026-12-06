@@ -17,6 +17,7 @@ export const AcademyView = (props: SessionsPanelProps) => {
 
   return (
     <FileTabs
+      surface="academy"
       label={ACADEMY_HISTORY_COPY.tabsLabel}
       tabs={[
         {

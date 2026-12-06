@@ -4,6 +4,7 @@ import os from 'node:os'
 import { performance } from 'node:perf_hooks'
 import v8 from 'node:v8'
 
+import { createCpuMeter } from '@/core/lib/system/processLoad'
 import { prisma } from '@/core/lib/db'
 import { readAvailableMemory } from '@/core/lib/system/hostMemory'
 import { liveListenerCount } from '@/core/lib/lives/chat/bus'
@@ -12,7 +13,6 @@ import { openDocCount } from '@/core/lib/realtime/server/docs'
 import { presenceSeatCount } from '@/core/lib/realtime/server/presence'
 import { readStorageReport } from '@/core/services/system/monitoring/ConsoleService'
 import { HEALTH_SETTINGS } from '@/declarations/system/monitoring/health'
-import { MICROSECONDS_PER_MS } from '@/utils/constants/time'
 
 /**
  * One line of a ranking
@@ -62,26 +62,8 @@ export interface HealthReport {
   heaviest: { heap: RankedLoad[]; tables: RankedLoad[]; buckets: RankedLoad[] }
 }
 
-// Last processor sample
-let lastCpu: { at: number; usage: NodeJS.CpuUsage } | null = null
-
-/**
- * Share of core used since measure
- * @return {number} - Share
- */
-
-const readCpuShare = (): number => {
-  const usage = process.cpuUsage()
-  const at = performance.now()
-  const since = lastCpu ?? { at: 0, usage: { user: 0, system: 0 } }
-  lastCpu = { at, usage }
-
-  const spentMicros = usage.user - since.usage.user + usage.system - since.usage.system
-  const spentMs = spentMicros / MICROSECONDS_PER_MS
-  const elapsedMs = at - since.at
-
-  return elapsedMs > 0 ? spentMs / elapsedMs : 0
-}
+// Core share between two reports
+const readCpuShare = createCpuMeter()
 
 /**
  * Measure Memora's state now

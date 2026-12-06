@@ -1,12 +1,11 @@
 import 'server-only'
 
-import { monitorEventLoopDelay } from 'node:perf_hooks'
-
 import pkg from '@/../package.json'
 import { prisma } from '@/core/lib/db'
 import { notFound } from '@/core/lib/errors'
 import { realtimeSocketCount } from '@/core/lib/realtime/server'
 import { OBSERVABILITY } from '@/core/lib/nexus/observe/registry'
+import { createLoopMeter } from '@/core/lib/system/processLoad'
 import { listFeatureRows } from '@/core/services/features'
 import { readHealthReport } from '@/core/services/system/monitoring/HealthService'
 import { readRuntimeReport } from '@/core/services/system/monitoring/ConsoleService'
@@ -16,9 +15,8 @@ import { isNexusConfigured } from '@/declarations/nexus/owner'
 import { NEXUS_OBSERVABILITY } from '@/declarations/nexus/observability'
 import { BACKGROUND_SERVICES, SERVICE_INVENTORY } from '@/declarations/nexus/inventory'
 
-// Event loop delay since process start
-const loop = monitorEventLoopDelay({ resolution: 20 })
-loop.enable()
+// Event loop delay since start
+const loop = createLoopMeter()
 
 // Window asked for
 const windowOf = (value: unknown): number =>
@@ -58,7 +56,7 @@ const metrics: NexusHandler = async ({ args }) => {
       windowMinutes: minutes,
       memoryRssMb: Math.round(memory.rss / 1048576),
       heapUsedMb: Math.round(memory.heapUsed / 1048576),
-      eventLoopP99Ms: Math.round(loop.percentile(99) / 1e6),
+      eventLoopP99Ms: loop.p99Ms(),
       sockets: realtimeSocketCount(),
       requests: Object.values(OBSERVABILITY.http.read(minutes)).reduce(
         (sum, row) => sum + row.count,

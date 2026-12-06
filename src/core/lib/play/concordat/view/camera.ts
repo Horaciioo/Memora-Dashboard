@@ -48,28 +48,30 @@ export const fitCamera = (frame: ConcordatFrame, share: number): ConcordatCamera
   }
 }
 
-// Offset kept inside the view
-const clampAxis = (offset: number, view: number, size: number, slack: number): number =>
-  size + 2 * slack <= view
-    ? (view - size) / 2
-    : Math.min(slack, Math.max(view - size - slack, offset))
+// Offset kept near the view
+const clampAxis = (offset: number, view: number, size: number, share: number): number => {
+  const slack = view * share
+  const ends = [slack, view - size - slack]
+
+  return Math.min(Math.max(...ends), Math.max(Math.min(...ends), offset))
+}
 
 /**
- * Camera kept over the map
+ * Camera kept near the map
  * @param {ConcordatCamera} camera - Camera
  * @param {ConcordatFrame} frame - Sizes
- * @param {number} slack - Free margin round map px
+ * @param {number} share - View share left past map
  * @return {ConcordatCamera} - Camera
  */
 
 export const clampCamera = (
   camera: ConcordatCamera,
   frame: ConcordatFrame,
-  slack: number
+  share: number
 ): ConcordatCamera => ({
   scale: camera.scale,
-  x: clampAxis(camera.x, frame.viewWidth, frame.mapWidth * camera.scale, slack),
-  y: clampAxis(camera.y, frame.viewHeight, frame.mapHeight * camera.scale, slack),
+  x: clampAxis(camera.x, frame.viewWidth, frame.mapWidth * camera.scale, share),
+  y: clampAxis(camera.y, frame.viewHeight, frame.mapHeight * camera.scale, share),
 })
 
 /**

@@ -2,14 +2,15 @@
 
 import { FloatingLayer } from '@/components/structures/overlays/FloatingLayer'
 import { Fragment, useId, useMemo, useState } from 'react'
-import type { MouseEvent } from 'react'
 import { OptionLead } from '@/components/elements/forms/selects/OptionLead'
+import { MultiSelectOption } from '@/components/elements/forms/selects/MultiSelectOption'
 import { OptionMark } from '@/components/elements/forms/selects/OptionMark'
 import { useAnchoredPanel } from '@/core/hooks/interaction/layout/overlay/useAnchoredPanel'
 import { ACTION_COPY, PICKER_COPY } from '@/declarations/ui/copy'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
 import { EMPTY_VALUE, SELECT_MENU_SIZES, SELECT_MENU_STYLES } from '@/declarations/ui/variants'
 import { useHints } from '@/managers/front-end'
+import { useNotifications } from '@/managers/infrastructure/Network/NotificationsManager'
 import type { FieldOption, OptionMark as OptionMarkKind } from '@/types/content/forms'
 import { cn } from '@/utils/classnames'
 import { isTouchDevice } from '@/core/lib/ui/touch'
@@ -75,6 +76,7 @@ export const MultiSelect = ({
     minWidth: MIN_PANEL_WIDTH,
   })
   const { showHint } = useHints()
+  const { notify } = useNotifications()
 
   const ChevronIcon = ICONS.expand
 
@@ -110,6 +112,7 @@ export const MultiSelect = ({
     if (atLimit) return
 
     onChange([...value, option.value])
+    if (option.warning) notify({ tone: 'danger', ...option.warning })
   }
 
   if (options.length === 0) {
@@ -220,24 +223,13 @@ export const MultiSelect = ({
                         {heading}
                       </p>
                     )}
-                    <button
-                      type="button"
-                      role="option"
-                      aria-selected={isSelected}
-                      aria-disabled={blocked || undefined}
-                      onClick={(event: MouseEvent<HTMLButtonElement>) =>
-                        toggle(option, { x: event.clientX, y: event.clientY })
-                      }
-                      className={cn(
-                        SELECT_MENU_STYLES.option,
-                        SELECT_MENU_SIZES.block.option,
-                        isSelected && SELECT_MENU_STYLES.optionSelected,
-                        blocked && 'cursor-not-allowed opacity-40'
-                      )}
-                    >
-                      <OptionLead option={option} mark={mark} isSelected={isSelected} />
-                      <span className={SELECT_MENU_STYLES.optionLabel}>{option.label}</span>
-                    </button>
+                    <MultiSelectOption
+                      option={option}
+                      mark={mark}
+                      isSelected={isSelected}
+                      isBlocked={blocked}
+                      onToggle={toggle}
+                    />
                     {option.hasDividerAfter && (
                       <span className={SELECT_MENU_STYLES.divider} role="separator" />
                     )}

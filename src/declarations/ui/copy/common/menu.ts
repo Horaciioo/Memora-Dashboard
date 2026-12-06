@@ -16,6 +16,7 @@ export const MENU_COPY = {
 export const PAGE_OPTIONS_COPY = {
   label: 'Options de la page',
   title: 'Affichage',
+  actionsTitle: 'Actions',
   showFinished: 'Afficher les terminées',
   view: 'Vue',
   showHistory: 'Afficher l’historique',

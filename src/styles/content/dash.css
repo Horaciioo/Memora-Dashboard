@@ -1,0 +1,30 @@
+/* Widely spaced dashes */
+.dash-x,
+.dash-y {
+  --dash-color: var(--color-border-strong);
+  --dash-length: 0.5rem;
+  --dash-gap: 0.5rem;
+  background-color: transparent;
+}
+
+.dash-x {
+  height: 2px;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--dash-color) 0 var(--dash-length),
+    transparent var(--dash-length) calc(var(--dash-length) + var(--dash-gap))
+  );
+}
+
+.dash-y {
+  width: 2px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--dash-color) 0 var(--dash-length),
+    transparent var(--dash-length) calc(var(--dash-length) + var(--dash-gap))
+  );
+}
+
+.dash-done {
+  --dash-color: var(--color-success);
+}

@@ -56,7 +56,7 @@ export const PreferencesTab = ({ dock }: PreferencesTabProps) => {
       </SettingsGroup>
       <InstallSection />
       <DockPreferences candidates={dock.candidates} saved={dock.saved} />
-      <SettingsGroup title={SETTINGS_GROUP_COPY.help} maturity="beta">
+      <SettingsGroup title={SETTINGS_GROUP_COPY.help}>
         <SettingRow
           icon="help"
           name={PREFERENCES_COPY.guidesTitle}

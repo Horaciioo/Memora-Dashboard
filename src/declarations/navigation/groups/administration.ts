@@ -13,7 +13,7 @@ export const ADMINISTRATION_NAVIGATION: NavigationGroup = {
       label: 'Configuration',
       icon: 'settings',
       permission: Permissions.ReferenceRead,
-      maturity: 'alpha',
+      maturity: 'beta',
     },
     {
       href: ROUTES.system,

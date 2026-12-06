@@ -6,11 +6,11 @@ import { Markdown } from '@/components/elements/display/text/Markdown'
 import { BrandLoader } from '@/components/elements/feedback/BrandLoader'
 import { DetailGrid } from '@/components/structures/data/lists/DetailGrid'
 import { Drawer } from '@/components/structures/overlays/Drawer'
-import { SkillGrid } from '@/composites/academy/junior/SkillGrid'
+import { SkillGrid } from '@/composites/academy/junior/progress/SkillGrid'
 import { DecisionPanel } from '@/composites/academy/review/DecisionPanel'
 import { useReviewDesk } from '@/core/hooks/data/academy/useReviewDesk'
 import { flowStep } from '@/core/lib/academy/queues'
-import { ACADEMY_COPY, ACADEMY_FIELD_COPY, COURSE_COPY } from '@/declarations/academy/copy'
+import { ACADEMY_COPY, ACADEMY_FIELD_COPY } from '@/declarations/academy/copy'
 import { PARKOUR_COPY } from '@/declarations/academy/parkour'
 import { ACADEMY_STAGE_REGISTRY, REVIEW_ADVICE_REGISTRY } from '@/declarations/academy/registries'
 import { FORM_SUBJECTS } from '@/declarations/ui/subjects'
@@ -97,10 +97,6 @@ const DecisionStep = ({ junior, step, onClose, onDecided }: DecisionStepProps) =
                 value: ACADEMY_STAGE_REGISTRY.label(review.stage),
               },
               { label: ACADEMY_FIELD_COPY.heldAt, value: formatDay(review.heldAt) },
-              {
-                label: ACADEMY_FIELD_COPY.durationMinutes,
-                value: review.durationMinutes ? COURSE_COPY.minutes(review.durationMinutes) : null,
-              },
               {
                 label: ACADEMY_FIELD_COPY.advice,
                 value: REVIEW_ADVICE_REGISTRY.label(review.advice),

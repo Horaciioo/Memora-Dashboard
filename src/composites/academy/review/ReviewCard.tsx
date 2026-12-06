@@ -3,27 +3,16 @@
 import { Byline } from '@/components/elements/display/avatars/Byline'
 import { Dotted } from '@/components/elements/display/text/Dotted'
 import { Button } from '@/components/elements/actions/Button'
-import { Markdown } from '@/components/elements/display/text/Markdown'
 import { Status } from '@/components/elements/display/Status'
 import { EditableDetailGrid } from '@/components/structures/inline/EditableDetailGrid'
-import type { EditableEntry } from '@/components/structures/inline/EditableDetailGrid'
+import { reviewEntries } from '@/composites/academy/review/reviewEntries'
 import { DecisionPanel } from '@/composites/academy/review/DecisionPanel'
 import { useJuniorState } from '@/composites/academy/junior/JuniorFileContext'
 import { useRecordFile } from '@/core/hooks/data/work/useRecordFile'
-import { advicesFor } from '@/core/lib/academy/journey/parkour'
 import { API_ROUTES } from '@/core/lib/api/routes'
-import {
-  ACADEMY_COPY,
-  ACADEMY_FIELD_COPY,
-  COURSE_COPY,
-  REVIEW_ENTITY,
-} from '@/declarations/academy/copy'
+import { ACADEMY_COPY, REVIEW_ENTITY } from '@/declarations/academy/copy'
 import { PARKOUR_COPY, PARKOUR_DECISIONS } from '@/declarations/academy/parkour'
-import {
-  ACADEMY_STAGE_REGISTRY,
-  REVIEW_ADVICE_REGISTRY,
-  REVIEW_STATUS_REGISTRY,
-} from '@/declarations/academy/registries'
+import { ACADEMY_STAGE_REGISTRY, REVIEW_STATUS_REGISTRY } from '@/declarations/academy/registries'
 import { REVIEW_CARD } from '@/declarations/ui/variants'
 import { ACTION_COPY } from '@/declarations/ui/copy'
 import { useMenu } from '@/managers/front-end'
@@ -54,54 +43,8 @@ export const ReviewCard = ({ review }: ReviewCardProps) => {
   const isDraft = review.status === ReviewStatuses.Draft
   const isSubmitted = review.status === ReviewStatuses.Submitted
   const labels = PARKOUR_DECISIONS[review.stage] ?? {}
-  const asksAdvice = advicesFor(review.stage).length > 0
 
-  const fieldFor = (name: string) => fields.review.find((field) => field.name === name)!
-  const text = (name: string) =>
-    typeof record.values[name] === 'string' ? (record.values[name] as string) : ''
-  const advice = text('advice') as keyof typeof REVIEW_ADVICE_REGISTRY.map
-  const minutes = record.values.durationMinutes
-
-  const entries: EditableEntry[] = [
-    {
-      label: ACADEMY_FIELD_COPY.heldAt,
-      field: fieldFor('heldAt'),
-      display: text('heldAt') ? formatDay(text('heldAt')) : null,
-    },
-    {
-      label: ACADEMY_FIELD_COPY.durationMinutes,
-      field: fieldFor('durationMinutes'),
-      display: typeof minutes === 'number' ? COURSE_COPY.minutes(minutes) : null,
-    },
-    ...(asksAdvice
-      ? [
-          {
-            label: ACADEMY_FIELD_COPY.advice,
-            field: fieldFor('advice'),
-            display: advice ? (
-              <Status
-                label={REVIEW_ADVICE_REGISTRY.label(advice)}
-                accent={REVIEW_ADVICE_REGISTRY.get(advice).accent}
-              />
-            ) : null,
-          },
-        ]
-      : []),
-    {
-      label: ACADEMY_FIELD_COPY.feeling,
-      field: fieldFor('feeling'),
-      display: text('feeling') ? (
-        <span className={REVIEW_CARD.feeling}>{text('feeling')}</span>
-      ) : null,
-      wide: true,
-    },
-    {
-      label: ACADEMY_FIELD_COPY.reviewSummary,
-      field: fieldFor('summary'),
-      display: text('summary') ? <Markdown source={text('summary')} /> : null,
-      wide: true,
-    },
-  ]
+  const entries = reviewEntries(review.stage, fields.review, record.values)
 
   return (
     <article
@@ -138,20 +81,6 @@ export const ReviewCard = ({ review }: ReviewCardProps) => {
             />
           )}
         </span>
-        <span className={REVIEW_CARD.headActions}>
-          {isDraft && can.writeReviews && (
-            <Button
-              variant="primary"
-              icon="forward"
-              isLoading={file.isSaving}
-              onClick={() => void file.submitReview(review.id)}
-            >
-              {review.stage === AcademyStages.ReviewOne
-                ? PARKOUR_COPY.submitFirst
-                : PARKOUR_COPY.submit}
-            </Button>
-          )}
-        </span>
       </header>
 
       {isDraft && review.decisionNote && (
@@ -161,13 +90,16 @@ export const ReviewCard = ({ review }: ReviewCardProps) => {
         </p>
       )}
 
-      <EditableDetailGrid
-        entries={entries}
-        values={record.values}
-        issues={record.issues}
-        disabled={!isDraft || !can.writeReviews}
-        onCommit={record.saveField}
-      />
+      <div className={REVIEW_CARD.rows}>
+        <EditableDetailGrid
+          entries={entries}
+          values={record.values}
+          issues={record.issues}
+          disabled={!isDraft || !can.writeReviews}
+          stacked
+          onCommit={record.saveField}
+        />
+      </div>
 
       {review.decidedAt && (
         <p className={REVIEW_CARD.decision}>
@@ -182,6 +114,21 @@ export const ReviewCard = ({ review }: ReviewCardProps) => {
           </span>
           {review.decisionNote}
         </p>
+      )}
+
+      {isDraft && can.writeReviews && (
+        <div className={REVIEW_CARD.actions}>
+          <Button
+            variant="primary"
+            icon="forward"
+            isLoading={file.isSaving}
+            onClick={() => void file.submitReview(review.id)}
+          >
+            {review.stage === AcademyStages.ReviewOne
+              ? PARKOUR_COPY.submitFirst
+              : PARKOUR_COPY.submit}
+          </Button>
+        </div>
       )}
 
       {isSubmitted && can.validateReviews && (

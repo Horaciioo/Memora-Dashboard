@@ -77,7 +77,7 @@ export const DecisionPanel = ({
 
   return (
     <div className={REVIEW_CARD.actions}>
-      <Button variant="ghost" icon="back" onClick={() => setDeciding({ decision: null })}>
+      <Button variant="secondary" icon="back" onClick={() => setDeciding({ decision: null })}>
         {PARKOUR_COPY.bounce}
       </Button>
       {decisionsFor(review.stage).map((decision) => (

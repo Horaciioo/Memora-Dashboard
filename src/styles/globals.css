@@ -48,6 +48,7 @@
 @import './motion/overlays.css';
 @import './motion/focus.css';
 @import './motion/splash.css';
+@import './motion/christmas/index.css';
 @import './motion/course.css';
 @import './motion/replica.css';
 @import './motion/tour.css';
@@ -64,6 +65,7 @@
 @import './content/page-editor.css';
 @import './content/inline-edit.css';
 @import './content/accents.css';
+@import './content/dash.css';
 
 /* Tone classes */
 @source inline(

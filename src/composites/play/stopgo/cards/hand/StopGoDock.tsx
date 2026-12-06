@@ -6,6 +6,7 @@ import { StopGoDeck } from '@/composites/play/stopgo/cards/table/StopGoDeck'
 import { StopGoHand } from '@/composites/play/stopgo/cards/hand/StopGoHand'
 import { StopGoCounter } from '@/composites/play/stopgo/cards/table/StopGoCounter'
 import { useFoldSlide } from '@/composites/play/stopgo/cards/hand/useFoldSlide'
+import { offerCopy } from '@/composites/play/stopgo/cards/hand/offerCopy'
 import { StopGoPick } from '@/composites/play/stopgo/cards/hand/StopGoPick'
 import { lightOf } from '@/composites/play/stopgo/cards/cues/lights'
 import { StopGoRoster } from '@/composites/play/stopgo/cards/rivals/StopGoRoster'
@@ -37,6 +38,8 @@ export interface StopGoDockProps {
   names: Record<string, string>
   avatars: Record<string, string | null>
   colors: StopGoOpponent['color'][]
+  // Reshuffles seen so far
+  shuffleNo: number
 }
 
 // Gap between card sounds when folding
@@ -62,6 +65,7 @@ export const StopGoDock = ({
   names,
   avatars,
   colors,
+  shuffleNo,
 }: StopGoDockProps) => {
   const moves = useStopGoPlay(sessionId, board)
   const dockRef = useDockHeight()
@@ -128,6 +132,7 @@ export const StopGoDock = ({
     <>
       <StopGoDeck
         pileCount={board.pileCount}
+        shuffleNo={shuffleNo}
         isWaiting={isWaiting}
         isSaving={moves.isSaving}
         isTurn={board.turnId === viewerId}
@@ -253,6 +258,7 @@ export const StopGoDock = ({
           cards={picking}
           clock={shareLeft(board.pickEndsAt, now, STOPGO_SETTINGS.goodDrawSeconds)}
           isSaving={moves.isSaving}
+          {...offerCopy(you.sealTargetId && names[you.sealTargetId])}
           onPick={(id) => void moves.pick(id)}
         />
       )}

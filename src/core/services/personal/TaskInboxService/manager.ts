@@ -1,6 +1,7 @@
 import 'server-only'
 import { academyScope } from '@/core/services/academy/AcademyScope'
 import { openDepartures, parkourStandings } from '@/core/services/academy/parkour/ParkourService'
+import { FSI_TABS } from '@/declarations/academy/guides'
 import { DECISION_PHASES } from '@/core/lib/academy/journey/parkour'
 import { DEPARTURE_COPY, PARKOUR_NAME } from '@/declarations/academy/parkour'
 import { ROUTES } from '@/declarations/navigation'
@@ -58,7 +59,7 @@ export const managerTasks = async (
             .replace('{junior}', standing.name),
           context: standing.sessionName,
           icon: 'sheet',
-          href: fileTab(standing, 'reviews'),
+          href: fileTab(standing, FSI_TABS.reviews),
           description: PERSONAL_TASK_COPY.decisionDescription,
         })
       )

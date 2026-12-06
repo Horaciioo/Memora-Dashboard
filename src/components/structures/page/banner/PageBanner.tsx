@@ -4,6 +4,7 @@ import { BannerTools } from '@/components/structures/page/banner/BannerTools'
 import { RouteMaturity } from '@/components/structures/page/states/RouteMaturity'
 import { BannerHero } from '@/components/structures/page/banner/BannerHero'
 import { BannerArt } from '@/components/structures/page/banner/BannerArt'
+import { SeasonVillage } from '@/composites/season/christmas/village/SeasonVillage'
 import { PAGE_TABS_HOST_ID } from '@/declarations/ui/decor/banners/hosts'
 import { PAGE_STYLES } from '@/declarations/ui/variants'
 
@@ -57,6 +58,7 @@ export const PageBanner = ({
     <>
       <div className={PAGE_STYLES.banner}>
         <BannerArt image={image} />
+        <SeasonVillage />
         <div className={PAGE_STYLES.bannerBar}>
           <Breadcrumbs current={title} />
           <BannerTools title={title} showPresence={showPresence} trailingTools={trailingTools} />

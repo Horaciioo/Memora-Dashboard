@@ -12,7 +12,7 @@ import {
   type FileOverviewGroup,
 } from '@/components/structures/page/file/FileOverview'
 import { CloseRecruitmentDialog } from '@/composites/recruitment/CloseRecruitmentDialog'
-import { SessionTimelineCard } from '@/composites/recruitment/file/SessionTimelineCard'
+import { SessionTimeline } from '@/composites/recruitment/file/SessionTimeline'
 import { useSessionRecord } from '@/composites/recruitment/file/useSessionRecord'
 import { useRecruitmentState } from '@/composites/recruitment/file/RecruitmentFileContext'
 import { RECRUITMENT_STATUS_REGISTRY } from '@/declarations/recruitment/registries'
@@ -78,60 +78,62 @@ export const OverviewTab = () => {
     {
       id: 'session',
       title: SESSION_FILE_COPY.informations,
-      entries: session,
-      side: <SessionTimelineCard />,
+      rows: [session],
     },
     // Managers read team in admin tab
     ...(can.manage ? [] : [{ id: 'team', title: SESSION_FILE_COPY.team, entries: team }]),
   ]
 
   return (
-    <FileOverview
-      groups={groups}
-      values={record.values}
-      issues={record.issues}
-      disabled={!can.manage}
-      onCommit={(name, value) => {
-        // Closing asks first
-        if (
-          name === 'status' &&
-          value === RecruitmentStatuses.Closed &&
-          summary.status !== RecruitmentStatuses.Closed
-        ) {
-          setClosing(true)
-          return Promise.resolve(false)
-        }
+    <div className={FILE_BOX.stack}>
+      <SessionTimeline />
+      <FileOverview
+        groups={groups}
+        values={record.values}
+        issues={record.issues}
+        disabled={!can.manage}
+        onCommit={(name, value) => {
+          // Closing asks first
+          if (
+            name === 'status' &&
+            value === RecruitmentStatuses.Closed &&
+            summary.status !== RecruitmentStatuses.Closed
+          ) {
+            setClosing(true)
+            return Promise.resolve(false)
+          }
 
-        return record.saveField(name, value)
-      }}
-      description={{
-        id: 'recruitment-summary',
-        value: text('summary'),
-        maxLength: fieldFor('summary').maxLength,
-        onCommit: (next) => record.saveField('summary', next.trim() === '' ? null : next),
-      }}
-    >
-      {/* An observer never reads the remarks */}
-      {!can.observing && (
-        <div className={FILE_BOX.stack}>
-          <CommentThread
-            comments={file.comments}
-            fields={fields.comment}
-            issues={file.issues}
-            isSaving={file.isSaving}
-            canWrite={can.writeCandidates}
-            label={summary.name}
-            onOpen={file.clearIssues}
-            onAdd={file.addSessionComment}
-            onRemove={file.removeSessionComment}
-          />
-        </div>
-      )}
-      <CloseRecruitmentDialog
-        sessionId={isClosing ? summary.id : null}
-        onClose={() => setClosing(false)}
-        onClosed={() => router.refresh()}
-      />
-    </FileOverview>
+          return record.saveField(name, value)
+        }}
+        description={{
+          id: 'recruitment-summary',
+          value: text('summary'),
+          maxLength: fieldFor('summary').maxLength,
+          onCommit: (next) => record.saveField('summary', next.trim() === '' ? null : next),
+        }}
+      >
+        {/* An observer never reads the remarks */}
+        {!can.observing && (
+          <div className={FILE_BOX.stack}>
+            <CommentThread
+              comments={file.comments}
+              fields={fields.comment}
+              issues={file.issues}
+              isSaving={file.isSaving}
+              canWrite={can.writeCandidates}
+              label={summary.name}
+              onOpen={file.clearIssues}
+              onAdd={file.addSessionComment}
+              onRemove={file.removeSessionComment}
+            />
+          </div>
+        )}
+        <CloseRecruitmentDialog
+          sessionId={isClosing ? summary.id : null}
+          onClose={() => setClosing(false)}
+          onClosed={() => router.refresh()}
+        />
+      </FileOverview>
+    </div>
   )
 }

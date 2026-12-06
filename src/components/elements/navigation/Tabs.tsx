@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useBannerHost } from '@/core/hooks/interaction/layout/useBannerHost'
 import { PAGE_TABS_HOST_ID } from '@/declarations/ui/decor/banners/hosts'
-import { TABS_PLAY, TABS_STYLES } from '@/declarations/ui/variants'
+import { TABS_PLAY, TABS_STYLES, TABS_UNDERLINE } from '@/declarations/ui/variants'
 import { ICONS, type IconName } from '@/declarations/ui/glyphs/icons'
 import { cn } from '@/utils/classnames'
 import { glideDurationMs, prefersReducedMotion } from '@/utils/motion'
@@ -30,11 +30,14 @@ export interface TabsProps {
   inBanner?: boolean
   // Longer glide & a pulse on arrival
   emphasis?: boolean
-  // Dressed for Memora Play
-  isPlay?: boolean
+  // Pill strip by default
+  skin?: keyof typeof TAB_SKINS
   // Phone spans the row
   isFull?: boolean
 }
+
+// Looks a strip wears
+const TAB_SKINS = { pill: TABS_STYLES, play: TABS_PLAY, underline: TABS_UNDERLINE }
 
 // Last box drawn per strip
 const LAST_DRAWN = new Map<string, { left: number; width: number }>()
@@ -51,7 +54,7 @@ const EMPHASIS_FACTOR = 1.5
  * @param {boolean} [centered] - Centres the strip
  * @param {boolean} [inBanner] - Sits under the banner
  * @param {boolean} [emphasis] - Slow glide with pulse
- * @param {boolean} [isPlay] - Memora Play colours
+ * @param {string} [skin] - Strip look
  * @param {boolean} [isFull] - Spans the row on a phone
  * @return {JSX.Element}
  */
@@ -64,10 +67,10 @@ export const Tabs = ({
   centered,
   inBanner,
   emphasis,
-  isPlay,
+  skin = 'pill',
   isFull,
 }: TabsProps) => {
-  const styles = isPlay ? TABS_PLAY : TABS_STYLES
+  const styles = TAB_SKINS[skin]
   const host = useBannerHost(PAGE_TABS_HOST_ID)
   const tabsRef = useRef(new Map<string, HTMLButtonElement>())
   const listRef = useRef<HTMLDivElement | null>(null)

@@ -1,7 +1,7 @@
 'use client'
 
 import Link from '@/components/elements/navigation/AppLink'
-import { usePathname } from 'next/navigation'
+import { usePagePath } from '@/core/hooks/interaction/layout/usePagePath'
 import { useState } from 'react'
 import { APP_SHELL, TOP_BAR } from '@/declarations/ui/blocks'
 import { NAV_COPY } from '@/declarations/ui/copy/navigation/menu'
@@ -109,7 +109,7 @@ const CrumbTrail = ({ trail }: MobileCrumbsProps) => {
  */
 
 export const MobileCrumbs = ({ trail }: MobileCrumbsProps) => {
-  const pathname = usePathname()
+  const pathname = usePagePath()
 
   // New page starts with box shut
   return <CrumbTrail key={pathname} trail={trail} />

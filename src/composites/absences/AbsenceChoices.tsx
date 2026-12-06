@@ -1,4 +1,5 @@
 import { ChristmasTree } from '@/components/elements/display/glyphs/ChristmasTree'
+import { MaturityTag } from '@/components/elements/display/MaturityTag'
 import type { AbsenceChoice } from '@/declarations/absences/choices'
 import { ABSENCE_WIZARD } from '@/declarations/ui/variants'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
@@ -43,7 +44,12 @@ export const AbsenceChoices = <Value extends string>({
               <ChristmasTree className={ABSENCE_WIZARD.choiceGlyph} />
             )}
             <span className={ABSENCE_WIZARD.choiceBody}>
-              <span className={ABSENCE_WIZARD.choiceLabel}>{choice.label}</span>
+              <span className={ABSENCE_WIZARD.choiceLabel}>
+                {choice.label}{' '}
+                {choice.maturity && (
+                  <MaturityTag maturity={choice.maturity} compact interactive={false} />
+                )}
+              </span>
               <span className={ABSENCE_WIZARD.choiceText}>{choice.description}</span>
             </span>
             <span

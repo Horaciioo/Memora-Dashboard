@@ -36,7 +36,7 @@ export const SocialsTab = ({ socials, canWrite, onOpen, onRemove }: SocialsTabPr
   const gestures = useEditGestures()
 
   return (
-    <Section title={MEMBER_COPY.socialsTitle} maturity="alpha" bare>
+    <Section title={MEMBER_COPY.socialsTitle} bare>
       {socials.length === 0 ? (
         <EmptyState
           figure="settings"

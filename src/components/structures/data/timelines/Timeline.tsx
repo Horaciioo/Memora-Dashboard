@@ -45,6 +45,8 @@ export interface TimelineProps {
   fill?: boolean
   // A cleared moment is struck & greyed
   struckDone?: boolean
+  // Rail drawn as dashes
+  dashed?: boolean
 }
 
 // Glyph carried by each state
@@ -96,10 +98,11 @@ const Pick = ({
  * @param {boolean} [compact] - Corner size
  * @param {boolean} [fill] - Spread over the height
  * @param {boolean} [struckDone] - Cleared moments struck & greyed
+ * @param {boolean} [dashed] - Dashed rail
  * @return {JSX.Element}
  */
 
-export const Timeline = ({ items, label, compact, fill, struckDone }: TimelineProps) => (
+export const Timeline = ({ items, label, compact, fill, struckDone, dashed }: TimelineProps) => (
   <ol
     aria-label={label}
     className={cn(compact && STAGE_COMPACT.root, fill && 'flex flex-1 flex-col')}
@@ -129,8 +132,10 @@ export const Timeline = ({ items, label, compact, fill, struckDone }: TimelinePr
               aria-hidden="true"
               className={cn(
                 compact ? STAGE_COMPACT.stageRail : STAGE_LIST.stageRail,
+                dashed && STAGE_LIST.stageRailDashed,
                 item.state === 'done' &&
-                  (compact ? STAGE_COMPACT.stageRailDone : STAGE_LIST.stageRailDone)
+                  (compact ? STAGE_COMPACT.stageRailDone : STAGE_LIST.stageRailDone),
+                dashed && item.state === 'done' && STAGE_LIST.stageRailDashedDone
               )}
             />
           )}

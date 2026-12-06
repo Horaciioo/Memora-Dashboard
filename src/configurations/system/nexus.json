@@ -84,7 +84,11 @@
     "infoSampleRate": 0.1,
     "infoPerMinute": 200,
     "windowsMinutes": [1, 5, 60],
-    "routeKeysMax": 300
+    "routeKeysMax": 300,
+    "loadProbeSeconds": 10,
+    "loopDelayWarnMs": 100,
+    "probeQueryWarnMs": 100,
+    "loopResolutionMs": 20
   },
   "db": {
     "searchMinLength": 2,

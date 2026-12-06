@@ -1,0 +1,135 @@
+/* Banner village */
+.xmas-village svg {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  overflow: visible;
+}
+
+.xmas-bank {
+  left: 0;
+  width: 100%;
+  height: 22%;
+}
+
+.xmas-houses {
+  height: 66%;
+  max-width: 78%;
+}
+
+.xmas-snow-light {
+  stop-color: var(--xmas-snow);
+}
+.xmas-snow-dim {
+  stop-color: var(--xmas-snow-shade);
+}
+.xmas-pine-light {
+  stop-color: var(--xmas-pine);
+}
+.xmas-pine-dim {
+  stop-color: var(--xmas-pine-dark);
+}
+.xmas-halo-core {
+  stop-color: var(--xmas-glow);
+  stop-opacity: 0.75;
+}
+.xmas-halo-edge {
+  stop-color: var(--xmas-glow);
+  stop-opacity: 0;
+}
+
+.xmas-white {
+  fill: url('#xmas-snow-fill');
+}
+.xmas-bank-back {
+  fill: var(--xmas-snow-deep);
+  opacity: 0.75;
+}
+.xmas-shade {
+  fill: var(--xmas-snow-shade);
+}
+.xmas-needles {
+  fill: url('#xmas-pine-fill');
+}
+.xmas-halo {
+  fill: url('#xmas-halo-fill');
+}
+.xmas-wood {
+  fill: var(--xmas-wood);
+}
+.xmas-wood-dark {
+  fill: var(--xmas-wood-dark);
+}
+.xmas-stone {
+  fill: var(--xmas-stone);
+}
+.xmas-stone-shade {
+  fill: var(--xmas-stone-shade);
+}
+.xmas-roof {
+  fill: var(--xmas-roof);
+}
+.xmas-pane {
+  fill: var(--xmas-glow);
+}
+.xmas-pane-core {
+  fill: var(--xmas-glow-core);
+}
+.xmas-joint {
+  fill: none;
+  stroke: var(--xmas-wood-dark);
+  stroke-width: 1;
+  opacity: 0.7;
+}
+
+.xmas-smoke {
+  fill: var(--xmas-snow);
+  opacity: 0;
+  animation: xmas-smoke 4.5s ease-out infinite;
+}
+
+.xmas-smoke:nth-of-type(2) {
+  animation-delay: 1.5s;
+}
+.xmas-smoke:nth-of-type(3) {
+  animation-delay: 3s;
+}
+
+@keyframes xmas-smoke {
+  20% {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0;
+    transform: translate(16px, -34px);
+  }
+}
+
+.xmas-badge {
+  right: 1.5rem;
+  top: 4.75rem;
+  width: 3.75rem;
+  height: 3.75rem;
+  padding: 0.55rem;
+  border-radius: 50%;
+  background: var(--xmas-snow);
+}
+
+.xmas-hat-badge {
+  top: -34%;
+  left: 38%;
+  width: 72%;
+  rotate: 15deg;
+}
+
+@media (width < 768px) {
+  .xmas-houses {
+    height: 48%;
+  }
+
+  .xmas-badge {
+    top: 1.25rem;
+    right: 1rem;
+    scale: 0.8;
+  }
+}

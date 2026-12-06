@@ -14,8 +14,6 @@ export const MODVIEW_MOBILE = {
     'flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-[var(--color-selection)] text-[var(--color-on-selection)]',
   headerIcon: 'size-[1.125rem]',
   slot: 'flex items-center gap-1',
-  teamTab:
-    'touch-target relative flex items-center justify-center rounded-full text-[var(--twitch-muted)] active:text-[var(--color-ink)]',
   exit: 'touch-target flex items-center justify-center rounded-full text-[var(--twitch-muted)] active:text-[var(--color-ink)]',
   exitIcon: 'size-5',
   pager:

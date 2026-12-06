@@ -14,4 +14,5 @@ export const LUDO_META: PlayGameMeta = {
   minPlayers: LUDO_SETTINGS.minPlayers,
   maxPlayers: LUDO_SETTINGS.maxPlayers,
   playable: true,
+  maturity: 'new',
 }

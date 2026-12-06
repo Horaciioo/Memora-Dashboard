@@ -1,0 +1,16 @@
+{
+  "christmasFrom": 1201,
+  "christmasTo": 106,
+  "splashFlakes": 110,
+  "frameFlakes": 70,
+  "flakeMinPx": 2,
+  "flakeMaxPx": 6,
+  "fallMinMs": 8000,
+  "fallMaxMs": 18000,
+  "driftMaxPx": 60,
+  "crystalMinPx": 12,
+  "crystalMaxPx": 26,
+  "crystalEvery": 5,
+  "swayMinMs": 2400,
+  "swayMaxMs": 5200
+}

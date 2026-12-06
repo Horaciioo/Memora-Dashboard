@@ -18,4 +18,5 @@ export const CONCORDAT_META: PlayGameMeta = {
   soloBots: true,
   // Dev & staging until the final audit
   playable: APP_ENVIRONMENT === 'dev' || APP_ENVIRONMENT === 'staging',
+  maturity: 'beta',
 }

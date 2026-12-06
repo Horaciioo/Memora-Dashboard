@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { listSessionAbsences } from '@/core/services/academy/juniors/absences'
 import { PageBanner } from '@/components/structures/page/banner/PageBanner'
 import { BreadcrumbLabel } from '@/components/tools/BreadcrumbLabel'
 import { SessionPanel } from '@/composites/academy/SessionPanel'
@@ -79,6 +80,7 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
     calendarForm,
     periods,
     presences,
+    absences,
     comments,
     activity,
   ] = await Promise.all([
@@ -96,6 +98,7 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
     calendarFields(undefined, workViewer(session, access), academyScope(session, access)),
     readPeriods(id),
     sessionPresences(id, academyScope(session, access)),
+    listSessionAbsences(id, academyScope(session, access)),
     canReadNotes ? listSessionComments(id, academyScope(session, access)) : Promise.resolve([]),
     canReadLogs ? readSessionActivity(id, detail.juniors) : Promise.resolve([]),
   ])
@@ -130,6 +133,7 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
         calendar={{ entries, anchor }}
         periods={periods}
         presences={presences}
+        absences={absences}
         comments={comments}
       />
     </div>

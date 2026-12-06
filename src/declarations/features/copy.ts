@@ -140,6 +140,12 @@ export const FEATURE_SECTIONS: {
     icon: 'spark',
   },
   {
+    key: 'seasons',
+    title: 'Saisons',
+    lead: 'Les décors de fête, visibles à leurs dates.',
+    icon: 'spark',
+  },
+  {
     key: 'administration',
     title: 'Administration',
     lead: 'La configuration et la console Système.',

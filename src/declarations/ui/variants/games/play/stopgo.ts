@@ -66,6 +66,7 @@ export const STOPGO_HAND = {
   deckStack: 'stopgo-deck-stack',
   deckCard: 'stopgo-deck-card',
   deckReady: 'stopgo-deck-ready',
+  deckShuffle: 'stopgo-deck-shuffle',
   deckInfo: 'stopgo-deck-info',
   mystery: 'stopgo-card-mystery',
   light: 'stopgo-light',

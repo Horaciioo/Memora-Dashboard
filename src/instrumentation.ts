@@ -39,6 +39,10 @@ export const register = async (): Promise<void> => {
   const { watchProcessErrors } = await import('@/core/services/system/monitoring/processErrors')
   watchProcessErrors()
 
+  // Names what slows the server
+  const { startLoadProbe } = await import('@/core/lib/nexus/observe/loadProbe')
+  startLoadProbe()
+
   // Sockets work without Redis
   const { wireRealtime } = await import('@/core/lib/realtime/server')
   wireRealtime()

@@ -1,6 +1,6 @@
 'use client'
 
-import { usePathname } from 'next/navigation'
+import { usePagePath } from '@/core/hooks/interaction/layout/usePagePath'
 import { FavoriteStar } from '@/components/elements/display/FavoriteStar'
 import { useFavoritePage } from '@/core/hooks/data/system/useFavoritePage'
 import { FAVORITE_COPY } from '@/declarations/ui/glyphs/favorites'
@@ -20,7 +20,7 @@ export interface FavoriteToggleProps {
  */
 
 export const FavoriteToggle = ({ title }: FavoriteToggleProps) => {
-  const pathname = usePathname()
+  const pathname = usePagePath()
   const label = useBreadcrumbOverrides()[pathname] ?? title
   const { isFavorite, isFull, toggle } = useFavoritePage(pathname, label)
   const hint = isFavorite ? FAVORITE_COPY.remove : isFull ? FAVORITE_COPY.full : FAVORITE_COPY.add

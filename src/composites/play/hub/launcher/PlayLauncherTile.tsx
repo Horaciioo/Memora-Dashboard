@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 
+import { MaturityTag } from '@/components/elements/display/MaturityTag'
 import AppLink from '@/components/elements/navigation/AppLink'
 import { PlayGameArt } from '@/composites/play/brand/PlayGameArt'
 import { PlayFaces } from '@/composites/play/hub/PlayFaces'
@@ -53,8 +54,9 @@ export const PlayLauncherTile = ({
       <PlayGameArt game={game} isHidden={isHidden} className={PLAY_LAUNCH.tileArt} />
       <span className={PLAY_LAUNCH.tileShade} aria-hidden="true" />
       <span className={PLAY_LAUNCH.tileGlow} aria-hidden="true" />
-      {(live || boost !== null) && (
+      {(!isHidden || live || boost !== null) && (
         <div className={PLAY_LAUNCH.tileTags}>
+          {!isHidden && <MaturityTag maturity={meta.maturity} compact interactive={false} />}
           {live && <span className={PLAY_LAUNCH.tileTag}>{PLAY_LAUNCHER_COPY.liveTag}</span>}
           {boost !== null && (
             <span className={PLAY_LAUNCH.tileVedette}>

@@ -1,7 +1,6 @@
 import type { CandidateStage } from '@/core/lib/recruitment/candidates/candidateTimeline'
 
 // Search parameter for tab to open
-export const CANDIDATE_TAB_PARAM = 'tab'
 
 /**
  * Copy of the candidate file
@@ -26,7 +25,7 @@ export const CANDIDATE_COPY = {
   anonymous: 'Candidat',
   tabOverview: 'Aperçu',
   tabBilan: 'Bilan',
-  tabManagement: 'Gestion',
+  tabManagement: 'Admin',
   tabExercises: 'Exercices',
   tabTimeline: 'Timeline',
   pinned: 'Commentaire épinglé',

@@ -25,6 +25,8 @@ const keyOf = (item: { youtuberId: string; externalId: string }): string =>
 const freshOnly = async (items: StoredChat[]): Promise<StoredChat[]> => {
   const known = await prisma.liveChatMessage.findMany({
     where: {
+      // Leading column of unique index
+      youtuberId: { in: [...new Set(items.map((item) => item.youtuberId))] },
       platform: LivePlatforms.Twitch,
       externalId: { in: items.map((item) => item.externalId) },
     },
@@ -60,6 +62,34 @@ const totalsOf = (items: StoredChat[]) => {
   return [...totals.values()]
 }
 
+// Few queries whatever the crowd
+const countViewers = (totals: ReturnType<typeof totalsOf>) => [
+  // Known viewers first
+  ...[...Map.groupBy(totals, ({ item, count }) => `${item.youtuberId}:${count}`).values()].map(
+    (group) =>
+      prisma.viewerChatStat.updateMany({
+        where: {
+          youtuberId: group[0].item.youtuberId,
+          platform: LivePlatforms.Twitch,
+          platformUserId: { in: group.map(({ item }) => item.platformUserId) },
+        },
+        data: { messageCount: { increment: group[0].count } },
+      })
+  ),
+  // Existing rows are skipped
+  prisma.viewerChatStat.createMany({
+    data: totals.map(({ item, count, first }) => ({
+      youtuberId: item.youtuberId,
+      platform: LivePlatforms.Twitch,
+      platformUserId: item.platformUserId,
+      messageCount: count,
+      firstMessageAt: first,
+      firstSource: ChatSources.Live,
+    })),
+    skipDuplicates: true,
+  }),
+]
+
 // One batch in a few queries
 const writeBatch = async (items: StoredChat[]): Promise<void> => {
   const fresh = await freshOnly(items)
@@ -82,26 +112,7 @@ const writeBatch = async (items: StoredChat[]): Promise<void> => {
       })),
       skipDuplicates: true,
     }),
-    ...totalsOf(fresh).map(({ item, count, first }) =>
-      prisma.viewerChatStat.upsert({
-        where: {
-          youtuberId_platform_platformUserId: {
-            youtuberId: item.youtuberId,
-            platform: LivePlatforms.Twitch,
-            platformUserId: item.platformUserId,
-          },
-        },
-        update: { messageCount: { increment: count } },
-        create: {
-          youtuberId: item.youtuberId,
-          platform: LivePlatforms.Twitch,
-          platformUserId: item.platformUserId,
-          messageCount: count,
-          firstMessageAt: first,
-          firstSource: ChatSources.Live,
-        },
-      })
-    ),
+    ...countViewers(totalsOf(fresh)),
   ])
 }
 

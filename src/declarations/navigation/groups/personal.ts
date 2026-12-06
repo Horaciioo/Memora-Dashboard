@@ -13,16 +13,16 @@ export const PERSONAL_NAVIGATION: NavigationGroup = {
       href: ROUTES.dashboard,
       label: NAV_COPY.home,
       icon: 'dashboard',
-      maturity: 'alpha',
+      maturity: 'beta',
       quick: true,
     },
-    { href: ROUTES.absences, label: 'Absences', icon: 'absences', maturity: 'new' },
+    { href: ROUTES.absences, label: 'Absences', icon: 'absences' },
     { href: ROUTES.changelog, label: 'Nouveautés', icon: 'news', quick: true },
     {
       href: ROUTES.pages,
       label: NAV_COPY.railPrivate,
       icon: 'pagePrivate',
-      maturity: 'alpha',
+      maturity: 'beta',
       quick: true,
     },
     {
@@ -30,7 +30,7 @@ export const PERSONAL_NAVIGATION: NavigationGroup = {
       label: 'Play',
       icon: 'play',
       permission: Permissions.PlayAccess,
-      maturity: 'alpha',
+      maturity: 'beta',
       quick: true,
     },
     {
@@ -47,7 +47,7 @@ export const PERSONAL_NAVIGATION: NavigationGroup = {
       permission: Permissions.AcademyTrainingComplete,
       // Juniors train
       visibleWhen: { statuses: ['ACADEMY'], roles: ['ADMIN', 'EMPLOYE', 'RESPONSABLE'] },
-      maturity: 'alpha',
+      maturity: 'beta',
     },
     {
       href: ROUTES.intelligence,

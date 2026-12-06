@@ -23,6 +23,7 @@ export interface RailShortcut {
  * Glyph boxes under the search
  * @param {Object} props - Shortcuts
  * @param {RailShortcut[]} props.items - Destinations
+ * @param {boolean} [props.isCompact] - Folded rail drops boxes
  * @param {boolean} [props.isUnlocking] - First visit adds one by one
  * @param {LiveBeacon | null} [props.live] - Open lives
  * @param {(href: string) => void} [props.onSelect] - A box was chosen
@@ -31,11 +32,13 @@ export interface RailShortcut {
 
 export const RailShortcuts = ({
   items,
+  isCompact,
   isUnlocking,
   live,
   onSelect,
 }: {
   items: RailShortcut[]
+  isCompact?: boolean
   isUnlocking?: boolean
   live?: LiveBeacon | null
   onSelect?: (href: string) => void
@@ -60,14 +63,17 @@ export const RailShortcuts = ({
             aria-current={isActive ? 'page' : undefined}
             {...{ [BEACON_ATTRIBUTE]: routeBeacon(item.href) }}
             className={cn(
-              LEFT_SIDEBAR.shortcut,
+              isCompact ? LEFT_SIDEBAR.shortcutBare : LEFT_SIDEBAR.shortcut,
               isActive && LEFT_SIDEBAR.shortcutActive,
               isFresh && item.href === ROUTES.changelog && LEFT_SIDEBAR.shortcutFresh,
               isOnAir && item.href === ROUTES.lives && LEFT_SIDEBAR.shortcutLive,
               isUnlocking && TOUR_RAIL.unlock
             )}
           >
-            <Icon className={LEFT_SIDEBAR.shortcutIcon} aria-hidden="true" />
+            <Icon
+              className={isCompact ? LEFT_SIDEBAR.navIcon : LEFT_SIDEBAR.shortcutIcon}
+              aria-hidden="true"
+            />
           </Link>
         )
       })}

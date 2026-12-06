@@ -2,7 +2,6 @@ import type { CSSProperties } from 'react'
 
 import { StopGoCard } from '@/composites/play/stopgo/cards/StopGoCard'
 import type { StopGoHandCardView } from '@/composites/play/stopgo/cards/types'
-import { STOPGO_HAND_COPY } from '@/declarations/play/stopgo/copy'
 import { STOPGO_HAND } from '@/declarations/ui/variants/games/play/stopgo'
 
 export interface StopGoPickProps {
@@ -10,19 +9,30 @@ export interface StopGoPickProps {
   // Share of the choice clock left
   clock: number
   isSaving: boolean
+  lead: string
+  hint: string
+  action: string
   onPick: (id: string) => void
 }
 
 /**
- * Good draw cards side by side
+ * Offered cards side by side
  * @param {StopGoPickProps} props - Choice
  * @return {JSX.Element}
  */
 
-export const StopGoPick = ({ cards, clock, isSaving, onPick }: StopGoPickProps) => (
-  <div className={STOPGO_HAND.offer} role="dialog" aria-label={STOPGO_HAND_COPY.pickLead}>
-    <span className={STOPGO_HAND.offerLead}>{STOPGO_HAND_COPY.pickLead}</span>
-    <p>{STOPGO_HAND_COPY.pickHint}</p>
+export const StopGoPick = ({
+  cards,
+  clock,
+  isSaving,
+  lead,
+  hint,
+  action,
+  onPick,
+}: StopGoPickProps) => (
+  <div className={STOPGO_HAND.offer} role="dialog" aria-label={lead}>
+    <span className={STOPGO_HAND.offerLead}>{lead}</span>
+    <p>{hint}</p>
     <div className={STOPGO_HAND.offerRow}>
       {cards.map((card) => (
         <StopGoCard
@@ -31,7 +41,7 @@ export const StopGoPick = ({ cards, clock, isSaving, onPick }: StopGoPickProps) 
           isPlayable={!isSaving}
           onChoose={() => onPick(card.id)}
         >
-          <span className={STOPGO_HAND.action}>{STOPGO_HAND_COPY.keep}</span>
+          <span className={STOPGO_HAND.action}>{action}</span>
         </StopGoCard>
       ))}
     </div>

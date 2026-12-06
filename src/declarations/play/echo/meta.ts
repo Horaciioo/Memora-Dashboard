@@ -14,4 +14,5 @@ export const ECHO_META: PlayGameMeta = {
   minPlayers: ECHO_SETTINGS.minPlayers,
   maxPlayers: ECHO_SETTINGS.maxPlayers,
   playable: true,
+  maturity: 'new',
 }

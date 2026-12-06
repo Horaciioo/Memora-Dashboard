@@ -68,6 +68,13 @@ export const readAcademyHistory = async (
       take: size + 1,
       include: {
         jobFunction: { select: { name: true } },
+        recruitmentSession: {
+          select: {
+            youtuber: {
+              select: { name: true, avatarUrl: true, bannerUrl: true },
+            },
+          },
+        },
         juniors: {
           where: juniors,
           orderBy: { startedAt: 'asc' },
@@ -91,6 +98,10 @@ export const readAcademyHistory = async (
       title: sessionTitle({ function: row.jobFunction, number: numbers.get(row.id) ?? 1 }),
       status: row.status,
       startsAt: row.startsAt.toISOString(),
+      endsAt: row.endsAt?.toISOString() ?? null,
+      creatorName: row.recruitmentSession?.youtuber.name ?? null,
+      creatorAvatar: row.recruitmentSession?.youtuber.avatarUrl ?? null,
+      creatorBanner: row.recruitmentSession?.youtuber.bannerUrl ?? null,
       juniors: row.juniors.map((junior) => ({
         id: junior.id,
         name: junior.account.displayName,

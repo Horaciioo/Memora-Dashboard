@@ -5,6 +5,7 @@ import { useRef, useState } from 'react'
 import { Avatar } from '@/components/elements/display/avatars/Avatar'
 import Link from '@/components/elements/navigation/AppLink'
 import { PanelButton } from '@/composites/modview/layout/SidebarPanelButton'
+import { DirectivesEntry } from '@/composites/modview/directives/DirectivesEntry'
 import { CommunityList } from '@/composites/modview/chat/CommunityList'
 import { LiveReinforcementEditor } from '@/composites/lives/coordination/LiveReinforcementEditor'
 import { LeaveModViewButton } from '@/composites/modview/LeaveModViewButton'
@@ -15,13 +16,14 @@ import type { TeamTools } from '@/composites/modview/memberMenu'
 import type { MentionSeats } from '@/core/lib/lives/chat/teamChat'
 import { useOutsideDismiss } from '@/core/hooks/interaction/layout/overlay/useOutsideDismiss'
 import { MODVIEW_COPY, MODVIEW_UNBAN_COPY } from '@/declarations/modview/copy'
+import { DIRECTIVES_COPY } from '@/declarations/lives/directives'
 import { TEAM_CHAT_COPY, TEAM_CHAT_ENABLED } from '@/declarations/lives/teamChat'
 import { TEAM_ROLES } from '@/declarations/modview/settings/roles'
 import type { TeamRole } from '@/declarations/modview/settings/roles'
 import { MODVIEW_TEAM_COPY } from '@/declarations/modview/settings/watch'
 import { ROUTES } from '@/declarations/navigation'
 import { ICONS } from '@/declarations/ui/glyphs/icons'
-import { MODVIEW_SIDEBAR, MODVIEW_TEAM_CHAT } from '@/declarations/ui/variants'
+import { MODVIEW_DIRECTIVES, MODVIEW_SIDEBAR, MODVIEW_TEAM_CHAT } from '@/declarations/ui/variants'
 import type { LiveFocusView, ModViewCreator } from '@/types/live/lives'
 import type { Chatter } from '@/types/live/chat'
 import type { ModViewState } from '@/types/live/modview'
@@ -40,6 +42,8 @@ export interface ModViewSidebarProps {
     // Seat the viewer holds
     viewerRole: TeamRole | null
     canReinforce: boolean
+    // Responsables may give directives
+    canDirect: boolean
     // Internal chat
     chat: { viewerId: string; seats: MentionSeats; isLocked?: boolean }
   }
@@ -64,7 +68,7 @@ export interface ModViewSidebarProps {
   audience: { community: ModViewState['community']; onPick: (chatter: Chatter) => void }
 }
 
-type SidebarPanel = 'team' | 'chat' | 'community' | 'unban'
+type SidebarPanel = 'team' | 'chat' | 'directives' | 'community' | 'unban'
 
 // Channel team stays out
 const HIDDEN_GROUPS: (keyof ModViewState['community'])[] = ['broadcaster', 'moderators']
@@ -215,6 +219,30 @@ export const ModViewSidebar = ({
           >
             <div className={MODVIEW_TEAM_CHAT.box}>
               <p className={MODVIEW_TEAM_CHAT.empty}>{TEAM_CHAT_COPY.offline}</p>
+            </div>
+          </PanelButton>
+        )}
+
+        {team && (
+          <DirectivesEntry
+            liveId={team.liveId}
+            canAdd={team.canDirect}
+            isOpen={open === 'directives'}
+            onToggle={() => toggle('directives')}
+          />
+        )}
+
+        {!team && !leaveLiveId && (
+          <PanelButton
+            icon="directives"
+            label={DIRECTIVES_COPY.title}
+            isOpen={open === 'directives'}
+            onToggle={() => toggle('directives')}
+            anchor="top"
+            isWide
+          >
+            <div className={MODVIEW_DIRECTIVES.box}>
+              <p className={MODVIEW_DIRECTIVES.empty}>{DIRECTIVES_COPY.empty}</p>
             </div>
           </PanelButton>
         )}

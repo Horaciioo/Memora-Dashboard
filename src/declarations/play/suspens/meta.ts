@@ -14,4 +14,5 @@ export const SUSPENS_META: PlayGameMeta = {
   minPlayers: SUSPENS_SETTINGS.minPlayers,
   maxPlayers: SUSPENS_SETTINGS.maxPlayers,
   playable: true,
+  maturity: 'new',
 }
