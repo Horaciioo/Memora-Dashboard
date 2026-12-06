@@ -1,3 +1,4 @@
+import type { MaturityName } from '@/declarations/maturity/registries'
 import { AbsenceKinds, AbsenceThemes } from '@/utils/constants/organisation/absences'
 import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/organisation/workflow'
 
@@ -7,12 +8,14 @@ import type { AbsenceKindName, AbsenceThemeName } from '@/utils/constants/organi
  * @property {string} value - Stored value
  * @property {string} label - Name shown
  * @property {string} description - What it changes
+ * @property {MaturityName} [maturity] - Lifecycle stage
  */
 
 export interface AbsenceChoice<Value extends string = string> {
   value: Value
   label: string
   description: string
+  maturity?: MaturityName
 }
 
 /**
@@ -24,6 +27,7 @@ export const ABSENCE_KIND_CHOICES: AbsenceChoice<AbsenceKindName>[] = [
   {
     value: AbsenceKinds.Partial,
     label: 'Absence partielle',
+    maturity: 'new',
     description:
       'Tu reçois toujours les notifications. Tu seras moins présent(e) et tu n’es plus prioritaire dans les mentions.',
   },

@@ -14,4 +14,5 @@ export const BOMB_META: PlayGameMeta = {
   minPlayers: BOMB_SETTINGS.minPlayers,
   maxPlayers: BOMB_SETTINGS.maxPlayers,
   playable: true,
+  maturity: 'new',
 }

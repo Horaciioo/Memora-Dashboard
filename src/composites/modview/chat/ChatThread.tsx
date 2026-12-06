@@ -1,5 +1,6 @@
 'use client'
 
+import { MaturityTag } from '@/components/elements/display/MaturityTag'
 import { ChatRow } from '@/composites/modview/chat/ChatRow'
 import type { ChatRowProps } from '@/composites/modview/chat/ChatRow'
 import { MODVIEW_COPY } from '@/declarations/modview/copy'
@@ -33,7 +34,9 @@ export const ChatThread = ({ threadId, messages, rowProps, onClose }: ChatThread
     <section className={MODVIEW_CHAT.thread} aria-label={MODVIEW_COPY.thread}>
       <header className={MODVIEW_CHAT.threadHead}>
         <ChatIcon className={MODVIEW_CHAT.toolIcon} aria-hidden="true" />
-        <span className="flex-1">{MODVIEW_COPY.thread}</span>
+        <span className="flex-1">
+          {MODVIEW_COPY.thread} <MaturityTag maturity="beta" compact interactive={false} />
+        </span>
         <button
           type="button"
           className={MODVIEW_CHAT.replyClose}

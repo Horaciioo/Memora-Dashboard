@@ -14,4 +14,5 @@ export const BACCALAUREAT_META: PlayGameMeta = {
   minPlayers: BACCALAUREAT_SETTINGS.minPlayers,
   maxPlayers: BACCALAUREAT_SETTINGS.maxPlayers,
   playable: true,
+  maturity: 'new',
 }

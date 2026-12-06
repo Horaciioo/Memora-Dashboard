@@ -299,7 +299,6 @@ export const ProjectFileTabs = ({
     <Section
       title={PROJECT_COPY.communicationTitle}
       description={PROJECT_COPY.communicationLead}
-      maturity="beta"
       bare
     >
       {communications.entries.length === 0 ? (

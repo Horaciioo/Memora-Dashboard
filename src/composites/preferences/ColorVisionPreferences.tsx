@@ -27,7 +27,7 @@ export const ColorVisionPreferences = () => {
   return (
     <div className={PICKER_CARD.stack}>
       <p className={PICKER_CARD.lead}>{PREFERENCES_COPY.colorVisionLead}</p>
-      <Picker title={PREFERENCES_COPY.colorVisionModes} beta columns="wide">
+      <Picker title={PREFERENCES_COPY.colorVisionModes} columns="wide">
         {COLOR_VISION_REGISTRY.keys.map((key) => {
           const option = COLOR_VISION_REGISTRY.get(key)
 

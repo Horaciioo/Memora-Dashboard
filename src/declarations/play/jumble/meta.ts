@@ -14,4 +14,5 @@ export const JUMBLE_META: PlayGameMeta = {
   minPlayers: JUMBLE_SETTINGS.minPlayers,
   maxPlayers: JUMBLE_SETTINGS.maxPlayers,
   playable: true,
+  maturity: 'new',
 }

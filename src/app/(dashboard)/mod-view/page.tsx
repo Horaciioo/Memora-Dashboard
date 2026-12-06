@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation'
 
+import { MaturityTag } from '@/components/elements/display/MaturityTag'
 import { ModViewPreview } from '@/composites/modview/layout/ModViewPreview'
 import { listOpenLives } from '@/core/services/lives/LiveService'
 import { ROUTES } from '@/declarations/navigation'
@@ -29,7 +30,9 @@ export default async function ModViewPage() {
 
   return (
     <div className={MODVIEW_PAGE.wrapper}>
-      <h1 className={MODVIEW_PAGE.title}>{MODVIEW_COPY.title}</h1>
+      <h1 className={MODVIEW_PAGE.title}>
+        {MODVIEW_COPY.title} <MaturityTag maturity="beta" />
+      </h1>
       <ModViewPreview
         panel={DEMO_PANEL}
         levelNames={{}}

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 
+import { MaturityTag } from '@/components/elements/display/MaturityTag'
 import { ReasonCard } from '@/composites/modview/reasons/ReasonCard'
 import { useReasonsDraft } from '@/composites/modview/reasons/useReasonsDraft'
 import { usePointerSort } from '@/composites/modview/chatButtons/usePointerSort'
@@ -32,7 +33,9 @@ export const ReasonsPanel = () => {
   return (
     <div className={OFFENSE_SHEET.column}>
       <div className={OFFENSE_SHEET.block}>
-        <p className={MODVIEW_CHAT_BUTTONS.note}>{REASON_COPY.intro}</p>
+        <p className={MODVIEW_CHAT_BUTTONS.note}>
+          <MaturityTag maturity="new" compact interactive={false} /> {REASON_COPY.intro}
+        </p>
         {draft.length === 0 && <p className={OFFENSE_SHEET.placeholder}>{REASON_COPY.empty}</p>}
         <ul className={cn(MODVIEW_ACTION_EDITOR.list, MODVIEW_CHAT_BUTTONS.list)} {...sort.list}>
           {draft.map((reason) => (

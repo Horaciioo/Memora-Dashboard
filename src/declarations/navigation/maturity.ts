@@ -8,7 +8,8 @@ import { NAVIGATION } from '@/declarations/navigation/tree'
  */
 
 const OFF_NAVIGATION_MATURITY: Record<string, MaturityName> = {
-  [ROUTES.pages]: 'alpha',
+  [ROUTES.pages]: 'beta',
+  [ROUTES.modView]: 'beta',
 }
 
 /**

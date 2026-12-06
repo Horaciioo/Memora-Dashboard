@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { Button } from '@/components/elements/actions/Button'
-import { MaturityTag } from '@/components/elements/display/MaturityTag'
 import { Field } from '@/components/elements/forms/Field'
 import { SelectMenu } from '@/components/elements/forms/selects/SelectMenu'
 import { PermissionBoard } from '@/components/structures/data/lists/PermissionBoard'
@@ -69,7 +68,6 @@ export const MemberAccessPanel = ({
       description={MEMBER_COPY.accessLead}
       action={
         <>
-          <MaturityTag maturity="beta" />
           <Button
             variant="primary"
             icon="confirm"

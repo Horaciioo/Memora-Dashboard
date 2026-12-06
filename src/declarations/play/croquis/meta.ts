@@ -14,4 +14,5 @@ export const CROQUIS_META: PlayGameMeta = {
   minPlayers: CROQUIS_SETTINGS.minPlayers,
   maxPlayers: CROQUIS_SETTINGS.maxPlayers,
   playable: true,
+  maturity: 'new',
 }

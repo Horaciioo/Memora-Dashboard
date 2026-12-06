@@ -1,6 +1,5 @@
 'use client'
 
-import { MaturityTag } from '@/components/elements/display/MaturityTag'
 import { useAppearanceStore } from '@/core/store/appearance/appearance'
 import { useThemeStore } from '@/core/store/appearance/theme'
 import { FONT_SCALE_REGISTRY, THEME_REGISTRY } from '@/declarations/access/preferences'
@@ -15,7 +14,6 @@ const FONT_SAMPLE = { sm: 'text-lg', md: 'text-2xl', lg: 'text-3xl' } as const
 
 interface PickerProps {
   title: string
-  beta?: boolean
   untitled?: boolean
   columns: 'two' | 'three' | 'wide'
   children: ReactNode
@@ -27,14 +25,9 @@ interface PickerProps {
  * @return {JSX.Element}
  */
 
-export const Picker = ({ title, beta, untitled, columns, children }: PickerProps) => (
+export const Picker = ({ title, untitled, columns, children }: PickerProps) => (
   <div className={PICKER_CARD.group}>
-    {!untitled && (
-      <p className={PICKER_CARD.title}>
-        {title}
-        {beta && <MaturityTag maturity="beta" />}
-      </p>
-    )}
+    {!untitled && <p className={PICKER_CARD.title}>{title}</p>}
     <div className={PICKER_CARD[columns]} role="group" aria-label={title}>
       {children}
     </div>

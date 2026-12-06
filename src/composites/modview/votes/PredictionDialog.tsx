@@ -3,6 +3,7 @@
 import { useState } from 'react'
 
 import { Button } from '@/components/elements/actions/Button'
+import { MaturityTag } from '@/components/elements/display/MaturityTag'
 import { Input } from '@/components/elements/forms/inputs/Input'
 import { Dialog } from '@/components/structures/overlays/Dialog'
 import { VoteAnswers, VoteDurations } from '@/composites/modview/votes/VoteFields'
@@ -57,6 +58,9 @@ export const PredictionDialog = ({ onStart, onClose }: PredictionDialogProps) =>
       }
     >
       <div className={MODVIEW_POLL.form}>
+        <span>
+          <MaturityTag maturity="beta" compact interactive={false} />
+        </span>
         <label className={MODVIEW_POLL.field}>
           <span className={MODVIEW_POLL.label}>{COPY.question}</span>
           <Input

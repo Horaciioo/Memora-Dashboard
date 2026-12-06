@@ -1,3 +1,5 @@
+import type { MaturityName } from '@/declarations/maturity/registries'
+
 /**
  * Identity of one game
  * @typedef {Object} PlayGameMeta
@@ -11,6 +13,7 @@
  * @property {number} minPlayers - Seat floor
  * @property {number} maxPlayers - Seat ceiling
  * @property {boolean} playable - Engine shipped
+ * @property {MaturityName} maturity - Lifecycle stage
  * @property {boolean} [soloBots] - Solo table filled with bots
  */
 
@@ -25,5 +28,6 @@ export interface PlayGameMeta {
   minPlayers: number
   maxPlayers: number
   playable: boolean
+  maturity: MaturityName
   soloBots?: boolean
 }

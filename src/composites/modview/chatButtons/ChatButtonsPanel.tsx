@@ -1,5 +1,6 @@
 'use client'
 
+import { MaturityTag } from '@/components/elements/display/MaturityTag'
 import { ChatButtonFace } from '@/composites/modview/chatButtons/ChatButtonFace'
 import { ChatButtonListEditor } from '@/composites/modview/chatButtons/ChatButtonListEditor'
 import { useModPreferences } from '@/core/hooks/interaction/state/moderation/useModPreferences'
@@ -24,7 +25,9 @@ export const ChatButtonsPanel = ({ channel }: { channel: string | null }) => {
   return (
     <div className={OFFENSE_SHEET.column}>
       <div className={OFFENSE_SHEET.block}>
-        <span className={OFFENSE_SHEET.label}>{CHAT_BUTTON_COPY.previewHead}</span>
+        <span className={OFFENSE_SHEET.label}>
+          {CHAT_BUTTON_COPY.previewHead} <MaturityTag maturity="new" compact interactive={false} />
+        </span>
         <p className={MODVIEW_CHAT_BUTTONS.note}>{CHAT_BUTTON_COPY.intro}</p>
         <div className={MODVIEW_ACTION_EDITOR.preview}>
           {buttons.length === 0 ? (

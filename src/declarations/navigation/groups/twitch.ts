@@ -13,7 +13,7 @@ export const TWITCH_NAVIGATION: NavigationGroup = {
       label: 'Lives',
       icon: 'liveDot',
       permission: Permissions.LiveRead,
-      maturity: 'alpha',
+      maturity: 'beta',
       onLive: true,
     },
     {
@@ -21,7 +21,6 @@ export const TWITCH_NAVIGATION: NavigationGroup = {
       label: 'Panel Twitch',
       icon: 'liveconCrisis',
       permission: Permissions.SanctionRead,
-      maturity: 'new',
     },
   ],
 }

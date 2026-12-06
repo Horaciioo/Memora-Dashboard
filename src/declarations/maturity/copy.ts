@@ -10,7 +10,7 @@ export const MATURITY_COPY = {
   typesTitle: 'Les types',
   evaluationTitle: 'Comment sont-elles évaluées ?',
   evaluationBody:
-    'Le système de versioning est un système automatique qui est scripté de façon à corréler avec sa roadmap et son intégration dans l’application. Selon son avancement dans le code, le tag se mettra à jour automatiquement en fonction des avancées.',
+    'Alpha : incomplet ou à accès restreint. Bêta : utilisé, mais encore beaucoup retouché. New : livré depuis peu. Sans étiquette : stabilisé.',
   understood: 'J’ai compris !',
   lastNote: 'Voir le dernier patchnote',
 } as const

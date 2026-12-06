@@ -56,7 +56,7 @@ export const MemberJourney = ({ summary, onOpen, hrefs }: MemberJourneyProps) =>
     <Section
       title={MEMBER_COPY.journeyTitle}
       description={MEMBER_COPY.journeyLead}
-      maturity="alpha"
+      maturity="beta"
       raised
     >
       <ol>

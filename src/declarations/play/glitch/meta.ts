@@ -14,4 +14,5 @@ export const GLITCH_META: PlayGameMeta = {
   minPlayers: GLITCH_SETTINGS.minPlayers,
   maxPlayers: GLITCH_SETTINGS.maxPlayers,
   playable: true,
+  maturity: 'new',
 }

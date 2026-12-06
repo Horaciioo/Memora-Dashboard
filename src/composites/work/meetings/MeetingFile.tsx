@@ -240,7 +240,7 @@ export const MeetingFile = ({
    */
 
   const renderAxis = (axis: ContentAxis) => (
-    <Section key={axis.name} title={axis.title} maturity="alpha" padded>
+    <Section key={axis.name} title={axis.title} maturity="beta" padded>
       <InlineMarkdown
         id={`axis-${axis.name}`}
         value={textOf(axis.name) ?? ''}
@@ -273,7 +273,7 @@ export const MeetingFile = ({
   ]
 
   const topicsSection = () => (
-    <Section title={MEETING_COPY.topicsTitle} maturity="alpha" bare>
+    <Section title={MEETING_COPY.topicsTitle} maturity="beta" bare>
       {topics.entries.length === 0 ? (
         <EmptyState
           figure="notes"

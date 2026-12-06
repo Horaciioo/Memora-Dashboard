@@ -27,7 +27,7 @@ export const PROGRAMS_NAVIGATION: NavigationGroup = {
       label: 'Legacy',
       icon: 'flame',
       permission: Permissions.LegacyRead,
-      maturity: 'alpha',
+      maturity: 'beta',
     },
   ],
 }

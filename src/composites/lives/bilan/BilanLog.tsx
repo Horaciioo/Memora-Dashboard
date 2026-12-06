@@ -48,7 +48,6 @@ export const BilanLog = ({ log, moderators }: BilanLogProps) => {
     <Section
       title={LIVE_REPORT_COPY.logTitle}
       description={LIVE_REPORT_COPY.logLead}
-      maturity="beta"
       action={
         moderators.length > 1 ? (
           <SelectMenu

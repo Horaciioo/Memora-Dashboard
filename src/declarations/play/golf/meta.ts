@@ -14,4 +14,5 @@ export const GOLF_META: PlayGameMeta = {
   minPlayers: GOLF_SETTINGS.minPlayers,
   maxPlayers: GOLF_SETTINGS.maxPlayers,
   playable: true,
+  maturity: 'new',
 }
